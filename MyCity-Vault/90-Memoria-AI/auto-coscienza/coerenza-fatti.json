@@ -1,11 +1,11 @@
 {
-  "data": "2026-11-28 15:56",
+  "data": "2026-11-28 16:07",
   "esito": "ok",
   "copertura": 2457,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
-  "fatti_totali": 92,
-  "cacce_aperte": 101,
+  "fatti_totali": 93,
+  "cacce_aperte": 105,
   "file_scansionati": 2457,
   "incoerenze": [],
   "cacce": [
@@ -613,6 +613,30 @@
       "fatto": "agenzia.lavoro-all-accettazione",
       "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti; Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. Due cose da decidere con Nicola prima di costruire: se il sito va online subito o dopo che il titolare ha visto l'anteprima (paletto 3, prodotto.paletti), e a quale indirizzo vive.",
       "dal": "2026-11-28 14:27",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.lavoro-all-accettazione",
+      "pattern": "L'indirizzo del sito non è ancora deciso",
+      "dal": "2026-11-28 14:58",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.lavoro-all-accettazione",
+      "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito non è ancora deciso: lo costruisce una sessione di Nicola in un altro account, e si vede nella sua PR.",
+      "dal": "2026-11-28 14:58",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.lavoro-all-accettazione",
+      "pattern": "28/11 verso le 15:30; online all'unione",
+      "dal": "2026-11-28 15:16",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.lavoro-all-accettazione",
+      "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito, per ora: lo serve il marketplace, che è già su Vercel, a www.mycity-marketplace.com/sito/<nome>-<prime 8 cifre dell'id del negozio>, senza nessuna chiave (mycity#379, 28/11 verso le 15:30; online all'unione). Quell'indirizzo ha noindex. Un indirizzo tutto suo per ogni cliente (un progetto Vercel suo, poi il suo dominio) arriva quando Nicola mette la chiave VERCEL_TOKEN nel progetto mycity.",
+      "dal": "2026-11-28 15:16",
       "copie_trovate": 0
     }
   ],
