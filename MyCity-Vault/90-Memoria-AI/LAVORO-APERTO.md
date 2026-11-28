@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-11-28 11:29
+aggiornato: 2026-11-28 13:25
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Il riquadro anti-robot del sito è quello di prova: non ferma nessun robot (28/11 13:25).** Alle 13:18 Nicola, mentre iscriveva un altro bar, ha fotografato la pagina di accesso. Sotto il riquadro di Cloudflare c'è la scritta rossa «Solo per test. Se visibile, segnalarlo al proprietario del sito». Cloudflare la mostra solo con le chiavi di prova, che lasciano passare tutti. Le iscrizioni di oggi sono riuscite, quindi anche la chiave segreta è di prova. Il freno contro chi prova mille password, o crea account a raffica, non c'è. Tocca a Nicola: su Cloudflare crea il riquadro per mycity-marketplace.com, poi su Vercel sostituisce le due chiavi e rilancia il sito. Le chiavi sono su Vercel dal 7/9. Nella stessa foto: il pulsante «Accedi o registrati» della pagina Vendi porta all'accesso, non alla registrazione. Chi iscrive un'attività nuova deve toccare «Registrati» in fondo. Riparazione piccola, proposta e non ancora fatta.
 
 **Dopo le unioni del 28/11: due migrazioni da lanciare e due risposte legali (28/11 12:45, ora di Piacenza).** Alle 12:19 Nicola ha chiesto di unire tutte le PR aperte. Nel sito sono entrate #362, #372 e #373. La #355 è entrata con la mycity#374, che sistema una prova. La #1121 della macchina è entrata con la ad-mycity#1123. La #370, i 200 difetti seconda ondata, la unisce la sua sessione appena la CI è verde. **Tocca a te:** ① la migrazione 999e, con «Migrazioni a mano», dopo la 999d: le descrizioni degli abbonamenti di SDG dicono «si paga in contanti». ② Dopo l'unione della #370, le migrazioni dalla 999j alla 999t, in ordine e sempre con «Migrazioni a mano». La sessione dice che il codice regge anche prima, ma i controlli nuovi partono solo con loro. ③ Le due domande della ad-mycity#1048, dal link Google Maps alla proposta. Si può leggere la pagina pubblica di Google Maps invece dell'interfaccia ufficiale? Nella proposta possono comparire i voti presi da Google? La sessione consiglia no a tutte e due. Finché non rispondi resta ferma, e ha 4 file in conflitto con main. **Quando vuoi:** le 17 domande della #370 sono nel corpo della PR.
 
