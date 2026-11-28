@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 28/11 ~12:40 | all'AD (`…L1aM88gNk6hpnU6gX`) | **Togliere i dipendenti da tutti i piani** (fatto alle 12:55: sette punti in sei file, al posto delle assunzioni un'azienda di consegne partner). **E studiare il più possibile, ogni reparto e tanta programmazione**: nasce la biblioteca della macchina, 12 scaffali nella prima ondata; Nicola ha aperto 20 siti di esperti in sola lettura alle 13:00 |
 | 28/11 ~12:20 | all'AD (`…L1aM88gNk6hpnU6gX`) | **MyCity non avrà mai dipendenti.** La macchina gestisce da sola tutto quello che si fa online (marketing, sviluppo e il resto); dove serve una presenza fisica usa partner commerciali. Registro-fatti `strategia.zero-dipendenti`. Quattro piani scritti prima prevedono ancora assunzioni: aspettano la scelta di Nicola (LAVORO-APERTO) |
 | 28/11 ~02:45 | all'AD (`…M5D9gpnvNTgCVuTV1`) | **I dossier si chiedono all'AD in tre giri da 10, e quelli vuoti di stanotte si rifanno subito. Forni e panetterie fuori dalla lista per ora**, finché Pane Quotidiano è l'unico negozio vero; le righe già scritte si segnano «esclusa», mai cancellate. Lo fa `session_01R8112KdiCukmSRUh3fivt4` |
 | 28/11 ~02:32 | all'AD (`…M5D9gpnvNTgCVuTV1`) | «Falli subito i primi 30, non aspettare lunedì»: giro lanciato a mano alle 02:34 (esecuzione 4585) |
