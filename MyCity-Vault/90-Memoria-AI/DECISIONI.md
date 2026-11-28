@@ -1861,3 +1861,4 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Collaudo:** un agente separato ha trovato 2 difetti medi e 3 minori, corretti tutti, con le prove. Suite completa: 15.723 prove verdi.
 - **Serve da Nicola:** unire la mycity#381; dire se rifare i testi del Raquel col compito nuovo.
 - **Colore:** 🟡 il codice su un ramo con PR; 🔴 l'unione, che va in produzione.
+- **Esito, 2026-11-28 16:20:** la mycity#381 e la ad-mycity#1133 sono unite alle 16:13, dalla sessione «Pull requests merge» sul sì di Nicola. Alle 16:18 il sito del Raquel Cafè era online nella versione Business: quattro pagine (Home, Il locale, Cosa offriamo, Contatti), nessun «da confermare», caratteri e disegni caricati, nessun errore nella pagina. I vecchi `/chi-siamo` e `/dove-siamo` rimandano (308) alle pagine nuove.
