@@ -46,10 +46,9 @@ Un effetto di rete c'è quando ogni persona in più rende il servizio più utile
 
 **1.3 Prima il lato più difficile. Da noi sono i negozi.**
 - *Da chi:* NFX (tattica 1 e «asimmetria»), opinione da più di 60 marketplace. Lenny Rachitsky, letto di seconda mano: circa l'80% dei 17 marketplace studiati, all'inizio, ha lavorato quasi solo sui venditori.
-- *L'idea:* in quasi ogni marketplace un lato è più duro da convincere. Quando quel lato è pieno, l'altro arriva «2-10X» più facilmente (NFX).
-- *Ancora NFX:* dentro lo stesso lato, alcuni partecipanti valgono moltissimo più degli altri. Vanno presi per primi.
+- *L'idea:* in quasi ogni marketplace un lato è più duro da convincere. Quando quel lato è pieno, l'altro arriva «2-10X» più facilmente (NFX). E dentro un lato alcuni valgono molto più degli altri.
 - *Per MyCity:* il bottegaio diffidente è il lato duro. Il cittadino segue la bottega che conosce già.
-- Pane Quotidiano è un partecipante «pesante»: un forno vede passare ogni giorno clienti abituali, cioè domanda già pronta.
+- Pane Quotidiano è un negozio «pesante»: un forno vede passare ogni giorno clienti abituali, cioè domanda già pronta.
 
 **1.4 Il negozio deve trovare valore anche quando il marketplace è vuoto.**
 - *Da chi:* NFX, «single-player mode» e tattica 7. Opinione con casi.
@@ -59,7 +58,7 @@ Un effetto di rete c'è quando ogni persona in più rende il servizio più utile
 - Per questo l'abbonamento non va venduto come «vetrina sul sito»: la vetrina, da sola, oggi vale poco.
 
 **1.5 Conta l'uso, non il numero di iscritti.**
-- *Da chi:* NFX (capitolo sulla retention, cioè chi torna) e a16z (coorti, cioè gruppi di clienti seguiti nel tempo). Opinione.
+- *Da chi:* NFX, nel capitolo su chi torna a usare il servizio. a16z dice lo stesso. Opinione.
 - *L'idea:* «network effects don't come from the size of the network, but from overall usage» (NFX). Tanti iscritti che non tornano non difendono niente.
 - *Per MyCity:* dieci famiglie che prendono il pane ogni settimana valgono più di cinquecento iscritti spariti.
 - È la stessa regola della nostra stella polare: conta il riacquisto, non il numero di negozi.
