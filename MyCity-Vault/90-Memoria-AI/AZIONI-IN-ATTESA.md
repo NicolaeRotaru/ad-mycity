@@ -52,7 +52,7 @@ Dettagli: https://github.com/NicolaeRotaru/mycity/pull/379 — rotta `app/sito/[
 
 ### 🟡 #276 — Dimmi il sito del Raquel Cafè e scegli se ripariamo l'analisi che non trova i siti · ⏳ accodata 2026-11-28 13:23 · @ad
 
-**Stato:** ⏳ in attesa di Nicola.
+**Stato:** ▶️ VIA 2026-11-28 13:24 («Parti con la riparazione gratis nel sito e nei tenant»). La riparazione è nel sito, ramo `ccr-a62e06b9-vjlwcw` di mycity; la richiesta di unione si apre a prove verdi. Restano a te: l'indirizzo del sito del Raquel (prova finale) e la chiave del browser di Google su Vercel.
 
 **In parole semplici.** Il venditore incolla il link Google di un'attività e la macchina prepara la scheda da portare in negozio. Per la caffetteria di prova, Raquel Cafè in Piazza Duomo 23, la scheda ha scritto «sito: nessuno». Il sito invece c'è. L'analisi ha quattro modi per trovarlo, e qui sono andati a vuoto tutti e quattro. Il quinto modo, le fonti ufficiali di Google e Instagram, è spento perché mancano le chiavi.
 Esempio vero: stamattina alle 10:02 e alle 10:04 la scheda del Raquel ha scritto «Instagram: non trovato». Alle 13:05 è successo lo stesso al Movida Cafè, il secondo bar di prova.

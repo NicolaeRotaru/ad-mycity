@@ -1863,3 +1863,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Collaudo:** un agente separato ha trovato 2 difetti medi e 3 minori, corretti tutti, con le prove. Suite completa: 15.723 prove verdi.
 - **Serve da Nicola:** unire la mycity#381; dire se rifare i testi del Raquel col compito nuovo.
 - **Colore:** 🟡 il codice su un ramo con PR; 🔴 l'unione, che va in produzione.
+
+## 2026-11-28 16:25 — La scheda del venditore: scelta «restringi», collaudo che regge (🟡, delega di Nicola)
+- **Chi e quando:** Nicola, alle 15:35, alla domanda dopo il terzo rosso: «Scegli tu, l'importante è che faccia bene il suo lavoro». L'AD ha scelto «restringi».
+- **Cosa vuol dire:** nel negozio e al flusso 16 entra solo ciò che è certo: il sito o il profilo copiato dal venditore, un sito che porta il nostro indirizzo, il sito della mappa libera. Un sito trovato solo dal nome si mostra nella scheda «da controllare». Quando il titolare dice sì, il venditore lo conferma con un clic e allora entra.
+- **Collaudo:** quinto giro (il primo sulla scelta «restringi») bocciato per un difetto solo, riparato; il ricollaudo dice che regge. Cinque minori, tre riparati subito; restano: «21/23» e «snc 23» non letti come civico, e a SDG la lista dei social non guarda da dove viene il profilo.
+- **Commit:** `35c9de1`, `62d8966`, `c891b62`, `8b68cb7`, `2b7ab1e`, `15921e0` nel ramo `ccr-a62e06b9-vjlwcw` di mycity.
+
