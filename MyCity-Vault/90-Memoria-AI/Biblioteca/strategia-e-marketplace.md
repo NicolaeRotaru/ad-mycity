@@ -68,12 +68,11 @@ Un effetto di rete c'è quando ogni persona in più rende il servizio più utile
 **2.1 Si accende a mano, un cliente alla volta.**
 - *Da chi:* Paul Graham. Opinione da centinaia di aziende finanziate.
 - *L'idea:* i fondatori di Airbnb andavano porta a porta a New York. Quelli di Stripe, quando qualcuno diceva «proviamo», rispondevano «give me your laptop» e installavano sul posto.
-- *Per MyCity:* il catalogo che la macchina costruisce dalle foto è la nostra installazione sul posto.
-- Il fornaio non apre nessun pannello. Gli si mostra il negozio già fatto e lui dice sì o no.
+- *Per MyCity:* il catalogo che la macchina costruisce dalle foto è la nostra installazione sul posto. Il fornaio non apre nessun pannello: vede il negozio già fatto e dice sì o no.
 
 **2.2 Prima di automatizzare, si fa a mano.**
-- *Da chi:* Paul Graham («Manual») e NFX (tattica 13). Opinione.
-- *L'idea:* Stripe apriva a mano, dietro le quinte, i conti dei primi commercianti. Zappos andava in negozio a comprare le scarpe e le spediva.
+- *Da chi:* Paul Graham, nel capitolo «Manual». NFX lo ripete nella tattica 13. Opinione.
+- *L'idea:* Stripe apriva a mano i conti dei primi commercianti. Zappos andava in negozio a comprare le scarpe e le spediva.
 - *Il perché, con Graham:* quando poi automatizzi sai esattamente cosa costruire. Ed è meglio dell'errore opposto: «something automatic that doesn't yet solve anyone's problems».
 - *Per MyCity:* oggi Nicola telefona al fornaio a ogni ordine e gira i contanti con un bonifico il lunedì. Non è un ritardo da nascondere: è la fase giusta.
 - Però ogni passo fatto a mano va annotato col tempo che costa. Così si automatizza per primo il più caro.
@@ -94,14 +93,12 @@ Un effetto di rete c'è quando ogni persona in più rende il servizio più utile
 **2.5 I primi clienti si trattano in modo esagerato.**
 - *Da chi:* Paul Graham («Delight»). Opinione.
 - *L'idea:* Wufoo mandava a ogni nuovo utente un biglietto scritto a mano. Chi è piccolo può dare un servizio che un'azienda grande non può dare.
-- *Per MyCity:* Amazon non può mettere nel sacchetto un biglietto del fornaio. Pane Quotidiano sì.
-- È un gesto fisico, quindi lo fa il negozio. La macchina prepara solo il testo.
+- *Per MyCity:* Amazon non può mettere nel sacchetto un biglietto del fornaio. Pane Quotidiano sì. È un gesto fisico, quindi lo fa il negozio: la macchina prepara solo il testo.
 
 **2.6 Ogni idea d'impresa ha due metà.**
 - *Da chi:* Paul Graham («Vector»). Opinione.
 - *L'idea:* la prima metà è cosa costruisci. La seconda è la cosa faticosa e non ripetibile che fai all'inizio per farla partire.
-- *Per MyCity:* la prima metà è il sito con le consegne. La seconda è la macchina che monta il negozio al posto del negoziante, più le telefonate di Nicola.
-- Vanno pianificate tutte e due. Di solito si pianifica solo la prima.
+- *Per MyCity:* la prima metà è il sito con le consegne. La seconda è la macchina che monta il negozio al posto del negoziante, più le telefonate di Nicola. Vanno pianificate tutte e due.
 
 ### 3. Come ci si difende dalla concorrenza
 
@@ -128,8 +125,7 @@ Un effetto di rete c'è quando ogni persona in più rende il servizio più utile
 **3.4 Stare su più piattaforme è normale. Vince la rete più fitta in quel posto.**
 - *Da chi:* NFX («multi-tenanting», cioè stare su più servizi concorrenti insieme). Opinione.
 - *L'idea:* negozi e clienti usano più servizi. Alla fine la rete più grande resta quella di riferimento; le altre si usano nei momenti di scontento.
-- *Per MyCity:* non si chiedono esclusive. Se una gastronomia sta già su Glovo, va bene.
-- Dobbiamo essere la rete più fitta di botteghe di Piacenza, non l'unica.
+- *Per MyCity:* non si chiedono esclusive. Se una gastronomia sta già su Glovo, va bene. Dobbiamo essere la rete più fitta di botteghe di Piacenza, non l'unica.
 
 **3.5 Un marketplace che dipende da un venditore solo è fragile.**
 - *Da chi:* a16z (concentrazione). Opinione.
@@ -164,10 +160,9 @@ Un effetto di rete c'è quando ogni persona in più rende il servizio più utile
 - È la stessa regola della lista «non costruire»: niente dodici funzioni insieme.
 
 **4.4 La prima risposta a un'idea nuova è «interessante, forse un giorno».**
-- *Da chi:* *Getting Real* («Start With No») e *Shape Up* (capitolo 3). Opinione.
+- *Da chi:* *Getting Real*, capitolo «Start With No». *Shape Up* dice lo stesso nel capitolo 3. Opinione.
 - *L'idea:* non si tiene una lista d'attesa di idee. Quelle importanti tornano da sole, ed è lì che si guardano sul serio.
-- *Per MyCity:* le leve di ricavo mappate (registro `strategia.leve-ricavo-potenziali`) sono una mappa, non una coda di lavoro.
-- Se ne sceglie una o due alla volta.
+- *Per MyCity:* le leve di ricavo mappate sono una mappa, non una coda di lavoro. Se ne sceglie una o due alla volta (registro `strategia.leve-ricavo-potenziali`).
 
 **4.5 Prima si decide quanto tempo vale una cosa, poi la si disegna.**
 - *Da chi:* *Shape Up*, l'«appetito». Opinione dalla pratica interna di 37signals.
