@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-11-28 15:26",
+  "aggiornato": "2026-11-28 15:33",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -59,6 +59,16 @@
           "fino_a": "2026-11-25 18:23"
         }
       ],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "agenzia.analisi-standard",
+      "nome": "L'analisi di mercato di SDG è lo standard",
+      "valore": "L'Analisi di mercato di SDG è lo standard per ogni cliente, come la Gestione social (Nicola, 28/11/2026 verso le 15:50: «è molto molto bella e vorrei che venisse usato come standard questo per tutti; poi va personalizzato in base all'abbonamento e in base al cliente»). La forma è quella dell'analisi che SDG ha fatto per sé: sintesi, numeri chiave con la fonte, il mercato, i concorrenti coi punti forti e deboli, forze-debolezze-opportunità-minacce, i clienti tipo, la presenza online, cosa fare in ordine con la settimana, le fonti. Dall'abbonamento: le parti del rapporto (agenzia.rapporto-imprenditore), quanti concorrenti (3 nel Base, 5 nel Business, 8 nel Premium) e cosa comprende la fascia. Dal cliente: l'analisi all'avvio scritta dall'AD e i profili trovati. Le regole legali del 26/11 restano: niente prezzi, voti, recensioni o nomi di persona; per questo la parte «i prezzi a confronto» di SDG ai clienti non c'è. L'analisi del cliente serve anche a personalizzare gli altri servizi (Nicola: «questa analisi che si fa sul cliente la si usa per personalizzare il servizio»): il piano social mostra «Da dove partiamo» con quello che l'analisi ha visto sui suoi social e sui concorrenti.",
+      "fonte": "chat di Nicola, 2026-11-28 15:50",
+      "aggiornato": "2026-11-28 15:33",
+      "storia": [],
       "caccia": [],
       "esenzioni": []
     },
