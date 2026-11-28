@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-11-28 11:29
+aggiornato: 2026-11-28 13:23
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Perché l'analisi del venditore non trova sito e social: diagnosi fatta, riparazione da scegliere (28/11 13:23).** Nicola ha chiesto alle 13:10 perché la caffetteria di prova (PROVA - Raquel Cafè, Piazza Duomo 23) è uscita «senza sito», quando il sito c'è. Le quattro strade dell'analisi sono andate a vuoto tutte: link Google letto solo per nome e indirizzo, locale assente da OpenStreetMap, sito indovinato fra soli 6 indirizzi, AD che vede solo gli estratti. La quinta strada, le fonti ufficiali, è spenta: nessuna chiave Google su Vercel, Instagram spento su n8n. Stessa cosa al Movida Cafè. Trovati 4 buchi nel codice, uno è che il sito trovato dall'AD non arriva al negozio iscritto. Tocca a Nicola: l'indirizzo del sito del Raquel (serve come prova), la chiave del browser di Google, il via alle riparazioni A e B. Il referto: `consegne/audit/2026-11-28-sito-e-social-non-trovati.md`.
 
 **MyCity senza dipendenti: quattro documenti dicono ancora il contrario, serve la tua scelta su chi fa le consegne (2026-11-28 12:25).** Alle 12:20 Nicola ha detto che MyCity non avrà mai dipendenti: la macchina fa tutto quello che si fa online, i partner commerciali fanno il lavoro fisico. La regola è nel registro dei fatti (`strategia.zero-dipendenti`). Quattro documenti scritti prima dicono il contrario. Il Piano Operativo (riga 122) prepara «la soglia di ordini al giorno oltre cui si assume il primo rider». Rischi & Compliance, alla riga 24, dà come rimedio per i rider l'assunzione subordinata. Lo stesso fa il registro dei rischi alla riga 48. Il quaderno di people-talent (riga 160) porta come esempio buono «il primo coordinatore umano». C'è anche un rischio legale: un rider pagato a consegna e guidato dall'app può essere considerato un dipendente. La direttiva UE sul lavoro tramite piattaforma (2024/2831, termine 2/12/2026 secondo il quaderno di public-policy) rafforza questa presunzione. La strada che tiene la regola è un contratto con un'azienda di consegne partner, che ha i suoi rider, invece di rider singoli guidati da MyCity: va fatta confermare da un avvocato del lavoro. **Tocca a te:** dire se riscrivo i quattro documenti su questa strada. Il Piano Operativo e i rischi sono pagine tue del vault: senza il tuo sì non li tocco.
 
