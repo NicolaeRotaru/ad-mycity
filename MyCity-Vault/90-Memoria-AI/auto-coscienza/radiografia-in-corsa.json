@@ -1,58 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-11-28 12:52",
+  "aggiornato": "2026-11-28 13:51",
   "scansioni": [
-    {
-      "quando": "2026-08-26 07:56",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-826"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/entrate-senza-cancello.mjs": "818e51c076e0",
-        "cervello/prossimo-ar.mjs": "99da0627bbe8"
-      }
-    },
-    {
-      "quando": "2026-08-26 08:34",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-828"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/giro.sh": "67e1a2903444"
-      }
-    },
-    {
-      "quando": "2026-08-26 08:34",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/entrate-senza-cancello.mjs": "013ca53a57ae",
-        "cervello/misura-parziale.mjs": "117d96d07616",
-        "cervello/pota-apprendimento.mjs": "2efe3841808b",
-        "cervello/prossimo-ar.mjs": "049d78082b83",
-        "cervello/tasso-regole.mjs": "d7590497dc44"
-      }
-    },
     {
       "quando": "2026-08-26 08:51",
       "casa": "macchina",
@@ -9075,6 +9024,50 @@
       "nota": "censimento-macchina.mjs: aggiunta solo la voce armonia nel dizionario delle spiegazioni delle skill. Nessuna logica toccata; la suite del cervello resta verde.",
       "file": {
         "cervello/censimento-macchina.mjs": "33fa9a38f7c8"
+      }
+    },
+    {
+      "quando": "2026-11-28 13:51",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenzia/password-dal-link.ts": "62e966941770",
+        "lib/agenzia/preventivo-col-codice.ts": "e92c89540f78",
+        "lib/email/templates.ts": "f69585a6d143"
+      }
+    },
+    {
+      "quando": "2026-11-28 13:51",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/preventivo/[codice]/accetta/route.ts": "a5c3fd47cfeb"
+      }
+    },
+    {
+      "quando": "2026-11-28 13:51",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/preventivo/[codice]/ConfermaAbbonamento.tsx": "76dc4da7bab5"
       }
     }
   ]

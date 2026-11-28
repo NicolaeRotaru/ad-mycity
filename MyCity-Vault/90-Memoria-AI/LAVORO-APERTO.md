@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-11-28 13:25
+aggiornato: 2026-11-28 13:54
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Nel link del preventivo il titolare sceglie anche la password: aspetta la tua firma (28/11 13:54).** Prima, dopo il pulsante dell'email, che vale una volta sola, il titolare non poteva più entrare: «Accedi» chiedeva una password che non aveva mai scelto. Adesso la sceglie sotto l'email, di almeno 8 caratteri. Due collaudatori hanno detto che regge, e i tre difetti piccoli che hanno trovato sono corretti. Tocca a Nicola: valutare e unire la mycity#376. Chi ha accettato prima, cioè «PROVA SDG» e l'account di prova delle 10:19, la prima volta entra con «Password dimenticata?». Resta da provare su un telefono vero.
 
 **Il riquadro anti-robot del sito è quello di prova: non ferma nessun robot (28/11 13:25).** Alle 13:18 Nicola, mentre iscriveva un altro bar, ha fotografato la pagina di accesso. Sotto il riquadro di Cloudflare c'è la scritta rossa «Solo per test. Se visibile, segnalarlo al proprietario del sito». Cloudflare la mostra solo con le chiavi di prova, che lasciano passare tutti. Le iscrizioni di oggi sono riuscite, quindi anche la chiave segreta è di prova. Il freno contro chi prova mille password, o crea account a raffica, non c'è. Tocca a Nicola: su Cloudflare crea il riquadro per mycity-marketplace.com, poi su Vercel sostituisce le due chiavi e rilancia il sito. Le chiavi sono su Vercel dal 7/9. Nella stessa foto: il pulsante «Accedi o registrati» della pagina Vendi porta all'accesso, non alla registrazione. Chi iscrive un'attività nuova deve toccare «Registrati» in fondo. Riparazione piccola, proposta e non ancora fatta.
 
