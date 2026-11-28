@@ -206,15 +206,15 @@ Se un domani li vende direttamente al fornaio, MyCity diventa sostituibile. Il c
 Prima le proposte che si vedono in cassa prima. Le cinque domande sono quelle di `CONTESTO_BUSINESS.md`.
 
 1. 🟢 **Annotare ogni passo fatto a mano sull'ordine di Pane Quotidiano**, col tempo che costa: telefonata, conferma, consegna, bonifico.
-   Cinque domande: non chiede abitudini nuove; serve al forno; nessun paletto rotto; toglie fatica a Nicola. In cassa arriva solo di riflesso, con più tempo per vendere.
+   Cinque domande: nessuna abitudine nuova. Serve al forno. Non rompe paletti. Toglie fatica a Nicola. In cassa arriva solo di riflesso, con più tempo per vendere.
 2. 🟢 **Controllare che i prezzi sul sito siano uguali a quelli al banco**, prodotto per prodotto, in sola lettura.
-   Cinque domande: protegge l'abitudine di comprare online; serve al forno; nessun paletto rotto; zero fatica; un prezzo più alto online blocca gli ordini subito.
+   Cinque domande: protegge l'abitudine di comprare online. Serve al forno. Non rompe paletti. Non costa fatica. Un prezzo più alto online blocca gli ordini subito.
 3. 🟢 la mappa, 🔴 la scelta. **Mappare le botteghe che completano Pane Quotidiano** nelle vie vicine: macelleria, frutta e verdura, gastronomia.
-   Concentrare lì le vendite è una scelta di Nicola, perché chiude altre porte per un po'. Cinque domande: carrello pieno con un ordine solo; fresco; nessun paletto rotto; meno strada per le consegne; più ordini per consegna.
+   Concentrare lì le vendite è una scelta di Nicola, perché chiude altre porte per un po'. Cinque domande: il carrello si riempie con un ordine solo. Serve al fresco. Non rompe paletti. Le consegne fanno meno strada.
 4. 🟢 **Due sentinelle in sola lettura:** la quota del primo negozio sul venduto, e i clienti che ordinano una volta e non tornano.
-   Cinque domande: misura riacquisto e rischio, non aggiunge funzioni; zero fatica per chiunque; segnala presto chi sta passando al telefono.
-5. 🔴 **Primi clienti uno a uno dal banco, senza lancio.** Preparo il testo del cartello e del biglietto nel sacchetto; li usa il forno, se Nicola e il fornaio dicono sì.
-   Cinque domande: sfrutta l'abitudine di passare dal forno; nessun paletto rotto; poca fatica al banco; i primi ordini si contano entro due settimane dall'avvio dei pagamenti.
+   Cinque domande: misura riacquisto e rischio senza aggiungere funzioni. Non costa fatica a nessuno. Segnala presto chi sta passando al telefono.
+5. 🔴 **Primi clienti uno a uno dal banco, senza lancio.** Preparo il testo del cartello e del biglietto nel sacchetto. Li usa il forno, se Nicola e il fornaio dicono sì.
+   Cinque domande: sfrutta l'abitudine di passare dal forno. Non rompe paletti. Costa poca fatica al banco. I primi ordini si contano entro due settimane dall'avvio dei pagamenti.
 6. 🔴 **Partnership di crescita con un tetto.** Ogni accordo con associazioni o enti parte con una tesi scritta e un tetto di tempo, per esempio sei settimane.
    Il metro è il numero di negozi firmati. A tetto scaduto si ferma e si ripensa. Cinque domande: se non porta negozi in cassa nel tetto, non passa la quinta.
 7. 🔴 **Contratti coi partner corti, a prestazione, con una riga sul rapporto col negozio.** Vale per consegne e agenzia.
@@ -222,7 +222,7 @@ Prima le proposte che si vedono in cassa prima. Le cinque domande sono quelle di
 8. 🟡 **Tetto di tempo e interruttore su ogni scommessa aperta** nella pagina del lavoro aperto.
    È una modifica alla macchina: vale con la firma di Nicola. Cinque domande: non tocca negozi né cittadini; ferma i lavori che non arrivano in cassa.
 9. 🟢 **Una frase per il senior vendite:** «L'abbonamento ti porta clienti e recensioni anche nel mese in cui il sito non ti porta ordini». Resta bozza finché vendite non la prova.
-   Cinque domande: risponde alla diffidenza del bottegaio; nessun paletto rotto; non promette incassi dal marketplace che oggi non ci sono.
+   Cinque domande: risponde alla diffidenza del bottegaio. Non rompe paletti. Non promette incassi dal marketplace che oggi non ci sono.
 
 ## Regole proposte per il quaderno del senior
 Testo pronto per il KIT di corporate-strategy. Non l'ho incollato: lo decide Nicola, perché cambia la macchina.
@@ -234,14 +234,14 @@ Testo pronto per il KIT di corporate-strategy. Non l'ho incollato: lo decide Nic
 > 4. Niente difesa dichiarata senza dire quale delle quattro è: rete, scala, marchio o stare dentro il lavoro del negozio. E perché chi ha dieci volte i nostri soldi non la copia in un mese.
 > 5. Ogni funzione che mette cliente e negozio in contatto diretto scrive cosa resta, dopo, che il telefono non dà.
 > 6. Prezzo sul sito più alto che al banco: è un allarme di strategia, non un dettaglio. Si segnala nel giro.
-> 7. Prima di un partner, tre domande: si può non farlo? Lo fa la macchina? Solo dopo, partner a prestazione con contratto corto. Il rapporto col negozio resta nostro.
-> 8. Partnership di crescita: tesi scritta prima, tetto di tempo, metro in negozi firmati. A tetto scaduto si ferma.
+> 7. Ordine fisso per ogni lavoro nuovo: eliminarlo, poi darlo alla macchina, poi a un partner a prestazione con contratto corto. Il rapporto col negozio resta nostro.
+> 8. Partnership di crescita: tesi scritta prima, tetto di tempo, metro in negozi firmati. Finito il tempo senza firme, si chiude.
 > 9. Si automatizza un passo solo dopo averlo fatto a mano abbastanza da saperlo a memoria. Si parte dal passo che costa più tempo.
 > 10. Niente grandi lanci. La crescita si conta in clienti che tornano, uno per uno.
 
 ## Cosa non fa per noi
 - **Pagare un lato perché entri** (Uber con gli autisti, ClassPass con le palestre, NFX tattica 3). Non abbiamo capitale. E un negozio pagato per entrare esce quando smetti di pagarlo.
-- **Gonfiare la vetrina con negozi presi dal web** (Yelp e Indeed, tattica 4) **o con attività finta** (Reddit, il programma di PayPal che fingeva acquisti, tattica 4A).
+- **Gonfiare la vetrina con negozi presi dal web o con attività finta.** Yelp e Indeed l'hanno fatto con la tattica 4. Reddit e PayPal con la 4A.
   Metteremmo in mostra negozi che non hanno detto sì. Rompe la fiducia, che è la nostra difesa, e la regola di non inventare negozi.
 - **Gettoni o premi in una moneta nostra** (tattica 19). È la «moneta alternativa all'euro» della lista da non costruire mai.
 - **Accesso esclusivo e paura di restare fuori** (tattica 15). Lo dice NFX stessa: quasi non funziona.
@@ -291,5 +291,5 @@ Viste solo nei risultati di ricerca (non lette):
 13. Bill Gurley, «A Rake Too Far», 2013 — https://abovethecrowd.com/2013/04/18/a-rake-too-far/
 14. Lenny Rachitsky, «How to kickstart and scale a marketplace business» — https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace
 15. Zhu e Iansiti, «Why Some Platforms Thrive and Others Don't», HBR 2019 — https://oreilly.com/library/view/hbrs-10-must/9781633699892/Text/ch08.html
-16. Biblioteca di Y Combinator, «Do things that don't scale» e «How to Get Your First 10 Customers» — https://www.ycombinator.com/library/96-do-things-that-don-t-scale e https://www.ycombinator.com/library/SF-how-to-get-your-first-10-customers
+16. Biblioteca di Y Combinator, «Do things that don't scale» — https://www.ycombinator.com/library/96-do-things-that-don-t-scale
 17. Discussione su Hacker News sull'avvio di un marketplace — https://news.ycombinator.com/item?id=21591002

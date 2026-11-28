@@ -45,7 +45,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
 - L'idea: la direttiva (articolo 3) parla degli «intermediari», cioè le aziende che stanno fra piattaforma e lavoratore.
   Chi lavora tramite un intermediario ha le stesse tutele di chi lavora con la piattaforma. Il decreto italiano applica a
   quel rapporto le regole della somministrazione di lavoro, oppure la responsabilità solidale dell'appalto.
-- Da chi: direttiva 2024/2831 art. 3; D.Lgs. 208/2026 art. 3 lettera e) (riassunto da Lavorosì e Lavori Pubblici).
+- Da chi: direttiva 2024/2831 art. 3; D.Lgs. 208/2026 art. 3 lettera e) (riassunto da Lavorosì).
 - Solidità: norma. Il decreto esclude dalla definizione di intermediario chi fornisce solo servizi accessori,
   come contabilità, pubblicità o veicoli.
 - Per MyCity: il confine si traccia su **cosa passiamo al partner**. Esempio giusto: «Ritira da Pane Quotidiano, porta
@@ -82,7 +82,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
 - L'idea: a fine maggio 2020 il Tribunale di Milano ha messo Uber Italy in amministrazione giudiziaria. Il motivo: aveva
   agevolato, anche solo per non aver controllato, lo sfruttamento dei rider da parte di due società di logistica
   che li gestivano per lei. La misura è stata revocata dopo circa nove mesi, quando Uber ha messo in piedi controlli veri.
-- Da chi: Tribunale di Milano, sezione misure di prevenzione (schede di Sistema Penale, Open, Domani).
+- Da chi: Tribunale di Milano, sezione misure di prevenzione (schede di Sistema Penale e Domani).
 - Solidità: fatto giudiziario; la lezione che ne traggo è un'interpretazione.
 - Per MyCity: il contratto non basta, bisogna anche guardare. Una volta al mese: DURC, prova degli stipendi, una domanda
   diretta al partner su orari e paga dei rider. Tutto archiviato, così possiamo dimostrare di aver controllato.
@@ -91,7 +91,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
 - L'idea: chi consegna in città, in bici o in moto, per una piattaforma che fissa il compenso e il modo di lavorare ha
   tutele minime per legge. Contratto scritto, assicurazione INAIL pagata dal committente, e niente paga a consegna
   se manca un contratto collettivo: serve un minimo orario.
-- Da chi: D.Lgs. 81/2015, articoli 47-bis, 47-quater e 47-septies (slide INAIL della dott.ssa Villanova, Leggeinchiaro).
+- Da chi: D.Lgs. 81/2015, articoli 47-bis, 47-quater e 47-septies (slide INAIL della dott.ssa Villanova).
 - Solidità: norma (testo non riletto qui: Normattiva era irraggiungibile, vedi in fondo).
 - Per MyCity: nel registro ci sono «il fattorino prende 3 euro per il giro» e «il primo fattorino esterno consegna solo
   dopo la posizione INAIL». Va bene finché il fattorino è Nicola, che è il proprietario. Per una persona esterna pagata
@@ -140,7 +140,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
 **11. Dal 19 giugno 2026 serve il «pulsante di recesso» per i prodotti che lo prevedono.**
 - L'idea: chi vende online a consumatori deve offrire una funzione per recedere in pochi clic, con ricevuta automatica.
   Vale anche per i marketplace. Senza il pulsante si rischia una pratica commerciale scorretta, con sanzioni AGCM.
-- Da chi: nuovo articolo 54-bis del Codice del Consumo (D.Lgs. 209/2025, direttiva 2023/2673); Fieldfisher, CMS.
+- Da chi: nuovo articolo 54-bis del Codice del Consumo (D.Lgs. 209/2025, direttiva 2023/2673); commento di Fieldfisher.
 - Solidità: norma (letta tramite commenti di studi legali).
 - Per MyCity: per il pane non cambia nulla. Ma basta un prodotto non deperibile in vendita e il pulsante serve.
   Non ho controllato se il sito lo ha.
@@ -266,13 +266,13 @@ Testo pronto per `MyCity-Vault/07-Agenti/kit/legale-privacy-KIT.md`. NON incolla
 - **Il sito non l'ho guardato:** non so se ha pulsante di recesso, campo allergeni, modulo di segnalazione DSA.
 - **Non ho verificato** se a una consegna in auto o furgone si applicano anche le regole dell'autotrasporto merci per
   conto terzi (articolo 83-bis del D.L. 112/2008). La sentenza della Cassazione 1663/2020 (Foodora) la cito a memoria.
-- **Conto delle letture:** 19 ricerche web e 2 pagine lette per intero, entrambe su garanteprivacy.it. Più 6 tentativi
-  falliti su EUR-Lex, Normattiva e il PDF del decreto.
+- **Conto delle letture:** 19 ricerche web e 2 pagine aperte su garanteprivacy.it: il comunicato Foodinho, letto per
+  intero, e la pagina del GDPR, che era solo un indice. Più 6 tentativi falliti su EUR-Lex, Normattiva e il PDF del decreto.
 
 ## Fonti
 Legenda: **letta** = pagina aperta e letta; **vista** = solo il riassunto nei risultati di ricerca.
 1. Garante privacy, «Rider, no all'algoritmo incontestabile», 22/11/2024 — **letta** — https://www.garanteprivacy.it/garante/doc.jsp?ID=10074840
-2. Garante privacy, pagina del Regolamento UE 2016/679 (indice) — **letta** — https://www.garanteprivacy.it/regolamentoue/
+2. Università di Oxford, progetto «The algorithmic boss» di Adams-Prassl — vista — https://www.law.ox.ac.uk/law-and-ai/algorithmic-boss
 3. Ministero del Lavoro, «Lavoro su piattaforme, recepita la direttiva UE» — vista — https://lavoro.gov.it/notizie/pagine/lavoro-su-piattaforme-recepita-la-direttiva-ue
 4. Ministero del Lavoro, «Direttiva lavoro su piattaforme, approvato il Dlgs di recepimento» — vista — https://www.lavoro.gov.it/notizie/pagine/direttiva-lavoro-su-piattaforme-approvato-il-dlgs-di-recepimento
 5. Altalex, «Lavoro su piattaforme digitali: in G.U. il D.Lgs. 208/2026», 17/11/2026 — vista — https://www.altalex.com/documents/2026/11/17/lavoro-piattaforme-digitali-g-u-d-lgs-208-2026
