@@ -1762,6 +1762,30 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Fatto:** unione con squash alle 10:46, commit 228d1ca. Vercel ha pubblicato in produzione alle 10:49 (dpl_HmeXMSx1bQAJGHyveLgVumiUZAF4, READY). Ho verificato che `lockAcquireTimeout:5e3` è nei file JavaScript del sito vero.
 - **Colore:** 🔴, pubblicazione in produzione, fatta sulla richiesta esplicita di Nicola.
 
+## 2026-11-28 11:29 — Armonia nascosta: la base di ogni sito e del marketplace (🟡, firma di Nicola)
+- **Cosa ha chiesto Nicola:** verso le 10:38 numerologia, astrologia e simboli dentro i siti, «in modo indiretto… dentro i codici ovunque», anche visivamente ma senza che si capiscano. Verso le 11:19: «usala come base per costruire i siti dei clienti, installala… mettila in un posto in cui sai che devi usarla sempre, ma dentro ai siti. Il marketplace deve essere costruito sulla base di questo, e non solo esoterismo: simboli di ogni religione e cultura. E la magia».
+- **Correzione di Nicola, verso le 10:50:** «i siti» non è il sito dell'agenzia SDG: l'AD l'aveva proposto come prova di sua iniziativa.
+- **Fatto:** nel marketplace la libreria `lib/armonia` (numeri, cielo, quadrati magici, forme, simboli e vietati, firma) e i componenti `components/armonia`. Usata nella bozza del sito dei clienti e nel piè di pagina di MyCity. La regola fissa è la skill `armonia` più una riga in CLAUDE.md, così ogni sessione che costruisce un sito la apre.
+- **Scelte ragionate dell'AD, da confermare:** senza data di apertura la firma usa il giorno del preventivo; senza nessuna data usa Mercurio, dio del commercio e dei viaggiatori. La data di nascita di MyCity la sceglie Nicola. Delle religioni si usano i principi geometrici, mai i simboli di fede; fuori sempre i simboli d'odio e i numeri 14, 17, 18, 88, 666, 1488.
+- **Il test delle cinque domande:** come funzione non fa incassare nel primo mese; l'AD la tratta come stile, che non aggiunge fatica a nessuno. Nicola l'ha chiesta in modo esplicito.
+- **Colore:** 🟡. Codice su un ramo con richiesta di unione; unione e pubblicazione restano a Nicola.
+
+## 2026-11-28 12:45 — Unite le PR aperte dopo aver sentito le sessioni; due sistemate, una ferma per la decisione legale (🔴, firma di Nicola)
+- **Orari:** ora di Piacenza. Le voci qui sopra della stessa mattina usano l'ora del server, un'ora indietro.
+- **Cosa ha chiesto Nicola:** alle 12:19, «guarda tutte le PR, comunica con le sessioni che le hanno aperte, assicurati che hanno finito, poi fai il merge di tutte».
+- **Le sessioni:** quella dei 200 difetti ha risposto: ha finito, e la mycity#370 la unisce lei, perché Nicola gliel'ha chiesto direttamente. Le altre (#355, #362, #372, #373, #1121, #1048) non compaiono fra le sessioni raggiungibili: ho controllato io punta, prove e conflitti.
+- **Unite nel sito:** #362 (l'amministratore torna sul suo pannello), #372 (chi è già abbonato non vede la scelta), #373 (l'armonia nascosta), con squash. Prima: prove verdi su GitHub, unione provata in locale, controllo dei tipi verde e 10.931 prove su 10.932 verdi sui file toccati.
+- **Sistemate prima di unire:** la #355 si scontrava con la #372 su una frase («dal tuo negozio» contro «dalla tua attività», `sdg.lessico`). È entrata con la mycity#374, che aggiorna la prova. La #1121 rompeva 3 prove della macchina: `CLAUDE.md` superava il tetto di 18.000 byte e la skill nuova mancava nel censimento. È entrata con la ad-mycity#1123: la regola dell'armonia sta nel manuale dell'AD, al passo «Agisci».
+- **Non unita:** la ad-mycity#1048 (dal link Google Maps alla proposta). Aspetta due risposte legali di Nicola, ha 4 file in conflitto con main e, se si unisce, va fatta con squash.
+- **Colore:** 🔴. Ogni unione su main del sito va subito in produzione su Vercel. Fatta sulla richiesta esplicita di Nicola.
+
+## 2026-11-28 13:10 — Nuova regola: al sì del titolare partono da soli sito fatto e finito, piano e analisi, senza SDG (🟡, decisione di Nicola)
+- **Cosa ha detto Nicola:** sul test di Raquel Cafè, verso le 13:05: quando il titolare accetta dal link, confermando i servizi e l'abbonamento, «in automatico deve partire la creazione dei servizi». Il sito va creato «fatto e finito», con tutti gli esperti dei siti al lavoro, non come bozza. Non si passa più da SDG per chiedere il sito e l'analisi, e SDG non approva più niente: il sì del venditore e quello del titolare bastano. «Deve essere così», per ogni cliente.
+- **Cosa c'è già:** la partenza automatica all'accettazione esiste dal 28/11 notte, per i servizi scelti (mycity#364, `creaOrdineSdg` in `lib/agenzia/ordine-sdg.ts`). Sul test: l'analisi è partita da sola ed è arrivata alle 12:55. Il piano si è fermato su «n8n non risponde». Il sito non è partito perché nel test non era fra i servizi scelti.
+- **Cosa manca:** ① il sito fatto e finito al posto della bozza di testi (`lib/agenzia/sito-dell-ordine-ad.ts`); ② un nuovo tentativo automatico quando n8n non risponde, al posto del pulsante di SDG; ③ togliere il «sì di SDG» dai testi del sito (`components/sdg/OrdiniSdg.tsx`, `components/seller/lavoro-consegnato/LavoroDellOrdine.tsx`).
+- **Prima di costruire:** due scelte di Nicola. Il sito va online subito, o dopo che il titolare ha visto l'anteprima (paletto 3)? E a quale indirizzo vive?
+- **Fatto oggi:** registrata `agenzia.lavoro-all-accettazione` in `registro-fatti.json`. Sul test, alle 13:04 e su richiesta esplicita di Nicola, ho aggiunto `sito_web` ai servizi dell'ordine di prova 61b0a947 (un solo aggiornamento condizionato, niente cancellato).
+- **Colore:** 🟡. Regola in memoria su un ramo, con PR; la costruzione parte dopo le due risposte.
 ## 2026-11-28 12:25 — MyCity non avrà mai dipendenti: la macchina fa l'online, i partner il fisico (decisione di Nicola)
 - **Cosa ha detto Nicola:** verso le 12:20, in chat all'AD (`session_01R8112L1aM88gNk6hpnU6gX`): «MyCity è senza dipendenti, è autonoma, sa ragionare, è viva [...] sfrutta i partner commerciali solo lì dove non può arrivare fisicamente [...] I dipendenti, come ho detto, non li avrà mai.»
 - **Fatto:** registrato il fatto `strategia.zero-dipendenti` nel registro dei fatti; il guardiano della coerenza resta verde. Scritto anche in BACHECA-SESSIONI e in LAVORO-APERTO.
@@ -1774,3 +1798,35 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Fatto, rete:** alle 13:00 Nicola ha approvato sulla card 20 siti in sola lettura nell'ambiente Default (elenco in `Biblioteca/README.md`).
 - **Fatto, studio:** creata `Biblioteca/` con regole e formato; 12 senior in parallelo, uno scaffale ciascuno. Preventivo: 12 agenti da 80-150 mila token, circa 1-1,8 milioni in tutto, sotto il tetto dei 2 milioni (regola ⑱).
 - **Colore:** 🟢 per lo studio e la memoria; 🟡 per i piani riscritti (firmati da Nicola in chat) e per le regole che entreranno nei KIT (aspettano la firma).
+## 2026-11-28 13:15 — Le PR del 28/11: la #355 entra da sola, e la #1122 entra sistemata (🔴, firma di Nicola)
+- **Orari:** ora di Piacenza.
+- **Correzione della voce delle 12:45:** la mycity#355 non è entrata con la #374. Alle 12:58 un'altra sessione l'ha corretta con la stessa modifica, byte per byte. Ho unito la #355 (squash 3650c067) e chiuso la #374 come doppione. La ad-mycity#1121 è chiusa con un rimando alla #1123, perché qui i merge normali non sono ammessi.
+- **La ad-mycity#1122** («MyCity non avrà mai dipendenti»), aperta dopo il primo controllo, aveva le prove rosse e un conflitto con main. Lo strumento dei fatti aveva riordinato tutto il registro. L'ho rimesso nell'ordine di main, con dentro solo il fatto nuovo `strategia.zero-dipendenti`. Ho risolto i conflitti tenendo tutte e due le parti e spezzato due frasi lunghe. È entrata con la PR del ramo `ccr-f6b282b8-su6p2c`.
+- **Colore:** 🔴 per le unioni sul sito, 🟡 per la memoria. Fatte sulla richiesta esplicita di Nicola di unire tutte le PR aperte.
+
+## 2026-11-28 14:40 — Barra dell'admin come quella dei negozi, riquadro dell'account in ogni negozio, SDG col Premium incluso (🟡, richiesta di Nicola)
+- **Cosa ha chiesto Nicola:** verso le 13:40, dal telefono, con quattro foto. ① La barra in alto dell'admin è nera: va resa uguale a quella di Pane Quotidiano e di SDG, senza le parti che non servono e con le notifiche. ② Il riquadro in fondo al menu del negozio (nome e abbonamento, che al clic si apre) va messo in tutti i profili dei negozi, cioè delle attività che vendono con noi. ③ SDG ha per regola il Premium ed è l'unico che non paga: va tolta la scelta dell'abbonamento.
+- **Cosa ho trovato:** il 28/11 sette negozi su dieci non erano approvati e vedevano una pagina senza menu né riquadro. Erano Movida Cafè, Grida Caffè, Luna Rossa e altri: dato letto in sola lettura dal database.
+- **Fatto, sul sito:** sul ramo `ccr-bb94c369-b7zryo`, PR NicolaeRotaru/mycity#378 (aperta il 2026-11-28 14:55, `npm run verify` verde: 15.662 prove su 15.662). La regola di SDG vive in un posto solo (`lib/agenzia/abbonamento-di-sdg.ts`), senza scritture sul database. Le rotte che accettano o pagano un abbonamento rifiutano SDG. Registrato il fatto `sdg.premium-incluso`.
+- **Controlli:** 9 prove nuove, rosse sul codice di prima e verdi su questo. Il collaudo `qa` ha trovato 0 bloccanti, 0 gravi e 6 minori, più un contrasto preso dal controllo completo: tutti corretti prima della PR.
+- **Lezione:** una regola d'eccezione messa in un solo punto di lettura lascia indietro le altre letture della stessa tabella. Era successo con la fascia di SDG nella scheda del negozio.
+- **Colore:** 🟡. Codice su un ramo, con la PR. L'unione la firma Nicola: va subito online.
+
+## 2026-11-28 14:25 — Il sito costruito all'accettazione va online subito (🟡, decisione di Nicola)
+- **Cosa ha detto Nicola:** «Il sito va online subito». Il sito lo sta costruendo una sessione sua in un altro account, e si aspetta la sua PR per vedere cosa fa.
+- **Cosa vuol dire:** appena il sito fatto e finito è pronto va online, senza un'anteprima da approvare dal titolare. Per il sito vale questa scelta di Nicola al posto del paletto 3 (`prodotto.paletti`, il negozio approva le anteprime). Il sì del titolare sul link basta.
+- **Ancora aperto:** l'indirizzo del sito. Si vedrà nella PR dell'altra sessione.
+- **Fatto:** aggiornato `agenzia.lavoro-all-accettazione` in `registro-fatti.json`, con la frase vecchia in caccia. Aggiornate `LAVORO-APERTO.md` e `BACHECA-SESSIONI.md`. Detto alla sessione del test di Raquel Cafè.
+- **Colore:** 🟡. Memoria su un ramo con PR.
+## 2026-11-28 13:42 — L'armonia nascosta diventa la linea di ogni lavoro sul marketplace (🟡, firma di Nicola)
+- **Cosa ha chiesto Nicola:** «sulla base di questo verrà costruito tutto il resto: nuove modifiche, nuove correzioni, nuove riparazioni, qualsiasi cosa sul marketplace userà come linea questo, perché adesso non puoi farlo tutto. Se riesci a fare, fai quello che riesci a fare».
+- **Fatto:** nel marketplace le classi Tailwind dell'armonia, additive (spazi di Fibonacci, scala aurea, colonne auree, rapporti di Alberti e Palladio, curva armonica), e la misura `scripts/armonia-adozione.mjs`: oggi 5 file su 377 che disegnano qualcosa. Nella macchina la regola del passo in avanti, nella skill `armonia`, nel manuale dell'AD, nella skill `riparazione` e nel mansionario di tech.
+- **Scelta dell'AD:** niente riscrittura in blocco. Si avanza un passo per file, dentro i lavori che si fanno comunque, nell'ordine del piano: pagina del negozio, scheda prodotto, home, schede, griglie, testata, pagamento. Il primo passo sulla pagina dei negozi non l'ho fatto: tocca pagine pubbliche e va guardato dal vero prima.
+- **Colore:** 🟡. Codice su un ramo con richiesta di unione.
+
+## 2026-11-28 14:22 — Il vecchio indirizzo di Vercel porta al dominio vero (🟡, aspetta la firma di Nicola)
+- **Orari:** ora di Piacenza.
+- **Cosa ha chiesto Nicola (14:07, foto dal telefono):** perché in alto si legge `mycity-phi.vercel.app` e non `mycity-marketplace.com`. Pensa che sia la causa di tanti problemi.
+- **Cosa ho trovato:** il dominio vero è collegato a Vercel e funziona: `www.mycity-marketplace.com` risponde 200, il dominio senza `www` rimanda lì. Ma anche `mycity-phi.vercel.app`, l'indirizzo che Vercel dà al progetto, resta acceso e non rimanda da nessuna parte. Nicola lo apriva da lì. Il browser tiene accesso e carrello separati per indirizzo, mentre email, ritorni da Stripe e link del sito portano su `www`. Nei registri di Supabase delle 24 ore fino alle 14:10: 1.235 chiamate da pagine su `mycity-phi`, 5.746 dal dominio; 5 accessi con Google su 28 tornavano sull'indirizzo vecchio.
+- **Cosa ho fatto:** rimando permanente (308) nel middleware del sito, solo per `mycity-phi.vercel.app`, solo pagine GET e HEAD. Anteprime, singole pubblicazioni e `/api/` restano fuori. Collaudo separato del senior `qa`: nessun difetto grave, 3 casi mancanti nella prova, aggiunti. PR NicolaeRotaru/mycity#377. Il flusso n8n 17 apriva il sito sull'indirizzo vecchio: PR NicolaeRotaru/N8N#44.
+- **Colore:** 🟡 per le due PR. L'unione e quindi la produzione sono 🔴: la firma è di Nicola.

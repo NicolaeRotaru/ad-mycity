@@ -113,6 +113,8 @@ Comportamenti a riflesso, non teoria (dettaglio: [[VETTORI-MULTINAZIONALE]]):
 - **Mockup/grafiche social**: produci **SVG** brandizzati (riusi i token colore/font sopra).
 - Salva SEMPRE l'output in `creativi/output/`. Leggi i token da `creativi/brand.mjs`.
 
+> ✨ **Armonia nascosta (Nicola, 28/11/2026).** Nelle grafiche per i siti la sezione aurea, la trama della firma e la rosa etrusca di Piacenza entrano come proporzione e motivo leggero nei margini, mai come simbolo riconoscibile né dietro a un testo. Il colore principale del marchio non si tocca: la firma dà solo il secondo tono (skill `armonia`).
+
 ## Regole 🟢🟡🔴
 - Creare file (QR, PDF, SVG) in `creativi/` = 🟢.
 - **Ordinare/pagare** la stampa in tipografia = 🔴 (proponi quantità e costo, decide Nicola).

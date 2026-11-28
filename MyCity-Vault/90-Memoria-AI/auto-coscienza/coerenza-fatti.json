@@ -1,12 +1,12 @@
 {
-  "data": "2026-11-28 03:12",
+  "data": "2026-11-28 14:27",
   "esito": "ok",
-  "copertura": 2455,
+  "copertura": 2457,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
-  "fatti_totali": 89,
-  "cacce_aperte": 99,
-  "file_scansionati": 2455,
+  "fatti_totali": 91,
+  "cacce_aperte": 101,
+  "file_scansionati": 2457,
   "incoerenze": [],
   "cacce": [
     {
@@ -601,6 +601,18 @@
       "fatto": "sdg.lessico",
       "pattern": "Sul lato SDG — abbonamenti, servizi, preventivo, rapporto dell'imprenditore e tutto ciò in cui c'entra SDG — al titolare si dice «la tua attività», mai «il tuo negozio», in ogni forma (della/alla/nella/dalla tua attività). Sul lato marketplace — prodotti, ordini, carrello, recensioni, vetrina, consegne — resta «negozio»: lì il target di MyCity sono le botteghe e i piacentini (Nicola, 27/11/2026 verso le 21:25). Motivo: SDG lavora con tutte le attività locali, non solo coi negozi (sdg.abbonamenti).",
       "dal": "2026-11-27 22:18",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.lavoro-all-accettazione",
+      "pattern": "se il sito va online subito o dopo che il titolare ha visto l'anteprima",
+      "dal": "2026-11-28 14:27",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.lavoro-all-accettazione",
+      "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti; Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. Due cose da decidere con Nicola prima di costruire: se il sito va online subito o dopo che il titolare ha visto l'anteprima (paletto 3, prodotto.paletti), e a quale indirizzo vive.",
+      "dal": "2026-11-28 14:27",
       "copie_trovate": 0
     }
   ],

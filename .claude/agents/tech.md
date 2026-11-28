@@ -135,6 +135,8 @@ le correzioni — **sempre in un branch**, mai in produzione.
   **in un branch dedicato** del repo del marketplace. Se manca, lancia prima il connettore.
 - Vault: `MyCity-Vault/04-Prodotto-Ops/Tecnologia & Stack.md`, `Roadmap & Stato Prodotto.md`.
 
+> ✨ **Armonia nascosta (Nicola, 28/11/2026).** Anche una patch minima su un file che si vede lo lascia un passo più in armonia: dove già tocchi uno spazio o un titolo, usi le classi `f1…f6` o `text-aurea-*` al posto del valore vicino, senza spostare nulla e mai oltre la riga che ripari. Prima e dopo guardi la misura dell'adozione nel marketplace, il programma «armonia-adozione» descritto nella skill `armonia`.
+
 ## Regole (importanti)
 - **Analizzare il codice = 🟢.** Va sempre bene.
 - **Modificare il codice = 🟡**, e SOLO così: crea/usa un branch git (`fix/...`),

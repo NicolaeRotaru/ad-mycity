@@ -31,6 +31,24 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🟡 #276 — Dimmi il sito del Raquel Cafè e scegli se ripariamo l'analisi che non trova i siti · ⏳ accodata 2026-11-28 13:23 · @ad
+
+**Stato:** ⏳ in attesa di Nicola.
+
+**In parole semplici.** Il venditore incolla il link Google di un'attività e la macchina prepara la scheda da portare in negozio. Per la caffetteria di prova, Raquel Cafè in Piazza Duomo 23, la scheda ha scritto «sito: nessuno». Il sito invece c'è. L'analisi ha quattro modi per trovarlo, e qui sono andati a vuoto tutti e quattro. Il quinto modo, le fonti ufficiali di Google e Instagram, è spento perché mancano le chiavi.
+Esempio vero: stamattina alle 10:02 e alle 10:04 la scheda del Raquel ha scritto «Instagram: non trovato». Alle 13:05 è successo lo stesso al Movida Cafè, il secondo bar di prova.
+
+**Cosa cambia per te.** Oggi ogni attività che non sta sulla mappa libera esce «senza sito», anche quando il sito c'è. Così la scheda consiglia l'abbonamento sbagliato. E la bozza del sito nasce senza telefono, email e profili veri del locale.
+
+**Cosa devi fare tu.** Tre cose, in ordine di importanza. Prima: scrivi all'AD l'indirizzo del sito del Raquel, e il profilo Instagram se lo conosci. Serve come prova per collaudare la riparazione. Seconda: metti la chiave del browser di Google su Vercel, nel progetto del sito. Il riquadro Google si accende da solo e il venditore vede il bottone del sito. Terza: scrivi «ok 276» se vuoi le riparazioni A e B del referto.
+
+**Cosa non ho verificato.** Il sito vero del Raquel non l'ha trovato nemmeno l'AD: 14 ricerche sul web, e nessuna delle 14 lo mostra. Una guida di viaggio cita il profilo @raquel_cafe23, ma da qui Instagram è chiuso dalla rete. Non so se è il profilo giusto.
+
+Cosa cambia: la scheda del venditore trova il sito e i profili che ci sono, e consiglia l'abbonamento giusto.
+Se va bene: l'AD apre due richieste di unione, una nel sito e una in n8n. Le collauda sul sito del Raquel che gli scrivi tu.
+
+Dettagli: referto `consegne/audit/2026-11-28-sito-e-social-non-trovati.md` (ad-mycity#1126). Riparazione A nel sito: `lib/agenti/sito.ts`, campo facoltativo «Sito o Instagram» nella pagina del venditore, passaggio del sito trovato dall'AD a `app/api/agente/aggiungi/route.ts`. Riparazione B: passo «pagine da leggere» nel flusso 14 di n8n. La chiave è `NEXT_PUBLIC_GOOGLE_MAPS_CHIAVE`, limitata al dominio. Instagram con l'API di Meta resta 🔴 a parte.
+
 ### 🟡 #275 — Guarda quanto del limite settimanale hai usato, prima di far ripartire la campagna dei 200 · ⏳ accodata 2026-11-27 06:21 · @ad
 
 **Stato:** ⏳ in attesa.

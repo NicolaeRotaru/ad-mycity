@@ -1,207 +1,7 @@
 {
-  "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. Lo legge cervello/radiografia-in-corsa.mjs, che è cablato nel cancello del lotto.",
-  "aggiornato": "2026-11-28 01:21",
+  "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
+  "aggiornato": "2026-11-28 14:31",
   "scansioni": [
-    {
-      "quando": "2026-08-25 20:35",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-822"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/lib-cadenza.sh": "cb90ace9983e",
-        "cervello/worker.sh": "cfcf96a667dd"
-      }
-    },
-    {
-      "quando": "2026-08-25 20:39",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD (sessione cloud)",
-      "trovati": 1,
-      "schede": [
-        "AR-820"
-      ],
-      "nota": "Riletti cancello-stop.mjs e collaudo.mjs con la lente «la macchina puo farsi male da sola»: loop auto-amplificanti, freni che si spengono, scritture in memoria. Trovato AR-820: la condizione «HEAD pubblicato» spegneva il collaudo anche col lavoro non committato sul disco, cioe rendeva il freno piu debole nel turno che ne ha bisogno. Ristretta al solo registro vecchio. Trovato anche un pezzo di codice morto nella mia stessa riparazione (una seconda uscita esplicita gia coperta dalla riga precedente): tolto, dimostrato inutile dalla mutazione che restava verde.",
-      "file": {
-        "cervello/cancello-stop.mjs": "b4e9cd5435b8",
-        "cervello/collaudo.mjs": "42694dc5fc77"
-      }
-    },
-    {
-      "quando": "2026-08-25 20:48",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD (sessione cloud)",
-      "trovati": 1,
-      "schede": [
-        "AR-821"
-      ],
-      "nota": "Terza rilettura, dopo che la spazzata dei fratelli ha segnalato un fratello NUOVO della malattia «una fonte letta a meta produce un verdetto intero» dentro cancello-stop.mjs. Il confronto HEAD/base ingoiava l'errore di git e usciva come «sono diversi»: estratto in funzione pura, la cecita adesso entra nei ciechi del verdetto. Riletti anche i punti dove il nuovo valore viene usato: perimetro, collaudo, verdetto.",
-      "file": {
-        "cervello/cancello-stop.mjs": "fc97004c9b8e",
-        "cervello/collaudo.mjs": "42694dc5fc77"
-      }
-    },
-    {
-      "quando": "2026-08-25 20:55",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD (sessione cloud)",
-      "trovati": 0,
-      "schede": [],
-      "nota": "Quarta rilettura: il banco ha trovato che la riga del cieco era finita dentro la funzione pura dei ciechi invece che in main(), dove vive la variabile. Cinque casi rossi con «confrontoHead is not defined». Spostata nel punto giusto, riletti i due punti e i loro chiamanti. Nessun difetto nuovo oltre a quello, gia corretto.",
-      "file": {
-        "cervello/cancello-stop.mjs": "dc5c6964f270",
-        "cervello/collaudo.mjs": "42694dc5fc77"
-      }
-    },
-    {
-      "quando": "2026-08-25 21:19",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/cancello-lotto.mjs": "79cf0ad41f56",
-        "cervello/lavori-hanno-la-corsia.mjs": "a2cd7921f4b2",
-        "cervello/sentinella-motore.mjs": "337e2507786f"
-      }
-    },
-    {
-      "quando": "2026-08-26 07:56",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-826"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/entrate-senza-cancello.mjs": "818e51c076e0",
-        "cervello/prossimo-ar.mjs": "99da0627bbe8"
-      }
-    },
-    {
-      "quando": "2026-08-26 08:34",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-828"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/giro.sh": "67e1a2903444"
-      }
-    },
-    {
-      "quando": "2026-08-26 08:34",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/entrate-senza-cancello.mjs": "013ca53a57ae",
-        "cervello/misura-parziale.mjs": "117d96d07616",
-        "cervello/pota-apprendimento.mjs": "2efe3841808b",
-        "cervello/prossimo-ar.mjs": "049d78082b83",
-        "cervello/tasso-regole.mjs": "d7590497dc44"
-      }
-    },
-    {
-      "quando": "2026-08-26 08:51",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/censimento-guardiani.mjs": "58a382d13290",
-        "cervello/entrate-senza-cancello.mjs": "013ca53a57ae",
-        "cervello/misura-parziale.mjs": "117d96d07616",
-        "cervello/pota-apprendimento.mjs": "4be5db23604e",
-        "cervello/prossimo-ar.mjs": "f4c45d259916",
-        "cervello/sorvegliante.mjs": "93a702f634ef",
-        "cervello/tasso-regole.mjs": "d7590497dc44"
-      }
-    },
-    {
-      "quando": "2026-08-26 10:37",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-800"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/allocazione-check.mjs": "8c4d1db6de57",
-        "cervello/auto-fix.mjs": "49f9b4ed1925",
-        "cervello/cancello-lotto.mjs": "6e5c6c75869d",
-        "cervello/cantiere-integrita.mjs": "2e0c225ce48d",
-        "cervello/cecita-curabile.mjs": "9949901c734e",
-        "cervello/debito-prove-bash.mjs": "cf896cf29dc5",
-        "cervello/due-case.mjs": "c46d4bba1585",
-        "cervello/git-github.mjs": "c07eb0ac9083",
-        "cervello/piani-data.mjs": "9657e198daed",
-        "cervello/prove-oneste.mjs": "9e49472a23b7",
-        "cervello/storia-git.mjs": "29c1aa408dbc",
-        "cervello/test-cervello.mjs": "a84c0988d424",
-        "cervello/tetto-guardiano.mjs": "2f3c0ebd46c0"
-      }
-    },
-    {
-      "quando": "2026-08-26 10:37",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-693"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/installa-bats.sh": "586827d00482",
-        "cervello/titolo-commit.sh": "74dbfcd9278d",
-        "cervello/vps/setup.sh": "64472e3323b2",
-        "cervello/worker.sh": "f04f20409008"
-      }
-    },
     {
       "quando": "2026-08-26 11:07",
       "casa": "macchina",
@@ -8576,6 +8376,21 @@
       }
     },
     {
+      "quando": "2026-11-27 03:27",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/agenti/Scheda.tsx": "8b16f12e00fd",
+        "components/agenti/scheda.module.css": "6f78b391c40c"
+      }
+    },
+    {
       "quando": "2026-11-27 03:49",
       "casa": "marketplace",
       "dimensione": "frontend-ux",
@@ -8668,21 +8483,6 @@
       "nota": "",
       "file": {
         "migrations/999_l_abbonamento_in_contanti.sql": "440a27e55489"
-      }
-    },
-    {
-      "quando": "2026-11-27 03:27",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "components/agenti/Scheda.tsx": "8b16f12e00fd",
-        "components/agenti/scheda.module.css": "6f78b391c40c"
       }
     },
     {
@@ -9085,6 +8885,176 @@
       "file": {
         "app/seller/orders/page.tsx": "061af5e5eb8b",
         "components/seller/SellerShell.tsx": "e612b270a7f3"
+      }
+    },
+    {
+      "quando": "2026-11-28 11:56",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Collaudo indipendente del 28/11: 9 difetti trovati, tutti corretti nello stesso lotto (mycity d98b338), prove rosse su 6 mutazioni su 6. Restano aperti solo i punti non verificati: payload RSC della trama nella bozza (circa 27 KB nel caso peggiore), Safari e Firefox.",
+      "file": {
+        "app/preventivo/[codice]/(demo)/abbonamento/page.tsx": "13f88cae832f",
+        "app/preventivo/[codice]/(demo)/servizi/[servizio]/page.tsx": "9a7083909673",
+        "app/seller/servizi/[servizio]/page.tsx": "d1a958148e48",
+        "components/Footer.tsx": "ef2f649160d2",
+        "components/armonia/LunaDiOggi.tsx": "3c171e97e205",
+        "components/armonia/SigilloNascosto.tsx": "14ea7a5083f7",
+        "components/armonia/TramaNascosta.tsx": "7844a5de1075",
+        "components/seller/AnteprimaServizio.tsx": "7d082cadba19"
+      }
+    },
+    {
+      "quando": "2026-11-28 11:56",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Collaudo indipendente del 28/11: 9 difetti trovati, tutti corretti nello stesso lotto (mycity d98b338), prove rosse su 6 mutazioni su 6. Restano aperti solo i punti non verificati: payload RSC della trama nella bozza (circa 27 KB nel caso peggiore), Safari e Firefox.",
+      "file": {
+        "app/globals.css": "d762463af5f1",
+        "lib/agenzia/leggi-preventivo.ts": "5d06f206f5e8",
+        "lib/agenzia/preventivo.ts": "a5873fe75556",
+        "lib/armonia/cielo.ts": "3e11251ac8a9",
+        "lib/armonia/firma.ts": "d8dea0061e0d",
+        "lib/armonia/forme.ts": "3a34726a5963",
+        "lib/armonia/index.ts": "a3168036f46f",
+        "lib/armonia/numeri.ts": "916432926349",
+        "lib/armonia/quadrati.ts": "3a323b5d4124",
+        "lib/armonia/simboli.ts": "320869467891"
+      }
+    },
+    {
+      "quando": "2026-11-28 12:52",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (sessione cloud, unione delle PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Riletta la skill armonia con la lente della cadenza: si apre da sola per la descrizione, quando si lavora alla grafica di un sito; la riga che la richiama sta nel manuale dell'AD al passo Agisci. Nessun difetto.",
+      "file": {
+        ".claude/skills/armonia/SKILL.md": "cd3603cf0068"
+      }
+    },
+    {
+      "quando": "2026-11-28 12:52",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (sessione cloud, unione delle PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "censimento-macchina.mjs: aggiunta solo la voce armonia nel dizionario delle spiegazioni delle skill. Nessuna logica toccata; la suite del cervello resta verde.",
+      "file": {
+        "cervello/censimento-macchina.mjs": "33fa9a38f7c8"
+      }
+    },
+    {
+      "quando": "2026-11-28 13:17",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/designer.md": "e6a74159bb8b",
+        ".claude/agents/frontend-dev.md": "edbd1ba59485",
+        ".claude/agents/ux-designer.md": "48dc03ab9651"
+      }
+    },
+    {
+      "quando": "2026-11-28 14:22",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/dominio-unico.ts": "8fc4efbd8c49"
+      }
+    },
+    {
+      "quando": "2026-11-28 14:22",
+      "casa": "marketplace",
+      "dimensione": "sicurezza-auth",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "middleware.ts": "7f845f4257be"
+      }
+    },
+    {
+      "quando": "2026-11-28 14:30",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/seller/preventivo/route.ts": "947c0c745a04"
+      }
+    },
+    {
+      "quando": "2026-11-28 14:31",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/seller/abbonamento/page.tsx": "9663d82ab6cf",
+        "app/seller/layout.tsx": "5ad6e3005a7d",
+        "components/account/CampanellaConTendina.tsx": "23e07ce5b29f",
+        "components/admin/AdminSidebar.tsx": "0ec82b987032",
+        "components/seller/MenuAccount.tsx": "50326446776a",
+        "components/seller/PianoNelProfilo.tsx": "e8abdfdea946",
+        "components/seller/RiquadroAbbonamento.tsx": "ee1405eaec37",
+        "components/seller/SellerShell.tsx": "715c32e921b4"
+      }
+    },
+    {
+      "quando": "2026-11-28 14:31",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenzia/abbonamento-di-sdg.ts": "7f127cfe9ba3",
+        "lib/agenzia/cassa-servizi.ts": "ba2228e9a80d",
+        "lib/agenzia/etichetta-piano.ts": "a1bc1799028e",
+        "lib/agenzia/leggi-preventivo.ts": "4741fd433071",
+        "lib/agenzia/preventivo.ts": "13558e11ad32",
+        "lib/agenzia/scheda-del-negozio.ts": "9e955cd024b5"
       }
     }
   ]

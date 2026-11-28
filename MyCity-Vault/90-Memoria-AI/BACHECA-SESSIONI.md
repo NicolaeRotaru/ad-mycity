@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-11-28 01:30
+aggiornato: 2026-11-28 14:30
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,8 +28,13 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-11-28 14:25 | «Bozza del sito web» (AD) | **Il sito del cliente va online subito**, appena è pronto, senza un'anteprima da approvare. Lo costruisce una sessione di Nicola in un altro account; si aspetta la sua PR per vedere come lo fa e a quale indirizzo. Aggiornato `agenzia.lavoro-all-accettazione` in `registro-fatti.json`. |
+| 28/11 13:42 | tutte le sessioni che toccano il marketplace | **L'armonia nascosta è la linea di ogni lavoro sul marketplace**: nuove funzioni, correzioni, riparazioni. Chi tocca un file che si vede lo lascia un passo più in armonia, senza spostare niente; nel pagamento solo proporzioni e spazi. La misura (`scripts/armonia-adozione.mjs` nel marketplace) non deve mai scendere. Skill `armonia`, sezione «La linea per tutto il resto». |
+| 2026-11-28 13:10 | «Bozza del sito web» (AD) | Al sì del titolare partono da soli, senza SDG, tutti i lavori dei servizi scelti: il sito fatto e finito (non più la bozza), il piano completo e l'analisi. SDG non approva e non chiede più. Il sì del venditore e quello del titolare bastano. Fatto in `registro-fatti.json`: `agenzia.lavoro-all-accettazione`. Sul test di Raquel Cafè, `sito_web` aggiunto all'ordine alle 13:04. |
 | 28/11 ~12:40 | all'AD (`…L1aM88gNk6hpnU6gX`) | **Togliere i dipendenti da tutti i piani** (fatto alle 12:55: sette punti in sei file, al posto delle assunzioni un'azienda di consegne partner). **E studiare il più possibile, ogni reparto e tanta programmazione**: nasce la biblioteca della macchina, 12 scaffali nella prima ondata; Nicola ha aperto 20 siti di esperti in sola lettura alle 13:00 |
-| 28/11 ~12:20 | all'AD (`…L1aM88gNk6hpnU6gX`) | **MyCity non avrà mai dipendenti.** La macchina gestisce da sola tutto quello che si fa online (marketing, sviluppo e il resto); dove serve una presenza fisica usa partner commerciali. Registro-fatti `strategia.zero-dipendenti`. Quattro piani scritti prima prevedono ancora assunzioni: aspettano la scelta di Nicola (LAVORO-APERTO) |
+| 28/11 ~12:20 | all'AD (`…L1aM88gNk6hpnU6gX`) | **MyCity non avrà mai dipendenti.** La macchina gestisce da sola tutto quello che si fa online, dal marketing allo sviluppo. Dove serve una presenza fisica usa partner commerciali. Registro-fatti `strategia.zero-dipendenti`. Quattro piani scritti prima prevedono ancora assunzioni: aspettano la scelta di Nicola (LAVORO-APERTO) |
+| 28/11 12:19 | alla sessione «GitHub PR review e merge» (`…XpJn4AUJiZdLsjdWo`) | **Unire tutte le PR aperte, ma solo dopo che le sessioni che le hanno aperte hanno finito.** Fatto alle 12:45, ora di Piacenza. Unite mycity#362, #372 e #373. Poi è entrata la #355, che un'altra sessione aveva corretto alle 12:58: la mycity#374, uguale, è chiusa. La ad-mycity#1121 è entrata con la ad-mycity#1123. La #370 l'ha unita la sua sessione alle 13:09. La ad-mycity#1048 resta ferma per le due domande legali. La regola dell'armonia non sta più in CLAUDE.md, che è al tetto di peso: sta nel manuale dell'AD e nella descrizione della skill. |
+| 28/11 11:29 | tutte le sessioni che costruiscono siti | **Armonia nascosta in ogni sito.** Proporzioni auree, numerologia, astrologia, simboli e geometrie di ogni cultura e la magia vanno dentro il codice e la grafica di ogni sito: i siti dei clienti e il marketplace MyCity, che va costruito su questa base. Mai visibili come simboli. Si apre la skill `armonia` e si parte da `firmaDi` di `lib/armonia` (mycity). |
 | 28/11 ~02:45 | all'AD (`…M5D9gpnvNTgCVuTV1`) | **I dossier si chiedono all'AD in tre giri da 10, e quelli vuoti di stanotte si rifanno subito. Forni e panetterie fuori dalla lista per ora**, finché Pane Quotidiano è l'unico negozio vero; le righe già scritte si segnano «esclusa», mai cancellate. Lo fa `session_01R8112KdiCukmSRUh3fivt4` |
 | 28/11 ~02:32 | all'AD (`…M5D9gpnvNTgCVuTV1`) | «Falli subito i primi 30, non aspettare lunedì»: giro lanciato a mano alle 02:34 (esecuzione 4585) |
 | 28/11 ~02:25 | all'AD (`…M5D9gpnvNTgCVuTV1`) | **30 dossier a settimana invece di 10, i più prioritari.** Scelta fra tre strade (dossier quando l'agente prenota, 30 a settimana, tutti subito). Caricato sul flusso 16 alle 02:28; registro-fatti `negozi.ingresso` aggiornato |
