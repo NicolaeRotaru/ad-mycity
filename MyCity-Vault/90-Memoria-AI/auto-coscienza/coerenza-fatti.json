@@ -1,5 +1,5 @@
 {
-  "data": "2026-11-28 16:01",
+  "data": "2026-11-28 16:07",
   "esito": "ok",
   "copertura": 2457,
   "origine": "cloud",
@@ -25,42 +25,6 @@
       "fatto": "ad.uso-e-crediti",
       "pattern": "Il server dell'AD si riaccende quando il sito non ha più nessun difetto aperto, minori compresi (Nicola, 21/11: «devono essere risolti tutti prima di accendere la macchina»), perché anche Pannello, AD e senior hanno molti errori da sistemare; poi resta sempre acceso. Fino ad allora guardia e conto della sera girano nel Pannello. Si resta sul piano Max attuale e non si paga MAI un'API di IA: le 18 funzioni IA del sito restano spente e quel lavoro lo fa l'AD. Regole del consumo: prima il programma, poi l'IA; tutti i negozi in un giro solo; modello piccolo per i lavori semplici, grande per diagnosi, strategia e collaudi; si rifà un lavoro solo se qualcosa è cambiato; ogni negozio ha un tetto di consumo al mese, misurato dal primo e letto nel Pannello. Da solo l'AD fa: diagnosi dei guasti, analisi dei negozi, piano del mattino e report della sera, ricerca settimanale su concorrenti ed eventi. Quando deve scegliere: prima il sito che vende, poi la macchina.",
       "dal": "2026-11-24 21:22",
-      "copie_trovate": 0
-    },
-    {
-      "fatto": "agenzia.lavoro-all-accettazione",
-      "pattern": "se il sito va online subito o dopo che il titolare ha visto l'anteprima",
-      "dal": "2026-11-28 14:27",
-      "copie_trovate": 0
-    },
-    {
-      "fatto": "agenzia.lavoro-all-accettazione",
-      "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti; Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. Due cose da decidere con Nicola prima di costruire: se il sito va online subito o dopo che il titolare ha visto l'anteprima (paletto 3, prodotto.paletti), e a quale indirizzo vive.",
-      "dal": "2026-11-28 14:27",
-      "copie_trovate": 0
-    },
-    {
-      "fatto": "agenzia.lavoro-all-accettazione",
-      "pattern": "L'indirizzo del sito non è ancora deciso",
-      "dal": "2026-11-28 14:58",
-      "copie_trovate": 0
-    },
-    {
-      "fatto": "agenzia.lavoro-all-accettazione",
-      "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito non è ancora deciso: lo costruisce una sessione di Nicola in un altro account, e si vede nella sua PR.",
-      "dal": "2026-11-28 14:58",
-      "copie_trovate": 0
-    },
-    {
-      "fatto": "agenzia.lavoro-all-accettazione",
-      "pattern": "28/11 verso le 15:30; online all'unione",
-      "dal": "2026-11-28 15:16",
-      "copie_trovate": 0
-    },
-    {
-      "fatto": "agenzia.lavoro-all-accettazione",
-      "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito, per ora: lo serve il marketplace, che è già su Vercel, a www.mycity-marketplace.com/sito/<nome>-<prime 8 cifre dell'id del negozio>, senza nessuna chiave (mycity#379, 28/11 verso le 15:30; online all'unione). Quell'indirizzo ha noindex. Un indirizzo tutto suo per ogni cliente (un progetto Vercel suo, poi il suo dominio) arriva quando Nicola mette la chiave VERCEL_TOKEN nel progetto mycity.",
-      "dal": "2026-11-28 15:16",
       "copie_trovate": 0
     },
     {
@@ -103,18 +67,6 @@
       "fatto": "agenzia.rapporto-imprenditore",
       "pattern": "Il rapporto dell'imprenditore: 12 parti (Google, recensioni, concorrenti vicini, zona, ricerche, sito, social, calendario della città, bandi, MyCity, piano dei 30 giorni, concorrenti sui social e sul web). L'analisi si personalizza per abbonamento come contenuti, foto, video e sito: il preventivo mostra per ogni fascia le parti incluse e quelle escluse (Nicola, 26/11 14:54); quanto entra in ogni fascia è una proposta dell'AD da confermare. L'analisi dei concorrenti sui social e sul web è importantissima e va nei servizi (Nicola, 26/11 14:35). Fonti: Nicola alle 14:45 ha approvato Google Places, TripAdvisor e DataForSEO; il parere legale delle 15:10 (bozza) le corregge: di Google si salva solo place_id e la scheda si mostra col riquadro ufficiale in diretta; TripAdvisor spenta finché non arriva un sì scritto; DataForSEO solo temi delle recensioni, rischio verso Google nostro. Prima di pagare il titolare vede un assaggio di 3-4 numeri veri.",
       "dal": "2026-11-26 16:07",
-      "copie_trovate": 0
-    },
-    {
-      "fatto": "agenzia.scheda-da-foto",
-      "pattern": "Il preventivo per il cliente con l'anteprima di cosa offriamo",
-      "dal": "2026-11-26 16:23",
-      "copie_trovate": 0
-    },
-    {
-      "fatto": "agenzia.scheda-da-foto",
-      "pattern": "La scheda del venditore nasce dalla foto (Nicola, 26/11/2026 verso le 13:35). Il venditore fotografa l'attività in cui entra e manda la foto a una sessione nuova: la sessione legge la foto, cerca sul web via e numero, telefono, sito, social e recensioni, e consegna due pagine. ① La scheda per il venditore, interna, subito: cosa ha, cosa non ha, cosa va migliorato, potenziale, offerta, domande. ② Il preventivo per il cliente con l'anteprima di cosa offriamo: punti forti e deboli, la bozza del sito secondo gli standard, il piano editoriale del mese già pronto, gli abbonamenti. Le pagine le scrive cervello/scheda-cliente.mjs da un dati.json; la skill è scheda-da-foto. È un'altra cosa dalla scheda del cliente che riempie la vetrina MyCity, che resta dopo l'abbonamento (agenzia.analisi-e-scheda).",
-      "dal": "2026-11-26 16:23",
       "copie_trovate": 0
     },
     {
@@ -580,12 +532,6 @@
       "copie_trovate": 0
     },
     {
-      "fatto": "sdg.lessico",
-      "pattern": "Sul lato SDG — abbonamenti, servizi, preventivo, rapporto dell'imprenditore e tutto ciò in cui c'entra SDG — al titolare si dice «la tua attività», mai «il tuo negozio», in ogni forma (della/alla/nella/dalla tua attività). Sul lato marketplace — prodotti, ordini, carrello, recensioni, vetrina, consegne — resta «negozio»: lì il target di MyCity sono le botteghe e i piacentini (Nicola, 27/11/2026 verso le 21:25). Motivo: SDG lavora con tutte le attività locali, non solo coi negozi (sdg.abbonamenti).",
-      "dal": "2026-11-27 22:18",
-      "copie_trovate": 0
-    },
-    {
       "fatto": "strategia.cliente-core",
       "pattern": "MyCity lavora solo con botteghe",
       "dal": "2026-11-23 01:08",
@@ -595,24 +541,6 @@
       "fatto": "strategia.cliente-core",
       "pattern": "I clienti MyCity sono le botteghe (carrello multi-negozio settimanale) — né ristoranti né trattorie",
       "dal": "2026-11-23 01:08",
-      "copie_trovate": 0
-    },
-    {
-      "fatto": "strategia.concetto",
-      "pattern": "la parola «digitalizzare» non si usa",
-      "dal": "2026-11-27 23:14",
-      "copie_trovate": 0
-    },
-    {
-      "fatto": "strategia.concetto",
-      "pattern": "e non parla mai di «digitalizzazione»",
-      "dal": "2026-11-27 23:14",
-      "copie_trovate": 0
-    },
-    {
-      "fatto": "strategia.concetto",
-      "pattern": "MyCity si occupa di digitalizzare le attività locali e di promuovere i loro servizi e prodotti attraverso il marketplace. È la frase che dice cosa fa MyCity, e le due metà vanno insieme. Digitalizzare vuol dire portare l'attività online: sito, social, scheda Google, foto e video, la vetrina sul marketplace (i servizi degli abbonamenti, vedi sdg.abbonamenti). Promuovere vuol dire farle arrivare clienti e ordini, e il posto dove succede è il marketplace. Vale per tutte le attività che vendono qualcosa, non solo per le botteghe (strategia.cliente-core). Regola d'uso, dal CONTESTO_BUSINESS.md §2.1: col negoziante la parola «digitalizzare» non si usa; gli si dice cosa ci guadagna in incassi, clienti e tempo.",
-      "dal": "2026-11-27 23:14",
       "copie_trovate": 0
     },
     {
@@ -637,6 +565,78 @@
       "fatto": "strategia.segmenti-onboarding",
       "pattern": "SETTEMBRE 2026 — fresco (frutta e verdura, panetterie, gastronomie, macellerie): primo valore = anti-spreco + richiami, pre-ordini per le macellerie. OTTOBRE — ottiche, estetiste, mercato coperto: prenotazioni, promemoria, recupero dei clienti persi. NOVEMBRE — regali e PMI (saltato: calendario.novembre-regali). DICEMBRE — si continua a far entrare negozi: Nicola il 1/11/2026 ha tolto lo «stop all'onboarding» di dicembre, che non aveva fonte nelle due ricerche (la ricerca sui negozianti ha solo tre finestre: settembre, ottobre, novembre) — «toglila». Esclusi per decisione di Nicola: ristoranti, catene e franchising; pescherie in fase 2. Il ritmo vero dopo l'apertura sta in negozi.ingresso.",
       "dal": "2026-11-23 01:08",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.scheda-da-foto",
+      "pattern": "Il preventivo per il cliente con l'anteprima di cosa offriamo",
+      "dal": "2026-11-26 16:23",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.scheda-da-foto",
+      "pattern": "La scheda del venditore nasce dalla foto (Nicola, 26/11/2026 verso le 13:35). Il venditore fotografa l'attività in cui entra e manda la foto a una sessione nuova: la sessione legge la foto, cerca sul web via e numero, telefono, sito, social e recensioni, e consegna due pagine. ① La scheda per il venditore, interna, subito: cosa ha, cosa non ha, cosa va migliorato, potenziale, offerta, domande. ② Il preventivo per il cliente con l'anteprima di cosa offriamo: punti forti e deboli, la bozza del sito secondo gli standard, il piano editoriale del mese già pronto, gli abbonamenti. Le pagine le scrive cervello/scheda-cliente.mjs da un dati.json; la skill è scheda-da-foto. È un'altra cosa dalla scheda del cliente che riempie la vetrina MyCity, che resta dopo l'abbonamento (agenzia.analisi-e-scheda).",
+      "dal": "2026-11-26 16:23",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "strategia.concetto",
+      "pattern": "la parola «digitalizzare» non si usa",
+      "dal": "2026-11-27 23:14",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "strategia.concetto",
+      "pattern": "e non parla mai di «digitalizzazione»",
+      "dal": "2026-11-27 23:14",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "strategia.concetto",
+      "pattern": "MyCity si occupa di digitalizzare le attività locali e di promuovere i loro servizi e prodotti attraverso il marketplace. È la frase che dice cosa fa MyCity, e le due metà vanno insieme. Digitalizzare vuol dire portare l'attività online: sito, social, scheda Google, foto e video, la vetrina sul marketplace (i servizi degli abbonamenti, vedi sdg.abbonamenti). Promuovere vuol dire farle arrivare clienti e ordini, e il posto dove succede è il marketplace. Vale per tutte le attività che vendono qualcosa, non solo per le botteghe (strategia.cliente-core). Regola d'uso, dal CONTESTO_BUSINESS.md §2.1: col negoziante la parola «digitalizzare» non si usa; gli si dice cosa ci guadagna in incassi, clienti e tempo.",
+      "dal": "2026-11-27 23:14",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "sdg.lessico",
+      "pattern": "Sul lato SDG — abbonamenti, servizi, preventivo, rapporto dell'imprenditore e tutto ciò in cui c'entra SDG — al titolare si dice «la tua attività», mai «il tuo negozio», in ogni forma (della/alla/nella/dalla tua attività). Sul lato marketplace — prodotti, ordini, carrello, recensioni, vetrina, consegne — resta «negozio»: lì il target di MyCity sono le botteghe e i piacentini (Nicola, 27/11/2026 verso le 21:25). Motivo: SDG lavora con tutte le attività locali, non solo coi negozi (sdg.abbonamenti).",
+      "dal": "2026-11-27 22:18",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.lavoro-all-accettazione",
+      "pattern": "se il sito va online subito o dopo che il titolare ha visto l'anteprima",
+      "dal": "2026-11-28 14:27",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.lavoro-all-accettazione",
+      "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti; Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. Due cose da decidere con Nicola prima di costruire: se il sito va online subito o dopo che il titolare ha visto l'anteprima (paletto 3, prodotto.paletti), e a quale indirizzo vive.",
+      "dal": "2026-11-28 14:27",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.lavoro-all-accettazione",
+      "pattern": "L'indirizzo del sito non è ancora deciso",
+      "dal": "2026-11-28 14:58",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.lavoro-all-accettazione",
+      "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito non è ancora deciso: lo costruisce una sessione di Nicola in un altro account, e si vede nella sua PR.",
+      "dal": "2026-11-28 14:58",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.lavoro-all-accettazione",
+      "pattern": "28/11 verso le 15:30; online all'unione",
+      "dal": "2026-11-28 15:16",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.lavoro-all-accettazione",
+      "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito, per ora: lo serve il marketplace, che è già su Vercel, a www.mycity-marketplace.com/sito/<nome>-<prime 8 cifre dell'id del negozio>, senza nessuna chiave (mycity#379, 28/11 verso le 15:30; online all'unione). Quell'indirizzo ha noindex. Un indirizzo tutto suo per ogni cliente (un progetto Vercel suo, poi il suo dominio) arriva quando Nicola mette la chiave VERCEL_TOKEN nel progetto mycity.",
+      "dal": "2026-11-28 15:16",
       "copie_trovate": 0
     }
   ],
