@@ -1870,3 +1870,7 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Serve da Nicola:** unire la mycity#381; dire se rifare i testi del Raquel col compito nuovo.
 - **Colore:** 🟡 il codice su un ramo con PR; 🔴 l'unione, che va in produzione.
 - **Esito, 2026-11-28 16:20:** la mycity#381 e la ad-mycity#1133 sono unite alle 16:13, dalla sessione «Pull requests merge» sul sì di Nicola. Alle 16:18 il sito del Raquel Cafè era online nella versione Business: quattro pagine (Home, Il locale, Cosa offriamo, Contatti), nessun «da confermare», caratteri e disegni caricati, nessun errore nella pagina. I vecchi `/chi-siamo` e `/dove-siamo` rimandano (308) alle pagine nuove.
+
+## 2026-11-28 17:28 — Esito: il menu dell'account e la campanella dell'admin sono uniti
+- **Cosa:** la NicolaeRotaru/mycity#383 (blocco delle 17:13 qui sopra) è unita alle 17:28, dalla sessione «Pull requests merge» sulla richiesta di Nicola di unire tutte le PR aperte. CI tutta verde sull'ultima punta prima dell'unione.
+- **Colore:** 🔴 l'unione, firmata da Nicola con la sua richiesta.
