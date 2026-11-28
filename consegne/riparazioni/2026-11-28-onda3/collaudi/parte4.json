@@ -1,0 +1,207 @@
+{
+ "voci": [
+  {
+   "id": "R18-001",
+   "verdetto": "regge_con_nota",
+   "problema": "Chiuso per il bonifico al negozio: destinazioneNonValida -> PENDING_SELLER_ONBOARDING condizionato a PROCESSING, flag spenti per stripe_account_id (mai con chiave di prova), refresh-status risponde 200 «non collegato». Nota (dichiarata): releaseRiderPayout non ha la stessa cura. Nota minore preesistente: la chiave idempotente del bonifico (payout_seller_<id>_t<n>_c<importo>) non contiene la destinazione; se il negozio si ricollega entro 24h e Stripe ha salvato l'esito del primo tentativo, il nuovo bonifico con altra destination può prendere idempotency_error.",
+   "prova": "lib/stripe/payout.ts:470-479 (catch del transfer), :82-114 spegniIlContoNonValido; app/api/stripe/connect/refresh-status/route.ts:70-88; app/api/cron/release-payouts/route.ts:209 riprende PENDING_SELLER_ONBOARDING.",
+   "correzione_proposta": "Facoltativo: aggiungere l'id del conto di destinazione alla chiave idempotente del bonifico, o alzare payout_tentativo quando i flag si spengono."
+  },
+  {
+   "id": "R18-002",
+   "verdetto": "regge",
+   "problema": "",
+   "prova": "lib/stripe/webhook/fascia-al-pagamento.ts:73-133: charge_already_refunded/charge_disputed come esiti, carrello chiuso con update condizionato a PENDING, email al cliente solo se il rimborso è di adesso, avviso unaVoltaPer; ripetizione entro 24h ritrova lo stesso rimborso per chiave.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R18-004",
+   "verdetto": "regge_con_nota",
+   "problema": "Regola unica in rotta (409), modulo e statoDelReso. Restano (dichiarati): la pagina dell'ordine non passa payment_status né order_item_id (app/orders/[id]/page.tsx:279-287), quindi lì un reso di un solo articolo rimborsato vale come «intero ordine» (verso prudente). Un reso dell'intero ordine dopo un reso di articolo rimborsato passa: i soldi restano limitati da accumula_rimborso (lordo meno rimborsato).",
+   "prova": "lib/ordini/un-altro-reso.ts:42-53; app/api/returns/create/route.ts:262-289 (lettura col client utente: policy returns_buyer_read c'è).",
+   "correzione_proposta": "Applicare il serve_file_altrui di R18 su app/orders/[id]/page.tsx."
+  },
+  {
+   "id": "R18-005",
+   "verdetto": "regge_con_nota",
+   "problema": "Authz ok (solo seller_id dell'ordine, uuid validato, 404 altrimenti), una volta sola grazie alla rivendicazione su stock_restored_at (160), consegnati esclusi (refund/dispute non portano un DELIVERED a CANCELED). Ma la rotta legge «CANCELED» e poi chiama restore_stock_for_order, che non guarda lo stato: lettura-poi-scrittura. Gli annulli con la carta scrivono CANCELED PRIMA del rimborso e, se Stripe cade, riportano l'ordine allo stato di prima (riportaInVitaDopoIlRimborsoCaduto, condizione solo delivery_status='CANCELED'; lo stesso fa il giro expire-stale-orders da NEW). Un tocco del negozio in quella finestra rimette la merce in vendita su un ordine vivo, col segno già messo: il prossimo annullo non la toglie e la consegna lascia un pezzo fantasma — proprio il difetto della voce. Finestra stretta (durata della chiamata a Stripe + rimborso caduto), per questo non la boccio.",
+   "prova": "app/api/seller/orders/[id]/merce-rientrata/route.ts:59-67; migrations/160...sql (UPDATE senza delivery_status); lib/ordini/annulla.ts:177-187 e :436-445; scenario eseguito in Postgres 16: collaudo3/prove4/r18-005-merce-rientrata-e-ordine-riportato-in-vita.sql/.out (ordine OUT_FOR_DELIVERY, segno messo, torta in vendita 1; dopo DELIVERED resta 1).",
+   "correzione_proposta": "Una funzione dedicata (es. rimetti_merce_rientrata(p_order, p_seller)) che rivendica con UPDATE orders SET stock_restored_at=now() WHERE id=? AND seller_id=? AND delivery_status='CANCELED' AND stock_restored_at IS NULL e poi rimette; e in riportaInVitaDopoIlRimborsoCaduto / nel ripristino del giro aggiungere .is('stock_restored_at', null) (se la merce è già tornata non si riporta in vita, si avvisa)."
+  },
+  {
+   "id": "R18-006",
+   "verdetto": "regge",
+   "problema": "Il conto mostrato esclude le righe esaurite, ma «Ordina» resta fermo finché ce n'è una (ordineBloccato include stockIssues.length>0) e l'invio manda i gruppi interi: nessun addebito diverso da quello mostrato.",
+   "prova": "app/checkout/page.tsx:851-856 e :1303-1304; app/cart/page.tsx:462-472, 545-552.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R18-011",
+   "verdetto": "regge",
+   "problema": "",
+   "prova": "lib/ordini/annulla.ts:93-109 perchéIlTurnoÈPerso su entrambi i turni; i 4 chiamanti gestiscono statoAdesso e CONTANTI_INCASSATI (reject route lo gestiva già).",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R18-013",
+   "verdetto": "regge",
+   "problema": "Le due scritture sono condizionate in modo complementare: l'annullo cod da OUT_FOR_DELIVERY/DELIVERED vuole cash_confirmed_at IS NULL, scriviIncasso vuole cash_confirmed_at IS NULL e delivery_status IN (OUT_FOR_DELIVERY, DELIVERED): ne passa una sola.",
+   "prova": "lib/ordini/annulla.ts:563-577; lib/cassa/registra-incasso.ts:171-186.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R18-015",
+   "verdetto": "regge",
+   "problema": "",
+   "prova": "lib/stripe/webhook/ordini.ts:249-253 e :328-336 (created_at del database; ramo 23505 già usava existing.created_at).",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R18-016",
+   "verdetto": "regge",
+   "problema": "",
+   "prova": "app/admin/orders/[id]/page.tsx:117-126, 193.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R19-002",
+   "verdetto": "regge_con_nota",
+   "problema": "Scrittura condizionata a approval_status='rejected', ruolo rider, client di servizio (il guardiano 861 lascia passare). Nota: lo stato torna 'pending' solo a start-check, non al caricamento: un respinto da più di 90 giorni che carica i documenti in giorni diversi se li vede togliere ogni notte da documenti_da_cancellare_respinti (prende approval_status='rejected' e rejected_at>90gg) e start-check non trova mai tutti i documenti. Strada oggi dormiente (reclutamento chiuso).",
+   "prova": "app/api/kyc/start-check/route.ts:213-227; migrations/320_il_rifiuto_ha_la_sua_ora.sql:50-60.",
+   "correzione_proposta": "Rimettere in 'pending' (o azzerare rejected_at) anche al primo caricamento di un documento da respinto, in upload-document."
+  },
+  {
+   "id": "R19-004",
+   "verdetto": "regge_con_nota",
+   "problema": "Ricerca di oggi solo quando la rubrica dice fuori zona, update condizionato a lat/lng vecchie. Nota: correggiLaRubrica filtra solo user_id+lat+lng, non l'indirizzo: due indirizzi salvati con le stesse coordinate vecchie (centroide della via/città della ricerca di prima) prendono tutti e due quelle del primo ordinato. Restano dichiarati: rotta carta e controllo zona della cassa.",
+   "prova": "lib/ordini/coordinate-della-consegna.ts:46-57.",
+   "correzione_proposta": "Aggiungere .eq('address'/'city'/'zip') della riga trovata (o il suo id) alla correzione."
+  },
+  {
+   "id": "R19-005",
+   "verdetto": "regge",
+   "problema": "Le chiavi abbandonate dopo 60s non portano doppioni anche con 300s: gli id degli ordini nascono dalla chiave.",
+   "prova": "app/api/orders/cod/route.ts:72; lib/ordini/tentativo.ts:22.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R19-006",
+   "verdetto": "regge",
+   "problema": "Confronto sulla fascia già riportata (fasciaDelGiornoDellaRichiesta prima di consegnaChiesta), via fasciaLeggibile con created_at; Adesso resta Adesso; testo dell'indirizzo è quello scritto; nessuna chiave liberata.",
+   "prova": "app/api/orders/cod/route.ts:279-349, 586-596, 682-687, 863-866.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R19-007",
+   "verdetto": "regge",
+   "problema": "",
+   "prova": "app/api/orders/cod/route.ts:1952-1969 (solo con ordini nati, non sui rami ripetuti).",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R19-008",
+   "verdetto": "regge_con_nota",
+   "problema": "fondiDaUnaBase corretto per righe tolte da una parte sola; resta il caso dichiarato dei due dispositivi aperti insieme (upsert alla cieca in scriviSulCloud).",
+   "prova": "components/CartCrossDeviceSync.tsx:127-142, 196-217; lib/cart.ts:74-97.",
+   "correzione_proposta": "Scrittura condizionata su updated_at come proposto nel referto."
+  },
+  {
+   "id": "CUC-R14-004",
+   "verdetto": "regge",
+   "problema": "",
+   "prova": "lib/stripe/webhook/carrello-scaduto.ts:73-93; rivendicazione-del-codice.ts (non lancia).",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "CUC-R14-012",
+   "verdetto": "regge",
+   "problema": "Nessun doppio storno: il webhook storna solo il compenso riletto TRANSFERRED dopo «rimborsato», l'eco di un refundOrder pieno rilegge REVERSED; in gara la chiave reversal_rider_<id>_tot_<cumulato> è uguale da tutte le parti e l'importo è il residuo rider_fee - già stornato. Solo nel ramo pieno (il parziale esce prima).",
+   "prova": "lib/stripe/webhook/rimborsi.ts:106-109, 254-290; lib/stripe/payout.ts:1437-1486.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "CUC-R16-010",
+   "verdetto": "regge",
+   "problema": "Nessun accesso rotto: «CAPTCHA mancante» solo quando Supabase dice captcha_failed e il gettone non c'è; errori-anti-robot riconosce entrambe le frasi.",
+   "prova": "app/api/auth/signin/route.ts:114; app/api/auth/signup/route.ts:127; lib/auth/errori-anti-robot.ts.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "CUC-R17-003",
+   "verdetto": "regge",
+   "problema": "",
+   "prova": "lib/privacy/potature-ritenzione.ts:355-361 (action NOT NULL, quindi not.eq non salva altre righe).",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "CUC-R17-006",
+   "verdetto": "regge",
+   "problema": "Le tre funzioni di 999zf sono identiche all'ultima stesura (215 / 030 ripulita da 215 / 037) tranne category 'system' e il testo SOS di 999ze; ordine C 999ze < 999zf; tutte le 159 prove SQL verdi.",
+   "prova": "migrations/999zf_avvisi_di_servizio_fuori_dagli_ordini.sql; collaudo3/prove4/rls-run.log",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "migrations/999ze+999zf",
+   "verdetto": "regge",
+   "problema": "",
+   "prova": "apply.sh: 288 applicate, 0 fallite; migrations-integrity e prove faccine verdi.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "CUC-R02-006",
+   "verdetto": "regge",
+   "problema": "Tocca solo righe target_table='profiles' AND target_id=<utente>; il filtro jsonb arriva come '<json>'::unknown e confronta per valore (ordine delle chiavi indifferente); la riga del conto Stripe resta.",
+   "prova": "lib/account/cancellazione.ts:663-701; collaudo3/prove4/cuc-r02-006-filtro-jsonb.sql/.out (riga di B e riga acct_ intatte).",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "CUC-R04-001",
+   "verdetto": "regge",
+   "problema": "Un prodotto già in vendita senza cambio di categoria esce prima del controllo (non si blocca il vecchio sulla radice).",
+   "prova": "lib/products/salvataggio-tracciato.ts:405-427.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "CUC-R08-011",
+   "verdetto": "regge",
+   "problema": "",
+   "prova": "app/profile/settings/page.tsx; app/api/account/cambia-password/route.ts:48,116-125.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "CUC-R12-002",
+   "verdetto": "regge",
+   "problema": "shippingForEuro restituisce 0 da prima: nessun importo cambia per nessun chiamante.",
+   "prova": "lib/shipping.ts:29-36; lib/ordini/prezzi.ts:268.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "CUC-R13-018",
+   "verdetto": "regge",
+   "problema": "",
+   "prova": "lib/stripe/webhook/rimborso-respinto-dalla-banca.ts:159-165 (tsc pulito su questo file).",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "CUC-CUC3-2",
+   "verdetto": "non_regge",
+   "problema": "La prova (l'intera consegna della voce) è rossa al merge: il mock di ShippingAddressForm espone solo useCoordinateDellaZona, ma la cassa ora importa useZonaDellIndirizzo (R18-018/R18-017/R18-007, giro 3): 3 casi su 3 rossi, quindi la riga «il codice copre…» resta senza guardia e la suite è rossa.",
+   "prova": "tests/unit/onda3-cucitura-cuc3-2-la-riga-del-codice-spedizione-in-cassa.test.tsx:88; app/checkout/page.tsx:37,1293; collaudo3/prove4/cuc3-2-rosso-al-merge.txt; con il mock corretto la copia collaudo3/prove4/zz-prova4-cuc3-2-mock-corretto.test.tsx passa 3/3.",
+   "correzione_proposta": "Nel vi.mock aggiungere useZonaDellIndirizzo: () => ({ coordinate: null, inRicerca: false })."
+  },
+  {
+   "id": "FUORI-ELENCO CUC-EMOJI-GIRO2 / R14-007",
+   "verdetto": "non_regge",
+   "problema": "b0fb12b99 ha tolto la faccina dall'attesa della prova R14-007, ma lib/stripe/payout.ts (file del giro 3, non ripulito) scrive ancora «⚠️ Quota del negozio da recuperare a mano» in reverseOrderTransfer: prova rossa al merge.",
+   "prova": "tests/unit/onda3-r14-007-storno-pieno-dopo-la-contestazione-parziale-vinta.test.ts:124; lib/stripe/payout.ts:674,1335,3267; collaudo3/prove4/r14-007-rosso-al-merge.txt",
+   "correzione_proposta": "Togliere la faccina dai tre titoli di payout.ts (ora che il giro 3 è unito) o rimettere l'attesa con la faccina."
+  },
+  {
+   "id": "FUORI-ELENCO CUC-R16-003",
+   "verdetto": "non_regge",
+   "problema": "La prova nuova usa base.footer, che il tipo Branding non ha (ha footerTagline): `npm run typecheck` (e quindi `verify`) è rosso, e con tsconfig che include **/*.ts(x) e nessun ignoreBuildErrors anche il controllo dei tipi di `next build` cade.",
+   "prova": "tests/unit/onda3-cucitura-r16-003-marchio-salvato-subito-nella-testata.test.tsx:43; lib/site-branding.ts:37-41; collaudo3/prove4/tsc-rosso-cuc-r16-003.txt (unico errore di tsc --noEmit sul progetto).",
+   "correzione_proposta": "Usare footerTagline: 'Il testo nuovo…' (e controllare che la prova guardi il campo vero)."
+  }
+ ]
+}

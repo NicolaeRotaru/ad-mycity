@@ -3,7 +3,9 @@
  "worktree": "/home/user/mycity/.claude/worktrees/agent-ad11634c7aebcd1b9",
  "ramo": "claude/onda3-R18",
  "testa": "52d5ee08a5d8844c9692b1ff6af99b0d46fd91a5",
- "migrazioni_create": [],
+ "migrazioni_create": [
+  "migrations/onda3_R18_1_la_merce_rientrata_si_rimette_solo_su_un_annullo_chiuso.sql"
+ ],
  "voci": [
   {
    "id": "R18-001",
@@ -76,18 +78,24 @@
    "id": "R18-005",
    "chiave": "qa-flussi|con «cliente assente» la merce torna subito in vendita sul sito mentre è ancora nello zaino del fattorino",
    "esito": "parziale",
-   "commit": "b97b222bf",
+   "commit": "b97b222bf 2f161b161 fb722c6e4",
    "file": [
+    "app/api/cron/expire-stale-orders/route.ts",
     "app/api/rider/orders/[id]/cliente-assente/route.ts",
     "app/api/seller/orders/[id]/merce-rientrata/route.ts",
     "app/seller/orders/[id]/page.tsx",
+    "lib/ordini/annulla.ts",
+    "migrations/onda3_R18_1_la_merce_rientrata_si_rimette_solo_su_un_annullo_chiuso.sql",
+    "tests/sql/rls/onda3-r18-la-merce-rientrata-su-un-annullo-chiuso.test.sql",
+    "tests/unit/il-fattorino-puo-segnare-il-cliente-assente.test.ts",
+    "tests/unit/minori-s03-ordini-scaduti.test.ts",
     "tests/unit/onda3-r18-005-cliente-assente-merce-in-vendita-al-rientro.test.ts",
-    "tests/unit/il-fattorino-puo-segnare-il-cliente-assente.test.ts"
+    "tests/unit/onda3-r18-005-il-giro-non-rimette-in-coda-con-la-merce-in-vendita.test.ts"
    ],
-   "verifica_comando": "npx vitest run tests/unit/onda3-r18-005-cliente-assente-merce-in-vendita-al-rientro.test.ts tests/unit/il-fattorino-puo-segnare-il-cliente-assente.test.ts",
-   "non_vacuita": "Con la rotta cliente-assente del commit precedente: 2 rosse (restore_stock_for_order chiamata subito coi contanti; refundOrder senza merceNonTorna con la carta).",
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-005-cliente-assente-merce-in-vendita-al-rientro.test.ts tests/unit/il-fattorino-puo-segnare-il-cliente-assente.test.ts tests/unit/onda3-r18-005-il-giro-non-rimette-in-coda-con-la-merce-in-vendita.test.ts tests/unit/minori-s03-ordini-scaduti.test.ts ; PGHOST=… bash tests/sql/harness/apply.sh t && psql -d t -f tests/sql/rls/onda3-r18-la-merce-rientrata-su-un-annullo-chiuso.test.sql",
+   "non_vacuita": "Primo commit: con la rotta cliente-assente di prima 2 rosse (scorta rimessa subito; refundOrder senza merceNonTorna). Correzione 2f161b161: con rotta e annulla.ts del commit precedente 4 rosse (la somma della 160 chiamata dalla rotta; col rimborso per strada il tocco rimetteva la torta; senza funzione si ripiegava; il rimborso caduto riportava in consegna un ordine con la merce già in vendita). SQL (Postgres 16 locale, 289 migrazioni): 8 controlli verdi; con la funzione mutata senza le condizioni su stato e rimborso 5 rossi. Giro degli scaduti (fb722c6e4): con la rotta del giro del commit precedente 1 rossa (rimborso caduto con la merce già in vendita: l ordine tornava NEW).",
    "prova": "",
-   "cosa_resta": "Fatto: l annullo del cliente assente non rimette la scorta (merceNonTorna, contanti e carta); il negozio la rimette dalla scheda dell ordine col pulsante «È tornata: rimettila in vendita» (rotta nuova GET/POST merce-rientrata, solo il negozio dell ordine, solo ordini annullati con stock_restored_at vuoto, una volta sola grazie alla 160; senza la colonna non rimette niente). La campanella al negozio lo dice. Non fatto: l attesa minima dal ritiro prima di poter premere «cliente assente» (vedi domanda). Se il negozio non preme, la merce resta fuori vendita (il verso prudente: un pezzo invisibile, non un pezzo fantasma).",
+   "cosa_resta": "Fatto: l annullo del cliente assente non rimette la scorta; il negozio la rimette dalla scheda dell ordine. Dopo il collaudo 3 la rimessa è una scrittura sola nel database (rimetti_merce_rientrata, migrazione onda3_R18_1): rivendica stock_restored_at solo se l ordine è di quel negozio, CANCELED, la merce non è già tornata e l annullo è chiuso (con la carta payment_status non più PAID né PARTIALLY_REFUNDED), poi somma come la 160; risponde OK/NON_TROVATO/NON_ANNULLATO/GIA_RIMESSA/RIMBORSO_IN_CORSO. La rotta non legge più per decidere e senza la funzione risponde 503 senza ripiegare sulla 160. riportaInVitaDopoIlRimborsoCaduto (annulla.ts) ora vuole anche stock_restored_at IS NULL: un ordine la cui merce è già in vendita resta annullato e gli amministratori lo sanno. Non fatto: l attesa minima dal ritiro (domanda); il giro expire-stale-orders ora rimette in coda solo con stock_restored_at IS NULL nella stessa scrittura; se la merce è già in vendita l ordine resta annullato e gli amministratori ricevono «Ordine annullato e NON rimborsato».",
    "serve_file_altrui": "",
    "domanda": "Quanto deve aspettare il fattorino dal ritiro prima di poter segnare «cliente assente» (per esempio 10 minuti), o basta il controllo di oggi (solo da ritirato/in consegna, dopo aver telefonato)?"
   },
@@ -326,5 +334,11 @@
   "components/seller/StripeConnectButton.tsx: dopo «Aggiorna stato» su un conto non valido il messaggio è generico («Stato aggiornato…»): la rotta ora manda messaggio e conto_non_valido.",
   "tests/unit/riparazione-onda2-r11-005-prove-permessi-come-produzione.test.ts: 2 rosse in questo ambiente («Cannot read properties of null (reading 1)» nello script dei nomi delle migrazioni); non legge nessun file toccato da R18 (nessuna migrazione creata).",
   "app/orders/[id]/page.tsx non legge order_item_id dei resi né passa payment_status a statoDelReso: vedi serve_file_altrui di R18-004."
- ]
+ ],
+ "correzioni": {
+  "ramo": "claude/onda3-R18-correzioni",
+  "base": "d8a601e3b",
+  "testa": "fb722c6e4ef5ebc5266fea67911a71ec5960706f",
+  "motivo": "collaudo 3, parte 4: la rotta merce-rientrata leggeva CANCELED e poi chiamava restore_stock_for_order (che non guarda lo stato); un annullo con la carta che torna indietro lasciava un pezzo fantasma. Poi, su richiesta del regista, la stessa guardia nel giro expire-stale-orders."
+ }
 }
