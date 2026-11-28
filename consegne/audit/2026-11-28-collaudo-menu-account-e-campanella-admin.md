@@ -140,3 +140,94 @@ Prove nuove sul codice di oggi: 3 file, 43 casi su 43 verdi.
 ### Foto (in `consegne/audit/2026-11-28-collaudo-menu-account-foto/`)
 
 `360-1b-chiuso-senza-cookie.png`, `360-2b-aperto-senza-cookie.png`, `360-3-aperto-in-fondo.png`, `360-4-dopo-voce-preferiti.png`, `412-1b-chiuso-senza-cookie.png`, `412-2b-aperto-senza-cookie.png`, `360-2-aperto.png` (con il banner dei cookie sopra), `1280-computer.png`, `1280-barra-laterale-prima.png`, `1280-barra-laterale-dopo.png`, `demo-360-chiuso.png`, `demo-360-aperto.png`, `demo-360-nome-lungo.png`.
+
+---
+
+## Ricollaudo lente B: REGGE (2026-11-28 16:59)
+
+Questa sezione dice se la correzione del tasto Indietro regge, dopo la bocciatura del primo giro. L'ha provata un collaudatore nuovo (qa), che non l'ha costruita.
+
+### In parole semplici
+
+Il primo collaudo aveva bocciato il menu per il tasto Indietro. Scegliendo tre voci dal menu, per tornare indietro servivano 7 pressioni invece di 4.
+
+Chi ha costruito ha cambiato una parola: la pagina scelta ora prende il posto della voce che il menu aggiunge quando si apre. Ho rifatto lo stesso percorso nel browser (il programma che apre il sito). **Adesso bastano 4 Indietro**, come senza menu.
+
+Per esempio: parti da «Chi siamo», entri nell'account, dal menu scegli Preferiti, poi Ordini, poi di nuovo Preferiti. Premi Indietro quattro volte e sei di nuovo su «Chi siamo». Ho provato anche sette varianti scomode, nel menu nuovo e nel pannello «Tu»: tutte giuste.
+
+Per essere sicuro che la prova guardasse davvero, ho rimesso la parola vecchia nella mia copia. Il difetto è tornato identico: 7 Indietro. Con la parola nuova, 4.
+
+Resta un solo difetto minore, nel pannello «Tu». Se tocchi la voce della pagina dove sei già, resta un Indietro a vuoto. C'era già prima di questo lavoro: l'ho misurato anche col codice vecchio. Il menu nuovo, invece, quel caso lo gestisce giusto.
+
+### Cosa cambia per te
+
+- Il difetto grave che aveva bocciato il lavoro è chiuso: l'ho visto chiudersi nel browser, non l'ho dedotto dal codice.
+- Il riquadro della demo resta alto 72 pixel (i puntini dello schermo) anche con un nome lunghissimo: è la stessa altezza che ha con un nome corto. Il sopratitolo sta su una riga e finisce coi puntini.
+- La parte bocciata può andare verso la richiesta di unione (la PR). Le 11 prove rosse del primo giro non sono la mia lente: le guarda chi gira la suite intera.
+
+### Cosa devi fare
+
+Niente, per far passare questo lavoro.
+
+Il minore del pannello «Tu» si può sistemare in un giro successivo. La correzione è la stessa del menu nuovo: se la voce è la pagina dove sei, il pannello si chiude e basta.
+
+### Cosa non ho verificato
+
+- **Nessun accesso vero.** Il sito girava col database finto. Il pannello «Tu» l'ho aperto con un pulsante rosso di prova messo da me nella cornice del sito. Nel sito vero si apre dal pulsante tondo, che compare solo a chi ha fatto l'accesso.
+- **Nessun telefono vero.** Il tasto Indietro dei telefoni Android e il gesto di iPhone li ho simulati con l'Indietro del browser. Lo schermo simulato era largo 360 pixel e alto 740, in modalità telefono.
+- **La demo l'ho percorsa per un passo solo.** Le sue pagine vere, senza database, danno «404 pagina non trovata». Il passo provato torna giusto: 2 Indietro.
+- **La suite intera e le 11 prove del primo giro non le ho lanciate,** come chiesto. Ho lanciato i 3 file di prove indicati: 12 casi su 12 verdi, cioè tutti.
+- **Una cosa vista fuori dal mio compito:** tornando con Indietro alla pagina «Chi siamo», la pagina resta su «Stiamo caricando…» per più di 8 secondi. Succede uguale anche senza menu, quindi non dipende da questo lavoro. Probabilmente è il database finto: con quello vero non l'ho controllato.
+
+### Dettagli tecnici (ricollaudo)
+
+**Cosa ho provato.** Commit `7155c272` («Il tasto Indietro torna dove eri dopo una voce del menu, anche nel pannello «Tu»»). La correzione è stata committata alle 15:34 UTC, mentre facevo la copia: in `/home/user/mycity` l'albero è pulito e la copia è identica a quel commit (`router.replace(href)` in `components/ui/MenuSezioni.tsx:104` e `components/MobileAccountSheet.tsx:45`).
+
+**Montaggio.** Copia in `/tmp/claude-0/-home-user/7dde61b4-fa63-55d6-bd2a-97d6b19eacc7/scratchpad/ricollaudo-mycity` (tar senza node_modules e .next, node_modules collegato). `next dev -p 3125` con Supabase finto (`127.0.0.1:59999`). Chromium di Playwright, 360×740, `isMobile`, `hasTouch`.
+- Pagine temporanee: `app/zz-collaudo` (rende `<AccountShell>`), `app/zz-demo` e `app/zz-demo-corto` (rendono `<DemoShell codice="ABC123" … consigliato={null}>`, nome lungo e «Pane Quotidiano»).
+- Pannello «Tu»: `components/ZzTuCollaudo.tsx` (pulsante + `<MobileAccountSheet role="buyer" …>`), montato in `app/layout.tsx` subito dopo `<MobileTabBar />`. Così resta montato fra una pagina e l'altra, come quello vero.
+- Tutto tolto alla fine, server spento. `/home/user/mycity` non toccato: nessun commit, nessun push, nessun database.
+
+**Misure** (script `ricollaudo-indietro.cjs menu|tu`; log del menu in `ricollaudo-log-menu.txt`; menu: 0 FAIL)
+
+| Percorso | Menu dell'account (`MenuSezioni`) | Pannello «Tu» (`MobileAccountSheet`) |
+|---|---|---|
+| 1. `/about` → `/zz-collaudo` → dal menu `/favorites`, `/orders`, `/favorites` → Indietro fino a `/about` | **4**: `/orders → /favorites → /zz-collaudo → /about`; `history.length` 6; nessuna voce `{__overlay}` attraversata | **4**, stessa sequenza, `history.length` 6 |
+| Avanti ×4 da `/about` | `/zz-collaudo → /favorites → /orders → /favorites`; nessun pannello si riapre da solo | uguale |
+| La pagina dopo `replace` | testo di `/favorites` identico al caricamento diretto e al ritorno con Avanti; riquadro «Preferiti»/«Ordini» giusto a ogni passo, anche a ogni Indietro | uguale |
+| 2a. Voce dove sei (su `/favorites`, tocco «Preferiti») | chiude, la voce corrente non è `{__overlay}`, **2 Indietro** | **3 Indietro: uno a vuoto** (minore M6, sotto) |
+| 2b. Apri → X → (pausa 700 ms / nessuna pausa) → apri → `/orders` | 2 / 2 | 2 / 2 |
+| 2c. Apri → Indietro (chiude, resta sulla pagina) → apri → `/orders` | 2; poi Avanti ×2: `/zz-collaudo → /orders`, pannello chiuso | uguale |
+| 2d. Ctrl-clic su `/orders` | nuova scheda su `/orders` col contenuto giusto; la scheda di partenza resta su `/zz-collaudo`, `history.length` 4 → 4, pannello aperto; dopo la X basta 1 Indietro; ctrl-clic e poi tocco normale su «Preferiti»: 2 Indietro | uguale |
+| Doppio tocco veloce su «Ordini» | 2 Indietro (script `ricollaudo-altro.cjs`) | — |
+| «Tu» aperto da `/about` scorsa a 1500 px → `/favorites` | — | la pagina nuova parte da `scrollY` 0, scorrimento sbloccato; 1 Indietro torna a `/about` a `scrollY` 1500 |
+| Demo: `/about` → `/zz-demo` → voce «Abbonamento» | 2 Indietro (la pagina d'arrivo è un 404 per il database finto) | — |
+
+**Controprova: la prova sa diventare rossa.** Nella copia ho rimesso `router.push(href)` in tutti e due i file e rilanciato lo script del pannello «Tu».
+- Risultato: 7 Indietro, `/orders{__overlay} → /orders → /favorites{__overlay} → /favorites → /zz-collaudo{__overlay} → /zz-collaudo → /about`, `history.length` 9, 10 FAIL.
+- È il difetto D1 del primo giro, rifatto identico. Poi ho rimesso `replace`.
+
+**Demo a 360 e 412 px** (script `ricollaudo-altro.cjs` e `ricollaudo-foto-demo.cjs`). Il riquadro è alto **72 px** in tutti e quattro i casi. Il sopratitolo è alto 15 px con interlinea 15 px, cioè una riga, `text-overflow: ellipsis`. M2 del primo giro: chiuso.
+
+**Prove della squadra.** `npx vitest run` sui 3 file indicati: 3 file, **12 casi su 12** verdi (vitest 4.1.12, sulla copia). La prova del menu ora conta a parte le chiamate a `push` (`mondo.spinte`), quindi diventerebbe rossa se tornasse `push`: è la lente A, l'ho solo letta.
+
+**M6 — minore (sito, vecchio, non nato da questa correzione) · `components/MobileAccountSheet.tsx:36-46` (`handleNavigate`).** Nel pannello «Tu» manca il caso «voce dove sei», che `MenuSezioni.tsx:101` invece ha.
+- Passi: su `/favorites` apri «Tu» e tocca «Preferiti». Resti su `/favorites`, ma `history.length` passa da 4 a 5: la voce del pannello viene riscritta con lo stesso indirizzo e diventa un doppione.
+- Indietro: `/favorites → /zz-collaudo → /about`, cioè 3 pressioni invece di 2.
+- Col codice vecchio (`push`) lo stesso caso dava 4 pressioni (`/favorites → /zz-collaudo{__overlay} → /zz-collaudo → /about`): c'era prima, e la correzione l'ha ridotto da due pressioni a vuoto a una.
+- Perché: con `push` o con `replace` verso lo stesso indirizzo, Next riscrive la voce del pannello (`replaceState`) invece di toglierla.
+- Correzione proposta: come `MenuSezioni.tsx:101`. Se `usePathname() === href`, chiama solo `onClose()` senza mettere `navigatingRef.current = true`; così `useCloseOnBack` toglie la sua voce con `history.back()`.
+- Perché minore: era già così prima, sta fuori dal perimetro del primo giro, capita solo toccando la pagina dove sei, e costa un Indietro a vuoto.
+
+**M7 — minore (aspetto) · `components/ui/MenuSezioni.tsx:125`.** A 360 px il sopratitolo della demo si taglia anche con un nome corto. «PANNELLO DEMO · PANE QUOTIDIANO» chiede 200 px e ne ha 149: si legge «PANNELLO DEMO · PANE …». A 412 px chiede 201 px su 201 ed entra. Il nome intero resta scritto nella fascia sopra («Demo del pannello di …»). Non è un difetto di comportamento. Se si vuole, nel sopratitolo della demo basta il nome del negozio.
+
+**Fuori perimetro, solo segnalato.** Indietro verso `/about` dopo un caricamento completo: «Stiamo caricando…» a 1,8 s, a 4 s e a 8 s, sia senza menu (`/about` → `/zz-collaudo` col caricamento diretto → Indietro) sia col menu (script `ricollaudo-about.cjs`). Caricata direttamente, `/about` mostra il testo. Col database finto non so dire se è il sito o l'ambiente.
+
+**Foto** (in `consegne/audit/2026-11-28-collaudo-menu-account-foto/`)
+- `ricollaudo-menu-360-dopo-tre-voci.png`: `/favorites` raggiunto dal menu, riquadro «Preferiti».
+- `ricollaudo-menu-360-terzo-indietro.png`: di nuovo su `/zz-collaudo` al terzo Indietro.
+- `ricollaudo-menu-1-dopo-tre-voci.png` e `ricollaudo-tu-1-dopo-tre-voci.png`: stesse schermate prese dallo script, col pulsante rosso di prova visibile.
+- `ricollaudo-demo-360-nome-lungo.png` e `ricollaudo-demo-360-nome-corto.png`: la pagina intera.
+- `ricollaudo-demo-360-nome-lungo-riquadro.png`, `ricollaudo-demo-360-nome-corto-riquadro.png`, `ricollaudo-demo-412-nome-lungo-riquadro.png`, `ricollaudo-demo-412-nome-corto-riquadro.png`: il solo riquadro.
+
+**Script, accanto alle foto.** `ricollaudo-indietro.cjs`, `ricollaudo-altro.cjs`, `ricollaudo-contenuto-ritorno.cjs`, `ricollaudo-about.cjs`, `ricollaudo-foto-demo.cjs`. Vogliono `next dev -p 3125` sulla copia con le pagine temporanee descritte sopra.
