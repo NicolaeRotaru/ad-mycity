@@ -1,0 +1,255 @@
+{
+  "sessione": "R10",
+  "worktree": "/home/user/mycity/.claude/worktrees/agent-ae86b845b4f37e0d7",
+  "ramo": "claude/onda3-R10",
+  "testa": "8630b11e8b61609987db1fde1464a53be9a5713b",
+  "voci": [
+    {
+      "id": "R10-001",
+      "chiave": "api-backend|la chiave di cifratura del link di disiscrizione si ricava con lo stesso calcolo usato per firmare i link vecchi",
+      "esito": "scelta_di_nicola",
+      "commit": null,
+      "file": [],
+      "verifica_comando": null,
+      "non_vacuita": null,
+      "prova": "lib/email/unsubscribe.ts:65-72 (i gettoni nuovi sono v3, chiave HKDF separata dalle firme, fatto da R08 il 26/11) e :74-77 + :139-140 (i v2 gia spediti dal 12/11 al 26/11 si aprono ancora con HMAC(segreto, \"disiscrizione:cifratura:v2\"), lo stesso calcolo di apriFirmato :123). Oggi nessun percorso firma piu un v1, quindi non esiste un oracolo per quella chiave: il rischio resta solo teorico.",
+      "cosa_resta": "Solo i gettoni v2 gia spediti (12/11-26/11/2026) usano ancora la chiave derivata come una firma. Chiuderli e una scelta: un link di disiscrizione in una email vecchia smetterebbe di funzionare.",
+      "serve_file_altrui": null,
+      "domanda": "Da che data i link di disiscrizione v2 spediti dal 12/11 al 26/11/2026 smettono di funzionare (le email vecchie direbbero «link non valido»), oppure si accettano per sempre? Con una data, il cambio e una riga in lib/email/unsubscribe.ts (verificaDisiscrizione rifiuta il prefisso v2 dopo quella data)."
+    },
+    {
+      "id": "R10-002",
+      "chiave": "api-backend|un fattorino puo' legare il suo sos a un ordine che non e' suo",
+      "esito": "riparato",
+      "commit": "aeaaba52cba310b7b123da0a66ddeb6b61536113",
+      "file": [
+        "migrations/onda3_R10_1_minori_r10_database.sql",
+        "tests/sql/rls/onda3-r10-sos-ordine-del-fattorino.test.sql"
+      ],
+      "verifica_comando": "PGHOST=/tmp/pg-r10 PGPORT=5410 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -X -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/onda3-r10-sos-ordine-del-fattorino.test.sql",
+      "non_vacuita": "Sul database senza la sezione R10-002 (policy della 037): 3 controlli rossi, «③ SOS con l ordine di un altro fattorino: rifiutato — scritto», «④ SOS con un ordine libero: rifiutato — scritto», e la consolle con 3 SOS legati a un ordine. Con la sezione: tutti verdi.",
+      "prova": null,
+      "cosa_resta": null,
+      "serve_file_altrui": null,
+      "domanda": null
+    },
+    {
+      "id": "R10-003",
+      "chiave": "api-backend|il trigger degli accessi scarta un login retrodatato se la stessa persona ha un accesso più recente senza sessione",
+      "esito": "riparato",
+      "commit": "a0f68cda4d6f2c86c6a3cb0652541760f1e5583f",
+      "file": [
+        "migrations/onda3_R10_1_minori_r10_database.sql",
+        "tests/sql/rls/onda3-r10-accesso-retrodatato.test.sql"
+      ],
+      "verifica_comando": "PGHOST=/tmp/pg-r10 PGPORT=5410 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -X -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/onda3-r10-accesso-retrodatato.test.sql && psql -X -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/riparazione-r24-un-accesso-una-riga.test.sql",
+      "non_vacuita": "Con la funzione della 926: «① l accesso di tre giorni fa si scrive — 1 righe (attese 2)», «② due ore fa nella stessa scheda — 1 righe (attese 2)», «③ … 1 e 1 righe (attese 2 e 1)». Con la sezione R10-003 verdi, e la prova della 926 (riparazione-r24, 7 controlli) resta verde.",
+      "prova": null,
+      "cosa_resta": null,
+      "serve_file_altrui": null,
+      "domanda": null
+    },
+    {
+      "id": "R10-004",
+      "chiave": "microcopy|la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure",
+      "esito": "parziale",
+      "commit": "9ecd18a1a937bbdbd8a04011beb92ed6fc79ad78",
+      "file": [
+        "migrations/onda3_R10_1_minori_r10_database.sql",
+        "lib/promesse-pubbliche.ts",
+        "tests/sql/rls/onda3-r10-il-ritiro-dice-fattorino.test.sql",
+        "tests/unit/onda3-r10-004-al-cliente-si-dice-fattorino.test.ts",
+        "tests/unit/come-funziona-senza-carta-non-promette-stripe.test.tsx"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r10-004-al-cliente-si-dice-fattorino.test.ts tests/unit/come-funziona-senza-carta-non-promette-stripe.test.tsx --reporter=dot && PGHOST=/tmp/pg-r10 PGPORT=5410 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -X -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/onda3-r10-il-ritiro-dice-fattorino.test.sql",
+      "non_vacuita": "SQL: con verify_pickup_code della 540 tre controlli rossi («Ordine ritirato dal rider · Il rider ha ritirato il tuo ordine dal negozio», «Il rider ha confermato il ritiro con il codice»). Vitest: con lib/promesse-pubbliche.ts rimesso com era 3 prove rosse su 6 (la frase dice «al rider quando arriva»). La campanella «Ordine pronto» diceva gia fattorino (832): controllata nella stessa prova SQL.",
+      "prova": "La campanella «Ordine pronto» era gia a posto: migrations/832_l_ordine_pronto_dice_anche_il_giorno.sql (notify_buyer_on_order_status, «un fattorino passa a prenderlo»); la pagina dell ordine idem (app/orders/[id]/page.tsx:426).",
+      "cosa_resta": "Le pagine del cliente non di R10 dicono ancora «rider» (sotto la modifica esatta). I testi legali (lib/legal/promessa-cliente-assente.ts:241, :248, :263-265; app/terms; app/privacy) usano «Rider» come termine contrattuale: non toccati, li decide Nicola.",
+      "serve_file_altrui": [
+        {
+          "file": "app/checkout/page.tsx",
+          "modifica": "riga 1653: label=\"Note per il rider (opzionale)\" → label=\"Note per il fattorino (opzionale)\""
+        },
+        {
+          "file": "components/checkout/PaymentMethodSelector.tsx",
+          "modifica": "riga 170: 'Paghi al rider quando ricevi il pacco.' → 'Paghi al fattorino quando ricevi il pacco.' (aggiornare anche tests/unit/riparazione-onda2-r12-009-ritiro-acceso.test.tsx:80)"
+        },
+        {
+          "file": "components/checkout/OrderSummary.tsx",
+          "modifica": "riga 220: «Paghi in contanti al rider quando arriva.» → «Paghi in contanti al fattorino quando arriva.» (aggiornare tests/unit/la-consegna-da-3-euro-ha-un-nome-solo-e-non-e-mai-gratis.test.tsx:34 e :200)"
+        },
+        {
+          "file": "components/checkout/ShippingAddressForm.tsx",
+          "modifica": "riga 328: hint=\"Il rider ti chiamerà se serve per la consegna\" → hint=\"Il fattorino ti chiamerà se serve per la consegna\""
+        },
+        {
+          "file": "app/orders/[id]/review/page.tsx",
+          "modifica": "riga 274: «Com'è stato il rider? Puntualità, gentilezza.» → «Com'è stato il fattorino? Puntualità, gentilezza.»"
+        },
+        {
+          "file": "app/profile/addresses/page.tsx",
+          "modifica": "riga 219: label=\"Note per il rider\" → label=\"Note per il fattorino\""
+        },
+        {
+          "file": "components/home/HowItWorks.tsx",
+          "modifica": "riga 48: «Paghi al rider quando arriva: zero rischi.» → «Paghi al fattorino quando arriva: zero rischi.» (compare anche su /come-funziona)"
+        }
+      ],
+      "domanda": "Nei Termini, nella privacy e nel §6 del cliente assente (lib/legal/promessa-cliente-assente.ts:241, :248, :263-265) «Rider» resta il termine contrattuale, oppure si scrive «fattorino» anche lì (cambia la versione dei Termini)?"
+    },
+    {
+      "id": "R10-005",
+      "chiave": "privacy-legale|i termini chiamano i tempi di consegna «stimati e non vincolanti», mentre in cassa il cliente sceglie la sua fascia oraria",
+      "esito": "scelta_di_nicola",
+      "commit": null,
+      "file": [],
+      "verifica_comando": null,
+      "non_vacuita": null,
+      "prova": "Il difetto c e ancora: lib/legal/promessa-cliente-assente.ts:241 («I tempi indicati sono stimati e non vincolanti, salvo diversa garanzia espressa»), mentre lib/promesse-pubbliche.ts:180 («in giornata, nella fascia oraria che scegli») e components/checkout/DeliverySlotPicker.tsx:349 («scegli quando ricevere») promettono la fascia. Domanda 27 per l avvocato ancora aperta (consegne/audit/2026-11-06-radiografia-12-sessioni/domande-per-nicola.md:51).",
+      "cosa_resta": "Tutta la voce: allineare i testi vuol dire decidere cosa si promette. Nessuna parte e indipendente dalla scelta.",
+      "serve_file_altrui": null,
+      "domanda": "La fascia scelta in cassa e un impegno (termine pattuito, art. 61 Cod. Cons.) o resta indicativa? Se vincolante: §6 e §13(b) dei Termini (app/terms/page.tsx, non di R10) vanno riscritti dicendo cosa succede se la fascia salta (annullamento e rimborso). Se indicativa: in cassa e in lib/promesse-pubbliche.ts si scrive «fascia indicativa» al posto di «nella fascia oraria che scegli». Serve il parere dell avvocato (domanda 27)."
+    },
+    {
+      "id": "R10-006",
+      "chiave": "qa-flussi|l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo",
+      "esito": "parziale",
+      "commit": "f6fe82d9b06769796309ee68308ea2bf2bd6f45f",
+      "file": [
+        "app/cart/page.tsx",
+        "lib/ordini/prezzo-cambiato.ts",
+        "tests/unit/onda3-r10-006-prezzo-cambiato-di-un-centesimo.test.tsx"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r10-006-prezzo-cambiato-di-un-centesimo.test.tsx --reporter=dot",
+      "non_vacuita": "Con app/cart/page.tsx rimesso com era (Math.abs(oggi - it.price) >= 0.01): 2 prove rosse su 6, il carrello vero non scrive «Il prezzo è cambiato da 1,12 € a 1,13 €» né «Buona notizia: il prezzo è sceso da 2,30 € a 2,29 €».",
+      "prova": null,
+      "cosa_resta": "La cassa (app/checkout/page.tsx:335, non di R10) ha lo stesso confronto sugli euro.",
+      "serve_file_altrui": [
+        {
+          "file": "app/checkout/page.tsx",
+          "modifica": "riga 335: `return adesso != null && Math.abs(adesso - it.price) >= 0.01;` → `return adesso != null && prezzoCambiato(it.price, adesso);`, con `import { prezzoCambiato } from '@/lib/ordini/prezzo-cambiato';` fra gli import. Prova: cassa con riga salvata a 1,12 € e prezzo di oggi 1,13 € → l avviso «il prezzo è cambiato» compare."
+        }
+      ],
+      "domanda": null
+    },
+    {
+      "id": "R10-007",
+      "chiave": "qa-flussi|il reso di un solo articolo: il cliente vede il prezzo pieno della riga, il negozio si vede proporre la riga meno la sua parte di sconto",
+      "esito": "serve_file_altrui",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r28-reso-di-una-riga.test.tsx --reporter=dot",
+      "non_vacuita": null,
+      "prova": "La parte nel mio file e gia fatta (R28-009, commit ff3f564e4, in main): app/seller/orders/[id]/page.tsx:219 chiede variant_label, :237 discount_amount e :524 passa lo sconto alla proposta (riga meno la sua parte di sconto, quella che le rotte dei resi pretendono con rigaResaCents). Resta la pagina del cliente: app/orders/[id]/return/page.tsx:417 mostra ancora il prezzo pieno della riga.",
+      "cosa_resta": "La pagina del reso del cliente mostra il prezzo pieno della riga (10 € invece di 8 € nell esempio della voce).",
+      "serve_file_altrui": [
+        {
+          "file": "app/orders/[id]/return/page.tsx",
+          "modifica": "riga 12: `import { haUnaParteInContanti, rigaResaCents } from '@/lib/rimborsi/regole-del-rimborso';`. Riga 84, nella select dell ordine: aggiungere `discount_amount, ` dopo `wallet_applied_cents, `. Riga 417: al posto di `formatPrice(Number(riga.unit_price ?? 0) * Number(riga.quantity ?? 1))` scrivere `formatPrice((rigaResaCents(righe, riga.id, Math.round(Number(order?.discount_amount ?? 0) * 100)) ?? Math.round(Number(riga.unit_price ?? 0) * Number(riga.quantity ?? 1) * 100)) / 100)`. Prova: render con righe da 10 € e 20 € e discount_amount 6 → accanto alla riga da 10 € compare 8,00 €."
+        }
+      ],
+      "domanda": null
+    },
+    {
+      "id": "R10-008",
+      "chiave": "qa-flussi|il nome scritto alla registrazione si perde e il profilo resta senza nome",
+      "esito": "scelta_di_nicola",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "PGHOST=/tmp/pg-r10 PGPORT=5410 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -X -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/riparazione-r18-nome-alla-registrazione.test.sql",
+      "non_vacuita": null,
+      "prova": "Il codice e gia giusto per chi si iscrive da oggi: migrations/421_il_nome_scritto_alla_registrazione_resta_nel_profilo.sql:41-65 (handle_new_user copia left(btrim(raw_user_meta_data->>full_name), 200)); la pagina di registrazione lo manda (app/sign-up/page.tsx:184). Verificato sul database ricostruito: pg_get_functiondef(handle_new_user) contiene la colonna full_name.",
+      "cosa_resta": "I profili gia nati prima della 421 restano senza nome: recuperarli e una scrittura sui dati veri, che la voce vuole con la firma di Nicola.",
+      "serve_file_altrui": null,
+      "domanda": "Lanciare sul database vero il recupero dei nomi dei profili gia nati (riempie solo i nomi vuoti, non tocca chi il nome l ha scritto)? La query pronta e nell intestazione di migrations/421 (righe 25-30), da eseguire con SET LOCAL mycity.allow_profile_write = 1."
+    },
+    {
+      "id": "R10-009",
+      "chiave": "qa-flussi|la funzione che salva prodotto e varianti in una scrittura sola esiste nel database ma non la chiama nessuno, e le prove la impediscono",
+      "esito": "parziale",
+      "commit": "8630b11e8b61609987db1fde1464a53be9a5713b",
+      "file": [
+        "migrations/onda3_R10_1_minori_r10_database.sql",
+        "tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql",
+        "tests/unit/onda3-r10-009-la-funzione-accetta-le-colonne-delle-rotte.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r10-009-la-funzione-accetta-le-colonne-delle-rotte.test.ts --reporter=dot && PGHOST=/tmp/pg-r10 PGPORT=5410 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -X -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql",
+      "non_vacuita": "SQL con la funzione della 709: 6 controlli rossi, «① lo staff salva un prodotto in vendita con le varianti — colonna_non_ammessa (tolto_dallo_staff_at)», «② … colonna_non_ammessa (tolto_dallo_staff_at)», «③ il negozio salva un servizio con le varianti — colonna_non_ammessa (tipo)». Vitest senza la sezione R10-009: 2 prove rosse su 3.",
+      "prova": "Fatto dalle onde 1-2 (R02-011): il client finto delle prove conosce la funzione (tests/unit/aiuti/salva-varianti-finta.ts) e la rotta dello staff la chiama (app/api/admin/products/route.ts:326).",
+      "cosa_resta": "La pagina di modifica del negozio (app/seller/products/[id]/edit/page.tsx, non di R10) salva ancora in due passi (PATCH /api/seller/products/:id + saveProductVariants dal browser). L ostacolo delle colonne (999g) che l onda 2 aveva visto e tolto da questa migrazione.",
+      "serve_file_altrui": [
+        {
+          "file": "app/api/seller/products/[id]/route.ts + app/seller/products/[id]/edit/page.tsx",
+          "modifica": "Dopo la risposta di Nicola: la PATCH del venditore riceve anche varianti e scorteViste e, dentro salvaProdottoTracciato, chiama salva_prodotto_e_varianti col client di chi chiama, poi scrive la traccia come oggi; ripiego ai due passi su PGRST202 (come salvataggioUnicoMancante della rotta dello staff). La pagina smette di chiamare saveProductVariants dal browser."
+        }
+      ],
+      "domanda": "Pagina di modifica del negozio: la traccia del salvataggio resta nella rotta PATCH del venditore (che chiamerebbe la funzione lato server), oppure va spostata altrove (es. nel database)? E le modifiche alle varianti dal modulo vanno anche loro nella traccia?"
+    },
+    {
+      "id": "R10-010",
+      "chiave": "rls-database|il controllo del codice di benvenuto nel database conta ancora gli ordini annullati come primo ordine",
+      "esito": "gia_riparato_prima",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "PGHOST=/tmp/pg-r10 PGPORT=5410 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -X -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/44-il-carrello-accetta-il-benvenuto-dopo-un-annullo.test.sql",
+      "non_vacuita": null,
+      "prova": "migrations/230_un_ordine_con_lo_stato_vuoto_conta.sql:58-61: check_coupon conta solo gli ordini con delivery_status IS DISTINCT FROM CANCELED e payment_status IS DISTINCT FROM FAILED, come la cassa (lib/coupons.ts:126-127). Sul database ricostruito la prova SQL 44 e verde (1 solo annullato: accetta; annullato + fallito: accetta; con un consegnato: rifiuta). La voce parla della funzione IN PRODUZIONE: le migrazioni 185 e 230 vanno applicate prima di riaccendere i codici sconto (oggi spenti, lib/funzioni-al-lancio.ts). Non verificabile da qui: il database vero e fuori dal mio perimetro.",
+      "cosa_resta": "Solo applicare 185 e 230 in produzione (rilascio), prima di riaccendere CODICI_SCONTO_IN_CASSA.",
+      "serve_file_altrui": null,
+      "domanda": null
+    },
+    {
+      "id": "R10-011",
+      "chiave": "tipografia|la scala delle dimensioni del testo viene scavalcata circa trecentotrenta volte",
+      "esito": "scelta_di_nicola",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "grep -rhoE \"text-\\[[0-9.]+(px|rem|em)\\]\" app components --include=*.tsx | sort | uniq -c | sort -rn",
+      "non_vacuita": null,
+      "prova": "Nei miei due file della voce non resta nessuna misura a mano: components/ProductCard.tsx:251 e app/globals.css:131 e :581 hanno text-[11px]/text-[13px] solo dentro commenti; la scala dichiarata (app/globals.css:21-32) e intatta, nessun font-size in px. Nel resto del sito (file non miei) restano 190: 76×11px, 67×13px, 9×15px, 7×32px, 7×17px, 6×26px, 4×22px, 4×12.5px, 3×34px, 2×13.5px, 1×9px, 1×10px, 1×28px, 1×54px, 1×2rem.",
+      "cosa_resta": "Le 190 misure senza gradino nei file degli altri: per 11, 13, 15, 17, 22, 26, 32 e 34 px serve sapere a che gradino vanno, o se la scala ne aggiunge (tailwind.config.ts, non di R10).",
+      "serve_file_altrui": null,
+      "domanda": "Scala del testo: per le misure senza gradino esatto si aggiungono due gradini nuovi (13px «2sm» e 11px «xxs», con la loro interlinea, in tailwind.config.ts e app/globals.css) come propone il registro, oppure si porta ogni misura al gradino vicino (11→12, 13→14, 15→16, 17→18, 22→24, 26→24, 32→30, 34→36)?"
+    }
+  ],
+  "migrazioni": [
+    "migrations/onda3_R10_1_minori_r10_database.sql (sezioni R10-002, R10-003, R10-004, R10-009; una transazione, idempotente)"
+  ],
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "La scheda «Modifica prodotto» dello staff non salva nessun prodotto in vendita (colonna_non_ammessa)",
+      "severita_proposta": "grave",
+      "dove": "app/api/admin/products/route.ts:281 + :326 · migrations/709 (salva_prodotto_e_varianti) · migrations/999k",
+      "descrizione": "Dall onda 2 la PATCH dello staff mette tolto_dallo_staff_at = null a ogni salvataggio con status available e, con le varianti (il modulo le manda sempre, anche vuote: [] e vero), chiama salva_prodotto_e_varianti, la cui lista chiusa non conosce la colonna: risposta 500 «Impossibile aggiornare il prodotto». Riprodotto sul database ricostruito. Le prove vitest non lo vedono perche il client finto non controlla la lista.",
+      "stato": "riparato in questo ramo dentro R10-009 (commit 8630b11e8): vale in produzione solo quando la migrazione onda3_R10_1 e applicata insieme (o subito dopo) alla 999k."
+    },
+    {
+      "titolo": "Il conto dei prezzi cambiati del «Riordina» perde i cambi di un centesimo",
+      "severita_proposta": "minore",
+      "dove": "lib/riordino.ts:276",
+      "descrizione": "Stesso confronto di R10-006: Math.abs(adesso - a.prezzoStorico) >= 0.01 sugli euro. Cura: prezzoCambiato(a.prezzoStorico, adesso) da lib/ordini/prezzo-cambiato.ts.",
+      "stato": "aperto (file non di R10)"
+    },
+    {
+      "titolo": "La prova della promo al carrello ricopia il confronto vecchio dei prezzi",
+      "severita_proposta": "minore",
+      "dove": "tests/unit/riparazione-r02-prezzo-promo-al-carrello.test.tsx:146",
+      "descrizione": "ilCarrelloDiceCheECambiato = Math.abs(oggi - salvato) >= 0.01 e una copia della condizione di prima, non quella del carrello: oggi va importata prezzoCambiato.",
+      "stato": "aperto (prova non di R10)"
+    },
+    {
+      "titolo": "Restano «rider» in due campanelle non del cliente",
+      "severita_proposta": "minore",
+      "dove": "rider_release_order (215: al negozio «Il rider ha lasciato l ordine… per un altro rider», fissata da tests/sql/rls/48:130) · notify_admins_on_sos (037: «🆘 SOS RIDER · Un rider ha attivato il SOS»)",
+      "descrizione": "Fuori dalla voce R10-004 (che parla del cliente): il negozio vede altrove «Fattorino assegnato».",
+      "stato": "aperto"
+    },
+    {
+      "titolo": "Il nome provvisorio della migrazione fa rossa la prova della convenzione dei nomi",
+      "severita_proposta": "nota",
+      "dove": "tests/unit/migrations-integrity.test.ts:33 · migrations/onda3_R10_1_minori_r10_database.sql",
+      "descrizione": "Atteso: NAME_RE vuole NNN_; torna verde quando la regista rinumera il file.",
+      "stato": "atteso"
+    }
+  ]
+}

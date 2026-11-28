@@ -2059,8 +2059,1544 @@
         "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso"
       ],
       "regia": []
+    },
+    {
+      "onda": 2,
+      "base": "b893ca1c76df1b43978cdd434e6a45da52c31241",
+      "creata": "2026-11-28 16:01",
+      "per_sessione": 25,
+      "candidate": [
+        "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+        "privacy-legale|il negozio può togliere il diritto di ripensamento a qualunque prodotto, anche a un maglione, e il sito rifiuta il reso dicendo al cliente che è la legge",
+        "api-backend|reso ritirato mentre il negozio lo approva: per pochi secondi il negozio riceve «il cliente ha ritirato la richiesta» mentre il reso risulta rimborsato",
+        "api-backend|se il servizio di posta conserva anche le risposte d'errore, una promozione mai partita risulta spedita",
+        "api-backend|il conto dei rimborsi divisi legge tutto il registro senza filtro e si ferma a mille righe",
+        "api-backend|il webhook degli ordini è a 598 righe su un tetto di 600 e blocca ogni cura futura",
+        "api-backend|quando un pagamento viene rimborsato perché l'importo o la fascia non tornano, il codice di benvenuto torna ma la sua rivendicazione resta aperta",
+        "architettura|commenti delle rotte della veloce dicono ancora «un fattorino approvato e online»",
+        "architettura|il segnale «tieni la chiave» ora vuol dire quattro cose diverse, e la regola nel file racconta ancora che vale solo per l invio gemello",
+        "architettura|email partita ma non segnata: la notte dopo riparte, e se fallisce l'allarme dice «non partita» per un'email già arrivata",
+        "architettura|quattro gruppi di file del sito si importano a giro chiuso, uno passa per i bonifici ai negozi, e nessuna prova lo ferma",
+        "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+        "dati-analytics|il cruscotto del negozio segna «0 ordini oggi» finché gli ordini in contanti non sono consegnati",
+        "deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+        "deploy-sre|il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+        "microcopy|la conferma al cliente conta il giorno da quando parte l'email, non da quando è nato l'ordine",
+        "microcopy|chi spegne le promozioni continua a vederle nella campanella del sito",
+        "pagamenti-stripe|col pagamento online acceso il «sì» sblocca ancora in contanti e la cassa rifiuta",
+        "pagamenti-stripe|con la carta accesa si può pagare anche un negozio che non ha finito la verifica stripe",
+        "pagamenti-stripe|un conto stripe non più valido sul profilo fa ritentare il bonifico ogni 15 minuti e «aggiorna stato» risponde «errore stripe»",
+        "pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+        "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+        "pagamenti-stripe|dopo un riaccredito o una contestazione parziale vinta lo stornato scende sul sito ma su stripe il bonifico resta stornato: uno storno pieno successivo verrebbe rifiutato",
+        "pagamenti-stripe|il turno del fattorino si restituisce senza condizione e senza leggere l’esito",
+        "pagamenti-stripe|la stessa chiave dello storno al negozio può partire con due importi diversi e mandare un falso avviso agli amministratori",
+        "pagamenti-stripe|rimborso in solo credito sui contanti ripreso dopo un tentativo morto: la quota del negozio si scrive due volte",
+        "pagamenti-stripe|un bonifico ritrovato su stripe più grande del residuo porta l’ordine a transferred senza stornare la differenza",
+        "pagamenti-stripe|un rimborso pieno che arriva mentre parte il compenso del fattorino gli lascia il compenso",
+        "pagamenti-stripe|un rimborso pieno letto come held un attimo prima del bonifico a mano scrive refunded sopra paid_manually",
+        "pagamenti-stripe|una contestazione persa su una parte del carrello segna persi anche gli ordini degli altri negozi",
+        "pagamenti-stripe|carrello scaduto con la carta già rimborsata per intero: il rimborso automatico fallisce e lancia prima dell'avviso, stripe ripete per tre giorni e agli amministratori non arriva niente",
+        "pagamenti-stripe|il rimborso automatico di un carrello scaduto o in quadratura fallisce se la carta è già stata rimborsata o contestata, e stripe ripete l'avviso per tre giorni",
+        "pagamenti-stripe|il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
+        "pagamenti-stripe|incasso diverso dal preventivo con la carta già rimborsata o contestata: l'avviso parte prima del rimborso che fallisce, e lo stesso avviso arriva più volte",
+        "pagamenti-stripe|un evento rinviato dopo il canceled per fascia rifà rimborso e avviso agli admin: canceled non chiude subito",
+        "pagamenti-stripe|webhook ripreso dopo il rimborso della fascia: con 'adesso' e negozio riaperto nasce l'ordine gia' rimborsato",
+        "pagamenti-stripe|se la banca respinge un rimborso parziale su un ordine col bonifico già partito, al negozio resta tolta la sua quota",
+        "pagamenti-stripe|un rimborso pieno dal cruscotto che arriva mentre parte il bonifico al negozio lascia al negozio tutto il netto",
+        "pagamenti-stripe|un rimborso pieno su un ordine già consegnato rimette in vendita la merce che il cliente ha già in casa",
+        "performance|le pagine di prodotto, negozio e categoria non usano la cache che dichiarano, e rileggono due volte la stessa riga a ogni visita",
+        "performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+        "performance|ogni pagina aperta fa tre letture uguali per tutti direttamente al database, e le categorie le legge due o tre volte",
+        "privacy-legale|chi annulla la cancellazione dell'account mentre gira il giro notturno viene cancellato lo stesso",
+        "privacy-legale|il lotto riaccende una rotta che alla base era morta: il fattorino vede «kyc inviato, verifica in corso», ma nessuna parte del sistema chiude mai quello stato. i difetti qui sotto erano dormienti e ora si possono raggiungere",
+        "privacy-legale|il negozio può togliere il diritto di reso a un prodotto già venduto, e il cliente si vede rifiutare il ripensamento",
+        "privacy-legale|l'informativa privacy non dice che chiediamo la data di nascita, il codice fiscale, il mezzo e la targa al fattorino, e la data di nascita al negozio",
+        "privacy-legale|ai negozi scriviamo «iva inclusa» sulla commissione, mentre la regola decisa sospende quella dicitura finché il commercialista non conferma il regime",
+        "privacy-legale|le prove delle frasi pubbliche restano elenchi di parole: cinque promesse chiuse tornano con sinonimi a prove verdi",
+        "privacy-legale|il sito suggerisce di cercare il vino ma non controlla mai i 18 anni: non lo chiede all'iscrizione, non lo segnala sul prodotto e non lo fa verificare alla consegna",
+        "privacy-legale|chi cancella l'account da negozio o da fattorino lascia aperto il suo conto stripe collegato, e noi perdiamo il codice per chiuderlo",
+        "privacy-legale|la scadenza dei 90 giorni e la cancellazione dell'account non guardano la quarta colonna delle prove di consegna",
+        "privacy-legale|quando un negozio cancella l'account, logo, foto della vetrina e dei prodotti e storie restano nei secchi pubblici: la prova che gira per la voce delle foto dei resi, e il pezzo che quella voce non nomina",
+        "privacy-legale|il server manda l'acquisto a google e a posthog anche quando il sì alle statistiche è scaduto da più di sei mesi o era per un'informativa vecchia",
+        "privacy-legale|sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+        "privacy-legale|chi si iscrive alla newsletter senza account non ha nessun link che lo tolga dalla lista, e dopo la conferma finisce sulla home senza nessun messaggio",
+        "qa-flussi|una ricerca per email con la rpc caduta risponde «nessun utente» invece di dire che non ha potuto cercare",
+        "qa-flussi|il modulo contatti e la porta cancella account giudicano support_email in due modi",
+        "qa-flussi|il sorvegliante avvisa per una verifica d'identità «in attesa» anche dopo che lo staff ha approvato il fattorino o il negozio",
+        "qa-flussi|chi spegne gli aggiornamenti d'ordine non riceve neanche gli avvisi di abbonamento, sponsorizzazione, premi e l'sos dei rider, perché stanno nella categoria «order»",
+        "qa-flussi|nel cron delle notifiche restano altri codici di sessione nei commenti, come quello appena tolto",
+        "qa-flussi|il fattorino respinto che ricarica i documenti non torna nella coda dello staff, e la pulizia dei 90 giorni gli cancella i documenti nuovi",
+        "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+        "qa-flussi|col ritiro in negozio riacceso, la rotta contanti non controlla gli orari della fascia",
+        "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+        "qa-flussi|la rotta dei contanti non dichiara maxduration con le email in fila",
+        "qa-flussi|lo stesso carrello rimandato con un'altra fascia riceve «fatto» con l'ordine vecchio",
+        "qa-flussi|nessuno svuota user_carts dopo un ordine pagato con la carta senza rientro",
+        "qa-flussi|il negozio può riprendersi la merce difettosa e chiudere il reso senza rimborso, senza scrivere perché, e il cliente non riceve nessuna email",
+        "qa-flussi|quando il negozio approva un recesso, il cliente lo sa solo dalla campanella, ma da quel momento corrono i suoi 14 giorni per rispedire",
+        "qa-flussi|dopo un reso già rimborsato il server ne accetta un altro sullo stesso ordine, mentre la pagina dice che non si può",
+        "qa-flussi|con «cliente assente» la merce torna subito in vendita sul sito mentre è ancora nello zaino del fattorino",
+        "qa-flussi|nel carrello il totale conta anche gli articoli nascosti o esauriti, e la cassa toglie quello nascosto senza dirlo",
+        "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+        "qa-flussi|in cassa la riga «il codice copre x € della consegna» non ha nessuna prova: se si stacca, sopra una consegna scontata torna la tariffa piena e tutto resta verde",
+        "qa-flussi|la bozza della cassa riceve gli orari dei negozi vuoti: il filo con la regola unica non lavora",
+        "qa-flussi|stesso carrello entro 12 ore con un'altra fascia o un altro indirizzo: la cassa risponde «fatto» con l'ordine di prima",
+        "qa-flussi|nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì",
+        "qa-flussi|il reso vale sempre per tutto l'ordine: il cliente non può dire quale articolo, e al negozio si propone di rimborsare tutto e subito",
+        "qa-flussi|nel modulo del reso il controllo del ripensamento guarda tutto l ordine, non l articolo scelto",
+        "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti",
+        "qa-flussi|nessuna guardia nel database contro un negozio che scrive da solo la propria posizione fuori area",
+        "qa-flussi|il carrello si riempie di nuovo con la spesa già pagata o già tolta, se si usano due dispositivi o non si torna da stripe",
+        "qa-flussi|ogni visitatore senza account fa una richiesta rifiutata alla vista dei nomi su ogni scheda prodotto e vetrina",
+        "qa-flussi|il rifiuto dell ordine può dire «già annullato» quando lo stato è solo cambiato fra lettura e scrittura",
+        "qa-flussi|le rotte di annullo dicono «ordine già annullato» quando lo stato è solo cambiato",
+        "qa-flussi|se il cliente annulla un ordine pagato con carta proprio mentre il negozio lo accetta, parte il rimborso e l'ordine accettato si annulla lo stesso",
+        "qa-flussi|se l'amministratore annulla mentre il fattorino conferma i contanti alla porta, l'ordine resta annullato con i soldi già incassati",
+        "qa-flussi|i nomi pubblici dei negozi si leggono con un solo .in senza blocchi",
+        "qa-flussi|approvare un reso con rimborso rimette in vendita la merce prima che torni al negozio",
+        "qa-flussi|sul compenso del fattorino si possono togliere il controllo «consegnato» e il turno contro i doppi bonifici, e 247 prove restano verdi",
+        "qa-flussi|un rimborso ripreso dopo un tentativo morto non manda mai «rimborso emesso» al cliente",
+        "qa-flussi|la strada della carta calcola la scadenza dell'email «nuovo ordine» da new date() e non dal created_at",
+        "qa-flussi|le prove unitarie montano i componenti con react 18.3.1, ma il sito gira con il react 19.2 di next",
+        "rls-database|senza la migrazione 999b la stessa ora della visita si dà a due attività",
+        "sicurezza-auth|il cambio di ruolo di un utente non finisce nel registro delle azioni amministrative",
+        "sicurezza-auth|annullando un ordine già pagato in contanti, chi amministra legge una frase mozzata e un'istruzione che non si può eseguire",
+        "sicurezza-auth|sette rotte di negozio e fattorino leggono il profilo dal cookie invece che dal gettone: chi entra solo col gettone riceve «profilo non trovato»",
+        "sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+        "sicurezza-auth|senza il gettone anti-robot la pagina dice che il gettone «è stato rigenerato», anche quando il riquadro non si è caricato",
+        "sicurezza-auth|il freno contro chi prova mille password vale per ogni copia del sito, perché manca il contatore condiviso",
+        "stati-ui|nella scheda ordine dell'amministratore un reso aperto non compare fra i motivi per cui il bonifico è trattenuto",
+        "stati-ui|senza database la categoria e la scheda prodotto mostrano «qualcosa è andato storto» invece del loro errore con «riprova»",
+        "stati-ui|con il carrello non letto la tessera «adesso» resta su «sto controllando…» per sempre",
+        "stati-ui|il negozio legge che la commissione dei ritiri al banco gliela chiediamo noi, non che la scaliamo dal bonifico del lunedì",
+        "stati-ui|creando una storia il negoziante non vede la foto scelta, solo il nome del file e il peso",
+        "stati-ui|mentre la cassa cerca l'indirizzo scritto a mano, «ordina» resta premibile e il fuori zona lo dice ancora il server",
+        "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso"
+      ],
+      "sessioni": {
+        "R13": {
+          "tema": "pagamenti-stripe",
+          "voci": [
+            {
+              "id": "R13-001",
+              "chiave": "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+              "gravita": "grave",
+              "titolo": "Il codice sconto di MyCity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+              "file": [
+                "lib/stripe/client.ts",
+                "lib/stripe/webhook/ordini.ts",
+                "app/api/orders/cod/route.ts",
+                "lib/ordini/prezzi.ts",
+                "app/seller/earnings/commissione.ts",
+                "app/seller/help/domande.ts",
+                "app/terms/page.tsx",
+                "migrations/014_mvp_sprint.sql"
+              ]
+            },
+            {
+              "id": "R13-002",
+              "chiave": "privacy-legale|il negozio può togliere il diritto di ripensamento a qualunque prodotto, anche a un maglione, e il sito rifiuta il reso dicendo al cliente che è la legge",
+              "gravita": "grave",
+              "titolo": "Il negozio può togliere il diritto di ripensamento a qualunque prodotto, anche a un maglione, e il sito rifiuta il reso dicendo al cliente che è la legge",
+              "file": [
+                "components/seller/ProductForm.tsx",
+                "lib/products/salvataggio-tracciato.ts",
+                "lib/ordini/recesso.ts",
+                "app/api/returns/create/route.ts",
+                "migrations/180_i_prodotti_non_recedibili.sql",
+                "app/terms/page.tsx",
+                "lib/promesse-pubbliche.ts"
+              ]
+            },
+            {
+              "id": "R13-003",
+              "chiave": "api-backend|il webhook degli ordini è a 598 righe su un tetto di 600 e blocca ogni cura futura",
+              "gravita": "minore",
+              "titolo": "il webhook degli ordini è a 598 righe su un tetto di 600 e blocca ogni cura futura",
+              "file": [
+                "lib/stripe/webhook/ordini.ts",
+                "tests/unit/webhook-diviso-per-mestiere.test.ts"
+              ]
+            },
+            {
+              "id": "R13-004",
+              "chiave": "architettura|commenti delle rotte della veloce dicono ancora «un fattorino approvato e online»",
+              "gravita": "minore",
+              "titolo": "commenti delle rotte della veloce dicono ancora «un fattorino approvato e online»",
+              "file": [
+                "app/api/consegna/veloce/route.ts",
+                "app/api/orders/cod/route.ts"
+              ]
+            },
+            {
+              "id": "R13-005",
+              "chiave": "architettura|il segnale «tieni la chiave» ora vuol dire quattro cose diverse, e la regola nel file racconta ancora che vale solo per l invio gemello",
+              "gravita": "minore",
+              "titolo": "Il segnale «tieni la chiave» ora vuol dire quattro cose diverse, e la regola nel file racconta ancora che vale solo per l invio gemello",
+              "file": [
+                "lib/ordini/chiave-dopo-l-errore.ts",
+                "app/api/orders/cod/route.ts"
+              ]
+            },
+            {
+              "id": "R13-006",
+              "chiave": "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+              "gravita": "minore",
+              "titolo": "Gli ordini annullati o rimborsati restano venduti per sempre in Google Analytics e PostHog",
+              "file": [
+                "app/api/orders/cod/route.ts",
+                "lib/stripe/webhook/ordini.ts",
+                "app/checkout/page.tsx",
+                "app/orders/page.tsx",
+                "lib/analytics/events.ts",
+                "app/orders/[id]/page.tsx",
+                "lib/ordini/annulla.ts",
+                "app/api/seller/orders/[id]/reject/route.ts",
+                "app/api/cron/expire-stale-orders/route.ts",
+                "lib/stripe/webhook/rimborsi.ts"
+              ]
+            },
+            {
+              "id": "R13-007",
+              "chiave": "dati-analytics|il cruscotto del negozio segna «0 ordini oggi» finché gli ordini in contanti non sono consegnati",
+              "gravita": "minore",
+              "titolo": "Il cruscotto del negozio segna «0 ordini oggi» finché gli ordini in contanti non sono consegnati",
+              "file": [
+                "app/api/orders/cod/route.ts",
+                "lib/metriche-venditore.ts",
+                "app/seller/dashboard/page.tsx",
+                "app/seller/analytics/page.tsx"
+              ]
+            },
+            {
+              "id": "R13-008",
+              "chiave": "deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+              "gravita": "minore",
+              "titolo": "Manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+              "file": [
+                "app/api/orders/cod/route.ts"
+              ]
+            },
+            {
+              "id": "R13-009",
+              "chiave": "microcopy|la conferma al cliente conta il giorno da quando parte l'email, non da quando è nato l'ordine",
+              "gravita": "minore",
+              "titolo": "la conferma al cliente conta il giorno da quando parte l'email, non da quando è nato l'ordine",
+              "file": [
+                "app/api/orders/cod/route.ts",
+                "lib/stripe/webhook/ordini.ts"
+              ]
+            },
+            {
+              "id": "R13-010",
+              "chiave": "pagamenti-stripe|col pagamento online acceso il «sì» sblocca ancora in contanti e la cassa rifiuta",
+              "gravita": "minore",
+              "titolo": "Col pagamento online acceso il «Sì» sblocca ancora in contanti e la cassa rifiuta",
+              "file": [
+                "app/api/agente/aggiungi/route.ts"
+              ]
+            },
+            {
+              "id": "R13-011",
+              "chiave": "pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+              "gravita": "minore",
+              "titolo": "Ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+              "file": [
+                "lib/ordini/annulla.ts"
+              ]
+            },
+            {
+              "id": "R13-012",
+              "chiave": "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+              "gravita": "minore",
+              "titolo": "Se il credito MyCity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+              "file": [
+                "lib/ordini/annulla.ts",
+                "lib/ordini/prezzi.ts"
+              ]
+            },
+            {
+              "id": "R13-013",
+              "chiave": "pagamenti-stripe|una contestazione persa su una parte del carrello segna persi anche gli ordini degli altri negozi",
+              "gravita": "minore",
+              "titolo": "Una contestazione persa su una parte del carrello segna persi anche gli ordini degli altri negozi",
+              "file": [
+                "lib/stripe/webhook/dispute.ts",
+                "app/api/cron/release-payouts/route.ts"
+              ]
+            },
+            {
+              "id": "R13-014",
+              "chiave": "pagamenti-stripe|carrello scaduto con la carta già rimborsata per intero: il rimborso automatico fallisce e lancia prima dell'avviso, stripe ripete per tre giorni e agli amministratori non arriva niente",
+              "gravita": "minore",
+              "titolo": "carrello scaduto con la carta già rimborsata per intero: il rimborso automatico fallisce e lancia prima dell'avviso, Stripe ripete per tre giorni e agli amministratori non arriva niente",
+              "file": [
+                "lib/stripe/webhook/ordini.ts"
+              ]
+            },
+            {
+              "id": "R13-015",
+              "chiave": "pagamenti-stripe|incasso diverso dal preventivo con la carta già rimborsata o contestata: l'avviso parte prima del rimborso che fallisce, e lo stesso avviso arriva più volte",
+              "gravita": "minore",
+              "titolo": "incasso diverso dal preventivo con la carta già rimborsata o contestata: l'avviso parte prima del rimborso che fallisce, e lo stesso avviso arriva più volte",
+              "file": [
+                "lib/stripe/webhook/ordini.ts"
+              ]
+            },
+            {
+              "id": "R13-016",
+              "chiave": "pagamenti-stripe|un evento rinviato dopo il canceled per fascia rifà rimborso e avviso agli admin: canceled non chiude subito",
+              "gravita": "minore",
+              "titolo": "Un evento rinviato dopo il CANCELED per fascia rifà rimborso e avviso agli admin: CANCELED non chiude subito",
+              "file": [
+                "lib/stripe/webhook/ordini.ts"
+              ]
+            },
+            {
+              "id": "R13-017",
+              "chiave": "pagamenti-stripe|webhook ripreso dopo il rimborso della fascia: con 'adesso' e negozio riaperto nasce l'ordine gia' rimborsato",
+              "gravita": "minore",
+              "titolo": "Webhook ripreso dopo il rimborso della fascia: con 'Adesso' e negozio riaperto nasce l'ordine gia' rimborsato",
+              "file": [
+                "lib/stripe/webhook/ordini.ts"
+              ]
+            },
+            {
+              "id": "R13-018",
+              "chiave": "pagamenti-stripe|se la banca respinge un rimborso parziale su un ordine col bonifico già partito, al negozio resta tolta la sua quota",
+              "gravita": "minore",
+              "titolo": "Se la banca respinge un rimborso parziale su un ordine col bonifico già partito, al negozio resta tolta la sua quota",
+              "file": [
+                "lib/stripe/webhook/rimborsi.ts"
+              ]
+            },
+            {
+              "id": "R13-019",
+              "chiave": "pagamenti-stripe|un rimborso pieno dal cruscotto che arriva mentre parte il bonifico al negozio lascia al negozio tutto il netto",
+              "gravita": "minore",
+              "titolo": "Un rimborso pieno dal cruscotto che arriva mentre parte il bonifico al negozio lascia al negozio tutto il netto",
+              "file": [
+                "lib/stripe/webhook/rimborsi.ts"
+              ]
+            },
+            {
+              "id": "R13-020",
+              "chiave": "pagamenti-stripe|un rimborso pieno su un ordine già consegnato rimette in vendita la merce che il cliente ha già in casa",
+              "gravita": "minore",
+              "titolo": "Un rimborso pieno su un ordine già consegnato rimette in vendita la merce che il cliente ha già in casa",
+              "file": [
+                "lib/stripe/webhook/rimborsi.ts"
+              ]
+            },
+            {
+              "id": "R13-021",
+              "chiave": "privacy-legale|il negozio può togliere il diritto di reso a un prodotto già venduto, e il cliente si vede rifiutare il ripensamento",
+              "gravita": "minore",
+              "titolo": "Il negozio può togliere il diritto di reso a un prodotto già venduto, e il cliente si vede rifiutare il ripensamento",
+              "file": [
+                "app/api/returns/create/route.ts",
+                "migrations/180_i_prodotti_non_recedibili.sql"
+              ]
+            },
+            {
+              "id": "R13-022",
+              "chiave": "privacy-legale|ai negozi scriviamo «iva inclusa» sulla commissione, mentre la regola decisa sospende quella dicitura finché il commercialista non conferma il regime",
+              "gravita": "minore",
+              "titolo": "Ai negozi scriviamo «IVA inclusa» sulla commissione, mentre la regola decisa sospende quella dicitura finché il commercialista non conferma il regime",
+              "file": [
+                "app/seller/earnings/commissione.ts",
+                "app/terms/page.tsx",
+                "components/SellerApplicationForm.tsx",
+                "lib/stripe/client.ts"
+              ]
+            },
+            {
+              "id": "R13-023",
+              "chiave": "privacy-legale|il sito suggerisce di cercare il vino ma non controlla mai i 18 anni: non lo chiede all'iscrizione, non lo segnala sul prodotto e non lo fa verificare alla consegna",
+              "gravita": "minore",
+              "titolo": "Il sito suggerisce di cercare il vino ma non controlla mai i 18 anni: non lo chiede all'iscrizione, non lo segnala sul prodotto e non lo fa verificare alla consegna",
+              "file": [
+                "components/SearchBar.tsx",
+                "migrations/078_more_subcategories.sql",
+                "app/about/page.tsx",
+                "app/terms/page.tsx",
+                "app/sign-up/page.tsx",
+                "lib/ai/moderation.ts",
+                "lib/maggiore-eta.ts"
+              ]
+            },
+            {
+              "id": "R13-024",
+              "chiave": "privacy-legale|il server manda l'acquisto a google e a posthog anche quando il sì alle statistiche è scaduto da più di sei mesi o era per un'informativa vecchia",
+              "gravita": "minore",
+              "titolo": "Il server manda l'acquisto a Google e a PostHog anche quando il sì alle statistiche è scaduto da più di sei mesi o era per un'informativa vecchia",
+              "file": [
+                "lib/analytics/server.ts",
+                "app/api/orders/cod/route.ts",
+                "lib/stripe/webhook/ordini.ts",
+                "lib/consent.ts"
+              ]
+            },
+            {
+              "id": "R13-025",
+              "chiave": "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+              "gravita": "minore",
+              "titolo": "Faccine nei titoli delle notifiche scritte dal codice del sito",
+              "file": [
+                "app/api/orders/[id]/cancel/route.ts",
+                "app/api/seller/orders/[id]/reject/route.ts",
+                "app/api/orders/cod/route.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/about/page.tsx",
+            "app/api/agente/aggiungi/route.ts",
+            "app/api/consegna/veloce/route.ts",
+            "app/api/cron/expire-stale-orders/route.ts",
+            "app/api/cron/release-payouts/route.ts",
+            "app/api/orders/[id]/cancel/route.ts",
+            "app/api/orders/cod/route.ts",
+            "app/api/returns/create/route.ts",
+            "app/api/seller/orders/[id]/reject/route.ts",
+            "app/checkout/page.tsx",
+            "app/orders/[id]/page.tsx",
+            "app/orders/page.tsx",
+            "app/seller/analytics/page.tsx",
+            "app/seller/dashboard/page.tsx",
+            "app/seller/earnings/commissione.ts",
+            "app/seller/help/domande.ts",
+            "app/sign-up/page.tsx",
+            "app/terms/page.tsx",
+            "components/SearchBar.tsx",
+            "components/SellerApplicationForm.tsx",
+            "components/seller/ProductForm.tsx",
+            "lib/ai/moderation.ts",
+            "lib/analytics/events.ts",
+            "lib/analytics/server.ts",
+            "lib/consent.ts",
+            "lib/maggiore-eta.ts",
+            "lib/metriche-venditore.ts",
+            "lib/ordini/annulla.ts",
+            "lib/ordini/chiave-dopo-l-errore.ts",
+            "lib/ordini/prezzi.ts",
+            "lib/ordini/recesso.ts",
+            "lib/products/salvataggio-tracciato.ts",
+            "lib/promesse-pubbliche.ts",
+            "lib/stripe/client.ts",
+            "lib/stripe/webhook/dispute.ts",
+            "lib/stripe/webhook/ordini.ts",
+            "lib/stripe/webhook/rimborsi.ts"
+          ],
+          "migrazioni": [
+            1120,
+            1129
+          ]
+        },
+        "R14": {
+          "tema": "api-backend",
+          "voci": [
+            {
+              "id": "R14-001",
+              "chiave": "api-backend|reso ritirato mentre il negozio lo approva: per pochi secondi il negozio riceve «il cliente ha ritirato la richiesta» mentre il reso risulta rimborsato",
+              "gravita": "minore",
+              "titolo": "reso ritirato mentre il negozio lo approva: per pochi secondi il negozio riceve «il cliente ha ritirato la richiesta» mentre il reso risulta rimborsato",
+              "file": [
+                "app/api/returns/[id]/decide/route.ts"
+              ]
+            },
+            {
+              "id": "R14-002",
+              "chiave": "api-backend|se il servizio di posta conserva anche le risposte d'errore, una promozione mai partita risulta spedita",
+              "gravita": "minore",
+              "titolo": "Se il servizio di posta conserva anche le risposte d'errore, una promozione mai partita risulta spedita",
+              "file": [
+                "lib/email/client.ts"
+              ]
+            },
+            {
+              "id": "R14-003",
+              "chiave": "api-backend|il conto dei rimborsi divisi legge tutto il registro senza filtro e si ferma a mille righe",
+              "gravita": "minore",
+              "titolo": "Il conto dei rimborsi divisi legge tutto il registro senza filtro e si ferma a mille righe",
+              "file": [
+                "lib/stripe/payout.ts"
+              ]
+            },
+            {
+              "id": "R14-004",
+              "chiave": "api-backend|quando un pagamento viene rimborsato perché l'importo o la fascia non tornano, il codice di benvenuto torna ma la sua rivendicazione resta aperta",
+              "gravita": "minore",
+              "titolo": "Quando un pagamento viene rimborsato perché l'importo o la fascia non tornano, il codice di benvenuto torna ma la sua rivendicazione resta aperta",
+              "file": [
+                "lib/stripe/webhook/quadratura.ts",
+                "lib/stripe/webhook/fascia-al-pagamento.ts"
+              ]
+            },
+            {
+              "id": "R14-005",
+              "chiave": "architettura|quattro gruppi di file del sito si importano a giro chiuso, uno passa per i bonifici ai negozi, e nessuna prova lo ferma",
+              "gravita": "minore",
+              "titolo": "Quattro gruppi di file del sito si importano a giro chiuso, uno passa per i bonifici ai negozi, e nessuna prova lo ferma",
+              "file": [
+                "lib/stripe/payout.ts",
+                "lib/stripe/rimborsi-da-dividere.ts",
+                "lib/stripe/webhook/rimborsi-da-fuori.ts",
+                "lib/quando-arriva.ts",
+                "lib/store-hours.ts",
+                "lib/cart.ts"
+              ]
+            },
+            {
+              "id": "R14-006",
+              "chiave": "pagamenti-stripe|con la carta accesa si può pagare anche un negozio che non ha finito la verifica stripe",
+              "gravita": "minore",
+              "titolo": "Con la carta accesa si può pagare anche un negozio che non ha finito la verifica Stripe",
+              "file": [
+                "app/api/stripe/checkout/route.ts",
+                "lib/stripe/payout.ts"
+              ]
+            },
+            {
+              "id": "R14-007",
+              "chiave": "pagamenti-stripe|dopo un riaccredito o una contestazione parziale vinta lo stornato scende sul sito ma su stripe il bonifico resta stornato: uno storno pieno successivo verrebbe rifiutato",
+              "gravita": "minore",
+              "titolo": "dopo un riaccredito o una contestazione parziale vinta lo stornato scende sul sito ma su Stripe il bonifico resta stornato: uno storno pieno successivo verrebbe rifiutato",
+              "file": [
+                "lib/stripe/payout.ts",
+                "lib/stripe/webhook/contestazione-parziale-vinta.ts"
+              ]
+            },
+            {
+              "id": "R14-008",
+              "chiave": "pagamenti-stripe|il turno del fattorino si restituisce senza condizione e senza leggere l’esito",
+              "gravita": "minore",
+              "titolo": "Il turno del fattorino si restituisce senza condizione e senza leggere l’esito",
+              "file": [
+                "lib/stripe/payout.ts"
+              ]
+            },
+            {
+              "id": "R14-009",
+              "chiave": "pagamenti-stripe|la stessa chiave dello storno al negozio può partire con due importi diversi e mandare un falso avviso agli amministratori",
+              "gravita": "minore",
+              "titolo": "La stessa chiave dello storno al negozio può partire con due importi diversi e mandare un falso avviso agli amministratori",
+              "file": [
+                "lib/stripe/payout.ts"
+              ]
+            },
+            {
+              "id": "R14-010",
+              "chiave": "pagamenti-stripe|rimborso in solo credito sui contanti ripreso dopo un tentativo morto: la quota del negozio si scrive due volte",
+              "gravita": "minore",
+              "titolo": "rimborso in solo credito sui contanti ripreso dopo un tentativo morto: la quota del negozio si scrive due volte",
+              "file": [
+                "lib/stripe/payout.ts"
+              ]
+            },
+            {
+              "id": "R14-011",
+              "chiave": "pagamenti-stripe|un bonifico ritrovato su stripe più grande del residuo porta l’ordine a transferred senza stornare la differenza",
+              "gravita": "minore",
+              "titolo": "Un bonifico ritrovato su Stripe più grande del residuo porta l’ordine a TRANSFERRED senza stornare la differenza",
+              "file": [
+                "lib/stripe/payout.ts"
+              ]
+            },
+            {
+              "id": "R14-012",
+              "chiave": "pagamenti-stripe|un rimborso pieno che arriva mentre parte il compenso del fattorino gli lascia il compenso",
+              "gravita": "minore",
+              "titolo": "Un rimborso pieno che arriva mentre parte il compenso del fattorino gli lascia il compenso",
+              "file": [
+                "lib/stripe/payout.ts"
+              ]
+            },
+            {
+              "id": "R14-013",
+              "chiave": "pagamenti-stripe|un rimborso pieno letto come held un attimo prima del bonifico a mano scrive refunded sopra paid_manually",
+              "gravita": "minore",
+              "titolo": "Un rimborso pieno letto come HELD un attimo prima del bonifico a mano scrive REFUNDED sopra PAID_MANUALLY",
+              "file": [
+                "lib/stripe/payout.ts"
+              ]
+            },
+            {
+              "id": "R14-014",
+              "chiave": "privacy-legale|chi si iscrive alla newsletter senza account non ha nessun link che lo tolga dalla lista, e dopo la conferma finisce sulla home senza nessun messaggio",
+              "gravita": "minore",
+              "titolo": "Chi si iscrive alla newsletter senza account non ha nessun link che lo tolga dalla lista, e dopo la conferma finisce sulla home senza nessun messaggio",
+              "file": [
+                "lib/email/client.ts",
+                "lib/email/unsubscribe.ts",
+                "migrations/118_disiscrizione_che_funziona.sql",
+                "app/api/newsletter/route.ts",
+                "app/api/newsletter/confirm/route.ts"
+              ]
+            },
+            {
+              "id": "R14-015",
+              "chiave": "qa-flussi|il negozio può riprendersi la merce difettosa e chiudere il reso senza rimborso, senza scrivere perché, e il cliente non riceve nessuna email",
+              "gravita": "minore",
+              "titolo": "Il negozio può riprendersi la merce difettosa e chiudere il reso senza rimborso, senza scrivere perché, e il cliente non riceve nessuna email",
+              "file": [
+                "app/api/returns/[id]/avanza/route.ts",
+                "app/api/returns/[id]/decide/route.ts"
+              ]
+            },
+            {
+              "id": "R14-016",
+              "chiave": "qa-flussi|quando il negozio approva un recesso, il cliente lo sa solo dalla campanella, ma da quel momento corrono i suoi 14 giorni per rispedire",
+              "gravita": "minore",
+              "titolo": "Quando il negozio approva un recesso, il cliente lo sa solo dalla campanella, ma da quel momento corrono i suoi 14 giorni per rispedire",
+              "file": [
+                "app/api/returns/[id]/decide/route.ts",
+                "lib/rimborsi/regole-del-rimborso.ts"
+              ]
+            },
+            {
+              "id": "R14-017",
+              "chiave": "qa-flussi|approvare un reso con rimborso rimette in vendita la merce prima che torni al negozio",
+              "gravita": "minore",
+              "titolo": "Approvare un reso con rimborso rimette in vendita la merce prima che torni al negozio",
+              "file": [
+                "lib/stripe/payout.ts",
+                "app/api/returns/[id]/decide/route.ts"
+              ]
+            },
+            {
+              "id": "R14-018",
+              "chiave": "qa-flussi|un rimborso ripreso dopo un tentativo morto non manda mai «rimborso emesso» al cliente",
+              "gravita": "minore",
+              "titolo": "Un rimborso ripreso dopo un tentativo morto non manda mai «Rimborso emesso» al cliente",
+              "file": [
+                "lib/stripe/payout.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/api/newsletter/confirm/route.ts",
+            "app/api/newsletter/route.ts",
+            "app/api/returns/[id]/avanza/route.ts",
+            "app/api/returns/[id]/decide/route.ts",
+            "app/api/stripe/checkout/route.ts",
+            "lib/cart.ts",
+            "lib/email/client.ts",
+            "lib/email/unsubscribe.ts",
+            "lib/quando-arriva.ts",
+            "lib/rimborsi/regole-del-rimborso.ts",
+            "lib/store-hours.ts",
+            "lib/stripe/payout.ts",
+            "lib/stripe/rimborsi-da-dividere.ts",
+            "lib/stripe/webhook/contestazione-parziale-vinta.ts",
+            "lib/stripe/webhook/fascia-al-pagamento.ts",
+            "lib/stripe/webhook/quadratura.ts",
+            "lib/stripe/webhook/rimborsi-da-fuori.ts"
+          ],
+          "migrazioni": [
+            1130,
+            1139
+          ]
+        },
+        "R15": {
+          "tema": "architettura",
+          "voci": [
+            {
+              "id": "R15-001",
+              "chiave": "architettura|email partita ma non segnata: la notte dopo riparte, e se fallisce l'allarme dice «non partita» per un'email già arrivata",
+              "gravita": "minore",
+              "titolo": "Email partita ma non segnata: la notte dopo riparte, e se fallisce l'allarme dice «non partita» per un'email già arrivata",
+              "file": [
+                "lib/privacy/avvisi-a-chi-aspetta.ts"
+              ]
+            },
+            {
+              "id": "R15-002",
+              "chiave": "performance|le pagine di prodotto, negozio e categoria non usano la cache che dichiarano, e rileggono due volte la stessa riga a ogni visita",
+              "gravita": "minore",
+              "titolo": "Le pagine di prodotto, negozio e categoria non usano la cache che dichiarano, e rileggono due volte la stessa riga a ogni visita",
+              "file": [
+                "app/layout.tsx",
+                "app/product/[id]/layout.tsx",
+                "app/store/[id]/layout.tsx",
+                "app/store/[id]/[slug]/layout.tsx",
+                "app/category/[slug]/layout.tsx",
+                "app/u/[handle]/page.tsx",
+                "lib/supabase/lettura-per-metadati.ts"
+              ]
+            },
+            {
+              "id": "R15-003",
+              "chiave": "privacy-legale|l'informativa privacy non dice che chiediamo la data di nascita, il codice fiscale, il mezzo e la targa al fattorino, e la data di nascita al negozio",
+              "gravita": "minore",
+              "titolo": "L'informativa privacy non dice che chiediamo la data di nascita, il codice fiscale, il mezzo e la targa al fattorino, e la data di nascita al negozio",
+              "file": [
+                "app/privacy/page.tsx",
+                "app/rider/onboarding/page.tsx",
+                "app/api/seller/apply/route.ts"
+              ]
+            },
+            {
+              "id": "R15-004",
+              "chiave": "qa-flussi|una ricerca per email con la rpc caduta risponde «nessun utente» invece di dire che non ha potuto cercare",
+              "gravita": "minore",
+              "titolo": "Una ricerca per email con la RPC caduta risponde «nessun utente» invece di dire che non ha potuto cercare",
+              "file": [
+                "app/admin/users/page.tsx"
+              ]
+            },
+            {
+              "id": "R15-005",
+              "chiave": "qa-flussi|il modulo contatti e la porta cancella account giudicano support_email in due modi",
+              "gravita": "minore",
+              "titolo": "Il modulo contatti e la porta Cancella account giudicano SUPPORT_EMAIL in due modi",
+              "file": [
+                "app/api/contact/route.ts",
+                "lib/legal/titolare.ts"
+              ]
+            },
+            {
+              "id": "R15-006",
+              "chiave": "qa-flussi|nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì",
+              "gravita": "minore",
+              "titolo": "Nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì",
+              "file": [
+                "app/orders/[id]/dispute/page.tsx",
+                "migrations/027_growth_engagement_foundations.sql",
+                "app/admin/disputes/page.tsx"
+              ]
+            },
+            {
+              "id": "R15-007",
+              "chiave": "qa-flussi|nel modulo del reso il controllo del ripensamento guarda tutto l ordine, non l articolo scelto",
+              "gravita": "minore",
+              "titolo": "Nel modulo del reso il controllo del ripensamento guarda tutto l ordine, non l articolo scelto",
+              "file": [
+                "app/orders/[id]/return/page.tsx"
+              ]
+            },
+            {
+              "id": "R15-008",
+              "chiave": "qa-flussi|ogni visitatore senza account fa una richiesta rifiutata alla vista dei nomi su ogni scheda prodotto e vetrina",
+              "gravita": "minore",
+              "titolo": "Ogni visitatore senza account fa una richiesta rifiutata alla vista dei nomi su ogni scheda prodotto e vetrina",
+              "file": [
+                "components/ProductQA.tsx",
+                "components/store-sections/useStorePageData.ts",
+                "lib/queries/seller-public-profiles.ts"
+              ]
+            },
+            {
+              "id": "R15-009",
+              "chiave": "qa-flussi|i nomi pubblici dei negozi si leggono con un solo .in senza blocchi",
+              "gravita": "minore",
+              "titolo": "i nomi pubblici dei negozi si leggono con un solo .in senza blocchi",
+              "file": [
+                "lib/queries/seller-public-profiles.ts"
+              ]
+            },
+            {
+              "id": "R15-010",
+              "chiave": "sicurezza-auth|il cambio di ruolo di un utente non finisce nel registro delle azioni amministrative",
+              "gravita": "minore",
+              "titolo": "Il cambio di ruolo di un utente non finisce nel registro delle azioni amministrative",
+              "file": [
+                "app/admin/users/page.tsx"
+              ]
+            }
+          ],
+          "file": [
+            "app/admin/disputes/page.tsx",
+            "app/admin/users/page.tsx",
+            "app/api/contact/route.ts",
+            "app/api/seller/apply/route.ts",
+            "app/category/[slug]/layout.tsx",
+            "app/layout.tsx",
+            "app/orders/[id]/dispute/page.tsx",
+            "app/orders/[id]/return/page.tsx",
+            "app/privacy/page.tsx",
+            "app/product/[id]/layout.tsx",
+            "app/rider/onboarding/page.tsx",
+            "app/store/[id]/[slug]/layout.tsx",
+            "app/store/[id]/layout.tsx",
+            "app/u/[handle]/page.tsx",
+            "components/ProductQA.tsx",
+            "components/store-sections/useStorePageData.ts",
+            "lib/legal/titolare.ts",
+            "lib/privacy/avvisi-a-chi-aspetta.ts",
+            "lib/queries/seller-public-profiles.ts",
+            "lib/supabase/lettura-per-metadati.ts"
+          ],
+          "migrazioni": [
+            1140,
+            1149
+          ]
+        },
+        "R16": {
+          "tema": "deploy-sre",
+          "voci": [
+            {
+              "id": "R16-001",
+              "chiave": "deploy-sre|il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+              "gravita": "minore",
+              "titolo": "Il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+              "file": [
+                "lib/logger.ts",
+                "sentry.server.config.ts",
+                "next.config.js",
+                "app/api/health/route.ts",
+                "app/api/cron/operational-alerts/route.ts",
+                "docs/runbook.md"
+              ]
+            },
+            {
+              "id": "R16-002",
+              "chiave": "performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+              "gravita": "minore",
+              "titolo": "Le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+              "file": [
+                "app/product/[id]/page.tsx",
+                "app/search/page.tsx",
+                "app/category/[slug]/page.tsx",
+                "app/store/[id]/[slug]/page.tsx",
+                "app/stores/page.tsx",
+                "app/near/page.tsx",
+                "components/ProductGrid.tsx"
+              ]
+            },
+            {
+              "id": "R16-003",
+              "chiave": "performance|ogni pagina aperta fa tre letture uguali per tutti direttamente al database, e le categorie le legge due o tre volte",
+              "gravita": "minore",
+              "titolo": "Ogni pagina aperta fa tre letture uguali per tutti direttamente al database, e le categorie le legge due o tre volte",
+              "file": [
+                "components/hooks/useBranding.ts",
+                "components/PromoTicker.tsx",
+                "lib/queries/promo-attive.ts",
+                "components/Footer.tsx",
+                "components/CategoryBar.tsx",
+                "app/search/page.tsx",
+                "app/category/[slug]/page.tsx"
+              ]
+            },
+            {
+              "id": "R16-004",
+              "chiave": "privacy-legale|il lotto riaccende una rotta che alla base era morta: il fattorino vede «kyc inviato, verifica in corso», ma nessuna parte del sistema chiude mai quello stato. i difetti qui sotto erano dormienti e ora si possono raggiungere",
+              "gravita": "minore",
+              "titolo": "Il lotto riaccende una rotta che alla base era morta: il fattorino vede «KYC inviato, verifica in corso», ma nessuna parte del sistema chiude mai quello stato. I difetti qui sotto erano dormienti e ora si possono raggiungere",
+              "file": [
+                "app/api/kyc/start-check/route.ts",
+                "app/api/cron/operational-alerts/route.ts"
+              ]
+            },
+            {
+              "id": "R16-005",
+              "chiave": "privacy-legale|sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+              "gravita": "minore",
+              "titolo": "Sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+              "file": [
+                "lib/category-attributes.ts",
+                "lib/products/schema.ts",
+                "app/product/[id]/page.tsx"
+              ]
+            },
+            {
+              "id": "R16-006",
+              "chiave": "qa-flussi|il sorvegliante avvisa per una verifica d'identità «in attesa» anche dopo che lo staff ha approvato il fattorino o il negozio",
+              "gravita": "minore",
+              "titolo": "Il sorvegliante avvisa per una verifica d'identità «in attesa» anche dopo che lo staff ha approvato il fattorino o il negozio",
+              "file": [
+                "app/api/cron/operational-alerts/route.ts",
+                "app/api/admin/users/[id]/moderate/route.ts"
+              ]
+            },
+            {
+              "id": "R16-007",
+              "chiave": "qa-flussi|nessuna guardia nel database contro un negozio che scrive da solo la propria posizione fuori area",
+              "gravita": "minore",
+              "titolo": "Nessuna guardia nel database contro un negozio che scrive da solo la propria posizione fuori area",
+              "file": [
+                "app/seller/profile/page.tsx"
+              ]
+            },
+            {
+              "id": "R16-008",
+              "chiave": "qa-flussi|le prove unitarie montano i componenti con react 18.3.1, ma il sito gira con il react 19.2 di next",
+              "gravita": "minore",
+              "titolo": "Le prove unitarie montano i componenti con React 18.3.1, ma il sito gira con il React 19.2 di Next",
+              "file": [
+                "package.json",
+                "vitest.config.ts"
+              ]
+            },
+            {
+              "id": "R16-009",
+              "chiave": "sicurezza-auth|annullando un ordine già pagato in contanti, chi amministra legge una frase mozzata e un'istruzione che non si può eseguire",
+              "gravita": "minore",
+              "titolo": "Annullando un ordine già pagato in contanti, chi amministra legge una frase mozzata e un'istruzione che non si può eseguire",
+              "file": [
+                "app/api/admin/orders/[id]/cancel/route.ts"
+              ]
+            },
+            {
+              "id": "R16-010",
+              "chiave": "sicurezza-auth|senza il gettone anti-robot la pagina dice che il gettone «è stato rigenerato», anche quando il riquadro non si è caricato",
+              "gravita": "minore",
+              "titolo": "Senza il gettone anti-robot la pagina dice che il gettone «è stato rigenerato», anche quando il riquadro non si è caricato",
+              "file": [
+                "lib/errors.ts"
+              ]
+            },
+            {
+              "id": "R16-011",
+              "chiave": "sicurezza-auth|il freno contro chi prova mille password vale per ogni copia del sito, perché manca il contatore condiviso",
+              "gravita": "minore",
+              "titolo": "Il freno contro chi prova mille password vale per ogni copia del sito, perché manca il contatore condiviso",
+              "file": [
+                "lib/rate-limit.ts",
+                "app/api/health/route.ts"
+              ]
+            },
+            {
+              "id": "R16-012",
+              "chiave": "stati-ui|senza database la categoria e la scheda prodotto mostrano «qualcosa è andato storto» invece del loro errore con «riprova»",
+              "gravita": "minore",
+              "titolo": "Senza database la categoria e la scheda prodotto mostrano «Qualcosa è andato storto» invece del loro errore con «Riprova»",
+              "file": [
+                "app/category/[slug]/page.tsx",
+                "app/product/[id]/page.tsx"
+              ]
+            }
+          ],
+          "file": [
+            "app/api/admin/orders/[id]/cancel/route.ts",
+            "app/api/admin/users/[id]/moderate/route.ts",
+            "app/api/cron/operational-alerts/route.ts",
+            "app/api/health/route.ts",
+            "app/api/kyc/start-check/route.ts",
+            "app/category/[slug]/page.tsx",
+            "app/near/page.tsx",
+            "app/product/[id]/page.tsx",
+            "app/search/page.tsx",
+            "app/seller/profile/page.tsx",
+            "app/store/[id]/[slug]/page.tsx",
+            "app/stores/page.tsx",
+            "components/CategoryBar.tsx",
+            "components/Footer.tsx",
+            "components/ProductGrid.tsx",
+            "components/PromoTicker.tsx",
+            "components/hooks/useBranding.ts",
+            "docs/runbook.md",
+            "lib/category-attributes.ts",
+            "lib/errors.ts",
+            "lib/logger.ts",
+            "lib/products/schema.ts",
+            "lib/queries/promo-attive.ts",
+            "lib/rate-limit.ts",
+            "next.config.js",
+            "package.json",
+            "sentry.server.config.ts",
+            "vitest.config.ts"
+          ],
+          "migrazioni": [
+            1150,
+            1159
+          ]
+        },
+        "R17": {
+          "tema": "microcopy",
+          "voci": [
+            {
+              "id": "R17-001",
+              "chiave": "microcopy|chi spegne le promozioni continua a vederle nella campanella del sito",
+              "gravita": "minore",
+              "titolo": "Chi spegne le promozioni continua a vederle nella campanella del sito",
+              "file": [
+                "app/profile/settings/page.tsx",
+                "app/api/cron/send-push/route.ts",
+                "app/notifications/page.tsx",
+                "migrations/115_privacy_radiografia.sql"
+              ]
+            },
+            {
+              "id": "R17-002",
+              "chiave": "privacy-legale|chi annulla la cancellazione dell'account mentre gira il giro notturno viene cancellato lo stesso",
+              "gravita": "minore",
+              "titolo": "Chi annulla la cancellazione dell'account mentre gira il giro notturno viene cancellato lo stesso",
+              "file": [
+                "app/api/cron/process-deletions/route.ts",
+                "lib/account/cancellazione.ts",
+                "migrations/040_account_deletion_cooldown.sql",
+                "app/api/account/delete/route.ts"
+              ]
+            },
+            {
+              "id": "R17-003",
+              "chiave": "privacy-legale|chi cancella l'account da negozio o da fattorino lascia aperto il suo conto stripe collegato, e noi perdiamo il codice per chiuderlo",
+              "gravita": "minore",
+              "titolo": "Chi cancella l'account da negozio o da fattorino lascia aperto il suo conto Stripe collegato, e noi perdiamo il codice per chiuderlo",
+              "file": [
+                "lib/account/cancellazione.ts",
+                "migrations/024_blockers_money_kyc_returns_cash.sql"
+              ]
+            },
+            {
+              "id": "R17-004",
+              "chiave": "privacy-legale|la scadenza dei 90 giorni e la cancellazione dell'account non guardano la quarta colonna delle prove di consegna",
+              "gravita": "minore",
+              "titolo": "La scadenza dei 90 giorni e la cancellazione dell'account non guardano la quarta colonna delle prove di consegna",
+              "file": [
+                "migrations/135_le_prove_scadono.sql",
+                "lib/account/cancellazione.ts"
+              ]
+            },
+            {
+              "id": "R17-005",
+              "chiave": "privacy-legale|quando un negozio cancella l'account, logo, foto della vetrina e dei prodotti e storie restano nei secchi pubblici: la prova che gira per la voce delle foto dei resi, e il pezzo che quella voce non nomina",
+              "gravita": "minore",
+              "titolo": "Quando un negozio cancella l'account, logo, foto della vetrina e dei prodotti e storie restano nei secchi pubblici: la prova che gira per la voce delle foto dei resi, e il pezzo che quella voce non nomina",
+              "file": [
+                "lib/account/cancellazione.ts",
+                "lib/storage/percorso-caricamento.ts",
+                "app/seller/stories/page.tsx"
+              ]
+            },
+            {
+              "id": "R17-006",
+              "chiave": "qa-flussi|chi spegne gli aggiornamenti d'ordine non riceve neanche gli avvisi di abbonamento, sponsorizzazione, premi e l'sos dei rider, perché stanno nella categoria «order»",
+              "gravita": "minore",
+              "titolo": "chi spegne gli aggiornamenti d'ordine non riceve neanche gli avvisi di abbonamento, sponsorizzazione, premi e l'SOS dei rider, perché stanno nella categoria «order»",
+              "file": [
+                "migrations/115_privacy_radiografia.sql",
+                "app/api/cron/send-push/route.ts",
+                "lib/stripe/webhook/abbonamenti.ts"
+              ]
+            },
+            {
+              "id": "R17-007",
+              "chiave": "qa-flussi|nel cron delle notifiche restano altri codici di sessione nei commenti, come quello appena tolto",
+              "gravita": "minore",
+              "titolo": "Nel cron delle notifiche restano altri codici di sessione nei commenti, come quello appena tolto",
+              "file": [
+                "app/api/cron/send-push/route.ts"
+              ]
+            },
+            {
+              "id": "R17-008",
+              "chiave": "rls-database|senza la migrazione 999b la stessa ora della visita si dà a due attività",
+              "gravita": "minore",
+              "titolo": "Senza la migrazione 999b la stessa ora della visita si dà a due attività",
+              "file": [
+                "lib/agenzia/preventivo-col-codice.ts"
+              ]
+            },
+            {
+              "id": "R17-009",
+              "chiave": "sicurezza-auth|sette rotte di negozio e fattorino leggono il profilo dal cookie invece che dal gettone: chi entra solo col gettone riceve «profilo non trovato»",
+              "gravita": "minore",
+              "titolo": "Sette rotte di negozio e fattorino leggono il profilo dal cookie invece che dal gettone: chi entra solo col gettone riceve «Profilo non trovato»",
+              "file": [
+                "app/api/seller/orders/[id]/label/route.ts",
+                "app/api/stripe/connect/login/route.ts",
+                "app/api/stripe/connect/onboarding/route.ts",
+                "app/api/stripe/connect/refresh-status/route.ts",
+                "app/api/stripe/connect/rider-onboarding/route.ts",
+                "app/api/seller/subscription/checkout/route.ts",
+                "app/api/seller/subscription/portal/route.ts",
+                "app/api/sponsored/checkout/route.ts",
+                "lib/api/middleware.ts"
+              ]
+            },
+            {
+              "id": "R17-010",
+              "chiave": "stati-ui|il negozio legge che la commissione dei ritiri al banco gliela chiediamo noi, non che la scaliamo dal bonifico del lunedì",
+              "gravita": "minore",
+              "titolo": "Il negozio legge che la commissione dei ritiri al banco gliela chiediamo noi, non che la scaliamo dal bonifico del lunedì",
+              "file": [
+                "app/seller/earnings/page.tsx"
+              ]
+            },
+            {
+              "id": "R17-011",
+              "chiave": "stati-ui|creando una storia il negoziante non vede la foto scelta, solo il nome del file e il peso",
+              "gravita": "minore",
+              "titolo": "Creando una storia il negoziante non vede la foto scelta, solo il nome del file e il peso",
+              "file": [
+                "app/seller/stories/page.tsx",
+                "components/seller/SellerShell.tsx"
+              ]
+            }
+          ],
+          "file": [
+            "app/api/account/delete/route.ts",
+            "app/api/cron/process-deletions/route.ts",
+            "app/api/cron/send-push/route.ts",
+            "app/api/seller/orders/[id]/label/route.ts",
+            "app/api/seller/subscription/checkout/route.ts",
+            "app/api/seller/subscription/portal/route.ts",
+            "app/api/sponsored/checkout/route.ts",
+            "app/api/stripe/connect/login/route.ts",
+            "app/api/stripe/connect/onboarding/route.ts",
+            "app/api/stripe/connect/refresh-status/route.ts",
+            "app/api/stripe/connect/rider-onboarding/route.ts",
+            "app/notifications/page.tsx",
+            "app/profile/settings/page.tsx",
+            "app/seller/earnings/page.tsx",
+            "app/seller/stories/page.tsx",
+            "components/seller/SellerShell.tsx",
+            "lib/account/cancellazione.ts",
+            "lib/agenzia/preventivo-col-codice.ts",
+            "lib/api/middleware.ts",
+            "lib/storage/percorso-caricamento.ts",
+            "lib/stripe/webhook/abbonamenti.ts"
+          ],
+          "migrazioni": [
+            1160,
+            1169
+          ]
+        }
+      },
+      "rimandate": [
+        "pagamenti-stripe|un conto stripe non più valido sul profilo fa ritentare il bonifico ogni 15 minuti e «aggiorna stato» risponde «errore stripe»",
+        "pagamenti-stripe|il rimborso automatico di un carrello scaduto o in quadratura fallisce se la carta è già stata rimborsata o contestata, e stripe ripete l'avviso per tre giorni",
+        "pagamenti-stripe|il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
+        "privacy-legale|le prove delle frasi pubbliche restano elenchi di parole: cinque promesse chiuse tornano con sinonimi a prove verdi",
+        "qa-flussi|il fattorino respinto che ricarica i documenti non torna nella coda dello staff, e la pulizia dei 90 giorni gli cancella i documenti nuovi",
+        "qa-flussi|col ritiro in negozio riacceso, la rotta contanti non controlla gli orari della fascia",
+        "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+        "qa-flussi|la rotta dei contanti non dichiara maxduration con le email in fila",
+        "qa-flussi|lo stesso carrello rimandato con un'altra fascia riceve «fatto» con l'ordine vecchio",
+        "qa-flussi|nessuno svuota user_carts dopo un ordine pagato con la carta senza rientro",
+        "qa-flussi|dopo un reso già rimborsato il server ne accetta un altro sullo stesso ordine, mentre la pagina dice che non si può",
+        "qa-flussi|con «cliente assente» la merce torna subito in vendita sul sito mentre è ancora nello zaino del fattorino",
+        "qa-flussi|nel carrello il totale conta anche gli articoli nascosti o esauriti, e la cassa toglie quello nascosto senza dirlo",
+        "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+        "qa-flussi|in cassa la riga «il codice copre x € della consegna» non ha nessuna prova: se si stacca, sopra una consegna scontata torna la tariffa piena e tutto resta verde",
+        "qa-flussi|la bozza della cassa riceve gli orari dei negozi vuoti: il filo con la regola unica non lavora",
+        "qa-flussi|stesso carrello entro 12 ore con un'altra fascia o un altro indirizzo: la cassa risponde «fatto» con l'ordine di prima",
+        "qa-flussi|il reso vale sempre per tutto l'ordine: il cliente non può dire quale articolo, e al negozio si propone di rimborsare tutto e subito",
+        "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti",
+        "qa-flussi|il carrello si riempie di nuovo con la spesa già pagata o già tolta, se si usano due dispositivi o non si torna da stripe",
+        "qa-flussi|il rifiuto dell ordine può dire «già annullato» quando lo stato è solo cambiato fra lettura e scrittura",
+        "qa-flussi|le rotte di annullo dicono «ordine già annullato» quando lo stato è solo cambiato",
+        "qa-flussi|se il cliente annulla un ordine pagato con carta proprio mentre il negozio lo accetta, parte il rimborso e l'ordine accettato si annulla lo stesso",
+        "qa-flussi|se l'amministratore annulla mentre il fattorino conferma i contanti alla porta, l'ordine resta annullato con i soldi già incassati",
+        "qa-flussi|sul compenso del fattorino si possono togliere il controllo «consegnato» e il turno contro i doppi bonifici, e 247 prove restano verdi",
+        "qa-flussi|la strada della carta calcola la scadenza dell'email «nuovo ordine» da new date() e non dal created_at",
+        "sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+        "stati-ui|nella scheda ordine dell'amministratore un reso aperto non compare fra i motivi per cui il bonifico è trattenuto",
+        "stati-ui|con il carrello non letto la tessera «adesso» resta su «sto controllando…» per sempre",
+        "stati-ui|mentre la cassa cerca l'indirizzo scritto a mano, «ordina» resta premibile e il fuori zona lo dice ancora il server",
+        "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso"
+      ],
+      "regia": []
+    },
+    {
+      "onda": 3,
+      "base": "adbabaed06772be56903f84ebf27789fc161bc40",
+      "creata": "2026-11-28 17:05",
+      "per_sessione": 25,
+      "candidate": [
+        "pagamenti-stripe|un conto stripe non più valido sul profilo fa ritentare il bonifico ogni 15 minuti e «aggiorna stato» risponde «errore stripe»",
+        "pagamenti-stripe|il rimborso automatico di un carrello scaduto o in quadratura fallisce se la carta è già stata rimborsata o contestata, e stripe ripete l'avviso per tre giorni",
+        "pagamenti-stripe|il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
+        "privacy-legale|le prove delle frasi pubbliche restano elenchi di parole: cinque promesse chiuse tornano con sinonimi a prove verdi",
+        "qa-flussi|il fattorino respinto che ricarica i documenti non torna nella coda dello staff, e la pulizia dei 90 giorni gli cancella i documenti nuovi",
+        "qa-flussi|col ritiro in negozio riacceso, la rotta contanti non controlla gli orari della fascia",
+        "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+        "qa-flussi|la rotta dei contanti non dichiara maxduration con le email in fila",
+        "qa-flussi|lo stesso carrello rimandato con un'altra fascia riceve «fatto» con l'ordine vecchio",
+        "qa-flussi|nessuno svuota user_carts dopo un ordine pagato con la carta senza rientro",
+        "qa-flussi|dopo un reso già rimborsato il server ne accetta un altro sullo stesso ordine, mentre la pagina dice che non si può",
+        "qa-flussi|con «cliente assente» la merce torna subito in vendita sul sito mentre è ancora nello zaino del fattorino",
+        "qa-flussi|nel carrello il totale conta anche gli articoli nascosti o esauriti, e la cassa toglie quello nascosto senza dirlo",
+        "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+        "qa-flussi|in cassa la riga «il codice copre x € della consegna» non ha nessuna prova: se si stacca, sopra una consegna scontata torna la tariffa piena e tutto resta verde",
+        "qa-flussi|la bozza della cassa riceve gli orari dei negozi vuoti: il filo con la regola unica non lavora",
+        "qa-flussi|stesso carrello entro 12 ore con un'altra fascia o un altro indirizzo: la cassa risponde «fatto» con l'ordine di prima",
+        "qa-flussi|il reso vale sempre per tutto l'ordine: il cliente non può dire quale articolo, e al negozio si propone di rimborsare tutto e subito",
+        "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti",
+        "qa-flussi|il carrello si riempie di nuovo con la spesa già pagata o già tolta, se si usano due dispositivi o non si torna da stripe",
+        "qa-flussi|il rifiuto dell ordine può dire «già annullato» quando lo stato è solo cambiato fra lettura e scrittura",
+        "qa-flussi|le rotte di annullo dicono «ordine già annullato» quando lo stato è solo cambiato",
+        "qa-flussi|se il cliente annulla un ordine pagato con carta proprio mentre il negozio lo accetta, parte il rimborso e l'ordine accettato si annulla lo stesso",
+        "qa-flussi|se l'amministratore annulla mentre il fattorino conferma i contanti alla porta, l'ordine resta annullato con i soldi già incassati",
+        "qa-flussi|sul compenso del fattorino si possono togliere il controllo «consegnato» e il turno contro i doppi bonifici, e 247 prove restano verdi",
+        "qa-flussi|la strada della carta calcola la scadenza dell'email «nuovo ordine» da new date() e non dal created_at",
+        "sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+        "stati-ui|nella scheda ordine dell'amministratore un reso aperto non compare fra i motivi per cui il bonifico è trattenuto",
+        "stati-ui|con il carrello non letto la tessera «adesso» resta su «sto controllando…» per sempre",
+        "stati-ui|mentre la cassa cerca l'indirizzo scritto a mano, «ordina» resta premibile e il fuori zona lo dice ancora il server",
+        "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso"
+      ],
+      "sessioni": {
+        "R18": {
+          "tema": "pagamenti-stripe",
+          "voci": [
+            {
+              "id": "R18-001",
+              "chiave": "pagamenti-stripe|un conto stripe non più valido sul profilo fa ritentare il bonifico ogni 15 minuti e «aggiorna stato» risponde «errore stripe»",
+              "gravita": "minore",
+              "titolo": "Un conto Stripe non più valido sul profilo fa ritentare il bonifico ogni 15 minuti e «Aggiorna stato» risponde «Errore Stripe»",
+              "file": [
+                "app/api/stripe/connect/refresh-status/route.ts",
+                "lib/stripe/payout.ts",
+                "lib/stripe/client.ts"
+              ]
+            },
+            {
+              "id": "R18-002",
+              "chiave": "pagamenti-stripe|il rimborso automatico di un carrello scaduto o in quadratura fallisce se la carta è già stata rimborsata o contestata, e stripe ripete l'avviso per tre giorni",
+              "gravita": "minore",
+              "titolo": "il rimborso automatico di un carrello scaduto o in quadratura fallisce se la carta è già stata rimborsata o contestata, e Stripe ripete l'avviso per tre giorni",
+              "file": [
+                "lib/stripe/webhook/ordini.ts",
+                "lib/stripe/webhook/fascia-al-pagamento.ts"
+              ]
+            },
+            {
+              "id": "R18-003",
+              "chiave": "pagamenti-stripe|il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
+              "gravita": "minore",
+              "titolo": "Il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
+              "file": [
+                "lib/stripe/webhook/ordini.ts",
+                "app/api/stripe/checkout/route.ts"
+              ]
+            },
+            {
+              "id": "R18-004",
+              "chiave": "qa-flussi|dopo un reso già rimborsato il server ne accetta un altro sullo stesso ordine, mentre la pagina dice che non si può",
+              "gravita": "minore",
+              "titolo": "Dopo un reso già rimborsato il server ne accetta un altro sullo stesso ordine, mentre la pagina dice che non si può",
+              "file": [
+                "app/api/returns/create/route.ts",
+                "app/orders/[id]/stato-del-reso.ts",
+                "app/api/cron/release-payouts/route.ts"
+              ]
+            },
+            {
+              "id": "R18-005",
+              "chiave": "qa-flussi|con «cliente assente» la merce torna subito in vendita sul sito mentre è ancora nello zaino del fattorino",
+              "gravita": "minore",
+              "titolo": "Con «Cliente assente» la merce torna subito in vendita sul sito mentre è ancora nello zaino del fattorino",
+              "file": [
+                "app/api/rider/orders/[id]/cliente-assente/route.ts",
+                "lib/ordini/annulla.ts",
+                "app/rider/orders/[id]/page.tsx"
+              ]
+            },
+            {
+              "id": "R18-006",
+              "chiave": "qa-flussi|nel carrello il totale conta anche gli articoli nascosti o esauriti, e la cassa toglie quello nascosto senza dirlo",
+              "gravita": "minore",
+              "titolo": "Nel carrello il totale conta anche gli articoli nascosti o esauriti, e la cassa toglie quello nascosto senza dirlo",
+              "file": [
+                "app/cart/page.tsx",
+                "app/checkout/page.tsx"
+              ]
+            },
+            {
+              "id": "R18-007",
+              "chiave": "qa-flussi|la bozza della cassa riceve gli orari dei negozi vuoti: il filo con la regola unica non lavora",
+              "gravita": "minore",
+              "titolo": "La bozza della cassa riceve gli orari dei negozi vuoti: il filo con la regola unica non lavora",
+              "file": [
+                "app/checkout/page.tsx"
+              ]
+            },
+            {
+              "id": "R18-008",
+              "chiave": "qa-flussi|stesso carrello entro 12 ore con un'altra fascia o un altro indirizzo: la cassa risponde «fatto» con l'ordine di prima",
+              "gravita": "minore",
+              "titolo": "Stesso carrello entro 12 ore con un'altra fascia o un altro indirizzo: la cassa risponde «fatto» con l'ordine di prima",
+              "file": [
+                "app/checkout/page.tsx"
+              ]
+            },
+            {
+              "id": "R18-009",
+              "chiave": "qa-flussi|il reso vale sempre per tutto l'ordine: il cliente non può dire quale articolo, e al negozio si propone di rimborsare tutto e subito",
+              "gravita": "minore",
+              "titolo": "Il reso vale sempre per tutto l'ordine: il cliente non può dire quale articolo, e al negozio si propone di rimborsare tutto e subito",
+              "file": [
+                "app/orders/[id]/return/page.tsx",
+                "app/api/returns/create/route.ts",
+                "app/seller/orders/[id]/page.tsx",
+                "components/seller/ReturnRequestCard.tsx"
+              ]
+            },
+            {
+              "id": "R18-010",
+              "chiave": "qa-flussi|il rifiuto dell ordine può dire «già annullato» quando lo stato è solo cambiato fra lettura e scrittura",
+              "gravita": "minore",
+              "titolo": "Il rifiuto dell ordine può dire «già annullato» quando lo stato è solo cambiato fra lettura e scrittura",
+              "file": [
+                "lib/ordini/annulla.ts"
+              ]
+            },
+            {
+              "id": "R18-011",
+              "chiave": "qa-flussi|le rotte di annullo dicono «ordine già annullato» quando lo stato è solo cambiato",
+              "gravita": "minore",
+              "titolo": "Le rotte di annullo dicono «Ordine già annullato» quando lo stato è solo cambiato",
+              "file": [
+                "lib/ordini/annulla.ts"
+              ]
+            },
+            {
+              "id": "R18-012",
+              "chiave": "qa-flussi|se il cliente annulla un ordine pagato con carta proprio mentre il negozio lo accetta, parte il rimborso e l'ordine accettato si annulla lo stesso",
+              "gravita": "minore",
+              "titolo": "Se il cliente annulla un ordine pagato con carta proprio mentre il negozio lo accetta, parte il rimborso e l'ordine accettato si annulla lo stesso",
+              "file": [
+                "lib/ordini/annulla.ts",
+                "lib/stripe/payout.ts",
+                "app/api/orders/[id]/cancel/route.ts",
+                "app/api/admin/orders/[id]/cancel/route.ts"
+              ]
+            },
+            {
+              "id": "R18-013",
+              "chiave": "qa-flussi|se l'amministratore annulla mentre il fattorino conferma i contanti alla porta, l'ordine resta annullato con i soldi già incassati",
+              "gravita": "minore",
+              "titolo": "Se l'amministratore annulla mentre il fattorino conferma i contanti alla porta, l'ordine resta annullato con i soldi già incassati",
+              "file": [
+                "lib/ordini/annulla.ts",
+                "app/api/admin/orders/[id]/cancel/route.ts",
+                "lib/cassa/registra-incasso.ts"
+              ]
+            },
+            {
+              "id": "R18-014",
+              "chiave": "qa-flussi|sul compenso del fattorino si possono togliere il controllo «consegnato» e il turno contro i doppi bonifici, e 247 prove restano verdi",
+              "gravita": "minore",
+              "titolo": "Sul compenso del fattorino si possono togliere il controllo «consegnato» e il turno contro i doppi bonifici, e 247 prove restano verdi",
+              "file": [
+                "lib/stripe/payout.ts",
+                "app/api/cron/release-payouts/route.ts"
+              ]
+            },
+            {
+              "id": "R18-015",
+              "chiave": "qa-flussi|la strada della carta calcola la scadenza dell'email «nuovo ordine» da new date() e non dal created_at",
+              "gravita": "minore",
+              "titolo": "La strada della carta calcola la scadenza dell'email «Nuovo ordine» da new Date() e non dal created_at",
+              "file": [
+                "lib/stripe/webhook/ordini.ts"
+              ]
+            },
+            {
+              "id": "R18-016",
+              "chiave": "stati-ui|nella scheda ordine dell'amministratore un reso aperto non compare fra i motivi per cui il bonifico è trattenuto",
+              "gravita": "minore",
+              "titolo": "Nella scheda ordine dell'amministratore un reso aperto non compare fra i motivi per cui il bonifico è trattenuto",
+              "file": [
+                "app/admin/orders/[id]/page.tsx",
+                "app/api/cron/release-payouts/route.ts"
+              ]
+            },
+            {
+              "id": "R18-017",
+              "chiave": "stati-ui|con il carrello non letto la tessera «adesso» resta su «sto controllando…» per sempre",
+              "gravita": "minore",
+              "titolo": "Con il carrello non letto la tessera «Adesso» resta su «Sto controllando…» per sempre",
+              "file": [
+                "app/checkout/page.tsx"
+              ]
+            },
+            {
+              "id": "R18-018",
+              "chiave": "stati-ui|mentre la cassa cerca l'indirizzo scritto a mano, «ordina» resta premibile e il fuori zona lo dice ancora il server",
+              "gravita": "minore",
+              "titolo": "Mentre la cassa cerca l'indirizzo scritto a mano, «ordina» resta premibile e il fuori zona lo dice ancora il server",
+              "file": [
+                "components/checkout/ShippingAddressForm.tsx",
+                "app/checkout/page.tsx"
+              ]
+            },
+            {
+              "id": "R18-019",
+              "chiave": "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso",
+              "gravita": "minore",
+              "titolo": "Con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso",
+              "file": [
+                "app/stores/page.tsx",
+                "app/cart/page.tsx",
+                "app/seller/dashboard/page.tsx",
+                "app/seller/reviews/page.tsx",
+                "app/seller/customers/page.tsx",
+                "app/orders/[id]/return/page.tsx",
+                "app/profile/loyalty/page.tsx",
+                "lib/format.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/admin/orders/[id]/page.tsx",
+            "app/api/admin/orders/[id]/cancel/route.ts",
+            "app/api/cron/release-payouts/route.ts",
+            "app/api/orders/[id]/cancel/route.ts",
+            "app/api/returns/create/route.ts",
+            "app/api/rider/orders/[id]/cliente-assente/route.ts",
+            "app/api/stripe/checkout/route.ts",
+            "app/api/stripe/connect/refresh-status/route.ts",
+            "app/cart/page.tsx",
+            "app/checkout/page.tsx",
+            "app/orders/[id]/return/page.tsx",
+            "app/orders/[id]/stato-del-reso.ts",
+            "app/profile/loyalty/page.tsx",
+            "app/rider/orders/[id]/page.tsx",
+            "app/seller/customers/page.tsx",
+            "app/seller/dashboard/page.tsx",
+            "app/seller/orders/[id]/page.tsx",
+            "app/seller/reviews/page.tsx",
+            "app/stores/page.tsx",
+            "components/checkout/ShippingAddressForm.tsx",
+            "components/seller/ReturnRequestCard.tsx",
+            "lib/cassa/registra-incasso.ts",
+            "lib/format.ts",
+            "lib/ordini/annulla.ts",
+            "lib/stripe/client.ts",
+            "lib/stripe/payout.ts",
+            "lib/stripe/webhook/fascia-al-pagamento.ts",
+            "lib/stripe/webhook/ordini.ts"
+          ],
+          "migrazioni": [
+            1170,
+            1179
+          ]
+        },
+        "R19": {
+          "tema": "privacy-legale",
+          "voci": [
+            {
+              "id": "R19-001",
+              "chiave": "privacy-legale|le prove delle frasi pubbliche restano elenchi di parole: cinque promesse chiuse tornano con sinonimi a prove verdi",
+              "gravita": "minore",
+              "titolo": "Le prove delle frasi pubbliche restano elenchi di parole: cinque promesse chiuse tornano con sinonimi a prove verdi",
+              "file": [
+                "app/shipping/page.tsx",
+                "lib/promesse-pubbliche.ts",
+                "app/near/layout.tsx",
+                "app/category/[slug]/layout.tsx",
+                "app/admin/delivery/page.tsx"
+              ]
+            },
+            {
+              "id": "R19-002",
+              "chiave": "qa-flussi|il fattorino respinto che ricarica i documenti non torna nella coda dello staff, e la pulizia dei 90 giorni gli cancella i documenti nuovi",
+              "gravita": "minore",
+              "titolo": "Il fattorino respinto che ricarica i documenti non torna nella coda dello staff, e la pulizia dei 90 giorni gli cancella i documenti nuovi",
+              "file": [
+                "app/api/kyc/start-check/route.ts",
+                "app/api/kyc/upload-document/route.ts",
+                "app/admin/users/page.tsx",
+                "migrations/135_le_prove_scadono.sql"
+              ]
+            },
+            {
+              "id": "R19-003",
+              "chiave": "qa-flussi|col ritiro in negozio riacceso, la rotta contanti non controlla gli orari della fascia",
+              "gravita": "minore",
+              "titolo": "col ritiro in negozio riacceso, la rotta contanti non controlla gli orari della fascia",
+              "file": [
+                "app/api/orders/cod/route.ts"
+              ]
+            },
+            {
+              "id": "R19-004",
+              "chiave": "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+              "gravita": "minore",
+              "titolo": "Gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+              "file": [
+                "app/api/orders/cod/route.ts",
+                "app/profile/addresses/page.tsx"
+              ]
+            },
+            {
+              "id": "R19-005",
+              "chiave": "qa-flussi|la rotta dei contanti non dichiara maxduration con le email in fila",
+              "gravita": "minore",
+              "titolo": "La rotta dei contanti non dichiara maxDuration con le email in fila",
+              "file": [
+                "app/api/orders/cod/route.ts"
+              ]
+            },
+            {
+              "id": "R19-006",
+              "chiave": "qa-flussi|lo stesso carrello rimandato con un'altra fascia riceve «fatto» con l'ordine vecchio",
+              "gravita": "minore",
+              "titolo": "Lo stesso carrello rimandato con un'altra fascia riceve «fatto» con l'ordine vecchio",
+              "file": [
+                "app/api/orders/cod/route.ts"
+              ]
+            },
+            {
+              "id": "R19-007",
+              "chiave": "qa-flussi|nessuno svuota user_carts dopo un ordine pagato con la carta senza rientro",
+              "gravita": "minore",
+              "titolo": "Nessuno svuota user_carts dopo un ordine pagato con la carta senza rientro",
+              "file": [
+                "app/api/orders/cod/route.ts"
+              ]
+            },
+            {
+              "id": "R19-008",
+              "chiave": "qa-flussi|il carrello si riempie di nuovo con la spesa già pagata o già tolta, se si usano due dispositivi o non si torna da stripe",
+              "gravita": "minore",
+              "titolo": "Il carrello si riempie di nuovo con la spesa già pagata o già tolta, se si usano due dispositivi o non si torna da Stripe",
+              "file": [
+                "components/CartCrossDeviceSync.tsx",
+                "lib/cart.ts",
+                "app/orders/page.tsx"
+              ]
+            },
+            {
+              "id": "R19-009",
+              "chiave": "sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+              "gravita": "minore",
+              "titolo": "La registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+              "file": [
+                "app/sign-up/page.tsx"
+              ]
+            }
+          ],
+          "file": [
+            "app/admin/delivery/page.tsx",
+            "app/admin/users/page.tsx",
+            "app/api/kyc/start-check/route.ts",
+            "app/api/kyc/upload-document/route.ts",
+            "app/api/orders/cod/route.ts",
+            "app/category/[slug]/layout.tsx",
+            "app/near/layout.tsx",
+            "app/orders/page.tsx",
+            "app/profile/addresses/page.tsx",
+            "app/shipping/page.tsx",
+            "app/sign-up/page.tsx",
+            "components/CartCrossDeviceSync.tsx",
+            "lib/cart.ts",
+            "lib/promesse-pubbliche.ts"
+          ],
+          "migrazioni": [
+            1180,
+            1189
+          ]
+        }
+      },
+      "rimandate": [
+        "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+        "qa-flussi|in cassa la riga «il codice copre x € della consegna» non ha nessuna prova: se si stacca, sopra una consegna scontata torna la tariffa piena e tutto resta verde",
+        "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti"
+      ],
+      "regia": []
     }
   ],
-  "cucitura": [],
+  "cucitura": [
+    "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+    "qa-flussi|in cassa la riga «il codice copre x € della consegna» non ha nessuna prova: se si stacca, sopra una consegna scontata torna la tariffa piena e tutto resta verde",
+    "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti"
+  ],
   "eccedenza": []
 }

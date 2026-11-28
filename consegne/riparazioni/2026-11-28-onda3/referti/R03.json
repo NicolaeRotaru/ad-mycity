@@ -1,0 +1,203 @@
+{
+  "sessione": "R03",
+  "worktree": "/home/user/mycity/.claude/worktrees/agent-a812d2fa2f5451237",
+  "ramo": "claude/onda3-R03",
+  "testa": "7fbffc02ad5a97226585463a6730385d216e656c",
+  "voci": [
+    {
+      "id": "R03-001",
+      "chiave": "api-backend|se la lettura delle email cade, la ricerca utenti dice «nessuno, ho cercato su tutti», e oltre mille iscritti l'email non si trova",
+      "esito": "riparato",
+      "commit": "bee2d3056",
+      "file": [
+        "app/admin/users/page.tsx",
+        "tests/unit/onda3-r03-001-ricerca-email-non-lette-non-dice-cercato-su-tutti.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r03-001-ricerca-email-non-lette-non-dice-cercato-su-tutti.test.ts --reporter=dot",
+      "non_vacuita": "Senza il fix la lettura della ricerca con le email cadute e nessun nome corrispondente si risolve con un elenco vuoto (\"la ricerca senza email e senza risultati è passata per riuscita: expected false to be true\") e la pagina scrive «Ho cercato su tutti».",
+      "prova": "",
+      "cosa_resta": "Paginazione delle email oltre le 1000 righe (leggiContattiAuthOppureNull), ricerca per email nel database (migrazione 940, da applicare) ed esportazione che si ferma senza email erano già sul main (R08-003, R08-006, R04-016). Restava il caso zero risultati: ora la ricerca risale come errore e la pagina dice che «nessun risultato» NON vuol dire che la persona non esista. Con righe trovate per nome resta la riga «Le email non sono arrivate» (R04-016).",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R03-002",
+      "chiave": "api-backend|se l'email «nuovo ordine» al negozio non parte, nessuno se ne accorge e nessuno la rimanda",
+      "esito": "scelta_di_nicola",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "npx vitest run tests/unit/riparazione-onda2-r03-002-posta-rimandata-rimborso-e-buono.test.ts --reporter=dot",
+      "non_vacuita": "",
+      "prova": "Verificato sul main: «Nuovo ordine» e conferme vanno in email_queue su rifiuto di Resend (lib/email/client.ts:236-239 rimandaA, lib/stripe/webhook/ordini.ts:540 e :574, app/api/orders/cod/route.ts:1998 e :2022), avviso agli amministratori su ok:false (lib/stripe/webhook/posta-non-partita.ts:23-46).",
+      "cosa_resta": "Nessuna modifica in quest'onda. Restano le due cose delle onde prima: (1) l'email del buono al destinatario senza account non va in coda (email_queue.user_id NOT NULL: serve una migrazione + il giro send-emails), lib/stripe/webhook/giftcard.ts:231; (2) la coda la svuota solo il giro send-emails, fermo finché LAVORI_A_ORARIO non è «accesi» (lib/cron/fermo-dei-lavori.ts).",
+      "serve_file_altrui": "",
+      "domanda": "Nicola: quando metti LAVORI_A_ORARIO=accesi su Vercel (Production)? Finché resta spento, le email rimesse in coda (Nuovo ordine, conferme, rimborsi) non le rimanda nessuno da solo. E vuoi che l'email del buono al destinatario senza account entri in coda (serve una migrazione su email_queue)?"
+    },
+    {
+      "id": "R03-003",
+      "chiave": "deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma",
+      "esito": "scelta_di_nicola",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Lato codice già fatto sul main: con la posta spenta sul sito vero suona la campanella agli amministratori, carta e contanti (lib/stripe/webhook/posta-non-partita.ts:57-76, app/api/orders/cod/route.ts:183-200); /api/health segna «degradato» e nomina RESEND_API_KEY, RESEND_FROM, SUPPORT_EMAIL (app/api/health/route.ts:95-142).",
+      "cosa_resta": "È un'azione su Vercel, non sul codice: nessuna modifica (vercel.json e i flussi di rilascio non toccati).",
+      "serve_file_altrui": "",
+      "domanda": "Nicola: su Vercel → Production crea RESEND_API_KEY (Sensitive), RESEND_FROM (mittente del dominio verificato su Resend) e SUPPORT_EMAIL (una casella letta davvero), ripubblica e fai un ordine di prova controllando che arrivino «Nuovo ordine» al negozio e la conferma al cliente."
+    },
+    {
+      "id": "R03-004",
+      "chiave": "pagamenti-stripe|dopo un guasto, chiudere il reso con i passi normali registra due volte lo stesso rimborso, e al negozio la sua parte viene tolta due volte",
+      "esito": "riparato",
+      "commit": "3234372e7, dd7db6994",
+      "file": [
+        "lib/stripe/payout.ts",
+        "app/api/returns/[id]/avanza/route.ts",
+        "tests/unit/onda3-r03-004-reso-col-credito-ripreso-dopo-un-guasto.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r03-004-reso-col-credito-ripreso-dopo-un-guasto.test.ts tests/unit/riparazione-r03-reso-ripreso-non-rimborsa-due-volte.test.ts tests/unit/l-avviso-del-bonifico-non-scritto-non-lascia-un-rimborso-registrato.test.ts --reporter=dot",
+      "non_vacuita": "Senza i due commit: (A) rimborso pieno ripreso dopo decide 500 → «chiudi senza rimborso» passa; (B) DB giù sulla scrittura del segno, ripresa 'ripresa' 412 → quota tolta due volte (3600 invece di 1800). Senza il secondo commit (collaudo): (C, caso del revisore) rimborso pieno con quota+segno caduti → «chiudi senza rimborso» 200 invece di 409 e, tolta solo la parte di refundOrder, «rimborsato» 502; (D) bonifico partito, DB giù sul segno dopo lo storno → la ripresa storna di nuovo: 3600 invece di 1800.",
+      "prova": "",
+      "cosa_resta": "Il segno wallet:<chiave> nasce nella stessa scrittura della quota (tolta dal bonifico da fare o stornata dal bonifico partito). Collaudo: se quota+segno cadono, refundOrder, quando il tetto taglierebbe la cifra, guarda il diario del credito: con la riga della chiave salta il tetto e la prenotazione la decide la 412 ('ripresa' non somma, 'in_corso' ferma), poi finisce quota, segno e stato. avanza guarda anche wallet_ledger (cod_refund, return_<id>): «chiudi senza rimborso» si ferma (diario muto → «riprova») e «rimborsato» col residuo esaurito passa a refundOrder. Sul bonifico partito lo storno di un rimborso con la chiave porta la chiave nei metadati e nella chiave Stripe, si cerca fra gli storni del bonifico prima di farlo, e totale stornato + segno si scrivono insieme. Restano: senza la migrazione 412 applicata, la ripresa di un rimborso pieno senza segno si ferma (la prenotazione senza chiave sfora il lordo: niente doppio conto, ma reso da chiudere a mano) e quella di un parziale può contare due volte il totale rimborsato; la merce del reso può tornare a scaffale due volte nella ripresa se il primo tentativo l'aveva già rimessa (difesa solo nel database, migrazione 160); decide risponde ancora 500 se cade la scrittura sul reso (con avviso).",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R03-005",
+      "chiave": "pagamenti-stripe|rimborso parziale mentre il bonifico stripe al negozio è in partenza (processing): la quota risulta ripresa ma non rientra mai",
+      "esito": "riparato",
+      "commit": "819e11aef, 7fbffc02a",
+      "file": [
+        "lib/stripe/payout.ts",
+        "tests/unit/onda3-r03-005-rimborso-parziale-col-bonifico-in-partenza.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r03-005-rimborso-parziale-col-bonifico-in-partenza.test.ts tests/unit/riparazione-r17-rimborso-pieno-e-bonifico-in-corso.test.ts --reporter=dot",
+      "non_vacuita": "Senza il primo commit: reso da 10 € col bonifico in partenza → storni 0 invece di 900 (due casi). Senza il secondo (nota del collaudo): rimborso pieno con lo storno della quota caduto una volta e lo storno R17-025 riuscito → stato REVERSAL_FAILED invece di REVERSED (e avviso «da recuperare a mano»); storno della quota riuscito → stato REFUNDED col bonifico in mano invece di REVERSED.",
+      "prova": "",
+      "cosa_resta": "Il giro, quando registra il bonifico (TRANSFERRED, nella stessa scrittura legge netto e quote), storna subito quello che ha versato in più (quote tolte dopo il turno); la quota del rimborso si scrive «tolta dal bonifico da fare» solo se lo stato del bonifico è ancora quello letto, e se nel frattempo è TRANSFERRED si storna. Storno che non riesce → REVERSAL_FAILED + avviso. Latente finché i bonifici Stripe sono spenti. Collaudo: dopo uno storno R17-025 riuscito il recupero caduto prima non scrive più REVERSAL_FAILED né l'avviso «vanno recuperati a mano»; se Stripe dice che il bonifico è già tutto stornato, l'ordine REFUNDED passa a REVERSED. Lo stato REVERSED scritto dalla scrittura degli stati su un bonifico partito con lo storno caduto resta coperto da REVERSAL_FAILED, come prima.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R03-006",
+      "chiave": "pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio",
+      "esito": "parziale",
+      "commit": "efe7bb52b",
+      "file": [
+        "lib/stripe/payout.ts",
+        "tests/unit/onda3-r03-006-la-quota-gia-tolta-non-si-toglie-due-volte.test.ts",
+        "tests/unit/riparazione-r03-quota-dopo-il-bonifico-a-mano.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r03-006-la-quota-gia-tolta-non-si-toglie-due-volte.test.ts tests/unit/onda3-r03-007-rimborso-dopo-il-bonifico-segnato-fatto.test.ts tests/unit/riparazione-r03-quota-dopo-il-bonifico-a-mano.test.ts --reporter=dot",
+      "non_vacuita": "Senza il fix l'avviso su un contante HELD (non ancora versato, quota già tolta da «Da versare lunedì») dice «💶 Togli 9,00 € dal prossimo bonifico» → assert «l avviso fa togliere la quota una seconda volta» rosso.",
+      "prova": "",
+      "cosa_resta": "Dopo la 916 il bonifico fatto si segna (PAID_MANUALLY) e il registro dei debiti esiste (contanti_da_recuperare, «Da recuperare dal negozio» nella pagina dei bonifici). Fatto qui: l'avviso «riprendi X €» sul bonifico segnato fatto (commit R03-007) e l'avviso sugli HELD corretto (la quota è già tolta da «Da versare»: non si toglie di nuovo; resta la frase per il pagato a mano non segnato). Non fatto: il «Da versare lunedì» che sottrae da solo le quote da recuperare dello stesso negozio (pagina e funzione SQL non miei, e decisione di soldi).",
+      "serve_file_altrui": "app/admin/payouts/page.tsx (contoDelLunedi / g.lunediCents) e, per coerenza col tasto, public.segna_bonifico_manuale (nuova migrazione): se Nicola sceglie la compensazione, sottrarre g.recuperoCents (righe di contanti_da_recuperare dello stesso negozio) dall'importo «Da versare lunedì» e registrare la compensazione nel bonifico, così che la stessa quota non resti anche in «Da recuperare».",
+      "domanda": "Nicola: le quote da recuperare dei contanti già versati e poi rimborsati vuoi che si tolgano da sole dal prossimo «Da versare lunedì» dello stesso negozio (compensazione), o preferisci chiederle indietro al negozio? Oggi la pagina dei bonifici le mostra a parte e l'avviso dice di riprenderle."
+    },
+    {
+      "id": "R03-007",
+      "chiave": "pagamenti-stripe|un rimborso dopo il bonifico a mano al negozio fa sparire i soldi da recuperare",
+      "esito": "riparato",
+      "commit": "d8e58a989",
+      "file": [
+        "lib/stripe/payout.ts",
+        "tests/unit/onda3-r03-007-rimborso-dopo-il-bonifico-segnato-fatto.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r03-007-rimborso-dopo-il-bonifico-segnato-fatto.test.ts --reporter=dot",
+      "non_vacuita": "Senza il fix un rimborso (pieno o parziale) su un contante PAID_MANUALLY non manda nessun avviso: «nessun avviso dice di riprendere la quota al negozio già pagato: expected [] to have a length of 1».",
+      "prova": "",
+      "cosa_resta": "Ora parte «💶 Riprendi X € da <negozio>: il bonifico a mano era già partito» (una volta per rimborso, con email se l'avviso non arriva), link /admin/payouts; la quota resta scritta sull'ordine ed è quella che contanti_da_recuperare (916) conta in «Da recuperare dal negozio». Lasciato com'è, apposta: sul rimborso pieno lo stato del bonifico diventa REFUNDED (tenerlo PAID_MANUALLY farebbe contare l'ordine rimborsato nel fatturato del negozio, lib/guadagni/negozio.ts:111-115); il «Già pagato» dell'amministratore dal 26/11 si conta dai bonifici registrati (R22-002), non dallo stato; nella pagina del negozio l'ordine compare «Rimborsato».",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R03-008",
+      "chiave": "pagamenti-stripe|se il cliente viene rimborsato prima che il suo ordine nasca, l'ordine nasce lo stesso come pagato e il negozio viene pagato",
+      "esito": "gia_riparato_prima",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r19-rimborso-prima-dell-ordine.test.ts tests/unit/riparazione-onda2-r05-010-contestazione-prima-dell-ordine.test.ts --reporter=dot",
+      "non_vacuita": "",
+      "prova": "lib/stripe/webhook/ordini.ts:268-291 (handleCheckoutCompleted rilegge la carta: rimborsata o contestata → nessun ordine PAID, carrello chiuso, avviso agli amministratori; parziale senza ordini nati → rimborsa il resto); lib/stripe/webhook/rimborsi.ts:43-56 e :75 (charge.refunded senza ordini e carrello ancora PENDING lancia: Stripe ripete). Le 17 prove dei due file passano sul main.",
+      "cosa_resta": "Resta la finestra già annotata dalle onde prima: carrello nato a metà con un rimborso parziale dal cruscotto (gli ordini non ancora nati nascono PAID senza la pausa della divisione).",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R03-009",
+      "chiave": "api-backend|se la cancellazione dell’ordine fallisce dopo quella degli articoli, l’ordine resta senza articoli e la sua merce non torna più",
+      "esito": "riparato",
+      "commit": "55db2fcf5",
+      "file": [
+        "app/api/orders/cod/route.ts",
+        "tests/unit/onda3-r03-009-l-ordine-annullato-a-meta-tiene-i-suoi-articoli.test.ts",
+        "tests/unit/ordini-contrassegno-due-negozi.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r03-009-l-ordine-annullato-a-meta-tiene-i-suoi-articoli.test.ts tests/unit/ordini-contrassegno-due-negozi.test.ts tests/unit/contanti-se-l-annullamento-fallisce-la-chiave-resta.test.ts --reporter=dot",
+      "non_vacuita": "Senza il fix, con la cancellazione dell'ordine del forno che cade, l'ordine resta con 0 articoli: «l ordine rimasto in piedi ha perso gli articoli: expected [] to deeply equal [[PANE, 2]]».",
+      "prova": "",
+      "cosa_resta": "rollbackCreatedCodOrders cancella solo l'ordine: gli articoli vanno con lui (order_items.order_id ON DELETE CASCADE, migrazione 001), nella stessa istruzione. La prova ordini-contrassegno-due-negozi aspettava la cancellazione esplicita degli articoli: aggiornata.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R03-010",
+      "chiave": "api-backend|il link del preventivo che si ferma per troppi codici sbagliati non avvisa nicola",
+      "esito": "riparato",
+      "commit": "7e3f2d16b",
+      "file": [
+        "app/api/preventivo/[codice]/accetta/route.ts",
+        "lib/agenzia/link-fermo-per-oggi.ts",
+        "tests/unit/onda3-r03-010-link-del-preventivo-fermo-avvisa-nicola.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r03-010-link-del-preventivo-fermo-avvisa-nicola.test.ts --reporter=dot",
+      "non_vacuita": "Senza il fix il trentunesimo tentativo del giorno risponde 429 e nessun avviso parte: «il link si ferma e nessuno lo sa: expected [] to have a length of 1».",
+      "prova": "",
+      "cosa_resta": "Avviso «🔒 Link del preventivo fermo fino a domani» una volta per link, tetto e giorno (ora di Piacenza), con solo l'inizio del codice; link /admin/preventivi.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R03-011",
+      "chiave": "api-backend|chi ha il link può esaurire i tentativi e bloccare per un giorno il titolare vero",
+      "esito": "parziale",
+      "commit": "9b5ecbfca",
+      "file": [
+        "app/api/preventivo/[codice]/codice/route.ts",
+        "app/api/preventivo/[codice]/accetta/route.ts",
+        "lib/agenzia/link-fermo-per-oggi.ts",
+        "tests/unit/onda3-r03-011-link-consumato-da-altri-non-lascia-il-titolare-al-buio.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r03-011-link-consumato-da-altri-non-lascia-il-titolare-al-buio.test.ts --reporter=dot",
+      "non_vacuita": "Senza il fix il titolare bloccato legge «Troppe richieste. Riprova tra 86400s.» (assert «si riapre domani» rosso) e Nicola non riceve l'avviso per il tetto dei codici.",
+      "prova": "",
+      "cosa_resta": "Fatta la parte che non dipende dalla scelta: i due tetti del giorno rispondono «si riapre domani, se sei il titolare scrivici a info@…» e Nicola riceve l'avviso del link fermo anche per i codici. Il tetto per link resta com'è (serve contro chi indovina il codice e contro le email a nome di MyCity).",
+      "serve_file_altrui": "",
+      "domanda": "Nicola: per il titolare bloccato da chi ha il link, vuoi un tasto in Admin → Preventivi che riapre il link per oggi (azzera i tetti del giorno di quel link), oppure un tetto per email in aggiunta a quello per link (più permissivo per chi usa la propria email, ma più email possibili a nome di MyCity)?"
+    },
+    {
+      "id": "R03-012",
+      "chiave": "api-backend|il negozio riceve «il cliente ha ritirato il reso» anche quando il rimborso approvato nello stesso momento è poi partito",
+      "esito": "riparato",
+      "commit": "7ce6d2ea7",
+      "file": [
+        "app/api/returns/[id]/avanza/route.ts",
+        "tests/unit/onda3-r03-012-il-reso-approvato-col-rimborso-non-si-ritira.test.ts",
+        "tests/unit/riparazione-r04-reso-nota-del-negozio.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r03-012-il-reso-approvato-col-rimborso-non-si-ritira.test.ts tests/unit/riparazione-r04-reso-nota-del-negozio.test.ts --reporter=dot",
+      "non_vacuita": "Senza il fix il ritiro del cliente su un reso APPROVED con la cifra del rimborso e senza riferimento passa: «il ritiro passa sopra il rimborso approvato: expected 200 to be 409».",
+      "prova": "",
+      "cosa_resta": "Un reso APPROVED con refund_amount_cents e senza refund_id (rimborso «subito» in volo, o uscito con la scrittura sul reso caduta) non si ritira più; senza «rimborsa subito» il ritiro passa come prima. La prova R04-008 usava un reso APPROVED con la cifra (stato del rimborso in volo) per provare le note: portata a refund_amount_cents null, come dopo un'approvazione senza rimborso subito.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    }
+  ],
+  "nuovi_difetti_visti": [
+    "lib/stripe/payout.ts refundOrder, bonifico dei contanti ripreso (bonificoDiPrima): se il tentativo di prima è morto dopo l'avviso e il credito ma prima della quota del negozio, cosaMancaAlBonifico risponde 'niente' e la ripresa esce subito: la quota del negozio non si toglie mai (il buco opposto a R03-004, sulla strada del bonifico).",
+    "lib/stripe/elenco-dei-rimborsi.ts RIMBORSI_A_MENTE = 15: su un ordine con più di 15 rimborsi il segno wallet:<chiave> o bonifico:<cent>:<chiave> può uscire dall'elenco, e la ripresa di quel rimborso non lo riconosce più.",
+    "lib/guadagni/negozio.ts contaNelFatturato guarda solo payout_status (REFUNDED/REVERSED), non payment_status: un ordine rimborsato per intero con lo stato del bonifico conservato (REVERSAL_FAILED) resta nel fatturato del negozio."
+  ]
+}

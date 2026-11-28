@@ -1,0 +1,473 @@
+{
+ "sessione": "cucitura-B",
+ "worktree": "/home/user/mycity/.claude/worktrees/agent-aeff743efb3ae22b0",
+ "ramo": "claude/onda3-cucitura-B",
+ "testa": "85a82af7a9395f2f0672eccde3a93b09f39da7bd",
+ "base": "60a039360",
+ "migrazioni_create": [],
+ "voci": [
+  {
+   "id": "R07-002",
+   "chiave": "coerenza-brand|la primitiva card è usata in 10 file, mentre 141 card sono ridisegnate a mano con quattro raggi diversi",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Migrare le card scritte a mano a <Card> nei file dei proprietari, dopo la scelta della regola; scrivere la regola nel documento del design system. Nessun file toccato: la migrazione delle ~140 card dipende dalla regola dei raggi.",
+   "domanda": "Confermi la regola dei raggi gia' scritta in components/ui/Card.tsx (16px card di contenuto, 20px card prodotto/negozio, 12px riquadri interni), o preferisci un raggio unico per tutte le card, prima di migrare le ~140 card scritte a mano?"
+  },
+  {
+   "id": "R07-005",
+   "chiave": "performance|ogni pagina scarica due caratteri in corsivo che quasi nessuna pagina usa",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Per non precaricare Inter corsivo servono insieme: una seconda istanza localFont col solo corsivo e preload:false in app/layout.tsx (mio), una regola CSS in app/globals.css (non mio) che dica a .italic/em di usare quella famiglia, e il cambio di tests/unit/il-corsivo-del-sito-e-un-corsivo-vero.test.ts:174-207 che oggi pretende Inter precaricato con dritto e corsivo nella stessa istanza. Inter corsivo e' usato davvero (circa 27 punti: note degli ordini, indirizzi, buoni regalo). Nessun file toccato (app/layout.tsx è anche nel giro 2).",
+   "domanda": "Inter corsivo (circa 50 KB) si precarica su ogni pagina perche' lo usano ~27 punti. Preferisci tenerlo cosi' (nessun corsivo finto, 50 KB in piu' alla prima visita) o toglierne il precarico (un attimo di corsivo di riserva su note e indirizzi), cambiando anche la prova comune del corsivo?"
+  },
+  {
+   "id": "R07-008",
+   "chiave": "qa-flussi|il sito invita ancora a diventare rider, ma chi si iscrive viene rimandato alla home senza una parola",
+   "esito": "riparato",
+   "commit": "bdddf081408ca67868daee0ea227bf724f5ab70d",
+   "file": [
+    "app/help/page.tsx",
+    "tests/unit/onda3-cucitura-r07-008-aiuto-porta-ai-fattorini.test.tsx",
+    "tests/unit/riparazione-r05-aiuto-cliente-rider.test.ts",
+    "tests/unit/riparazione-r13-aiuto-rider.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r07-008-aiuto-porta-ai-fattorini.test.tsx tests/unit/riparazione-r05-aiuto-cliente-rider.test.ts tests/unit/riparazione-r13-aiuto-rider.test.ts --reporter=dot",
+   "non_vacuita": "Con app/help/page.tsx di 60a039360: 1 rosso («expected '/lavora-con-noi' to be '/fattorini'»). Le due prove esistenti (r05, r13) fissavano «Ti candidi dal sito» e /lavora-con-noi: aggiornate alla decisione 1 del 26/10, l'intento resta (nessuna candidatura promessa al cliente già registrato).",
+   "cosa_resta": "Con R07 (8b5a091) e questa cucitura le cinque porte (iscrizione, riquadro d'accesso, FAQ, «Lavora con noi», Centro assistenza) portano a /fattorini; le prove nel browser sono allineate in CUC-COLL-R07-008. Fuori dal sito resta quanto R07 ha già detto: chi chiama Supabase direttamente con role=rider crea un fattorino in attesa, che il portiere manda su /fattorini.",
+   "domanda": null
+  },
+  {
+   "id": "R07-009",
+   "chiave": "qa-flussi|il fattorino nuovo non può finire l'iscrizione: la pagina dei documenti lo tiene fuori finché non è approvato",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Nessun cambio nel portiere: lasciare il fattorino non approvato in /rider/onboarding contraddice la decisione 1 del 26/10 (diff pronto nel commit e33ef01 di R19 se la decisione cambia: lib/auth/decisione-portiere.ts, middleware.ts, app/rider/onboarding/page.tsx). La pagina /fattorini ora parla anche al sospeso e al non accettato (CUC-COLL-R07-009).",
+   "domanda": "Confermi che, finche' non c'e' la posizione INAIL, un fattorino che ha creato l'account dal sito resta fuori e viene attivato solo di persona (senza caricare documenti dal sito)? Se invece vuoi che finisca l'iscrizione caricando i documenti, la decisione 1 del 26/10 cambia."
+  },
+  {
+   "id": "R07-012",
+   "chiave": "rls-database|su un progetto supabase nuovo le migrazioni girano, ma i visitatori non leggono quasi nessuna tabella: i permessi non sono scritti",
+   "esito": "riparato",
+   "commit": "454d80fcb41b2e7128c7606f2fb089cdc224b313",
+   "file": [
+    ".github/workflows/ci.yml",
+    "tests/unit/onda3-cucitura-r07-012-progetto-nuovo-in-ci.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r07-012-progetto-nuovo-in-ci.test.ts --reporter=dot ; PGHOST=<dir> PGPORT=5482 PGUSER=postgres bash tests/sql/harness/onda3-r07-su-un-progetto-nuovo-il-catalogo-si-legge.sh r07_nuovo_cucb",
+   "non_vacuita": "Con .github/workflows/ci.yml di 60a039360: 1 rosso («nessun passo lancia lo script del progetto nuovo»). Lo script, lanciato su Postgres 16 locale con tutte le migrazioni di questa base, è verde (exit 0, «su un progetto nuovo il sito si legge e si chiama come su quello vero»): il passo nuovo non accende la CI di rosso.",
+   "cosa_resta": "I permessi erano già scritti (425); ora la CI (lavoro rls-locale, dopo run.sh, col Postgres 17 del lavoro) si accorge di una migrazione nuova che dimentica i suoi GRANT. La variante più forte (togliere le ALTER DEFAULT PRIVILEGES da 00_shim_supabase.sql) non fatta: secondo R18 rompe le prove 19 e 34.",
+   "domanda": null
+  },
+  {
+   "id": "R08-002",
+   "chiave": "sicurezza-auth|il controllo all'ingresso chiude fuori chi aspetta l'approvazione: il negozio nuovo gira in tondo e il fattorino non arriva mai alla pagina dei documenti",
+   "esito": "riparato",
+   "commit": "8b5a091838a081d95e344134a82c6e85411e0ad9 (R07), 7bc250b5fa88d16dea56da1634ef11d6258f2fe3 (R07), bdddf081408ca67868daee0ea227bf724f5ab70d, ef86b93fcec1067237c236d1379020ced5e018e7",
+   "file": [
+    "lib/auth/decisione-portiere.ts (R07)",
+    "app/sign-up/page.tsx (R07)",
+    "app/help/page.tsx",
+    "app/fattorini/page.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/il-portiere-non-chiude-fuori-chi-aspetta-e-non-perde-il-rinnovo.test.ts tests/unit/onda3-r07-009-il-fattorino-non-attivo-sa-perche.test.ts tests/unit/onda3-cucitura-coll-r07-009-fattorino-sospeso-sa-perche.test.tsx --reporter=dot",
+   "non_vacuita": "Nessun commit proprio per questa voce: la metà del negozio era già riparata (prova del portiere 12/12 verde), la metà del fattorino è chiusa da R07-008/R07-009 più le cuciture R07-008 e COLL-R07-009 (vedi le loro prove di non vacuità).",
+   "cosa_resta": "Con la decisione 1 del 26/10 già firmata (reclutamento chiuso, nessun documento dal sito) il ramo «se resta chiuso» chiesto da R08 è fatto: «Rider» non è più offerto all'iscrizione, ogni porta porta a /fattorini e il fattorino non attivo che apre /rider/* ci arriva con una spiegazione. Se Nicola riapre il reclutamento serve il diff di R19 (e33ef01) più il caso del respinto che ricarica (app/api/kyc/upload-document/route.ts:140-143): è la domanda di R07-009.",
+   "domanda": null
+  },
+  {
+   "id": "R08-004",
+   "chiave": "immagini-media|next.config.js ammette ancora le immagini di placehold.co, che il sito non usa più",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Non tolto: togliere solo next.config.js:51 lascia incoerenti gli elenchi legati da prove (l-indirizzo-che-il-sito-non-sa-mostrare-lo-dice-subito lega HOST_IMMAGINI_AMMESSI a remotePatterns e a img-src), e una foto placehold.co rimasta nel database vero diventerebbe un'immagine rotta. In più next.config.js è nel giro 2 (non modificabile ora). Dopo la risposta, in un commit solo: next.config.js:51 e middleware.ts (img-src) senza placehold.co, lib/indirizzo-immagine-ammesso.ts:34, lib/immagine-categoria.ts:47, lib/ai/productContext.ts:50 e le quattro prove elencate da R08.",
+   "domanda": "Nel database vero ci sono ancora foto da placehold.co? (una lettura: SELECT count(*) FROM products WHERE images::text LIKE '%placehold.co%'; lo stesso su profiles.store_logo/store_banner e sulle immagini delle categorie). Se zero si tolgono i cinque elenchi insieme; se no, prima si sostituiscono quelle foto."
+  },
+  {
+   "id": "R08-008",
+   "chiave": "qa-flussi|il campanello del sito conta ancora gruppi e aggiornamenti d'ordine di chi li ha spenti",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Gli aggiornamenti d'ordine spenti si contano ancora: nella categoria 'order' finiscono anche avvisi che non sono aggiornamenti d'ordine (abbonamento non pagato, sponsorizzazione, SOS…), quindi escluderla li nasconderebbe.",
+   "domanda": "Spegnendo «Aggiornamenti ordini», il campanello e la lista devono nascondere anche gli avvisi d'ordine, come fa già la notifica push?"
+  },
+  {
+   "id": "R08-010",
+   "chiave": "qa-flussi|nel giorno dei 18 anni, fra mezzanotte e l'una, il modulo del fattorino dice sì e il database lo rifiuta con un errore generico",
+   "esito": "riparato",
+   "commit": "3db0cc05c7dba67a692ed57fad65fee000fe40d1",
+   "file": [
+    "app/api/rider/anagrafica/route.ts",
+    "tests/unit/onda3-cucitura-r08-010-anagrafica-vincolo-18-anni.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r08-010-anagrafica-vincolo-18-anni.test.ts tests/unit/l-anagrafica-del-fattorino-si-scrive-dal-server.test.ts tests/unit/riparazione-r03-iscrizione-fattorino-senza-scadenze.test.ts --reporter=dot",
+   "non_vacuita": "Con la rotta di 60a039360: 2 rossi su 3 (il 23514 di profiles_maggiore_eta, nel messaggio o nei dettagli, dava 500 «Non è stato possibile salvare i dati»). Il terzo caso (altro vincolo o altro errore resta 500) è la guardia del perimetro, verde anche prima.",
+   "cosa_resta": "Vincolo col giorno di Roma già da R08 (0780b625c); ora anche la rotta risponde 400 con la frase del vincolo (uguale a ETA_NON_SUFFICIENTE di lib/errors.ts, tenuta uguale dalla prova; non importata perché lib/errors porta il tracciamento del browser, posthog.tsx 'use client'). Fuori dal codice: la migrazione onda3_R08_1 va rinumerata e applicata in produzione.",
+   "domanda": null
+  },
+  {
+   "id": "R08-011",
+   "chiave": "sicurezza-auth|col captcha acceso su supabase il cambio password fallirebbe sempre, con l'errore letto come «password non corretta»",
+   "esito": "rimandata_giro2",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "app/profile/settings/page.tsx è nel giro 2. Modifica esatta (come fatta in app/auth/verify-email/page.tsx da CUC-R08-012): import Turnstile, { type ManopolaAntiBot } from '@/components/Turnstile'; const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ''; stati captchaToken/captchaRotto e ref antiBot; <Turnstile ref={antiBot} siteKey={TURNSTILE_SITE_KEY} onVerify={(t) => { setCaptchaToken(t); setCaptchaRotto(null); }} onExpire={() => setCaptchaToken('')} onError={setCaptchaRotto} /> solo se c'è la chiave, sopra il pulsante del cambio password; prima di inviare, se c'è la chiave e manca il gettone, fermarsi con «Completa il controllo anti-robot»; riga 315: body: JSON.stringify({ passwordAttuale: currentPassword, nuovaPassword: newPassword, captchaToken: gettone || undefined }) con const gettone = captchaToken, poi setCaptchaToken('') e antiBot.current?.reset() a ogni tentativo. La rotta lo accetta già (R08).",
+   "domanda": null
+  },
+  {
+   "id": "R08-012",
+   "chiave": "sicurezza-auth|col captcha acceso su supabase il reinvio della mail di conferma fallirebbe: resend parte senza gettone",
+   "esito": "riparato",
+   "commit": "390f26bd937fc7052eeb4bcdca71608aa9085963",
+   "file": [
+    "app/auth/verify-email/page.tsx",
+    "tests/unit/onda3-cucitura-r08-012-reinvio-col-gettone.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r08-012-reinvio-col-gettone.test.tsx tests/unit/riparazione-r12-reinvio-dice-quanto-aspettare.test.tsx tests/unit/riparazione-r12-la-verifica-indica-il-recupero.test.tsx tests/unit/chi-non-trova-l-email-di-conferma-puo-farsela-rimandare.test.ts --reporter=dot",
+   "non_vacuita": "Con la pagina di 60a039360: 2 rossi su 2 (nessun riquadro anti-robot; senza gettone il reinvio partiva lo stesso verso Supabase). Le prove esistenti della pagina (senza la chiave) restano verdi: il riquadro c'è solo con NEXT_PUBLIC_TURNSTILE_SITE_KEY.",
+   "cosa_resta": "Il riquadro c'è solo se c'è la chiave; senza gettone Supabase non si chiama e si dice cosa fare; il gettone si spende una volta e se ne chiede uno nuovo a ogni invio.",
+   "domanda": null
+  },
+  {
+   "id": "R09-002",
+   "chiave": "ai-endpoints|la lettura di più prodotti da foto chiede 6000 token in un tentativo da 60 secondi",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "L'unico tentativo ora dura quanto resta dei 120 s della rotta (vercel.json) meno 10 s, circa 108 s, senza ritentativi: 6000 token arrivano da 56 token/s in su invece che da 100. Sotto i 56 token/s (il Copilot usa 40 come 'fornitore lento') la risposta piu lunga cade ancora. Abbassare il tetto vuol dire accettare piu risposte tagliate (seTagliata rifiuta): soglia di prodotto. Velocita reale del modello non misurata.",
+   "domanda": "Lettura di piu prodotti da foto: con circa 108 s per tentativo teniamo il tetto a 6000 token (cade solo sotto 56 token/s), o lo abbassiamo per i fornitori lenti (es. 4000), accettando che con 10-12 foto ed etichette complete la risposta venga rifiutata come tagliata?"
+  },
+  {
+   "id": "R09-005",
+   "chiave": "privacy-legale|nel riquadro «venduto da» il cliente non trova l'email del negozio",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Nessun file toccato: colonna, fonte e modulo dipendono dalla scelta. Dopo la scelta: una parte in piu nella migrazione della regia (la colonna in fondo a seller_public_profiles, ed eventualmente profiles.<email_pubblica>), in VendutoDa e venduto-da.ts una riga «Email» con mailto (lettura con ripiego se la vista non ha ancora la colonna, come per la 126), e la pagina del negozio per scriverla (app/seller/profile, non mia).",
+   "domanda": "Nel riquadro «Venduto da» (art. 49 c.1 lett. c Cod. Consumo) quale email mostriamo: la PEC che il negozio da gia all'iscrizione (oggi privata: la 126 la tiene fuori apposta) o un campo nuovo «email pubblica di contatto» da far compilare? Se la PEC: va bene pubblicarla anche per i negozi gia iscritti senza chiederglielo?"
+  },
+  {
+   "id": "R09-006",
+   "chiave": "qa-flussi|due veloci pagate con la carta nello stesso momento con un fattorino solo passano tutte e due",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Nessun file toccato. Serve la prenotazione del fattorino prima del pagamento (piano di R15 del 26/11): funzione SQL con lo stesso lucchetto della 840 che conta fattorini accesi contro veloci in corso piu prenotazioni vive e scrive la scadenza, chiamata dalla rotta dopo l'insert di pending_checkouts (23514 -> riga liberata e 409), expires_at della sessione = min(riserva, N); la funzione dei contanti che conta anche le prenotazioni. La carta e spenta al lancio.",
+   "domanda": "R15-010, ancora aperta: quanto dura la prenotazione del fattorino per una veloce pagata con la carta (N minuti) e cosa si fa alla scadenza se il cliente paga dopo (si rifiuta/rimborsa o si consegna lo stesso)?"
+  },
+  {
+   "id": "R09-007",
+   "chiave": "qa-flussi|due ordini dello stesso carrello possono finire a due fattorini diversi, e il secondo fa un viaggio intero per 1 euro",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Fatto da R09: bacheca a giri per carrello. Resta fuori dal codice rinumerare e applicare la migrazione (con 999r/999p), e la regola sugli ordini del carrello ancora in preparazione è la domanda.",
+   "domanda": "Quando il primo fattorino prende gli ordini pronti di un carrello, quelli dello stesso carrello ancora in preparazione vanno tenuti per lui o restano liberi sulla bacheca? (Oggi restano liberi: la scheda del giro lo dice.)"
+  },
+  {
+   "id": "R09-008",
+   "chiave": "qa-flussi|una migrazione che aggiunge una colonna non si può consegnare da sola: i tipi generati vanno rigenerati nello stesso commit",
+   "esito": "fuori_dal_codice",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "node scripts/gen-db-types.mjs && git diff --exit-code lib/database.types.ts",
+   "non_vacuita": "Controllato all'unione: rigenerati i tipi da tutte le migrazioni di questa base (88 tabelle, 918 colonne): nessuna differenza con lib/database.types.ts, quindi nessuna sessione dell'onda ha lasciato colonne senza tipi. Questa cucitura non aggiunge migrazioni.",
+   "cosa_resta": "Resta solo la regola nel programma della regia che scrive le schede (ad-mycity, cervello/riparazione): assegnare lib/database.types.ts alla sessione con la fascia di migrazioni, o rigenerarlo all'unione (npm run db:types; la CI lo controlla già nel passo «I tipi del database sono aggiornati»).",
+   "domanda": null
+  },
+  {
+   "id": "R09-010",
+   "chiave": "rls-database|manca la colonna della scadenza del documento d'identità: si può controllare solo patente e polizza",
+   "esito": "parziale",
+   "commit": "1a9c2792c3d2f06ec98a01522837310c98e256f6",
+   "file": [
+    "app/api/kyc/documenti-rider/[id]/route.ts",
+    "tests/unit/onda3-cucitura-r09-010-scadenza-documento-allo-staff.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r09-010-scadenza-documento-allo-staff.test.ts tests/unit/i-documenti-del-fattorino-arrivano-all-amministratore-con-link-brevi.test.ts tests/unit/l-amministratore-vede-i-documenti-del-fattorino-prima-di-approvarlo.test.ts tests/unit/minori-s05-esame-fattorino.test.ts --reporter=dot",
+   "non_vacuita": "Con la rotta di 60a039360: 2 rossi su 3 (fronte e retro con scade_il null anche con la colonna piena; nessuna rilettura senza la colonna). Il terzo (errore non di colonna = 500 senza seconda lettura) è la guardia.",
+   "cosa_resta": "Fatto: la scheda «Esamina» dello staff riceve la scadenza del documento su fronte e retro (il pannello la mostra già), con rilettura senza la colonna finché onda3_R09_1 non è applicata. Resta: chi scrive la data (oggi nessuno: il caricamento dal sito per i fattorini è chiuso dalla decisione 1, per i negozi è la domanda) e la regola sul documento scaduto; la migrazione va rinumerata e applicata.",
+   "domanda": "Documento d'identita scaduto: cosa deve succedere (blocco delle consegne come patente e polizza nella 270, avviso al fattorino o al negozio, solo segnalazione allo staff)? E va chiesta la scadenza anche ai negozi o solo ai fattorini?"
+  },
+  {
+   "id": "R10-004",
+   "chiave": "microcopy|la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure",
+   "esito": "rimandata_giro2",
+   "commit": "1d9058f71bbf060da3c612470298ddfb7285ff05",
+   "file": [
+    "components/checkout/PaymentMethodSelector.tsx",
+    "components/checkout/OrderSummary.tsx",
+    "components/checkout/ShippingAddressForm.tsx",
+    "app/orders/[id]/review/page.tsx",
+    "app/profile/addresses/page.tsx",
+    "components/home/HowItWorks.tsx",
+    "app/shipping/page.tsx",
+    "tests/unit/onda3-cucitura-r10-004-al-cliente-si-dice-fattorino.test.ts",
+    "tests/unit/riparazione-onda2-r12-009-ritiro-acceso.test.tsx",
+    "tests/unit/la-consegna-da-3-euro-ha-un-nome-solo-e-non-e-mai-gratis.test.tsx",
+    "tests/unit/le-promesse-della-consegna-cambiano-solo-di-proposito.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r10-004-al-cliente-si-dice-fattorino.test.ts --reporter=dot (più le 72 prove che importano i sette file: 530/530 verdi)",
+   "non_vacuita": "Con i sette file di 60a039360 (git apply -R della parte di produzione): 7 rossi su 7. Tre prove esistenti fissavano «rider» (cassa, riepilogo, pagina Spedizioni): aggiornate alla parola nuova, stesse asserzioni.",
+   "cosa_resta": "Fatte le sette pagine del cliente (più «Il tuo rider» della recensione e «In consegna (con nome del rider)» di /shipping). Resta app/checkout/page.tsx (giro 2), riga 1666: label=\"Note per il rider (opzionale)\" → label=\"Note per il fattorino (opzionale)\". I testi legali (Termini, privacy, lib/legal/promessa-cliente-assente.ts:241, :248, :263-265) sono la domanda.",
+   "domanda": "Nei Termini, nella privacy e nel §6 del cliente assente (lib/legal/promessa-cliente-assente.ts:241, :248, :263-265) «Rider» resta il termine contrattuale, oppure si scrive «fattorino» anche lì (cambia la versione dei Termini)?"
+  },
+  {
+   "id": "R10-006",
+   "chiave": "qa-flussi|l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo",
+   "esito": "rimandata_giro2",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "app/checkout/page.tsx è nel giro 2. Modifica esatta, riga 335: `return adesso != null && Math.abs(adesso - it.price) >= 0.01;` → `return adesso != null && prezzoCambiato(it.price, adesso);` con `import { prezzoCambiato } from '@/lib/ordini/prezzo-cambiato';`. Prova: cassa con riga salvata a 1,12 € e prezzo di oggi 1,13 € → compare l'avviso «il prezzo è cambiato».",
+   "domanda": null
+  },
+  {
+   "id": "R10-007",
+   "chiave": "qa-flussi|il reso di un solo articolo: il cliente vede il prezzo pieno della riga, il negozio si vede proporre la riga meno la sua parte di sconto",
+   "esito": "rimandata_giro2",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "app/orders/[id]/return/page.tsx è nel giro 2. Modifica esatta (righe di oggi): riga 12 `import { haUnaParteInContanti, rigaResaCents } from '@/lib/rimborsi/regole-del-rimborso';`; riga 100, nella select dell'ordine, `discount_amount, ` dopo `wallet_applied_cents, `; riga 471 al posto di `formatPrice(Number(riga.unit_price ?? 0) * Number(riga.quantity ?? 1))` scrivere `formatPrice((rigaResaCents(righe, riga.id, Math.round(Number(order?.discount_amount ?? 0) * 100)) ?? Math.round(Number(riga.unit_price ?? 0) * Number(riga.quantity ?? 1) * 100)) / 100)`. Prova: righe da 10 € e 20 €, discount_amount 6 → accanto alla riga da 10 € compare 8,00 €.",
+   "domanda": null
+  },
+  {
+   "id": "R10-009",
+   "chiave": "qa-flussi|la funzione che salva prodotto e varianti in una scrittura sola esiste nel database ma non la chiama nessuno, e le prove la impediscono",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "La pagina di modifica del negozio (app/seller/products/[id]/edit/page.tsx, non di R10) salva ancora in due passi (PATCH /api/seller/products/:id + saveProductVariants dal browser). L ostacolo delle colonne (999g) che l onda 2 aveva visto e tolto da questa migrazione.",
+   "domanda": "Pagina di modifica del negozio: la traccia del salvataggio resta nella rotta PATCH del venditore (che chiamerebbe la funzione lato server), oppure va spostata altrove (es. nel database)? E le modifiche alle varianti dal modulo vanno anche loro nella traccia?"
+  },
+  {
+   "id": "R11-001",
+   "chiave": "architettura|la regola che vieta i tipi «qualunque» non è accesa: 46 sono passati, e 40 permessi di saltare il controllo non saltano niente",
+   "esito": "rimandata_giro2",
+   "commit": "ea19f66d5e6ae485c7573d02c52a74a2bfda4ca1",
+   "file": [
+    "app/api/cron/send-emails/route.ts",
+    "lib/analytics/riconcilia-consenso.ts",
+    "lib/analytics/sentry-config.ts",
+    "lib/coupons.ts",
+    "lib/email/avviso-messaggio-negozio.ts",
+    "lib/ordini/rivendica-il-codice-sconto.ts",
+    ".eslintrc.json",
+    "tests/unit/onda3-cucitura-r11-001-niente-any-in-sei-file.test.ts",
+    "tests/unit/riparazione-onda2-r09-001-any-e-permessi-morti.test.ts",
+    "tests/unit/riparazione-r05-regola-tipi-qualunque.test.ts",
+    "tests/unit/onda3-r07-010-codice-sconto-sensato.test.tsx",
+    "tests/unit/il-codice-sconto-a-uso-unico-non-resta-in-ostaggio-del-tentativo-abbandonato.test.ts",
+    "tests/unit/il-negozio-sa-che-un-cliente-gli-ha-scritto.test.ts",
+    "tests/unit/il-si-ai-cookie-dato-da-anonimo-vale-anche-dopo-l-accesso.test.ts",
+    "tests/unit/riparazione-r12-benvenuto-due-schede.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r11-001-niente-any-in-sei-file.test.ts tests/unit/riparazione-onda2-r09-001-any-e-permessi-morti.test.ts tests/unit/riparazione-r05-regola-tipi-qualunque.test.ts --reporter=dot ; tsc mirato (file cambiati, chiamanti del giro 2 in sola lettura e prove che li importano): pulito",
+   "non_vacuita": "Con i sei file e .eslintrc.json di 60a039360: 2 rossi su 2 (20 any nei sei file; i sei ancora nell'elenco ad avviso). Le 118 prove che importano i moduli cambiati: 814/814 verdi. Il tetto ANY_RIMASTI_AL_PIU della prova R09-001 scende da 22 a 2 (rafforzato); cinque prove passano i loro finti col cast al tipo vero del client.",
+   "cosa_resta": "20 dei 22 any tolti (client Supabase → Pick<SupabaseClient, …>; ripulisciEvento generico che legge ogni pezzo dopo averlo controllato, stesse regole). I direttivi morti erano già errore (reportUnusedDisableDirectives). Restano, nel giro 2: app/orders/[id]/return/page.tsx:86 `useState<any>(null)` → il tipo della riga letta alla riga 100 (id, total_price, delivered_at, created_at, delivery_status, payment_method, stripe_payment_intent, wallet_applied_cents, order_items[]); lib/analytics/server.ts:195 `admin: { from: (t: string) => any }` → `admin: Pick<SupabaseClient, 'from'>` (import type { SupabaseClient } from '@supabase/supabase-js'; le prove che passano un finto vanno castate). Poi togliere l'override (overrides[1]) da .eslintrc.json e mettere ANY_RIMASTI_AL_PIU = 0.",
+   "domanda": null
+  },
+  {
+   "id": "R11-002",
+   "chiave": "architettura|su un preventivo chiuso da nicola il modulo 12 e il pulsante rispondono «ha già accettato»",
+   "esito": "riparato",
+   "commit": "358a89cd31e65d2f23795a1762e6e5d59c0e70a0",
+   "file": [
+    "app/api/agenzia/nuova-attivita/route.ts",
+    "tests/unit/onda3-cucitura-r11-002-modulo-12-preventivo-chiuso.test.ts",
+    "tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r11-002-modulo-12-preventivo-chiuso.test.ts tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts tests/unit/onda3-r11-002-preventivo-chiuso.test.ts --reporter=dot",
+   "non_vacuita": "Con la rotta di 60a039360: 3 rossi (il 409 su preventivo chiuso diceva «ha già accettato», nessun `perche` nel corpo; anche l'asserzione aggiunta in il-modulo-12…:314 è rossa).",
+   "cosa_resta": "Il modulo 12 risponde 409 GIA_ATTIVA (n8n non ritenta) con «Il preventivo di questa attività l'ha chiuso Nicola: non è su MyCity…» e `perche: 'preventivo-chiuso'`; chi ha davvero accettato ha `perche: 'accettato'`.",
+   "domanda": null
+  },
+  {
+   "id": "R11-007",
+   "chiave": "architettura|un'attività rimasta a metà e rifiutata in admin risponde «ha già accettato il preventivo»",
+   "esito": "riparato",
+   "commit": "bd9755a21fff06565dcffea5885240985c88138a",
+   "file": [
+    "app/api/agenzia/nuova-attivita/route.ts",
+    "tests/unit/onda3-cucitura-r11-007-modulo-12-attivita-rifiutata.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r11-007-modulo-12-attivita-rifiutata.test.ts tests/unit/onda3-r11-007-attivita-a-meta-rifiutata.test.ts --reporter=dot",
+   "non_vacuita": "Con la rotta com'era dopo CUC-R11-002: 1 rosso (il 409 sull'attività rifiutata diceva ancora «ha già accettato»).",
+   "cosa_resta": "Il modulo 12 risponde 409 GIA_ATTIVA con «Nicola ha rifiutato questa attività in Admin → Utenti: non è su MyCity…» e `perche: 'rifiutata'`; il rifiuto non si scavalca (già da R11).",
+   "domanda": null
+  },
+  {
+   "id": "R11-009",
+   "chiave": "architettura|il codice pgrst204 su una colonna della 124 ora fa scattare il ripiego per tutti: con la cache dello schema di postgrest vecchia, la scrittura salta gross_total_cents anche a migrazione applicata",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Fatto solo ciò che non dipende dalla scelta: in conRipiegoSchema un PGRST204 su una colonna della 124 ora è logger.error (Sentry) con la diagnosi giusta (memoria dello schema di PostgREST vecchia), le colonne e il rimedio NOTIFY pgrst; il ripiego scrive ancora senza quei campi. Spegnerlo cambia il senso di circa 9 prove «prima della 124» (prima-della-124-la-scrittura-risponde-pgrst204, carrello-finto.ts, aiuti/finto-database-dei-rimborsi.ts, la-contestazione-vinta-ripaga-il-negozio-del-giusto, riparazione-r28-contestazione-parziale-ripiego, le due la-veloce-non-confermata-*, i-turni-dei-bonifici-reggono-postgrest-e-i-contanti-a-mano, minori-s02-freno-della-veloce).",
+   "domanda": "La migrazione 124 è applicata su OGNI database su cui gira il sito (produzione ed eventuali anteprime o copie)? Se sì, un PGRST204 su gross_total_cents / payout_tentativo / rider_payout_tentativo può voler dire solo «memoria di PostgREST vecchia», e il ripiego che oggi scrive senza il lordo o senza il tentativo del bonifico va spento: la scrittura fallisce e si riprova, come già fanno i webhook (modifica in lib/db/migrazione-124.ts, nominaUnaColonna124 solo sulle colonne 126, e in lib/db/migrazione-148.ts). Se no, resta com'è, con l'allarme nuovo."
+  },
+  {
+   "id": "R12-002",
+   "chiave": "architettura|la funzione della spedizione in centesimi accetta ancora i sette ingressi che non servono",
+   "esito": "rimandata_giro2",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "lib/ordini/prezzi.ts è nel giro 2, e senza quella riga il parametro non si toglie (tsc rosso). Da applicare insieme: lib/shipping.ts `export function shippingCentsFor(): number { return Math.round(shippingForEuro() * 100); }` e via il tipo IngressiSpedizione e la frase «shippingCentsFor li accetta ancora…»; lib/ordini/prezzi.ts:263 `return shippingCentsFor();` (e via `coord`, riga 262, se resta senza uso); tests/unit/shipping.test.ts, una-sola-regola-per-la-spedizione, il-carrello-condiviso-non-perde-il-negozio:78, soldi-storni-sconti-e-compensi:139,175 con shippingCentsFor() senza argomenti; i finti di riparazione-r01-carrello-arrotondamento, riparazione-r02-carrello-consegna-mutanti, riparazione-r03-carrello-consegna (vi.mock di @/lib/shipping che legge gli ingressi) da spostare su prezziDelCarrello.",
+   "domanda": null
+  },
+  {
+   "id": "R12-005",
+   "chiave": "architettura|due migrazioni citano una migrazione 426 sui profili che nel deposito non c'è",
+   "esito": "fuori_dal_codice",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Solo un commento in due migrazioni già esistenti (422:8 e 425:16, «migrazione 426» → «migrazione 541»): il mandato vieta di toccarle anche nei commenti (il controllo della deriva confronta il contenuto con quello registrato in produzione). Nessun comportamento cambia. Serve una deroga della regia insieme al riallineamento dell'impronta registrata, oppure si lascia com'è.",
+   "domanda": null
+  },
+  {
+   "id": "R12-006",
+   "chiave": "architettura|gli strumenti degli sviluppatori portano altre 19 falle note, 10 alte, ma nessuna arriva al sito",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Il package-lock.json da solo non chiude niente: servono salti maggiori o overrides in package.json (R01) e il cancello in .github/workflows/ci.yml (R01). I numeri del titolo (19, 10 alte) non valgono più. Non aggiunto il cancello `npm audit --omit=dev --audit-level=critical` in .github/workflows/ci.yml: oggi passerebbe (9 moderate, 1 alta: zod), ma rende un lavoro obbligatorio della CI dipendente dal servizio degli avvisi di npm; va deciso insieme al salto di zod.",
+   "domanda": "Si fa il salto a zod 4 (l'unica falla alta che arriva al sito: memoria esaurita con collezioni enormi, attenuata dai tetti sulla grandezza del JSON) e a resend 6? Sono salti maggiori, da provare su tutte le rotte."
+  },
+  {
+   "id": "R12-007",
+   "chiave": "architettura|il finto clienteavvisi è riscritto in quattro posti e la prova da 1033 righe mescola rotte, notte e una scansione del sorgente",
+   "esito": "parziale",
+   "commit": "85a82af7a9395f2f0672eccde3a93b09f39da7bd",
+   "file": [
+    "tests/unit/chi-vuole-cancellarsi-trova-una-strada-che-funziona.test.ts",
+    "tests/unit/onda3-cucitura-r12-007-la-casella-privacy-in-un-posto-solo.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r12-007-la-casella-privacy-in-un-posto-solo.test.ts tests/unit/chi-vuole-cancellarsi-trova-una-strada-che-funziona.test.ts --reporter=dot",
+   "non_vacuita": "Con la prova grande di 60a039360: 1 rosso su 3 (la prova delle rotte scansiona ancora il sorgente). Le due prove spostate hanno le stesse asserzioni; prima 56 prove nel file grande, adesso 54 lì e 3 nel nuovo (le 2 spostate più la guardia): 57/57 verdi.",
+   "cosa_resta": "Uscite dalla prova delle rotte (983 → 946 righe) la scansione del sorgente e la funzione pura del collegamento, nel file nuovo. Non fatto: spezzare rotte e notte, perché la preparazione (vi.mock di supabase, logger, cancellazione, posta…, ~180 righe) va ripetuta in ogni file di prova (vi.mock non si condivide da un aiuto) e due copie sarebbero peggio di una; e il «doppione» della prima notte non lo è: la prova grande esegue la rotta vera (stato 200, nessun allarme agli amministratori), quella di la-spiegazione-…:78 la libreria recapitaAvvisi. Toglierlo toglierebbe asserzioni.",
+   "domanda": null
+  },
+  {
+   "id": "R12-008",
+   "chiave": "qa-flussi|la cassa accetta ordini senza limite nella stessa fascia oraria, mentre il tetto deciso è 5",
+   "esito": "rimandata_giro2",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Il cuore è già sulla base (409 «fascia piena» dalle due rotte, lucchetto 999s da rinumerare e applicare). La fascia piena spenta in cassa prima del clic tocca file del giro 2: app/checkout/page.tsx (passare cliente e indirizzo al selettore e spostare la fascia scelta se è piena) e lib/quando-arriva.ts (parametro `piene` in fasceAncoraPossibili/fasceDiDomaniPossibili/consegnaScelta). Con quelli: rotta in sola lettura app/api/consegna/fasce-piene/route.ts (giriNellaFascia per ogni fascia ammessa di oggi e domani, porta = cliente + indirizzo della cassa) e components/checkout/DeliverySlotPicker.tsx che le mostra spente con «Fascia piena». Il tetto modificabile dal pannello (riga di impostazioni letta dal trigger 999s e da rifiutoPerFasciaPiena) vuole una migrazione: finché non c'è, ORDINI_PER_FASCIA e il 5 del trigger cambiano insieme.",
+   "domanda": "Le pagine della carta ancora da pagare non contano come giri e il webhook non ricontrolla il tetto: si contano le pagine Stripe aperte come giri prenotati, o al webhook si rimborsa quando la fascia si è riempita nel frattempo? (Al lancio la carta è spenta, quindi oggi non succede.)"
+  },
+  {
+   "id": "R12-009",
+   "chiave": "qa-flussi|gli orari dei negozi non conoscono i festivi: a natale e al patrono la cassa vende consegne come in un giorno qualunque",
+   "esito": "parziale",
+   "commit": "132cef5d71aee6a8a563d94929545047cf6596f5",
+   "file": [
+    "components/seller/StoreHoursEditor.tsx",
+    "components/store-sections/HoursSection.tsx",
+    "lib/promessa-consegna.ts",
+    "tests/unit/onda3-cucitura-r12-009-i-giorni-chiusi-si-scrivono-e-si-vedono.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r12-009-i-giorni-chiusi-si-scrivono-e-si-vedono.test.tsx tests/unit/onda3-r12-009-il-negozio-chiuso-per-natale.test.ts tests/unit/promessa-consegna.test.ts tests/unit/riparazione-r05-orari-piu-e-x.test.ts --reporter=dot (più le 85 prove che importano i moduli cambiati: 649/649 verdi)",
+   "non_vacuita": "Con i tre file di 60a039360: 7 rossi su 8 (l'editor non ha il campo; la scheda dice «Aperto ora» a Natale e non mostra i giorni chiusi; promessaDiConsegna dice aperto e quandoRiapre «alle 16:30»/«domani» il giorno chiuso). L'ottavo (cambiare un giorno tiene le chiusure) è la guardia: setDay le conservava già.",
+   "cosa_resta": "Fatto: l'editor del negozio scrive store_hours.chiusure (data da oggi in poi, elenco con la X, i giorni passati si tolgono alla modifica dopo); la scheda «Orari di apertura» dice «Chiuso oggi» e «Chiuso il 25/12»; la scheda prodotto dice «chiuso» quel giorno e «riapre» salta i giorni chiusi. Resta il filtro «Aperti ora» della vetrina (funzione negozi_aperti_adesso della 231 + app/stores/page.tsx:271, nel giro 2): AND NOT COALESCE((s.store_hours -> 'chiusure') ? to_char(adesso AT TIME ZONE 'Europe/Rome','YYYY-MM-DD'), false), non scritto per non spendere una migrazione su una cosa di sola vista. Quali festivi chiudono da soli è la domanda.",
+   "domanda": "Nei festivi i negozi si considerano chiusi da soli, e quali: i nazionali (1/1, 6/1, Pasqua e Pasquetta, 25/4, 1/5, 2/6, 15/8, 1/11, 8/12, 25/12, 26/12) e Sant'Antonino (4/7)? Un negozio può scegliere di restare aperto? Oppure ogni negozio scrive i suoi giorni chiusi (il meccanismo store_hours.chiusure adesso c'è, manca il campo nell'editor)? Per Natale 2026: Pane Quotidiano è chiuso il 25 e il 26/12?"
+  },
+  {
+   "id": "R12-010",
+   "chiave": "qa-flussi|un negozio che chiude solo uno o due giorni resta «sempre aperto» negli altri",
+   "esito": "parziale",
+   "commit": "e43e727630f13ca97c69dccbaabba7d27a0e5911",
+   "file": [
+    "components/store-sections/HoursSection.tsx",
+    "tests/unit/onda3-cucitura-r12-010-la-scheda-orari-segue-la-cassa.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r12-010-la-scheda-orari-segue-la-cassa.test.tsx tests/unit/minori-s07-orari.test.ts --reporter=dot",
+   "non_vacuita": "Con HoursSection di 60a039360: 1 rosso su 3 (due giorni scritti vuoti: la cassa vende a ogni ora e la scheda scriveva «Chiuso» tutti i giorni). Gli altri due (ferie, orari veri) sono guardie.",
+   "cosa_resta": "Fatta la parte che non dipende dalla scelta: la scheda pubblica usa orariImpostati come la cassa e l'editor, qualunque soglia si scelga. Resta la soglia (R12-004): con 1-3 giorni scritti tutti vuoti il negozio è «senza orari» (aperto sempre) o chiuso; per chiudere uno o due giorni precisi ora c'è store_hours.chiusure con il campo nell'editor (CUC-R12-009).",
+   "domanda": "La stessa di R12-004: i negozi con 1-3 giorni scritti e tutti vuoti si trattano chiusi sempre (soglia a 1) o senza orari come oggi? La query di R12-003 dice se ce ne sono."
+  },
+  {
+   "id": "COLL-R07-010",
+   "chiave": null,
+   "esito": "riparato",
+   "commit": "0e79c01118241c24e1e550620bad5919a45157db",
+   "file": [
+    "lib/coupons.ts",
+    "tests/unit/onda3-cucitura-coll-r07-010-carrello-e-cassa-stessa-regola.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-coll-r07-010-carrello-e-cassa-stessa-regola.test.ts tests/unit/onda3-r07-010-codice-sconto-sensato.test.tsx tests/unit/coupons.test.ts tests/unit/il-carrello-conta-il-primo-ordine-come-la-cassa.test.ts --reporter=dot ; la prova del collaudo (collaudo3/prova-r07-010-spesa-minima-negativa.test.ts, copiata a tempo in tests/unit) è verde",
+   "non_vacuita": "Con lib/coupons.ts di 60a039360: 4 rossi su 6 (spesa minima -1 e «spedizione gratuita» a -1 rifiutati dalla cassa, usi massimi 0 «non valido» invece di «esaurito», regola del valore non esportata). Le 71 prove che importano lib/coupons: 444/444 verdi.",
+   "cosa_resta": "Una regola sola, senza migrazione: la cassa (validateCoupon) guarda il valore come check_coupon (PERCENT 1-100, FIXED > 0); spesa minima negativa, valore di «spedizione gratuita» e usi massimi non cambiano lo sconto. Il modulo dell'amministrazione e i paletti in scrittura restano severi. Il valore che darebbe uno sconto sbagliato resta rifiutato da tutti e due.",
+   "domanda": null
+  },
+  {
+   "id": "COLL-R07-008",
+   "chiave": null,
+   "esito": "riparato",
+   "commit": "b97b5c1c2a9d11eb43a94ccf682e1e4b23075565",
+   "file": [
+    "tests/e2e/02-signup-flow.spec.ts",
+    "tests/e2e/05-auth-flow.spec.ts",
+    "tests/unit/onda3-cucitura-coll-r07-008-e2e-senza-mattonella-rider.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-coll-r07-008-e2e-senza-mattonella-rider.test.ts --reporter=dot",
+   "non_vacuita": "Con le due spec di 60a039360: 2 rossi su 2 (pretendevano «Rider» visibile nell'iscrizione). Le spec Playwright non sono state eseguite qui (servono build e browser).",
+   "cosa_resta": "Le spec pretendono «Rider» assente (toHaveCount(0)) e le due mattonelle restanti visibili; app/help/page.tsx:59 è in CUC-R07-008.",
+   "domanda": null
+  },
+  {
+   "id": "COLL-R07-009",
+   "chiave": null,
+   "esito": "riparato",
+   "commit": "ef86b93fcec1067237c236d1379020ced5e018e7",
+   "file": [
+    "app/fattorini/page.tsx",
+    "tests/unit/onda3-cucitura-coll-r07-009-fattorino-sospeso-sa-perche.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-coll-r07-009-fattorino-sospeso-sa-perche.test.tsx tests/unit/onda3-r07-008-fattorini-di-persona.test.tsx tests/unit/onda3-r07-009-il-fattorino-non-attivo-sa-perche.test.ts --reporter=dot",
+   "non_vacuita": "Con app/fattorini/page.tsx di 60a039360: 1 rosso su 2 (nessuna frase per il sospeso o il non accettato). L'altro (il portiere manda ogni non approvato su /fattorini) è la guardia.",
+   "cosa_resta": "Il portiere conosce solo «approvato sì/no» (lo stato non è nel cookie del ruolo), quindi la pagina parla a tutti e tre: chi aspetta, chi è stato sospeso, chi non è stato accettato, con la stessa strada (scrivere dall'email dell'account).",
+   "domanda": null
+  }
+ ]
+}

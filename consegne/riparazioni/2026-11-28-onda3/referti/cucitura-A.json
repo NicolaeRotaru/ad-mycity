@@ -1,0 +1,369 @@
+{
+ "sessione": "cucitura-A",
+ "worktree": "/home/user/mycity/.claude/worktrees/agent-af2015f8e5e0b8990",
+ "ramo": "claude/onda3-cucitura-A",
+ "testa": "f58a5d3b3f6a5cba01ac9ef0abeaba4235573829",
+ "voci": [
+  {
+   "id": "R01-001",
+   "chiave": "deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Nessun lavoro di codice indipendente: la strada che applica le migrazioni prima di pubblicare c'e' gia' (deploy-dopo-ci.yml) e diventa l'unica solo coi cinque passi di R01-002 (segreti Vercel, variabile RILASCIO_DOPO_CI, poi vercel.json main:false). Nessuno script db:migrate aggiunto: il rilascio usa scripts/applica-migrazioni-mancanti.sh.",
+   "domanda": "Vedi R01-002: stessi cinque passi. Nel frattempo ogni unione che porta una migrazione va preceduta dal lavoro «Migrazioni a mano (produzione)»."
+  },
+  {
+   "id": "R01-002",
+   "chiave": "deploy-sre|ogni unione su main pubblica in produzione senza aspettare la ci",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Restano solo i cinque passi esterni (GitHub Secrets/Variables, prova a mano, poi vercel.json main:false in una sessione dopo). Il facoltativo di scripts/prova-di-fumo.mjs (verdettoDelLavoro che accetta SPENTO) NON fatto: il verdetto del caso interruttore lo scrive gia' correttamente il lavoro (deploy-dopo-ci.yml, passo «Il verdetto»), spostarlo nello script non chiude niente del difetto.",
+   "domanda": "Nicola, per spegnere la pubblicazione automatica di Vercel senza fermare il sito, in quest'ordine: 1) GitHub → Settings → Secrets and variables → Actions → Secrets: VERCEL_TOKEN (Vercel → Account Settings → Tokens → Create), VERCEL_ORG_ID e VERCEL_PROJECT_ID (Vercel → progetto mycity → Settings → General, in fondo), consigliato VERCEL_AUTOMATION_BYPASS_SECRET (Vercel → progetto → Settings → Deployment Protection → Protection Bypass for Automation); controlla che SUPABASE_DB_URL sia la riga «Session pooler». 2) Se l'ultima corsa di «Deriva migrazioni (produzione)» dice che ne mancano piu' di 20, riallinea con docs/migrazioni-baseline-produzione.md. 3) Actions → «Rilascio dopo CI verde» → Run workflow su main: deve finire «✅ Il sito risponde». 4) Settings → Secrets and variables → Actions → Variables: RILASCIO_DOPO_CI = 1. 5) Solo dopo, una sessione porta vercel.json git.deploymentEnabled.main da true a false (la prova onda3-r01-002 controlla che il cartello e il lavoro siano coerenti). Per tornare indietro: prima main:true in vercel.json, poi eventualmente la variabile a 0. Vuoi procedere cosi'?"
+  },
+  {
+   "id": "R01-004",
+   "chiave": "qa-flussi|le tre prove automatiche dell'acquisto vero sono vuote: passano in tre millesimi senza aprire niente",
+   "esito": "riparato",
+   "commit": "3b66760bf",
+   "file": [
+    "tests/e2e/12-la-cassa-dal-carrello-al-pagamento.spec.ts",
+    ".github/workflows/ci.yml",
+    "tests/unit/le-prove-della-cassa-non-passano-senza-aver-guardato.test.ts",
+    "tests/unit/riparazione-r29-la-cassa-e2e-non-diventa-verde-a-vuoto.test.ts",
+    "tests/unit/onda3-cucitura-r01-004-il-contrassegno-gira-col-solo-database.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r01-004-il-contrassegno-gira-col-solo-database.test.ts tests/unit/le-prove-della-cassa-non-passano-senza-aver-guardato.test.ts tests/unit/riparazione-r29-la-cassa-e2e-non-diventa-verde-a-vuoto.test.ts tests/unit/riparazione-onda2-r11-004-la-cassa-disegnata-gira-in-ci.test.ts tests/unit/onda3-r01-004-la-cassa-vera-non-conta-a-vuoto.test.ts --reporter=dot",
+   "non_vacuita": "Con lo spec della base la prova nuova (Playwright vero, CI=1, database locale finto e irraggiungibile, niente Stripe) e' rossa: «il contrassegno non usa Stripe: col database pronto deve girare, non saltarsi … expected 'skipped' to be 'unexpected'».",
+   "cosa_resta": "Codice chiuso: il contrassegno si salta solo senza database LOCALE di prova (come la cassa disegnata); rimborso e bonifico restano sotto il salto unico. Aggiornati la guardia esistente (quarto caso: il contrassegno ora gira e cade cercando il database, gli altri due si saltano col motivo) e cartelli/avvisi del lavoro «La cassa vera» in ci.yml. Esterno: in CI nessun ordine nasce finche' Nicola non accende E2E_DATI_DI_PROVA = 1; da quel giro il contrassegno gira anche senza STRIPE_TEST_SECRET_KEY.",
+   "domanda": "Nicola: accendi la variabile del repository E2E_DATI_DI_PROVA = 1 (Settings → Secrets and variables → Actions → Variables) per far girare la cassa vera sul Supabase locale (0 euro)? Per rimborso e bonifico servono anche il segreto STRIPE_TEST_SECRET_KEY (sk_test_) e la variabile E2E_STRIPE_CONTO_NEGOZIO (acct_ di prova)."
+  },
+  {
+   "id": "R01-009",
+   "chiave": "deploy-sre|la notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi",
+   "esito": "rimandata_giro2",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Tutti e tre i file sono del giro 2 (app/api/orders/cod/route.ts, lib/stripe/webhook/ordini.ts, app/api/cron/send-push/route.ts). Cambio esatto, in UN commit: 1) app/api/orders/cod/route.ts, nel dopoLaRisposta che segue l'inserimento delle campanelle «Nuovo ordine!»: `await mandaSubitoLaPushDelNuovoOrdine(admin, creati.map((c) => c.orderId))` (import da '@/lib/push/subito', stesso client amministrativo); 2) lib/stripe/webhook/ordini.ts, dopo le campanelle dei nuovi ordini dentro dopoLaRisposta: `await mandaSubitoLaPushDelNuovoOrdine(supa, nuovi.map((c) => c.orderId))` (solo gli ordini nati in questo giro, non createdOrderIds); 3) app/api/cron/send-push/route.ts righe ~10-13 e ~24-30: togliere «che oggi nessuna rotta chiama ancora» / «ma nessuna rotta lo chiama ancora» e scrivere che il nuovo ordine manda la push subito e il giro resta la rete di sicurezza (lo pretende tests/unit/riparazione-r18-commento-push-nuovo-ordine.test.ts appena c'e' un chiamante); piu' una prova che controlli la chiamata con gli id degli ordini. lib/push/subito.ts (mandaSubitoLaPushDelNuovoOrdine) esiste gia'. La cadenza del giro in vercel.json resta una scelta di costo (domanda).",
+   "domanda": "In attesa della cucitura, vuoi il giro delle push ogni minuto (vercel.json «* * * * *» invece di «*/5»)? 1.440 chiamate al giorno invece di 288; vale solo quando LAVORI_A_ORARIO e' «accesi»."
+  },
+  {
+   "id": "R01-010",
+   "chiave": "deploy-sre|il pulsante delle migrazioni si ferma a metà se nel database c'è anche un solo ordine chiuso con la posizione del fattorino rimasta e senza fattorino",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "Postgres 16 locale: migrazioni fino alla 190, un ordine DELIVERED con rider_id NULL e rider_lat valorizzato, poi psql -f migrations/191_…sql",
+   "non_vacuita": "",
+   "cosa_resta": "Provato sul Postgres locale: la 191 cade («orders: la posizione la scrive solo il fattorino assegnato», enforce_order_update_rules riga 39) su un database con un ordine chiuso, senza fattorino e con la posizione; la stessa 191 preceduta da SELECT set_config('mycity.allow_order_write', '1', true) passa e azzera la posizione. Nessuna migrazione nuova possibile (un nome onda3_* si ordina dopo la 191) e la regola vieta di toccare la 191: decide Nicola (191 gia' in produzione? correggerla o contare prima con la SELECT in sola lettura).",
+   "domanda": "La 191 e' gia' in produzione? Se no: si corregge la 191 (regola «mai toccare una migrazione esistente») oppure, prima di premere il pulsante, si conta in sola lettura: SELECT count(*) FROM public.orders WHERE delivery_status IN ('DELIVERED','CANCELED') AND rider_id IS NULL AND (rider_lat IS NOT NULL OR rider_lng IS NOT NULL OR rider_position_updated_at IS NOT NULL); con 0 la 191 passa."
+  },
+  {
+   "id": "R02-001",
+   "chiave": "privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Nessun codice indipendente: mancano i dati veri del titolare (variabili NEXT_PUBLIC_TITOLARE_* su Vercel produzione e ripubblicazione) e la scelta sul deploy che si ferma senza P.IVA. lib/legal/titolare.ts e' comunque un file del giro 2.",
+   "domanda": "Nicola, servono i dati veri del titolare (non li invento). Variabili su Vercel produzione, poi ripubblicare: NEXT_PUBLIC_TITOLARE_NOME = nome legale (ditta individuale: nome e cognome, o la ditta col cognome; società: ragione sociale con la forma, es. «… S.r.l.»); NEXT_PUBLIC_TITOLARE_INDIRIZZO = sede (via, civico, CAP, comune, provincia), dovuta già oggi anche senza P.IVA; NEXT_PUBLIC_TITOLARE_PIVA = partita IVA a 11 cifre (o codice fiscale, da confermare col commercialista); NEXT_PUBLIC_TITOLARE_PEC; NEXT_PUBLIC_TITOLARE_EMAIL_PRIVACY (casella privacy letta davvero); solo se è una società: NEXT_PUBLIC_TITOLARE_REA (es. «PC-123456») e NEXT_PUBLIC_TITOLARE_CAPITALE (es. «10.000 € i.v.»). Facoltative (la riga compare solo se ci sono): NEXT_PUBLIC_TITOLARE_EMAIL_RESI, _EMAIL_RECLAMI, _EMAIL_LEGALE, _EMAIL_SICUREZZA, _EMAIL_SEGNALAZIONI, _REFERENTE_PRIVACY (oggi Nicolae Rotaru), _EMAIL_DPO (solo se un DPO è stato nominato formalmente). Inoltre: la soglia «P.IVA quando raggiungeremo i 5000 €» (commento in lib/legal/titolare.ts) va riverificata col commercialista: per il registro un marketplace che incassa commissioni e consegne deve avere la P.IVA dall'inizio. Vuoi anche che il deploy di produzione si fermi se nome legale o P.IVA mancano?"
+  },
+  {
+   "id": "R02-002",
+   "chiave": "privacy-legale|le recensioni dei clienti non si possono segnalare, mentre i termini promettono di togliere quelle non genuine",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Dipende dalla scelta nascondere/cancellare (e dalla migrazione nascosta_at se si nasconde); le modifiche sono gia' scritte in serve_file_altrui del giro 1.",
+   "domanda": "Una recensione segnalata e accolta come falsa o illecita va nascosta (reversibile se l'autore reclama; serve una migrazione) o cancellata (non si può rimettere)? E l'autore va avvisato con la motivazione (DSA art. 17: per me sì)?"
+  },
+  {
+   "id": "R02-005",
+   "chiave": "architettura|senza la casella vera, l'unico recapito del titolare nell'informativa e nella cookie policy è il modulo web",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Codice gia' pronto (altriCanaliDelTitolare): resta da creare la casella privacy vera e metterla in NEXT_PUBLIC_TITOLARE_EMAIL_PRIVACY su Vercel produzione, poi ripubblicare; la sede viene da R02-001.",
+   "domanda": "Qual è la casella privacy che qualcuno legge davvero (es. privacy@mycity-marketplace.com)? Va creata e messa in NEXT_PUBLIC_TITOLARE_EMAIL_PRIVACY."
+  },
+  {
+   "id": "R02-006",
+   "chiave": "privacy-legale|i nomi di sedici account cancellati restano nel registro delle azioni",
+   "esito": "rimandata_giro2",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Il solo pezzo di codice e' in lib/account/cancellazione.ts (giro 2). Cambio esatto: alla cancellazione dell'account azzerare anche il motivo libero scritto dagli amministratori, UPDATE public.audit_logs SET metadata = metadata - 'reason' WHERE target_table = 'profiles' AND target_id = <id> (atomico, nessuna lettura prima). Fuori dal codice: le 20 righe vecchie (16 account) col nome nel database vero, con le due istruzioni SQL del giro 1 (SELECT count poi UPDATE … metadata - 'name' su audit_logs e activity_events), oppure la potatura con CANCELLAZIONI_A_ORARIO accese; e il file orfano nel contenitore products.",
+   "domanda": ""
+  },
+  {
+   "id": "R02-009",
+   "chiave": "privacy-legale|una recensione segnalata come falsa non si può accogliere né togliere",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Stessa scelta e stesse modifiche di R02-002.",
+   "domanda": "Stessa domanda di R02-002: nascondere (reversibile) o cancellare una recensione accolta?"
+  },
+  {
+   "id": "R02-012",
+   "chiave": "privacy-legale|la bozza di chi non completa l'accesso non si cancella all'uscita dall'account o per un altro utente",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "prova al volo (non tenuta) con un deposito finto con key/length: ricordaSessione, metteDaParte('u1'), dimenticaTutti → nessuna chiave mycity:da-parte:* rimasta",
+   "non_vacuita": "",
+   "cosa_resta": "Il primo cambio chiesto (dimenticaTutti che toglie anche le copie messe da parte) c'e' gia': dimenticaTutti chiama scrivi([], d) dopo aver tolto CHIAVE_UTENTE_DEL_BROWSER, e scrivi toglie ogni mycity:da-parte:* di chi non e' in elenco (elenco vuoto = tutte). Verificato con un deposito che ha key/length come il localStorage vero. Resta solo la scadenza della bozza in bozzaLetta (lib/bozza-checkout.ts), di durata da decidere.",
+   "domanda": "Dopo quanto tempo la bozza della cassa scritta da un ospite (nome, telefono, indirizzo) va scartata se nessuno la riprende? Attenzione: R03-025 sostiene il caso «bozza alle 22:30, link di conferma email aperto alle 8:15 del giorno dopo»; una scadenza breve (30-60 min) protegge i dispositivi condivisi ma rompe quel caso."
+  },
+  {
+   "id": "R03-006",
+   "chiave": "pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Restano la compensazione automatica nel «Da versare lunedì» (app/admin/payouts/page.tsx e public.segna_bonifico_manuale con una migrazione nuova): decisione di soldi di Nicola. Niente di indipendente da fare.",
+   "domanda": "Nicola: le quote da recuperare dei contanti già versati e poi rimborsati vuoi che si tolgano da sole dal prossimo «Da versare lunedì» dello stesso negozio (compensazione), o preferisci chiederle indietro al negozio? Oggi la pagina dei bonifici le mostra a parte e l'avviso dice di riprenderle."
+  },
+  {
+   "id": "R03-011",
+   "chiave": "api-backend|chi ha il link può esaurire i tentativi e bloccare per un giorno il titolare vero",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "La parte indipendente e' fatta (giro 1). Resta la scelta fra tasto «riapri il link per oggi» e tetto per email.",
+   "domanda": "Nicola: per il titolare bloccato da chi ha il link, vuoi un tasto in Admin → Preventivi che riapre il link per oggi (azzera i tetti del giorno di quel link), oppure un tetto per email in aggiunta a quello per link (più permissivo per chi usa la propria email, ma più email possibili a nome di MyCity)?"
+  },
+  {
+   "id": "R04-001",
+   "chiave": "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+   "esito": "rimandata_giro2",
+   "commit": "f58a5d3b3",
+   "file": [
+    "app/api/admin/categories/route.ts",
+    "app/api/admin/products/route.ts",
+    "lib/ordini/recesso-per-categoria.ts",
+    "tests/unit/minori-s05-categorie.test.ts",
+    "tests/unit/riparazione-onda2-r04-004-categoria-allergeni-motivo.test.ts",
+    "tests/unit/onda3-cucitura-r04-001-le-categorie-dei-freschi-non-si-spengono.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r04-001-le-categorie-dei-freschi-non-si-spengono.test.ts tests/unit/minori-s05-categorie.test.ts tests/unit/riparazione-onda2-r04-004-categoria-allergeni-motivo.test.ts tests/unit/minori-s05-nuovo-prodotto.test.ts --reporter=dot",
+   "non_vacuita": "Con le due rotte della base 4 casi su 10 rossi: lo slug di «Panificio» si cambia (200), una categoria dei freschi vuota si cancella, la scrittura vale anche se il genitore e' cambiato dopo la lettura, il pane sulla sola radice «Alimentari» nasce dal pannello dell'amministratore.",
+   "cosa_resta": "Fatto: (a) la rotta delle categorie rifiuta cambio di slug e cancellazione delle categorie di CATEGORIE_DEPERIBILI e lo spostamento di una loro sottocategoria fuori dai freschi (regola pura rifiutoPerIFreschi); il pannello che rimanda slug e genitore invariati salva; la scrittura vale solo se slug e genitore sono quelli letti (409 se no), stessa cosa per la cancellazione. (b) il «Nuovo prodotto» dell'amministratore rifiuta un prodotto sulla sola radice «Alimentari» che ha sottocategorie (stessa frase del modulo). Il caricamento da file e le proposte AI creano sempre bozze (nessuna foto / status draft): il buco resta alla PUBBLICAZIONE della bozza, in due file del giro 2. Cambio esatto: components/seller/ProductForm.tsx, sottocategoriaObbligatoria vera anche in modifica quando il prodotto passa da bozza a in vendita (non solo mode === 'create'); lib/products/salvataggio-tracciato.ts, al passaggio draft→available rifiutare con SCEGLI_LA_SOTTOCATEGORIA se soloSullaRadiceDegliAlimentari(categorie, category_id) (entrambi da lib/ordini/recesso-per-categoria.ts). (c) «Altro» e «Freezer»: scelta di Nicola (domanda).",
+   "domanda": "«Altro» su un prodotto escluso dal recesso: oggi il reso nasce con la nota per il negozio. Va rifiutato quando la nota parla di ripensamento (col rischio di rifiutare un difetto vero descritto male)? E «Freezer» resta fuori dai freschi?"
+  },
+  {
+   "id": "R04-002",
+   "chiave": "privacy-legale|le foto dei resi restano pubbliche su internet per sempre, anche dopo che il cliente cancella l'account",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Prima serve migrations/500 (magazzino chiuso returns) in produzione (azione di Nicola); poi il commit unico di tre file del giro 1, di cui lib/account/cancellazione.ts e' del giro 2 (SECCHI_CON_FILE_PERSONALI con 'returns'), insieme a lib/storage/regole-secchi.ts e scripts/backup-db.sh. La potatura delle foto orfane dei resi mai inviati passa da lib/privacy/potature-ritenzione.ts ma gira da app/api/cron/process-deletions/route.ts e si dichiara in app/privacy/page.tsx (giro 2), e vuole un modo di elencare gli oggetti del deposito: non fatta. Storie e vetrina del negozio cancellato: domanda.",
+   "domanda": "Applicare migrations/500 (magazzino chiuso `returns`) in produzione, o confermare che c'è già? Alla cancellazione di un negozio vanno tolte anche le storie (`stories`) e logo e foto della vetrina in products/<negozio>/? (oggi lo script delle copie tratta `stories` come un secchio che l'app non svuota mai)."
+  },
+  {
+   "id": "R04-003",
+   "chiave": "rls-database|chi ha fatto anche un solo ordine non riesce a cancellare il proprio account",
+   "esito": "riparato",
+   "commit": "81c27594e",
+   "file": [
+    "tests/sql/rls/31-la-cancellazione-non-lascia-l-indirizzo-di-casa.test.sql",
+    "tests/unit/onda3-cucitura-r04-003-la-prova-31-cancella-come-in-produzione.test.ts"
+   ],
+   "verifica_comando": "PGHOST=<dir> PGPORT=5481 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -d t -f tests/sql/rls/31-la-cancellazione-non-lascia-l-indirizzo-di-casa.test.sql ; npx vitest run tests/unit/onda3-cucitura-r04-003-la-prova-31-cancella-come-in-produzione.test.ts --reporter=dot",
+   "non_vacuita": "Postgres locale: col file nuovo, database senza onda3_R04_1 (SALTA_MIGRAZIONI) → ERROR «orders: modifica di un campo protetto non consentita»; con tutte le migrazioni → 6 controlli verdi. Il file vecchio era verde anche senza onda3_R04_1. La prova vitest e' rossa (2 casi su 3) col file vecchio.",
+   "cosa_resta": "La prova 31 ora cancella come in produzione: token tolto, GRANT minimi, SET LOCAL ROLE supabase_auth_admin, DELETE, RESET ROLE. Controllato anche l'avviso del giro 1: sulla testa onda3 enforce_order_update_rules e' riscritta da una sola migrazione (onda3_R04_1), R07 non ne porta una seconda.",
+   "domanda": ""
+  },
+  {
+   "id": "R04-005",
+   "chiave": "architettura|le schede degli agenti restano in n8n dopo la cancellazione dell'account",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "La cancellazione delle schede dipende dall'azione «archivia» in n8n (Nicola). L'aggiunta facoltativa schede_agente all'esportazione (app/api/account/export/route.ts) NON fatta: elencoSchede risponde [] anche quando n8n non risponde, quindi l'esportazione direbbe «nessuna scheda» senza saperlo; va fatta insieme all'azione n8n, con un esito che distingua «nessuna» da «non lette».",
+   "domanda": "Nel flusso 14c (webhook venditori-scheda) serve un'azione «archivia» che riceve {azione:'archivia', email}, toglie l'email dalle righe di «Schede per il venditore» senza cancellarle e risponde {ok:true, archiviate:<n>}. La crei tu in n8n?"
+  },
+  {
+   "id": "R04-006",
+   "chiave": "frontend-ux|in admin «contanti da ritirare» resta per sempre: manca «incassato» e il promemoria del mese",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Lo stato «incassato» e il promemoria vogliono la tabella di soli inserimenti (migrazione) con regole di soldi che dipendono dalle risposte.",
+   "domanda": "Per segnare «incassato»: il mese di canone parte dal giorno dello sblocco o dal primo servizio di SDG? Chi lo segna (solo tu, o anche l'agente che ritira), e si può annullare un incasso segnato per errore? Con le risposte servono una tabella di soli inserimenti (una migrazione) e il pulsante in Admin."
+  },
+  {
+   "id": "R04-007",
+   "chiave": "frontend-ux|le pagine di prodotti, negozi e categorie che non esistono rispondono «tutto ok» invece di «non trovato»",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Il 200 al posto del 404 lo tengono app/loading.tsx e app/store/loading.tsx: toglierli e' la scelta chiesta.",
+   "domanda": "Per la 404 vera su prodotti, negozi e categorie che non esistono vanno tolte le due attese generali (app/loading.tsx, app/store/loading.tsx): cliccando una pagina senza attesa propria, quella di prima resta ferma finché il server non risponde (niente «Stiamo caricando…» né scheletro del negozio in quell'attimo). Togliamo le attese (404 vera) o le teniamo (200 con noindex)?"
+  },
+  {
+   "id": "R04-012",
+   "chiave": "frontend-ux|altri percorsi di facebook non elencati possono essere salvati come nome del profilo",
+   "esito": "parziale",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Nessun cambio in questo giro. Il residuo e' intrinseco a un elenco: una parola sconosciuta di 3+ lettere senza coda (facebook.com/<strada-nuova>) e' indistinguibile da un nome vero senza chiedere a Facebook. Mitigazione possibile, non fatta: sotto il campo Facebook (components/seller/SocialLinksFields.tsx) mostrare il link che apriranno i clienti, cosi' il negozio vede subito «facebook.com/watch».",
+   "domanda": ""
+  },
+  {
+   "id": "R05-005",
+   "chiave": "mobile-pwa|il manifest blocca l'app in verticale e non ha le schermate per la finestra d'installazione",
+   "esito": "fuori_dal_codice",
+   "commit": "2b881e90b",
+   "file": [
+    "lib/funzioni-al-lancio.ts",
+    "tests/unit/onda3-cucitura-r05-005-app-installabile-con-le-schermate.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r05-005-app-installabile-con-le-schermate.test.ts tests/unit/minori-s07-interruttori.test.ts --reporter=dot",
+   "non_vacuita": "Col commento della base la prova e' rossa: il «Per riaccendere» di APP_INSTALLABILE_ACCESA non nomina le schermate narrow/wide del manifest.",
+   "cosa_resta": "Fatto il cambio chiesto: il «Per riaccendere» nomina le schermate narrow e wide in public/manifest.json (foto vere). In piu' la prova diventa rossa se qualcuno accende APP_INSTALLABILE_ACCESA senza le due schermate PNG nel manifest. Restano le due schermate vere del sito, che da qui non si possono fare.",
+   "domanda": "Mi mandi due schermate vere del sito (telefono ~1080x1920 e computer ~1280x720), o le facciamo alla prima prova sul telefono vero prima di accendere APP_INSTALLABILE_ACCESA?"
+  },
+  {
+   "id": "R05-009",
+   "chiave": "pagamenti-stripe|la consegna da 3 € ha ancora altri nomi: «costo di consegna» su stripe, «consegna a domicilio» in cassa, «consegna a casa» in home",
+   "esito": "riparato",
+   "commit": "eb78669e8",
+   "file": [
+    "components/home/HeroStoreCard.tsx",
+    "app/admin/orders/[id]/page.tsx",
+    "tests/unit/le-frasi-della-consegna-non-tornano-indietro.test.tsx",
+    "tests/unit/onda3-cucitura-r05-009-consegna-un-nome-in-home.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r05-009-consegna-un-nome-in-home.test.ts tests/unit/riparazione-r29-un-nome-per-la-consegna.test.ts tests/unit/le-frasi-della-consegna-non-tornano-indietro.test.tsx --reporter=dot",
+   "non_vacuita": "Con HeroStoreCard e la scheda ordine Admin della base i 4 casi della prova nuova sono rossi (c'e' ancora «Consegna a casa» / «Consegna a domicilio», VOCE_CONSEGNA non importata).",
+   "cosa_resta": "Home: «Consegna MyCity · all'ora che scegli» da VOCE_CONSEGNA; anche il quarto nome in Admin (Modo: VOCE_CONSEGNA). Aggiornata la prova che disegna HeroStoreCard (si aspettava «Consegna a casa»). Restano le frasi di promessa «Consegna a casa, all'ora che scegli» in lib/promessa-consegna.ts (scheda prodotto): non sono il nome della voce da 3 euro, come gia' deciso in R29.",
+   "domanda": ""
+  },
+  {
+   "id": "R05-010",
+   "chiave": "pagamenti-stripe|sui buoni regalo la contestazione va in una sola direzione: una richiesta di informazioni della banca annulla il buono, e se mycity vince non torna",
+   "esito": "scelta_di_nicola",
+   "commit": "8df2552d2",
+   "file": [
+    "lib/funzioni-al-lancio.ts",
+    "tests/unit/onda3-cucitura-r05-010-buono-vinto-nel-per-riaccendere.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r05-010-buono-vinto-nel-per-riaccendere.test.ts tests/unit/riparazione-r11-buono-regalo-contestato.test.ts --reporter=dot",
+   "non_vacuita": "Col commento della base la prova e' rossa: il «Per riaccendere» di BUONI_REGALO_IN_VENDITA non nomina la riattivazione automatica del buono vinto in contestazione.",
+   "cosa_resta": "Fatto il cambio indipendente (il «Per riaccendere» della vendita dei buoni nomina la riattivazione automatica, chi la chiama e chi la fa oggi). Resta la funzione del database (una migrazione) e la chiamata in dispute.ts (giro 2): dipende dalla domanda.",
+   "domanda": "La riattivazione automatica del buono vinto in contestazione la scrivo adesso (spende uno dei 6 nomi di migrazione rimasti) o resta nel «Per riaccendere» della vendita dei buoni, che oggi è spenta?"
+  },
+  {
+   "id": "R05-012",
+   "chiave": "privacy-legale|il link «ho già un account» lascia nome, indirizzo e telefono nel browser senza scadenza",
+   "esito": "scelta_di_nicola",
+   "commit": "860a5420a",
+   "file": [
+    "app/cookies/page.tsx",
+    "tests/unit/onda3-cucitura-r05-012-bozza-della-cassa-nella-cookie-policy.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r05-012-bozza-della-cassa-nella-cookie-policy.test.tsx tests/unit/ogni-cookie-e-dichiarato.test.ts tests/unit/minori-s08-testi-legali.test.tsx --reporter=dot",
+   "non_vacuita": "Con la cookie policy della base la prova (pagina disegnata, riga della prima tabella) e' rossa: nessuna riga mc_checkout_draft.",
+   "cosa_resta": "La cookie policy dichiara mc_checkout_draft fra i tecnici di prima parte (cosa tiene, quando si cancella, dal link solo nella scheda), con la durata che il codice fa oggi. Resta la scadenza della bozza scritta da «Ordina» (R19-009/R26): se Nicola firma le 2 ore, la durata nella tabella diventa «2 ore».",
+   "domanda": "La bozza scritta da «Ordina» da ospite (nome, indirizzo, telefono in localStorage, serve a chi conferma l'email in una scheda nuova) deve avere una durata? La versione pronta di R26 la butta dopo 2 ore: la firmi, o vuoi un'altra durata?"
+  },
+  {
+   "id": "R06-001",
+   "chiave": "qa-flussi|un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "La parte indipendente (allarme all'ultimo ritiro utile) e' del giro 1. Resta la scadenza automatica dell'accettato mai pronto: decisione.",
+   "domanda": "Un ordine accettato e mai segnato «Pronto», passato l'ultimo ritiro utile (o 2 ore dall'accettazione senza fascia), va annullato da solo con rimborso come il NEW scaduto, o resta fermo con l'allarme finché decide l'amministrazione? Se si annulla: con quale margine dopo l'ultimo ritiro?"
+  },
+  {
+   "id": "R06-005",
+   "chiave": "api-backend|il cron degli ordini scaduti ricopia la logica di annullo invece di usare annullaerimborsa",
+   "esito": "rimandata_giro2",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Non e' una scelta di business ma tocca app/api/cron/expire-stale-orders/route.ts e lib/ordini/annulla.ts, entrambi del giro 2. Cambio: far passare la presa NEW→CANCELED (:264-280), la rimessa in coda se Stripe cade (:376-381), il ripristino della merce (:406) e le campanelle (:458-478) da annullaERimborsa, insegnando ad annullaERimborsa a rimettere in coda un ordine dopo un rimborso caduto e a rimandare gli avvisi a fine giro (R04-018); con le 23 prove del giro e quelle dei rimborsi, in un lavoro a parte.",
+   "domanda": ""
+  },
+  {
+   "id": "R06-010",
+   "chiave": "microcopy|nella campanella metà degli avvisi comincia con una faccina e metà no",
+   "esito": "rimandata_giro2",
+   "commit": "ae3e9a9a3",
+   "file": [
+    "app/api/admin/disputes/[id]/resolve/route.ts",
+    "app/api/disputes/route.ts",
+    "app/api/rider/cash-confirm/route.ts",
+    "app/api/rider/orders/[id]/cliente-assente/route.ts",
+    "app/api/rider/sos/avvisa/route.ts",
+    "app/api/segnalazioni/route.ts",
+    "lib/agenzia/link-fermo-per-oggi.ts",
+    "lib/email/templates.ts",
+    "lib/ordini/veloce-non-confermata.ts",
+    "lib/rimborsi/bonifici-da-fare.ts",
+    "lib/rimborsi/email-dei-resi.ts",
+    "lib/stripe/storno-senza-esito.ts",
+    "lib/stripe/webhook/carrello-scaduto.ts",
+    "lib/stripe/webhook/contestazione-buoni.ts",
+    "lib/stripe/webhook/contestazione-prima-dell-ordine.ts",
+    "lib/stripe/webhook/posta-non-partita.ts",
+    "lib/stripe/webhook/rimborso-respinto-dalla-banca.ts",
+    "lib/stripe/webhook/servizi.ts",
+    "lib/stripe/webhook/sponsorizzati.ts",
+    "lib/stripe/webhook/trasferimenti.ts",
+    "tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts",
+    "tests/unit/onda3-r06-010-avvisi-e-oggetti-senza-faccine.test.ts",
+    "tests/unit/il-reso-misto-dice-il-credito-gia-tornato.test.ts",
+    "tests/unit/il-rimborso-dei-contanti-arriva-col-bonifico.test.ts",
+    "tests/unit/il-rimborso-respinto-si-rimette-a-posto-una-volta-sola.test.ts",
+    "tests/unit/la-pagina-dell-ordine-aspetta-il-bonifico.test.ts",
+    "tests/unit/minori-s02-freno-della-veloce.test.ts",
+    "tests/unit/riparazione-onda2-r05-010-contestazione-prima-dell-ordine.test.ts",
+    "tests/unit/riparazione-r11-buono-regalo-contestato.test.ts",
+    "tests/unit/riparazione-r14-incasso-avvisi.test.ts",
+    "tests/unit/riparazione-r28-rimborso-respinto-da-dividere.test.ts",
+    "tests/unit/un-avviso-ripetuto-non-rifa-il-lavoro.test.ts",
+    "tests/unit/un-reso-e-un-rimborso-respinto-insieme-non-si-cancellano.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts tests/unit/onda3-r06-010-avvisi-e-oggetti-senza-faccine.test.ts tests/unit/riparazione-r31-titoli-senza-faccine.test.ts --reporter=dot  (piu' le 193 prove che importano i moduli toccati: 1426 verdi)",
+   "non_vacuita": "Coi file della base la guardia nuova (albero di TypeScript su app, lib, components: title/titolo/subject/oggetto, primo argomento di notifyAdmins anche nelle scelte a ? b : c, <h1>) e' rossa con 48 titoli con la faccina in 20 file fuori dal giro 2.",
+   "cosa_resta": "Tolta la faccina iniziale da 48 titoli (campanelle, avvisi agli amministratori, oggetti e <h1> delle email, compreso il «💶» del rimborso dei contanti con la prova che lo fissava e TITOLO_DEL_BONIFICO_DA_FARE, usato anche da lib/stripe/payout.ts) e dai titoli del reso chiuso (titoloDelResoRimborsato). Restano, nei file del giro 2 (elencati in ASPETTANO_IL_GIRO2 della guardia nuova): togliere la faccina iniziale da ogni title:/titolo:/primo argomento di notifyAdmins in app/api/admin/users/[id]/moderate/route.ts (✅ ❌ ⏸️), app/api/orders/cod/route.ts (📭), app/api/returns/[id]/avanza/route.ts e decide/route.ts (⚠️, e «✓ Reso approvato» / «✕ Reso rifiutato»), app/api/returns/create/route.ts (↩️), lib/stripe/payout.ts (⚠️ ×10), lib/stripe/webhook/abbonamenti.ts, contestazione-parziale-vinta.ts, dispute.ts (ℹ️ ⚠️ ✓ ✕), fascia-al-pagamento.ts, ordini.ts, quadratura.ts, rimborsi-da-fuori.ts, rimborsi.ts; poi aggiornare le prove che fissano quei titoli (un-avviso-ripetuto-non-rifa-il-lavoro.test.ts :247 :259 :262 :332 :341 :380 e simili) e togliere i file da ASPETTANO_IL_GIRO2. Fuori da quei file: il grilletto del database notify_admins_on_sos (migrazione 037, ancora vivo) scrive «🆘 SOS RIDER» nella campanella: serve un CREATE OR REPLACE in una migrazione, non fatto per non spendere un nome per una faccina (la push della rotta ora dice «SOS RIDER»).",
+   "domanda": ""
+  }
+ ]
+}

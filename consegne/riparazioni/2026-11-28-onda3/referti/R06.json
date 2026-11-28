@@ -1,0 +1,212 @@
+{
+  "sessione": "R06",
+  "worktree": "/home/user/mycity/.claude/worktrees/agent-ae2821869b8de6d2c",
+  "ramo": "claude/onda3-R06",
+  "testa": "8f75ceaebace367b1ddf365ec2c0b9d2e47073b1",
+  "voci": [
+    {
+      "id": "R06-001",
+      "chiave": "qa-flussi|un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai",
+      "esito": "parziale",
+      "commit": "97ab42797",
+      "file": [
+        "app/api/cron/operational-alerts/route.ts",
+        "tests/unit/onda3-r06-001-accettato-all-ultimo-ritiro.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r06-001-accettato-all-ultimo-ritiro.test.ts tests/unit/riparazione-r06-accettato-ritirato-fermi.test.ts tests/unit/riparazione-onda2-r06-001-accettati-oltre-i-cinquanta.test.ts --reporter=dot",
+      "non_vacuita": "Col sorvegliante di main (git show HEAD:app/api/cron/operational-alerts/route.ts) 2 casi su 4 rossi: alle 12:50 la «Oggi · 13:00–16:30» di un forno che chiude alle 13 non suona (expected [] to include 'ACCETTATO_MAI_PRONTO|c1000001…'), e la 9:00–11:00 alle 10:20 col negozio aperto tutto il giorno non suona.",
+      "prova": "",
+      "cosa_resta": "Fatto il punto debole indipendente dalla scelta: l'allarme ACCETTATO_MAI_PRONTO suona all'ultimo ritiro utile (entroQuandoAccettare con gli orari del negozio, la stessa regola di cassa, rotte e giro notturno) invece che alla fine della fascia; senza orari resta la fine della fascia, senza fascia le 2 ore. Gli allarmi per accettato e ritirato fermi c'erano già (onde 1 e 2). Resta la scadenza automatica dell'accettato mai pronto: è una scelta di Nicola.",
+      "serve_file_altrui": "",
+      "domanda": "Un ordine accettato e mai segnato «Pronto», passato l'ultimo ritiro utile (o 2 ore dall'accettazione senza fascia), va annullato da solo con rimborso come il NEW scaduto, o resta fermo con l'allarme finché decide l'amministrazione? Se si annulla: con quale margine dopo l'ultimo ritiro?"
+    },
+    {
+      "id": "R06-002",
+      "chiave": "qa-flussi|le email «ordine pronto» e «ordine consegnato» in produzione non partono mai: il grilletto che le accoda non c'è",
+      "esito": "scelta_di_nicola",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "grep -n \"trg_enqueue_order_status_email\" migrations/150_l_ordine_pronto_e_consegnato_arrivano_per_email.sql migrations/215_minori_s04_database.sql",
+      "non_vacuita": "",
+      "prova": "Nel codice il grilletto c'è: migrations/150_l_ordine_pronto_e_consegnato_arrivano_per_email.sql:162-166 (trg_enqueue_order_status_email AFTER UPDATE OF delivery_status), funzione ridefinita in migrations/215_minori_s04_database.sql:394; i due modelli esistono e sono di servizio (lib/email/templates.ts:968, :979, :1071-1072). La riverifica del 24/10 l'ha visto anche in produzione.",
+      "cosa_resta": "Nessun codice da cambiare: le email non partono perché il giro /api/cron/send-emails in produzione non ha la chiave di servizio di Supabase né le chiavi della posta (carta #154). Non ho letto il database di produzione (strumenti vietati).",
+      "serve_file_altrui": "",
+      "domanda": "Nicola: metti su Vercel Production SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY e RESEND_FROM, poi segui un ordine vero fino all'email «ordine pronto» spedita (riga in email_queue con sent_at). Dopo quel controllo la voce si chiude?"
+    },
+    {
+      "id": "R06-003",
+      "chiave": "qa-flussi|la posizione del negozio può finire lontano da piacenza, o restare quella vecchia, e il modulo la salva lo stesso",
+      "esito": "scelta_di_nicola",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "npx vitest run tests/unit/riparazione-onda2-r06-002-civico-dopo-la-virgola.test.ts tests/unit/riparazione-onda2-r06-002-posizione-in-area-nel-database.test.ts --reporter=dot",
+      "non_vacuita": "",
+      "prova": "Il codice delle onde 1 e 2 c'è tutto su main: components/StoreLocationPicker.tsx:294 (testo cambiato → confermata=false), :186 (senza città si cerca a Piacenza, il civico dopo la virgola non è una città), :221 e :126 (fuori da AREA_SERVITA non si conferma); app/api/geocode/route.ts:41-54 (ricerca della cassa, nome del posto trovato); app/api/seller/apply/route.ts:191 (iscrizione fuori area rifiutata); app/seller/profile/page.tsx:73 e migrations/999q_la_posizione_del_negozio_resta_in_area.sql:28-50 (guardia nel database, errore 23514). AREA_SERVITA = lib/ordini/zona-di-consegna.ts:94.",
+      "cosa_resta": "Resta solo la scelta del raggio, e l'applicazione in produzione della 999q (da Nicola).",
+      "serve_file_altrui": "",
+      "domanda": "Il negozio può stare ovunque nel riquadro AREA_SERVITA (negli angoli ~17,7 km dal centro, Podenzano compreso) o va limitato a un raggio dal centro di Piacenza? Se sì, quale? (Cambiano insieme lib/ordini/zona-di-consegna.ts:94 e la 999q; la prova controlla che coincidano.)"
+    },
+    {
+      "id": "R06-004",
+      "chiave": "qa-flussi|un ordine in contanti già incassato non si rimborsa dall’amministrazione: il sito non apre da solo il reclamo come deciso il 29/10, e il pannello dice di aprirlo a chi non può",
+      "esito": "riparato",
+      "commit": "2e8526894",
+      "file": [
+        "lib/ordini/reclamo-dei-contanti.ts",
+        "lib/ordini/reclamo-aperto-dal-sito.ts",
+        "app/api/admin/orders/[id]/cancel/route.ts",
+        "app/api/orders/[id]/cancel/route.ts",
+        "app/orders/[id]/dispute/page.tsx",
+        "tests/unit/onda3-r06-004-il-sito-apre-il-reclamo-dei-contanti.test.ts",
+        "tests/unit/riparazione-r07-annullo-contanti-chi-apre-il-reclamo.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r06-004-il-sito-apre-il-reclamo-dei-contanti.test.ts tests/unit/riparazione-r07-annullo-contanti-chi-apre-il-reclamo.test.ts tests/unit/minori-s05-annullo-admin.test.ts tests/unit/minori-s02-annullo-del-cliente.test.ts --reporter=dot",
+      "non_vacuita": "Con le due rotte di main rimesse (git show 2e8526894 -- app/api/admin/orders/[id]/cancel/route.ts app/api/orders/[id]/cancel/route.ts | git apply -R) 5 casi su 6 rossi: «nessun reclamo aperto: il rimborso dei contanti resta fermo: expected [] to have a length of 1» (incassato, consegnato, secondo tocco, rotta del cliente) e il reclamo già aperto dal cliente non ritrovato.",
+      "prova": "",
+      "cosa_resta": "Fatto come deciso il 29/10 (pagamenti.rimborso-contanti): su un ordine in contanti già incassato (o consegnato) l'annullo dal pannello e quello del cliente aprono col client di servizio il reclamo, del cliente (opener_id) contro il negozio, con la cifra incassata nella descrizione; uno solo per ordine (indice disputes_one_open_per_order, 23505 gestito: si ritrova quello aperto); avviso agli amministratori con la cifra, campanella al cliente e al negozio, riga nel registro azioni; il pannello dice «Ho aperto il reclamo… chiudilo in Reclami» con l'id nei dettagli; la pagina del reclamo non dice più «l'hai aperto» a chi non l'ha aperto. Il reclamo aperto ferma da subito il bonifico al negozio. Invariato e già esistente: alla chiusura in Reclami col rimborso partono il bonifico da fare, la richiesta dell'IBAN e la trattenuta al negozio (refundOrder).",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R06-005",
+      "chiave": "api-backend|il cron degli ordini scaduti ricopia la logica di annullo invece di usare annullaerimborsa",
+      "esito": "parziale",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "npx vitest run tests/unit/riparazione-onda2-r06-005-il-giro-rende-il-credito-come-l-annullo.test.ts --reporter=dot",
+      "non_vacuita": "",
+      "prova": "",
+      "cosa_resta": "Non toccata in questa onda. Dalla onda 2 sono in comune credito, buono, email, campanella del carrello e ricalcolo del carrello; restano nel giro (app/api/cron/expire-stale-orders/route.ts:264-280 presa NEW→CANCELED e :376-381 rimessa in coda se Stripe cade, :406 ripristino della merce, :458-478 campanelle) perché annullaERimborsa non sa rimettere in coda un ordine dopo un rimborso caduto né rimandare gli avvisi a fine giro (R04-018). Farlo è una riscrittura del percorso dei soldi del giro, con 23 prove: va fatta in un lavoro a parte, con le prove dei rimborsi. Non è una scelta di business.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R06-006",
+      "chiave": "api-backend|un lavoro a orario che va in errore a ogni giro risulta vivo, e per alcuni lavori nessuno viene avvisato",
+      "esito": "riparato",
+      "commit": "ec2502f53",
+      "file": [
+        "lib/api/middleware.ts",
+        "lib/cron-health.ts",
+        "app/api/cron/operational-alerts/route.ts",
+        "tests/unit/onda3-r06-006-il-lavoro-che-passa-ma-non-riesce.test.ts",
+        "tests/unit/onda3-r06-006-il-sorvegliante-dice-chi-non-riesce.test.ts",
+        "tests/unit/il-battito-del-cron-si-aspetta.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r06-006-il-lavoro-che-passa-ma-non-riesce.test.ts tests/unit/onda3-r06-006-il-sorvegliante-dice-chi-non-riesce.test.ts tests/unit/il-battito-del-cron-si-aspetta.test.ts tests/unit/riparazione-r01-battito-rifiutato.test.ts tests/unit/cron-health.test.ts --reporter=dot",
+      "non_vacuita": "Con middleware e sorvegliante di main (git show ec2502f53 -- lib/api/middleware.ts app/api/cron/operational-alerts/route.ts | git apply -R) 3 casi rossi: il giro riuscito non lascia la riga «<lavoro>:riuscito», un giro in errore non avvia l'osservazione, e release-payouts che non riesce da 3 ore non fa suonare niente («un lavoro che fallisce a ogni giro resta verde: expected undefined to be truthy»).",
+      "prova": "",
+      "cosa_resta": "Senza migrazione: il giro con risposta sotto 400 scrive anche la riga «<lavoro>:riuscito» in cron_heartbeats (un giro in errore la crea solo se manca, ON CONFLICT DO NOTHING); lavoriInErrore (lib/cron-health.ts) dice quali lavori hanno il battito recente ma l'ultimo giro riuscito oltre la loro soglia, e il sorvegliante suona CRON_IN_ERRORE col nome del lavoro (copre release-payouts 500/503, expire-checkouts, riquadra-casse, send-push, veloce-non-confermata). Le righe «:riuscito» non cambiano lavoriFermi né le porte di salute. Non fatto: un controllo di stato dedicato sui compensi dei fattorini in contanti mai partiti (con Nicola fattorino al lancio e la carta spenta farebbe rumore a ogni consegna; il guasto del lavoro ora suona comunque).",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R06-007",
+      "chiave": "architettura|la rotta delle email a orario si crea un suo client admin",
+      "esito": "riparato",
+      "commit": "f8f121906",
+      "file": [
+        "app/api/cron/send-emails/route.ts",
+        "tests/unit/onda3-r06-007-la-coda-email-usa-il-client-di-tutti.test.ts",
+        "tests/unit/riparazione-r03-posta-rimandata.test.ts",
+        "tests/unit/l-allarme-della-coda-email-segue-quanto-in-fretta-la-svuotiamo.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r06-007-la-coda-email-usa-il-client-di-tutti.test.ts tests/unit/riparazione-r03-posta-rimandata.test.ts tests/unit/l-allarme-della-coda-email-segue-quanto-in-fretta-la-svuotiamo.test.ts tests/unit/riparazione-r22-scadute-fuori-dalla-fila.test.ts tests/unit/la-posta-in-coda-non-promette-regali-e-non-si-butta-via.test.ts --reporter=dot",
+      "non_vacuita": "Con la rotta di main (git show f8f121906 -- app/api/cron/send-emails/route.ts | git apply -R): «la rotta non ha usato getAdminSupabase: expected 503 to be 200» (si crea un client suo con requireSupabaseService).",
+      "prova": "",
+      "cosa_resta": "La rotta usa getAdminSupabase() (503 «non configurato» senza chiave, come prima). Le due prove comuni che le onde prima non potevano toccare importano questa rotta, quindi le ho aggiornate: il finto di getAdminSupabase ha rpc (claim_pending_emails; le altre funzioni rispondono [] come prima) e la prova della posta rimandata usa la coda finta del giro mentre il giro gira. Tolta anche la riga process.env.SUPABASE_SERVICE_ROLE_KEY che faceva fallire eslint su l-allarme-della-coda-email.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R06-008",
+      "chiave": "architettura|le email dopo la risposta partono tutte insieme: nel giro degli ordini scaduti un limite d'invio della posta può farne cadere alcune",
+      "esito": "gia_riparato_prima",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "npx vitest run tests/unit/riparazione-onda2-r06-012-email-degli-scaduti-in-fila.test.ts --reporter=dot",
+      "non_vacuita": "",
+      "prova": "Riparato nell'onda 2 (commit b5a4db5e5, R06-012 di quell'onda): lib/ordini/annulla.ts:639-641 manda le email dell'annullo con after(() => nellaFila(lavoro)); lib/api/dopo-la-risposta.ts:64 (nellaFila, una alla volta, tetto di 10 s per turno) e :101; app/api/cron/expire-stale-orders/route.ts:542-543 (POST e GET avvolti da conFilaPerRichiesta, una fila per richiesta). La prova riparazione-onda2-r06-012-email-degli-scaduti-in-fila è verde su questa testa.",
+      "cosa_resta": "",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R06-009",
+      "chiave": "deploy-sre|l'avviso «registratore degli errori acceso solo sul server» resta finché non si rifà il deploy",
+      "esito": "scelta_di_nicola",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "grep -n \"rifai il deploy\" app/api/cron/operational-alerts/route.ts",
+      "non_vacuita": "",
+      "prova": "Comportamento voluto, nessuna logica da correggere: app/api/cron/operational-alerts/route.ts:866-877. NEXT_PUBLIC_SENTRY_DSN Next la fissa alla build anche nel codice del server, come nel pacchetto del browser: finché non si rifà il deploy il browser davvero non registra, ed è giusto che l'avviso resti; il testo dice già «… e rifai il deploy». Il registro stesso: «è una nota, non un errore di logica».",
+      "cosa_resta": "Niente da fare nel codice. Quando Nicola accende Sentry: chiave su Vercel e poi un nuovo deploy.",
+      "serve_file_altrui": "",
+      "domanda": "Chiudere la voce come «non è un difetto» (comportamento voluto: l'avviso cade al primo deploy dopo aver messo NEXT_PUBLIC_SENTRY_DSN)?"
+    },
+    {
+      "id": "R06-010",
+      "chiave": "microcopy|nella campanella metà degli avvisi comincia con una faccina e metà no",
+      "esito": "parziale",
+      "commit": "05160304c",
+      "file": [
+        "lib/email/templates.ts",
+        "app/api/cron/expire-checkouts/route.ts",
+        "app/api/cron/operational-alerts/route.ts",
+        "app/api/cron/release-payouts/route.ts",
+        "lib/ordini/annulla.ts",
+        "tests/unit/onda3-r06-010-avvisi-e-oggetti-senza-faccine.test.ts",
+        "tests/unit/riparazione-r06-doppio-tocco-carta.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r06-010-avvisi-e-oggetti-senza-faccine.test.ts tests/unit/riparazione-r31-titoli-senza-faccine.test.ts tests/unit/riparazione-r06-doppio-tocco-carta.test.ts --reporter=dot",
+      "non_vacuita": "Coi cinque file di main rimessi (git show 05160304c -- … | git apply -R) 5 casi su 8 rossi: titoli con «⚠️» in expire-checkouts, operational-alerts, release-payouts e annulla.ts, e oggetti/titoli email con 🛒📦✅💶🎁🎉✓ in templates.ts.",
+      "prova": "",
+      "cosa_resta": "Applicata la regola già scelta (215, R31-024, lib/order-status.ts: niente faccine) ai miei file: campanelle e avvisi agli amministratori dei lavori a orario e dell'annullo, oggetti e titoli grandi delle email. Lasciata apposta la faccina dell'email del rimborso dei contanti (lib/email/templates.ts:660-671): il suo oggetto lo fissa una prova di un'altra squadra (vedi serve_file_altrui). Restano le faccine nei titoli scritti da file non miei.",
+      "serve_file_altrui": "1) tests/unit/il-rimborso-dei-contanti-arriva-col-bonifico.test.ts:255 e :275: togliere «💶 » dall'oggetto atteso; insieme, in lib/email/templates.ts:660, :668, :670, :671 togliere «💶 » (file mio, lasciato per non rompere quella prova). 2) Togliere la faccina iniziale dal titolo (title:/titolo:/primo argomento di notifyAdmins) in: app/api/admin/users/[id]/moderate/route.ts:46-60 (✅ ❌ ⏸️), app/api/disputes/route.ts:103,110 e notifyAdmins «⚖️ Nuovo reclamo da gestire», app/api/returns/create/route.ts:287,295 (↩️), app/api/rider/cash-confirm/route.ts:272,282 (📷 ⚠️), app/api/rider/orders/[id]/cliente-assente/route.ts:118,126 (✕ ↩️), app/api/rider/sos/avvisa/route.ts:98 (🆘), app/api/segnalazioni/route.ts:284 (🚩), lib/rimborsi/bonifici-da-fare.ts:431, lib/rimborsi/email-dei-resi.ts:32, lib/stripe/webhook/abbonamenti.ts:158,195,273,308, lib/stripe/webhook/dispute.ts:457, lib/stripe/webhook/ordini.ts:288, lib/stripe/webhook/servizi.ts:95,138, lib/stripe/webhook/sponsorizzati.ts:161, lib/stripe/webhook/trasferimenti.ts:135,217, e il titolo «💶 Bonifico di rimborso da fare» scritto da lib/stripe/payout.ts (con le prove che lo leggono: il-rimborso-dei-contanti-arriva-col-bonifico.test.ts:120, la-pagina-dell-ordine-aspetta-il-bonifico.test.ts:275,296). Poi aggiungere quei file all'elenco di tests/unit/onda3-r06-010-avvisi-e-oggetti-senza-faccine.test.ts.",
+      "domanda": ""
+    },
+    {
+      "id": "R06-011",
+      "chiave": "pagamenti-stripe|confermare la rimessa di un ordine segna chiusa tutta la giornata del fattorino, anche se un altro incasso dello stesso giorno resta in attesa",
+      "esito": "riparato",
+      "commit": "e368322c4",
+      "file": [
+        "migrations/onda3_R06_1_la_rimessa_chiude_la_giornata_solo_se_non_resta_niente.sql",
+        "app/api/cron/operational-alerts/route.ts",
+        "tests/sql/rls/onda3-r06-la-rimessa-chiude-la-giornata-solo-se-non-resta-niente.test.sql",
+        "tests/unit/onda3-r06-011-la-cassa-ancora-in-tasca-si-vede.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r06-011-la-cassa-ancora-in-tasca-si-vede.test.ts tests/unit/il-sorvegliante-si-accorge-delle-cancellazioni-mai-eseguite.test.ts --reporter=dot ; PGHOST=… bash tests/sql/harness/apply.sh t && psql -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/onda3-r06-la-rimessa-chiude-la-giornata-solo-se-non-resta-niente.test.sql",
+      "non_vacuita": "SQL: ricostruito il database senza la migrazione (SALTA_MIGRAZIONI) la prova esce 3 con «2 · con B ancora in attesa la giornata NON risulta versata | ROTTO | remitted_at=…»; con la migrazione 6/6 ok (verdi anche r26, onda2-c2, 11 e 34). Vitest: col sorvegliante di main 2 casi su 3 rossi («il fattorino ha ancora 40 € in tasca e il sorvegliante dice «nessuna ragione nostra»»).",
+      "prova": "",
+      "cosa_resta": "La migrazione (nome provvisorio, da rinumerare e applicare da Nicola) ridefinisce le due forme di confirm_cod_remittance: rilascio invariato, remitted_at scritto solo se del fattorino·giorno non resta nessun ordine in attesa di rimessa, lucchetto della transazione su fattorino·giorno, risposta con restano_in_attesa e giornata_chiusa. Il sorvegliante delle cancellazioni conta anche gli ordini (consegnati da rimettere, in strada con l'incasso dichiarato), come la guardia della 999n: niente più falso «cancellazione non eseguita» per un rinvio voluto, già prima che la migrazione sia applicata.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R06-012",
+      "chiave": "pagamenti-stripe|due rifiuti nello stesso istante in un carrello di tre negozi: il terzo resta con 1 € di consegna e 1 € al fattorino",
+      "esito": "gia_riparato_prima",
+      "commit": "8f75ceaeb",
+      "file": [
+        "tests/unit/onda3-r06-012-due-rifiuti-insieme-in-tre-negozi.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r06-012-due-rifiuti-insieme-in-tre-negozi.test.ts tests/unit/il-ricalcolo-dopo-un-annullo-regge-veloce-rimborso-caduto-e-annulli-insieme.test.ts --reporter=dot",
+      "non_vacuita": "La nuova prova (due ricalcoli in parallelo su pane, frutta, carne; con e senza la 620; carne in ogni posto) è verde sul codice di oggi. Lasciando gli ordini ancora NEW durante il giro (cioè il turno preso dopo il giro, come prima dell'onda 2) diventa rossa 6 su 6: la carne resta [100, 100] invece di [300, 300].",
+      "prova": "Il segno sull'ordine ancora vivo non c'è più: ogni strada prende il turno CANCELED prima di rifare il giro — lib/ordini/annulla.ts:387-417 (carta, R06-011 dell'onda 2, commit 162ee49e2), :498-558 (contanti, R131), app/api/cron/expire-stale-orders/route.ts:278-290 — e il conto dopo un annullo si riconosce anche con la consegna sotto la regola (lib/ordini/prezzi.ts:480-493). Mancava solo la prova a tre negozi, aggiunta.",
+      "cosa_resta": "",
+      "serve_file_altrui": "",
+      "domanda": ""
+    }
+  ],
+  "migrazioni": [
+    "migrations/onda3_R06_1_la_rimessa_chiude_la_giornata_solo_se_non_resta_niente.sql"
+  ],
+  "non_verificato": [
+    "tsc completo non eseguito (regola della regia): solo vitest mirati ed eslint sui file cambiati.",
+    "Database di produzione non letto (strumenti vietati): R06-002 e lo stato della 999q in produzione restano da controllare a mano."
+  ],
+  "nuovi_difetti_visti": [
+    "tests/unit/l-allarme-della-coda-email-segue-quanto-in-fretta-la-svuotiamo.test.ts aveva un errore eslint preesistente (process.env.SUPABASE_SERVICE_ROLE_KEY, regola R009): tolto con R06-007 perché la riga non serve più."
+  ]
+}

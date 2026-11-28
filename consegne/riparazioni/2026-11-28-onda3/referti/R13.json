@@ -1,0 +1,407 @@
+{
+ "sessione": "R13",
+ "worktree": "/home/user/mycity/.claude/worktrees/agent-a4d74ee679d81b9cd",
+ "ramo": "claude/onda3-R13-correzioni",
+ "testa": "db4d535e13f45dfbaf02e7dca20c32fb1ee2efcd",
+ "migrazioni": [
+  "migrations/999zb_il_recesso_si_toglie_solo_agli_alimenti.sql (era onda3_R13_1; R13-002 + R13-021, sezione R13-021 riscritta il 28/11 dopo il collaudo)"
+ ],
+ "voci": [
+  {
+   "id": "R13-001",
+   "chiave": "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+   "esito": "scelta_di_nicola",
+   "commit": "ec20d9987",
+   "file": [
+    "lib/stripe/client.ts",
+    "tests/unit/onda3-r13-001-chi-paga-lo-sconto.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-001-chi-paga-lo-sconto.test.ts --reporter=dot",
+   "non_vacuita": "Con CODICI_SCONTO_IN_CASSA messo a true in lib/funzioni-al-lancio.ts la prova «con gli interruttori VERI la porta è chiusa» va rossa (1 failed); rimesso false torna verde.",
+   "prova": "",
+   "cosa_resta": "Il conto non è cambiato: computeOrderSplit calcola ancora il netto sul totale scontato (misurato: 1800 senza codice, 1350 con 5 € di codice). Oggi non tocca nessuno: codici spenti (CODICI_SCONTO_IN_CASSA=false, e nel database) e sconto ritiro a 0. Fatto: la porta (prova che diventa rossa se si riaccendono codici o sconto ritiro mentre il conto fa pagare il negozio e i testi non lo dicono) e la nota in computeOrderSplit con cosa cambia per ciascuna scelta.",
+   "serve_file_altrui": "Se Nicola sceglie «lo paga MyCity»: lib/stripe/payout.ts deve versare la quota dello sconto dal saldo della piattaforma (con source_transaction il bonifico al negozio più il compenso del fattorino supererebbe l'addebito della charge); poi in computeOrderSplit la base diventa totale + couponPortionCents (miei file: lib/stripe/client.ts, webhook/ordini.ts, cod/route.ts).",
+   "domanda": "Chi paga i codici sconto di MyCity? (a) MyCity: il negozio incassa il 90% del prezzo pieno (20 € di pane con 5 € di codice → 18 €), la quota dello sconto esce dal saldo di MyCity; (b) il negozio: va scritto in Guadagni, Aiuto e Termini prima di riaccendere i codici. Raccomandazione del radiografo: (a). Vale anche per lo sconto del ritiro, se un giorno sale sopra lo 0%."
+  },
+  {
+   "id": "R13-002",
+   "chiave": "privacy-legale|il negozio può togliere il diritto di ripensamento a qualunque prodotto, anche a un maglione, e il sito rifiuta il reso dicendo al cliente che è la legge",
+   "esito": "riparato",
+   "commit": "b926a1e3f",
+   "file": [
+    "lib/ordini/recesso.ts",
+    "app/api/returns/create/route.ts",
+    "lib/products/salvataggio-tracciato.ts",
+    "components/seller/ProductForm.tsx",
+    "migrations/onda3_R13_1_il_recesso_si_toglie_solo_agli_alimenti.sql",
+    "tests/sql/rls/onda3-r13-il-recesso-si-toglie-solo-agli-alimenti.test.sql",
+    "tests/unit/onda3-r13-002-recesso-solo-sugli-alimenti.test.ts",
+    "tests/unit/onda3-r13-002-il-modulo-offre-il-recesso-solo-sugli-alimenti.test.tsx",
+    "tests/unit/il-negozio-segna-i-prodotti-esclusi-dal-recesso.test.ts",
+    "tests/unit/il-prodotto-tolto-dal-catalogo-non-toglie-il-recesso.test.ts",
+    "tests/unit/sui-freschi-il-cambio-idea-non-diventa-un-reso.test.ts",
+    "tests/unit/prima-della-180-la-spunta-del-recesso-non-ferma-il-prodotto-nuovo.test.ts",
+    "tests/unit/minori-s06-scorta-in-modifica.test.ts",
+    "tests/unit/riparazione-r13-recesso-all-apertura.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-002-recesso-solo-sugli-alimenti.test.ts tests/unit/onda3-r13-002-il-modulo-offre-il-recesso-solo-sugli-alimenti.test.tsx --reporter=dot ; PGHOST=/tmp/pg-r13 PGPORT=5413 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -X -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/onda3-r13-il-recesso-si-toglie-solo-agli-alimenti.test.sql",
+   "non_vacuita": "Con i 4 file di produzione rimessi com'erano (git show b926a1e3f -- … | git apply -R): 10 prove rosse su 13 (rotta dei resi: maglione rifiutato con «è fresco», porta del venditore che scrive la spunta sul maglione, modulo che mostra la spunta su Abbigliamento). SQL: senza trigger e funzioni della migrazione il file si ferma con errore; riapplicata due volte (idempotente) 12/12 ok.",
+   "prova": "",
+   "cosa_resta": "Decisione fuori codice: un prodotto NON alimentare fatto davvero su misura (sartoria, incisione) non si può più escludere in automatico: il reso nasce e il negozio lo rifiuta a mano. La spunta all'admin: i prodotti non hanno un'approvazione propria (si approva il negozio), quindi «rimandare in approvazione» non ha un posto; il database ora rifiuta la spunta fuori dagli alimenti. Effetto in produzione della migrazione: le spunte già messe su prodotti non alimentari si tolgono (UPDATE una tantum).",
+   "serve_file_altrui": "",
+   "domanda": "Per i prodotti non alimentari fatti su misura (sartoria, incisioni, stampe personalizzate) vuoi un'esclusione dal recesso con un motivo verificato dallo staff, oppure resta così (reso aperto, il negozio rifiuta a mano spiegando il perché)?"
+  },
+  {
+   "id": "R13-003",
+   "chiave": "api-backend|il webhook degli ordini è a 598 righe su un tetto di 600 e blocca ogni cura futura",
+   "esito": "riparato",
+   "commit": "72ae06eb3",
+   "file": [
+    "lib/stripe/webhook/ordini.ts",
+    "lib/stripe/webhook/pagamento-senza-ordine.ts",
+    "tests/unit/onda3-r13-003-il-webhook-degli-ordini-ha-spazio.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-003-il-webhook-degli-ordini-ha-spazio.test.ts tests/unit/webhook-diviso-per-mestiere.test.ts --reporter=dot",
+   "non_vacuita": "Col file di prima (593 righe, i tre rami dentro handleCheckoutCompleted) la prova è rossa: pagamento-senza-ordine.ts non esiste e ordini.ts supera le 500 righe. Oggi ordini.ts è sotto le 500 righe dopo anche le cure 014-016 e 009.",
+   "prova": "",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-004",
+   "chiave": "architettura|commenti delle rotte della veloce dicono ancora «un fattorino approvato e online»",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "grep -n \"fattorino approvato, con l'interruttore acceso e libero\" app/api/orders/cod/route.ts",
+   "non_vacuita": "",
+   "prova": "app/api/orders/cod/route.ts:1066-1068 dice già «almeno un fattorino approvato, con l'interruttore acceso e libero (non ha già in mano tutte le veloci che può portare)», la regola di R04-021; app/api/consegna/veloce/route.ts non contiene più «approvato e online» (restano solo i nomi contaFattoriniOnline/fattoriniOnline, che sono nomi di variabile).",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-005",
+   "chiave": "architettura|il segnale «tieni la chiave» ora vuol dire quattro cose diverse, e la regola nel file racconta ancora che vale solo per l invio gemello",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "sed -n 24,33p lib/ordini/chiave-dopo-l-errore.ts",
+   "non_vacuita": "",
+   "prova": "lib/ordini/chiave-dopo-l-errore.ts:24-33 («5/11/2026 — COSA VUOL DIRE `inCorso` OGGI») elenca già le quattro risposte con inCorso (409 gemello, 503 non vedo, 503 non registrata, 409 a metà): la regola nel file non racconta più che vale solo per l'invio gemello.",
+   "cosa_resta": "Il browser non distingue «riprova» (①-③) da «fermati» (④): lo dice solo il messaggio. Un segnale col nome giusto (es. `fermati: true`) va aggiunto insieme in cod/route.ts, chiave-dopo-l-errore.ts e app/checkout/page.tsx. Resta anche un commento vecchio in app/api/orders/cod/route.ts sopra nonVedoSeLOrdineCe («un 503 senza inCorso … vuol dire butta la chiave»): dal 31/10 senza chiaveLiberata la chiave resta.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-006",
+   "chiave": "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+   "esito": "non_fatto",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "",
+   "cosa_resta": "Non lavorata per tempo: è la più larga delle minori (una funzione nuova contaAnnullamento in lib/analytics/server.ts con «refund» GA4 e «order_refunded» PostHog, chiamata da lib/ordini/annulla.ts, dal webhook dei rimborsi, dal rifiuto e dal giro degli scaduti, col consenso del cliente). Oggi PostHog è spento (POSTHOG_ACCESO=false) e GA senza chiavi: non tocca nessuno finché non si accendono.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-007",
+   "chiave": "dati-analytics|il cruscotto del negozio segna «0 ordini oggi» finché gli ordini in contanti non sono consegnati",
+   "esito": "riparato",
+   "commit": "b1c1761e7",
+   "file": [
+    "lib/metriche-venditore.ts",
+    "app/seller/dashboard/page.tsx",
+    "app/seller/analytics/page.tsx",
+    "tests/unit/onda3-r13-007-il-cruscotto-conta-gli-ordini-in-contanti.test.ts",
+    "tests/unit/una-sola-definizione-di-fatturato.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-007-il-cruscotto-conta-gli-ordini-in-contanti.test.ts tests/unit/una-sola-definizione-di-fatturato.test.ts --reporter=dot",
+   "non_vacuita": "Coi 3 file di produzione di prima: 4 prove rosse su 4 (tre ordini in contanti PENDING davano 0 ordini, niente «da incassare», cruscotto e Andamento non leggevano payment_method).",
+   "prova": "",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-008",
+   "chiave": "deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+   "esito": "non_fatto",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "",
+   "cosa_resta": "Non lavorata: il tasto vuole una colonna nuova in site_settings (una migrazione, i nomi rimasti sono pochi), il tasto in /admin con la traccia e una rotta admin (file non miei), e la lettura anche in app/api/stripe/checkout/route.ts (non mio). Fatto solo nella rotta dei contanti il tasto fermerebbe metà della cassa: meglio farlo intero in una sessione che ha tutti e quattro i posti.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-009",
+   "chiave": "microcopy|la conferma al cliente conta il giorno da quando parte l'email, non da quando è nato l'ordine",
+   "esito": "riparato",
+   "commit": "5f2e10c93",
+   "file": [
+    "app/api/orders/cod/route.ts",
+    "lib/stripe/webhook/ordini.ts",
+    "tests/unit/onda3-r13-009-la-conferma-conta-dal-giorno-dell-ordine.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-009-la-conferma-conta-dal-giorno-dell-ordine.test.ts --reporter=dot",
+   "non_vacuita": "Coi 2 file di prima: 2 prove rosse su 2 (la conferma della carta per un ordine nato ieri sera in un tentativo morto non riceveva createdAt; nei contanti orderConfirmedBuyerTemplate senza createdAt).",
+   "prova": "",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-010",
+   "chiave": "pagamenti-stripe|col pagamento online acceso il «sì» sblocca ancora in contanti e la cassa rifiuta",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "",
+   "cosa_resta": "Oggi il pagamento online dei servizi è spento: il difetto non si vede. Non ho cambiato app/api/agente/aggiungi/route.ts perché scegliere cosa fa il «Sì» col pagamento online acceso è proprio la decisione.",
+   "serve_file_altrui": "",
+   "domanda": "Quando riaccendi il pagamento online dei servizi SDG: il «Sì» dell'agente deve ancora sbloccare in contanti (e la cassa online va spenta per quell'attività), oppure deve mandare al cliente il link per pagare con la carta e sbloccare solo a pagamento fatto?"
+  },
+  {
+   "id": "R13-011",
+   "chiave": "pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+   "esito": "non_fatto",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "",
+   "cosa_resta": "Non lavorata per tempo (soldi, ragionata e mai riprodotta dal radiografo): in lib/ordini/annulla.ts verso() porta il totale a max(0, …) e restituisciCredito rende tutto wallet_applied_cents senza tener conto della consegna ricalcolata sugli ordini rimasti. Va rifatta con una prova che riproduca prima il caso (pane 18 € a credito + frutta 13 € con la carta, il pane rifiuta).",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-012",
+   "chiave": "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+   "esito": "non_fatto",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "",
+   "cosa_resta": "Non lavorata per tempo; stessa radice di R13-011 (lib/ordini/annulla.ts verso() e consegnaAnnullato con max(0, …) in lib/ordini/prezzi.ts): da riparare insieme, con la prova del caso del collaudo (A 18 € = 17,50 credito + 0,50 carta, B 13 € carta, A rifiuta).",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-013",
+   "chiave": "pagamenti-stripe|una contestazione persa su una parte del carrello segna persi anche gli ordini degli altri negozi",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-r11-contestazione-persa-in-parte.test.ts --reporter=dot",
+   "non_vacuita": "",
+   "prova": "lib/stripe/webhook/dispute.ts:458-470 (R11-023): contestazione persa su una PARTE del carrello (contestazioneDiUnaParte) → niente annulli né merce a scaffale, payment_status PARTIALLY_REFUNDED e non REFUNDED, bonifici fermi (dispute_status LOST, filtro in app/api/cron/release-payouts/route.ts:94) e avviso a Nicola per dividere la perdita; la divisione si fa dal pannello (il-rimborso-da-dividere-si-divide-dal-pannello.test.ts).",
+   "cosa_resta": "I bonifici di tutto il carrello restano fermi finché Nicola non divide la perdita: è il comportamento scelto, non un difetto.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-014",
+   "chiave": "pagamenti-stripe|carrello scaduto con la carta già rimborsata per intero: il rimborso automatico fallisce e lancia prima dell'avviso, stripe ripete per tre giorni e agli amministratori non arriva niente",
+   "esito": "riparato",
+   "commit": "6de08935a",
+   "file": [
+    "lib/stripe/webhook/pagamento-senza-ordine.ts",
+    "tests/unit/onda3-r13-014-carrello-scaduto-con-la-carta-gia-rimborsata.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-014-carrello-scaduto-con-la-carta-gia-rimborsata.test.ts --reporter=dot",
+   "non_vacuita": "Col file di prima: 4 prove rosse su 5 (charge_already_refunded lanciava prima dell'avviso, nessun avviso; con la ripetizione l'avviso senza chiave; charge_disputed lanciava).",
+   "prova": "",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-015",
+   "chiave": "pagamenti-stripe|incasso diverso dal preventivo con la carta già rimborsata o contestata: l'avviso parte prima del rimborso che fallisce, e lo stesso avviso arriva più volte",
+   "esito": "riparato",
+   "commit": "129e5fdf0",
+   "file": [
+    "lib/stripe/webhook/pagamento-senza-ordine.ts",
+    "tests/unit/onda3-r13-015-quadratura-con-la-carta-gia-tornata.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-015-quadratura-con-la-carta-gia-tornata.test.ts --reporter=dot",
+   "non_vacuita": "Col file di prima: 3 prove rosse su 3 (avviso partito prima del rimborso fallito, carrello rimasto PENDING, avviso ripetuto alla ripetizione).",
+   "prova": "",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-016",
+   "chiave": "pagamenti-stripe|un evento rinviato dopo il canceled per fascia rifà rimborso e avviso agli admin: canceled non chiude subito",
+   "esito": "riparato",
+   "commit": "ba1c4f744",
+   "file": [
+    "lib/stripe/webhook/ordini.ts",
+    "lib/stripe/webhook/pagamento-senza-ordine.ts",
+    "tests/unit/onda3-r13-016-il-carrello-chiuso-non-rifa-il-giro.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-016-il-carrello-chiuso-non-rifa-il-giro.test.ts --reporter=dot",
+   "non_vacuita": "Coi 2 file di prima: 3 prove rosse su 3 (sul carrello CANCELED già rimborsato il giro ripartiva: secondo rimborso, avviso, ordine; col carrello chiuso dalla cassa e la carta intatta nasceva l'ordine invece del rimborso).",
+   "prova": "",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-017",
+   "chiave": "pagamenti-stripe|webhook ripreso dopo il rimborso della fascia: con 'adesso' e negozio riaperto nasce l'ordine gia' rimborsato",
+   "esito": "gia_riparato_prima",
+   "commit": "bd141575c",
+   "file": [
+    "tests/unit/onda3-r13-017-adesso-col-negozio-riaperto-non-fa-nascere-l-ordine.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-017-adesso-col-negozio-riaperto-non-fa-nascere-l-ordine.test.ts --reporter=dot",
+   "non_vacuita": "Il caso vicino (la banca respinge il rimborso della fascia, carta intatta, carrello CANCELED) è rosso senza ba1c4f744 (R13-016): nasceva l'ordine dopo aver detto alla cliente «rimborsato, nessun ordine»; con R13-016 si rimborsa di nuovo e non nasce niente.",
+   "prova": "Sul codice di base, con la carta già rimborsata per intero dalla fascia, il controllo «carta già tornata» del 26/11 (lib/stripe/webhook/ordini.ts:268-294 alla base, oggi cartaGiaTornata in pagamento-senza-ordine.ts) gira PRIMA del controllo della fascia e non fa nascere l'ordine: il primo caso della prova passa anche senza le mie modifiche.",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-018",
+   "chiave": "pagamenti-stripe|se la banca respinge un rimborso parziale su un ordine col bonifico già partito, al negozio resta tolta la sua quota",
+   "esito": "serve_file_altrui",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "grep -rn fraseDaRidareAMano lib/stripe/webhook/",
+   "non_vacuita": "",
+   "prova": "Il conto c'è (R31-014: lib/stripe/rimborso-respinto.ts:127-148, daRidareAMano e fraseDaRidareAMano, provato da riparazione-r31-rimborso-respinto-quota-a-mano.test.ts) ma il webhook non lo usa: lib/stripe/webhook/rimborso-respinto-dalla-banca.ts:157-163 manda l'avviso «Rimborso rifiutato dalla banca» senza la cifra da ridare al negozio. Il gestore vive in quel file (rimborsi.ts lo riesporta soltanto, riga 36), che non è mio.",
+   "cosa_resta": "Il riaccredito automatico al negozio (trasferimento nuovo con chiave riaccredito_<refund.id>) resta escluso per scelta di R31-014 (carrelli di più negozi, storni successivi).",
+   "serve_file_altrui": "lib/stripe/webhook/rimborso-respinto-dalla-banca.ts:159 — in fondo al testo dell'avviso (dopo «…va ricontrollata a mano.») aggiungere `${piano.fraseDaRidareAMano ? ` ${piano.fraseDaRidareAMano}` : ''}`, e una prova sulla rotta vera: rimborso parziale respinto su un ordine TRANSFERRED con seller_payout_reversed_cents 194 → l'avviso dice «va ridata a mano al negozio (ordine …: 1,94 €)».",
+   "domanda": ""
+  },
+  {
+   "id": "R13-019",
+   "chiave": "pagamenti-stripe|un rimborso pieno dal cruscotto che arriva mentre parte il bonifico al negozio lascia al negozio tutto il netto",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-r17-rimborso-pieno-e-bonifico-in-corso.test.ts --reporter=dot",
+   "non_vacuita": "",
+   "prova": "lib/stripe/webhook/rimborsi.ts:119-121 (R17-025): con un bonifico PROCESSING il rimborso pieno lancia prima di toccare qualunque cosa e Stripe ripete; lib/stripe/payout.ts:574-578: la scrittura finale del giro è condizionata a .eq('payout_status','PROCESSING').",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-020",
+   "chiave": "pagamenti-stripe|un rimborso pieno su un ordine già consegnato rimette in vendita la merce che il cliente ha già in casa",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "sed -n 322,330p lib/stripe/webhook/rimborsi.ts; sed -n 120,128p lib/ordini/rimessa-a-scaffale.ts",
+   "non_vacuita": "",
+   "prova": "① lib/stripe/webhook/rimborsi.ts:328 salta restore_stock_for_order sugli ordini DELIVERED (5/11/2026); ② lib/ordini/rimessa-a-scaffale.ts:126-128 risponde rimetti:false per un ordine DELIVERED senza merceTornata (la passa solo il reso).",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-021",
+   "chiave": "privacy-legale|il negozio può togliere il diritto di reso a un prodotto già venduto, e il cliente si vede rifiutare il ripensamento",
+   "esito": "riparato",
+   "commit": "db4d535e1 (sostituisce b8da8d30f, che il collaudo ha trovato non reggere)",
+   "file": [
+    "lib/ordini/recesso.ts",
+    "app/api/returns/create/route.ts",
+    "migrations/999zb_il_recesso_si_toglie_solo_agli_alimenti.sql",
+    "tests/unit/onda3-r13-021-la-scheda-cambiata-dopo-non-toglie-il-recesso.test.ts",
+    "tests/sql/rls/onda3-r13-recesso-all-acquisto.test.sql (sostituisce onda3-r13-recesso-cambiato-il.test.sql, tolto)"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-021-la-scheda-cambiata-dopo-non-toglie-il-recesso.test.ts --reporter=dot ; PGHOST=/tmp/pg-r13 PGPORT=5413 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -X -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/onda3-r13-recesso-all-acquisto.test.sql",
+   "non_vacuita": "Con recesso.ts e la rotta di f1e947f5c (comeAllAcquisto e la data sul prodotto): 9 prove rosse su 12, fra cui il caso del collaudo com'era scritto (pane del Panificio con «Conservazione: Luogo fresco e asciutto» e data dopo l'ordine → 201 invece di 400), la torta spuntata dopo la vendita, la spunta tolta dopo la vendita. La prova del collaudo (collaudo3-r13-021-il-pane-ritoccato.test.ts) copiata in tests/unit gira verde 2/2 sul codice nuovo. SQL: senza colonna, funzioni e trigger il file si ferma («column recesso_all_acquisto … does not exist»); la migrazione riapplicata due volte di fila dà ancora 7/7; tutto tests/sql/rls (158 file) verde sul database ricostruito (286 migrazioni).",
+   "prova": "",
+   "cosa_resta": "Riprogettata come chiedeva il collaudo: l'esclusione si registra all'ACQUISTO. Ogni riga d'ordine porta order_items.recesso_all_acquisto = {category_id, attributes (solo la chiave conservazione), non_recedibile}, scritta dal database (trigger BEFORE INSERT, SECURITY DEFINER) da qualunque strada inserisca le righe, immutabile dopo; la rotta applica la regola unica (segnaIDeperibili + esclusioniDaApplicare) alla copia invece che al prodotto di oggi. Così non si aggiunge un'esclusione arrivata dopo e non se ne toglie una che c'era (difetto 1). Tolti products.recesso_cambiato_il e il suo trigger. La riempitura delle righe già esistenti gira PRIMA del trigger, e il trigger riempie comunque una riga rimasta senza copia (difetto 2): per quelle righe la copia è il prodotto com'è al momento della migrazione, la fotografia più vicina all'acquisto che esista (una spunta messa prima della migrazione vale anche per gli ordini vecchi: non si può sapere quando è stata messa). Righe senza copia (prima della migrazione): la rotta legge il prodotto com'è, come prima. Limite: per la carta la riga nasce quando arriva il webhook (o la riconsegna di un tentativo morto, R03-001): la copia è il prodotto a quel momento, non al clic «Paga». Dopo la migrazione va rigenerato lib/database.types.ts (non mio; la rotta legge order_items con select('*')).",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-022",
+   "chiave": "privacy-legale|ai negozi scriviamo «iva inclusa» sulla commissione, mentre la regola decisa sospende quella dicitura finché il commercialista non conferma il regime",
+   "esito": "riparato",
+   "commit": "7f9309376",
+   "file": [
+    "app/seller/earnings/commissione.ts",
+    "app/terms/page.tsx",
+    "lib/stripe/client.ts",
+    "tests/unit/onda3-r13-022-niente-iva-inclusa-finche-il-commercialista-non-conferma.test.ts",
+    "tests/unit/i-termini-dicono-il-prezzo-come-si-paga-e-chi-risponde.test.tsx",
+    "tests/unit/ai-negozi-diciamo-un-prezzo-solo.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-022-niente-iva-inclusa-finche-il-commercialista-non-conferma.test.ts --reporter=dot",
+   "non_vacuita": "Con commissione.ts di prima: 3 prove rosse su 3 (IVA_SULLA_COMMISSIONE = «IVA inclusa» nella frase del prezzo, in Guadagni e nei Termini).",
+   "prova": "",
+   "cosa_resta": "Il testo dei Termini (§9) cambia ma la versione dei Termini non l'ho alzata: rimuove un'affermazione, non aggiunge obblighi. Quando il commercialista conferma il regime si cambia IVA_SULLA_COMMISSIONE e si alza la versione. components/SellerApplicationForm.tsx non scrive più «IVA inclusa» (riga 286 della radiografia non esiste più).",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-023",
+   "chiave": "privacy-legale|il sito suggerisce di cercare il vino ma non controlla mai i 18 anni: non lo chiede all'iscrizione, non lo segnala sul prodotto e non lo fa verificare alla consegna",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "La parte che non chiedeva decisioni è già fatta: components/SearchBar.tsx:21-22 ha tolto «Vino dei Colli» dalle ricerche suggerite (5/11/2026).",
+   "cosa_resta": "Mancano campo «solo maggiorenni» sul prodotto, dichiarazione in cassa, «verifica il documento» nella schermata del fattorino, alcol nella moderazione AI: tutti dipendono dalla scelta qui sotto e dai testi da far validare a un legale.",
+   "serve_file_altrui": "",
+   "domanda": "Al lancio si vendono alcolici (vino, birra)? Se sì: prodotto marcato «solo maggiorenni» (automatico su Bevande alcoliche), casella obbligatoria «ho almeno 18 anni» in cassa e controllo del documento alla consegna, testi validati da un legale. Se no: la moderazione trattiene i prodotti alcolici e la sottocategoria resta chiusa finché non c'è il flusso."
+  },
+  {
+   "id": "R13-024",
+   "chiave": "privacy-legale|il server manda l'acquisto a google e a posthog anche quando il sì alle statistiche è scaduto da più di sei mesi o era per un'informativa vecchia",
+   "esito": "riparato",
+   "commit": "b1d08b142",
+   "file": [
+    "lib/analytics/server.ts",
+    "tests/unit/onda3-r13-024-il-si-alle-statistiche-scade.test.ts",
+    "tests/unit/il-si-ai-cookie-dato-da-anonimo-vale-anche-dopo-l-accesso.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-024-il-si-alle-statistiche-scade.test.ts --reporter=dot",
+   "non_vacuita": "Con server.ts di prima: 4 prove rosse su 5 (sì di sette mesi fa, sì della versione 1, riga senza versione o senza data contavano come sì).",
+   "prova": "",
+   "cosa_resta": "La prova esistente del sì da anonimo usava una data fissa (2026-08-01) e righe senza versione: ora usa righe di dieci giorni fa con versione '2'.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R13-025",
+   "chiave": "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+   "esito": "parziale",
+   "commit": "e6732c6ae",
+   "file": [
+    "app/api/orders/cod/route.ts",
+    "tests/unit/onda3-r13-025-avvisi-delle-rotte-d-ordine-senza-faccine.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r13-025-avvisi-delle-rotte-d-ordine-senza-faccine.test.ts --reporter=dot",
+   "non_vacuita": "Con cod/route.ts di prima la prova sulle tre rotte va rossa (1 failed: «📭 Ordine senza email…»). cancel e reject erano già senza faccine.",
+   "prova": "",
+   "cosa_resta": "Restano faccine nei titoli degli avvisi in lib/stripe/webhook/*.ts: miei ordini.ts («⚠️ Ordine fantasma…»), rimborsi.ts (4), dispute.ts (5 con ✓/✕), pagamento-senza-ordine.ts (4, spostati tali e quali da ordini.ts); non miei comune.ts, fascia-al-pagamento.ts («💶»), quadratura.ts, carrello-scaduto.ts, rimborsi-da-fuori.ts, rimborso-respinto-dalla-banca.ts, lib/stripe/payout.ts, lib/stripe/storno-senza-esito.ts. Gli stessi titoli escono da file miei e non miei e una decina di prove li confrontano con la faccina: vanno tolti tutti insieme, con quelle prove, in una sessione sola.",
+   "serve_file_altrui": "Togliere la faccina iniziale dai titoli di notifyAdmins/title in lib/stripe/webhook/{comune,fascia-al-pagamento,quadratura,carrello-scaduto,rimborsi-da-fuori,rimborso-respinto-dalla-banca}.ts, lib/stripe/payout.ts, lib/stripe/storno-senza-esito.ts, insieme ai miei (ordini.ts, rimborsi.ts, dispute.ts, pagamento-senza-ordine.ts) e alle prove che li citano con la faccina (un-avviso-ripetuto-non-rifa-il-lavoro, riparazione-r19-rimborso-prima-dell-ordine, la-merce-del-carrello-che-non-quadra-torna-in-vendita, il-rimborso-parziale-dal-cruscotto-scende-dal-bonifico, la-contestazione-vinta-ripaga-il-negozio-del-giusto, riparazione-r11-contestazione-persa-in-parte).",
+   "domanda": ""
+  }
+ ],
+ "nuovi_difetti_visti": [
+  "lib/stripe/webhook/rimborso-respinto-dalla-banca.ts:157-163 — l'avviso «Rimborso rifiutato dalla banca» non porta piano.fraseDaRidareAMano (calcolata da R31-014): la cifra da ridare al negozio non arriva mai agli amministratori (è il resto di R13-018).",
+  "app/api/orders/cod/route.ts (commento sopra nonVedoSeLOrdineCe) — dice ancora che «un 503 senza inCorso vuol dire butta la chiave»: dal 31/10 la chiave si butta solo con chiaveLiberata.",
+  "tests/unit/ai-negozi-diciamo-un-prezzo-solo.test.tsx:124 — errore eslint già presente sulla base (PREZZO_ABBONAMENTO_MESE assegnato e non usato).",
+  "Gli stessi titoli di avviso agli amministratori escono da più file (es. «⚠️ Merce non rimessa in vendita» da rimborsi.ts, quadratura.ts, carrello-scaduto.ts; «⚠️ Quota del negozio da recuperare a mano» da rimborsi.ts, rimborsi-da-fuori.ts, payout.ts): conviene una costante condivisa per titolo."
+ ],
+ "base_correzioni": "f1e947f5c (integrazione di tutti i giri); il ramo di prima, claude/onda3-R13, resta a b1c1761e7"
+}
