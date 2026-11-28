@@ -31,9 +31,9 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #277 — Unisci la richiesta che mette online da solo il sito di chi accetta · ✅ FATTO 2026-11-28 16:12 · @ad
+### 🔴 #277 — Unisci la richiesta che mette online da solo il sito di chi accetta · ✅ FATTO 2026-11-28 15:12 · @ad
 
-**Stato:** ✅ FATTO. La mycity#379 è unita alle 16:12, sul sì di Nicola dato alla sessione che unisce le richieste. Alle 16:16 il sito di Raquel Cafè rispondeva online, senza nessun «da confermare».
+**Stato:** ✅ FATTO. La mycity#379 è unita alle 15:12, sul sì di Nicola dato alla sessione che unisce le richieste. Alle 15:16 il sito di Raquel Cafè rispondeva online, senza nessun «da confermare».
 
 **In parole semplici.** Quando il titolare accetta dal link, la macchina scriveva solo i testi del sito: per questo nella pagina di prova del Raquel Cafè hai visto l'elenco con «da confermare». Adesso quei testi diventano subito un sito vero, con pagine, menu, indirizzo e «Come arrivare». Lo serve il marketplace, che è già su Vercel: non serve nessuna chiave.
 Esempio vero: il Raquel Cafè avrà il suo sito a www.mycity-marketplace.com/sito/raquel-cafe-ffb27af9 appena unisci.
@@ -47,7 +47,7 @@ Esempio vero: il Raquel Cafè avrà il suo sito a www.mycity-marketplace.com/sit
 Cosa cambia: Raquel Cafè, Movida Cafè e la prova SDG hanno il sito online subito dopo l'unione; i prossimi clienti lo hanno appena l'AD scrive i testi.
 Se va bene: con la chiave di Vercel l'AD dà a ogni cliente un indirizzo suo, poi il dominio.
 
-Dettagli: https://github.com/NicolaeRotaru/mycity/pull/379 — rotta `app/sito/[indirizzo]/[[...pagina]]/route.ts`, costruzione `lib/agenzia/sito-finito/`. La chiave è `VERCEL_TOKEN` nelle variabili del progetto mycity. Storia in DECISIONI 2026-11-28 15:40.
+Dettagli: https://github.com/NicolaeRotaru/mycity/pull/379 — rotta `app/sito/[indirizzo]/[[...pagina]]/route.ts`, costruzione `lib/agenzia/sito-finito/`. La chiave è `VERCEL_TOKEN` nelle variabili del progetto mycity. Storia in DECISIONI 2026-11-28 14:55.
 
 
 ### 🟡 #276 — Dimmi il sito del Raquel Cafè e scegli se ripariamo l'analisi che non trova i siti · ⏳ accodata 2026-11-28 13:23 · @ad
