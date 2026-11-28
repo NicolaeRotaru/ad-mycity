@@ -1833,3 +1833,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Serve da Nicola:** unire la #379; se vuole l'indirizzo proprio per cliente, il token Vercel.
 - **Colore:** 🟡 il codice su un ramo con PR; 🔴 l'unione, che va in produzione.
 - **Esito, 2026-11-28 15:16:** la mycity#379 è unita alle 15:12 (squash e12e89c), sul sì di Nicola dato alla sessione «Pull requests merge». Alle 15:16 `www.mycity-marketplace.com/sito/raquel-cafe-ffb27af9` rispondeva 200 su tre pagine, con `noindex`, senza «da confermare» e senza errori nella pagina. Il sito di Movida Cafè risponde 200; il nome vecchio rimanda (308).
+
+## 2026-11-28 16:05 — Lo standard del sito per abbonamento (🟡, PR mycity#381; unione 🔴 di Nicola)
+- **Cosa ha detto Nicola (verso le 15:30):** il sito del Raquel «non è bello», nemmeno da Base; «crea qualcosa che va a spiegare come deve essere strutturato un sito web in base all'abbonamento e seguire quella linea … deve essere bello figo».
+- **Fatto:** lo standard in un documento (`cervello/siti/standard-sito-per-abbonamento.md`) e in codice (mycity `lib/agenzia/sito-finito/standard.ts`). Base una pagina completa, Business cinque pagine, Premium sette. Il sito nuovo è sul metro del Caffè di Piacenza, coi disegni a un tratto finché non ci sono le foto vere. L'AD riceve lo standard e scrive i contenuti in quella forma. Registrato il fatto `sito.standard-per-abbonamento`.
+- **Foto:** niente foto a tema. Da questa sessione la rete blocca Pexels, e foto non controllate non si pubblicano. Restano le foto vere del negozio.
+- **Collaudo:** un agente separato ha trovato 2 difetti medi e 3 minori, corretti tutti, con le prove. Suite completa: 15.723 prove verdi.
+- **Serve da Nicola:** unire la mycity#381; dire se rifare i testi del Raquel col compito nuovo.
+- **Colore:** 🟡 il codice su un ramo con PR; 🔴 l'unione, che va in produzione.

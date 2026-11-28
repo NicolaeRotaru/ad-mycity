@@ -1,54 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-11-28 14:31",
+  "aggiornato": "2026-11-28 16:00",
   "scansioni": [
-    {
-      "quando": "2026-08-26 11:07",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-693"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/allocazione-check.mjs": "8c4d1db6de57",
-        "cervello/auto-fix.mjs": "49f9b4ed1925",
-        "cervello/cancello-lotto.mjs": "6e5c6c75869d",
-        "cervello/cantiere-integrita.mjs": "2e0c225ce48d",
-        "cervello/cecita-curabile.mjs": "9949901c734e",
-        "cervello/debito-prove-bash.mjs": "cf896cf29dc5",
-        "cervello/due-case.mjs": "c46d4bba1585",
-        "cervello/git-github.mjs": "c07eb0ac9083",
-        "cervello/piani-data.mjs": "9657e198daed",
-        "cervello/prove-oneste.mjs": "9e49472a23b7",
-        "cervello/storia-git.mjs": "29c1aa408dbc",
-        "cervello/test-cervello.mjs": "9fd39b8662af",
-        "cervello/tetto-guardiano.mjs": "2f3c0ebd46c0"
-      }
-    },
-    {
-      "quando": "2026-08-26 11:07",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-693"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/installa-bats.sh": "586827d00482",
-        "cervello/titolo-commit.sh": "74dbfcd9278d",
-        "cervello/vps/setup.sh": "64472e3323b2",
-        "cervello/worker.sh": "f04f20409008"
-      }
-    },
     {
       "quando": "2026-08-26 11:38",
       "casa": "macchina",
@@ -9055,6 +9008,41 @@
         "lib/agenzia/leggi-preventivo.ts": "4741fd433071",
         "lib/agenzia/preventivo.ts": "13558e11ad32",
         "lib/agenzia/scheda-del-negozio.ts": "9e955cd024b5"
+      }
+    },
+    {
+      "quando": "2026-11-28 16:00",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/sito/[indirizzo]/[[...pagina]]/route.ts": "ba516a329008",
+        "lib/agenzia/sito-dell-ordine-ad.ts": "11e0c5f72946",
+        "lib/agenzia/sito-finito/contenuto.ts": "cc8b1f079d2b",
+        "lib/agenzia/sito-finito/costruisci.ts": "dcc7865a38c3",
+        "lib/agenzia/sito-finito/disegni.ts": "aaaaf9872f72",
+        "lib/agenzia/sito-finito/leggi.ts": "4d224d1b7ee0",
+        "lib/agenzia/sito-finito/standard.ts": "68aefe51eb5b"
+      }
+    },
+    {
+      "quando": "2026-11-28 16:00",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/sdg/OrdiniSdg.tsx": "b3ac706dbac2",
+        "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx": "b42d8bfe77fd"
       }
     }
   ]
