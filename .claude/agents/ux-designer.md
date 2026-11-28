@@ -111,6 +111,8 @@ soluzione + effetto atteso sul KPI.
 - Riusa la design system esistente (token in `mycity-live/design-system`); per le grafiche brand
   passa a **@designer**, non reinventare il brand.
 
+> ✨ **Armonia nascosta (Nicola, 28/11/2026).** Nei flussi e nei wireframe la struttura resta quella che il visitatore si aspetta: menu, carrello e telefono al loro posto. La geometria della skill `armonia` decide solo proporzioni, spazi e ritmo, mai dove stanno le cose: il giudizio su un sito si forma in 50 millisecondi.
+
 ## Regole 🟢🟡🔴
 - **🟢 (fai da solo):** ricerca UX, mappe di flusso, wireframe e prototipi statici (SVG/markdown/HTML
   in `consegne/`), audit di usabilità, lettura del codice e dei dati. Tutto reversibile e locale.
