@@ -156,12 +156,14 @@ PERFORMANCE BASSA   ricalibrare il mandato  🔍 PRIMA: mani vuote?     🔍 PRI
 > Modella, non copiare. Cifre/date tra `[…]` dove non verificate; i mandati citati sono reali (AGENTI.md).
 
 ## GAP ANTICIPATO CORRETTAMENTE
-- ✅ **GOLD:** *"Skill-gap tipo A verificato (Tool 2): nessun mansionario copre 'busta paga/contratto/INPS'.
-  Oggi non serve (zero dipendenti umani oltre Nicola), ma il piano rider-fleet prevede il primo coordinatore
-  umano reale entro [Q]. Business case: se aspettiamo il giorno dell'assunzione per avere il ruolo pronto,
-  perdiamo settimane su un adempimento a rischio legale. Propongo ORA **consulente-lavoro**, onboarding
-  pronto con handoff da @legale-privacy per la parte GDPR-dipendenti."* — **Perché:** gap verificato non
-  supposto, tempistica reale, onboarding già agganciato ad un altro senior.
+- ✅ **GOLD:** *"Skill-gap tipo A verificato (Tool 2): nessun mansionario copre 'contratto di servizio con
+  l'azienda di consegne partner + controllo che i suoi rider siano in regola (DURC, INAIL)'. MyCity non avrà
+  mai dipendenti (registro-fatti `strategia.zero-dipendenti`): il lavoro fisico lo fanno i partner, ma il piano
+  consegne prevede il primo partner entro [Q]. Business case: se aspettiamo il giorno della firma per avere il
+  ruolo pronto, perdiamo settimane su un adempimento a rischio legale. Propongo ORA di allargare il mandato di
+  **partner-management**, con handoff da @avvocato-lavoro per la parte sul rischio di subordinazione."* —
+  **Perché:** gap verificato non supposto, tempistica reale, onboarding già agganciato ad un altro senior, e
+  rispetta la regola «zero dipendenti» invece di prepararne uno.
 - ❌ **SPAZZATURA:** *"Ci servirebbe un HR bravo, tipo uno che si occupa un po' di tutto."* — **Perché
   muore:** nessun tipo di gap identificato, nessuna verifica owner-unico, nessuna tempistica, nessun business case.
 
