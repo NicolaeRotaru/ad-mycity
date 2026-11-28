@@ -1,26 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-11-28 14:56",
+  "aggiornato": "2026-11-28 14:31",
   "scansioni": [
-    {
-      "quando": "2026-08-26 10:37",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-693"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/installa-bats.sh": "586827d00482",
-        "cervello/titolo-commit.sh": "74dbfcd9278d",
-        "cervello/vps/setup.sh": "64472e3323b2",
-        "cervello/worker.sh": "f04f20409008"
-      }
-    },
     {
       "quando": "2026-08-26 11:07",
       "casa": "macchina",
@@ -8395,6 +8376,21 @@
       }
     },
     {
+      "quando": "2026-11-27 03:27",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/agenti/Scheda.tsx": "8b16f12e00fd",
+        "components/agenti/scheda.module.css": "6f78b391c40c"
+      }
+    },
+    {
       "quando": "2026-11-27 03:49",
       "casa": "marketplace",
       "dimensione": "frontend-ux",
@@ -8487,21 +8483,6 @@
       "nota": "",
       "file": {
         "migrations/999_l_abbonamento_in_contanti.sql": "440a27e55489"
-      }
-    },
-    {
-      "quando": "2026-11-27 03:27",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "components/agenti/Scheda.tsx": "8b16f12e00fd",
-        "components/agenti/scheda.module.css": "6f78b391c40c"
       }
     },
     {
@@ -9023,7 +9004,21 @@
       }
     },
     {
-      "quando": "2026-11-28 14:55",
+      "quando": "2026-11-28 14:30",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/seller/preventivo/route.ts": "947c0c745a04"
+      }
+    },
+    {
+      "quando": "2026-11-28 14:31",
       "casa": "marketplace",
       "dimensione": "frontend-ux",
       "repo": "marketplace",
@@ -9033,11 +9028,18 @@
       "schede": [],
       "nota": "",
       "file": {
-        "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx": "6f45021c0c31"
+        "app/seller/abbonamento/page.tsx": "9663d82ab6cf",
+        "app/seller/layout.tsx": "5ad6e3005a7d",
+        "components/account/CampanellaConTendina.tsx": "23e07ce5b29f",
+        "components/admin/AdminSidebar.tsx": "0ec82b987032",
+        "components/seller/MenuAccount.tsx": "50326446776a",
+        "components/seller/PianoNelProfilo.tsx": "e8abdfdea946",
+        "components/seller/RiquadroAbbonamento.tsx": "ee1405eaec37",
+        "components/seller/SellerShell.tsx": "715c32e921b4"
       }
     },
     {
-      "quando": "2026-11-28 14:56",
+      "quando": "2026-11-28 14:31",
       "casa": "marketplace",
       "dimensione": "architettura",
       "repo": "marketplace",
@@ -9047,12 +9049,12 @@
       "schede": [],
       "nota": "",
       "file": {
-        "app/sito/[indirizzo]/[[...pagina]]/route.ts": "fdc9850f64f7",
-        "lib/agenzia/lavoro-dell-ordine.ts": "bb72b53c1d07",
-        "lib/agenzia/sito-dell-ordine-ad.ts": "c1ed72155e00",
-        "lib/agenzia/sito-finito/costruisci.ts": "72bb27ce6653",
-        "lib/agenzia/sito-finito/indirizzo.ts": "6c2cc71af61e",
-        "lib/agenzia/sito-finito/leggi.ts": "a95640762035"
+        "lib/agenzia/abbonamento-di-sdg.ts": "7f127cfe9ba3",
+        "lib/agenzia/cassa-servizi.ts": "ba2228e9a80d",
+        "lib/agenzia/etichetta-piano.ts": "a1bc1799028e",
+        "lib/agenzia/leggi-preventivo.ts": "4741fd433071",
+        "lib/agenzia/preventivo.ts": "13558e11ad32",
+        "lib/agenzia/scheda-del-negozio.ts": "9e955cd024b5"
       }
     }
   ]

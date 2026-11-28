@@ -1798,6 +1798,14 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **La ad-mycity#1122** («MyCity non avrà mai dipendenti»), aperta dopo il primo controllo, aveva le prove rosse e un conflitto con main. Lo strumento dei fatti aveva riordinato tutto il registro. L'ho rimesso nell'ordine di main, con dentro solo il fatto nuovo `strategia.zero-dipendenti`. Ho risolto i conflitti tenendo tutte e due le parti e spezzato due frasi lunghe. È entrata con la PR del ramo `ccr-f6b282b8-su6p2c`.
 - **Colore:** 🔴 per le unioni sul sito, 🟡 per la memoria. Fatte sulla richiesta esplicita di Nicola di unire tutte le PR aperte.
 
+## 2026-11-28 14:40 — Barra dell'admin come quella dei negozi, riquadro dell'account in ogni negozio, SDG col Premium incluso (🟡, richiesta di Nicola)
+- **Cosa ha chiesto Nicola:** verso le 13:40, dal telefono, con quattro foto. ① La barra in alto dell'admin è nera: va resa uguale a quella di Pane Quotidiano e di SDG, senza le parti che non servono e con le notifiche. ② Il riquadro in fondo al menu del negozio (nome e abbonamento, che al clic si apre) va messo in tutti i profili dei negozi, cioè delle attività che vendono con noi. ③ SDG ha per regola il Premium ed è l'unico che non paga: va tolta la scelta dell'abbonamento.
+- **Cosa ho trovato:** il 28/11 sette negozi su dieci non erano approvati e vedevano una pagina senza menu né riquadro. Erano Movida Cafè, Grida Caffè, Luna Rossa e altri: dato letto in sola lettura dal database.
+- **Fatto, sul sito:** sul ramo `ccr-bb94c369-b7zryo`, PR NicolaeRotaru/mycity#378 (aperta il 2026-11-28 14:55, `npm run verify` verde: 15.662 prove su 15.662). La regola di SDG vive in un posto solo (`lib/agenzia/abbonamento-di-sdg.ts`), senza scritture sul database. Le rotte che accettano o pagano un abbonamento rifiutano SDG. Registrato il fatto `sdg.premium-incluso`.
+- **Controlli:** 9 prove nuove, rosse sul codice di prima e verdi su questo. Il collaudo `qa` ha trovato 0 bloccanti, 0 gravi e 6 minori, più un contrasto preso dal controllo completo: tutti corretti prima della PR.
+- **Lezione:** una regola d'eccezione messa in un solo punto di lettura lascia indietro le altre letture della stessa tabella. Era successo con la fascia di SDG nella scheda del negozio.
+- **Colore:** 🟡. Codice su un ramo, con la PR. L'unione la firma Nicola: va subito online.
+
 ## 2026-11-28 14:25 — Il sito costruito all'accettazione va online subito (🟡, decisione di Nicola)
 - **Cosa ha detto Nicola:** «Il sito va online subito». Il sito lo sta costruendo una sessione sua in un altro account, e si aspetta la sua PR per vedere cosa fa.
 - **Cosa vuol dire:** appena il sito fatto e finito è pronto va online, senza un'anteprima da approvare dal titolare. Per il sito vale questa scelta di Nicola al posto del paletto 3 (`prodotto.paletti`, il negozio approva le anteprime). Il sì del titolare sul link basta.
