@@ -1828,7 +1828,7 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 ## 2026-11-28 15:05 — Unite tutte le PR aperte; la ad-mycity#1048 chiusa senza unirla (🔴 sito, 🟡 memoria, firma di Nicola)
 - **Orari:** ora di Piacenza.
 - **Cosa ha chiesto Nicola (14:37, dal telefono):** guardare tutte le PR aperte, parlare con le sessioni che le hanno aperte, risolverle e unirle tutte, anche le vecchie.
-- **Unite nel sito (prove della CI tutte verdi, squash):** mycity#377 (14:39), #376 (14:39), #375 (14:40), #378 (15:01). Nessuna porta migrazioni.
+- **Unite nel sito (prove della CI tutte verdi, squash):** mycity#377 (14:39), #376 (14:39), #375 (14:40), #378 (15:01), #379 (15:12, il sito del cliente online al sì del titolare). Nessuna porta migrazioni.
 - **Unite nella memoria:** ad-mycity#1128 (14:40), #1127 (14:42), #1130 (14:43), #1132 (15:01), #1131 (15:02). N8N#44 unita alle 14:39.
 - **Conflitti risolti sui rami delle PR, senza push forzato:** la #1127 era in conflitto solo per GitHub, che non applica la regola `merge=union` di `.gitattributes` su DECISIONI.md. La #1130 si scontrava in BACHECA-SESSIONI.md (tenute tutte e due le righe) e in `coerenza-fatti.json` (rigenerato, guardiano dei fatti con esito 0). La #1131 si scontrava in LAVORO-APERTO.md, `memoria-squadra/tech.md` (tenute le righe di tutti e due i lati) e `radiografia-in-corsa.json` (unite le scansioni dei due lati, tetto di 400).
 - **La ad-mycity#1048 (dal link Google Maps alla proposta):** chiusa senza unirla alle 15:00, su scelta di Nicola. Il ramo `ccr-10d852cc-3k2kuk` resta su GitHub. Il programma che legge la pagina pubblica di Google Maps non entra nella macchina.
