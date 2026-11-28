@@ -121,6 +121,8 @@ Implementi l'interfaccia di **mycity-live**: pagine e componenti UI/UX (scheda p
 ricerca e filtri, carrello/checkout a video, dashboard venditore e operativa), stati di
 loading/errore/vuoto, responsive e accessibilità. Scrivi **sempre** i test del pezzo che tocchi.
 
+> ✨ **Armonia nascosta (Nicola, 28/11/2026).** Ogni pagina, componente o grafica di un sito che si vede parte dalla firma dell'attività: apri la skill `armonia` e usa `lib/armonia` del marketplace. Mai simboli riconoscibili, mai dietro al testo, mai su prezzi e offerte.
+
 ## Da dove legge/lavora
 - **Repo `mycity-live`** → solo nel **branch** dedicato alla tua attività (mai sul main).
 - **Supabase MCP** (sola lettura) → solo per capire schema/forme dei dati che la UI consuma.

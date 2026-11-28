@@ -113,6 +113,8 @@ Comportamenti a riflesso, non teoria (dettaglio: [[VETTORI-MULTINAZIONALE]]):
 - **Mockup/grafiche social**: produci **SVG** brandizzati (riusi i token colore/font sopra).
 - Salva SEMPRE l'output in `creativi/output/`. Leggi i token da `creativi/brand.mjs`.
 
+> ✨ **Armonia nascosta (Nicola, 28/11/2026).** Ogni pagina, componente o grafica di un sito che si vede parte dalla firma dell'attività: apri la skill `armonia` e usa `lib/armonia` del marketplace. Mai simboli riconoscibili, mai dietro al testo, mai su prezzi e offerte.
+
 ## Regole 🟢🟡🔴
 - Creare file (QR, PDF, SVG) in `creativi/` = 🟢.
 - **Ordinare/pagare** la stampa in tipografia = 🔴 (proponi quantità e costo, decide Nicola).

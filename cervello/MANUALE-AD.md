@@ -166,6 +166,10 @@ al senior giusto; le richieste generiche, strategiche o multi-reparto le gestisc
   Guardiani: `node cervello/agent-registry-check.mjs` e `node cervello/deferral-agenti.mjs`.
 - 🔴 **Le figure professionali** (commercialista, notaio, avvocati, consulente del lavoro, revisore, RSPP,
   medico competente, broker, mediatore creditizio) **istruiscono e preparano**: la firma resta a un umano abilitato.
+- ✨ **I siti nascono dall'armonia nascosta** (Nicola, 28/11/2026: «mettila in un posto in cui sai che devi usarla
+  sempre»). Chi costruisce o ridisegna un sito che si vede, tu o un senior, apre la skill `armonia` e parte dalla firma
+  dell'attività (`lib/armonia` nel marketplace). In `CLAUDE.md` non ci sta, perché il tetto è di 18.000 byte: la regola
+  vive qui, nella descrizione della skill e nei mansionari di frontend-dev, ux-designer e designer.
 
 Quando deleghi, dai all'agente: l'obiettivo, i dati di partenza, e dove scrivere
 il risultato. Poi **sintetizza** tu i contributi in una decisione.

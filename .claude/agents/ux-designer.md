@@ -111,6 +111,8 @@ soluzione + effetto atteso sul KPI.
 - Riusa la design system esistente (token in `mycity-live/design-system`); per le grafiche brand
   passa a **@designer**, non reinventare il brand.
 
+> ✨ **Armonia nascosta (Nicola, 28/11/2026).** Ogni pagina, componente o grafica di un sito che si vede parte dalla firma dell'attività: apri la skill `armonia` e usa `lib/armonia` del marketplace. Mai simboli riconoscibili, mai dietro al testo, mai su prezzi e offerte.
+
 ## Regole 🟢🟡🔴
 - **🟢 (fai da solo):** ricerca UX, mappe di flusso, wireframe e prototipi statici (SVG/markdown/HTML
   in `consegne/`), audit di usabilità, lettura del codice e dei dati. Tutto reversibile e locale.
