@@ -1825,6 +1825,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa ho fatto:** rimando permanente (308) nel middleware del sito, solo per `mycity-phi.vercel.app`, solo pagine GET e HEAD. Anteprime, singole pubblicazioni e `/api/` restano fuori. Collaudo separato del senior `qa`: nessun difetto grave, 3 casi mancanti nella prova, aggiunti. PR NicolaeRotaru/mycity#377. Il flusso n8n 17 apriva il sito sull'indirizzo vecchio: PR NicolaeRotaru/N8N#44.
 - **Colore:** 🟡 per le due PR. L'unione e quindi la produzione sono 🔴: la firma è di Nicola.
 
+## 2026-11-28 17:13 — Il menu dell'account sul telefono e la campanella dell'admin (🟡, aspetta la firma di Nicola)
+- **Orari:** ora di Piacenza.
+- **Cosa ha chiesto Nicola (15:45, foto dal telefono, entrato come admin):** le voci dell'account «in forma di menu… molto più bella», controllando cliente, venditore e rider; e capire perché dalla campanella la notifica lo manda «nella versione venditore».
+- **Cosa ho trovato:** la riga di pillole stava solo nell'area account (cliente, admin, negozio in modalità acquisto) e nel pannello demo del preventivo. Nel database l'admin aveva 3 notifiche «Ordine di servizio per SDG» col link `/seller/ordini-sdg`: il link era sbagliato alla fonte, in `lib/agenzia/ordine-sdg.ts`.
+- **Cosa ho fatto:** un menu nuovo (riquadro + pannello dal basso a gruppi) al posto della riga; il link alla fonte verso `/admin/ordini-sdg`; per l'admin ogni link `/seller…` di una notifica si gira verso l'admin quando la notifica si mostra, così le 3 vecchie si aprono giuste senza scrivere nel database. Un collaudatore separato ha bocciato il primo giro per il tasto Indietro; corretto, regge al ricollaudo. PR NicolaeRotaru/mycity#383.
+- **Scelta dell'AD:** niente correzione delle 3 righe nel database (sarebbe stata una scrittura: 🔴); la regola al momento della lettura copre anche eventuali link vecchi futuri.
+- **Colore:** 🟡 per la PR. L'unione e quindi la produzione sono 🔴: la firma è di Nicola.
 ## 2026-11-28 15:05 — La scheda del venditore deve trovare sito e social: riparazione nel sito (🟡, via di Nicola)
 - **Chi e quando:** Nicola, in chat all'AD (`session_01R8112KVAViFh8xEc1bvSAu`), alle 13:24: «Parti con la riparazione gratis nel sito e nei tenant [n8n]». Prima, alle 13:10, aveva chiesto perché la caffetteria di prova non aveva il sito nell'analisi.
 - **Cosa è stato fatto:** nel ramo `ccr-a62e06b9-vjlwcw` di mycity, commit `35c9de1` e `62d8966`. Il venditore può copiare sito o Instagram dalla scheda Google. Il sito indovinato prova più indirizzi. Il programma apre il sito e le pagine che l'AD ha visto. Il sito confermato entra nel negozio, l'Instagram sicuro va al flusso 16 come indizio.
@@ -1881,3 +1888,7 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Commit:** `35c9de1`, `62d8966`, `c891b62`, `8b68cb7`, `2b7ab1e`, `15921e0` nel ramo `ccr-a62e06b9-vjlwcw` di mycity.
 
 - **Esito, 2026-11-28 16:20:** la mycity#381 e la ad-mycity#1133 sono unite alle 16:13, dalla sessione «Pull requests merge» sul sì di Nicola. Alle 16:18 il sito del Raquel Cafè era online nella versione Business: quattro pagine (Home, Il locale, Cosa offriamo, Contatti), nessun «da confermare», caratteri e disegni caricati, nessun errore nella pagina. I vecchi `/chi-siamo` e `/dove-siamo` rimandano (308) alle pagine nuove.
+
+## 2026-11-28 17:28 — Esito: il menu dell'account e la campanella dell'admin sono uniti
+- **Cosa:** la NicolaeRotaru/mycity#383 (blocco delle 17:13 qui sopra) è unita alle 17:28, dalla sessione «Pull requests merge» sulla richiesta di Nicola di unire tutte le PR aperte. CI tutta verde sull'ultima punta prima dell'unione.
+- **Colore:** 🔴 l'unione, firmata da Nicola con la sua richiesta.

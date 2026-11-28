@@ -1,0 +1,56 @@
+
+===== [menu] 1. /about → /zz-collaudo → /favorites → /orders → /favorites (dal menu)
+     andata: /zz-collaudo len=3 → /favorites len=4 dlg=false → /orders len=5 dlg=false → /favorites len=6 dlg=false
+     Indietro premuto 4 volte: /orders → /favorites → /zz-collaudo → /about
+OK   servono 4 Indietro per tornare a /about (misurati 4); history.length dopo l'andata = 6
+OK   sequenza /orders → /favorites → /zz-collaudo → /about
+OK   nessuna voce {__overlay} attraversata al ritorno
+     Avanti ×4 da /about: /zz-collaudo → /favorites → /orders → /favorites
+OK   Avanti ripercorre /zz-collaudo → /favorites → /orders → /favorites
+OK   dopo gli Avanti nessun pannello si riapre da solo
+     /favorites via menu  : "IL TUO ACCOUNT Preferiti Menu Accedi per vedere i tuoi preferiti I prodotti che salvi col cuoricino restano legati al tuo account. Accedi Esplora i prodotti"
+     /favorites diretto   : "IL TUO ACCOUNT Preferiti Menu Accedi per vedere i tuoi preferiti I prodotti che salvi col cuoricino restano legati al tuo account. Accedi Esplora i prodotti"
+     /favorites via Avanti: "IL TUO ACCOUNT Preferiti Menu Accedi per vedere i tuoi preferiti I prodotti che salvi col cuoricino restano legati al tuo account. Accedi Esplora i prodotti"
+OK   dopo replace la pagina ha lo stesso contenuto del caricamento diretto (non bianca)
+
+===== [menu] 2a. voce dove sei (su /favorites raggiunto dal menu, tocco su Preferiti)
+     prima: {"p":"/favorites","len":4,"ov":false,"dlg":false}  dopo: {"p":"/favorites","len":5,"ov":false,"dlg":false}
+OK   il pannello si chiude e resta su /favorites
+OK   la voce corrente non è {__overlay}
+     Indietro premuto 2 volte: /zz-collaudo → /about
+OK   dopo il tocco sulla voce dove sei servono ancora 2 Indietro (/zz-collaudo, /about) — misurati 2
+
+===== [menu] 2b. apri → X → (pausa 700 ms) → apri → /orders
+     dopo: {"p":"/orders","len":4,"ov":false,"dlg":false}
+OK   arrivato su /orders col pannello chiuso
+     Indietro premuto 2 volte: /zz-collaudo → /about
+OK   servono 2 Indietro (misurati 2)
+
+===== [menu] 2b. apri → X → (pausa 0 ms) → apri → /orders
+     dopo: {"p":"/orders","len":4,"ov":false,"dlg":false}
+OK   arrivato su /orders col pannello chiuso
+     Indietro premuto 2 volte: /zz-collaudo → /about
+OK   servono 2 Indietro (misurati 2)
+
+===== [menu] 2c. apri → Indietro (chiude) → apri → /orders
+OK   Indietro col pannello aperto chiude e resta sulla pagina
+     Indietro premuto 2 volte: /zz-collaudo → /about
+OK   servono 2 Indietro (misurati 2)
+     Avanti ×2 da /about: /zz-collaudo → /orders dialogo: false
+OK   Avanti ripercorre /zz-collaudo → /orders senza riaprire il pannello
+
+===== [menu] 2d. ctrl-clic su /orders
+     scheda di partenza dopo ctrl-clic: {"p":"/zz-collaudo","len":4,"ov":true,"dlg":true} len prima 4
+OK   la scheda di partenza resta su /zz-collaudo
+OK   la cronologia della scheda di partenza non cambia
+     nuova scheda: /orders "IL TUO ACCOUNT Ordini Menu Accedi per vedere i tuoi ordini Entra nel tuo account per ritrovare ordini e tracking. Accedi"
+OK   la nuova scheda apre /orders con contenuto
+     pannello ancora aperto nella scheda di partenza: true
+     poi Indietro: /about
+OK   dopo la chiusura basta 1 Indietro (misurati 1)
+     ctrl-clic poi tocco su Preferiti, poi Indietro: /zz-collaudo → /about
+OK   servono 2 Indietro (/zz-collaudo, /about) — misurati 2
+
+errori di pagina (senza quelli del database finto): []
+
+TOTALE FAIL [menu]: 0
