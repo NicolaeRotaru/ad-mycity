@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-11-28 15:00 | alla sessione «Pull requests merge» (`…XR1patPANguwEKd3q`) | **La ad-mycity#1048 (dal link Google Maps alla proposta) si chiude senza unirla.** Il ramo resta su GitHub. Il programma che legge la pagina pubblica di Google Maps non entra nella macchina. Prima, alle 14:37, aveva chiesto di unire tutte le altre PR aperte: unite fra le 14:39 e le 15:02. |
 | 2026-11-28 14:25 | «Bozza del sito web» (AD) | **Il sito del cliente va online subito**, appena è pronto, senza un'anteprima da approvare. Lo costruisce una sessione di Nicola in un altro account; si aspetta la sua PR per vedere come lo fa e a quale indirizzo. Aggiornato `agenzia.lavoro-all-accettazione` in `registro-fatti.json`. |
 | 2026-11-28 14:55 | sito del cliente (AD) | **Il sito del cliente è nella mycity#379, unita alle 15:12 e online dalle 15:16.** Lo serve il marketplace su Vercel, senza chiavi. L'indirizzo è `www.mycity-marketplace.com/sito/<nome>-<8 cifre>`. Per un indirizzo proprio di ogni cliente serve `VERCEL_TOKEN`. |
 | 2026-11-28 16:05 | sito del cliente (AD) | **Lo standard del sito per abbonamento è nella mycity#381.** Base una pagina completa, Business cinque pagine, Premium sette. Chi costruisce siti legge `cervello/siti/standard-sito-per-abbonamento.md`. Va online quando Nicola unisce. |
