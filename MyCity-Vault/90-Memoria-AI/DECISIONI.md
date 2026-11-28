@@ -1824,3 +1824,4 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché sul marketplace e non un progetto Vercel per cliente:** creare un progetto per cliente vuole una chiave `VERCEL_TOKEN` che il sito non ha (lo script del Caffè di Piacenza è fermo per lo stesso motivo). Il marketplace è già su Vercel: zero chiavi, online all'unione.
 - **Serve da Nicola:** unire la #379; se vuole l'indirizzo proprio per cliente, il token Vercel.
 - **Colore:** 🟡 il codice su un ramo con PR; 🔴 l'unione, che va in produzione.
+- **Esito, 2026-11-28 16:16:** la mycity#379 è unita alle 16:12 (squash e12e89c), sul sì di Nicola dato alla sessione «Pull requests merge». Alle 16:16 `www.mycity-marketplace.com/sito/raquel-cafe-ffb27af9` rispondeva 200 su tre pagine, con `noindex`, senza «da confermare» e senza errori nella pagina. Il sito di Movida Cafè risponde 200; il nome vecchio rimanda (308).
