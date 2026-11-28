@@ -410,12 +410,12 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 3637,
+    "findings": 3640,
     "bloccanti": 37,
-    "gravi": 685,
-    "minori": 2896,
+    "gravi": 686,
+    "minori": 2898,
     "agenti": null,
-    "aggiornato": "2026-11-28 14:27"
+    "aggiornato": "2026-11-28 16:10"
   },
   "confronto_precedente": {
     "data": "2026-11-05",
@@ -483,10 +483,10 @@
       "chiave": "architettura",
       "nome": "Architettura",
       "fonte": "marketplace",
-      "totale": 14,
+      "totale": 17,
       "bloccanti": 0,
-      "gravi": 0,
-      "minori": 14
+      "gravi": 1,
+      "minori": 16
     },
     {
       "chiave": "api-backend",
@@ -103703,23 +103703,59 @@
       "descrizione": "La correzione riconosce un negozio dal segno app_metadata.email_di_sistema. I negozi iscritti prima non ce l'hanno. Finché il titolare non accetta, li ritrova dall'email finta; dopo l'accettazione no. La migrazione 999f (NicolaeRotaru/mycity#357) dà il segno a chi ha ancora l'email finta. A chi ha già accettato quasi certamente no, perché GoTrue riscrive anche l'identità quando cambia l'email.",
       "impatto": "Per un negozio che aveva già accettato prima della correzione, un nuovo invio dal modulo 12 o dal pulsante crea ancora un secondo negozio nascosto. Quanti sono non è misurato: da qui non c'era accesso al database.",
       "fix": "Applicata la 999f, contare con la query in testa al file i negozi senza segno e scrivere il segno a mano per ognuno (l'email di emailDiSistema col nome e la città dell'iscrizione). In alternativa, dare il segno nel codice quando l'utente si riconosce dall'email finta e il segno manca: è una scrittura su Supabase Auth, decisione di Nicola."
+    },
+    {
+      "dimensione": "architettura",
+      "reparto": "Flussi critici",
+      "severita": "grave",
+      "stato": "aperto",
+      "file": "lib/agenzia/rapporto.ts",
+      "fonte": "secondo collaudo indipendente dello standard dell'analisi di mercato, 2026-11-28 16:40 (repo mycity, ramo ccr-e624507c-jsrvr3)",
+      "titolo": "Un voto detto senza la parola «Google» passa il controllo comune delle frasi",
+      "descrizione": "fraseMostrabile ferma «4,6 su 5 su Google» ma lascia passare «Il locale ha una media di 4,5 stelle fra i clienti.», «5 stelle», «★★★★★» e «230 opinioni». Vale nella sintesi e nelle parti dell'analisi all'avvio, nel piano e nel sito che usano lo stesso controllo. Nei pezzi nuovi dello standard dell'analisi c'è già un filtro più largo (VOTO_LARGO in analisi-dell-ordine-ad.ts).",
+      "impatto": "Un voto letto su Google può arrivare sulla pagina del titolare, contro il parere del 26/11 sui termini di Google Maps.",
+      "fix": "Portare in fraseMostrabile il filtro sulle stelle precedute da una cifra, sui simboli di stella e sui sinonimi di recensione. Le frazioni come «4/5» solo dove non ci sono date. Provare prima che non scarti analisi e siti veri (es. «albergo a 3 stelle»)."
+    },
+    {
+      "dimensione": "architettura",
+      "reparto": "Flussi critici",
+      "severita": "minore",
+      "stato": "aperto",
+      "file": "lib/agenzia/analisi-dell-ordine-ad.ts",
+      "fonte": "secondo collaudo indipendente dello standard dell'analisi di mercato, 2026-11-28 16:40 (repo mycity, ramo ccr-e624507c-jsrvr3)",
+      "titolo": "Il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+      "descrizione": "senzaNome toglie il nome del locale senza confini di parola: un locale chiamato «Mario» fa passare «Mario Bianchi gestisce il locale da solo.».",
+      "impatto": "Un nome di persona può arrivare sulla pagina del titolare.",
+      "fix": "Togliere il nome solo come parola intera, oppure solo se ha almeno due parole o cinque lettere."
+    },
+    {
+      "dimensione": "architettura",
+      "reparto": "Flussi critici",
+      "severita": "minore",
+      "stato": "aperto",
+      "file": "lib/agenzia/piano-completo-ad.ts",
+      "fonte": "secondo collaudo indipendente dello standard dell'analisi di mercato, 2026-11-28 16:40 (repo mycity, ramo ccr-e624507c-jsrvr3)",
+      "titolo": "Il campo «Canali e tono» scritto dall'AD non è confrontato col listino",
+      "descrizione": "Se l'AD scrive «un post a settimana sulla scheda Google» in canali_e_tono, il piano è accettato e la frase si vede anche nella pagina di un cliente Base. Oggi c'è solo la regola scritta nel compito dell'AD.",
+      "impatto": "Una promessa fuori listino può arrivare al titolare.",
+      "fix": "In pianoDallaRisposta scartare le frasi che legano una frequenza alla scheda Google, o più in generale le quantità diverse da quelle della fascia."
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-11-27 02:15",
+    "aggiornato": "2026-11-28 16:10",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 562,
+    "findings_aperti": 565,
     "findings_chiusi": 3075,
-    "findings_tot": 3637,
+    "findings_tot": 3640,
     "aperti_per_severita": {
       "bloccante": 4,
-      "grave": 67,
-      "minore": 491,
+      "grave": 68,
+      "minore": 493,
       "altre": 0
     },
-    "dichiarati_dal_referto": 3637,
+    "dichiarati_dal_referto": 3640,
     "divergenza_dal_dichiarato": 0,
     "data_scan": "2026-11-06",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."

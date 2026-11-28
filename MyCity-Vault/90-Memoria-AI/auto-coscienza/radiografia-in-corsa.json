@@ -8920,6 +8920,48 @@
       }
     },
     {
+      "quando": "2026-11-28 15:49",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "Un voto detto senza la parola «Google» passa il controllo comune delle frasi",
+        "Il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+        "Il campo «Canali e tono» scritto dall'AD non è confrontato col listino"
+      ],
+      "nota": "",
+      "file": {
+        "lib/agenzia/analisi-dell-ordine-ad.ts": "09e7012bee87",
+        "lib/agenzia/analisi-standard.ts": "f06ac5fd9b12",
+        "lib/agenzia/lavoro-consegnato/tipi.ts": "3dfb7cade041",
+        "lib/agenzia/lavoro-dell-ordine.ts": "2083e0f251f9",
+        "lib/agenzia/ordine-sdg.ts": "1b352af54b93",
+        "lib/agenzia/piano-completo-ad.ts": "ba2ba8b6df1a",
+        "lib/agenzia/piano-del-primo-mese.ts": "477b25fc960a",
+        "lib/agenzia/rapporto.ts": "67a8efa07cd0",
+        "lib/agenzia/social-standard.ts": "c969d7064778"
+      }
+    },
+    {
+      "quando": "2026-11-28 15:49",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/seller/lavoro-consegnato/AnalisiConsegnata.tsx": "21db2e33f52c",
+        "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx": "c00b796c588d",
+        "components/seller/lavoro-consegnato/PianoEditorialeConsegnato.tsx": "50caf0180b61"
+      }
+    },
+    {
       "quando": "2026-11-28 16:00",
       "casa": "marketplace",
       "dimensione": "architettura",
