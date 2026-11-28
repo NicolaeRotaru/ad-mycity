@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-11-28 01:30
+aggiornato: 2026-11-28 13:10
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-11-28 13:10 | «Bozza del sito web» (AD) | Al sì del titolare partono da soli, senza SDG, tutti i lavori dei servizi scelti: il sito fatto e finito (non più la bozza), il piano completo e l'analisi. SDG non approva e non chiede più. Il sì del venditore e quello del titolare bastano. Fatto in `registro-fatti.json`: `agenzia.lavoro-all-accettazione`. Sul test di Raquel Cafè, `sito_web` aggiunto all'ordine alle 13:04. |
 | 28/11 ~12:20 | all'AD (`…L1aM88gNk6hpnU6gX`) | **MyCity non avrà mai dipendenti.** La macchina gestisce da sola tutto quello che si fa online, dal marketing allo sviluppo. Dove serve una presenza fisica usa partner commerciali. Registro-fatti `strategia.zero-dipendenti`. Quattro piani scritti prima prevedono ancora assunzioni: aspettano la scelta di Nicola (LAVORO-APERTO) |
 | 28/11 12:19 | alla sessione «GitHub PR review e merge» (`…XpJn4AUJiZdLsjdWo`) | **Unire tutte le PR aperte, ma solo dopo che le sessioni che le hanno aperte hanno finito.** Fatto alle 12:45, ora di Piacenza. Unite mycity#362, #372 e #373. Poi è entrata la #355, che un'altra sessione aveva corretto alle 12:58: la mycity#374, uguale, è chiusa. La ad-mycity#1121 è entrata con la ad-mycity#1123. La #370 l'ha unita la sua sessione alle 13:09. La ad-mycity#1048 resta ferma per le due domande legali. La regola dell'armonia non sta più in CLAUDE.md, che è al tetto di peso: sta nel manuale dell'AD e nella descrizione della skill. |
 | 28/11 11:29 | tutte le sessioni che costruiscono siti | **Armonia nascosta in ogni sito.** Proporzioni auree, numerologia, astrologia, simboli e geometrie di ogni cultura e la magia vanno dentro il codice e la grafica di ogni sito: i siti dei clienti e il marketplace MyCity, che va costruito su questa base. Mai visibili come simboli. Si apre la skill `armonia` e si parte da `firmaDi` di `lib/armonia` (mycity). |
