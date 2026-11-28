@@ -3,7 +3,7 @@ data: 2026-11-28 16:30
 tipo: collaudo
 lavoro: menu dell'account sul telefono + campanella dell'admin (ramo ccr-35a65077-xd29qf, non committato)
 collaudatore: tech (lente A + lente B), chi ha costruito non ha collaudato
-verdetto: BOCCIATO
+verdetto: BOCCIATO al primo giro · REGGE al ricollaudo con la lente B (2026-11-28 16:59, sezione in fondo)
 ---
 
 # Collaudo: il menu dell'account sul telefono e la campanella dell'admin
@@ -32,10 +32,10 @@ La seconda è la campanella dell'admin. L'avviso «Ordine di servizio per SDG» 
 
 ## Cosa devi fare
 
-1. **Chi ha costruito** cambia una parola in `MenuSezioni`, riga 99. Al posto di `router.push(href)` va `router.replace(href)`.
-2. **Chi ha costruito** aggiorna le 5 prove rosse, elencate sotto con il motivo.
-3. **Chi ha costruito** aggiunge la prova del Centro notifiche. Te la consegno già scritta: oggi è verde e diventa rossa se si toglie la regola.
-4. **Poi** si ricollauda, ma **solo con la lente B** (quella che ha bocciato).
+- **Chi ha costruito** cambia una parola in `MenuSezioni`, alla riga 99. La parola è `router.push(href)`. Va messa `router.replace(href)`.
+- **Chi ha costruito** aggiorna le 5 prove rosse, elencate sotto con il motivo.
+- **Chi ha costruito** aggiunge la prova del Centro notifiche. Te la consegno già scritta: oggi è verde e diventa rossa se si toglie la regola.
+- **Poi** si ricollauda, ma **solo con la lente B** (quella che ha bocciato).
 
 Se invece tu, come AD, accetti per il tocco su una voce la stessa regola data per la X («se resta, come nel pannello Tu»), il difetto 1 scende a minore. In quel caso il verdetto diventa REGGE, con la riserva delle prove rosse. Io non lo accetterei: quella regola parlava della chiusura con la X, e la chiusura con la X funziona.
 
@@ -44,7 +44,7 @@ Se invece tu, come AD, accetti per il tocco su una voce la stessa regola data pe
 - **Nessun accesso vero.** Ho girato il sito senza database (Supabase finto): nome, numeri e notifiche vere non c'erano. Per guardare il menu ho usato una pagina di collaudo che monta il guscio vero dell'account. Le pagine vere `/profile`, `/notifications` e `/messages` senza accesso rimandano a `/sign-in`, quindi la navigazione l'ho provata su `/favorites` e `/orders`.
 - **Il pulsante tondo «Tu» non l'ho visto davvero:** compare solo a chi ha fatto l'accesso. Al suo posto ho messo un elemento finto, con lo stesso livello z-40, nello stesso punto della pagina. Il pannello lo copre.
 - **Il pannello «Tu» non l'ho aperto:** anche lui richiede l'accesso. Che lasci lo stesso Indietro a vuoto l'ho stabilito leggendo il codice, non nel browser: usa lo stesso aggancio e lo stesso `router.push`.
-- **La suite intera non l'ho lanciata,** come chiesto. Ho lanciato i 65 file di prove che toccano i file cambiati. Sui 9 file toccati ho lanciato anche il controllo dei tipi (typecheck) e quello dello stile del codice (lint).
+- **La suite intera non l'ho lanciata,** come chiesto. Ho lanciato i 65 file di prove che toccano i file cambiati. Sui 9 file toccati ho lanciato anche due controlli. Il primo guarda i tipi del codice (typecheck). Il secondo guarda lo stile del codice (lint).
 - **Il riquadro dei cookie** (il banner che chiede il consenso) resta sopra il pannello al primo ingresso. Esisteva già, vale per tutti e non dipende da questo lavoro. Non ho controllato come si comporta con gli altri pannelli del sito.
 
 ---
