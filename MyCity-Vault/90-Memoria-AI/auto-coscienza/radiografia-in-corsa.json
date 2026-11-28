@@ -1,59 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-11-28 17:15",
+  "aggiornato": "2026-11-28 18:08",
   "scansioni": [
-    {
-      "quando": "2026-08-26 22:26",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/c4-cancelli.mjs": "6925a1b81881",
-        "cervello/costo-ai.mjs": "242dcb278835",
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a"
-      }
-    },
-    {
-      "quando": "2026-08-26 22:26",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-838"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/motore-ai.sh": "330091f350fe",
-        "cervello/worker-coda.sh": "3a9caa4b54a9",
-        "cervello/worker.sh": "1e17c102f615"
-      }
-    },
-    {
-      "quando": "2026-08-26 22:40",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/c4-cancelli.mjs": "6925a1b81881",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a"
-      }
-    },
     {
       "quando": "2026-08-26 23:13",
       "casa": "macchina",
@@ -9007,7 +8955,62 @@
       }
     },
     {
-      "quando": "2026-11-28 17:15",
+      "quando": "2026-11-28 16:24",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenti/aggiungi.ts": "31216f232b51",
+        "lib/agenti/canale-venditore.ts": "0cb11b9c2259",
+        "lib/agenti/compito.ts": "dbeb0aeaf689",
+        "lib/agenti/conferma-ad.ts": "575014479f0a",
+        "lib/agenti/mai-lette.ts": "301a75eaeab0",
+        "lib/agenti/profili.ts": "6007a9fd0d58",
+        "lib/agenti/rete.ts": "e245e1edc687",
+        "lib/agenti/scheda.ts": "86693075c759",
+        "lib/agenti/sito.ts": "c6ad30622161",
+        "lib/agenzia/dopo-iscrizione.ts": "1781196fff53",
+        "lib/agenzia/ordine-sdg.ts": "07937eb3560a"
+      }
+    },
+    {
+      "quando": "2026-11-28 16:24",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/agente/page.tsx": "d9a61ab8bbf8",
+        "components/agenti/AggiungiAttivita.tsx": "40bb3df0c817"
+      }
+    },
+    {
+      "quando": "2026-11-28 16:24",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/agente/aggiungi/route.ts": "63325abb07db",
+        "app/api/agente/analizza/route.ts": "1eb62fd5bf91",
+        "app/api/agente/stato/route.ts": "8b9c72360157"
+      }
+    },
+    {
+      "quando": "2026-11-28 18:08",
       "casa": "marketplace",
       "dimensione": "frontend-ux",
       "repo": "marketplace",
@@ -9028,7 +9031,7 @@
       }
     },
     {
-      "quando": "2026-11-28 17:15",
+      "quando": "2026-11-28 18:08",
       "casa": "marketplace",
       "dimensione": "architettura",
       "repo": "marketplace",

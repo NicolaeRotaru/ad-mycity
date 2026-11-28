@@ -1832,6 +1832,17 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa ho fatto:** un menu nuovo (riquadro + pannello dal basso a gruppi) al posto della riga; il link alla fonte verso `/admin/ordini-sdg`; per l'admin ogni link `/seller…` di una notifica si gira verso l'admin quando la notifica si mostra, così le 3 vecchie si aprono giuste senza scrivere nel database. Un collaudatore separato ha bocciato il primo giro per il tasto Indietro; corretto, regge al ricollaudo. PR NicolaeRotaru/mycity#383.
 - **Scelta dell'AD:** niente correzione delle 3 righe nel database (sarebbe stata una scrittura: 🔴); la regola al momento della lettura copre anche eventuali link vecchi futuri.
 - **Colore:** 🟡 per la PR. L'unione e quindi la produzione sono 🔴: la firma è di Nicola.
+## 2026-11-28 15:05 — La scheda del venditore deve trovare sito e social: riparazione nel sito (🟡, via di Nicola)
+- **Chi e quando:** Nicola, in chat all'AD (`session_01R8112KVAViFh8xEc1bvSAu`), alle 13:24: «Parti con la riparazione gratis nel sito e nei tenant [n8n]». Prima, alle 13:10, aveva chiesto perché la caffetteria di prova non aveva il sito nell'analisi.
+- **Cosa è stato fatto:** nel ramo `ccr-a62e06b9-vjlwcw` di mycity, commit `35c9de1` e `62d8966`. Il venditore può copiare sito o Instagram dalla scheda Google. Il sito indovinato prova più indirizzi. Il programma apre il sito e le pagine che l'AD ha visto. Il sito confermato entra nel negozio, l'Instagram sicuro va al flusso 16 come indizio.
+- **Un cambio rispetto alla proposta:** la lettura delle pagine doveva stare nel flusso 14 di n8n. Il 14 ha una regola scritta, «non chiama la rete», e il lettore di pagine del sito controlla gli indirizzi dentro la connessione. Quindi sta nel sito, e n8n non cambia.
+- **Collaudo:** primo giro bocciato da tutti e due i collaudatori (omonimi con una parola in comune, rinvii verso Facebook, nomi fatti di sole parole comuni). Riparato; 35 prove rosse se si toglie la riparazione; 15.675 prove del sito verdi al primo giro. Ricollaudo in corso alle 15:05.
+- **Colore:** 🟡. Il sito cambia in produzione solo quando Nicola unisce la richiesta.
+
+## 2026-11-28 15:30 — La scheda che non trovava sito e social: terzo collaudo rosso, la scelta a Nicola (🟡)
+- **Stato:** tre giri di collaudo, tre bocciature, ogni volta riparate con prove che diventano rosse se si toglie la riparazione. Commit `c891b62` nel ramo `ccr-a62e06b9-vjlwcw` di mycity. Nessuna richiesta di unione aperta.
+- **Il nodo:** gli omonimi esatti («Bar Sport», «Bar Roma») e gli indirizzi scritti in modo diverso da Google tirano in direzioni opposte. Il controllo dell'indirizzo ferma l'omonimo ma scarta il sito vero quando la pagina scrive «Via Mazzini» e Google «Via Giuseppe Mazzini» (8 casi su 8 nel terzo collaudo).
+- **Regola applicata:** al terzo rosso non parte un quarto giro (skill `collaudo`). Portate a Nicola tre strade; consigliata «restringi».
 
 ## 2026-11-28 15:45 — La Gestione social di SDG diventa lo standard per ogni cliente
 - **Chi l'ha chiesto:** Nicola, in chat alle 15:12: «è stato fatto veramente molto bene e vorrei che venisse usato come base, come standard; poi va personalizzato in base al cliente e in base all'abbonamento».
@@ -1869,6 +1880,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Collaudo:** un agente separato ha trovato 2 difetti medi e 3 minori, corretti tutti, con le prove. Suite completa: 15.723 prove verdi.
 - **Serve da Nicola:** unire la mycity#381; dire se rifare i testi del Raquel col compito nuovo.
 - **Colore:** 🟡 il codice su un ramo con PR; 🔴 l'unione, che va in produzione.
+
+## 2026-11-28 16:25 — La scheda del venditore: scelta «restringi», collaudo che regge (🟡, delega di Nicola)
+- **Chi e quando:** Nicola, alle 15:35, alla domanda dopo il terzo rosso: «Scegli tu, l'importante è che faccia bene il suo lavoro». L'AD ha scelto «restringi».
+- **Cosa vuol dire:** nel negozio e al flusso 16 entra solo ciò che è certo: il sito o il profilo copiato dal venditore, un sito che porta il nostro indirizzo, il sito della mappa libera. Un sito trovato solo dal nome si mostra nella scheda «da controllare». Quando il titolare dice sì, il venditore lo conferma con un clic e allora entra.
+- **Collaudo:** quinto giro (il primo sulla scelta «restringi») bocciato per un difetto solo, riparato; il ricollaudo dice che regge. Cinque minori, tre riparati subito; restano: «21/23» e «snc 23» non letti come civico, e a SDG la lista dei social non guarda da dove viene il profilo.
+- **Commit:** `35c9de1`, `62d8966`, `c891b62`, `8b68cb7`, `2b7ab1e`, `15921e0` nel ramo `ccr-a62e06b9-vjlwcw` di mycity.
+
 - **Esito, 2026-11-28 16:20:** la mycity#381 e la ad-mycity#1133 sono unite alle 16:13, dalla sessione «Pull requests merge» sul sì di Nicola. Alle 16:18 il sito del Raquel Cafè era online nella versione Business: quattro pagine (Home, Il locale, Cosa offriamo, Contatti), nessun «da confermare», caratteri e disegni caricati, nessun errore nella pagina. I vecchi `/chi-siamo` e `/dove-siamo` rimandano (308) alle pagine nuove.
 
 ## 2026-11-28 17:28 — Esito: il menu dell'account e la campanella dell'admin sono uniti
