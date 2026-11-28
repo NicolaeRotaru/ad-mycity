@@ -127,6 +127,7 @@ export const DESCRIZIONI = {
     "radiografia-sessioni": "La radiografia del sito in sessioni parallele, sullo stampo della riparazione: una regista divide e sorveglia, le sessioni cercano a lotti piccoli, un verificatore solo per gravi e falle, e un programma rifà i conti; profilo lancio finché i minori aperti sono più di 100.",
     "scheda-da-foto": "La scheda del cliente dalla foto: il venditore fotografa l'attività, una sessione nuova cerca via, social, sito e recensioni e consegna la scheda interna per il venditore e il preventivo con bozza del sito e piano editoriale; le pagine le scrive cervello/scheda-cliente.mjs.",
     "contenuti-cliente": "I contenuti social di un'attività cliente: post, caroselli, storie e reel coi colori presi dal sito del cliente. Finiscono nel Calendario «da approvare» con l'anteprima su Telegram; esce solo ciò che Nicola approva.",
+    armonia: "L'armonia nascosta in ogni sito: chi costruisce o ridisegna un sito parte dalla firma dell'attività (lib/armonia nel marketplace) e mette proporzioni, numeri, cielo, simboli e magia dentro il codice e la grafica, mai visibili come simboli.",
     goku: "Il supervisore delle sessioni: con «sei: goku» una sessione guarda per un'ora tutte le sessioni attive, ripara quello che può, porta a Nicola solo quello che tocca a lui e lo avvisa dieci minuti prima di scadere.",
     // Qui si descrive solo ciò che sta in `.claude/skills/`: le skill di un pacchetto plugin
     // entrano quando il pacchetto le mette in quella cartella, non prima (il censimento segna

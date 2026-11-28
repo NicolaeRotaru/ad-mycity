@@ -1,38 +1,7 @@
 {
-  "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. Lo legge cervello/radiografia-in-corsa.mjs, che è cablato nel cancello del lotto.",
-  "aggiornato": "2026-11-28 11:58",
+  "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
+  "aggiornato": "2026-11-28 12:52",
   "scansioni": [
-    {
-      "quando": "2026-08-25 20:55",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD (sessione cloud)",
-      "trovati": 0,
-      "schede": [],
-      "nota": "Quarta rilettura: il banco ha trovato che la riga del cieco era finita dentro la funzione pura dei ciechi invece che in main(), dove vive la variabile. Cinque casi rossi con «confrontoHead is not defined». Spostata nel punto giusto, riletti i due punti e i loro chiamanti. Nessun difetto nuovo oltre a quello, gia corretto.",
-      "file": {
-        "cervello/cancello-stop.mjs": "dc5c6964f270",
-        "cervello/collaudo.mjs": "42694dc5fc77"
-      }
-    },
-    {
-      "quando": "2026-08-25 21:19",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/cancello-lotto.mjs": "79cf0ad41f56",
-        "cervello/lavori-hanno-la-corsia.mjs": "a2cd7921f4b2",
-        "cervello/sentinella-motore.mjs": "337e2507786f"
-      }
-    },
     {
       "quando": "2026-08-26 07:56",
       "casa": "macchina",
@@ -9037,21 +9006,7 @@
       }
     },
     {
-      "quando": "2026-11-28 11:58",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/products/sdgSeller.ts": "c16a8dfff8a3"
-      }
-    },
-    {
-      "quando": "2026-11-28 11:58",
+      "quando": "2026-11-28 11:56",
       "casa": "marketplace",
       "dimensione": "frontend-ux",
       "repo": "marketplace",
@@ -9059,13 +9014,67 @@
       "chi": "AD",
       "trovati": 0,
       "schede": [],
-      "nota": "",
+      "nota": "Collaudo indipendente del 28/11: 9 difetti trovati, tutti corretti nello stesso lotto (mycity d98b338), prove rosse su 6 mutazioni su 6. Restano aperti solo i punti non verificati: payload RSC della trama nella bozza (circa 27 KB nel caso peggiore), Safari e Firefox.",
       "file": {
-        "app/product/[id]/page.tsx": "d12e998cea9f",
-        "app/seller/abbonamento/page.tsx": "82b7a285e63a",
-        "app/seller/layout.tsx": "545ab5e8d4b2",
-        "app/seller/servizi/[servizio]/page.tsx": "4253feb27639",
-        "components/products/AttivaAbbonamento.tsx": "1ffc136482ba"
+        "app/preventivo/[codice]/(demo)/abbonamento/page.tsx": "13f88cae832f",
+        "app/preventivo/[codice]/(demo)/servizi/[servizio]/page.tsx": "9a7083909673",
+        "app/seller/servizi/[servizio]/page.tsx": "d1a958148e48",
+        "components/Footer.tsx": "ef2f649160d2",
+        "components/armonia/LunaDiOggi.tsx": "3c171e97e205",
+        "components/armonia/SigilloNascosto.tsx": "14ea7a5083f7",
+        "components/armonia/TramaNascosta.tsx": "7844a5de1075",
+        "components/seller/AnteprimaServizio.tsx": "7d082cadba19"
+      }
+    },
+    {
+      "quando": "2026-11-28 11:56",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Collaudo indipendente del 28/11: 9 difetti trovati, tutti corretti nello stesso lotto (mycity d98b338), prove rosse su 6 mutazioni su 6. Restano aperti solo i punti non verificati: payload RSC della trama nella bozza (circa 27 KB nel caso peggiore), Safari e Firefox.",
+      "file": {
+        "app/globals.css": "d762463af5f1",
+        "lib/agenzia/leggi-preventivo.ts": "5d06f206f5e8",
+        "lib/agenzia/preventivo.ts": "a5873fe75556",
+        "lib/armonia/cielo.ts": "3e11251ac8a9",
+        "lib/armonia/firma.ts": "d8dea0061e0d",
+        "lib/armonia/forme.ts": "3a34726a5963",
+        "lib/armonia/index.ts": "a3168036f46f",
+        "lib/armonia/numeri.ts": "916432926349",
+        "lib/armonia/quadrati.ts": "3a323b5d4124",
+        "lib/armonia/simboli.ts": "320869467891"
+      }
+    },
+    {
+      "quando": "2026-11-28 12:52",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (sessione cloud, unione delle PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Riletta la skill armonia con la lente della cadenza: si apre da sola per la descrizione, quando si lavora alla grafica di un sito; la riga che la richiama sta nel manuale dell'AD al passo Agisci. Nessun difetto.",
+      "file": {
+        ".claude/skills/armonia/SKILL.md": "cd3603cf0068"
+      }
+    },
+    {
+      "quando": "2026-11-28 12:52",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (sessione cloud, unione delle PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "censimento-macchina.mjs: aggiunta solo la voce armonia nel dizionario delle spiegazioni delle skill. Nessuna logica toccata; la suite del cervello resta verde.",
+      "file": {
+        "cervello/censimento-macchina.mjs": "33fa9a38f7c8"
       }
     }
   ]
