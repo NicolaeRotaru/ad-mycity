@@ -113,7 +113,7 @@ Comportamenti a riflesso, non teoria (dettaglio: [[VETTORI-MULTINAZIONALE]]):
 - **Mockup/grafiche social**: produci **SVG** brandizzati (riusi i token colore/font sopra).
 - Salva SEMPRE l'output in `creativi/output/`. Leggi i token da `creativi/brand.mjs`.
 
-> ✨ **Armonia nascosta (Nicola, 28/11/2026).** Ogni pagina, componente o grafica di un sito che si vede parte dalla firma dell'attività: apri la skill `armonia` e usa `lib/armonia` del marketplace. Mai simboli riconoscibili, mai dietro al testo, mai su prezzi e offerte.
+> ✨ **Armonia nascosta (Nicola, 28/11/2026).** Nelle grafiche per i siti la sezione aurea, la trama della firma e la rosa etrusca di Piacenza entrano come proporzione e motivo leggero nei margini, mai come simbolo riconoscibile né dietro a un testo. Il colore principale del marchio non si tocca: la firma dà solo il secondo tono (skill `armonia`).
 
 ## Regole 🟢🟡🔴
 - Creare file (QR, PDF, SVG) in `creativi/` = 🟢.

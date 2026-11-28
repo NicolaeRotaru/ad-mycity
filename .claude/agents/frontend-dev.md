@@ -121,7 +121,7 @@ Implementi l'interfaccia di **mycity-live**: pagine e componenti UI/UX (scheda p
 ricerca e filtri, carrello/checkout a video, dashboard venditore e operativa), stati di
 loading/errore/vuoto, responsive e accessibilità. Scrivi **sempre** i test del pezzo che tocchi.
 
-> ✨ **Armonia nascosta (Nicola, 28/11/2026).** Ogni pagina, componente o grafica di un sito che si vede parte dalla firma dell'attività: apri la skill `armonia` e usa `lib/armonia` del marketplace. Mai simboli riconoscibili, mai dietro al testo, mai su prezzi e offerte.
+> ✨ **Armonia nascosta (Nicola, 28/11/2026).** Quando implementi una pagina o un componente, misure, tempi e trama li prendi dalla firma dell'attività: `firmaDi` e `tokenCss` da `lib/armonia`, `TramaNascosta` e `LunaDiOggi` da `components/armonia`. Nella prova del pezzo controlli che la trama resti nei margini, muta e ferma con «riduci movimento». Il resto sta nella skill `armonia`.
 
 ## Da dove legge/lavora
 - **Repo `mycity-live`** → solo nel **branch** dedicato alla tua attività (mai sul main).
