@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-11-28 14:27",
+  "aggiornato": "2026-11-28 15:26",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -60,6 +60,30 @@
         }
       ],
       "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "agenzia.lavoro-all-accettazione",
+      "nome": "I lavori partono da soli al sì del titolare",
+      "valore": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito non è ancora deciso: lo costruisce una sessione di Nicola in un altro account, e si vede nella sua PR.",
+      "fonte": "Nicola in chat (sessione «Bozza del sito web»), 2026-11-28 13:10 e 14:25",
+      "aggiornato": "2026-11-28 14:27",
+      "storia": [
+        {
+          "valore": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti; Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. Due cose da decidere con Nicola prima di costruire: se il sito va online subito o dopo che il titolare ha visto l'anteprima (paletto 3, prodotto.paletti), e a quale indirizzo vive.",
+          "fino_a": "2026-11-28 14:27"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "se il sito va online subito o dopo che il titolare ha visto l'anteprima",
+          "dal": "2026-11-28 14:27"
+        },
+        {
+          "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti; Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. Due cose da decidere con Nicola prima di costruire: se il sito va online subito o dopo che il titolare ha visto l'anteprima (paletto 3, prodotto.paletti), e a quale indirizzo vive.",
+          "dal": "2026-11-28 14:27"
+        }
+      ],
       "esenzioni": []
     },
     {
@@ -155,6 +179,30 @@
       "esenzioni": []
     },
     {
+      "id": "agenzia.scheda-da-foto",
+      "nome": "La scheda del venditore nasce dalla foto",
+      "valore": "Dalla foto o dal nome di un'attività nascono due momenti (Nicola, 26/11/2026; prima versione alle 13:35, la proposta prima del preventivo nel pomeriggio). ① LA PROPOSTA, subito: il venditore manda la foto dell'attività vista da fuori, oppure il nome; la sessione cerca sul web via, telefono, sito, social e recensioni e consegna la scheda per il venditore (interna: cosa ha, cosa non ha, cosa va migliorato, potenziale, offerta, domande, obiezioni) e la proposta per l'azienda (punti forti e deboli, bozza del sito, piano editoriale del mese, cosa cambia con ogni abbonamento, i prezzi, come si paga). ② IL PREVENTIVO, solo dopo il sì del titolare: Nicola scrive che ha detto sì, la sessione iscrive l'attività col flusso 20 di n8n e nasce il link col codice; il titolare lo apre e lo accetta, e paga in contanti (sdg.pagamento). Le pagine le scrive cervello/scheda-cliente.mjs da un dati.json; la skill è scheda-da-foto. È un'altra cosa dalla scheda del cliente che riempie la vetrina MyCity, che resta dopo l'abbonamento (agenzia.analisi-e-scheda).",
+      "fonte": "Nicola, chat all'AD session_01R8112KveB4Fq8Lg47R6KMu, 26/11/2026: «prima del preventivo si farà la proposta … il preventivo lo si crea solo quando si ha l'ok dall'imprenditore … tramite link, e lui basterà accettare»",
+      "aggiornato": "2026-11-26 16:23",
+      "storia": [
+        {
+          "valore": "La scheda del venditore nasce dalla foto (Nicola, 26/11/2026 verso le 13:35). Il venditore fotografa l'attività in cui entra e manda la foto a una sessione nuova: la sessione legge la foto, cerca sul web via e numero, telefono, sito, social e recensioni, e consegna due pagine. ① La scheda per il venditore, interna, subito: cosa ha, cosa non ha, cosa va migliorato, potenziale, offerta, domande. ② Il preventivo per il cliente con l'anteprima di cosa offriamo: punti forti e deboli, la bozza del sito secondo gli standard, il piano editoriale del mese già pronto, gli abbonamenti. Le pagine le scrive cervello/scheda-cliente.mjs da un dati.json; la skill è scheda-da-foto. È un'altra cosa dalla scheda del cliente che riempie la vetrina MyCity, che resta dopo l'abbonamento (agenzia.analisi-e-scheda).",
+          "fino_a": "2026-11-26 16:23"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "Il preventivo per il cliente con l'anteprima di cosa offriamo",
+          "dal": "2026-11-26 16:23"
+        },
+        {
+          "pattern": "La scheda del venditore nasce dalla foto (Nicola, 26/11/2026 verso le 13:35). Il venditore fotografa l'attività in cui entra e manda la foto a una sessione nuova: la sessione legge la foto, cerca sul web via e numero, telefono, sito, social e recensioni, e consegna due pagine. ① La scheda per il venditore, interna, subito: cosa ha, cosa non ha, cosa va migliorato, potenziale, offerta, domande. ② Il preventivo per il cliente con l'anteprima di cosa offriamo: punti forti e deboli, la bozza del sito secondo gli standard, il piano editoriale del mese già pronto, gli abbonamenti. Le pagine le scrive cervello/scheda-cliente.mjs da un dati.json; la skill è scheda-da-foto. È un'altra cosa dalla scheda del cliente che riempie la vetrina MyCity, che resta dopo l'abbonamento (agenzia.analisi-e-scheda).",
+          "dal": "2026-11-26 16:23"
+        }
+      ],
+      "esenzioni": []
+    },
+    {
       "id": "agenzia.sito-solo-dove-vale-di-piu",
       "nome": "Il sito si offre solo nelle fasce che valgono di più",
       "valore": "Il sito nel preventivo si offre solo dove vale di più di quello che il cliente ha già (Nicola, 25/11/2026 verso le 18:58; tabella firmata verso le 19:14 con «ok sito»). Prima si controlla se il sito c'è, quanto è fatto bene e quanto è complesso: Google PageSpeed per velocità e ricerca, l'AD che lo guarda per aspetto, pagine e funzioni (prenotazioni, negozio online, più lingue). Livelli e abbonamenti: nessun sito → bozza dal Base; sito semplice (una o due pagine, fatto in casa o datato) → rifatto dal Base; sito medio (più pagine, curato) → nel Base si tiene e si collega alla vetrina, rifatto dal Business; sito di pregio (tante pagine, curato, con funzioni, come quello da 10.000 euro dell'esempio di Nicola) → nel Base e nel Business si tiene e si collega, rifatto solo nel Premium e solo se l'AD scrive cosa miglioriamo. Se l'AD non l'ha guardato, il sito vale «medio». La bozza del sito va anche a chi ne ha uno, se almeno un abbonamento vince. Le opportunità dell'analisi del business diventano proposte, e l'abbonamento consigliato tiene conto del sito e dell'analisi.",
@@ -179,11 +227,36 @@
       "esenzioni": []
     },
     {
+      "id": "agenzia.sito-venditore",
+      "nome": "Gli agenti e la scheda del cliente dentro MyCity",
+      "valore": "Chi visita i negozi per proporre i servizi di SDG si chiama AGENTE (in MyCity «venditore» vuol già dire negozio). Entra in MyCity solo dal link d'invito che Nicola crea in Admin → Agenti: non esiste nessun altro modo di diventarlo. Il link vale per una persona e per 14 giorni e si può ritirare. Con il link l'agente crea il suo account MyCity e apre la pagina /agente: incolla il link di Google Maps dell'attività, preme Analizza e riceve la scheda del cliente. La prima parte la fa il sito in pochi secondi; ricerca e giudizio li fa l'AD col piano Max (flussi n8n 14 e 14b con 90 · Chiedi all'AD). La proposta per il titolare non sta lì: va nel preventivo.",
+      "fonte": "Nicola in chat all'AD, 26/11/2026: verso le 19:00 (il sito con Analizza), alle 20:30 (la proposta va nel preventivo), alle 20:35 (ogni venditore ha il suo account), verso le 21:00 («mettere il rivenditore direttamente dentro My City … solo chi ha quel link lì può iscriversi»)",
+      "aggiornato": "2026-11-26 21:30",
+      "storia": [
+        {
+          "valore": "Il sito del venditore (cartella venditore/ del repo ad-mycity, progetto Vercel scheda-venditore): il venditore entra col suo account (email e password; per iscriversi serve il codice d'invito di Nicola), incolla il link di Google Maps dell'attività, preme Analizza e riceve la scheda del cliente. La prima parte arriva in pochi secondi dal programma; ricerca e giudizio li fa l'AD col piano Max (flussi n8n 14, 14b, 14c e 90 · Chiedi all'AD), circa 40 secondi. La proposta per il titolare non sta nel sito: tutto quello che serve al titolare va nel preventivo.",
+          "fino_a": "2026-11-26 21:30"
+        }
+      ],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
       "id": "agenzia.social-come-il-sito",
       "nome": "I social si analizzano e si offrono come il sito",
       "valore": "L'analisi dei social dell'attività si fa come quella del sito, in tutto il lavoro: analisi, preventivo, pagina «Analisi» della demo (Nicola, 25/11/2026 verso le 19:58: «in tutto il lavoro che stai facendo bisogna inserire anche l'analisi dei social dell'azienda come quella del sito web»). Si guarda cosa c'è già: quali profili (Instagram, Facebook, TikTok, scheda Google Maps), quanti post al mese, se ci sono video, com'è la cura, se si risponde alle recensioni. Il servizio social si offre solo negli abbonamenti che danno di più di quello che l'attività fa già (8 post al mese nel Base, 12 con 2 video nel Business, 20 con 4 video e le storie nel Premium). Proposta dell'AD, applicata in attesa di correzioni di Nicola: nessun profilo → gestione dal Base; debole (meno di 8 post al mese, niente video) → gestione dal Base; attivo (da 8 a 12 post al mese, curato) → nel Base si tiene e si collega alla vetrina, gestione dalla prima fascia che fa più post o video di oggi; forte (più di 12 post al mese con video regolari) → nel Base e nel Business si tiene e si collega, gestione solo nel Premium e solo se l'AD scrive cosa aggiungiamo. Risposte alle recensioni dal Business solo se oggi non si risponde. Se l'analisi manca, niente frasi sui social oltre la parte generale, e mai «non hai social» se un profilo è stato trovato. Solo fonti pubbliche e gratuite, col piano Max, mai l'API a pagamento.",
       "fonte": "Nicola in chat all'AD, 25/11/2026 verso le 19:58",
       "aggiornato": "2026-11-25 19:52",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "agenzia.social-standard",
+      "nome": "La gestione social di SDG è lo standard",
+      "valore": "La Gestione social e Google di SDG è lo standard per ogni cliente (Nicola, 28/11/2026 verso le 15:12: «è stato fatto veramente molto bene e vorrei che venisse usato come base, come standard; poi va personalizzato in base al cliente e in base all'abbonamento»). La forma è quella del piano Premium che SDG ha fatto per sé: obiettivo, a chi parliamo, i canali col loro ruolo, i pilastri con la loro parte, quanto esce nel mese, il calendario a settimane con lo strato di ogni contenuto, cosa comprende l'abbonamento oltre il calendario, come misuriamo, le regole. Si personalizza in due modi. Dal cliente: tipo di attività, città, i profili trovati dall'analisi, la frase su misura del suo preventivo, i contenuti del suo piano. Dall'abbonamento: quantità, strati, scheda Google, risposte alle recensioni e misure vengono dal listino (sdg.abbonamenti). Quello che SDG aveva solo per sé non si copia ai clienti: pubblicità, creator, giornali, eventi, LinkedIn, TikTok, lista WhatsApp e i festivi senza post. Negli obiettivi nessun numero inventato: il punto di partenza si legge all'avvio.",
+      "fonte": "chat di Nicola, 2026-11-28 15:12",
+      "aggiornato": "2026-11-28 15:26",
       "storia": [],
       "caccia": [],
       "esenzioni": []
@@ -429,6 +502,26 @@
       "valore": "Categorie al lancio, firmate da Nicola il 2026-10-29 00:05: niente abbigliamento per ora; tutto il resto sì, per i piccoli negozi che Glovo e Deliveroo non guardano: spesa fresca (pane e forno, frutta e verdura, macelleria, salumi e formaggi, latticini, gastronomia fresca, pasta fresca, dispensa), cura della persona, parafarmacia, regali e ricorrenze. L'albero va reso più ampio, con più sottocategorie di quello proposto il 29/10 alle 00:40. Pane Quotidiano vende pane, verdura fresca, alimentari e cura della persona.",
       "fonte": "Nicola in chat, 2026-10-29 00:05 (carta #219, punto 1)",
       "aggiornato": "2026-10-29 00:06",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "clienti.tropico-pagine",
+      "nome": "Le pagine su cui si pubblica il Tropico",
+      "valore": "Tropico Latino: tutto quello che Nicola approva si pubblica su tutte e quattro le pagine del locale, sempre (Nicola, 26/11/2026 verso le 16:10). Prima coppia, flusso 01: Instagram tropico.latino92 e Facebook «Tropico Latino». Seconda coppia, flusso 01b: Instagram eltropicolatino (l'account storico, 563 post) e Facebook «El Tropico Latino». Il flusso 01b è in modalità vera dal 26/11 alle 14:00 e resta acceso.",
+      "fonte": "Nicola in chat all'AD, 26/11/2026 verso le 16:10 («Sì, tutto deve essere pubblicato su tutte le pagine di Tropico»)",
+      "aggiornato": "2026-11-26 16:22",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "clienti.tropico-premium",
+      "nome": "clienti.tropico-premium",
+      "valore": "Tropico Latino è nell'abbonamento Premium dal piano di dicembre 2026, e non paga: è l'unico cliente che non paga. Il Premium sul Tropico è la prova per distinguere bene Premium, Business e Base, cioè capire cosa offrire in ogni fascia. Ogni contenuto porta lo strato da cui viene (base, business, premium) e a fine mese si misura cosa ha reso ogni strato. Le spese vere fuori dal canone (budget della pubblicità, eventi) restano da decidere con Nicola.",
+      "fonte": "Nicola in chat all'AD session_01R8112KdhTFtbuViNhfHQc7, 26/11/2026 verso le 19:40: «Tropico Latino parte già con la versione premium … l'unico che non paga è Tropico Latino … è un test per distinguere bene il premium dal business, al base»",
+      "aggiornato": "2026-11-26 18:21",
       "storia": [],
       "caccia": [],
       "esenzioni": []
@@ -1887,6 +1980,51 @@
       ]
     },
     {
+      "id": "sdg.lessico",
+      "nome": "Le parole del lato SDG: «la tua attività», non «il tuo negozio»",
+      "valore": "Sul lato SDG — abbonamenti, servizi, preventivo, rapporto dell'imprenditore e tutto ciò in cui c'entra SDG — al titolare si dice «la tua attività», mai «il tuo negozio», in ogni forma (della/alla/nella/dalla tua attività). Sul lato marketplace — prodotti, ordini, carrello, recensioni, vetrina, consegne — resta «negozio»: lì il target di MyCity sono le botteghe e i piacentini (Nicola, 27/11/2026 verso le 22:10). Motivo: SDG lavora con tutte le attività locali, non solo coi negozi (sdg.abbonamenti).",
+      "fonte": "Nicola, chat dell'AD «Verifica sessioni completate», 27/11/2026 verso le 22:10",
+      "aggiornato": "2026-11-27 22:18",
+      "storia": [
+        {
+          "valore": "Sul lato SDG — abbonamenti, servizi, preventivo, rapporto dell'imprenditore e tutto ciò in cui c'entra SDG — al titolare si dice «la tua attività», mai «il tuo negozio», in ogni forma (della/alla/nella/dalla tua attività). Sul lato marketplace — prodotti, ordini, carrello, recensioni, vetrina, consegne — resta «negozio»: lì il target di MyCity sono le botteghe e i piacentini (Nicola, 27/11/2026 verso le 21:25). Motivo: SDG lavora con tutte le attività locali, non solo coi negozi (sdg.abbonamenti).",
+          "fino_a": "2026-11-27 22:18"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "Sul lato SDG — abbonamenti, servizi, preventivo, rapporto dell'imprenditore e tutto ciò in cui c'entra SDG — al titolare si dice «la tua attività», mai «il tuo negozio», in ogni forma (della/alla/nella/dalla tua attività). Sul lato marketplace — prodotti, ordini, carrello, recensioni, vetrina, consegne — resta «negozio»: lì il target di MyCity sono le botteghe e i piacentini (Nicola, 27/11/2026 verso le 21:25). Motivo: SDG lavora con tutte le attività locali, non solo coi negozi (sdg.abbonamenti).",
+          "dal": "2026-11-27 22:18"
+        }
+      ],
+      "esenzioni": []
+    },
+    {
+      "id": "sdg.pagamento",
+      "nome": "Come si paga l'abbonamento ai servizi",
+      "valore": "Per ora l’abbonamento si paga in contanti, di persona: il pagamento online sul sito arriva più avanti. Chi si iscrive a distanza paga in contanti al primo servizio, a chi va comunque sul posto (per esempio scattiDG per le foto): Nicola non va dal cliente.",
+      "fonte": "Nicola, chat all'AD session_01R8112Mc8k7RTxo6DHqsxJN, 27/11/2026 01:40: scelta «Contanti al primo servizio» per l'iscrizione senza andare fisicamente all'attività. Prima: chat session_01R8112KveB4Fq8Lg47R6KMu, 26/11/2026.",
+      "aggiornato": "2026-11-27 01:40",
+      "storia": [
+        {
+          "valore": "Per ora l’abbonamento si paga in contanti, di persona: il pagamento online sul sito arriva più avanti.",
+          "fino_a": "2026-11-27 01:40"
+        }
+      ],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "sdg.premium-incluso",
+      "nome": "SDG ha il Premium incluso",
+      "valore": "SDG Agenzia, il partner che realizza i servizi, ha per regola l'abbonamento Premium, incluso: è l'unico che non paga e non sceglie l'abbonamento (Nicola, 28/11/2026 verso le 13:40). Sul sito vive in un posto solo, lib/agenzia/abbonamento-di-sdg.ts, senza scritture sul database: menu, dashboard, pagina Abbonamento e Profilo dicono «Piano Premium · incluso», e le rotte che accettano o pagano un abbonamento rifiutano SDG.",
+      "fonte": "Nicola in chat all'AD, 28/11/2026 dal telefono: «metti già di standard SDG è un abbonamento premium ed è l'unico che non paga, quindi togli la funzione dentro SDG di scegliere l'abbonamento»",
+      "aggiornato": "2026-11-28 14:30",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
       "id": "sensori.posthog.project_id",
       "nome": "sensori.posthog.project_id",
       "valore": "495230 — «Default project» account US (PostHog Impostazioni → Project); usato da Pannello Radiografia via POSTHOG_PROJECT_ID su Vercel",
@@ -1986,6 +2124,34 @@
       "esenzioni": []
     },
     {
+      "id": "strategia.concetto",
+      "nome": "Il concetto di MyCity: cosa fa",
+      "valore": "MyCity si occupa di digitalizzare le attività locali e di promuovere i loro servizi e prodotti attraverso il marketplace. È la frase che dice cosa fa MyCity, e le due metà vanno insieme. Digitalizzare vuol dire portare l'attività online: sito, social, scheda Google, foto e video, la vetrina sul marketplace (i servizi degli abbonamenti, vedi sdg.abbonamenti). Promuovere vuol dire farle arrivare clienti e ordini, e il posto dove succede è il marketplace. Vale per tutte le attività che vendono qualcosa, non solo per le botteghe (strategia.cliente-core). La parola «digitalizzare» si può usare anche col negoziante, sul sito e nei volantini (Nicola, 27/11 verso le 23:10). Così cade il divieto su questa parola scritto nel CONTESTO_BUSINESS.md §2.1. Il resto del §2.1 non cambia: col negoziante non si parla di «tecnologia» né di «AI», e la promessa si dice in incassi, clienti e tempo.",
+      "fonte": "Nicola in chat all'AD (session_01R8112LANAw9VhLSs2fAbsL), 27/11/2026: «Questo va salvato come concetto: mycity si occupa di digitalizzare le attività locali e promuovere i loro servizi e prodotti attraverso il marketplace» (verso le 18:10); poi, verso le 23:10, alla domanda dell'AD: «la parola «digitalizzare» si può usare anche col negoziante, sul sito e nei volantini».",
+      "aggiornato": "2026-11-27 23:14",
+      "storia": [
+        {
+          "valore": "MyCity si occupa di digitalizzare le attività locali e di promuovere i loro servizi e prodotti attraverso il marketplace. È la frase che dice cosa fa MyCity, e le due metà vanno insieme. Digitalizzare vuol dire portare l'attività online: sito, social, scheda Google, foto e video, la vetrina sul marketplace (i servizi degli abbonamenti, vedi sdg.abbonamenti). Promuovere vuol dire farle arrivare clienti e ordini, e il posto dove succede è il marketplace. Vale per tutte le attività che vendono qualcosa, non solo per le botteghe (strategia.cliente-core). Regola d'uso, dal CONTESTO_BUSINESS.md §2.1: col negoziante la parola «digitalizzare» non si usa; gli si dice cosa ci guadagna in incassi, clienti e tempo.",
+          "fino_a": "2026-11-27 23:14"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "la parola «digitalizzare» non si usa",
+          "dal": "2026-11-27 23:14"
+        },
+        {
+          "pattern": "e non parla mai di «digitalizzazione»",
+          "dal": "2026-11-27 23:14"
+        },
+        {
+          "pattern": "MyCity si occupa di digitalizzare le attività locali e di promuovere i loro servizi e prodotti attraverso il marketplace. È la frase che dice cosa fa MyCity, e le due metà vanno insieme. Digitalizzare vuol dire portare l'attività online: sito, social, scheda Google, foto e video, la vetrina sul marketplace (i servizi degli abbonamenti, vedi sdg.abbonamenti). Promuovere vuol dire farle arrivare clienti e ordini, e il posto dove succede è il marketplace. Vale per tutte le attività che vendono qualcosa, non solo per le botteghe (strategia.cliente-core). Regola d'uso, dal CONTESTO_BUSINESS.md §2.1: col negoziante la parola «digitalizzare» non si usa; gli si dice cosa ci guadagna in incassi, clienti e tempo.",
+          "dal": "2026-11-27 23:14"
+        }
+      ],
+      "esenzioni": []
+    },
+    {
       "id": "strategia.contesto-business",
       "nome": "Dove vive il perché del business",
       "valore": "Il perché del business — i meccanismi che spostano la spesa, i segmenti, i paletti non negoziabili, la roadmap a cancelli e la lista di cose da non costruire mai — vive in CONTESTO_BUSINESS.md (radice della repo), sintesi delle due ricerche di agosto 2026 archiviate in docs/ricerca/ (teoria-del-cambiamento.pdf = lato cittadino, bottegaio-cliente-pagante.pdf = lato negoziante). Si legge PRIMA di decidere prodotto, priorità o architettura: sono 5 domande di ammissione per ogni funzione proposta. I numeri che cambiano — prezzi, date, soglie, target — NON si leggono lì: stanno in questo registro, che è l'unica casa aggiornata.",
@@ -2063,6 +2229,16 @@
       "esenzioni": []
     },
     {
+      "id": "strategia.zero-dipendenti",
+      "nome": "MyCity non ha dipendenti: la macchina fa l'online, i partner il fisico",
+      "valore": "MyCity non ha dipendenti e non li avrà mai. È un'azienda autonoma: la macchina, cioè l'AD digitale con i suoi senior, gestisce da sola tutte le sfere dell'azienda che si possono fare online, al posto dei dipendenti: marketing, sviluppo, vendite, conti, assistenza e il resto. Dove serve una presenza fisica nel mondo reale, che la macchina ancora non può avere, MyCity usa partner commerciali: per esempio scattiDG per foto e video (agenzia.nome). Nicola resta il proprietario: la rotta, le firme e le responsabilità legali sono sue (CLAUDE.md, «Cosa resta umano»). Le conseguenze ancora aperte, cioè i piani scritti prima che prevedono di assumere rider o un coordinatore, stanno in LAVORO-APERTO.md.",
+      "fonte": "Nicola in chat all'AD (session_01R8112L1aM88gNk6hpnU6gX), 28/11/2026 verso le 12:20: «MyCity è senza dipendenti, è autonoma, sa ragionare, è viva, non ha bisogno di dipendenti [...] sfrutta i partner commerciali solo lì dove non può arrivare fisicamente, invece dove lei può fare da sola online, sostituendo i dipendenti. Si parla di marketing, si parla di sviluppo e via dicendo [...] I dipendenti, come ho detto, non li avrà mai.»",
+      "aggiornato": "2026-11-28 12:25",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
       "id": "vercel.deploy",
       "nome": "Regola deploy Pannello su Vercel",
       "valore": "solo quando pannello/ cambia, via Deploy Hook (Action deploy-pannello)",
@@ -2094,172 +2270,6 @@
           "pattern": "Linea di ricavo #2 DEFINITA ma NON COSTRUITA. Nicola 2026-07-29 00:30: si crea in sessioni dedicate future. Nessuna azione accodata, nessun pitch, nessun asset pesante, nessun contatto su questa linea finche' non e' Nicola ad aprirla. Dettaglio: consegne/strategia/2026-07-29-listino-worker-negozi.md",
           "dal": "2026-08-23 15:05",
           "chiusa": "2026-08-23 15:05"
-        }
-      ],
-      "esenzioni": []
-    },
-    {
-      "id": "agenzia.scheda-da-foto",
-      "nome": "La scheda del venditore nasce dalla foto",
-      "valore": "Dalla foto o dal nome di un'attività nascono due momenti (Nicola, 26/11/2026; prima versione alle 13:35, la proposta prima del preventivo nel pomeriggio). ① LA PROPOSTA, subito: il venditore manda la foto dell'attività vista da fuori, oppure il nome; la sessione cerca sul web via, telefono, sito, social e recensioni e consegna la scheda per il venditore (interna: cosa ha, cosa non ha, cosa va migliorato, potenziale, offerta, domande, obiezioni) e la proposta per l'azienda (punti forti e deboli, bozza del sito, piano editoriale del mese, cosa cambia con ogni abbonamento, i prezzi, come si paga). ② IL PREVENTIVO, solo dopo il sì del titolare: Nicola scrive che ha detto sì, la sessione iscrive l'attività col flusso 20 di n8n e nasce il link col codice; il titolare lo apre e lo accetta, e paga in contanti (sdg.pagamento). Le pagine le scrive cervello/scheda-cliente.mjs da un dati.json; la skill è scheda-da-foto. È un'altra cosa dalla scheda del cliente che riempie la vetrina MyCity, che resta dopo l'abbonamento (agenzia.analisi-e-scheda).",
-      "fonte": "Nicola, chat all'AD session_01R8112KveB4Fq8Lg47R6KMu, 26/11/2026: «prima del preventivo si farà la proposta … il preventivo lo si crea solo quando si ha l'ok dall'imprenditore … tramite link, e lui basterà accettare»",
-      "aggiornato": "2026-11-26 16:23",
-      "storia": [
-        {
-          "valore": "La scheda del venditore nasce dalla foto (Nicola, 26/11/2026 verso le 13:35). Il venditore fotografa l'attività in cui entra e manda la foto a una sessione nuova: la sessione legge la foto, cerca sul web via e numero, telefono, sito, social e recensioni, e consegna due pagine. ① La scheda per il venditore, interna, subito: cosa ha, cosa non ha, cosa va migliorato, potenziale, offerta, domande. ② Il preventivo per il cliente con l'anteprima di cosa offriamo: punti forti e deboli, la bozza del sito secondo gli standard, il piano editoriale del mese già pronto, gli abbonamenti. Le pagine le scrive cervello/scheda-cliente.mjs da un dati.json; la skill è scheda-da-foto. È un'altra cosa dalla scheda del cliente che riempie la vetrina MyCity, che resta dopo l'abbonamento (agenzia.analisi-e-scheda).",
-          "fino_a": "2026-11-26 16:23"
-        }
-      ],
-      "caccia": [
-        {
-          "pattern": "Il preventivo per il cliente con l'anteprima di cosa offriamo",
-          "dal": "2026-11-26 16:23"
-        },
-        {
-          "pattern": "La scheda del venditore nasce dalla foto (Nicola, 26/11/2026 verso le 13:35). Il venditore fotografa l'attività in cui entra e manda la foto a una sessione nuova: la sessione legge la foto, cerca sul web via e numero, telefono, sito, social e recensioni, e consegna due pagine. ① La scheda per il venditore, interna, subito: cosa ha, cosa non ha, cosa va migliorato, potenziale, offerta, domande. ② Il preventivo per il cliente con l'anteprima di cosa offriamo: punti forti e deboli, la bozza del sito secondo gli standard, il piano editoriale del mese già pronto, gli abbonamenti. Le pagine le scrive cervello/scheda-cliente.mjs da un dati.json; la skill è scheda-da-foto. È un'altra cosa dalla scheda del cliente che riempie la vetrina MyCity, che resta dopo l'abbonamento (agenzia.analisi-e-scheda).",
-          "dal": "2026-11-26 16:23"
-        }
-      ],
-      "esenzioni": []
-    },
-    {
-      "id": "clienti.tropico-pagine",
-      "nome": "Le pagine su cui si pubblica il Tropico",
-      "valore": "Tropico Latino: tutto quello che Nicola approva si pubblica su tutte e quattro le pagine del locale, sempre (Nicola, 26/11/2026 verso le 16:10). Prima coppia, flusso 01: Instagram tropico.latino92 e Facebook «Tropico Latino». Seconda coppia, flusso 01b: Instagram eltropicolatino (l'account storico, 563 post) e Facebook «El Tropico Latino». Il flusso 01b è in modalità vera dal 26/11 alle 14:00 e resta acceso.",
-      "fonte": "Nicola in chat all'AD, 26/11/2026 verso le 16:10 («Sì, tutto deve essere pubblicato su tutte le pagine di Tropico»)",
-      "aggiornato": "2026-11-26 16:22",
-      "storia": [],
-      "caccia": [],
-      "esenzioni": []
-    },
-    {
-      "id": "sdg.pagamento",
-      "nome": "Come si paga l'abbonamento ai servizi",
-      "valore": "Per ora l’abbonamento si paga in contanti, di persona: il pagamento online sul sito arriva più avanti. Chi si iscrive a distanza paga in contanti al primo servizio, a chi va comunque sul posto (per esempio scattiDG per le foto): Nicola non va dal cliente.",
-      "fonte": "Nicola, chat all'AD session_01R8112Mc8k7RTxo6DHqsxJN, 27/11/2026 01:40: scelta «Contanti al primo servizio» per l'iscrizione senza andare fisicamente all'attività. Prima: chat session_01R8112KveB4Fq8Lg47R6KMu, 26/11/2026.",
-      "aggiornato": "2026-11-27 01:40",
-      "storia": [
-        {
-          "valore": "Per ora l’abbonamento si paga in contanti, di persona: il pagamento online sul sito arriva più avanti.",
-          "fino_a": "2026-11-27 01:40"
-        }
-      ],
-      "caccia": [],
-      "esenzioni": []
-    },
-    {
-      "id": "sdg.premium-incluso",
-      "nome": "SDG ha il Premium incluso",
-      "valore": "SDG Agenzia, il partner che realizza i servizi, ha per regola l'abbonamento Premium, incluso: è l'unico che non paga e non sceglie l'abbonamento (Nicola, 28/11/2026 verso le 13:40). Sul sito vive in un posto solo, lib/agenzia/abbonamento-di-sdg.ts, senza scritture sul database: menu, dashboard, pagina Abbonamento e Profilo dicono «Piano Premium · incluso», e le rotte che accettano o pagano un abbonamento rifiutano SDG.",
-      "fonte": "Nicola in chat all'AD, 28/11/2026 dal telefono: «metti già di standard SDG è un abbonamento premium ed è l'unico che non paga, quindi togli la funzione dentro SDG di scegliere l'abbonamento»",
-      "aggiornato": "2026-11-28 14:30",
-      "storia": [],
-      "caccia": [],
-      "esenzioni": []
-    },
-    {
-      "id": "clienti.tropico-premium",
-      "nome": "clienti.tropico-premium",
-      "valore": "Tropico Latino è nell'abbonamento Premium dal piano di dicembre 2026, e non paga: è l'unico cliente che non paga. Il Premium sul Tropico è la prova per distinguere bene Premium, Business e Base, cioè capire cosa offrire in ogni fascia. Ogni contenuto porta lo strato da cui viene (base, business, premium) e a fine mese si misura cosa ha reso ogni strato. Le spese vere fuori dal canone (budget della pubblicità, eventi) restano da decidere con Nicola.",
-      "fonte": "Nicola in chat all'AD session_01R8112KdhTFtbuViNhfHQc7, 26/11/2026 verso le 19:40: «Tropico Latino parte già con la versione premium … l'unico che non paga è Tropico Latino … è un test per distinguere bene il premium dal business, al base»",
-      "aggiornato": "2026-11-26 18:21",
-      "storia": [],
-      "caccia": [],
-      "esenzioni": []
-    },
-    {
-      "id": "agenzia.sito-venditore",
-      "nome": "Gli agenti e la scheda del cliente dentro MyCity",
-      "valore": "Chi visita i negozi per proporre i servizi di SDG si chiama AGENTE (in MyCity «venditore» vuol già dire negozio). Entra in MyCity solo dal link d'invito che Nicola crea in Admin → Agenti: non esiste nessun altro modo di diventarlo. Il link vale per una persona e per 14 giorni e si può ritirare. Con il link l'agente crea il suo account MyCity e apre la pagina /agente: incolla il link di Google Maps dell'attività, preme Analizza e riceve la scheda del cliente. La prima parte la fa il sito in pochi secondi; ricerca e giudizio li fa l'AD col piano Max (flussi n8n 14 e 14b con 90 · Chiedi all'AD). La proposta per il titolare non sta lì: va nel preventivo.",
-      "fonte": "Nicola in chat all'AD, 26/11/2026: verso le 19:00 (il sito con Analizza), alle 20:30 (la proposta va nel preventivo), alle 20:35 (ogni venditore ha il suo account), verso le 21:00 («mettere il rivenditore direttamente dentro My City … solo chi ha quel link lì può iscriversi»)",
-      "aggiornato": "2026-11-26 21:30",
-      "storia": [
-        {
-          "valore": "Il sito del venditore (cartella venditore/ del repo ad-mycity, progetto Vercel scheda-venditore): il venditore entra col suo account (email e password; per iscriversi serve il codice d'invito di Nicola), incolla il link di Google Maps dell'attività, preme Analizza e riceve la scheda del cliente. La prima parte arriva in pochi secondi dal programma; ricerca e giudizio li fa l'AD col piano Max (flussi n8n 14, 14b, 14c e 90 · Chiedi all'AD), circa 40 secondi. La proposta per il titolare non sta nel sito: tutto quello che serve al titolare va nel preventivo.",
-          "fino_a": "2026-11-26 21:30"
-        }
-      ],
-      "caccia": [],
-      "esenzioni": []
-    },
-    {
-      "id": "strategia.concetto",
-      "nome": "Il concetto di MyCity: cosa fa",
-      "valore": "MyCity si occupa di digitalizzare le attività locali e di promuovere i loro servizi e prodotti attraverso il marketplace. È la frase che dice cosa fa MyCity, e le due metà vanno insieme. Digitalizzare vuol dire portare l'attività online: sito, social, scheda Google, foto e video, la vetrina sul marketplace (i servizi degli abbonamenti, vedi sdg.abbonamenti). Promuovere vuol dire farle arrivare clienti e ordini, e il posto dove succede è il marketplace. Vale per tutte le attività che vendono qualcosa, non solo per le botteghe (strategia.cliente-core). La parola «digitalizzare» si può usare anche col negoziante, sul sito e nei volantini (Nicola, 27/11 verso le 23:10). Così cade il divieto su questa parola scritto nel CONTESTO_BUSINESS.md §2.1. Il resto del §2.1 non cambia: col negoziante non si parla di «tecnologia» né di «AI», e la promessa si dice in incassi, clienti e tempo.",
-      "fonte": "Nicola in chat all'AD (session_01R8112LANAw9VhLSs2fAbsL), 27/11/2026: «Questo va salvato come concetto: mycity si occupa di digitalizzare le attività locali e promuovere i loro servizi e prodotti attraverso il marketplace» (verso le 18:10); poi, verso le 23:10, alla domanda dell'AD: «la parola «digitalizzare» si può usare anche col negoziante, sul sito e nei volantini».",
-      "aggiornato": "2026-11-27 23:14",
-      "storia": [
-        {
-          "valore": "MyCity si occupa di digitalizzare le attività locali e di promuovere i loro servizi e prodotti attraverso il marketplace. È la frase che dice cosa fa MyCity, e le due metà vanno insieme. Digitalizzare vuol dire portare l'attività online: sito, social, scheda Google, foto e video, la vetrina sul marketplace (i servizi degli abbonamenti, vedi sdg.abbonamenti). Promuovere vuol dire farle arrivare clienti e ordini, e il posto dove succede è il marketplace. Vale per tutte le attività che vendono qualcosa, non solo per le botteghe (strategia.cliente-core). Regola d'uso, dal CONTESTO_BUSINESS.md §2.1: col negoziante la parola «digitalizzare» non si usa; gli si dice cosa ci guadagna in incassi, clienti e tempo.",
-          "fino_a": "2026-11-27 23:14"
-        }
-      ],
-      "caccia": [
-        {
-          "pattern": "la parola «digitalizzare» non si usa",
-          "dal": "2026-11-27 23:14"
-        },
-        {
-          "pattern": "e non parla mai di «digitalizzazione»",
-          "dal": "2026-11-27 23:14"
-        },
-        {
-          "pattern": "MyCity si occupa di digitalizzare le attività locali e di promuovere i loro servizi e prodotti attraverso il marketplace. È la frase che dice cosa fa MyCity, e le due metà vanno insieme. Digitalizzare vuol dire portare l'attività online: sito, social, scheda Google, foto e video, la vetrina sul marketplace (i servizi degli abbonamenti, vedi sdg.abbonamenti). Promuovere vuol dire farle arrivare clienti e ordini, e il posto dove succede è il marketplace. Vale per tutte le attività che vendono qualcosa, non solo per le botteghe (strategia.cliente-core). Regola d'uso, dal CONTESTO_BUSINESS.md §2.1: col negoziante la parola «digitalizzare» non si usa; gli si dice cosa ci guadagna in incassi, clienti e tempo.",
-          "dal": "2026-11-27 23:14"
-        }
-      ],
-      "esenzioni": []
-    },
-    {
-      "id": "sdg.lessico",
-      "nome": "Le parole del lato SDG: «la tua attività», non «il tuo negozio»",
-      "valore": "Sul lato SDG — abbonamenti, servizi, preventivo, rapporto dell'imprenditore e tutto ciò in cui c'entra SDG — al titolare si dice «la tua attività», mai «il tuo negozio», in ogni forma (della/alla/nella/dalla tua attività). Sul lato marketplace — prodotti, ordini, carrello, recensioni, vetrina, consegne — resta «negozio»: lì il target di MyCity sono le botteghe e i piacentini (Nicola, 27/11/2026 verso le 22:10). Motivo: SDG lavora con tutte le attività locali, non solo coi negozi (sdg.abbonamenti).",
-      "fonte": "Nicola, chat dell'AD «Verifica sessioni completate», 27/11/2026 verso le 22:10",
-      "aggiornato": "2026-11-27 22:18",
-      "storia": [
-        {
-          "valore": "Sul lato SDG — abbonamenti, servizi, preventivo, rapporto dell'imprenditore e tutto ciò in cui c'entra SDG — al titolare si dice «la tua attività», mai «il tuo negozio», in ogni forma (della/alla/nella/dalla tua attività). Sul lato marketplace — prodotti, ordini, carrello, recensioni, vetrina, consegne — resta «negozio»: lì il target di MyCity sono le botteghe e i piacentini (Nicola, 27/11/2026 verso le 21:25). Motivo: SDG lavora con tutte le attività locali, non solo coi negozi (sdg.abbonamenti).",
-          "fino_a": "2026-11-27 22:18"
-        }
-      ],
-      "caccia": [
-        {
-          "pattern": "Sul lato SDG — abbonamenti, servizi, preventivo, rapporto dell'imprenditore e tutto ciò in cui c'entra SDG — al titolare si dice «la tua attività», mai «il tuo negozio», in ogni forma (della/alla/nella/dalla tua attività). Sul lato marketplace — prodotti, ordini, carrello, recensioni, vetrina, consegne — resta «negozio»: lì il target di MyCity sono le botteghe e i piacentini (Nicola, 27/11/2026 verso le 21:25). Motivo: SDG lavora con tutte le attività locali, non solo coi negozi (sdg.abbonamenti).",
-          "dal": "2026-11-27 22:18"
-        }
-      ],
-      "esenzioni": []
-    },
-    {
-      "id": "strategia.zero-dipendenti",
-      "nome": "MyCity non ha dipendenti: la macchina fa l'online, i partner il fisico",
-      "valore": "MyCity non ha dipendenti e non li avrà mai. È un'azienda autonoma: la macchina, cioè l'AD digitale con i suoi senior, gestisce da sola tutte le sfere dell'azienda che si possono fare online, al posto dei dipendenti: marketing, sviluppo, vendite, conti, assistenza e il resto. Dove serve una presenza fisica nel mondo reale, che la macchina ancora non può avere, MyCity usa partner commerciali: per esempio scattiDG per foto e video (agenzia.nome). Nicola resta il proprietario: la rotta, le firme e le responsabilità legali sono sue (CLAUDE.md, «Cosa resta umano»). Le conseguenze ancora aperte, cioè i piani scritti prima che prevedono di assumere rider o un coordinatore, stanno in LAVORO-APERTO.md.",
-      "fonte": "Nicola in chat all'AD (session_01R8112L1aM88gNk6hpnU6gX), 28/11/2026 verso le 12:20: «MyCity è senza dipendenti, è autonoma, sa ragionare, è viva, non ha bisogno di dipendenti [...] sfrutta i partner commerciali solo lì dove non può arrivare fisicamente, invece dove lei può fare da sola online, sostituendo i dipendenti. Si parla di marketing, si parla di sviluppo e via dicendo [...] I dipendenti, come ho detto, non li avrà mai.»",
-      "aggiornato": "2026-11-28 12:25",
-      "storia": [],
-      "caccia": [],
-      "esenzioni": []
-    },
-    {
-      "id": "agenzia.lavoro-all-accettazione",
-      "nome": "I lavori partono da soli al sì del titolare",
-      "valore": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito non è ancora deciso: lo costruisce una sessione di Nicola in un altro account, e si vede nella sua PR.",
-      "fonte": "Nicola in chat (sessione «Bozza del sito web»), 2026-11-28 13:10 e 14:25",
-      "aggiornato": "2026-11-28 14:27",
-      "storia": [
-        {
-          "valore": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti; Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. Due cose da decidere con Nicola prima di costruire: se il sito va online subito o dopo che il titolare ha visto l'anteprima (paletto 3, prodotto.paletti), e a quale indirizzo vive.",
-          "fino_a": "2026-11-28 14:27"
-        }
-      ],
-      "caccia": [
-        {
-          "pattern": "se il sito va online subito o dopo che il titolare ha visto l'anteprima",
-          "dal": "2026-11-28 14:27"
-        },
-        {
-          "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti; Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. Due cose da decidere con Nicola prima di costruire: se il sito va online subito o dopo che il titolare ha visto l'anteprima (paletto 3, prodotto.paletti), e a quale indirizzo vive.",
-          "dal": "2026-11-28 14:27"
         }
       ],
       "esenzioni": []
