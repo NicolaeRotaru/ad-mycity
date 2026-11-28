@@ -1774,3 +1774,7 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Prova:** `tests/unit/chi-e-gia-abbonato-non-sceglie-l-abbonamento.test.tsx`, 10 casi; senza la correzione 4 diventano rossi. Passano anche 64 file di prova esistenti sulle pagine toccate, e `tsc` è pulito.
 - **Lasciato com'era, apposta:** se la lettura dei dati fallisce, la pagina del servizio mostra ancora «Scegli l'abbonamento» (collaudo del 24/11, una prova esistente lo pretende: cambiarla vuole la firma di Nicola). Resta anche il riquadro «Col Premium, in più per te».
 - **Resta:** unire la mycity#372 (pubblicazione 🔴, la decide Nicola). Nessun collaudatore indipendente.
+
+## 2026-11-28 12:41 — Unita la mycity#372: chi è già abbonato non vede più la scelta dell'abbonamento (🔴, via di Nicola alle sessioni che uniscono)
+- **Cosa:** l'ha unita alle 12:41 la sessione che controlla le PR, sul via di Nicola a unire tutte le PR aperte (riferito dalla sessione che unisce le PR alle 12:58). Su main è il commit 1e9edc0.
+- **Ancora da unire:** la mycity#355 (testa fab1f9a) porta due correzioni alla #372, per la regola `sdg.lessico`. La prova dice «Scegli l'abbonamento dalla tua attività», e il pulsante di quando non si sa ancora se è abbonato diventa «Vai alla pagina Abbonamento della tua attività». Finché la #355 non entra, su main resta «del tuo negozio»: si vede solo per un attimo, mentre la pagina di un abbonamento SDG carica.
