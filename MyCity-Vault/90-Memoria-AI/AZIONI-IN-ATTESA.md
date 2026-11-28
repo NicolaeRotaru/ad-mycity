@@ -31,7 +31,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #277 — Unisci la richiesta che mette online da solo il sito di chi accetta · ⏳ accodata 2026-11-28 14:55 · ✅ FATTO 2026-11-28 15:12 · @ad
+### 🔴 #277 — Unisci il sito che va online da solo · ⏳ accodata 2026-11-28 14:55 · ✅ FATTO 2026-11-28 15:12 · @ad
 
 **Stato:** ✅ FATTO. La mycity#379 è unita alle 15:12, sul sì di Nicola dato alla sessione che unisce le richieste. Alle 15:16 il sito di Raquel Cafè rispondeva online, senza nessun «da confermare».
 
