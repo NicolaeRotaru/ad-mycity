@@ -1,11 +1,11 @@
 {
-  "data": "2026-11-28 15:26",
+  "data": "2026-11-28 15:48",
   "esito": "ok",
   "copertura": 2457,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
-  "fatti_totali": 93,
-  "cacce_aperte": 101,
+  "fatti_totali": 94,
+  "cacce_aperte": 103,
   "file_scansionati": 2457,
   "incoerenze": [],
   "cacce": [
@@ -25,6 +25,18 @@
       "fatto": "ad.uso-e-crediti",
       "pattern": "Il server dell'AD si riaccende quando il sito non ha più nessun difetto aperto, minori compresi (Nicola, 21/11: «devono essere risolti tutti prima di accendere la macchina»), perché anche Pannello, AD e senior hanno molti errori da sistemare; poi resta sempre acceso. Fino ad allora guardia e conto della sera girano nel Pannello. Si resta sul piano Max attuale e non si paga MAI un'API di IA: le 18 funzioni IA del sito restano spente e quel lavoro lo fa l'AD. Regole del consumo: prima il programma, poi l'IA; tutti i negozi in un giro solo; modello piccolo per i lavori semplici, grande per diagnosi, strategia e collaudi; si rifà un lavoro solo se qualcosa è cambiato; ogni negozio ha un tetto di consumo al mese, misurato dal primo e letto nel Pannello. Da solo l'AD fa: diagnosi dei guasti, analisi dei negozi, piano del mattino e report della sera, ricerca settimanale su concorrenti ed eventi. Quando deve scegliere: prima il sito che vende, poi la macchina.",
       "dal": "2026-11-24 21:22",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.analisi-standard",
+      "pattern": "5 nel Business, 8 nel Premium",
+      "dal": "2026-11-28 15:48",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.analisi-standard",
+      "pattern": "L'Analisi di mercato di SDG è lo standard per ogni cliente, come la Gestione social (Nicola, 28/11/2026 verso le 15:50: «è molto molto bella e vorrei che venisse usato come standard questo per tutti; poi va personalizzato in base all'abbonamento e in base al cliente»). La forma è quella dell'analisi che SDG ha fatto per sé: sintesi, numeri chiave con la fonte, il mercato, i concorrenti coi punti forti e deboli, forze-debolezze-opportunità-minacce, i clienti tipo, la presenza online, cosa fare in ordine con la settimana, le fonti. Dall'abbonamento: le parti del rapporto (agenzia.rapporto-imprenditore), quanti concorrenti (3 nel Base, 5 nel Business, 8 nel Premium) e cosa comprende la fascia. Dal cliente: l'analisi all'avvio scritta dall'AD e i profili trovati. Le regole legali del 26/11 restano: niente prezzi, voti, recensioni o nomi di persona; per questo la parte «i prezzi a confronto» di SDG ai clienti non c'è. L'analisi del cliente serve anche a personalizzare gli altri servizi (Nicola: «questa analisi che si fa sul cliente la si usa per personalizzare il servizio»): il piano social mostra «Da dove partiamo» con quello che l'analisi ha visto sui suoi social e sui concorrenti.",
+      "dal": "2026-11-28 15:48",
       "copie_trovate": 0
     },
     {
