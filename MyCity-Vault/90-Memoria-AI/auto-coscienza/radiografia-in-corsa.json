@@ -1,41 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-11-28 13:17",
+  "aggiornato": "2026-11-28 14:22",
   "scansioni": [
-    {
-      "quando": "2026-08-26 08:34",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-828"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/giro.sh": "67e1a2903444"
-      }
-    },
-    {
-      "quando": "2026-08-26 08:34",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/entrate-senza-cancello.mjs": "013ca53a57ae",
-        "cervello/misura-parziale.mjs": "117d96d07616",
-        "cervello/pota-apprendimento.mjs": "2efe3841808b",
-        "cervello/prossimo-ar.mjs": "049d78082b83",
-        "cervello/tasso-regole.mjs": "d7590497dc44"
-      }
-    },
     {
       "quando": "2026-08-26 08:51",
       "casa": "macchina",
@@ -9074,6 +9040,34 @@
         ".claude/agents/designer.md": "e6a74159bb8b",
         ".claude/agents/frontend-dev.md": "edbd1ba59485",
         ".claude/agents/ux-designer.md": "48dc03ab9651"
+      }
+    },
+    {
+      "quando": "2026-11-28 14:22",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/dominio-unico.ts": "8fc4efbd8c49"
+      }
+    },
+    {
+      "quando": "2026-11-28 14:22",
+      "casa": "marketplace",
+      "dimensione": "sicurezza-auth",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "middleware.ts": "7f845f4257be"
       }
     }
   ]
