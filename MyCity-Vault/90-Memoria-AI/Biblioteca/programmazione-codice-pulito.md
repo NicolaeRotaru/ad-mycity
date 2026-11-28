@@ -131,7 +131,7 @@ Si risponde sì o no. Un «no» su una domanda in grassetto ferma la PR.
 - **Serve adesso a un negozio o a un cliente reale?** Se no, è una funzione costruita in anticipo.
 
 **Design**
-- Ogni pezzo sta nel posto unico che gli spetta? Per esempio l'indirizzo del sito da `env.appUrl()` e la chiave di servizio da `getAdminSupabase()`.
+- Ogni pezzo sta nel posto unico che gli spetta? Esempio: l'indirizzo del sito si prende da `env.appUrl()`. La chiave di servizio si prende da `getAdminSupabase()`.
 - Ho guardato il file intero, non solo le righe cambiate?
 - Ho escluso un modo con meno righe o meno pezzi che fa la stessa cosa?
 - Ogni parametro, opzione e astrazione nuova ha già oggi chi la usa?
