@@ -13,6 +13,9 @@ delle piattaforme con il decreto legislativo 2 novembre 2026, n. 208, in vigore 
 Per la domanda di Nicola la risposta è una frase: **noi compriamo consegne da un'azienda, non il lavoro di persone**.
 L'azienda partner sceglie, organizza e paga i suoi rider. Noi le passiamo solo l'ordine.
 Tutto qui è una bozza di studio: prima di firmare qualunque cosa serve un avvocato abilitato.
+**Cosa cambia per te:** il primo fattorino esterno non va pagato da MyCity come persona singola. Va pagata un'azienda partner, a consegna fatta.
+**Cosa devi fare:** decidere le due proposte rosse qui sotto. Sono il modello del fattorino e un'ora di parere da un avvocato del lavoro.
+**Cosa non ho verificato:** EUR-Lex e Normattiva non si aprivano. Le leggi le cito da riassunti e da quello che so: vanno ricontrollate sul testo ufficiale.
 
 **Come leggere le etichette.** Il README chiede «misurata» o «opinione». Per le leggi aggiungo «norma»: è quello
 che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di un esperto, cioè un'opinione.
@@ -21,7 +24,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
 | Chi | Di cosa è esperto | Perché è autorevole | Cosa ho letto | Gratis o a pagamento |
 |---|---|---|---|---|
 | Garante per la protezione dei dati personali | privacy in Italia | è l'autorità che controlla e sanziona | [comunicato sul caso Foodinho, 22/11/2024](https://www.garanteprivacy.it/garante/doc.jsp?ID=10074840), **letto per intero** | gratis |
-| EDPB, il comitato dei garanti europei | chi è titolare e chi è responsabile dei dati | le sue linee guida sono il metro dei controlli in tutta l'UE | [Linee guida 07/2020, versione del 7/7/2021](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-072020-concepts-controller-and-processor-gdpr_nb), visto nei risultati di ricerca | gratis |
+| EDPB, il comitato dei garanti europei | ruoli privacy fra aziende | le sue linee guida sono il metro dei controlli in tutta l'UE | [Linee guida 07/2020, versione del 7/7/2021](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-072020-concepts-controller-and-processor-gdpr_nb), visto nei risultati di ricerca | gratis |
 | Ministero del Lavoro (D.Lgs. 208/2026) | lavoro tramite app | è chi ha scritto e pubblica la norma | [notizia del recepimento](https://lavoro.gov.it/notizie/pagine/lavoro-su-piattaforme-recepita-la-direttiva-ue), visto nei risultati | gratis |
 | Antonio Aloisi e Valerio De Stefano | gestione dei lavoratori tramite algoritmi | giuristi del lavoro fra i più citati in Europa su rider e piattaforme | [scheda del libro *Your Boss Is an Algorithm*, Hart 2022](https://works.bepress.com/valerio-destefano), visto nei risultati | libro a pagamento |
 | Jeremias Adams-Prassl | lavoro su piattaforma, «capo algoritmico» | professore a Oxford, autore di *Humans as a Service* (Oxford University Press, 2018) | [pagina del suo progetto di ricerca](https://www.law.ox.ac.uk/law-and-ai/algorithmic-boss), visto nei risultati | pagina gratis, libro a pagamento |
@@ -92,7 +95,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
   tutele minime per legge. Contratto scritto, assicurazione INAIL pagata dal committente, e niente paga a consegna
   se manca un contratto collettivo: serve un minimo orario.
 - Da chi: D.Lgs. 81/2015, articoli 47-bis, 47-quater e 47-septies (slide INAIL della dott.ssa Villanova).
-- Solidità: norma (testo non riletto qui: Normattiva era irraggiungibile, vedi in fondo).
+- Solidità: norma.
 - Per MyCity: nel registro ci sono «il fattorino prende 3 euro per il giro» e «il primo fattorino esterno consegna solo
   dopo la posizione INAIL». Va bene finché il fattorino è Nicola, che è il proprietario. Per una persona esterna pagata
   dal nostro sito, invece, è il modello che crea un dipendente. I 3 euro devono andare a un'azienda, non a una persona.
@@ -133,7 +136,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
 **10. Il pane non ha il recesso di 14 giorni, una cartoleria sì.**
 - L'idea: chi compra online può recedere entro 14 giorni. Non vale per i beni che si deteriorano o scadono in fretta.
 - Da chi: Codice del Consumo articoli 52 e 59 lettera d); direttiva 2011/83/UE articolo 16.
-- Solidità: norma (testo non riletto qui, vedi in fondo).
+- Solidità: norma.
 - Per MyCity: nei Termini e sulla scheda va detto per categoria. Pane, fresco e gastronomia: niente recesso.
   Una penna, un libro, una bottiglia di vino chiusa: recesso sì.
 
@@ -161,7 +164,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
   Restano gli obblighi di ogni servizio che ospita contenuti di altri: punti di contatto, termini chiari,
   un modo per segnalare contenuti illegali, una motivazione scritta quando si toglie un prodotto o si sospende un venditore.
 - Da chi: regolamento (UE) 2022/2065, articoli 11-18 e 29 (Leggeinchiaro, scheda AGCOM).
-- Solidità: norma (testo DSA non riletto qui).
+- Solidità: norma.
 - Per MyCity: serve un pulsante «segnala questo prodotto» e un'email di motivazione per ogni sospensione. Il controllo di
   partita IVA e REA dei negozi non è un obbligo DSA per noi. Lo facciamo comunque, perché lo chiede il nostro contesto.
   Attenzione: il regolamento sui rapporti fra piattaforme e imprese (2019/1150) vale a qualunque dimensione.
@@ -178,8 +181,8 @@ Prima quelle che sbloccano consegne vere per Pane Quotidiano, cioè cassa entro 
 2. 🔴 **Nicola decide: niente fattorino esterno singolo pagato dal nostro sito.** I 3 euro più 1 del registro diventano
    il prezzo pagato all'azienda partner. Tocca due fatti del registro (compenso e fattorino esterno), quindi firma sua.
    *Cinque domande:* evita un dipendente di fatto; il cliente paga lo stesso; nessun paletto rotto.
-3. 🔴 **Un'ora di parere da un avvocato del lavoro prima di firmare col partner.** La domanda: «passando solo ordini a
-   un'azienda, siamo una piattaforma di lavoro digitale per il D.Lgs. 208/2026?». È una spesa, quindi decide Nicola.
+3. 🔴 **Un'ora di parere da un avvocato del lavoro prima di firmare col partner.** La domanda è quella
+   dell'idea 2. È una spesa, quindi decide Nicola.
    *Cinque domande:* protegge la cassa da cause di lavoro; non tocca negozi né clienti.
 4. 🟢 **Riconcilio la commissione nel contratto di Pane Quotidiano.** La bozza di luglio dice 12%. Il registro dice
    10% su tutti gli ordini. Due verità diverse sono un rischio: prima della firma la bozza va riscritta al 10%.
@@ -252,17 +255,16 @@ Testo pronto per `MyCity-Vault/07-Agenti/kit/legale-privacy-KIT.md`. NON incolla
 - Da non comprare ora: i commentari al D.Lgs. 208/2026 non sono ancora usciti. Conviene aspettare 3-6 mesi.
 
 ## Cosa non ho letto o verificato
-- **EUR-Lex e Normattiva non si aprono da questa sessione.** EUR-Lex risponde con una pagina di controllo anti-robot
-  (codice 202), Normattiva chiude la connessione. Quindi non ho riletto qui i testi di direttiva 2024/2831, DSA,
-  GDPR, Codice del Consumo, D.Lgs. 276/2003 e D.Lgs. 81/2015. Li cito dai risultati di ricerca e da quello che so
+- **EUR-Lex e Normattiva non si aprono da questa sessione.** EUR-Lex risponde con una pagina anti-robot (codice 202).
+  Normattiva chiude la connessione. Quindi non ho riletto qui sei testi: direttiva 2024/2831, DSA, GDPR,
+  Codice del Consumo, D.Lgs. 276/2003 e D.Lgs. 81/2015. Li cito dai risultati di ricerca e da quello che so
   del testo. Vanno riverificati sul testo ufficiale prima dell'uso.
 - **Il testo integrale del D.Lgs. 208/2026 non l'ho letto:** il PDF era bloccato dalla rete. Numero e data
   vengono da Ministero del Lavoro, Altalex, Lavorosì ed EcNews, che concordano su GU n. 266 del 14/11/2026 e vigore dal
   2/12/2026. Una sola fonte scrive «11 novembre». Le fonti non concordano sul numero di articoli (27 o 28).
   Gli indici precisi della presunzione e le regole sugli intermediari li ho solo da riassunti.
 - **Il D.L. 62/2026, articolo 12,** citato da un commento come altra presunzione per i rider: non verificato.
-- **Che MyCity non sia una «piattaforma di lavoro digitale» passando solo ordini a un'azienda è un'interpretazione mia.**
-  È esattamente la domanda da fare all'avvocato.
+- **L'interpretazione dell'idea 2 è mia,** non una regola letta. È la domanda da fare all'avvocato.
 - **Il sito non l'ho guardato:** non so se ha pulsante di recesso, campo allergeni, modulo di segnalazione DSA.
 - **Non ho verificato** se a una consegna in auto o furgone si applicano anche le regole dell'autotrasporto merci per
   conto terzi (articolo 83-bis del D.L. 112/2008). La sentenza della Cassazione 1663/2020 (Foodora) la cito a memoria.
@@ -271,24 +273,24 @@ Testo pronto per `MyCity-Vault/07-Agenti/kit/legale-privacy-KIT.md`. NON incolla
 
 ## Fonti
 Legenda: **letta** = pagina aperta e letta; **vista** = solo il riassunto nei risultati di ricerca.
-1. Garante privacy, «Rider, no all'algoritmo incontestabile», 22/11/2024 — **letta** — https://www.garanteprivacy.it/garante/doc.jsp?ID=10074840
-2. Università di Oxford, progetto «The algorithmic boss» di Adams-Prassl — vista — https://www.law.ox.ac.uk/law-and-ai/algorithmic-boss
-3. Ministero del Lavoro, «Lavoro su piattaforme, recepita la direttiva UE» — vista — https://lavoro.gov.it/notizie/pagine/lavoro-su-piattaforme-recepita-la-direttiva-ue
-4. Ministero del Lavoro, «Direttiva lavoro su piattaforme, approvato il Dlgs di recepimento» — vista — https://www.lavoro.gov.it/notizie/pagine/direttiva-lavoro-su-piattaforme-approvato-il-dlgs-di-recepimento
-5. Altalex, «Lavoro su piattaforme digitali: in G.U. il D.Lgs. 208/2026», 17/11/2026 — vista — https://www.altalex.com/documents/2026/11/17/lavoro-piattaforme-digitali-g-u-d-lgs-208-2026
-6. Lavorosì, «Piattaforme digitali: in Gazzetta il D.Lgs. 2 novembre 2026, n. 208» — vista — https://www.lavorosi.it/piattaforme-digitali-in-gazzetta-il-d-lgs-2-novembre-2026-n-208
-7. EcNews, «Lavoro digitale: dal 2 dicembre nuove tutele e obblighi per le piattaforme» — vista — https://www.ecnews.it/lavoro/rapporto-di-lavoro/gestione-del-rapporto/lavoro-digitale-dal-2-dicembre-nuove-tutele-e-obblighi-per-le-piattaforme/
-8. Direttiva (UE) 2024/2831, testo italiano — vista — https://dirittobancario.it/wp-content/uploads/2024/11/Direttiva-UE-2024_2831.pdf (ufficiale: http://data.europa.eu/eli/dir/2024/2831/oj, non aperto)
-9. Leggeinchiaro, articolo 29 DSA — vista — https://leggeinchiaro.it/?p=74383
-10. AGCOM, «Disposizioni del DSA rilevanti per i soggetti P2B» — vista — https://www.agcom.it/sites/default/files/media/allegato/2024/Disposizioni%20del%20DSA%20rilevanti%20per%20i%20soggetti%20P2B.pdf
-11. EcNews, regime di solidarietà nell'appalto (art. 29 D.Lgs. 276/2003) — vista — https://www.ecnews.it/lavoro/news-del-giorno/regime-solidarieta-ipotesi-appalto-appaltatore-committente/
-12. Corte costituzionale, sentenza 254/2017 — vista — https://www.cortecostituzionale.it/stampa-pdf-pronuncia/2017/254
-13. Ipsoa, appalti senza CCNL rappresentativo e rischi del committente (D.L. 19/2024), 6/5/2024 — vista — https://www.ipsoa.it/documents/quotidiano/2024/05/06/appalti-subappalti-senza-ccnl-rappresentativo-rischi-committente
-14. Sistema Penale, caso Uber Italy e amministrazione giudiziaria — vista — https://www.sistemapenale.it/it/scheda/uber-sfruttamento-rider-amministrazione-giudiziaria-caporalato-digitale
-15. Domani, revoca del commissariamento di Uber Italy — vista — https://www.editorialedomani.it/fatti/non-ce-piu-sfruttamento-dei-rider-stop-al-commissariamento-di-uber-italy-bqlnah8v
-16. Slide INAIL (Villanova) sui rider, Ordine Consulenti del Lavoro di Milano — vista — https://consulentidellavoro.mi.it/wp-content/uploads/2024/02/7.Villanova-Rider.pdf
-17. Fieldfisher, «Diritto di recesso online: cosa cambia dal 19 giugno 2026» — vista — https://www.fieldfisher.com/it-it/locations/italia/insights/diritto-di-recesso-online-cosa-cambia-per-le-imprese-dal-19-giugno-2026
-18. Camera di Commercio di Torino, slide su etichettatura e vendita a distanza degli alimenti — vista — https://www.lab-to.camcom.it/media/events/attachment/Giovannini_Luca_08112021.pdf
-19. EDPB, Linee guida 07/2020 su titolare e responsabile — vista — https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-072020-concepts-controller-and-processor-gdpr_nb
-20. Aloisi e De Stefano, *Your Boss Is an Algorithm* (scheda) — vista — https://works.bepress.com/valerio-destefano
+1. Garante privacy, «Rider, no all'algoritmo incontestabile», 22/11/2024 · **letta** · https://www.garanteprivacy.it/garante/doc.jsp?ID=10074840
+2. Università di Oxford, progetto «The algorithmic boss» di Adams-Prassl · vista · https://www.law.ox.ac.uk/law-and-ai/algorithmic-boss
+3. Ministero del Lavoro, «Lavoro su piattaforme, recepita la direttiva UE» · vista · https://lavoro.gov.it/notizie/pagine/lavoro-su-piattaforme-recepita-la-direttiva-ue
+4. Ministero del Lavoro, «Direttiva lavoro su piattaforme, approvato il Dlgs di recepimento» · vista · https://www.lavoro.gov.it/notizie/pagine/direttiva-lavoro-su-piattaforme-approvato-il-dlgs-di-recepimento
+5. Altalex, «Lavoro su piattaforme digitali: in G.U. il D.Lgs. 208/2026», 17/11/2026 · vista · https://www.altalex.com/documents/2026/11/17/lavoro-piattaforme-digitali-g-u-d-lgs-208-2026
+6. Lavorosì, «Piattaforme digitali: in Gazzetta il D.Lgs. 2 novembre 2026, n. 208» · vista · https://www.lavorosi.it/piattaforme-digitali-in-gazzetta-il-d-lgs-2-novembre-2026-n-208
+7. EcNews, «Lavoro digitale: dal 2 dicembre nuove tutele e obblighi per le piattaforme» · vista · https://www.ecnews.it/lavoro/rapporto-di-lavoro/gestione-del-rapporto/lavoro-digitale-dal-2-dicembre-nuove-tutele-e-obblighi-per-le-piattaforme/
+8. Direttiva (UE) 2024/2831, testo italiano · vista · https://dirittobancario.it/wp-content/uploads/2024/11/Direttiva-UE-2024_2831.pdf (ufficiale: http://data.europa.eu/eli/dir/2024/2831/oj, non aperto)
+9. Leggeinchiaro, articolo 29 DSA · vista · https://leggeinchiaro.it/?p=74383
+10. AGCOM, «Disposizioni del DSA rilevanti per i soggetti P2B» · vista · https://www.agcom.it/sites/default/files/media/allegato/2024/Disposizioni%20del%20DSA%20rilevanti%20per%20i%20soggetti%20P2B.pdf
+11. EcNews, regime di solidarietà nell'appalto (art. 29 D.Lgs. 276/2003) · vista · https://www.ecnews.it/lavoro/news-del-giorno/regime-solidarieta-ipotesi-appalto-appaltatore-committente/
+12. Corte costituzionale, sentenza 254/2017 · vista · https://www.cortecostituzionale.it/stampa-pdf-pronuncia/2017/254
+13. Ipsoa, appalti senza CCNL rappresentativo e rischi del committente (D.L. 19/2024), 6/5/2024 · vista · https://www.ipsoa.it/documents/quotidiano/2024/05/06/appalti-subappalti-senza-ccnl-rappresentativo-rischi-committente
+14. Sistema Penale, caso Uber Italy e amministrazione giudiziaria · vista · https://www.sistemapenale.it/it/scheda/uber-sfruttamento-rider-amministrazione-giudiziaria-caporalato-digitale
+15. Domani, revoca del commissariamento di Uber Italy · vista · https://www.editorialedomani.it/fatti/non-ce-piu-sfruttamento-dei-rider-stop-al-commissariamento-di-uber-italy-bqlnah8v
+16. Slide INAIL (Villanova) sui rider, Ordine Consulenti del Lavoro di Milano · vista · https://consulentidellavoro.mi.it/wp-content/uploads/2024/02/7.Villanova-Rider.pdf
+17. Fieldfisher, «Diritto di recesso online: cosa cambia dal 19 giugno 2026» · vista · https://www.fieldfisher.com/it-it/locations/italia/insights/diritto-di-recesso-online-cosa-cambia-per-le-imprese-dal-19-giugno-2026
+18. Camera di Commercio di Torino, slide su etichettatura e vendita a distanza degli alimenti · vista · https://www.lab-to.camcom.it/media/events/attachment/Giovannini_Luca_08112021.pdf
+19. EDPB, Linee guida 07/2020 su titolare e responsabile · vista · https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-072020-concepts-controller-and-processor-gdpr_nb
+20. Aloisi e De Stefano, *Your Boss Is an Algorithm* (scheda) · vista · https://works.bepress.com/valerio-destefano
 Fonte interna: quaderno `memoria-squadra/legale-privacy.md`, riga del 2026-07-01 sulla causa C-492/23 (verificata allora su EUR-Lex).
