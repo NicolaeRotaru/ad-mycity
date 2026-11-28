@@ -1,24 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-11-28 12:52",
+  "aggiornato": "2026-11-28 13:17",
   "scansioni": [
-    {
-      "quando": "2026-08-26 07:56",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-826"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/entrate-senza-cancello.mjs": "818e51c076e0",
-        "cervello/prossimo-ar.mjs": "99da0627bbe8"
-      }
-    },
     {
       "quando": "2026-08-26 08:34",
       "casa": "macchina",
@@ -9075,6 +9058,22 @@
       "nota": "censimento-macchina.mjs: aggiunta solo la voce armonia nel dizionario delle spiegazioni delle skill. Nessuna logica toccata; la suite del cervello resta verde.",
       "file": {
         "cervello/censimento-macchina.mjs": "33fa9a38f7c8"
+      }
+    },
+    {
+      "quando": "2026-11-28 13:17",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/designer.md": "e6a74159bb8b",
+        ".claude/agents/frontend-dev.md": "edbd1ba59485",
+        ".claude/agents/ux-designer.md": "48dc03ab9651"
       }
     }
   ]
