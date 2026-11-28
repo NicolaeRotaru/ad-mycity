@@ -1804,3 +1804,15 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Ancora aperto:** l'indirizzo del sito. Si vedrà nella PR dell'altra sessione.
 - **Fatto:** aggiornato `agenzia.lavoro-all-accettazione` in `registro-fatti.json`, con la frase vecchia in caccia. Aggiornate `LAVORO-APERTO.md` e `BACHECA-SESSIONI.md`. Detto alla sessione del test di Raquel Cafè.
 - **Colore:** 🟡. Memoria su un ramo con PR.
+## 2026-11-28 13:42 — L'armonia nascosta diventa la linea di ogni lavoro sul marketplace (🟡, firma di Nicola)
+- **Cosa ha chiesto Nicola:** «sulla base di questo verrà costruito tutto il resto: nuove modifiche, nuove correzioni, nuove riparazioni, qualsiasi cosa sul marketplace userà come linea questo, perché adesso non puoi farlo tutto. Se riesci a fare, fai quello che riesci a fare».
+- **Fatto:** nel marketplace le classi Tailwind dell'armonia, additive (spazi di Fibonacci, scala aurea, colonne auree, rapporti di Alberti e Palladio, curva armonica), e la misura `scripts/armonia-adozione.mjs`: oggi 5 file su 377 che disegnano qualcosa. Nella macchina la regola del passo in avanti, nella skill `armonia`, nel manuale dell'AD, nella skill `riparazione` e nel mansionario di tech.
+- **Scelta dell'AD:** niente riscrittura in blocco. Si avanza un passo per file, dentro i lavori che si fanno comunque, nell'ordine del piano: pagina del negozio, scheda prodotto, home, schede, griglie, testata, pagamento. Il primo passo sulla pagina dei negozi non l'ho fatto: tocca pagine pubbliche e va guardato dal vero prima.
+- **Colore:** 🟡. Codice su un ramo con richiesta di unione.
+
+## 2026-11-28 14:22 — Il vecchio indirizzo di Vercel porta al dominio vero (🟡, aspetta la firma di Nicola)
+- **Orari:** ora di Piacenza.
+- **Cosa ha chiesto Nicola (14:07, foto dal telefono):** perché in alto si legge `mycity-phi.vercel.app` e non `mycity-marketplace.com`. Pensa che sia la causa di tanti problemi.
+- **Cosa ho trovato:** il dominio vero è collegato a Vercel e funziona: `www.mycity-marketplace.com` risponde 200, il dominio senza `www` rimanda lì. Ma anche `mycity-phi.vercel.app`, l'indirizzo che Vercel dà al progetto, resta acceso e non rimanda da nessuna parte. Nicola lo apriva da lì. Il browser tiene accesso e carrello separati per indirizzo, mentre email, ritorni da Stripe e link del sito portano su `www`. Nei registri di Supabase delle 24 ore fino alle 14:10: 1.235 chiamate da pagine su `mycity-phi`, 5.746 dal dominio; 5 accessi con Google su 28 tornavano sull'indirizzo vecchio.
+- **Cosa ho fatto:** rimando permanente (308) nel middleware del sito, solo per `mycity-phi.vercel.app`, solo pagine GET e HEAD. Anteprime, singole pubblicazioni e `/api/` restano fuori. Collaudo separato del senior `qa`: nessun difetto grave, 3 casi mancanti nella prova, aggiunti. PR NicolaeRotaru/mycity#377. Il flusso n8n 17 apriva il sito sull'indirizzo vecchio: PR NicolaeRotaru/N8N#44.
+- **Colore:** 🟡 per le due PR. L'unione e quindi la produzione sono 🔴: la firma è di Nicola.

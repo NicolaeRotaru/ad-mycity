@@ -3,9 +3,10 @@ name: armonia
 description: >-
   La base nascosta di OGNI sito che facciamo (Nicola, 28/11/2026): proporzioni auree, numerologia,
   astrologia, simboli e geometrie di tutte le culture, e la magia, messi dentro il codice e la grafica
-  senza che si vedano come simboli. Aprila ogni volta che si costruisce, si rifà o si modifica la
-  grafica di un sito: la bozza del sito di un cliente, il sito vero di un cliente, il marketplace
-  MyCity, una pagina nuova, un componente che si vede. Vale anche quando Nicola, in qualunque forma,
+  senza che si vedano come simboli. È la linea di ogni lavoro sui siti: aprila ogni volta che si
+  costruisce, si rifà, si modifica, si corregge o si ripara qualcosa che si vede in un sito — la bozza
+  o il sito vero di un cliente, il marketplace MyCity, una pagina, un componente, anche dentro una
+  riparazione o una campagna di difetti. Vale anche quando Nicola, in qualunque forma,
   parla di esoterismo, numerologia, astrologia, segni, luna, geometria sacra, sezione aurea, simboli
   nascosti, magia o «armonia» nei siti. NON serve per i testi (post, email, schede): solo per come un
   sito è costruito e disegnato.
@@ -44,6 +45,34 @@ un puntino che è la luna di oggi.
 9. **Mai promettere vendite.** Nessuno studio misura un effetto della geometria sulle vendite. Al cliente
    si racconta una storia vera (Fibonacci da Pisa, gli aruspici di Piacenza), mai «la sezione aurea fa vendere».
 
+## La linea per tutto il resto: un passo alla volta
+> Nicola, 28/11/2026: «sulla base di questo verrà costruito tutto il resto: nuove modifiche, nuove
+> correzioni, nuove riparazioni, qualsiasi cosa sul marketplace userà come linea questo, perché
+> adesso non puoi farlo tutto, c'è tantissimo codice».
+
+Il marketplace non si riscrive in un colpo. Si porta in armonia **un passo alla volta, dentro i
+lavori che si fanno comunque**. La regola del passo in avanti:
+1. **Chi tocca un file che si vede**, per qualunque motivo (un difetto, un testo, una funzione nuova),
+   lo lascia un passo più in armonia di come l'ha trovato. Solo in quel file, solo nella parte toccata.
+2. **Il passo è piccolo e non sposta niente.** Spazi con le classi di Fibonacci (`p-f3`, `gap-f2`,
+   `mt-f4` al posto dei valori vicini), titoli sulla scala aurea (`text-aurea-0…3`), due colonne con
+   `grid-cols-aurea`, foto in `aspect-quinta` o `aspect-quarta`, animazioni con `ease-armonia`.
+   Menu, carrello, telefono e pulsanti restano dove sono.
+3. **Mai nel pagamento oltre proporzioni e spazi**: niente trama, niente animazioni, niente cielo.
+4. **La misura non scende mai.** Prima e dopo: `node scripts/armonia-adozione.mjs` nel marketplace. Oggi
+   (28/11/2026) sono 5 file su 377 che disegnano qualcosa. Il collaudatore controlla che il numero salga
+   o resti uguale.
+5. **Le prove restano verdi**, e un cambio che si vede passa da una richiesta di unione come sempre.
+
+**Il piano, nell'ordine** (lo stesso che stampa la misura):
+1. la pagina di ogni negozio, con la firma di quel negozio (`firmaDi` col nome e la data d'iscrizione);
+2. la scheda prodotto: foto in 3:2 o 4:3, titoli sulla scala aurea;
+3. la home: spazi di Fibonacci e la trama di MyCity nei margini;
+4. le schede prodotto (`ProductCard`): spazi e caratteri;
+5. le griglie (`ProductGrid`): le schede si accendono nell'ordine del quadrato magico (`ritardiDiAccensione`);
+6. la testata (`Navbar`): solo spazi e caratteri;
+7. il pagamento: solo proporzioni e spazi.
+
 ## Dove sta il codice (repo `NicolaeRotaru/mycity`)
 - `lib/armonia/` — la libreria. `numeri.ts` (sezione aurea, Fibonacci, numerologia pitagorica, numeri
   vietati), `cielo.ts` (segno, elemento, pianeta, luna, wu xing, i 16 settori etruschi), `quadrati.ts`
@@ -51,6 +80,9 @@ un puntino che è la luna di oggi.
   (le culture e i vietati), `firma.ts` (la firma e i token CSS, più `FIRMA_MYCITY`).
 - `components/armonia/` — `TramaNascosta`, `LunaDiOggi`, `SigilloNascosto`.
 - `app/globals.css`, in fondo — i token `--armonia-*`, il respiro e l'entrata.
+- `tailwind.config.ts` — le classi additive: `p-f1…f6` (e ogni spazio: `gap-`, `mt-`…), `text-aurea-0…3`,
+  `max-w-aurea`, `grid-cols-aurea`, `aspect-aurea|quinta|quarta`, `ease-armonia`.
+- `scripts/armonia-adozione.mjs` — la misura di quanto marketplace è già in armonia, e il piano.
 - La prova: `tests/unit/armonia-nascosta-dentro-ogni-sito.test.tsx`.
 
 Già dentro: la bozza del sito dei clienti (`components/seller/AnteprimaServizio.tsx`, `BozzaDelSito`) e
