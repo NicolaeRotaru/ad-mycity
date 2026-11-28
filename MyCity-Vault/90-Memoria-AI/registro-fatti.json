@@ -2297,6 +2297,40 @@
       "storia": [],
       "caccia": [],
       "esenzioni": []
+    },
+    {
+      "id": "agenzia.social-standard",
+      "nome": "La gestione social di SDG è lo standard",
+      "valore": "La Gestione social e Google di SDG è lo standard per ogni cliente (Nicola, 28/11/2026 verso le 15:12: «è stato fatto veramente molto bene e vorrei che venisse usato come base, come standard; poi va personalizzato in base al cliente e in base all'abbonamento»). La forma è quella del piano Premium che SDG ha fatto per sé: obiettivo, a chi parliamo, i canali col loro ruolo, i pilastri con la loro parte, quanto esce nel mese, il calendario a settimane con lo strato di ogni contenuto, cosa comprende l'abbonamento oltre il calendario, come misuriamo, le regole. Si personalizza in due modi. Dal cliente: tipo di attività, città, i profili trovati dall'analisi, la frase su misura del suo preventivo, i contenuti del suo piano. Dall'abbonamento: quantità, strati, scheda Google, risposte alle recensioni e misure vengono dal listino (sdg.abbonamenti). Quello che SDG aveva solo per sé non si copia ai clienti: pubblicità, creator, giornali, eventi, LinkedIn, TikTok, lista WhatsApp e i festivi senza post. Negli obiettivi nessun numero inventato: il punto di partenza si legge all'avvio.",
+      "fonte": "chat di Nicola, 2026-11-28 15:12",
+      "aggiornato": "2026-11-28 15:26",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "agenzia.analisi-standard",
+      "nome": "L'analisi di mercato di SDG è lo standard",
+      "valore": "L'Analisi di mercato di SDG è lo standard per ogni cliente, come la Gestione social (Nicola, 28/11/2026 verso le 15:50: «è molto molto bella e vorrei che venisse usato come standard questo per tutti; poi va personalizzato in base all'abbonamento e in base al cliente»). La forma è quella dell'analisi che SDG ha fatto per sé: sintesi, numeri chiave con la fonte, il mercato, i concorrenti coi punti forti e deboli, forze-debolezze-opportunità-minacce, i clienti tipo, la presenza online, cosa fare in ordine con la settimana, le fonti. Dall'abbonamento: le parti del rapporto (agenzia.rapporto-imprenditore), quanti concorrenti (3 vicini nel Base; nel Business in più i 3 principali sul web, quindi 6; nel Premium fino a 5 sul web, quindi 8: lo dice il listino) e cosa comprende la fascia. Dal cliente: l'analisi all'avvio scritta dall'AD e i profili trovati. Le regole legali del 26/11 restano: niente prezzi, voti, recensioni o nomi di persona; per questo la parte «i prezzi a confronto» di SDG ai clienti non c'è. L'analisi del cliente serve anche a personalizzare gli altri servizi (Nicola: «questa analisi che si fa sul cliente la si usa per personalizzare il servizio»): il piano social mostra «Da dove partiamo» con quello che l'analisi ha visto sui suoi social e sui concorrenti.",
+      "fonte": "chat di Nicola, 2026-11-28 15:50; listino lib/agenzia/preventivo.ts",
+      "aggiornato": "2026-11-28 15:48",
+      "storia": [
+        {
+          "valore": "L'Analisi di mercato di SDG è lo standard per ogni cliente, come la Gestione social (Nicola, 28/11/2026 verso le 15:50: «è molto molto bella e vorrei che venisse usato come standard questo per tutti; poi va personalizzato in base all'abbonamento e in base al cliente»). La forma è quella dell'analisi che SDG ha fatto per sé: sintesi, numeri chiave con la fonte, il mercato, i concorrenti coi punti forti e deboli, forze-debolezze-opportunità-minacce, i clienti tipo, la presenza online, cosa fare in ordine con la settimana, le fonti. Dall'abbonamento: le parti del rapporto (agenzia.rapporto-imprenditore), quanti concorrenti (3 nel Base, 5 nel Business, 8 nel Premium) e cosa comprende la fascia. Dal cliente: l'analisi all'avvio scritta dall'AD e i profili trovati. Le regole legali del 26/11 restano: niente prezzi, voti, recensioni o nomi di persona; per questo la parte «i prezzi a confronto» di SDG ai clienti non c'è. L'analisi del cliente serve anche a personalizzare gli altri servizi (Nicola: «questa analisi che si fa sul cliente la si usa per personalizzare il servizio»): il piano social mostra «Da dove partiamo» con quello che l'analisi ha visto sui suoi social e sui concorrenti.",
+          "fino_a": "2026-11-28 15:48"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "5 nel Business, 8 nel Premium",
+          "dal": "2026-11-28 15:48"
+        },
+        {
+          "pattern": "L'Analisi di mercato di SDG è lo standard per ogni cliente, come la Gestione social (Nicola, 28/11/2026 verso le 15:50: «è molto molto bella e vorrei che venisse usato come standard questo per tutti; poi va personalizzato in base all'abbonamento e in base al cliente»). La forma è quella dell'analisi che SDG ha fatto per sé: sintesi, numeri chiave con la fonte, il mercato, i concorrenti coi punti forti e deboli, forze-debolezze-opportunità-minacce, i clienti tipo, la presenza online, cosa fare in ordine con la settimana, le fonti. Dall'abbonamento: le parti del rapporto (agenzia.rapporto-imprenditore), quanti concorrenti (3 nel Base, 5 nel Business, 8 nel Premium) e cosa comprende la fascia. Dal cliente: l'analisi all'avvio scritta dall'AD e i profili trovati. Le regole legali del 26/11 restano: niente prezzi, voti, recensioni o nomi di persona; per questo la parte «i prezzi a confronto» di SDG ai clienti non c'è. L'analisi del cliente serve anche a personalizzare gli altri servizi (Nicola: «questa analisi che si fa sul cliente la si usa per personalizzare il servizio»): il piano social mostra «Da dove partiamo» con quello che l'analisi ha visto sui suoi social e sui concorrenti.",
+          "dal": "2026-11-28 15:48"
+        }
+      ],
+      "esenzioni": []
     }
   ]
 }

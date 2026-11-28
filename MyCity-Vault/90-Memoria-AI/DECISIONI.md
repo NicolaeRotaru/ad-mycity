@@ -1825,6 +1825,16 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa ho fatto:** rimando permanente (308) nel middleware del sito, solo per `mycity-phi.vercel.app`, solo pagine GET e HEAD. Anteprime, singole pubblicazioni e `/api/` restano fuori. Collaudo separato del senior `qa`: nessun difetto grave, 3 casi mancanti nella prova, aggiunti. PR NicolaeRotaru/mycity#377. Il flusso n8n 17 apriva il sito sull'indirizzo vecchio: PR NicolaeRotaru/N8N#44.
 - **Colore:** 🟡 per le due PR. L'unione e quindi la produzione sono 🔴: la firma è di Nicola.
 
+## 2026-11-28 15:45 — La Gestione social di SDG diventa lo standard per ogni cliente
+- **Chi l'ha chiesto:** Nicola, in chat alle 15:12: «è stato fatto veramente molto bene e vorrei che venisse usato come base, come standard; poi va personalizzato in base al cliente e in base all'abbonamento».
+- **Cosa ho fatto:** il piano di ogni cliente ora esce nella forma del piano Premium di SDG e si disegna con la stessa pagina. Dal cliente prende tipo, città, profili trovati e la frase su misura del preventivo. Dall'abbonamento prende quantità, strati, scheda Google, recensioni e misure, dal listino. Non copia ai clienti quello che SDG aveva solo per sé (pubblicità, LinkedIn, TikTok, lista WhatsApp, festivi senza post). All'AD chiedo anche il pilastro di ogni contenuto. Fatto `agenzia.social-standard`. Ramo `ccr-e624507c-jsrvr3` di mycity.
+- **Colore:** 🟡: codice in un ramo con la richiesta di unione. L'unione è di Nicola.
+
+## 2026-11-28 16:55 — Anche l'Analisi di mercato di SDG diventa lo standard per ogni cliente
+- **Chi l'ha chiesto:** Nicola, in chat verso le 15:50: «è molto molto bella e vorrei che venisse usato come standard questo per tutti… questa analisi che si fa sul cliente la si usa per personalizzare il servizio».
+- **Cosa ho fatto:** l'analisi di ogni cliente esce nella forma di quella di SDG. All'AD chiedo anche forze e debolezze, concorrenti, clienti tipo e numeri con la fonte, con le regole legali del 26/11. Una voce che le rompe si toglie, l'analisi resta. I concorrenti sono 3 nel Base, 6 nel Business e 8 nel Premium, come dice il listino. L'analisi pronta cuce anche il piano social («Da dove partiamo»). Fatto `agenzia.analisi-standard`.
+- **Collaudo:** due collaudatori separati. Il primo ha trovato una data impossibile che faceva crollare la pagina, un pilastro storto che scartava il piano e una promessa su Google fuori listino. Il secondo un voto detto senza «Google» che passava. Tutto chiuso, ogni difetto con la sua prova. Tre buchi vecchi messi nel registro del sito.
+- **Colore:** 🟡: codice in un ramo con la richiesta di unione. L'unione è di Nicola.
 ## 2026-11-28 15:05 — Unite tutte le PR aperte; la ad-mycity#1048 chiusa senza unirla (🔴 sito, 🟡 memoria, firma di Nicola)
 - **Orari:** ora di Piacenza.
 - **Cosa ha chiesto Nicola (14:37, dal telefono):** guardare tutte le PR aperte, parlare con le sessioni che le hanno aperte, risolverle e unirle tutte, anche le vecchie.
