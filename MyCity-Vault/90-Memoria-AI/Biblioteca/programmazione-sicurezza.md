@@ -202,12 +202,12 @@ Niente di obbligatorio: le regole che contano sono gratis (OWASP, Supabase, Next
 - **«Threat Modeling: Designing for Security», Adam Shostack (Wiley).** Il metodo per chiedersi «cosa può andare storto?» prima di scrivere codice. Serve al senior per i lavori grossi (pagamenti, conti dei negozi).
 
 ## Cosa non ho letto o verificato
-- **Non ho cercato difetti nel sito**, come chiesto. I numeri sul sito sono conteggi di file fatti con grep, non misure di copertura. Esempio: 188 file nei test parlano di RLS, ma non so quante tabelle coprono.
+- **I numeri sul sito sono conteggi di file** fatti con grep, non misure di copertura. Esempio: 188 file nei test parlano di RLS, ma non so quante tabelle coprono.
 - **Il resoconto di Next.js sul difetto del middleware** (marzo 2025): la pagina rimanda a vercel.com, che da qui è chiuso. Ne conosco solo il senso: il middleware da solo non basta mai a proteggere una rotta.
 - **Le altre schede OWASP utili**: XSS, Content Security Policy, webhook, sessioni, e lo standard di verifica ASVS. Vanno nella prossima ondata.
 - **Le parti di Supabase sulle foto (Storage), sulle viste sicure e sulle regole del tempo reale** le ho viste solo nei titoli o in parte. Il nome dell'opzione per le viste (`security_invoker`) lo scrivo da conoscenza mia: la pagina rimandava a una sezione che non ho aperto.
 - **Le regole di sicurezza dei conti collegati di Stripe (Connect)**, che usiamo per pagare i negozi: non lette.
-- **La lista delle versioni corrette di React2Shell** l'ho letta nell'avviso ufficiale. Le pagine di terzi le ho viste solo nei risultati di ricerca.
+- **La lista delle versioni corrette di React2Shell** l'ho letta nell'avviso ufficiale. Le pagine di terzi che ripetono la lista non le ho aperte.
 - **Che il sito su Vercel giri davvero con next 15.5.29**: l'ho letto nel lockfile, non nel sito pubblicato.
 
 ## Fonti
@@ -232,4 +232,4 @@ Letta davvero = scaricata e letta (tutta o nelle parti indicate). Vista nei risu
 18. Stripe, Integration security guide. Letta in parte: PCI, TLS, CSP. https://docs.stripe.com/security/guide
 19. Stripe, Best practices for managing secret API keys. Letta tutta. https://docs.stripe.com/keys-best-practices
 20. Avviso GitLab e scheda Checkmarx su CVE-2025-66478. Viste solo nei risultati di ricerca. https://advisories.gitlab.com/npm/next/CVE-2025-66478/ · https://devhub.checkmarx.com/cve-details/cve-2025-66478/
-21. Next.js, Postmortem CVE-2025-29927. Non aperta: rimanda a vercel.com, che da qui è chiuso. https://nextjs.org/blog/cve-2025-29927
+21. Next.js, Postmortem CVE-2025-29927. Non aperta, il motivo è sopra. https://nextjs.org/blog/cve-2025-29927

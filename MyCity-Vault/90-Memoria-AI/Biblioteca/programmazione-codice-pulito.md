@@ -7,8 +7,8 @@ senior: tech
 # Scaffale: scrivere codice pulito, rivederlo e togliere quello che non serve
 
 ## In parole semplici
-Ho studiato le quattro regole del design semplice di Kent Beck, gli «odori del codice» di Martin Fowler e di refactoring.guru, la guida di Google alla revisione del codice e la documentazione di knip, il programma che trova il codice morto.
-La cosa più utile per MyCity, in una frase: **il codice che non serve costa ogni giorno anche se nessuno lo usa, e una revisione funziona solo se la modifica è abbastanza piccola da essere capita tutta.**
+Ho studiato quattro cose: le regole del design semplice di Kent Beck, gli «odori del codice» di Martin Fowler e di refactoring.guru, la guida di Google alla revisione del codice e knip, il programma che trova il codice morto.
+La cosa più utile per MyCity sta in due frasi. **Il codice che non serve costa ogni giorno, anche se nessuno lo usa. E una revisione funziona solo se la modifica è abbastanza piccola da essere capita tutta.**
 Sul sito oggi le modifiche sono grandi: delle ultime 30 entrate in produzione, metà supera le 662 righe cambiate e 12 superano le 1.000. Google considera ragionevoli 100 righe e quasi sempre troppe 1.000.
 E nessun programma controlla i file, le funzioni esportate e le librerie che nessuno usa più: ESLint guarda solo dentro il singolo file.
 Il primo controllo da mettere è knip: per due settimane solo come rapporto, poi come freno sulle cose nuove.
@@ -37,7 +37,7 @@ Da chi: Beck e Fowler. *Opinione.*
 Per MyCity: il sito questa l'ha già pagata. C'erano due componenti `ErrorState`, uno con la proprietà `retry` e uno con `onRetry`. Importare quello sbagliato compilava, e il pulsante «Riprova» spariva senza nessun errore. Oggi lo ferma una regola in `.eslintrc.json` (la #7).
 
 **Non costruire oggi quello che forse servirà domani (Yagni, «non ti servirà»).** Una funzione costruita in anticipo costa quattro volte. Costa farla. Costa il ritardo su quello che nel frattempo non hai fatto. Costa il peso che aggiunge a ogni modifica successiva, che Fowler chiama «costo di trasporto». E costa ripararla, se era fatta male. Fowler cita Kohavi e colleghi: a Microsoft, anche con analisi accurate, solo un terzo delle funzioni migliorava il numero per cui era nata. Una precisazione importante: Yagni regge solo se il codice è facile da cambiare, quindi rifattorizzare non va contro Yagni.
-Da chi: Fowler. Il dato del terzo è *misurato* (Kohavi, Microsoft); il resto è *opinione*.
+Da chi: Fowler. Il dato del terzo è *misurato* da Kohavi a Microsoft. Il resto è *opinione*.
 Per MyCity: è la stessa regola di `CONTESTO_BUSINESS.md`, dove «dodici funzioni insieme» sta nella lista delle cose da non fare mai. Nel codice vuol dire niente parametri, opzioni o astrazioni «per quando consegneremo in tutta la provincia».
 
 **Attenti all'iper-ingegneria.** Google chiede al revisore di essere «particolarmente vigile» sul codice più generico del necessario. Si risolve il problema di adesso. Quello futuro si risolve quando arriva e se ne vede la forma vera.
@@ -46,9 +46,9 @@ Da chi: Google. *Opinione* (pratica interna).
 ### 2. Gli odori: segnali, non sentenze
 **Un odore è un indizio che si vede subito, non una condanna.** Per Fowler un odore si nota in un attimo: un metodo lungo è l'esempio classico. Ma sotto non sempre c'è un problema: «some long methods are just fine», certi metodi lunghi vanno benissimo. Bisogna guardare più a fondo.
 Da chi: Fowler, che ha preso il termine da Beck. *Opinione.*
-Per MyCity: sul sito 70 file su 1.046 superano le 500 righe. I tre più grandi scritti a mano sono `lib/stripe/payout.ts` (2.732 righe, i pagamenti ai negozi), `app/api/orders/cod/route.ts` (2.156, gli ordini in contanti) e `app/checkout/page.tsx` (1.906). È un odore, non una colpa: va annusato quando si tocca quel file, non riscritto per principio.
+Per MyCity: sul sito 70 file su 1.046 superano le 500 righe. Il più grande scritto a mano è `lib/stripe/payout.ts`, che paga i negozi: 2.732 righe. Poi viene `app/api/orders/cod/route.ts`, gli ordini in contanti: 2.156 righe. Terzo è `app/checkout/page.tsx`, la cassa: 1.906 righe. È un odore, non una colpa: va annusato quando si tocca quel file, non riscritto per principio.
 
-**Le cose che si possono togliere.** refactoring.guru le chiama «dispensables», le cose di cui si può fare a meno. Sono sei: commenti che spiegano cosa fa il codice invece del perché, codice doppio, classi che non si guadagnano il posto, contenitori di soli dati, codice morto (variabili, parametri e funzioni non più usati) e generalità speculativa (pezzi aggiunti «per il futuro» e mai usati). Il rimedio quasi sempre è cancellare o incorporare.
+**Le cose che si possono togliere.** refactoring.guru le chiama «dispensables», le cose di cui si può fare a meno. Sono sei. I commenti che spiegano cosa fa il codice invece del perché. Il codice doppio. Le classi che non si guadagnano il posto. I contenitori di soli dati. Il codice morto: variabili, parametri e funzioni che nessuno usa più. La generalità speculativa: pezzi aggiunti «per il futuro» e mai usati. Il rimedio quasi sempre è cancellare o incorporare.
 Da chi: refactoring.guru, sul catalogo di Fowler. *Opinione.*
 Per MyCity: ESLint vede solo le variabili non usate dentro un file (`no-unused-vars`, a errore). Una funzione esportata che nessuno importa più resta lì per sempre, e nessuno lo sa.
 
@@ -87,12 +87,12 @@ Per MyCity: per la macchina «dopo» è ancora peggio, perché la sessione dopo 
 Da chi: Google. *Opinione.* Il dato misurato viene da SmartBear su 2.500 revisioni in Cisco: oltre 200-400 righe per volta, e oltre circa 500 righe l'ora, i difetti trovati calano molto. *Misurato*, ma da chi vende lo strumento, e non ho trovato una replica indipendente.
 Per MyCity: la mediana delle ultime 30 entrate in produzione è 662 righe; 12 su 30 superano le 1.000 e solo 5 su 30 stanno entro le 100. Il conto comprende prove, migrazioni e file generati, quindi esagera un po'. Resta comunque lontano dal metro.
 
-**La revisione serve soprattutto a capire.** Bacchelli e Bird hanno trovato che i difetti sono il motivo principale per cui si fa revisione, ma i commenti sui difetti sono meno di quanto ci si aspetta. Il lavoro vero di chi rivede è capire il contesto della modifica.
+**La revisione serve soprattutto a capire.** Per Bacchelli e Bird si fa revisione soprattutto per trovare difetti. Ma i commenti sui difetti sono meno di quanto ci si aspetta. Il lavoro vero di chi rivede è capire il contesto della modifica.
 Da chi: Bacchelli e Bird, Microsoft Research. *Misurato* su persone vere nel 2013; può non valere fuori da Microsoft. Solo ricerca.
 Per MyCity: il collaudatore deve ricevere il perché della modifica scritto, non indovinarlo. Una PR senza il perché costa il doppio a chi la rivede.
 
 ### 5. Il codice morto
-**Meno è meglio, e lo deve trovare un programma.** Per knip togliere file, export e librerie inutili rende il codice più facile da mantenere, più veloce da costruire e più sicuro: meno librerie vuol dire meno punti deboli. Il codice morto confonde chi legge, che non sa se è usato o no.
+**Meno è meglio, e lo deve trovare un programma.** Per knip togliere file, export e librerie inutili porta tre vantaggi. Il codice si mantiene meglio. Si costruisce prima. Ed è più sicuro, perché meno librerie vuol dire meno punti deboli. Il codice morto confonde chi legge, che non sa se è usato o no.
 Da chi: knip. *Opinione* del produttore, ragionevole.
 Per MyCity: quel lettore che non sa se una funzione è usata è proprio la macchina, a ogni sessione nuova.
 
@@ -111,14 +111,14 @@ Per MyCity: il sito lo scrive solo la macchina, e Nicola non legge il codice. Se
 Nessuna proposta qui porta incassi da sola: proteggono la cassa, perché un guasto nel pagamento è un ordine perso. Per questo vengono prima quelle sul percorso dei soldi.
 Le cinque domande valgono uguali per tutte. Non cambiano abitudini a negozianti e cittadini e non aggiungono fatica a nessuno dei due. Non rompono paletti e servono a ogni negozio allo stesso modo. L'effetto in 2-4 settimane è «meno guasti», non «più incassi».
 
-1. 🟡 **La lista di controllo qui sotto, obbligatoria sulle PR che toccano pagamenti, ordini, rimborsi e pagamenti ai negozi.** Il collaudatore risponde sì o no e allega le risposte alla PR. Cinque domande: zero fatica fuori, protegge proprio il percorso dove un errore è un incasso perso.
-2. 🟡 **knip nella CI: due settimane solo come rapporto, poi freno sulle cose nuove.** Nel primo giro si leggono i risultati, si tolgono i falsi allarmi con la configurazione e si cancellano i morti veri (restano in git, quindi recuperabili). Poi la CI diventa rossa solo se una PR aggiunge un file, un export o una libreria inutile. Cinque domande: lavoro interno, il sito diventa più piccolo e più facile da riparare.
+1. 🟡 **La lista di controllo qui sotto diventa obbligatoria sulle PR che toccano i soldi.** Vuol dire pagamenti, ordini, rimborsi e pagamenti ai negozi. Il collaudatore risponde sì o no e allega le risposte alla PR. Cinque domande: zero fatica fuori, e protegge il percorso dove un errore è un incasso perso.
+2. 🟡 **knip nella CI: due settimane solo come rapporto, poi freno sulle cose nuove.** Nel primo giro si leggono i risultati e si tolgono i falsi allarmi con la configurazione. I morti veri si cancellano: restano nella storia di git, quindi si recuperano. Poi la CI diventa rossa solo se una PR aggiunge un file, un export o una libreria inutile. Cinque domande: lavoro interno, il sito diventa più piccolo e più facile da riparare.
 3. 🟡 **Un tetto di 400 righe di logica scritta a mano per PR, prove escluse.** Sopra si spezza: prima il riordino, poi la modifica. Migrazioni e file generati non contano. 400 è un punto di partenza, a metà fra le 662 di oggi e le 100 di Google, e deve scendere. Cinque domande: zero effetti fuori, la revisione torna a poter leggere ogni riga.
-4. 🟡 **Riordino e cambi di comportamento in PR separate.** Spostare, rinominare, riformattare: una PR. Cambiare cosa fa il sito: un'altra. Cinque domande: come sopra.
+4. 🟡 **Riordino e cambi di comportamento in PR separate.** Spostare, rinominare, riformattare: una PR. Cambiare cosa fa il sito: un'altra. Cinque domande: zero effetti fuori, e ogni PR si annulla da sola senza trascinarsi dietro l'altra.
 5. 🟢 **Prima di scrivere un aiutante, cercarlo in `lib/`.** È una regola per il quaderno e non costa niente. Primo caso da guardare: le tre `formatDate`, da confrontare prima di unirle, perché potrebbero dare formati diversi apposta.
 6. 🟡 **jscpd, un rilevatore di copia-incolla, solo come rapporto su `lib/` e `app/api/`.** Serve a vedere i doppioni prima che si separino come i due `ErrorState`. Cinque domande: interno.
 7. 🟡 **I tre `catch {}` vuoti.** Quello della condivisione in `app/lists/[id]/page.tsx:289` è quasi certamente giusto (l'utente chiude la finestra di condivisione), ma va scritto il perché. Gli altri due, `app/profile/addresses/page.tsx:92` e `lib/analytics/posthog.tsx:403`, vanno letti: un errore inghiottito non lo vede nessuno. Cinque domande: piccolo e reversibile.
-8. 🟢 **I file grandi non si riscrivono per principio.** `payout.ts` e la rotta degli ordini in contanti si toccano solo quando serve una modifica lì, con riordino preparatorio e prove prima. Riscrivere il percorso dei soldi senza motivo è il rischio più alto per il guadagno più basso.
+8. 🟢 **I file grandi non si riscrivono per principio.** `payout.ts` e la rotta degli ordini in contanti si toccano solo quando serve una modifica lì. Prima si riordina il pezzo da toccare e si scrivono le prove, poi si cambia. Riscrivere il percorso dei soldi senza motivo è il rischio più alto per il guadagno più basso.
 9. 🟡 **Un tetto che scende sulle esenzioni del lint: oggi 77 `eslint-disable` e 2 `@ts-ignore`/`@ts-expect-error`.** Si può solo abbassare. Attenzione alle scorciatoie 9 e 11: si contano le esenzioni vere e il tetto non deve poter risalire con un comando.
 
 ## La lista di controllo della revisione del codice per MyCity
@@ -133,7 +133,7 @@ Si risponde sì o no. Un «no» su una domanda in grassetto ferma la PR.
 **Design**
 - Ogni pezzo sta nel posto unico che gli spetta? Per esempio l'indirizzo del sito da `env.appUrl()` e la chiave di servizio da `getAdminSupabase()`.
 - Ho guardato il file intero, non solo le righe cambiate?
-- Manca un modo più semplice che fa la stessa cosa?
+- Ho escluso un modo con meno righe o meno pezzi che fa la stessa cosa?
 - Ogni parametro, opzione e astrazione nuova ha già oggi chi la usa?
 
 **Funziona**

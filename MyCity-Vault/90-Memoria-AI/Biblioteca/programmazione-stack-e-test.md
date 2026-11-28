@@ -9,8 +9,8 @@ senior: sdet
 ## In parole semplici
 Ho studiato la documentazione ufficiale degli strumenti con cui è fatto il sito (Next.js, React, TypeScript,
 Supabase, Playwright) e due autori che spiegano come si costruisce un sistema di prove: Martin Fowler e Google.
-La scoperta più utile è una sorpresa: il sito gira con una versione di React diversa da quella che le prove
-provano, perché Next.js usa una sua copia di React 19 e ignora la 18 scritta nel `package.json`.
+La scoperta più utile è una sorpresa. Il sito gira con React 19, ma le prove dei componenti usano React 18.
+Succede perché Next.js porta con sé la sua copia di React 19 e ignora la 18 scritta nel `package.json`.
 La seconda: una prova vale solo se l'abbiamo vista diventare rossa almeno una volta, con il difetto rimesso apposta.
 
 ## Gli esperti e perché proprio loro
@@ -55,7 +55,7 @@ La seconda: una prova vale solo se l'abbiamo vista diventare rossa almeno una vo
 - **Le prove si fanno sulla versione di produzione, non su quella di sviluppo.** Da chi: guida Playwright di Next
   (opinione del produttore): «We recommend running your tests against your production code». In sviluppo le
   opzioni di cache vengono ignorate e React monta tutto due volte. Per MyCity: la CI costruisce e avvia il sito
-  di produzione (bene); in locale `playwright.config.ts` avvia `npm run dev` (diverso da quello che vede il cliente).
+  di produzione, ed è giusto. In locale invece `playwright.config.ts` avvia `npm run dev`, che il cliente non vede mai.
 - **Vitest non sa provare i componenti server asincroni.** Da chi: guida Vitest di Next (fatto): per quelli
   «we recommend using E2E tests». Per MyCity: una pagina che legge il database dal server si prova nel browser.
 
@@ -94,8 +94,8 @@ La seconda: una prova vale solo se l'abbiamo vista diventare rossa almeno una vo
 - **Una scrittura bloccata non dà errore: tocca zero righe.** Da chi: Supabase (fatto, la frase più utile dello
   scaffale): «Never prove an allowed write with `lives_ok`. It passes when the write matched zero rows».
   Per MyCity: una prova che controlla solo «nessun errore» resta verde anche se non ha cambiato niente.
-- **Le regole lente si sistemano con due mosse.** Da chi: Supabase (fatto; i loro numeri misurati non li ho letti). Un indice su ogni colonna
-  che la regola filtra, e `auth.uid()` scritto dentro `(select auth.uid())`, così Postgres lo calcola una volta.
+- **Le regole lente si sistemano con due mosse.** Da chi: Supabase (fatto). Prima mossa: un indice
+  su ogni colonna che la regola filtra. Seconda: scrivere `(select auth.uid())`, così Postgres lo calcola una volta.
 - **Sul server non ci si fida del cookie.** Da chi: Supabase, guida al client lato server (fatto): «_Never_ trust
   `supabase.auth.getSession()` inside server code», perché il cookie si può falsificare. Si usa `getClaims()`.
   Per MyCity: 64 file usano `getUser()`, che verifica. I 2 file con `getSession()` stanno nel browser.
@@ -123,8 +123,9 @@ La seconda: una prova vale solo se l'abbiamo vista diventare rossa almeno una vo
   riordino del codice e smette di proteggere. Il caso estremo è la prova che legge il codice sorgente e ci
   cerca una parola: diventa rossa se rinomini, resta verde se il comportamento si rompe.
 - **Una prova instabile è inutile e contagia le altre.** Da chi: Fowler (opinione da esperienza). Quando la squadra
-  si abitua a ignorare un rosso, ignora anche quello vero. Rimedio: quarantena, con un tetto («only allow 8 tests
-  in quarantine») o una scadenza («no longer than a week»). E «never use bare sleeps»: si aspetta una condizione.
+  si abitua a ignorare un rosso, ignora anche quello vero. Il rimedio è la quarantena. Fowler propone un tetto
+  («only allow 8 tests in quarantine») oppure una scadenza («no longer than a week»). E mai attese cieche: «never
+  use bare sleeps». Si aspetta una condizione.
   L'orologio va avvolto in una funzione che la prova può sostituire.
 - **Anche Google ha prove instabili.** Da chi: Google Testing Blog, 2016 (misurato, letto solo nei risultati):
   circa l'1,5% delle esecuzioni dà un risultato instabile, e circa il 16% delle prove lo è almeno un po'.
@@ -145,7 +146,7 @@ Le prove non portano soldi da sole: proteggono il primo incasso. Prima le propos
    la stessa versione. Il deploy resta 🔴. Passa: nessun cambiamento visibile, toglie una classe di bug nascosti.
 5. 🟡 **Accendere `noUncheckedIndexedAccess` in un branch** e contare gli errori; prima i file del carrello e dei
    pagamenti. Passa: evita pagine rotte quando una query non trova righe.
-6. 🟢 **Prova a mutazione solo sui file dei soldi** (carrello, pagamento, bonifici ai negozi), sulle righe cambiate,
+6. 🟢 **Prova a mutazione solo sui file dei soldi:** carrello, pagamento, bonifici ai negozi. Solo sulle righe cambiate,
    di notte o a richiesta. Passa: rende misurabile se le prove di quei file mordono davvero.
 7. 🟡 **Contare le prove «flaky» in CI** dal rapporto JSON che la CI produce già, con quarantena di massimo 8 prove
    o 7 giorni. La CI è di devops-sre: propongo, non tocco. Passa: un rosso torna a voler dire qualcosa.
@@ -165,7 +166,7 @@ Le prove non portano soldi da sole: proteggono il primo incasso. Prima le propos
    alla costruzione e mostra prezzi vecchi fino al deploy successivo.
 4. **`revalidate` in un layout** che vale per tutte le pagine sotto: dati fino a 10 minuti vecchi, in silenzio.
 5. **Salvataggio da `app/api` senza `router.refresh()`:** il negoziante salva, la pagina mostra ancora il prezzo vecchio.
-6. **`getSession()` sul server** al posto di `getClaims()` o `getUser()`: chiunque può falsificare il cookie.
+6. **`getSession()` usato sul server.** Chiunque può falsificare il cookie. Sul server servono `getClaims()` o `getUser()`.
 7. **Errore che non salta fuori.** supabase-js restituisce `{ data, error }` invece di lanciare (280 punti nel sito
    lo leggono così). Se una regola RLS filtra la riga, `error` è vuoto e `data` è un elenco vuoto.
 8. **`strict` senza `noUncheckedIndexedAccess`:** `righe[0]` sembra sempre esistere.
@@ -177,8 +178,8 @@ Le prove non portano soldi da sole: proteggono il primo incasso. Prima le propos
 ## Come si scrive una prova che diventa rossa se il difetto c'è
 L'asticella della macchina dice: un difetto grave nasce con una prova che diventa rossa se il difetto c'è. Ecco il
 metodo, in otto passi.
-1. **Parti dal difetto, scritto come lo vede una persona.** «Se il negozio B prova a cambiare il prezzo del pane
-   del negozio A, il prezzo resta quello.» Il nome del file lo dice già (il sito lo fa bene).
+1. **Parti dal difetto, scritto come lo vede una persona.** Per esempio: «il negozio B prova a cambiare il prezzo
+   del pane del negozio A; il prezzo resta quello». Il nome del file lo dice già. Il sito lo fa bene.
 2. **Scegli il piano più basso che può vedere il difetto.** Una regola RLS si prova in SQL o con il client Supabase.
    Un calcolo si prova con una prova unitaria. Una doppia richiesta, l'ora o la cache si provano nel browser.
 3. **Controlla il valore vero, non la presenza.** Non «la pagina non è vuota» ma «il totale è € 12,50». Non
@@ -228,8 +229,8 @@ REGOLE DALLO SCAFFALE «STACK E TEST» (28/11/2026)
 ## Cosa non fa per noi
 - **Le prove di contratto fra squadre (Pact e simili).** Servono quando molte squadre si passano servizi. Noi
   abbiamo un sito solo e zero dipendenti. Teniamo solo l'idea: una prova sul formato degli avvisi di Stripe.
-- **Tre browser su ogni prova,** come suggerisce Next. Il sito prova già un computer (Chromium) e un iPhone
-  (WebKit): un terzo browser raddoppia i tempi della CI senza un cliente in più protetto.
+- **Tre browser su ogni prova,** come suggerisce Next. Il sito prova già un computer con Chromium e un
+  iPhone con WebKit. Un terzo browser allunga la CI senza proteggere un cliente in più.
 - **La copertura in percentuale come obiettivo.** Toccare il 100% delle righe senza verifiche sui casi limite è
   il verde bugiardo. Si misura il rischio coperto.
 - **La prova a mutazione su tutto il codice.** Google stessa muta solo le righe cambiate; su tutto è lenta e cara.

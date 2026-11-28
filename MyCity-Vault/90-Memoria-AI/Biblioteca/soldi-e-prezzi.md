@@ -153,8 +153,9 @@ diventa disponibile dopo 3 giorni lavorativi. Il primo pagamento di un conto nuo
 **Da chi.** Documentazione Stripe (payout e trasferimenti). **Solidità:** misurata.
 **Per MyCity, un esempio.** Un cliente paga lunedì, il pane arriva lunedì. Il trasferimento parte lunedì alle 11.
 Ma il forno vede i soldi disponibili giovedì, e in banca anche dopo, secondo il suo calendario dei
-pagamenti. Il testo del sito dice «circa un'ora dopo la consegna». Se il negoziante capisce «in banca tra
-un'ora», resta deluso: è una promessa rotta senza volerlo.
+pagamenti. Il sito diceva «circa un'ora dopo la consegna»: se il negoziante capisce «in banca tra un'ora», resta deluso.
+**Verifica dell'AD, 28/11/2026:** la frase è già stata tolta il 31/10/2026 (`app/seller/earnings/page.tsx`, ondata 4).
+Oggi la pagina «Guadagni» prende i tempi da `tempiBonifico`. La lezione resta valida per ogni testo nuovo.
 
 ### 15. Il canone: incasso separato o trattenuta sulle vendite
 **L'idea.** Stripe offre due strade per far pagare i negozi. Primo: un abbonamento normale, con il negozio come
@@ -170,7 +171,7 @@ Prima quelle che si vedono in cassa entro 2-4 settimane.
 1. 🟢 verde — **Riconciliazione a tre vie ogni mese**, partendo dagli ordini di Pane Quotidiano: ordine,
    incasso Stripe, trasferimento al negozio, con rimborsi e storni. Più il conto in tre righe: GMV, ricavo, cassa.
    *Cinque domande:* lavoro interno, nessuna fatica per negozio e cittadino, nessun paletto toccato, si vede subito.
-2. 🟡 giallo — **Correggere la frase sui tempi del bonifico** sul sito, in un branch: «il trasferimento parte
+2. ✅ già fatto il 31/10/2026 (verifica dell'AD del 28/11) — ~~**Correggere la frase sui tempi del bonifico** sul sito, in un branch: «il trasferimento parte
    un'ora dopo la consegna; i soldi sono disponibili dopo circa 3 giorni lavorativi dal pagamento (7 il primo)».
    Prima va letta la pagina «Guadagni» per vedere cosa dice davvero. *Cinque domande:* protegge la fiducia del
    negozio; zero fatica in più; nessun paletto; evita la prima delusione nelle prime settimane.
