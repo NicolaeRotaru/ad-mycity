@@ -1,0 +1,222 @@
+{
+  "sessione": "R17",
+  "worktree": "/home/user/mycity/.claude/worktrees/agent-a8b7765038c89ecab",
+  "ramo": "claude/onda3-R17",
+  "testa": "c847069e3e4c0a155b2f165b77d0fac5c3af7f36",
+  "base": "b893ca1c7",
+  "migrazioni_create": [
+    "migrations/onda3_R17_1_il_turno_della_cancellazione_e_la_quarta_prova.sql (R17-002: colonna profiles.deletion_processing_at + guardiano la_cancellazione_in_corso_non_si_annulla; R17-004: foto_consegna_da_cancellare con delivery_signature_url). Idempotente, provata due volte di fila e dentro apply.sh completo (284 applicate, 0 fallite)."
+  ],
+  "voci": [
+    {
+      "id": "R17-001",
+      "chiave": "microcopy|chi spegne le promozioni continua a vederle nella campanella del sito",
+      "esito": "gia_riparato_prima",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r14-notifiche-promozioni-spente.test.tsx tests/unit/riparazione-r12-campanello-senza-promo-spente.test.tsx tests/unit/riparazione-onda2-r07-008-notifiche-newsletter-spente.test.tsx tests/unit/riparazione-r10-campanello-newsletter.test.tsx --reporter=dot",
+      "non_vacuita": "non serve: nessuna modifica (le prove citate sono di R14-010, R12, R07-008 onda 2 e passano su questa base: 14 su 14)",
+      "prova": "app/notifications/page.tsx:108-112 (categorieDiNotificheSpente) e :251 (la lista toglie le categorie spente, promo compresa); components/hooks/useNotificationsCount.ts:23-44 e :74-75 (il pallino non conta promo/newsletter/gruppi spenti); components/seller/SellerShell.tsx:141-151, :167, :211 (pallino e tendina del negozio senza promo/newsletter spente); push: app/api/cron/send-push/route.ts usa vuole_notifica. L'interruttore vale ora su tutti e due i canali, quindi la frase «Scegli cosa vuoi ricevere e come» (app/profile/settings/page.tsx:654) è vera.",
+      "cosa_resta": "Il trigger notify_favorite_price_drop (migrations/215) scrive ancora la riga 'promo' anche a chi l'ha spenta: non si vede né si conta né arriva in push, ma resta nella tabella.",
+      "serve_file_altrui": null,
+      "domanda": null
+    },
+    {
+      "id": "R17-002",
+      "chiave": "privacy-legale|chi annulla la cancellazione dell'account mentre gira il giro notturno viene cancellato lo stesso",
+      "esito": "riparato",
+      "commit": "bf72e3428",
+      "file": [
+        "lib/account/turno-della-cancellazione.ts",
+        "app/api/cron/process-deletions/route.ts",
+        "app/api/account/delete/route.ts",
+        "migrations/onda3_R17_1_il_turno_della_cancellazione_e_la_quarta_prova.sql",
+        "tests/sql/rls/onda3-r17-il-turno-della-cancellazione.test.sql",
+        "tests/unit/onda3-r17-002-il-turno-della-cancellazione.test.ts",
+        "tests/unit/api-cron-deletions.test.ts",
+        "tests/unit/minori-s03-cancellazioni.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r17-002-il-turno-della-cancellazione.test.ts tests/unit/api-cron-deletions.test.ts tests/unit/minori-s03-cancellazioni.test.ts --reporter=dot ; PGHOST=/tmp/pg-r17 PGPORT=5417 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -X -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/onda3-r17-il-turno-della-cancellazione.test.sql",
+      "non_vacuita": "Con le due rotte tornate a prima (git show bf72e3428 -- route.ts | git apply -R): 4 prove su 6 rosse (Anna che annulla durante cancellaAccount riceve 200 «Richiesta annullata.» invece di 409; annullata e rifatta viene cancellata con la richiesta di oggi; nessun turno preso alla partenza; database che non risponde e cancellazione partita lo stesso). La prova SQL senza la migrazione: colonna assente; con la sola colonna senza guardiano: 2 rossi (l'annullo passa col turno vivo, dalla rotta e dal browser).",
+      "prova": null,
+      "cosa_resta": "Vale dopo che Nicola applica migrations/onda3_R17_1_…: senza la colonna il giro torna da solo alla rilettura di prima (finestra ristretta ma non chiusa) e l'annullo funziona come prima. Il turno si prende sulla richiesta letta nella lista (deletion_requested_at = quella della RPC): chi annulla e richiede viene saltato. La cancellazione fatta dall'amministratore non prende il turno (è voluta, non c'entra la richiesta della persona).",
+      "serve_file_altrui": null,
+      "domanda": null
+    },
+    {
+      "id": "R17-003",
+      "chiave": "privacy-legale|chi cancella l'account da negozio o da fattorino lascia aperto il suo conto stripe collegato, e noi perdiamo il codice per chiuderlo",
+      "esito": "parziale",
+      "commit": "ea0977914",
+      "file": [
+        "lib/account/cancellazione.ts",
+        "tests/unit/onda3-r17-003-il-conto-stripe-da-chiudere.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r17-003-il-conto-stripe-da-chiudere.test.ts tests/unit/minori-s08-cancellazione-account.test.ts tests/unit/riparazione-r14-cancella-utente.test.ts --reporter=dot",
+      "non_vacuita": "Con cancellazione.ts tornato a prima: 2 prove su 4 rosse (nessun amministratore riceve il codice del conto; nessun avviso alla cancellazione ripetuta).",
+      "prova": null,
+      "cosa_resta": "Il codice non si perde più dal 5/11 (audit_logs prima del passo irreversibile). Adesso ogni amministratore riceve nella campanella (categoria system, link /admin/payouts, uno per conto e per amministratore) il codice acct_… e cosa fare. Il conto resta aperto: la chiusura è una scelta di Nicola (vedi domanda). La potatura notturna azzera audit_logs.metadata dopo 12 mesi, e con lui il codice (vedi serve_file_altrui).",
+      "serve_file_altrui": "lib/privacy/potature-ritenzione.ts, potatura 'audit_logs.metadata' (~righe 341-346): aggiungere .neq('action', 'account.cancellazione.conto_stripe_da_chiudere') prima di .not('metadata','is',null), così il codice del conto collegato da chiudere non sparisce dopo 12 mesi mentre il conto può essere ancora aperto (aggiornare l'informativa se elenca le eccezioni). Facoltativo: un elenco «Conti Stripe da chiudere» in app/admin/payouts/page.tsx che legga quelle righe.",
+      "domanda": "Quando un negozio o un fattorino cancella l'account, il suo conto Stripe collegato lo chiudiamo noi in automatico (accounts.del: Stripe lo accetta solo a saldo zero, e lo faremmo solo dopo che i suoi bonifici trattenuti sono tutti rilasciati), oppure resta a mano tua partendo dall'avviso che adesso ti arriva nella campanella?"
+    },
+    {
+      "id": "R17-004",
+      "chiave": "privacy-legale|la scadenza dei 90 giorni e la cancellazione dell'account non guardano la quarta colonna delle prove di consegna",
+      "esito": "riparato",
+      "commit": "2a0566e88",
+      "file": [
+        "lib/account/cancellazione.ts",
+        "migrations/onda3_R17_1_il_turno_della_cancellazione_e_la_quarta_prova.sql",
+        "tests/sql/rls/onda3-r17-la-quarta-prova-scade.test.sql",
+        "tests/unit/onda3-r17-004-la-quarta-prova-di-consegna.test.ts",
+        "tests/unit/cancellare-l-account-porta-via-anche-le-foto.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r17-004-la-quarta-prova-di-consegna.test.ts tests/unit/cancellare-l-account-porta-via-anche-le-foto.test.ts --reporter=dot ; psql -X -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/onda3-r17-la-quarta-prova-scade.test.sql (dopo apply.sh)",
+      "non_vacuita": "Con cancellazione.ts tornato a prima: 2 su 2 rosse (la firma resta in cod-proof; i tre elenchi di colonne non coincidono). Prova SQL col corpo della 135: 3 controlli su 4 rossi (firma non trovata, colonne non azzerate).",
+      "prova": null,
+      "cosa_resta": "La parte dei 90 giorni vale dopo che Nicola applica migrations/onda3_R17_1_…. Una prova confronta COLONNE_DELLE_PROVE_DI_CONSEGNA, COLONNE_PROVE del passo degli orfani e l'ultima foto_consegna_da_cancellare.",
+      "serve_file_altrui": null,
+      "domanda": null
+    },
+    {
+      "id": "R17-005",
+      "chiave": "privacy-legale|quando un negozio cancella l'account, logo, foto della vetrina e dei prodotti e storie restano nei secchi pubblici: la prova che gira per la voce delle foto dei resi, e il pezzo che quella voce non nomina",
+      "esito": "riparato",
+      "commit": "5b5f3c149",
+      "file": [
+        "lib/account/cancellazione.ts",
+        "tests/unit/onda3-r17-005-le-foto-del-negozio-nei-secchi-pubblici.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r17-005-le-foto-del-negozio-nei-secchi-pubblici.test.ts tests/unit/riparazione-r26-foto-dei-resi.test.ts tests/unit/riparazione-r15-backup-secchio-vuoto.test.ts tests/unit/onda3-r04-002-foto-del-reso-nel-magazzino-chiuso.test.tsx --reporter=dot",
+      "non_vacuita": "Con cancellazione.ts tornato a prima: 4 su 4 rosse (logo, vetrina, prodotti e storie restano; il guardiano trova stories e products fuori elenco).",
+      "prova": null,
+      "cosa_resta": "Si svuota l'intera cartella <utente>/ in products e stories (CARTELLE_PERSONALI_NEI_SECCHI_PUBBLICI con cartella ''), la cartella home/ dello staff e quelle degli altri restano. Un magazzino assente («Bucket not found», per esempio stories se la 035 mancasse) non ferma più la cancellazione; ogni altro errore sì. Non aggiunti a SECCHI_CON_FILE_PERSONALI apposta: la copia notturna (scripts/backup-db.sh) usa quell'elenco per distinguere i secchi che l'app svuota interi. Le immagini dei prodotti di un negozio cancellato spariscono anche dallo storico ordini dei clienti (immagine rotta): è il prezzo della cancellazione.",
+      "serve_file_altrui": null,
+      "domanda": null
+    },
+    {
+      "id": "R17-006",
+      "chiave": "qa-flussi|chi spegne gli aggiornamenti d'ordine non riceve neanche gli avvisi di abbonamento, sponsorizzazione, premi e l'sos dei rider, perché stanno nella categoria «order»",
+      "esito": "parziale",
+      "commit": "bb5811471",
+      "file": [
+        "lib/stripe/webhook/abbonamenti.ts",
+        "tests/unit/onda3-r17-006-gli-avvisi-dell-abbonamento-sono-di-servizio.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r17-006-gli-avvisi-dell-abbonamento-sono-di-servizio.test.ts --reporter=dot",
+      "non_vacuita": "Con abbonamenti.ts tornato a prima: 4 su 4 rosse (gli avvisi abbonamento attivo, pagamento non riuscito, servizi non pagati nascono con category 'order').",
+      "prova": null,
+      "cosa_resta": "Fatti i miei: i quattro avvisi dell'abbonamento (attivo, due abbonamenti, pagamento non riuscito, servizi non pagati) sono 'system'. L'SOS arriva già in push diretto (app/api/rider/sos/avvisa) a prescindere dalle preferenze; resta 'order' la sua copia nel pannello (trigger 037). Restano in 'order' sponsorizzazione attiva, servizi attivi/doppi, premio invito e achievement (vedi serve_file_altrui).",
+      "serve_file_altrui": "1) lib/stripe/webhook/sponsorizzati.ts:159 category: 'order' -> 'system' («Sponsorizzazione attiva»). 2) lib/stripe/webhook/servizi.ts:93 e :136 category: 'order' -> 'system' («Hai due abbonamenti ai servizi», «Abbonamento … attivo»). 3) Una migrazione (quando i nomi lo permettono): CREATE OR REPLACE delle tre funzioni con category 'system' nell'INSERT INTO public.notifications (user_id, title, body, link, category): reward_referrer_on_delivery (corpo ultimo in migrations/215_minori_s04_database.sql:~527-565, «Premio invito ricevuto»), unlock_achievement (migrations/030_achievements_giftcards_subscriptions_sponsored.sql:~77, «Achievement sbloccato»), notify_admins_on_sos (migrations/037_rider_sos_admin_dashboard.sql:42-60). Dopo, components/hooks/useNotificationsCount.ts:14-19 potrà decidere se spegnere anche 'order' nel campanello per chi spegne gli aggiornamenti d'ordine (scelta di prodotto).",
+      "domanda": null
+    },
+    {
+      "id": "R17-007",
+      "chiave": "qa-flussi|nel cron delle notifiche restano altri codici di sessione nei commenti, come quello appena tolto",
+      "esito": "riparato",
+      "commit": "e7e8503e9",
+      "file": [
+        "app/api/cron/send-push/route.ts",
+        "tests/unit/onda3-r17-007-il-cron-delle-notifiche-senza-codici.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r17-007-il-cron-delle-notifiche-senza-codici.test.ts tests/unit/riparazione-r02-commento-senza-id.test.ts --reporter=dot ; grep -n \"R[0-9]\\|#[0-9]\" app/api/cron/send-push/route.ts",
+      "non_vacuita": "Con route.ts tornato a prima: 5 su 5 rosse (R28-006, R26-003, R03-016·R03-015·R08-009, R076, R009, #245, 🟠-10 trovati).",
+      "prova": null,
+      "cosa_resta": "Solo commenti: nessun comportamento cambiato (22 file di prova sul cron delle push verdi).",
+      "serve_file_altrui": null,
+      "domanda": null
+    },
+    {
+      "id": "R17-008",
+      "chiave": "rls-database|senza la migrazione 999b la stessa ora della visita si dà a due attività",
+      "esito": "scelta_di_nicola",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "bash tests/sql/harness/999b-il-giorno-della-visita-di-sdg.sh",
+      "non_vacuita": "non serve: nessuna modifica",
+      "prova": "lib/agenzia/preventivo-col-codice.ts:178-181 (colonna visita_il assente: si accetta senza salvare il giorno) e :275 (l'avviso a Nicola dice già «ATTENZIONE, il giorno NON è salvato nel database (manca la migrazione 999b), segnalo a mano a SDG»). L'unicità dell'ora la può dare solo l'indice unico della 999b: nessuna riparazione di codice senza la colonna.",
+      "cosa_resta": "Applicare migrations/999b_il_giorno_della_visita_di_sdg.sql sul database vero (scelta voluta del registro: «Nicola applica la 999b»).",
+      "serve_file_altrui": null,
+      "domanda": "Applichi la migrazione 999b_il_giorno_della_visita_di_sdg.sql con «Migrazioni a mano»? Senza, la stessa ora della visita di SDG si può dare a due attività, e te ne accorgi solo leggendo l'avviso."
+    },
+    {
+      "id": "R17-009",
+      "chiave": "sicurezza-auth|sette rotte di negozio e fattorino leggono il profilo dal cookie invece che dal gettone: chi entra solo col gettone riceve «profilo non trovato»",
+      "esito": "riparato",
+      "commit": "135c40610",
+      "file": [
+        "app/api/seller/orders/[id]/label/route.ts",
+        "app/api/stripe/connect/login/route.ts",
+        "app/api/stripe/connect/onboarding/route.ts",
+        "app/api/stripe/connect/refresh-status/route.ts",
+        "app/api/stripe/connect/rider-onboarding/route.ts",
+        "app/api/seller/subscription/checkout/route.ts",
+        "app/api/seller/subscription/portal/route.ts",
+        "app/api/sponsored/checkout/route.ts",
+        "tests/unit/onda3-r17-009-chi-entra-col-gettone-trova-il-profilo.test.ts",
+        "tests/unit/al-lancio-carta-abbonamento-e-codici-sconto-restano-spenti-anche-con-le-chiavi.test.ts",
+        "tests/unit/minori-s01-collegamento-stripe.test.ts",
+        "tests/unit/minori-s06-portale-abbonamento.test.ts",
+        "tests/unit/riparazione-onda2-r05-009-freno-del-conto-di-prova.test.ts",
+        "tests/unit/riparazione-r05-portale-senza-abbonamento.test.ts",
+        "tests/unit/riparazione-r10-abbonamento-dopo-il-primo-incasso.test.ts",
+        "tests/unit/riparazione-r10-abbonamento-doppio.test.ts",
+        "tests/unit/riparazione-r10-un-prezzo-abbonamento.test.tsx",
+        "tests/unit/riparazione-r11-rotte-stripe-connect.test.ts",
+        "tests/unit/riparazione-r16-etichetta-consegna.test.ts",
+        "tests/unit/riparazione-r25-stripe-anteprima-conto-di-prova.test.ts",
+        "tests/unit/riparazione-r33-abbonamento-due-schede.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r17-009-chi-entra-col-gettone-trova-il-profilo.test.ts --reporter=dot",
+      "non_vacuita": "Con le otto rotte tornate a prima (git show 135c40610 -- app/ | git apply -R): 8 su 8 rosse (col solo gettone «Profilo non trovato», «Area riservata ai venditori», «Prodotto non valido», «Ordine non trovato»). La prova usa il portiere VERO sulla strada del gettone.",
+      "prova": null,
+      "cosa_resta": "lib/api/middleware.ts non è cambiato: dava già supaUtente. Le prove esistenti che fingono il portiere ora passano anche supaUtente (lo stesso finto di getServerSupabase).",
+      "serve_file_altrui": null,
+      "domanda": null
+    },
+    {
+      "id": "R17-010",
+      "chiave": "stati-ui|il negozio legge che la commissione dei ritiri al banco gliela chiediamo noi, non che la scaliamo dal bonifico del lunedì",
+      "esito": "riparato",
+      "commit": "c847069e3",
+      "file": [
+        "app/seller/earnings/page.tsx",
+        "tests/unit/onda3-r17-010-la-commissione-dei-ritiri-dal-bonifico.test.tsx"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r17-010-la-commissione-dei-ritiri-dal-bonifico.test.tsx tests/unit/onda3-r05-007-storico-netto-dopo-storni.test.tsx --reporter=dot",
+      "non_vacuita": "Con page.tsx tornato a prima: 2 su 2 rosse (la frase dice «te la chiediamo noi» e non dice di quale periodo sono le cifre).",
+      "prova": null,
+      "cosa_resta": "La frase ora dice «Negli ultimi N giorni / In tutto lo storico, incassati da te al banco … La commissione MyCity su questi ritiri, X, non devi versarla tu: la togliamo dal bonifico del lunedì, e se il bonifico non basta il resto va nella fattura del mese» (regola di lib/ritiro-in-negozio.ts e Admin → Bonifici). Non aggiunta una cifra «da togliere il prossimo lunedì»: andrebbe calcolata con gli stessi cancelli di Admin (reclami, rimborsi), che stanno in un file non mio.",
+      "serve_file_altrui": null,
+      "domanda": null
+    },
+    {
+      "id": "R17-011",
+      "chiave": "stati-ui|creando una storia il negoziante non vede la foto scelta, solo il nome del file e il peso",
+      "esito": "riparato",
+      "commit": "7abebe688",
+      "file": [
+        "app/seller/stories/page.tsx",
+        "tests/unit/onda3-r17-011-la-storia-mostra-la-foto-scelta.test.tsx"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r17-011-la-storia-mostra-la-foto-scelta.test.tsx tests/unit/riparazione-r16-storie-doppio-clic.test.tsx --reporter=dot",
+      "non_vacuita": "Con page.tsx tornato a prima: 4 su 4 rosse (nessuna miniatura; nessun createObjectURL/revokeObjectURL; riaperta la finestra la scelta restava).",
+      "prova": null,
+      "cosa_resta": "Miniatura 3:4 object-cover accanto al nome e al peso, da URL.createObjectURL, revocata a ogni cambio foto, alla chiusura della finestra (che ora azzera la scelta) e all'uscita dalla pagina. components/seller/SellerShell.tsx non toccato: la voce «Storie» sempre nel menu era contesto, non un difetto da riparare qui.",
+      "serve_file_altrui": null,
+      "domanda": null
+    }
+  ],
+  "nuovi_difetti_visti": [
+    "scripts/backup-db.sh (~righe 399-413): il commento e la regola dicono che l'app non svuota mai products e stories. Da R17-005 la cancellazione di un account toglie la cartella <utente>/ in quei due secchi: products non si svuota mai intero (c'è home/ dello staff), ma stories sì, se l'ultimo negozio con storie cancella l'account; quella notte la copia andrebbe rossa per un motivo legittimo.",
+    "lib/privacy/potature-ritenzione.ts: dopo 12 mesi azzera audit_logs.metadata anche per 'account.cancellazione.conto_stripe_da_chiudere', l'unico posto dove resta il codice del conto collegato da chiudere (dettaglio in R17-003 serve_file_altrui).",
+    "components/seller/SellerShell.tsx:141-151: il campanello del negozio toglie promo e newsletter spente ma non i gruppi spenti (notif_groups=false), mentre il campanello del sito (components/hooks/useNotificationsCount.ts) li toglie.",
+    "lib/stripe/webhook/abbonamenti.ts: i titoli degli avvisi hanno ancora le faccine (⚠️, ✅) che R06-010 chiedeva di togliere (serve_file_altrui di R06-010); non toccati qui perché non sono voci di R17.",
+    "tests/unit/riparazione-r10-un-prezzo-abbonamento.test.tsx:15 e :50: due errori eslint no-explicit-any già presenti sulla base (non introdotti da R17)."
+  ],
+  "non_verificato": [
+    "Le migrazioni non sono applicate sul database vero (vietato da qui): R17-002 e la parte dei 90 giorni di R17-004 valgono solo dopo che Nicola applica migrations/onda3_R17_1_…; prima il codice ripiega da solo sul comportamento di prima.",
+    "Il messaggio esatto di Supabase Storage per un secchio assente («Bucket not found») è quello che conosco dalla libreria: non provato contro il servizio vero.",
+    "tsc completo non eseguito (vietato): controllati con un tsconfig ristretto ai file cambiati e alle loro prove; gli unici errori sono in lib/analytics/events.ts (gtag, dichiarazione globale fuori dal sottoinsieme), non miei."
+  ]
+}

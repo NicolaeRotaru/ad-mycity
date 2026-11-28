@@ -1,0 +1,322 @@
+{
+ "sessione": "cucitura-C",
+ "worktree": "/home/user/mycity/.claude/worktrees/agent-abab1ac97cc7df85a",
+ "ramo": "claude/onda3-cucitura-C",
+ "testa": "bc8aad2005d08e124300a6e3615bb7024d00dcdd",
+ "voci": [
+  {
+   "id": "R01-009",
+   "chiave": "deploy-sre|la notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi",
+   "esito": "rimandata_giro3",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Tutti i punti sono in file del giro 3 (app/api/orders/cod/route.ts, lib/stripe/webhook/ordini.ts); lib/push/subito.ts (mandaSubitoLaPushDelNuovoOrdine(supa, orderIds), non lancia mai) esiste già. Cambio esatto, in UN commit: 1) app/api/orders/cod/route.ts, subito dopo l'insert delle campanelle «Nuovo ordine!» (oggi righe ~1906-1928, `const campanelle = comunicazioni.flatMap(...)` e `admin.from('notifications').insert(campanelle)`): `if (comunicazioni.length > 0) await mandaSubitoLaPushDelNuovoOrdine(admin, comunicazioni.map((c) => c.orderId));` con `import { mandaSubitoLaPushDelNuovoOrdine } from '@/lib/push/subito';` (attenzione: la variabile oggi si chiama `comunicazioni`, non `creati` come nella nota di cucitura A); 2) lib/stripe/webhook/ordini.ts, dopo `const nuovi = createdOrderIds.filter((c) => daAvvisare.has(c.orderId));` (riga ~372) e dentro il dopo-risposta: `if (nuovi.length > 0) await mandaSubitoLaPushDelNuovoOrdine(admin, nuovi.map((c) => c.orderId));` (solo gli ordini nati in questo giro); 3) app/api/cron/send-push/route.ts righe 12 e 28: togliere «che oggi nessuna rotta chiama» / «ma nessuna rotta lo chiama ancora» e scrivere che il nuovo ordine manda la push subito e il giro resta la rete di sicurezza (lo pretende tests/unit/riparazione-r18-commento-push-nuovo-ordine.test.ts appena c'è un chiamante); più una prova sulla rotta dei contanti che controlli la chiamata con gli id degli ordini. La cadenza del giro in vercel.json resta una scelta di costo (domanda).",
+   "domanda": "In attesa della cucitura, vuoi il giro delle push ogni minuto (vercel.json «* * * * *» invece di «*/5»)? 1.440 chiamate al giorno invece di 288; vale solo quando LAVORI_A_ORARIO è «accesi»."
+  },
+  {
+   "id": "R02-006",
+   "chiave": "privacy-legale|i nomi di sedici account cancellati restano nel registro delle azioni",
+   "esito": "fuori_dal_codice",
+   "commit": "add2e8989",
+   "file": [
+    "lib/account/cancellazione.ts",
+    "tests/unit/onda3-cucitura-r02-006-il-registro-perde-nome-e-motivo.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r02-006-il-registro-perde-nome-e-motivo.test.ts --reporter=dot",
+   "non_vacuita": "Con lib/account/cancellazione.ts riportato a adbabaed0: 3 prove rosse su 3 (togliINomiDalRegistro non esiste, la cancellazione non legge audit_logs/activity_events). Le 58 prove che importano la cancellazione restano verdi.",
+   "cosa_resta": "Fatto nel codice: cancellaAccount chiama togliINomiDalRegistro, che toglie `name` e `reason` dal metadata delle righe di audit_logs e activity_events con target_table='profiles' e target_id=<utente> (una scrittura per riga, condizionata a `metadata` ancora uguale a quello letto; il resto della riga resta). Non ferma la cancellazione: target_id è testo e la riga si può ripulire anche dopo. Fuori dal codice: le 20 righe vecchie (16 account già cancellati) col nome nel database vero, con le istruzioni del giro 1 (SELECT count poi UPDATE … SET metadata = metadata - 'name' - 'reason' su audit_logs e activity_events WHERE target_table='profiles' AND target_id non più in auth.users), oppure la potatura con CANCELLAZIONI_A_ORARIO accese; e il file orfano nel contenitore products. Non verificato contro PostgREST vero: il filtro `.eq('metadata', JSON)` su una colonna jsonb (l'uguaglianza jsonb per valore è verificata in Postgres 16 locale).",
+   "domanda": ""
+  },
+  {
+   "id": "R04-001",
+   "chiave": "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+   "esito": "parziale",
+   "commit": "c0a9f76ed",
+   "file": [
+    "components/seller/ProductForm.tsx",
+    "lib/products/salvataggio-tracciato.ts",
+    "tests/unit/onda3-cucitura-r04-001-la-bozza-che-si-pubblica-sceglie-la-sottocategoria.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r04-001-la-bozza-che-si-pubblica-sceglie-la-sottocategoria.test.tsx --reporter=dot",
+   "non_vacuita": "Con i due file di produzione riportati a adbabaed0: 3 rosse su 8 (la porta mette in vendita la bozza sulla sola radice e lascia spostare un prodotto in vendita sulla radice; il modulo in modifica salva la bozza pubblicata). Le 5 controprove restano verdi.",
+   "cosa_resta": "Fatto: il modulo in modifica chiede la sottocategoria quando una bozza passa a pubblicata (bozzaCheSiPubblica), con la stessa frase SCEGLI_LA_SOTTOCATEGORIA; la porta del server (controllaCheSiPossaVendere in lib/products/salvataggio-tracciato.ts, usata da «Attiva» nell'elenco e dal modulo) rifiuta con SCEGLI_LA_SOTTOCATEGORIA una bozza sulla sola radice «Alimentari» che va in vendita e un prodotto in vendita spostato sulla radice. Resta nel codice: le proposte dell'assistente (app/api/ai/catalog-apply, catalog-apply-bulk, catalog-batch/apply) passano da daCompletareDopoLaModifica/cosaMancaDopoLaModifica (lib/products/prontoPerLaVendita.ts), non dalla porta: lì «mettilo in vendita» su una bozza sulla radice passa ancora. Metterci la regola rompe la prova «la stessa regola, sulla scheda e sul server» (dalla-chat-un-alimento-non-va-in-vendita-senza-i-controlli-del-modulo) perché la scheda della chat (SchedaDellaChat, avvisoSullaPubblicazione) conosce solo lo slug della categoria di primo livello: va prima portato nella scheda l'id della categoria (o un segno «sulla sola radice») e poi la stessa voce in daCompletareDopoLaModifica e in avvisoSullaPubblicazione. Al lancio l'assistente dei negozi è spento (AI_NEGOZI_ACCESA). «Altro» e «Freezer» sono la domanda.",
+   "domanda": "«Altro» su un prodotto escluso dal recesso: oggi il reso nasce con la nota per il negozio. Va rifiutato quando la nota parla di ripensamento (col rischio di rifiutare un difetto vero descritto male)? E «Freezer» resta fuori dai freschi?"
+  },
+  {
+   "id": "R06-005",
+   "chiave": "api-backend|il cron degli ordini scaduti ricopia la logica di annullo invece di usare annullaerimborsa",
+   "esito": "rimandata_giro3",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Tocca lib/ordini/annulla.ts (giro 3) oltre a app/api/cron/expire-stale-orders/route.ts: far passare dal giro degli scaduti la presa NEW→CANCELED (oggi :264-280), la rimessa in coda se Stripe cade (:376-381), il ripristino della merce e le campanelle da annullaERimborsa, insegnando ad annullaERimborsa a rimettere in coda un ordine dopo un rimborso caduto e a rimandare gli avvisi a fine giro (R04-018); con le 23 prove del giro e quelle dei rimborsi, in un lavoro a parte, quando annulla.ts è libero. Lì va anche il conteggio dell'annullo per le statistiche (CUC R13-006).",
+   "domanda": ""
+  },
+  {
+   "id": "R06-010",
+   "chiave": "microcopy|nella campanella metà degli avvisi comincia con una faccina e metà no",
+   "esito": "rimandata_giro3",
+   "commit": "6e4771fdb",
+   "file": [
+    "app/api/admin/users/[id]/moderate/route.ts",
+    "app/api/returns/[id]/avanza/route.ts",
+    "app/api/returns/[id]/decide/route.ts",
+    "migrations/onda3_C3_1_il_sos_del_fattorino_senza_faccina.sql",
+    "tests/unit/onda3-cucitura-r06-010-campanelle-senza-faccine.test.ts",
+    "tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r06-010-campanelle-senza-faccine.test.ts tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts --reporter=dot",
+   "non_vacuita": "Con le tre rotte riportate a adbabaed0 e senza la migrazione: 5 rosse su 5 nella prova nuova (faccine nelle tre rotte, il grilletto del SOS scrive «🆘 SOS RIDER»). La guardia di tutto il sito, coi tre file tolti dall'elenco d'attesa, è rossa senza la modifica. Migrazione applicata su Postgres 16 locale (287 su 287) e riapplicata (idempotente): un SOS scrive «SOS RIDER | Un fattorino ha attivato il SOS. Verifica subito.» e anon resta senza EXECUTE.",
+   "cosa_resta": "Fatto: tolte le faccine dai titoli della moderazione (10), del reso che avanza o si decide (8, compresi «✓ Reso approvato»/«✕ Reso rifiutato» e «↩ Il cliente ha ritirato…»), e il grilletto del database notify_admins_on_sos (CREATE OR REPLACE nella migrazione provvisoria onda3_C3_1, «SOS RIDER» come la push della rotta). I gestori Stripe sono in CUC-R13-025. Restano nei file del giro 3 (elenco ASPETTANO_IL_GIRO2 della guardia): app/api/returns/create/route.ts :304 :312 :333 («↩️ Nuova richiesta di reso…»), lib/stripe/payout.ts (⚠️ ×13, 💶 ×2: :546 :608 :674 :938 :955 :1190 :2361 :2362 :2468 :2596 :3030 :3133 :3247 :3303 :3369), lib/stripe/webhook/fascia-al-pagamento.ts :108 :136 :152 :200 (⚠️, 💶), lib/stripe/webhook/ordini.ts :316 («⚠️ Ordine fantasma da ripulire a mano»): togliere la faccina iniziale, aggiornare le prove che le fissano (onda3-r14-007-storno-pieno-dopo-la-contestazione-parziale-vinta :94 «⚠️ Quota del negozio da recuperare a mano», l-avviso-del-bonifico-resta-utile-dopo-la-cancellazione, l-avviso-del-bonifico-non-scritto-non-lascia-un-rimborso-registrato, riparazione-onda2-r03-002-posta-rimandata-rimborso-e-buono, onda3-r03-006-la-quota-gia-tolta-non-si-toglie-due-volte) e togliere i file dall'elenco. app/api/orders/cod/route.ts non ha più titoli con faccina: può uscire dall'elenco anche subito. La migrazione va rinumerata dalla regia (il nome provvisorio fa diventare rossa migrations-integrity, come previsto).",
+   "domanda": ""
+  },
+  {
+   "id": "R08-011",
+   "chiave": "sicurezza-auth|col captcha acceso su supabase il cambio password fallirebbe sempre, con l'errore letto come «password non corretta»",
+   "esito": "riparato",
+   "commit": "00df223ae",
+   "file": [
+    "app/profile/settings/page.tsx",
+    "tests/unit/onda3-cucitura-r08-011-cambio-password-col-captcha.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r08-011-cambio-password-col-captcha.test.tsx tests/unit/riparazione-r02-cambio-password-pagina.test.tsx --reporter=dot",
+   "non_vacuita": "Con app/profile/settings/page.tsx riportato a adbabaed0: 3 rosse su 3 (nessun riquadro anti-robot nel modulo, il cambio parte senza gettone, nessun gettone nuovo dopo il tentativo). La prova di R02-012 (corpo senza captchaToken quando la chiave manca) resta verde.",
+   "cosa_resta": "",
+   "domanda": ""
+  },
+  {
+   "id": "R10-004",
+   "chiave": "microcopy|la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure",
+   "esito": "rimandata_giro3",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "app/checkout/page.tsx (giro 3), riga 1666: label=\"Note per il rider (opzionale)\" → label=\"Note per il fattorino (opzionale)\". Le sette pagine del cliente sono già fatte. I testi legali (Termini, privacy, lib/legal/promessa-cliente-assente.ts:241, :248, :263-265) sono la domanda.",
+   "domanda": "Nei Termini, nella privacy e nel §6 del cliente assente (lib/legal/promessa-cliente-assente.ts:241, :248, :263-265) «Rider» resta il termine contrattuale, oppure si scrive «fattorino» anche lì (cambia la versione dei Termini)?"
+  },
+  {
+   "id": "R10-006",
+   "chiave": "qa-flussi|l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo",
+   "esito": "rimandata_giro3",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "app/checkout/page.tsx (giro 3), riga 335: `return adesso != null && Math.abs(adesso - it.price) >= 0.01;` → `return adesso != null && prezzoCambiato(it.price, adesso);` con `import { prezzoCambiato } from '@/lib/ordini/prezzo-cambiato';` (il carrello, app/cart/page.tsx:457, lo usa già). Prova: cassa con riga salvata a 1,12 € e prezzo di oggi 1,13 € → compare l'avviso «il prezzo è cambiato».",
+   "domanda": ""
+  },
+  {
+   "id": "R10-007",
+   "chiave": "qa-flussi|il reso di un solo articolo: il cliente vede il prezzo pieno della riga, il negozio si vede proporre la riga meno la sua parte di sconto",
+   "esito": "rimandata_giro3",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "app/orders/[id]/return/page.tsx (giro 3), righe di oggi: riga 12 `import { haUnaParteInContanti, rigaResaCents } from '@/lib/rimborsi/regole-del-rimborso';`; riga 100, nella select dell'ordine, `discount_amount, ` dopo `wallet_applied_cents, `; riga 471 al posto di `formatPrice(Number(riga.unit_price ?? 0) * Number(riga.quantity ?? 1))` scrivere `formatPrice((rigaResaCents(righe, riga.id, Math.round(Number(order?.discount_amount ?? 0) * 100)) ?? Math.round(Number(riga.unit_price ?? 0) * Number(riga.quantity ?? 1) * 100)) / 100)`. Prova: righe da 10 € e 20 €, discount_amount 6 → accanto alla riga da 10 € compare 8,00 €.",
+   "domanda": ""
+  },
+  {
+   "id": "R11-001",
+   "chiave": "architettura|la regola che vieta i tipi «qualunque» non è accesa: 46 sono passati, e 40 permessi di saltare il controllo non saltano niente",
+   "esito": "rimandata_giro3",
+   "commit": "d9e046491",
+   "file": [
+    ".eslintrc.json",
+    "lib/analytics/server.ts",
+    "tests/unit/onda3-r13-024-il-si-alle-statistiche-scade.test.ts",
+    "tests/unit/riparazione-onda2-r09-001-any-e-permessi-morti.test.ts",
+    "tests/unit/onda3-cucitura-r11-001-niente-any-nelle-statistiche-del-server.test.ts",
+    "tests/unit/onda3-cucitura-r11-001-niente-any-in-sei-file.test.ts",
+    "tests/unit/riparazione-r05-regola-tipi-qualunque.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r11-001-niente-any-nelle-statistiche-del-server.test.ts tests/unit/riparazione-onda2-r09-001-any-e-permessi-morti.test.ts tests/unit/onda3-r13-024-il-si-alle-statistiche-scade.test.ts tests/unit/onda3-cucitura-r11-001-niente-any-in-sei-file.test.ts tests/unit/riparazione-r05-regola-tipi-qualunque.test.ts --reporter=dot",
+   "non_vacuita": "Con lib/analytics/server.ts e .eslintrc.json riportati a adbabaed0: 3 rosse su 3 (un any nel file, il file ancora nell'elenco ad avviso, la firma non è Pick<SupabaseClient, 'from'>).",
+   "cosa_resta": "Fatto: analyticsConsentita prende `Pick<SupabaseClient, 'from'>`, lib/analytics/server.ts è uscito dall'override ad avviso di .eslintrc.json (lì un any nuovo è un errore), ANY_RIMASTI_AL_PIU da 2 a 1. Resta nel giro 3: app/orders/[id]/return/page.tsx:86 `useState<any>(null)` → il tipo della riga letta alla riga 100 (id, total_price, delivered_at, created_at, delivery_status, payment_method, stripe_payment_intent, wallet_applied_cents, order_items[] con id, quantity, unit_price, product_name, variant_label, products{name}); poi togliere l'override intero (overrides[1]) da .eslintrc.json, ANY_RIMASTI_AL_PIU = 0 e il file aggiunto a RIPULITI, e aggiornare l'attesa di onda3-cucitura-r11-001 (elenco ad avviso vuoto).",
+   "domanda": ""
+  },
+  {
+   "id": "R12-002",
+   "chiave": "architettura|la funzione della spedizione in centesimi accetta ancora i sette ingressi che non servono",
+   "esito": "riparato",
+   "commit": "8d7cc7655",
+   "file": [
+    "lib/shipping.ts",
+    "lib/ordini/prezzi.ts",
+    "tests/unit/onda3-cucitura-r12-002-spedizione-senza-ingressi.test.ts",
+    "tests/unit/shipping.test.ts",
+    "tests/unit/una-sola-regola-per-la-spedizione.test.ts",
+    "tests/unit/il-carrello-condiviso-non-perde-il-negozio.test.ts",
+    "tests/unit/soldi-storni-sconti-e-compensi.test.ts",
+    "tests/unit/riparazione-r01-carrello-arrotondamento.test.ts",
+    "tests/unit/riparazione-r02-carrello-consegna-mutanti.test.ts",
+    "tests/unit/riparazione-r03-carrello-consegna.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r12-002-spedizione-senza-ingressi.test.ts tests/unit/shipping.test.ts tests/unit/riparazione-r03-carrello-consegna.test.ts --reporter=dot",
+   "non_vacuita": "Con lib/shipping.ts e lib/ordini/prezzi.ts riportati a adbabaed0: 2 rosse su 3 (shippingCentsFor dichiara un parametro; IngressiSpedizione c'è e prezzi.ts le passa un oggetto). La prova della spedizione a distanza di riparazione-r03-carrello-consegna resta non vuota: la finta legge spesa e coordinate dal prezziDelCarrello che la chiama, e la controprova «la spedizione finta deve valere qualcosa» è verde. tsc mirato (lib, cassa, carrello, due rotte, prove) pulito; 81 file di prova che importano i due moduli verdi.",
+   "cosa_resta": "Facoltativo, non parte del difetto: IngressiPrezzo tiene coordinateNegozio/consegnaLat/consegnaLng che il conto non legge più; si possono togliere quando app/cart/page.tsx, app/api/orders/cod/route.ts e app/api/stripe/checkout/route.ts (giro 3) smettono di passarli.",
+   "domanda": ""
+  },
+  {
+   "id": "R12-008",
+   "chiave": "qa-flussi|la cassa accetta ordini senza limite nella stessa fascia oraria, mentre il tetto deciso è 5",
+   "esito": "rimandata_giro3",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Il cuore è sulla base (409 «fascia piena» dalle due rotte, lucchetto 999s). La fascia piena spenta in cassa prima del clic passa da app/checkout/page.tsx (giro 3), che è l'unico posto che conosce cliente e indirizzo e che monta il selettore: senza di lui un selettore o una rotta nuova resterebbero codice morto, quindi non li ho scritti. Cambio esatto, insieme: 1) rotta in sola lettura app/api/consegna/fasce-piene/route.ts (utente dalla sessione, indirizzo e CAP dalla query; per ogni fascia ammessa di oggi e domani `giriNellaFascia` di lib/ordini/giri-della-fascia.ts con porta = {cliente, indirizzo, cap}; piena se `!mio && altri + 1 > ORDINI_PER_FASCIA`, la stessa regola di rifiutoPerFasciaPiena; una lettura caduta = nessuna piena); 2) components/checkout/DeliverySlotPicker.tsx: prop `piene?: readonly string[]`, quelle fasce disabilitate con «Fascia piena» ed escluse dalla scelta automatica della prima fascia; 3) lib/quando-arriva.ts: parametro `piene` in consegnaScelta (la fascia scelta piena sposta alla prima libera, come una fascia scaduta); 4) app/checkout/page.tsx: chiedere la rotta col cliente e l'indirizzo della cassa e passare `piene` al selettore e a consegnaScelta. Il tetto modificabile dal pannello vuole una migrazione (riga di impostazioni letta dal trigger 999s e da rifiutoPerFasciaPiena): finché non c'è, ORDINI_PER_FASCIA e il 5 del trigger cambiano insieme.",
+   "domanda": "Le pagine della carta ancora da pagare non contano come giri e il webhook non ricontrolla il tetto: si contano le pagine Stripe aperte come giri prenotati, o al webhook si rimborsa quando la fascia si è riempita nel frattempo? (Al lancio la carta è spenta, quindi oggi non succede.)"
+  },
+  {
+   "id": "R12-009",
+   "chiave": "qa-flussi|gli orari dei negozi non conoscono i festivi: a natale e al patrono la cassa vende consegne come in un giorno qualunque",
+   "esito": "rimandata_giro3",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Il filtro «Aperti ora» della vetrina si calcola nel browser in app/stores/page.tsx (giro 3), riga 270-272, e la stessa risposta va alla scheda («Aperto ora»): `ordinati.filter((s) => isOpenNow(((s.store_hours ?? {}) as StoreHours)[todayKey], oraDellaResa))` → `ordinati.filter((s) => !chiusoIlGiorno(s.store_hours, oraDellaResa) && isOpenNow(((s.store_hours ?? {}) as StoreHours)[todayKey], oraDellaResa))` con `chiusoIlGiorno` da '@/lib/store-hours' (esiste già e legge store_hours.chiusure); prova: negozio con orari del mercoledì e chiusure ['2026-05-27'] → mercoledì 27/5 alle 10 non è fra gli aperti e la scheda non dice «Aperto ora». Nessuna migrazione serve: la gemella SQL negozi_aperti_adesso (migrazione 231) non la chiama nessuna rotta né pagina (solo il commento in lib/store-hours.ts:41). Quali festivi chiudono da soli è la domanda.",
+   "domanda": "Nei festivi i negozi si considerano chiusi da soli, e quali: i nazionali (1/1, 6/1, Pasqua e Pasquetta, 25/4, 1/5, 2/6, 15/8, 1/11, 8/12, 25/12, 26/12) e Sant'Antonino (4/7)? Un negozio può scegliere di restare aperto? Oppure ogni negozio scrive i suoi giorni chiusi (store_hours.chiusure, già nell'editor)? Per Natale 2026: Pane Quotidiano è chiuso il 25 e il 26/12?"
+  },
+  {
+   "id": "R13-001",
+   "chiave": "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Nessuna modifica: il conto dipende dalla scelta. Oggi non tocca nessuno (codici spenti, CODICI_SCONTO_IN_CASSA=false e nel database; sconto ritiro a 0). Se Nicola sceglie (a): lib/stripe/payout.ts versa la quota dello sconto dal saldo della piattaforma e computeOrderSplit (lib/stripe/client.ts) prende come base totale + couponPortionCents (file del giro 3: lib/stripe/client.ts, lib/stripe/payout.ts, lib/stripe/webhook/ordini.ts, app/api/orders/cod/route.ts).",
+   "domanda": "Chi paga i codici sconto di MyCity? (a) MyCity: il negozio incassa il 90% del prezzo pieno (20 € di pane con 5 € di codice → 18 €), la quota dello sconto esce dal saldo di MyCity; (b) il negozio: va scritto in Guadagni, Aiuto e Termini prima di riaccendere i codici. Raccomandazione del radiografo: (a). Vale anche per lo sconto del ritiro, se un giorno sale sopra lo 0%."
+  },
+  {
+   "id": "R13-006",
+   "chiave": "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+   "esito": "rimandata_giro3",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "La strada principale dell'annullo e del rifiuto è lib/ordini/annulla.ts (giro 3), e il giro degli scaduti deve passare da lì (CUC R06-005): scrivere il conteggio solo nel cron vorrebbe dire rifarlo dopo. Cambio, insieme: in lib/analytics/server.ts `contaRimborso({ orderId, buyerId, rimborsoCents, totale, consensoAnalytics, gaClientId? })` col cancello del consenso (analyticsConsentita, come contaAcquisto), PostHog «order_refunded» (solo con POSTHOG_ACCESO e la chiave) e GA4 «refund» col transaction_id dell'ordine solo se c'è il client_id del browser (oggi il server non lo conserva per gli ordini: senza, verso Google non parte niente, regola R166); chiamarlo da annullaERimborsa dopo il rimborso riuscito, dal webhook dei rimborsi (lib/stripe/webhook/rimborsi.ts, rimborso dal cruscotto) e dal rimborso del reso. Oggi non tocca nessuno: PostHog spento (POSTHOG_ACCESO=false) e GA senza chiavi.",
+   "domanda": ""
+  },
+  {
+   "id": "R13-008",
+   "chiave": "deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+   "esito": "rimandata_giro3",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Il tasto deve fermare tutte e due le casse insieme, e le due porte sono del giro 3 (app/api/orders/cod/route.ts, app/api/stripe/checkout/route.ts): fatto a metà fermerebbe solo i contanti. Cambio, in un lavoro solo: migrazione `ALTER TABLE public.site_settings ADD COLUMN IF NOT EXISTS ordini_fermi boolean NOT NULL DEFAULT false` (più un testo per il cliente); rotta admin (app/api/admin/configurazione) che lo scrive con writeAudit; interruttore in /admin con la conferma; lettura in testa alle due rotte che creano l'ordine (503 con la frase per il cliente, prima di qualsiasi scrittura) e un avviso in cassa e nel carrello; il negozio non riceve l'avviso di sospensione (il tasto non tocca i negozi). Nessuna colonna simile esiste oggi in site_settings.",
+   "domanda": ""
+  },
+  {
+   "id": "R13-011",
+   "chiave": "pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+   "esito": "rimandata_giro3",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Soldi, solo in lib/ordini/annulla.ts (giro 3): `verso()` (riga ~1248) porta il totale a max(0, …) e restituisciCredito (riga ~181) rende tutto wallet_applied_cents senza tener conto della consegna ricalcolata sugli ordini rimasti. Va rifatta con una prova che riproduca prima il caso (pane 18 € a credito + frutta 13 € con la carta, il pane rifiuta: al cliente non devono tornare 2 € in più e la frutta non deve restare incassata a 13 €), insieme a R13-012.",
+   "domanda": ""
+  },
+  {
+   "id": "R13-012",
+   "chiave": "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+   "esito": "rimandata_giro3",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Stessa radice di R13-011: lib/ordini/annulla.ts `verso()` (giro 3) e consegnaAnnullato con max(0, …) in lib/ordini/prezzi.ts. Da riparare insieme, con la prova del caso del collaudo (A 18 € = 17,50 credito + 0,50 carta, B 13 € carta, A rifiuta: la differenza della consegna va tolta da qualche parte, prima dal credito poi dalla carta).",
+   "domanda": ""
+  },
+  {
+   "id": "R13-018",
+   "chiave": "pagamenti-stripe|se la banca respinge un rimborso parziale su un ordine col bonifico già partito, al negozio resta tolta la sua quota",
+   "esito": "riparato",
+   "commit": "ccb800d5b",
+   "file": [
+    "lib/stripe/webhook/rimborso-respinto-dalla-banca.ts",
+    "tests/unit/onda3-cucitura-r13-018-quota-da-ridare-nell-avviso.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r13-018-quota-da-ridare-nell-avviso.test.ts --reporter=dot",
+   "non_vacuita": "Con lib/stripe/webhook/rimborso-respinto-dalla-banca.ts riportato a adbabaed0: rossa «IL CASO DELLA VOCE» (l'avviso non contiene «va ridata a mano al negozio (ordine o1: 1,94 €)»); la controprova col bonifico HELD resta verde. 48 file di prova sui rimborsi respinti verdi.",
+   "cosa_resta": "Il riaccredito automatico al negozio resta escluso per scelta di R31-014 (carrelli di più negozi, storni successivi).",
+   "domanda": ""
+  },
+  {
+   "id": "R13-025",
+   "chiave": "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+   "esito": "rimandata_giro3",
+   "commit": "0e4987468",
+   "file": [
+    "lib/stripe/webhook/abbonamenti.ts",
+    "lib/stripe/webhook/contestazione-parziale-vinta.ts",
+    "lib/stripe/webhook/dispute.ts",
+    "lib/stripe/webhook/pagamento-senza-ordine.ts",
+    "lib/stripe/webhook/quadratura.ts",
+    "lib/stripe/webhook/rimborsi-da-fuori.ts",
+    "lib/stripe/webhook/rimborsi.ts",
+    "tests/unit/aiuti/titoli-degli-avvisi.ts",
+    "tests/unit/onda3-cucitura-r13-025-avvisi-di-stripe-senza-faccine.test.ts",
+    "tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts",
+    "tests/unit/un-avviso-ripetuto-non-rifa-il-lavoro.test.ts",
+    "tests/unit/la-contestazione-vinta-ripaga-il-negozio-del-giusto.test.ts",
+    "tests/unit/riparazione-r11-contestazione-persa-in-parte.test.ts",
+    "tests/unit/riparazione-r19-rimborso-prima-dell-ordine.test.ts",
+    "tests/unit/la-merce-del-carrello-che-non-quadra-torna-in-vendita.test.ts",
+    "tests/unit/un-avviso-vecchio-dell-abbonamento-non-riscrive-quello-nuovo.test.ts",
+    "tests/unit/onda3-r13-014-carrello-scaduto-con-la-carta-gia-rimborsata.test.ts",
+    "tests/unit/onda3-r13-015-quadratura-con-la-carta-gia-tornata.test.ts",
+    "tests/unit/il-rimborso-parziale-dal-cruscotto-scende-dal-bonifico.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r13-025-avvisi-di-stripe-senza-faccine.test.ts tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts --reporter=dot",
+   "non_vacuita": "Con i sette gestori riportati a adbabaed0: 8 rosse su 8 nella prova nuova; la guardia di tutto il sito, coi sette file tolti dall'elenco d'attesa, è rossa senza la modifica. 63 file di prova che importano i gestori verdi.",
+   "cosa_resta": "Tolte 26 faccine iniziali dai titoli dei gestori Stripe liberi (dispute, rimborsi, rimborsi-da-fuori, pagamento-senza-ordine, quadratura, abbonamenti, contestazione-parziale-vinta), con le prove che le citavano. comune.ts, carrello-scaduto.ts, rimborso-respinto-dalla-banca.ts e storno-senza-esito.ts non ne avevano più. Restano nei file del giro 3: lib/stripe/webhook/ordini.ts :316, lib/stripe/webhook/fascia-al-pagamento.ts :108 :136 :152 :200, lib/stripe/payout.ts (15 titoli, elenco in CUC-R06-010), con le prove che li fissano: stesso lavoro descritto in CUC-R06-010.",
+   "domanda": ""
+  },
+  {
+   "id": "CUC3-1",
+   "chiave": "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+   "esito": "rimandata_giro3",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Il difetto c'è ancora (letto su adbabaed0): la cassa legge il saldo una volta e manda solo `useCredit` (app/checkout/page.tsx:1029), la rotta dei contanti spende con wallet_debit quello che trova (app/api/orders/cod/route.ts:1554-1572) e non lo confronta con quello mostrato. Il credito si usa solo coi contanti (`usaCredito: paymentMethod === 'cod' && useCredit`, page.tsx:820), quindi la carta non c'entra. Tutti e due i file sono del giro 3. Cambio esatto: page.tsx manda `creditoMostratoCents: Math.round(riepilogo.creditoUsato * 100)` accanto a useCredit; nello schema della rotta `creditoMostratoCents: z.number().int().nonnegative().optional().nullable()`; PRIMA di creare gli ordini (dove già confronta subtotaliVistiCents, :1132) la rotta rilegge il saldo (la stessa lettura che usa per il conto) e se il credito che applicherebbe è minore di quello mostrato risponde 409 con la cifra nuova («Il tuo credito MyCity adesso è X €: il totale è cambiato, controllalo e conferma di nuovo»), come per il prezzo cambiato; in più, dopo wallet_debit, se `applied` < mostrato (corsa fra le due schede nello stesso istante) la risposta di successo porta il totale vero e la cassa lo mostra prima di chiudere. Prova: due chiamate alla rotta con lo stesso utente e 18 € di credito, la prima spende tutto, la seconda con creditoMostratoCents 1300 riceve 409 e non crea l'ordine.",
+   "domanda": ""
+  },
+  {
+   "id": "CUC3-2",
+   "chiave": "qa-flussi|in cassa la riga «il codice copre x € della consegna» non ha nessuna prova: se si stacca, sopra una consegna scontata torna la tariffa piena e tutto resta verde",
+   "esito": "riparato",
+   "commit": "bc8aad200",
+   "file": [
+    "tests/unit/onda3-cucitura-cuc3-2-la-riga-del-codice-spedizione-in-cassa.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-cuc3-2-la-riga-del-codice-spedizione-in-cassa.test.tsx --reporter=dot",
+   "non_vacuita": "È una prova sola (il difetto era la prova mancante). Mutazione indicata dalla voce, fatta per finta e tolta: con `rigaCodice` a null (app/checkout/page.tsx:873, `false && appliedCoupon?.freeShipping…`) 2 rosse su 3 — sotto la consegna da 1,00 € torna «Consegna MyCity 3,00 € una volta sola…» al posto di «Il codice copre 2,00 €…» e, con due negozi, di «Il codice toglie i 3,00 € di base…». Il caso dei 30 € (riga assente, «Gratis») resta verde con la mutazione, come deve.",
+   "cosa_resta": "La prova monta app/checkout/page.tsx, che il giro 3 sta modificando: se cambia il riquadro della consegna o il riquadro del codice (CouponInput), la prova va ritoccata insieme.",
+   "domanda": ""
+  },
+  {
+   "id": "CUC3-3",
+   "chiave": "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "La parte «online/offline» è già riparata sulla base: gli avvisi «in preparazione» e «pronto» vanno solo ai fattorini approvati e online (migrazione 215:77-123) e le due casse non vendono la veloce senza un fattorino online (lib/ordini/consegna-veloce.ts). Restano le zone preferite, e lì manca la regola, non il codice: le zone suggerite sono nomi di quartiere (app/rider/availability/page.tsx:40-49, «Centro storico», «Besurica»…), mentre un ordine disponibile porta solo città e CAP (l'indirizzo arriva dopo la presa): la bacheca le confronta con CAP e città (app/rider/page.tsx:338-344) e quasi mai combaciano, e gli avvisi del database non le guardano (215:77-78). La pagina promette «Ricevi prima le consegne in queste zone». Nessuna modifica finché non si sceglie cosa è una zona.",
+   "domanda": "Le zone preferite del fattorino: (a) diventano CAP di Piacenza (29121, 29122, 29123…) e allora la bacheca le mette per prime e gli avvisi vanno prima a chi ha quella zona (per esempio gli altri dopo 5 minuti); (b) restano nomi di quartiere e servono solo come preferenza scritta (si cambia la frase «Ricevi prima le consegne»); (c) si tolgono dalla pagina finché i fattorini sono pochi. Quale?"
+  }
+ ]
+}

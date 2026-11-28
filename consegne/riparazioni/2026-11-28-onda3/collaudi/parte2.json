@@ -1,0 +1,109 @@
+{
+ "voci": [
+  {
+   "id": "R07-010",
+   "verdetto": "regge_con_nota",
+   "problema": "I paletti (trigger che guardano solo il valore scritto) reggono: il «Disattiva» di un vecchio codice e le scritture sugli ordini vecchi passano, i valori storti nuovi no (suite SQL intera verde). Ma la regola dei codici vecchi non è la stessa nei due posti: validateCoupon (cassa, via rivendicaIlCodiceSconto) usa erroreNelCoupon, che rifiuta anche spesa minima < 0, FREE_SHIPPING con valore < 0 e max_uses < 1; check_coupon (carrello e pagina della cassa, validateCouponFromBrowser) guarda solo PERCENT e FIXED. Un codice vecchio storto solo nella spesa minima (o FREE_SHIPPING a valore negativo) si vede applicato nel carrello e nella cassa e poi l'invio dell'ordine risponde «Coupon non valido: Codice non valido». Prima di R07-010 entrambi lo accettavano. Probabilità bassa: il modulo admin aveva già min={0} sulla spesa minima, quindi righe così nascono solo da SQL a mano.",
+   "prova": "migrations/onda3_R07_1_sconti_e_voto_del_negozio.sql:271-274 (check_coupon: solo PERCENT/FIXED) contro lib/coupons.ts:44-59 + :106 (erroreNelCoupon dentro validateCoupon). SQL: /tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/prova-parte2-avversaria.test.sql: codice VECCHIO10 PERCENT 10, min_subtotal -1 scritto col paletto spento → check_coupon('VECCHIO10', 20) = {ok:true, discount:2}. Vitest: /tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/prova-r07-010-spesa-minima-negativa.test.ts (eseguita in copia del ramo): validateCoupon sullo stesso codice → ok:false «Codice non valido».",
+   "correzione_proposta": "Una regola sola per i codici vecchi: in validateCoupon applicare solo il controllo su tipo/valore che c'è in check_coupon (PERCENT 0<v≤100, FIXED v>0), oppure aggiungere a check_coupon gli stessi controlli di erroreNelCoupon (min_subtotal<0, FREE_SHIPPING value<0, max_uses<1) così che il carrello rifiuti prima. erroreNelCoupon completo resta per il modulo admin."
+  },
+  {
+   "id": "R07-011",
+   "verdetto": "regge",
+   "problema": "Una sola UPDATE condizionata su active e max_uses; due sessioni insieme su un codice a 1 uso: uses_count resta 1. Nessun codice del sito chiama increment_coupon_usage (cod/route.ts:2122 e webhook/ordini.ts:467 lo dicono), quindi il doppio conteggio con claim_coupon sullo stesso ordine non ha una strada: resta solo per service_role e non registra la rivendicazione (non è idempotente per ordine).",
+   "prova": "/tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/concorrenza-parte2.sh / concorrenza-parte2.out (due psql in parallelo, pg_sleep dentro la transazione): uses_count=1.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R07-003",
+   "verdetto": "regge",
+   "problema": "voti = store_reviews(store_id=uid) UNION ALL reviews JOIN prodotti del negozio: tabelle distinte, nessun trigger o vista copia una recensione nell'altra (grep di INSERT INTO reviews/store_reviews nelle migrazioni: nessuno), quindi nessuna recensione è contata due volte. Nota: con recensioni ai prodotti la media di Analisi è diversa da quella della pagina Recensioni e della pagella (solo store_reviews); la pagina lo dice («al negozio e ai prodotti»).",
+   "prova": "migrations/onda3_R07_1_sconti_e_voto_del_negozio.sql:61-65; app/seller/reviews/page.tsx:47-50; app/api/seller/pagella/route.ts:47.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R07-008",
+   "verdetto": "regge_con_nota",
+   "problema": "Le quattro porte portano a /fattorini (pubblica: fuori da ROLE_PROTECTED e AUTH_REQUIRED). /sign-up?role=rider preseleziona Acquirente e mostra il riquadro; il modulo cliente/negozio e Google per il cliente restano come prima; nessun confronto con 'rider' rimasto nella pagina. Restano rotte due prove e2e che il ramo unito non ha aggiornato (il riparatore le aveva indicate fra i file altrui): cercano ancora la mattonella «Rider» nel contenuto principale e con i segreti di prova accesi il job e2e della CI diventa rosso. In più app/help/page.tsx:58-60 dice ancora «Nuovo su MyCity? Ti candidi dal sito», poi porta a /lavora-con-noi → /fattorini.",
+   "prova": "tests/e2e/02-signup-flow.spec.ts:58 e tests/e2e/05-auth-flow.spec.ts:60: expect(principale.getByText('Rider')).toBeVisible(). In app/sign-up/page.tsx non c'è più nessun testo «Rider» dentro <main> senza ?role=rider. .github/workflows/ci.yml:455 esegue tutta la suite e2e.",
+   "correzione_proposta": "Nelle due prove e2e: due mattonelle (Acquirente, Venditore) e expect(getByText('Rider')).toHaveCount(0). In app/help/page.tsx: desc «Per ora i fattorini li cerchiamo di persona: leggi come fare.» e href PAGINA_FATTORINI."
+  },
+  {
+   "id": "R07-009",
+   "verdetto": "regge_con_nota",
+   "problema": "decidiAccessoArea manda il fattorino non approvato su /fattorini (pubblica, nessun giro di rimandi: la home non rimanda i fattorini). Gli accessi del negozio e dell'amministratore e il fattorino approvato non cambiano. Nota: anche il fattorino sospeso o respinto (is_approved=false, moderate/route.ts:95 e :112) arriva su /fattorini, che parla solo di account «non ancora attivato»: non vede né il motivo né che è stato sospeso. Prima finiva sulla home senza una parola, quindi non è un peggioramento.",
+   "prova": "lib/auth/decisione-portiere.ts:307; app/fattorini/page.tsx:48-55; app/api/admin/users/[id]/moderate/route.ts:95,112.",
+   "correzione_proposta": "Facoltativo: sezione o parametro per «sospeso/respinto» (approval_status nel cookie del ruolo) con un contatto dell'assistenza."
+  },
+  {
+   "id": "R09-003",
+   "verdetto": "regge",
+   "problema": "Il guardiano (trigger BEFORE INSERT OR UPDATE su tutte le colonne, 990) rifiuta con 42501 al negozio la scrittura o lo svuotamento di external_sync_error_at; all'INSERT del negozio la colonna parte vuota; salva_prodotto_e_varianti non la ammette. Nessuna rotta del negozio con la chiave di servizio la scrive. Il permesso è una UPDATE condizionata e atomica: due sessioni insieme danno 1 riga e 0 righe. La restituzione svuota solo se la data è ancora quella del permesso.",
+   "prova": "/tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/prova-parte2-avversaria.out (R09-003 a/b/c); /tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/concorrenza-parte2.out (permesso-A:1, permesso-B:0).",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R09-007",
+   "verdetto": "regge",
+   "problema": "La chiave della vista (coalesce di transfer_group 'mc_<pending>', session_id, cod_cart_key = chiave del tentativo, tentativo) è la stessa delle relazioni che usa prendi_ordine (999r) negli ordini normali, sempre col cliente. Vista e prendi_ordine escludono tutti e due i ritiri in negozio, e prendi prende solo ordini READY e liberi del giro, cioè quelli che la scheda somma. Compenso del giro = somma di rider_fee_cents (con ripiego su shipping_cost) degli ordini mostrati, cioè quanto viene pagato per ogni ordine (compensoConsegnaEuro, come i guadagni). Gli ordini ancora in preparazione restano liberi (domanda aperta del riparatore).",
+   "prova": "migrations/onda3_R09_1_freno_avviso_scadenza_e_carrello.sql:184-200 contro migrations/999r_lo_stesso_carrello_va_a_un_fattorino_solo.sql:56-89,113-123; app/rider/page.tsx:727; lib/shipping.ts:103-108; app/api/orders/cod/route.ts:480,532,1680; lib/stripe/webhook/ordini.ts:245. SQL onda2-e2 e onda3-r09 verdi.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R09-009",
+   "verdetto": "regge",
+   "problema": "Funzione identica alla 993 più id fisso md5(...)::uuid e ON CONFLICT (id) DO NOTHING; il trigger resta AFTER UPDATE OF answer. Con DO NOTHING nessuna riga, quindi nessuna push. Una voce cancellata dal cliente o dalla pulizia potrebbe tornare: è voluto.",
+   "prova": "Prova SQL del riparatore + riparazione-s01-05 e riparazione-r13 verdi sul ramo unito.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R09-010",
+   "verdetto": "regge",
+   "problema": "kyc_id_doc_expires_on non è nell'elenco consentiti di enforce_profile_update_rules (ultima definizione: onda3_R04, elenco chiuso): il fattorino che la scrive riceve 42501. Su profiles authenticated non ha INSERT; la rotta anagrafica e il caricamento KYC scrivono solo colonne elencate.",
+   "prova": "/tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/prova-parte2-avversaria.out (R09-010 a: 42501 campo riservato); migrations/onda3_R04_1_lo_stacco_alla_cancellazione_passa_i_guardiani.sql:189-201.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R10-002",
+   "verdetto": "regge",
+   "problema": "WITH CHECK: order_id vuoto o ordine con rider_id = chi scrive. Il fattorino non ha una regola UPDATE su rider_sos_events, quindi non può spostare dopo l'SOS su un ordine altrui. SOSButton riscrive senza ordine se la riga viene rifiutata.",
+   "prova": "/tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/prova-parte2-avversaria.out (R10-002 a/b); components/rider/SOSButton.tsx:121-127; pg_policy di rider_sos_events (solo admin_all, self_read, self_insert).",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R10-003",
+   "verdetto": "regge",
+   "problema": "Distanza nei due versi e i 5 accessi più vicini dentro ±30 min. Per le scritture con now() il risultato è lo stesso della 926. Il lucchetto per persona resta. Il limite dei 5 c'era già.",
+   "prova": "Prova del riparatore e riparazione-r24 verdi sul ramo unito.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R10-009",
+   "verdetto": "regge",
+   "problema": "CRUCIALE: la funzione è SECURITY INVOKER (anche salva_varianti); tolto_dallo_staff_at entra nella lista solo con current_user = service_role. Claims con role=service_role non bastano sotto il ruolo authenticated (v_servizio guarda current_user). Il grilletto 999k vale per tutti. Il negozio non svuota il segno né rimette in vendita: niente dalla funzione, niente da un UPDATE diretto, niente rifornendo le varianti (un tolto esaurito torna bozza, non available). Le uniche chiamate con la chiave di servizio sono quelle della rotta admin; le rotte AI e del negozio scrivono elenchi chiusi senza il segno. Resta, già dichiarato dalla 999k, Duplica/importazione.",
+   "prova": "/tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/prova-parte2-avversaria.test.sql / .out (R10-009 a-f, 0 rossi); grep salva_prodotto_e_varianti: solo app/api/admin/products/route.ts:216,370.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R10-006",
+   "verdetto": "regge_con_nota",
+   "problema": "Il confronto in centesimi è giusto e il mezzo centesimo di R16-012 resta senza avviso: Math.round(prezzo salvato×100) è la stessa espressione di discountedUnitCents. La cassa (app/checkout/page.tsx:335) e Riordina (lib/riordino.ts:276) però confrontano ancora gli euro: lo dichiara il riparatore, sono file di altri.",
+   "prova": "lib/ordini/prezzo-cambiato.ts:13-16; lib/promotions.ts:79.",
+   "correzione_proposta": "Usare prezzoCambiato anche in app/checkout/page.tsx:335 e lib/riordino.ts:276."
+  },
+  {
+   "id": "R08-006+R10-009 (incrocio)",
+   "verdetto": "regge",
+   "problema": "Il POST manda solo {status} (o {} per una bozza), che sta nella lista base; la PATCH manda chiavi che con la chiave di servizio sono tutte ammesse (seller_id, external_*, tolto_dallo_staff_at, le colonne base). Sul database unito: bozza → salva_prodotto_e_varianti({status:'available'}, 2 varianti) → available, stock 5, has_variants. La rotta usa la chiave di servizio, quindi v_servizio è vero.",
+   "prova": "/tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/prova-r08-006-con-r10-009.test.sql / .out; app/api/admin/products/route.ts:216-222,370-376.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "ordine delle migrazioni onda3",
+   "verdetto": "regge",
+   "problema": "Nessuna funzione o vista è ridefinita da più di un file onda3_*. L'unico doppione è confirm_cod_remittance dentro R06, ma sono due firme diverse. Ogni ridefinizione parte dall'ultima versione numerata (diff fatto: 709→R10 salva_prodotto_e_varianti, 230→R07 check_coupon, 540→R10 verify_pickup_code, 993→R09 risposta, 996→R09 guardiano, 161→R09 vista). onda3_* viene dopo 999t in LC_ALL=C. Le 282 migrazioni si applicano tutte, la suite SQL intera (152 file) è verde e lib/database.types.ts coincide con npm run db:types. Nota di processo: apply.sh registra tutte le onda3_* con version='onda3', quindi va rinumerato come previsto.",
+   "prova": "/tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/apply-parte2.log, /tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/run-sql-parte2.log, f709.sql/fr10.sql, c230.sql/cr07.sql, v540.sql/vr10.sql.",
+   "correzione_proposta": ""
+  }
+ ]
+}

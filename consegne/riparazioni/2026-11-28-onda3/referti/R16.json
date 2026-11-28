@@ -1,0 +1,201 @@
+{
+ "sessione": "R16",
+ "worktree": "/home/user/mycity/.claude/worktrees/agent-a50743a1d1c578e08",
+ "ramo": "claude/onda3-R16",
+ "testa": "5336bdabb1c4e72b15cc7691bd2c9d3acb5f0007",
+ "voci": [
+  {
+   "id": "R16-001",
+   "chiave": "deploy-sre|il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+   "esito": "parziale",
+   "commit": "e722da203",
+   "file": [
+    "app/api/health/route.ts",
+    "app/api/cron/operational-alerts/route.ts",
+    "docs/runbook.md",
+    "tests/unit/onda3-r16-001-nessuno-conta-gli-errori.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r16-001-nessuno-conta-gli-errori.test.ts tests/unit/riparazione-r03-registratore-errori.test.ts tests/unit/riparazione-r01-errori-del-sito-senza-sentry.test.ts --reporter=dot",
+   "non_vacuita": "Con health e sorvegliante di prima (rimessa del diff dei file di produzione (git show <commit> -- <file> | git apply -R)) 4 casi su 6 rossi: il semaforo dice «li conta il sorvegliante» anche senza Upstash (expected ... not to match /li conta il sorvegliante/), e l'avviso REGISTRATORE_ERRORI_SPENTO non distingue il caso «nessuno conta gli errori del server».",
+   "prova": "",
+   "cosa_resta": "Fatto nel codice: col registratore (Sentry) spento, l'unico che vede gli errori del server è il conto di ERRORI_DEL_SITO, che vive in Upstash; senza le due variabili non conta niente, ma il semaforo rassicurava («li conta il sorvegliante»). Ora /api/health (solo nel dettaglio col segreto: quali chiavi mancano non si dice al monitor anonimo) e l'avviso quotidiano REGISTRATORE_ERRORI_SPENTO (campanella, che non dipende né da SUPPORT_EMAIL né da Upstash) dicono «nessuno conta gli errori del server», con le due cure. Runbook: la riga «Sito giù → Verifica UptimeRobot» prometteva un monitor di cui non c'è traccia; ora dice di aprire /api/health/ready, e il nuovo §13-bis spiega come accenderne uno (UptimeRobot o Better Stack su /api/health/ready); il §13 non dice più che Upstash «il sito ce l'ha già». Restano solo azioni su Vercel e fuori dal codice, non verificabili da qui: la chiave di Sentry oppure le due variabili Upstash in Production, SUPPORT_EMAIL, la chiave di servizio, il monitor esterno.",
+   "serve_file_altrui": "",
+   "domanda": "Per vedere gli errori del sito al lancio: accendiamo Sentry (NEXT_PUBLIC_SENTRY_DSN, piano gratuito, regione UE) oppure mettiamo su Vercel → Production le due variabili Upstash (UPSTASH_REDIS_REST_URL e UPSTASH_REDIS_REST_TOKEN, che servono anche al freno anti-abuso, R16-011)? E accendi un monitor esterno gratuito su /api/health/ready con l'avviso sul telefono?"
+  },
+  {
+   "id": "R16-002",
+   "chiave": "performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+   "esito": "non_fatto",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "",
+   "cosa_resta": "Non fatto: la parte che serve sta in file non miei. Il precarico sul server si fa nel guscio (layout) di ogni pagina, come già per la scheda prodotto (app/product/[id]/layout.tsx con HydrationBoundary): i layout di /stores, /search, /category/[slug] e /store/[id]/[slug] non sono miei. Trasformare page.tsx in componente del server sposterebbe la lettura fuori dal file e romperebbe prove che leggono il sorgente di page.tsx e non importano i miei file (per esempio tests/unit/minori-s09-negozi.test.ts:16-18 cerca in app/stores/page.tsx la riga di conLeMadri). /near dipende dalla posizione del telefono e resta nel browser. ProductGrid: `priority` sulle prime 4 foto non è inutile (dà fetchpriority alta e caricamento subito); il preload nell'intestazione serve solo quando la griglia esce piena dal server, quindi dipende dallo stesso precarico. LCP non misurato.",
+   "serve_file_altrui": "Piano per /stores (la più misurata: 4 s su rete lenta), una pagina alla volta: (1) spostare fetchStoresData da app/stores/page.tsx in un modulo nuovo lib/queries/negozi-della-citta.ts come `domandaNegoziDellaCitta(supa)` = { queryKey: queryKeys.stores.page, queryFn: () => fetchStoresData(supa) }, che page.tsx usa col client del browser (stessa chiave e stessa forma; i Set di categoriesByStore passano nel Flight di React 19), e aggiornare tests/unit/minori-s09-negozi.test.ts:16-18 perché legga il modulo nuovo; (2) app/stores/layout.tsx: `export default async function StoresLayout({ children }) { const qc = new QueryClient(); try { await Promise.race([qc.prefetchQuery(domandaNegoziDellaCitta(creaClientAnonimo())), new Promise((r) => setTimeout(r, 2500))]); } catch {} return <HydrationBoundary state={dehydrate(qc)}>{children}</HydrationBoundary>; }` (un precarico che fallisce o tarda consegna uno stato vuoto e il browser fa come prima). Poi lo stesso per la prima pagina della griglia in app/category/[slug]/layout.tsx e app/search/layout.tsx, con la chiave esatta di queryKeys.products.grid usata da ProductGrid (attenzione a creatiDal e ai filtri presi dall'indirizzo).",
+   "domanda": ""
+  },
+  {
+   "id": "R16-003",
+   "chiave": "performance|ogni pagina aperta fa tre letture uguali per tutti direttamente al database, e le categorie le legge due o tre volte",
+   "esito": "riparato",
+   "commit": "d2dd7a285",
+   "file": [
+    "app/api/catalogo/vetrina/route.ts (nuovo)",
+    "lib/queries/vetrina-del-sito.ts (nuovo)",
+    "lib/queries/promo-attive.ts",
+    "components/hooks/useBranding.ts",
+    "components/PromoTicker.tsx",
+    "tests/unit/onda3-r16-003-marchio-e-promo-dalla-cache.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r16-003-marchio-e-promo-dalla-cache.test.tsx tests/unit/riparazione-r16-letture-condivise.test.tsx tests/unit/la-striscia-in-cima-si-puo-fermare.test.ts tests/unit/la-striscia-delle-promozioni-non-conta-tutto.test.ts --reporter=dot",
+   "non_vacuita": "Con useBranding, PromoTicker e promo-attive di prima (rimessa del diff dei file di produzione (git show <commit> -- <file> | git apply -R)) 2 casi su 4 rossi: «il browser non passa dalla rotta in cache: expected [] to deeply equal [ '/api/catalogo/vetrina' ]» (il browser leggeva site_settings e seller_promotions dal database).",
+   "prova": "",
+   "cosa_resta": "La doppia lettura delle categorie l'aveva già chiusa l'onda 2. Ora marchio (site_settings.branding) e «c'è almeno una promozione attiva?» passano da /api/catalogo/vetrina: client anonimo, intestazioni del catalogo (s-maxage 60 e stale-while-revalidate 300, lib/queries/cache-pubblica.ts), una richiesta sola per pagina condivisa dai due componenti; una lettura caduta risponde 503 senza cache; se la rotta non risponde il browser legge dal database come prima. Effetto noto: dopo un salvataggio del marchio il pannello può mostrare quello vecchio per al massimo 60 s (vedi serve_file_altrui).",
+   "serve_file_altrui": "Facoltativo, comodità dell'amministratore: app/admin/branding/page.tsx:69, in onSuccess sostituire `qc.invalidateQueries({ queryKey: queryKeys.branding.public })` con `qc.setQueryData(queryKeys.branding.public, saved)`. Oggi la rilettura passa dalla cache di 60 s e chi ha appena salvato può vedere nella testata il marchio di prima per un minuto.",
+   "domanda": ""
+  },
+  {
+   "id": "R16-004",
+   "chiave": "privacy-legale|il lotto riaccende una rotta che alla base era morta: il fattorino vede «kyc inviato, verifica in corso», ma nessuna parte del sistema chiude mai quello stato. i difetti qui sotto erano dormienti e ora si possono raggiungere",
+   "esito": "parziale",
+   "commit": "c2d96b66a",
+   "file": [
+    "app/api/admin/users/[id]/moderate/route.ts",
+    "app/api/kyc/start-check/route.ts (solo commento)",
+    "tests/unit/onda3-r16-004-la-decisione-chiude-la-verifica.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r16-004-la-decisione-chiude-la-verifica.test.ts tests/unit/riparazione-r08-moderazione.test.ts tests/unit/la-moderazione-dice-il-vero.test.ts tests/unit/minori-s05-kyc.test.ts --reporter=dot",
+   "non_vacuita": "Con la rotta di moderazione di prima (rimessa del diff dei file di produzione (git show <commit> -- <file> | git apply -R), commit c2d96b66a) 3 casi su 6 rossi: «approvato, ma la verifica resta PENDING per sempre: expected 'PENDING' to be 'APPROVED'», lo stesso col rifiuto (REJECTED) e l'avviso della chiusura non scritta.",
+   "prova": "",
+   "cosa_resta": "In produzione, senza Onfido, la verifica d'identità è la revisione manuale (id «manual_…»): ora «Approva» la chiude APPROVED e «Rifiuta» REJECTED, con una scrittura condizionata (solo se è ancora una revisione manuale PENDING; mai una di Onfido né una già chiusa); se la scrittura non riesce l'esito vale lo stesso e l'amministratore lo legge nell'avviso. L'allarme dopo 48 ore per fattorini e negozi c'era già (R29-019); R16-006 lo ferma per chi è già deciso. Resta: una verifica di un fornitore vero (Onfido) senza webhook resta aperta, e /api/kyc/webhook non esiste; è da progettare solo se un giorno si accende Onfido (oggi non configurato).",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R16-005",
+   "chiave": "privacy-legale|sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+   "esito": "parziale",
+   "commit": "5336bdabb",
+   "file": [
+    "lib/category-attributes.ts",
+    "lib/products/quantita-netta.ts (nuovo)",
+    "app/product/[id]/page.tsx",
+    "tests/unit/onda3-r16-005-il-segnaposto-del-peso-da-il-prezzo-al-chilo.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r16-005-il-segnaposto-del-peso-da-il-prezzo-al-chilo.test.ts tests/unit/riparazione-r08-prezzo-al-chilo-scheda.test.tsx tests/unit/riparazione-r18-prezzo-al-chilo-del-formato.test.tsx --reporter=dot",
+   "non_vacuita": "Col segnaposto di prima (rimessa del diff dei file di produzione (git show <commit> -- <file> | git apply -R) su lib/category-attributes.ts) 1 caso su 4 rosso: «l esempio «6 pezzi» non dà nessun prezzo al chilo o al litro: expected null not to be null».",
+   "prova": "",
+   "cosa_resta": "La scheda mostra già il prezzo al chilo o al litro (R08-005, R18-010) quando il peso è leggibile. Fatto: il segnaposto del campo «Peso / Quantità» suggeriva «6 pezzi», da cui il prezzo al chilo non esce; ora dice «Es. 500 g, 1 kg, 750 ml», e la lettura della quantità netta sta in lib/products/quantita-netta.ts (la stessa funzione della scheda, pronta per un controllo nel modulo). Resta la scelta del peso netto obbligatorio per gli alimenti confezionati: toccherebbe anche ProductForm e AttributesFields (non miei) e due prove comuni (R08: 11 casi), e i 7 prodotti già pubblicati senza peso li devono completare i negozi.",
+   "serve_file_altrui": "",
+   "domanda": "Per gli alimentari venduti «a pezzo» o «a confezione», rendiamo obbligatorio il peso netto come numero più unità (g, kg, ml, l) e rifiutiamo il salvataggio senza? E i prodotti già pubblicati senza peso (7 in produzione al 26/11): li nascondiamo finché il negozio non lo scrive, o chiediamo solo al negozio di completarli?"
+  },
+  {
+   "id": "R16-006",
+   "chiave": "qa-flussi|il sorvegliante avvisa per una verifica d'identità «in attesa» anche dopo che lo staff ha approvato il fattorino o il negozio",
+   "esito": "riparato",
+   "commit": "96bea1f04",
+   "file": [
+    "app/api/cron/operational-alerts/route.ts",
+    "tests/unit/onda3-r16-006-la-verifica-gia-decisa-non-suona.test.ts",
+    "tests/unit/_onda3-r16-finto-sorvegliante.ts (nuovo, finto database condiviso)"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r16-006-la-verifica-gia-decisa-non-suona.test.ts tests/unit/riparazione-r29-allarme-ordine.test.ts --reporter=dot",
+   "non_vacuita": "Col sorvegliante di prima (rimessa del diff dei file di produzione (git show <commit> -- <file> | git apply -R)) 3 casi su 3 rossi: «lo staff ha già approvato, ma il sorvegliante avvisa ancora: expected [ …(2) ] to deeply equal []», e lo stesso per rifiutati, sospesi e il caso misto.",
+   "prova": "",
+   "cosa_resta": "Il controllo 4 avvisa solo per chi aspetta ancora la decisione dello staff (approval_status pending o vuoto): approvati, rifiutati e sospesi non suonano più, anche le righe già decise prima di oggi rimaste PENDING. Insieme a R16-004 l'approvazione chiude anche lo stato della verifica manuale.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R16-007",
+   "chiave": "qa-flussi|nessuna guardia nel database contro un negozio che scrive da solo la propria posizione fuori area",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-onda2-r06-002-posizione-in-area-nel-database.test.ts --reporter=dot ; PGHOST=/tmp/pg-r16 PGPORT=5416 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -X -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/onda2-e2-posizione-negozio-in-area.test.sql",
+   "non_vacuita": "",
+   "prova": "migrations/999q_la_posizione_del_negozio_resta_in_area.sql:28-55 (onda 2, R06-002, commit 06bc548c5): il trigger profiles_posizione_negozio_in_area (BEFORE INSERT OR UPDATE OF store_lat, store_lng) rifiuta con 23514 una posizione nuova fuori dal riquadro AREA_SERVITA, e lib/errors.ts ne traduce il messaggio. Rieseguito oggi su Postgres 16 locale: migrazioni 283/283 applicate, tests/sql/rls/onda2-e2-posizione-negozio-in-area.test.sql con 7 controlli verdi (Milano rifiutata con 23514, solo la longitudine fuori rifiutata, NULL ammesso, negozio storico non bloccato). app/seller/profile/page.tsx:73 resta come controllo in più nel browser.",
+   "cosa_resta": "La migrazione 999q va applicata in produzione (la applica Nicola). Resta aperta la scelta già scritta lì: riquadro o raggio dal centro.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R16-008",
+   "chiave": "qa-flussi|le prove unitarie montano i componenti con react 18.3.1, ma il sito gira con il react 19.2 di next",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "",
+   "cosa_resta": "Controllato, niente cambiato: package.json:51-52 ha react e react-dom ^18.2.0 (installati 18.3.1), mentre Next 15.5.29 disegna l'app router col suo React 19.2 canary (node_modules/next/dist/compiled/react); vitest.config.ts non ha alias. Portare le prove su React 19 vuol dire aggiornare react, react-dom, @types/react e il lockfile (npm install, vietato qui perché node_modules è condiviso con le altre sessioni) e far girare tutta la suite (vietato qui), con prove che oggi fingono `use` perché React 18 non ce l'ha. Un alias di vitest verso il React compilato di Next, senza toccare le dipendenze, rischia due copie di React nelle librerie esterne e va provato sulle 2600 prove.",
+   "serve_file_altrui": "",
+   "domanda": "Portiamo react e react-dom alla 19.2 (lo stesso React che Next usa già per il sito) in package.json e nel lockfile, in una sessione dedicata che aggiorna anche @types/react e fa girare tutta la suite? Oppure le prove restano su React 18, sapendo che un comportamento proprio di React 19 non si vede?"
+  },
+  {
+   "id": "R16-009",
+   "chiave": "sicurezza-auth|annullando un ordine già pagato in contanti, chi amministra legge una frase mozzata e un'istruzione che non si può eseguire",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r06-004-il-sito-apre-il-reclamo-dei-contanti.test.ts tests/unit/riparazione-r07-annullo-contanti-chi-apre-il-reclamo.test.ts tests/unit/minori-s05-annullo-admin.test.ts --reporter=dot",
+   "non_vacuita": "",
+   "prova": "app/api/admin/orders/[id]/cancel/route.ts:26-37 e :122-128 (onda 3 giro 1, R06-004, commit 2e8526894): sul contante già incassato (o consegnato) il sito apre da sé il reclamo (lib/ordini/reclamo-dei-contanti.ts) e il pannello dice frasi intere, senza parentesi e sotto i 200 caratteri: «Ordine già incassato in contanti: dal pannello non si annulla. Ho aperto il reclamo per restituire al cliente X €: chiudilo in Reclami col rimborso.» Il passo si può fare: app/api/admin/disputes/[id]/resolve/route.ts:319-333 chiude il reclamo col rimborso e, sui contanti, refundOrder registra il bonifico da fare. Prove rilanciate oggi: verdi.",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R16-010",
+   "chiave": "sicurezza-auth|senza il gettone anti-robot la pagina dice che il gettone «è stato rigenerato», anche quando il riquadro non si è caricato",
+   "esito": "serve_file_altrui",
+   "commit": "3a9f9d675",
+   "file": [
+    "lib/auth/errori-anti-robot.ts (nuovo)",
+    "lib/errors.ts",
+    "tests/unit/onda3-r16-010-il-gettone-che-manca-e-quello-speso.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r16-010-il-gettone-che-manca-e-quello-speso.test.ts tests/unit/riparazione-r07-gettone-mancante-non-rigenerato.test.ts --reporter=dot",
+   "non_vacuita": "Tolti il modulo nuovo e la modifica di lib/errors.ts, la prova è rossa: il modulo che /reset-password deve poter importare non c'è («Cannot find package '@/lib/auth/errori-anti-robot'»). La prova fissa anche il gettone speso: invalid-input-response, timeout-or-duplicate, «CAPTCHA non valido» e «Verifica CAPTCHA fallita» devono restare «rigenerato, premi di nuovo» (il collaudo K02 aveva visto che spostarli fra i mancanti lasciava tutto verde).",
+   "prova": "",
+   "cosa_resta": "Nei miei file la traduzione condivisa distingueva già il gettone mancante da quello speso (onda 1, R07-015). Fatto: frasi e riconoscimento spostati in lib/auth/errori-anti-robot.ts, senza import, così li può usare anche la traduzione di /reset-password (lib/auth/errori-nuova-password.ts non può importare lib/errors.ts, perché è lib/errors.ts che importa da lei). Il difetto resta su strade di file non miei, qui sotto.",
+   "serve_file_altrui": "(1) lib/auth/errori-nuova-password.ts, in traduciErroreNuovaPassword prima del ripiego «Qualcosa non ha funzionato»: `const antiRobot = traduciErroreAntiRobot(msg); if (antiRobot) return antiRobot;` con `import { traduciErroreAntiRobot } from '@/lib/auth/errori-anti-robot';` (oggi /reset-password senza gettone dice «Riprova», che non può riuscire). (2) app/reset-password/page.tsx:362: dare al <Turnstile> un onError e un onExpire che azzerano captchaToken; a :266 non mandare la richiesta del link se la chiave pubblica c'è ma captchaToken è vuoto, e dire di ricaricare la pagina. (3) app/api/auth/signin/route.ts:111 e app/api/auth/signup/route.ts:126: col CAPTCHA verificato da Supabase (CAPTCHA_SU_SUPABASE_ACCESO) il gettone mancante torna da GoTrue come captcha_failed e diventa «CAPTCHA non valido», e la pagina dice «rigenerato»; scrivere `return ApiErrors.invalidRequest(captchaToken ? 'CAPTCHA non valido' : 'CAPTCHA mancante');`.",
+   "domanda": ""
+  },
+  {
+   "id": "R16-011",
+   "chiave": "sicurezza-auth|il freno contro chi prova mille password vale per ogni copia del sito, perché manca il contatore condiviso",
+   "esito": "parziale",
+   "commit": "43b298794",
+   "file": [
+    "lib/rate-limit.ts",
+    "tests/unit/onda3-r16-011-il-freno-legge-upstash-ripulito.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r16-011-il-freno-legge-upstash-ripulito.test.ts tests/unit/rate-limit.test.ts tests/unit/riparazione-r01-freno-upstash-attesa-vera.test.ts tests/unit/riparazione-r23-freno-senza-contatore.test.ts --reporter=dot",
+   "non_vacuita": "Con lib/rate-limit.ts di prima (rimessa del diff dei file di produzione (git show <commit> -- <file> | git apply -R)) 3 casi su 3 rossi: «ogni tentativo finisce nel contatore in memoria della copia: expected 1 to be +0», «il terzo tentativo passa perché ogni copia conta per conto suo: expected true to be false», e una variabile di soli spazi faceva comunque una chiamata.",
+   "prova": "",
+   "cosa_resta": "La parte del codice è fatta: il freno leggeva UPSTASH_REDIS_REST_URL e UPSTASH_REDIS_REST_TOKEN così come sono, e con un «a capo» o uno spazio incollato (già visto su Vercel col segreto dei lavori, R23-009) ogni tentativo finiva nel contatore della singola copia, mentre /api/health (che ripulisce) dava Upstash per presente. Ora si leggono ripulite (spazi ai bordi, barra finale dell'URL; soli spazi = assente), come il semaforo e il conto degli errori. La cura vera resta fuori dal codice: le due variabili in Vercel → Production (al 5/11 mancavano), poi un nuovo deploy. Verdi tutte le 233 prove che importano lib/rate-limit.",
+   "serve_file_altrui": "",
+   "domanda": "Crei un database Upstash Redis (va bene il gratuito, regione UE) e metti UPSTASH_REDIS_REST_URL e UPSTASH_REDIS_REST_TOKEN in Vercel → Production come Sensitive, poi ripubblichi? Senza, il limite sui tentativi di accesso vale per ogni copia del sito, e anche l'allarme ERRORI_DEL_SITO resta muto (R16-001)."
+  },
+  {
+   "id": "R16-012",
+   "chiave": "stati-ui|senza database la categoria e la scheda prodotto mostrano «qualcosa è andato storto» invece del loro errore con «riprova»",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-r07-categoria-e-scheda-senza-database.test.tsx --reporter=dot",
+   "non_vacuita": "",
+   "prova": "app/category/error.tsx:1-44 e app/product/error.tsx:1-43 (R07-014, onda del 24/11): confini d'errore SOPRA i gusci [slug]/layout.tsx e [id]/layout.tsx, che lanciano di proposito quando non leggono; mostrano «Non riesco a caricare questa categoria» e «Impossibile caricare il prodotto» con «Riprova» (router.refresh e reset) e la strada verso le categorie. Next 15.5.29 rilancia l'errore dei metadati dalla posizione della pagina (node_modules/next/dist/lib/metadata/metadata.js:139-150, «bubble from the right position in the page»), quindi anche generateMetadata della categoria arriva a app/category/error.tsx; un errore della pagina prodotto lo prende app/product/[id]/error.tsx, sempre con «Riprova». Prova rilanciata oggi: verde.",
+   "cosa_resta": "Non provato in un browser vero senza chiavi: tests/e2e/03 e 04 accettano ancora anche «Qualcosa è andato storto» quando manca il database di prova.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  }
+ ],
+ "nuovi_difetti_visti": [
+  "app/api/auth/signin/route.ts:111 e app/api/auth/signup/route.ts:126: col CAPTCHA verificato da Supabase, il gettone mancante (GoTrue: captcha_failed, «no captcha_token found») diventa «CAPTCHA non valido» e la pagina dice «è stato rigenerato, premi di nuovo». È il difetto R16-010 su accesso e registrazione (modifica esatta in R16-010.serve_file_altrui).",
+  "lib/logger.ts (upstashDegliErrori) e app/api/cron/operational-alerts/route.ts (erroriDelSitoRecenti) ripuliscono gli spazi delle variabili Upstash ma non la barra finale dell'URL: con «https://…upstash.io/» chiamano «…//pipeline». Il freno ora la toglie (R16-011); allinearli costa una riga ciascuno (file miei, non fatto per restare nel perimetro della voce).",
+  "app/admin/branding/page.tsx:69: dopo R16-003 l'invalidazione di branding.public rilegge dalla cache di 60 s, quindi chi salva il marchio può vedere quello vecchio nella testata per un minuto (modifica in R16-003.serve_file_altrui)."
+ ]
+}

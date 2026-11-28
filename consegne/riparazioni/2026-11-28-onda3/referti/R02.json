@@ -1,0 +1,189 @@
+{
+ "sessione": "R02",
+ "worktree": "/home/user/mycity/.claude/worktrees/agent-a5ae39cea09bc10fb",
+ "ramo": "claude/onda3-R02",
+ "testa": "f7b75d8a093d7044b00dccc859cfe03af15150c5",
+ "voci": [
+  {
+   "id": "R02-001",
+   "chiave": "privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»",
+   "esito": "parziale",
+   "commit": "b3b377084",
+   "file": [
+    "lib/legal/titolare.ts",
+    "tests/unit/onda3-r02-001-titolare-senza-segnaposto.test.tsx",
+    "tests/unit/la-pagina-contatti-dice-chi-c-e-dietro.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r02-001-titolare-senza-segnaposto.test.tsx tests/unit/il-sito-dice-chi-c-e-dietro.test.tsx tests/unit/riparazione-r18-il-marchio-non-e-il-titolare.test.tsx tests/unit/la-pagina-contatti-dice-chi-c-e-dietro.test.tsx --reporter=dot",
+   "non_vacuita": "Con lib/legal/titolare.ts riportato a fe6a65f4a: 33 casi su 37 rossi (P.IVA «N/A», «-», «TODO», «in attesa», «IT 000 000 000 00» stampate; «MyCity S.r.l.», «MyCity Società Cooperativa», «S.r.l. MyCity», «mycity-marketplace.com» senza P.IVA nominati titolari; PEC «-»/«nessuna» stampate); verdi solo le 4 controprove.",
+   "prova": "",
+   "cosa_resta": "Il codice legge tutti i dati del titolare da un posto solo (lib/legal/titolare.ts, variabili NEXT_PUBLIC_TITOLARE_*) e le pagine (informativa, Termini, modulo di recesso, cookie policy, contatti, piede) non stampano un dato che manca o che ha la forma di un segnaposto: ora ogni campo ha la sua forma minima (P.IVA 11 cifre o codice fiscale, PEC e caselle con dominio, REA con numero, sede con un numero, capitale non zero) e un nome col marchio vale solo con una P.IVA o col nome di chi gestisce. Restano i dati veri: li deve dare Nicola (vedi domanda), poi vanno messi su Vercel produzione e il sito va ripubblicato (sono NEXT_PUBLIC_, il piede le legge nel browser). Il «deploy che fallisce se manca la P.IVA» proposto dal registro è una scelta di Nicola: non fatto. Validazione del testo da un legale: non verificabile da qui. Modificata una prova esistente che importa titolare attraverso app/contact/page.tsx (la-pagina-contatti-dice-chi-c-e-dietro: aggiunta una P.IVA con la forma giusta nel caso «MyCity S.r.l.», che senza P.IVA è proprio il difetto).",
+   "serve_file_altrui": "",
+   "domanda": "Nicola, servono i dati veri del titolare (non li invento). Variabili su Vercel produzione, poi ripubblicare: NEXT_PUBLIC_TITOLARE_NOME = nome legale (ditta individuale: nome e cognome, o la ditta col cognome; società: ragione sociale con la forma, es. «… S.r.l.»); NEXT_PUBLIC_TITOLARE_INDIRIZZO = sede (via, civico, CAP, comune, provincia), dovuta già oggi anche senza P.IVA; NEXT_PUBLIC_TITOLARE_PIVA = partita IVA a 11 cifre (o codice fiscale, da confermare col commercialista); NEXT_PUBLIC_TITOLARE_PEC; NEXT_PUBLIC_TITOLARE_EMAIL_PRIVACY (casella privacy letta davvero); solo se è una società: NEXT_PUBLIC_TITOLARE_REA (es. «PC-123456») e NEXT_PUBLIC_TITOLARE_CAPITALE (es. «10.000 € i.v.»). Facoltative (la riga compare solo se ci sono): NEXT_PUBLIC_TITOLARE_EMAIL_RESI, _EMAIL_RECLAMI, _EMAIL_LEGALE, _EMAIL_SICUREZZA, _EMAIL_SEGNALAZIONI, _REFERENTE_PRIVACY (oggi Nicolae Rotaru), _EMAIL_DPO (solo se un DPO è stato nominato formalmente). Inoltre: la soglia «P.IVA quando raggiungeremo i 5000 €» (commento in lib/legal/titolare.ts) va riverificata col commercialista: per il registro un marketplace che incassa commissioni e consegne deve avere la P.IVA dall'inizio. Vuoi anche che il deploy di produzione si fermi se nome legale o P.IVA mancano?"
+  },
+  {
+   "id": "R02-002",
+   "chiave": "privacy-legale|le recensioni dei clienti non si possono segnalare, mentre i termini promettono di togliere quelle non genuine",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-onda2-r01-006-recensione-segnalata-solo-admin.test.ts --reporter=dot",
+   "non_vacuita": "",
+   "prova": "Metà già fatta prima: «Segnala» su ogni recensione in app/product/[id]/page.tsx:1796 e components/store-sections/ReviewsSection.tsx:235; la rotta accetta il tipo recensione (app/api/segnalazioni/route.ts:38, :222) e il PATCH lascia partire «rimosso» quando la recensione non c'è più (app/api/segnalazioni/route.ts:382-389).",
+   "cosa_resta": "L'amministratore non ha uno strumento per togliere la recensione accolta né per avvisarne l'autore (DSA art. 17): nessun file in app/admin o app/api/admin tocca reviews/store_reviews. Una cancellazione dentro la PATCH di /api/segnalazioni era già stata fatta e tolta dal revisore (non reversibile dopo un reclamo, DSA art. 20). Dipende dalla scelta qui sotto e da file non miei.",
+   "serve_file_altrui": "Dopo la scelta. Se si NASCONDE (consigliato: reversibile): una migrazione onda3 con ALTER TABLE public.reviews ADD COLUMN IF NOT EXISTS nascosta_at timestamptz; lo stesso su public.store_reviews; le regole di lettura pubbliche «Reviews readable for visible products only» (migrations/129) e «Store reviews readable for approved stores» (migrations/709) con AND nascosta_at IS NULL; conteggi e medie dei voti che escludono le nascoste; poi app/api/admin/segnalazioni/accogli/route.ts accetta il tipo 'recensione' e fa UPDATE … SET nascosta_at = now() WHERE id = $1 AND nascosta_at IS NULL (prima reviews, poi store_reviews) con writeAudit, leggendo PRIMA l'autore e mandandogli la notifica con la motivazione (app/api/segnalazioni/esito/comunica.ts); app/admin/segnalazioni/page.tsx abilita «Accolta» per le recensioni; in app/api/segnalazioni/route.ts (mio, lo faccio dopo la scelta) contenutoAncoraOnline guarda nascosta_at invece dell'esistenza. Se si CANCELLA: stessa rotta accogli con DELETE col client di servizio, ma prima va salvata una copia (autore, testo, voto) per il reclamo.",
+   "domanda": "Una recensione segnalata e accolta come falsa o illecita va nascosta (reversibile se l'autore reclama; serve una migrazione) o cancellata (non si può rimettere)? E l'autore va avvisato con la motivazione (DSA art. 17: per me sì)?"
+  },
+  {
+   "id": "R02-003",
+   "chiave": "privacy-legale|la consegna è un incasso di mycity, ma per quei soldi non nasce nessun documento fiscale e i termini mandano il cliente a chiedere la fattura al negozio",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-r02-termini-chi-documenta-la-consegna.test.tsx --reporter=dot",
+   "non_vacuita": "",
+   "prova": "La parte di testo è già corretta: app/terms/page.tsx:209-216 non manda più al Venditore la fattura della consegna («Le spese di consegna invece le incassa MyCity … rivolgiti a MyCity, non al Venditore») e non promette un documento che non esiste.",
+   "cosa_resta": "Nessun documento fiscale nasce per la consegna (3-6 € per ordine incassati da MyCity). Come documentarla (documento commerciale giornaliero, procedura web, fattura su richiesta), con quale aliquota e regime lo decide il commercialista, e presuppone la posizione fiscale di R02-001. Dopo: righe separate «merce di <negozio>» e «consegna MyCity» nell'email di conferma (lib/email/templates.ts, non mio) e una pagina admin «Corrispettivi del giorno» con la somma di delivery_fee_cents degli ordini consegnati (non mia).",
+   "serve_file_altrui": "",
+   "domanda": "Col commercialista: come documentiamo la consegna incassata da MyCity (documento commerciale giornaliero / procedura dell'Agenzia / fattura su richiesta), con quale aliquota IVA e da quale partita IVA? Solo dopo si scrive il codice che genera o somma quel documento."
+  },
+  {
+   "id": "R02-004",
+   "chiave": "privacy-legale|la pulizia notturna dei documenti d'identità lasciati a metà iscrizione fallisce ogni notte nel database vero",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-r02-potatura-kyc.test.ts tests/unit/i-documenti-dell-iscrizione-a-meta-scadono.test.ts --reporter=dot ; poi sul Postgres locale: bash tests/sql/harness/apply.sh t && psql -d t -f tests/sql/rls/riparazione-r02-documenti-a-meta-di-notte.test.sql",
+   "non_vacuita": "",
+   "prova": "lib/privacy/potature-ritenzione.ts:592-626 (mancaLaMigrazione + potaturaKycIscrizioneAMeta): senza la 171 il passo si salta con un avviso e la notte non risponde più 500; con la 171 lavora. Rifatto oggi: le 2 prove vitest verdi (9 casi); sul Postgres 16 locale con tutte le 276 migrazioni tests/sql/rls/riparazione-r02-documenti-a-meta-di-notte.test.sql dà 7 controlli su 7 verdi (cancellazione dalla vista col ruolo di servizio, coda presa e svuotata, file rifiutati rimessi in coda).",
+   "cosa_resta": "Non codice: applicare migrations/171_i_documenti_d_identita_scadono.sql (e, se manca kyc_file_da_togliere_rimetti, il blocco 32 della 215) nel database vero, e tenere su Vercel la chiave di servizio e CANCELLAZIONI_A_ORARIO; fino ad allora i documenti delle iscrizioni a metà non vengono tolti (la notte però non fallisce). Il database vero non l'ho toccato.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R02-005",
+   "chiave": "architettura|senza la casella vera, l'unico recapito del titolare nell'informativa e nella cookie policy è il modulo web",
+   "esito": "parziale",
+   "commit": "509b7753a",
+   "file": [
+    "lib/legal/titolare.ts",
+    "app/privacy/page.tsx",
+    "app/cookies/page.tsx",
+    "tests/unit/onda3-r02-005-secondo-canale-del-titolare.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r02-005-secondo-canale-del-titolare.test.tsx --reporter=dot",
+   "non_vacuita": "Con titolare.ts, informativa e cookie policy riportati al commit prima: 4 casi su 5 rossi (nessun «Per posta:» nella sezione 1, nessun canale per posta o PEC nella sezione 5, cookie policy senza posta né PEC); verde solo la controprova senza sede.",
+   "prova": "",
+   "cosa_resta": "Appena ci sono sede e/o PEC, informativa (sezioni 1, 5, 9) e cookie policy le offrono come secondo canale, dallo stesso posto (altriCanaliDelTitolare in lib/legal/titolare.ts). Resta la casella privacy vera: crearla sul dominio mycity-marketplace.com, metterla in NEXT_PUBLIC_TITOLARE_EMAIL_PRIVACY su Vercel produzione e ripubblicare; e la sede (R02-001) per la posta.",
+   "serve_file_altrui": "",
+   "domanda": "Qual è la casella privacy che qualcuno legge davvero (es. privacy@mycity-marketplace.com)? Va creata e messa in NEXT_PUBLIC_TITOLARE_EMAIL_PRIVACY."
+  },
+  {
+   "id": "R02-006",
+   "chiave": "privacy-legale|i nomi di sedici account cancellati restano nel registro delle azioni",
+   "esito": "parziale",
+   "commit": "c8306e872",
+   "file": [
+    "lib/privacy/potature-ritenzione.ts",
+    "app/privacy/page.tsx",
+    "tests/unit/onda3-r02-006-registro-delle-azioni.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r02-006-registro-delle-azioni.test.tsx --reporter=dot",
+   "non_vacuita": "Con app/privacy/page.tsx riportato al commit prima: rosso «nessuna riga per il registro delle azioni»; resta verde il caso della potatura (usava già 12 e 14 mesi, ora letti dalle stesse costanti esportate).",
+   "prova": "La rotta di moderazione non scrive più il nome già da prima: app/api/admin/users/[id]/moderate/route.ts:350-356 (metadata: role e reason).",
+   "cosa_resta": "Le 20 righe vecchie (16 account cancellati) con metadata.name nel database vero: non codice. Nicola o la regista, sul database vero: prima SELECT count(*) FROM public.audit_logs WHERE target_table='profiles' AND metadata ? 'name' AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id::text = audit_logs.target_id); poi UPDATE public.audit_logs SET metadata = metadata - 'name' con la stessa condizione; lo stesso su public.activity_events (category='moderation', target_table='profiles'). Oppure aspettare la potatura (12 mesi audit_logs, 14 activity_events), che gira solo con CANCELLAZIONI_A_ORARIO accese. Anche l'unico file nel contenitore products di un proprietario che non esiste più va tolto a mano. Nessuna migrazione creata: una migrazione di soli dati non serve al codice.",
+   "serve_file_altrui": "Facoltativo, lib/account/cancellazione.ts: alla cancellazione dell'account azzerare anche il motivo libero scritto dagli amministratori: UPDATE audit_logs SET metadata = metadata - 'reason' WHERE target_table='profiles' AND target_id = <id> (il motivo può contenere il nome).",
+   "domanda": ""
+  },
+  {
+   "id": "R02-007",
+   "chiave": "privacy-legale|la conferma della newsletter scatta appena il link viene aperto, anche da un antivirus, e funziona anche con la newsletter spenta",
+   "esito": "riparato",
+   "commit": "f7b75d8a0",
+   "file": [
+    "app/api/newsletter/confirm/route.ts",
+    "lib/funzioni-al-lancio.ts",
+    "tests/unit/onda3-r02-007-newsletter-conferma-col-pulsante.test.ts",
+    "tests/unit/riparazione-onda2-r04-007-newsletter-confermata.test.ts",
+    "tests/unit/riparazione-r32-newsletter-riscritto-dopo-disiscrizione.test.ts",
+    "tests/unit/le-porte-pubbliche-che-scrivono-hanno-un-freno.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r02-007-newsletter-conferma-col-pulsante.test.ts tests/unit/riparazione-onda2-r04-007-newsletter-confermata.test.ts tests/unit/riparazione-r32-newsletter-riscritto-dopo-disiscrizione.test.ts tests/unit/le-porte-pubbliche-che-scrivono-hanno-un-freno.test.ts --reporter=dot",
+   "non_vacuita": "Con la rotta riportata al commit prima: 5 casi su 7 rossi, fra cui «aprire il link ha confermato l'iscrizione al posto della persona» (la GET scriveva) e «con la newsletter spenta si è registrato un consenso».",
+   "prova": "",
+   "cosa_resta": "Modificate tre prove esistenti che importano la rotta (chiamavano la GET per confermare): ora chiamano la POST, e due accendono NEWSLETTER_ACCESA col mock. La pagina col pulsante la disegna la rotta stessa (app/newsletter/page.tsx non è mio): HTML minimo coi colori della palette, CSP propria (form-action 'self'), noindex, no-referrer.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R02-008",
+   "chiave": "privacy-legale|chi fa una segnalazione lascia la sua email lì per sempre",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-r21-segnalazioni-email.test.ts --reporter=dot",
+   "non_vacuita": "",
+   "prova": "Già fatto prima: potatura notturna di email e testo 12 mesi dopo la decisione (lib/privacy/potature-ritenzione.ts:411-416), dichiarata nell'informativa (app/privacy/page.tsx:264); la cancellazione dell'account azzera email e testo delle segnalazioni fatte (lib/account/cancellazione.ts:321-331).",
+   "cosa_resta": "Le segnalazioni mai decise (stato ricevuta o in_esame, deciso_at vuoto) tengono email e testo senza un tetto. Cancellarle prima della decisione impedirebbe di mandare l'esito (DSA art. 16.5), quindi serve un termine scelto.",
+   "serve_file_altrui": "",
+   "domanda": "Per una segnalazione mai decisa, dopo quanti mesi dalla ricezione cancelliamo email e testo di chi l'ha fatta (proposta: 12 mesi da created_at, come per le decise)? Col numero aggiungo la potatura in lib/privacy/potature-ritenzione.ts e la frase nell'informativa."
+  },
+  {
+   "id": "R02-009",
+   "chiave": "privacy-legale|una recensione segnalata come falsa non si può accogliere né togliere",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-onda2-r01-006-recensione-segnalata-solo-admin.test.ts --reporter=dot",
+   "non_vacuita": "",
+   "prova": "Il 409 per ogni recensione accolta non c'è più: app/api/segnalazioni/route.ts:378-389 lascia partire «rimosso» quando la recensione non è più in reviews né in store_reviews.",
+   "cosa_resta": "Manca il modo di toglierla dal pannello: stessa scelta e stesse modifiche di R02-002.",
+   "serve_file_altrui": "Vedi R02-002 (migrazione nascosta_at oppure rotta accogli che cancella, pannello admin, avviso all'autore in esito/comunica.ts).",
+   "domanda": "Stessa domanda di R02-002: nascondere (reversibile) o cancellare una recensione accolta?"
+  },
+  {
+   "id": "R02-010",
+   "chiave": "privacy-legale|l'informativa non dice quanto teniamo i messaggi dei contatti e della chat, e per l'email con l'iban scrive «finché non la cancelliamo»",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/l-informativa-dice-quanto-resta-l-iban-mandato-dai-contatti.test.ts tests/unit/riparazione-r21-chat-informativa.test.ts --reporter=dot",
+   "non_vacuita": "",
+   "prova": "Contatti e chat hanno già la loro riga: app/privacy/page.tsx:253 (Contatti, MESI_DEI_MESSAGGI_DEI_CONTATTI = 24, applicato dalla potatura) e :260 (chat col negozio: fino alla cancellazione dell'account).",
+   "cosa_resta": "Per l'email con l'IBAN l'informativa scrive ancora «resta nella casella dell'assistenza finché non la cancelliamo» (lib/privacy/iban-per-email.ts:36-37 e :51-55): manca un termine, che il codice non può far rispettare (la casella si svuota a mano).",
+   "serve_file_altrui": "",
+   "domanda": "Entro quanto cancelliamo a mano dalla casella dell'assistenza l'email con l'IBAN del rimborso (proposta del registro: 90 giorni dal bonifico)? E l'avviso interno del rimborso fra le notifiche degli amministratori? Coi numeri aggiorno le frasi in lib/privacy/iban-per-email.ts."
+  },
+  {
+   "id": "R02-011",
+   "chiave": "privacy-legale|il campo città della cassa è testo libero",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "components/checkout/ShippingAddressForm.tsx:288-296: «Città» è testo libero; la zona di consegna è un raggio dal negozio (RAGGIO_CONSEGNA_KM, frase FRASE_DELLA_ZONA), non un elenco di comuni.",
+   "cosa_resta": "Una scelta da elenco chiuso (CAP → comune) cambia cosa il cliente può scrivere in cassa: è una scelta di prodotto, e senza l'elenco dei comuni serviti non si scrive.",
+   "serve_file_altrui": "",
+   "domanda": "La città in cassa deve diventare una scelta da elenco (CAP → comune)? Se sì, quali comuni (oggi la consegna è un raggio dal negozio: solo Piacenza, o anche i comuni vicini dentro il raggio)?"
+  },
+  {
+   "id": "R02-012",
+   "chiave": "privacy-legale|la bozza di chi non completa l'accesso non si cancella all'uscita dall'account o per un altro utente",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-onda2-r01-012-bozza-cassa-sessione-finita.test.ts --reporter=dot",
+   "non_vacuita": "",
+   "prova": "Già fatto prima: la bozza della cassa si toglie a ogni SIGNED_OUT (components/providers/QueryProvider.tsx:174-180) e alla sessione finita da sola che arriva come INITIAL_SESSION vuota (lib/account/piu-account.ts:317-328).",
+   "cosa_resta": "La bozza di un ospite che non completa l'accesso passa al primo utente che entra dopo su quel browser (app/checkout/page.tsx la riprende senza scadenza): serve una scadenza in bozzaLetta (lib/bozza-checkout.ts, sceltaIl già salvato), di durata da decidere. Nei miei file (Navbar, QueryProvider) non c'è un punto sicuro: pulire all'ingresso romperebbe proprio il caso dell'ospite che va ad accedere.",
+   "serve_file_altrui": "lib/account/piu-account.ts, dimenticaTutti (riga 182): togliere anche le copie messe da parte per gli altri account, for (const k of chiaviCon(DA_PARTE, d)) togli(d, k); (oggi mycity:da-parte:<id>:mc_checkout_draft resta dopo «Esci»). Dopo la scelta: lib/bozza-checkout.ts, bozzaLetta scarta la bozza se adesso - sceltaIl supera N minuti.",
+   "domanda": "Dopo quanto tempo la bozza della cassa scritta da un ospite (nome, telefono, indirizzo) va scartata se nessuno la riprende? Attenzione: R03-025 sostiene il caso «bozza alle 22:30, link di conferma email aperto alle 8:15 del giorno dopo»; una scadenza breve (30-60 min) protegge i dispositivi condivisi ma rompe quel caso."
+  }
+ ],
+ "nuovi_difetti_visti": [
+  "lib/health/titolare-check.ts (non mio): con le nuove regole di forma una variabile messa ma storta (es. P.IVA «IT 0123») risulta «Mancano nelle variabili del progetto: partita IVA»; sarebbe più chiaro dire «messa ma con una forma non valida».",
+  "app/api/admin/users/[id]/moderate/route.ts:355: il registro tiene il motivo libero scritto dall'amministratore (reason), che può contenere il nome della persona e non si azzera alla cancellazione dell'account (solo dopo 12 mesi con la potatura).",
+  "lib/account/piu-account.ts:182: dimenticaTutti non toglie le copie mycity:da-parte:<id>:* (bozza della cassa compresa) degli altri account dopo «Esci» (già nota in R02-012, riportata per la regista)."
+ ]
+}
