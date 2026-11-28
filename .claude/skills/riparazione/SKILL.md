@@ -165,6 +165,12 @@ La riscrittura della skill in una carta da circa 12 KB è nel piano della settim
 
 ---
 
+## L'armonia nascosta nelle riparazioni (Nicola, 28/11/2026)
+Ogni riparatore che tocca un file del marketplace che si vede lo lascia un passo più in armonia, solo nella
+parte che ripara e senza spostare niente (skill `armonia`, «La linea per tutto il resto»). Nel pagamento solo
+proporzioni e spazi. Il collaudatore guarda `node scripts/armonia-adozione.mjs` prima e dopo l'onda: il
+numero sale o resta uguale, mai scende.
+
 ## Passo 0 — Capire la richiesta (30 secondi, zero agenti)
 
 Dalla frase si ricavano tre cose. Se una manca e non si deduce, si fa **una** domanda.
