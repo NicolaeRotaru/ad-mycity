@@ -1798,6 +1798,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **La ad-mycity#1122** («MyCity non avrà mai dipendenti»), aperta dopo il primo controllo, aveva le prove rosse e un conflitto con main. Lo strumento dei fatti aveva riordinato tutto il registro. L'ho rimesso nell'ordine di main, con dentro solo il fatto nuovo `strategia.zero-dipendenti`. Ho risolto i conflitti tenendo tutte e due le parti e spezzato due frasi lunghe. È entrata con la PR del ramo `ccr-f6b282b8-su6p2c`.
 - **Colore:** 🔴 per le unioni sul sito, 🟡 per la memoria. Fatte sulla richiesta esplicita di Nicola di unire tutte le PR aperte.
 
+## 2026-11-28 14:25 — Il sito costruito all'accettazione va online subito (🟡, decisione di Nicola)
+- **Cosa ha detto Nicola:** «Il sito va online subito». Il sito lo sta costruendo una sessione sua in un altro account, e si aspetta la sua PR per vedere cosa fa.
+- **Cosa vuol dire:** appena il sito fatto e finito è pronto va online, senza un'anteprima da approvare dal titolare. Per il sito vale questa scelta di Nicola al posto del paletto 3 (`prodotto.paletti`, il negozio approva le anteprime). Il sì del titolare sul link basta.
+- **Ancora aperto:** l'indirizzo del sito. Si vedrà nella PR dell'altra sessione.
+- **Fatto:** aggiornato `agenzia.lavoro-all-accettazione` in `registro-fatti.json`, con la frase vecchia in caccia. Aggiornate `LAVORO-APERTO.md` e `BACHECA-SESSIONI.md`. Detto alla sessione del test di Raquel Cafè.
+- **Colore:** 🟡. Memoria su un ramo con PR.
 ## 2026-11-28 13:42 — L'armonia nascosta diventa la linea di ogni lavoro sul marketplace (🟡, firma di Nicola)
 - **Cosa ha chiesto Nicola:** «sulla base di questo verrà costruito tutto il resto: nuove modifiche, nuove correzioni, nuove riparazioni, qualsiasi cosa sul marketplace userà come linea questo, perché adesso non puoi farlo tutto. Se riesci a fare, fai quello che riesci a fare».
 - **Fatto:** nel marketplace le classi Tailwind dell'armonia, additive (spazi di Fibonacci, scala aurea, colonne auree, rapporti di Alberti e Palladio, curva armonica), e la misura `scripts/armonia-adozione.mjs`: oggi 5 file su 377 che disegnano qualcosa. Nella macchina la regola del passo in avanti, nella skill `armonia`, nel manuale dell'AD, nella skill `riparazione` e nel mansionario di tech.

@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-11-28 13:10
+aggiornato: 2026-11-28 14:30
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-11-28 14:25 | «Bozza del sito web» (AD) | **Il sito del cliente va online subito**, appena è pronto, senza un'anteprima da approvare. Lo costruisce una sessione di Nicola in un altro account; si aspetta la sua PR per vedere come lo fa e a quale indirizzo. Aggiornato `agenzia.lavoro-all-accettazione` in `registro-fatti.json`. |
 | 28/11 13:42 | tutte le sessioni che toccano il marketplace | **L'armonia nascosta è la linea di ogni lavoro sul marketplace**: nuove funzioni, correzioni, riparazioni. Chi tocca un file che si vede lo lascia un passo più in armonia, senza spostare niente; nel pagamento solo proporzioni e spazi. La misura (`scripts/armonia-adozione.mjs` nel marketplace) non deve mai scendere. Skill `armonia`, sezione «La linea per tutto il resto». |
 | 2026-11-28 13:10 | «Bozza del sito web» (AD) | Al sì del titolare partono da soli, senza SDG, tutti i lavori dei servizi scelti: il sito fatto e finito (non più la bozza), il piano completo e l'analisi. SDG non approva e non chiede più. Il sì del venditore e quello del titolare bastano. Fatto in `registro-fatti.json`: `agenzia.lavoro-all-accettazione`. Sul test di Raquel Cafè, `sito_web` aggiunto all'ordine alle 13:04. |
 | 28/11 ~12:20 | all'AD (`…L1aM88gNk6hpnU6gX`) | **MyCity non avrà mai dipendenti.** La macchina gestisce da sola tutto quello che si fa online, dal marketing allo sviluppo. Dove serve una presenza fisica usa partner commerciali. Registro-fatti `strategia.zero-dipendenti`. Quattro piani scritti prima prevedono ancora assunzioni: aspettano la scelta di Nicola (LAVORO-APERTO) |
