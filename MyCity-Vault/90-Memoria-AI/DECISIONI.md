@@ -1778,3 +1778,14 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Sistemate prima di unire:** la #355 si scontrava con la #372 su una frase («dal tuo negozio» contro «dalla tua attività», `sdg.lessico`). È entrata con la mycity#374, che aggiorna la prova. La #1121 rompeva 3 prove della macchina: `CLAUDE.md` superava il tetto di 18.000 byte e la skill nuova mancava nel censimento. È entrata con la ad-mycity#1123: la regola dell'armonia sta nel manuale dell'AD, al passo «Agisci».
 - **Non unita:** la ad-mycity#1048 (dal link Google Maps alla proposta). Aspetta due risposte legali di Nicola, ha 4 file in conflitto con main e, se si unisce, va fatta con squash.
 - **Colore:** 🔴. Ogni unione su main del sito va subito in produzione su Vercel. Fatta sulla richiesta esplicita di Nicola.
+## 2026-11-28 12:25 — MyCity non avrà mai dipendenti: la macchina fa l'online, i partner il fisico (decisione di Nicola)
+- **Cosa ha detto Nicola:** verso le 12:20, in chat all'AD (`session_01R8112L1aM88gNk6hpnU6gX`): «MyCity è senza dipendenti, è autonoma, sa ragionare, è viva [...] sfrutta i partner commerciali solo lì dove non può arrivare fisicamente [...] I dipendenti, come ho detto, non li avrà mai.»
+- **Fatto:** registrato il fatto `strategia.zero-dipendenti` nel registro dei fatti; il guardiano della coerenza resta verde. Scritto anche in BACHECA-SESSIONI e in LAVORO-APERTO.
+- **Aperto:** quattro documenti prevedono ancora assunzioni: `06-Piani/Piano Operativo.md` riga 122, `05-Soldi-Rischi/Rischi & Compliance.md` riga 24, `05-Soldi-Rischi/REGISTRO-RISCHI.json` riga 48, `07-Agenti/kit/people-talent-KIT.md` riga 160. Non li ho riscritti: due sono pagine di Nicola, e il rimedio per i rider è una scelta legale. La domanda a Nicola è in LAVORO-APERTO.
+- **Colore:** 🟢 per la memoria; la riscrittura dei piani è 🟡 e aspetta la firma di Nicola.
+
+## 2026-11-28 13:15 — Le PR del 28/11: la #355 entra da sola, e la #1122 entra sistemata (🔴, firma di Nicola)
+- **Orari:** ora di Piacenza.
+- **Correzione della voce delle 12:45:** la mycity#355 non è entrata con la #374. Alle 12:58 un'altra sessione l'ha corretta con la stessa modifica, byte per byte. Ho unito la #355 (squash 3650c067) e chiuso la #374 come doppione. La ad-mycity#1121 è chiusa con un rimando alla #1123, perché qui i merge normali non sono ammessi.
+- **La ad-mycity#1122** («MyCity non avrà mai dipendenti»), aperta dopo il primo controllo, aveva le prove rosse e un conflitto con main. Lo strumento dei fatti aveva riordinato tutto il registro. L'ho rimesso nell'ordine di main, con dentro solo il fatto nuovo `strategia.zero-dipendenti`. Ho risolto i conflitti tenendo tutte e due le parti e spezzato due frasi lunghe. È entrata con la PR del ramo `ccr-f6b282b8-su6p2c`.
+- **Colore:** 🔴 per le unioni sul sito, 🟡 per la memoria. Fatte sulla richiesta esplicita di Nicola di unire tutte le PR aperte.
