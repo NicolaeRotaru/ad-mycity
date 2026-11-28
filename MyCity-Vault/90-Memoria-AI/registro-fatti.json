@@ -2148,6 +2148,16 @@
       "esenzioni": []
     },
     {
+      "id": "sdg.premium-incluso",
+      "nome": "SDG ha il Premium incluso",
+      "valore": "SDG Agenzia, il partner che realizza i servizi, ha per regola l'abbonamento Premium, incluso: è l'unico che non paga e non sceglie l'abbonamento (Nicola, 28/11/2026 verso le 13:40). Sul sito vive in un posto solo, lib/agenzia/abbonamento-di-sdg.ts, senza scritture sul database: menu, dashboard, pagina Abbonamento e Profilo dicono «Piano Premium · incluso», e le rotte che accettano o pagano un abbonamento rifiutano SDG.",
+      "fonte": "Nicola in chat all'AD, 28/11/2026 dal telefono: «metti già di standard SDG è un abbonamento premium ed è l'unico che non paga, quindi togli la funzione dentro SDG di scegliere l'abbonamento»",
+      "aggiornato": "2026-11-28 14:30",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
       "id": "clienti.tropico-premium",
       "nome": "clienti.tropico-premium",
       "valore": "Tropico Latino è nell'abbonamento Premium dal piano di dicembre 2026, e non paga: è l'unico cliente che non paga. Il Premium sul Tropico è la prova per distinguere bene Premium, Business e Base, cioè capire cosa offrire in ogni fascia. Ogni contenuto porta lo strato da cui viene (base, business, premium) e a fine mese si misura cosa ha reso ogni strato. Le spese vere fuori dal canone (budget della pubblicità, eventi) restano da decidere con Nicola.",
