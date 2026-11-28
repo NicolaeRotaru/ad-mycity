@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-11-28 13:10
+aggiornato: 2026-11-28 13:23
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Perché l'analisi del venditore non trova sito e social: causa trovata e riparazione da scegliere (28/11 13:23).** Alle 13:10 Nicola ha chiesto perché la caffetteria di prova è uscita «senza sito». Il sito invece c'è. La caffetteria è PROVA - Raquel Cafè, in Piazza Duomo 23. Le quattro strade dell'analisi sono andate a vuoto tutte: link Google letto solo per nome e indirizzo, locale assente da OpenStreetMap, sito indovinato fra soli 6 indirizzi, AD che vede solo gli estratti. La quinta strada, le fonti ufficiali, è spenta: nessuna chiave Google su Vercel, Instagram spento su n8n. Stessa cosa al Movida Cafè. Trovati 4 buchi nel codice, uno è che il sito trovato dall'AD non arriva al negozio iscritto. A Nicola toccano tre cose. La prima è l'indirizzo del sito del Raquel, che serve come prova. La seconda è la chiave del browser di Google. La terza è il via alle riparazioni A e B nel sito e in n8n. Le tre richieste sono nella carta 276 della coda delle approvazioni. Il referto: `consegne/audit/2026-11-28-sito-e-social-non-trovati.md`.
 
 **Al sì del titolare partono da soli sito fatto e finito, piano e analisi: due tue scelte prima di costruire (2026-11-28 13:10).** Nicola l'ha deciso sul test di Raquel Cafè: niente più passaggio da SDG, niente più bozza. La partenza automatica esiste già per i servizi scelti. Mancano tre cose: il sito completo al posto della bozza di testi, il nuovo tentativo automatico quando n8n non risponde e i testi senza il «sì di SDG». Le due scelte: il sito va online subito o dopo che il titolare vede l'anteprima, e a quale indirizzo vive. Poi la costruzione parte in una sessione sua. Regola: `agenzia.lavoro-all-accettazione` in `registro-fatti.json`; storia in `DECISIONI.md`. Per chi costruisce, due cose arrivate alle 13:10. ① Il «n8n non risponde» del piano di Raquel Cafè: fra le 10:30 e le 10:45 al flusso 14 non è arrivata nessuna chiamata, dalle 10:47 sì. Era un guasto di quel momento: la prova che serve il nuovo tentativo da solo. ② L'armonia nel sito. La firma si calcola con `firmaDi({ nome, data })`. La data è quella d'apertura o `nascitaAttivita`, mai quella di oggi. `TramaNascosta` sta solo nei margini, con opacità massima dell'8%. Il colore resta quello del marchio. La prova è `tests/unit/armonia-nascosta-dentro-ogni-sito.test.tsx`. Vale anche qui la scelta ancora aperta sull'armonia, scritta più in basso nella sua voce.
 
