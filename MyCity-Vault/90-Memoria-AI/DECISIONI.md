@@ -1832,3 +1832,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Collaudo:** primo giro bocciato da tutti e due i collaudatori (omonimi con una parola in comune, rinvii verso Facebook, nomi fatti di sole parole comuni). Riparato; 35 prove rosse se si toglie la riparazione; 15.675 prove del sito verdi al primo giro. Ricollaudo in corso alle 15:05.
 - **Colore:** 🟡. Il sito cambia in produzione solo quando Nicola unisce la richiesta.
 
+## 2026-11-28 15:30 — La scheda che non trovava sito e social: terzo collaudo rosso, la scelta a Nicola (🟡)
+- **Stato:** tre giri di collaudo, tre bocciature, ogni volta riparate con prove che diventano rosse se si toglie la riparazione. Commit `c891b62` nel ramo `ccr-a62e06b9-vjlwcw` di mycity. Nessuna richiesta di unione aperta.
+- **Il nodo:** gli omonimi esatti («Bar Sport», «Bar Roma») e gli indirizzi scritti in modo diverso da Google tirano in direzioni opposte. Il controllo dell'indirizzo ferma l'omonimo ma scarta il sito vero quando la pagina scrive «Via Mazzini» e Google «Via Giuseppe Mazzini» (8 casi su 8 nel terzo collaudo).
+- **Regola applicata:** al terzo rosso non parte un quarto giro (skill `collaudo`). Portate a Nicola tre strade; consigliata «restringi».
+
