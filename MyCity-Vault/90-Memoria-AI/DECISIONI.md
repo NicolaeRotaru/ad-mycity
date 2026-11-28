@@ -1761,3 +1761,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Prima di unire:** su GitHub 10 controlli verdi e 1 saltato apposta (la cassa vera); nessun conflitto con main.
 - **Fatto:** unione con squash alle 10:46, commit 228d1ca. Vercel ha pubblicato in produzione alle 10:49 (dpl_HmeXMSx1bQAJGHyveLgVumiUZAF4, READY). Ho verificato che `lockAcquireTimeout:5e3` è nei file JavaScript del sito vero.
 - **Colore:** 🔴, pubblicazione in produzione, fatta sulla richiesta esplicita di Nicola.
+
+## 2026-11-28 12:25 — MyCity non avrà mai dipendenti: la macchina fa l'online, i partner il fisico (decisione di Nicola)
+- **Cosa ha detto Nicola:** verso le 12:20, in chat all'AD (`session_01R8112L1aM88gNk6hpnU6gX`): «MyCity è senza dipendenti, è autonoma, sa ragionare, è viva [...] sfrutta i partner commerciali solo lì dove non può arrivare fisicamente [...] I dipendenti, come ho detto, non li avrà mai.»
+- **Fatto:** registrato il fatto `strategia.zero-dipendenti` nel registro dei fatti; il guardiano della coerenza resta verde. Scritto anche in BACHECA-SESSIONI e in LAVORO-APERTO.
+- **Aperto:** quattro documenti prevedono ancora assunzioni: `06-Piani/Piano Operativo.md` riga 122, `05-Soldi-Rischi/Rischi & Compliance.md` riga 24, `05-Soldi-Rischi/REGISTRO-RISCHI.json` riga 48, `07-Agenti/kit/people-talent-KIT.md` riga 160. Non li ho riscritti: due sono pagine di Nicola, e il rimedio per i rider è una scelta legale. La domanda a Nicola è in LAVORO-APERTO.
+- **Colore:** 🟢 per la memoria; la riscrittura dei piani è 🟡 e aspetta la firma di Nicola.
