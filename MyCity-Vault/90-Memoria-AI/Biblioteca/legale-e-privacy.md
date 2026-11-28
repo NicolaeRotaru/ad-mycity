@@ -62,7 +62,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
 - L'idea: un appalto di servizi è genuino quando l'appaltatore organizza i mezzi, dà lui gli ordini ai lavoratori e
   si prende il rischio d'impresa. Due segnali di appalto finto: il pagamento a ore e l'appaltatore che lavora per un solo cliente.
 - Da chi: codice civile art. 1655; D.Lgs. 276/2003 art. 29 comma 1; commenti di EcNews e prassi raccolte nei risultati.
-- Solidità: norma per i requisiti; interpretazione per i segnali (è giurisprudenza, varia caso per caso).
+- Solidità: i requisiti sono norma. I due segnali sono interpretazione: vengono dai giudici e cambiano caso per caso.
 - Per MyCity: pagare **a consegna fatta** è un buon segnale, perché è un prezzo per un risultato. I 3 euro a giro più
   1 euro per ogni negozio in più del registro vanno bene come prezzo pagato a un'azienda. Meglio un partner che
   consegna anche per altri clienti: un partner che vive solo di noi sembra un nostro reparto.
@@ -75,8 +75,9 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
   somministrati all'appaltatore.
 - Solidità: norma.
 - In più, dal 2024: i lavoratori in appalto devono avere un trattamento non inferiore al contratto collettivo del settore.
-  L'appalto illecito è di nuovo reato, per il committente e per l'appaltatore: un mese di arresto o 60 euro di
-  ammenda per ogni lavoratore e ogni giorno, da 5.000 a 50.000 euro (D.L. 19/2024, legge 56/2024; riportato da Ipsoa).
+  L'appalto illecito è di nuovo reato, sia per il committente sia per l'appaltatore. La pena è un mese di arresto
+  o un'ammenda di 60 euro per ogni lavoratore e ogni giorno. L'ammenda va da 5.000 a 50.000 euro.
+  Fonte: D.L. 19/2024 convertito dalla legge 56/2024, come riportato da Ipsoa.
 - Per MyCity: esempio. Il partner ha 2 rider, non li paga per 3 mesi e chiude. I rider possono chiedere quegli
   stipendi a noi. Difesa: chiedere il DURC (il certificato che i contributi sono in regola) alla firma e ogni mese
   prima di pagare la fattura. Più una dichiarazione mensile che gli stipendi sono stati pagati.
@@ -102,7 +103,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
 
 ### B. Privacy
 
-**7. Per ogni flusso di dati va scritto chi decide (titolare) e chi esegue (responsabile).**
+**7. Per ogni flusso di dati va scritto chi decide e chi esegue.**
 - L'idea: il titolare decide perché e come si usano i dati. Il responsabile li tratta per conto del titolare, con un
   contratto scritto (articolo 28 del GDPR). Avere un vantaggio commerciale in comune non rende due aziende contitolari.
 - Da chi: EDPB, Linee guida 07/2020; Corte di giustizia UE, causa C-492/23 del 2/12/2025 (dal quaderno del reparto).
@@ -180,7 +181,7 @@ Prima quelle che sbloccano consegne vere per Pane Quotidiano, cioè cassa entro 
    *Cinque domande:* sblocca le consegne senza dipendenti, zero fatica al negozio, nessun paletto rotto, cassa dal primo ordine.
 2. 🔴 **Nicola decide: niente fattorino esterno singolo pagato dal nostro sito.** I 3 euro più 1 del registro diventano
    il prezzo pagato all'azienda partner. Tocca due fatti del registro (compenso e fattorino esterno), quindi firma sua.
-   *Cinque domande:* evita un dipendente di fatto; il cliente paga lo stesso; nessun paletto rotto.
+   *Cinque domande:* evita un dipendente di fatto. Il cliente paga lo stesso e nessun paletto si rompe.
 3. 🔴 **Un'ora di parere da un avvocato del lavoro prima di firmare col partner.** La domanda è quella
    dell'idea 2. È una spesa, quindi decide Nicola.
    *Cinque domande:* protegge la cassa da cause di lavoro; non tocca negozi né clienti.

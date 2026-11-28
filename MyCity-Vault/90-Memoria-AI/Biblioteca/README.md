@@ -67,20 +67,22 @@ senior: <agente che l'ha studiato>
    non partono da sole.
 
 ## Gli scaffali
+Il riassunto dell'ondata 1 è in `ondata-1-riassunto.md`.
+
 | Scaffale | Senior | Stato |
 |---|---|---|
-| `marketing-locale.md` | marketing | ondata 1, in studio |
-| `contenuti-social.md` | content-social | ondata 1, in studio |
-| `vendite-ai-negozi.md` | vendite | ondata 1, in studio |
-| `clienti-assistenza.md` | customer-success | ondata 1, in studio |
-| `soldi-e-prezzi.md` | finanza | ondata 1, in studio |
-| `legale-e-privacy.md` | legale-privacy | ondata 1, in studio |
-| `partner.md` | partner-management | ondata 1, in studio |
-| `prodotto-ux-conversione.md` | ux-designer | ondata 1, in studio |
-| `strategia-e-marketplace.md` | corporate-strategy | ondata 1, in studio |
-| `programmazione-codice-pulito.md` | tech | ondata 1, in studio |
-| `programmazione-sicurezza.md` | security | ondata 1, in studio |
-| `programmazione-stack-e-test.md` | sdet | ondata 1, in studio |
+| `marketing-locale.md` | marketing | fatto il 28/11, fonti lette davvero: 6 su 19 |
+| `contenuti-social.md` | content-social | fatto il 28/11, fonti lette davvero: 8 su 15 |
+| `vendite-ai-negozi.md` | vendite | fatto il 28/11, fonti lette davvero: 4 su 15 |
+| `clienti-assistenza.md` | customer-success | fatto il 28/11, fonti lette davvero: 6 su 23 |
+| `soldi-e-prezzi.md` | finanza | fatto il 28/11, fonti lette davvero: 11 su 19 |
+| `legale-e-privacy.md` | legale-privacy | fatto il 28/11, fonti lette davvero: 1 su 20, da rifare |
+| `partner.md` | partner-management | fatto il 28/11, fonti lette davvero: 1 su 21, da rifare |
+| `prodotto-ux-conversione.md` | ux-designer | fatto il 28/11, fonti lette davvero: 9 su 14 |
+| `strategia-e-marketplace.md` | corporate-strategy | fatto il 28/11, fonti lette davvero: 12 su 17 |
+| `programmazione-codice-pulito.md` | tech | fatto il 28/11, fonti lette davvero: 13 su 20 |
+| `programmazione-sicurezza.md` | security | fatto il 28/11, fonti lette davvero: 19 su 21 |
+| `programmazione-stack-e-test.md` | sdet | fatto il 28/11, fonti lette davvero: 18 su 20 |
 
 Ancora da studiare (ondata 2, con il tetto di spesa di Nicola): dati e analisi, SEO, pubblicità a pagamento,
 consegne e logistica, n8n e automazioni, accessibilità, design grafico.
