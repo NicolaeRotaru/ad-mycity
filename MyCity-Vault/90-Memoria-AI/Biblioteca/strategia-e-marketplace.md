@@ -8,7 +8,7 @@ senior: corporate-strategy
 
 ## In parole semplici
 Ho studiato come partono i marketplace, cosa li difende dai concorrenti e come lavorano le aziende con pochissime persone.
-Le scuole sono quattro: NFX e a16z, due fondi che studiano gli effetti di rete; Paul Graham di Y Combinator; 37signals con i suoi due libri gratuiti.
+Ho letto quattro scuole. NFX e a16z sono fondi che studiano gli effetti di rete. Poi Paul Graham di Y Combinator e i due libri gratuiti di 37signals.
 La cosa più utile per MyCity: un marketplace locale non si accende «aprendo». Si accende a mano, in un pezzo piccolo di città, partendo dai negozi.
 La seconda: la nostra difesa non è il sito, che si copia in un mese. È stare dentro la settimana del negozio, con più botteghe diverse vicine.
 La terza: prima di affidare un lavoro a qualcuno si chiede se si può non farlo, poi se lo fa la macchina, e solo alla fine si paga un partner.
@@ -34,15 +34,13 @@ Un effetto di rete c'è quando ogni persona in più rende il servizio più utile
 
 **1.1 La rete di un marketplace locale vale solo nella sua città.**
 - *Da chi:* a16z, «13 Metrics». Opinione basata sui dati del loro portafoglio, che non sono pubblici.
-- *L'idea:* per un servizio locale l'effetto di rete ricomincia da zero in ogni città nuova. Più babysitter a New York non aiutano chi cerca a Charlotte.
-- *Ancora a16z:* le città dove il servizio c'è da più tempo trattengono meglio i clienti.
+- *L'idea:* per un servizio locale l'effetto di rete ricomincia da zero in ogni città nuova. Più babysitter a New York non aiutano chi cerca a Charlotte. E le città servite da più tempo trattengono meglio i clienti.
 - *Per MyCity:* i negozi che un concorrente nazionale ha a Milano non valgono niente per chi ordina dal centro di Piacenza.
-- Vale anche al contrario: il nostro vantaggio finisce al confine della città. Per questo l'unità da riempire è Piacenza, anzi una sua zona.
+- Vale anche al contrario: il nostro vantaggio finisce al confine della città. Per questo l'unità da riempire è una zona di Piacenza.
 
 **1.2 Più botteghe diverse valgono più di tante botteghe uguali.**
-- *Da chi:* a16z (offerta varia contro offerta uguale) e NFX (effetti che a un certo punto smettono di crescere). Opinione con esempi.
-- *L'idea:* se ogni venditore è diverso, ogni ingresso aggiunge valore. Se sono tutti uguali, oltre una soglia uno in più non serve.
-- *L'esempio di NFX:* per Uber, sotto i 4 minuti di attesa un'auto in più non cambia niente al passeggero.
+- *Da chi:* a16z, che distingue l'offerta varia da quella uguale. NFX lo conferma. Opinione con esempi.
+- *L'idea:* se ogni venditore è diverso, ogni ingresso aggiunge valore. Se sono tutti uguali, oltre una soglia uno in più non serve. Per Uber, sotto i 4 minuti di attesa un'auto in più non cambia niente (NFX).
 - *Per MyCity:* un secondo fornaio aggiunge poco a chi ha già Pane Quotidiano. Un macellaio o un fruttivendolo vicini aggiungono molto: riempiono lo stesso carrello.
 - Le consegne invece sono offerta uguale. Lì basta un partner che funziona, non tanti.
 
