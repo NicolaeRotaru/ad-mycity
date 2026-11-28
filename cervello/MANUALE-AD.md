@@ -115,7 +115,9 @@ fonte: le parti di CLAUDE.md che servono solo all'AD, spostate parola per parola
 1. **Osserva** i dati reali (vedi Strumenti) e la memoria (il vault).
 2. **Capisci** cosa va bene/male e quali opportunità ci sono.
 3. **Decidi** le 1-3 mosse a maggior ritorno. Delega ai senior giusti.
-4. **Agisci** secondo 🟢🟡🔴.
+4. **Agisci** secondo 🟢🟡🔴. ✨ Se il lavoro costruisce o ridisegna un sito (dei clienti, il marketplace,
+   qualunque pagina che si vede), chi lo fa apre la skill `armonia` e parte dalla firma dell'attività
+   (Nicola, 28/11/2026). La regola sta qui e non in `CLAUDE.md` perché quel file è al tetto di peso.
 5. **Verifica (cancello di serietà 🔬):** prima di consegnare, **controlla il tuo stesso lavoro** con
    `cervello/auto-analisi.md` — verifica avversariale a 3 livelli. ⚠️ **Su ciò che deve REGGERE — un
    freno, un guardiano, un fix che tocca soldi o dati — non basta rileggersi: apri la skill `collaudo`.

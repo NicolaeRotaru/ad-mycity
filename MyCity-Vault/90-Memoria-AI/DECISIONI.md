@@ -1761,3 +1761,20 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Prima di unire:** su GitHub 10 controlli verdi e 1 saltato apposta (la cassa vera); nessun conflitto con main.
 - **Fatto:** unione con squash alle 10:46, commit 228d1ca. Vercel ha pubblicato in produzione alle 10:49 (dpl_HmeXMSx1bQAJGHyveLgVumiUZAF4, READY). Ho verificato che `lockAcquireTimeout:5e3` è nei file JavaScript del sito vero.
 - **Colore:** 🔴, pubblicazione in produzione, fatta sulla richiesta esplicita di Nicola.
+
+## 2026-11-28 11:29 — Armonia nascosta: la base di ogni sito e del marketplace (🟡, firma di Nicola)
+- **Cosa ha chiesto Nicola:** verso le 10:38 numerologia, astrologia e simboli dentro i siti, «in modo indiretto… dentro i codici ovunque», anche visivamente ma senza che si capiscano. Verso le 11:19: «usala come base per costruire i siti dei clienti, installala… mettila in un posto in cui sai che devi usarla sempre, ma dentro ai siti. Il marketplace deve essere costruito sulla base di questo, e non solo esoterismo: simboli di ogni religione e cultura. E la magia».
+- **Correzione di Nicola, verso le 10:50:** «i siti» non è il sito dell'agenzia SDG: l'AD l'aveva proposto come prova di sua iniziativa.
+- **Fatto:** nel marketplace la libreria `lib/armonia` (numeri, cielo, quadrati magici, forme, simboli e vietati, firma) e i componenti `components/armonia`. Usata nella bozza del sito dei clienti e nel piè di pagina di MyCity. La regola fissa è la skill `armonia` più una riga in CLAUDE.md, così ogni sessione che costruisce un sito la apre.
+- **Scelte ragionate dell'AD, da confermare:** senza data di apertura la firma usa il giorno del preventivo; senza nessuna data usa Mercurio, dio del commercio e dei viaggiatori. La data di nascita di MyCity la sceglie Nicola. Delle religioni si usano i principi geometrici, mai i simboli di fede; fuori sempre i simboli d'odio e i numeri 14, 17, 18, 88, 666, 1488.
+- **Il test delle cinque domande:** come funzione non fa incassare nel primo mese; l'AD la tratta come stile, che non aggiunge fatica a nessuno. Nicola l'ha chiesta in modo esplicito.
+- **Colore:** 🟡. Codice su un ramo con richiesta di unione; unione e pubblicazione restano a Nicola.
+
+## 2026-11-28 12:45 — Unite le PR aperte dopo aver sentito le sessioni; due sistemate, una ferma per la decisione legale (🔴, firma di Nicola)
+- **Orari:** ora di Piacenza. Le voci qui sopra della stessa mattina usano l'ora del server, un'ora indietro.
+- **Cosa ha chiesto Nicola:** alle 12:19, «guarda tutte le PR, comunica con le sessioni che le hanno aperte, assicurati che hanno finito, poi fai il merge di tutte».
+- **Le sessioni:** quella dei 200 difetti ha risposto: ha finito, e la mycity#370 la unisce lei, perché Nicola gliel'ha chiesto direttamente. Le altre (#355, #362, #372, #373, #1121, #1048) non compaiono fra le sessioni raggiungibili: ho controllato io punta, prove e conflitti.
+- **Unite nel sito:** #362 (l'amministratore torna sul suo pannello), #372 (chi è già abbonato non vede la scelta), #373 (l'armonia nascosta), con squash. Prima: prove verdi su GitHub, unione provata in locale, controllo dei tipi verde e 10.931 prove su 10.932 verdi sui file toccati.
+- **Sistemate prima di unire:** la #355 si scontrava con la #372 su una frase («dal tuo negozio» contro «dalla tua attività», `sdg.lessico`). È entrata con la mycity#374, che aggiorna la prova. La #1121 rompeva 3 prove della macchina: `CLAUDE.md` superava il tetto di 18.000 byte e la skill nuova mancava nel censimento. È entrata con la ad-mycity#1123: la regola dell'armonia sta nel manuale dell'AD, al passo «Agisci».
+- **Non unita:** la ad-mycity#1048 (dal link Google Maps alla proposta). Aspetta due risposte legali di Nicola, ha 4 file in conflitto con main e, se si unisce, va fatta con squash.
+- **Colore:** 🔴. Ogni unione su main del sito va subito in produzione su Vercel. Fatta sulla richiesta esplicita di Nicola.
