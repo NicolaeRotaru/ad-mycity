@@ -65,13 +65,24 @@ lavori che si fanno comunque**. La regola del passo in avanti:
 5. **Le prove restano verdi**, e un cambio che si vede passa da una richiesta di unione come sempre.
 
 **Il piano, nell'ordine** (lo stesso che stampa la misura):
-1. la pagina di ogni negozio, con la firma di quel negozio (`firmaDi` col nome e la data d'iscrizione);
+1. la pagina di ogni negozio, con la firma di quel negozio (`firmaDi` col nome e la data d'iscrizione).
+   La copertina è fatta dal 28/11: senza foto, la trama della firma sta nella parte alta e sfuma prima del
+   nome; sopra una foto non si mette niente. Restano le altre sezioni (`components/store-sections`);
 2. la scheda prodotto: foto in 3:2 o 4:3, titoli sulla scala aurea;
 3. la home: spazi di Fibonacci e la trama di MyCity nei margini;
 4. le schede prodotto (`ProductCard`): spazi e caratteri;
 5. le griglie (`ProductGrid`): le schede si accendono nell'ordine del quadrato magico (`ritardiDiAccensione`);
 6. la testata (`Navbar`): solo spazi e caratteri;
 7. il pagamento: solo proporzioni e spazi.
+
+## Chi ha una firma, e dove arriva (Nicola, 28/11/2026: «sì» alle tre proposte)
+- **I negozi e le attività sì**, dal giorno in cui si iscrivono: la firma nasce dal nome e da quel giorno a
+  Piacenza, ed è la stessa nella bozza del sito e nella pagina del negozio.
+- **Clienti e rider no.** Sono persone private: calcolare numerologia o astrologia dal loro nome sarebbe una
+  profilazione dei loro dati personali. Per loro il sito usa la firma di MyCity e quella del negozio che
+  stanno guardando.
+- **Email e ricevute sì, solo con proporzioni.** Spazi di Fibonacci, colonna di 610 px, titoli sulla scala
+  aurea. Niente disegni SVG (Gmail e Outlook li tolgono) e mai niente nei testi.
 
 ## Dove sta il codice (repo `NicolaeRotaru/mycity`)
 - `lib/armonia/` — la libreria. `numeri.ts` (sezione aurea, Fibonacci, numerologia pitagorica, numeri
