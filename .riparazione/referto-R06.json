@@ -1,13 +1,13 @@
 {
   "sessione": "R06",
-  "aggiornato": "2026-11-29 14:45",
+  "aggiornato": "2026-11-29 15:05",
   "finita": false,
   "testa": "9d415070d83ed7145bb81256c37d1dee0a659414",
   "verifica": {
     "comando": "node cervello/cancello-lotto.mjs",
-    "esito": "",
-    "testa": "",
-    "nota": ""
+    "esito": "rosso",
+    "testa": "9d415070d83ed7145bb81256c37d1dee0a659414",
+    "nota": "Sulla testa di codice 9d41507 il cancello esce 1 solo su due passi che scrivono nella memoria, fuori dal mio territorio: «la radiografia del perimetro toccato» (manca la registrazione delle due lenti) e «verdetti senza lettore» (vuole una riga ESITO committata in un quaderno). Test del cervello verde; ⚪ typecheck del Pannello (manca node_modules) e ⚪ una mutazione non misurabile. Prova in locale, non committata: con le due registrazioni fatte la radiografia passa, «verdetti senza lettore» resta rosso (vuole il commit), e dopo il commit del referto quota-che-non-vede-i-quaderni.test.mjs va rosso perché .riparazione/ non è classificata (per_la_regia). Tutti i file della memoria rimessi com erano. Chiesto alla regia come chiudere."
   },
   "voci": [
     {
@@ -143,14 +143,16 @@
         "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base 8e49ca09e --file cervello/autopilot.mjs,cervello/porte-pubbliche.mjs --prove cervello/test/riparazione-r06-onesta-porte.test.mjs --comando \"node --test {prove}\" --json"
       },
       "copre_tutta_la_voce": true,
-      "cosa_ho_fatto": "(a) eseguiPublisher applica le guardie della porta (onestà + consenso) prima di chiamare il publisher: se il testo viola, il publisher non parte e la voce va in coda col motivo. (b) cervello/porte-pubbliche.mjs (nuovo) è l'elenco unico delle porte verso il pubblico con le guardie richieste; `node cervello/porte-pubbliche.mjs` esce 1 se una porta ne è priva, e l'autopilota consulta davvero quell'elenco; se l'elenco non si carica blocca tutto. I commit 6c45d670c e 11206a1b5 sono della stessa voce (fail-closed e un testo d'errore tolto). onesta-check.mjs non toccato.",
+      "cosa_ho_fatto": "(a) eseguiPublisher applica la guardia d onestà della porta prima di chiamare il publisher (il consenso è dichiarato nell elenco ma lo esegue ancora solo cancelloInvio, nel ramo live): se il testo viola, il publisher non parte e la voce va in coda col motivo. (b) cervello/porte-pubbliche.mjs (nuovo) è l'elenco unico delle porte verso il pubblico con le guardie richieste; `node cervello/porte-pubbliche.mjs` esce 1 se una porta ne è priva, e l'autopilota consulta davvero quell'elenco; se l'elenco non si carica blocca tutto. I commit 6c45d670c e 11206a1b5 sono della stessa voce (fail-closed e un testo d'errore tolto). onesta-check.mjs non toccato.",
       "mutante": {
         "file": "cervello/autopilot.mjs",
         "cerca": "  const g = applicaGuardie(\"autopilot-publisher\", voce);",
         "sostituisci": "  const g = { ok: true };"
       },
       "verifica_comando": "node cervello/porte-pubbliche.mjs && node --test cervello/test/riparazione-r06-onesta-porte.test.mjs",
-      "nota_fix": "Il controllo d'onestà è un passaggio obbligato dell'autopilota, e le porte verso il pubblico stanno in un elenco solo che fallisce se una porta è senza guardia. Limite: la porta pannello-mani è dichiarata ma la sua guardia la esegue mani.ts, che l'elenco non esegue."
+      "nota_fix": "Il controllo d'onestà è un passaggio obbligato dell'autopilota, e le porte verso il pubblico stanno in un elenco solo che fallisce se una porta è senza guardia. Limite: la porta pannello-mani è dichiarata ma la sua guardia la esegue mani.ts, che l'elenco non esegue.",
+      "verificato_da": "collaudatore sonnet del lotto 2, solo a vuoto: REGGE con riserva. Tutte le chiamate al publisher passano da eseguiPublisher (un solo pub( alla riga 254); un testo con «100» senza fonte va in coda col motivo; porte-pubbliche.mjs letto davvero ed esce 0 su 2 porte; mutante dichiarato, guardia tolta dall elenco e controllo che non blocca: rossi",
+      "nota": "Riserve del collaudo, tutte minori: «consenso» nell elenco è solo un nome, nessuna guardia eseguibile con quel nome; il controllo d onestà sull oggetto delle email non è provato; la mutazione che fa passare applicaGuardie di default (fail-closed, riga ~38) lascia la prova verde."
     },
     {
       "id": "R06-006",
@@ -179,12 +181,13 @@
         "sostituisci": "    if (false) { accodaNonVerde(); continue; }"
       },
       "verifica_comando": "node --test cervello/test/riparazione-r06-accodamento.test.mjs",
-      "nota_fix": "L'accodamento dei non verdi non dipende più da LIVE; solo la pubblicazione ne dipende."
+      "nota_fix": "L'accodamento dei non verdi non dipende più da LIVE; solo la pubblicazione ne dipende.",
+      "verificato_da": "collaudatore sonnet del lotto 2 (non costruttore), solo a vuoto: mutante dichiarato rosso; altre 3 mutazioni (non marcare accodata, togliere il salto «già in coda», togliere il salvataggio) rosse; nessun invio parte a vuoto, la voce si accoda una volta sola"
     },
     {
       "id": "R06-007",
       "chiave": "AR-398",
-      "esito": "riparato",
+      "esito": "parziale",
       "commit": "8e49ca09e",
       "file_toccati": [
         "cervello/autopilot.mjs",
@@ -201,7 +204,7 @@
         "uscita": 0,
         "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base 8e49ca09e^ --file cervello/autopilot.mjs,cervello/publishers/_comune.mjs --prove cervello/test/riparazione-r06-salvataggio.test.mjs --comando \"node --test {prove}\" --json"
       },
-      "copre_tutta_la_voce": true,
+      "copre_tutta_la_voce": false,
       "cosa_ho_fatto": "Il calendario si salva subito dopo ogni invio riuscito (file temporaneo + rename); ogni chiamata al publisher è in try/catch con esito errore; il fetch condiviso ha un timeout con AbortSignal; il giro prende un lock di file (<calendario>.lock, ripreso se il processo è morto). Se un invio riesce ma il calendario non si salva, il giro si ferma per non rimandarlo. Prove solo a vuoto.",
       "mutante": {
         "file": "cervello/autopilot.mjs",
@@ -209,7 +212,9 @@
         "sostituisci": "      if (false) {"
       },
       "verifica_comando": "node --test cervello/test/riparazione-r06-salvataggio.test.mjs",
-      "nota_fix": "Lo stato pubblicato si salva sul disco voce per voce, con un lock e un timeout: un'interruzione a metà non rimanda i contenuti già usciti."
+      "nota_fix": "Lo stato pubblicato si salva sul disco voce per voce, con un lock e un timeout: un'interruzione a metà non rimanda i contenuti già usciti.",
+      "verificato_da": "collaudatore sonnet del lotto 2, solo a vuoto: DUBBIO. Reggono lock di processo vivo, lock morto ripreso, errore del publisher come esito, timeout; mutante dichiarato, fetch senza segnale e controllo del pid vivo tolto sono rossi. Restano i punti di cosa_resta",
+      "cosa_resta": "Il collaudo indipendente dà DUBBIO, quindi parziale. ① La prova non dimostra l atomicità: sostituire il rename con una scrittura diretta la lascia verde. ② Se il processo muore fra l invio e il salvataggio non c è un segno «sto inviando», e al giro dopo quella voce si ripubblica (una sola, non più tutte). ③ Se il timeout scatta dopo che il server ha accettato il POST, l esito è «errore» e il giro dopo reinvia: possibile doppio post in LIVE. ④ Corsa sul lock morto (autopilot.mjs ~221-241): due processi che lo riprendono insieme possono entrare tutti e due. Oggi AUTOPILOT_LIVE è spento, quindi niente di questo esce in pubblico; va chiuso PRIMA di accenderlo, come chiede la scheda."
     },
     {
       "id": "R06-008",
@@ -306,7 +311,8 @@
         "sostituisci": "    const n = Number(String(id).slice(prefisso.length));"
       },
       "verifica_comando": "node --test cervello/test/riparazione-r06-id-lezione.test.mjs",
-      "nota_fix": "Il numero di un id si legge solo dalle cifre; la seconda rete contro l'id doppio è raggiungibile e ha un'uscita invece di un ciclo infinito."
+      "nota_fix": "Il numero di un id si legge solo dalle cifre; la seconda rete contro l'id doppio è raggiungibile e ha un'uscita invece di un ciclo infinito.",
+      "verificato_da": "collaudatore sonnet del lotto 2: provati 0007, 007 con 7, 7-bis, 1e3, 0x10, cifre arabo-indiane, spazio finale, 35 zeri, 2^53 e 2^53+1 (nessun ciclo), 99 e 100; quattro mutazioni rosse"
     },
     {
       "id": "R06-011",
@@ -336,7 +342,8 @@
         "sostituisci": "    incompleto: false,"
       },
       "verifica_comando": "node --test cervello/test/riparazione-r06-pallino.test.mjs",
-      "nota_fix": "Il pallino della risposta ha un terzo stato, «non lo so», quando le righe del thread non sono ancora tornate."
+      "nota_fix": "Il pallino della risposta ha un terzo stato, «non lo so», quando le righe del thread non sono ancora tornate.",
+      "verificato_da": "collaudatore sonnet del lotto 2: decisione equivalente al vecchio ramo per ramo più «non-so»; i 2 chiamanti di haRispostaNonLetta (righe ~3650 e ~3835) confrontano con === e non per verità; sei mutazioni rosse; tipi guardati a occhio, typecheck non lanciato"
     },
     {
       "id": "R06-012",
@@ -366,7 +373,8 @@
         "sostituisci": "    if (dettagli.length === 0) ids.forEach((id) => testiChiestiRef.current.delete(id));"
       },
       "verifica_comando": "node --test cervello/test/riparazione-r06-precarico.test.mjs",
-      "nota_fix": "Una riga chiesta al precarico e non tornata si richiede al giro dopo; una arrivata vuota no."
+      "nota_fix": "Una riga chiesta al precarico e non tornata si richiede al giro dopo; una arrivata vuota no.",
+      "verificato_da": "collaudatore sonnet del lotto 2: mutante dichiarato, catch tolto e filtro invertito rossi; id arrivati vuoti non si ritentano, id non arrivati sì, errore di rete rimette tutti"
     }
   ],
   "nuovi_difetti_visti": [
@@ -404,12 +412,40 @@
       "severita": "minore",
       "file": "cervello/autopilot.mjs",
       "descrizione": "Per non duplicare la coda le voci accodate si marcano nel calendario anche a vuoto, come chiede la scheda: lanciare il giro a mano senza AUTOPILOT_LIVE sul calendario vero lo modifica. Va saputo prima di lanciarlo."
+    },
+    {
+      "titolo": "Se il salvataggio del calendario fallisce dopo l accodamento, la voce si riaccoda in doppio al giro dopo",
+      "dimensione": "worker",
+      "severita": "minore",
+      "file": "cervello/autopilot.mjs:342",
+      "descrizione": "Il ritorno di salvaCalendario dopo l accodamento è ignorato (righe ~342 e ~375): la voce resta senza la marca accodata sul disco e al giro dopo si accoda di nuovo. Trovato dal collaudo del lotto 2."
+    },
+    {
+      "titolo": "Un id che il Pannello non riceve mai viene richiesto a ogni giro di precarico",
+      "dimensione": "robustezza-errori",
+      "severita": "minore",
+      "file": "pannello/src/app/page.tsx (precaricaTestiDelleChat)",
+      "descrizione": "getLavoriByIds omette in silenzio gli id inesistenti o non leggibili: dopo la correzione quegli id restano in gioco e si richiedono ogni otto secondi. Prima il caso parziale li marcava come già chiesti. Trovato dal collaudo del lotto 2."
+    },
+    {
+      "titolo": "Il pallino della risposta non letta non ha una prova sul disegno a schermo",
+      "dimensione": "robustezza-errori",
+      "severita": "minore",
+      "file": "pannello/src/app/page.tsx:3667",
+      "descrizione": "La decisione è provata (esitoPallino e il chiamante estratto), il JSX che disegna il pallino no: una mutazione sul render (righe ~3667 e ~3854) lascia la prova verde. Trovato dal collaudo del lotto 2."
+    },
+    {
+      "titolo": "Il referto di una sessione riparatrice fa sfondare il tetto dei file non classificati",
+      "dimensione": "guardiani-e-guardrail",
+      "severita": "minore",
+      "file": "cervello/allocazione-check.mjs (destinazioneDi)",
+      "descrizione": "La cartella .riparazione/ non è nella mappa: il commit del referto porta i non classificati a 14 contro un tetto di 13 e cervello/test/quota-che-non-vede-i-quaderni.test.mjs diventa rosso. Capita a ogni riparatore della macchina che committa il referto. Cura: classificare .riparazione/ come macchina in destinazioneDi."
     }
   ],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 5,
-    "nota": "lotto 1 modello grande (310k token); lotto 2 sonnet (185k); collaudo lotto 1 sonnet (86k); collaudo lotto 2 sonnet in corso; R06-008 applicata e tolta a mano dal capo squadra"
+    "agenti": 4,
+    "nota": "lotto 1 modello grande (310k token); lotto 2 sonnet (185k); collaudo lotto 1 sonnet (86k); collaudo lotto 2 sonnet (88k). R06-008 applicata e tolta a mano dal capo squadra. Il costo in dollari lo legge la regia."
   },
   "per_la_regia": [
     {
@@ -434,6 +470,9 @@
     },
     {
       "cosa": "agganciare una guardia allo strumento SendMessage in .claude/settings.json o dichiararlo esente: il cancello dello Stop lo segnala come non sorvegliato (usato per avvisare un subagente)"
+    },
+    {
+      "cosa": "classificare .riparazione/ come macchina in cervello/allocazione-check.mjs (destinazioneDi): senza, il commit di ogni referto porta i non classificati a 14 contro il tetto di 13 e cervello/test/quota-che-non-vede-i-quaderni.test.mjs diventa rosso nel cancello. File non mio."
     }
   ]
 }
