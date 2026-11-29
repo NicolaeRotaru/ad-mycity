@@ -2,7 +2,7 @@
 // memoria dell'assistente. Usa Supabase/PostgREST via fetch (solo richieste GET).
 
 import { demoAttivo, metricheDemo } from "@/lib/demo";
-import { esitoErroreLettura, ultimoOrdinePerCliente, raggruppaPerCliente, ordiniConOraLeggibile } from "@/lib/metriche-cabina";
+import { esitoErroreLettura, ultimoOrdinePerCliente, raggruppaPerCliente, ordiniConOraLeggibile, letturaTroncata, limiteDaQs, richiestaCarrelli } from "@/lib/metriche-cabina";
 
 const URL = process.env.MARKETPLACE_SUPABASE_URL;
 const KEY = process.env.MARKETPLACE_SUPABASE_KEY;
@@ -92,19 +92,29 @@ export async function marketplaceSelect(table: string, qs: string): Promise<any[
  * affidabili, non sono "0 reale"); `ok:true` con `rows:[]` = zero vero (query riuscita, nessuna riga).
  * Sola lettura: solo GET. Logghiamo comunque l'errore (visibile nei log Vercel).
  */
-export async function selectRowsEsito(table: string, qs: string): Promise<{ rows: any[]; ok: boolean }> {
+export async function selectRowsEsito(
+  table: string,
+  qs: string,
+  opz?: { contaTotale?: boolean }
+): Promise<{ rows: any[]; ok: boolean; troncato: boolean }> {
   try {
-    const res = await fetch(`${URL}/rest/v1/${table}?${qs}`, { headers: headers(), cache: "no-store" });
+    const res = await fetch(`${URL}/rest/v1/${table}?${qs}`, {
+      headers: headers(opz?.contaTotale ? { Prefer: "count=exact" } : undefined),
+      cache: "no-store",
+    });
     if (!res.ok) {
       const body = await res.text().catch(() => "");
       console.error(`[marketplace-db] query '${table}' fallita: ${res.status} ${body.slice(0, 200)}`);
-      return { rows: [], ok: false };
+      return { rows: [], ok: false, troncato: false };
     }
     const d = await res.json();
-    return { rows: Array.isArray(d) ? d : [], ok: true };
+    const rows = Array.isArray(d) ? d : [];
+    // Il tetto `limit=` taglia in silenzio: lo si dice (col totale del Content-Range se c'e').
+    const troncato = letturaTroncata(rows.length, limiteDaQs(qs), res.headers?.get?.("content-range"));
+    return { rows, ok: true, troncato };
   } catch (e: any) {
     console.error(`[marketplace-db] query '${table}' errore di rete: ${e?.message || e}`);
-    return { rows: [], ok: false };
+    return { rows: [], ok: false, troncato: false };
   }
 }
 
@@ -142,17 +152,11 @@ async function selectRows(table: string, qs: string): Promise<any[]> {
  * si ripiega su quelle che ci sono da sempre — perdendo il conto dei recuperi,
  * che diventa «non lo so», non «zero».
  */
-const CARRELLI_COLONNE_SEMPRE = "recovered,last_activity";
-const CARRELLI_COLONNE_CON_RECUPERO = `${CARRELLI_COLONNE_SEMPRE},recovered_at`;
-
-export async function leggiCarrelli(): Promise<{ rows: any[]; ok: boolean; conRecupero: boolean }> {
-  const preciso = await selectRowsEsito(
-    "abandoned_carts",
-    `select=${CARRELLI_COLONNE_CON_RECUPERO}&limit=10000`
-  );
+export async function leggiCarrelli(): Promise<{ rows: any[]; ok: boolean; troncato: boolean; conRecupero: boolean }> {
+  const preciso = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: true }), { contaTotale: true });
   if (preciso.ok) return { ...preciso, conRecupero: true };
   // La migrazione 148 non e' applicata la': si rinuncia al QUANDO, non al FATTO.
-  const base = await selectRowsEsito("abandoned_carts", `select=${CARRELLI_COLONNE_SEMPRE}&limit=10000`);
+  const base = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: false }), { contaTotale: true });
   return { ...base, conRecupero: false };
 }
 
@@ -231,8 +235,9 @@ export async function getMetriche(): Promise<Metriche> {
     const recuperati = carts.filter((c) => c.recovered === true);
     const quanti = (righe: any[], campo: string, dentro: (iso: string) => boolean) =>
       righe.filter((c) => c[campo] && dentro(c[campo])).length;
-    const seLetto = (n: number) => (cartsR.ok ? n : undefined);
-    const seRecupero = (n: number) => (cartsR.ok && cartsR.conRecupero ? n : undefined);
+    // Una lettura tagliata dal tetto non e' un conto: «non so» (undefined) e il segnale `carrelli_troncato`.
+    const seLetto = (n: number) => (cartsR.ok && !cartsR.troncato ? n : undefined);
+    const seRecupero = (n: number) => (cartsR.ok && !cartsR.troncato && cartsR.conRecupero ? n : undefined);
 
     // Una riga con la data illeggibile si salta PRIMA del Math.max: con un NaN dentro il cliente
     // avrebbe «ultimo ordine» NaN per sempre e sparirebbe dal conto dei dormienti.
@@ -271,6 +276,7 @@ export async function getMetriche(): Promise<Metriche> {
       // --- Carrelli --- il tempo di un carrello e' `last_activity`, non `created_at`
       // (vedi la nota sopra `leggiCarrelli`). Se la lettura non e' riuscita il
       // numero non esiste: la Cabina mostra "—" e Nicola sa che non e' misurato.
+      carrelli_troncato: cartsR.ok && cartsR.troncato,
       carrelli: seLetto(abbandonati.length),
       carrelli_oggi: seLetto(quanti(abbandonati, "last_activity", isOggi)),
       carrelli_7g: seLetto(quanti(abbandonati, "last_activity", (iso) => t(iso) >= d7)),
