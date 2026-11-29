@@ -36,7 +36,7 @@ La seconda cosa: la scheda Google è gratis e non si compra. Le regole sulle rec
 | Andrew Chen / Rework | Densità locale (Uber) | Ex Uber e analisti | Solo ricerca | Gratis |
 | Jonah Berger (Wharton) | Perché le cose passano di bocca in bocca | Professore con più di 80 articoli | Solo ricerca: [Penn Today](https://penntoday.upenn.edu/2013-04-18/interviews/qa-jonah-berger) | Gratis, libro a pagamento |
 | Andy Sernovitz | Passaparola per piccole imprese | Autore di *Word of Mouth Marketing* | Solo ricerca: [MarketingProfs](https://www.marketingprofs.com/6/sernovitz1.asp) | Gratis, libro a pagamento |
-| Guide sui gruppi Facebook | Come stare nei gruppi | Opinione di praticanti | Solo ricerca, un articolo di consigli pratici per i titolari di attività: [apri](https://www.entrepreneur.com/science-technology/7-facebook-group-etiquette-tips-for-business-owners/379090) | Gratis |
+| Guide sui gruppi Facebook | Come stare nei gruppi | Opinione di praticanti | Solo ricerca, un articolo di consigli pratici per i titolari di attività; link nella fonte 17 | Gratis |
 
 ## Le idee, riscritte con parole nostre
 
