@@ -1,5 +1,6 @@
 {
-  "regista": "session_015BmpnVy2qqpgEwrJcbggU9",
+  "regista": "session_015BmpnYNHsyF4xxPNZXbCjd",
+  "regista_terza": "session_015BmpnVy2qqpgEwrJcbggU9",
   "regista_seconda": "session_015BmpnZ2Mr5a2nTTZ8znMDV",
   "regista_prima": "session_015BmpnXbfHGRgmfetKM2erg",
   "pr": 1149,
@@ -44,7 +45,14 @@
       "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m05",
       "onda": 1,
       "ultracode": false,
-      "aperta": "2026-11-29 13:27"
+      "aperta": "2026-11-29 13:27",
+      "finita": {
+        "quando": "2026-11-29 14:23",
+        "punta": "138c95adee6da17bfa741e332c09b5bc215dacc2",
+        "testa": "da83a0653b475fa0a36723340b53ef7784645725",
+        "verifica": "rosso_dichiarato: i tre controlli della regia (radiografia, verdetti senza lettore, caso 40); decisione della regia quarta: resta così fino al cancello sull albero unito",
+        "costo_usd": 12.61
+      }
     },
     "R06": {
       "id": "session_015BmpnWqxU8CwRwgVYjZyHA",
@@ -54,7 +62,18 @@
       "aperta": "2026-11-29 13:27"
     }
   },
-  "collaudatori": {},
+  "collaudatori": {
+    "K01": {
+      "id": "session_015BmpnYJCp4mrMt8wRyE8R5",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-k01",
+      "partenza": "a536f27648b44711fa7917f874720ba856a854e9",
+      "riparatori": [
+        "R05"
+      ],
+      "aperta": "2026-11-29 14:25",
+      "ultracode": false
+    }
+  },
   "scelta_nicola_r01_r03": {
     "scelta": "A, con ultracode (corregge B delle 13:35)",
     "quando": "2026-11-29 13:37",
