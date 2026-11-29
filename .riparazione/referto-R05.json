@@ -396,8 +396,8 @@
     "radiografia_in_corsa": {
       "esito": "riguardato il diff 35b75ad..HEAD dal subagente del giro di correzione (sola lettura): 0 difetti nuovi per lente; due note minori su spazzata-frase gia in nuovi_difetti_visti o qui sotto.",
       "comandi": [
-        "node cervello/radiografia-in-corsa.mjs registra --dimensione macchina/cadenza-esecuzione --toccati --trovati 0",
-        "node cervello/radiografia-in-corsa.mjs registra --dimensione macchina/rischio-sicurezza-se --toccati --trovati 0"
+        "node cervello/radiografia-in-corsa.mjs registra --casa macchina --dimensione cadenza-esecuzione --toccati --trovati 0",
+        "node cervello/radiografia-in-corsa.mjs registra --casa macchina --dimensione rischio-sicurezza-se --toccati --trovati 0"
       ]
     },
     "chiusura_loop": {
