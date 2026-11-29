@@ -1,21 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-11-29 03:37",
+  "aggiornato": "2026-11-29 04:03",
   "scansioni": [
-    {
-      "quando": "2026-08-27 00:06",
-      "casa": "macchina",
-      "dimensione": "salute-sensori-dati",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/verifica-sensori.mjs": "061f0f895f18"
-      }
-    },
     {
       "quando": "2026-08-27 00:37",
       "casa": "macchina",
@@ -9028,6 +9014,20 @@
       "nota": "Riletta la sezione «Chi ha una firma, e dove arriva» e il piano aggiornato della skill armonia: coerenti con mycity#387 unita. Nessun difetto.",
       "file": {
         ".claude/skills/armonia/SKILL.md": "5753ca1f38d5"
+      }
+    },
+    {
+      "quando": "2026-11-29 04:03",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/people-talent.md": "5b5fc12f6815"
       }
     }
   ]

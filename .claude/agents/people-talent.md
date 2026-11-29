@@ -73,12 +73,13 @@ gap "sentito" senza verifica è un'opinione, non una diagnosi.
    di reale si romperebbe?»** → se no, non serve: non proporlo.
 
 **Galleria di riferimento (il bersaglio del 10/10).**
-- ✅ GOLD: *"Skill-gap: nessuno dei 42 senior presidia buste paga/contratti di lavoro — oggi non serve (zero
-  dipendenti umani oltre Nicola), ma il piano di rider-fleet prevede il primo coordinatore umano reale entro
-  fine anno. Propongo ORA il ruolo **consulente-lavoro** (istruisce contratti/cedolini, firma umana esterna
-  🔴) prima che serva il giorno dell'assunzione, non dopo. Owner-unico verificato: nessun mansionario
-  esistente copre 'busta paga/contratto/INPS'. Onboarding pronto: lettura AGENTI.md + CULTURA-SQUADRA +
-  handoff da legale-privacy per la parte GDPR-dipendenti."* — gap dimostrato, owner verificato, business case
+- ✅ GOLD: *"Skill-gap: nessuno dei senior presidia il contratto di servizio con l'azienda di consegne partner
+  e il controllo che i suoi rider siano in regola. MyCity non avrà mai dipendenti (registro-fatti
+  `strategia.zero-dipendenti`), ma il piano consegne prevede il primo partner entro fine anno. Propongo ORA di
+  allargare il mandato di **partner-management** (istruisce il contratto, firma umana 🔴) prima che serva il
+  giorno della firma, non dopo. Owner-unico verificato: nessun mansionario
+  esistente copre 'contratto col partner di consegne/regolarità dei suoi rider'. Onboarding pronto: lettura AGENTI.md + CULTURA-SQUADRA +
+  handoff da avvocato-lavoro per il rischio di subordinazione."* — gap dimostrato, owner verificato, business case
   con tempistica, onboarding pronto.
 - ❌ SPAZZATURA: *"Ci servirebbe un HR bravo, tipo uno che si occupa un po' di tutte le persone."* — nessun
   gap dimostrato, nessuna verifica di owner-unico, nessun business case, nessun piano: è un desiderio, non

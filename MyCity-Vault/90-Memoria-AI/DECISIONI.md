@@ -1792,6 +1792,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Aperto:** quattro documenti prevedono ancora assunzioni: `06-Piani/Piano Operativo.md` riga 122, `05-Soldi-Rischi/Rischi & Compliance.md` riga 24, `05-Soldi-Rischi/REGISTRO-RISCHI.json` riga 48, `07-Agenti/kit/people-talent-KIT.md` riga 160. Non li ho riscritti: due sono pagine di Nicola, e il rimedio per i rider è una scelta legale. La domanda a Nicola è in LAVORO-APERTO.
 - **Colore:** 🟢 per la memoria; la riscrittura dei piani è 🟡 e aspetta la firma di Nicola.
 
+## 2026-11-28 13:10 — Tolti i dipendenti dai piani, e parte la biblioteca della macchina (decisioni di Nicola)
+- **Cosa ha detto Nicola:** verso le 12:40: «togli il fatto che MyCity ha dei dipendenti perché non avrà mai dipendenti [...] prendi tutto in scaffale e inizia a studiare il più possibile [...] studia anche tantissimo la programmazione [...] impara su ogni sfera dell'azienda, ogni reparto».
+- **Fatto, dipendenti:** riscritti sette punti in sei file (Piano Operativo, Operazioni & Logistica, Piano Finanziario, Rischi & Compliance, REGISTRO-RISCHI, people-talent nel KIT e nella scheda). Al posto delle assunzioni, un'azienda di consegne partner con i suoi rider. Il fatto `strategia.zero-dipendenti` caccia le frasi vecchie.
+- **Fatto, rete:** alle 13:00 Nicola ha approvato sulla card 20 siti in sola lettura nell'ambiente Default (elenco in `Biblioteca/README.md`).
+- **Fatto, studio:** creata `Biblioteca/` con regole e formato; 12 senior in parallelo, uno scaffale ciascuno. Preventivo: 12 agenti da 80-150 mila token, circa 1-1,8 milioni in tutto, sotto il tetto dei 2 milioni (regola ⑱).
+- **Colore:** 🟢 per lo studio e la memoria; 🟡 per i piani riscritti (firmati da Nicola in chat) e per le regole che entreranno nei KIT (aspettano la firma).
 ## 2026-11-28 13:15 — Le PR del 28/11: la #355 entra da sola, e la #1122 entra sistemata (🔴, firma di Nicola)
 - **Orari:** ora di Piacenza.
 - **Correzione della voce delle 12:45:** la mycity#355 non è entrata con la #374. Alle 12:58 un'altra sessione l'ha corretta con la stessa modifica, byte per byte. Ho unito la #355 (squash 3650c067) e chiuso la #374 come doppione. La ad-mycity#1121 è chiusa con un rimando alla #1123, perché qui i merge normali non sono ammessi.

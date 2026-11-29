@@ -45,10 +45,10 @@
       "gravita": "alta",
       "owner": "@legale-privacy + @rider-fleet",
       "stato_mitigazione": "aperto",
-      "mitigazione": "assunzione subordinata o co.co.co. con CCNL rider + INAIL; evitare P.IVA occasionale; validare con consulente del lavoro",
-      "sentinella": "Un rider lavora senza il contratto e la copertura INAIL a posto, oppure supera per due settimane di fila le ore che reggono l inquadramento dichiarato",
-      "ultima_revisione": "2026-08-22",
-      "nota_revisione": "Sentinella scritta il 22/8 (lotto 45, AR-148): il registro era stato dichiarato completo 14 su 14 verificando che il FILE esistesse, non che ogni riga avesse la sua condizione osservabile. Sei erano vuote dal 3 luglio. Da oggi coerenza-rischi.mjs fallisce se una torna vuota."
+      "mitigazione": "azienda di consegne partner con i suoi rider e contratto di servizio (MyCity non assume mai: registro-fatti strategia.zero-dipendenti); la nostra app non dirige i singoli rider del partner; verificare DURC, INAIL e contratto dei rider del partner prima di firmare; evitare P.IVA occasionale; validare con un avvocato del lavoro",
+      "sentinella": "Un rider del partner lavora senza contratto o copertura INAIL a posto, oppure la nostra app comincia a dargli turni, ordini o voti direttamente",
+      "ultima_revisione": "2026-11-28",
+      "nota_revisione": "28/11/2026 12:50: mitigazione e sentinella riscritte su decisione di Nicola, MyCity non avrà mai dipendenti (registro-fatti strategia.zero-dipendenti): al posto dell'assunzione dei rider, un'azienda di consegne partner. Nota precedente: Sentinella scritta il 22/8 (lotto 45, AR-148): il registro era stato dichiarato completo 14 su 14 verificando che il FILE esistesse, non che ogni riga avesse la sua condizione osservabile. Sei erano vuote dal 3 luglio. Da oggi coerenza-rischi.mjs fallisce se una torna vuota."
     },
     {
       "id": "N5",
