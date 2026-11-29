@@ -17,7 +17,11 @@ export const GUARDIE_ESEGUIBILI = Object.freeze({
   // Il testo che sta per uscire passa dal controllo d'onestà. → { ok, motivo }
   onesta(voce) {
     const nome = `autopilot/${voce?.canale || "canale"}`;
-    const testo = [voce?.subject, voce?.testo].filter(Boolean).join("\n");
+    // L'oggetto EFFETTIVO, come lo calcola il publisher email: `subject`, e se manca il titolo della
+    // voce. Prima la guardia guardava solo `subject`, e un titolo con un numero inventato usciva come
+    // oggetto dell'email senza passare da qui.
+    const oggetto = voce?.subject || voce?.titolo;
+    const testo = [oggetto, voce?.testo].filter(Boolean).join("\n");
     const r = giudica(nome, testo);
     if (!r.violazioni.length) return { ok: true, motivo: "" };
     const motivo = r.violazioni.map((v) => `${v.tipo} (${(v.esempi || []).join(", ")})`).join("; ");
