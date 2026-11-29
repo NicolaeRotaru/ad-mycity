@@ -1948,3 +1948,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Regia:** Nicola ha prima scritto «R B» e subito dopo «ho sbagliato: R A». Le squadre R01, R02 e R03 (i difetti gravi) lavorano con ultracode. Il tetto della campagna passa da 300 a circa 310 $, la stima di A che Nicola aveva davanti. Correzione mandata alla regia seconda.
 - **AI del sito (56, 57, 58):** le funzioni si collegano e hanno i loro tetti (2 € al giorno per negozio, 20 € per il sito), ma il lavoro lo fa l'AD e mai un'API di IA a pagamento. È coerente col fatto ad.uso-e-crediti.
 - **Colore:** 🟡.
+
+## 2026-11-29 15:35 — Nicola: le attività che non diventano clienti si archiviano, i dati personali dopo 6 mesi, il lavoro parte sempre al sì
+- **Il motivo della domanda:** alle 15:05 Nicola ha chiesto perché, cancellati 6 venditori alle 14:47, i dati non erano spariti da soli. Il tasto «Elimina» pulisce il sito, ma non avvisa il foglio «Social Clienti», il Drive e n8n.
+- **① Si archivia, non si cancella:** «perché quei dati recuperati e tutto quello che viene fatto si possono anche riutilizzare o imparare da essi». Si costruisce un tasto «Archivia attività» che spegne tutto dappertutto e si riapre con un clic.
+- **② 6 mesi:** dopo 6 mesi di archivio si tolgono da soli i dati personali del titolare. Il lavoro resta, senza la persona.
+- **③ Tutto al sì del titolare:** resta com'è, «perché il piano creato verrà fin da subito messo in atto dalla SDG dal primo appuntamento». La proposta dell'AD di spostare il piano dopo il primo pagamento è scartata.
+- **Dove:** fatto `clienti.archiviazione`; quaderno `consegne/tech/2026-11-29-archivia-attivita.md`; costruzione in una sessione separata.
+- **Colore:** 🟡 (codice in rami e PR); la migrazione sul database vero resta 🔴.

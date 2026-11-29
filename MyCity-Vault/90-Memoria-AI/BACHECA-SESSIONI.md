@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-11-29 15:35 | AD (sessione «Dati delle attività cancellate») | **Le attività che non diventano clienti si archiviano, non si cancellano**, per riusare il lavoro e imparare. Dopo 6 mesi si tolgono da soli i dati personali del titolare; il lavoro resta. Tutto continua a partire al sì del titolare. Fatto `clienti.archiviazione`; il tasto «Archivia attività» si costruisce in una sessione separata |
 | 2026-11-29 03:25 | AD (sessione «Salva idea vetrina») | **Da fare quando si sblocca il limite settimanale** (giovedì 3/12 alle 10:00, da ricontrollare): «mycity compila in automatico i dati dell'azienda dentro la vetrina e gli chiede solo quello che gli manca». Salvato come voce nel lavoro aperto, sezione 2. Vale la regola sui dati certi della riga del 28/11 alle 15:35, qui sotto. Nessun lavoro partito |
 | 2026-11-29 02:45 | AD (sessione «Difetti rimasti e risolvibili») | **riaprire i 123 difetti della macchina fermati il 5/11** («li riprendiamo dopo aver finito di risolvere il marketplace»): fatto, ma sono tutti a prova umana, quindi restano fuori dalle lavorabili finché non dice di includerli. E **trovare i file delle 20 voci a metà**: fatto, scritti nel campo `dove` |
 | 2026-11-29 02:40 | AD (stessa sessione) | «se la PR è pronta e hai fatto tutto giusto fai il merge». Vale per il lavoro aperto in questa sessione. Sono entrate così NicolaeRotaru/mycity#386 (i loghi sopra la barra) e NicolaeRotaru/ad-mycity#1144 |
