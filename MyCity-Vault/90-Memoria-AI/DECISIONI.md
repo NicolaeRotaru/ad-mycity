@@ -1825,6 +1825,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa ho fatto:** rimando permanente (308) nel middleware del sito, solo per `mycity-phi.vercel.app`, solo pagine GET e HEAD. Anteprime, singole pubblicazioni e `/api/` restano fuori. Collaudo separato del senior `qa`: nessun difetto grave, 3 casi mancanti nella prova, aggiunti. PR NicolaeRotaru/mycity#377. Il flusso n8n 17 apriva il sito sull'indirizzo vecchio: PR NicolaeRotaru/N8N#44.
 - **Colore:** 🟡 per le due PR. L'unione e quindi la produzione sono 🔴: la firma è di Nicola.
 
+## 2026-11-28 15:49 — Armonia nascosta: chi ha una firma, email e ricevute, la pagina dei negozi (🟡, firma di Nicola)
+- **Cosa ha chiesto Nicola:** «ti dico di sì a tutte e 3 le domande». Le domande erano tre proposte dell'AD con la sua raccomandazione: niente firma personale per clienti e rider; email e ricevute in armonia, solo con proporzioni; accelerare sulla pagina dei negozi, mostrando le immagini prima di unire.
+- **Come l'ho letto:** il sì vale per le tre raccomandazioni. Per la prima, quindi, clienti e rider NON hanno una firma personale. È la strada prudente: se Nicola intendeva il contrario, la firma personale si può aggiungere dopo, mentre togliere una profilazione già fatta no.
+- **Fatto:** la copertina della pagina di ogni negozio, quando non ha una foto, porta la trama della firma di quel negozio nella parte alta. La firma nasce dal giorno d'iscrizione a Piacenza, e la bozza del sito usa ora lo stesso giorno, prima era quello in UTC. Le email e le ricevute hanno la cornice con gli spazi di Fibonacci, la colonna di 610 px e i titoli a 26 px. Le immagini sono andate a Nicola prima dell'unione.
+- **Colore:** 🟡. Codice sul ramo della mycity#375, da unire dopo che Nicola ha visto le immagini.
+
 ## 2026-11-28 17:13 — Il menu dell'account sul telefono e la campanella dell'admin (🟡, aspetta la firma di Nicola)
 - **Orari:** ora di Piacenza.
 - **Cosa ha chiesto Nicola (15:45, foto dal telefono, entrato come admin):** le voci dell'account «in forma di menu… molto più bella», controllando cliente, venditore e rider; e capire perché dalla campanella la notifica lo manda «nella versione venditore».
@@ -1902,3 +1908,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** tolto il rinvio del 5/11 dalle 123 voci della macchina («li riprendiamo dopo aver finito di risolvere il marketplace»). Il testo del rinvio resta nella scheda, nel campo `ripresa_tolta`: non si cancella niente. Scritto il campo `dove` nelle 20 voci a metà o senza indirizzo, coi file che esistono alla base.
 - **Cosa è venuto fuori:** le 123 sono tutte a prova umana, quindi il perimetro le tiene ancora fuori dalle lavorabili. Le 9 voci senza indirizzo sono entrate: le lavorabili salgono da 80 a 89. Due voci sembrano già risolte e restano da confermare: AR-618 (0 senior su 120 senza il campo model) e AR-047 (oggi c'è una sola cartella memoria-squadra).
 - **Colore:** 🟡, chiesto da Nicola.
+
+## 2026-11-29 03:29 — Unita la mycity#387: la pagina dei negozi con la loro firma e le email in proporzione (🔴, firma di Nicola)
+- **Cosa ha chiesto Nicola:** «se è pronta e hai fatto tutto giusto mergia la pr».
+- **Prima di unire:** su GitHub 10 controlli verdi e 1 saltato apposta (la cassa vera), sulla testa esatta 7707b149, base uguale a main, nessun conflitto. Il ramo era allineato a main: 9 conflitti con le riparazioni dell'onda 3 risolti tenendo i loro testi.
+- **Fatto:** unione con squash, commit 2dd5759. Su main va online da solo su Vercel.
+- **Nota:** la mycity#375 era stata unita il 28/11 alle 14:40 con la sola prima parte; la pagina dei negozi e le email sono entrate adesso.
+- **Colore:** 🔴, pubblicazione in produzione, sulla richiesta esplicita di Nicola.
+
