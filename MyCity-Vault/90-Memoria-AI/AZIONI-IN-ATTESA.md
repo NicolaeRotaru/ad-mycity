@@ -33,6 +33,8 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ### 🔴 #278 — Dai ai siti dei clienti il loro indirizzo nome.vercel.app · ⏳ accodata 2026-11-29 15:55 · @ad
 
+**Stato (2026-11-30 00:25):** fatti 3 passi su 4. La richiesta mycity numero 390 è unita e online dal 29/11 alle 20:42. La chiave `SITI_VERCEL_TOKEN` c'è dal 30/11 alle 00:20: l'AD l'ha vista su Vercel, solo Production e Sensitive. Alle 00:21 è partita una pubblicazione nuova, che la prende. **Manca la migrazione 999zh:** alle 00:25 la colonna `sito_dominio` nel database non c'è ancora. Finché manca, nessun sito prende l'indirizzo e il sito resta all'indirizzo vecchio.
+
 **In parole semplici.** Hai scelto alle 15:10 che ogni cliente abbia un indirizzo tutto suo, per esempio raquel-cafe.vercel.app. Il codice è pronto e collaudato da due collaudatori diversi: tutti e due dicono che regge. Quando il sito di un cliente è pronto, il marketplace aggiunge il suo indirizzo al progetto su Vercel. A quell'indirizzo si vede solo il sito del cliente, e Google lo può mostrare. In più un lavoro automatico ogni 10 minuti raccoglie i siti finiti: prima andavano online solo quando aprivi «Ordini di SDG».
 
 **Cosa cambia per te.** Il titolare vede e manda ai clienti l'indirizzo nuovo. Le attività di prova (il nome comincia con «PROVA») restano all'indirizzo vecchio, nascosto a Google. Oggi l'unico sito pronto è «PROVA - Raquel Cafè», quindi per adesso nessun sito prende l'indirizzo: il primo sarà il primo cliente vero.
