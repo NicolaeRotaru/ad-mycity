@@ -1892,3 +1892,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 ## 2026-11-28 17:28 — Esito: il menu dell'account e la campanella dell'admin sono uniti
 - **Cosa:** la NicolaeRotaru/mycity#383 (blocco delle 17:13 qui sopra) è unita alle 17:28, dalla sessione «Pull requests merge» sulla richiesta di Nicola di unire tutte le PR aperte. CI tutta verde sull'ultima punta prima dell'unione.
 - **Colore:** 🔴 l'unione, firmata da Nicola con la sua richiesta.
+
+## 2026-11-29 03:35 — Le schede di SDG e le vetrine dei negozi si aprono e si chiudono (mycity#388)
+- **Cosa:** pagina «Ordini di SDG» dell'admin a riquadri apribili in griglia; vetrina del negozio nella home che si apre toccandola ovunque, col nome che va a capo; nella pagina del negozio, da telefono, descrizione ed etichette dietro «Mostra tutto». Ramo `claude/intelligent-tesla-l3t9eg`, commit `b1a82462` e `bfbb9147`.
+- **Perché:** Nicola, 2026-11-29 02:43-03:00, con quattro foto: «fai in modo che si possa aprire e chiudere distribuendole nella pagina in modo intelligente e semplice visivamente», poi «fai altrettanto con le vetrine del negozio» e «con la vetrina dell'azienda».
+- **Scelta mia, da confermare:** sulle vetrine della home niente «apri e chiudi» sul posto. Per chi compra aprire vuol dire entrare: un passaggio in più è fatica (paletto ④ di CONTESTO_BUSINESS).
+- **Colore:** 🟡 codice in un ramo con PR; l'unione è 🔴 e la firma Nicola.
+
