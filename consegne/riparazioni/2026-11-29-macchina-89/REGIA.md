@@ -71,5 +71,5 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 ## Cosa resta
 1. Ai piani di R06 secondo: approvare. Ai «finita» di R04 secondo e R06 secondo: guardia-ramo e valida-referto, poi «K02 secondo» (collaudatore, senza ultracode, da SHA_REGISTA) li ricollauda. Archiviare K02 quando è fermo.
 2. Al sì dell'AD sull'ultracode (o «R B»): il via alle tre «secondo» da `via-secondo.txt`, con il tuo id. R03 riparte dal piano vecchio approvato. Poi i collaudatori dei gravi (K03, e K04 se serve).
-3. F3 unione: rami in ordine, poi le diff serve_file_altrui già collaudate (R05-002 caso 40, R05-009, R04-007 kpi, R06-008; R05-004 solo dopo averle aggiunto la stampa delle scadute), i registra della radiografia, le righe ESITO, `.riparazione/` via. Poi cancello-lotto e radiografia-in-corsa, C01 e la FERMATA 2.
+3. F3 unione: rami in ordine, poi le diff serve_file_altrui già collaudate (R05-002 caso 40, R05-009, R04-007 kpi e la diff nuova su sentinelle.ts e api/alert/route.ts, R06-008; R05-004 solo dopo averle aggiunto la stampa delle scadute; azioni.md:97 col nuovo id del «non misurato»), i registra della radiografia, le righe ESITO, `.riparazione/` via. Poi cancello-lotto e radiografia-in-corsa, C01 e la FERMATA 2.
 4. Dopo l'onda 1: le 8 voci sui file di Nicola, il controllore finale, la riga in `misure.json`.
