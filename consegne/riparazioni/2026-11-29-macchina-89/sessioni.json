@@ -35,7 +35,7 @@
       "via": null
     },
     "R04": {
-      "id": "session_015BmpnXQL8i8EkQdxJ5kZ3E",
+      "id": "session_015BmpnYF2pT72mT8Wm9GxQy",
       "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m04",
       "onda": 1,
       "ultracode": false,
@@ -46,6 +46,23 @@
         "testa": "3def718207544bc922f28b8b3b6207b33237457e",
         "verifica": "rosso: kpi-registro (R04-007), .riparazione/ in allocazione-check, riga ESITO, radiografia; fuori territorio, li fa la regia all unione",
         "costo_usd_ultimo_letto": 12.97
+      },
+      "primo": {
+        "id": "session_015BmpnXQL8i8EkQdxJ5kZ3E",
+        "archiviata": "2026-11-29 15:21",
+        "perche": "342 mila token: il giro di correzione lo fa R04 secondo"
+      },
+      "titolo": "R04 secondo",
+      "giro_correzione": {
+        "aperta": "2026-11-29 15:20",
+        "partenza": "7f49ef986914e18d3fafe028fde8076629b35870",
+        "voci": [
+          "R04-006",
+          "R04-007",
+          "R04-011"
+        ],
+        "tetto_usd": 10,
+        "ultracode": false
       }
     },
     "R05": {

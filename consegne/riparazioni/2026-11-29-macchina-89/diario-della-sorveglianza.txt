@@ -37,3 +37,5 @@
 2026-11-29 15:09 · K01 · finita · guardia ✅ (solo collaudi/K01.json) · valida-collaudo ✅ · R05: 7 reggono, 2 parziali · copiato in collaudi/, K01 archiviato
 2026-11-29 15:16 · K02 · in lavoro · guardia ✅ (solo collaudi/K02.json) · collaudo parziale spinto · nessuna
 2026-11-29 15:17 · K02 · verdetti R04: 8 reggono, 3 rompe_altro (006, 007, 011) · R04 a 342 mila token: il giro di correzione lo farà «R04 secondo»; si apre insieme a quello di R06 dopo il verdetto di K02
+2026-11-29 15:21 · R04 · giro di correzione · guardia – · referto – · unione – · aperto R04 secondo (session_015BmpnYF2pT72mT8Wm9GxQy) dalla punta 7f49ef9 per 006, 007, 011; R04 primo archiviato
+2026-11-29 15:21 · K02 · in lavoro · voci R06 nel collaudo (11 reggono finora, finita false) · nessuna
