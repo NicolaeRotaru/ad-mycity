@@ -9,12 +9,15 @@
 // DURATA come proxy, dichiarando la copertura. Nessun numero inventato.
 //
 // Uso:  node cervello/metabolismo.mjs [--json]
-// Exit: 0 = sotto la soglia giornaliera · 1 = soglia superata (o file assente)
+// Exit: 0 = sotto la soglia giornaliera · 1 = soglia superata, o quota di run senza misura sopra il
+//       suo tetto (AR-746) · 2 = non ho potuto misurare (costo-ai.json o il tetto della misura illeggibili)
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { AD_ROOT, nowPiacenza } from "./git-github.mjs";
 import { cardFirmate, coperturaMisura, resa } from "./conto-motore.mjs";
+// AR-746 — il tetto sulla quota di run senza misura vera: qui si giudica e si FRENA, non solo si stampa.
+import { leggiTettoMisura, verdettoQuotaStimati } from "./costo-ai.mjs";
 
 const JSON_MODE = process.argv.includes("--json");
 const FILE = join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/auto-coscienza/costo-ai.json");
@@ -89,6 +92,13 @@ function main() {
   // conto dichiara la propria qualità, e le STIME GEMELLE (due corsie diverse con lo stesso identico
   // numero) vengono nominate una per una: è il sintomo del pavimento, reso visibile.
   const misura = coperturaMisura(voci);
+  // AR-746 — e quella qualità ha un tetto che scende e non risale. Sopra il tetto il metabolismo esce 1:
+  // stampare «0 misurati» a ogni giro non aveva mai fermato niente.
+  const tettoMisura = leggiTettoMisura();
+  const misuraVera = { ...verdettoQuotaStimati({ voci, tetto: tettoMisura.tetto }), fonte_tetto: tettoMisura.fonte };
+  const frenoMisura = misuraVera.ok === false;
+  const ciecoMisura = misuraVera.senza_tetto === true;
+  const uscita = sopraSoglia || frenoMisura ? 1 : ciecoMisura ? 2 : 0;
 
   // ── AR-202 — il valore, contato ───────────────────────────────────────────────────────────────
   // Il risultato di un giro non è un'opinione: è una card che Nicola ha firmato, con la data della
@@ -109,10 +119,11 @@ function main() {
   });
 
   const out = {
-    ok: !sopraSoglia,
+    ok: uscita === 0,
     quando,
     fonte: "auto-coscienza/costo-ai.json (consumo reale dei giri)",
     qualita_misura: misura, // AR-203
+    misura_vera: misuraVera, // AR-746
     resa: { ...laResa, costo_mensile_eur: costo.eur, fonte_costo: costo.fonte }, // AR-202
     oggi: {
       data: oggi.data,
@@ -133,7 +144,7 @@ function main() {
 
   if (JSON_MODE) {
     console.log(JSON.stringify(out, null, 2));
-    process.exit(out.ok ? 0 : 1);
+    process.exit(uscita);
   }
 
   console.log(`🪙 Il Metabolismo — ${quando}   (consumo reale della macchina)\n`);
@@ -153,6 +164,7 @@ function main() {
     console.log(`   ⚠️  ${misura.gemelle.length} numero/i identico/i su corsie DIVERSE — quel numero non sta misurando il lavoro, sta misurando il pavimento:`);
     for (const g of misura.gemelle.slice(0, 4)) console.log(`      • ${g.token} token uguali per: ${g.tipi.join(", ")} (${g.quante} run)${g.e_il_pavimento ? " ← è esattamente il pavimento" : ""}`);
   }
+  console.log(`   ${frenoMisura ? "🔴 MISURA SCOLLEGATA" : misuraVera.ok === null ? "⚪ misura non giudicata" : "✅ misura"}: ${misuraVera.motivo}`);
   // AR-202 — e finalmente il denominatore: quanto rende.
   console.log(`\n   💶 Resa (ultimi ${laResa.finestra_giorni} giorni): ${laResa.motivo}`);
   if (costo.fonte) console.log(`      fonte del costo: ${costo.fonte}`);
@@ -165,7 +177,7 @@ function main() {
   if (sopraSoglia) console.log(`   🔴 SOPRA SOGLIA: taglia il volume (mai verità e sicurezza).`);
   else console.log(`   ✅ Budget largo oggi (${pctSoglia}% della soglia): margine per lavorare.`);
   if (topConsumo) console.log(`   👉 L'organo più costoso oggi: "${topConsumo.voce}" (${topConsumo.durata_sec}s su ${oggi.durata_sec_totale}s).`);
-  process.exit(out.ok ? 0 : 1);
+  process.exit(uscita);
 }
 
 main();

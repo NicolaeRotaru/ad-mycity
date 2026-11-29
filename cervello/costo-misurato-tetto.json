@@ -1,0 +1,5 @@
+{
+  "_cosa_e": "🪙 AR-746 — il tetto della quota di run della macchina SENZA misura vera (solo stimati, o senza un numero) nel conto della spesa, in percentuale. Scende e non risale: lo abbassa `node cervello/costo-ai.mjs --abbassa-tetto-misura` quando la copertura sale, e senza un tetto leggibile quel comando si rifiuta di scrivere. Lo leggono cervello/costo-ai.mjs (scrive il verdetto in costo-ai.json, campo misura_vera) e cervello/metabolismo.mjs (esce 1 sopra il tetto, 2 se il tetto manca). Parte da 100 perché nessun run è ancora misurato: 13 su 13 stimati nell'ultimo giorno del registro (2026-09-01). Oggi quindi non può essere rosso: morde il giorno in cui la misura vera arriva, il tetto scende, e poi la misura si scollega.",
+  "tetto": 100,
+  "aggiornato": "2026-11-29"
+}

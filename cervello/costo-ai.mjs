@@ -123,6 +123,74 @@ export function tokenSessioneRolling(voci, oraMs, minuti = SESSIONE_ROLLING_MIN)
   };
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// AR-746 — UNA MISURA CHE SI SCOLLEGA IN SILENZIO
+// ─────────────────────────────────────────────────────────────────────────────
+// I due contatori (reali e stimati) e il gate sul più alto non dicono QUANTO del conto è misurato.
+// Il giorno in cui la misura vera arriva e poi si scollega, il conto torna tutto a stima e nessuno se
+// ne accorge: stampare la percentuale non è frenare. Qui c'è un tetto sulla quota di run SENZA misura
+// vera (stimati, o senza un numero), in `cervello/costo-misurato-tetto.json`: scende quando la
+// copertura sale, non risale mai, e sopra il tetto il verdetto è rosso.
+
+/** Dove vive il tetto. L'override serve alle prove, come COSTO_AI_FILE per il registro. */
+export const TETTO_MISURA_FILE = process.env.COSTO_MISURA_TETTO_FILE || join(AD_ROOT, "cervello", "costo-misurato-tetto.json");
+
+/** Un tetto è un numero vero: `null`, una stringa o una chiave tolta non valgono zero. */
+const eTetto = (t) => typeof t === "number" && Number.isFinite(t);
+
+/** Quanti run del conto NON hanno una misura vera (stima grezza, o nessun numero), in percentuale. */
+export function quotaSenzaMisura(voci) {
+  const tutte = Array.isArray(voci) ? voci.filter(Boolean) : [];
+  const misurati = tutte.filter((v) => Number.isFinite(Number(v?.token)) && Number(v.token) > 0 && v?.stima_grezza !== true).length;
+  return {
+    run: tutte.length,
+    misurati,
+    quota_pct: tutte.length ? Math.round(((tutte.length - misurati) / tutte.length) * 100) : null,
+  };
+}
+
+/**
+ * Il verdetto sulla quota di run senza misura. PURA. `ok`: true sotto o al tetto, false SOPRA (frena),
+ * null quando non si può dire — zero run, oppure nessun tetto leggibile (`senza_tetto`).
+ */
+export function verdettoQuotaStimati({ voci, tetto } = {}) {
+  const q = quotaSenzaMisura(voci);
+  const base = { run: q.run, misurati: q.misurati, quota_pct: q.quota_pct, tetto: eTetto(tetto) ? tetto : null };
+  if (!eTetto(tetto)) {
+    return { ...base, ok: null, senza_tetto: true, motivo: "nessun tetto leggibile sulla quota di run senza misura: senza un massimo non posso dire se la misura vera si è scollegata (⚪, non ✅)" };
+  }
+  if (q.quota_pct === null) return { ...base, ok: null, senza_tetto: false, motivo: "zero run nel conto: niente da misurare (⚪, non ✅)" };
+  if (q.quota_pct > tetto) {
+    return { ...base, ok: false, senza_tetto: false, motivo: `${q.quota_pct}% dei run senza misura vera contro un tetto di ${tetto}%: la misura si è scollegata, o si registra a stima ciò che prima si misurava` };
+  }
+  return {
+    ...base,
+    ok: true,
+    senza_tetto: false,
+    motivo: q.quota_pct < tetto
+      ? `${q.quota_pct}% dei run senza misura vera, sotto il tetto di ${tetto}%: è sceso, abbassalo con node cervello/costo-ai.mjs --abbassa-tetto-misura`
+      : `${q.quota_pct}% dei run senza misura vera, esattamente al tetto`,
+  };
+}
+
+/** Il tetto dopo una misura: scende e non risale. Senza un tetto leggibile torna null: non si scrive niente. */
+export function tettoCheScende(tetto, quotaPct) {
+  if (!eTetto(tetto)) return null;
+  return typeof quotaPct === "number" && Number.isFinite(quotaPct) ? Math.min(tetto, quotaPct) : tetto;
+}
+
+/** Legge il tetto. Un file assente o senza `tetto` numerico non è un tetto zero: è un tetto che non c'è. */
+export function leggiTettoMisura(percorso = TETTO_MISURA_FILE) {
+  const fonte = process.env.COSTO_MISURA_TETTO_FILE ? "env COSTO_MISURA_TETTO_FILE" : "cervello/costo-misurato-tetto.json";
+  try {
+    const conf = JSON.parse(readFileSync(percorso, "utf8"));
+    if (eTetto(conf?.tetto)) return { tetto: conf.tetto, conf, fonte, motivo: null };
+    return { tetto: null, conf, fonte, motivo: "il file del tetto non ha un campo `tetto` numerico" };
+  } catch (e) {
+    return { tetto: null, conf: null, fonte, motivo: `non ho potuto leggere il tetto (${e?.code || e?.message || e})` };
+  }
+}
+
 function getFlag(name) {
   const pref = `--${name}=`;
   const arg = process.argv.find((a) => a.startsWith(pref));
@@ -169,6 +237,25 @@ function main() {
     const spesa = spesaPerNegozio(stato.voci_recenti || stato.oggi?.voci || [], msDaTimbro(quando));
     process.stdout.write(JSON.stringify(spesoDaFrenare(spesa)) + "\n");
     return;
+  }
+  // AR-746 — il cricchetto: abbassa il tetto della quota senza misura alla quota di oggi, mai più su.
+  // Senza un tetto leggibile si rifiuta di scrivere: ricrearlo da qui vorrebbe dire ripartire da zero
+  // o da cento a scelta di chi lancia il comando, cioè un tetto che risale.
+  if (process.argv.includes("--abbassa-tetto-misura")) {
+    const letto = leggiTettoMisura();
+    if (letto.tetto === null) {
+      console.error(`⛔ non abbasso niente: ${letto.motivo}. Il tetto si rimette a mano, con un perché.`);
+      process.exit(2);
+    }
+    const q = quotaSenzaMisura(stato.oggi?.voci || []);
+    const nuovo = tettoCheScende(letto.tetto, q.quota_pct);
+    if (nuovo < letto.tetto) {
+      writeFileSync(TETTO_MISURA_FILE, JSON.stringify({ ...letto.conf, tetto: nuovo, aggiornato: oggiData }, null, 2) + "\n", "utf8");
+      console.log(`📉 Tetto della quota senza misura sceso da ${letto.tetto}% a ${nuovo}%. (Scende e non risale.)`);
+    } else {
+      console.log(`Il tetto resta ${letto.tetto}%: oggi la quota senza misura è ${q.quota_pct ?? "non misurata"}${q.quota_pct === null ? "" : "%"}, e un tetto non si alza mai.`);
+    }
+    process.exit(0);
   }
   stato.soglia_giornaliera_token = Number(process.env.COSTO_SOGLIA_TOKEN_GIORNO || stato.soglia_giornaliera_token || SOGLIA_DEFAULT);
   // AR-442 — se manca, eredita il tetto del giorno: in sei ore non si può spendere ciò che è
@@ -249,6 +336,10 @@ function main() {
   stato.oggi.token_per_gate = perGate.valore ?? 0;
   stato.oggi.token_fonte = perGate.fonte;
   const superata = perGate.valore != null && perGate.valore > stato.soglia_giornaliera_token;
+  // AR-746 — quanto di questo conto è misurato, giudicato contro il tetto e SCRITTO nel registro
+  // accanto al numero su cui si frena: chi legge il file vede il verdetto, non solo i due contatori.
+  const tettoMisura = leggiTettoMisura();
+  stato.misura_vera = { ...verdettoQuotaStimati({ voci: stato.oggi.voci, tetto: tettoMisura.tetto }), fonte_tetto: tettoMisura.fonte, aggiornato: quando };
   // AR-442 — l'istante di adesso letto dal timbro di Piacenza (prima l'offset era +02:00 scritto a
   // mano: d'inverno la finestra si spostava di un'ora, sempre nel verso che perdona la spesa).
   const daTimbro = msDaTimbro(quando);
@@ -275,6 +366,7 @@ function main() {
     console.log(`Runs oggi:    ${stato.oggi.runs}`);
     console.log(`Token oggi:   ${stato.oggi.token_totali} reali + ${stato.oggi.token_stimati || 0} stimati (gate su ${stato.oggi.token_per_gate}) / soglia ${stato.soglia_giornaliera_token}${superata ? "  ⚠️  SOGLIA SUPERATA" : ""}`);
     console.log(`Durata oggi:  ${stato.oggi.durata_sec_totale}s`);
+    console.log(`Misura vera:  ${stato.misura_vera.ok === false ? "🔴 " : stato.misura_vera.ok === null ? "⚪ " : ""}${stato.misura_vera.motivo}`);
     console.log(`\nScritto: ${OUT_PATH}`);
   }
 
