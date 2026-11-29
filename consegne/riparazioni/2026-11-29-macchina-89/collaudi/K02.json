@@ -1,0 +1,142 @@
+{
+  "collaudatore": "K02",
+  "riparatori": [
+    "R04"
+  ],
+  "aggiornato": "2026-11-29 15:40",
+  "finita": false,
+  "voci": [
+    {
+      "id": "R04-001",
+      "chiave": "AR-193",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base 35fbe8a2c8b261751c7a363deb33ad20f53b21bf^ --file cervello/glossario-kpi-check.mjs --prove cervello/test/riparazione-r04-ritorno-contenuti.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Giudicato da K02. Il pezzo fatto regge: provata la regola pura su 9 casi (senza riferimento, 24 ore, 7 giorni, data illeggibile, risultati non elenco): rosso dove deve. Con la riga di R04-007 su kpi-registro.json applicata nella mia copia, guardiano 0, glossario-kpi.test 25/25 e ritorno-contenuti 3/3. Resta aperta come parziale: chi scrive il riferimento (serve_file_altrui su autopilot e publisher) e i lettori a 24h/7g (servono le chiavi dei canali). Da sapere: al primo contenuto uscito il guardiano diventa rosso fisso finché non ci sono i lettori, e il vincolo del giro (giro.sh:667) dice «un KPI senza definizione»: il testo è sbagliato per questo caso, il titolo facoltativo proposto non basta. Minore: una lettura datata prima dell uscita vale come prima lettura."
+    },
+    {
+      "id": "R04-002",
+      "chiave": "AR-962",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Giudicato da K02, comando rilanciato ALLA BASE 35b75adb: node --test cervello/test/glossario-kpi.test.mjs 25/25 verdi; node cervello/glossario-kpi-check.mjs esce 0 (42 KPI, 3 vetrine su 3, 144 campi, 56 righe); documenti-di-governo.mjs:73 guardiano glossario-kpi-check.mjs; giro.sh:657-669 lo lancia col vincolo. Le tre clausole della voce (registro, guardiano che fallisce, cablaggio) sono vere alla base. Che il guardiano morda si vede da R04-007: il campo nuovo carrelli_troncato fuori registro lo fa uscire 1. Nessun codice cambiato: nata_rotta non si applica."
+    },
+    {
+      "id": "R04-003",
+      "chiave": "AR-739",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base de2fdeb4a512f181e093d6f12a3029f6c7dcbd16^ --file cervello/vps/setup.sh --prove cervello/test/riparazione-r04-setup-riallinea.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Giudicato da K02. Prova di oggi (5 casi, PATH con e senza node) verde, rimessa 0 a 3def718 con setup.sh di de2fdeb^. Provato a rompere: cartella di memoria vuota nel pathspec (git 2.43: la stash riesce, rc 0); stash non riuscita = niente riallineamento; git status che fallisce = caso prudente. La stash con nome parlante la vede stash-dimenticate.mjs (guarda il contenuto, non il nome). 82 prove vicine (cancelli, checkout, stash, allineamento) verdi. Da sapere: stash -u toglie dal disco anche i file nuovi non tracciati, che checkout -f e reset --hard avrebbero lasciato: è la stessa scelta di aggiorna-cervello.sh, archiviati e non persi."
+    },
+    {
+      "id": "R04-004",
+      "chiave": "AR-742",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base e173fd57f021a38c4be5cabd45da6428efc567a0^ --file cervello/cancelli-commit.mjs --prove cervello/test/riparazione-r04-cancelli-specchio.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Giudicato da K02. Il pezzo fatto (specchio fuori da .git, una sezione per macchina, unione senza doppioni, specchio illeggibile non sovrascritto, penna condivisa) regge: rimessa 0, 82 prove vicine verdi, rapporto senza --specchio invariato. Resta aperta come parziale: l aggancio al giro e l organo in salute.mjs, che sono proprio il fix scritto nella voce (serve_file_altrui, testo pronto). Da sapere: con --macchina \"$(hostname)\" un nome di macchina che cambia (container nuovi) apre una sezione nuova e somma di nuovo le stesse forzature se il registro .git è lo stesso."
+    },
+    {
+      "id": "R04-006",
+      "chiave": "AR-898",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base fca01775b6946b0fb49bb8e4577bbf8182328531^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-ripiego-148.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R04-007",
+      "chiave": "AR-899",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base e66404b34ca56419e6864c4f3da557984383e0ec^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-carrelli-troncati.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R04-008",
+      "chiave": "AR-904",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base 8960845930b2f0fe52c6244a82a1d8d163560a8b^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-cabina-errore-lettura.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Giudicato da K02. La parte data era già chiusa (AR-897) e la prova lo tiene: carrello con «ieri sera», connected true e ordini letti. Il catch di getMetriche ora dice errore_lettura con «Errore durante la lettura dei dati»: rimessa 0. Fix scritto nella voce fatto tutto. Da sapere, non nella voce: nessuno a valle legge errore_lettura. /api/alert (route.ts:69) risponde ancora collegato:false e la home (page.tsx:2237) tratta connected false come «non collegato», quindi a schermo la causa resta quella vecchia finché un file altrui non lo legge."
+    },
+    {
+      "id": "R04-009",
+      "chiave": "AR-905",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base 14bf9572d251de76e46853a4ba31562936f40439^ --file pannello/src/lib/marketplace-db.ts,pannello/src/app/api/metriche/funnel/route.ts --prove cervello/test/riparazione-r04-funnel-carrelli.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R04-010",
+      "chiave": "AR-909",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base e0844bf2442c73a2f4ce3f87760bf35e461c6c02^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-ultimo-ordine.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R04-011",
+      "chiave": "AR-910",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base ae70f8dd24a2160af46ca1ad59aea58c83b6b828^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-retention-fantasma.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R04-012",
+      "chiave": "AR-911",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base 189993712f4297baf973bf6a2f98879f75718d07^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-pattern-totale.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    }
+  ],
+  "campione": {}
+}
