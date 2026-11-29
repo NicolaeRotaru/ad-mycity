@@ -1,0 +1,207 @@
+{
+ "sessione": "R11",
+ "worktree": "/home/user/mycity/.claude/worktrees/agent-abda2f01326219aa3",
+ "ramo": "claude/onda3-R11",
+ "testa": "2ebc8d7a8a884bcf0820799a45161aaadc614fdc",
+ "voci": [
+  {
+   "id": "R11-001",
+   "chiave": "architettura|la regola che vieta i tipi «qualunque» non è accesa: 46 sono passati, e 40 permessi di saltare il controllo non saltano niente",
+   "esito": "serve_file_altrui",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx eslint --no-eslintrc -c .eslintrc.json app/api/cron/send-emails/route.ts lib/analytics/sentry-config.ts 'app/orders/[id]/return/page.tsx' lib/analytics/riconcilia-consenso.ts lib/analytics/server.ts lib/coupons.ts lib/email/avviso-messaggio-negozio.ts lib/ordini/rivendica-il-codice-sconto.ts -f unix | grep -c no-explicit-any   # oggi 22",
+   "non_vacuita": "nessuna modifica di R11: misurato oggi 22 avvisi no-explicit-any in 8 file, tutti altrui",
+   "prova": ".eslintrc.json:2 reportUnusedDisableDirectives true; .eslintrc.json:54 no-explicit-any 'error'; package.json:9 lint con --report-unused-disable-directives (le 28 direttive morte le ha tolte l'onda 2, ba3f722b1); tsconfig.json:7 strict true; resta solo .eslintrc.json:64-79, l'override 'warn' per 8 file",
+   "cosa_resta": "22 any ad avviso in 8 file non di R11: app/api/cron/send-emails/route.ts 10 (righe 58,184,189,190,194,228,233,329,343), lib/analytics/sentry-config.ts 6 (58,61,72), app/orders/[id]/return/page.tsx 1 (70), lib/analytics/riconcilia-consenso.ts 1 (33), lib/analytics/server.ts 1 (195), lib/coupons.ts 1 (14), lib/email/avviso-messaggio-negozio.ts 1 (65), lib/ordini/rivendica-il-codice-sconto.ts 1 (65). Quando sono tipizzati si toglie il secondo blocco di overrides (.eslintrc.json:64-79).",
+   "serve_file_altrui": "Tipizzare i 22 any: quasi tutti sono il client Supabase passato dalle prove ({ from: (t: string) => any }); un tipo strutturale comune (per esempio Pick<SupabaseClient, 'from'> o un'interfaccia con select/eq/limit) ne toglie 6; per lib/analytics/sentry-config.ts i tipi ErrorEvent/TransactionEvent di @sentry/nextjs; per app/orders/[id]/return/page.tsx il tipo della riga letta. Poi in .eslintrc.json togliere overrides[1] (no-explicit-any: warn).",
+   "domanda": ""
+  },
+  {
+   "id": "R11-002",
+   "chiave": "architettura|su un preventivo chiuso da nicola il modulo 12 e il pulsante rispondono «ha già accettato»",
+   "esito": "parziale",
+   "commit": "9d992effa",
+   "file": [
+    "lib/agenzia/nuova-attivita.ts",
+    "app/api/agente/aggiungi/route.ts",
+    "tests/unit/onda3-r11-002-preventivo-chiuso.test.ts",
+    "tests/unit/aiuti/onda3-r11-finta-iscrizione.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r11-002-preventivo-chiuso.test.ts tests/unit/agenti/aggiungi-attivita.test.ts tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts",
+   "non_vacuita": "col fix tolto 2 rosse su 3: iscriviAttivita su preventivo chiuso dà {motivo:'gia-con-accesso'} senza perche; il pulsante risponde «Questa attività ha già accettato il preventivo…»",
+   "prova": "",
+   "cosa_resta": "Il pulsante dell'agente è a posto (409 «l'ha chiuso Nicola»). Il modulo 12 riceve lo stesso motivo 'gia-con-accesso' (scelto apposta: resta 409 e non riscrive, invece di un 503 che n8n ritenterebbe — provato: con un motivo nuovo la prova esistente del modulo 12 su preventivo chiuso diventava 503) col nuovo campo `perche: 'preventivo-chiuso'`, ma il suo testo dice ancora «ha già accettato» finché la sua rotta non lo legge.",
+   "serve_file_altrui": "app/api/agenzia/nuova-attivita/route.ts:60-62 — nel ramo `if (fatto.motivo === 'gia-con-accesso')` il messaggio va scelto da `fatto.perche` (tenere status 409 e code 'GIA_ATTIVA', che n8n può già leggere; aggiungere `perche`): const message = fatto.perche === 'preventivo-chiuso' ? 'Il preventivo di questa attività l’ha chiuso Nicola: non è su MyCity, e il modulo non lo riapre.' : fatto.perche === 'rifiutata' ? 'Nicola ha rifiutato questa attività in Admin → Utenti: non è su MyCity, e il modulo non la riapre.' : 'Questa attività ha già accettato il preventivo: il modulo non la riscrive.'; return NextResponse.json({ ok: false, error: { code: 'GIA_ATTIVA', message, perche: fatto.perche ?? 'accettato' } }, { status: 409 }); Prova da aggiungere: in tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts:314-321 il messaggio del 409 su preventivo chiuso non contiene «già accettato».",
+   "domanda": ""
+  },
+  {
+   "id": "R11-003",
+   "chiave": "architettura|due fasce diverse premute nello stesso istante: il secondo «sì» risponde «non si è sbloccata»",
+   "esito": "riparato",
+   "commit": "ad521c95a",
+   "file": [
+    "lib/agenzia/abbonamento-contanti.ts",
+    "tests/unit/onda3-r11-003-due-fasce-insieme.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r11-003-due-fasce-insieme.test.ts tests/unit/agenzia/abbonamento-in-contanti.test.ts",
+   "non_vacuita": "col fix tolto 2 rosse su 3: dopo il 23505 con l'altra riga in Base, sbloccare Premium risponde {esito:'guasto'}; e il cambio di fascia riscrive una riga già fermata da Nicola",
+   "prova": "",
+   "cosa_resta": "Il cambio di fascia (anche quello di sempre) ora è una scrittura condizionata: solo se la riga è ancora in contanti e in corso; se Nicola l'ha fermata nel frattempo risponde guasto detto, senza riscriverla.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R11-004",
+   "chiave": "architettura|lo sblocco in contanti non apre scheda e pagella come il primo pagamento online",
+   "esito": "riparato",
+   "commit": "a1bca5513",
+   "file": [
+    "lib/agenzia/abbonamento-contanti.ts",
+    "app/api/agente/aggiungi/route.ts",
+    "lib/agenzia/preventivo-col-codice.ts",
+    "tests/unit/onda3-r11-004-lo-sblocco-in-contanti-apre-scheda-e-pagella.test.ts",
+    "tests/unit/onda3-r11-004-chi-sblocca-chiede-scheda-e-pagella.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r11-004-lo-sblocco-in-contanti-apre-scheda-e-pagella.test.ts tests/unit/onda3-r11-004-chi-sblocca-chiede-scheda-e-pagella.test.ts tests/unit/agenzia/abbonamento-in-contanti.test.ts tests/unit/agenti/aggiungi-attivita.test.ts",
+   "non_vacuita": "col fix tolto 5 rosse su 7: alPrimoAbbonamentoPagato mai chiamato al primo sblocco; il pulsante e l'accettazione non passano opzioni",
+   "prova": "",
+   "cosa_resta": "Scelta presa seguendo le regole già scritte (Nicola 25/11: scheda e pagella dopo l'abbonamento; 27/11: il contante vale come l'abbonamento) e il suggerimento del collaudo: al PRIMO abbonamento del negozio (la riga appena scritta è l'unica, in qualunque stato) sbloccaInContanti chiama alPrimoAbbonamentoPagato, se chi sblocca lo chiede. Il pulsante lo chiede solo per un'attività che c'era già (dopo la risposta); per una che nasce adesso no, perché parte il flusso 16. L'accettazione dal link lo chiede sempre (aspetta fino a 5 s se il webhook del 18 è acceso). Da sapere: per un'attività nata dal pulsante la pagella del 18 non parte (né qui né al link, dove lo sblocco è già 'gia-sbloccata'). Il webhook del 18 resta spento finché Nicola non imposta N8N_PAGELLA_WEBHOOK_URL.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R11-005",
+   "chiave": "architettura|i negozi che avevano già accettato prima della correzione possono ancora nascere doppi",
+   "esito": "riparato",
+   "commit": "84ea54dd7",
+   "file": [
+    "lib/agenzia/nuova-attivita.ts",
+    "tests/unit/onda3-r11-005-negozi-accettati-prima-del-segno.test.ts",
+    "tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r11-005-negozi-accettati-prima-del-segno.test.ts tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts tests/unit/agenti/aggiungi-attivita.test.ts",
+   "non_vacuita": "col fix tolto 5 rosse su 7: il negozio accettato il 26/11 senza segno fa nascere un secondo utente (createUser chiamato, ok:true nuova:true); attivitaGiaIscritta risponde null; Ora del Gusto (708) aperta nasce doppia",
+   "prova": "",
+   "cosa_resta": "Senza scrivere niente su Supabase Auth: se dall'email/segno non c'è nessuno, si guardano i preventivi col link nati prima di ISCRITTI_PRIMA_DEL_SEGNO (2026-11-28T12:00Z, elenco chiuso che non cresce) e il profilo: emailDiSistema(store_name, city) uguale all'email dell'invio vuol dire che è quel negozio. Resta fuori solo un negozio che dopo l'accettazione ha cambiato nome o città dalla sua pagina (all'accettazione il sito scrive solo l'indirizzo). Nella prova esistente del modulo 12 aggiunto solo `lt: () => q` al finto.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R11-006",
+   "chiave": "architettura|oltre 10.000 utenti ogni nuova iscrizione di un negozio risponde «riprova fra poco»",
+   "esito": "riparato",
+   "commit": "d7949350e",
+   "file": [
+    "lib/agenzia/nuova-attivita.ts",
+    "migrations/onda3_R11_1_l_utente_dell_attivita_lo_trova_il_database.sql",
+    "tests/unit/onda3-r11-006-oltre-diecimila-utenti.test.ts",
+    "tests/sql/rls/onda3-r11-utente-dell-attivita.test.sql"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r11-006-oltre-diecimila-utenti.test.ts tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts ; PGHOST=/tmp/pg-r11 PGPORT=5411 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -d t -v ON_ERROR_STOP=1 -f tests/sql/rls/onda3-r11-utente-dell-attivita.test.sql",
+   "non_vacuita": "vitest col fix tolto 5 rosse su 6 (con 12.000 utenti risponde guasto; legge gli utenti a pagine anche con la funzione). SQL: senza la funzione «function … does not exist»; con GRANT EXECUTE a PUBLIC 2 controlli ROTTO (⑥ e ⑥bis); con la migrazione 8/8 ok, migrazione riapplicata due volte di fila senza errori, 10-nessuna-porta-nuova-aperta-agli-anonimi verde, apply.sh 277 applicate 0 fallite",
+   "prova": "",
+   "cosa_resta": "Migrazione nuova col nome provvisorio: tests/unit/migrations-integrity.test.ts ('ogni file rispetta la convenzione NNN_snake_case.sql') è rossa finché la regia non le dà il numero. Funzione SECURITY DEFINER, search_path vuoto, solo service_role, risponde solo a email della forma di sistema (non è una ricerca di persone). Senza la migrazione il codice riceve PGRST202 e cerca a pagine come prima (in quel caso il tetto di 10.000 resta).",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R11-007",
+   "chiave": "architettura|un'attività rimasta a metà e rifiutata in admin risponde «ha già accettato il preventivo»",
+   "esito": "parziale",
+   "commit": "d0fc86d19",
+   "file": [
+    "lib/agenzia/nuova-attivita.ts",
+    "app/api/agente/aggiungi/route.ts",
+    "tests/unit/onda3-r11-007-attivita-a-meta-rifiutata.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r11-007-attivita-a-meta-rifiutata.test.ts tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts",
+   "non_vacuita": "col fix tolto 2 rosse su 3: l'attività a metà rifiutata dà 'gia-con-accesso' senza perche e il pulsante dice «ha già accettato il preventivo»",
+   "prova": "",
+   "cosa_resta": "Pulsante a posto (409 «Nicola ha rifiutato questa attività in Admin → Utenti»); il rifiuto di Nicola non si scavalca (niente si riscrive). In più una lettura del profilo non riuscita ora è 'guasto' invece di proseguire come «profilo assente». Il modulo 12 dice ancora «ha già accettato» finché la sua rotta non legge `perche: 'rifiutata'`.",
+   "serve_file_altrui": "app/api/agenzia/nuova-attivita/route.ts:60-62 — nel ramo `if (fatto.motivo === 'gia-con-accesso')` il messaggio va scelto da `fatto.perche` (tenere status 409 e code 'GIA_ATTIVA', che n8n può già leggere; aggiungere `perche`): const message = fatto.perche === 'preventivo-chiuso' ? 'Il preventivo di questa attività l’ha chiuso Nicola: non è su MyCity, e il modulo non lo riapre.' : fatto.perche === 'rifiutata' ? 'Nicola ha rifiutato questa attività in Admin → Utenti: non è su MyCity, e il modulo non la riapre.' : 'Questa attività ha già accettato il preventivo: il modulo non la riscrive.'; return NextResponse.json({ ok: false, error: { code: 'GIA_ATTIVA', message, perche: fatto.perche ?? 'accettato' } }, { status: 409 }); Prova da aggiungere: in tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts:314-321 il messaggio del 409 su preventivo chiuso non contiene «già accettato».",
+   "domanda": ""
+  },
+  {
+   "id": "R11-008",
+   "chiave": "architettura|mancano le prove del doppio invio della conferma e di un secondo link chiesto a supabase in pochi secondi",
+   "esito": "riparato",
+   "commit": "088e6c01f",
+   "file": [
+    "lib/agenzia/preventivo-col-codice.ts",
+    "tests/unit/onda3-r11-008-doppio-invio-e-secondo-link.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r11-008-doppio-invio-e-secondo-link.test.ts tests/unit/il-titolare-entra-col-codice-dell-email.test.ts",
+   "non_vacuita": "doppio invio: togliendo .eq('stato','aperto') dalla presa del preventivo passano tutte e due le conferme (expected length 1 but got 2). Avviso a Nicola: col fix tolto è rossa «se non è entrato e l'email non parte, Nicola riceve l'avviso»",
+   "prova": "",
+   "cosa_resta": "Le due prove ci sono (doppio invio sulla presa condizionata; secondo generateLink rifiutato con 429: accettazione valida, entrato:true, niente si disfa). Aggiunto l'avviso a Nicola quando il titolare non è entrato e l'email non è partita (la pagina gli promette «ti scriviamo noi a breve» e nessuno lo sapeva). Non verificabile da qui: se Supabase limiti davvero due generateLink ravvicinati (serve una prova sul server vero).",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R11-009",
+   "chiave": "architettura|il codice pgrst204 su una colonna della 124 ora fa scattare il ripiego per tutti: con la cache dello schema di postgrest vecchia, la scrittura salta gross_total_cents anche a migrazione applicata",
+   "esito": "parziale",
+   "commit": "2ebc8d7a8",
+   "file": [
+    "lib/db/migrazione-124.ts",
+    "tests/unit/onda3-r11-009-il-ripiego-della-124-grida-la-memoria-vecchia.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r11-009-il-ripiego-della-124-grida-la-memoria-vecchia.test.ts tests/unit/prima-della-124-la-scrittura-risponde-pgrst204.test.ts",
+   "non_vacuita": "col fix tolto 2 rosse su 3: un PGRST204 su gross_total_cents/rider_payout_tentativo finisce solo come logger.warn «migrazione 124 non ancora applicata»",
+   "prova": "",
+   "cosa_resta": "Fatto solo ciò che non dipende dalla scelta: in conRipiegoSchema un PGRST204 su una colonna della 124 ora è logger.error (Sentry) con la diagnosi giusta (memoria dello schema di PostgREST vecchia), le colonne e il rimedio NOTIFY pgrst; il ripiego scrive ancora senza quei campi. Spegnerlo cambia il senso di circa 9 prove «prima della 124» (prima-della-124-la-scrittura-risponde-pgrst204, carrello-finto.ts, aiuti/finto-database-dei-rimborsi.ts, la-contestazione-vinta-ripaga-il-negozio-del-giusto, riparazione-r28-contestazione-parziale-ripiego, le due la-veloce-non-confermata-*, i-turni-dei-bonifici-reggono-postgrest-e-i-contanti-a-mano, minori-s02-freno-della-veloce).",
+   "serve_file_altrui": "",
+   "domanda": "La migrazione 124 è applicata su OGNI database su cui gira il sito (produzione ed eventuali anteprime o copie)? Se sì, un PGRST204 su gross_total_cents / payout_tentativo / rider_payout_tentativo può voler dire solo «memoria di PostgREST vecchia», e il ripiego che oggi scrive senza il lordo o senza il tentativo del bonifico va spento: la scrittura fallisce e si riprova, come già fanno i webhook (modifica in lib/db/migrazione-124.ts, nominaUnaColonna124 solo sulle colonne 126, e in lib/db/migrazione-148.ts). Se no, resta com'è, con l'allarme nuovo."
+  },
+  {
+   "id": "R11-010",
+   "chiave": "architettura|la scrittura della contestazione vinta toglie il numero del tentativo del bonifico anche quando a mancare è solo la cache di postgrest",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "",
+   "cosa_resta": "Il difetto c'è: lib/db/migrazione-148.ts:77 decide il PGRST204 su payout_tentativo con eSchemaIndietro (la stessa scelta di R11-009), e :81 (senza elenco) serve ancora a dispute.ts, contestazione-parziale-vinta.ts e giftcard.ts per le colonne 126/148/178 che in produzione possono mancare. colonnaNonTrovata è sincrona e vale per browser e server: non può né chiedere al database né scrivere un allarme. Con il «sì» di R11-009: in colonnaNonTrovata un PGRST204 che nomina solo colonne della 124 (COLONNE_124) torna false; allora dispute.ts scriviConRipiego si ferma al gruppo ['payout_tentativo'] e la scrittura obbligatoria lancia (Stripe riprova; sicuro perché l'ordine resta REVERSED finché non si scrive), e contestazione-parziale-vinta.ts è già «tutto o niente» con restituzioneGiaFatta.",
+   "serve_file_altrui": "",
+   "domanda": "La stessa di R11-009: la 124 è applicata dappertutto? Se sì, un PGRST204 su payout_tentativo non deve più far scrivere la contestazione vinta senza il tentativo (lib/db/migrazione-148.ts, una riga)."
+  },
+  {
+   "id": "R11-011",
+   "chiave": "architettura|il conto della cassa riceve ancora le coordinate di negozio e consegna, che non entrano più in nessun conto",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "",
+   "cosa_resta": "Ancora vero: lib/ordini/prezzi.ts:47-54 (coordinateNegozio, consegnaLat, consegnaLng) passati a shippingCentsFor (prezzi.ts:262-270), che li ignora (lib/shipping.ts, parametro _opts). Toglierli rende rosse tests/unit/riparazione-r03-carrello-consegna.test.ts (simula la spedizione a distanza) e tests/unit/il-carrello-e-la-cassa-dicono-lo-stesso-numero.test.ts:162-172, che pretendono le coordinate «per il giorno che torna»: cambiarle è cambiare una decisione di prodotto. Renderli solo facoltativi toglierebbe la garanzia proprio se la spedizione a distanza tornasse. Piano per il «no»: campi fuori dal tipo in prezzi.ts; app/cart/page.tsx, app/checkout/page.tsx, components/checkout/useTotaliCarrello.ts, app/api/stripe/checkout/route.ts e app/api/orders/cod/route.ts smettono di leggere user_addresses e store_lat/lng per il conto; le due prove sopra e circa 30 prove tolgono le coordinate.",
+   "serve_file_altrui": "",
+   "domanda": "La spedizione che dipende dalla distanza fra negozio e casa del cliente potrà tornare? Se no, tolgo le coordinate dal conto della cassa (meno letture del database a ogni carrello) e due prove cambiano senso; se sì, restano come sono."
+  },
+  {
+   "id": "R11-012",
+   "chiave": "architettura|audit_logs, il registro delle azioni amministrative, diventa il lucchetto delle email, scritto fuori da lib/audit.ts e dal catalogo",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "",
+   "cosa_resta": "Ancora vero: lib/privacy/avvisi-a-chi-aspetta.ts:382-385 (REGISTRO_INVII='audit_logs', azioni privacy.avviso_cancellazione.email_tentata/partita/fallita, actor_id null) e app/admin/audit/page.tsx:50-58 (ultime 200 righe senza filtro). Le due cure costano qualcosa che R11 non può decidere da sola: (a) una tabella apposta per il lucchetto: un nome di migrazione dei 6 rimasti, copia delle righe già in audit_logs per non rimandare email già arrivate, ripiego finché non è applicata, e i finti di 18 prove che oggi conoscono audit_logs; (b) nascondere quelle righe nella pagina: serve .not/.neq nel finto comune tests/unit/aiuti/cabina-admin.tsx (non di R11, usato da 10 prove); filtrare in JavaScript dopo le 200 righe farebbe dire il falso al «200 di N». Lo stesso schema si allarga: app/api/segnalazioni/esito/comunica.ts:102-145 usa audit_logs per ricordare gli esiti comunicati (azione segnalazione_esito_comunicato, fuori catalogo).",
+   "serve_file_altrui": "",
+   "domanda": "Per togliere il lucchetto delle email dal registro delle azioni: si spende un nome di migrazione per una tabella apposta (cura vera), o basta nascondere le righe del giro notturno nella pagina «Audit log» (serve toccare il finto comune delle prove della cabina), o si lascia così (oggi al massimo 31 righe per avviso, e solo con la posta giù)?"
+  }
+ ],
+ "nuovi_difetti_visti": [
+  "architettura · app/api/segnalazioni/esito/comunica.ts:102-145 — anche gli esiti delle segnalazioni (DSA) si ricordano in audit_logs (azione 'segnalazione_esito_comunicato', fuori da AZIONI_AUDIT e da lib/audit.ts): stessa famiglia di R11-012, non citata nel registro (che cita rimborsi-da-dividere.ts e process-deletions).",
+  "flussi · app/api/agenzia/nuova-attivita/route.ts:60-62 — il modulo 12 risponde ancora «ha già accettato il preventivo» per un preventivo chiuso o un'attività rifiutata: ora iscriviAttivita gli passa `perche`, la rotta non lo legge (modifica esatta in serve_file_altrui di R11-002/R11-007).",
+  "flussi · lib/agenzia/preventivo-col-codice.ts (prima di R11-008) — quando il titolare non entrava subito e l'email di accesso non partiva, la pagina gli prometteva «ti scriviamo noi a breve» ma nessuno avvisava Nicola: sistemato dentro R11-008.",
+  "flussi · lib/agenzia/nuova-attivita.ts (prima di R11-007) — la lettura del profilo non controllava l'errore: con il database che non risponde si proseguiva come «profilo assente» e si poteva riscrivere un negozio approvato: sistemato dentro R11-007.",
+  "flussi · per un'attività nata dal pulsante «Aggiungi attività» la pagella del flusso 18 non parte mai (lo sblocco in contanti è al «Sì», quando parte il 16; all'accettazione è già 'gia-sbloccata'): da confermare con Nicola se il 16 basta (vedi R11-004)."
+ ],
+ "migrazioni": [
+  "migrations/onda3_R11_1_l_utente_dell_attivita_lo_trova_il_database.sql"
+ ]
+}

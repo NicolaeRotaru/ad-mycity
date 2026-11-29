@@ -1,0 +1,198 @@
+{
+  "sessione": "R08",
+  "worktree": "/home/user/mycity/.claude/worktrees/agent-ad55b177622db0b3f",
+  "ramo": "claude/onda3-R08",
+  "testa": "2e6eb91a42622182c3609429c48de8383647d4eb",
+  "migrazioni": [
+    "migrations/onda3_R08_1_i_diciotto_anni_si_contano_col_giorno_di_piacenza.sql"
+  ],
+  "voci": [
+    {
+      "id": "R08-001",
+      "chiave": "sicurezza-auth|chi chiede la nuova password dal computer e apre l'email dal telefono non riesce a cambiarla, e la pagina non dice perché",
+      "esito": "riparato",
+      "commit": "98f1c1910, 2e6eb91a4",
+      "file": [
+        "app/api/auth/recupero-password/route.ts (nuovo)",
+        "lib/auth/chiedi-link-di-recupero.ts (nuovo)",
+        "lib/auth/email-recupero-password.ts (nuovo)",
+        "app/sign-in/page.tsx",
+        "app/reset-password/page.tsx",
+        "tests/unit/onda3-r08-001-rotta-recupero.test.ts",
+        "tests/unit/onda3-r08-001-pagine-recupero.test.tsx",
+        "tests/unit/riparazione-r23-captcha-recupero-password.test.tsx (adeguata: il finto fetch risponde RECUPERO_DA_SUPABASE alla rotta nuova)",
+        "tests/unit/onda3-r08-001-freno-dopo-il-captcha.test.ts (prova del collaudatore, freno vero)"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r08-001-rotta-recupero.test.ts tests/unit/onda3-r08-001-freno-dopo-il-captcha.test.ts tests/unit/onda3-r08-001-pagine-recupero.test.tsx tests/unit/riparazione-r23-captcha-recupero-password.test.tsx tests/unit/riparazione-r01-password-dimenticata-freno-dei-secondi.test.tsx tests/unit/riparazione-r09-dopo-la-risposta-una-fila-per-richiesta.test.ts --reporter=dot",
+      "non_vacuita": "98f1c1910: git show 98f1c1910 -- app/sign-in/page.tsx app/reset-password/page.tsx | git apply -R → 5/5 prove di onda3-r08-001-pagine-recupero rosse (link PKCE di Supabase). 2e6eb91a4: git show 2e6eb91a4 -- app/api/auth/recupero-password/route.ts | git apply -R → rossa la prova del collaudatore (vittima 429 dopo 3 gettoni falsi) e 4 prove della rotta (freno per email consumato senza captcha; generateLink prima della risposta).",
+      "prova": "",
+      "cosa_resta": "Recupero password dal codice, senza dipendere dai modelli email di Supabase: le pagine chiamano POST /api/auth/recupero-password; la rotta verifica l'anti-robot e, dopo la risposta (dopoLaRisposta, rotta avvolta in conFilaPerRichiesta), chiede a Supabase il token_hash (generateLink recovery) e lo spedisce con la nostra posta verso /auth/confirm: il link si apre da qualunque dispositivo. COSA CAMBIA IN PRODUZIONE: l'email di recupero la manda MyCity (mittente RESEND_FROM, testo italiano) invece del modello di Supabase. Ripiego: se RESEND_API_KEY/RESEND_FROM mancano, o in produzione manca TURNSTILE_SECRET_KEY, 503 RECUPERO_DA_SUPABASE prima di spendere il gettone e la pagina usa il link di Supabase, dicendo di aprirlo dallo stesso dispositivo. Collaudo chiuso: prima del captcha c'è solo il freno per rete (5/15 min); il freno per email (3/15 min) conta solo chi supera l'anti-robot (chi lo supera fa partire un link vero alla vittima, quindi non la chiude fuori). Tempi uguali con e senza account: risposta prima di generateLink e della posta. Prezzo accettato: un guasto di Supabase o di Resend dopo la risposta non torna alla pagina (niente ripiego su Supabase in quel caso): resta come logger.error ('[recupero-password] email del link non partita' / 'link non generato'). Da provare a mano dopo il rilascio: reset chiesto dal computer, email aperta dal telefono e dall'app Gmail. Facoltativo il modello «Confirm signup» su Supabase verso /auth/confirm.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R08-002",
+      "chiave": "sicurezza-auth|il controllo all'ingresso chiude fuori chi aspetta l'approvazione: il negozio nuovo gira in tondo e il fattorino non arriva mai alla pagina dei documenti",
+      "esito": "serve_file_altrui",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "npx vitest run tests/unit/il-portiere-non-chiude-fuori-chi-aspetta-e-non-perde-il-rinnovo.test.ts --reporter=dot",
+      "non_vacuita": "",
+      "prova": "Metà negozio già riparata prima di quest'onda: lib/auth/decisione-portiere.ts:298 (negozio in attesa entra su /seller/dashboard) e :302 (pagine della revisione); middleware.ts:810 delega a decidiAccessoArea; prova 12/12 verde su questa base.",
+      "cosa_resta": "Il fattorino non approvato resta fuori da /rider/onboarding per scelta (lib/auth/decisione-portiere.ts:281-282, «decisione 1 del 26/10, reclutamento chiuso»), mentre il sito offre ancora «Rider» all'iscrizione. Nessun mio file da cambiare: app/rider/layout.tsx lascia entrare ogni rider, app/rider/onboarding/page.tsx e app/rider/profile/page.tsx reggono già un rider in attesa.",
+      "serve_file_altrui": "lib/auth/decisione-portiere.ts (di R07 in quest'onda: voci R07-008 e R07-009 sono la stessa metà): solo se Nicola riapre il reclutamento, in decidiAccessoArea dopo la riga 298 aggiungere `if (role === 'rider' && (percorso === '/rider/onboarding' || percorso === '/rider/profile')) return { azione: 'entra' };` (diff già pronto nel commit e33ef01 di R19), insieme al caso del respinto che ricarica i documenti (app/api/kyc/upload-document/route.ts:140-143). Se invece resta chiuso, togliere «Rider» dalla registrazione (R07-008).",
+      "domanda": "Il reclutamento dei fattorini dal sito resta chiuso (decisione del 26/10)? Se sì, la registrazione non deve più offrire «Rider»; se no, il fattorino in attesa deve poter entrare in «Documenti e verifica» per caricare patente, polizza e documento."
+    },
+    {
+      "id": "R08-003",
+      "chiave": "frontend-ux|nel profilo del fattorino il documento risulta «verificato» appena caricato, e l'attestato haccp resta «mancante» anche dopo il caricamento",
+      "esito": "riparato",
+      "commit": "000337f89",
+      "file": [
+        "app/rider/profile/page.tsx",
+        "lib/kyc/esame-del-documento.ts (nuovo)",
+        "tests/unit/onda3-r08-003-documento-cambiato-dopo-l-approvazione.test.tsx"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r08-003-documento-cambiato-dopo-l-approvazione.test.tsx tests/unit/riparazione-r16-profilo-fattorino-documenti.test.tsx tests/unit/riparazione-r19-profilo-fattorino-documenti-in-verifica.test.tsx --reporter=dot",
+      "non_vacuita": "git show 000337f89 -- app/rider/profile/page.tsx | git apply -R: 3/6 prove rosse (documento caricato dopo l'approvazione, solo retro o selfie cambiati, vecchio link firmato: tutti «Verificato»).",
+      "prova": "",
+      "cosa_resta": "«Verificato» solo se approved_at è dopo l'ora di caricamento scritta nel percorso di fronte, retro e selfie ({utente}/{tipo}-{Date.now()}.{ext}); non si guarda kyc_provider_status, così ripremere «Salva e avvia verifica» senza cambiare file non lo fa tornare «In attesa» (il difetto del collaudo K03 del 24/11). HACCP già a posto prima (haccpUploaded). Resta: un fattorino approvato che sostituisce il documento lo legge «In attesa di verifica» finché lo staff non lo riapprova (oggi solo sospendi+riattiva, perché approvare un profilo già approvato non si può): serve un comando admin «documento visto» (file admin non miei).",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R08-004",
+      "chiave": "immagini-media|next.config.js ammette ancora le immagini di placehold.co, che il sito non usa più",
+      "esito": "serve_file_altrui",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Ancora vero: next.config.js:51 e middleware.ts:386 (img-src) ammettono placehold.co; i semi ormai no (tests/unit/riparazione-r15-seme-senza-placehold.test.ts).",
+      "cosa_resta": "Non tolto: togliere solo next.config.js:51 lascia incoerenti gli elenchi legati da prove (l-indirizzo-che-il-sito-non-sa-mostrare-lo-dice-subito lega HOST_IMMAGINI_AMMESSI a remotePatterns e a img-src), e una foto placehold.co rimasta nel database vero diventerebbe un'immagine rotta.",
+      "serve_file_altrui": "In un commit solo, dopo la risposta di Nicola: next.config.js:51 e middleware.ts:386 (miei: togliere la riga e ' https://placehold.co'), lib/indirizzo-immagine-ammesso.ts:34, lib/immagine-categoria.ts:47 (HOST_FOTO_AMMESSI = ['images.pexels.com']), lib/ai/productContext.ts:50 (togliere /^placehold\\.co$/i), e le prove che lo danno per ammesso: tests/unit/l-indirizzo-che-il-sito-non-sa-mostrare-lo-dice-subito.test.ts:75, tests/unit/un-indirizzo-travestito-da-percorso-del-sito-non-passa.test.ts:61 e :300, tests/unit/le-foto-che-arrivano-al-modello-sono-le-nostre.test.ts:151.",
+      "domanda": "Nel database vero ci sono ancora foto da placehold.co? (una lettura: SELECT count(*) FROM products WHERE images::text LIKE '%placehold.co%'; lo stesso su profiles.store_logo/store_banner e sulle immagini delle categorie). Se zero si tolgono i cinque elenchi insieme; se no, prima si sostituiscono quelle foto."
+    },
+    {
+      "id": "R08-005",
+      "chiave": "privacy-legale|le domande sotto i prodotti si pubblicano subito, non si possono segnalare una per una e nessuno può toglierle",
+      "esito": "scelta_di_nicola",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Le parti di codice ci sono già: «Segnala» su ogni domanda (components/ProductQA.tsx:313), l'API accetta il tipo «domanda» (app/api/segnalazioni/route.ts:38, :369), l'amministratore nasconde (components/ProductQA.tsx:134, is_public=false, migrazione 364).",
+      "cosa_resta": "Le domande nascono ancora visibili (is_public DEFAULT true, migrazione 027) e il negozio non ha un tasto per nascondere quelle sui suoi prodotti: sono scelte, non difetti di codice.",
+      "serve_file_altrui": "",
+      "domanda": "Le domande sotto i prodotti devono aspettare un'approvazione prima di comparire? Il negozio può nascondere le domande sui propri prodotti?"
+    },
+    {
+      "id": "R08-006",
+      "chiave": "qa-flussi|il salvataggio di prodotto e varianti non è una scrittura sola: resta una finestra di millisecondi",
+      "esito": "riparato",
+      "commit": "ed8de649b",
+      "file": [
+        "app/api/admin/products/route.ts",
+        "tests/unit/onda3-r08-006-prodotto-nuovo-con-varianti.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r08-006-prodotto-nuovo-con-varianti.test.ts tests/unit/riparazione-onda2-r07-005-prodotto-e-varianti-insieme.test.ts tests/unit/minori-s05-nuovo-prodotto.test.ts --reporter=dot",
+      "non_vacuita": "git show ed8de649b -- app/api/admin/products/route.ts | git apply -R: 4/5 prove rosse (prodotto già «available» mentre le varianti non c'erano; prodotto rimasto senza taglie quando le varianti cadono).",
+      "prova": "",
+      "cosa_resta": "La PATCH usava già la funzione unica (onda 2). Ora anche il POST: con le varianti il prodotto nasce 'draft' (invisibile) e lo stato voluto arriva con le varianti in salva_prodotto_e_varianti (una transazione); se non riesce la bozza si cancella. Senza la funzione (PGRST202) varianti e poi stato, sempre sulla bozza invisibile. Nessuna migrazione. Resta la stessa finestra nella pagina di modifica del negozio app/seller/products/[id]/edit/page.tsx (non mia; R02-011, scelta di Nicola sulla traccia).",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R08-007",
+      "chiave": "qa-flussi|indirizzo, cap e città del profilo non si correggono più",
+      "esito": "scelta_di_nicola",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Ancora vero: app/profile/page.tsx ha solo nome e telefono; profiles.address/city/zip restano nel database ed escono nell'esportazione dei dati, ma nessuna pagina li corregge. /sell non li precompila più (già chiuso prima).",
+      "cosa_resta": "Nessun codice senza la scelta (la correzione «rimettili» era pronta in un'onda precedente ed è stata tolta per non anticipare la scelta).",
+      "serve_file_altrui": "",
+      "domanda": "Indirizzo, CAP e città del profilo: li rimettiamo nel Profilo perché la persona li possa correggere, oppure si cancellano dal database (e quindi dall'esportazione)?"
+    },
+    {
+      "id": "R08-008",
+      "chiave": "qa-flussi|il campanello del sito conta ancora gruppi e aggiornamenti d'ordine di chi li ha spenti",
+      "esito": "scelta_di_nicola",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Metà gruppi già riparata: components/hooks/useNotificationsCount.ts:41 (notif_groups spento = 'group' fuori dal conto).",
+      "cosa_resta": "Gli aggiornamenti d'ordine spenti si contano ancora: nella categoria 'order' finiscono anche avvisi che non sono aggiornamenti d'ordine (abbonamento non pagato, sponsorizzazione, SOS…), quindi escluderla li nasconderebbe.",
+      "serve_file_altrui": "Se Nicola dice sì: prima spostare quegli avvisi nella categoria 'system' (chiamanti di notifica e grilletti SQL, file non miei); poi in components/hooks/useNotificationsCount.ts (mio) aggiungere notif_order_updates alla select e `if (preferenze?.notif_order_updates === false) spente.push('order');`.",
+      "domanda": "Spegnendo «Aggiornamenti ordini», il campanello e la lista devono nascondere anche gli avvisi d'ordine, come fa già la notifica push?"
+    },
+    {
+      "id": "R08-009",
+      "chiave": "qa-flussi|due regole diverse per il tetto del portiere sulla sessione",
+      "esito": "scelta_di_nicola",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Ancora vero: lib/auth/cookie-di-sessione.ts:392-397 (tettoPerChiedereChiSei, «qualunque tessera → 10 s», usata solo dalle prove) contro :411-416 (tettoPerGetUser, «solo se va rinnovata → 10 s», usata da middleware.ts:650).",
+      "cosa_resta": "Le due prove esistenti chiedono risposte opposte per la stessa tessera buona per un'ora (riparazione-r06-tetto-per-getuser vuole 3 s, il-rinnovo-oltre-i-tre-secondi-arriva-al-browser vuole 10 s): unificare vuol dire rovesciarne una. Diff pronto: lib/auth/cookie-di-sessione.ts:411-416 `return tettoPerChiedereChiSei(cookie);` (o il contrario), più la prova corrispondente.",
+      "serve_file_altrui": "",
+      "domanda": "Quando il servizio di accesso è lento, il portiere deve aspettare fino a 10 secondi per chiunque sia entrato (più lento, ma non butta mai fuori nessuno per un rinnovo abbandonato) o solo per chi ha la sessione in scadenza (più veloce per tutti, con il rischio raro di far uscire qualcuno)?"
+    },
+    {
+      "id": "R08-010",
+      "chiave": "qa-flussi|nel giorno dei 18 anni, fra mezzanotte e l'una, il modulo del fattorino dice sì e il database lo rifiuta con un errore generico",
+      "esito": "riparato",
+      "commit": "0780b625c",
+      "file": [
+        "migrations/onda3_R08_1_i_diciotto_anni_si_contano_col_giorno_di_piacenza.sql (nuova)",
+        "lib/errors.ts",
+        "lib/maggiore-eta.ts (solo commento)",
+        "tests/sql/rls/onda3-r08-i-diciotto-anni-col-giorno-di-piacenza.test.sql",
+        "tests/unit/onda3-r08-010-diciotto-anni-col-giorno-di-piacenza.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r08-010-diciotto-anni-col-giorno-di-piacenza.test.ts --reporter=dot ; PGHOST=… bash tests/sql/harness/apply.sh t && psql -d t -f tests/sql/rls/onda3-r08-i-diciotto-anni-col-giorno-di-piacenza.test.sql (6/6 verdi su Postgres 16 locale, migrazioni 277/277 applicate)",
+      "non_vacuita": "SQL: col vincolo della 156 (CURRENT_DATE) rimesso a mano, la prova è rossa («chi compie 18 anni domani a Piacenza è rifiutato» accettato con la sessione in Etc/GMT-14; a seconda dell'ora la prova sceglie il fuso col giorno diverso da Roma, quindi è rosso l'uno o l'altro dei due casi). Riapplicata la migrazione due volte (idempotente): 6/6 verdi. Vitest: git show 0780b625c -- lib/errors.ts migrations/onda3_R08_1_… | git apply -R: 2/4 rosse (frase generica, vincolo con CURRENT_DATE).",
+      "prova": "",
+      "cosa_resta": "Il vincolo ora conta col giorno di Europe/Rome come lib/maggiore-eta.ts: modulo, rotta e database dicono la stessa cosa a ogni ora. La violazione ha una frase sua in lib/errors.ts (ETA_NON_SUFFICIENTE). La migrazione va applicata in produzione (NOT VALID + VALIDATE: nessuna riga di oggi può essere rifiutata, perché il giorno di Roma non è mai indietro rispetto a UTC).",
+      "serve_file_altrui": "Facoltativo, solo difesa in più: app/api/rider/anagrafica/route.ts:96-99, se error.code === '23514' && /profiles_maggiore_eta/.test(error.message) rispondere ApiErrors.invalidRequest(ETA_NON_SUFFICIENTE) (da lib/errors) invece del 500 «Non è stato possibile salvare i dati».",
+      "domanda": ""
+    },
+    {
+      "id": "R08-011",
+      "chiave": "sicurezza-auth|col captcha acceso su supabase il cambio password fallirebbe sempre, con l'errore letto come «password non corretta»",
+      "esito": "serve_file_altrui",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "La rotta (mia) è già pronta: app/api/account/cambia-password/route.ts:48 accetta captchaToken, :119 lo passa a signInWithPassword, :125 legge captcha_failed con un messaggio onesto.",
+      "cosa_resta": "Col CAPTCHA acceso su Supabase il cambio password fallisce ancora sempre, perché la pagina non manda nessun gettone. Alternativa senza la pagina (verificare la password nel database con crypt) costerebbe una migrazione su un difetto latente: non fatta.",
+      "serve_file_altrui": "app/profile/settings/page.tsx: montare <Turnstile> come in app/sign-in/page.tsx (solo se NEXT_PUBLIC_TURNSTILE_SITE_KEY c'è), tenere il gettone in uno stato, a riga 315 mandarlo nel corpo: JSON.stringify({ passwordAttuale: currentPassword, nuovaPassword: newPassword, captchaToken: captchaToken || undefined }), e dopo ogni tentativo azzerarlo e chiederne uno nuovo (il gettone vale una volta).",
+      "domanda": ""
+    },
+    {
+      "id": "R08-012",
+      "chiave": "sicurezza-auth|col captcha acceso su supabase il reinvio della mail di conferma fallirebbe: resend parte senza gettone",
+      "esito": "serve_file_altrui",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "La parte mia è già pronta: lib/auth/conferma-email.ts:259 e :270 accettano captchaToken e lo passano a auth.resend.",
+      "cosa_resta": "L'unico chiamante non ha il riquadro anti-robot: col CAPTCHA acceso su Supabase il reinvio fallirebbe.",
+      "serve_file_altrui": "app/auth/verify-email/page.tsx: montare <Turnstile> (solo se NEXT_PUBLIC_TURNSTILE_SITE_KEY c'è), e a riga 74 passare il gettone: rimandaLinkDiConferma(supabase, { email: vista.emailPerIlReinvio, base, returnTo, captchaToken }), poi azzerarlo e chiederne uno nuovo dopo ogni invio.",
+      "domanda": ""
+    }
+  ],
+  "nuovi_difetti_visti": [
+    {
+      "dimensione": "frontend-ux",
+      "titolo": "Un fattorino già approvato che sostituisce il documento d'identità resta «In attesa di verifica» finché lo staff non lo sospende e riattiva: l'amministrazione non ha un comando per dire «documento nuovo visto»",
+      "file": "app/admin/users (pannello moderazione) · app/api/admin/users/[id]/moderate/route.ts:80-108",
+      "severita": "minore"
+    }
+  ]
+}

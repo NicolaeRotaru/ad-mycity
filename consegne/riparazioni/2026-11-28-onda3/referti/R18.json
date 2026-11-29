@@ -1,0 +1,344 @@
+{
+ "sessione": "R18",
+ "worktree": "/home/user/mycity/.claude/worktrees/agent-ad11634c7aebcd1b9",
+ "ramo": "claude/onda3-R18",
+ "testa": "52d5ee08a5d8844c9692b1ff6af99b0d46fd91a5",
+ "migrazioni_create": [
+  "migrations/onda3_R18_1_la_merce_rientrata_si_rimette_solo_su_un_annullo_chiuso.sql"
+ ],
+ "voci": [
+  {
+   "id": "R18-001",
+   "chiave": "pagamenti-stripe|un conto stripe non più valido sul profilo fa ritentare il bonifico ogni 15 minuti e «aggiorna stato» risponde «errore stripe»",
+   "esito": "riparato",
+   "commit": "49a9ebb6e",
+   "file": [
+    "lib/stripe/payout.ts",
+    "app/api/stripe/connect/refresh-status/route.ts",
+    "tests/unit/onda3-r18-001-conto-stripe-non-valido.test.ts",
+    "tests/unit/riparazione-onda2-r05-009-freno-del-conto-di-prova.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-001-conto-stripe-non-valido.test.ts tests/unit/riparazione-onda2-r05-009-freno-del-conto-di-prova.test.ts",
+   "non_vacuita": "Con payout.ts e refresh-status del commit precedente: 3 rosse (TRANSFER_FAILED e HELD invece di SELLER_NOT_READY/PENDING_SELLER_ONBOARDING; «Aggiorna stato» 500 invece di 200 «non collegato»).",
+   "prova": "",
+   "cosa_resta": "Solo il bonifico al NEGOZIO: il compenso del fattorino (releaseRiderPayout) su un conto non valido torna ancora HELD a ogni giro (vedi nuovi_difetti_visti). Con una chiave di prova i flag non si spengono apposta (freno R05-009): l ordine va in PENDING_SELLER_ONBOARDING ma il giro ci riprova. L id del conto resta sul profilo: con le chiavi vere il collegamento lo riconosce sconosciuto e ne crea uno nuovo (client.ts).",
+   "serve_file_altrui": "Facoltativo, components/seller/StripeConnectButton.tsx refreshStatus: se la risposta ha conto_non_valido mostrare data.messaggio (oggi il toast dice «Stato aggiornato. Se risulta ancora in attesa, riprova tra poco.»).",
+   "domanda": ""
+  },
+  {
+   "id": "R18-002",
+   "chiave": "pagamenti-stripe|il rimborso automatico di un carrello scaduto o in quadratura fallisce se la carta è già stata rimborsata o contestata, e stripe ripete l'avviso per tre giorni",
+   "esito": "riparato",
+   "commit": "7b4e639fe",
+   "file": [
+    "lib/stripe/webhook/fascia-al-pagamento.ts",
+    "tests/unit/onda3-r18-002-fascia-persa-su-carta-gia-tornata.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-002-fascia-persa-su-carta-gia-tornata.test.ts",
+   "non_vacuita": "Con fascia-al-pagamento.ts del commit precedente: 2 rosse (charge_already_refunded e charge_disputed lanciano, Stripe ripeterebbe l evento).",
+   "prova": "Carrello scaduto e quadratura erano già sistemati da R13-014/015: lib/stripe/webhook/pagamento-senza-ordine.ts rimborsaQuelloCheResta (charge_already_refunded/charge_disputed come esiti). Restava il terzo rimborso automatico, quello della fascia persa (fascia-al-pagamento.ts, refunds.create che lanciava): riparato qui.",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R18-003",
+   "chiave": "pagamenti-stripe|il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "",
+   "cosa_resta": "Il difetto c è ancora: lib/stripe/webhook/ordini.ts:170-185 rifà solo motivoFasciaRifiutata (negozio aperto), non veloceSiPuo (8-21 e fattorini online); grep veloceSiPuo lib/stripe/webhook → niente. Nessun codice toccato: cosa fare dell ordine è la scelta.",
+   "serve_file_altrui": "",
+   "domanda": "Pagina veloce aperta alle 20:55, pagata alle 21:05 (o senza fattorini online): la veloce non si può più mantenere. Cosa vuoi? (A) rimborso pieno e nessun ordine, come la fascia persa; (B) l ordine nasce sulla prima fascia possibile e si rende 1 € di veloce, come il freno della veloce non confermata del 30/10; (C) l ordine nasce «Adesso» com è oggi e decide il freno dei 10 minuti se il negozio non conferma."
+  },
+  {
+   "id": "R18-004",
+   "chiave": "qa-flussi|dopo un reso già rimborsato il server ne accetta un altro sullo stesso ordine, mentre la pagina dice che non si può",
+   "esito": "parziale",
+   "commit": "0f2bbcf89",
+   "file": [
+    "lib/ordini/un-altro-reso.ts",
+    "app/api/returns/create/route.ts",
+    "app/orders/[id]/stato-del-reso.ts",
+    "app/orders/[id]/return/page.tsx",
+    "tests/unit/onda3-r18-004-un-altro-reso-una-regola-sola.test.ts",
+    "tests/unit/la-pagina-dell-ordine-aspetta-il-bonifico.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-004-un-altro-reso-una-regola-sola.test.ts tests/unit/la-pagina-dell-ordine-aspetta-il-bonifico.test.ts",
+   "non_vacuita": "Con la rotta e stato-del-reso del commit precedente: 5 rosse (201 su ordine rimborsato per intero, su reso dell intero ordine rimborsato e sullo stesso articolo; la pagina offriva il reso su un ordine REFUNDED e dopo un rimborso vecchio seguito da un rifiuto).",
+   "prova": "",
+   "cosa_resta": "Fatto: regola unica (ordine REFUNDED per intero, reso dell intero ordine rimborsato, stesso articolo rimborsato) letta da rotta (409), modulo (avviso e articoli già rimborsati spenti) e statoDelReso. Non fatto: il blocco dopo un reso RIFIUTATO (vedi domanda). La pagina dell ordine (non mia) non passa ancora payment_status: vedi serve_file_altrui.",
+   "serve_file_altrui": "app/orders/[id]/page.tsx: nella lettura dei resi (riga ~279) select('id, status, created_at, order_item_id'), e alla riga ~287 statoDelReso(resi, order?.payment_status) (order è già letto con payment_status, riga 118). Così il caso A (ordine rimborsato senza resi) non offre più «Richiedi reso» nemmeno lì.",
+   "domanda": "Dopo che il negozio ha RIFIUTATO un reso, il cliente può richiederlo subito per lo stesso articolo (oggi sì, fino a 10 volte l ora; la scheda propone di no, mandandolo al reclamo)?"
+  },
+  {
+   "id": "R18-005",
+   "chiave": "qa-flussi|con «cliente assente» la merce torna subito in vendita sul sito mentre è ancora nello zaino del fattorino",
+   "esito": "parziale",
+   "commit": "b97b222bf 2f161b161 fb722c6e4",
+   "file": [
+    "app/api/cron/expire-stale-orders/route.ts",
+    "app/api/rider/orders/[id]/cliente-assente/route.ts",
+    "app/api/seller/orders/[id]/merce-rientrata/route.ts",
+    "app/seller/orders/[id]/page.tsx",
+    "lib/ordini/annulla.ts",
+    "migrations/onda3_R18_1_la_merce_rientrata_si_rimette_solo_su_un_annullo_chiuso.sql",
+    "tests/sql/rls/onda3-r18-la-merce-rientrata-su-un-annullo-chiuso.test.sql",
+    "tests/unit/il-fattorino-puo-segnare-il-cliente-assente.test.ts",
+    "tests/unit/minori-s03-ordini-scaduti.test.ts",
+    "tests/unit/onda3-r18-005-cliente-assente-merce-in-vendita-al-rientro.test.ts",
+    "tests/unit/onda3-r18-005-il-giro-non-rimette-in-coda-con-la-merce-in-vendita.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-005-cliente-assente-merce-in-vendita-al-rientro.test.ts tests/unit/il-fattorino-puo-segnare-il-cliente-assente.test.ts tests/unit/onda3-r18-005-il-giro-non-rimette-in-coda-con-la-merce-in-vendita.test.ts tests/unit/minori-s03-ordini-scaduti.test.ts ; PGHOST=… bash tests/sql/harness/apply.sh t && psql -d t -f tests/sql/rls/onda3-r18-la-merce-rientrata-su-un-annullo-chiuso.test.sql",
+   "non_vacuita": "Primo commit: con la rotta cliente-assente di prima 2 rosse (scorta rimessa subito; refundOrder senza merceNonTorna). Correzione 2f161b161: con rotta e annulla.ts del commit precedente 4 rosse (la somma della 160 chiamata dalla rotta; col rimborso per strada il tocco rimetteva la torta; senza funzione si ripiegava; il rimborso caduto riportava in consegna un ordine con la merce già in vendita). SQL (Postgres 16 locale, 289 migrazioni): 8 controlli verdi; con la funzione mutata senza le condizioni su stato e rimborso 5 rossi. Giro degli scaduti (fb722c6e4): con la rotta del giro del commit precedente 1 rossa (rimborso caduto con la merce già in vendita: l ordine tornava NEW).",
+   "prova": "",
+   "cosa_resta": "Fatto: l annullo del cliente assente non rimette la scorta; il negozio la rimette dalla scheda dell ordine. Dopo il collaudo 3 la rimessa è una scrittura sola nel database (rimetti_merce_rientrata, migrazione onda3_R18_1): rivendica stock_restored_at solo se l ordine è di quel negozio, CANCELED, la merce non è già tornata e l annullo è chiuso (con la carta payment_status non più PAID né PARTIALLY_REFUNDED), poi somma come la 160; risponde OK/NON_TROVATO/NON_ANNULLATO/GIA_RIMESSA/RIMBORSO_IN_CORSO. La rotta non legge più per decidere e senza la funzione risponde 503 senza ripiegare sulla 160. riportaInVitaDopoIlRimborsoCaduto (annulla.ts) ora vuole anche stock_restored_at IS NULL: un ordine la cui merce è già in vendita resta annullato e gli amministratori lo sanno. Non fatto: l attesa minima dal ritiro (domanda); il giro expire-stale-orders ora rimette in coda solo con stock_restored_at IS NULL nella stessa scrittura; se la merce è già in vendita l ordine resta annullato e gli amministratori ricevono «Ordine annullato e NON rimborsato».",
+   "serve_file_altrui": "",
+   "domanda": "Quanto deve aspettare il fattorino dal ritiro prima di poter segnare «cliente assente» (per esempio 10 minuti), o basta il controllo di oggi (solo da ritirato/in consegna, dopo aver telefonato)?"
+  },
+  {
+   "id": "R18-006",
+   "chiave": "qa-flussi|nel carrello il totale conta anche gli articoli nascosti o esauriti, e la cassa toglie quello nascosto senza dirlo",
+   "esito": "riparato",
+   "commit": "e970593c4 1c3a32b6c",
+   "file": [
+    "app/cart/page.tsx",
+    "app/checkout/page.tsx",
+    "tests/unit/onda3-r18-006-il-conto-solo-sulle-righe-ordinabili.test.ts",
+    "tests/unit/il-carrello-e-la-cassa-dicono-lo-stesso-numero.test.ts",
+    "tests/unit/riparazione-r26-la-cassa-passa-al-conto-quello-che-vede.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-006-il-conto-solo-sulle-righe-ordinabili.test.ts tests/unit/il-carrello-e-la-cassa-dicono-lo-stesso-numero.test.ts tests/unit/riparazione-r26-la-cassa-passa-al-conto-quello-che-vede.test.ts",
+   "non_vacuita": "Con carrello e cassa del commit precedente: 2 rosse (a video Subtotale 12,00 € e Totale 15,00 € invece di 5,00 € e 9,00 €; la cassa passava al conto anche la riga esaurita).",
+   "prova": "",
+   "cosa_resta": "La cassa è verificata sul sorgente (groups: groupsDelConto, righe con available <= 0 fuori dal conto), non montata con una riga esaurita. Il prodotto nascosto in cassa esce già con l avviso (orfani, R di prima).",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R18-007",
+   "chiave": "qa-flussi|la bozza della cassa riceve gli orari dei negozi vuoti: il filo con la regola unica non lavora",
+   "esito": "riparato",
+   "commit": "52d5ee08a",
+   "file": [
+    "app/checkout/page.tsx",
+    "tests/unit/onda3-r18-007-la-bozza-rimette-le-fasce-con-gli-orari.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-007-la-bozza-rimette-le-fasce-con-gli-orari.test.tsx tests/unit/la-veloce-resta-scelta-dopo-l-accesso.test.tsx tests/unit/riparazione-r28-cassa-orari.test.tsx",
+   "non_vacuita": "Con la cassa del commit precedente: 1 rossa (giovedì alle 14:00 la bozza rimette «Oggi · 18:00–19:30» di un forno chiuso il pomeriggio).",
+   "prova": "",
+   "cosa_resta": "Le tre riparazioni di prima (R19) erano segnate «rompe_altro» senza dire cosa: qui ho fatto girare le 141 prove che montano la cassa o parlano della bozza, tutte verdi.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R18-008",
+   "chiave": "qa-flussi|stesso carrello entro 12 ore con un'altra fascia o un altro indirizzo: la cassa risponde «fatto» con l'ordine di prima",
+   "esito": "serve_file_altrui",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "",
+   "cosa_resta": "Ancora vero: app/checkout/page.tsx improntaCarrello (negozi, prodotti, quantità) e app/api/orders/cod/route.ts:547-571 e ~743 rispondono «ripetuto» con gli ordini di prima. Mettere fascia e indirizzo nell impronta della pagina apre un doppio ordine quando la risposta si perde e il selettore sposta la fascia da solo (5/11, revisore): la correzione giusta è nella rotta dei contanti, che non è mia.",
+   "serve_file_altrui": "app/api/orders/cod/route.ts, nei due rami che rispondono { ripetuto: true } (dopo `const ordiniGia = ...` riga ~555, e `ordiniTrovati` riga ~743): leggere anche delivery_slot, delivery_address, delivery_zip, pickup_in_store degli ordini (oggi .select('id, delivery_status')); se pickup_in_store o delivery_slot (body.pickupInStore ? null : body.deliverySlot) o indirizzo (body.delivery.address/zip, normalizzati con trim e minuscole) sono diversi dalla richiesta, rispondere ApiErrors.conflict('Con questo carrello hai già un ordine aperto per un’altra fascia o un altro indirizzo: guardalo in «I miei ordini», o annullalo prima di rifarlo.') invece del 200 «ripetuto». La pagina mostra già il messaggio del 409.",
+   "domanda": ""
+  },
+  {
+   "id": "R18-009",
+   "chiave": "qa-flussi|il reso vale sempre per tutto l'ordine: il cliente non può dire quale articolo, e al negozio si propone di rimborsare tutto e subito",
+   "esito": "parziale",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "Già fatto in onda 1 (R06, 26/11): il modulo fa scegliere l articolo (app/orders/[id]/return/page.tsx:128 e :167, orderItemId inviato), la scheda del negozio legge order_item_id (app/seller/orders/[id]/page.tsx:283) e propone il valore della riga (components/seller/ReturnRequestCard.tsx:117-126, :179), il rimborso immediato è una spunta spenta (:187, useState(false)).",
+   "cosa_resta": "Più articoli nello stesso reso e quantità parziali di una riga: returns ha un solo order_item_id e nessuna quantità, e l indice unico della migrazione 119 tiene un reso aperto per ordine. Serve una migrazione (returns.quantity o tabella return_items) e poi modulo, scheda e rotte decide/avanza. Non l ho fatta: le migrazioni rimaste sono poche e la forma dei dati va scelta.",
+   "serve_file_altrui": "",
+   "domanda": "Vuoi spendere una migrazione per i resi di più articoli (tabella return_items con articolo e quantità), o per ora basta un articolo intero per reso con gli altri scritti nei dettagli (com è oggi)?"
+  },
+  {
+   "id": "R18-010",
+   "chiave": "qa-flussi|il rifiuto dell ordine può dire «già annullato» quando lo stato è solo cambiato fra lettura e scrittura",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-r28-rifiuto-del-negozio.test.ts",
+   "non_vacuita": "",
+   "prova": "app/api/seller/orders/[id]/reject/route.ts:81-95: su GIA_ANNULLATO la rotta del rifiuto rilegge lo stato e risponde «Ordine già annullato» solo se è CANCELED, altrimenti «L ordine è cambiato nel frattempo: ricarica la pagina.» (prova riparazione-r28-rifiuto-del-negozio, caso READY). In più, da R18-011 l esito porta statoAdesso quando l ordine è vivo (lib/ordini/annulla.ts perchéIlTurnoÈPerso).",
+   "cosa_resta": "",
+   "serve_file_altrui": "Facoltativo: la rotta del rifiuto può usare esito.statoAdesso invece della sua rilettura.",
+   "domanda": ""
+  },
+  {
+   "id": "R18-011",
+   "chiave": "qa-flussi|le rotte di annullo dicono «ordine già annullato» quando lo stato è solo cambiato",
+   "esito": "riparato",
+   "commit": "22e3ec5b9",
+   "file": [
+    "lib/ordini/annulla.ts",
+    "app/api/orders/[id]/cancel/route.ts",
+    "app/api/admin/orders/[id]/cancel/route.ts",
+    "app/api/rider/orders/[id]/cliente-assente/route.ts",
+    "tests/unit/onda3-r18-011-annullo-su-stato-cambiato.test.ts",
+    "tests/unit/riparazione-onda2-r06-011-turno-annullo-carta.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-011-annullo-su-stato-cambiato.test.ts tests/unit/riparazione-onda2-r06-011-turno-annullo-carta.test.ts tests/unit/riparazione-r28-rifiuto-del-negozio.test.ts",
+   "non_vacuita": "Con annulla.ts e la rotta del cliente del commit precedente: 3 rosse (nessuno statoAdesso su contanti e carta; la rotta del cliente scriveva «Ordine già annullato» su un ordine accettato).",
+   "prova": "",
+   "cosa_resta": "Il motivo resta GIA_ANNULLATO con il campo statoAdesso, non un motivo nuovo: un motivo nuovo mandava in 500 la rotta del rifiuto (non mia) e la sua prova r28.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R18-012",
+   "chiave": "qa-flussi|se il cliente annulla un ordine pagato con carta proprio mentre il negozio lo accetta, parte il rimborso e l'ordine accettato si annulla lo stesso",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-onda2-r06-011-turno-annullo-carta.test.ts",
+   "non_vacuita": "",
+   "prova": "lib/ordini/annulla.ts:424-448 (onda 2, R06-011): sul ramo carta il turno si prende con la scrittura di CANCELED condizionata sullo stato letto PRIMA del giro e di refundOrder; zero righe → nessun rimborso. Vale per il cliente e per l amministratore (stessa funzione). Prova: riparazione-onda2-r06-011-turno-annullo-carta.test.ts:100 «il negozio ha accettato fra la lettura e l annullo del cliente: nessun rimborso, l ordine resta accettato».",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R18-013",
+   "chiave": "qa-flussi|se l'amministratore annulla mentre il fattorino conferma i contanti alla porta, l'ordine resta annullato con i soldi già incassati",
+   "esito": "riparato",
+   "commit": "cb3a400a4",
+   "file": [
+    "lib/ordini/annulla.ts",
+    "tests/unit/onda3-r18-013-annullo-e-incasso-alla-porta.test.ts",
+    "tests/unit/carrello-finto.ts",
+    "tests/unit/il-fattorino-puo-segnare-il-cliente-assente.test.ts",
+    "tests/unit/il-cliente-assente-col-credito-non-tornato-legge-la-verita.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-013-annullo-e-incasso-alla-porta.test.ts",
+   "non_vacuita": "Con annulla.ts senza il filtro: 1 rossa (l ordine diventava CANCELED con i contanti registrati, credito restituito; l esito era ok invece di CONTANTI_INCASSATI).",
+   "prova": "",
+   "cosa_resta": "Il filtro .is('cash_confirmed_at', null) vale solo per i contanti negli stati in cui si incassa (OUT_FOR_DELIVERY, DELIVERED): dagli altri l incasso non passa finché lo stato resta quello letto. Verificato con la prova unitaria (database finto che applica i filtri), non con due sessioni psql.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R18-014",
+   "chiave": "qa-flussi|sul compenso del fattorino si possono togliere il controllo «consegnato» e il turno contro i doppi bonifici, e 247 prove restano verdi",
+   "esito": "riparato",
+   "commit": "60ada7d64",
+   "file": [
+    "tests/unit/onda3-r18-014-compenso-del-fattorino-solo-a-consegna-e-una-volta.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-014-compenso-del-fattorino-solo-a-consegna-e-una-volta.test.ts",
+   "non_vacuita": "Mutante A (tolto il controllo NOT_DELIVERED di releaseRiderPayout, lib/stripe/payout.ts:794): 4 rosse. Mutante B (tolti .is/.in del turno, :871 e :878): 4 rosse. Solo prova, nessun codice cambiato.",
+   "prova": "",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R18-015",
+   "chiave": "qa-flussi|la strada della carta calcola la scadenza dell'email «nuovo ordine» da new date() e non dal created_at",
+   "esito": "riparato",
+   "commit": "af9c6253a",
+   "file": [
+    "lib/stripe/webhook/ordini.ts",
+    "tests/unit/onda3-r18-015-scadenza-email-carta-da-created-at.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-015-scadenza-email-carta-da-created-at.test.ts tests/unit/l-email-nuovo-ordine-dalla-carta-dice-la-scadenza-vera.test.ts",
+   "non_vacuita": "Con ordini.ts del commit precedente: 1 rossa (nato alle 18:04:59,9, webhook alle 18:05:00,4: l email diceva la scadenza dell orologio, non di created_at).",
+   "prova": "",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R18-016",
+   "chiave": "stati-ui|nella scheda ordine dell'amministratore un reso aperto non compare fra i motivi per cui il bonifico è trattenuto",
+   "esito": "riparato",
+   "commit": "59573f85b",
+   "file": [
+    "app/admin/orders/[id]/page.tsx",
+    "tests/unit/onda3-r18-016-reso-aperto-ferma-il-bonifico-nella-scheda.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-016-reso-aperto-ferma-il-bonifico-nella-scheda.test.ts tests/unit/riparazione-r21-reclamo-nella-scheda-ordine.test.ts",
+   "non_vacuita": "Con la scheda del commit precedente: 5 rosse (con un reso aperto «trattenuto» senza motivo; lettura caduta muta).",
+   "prova": "",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R18-017",
+   "chiave": "stati-ui|con il carrello non letto la tessera «adesso» resta su «sto controllando…» per sempre",
+   "esito": "riparato",
+   "commit": "1f1cae9e6 03597fee1",
+   "file": [
+    "app/checkout/page.tsx",
+    "tests/unit/onda3-r18-017-adesso-col-carrello-non-letto.test.tsx",
+    "tests/unit/minori-s07-cassa-veloce.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-017-adesso-col-carrello-non-letto.test.tsx tests/unit/minori-s07-cassa-veloce.test.ts tests/unit/la-veloce-resta-scelta-dopo-l-accesso.test.tsx",
+   "non_vacuita": "Con la cassa del commit precedente: 1 rossa (lettura del carrello caduta: veloceDisponibile restava null, «Sto controllando…» per sempre).",
+   "prova": "",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R18-018",
+   "chiave": "stati-ui|mentre la cassa cerca l'indirizzo scritto a mano, «ordina» resta premibile e il fuori zona lo dice ancora il server",
+   "esito": "riparato",
+   "commit": "9f0084fdc 9fd4e247a",
+   "file": [
+    "components/checkout/ShippingAddressForm.tsx",
+    "app/checkout/page.tsx",
+    "tests/unit/onda3-r18-018-ordina-aspetta-la-ricerca-dell-indirizzo.test.ts",
+    "tests/unit/zona-con-indirizzo-scritto-a-mano.test.ts",
+    "tests/unit/riparazione-r28-cassa-orari.test.tsx",
+    "tests/unit/la-veloce-resta-scelta-dopo-l-accesso.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-018-ordina-aspetta-la-ricerca-dell-indirizzo.test.ts tests/unit/alla-cassa-nessun-blocco-resta-senza-il-suo-avviso.test.ts tests/unit/zona-con-indirizzo-scritto-a-mano.test.ts",
+   "non_vacuita": "Con ShippingAddressForm e cassa del commit precedente: 7 rosse (la ricerca non diceva di essere in corso, «Ordina» premibile; freno e frase assenti nella cassa).",
+   "prova": "",
+   "cosa_resta": "Effetto voluto: tornando dall accesso con l indirizzo della bozza scritto a mano, «Ordina» aspetta mezzo secondo più la rete (al massimo 8,6 s, poi «non so» come prima).",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R18-019",
+   "chiave": "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso",
+   "esito": "parziale",
+   "commit": "a04ee9cd2",
+   "file": [
+    "lib/format.ts",
+    "app/seller/customers/page.tsx",
+    "app/seller/reviews/page.tsx",
+    "app/profile/loyalty/page.tsx",
+    "tests/unit/onda3-r18-019-il-plurale-si-accorda-col-numero.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r18-019-il-plurale-si-accorda-col-numero.test.ts",
+   "non_vacuita": "Con i file del commit precedente: 8 rosse (giorniFa assente, pluralize senza il formato del numero, plurali fissi nelle tre pagine).",
+   "prova": "Nei miei file già a posto prima: /stores (TETTO_NEGOZI costante, sempre > 1), carrello (pluralize), cruscotto del negozio (sottotitoloOrdini in lib/metriche-venditore.ts:103), modulo del reso (niente «Sono passati N giorni»).",
+   "cosa_resta": "Nei miei file restano solo falsi positivi della ricerca (costanti sempre > 1 o frasi già sotto groups.length > 1 in cassa). Il plurale fisso resta in file di altre sessioni: vedi serve_file_altrui.",
+   "serve_file_altrui": "Usare pluralize(n, singolare, plurale) di lib/format.ts (ha ora un quarto parametro per scrivere il numero, es. NUMERO_IT.format) e giorniFa(n) per «N giorni fa»: app/shared-cart/page.tsx:348; app/seller/earnings/page.tsx:281; app/seller/promote/page.tsx:272 (viste); app/seller/products/ai-batch/page.tsx:404,407,449,552,580,581; app/seller/products/import/page.tsx:201,204,331; app/seller/analytics/page.tsx:365,469; app/profile/settings/page.tsx:472 (giorni); app/events/page.tsx:63 (giorni fa / tra N giorni); app/rider/history/page.tsx:131,135; app/rider/orders/[id]/page.tsx:651; app/rider/reviews/page.tsx:122; app/rider/earnings/page.tsx:168; app/product/[id]/page.tsx:1058; app/favorites/page.tsx:82; components/seller/SellerShell.tsx:603; components/seller/RapportoImprenditore.tsx:164; components/home-sections/ReorderRail.tsx:195; components/DailyCheckIn.tsx:65,66,70; components/home/HeroStoreCard.tsx:203; components/seller/SellerHealthScore.tsx:208. (Falsi positivi da lasciare: costanti come TETTO_NEGOZI, NEW_PRODUCT_DAYS, MAX_FEATURED, RIGHE_PER_PAGINA, POINTS_REDEEM_RATE.)",
+   "domanda": ""
+  }
+ ],
+ "nuovi_difetti_visti": [
+  "lib/stripe/payout.ts releaseRiderPayout: un conto Stripe del FATTORINO non più valido rimette il compenso HELD a ogni giro (restituisciIlTurnoDelFattorino), come faceva il negozio prima di R18-001: stessa cura (destinazioneNonValida → PENDING_RIDER_ONBOARDING e spegniIlContoNonValido) da fare.",
+  "components/seller/StripeConnectButton.tsx: dopo «Aggiorna stato» su un conto non valido il messaggio è generico («Stato aggiornato…»): la rotta ora manda messaggio e conto_non_valido.",
+  "tests/unit/riparazione-onda2-r11-005-prove-permessi-come-produzione.test.ts: 2 rosse in questo ambiente («Cannot read properties of null (reading 1)» nello script dei nomi delle migrazioni); non legge nessun file toccato da R18 (nessuna migrazione creata).",
+  "app/orders/[id]/page.tsx non legge order_item_id dei resi né passa payment_status a statoDelReso: vedi serve_file_altrui di R18-004."
+ ],
+ "correzioni": {
+  "ramo": "claude/onda3-R18-correzioni",
+  "base": "d8a601e3b",
+  "testa": "fb722c6e4ef5ebc5266fea67911a71ec5960706f",
+  "motivo": "collaudo 3, parte 4: la rotta merce-rientrata leggeva CANCELED e poi chiamava restore_stock_for_order (che non guarda lo stato); un annullo con la carta che torna indietro lasciava un pezzo fantasma. Poi, su richiesta del regista, la stessa guardia nel giro expire-stale-orders."
+ }
+}

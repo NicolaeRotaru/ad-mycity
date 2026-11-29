@@ -1,0 +1,199 @@
+{
+  "sessione": "R12",
+  "worktree": "/home/user/mycity/.claude/worktrees/agent-af9d24e4f42a4a877",
+  "ramo": "claude/onda3-R12",
+  "testa": "d51e0bb49acb60b9543712e23cf52dc4a2011b8b",
+  "base": "fe6a65f4a0db0b2005daeb090a596888bd9b5cb8",
+  "migrazioni_create": [],
+  "voci": [
+    {
+      "id": "R12-001",
+      "chiave": "architettura|il parametro propostail di negoziopuoservire non lo passa nessuno",
+      "esito": "riparato",
+      "commit": "c1cc074923778fab54ca03549a089df4836d89a8",
+      "file": [
+        "lib/store-hours.ts",
+        "lib/quando-arriva.ts",
+        "tests/unit/onda3-r12-001-un-orologio-solo-per-il-domani.test.ts",
+        "tests/unit/riparazione-r03-fascia-domani-proposta.test.ts",
+        "tests/unit/riparazione-r23-fascia-domani-dopo-mezzanotte.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r12-001-un-orologio-solo-per-il-domani.test.ts tests/unit/riparazione-r03-fascia-domani-proposta.test.ts tests/unit/riparazione-r23-fascia-domani-dopo-mezzanotte.test.ts --reporter=dot",
+      "non_vacuita": "Con lib/store-hours.ts e lib/quando-arriva.ts rimessi come alla base (git show c1cc07492 -- <i due file> | git apply -R): 4 casi su 5 rossi (motivoFasciaRifiutata.length 4 invece di 3; con un quarto argomento negozioPuoServire dà true, ultimoRitiroDellaFascia non null, motivoFasciaRifiutata null). Rimessi: 5/5 verdi.",
+      "prova": "",
+      "cosa_resta": "Niente. propostaIl tolto da finestraDelRitiro, negozioPuoServire, ultimoRitiroDellaFascia e motivoFasciaRifiutata: «Domani» si conta da now; la fascia arrivata dopo mezzanotte la riportano già le rotte (fasciaDelGiornoDellaRichiesta, cod/route.ts:441 e stripe/checkout/route.ts:186) e il webhook (fasciaAlGiornoDellOrdine, webhook/ordini.ts:305). Le due prove che usavano il parametro (riparazione-r03-fascia-domani-proposta, riparazione-r23-fascia-domani-dopo-mezzanotte) importano solo file miei e ora fanno la stessa domanda sulla strada vera del riporto: asserzioni 2→3 e 6→6. tsc mirato (file toccati, rotte, webhook, scadenza-accettazione, consegna-veloce, le tre prove): 0 errori. 140 file di prova che importano store-hours/quando-arriva/shipping: verdi.",
+      "serve_file_altrui": null,
+      "domanda": null
+    },
+    {
+      "id": "R12-002",
+      "chiave": "architettura|la funzione della spedizione in centesimi accetta ancora i sette ingressi che non servono",
+      "esito": "serve_file_altrui",
+      "commit": null,
+      "file": ["lib/shipping.ts"],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Ancora vero: lib/shipping.ts:43 shippingCentsFor(_opts?: IngressiSpedizione); lib/ordini/prezzi.ts:263-271 gli passa ancora i sette campi.",
+      "cosa_resta": "La parte mia da sola non si committa: togliere il parametro fa rosso tsc in prezzi.ts (R11) e in prove comuni. Le prove r01/r02/r03 del carrello usano proprio quegli ingressi nel loro finto (vi.mock di @/lib/shipping) per simulare la spedizione a distanza: vanno riscritte, non solo ritoccate. Da applicare tutto insieme.",
+      "serve_file_altrui": [
+        {"file": "lib/shipping.ts (mio, insieme agli altri)", "modifica": "export function shippingCentsFor(): number { return Math.round(shippingForEuro() * 100); } ; togliere il tipo IngressiSpedizione (righe 3-12) e la frase «shippingCentsFor li accetta ancora…» (righe 31-33)."},
+        {"file": "lib/ordini/prezzi.ts (R11)", "modifica": "riga 263: `return shippingCentsFor();` al posto della chiamata con { subtotal, storeLat, storeLng, deliveryLat, deliveryLng, pickupInStore, freeShipping }; se `coord` (riga 262) resta senza uso, toglierlo."},
+        {"file": "tests/unit/shipping.test.ts (mio, solo con le altre)", "modifica": "le 6 chiamate shippingCentsFor({...}) diventano shippingCentsFor(); le asserzioni restano."},
+        {"file": "tests/unit/una-sola-regola-per-la-spedizione.test.ts, tests/unit/il-carrello-condiviso-non-perde-il-negozio.test.ts:78, tests/unit/soldi-storni-sconti-e-compensi.test.ts:139,175 (prove comuni: regista)", "modifica": "shippingCentsFor() senza argomenti, stesse asserzioni."},
+        {"file": "tests/unit/riparazione-r01-carrello-arrotondamento.test.ts:45-50, riparazione-r02-carrello-consegna-mutanti.test.ts:46-51, riparazione-r03-carrello-consegna.test.ts:54-59 (prove comuni: regista)", "modifica": "il finto di shippingCentsFor legge gli ingressi per simulare la tariffa a distanza: va spostato su prezziDelCarrello (o su un finto che riceve le coordinate da un'altra parte); `Parameters<typeof vero.shippingCentsFor>[0]` non compila più."}
+      ],
+      "domanda": null
+    },
+    {
+      "id": "R12-003",
+      "chiave": "architettura|da controllare sui dati: un negozio che oggi ha salvato 7 giorni vuoti diventa chiuso sempre appena esce la modifica",
+      "esito": "scelta_di_nicola",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "lib/store-hours.ts:266-277 (orariImpostati: 4-7 giorni scritti tutti vuoti = chiuso sempre). Il codice è coerente con l'editor di oggi, che scrive sempre la settimana intera (components/seller/StoreHoursEditor.tsx:24-29) e mostra «Chiuso» su ogni giorno. Resta il controllo sui dati veri, che da qui è vietato.",
+      "cosa_resta": "Contare i negozi sul database di produzione (sola lettura, lo lancia Nicola). La query è provata su un Postgres 16 locale usa e getta con 9 righe finte (7, 6, 3, 1 giorni vuoti, orari veri, null, {}, solo chiusure, 7 vuoti più chiusure): torna esattamente i 5 casi attesi.",
+      "serve_file_altrui": null,
+      "domanda": "Lanci in sola lettura su Supabase: select id, store_name, (select count(*) from jsonb_each(store_hours) d where d.key in ('mon','tue','wed','thu','fri','sat','sun') and jsonb_typeof(d.value)='array') as giorni_scritti from profiles where jsonb_typeof(store_hours)='object' and exists (select 1 from jsonb_each(store_hours) d where d.key in ('mon','tue','wed','thu','fri','sat','sun') and jsonb_typeof(d.value)='array') and not exists (select 1 from jsonb_each(store_hours) d where d.key in ('mon','tue','wed','thu','fri','sat','sun') and jsonb_typeof(d.value)='array' and jsonb_array_length(d.value)>0); — le righe con giorni_scritti >= 4 il sito le tratta «chiuso sempre»: sono davvero in ferie? Se no, si rimettono gli orari col negoziante. (Le righe con 1-3 sono la domanda di R12-004.)"
+    },
+    {
+      "id": "R12-004",
+      "chiave": "architettura|ferie salvate con l'editor di prima su 3 giorni o meno: il negozio resta aperto a qualunque ora",
+      "esito": "scelta_di_nicola",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Ancora vero: lib/store-hours.ts:266 GIORNI_PER_UNA_SETTIMANA_SCRITTA = 4; con {fri:[],sat:[],sun:[]} orariImpostati dà null e negozioPuoServire dà true a ogni ora. La regola «uno o due giorni vuoti = non lo so» la fissa tests/unit/ferie-con-la-domenica-mai-scritta-ferma-gli-ordini.test.ts.",
+      "cosa_resta": "Nessuna modifica: abbassare la soglia è una regola di business (un negozio con 1-3 giorni vuoti diventerebbe chiuso sempre). Riguarda solo dati del vecchio editor: quello di oggi scrive sempre 7 giorni, e per un negozio così mostra «Non impostato» e «per ora il negozio riceve ordini a qualunque ora» (StoreHoursEditor.tsx:54-60), cioè dice al negoziante la stessa cosa che fa la cassa. Per chiudere giorni precisi adesso c'è anche store_hours.chiusure (R12-009).",
+      "serve_file_altrui": null,
+      "domanda": "Con la query di R12-003: ci sono righe con giorni_scritti fra 1 e 3? Se sì: quei negozi sono in ferie (e allora abbassiamo GIORNI_PER_UNA_SETTIMANA_SCRITTA a 1: chiunque abbia scritto anche un solo giorno, tutti vuoti, è chiuso sempre), o li sistemiamo a mano col negoziante lasciando la regola com'è? Se la query non torna righe, la scelta non serve."
+    },
+    {
+      "id": "R12-005",
+      "chiave": "architettura|due migrazioni citano una migrazione 426 sui profili che nel deposito non c'è",
+      "esito": "serve_file_altrui",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Ancora vero: migrations/422_la_regola_dell_amministratore_non_ferma_la_lettura_degli_eventi.sql:8 e migrations/425_i_permessi_del_sito_sono_scritti_nelle_migrazioni.sql:16 dicono «(R18-024, migrazione 426)»; nel deposito non c'è nessuna 426; la revoca è in migrations/541_i_visitatori_non_leggono_la_tabella_dei_profili.sql:38.",
+      "cosa_resta": "È solo un commento in due migrazioni già esistenti, e il mandato vieta di toccarle: nessun comportamento cambia. Lo può fare solo la regista con una deroga per una modifica di solo commento.",
+      "serve_file_altrui": [
+        {"file": "migrations/422_la_regola_dell_amministratore_non_ferma_la_lettura_degli_eventi.sql (regista: migrazione esistente)", "modifica": "riga 8: «(R18-024, migrazione 426)» → «(R18-024, migrazione 541)»."},
+        {"file": "migrations/425_i_permessi_del_sito_sono_scritti_nelle_migrazioni.sql (regista: migrazione esistente)", "modifica": "riga 16: «(R18-024, migrazione 426)» → «(R18-024, migrazione 541)»."}
+      ],
+      "domanda": null
+    },
+    {
+      "id": "R12-006",
+      "chiave": "architettura|gli strumenti degli sviluppatori portano altre 19 falle note, 10 alte, ma nessuna arriva al sito",
+      "esito": "scelta_di_nicola",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "npm audit --package-lock-only --json (copia di package.json e package-lock.json nello scratchpad)",
+      "non_vacuita": "",
+      "prova": "npm audit di oggi: 18 falle (5 basse, 9 medie, 4 alte, 0 critiche). Nel sito (--omit=dev) 10: 1 alta (zod 3.x, dipendenza diretta, si chiude solo con zod 4) e 9 medie (catena di resend 3 → @react-email/render → js-beautify/editorconfig/glob/minimatch, che si chiude solo con resend 6; catena @sentry/nextjs → @sentry/bundler-plugins → glob 13.0.7). Solo sviluppo 8: 3 alte (@storybook/nextjs, @storybook/builder-webpack5, webpack-dev-middleware 6.1.3, nessuna correzione in Storybook 10.x) e 5 basse (elliptic e la sua catena via node-polyfill-webpack-plugin, nessuna correzione). `npm audit fix --package-lock-only --dry-run` (senza --force): 0 pacchetti cambiati, conto identico.",
+      "cosa_resta": "Il package-lock.json da solo non chiude niente: servono salti maggiori o overrides in package.json (R01) e il cancello in .github/workflows/ci.yml (R01). I numeri del titolo (19, 10 alte) non valgono più.",
+      "serve_file_altrui": [
+        {"file": "package.json (R01)", "modifica": "solo dopo la scelta: zod ^4 (cambia l'API: 45 file di validazione), resend ^6; per lo Storybook nessuna versione 10.x corretta: o un override \"webpack-dev-middleware\": \"^7.4.5\" (non provato con builder-webpack5 10.x) o la regola di non aprire mai `npm run storybook` su una porta raggiungibile."},
+        {"file": ".github/workflows/ci.yml (R01)", "modifica": "un passo `npm audit --omit=dev --audit-level=critical` oggi (con --audit-level=high sarebbe rosso subito per zod), da stringere a high dopo zod 4."}
+      ],
+      "domanda": "Si fa il salto a zod 4 (l'unica falla alta che arriva al sito: memoria esaurita con collezioni enormi, attenuata dai tetti sulla grandezza del JSON) e a resend 6? Sono salti maggiori, da provare su tutte le rotte."
+    },
+    {
+      "id": "R12-007",
+      "chiave": "architettura|il finto clienteavvisi è riscritto in quattro posti e la prova da 1033 righe mescola rotte, notte e una scansione del sorgente",
+      "esito": "serve_file_altrui",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Cambiato: il finto è già uno (tests/unit/aiuti/finto-giro-notturno.ts), adminDiProva non c'è più, la scansione (chi-vuole-cancellarsi-trova-una-strada-che-funziona.test.ts:500-523) guarda già components/ e la concatenazione. Resta: il file ha 983 righe e mescola rotte, notte e scansione; «la posta dice di no la prima notte» è provato due volte (chi-vuole-cancellarsi…:420 e la-spiegazione-per-email-che-non-parte-si-riprova-la-notte-dopo.test.ts:78).",
+      "cosa_resta": "Nessuno dei file è mio (la scheda elenca tests/unit/aiuti/finto-giro-notturno.ts nella voce ma non fra «I miei file»), e spezzare la prova toglie asserzioni dal file vecchio: guardia-ramo lo vieta a chiunque tranne la regista.",
+      "serve_file_altrui": [
+        {"file": "tests/unit/chi-vuole-cancellarsi-trova-una-strada-che-funziona.test.ts (regista)", "modifica": "spezzare in tre file nuovi: le rotte, il giro della notte, la scansione del sorgente (describe «nessuna pagina costruisce la casella privacy di ripiego», righe 500-523), con la preparazione comune in tests/unit/aiuti/; togliere il doppione del caso «prima notte la posta dice di no» (tenere quello di la-spiegazione-…:78). Serve la deroga sulle asserzioni del file vecchio."}
+      ],
+      "domanda": null
+    },
+    {
+      "id": "R12-008",
+      "chiave": "qa-flussi|la cassa accetta ordini senza limite nella stessa fascia oraria, mentre il tetto deciso è 5",
+      "esito": "serve_file_altrui",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Il cuore è già sulla base (onda 2, f058b0aed): contanti app/api/orders/cod/route.ts:1056-1062 e carta app/api/stripe/checkout/route.ts:72 chiedono rifiutoPerFasciaPiena (lib/ordini/giri-della-fascia.ts:113-129), con il lucchetto nel database (migrations/999s_la_fascia_piena_ferma_i_contanti_anche_insieme.sql, da rinumerare e applicare).",
+      "cosa_resta": "Nei miei file non c'è niente da fare senza creare un parametro che nessuno passa (la lezione di R12-001). Restano, fuori dai miei file: il numero modificabile dal pannello (ORDINI_PER_FASCIA = 5 in lib/quando-arriva.ts:261 e scritto anche nel trigger 999s; /admin/delivery oggi è di sola lettura e la consegna è configurata nel codice), la fascia piena spenta in cassa prima del clic (oggi la si scopre dal 409), e la scelta sulle pagine della carta.",
+      "serve_file_altrui": [
+        {"file": "nuova rotta in sola lettura (es. app/api/consegna/fasce-piene/route.ts) + components/checkout/DeliverySlotPicker.tsx (R10)", "modifica": "la rotta torna le etichette piene per oggi e domani (giriNellaFascia per ogni fascia ammessa, porta = cliente+indirizzo della cassa); il selettore le mostra spente con «Fascia piena». Solo dopo, un parametro `piene` in fasceAncoraPossibili/fasceDiDomaniPossibili/consegnaScelta di lib/quando-arriva.ts (mio) che le escluda."},
+        {"file": "migrazione nuova + app/admin/delivery/page.tsx + lib/ordini/giri-della-fascia.ts", "modifica": "il tetto in una riga di impostazioni letta dal trigger della 999s e da rifiutoPerFasciaPiena, con un campo nel pannello; finché non c'è, ORDINI_PER_FASCIA e il 5 del trigger vanno cambiati insieme."}
+      ],
+      "domanda": "Le pagine della carta ancora da pagare non contano come giri e il webhook non ricontrolla il tetto: si contano le pagine Stripe aperte come giri prenotati, o al webhook si rimborsa quando la fascia si è riempita nel frattempo? (Al lancio la carta è spenta, quindi oggi non succede.)"
+    },
+    {
+      "id": "R12-009",
+      "chiave": "qa-flussi|gli orari dei negozi non conoscono i festivi: a natale e al patrono la cassa vende consegne come in un giorno qualunque",
+      "esito": "parziale",
+      "commit": "d51e0bb49acb60b9543712e23cf52dc4a2011b8b",
+      "file": ["lib/store-hours.ts", "tests/unit/onda3-r12-009-il-negozio-chiuso-per-natale.test.ts"],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r12-009-il-negozio-chiuso-per-natale.test.ts --reporter=dot",
+      "non_vacuita": "Con lib/store-hours.ts rimesso come prima del commit (git show d51e0bb49 -- lib/store-hours.ts | git apply -R): 7 casi su 8 rossi (la vigilia alle 20:00 «Domani · 9:00–11:00» per Natale passa, la cassa propone le 7 fasce di domani e le 7 di oggi a Natale, giorniDiChiusura/chiusoIlGiorno non esistono). L'ottavo («una chiusura scritta dopo non tocca gli ordini già nati») è verde anche prima: è la guardia del perimetro, non della correzione.",
+      "prova": "",
+      "cosa_resta": "Fatta la parte che non dipende dalla scelta: dentro store_hours può stare `chiusure: [\"AAAA-MM-GG\", …]` (giorni di Piacenza); negozioPuoServire li rispetta, quindi la cassa (fasciaSiPuo), le due rotte (motivoFasciaRifiutata), il webhook della carta al pagamento (rimborso come per ogni fascia che non si può più servire) e il freno della veloce. Senza la chiave non cambia niente. Si legge solo una data vera del calendario: un testo scritto a mano non chiude il negozio per sempre. Le chiusure valgono solo per gli ordini NUOVI: isStoreClosedForOrder e ultimoRitiroDellaFascia (scadenze degli ordini già nati, lib/ordini/scadenza-accettazione.ts) non le guardano, così una chiusura scritta dopo non annulla da sola un ordine già preso (provato con ancoraNeiTempi). Manca chi le scrive (l'editor) e chi le mostra: vedi serve_file_altrui. Nessuna migrazione: il campo vive nel JSON già scrivibile dal negoziante; l'editor di oggi la conserva (setDay fa {...value, ...}) e erroreDegliOrari guarda solo i sette giorni.",
+      "serve_file_altrui": [
+        {"file": "components/seller/StoreHoursEditor.tsx (R04)", "modifica": "una riga «Chiuso il…»: input type=date (min = oggi a Roma), elenco dei giorni scelti (giorniDiChiusura(value), da lib/store-hours.ts) con la X per toglierli; onChange({ ...value, chiusure: [...giorniDiChiusura(value), nuovo].sort() } as StoreHours) (o Props.value: StoreHours & { chiusure?: string[] }); al salvataggio togliere i giorni già passati."},
+        {"file": "components/store-sections/HoursSection.tsx (nessuno in quest'onda)", "modifica": "mostrare i prossimi giorni chiusi (giorniDiChiusura(store_hours) dal giorno di oggi in poi: «Chiuso il 25/12») e, se chiusoIlGiorno(store_hours), «Chiuso oggi» invece dell'orario del giorno."},
+        {"file": "lib/promessa-consegna.ts (nessuno in quest'onda)", "modifica": "in promessaDiConsegna, prima di isOpenNow: se chiusoIlGiorno(s.orari, adesso) → { tipo: 'chiuso', riapre: quandoRiapre(...) } (oggi la scheda prodotto, il giorno chiuso, dice ancora «aperto»; le fasce invece sono già spente)."},
+        {"file": "migrazione nuova (filtro «Aperti ora», funzione negozi_aperti_adesso della 231) e app/stores/page.tsx:271", "modifica": "solo vetrina, non ordini: AND NOT COALESCE((s.store_hours -> 'chiusure') ? to_char(adesso AT TIME ZONE 'Europe/Rome','YYYY-MM-DD'), false). Non scritta per non spendere un nome di migrazione su una cosa di sola vista."}
+      ],
+      "domanda": "Nei festivi i negozi si considerano chiusi da soli, e quali: i nazionali (1/1, 6/1, Pasqua e Pasquetta, 25/4, 1/5, 2/6, 15/8, 1/11, 8/12, 25/12, 26/12) e Sant'Antonino (4/7)? Un negozio può scegliere di restare aperto? Oppure ogni negozio scrive i suoi giorni chiusi (il meccanismo store_hours.chiusure adesso c'è, manca il campo nell'editor)? Per Natale 2026: Pane Quotidiano è chiuso il 25 e il 26/12?"
+    },
+    {
+      "id": "R12-010",
+      "chiave": "qa-flussi|un negozio che chiude solo uno o due giorni resta «sempre aperto» negli altri",
+      "esito": "scelta_di_nicola",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Ancora vero: lib/store-hours.ts:266-277, con meno di 4 giorni scritti e tutti vuoti orariImpostati dà null e il negozio è senza orari (aperto a ogni ora). È la stessa regola di R12-004 vista da un altro lato.",
+      "cosa_resta": "La regola è la stessa domanda di R12-004 (soglia dei 4 giorni). Una parte che non dipende dalla scelta c'è, ma non nei miei file: la scheda pubblica del negozio (HoursSection) mostra «Chiuso» tutti i giorni a un negozio così, mentre la cassa e l'editor del negoziante lo trattano «senza orari, ordini a qualunque ora». Per chiudere solo uno o due giorni precisi adesso c'è store_hours.chiusure (R12-009).",
+      "serve_file_altrui": [
+        {"file": "components/store-sections/HoursSection.tsx (nessuno in quest'onda)", "modifica": "riga 24: `const hasHours = orariImpostati(hours) !== null;` (import da @/lib/store-hours) al posto di `DAYS.some((d) => Array.isArray(hours[d.key]))`: la scheda segue la stessa regola della cassa, qualunque soglia scelga Nicola."}
+      ],
+      "domanda": "La stessa di R12-004: i negozi con 1-3 giorni scritti e tutti vuoti si trattano chiusi sempre (soglia a 1) o senza orari come oggi? La query di R12-003 dice se ce ne sono."
+    },
+    {
+      "id": "R12-011",
+      "chiave": "qa-flussi|un testo che non è una data in chiusofinoal, scritto a mano nel database, chiude il negozio per sempre",
+      "esito": "gia_riparato_prima",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r12-009-il-negozio-chiuso-per-natale.test.ts -t 'si legge solo un giorno vero' --reporter=dot",
+      "non_vacuita": "",
+      "prova": "Sulla base fe6a65f4a il codice non c'è più: lib/store-hours.ts non ha chiusoFinoAl né sospesoIl (grep vuoto in tutto il deposito); il commit che li aveva aggiunti (6a1676714, «chiuso fino al») è stato tolto col revert 447fdd497, antenato della base. Le chiusure per data nuove di R12-009 (lib/store-hours.ts:301-332, giornoVero/giorniDiChiusura/chiusoIlGiorno) leggono solo date vere del calendario: «25/12/2026», «2026-02-30», «sempre» e valori non di testo non chiudono niente (provato).",
+      "cosa_resta": "Se «chiuso fino al» torna, deve leggere la data con lo stesso controllo di giornoVero, non con un confronto fra stringhe.",
+      "serve_file_altrui": null,
+      "domanda": null
+    }
+  ],
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "la scheda pubblica del negozio dice «Chiuso» tutti i giorni a un negozio che la cassa tratta aperto a ogni ora",
+      "dimensione": "frontend-ux",
+      "severita": "minore",
+      "file": "components/store-sections/HoursSection.tsx:24",
+      "descrizione": "hasHours conta un giorno scritto anche vuoto, mentre la cassa e l'editor del negoziante usano orariImpostati (soglia di 4 giorni): con {fri:[],sat:[],sun:[]} la scheda mostra la settimana chiusa e «Chiuso oggi», la cassa vende a ogni ora e l'editor dice «per ora il negozio riceve ordini a qualunque ora». Correzione: hasHours = orariImpostati(hours) !== null."
+    },
+    {
+      "titolo": "la regola sui nomi delle prove nuove di guardia-ramo non conosce il nome «onda3-rNN-…» del mandato",
+      "dimensione": "architettura",
+      "severita": "minore",
+      "file": "../ad-mycity/cervello/riparazione-sessioni.mjs:953 (giudicaPercorso)",
+      "descrizione": "Per una prova nuova guardia-ramo vuole «riparazione-r12-» nel nome; il mandato dell'onda 3 chiede tests/unit/onda3-r12-<nnn>-….test.ts. Senza una deroga «prova_nuova_senza_nome» nel piano le due prove nuove di R12 risultano rosse. Non è un difetto del sito: è da sistemare nella guardia o nel piano."
+    }
+  ]
+}

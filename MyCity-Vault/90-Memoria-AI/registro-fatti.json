@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-11-28 14:27",
+  "aggiornato": "2026-11-28 16:01",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -2243,13 +2243,21 @@
     {
       "id": "agenzia.lavoro-all-accettazione",
       "nome": "I lavori partono da soli al sì del titolare",
-      "valore": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito non è ancora deciso: lo costruisce una sessione di Nicola in un altro account, e si vede nella sua PR.",
-      "fonte": "Nicola in chat (sessione «Bozza del sito web»), 2026-11-28 13:10 e 14:25",
-      "aggiornato": "2026-11-28 14:27",
+      "valore": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito, per ora: lo serve il marketplace, che è già su Vercel, a www.mycity-marketplace.com/sito/<nome>-<prime 8 cifre dell'id del negozio>, senza nessuna chiave (mycity#379, unita il 28/11 alle 15:12, online dalle 15:16). Quell'indirizzo ha noindex. Un indirizzo tutto suo per ogni cliente (un progetto Vercel suo, poi il suo dominio) arriva quando Nicola mette la chiave VERCEL_TOKEN nel progetto mycity.",
+      "fonte": "Nicola in chat, 2026-11-28 verso le 14:10 («deve essere già su Vercel il sito del cliente che ha accettato»); mycity#379 unita alle 15:12",
+      "aggiornato": "2026-11-28 15:16",
       "storia": [
         {
           "valore": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti; Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. Due cose da decidere con Nicola prima di costruire: se il sito va online subito o dopo che il titolare ha visto l'anteprima (paletto 3, prodotto.paletti), e a quale indirizzo vive.",
           "fino_a": "2026-11-28 14:27"
+        },
+        {
+          "valore": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito non è ancora deciso: lo costruisce una sessione di Nicola in un altro account, e si vede nella sua PR.",
+          "fino_a": "2026-11-28 14:58"
+        },
+        {
+          "valore": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito, per ora: lo serve il marketplace, che è già su Vercel, a www.mycity-marketplace.com/sito/<nome>-<prime 8 cifre dell'id del negozio>, senza nessuna chiave (mycity#379, 28/11 verso le 15:30; online all'unione). Quell'indirizzo ha noindex. Un indirizzo tutto suo per ogni cliente (un progetto Vercel suo, poi il suo dominio) arriva quando Nicola mette la chiave VERCEL_TOKEN nel progetto mycity.",
+          "fino_a": "2026-11-28 15:16"
         }
       ],
       "caccia": [
@@ -2260,6 +2268,66 @@
         {
           "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti; Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. Due cose da decidere con Nicola prima di costruire: se il sito va online subito o dopo che il titolare ha visto l'anteprima (paletto 3, prodotto.paletti), e a quale indirizzo vive.",
           "dal": "2026-11-28 14:27"
+        },
+        {
+          "pattern": "L'indirizzo del sito non è ancora deciso",
+          "dal": "2026-11-28 14:58"
+        },
+        {
+          "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito non è ancora deciso: lo costruisce una sessione di Nicola in un altro account, e si vede nella sua PR.",
+          "dal": "2026-11-28 14:58"
+        },
+        {
+          "pattern": "28/11 verso le 15:30; online all'unione",
+          "dal": "2026-11-28 15:16"
+        },
+        {
+          "pattern": "Quando il titolare accetta dal link, partono subito e da soli tutti i lavori dei servizi che ha scelto, senza nessun passaggio da SDG (Nicola, 28/11/2026 verso le 13:10, sul test di Raquel Cafè: «deve essere così»). È il caso standard, per ogni cliente. L'ordine dei sì: il venditore sceglie l'abbonamento e i servizi e manda il link; il titolare lo apre, conferma i servizi e l'abbonamento, e il suo sì è l'ultimo. Da lì: Gestione sito web → il sito fatto e finito, non più una bozza, costruito dagli esperti dei siti, che va ONLINE SUBITO appena è pronto, senza un'anteprima da approvare (Nicola, 28/11 verso le 14:25: «il sito va online subito»; è una sua scelta che vale per il sito al posto del paletto 3, prodotto.paletti); Gestione social e Google → il piano editoriale completo; Analisi di mercato → l'analisi di mercato all'avvio. Foto e video resta alla squadra, alla visita. SDG non approva e non chiede più niente: i pulsanti «Chiedi all'AD» della pagina ordini non sono più la strada normale, e se un lavoro non parte la macchina riprova da sola. L'indirizzo del sito, per ora: lo serve il marketplace, che è già su Vercel, a www.mycity-marketplace.com/sito/<nome>-<prime 8 cifre dell'id del negozio>, senza nessuna chiave (mycity#379, 28/11 verso le 15:30; online all'unione). Quell'indirizzo ha noindex. Un indirizzo tutto suo per ogni cliente (un progetto Vercel suo, poi il suo dominio) arriva quando Nicola mette la chiave VERCEL_TOKEN nel progetto mycity.",
+          "dal": "2026-11-28 15:16"
+        }
+      ],
+      "esenzioni": []
+    },
+    {
+      "id": "sito.standard-per-abbonamento",
+      "nome": "sito.standard-per-abbonamento",
+      "valore": "Ogni cliente ha un sito che segue lo standard del suo abbonamento (Nicola, 28/11/2026 verso le 15:30: «crea qualcosa che va a spiegare come deve essere strutturato un sito web in base all'abbonamento e seguire quella linea»). Base: una pagina sola, lunga e completa. Business: cinque pagine (Home, Il locale, Cosa offriamo, In città, Contatti). Premium: sette (il Business più Novità e Domande). Ogni sito, anche il Base, ha almeno quello che ha il sito Business del Caffè di Piacenza: copertina con un titolo che racconta il posto, disegni a un tratto, striscia di immagini, perché venire, orari con Aperto ora, barra Chiama/Indicazioni sul telefono, piè di pagina scuro, dati per Google. La cura della grafica è la stessa per tutti: cambia quanto si racconta. Documento: cervello/siti/standard-sito-per-abbonamento.md; codice: mycity lib/agenzia/sito-finito/standard.ts.",
+      "fonte": "Nicola in chat, 2026-11-28 verso le 15:30; mycity#381",
+      "aggiornato": "2026-11-28 16:01",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "agenzia.social-standard",
+      "nome": "La gestione social di SDG è lo standard",
+      "valore": "La Gestione social e Google di SDG è lo standard per ogni cliente (Nicola, 28/11/2026 verso le 15:12: «è stato fatto veramente molto bene e vorrei che venisse usato come base, come standard; poi va personalizzato in base al cliente e in base all'abbonamento»). La forma è quella del piano Premium che SDG ha fatto per sé: obiettivo, a chi parliamo, i canali col loro ruolo, i pilastri con la loro parte, quanto esce nel mese, il calendario a settimane con lo strato di ogni contenuto, cosa comprende l'abbonamento oltre il calendario, come misuriamo, le regole. Si personalizza in due modi. Dal cliente: tipo di attività, città, i profili trovati dall'analisi, la frase su misura del suo preventivo, i contenuti del suo piano. Dall'abbonamento: quantità, strati, scheda Google, risposte alle recensioni e misure vengono dal listino (sdg.abbonamenti). Quello che SDG aveva solo per sé non si copia ai clienti: pubblicità, creator, giornali, eventi, LinkedIn, TikTok, lista WhatsApp e i festivi senza post. Negli obiettivi nessun numero inventato: il punto di partenza si legge all'avvio.",
+      "fonte": "chat di Nicola, 2026-11-28 15:12",
+      "aggiornato": "2026-11-28 15:26",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "agenzia.analisi-standard",
+      "nome": "L'analisi di mercato di SDG è lo standard",
+      "valore": "L'Analisi di mercato di SDG è lo standard per ogni cliente, come la Gestione social (Nicola, 28/11/2026 verso le 15:50: «è molto molto bella e vorrei che venisse usato come standard questo per tutti; poi va personalizzato in base all'abbonamento e in base al cliente»). La forma è quella dell'analisi che SDG ha fatto per sé: sintesi, numeri chiave con la fonte, il mercato, i concorrenti coi punti forti e deboli, forze-debolezze-opportunità-minacce, i clienti tipo, la presenza online, cosa fare in ordine con la settimana, le fonti. Dall'abbonamento: le parti del rapporto (agenzia.rapporto-imprenditore), quanti concorrenti (3 vicini nel Base; nel Business in più i 3 principali sul web, quindi 6; nel Premium fino a 5 sul web, quindi 8: lo dice il listino) e cosa comprende la fascia. Dal cliente: l'analisi all'avvio scritta dall'AD e i profili trovati. Le regole legali del 26/11 restano: niente prezzi, voti, recensioni o nomi di persona; per questo la parte «i prezzi a confronto» di SDG ai clienti non c'è. L'analisi del cliente serve anche a personalizzare gli altri servizi (Nicola: «questa analisi che si fa sul cliente la si usa per personalizzare il servizio»): il piano social mostra «Da dove partiamo» con quello che l'analisi ha visto sui suoi social e sui concorrenti.",
+      "fonte": "chat di Nicola, 2026-11-28 15:50; listino lib/agenzia/preventivo.ts",
+      "aggiornato": "2026-11-28 15:48",
+      "storia": [
+        {
+          "valore": "L'Analisi di mercato di SDG è lo standard per ogni cliente, come la Gestione social (Nicola, 28/11/2026 verso le 15:50: «è molto molto bella e vorrei che venisse usato come standard questo per tutti; poi va personalizzato in base all'abbonamento e in base al cliente»). La forma è quella dell'analisi che SDG ha fatto per sé: sintesi, numeri chiave con la fonte, il mercato, i concorrenti coi punti forti e deboli, forze-debolezze-opportunità-minacce, i clienti tipo, la presenza online, cosa fare in ordine con la settimana, le fonti. Dall'abbonamento: le parti del rapporto (agenzia.rapporto-imprenditore), quanti concorrenti (3 nel Base, 5 nel Business, 8 nel Premium) e cosa comprende la fascia. Dal cliente: l'analisi all'avvio scritta dall'AD e i profili trovati. Le regole legali del 26/11 restano: niente prezzi, voti, recensioni o nomi di persona; per questo la parte «i prezzi a confronto» di SDG ai clienti non c'è. L'analisi del cliente serve anche a personalizzare gli altri servizi (Nicola: «questa analisi che si fa sul cliente la si usa per personalizzare il servizio»): il piano social mostra «Da dove partiamo» con quello che l'analisi ha visto sui suoi social e sui concorrenti.",
+          "fino_a": "2026-11-28 15:48"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "5 nel Business, 8 nel Premium",
+          "dal": "2026-11-28 15:48"
+        },
+        {
+          "pattern": "L'Analisi di mercato di SDG è lo standard per ogni cliente, come la Gestione social (Nicola, 28/11/2026 verso le 15:50: «è molto molto bella e vorrei che venisse usato come standard questo per tutti; poi va personalizzato in base all'abbonamento e in base al cliente»). La forma è quella dell'analisi che SDG ha fatto per sé: sintesi, numeri chiave con la fonte, il mercato, i concorrenti coi punti forti e deboli, forze-debolezze-opportunità-minacce, i clienti tipo, la presenza online, cosa fare in ordine con la settimana, le fonti. Dall'abbonamento: le parti del rapporto (agenzia.rapporto-imprenditore), quanti concorrenti (3 nel Base, 5 nel Business, 8 nel Premium) e cosa comprende la fascia. Dal cliente: l'analisi all'avvio scritta dall'AD e i profili trovati. Le regole legali del 26/11 restano: niente prezzi, voti, recensioni o nomi di persona; per questo la parte «i prezzi a confronto» di SDG ai clienti non c'è. L'analisi del cliente serve anche a personalizzare gli altri servizi (Nicola: «questa analisi che si fa sul cliente la si usa per personalizzare il servizio»): il piano social mostra «Da dove partiamo» con quello che l'analisi ha visto sui suoi social e sui concorrenti.",
+          "dal": "2026-11-28 15:48"
         }
       ],
       "esenzioni": []

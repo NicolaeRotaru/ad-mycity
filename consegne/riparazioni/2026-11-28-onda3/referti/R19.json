@@ -1,0 +1,178 @@
+{
+  "sessione": "R19",
+  "worktree": "/home/user/mycity/.claude/worktrees/agent-ad78766715dab53f1",
+  "ramo": "claude/onda3-R19-correzioni (da d8a601e3b; i commit del primo giro sono su claude/onda3-R19)",
+  "testa": "5a8cc06467ef6772419938fdd3ba5985a24005f7",
+  "voci": [
+    {
+      "id": "R19-001",
+      "chiave": "privacy-legale|le prove delle frasi pubbliche restano elenchi di parole: cinque promesse chiuse tornano con sinonimi a prove verdi",
+      "esito": "riparato",
+      "commit": "9d48f4f09",
+      "file": [
+        "tests/unit/onda3-r19-001-le-frasi-pubbliche-tenute-ferme.test.tsx",
+        "tests/unit/aiuti/onda3-r19-testi-della-pagina.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r19-001-le-frasi-pubbliche-tenute-ferme.test.tsx tests/unit/minori-s09-categoria-su-google.test.ts tests/unit/le-promesse-della-consegna-cambiano-solo-di-proposito.test.tsx --reporter=dot",
+      "non_vacuita": "Voce di metodo delle prove (nessun file di produzione da cambiare). Con tre sinonimi messi a mano nel codice ('consegnati in giornata' nella descrizione Google di «casa», 'Sposta il cursore più in là e ne troverai.' nella lista vuota di /near, 'a costo zero per il cliente' in una riga di admin/delivery) le due prove a elenco di parole (minori-s09-categoria-su-google, le-promesse-della-consegna-cambiano-solo-di-proposito) restavano verdi (20/20) e la prova nuova diventava rossa in 3 casi su 13; tolti i sinonimi, 13/13 verde.",
+      "prova": "",
+      "cosa_resta": "Shipping, avviso della lista vuota e scheda Google di «Vicino a te» erano già tenuti fermi interi (prova golden). Ora anche: le 8 descrizioni Google scritte a mano delle categorie e il ripiego (testo intero dai metadati veri), tutte le frasi che app/near/page.tsx scrive da sé e tutte quelle di app/admin/delivery/page.tsx (lette dal sorgente col compilatore TypeScript, elenco intero). Le cifre restano dalle costanti, come nella prova golden. Nessuna frase di produzione cambiata.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R19-002",
+      "chiave": "qa-flussi|il fattorino respinto che ricarica i documenti non torna nella coda dello staff, e la pulizia dei 90 giorni gli cancella i documenti nuovi",
+      "esito": "riparato",
+      "commit": "425e128e9",
+      "file": [
+        "app/api/kyc/start-check/route.ts",
+        "tests/unit/onda3-r19-002-il-fattorino-respinto-torna-in-coda.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r19-002-il-fattorino-respinto-torna-in-coda.test.ts tests/unit/il-fattorino-in-bici-avvia-la-verifica.test.ts tests/unit/minori-s05-kyc.test.ts tests/unit/il-controllo-d-identita-trova-il-profilo.test.ts tests/unit/nessun-documento-di-minorenne-entra-nell-archivio.test.ts tests/unit/riparazione-r01-vies-informativa.test.ts tests/unit/riparazione-onda2-r01-015-onfido-scheda-alla-chiusura.test.ts --reporter=dot",
+      "non_vacuita": "Con la rotta di prima (git show 425e128e9 -- app/api/kyc/start-check/route.ts | git apply -R) 3 casi su 7 rossi: lo stato resta 'rejected' invece di 'pending', la potatura dei 90 giorni (regola letta da migrations/320) lo prende ancora, e manca la scrittura condizionata.",
+      "prova": "",
+      "cosa_resta": "start-check, a verifica avviata, riporta il fattorino 'rejected' a 'pending' con approval_requested_at = adesso, con una scrittura condizionata (eq approval_status 'rejected': mai sospesi, approvati, già in attesa, né negozi, che hanno /api/seller/apply). La coda di app/admin/users lo vede («Inviata il …») e documenti_da_cancellare_respinti (migrations/320) prende solo i 'rejected': nessuna migrazione, nessun cambio a admin/users né a upload-document. Nota: con la decisione 1 del 26/10 (reclutamento chiuso) il fattorino non approvato non arriva a /rider/onboarding dalle pagine: oggi la strada è dormiente, la regola regge se il reclutamento riapre. Nota del collaudo, non fatta: un respinto da più di 90 giorni che carica i documenti in giorni diversi prima di premere «avvia verifica» se li vede togliere ogni notte (documenti_da_cancellare_respinti guarda approval_status='rejected' e rejected_at). Non c'è una cura piccola senza snaturare una colonna: rimetterlo 'pending' al primo caricamento lo manda nella coda dello staff con i documenti a metà (e kyc_provider_checked_at già scritto lo toglie anche dalla potatura dei 30 giorni della 171); spostare rejected_at all'ora del caricamento le toglie il significato «ora del rifiuto» che R08-007 (migrations/320) le ha dato. Cura proposta: una migrazione che in documenti_da_cancellare_respinti conti i 90 giorni da greatest(rejected_at, documento più recente) come fa la 171 (storage.objects.created_at o i millisecondi nel nome del file). Strada oggi dormiente (reclutamento chiuso).",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R19-003",
+      "chiave": "qa-flussi|col ritiro in negozio riacceso, la rotta contanti non controlla gli orari della fascia",
+      "esito": "gia_riparato_prima",
+      "commit": "cb3b0a27c",
+      "file": [
+        "tests/unit/onda3-r19-003-il-ritiro-in-contanti-guarda-gli-orari.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r19-003-il-ritiro-in-contanti-guarda-gli-orari.test.ts tests/unit/riparazione-onda2-r12-009-ritiro-acceso.test.tsx --reporter=dot",
+      "non_vacuita": "Prova aggiunta solo come guardia (la cura è di R12-009): togliendo a mano la riga `if (noRitiro) return esciERilascia(...)` della rotta, il caso del negozio in ferie diventa rosso (1 su 3).",
+      "prova": "app/api/orders/cod/route.ts:1162-1165 (ramo body.pickupInStore: motivoRitiroRifiutato, lib/quando-arriva.ts:141, aggiunto da R12-009 nel commit 5fbffc86a quando il ritiro è stato riacceso); lo stesso nella carta app/api/stripe/checkout/route.ts:66. Il ritiro non ha fascia: non c'è un orario della fascia da controllare, si rifiuta il negozio che in settimana non apre mai.",
+      "cosa_resta": "Niente nei miei file. La regola era provata solo da sola; ora c'è una prova sulla rotta vera.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R19-004",
+      "chiave": "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+      "esito": "parziale",
+      "commit": "17993772a, 5a8cc0646 (correzione del collaudo)",
+      "file": [
+        "lib/ordini/coordinate-della-consegna.ts (nuovo)",
+        "app/api/orders/cod/route.ts",
+        "app/profile/addresses/page.tsx",
+        "tests/unit/onda3-r19-004-le-coordinate-vecchie-della-rubrica.test.ts",
+        "tests/unit/onda3-r19-004-risalvare-rifa-la-ricerca.test.tsx",
+        "tests/unit/riparazione-r03-indirizzo-429.test.tsx (una riga: ora la ricerca si fa anche a testo uguale, il 429 resta non bloccante)"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r19-004-le-coordinate-vecchie-della-rubrica.test.ts tests/unit/onda3-r19-004-risalvare-rifa-la-ricerca.test.tsx tests/unit/riparazione-r03-indirizzo-429.test.tsx tests/unit/riparazione-r03-rubrica-via-nuova.test.tsx tests/unit/una-consegna-a-milano-non-passa-piu-in-cassa.test.ts tests/unit/i-contanti-misurano-il-confine-in-ogni-direzione-e-da-ogni-fonte.test.ts --reporter=dot",
+      "non_vacuita": "Con rotta, rubrica e aiuto di prima (git show 17993772a -- app/api/orders/cod/route.ts app/profile/addresses/page.tsx lib/ordini/coordinate-della-consegna.ts | git apply -R) 3 rossi: la rotta rifiuta «troppo lontano» con le coordinate di Podenzano della rubrica, la rubrica non si corregge, e risalvare lo stesso indirizzo tiene le coordinate vecchie. Correzione del collaudo (5a8cc0646): con l'aiuto di prima (git show 5a8cc0646 -- lib/ordini/coordinate-della-consegna.ts | git apply -R) 2 casi su 8 rossi: «Via Roma 40», salvata con le stesse coordinate vecchie di «Via Roma 10», prende le coordinate nuove del 10, e la scrittura non filtra per id.",
+      "prova": "",
+      "cosa_resta": "Rotta dei contanti: le coordinate della rubrica valgono finché dicono «dentro la zona»; se dicono «fuori» si chiede alla ricerca di oggi (R27-001) e, se lo trova dentro per ogni negozio, valgono quelle e la rubrica si corregge solo nelle righe di QUESTO indirizzo (via/città/CAP confrontati come la rotta, per id) che hanno ancora le coordinate vecchie (collaudo: prima toccava ogni indirizzo della persona con le stesse coordinate vecchie). Chi è fuori davvero resta fuori; se la ricerca non trova niente resta il rifiuto di prima. Rubrica: risalvare lo stesso testo rifà la ricerca; con 429, servizio giù o nessun risultato restano le coordinate di prima e il salvataggio passa. Restano fuori dai miei file la rotta della carta (spenta al lancio) e il controllo della zona in cassa prima di «Ordina», che con la mattonella dell'indirizzo salvato usa le coordinate della rubrica e ferma il pulsante prima di arrivare alla rotta (si sblocca dopo un ordine scritto a mano o un risalvataggio).",
+      "serve_file_altrui": "(1) app/api/stripe/checkout/route.ts ~:702-713: sostituire coordinateDaIndirizziSalvati + coordinateDiUnIndirizzo con `const { salvate: coordConsegna, perLaMappa: coordPerLaMappa } = await coordinateDellaConsegna(admin, user.id, { address: body.delivery.address, city: body.delivery.city, zip: body.delivery.zip }, sellers ?? [], body.pickupInStore);` (import da '@/lib/ordini/coordinate-della-consegna'), come nella rotta dei contanti. (2) components/checkout/ShippingAddressForm.tsx `useCoordinateDellaZona` + app/checkout/page.tsx:1248: quando le coordinate del modulo (indirizzo salvato) danno fuori zona per un negozio del carrello, non fermare il pulsante subito ma chiedere /api/geocode con `domandaDellaZona(form)` e decidere la zona su quella risposta (stessa regola del server); oggi il hook non cerca quando `ind.lat/lng` ci sono.",
+      "domanda": ""
+    },
+    {
+      "id": "R19-005",
+      "chiave": "qa-flussi|la rotta dei contanti non dichiara maxduration con le email in fila",
+      "esito": "riparato",
+      "commit": "8480cb1e5",
+      "file": [
+        "app/api/orders/cod/route.ts",
+        "tests/unit/onda3-r19-005-la-rotta-dei-contanti-ha-il-suo-tempo.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r19-005-la-rotta-dei-contanti-ha-il-suo-tempo.test.ts --reporter=dot",
+      "non_vacuita": "Senza l'export (git show 8480cb1e5 -- app/api/orders/cod/route.ts | git apply -R) 3 casi su 4 rossi: maxDuration non dichiarato, non basta per 10 negozi × 2 email × 10 s (tempo massimo di un invio letto da lib/email/client.ts), non confrontabile col tetto di vercel.json.",
+      "prova": "",
+      "cosa_resta": "`export const maxDuration = 300` nella rotta (non in vercel.json). Cosa cambia in produzione: con Fluid compute 300 s sono già la durata di partenza, quindi niente; senza Fluid il tetto sale dai 10-15 s del piano a 300 s. Il piano li accetta già (i cron hanno 300 s in vercel.json). Si paga il tempo usato, non il tetto. Non ho potuto vedere su Vercel se Fluid è acceso.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R19-006",
+      "chiave": "qa-flussi|lo stesso carrello rimandato con un'altra fascia riceve «fatto» con l'ordine vecchio",
+      "esito": "riparato",
+      "commit": "8ef6e38e5",
+      "file": [
+        "app/api/orders/cod/route.ts",
+        "tests/unit/onda3-r19-006-lo-stesso-carrello-con-un-altra-fascia.test.ts",
+        "tests/unit/aiuti/onda3-r19-cassa-contanti-finta.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r19-006-lo-stesso-carrello-con-un-altra-fascia.test.ts tests/unit/contanti-lo-stesso-carrello-giorni-dopo-e-un-ordine-nuovo.test.ts tests/unit/la-cassa-in-contanti-non-perde-e-non-ricicla-la-chiave.test.ts tests/unit/la-chiave-dei-contanti-ritrova-solo-i-suoi-ordini.test.ts --reporter=dot",
+      "non_vacuita": "Con la rotta di prima (git show 8ef6e38e5 -- app/api/orders/cod/route.ts | git apply -R) 5 casi su 8 rossi: stessa chiave con altra fascia, altro indirizzo, ritiro al posto della consegna e chiave abbandonata ricevono 200 «fatto» con l'ordine vecchio.",
+      "prova": "",
+      "cosa_resta": "Sui due rami che restituivano l'ordine di prima (chiave ripetuta con ordini, chiave abbandonata con ordini trovati) la rotta confronta fascia (come giorno vero, con fasciaLeggibile: «Domani 9-11» scelto alle 23:50 e riportato dopo mezzanotte resta la stessa), indirizzo/città/CAP (senza maiuscole e punteggiatura) e ritiro; se cambiano risponde 409 GIA_ORDINATO_CON_UN_ALTRA_CONSEGNA col vero (fascia e indirizzo dell'ordine, «annullalo e ordina di nuovo»), details.orderIds, senza chiaveLiberata: nessun secondo ordine. Un campo vuoto sull'ordine scritto non conta come diverso. Facoltativo, fuori dai miei file: app/checkout/page.tsx potrebbe mostrare il link all'ordine con details.orderIds (oggi mostra il messaggio).",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R19-007",
+      "chiave": "qa-flussi|nessuno svuota user_carts dopo un ordine pagato con la carta senza rientro",
+      "esito": "riparato",
+      "commit": "4f8251757",
+      "file": [
+        "app/api/orders/cod/route.ts",
+        "tests/unit/onda3-r19-007-i-contanti-svuotano-il-carrello-salvato.test.ts",
+        "tests/unit/aiuti/onda3-r19-cassa-contanti-finta.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r19-007-i-contanti-svuotano-il-carrello-salvato.test.ts tests/unit/riparazione-onda2-r10-006-carrello-pagato.test.ts --reporter=dot",
+      "non_vacuita": "Con la rotta di prima (git show 4f8251757 -- app/api/orders/cod/route.ts | git apply -R) 2 casi su 4 rossi: dopo l'ordine in contanti pane e fiori restano nel carrello salvato (user_carts) e la quantità ordinata non viene tolta.",
+      "prova": "",
+      "cosa_resta": "La parte della carta l'aveva fatta l'onda 2 (webhook, 47a21203d, lib/carrello-sul-server.ts). Ora anche la rotta dei contanti, a ordini nati, toglie da user_carts le righe ordinate nella quantità ordinata, con la stessa funzione (scrittura condizionata a updated_at, non lancia mai); non sui rami dell'invio ripetuto né sugli ordini che non nascono.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R19-008",
+      "chiave": "qa-flussi|il carrello si riempie di nuovo con la spesa già pagata o già tolta, se si usano due dispositivi o non si torna da stripe",
+      "esito": "parziale",
+      "commit": "855b2314f",
+      "file": [
+        "lib/cart.ts",
+        "components/CartCrossDeviceSync.tsx",
+        "tests/unit/onda3-r19-008-la-riga-tolta-non-torna-dall-altro-dispositivo.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r19-008-la-riga-tolta-non-torna-dall-altro-dispositivo.test.ts tests/unit/riparazione-r17-carrello-fra-dispositivi.test.ts tests/unit/minori-s07-carrello-fra-dispositivi.test.ts tests/unit/aggiungere-un-account-non-porta-la-spesa-all-altro.test.tsx tests/unit/riparazione-onda2-r10-006-carrello-pagato.test.ts --reporter=dot",
+      "non_vacuita": "Col componente di prima e la funzione nuova lasciata (git show 855b2314f -- components/CartCrossDeviceSync.tsx | git apply -R) 3 casi su 9 rossi: la torta tolta dal telefono torna sul computer che ha aggiunto il latte, la spesa pagata (tolta dal server) torna, e la chiave non porta la base.",
+      "prova": "",
+      "cosa_resta": "Chiuso il caso «tutti e due i dispositivi cambiati»: l'allineamento ricorda anche il carrello di quel momento (stessa chiave mc_cart_synced_at, terzo pezzo codificato: va e viene con l'account e le versioni di prima leggono i primi due numeri) e la fusione confronta riga per riga (fondiDaUnaBase): cambiata da una parte sola vale quella parte, anche tolta; cambiata da tutte e due vale la quantità più alta; una riga nuova resta sempre. Nessun orologio di un altro dispositivo. La carta senza rientro e i contanti svuotano già user_carts sul server (onda 2 + R19-007). Restano: (1) con una chiave scritta prima di questo rilascio (senza base) la prima riapertura con tutti e due i dispositivi cambiati fonde come prima, e una riga tolta può tornare una volta; dal primo allineamento la base c'è. (2) Difetto nuovo visto: con due dispositivi APERTI insieme, quello rimasto indietro che cambia il carrello lo manda su con un upsert alla cieca (scriviSulCloud) e copre il cambio dell'altro: la torta tolta torna. Cura proposta: scrittura condizionata (`update … .eq('updated_at', iso(allineato.cloud))`, upsert solo se la riga non c'è) e, se non tocca righe, `void syncDown(uid)` per fondere con la base; va insieme all'aggiunta di `update` ai cloud finti di tre prove (riparazione-r17-carrello-fra-dispositivi, minori-s07-carrello-fra-dispositivi, aggiungere-un-account-non-porta-la-spesa-all-altro). Non fatta qui per non riaprire un componente già ritirato due volte senza un collaudo su due browser veri.",
+      "serve_file_altrui": "",
+      "domanda": "La domanda dell'onda 2 si restringe: va bene che, solo alla prima riapertura dopo questo rilascio e solo se tutti e due i dispositivi erano cambiati, una riga tolta altrove possa tornare una volta? (L'alternativa resta la pulizia una tantum dei carrelli salvati, che può far perdere un prodotto aggiunto da poco.)"
+    },
+    {
+      "id": "R19-009",
+      "chiave": "sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+      "esito": "scelta_di_nicola",
+      "commit": null,
+      "file": [],
+      "verifica_comando": "grep -n \"chiediPermessoDiIscrizione\\|supabase.auth.signUp\\|captchaToken: captchaToken\" app/sign-up/page.tsx; grep -rn \"api/auth/signup\" app components lib",
+      "non_vacuita": "",
+      "prova": "Stato di oggi: app/sign-up/page.tsx:164 chiede il permesso al server (app/sign-up/azioni.ts, 5 iscrizioni l'ora per rete, onda 1 R12-012) e poi chiama supabase.auth.signUp dal browser (:184) col gettone Turnstile (:199), che Supabase ignora finché il CAPTCHA non è acceso; app/api/auth/signup/route.ts non la chiama nessuna pagina (grep: solo commenti in app/sign-up/azioni.ts:13 e app/sign-in/page.tsx:206).",
+      "cosa_resta": "Nel mio file non c'è una parte sicura da fare: verificare il gettone sul nostro server lo consumerebbe (Turnstile vale una volta) e romperebbe ogni iscrizione appena Supabase accende il suo CAPTCHA; e il freno della pagina non ferma chi chiama Supabase direttamente con la chiave pubblica. Serve la configurazione di Supabase (non codice) e una scelta sulla rotta morta.",
+      "serve_file_altrui": "app/api/auth/signup/route.ts (non mio): dopo la scelta, o cancellarla (con le sue parti di tests/unit/api-auth.test.ts) e scrivere che il freno lo tengono la server action e Supabase, o collegarla; in ogni caso a :126 la modifica già chiesta da R16-010: `return ApiErrors.invalidRequest(captchaToken ? 'CAPTCHA non valido' : 'CAPTCHA mancante');`.",
+      "domanda": "Accendi il CAPTCHA (Turnstile: la chiave pubblica NEXT_PUBLIC_TURNSTILE_SITE_KEY è già nel codice) in Supabase → Authentication → Attack Protection e il limite delle iscrizioni in Rate Limits? E la rotta inutilizzata app/api/auth/signup va cancellata o collegata?"
+    }
+  ],
+  "nuovi_difetti_visti": [
+    {
+      "dimensione": "qa-flussi",
+      "titolo": "Con due dispositivi aperti insieme, quello rimasto indietro copre col suo carrello il cambio dell'altro (upsert alla cieca in scriviSulCloud) e la riga tolta torna",
+      "file": "components/CartCrossDeviceSync.tsx (scriviSulCloud)",
+      "severita": "minore",
+      "nota": "Cura proposta in R19-008.cosa_resta (2)."
+    },
+    {
+      "dimensione": "qa-flussi",
+      "titolo": "La cassa ferma «fuori zona» l'indirizzo salvato con le coordinate della ricerca vecchia prima ancora di chiamare la rotta: useCoordinateDellaZona non cerca quando il modulo ha già lat/lng",
+      "file": "components/checkout/ShippingAddressForm.tsx:59 · app/checkout/page.tsx:1248",
+      "severita": "minore",
+      "nota": "Modifica esatta in R19-004.serve_file_altrui (2)."
+    },
+    {
+      "dimensione": "qa-flussi",
+      "titolo": "Gli orari del negozio scritti come oggetti ({open, close}) invece che come coppie fanno lanciare intervalloInMinuti: la rotta dei contanti risponde 500 su un ritiro",
+      "file": "lib/store-hours.ts:36 (intervalloInMinuti), :342 (ritiroPossibile)",
+      "severita": "minore",
+      "nota": "Visto in prova con dati scritti male; il pannello del negozio scrive coppie, quindi solo robustezza su dati sporchi."
+    }
+  ]
+}

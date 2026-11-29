@@ -1,216 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-11-28 14:31",
+  "aggiornato": "2026-11-28 18:08",
   "scansioni": [
-    {
-      "quando": "2026-08-26 11:07",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-693"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/allocazione-check.mjs": "8c4d1db6de57",
-        "cervello/auto-fix.mjs": "49f9b4ed1925",
-        "cervello/cancello-lotto.mjs": "6e5c6c75869d",
-        "cervello/cantiere-integrita.mjs": "2e0c225ce48d",
-        "cervello/cecita-curabile.mjs": "9949901c734e",
-        "cervello/debito-prove-bash.mjs": "cf896cf29dc5",
-        "cervello/due-case.mjs": "c46d4bba1585",
-        "cervello/git-github.mjs": "c07eb0ac9083",
-        "cervello/piani-data.mjs": "9657e198daed",
-        "cervello/prove-oneste.mjs": "9e49472a23b7",
-        "cervello/storia-git.mjs": "29c1aa408dbc",
-        "cervello/test-cervello.mjs": "9fd39b8662af",
-        "cervello/tetto-guardiano.mjs": "2f3c0ebd46c0"
-      }
-    },
-    {
-      "quando": "2026-08-26 11:07",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-693"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/installa-bats.sh": "586827d00482",
-        "cervello/titolo-commit.sh": "74dbfcd9278d",
-        "cervello/vps/setup.sh": "64472e3323b2",
-        "cervello/worker.sh": "f04f20409008"
-      }
-    },
-    {
-      "quando": "2026-08-26 11:38",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/allocazione-check.mjs": "8c4d1db6de57",
-        "cervello/auto-fix.mjs": "49f9b4ed1925",
-        "cervello/cancello-lotto.mjs": "6e5c6c75869d",
-        "cervello/cantiere-integrita.mjs": "2e0c225ce48d",
-        "cervello/cecita-curabile.mjs": "9949901c734e",
-        "cervello/debito-prove-bash.mjs": "cf896cf29dc5",
-        "cervello/due-case.mjs": "c46d4bba1585",
-        "cervello/git-github.mjs": "c07eb0ac9083",
-        "cervello/piani-data.mjs": "9657e198daed",
-        "cervello/prove-oneste.mjs": "9e49472a23b7",
-        "cervello/storia-git.mjs": "29c1aa408dbc",
-        "cervello/test-cervello.mjs": "f8f526894850",
-        "cervello/tetto-guardiano.mjs": "2f3c0ebd46c0"
-      }
-    },
-    {
-      "quando": "2026-08-26 18:09",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-836"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/housekeeping-azioni.mjs": "e46bd6248ae7"
-      }
-    },
-    {
-      "quando": "2026-08-26 18:36",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-836"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a"
-      }
-    },
-    {
-      "quando": "2026-08-26 21:54",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/bottega/scelta-worker.mjs": "7c73c597f29a",
-        "cervello/c4-cancelli.mjs": "834e89bd5ae8",
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a"
-      }
-    },
-    {
-      "quando": "2026-08-26 21:54",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-804"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/worker-coda.sh": "27776c86c9da",
-        "cervello/worker.sh": "6242d8e8d8cb"
-      }
-    },
-    {
-      "quando": "2026-08-26 22:20",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-837"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/cancello-lotto.mjs": "6e876dcd26c2",
-        "cervello/non-vacuita.mjs": "f39a813c32ec",
-        "cervello/perimetro-mutazioni.mjs": "f0e5685f1d74",
-        "cervello/sorvegliante.mjs": "d559e7297532"
-      }
-    },
-    {
-      "quando": "2026-08-26 22:26",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/c4-cancelli.mjs": "6925a1b81881",
-        "cervello/costo-ai.mjs": "242dcb278835",
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a"
-      }
-    },
-    {
-      "quando": "2026-08-26 22:26",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-838"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/motore-ai.sh": "330091f350fe",
-        "cervello/worker-coda.sh": "3a9caa4b54a9",
-        "cervello/worker.sh": "1e17c102f615"
-      }
-    },
-    {
-      "quando": "2026-08-26 22:40",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/c4-cancelli.mjs": "6925a1b81881",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a"
-      }
-    },
     {
       "quando": "2026-08-26 23:13",
       "casa": "macchina",
@@ -9055,6 +8846,203 @@
         "lib/agenzia/leggi-preventivo.ts": "4741fd433071",
         "lib/agenzia/preventivo.ts": "13558e11ad32",
         "lib/agenzia/scheda-del-negozio.ts": "9e955cd024b5"
+      }
+    },
+    {
+      "quando": "2026-11-28 15:49",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "Un voto detto senza la parola «Google» passa il controllo comune delle frasi",
+        "Il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+        "Il campo «Canali e tono» scritto dall'AD non è confrontato col listino"
+      ],
+      "nota": "",
+      "file": {
+        "lib/agenzia/analisi-dell-ordine-ad.ts": "09e7012bee87",
+        "lib/agenzia/analisi-standard.ts": "f06ac5fd9b12",
+        "lib/agenzia/lavoro-consegnato/tipi.ts": "3dfb7cade041",
+        "lib/agenzia/lavoro-dell-ordine.ts": "2083e0f251f9",
+        "lib/agenzia/ordine-sdg.ts": "1b352af54b93",
+        "lib/agenzia/piano-completo-ad.ts": "ba2ba8b6df1a",
+        "lib/agenzia/piano-del-primo-mese.ts": "477b25fc960a",
+        "lib/agenzia/rapporto.ts": "67a8efa07cd0",
+        "lib/agenzia/social-standard.ts": "c969d7064778"
+      }
+    },
+    {
+      "quando": "2026-11-28 15:49",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/seller/lavoro-consegnato/AnalisiConsegnata.tsx": "21db2e33f52c",
+        "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx": "c00b796c588d",
+        "components/seller/lavoro-consegnato/PianoEditorialeConsegnato.tsx": "50caf0180b61"
+      }
+    },
+    {
+      "quando": "2026-11-28 16:00",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/sito/[indirizzo]/[[...pagina]]/route.ts": "ba516a329008",
+        "lib/agenzia/sito-dell-ordine-ad.ts": "11e0c5f72946",
+        "lib/agenzia/sito-finito/contenuto.ts": "cc8b1f079d2b",
+        "lib/agenzia/sito-finito/costruisci.ts": "dcc7865a38c3",
+        "lib/agenzia/sito-finito/disegni.ts": "aaaaf9872f72",
+        "lib/agenzia/sito-finito/leggi.ts": "4d224d1b7ee0",
+        "lib/agenzia/sito-finito/standard.ts": "68aefe51eb5b"
+      }
+    },
+    {
+      "quando": "2026-11-28 16:00",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/sdg/OrdiniSdg.tsx": "b3ac706dbac2",
+        "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx": "b42d8bfe77fd"
+      }
+    },
+    {
+      "quando": "2026-11-28 16:04",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/tech.md": "6f0219f6cf71"
+      }
+    },
+    {
+      "quando": "2026-11-28 16:04",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/armonia/SKILL.md": "0794ef0b141e",
+        ".claude/skills/riparazione/SKILL.md": "788449206cf8"
+      }
+    },
+    {
+      "quando": "2026-11-28 16:24",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenti/aggiungi.ts": "31216f232b51",
+        "lib/agenti/canale-venditore.ts": "0cb11b9c2259",
+        "lib/agenti/compito.ts": "dbeb0aeaf689",
+        "lib/agenti/conferma-ad.ts": "575014479f0a",
+        "lib/agenti/mai-lette.ts": "301a75eaeab0",
+        "lib/agenti/profili.ts": "6007a9fd0d58",
+        "lib/agenti/rete.ts": "e245e1edc687",
+        "lib/agenti/scheda.ts": "86693075c759",
+        "lib/agenti/sito.ts": "c6ad30622161",
+        "lib/agenzia/dopo-iscrizione.ts": "1781196fff53",
+        "lib/agenzia/ordine-sdg.ts": "07937eb3560a"
+      }
+    },
+    {
+      "quando": "2026-11-28 16:24",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/agente/page.tsx": "d9a61ab8bbf8",
+        "components/agenti/AggiungiAttivita.tsx": "40bb3df0c817"
+      }
+    },
+    {
+      "quando": "2026-11-28 16:24",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/agente/aggiungi/route.ts": "63325abb07db",
+        "app/api/agente/analizza/route.ts": "1eb62fd5bf91",
+        "app/api/agente/stato/route.ts": "8b9c72360157"
+      }
+    },
+    {
+      "quando": "2026-11-28 18:08",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/ui/MenuSezioni.tsx": "22207ccc78c0",
+        "components/account/AccountShell.tsx": "2c12dfa7ad40",
+        "components/account/AccountSidebar.tsx": "33303be72769",
+        "components/account/CampanellaConTendina.tsx": "d7a8259f06a2",
+        "components/preventivo/DemoShell.tsx": "f2fa085fd051",
+        "app/notifications/page.tsx": "a0be1b71b387",
+        "components/MobileAccountSheet.tsx": "ff57ed53bd5a",
+        "components/account/voci-account.ts": "1be82e88975d"
+      }
+    },
+    {
+      "quando": "2026-11-28 18:08",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/notifiche/indirizzo-per-chi-apre.ts": "68293df2fac9",
+        "lib/agenzia/ordine-sdg.ts": "cbf00ccdc9b0"
       }
     }
   ]

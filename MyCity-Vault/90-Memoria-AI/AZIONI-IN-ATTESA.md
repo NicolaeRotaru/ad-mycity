@@ -31,9 +31,28 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #277 — Unisci il sito che va online da solo · ⏳ accodata 2026-11-28 14:55 · ✅ FATTO 2026-11-28 15:12 · @ad
+
+**Stato:** ✅ FATTO. La mycity#379 è unita alle 15:12, sul sì di Nicola dato alla sessione che unisce le richieste. Alle 15:16 il sito di Raquel Cafè rispondeva online, senza nessun «da confermare».
+
+**In parole semplici.** Quando il titolare accetta dal link, la macchina scriveva solo i testi del sito: per questo nella pagina di prova del Raquel Cafè hai visto l'elenco con «da confermare». Adesso quei testi diventano subito un sito vero, con pagine, menu, indirizzo e «Come arrivare». Lo serve il marketplace, che è già su Vercel: non serve nessuna chiave.
+Esempio vero: il Raquel Cafè avrà il suo sito a www.mycity-marketplace.com/sito/raquel-cafe-ffb27af9 appena unisci.
+
+**Cosa cambia per te.** Ogni cliente che accetta ha il sito online da solo, senza passare da SDG. Nella sua pagina «Sito web» legge «Il tuo sito è online» e ha il pulsante per aprirlo e l'indirizzo da mandare ai clienti.
+
+**Cosa devi fare tu.** Unire la richiesta mycity numero 379: l'unione va subito in produzione. Se vuoi un indirizzo tutto suo per ogni cliente, metti anche una chiave di Vercel nel progetto del sito.
+
+**Cosa non ho verificato.** Il sito l'ho generato coi testi veri del Raquel Cafè e l'ho fotografato da file, ma non l'ho visto online: ci va solo con l'unione. I profili di prova non hanno foto, telefono né orari, quindi oggi il sito è fatto di testo e indirizzo.
+
+Cosa cambia: Raquel Cafè, Movida Cafè e la prova SDG hanno il sito online subito dopo l'unione; i prossimi clienti lo hanno appena l'AD scrive i testi.
+Se va bene: con la chiave di Vercel l'AD dà a ogni cliente un indirizzo suo, poi il dominio.
+
+Dettagli: https://github.com/NicolaeRotaru/mycity/pull/379 — rotta `app/sito/[indirizzo]/[[...pagina]]/route.ts`, costruzione `lib/agenzia/sito-finito/`. La chiave è `VERCEL_TOKEN` nelle variabili del progetto mycity. Storia in DECISIONI 2026-11-28 14:55.
+
+
 ### 🟡 #276 — Dimmi il sito del Raquel Cafè e scegli se ripariamo l'analisi che non trova i siti · ⏳ accodata 2026-11-28 13:23 · @ad
 
-**Stato:** ⏳ in attesa di Nicola.
+**Stato:** ▶️ VIA 2026-11-28 13:24 («Parti con la riparazione gratis nel sito e nei tenant»). La riparazione è nel sito: mycity#382, da unire. Restano a te: l'indirizzo del sito del Raquel (prova finale) e la chiave del browser di Google su Vercel.
 
 **In parole semplici.** Il venditore incolla il link Google di un'attività e la macchina prepara la scheda da portare in negozio. Per la caffetteria di prova, Raquel Cafè in Piazza Duomo 23, la scheda ha scritto «sito: nessuno». Il sito invece c'è. L'analisi ha quattro modi per trovarlo, e qui sono andati a vuoto tutti e quattro. Il quinto modo, le fonti ufficiali di Google e Instagram, è spento perché mancano le chiavi.
 Esempio vero: stamattina alle 10:02 e alle 10:04 la scheda del Raquel ha scritto «Instagram: non trovato». Alle 13:05 è successo lo stesso al Movida Cafè, il secondo bar di prova.
