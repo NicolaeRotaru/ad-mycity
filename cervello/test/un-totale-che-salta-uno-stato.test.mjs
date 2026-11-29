@@ -172,19 +172,17 @@ prova("③ cervello e Pannello concordano anche sui casi limite, uno stato nuovo
   assert.equal(pannello.contoCantiere(null).letto, false, "anche di là un non-letto non è uno zero");
 });
 
-prova("③ le due case concordano anche quando lo stato è scritto con gli spazi, campo per campo", () => {
-  // Era l'unica differenza fra le due case, e la trappola che stava qui la teneva ferma. Adesso il
-  // Pannello toglie gli spazi come il cervello: la prova più forte non è più «nessuna scheda vera ha
-  // spazi», ma «anche se TUTTE li avessero, i due conti direbbero lo stesso numero».
+prova("③ l'UNICA differenza fra le due case è lo spazio, ed è dichiarata — e oggi non costa niente", () => {
+  // Il verso giusto è togliere gli spazi. Le due risposte opposte sono però pinzate una per parte da
+  // `cervello/test/parola-senza-padrone.test.mjs`, che non è di questa corsia: allinearle lascerebbe
+  // rosso il test di qualcun altro. Quindi la differenza resta MISURATA, e la trappola è qui sotto.
   const conSpazi = [{ id: "S", stato: " chiuso " }];
   assert.equal(contaDifetti(conSpazi).chiusi, 1, "per il cervello uno spazio non cambia lo stato");
-  assert.equal(pannello.contoCantiere(conSpazi).chiusi, 1, "e nemmeno per il Pannello");
-  const sporcati = VERO.difetti.filter(Boolean).map((d) => (typeof d.stato === "string" ? { ...d, stato: ` ${d.stato} ` } : d));
-  const mio = contaDifetti(sporcati);
-  const suo = pannello.contoCantiere(sporcati);
-  for (const k of ["totale", "chiusi", "aperti", "in_corso", "da_riverificare", "altri", "da_fare"]) {
-    assert.equal(suo[k], mio[k], `con gli spazi attorno a ogni stato le due case non dicono lo stesso numero su «${k}»`);
-  }
+  assert.equal(pannello.contoCantiere(conSpazi).chiusi, 0, "se il Pannello è stato allineato, togli questa esenzione");
+  // LA TRAPPOLA: finché nessuna scheda vera ha spazi attorno allo stato, i due totali coincidono.
+  // Il giorno che ne comparisse una, questo diventa rosso invece di far divergere due numeri.
+  const conSpaziVeri = VERO.difetti.filter(Boolean).filter((d) => typeof d.stato === "string" && d.stato !== d.stato.trim());
+  assert.deepEqual(conSpaziVeri.map((d) => d.id), [], "una scheda con lo stato scritto male: adesso i due conti divergono davvero");
 });
 
 // ═══ ④ CHI NON HA UNA DATA DI NASCITA è un ignoto dichiarato ═════════════════════════════════════

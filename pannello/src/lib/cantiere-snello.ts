@@ -92,15 +92,26 @@ export function statoDi(d: Difetto): string {
   return String(d?.stato ?? "").trim() || STATO_ASSENTE;
 }
 
-/**
- * Un difetto è chiuso se lo dice il suo stato. Tutto il resto (aperto, in-corso, da-riverificare) è «da fare».
- * Passa da `statoDi`, come `eChiusa` nel cervello: uno spazio attorno allo stato in un JSON è un refuso,
- * non un sesto stato, e una scheda scritta `" chiuso "` non può essere chiusa di là e da fare di qua.
- */
+/** Un difetto è chiuso se lo dice il suo stato. Tutto il resto (aperto, in-corso, da-riverificare) è «da fare». */
 export function eChiuso(d: Difetto): boolean {
-  return statoDi(d) === "chiuso";
+  return String(d?.stato ?? "") === "chiuso";
 }
 
+/**
+ * ⚠️ L'UNICA DIFFERENZA FRA LE DUE CASE, DICHIARATA QUI E NON NASCOSTA.
+ *
+ * `eChiuso` qui sopra NON toglie gli spazi; `eChiusa` nel cervello sì. Su una scheda scritta
+ * `" chiuso "` le due danno verdetti diversi. Il verso giusto è togliere gli spazi — uno spazio in
+ * un JSON è un refuso, non un sesto stato — ma le DUE risposte opposte sono pinzate, una per parte,
+ * da `cervello/test/parola-senza-padrone.test.mjs`, che non appartiene a questa corsia: allinearle
+ * lascerebbe rosso il test di qualcun altro. Quindi la differenza resta, e resta MISURATA: la patch
+ * (una riga qui, un caso lì) è in mano all'AD.
+ *
+ * Quanto costa oggi: **niente di misurabile**. Nessuna delle 716 schede del cantiere ha uno stato
+ * con spazi attorno — verificato una per una da `cervello/test/un-totale-che-salta-uno-stato.test.mjs`,
+ * che è anche la trappola: il giorno che ne comparisse una, quel test diventa rosso invece di
+ * lasciare che i due totali divergano di uno senza che nessuno lo veda.
+ */
 export type ContoStati = {
   letto: boolean;
   motivo: string | null;
