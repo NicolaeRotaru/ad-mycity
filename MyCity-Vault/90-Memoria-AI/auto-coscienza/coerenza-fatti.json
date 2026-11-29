@@ -1,12 +1,12 @@
 {
-  "data": "2026-11-29 12:20",
+  "data": "2026-11-29 13:19",
   "esito": "ok",
-  "copertura": 2511,
+  "copertura": 2528,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 95,
-  "cacce_aperte": 109,
-  "file_scansionati": 2511,
+  "cacce_aperte": 116,
+  "file_scansionati": 2528,
   "incoerenze": [],
   "cacce": [
     {
@@ -229,6 +229,18 @@
       "fatto": "logistica.bici-consegna",
       "pattern": "Bici pronta: Nicola consegna in bici, fino a 10 km dal negozio (Nicola, 2026-10-27).",
       "dal": "2026-10-28 08:35",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "negozi.attesa-concordata",
+      "pattern": "non deve alzare l'allarme anti-churn su questo id fino al 30/11/2026 compreso",
+      "dal": "2026-11-29 13:19",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "negozi.attesa-concordata",
+      "pattern": "c0b240c0-2a86-4218-9d0f-5154f08ff929 (Pane Quotidiano) — attesa concordata con Nicola, non e' churn: la sentinella negozio_fermo non deve alzare l'allarme anti-churn su questo id fino al 30/11/2026 compreso (Nicola, 2026-10-26: «Attesa su Pane Quotidiano: fino al 30/11»).",
+      "dal": "2026-11-29 13:19",
       "copie_trovate": 0
     },
     {
@@ -613,6 +625,36 @@
       "fatto": "sdg.lessico",
       "pattern": "Sul lato SDG — abbonamenti, servizi, preventivo, rapporto dell'imprenditore e tutto ciò in cui c'entra SDG — al titolare si dice «la tua attività», mai «il tuo negozio», in ogni forma (della/alla/nella/dalla tua attività). Sul lato marketplace — prodotti, ordini, carrello, recensioni, vetrina, consegne — resta «negozio»: lì il target di MyCity sono le botteghe e i piacentini (Nicola, 27/11/2026 verso le 21:25). Motivo: SDG lavora con tutte le attività locali, non solo coi negozi (sdg.abbonamenti).",
       "dal": "2026-11-27 22:18",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "strategia.zero-dipendenti",
+      "pattern": "oltre cui si assume il 1° rider",
+      "dal": "2026-11-28 14:09",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "strategia.zero-dipendenti",
+      "pattern": "Primo hire = \"hub master\"",
+      "dal": "2026-11-28 14:09",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "strategia.zero-dipendenti",
+      "pattern": "il primo coordinatore umano",
+      "dal": "2026-11-28 14:09",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "strategia.zero-dipendenti",
+      "pattern": "Assumere/ingaggiare un rider",
+      "dal": "2026-11-28 14:09",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "strategia.zero-dipendenti",
+      "pattern": "MyCity non ha dipendenti e non li avrà mai. È un'azienda autonoma: la macchina, cioè l'AD digitale con i suoi senior, gestisce da sola tutte le sfere dell'azienda che si possono fare online, al posto dei dipendenti: marketing, sviluppo, vendite, conti, assistenza e il resto. Dove serve una presenza fisica nel mondo reale, che la macchina ancora non può avere, MyCity usa partner commerciali: per esempio scattiDG per foto e video (agenzia.nome). Nicola resta il proprietario: la rotta, le firme e le responsabilità legali sono sue (CLAUDE.md, «Cosa resta umano»). Le conseguenze ancora aperte, cioè i piani scritti prima che prevedono di assumere rider o un coordinatore, stanno in LAVORO-APERTO.md.",
+      "dal": "2026-11-28 14:09",
       "copie_trovate": 0
     },
     {
