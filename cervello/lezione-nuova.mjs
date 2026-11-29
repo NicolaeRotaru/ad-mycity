@@ -65,6 +65,20 @@ export function formaId(giorno, n) {
  *  ③ se l'elenco non è una lista, NON si conia: `L-…-01` su una lettura fallita sarebbe il numero
  *     più sbagliato possibile, perché è esattamente quello che esiste già.
  */
+/**
+ * Il numero di un id, letto in UN posto solo e con una regola stretta: solo cifre, e un intero sicuro.
+ * «1e3», «0x10», « 7 », «» e un suffisso non numerico non sono numeri: tornano null e non spostano
+ * la numerazione. `Number()` li accettava tutti (1e3 → 1000).
+ */
+export function numeroDiId(id, prefisso) {
+  const s = String(id ?? "");
+  if (!s.startsWith(prefisso)) return null;
+  const coda = s.slice(prefisso.length);
+  if (!/^\d+$/.test(coda)) return null;
+  const n = Number(coda);
+  return Number.isSafeInteger(n) ? n : null;
+}
+
 export function coniaId(lezioni, giorno) {
   if (!Array.isArray(lezioni)) {
     return { id: null, motivo: "non mi è arrivato un elenco di lezioni: non conio un numero al buio" };
@@ -77,13 +91,18 @@ export function coniaId(lezioni, giorno) {
   const prefisso = `L-${anno}-${mese}${dì}-`;
   let massimo = 0;
   for (const id of presi) {
-    if (!id.startsWith(prefisso)) continue;
-    const n = Number(id.slice(prefisso.length));
+    const n = numeroDiId(id, prefisso);
     if (Number.isFinite(n) && n > massimo) massimo = n;
   }
   let n = massimo + 1;
   let id = formaId(giorno, n);
-  while (presi.has(id)) id = formaId(giorno, ++n);
+  // La seconda rete è raggiungibile (provato): un id di sole cifre OLTRE l'intero sicuro (…992) non entra nel
+  // massimo ma può coincidere con max+1. Oltre il tetto dei numeri esatti il +1 non sale più: non si conia.
+  while (presi.has(id)) {
+    n += 1;
+    if (!Number.isSafeInteger(n)) return { id: null, motivo: "i numeri del giorno hanno superato il tetto degli interi esatti: non conio un id al buio" };
+    id = formaId(giorno, n);
+  }
   return { id, motivo: null };
 }
 
