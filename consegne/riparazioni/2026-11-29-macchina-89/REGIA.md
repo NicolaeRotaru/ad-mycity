@@ -1,5 +1,5 @@
 ---
-data: 2026-11-29 13:50
+data: 2026-11-29 13:52
 tipo: quaderno della regia
 campagna: 2026-11-29-macchina-89
 ---
@@ -7,7 +7,7 @@ campagna: 2026-11-29-macchina-89
 # Regia · riparazione dei difetti della macchina (89 voci)
 
 In breve: sei sessioni riparano 81 difetti della macchina, la regia ne tiene 8 sui file di Nicola.
-R04-R06 lavorano senza ultracode dalle 13:33. R01-R03 ripartono con ultracode dalle 13:44.
+R04-R06 lavorano senza ultracode dalle 13:33. R01-R03 sono riaperte alle 13:46 e aspettano l'ultracode per partire.
 
 ## In parole semplici
 La campagna chiude i difetti della macchina che si possono riparare senza una prova umana: sono 89.
@@ -46,7 +46,7 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - Lotti da 12-16 voci, anche nei giri di correzione.
 - Ultracode solo con un grave o un tocco a soldi, dati o permessi.
 - Niente id di altre voci nei messaggi di commit.
-- La regia passa la mano a 250 mila token: legge il suo `get_session` a ogni risveglio.
+- La regia passa la mano a 350 mila token, non 250: Nicola, «S B» verso le 13:50. Legge il suo `get_session` a ogni risveglio.
 - Chi ripara non collauda. Un collaudatore ogni 3 riparatori. Un controllore per onda, più uno finale.
 - A fine giro la riga in `cervello/riparazione/misure.json`.
 
@@ -59,19 +59,21 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - R01-R03 con ultracode (A): circa 18 $ a chiusa, campagna circa 310 $. È la scelta di Nicola: il tetto nuovo è questo.
 - R01-R03 senza ultracode (B): circa 11 $ a chiusa, campagna circa 225 $. Consiglio B.
 
-## Stato (2026-11-29 13:50, regia terza)
+## Stato (2026-11-29 13:52, regia terza)
 - Regia terza: `session_015BmpnVy2qqpgEwrJcbggU9`, in `sessioni.json`. La seconda è in `regista_seconda`.
 - Piani di R04, R05 e R06 approvati dalla seconda alle 13:33. Tutte e tre scrivono a me.
 - R05: rosso alle 13:44, aveva toccato `cervello/test/ondata-sito.test.mjs`, comune con R02. Lo rimette com'era.
 - R05-002 diventa serve_file_altrui: la modifica al test vecchio la applico io all'unione.
 - 13:37, Nicola all'AD: «ho sbagliato: R A». R01-R03 con ultracode, tetto 310 $.
-- La seconda ha archiviato le vecchie R01-R03 (niente spinto) e aperto «R01 secondo», «R02 secondo» e «R03 secondo».
-- Gli id nuovi me li manda lei. Poi controllo ultracode e lo confermo all'AD.
+- La seconda ha archiviato le vecchie R01-R03: 4,93 $ spesi, niente spinto. Alle 13:46 ha aperto le «secondo», id in `sessioni.json`.
+- Ultracode è spento: `create_session` dal 29/11 rifiuta un prompt che comincia con «/». Lo accende Nicola dall'app.
+- Il loro compito sta nel prompt di sistema. Il via: prima riga «ruolo-freno: riparatore-gravi», poi «Via. Lavori con ultracode…».
+- A R03 secondo va il piano della R03 vecchia, già letto: due deroghe approvate (due sensori di soldi in un lotto, revisori per lotto).
 - PR #1149 abbonata alla regia terza. La sorveglianza muta gira in sottofondo, con un giro di riserva alle 14:16.
 - L'avviso al 70% del tetto di R04, R05 e R06 (17,5 $ su 25) lo tengo io: le figlie non vedono il loro costo.
 
 ## Cosa resta
-1. Gli id di R01-R03 secondo in `sessioni.json`, controllo di ultracode, riga all'AD. Poi i loro piani contro le schede.
+1. Quando l'AD dice che l'ultracode è acceso: get_session di ognuna, il via, la riga all'AD. Poi i piani di R01 e R02 contro le schede.
 2. R03-015 è già riparata: nel referto di R03 deve uscire come tale, col comando di `gia-riparate.json`.
 3. A ogni giro: `sorveglia.sh`, list_sessions per le figlie ferme, costo delle figlie con get_session.
 4. F2: K01 per R04-R06, K02 per R01-R03. F3 unione, con la modifica di R05-002 al test comune, controllore C01, FERMATA 2 all'AD.

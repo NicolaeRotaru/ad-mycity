@@ -6,25 +6,31 @@
   "sha_regista": "a536f27648b44711fa7917f874720ba856a854e9",
   "sessioni": {
     "R01": {
-      "id": "session_015BmpnWhk7qVabw6hWJjUVB",
+      "id": "session_015BmpnZXATajfN6TB6MsPDh",
+      "titolo": "R01 secondo",
       "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m01",
       "onda": 1,
-      "ultracode": false,
-      "aperta": "2026-11-29 13:39"
+      "ultracode": "in attesa: lo accende Nicola dall app",
+      "aperta": "2026-11-29 13:46",
+      "via": null
     },
     "R02": {
-      "id": "session_015BmpnWFBSYcc44j2bv1cRz",
+      "id": "session_015BmpnXnY8Ba2oTu4aWhVQ6",
+      "titolo": "R02 secondo",
       "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m02",
       "onda": 1,
-      "ultracode": false,
-      "aperta": "2026-11-29 13:39"
+      "ultracode": "in attesa: lo accende Nicola dall app",
+      "aperta": "2026-11-29 13:46",
+      "via": null
     },
     "R03": {
-      "id": "session_015BmpnV6hSAXBSQTugo5S8h",
+      "id": "session_015BmpnV8mhgA9YRYqxyZHjS",
+      "titolo": "R03 secondo",
       "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m03",
       "onda": 1,
-      "ultracode": false,
-      "aperta": "2026-11-29 13:39"
+      "ultracode": "in attesa: lo accende Nicola dall app",
+      "aperta": "2026-11-29 13:46",
+      "via": null
     },
     "R04": {
       "id": "session_015BmpnXQL8i8EkQdxJ5kZ3E",
@@ -59,5 +65,30 @@
       "quando": "2026-11-29 13:35",
       "fonte": "AD, session_015BmpnWFwbHRBXuK9B7HRYz"
     }
-  }
+  },
+  "archiviate": {
+    "R01": {
+      "id": "session_015BmpnWhk7qVabw6hWJjUVB",
+      "aperta": "2026-11-29 13:39",
+      "archiviata": "2026-11-29 13:44",
+      "spesa_usd": 1.69,
+      "perche": "aperta senza ultracode prima che arrivasse la correzione «R A»; niente spinto"
+    },
+    "R02": {
+      "id": "session_015BmpnWFBSYcc44j2bv1cRz",
+      "aperta": "2026-11-29 13:39",
+      "archiviata": "2026-11-29 13:44",
+      "spesa_usd": 1.49,
+      "perche": "aperta senza ultracode prima che arrivasse la correzione «R A»; niente spinto"
+    },
+    "R03": {
+      "id": "session_015BmpnV6hSAXBSQTugo5S8h",
+      "aperta": "2026-11-29 13:39",
+      "archiviata": "2026-11-29 13:44",
+      "spesa_usd": 1.75,
+      "perche": "aperta senza ultracode prima che arrivasse la correzione «R A»; niente spinto"
+    }
+  },
+  "passaggio_regia_token": 350000,
+  "passaggio_regia_fonte": "Nicola «S B», 2026-11-29 verso le 13:50, riportato dall AD"
 }
