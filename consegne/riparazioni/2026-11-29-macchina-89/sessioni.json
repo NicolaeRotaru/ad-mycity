@@ -1,5 +1,6 @@
 {
-  "regista": "session_015BmpnYsjSbbP5L66ykh6mh",
+  "regista": "session_015BmpnZUoagRpPrWvL7Xz5S",
+  "regista_quinta": "session_015BmpnYsjSbbP5L66ykh6mh",
   "regista_quarta": "session_015BmpnYNHsyF4xxPNZXbCjd",
   "regista_terza": "session_015BmpnVy2qqpgEwrJcbggU9",
   "regista_seconda": "session_015BmpnZ2Mr5a2nTTZ8znMDV",
@@ -256,6 +257,7 @@
   "passaggio_quinta": {
     "quando": "2026-11-29 16:20",
     "token": 318479,
-    "costo_usd": 8.03
+    "costo_usd": 8.03,
+    "a": "session_015BmpnZUoagRpPrWvL7Xz5S"
   }
 }
