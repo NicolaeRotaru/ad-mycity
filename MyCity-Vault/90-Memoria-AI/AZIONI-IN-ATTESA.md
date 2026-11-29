@@ -31,6 +31,27 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #278 — Dai ai siti dei clienti il loro indirizzo nome.vercel.app · ⏳ accodata 2026-11-29 15:55 · @ad
+
+**In parole semplici.** Hai scelto alle 15:10 che ogni cliente abbia un indirizzo tutto suo, per esempio raquel-cafe.vercel.app. Il codice è pronto e collaudato da due collaudatori diversi: tutti e due dicono che regge. Quando il sito di un cliente è pronto, il marketplace aggiunge il suo indirizzo al progetto su Vercel. A quell'indirizzo si vede solo il sito del cliente, e Google lo può mostrare. In più un lavoro automatico ogni 10 minuti raccoglie i siti finiti: prima andavano online solo quando aprivi «Ordini di SDG».
+
+**Cosa cambia per te.** Il titolare vede e manda ai clienti l'indirizzo nuovo. Le attività di prova (il nome comincia con «PROVA») restano all'indirizzo vecchio, nascosto a Google. Oggi l'unico sito pronto è «PROVA - Raquel Cafè», quindi per adesso nessun sito prende l'indirizzo: il primo sarà il primo cliente vero.
+
+**Cosa devi fare tu, in quest'ordine.**
+1. Su Vercel: la tua foto in alto a destra → Account Settings → Tokens → Create. Nome «siti dei clienti», Scope «nicolaerotaru's projects», scadenza 1 anno.
+2. Nel progetto mycity: Settings → Environment Variables → Add. Nome `SITI_VERCEL_TOKEN`, ambiente solo Production, spunta Sensitive. La chiave non va mai in chat.
+3. «Migrazioni a mano» con la 999zh.
+4. Unisci la richiesta mycity numero 390.
+
+**Cosa non ho verificato.** Non ho mai chiamato Vercel davvero. Si vedrà al primo cliente vero se Vercel accetta un nome .vercel.app scelto da noi e se l'indirizzo è aperto a tutti. Se rifiuta, il lavoro automatico diventa rosso e lo scrive: non si rompe niente. La chiave apre tutti i progetti del tuo account Vercel, non uno solo.
+
+Cosa cambia: ogni cliente vero che accetta ha il sito online da solo, al suo indirizzo nome.vercel.app, entro 10 minuti da quando l'AD finisce i testi (appena i lavori automatici sono accesi).
+Se va bene: al primo cliente vero controllo che il suo indirizzo risponda, poi si passa al dominio vero per chi lo vuole.
+
+Dettagli: https://github.com/NicolaeRotaru/mycity/pull/390 — `lib/agenzia/sito-finito/dominio.ts`, `indirizzo-vercel.ts`, `portiere.ts`, `app/sito-del-dominio/`, `app/api/cron/siti-dei-clienti/`, migrazione `999zh`. Il lavoro automatico rispetta il fermo `LAVORI_A_ORARIO`: finché è spento, l'indirizzo arriva aprendo «Ordini di SDG», un sito per volta. Storia in DECISIONI 2026-11-29 15:55.
+
+---
+
 ### 🔴 #277 — Unisci il sito che va online da solo · ⏳ accodata 2026-11-28 14:55 · ✅ FATTO 2026-11-28 15:12 · @ad
 
 **Stato:** ✅ FATTO. La mycity#379 è unita alle 15:12, sul sì di Nicola dato alla sessione che unisce le richieste. Alle 15:16 il sito di Raquel Cafè rispondeva online, senza nessun «da confermare».

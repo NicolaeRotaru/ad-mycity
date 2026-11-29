@@ -1954,3 +1954,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Dove:** NicolaeRotaru/mycity#389 (da unire, firma di Nicola).
 - **Non verificato:** da qui la rete non arriva a vercel.app e il collegamento Vercel non vede il progetto «sdg».
 - **Colore:** 🟡.
+
+## 2026-11-29 15:55 — Ogni sito di un cliente avrà il suo indirizzo nome.vercel.app
+- **Cosa:** Nicola alle 15:00 ha chiesto se il sito automatico va su Vercel da solo; alle 15:10 ha scelto «deve essere indirizzo nome.vercel.app per ogni cliente» (fra le due strade proposte: sottodominio di MyCity o nome.vercel.app). Costruito nella NicolaeRotaru/mycity#390: un progetto Vercel solo (il marketplace), un indirizzo aggiunto per ogni sito pronto, il portiere che a quell'indirizzo mostra solo il sito del cliente. Lavoro automatico nuovo `siti-dei-clienti` ogni 10 minuti, che raccoglie anche i siti finiti dall'AD.
+- **Scelte dell'AD:** la chiave sta nel progetto mycity su Vercel e non sul server della macchina, come avevo detto prima: il sito diventa pronto dentro il marketplace, e lì ci sono già chiavi più delicate (database, pagamenti). I nomi si provano in tre forme. Le attività di prova («PROVA …») non prendono mai un indirizzo pubblico: l'unico sito pronto, «PROVA - Raquel Cafè», avrebbe preso raquel-cafe.vercel.app col nome di un bar vero che non è cliente. Sul suo indirizzo il sito si può indicizzare; il provvisorio resta noindex.
+- **Collaudo:** due collaudatori diversi (lente «nasce rotto?» e lente «sa diventare rosso?»), tutti e due «regge». I loro minori sono chiusi nel ramo: tempi dentro i 30 secondi della pagina, coda che non si intasa, errori col motivo giusto, allarme su «nessun nome libero».
+- **Tocca a Nicola:** card #278 (chiave, migrazione 999zh, unione).
+- **Colore:** 🔴 per la chiave e il rilascio, che sono di Nicola; il codice nel ramo è 🟡.
