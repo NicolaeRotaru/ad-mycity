@@ -27,7 +27,7 @@
 //
 // Lo scheduler NON tocca mai mycity-live: agisce solo su canali esterni via i publisher.
 
-import { readFileSync, writeFileSync, appendFileSync, mkdirSync, existsSync, renameSync, unlinkSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync, existsSync, renameSync, unlinkSync, linkSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
@@ -221,7 +221,7 @@ export function salvaCalendario(voci, percorso = CALENDARIO) {
     for (const v of dati.voci) {
       const agg = voci.find((x) => x.id === v.id);
       if (!agg) continue;
-      for (const k of ["stato", "pubblicatoIl", "storico", "accodata", "accodataIl", "accodataPer"]) {
+      for (const k of ["stato", "pubblicatoIl", "storico", "accodata", "accodataIl", "accodataPer", "inInvioIl", "incertaIl"]) {
         if (agg[k] !== undefined) v[k] = agg[k];
       }
     }
@@ -234,27 +234,79 @@ export function salvaCalendario(voci, percorso = CALENDARIO) {
 }
 
 // Lock di file all'avvio dello scheduler: due giri insieme pubblicherebbero due volte.
-// Un lock lasciato da un processo morto (pid non più vivo) si riprende.
-export function prendiLock(percorso) {
-  const scrivi = () => writeFileSync(percorso, String(process.pid), { flag: "wx" });
+//  · il lock nasce GIÀ PIENO (file temporaneo + link): non c'è un istante in cui esiste ed è vuoto,
+//    quindi un lock vuoto non si legge «pid 0» e non si ruba a chi lo sta ancora scrivendo;
+//  · dentro c'è il pid e l'ora di avvio: un pid vivo ma con un lock più vecchio di un giro possibile
+//    è un pid RIUSATO da un altro processo, e non blocca più il giro per sempre;
+//  · un lock morto si riprende UNO ALLA VOLTA (un secondo file `.furto` creato in esclusiva): due
+//    giri che lo trovano morto insieme non entrano tutti e due.
+export const LOCK_GIOVANE_MS = 60_000; // vuoto o illeggibile più giovane di così: qualcuno lo sta scrivendo
+export const LOCK_VECCHIO_MS = 2 * 60 * 60_000; // un giro non dura due ore (15 s di timeout per voce)
+
+function pidVivo(pid) {
+  if (!(pid > 0)) return false;
+  try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; }
+}
+
+function leggiLock(percorso) {
+  const mtime = statSync(percorso).mtimeMs;
+  const testo = String(readFileSync(percorso, "utf8")).trim();
+  let pid = 0, avviato = null;
   try {
-    scrivi();
+    const j = JSON.parse(testo);
+    if (j && typeof j === "object") { pid = Number(j.pid) || 0; avviato = j.avviato || null; } else pid = Number(j) || 0;
+  } catch {
+    pid = Number(testo) || 0;
+  }
+  const nato = Date.parse(avviato || "") || mtime;
+  return { testo, pid, eta: Date.now() - nato };
+}
+
+function creaPieno(percorso) {
+  const tmp = `${percorso}.${process.pid}.tmp`;
+  writeFileSync(tmp, JSON.stringify({ pid: process.pid, avviato: new Date().toISOString() }));
+  try { linkSync(tmp, percorso); } finally { try { unlinkSync(tmp); } catch { /* già tolto */ } }
+}
+
+export function prendiLock(percorso) {
+  try {
+    creaPieno(percorso);
     return { ok: true };
   } catch (e) {
     if (e.code !== "EEXIST") return { ok: false, motivo: `lock non scrivibile: ${e.message}` };
   }
-  const pid = Number(String(readFileSync(percorso, "utf8")).trim());
-  let vivo = false;
-  if (pid > 0) {
-    try { process.kill(pid, 0); vivo = true; } catch (e) { vivo = e.code === "EPERM"; }
-  }
-  if (vivo) return { ok: false, motivo: `un altro giro è già in corso (pid ${pid}, lock ${percorso})` };
+  let l;
   try {
-    unlinkSync(percorso);
-    scrivi();
+    l = leggiLock(percorso);
+  } catch (e) {
+    return { ok: false, motivo: `lock presente ma illeggibile (${e.code || e.message}): non parto` };
+  }
+  if (!l.pid && l.eta < LOCK_GIOVANE_MS) return { ok: false, motivo: `un altro giro sta prendendo il lock (vuoto da ${Math.round(l.eta / 1000)} s, lock ${percorso})` };
+  if (l.pid && pidVivo(l.pid) && l.eta < LOCK_VECCHIO_MS) return { ok: false, motivo: `un altro giro è già in corso (pid ${l.pid}, lock ${percorso})` };
+
+  // Morto, vuoto da troppo, o più vecchio di qualunque giro: si riprende, ma uno alla volta.
+  const furto = `${percorso}.furto`;
+  try {
+    writeFileSync(furto, String(process.pid), { flag: "wx" });
+  } catch (e) {
+    if (e.code !== "EEXIST") return { ok: false, motivo: `lock non ripreso: ${e.message}` };
+    let vecchio = false;
+    try { vecchio = Date.now() - statSync(furto).mtimeMs > LOCK_GIOVANE_MS; } catch { /* sparito */ }
+    if (vecchio) { try { unlinkSync(furto); } catch { /* già tolto */ } }
+    return { ok: false, motivo: `un altro giro sta riprendendo il lock (${furto})` };
+  }
+  try {
+    let ancora = null;
+    try { ancora = leggiLock(percorso).testo; } catch (e) { if (e.code !== "ENOENT") throw e; }
+    // Nel frattempo un altro giro l'ha ripreso (o rilasciato e ripreso): non è più quello morto.
+    if (ancora !== null && ancora !== l.testo) return { ok: false, motivo: `il lock è stato ripreso da un altro giro (${percorso})` };
+    if (ancora !== null) unlinkSync(percorso);
+    creaPieno(percorso);
     return { ok: true };
   } catch (e) {
     return { ok: false, motivo: `lock non ripreso: ${e.message}` };
+  } finally {
+    try { unlinkSync(furto); } catch { /* già tolto */ }
   }
 }
 
@@ -321,10 +373,25 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
   // L'accodamento scrive nella coda di QUESTO giro (quella vera, o quella temporanea di una prova).
   const accoda = (v, motivo) => accodaIn(coda, v, motivo);
   const voci = caricaCalendario(calendario);
+  // Una voce rimasta «in invio» (il giro prima è morto fra il segno e l'esito, o non ha potuto salvare
+  // l'esito): forse è uscita, forse no. Non si ripubblica: va a Nicola come esito incerto, una volta.
+  let incerte = 0;
+  const segnaIncerta = (v, motivo) => {
+    if (!accoda(v, `ESITO INCERTO — ${motivo} Controlla sul canale se è uscita prima di ripubblicarla.`)) return false;
+    v.stato = "incerto";
+    v.incertaIl = new Date().toISOString();
+    salvaCalendario([v], calendario);
+    incerte++;
+    return true;
+  };
+  for (const v of voci.filter((x) => x.stato === "in_invio")) {
+    segnaIncerta(v, "il giro prima si è fermato dopo il segno «in invio» e prima di salvare l'esito.");
+    console.log(`❓ ${v.id} (${v.canale}) era rimasta «in invio»: non la rimando, va a Nicola come esito incerto.`);
+  }
   const daFare = voci.filter((v) => inScadenza(v, tutto));
   if (!daFare.length) {
     console.log(`Nessuna voce in scadenza (oggi ${oggiISO()}). Tutto a posto.`);
-    return { partito: true, pubblicate: 0, accodate: 0, daAccodare: 0, giaInCoda: 0, saltate: 0, bloccate: 0, errori: 0 };
+    return { partito: true, pubblicate: 0, accodate: 0, daAccodare: 0, giaInCoda: 0, saltate: 0, bloccate: 0, errori: 0, incerte };
   }
   console.log(`🛰️  Autopilot: ${daFare.length} voci da processare — ${LIVE ? "LIVE" : "DRY-RUN"}\n`);
 
@@ -380,10 +447,32 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
       }
     }
 
+    // IL SEGNO «IN INVIO», PRIMA del publisher e solo quando parte davvero: se il processo muore
+    // durante l'invio, o l'esito non si salva, sul disco resta «in invio» e il giro dopo NON la
+    // ripubblica (va a Nicola come esito incerto). Meglio un dubbio a Nicola che un post doppio.
+    const statoPrima = voce.stato;
+    let segnata = false;
+    if (modo) {
+      voce.stato = "in_invio";
+      voce.inInvioIl = new Date().toISOString();
+      if (!salvaCalendario([voce], calendario)) {
+        voce.stato = statoPrima;
+        console.error(`‼️ ${voce.id}: non riesco a salvare il segno «in invio» → non la mando e mi fermo, per non rischiare un doppio post.`);
+        break;
+      }
+      segnata = true;
+    }
+    const rimetti = () => {
+      if (!segnata) return;
+      voce.stato = statoPrima;
+      salvaCalendario([voce], calendario);
+    };
+
     // Esegue il publisher (in dry-run stampa solo cosa farebbe). Il controllo d'onestà e la
     // cattura degli errori stanno dentro eseguiPublisher.
     const r = await eseguiPublisher(pub, voce, { live: modo, log: console.log });
     if (r.bloccata) {
+      rimetti(); // l'onestà l'ha fermata prima del publisher: non è uscito niente
       daAccodare++;
       const ok = accoda(voce, r.motivo);
       console.log(`📝 ${voce.id} (${voce.canale}) NON parte: ${r.motivo} → ACCODATO col motivo${ok ? "" : " (coda non scrivibile)"}.`);
@@ -398,6 +487,15 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
     if (r.stato === "errore") {
       errori++;
       console.log(`❌ ${voce.id} (${voce.canale}) errore del publisher: ${r.dettaglio}`);
+    }
+    // Un errore DOPO il segno è un esito incerto (un timeout può arrivare quando il server ha già
+    // accettato): non si riprova da soli, va a Nicola. Ogni altro esito senza invio rimette la voce.
+    if (segnata && r.stato === "errore") {
+      if (!segnaIncerta(voce, `il publisher ha risposto «errore» (${r.dettaglio || "senza dettaglio"}): può essere uscita lo stesso.`)) {
+        console.error(`‼️ ${voce.id}: esito incerto e coda non scrivibile: sul disco resta «in invio», il giro dopo riprova ad avvisare Nicola.`);
+      }
+    } else if (segnata && r.stato !== "inviato") {
+      rimetti();
     }
     logga({ id: voce.id, canale: voce.canale, colore: voce.colore, colore_effettivo: effettivo, live: modo, ...r });
 
@@ -414,15 +512,15 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
       voce.pubblicatoIl = new Date().toISOString();
       // SUBITO su disco, voce per voce: se il processo muore dopo, quelle già uscite non si rimandano.
       if (!salvaCalendario([voce], calendario)) {
-        console.error(`‼️ ${voce.id} è uscita ma il calendario non si salva: mi fermo per non rimandarla.`);
+        console.error(`‼️ ${voce.id} è uscita ma l'esito non si salva: sul disco resta «in invio», quindi il giro dopo non la rimanda (va a Nicola come esito incerto). Mi fermo qui.`);
         break;
       }
     }
   }
 
-  console.log(`\n✅ Fatto. ${LIVE ? `pubblicate: ${pubblicate} · bloccate dal consenso: ${bloccate} · ` : ""}non verdi da accodare: ${daAccodare} · accodate ora: ${accodate} · già in coda: ${giaInCoda} · errori: ${errori} · saltate: ${saltate}`);
+  console.log(`\n✅ Fatto. ${LIVE ? `pubblicate: ${pubblicate} · bloccate dal consenso: ${bloccate} · ` : ""}non verdi da accodare: ${daAccodare} · accodate ora: ${accodate} · già in coda: ${giaInCoda} · errori: ${errori} · esiti incerti a Nicola: ${incerte} · saltate: ${saltate}`);
   console.log(`   log: creativi/output/autopilot-log.jsonl${!LIVE ? "  (DRY-RUN: niente e' partito davvero, ma le proposte sono in coda)" : ""}`);
-  return { partito: true, pubblicate, accodate, daAccodare, giaInCoda, saltate, bloccate, errori };
+  return { partito: true, pubblicate, accodate, daAccodare, giaInCoda, saltate, bloccate, errori, incerte };
 }
 
 // Il CLI parte solo se questo file è LANCIATO, non quando lo importa un test (che deve poter

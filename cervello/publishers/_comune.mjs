@@ -47,8 +47,10 @@ export async function postJSON(url, headers, body, { fetchFn = fetch, timeoutMs 
   if (pausa.bloccante) {
     return { ok: false, status: 0, bloccato: true, text: `cancello: ${pausa.motivo}` };
   }
-  // Un errore di rete o un server che non risponde diventano un esito («non è partito, ed ecco perché»),
-  // non un'eccezione che uccide il giro né una richiesta appesa per sempre.
+  // Un errore di rete o un server che non risponde diventano un esito, non un'eccezione che uccide il
+  // giro né una richiesta appesa per sempre. Attenzione: un timeout NON vuol dire «non è partito» (il
+  // server può aver già accettato): per questo l'autopilota tratta l'errore dopo il segno «in invio»
+  // come esito incerto, da far vedere a Nicola, e non lo riprova da solo.
   try {
     const r = await fetchConTimeout(url, { method: "POST", headers, body: JSON.stringify(body) }, { fetchFn, timeoutMs });
     return { ok: r.ok, status: r.status, text: (await r.text()).slice(0, 300) };

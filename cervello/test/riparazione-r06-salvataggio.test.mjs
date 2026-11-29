@@ -47,14 +47,17 @@ test("la 1ª voce esce, la 2ª fa lanciare il publisher: la 1ª è già salvata 
   assert.equal(statoSulDiscoMentreEsceLaSeconda, "pubblicato", "la 1ª era già salvata prima che la 2ª partisse");
   const dopo = leggi(calendario);
   assert.equal(dopo.uno.stato, "pubblicato");
-  assert.equal(dopo.due.stato, "programmato", "la voce andata in errore non è marcata pubblicata");
+  // Secondo giro (approvato dalla regia): un errore DOPO il segno «in invio» è un esito incerto, non
+  // si riprova da soli. La voce non è pubblicata né rimandata: è in coda per Nicola.
+  assert.equal(dopo.due.stato, "incerto", "la voce andata in errore non è marcata pubblicata, ed è a Nicola");
+  assert.match(readFileSync(coda, "utf8"), /ESITO INCERTO/);
   assert.equal(dopo.tre.stato, "pubblicato", "il giro prosegue dopo l'errore");
   const log = readFileSync(join(dir, "log", "autopilot-log.jsonl"), "utf8");
   assert.match(log, /"id":"due"[^\n]*"stato":"errore"/, "l'errore è registrato come esito");
 
   viste.length = 0;
   await passaggio(true, opz);
-  assert.deepEqual(viste, ["due"], "al giro dopo si riprova solo quella che non era uscita");
+  assert.deepEqual(viste, [], "al giro dopo non riparte niente: le uscite restano uscite, l'incerta aspetta Nicola");
 });
 
 test("con il lock preso un secondo avvio non parte; a giro finito il lock non resta", async () => {
