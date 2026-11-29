@@ -19,9 +19,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { delimiter, dirname, join } from "node:path";
+import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -127,13 +127,38 @@ test("albero pulito: niente stash e il codice si riallinea (il freno non blocca 
   assert.equal(spawnSync("git", ["stash", "list"], { cwd: s.app, encoding: "utf8", env: s.env }).stdout.trim(), "");
 });
 
-test("senza node la decisione non c'è: vale il caso prudente, e la memoria si mette da parte lo stesso", (t) => {
-  const senzaNode = (process.env.PATH || "").split(delimiter).filter((d) => d && !existsSync(join(d, "node")));
-  if (senzaNode.length === (process.env.PATH || "").split(delimiter).filter(Boolean).length) return t.skip("node non sta nel PATH: niente da togliere");
+/** Una cartella di comandi finta: i link ai programmi veri che il blocco usa, e `node` solo se richiesto. */
+function cartellaComandi({ conNode }) {
+  const dir = mkdtempSync(join(tmpdir(), "r04-bin-"));
+  const dove = (nome) => {
+    const r = spawnSync("bash", ["-c", `command -v ${nome}`], { encoding: "utf8" });
+    return r.status === 0 ? r.stdout.trim().split("\n")[0] : null;
+  };
+  for (const nome of ["git", "date", "sh", "bash", "cat", "sed", "env"]) {
+    const vero = dove(nome);
+    if (vero && isAbsolute(vero)) symlinkSync(vero, join(dir, nome));
+  }
+  if (conNode) symlinkSync(process.execPath, join(dir, "node"));
+  return dir;
+}
+
+test("senza node la decisione non c'è: vale il caso prudente, e la memoria si mette da parte lo stesso", () => {
+  const senza = cartellaComandi({ conNode: false });
+  assert.ok(!existsSync(join(senza, "node")), "la cartella finta non deve avere node");
+  assert.ok(existsSync(join(senza, "git")), "la cartella finta deve avere git");
   const s = preparaServer();
-  const r = riallinea(s, { PATH: senzaNode.join(delimiter) });
+  const r = riallinea(s, { PATH: senza });
   assert.equal(r.status, 0, r.stderr);
   assert.equal(ritrova(s.app, s.env, "MyCity-Vault/STATO.md"), SPORCO, `senza node la modifica è sparita\n${r.stderr}`);
+  assert.equal(readFileSync(join(s.app, "codice.txt"), "utf8"), "c2\n");
+});
+
+test("con node nel PATH finto il riallineamento regge uguale (la cartella finta basta al blocco)", () => {
+  const con = cartellaComandi({ conNode: true });
+  const s = preparaServer();
+  const r = riallinea(s, { PATH: con });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(ritrova(s.app, s.env, "MyCity-Vault/STATO.md"), SPORCO, `con node la modifica è sparita\n${r.stderr}`);
   assert.equal(readFileSync(join(s.app, "codice.txt"), "utf8"), "c2\n");
 });
 
