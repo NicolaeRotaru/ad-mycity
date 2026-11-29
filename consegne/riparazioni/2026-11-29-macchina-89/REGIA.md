@@ -1,5 +1,5 @@
 ---
-data: 2026-11-29 13:25
+data: 2026-11-29 13:30
 tipo: quaderno della regia
 campagna: 2026-11-29-macchina-89
 ---
@@ -49,7 +49,16 @@ campagna: 2026-11-29-macchina-89
 - R01-R03 senza ultracode: circa 130 $, circa 11 $ a chiusa; campagna circa 225 $, dentro il tetto.
 - Sopra 12 $ decide Nicola: chiesto all'AD. Intanto partono R04-R06.
 
-## Cosa resta (da qui riparte la regia)
-1. ~~F0 passi 5-6~~ fatti (regista `session_015BmpnXbfHGRgmfetKM2erg`). PR in bozza: vedi `sessioni.json`.
-2. F1: aperti R04-R06; R01-R03 aspettano la risposta di Nicola su ultracode. Poi sorveglianza, F2 collaudi (K01 per R04-R06, K02 per R01-R03), F3 unione, FERMATA 2 all'AD.
-3. Dopo l'onda 1: la corsia delle 8 voci sui file condivisi, poi il controllore finale.
+## Passaggio (2026-11-29 13:30, regia prima → regia seconda)
+- La regia prima ha passato la mano a 225 mila token: il suo pavimento era già circa 165 mila (prompt di sistema e hook d'avvio), quindi le storie qui partono alte.
+- Aperte alle 13:27 R04, R05, R06 (id in `sessioni.json`), senza ultracode, tetto 25 $ ciascuna. Il loro prompt dice di mandare il piano alla regia prima: la regia prima ha scritto loro di mandarlo alla regia seconda.
+- Il prompt delle figlie: prima riga `ruolo-freno: …`, poi «leggi cervello/riparazione/LEGGIMI-riparatore.md nel tuo deposito» (alla base è identico) e la scheda dalla sezione «Dove lavori» in giù, più le regole del giro (6 o 8 subagenti, niente Workflow, una voce per commit, niente id altrui nei commit, tetto, worktree `../regia` per `--cartella`). Copia il testo da `list_events` di R04 se serve, non rileggere le trascrizioni.
+- Chiesto all'AD (13:30): R01-R03 con ultracode (A, circa 18 $ a chiusa, campagna circa 310 $) o senza (B, circa 11 $, circa 225 $). Consiglio B. Nelle schede R01-R03 la riga `regista:` porta l'id della regia prima: nel prompt metti il tuo.
+- PR in bozza: #1149.
+
+## Cosa resta (da qui riparte la regia seconda)
+1. Il tuo id in `sessioni.json` → `regista`. Commit e push.
+2. Approva i piani di R04-R06 contro le schede (regola: gravi prima, una voce per commit, prove dove servono).
+3. Alla risposta di Nicola: apri R01-R03 (`ruolo-freno: riparatore-gravi`, tetto 35 $, 8 subagenti; con A il prompt è `/effort ultracode` e il compito arriva con send_message). Primo `send_later` di sorveglianza a 30 minuti dopo l'ultima apertura, e a 10 minuti un `list_sessions`.
+4. F2: K01 per R04-R06 (senza ultracode), K02 per R01-R03. F3 unione, controllore C01, FERMATA 2 all'AD.
+5. Dopo l'onda 1: la corsia delle 8 voci sui file condivisi (con la firma di Nicola), poi il controllore finale, la riga in `misure.json`.
