@@ -50,7 +50,9 @@
       "primo": {
         "id": "session_015BmpnXQL8i8EkQdxJ5kZ3E",
         "archiviata": "2026-11-29 15:21",
-        "perche": "342 mila token: il giro di correzione lo fa R04 secondo"
+        "perche": "342 mila token: il giro di correzione lo fa R04 secondo",
+        "costo_usd": 18.52,
+        "nota": "all archivio get_session diceva unpushed_work: il lavoro consegnato e collaudato è alla punta 7f49ef9"
       },
       "titolo": "R04 secondo",
       "giro_correzione": {
