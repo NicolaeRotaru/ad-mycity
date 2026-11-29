@@ -55,10 +55,14 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - Se Nicola torna a B, R01-R03 senza ultracode: circa 11 $ a chiusa, campagna circa 225 $.
 
 ## Stato (2026-11-29 15:30, regia quinta)
-- La quinta (session_015BmpnYsjSbbP5L66ykh6mh) ha preso la mano alle 15:20 dalla quarta (324 mila token). Le figlie e l'AD scrivono a lei.
-- R01-R03 «secondo» ferme dalle 13:46 sull'ultracode. Via pronti in `via-secondo.txt` (al posto dell'id della quarta va quello della quinta).
+- Alle 15:20 la regia quinta ha preso la mano dalla quarta, che era a 324 mila token. Le figlie e l'AD scrivono alla quinta.
+- R01-R03 «secondo» sono ferme dalle 13:46 sull'ultracode. L'AD ha portato a Nicola la proiezione: con ultracode circa 330 $, oltre il tetto di 310 $; senza, circa 245 $.
+- I via sono pronti in `via-secondo.txt`. Al posto dell'id della quarta va quello della quinta.
 - Spesa stimata alle 15:28: circa 103 $ (85,46 $ dell'AD alle 15:08, più R04 18,52, R06 22,55, K02 14,16, quarta 5,12 letti a turno chiuso). I due giri di correzione e il loro ricollaudo valgono circa 25-30 $: detto all'AD alle 15:30.
-- **La regola della campagna sulla verifica.** Un rosso di cancello-lotto fuori dal territorio di chi ripara (radiografia, riga ESITO, `.riparazione/` in allocazione-check, una diff serve_file_altrui) si scrive "rosso_dichiarato". All'unione la regia fa quei passi e rilancia il cancello sull'albero unito.
+- **La regola della campagna sulla verifica.** A volte i soli rossi di cancello-lotto stanno fuori dal territorio di chi ripara.
+  - Esempi: la radiografia, la riga ESITO, `.riparazione/` in allocazione-check, una diff serve_file_altrui.
+  - Allora chi finisce scrive `verifica.esito` "rosso_dichiarato". Mai «verde» scritto su un rosso.
+  - All'unione la regia fa quei passi e rilancia il cancello sull'albero unito. Se esce verde, il riparatore cambia l'esito con lo SHA dell'integrazione.
 - R05 (punta 138c95a): K01, 7 reggono, 2 parziali (004: la diff di stampo-check va corretta, manca la stampa delle scadute; 008: chiusa nella sostanza, la rimessa esce 2).
 - R04 (punta 7f49ef9): K02, 8 reggono, 3 rompe_altro. **R04 secondo** (session_015BmpnYF2pT72mT8Wm9GxQy) corregge 006, 007, 011: piano approvato alle 15:23.
 - R06 (punta 2a148df): K02, 4 reggono, 4 parziali (002, 003, 005, 007), 3 rompe_altro (006, 011, 012 che non compila), 008 serve_file_altrui applicabile. **R06 secondo** (session_015BmpnXugjg8pfAdcQ4R56q), aperto alle 15:27.
