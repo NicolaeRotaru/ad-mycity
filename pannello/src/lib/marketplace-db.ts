@@ -2,7 +2,7 @@
 // memoria dell'assistente. Usa Supabase/PostgREST via fetch (solo richieste GET).
 
 import { demoAttivo, metricheDemo } from "@/lib/demo";
-import { esitoErroreLettura, ultimoOrdinePerCliente, raggruppaPerCliente } from "@/lib/metriche-cabina";
+import { esitoErroreLettura, ultimoOrdinePerCliente, raggruppaPerCliente, ordiniConOraLeggibile } from "@/lib/metriche-cabina";
 
 const URL = process.env.MARKETPLACE_SUPABASE_URL;
 const KEY = process.env.MARKETPLACE_SUPABASE_KEY;
@@ -386,7 +386,8 @@ export async function getPatternOrari(): Promise<{ connected: boolean; [k: strin
   if (!marketplaceDbConnected()) return { connected: false };
   try {
     const orders = await selectRows("orders", "select=created_at,payment_status&limit=10000");
-    const validi = orders.filter((o) => o.payment_status !== "FAILED" && o.created_at);
+    // Un insieme solo per il totale e per le barre: le righe con la data illeggibile restano fuori da tutti e due.
+    const validi = ordiniConOraLeggibile(orders);
     const fmtH = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" });
     const fmtW = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Rome", weekday: "short" });
     const wmap: Record<string, number> = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
@@ -395,7 +396,6 @@ export async function getPatternOrari(): Promise<{ connected: boolean; [k: strin
     const perGiorno = new Array(7).fill(0) as number[];
     for (const o of validi) {
       const d = new Date(o.created_at);
-      if (Number.isNaN(d.getTime())) continue; // una data storta toglie la riga, non la schermata
       perOra[parseInt(fmtH.format(d), 10) % 24]++;
       const w = wmap[fmtW.format(d)];
       if (w != null) perGiorno[w]++;
