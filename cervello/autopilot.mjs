@@ -30,6 +30,7 @@
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync, existsSync, renameSync, unlinkSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { createHash } from "node:crypto";
 import { publisherPer, coloreMinimoPer, destinatarioPer, CANALI_DISPONIBILI } from "./publishers/index.mjs";
 import { pausaAttiva, destinatarioAmmesso, consensoInvio } from "./consenso-azione.mjs";
 import { conStorico, rigaDecisione, timbroMinuto } from "./traccia-decisione.mjs"; // AR-209
@@ -195,6 +196,23 @@ export function scriviAtomico(percorso, testo) {
   renameSync(tmp, percorso);
 }
 
+// L'impronta della VERSIONE di una voce: canale, colore (dichiarato ed effettivo) e tutto il testo
+// che uscirebbe. Il marchio «accodata» vale solo per l'impronta con cui è stato scritto: se la voce
+// cambia colore o testo (portata a verde, corretta dopo l'onestà) il marchio non vale più e la voce
+// si ripassa da capo, invece di restare ferma per sempre fra le «già in coda».
+export function improntaVoce(voce = {}) {
+  const parti = [voce.canale, normalizzaColore(voce.colore), coloreEffettivo(voce), voce.titolo, voce.subject, voce.testo, voce.mediaRef];
+  return createHash("sha256").update(JSON.stringify(parti.map((x) => x ?? null))).digest("hex").slice(0, 16);
+}
+export function accodataQuestaVersione(voce = {}) {
+  return voce.accodata === true && voce.accodataPer === improntaVoce(voce);
+}
+function marcaAccodata(voce) {
+  voce.accodata = true;
+  voce.accodataIl = new Date().toISOString();
+  voce.accodataPer = improntaVoce(voce);
+}
+
 // Salva SUBITO nel calendario lo stato delle voci date (pubblicata / accodata). Rilegge il file e
 // aggiorna solo quelle per id, così non perde nient'altro. true = salvato.
 export function salvaCalendario(voci, percorso = CALENDARIO) {
@@ -203,7 +221,7 @@ export function salvaCalendario(voci, percorso = CALENDARIO) {
     for (const v of dati.voci) {
       const agg = voci.find((x) => x.id === v.id);
       if (!agg) continue;
-      for (const k of ["stato", "pubblicatoIl", "storico", "accodata", "accodataIl"]) {
+      for (const k of ["stato", "pubblicatoIl", "storico", "accodata", "accodataIl", "accodataPer"]) {
         if (agg[k] !== undefined) v[k] = agg[k];
       }
     }
@@ -317,15 +335,17 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
       console.log(`⚠️  Canale sconosciuto "${voce.canale}" per ${voce.id} — salto. (disponibili: ${CANALI_DISPONIBILI.join(", ")})`);
       saltate++; continue;
     }
-    // Già accodata in un passaggio precedente: non si riscrive lo stesso blocco in coda.
-    if (voce.accodata) { giaInCoda++; continue; }
-
     // CANCELLO SEMAFORO — FAIL-CLOSED (AR-072/AR-073/AR-109): parte da solo SOLO il verde,
     // e il verde deve reggere anche dal lato del CANALE, non solo dichiararsi tale nel file-dati.
     // Giallo, rosso, colore mancante o scritto male → si accoda per la firma di Nicola, SEMPRE,
     // anche a vuoto: accodare è una proposta (reversibile), solo la pubblicazione dipende da LIVE.
     const minimo = coloreMinimoPer(voce.canale, voce);
     const effettivo = coloreEffettivo(voce);
+    // Già accodata in un passaggio precedente: si salta SOLO se è la stessa versione (stesso colore
+    // effettivo, stesso testo). Il colore si guarda prima del salto: una voce accodata gialla e poi
+    // portata a verde, o corretta dopo l'onestà, ha un'impronta nuova e torna in gioco.
+    if (accodataQuestaVersione(voce)) { giaInCoda++; continue; }
+    if (voce.accodata) { voce.accodata = false; voce.accodataPer = null; }
     const accodaNonVerde = () => {
       daAccodare++;
       const dichiarato = normalizzaColore(voce.colore);
@@ -337,8 +357,7 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
       console.log(`🚦 ${voce.id} (${voce.canale}) → ${EMOJI_A_PAROLA[effettivo]} ${effettivo}: ${perche} → ACCODATO per firma di Nicola${ok ? "" : " (coda non scrivibile)"}.`);
       logga({ id: voce.id, canale: voce.canale, colore: voce.colore, colore_minimo: minimo, colore_effettivo: effettivo, esito: "accodato-non-verde", live: LIVE });
       if (ok) {
-        voce.accodata = true;
-        voce.accodataIl = new Date().toISOString();
+        marcaAccodata(voce);
         salvaCalendario([voce], calendario);
         accodate++;
       }
@@ -370,8 +389,7 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
       console.log(`📝 ${voce.id} (${voce.canale}) NON parte: ${r.motivo} → ACCODATO col motivo${ok ? "" : " (coda non scrivibile)"}.`);
       logga({ id: voce.id, canale: voce.canale, colore_effettivo: effettivo, esito: "accodato-onesta", motivo: r.motivo, live: modo });
       if (ok) {
-        voce.accodata = true;
-        voce.accodataIl = new Date().toISOString();
+        marcaAccodata(voce);
         salvaCalendario([voce], calendario);
         accodate++;
       }
