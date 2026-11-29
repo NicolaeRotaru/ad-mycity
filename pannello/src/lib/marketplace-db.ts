@@ -2,7 +2,7 @@
 // memoria dell'assistente. Usa Supabase/PostgREST via fetch (solo richieste GET).
 
 import { demoAttivo, metricheDemo } from "@/lib/demo";
-import { esitoErroreLettura, ultimoOrdinePerCliente, raggruppaPerCliente, ordiniConOraLeggibile, letturaTroncata, limiteDaQs, richiestaCarrelli, creaMemoriaRipiego } from "@/lib/metriche-cabina";
+import { esitoErroreLettura, ultimoOrdinePerCliente, raggruppaPerCliente, ordiniConOraLeggibile, letturaTroncata, limiteDaQs, richiestaCarrelli, creaMemoriaRipiego, totaleDaContentRange } from "@/lib/metriche-cabina";
 
 const URL = process.env.MARKETPLACE_SUPABASE_URL;
 const KEY = process.env.MARKETPLACE_SUPABASE_KEY;
@@ -96,7 +96,7 @@ export async function selectRowsEsito(
   table: string,
   qs: string,
   opz?: { contaTotale?: boolean }
-): Promise<{ rows: any[]; ok: boolean; troncato: boolean; colonnaMancante?: boolean }> {
+): Promise<{ rows: any[]; ok: boolean; troncato: boolean; totale: number | null; colonnaMancante?: boolean }> {
   try {
     const res = await fetch(`${URL}/rest/v1/${table}?${qs}`, {
       headers: headers(opz?.contaTotale ? { Prefer: "count=exact" } : undefined),
@@ -107,16 +107,17 @@ export async function selectRowsEsito(
       console.error(`[marketplace-db] query '${table}' fallita: ${res.status} ${body.slice(0, 200)}`);
       // Il database ha RIFIUTATO una colonna (42703): e' una risposta, non un guasto passeggero.
       const colonnaMancante = res.status === 400 && (/"code"\s*:\s*"42703"/.test(body) || /column \S+ does not exist/i.test(body));
-      return { rows: [], ok: false, troncato: false, colonnaMancante };
+      return { rows: [], ok: false, troncato: false, totale: null, colonnaMancante };
     }
     const d = await res.json();
     const rows = Array.isArray(d) ? d : [];
     // Il tetto `limit=` taglia in silenzio: lo si dice (col totale del Content-Range se c'e').
-    const troncato = letturaTroncata(rows.length, limiteDaQs(qs), res.headers?.get?.("content-range"));
-    return { rows, ok: true, troncato };
+    const contentRange = res.headers?.get?.("content-range");
+    const troncato = letturaTroncata(rows.length, limiteDaQs(qs), contentRange);
+    return { rows, ok: true, troncato, totale: totaleDaContentRange(contentRange) };
   } catch (e: any) {
     console.error(`[marketplace-db] query '${table}' errore di rete: ${e?.message || e}`);
-    return { rows: [], ok: false, troncato: false };
+    return { rows: [], ok: false, troncato: false, totale: null };
   }
 }
 
@@ -156,18 +157,20 @@ async function selectRows(table: string, qs: string): Promise<any[]> {
  */
 export async function leggiCarrelli(
   opz: { daMs?: number | null; soloAbbandonati?: boolean } = {}
-): Promise<{ rows: any[]; ok: boolean; troncato: boolean; conRecupero: boolean }> {
+): Promise<{ rows: any[]; ok: boolean; troncato: boolean; totale: number | null; conRecupero: boolean; abbandonatiTotale: number | null }> {
   // Chi vuole solo gli abbandonati (con il filtro del tempo fatto nel database) non ha bisogno
   // di `recovered_at`: una domanda sola, senza passare dal ripiego della migrazione 148.
   if (opz.soloAbbandonati) {
     const solo = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: false, ...opz }), { contaTotale: true });
-    return { ...solo, conRecupero: false };
+    // Qui la domanda ha gia' i filtri degli abbandonati: tagliata, il suo totale e' il conto.
+    const abbandonatiTotale = !solo.ok ? null : solo.troncato ? solo.totale : solo.rows.length;
+    return { ...solo, conRecupero: false, abbandonatiTotale };
   }
   const adesso = Date.now();
   let colonnaRifiutata = false;
   if (!MEMORIA_RIPIEGO_148.saltaSonda(adesso)) {
     const preciso = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: true, ...opz }), { contaTotale: true });
-    if (preciso.ok) return { ...preciso, conRecupero: true };
+    if (preciso.ok) return { ...preciso, conRecupero: true, abbandonatiTotale: await totaleAbbandonati(preciso, opz) };
     colonnaRifiutata = preciso.colonnaMancante === true;
   }
   // La migrazione 148 non e' applicata la': si rinuncia al QUANDO, non al FATTO.
@@ -176,7 +179,25 @@ export async function leggiCarrelli(
   // Una sonda saltata non rinnova la memoria (la Cabina legge ogni minuto: si allungherebbe per
   // sempre), e un 500 o una rete che cade non dicono che la 148 manca.
   if (colonnaRifiutata && base.ok) MEMORIA_RIPIEGO_148.ricorda(adesso);
-  return { ...base, conRecupero: false };
+  return { ...base, conRecupero: false, abbandonatiTotale: await totaleAbbandonati(base, opz) };
+}
+
+/**
+ * Quanti carrelli abbandonati (`recovered` non vero) con gli STESSI filtri della lettura.
+ * Lettura intera: si contano le righe. Lettura tagliata dal tetto: una domanda di solo conto
+ * (stessa finestra di tempo, `recovered=not.is.true`, una riga, totale dal Content-Range), cosi'
+ * il numero resta vero oltre le diecimila righe e non cambia significato. Se il database non da'
+ * il totale («*») esce `null`: «non misurato», mai uno zero.
+ */
+async function totaleAbbandonati(
+  lettura: { rows: any[]; ok: boolean; troncato: boolean },
+  opz: { daMs?: number | null }
+): Promise<number | null> {
+  if (!lettura.ok) return null;
+  if (!lettura.troncato) return lettura.rows.filter((c) => c?.recovered !== true).length;
+  const qs = richiestaCarrelli({ conRecupero: false, daMs: opz.daMs, soloAbbandonati: true }).replace(/(^|&)limit=\d+/, "$1limit=1");
+  const conto = await selectRowsEsito("abandoned_carts", qs, { contaTotale: true });
+  return conto.ok ? conto.totale : null;
 }
 
 /** Per quanto tempo si ricorda che la 148 manca: poi si riprova (la migrazione puo' arrivare). */
@@ -259,6 +280,7 @@ export async function getMetriche(): Promise<Metriche> {
     const quanti = (righe: any[], campo: string, dentro: (iso: string) => boolean) =>
       righe.filter((c) => c[campo] && dentro(c[campo])).length;
     // Una lettura tagliata dal tetto non e' un conto: «non so» (undefined) e il segnale `carrelli_troncato`.
+    // Il totale degli abbandonati fa eccezione: `leggiCarrelli` lo chiede al database (vedi sotto).
     const seLetto = (n: number) => (cartsR.ok && !cartsR.troncato ? n : undefined);
     const seRecupero = (n: number) => (cartsR.ok && !cartsR.troncato && cartsR.conRecupero ? n : undefined);
 
@@ -300,7 +322,8 @@ export async function getMetriche(): Promise<Metriche> {
       // (vedi la nota sopra `leggiCarrelli`). Se la lettura non e' riuscita il
       // numero non esiste: la Cabina mostra "—" e Nicola sa che non e' misurato.
       carrelli_troncato: cartsR.ok && cartsR.troncato,
-      carrelli: seLetto(abbandonati.length),
+      // Il numero vero anche oltre il tetto (conto del database); `undefined` solo se non misurato.
+      carrelli: cartsR.abbandonatiTotale ?? undefined,
       carrelli_oggi: seLetto(quanti(abbandonati, "last_activity", isOggi)),
       carrelli_7g: seLetto(quanti(abbandonati, "last_activity", (iso) => t(iso) >= d7)),
       carrelli_30g: seLetto(quanti(abbandonati, "last_activity", (iso) => t(iso) >= d30)),

@@ -64,7 +64,8 @@ test("diecimila righe e un Content-Range da 25000: la Cabina non dice 10000 come
   const m = await getMetriche();
   assert.equal(m.connected, true);
   assert.notEqual(m.carrelli, 10000);
-  assert.equal(m.carrelli, undefined);
+  // Il totale lo da' il conto del database (qui ogni domanda sui carrelli dichiara 25000), non le righe.
+  assert.equal(m.carrelli, 25000);
   assert.equal(m.carrelli_7g, undefined);
   assert.equal(m.carrelli_troncato, true);
 });
