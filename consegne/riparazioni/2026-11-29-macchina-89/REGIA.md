@@ -7,7 +7,7 @@ campagna: 2026-11-29-macchina-89
 # Regia · riparazione dei difetti della macchina (89 voci)
 
 In breve: sei sessioni riparano 81 difetti della macchina, la regia ne tiene 8 sui file di Nicola.
-R04, R05 e R06 sono collaudate: R04 e R06 sono nel giro di correzione («R04 secondo», «R06 secondo»). R01-R03 aspettano ancora l'ultracode per partire.
+**Ferma per limite settimanale al 96%, riparte dopo il rinnovo di giovedì 3/12 alle 10:00** (Nicola, 29/11 verso le 18:25, via AD; la riaccensione la decide lui). Stato alle 18:56: R04-R06 collaudate, nessuna figlia al lavoro, R01-R03 mai partite, spesa circa 174 $; sorveglianza muta spenta e PR #1149 non più seguita: la regia che riparte le rilancia.
 
 ## In parole semplici
 La campagna chiude i difetti della macchina che si possono riparare senza una prova umana: sono 89.
