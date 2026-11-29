@@ -53,9 +53,10 @@
 //   … --json                                              → gli stessi numeri in JSON
 // Per le prove: CONTO_TOKEN_RADICE sostituisce ~/.claude/projects.
 
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 /** Il prefisso e il suffisso dei transcript dei subagenti, come li scrive Claude Code. */
 const PREFISSO = "agent-";
@@ -376,4 +377,16 @@ function main() {
   process.exit(0);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+// Lancio diretto: si confrontano i percorsi risolti, non le stringhe. «file://» + argv[1] non regge gli spazi
+// (l'URL li codifica in %20) ne' un collegamento (import.meta.url e' il percorso vero): il comando taceva, uscita 0.
+// Un argv[1] che non esiste non puo' coincidere col percorso vero del modulo: resta il suo percorso assoluto, il
+// confronto e' falso, il main non parte (non e' un lancio diretto) e l'import non lancia eccezioni.
+const vero = (p) => {
+  try {
+    return realpathSync(p);
+  } catch {
+    return resolve(p);
+  }
+};
+const lancioDiretto = () => Boolean(process.argv[1]) && vero(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+if (lancioDiretto()) main();
