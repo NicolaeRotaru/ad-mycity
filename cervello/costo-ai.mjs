@@ -16,7 +16,6 @@ import { dirname, join } from "node:path";
 import { AD_ROOT, nowPiacenza, stampSegnale } from "./git-github.mjs";
 import { tokenPerGate } from "./fonte-numero.mjs";
 import { msDaTimbro } from "./ora-piacenza.mjs";
-import { coperturaMisura } from "./conto-motore.mjs";
 
 const JSON_MODE = process.argv.includes("--json");
 // Dove vive il registro. L'override esiste perche' una prova possa far girare il comando VERO su un
@@ -140,21 +139,33 @@ export const TETTO_MISURA_FILE = process.env.COSTO_MISURA_TETTO_FILE || join(AD_
 const eTetto = (t) => typeof t === "number" && Number.isFinite(t);
 
 /**
- * Quanti run del conto NON hanno una misura vera, in percentuale: è il rovescio della COPERTURA
- * (`coperturaMisura` di conto-motore.mjs), con la stessa popolazione. I giri saltati entrano nel
- * conto con `--token=0` (giro.sh): non hanno speso niente, quindi non sono «senza misura» — la
- * copertura li esclude, e prima questo tetto li contava: 2 misurati e 2 saltati davano copertura
- * 100% e quota senza misura 50%, rosso falso col tetto a 0.
+ * Quanti run del conto NON hanno una misura vera (stima grezza, o nessun numero), in percentuale.
+ * I giri SALTATI entrano nel conto con `--token=0` (giro.sh): non hanno speso niente, quindi non sono
+ * «senza misura» e restano fuori, come nella copertura (`coperturaMisura` di conto-motore.mjs).
+ * Prima li contava: 2 misurati e 2 saltati davano copertura 100% e quota senza misura 50%, rosso
+ * falso col tetto a 0. Un run senza nessun numero resta invece «senza misura», com'era: la copertura
+ * lo ignora, ma qui è proprio il caso da vedere (oggi nessun chiamante lo registra).
  */
+const saltato = (v) => v?.token !== null && v?.token !== undefined && v?.token !== "" && Number(v.token) === 0;
 export function quotaSenzaMisura(voci) {
-  const c = coperturaMisura((Array.isArray(voci) ? voci : []).filter(Boolean));
+  const tutte = Array.isArray(voci) ? voci.filter(Boolean) : [];
+  const contano = tutte.filter((v) => !saltato(v));
+  const misurati = contano.filter((v) => Number.isFinite(Number(v?.token)) && Number(v.token) > 0 && v?.stima_grezza !== true).length;
   return {
-    run: c.run,
-    con_numero: c.misurati + c.stimati,
-    misurati: c.misurati,
-    quota_pct: c.copertura_pct === null ? null : 100 - c.copertura_pct,
+    run: tutte.length,
+    con_numero: contano.length,
+    misurati,
+    quota_pct: contano.length ? Math.round(((contano.length - misurati) / contano.length) * 100) : null,
   };
 }
+
+/**
+ * Il giorno si giudica solo da 10 giri in su. Il tetto viene dal giorno PEGGIORE di una settimana
+ * intera: confrontarci il giorno in corso col suo primo giro (100% se è una stima, all'01:00) era lo
+ * stesso rosso falso, spostato dal tetto al verdetto. Sotto i 10 giri un giro solo sposta la quota di
+ * più di dieci punti: il verdetto è ⚪ «troppo presto», non rosso e non verde.
+ */
+export const MIN_GIRI_VERDETTO = 10;
 
 /**
  * Su quanti giorni si abbassa il tetto, e con quanti giri almeno. Un giorno solo non basta: un giorno
@@ -200,13 +211,16 @@ export function quotaPerAbbassare(vociOggi, storico = [], { giorni = FINESTRA_TE
  * Il verdetto sulla quota di run senza misura. PURA. `ok`: true sotto o al tetto, false SOPRA (frena),
  * null quando non si può dire — zero run, oppure nessun tetto leggibile (`senza_tetto`).
  */
-export function verdettoQuotaStimati({ voci, tetto } = {}) {
+export function verdettoQuotaStimati({ voci, tetto, minimo = MIN_GIRI_VERDETTO } = {}) {
   const q = quotaSenzaMisura(voci);
   const base = { run: q.run, misurati: q.misurati, quota_pct: q.quota_pct, tetto: eTetto(tetto) ? tetto : null };
   if (!eTetto(tetto)) {
     return { ...base, ok: null, senza_tetto: true, motivo: "nessun tetto leggibile sulla quota di run senza misura: senza un massimo non posso dire se la misura vera si è scollegata (⚪, non ✅)" };
   }
-  if (q.quota_pct === null) return { ...base, ok: null, senza_tetto: false, motivo: "nessun run con un numero nel conto (zero run, o solo giri saltati): niente da misurare (⚪, non ✅)" };
+  if (q.quota_pct === null) return { ...base, ok: null, senza_tetto: false, motivo: "nessun run che conti (zero run, o solo giri saltati): niente da misurare (⚪, non ✅)" };
+  if (q.con_numero < minimo) {
+    return { ...base, ok: null, senza_tetto: false, motivo: `${q.con_numero} giri oggi, ne servono ${minimo} per giudicare la quota senza misura: troppo presto (⚪, non ✅)` };
+  }
   if (q.quota_pct > tetto) {
     return { ...base, ok: false, senza_tetto: false, motivo: `${q.quota_pct}% dei run senza misura vera contro un tetto di ${tetto}%: la misura si è scollegata, o si registra a stima ciò che prima si misurava` };
   }

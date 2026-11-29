@@ -100,8 +100,9 @@ function gira(radice, script, args = []) {
 
 const STIMATO = { quando: `${OGGI} 10:00`, tipo: "giro", token: 50000, stima_grezza: true, durata_sec: 10 };
 const MISURATO = { quando: `${OGGI} 10:00`, tipo: "giro", token: 42137, durata_sec: 10 };
-const tuttiStimati = [STIMATO, STIMATO, STIMATO, STIMATO];
-const unoSuQuattro = [MISURATO, MISURATO, MISURATO, STIMATO]; // 25% senza misura
+// Secondo giro: il giorno si giudica da 10 giri in su, quindi i giorni di prova ne hanno 12.
+const tuttiStimati = Array(12).fill(STIMATO);
+const unoSuQuattro = [...Array(9).fill(MISURATO), ...Array(3).fill(STIMATO)]; // 25% senza misura
 
 function conCopia(opz, fn) {
   const c = preparaCopia(opz);

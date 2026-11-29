@@ -35,11 +35,24 @@ function abbassa({ vociOggi, storico = [], tetto = 100 }) {
 }
 const giorno = (con_numero, misurati, i) => ({ data: `2026-11-${String(28 - i).padStart(2, "0")}`, copertura: { con_numero, misurati } });
 
-test("i giri saltati (token 0) non sono «senza misura»: 2 misurati e 2 saltati non fanno rosso col tetto a 0", () => {
-  const voci = [MISURATO, MISURATO, SALTATO, SALTATO];
+test("i giri saltati (token 0) non sono «senza misura»: misurati e saltati non fanno rosso col tetto a 0", () => {
+  const voci = [...Array(12).fill(MISURATO), ...Array(12).fill(SALTATO)];
   assert.equal(costo.quotaSenzaMisura(voci).quota_pct, 0, "la copertura dice 100%: la quota senza misura è 0");
   assert.equal(costo.verdettoQuotaStimati({ voci, tetto: 0 }).ok, true, "col tetto a 0 è verde, non un rosso falso");
-  assert.equal(costo.verdettoQuotaStimati({ voci: [MISURATO, STIMATO, SALTATO], tetto: 0 }).ok, false, "uno stimato vero resta rosso");
+  assert.equal(costo.verdettoQuotaStimati({ voci: [...Array(11).fill(MISURATO), STIMATO, SALTATO], tetto: 0 }).ok, false, "uno stimato vero resta rosso");
+});
+
+test("il primo giro del giorno, stimato, non è un rosso: troppo presto per giudicare", () => {
+  const v = costo.verdettoQuotaStimati({ voci: [STIMATO], tetto: 30 });
+  assert.notEqual(v.ok, false, "un giro solo non giudica il giorno");
+  assert.equal(costo.verdettoQuotaStimati({ voci: [MISURATO, MISURATO, STIMATO, STIMATO], tetto: 30 }).ok === false, false, "2 su 4 non è ancora un giorno");
+  const giornoVero = [...Array(6).fill(MISURATO), ...Array(4).fill(STIMATO)];
+  assert.equal(costo.verdettoQuotaStimati({ voci: giornoVero, tetto: 30 }).ok, false, "10 giri col 40% contro un tetto di 30: rosso vero");
+});
+
+test("un run senza nessun numero resta «senza misura»: solo il token 0 è un giro saltato", () => {
+  const senzaNumero = { quando: `${OGGI} 10:00`, tipo: "giro", token: null, durata_sec: 1 };
+  assert.equal(costo.quotaSenzaMisura([MISURATO, senzaNumero]).quota_pct, 50);
 });
 
 test("un giorno solo con un run misurato non porta il tetto a 0", () => {
