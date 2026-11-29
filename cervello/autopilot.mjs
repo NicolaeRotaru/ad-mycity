@@ -38,8 +38,8 @@ import { conStorico, rigaDecisione, timbroMinuto } from "./traccia-decisione.mjs
 let applicaGuardie = () => ({ ok: false, guardia: "elenco-porte", motivo: "l'elenco delle porte pubbliche non si carica: fail-closed" });
 try {
   ({ applicaGuardie } = await import("./porte-pubbliche.mjs"));
-} catch (e) {
-  console.error(`‼️ porte-pubbliche.mjs non caricabile: ${e.message}`);
+} catch {
+  console.error("‼️ elenco delle porte pubbliche non caricabile: le voci non passano");
 }
 
 const LIVE = process.env.AUTOPILOT_LIVE === "1";
