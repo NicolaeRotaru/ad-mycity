@@ -2,7 +2,7 @@
 // memoria dell'assistente. Usa Supabase/PostgREST via fetch (solo richieste GET).
 
 import { demoAttivo, metricheDemo } from "@/lib/demo";
-import { esitoErroreLettura, ultimoOrdinePerCliente, raggruppaPerCliente, ordiniConOraLeggibile, letturaTroncata, limiteDaQs, richiestaCarrelli } from "@/lib/metriche-cabina";
+import { esitoErroreLettura, ultimoOrdinePerCliente, raggruppaPerCliente, ordiniConOraLeggibile, letturaTroncata, limiteDaQs, richiestaCarrelli, creaMemoriaRipiego } from "@/lib/metriche-cabina";
 
 const URL = process.env.MARKETPLACE_SUPABASE_URL;
 const KEY = process.env.MARKETPLACE_SUPABASE_KEY;
@@ -161,12 +161,21 @@ export async function leggiCarrelli(
     const solo = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: false, ...opz }), { contaTotale: true });
     return { ...solo, conRecupero: false };
   }
-  const preciso = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: true, ...opz }), { contaTotale: true });
-  if (preciso.ok) return { ...preciso, conRecupero: true };
+  const adesso = Date.now();
+  if (!MEMORIA_RIPIEGO_148.saltaSonda(adesso)) {
+    const preciso = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: true, ...opz }), { contaTotale: true });
+    if (preciso.ok) return { ...preciso, conRecupero: true };
+  }
   // La migrazione 148 non e' applicata la': si rinuncia al QUANDO, non al FATTO.
   const base = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: false, ...opz }), { contaTotale: true });
+  // Si ricorda solo se il ripiego ha funzionato (la colonna manca davvero, non e' una rete che cade).
+  if (base.ok) MEMORIA_RIPIEGO_148.ricorda(adesso);
   return { ...base, conRecupero: false };
 }
+
+/** Per quanto tempo si ricorda che la 148 manca: poi si riprova (la migrazione puo' arrivare). */
+const RIPIEGO_148_MS = 10 * 60 * 1000;
+const MEMORIA_RIPIEGO_148 = creaMemoriaRipiego(RIPIEGO_148_MS);
 
 export type Metriche = {
   connected: boolean;
