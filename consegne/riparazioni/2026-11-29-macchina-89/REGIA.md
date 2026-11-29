@@ -1,5 +1,5 @@
 ---
-data: 2026-11-29 15:30
+data: 2026-11-29 16:20
 tipo: quaderno della regia
 campagna: 2026-11-29-macchina-89
 ---
@@ -54,22 +54,27 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - R04-R06 senza ultracode: circa 7,5 $ a chiusa. R01-R03 con ultracode (A, scelta di Nicola): circa 18 $, campagna circa 310 $.
 - Se Nicola torna a B, R01-R03 senza ultracode: circa 11 $ a chiusa, campagna circa 225 $.
 
-## Stato (2026-11-29 15:30, regia quinta)
-- Alle 15:20 la regia quinta ha preso la mano dalla quarta, che era a 324 mila token. Le figlie e l'AD scrivono alla quinta.
-- R01-R03 «secondo» sono ferme dalle 13:46 sull'ultracode. L'AD ha portato a Nicola la proiezione: con ultracode circa 330 $, oltre il tetto di 310 $; senza, circa 245 $.
-- I via sono pronti in `via-secondo.txt`. Al posto dell'id della quarta va quello della quinta.
-- Spesa stimata alle 15:28: circa 103 $ (85,46 $ dell'AD alle 15:08, più R04 18,52, R06 22,55, K02 14,16, quarta 5,12 letti a turno chiuso). I due giri di correzione e il loro ricollaudo valgono circa 25-30 $: detto all'AD alle 15:30.
+## Stato (2026-11-29 16:20, regia quinta)
+- R01-R03 «secondo» sono ferme dalle 13:46 sull'ultracode. L'AD ha portato a Nicola la proiezione: con ultracode circa 330 $, oltre il tetto di 310 $; senza, circa 245 $. Alle 16:20 la risposta non è ancora arrivata.
+- I via sono pronti in `via-secondo.txt`. Al posto dell'id della quarta va quello della regia che li manda.
+- Spesa stimata alle 15:28: circa 103 $. I due giri di correzione e il ricollaudo valgono circa 25-30 $: detto all'AD alle 15:30, per rifare la proiezione. La regia quinta: 8,03 $ alle 16:15.
 - **La regola della campagna sulla verifica.** A volte i soli rossi di cancello-lotto stanno fuori dal territorio di chi ripara.
   - Esempi: la radiografia, la riga ESITO, `.riparazione/` in allocazione-check, una diff serve_file_altrui.
   - Allora chi finisce scrive `verifica.esito` "rosso_dichiarato". Mai «verde» scritto su un rosso.
   - All'unione la regia fa quei passi e rilancia il cancello sull'albero unito. Se esce verde, il riparatore cambia l'esito con lo SHA dell'integrazione.
 - R05 (punta 138c95a): K01, 7 reggono, 2 parziali (004: la diff di stampo-check va corretta, manca la stampa delle scadute; 008: chiusa nella sostanza, la rimessa esce 2).
-- R04 (punta 7f49ef9): K02, 8 reggono, 3 rompe_altro. **R04 secondo** (session_015BmpnYF2pT72mT8Wm9GxQy) corregge 006, 007, 011: piano approvato alle 15:23.
-- R06 (punta 2a148df): K02, 4 reggono, 4 parziali (002, 003, 005, 007), 3 rompe_altro (006, 011, 012 che non compila), 008 serve_file_altrui applicabile. **R06 secondo** (session_015BmpnXugjg8pfAdcQ4R56q), aperto alle 15:27.
-- K02 finita (punta 0a54988), a 298 mila token: copiato in `collaudi/`, valida-collaudo verde. Il ricollaudo dei due «secondo» lo fa «K02 secondo».
+- R04: K02, 8 reggono, 3 rompe_altro. **R04 secondo** (session_015BmpnYF2pT72mT8Wm9GxQy) ha consegnato alle 15:40: punta 0ea566e, testa 3d1cc21. K02 secondo: 006 e 011 reggono, 007 parziale con due diff applicabili.
+- R06: K02, 4 reggono, 4 parziali (002, 003, 005, 007), 3 rompe_altro (006, 011, 012 che non compila), 008 serve_file_altrui applicabile. **R06 secondo** (session_015BmpnXugjg8pfAdcQ4R56q) lavora le sette voci: piano approvato alle 15:30 con tre note, ultimo commit alle 16:05 (R06-007).
+- **K02 secondo** (session_015BmpnVxCjajHRJmq4nqMdE, ramo k02, punta 8057d53): ha giudicato R04 secondo e aspetta R06 secondo. «finita» solo dopo R06.
+- K02 primo (16,34 $), R04 primo (18,52 $) e R06 primo (22,55 $) sono archiviati.
+
+## Passaggio (2026-11-29 16:20, regia quinta → regia sesta)
+- La quinta passa la mano a 318 mila token, prima della soglia di 350 mila.
+- La quinta ha detto a R06 secondo, K02 secondo e all'AD di scrivere alla sesta. Si è tolta dalla PR #1149 e ha spento la sua sorveglianza muta: la sesta si abbona e la rilancia.
 
 ## Cosa resta
-1. Ai piani di R06 secondo: approvare. Ai «finita» di R04 secondo e R06 secondo: guardia-ramo e valida-referto, poi «K02 secondo» (collaudatore, senza ultracode, da SHA_REGISTA) li ricollauda. Archiviare K02 quando è fermo.
+0. Il tuo id in `sessioni.json` → `regista`, la quinta in `regista_quinta`. Commit e push, abbonati alla PR #1149, poi `sorveglia.sh --attendi` in sottofondo. `rossi-noti.txt` ha già «ferma K02 8057d53».
+1. Al «finita» di R06 secondo: guardia-ramo e valida-referto (unico rosso atteso: il rosso_dichiarato), poi mandalo a K02 secondo (ramo m06, punta, testa, le sette voci). Al «finita» di K02 secondo: copia `collaudi/K02.json`, valida-collaudo, archivia R04 secondo, R06 secondo e K02 secondo.
 2. Al sì dell'AD sull'ultracode (o «R B»): il via alle tre «secondo» da `via-secondo.txt`, con il tuo id. R03 riparte dal piano vecchio approvato. Poi i collaudatori dei gravi (K03, e K04 se serve).
 3. F3 unione: prima scrivi `campione_fino_a_40_dall_onda: 1` nel piano (oggi manca), poi rami in ordine, poi le diff serve_file_altrui già collaudate (R05-002 caso 40, R05-009, R04-007 kpi e la diff nuova su sentinelle.ts e api/alert/route.ts, R06-008; R05-004 solo dopo averle aggiunto la stampa delle scadute; azioni.md:97 col nuovo id del «non misurato»), i registra della radiografia, le righe ESITO, `.riparazione/` via. Poi cancello-lotto e radiografia-in-corsa, C01 e la FERMATA 2.
-4. Dopo l'onda 1: le 8 voci sui file di Nicola, il controllore finale, la riga in `misure.json`.
+4. Dopo l'onda 1: le voci parziali e serve_file_altrui rimaste (dividi --file-chiavi dall'integrazione), le 8 voci sui file di Nicola, il controllore finale, la riga in `misure.json`.
