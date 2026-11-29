@@ -1,6 +1,6 @@
 {
   "sessione": "R06",
-  "aggiornato": "2026-11-29 15:10",
+  "aggiornato": "2026-11-29 15:12",
   "finita": true,
   "testa": "9d415070d83ed7145bb81256c37d1dee0a659414",
   "verifica": {
@@ -445,7 +445,8 @@
   "domande_per_nicola": [],
   "conto": {
     "agenti": 4,
-    "nota": "lotto 1 modello grande (310k token); lotto 2 sonnet (185k); collaudo lotto 1 sonnet (86k); collaudo lotto 2 sonnet (88k). R06-008 applicata e tolta a mano dal capo squadra. Il costo in dollari lo legge la regia."
+    "nota": "lotto 1 modello grande (310k token); lotto 2 sonnet (185k); collaudo lotto 1 sonnet (86k); collaudo lotto 2 sonnet (88k). R06-008 applicata e tolta a mano dal capo squadra. Il costo in dollari lo legge la regia. costo_usd letto con get_session senza id alle 15:04: 21,84 $ su 25 (87%), oltre il 70%: consegno adesso.",
+    "subagenti": 4
   },
   "per_la_regia": [
     {
@@ -474,5 +475,6 @@
     {
       "cosa": "classificare .riparazione/ come macchina in cervello/allocazione-check.mjs (destinazioneDi): senza, il commit di ogni referto porta i non classificati a 14 contro il tetto di 13 e cervello/test/quota-che-non-vede-i-quaderni.test.mjs diventa rosso nel cancello. File non mio."
     }
-  ]
+  ],
+  "costo_usd": 21.84
 }
