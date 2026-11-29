@@ -59,3 +59,12 @@ ai-endpoints|due funzioni ai sono pubblicate ma nessuna pagina le usa: la bozza 
 ai-endpoints|un solo venditore può bruciare da solo il budget ai giornaliero di tutto il sito e lasciare gli altri negozi a «riprova domani»	57	B: 2 € al giorno per negozio e 20 € per il sito, ma il lavoro lo fa l'AD e mai un'API di IA a pagamento (fatto ad.uso-e-crediti)	2026-11-29 13:37
 architettura|«ai per i negozi» spenta ferma anche l'ai dei clienti (riassunto recensioni, risposte, ordine da foto)	58	B: le funzioni AI per i clienti hanno un interruttore loro; anche queste le fa l'AD, mai un'API a pagamento	2026-11-29 13:37
 AR-995	50	Garante deciso col DPO; password cambiate e account di prova bloccato (#202) sì; chiavi del database cambiate (#203) sì; l'accesso admin del 13/10 alle 15:11 era Nicola	2026-11-29 13:37
+pagamenti-stripe|la pagina di pagamento stripe obbliga il cliente a riscrivere tutto l'indirizzo di fatturazione	53	A: nella pagina di pagamento con carta si chiedono meno dati (email e carta) e si misura se più gente arriva in fondo	2026-11-29 13:46
+deploy-sre|la copia «notturna» e il controllo «del mattino» partono con sette-otto ore di ritardo	66	A: copia notturna e controllo del mattino partono da un calendario esterno gratuito e puntuale, non da quello di GitHub	2026-11-29 13:46
+deploy-sre|il ritorno indietro del rilascio riporta il codice ma non il database	67	A: ogni modifica nuova del database ha la sua marcia indietro, oppure una riga che spiega perché non serve	2026-11-29 13:46
+AR-070	59	A: si riaccende PostHog per misurare quanti arrivano al pagamento e quanti abbandonano	2026-11-29 13:46
+AR-992	60	A: stessa scelta della 59, PostHog si riaccende	2026-11-29 13:46
+AR-175	61	A: la Cabina mostra solo il voto onesto e dichiara il cambio di metodo	2026-11-29 13:46
+AR-335	62	A: nel cruscotto di stato restano «Il punto adesso» e i numeri chiave, il resto in archivio (da 789 a circa 200 righe)	2026-11-29 13:46
+AR-961	63	A: la vecchia copia dello scadenzario nel Vault si archivia, con una riga che rimanda a quella viva	2026-11-29 13:46
+AR-1029	65	A: se il lavoro di una squadra fa diventare rossa una prova del sito, il collaudo lo boccia e lo rimanda alla stessa squadra	2026-11-29 13:46
