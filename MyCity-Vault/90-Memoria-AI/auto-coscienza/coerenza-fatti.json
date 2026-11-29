@@ -1,11 +1,11 @@
 {
-  "data": "2026-11-29 03:22",
+  "data": "2026-11-29 12:20",
   "esito": "ok",
   "copertura": 2511,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 95,
-  "cacce_aperte": 107,
+  "cacce_aperte": 109,
   "file_scansionati": 2511,
   "incoerenze": [],
   "cacce": [
@@ -193,6 +193,18 @@
       "fatto": "consegna.raggio",
       "pattern": "Si consegna fino a 10 km dal negozio: al lancio consegna Nicola, in bici. Nicola, 2026-10-27: «ho la bici e le consegne fino a 10km». Prima il confine firmato era 25 km (26/10); il codice del sito (RAGGIO_CONSEGNA_KM) si cambia nella fase 2.",
       "dal": "2026-10-28 08:35",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "consegna.raggio",
+      "pattern": "Si consegna fino a 5 km dal negozio, in linea d'aria",
+      "dal": "2026-11-29 12:20",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "consegna.raggio",
+      "pattern": "Si consegna fino a 5 km dal negozio, in linea d'aria: al lancio consegna Nicola, in bici. Nicola, 2026-10-28: «mi ero sbagliato, la consegna va fatta in un area 5 km». Prima il confine era 10 km (27/10) e 25 km (26/10); il codice del sito (RAGGIO_CONSEGNA_KM) passa a 5 nel sesto giro della fase 2.",
+      "dal": "2026-11-29 12:20",
       "copie_trovate": 0
     },
     {

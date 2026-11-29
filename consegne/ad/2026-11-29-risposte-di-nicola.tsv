@@ -20,4 +20,5 @@ api-backend|dopo la 184 il compenso del fattorino parte anche con un reclamo int
 qa-flussi|il fattorino resta «online» per sempre: la mattina dopo il sito vende la consegna veloce anche se nessuno è in servizio	20	A: l'interruttore «online» del fattorino si spegne da solo alle 21, a fine consegne	2026-11-29 12:19
 qa-flussi|fra «il negozio ha accettato» e «consegnato» il cliente non ha nessuna via d'uscita	21	A: fra accettato e consegnato il cliente può chiedere di annullare e il negozio conferma con un tocco	2026-11-29 12:19
 flussi-conversione|chi sceglie il ritiro in negozio non dice mai a che ora passa	22	A: chi sceglie il ritiro in negozio sceglie una fascia oraria come per la consegna	2026-11-29 12:19
-AR-1176	19	A: runway = cassa disponibile ÷ perdita media mensile (uscite meno entrate) degli ultimi 3 mesi	2026-11-29 04:05
+AR-1176	19	A: runway = cassa disponibile ÷ perdita media mensile (uscite meno entrate) degli ultimi 3 mesi	2026-11-29 12:15
+flussi-conversione|il confine dei 10 km è in linea d'aria, ma la bici va per strada: 10 km in linea d'aria possono essere 12-14 km da pedalare	23	Né A né C: si consegna al massimo entro 5 km, misurati sul percorso di strada con una mappa gratuita (OpenStreetMap), non a pagamento, su cui l'AD lavora per le consegne (registro-fatti consegna.raggio)	2026-11-29 12:20

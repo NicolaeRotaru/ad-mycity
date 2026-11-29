@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-11-28 16:01",
+  "aggiornato": "2026-11-29 12:20",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -620,9 +620,9 @@
     {
       "id": "consegna.raggio",
       "nome": "Confine di consegna",
-      "valore": "Si consegna fino a 5 km dal negozio, in linea d'aria: al lancio consegna Nicola, in bici. Nicola, 2026-10-28: «mi ero sbagliato, la consegna va fatta in un area 5 km». Prima il confine era 10 km (27/10) e 25 km (26/10); il codice del sito (RAGGIO_CONSEGNA_KM) passa a 5 nel sesto giro della fase 2.",
-      "fonte": "Nicola, chat 2026-10-28 ~08:30",
-      "aggiornato": "2026-10-28 08:35",
+      "valore": "Si consegna fino a 5 km dal negozio, misurati sul percorso di strada e non in linea d'aria, con una mappa gratuita (OpenStreetMap) su cui l'AD può lavorare per le consegne. Nicola, 2026-11-29: «sono massimo 5km di consegna e serve una mappa comunque che calcoli il percorso ma non a pagamento». Oggi il codice del sito (RAGGIO_CONSEGNA_KM = 5) misura ancora in linea d'aria.",
+      "fonte": "Nicola in chat all'AD, 2026-11-29 04:10, risposta 23 delle domande",
+      "aggiornato": "2026-11-29 12:20",
       "storia": [
         {
           "valore": "Si consegna fino a 25 km dal negozio: Piacenza e cintura sì, Milano e Cremona no. Confermato da Nicola il 2026-10-26 (carta #196); è già il valore RAGGIO_CONSEGNA_KM del codice del sito.",
@@ -631,6 +631,10 @@
         {
           "valore": "Si consegna fino a 10 km dal negozio: al lancio consegna Nicola, in bici. Nicola, 2026-10-27: «ho la bici e le consegne fino a 10km». Prima il confine firmato era 25 km (26/10); il codice del sito (RAGGIO_CONSEGNA_KM) si cambia nella fase 2.",
           "fino_a": "2026-10-28 08:35"
+        },
+        {
+          "valore": "Si consegna fino a 5 km dal negozio, in linea d'aria: al lancio consegna Nicola, in bici. Nicola, 2026-10-28: «mi ero sbagliato, la consegna va fatta in un area 5 km». Prima il confine era 10 km (27/10) e 25 km (26/10); il codice del sito (RAGGIO_CONSEGNA_KM) passa a 5 nel sesto giro della fase 2.",
+          "fino_a": "2026-11-29 12:20"
         }
       ],
       "caccia": [
@@ -666,6 +670,14 @@
         {
           "pattern": "Si consegna fino a 10 km dal negozio: al lancio consegna Nicola, in bici. Nicola, 2026-10-27: «ho la bici e le consegne fino a 10km». Prima il confine firmato era 25 km (26/10); il codice del sito (RAGGIO_CONSEGNA_KM) si cambia nella fase 2.",
           "dal": "2026-10-28 08:35"
+        },
+        {
+          "pattern": "Si consegna fino a 5 km dal negozio, in linea d'aria",
+          "dal": "2026-11-29 12:20"
+        },
+        {
+          "pattern": "Si consegna fino a 5 km dal negozio, in linea d'aria: al lancio consegna Nicola, in bici. Nicola, 2026-10-28: «mi ero sbagliato, la consegna va fatta in un area 5 km». Prima il confine era 10 km (27/10) e 25 km (26/10); il codice del sito (RAGGIO_CONSEGNA_KM) passa a 5 nel sesto giro della fase 2.",
+          "dal": "2026-11-29 12:20"
         }
       ],
       "esenzioni": [
