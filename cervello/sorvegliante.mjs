@@ -1504,18 +1504,32 @@ export function vociDaScatto(viste = {}, scattoDa = 0, scattoOra = 0) {
  * un avvisatore che parla a ogni modifica viene spento entro la settimana — il battito copre il resto).
  */
 export function bustaPerIlModello(voci = [], nToccati = 0, viste = {}, { motivi = [], esentate = [] } = {}) {
-  const rossi = gravi(voci);
   const righe = [];
   // «Te l'ho già detto N volte» è la sola parte che trasforma un avviso in un esito: senza, la
   // ventesima ripetizione è indistinguibile dalla prima e non succede niente né a me né al cancello.
+  const volte = (v) => viste?.[chiaveVoce(v)]?.n || 0;
   const ancora = (v) => {
-    const n = viste?.[chiaveVoce(v)]?.n || 0;
+    const n = volte(v);
     return n > 1 ? `  ⟲ già detto ${n} volte` : "";
   };
+  // Il contatore che non cambiava niente: la stessa voce ristampata identica a ogni strumento (524
+  // volte in una sessione) copre le voci nuove. Oltre la soglia del cancello dello Stop — una sola
+  // definizione di «andazzo» — la voce smette di essere ristampata per intero: diventa UNA riga, sale
+  // di un gradino (media → grave, grave → insistente) e nomina il comando che la mostra intera.
+  const ripetuta = (v) => (v.gravita === "grave" || v.gravita === "media") && volte(v) >= INSISTENZA;
+  const ripetute = voci.filter(ripetuta).sort((a, b) => (a.gravita === "grave" ? 0 : 1) - (b.gravita === "grave" ? 0 : 1));
+  for (const v of ripetute.slice(0, 3)) {
+    const sale = v.gravita === "grave" ? "🛑 insistente" : "❌ sale a grave";
+    const stop = v.gravita === "grave" ? " (il cancello dello Stop la conta come insistente)" : "";
+    righe.push(`${sale} · ${v.classe} · ${v.file}${v.riga ? ":" + v.riga : ""} → già detto ${volte(v)} volte e ancora viva${stop} · per vederla intera e risolverla: node cervello/sorvegliante.mjs`);
+  }
+  if (ripetute.length > 3) righe.push(`   …e altre ${ripetute.length - 3} voci ripetute: node cervello/sorvegliante.mjs`);
+  // Le voci fresche restano per intero, e le ripetute non rubano loro i quattro posti.
+  const rossi = gravi(voci).filter((v) => !ripetuta(v));
   for (const v of rossi.slice(0, 4)) {
     righe.push(`❌ ${v.classe} · ${v.file}${v.riga ? ":" + v.riga : ""} → ${v.cosa}${ancora(v)}\n   ↳ ${v.domanda}`);
   }
-  for (const v of voci.filter((v) => v.gravita === "media").slice(0, 2)) {
+  for (const v of voci.filter((v) => v.gravita === "media" && !ripetuta(v)).slice(0, 2)) {
     righe.push(`⚠️  ${v.classe} · ${v.file}${v.riga ? ":" + v.riga : ""} → ${v.cosa}${ancora(v)}`);
   }
   const raggi = voci.filter((v) => v.classe === "raggio");
