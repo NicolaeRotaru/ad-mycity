@@ -1,0 +1,170 @@
+{
+  "collaudatore": "K01",
+  "riparatori": [
+    "R05"
+  ],
+  "aggiornato": "2026-11-29 16:10",
+  "finita": true,
+  "voci": [
+    {
+      "id": "R05-001",
+      "chiave": "AR-1016",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k01-rim --base 6533db7^ --file .claude/workflows/ondata-sito.js --prove cervello/test/ondata-sito.test.mjs --comando \"node --test {prove}\" --json  (checkout --detach 6533db7)"
+      },
+      "nota": "Rimessa al commit stesso (la prova stava allora in ondata-sito.test.mjs, 63 verdi): regge; dalla testa con riparazione-r05-riesame.test.mjs (--base 6533db7^): regge. Mutante dichiarato alla testa: rosso il caso «gia' fermato da un altro riesame». Ho letto il ciclo di correzione: l'unico punto da cui partono squadra e collaudo e' la pipeline su «per», che passa dal filtro; lo stato «fermo» del riesame non concluso e' scritto prima del ciclo (riga 560), e il ciclo finale non cambia. Prove vicine verdi: ondata-sito 62/62 con la diff di R05-002, ondata-snella 21/21, lotto-a-pacchetti-conto 9/9."
+    },
+    {
+      "id": "R05-002",
+      "chiave": "AR-1017",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k01-rim --base 2579a51^ --file .claude/workflows/ondata-sito.js --prove cervello/test/riparazione-r05-riesame.test.mjs --comando \"node --test {prove}\" --json  (checkout --detach 2579a51)"
+      },
+      "nota": "Voce serve_file_altrui, provata come chiesto dalla regia. Rimessa sul secondo commit (base aedba22) e sulla cura intera (--base f557d0e^): regge tutte e due; i due mutanti dichiarati rossi. Diff di ondata-sito.test.mjs applicata in una copia: senza, il caso 40 e' l'unico rosso (61/62); con, 62/62; il caso cambiato tiene ancora il motivo «tetto» (lente fuori dal piano). Ho cercato se la riserva piu' grande affama le squadre: simulato un pacchetto con 2-4 lenti e tetto 2-5 contro il codice di prima. Dove prima reggeva regge ancora; dove prima finiva fermo per il riesame saltato, ora si ferma prima di spendere squadra e collaudo. Nessun esito peggiora."
+    },
+    {
+      "id": "R05-003",
+      "chiave": "AR-1023",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k01-rim --base 5cbe8da^ --file cervello/conto-token.mjs --prove cervello/test/conto-token.test.mjs --comando \"node --test {prove}\" --json  (checkout --detach da83a06)"
+      },
+      "nota": "Rimessa sulla cura intera (due commit, come dichiarato): regge. Sul solo da83a06 (--base da83a06^) esce 1, atteso: quel commit toglie solo il catch che taceva e il comportamento non cambia. Lanciato da riga di comando: alla base, dalla cartella con lo spazio, uscita 0 muta (il difetto); ora parla (uscita 2 con l'uso) da cartella con spazio e lettera accentata, da percorso relativo, da collegamento a file e a cartella. Importato da un altro modulo, con argv[1] inesistente o assente: niente main, nessuna eccezione. spazzata-fratelli uscita 0."
+    },
+    {
+      "id": "R05-004",
+      "chiave": "AR-351",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k01-rim --base 10d8aab^ --file cervello/stampo-baseline.json --prove cervello/test/riparazione-r05-stampo-scadenze.test.mjs --comando \"node --test {prove}\" --json  (checkout --detach 10d8aab)"
+      },
+      "nota": "Quello che sta nel ramo regge (blocco rientro per i 7 gruppi, la prova cade senza). La voce resta aperta come dichiara R05: owner e date sono «da assegnare» e il freno sta nella diff di stampo-check.mjs. Provate insieme le due diff: il-tempo-non-e-una-regressione e riparazione-r05-stampo-scadenze verdi, stampo-check esce 1. DIFETTO DELLA DIFF (da sistemare prima di applicarla): con la diff il guardiano esce 1 ma stampa «✅ Nessuna regressione», la sintesi del segnale dice «nessuna regressione» e il JSON non contiene le scadute: un rosso che non dice perche'. La diff deve stampare i gruppi scaduti, metterli nello stato JSON e nella sintesi."
+    },
+    {
+      "id": "R05-005",
+      "chiave": "AR-900",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k01-rim --base 727b48c^ --file cervello/spazzata-frase.mjs --prove cervello/test/riparazione-r05-ricerca.test.mjs --comando \"node --test {prove}\" --json  (checkout --detach 727b48c)"
+      },
+      "nota": "Confine della finestra uguale a prima: distanza 40 trovata, 41 no, sia nuovo sia base. File da 1,9 MB con la parola dopo assente: 4 ms contro 292 ms alla base. La prova deterministica (caratteri attraversati) al posto del processo figlio col tempo massimo e' una scelta migliore, non un buco."
+    },
+    {
+      "id": "R05-006",
+      "chiave": "AR-901",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k01-rim --base 77b4297^ --file cervello/spazzata-frase.mjs --prove cervello/test/riparazione-r05-ricerca.test.mjs --comando \"node --test {prove}\" --json  (checkout --detach 77b4297)"
+      },
+      "nota": "Riferimento mio a forza bruta: 9.000 casi a caso, 0 differenze; nessun posto trovato dalla base manca al nuovo. Caso costruito (seconda parola ripetuta, la prima e' un vicolo cieco): base 0 posti, nuovo 1. 20.000 «a» con frase di 5 «a»: 848 ms, nessuna esplosione."
+    },
+    {
+      "id": "R05-007",
+      "chiave": "AR-902",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k01-rim --base b2c4116^ --file cervello/spazzata-frase.mjs --prove cervello/test/riparazione-r05-intestazione.test.mjs --comando \"node --test {prove}\" --json  (checkout --detach b2c4116)"
+      },
+      "nota": "Colonna giusta con tabulazione, spazi doppi, CRLF, emoji, virgolette curve e due posti sulla stessa riga. Due frasi con un solo --attese: uscita 3. Il conto delle cartelle era gia' giusto alla base (readdirSync prima di contare), come dice R05. Confermato il difetto nuovo che R05 stesso dichiara: con «İ» la colonna slitta (6 invece di 4), minore, gia' in nuovi_difetti_visti."
+    },
+    {
+      "id": "R05-008",
+      "chiave": "AR-907",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 2,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k01-rim --base 0a16f10^ --file cervello/test/spazzata-frase.test.mjs --prove cervello/test/spazzata-frase.test.mjs --comando \"node {prove}\" --json  (checkout --detach 0a16f10) → ⛔ un file non puo' essere insieme correzione e prova"
+      },
+      "nota": "La macchina non puo' decidere (il file corretto e' la prova): ho rimesso il difetto com'e' scritto nella voce, cioe' tolta la difesa sulla cartella di partenza (mutante lstatSync(radice).isSymbolicLink() → false). Al commit: banco rosso, 18 su 19, cade il caso nuovo. Alla base col mutante: 18 su 18 verdi (il buco c'era). Alla testa col mutante: rosso. Nella sostanza la voce e' chiusa tutta; resta «parziale» solo perche' la prova rimessa non puo' decidere (uscita 2), come gia' dichiara R05: il mutante va in mutanti.json alla ricucitura, ed e' la regia a decidere se basta."
+    },
+    {
+      "id": "R05-010",
+      "chiave": "AR-912",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k01-rim --base 7fc03e0^ --file cervello/spazzata-frase.mjs --prove cervello/test/riparazione-r05-collegamenti.test.mjs --comando \"node --test {prove}\" --json  (checkout --detach 7fc03e0)"
+      },
+      "nota": "Repo di prova mio con --attese: collegamento a cartella fuori, annidato a tre livelli, a file .ts, al padre: uscita 3 col percorso fra i non letti (alla base uscita 0, il difetto). Collegamento rotto: muto, come dichiarato. Senza collegamenti: stessa uscita e stessi posti della base. NON VERIFICATO: se il sito vero ha collegamenti in app/components/lib/messages (il sito non e' in questa copia): se ne ha, ogni spazzata con --attese ora esce 3 finche' non si guardano."
+    }
+  ],
+  "campione": {
+    "R05": {
+      "accettato": true
+    }
+  },
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "Il guardiano dello stampo, con la diff proposta per R05-004, esce rosso scrivendo «Nessuna regressione»",
+      "severita": "minore",
+      "file": "cervello/stampo-check.mjs (diff in serve_file_altrui di R05-004)",
+      "descrizione": "Applicate le due diff, stampo-check esce 1 ma stampa «✅ Nessuna regressione», la sintesi del segnale dice «nessuna regressione» e lo stato JSON non porta le scadute. Prima di applicarla la diff deve stampare i gruppi scaduti e metterli in sintesi e JSON."
+    },
+    {
+      "titolo": "La guardia di avvio che R05-003 ha curato in conto-token vive in altri 100 file di cervello/, spazzata compresa",
+      "severita": "minore",
+      "file": "cervello/*.mjs (import.meta.url === `file://${process.argv[1]}`), per esempio cervello/spazzata-frase.mjs:248",
+      "descrizione": "Gia' alla base: copiata in una cartella con lo spazio, node spazzata-frase.mjs \"consegna gratuita\" --attese 0 esce 0 senza stampare niente, un cancello verde muto. Oggi la macchina gira in percorsi senza spazi, quindi l'effetto pratico e' basso; la cura di conto-token (realpath dei due lati) va portata ai fratelli, o la malattia va dichiarata nel registro di spazzata-fratelli."
+    },
+    {
+      "titolo": "Non verificato: collegamenti simbolici nel sito vero",
+      "severita": "da_verificare",
+      "file": "cervello/spazzata-frase.mjs (R05-010)",
+      "descrizione": "Se il sito ha collegamenti dentro app, components, lib o messages, ogni spazzata con --attese ora esce 3 finche' non si guardano. Il sito non e' in questa copia: va controllato all'unione."
+    }
+  ]
+}
