@@ -25,10 +25,10 @@
 // Due cure insieme, perché una sola non basta: il messaggio non insegna più il comando, **e** il
 // passaggio viene contato. Togliere l'istruzione senza contare sposterebbe solo il problema.
 
-import { existsSync, appendFileSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, appendFileSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { hostname } from "node:os";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { scriviJsonAtomico } from "./scrivi-json.mjs";
 
 /** Il marcatore che dice «sto misurando il trigger: la skill è spostata, non cancellata». */
 export const NOME_MARCATORE_MISURA = "MISURA-TRIGGER-IN-CORSO";
@@ -125,9 +125,6 @@ export function contaBypass(testo) {
 // il giro porta con la memoria: una sezione per macchina, e le forzature viste si UNISCONO a quelle
 // di prima invece di sostituirle. Così un clone nuovo, col registro vuoto, non azzera la storia.
 
-/** Dove il giro tiene lo specchio, dentro la memoria che esce dalla macchina. */
-export const SPECCHIO_PREDEFINITO = "MyCity-Vault/90-Memoria-AI/auto-coscienza/cancelli-commit.json";
-
 const chiaveBypass = (b) => `${b?.quando ?? ""}\t${b?.sha ?? ""}`;
 
 /**
@@ -166,7 +163,7 @@ export function unisciSpecchio(precedente, conto, { macchina, quando } = {}) {
  * sovrascrive: è storia, e un conto ripartito da zero sarebbe la bugia rassicurante.
  * @returns {{scritto: boolean, perche: string, specchio?: object}}
  */
-export function scriviSpecchio(file, conto, { macchina, quando } = {}) {
+export function scriviSpecchio(file, conto, { macchina, quando, env = process.env } = {}) {
   if (!conto || conto.letto !== true) return { scritto: false, perche: "il registro dei cancelli non si è potuto leggere: lo specchio resta com'era" };
   let precedente = null;
   if (existsSync(file)) {
@@ -178,10 +175,10 @@ export function scriviSpecchio(file, conto, { macchina, quando } = {}) {
   }
   const specchio = unisciSpecchio(precedente, conto, { macchina, quando });
   try {
-    mkdirSync(dirname(file), { recursive: true });
-    const tmp = `${file}.scrittura-${process.pid}`;
-    writeFileSync(tmp, JSON.stringify(specchio, null, 2) + "\n");
-    renameSync(tmp, file);
+    // La penna condivisa porta il freno della sola lettura: se non scrive, torna null e lo si dice.
+    if (scriviJsonAtomico(file, specchio, env) === null) {
+      return { scritto: false, perche: `lo specchio ${file} non è stato scritto: la memoria è in sola lettura (o la scrittura è stata fermata)` };
+    }
   } catch (e) {
     return { scritto: false, perche: `lo specchio ${file} non si scrive: ${e?.message || e}` };
   }
@@ -344,8 +341,9 @@ function main(argv) {
     if (iSpecchio >= 0) {
       const iMacchina = argv.indexOf("--macchina");
       const dato = argv[iSpecchio + 1];
-      const fileSpecchio = dato && !dato.startsWith("--") ? dato : join(dirname(fileURLToPath(import.meta.url)), "..", SPECCHIO_PREDEFINITO);
-      const s = scriviSpecchio(fileSpecchio, c, {
+      // Il percorso lo porta chi lancia (il giro): qui non è scritto. Senza percorso, niente specchio.
+      const fileSpecchio = dato && !dato.startsWith("--") ? dato : null;
+      const s = !fileSpecchio ? { scritto: false, perche: "--specchio vuole il percorso del file: nessuno specchio scritto" } : scriviSpecchio(fileSpecchio, c, {
         macchina: iMacchina >= 0 && argv[iMacchina + 1] ? argv[iMacchina + 1] : hostname(),
         quando: new Date().toISOString().slice(0, 16).replace("T", " "),
       });
