@@ -1474,10 +1474,25 @@ export function aggiornaViste(viste = {}, voci = [], scatto = 0) {
 /** Le voci che ho ripetuto abbastanza da non poterle più chiamare «appena viste», e che erano ancora
  *  vive all'ultimo scatto. Il secondo pezzo conta: una voce curata smette di comparire, e continuare
  *  a rinfacciarla sarebbe un guardiano che non si accorge di essere stato ascoltato. */
+// Un gradino alla volta, come nella busta: una media ripetuta `soglia` volte SALE a grave; da lì,
+// come ogni grave, diventa insistente dopo altre `soglia` volte. Prima la salita era solo una parola
+// nella busta: qui il filtro guardava la gravità registrata, e lo Stop una media ripetuta non la
+// vedeva mai, neanche alla sesta volta.
 export function vociInsistenti(viste = {}, scatto = 0, soglia = INSISTENZA) {
-  return Object.entries(viste)
+  const gravi = Object.entries(viste)
     .filter(([, v]) => v.n >= soglia && v.scatto === scatto && v.gravita === "grave")
     .map(([chiave, v]) => ({ chiave, n: v.n, file: v.file, cosa: v.cosa }));
+  const salite = Object.entries(viste)
+    .filter(([, v]) => v.n >= 2 * soglia && v.scatto === scatto && v.gravita === "media")
+    .map(([chiave, v]) => ({ chiave, n: v.n, file: v.file, cosa: v.cosa, salita: "media→grave" }));
+  return [...gravi, ...salite];
+}
+
+// Le voci che ADESSO pesano come gravi: le gravi, più le medie già salite (ripetute `soglia` volte).
+// È lo stesso gradino della busta, ma sul dato: il libro mastro scrive «blocca» anche per loro, non
+// più «avvisa» per una voce che la busta dice salita a grave.
+export function graviConSalite(voci = [], viste = {}, soglia = INSISTENZA) {
+  return voci.filter((v) => v.gravita === "grave" || (v.gravita === "media" && (viste?.[chiaveVoce(v)]?.n || 0) >= soglia));
 }
 
 /**
@@ -2164,6 +2179,8 @@ export function verdettoDelDelta({ soloStaged = false, da = null, senzaRaggio = 
  * morte — e vale per tutti e due i canali, altrimenti «ha girato» dipenderebbe da quale hook è
  * scattato per ultimo.
  */
+// Le viste dell'ultimo scatto di QUESTO processo: servono al libro mastro per contare le salite.
+let ultimeViste = {};
 export function scatto(esito, nToccati) {
   let precedente = {};
   let n = 0;
@@ -2177,6 +2194,7 @@ export function scatto(esito, nToccati) {
   }
   n += 1;
   const viste = aggiornaViste(precedente, esito.voci, n);
+  ultimeViste = viste;
   try {
     writeFileSync(
       join(REPO, BATTITO),
@@ -2270,7 +2288,8 @@ function main() {
     // illeggibile a chi la deve interpretare, e il verdetto tornerebbe a sparire nel log.
     const busta = scatto(esito, toccati.length);
     if (busta) console.log(busta);
-    chiudi(mastro, rossi.length ? "blocca" : busta ? "avvisa" : "ok", rossi.map((v) => `${v.classe} ${v.file}`).join(" · "));
+    const pesanti = graviConSalite(esito.voci, ultimeViste);
+    chiudi(mastro, pesanti.length ? "blocca" : busta ? "avvisa" : "ok", pesanti.map((v) => `${v.classe} ${v.file}`).join(" · "));
     // Avvisa, non blocca: un freno che ferma un Edit a metà lavoro viene spento in un giorno, e un
     // controllo spento è peggio di nessun controllo (insegna che il verde non vuol dire niente).
     // Il freno che BLOCCA sta al commit, dove fermarsi non costa il lavoro in corso.
