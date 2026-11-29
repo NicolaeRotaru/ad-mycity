@@ -1,0 +1,8 @@
+2026-11-29 13:43 · R01 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 13:43 · R02 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 13:43 · R03 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 13:43 · R04 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 13:43 · R05 · in lavoro · guardia 🔴 · referto – · unione (sotto) · nessuna
+2026-11-29 13:43 · R06 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 13:43 · onda 1 · prova-unione ⏳
+2026-11-29 13:44 · R05 · in lavoro · guardia 🔴 (prova comune ondata-sito.test.mjs) · referto – · unione (sotto) · send_message a R05: rimettere la prova, test nuovi in un file suo, la modifica del test vecchio come serve_file_altrui
