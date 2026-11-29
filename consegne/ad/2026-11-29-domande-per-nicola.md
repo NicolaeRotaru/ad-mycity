@@ -7,10 +7,27 @@ tipo: domande per Nicola
 
 > **In due righe.** Dei 341 difetti che hanno bisogno di una persona, questi 68 si sbloccano solo con una tua risposta in chat: nessun clic in altre app. Rispondi col numero («4: sì, sempre»), anche poche alla volta.
 
+## In parole semplici
+
+Ci sono difetti che una macchina non può chiudere da sola. Alcuni chiedono una tua scelta, altri un tuo gesto in un'altra app, altri solo il tuo occhio alla fine. Qui sotto ci sono solo quelli che si sbloccano con una risposta in chat.
+
+## Cosa cambia per te
+
+Ogni risposta sblocca un difetto. Per esempio, alla domanda 31 rispondi «90 giorni» e io scrivo quel tempo nel sito e nell'informativa.
+
+## Cosa devi fare
+
+Rispondere col numero, anche poche domande alla volta. Le risposte le scrivo nelle schede e nel registro delle decisioni.
+
+## Cosa non ho verificato
+
+- La divisione l'ha fatta un senior col modello leggero, leggendo le schede una per una. Su 10 voci era in dubbio: per esempio il voto della Cabina e PostHog, che possono essere sia una risposta sia un gesto in un'app.
+- Le domande 59 e 60 di PostHog sono la stessa scelta vista da due schede: una risposta vale per tutte e due.
+
 ## Come sono divisi i 341
 
 - **68 aspettano solo una tua risposta** in chat: sono qui sotto (11 della macchina, 57 del sito).
-- **17 chiedono un gesto fuori dalla chat**: 10 della macchina (impostazioni di Supabase, GitHub, il server, Claude Code) e 7 del sito (una telefonata al commercialista o un parere del legale).
+- **17 chiedono un gesto fuori dalla chat.** 10 sono della macchina: impostazioni di Supabase, GitHub, il server e Claude Code. 7 sono del sito: una telefonata al commercialista o un parere del legale.
 - **256 non chiedono niente a te per essere lavorati**: li riparo io in una richiesta di unione, e a te tocca solo, alla fine, guardare se sono chiusi.
 
 ## Le domande
@@ -106,28 +123,23 @@ tipo: domande per Nicola
 
 ## I 17 gesti fuori dalla chat
 
-- Supabase: limitare la chiave che scrive le firme
-- Supabase: separare e ruotare il token di gestione
-- Supabase: firmare e applicare migrazione sui lavori
-- Supabase: firmare e applicare regole di accesso per negozio
-- GitHub: impostazioni dei rami, controllo obbligatorio
-- Server Hetzner: controllare, riaccendere, collegarsi via ssh
-- Server: salvare il lavoro su un ramo GitHub
-- Server e decisioni: copiare dati, archiviare lavori, riaccendere
-- Server e GitHub: ruotare la chiave GitHub
-- Incollare il freno nelle impostazioni di Claude Code
-- Telefonata al commercialista sui dati fiscali
-- Parere del legale sui Termini
-- Telefonata al commercialista sulla fatturazione commissioni
-- Parere del legale sulla seconda spunta
-- Parere del legale sul testo di recesso
-- Telefonata al fiscalista sulla segnalazione DAC7
-- Parere del legale sulla clausola consegna rimasti
-
-## Cosa non ho verificato
-
-- La divisione l'ha fatta un senior col modello leggero, leggendo le schede una per una. Su 10 voci era in dubbio: per esempio il voto della Cabina e PostHog, che possono essere sia una risposta sia un gesto in un'app.
-- Le domande 59 e 60 di PostHog sono la stessa scelta vista da due schede: una risposta vale per tutte e due.
+- Supabase: limitare la chiave che scrive le firme.
+- Supabase: separare e ruotare il token di gestione.
+- Supabase: firmare e applicare migrazione sui lavori.
+- Supabase: firmare e applicare regole di accesso per negozio.
+- GitHub: impostazioni dei rami, controllo obbligatorio.
+- Server Hetzner: controllare, riaccendere, collegarsi via ssh.
+- Server: salvare il lavoro su un ramo GitHub.
+- Server e decisioni: copiare dati, archiviare lavori, riaccendere.
+- Server e GitHub: ruotare la chiave GitHub.
+- Incollare il freno nelle impostazioni di Claude Code.
+- Telefonata al commercialista sui dati fiscali.
+- Parere del legale sui Termini.
+- Telefonata al commercialista sulla fatturazione commissioni.
+- Parere del legale sulla seconda spunta.
+- Parere del legale sul testo di recesso.
+- Telefonata al fiscalista sulla segnalazione DAC7.
+- Parere del legale sulla clausola consegna rimasti.
 
 ---
 
