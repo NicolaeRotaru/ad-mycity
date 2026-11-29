@@ -277,6 +277,8 @@ un elenco che da qui non si vede: il loro stato non è verificato.
 
 | Ruolo | Id |
 |---|---|
+| AD, sessione «Difetti rimasti e risolvibili» (29/11): domande di Nicola e unioni | `session_015BmpnWFwbHRBXuK9B7HRYz` |
+| Regia della riparazione degli 89 difetti della macchina (29/11, ramo `claude/great-dijkstra-2yfhmx-riparazione`, tetto 300 $) | `session_015BmpnXbfHGRgmfetKM2erg` |
 | «Sito, piano e analisi automatici all'accettazione», PR su mycity | `session_01R8112Kun6Wo8nBHSChBjwv` |
 | «Servizi oltre ai prodotti per i venditori», PR su mycity | `session_01R8112L6m92yFKbgNBKNr7B` |
 | «Verifica sessioni completate», AD, controllo delle sessioni | `session_01R8112L2JFRP34XMFymdS4d` |

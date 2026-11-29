@@ -1187,7 +1187,9 @@ Contenuto: `consegne/audit/2026-10-25-consumo-token.md`.
 
 ---
 
-### 🔴 #203 — Cambia oggi le chiavi del database del sito: una chiave segreta non è più segreta · ⏳ accodata 2026-10-11 23:15
+### 🔴 #203 — Cambia oggi le chiavi del database del sito: una chiave segreta non è più segreta · ⏳ accodata 2026-10-11 23:15 · ✅ FATTO (detto da Nicola il 2026-11-29 13:37) · @ad
+
+> ✅ **2026-11-29 13:37 — Fatto, lo dice Nicola in chat.** È la risposta 50 delle domande: «Garante deciso, password sì, chiavi sì, 13/10 ero io». La decisione sul Garante è presa col DPO. Le password dell'amministratore sono cambiate e l'account di prova è bloccato: è la #202. Le chiavi del database sono cambiate: è questa #203. L'accesso da amministratore del 13/10 alle 15:11 era Nicola, non un'intrusione. Nessun sensore lo ha verificato da solo: vale la sua parola.
 
 > ⏰ **2026-10-31 09:15 — Ancora aperta: l'ho ricontrollato oggi.** La procedura nuova te l'ho scritta in chat stamattina. La parte della chiave di servizio sul sito aspetta l'unione dell'ondata 1.
 

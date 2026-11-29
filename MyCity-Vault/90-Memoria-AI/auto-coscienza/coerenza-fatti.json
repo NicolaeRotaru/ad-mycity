@@ -1,12 +1,12 @@
 {
-  "data": "2026-11-29 13:12",
+  "data": "2026-11-29 13:51",
   "esito": "ok",
-  "copertura": 2525,
+  "copertura": 2528,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 95,
-  "cacce_aperte": 112,
-  "file_scansionati": 2525,
+  "cacce_aperte": 116,
+  "file_scansionati": 2528,
   "incoerenze": [],
   "cacce": [
     {
@@ -196,6 +196,18 @@
       "copie_trovate": 0
     },
     {
+      "fatto": "consegna.raggio",
+      "pattern": "Si consegna fino a 5 km dal negozio, in linea d'aria",
+      "dal": "2026-11-29 12:20",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "consegna.raggio",
+      "pattern": "Si consegna fino a 5 km dal negozio, in linea d'aria: al lancio consegna Nicola, in bici. Nicola, 2026-10-28: «mi ero sbagliato, la consegna va fatta in un area 5 km». Prima il confine era 10 km (27/10) e 25 km (26/10); il codice del sito (RAGGIO_CONSEGNA_KM) passa a 5 nel sesto giro della fase 2.",
+      "dal": "2026-11-29 12:20",
+      "copie_trovate": 0
+    },
+    {
       "fatto": "lancio.criterio",
       "pattern": "Da precisare con lui se vale anche per i difetti minori",
       "dal": "2026-10-31 08:24",
@@ -217,6 +229,18 @@
       "fatto": "logistica.bici-consegna",
       "pattern": "Bici pronta: Nicola consegna in bici, fino a 10 km dal negozio (Nicola, 2026-10-27).",
       "dal": "2026-10-28 08:35",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "negozi.attesa-concordata",
+      "pattern": "non deve alzare l'allarme anti-churn su questo id fino al 30/11/2026 compreso",
+      "dal": "2026-11-29 13:19",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "negozi.attesa-concordata",
+      "pattern": "c0b240c0-2a86-4218-9d0f-5154f08ff929 (Pane Quotidiano) — attesa concordata con Nicola, non e' churn: la sentinella negozio_fermo non deve alzare l'allarme anti-churn su questo id fino al 30/11/2026 compreso (Nicola, 2026-10-26: «Attesa su Pane Quotidiano: fino al 30/11»).",
+      "dal": "2026-11-29 13:19",
       "copie_trovate": 0
     },
     {
