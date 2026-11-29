@@ -1948,3 +1948,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Regia:** Nicola ha prima scritto «R B» e subito dopo «ho sbagliato: R A». Le squadre R01, R02 e R03 (i difetti gravi) lavorano con ultracode. Il tetto della campagna passa da 300 a circa 310 $, la stima di A che Nicola aveva davanti. Correzione mandata alla regia seconda.
 - **AI del sito (56, 57, 58):** le funzioni si collegano e hanno i loro tetti (2 € al giorno per negozio, 20 € per il sito), ma il lavoro lo fa l'AD e mai un'API di IA a pagamento. È coerente col fatto ad.uso-e-crediti.
 - **Colore:** 🟡.
+
+## 2026-11-29 15:48 — La diagnosi gratuita del sito SDG chiede Maps, sito e social
+- **Cosa:** Nicola, 15:18, con la foto di /contatti: la diagnosi deve sfruttare il metodo del venditore, col link di Maps, i social e il sito in una casella apposta. Cinque caselle facoltative nel modulo, link controllati e puliti nel messaggio. NicolaeRotaru/SDG#2, base `claude/sweet-edison-14n1wk` (il ramo principale del sito SDG).
+- **Perché così e non automatica:** il modulo oggi compone solo un messaggio, senza server. Le caselle servono in tutte e due le strade: ora al venditore, che incolla i link nella sua pagina; domani alla diagnosi che parte da sola, ferma sulle tre domande del 27/11 e sul consumo del piano Max.
+- **Collaudo:** un collaudatore che non l'ha costruito: regge, sei minori, quattro corretti.
+- **Colore:** 🟡 codice in un ramo con PR; unisce Nicola. Pubblicare i contatti sul sito resta 🔴, carta «Metti i contatti veri nel sito SDG».
