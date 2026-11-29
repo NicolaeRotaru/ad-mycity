@@ -37,9 +37,9 @@ export function esitoPallino(d: DatiPallino): EsitoPallino {
 /**
  * Quali id del precarico vanno rimessi in gioco (cioè richiesti di nuovo al giro dopo): SOLO quelli
  * che non sono tornati affatto. Una riga arrivata vuota è un lavoro che davvero non ha testo e non si
- * richiede ogni otto secondi.
+ * richiede ogni otto secondi. Le righe tornate senza id (il tipo dei dettagli lo ammette) si saltano.
  */
-export function idsDaRimettereInGioco(chiesti: string[], tornate: Array<{ id: string }>): string[] {
-  const arrivati = new Set((tornate || []).map((r) => r.id));
+export function idsDaRimettereInGioco(chiesti: string[], tornate: Array<{ id?: string }>): string[] {
+  const arrivati = new Set((tornate || []).map((r) => r.id).filter((id): id is string => !!id));
   return (chiesti || []).filter((id) => !arrivati.has(id));
 }
