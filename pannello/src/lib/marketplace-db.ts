@@ -2,7 +2,7 @@
 // memoria dell'assistente. Usa Supabase/PostgREST via fetch (solo richieste GET).
 
 import { demoAttivo, metricheDemo } from "@/lib/demo";
-import { esitoErroreLettura } from "@/lib/metriche-cabina";
+import { esitoErroreLettura, ultimoOrdinePerCliente } from "@/lib/metriche-cabina";
 
 const URL = process.env.MARKETPLACE_SUPABASE_URL;
 const KEY = process.env.MARKETPLACE_SUPABASE_KEY;
@@ -234,10 +234,9 @@ export async function getMetriche(): Promise<Metriche> {
     const seLetto = (n: number) => (cartsR.ok ? n : undefined);
     const seRecupero = (n: number) => (cartsR.ok && cartsR.conRecupero ? n : undefined);
 
-    const ultimoOrdine: Record<string, number> = {};
-    for (const o of orders) {
-      if (o.user_id) ultimoOrdine[o.user_id] = Math.max(ultimoOrdine[o.user_id] || 0, t(o.created_at));
-    }
+    // Una riga con la data illeggibile si salta PRIMA del Math.max: con un NaN dentro il cliente
+    // avrebbe «ultimo ordine» NaN per sempre e sparirebbe dal conto dei dormienti.
+    const ultimoOrdine = ultimoOrdinePerCliente(orders);
     const ultimi = Object.values(ultimoOrdine);
     // Clienti attivi = clienti distinti che hanno ordinato nella finestra.
     const attiviIn = (pred: (iso: string) => boolean) =>
