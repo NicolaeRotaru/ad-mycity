@@ -107,9 +107,16 @@ function leggiTetti() {
  * nasce dopo è invisibile finché qualcuno non lo aggiunge a mano, e se ne accorge solo quando la CI
  * è già rossa. Registrato come difetto suo nel cantiere invece di allargare questo lotto.
  */
-const CAMPI_DEL_LOTTO = ["verifica", "stato", "chiusura", "sintomo"];
+//
+// 29/11/2026 — LA CURA DELLA MALATTIA, NON DEL PUNTO (AR-756). La quarta volta è arrivata col rinvio
+// tolto da Nicola su 123 schede (`ripresa` → `ripresa_tolta`) e col campo `dove` scritto su 20: di
+// nuovo «zero difetti toccati» col cantiere cambiato, di nuovo exit 2 in CI. Il metro adesso è
+// rovesciato: conta OGNI campo della scheda TRANNE quelli di prosa (note, titoli, timbri, fonti).
+// Un campo che nasce domani è visibile da subito. Un falso «toccato» costa una mutazione in più che
+// gira; un falso «non toccato» acceca il cancello e blocca la CI: nel dubbio, il primo.
+const CAMPO_DI_PROSA = /^(titolo|descrizione|impatto|origine|provenienza|fonte|verifica_storica|lezione\w*|nota\w*|timbro\w*|\w+_nota|\w+_fonte|\w+_perche)$/;
 
-const improntaScheda = (d) => JSON.stringify(CAMPI_DEL_LOTTO.map((c) => d?.[c] ?? null));
+const improntaScheda = (d) => JSON.stringify(Object.keys(d || {}).filter((k) => !CAMPO_DI_PROSA.test(k)).sort().map((k) => [k, d[k]]));
 
 /** Gli id dei difetti su cui questo lotto ha lavorato, rispetto al ramo pubblicato. */
 export function difettiToccati(cantiereOra, cantierePrima) {
