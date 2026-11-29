@@ -14,3 +14,10 @@
 2026-11-29 14:05 · R06 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
 2026-11-29 14:05 · onda 1 · prova-unione ⏳
 2026-11-29 14:11 · R04 · in lavoro · guardia 🔴 (t.skip condizionato in riparazione-r04-setup-riallinea.test.mjs:132) · referto lotto 1 · unione ⏳ · send_message a R04: togliere lo skip; correggere ora il rosso misura-che-non-sporca
+2026-11-29 14:18 · R01 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 14:18 · R02 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 14:18 · R03 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 14:18 · R04 · in lavoro · guardia 🔴 · referto ⏳ 5 voci · unione (sotto) · nessuna
+2026-11-29 14:18 · R05 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-11-29 14:18 · R06 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-11-29 14:18 · onda 1 · prova-unione ⏳
