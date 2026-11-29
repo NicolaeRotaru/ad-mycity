@@ -96,7 +96,7 @@ export async function selectRowsEsito(
   table: string,
   qs: string,
   opz?: { contaTotale?: boolean }
-): Promise<{ rows: any[]; ok: boolean; troncato: boolean }> {
+): Promise<{ rows: any[]; ok: boolean; troncato: boolean; colonnaMancante?: boolean }> {
   try {
     const res = await fetch(`${URL}/rest/v1/${table}?${qs}`, {
       headers: headers(opz?.contaTotale ? { Prefer: "count=exact" } : undefined),
@@ -105,7 +105,9 @@ export async function selectRowsEsito(
     if (!res.ok) {
       const body = await res.text().catch(() => "");
       console.error(`[marketplace-db] query '${table}' fallita: ${res.status} ${body.slice(0, 200)}`);
-      return { rows: [], ok: false, troncato: false };
+      // Il database ha RIFIUTATO una colonna (42703): e' una risposta, non un guasto passeggero.
+      const colonnaMancante = res.status === 400 && (/"code"\s*:\s*"42703"/.test(body) || /column \S+ does not exist/i.test(body));
+      return { rows: [], ok: false, troncato: false, colonnaMancante };
     }
     const d = await res.json();
     const rows = Array.isArray(d) ? d : [];
@@ -162,14 +164,18 @@ export async function leggiCarrelli(
     return { ...solo, conRecupero: false };
   }
   const adesso = Date.now();
+  let colonnaRifiutata = false;
   if (!MEMORIA_RIPIEGO_148.saltaSonda(adesso)) {
     const preciso = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: true, ...opz }), { contaTotale: true });
     if (preciso.ok) return { ...preciso, conRecupero: true };
+    colonnaRifiutata = preciso.colonnaMancante === true;
   }
   // La migrazione 148 non e' applicata la': si rinuncia al QUANDO, non al FATTO.
   const base = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: false, ...opz }), { contaTotale: true });
-  // Si ricorda solo se il ripiego ha funzionato (la colonna manca davvero, non e' una rete che cade).
-  if (base.ok) MEMORIA_RIPIEGO_148.ricorda(adesso);
+  // Si ricorda SOLO se la sonda e' partita adesso ed e' stata rifiutata per la colonna che manca.
+  // Una sonda saltata non rinnova la memoria (la Cabina legge ogni minuto: si allungherebbe per
+  // sempre), e un 500 o una rete che cade non dicono che la 148 manca.
+  if (colonnaRifiutata && base.ok) MEMORIA_RIPIEGO_148.ricorda(adesso);
   return { ...base, conRecupero: false };
 }
 
