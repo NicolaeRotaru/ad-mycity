@@ -618,6 +618,9 @@ while (aperti.length && giro < MAX_GIRI) {
   for (const d of aperti) {
     const e = padroneDi(d)
     if (!e) { restano.push({ ...d, perche: "non so di quale pacchetto e': il file in «dove» non e' fra i file toccati del gruppo del revisore" }); continue }
+    // Un pacchetto gia' fermo (un'altra lente del suo riesame non e' conclusa) non ha un ramo che si ricuce: la
+    // squadra e i collaudi della correzione sarebbero agenti spesi per niente. Il grave resta aperto, col perche'.
+    if (e.stato !== "regge") { restano.push({ ...d, pacchetto: e.p.chiave, perche: "il pacchetto e' gia' fermo («" + e.stato + "»): la correzione non parte su un ramo che non si ricuce" }); continue }
     if (!per.has(e)) per.set(e, [])
     per.get(e).push({ ...d, pacchetto: e.p.chiave })
   }

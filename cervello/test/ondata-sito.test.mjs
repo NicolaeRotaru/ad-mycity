@@ -1125,3 +1125,26 @@ test("AR-1027 — un rifacimento senza nota non si porta dietro la nota del prim
   assert.ok(dopo.length >= 1);
   for (const c of dopo) assert.doesNotMatch(c.prompt, /NOTA-VECCHIA/, c.label + ": la nota del primo frammento non vale per il rifacimento");
 });
+
+// ── riparazione R05: il grave nato su un pacchetto gia' fermo, e la riserva del riesame per lente ──
+
+test("un grave nato su un pacchetto gia' fermato da un altro riesame non lancia squadra ne' collaudi: resta aperto e ferma il ramo", async () => {
+  // Un pacchetto con due file in due lenti: il riesame della prima cade (pacchetto fermo), quello della seconda
+  // trova un grave nato. Prima la correzione partiva lo stesso su un ramo che non si ricuce.
+  const schede = {
+    ondata: 3,
+    pacchetti: [{ chiave: "lib/uno/m.ts", file: ["lib/uno/m.ts", "lib/due/n.ts"], rischio: "nessuno", lente: "lente-uno", difetti: [{ chiave: "k1", titolo: "t", gravita: "grave" }] }],
+    lenti_per_file: { "lib/uno/m.ts": "lente-uno", "lib/due/n.ts": "lente-due" },
+  };
+  const { esito, etichette } = await lancia((l) => {
+    if (l === "riesame:lente-uno") return new Error("rete caduta");
+    if (l === "riesame:lente-due") return { regge: false, difetti: [{ ...NATO, dove: "lib/due/n.ts:5" }] };
+    return undefined;
+  }, { ...ARGS, schede });
+  assert.ok(etichette.some((l) => l === "riesame:lente-due"), "il riesame della seconda lente deve esserci stato");
+  assert.deepEqual(etichette.filter((l) => /^correzione/.test(l) || (l.startsWith("collaudo") && l.includes("correzione"))), [], "nessun agente speso su un pacchetto gia' fermo");
+  assert.notEqual(esito.pacchetti.find((p) => p.pacchetto === "lib/uno/m.ts").stato, "regge");
+  assert.equal(esito.gravi_aperti.length, 1, "il grave non sparisce");
+  assert.match(esito.gravi_aperti[0].perche, /gia' fermo/);
+  assert.equal(esito.chiedi_a_nicola, true);
+});
