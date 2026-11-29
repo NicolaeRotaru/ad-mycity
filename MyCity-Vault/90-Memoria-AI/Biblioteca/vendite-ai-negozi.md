@@ -78,7 +78,7 @@ Fonte: saggio letto per intero. **Opinione**, ma di chi ha visto centinaia di st
 12. **Cerca la vena giusta osservando chi si entusiasma** (Pinterest e i blogger di design): primo lancio largo,
     poi guardi chi risponde meglio e vai a cercarne altri uguali.
 
-### C. Come i marketplace conquistano chi vende (a16z, NFX)
+### C. Il primo lato da convincere nei marketplace (a16z, NFX)
 Fonti: NFX 2019 (esperienza su oltre 60 marketplace, **opinione**), a16z 2021 (**racconto di un fondatore**),
 Chen via Lenny's Newsletter (analisi di marketplace reali, secondaria, letta solo in estratto).
 

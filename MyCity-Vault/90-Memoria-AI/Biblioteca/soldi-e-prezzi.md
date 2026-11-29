@@ -147,7 +147,7 @@ canone, dopo la parte del partner SDG. Mi mancano entrambi i numeri (vedi in fon
 ### 13. Come girano i soldi su Stripe nel nostro caso
 **L'idea.** Stripe Connect ha tre modi di incassare. MyCity usa il terzo, «addebiti e trasferimenti separati»:
 il cliente paga MyCity, poi MyCity trasferisce la sua parte al negozio (l'ho visto nel codice del sito).
-Con questo modo il conto di MyCity paga il costo di Stripe, i rimborsi e le contestazioni carta.
+In questo modo le spese ricadono sul conto di MyCity: commissioni Stripe, rimborsi e contestazioni carta.
 Un rimborso al cliente **non** riprende da solo i soldi già girati al negozio: va stornato il trasferimento.
 **Da chi.** Documentazione Stripe. **Solidità:** misurata, è il comportamento del sistema.
 **Per MyCity.** Il codice storna già il trasferimento quando c'è un rimborso. Va controllato in ogni
@@ -175,34 +175,34 @@ negozio, cioè proprio quello che il paletto 1 vieta. Il canone deve essere una 
 ## Cosa cambia per MyCity
 Prima quelle che si vedono in cassa entro 2-4 settimane.
 
-1. 🟢 verde — **Riconciliazione a tre vie ogni mese**, partendo dagli ordini di Pane Quotidiano: ordine,
+- **Proposta 1.** 🟢 verde — **Riconciliazione a tre vie ogni mese**, partendo dagli ordini di Pane Quotidiano: ordine,
    incasso Stripe, trasferimento al negozio, con rimborsi e storni. Più il conto in tre righe: GMV, ricavo, cassa.
    *Cinque domande:* lavoro interno. Nessuna fatica per negozio e cittadino. Nessun paletto toccato. Si vede subito.
-2. ✅ già fatto il 31/10/2026, verificato dall'AD il 28/11. ~~**Correggere la frase sui tempi del bonifico** sul sito, in un branch. Frase proposta: «il trasferimento parte
+- **Proposta 2.** ✅ già fatto il 31/10/2026, verificato dall'AD il 28/11. ~~**Correggere la frase sui tempi del bonifico** sul sito, in un branch. Frase proposta: «il bonifico parte
    un'ora dopo la consegna. I soldi sono disponibili dopo circa 3 giorni lavorativi dal pagamento, 7 il primo».
    Prima va letta la pagina «Guadagni» per vedere cosa dice davvero. *Cinque domande:* protegge la fiducia del
    negozio. Zero fatica in più. Nessun paletto toccato. Evita la prima delusione nelle prime settimane.~~
-3. 🟢 verde — **Report «quanto ti ha reso il canone»** per ogni negozio: vendite in più via MyCity, margine
+- **Proposta 3.** 🟢 verde — **Report «quanto ti ha reso il canone»** per ogni negozio: vendite in più via MyCity, margine
    stimato, confronto col canone. Preparo il modello. Mandarlo ai negozi è 🟡/🔴. *Cinque domande:* è il report
    in linguaggio di cassa del paletto 6. Zero fatica. È la prova del primo risultato entro 2-4 settimane.
-4. 🔴 rosso, decide Nicola — **Valutare la garanzia al posto della metà prezzo**: «primo risultato o non paghi
+- **Proposta 4.** 🔴 rosso, decide Nicola — **Valutare la garanzia al posto della metà prezzo**: «primo risultato o non paghi
    il primo mese». La leva è già scritta in CONTESTO, paragrafo 5. Sostituisce uno sconto che si dà a tutti. Se il
    risultato arriva, la garanzia non costa nulla. Lo sconto si paga sempre. *Cinque domande:* toglie il rischio al
    negozio. Nessuna fatica in più. Lega il prezzo al paletto 4. È un cambio di prezzo, quindi solo con la firma.
-5. 🟢 verde — **Conto della consegna per ordine**: con quale spesa minima o costo di consegna l'ordine con rider
+- **Proposta 5.** 🟢 verde — **Conto della consegna per ordine**: con quale spesa minima o costo di consegna l'ordine con rider
    non perde soldi. Cambiare davvero il prezzo è 🔴. *Cinque domande:* niente app nuove. Tocca il cittadino solo se
    si cambia il prezzo. Si vede in cassa subito, perché ogni ordine in perdita è cassa che esce.
-6. 🟢 verde — **Prova «vivo per inerzia» una volta al mese**: spese fisse, margine per canone dopo SDG, canoni
+- **Proposta 6.** 🟢 verde — **Prova «vivo per inerzia» una volta al mese**: spese fisse, margine per canone dopo SDG, canoni
    pagati che servono per pareggiare, mesi di autonomia. *Cinque domande:* lavoro interno. Serve a decidere quanti
    negozi firmare prima di spendere in acquisizione.
-7. 🟢 verde per le domande, 🔴 per farle — **Mettere alla prova il listino** con le tre domande di Ramanujam
+- **Proposta 7.** 🟢 verde per le domande, 🔴 per farle — **Mettere alla prova il listino** con le tre domande di Ramanujam
    (accettabile, caro, troppo caro) durante le visite di vendita, su 5-10 negozi dei segmenti in calendario.
    Scrivo il copione; le domande le fa Nicola o il partner. *Cinque domande:* nessuna funzione nuova. Capire
    il prezzo giusto evita disdette dopo il primo mese.
-8. 🟢 verde — **Contare tutto il costo d'acquisto**: metà prezzo del primo mese, kit in copisteria, ore di Nicola.
+- **Proposta 8.** 🟢 verde — **Contare tutto il costo d'acquisto**: metà prezzo del primo mese, kit in copisteria, ore di Nicola.
    E da subito: disdette al mese e mesi per ripagare un negozio. *Cinque domande:* lavoro interno. La regola dei
    90 giorni sta in CONTESTO, paragrafo 8. Si vede solo se si misura dal primo mese.
-9. 🟡 giallo — **Incassare il canone con un abbonamento Stripe separato**, non trattenuto dalle vendite del
+- **Proposta 9.** 🟡 giallo — **Incassare il canone con un abbonamento Stripe separato**, non trattenuto dalle vendite del
    negozio. Costruirlo in un branch è 🟡; il primo addebito vero è 🔴. *Cinque domande:* niente app nuove per il
    negozio. Rispetta il paletto 1, perché il canone non sembra una tassa sulle vendite.
 
@@ -259,7 +259,7 @@ Testo pronto da incollare in `MyCity-Vault/07-Agenti/kit/finanza-KIT.md`. **Non 
 - **Gurley, Skok e Campbell li ho visti solo nei risultati di ricerca.** I loro siti sono bloccati dalla rete
   della sessione: abovethecrowd.com, forentrepreneurs.com e il blog di Christoph Janz rispondono 403.
 - **Le tariffe Stripe in euro non le ho verificate.** La pagina globale dice 2 dollari al mese per conto attivo e
-  0,25% più 25 centesimi per payout. Per le cifre in euro e per il costo di una carta europea serve il conto Stripe.
+  0,25% più 25 centesimi per ogni bonifico. Nel conto Stripe di MyCity c'è il numero vero.
 - **Il 3% di disdette al mese** per i piccoli negozi: lo riportano blog di settore, nessuno mostra la fonte dei dati.
 - **Le percentuali di Glovo, Deliveroo e Just Eat** vengono da giornali di settore, in parte del 2020-2021.
 - **Non ho letto:** le spese fisse mensili di MyCity, la parte del canone che va al partner SDG

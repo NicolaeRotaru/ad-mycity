@@ -118,15 +118,15 @@ Per MyCity: il sito lo scrive solo la macchina, e Nicola non legge il codice. Se
 Nessuna proposta qui porta incassi da sola: proteggono la cassa, perché un guasto nel pagamento è un ordine perso. Per questo vengono prima quelle sul percorso dei soldi.
 Le cinque domande valgono uguali per tutte. Non cambiano abitudini a negozianti e cittadini e non aggiungono fatica a nessuno dei due. Non rompono paletti e servono a ogni negozio allo stesso modo. L'effetto in 2-4 settimane è «meno guasti», non «più incassi».
 
-1. 🟡 **La lista di controllo qui sotto diventa obbligatoria sulle PR che toccano i soldi.** Vuol dire pagamenti, ordini, rimborsi e pagamenti ai negozi. Il collaudatore risponde sì o no e allega le risposte alla PR. Cinque domande: zero fatica fuori, e protegge il percorso dove un errore è un incasso perso.
-2. 🟡 **knip nella CI: due settimane solo come rapporto, poi freno sulle cose nuove.** Nel primo giro si leggono i risultati e si tolgono i falsi allarmi con la configurazione. I morti veri si cancellano: restano nella storia di git, quindi si recuperano. Poi la CI diventa rossa solo se una PR aggiunge un file, un export o una libreria inutile. Cinque domande: lavoro interno, il sito diventa più piccolo e più facile da riparare.
-3. 🟡 **Un tetto di 400 righe di logica scritta a mano per PR, prove escluse.** Sopra, si divide il lavoro in due PR. Migrazioni e file generati non contano. 400 è un punto di partenza, a metà fra le 662 di oggi e le 100 di Google, e deve scendere. Cinque domande: zero effetti fuori, la revisione torna a poter leggere ogni riga.
-4. 🟡 **Riordino e cambi di comportamento in PR separate.** Una PR sposta, rinomina o riformatta. Un'altra cambia cosa fa il sito. Cinque domande: zero effetti fuori, e ogni PR si annulla da sola senza trascinarsi dietro l'altra.
-5. 🟢 **Prima di scrivere un aiutante, cercarlo in `lib/`.** È una regola per il quaderno e non costa niente. Primo caso da guardare: le tre `formatDate`, da confrontare prima di unirle, perché potrebbero dare formati diversi apposta.
-6. 🟡 **jscpd, un rilevatore di copia-incolla, solo come rapporto su `lib/` e `app/api/`.** Serve a vedere i doppioni prima che si separino come i due `ErrorState`. Cinque domande: interno.
-7. 🟡 **I tre `catch {}` vuoti.** Quello della condivisione in `app/lists/[id]/page.tsx:289` è quasi certamente giusto (l'utente chiude la finestra di condivisione), ma va scritto il perché. Gli altri due, `app/profile/addresses/page.tsx:92` e `lib/analytics/posthog.tsx:403`, vanno letti: un errore inghiottito non lo vede nessuno. Cinque domande: piccolo e reversibile.
-8. 🟢 **I file grandi non si riscrivono per principio.** `payout.ts` e la rotta degli ordini in contanti si toccano solo quando serve una modifica lì. Prima si riordina il pezzo da toccare e si scrivono le prove, poi si cambia. Riscrivere il percorso dei soldi senza motivo è il rischio più alto per il guadagno più basso.
-9. 🟡 **Un tetto che scende sulle esenzioni del lint: oggi 77 `eslint-disable` e 2 `@ts-ignore`/`@ts-expect-error`.** Si può solo abbassare. Attenzione alle scorciatoie 9 e 11: si contano le esenzioni vere e il tetto non deve poter risalire con un comando.
+- Proposta 1: 🟡 **La lista di controllo qui sotto diventa obbligatoria sulle PR che toccano i soldi.** Vuol dire pagamenti, ordini, rimborsi e pagamenti ai negozi. Il collaudatore risponde sì o no e allega le risposte alla PR. Cinque domande: zero fatica fuori, e protegge il percorso dove un errore è un incasso perso.
+- Proposta 2: 🟡 **knip nella CI: due settimane solo come rapporto, poi freno sulle cose nuove.** Nel primo giro si leggono i risultati e si tolgono i falsi allarmi con la configurazione. I morti veri si cancellano: restano nella storia di git, quindi si recuperano. Poi la CI diventa rossa solo se una PR aggiunge un file, un export o una libreria inutile. Cinque domande: lavoro interno, il sito diventa più piccolo e più facile da riparare.
+- Proposta 3: 🟡 **Un tetto di 400 righe di logica scritta a mano per PR, prove escluse.** Sopra, si divide il lavoro in due PR. Migrazioni e file generati non contano. 400 è un punto di partenza, a metà fra le 662 di oggi e le 100 di Google, e deve scendere. Cinque domande: zero effetti fuori, la revisione torna a poter leggere ogni riga.
+- Proposta 4: 🟡 **Riordino e cambi di comportamento in PR separate.** Una PR sposta, rinomina o riformatta. Un'altra cambia cosa fa il sito. Cinque domande: zero effetti fuori, e ogni PR si annulla da sola senza trascinarsi dietro l'altra.
+- Proposta 5: 🟢 **Prima di scrivere un aiutante, cercarlo in `lib/`.** È una regola per il quaderno e non costa niente. Primo caso da guardare: le tre `formatDate`, da confrontare prima di unirle, perché potrebbero dare formati diversi apposta.
+- Proposta 6: 🟡 **jscpd, un rilevatore di copia-incolla, solo come rapporto su `lib/` e `app/api/`.** Serve a vedere i doppioni prima che si separino come i due `ErrorState`. Cinque domande: interno.
+- Proposta 7: 🟡 **I tre `catch {}` vuoti.** Quello della condivisione in `app/lists/[id]/page.tsx:289` è quasi certamente giusto (l'utente chiude la finestra di condivisione), ma va scritto il perché. Gli altri due, `app/profile/addresses/page.tsx:92` e `lib/analytics/posthog.tsx:403`, vanno letti: un errore inghiottito non lo vede nessuno. Cinque domande: piccolo e reversibile.
+- Proposta 8: 🟢 **I file grandi non si riscrivono per principio.** `payout.ts` e la rotta degli ordini in contanti si toccano solo quando serve una modifica lì. Prima si riordina il pezzo da toccare e si scrivono le prove, poi si cambia. Riscrivere il percorso dei soldi senza motivo è il rischio più alto per il guadagno più basso.
+- Proposta 9: 🟡 **Un tetto che scende sulle esenzioni del lint: oggi 77 `eslint-disable` e 2 `@ts-ignore`/`@ts-expect-error`.** Si può solo abbassare. Attenzione alle scorciatoie 9 e 11: si contano le esenzioni vere e il tetto non deve poter risalire con un comando.
 
 ## La lista di controllo della revisione del codice per MyCity
 Si risponde sì o no. Un «no» su una domanda in grassetto ferma la PR.
@@ -230,25 +230,25 @@ CODICE PULITO — da rileggere prima di ogni PR sul sito
 
 ## Fonti
 Letta: pagina aperta e letta. Ricerca: vista solo negli estratti dei risultati di ricerca.
-1. Google, «The Standard of Code Review»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/standard.md. Letta
-2. Google, «What to look for in a code review»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/looking-for.md. Letta
-3. Google, «Small CLs»: https://raw.githubusercontent.com/google/eng-practices/master/review/developer/small-cls.md. Letta
-4. Google, «Speed of Code Reviews»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/speed.md. Letta in parte
-5. Google, «How to handle pushback», parte «Cleaning It Up Later»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/pushback.md. Letta in parte
-6. knip, «Why use Knip?»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/explanations/why-use-knip.md. Letta
-7. knip, «Production Mode»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/features/production-mode.md. Letta
-8. knip, guida «Resolve reported issues»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/guides/handling-issues.mdx. Letta in parte
-9. knip, «Issue Types»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/reference/issue-types.md. Letta
-10. Martin Fowler, «Beck Design Rules»: https://martinfowler.com/bliki/BeckDesignRules.html. Letta
-11. Martin Fowler, «Code Smell»: https://martinfowler.com/bliki/CodeSmell.html. Letta
-12. Martin Fowler, «Yagni» (con il dato di Kohavi): https://martinfowler.com/bliki/Yagni.html. Letta
-13. refactoring.guru, «Dispensables»: https://refactoring.guru/refactoring/smells/dispensables. Letta
-14. Martin Fowler, «Opportunistic Refactoring», «Workflows of Refactoring», «An example of preparatory refactoring»: https://martinfowler.com/bliki/OpportunisticRefactoring.html · https://martinfowler.com/articles/workflowsOfRefactoring/ · https://martinfowler.com/articles/preparatory-refactoring-example.html. Ricerca
-15. Martin Fowler, «Is High Quality Software Worth the Cost?» e «Design Stamina Hypothesis»: https://martinfowler.com/articles/is-quality-worth-cost.html · https://martinfowler.com/bliki/DesignStaminaHypothesis.html. Ricerca
-16. Bacchelli e Bird, «Expectations, Outcomes, and Challenges of Modern Code Review», ICSE 2013: https://microsoft.com/en-us/research/?p=164195. Ricerca
-17. SmartBear, studio su Cisco: https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/. Ricerca
-18. GitClear, «AI Copilot Code Quality» 2025: https://www.gitclear.com/ai_assistant_code_quality_2025_research · https://www.devclass.com/ai-ml/2025/02/20/ai-is-eroding-code-quality-states-new-in-depth-report/1626250. Ricerca
-19. Kent Beck, «Tidy First?», O'Reilly 2023: https://www.oreilly.com/library/view/tidy-first/9781098151232/. Ricerca
-20. jscpd, README: https://unpkg.com/jscpd@4.2.0/README.md. Ricerca
+- Fonte 1: Google, «The Standard of Code Review»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/standard.md. Letta
+- Fonte 2: Google, «What to look for in a code review»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/looking-for.md. Letta
+- Fonte 3: Google, «Small CLs»: https://raw.githubusercontent.com/google/eng-practices/master/review/developer/small-cls.md. Letta
+- Fonte 4: Google, «Speed of Code Reviews»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/speed.md. Letta in parte
+- Fonte 5: Google, «How to handle pushback», parte «Cleaning It Up Later»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/pushback.md. Letta in parte
+- Fonte 6: knip, «Why use Knip?»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/explanations/why-use-knip.md. Letta
+- Fonte 7: knip, «Production Mode»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/features/production-mode.md. Letta
+- Fonte 8: knip, guida «Resolve reported issues»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/guides/handling-issues.mdx. Letta in parte
+- Fonte 9: knip, «Issue Types»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/reference/issue-types.md. Letta
+- Fonte 10: Martin Fowler, «Beck Design Rules»: https://martinfowler.com/bliki/BeckDesignRules.html. Letta
+- Fonte 11: Martin Fowler, «Code Smell»: https://martinfowler.com/bliki/CodeSmell.html. Letta
+- Fonte 12: Martin Fowler, «Yagni» (con il dato di Kohavi): https://martinfowler.com/bliki/Yagni.html. Letta
+- Fonte 13: refactoring.guru, «Dispensables»: https://refactoring.guru/refactoring/smells/dispensables. Letta
+- Fonte 14: Martin Fowler, «Opportunistic Refactoring», «Workflows of Refactoring», «An example of preparatory refactoring»: https://martinfowler.com/bliki/OpportunisticRefactoring.html · https://martinfowler.com/articles/workflowsOfRefactoring/ · https://martinfowler.com/articles/preparatory-refactoring-example.html. Ricerca
+- Fonte 15: Martin Fowler, «Is High Quality Software Worth the Cost?» e «Design Stamina Hypothesis»: https://martinfowler.com/articles/is-quality-worth-cost.html · https://martinfowler.com/bliki/DesignStaminaHypothesis.html. Ricerca
+- Fonte 16: Bacchelli e Bird, «Expectations, Outcomes, and Challenges of Modern Code Review», ICSE 2013: https://microsoft.com/en-us/research/?p=164195. Ricerca
+- Fonte 17: SmartBear, studio su Cisco: https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/. Ricerca
+- Fonte 18: GitClear, «AI Copilot Code Quality» 2025: https://www.gitclear.com/ai_assistant_code_quality_2025_research · https://www.devclass.com/ai-ml/2025/02/20/ai-is-eroding-code-quality-states-new-in-depth-report/1626250. Ricerca
+- Fonte 19: Kent Beck, «Tidy First?», O'Reilly 2023: https://www.oreilly.com/library/view/tidy-first/9781098151232/. Ricerca
+- Fonte 20: jscpd, README: https://unpkg.com/jscpd@4.2.0/README.md. Ricerca
 
 Misure sul sito: fatte in sola lettura il 28/11/2026 alle 14:20 su `/home/user/mycity`, commit `228d1ca`. Contano i file .ts e .tsx in `app/`, `components/` e `lib/`. Sono esclusi i file generati come `lib/database.types.ts`.
