@@ -42,3 +42,5 @@
 2026-11-29 15:23 · R04 · piano del giro di correzione arrivato (3 voci, prove in file propri, 1 subagente sonnet) · approvato con due note: conto dei carrelli con gli stessi filtri della lettura normale; niente secondi tentativi
 2026-11-29 15:28 · K02 · finita · guardia ✅ (solo collaudi/K02.json) · valida-collaudo ✅ · R06: 4 reggono, 4 parziali, 3 rompe_altro (012 non compila), 008 diff applicabile · copiato in collaudi/
 2026-11-29 15:28 · R06 · giro di correzione · aperto R06 secondo (session_015BmpnXugjg8pfAdcQ4R56q) dalla punta 2a148df per 012, 006, 011 e le parziali 002, 003, 005, 007; R06 primo archiviato (22,55 $)
+2026-11-29 15:30 · R06 · piano del giro di correzione arrivato (7 voci, 2 revisori) · approvato con tre note: prova di 012 col typecheck del Pannello e niente skip, numeri di 003 nel referto, caso del crash in 007
+2026-11-29 15:30 · PR #1149 · CI su 3671dbc finita senza rossi · nessuna
