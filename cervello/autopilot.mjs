@@ -33,7 +33,14 @@ import { dirname, join } from "node:path";
 import { publisherPer, coloreMinimoPer, destinatarioPer, CANALI_DISPONIBILI } from "./publishers/index.mjs";
 import { pausaAttiva, destinatarioAmmesso, consensoInvio } from "./consenso-azione.mjs";
 import { conStorico, rigaDecisione, timbroMinuto } from "./traccia-decisione.mjs"; // AR-209
-import { applicaGuardie } from "./porte-pubbliche.mjs"; // le guardie di ogni porta stanno in un posto solo
+// Le guardie di ogni porta stanno in un posto solo (porte-pubbliche.mjs). Se l'elenco non si carica,
+// nessuna voce passa dalla porta: fail-closed, un cancello che non si riesce a leggere non si apre.
+let applicaGuardie = () => ({ ok: false, guardia: "elenco-porte", motivo: "l'elenco delle porte pubbliche non si carica: fail-closed" });
+try {
+  ({ applicaGuardie } = await import("./porte-pubbliche.mjs"));
+} catch (e) {
+  console.error(`‼️ porte-pubbliche.mjs non caricabile: ${e.message}`);
+}
 
 const LIVE = process.env.AUTOPILOT_LIVE === "1";
 const QUI = dirname(fileURLToPath(import.meta.url));
