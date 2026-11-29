@@ -1,5 +1,6 @@
 {
-  "regista": "session_015BmpnYNHsyF4xxPNZXbCjd",
+  "regista": "session_015BmpnYsjSbbP5L66ykh6mh",
+  "regista_quarta": "session_015BmpnYNHsyF4xxPNZXbCjd",
   "regista_terza": "session_015BmpnVy2qqpgEwrJcbggU9",
   "regista_seconda": "session_015BmpnZ2Mr5a2nTTZ8znMDV",
   "regista_prima": "session_015BmpnXbfHGRgmfetKM2erg",
@@ -169,5 +170,10 @@
   "costo_non_leggibile": {
     "dal": "2026-11-29 15:03",
     "cosa": "usage.cost_usd compare in get_session solo a turno chiuso (R04 alle 15:09: 18,52 $). Le sessioni a turno aperto non si leggono; l AD le legge e le dà a richiesta"
+  },
+  "passaggio_quarta": {
+    "quando": "2026-11-29 15:20",
+    "token": 324000,
+    "a": "session_015BmpnYsjSbbP5L66ykh6mh"
   }
 }
