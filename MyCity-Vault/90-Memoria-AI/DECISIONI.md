@@ -1948,3 +1948,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Regia:** Nicola ha prima scritto «R B» e subito dopo «ho sbagliato: R A». Le squadre R01, R02 e R03 (i difetti gravi) lavorano con ultracode. Il tetto della campagna passa da 300 a circa 310 $, la stima di A che Nicola aveva davanti. Correzione mandata alla regia seconda.
 - **AI del sito (56, 57, 58):** le funzioni si collegano e hanno i loro tetti (2 € al giorno per negozio, 20 € per il sito), ma il lavoro lo fa l'AD e mai un'API di IA a pagamento. È coerente col fatto ad.uso-e-crediti.
 - **Colore:** 🟡.
+
+## 2026-11-29 16:15 — Nicola: la mappa dei clienti si riempie, le pagine dell'agente hanno due voci in alto e quattro caselle
+- **Cosa:** Nicola, 15:43: «hai già fatto l'analisi, come mai non l'hai inserita?», poi le due voci in alto e le quattro caselle (ne basta una). La mappa era vuota perché il lato n8n del ponte non era mai stato costruito il 28/11, e mancano segreto e credenziale. Costruito il lato n8n (flusso 16) con le sue prove; sul sito le due voci e le quattro caselle, con prove rosse sul codice vecchio e verdi sul nuovo.
+- **Perché:** l'analisi di 28 attività col dossier stava solo nella tabella di n8n, che i venditori non vedono. Con la pagina vuota, il venditore in strada non ha da chi andare.
+- **Colore:** 🟡 codice in rami e richieste di unione. 🔴 restano a Nicola: segreto su Vercel, credenziale su n8n, «ok ripubblica» del flusso 16.
+

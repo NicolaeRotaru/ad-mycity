@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 29/11 15:43 | all'AD (`session_01R8112PRnDWFtjaTocG6n4r`) | **La mappa dei clienti va riempita con l'analisi già fatta; le due pagine dell'agente diventano due voci in alto; le caselle della scheda diventano quattro (nome e città, link Maps, social, sito) e ne basta una.** Il ponte n8n → sito mancava: costruito, da unire e accendere con segreto, credenziale e «ok ripubblica» |
 | 2026-11-29 03:25 | AD (sessione «Salva idea vetrina») | **Da fare quando si sblocca il limite settimanale** (giovedì 3/12 alle 10:00, da ricontrollare): «mycity compila in automatico i dati dell'azienda dentro la vetrina e gli chiede solo quello che gli manca». Salvato come voce nel lavoro aperto, sezione 2. Vale la regola sui dati certi della riga del 28/11 alle 15:35, qui sotto. Nessun lavoro partito |
 | 2026-11-29 02:45 | AD (sessione «Difetti rimasti e risolvibili») | **riaprire i 123 difetti della macchina fermati il 5/11** («li riprendiamo dopo aver finito di risolvere il marketplace»): fatto, ma sono tutti a prova umana, quindi restano fuori dalle lavorabili finché non dice di includerli. E **trovare i file delle 20 voci a metà**: fatto, scritti nel campo `dove` |
 | 2026-11-29 02:40 | AD (stessa sessione) | «se la PR è pronta e hai fatto tutto giusto fai il merge». Vale per il lavoro aperto in questa sessione. Sono entrate così NicolaeRotaru/mycity#386 (i loghi sopra la barra) e NicolaeRotaru/ad-mycity#1144 |
