@@ -1905,3 +1905,7 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Collaudo:** il terzo giro ha bocciato i passi col testo al 200% (351 punti su 280); riparato con la condizione dei 16rem, il ricollaudo regge 4 su 4.
 - **Colore:** 🟡 codice in un ramo con PR; l'unione è 🔴 e la firma Nicola.
 
+## 2026-11-29 04:22 — Esito: la mycity#388 è unita e online
+- **Cosa:** unita alle 04:09 con squash (`8659dd2`), tutte le verifiche automatiche verdi (le due della cassa vera saltate come sempre), GitHub la dava senza conflitti. Controllata sul sito vero alle 04:21 dal telefono: piè di pagina a gruppi apribili (710 punti), «Come funziona» a righe, vetrine col nome intero, home da 4.545 a 4.050 punti.
+- **Colore:** 🔴 l'unione, firmata da Nicola: «quando la pr è pronta fai il marge».
+
