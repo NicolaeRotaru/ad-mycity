@@ -7,3 +7,4 @@ finita R06
 ramo K01 claude/great-dijkstra-2yfhmx-riparazione-k01
 finita K01
 ramo K02 claude/great-dijkstra-2yfhmx-riparazione-k02
+finita K02
