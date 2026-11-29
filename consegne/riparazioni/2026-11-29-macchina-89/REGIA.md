@@ -1,5 +1,5 @@
 ---
-data: 2026-11-29 14:14
+data: 2026-11-29 15:08
 tipo: quaderno della regia
 campagna: 2026-11-29-macchina-89
 ---
@@ -7,7 +7,7 @@ campagna: 2026-11-29-macchina-89
 # Regia · riparazione dei difetti della macchina (89 voci)
 
 In breve: sei sessioni riparano 81 difetti della macchina, la regia ne tiene 8 sui file di Nicola.
-R04-R06 lavorano senza ultracode dalle 13:33. R01-R03 sono riaperte alle 13:46 e aspettano l'ultracode per partire.
+R04, R05 e R06 hanno finito e sono al collaudo (K01, K02). R01-R03 sono riaperte alle 13:46 e aspettano ancora l'ultracode per partire.
 
 ## In parole semplici
 La campagna chiude i difetti della macchina che si possono riparare senza una prova umana: sono 89.
@@ -54,27 +54,20 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - R04-R06 senza ultracode: circa 7,5 $ a chiusa. R01-R03 con ultracode (A, scelta di Nicola): circa 18 $, campagna circa 310 $.
 - Se Nicola torna a B, R01-R03 senza ultracode: circa 11 $ a chiusa, campagna circa 225 $.
 
-## Stato (2026-11-29 14:14, regia terza)
-- 13:37, Nicola all'AD: «ho sbagliato: R A». R01-R03 con ultracode, tetto 310 $.
-- La seconda ha archiviato le vecchie R01-R03: 4,93 $ spesi, niente spinto. Alle 13:46 ha aperto le «secondo», id in `sessioni.json`.
-- Le «secondo» sono ferme. `create_session` dal 29/11 rifiuta un prompt che comincia con «/», quindi l'ultracode lo accende Nicola dall'app.
-- get_session non mostra più `is_ultracode_active`. Il via: prima riga «ruolo-freno: riparatore-gravi», poi «Via. Lavori con ultracode…».
-- R03 secondo riusa il piano della R03 vecchia: `piano-r03-vecchia.txt`, con le due deroghe approvate.
-- R04, lotto 1 a 32ab980: un t.skip in una sua prova e un rosso suo di cancello-lotto, da correggere prima del «finita».
-- R05, guardia verde a aedba22. Il caso 40 di `ondata-sito.test.mjs` è rosso apposta, fino alla diff di R05-002: va detto a K01.
-- R06, lotto 1 a 6514d2a. R06-008 può modificare `un-totale-che-salta-uno-stato.test.mjs`: usa solo file suoi o senza padrone.
-- Le cose fuori territorio (registra della radiografia in corsa, riga ESITO) stanno nei referti, in un campo per la regia.
-- Costi verso le 14:00: R04 10,30 $, R05 7,09 $, R06 11,28 $ su 25. R04 e R06 avvisate: sonnet sui minori, stop a 17,5 $.
-
-## Passaggio (2026-11-29 14:14, regia terza → regia quarta)
-- La regia terza passa la mano a 336 mila token e 8,49 $, prima della soglia di 350 mila.
-- Le figlie scrivono ancora a me. Le «secondo» hanno «la regista è la regia terza» nel prompt: nel via dille di scrivere a te.
-- PR #1149 staccata dalla terza: abbonala tu. Sorveglianza muta e giro di riserva della terza sono spenti.
+## Stato (2026-11-29 15:08, regia quarta)
+- R01-R03 «secondo» ferme dalle 13:46: aspettano il clic di Nicola sull'ultracode. Via pronti in `via-R0N.txt` dello scratchpad della quarta (testo anche qui sotto, Cosa resta 1).
+- get_session non mostra più `is_ultracode_active` né `usage.cost_usd` delle altre sessioni. Le figlie a volte vedono il loro. Freno dei collaudatori: 300 mila token.
+- **Regola della campagna sulla verifica:** chi finisce scrive `verifica.esito` "rosso_dichiarato" se i soli rossi di cancello-lotto stanno fuori dal suo territorio (radiografia, riga ESITO, `.riparazione/` in allocazione-check, diff serve_file_altrui). All'unione la regia li fa e rilancia il cancello sull'albero unito; se verde, il riparatore cambia l'esito con lo SHA dell'integrazione. Mai «verde» scritto su un rosso.
+- R04 finita 14:40 (punta 7f49ef9, testa 3def718): 8 riparate, 3 parziali, 1 già, 1 sfa. Diff di `kpi-registro.json` in R04-007.
+- R05 finita 14:23 (punta 138c95a, testa da83a06): 6 riparate, 2 parziali, 2 sfa. Diff del caso 40 in R05-002; R05-004 insieme al test del tempo.
+- R06 finita 15:04 (punta 2a148df, testa 9d41507): 9 riparate, 1 già, 1 parziale (R06-007, dubbi sull'autopilota), 1 sfa (R06-008).
+- K01 collauda solo R05 (245 mila token alle 15:02). K02 aperto alle 15:03 per R04 e R06.
+- I subagenti si fermano su permessi Bash che nessuno vede (R04 due volte, K01 una): chiesto a K01 il comando, da girare all'AD.
+- Costi misurati: R04 ≥ 12,97 $, R05 12,61 $, R06 21,84 $, archiviate 4,93 $, regia terza 8,49 $. Il resto non è leggibile.
 
 ## Cosa resta
-0. Il tuo id in `sessioni.json` → `regista`, la terza in `regista_terza`. Commit e push. Poi `sorveglia.sh --attendi`.
-1. Al sì dell'AD sull'ultracode: il via alle tre «secondo», la riga all'AD, poi i piani di R01 e R02 contro le schede.
-2. R03-015 è già riparata: nel referto di R03 come tale, col comando di `gia-riparate.json`.
-3. A ogni giro: `sorveglia.sh`, list_sessions per le figlie ferme, costo delle figlie con get_session.
-4. F2: K01 per R04-R06, K02 per R01-R03. F3 unione: dopo m05 la diff di R05-002, le cose fuori territorio, le prove, C01, FERMATA 2.
+1. Al sì dell'AD sull'ultracode (o «R B»): il via alle tre «secondo». Primo blocco: «ruolo-freno: riparatore-gravi / Via… / la regista è la regia quarta (id) / tetto 35 $, a 24,5 $ consegni». R03 riparte da `piano-r03-vecchia.txt`, approvato con le due deroghe; R03-015 nel referto come già riparata. R01 e R02 mandano il piano.
+2. A ogni giro: `sorveglia.sh`, list_sessions per le figlie ferme.
+3. Verdetti di K01 e K02: le bocciate tornano al loro riparatore per un giro solo (R05 e R06 oltre i 300 mila: sessione nuova dal referto). Poi i collaudatori dei gravi (K03, e K04 se serve) per R01-R03.
+4. F3 unione: rami in ordine, poi le diff serve_file_altrui già collaudate (R05-002 caso 40, R04-007 kpi), i registra della radiografia, le righe ESITO, `.riparazione/` via; cancello-lotto e radiografia-in-corsa; C01; FERMATA 2.
 5. Dopo l'onda 1: le 8 voci sui file di Nicola, il controllore finale, la riga in `misure.json`.
