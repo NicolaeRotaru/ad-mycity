@@ -1,5 +1,5 @@
 ---
-data: 2026-11-29 15:20
+data: 2026-11-29 15:30
 tipo: quaderno della regia
 campagna: 2026-11-29-macchina-89
 ---
@@ -7,7 +7,7 @@ campagna: 2026-11-29-macchina-89
 # Regia · riparazione dei difetti della macchina (89 voci)
 
 In breve: sei sessioni riparano 81 difetti della macchina, la regia ne tiene 8 sui file di Nicola.
-R04, R05 e R06 hanno finito e sono al collaudo (K01, K02). R01-R03 sono riaperte alle 13:46 e aspettano ancora l'ultracode per partire.
+R04, R05 e R06 sono collaudate: R04 e R06 sono nel giro di correzione («R04 secondo», «R06 secondo»). R01-R03 aspettano ancora l'ultracode per partire.
 
 ## In parole semplici
 La campagna chiude i difetti della macchina che si possono riparare senza una prova umana: sono 89.
@@ -54,27 +54,18 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - R04-R06 senza ultracode: circa 7,5 $ a chiusa. R01-R03 con ultracode (A, scelta di Nicola): circa 18 $, campagna circa 310 $.
 - Se Nicola torna a B, R01-R03 senza ultracode: circa 11 $ a chiusa, campagna circa 225 $.
 
-## Stato (2026-11-29 15:20, regia quarta)
-- R01-R03 «secondo» ferme dalle 13:46 sull'ultracode. L'AD ha portato a Nicola la proiezione: con ultracode circa 330 $, oltre il tetto di 310; senza circa 245 $. Via pronti in `via-secondo.txt`.
-- Il costo di una sessione (`usage.cost_usd`) si legge solo a turno chiuso. L'AD lo legge e lo dà a richiesta: alle 15:08 erano 85,46 $ misurati. Il freno dei collaudatori è la storia, 300 mila token.
-- **La regola della campagna sulla verifica.** A volte i soli rossi di cancello-lotto stanno fuori dal territorio di chi ripara.
-  - Esempi: la radiografia, la riga ESITO, `.riparazione/` in allocazione-check, una diff serve_file_altrui.
-  - Allora chi finisce scrive `verifica.esito` "rosso_dichiarato". Mai «verde» scritto su un rosso.
-  - All'unione la regia fa quei passi e rilancia il cancello sull'albero unito. Se esce verde, il riparatore cambia l'esito con lo SHA dell'integrazione.
-- R05 (punta 138c95a, testa da83a06): collaudata da K01, archiviato. 7 reggono, 2 parziali. Nota di K01: la diff di stampo-check per R05-004 non si applica così, manca la stampa delle scadute.
-- R04 (punta 7f49ef9, testa 3def718): verdetti di K02 alle 15:15. 8 reggono, 3 rompe_altro (006, 007, 011), con le cure in `sessioni.json`.
-- R06 (punta 2a148df, testa 9d41507): K02 la sta collaudando.
-- R04 è a 342 mila token e R06 a 375 mila: un giro di correzione lo fa una sessione nuova («R04 secondo»), nata dalla punta del suo ramo.
-
-## Passaggio (2026-11-29 15:20, regia quarta → regia quinta)
-- La quarta passa la mano a 324 mila token, prima della soglia di 350 mila.
-- Le figlie scrivono ancora alla quarta: la quarta gira alla quinta quello che le arriva.
-- PR #1149: la quarta l'ha staccata. Abbonala tu. La sorveglianza muta della quarta è spenta.
+## Stato (2026-11-29 15:30, regia quinta)
+- La quinta (session_015BmpnYsjSbbP5L66ykh6mh) ha preso la mano alle 15:20 dalla quarta (324 mila token). Le figlie e l'AD scrivono a lei.
+- R01-R03 «secondo» ferme dalle 13:46 sull'ultracode. Via pronti in `via-secondo.txt` (al posto dell'id della quarta va quello della quinta).
+- Spesa stimata alle 15:28: circa 103 $ (85,46 $ dell'AD alle 15:08, più R04 18,52, R06 22,55, K02 14,16, quarta 5,12 letti a turno chiuso). I due giri di correzione e il loro ricollaudo valgono circa 25-30 $: detto all'AD alle 15:30.
+- **La regola della campagna sulla verifica.** Un rosso di cancello-lotto fuori dal territorio di chi ripara (radiografia, riga ESITO, `.riparazione/` in allocazione-check, una diff serve_file_altrui) si scrive "rosso_dichiarato". All'unione la regia fa quei passi e rilancia il cancello sull'albero unito.
+- R05 (punta 138c95a): K01, 7 reggono, 2 parziali (004: la diff di stampo-check va corretta, manca la stampa delle scadute; 008: chiusa nella sostanza, la rimessa esce 2).
+- R04 (punta 7f49ef9): K02, 8 reggono, 3 rompe_altro. **R04 secondo** (session_015BmpnYF2pT72mT8Wm9GxQy) corregge 006, 007, 011: piano approvato alle 15:23.
+- R06 (punta 2a148df): K02, 4 reggono, 4 parziali (002, 003, 005, 007), 3 rompe_altro (006, 011, 012 che non compila), 008 serve_file_altrui applicabile. **R06 secondo** (session_015BmpnXugjg8pfAdcQ4R56q), aperto alle 15:27.
+- K02 finita (punta 0a54988), a 298 mila token: copiato in `collaudi/`, valida-collaudo verde. Il ricollaudo dei due «secondo» lo fa «K02 secondo».
 
 ## Cosa resta
-0. Il tuo id in `sessioni.json` → `regista`, la quarta in `regista_quarta`. Commit e push, abbonati alla PR, poi `sorveglia.sh --attendi`.
-1. Dillo a K02 (session_015BmpnZ4Y5XNMtrMzzeGAL8): verdetti e «finita» a te.
-2. Al verdetto di K02 su R06: un giro di correzione per le bocciate di R04 (e di R06, se ce ne sono), in sessioni nuove dalla punta del ramo. Lotto piccolo, una voce per commit, poi ricollaudo da K02.
-3. Al sì dell'AD sull'ultracode (o «R B»): il via alle tre «secondo» da `via-secondo.txt`, con il tuo id. R03 riparte dal piano vecchio approvato. Poi i collaudatori dei gravi (K03, e K04 se serve).
-4. F3 unione: rami in ordine, poi le diff serve_file_altrui già collaudate (R05-002 caso 40, R05-009, R04-007 kpi), i registra della radiografia, le righe ESITO, `.riparazione/` via. Poi cancello-lotto e radiografia-in-corsa, C01 e la FERMATA 2.
-5. Dopo l'onda 1: le 8 voci sui file di Nicola, il controllore finale, la riga in `misure.json`.
+1. Ai piani di R06 secondo: approvare. Ai «finita» di R04 secondo e R06 secondo: guardia-ramo e valida-referto, poi «K02 secondo» (collaudatore, senza ultracode, da SHA_REGISTA) li ricollauda. Archiviare K02 quando è fermo.
+2. Al sì dell'AD sull'ultracode (o «R B»): il via alle tre «secondo» da `via-secondo.txt`, con il tuo id. R03 riparte dal piano vecchio approvato. Poi i collaudatori dei gravi (K03, e K04 se serve).
+3. F3 unione: rami in ordine, poi le diff serve_file_altrui già collaudate (R05-002 caso 40, R05-009, R04-007 kpi, R06-008; R05-004 solo dopo averle aggiunto la stampa delle scadute), i registra della radiografia, le righe ESITO, `.riparazione/` via. Poi cancello-lotto e radiografia-in-corsa, C01 e la FERMATA 2.
+4. Dopo l'onda 1: le 8 voci sui file di Nicola, il controllore finale, la riga in `misure.json`.
