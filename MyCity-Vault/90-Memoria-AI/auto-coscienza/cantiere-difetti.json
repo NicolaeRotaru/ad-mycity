@@ -2417,6 +2417,12 @@
         "file": "cervello/calibrazione.mjs",
         "pattern": "chiusa senza causa|!e\\.causa",
         "presente": true
+      },
+      "dove": "cervello/calibrazione.mjs · MyCity-Vault/90-Memoria-AI/auto-coscienza/calibrazione.json",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base",
+        "nota": "cmdValida e cmdDaLoop stanno in cervello/calibrazione.mjs"
       }
     },
     {
@@ -2701,6 +2707,11 @@
         "file": "cervello/agent-registry-check.mjs",
         "pattern": "fonte",
         "presente": false
+      },
+      "dove": "cervello/glossario-kpi-check.mjs · cervello/publishers/index.mjs",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
       }
     },
     {
@@ -3085,6 +3096,11 @@
         "file": "cervello/autopilot.mjs",
         "pattern": "onesta|esaminaOnesta|onesta-check",
         "presente": true
+      },
+      "dove": "cervello/autopilot.mjs · cervello/onesta-check.mjs",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
       }
     },
     {
@@ -7197,6 +7213,12 @@
         "file": "cervello/autopilot.mjs",
         "pattern": "salvaCalendario\\(",
         "presente": true
+      },
+      "dove": "cervello/autopilot.mjs · cervello/publishers/_comune.mjs",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base",
+        "nota": "il calendario si scrive in cervello/autopilot.mjs (writeFileSync(CALENDARIO, …))"
       }
     },
     {
@@ -9510,6 +9532,11 @@
         "file": "MyCity-Vault/90-Memoria-AI/RADIOGRAFIA-MACCHINA.md",
         "pattern": "voto_salute_architettura:\\s*72",
         "presente": false
+      },
+      "dove": "MyCity-Vault/90-Memoria-AI/RADIOGRAFIA-MACCHINA.md · cervello/auto-fix.mjs",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
       }
     },
     {
@@ -9559,7 +9586,13 @@
       "chiuso_come": "Consolidato in AR-034 (stesso difetto, due dimensioni). Il lavoro vive su AR-034.",
       "ripristinato_il": "2026-08-03",
       "provenienza": "Ripristinato il 2026-08-03: era nel cantiere del 3/7 (commit 0398aa9d, radiografia 12/12) ed è sparito il 4/7 col commit afcb8d5d «cutover ramo unico», che ha riscritto il file intero da 78 a 24 difetti. Stato «da-riverificare»: nessuno ha ancora provato se il difetto è ancora vivo dopo un mese.",
-      "nato_come": "scoperta"
+      "nato_come": "scoperta",
+      "dove": "memoria-squadra/ (alla radice)",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base",
+        "nota": "oggi esiste una sola cartella memoria-squadra, alla radice: la copia doppia nel vault non c'è più, quindi sembra già risolto (da confermare con AR-034)"
+      }
     },
     {
       "id": "AR-048",
@@ -9585,6 +9618,11 @@
         "file": "MyCity-Vault/90-Memoria-AI/auto-coscienza/auto-radiografia.json",
         "pattern": "\"verdetto\":\\s*\"(ok|serve-completa)\"",
         "presente": true
+      },
+      "dove": "MyCity-Vault/90-Memoria-AI/auto-coscienza/auto-radiografia.json · cervello/valida-contratti.mjs",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
       }
     },
     {
@@ -9604,7 +9642,12 @@
       "chiuso_il": "",
       "ripristinato_il": "2026-08-03",
       "provenienza": "Ripristinato il 2026-08-03: era nel cantiere del 3/7 (commit 0398aa9d, radiografia 12/12) ed è sparito il 4/7 col commit afcb8d5d «cutover ramo unico», che ha riscritto il file intero da 78 a 24 difetti. Stato «da-riverificare»: nessuno ha ancora provato se il difetto è ancora vivo dopo un mese.",
-      "nato_come": "scoperta"
+      "nato_come": "scoperta",
+      "dove": "MyCity-Vault/90-Memoria-AI/AZIONI-PRONTE.md · CLAUDE.md",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
+      }
     },
     {
       "id": "AR-050",
@@ -10185,7 +10228,12 @@
         "pattern": "posthog|funnel|checkout_start|conversione",
         "presente": true
       },
-      "nota_fix": "Lotto 45 (22/8). RESTA APERTO, e adesso si sa perche. PostHog e stato SPENTO da Nicola il 5/7 («togli PostHog»): finche e spento un sensore di funnel non puo esistere, e fingere il contrario sarebbe peggio del buco. QUELLO CHE HO DIFESO OGGI: uno spento deve leggersi come SPENTO, mai come verde — un sensore che tace e uno che dice «tutto bene» sono la stessa riga solo per chi non guarda, e questa macchina ha gia pagato quella confusione. ⚠️ CONFESSIONE UTILE: la prima versione di questa prova cercava /posthog|checkout/ dentro sentinella-dati.mjs e PASSAVA — ma quello che trovava era la parola «checkout» dentro un commento su «git checkout». Il mio stesso metro stava comprando il verde: la malattia che questo cantiere cura, dentro la prova che la cura. Trovata rileggendo la mutazione, non il codice. La prova adesso pretende anche che nessuno abbia scritto un sensore di funnel di nascosto altrove: se un giorno arriva davvero, quella riga cade e questo difetto va richiuso con la sua prova vera."
+      "nota_fix": "Lotto 45 (22/8). RESTA APERTO, e adesso si sa perche. PostHog e stato SPENTO da Nicola il 5/7 («togli PostHog»): finche e spento un sensore di funnel non puo esistere, e fingere il contrario sarebbe peggio del buco. QUELLO CHE HO DIFESO OGGI: uno spento deve leggersi come SPENTO, mai come verde — un sensore che tace e uno che dice «tutto bene» sono la stessa riga solo per chi non guarda, e questa macchina ha gia pagato quella confusione. ⚠️ CONFESSIONE UTILE: la prima versione di questa prova cercava /posthog|checkout/ dentro sentinella-dati.mjs e PASSAVA — ma quello che trovava era la parola «checkout» dentro un commento su «git checkout». Il mio stesso metro stava comprando il verde: la malattia che questo cantiere cura, dentro la prova che la cura. Trovata rileggendo la mutazione, non il codice. La prova adesso pretende anche che nessuno abbia scritto un sensore di funnel di nascosto altrove: se un giorno arriva davvero, quella riga cade e questo difetto va richiuso con la sua prova vera.",
+      "dove": "cervello/sentinella-dati.mjs",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
+      }
     },
     {
       "id": "AR-071",
@@ -10740,7 +10788,13 @@
       "ripristinato_il": "2026-08-03",
       "provenienza": "Ripristinato il 2026-08-03: era nel cantiere del 3/7 (commit 0398aa9d, radiografia 12/12) ed è sparito il 4/7 col commit afcb8d5d «cutover ramo unico», che ha riscritto il file intero da 78 a 24 difetti. Stato «da-riverificare»: nessuno ha ancora provato se il difetto è ancora vivo dopo un mese.",
       "nato_come": "scoperta",
-      "nota_fix": "Lotto 45 (22/8). RIPARATO IN PARTE, e la parte che resta e dichiarata. VERIFICATO SUL CODICE: entrambi gli MCP sono ristretti al LORO progetto (--project-ref diversi) e in sola lettura, quindi il perimetro del token e chiuso su due lati. QUELLO CHE RESTA: il token e ancora UNO. Separare le credenziali e un azione sul conto Supabase — 🔴 di Nicola — e non si puo fare da qui. La prova pretende che ogni MCP dichiari il suo progetto e che i due non puntino allo stesso: due MCP sullo stesso progetto sarebbero un permesso doppio inutile. Mutazione che li fa puntare entrambi allo stesso."
+      "nota_fix": "Lotto 45 (22/8). RIPARATO IN PARTE, e la parte che resta e dichiarata. VERIFICATO SUL CODICE: entrambi gli MCP sono ristretti al LORO progetto (--project-ref diversi) e in sola lettura, quindi il perimetro del token e chiuso su due lati. QUELLO CHE RESTA: il token e ancora UNO. Separare le credenziali e un azione sul conto Supabase — 🔴 di Nicola — e non si puo fare da qui. La prova pretende che ogni MCP dichiari il suo progetto e che i due non puntino allo stesso: due MCP sullo stesso progetto sarebbero un permesso doppio inutile. Mutazione che li fa puntare entrambi allo stesso.",
+      "dove": "cervello/vps/.env.example · .mcp.json",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base",
+        "nota": "il resto è nella configurazione di Supabase, fuori dal deposito"
+      }
     },
     {
       "id": "AR-091",
@@ -10951,7 +11005,12 @@
       "chiuso_il": "",
       "nascita": "scoperto",
       "provenienza": "Iscritto il 2026-08-03 da cantiere-integrita.mjs: era citato nel codice vivo della macchina e applicato come regola, ma non aveva nessuna scheda nel cantiere.",
-      "nato_come": "scoperta"
+      "nato_come": "scoperta",
+      "dove": "cervello/consenso-azione.mjs · cervello/giro.sh",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
+      }
     },
     {
       "id": "AR-102",
@@ -10971,7 +11030,12 @@
       "chiuso_il": "",
       "nascita": "scoperto",
       "provenienza": "Iscritto il 2026-08-03 da cantiere-integrita.mjs: era citato nel codice vivo della macchina e applicato come regola, ma non aveva nessuna scheda nel cantiere.",
-      "nato_come": "scoperta"
+      "nato_come": "scoperta",
+      "dove": "MyCity-Vault/90-Memoria-AI/registro-fatti.json · cervello/coerenza-fatti.mjs",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
+      }
     },
     {
       "id": "AR-103",
@@ -10991,7 +11055,12 @@
       "chiuso_il": "",
       "nascita": "scoperto",
       "provenienza": "Iscritto il 2026-08-03 da cantiere-integrita.mjs: era citato nel codice vivo della macchina e applicato come regola, ma non aveva nessuna scheda nel cantiere.",
-      "nato_come": "scoperta"
+      "nato_come": "scoperta",
+      "dove": "cervello/registro-scelte-check.mjs · MyCity-Vault/90-Memoria-AI/auto-coscienza/registro-realta.json",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
+      }
     },
     {
       "id": "AR-104",
@@ -11011,7 +11080,12 @@
       "chiuso_il": "",
       "nascita": "scoperto",
       "provenienza": "Iscritto il 2026-08-03 da cantiere-integrita.mjs: era citato nel codice vivo della macchina e applicato come regola, ma non aveva nessuna scheda nel cantiere.",
-      "nato_come": "scoperta"
+      "nato_come": "scoperta",
+      "dove": "cervello/avviso-telegram.mjs · cervello/esito-cadenza.mjs",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
+      }
     },
     {
       "id": "AR-451",
@@ -11188,7 +11262,13 @@
       "titolo": "La macchina lavora e non riesce a pubblicare: 4.006 commit fermi sul server e il Pannello mostra numeri di quattro giorni fa",
       "causa_radice": "① CORRETTO alle 03:20 con lo schermo del server sotto gli occhi. La prima diagnosi diceva «macchina ferma»: SBAGLIATA. Il giro gira — un giro pieno alle 22:26 del 3/8 — e si ferma all'ultimo passo: «PUSH ANNULLATO (AR-396): rebase rc=1, abort rc=128», poi «push della memoria fallito dopo 3 tentativi», poi exit 2 e systemd marca il servizio fallito. ② Da qui si vedeva solo l'effetto (nessuna traccia nuova nel repo da 112 ore) e l'ho scambiato per la causa. La lezione: cinque tracce ferme dicono «non pubblica», non «non lavora» — e le due chiedono rimedi opposti (riavviare il servizio, che era il mio consiglio, peggiora: ogni giro aggiunge commit). ③ La pila cresce: 3.942 commit locali alle 18:23, 4.006 alle 22:26. Sessantaquattro in quattro ore. AR-467 doveva impedire proprio questo («il recupero non committa se ci sono gia' commit non pubblicati») ed e' in main dal 31/7, verificato nel file. Quindi o il server non ha quel codice, o il caso non e' coperto. ④ Resta vero il difetto del CANALE: l'allarme del battito esterno ha aperto la issue #644 e l'ha aggiornata 47 volte in quattro giorni, e nessuno l'ha letta. Nicola l'ha scoperto chiedendo.",
       "fix_proposto": "DA FARE. (a) 🔴 sbloccare il push sul server: prima il perche' del rebase (comandi nella card), poi la decisione sui 4.006 commit locali. NON riavviare il servizio. (b) 🟡 il canale: il verdetto del battito esterno deve atterrare in coda e nella Cabina, non solo in una issue. (c) 🟡 da capire perche' AR-467 non tiene sul server. ↪ CAUSA VERA TROVATA il 4/8 04:02 nel journal: vedi AR-522 (l'indentazione di apprendimento.json). Lo sblocco a mano ha tolto l'albero sporco, ma il giro successivo lo risporcava subito riscrivendo quel file.",
-      "nota_fix": "PARZIALE 2026-08-22. La causa che teneva il server incapace di RICEVERE riparazioni e' riparata e provata (vedi AR-521 e AR-761). Restano fuori, dichiarati: (a) lo sblocco a mano dei commit fermi sul server, che e' rosso e sta nella carta #153; (b) il canale del verdetto del battito esterno verso la coda e la Cabina; (c) il perche' AR-467 non tiene sul server. Non ho toccato lo stato: questo difetto NON e' chiuso."
+      "nota_fix": "PARZIALE 2026-08-22. La causa che teneva il server incapace di RICEVERE riparazioni e' riparata e provata (vedi AR-521 e AR-761). Restano fuori, dichiarati: (a) lo sblocco a mano dei commit fermi sul server, che e' rosso e sta nella carta #153; (b) il canale del verdetto del battito esterno verso la coda e la Cabina; (c) il perche' AR-467 non tiene sul server. Non ho toccato lo stato: questo difetto NON e' chiuso.",
+      "dove": "cervello/vps/aggiorna-cervello.sh · cervello/gate-pubblicazione.sh · cervello/esito-scrittura.mjs",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base",
+        "nota": "il blocco vero sta sul server: la parte 🔴 resta di Nicola"
+      }
     },
     {
       "id": "AR-519",
@@ -12008,6 +12088,11 @@
       "fix_proposto": "Ancorare il diff del collaudo a `git merge-base HEAD origin/main` (con fetch fresco) invece che al commit di partenza salvato, e quando i due differiscono dichiararlo nel referto: «la base si e mossa: misuro da <sha>». Prova comportamentale: un test che costruisce due commit — uno di lavoro proprio, uno che simula main andato avanti — resetta il ramo sulla base nuova e pretende che il conteggio dei file resti quello del solo lavoro proprio; poi la mutazione che rimette la base congelata deve farlo diventare rosso.",
       "verifica": {
         "nota": "da scrivere col fix: il test deve simulare la base che si sposta, non solo un diff normale"
+      },
+      "dove": "cervello/collaudo.mjs",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
       }
     },
     {
@@ -12026,6 +12111,11 @@
       "fix_proposto": "Due pezzi separabili. ① Il guardiano deve misurare SOLO il testo aggiunto dal lavoro in corso (il diff), non il totale del file: cosi accusa chi scrive male adesso e non chi apre una richiesta. Prova comportamentale: un file con 100 punti ereditati piu una riga pulita aggiunta deve passare; lo stesso file piu una riga difficile deve fallire. ② Per i file che si accumulano (STATO, RITMO, coda) serve la potatura periodica: le voci vecchie vanno nell archivio e restano consultabili, il file vivo torna leggibile. Oggi STATO.md sono 117 minuti di lettura e RITMO.md 110: nessuno li legge davvero, e un file che nessuno legge non e memoria, e un magazzino.",
       "verifica": {
         "nota": "da scrivere col fix: il test deve avere sia il caso ereditato-che-passa sia il caso nuovo-che-fallisce, altrimenti si cura solo meta"
+      },
+      "dove": "cervello/cancello-stop.mjs",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
       }
     },
     {
@@ -13321,7 +13411,7 @@
       "stato": "aperto",
       "nato": "2026-08-13 08:50",
       "origine": "radiografia-totale 2026-08-13 (giro 1 salvato + recupero)",
-      "dove": "/home/user/ad-mycity/.claude/agents/*.md — campo model assente in tutti e 120 i frontmatter",
+      "dove": "cervello/agent-registry-check.mjs · .claude/agents/qa.md",
       "descrizione": "0 frontmatter su 120 hanno il campo `model:`. La regola di efficienza del manuale ('sforzo/modello giusto al compito — economico per i semplici') e la promessa dell'ai-copywriter ('testi in massa a basso costo') non hanno nessun attuatore nel punto esatto in cui il runtime sceglie il modello del subagente: ogni senior, dal copywriter allo scadenzario, gira sul modello di default della sessione. Complementa AR-082 (router costo banco-ai.mjs = codice morto, da-riverificare): questo è l'altro attuatore, mai collegato, della stessa regola.",
       "impatto": "Ogni delega a un senior ad alto volume e basso rischio (copywriter, segreteria, scadenzario) costa come una delega all'analista strategico: sotto budget scarso — condizione che il manuale stesso prevede — il volume di lavoro possibile per turno si riduce senza motivo.",
       "prova": {
@@ -13331,7 +13421,13 @@
       "verifica": {
         "tipo": "comando"
       },
-      "nato_come": "scoperta"
+      "nato_come": "scoperta",
+      "dove_originale": "/home/user/ad-mycity/.claude/agents/*.md — campo model assente in tutti e 120 i frontmatter",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base",
+        "nota": "misurato il 29/11: 0 senior su 120 senza il campo model, quindi sembra già riparato; manca una prova a comando che lo dica"
+      }
     },
     {
       "id": "AR-619",
@@ -13832,7 +13928,7 @@
       "stato": "aperto",
       "nato": "2026-08-13 08:50",
       "origine": "sessione 2026-08-13 (vissuto stanotte)",
-      "dove": "pratica di lancio dei workflow dalle sessioni cloud (radiografia-totale, radiografia, audit-design)",
+      "dove": ".claude/workflows/radiografia-totale.js · .claude/skills/radiografia-sessioni/SKILL.md",
       "descrizione": "La flotta della radiografia è partita alle 00:20 ed è morta alle 01:12 col contenitore addormentato tra due turni: 15 squadre su 16 avevano consegnato, le ultime 2 sono sparite senza errore, la notifica di fine non è mai potuta arrivare e la macchina è rimasta in attesa passiva. Se ne è accorto Nicola alle 08:35, non un guardiano. Il giornale su disco ha permesso di salvare il lavoro pagato, ma solo perché qualcuno è andato a guardare.",
       "impatto": "Ore perse e fiducia bruciata: un lavoro promesso che non arriva mai, senza allarme. Qualsiasi flotta lunga lanciata dal cloud ha lo stesso destino.",
       "prova": {
@@ -13840,7 +13936,12 @@
         "umano": "Guardare i tempi di stanotte: lancio 00:20, ultima scrittura del giornale 00:23, ultime squadre vive 01:12, primo accorgersi 08:35 (domanda di Nicola in chat). Freno da costruire: ogni lancio di flotta da sessione cloud si accompagna a un check-in programmato (send_later ~45 min) che controlla il giornale e rianima o salva."
       },
       "nato_come": "scoperta",
-      "nota": "3/9/2026 00:45 — Ricaduta misurata durante la radiografia totale del sito: il contenitore cloud si è riavviato tre volte (23:2x, 00:41, 00:45 UTC) e ogni volta ha ucciso le flotte in corso (5 workflow, 27 agenti avviati e mai finiti nel secondo riavvio). Il lavoro finito è sopravvissuto solo perché i giornali di bordo (journal.jsonl) e i referti scritti dai cercatori in scratchpad stanno su disco, e resumeFromRunId rilegge i finiti. Il promemoria di sopravvivenza (send_later a 45 minuti) ha funzionato: la sessione si è svegliata e ha ripreso. Lezione da montare: mai più di una flotta per volta dal cloud, e ogni cercatore scrive il suo referto su disco prima di tornare."
+      "nota": "3/9/2026 00:45 — Ricaduta misurata durante la radiografia totale del sito: il contenitore cloud si è riavviato tre volte (23:2x, 00:41, 00:45 UTC) e ogni volta ha ucciso le flotte in corso (5 workflow, 27 agenti avviati e mai finiti nel secondo riavvio). Il lavoro finito è sopravvissuto solo perché i giornali di bordo (journal.jsonl) e i referti scritti dai cercatori in scratchpad stanno su disco, e resumeFromRunId rilegge i finiti. Il promemoria di sopravvivenza (send_later a 45 minuti) ha funzionato: la sessione si è svegliata e ha ripreso. Lezione da montare: mai più di una flotta per volta dal cloud, e ogni cercatore scrive il suo referto su disco prima di tornare.",
+      "dove_originale": "pratica di lancio dei workflow dalle sessioni cloud (radiografia-totale, radiografia, audit-design)",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base"
+      }
     },
     {
       "id": "AR-641",
@@ -17179,7 +17280,7 @@
       "nato_come": "nuovo-lavoro",
       "nato_da": "lotto 54: costruite le fondamenta della BOTTEGA lato codice (cervello/bottega/lavoro.mjs)",
       "causa_radice": "ARCHITETTURA-TRE-MACCHINE.md, meccanismo ①: «negozio_id su ogni riga, ovunque. Nessuna tabella senza». Il lato codice adesso c'e ed e provato: nuovoLavoro non sa costruire un lavoro senza il negozio, il contesto scarta le righe altrui e le conta, il marchio non enumerabile impedisce di spostare un lavoro da un negozio all'altro con tre puntini. Ma la tabella `lavori` — quella che il worker legge davvero — non ha il campo. Letta dal vivo il 23/8 (progetto ad-mycity, 3.255 righe): id, created_at, updated_at, stato, tipo, richiesta, risultato, esperto, tentativi, riprova_dopo, gruppo_id, worker_owner. Nessun negozio. Finche e cosi il muro tiene solo finche ogni lavoro passa dal modulo nuovo, e il primo che scrive in coda con una query diretta lo aggira senza accorgersene.",
-      "dove": "tabella `lavori` (Supabase) · cervello/bottega/lavoro.mjs · cervello/sentinella-lavori.mjs",
+      "dove": "cervello/bottega/lavoro.mjs · cervello/test/un-negozio-non-vede-l-altro.test.mjs · MyCity-Vault/90-Memoria-AI/ARCHITETTURA-TRE-MACCHINE.md",
       "fix_proposto": "🟡 (a) migrazione: `negozio_id` NOT NULL sulla tabella dei lavori della BOTTEGA, con un default solo per le righe del CENTRO gia esistenti; (b) un guardiano che FALLISCE se una riga nasce senza. La migrazione la firma Nicola (tocca il database vero → 🔴 il giorno dell'esecuzione). Prova: inserire una riga senza negozio e pretendere che il database la rifiuti — non che la rifiuti il buon senso di chi scrive la query.",
       "impatto": "E il primo dei due meccanismi che l'architettura chiama non rimandabili: «aggiungerli dopo, su dati gia mescolati, e il lavoro piu caro e pericoloso che esista».",
       "origine": "costruzione delle fondamenta BOTTEGA, 23/8",
@@ -17187,7 +17288,13 @@
         "tipo": "umano",
         "nota": "il lato codice e provato da `node cervello/test/un-negozio-non-vede-l-altro.test.mjs` (20 casi, 6 mutazioni rosse). Le colonne della tabella sono lette dal vivo il 23/8 col Supabase MCP, non dedotte dal codice. Il lato tabella non si puo provare da qui: il database e in sola lettura per la macchina e la migrazione e una firma di Nicola."
       },
-      "descrizione": " ═══ 24/8 16:05, LOTTO 60 — meta' fatta, e la meta' che manca e' una firma tua, non altro codice. FATTO E PROVATO: il Pannello adesso scrive SEMPRE la corsia. Chi non dichiara un negozio sta chiedendo un lavoro del CENTRO e lo dice — nessuna riga nasce senza corsia. La decisione sta in pannello/src/lib/lavoro-negozio.ts, prova pannello/src/lib/lavoro-negozio.test.mts, 9 casi, 6 mutazioni verificate rosse. DUE POSTI DOVE IL NEGOZIO SPARIVA, trovati leggendo e non cercandoli, e sono la parte che vale: ① `bodyJsonLavoro` non passa il payload al database, lo RICOSTRUISCE campo per campo — mettere negozio_id in creaLavoroEsito e fermarsi li' sarebbe stato un fix che non fixa, il campo moriva una riga dopo senza che nessuno lo vedesse; ② `postLavoroUnaVolta`, se l'inserimento fallisce, riprova TOGLIENDO la colonna nuova. Per gruppo_id va bene, si perde un raggruppamento della chat. Sul negozio sarebbe stato il difetto reso automatico: «il database rifiuta la riga col negozio? scrivila senza», cioe' il lavoro di una bottega nel mucchio comune, in silenzio, a ogni inserimento, con la riga che risulta scritta bene. Adesso quel ripiego vale SOLO per il centro. PERCHE' IL CENTRO HA UN NOME E NON UN CAMPO VUOTO: un campo che puo' essere vuoto e' un campo che si puo' dimenticare, e poi il muro nel database (AR-802) dovrebbe decidere cosa fare del vuoto — «vuoto vede tutto» e «vuoto non vede niente» sono tutt'e due trappole. Col centro che ha un nome, la colonna puo' diventare obbligatoria. COSA MANCA, ED E' TUA: due file SQL pronti in pannello/sql/. Il passo 1 (lavori-negozio-id.sql) aggiunge la colonna, mette 'centro' sulle 3.255 righe che c'erano e crea l'indice: si puo' applicare quando vuoi, anche prima che il Pannello nuovo sia online. Il passo 2 (lavori-negozio-id-obbligatorio.sql) rende la colonna obbligatoria, ed e' QUELLO a chiudere il buco: da li' in poi un insert diretto che si dimentica il negozio NON RIESCE. ⚠️ Il passo 2 va DOPO che il Pannello nuovo e' online, altrimenti il codice di oggi — che il negozio non lo scrive — fallisce a ogni creazione di lavoro e la macchina si ferma. L'ordine e' scritto dentro il file. IL DIFETTO RESTA APERTO (in-corso) perche' la sua verifica e' umana e la tabella, da qui, non la posso toccare: il database e' in sola lettura per la macchina. Card #174 in coda."
+      "descrizione": " ═══ 24/8 16:05, LOTTO 60 — meta' fatta, e la meta' che manca e' una firma tua, non altro codice. FATTO E PROVATO: il Pannello adesso scrive SEMPRE la corsia. Chi non dichiara un negozio sta chiedendo un lavoro del CENTRO e lo dice — nessuna riga nasce senza corsia. La decisione sta in pannello/src/lib/lavoro-negozio.ts, prova pannello/src/lib/lavoro-negozio.test.mts, 9 casi, 6 mutazioni verificate rosse. DUE POSTI DOVE IL NEGOZIO SPARIVA, trovati leggendo e non cercandoli, e sono la parte che vale: ① `bodyJsonLavoro` non passa il payload al database, lo RICOSTRUISCE campo per campo — mettere negozio_id in creaLavoroEsito e fermarsi li' sarebbe stato un fix che non fixa, il campo moriva una riga dopo senza che nessuno lo vedesse; ② `postLavoroUnaVolta`, se l'inserimento fallisce, riprova TOGLIENDO la colonna nuova. Per gruppo_id va bene, si perde un raggruppamento della chat. Sul negozio sarebbe stato il difetto reso automatico: «il database rifiuta la riga col negozio? scrivila senza», cioe' il lavoro di una bottega nel mucchio comune, in silenzio, a ogni inserimento, con la riga che risulta scritta bene. Adesso quel ripiego vale SOLO per il centro. PERCHE' IL CENTRO HA UN NOME E NON UN CAMPO VUOTO: un campo che puo' essere vuoto e' un campo che si puo' dimenticare, e poi il muro nel database (AR-802) dovrebbe decidere cosa fare del vuoto — «vuoto vede tutto» e «vuoto non vede niente» sono tutt'e due trappole. Col centro che ha un nome, la colonna puo' diventare obbligatoria. COSA MANCA, ED E' TUA: due file SQL pronti in pannello/sql/. Il passo 1 (lavori-negozio-id.sql) aggiunge la colonna, mette 'centro' sulle 3.255 righe che c'erano e crea l'indice: si puo' applicare quando vuoi, anche prima che il Pannello nuovo sia online. Il passo 2 (lavori-negozio-id-obbligatorio.sql) rende la colonna obbligatoria, ed e' QUELLO a chiudere il buco: da li' in poi un insert diretto che si dimentica il negozio NON RIESCE. ⚠️ Il passo 2 va DOPO che il Pannello nuovo e' online, altrimenti il codice di oggi — che il negozio non lo scrive — fallisce a ogni creazione di lavoro e la macchina si ferma. L'ordine e' scritto dentro il file. IL DIFETTO RESTA APERTO (in-corso) perche' la sua verifica e' umana e la tabella, da qui, non la posso toccare: il database e' in sola lettura per la macchina. Card #174 in coda.",
+      "dove_originale": "tabella `lavori` (Supabase) · cervello/bottega/lavoro.mjs · cervello/sentinella-lavori.mjs",
+      "dove_trovato": {
+        "quando": "2026-11-29 02:50",
+        "come": "cercato nel codice: i file citati esistono alla base",
+        "nota": "la migrazione della tabella dei lavori va scritta accanto a pannello/sql/"
+      }
     },
     {
       "id": "AR-802",
@@ -22585,7 +22692,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "bloccante",
@@ -22606,7 +22712,12 @@
       "id_analisi": "ANA-01",
       "nota": "Correzione del collaudo (doppione NUM-01): al lancio si apre con contanti E carta (registro-fatti lancio.data), non solo contanti. Dopo la conferma della rimessa lo stato passa a HELD e il Pannello lo conta in attesa: il falso «già pagato» vale fra la consegna e la conferma della rimessa.",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1036",
@@ -22615,7 +22726,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22635,7 +22745,12 @@
       },
       "id_analisi": "NUM-02",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1037",
@@ -22644,7 +22759,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22665,7 +22779,12 @@
       "id_analisi": "NUM-05",
       "collegato_a": "AR-160",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1038",
@@ -22674,7 +22793,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22694,7 +22812,12 @@
       },
       "id_analisi": "ANA-02",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1039",
@@ -22703,7 +22826,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22723,7 +22845,12 @@
       },
       "id_analisi": "ANA-04",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1040",
@@ -22732,7 +22859,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22752,7 +22878,12 @@
       },
       "id_analisi": "ANA-05",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1041",
@@ -22761,7 +22892,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22781,7 +22911,12 @@
       },
       "id_analisi": "ANA-07",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1042",
@@ -22790,7 +22925,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22810,7 +22944,12 @@
       },
       "id_analisi": "ANA-09",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1043",
@@ -22819,7 +22958,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22840,7 +22978,12 @@
       "id_analisi": "PER-04",
       "collegato_a": "AR-962",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1044",
@@ -22849,7 +22992,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22869,7 +23011,12 @@
       },
       "id_analisi": "P928-03",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1045",
@@ -22878,7 +23025,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22898,7 +23044,12 @@
       },
       "id_analisi": "PER-03",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1046",
@@ -22907,7 +23058,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22928,7 +23078,12 @@
       "id_analisi": "INT-01",
       "collegato_a": "AR-978 (causa: server spento dal 25/9); il messaggio della pagina non è coperto",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1047",
@@ -22937,7 +23092,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22958,7 +23112,12 @@
       "id_analisi": "INT-04",
       "collegato_a": "AR-978 (causa); parente di AR-258 (chiuso)",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1048",
@@ -22967,7 +23126,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "grave",
@@ -22987,7 +23145,12 @@
       },
       "id_analisi": "DAT-03",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1049",
@@ -22996,7 +23159,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23016,7 +23178,12 @@
       },
       "id_analisi": "NUM-04",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1050",
@@ -23025,7 +23192,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23045,7 +23211,12 @@
       },
       "id_analisi": "NUM-06",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1051",
@@ -23054,7 +23225,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23074,7 +23244,12 @@
       },
       "id_analisi": "NUM-08",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1052",
@@ -23083,7 +23258,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23103,7 +23277,12 @@
       },
       "id_analisi": "NUM-09",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1053",
@@ -23112,7 +23291,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23133,7 +23311,12 @@
       "id_analisi": "NUM-12",
       "collegato_a": "AR-237 (chiuso, ma su questa pagina il difetto è ancora vivo)",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1054",
@@ -23142,7 +23325,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23162,7 +23344,12 @@
       },
       "id_analisi": "NUM-13",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1055",
@@ -23171,7 +23358,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23191,7 +23377,12 @@
       },
       "id_analisi": "NUM-16",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1056",
@@ -23200,7 +23391,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23220,7 +23410,12 @@
       },
       "id_analisi": "UTI-08",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1057",
@@ -23229,7 +23424,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23250,7 +23444,12 @@
       "id_analisi": "UTI-12",
       "collegato_a": "AR-962",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1058",
@@ -23259,7 +23458,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23280,7 +23478,12 @@
       "id_analisi": "ANA-03",
       "collegato_a": "AR-237 (chiuso, ma non applicato in questa pagina)",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1059",
@@ -23289,7 +23492,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23309,7 +23511,12 @@
       },
       "id_analisi": "ANA-06",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1060",
@@ -23318,7 +23525,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23338,7 +23544,12 @@
       },
       "id_analisi": "ANA-10",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1061",
@@ -23347,7 +23558,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23368,7 +23578,12 @@
       "id_analisi": "ANA-11",
       "collegato_a": "AR-190 (in parte: runway sconosciuto)",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1062",
@@ -23377,7 +23592,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23397,7 +23611,12 @@
       },
       "id_analisi": "ANA-12",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1063",
@@ -23406,7 +23625,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23426,7 +23644,12 @@
       },
       "id_analisi": "ANA-13",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1064",
@@ -23435,7 +23658,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23455,7 +23677,12 @@
       },
       "id_analisi": "ANA-14",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1065",
@@ -23464,7 +23691,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23484,7 +23710,12 @@
       },
       "id_analisi": "ANA-15",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1066",
@@ -23493,7 +23724,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23513,7 +23743,12 @@
       },
       "id_analisi": "DAT-06",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1067",
@@ -23522,7 +23757,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23542,7 +23776,12 @@
       },
       "id_analisi": "DAT-13",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1068",
@@ -23551,7 +23790,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23571,7 +23809,12 @@
       },
       "id_analisi": "UTI-03",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1069",
@@ -23580,7 +23823,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23600,7 +23842,12 @@
       },
       "id_analisi": "PER-02",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1070",
@@ -23609,7 +23856,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23629,7 +23875,12 @@
       },
       "id_analisi": "P928-02",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1071",
@@ -23638,7 +23889,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23658,7 +23908,12 @@
       },
       "id_analisi": "P928-04",
       "owner": "security",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1072",
@@ -23667,7 +23922,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23687,7 +23941,12 @@
       },
       "id_analisi": "PER-05",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1073",
@@ -23696,7 +23955,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23717,7 +23975,12 @@
       "id_analisi": "PER-07",
       "collegato_a": "AR-978",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1074",
@@ -23726,7 +23989,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23746,7 +24008,12 @@
       },
       "id_analisi": "PER-09",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1075",
@@ -23755,7 +24022,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23775,7 +24041,12 @@
       },
       "id_analisi": "PER-10",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1076",
@@ -23784,7 +24055,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23804,7 +24074,12 @@
       },
       "id_analisi": "PER-15",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1077",
@@ -23813,7 +24088,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23833,7 +24107,12 @@
       },
       "id_analisi": "P928-06",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1078",
@@ -23842,7 +24121,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23862,7 +24140,12 @@
       },
       "id_analisi": "P928-12",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1079",
@@ -23871,7 +24154,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23891,7 +24173,12 @@
       },
       "id_analisi": "MER-01",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1080",
@@ -23900,7 +24187,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23920,7 +24206,12 @@
       },
       "id_analisi": "MER-03",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1081",
@@ -23929,7 +24220,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23949,7 +24239,12 @@
       },
       "id_analisi": "MER-04",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1082",
@@ -23958,7 +24253,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -23979,7 +24273,12 @@
       "id_analisi": "MER-06",
       "collegato_a": "AR-964 (le scadenze trovate non entrano nello scadenzario) e AR-995",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1083",
@@ -23988,7 +24287,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24008,7 +24306,12 @@
       },
       "id_analisi": "MER-07",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1084",
@@ -24017,7 +24320,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24037,7 +24339,12 @@
       },
       "id_analisi": "MER-09",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1085",
@@ -24046,7 +24353,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24066,7 +24372,12 @@
       },
       "id_analisi": "MER-10",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1086",
@@ -24075,7 +24386,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24095,7 +24405,12 @@
       },
       "id_analisi": "MER-12",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1087",
@@ -24104,7 +24419,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24124,7 +24438,12 @@
       },
       "id_analisi": "P928-01",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1088",
@@ -24133,7 +24452,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🔴",
       "gravita": "medio",
@@ -24153,7 +24471,12 @@
       },
       "id_analisi": "P928-05",
       "owner": "security",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1089",
@@ -24162,7 +24485,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24183,7 +24505,12 @@
       "id_analisi": "INT-02",
       "collegato_a": "AR-964 (solo il bando rifiuti, che stava in una sola card)",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1090",
@@ -24192,7 +24519,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24212,7 +24538,12 @@
       },
       "id_analisi": "INT-03",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1091",
@@ -24221,7 +24552,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24241,7 +24571,12 @@
       },
       "id_analisi": "INT-07",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1092",
@@ -24250,7 +24585,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24270,7 +24604,12 @@
       },
       "id_analisi": "INT-09",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1093",
@@ -24279,7 +24618,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24299,7 +24637,12 @@
       },
       "id_analisi": "INT-10",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1094",
@@ -24308,7 +24651,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24328,7 +24670,12 @@
       },
       "id_analisi": "INT-13",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1095",
@@ -24337,7 +24684,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24357,7 +24703,12 @@
       },
       "id_analisi": "PER-11",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1096",
@@ -24366,7 +24717,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24386,7 +24736,12 @@
       },
       "id_analisi": "PER-12",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1097",
@@ -24395,7 +24750,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24415,7 +24769,12 @@
       },
       "id_analisi": "PER-13",
       "owner": "security",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1098",
@@ -24424,7 +24783,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24444,7 +24802,12 @@
       },
       "id_analisi": "PER-14",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1099",
@@ -24453,7 +24816,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24473,7 +24835,12 @@
       },
       "id_analisi": "DAT-08",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1100",
@@ -24482,7 +24849,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24502,7 +24868,12 @@
       },
       "id_analisi": "DAT-11",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1101",
@@ -24511,7 +24882,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24531,7 +24901,12 @@
       },
       "id_analisi": "DAT-14",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1102",
@@ -24540,7 +24915,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24560,7 +24934,12 @@
       },
       "id_analisi": "DAT-16",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1103",
@@ -24569,7 +24948,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24589,7 +24967,12 @@
       },
       "id_analisi": "UTI-07",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1104",
@@ -24598,7 +24981,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24618,7 +25000,12 @@
       },
       "id_analisi": "UTI-10",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1105",
@@ -24627,7 +25014,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24647,7 +25033,12 @@
       },
       "id_analisi": "UTI-11",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1106",
@@ -24656,7 +25047,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24676,7 +25066,12 @@
       },
       "id_analisi": "UTI-14",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1107",
@@ -24685,7 +25080,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "medio",
@@ -24705,7 +25099,12 @@
       },
       "id_analisi": "UTI-16",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1108",
@@ -24714,7 +25113,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -24734,7 +25132,12 @@
       },
       "id_analisi": "NUM-15",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1109",
@@ -24743,7 +25146,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -24763,7 +25165,12 @@
       },
       "id_analisi": "NUM-18",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1110",
@@ -24772,7 +25179,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -24792,7 +25198,12 @@
       },
       "id_analisi": "NUM-19",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1111",
@@ -24801,7 +25212,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -24821,7 +25231,12 @@
       },
       "id_analisi": "ANA-17",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1112",
@@ -24830,7 +25245,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -24851,7 +25265,12 @@
       "id_analisi": "ANA-19",
       "collegato_a": "AR-992",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1113",
@@ -24860,7 +25279,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -24880,7 +25298,12 @@
       },
       "id_analisi": "ANA-20",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1114",
@@ -24889,7 +25312,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -24909,7 +25331,12 @@
       },
       "id_analisi": "ANA-21",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1115",
@@ -24918,7 +25345,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -24938,7 +25364,12 @@
       },
       "id_analisi": "ANA-22",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1116",
@@ -24947,7 +25378,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -24968,7 +25398,12 @@
       "id_analisi": "ANA-23",
       "collegato_a": "AR-899 (taglio a 10.000 righe, per i carrelli)",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1117",
@@ -24977,7 +25412,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -24997,7 +25431,12 @@
       },
       "id_analisi": "ANA-24",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1118",
@@ -25006,7 +25445,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25026,7 +25464,12 @@
       },
       "id_analisi": "UTI-19",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1119",
@@ -25035,7 +25478,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25055,7 +25497,12 @@
       },
       "id_analisi": "PER-08",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1120",
@@ -25064,7 +25511,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25084,7 +25530,12 @@
       },
       "id_analisi": "PER-16",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1121",
@@ -25093,7 +25544,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25114,7 +25564,12 @@
       "id_analisi": "PER-17",
       "collegato_a": "AR-962",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1122",
@@ -25123,7 +25578,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25143,7 +25597,12 @@
       },
       "id_analisi": "UTI-20",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1123",
@@ -25152,7 +25611,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25172,7 +25630,12 @@
       },
       "id_analisi": "UTI-21",
       "owner": "security",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1124",
@@ -25181,7 +25644,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25201,7 +25663,12 @@
       },
       "id_analisi": "P928-07",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1125",
@@ -25210,7 +25677,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25230,7 +25696,12 @@
       },
       "id_analisi": "P928-08",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1126",
@@ -25239,7 +25710,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25259,7 +25729,12 @@
       },
       "id_analisi": "P928-14",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1127",
@@ -25268,7 +25743,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25288,7 +25762,12 @@
       },
       "id_analisi": "P928-16",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1128",
@@ -25297,7 +25776,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25317,7 +25795,12 @@
       },
       "id_analisi": "DAT-15",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1129",
@@ -25326,7 +25809,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25346,7 +25828,12 @@
       },
       "id_analisi": "P928-09",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1130",
@@ -25355,7 +25842,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25375,7 +25861,12 @@
       },
       "id_analisi": "P928-13",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1131",
@@ -25384,7 +25875,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25404,7 +25894,12 @@
       },
       "id_analisi": "MER-05",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1132",
@@ -25413,7 +25908,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25433,7 +25927,12 @@
       },
       "id_analisi": "MER-08",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1133",
@@ -25442,7 +25941,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25462,7 +25960,12 @@
       },
       "id_analisi": "MER-11",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1134",
@@ -25471,7 +25974,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25491,7 +25993,12 @@
       },
       "id_analisi": "MER-13",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1135",
@@ -25500,7 +26007,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25520,7 +26026,12 @@
       },
       "id_analisi": "MER-14",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1136",
@@ -25529,7 +26040,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25549,7 +26059,12 @@
       },
       "id_analisi": "MER-15",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1137",
@@ -25558,7 +26073,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25578,7 +26092,12 @@
       },
       "id_analisi": "MER-16",
       "owner": "security",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1138",
@@ -25587,7 +26106,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25607,7 +26125,12 @@
       },
       "id_analisi": "MER-17",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1139",
@@ -25616,7 +26139,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25636,7 +26158,12 @@
       },
       "id_analisi": "MER-18",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1140",
@@ -25645,7 +26172,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25665,7 +26191,12 @@
       },
       "id_analisi": "MER-19",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1141",
@@ -25674,7 +26205,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25694,7 +26224,12 @@
       },
       "id_analisi": "P928-10",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1142",
@@ -25703,7 +26238,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25723,7 +26257,12 @@
       },
       "id_analisi": "P928-11",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1143",
@@ -25732,7 +26271,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25752,7 +26290,12 @@
       },
       "id_analisi": "INT-06",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1144",
@@ -25761,7 +26304,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25781,7 +26323,12 @@
       },
       "id_analisi": "INT-08",
       "owner": "analista",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1145",
@@ -25790,7 +26337,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25811,7 +26357,12 @@
       "id_analisi": "INT-11",
       "collegato_a": "AR-405 (chiuso, ma qui non applicato)",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1146",
@@ -25820,7 +26371,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25840,7 +26390,12 @@
       },
       "id_analisi": "INT-12",
       "owner": "product-manager",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1147",
@@ -25849,7 +26404,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25869,7 +26423,12 @@
       },
       "id_analisi": "INT-14",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1148",
@@ -25878,7 +26437,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25898,7 +26456,12 @@
       },
       "id_analisi": "INT-15",
       "owner": "backend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1149",
@@ -25907,7 +26470,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25927,7 +26489,12 @@
       },
       "id_analisi": "INT-16",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1150",
@@ -25936,7 +26503,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25956,7 +26522,12 @@
       },
       "id_analisi": "INT-17",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1151",
@@ -25965,7 +26536,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -25985,7 +26555,12 @@
       },
       "id_analisi": "INT-18",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1152",
@@ -25994,7 +26569,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -26014,7 +26588,12 @@
       },
       "id_analisi": "INT-19",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1153",
@@ -26023,7 +26602,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -26043,7 +26621,12 @@
       },
       "id_analisi": "UTI-22",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1154",
@@ -26052,7 +26635,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -26072,7 +26654,12 @@
       },
       "id_analisi": "PER-18",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1155",
@@ -26081,7 +26668,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -26101,7 +26687,12 @@
       },
       "id_analisi": "DAT-18",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1156",
@@ -26110,7 +26701,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -26130,7 +26720,12 @@
       },
       "id_analisi": "DAT-20",
       "owner": "frontend-dev",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1157",
@@ -26139,7 +26734,6 @@
       "nato": "2026-11-05 14:22",
       "nato_come": "scoperta",
       "origine": "analisi delle sei pagine «Approfondisci» del Pannello (Numeri, Analisi & report, Negozi & clienti, Operazioni, Mercato, Intelligence) del 5/11/2026, sul codice di main con la #928; 13 analisti + collaudatori avversariali, dati veri letti in sola lettura",
-      "ripresa": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
       "chi_sblocca": "AD in PR, dopo il marketplace",
       "colore": "🟡",
       "gravita": "minore",
@@ -26159,7 +26753,12 @@
       },
       "id_analisi": "P928-15",
       "owner": "ux-designer",
-      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace"
+      "scadenza_nota": "data da fissare con Nicola: si riprende dopo aver finito di risolvere il marketplace",
+      "ripresa_tolta": {
+        "era": "rimandato da Nicola il 2026-11-05 14:22: «li riprendiamo dopo aver finito di risolvere il marketplace»",
+        "tolta": "2026-11-29 02:50",
+        "da": "Nicola, 29/11 in chat: «riapri quelli fermi dal 5 novembre»"
+      }
     },
     {
       "id": "AR-1159",
