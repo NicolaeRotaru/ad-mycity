@@ -75,7 +75,9 @@
           "guardia_ramo": "verde, dalla regia quinta alle 15:41",
           "valida_referto": "un solo rosso, la verifica rosso_dichiarato: atteso per la regola della campagna",
           "subagenti": 1
-        }
+        },
+        "archiviata": "2026-11-29 18:18",
+        "costo_usd": 5.53
       }
     },
     "R05": {
@@ -136,9 +138,10 @@
           "guardia_ramo": "verde, dalla regia sesta alle 17:57",
           "valida_referto": "un solo rosso, la verifica rosso_dichiarato: atteso",
           "subagenti": 3,
-          "costo_usd": 26.19,
+          "costo_usd": 29.96,
           "nota": "interrotta dalla regia sesta alle 16:17: revisore C fermo su un permesso Bash e oltre il 70% del tetto"
-        }
+        },
+        "archiviata": "2026-11-29 18:18"
       }
     }
   },
@@ -213,7 +216,23 @@
         "partenza": "0a5498841bdeae8fc7ad20ed69857071039e893b",
         "voci": "i giri di correzione: R04-006, 007, 011; poi le sette di R06 secondo",
         "ultracode": false,
-        "R06_mandato": "2026-11-29 17:58"
+        "R06_mandato": "2026-11-29 17:58",
+        "finita": {
+          "quando": "2026-11-29 18:16",
+          "punta": "0bfab2d92240891a0ebba5a2de914511b39b4d23",
+          "valida_collaudo": "verde, rilanciato dalla regia sesta alle 18:18; guardia-ramo verde",
+          "R04": "10 reggono, 1 parziale (007); campione accettato",
+          "R06": "giro: 012 e 002 reggono; 003 parziale (giro senza numero conta nella quota e non nella copertura, ritmo.sh:326); 005 parziale (le diff altrui fermano anche gli avvisi Telegram con orario o numero di PR: serve il metro di Nicola); 006, 007, 011 rompe_altro per la seconda volta. Totale R06: 6 reggono, 2 parziali, 3 rompe_altro; il campione non passa (5 minori su 8)",
+          "cure": {
+            "R06-006": "saltare la voce solo se applicaGuardie nega ancora (autopilot.mjs:213 e 568, porte fail-closed a :39)",
+            "R06-007": "nello storico della voce pubblicata usare statoPrima invece di in_invio (autopilot.mjs:597); la diff del .gitignore regge",
+            "R06-011": "tre buchi: ultima risposta letta più riga muta non toccato; testiTornati non dimentica gli id; lo sbiadito resta raggiungibile da una riga riletta"
+          },
+          "subagenti": 4,
+          "costo_usd": 20.61,
+          "archiviata": "2026-11-29 18:18",
+          "nota": "il cancello del commit ha visto due «difese rimosse» finte (vecchi comandi dentro il JSON): non forzato, verdetto del primo giro archiviato in primo_giro_K02"
+        }
       }
     }
   },
