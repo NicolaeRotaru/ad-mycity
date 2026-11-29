@@ -21,7 +21,7 @@ Trasporto di carne/pesce/latticini soggetto a Reg. CE 852/853/2004 e D.Lgs. 193/
 
 ### N4 — Inquadramento rider · ALTA 🟢
 Area "calda" 2025-26: Circolare Min. Lavoro 18 apr 2025, INAIL circ. 40/2025, Direttiva UE 2024/2831 (presunzione di subordinazione, recepimento entro dic 2026). Il modello "rider etero-organizzato" ha portato a maxi-sanzioni per Glovo/Deliveroo.
-✅ **Mitigazione:** (a) **assunzione subordinata** (anche intermittente/a chiamata) con INPS + **INAIL obbligatoria**; (b) co.co.co. con CCNL rider; (c) anche nella fase fondatore-rider, formalizzare INAIL + HACCP. **Evitare la P.IVA occasionale** come default. 🟡 Far validare il contratto da un consulente del lavoro.
+✅ **Mitigazione (riscritta il 28/11/2026: MyCity non avrà mai dipendenti, registro-fatti `strategia.zero-dipendenti`):** le consegne le fa un'**azienda di consegne partner** che ha i suoi rider, con un contratto di servizio. MyCity compra il servizio e non dirige le persone: la nostra app non dà turni, ordini o voti ai singoli rider del partner, perché è proprio questo che fa scattare la presunzione di subordinazione. Prima di firmare si controlla che il partner sia in regola (DURC, INAIL, contratto dei rider), perché chi commissiona il servizio può risponderne insieme a lui. **Evitare la P.IVA occasionale** come default. Nella fase in cui consegna Nicola stesso, formalizzare HACCP e assicurazione. 🟡 Far validare il modello da un avvocato del lavoro.
 
 ### N5 — Fatturazione/IVA · MEDIA 🟢
 Due flussi: (1) **vendita del cibo** → fattura/documento commerciale lo emette **il negozio** (venditore); (2) **commissione MyCity** → MyCity fattura la **provvigione di intermediazione**.

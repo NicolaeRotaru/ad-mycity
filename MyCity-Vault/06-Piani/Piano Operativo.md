@@ -117,9 +117,9 @@
 | Maltempo | consegna lenta/rischio freddo | **trolley a piedi** + slittamento (D+1 lo tollera) |
 | Assenza fondatore (bus factor 🔴) | business si ferma | rider backup formato + 3PL jolly d'emergenza |
 
-**Scala = replica cluster-per-cluster** (ogni cluster: micro-hub + 5-15 botteghe in 400 m + cargo-bike + hub master). 100 negozi ≈ 7-10 cluster. **Primo hire = "hub master"** (toglie il lavoro cognitivo del consolidamento), POI i rider.
+**Scala = replica cluster-per-cluster** (ogni cluster: micro-hub + 5-15 botteghe in 400 m + cargo-bike + hub master). 100 negozi ≈ 7-10 cluster. **Nessuna assunzione, mai** (Nicola, 28/11/2026; registro-fatti `strategia.zero-dipendenti`): il lavoro di testa del consolidamento, quello che qui si chiamava «hub master», lo fa la macchina. Le consegne le fa un'azienda partner con i suoi rider, pagata per il servizio.
 
-➡️ *Prossima azione:* prepara (NON firmare) la **soglia ordini/giorno oltre cui si assume il 1° rider** e una **bozza di turno tipo** AM/PM. L'assunzione vera è 🟡/🔴 (contratto + INAIL + HACCP, §8) → va in coda.
+➡️ *Prossima azione:* prepara (NON firmare) la **soglia di ordini al giorno oltre cui serve un'azienda di consegne partner**, e cosa le chiediamo: fasce AM/PM, HACCP, rider in regola. Il contratto col partner è 🔴 (firma di Nicola + avvocato del lavoro, §8) → va in coda.
 
 ---
 
@@ -180,7 +180,7 @@ Trasporto di carne/pesce/latticini = Reg. CE 852/853/2004 e D.Lgs. 193/2007. È 
 | Scrivere playbook, protocolli bottega, bozze HACCP/checklist | 🟢 | operations / legale (bozza) |
 | Preparare il **testo** dei messaggi a cliente/bottega/rider | 🟢 → poi 🟡 | scrivo, ma l'invio è 🟡 |
 | **Inviare messaggi reali** a clienti/rider/botteghe | 🟡 | accodo in `AZIONI-IN-ATTESA.md`, firma Nicola |
-| **Assumere/ingaggiare un rider** (contratto, INAIL, HACCP) | 🔴 | proposta + firma Nicola + consulente lavoro |
+| **Firmare con un'azienda di consegne partner** (contratto di servizio: i rider sono suoi, in regola con INAIL e HACCP). MyCity non assume mai: registro-fatti `strategia.zero-dipendenti` | 🔴 | proposta + firma Nicola + avvocato del lavoro |
 | **Impegni di consegna reali** (SLA promesso al cliente in checkout) | 🟡/🔴 | va validato prima di pubblicare |
 | Notifica ASL, registrazione OSA, contratti | 🔴 | firma umana / professionista |
 

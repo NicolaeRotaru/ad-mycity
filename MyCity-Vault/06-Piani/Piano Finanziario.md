@@ -125,7 +125,7 @@ Dal vault: costi fissi ~€4.000/mese, CM medio ~€5,18.
 
 | Voce | Stima mensile | Note / colore |
 |---|---:|---|
-| Fondatore (parz. pagato) | ~€2.000 | la voce maggiore; sale quando si assume il 1° rider 🔴 |
+| Fondatore (parz. pagato) | ~€2.000 | la voce maggiore; oltre la soglia le consegne vanno a un'azienda partner pagata per il servizio, nessuna assunzione (`strategia.zero-dipendenti`) 🔴 |
 | Marketing/notorietà | ~€300-600 | filosofia 80% earned ([[Piano di Notorieta 2026]]: €1,7-3,5k su 6 mesi) |
 | Stack tech (Supabase, Stripe, hosting, dominio, n8n) | ~€100-250 | Stripe è **variabile** (€1,37/ordine, già nel CM) |
 | Materiali (packaging, vetrofanie, QR, isotermici HACCP) | ~€200-400 | parte è CAPEX iniziale una tantum |

@@ -28,7 +28,7 @@ Ogni prodotto esce dalla bottega già in un sacchetto **etichettato col codice-o
 
 ## Capacità & scala
 - Fondatore-rider: **~20-25 ordini/giorno** (collo di bottiglia = ritiro+consolidamento+CS, non la consegna).
-- **Primo hire = "hub master"** (toglie il lavoro cognitivo), POI i rider.
+- **Nessuna assunzione, mai** (registro-fatti `strategia.zero-dipendenti`): il lavoro di testa del consolidamento («hub master») lo fa la macchina, le consegne un'azienda partner con i suoi rider.
 - Scala = **replica cluster-per-cluster** (ogni cluster: micro-hub + 5-15 botteghe in 400m + cargo-bike + hub master). 100 negozi ≈ 7-10 cluster. Mai allungare i giri esistenti.
 
 ## KPI operativi (nord-stella: ordini/giro)
