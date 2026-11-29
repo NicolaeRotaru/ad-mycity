@@ -1,9 +1,10 @@
 {
   "collaudatore": "K02",
   "riparatori": [
-    "R04"
+    "R04",
+    "R06"
   ],
-  "aggiornato": "2026-11-29 15:55",
+  "aggiornato": "2026-11-29 16:05",
   "finita": false,
   "voci": [
     {
@@ -166,6 +167,117 @@
         "nata_rotta"
       ],
       "nota": "Giudicato da un qa (non costruttore): mancava il collaudo interno. Righe null, solo FAILED, tutte storte; lettori NumeriReport.tsx:299/324 e api/metriche/route.ts:130. Totale uguale alla somma delle barre per ora e per giorno. Con tutte le righe storte l ora di punta esce null invece di 00:00. Nessun difetto."
+    },
+    {
+      "id": "R06-001",
+      "chiave": "AR-726",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 35b75adb80716c2077c418f1aa15b18f5ef36036 --file cervello/sonda-volano.mjs --prove cervello/test/riparazione-r06-sonda-volano.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R06-002",
+      "chiave": "AR-734",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 51bca58d8bc2d7c5561db371a8e01c85f38f8912 --file cervello/sorvegliante.mjs --prove cervello/test/riparazione-r06-sorvegliante.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R06-003",
+      "chiave": "AR-746",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 799218f8f60dba42c20cbda5b9e22ddb6e080f25 --file cervello/costo-ai.mjs,cervello/metabolismo.mjs,cervello/costo-misurato-tetto.json --prove cervello/test/riparazione-r06-costo-misurato.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R06-004",
+      "chiave": "AR-798",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Giudicato da K02, comandi rilanciati ALLA BASE 35b75adb (puntatori-scollegati.mjs e cancello-lotto.mjs identici fra base e 7106c3e): node cervello/puntatori-scollegati.mjs esce 0, 45 scollegati su 732 controllati con tetto 46 (debito dichiarato, non allargato); il-guardiano-agganciato-ferma-il-cancello.test 6/6 (la verifica della scheda); puntatori-scollegati.test 34/34; la prova nuova riparazione-r06-puntatori.test 5/5 (un ancoraggio sulla sola intestazione resta cieco, non copertura). Agganciato in cancello-lotto.mjs:1165. Il fix della voce (guardiano con tetto che scende, agganciato) è vero alla base. Nessun codice cambiato: nata_rotta non si applica."
+    },
+    {
+      "id": "R06-005",
+      "chiave": "AR-210",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 8e49ca09ea670ce4203821125dd87e71dc960875 --file cervello/autopilot.mjs,cervello/porte-pubbliche.mjs --prove cervello/test/riparazione-r06-onesta-porte.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R06-006",
+      "chiave": "AR-386",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 6514d2aa2c668c231b6a39abbcf7ca408fa0f227 --file cervello/autopilot.mjs --prove cervello/test/riparazione-r06-accodamento.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R06-007",
+      "chiave": "AR-398",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base b30b7af8e56beaa6b99da80344d5eb446494dbab --file cervello/autopilot.mjs,cervello/publishers/_comune.mjs --prove cervello/test/riparazione-r06-salvataggio.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R06-009",
+      "chiave": "AR-731",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 7106c3eb9e7b7f06b24a49842415fcc0e07cffa1 --file cervello/stato-sensori.mjs --prove cervello/test/riparazione-r06-stato-sensori.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R06-010",
+      "chiave": "AR-733",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 11206a1b58bb91d30b92294e6e18e5f2aea42947 --file cervello/lezione-nuova.mjs --prove cervello/test/riparazione-r06-id-lezione.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R06-011",
+      "chiave": "AR-735",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base e94e15d124ace92e0d778e113d782c49053f6775 --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-pallino.test.mjs --comando \"node --test {prove}\" --json"
+      }
+    },
+    {
+      "id": "R06-012",
+      "chiave": "AR-736",
+      "verdetto": "regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 14d5856b72efe05acc29e1def10c37dc48ff4bbd --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-precarico.test.mjs --comando \"node --test {prove}\" --json"
+      }
     }
   ],
   "campione": {}
