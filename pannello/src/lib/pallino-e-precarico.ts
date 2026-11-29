@@ -43,3 +43,25 @@ export function idsDaRimettereInGioco(chiesti: string[], tornate: Array<{ id?: s
   const arrivati = new Set((tornate || []).map((r) => r.id).filter((id): id is string => !!id));
   return (chiesti || []).filter((id) => !arrivati.has(id));
 }
+
+/**
+ * Il thread è ancora incompleto DOPO la lettura? Una riga che il precarico ha già riletto ed è tornata
+ * (anche vuota: un lavoro chiuso senza risposta, o senza domanda) è letta, non un buco: il suo testo
+ * non arriverà mai, quindi non può tenere acceso per sempre il «non lo so».
+ */
+export function incompletoDopoLettura(
+  incompleto: boolean,
+  daRileggere: string[],
+  tornati: ReadonlySet<string> | undefined
+): boolean {
+  if (!incompleto) return false;
+  if (!tornati || (daRileggere || []).length === 0) return true;
+  return daRileggere.some((id) => !tornati.has(id));
+}
+
+/** Aggiunge gli id tornati dal precarico (anche vuoti) a quelli già noti. Stesso Set se non c'è niente di nuovo. */
+export function conTornati(prima: ReadonlySet<string>, tornate: Array<{ id?: string }>): ReadonlySet<string> {
+  const nuovi = (tornate || []).map((r) => r.id).filter((id): id is string => !!id && !prima.has(id));
+  if (nuovi.length === 0) return prima;
+  return new Set([...prima, ...nuovi]);
+}

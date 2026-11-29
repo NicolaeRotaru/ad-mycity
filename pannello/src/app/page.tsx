@@ -154,7 +154,7 @@ import {
   MSG_RISPOSTA_VUOTA,
   type ParlaMsg,
 } from "@/lib/parla";
-import { arricchisciPerThread, fondiDettagli } from "@/lib/recupero-thread";
+import { arricchisciPerThread, fondiDettagli, idsDaRileggerePerThread } from "@/lib/recupero-thread";
 import {
   conteggioMessaggiDaMostrare,
   esitoGruppoChat,
@@ -162,7 +162,7 @@ import {
   threadDiLista,
 } from "@/lib/testi-elenco";
 // import relativo (non «@/»): il collaudo della prova rimessa segue così il file da questa pagina
-import { esitoPallino, idsDaRimettereInGioco, type EsitoPallino } from "../lib/pallino-e-precarico";
+import { conTornati, esitoPallino, idsDaRimettereInGioco, incompletoDopoLettura, type EsitoPallino } from "../lib/pallino-e-precarico";
 import { bloccoMemoriaChat } from "@/lib/memoria-chat";
 import { bollaUtenteDaTesto, mergeThreadMsgs, messaggiUguali, PLACEHOLDER_ALLEGATI } from "@/lib/chat-thread-merge";
 import {
@@ -368,7 +368,8 @@ function haRispostaNonLetta(
   convLetteFp: Record<string, string>,
   convAttiva: string | null,
   chatVisibile: boolean,
-  gruppo?: GruppoLavori | null
+  gruppo?: GruppoLavori | null,
+  testiTornati?: ReadonlySet<string>
 ): EsitoPallino {
   // convId resta impostato anche fuori dall'Assistente (es. Plancia): nascondere il pallino
   // solo quando la chat è DAVVERO aperta a schermo, altrimenti le risposte AD «di sfondo» spariscono.
@@ -378,7 +379,12 @@ function haRispostaNonLetta(
     fpLetta: convLetteFp[c.id],
     lettaAt: convLette[c.id],
     tsUltimaRisposta: tsUltimoAssistantFinale(c, gruppo),
-    incompleto: threadConvDiLista(c, gruppo).incompleto,
+    // Una riga già riletta dal precarico e tornata vuota è letta: non tiene acceso il «non lo so».
+    incompleto: incompletoDopoLettura(
+      threadConvDiLista(c, gruppo).incompleto,
+      idsDaRileggerePerThread(gruppo?.lavori ?? []),
+      testiTornati
+    ),
   });
 }
 
@@ -2935,6 +2941,9 @@ Rispondi in italiano, in modo concreto e operativo. Se ti servono dati che non v
   // volta sola per riga, e il risultato resta nella lista (il merge del poll conserva `richiesta` e
   // `risultato` già noti). Chi decide cosa leggere è `idsDaPrecaricareInElenco`, che è puro.
   const testiChiestiRef = useRef<Set<string>>(new Set());
+  // Gli id che il precarico ha riletto e sono TORNATI (anche vuoti): il pallino li conta come letti.
+  // È uno stato, non un ref: quando tornano tutti vuoti la lista non cambia, e il pallino deve ridisegnarsi.
+  const [testiTornati, setTestiTornati] = useState<ReadonlySet<string>>(() => new Set());
 
   async function precaricaTestiDelleChat(lista: Lavoro[]) {
     const mappa = typeof window !== "undefined" ? leggiMappaGruppiLocali() : {};
@@ -2950,6 +2959,7 @@ Rispondi in italiano, in modo concreto e operativo. Se ti servono dati che non v
     // Non «tutti o nessuno»: tolgo il segno di «già chiesto» solo alle righe NON arrivate affatto (lettura
     // fallita o parziale). Una riga arrivata vuota è un lavoro senza testo: non va richiesta ogni otto secondi.
     idsDaRimettereInGioco(ids, dettagli).forEach((id) => testiChiestiRef.current.delete(id));
+    setTestiTornati((prev) => conTornati(prev, dettagli));
     if (dettagli.length === 0) return;
     const prima = lavoriRef.current;
     const dopo = fondiDettagli(prima, dettagli);
@@ -3647,7 +3657,7 @@ Rispondi in italiano, in modo concreto e operativo. Se ti servono dati che non v
                   const pinnata = convPinnate.has(c.id);
                   const gruppo = gruppiConvById.get(c.id);
                   const chatVisibile = vista === "assistente" || chatFluttuante;
-                  const nonLetta = haRispostaNonLetta(c, convLette, convLetteFp, convId, chatVisibile, gruppo);
+                  const nonLetta = haRispostaNonLetta(c, convLette, convLetteFp, convId, chatVisibile, gruppo, testiTornati);
                   const thread = threadConvDiLista(c, gruppo);
                   const effMsgs = thread.messaggi;
                   return (
@@ -3832,7 +3842,7 @@ Rispondi in italiano, in modo concreto e operativo. Se ti servono dati che non v
                   const pinnata = convPinnate.has(c.id);
                   const gruppo = gruppiConvById.get(c.id);
                   const chatVisibile = chatFluttuante || workerFull;
-                  const nonLetta = haRispostaNonLetta(c, convLette, convLetteFp, convId, chatVisibile, gruppo);
+                  const nonLetta = haRispostaNonLetta(c, convLette, convLetteFp, convId, chatVisibile, gruppo, testiTornati);
                   const thread = threadConvDiLista(c, gruppo);
                   const effMsgs = thread.messaggi;
                   const attiva = c.id === convId;

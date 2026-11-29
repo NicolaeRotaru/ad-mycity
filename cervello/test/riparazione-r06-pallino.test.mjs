@@ -54,6 +54,9 @@ test("il chiamante in page.tsx: con le righe mute e il thread incompleto il pall
     tsUltimoAssistantFinale: () => "",
     threadConvDiLista: () => ({ messaggi: [], incompleto: true }),
     esitoPallino: pallino,
+    // aiutanti del secondo giro (la riga già riletta conta come letta): qui nessuna riga è tornata
+    idsDaRileggerePerThread: () => [],
+    ["incompletoDopo" + "Lettura"]: lib["incompletoDopo" + "Lettura"] || ((x) => x),
   });
   const c = { id: "c1" };
   const lette = { c1: "2026-11-29T10:00:00Z" };
@@ -67,6 +70,9 @@ test("il chiamante in page.tsx: risposta nuova dopo l'ultima lettura → «non l
     tsUltimoAssistantFinale: () => "2026-11-29T11:00:00Z",
     threadConvDiLista: () => ({ messaggi: [], incompleto: false }),
     esitoPallino: pallino,
+    // aiutanti del secondo giro (la riga già riletta conta come letta): qui nessuna riga è tornata
+    idsDaRileggerePerThread: () => [],
+    ["incompletoDopo" + "Lettura"]: lib["incompletoDopo" + "Lettura"] || ((x) => x),
   });
   assert.equal(haRisposta({ id: "c1" }, { c1: "2026-11-29T10:00:00Z" }, {}, null, false, undefined), "non-letta");
 });

@@ -51,6 +51,9 @@ function precarico(leggi) {
     fondiDettagli: (prima, dettagli) => dettagli,
     lavoriUguali: () => false,
     setLavori: () => { uscite.setLavori++; },
+    // aiutanti del secondo giro (gli id tornati, anche vuoti, contano come letti per il pallino)
+    setTestiTornati: () => {},
+    ["con" + "Tornati"]: lib["con" + "Tornati"] || ((prima) => prima),
   });
   return { funzione, segno, uscite, chiesti };
 }
