@@ -152,7 +152,7 @@
       }
     },
     "K02": {
-      "id": "session_015BmpnZ4Y5XNMtrMzzeGAL8",
+      "id": "session_015BmpnVxCjajHRJmq4nqMdE",
       "ramo": "claude/great-dijkstra-2yfhmx-riparazione-k02",
       "partenza": "a536f27648b44711fa7917f874720ba856a854e9",
       "riparatori": [
@@ -188,19 +188,19 @@
         ],
         "per_il_ricollaudo": "K02 è a 298 mila token: il ricollaudo di R04 secondo e R06 secondo lo fa «K02 secondo»"
       },
-      "archiviata": "2026-11-29 15:42"
-    },
-    "K02 secondo": {
-      "id": "session_015BmpnVxCjajHRJmq4nqMdE",
-      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-k02",
-      "partenza": "0a5498841bdeae8fc7ad20ed69857071039e893b",
-      "riparatori": [
-        "R04",
-        "R06"
-      ],
-      "voci": "i giri di correzione: R04-006, 007, 011; poi le sette di R06 secondo",
-      "aperta": "2026-11-29 15:41",
-      "ultracode": false
+      "primo": {
+        "id": "session_015BmpnZ4Y5XNMtrMzzeGAL8",
+        "archiviata": "2026-11-29 15:42",
+        "costo_usd": 16.34,
+        "token": 338513
+      },
+      "titolo": "K02 secondo",
+      "ricollaudo": {
+        "aperta": "2026-11-29 15:41",
+        "partenza": "0a5498841bdeae8fc7ad20ed69857071039e893b",
+        "voci": "i giri di correzione: R04-006, 007, 011; poi le sette di R06 secondo",
+        "ultracode": false
+      }
     }
   },
   "scelta_nicola_r01_r03": {
