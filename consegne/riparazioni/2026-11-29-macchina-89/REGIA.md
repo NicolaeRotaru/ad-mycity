@@ -56,7 +56,7 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 
 ## Il costo per chiusa (regola 1 del 21/11)
 - R04-R06 senza ultracode: circa 95 $ per 10-15 chiuse, circa 7,5 $ a chiusa.
-- R01-R03 con ultracode (A): circa 18 $ a chiusa, campagna circa 310 $, sopra il tetto.
+- R01-R03 con ultracode (A): circa 18 $ a chiusa, campagna circa 310 $. È la scelta di Nicola: il tetto nuovo è questo.
 - R01-R03 senza ultracode (B): circa 11 $ a chiusa, campagna circa 225 $. Consiglio B.
 
 ## Stato (2026-11-29 13:50, regia terza)
