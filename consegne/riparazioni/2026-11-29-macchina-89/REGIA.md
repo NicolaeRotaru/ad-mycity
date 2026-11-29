@@ -1,5 +1,5 @@
 ---
-data: 2026-11-29 13:00
+data: 2026-11-29 13:25
 tipo: quaderno della regia
 campagna: 2026-11-29-macchina-89
 ---
@@ -19,6 +19,10 @@ campagna: 2026-11-29-macchina-89
 - `dividi --per-sessione 16`: onda 1 con 6 sessioni e 77 voci, 4 voci all'onda dopo, 8 alla regia.
   - R01 guardrail-semaforo 12 (4 gravi) · R02 sensori-e-misure 11 (4) · R03 senza dimensione 16 (14) · R04 allineamento-northstar 11 (4) · R05 cadenza-esecuzione 14 (4) · R06 calibrazione-onesta 13 (3).
 - File: `perimetro.json`, `piano.json` in questa cartella.
+- **Ridivisa dalla regia (2026-11-29 13:20)**, prima di aprire qualunque sessione: con la divisione di `dividi` tutte e 6 le sessioni avevano gravi, quindi tutte con ultracode. Impaccate per gruppi di file in comune (nessun file con due padroni, le 4 rimandate entrano): `copertura-prima` e `segnaposti` verdi.
+  - R01 15 (2 bloccanti, 10 gravi) · R02 16 (11 gravi) · R03 16 (12 gravi): gravi, bloccanti e il delicato AR-1022 (token nell'ambiente delle prove) → ultracode se Nicola lo conferma (vedi sotto).
+  - R04 12 · R05 10 · R06 12: soli medi e minori, testo riletto voce per voce, nessun delicato → senza ultracode.
+  - Alla regia restano 8 voci che toccano i file condivisi (CLAUDE.md, MANUALE-AD.md, COMANDI.md, settings.json, malattie.json): una corsia sola sul ramo unito, dopo l'onda 1, perché quei file sono di Nicola (🟡 con firma).
 
 ## Le regole da tenere (le lezioni scritte nella skill `riparazione`)
 - Lotti da 12-16 voci, anche nei giri di correzione: `--per-sessione 16` o meno.
@@ -39,7 +43,13 @@ campagna: 2026-11-29-macchina-89
 - L'AD, nella sessione `session_015BmpnWFwbHRBXuK9B7HRYz`. Le fermate e l'esito gli arrivano con `send_message`, nei quattro blocchi, coi due costi (la tua sessione e il lavoro) e la percentuale stimata della settimana.
 - La FERMATA 1 è già fatta: Nicola ha visto perimetro, squadre, stima e tetto, e ha dato il via.
 
+## Il costo per chiusa (regola 1 del 21/11), calcolato dalla regia alle 13:25
+- R04-R06 senza ultracode: circa 95 $ per 10-15 chiuse, circa 7,5 $ a chiusa.
+- R01-R03 con ultracode: circa 215 $ per circa 12 chiuse, circa 18 $ a chiusa; campagna circa 310 $, sopra il tetto.
+- R01-R03 senza ultracode: circa 130 $, circa 11 $ a chiusa; campagna circa 225 $, dentro il tetto.
+- Sopra 12 $ decide Nicola: chiesto all'AD. Intanto partono R04-R06.
+
 ## Cosa resta (da qui riparte la regia)
-1. F0 passo 5: `schede --cartella consegne/riparazioni/2026-11-29-macchina-89 --ramo claude/great-dijkstra-2yfhmx-riparazione --regista <il tuo id>`.
-2. F0 passo 6: `copertura-prima` e `segnaposti`, tutti verdi. Commit, push, PR in bozza su `ad-mycity`.
-3. F1: apri i riparatori (etichette `riparazione-2026-11-29-macchina-89` e `onda-1-riparatori`, titoli «R01»…), poi la sorveglianza, F2 collaudi, F3 unione, FERMATA 2 all'AD.
+1. ~~F0 passi 5-6~~ fatti (regista `session_015BmpnXbfHGRgmfetKM2erg`). PR in bozza: vedi `sessioni.json`.
+2. F1: aperti R04-R06; R01-R03 aspettano la risposta di Nicola su ultracode. Poi sorveglianza, F2 collaudi (K01 per R04-R06, K02 per R01-R03), F3 unione, FERMATA 2 all'AD.
+3. Dopo l'onda 1: la corsia delle 8 voci sui file condivisi, poi il controllore finale.
