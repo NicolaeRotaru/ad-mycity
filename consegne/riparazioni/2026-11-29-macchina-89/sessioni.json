@@ -66,7 +66,15 @@
       "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m06",
       "onda": 1,
       "ultracode": false,
-      "aperta": "2026-11-29 13:27"
+      "aperta": "2026-11-29 13:27",
+      "finita": {
+        "quando": "2026-11-29 15:04",
+        "punta": "2a148df90005a047f40f0ca332c2a72a5f40cb43",
+        "testa": "9d415070d83ed7145bb81256c37d1dee0a659414",
+        "verifica": "rosso_dichiarato: radiografia, verdetti senza lettore, .riparazione/ in allocazione-check",
+        "costo_usd": 21.84,
+        "nota": "oltre il 70% senza avviso: la regia non legge più cost_usd delle figlie"
+      }
     }
   },
   "collaudatori": {
