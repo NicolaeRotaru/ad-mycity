@@ -19,8 +19,11 @@ export const GUARDIE_ESEGUIBILI = Object.freeze({
     const nome = `autopilot/${voce?.canale || "canale"}`;
     // L'oggetto EFFETTIVO, come lo calcola il publisher email: `subject`, e se manca il titolo della
     // voce. Prima la guardia guardava solo `subject`, e un titolo con un numero inventato usciva come
-    // oggetto dell'email senza passare da qui.
-    const oggetto = voce?.subject || voce?.titolo;
+    // oggetto dell'email senza passare da qui. Solo per l'email: gli altri canali il titolo non lo
+    // mandano fuori (è un'etichetta interna, «Post 2 di 10»), e controllarlo bloccherebbe per numeri
+    // che nel post non ci sono.
+    const email = String(voce?.canale || "").trim().toLowerCase() === "email";
+    const oggetto = voce?.subject || (email ? voce?.titolo : "");
     const testo = [oggetto, voce?.testo].filter(Boolean).join("\n");
     const r = giudica(nome, testo);
     if (!r.violazioni.length) return { ok: true, motivo: "" };

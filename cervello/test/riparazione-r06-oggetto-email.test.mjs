@@ -32,6 +32,12 @@ test("col subject pulito vale il subject: è lui l'oggetto che esce", () => {
   assert.equal(applicaGuardie("autopilot-publisher", voceEmail({ subject: TITOLO_FALSO })).ok, false);
 });
 
+test("sugli altri canali il titolo resta un'etichetta interna: non si controlla", () => {
+  const post = { id: "f1", canale: "facebook", titolo: "Post 2 di 10 — settimana 48", testo: "Vieni a trovarci in negozio." };
+  assert.equal(applicaGuardie("autopilot-publisher", post).ok, true, "il titolo di un post non esce: i suoi numeri non bloccano");
+  assert.equal(applicaGuardie("autopilot-publisher", { ...post, canale: "Email" }).ok, false, "per l'email sì, anche scritto con la maiuscola");
+});
+
 test("l'autopilota non chiama il publisher email se l'oggetto è il titolo falso", async () => {
   const chiamate = [];
   const pub = async (v) => { chiamate.push(v.id); return { canale: v.canale, stato: "dry-run" }; };
