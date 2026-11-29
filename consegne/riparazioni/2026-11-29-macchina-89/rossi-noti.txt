@@ -9,3 +9,4 @@ finita K01
 ramo K02 claude/great-dijkstra-2yfhmx-riparazione-k02
 finita K02
 ferma K02 8057d53
+finita R06 secondo a3dd01b
