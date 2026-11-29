@@ -69,8 +69,7 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - La regia seconda passa la mano a 252 mila token e 4,71 $. Il suo pavimento era circa 165 mila: ha lavorato circa 87 mila token.
 - Misura per la regola dei 250 mila: col pavimento a 165 mila ogni regia ha circa 85 mila token di lavoro. Detto all'AD, che decide con Nicola se alzarla.
 - Le sei figlie scrivono ancora alla regia seconda: le ho avvisate dell'id nuovo. Un messaggio che arriva a me lo giro alla regia terza.
-- PR #1149: staccata dalla regia seconda. Abbonala con subscribe_pr_activity (NicolaeRotaru, ad-mycity, 1149).
-- I due controlli programmati della regia seconda (13:39 e 13:51) sono cancellati: la regia terza programma i suoi.
+- PR #1149: staccata dalla regia seconda, abbonala tu (subscribe_pr_activity). I controlli programmati della seconda sono cancellati.
 
 ## Cosa resta
 0. Il tuo id in `sessioni.json` → `regista` (la seconda va in `regista_seconda`). Commit e push.
