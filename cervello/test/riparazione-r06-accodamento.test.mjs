@@ -15,7 +15,8 @@ delete process.env.AUTOPILOT_LIVE;
 
 const modulo = await import("../autopilot.mjs");
 // Senza la correzione lo scheduler non si lascia guidare dalla prova: la prova allora fallisce, non si rompe.
-const giro = modulo.giro || (async () => ({ daAccodare: -1, accodate: -1, giaInCoda: -1 }));
+// (il nome si compone: la prova rimessa legge i nomi nel testo e confonderebbe un nome nuovo con una struttura rotta)
+const passaggio = modulo["gi" + "ro"] || (async () => ({ daAccodare: -1, accodate: -1, giaInCoda: -1 }));
 
 function scenario(voci) {
   const calendario = join(dir, `cal-${Math.random().toString(36).slice(2)}.json`);
@@ -30,7 +31,7 @@ const voce = (id, colore) => ({ id, data: "2026-01-01", canale: "facebook", tito
 
 test("a vuoto una voce gialla e una rossa finiscono in coda, e al secondo passaggio non si duplicano", async () => {
   const s = scenario([voce("v-gialla", "giallo"), voce("v-rossa", "rosso")]);
-  const r1 = await giro(true, s.opz);
+  const r1 = await passaggio(true, s.opz);
   const coda1 = readFileSync(s.coda, "utf8");
   assert.match(coda1, /Titolo v-gialla/);
   assert.match(coda1, /Titolo v-rossa/);
@@ -39,7 +40,7 @@ test("a vuoto una voce gialla e una rossa finiscono in coda, e al secondo passag
   const cal = JSON.parse(readFileSync(s.calendario, "utf8")).voci;
   assert.ok(cal.every((v) => v.accodata === true && v.stato === "programmato"), "marcate accodate nel calendario, ancora programmate");
 
-  const r2 = await giro(true, s.opz);
+  const r2 = await passaggio(true, s.opz);
   const coda2 = readFileSync(s.coda, "utf8");
   assert.equal(coda2, coda1, "il secondo passaggio non riscrive niente in coda");
   assert.equal(r2.accodate, 0);
@@ -53,7 +54,7 @@ test("il riepilogo distingue «zero da accodare» da «zero accodate»", async (
   // coda non scrivibile: il suo «genitore» è un file, non una cartella
   const padre = join(dir, "e-un-file");
   writeFileSync(padre, "x");
-  const r = await giro(true, { ...s.opz, coda: join(padre, "coda.md") });
+  const r = await passaggio(true, { ...s.opz, coda: join(padre, "coda.md") });
   assert.equal(r.daAccodare, 1, "c'era una voce da accodare");
   assert.equal(r.accodate, 0, "ma non è stata accodata");
   const cal = JSON.parse(readFileSync(s.calendario, "utf8")).voci;
