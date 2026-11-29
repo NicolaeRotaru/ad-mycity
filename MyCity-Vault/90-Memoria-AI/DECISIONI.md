@@ -1956,3 +1956,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **③ Tutto al sì del titolare:** resta com'è, «perché il piano creato verrà fin da subito messo in atto dalla SDG dal primo appuntamento». La proposta dell'AD di spostare il piano dopo il primo pagamento è scartata.
 - **Dove:** fatto `clienti.archiviazione`; quaderno `consegne/tech/2026-11-29-archivia-attivita.md`; costruzione in una sessione separata.
 - **Colore:** 🟡 (codice in rami e PR); la migrazione sul database vero resta 🔴.
+
+## 2026-11-29 23:10 — Archivio delle attività: costruito; il flusso 32 acceso e le 4 righe archiviate (🟡)
+- **Cosa:** tasto «Archivia attività» nel sito (ramo `claude/archivia-attivita`, migrazione 999zh preparata, non applicata) e flusso n8n «32 · Archivia cliente» (ramo `claude/archivia-cliente`). Acceso il flusso 32 verso le 22:35 dopo la prova sulla riga di prova; archiviate le 4 righe rimaste del foglio, cartelle spostate in «Archivio clienti». Niente cancellato.
+- **Perché:** decisione di Nicola delle 15:35 (fatto `clienti.archiviazione`). Il quaderno autorizzava accensione e archiviazione delle 3 righe, avvisando Nicola.
+- **Colore:** 🟡 (n8n acceso, foglio e Drive scritti senza cancellare); la migrazione resta 🔴 e l'unione delle PR è di Nicola.
+

@@ -46,4 +46,9 @@ fatto: clienti.archiviazione (registro-fatti.json)
 - Il riuso vero (l'AD che usa come esempi le archiviate dello stesso tipo, e i motivi del «no» nel quaderno delle vendite) è il passo dopo, non questo lavoro.
 
 ## Stato adesso
-- [ ] A sito · [ ] B n8n · [ ] collaudo · [ ] PR aperte · [ ] 4 righe rimaste archiviate
+- [x] A sito · [x] B n8n · [x] collaudo · [x] PR aperte · [x] 4 righe rimaste archiviate (aggiornato 2026-11-29 23:10)
+- **Sito** (`mycity`, ramo `claude/archivia-attivita`): tasto Archivia/Riapri, scheda Archiviati, pagina Archivio, giro dei 6 mesi, migrazione 999zh preparata e **non applicata** (🔴, firma di Nicola). `npm run verify` verde; prova SQL 17 su 17 (13 rosse senza la 999zh).
+- **n8n** (`N8N`, ramo `claude/archivia-cliente`): flusso «32 · Archivia cliente», id `R8hlcVwbkkQd2S30`, **acceso** dalle 22:35 circa. La chiave vera della riga di prova è `prova-sdg-attivita-finta`.
+- **Le 4 righe** archiviate nel foglio, con le cartelle in «Archivio clienti» su Drive: PROVA SDG (riga 5), Luna Rossa (riga 4), Movida Cafè (riga 7), Osteria Carducci (riga 8). Le 11 righe di «Schede per il venditore» non sono state toccate.
+- **Collaudo:** due collaudatori (dati, permessi) + legale-privacy. Corretti prima della PR: preventivo che riapriva l'archiviata, abbonamento con la carta lasciato attivo, giro dei 6 mesi che toglieva dati prima del permesso del database, conteggio dei mesi diverso fra codice e database, archiviazione a metà, «Cancella per legge» protetta solo nella pagina, scheda KYC e cliente Stripe dimenticati, nota libera, griglia del foglio piena (trovato dalla prova vera), credenziale del 26 presa a caso.
+- **Resta aperto (dichiarato nelle PR):** id_mycity scritto nel foglio solo alla prima archiviazione (le 3 righe vive non ce l'hanno ancora); giro dei 6 mesi anche su foglio e Drive; messaggio al titolare quando si archivia (persona vera: lo decide Nicola); archiviazione con ordini da consegnare non bloccata; segreto condiviso col 26; nome della ditta individuale cessata e foto con persone.
