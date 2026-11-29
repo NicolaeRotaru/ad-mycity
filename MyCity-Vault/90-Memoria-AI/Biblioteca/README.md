@@ -6,6 +6,14 @@ fonte: Nicola in chat all'AD, 28/11/2026 verso le 12:40: «prendi tutto in scaff
 
 # La biblioteca della macchina
 
+## Il punto adesso
+- **Fatto:** l'ondata 1 è finita, con dodici scaffali. Il riassunto è in `ondata-1-riassunto.md`.
+- **In corso:** niente.
+- **Tocca a te:** scegliere quali regole proposte entrano nei quaderni dei senior.
+
+## Cosa non ho verificato
+- Metà delle fonti è vista solo nei risultati di ricerca: ogni scaffale dice quali.
+
 ## In parole semplici
 Qui la macchina tiene quello che studia dai migliori esperti di ogni mestiere che le serve. MyCity non ha
 dipendenti e non li avrà mai (registro-fatti `strategia.zero-dipendenti`): ogni reparto lo fa un senior, e un
@@ -56,9 +64,9 @@ senior: <agente che l'ha studiato>
 ## Cosa si fa di quello che c'è qui
 1. **Il riassunto per Nicola.** A ogni ondata di studio, una lettera breve: cosa ho imparato, cosa propongo
    di cambiare, cosa comprare.
-2. **Le regole nei quaderni dei senior.** Le «Regole proposte» entrano nel KIT del senior
-   (`MyCity-Vault/07-Agenti/kit/<senior>-KIT.md`) con la firma di Nicola, perché è una modifica alla macchina.
-   Da lì il senior le rilegge a ogni lavoro.
+2. **Le regole nei quaderni dei senior.** Le «Regole proposte» entrano nel quaderno del senior, il KIT
+   (`MyCity-Vault/07-Agenti/kit/<senior>-KIT.md`). Serve la firma di Nicola, perché è una modifica alla
+   macchina. Da lì il senior le rilegge a ogni lavoro.
 3. **Per la programmazione, le regole diventano programmi.** Una regola sul codice che può essere controllata
    da un programma (codice morto, tipi, sicurezza) diventa un controllo nel cancello, non una frase: è la
    regola ㉕ del manuale dell'AD. Le altre entrano nelle skill `riparazione`, `collaudo` e
@@ -69,20 +77,20 @@ senior: <agente che l'ha studiato>
 ## Gli scaffali
 Il riassunto dell'ondata 1 è in `ondata-1-riassunto.md`.
 
-| Scaffale | Senior | Stato |
+| Scaffale | Senior | Fonti lette davvero |
 |---|---|---|
-| `marketing-locale.md` | marketing | fatto il 28/11, fonti lette davvero: 6 su 19 |
-| `contenuti-social.md` | content-social | fatto il 28/11, fonti lette davvero: 8 su 15 |
-| `vendite-ai-negozi.md` | vendite | fatto il 28/11, fonti lette davvero: 4 su 15 |
-| `clienti-assistenza.md` | customer-success | fatto il 28/11, fonti lette davvero: 6 su 23 |
-| `soldi-e-prezzi.md` | finanza | fatto il 28/11, fonti lette davvero: 11 su 19 |
-| `legale-e-privacy.md` | legale-privacy | fatto il 28/11, fonti lette davvero: 1 su 20, da rifare |
-| `partner.md` | partner-management | fatto il 28/11, fonti lette davvero: 1 su 21, da rifare |
-| `prodotto-ux-conversione.md` | ux-designer | fatto il 28/11, fonti lette davvero: 9 su 14 |
-| `strategia-e-marketplace.md` | corporate-strategy | fatto il 28/11, fonti lette davvero: 12 su 17 |
-| `programmazione-codice-pulito.md` | tech | fatto il 28/11, fonti lette davvero: 13 su 20 |
-| `programmazione-sicurezza.md` | security | fatto il 28/11, fonti lette davvero: 19 su 21 |
-| `programmazione-stack-e-test.md` | sdet | fatto il 28/11, fonti lette davvero: 18 su 20 |
+| `marketing-locale.md` | marketing | 6 su 19 |
+| `contenuti-social.md` | content-social | 8 su 15 |
+| `vendite-ai-negozi.md` | vendite | 4 su 15 |
+| `clienti-assistenza.md` | customer-success | 6 su 23 |
+| `soldi-e-prezzi.md` | finanza | 11 su 19 |
+| `legale-e-privacy.md` | legale-privacy | 1 su 20, da rifare |
+| `partner.md` | partner-management | 1 su 21, da rifare |
+| `prodotto-ux-conversione.md` | ux-designer | 9 su 14 |
+| `strategia-e-marketplace.md` | corporate-strategy | 12 su 17 |
+| `programmazione-codice-pulito.md` | tech | 13 su 20 |
+| `programmazione-sicurezza.md` | security | 19 su 21 |
+| `programmazione-stack-e-test.md` | sdet | 18 su 20 |
 
 Ancora da studiare (ondata 2, con il tetto di spesa di Nicola): dati e analisi, SEO, pubblicità a pagamento,
 consegne e logistica, n8n e automazioni, accessibilità, design grafico.
