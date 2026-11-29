@@ -1,72 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-11-29 04:03",
+  "aggiornato": "2026-11-29 16:18",
   "scansioni": [
-    {
-      "quando": "2026-08-27 00:37",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/bottega/guardia-esecuzione.mjs": "5c1b695a750a",
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/c4-cancelli.mjs": "6925a1b81881",
-        "cervello/cancello-lotto.mjs": "6049bb6e676a",
-        "cervello/consenso-azione.mjs": "f94cfabeb520",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a",
-        "cervello/mutazioni-senza-esecutore.mjs": "932199cb3e2f",
-        "cervello/tasso-lezioni.mjs": "594643c191c3"
-      }
-    },
-    {
-      "quando": "2026-08-27 01:06",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/motore-ai.sh": "330091f350fe",
-        "cervello/worker-coda.sh": "3a9caa4b54a9",
-        "cervello/worker-router.sh": "96ee06ba9005",
-        "cervello/worker.sh": "6cd6759e144e"
-      }
-    },
-    {
-      "quando": "2026-08-27 01:24",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-071"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/bottega/guardia-esecuzione.mjs": "5c1b695a750a",
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/c4-cancelli.mjs": "6925a1b81881",
-        "cervello/cancello-lotto.mjs": "6049bb6e676a",
-        "cervello/consenso-azione.mjs": "f94cfabeb520",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a",
-        "cervello/mutazioni-senza-esecutore.mjs": "932199cb3e2f",
-        "cervello/ordini-in-ritardo.mjs": "b10571f16793",
-        "cervello/sentinella-dati.mjs": "9e84f5094709",
-        "cervello/tasso-lezioni.mjs": "594643c191c3"
-      }
-    },
     {
       "quando": "2026-08-27 06:32",
       "casa": "macchina",
@@ -9028,6 +8963,61 @@
       "nota": "",
       "file": {
         ".claude/agents/people-talent.md": "5b5fc12f6815"
+      }
+    },
+    {
+      "quando": "2026-11-29 16:17",
+      "casa": "marketplace",
+      "dimensione": "privacy-legale",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/cookies/page.tsx": "056f8fbdd479"
+      }
+    },
+    {
+      "quando": "2026-11-29 16:18",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "I difetti visti dai due collaudi (6: due gravi e quattro minori) sono riparati nello stesso lavoro, commit 11e39328 e a9a851ec del ramo claude/gallant-albattani-ha41jd di mycity, ognuno con la sua prova rossa sul difetto rimesso: nessuno resta aperto da schedare.",
+      "file": {
+        "app/admin/categories/page.tsx": "b80d45049b9a",
+        "app/layout.tsx": "db9fe4312b92",
+        "app/rider/profile/page.tsx": "58b72bac48eb",
+        "components/Footer.tsx": "2cf856b353a9",
+        "components/MobileAccountSheet.tsx": "7d3a020b2354",
+        "components/Navbar.tsx": "4ba76ad7d07a",
+        "components/account/InterruttoreNotturno.tsx": "695826bd00c4",
+        "components/admin/AdminSidebar.tsx": "9b605286b373",
+        "components/admin/MenuAccountAdmin.tsx": "ddb2bb7227a2",
+        "components/hooks/useBottomSheetA11y.ts": "6da56f838292",
+        "components/hooks/useTemaNotturno.ts": "1500233831dd",
+        "components/seller/AnteprimaServizio.tsx": "d9347c24e808",
+        "components/seller/MenuAccount.tsx": "da0d3c719213",
+        "components/seller/site/SitePreview.tsx": "3c8851c2cc45"
+      }
+    },
+    {
+      "quando": "2026-11-29 16:18",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "I difetti visti dai due collaudi (6: due gravi e quattro minori) sono riparati nello stesso lavoro, commit 11e39328 e a9a851ec del ramo claude/gallant-albattani-ha41jd di mycity, ognuno con la sua prova rossa sul difetto rimesso: nessuno resta aperto da schedare.",
+      "file": {
+        "lib/design/tema-notturno.ts": "0ec49b17948a"
       }
     }
   ]

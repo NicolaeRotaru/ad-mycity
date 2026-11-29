@@ -53,6 +53,14 @@
     italiano. *Cura: si muta ogni barriera da sola, con l'input che scavalca proprio quella; e il tetto si misura nella
     stessa unità del limite che protegge.*
 
+40. **La prova sul pezzo smontato.** *(Aggiunta del 29/11, collaudo della modalità notturna, mycity#391.)* Le prove
+    leggevano l'oggetto che il plugin passa a Tailwind e lo trovavano giusto. Ma il CSS compilato era un'altra cosa:
+    Tailwind ricopiava le regole che nominano classi (`.bg-white`) per ogni variante usata nel sito, 93 copie, e di
+    notte la pagina si disegnava da 11 a 15 volte più lenta. Stessa famiglia: la regola dei link di notte c'era nel
+    foglio, ma `a {…}` di app/globals.css veniva dopo con lo stesso peso e vinceva. *Cura: si prova il montato (il CSS
+    compilato, la pagina nel browser, il colore calcolato), non la ricetta; e in `addBase` le classi delle utilità si
+    scrivono come attributi `[class~="…"]`.*
+
 ## C. Il numero mente
 
 8. **Il numero dichiarato dalla parte comoda.** Il pezzo dichiara «sono cieco sul 40%»: ricontato,
