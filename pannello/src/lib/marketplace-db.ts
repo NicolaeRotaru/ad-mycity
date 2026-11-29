@@ -2,6 +2,7 @@
 // memoria dell'assistente. Usa Supabase/PostgREST via fetch (solo richieste GET).
 
 import { demoAttivo, metricheDemo } from "@/lib/demo";
+import { esitoErroreLettura } from "@/lib/metriche-cabina";
 
 const URL = process.env.MARKETPLACE_SUPABASE_URL;
 const KEY = process.env.MARKETPLACE_SUPABASE_KEY;
@@ -304,7 +305,9 @@ export async function getMetriche(): Promise<Metriche> {
       recensioni_totali: ratings.length,
     };
   } catch (e: any) {
-    return { connected: false, error: e.message };
+    // Il database e' collegato (si e' appena letto): qui si e' rotto il calcolo. Si dice, e non
+    // si lascia scrivere «database non collegato» (`errore_lettura` distingue le due cause).
+    return esitoErroreLettura(e);
   }
 }
 
