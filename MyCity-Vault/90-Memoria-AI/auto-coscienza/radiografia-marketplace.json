@@ -104972,17 +104972,17 @@
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-11-28 16:10",
+    "aggiornato": "2026-11-29 03:11",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 565,
-    "findings_chiusi": 3075,
+    "findings_aperti": 295,
+    "findings_chiusi": 3345,
     "findings_tot": 3640,
     "aperti_per_severita": {
       "bloccante": 4,
-      "grave": 68,
-      "minore": 493,
+      "grave": 40,
+      "minore": 251,
       "altre": 0
     },
     "dichiarati_dal_referto": 3640,
