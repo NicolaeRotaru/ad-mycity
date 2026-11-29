@@ -6,19 +6,28 @@ senior: vendite
 ---
 # Scaffale: come si vende un abbonamento a un negoziante di 50-60 anni che non si fida della tecnologia
 
+**In due righe:** si vende un negozio alla volta, di persona, facendo noi il lavoro. Un negoziante si giudica da ciò che fa, non da ciò che dice.
+
+## Il punto adesso
+- **Fatto:** lo scaffale raccoglie 27 idee su interviste, avvio dei marketplace e obiezioni, con 9 azioni per MyCity.
+- **In corso:** niente.
+- **Tocca a te:** leggere le 9 azioni in «Cosa cambia per MyCity» e decidere sulle 🟡 che toccano persone reali, prima la numero 4 su Pane Quotidiano.
+
 ## In parole semplici
-Ho studiato quattro cose: come fare interviste che non ti fanno sentire solo complimenti (il Mom Test), perché
-all'inizio si fa a mano quello che poi si automatizzerà (Paul Graham), come i marketplace conquistano chi vende
-(a16z, NFX) e come si rispondono le obiezioni delle piccole imprese. La cosa più utile per MyCity: **si vende a
-un negozio alla volta, di persona, facendo noi il lavoro, e si giudica un negoziante da cosa fa (dà i dati,
-prova, presenta un vicino), non da cosa dice** («bello, interessante» non vale niente). Con un solo negozio
-vero, Pane Quotidiano, questo vuol dire: prima farlo incassare, poi usarlo come prova per il vicino.
+Ho studiato quattro cose. La prima: come fare interviste che non portano solo complimenti (il Mom Test).
+La seconda: perché all'inizio si fa a mano ciò che poi si automatizza (Paul Graham). La terza: come i marketplace
+conquistano chi vende (a16z, NFX). La quarta: come si rispondono le obiezioni delle piccole imprese.
+
+La cosa più utile per MyCity: **si vende a un negozio alla volta, di persona, facendo noi il lavoro.** Un
+negoziante si giudica da cosa fa: se dà i dati, se prova, se presenta un vicino. Quello che dice conta poco,
+e «bello, interessante» non vale niente. Con un solo negozio vero, Pane Quotidiano, vuol dire questo: prima lo
+facciamo incassare, poi lo usiamo come prova per il vicino.
 
 ## Gli esperti e perché proprio loro
 | Chi | Di cosa è esperto | Perché è autorevole | Cosa ho letto | Gratis? |
 |---|---|---|---|---|
-| Rob Fitzpatrick | Parlare con i clienti senza farsi mentire | Autore di *The Mom Test*, libro di riferimento per i fondatori | Solo riassunti di terzi (vedi «Cosa non ho letto») | Libro a pagamento; riassunti gratis |
-| Paul Graham (Y Combinator) | Far partire una startup | Fondatore di YC, ha visto partire Stripe e Airbnb | «Do Things that Don't Scale» (luglio 2013), letto per intero | Sì |
+| Rob Fitzpatrick | Parlare con i clienti senza farsi mentire | Autore di *The Mom Test*, libro di riferimento per i fondatori | Solo riassunti di terzi (vedi «Cosa non ho verificato») | Libro a pagamento, riassunti gratis |
+| Paul Graham (YC) | Far partire una startup | Fondatore di Y Combinator. Ha visto partire Stripe e Airbnb | «Do Things that Don't Scale» (luglio 2013), letto per intero | Sì |
 | James Currier (NFX) | Marketplace e effetti di rete | Investitore in oltre 60 marketplace all'inizio, cofondatore di NFX | «19 Tactics…» (luglio 2019) e «24 Ways B2B Marketplaces Win», letti | Sì |
 | Linxin Wen (Chowbus, su a16z) | Marketplace di ristoranti indipendenti | Fondatrice, ha fatto il porta a porta per davvero | «My Marketplace Strategy: Go Niche» (7/4/2021), letto | Sì |
 | Andrew Chen (a16z) | Avvio dei marketplace, lato difficile | Autore di *The Cold Start Problem*, ex a16z, Uber | Solo estratti letti in ricerca web | Libro a pagamento |
@@ -37,12 +46,12 @@ Fonte: riassunti del libro. Tutte **opinione di un esperto**, nessun test su per
    di sistemare questo problema, cosa ha fatto e quanto le è costato?» vale molto. Esempio: al fornaio, «quanti
    ordini per le feste ha dovuto rifiutare lo scorso dicembre?».
 3. **Parla poco, ascolta molto.** Più spiego io, meno capisco lui.
-4. **Tre tipi di dato inquinato:** i complimenti, le promesse vaghe sul futuro («poi ci provo»), le idee o
-   richieste di funzioni (utili solo se scavo il problema dietro). Per MyCity: «bello, ne parliamo» va scritto
-   in pipeline come **zero**, non come «interessato».
+4. **Tre tipi di dato inquinato.** Primo, i complimenti. Secondo, le promesse vaghe sul futuro («poi ci
+   provo»). Terzo, le idee o richieste di funzioni, utili solo se scavo il problema dietro. Per MyCity: «bello,
+   ne parliamo» va scritto in pipeline come **zero**, non come «interessato».
 5. **Cerca impegno e avanzamento, non entusiasmo.** Un buon incontro finisce con qualcosa che il negoziante
-   mette sul tavolo: tempo (rivediamoci giovedì), una presentazione (ti presento il macellaio accanto) o
-   soldi/dati (mi dai il listino). Se finisce con «mi faccia sapere», è un no gentile. Per MyCity: ogni
+   mette sul tavolo. Può essere tempo («rivediamoci giovedì»), una presentazione («ti presento il macellaio
+   accanto») o dati («ti do il listino»). Se finisce con «mi faccia sapere», è un no gentile. Per MyCity: ogni
    incontro chiude con un passo concreto datato, altrimenti si segna «non qualificato».
 
 ### B. Fare le cose che non scalano (Paul Graham)
@@ -112,10 +121,10 @@ Fonti: solo risultati di ricerca, articoli di mestiere. **Opinione, nessuna prov
 (la ricerca stessa dice che non c'è evidenza su cosa chiuda con i titolari più anziani).
 
 23. **«Non ho tempo» è una domanda: «è complicato?».** Chi non ha tempo adesso non lo avrà dopo: quindi la
-    risposta è «le tolgo il lavoro, non gliene do»: lo facciamo noi. Distingui obiezione vera (merita risposta)
-    da scusa per chiudere in fretta (HubSpot, citato in un articolo).
+    risposta è «le tolgo il lavoro, non gliene do»: lo facciamo noi. Distingui l'obiezione vera, che merita risposta,
+    dalla scusa per chiudere in fretta. Lo dice HubSpot, citato in un articolo.
 24. **«Non sono pratico» si risponde con rispetto, non con un manuale.** Il titolare ha tenuto in piedi
-    un negozio per 30 anni; dirgli che sa gestire cose più difficili è vero e non lo offende.
+    un negozio per 30 anni. Dirgli che sa gestire cose più difficili è vero e non lo offende.
 25. **Non fare il venditore, fai il consulente di mestiere.** Gli articoli consigliano di parlare da pari:
     qui vale «sono di Piacenza, questo ha funzionato al fornaio di via X».
 26. **Il costo percepito si batte con il confronto, non con lo sconto.** «Quanto vale un cliente in più al
@@ -127,8 +136,9 @@ Fonti: solo risultati di ricerca, articoli di mestiere. **Opinione, nessuna prov
 Prima quelle che si vedono in cassa entro 2-4 settimane.
 
 1. 🟢 **Chiudere ogni incontro con un passo datato** (foto giovedì, listino entro venerdì, presentami un
-   vicino) e segnare «non qualificato» chi dà solo complimenti. *Cinque domande:* abitudine = noi smettiamo di
-   contare gli «interessati»; fatica al negoziante nulla; si vede in pipeline subito; nessun paletto rotto.
+   vicino) e segnare «non qualificato» chi dà solo complimenti. *Cinque domande.* L'abitudine che cambia è
+   nostra: smettiamo di contare gli «interessati». Fatica al negoziante: nulla. Si vede in pipeline subito.
+   Nessun paletto rotto.
 2. 🟢 **Domande del Mom Test al posto del pitch** nel primo incontro (3 domande sul passato: ordini persi,
    ultima volta che un cliente ha chiesto di consegnare, cosa fa se è in ferie). Nessun paletto toccato; si vede
    nella qualità della pipeline subito.
@@ -178,12 +188,12 @@ Testo pronto, **non incollato**: lo decide Nicola.
 
 Non servono altri libri adesso.
 
-## Cosa non ho letto o verificato
+## Cosa non ho verificato
 - **Il Mom Test non l'ho letto.** Le idee 1-5 vengono da riassunti trovati in ricerca web (Shortform, Unusual VC,
-  Readwise) e dalla mia conoscenza del libro; non ho aperto nessuna pagina del libro. Ho trovato anche un PDF
-  ospitato da un'università canadese ma non l'ho aperto: non so se sia autorizzato.
-- **a16z ed NFX:** ho letto per intero il pezzo a16z di Chowbus, NFX «19 Tactics» e l'inizio di «24 Ways». Il
-  pezzo di Chen e la tesi sul «lato difficile» li ho visti solo come estratti in ricerca: li cito, non li
+  Readwise) e dalla mia conoscenza del libro. Non ho aperto nessuna pagina del libro. Ho trovato anche un PDF
+  ospitato da un'università canadese, ma non l'ho aperto: non so se sia autorizzato.
+- **a16z ed NFX:** ho letto per intero il pezzo a16z di Chowbus e NFX «19 Tactics», più l'inizio di «24 Ways».
+  Il pezzo di Chen e la tesi sul «lato difficile» li ho visti solo come estratti in ricerca. Li cito, non li
   garantisco.
 - **Obiezioni delle piccole imprese:** solo risultati di ricerca; i siti (Salesforce Hub, Entrepreneur, Bowery,
   Sage) non li ho aperti, alcuni non erano raggiungibili da qui. Sono articoli del 2015-2019, americani.
@@ -193,18 +203,18 @@ Non servono altri libri adesso.
   era raggiungibile da questa sessione.
 
 ## Fonti
-1. Paul Graham, «Do Things that Don't Scale», luglio 2013 — https://paulgraham.com/ds.html (letto)
-2. Linxin Wen, «My Marketplace Strategy: Go Niche», a16z, 7/4/2021 — https://a16z.com/2021/04/07/niche-marketplaces/ (letto)
-3. James Currier, «19 Tactics to Solve the Chicken-or-Egg Problem», NFX, luglio 2019 — https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem (letto)
-4. NFX, «24 Ways B2B Marketplaces Win» — https://www.nfx.com/post/24-ways-b2b-marketplace (letto in parte)
-5. NFX, «Growth Frameworks For Your Marketplace» — https://www.nfx.com/post/marketplace-expansion-framework (solo ricerca)
-6. NFX, «The Network Effects Bible» — https://www.nfx.com/post/network-effects-bible (solo ricerca)
-7. Andrew Chen, «Solve a Hard Problem» (estratto del libro) — https://andrewchen.com/solve-a-hard-problem-cold-start-problem/ (solo ricerca)
-8. Andrew Chen, «Why Uber for X failed» — https://andrewchen.com/why-uber-for-x-failed (solo ricerca)
-9. Lenny's Newsletter, «How to kickstart and scale a marketplace» — https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace-911 (solo ricerca)
-10. Shortform, «What Is the Mom Test?» — https://www.shortform.com/blog/what-is-the-mom-test/ (solo ricerca)
-11. Unusual VC, «Rob Fitzpatrick's Mom Test» — https://www.unusual.vc/rob-fitzpatricks-mom-test/ (solo ricerca)
-12. Sharetribe, James Currier sulla liquidità — https://www.sharetribe.com/academy/network-effects-marketplaces-james-currier/ (solo ricerca)
-13. Salesforce Hub, guida alle vendite per piccole imprese — https://salesforce.com/ca/hub/sales/small-business-sales-guide (solo ricerca)
-14. Entrepreneur, «How to sell apps: handling common objections» — https://entrepreneur.com/business-news/how-to-sell-apps-handling-common-objections/294741 (solo ricerca)
-15. Bowery Capital, «How to overcome SMB inertia» — https://bowerycap.com/blog/sales/how-to-overcome-smb-inertia (solo ricerca)
+1. Paul Graham. «Do Things that Don't Scale». Luglio 2013. https://paulgraham.com/ds.html (letto)
+2. Linxin Wen. «My Marketplace Strategy: Go Niche». a16z, 7/4/2021. https://a16z.com/2021/04/07/niche-marketplaces/ (letto)
+3. James Currier. «19 Tactics to Solve the Chicken-or-Egg Problem». NFX, luglio 2019. https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem (letto)
+4. NFX. «24 Ways B2B Marketplaces Win». https://www.nfx.com/post/24-ways-b2b-marketplace (letto in parte)
+5. NFX. «Growth Frameworks For Your Marketplace». https://www.nfx.com/post/marketplace-expansion-framework (solo ricerca)
+6. NFX. «The Network Effects Bible». https://www.nfx.com/post/network-effects-bible (solo ricerca)
+7. Andrew Chen. «Solve a Hard Problem», estratto del libro. https://andrewchen.com/solve-a-hard-problem-cold-start-problem/ (solo ricerca)
+8. Andrew Chen. «Why Uber for X failed». https://andrewchen.com/why-uber-for-x-failed (solo ricerca)
+9. Lenny's Newsletter. «How to kickstart and scale a marketplace». https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace-911 (solo ricerca)
+10. Shortform. «What Is the Mom Test?». https://www.shortform.com/blog/what-is-the-mom-test/ (solo ricerca)
+11. Unusual VC. «Rob Fitzpatrick's Mom Test». https://www.unusual.vc/rob-fitzpatricks-mom-test/ (solo ricerca)
+12. Sharetribe. James Currier sulla liquidità. https://www.sharetribe.com/academy/network-effects-marketplaces-james-currier/ (solo ricerca)
+13. Salesforce Hub. Guida alle vendite per piccole imprese. https://salesforce.com/ca/hub/sales/small-business-sales-guide (solo ricerca)
+14. Entrepreneur. «How to sell apps: handling common objections». https://entrepreneur.com/business-news/how-to-sell-apps-handling-common-objections/294741 (solo ricerca)
+15. Bowery Capital. «How to overcome SMB inertia». https://bowerycap.com/blog/sales/how-to-overcome-smb-inertia (solo ricerca)

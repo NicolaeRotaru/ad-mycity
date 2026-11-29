@@ -6,6 +6,13 @@ senior: legale-privacy
 ---
 # Scaffale: le regole che MyCity deve rispettare
 
+**In due righe:** cinque gruppi di regole (privacy, vendita online, marketplace, lavoro tramite app, consegne) letti per capire cosa MyCity può fare. In più, una data che scade presto.
+
+## Il punto adesso
+- **Fatto:** studiate le regole su privacy, vendita online, obblighi DSA, lavoro tramite app e contratto con l'azienda di consegne, con 9 proposte operative.
+- **In corso:** niente.
+- **Tocca a te:** leggere le due proposte rosse e firmarle o scartarle. Il decreto 208/2026 entra in vigore il 2 dicembre 2026.
+
 ## In parole semplici
 Ho studiato cinque gruppi di regole: privacy, vendita online, obblighi dei marketplace, lavoro tramite app e
 contratto con un'azienda di consegne. La notizia più importante: l'Italia ha recepito la direttiva sui lavoratori
@@ -39,7 +46,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
 - L'idea: se una piattaforma organizza il lavoro di persone con sistemi automatici, scatta una presunzione. Il rapporto
   si presume subordinato quando ci sono fatti che indicano direzione e controllo, anche fatti tramite algoritmo.
   Tocca alla piattaforma dimostrare il contrario.
-- Da chi: direttiva (UE) 2024/2831, articolo 5; D.Lgs. 208/2026 (Ministero del Lavoro, Altalex, EcNews).
+- Da chi: direttiva (UE) 2024/2831, articolo 5. Poi il D.Lgs. 208/2026, dai riassunti di Ministero del Lavoro, Altalex ed EcNews.
 - Solidità: norma. Per i contratti già in corso la presunzione vale dal 2 dicembre in poi.
 - Per MyCity: se domani il nostro sito assegnasse le consegne a un fattorino, lo seguisse sulla mappa e gli desse voti,
   saremmo noi la «piattaforma». E quel fattorino si presumerebbe nostro dipendente. È il contrario di «zero dipendenti».
@@ -106,7 +113,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
 **7. Per ogni flusso di dati va scritto chi decide e chi esegue.**
 - L'idea: il titolare decide perché e come si usano i dati. Il responsabile li tratta per conto del titolare, con un
   contratto scritto (articolo 28 del GDPR). Avere un vantaggio commerciale in comune non rende due aziende contitolari.
-- Da chi: EDPB, Linee guida 07/2020; Corte di giustizia UE, causa C-492/23 del 2/12/2025 (dal quaderno del reparto).
+- Da chi: EDPB, Linee guida 07/2020. Poi la Corte di giustizia UE, causa C-492/23 del 2/12/2025, dal quaderno del reparto.
 - Solidità: norma più linee guida ufficiali.
 - Per MyCity: sul marketplace MyCity è titolare dei dati dei clienti (la Corte lo dice anche per i dati negli annunci).
   Per gli strumenti che lavorano sui clienti del negozio, il titolare è il negozio e noi siamo responsabili.
@@ -127,7 +134,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
 **9. Nessuna decisione automatica su una persona senza un umano che conferma.**
 - L'idea: chi subisce una decisione presa solo da un sistema automatico ha diritto a un intervento umano, a dire la sua
   e a contestarla. Il D.Lgs. 208/2026 rafforza lo stesso principio per i lavoratori delle piattaforme (articoli 8-10).
-- Da chi: GDPR articolo 22; Garante su Foodinho; D.Lgs. 208/2026.
+- Da chi: GDPR articolo 22. Poi il Garante sul caso Foodinho e il D.Lgs. 208/2026.
 - Solidità: norma.
 - Per MyCity: la macchina può proporre di sospendere un negozio o di escludere un partner. Non lo fa da sola. Conferma Nicola,
   e il negozio riceve un messaggio che spiega il perché e come contestare.
@@ -152,7 +159,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
 **12. Il pane sfuso venduto online deve mostrare gli allergeni prima dell'acquisto.**
 - L'idea: per gli alimenti non confezionati venduti a distanza, gli allergeni vanno resi disponibili prima che il
   cliente compri e di nuovo alla consegna. Le sanzioni stanno nel D.Lgs. 231/2017.
-- Da chi: regolamento (UE) 1169/2011 articolo 14 (slide della Camera di Commercio di Torino).
+- Da chi: regolamento (UE) 1169/2011 articolo 14. Lo leggo dalle slide della Camera di Commercio di Torino.
 - Solidità: norma.
 - Per MyCity: ogni prodotto di Pane Quotidiano ha bisogno del campo allergeni compilato (glutine, sesamo, latte…).
   È un lavoro da fare con il reparto sicurezza alimentare.
@@ -164,7 +171,7 @@ che dice il testo. «Interpretazione» vuol dire che è un ragionamento mio o di
   il sito progettato per i loro obblighi e l'avviso a chi ha comprato prodotti illegali (articolo 29 del DSA).
   Restano gli obblighi di ogni servizio che ospita contenuti di altri: punti di contatto, termini chiari,
   un modo per segnalare contenuti illegali, una motivazione scritta quando si toglie un prodotto o si sospende un venditore.
-- Da chi: regolamento (UE) 2022/2065, articoli 11-18 e 29 (Leggeinchiaro, scheda AGCOM).
+- Da chi: regolamento (UE) 2022/2065, articoli 11-18 e 29. Lo leggo da Leggeinchiaro e dalla scheda AGCOM.
 - Solidità: norma.
 - Per MyCity: serve un pulsante «segnala questo prodotto» e un'email di motivazione per ogni sospensione. Il controllo di
   partita IVA e REA dei negozi non è un obbligo DSA per noi. Lo facciamo comunque, perché lo chiede il nostro contesto.
@@ -255,7 +262,7 @@ Testo pronto per `MyCity-Vault/07-Agenti/kit/legale-privacy-KIT.md`. NON incolla
 - **Adams-Prassl, *Humans as a Service* (Oxford University Press, 2018).** Più di visione che operativo. Facoltativo.
 - Da non comprare ora: i commentari al D.Lgs. 208/2026 non sono ancora usciti. Conviene aspettare 3-6 mesi.
 
-## Cosa non ho letto o verificato
+## Cosa non ho verificato
 - **EUR-Lex e Normattiva non si aprono da questa sessione.** EUR-Lex risponde con una pagina anti-robot (codice 202).
   Normattiva chiude la connessione. Quindi non ho riletto qui sei testi: direttiva 2024/2831, DSA, GDPR,
   Codice del Consumo, D.Lgs. 276/2003 e D.Lgs. 81/2015. Li cito dai risultati di ricerca e da quello che so
@@ -281,7 +288,7 @@ Legenda: **letta** = pagina aperta e letta; **vista** = solo il riassunto nei ri
 5. Altalex, «Lavoro su piattaforme digitali: in G.U. il D.Lgs. 208/2026», 17/11/2026 · vista · https://www.altalex.com/documents/2026/11/17/lavoro-piattaforme-digitali-g-u-d-lgs-208-2026
 6. Lavorosì, «Piattaforme digitali: in Gazzetta il D.Lgs. 2 novembre 2026, n. 208» · vista · https://www.lavorosi.it/piattaforme-digitali-in-gazzetta-il-d-lgs-2-novembre-2026-n-208
 7. EcNews, «Lavoro digitale: dal 2 dicembre nuove tutele e obblighi per le piattaforme» · vista · https://www.ecnews.it/lavoro/rapporto-di-lavoro/gestione-del-rapporto/lavoro-digitale-dal-2-dicembre-nuove-tutele-e-obblighi-per-le-piattaforme/
-8. Direttiva (UE) 2024/2831, testo italiano · vista · https://dirittobancario.it/wp-content/uploads/2024/11/Direttiva-UE-2024_2831.pdf (ufficiale: http://data.europa.eu/eli/dir/2024/2831/oj, non aperto)
+8. Direttiva (UE) 2024/2831, testo italiano · vista · https://dirittobancario.it/wp-content/uploads/2024/11/Direttiva-UE-2024_2831.pdf · versione ufficiale, non aperta: http://data.europa.eu/eli/dir/2024/2831/oj
 9. Leggeinchiaro, articolo 29 DSA · vista · https://leggeinchiaro.it/?p=74383
 10. AGCOM, «Disposizioni del DSA rilevanti per i soggetti P2B» · vista · https://www.agcom.it/sites/default/files/media/allegato/2024/Disposizioni%20del%20DSA%20rilevanti%20per%20i%20soggetti%20P2B.pdf
 11. EcNews, regime di solidarietà nell'appalto (art. 29 D.Lgs. 276/2003) · vista · https://www.ecnews.it/lavoro/news-del-giorno/regime-solidarieta-ipotesi-appalto-appaltatore-committente/

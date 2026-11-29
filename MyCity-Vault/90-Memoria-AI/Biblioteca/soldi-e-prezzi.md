@@ -6,6 +6,13 @@ senior: finanza
 ---
 # Scaffale: i conti di un marketplace locale
 
+**In due righe:** come si tengono i conti di un marketplace, secondo gli esperti che ho letto. Per MyCity conta una cosa: il canone regge, la percentuale no.
+
+## Il punto adesso
+- **Fatto:** lo scaffale raccoglie 15 idee sui conti di un marketplace, con gli esperti che le sostengono e cosa cambia per MyCity.
+- **In corso:** niente.
+- **Tocca a te:** leggere le 9 proposte in «Cosa cambia per MyCity». La numero 4, la garanzia al posto della metà prezzo, è una tua decisione.
+
 ## In parole semplici
 Ho studiato come si tengono i conti di un marketplace: quali numeri guardare, se far pagare una percentuale o un
 abbonamento, come si fissa il prezzo di un abbonamento, come girano i soldi tra cliente, MyCity e negozio.
@@ -16,12 +23,12 @@ Seconda cosa utile: «bonifico un'ora dopo la consegna» non vuol dire «soldi i
 ## Gli esperti e perché proprio loro
 | Chi | Di cosa è esperto | Perché è autorevole | Cosa ho letto | Gratis? |
 |---|---|---|---|---|
-| Jeff Jordan, Li Jin, D'Arcy Coolican, Andrew Chen (a16z) | metriche dei marketplace | investitori in Airbnb, Instacart, Thumbtack; Jordan ha guidato OpenTable | [13 metriche](https://a16z.com/13-metrics-for-marketplace-companies/) e [glossario](https://a16z.com/the-marketplace-glossary/), **letti** | gratis |
-| Bill Gurley (Benchmark) | quanto può prendere una piattaforma | investitore in Uber, OpenTable, Zillow; il suo saggio sul tema è un classico | [A Rake Too Far](https://abovethecrowd.com/2013/04/18/a-rake-too-far-optimal-platformpricing-strategy/), **solo estratti dalla ricerca** (sito bloccato) | gratis |
-| Paul Graham (Y Combinator) | quando un'azienda sta in piedi | ha visto da vicino migliaia di startup | [Default Alive or Default Dead?](https://paulgraham.com/aord.html), **letto** | gratis |
-| Kevin Hale (Y Combinator) | prezzo per chi parte da zero | ex partner YC, fondatore di Wufoo | [Startup Pricing 101](https://www.ycombinator.com/library/6h-startup-pricing-101), **letto** (trascrizione) | gratis |
-| Madhavan Ramanujam (Simon-Kucher) e Pete Flint (NFX) | disponibilità a pagare | Ramanujam ha fatto i prezzi di molte aziende tech; Flint ha fondato Trulia | [The Hidden World of Pricing](https://www.nfx.com/post/the-hidden-world-of-pricing), **letto** | gratis (il libro è a pagamento) |
-| NFX | come si avvia un marketplace | fondo specializzato in effetti di rete | [19 tattiche](https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem), **letto** | gratis |
+| Jeff Jordan, Li Jin, D'Arcy Coolican, Andrew Chen (a16z) | metriche dei marketplace | investitori in Airbnb, Instacart, Thumbtack; Jordan ha guidato OpenTable | 13 metriche e glossario, **letti**. Link in Fonti, numeri 1 e 2 | gratis |
+| Bill Gurley (Benchmark) | quanto può prendere una piattaforma | investitore in Uber, OpenTable, Zillow; il suo saggio sul tema è un classico | «A Rake Too Far», **solo estratti dalla ricerca**. Il sito è bloccato. Link in Fonti, numero 12 | gratis |
+| Paul Graham (Y Combinator) | quando un'azienda sta in piedi | ha visto da vicino migliaia di startup | «Default Alive or Default Dead?», **letto**. Link in Fonti, numero 3 | gratis |
+| Kevin Hale (Y Combinator) | prezzo per chi parte da zero | ex partner YC, fondatore di Wufoo | «Startup Pricing 101», **letto** in trascrizione. Link in Fonti, numero 4 | gratis |
+| Madhavan Ramanujam e Pete Flint | disponibilità a pagare | Ramanujam (Simon-Kucher) ha fatto i prezzi di molte aziende tech. Flint (NFX) ha fondato Trulia | «The Hidden World of Pricing», **letto**. Link in Fonti, numero 5 | gratis, il libro è a pagamento |
+| NFX | come si avvia un marketplace | fondo specializzato in effetti di rete | «19 tattiche», **letto**. Link in Fonti, numero 6 | gratis |
 | Stripe | soldi su Connect, payout | è il sistema che MyCity usa già | 5 pagine di docs.stripe.com, **lette** (elenco in Fonti) | gratis |
 | David Skok (Matrix Partners) | metriche degli abbonamenti | il suo «SaaS Metrics 2.0» è il testo di riferimento | **solo riassunti di terzi** (sito bloccato) | gratis |
 | Patrick Campbell (ProfitWell) | prezzi degli abbonamenti | ha studiato i prezzi di migliaia di aziende in abbonamento | **solo riassunti di terzi** | gratis |

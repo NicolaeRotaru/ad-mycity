@@ -6,6 +6,14 @@ senior: corporate-strategy
 ---
 # Scaffale: la strategia di un marketplace locale e di un'azienda senza dipendenti
 
+**In due righe:** come partono i marketplace, cosa li difende dai concorrenti e come lavorano le aziende con pochissime persone, letti da quattro scuole. Per MyCity: si parte a mano da una zona piccola attorno a Pane Quotidiano.
+
+## Il punto adesso
+- **Fatto:** studiate quattro scuole sui marketplace locali e sulle aziende senza dipendenti, con 9 proposte per MyCity.
+- **In corso:** niente.
+- **Tocca a te:** leggi la sezione «Cosa cambia per MyCity» e firma le proposte 🔴 (3, 5, 6, 7).
+- **Cosa non ho verificato:** tre fonti viste solo nei risultati di ricerca, e nessuna idea provata a Piacenza. L'elenco intero è in fondo.
+
 ## In parole semplici
 Ho studiato come partono i marketplace, cosa li difende dai concorrenti e come lavorano le aziende con pochissime persone.
 Ho letto quattro scuole. NFX e a16z sono fondi che studiano gli effetti di rete. Poi Paul Graham di Y Combinator e i due libri gratuiti di 37signals.
@@ -17,9 +25,9 @@ La terza: prima di affidare un lavoro a qualcuno si chiede se si può non farlo,
 | Chi | Di cosa è esperto | Perché è autorevole | Cosa ho letto | Gratis o a pagamento |
 |---|---|---|---|---|
 | Paul Graham (Y Combinator) | Come partono le aziende nuove | Ha fondato YC, che ha finanziato Airbnb e Stripe. Prima aveva fondato Viaweb, che faceva negozi online ai commercianti | «Do Things that Don't Scale», luglio 2013: **letto intero** | Gratis |
-| James Currier e il gruppo NFX | Effetti di rete e marketplace | Fondo che investe in marketplace appena nati: dicono di averne seguiti più di 60 | «The Network Effects Bible» (2019, aggiornata 2024) e «19 Tactics to Solve the Chicken-or-Egg Problem» (2019): **letti** | Gratis |
+| James Currier e il gruppo NFX | Effetti di rete e marketplace | Fondo che investe in marketplace appena nati: dicono di averne seguiti più di 60 | «The Network Effects Bible» (2019, rivista nel 2024). Poi «19 Tactics to Solve the Chicken-or-Egg Problem» (2019). **Letti** entrambi | Gratis |
 | Jeff Jordan, Li Jin, D'Arcy Coolican, Andrew Chen (a16z) | I numeri che dicono se un marketplace è sano | Jordan ha guidato OpenTable ed è stato dirigente di eBay. Chen ha guidato la crescita dei passeggeri di Uber | «13 Metrics for Marketplace Companies», 21/2/2020: **letto** | Gratis |
-| Andrew Chen (a16z) | Come si accende una rete partendo da zero | Libro *The Cold Start Problem* (2021), costruito su interviste a Uber, Airbnb, Zoom | **Solo la pagina** di presentazione del libro | Libro a pagamento |
+| A. Chen, di nuovo, sul suo libro | Come si accende una rete partendo da zero | Libro *The Cold Start Problem* (2021), costruito su interviste a Uber, Airbnb, Zoom | **Solo la pagina** di presentazione del libro | Libro a pagamento |
 | 37signals: Jason Fried, David Heinemeier Hansson, Ryan Singer | Aziende piccole e redditizie; come decidere cosa costruire | Fanno Basecamp da più di vent'anni restando piccoli per scelta | *Getting Real*: 4 capitoli. *Shape Up*: capitoli 3 e 8, appendice 2: **letti** | Gratis |
 | Bill Gurley (Benchmark) | Quanto deve trattenere un marketplace | Ha investito in Uber, OpenTable e Zillow | «A Rake Too Far», 2013: **visto solo nei risultati di ricerca** | Gratis, ma il sito non si apre da qui |
 | Lenny Rachitsky | Come sono partiti 17 grandi marketplace | Ex Airbnb. Ha intervistato chi ha avviato Airbnb, DoorDash, Etsy, Thumbtack, Uber | Serie «How to kickstart and scale a marketplace business»: **vista solo nei risultati** | In parte a pagamento |
@@ -255,11 +263,11 @@ Testo pronto per il KIT di corporate-strategy. Non l'ho incollato: lo decide Nic
 
 ## Da comprare
 1. **Andrew Chen, *The Cold Start Problem*** (Harper Business, 2021). È il manuale più completo su come si accende una rete da zero.
-   L'idea che ci serve è la «rete atomica»: la rete più piccola che sta in piedi da sola. Per noi è la zona attorno a Pane Quotidiano. Ho letto solo la presentazione.
+   L'idea che ci serve è la «rete atomica»: la rete più piccola che sta in piedi da sola. Per noi sono le vie attorno al forno. Ho letto solo la presentazione.
 2. **Hamilton Helmer, *7 Powers*** (2016). È il metodo più rigoroso per dire se un vantaggio è una difesa vera o solo un vantaggio di oggi. Serve alla regola 4. Non l'ho letto.
 3. **Paul Jarvis, *Company of One*** (2019). Parla dell'azienda che resta piccola per scelta, come la nostra senza dipendenti. Non l'ho letto: da prendere dopo i primi due.
 
-## Cosa non ho letto o verificato
+## Cosa non ho verificato
 - **Tre fonti le ho viste solo nei risultati di ricerca:** Gurley, Lenny Rachitsky, Zhu e Iansiti. Le idee 1.3 (il dato dell'80%), 3.3 e 3.6 sono quindi deboli.
 - Il sito che riassume Zhu e Iansiti l'ha bloccato la rete. Gli altri siti di quelle tre fonti non sono tra i 20 aperti.
 - ***The Cold Start Problem*:** ho letto solo la pagina del libro. La definizione di «rete atomica» viene dai risultati di ricerca, non dal testo.
@@ -276,16 +284,16 @@ Testo pronto per il KIT di corporate-strategy. Non l'ho incollato: lo decide Nic
 Lette davvero (scaricate e lette il 28/11/2026):
 1. Paul Graham, «Do Things that Don't Scale», luglio 2013 — https://paulgraham.com/ds.html
 2. NFX, «The Network Effects Bible», 2019, aggiornata 2024 — https://www.nfx.com/post/network-effects-bible
-3. James Currier (NFX), «19 Tactics to Solve the Chicken-or-Egg Problem», luglio 2019 — https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem
+3. James Currier (NFX). «19 Tactics to Solve the Chicken-or-Egg Problem». Luglio 2019 — https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem
 4. Jordan, Jin, Coolican, Chen (a16z), «13 Metrics for Marketplace Companies», 21/2/2020 — https://a16z.com/13-metrics-for-marketplace-companies/
-5. a16z, pagina del libro *The Cold Start Problem* (solo presentazione) — https://a16z.com/books/the-cold-start-problem/
+5. a16z. Pagina del libro *The Cold Start Problem*, solo la presentazione — https://a16z.com/books/the-cold-start-problem/
 6. 37signals, *Getting Real*, «Build Less» — https://basecamp.com/gettingreal/02.1-build-less
 7. 37signals, *Getting Real*, «Less Mass» — https://basecamp.com/gettingreal/03.1-less-mass
 8. 37signals, *Getting Real*, «Start With No» — https://basecamp.com/gettingreal/05.3-start-with-no
 9. 37signals, *Getting Real*, «Hire Less and Hire Later» — https://basecamp.com/gettingreal/08.1-hire-less-and-hire-later
 10. Ryan Singer, *Shape Up*, capitolo 3 (appetito, tempo fisso, idee grezze, sacchi pieni) — https://basecamp.com/shapeup/1.2-chapter-03
-11. Ryan Singer, *Shape Up*, capitolo 8 (tavolo delle scommesse, interruttore) — https://basecamp.com/shapeup/2.2-chapter-08
-12. Ryan Singer, *Shape Up*, appendice 2 (adattarsi alla propria grandezza) — https://basecamp.com/shapeup/4.1-appendix-02
+11. Ryan Singer, *Shape Up*, capitolo 8: tavolo delle scommesse e interruttore — https://basecamp.com/shapeup/2.2-chapter-08
+12. Ryan Singer, *Shape Up*, appendice 2: adattarsi alla propria grandezza — https://basecamp.com/shapeup/4.1-appendix-02
 
 Viste solo nei risultati di ricerca (non lette):
 13. Bill Gurley, «A Rake Too Far», 2013 — https://abovethecrowd.com/2013/04/18/a-rake-too-far/

@@ -6,17 +6,24 @@ senior: tech
 ---
 # Scaffale: scrivere codice pulito, rivederlo e togliere quello che non serve
 
+**In due righe:** il codice che non serve costa ogni giorno, e una revisione funziona solo se la modifica è piccola. Il primo controllo da mettere sul sito è knip.
+
+## Il punto adesso
+- **Fatto:** lo scaffale raccoglie le regole di Beck, Fowler, refactoring.guru, Google e knip, con una lista di controllo per le PR del sito.
+- **In corso:** niente.
+- **Tocca a te:** decidere se partire con knip, per due settimane solo come rapporto.
+
 ## In parole semplici
-Ho studiato quattro cose: le regole del design semplice di Kent Beck, gli «odori del codice» di Martin Fowler e di refactoring.guru, la guida di Google alla revisione del codice e knip, il programma che trova il codice morto.
+Ho studiato quattro cose. Le regole del design semplice di Kent Beck. Gli «odori del codice» di Martin Fowler e di refactoring.guru. La guida di Google alla revisione del codice. E knip, il programma che trova il codice morto.
 La cosa più utile per MyCity sta in due frasi. **Il codice che non serve costa ogni giorno, anche se nessuno lo usa. E una revisione funziona solo se la modifica è abbastanza piccola da essere capita tutta.**
 Sul sito oggi le modifiche sono grandi: delle ultime 30 entrate in produzione, metà supera le 662 righe cambiate e 12 superano le 1.000. Google considera ragionevoli 100 righe e quasi sempre troppe 1.000.
 E nessun programma controlla i file, le funzioni esportate e le librerie che nessuno usa più: ESLint guarda solo dentro il singolo file.
-Il primo controllo da mettere è knip: per due settimane solo come rapporto, poi come freno sulle cose nuove.
+Il primo controllo da mettere è knip. Per due settimane solo come rapporto, poi come freno sulle cose nuove.
 
 ## Gli esperti e perché proprio loro
 | Chi | Di cosa è esperto | Perché è autorevole | Cosa ho letto | Gratis o a pagamento |
 |---|---|---|---|---|
-| Kent Beck | design semplice, prove, piccoli passi | ha inventato Extreme Programming e il Test Driven Development; le quattro regole sono sue | le regole nella pagina di Fowler (letta); il libro «Tidy First?» solo nei risultati di ricerca | pagina gratis, libro a pagamento |
+| Kent Beck | design semplice, prove, piccoli passi | ha inventato Extreme Programming e il Test Driven Development; le quattro regole sono sue | le regole nella pagina di Fowler (letta). Il libro «Tidy First?» solo nei risultati di ricerca | pagina gratis, libro a pagamento |
 | Martin Fowler | refactoring, odori del codice, debito tecnico | autore di «Refactoring» (1999, seconda edizione 2018), il catalogo di riferimento del mestiere | «Beck Design Rules», «Code Smell», «Yagni» (lette); «Opportunistic Refactoring», «Workflows of Refactoring», «Is High Quality Software Worth the Cost?» (solo ricerca) | gratis |
 | refactoring.guru | catalogo illustrato di odori e rimedi | il catalogo più usato per imparare odori e rimedi, con esempi anche in TypeScript | la pagina «Dispensables» (letta) | gratis; corso e libro a pagamento |
 | Google, eng-practices | revisione del codice in una grande azienda | è la guida interna di Google, resa pubblica | «The Standard of Code Review», «What to look for», «Small CLs», «Speed», «Handling pushback» (lette) | gratis |
@@ -28,7 +35,7 @@ Il primo controllo da mettere è knip: per due settimane solo come rapporto, poi
 ## Le idee, riscritte con parole nostre
 
 ### 1. Cosa vuol dire «semplice»
-**Le quattro regole, in quest'ordine.** Il codice è semplice quando passa le prove, dice cosa vuole fare, non ripete la stessa logica e ha il minor numero di pezzi possibile. Prima di tutto viene che funzioni. L'ultima regola dice che tutto quello che non serve alle prime tre va tolto. Beck aggiunge che queste regole «si possono valutare adesso», mentre la qualità vera si vede solo dopo anni.
+**Le quattro regole, in quest'ordine.** Il codice è semplice quando passa le prove e dice cosa vuole fare. Inoltre non ripete la stessa logica e ha il minor numero di pezzi possibile. Prima di tutto viene che funzioni. L'ultima regola dice che tutto quello che non serve alle prime tre va tolto. Beck aggiunge che queste regole «si possono valutare adesso», mentre la qualità vera si vede solo dopo anni.
 Da chi: Beck, spiegato da Fowler. *Opinione* di due esperti con trent'anni di mestiere.
 Per MyCity: la quarta regola è quella che una macchina dimentica. Esempio vero: `formatDate` è scritta tre volte, in `lib/format.ts:62`, `lib/notifiche-aspetto.ts:38` e `components/ProductQA.tsx:37`. Se domani cambia il formato della data, la macchina ne corregge una e le altre due restano vecchie.
 
@@ -125,7 +132,7 @@ Le cinque domande valgono uguali per tutte. Non cambiano abitudini a negozianti 
 Si risponde sì o no. Un «no» su una domanda in grassetto ferma la PR.
 
 **Prima di leggere il codice**
-- **La PR fa una cosa sola, e la descrizione dice perché?**
+- **La PR fa una cosa sola? La descrizione dice perché?**
 - Sta sotto le 400 righe di logica scritta a mano (prove, migrazioni e file generati esclusi)?
 - Riordino e cambi di comportamento sono in PR separate?
 - **Serve adesso a un negozio o a un cliente reale?** Se no, è una funzione costruita in anticipo.
@@ -165,7 +172,7 @@ Solo proposte: non ho installato niente. Il tempo che ciascuno aggiunge alla CI 
 | Strumento | Cosa trova | Quanto costa metterlo | Oggi sul sito |
 |---|---|---|---|
 | knip | file mai importati, export che nessuno usa, librerie in `package.json` mai usate, librerie usate ma non dichiarate, import che non si risolvono; con `--production` il codice usato solo dalle prove | una libreria di sviluppo, un `knip.json` piccolo (il plugin di Next trova da solo pagine e rotte), un passo nella CI; il primo giro porta falsi allarmi da sistemare (script, Storybook, import dinamici): stimo mezza giornata di macchina | niente |
-| jscpd | blocchi copiati e incollati (di base da 50 «token», cioè parole del codice, in su); con `--threshold` e `--exitCode 1` ferma la CI sopra una percentuale di doppioni | una libreria di sviluppo e un passo nella CI; resta un rapporto finché non si conosce il livello di partenza | niente |
+| jscpd | blocchi copiati e incollati, di base da 50 «token» in su (un token è una parola del codice). Con `--threshold` e `--exitCode 1` ferma la CI sopra una percentuale di doppioni | una libreria di sviluppo e un passo nella CI; resta un rapporto finché non si conosce il livello di partenza | niente |
 | ESLint, regole già presenti | variabili non usate, `any` esplicito, le regole nate dai guasti (chiave di servizio, scritture non lette nei webhook di Stripe, `ErrorState` doppio) | già pagato | attivo, a errore |
 | ESLint `no-empty` | blocchi vuoti, compresi i `catch {}` | una riga in `.eslintrc.json` e tre casi da sistemare | la configurazione non estende `eslint:recommended`, dove credo stia la regola (da verificare) |
 | ESLint `max-lines` e `complexity` | file troppo lunghi, funzioni con troppi rami | una riga; solo come avviso, perché oggi 70 file supererebbero le 500 righe | niente |
@@ -211,7 +218,7 @@ CODICE PULITO — da rileggere prima di ogni PR sul sito
 - **Martin Fowler, «Refactoring», seconda edizione (2018).** Gli esempi sono in JavaScript, la lingua del sito. Online si trovano i nomi delle mosse; il libro spiega quando farle e come farle senza rompere niente.
 - **Kent Beck, «Tidy First?» (2023).** È corto. Insegna i piccoli riordini e soprattutto quando non farli, che è il rischio vero di una macchina che può riordinare all'infinito. L'ho visto solo nei risultati di ricerca.
 
-## Cosa non ho letto o verificato
+## Cosa non ho verificato
 - **WebFetch non apriva martinfowler.com e refactoring.guru** (il nome del sito non risolveva). Con curl sì: ho letto tre pagine di Fowler e una di refactoring.guru. Le altre idee di Fowler le ho viste solo negli estratti della ricerca, e lì le ho segnate così.
 - **Non ho fatto girare knip né jscpd sul sito.** In `/home/user/mycity` non ci sono le librerie installate e la regola era non installare niente. Quanti file ed export morti ci siano davvero, non lo so.
 - **Le tre `formatDate` non le ho confrontate.** Potrebbero dare formati diversi apposta.
@@ -223,25 +230,25 @@ CODICE PULITO — da rileggere prima di ogni PR sul sito
 
 ## Fonti
 Letta: pagina aperta e letta. Ricerca: vista solo negli estratti dei risultati di ricerca.
-1. Google, «The Standard of Code Review» — https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/standard.md — letta
-2. Google, «What to look for in a code review» — https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/looking-for.md — letta
-3. Google, «Small CLs» — https://raw.githubusercontent.com/google/eng-practices/master/review/developer/small-cls.md — letta
-4. Google, «Speed of Code Reviews» — https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/speed.md — letta in parte
-5. Google, «How to handle pushback», parte «Cleaning It Up Later» — https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/pushback.md — letta in parte
-6. knip, «Why use Knip?» — https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/explanations/why-use-knip.md — letta
-7. knip, «Production Mode» — https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/features/production-mode.md — letta
-8. knip, «Resolve reported issues» — https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/guides/handling-issues.mdx — letta in parte
-9. knip, «Issue Types» — https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/reference/issue-types.md — letta
-10. Martin Fowler, «Beck Design Rules» — https://martinfowler.com/bliki/BeckDesignRules.html — letta
-11. Martin Fowler, «Code Smell» — https://martinfowler.com/bliki/CodeSmell.html — letta
-12. Martin Fowler, «Yagni» (con il dato di Kohavi) — https://martinfowler.com/bliki/Yagni.html — letta
-13. refactoring.guru, «Dispensables» — https://refactoring.guru/refactoring/smells/dispensables — letta
-14. Martin Fowler, «Opportunistic Refactoring», «Workflows of Refactoring», «An example of preparatory refactoring» — https://martinfowler.com/bliki/OpportunisticRefactoring.html · https://martinfowler.com/articles/workflowsOfRefactoring/ · https://martinfowler.com/articles/preparatory-refactoring-example.html — ricerca
-15. Martin Fowler, «Is High Quality Software Worth the Cost?» e «Design Stamina Hypothesis» — https://martinfowler.com/articles/is-quality-worth-cost.html · https://martinfowler.com/bliki/DesignStaminaHypothesis.html — ricerca
-16. Bacchelli e Bird, «Expectations, Outcomes, and Challenges of Modern Code Review», ICSE 2013 — https://microsoft.com/en-us/research/?p=164195 — ricerca
-17. SmartBear, studio su Cisco — https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/ — ricerca
-18. GitClear, «AI Copilot Code Quality» 2025 — https://www.gitclear.com/ai_assistant_code_quality_2025_research · https://www.devclass.com/ai-ml/2025/02/20/ai-is-eroding-code-quality-states-new-in-depth-report/1626250 — ricerca
-19. Kent Beck, «Tidy First?», O'Reilly 2023 — https://www.oreilly.com/library/view/tidy-first/9781098151232/ — ricerca
-20. jscpd, README — https://unpkg.com/jscpd@4.2.0/README.md — ricerca
+1. Google, «The Standard of Code Review»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/standard.md. Letta
+2. Google, «What to look for in a code review»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/looking-for.md. Letta
+3. Google, «Small CLs»: https://raw.githubusercontent.com/google/eng-practices/master/review/developer/small-cls.md. Letta
+4. Google, «Speed of Code Reviews»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/speed.md. Letta in parte
+5. Google, «How to handle pushback», parte «Cleaning It Up Later»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/pushback.md. Letta in parte
+6. knip, «Why use Knip?»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/explanations/why-use-knip.md. Letta
+7. knip, «Production Mode»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/features/production-mode.md. Letta
+8. knip, «Resolve reported issues»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/guides/handling-issues.mdx. Letta in parte
+9. knip, «Issue Types»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/reference/issue-types.md. Letta
+10. Martin Fowler, «Beck Design Rules»: https://martinfowler.com/bliki/BeckDesignRules.html. Letta
+11. Martin Fowler, «Code Smell»: https://martinfowler.com/bliki/CodeSmell.html. Letta
+12. Martin Fowler, «Yagni» (con il dato di Kohavi): https://martinfowler.com/bliki/Yagni.html. Letta
+13. refactoring.guru, «Dispensables»: https://refactoring.guru/refactoring/smells/dispensables. Letta
+14. Martin Fowler, «Opportunistic Refactoring», «Workflows of Refactoring», «An example of preparatory refactoring»: https://martinfowler.com/bliki/OpportunisticRefactoring.html · https://martinfowler.com/articles/workflowsOfRefactoring/ · https://martinfowler.com/articles/preparatory-refactoring-example.html. Ricerca
+15. Martin Fowler, «Is High Quality Software Worth the Cost?» e «Design Stamina Hypothesis»: https://martinfowler.com/articles/is-quality-worth-cost.html · https://martinfowler.com/bliki/DesignStaminaHypothesis.html. Ricerca
+16. Bacchelli e Bird, «Expectations, Outcomes, and Challenges of Modern Code Review», ICSE 2013: https://microsoft.com/en-us/research/?p=164195. Ricerca
+17. SmartBear, studio su Cisco: https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/. Ricerca
+18. GitClear, «AI Copilot Code Quality» 2025: https://www.gitclear.com/ai_assistant_code_quality_2025_research · https://www.devclass.com/ai-ml/2025/02/20/ai-is-eroding-code-quality-states-new-in-depth-report/1626250. Ricerca
+19. Kent Beck, «Tidy First?», O'Reilly 2023: https://www.oreilly.com/library/view/tidy-first/9781098151232/. Ricerca
+20. jscpd, README: https://unpkg.com/jscpd@4.2.0/README.md. Ricerca
 
-Misure sul sito: fatte in sola lettura il 28/11/2026 alle 14:20 su `/home/user/mycity`, commit `228d1ca` (file .ts e .tsx in `app/`, `components/`, `lib/`; esclusi i file generati come `lib/database.types.ts`).
+Misure sul sito: fatte in sola lettura il 28/11/2026 alle 14:20 su `/home/user/mycity`, commit `228d1ca`. Contano i file .ts e .tsx in `app/`, `components/` e `lib/`. Sono esclusi i file generati come `lib/database.types.ts`.

@@ -6,6 +6,13 @@ senior: sdet
 ---
 # Scaffale: gli strumenti esatti del sito e come si provano
 
+**In due righe:** le regole ufficiali di Next.js, React, TypeScript, Supabase e Playwright, lette sulle versioni vere del sito. In più, come si scrive una prova che diventa rossa quando il difetto c'è.
+
+## Il punto adesso
+- **Fatto:** studiate le documentazioni ufficiali dello stack del sito e due autori sulle prove (Fowler e Google), con dieci proposte per MyCity.
+- **In corso:** niente.
+- **Tocca a te:** leggi la sorpresa su React 19 contro React 18 e firma le proposte segnate 🟡.
+
 ## In parole semplici
 Ho studiato la documentazione ufficiale degli strumenti con cui è fatto il sito (Next.js, React, TypeScript,
 Supabase, Playwright) e due autori che spiegano come si costruisce un sistema di prove: Martin Fowler e Google.
@@ -38,7 +45,7 @@ La seconda: una prova vale solo se l'abbiamo vista diventare rossa almeno una vo
   you install». Per MyCity: il sito ha solo l'App Router, nessuna cartella `pages/`. In produzione gira React 19.
   Le prove unitarie che montano un componente con `react-dom/client` usano invece la 18.3.1 installata.
 - **Le funzioni che leggono la richiesta sono diventate asincrone.** Da chi: guida al passaggio alla 15 (fatto).
-  `cookies()`, `headers()`, `params` e `searchParams` ora vanno attesi con `await`. Il vecchio modo funziona
+  Quattro funzioni ora vanno attese con `await`. Sono `cookies`, `headers`, `params` e `searchParams`. Il vecchio modo funziona
   ancora per un po', con un avviso solo in sviluppo. Per MyCity: `lib/supabase/server.ts` lo fa già giusto.
 - **Ci sono quattro cache, e due sopravvivono a un nuovo rilascio.** Da chi: guida alla cache (fatto). La cache dei
   dati resta anche dopo un deploy; la cache della pagina intera si svuota al deploy. Nella 15 una `fetch` senza
@@ -95,7 +102,7 @@ La seconda: una prova vale solo se l'abbiamo vista diventare rossa almeno una vo
   scaffale): «Never prove an allowed write with `lives_ok`. It passes when the write matched zero rows».
   Per MyCity: una prova che controlla solo «nessun errore» resta verde anche se non ha cambiato niente.
 - **Le regole lente si sistemano con due mosse.** Da chi: Supabase (fatto). Prima mossa: un indice
-  su ogni colonna che la regola filtra. Seconda: scrivere `(select auth.uid())`, così Postgres lo calcola una volta.
+  su ogni colonna che la regola filtra. Seconda: avvolgere la chiamata in una `select`, cioè `(select auth.uid())`. Così Postgres lo calcola una volta sola.
 - **Sul server non ci si fida del cookie.** Da chi: Supabase, guida al client lato server (fatto): «_Never_ trust
   `supabase.auth.getSession()` inside server code», perché il cookie si può falsificare. Si usa `getClaims()`.
   Per MyCity: 64 file usano `getUser()`, che verifica. I 2 file con `getSession()` stanno nel browser.
@@ -103,8 +110,8 @@ La seconda: una prova vale solo se l'abbiamo vista diventare rossa almeno una vo
 ### Playwright
 - **Si prova quello che vede il cliente.** Da chi: buone pratiche Playwright (opinione dei produttori). Si cerca un
   pulsante per il suo nome («Paga»), non per la sua classe CSS: la classe cambia a ogni ritocco grafico.
-- **Le verifiche devono aspettare.** Da chi: Playwright (fatto). `await expect(...).toBeVisible()` riprova fino al
-  limite di tempo. `expect(await ...isVisible()).toBe(true)` guarda una volta e basta: è instabile.
+- **Le verifiche devono aspettare.** Da chi: Playwright (fatto). Scritta con `toBeVisible`, la verifica riprova fino al
+  limite di tempo. Scritta con `isVisible` dentro un `expect`, guarda una volta e basta. Per questo è instabile.
 - **Prima di cliccare Playwright controlla quattro cose.** Da chi: Playwright (fatto): visibile, fermo, non coperto,
   attivo. L'opzione `force: true` salta i controlli e nasconde il bug di un banner che copre il pulsante.
 - **Ogni prova ha i suoi dati.** Da chi: Playwright (opinione). Il login si fa una volta e si riusa; ma se due prove
@@ -123,9 +130,8 @@ La seconda: una prova vale solo se l'abbiamo vista diventare rossa almeno una vo
   riordino del codice e smette di proteggere. Il caso estremo è la prova che legge il codice sorgente e ci
   cerca una parola: diventa rossa se rinomini, resta verde se il comportamento si rompe.
 - **Una prova instabile è inutile e contagia le altre.** Da chi: Fowler (opinione da esperienza). Quando la squadra
-  si abitua a ignorare un rosso, ignora anche quello vero. Il rimedio è la quarantena. Fowler propone un tetto
-  («only allow 8 tests in quarantine») oppure una scadenza («no longer than a week»). E mai attese cieche: «never
-  use bare sleeps». Si aspetta una condizione.
+  si abitua a ignorare un rosso, ignora anche quello vero. Il rimedio è la quarantena. Fowler propone un tetto: «only allow 8 tests in quarantine».
+  Oppure una scadenza: «no longer than a week». Mai attese cieche: «never use bare sleeps». Si aspetta una condizione.
   L'orologio va avvolto in una funzione che la prova può sostituire.
 - **Anche Google ha prove instabili.** Da chi: Google Testing Blog, 2016 (misurato, letto solo nei risultati):
   circa l'1,5% delle esecuzioni dà un risultato instabile, e circa il 16% delle prove lo è almeno un po'.
@@ -160,18 +166,16 @@ Le prove non portano soldi da sole: proteggono il primo incasso. Prima le propos
 ## Gli errori tipici di queste versioni
 1. **Due React diverse.** Il `package.json` dice 18.3.1, l'App Router di Next 15 usa la sua 19. I tipi di React 18
    non conoscono `useActionState`; una prova unitaria verde con la 18 non garantisce niente sulla 19.
-2. **`await` dimenticato** su `cookies()`, `headers()`, `params`, `searchParams`. Oggi funziona con un avviso;
-   la documentazione dice che il vecchio modo vale solo «temporaneamente».
+2. **`await` dimenticato** sulle quattro funzioni che leggono la richiesta. Oggi funziona con un avviso. La documentazione dice che il vecchio modo vale solo «temporaneamente».
 3. **Pagina diventata statica per sbaglio.** Legge il catalogo senza toccare cookie o intestazioni, viene disegnata
    alla costruzione e mostra prezzi vecchi fino al deploy successivo.
 4. **`revalidate` in un layout** che vale per tutte le pagine sotto: dati fino a 10 minuti vecchi, in silenzio.
 5. **Salvataggio da `app/api` senza `router.refresh()`:** il negoziante salva, la pagina mostra ancora il prezzo vecchio.
-6. **`getSession()` usato sul server.** Chiunque può falsificare il cookie. Sul server servono `getClaims()` o `getUser()`.
+6. **`getSession()` usato sul server.** Chiunque può falsificare il cookie. Sul server serve `getClaims()`. Va bene anche `getUser()`.
 7. **Errore che non salta fuori.** supabase-js restituisce `{ data, error }` invece di lanciare (280 punti nel sito
    lo leggono così). Se una regola RLS filtra la riga, `error` è vuoto e `data` è un elenco vuoto.
 8. **`strict` senza `noUncheckedIndexedAccess`:** `righe[0]` sembra sempre esistere.
-9. **Playwright:** `expect(await x.isVisible())`, `force: true`, `waitForTimeout(2000)`, e `retries` che fanno passare
-   un'instabilità come verde.
+9. **Playwright, quattro trappole.** L'`isVisible` dentro un `expect`. Poi `force: true`. Poi `waitForTimeout`. Infine i `retries`, che fanno passare un'instabilità come verde.
 10. **Prove in sviluppo:** React monta tutto due volte e la cache è spenta. Un bug di cache non si vede, e una
     chiamata doppia si vede anche quando in produzione non c'è.
 
@@ -247,7 +251,7 @@ REGOLE DALLO SCAFFALE «STACK E TEST» (28/11/2026)
   per impedire i bug invece di decorarli. Utile al senior tech quanto a me.
 - Da leggere, gratis: «Software Engineering at Google», che gli autori hanno messo online. Non l'ho letto.
 
-## Cosa non ho letto o verificato
+## Cosa non ho verificato
 - **nextjs.org non si apriva con il primo strumento.** Ho letto le stesse pagine dal repository di Next, versione
   15.5.0. Il sito usa la 15.5.29: piccole differenze sono possibili.
 - **La documentazione Supabase è quella di oggi,** non quella della versione del sito. `getClaims()` esiste nella
@@ -267,26 +271,26 @@ REGOLE DALLO SCAFFALE «STACK E TEST» (28/11/2026)
 
 ## Fonti
 Letta davvero = testo scaricato e letto. Solo nei risultati = vista nei risultati di ricerca, testo non aperto.
-1. Next.js, guida al passaggio alla 15 — letta davvero — https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/upgrading/version-15.mdx
-2. Next.js, la cache — letta davvero — https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/caching.mdx
-3. Next.js, sicurezza dei dati — letta davvero — https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/data-security.mdx
-4. Next.js, installazione (React integrato) — letta davvero — https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/01-getting-started/01-installation.mdx
-5. Next.js, prove con Playwright — letta davvero — https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/testing/playwright.mdx
-6. Next.js, prove con Vitest — letta davvero — https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/testing/vitest.mdx
-7. React, effetti e pulizia — letta davvero — https://raw.githubusercontent.com/reactjs/react.dev/main/src/content/learn/synchronizing-with-effects.md
-8. React, «You Might Not Need an Effect» — letta davvero — https://raw.githubusercontent.com/reactjs/react.dev/main/src/content/learn/you-might-not-need-an-effect.md
-9. React, idratazione — letta davvero — https://raw.githubusercontent.com/reactjs/react.dev/main/src/content/reference/react-dom/client/hydrateRoot.md
-10. TypeScript, noUncheckedIndexedAccess — letta davvero — https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/tsconfig-reference/copy/en/options/noUncheckedIndexedAccess.md
-11. Supabase, regole RLS e come si provano — letta davvero — https://raw.githubusercontent.com/supabase/supabase/master/apps/docs/content/guides/database/postgres/row-level-security.mdx
-12. Supabase, client lato server — letta davvero (solo le parti su sessione e cookie) — https://raw.githubusercontent.com/supabase/supabase/master/apps/docs/content/guides/auth/server-side/creating-a-client.mdx
-13. Playwright, buone pratiche — letta davvero — https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/best-practices-js.md
-14. Playwright, controlli prima del clic — letta davvero — https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/actionability.md
-15. Playwright, login riusato — letta davvero — https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/auth.md
-16. Playwright, ripetizioni e prove instabili — letta davvero — https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/test-retries-js.md
-17. Ham Vocke, «The Practical Test Pyramid» — letta davvero — https://martinfowler.com/articles/practical-test-pyramid.html
-18. Martin Fowler, «Eradicating Non-Determinism in Tests» — letta davvero — https://martinfowler.com/articles/nonDeterminism.html
-19. Google, «Practical Mutation Testing at Scale» — solo nei risultati — https://research.google/pubs/practical-mutation-testing-at-scale-a-view-from-google/
-20. Google Testing Blog, «Flaky Tests at Google and How We Mitigate Them» — solo nei risultati — https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html
+1. Next.js, guida al passaggio alla 15. Letta davvero. https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/upgrading/version-15.mdx
+2. Next.js, la cache. Letta davvero. https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/caching.mdx
+3. Next.js, sicurezza dei dati. Letta davvero. https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/data-security.mdx
+4. Next.js, installazione (React integrato). Letta davvero. https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/01-getting-started/01-installation.mdx
+5. Next.js, prove con Playwright. Letta davvero. https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/testing/playwright.mdx
+6. Next.js, prove con Vitest. Letta davvero. https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/testing/vitest.mdx
+7. React, effetti e pulizia. Letta davvero. https://raw.githubusercontent.com/reactjs/react.dev/main/src/content/learn/synchronizing-with-effects.md
+8. React, «You Might Not Need an Effect». Letta davvero. https://raw.githubusercontent.com/reactjs/react.dev/main/src/content/learn/you-might-not-need-an-effect.md
+9. React, idratazione. Letta davvero. https://raw.githubusercontent.com/reactjs/react.dev/main/src/content/reference/react-dom/client/hydrateRoot.md
+10. TypeScript, noUncheckedIndexedAccess. Letta davvero. https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/tsconfig-reference/copy/en/options/noUncheckedIndexedAccess.md
+11. Supabase, regole RLS e come si provano. Letta davvero. https://raw.githubusercontent.com/supabase/supabase/master/apps/docs/content/guides/database/postgres/row-level-security.mdx
+12. Supabase, client lato server. Letta davvero; solo le parti su sessione e cookie. https://raw.githubusercontent.com/supabase/supabase/master/apps/docs/content/guides/auth/server-side/creating-a-client.mdx
+13. Playwright, buone pratiche. Letta davvero. https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/best-practices-js.md
+14. Playwright, controlli prima del clic. Letta davvero. https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/actionability.md
+15. Playwright, login riusato. Letta davvero. https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/auth.md
+16. Playwright, ripetizioni e prove instabili. Letta davvero. https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/test-retries-js.md
+17. Ham Vocke, «The Practical Test Pyramid». Letta davvero. https://martinfowler.com/articles/practical-test-pyramid.html
+18. Martin Fowler, «Eradicating Non-Determinism in Tests». Letta davvero. https://martinfowler.com/articles/nonDeterminism.html
+19. Google, «Practical Mutation Testing at Scale». Solo nei risultati. https://research.google/pubs/practical-mutation-testing-at-scale-a-view-from-google/
+20. Google Testing Blog, «Flaky Tests at Google and How We Mitigate Them». Solo nei risultati. https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html
 
 Dal sito (misurati da me il 28/11, sola lettura): `package.json`, `package-lock.json`, `playwright.config.ts`,
 `vitest.config.ts`, `tsconfig.json`, `.github/workflows/ci.yml`, cartella `tests/`.
