@@ -1,24 +1,24 @@
 {
   "_cosa_e": "Guardiano stampo senior: legge il CONTENUTO di mansionario, kit e quaderno di ogni agente e lo confronta col debito dichiarato in cervello/stampo-baseline.json.",
   "_cosa_NON_prova": "Non prova che un kit sia BUONO né che un ESITO sia vero: misura spessore relativo, fotocopie, struttura e presenza di righe ESITO datate. Un kit lungo e originale può essere sbagliato, e una riga ESITO può contenere un numero inventato — quella parte la giudicano il direttore-creativo e la calibrazione, non questo controllo.",
-  "aggiornato": "2026-11-26 16:46",
+  "aggiornato": "2026-11-29 02:57",
   "origine": "cloud",
   "copertura": 120,
   "scritto_da": "stampo-check.mjs",
   "totale_agenti": 120,
   "soglia_sottile_byte": 7025,
   "quaderni": {
-    "vivi": 18,
+    "vivi": 22,
     "vuoti": 68,
-    "fermi": 34,
+    "fermi": 30,
     "assenti": 0
   },
-  "con_difetti": 111,
-  "senza_difetti": 9,
+  "con_difetti": 109,
+  "senza_difetti": 11,
   "per_tipo": {
     "loop_senza_varianti": 82,
     "quaderno_vuoto": 68,
-    "quaderno_fermo": 34,
+    "quaderno_fermo": 30,
     "kit_sottile": 10,
     "kit_fotocopia": 10,
     "kit_struttura_rotta": 9,
@@ -53,10 +53,6 @@
       "difetto": "quaderno_fermo"
     },
     {
-      "nome": "corporate-strategy",
-      "difetto": "quaderno_fermo"
-    },
-    {
       "nome": "crm-lifecycle",
       "difetto": "quaderno_fermo"
     },
@@ -70,10 +66,6 @@
     },
     {
       "nome": "data-engineer",
-      "difetto": "quaderno_fermo"
-    },
-    {
-      "nome": "designer",
       "difetto": "quaderno_fermo"
     },
     {
@@ -125,15 +117,7 @@
       "difetto": "quaderno_fermo"
     },
     {
-      "nome": "people-talent",
-      "difetto": "quaderno_fermo"
-    },
-    {
       "nome": "pr-stampa",
-      "difetto": "quaderno_fermo"
-    },
-    {
-      "nome": "product-manager",
       "difetto": "quaderno_fermo"
     },
     {
@@ -198,11 +182,6 @@
       "perche": "nessun esito è sparito (ultimo 2026-07-01, era 2026-07-01): a muoversi è stato il calendario"
     },
     {
-      "nome": "corporate-strategy",
-      "difetto": "quaderno_fermo",
-      "perche": "nessun esito è sparito (ultimo 2026-07-20, era 2026-07-20): a muoversi è stato il calendario"
-    },
-    {
       "nome": "crm-lifecycle",
       "difetto": "quaderno_fermo",
       "perche": "nessun esito è sparito (ultimo 2026-08-24, era 2026-07-31): a muoversi è stato il calendario"
@@ -221,11 +200,6 @@
       "nome": "data-engineer",
       "difetto": "quaderno_fermo",
       "perche": "nessun esito è sparito (ultimo 2026-08-13, era 2026-07-28): a muoversi è stato il calendario"
-    },
-    {
-      "nome": "designer",
-      "difetto": "quaderno_fermo",
-      "perche": "nessun esito è sparito (ultimo 2026-08-21, era 2026-07-27): a muoversi è stato il calendario"
     },
     {
       "nome": "dispatch",
@@ -288,19 +262,9 @@
       "perche": "nessun esito è sparito (ultimo 2026-07-20, era 2026-07-20): a muoversi è stato il calendario"
     },
     {
-      "nome": "people-talent",
-      "difetto": "quaderno_fermo",
-      "perche": "nessun esito è sparito (ultimo 2026-08-21, era 2026-07-20): a muoversi è stato il calendario"
-    },
-    {
       "nome": "pr-stampa",
       "difetto": "quaderno_fermo",
       "perche": "nessun esito è sparito (ultimo 2026-08-24, era 2026-07-27): a muoversi è stato il calendario"
-    },
-    {
-      "nome": "product-manager",
-      "difetto": "quaderno_fermo",
-      "perche": "nessun esito è sparito (ultimo 2026-07-13, era 2026-07-13): a muoversi è stato il calendario"
     },
     {
       "nome": "relazioni-istituzionali",

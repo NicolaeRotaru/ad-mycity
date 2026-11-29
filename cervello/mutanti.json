@@ -4936,8 +4936,8 @@
    "difetto": "cancello-lotto · difetti toccati (riaprire e lavorarci)",
    "nome": "il cancello torna a riconoscere il lavoro del lotto dalla sola prova: riaprire un difetto non risulta toccarlo, e il banco delle mutazioni si dichiara cieco",
    "file": "cervello/cancello-lotto.mjs",
-   "cerca": "const CAMPI_DEL_LOTTO = [\"verifica\", \"stato\", \"chiusura\", \"sintomo\"];",
-   "sostituisci": "const CAMPI_DEL_LOTTO = [\"verifica\"];",
+   "cerca": "const improntaScheda = (d) => JSON.stringify(Object.keys(d || {}).filter((k) => !CAMPO_DI_PROSA.test(k)).sort().map((k) => [k, d[k]]));",
+   "sostituisci": "const improntaScheda = (d) => JSON.stringify(d?.verifica ?? null);",
    "test": "cervello/test/riaprire-un-difetto-e-lavorarci.test.mjs",
    "nota_riaggancio": "Riagganciata il 2026-08-16: il lotto 45 ha aggiunto il campo `sintomo` ai campi del lotto — terza volta che un campo di lavoro nuovo resta invisibile al metro finché la CI non diventa rossa. Il comportamento vive, il puntatore era rimasto indietro."
   },
@@ -4996,8 +4996,8 @@
    "difetto": "AR-756 · il metro dei campi del lotto è un elenco chiuso",
    "nome": "il campo con cui il lotto ha lavorato torna invisibile e il banco delle mutazioni si acceca",
    "file": "cervello/cancello-lotto.mjs",
-   "cerca": "const CAMPI_DEL_LOTTO = [\"verifica\", \"stato\", \"chiusura\", \"sintomo\"];",
-   "sostituisci": "const CAMPI_DEL_LOTTO = [\"verifica\", \"stato\", \"chiusura\"];",
+   "cerca": "const improntaScheda = (d) => JSON.stringify(Object.keys(d || {}).filter((k) => !CAMPO_DI_PROSA.test(k)).sort().map((k) => [k, d[k]]));",
+   "sostituisci": "const improntaScheda = (d) => JSON.stringify([\"verifica\", \"stato\", \"chiusura\", \"sintomo\"].map((c) => d?.[c] ?? null));",
    "test": "cervello/test/riaprire-un-difetto-e-lavorarci.test.mjs",
    "nota": "Provata a mano il 16/8 prima di consegnare: il banco passa da 8 verdi a 1 rosso sul caso ③bis. È la mutazione che riproduce il rosso vero della CI sulla PR #742 — «zero difetti toccati» col cantiere cambiato. NB: la mutazione dimostra che il METRO vede il campo; NON dimostra che AR-756 sia riparato, perché non lo è: l'elenco resta chiuso e il sesto campo nascerà invisibile come questo."
   },
