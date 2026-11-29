@@ -1,13 +1,13 @@
 {
   "sessione": "R04",
-  "aggiornato": "2026-11-29 14:31",
-  "finita": false,
+  "aggiornato": "2026-11-29 14:39",
+  "finita": true,
   "testa": "3def718207544bc922f28b8b3b6207b33237457e",
   "verifica": {
     "comando": "node cervello/cancello-lotto.mjs",
-    "esito": "",
-    "testa": "",
-    "nota": ""
+    "esito": "rosso",
+    "testa": "e5b723df11102e0f8e6915433d333564a6eabc4f",
+    "nota": "Uscita 1 con quattro rossi, nessuno nel codice riparato. (1) glossario-kpi.test.mjs e riparazione-r04-ritorno-contenuti.test.mjs: il cruscotto consegna carrelli_troncato (R04-007) e cervello/kpi-registro.json, non mio, non lo conosce; con la riga di R04-007 serve_file_altrui, provata su una copia, il guardiano e le due prove escono 0. (2) quota-che-non-vede-i-quaderni.test.mjs: .riparazione/referto-R04.json senza destinazione in allocazione-check (zona cieca 14 su tetto 13). (3) verdetti senza lettore e (4) radiografia del perimetro: scrivono in file non miei, comandi in per_la_regia. Typecheck del cancello verde; tsc del Pannello 0 errori. guardia-ramo verde."
   },
   "voci": [
     {
@@ -70,7 +70,8 @@
       "verifica_cantiere": {
         "comando": "node --test cervello/test/riparazione-r04-ritorno-contenuti.test.mjs"
       },
-      "nota_fix": "Scheda e codice non concordano: publishers/index.mjs non serviva (il guardiano non lo importa: la prova «come sul server» di glossario-kpi.test.mjs copia solo i file in cervello/ e un import di publishers/ l'avrebbe accecata); la regola sta in pubblicazioniSenzaRitorno, pura ed esportata da glossario-kpi-check.mjs, e misura il dato del calendario, non una dichiarazione dei canali."
+      "nota_fix": "Scheda e codice non concordano: publishers/index.mjs non serviva (il guardiano non lo importa: la prova «come sul server» di glossario-kpi.test.mjs copia solo i file in cervello/ e un import di publishers/ l'avrebbe accecata); la regola sta in pubblicazioniSenzaRitorno, pura ed esportata da glossario-kpi-check.mjs, e misura il dato del calendario, non una dichiarazione dei canali.",
+      "verificato_da": "nessun collaudo interno: due collaudatori si sono fermati su una richiesta di permesso che nessuno poteva approvare; il collaudo lo fa K01 dopo il «finita»"
     },
     {
       "id": "R04-002",
@@ -80,7 +81,8 @@
       "verifica_cantiere": {
         "comando": "node --test cervello/test/glossario-kpi.test.mjs"
       },
-      "nota_fix": "Le tre clausole sono già in codice dal 15/11; quello che il guardiano non copre (le altre rotte di numeri del Pannello) è la scheda AR-1175, non questa."
+      "nota_fix": "Le tre clausole sono già in codice dal 15/11; quello che il guardiano non copre (le altre rotte di numeri del Pannello) è la scheda AR-1175, non questa.",
+      "verificato_da": "nessun collaudo interno: due collaudatori si sono fermati su una richiesta di permesso che nessuno poteva approvare; il collaudo lo fa K01 dopo il «finita»"
     },
     {
       "id": "R04-003",
@@ -113,7 +115,8 @@
         "comando": "node --test cervello/test/riparazione-r04-setup-riallinea.test.mjs"
       },
       "nota_fix": "scritture-a-rischio.mjs non è cambiato: setup.sh usa il suo comando `decidi` esistente. Protegge le quattro cartelle di memoria come aggiorna-cervello.sh; le modifiche al codice fuori da lì il riallineamento le riporta indietro apposta.",
-      "commit_correzione": "3def718207544bc922f28b8b3b6207b33237457e"
+      "commit_correzione": "3def718207544bc922f28b8b3b6207b33237457e",
+      "verificato_da": "collaudo A (sonnet, non costruttore), poi interrotto su un permesso: «voce 3 regge»; il dettaglio delle varianti provate è andato perso con l'interruzione"
     },
     {
       "id": "R04-004",
@@ -158,7 +161,8 @@
         "comando": "node --test cervello/test/riparazione-r04-cancelli-specchio.test.mjs"
       },
       "nota_fix": "Non scrive dal post-commit apposta: un file tracciato riscritto a ogni commit sporcherebbe l'albero a ogni commit. Lo specchio lo scrive chi lancia il rapporto (il giro), e il giro lo porta via con la memoria. Anche la mutazione `if (iSpecchio >= 0) {` → `if (false) {` è rossa.",
-      "commit_correzione": "59773b0681fdd8f8a61e5a3d36c3a1ba1af8c5ee"
+      "commit_correzione": "59773b0681fdd8f8a61e5a3d36c3a1ba1af8c5ee",
+      "verificato_da": "nessun collaudo interno: due collaudatori si sono fermati su una richiesta di permesso che nessuno poteva approvare; il collaudo lo fa K01 dopo il «finita»"
     },
     {
       "id": "R04-005",
@@ -177,7 +181,8 @@
         "cerca": "      firma: `cieco-da-${scalino}`,",
         "sostituisci": "      firma: \"cieco\","
       },
-      "nota_fix": "La cura sta nella sentinella, non nel sensore: la firma diventa lo scalino del contatore (5, 10, 20, 40… giri), il titolo dice quante volte è stato segnalato, e la presa in carico lo zittisce."
+      "nota_fix": "La cura sta nella sentinella, non nel sensore: la firma diventa lo scalino del contatore (5, 10, 20, 40… giri), il titolo dice quante volte è stato segnalato, e la presa in carico lo zittisce.",
+      "verificato_da": "nessun collaudo interno: due collaudatori si sono fermati su una richiesta di permesso che nessuno poteva approvare; il collaudo lo fa K01 dopo il «finita»"
     },
     {
       "id": "R04-006",
@@ -414,7 +419,8 @@
       "verifica_cantiere": {
         "comando": "node --test cervello/test/riparazione-r04-pattern-totale.test.mjs"
       },
-      "nota_fix": "Totale e barre nascono dallo stesso filtro."
+      "nota_fix": "Totale e barre nascono dallo stesso filtro.",
+      "verificato_da": "nessun collaudo interno: due collaudatori si sono fermati su una richiesta di permesso che nessuno poteva approvare; il collaudo lo fa K01 dopo il «finita»"
     }
   ],
   "nuovi_difetti_visti": [
@@ -491,8 +497,10 @@
   ],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 5,
-    "nota": "lotto 1 modello grande; lotto 2 sonnet; correzione sonnet; collaudo A e B sonnet"
+    "agenti": 6,
+    "nota": "lotto 1 modello grande; lotto 2 sonnet; correzione sonnet; collaudo B sonnet; collaudo A e A bis sonnet, fermati tutti e due su un permesso",
+    "subagenti": 6,
+    "costo_nota": "ultimo valore che get_session senza id mi ha dato: 12,97 $; il campo non si è più aggiornato dopo, il valore vero di fine sessione lo legge la regia"
   },
   "per_la_regia": {
     "esito_nel_quaderno": "node cervello/chiusura-loop.mjs registra tech \"R04 onda 1 campagna 2026-11-29-macchina-89: 12 voci\" \"<scorecard>\" \"<atteso>\" \"<reale>\" \"#riparazione\" — scrive nel quaderno del reparto, file non mio: «verdetti senza lettore» resta rosso sul ramo finché non lo lanci",
@@ -500,5 +508,6 @@
     "registro_kpi": "applica la diff di R04-007 su cervello/kpi-registro.json: senza, il guardiano del glossario e due prove restano rossi",
     "allocazione": "quota-che-non-vede-i-quaderni rosso per .riparazione/referto-R04.json senza destinazione: sparisce quando il referto esce dal ramo all'unione, o con una casa per .riparazione/ in destinazioneDi",
     "mutanti": "ogni voce riparata porta il suo mutante nel campo mutante, da riportare in cervello/mutanti.json"
-  }
+  },
+  "costo_usd": 12.97
 }
