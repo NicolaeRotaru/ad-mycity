@@ -61,7 +61,8 @@ const QUI = dirname(fileURLToPath(import.meta.url));
  *        ambienteConfigurato = almeno una chiave/condizione del DOMINIO di questo sensore è presente.
  *        motivo = che cosa manca, in parole umane (finisce nel log: un rifiuto muto è un guasto).
  *        copertura = quante cose ha davvero guardato questa misura: è il numero che il freno confronta.
- * @returns {{scritto: boolean, path: string, spiegazione: string}}
+ * @returns {{scritto: boolean, path: string|null, spiegazione: string}}
+ *        path = il file DAVVERO scritto (con la radice deviata è quello nella sabbiera), null se non si è scritto.
  */
 export function scriviStatoSensore(
   path,
@@ -71,7 +72,7 @@ export function scriviStatoSensore(
   if (!ambienteConfigurato) {
     return {
       scritto: false,
-      path,
+      path: null,
       spiegazione: `⏭️  NON aggiorno ${path}: ${motivo} — preservo lo stato reale del VPS (AR-035/AR-281).`,
     };
   }
@@ -81,9 +82,13 @@ export function scriviStatoSensore(
     // La penna ha già spiegato sul log PERCHÉ non ha scritto (copertura minore, memoria protetta).
     // Qui la cosa che conta è non dire «scritto» a chi ci ha chiesto di scrivere: era la bugia di
     // prima, e chi la leggeva credeva che il file fosse cambiato.
-    return { scritto: false, path, spiegazione: `Non scritto ${path}: fermato dal freno della memoria (vedi la riga qui sopra).` };
+    return { scritto: false, path: null, spiegazione: `Non scritto ${path}: fermato dal freno della memoria (vedi la riga qui sopra).` };
   }
-  return { scritto: true, path, spiegazione: `Scritto: ${path}` };
+  // AR-731 — il percorso è quello che la penna ha scritto davvero, non quello chiesto: con la radice
+  // deviata il file finisce nella sabbiera, e dire «Scritto: <memoria vera>» faceva credere a chi legge
+  // il log che la memoria vera fosse cambiata.
+  const altrove = scritto !== path ? ` (non in ${path}: la memoria di questa corsa è deviata)` : "";
+  return { scritto: true, path: scritto, spiegazione: `Scritto: ${scritto}${altrove}` };
 }
 
 /**
