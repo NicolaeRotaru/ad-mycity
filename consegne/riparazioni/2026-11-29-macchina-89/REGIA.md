@@ -66,7 +66,11 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 
 ## Cosa resta
 1. Alla risposta di Nicola: apri R01-R03 (`ruolo-freno: riparatore-gravi`, tetto 35 $, 8 subagenti). Con A il prompt è `/effort ultracode` e il compito arriva con send_message.
+   - Il prompt: prima riga `ruolo-freno: …`, poi «leggi cervello/riparazione/LEGGIMI-riparatore.md nel tuo deposito», poi la scheda dalla sezione «Dove lavori» in giù.
+   - Poi le regole del giro: niente Workflow, una voce per commit, niente id altrui nei commit, il tetto, il worktree `../regia` per `--cartella`. Il testo intero sta in `list_events` di R04.
+   - Nelle schede R01-R03 la riga `regista:` porta l'id della regia prima: nel prompt metti quello della regia seconda.
+   - I delicati si leggono dal testo della voce, non solo dalla dimensione.
 2. Nel prompt di R03: AR-618 è già riparata, va nel referto come tale col comando di `gia-riparate.json`.
-3. Sorveglianza con `sorveglia.sh`, e il costo delle figlie con get_session.
+3. Primo `send_later` di sorveglianza a 30 minuti dall'ultima apertura, e a 10 minuti una `list_sessions`. A ogni giro `sorveglia.sh` e il costo delle figlie con get_session.
 4. F2: K01 per R04-R06, K02 per R01-R03. F3 unione, controllore C01, FERMATA 2 all'AD.
 5. Dopo l'onda 1: le 8 voci sui file di Nicola, il controllore finale, la riga in `misure.json`.
