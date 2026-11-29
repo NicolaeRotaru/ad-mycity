@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-11-29 03:25
+aggiornato: 2026-11-29 15:26
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Le attività che non diventano clienti: «Elimina» pulisce solo il sito, non il resto (2026-11-29 15:26).** Nicola alle 15:05 ha chiesto perché, dopo aver cancellato alcuni account, i dati non sono spariti da soli. Oggi tra le 14:47 e le 14:48 ha cancellato 6 venditori dal pannello. Nel sito non è rimasto niente: account, vetrina, bozza del sito, analisi, preventivo e file se ne vanno insieme (controllato sul database alle 15:15). Restano fuori dal sito, perché nessuno avvisa n8n: 4 righe del foglio «Social Clienti» (Luna Rossa, PROVA SDG, Movida Cafè, Osteria Carducci), le cartelle Drive che n8n crea per ogni attività, e 11 lavori nella tabella n8n «Schede per il venditore». **Resta a te:** tre scelte prima di costruire il tasto «Archivia attività», che spegne tutto in un colpo dappertutto. ① «Archivia» al posto di «Elimina» per chi è in prova. ② Dopo quanto l'archivio cancella da solo i dati personali (proposta: 6 mesi). ③ Se il piano editoriale si costruisce al sì o dopo il primo pagamento in contanti. Poi, col tuo ok, archivio a mano i 4 rimasti.
 
 **La biblioteca della macchina: l'ondata 1 è finita (2026-11-28 14:10).** Ci sono dodici scaffali con 224 fonti. Le fonti lette davvero sono 108, quasi la metà. Il riassunto è in `Biblioteca/ondata-1-riassunto.md`. C'è una cosa urgente. Dal 2/12/2026 vale il decreto legislativo 208/2026: chi lavora tramite un'app si presume dipendente. Il fatto `logistica.consegne-e-kit` dice ancora «rider a 3-5 euro a consegna». Lo scaffale legale propone di comprare consegne da un'azienda, mai da persone singole. **Tocca a te.** Prima la scelta sui rider. Poi le regole da mettere nei quaderni dei senior, che vogliono la tua firma. Poi i quattro libri. Alla fine il tetto di spesa per l'ondata 2.
 
