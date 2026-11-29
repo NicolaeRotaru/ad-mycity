@@ -1948,3 +1948,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Regia:** Nicola ha prima scritto «R B» e subito dopo «ho sbagliato: R A». Le squadre R01, R02 e R03 (i difetti gravi) lavorano con ultracode. Il tetto della campagna passa da 300 a circa 310 $, la stima di A che Nicola aveva davanti. Correzione mandata alla regia seconda.
 - **AI del sito (56, 57, 58):** le funzioni si collegano e hanno i loro tetti (2 € al giorno per negozio, 20 € per il sito), ma il lavoro lo fa l'AD e mai un'API di IA a pagamento. È coerente col fatto ad.uso-e-crediti.
 - **Colore:** 🟡.
+
+## 2026-11-29 14:45 — Il sito di SDG si vede dal pannello, non più solo il link a GitHub
+- **Cosa:** Nicola alle 14:37, con due foto: il sito SDG su Vercel c'è, perché il pannello dava il link di GitHub e non l'anteprima. Causa: la scheda del 27/11 era rimasta «da_pubblicare» senza indirizzo. Scritto `online` e `https://sdg-nine-woad.vercel.app` nei due sito.json; prova che diventa rossa se l'indirizzo sparisce.
+- **Dove:** NicolaeRotaru/mycity#389 (da unire, firma di Nicola).
+- **Non verificato:** da qui la rete non arriva a vercel.app e il collegamento Vercel non vede il progetto «sdg».
+- **Colore:** 🟡.

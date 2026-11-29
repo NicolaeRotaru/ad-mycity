@@ -8,6 +8,7 @@ reparto: tech
 > Formato: AAAA-MM-GG · contesto · cosa ha funzionato o no · numero · lezione · #tag
 
 ## Esiti
+- 2026-11-29 14:45 · sito SDG online su Vercel ma il pannello mostrava il solo link GitHub: sito.json fermo al 27/11 · V4 C5 A5 K5 I3 M4 E5 (media 4.43) · atteso pannello con Online, Apri il sito e il sito nel riquadro → reale dati corretti e prova rossa-verde; la resa vera si vede dopo merge della mycity#389 e rilascio · #sdg #sito #scheda-ferma
 - 2026-11-28 15:28 · Scheda del venditore che non trovava sito e social (caso Raquel Cafè, 28/11): 3 giri di collaudo, 3 bocciature · V4 C4 A4 K5 I3 M4 E2 (media 3.71) · atteso un giro di collaudo, al massimo due → reale terzo rosso: omonimi e indirizzi scritti in modo diverso si contraddicono; decide Nicola fra semplifica, restringi, continua · #collaudo #omonimi #sito-venditore
 - 2026-11-28 15:49 · Gestione social e Analisi di mercato di SDG come standard per ogni cliente (mycity, ramo ccr-e624507c-jsrvr3) · V4 C5 A4 K5 I2 M4 E3 (media 3.86) · atteso piano e analisi di ogni cliente nella forma di SDG, cuciti su cliente e abbonamento, promossi al primo collaudo → reale promossi dopo 2 giri: 13 difetti trovati dai collaudi e chiusi, 3 debiti vecchi messi nel registro · #standard #collaudo
 - 2026-11-28 14:59 · Sito del cliente online all'accettazione (mycity#379) · V5 C5 A4 K5 I3 M4 E3 (media 4.14) · atteso sito online senza chiavi, nessun da confermare → reale il collaudo separato ha trovato 2 gravi e 6 minori: 7 su 8 corretti prima della PR; online solo dopo l'unione · #sito-cliente #collaudo
