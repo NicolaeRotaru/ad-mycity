@@ -1,13 +1,13 @@
 {
   "sessione": "R06",
-  "aggiornato": "2026-11-29 15:05",
-  "finita": false,
+  "aggiornato": "2026-11-29 15:10",
+  "finita": true,
   "testa": "9d415070d83ed7145bb81256c37d1dee0a659414",
   "verifica": {
     "comando": "node cervello/cancello-lotto.mjs",
-    "esito": "rosso",
+    "esito": "rosso_dichiarato",
     "testa": "9d415070d83ed7145bb81256c37d1dee0a659414",
-    "nota": "Sulla testa di codice 9d41507 il cancello esce 1 solo su due passi che scrivono nella memoria, fuori dal mio territorio: «la radiografia del perimetro toccato» (manca la registrazione delle due lenti) e «verdetti senza lettore» (vuole una riga ESITO committata in un quaderno). Test del cervello verde; ⚪ typecheck del Pannello (manca node_modules) e ⚪ una mutazione non misurabile. Prova in locale, non committata: con le due registrazioni fatte la radiografia passa, «verdetti senza lettore» resta rosso (vuole il commit), e dopo il commit del referto quota-che-non-vede-i-quaderni.test.mjs va rosso perché .riparazione/ non è classificata (per_la_regia). Tutti i file della memoria rimessi com erano. Chiesto alla regia come chiudere."
+    "nota": "Regola della campagna (regia quarta, 29/11 15:03). Su 9d41507 cancello-lotto esce 1 su due passi soli, tutti e due fuori dal mio territorio perché scrivono nella memoria: ① «la radiografia del perimetro toccato» (7 file mai riguardati e 4 riguardati prima dell ultima modifica: si chiude registrando le lenti macchina/rischio-sicurezza-se e pannello/robustezza-errori in MyCity-Vault/90-Memoria-AI/auto-coscienza/radiografia-in-corsa.json); ② «verdetti senza lettore» (AR-154: vuole una riga ESITO committata in un quaderno, memoria-squadra/tech.md). Tutto il resto è verde, test del cervello compreso; ⚪ typecheck del Pannello (manca node_modules) e ⚪ una mutazione non misurabile. Provato in locale, non committato: con le due registrazioni la radiografia passa; dopo il commit del referto cervello/test/quota-che-non-vede-i-quaderni.test.mjs va rosso (non classificati 14 contro un tetto di 13) perché .riparazione/ manca in destinazioneDi di cervello/allocazione-check.mjs. I comandi sono in per_la_regia; la regia li applica all unione e rilancia il cancello sull albero unito. File della memoria rimessi com erano."
   },
   "voci": [
     {
