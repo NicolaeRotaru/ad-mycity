@@ -33,6 +33,7 @@ import { dirname, join } from "node:path";
 import { publisherPer, coloreMinimoPer, destinatarioPer, CANALI_DISPONIBILI } from "./publishers/index.mjs";
 import { pausaAttiva, destinatarioAmmesso, consensoInvio } from "./consenso-azione.mjs";
 import { conStorico, rigaDecisione, timbroMinuto } from "./traccia-decisione.mjs"; // AR-209
+import { applicaGuardie } from "./porte-pubbliche.mjs"; // le guardie di ogni porta stanno in un posto solo
 
 const LIVE = process.env.AUTOPILOT_LIVE === "1";
 const QUI = dirname(fileURLToPath(import.meta.url));
@@ -236,9 +237,12 @@ export function rilasciaLock(percorso) {
   try { unlinkSync(percorso); } catch { /* già tolto */ }
 }
 
-// Il punto in cui l'autopilota esegue il publisher. Un'eccezione del publisher diventa
+// Il punto in cui l'autopilota esegue il publisher. Qui sta il controllo d'onestà (guardia della
+// porta): se il testo viola, il publisher NON viene chiamato. Un'eccezione del publisher diventa
 // l'esito «errore», non la morte del processo.
 export async function eseguiPublisher(pub, voce, ctx) {
+  const g = applicaGuardie("autopilot-publisher", voce);
+  if (!g.ok) return { bloccata: true, guardia: g.guardia, motivo: g.motivo, stato: "bloccato-onesta" };
   try {
     return await pub(voce, ctx);
   } catch (e) {
@@ -350,9 +354,22 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
       }
     }
 
-    // Esegue il publisher (in dry-run stampa solo cosa farebbe). La cattura degli errori sta
-    // dentro eseguiPublisher.
+    // Esegue il publisher (in dry-run stampa solo cosa farebbe). Il controllo d'onestà e la
+    // cattura degli errori stanno dentro eseguiPublisher.
     const r = await eseguiPublisher(pub, voce, { live: modo, log: console.log });
+    if (r.bloccata) {
+      daAccodare++;
+      const ok = accoda(voce, r.motivo);
+      console.log(`📝 ${voce.id} (${voce.canale}) NON parte: ${r.motivo} → ACCODATO col motivo${ok ? "" : " (coda non scrivibile)"}.`);
+      logga({ id: voce.id, canale: voce.canale, colore_effettivo: effettivo, esito: "accodato-onesta", motivo: r.motivo, live: modo });
+      if (ok) {
+        voce.accodata = true;
+        voce.accodataIl = new Date().toISOString();
+        salvaCalendario([voce], calendario);
+        accodate++;
+      }
+      continue;
+    }
     if (r.stato === "errore") {
       errori++;
       console.log(`❌ ${voce.id} (${voce.canale}) errore del publisher: ${r.dettaglio}`);
