@@ -186,3 +186,19 @@ test("una voce che l'onestà ferma non passa mai da «in invio»", async () => {
   assert.equal(v.stato, "programmato");
   assert.deepEqual(s.viste, []);
 });
+
+test("il lock è passato a un altro giro che non ha ancora toccato le voci: il giro di prima si ferma lo stesso", async () => {
+  const s = scenario([voce("uno"), voce("due")]);
+  const lock = `${s.calendario}.lock`;
+  const pubA = () => async (v) => {
+    s.viste.push(v.id);
+    // Un altro giro vivo ha il lock adesso (un gettone diverso), ma «due» sul disco è ancora programmata.
+    if (v.id === "uno") writeFileSync(lock, JSON.stringify({ pid: process.pid, avviato: new Date(Date.now() + 1000).toISOString() }));
+    return { canale: v.canale, stato: "inviato" };
+  };
+  await giro(true, { ...s.opz, publisherPer: pubA });
+  assert.deepEqual(s.viste, ["uno"], "senza il lock non si pubblica «due»");
+  assert.equal(leggi(s.calendario).due.stato, "programmato");
+  assert.ok(existsSync(lock), "il lock dell'altro giro non si tocca");
+  rmSync(lock);
+});
