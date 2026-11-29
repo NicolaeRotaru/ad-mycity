@@ -2,7 +2,7 @@
 // memoria dell'assistente. Usa Supabase/PostgREST via fetch (solo richieste GET).
 
 import { demoAttivo, metricheDemo } from "@/lib/demo";
-import { esitoErroreLettura, ultimoOrdinePerCliente } from "@/lib/metriche-cabina";
+import { esitoErroreLettura, ultimoOrdinePerCliente, raggruppaPerCliente } from "@/lib/metriche-cabina";
 
 const URL = process.env.MARKETPLACE_SUPABASE_URL;
 const KEY = process.env.MARKETPLACE_SUPABASE_KEY;
@@ -322,17 +322,9 @@ export async function getRetention(): Promise<{ connected: boolean; [k: string]:
     const orders = await selectRows("orders", "select=user_id,total_price,payment_status,created_at&limit=10000");
     const paid = orders.filter((o) => o.payment_status === "PAID" && o.user_id && o.created_at);
 
-    // Raggruppa per cliente: tempi degli ordini + spesa totale.
-    const perCliente: Record<string, { t: number[]; spesa: number }> = {};
-    for (const o of paid) {
-      const k = String(o.user_id);
-      (perCliente[k] ||= { t: [], spesa: 0 });
-      const quando = new Date(o.created_at).getTime();
-      if (Number.isNaN(quando)) continue; // riga senza data leggibile: non conta, non spegne
-      perCliente[k].t.push(quando);
-      perCliente[k].spesa += Number(o.total_price) || 0;
-    }
-    const clienti = Object.values(perCliente);
+    // Raggruppa per cliente: tempi degli ordini + spesa totale. La data si controlla prima di
+    // aprire la casella del cliente: chi ha solo righe storte non e' un cliente pagante.
+    const clienti = raggruppaPerCliente(paid);
     const n = clienti.length;
     const conRiacquisto = clienti.filter((c) => c.t.length >= 2).length;
     const uno = clienti.filter((c) => c.t.length === 1).length;
