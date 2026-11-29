@@ -68,3 +68,4 @@ AR-175	61	A: la Cabina mostra solo il voto onesto e dichiara il cambio di metodo
 AR-335	62	A: nel cruscotto di stato restano «Il punto adesso» e i numeri chiave, il resto in archivio (da 789 a circa 200 righe)	2026-11-29 13:46
 AR-961	63	A: la vecchia copia dello scadenzario nel Vault si archivia, con una riga che rimanda a quella viva	2026-11-29 13:46
 AR-1029	65	A: se il lavoro di una squadra fa diventare rossa una prova del sito, il collaudo lo boccia e lo rimanda alla stessa squadra	2026-11-29 13:46
+AR-980	64	Non serve più: il server dell'AD resta spento per sempre (Nicola 24/11, fatto ad.uso-e-crediti; ribadito il 29/11: «il server non lo accendo più»). La coda e lo stato li scrivono le sessioni cloud, n8n e il Pannello	2026-11-29 13:46
