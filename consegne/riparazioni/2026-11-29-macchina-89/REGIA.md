@@ -55,18 +55,18 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - Se Nicola torna a B, R01-R03 senza ultracode: circa 11 $ a chiusa, campagna circa 225 $.
 
 ## Stato (2026-11-29 16:20, regia quinta)
-- R01-R03 «secondo» sono ferme dalle 13:46 sull'ultracode. L'AD ha portato a Nicola la proiezione: con ultracode circa 330 $, oltre il tetto di 310 $; senza, circa 245 $. Alle 16:20 la risposta non è ancora arrivata.
+- R01-R03 «secondo» sono ferme dalle 13:46 sull'ultracode. Proiezione dell'AD a Nicola: con ultracode circa 330 $, oltre il tetto di 310 $; senza, circa 245 $. Alle 16:20 la risposta non c'è ancora.
 - I via sono pronti in `via-secondo.txt`. Al posto dell'id della quarta va quello della regia che li manda.
-- Spesa stimata alle 15:28: circa 103 $. I due giri di correzione e il ricollaudo valgono circa 25-30 $: detto all'AD alle 15:30, per rifare la proiezione. La regia quinta: 8,03 $ alle 16:15.
+- Spesa stimata alle 15:28: circa 103 $. I due giri di correzione e il ricollaudo valgono circa 25-30 $. L'ho detto all'AD alle 15:30, per rifare la proiezione. La regia quinta: 8,03 $ alle 16:15.
 - **La regola della campagna sulla verifica.** A volte i soli rossi di cancello-lotto stanno fuori dal territorio di chi ripara.
   - Esempi: la radiografia, la riga ESITO, `.riparazione/` in allocazione-check, una diff serve_file_altrui.
   - Allora chi finisce scrive `verifica.esito` "rosso_dichiarato". Mai «verde» scritto su un rosso.
   - All'unione la regia fa quei passi e rilancia il cancello sull'albero unito. Se esce verde, il riparatore cambia l'esito con lo SHA dell'integrazione.
 - R05 (punta 138c95a): K01, 7 reggono, 2 parziali (004: la diff di stampo-check va corretta, manca la stampa delle scadute; 008: chiusa nella sostanza, la rimessa esce 2).
-- R04: K02, 8 reggono, 3 rompe_altro. **R04 secondo** (session_015BmpnYF2pT72mT8Wm9GxQy) ha consegnato alle 15:40: punta 0ea566e, testa 3d1cc21. K02 secondo: 006 e 011 reggono, 007 parziale con due diff applicabili.
-- R06: K02, 4 reggono, 4 parziali (002, 003, 005, 007), 3 rompe_altro (006, 011, 012 che non compila), 008 serve_file_altrui applicabile. **R06 secondo** (session_015BmpnXugjg8pfAdcQ4R56q) lavora le sette voci: piano approvato alle 15:30 con tre note, ultimo commit alle 16:05 (R06-007).
+- R04: K02, 8 reggono e 3 rompe_altro. **R04 secondo** (session_015BmpnYF2pT72mT8Wm9GxQy) ha consegnato alle 15:40: punta 0ea566e, testa 3d1cc21. Per K02 secondo 006 e 011 reggono. 007 resta parziale, con due diff applicabili.
+- R06: K02, 4 reggono, 4 parziali (002, 003, 005, 007) e 3 rompe_altro (006, 011, 012 che non compila). 008 è serve_file_altrui, con la diff applicabile. **R06 secondo** (session_015BmpnXugjg8pfAdcQ4R56q) lavora le sette voci. Il piano è approvato alle 15:30 con tre note. L'ultimo commit è delle 16:05.
 - **K02 secondo** (session_015BmpnVxCjajHRJmq4nqMdE, ramo k02, punta 8057d53): ha giudicato R04 secondo e aspetta R06 secondo. «finita» solo dopo R06.
-- K02 primo (16,34 $), R04 primo (18,52 $) e R06 primo (22,55 $) sono archiviati.
+- Le tre sessioni di prima sono archiviate. K02 è costato 16,34 $, R04 18,52 $, R06 22,55 $.
 
 ## Passaggio (2026-11-29 16:20, regia quinta → regia sesta)
 - La quinta passa la mano a 318 mila token, prima della soglia di 350 mila.
