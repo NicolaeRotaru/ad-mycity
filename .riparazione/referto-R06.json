@@ -1,13 +1,18 @@
 {
   "sessione": "R06",
-  "aggiornato": "2026-11-29 15:12",
+  "aggiornato": "2026-11-29 16:20",
   "finita": true,
-  "testa": "9d415070d83ed7145bb81256c37d1dee0a659414",
+  "testa": "4bea5d115ff46db1b7df412838afd601f64668f3",
   "verifica": {
     "comando": "node cervello/cancello-lotto.mjs",
     "esito": "rosso_dichiarato",
-    "testa": "9d415070d83ed7145bb81256c37d1dee0a659414",
-    "nota": "Regola della campagna (regia quarta, 29/11 15:03). Su 9d41507 cancello-lotto esce 1 su due passi soli, tutti e due fuori dal mio territorio perché scrivono nella memoria: ① «la radiografia del perimetro toccato» (7 file mai riguardati e 4 riguardati prima dell ultima modifica: si chiude registrando le lenti macchina/rischio-sicurezza-se e pannello/robustezza-errori in MyCity-Vault/90-Memoria-AI/auto-coscienza/radiografia-in-corsa.json); ② «verdetti senza lettore» (AR-154: vuole una riga ESITO committata in un quaderno, memoria-squadra/tech.md). Tutto il resto è verde, test del cervello compreso; ⚪ typecheck del Pannello (manca node_modules) e ⚪ una mutazione non misurabile. Provato in locale, non committato: con le due registrazioni la radiografia passa; dopo il commit del referto cervello/test/quota-che-non-vede-i-quaderni.test.mjs va rosso (non classificati 14 contro un tetto di 13) perché .riparazione/ manca in destinazioneDi di cervello/allocazione-check.mjs. I comandi sono in per_la_regia; la regia li applica all unione e rilancia il cancello sull albero unito. File della memoria rimessi com erano."
+    "testa": "4bea5d115ff46db1b7df412838afd601f64668f3",
+    "nota": "Secondo giro (R06 secondo). Su 4bea5d115 il cancello esce 1 con tre rossi, tutti fuori dal mio territorio, gli stessi del commit di partenza 2a148df: ① la radiografia del perimetro toccato (scrive auto-coscienza/radiografia-in-corsa.json); ② verdetti senza lettore (vuole una riga ESITO in un quaderno: scrive la memoria); ③ test del cervello: un solo rosso, cervello/test/quota-che-non-vede-i-quaderni.test.mjs («zona cieca 14 oltre il tetto 13»), già rosso su 2a148df per .riparazione/ che manca in destinazioneDi di cervello/allocazione-check.mjs. Verdi tutti gli altri passi, fra cui typecheck del Pannello, sorvegliante del delta, le malattie che mancano, prove non vacue (mutazioni del lotto). I file della memoria che il cancello riscrive li ho rimessi com'erano.",
+    "typecheck": {
+      "comando": "npx --prefix pannello tsc --noEmit --project pannello/tsconfig.json",
+      "esito": "verde",
+      "testa": "4bea5d115ff46db1b7df412838afd601f64668f3"
+    }
   },
   "voci": [
     {
@@ -44,63 +49,95 @@
       "id": "R06-002",
       "chiave": "AR-734",
       "esito": "riparato",
-      "commit": "799218f8f",
+      "commit": "8ec42467d",
+      "commit_della_voce": [
+        "799218f8f",
+        "8ec42467d"
+      ],
       "file_toccati": [
         "cervello/sorvegliante.mjs"
       ],
       "prova_file": [
-        "cervello/test/riparazione-r06-sorvegliante.test.mjs"
+        "cervello/test/riparazione-r06-sorvegliante-stop.test.mjs"
       ],
-      "prova_comando": "node --test cervello/test/riparazione-r06-sorvegliante.test.mjs",
+      "prova_comando": "node --test cervello/test/riparazione-r06-sorvegliante-stop.test.mjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "rimessa": {
         "esito": "regge",
         "uscita": 0,
-        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base 799218f^ --file cervello/sorvegliante.mjs --prove cervello/test/riparazione-r06-sorvegliante.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base 8ec42467d^ --file cervello/sorvegliante.mjs --prove cervello/test/riparazione-r06-sorvegliante-stop.test.mjs --comando \"node --test {prove}\" --json"
       },
       "copre_tutta_la_voce": true,
-      "cosa_ho_fatto": "In bustaPerIlModello una voce vista almeno 3 volte (la soglia del cancello dello Stop) diventa una riga sola che sale di un gradino (media→grave, grave→insistente), nomina `node cervello/sorvegliante.mjs` e non ruba i 4 posti alle voci nuove. La prova misura il gradino, non il testo. atti-veri.mjs non toccato: la voce prova-accecata non è più vera.",
+      "cosa_ho_fatto": "Parte che mancava (la salita a grave era solo un'etichetta). Un gradino alla volta, come nella busta: vociInsistenti (letta da cancello-stop.mjs:1413) include una media vista 2×INSISTENZA volte (alla terza sale a grave, dopo altre tre insiste, come ogni grave), quindi lo Stop vede la media ripetuta; graviConSalite fa scrivere «blocca» nel libro mastro per una media già salita, non più «avvisa». La riga del filtro delle gravi è identica (la cerca la mutazione di AR-497); la prova esistente «una media insistente non blocca» (4 volte) resta verde. cancello-stop.mjs non serve toccarlo.",
       "mutante": {
         "file": "cervello/sorvegliante.mjs",
-        "cerca": "  const ripetuta = (v) => (v.gravita === \"grave\" || v.gravita === \"media\") && volte(v) >= INSISTENZA;",
-        "sostituisci": "  const ripetuta = (v) => false;"
+        "cerca": "    .filter(([, v]) => v.n >= 2 * soglia && v.scatto === scatto && v.gravita === \"media\")",
+        "sostituisci": "    .filter(() => false)"
       },
-      "verifica_comando": "node --test cervello/test/riparazione-r06-sorvegliante.test.mjs",
-      "nota_fix": "Oltre 3 ripetizioni la voce diventa una riga di riassunto che sale di gravità e nomina il comando; il cancello dello Stop continua a contare solo le gravi.",
-      "verificato_da": "collaudatore sonnet: mutante dichiarato rosso 4/5; soglia a 1, gravità non salita, ripetute non tolte dalle gravi: tutte rosse; variante scomoda (voce nuova + ripetuta) regge"
+      "verifica_comando": "node --test cervello/test/riparazione-r06-sorvegliante-stop.test.mjs",
+      "nota_fix": "La media ripetuta sale a grave anche nel dato: lo Stop la vede e il libro mastro scrive «blocca».",
+      "verificato_da": "revisore B (non costruttore): prova 5/5, rimessa regge, 11 file di prova accanto verdi (sorvegliante 144, cancello-stop 103, …); lo Stop vede la media a 6, non a 3-5; una media curata esce; le gravi come prima; «blocca» nel libro mastro dalla terza volta.",
+      "rimessa_primo_giro": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base 799218f^ --file cervello/sorvegliante.mjs --prove cervello/test/riparazione-r06-sorvegliante.test.mjs --comando \"node --test {prove}\" --json"
+      }
     },
     {
       "id": "R06-003",
       "chiave": "AR-746",
       "esito": "riparato",
-      "commit": "fb3d601c5",
+      "commit": "ae700334b",
+      "commit_della_voce": [
+        "fb3d601c5",
+        "04e193a0b",
+        "ae700334b"
+      ],
       "file_toccati": [
         "cervello/costo-ai.mjs",
         "cervello/metabolismo.mjs",
-        "cervello/costo-misurato-tetto.json"
-      ],
-      "prova_file": [
+        "cervello/costo-misurato-tetto.json",
         "cervello/test/riparazione-r06-costo-misurato.test.mjs"
       ],
-      "prova_comando": "node --test cervello/test/riparazione-r06-costo-misurato.test.mjs",
+      "prova_file": [
+        "cervello/test/riparazione-r06-tetto-finestra.test.mjs",
+        "cervello/test/riparazione-r06-costo-misurato.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r06-tetto-finestra.test.mjs cervello/test/riparazione-r06-costo-misurato.test.mjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "rimessa": {
         "esito": "regge",
         "uscita": 0,
-        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base fb3d601^ --file cervello/costo-ai.mjs,cervello/metabolismo.mjs,cervello/costo-misurato-tetto.json --prove cervello/test/riparazione-r06-costo-misurato.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base 04e193a0b^ --file cervello/costo-ai.mjs --prove cervello/test/riparazione-r06-tetto-finestra.test.mjs --comando \"node --test {prove}\" --json"
       },
       "copre_tutta_la_voce": true,
-      "cosa_ho_fatto": "Tetto nuovo cervello/costo-misurato-tetto.json (forma di attese-senza-fine, {tetto:100}). In costo-ai.mjs le funzioni pure quotaSenzaMisura, verdettoQuotaStimati e tettoCheScende (Math.min) più `--abbassa-tetto-misura`, che non alza mai; il verdetto finisce anche in costo-ai.json (misura_vera). Il metabolismo chiama la stessa funzione ed esce 1 sopra il tetto, 2 se il tetto manca, invece di stampare e basta.",
+      "numeri_scelti": {
+        "finestra_giorni": 7,
+        "perche_7": "una settimana intera: dentro ci stanno i giorni feriali e il fine settimana, che hanno giri diversi; un giorno solo portava il tetto a 0 con un run solo misurato",
+        "minimo_giri_finestra": 20,
+        "perche_20": "circa tre giri con un numero al giorno: sotto, un giro solo sposta la quota di cinque punti o più",
+        "tetto_al_giorno_peggiore": true,
+        "perche_peggiore": "il tetto deve reggere nel giorno normale peggiore; alla media, il prossimo giorno normale sopra la media sarebbe un rosso falso",
+        "minimo_giri_verdetto": 10,
+        "perche_10": "il giorno in corso si giudica solo da 10 giri che contano: sotto, un giro solo sposta la quota di più di dieci punti, e il primo giro stimato dell'01:00 dava 100% (rosso falso trovato dal revisore B)",
+        "giro_saltato": "solo token esattamente 0 (giro.sh registra così i giri saltati); un run senza nessun numero resta «senza misura», com'era"
+      },
+      "cosa_ho_fatto": "Parte che mancava (il tetto contava i giri saltati e scendeva su un giorno solo). quotaSenzaMisura esclude i giri saltati (token 0), come la copertura; un run senza numero resta senza misura. --abbassa-tetto-misura usa quotaPerAbbassare: 7 giorni con giri misurabili (oggi + storico_giorni[].copertura, campo nuovo scritto a fine giornata), almeno 20 giri, il tetto scende alla quota del giorno peggiore e mai su; sotto la finestra il tetto non si tocca. Il verdetto (anche quello del metabolismo, che chiama la stessa funzione) giudica il giorno solo da 10 giri: sotto è ⚪ «troppo presto», né rosso né verde. La prova esistente del primo giro ora porta una settimana di storico e giorni da 12 giri (dichiarato: il comportamento cambia per scelta della regia). metabolismo.mjs non toccato: eredita.",
       "mutante": {
         "file": "cervello/costo-ai.mjs",
-        "cerca": "  if (q.quota_pct > tetto) {",
-        "sostituisci": "  if (false) {"
+        "cerca": "  return { ...base, quota_pct: Math.max(...quote), motivo: null };",
+        "sostituisci": "  return { ...base, quota_pct: Math.min(...quote), motivo: null };"
       },
-      "verifica_comando": "node --test cervello/test/riparazione-r06-costo-misurato.test.mjs",
-      "nota_fix": "La quota di run senza misura vera ha un tetto che scende e non risale; sopra il tetto il metabolismo frena (uscita 1). Oggi il tetto è 100 perché 13 run su 13 sono stimati: scende col comando quando arriva la prima misura vera.",
-      "verificato_da": "collaudatore sonnet: mutante dichiarato rosso 2/7; uscita 1 sopra tetto e 2 senza tetto verificate mutando; ricontato 13/13 stimati. Nota: Math.min e la guardia del comando si coprono a vicenda (ognuna da sola resta verde, insieme rosse): debolezza minore della prova, non del codice"
+      "verifica_comando": "node --test cervello/test/riparazione-r06-tetto-finestra.test.mjs",
+      "nota_fix": "Tetto della quota senza misura sui giri che contano, abbassato su una settimana; verdetto del giorno da 10 giri.",
+      "verificato_da": "revisore B (non costruttore) sul primo giro (04e193a0b): parziale; il verdetto giudicava il giorno dal primo giro (rosso falso all'01:00) e un run senza numero veniva escluso. Curati in ae700334b. Il secondo giro NON è ricollaudato: lo fa K02 secondo. Prova rimessa contro 04e193a0b^: regge; 18 file di prova accanto verdi.",
+      "rimessa_primo_giro": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base fb3d601^ --file cervello/costo-ai.mjs,cervello/metabolismo.mjs,cervello/costo-misurato-tetto.json --prove cervello/test/riparazione-r06-costo-misurato.test.mjs --comando \"node --test {prove}\" --json"
+      }
     },
     {
       "id": "R06-004",
@@ -125,96 +162,163 @@
     {
       "id": "R06-005",
       "chiave": "AR-210",
-      "esito": "riparato",
-      "commit": "6825cd858",
+      "esito": "parziale",
+      "commit": "9ac2766cd",
+      "commit_della_voce": [
+        "6825cd858",
+        "6c45d670c",
+        "11206a1b5",
+        "c3d88ea05",
+        "9ac2766cd"
+      ],
       "file_toccati": [
         "cervello/autopilot.mjs",
         "cervello/porte-pubbliche.mjs"
       ],
       "prova_file": [
+        "cervello/test/riparazione-r06-oggetto-email.test.mjs",
         "cervello/test/riparazione-r06-onesta-porte.test.mjs"
       ],
-      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-onesta-porte.test.mjs",
+      "prova_comando": "node --test cervello/test/riparazione-r06-oggetto-email.test.mjs cervello/test/riparazione-r06-onesta-porte.test.mjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "rimessa": {
         "esito": "regge",
         "uscita": 0,
-        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base 8e49ca09e --file cervello/autopilot.mjs,cervello/porte-pubbliche.mjs --prove cervello/test/riparazione-r06-onesta-porte.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base c3d88ea05^ --file cervello/porte-pubbliche.mjs --prove cervello/test/riparazione-r06-oggetto-email.test.mjs --comando \"node --test {prove}\" --json"
       },
-      "copre_tutta_la_voce": true,
-      "cosa_ho_fatto": "(a) eseguiPublisher applica la guardia d onestà della porta prima di chiamare il publisher (il consenso è dichiarato nell elenco ma lo esegue ancora solo cancelloInvio, nel ramo live): se il testo viola, il publisher non parte e la voce va in coda col motivo. (b) cervello/porte-pubbliche.mjs (nuovo) è l'elenco unico delle porte verso il pubblico con le guardie richieste; `node cervello/porte-pubbliche.mjs` esce 1 se una porta ne è priva, e l'autopilota consulta davvero quell'elenco; se l'elenco non si carica blocca tutto. I commit 6c45d670c e 11206a1b5 sono della stessa voce (fail-closed e un testo d'errore tolto). onesta-check.mjs non toccato.",
+      "copre_tutta_la_voce": false,
+      "cosa_ho_fatto": "Parte nei miei file. La guardia d'onestà della porta controlla l'oggetto effettivo come lo calcola il publisher email (subject, e se manca il titolo): un titolo «Il 100% dei clienti… 3.000 ordini» col testo pulito ora si ferma. Solo per il canale email (correzione dopo il revisore B): sugli altri canali il titolo è un'etichetta interna che non esce, e controllarlo bloccava post per numeri che nel post non ci sono.",
+      "cosa_resta": "La seconda porta e l'elenco unico stanno in file non miei: cervello/esegui-azione.mjs manda email, Telegram, notifiche e n8n senza controllo d'onestà, e cervello/uscite-reali.json è un secondo elenco delle uscite accanto a cervello/porte-pubbliche.mjs. Diff esatta in serve_file_altrui. Insieme al punto 1, in cervello/porte-pubbliche.mjs (file di R06) va aggiunta in PORTE la riga { id: \"esegui-azione\", descrizione: \"l'esecutore delle azioni firmate (cervello/esegui-azione.mjs): email, Telegram, notifiche, n8n\", guardie: [\"onesta\", \"consenso\"] }: non l'ho aggiunta adesso perché da sola dichiarerebbe una guardia che non gira (e applicaGuardie su una porta sconosciuta chiude tutto, quindi senza la riga il punto 1 bloccherebbe ogni azione: vanno applicati insieme). L'unificazione vera in un elenco solo (porte-pubbliche.mjs che legge le porte da uscite-reali.json) si fa dopo, quando il campo «guardie» c'è nel json. Minore: i valori UTM, che conUtm aggiunge all'indirizzo, non passano dalla guardia.",
+      "serve_file_altrui": [
+        {
+          "file": "cervello/esegui-azione.mjs",
+          "modifica": "① dopo `import { consensoInvio } from \"./consenso-azione.mjs\";` (riga 20) aggiungere `import { applicaGuardie } from \"./porte-pubbliche.mjs\";`. ② `invioAutorizzato` (riga 72) diventa: `async function invioAutorizzato(canale, destinatario, contenuto = {}) {\\n  const g = applicaGuardie(\"esegui-azione\", { canale, ...contenuto });\\n  if (!g.ok) return { live: false, motivo: g.motivo };\\n  if (!LIVE) return { live: false, motivo: \"AZIONI_LIVE non attivo (DRY-RUN)\" };\\n  return consensoInvio({ azioneId: AZIONE_ID, canale, destinatario });\\n}`. ③ chiamate: riga 79 `invioAutorizzato(\"telegram\", TG_CHAT)` → `invioAutorizzato(\"telegram\", TG_CHAT, { testo })`; riga 88 `invioAutorizzato(\"email\", to)` → `invioAutorizzato(\"email\", to, { subject, testo: text })`; riga 97 `invioAutorizzato(\"notifica\", userId)` → `invioAutorizzato(\"notifica\", userId, { subject: title, testo: body })`; riga 108 `invioAutorizzato(\"n8n\", payload?.a || payload?.canale || \"\")` → `invioAutorizzato(\"n8n\", payload?.a || payload?.canale || \"\", { testo: typeof payload?.testo === \"string\" ? payload.testo : JSON.stringify(payload) })`. ④ nei quattro messaggi [DRY-RUN] sostituire `LIVE && !g.live` con `!g.live && (LIVE || /onestà/.test(g.motivo))`, così un blocco d'onestà si vede anche a vuoto. Va applicata insieme alla riga della porta «esegui-azione» in cervello/porte-pubbliche.mjs (vedi cosa_resta)."
+        },
+        {
+          "file": "cervello/uscite-reali.json",
+          "modifica": "nella voce con \"file\": \"cervello/esegui-azione.mjs\" aggiungere `\"porta\": \"esegui-azione\"` e `\"guardie\": [\"onesta\", \"consenso\"]`, e in \"nota\" aggiungere in fondo: \" Il testo passa anche dal controllo d'onestà della porta esegui-azione (cervello/porte-pubbliche.mjs).\" Così i due elenchi si nominano a vicenda invece di dire due cose diverse."
+        }
+      ],
       "mutante": {
-        "file": "cervello/autopilot.mjs",
-        "cerca": "  const g = applicaGuardie(\"autopilot-publisher\", voce);",
-        "sostituisci": "  const g = { ok: true };"
+        "file": "cervello/porte-pubbliche.mjs",
+        "cerca": "    const oggetto = voce?.subject || (email ? voce?.titolo : \"\");",
+        "sostituisci": "    const oggetto = voce?.subject;"
       },
-      "verifica_comando": "node cervello/porte-pubbliche.mjs && node --test cervello/test/riparazione-r06-onesta-porte.test.mjs",
-      "nota_fix": "Il controllo d'onestà è un passaggio obbligato dell'autopilota, e le porte verso il pubblico stanno in un elenco solo che fallisce se una porta è senza guardia. Limite: la porta pannello-mani è dichiarata ma la sua guardia la esegue mani.ts, che l'elenco non esegue.",
-      "verificato_da": "collaudatore sonnet del lotto 2, solo a vuoto: REGGE con riserva. Tutte le chiamate al publisher passano da eseguiPublisher (un solo pub( alla riga 254); un testo con «100» senza fonte va in coda col motivo; porte-pubbliche.mjs letto davvero ed esce 0 su 2 porte; mutante dichiarato, guardia tolta dall elenco e controllo che non blocca: rossi",
-      "nota": "Riserve del collaudo, tutte minori: «consenso» nell elenco è solo un nome, nessuna guardia eseguibile con quel nome; il controllo d onestà sull oggetto delle email non è provato; la mutazione che fa passare applicaGuardie di default (fail-closed, riga ~38) lascia la prova verde."
+      "verifica_comando": "node --test cervello/test/riparazione-r06-oggetto-email.test.mjs",
+      "nota_fix": "L'oggetto effettivo dell'email (subject o titolo) passa dalla guardia d'onestà.",
+      "verificato_da": "revisore B (non costruttore) sul primo giro (c3d88ea05): parziale, perché bloccava il titolo anche dove non esce (Facebook). Curato in 9ac2766cd. Il secondo giro NON è ricollaudato: lo fa K02 secondo. Prova rimessa contro c3d88ea05^: regge.",
+      "rimessa_primo_giro": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base 8e49ca09e --file cervello/autopilot.mjs,cervello/porte-pubbliche.mjs --prove cervello/test/riparazione-r06-onesta-porte.test.mjs --comando \"node --test {prove}\" --json"
+      }
     },
     {
       "id": "R06-006",
       "chiave": "AR-386",
       "esito": "riparato",
-      "commit": "c40606ebe",
+      "commit": "ea2dd49f9",
+      "commit_della_voce": [
+        "c40606ebe",
+        "22865624f",
+        "b30b7af8e",
+        "03cfcca46",
+        "ebeaabac5",
+        "ea2dd49f9"
+      ],
       "file_toccati": [
         "cervello/autopilot.mjs"
       ],
       "prova_file": [
-        "cervello/test/riparazione-r06-accodamento.test.mjs"
+        "cervello/test/riparazione-r06-accodamento-versione.test.mjs"
       ],
-      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-accodamento.test.mjs",
+      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-accodamento-versione.test.mjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "rimessa": {
         "esito": "regge",
         "uscita": 0,
-        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base c40606ebe^ --file cervello/autopilot.mjs --prove cervello/test/riparazione-r06-accodamento.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base 03cfcca46^ --file cervello/autopilot.mjs --prove cervello/test/riparazione-r06-accodamento-versione.test.mjs --comando \"node --test {prove}\" --json"
       },
       "copre_tutta_la_voce": true,
-      "cosa_ho_fatto": "Una voce non verde si accoda sempre, anche a vuoto; è marcata accodata nel calendario (scrittura atomica) e al secondo passaggio non si riscrive; il riepilogo separa da accodare, accodate ora e già in coda. I due commit dopo (22865624f, b30b7af8e) toccano solo la prova. Le righe che le mutazioni dei due difetti già chiusi cercano in autopilot.mjs sono rimaste identiche, e applicandole il-semaforo-che-lascia-passare.test.mjs diventa rosso. Tutte le prove a vuoto: env -i, AUTOPILOT_LIVE mai impostato, publisher finto, file temporanei, nessuna rete.",
+      "cosa_ho_fatto": "Secondo giro (rompeva altro: il marchio «accodata» non lo azzerava nessuno e il salto veniva prima del colore). Il marchio porta l'impronta della versione (canale, destinatario, data, titolo, oggetto, testo, UTM, immagine) e il motivo (colore o onestà). Si salta solo con la stessa impronta E (accodata dall'onestà, oppure colore effettivo ancora non verde): una voce accodata a vuoto e poi portata a verde esce; una voce bocciata dall'onestà e poi corretta esce; una voce identica non si riaccoda. Il colore NON sta nell'impronta (correzione dopo il revisore A): il colore effettivo dell'email dipende da EMAIL_TEST_TO e dava card ripetute fra macchine diverse, e un cambio di colore che lascia la voce non verde dava una card doppia. La card di una versione nuova dice quale versione sostituisce. Le righe cercate dalle mutazioni di AR-072/AR-076 sono identiche (la nota della versione vecchia passa da una variabile del ciclo, non dalla chiamata).",
       "mutante": {
         "file": "cervello/autopilot.mjs",
-        "cerca": "    if (!LIVE && effettivo !== \"🟢\") { accodaNonVerde(); continue; }",
-        "sostituisci": "    if (false) { accodaNonVerde(); continue; }"
+        "cerca": "    if (accodataQuestaVersione(voce, effettivo)) { giaInCoda++; continue; }",
+        "sostituisci": "    if (voce.accodata) { giaInCoda++; continue; }"
       },
-      "verifica_comando": "node --test cervello/test/riparazione-r06-accodamento.test.mjs",
-      "nota_fix": "L'accodamento dei non verdi non dipende più da LIVE; solo la pubblicazione ne dipende.",
-      "verificato_da": "collaudatore sonnet del lotto 2 (non costruttore), solo a vuoto: mutante dichiarato rosso; altre 3 mutazioni (non marcare accodata, togliere il salto «già in coda», togliere il salvataggio) rosse; nessun invio parte a vuoto, la voce si accoda una volta sola"
+      "verifica_comando": "node --test cervello/test/riparazione-r06-accodamento-versione.test.mjs",
+      "nota_fix": "Marchio «accodata» legato all'impronta della versione; colore effettivo guardato prima del salto.",
+      "verificato_da": "revisore A (non costruttore) sul primo giro (03cfcca46): parziale con quattro difetti, cioè impronta che cambia con EMAIL_TEST_TO, card vecchia che resta in coda, card doppia per un cambio di colore solo dichiarato, to/utm/data fuori dall'impronta. Curati in ebeaabac5 + ea2dd49f9, tranne la card vecchia, che resta perché la coda si appende e non si cancella (la nuova dice quale sostituisce). Il secondo giro NON è ricollaudato da un revisore: il revisore C è stato fermato dalla regia, il giudizio lo dà K02 secondo. Prova rimessa contro 03cfcca46^ e contro il primo giro: regge.",
+      "rimessa_primo_giro": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base c40606ebe^ --file cervello/autopilot.mjs --prove cervello/test/riparazione-r06-accodamento.test.mjs --comando \"node --test {prove}\" --json"
+      }
     },
     {
       "id": "R06-007",
       "chiave": "AR-398",
       "esito": "parziale",
-      "commit": "8e49ca09e",
+      "commit": "4bea5d115",
+      "commit_della_voce": [
+        "8e49ca09e",
+        "e018dd7a7",
+        "51d67c552",
+        "4bea5d115"
+      ],
       "file_toccati": [
         "cervello/autopilot.mjs",
-        "cervello/publishers/_comune.mjs"
-      ],
-      "prova_file": [
+        "cervello/publishers/_comune.mjs",
         "cervello/test/riparazione-r06-salvataggio.test.mjs"
       ],
-      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-salvataggio.test.mjs",
+      "prova_file": [
+        "cervello/test/riparazione-r06-in-invio.test.mjs",
+        "cervello/test/riparazione-r06-salvataggio.test.mjs"
+      ],
+      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-in-invio.test.mjs cervello/test/riparazione-r06-salvataggio.test.mjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "rimessa": {
         "esito": "regge",
         "uscita": 0,
-        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base 8e49ca09e^ --file cervello/autopilot.mjs,cervello/publishers/_comune.mjs --prove cervello/test/riparazione-r06-salvataggio.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base e018dd7a7^ --file cervello/autopilot.mjs --prove cervello/test/riparazione-r06-in-invio.test.mjs --comando \"node --test {prove}\" --json"
       },
       "copre_tutta_la_voce": false,
-      "cosa_ho_fatto": "Il calendario si salva subito dopo ogni invio riuscito (file temporaneo + rename); ogni chiamata al publisher è in try/catch con esito errore; il fetch condiviso ha un timeout con AbortSignal; il giro prende un lock di file (<calendario>.lock, ripreso se il processo è morto). Se un invio riesce ma il calendario non si salva, il giro si ferma per non rimandarlo. Prove solo a vuoto.",
+      "cosa_ho_fatto": "Parte nei miei file. ① Segno «in invio» salvato sul disco PRIMA del publisher (solo quando parte davvero, e solo dopo che l'onestà l'ha lasciata passare): dopo un crash fra il segno e il publisher, o un esito che non si salva, la voce non riparte; al giro dopo va a Nicola come ESITO INCERTO, una volta sola (prima si salva lo stato «incerto», poi si scrive l'avviso). Un errore del publisher dopo il segno è esito incerto (un timeout può arrivare quando il server ha già accettato); un esito senza invio rimette la voce. La frase «mi fermo per non rimandarla» ora è vera. ② Lock nato già pieno (temporaneo + link): un lock vuoto e giovane si rispetta, non si legge pid 0. ③ Pid riusato riconosciuto dall'ora di avvio vera del processo (/proc/<pid>/stat + btime) confrontata con l'ora del lock: un giro vivo e lento non si deruba mai (la regola delle due ore resta solo senza /proc). ④ prendiLock torna un gettone: rilasciaLock toglie solo il proprio lock, e prima di ogni invio il giro controlla che il lock sia ancora suo (se no si ferma) e rilegge la voce dal disco (se non è più «programmato» la salta). ⑤ Furto di un lock morto uno alla volta (file .furto in esclusiva). ⑥ _comune.mjs: corretto il commento che diceva «non è partito» per un timeout. La prova del primo giro (salvataggio) ora si aspetta «incerto» invece del riprovo automatico: scelta approvata dalla regia («meglio una voce a Nicola come esito incerto che un post doppio»).",
+      "cosa_resta": "File non mio: .gitignore (serve_file_altrui). Minore, dal lato sicuro: un invio fermato dalla pausa dentro postJSON (bloccato:true) i publisher lo trasformano in «errore», e l'autopilota lo segna incerto: Nicola riceve un dubbio che non serviva (servirebbe che i publisher, non miei, passino `bloccato`). AUTOPILOT_LIVE resta spento: tutto provato solo a vuoto con publisher finti.",
+      "serve_file_altrui": [
+        {
+          "file": ".gitignore",
+          "modifica": "aggiungere in fondo:\\n# Autopilota: lock, furto del lock e scritture temporanee del calendario (R06-007).\\ncervello/calendario-editoriale.json.lock\\ncervello/calendario-editoriale.json.lock.furto\\ncervello/calendario-editoriale.json*.tmp"
+        }
+      ],
       "mutante": {
         "file": "cervello/autopilot.mjs",
-        "cerca": "      if (!salvaCalendario([voce], calendario)) {",
-        "sostituisci": "      if (false) {"
+        "cerca": "      voce.stato = \"in_invio\";",
+        "sostituisci": "      voce.stato = statoPrima;"
       },
-      "verifica_comando": "node --test cervello/test/riparazione-r06-salvataggio.test.mjs",
-      "nota_fix": "Lo stato pubblicato si salva sul disco voce per voce, con un lock e un timeout: un'interruzione a metà non rimanda i contenuti già usciti.",
-      "verificato_da": "collaudatore sonnet del lotto 2, solo a vuoto: DUBBIO. Reggono lock di processo vivo, lock morto ripreso, errore del publisher come esito, timeout; mutante dichiarato, fetch senza segnale e controllo del pid vivo tolto sono rossi. Restano i punti di cosa_resta",
-      "cosa_resta": "Il collaudo indipendente dà DUBBIO, quindi parziale. ① La prova non dimostra l atomicità: sostituire il rename con una scrittura diretta la lascia verde. ② Se il processo muore fra l invio e il salvataggio non c è un segno «sto inviando», e al giro dopo quella voce si ripubblica (una sola, non più tutte). ③ Se il timeout scatta dopo che il server ha accettato il POST, l esito è «errore» e il giro dopo reinvia: possibile doppio post in LIVE. ④ Corsa sul lock morto (autopilot.mjs ~221-241): due processi che lo riprendono insieme possono entrare tutti e due. Oggi AUTOPILOT_LIVE è spento, quindi niente di questo esce in pubblico; va chiuso PRIMA di accenderlo, come chiede la scheda."
+      "mutanti_altri": [
+        {
+          "file": "cervello/autopilot.mjs",
+          "cerca": "      if (!lockMio()) {",
+          "sostituisci": "      if (false) {"
+        },
+        {
+          "file": "cervello/autopilot.mjs",
+          "cerca": "  if (!lockAncoraMio(percorso, gettone)) return false;",
+          "sostituisci": ""
+        }
+      ],
+      "verifica_comando": "node --test cervello/test/riparazione-r06-in-invio.test.mjs",
+      "nota_fix": "Segno «in invio» prima del publisher, esito incerto a Nicola, lock col gettone e pid riusato letto da /proc.",
+      "verificato_da": "revisore B (non costruttore) sul primo giro (e018dd7a7): parziale con un difetto GRAVE (lock rubato a un pid vivo dopo due ore → post doppio, e rilasciaLock che cancellava il lock del ladro), più l'avviso incerto ripetuto e l'onestà dopo il segno. Curati in 51d67c552 + 4bea5d115 (prova del giro derubato e del lock passato di mano). Il secondo giro NON è ricollaudato: lo fa K02 secondo. Prova rimessa contro e018dd7a7^ e contro il primo giro: regge; mutazioni del lock e del segno rosse.",
+      "rimessa_primo_giro": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base 8e49ca09e^ --file cervello/autopilot.mjs,cervello/publishers/_comune.mjs --prove cervello/test/riparazione-r06-salvataggio.test.mjs --comando \"node --test {prove}\" --json"
+      }
     },
     {
       "id": "R06-008",
@@ -318,63 +422,78 @@
       "id": "R06-011",
       "chiave": "AR-735",
       "esito": "riparato",
-      "commit": "14d5856b7",
+      "commit": "83dadcc9b",
+      "commit_della_voce": [
+        "14d5856b7",
+        "33cce6664",
+        "83dadcc9b"
+      ],
       "file_toccati": [
         "pannello/src/app/page.tsx",
-        "pannello/src/lib/pallino-e-precarico.ts"
+        "pannello/src/lib/pallino-e-precarico.ts",
+        "cervello/test/riparazione-r06-pallino.test.mjs",
+        "cervello/test/riparazione-r06-precarico.test.mjs"
       ],
       "prova_file": [
-        "cervello/test/riparazione-r06-pallino.test.mjs"
+        "cervello/test/riparazione-r06-pallino-letta.test.mjs"
       ],
-      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-pallino.test.mjs",
+      "prova_comando": "node --test cervello/test/riparazione-r06-pallino-letta.test.mjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "rimessa": {
         "esito": "regge",
         "uscita": 0,
-        "comando": "env -i PATH=$PATH HOME=$HOME timeout 110 node cervello/prova-rimessa.mjs --repo . --base 14d5856b7^ --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-pallino.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base 33cce6664^ --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-pallino-letta.test.mjs --comando \"node --test {prove}\" --json"
       },
       "copre_tutta_la_voce": true,
-      "cosa_ho_fatto": "esitoPallino pura (pannello/src/lib/pallino-e-precarico.ts, nuovo) con tre esiti: letta, non-letta, non-so, e riceve incompleto; haRispostaNonLetta in page.tsx la chiama con threadConvDiLista(...).incompleto; a schermo non-so è un pallino al 30%. La prova esegue il chiamante estratto da page.tsx. testi-elenco.ts solo letto. Typecheck del Pannello non lanciato: manca node_modules.",
+      "cosa_ho_fatto": "Secondo giro (rompeva altro: un lavoro chiuso con risposta vuota teneva acceso per sempre il pallino «Sto ancora leggendo i testi»). Il precarico tiene in uno stato React (testiTornati) gli id riletti e tornati GIÀ CHIUSI (fatto, errore, annullato): per il pallino una risposta vuota di un lavoro chiuso è letta (incompletoDopoLettura). Una riga tornata mentre il lavoro era ancora aperto non conta (correzione dopo il revisore A: poteva chiudersi dopo con una risposta che il poll leggero non porta). I due conteggi «… messaggi» usano la stessa regola, così riga e pallino non si contraddicono. testi-elenco.ts e recupero-thread.ts non toccati. Le due prove esistenti di R06 che estraggono page.tsx hanno solo aiutanti in più, nessuna asserzione cambiata. Typecheck del Pannello verde.",
       "mutante": {
-        "file": "pannello/src/app/page.tsx",
-        "cerca": "    incompleto: threadConvDiLista(c, gruppo).incompleto,",
-        "sostituisci": "    incompleto: false,"
+        "file": "pannello/src/lib/pallino-e-precarico.ts",
+        "cerca": "    .filter((r) => CHIUSI.has(String(r?.stato ?? \"\")))",
+        "sostituisci": "    .filter(() => true)"
       },
-      "verifica_comando": "node --test cervello/test/riparazione-r06-pallino.test.mjs",
-      "nota_fix": "Il pallino della risposta ha un terzo stato, «non lo so», quando le righe del thread non sono ancora tornate.",
-      "verificato_da": "collaudatore sonnet del lotto 2: decisione equivalente al vecchio ramo per ramo più «non-so»; i 2 chiamanti di haRispostaNonLetta (righe ~3650 e ~3835) confrontano con === e non per verità; sei mutazioni rosse; tipi guardati a occhio, typecheck non lanciato"
+      "verifica_comando": "node --test cervello/test/riparazione-r06-pallino-letta.test.mjs",
+      "nota_fix": "Una riga riletta e tornata chiusa e vuota conta come letta per il pallino e per il conteggio.",
+      "verificato_da": "revisore A (non costruttore) sul primo giro (33cce6664): parziale; «tornato» contava per id (un lavoro riletto aperto e chiuso dopo spegneva il pallino) e il conteggio contraddiceva il pallino. Curati in 83dadcc9b. Resta noto: il tetto di 40 righe di recupero-thread.ts, file non mio. Il secondo giro NON è ricollaudato: lo fa K02 secondo. Prova rimessa contro 33cce6664^: regge; typecheck del Pannello verde.",
+      "rimessa_primo_giro": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 110 node cervello/prova-rimessa.mjs --repo . --base 14d5856b7^ --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-pallino.test.mjs --comando \"node --test {prove}\" --json"
+      }
     },
     {
       "id": "R06-012",
       "chiave": "AR-736",
       "esito": "riparato",
-      "commit": "96453f11b",
+      "commit": "88e79be7c",
+      "commit_della_voce": [
+        "96453f11b",
+        "88e79be7c"
+      ],
       "file_toccati": [
         "pannello/src/app/page.tsx",
         "pannello/src/lib/pallino-e-precarico.ts"
       ],
       "prova_file": [
-        "cervello/test/riparazione-r06-precarico.test.mjs"
+        "pannello/tsconfig.json"
       ],
-      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-precarico.test.mjs",
+      "prova_comando": "npx --prefix pannello tsc --noEmit --project pannello/tsconfig.json",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "rimessa": {
         "esito": "regge",
         "uscita": 0,
-        "comando": "env -i PATH=$PATH HOME=$HOME timeout 110 node cervello/prova-rimessa.mjs --repo . --base 96453f11b^ --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-precarico.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base 88e79be7c^ --file pannello/src/lib/pallino-e-precarico.ts --prove pannello/tsconfig.json --comando \"npx --prefix pannello tsc --noEmit --project {prove} || node -e \\\"require('assert').fail('typecheck del Pannello rosso')\\\"\" --json"
       },
       "copre_tutta_la_voce": true,
-      "cosa_ho_fatto": "idsDaRimettereInGioco(chiesti, tornate) pura rimette in gioco solo gli id non arrivati affatto, non quelli arrivati vuoti; precaricaTestiDelleChat la usa al posto del tutti-o-nessuno, con un try/catch attorno alla lettura (un errore di rete rimette in gioco tutti). Prova: chiesti 10, tornati 8 di cui uno vuoto → rimessi i 2 mancanti. Typecheck del Pannello non lanciato: manca node_modules.",
-      "mutante": {
-        "file": "pannello/src/app/page.tsx",
-        "cerca": "    idsDaRimettereInGioco(ids, dettagli).forEach((id) => testiChiestiRef.current.delete(id));",
-        "sostituisci": "    if (dettagli.length === 0) ids.forEach((id) => testiChiestiRef.current.delete(id));"
-      },
-      "verifica_comando": "node --test cervello/test/riparazione-r06-precarico.test.mjs",
-      "nota_fix": "Una riga chiesta al precarico e non tornata si richiede al giro dopo; una arrivata vuota no.",
-      "verificato_da": "collaudatore sonnet del lotto 2: mutante dichiarato, catch tolto e filtro invertito rossi; id arrivati vuoti non si ritentano, id non arrivati sì, errore di rete rimette tutti"
+      "cosa_ho_fatto": "Secondo giro (rompeva il typecheck). idsDaRimettereInGioco accetta Array<{ id?: string }> e salta le righe senza id: page.tsx:2952 passa LavoroThread[] e con strict era TS2345. La prova è il typecheck del Pannello, quello che la CI già lancia: rosso alla base (TS2345 page.tsx:2952), verde con la cura. Il `|| node -e assert.fail` nella prova rimessa serve solo a far riconoscere il rosso del tsc come comportamento. Nessuna prova in cervello/test che chiami tsc (la CI del cervello non ha node_modules del Pannello).",
+      "verificato_da": "revisore A (non costruttore): typecheck verde sulla punta e su 88e79be7c, rosso sul commit prima; rimessa la sola firma sulla punta → TS2345 di nuovo; con id veri il risultato è identico a prima, quindi il precarico non cambia.",
+      "nota_fix": "Il tipo del parametro ammette l'id facoltativo dei dettagli; gli id mancanti non contano come arrivati.",
+      "rimessa_primo_giro": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 110 node cervello/prova-rimessa.mjs --repo . --base 96453f11b^ --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-precarico.test.mjs --comando \"node --test {prove}\" --json"
+      }
     }
   ],
   "nuovi_difetti_visti": [
@@ -440,13 +559,43 @@
       "severita": "minore",
       "file": "cervello/allocazione-check.mjs (destinazioneDi)",
       "descrizione": "La cartella .riparazione/ non è nella mappa: il commit del referto porta i non classificati a 14 contro un tetto di 13 e cervello/test/quota-che-non-vede-i-quaderni.test.mjs diventa rosso. Capita a ogni riparatore della macchina che committa il referto. Cura: classificare .riparazione/ come macchina in destinazioneDi."
+    },
+    {
+      "titolo": "Una card dell'autopilota resta da firmare anche quando la voce è cambiata o è già uscita",
+      "dimensione": "robustezza-errori",
+      "severita": "minore",
+      "file": "cervello/autopilot.mjs:168",
+      "descrizione": "La coda AZIONI-IN-ATTESA si appende e basta: quando una voce cambia versione la card nuova dice quale sostituisce, ma la vecchia resta; quando una gialla diventa verde ed esce in LIVE, la card gialla resta in attesa. Non c'è doppio invio (nessuno esegue il testo dei blocchi), ma Nicola vede card superate. Serve un modo di archiviare la card, non di cancellarla."
+    },
+    {
+      "titolo": "Il pallino può dire «letta» se una chat ha più di 40 righe da rileggere",
+      "dimensione": "robustezza-errori",
+      "severita": "minore",
+      "file": "pannello/src/lib/recupero-thread.ts:72",
+      "descrizione": "idsDaRileggerePerThread si ferma a 40 id (MAX_RILETTURE): se 40 tornano chiusi e vuoti e altri 5 non sono mai stati chiesti, incompletoDopoLettura non li vede. Teorico."
+    },
+    {
+      "titolo": "Un invio fermato dalla pausa diventa «esito incerto» a Nicola",
+      "dimensione": "robustezza-errori",
+      "severita": "minore",
+      "file": "cervello/publishers/telegram.mjs:45",
+      "descrizione": "postJSON torna bloccato:true quando la pausa è attiva o Supabase non risponde, ma i publisher lo trasformano in «errore» e l'autopilota lo segna incerto. Dal lato sicuro (nessun post doppio), ma è un dubbio falso: servirebbe che i publisher passino `bloccato`."
+    },
+    {
+      "titolo": "L'avviso del sorvegliante non dice che una media ripetuta sei volte ferma lo Stop",
+      "dimensione": "onesta-dei-messaggi",
+      "severita": "minore",
+      "file": "cervello/sorvegliante.mjs:1538",
+      "descrizione": "La busta dice «lo Stop la conta» solo per le gravi; dopo R06-002 anche una media vista sei volte arriva allo Stop."
     }
   ],
   "domande_per_nicola": [],
   "conto": {
     "agenti": 4,
     "nota": "lotto 1 modello grande (310k token); lotto 2 sonnet (185k); collaudo lotto 1 sonnet (86k); collaudo lotto 2 sonnet (88k). R06-008 applicata e tolta a mano dal capo squadra. Il costo in dollari lo legge la regia. costo_usd letto con get_session senza id alle 15:04: 21,84 $ su 25 (87%), oltre il 70%: consegno adesso.",
-    "subagenti": 4
+    "subagenti": 4,
+    "agenti_secondo_giro": 3,
+    "nota_secondo_giro": "R06 secondo: 3 subagenti su 3 (revisore A: 3 voci; revisore B: 4 voci; revisore C sulle 5 correzioni, fermato dalla regia sesta perché bloccato su un permesso che nessuno poteva dare). Nessun subagente ha costruito: le sette voci le ho riparate io."
   },
   "per_la_regia": [
     {
@@ -474,7 +623,25 @@
     },
     {
       "cosa": "classificare .riparazione/ come macchina in cervello/allocazione-check.mjs (destinazioneDi): senza, il commit di ogni referto porta i non classificati a 14 contro il tetto di 13 e cervello/test/quota-che-non-vede-i-quaderni.test.mjs diventa rosso nel cancello. File non mio."
+    },
+    {
+      "cosa": "secondo giro R06: tre modifiche a file non miei (serve_file_altrui) da applicare all'unione",
+      "voci": {
+        "R06-005": [
+          "cervello/esegui-azione.mjs",
+          "cervello/uscite-reali.json",
+          "+ la riga della porta «esegui-azione» in cervello/porte-pubbliche.mjs, insieme"
+        ],
+        "R06-007": [
+          ".gitignore"
+        ]
+      }
+    },
+    {
+      "cosa": "mutazioni del secondo giro da aggiungere a cervello/mutanti.json (campo mutante di ogni voce; R06-007 anche mutanti_altri). Verificate rosse sul codice finale; R06-012 non ha mutazione eseguibile con node --test (la sua prova è il typecheck)."
     }
   ],
-  "costo_usd": 21.84
+  "costo_usd": 21.84,
+  "costo_usd_secondo": 26.19,
+  "costo_nota_secondo": "usage.cost_usd di get_session senza id, letto alle 16:18: 26,19 $ (oltre il 70% del tetto di 35 $): consegno come chiesto dalla regia sesta."
 }
