@@ -13,12 +13,14 @@ senior: partner-management
 - **In corso:** niente.
 - **Tocca a te:** leggi «Cosa cambia per MyCity». La mossa 2 (accordo di una pagina con scattiDG) e la consulenza legale di poche ore sono le due cose da decidere per prime.
 
+**Cosa non ho verificato:** quasi tutto viene da riassunti di ricerca, e solo la guida Stripe è stata scaricata intera. I dettagli sono in fondo, nella sezione omonima.
+
 ## In parole semplici
 MyCity non ha dipendenti e non li avrà mai. Online fa tutto la macchina. Nel mondo fisico lavorano i partner: oggi scattiDG per foto e video, domani un'azienda di consegne con i suoi rider.
 
 Un partner è l'unica mano di MyCity fuori dallo schermo. Se lavora male, il cliente vede MyCity che lavora male.
 
-Ho studiato tre cose: i contratti di servizio delle aziende grandi, il controllo di un fornitore senza dirigerne le persone, e le flotte di consegna esterne.
+Ho studiato tre cose: i contratti di servizio delle aziende grandi, il controllo di un fornitore senza dirigerne le persone, e come le piattaforme affidano le consegne ad altri.
 
 La cosa più utile in pratica: **paghi e misuri l'esito che vede il cliente, mai le ore o i metodi di chi lavora**. Così la macchina controlla con numeri. E non rischia di comportarsi da datore di lavoro, che è un rischio vero anche per la legge.
 
@@ -47,7 +49,7 @@ La cosa più utile in pratica: **paghi e misuri l'esito che vede il cliente, mai
 - **Il contratto standard del fornitore protegge il fornitore.** Si parte da quello, ma si negozia. Da: UpCounsel e altre guide. **Opinione.** Per MyCity oggi i due partner sono piccoli, quindi la leva è bassa. Le clausole vanno lette lo stesso.
 
 ### 2. Come si controlla senza dirigere le persone del partner
-- **Tu decidi il «cosa», il partner decide il «come».** È la prima regola del Vested Outsourcing: concentrati su quello che vuoi ottenere, non su come si fa. Il partner è pagato in base al risultato, non alle ore. Da: Vitasek. **Opinione, con evidenza degli autori.** **Per MyCity:** a scattiDG diciamo «dieci foto del banco e un video da 30 secondi, consegnati entro 5 giorni dallo scatto, usabili sui social del negozio». Non diciamo «arrivate alle 9, usate questa luce».
+- **Tu decidi il «cosa», il partner decide il «come».** È la prima regola del Vested Outsourcing: concentrati su quello che vuoi ottenere, non su come si fa. Il partner è pagato in base al risultato, non alle ore. Da: Vitasek. **Opinione, con evidenza degli autori.** **Per MyCity:** a scattiDG chiediamo «dieci foto del banco e un video da 30 secondi». Devono arrivare entro 5 giorni dallo scatto ed essere usabili sui social del negozio. Non diciamo «arrivate alle 9, usate questa luce».
 - **Qui c'è anche un motivo legale, non solo di metodo.** In Italia un appalto di servizi è «genuino» se l'appaltatore ha una vera organizzazione d'impresa. Deve decidere lui come lavorano i suoi. Se il committente dirige di fatto le persone dell'appaltatore, il contratto può essere riqualificato come somministrazione illecita di manodopera. Le conseguenze sono economiche e, nei casi gravi, penali (art. 29 D.Lgs. 276/2003 e art. 38 bis D.Lgs. 81/2015). Esiste anche l'etero-organizzazione dell'art. 2 D.Lgs. 81/2015, per le collaborazioni organizzate dal committente. Da: diritto.it, Ipsoa, dottrina (ho letto riassunti). **Opinione di commentatori. Non ho il testo ufficiale né una consulenza.** **Per MyCity (importante):** la macchina non deve mandare ordini diretti ai singoli rider. Non deve dire a un fotografo come inquadrare. Scrivi al referente del partner, sul risultato. Da far vedere a un legale prima di firmare il contratto di consegne.
 - **Controlla il prodotto, non le persone.** Tre livelli di controllo, da guide di agenzie che rivendono lavoro altrui: il lavoro consegnato, il sistema con cui lavora, il rischio per il cliente. È un'opinione di operatori. Prendila come buon metodo, non come legge. **Esempio:** per le foto controlla le immagini prima che arrivino al negozio. Lo facciamo noi, in anteprima. Per le consegne conta gli ordini arrivati in tempo.
 - **Regole di revisione scritte.** Scrivi quanti giri di correzioni sono compresi. Scrivi anche cosa è una correzione, cioè un errore del partner. E cosa è un cambio di idea, cioè un nuovo lavoro. Senza questa distinzione nascono le liti. Da: guide sulle agenzie white label. **Opinione.**
@@ -59,8 +61,8 @@ La cosa più utile in pratica: **paghi e misuri l'esito che vede il cliente, mai
 - **Per MyCity:** le foto sono un acquisto «di leva» se a Piacenza ci sono altri fotografi. Diventano un collo di bottiglia se solo scattiDG conosce il formato richiesto. La **consegna** è strategica: senza consegne non incassa nessun ordine. Per i colli di bottiglia la regola è avere un secondo partner già qualificato, anche se non lo si usa.
 - **Perché serve la regola del piano B.** Una guida sul white label elenca tra i rischi «dipendenza da un solo fornitore» e «fornitore che sparisce». **Opinione di operatori.**
 
-### 4. Come lavorano le piattaforme di consegna con flotte esterne
-- **Glovo (3PL):** affida consegne a imprese esterne con bici elettriche, pagate un importo fisso per ordine. Le penali per consegne mancate valgono per tutta la flotta. Secondo le sue pagine di aiuto, la piattaforma non distingue il corriere 3PL dall'indipendente. I clienti valutano partner e corriere. **Fonte: pagine aziendali, quindi non verificate da terzi.**
+### 4. Glovo, Just Eat e Amazon: chi consegna per loro
+- **Glovo, il modello 3PL:** dà le consegne a imprese esterne con bici elettriche. Ogni impresa riceve un importo fisso per ordine. Le penali per consegne mancate valgono per tutta la flotta. Secondo le sue pagine di aiuto, la piattaforma non distingue il corriere 3PL dall'indipendente. I clienti valutano partner e corriere. **Fonte: pagine aziendali, quindi non verificate da terzi.**
 - **Just Eat Takeaway (JET Go):** mix di corrieri dipendenti, autonomi e, in misura variabile per Paese, di terzi. Dichiara consegna confermata via API e il 98% di affidabilità. **Cifra di marketing, non verificata.**
 - **Amazon (Delivery Service Partner):** imprese piccole gestiscono la flotta. Ogni impresa è valutata su consegne completate, sicurezza e giudizi dei clienti. Il punteggio decide l'accesso ai percorsi migliori. Gli autisti denunciano controlli automatici ingiusti (telecamere) e giudizi dei clienti falsati da pregiudizi. **Dettagli da consulenti e giornalisti, non da Amazon.** **Lezione per noi:** un punteggio che il partner vede e che sposta lavoro futuro funziona. Un controllo troppo invasivo però logora il rapporto. E fa nascere proprio il rischio legale del punto 2.
 - **Cosa misurano tutti:** consegna riuscita al primo tentativo (le guide indicano oltre il 95% come eccellente, da venditori di software). Puntualità: 98% o più, mentre sotto il 95% si sentono assistenza e recensioni. Danni e resi. Costo per consegna. Si guarda a settimana, così si corregge nello stesso ciclo. **Cifre di blog di venditori: indicative.** Una guida avverte di misurare la puntualità contro la promessa fatta al cliente, non contro lo SLA del corriere. È la stessa idea del punto 1.
@@ -165,7 +167,7 @@ In ordine di quanto presto si vede in cassa.
 
 ## Fonti
 Legenda: LETTA DAVVERO = pagina scaricata con curl e letta. "Solo risultati di ricerca" = ne ho visto il riassunto nei risultati del motore, non la pagina. Sono 21 voci e solo la n. 1 (Stripe) è letta davvero.
-1. Stripe, Build a marketplace: https://docs.stripe.com/connect/marketplace (LETTA DAVVERO con curl, 28/11/2026)
+1. Stripe, guida marketplace: https://docs.stripe.com/connect/marketplace (LETTA DAVVERO con curl, 28/11/2026)
 2. Google SRE book, cap. 4 Service Level Objectives: https://sre.google/sre-book/service-level-objectives (solo risultati di ricerca, non letta)
 3. Google SRE workbook, Implementing SLOs: https://sre.google/workbook/implementing-slos/ (solo risultati di ricerca, non letta)
 4. Google, whitepaper SRE e IT operations: https://services.google.com/fh/files/misc/sre-it-operations-whitepaper.pdf (solo risultati di ricerca, non letta)
@@ -183,12 +185,11 @@ Legenda: LETTA DAVVERO = pagina scaricata con curl e letta. "Solo risultati di r
 16. Stuart, outsourcing delivery: https://blog.stuart.com/en/last-mile-delivery/food-delivery-pros-cons-outsourcing; The Grocer: https://thegrocer.co.uk/analysis-and-features/are-delivery-apps-harming-both-riders-and-retailers/690012.article (solo risultati di ricerca, non letta)
 17. CNBC, Amazon Mentor app: https://www.cnbc.com/2021/02/12/amazon-mentor-app-tracks-and-disciplines-delivery-drivers.html (solo risultati di ricerca, non letta)
 18. Guide KPI consegne (nShift, Locus, Routific): https://nshift.com/blog/delivery-kpis, https://www.routific.com/blog/last-mile-delivery-metrics (solo risultati di ricerca, non letta)
-19. Contratti fotografici:
+19. Contratti fotografici (solo risultati di ricerca, non letta):
     - https://www.ppa.com/articles/updated-protect-your-photography-business-with-ppas-contract-templates
     - https://legalzoom.com/articles/14-things-to-include-in-your-photography-contract
     - https://www.sprintlaw.co.uk/articles/photography-contract-key-clauses-templates-and-legal-tips
-    (solo risultati di ricerca, non letta)
-20. White label e agenzie: https://www.prosemedia.com/blog/white-label-agency-process-qa-slas, https://www.dashclicks.com/blog/how-to-audit-white-label-seo-partner-work-without-micromanaging (solo risultati di ricerca, non letta)
+20. Agenzie white label: https://www.prosemedia.com/blog/white-label-agency-process-qa-slas, https://www.dashclicks.com/blog/how-to-audit-white-label-seo-partner-work-without-micromanaging (solo risultati di ricerca, non letta)
 21. Diritto italiano:
     - L. 192/1998: https://www.bosettiegatti.eu/INFO/norme/statali/1998_0192.htm
     - https://www.diritto.it/appalto-di-servizi-illecito-se-mancano-autonomia-e-risultato/

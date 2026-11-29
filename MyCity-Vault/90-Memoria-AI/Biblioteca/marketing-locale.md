@@ -9,14 +9,14 @@ senior: marketing
 **In due righe:** come parte un marketplace senza negozi né clienti, come far trovare una bottega su Google e come funziona il passaparola nei gruppi di quartiere. Ogni idea dice se viene da una fonte letta o solo da una ricerca web.
 
 ## Il punto adesso
-- **Fatto:** lo scaffale raccoglie regole ufficiali Google, le 19 tattiche NFX sui marketplace e idee sul passaparola, ognuna marcata **[LETTA]** o **[RICERCA]**.
+- **Fatto:** lo scaffale raccoglie le regole ufficiali Google, le 19 tattiche NFX sui marketplace e le idee sul passaparola.
 - **In corso:** niente.
 - **Tocca a te:** leggi la sezione «Cosa cambia per MyCity». Poi decidi se incollare le regole nel quaderno del senior.
 
 ## In parole semplici
 Ho studiato tre cose. La prima è come un marketplace parte quando non ha ancora né negozi né clienti. La seconda è come far trovare una bottega su Google: scheda attività, recensioni, sito. La terza è come funziona il passaparola nei gruppi del quartiere.
 
-Questa seconda versione poggia su **letture vere** delle pagine ufficiali Google e dell'articolo di NFX. Ogni idea porta il suo segno: **[LETTA]** se viene da una fonte letta, **[RICERCA]** se viene solo da una ricerca web.
+Questa seconda versione poggia su **letture vere** delle pagine ufficiali Google e dell'articolo di NFX. Ogni idea porta un segno: **[LETTA]** quando ho aperto la pagina, **[RICERCA]** quando ho solo letto una sintesi trovata col motore di ricerca.
 
 La cosa più utile è questa. I marketplace che partono bene fanno vivere **una rete piccola e completa**, per esempio un quartiere e un tipo di negozio. Conquistano per primo il lato più difficile, cioè i negozi, anche a mano.
 
@@ -28,15 +28,15 @@ La seconda cosa: la scheda Google è gratis e non si compra. Le regole sulle rec
 | James Currier (NFX) | Avvio dei marketplace | Socio di NFX. Dice di aver seguito oltre 60 marketplace all'inizio | **Letto per intero:** [19 tattiche](https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem), lug 2019 | Gratis |
 | Google, scheda attività | Regole ufficiali di nome, categoria, indirizzo, descrizione | Le scrive Google | **Letto:** [linee guida](https://support.google.com/business/answer/3038177?hl=en). Solo la prima parte: base, descrizione, nome, indirizzo. Categorie e multi-sede non mi servono e non le ho lette | Gratis |
 | Google, politica recensioni | Cosa è vietato chiedendo recensioni | Le scrive Google | **Letto:** [politica contenuti e recensioni di Maps](https://support.google.com/business/answer/2622994?hl=en) | Gratis |
-| Google, classifica locale | Pertinenza, distanza, notorietà | Le scrive Google | **Letto:** [Tips to improve your local ranking](https://support.google.com/business/answer/7091?hl=en) | Gratis |
-| Google Search Central | Dati strutturati LocalBusiness; dati dell'attività sul sito | Documentazione ufficiale | **Letto:** [LocalBusiness](https://developers.google.com/search/docs/appearance/structured-data/local-business). Solo proprietà ed esempi, non tutta la tabella dei sottotipi. Letto anche [Establish your business details](https://developers.google.com/search/docs/appearance/establish-business-details) | Gratis |
+| Google, classifica locale | I tre fattori che decidono l'ordine dei risultati | Le scrive Google | **Letto:** [Tips to improve your local ranking](https://support.google.com/business/answer/7091?hl=en) | Gratis |
+| Google Search Central | Dati strutturati LocalBusiness; dati dell'attività sul sito | Documentazione ufficiale | **Letto:** [LocalBusiness](https://developers.google.com/search/docs/appearance/structured-data/local-business). Solo proprietà ed esempi, non tutta la tabella dei sottotipi. Letta anche la seconda pagina: [link](https://developers.google.com/search/docs/appearance/establish-business-details) | Gratis |
 | a16z (Li Jin) | Marketplace di consumo | Fondo di venture capital | **Non letto:** le due pagine provate danno «Page not found» o vuote. Solo sintesi di ricerca | Gratis |
-| Lenny Rachitsky | Come sono partiti circa 20 marketplace | Ex Airbnb | **Non letto**, solo sintesi di ricerca: [Lenny](https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace-9ee) | Parte gratis |
+| Lenny Rachitsky | Come sono partiti circa 20 marketplace | Ex Airbnb | **Non letto.** Ho solo una sintesi trovata online: [Lenny](https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace-9ee) | Parte gratis |
 | Paul Graham (YC) | «Fai cose che non scalano» | Fondatore di YC | Solo ricerca. [Saggio](https://paulgraham.com/ds.HTML) non aperto | Gratis |
 | Andrew Chen / Rework | Densità locale (Uber) | Ex Uber e analisti | Solo ricerca | Gratis |
 | Jonah Berger (Wharton) | Perché le cose passano di bocca in bocca | Professore con più di 80 articoli | Solo ricerca: [Penn Today](https://penntoday.upenn.edu/2013-04-18/interviews/qa-jonah-berger) | Gratis, libro a pagamento |
 | Andy Sernovitz | Passaparola per piccole imprese | Autore di *Word of Mouth Marketing* | Solo ricerca: [MarketingProfs](https://www.marketingprofs.com/6/sernovitz1.asp) | Gratis, libro a pagamento |
-| Guide sui gruppi Facebook | Come stare nei gruppi | Opinione di praticanti | Solo ricerca: [Entrepreneur](https://www.entrepreneur.com/science-technology/7-facebook-group-etiquette-tips-for-business-owners/379090) | Gratis |
+| Guide sui gruppi Facebook | Come stare nei gruppi | Opinione di praticanti | Solo ricerca: [articolo](https://www.entrepreneur.com/science-technology/7-facebook-group-etiquette-tips-for-business-owners/379090) | Gratis |
 
 ## Le idee, riscritte con parole nostre
 
@@ -59,21 +59,14 @@ La seconda cosa: la scheda Google è gratis e non si compra. Le regole sulle rec
 - **Vendita uno-a-uno come leva più usata.** È circa il doppio della leva successiva su circa 17 marketplace. **[RICERCA]**, dalla sintesi dello studio di Lenny, con un campione piccolo. Non usare il numero.
 
 ### 2. Scheda Google (regole ufficiali, tutte [LETTA])
-- **Il nome è quello vero.** Deve essere quello usato davvero su insegna, sito e carta intestata. Non sono ammessi:
-  - slogan;
-  - orari come «Open 24 hours»;
-  - telefono o sito;
-  - servizi aggiunti e indicazioni di luogo;
-  - parole tutte maiuscole;
-  - simboli e sigle legali come LLC o INC senza prova reale.
-
-  Il rischio è la sospensione. Esempio: «Pane Quotidiano», non «Pane Quotidiano - consegna a Piacenza».
+- **Il nome è quello vero.** Deve essere quello usato davvero su insegna, sito e carta intestata. Non sono ammessi slogan e orari come «Open 24 hours». Non sono ammessi telefono o sito. Niente servizi aggiunti né indicazioni di luogo.
+  Niente parole tutte maiuscole. Niente simboli o sigle legali come LLC o INC senza prova reale. Il rischio è la sospensione. Esempio: «Pane Quotidiano», non «Pane Quotidiano - consegna a Piacenza».
 - **Categorie: il minimo che descrive l'attività principale.** Una scheda per attività.
 - **La descrizione non è una vetrina di offerte.** Sono vietati prezzi e promozioni, come «Best bagels in town for $5!». Sono vietati anche i link di qualsiasi tipo.
   *È nuovo rispetto alla prima versione.* Il «pane a metà prezzo» va nei post o sul sito, non nella descrizione della scheda.
 - **Indirizzo vero, con insegna.** Chi mostra l'indirizzo deve avere un'insegna fissa. Gli uffici virtuali non sono idonei.
   Conseguenza: **MyCity non può aprire schede per i negozi come fossero sue.** La scheda è del negozio, e ne resta proprietario lui. È coerente con «i suoi clienti restano suoi».
-- **Classifica locale: pertinenza, distanza, notorietà.** Google scrive: «mainly based on relevance, distance, and popularity». Non si può chiedere né pagare un posizionamento migliore.
+- **Classifica locale: pertinenza, distanza, notorietà.** La frase di Google è «mainly based on relevance, distance, and popularity». Non si può chiedere né pagare un posizionamento migliore.
   Si migliora così: verificare la scheda e tenere le info complete, cioè orari, categoria, indirizzo e attributi. Poi rispondere alle recensioni e mettere foto. Per i negozi retail si mostrano i prodotti in negozio.
   La notorietà conta i link da altri siti e il numero e il voto delle recensioni.
   *Corregge la prima versione:* la distanza e l'importanza relativa dei fattori non vengono da Google. Google non dà pesi.
@@ -107,18 +100,18 @@ La seconda cosa: la scheda Google è gratis e non si compra. Le regole sulle rec
 
 ## Cosa cambia per MyCity
 Prima vengono le mosse che si vedono in cassa entro 2-4 settimane.
-1. 🟢 **Lista di controllo della scheda Google** per Pane Quotidiano, da consegnare al titolare. Nome identico all'insegna, una categoria principale, orari, indirizzo, foto, descrizione **senza prezzi e senza link**.
+- **Mossa 1** 🟢 **Lista di controllo della scheda Google** per Pane Quotidiano, da consegnare al titolare. Nome identico all'insegna, una categoria principale, orari, indirizzo, foto, descrizione **senza prezzi e senza link**.
    *Domande.* Abitudine: chi cerca «pane vicino» lo trova. Fatica del negoziante: pochi minuti, la lista la prepara la macchina. Paletti: la scheda resta sua. Cassa: visite in 2-4 settimane.
-2. 🟡 **Messaggio dopo il ritiro: «com'è andata? puoi lasciare una recensione».** Stesso testo a tutti, mai un premio, mai in negozio, mai solo ai contenti. Per WhatsApp serve il consenso di @legale-privacy.
+- **Mossa 2** 🟡 **Messaggio dopo il ritiro: «com'è andata? puoi lasciare una recensione».** Stesso testo a tutti, mai un premio, mai in negozio, mai solo ai contenti. Per WhatsApp serve il consenso di @legale-privacy.
    *Domande.* È un messaggio con anteprima da approvare. L'effetto è sulla notorietà in locale.
-3. 🟢 **Una rete atomica di partenza** (fresco, una zona) e misura per via: negozi attivi e clienti vicini. Le soglie stanno in `registro-fatti.json`.
-4. 🟡 **Pagina negozio con `LocalBusiness`.** Name e address sono obbligatori, il resto è consigliato. La fa @tech in un ramo, mai in produzione senza firma. L'effetto è lento: settimane o mesi.
-5. 🟡 **Adesivo o QR in vetrina** con un vantaggio pratico. Non «lascia una recensione»: in negozio non si fa pressione per le recensioni. Il costo di stampa va prima a @finanza.
-6. 🟡 **Messaggio passaparola per i clienti fissi**, da inoltrare, con un vantaggio già nel sistema.
-7. 🟡 **Gruppi Facebook di quartiere.** Due settimane di sola lettura delle regole, poi risposte firmate dal negoziante. La pubblicazione richiede il via di Nicola.
-8. 🟢 **Campo «fonte» su ogni nuovo cliente:** scheda, adesivo, WhatsApp o gruppo. Senza, non si calcola il costo per cliente.
-9. 🟢 **Un esperimento alla volta**, con la soglia di stop scritta prima.
-10. 🔴 **Niente pubblicità a pagamento adesso.** Google dice che il posizionamento locale non si compra.
+- **Mossa 3** 🟢 **Una rete atomica di partenza** (fresco, una zona) e misura per via: negozi attivi e clienti vicini. Le soglie stanno in `registro-fatti.json`.
+- **Mossa 4** 🟡 **Pagina negozio con `LocalBusiness`.** Name e address sono obbligatori, il resto è consigliato. La fa @tech in un ramo, mai in produzione senza firma. L'effetto è lento: settimane o mesi.
+- **Mossa 5** 🟡 **Adesivo o QR in vetrina** con un vantaggio pratico. Non «lascia una recensione»: in negozio non si fa pressione per le recensioni. Il costo di stampa va prima a @finanza.
+- **Mossa 6** 🟡 **Messaggio passaparola per i clienti fissi**, da inoltrare, con un vantaggio già nel sistema.
+- **Mossa 7** 🟡 **Gruppi Facebook di quartiere.** Due settimane di sola lettura delle regole, poi risposte firmate dal negoziante. La pubblicazione richiede il via di Nicola.
+- **Mossa 8** 🟢 **Campo «fonte» su ogni nuovo cliente:** scheda, adesivo, WhatsApp o gruppo. Senza, non si calcola il costo per cliente.
+- **Mossa 9** 🟢 **Un esperimento alla volta**, con la soglia di stop scritta prima.
+- **Mossa 10** 🔴 **Niente pubblicità a pagamento adesso.** Google dice che il posizionamento locale non si compra.
 
 ## Regole proposte per il quaderno del senior
 Testo pronto per il KIT, **non incollato**: lo decide Nicola.
@@ -166,7 +159,7 @@ Lette davvero (curl):
 3. [Google Maps, politica su contenuti e recensioni](https://support.google.com/business/answer/2622994?hl=en)
 4. [Google, migliorare la classifica locale](https://support.google.com/business/answer/7091?hl=en)
 5. [Google Search Central, LocalBusiness](https://developers.google.com/search/docs/appearance/structured-data/local-business)
-6. [Google Search Central, Establish your business details](https://developers.google.com/search/docs/appearance/establish-business-details)
+6. [Establish your business details, pagina Google](https://developers.google.com/search/docs/appearance/establish-business-details)
 
 Solo risultati di ricerca (non aperti):
 7. [Sharetribe, sintesi talk di Currier](https://www.sharetribe.com/academy/marketplace-conference-4-2/)
@@ -179,4 +172,4 @@ Solo risultati di ricerca (non aperti):
 14. [Wharton Magazine, Go viral at will](https://magazine.wharton.upenn.edu/digital/go-viral-at-will/)
 15. [MarketingProfs, Sernovitz](https://www.marketingprofs.com/6/sernovitz1.asp)
 16. [wordofmouth.org, le 5 azioni](https://wordofmouth.org/blog/the-5-action-steps-to-get-people-talking-about-you/)
-17. [Entrepreneur, galateo nei gruppi Facebook](https://www.entrepreneur.com/science-technology/7-facebook-group-etiquette-tips-for-business-owners/379090)
+17. [Entrepreneur, sette consigli per i titolari](https://www.entrepreneur.com/science-technology/7-facebook-group-etiquette-tips-for-business-owners/379090)
