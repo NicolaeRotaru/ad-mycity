@@ -1966,3 +1966,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché così e non automatica:** il modulo oggi compone solo un messaggio, senza server. Le caselle servono in tutte e due le strade: ora al venditore, che incolla i link nella sua pagina; domani alla diagnosi che parte da sola, ferma sulle tre domande del 27/11 e sul consumo del piano Max.
 - **Collaudo:** un collaudatore che non l'ha costruito: regge, sei minori, quattro corretti.
 - **Colore:** 🟡 codice in un ramo con PR; unisce Nicola. Pubblicare i contatti sul sito resta 🔴, carta «Metti i contatti veri nel sito SDG».
+## 2026-11-29 15:35 — Nicola: le attività che non diventano clienti si archiviano, i dati personali dopo 6 mesi, il lavoro parte sempre al sì
+- **Il motivo della domanda:** alle 15:05 Nicola ha chiesto perché, cancellati 6 venditori alle 14:47, i dati non erano spariti da soli. Il tasto «Elimina» pulisce il sito, ma non avvisa il foglio «Social Clienti», il Drive e n8n.
+- **① Si archivia, non si cancella:** «perché quei dati recuperati e tutto quello che viene fatto si possono anche riutilizzare o imparare da essi». Si costruisce un tasto «Archivia attività» che spegne tutto dappertutto e si riapre con un clic.
+- **② 6 mesi:** dopo 6 mesi di archivio si tolgono da soli i dati personali del titolare. Il lavoro resta, senza la persona.
+- **③ Tutto al sì del titolare:** resta com'è, «perché il piano creato verrà fin da subito messo in atto dalla SDG dal primo appuntamento». La proposta dell'AD di spostare il piano dopo il primo pagamento è scartata.
+- **Dove:** fatto `clienti.archiviazione`; quaderno `consegne/tech/2026-11-29-archivia-attivita.md`; costruzione in una sessione separata.
+- **Colore:** 🟡 (codice in rami e PR); la migrazione sul database vero resta 🔴.
