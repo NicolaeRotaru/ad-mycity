@@ -1961,3 +1961,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Collaudo:** due collaudatori diversi (lente «nasce rotto?» e lente «sa diventare rosso?»), tutti e due «regge». I loro minori sono chiusi nel ramo: tempi dentro i 30 secondi della pagina, coda che non si intasa, errori col motivo giusto, allarme su «nessun nome libero».
 - **Tocca a Nicola:** card #278 (chiave, migrazione 999zh, unione).
 - **Colore:** 🔴 per la chiave e il rilascio, che sono di Nicola; il codice nel ramo è 🟡.
+## 2026-11-29 15:48 — La diagnosi gratuita del sito SDG chiede Maps, sito e social
+- **Cosa:** Nicola, 15:18, con la foto di /contatti: la diagnosi deve sfruttare il metodo del venditore, col link di Maps, i social e il sito in una casella apposta. Cinque caselle facoltative nel modulo, link controllati e puliti nel messaggio. NicolaeRotaru/SDG#2, base `claude/sweet-edison-14n1wk` (il ramo principale del sito SDG).
+- **Perché così e non automatica:** il modulo oggi compone solo un messaggio, senza server. Le caselle servono in tutte e due le strade: ora al venditore, che incolla i link nella sua pagina; domani alla diagnosi che parte da sola, ferma sulle tre domande del 27/11 e sul consumo del piano Max.
+- **Collaudo:** un collaudatore che non l'ha costruito: regge, sei minori, quattro corretti.
+- **Colore:** 🟡 codice in un ramo con PR; unisce Nicola. Pubblicare i contatti sul sito resta 🔴, carta «Metti i contatti veri nel sito SDG».
