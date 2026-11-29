@@ -246,12 +246,40 @@ export function salvaCalendario(voci, percorso = CALENDARIO) {
 // Lock di file all'avvio dello scheduler: due giri insieme pubblicherebbero due volte.
 //  · il lock nasce GIÀ PIENO (file temporaneo + link): non c'è un istante in cui esiste ed è vuoto,
 //    quindi un lock vuoto non si legge «pid 0» e non si ruba a chi lo sta ancora scrivendo;
-//  · dentro c'è il pid e l'ora di avvio: un pid vivo ma con un lock più vecchio di un giro possibile
-//    è un pid RIUSATO da un altro processo, e non blocca più il giro per sempre;
+//  · dentro c'è il pid e l'ora di avvio: se il processo con quel pid è partito DOPO il lock (si legge
+//    da /proc), il pid è stato RIUSATO da un altro processo e non blocca più il giro per sempre; un
+//    giro vivo e lento invece non si deruba mai, quanto che duri (la regola delle due ore resta solo
+//    dove /proc non c'è);
+//  · il lock lo toglie solo chi l'ha scritto, e prima di ogni invio il giro controlla che sia ancora
+//    suo: un giro derubato si ferma invece di pubblicare accanto al ladro;
 //  · un lock morto si riprende UNO ALLA VOLTA (un secondo file `.furto` creato in esclusiva): due
 //    giri che lo trovano morto insieme non entrano tutti e due.
 export const LOCK_GIOVANE_MS = 60_000; // vuoto o illeggibile più giovane di così: qualcuno lo sta scrivendo
-export const LOCK_VECCHIO_MS = 2 * 60 * 60_000; // un giro non dura due ore (15 s di timeout per voce)
+export const LOCK_VECCHIO_MS = 2 * 60 * 60_000; // solo senza /proc: un giro non dura due ore
+const TOLLERANZA_AVVIO_MS = 10_000; // /proc/stat dà l'accensione al secondo: margine per l'arrotondamento
+
+// Quando è partito il processo `pid`, in ms, da /proc (campo 22 di /proc/<pid>/stat, in tick da 1/100 s
+// dall'accensione scritta in /proc/stat). null se non si può sapere: allora vale la regola delle due ore.
+function avvioProcessoMs(pid) {
+  try {
+    const stat = readFileSync(`/proc/${pid}/stat`, "utf8");
+    const campi = stat.slice(stat.lastIndexOf(")") + 2).split(" ");
+    const tick = Number(campi[19]);
+    const btime = Number(/^btime (\d+)$/m.exec(readFileSync("/proc/stat", "utf8"))?.[1]);
+    if (!Number.isFinite(tick) || !Number.isFinite(btime)) return null;
+    return btime * 1000 + tick * 10;
+  } catch {
+    return null;
+  }
+}
+
+// Il titolare del lock è ancora quel giro? Vivo, e (dove si sa) partito prima del lock.
+function titolareVivo(l) {
+  if (!l.pid || !pidVivo(l.pid)) return false;
+  const avvio = avvioProcessoMs(l.pid);
+  if (avvio === null) return l.eta < LOCK_VECCHIO_MS;
+  return avvio <= l.nato + TOLLERANZA_AVVIO_MS;
+}
 
 function pidVivo(pid) {
   if (!(pid > 0)) return false;
@@ -269,19 +297,35 @@ function leggiLock(percorso) {
     pid = Number(testo) || 0;
   }
   const nato = Date.parse(avviato || "") || mtime;
-  return { testo, pid, eta: Date.now() - nato };
+  return { testo, pid, nato, eta: Date.now() - nato };
 }
 
+// Crea il lock già pieno e torna il suo contenuto: è il «gettone» con cui il giro riconosce il suo lock.
 function creaPieno(percorso) {
   const tmp = `${percorso}.${process.pid}.tmp`;
-  writeFileSync(tmp, JSON.stringify({ pid: process.pid, avviato: new Date().toISOString() }));
+  const gettone = JSON.stringify({ pid: process.pid, avviato: new Date().toISOString() });
+  writeFileSync(tmp, gettone);
   try { linkSync(tmp, percorso); } finally { try { unlinkSync(tmp); } catch { /* già tolto */ } }
+  return gettone;
+}
+
+// Il lock è ancora di chi ha questo gettone?
+// Fallisce CHIUSO: un lock sparito o illeggibile non è «mio», quindi chi pubblica si ferma e chi
+// rilascia non cancella niente. Un illeggibile vero lo dice, invece di diventare un «no» muto.
+export function lockAncoraMio(percorso, gettone) {
+  if (!gettone) return false;
+  let testo = null;
+  try {
+    testo = String(readFileSync(percorso, "utf8")).trim();
+  } catch (e) {
+    if (e.code !== "ENOENT") console.error(`‼️ lock illeggibile (${e.code || e.message}): non lo considero di questo giro`);
+  }
+  return testo === gettone;
 }
 
 export function prendiLock(percorso) {
   try {
-    creaPieno(percorso);
-    return { ok: true };
+    return { ok: true, gettone: creaPieno(percorso) };
   } catch (e) {
     if (e.code !== "EEXIST") return { ok: false, motivo: `lock non scrivibile: ${e.message}` };
   }
@@ -292,7 +336,7 @@ export function prendiLock(percorso) {
     return { ok: false, motivo: `lock presente ma illeggibile (${e.code || e.message}): non parto` };
   }
   if (!l.pid && l.eta < LOCK_GIOVANE_MS) return { ok: false, motivo: `un altro giro sta prendendo il lock (vuoto da ${Math.round(l.eta / 1000)} s, lock ${percorso})` };
-  if (l.pid && pidVivo(l.pid) && l.eta < LOCK_VECCHIO_MS) return { ok: false, motivo: `un altro giro è già in corso (pid ${l.pid}, lock ${percorso})` };
+  if (titolareVivo(l)) return { ok: false, motivo: `un altro giro è già in corso (pid ${l.pid}, lock ${percorso})` };
 
   // Morto, vuoto da troppo, o più vecchio di qualunque giro: si riprende, ma uno alla volta.
   const furto = `${percorso}.furto`;
@@ -311,8 +355,7 @@ export function prendiLock(percorso) {
     // Nel frattempo un altro giro l'ha ripreso (o rilasciato e ripreso): non è più quello morto.
     if (ancora !== null && ancora !== l.testo) return { ok: false, motivo: `il lock è stato ripreso da un altro giro (${percorso})` };
     if (ancora !== null) unlinkSync(percorso);
-    creaPieno(percorso);
-    return { ok: true };
+    return { ok: true, gettone: creaPieno(percorso) };
   } catch (e) {
     return { ok: false, motivo: `lock non ripreso: ${e.message}` };
   } finally {
@@ -320,8 +363,15 @@ export function prendiLock(percorso) {
   }
 }
 
-export function rilasciaLock(percorso) {
-  try { unlinkSync(percorso); } catch { /* già tolto */ }
+// Toglie il lock solo se è ancora suo: un giro derubato non cancella il lock del giro che l'ha ripreso.
+export function rilasciaLock(percorso, gettone) {
+  if (!lockAncoraMio(percorso, gettone)) return false;
+  try {
+    unlinkSync(percorso);
+  } catch (e) {
+    if (e.code !== "ENOENT") console.error(`‼️ lock non tolto (${e.code || e.message}): ${percorso}`);
+  }
+  return !existsSync(percorso);
 }
 
 // Il punto in cui l'autopilota esegue il publisher. Qui sta il controllo d'onestà (guardia della
@@ -372,14 +422,15 @@ export async function giro(tutto, opz = {}) {
     console.log(`⛔ Non parto: ${lock.motivo}.`);
     return { partito: false, motivo: lock.motivo };
   }
+  const lockMio = () => lockAncoraMio(`${calendario}.lock`, lock.gettone);
   try {
-    return await giroConLock(tutto, { live, calendario, coda, trovaPub, cancello });
+    return await giroConLock(tutto, { live, calendario, coda, trovaPub, cancello, lockMio });
   } finally {
-    rilasciaLock(`${calendario}.lock`);
+    rilasciaLock(`${calendario}.lock`, lock.gettone);
   }
 }
 
-async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, cancello }) {
+async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, cancello, lockMio = () => true }) {
   // L'accodamento scrive nella coda di QUESTO giro (quella vera, o quella temporanea di una prova).
   // La nota «sostituisce la versione accodata il …» vale per la voce in lavorazione (la imposta il ciclo).
   let notaVersione = "";
@@ -388,11 +439,19 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
   // Una voce rimasta «in invio» (il giro prima è morto fra il segno e l'esito, o non ha potuto salvare
   // l'esito): forse è uscita, forse no. Non si ripubblica: va a Nicola come esito incerto, una volta.
   let incerte = 0;
+  // Prima lo stato «incerto» sul disco, poi l'avviso: se il calendario non si salva, niente avviso (al
+  // giro dopo si riprova); se l'avviso non si scrive, la voce torna «in invio» e si riprova. Così
+  // l'avviso arriva a Nicola una volta sola, non a ogni giro.
   const segnaIncerta = (v, motivo) => {
-    if (!accodaIn(coda, v, `ESITO INCERTO — ${motivo} Controlla sul canale se è uscita prima di ripubblicarla.`)) return false;
+    const prima = v.stato;
     v.stato = "incerto";
     v.incertaIl = new Date().toISOString();
-    salvaCalendario([v], calendario);
+    if (!salvaCalendario([v], calendario)) { v.stato = prima; return false; }
+    if (!accodaIn(coda, v, `ESITO INCERTO — ${motivo} Controlla sul canale se è uscita prima di ripubblicarla.`)) {
+      v.stato = prima;
+      salvaCalendario([v], calendario);
+      return false;
+    }
     incerte++;
     return true;
   };
@@ -466,6 +525,21 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
     const statoPrima = voce.stato;
     let segnata = false;
     if (modo) {
+      // Il lock è ancora di questo giro? Se un altro l'ha ripreso, fermarsi: due giri insieme = post doppi.
+      if (!lockMio()) {
+        console.error(`‼️ il lock del calendario non è più di questo giro: mi fermo prima di ${voce.id}, per non pubblicare accanto a un altro giro.`);
+        break;
+      }
+      // La voce sul disco, non quella in memoria: se un altro giro l'ha già segnata o pubblicata, si salta.
+      const suDisco = caricaCalendario(calendario).find((x) => x.id === voce.id);
+      if (!suDisco || suDisco.stato !== "programmato") {
+        console.log(`↷ ${voce.id}: sul disco non è più «programmato» (${suDisco?.stato ?? "sparita"}): la salto.`);
+        saltate++;
+        continue;
+      }
+    }
+    // L'onestà si guarda PRIMA del segno: una voce che il controllo ferma non passa mai da «in invio».
+    if (modo && applicaGuardie("autopilot-publisher", voce).ok) {
       voce.stato = "in_invio";
       voce.inInvioIl = new Date().toISOString();
       if (!salvaCalendario([voce], calendario)) {

@@ -129,3 +129,60 @@ test("un pid vivo con un lock recente blocca; un furto già in corso blocca il s
   await giro(true, s.opz);
   assert.deepEqual(s.viste, ["uno"], "finito il furto altrui, il lock morto si riprende");
 });
+
+test("lock ripreso a metà giro: il giro derubato si ferma, nessun post doppio, e non cancella il lock del ladro", async () => {
+  const s = scenario([voce("uno"), voce("due")]);
+  const lock = `${s.calendario}.lock`;
+  const uscite = [];
+  let liberaB, dentroB;
+  const bAspetta = new Promise((r) => { liberaB = r; });
+  const bDentro = new Promise((r) => { dentroB = r; });
+  let giroB = null;
+  const pubB = () => async (v) => {
+    uscite.push(`B:${v.id}`);
+    if (v.id === "due") { dentroB(); await bAspetta; }
+    return { canale: v.canale, stato: "inviato" };
+  };
+  const pubA = () => async (v) => {
+    uscite.push(`A:${v.id}`);
+    if (v.id === "uno") {
+      // Mentre A è dentro «uno», il suo lock sembra di un pid riusato (avviato tre ore fa, prima del
+      // processo che lo tiene) e un secondo giro lo riprende ed entra.
+      writeFileSync(lock, JSON.stringify({ pid: process.pid, avviato: new Date(Date.now() - 3 * 60 * 60_000).toISOString() }));
+      giroB = giro(true, { ...s.opz, publisherPer: pubB });
+      await bDentro;
+    }
+    return { canale: v.canale, stato: "inviato" };
+  };
+  await giro(true, { ...s.opz, publisherPer: pubA });
+  assert.ok(existsSync(lock), "A finito non ha cancellato il lock di B");
+  const terzo = await giro(true, s.opz);
+  assert.equal(terzo.partito, false, "con B ancora dentro un terzo giro non entra");
+  liberaB();
+  await giroB;
+  assert.deepEqual(uscite.sort(), ["A:uno", "B:due"], "ogni voce esce una volta sola");
+  assert.ok(!existsSync(lock), "B finito toglie il suo lock");
+});
+
+test("l'avviso di esito incerto non si ripete a ogni giro se il calendario non si salva", async () => {
+  const s = scenario([{ ...voce("uno"), stato: "in_invio" }]);
+  // Il calendario si legge ma non si salva: il file temporaneo della scrittura atomica è una cartella.
+  mkdirSync(`${s.calendario}.${process.pid}.tmp`);
+  for (let i = 0; i < 3; i++) await giro(true, s.opz);
+  const avvisi = existsSync(s.coda) ? (readFileSync(s.coda, "utf8").match(/ESITO INCERTO/g) || []).length : 0;
+  assert.equal(avvisi, 0, "senza lo stato «incerto» sul disco l'avviso non parte: si riprova, non si ripete");
+  assert.equal(leggi(s.calendario).uno.stato, "in_invio", "resta «in invio»: non si ripubblica");
+  rmSync(`${s.calendario}.${process.pid}.tmp`, { recursive: true });
+  await giro(true, s.opz);
+  assert.equal((readFileSync(s.coda, "utf8").match(/ESITO INCERTO/g) || []).length, 1, "appena si salva, l'avviso parte una volta");
+  assert.deepEqual(s.viste, []);
+});
+
+test("una voce che l'onestà ferma non passa mai da «in invio»", async () => {
+  const s = scenario([{ ...voce("uno"), testo: "Da noi trovi [DA COMPILARE] ogni mattina." }]);
+  await giro(true, s.opz);
+  const v = leggi(s.calendario).uno;
+  assert.equal(v.inInvioIl, undefined, "nessun segno scritto per una voce bloccata");
+  assert.equal(v.stato, "programmato");
+  assert.deepEqual(s.viste, []);
+});
