@@ -69,12 +69,32 @@ test("una voce accodata e rimasta identica non si riaccoda né arriva al publish
   assert.deepEqual(s.chiamate, []);
 });
 
-test("una voce accodata gialla e poi resa rossa si riaccoda col colore nuovo", async () => {
-  const s = scenario([voce("v-peggiora", "giallo")]);
+test("un cambio di colore che lascia la voce non verde non fa una card doppia", async () => {
+  // gialla → rossa, e su Facebook (che vale almeno 🟡) dichiarata verde: resta da firmare, la card c'è già.
+  const s = scenario([voce("v-peggiora", "giallo"), { ...voce("v-facebook", "giallo"), canale: "facebook" }]);
   await giro(true, s.opz);
   cambia(s.calendario, "v-peggiora", { colore: "rosso" });
+  cambia(s.calendario, "v-facebook", { colore: "verde" });
   const r2 = await giro(true, s.opz);
-  assert.equal(r2.accodate, 1, "la versione nuova arriva a Nicola");
+  assert.equal(r2.accodate, 0, "nessuna card nuova");
+  assert.equal(r2.giaInCoda, 2);
   assert.equal(blocchi(s.coda), 2);
   assert.deepEqual(s.chiamate, []);
+});
+
+test("l'impronta non dipende dal colore: una voce identica non cambia versione se cambia l'ambiente", async () => {
+  const { improntaVoce } = await import("../autopilot.mjs");
+  const base = { canale: "email", titolo: "T", testo: "Ciao", data: "2026-01-01" };
+  assert.equal(improntaVoce({ ...base, colore: "giallo" }), improntaVoce({ ...base, colore: "rosso" }));
+  assert.notEqual(improntaVoce(base), improntaVoce({ ...base, to: "altro@example.com" }), "il destinatario è versione");
+  assert.notEqual(improntaVoce(base), improntaVoce({ ...base, utm: { campaign: "b" } }), "l'UTM esce nel testo: è versione");
+});
+
+test("una voce in coda che cambia testo si riaccoda, e la card nuova dice che sostituisce la vecchia", async () => {
+  const s = scenario([voce("v-testo", "giallo")]);
+  await giro(true, s.opz);
+  cambia(s.calendario, "v-testo", { testo: "Da domani apriamo alle 8." });
+  const r2 = await giro(true, s.opz);
+  assert.equal(r2.accodate, 1);
+  assert.match(readFileSync(s.coda, "utf8"), /sostituisce la versione accodata il/);
 });

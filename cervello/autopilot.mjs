@@ -165,7 +165,7 @@ function logga(record) {
 }
 
 // Accoda in AZIONI-IN-ATTESA.md un'azione pronta per la firma di Nicola. `motivo` dice perché non parte.
-function accodaIn(coda, voce, motivo = "tocca clienti reali / canale a rischio consenso → serve firma di Nicola.") {
+function accodaIn(coda, voce, motivo = "tocca clienti reali / canale a rischio consenso → serve firma di Nicola.", nota = "") {
   const blocco =
     `\n## [AUTOPILOT] 🔴 Pubblicare "${voce.titolo || voce.id}" su ${voce.canale} (${voce.data})\n` +
     `- **Canale:** ${voce.canale}\n` +
@@ -173,7 +173,7 @@ function accodaIn(coda, voce, motivo = "tocca clienti reali / canale a rischio c
     (voce.subject ? `- **Oggetto:** ${voce.subject}\n` : "") +
     (voce.mediaRef ? `- **Media:** ${voce.mediaRef}\n` : "") +
     `- **UTM:** ${JSON.stringify(voce.utm || {})}\n` +
-    `- **Perche' 🔴:** ${motivo}\n` +
+    `- **Perche' 🔴:** ${motivo}${nota}\n` +
     `- **Come far partire:** \`AUTOPILOT_LIVE=1 node cervello/autopilot.mjs giro --tutto\` (con le chiavi del canale) oppure approva qui.\n`;
   try {
     if (!existsSync(coda)) {
@@ -196,21 +196,31 @@ export function scriviAtomico(percorso, testo) {
   renameSync(tmp, percorso);
 }
 
-// L'impronta della VERSIONE di una voce: canale, colore (dichiarato ed effettivo) e tutto il testo
-// che uscirebbe. Il marchio «accodata» vale solo per l'impronta con cui è stato scritto: se la voce
-// cambia colore o testo (portata a verde, corretta dopo l'onestà) il marchio non vale più e la voce
-// si ripassa da capo, invece di restare ferma per sempre fra le «già in coda».
+// L'impronta della VERSIONE di una voce: canale, destinatario, data e tutto quello che uscirebbe
+// (titolo, oggetto, testo, UTM, immagine). Il colore NON ci sta: il colore effettivo dipende anche
+// dall'ambiente (per l'email, EMAIL_TEST_TO), e una voce mai toccata si riaccodava a ogni giro su
+// una macchina diversa; un cambio di colore che non cambia il colore effettivo dava una card doppia.
+// Il colore si guarda a parte, PRIMA del salto (accodataQuestaVersione).
 export function improntaVoce(voce = {}) {
-  const parti = [voce.canale, normalizzaColore(voce.colore), coloreEffettivo(voce), voce.titolo, voce.subject, voce.testo, voce.mediaRef];
+  const parti = [voce.canale, voce.to, voce.data, voce.titolo, voce.subject, voce.testo, voce.utm, voce.mediaRef];
   return createHash("sha256").update(JSON.stringify(parti.map((x) => x ?? null))).digest("hex").slice(0, 16);
 }
-export function accodataQuestaVersione(voce = {}) {
-  return voce.accodata === true && voce.accodataPer === improntaVoce(voce);
+// Il marchio «accodata» vale solo per la stessa versione della voce. E il colore viene prima del
+// salto: una voce accodata perché NON era verde, e che adesso è verde, torna in gioco; una voce
+// accodata dall'onestà resta ferma finché il testo non cambia (ribloccarla darebbe una card doppia).
+export function accodataQuestaVersione(voce = {}, effettivo = coloreEffettivo(voce)) {
+  if (voce.accodata !== true || voce.accodataPer !== improntaVoce(voce)) return false;
+  return voce.accodataPerche === "onesta" || effettivo !== "🟢";
 }
-function marcaAccodata(voce) {
+function marcaAccodata(voce, perche) {
   voce.accodata = true;
   voce.accodataIl = new Date().toISOString();
   voce.accodataPer = improntaVoce(voce);
+  voce.accodataPerche = perche;
+}
+// Se la voce era già in coda con una versione vecchia, la card nuova lo dice: quella vecchia non vale più.
+function notaVersioneVecchia(voce) {
+  return voce.accodataIl ? ` (sostituisce la versione accodata il ${String(voce.accodataIl).slice(0, 16).replace("T", " ")}, che non vale più)` : "";
 }
 
 // Salva SUBITO nel calendario lo stato delle voci date (pubblicata / accodata). Rilegge il file e
@@ -221,7 +231,7 @@ export function salvaCalendario(voci, percorso = CALENDARIO) {
     for (const v of dati.voci) {
       const agg = voci.find((x) => x.id === v.id);
       if (!agg) continue;
-      for (const k of ["stato", "pubblicatoIl", "storico", "accodata", "accodataIl", "accodataPer", "inInvioIl", "incertaIl"]) {
+      for (const k of ["stato", "pubblicatoIl", "storico", "accodata", "accodataIl", "accodataPer", "accodataPerche", "inInvioIl", "incertaIl"]) {
         if (agg[k] !== undefined) v[k] = agg[k];
       }
     }
@@ -371,13 +381,15 @@ export async function giro(tutto, opz = {}) {
 
 async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, cancello }) {
   // L'accodamento scrive nella coda di QUESTO giro (quella vera, o quella temporanea di una prova).
-  const accoda = (v, motivo) => accodaIn(coda, v, motivo);
+  // La nota «sostituisce la versione accodata il …» vale per la voce in lavorazione (la imposta il ciclo).
+  let notaVersione = "";
+  const accoda = (v, motivo) => accodaIn(coda, v, motivo, notaVersione);
   const voci = caricaCalendario(calendario);
   // Una voce rimasta «in invio» (il giro prima è morto fra il segno e l'esito, o non ha potuto salvare
   // l'esito): forse è uscita, forse no. Non si ripubblica: va a Nicola come esito incerto, una volta.
   let incerte = 0;
   const segnaIncerta = (v, motivo) => {
-    if (!accoda(v, `ESITO INCERTO — ${motivo} Controlla sul canale se è uscita prima di ripubblicarla.`)) return false;
+    if (!accodaIn(coda, v, `ESITO INCERTO — ${motivo} Controlla sul canale se è uscita prima di ripubblicarla.`)) return false;
     v.stato = "incerto";
     v.incertaIl = new Date().toISOString();
     salvaCalendario([v], calendario);
@@ -411,7 +423,8 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
     // Già accodata in un passaggio precedente: si salta SOLO se è la stessa versione (stesso colore
     // effettivo, stesso testo). Il colore si guarda prima del salto: una voce accodata gialla e poi
     // portata a verde, o corretta dopo l'onestà, ha un'impronta nuova e torna in gioco.
-    if (accodataQuestaVersione(voce)) { giaInCoda++; continue; }
+    if (accodataQuestaVersione(voce, effettivo)) { giaInCoda++; continue; }
+    notaVersione = voce.accodata === true ? notaVersioneVecchia(voce) : "";
     if (voce.accodata) { voce.accodata = false; voce.accodataPer = null; }
     const accodaNonVerde = () => {
       daAccodare++;
@@ -424,7 +437,7 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
       console.log(`🚦 ${voce.id} (${voce.canale}) → ${EMOJI_A_PAROLA[effettivo]} ${effettivo}: ${perche} → ACCODATO per firma di Nicola${ok ? "" : " (coda non scrivibile)"}.`);
       logga({ id: voce.id, canale: voce.canale, colore: voce.colore, colore_minimo: minimo, colore_effettivo: effettivo, esito: "accodato-non-verde", live: LIVE });
       if (ok) {
-        marcaAccodata(voce);
+        marcaAccodata(voce, "colore");
         salvaCalendario([voce], calendario);
         accodate++;
       }
@@ -478,7 +491,7 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
       console.log(`📝 ${voce.id} (${voce.canale}) NON parte: ${r.motivo} → ACCODATO col motivo${ok ? "" : " (coda non scrivibile)"}.`);
       logga({ id: voce.id, canale: voce.canale, colore_effettivo: effettivo, esito: "accodato-onesta", motivo: r.motivo, live: modo });
       if (ok) {
-        marcaAccodata(voce);
+        marcaAccodata(voce, "onesta");
         salvaCalendario([voce], calendario);
         accodate++;
       }
