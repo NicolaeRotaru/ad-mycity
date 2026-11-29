@@ -23,6 +23,9 @@ import { esperimentoProvaApprendimento, esperimentiNonTestati } from "./esperime
 import { provaSoddisfatta } from "./prove-regole.mjs";
 import { mediaCoperta, perLoStorico } from "./misura-parziale.mjs";
 import { msDaTimbro } from "./ora-piacenza.mjs";
+// I totali del cantiere si CONTANO sulla lista, con la porta unica di stati-cantiere.mjs: il `meta`
+// scritto dentro il registro è un riassunto che può restare indietro (e resta indietro dalla parte comoda).
+import { contaDifetti } from "./stati-cantiere.mjs";
 
 const JSON_MODE = process.argv.includes("--json");
 const VAULT = join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/auto-coscienza");
@@ -211,7 +214,10 @@ function main() {
   const finestraGg = 14; // AR-052: finestra di recency (giorni)
   const oreFinestra = finestraGg * 24;
   const tasso = Number(app.meta?.tasso_applicazione ?? 0);
-  const difettiChiusi = Number(cantiere.meta?.chiusi ?? 0); // all-time, per storico/output
+  // Contati sulla lista, non letti da `cantiere.meta`: se il riassunto e la lista non concordano vince la
+  // lista. Su un cantiere illeggibile il conto è null («non contato»), non uno zero che sembra una misura.
+  const contoCantiere = contaDifetti(cantiere.difetti);
+  const difettiChiusi = contoCantiere.chiusi; // all-time, per storico/output
   const difettiCantiere = Array.isArray(cantiere.difetti) ? cantiere.difetti : [];
   const difettiChiusiRecenti = difettiCantiere.filter(
     (d) => d && d.stato === "chiuso" && oreFa(d.chiuso_il) <= oreFinestra
@@ -378,7 +384,7 @@ function main() {
   // copertura fin dentro lo snapshot — un voto calcolato su 3 dimensioni di 8 non passa più per un
   // voto sull'intera macchina. Vedi votoPilastri()/votoPerLoStorico() in cima al file.
   const voto = misuraVoto.voto;
-  const difettiAperti = cantiere.meta?.aperti ?? apertiDifetti.length;
+  const difettiAperti = contoCantiere.da_fare; // tutto ciò che non è chiuso, contato sulla lista
   const ultimoSnap = storico.serie?.[storico.serie.length - 1];
   const oggi = quando.slice(0, 10);
   const nuovoSnap = {
