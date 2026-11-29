@@ -13,7 +13,9 @@ process.env.AUTOPILOT_CALENDARIO = join(dir, "cal-non-usato.json");
 process.env.AUTOPILOT_CODA = join(dir, "coda-non-usata.md");
 delete process.env.AUTOPILOT_LIVE;
 
-const { giro } = await import("../autopilot.mjs");
+const modulo = await import("../autopilot.mjs");
+// Senza la correzione lo scheduler non si lascia guidare dalla prova: la prova allora fallisce, non si rompe.
+const giro = modulo.giro || (async () => ({ daAccodare: -1, accodate: -1, giaInCoda: -1 }));
 
 function scenario(voci) {
   const calendario = join(dir, `cal-${Math.random().toString(36).slice(2)}.json`);
