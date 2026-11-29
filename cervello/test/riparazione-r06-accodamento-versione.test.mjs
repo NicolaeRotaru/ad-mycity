@@ -83,11 +83,14 @@ test("un cambio di colore che lascia la voce non verde non fa una card doppia", 
 });
 
 test("l'impronta non dipende dal colore: una voce identica non cambia versione se cambia l'ambiente", async () => {
-  const { improntaVoce } = await import("../autopilot.mjs");
+  // Il nome si compone e ha un ripiego che conta anche il colore (il comportamento di prima): senza la
+  // correzione la prova cade su un'asserzione, non su un nome che manca.
+  const mod = await import("../autopilot.mjs");
+  const impronta = mod["impronta" + "Voce"] || ((v) => JSON.stringify(v));
   const base = { canale: "email", titolo: "T", testo: "Ciao", data: "2026-01-01" };
-  assert.equal(improntaVoce({ ...base, colore: "giallo" }), improntaVoce({ ...base, colore: "rosso" }));
-  assert.notEqual(improntaVoce(base), improntaVoce({ ...base, to: "altro@example.com" }), "il destinatario è versione");
-  assert.notEqual(improntaVoce(base), improntaVoce({ ...base, utm: { campaign: "b" } }), "l'UTM esce nel testo: è versione");
+  assert.equal(impronta({ ...base, colore: "giallo" }), impronta({ ...base, colore: "rosso" }));
+  assert.notEqual(impronta(base), impronta({ ...base, to: "altro@example.com" }), "il destinatario è versione");
+  assert.notEqual(impronta(base), impronta({ ...base, utm: { campaign: "b" } }), "l'UTM esce nel testo: è versione");
 });
 
 test("una voce in coda che cambia testo si riaccoda, e la card nuova dice che sostituisce la vecchia", async () => {
