@@ -29,14 +29,14 @@ La seconda cosa: la scheda Google è gratis e non si compra. Le regole sulle rec
 | Google, scheda attività | Regole ufficiali di nome, categoria, indirizzo, descrizione | Le scrive Google | **Letto:** [linee guida](https://support.google.com/business/answer/3038177?hl=en). Solo la prima parte: base, descrizione, nome, indirizzo. Categorie e multi-sede non mi servono e non le ho lette | Gratis |
 | Google, politica recensioni | Cosa è vietato chiedendo recensioni | Le scrive Google | **Letto:** [politica contenuti e recensioni di Maps](https://support.google.com/business/answer/2622994?hl=en) | Gratis |
 | Google, classifica locale | I tre fattori che decidono l'ordine dei risultati | Le scrive Google | **Letto:** [Tips to improve your local ranking](https://support.google.com/business/answer/7091?hl=en) | Gratis |
-| Google Search Central | Dati strutturati LocalBusiness; dati dell'attività sul sito | Documentazione ufficiale | **Letto:** [LocalBusiness](https://developers.google.com/search/docs/appearance/structured-data/local-business). Solo proprietà ed esempi, non tutta la tabella dei sottotipi. Letta anche la seconda pagina: [link](https://developers.google.com/search/docs/appearance/establish-business-details) | Gratis |
+| Google Search Central | Dati strutturati LocalBusiness; dati dell'attività sul sito | Documentazione ufficiale | **Letto:** [LocalBusiness](https://developers.google.com/search/docs/appearance/structured-data/local-business). Solo proprietà ed esempi, non tutta la tabella dei sottotipi. Letta anche la pagina «come far riconoscere a Google la tua attività»: [guida ufficiale](https://developers.google.com/search/docs/appearance/establish-business-details) | Gratis |
 | a16z (Li Jin) | Marketplace di consumo | Fondo di venture capital | **Non letto:** le due pagine provate danno «Page not found» o vuote. Solo sintesi di ricerca | Gratis |
 | Lenny Rachitsky | Come sono partiti circa 20 marketplace | Ex Airbnb | **Non letto.** Ho solo una sintesi trovata online: [Lenny](https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace-9ee) | Parte gratis |
 | Paul Graham (YC) | «Fai cose che non scalano» | Fondatore di YC | Solo ricerca. [Saggio](https://paulgraham.com/ds.HTML) non aperto | Gratis |
 | Andrew Chen / Rework | Densità locale (Uber) | Ex Uber e analisti | Solo ricerca | Gratis |
 | Jonah Berger (Wharton) | Perché le cose passano di bocca in bocca | Professore con più di 80 articoli | Solo ricerca: [Penn Today](https://penntoday.upenn.edu/2013-04-18/interviews/qa-jonah-berger) | Gratis, libro a pagamento |
 | Andy Sernovitz | Passaparola per piccole imprese | Autore di *Word of Mouth Marketing* | Solo ricerca: [MarketingProfs](https://www.marketingprofs.com/6/sernovitz1.asp) | Gratis, libro a pagamento |
-| Guide sui gruppi Facebook | Come stare nei gruppi | Opinione di praticanti | Solo ricerca: [articolo](https://www.entrepreneur.com/science-technology/7-facebook-group-etiquette-tips-for-business-owners/379090) | Gratis |
+| Guide sui gruppi Facebook | Come stare nei gruppi | Opinione di praticanti | Solo ricerca, un articolo di consigli pratici per i titolari di attività: [apri](https://www.entrepreneur.com/science-technology/7-facebook-group-etiquette-tips-for-business-owners/379090) | Gratis |
 
 ## Le idee, riscritte con parole nostre
 
@@ -172,4 +172,4 @@ Solo risultati di ricerca (non aperti):
 14. [Wharton Magazine, Go viral at will](https://magazine.wharton.upenn.edu/digital/go-viral-at-will/)
 15. [MarketingProfs, Sernovitz](https://www.marketingprofs.com/6/sernovitz1.asp)
 16. [wordofmouth.org, le 5 azioni](https://wordofmouth.org/blog/the-5-action-steps-to-get-people-talking-about-you/)
-17. [Entrepreneur, sette consigli per i titolari](https://www.entrepreneur.com/science-technology/7-facebook-group-etiquette-tips-for-business-owners/379090)
+17. [Entrepreneur, sette regole di galateo per le imprese](https://www.entrepreneur.com/science-technology/7-facebook-group-etiquette-tips-for-business-owners/379090)
