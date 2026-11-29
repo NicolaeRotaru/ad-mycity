@@ -47,3 +47,4 @@
 2026-11-29 15:41 · R04 secondo · finita (punta 0ea566e, testa 3d1cc21) · guardia ✅ · referto 3 voci del giro (2 riparate, 1 parziale), solo rosso il rosso_dichiarato · unione ⏳ · aperto K02 secondo (session_015BmpnVxCjajHRJmq4nqMdE) dalla punta di K02
 2026-11-29 15:42 · K02 · archiviato (16,34 $, 338 mila token) · nessuna
 2026-11-29 15:53 · K02 secondo · primo tempo (8057d53) · R04-006 regge, R04-011 regge, R04-007 parziale con due diff serve_file_altrui applicabili (kpi-registro.json; sentinelle.ts:84 e api/alert/route.ts:81, 11 su 11 verdi con la diff) · valida-collaudo in attesa di R06 · per l'unione: azioni.md:97 non elenca il nuovo id del «non misurato»
+2026-11-29 16:15 · K02 secondo · ramo fermo a 8057d53: atteso, aspetta R06 secondo · R06 secondo in lavoro (ultimo commit 16:05, R06-007) · segnale messo fra i noti, sorveglianza rilanciata
