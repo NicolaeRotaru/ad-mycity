@@ -64,7 +64,17 @@
           "R04-011"
         ],
         "tetto_usd": 10,
-        "ultracode": false
+        "ultracode": false,
+        "finita": {
+          "quando": "2026-11-29 15:40",
+          "punta": "0ea566ee4603b45ae0de994cc6bf3c5089e39662",
+          "testa": "3d1cc21f0386abee5792ea2223f1637095524426",
+          "esito": "006 riparata, 011 riparata, 007 parziale (due serve_file_altrui: kpi-registro.json e una diff nuova su sentinelle.ts:84 e api/alert/route.ts:81 per il «non misurato»)",
+          "verifica": "rosso_dichiarato (radiografia, riga ESITO, kpi-registro, .riparazione/)",
+          "guardia_ramo": "verde, dalla regia quinta alle 15:41",
+          "valida_referto": "un solo rosso, la verifica rosso_dichiarato: atteso per la regola della campagna",
+          "subagenti": 1
+        }
       }
     },
     "R05": {
@@ -170,14 +180,27 @@
         "punta": "0a5498841bdeae8fc7ad20ed69857071039e893b",
         "esito": "R04: 8 reggono, 3 rompe_altro (006, 007, 011). R06: 4 reggono (001, 004, 009, 010), 4 parziali (002, 003, 005, 007), 3 rompe_altro (006, 011, 012), 008 serve_file_altrui con la diff che si applica pulita su 9d41507",
         "valida_collaudo": "verde, rilanciato dalla regia quinta alle 15:28; guardia-ramo verde (solo collaudi/K02.json)",
-        "costo_usd": 14.16,
+        "costo_usd": 16.34,
         "token": 298590,
         "nuovi": [
           "RadiografiaDiSe.tsx:588 senza riserva su null (estetico)",
           "scrivi-json.mjs:137 in sola lettura torna null senza stampare, ma il messaggio dice «vedi qui sopra»"
         ],
         "per_il_ricollaudo": "K02 è a 298 mila token: il ricollaudo di R04 secondo e R06 secondo lo fa «K02 secondo»"
-      }
+      },
+      "archiviata": "2026-11-29 15:42"
+    },
+    "K02 secondo": {
+      "id": "session_015BmpnVxCjajHRJmq4nqMdE",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-k02",
+      "partenza": "0a5498841bdeae8fc7ad20ed69857071039e893b",
+      "riparatori": [
+        "R04",
+        "R06"
+      ],
+      "voci": "i giri di correzione: R04-006, 007, 011; poi le sette di R06 secondo",
+      "aperta": "2026-11-29 15:41",
+      "ultracode": false
     }
   },
   "scelta_nicola_r01_r03": {

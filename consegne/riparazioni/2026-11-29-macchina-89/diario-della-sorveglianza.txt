@@ -44,3 +44,5 @@
 2026-11-29 15:28 · R06 · giro di correzione · aperto R06 secondo (session_015BmpnXugjg8pfAdcQ4R56q) dalla punta 2a148df per 012, 006, 011 e le parziali 002, 003, 005, 007; R06 primo archiviato (22,55 $)
 2026-11-29 15:30 · R06 · piano del giro di correzione arrivato (7 voci, 2 revisori) · approvato con tre note: prova di 012 col typecheck del Pannello e niente skip, numeri di 003 nel referto, caso del crash in 007
 2026-11-29 15:30 · PR #1149 · CI su 3671dbc finita senza rossi · nessuna
+2026-11-29 15:41 · R04 secondo · finita (punta 0ea566e, testa 3d1cc21) · guardia ✅ · referto 3 voci del giro (2 riparate, 1 parziale), solo rosso il rosso_dichiarato · unione ⏳ · aperto K02 secondo (session_015BmpnVxCjajHRJmq4nqMdE) dalla punta di K02
+2026-11-29 15:42 · K02 · archiviato (16,34 $, 338 mila token) · nessuna
