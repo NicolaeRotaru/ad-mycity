@@ -35,3 +35,4 @@
 2026-11-29 15:03 · K01 · in lavoro su R05, 245 mila token, subagente qa fermo su un permesso Bash · ramo ⏳ · solo R05; R04 e R06 a K02 (aperto)
 2026-11-29 15:06 · R06 · finita · guardia ✅ · referto 12 voci di 12 (9 riparate, 1 già riparata, 1 parziale, 1 serve_file_altrui), rosso_dichiarato · unione ⏳ · a K02; 21,84 $ su 25 letti da R06 stessa
 2026-11-29 15:09 · K01 · finita · guardia ✅ (solo collaudi/K01.json) · valida-collaudo ✅ · R05: 7 reggono, 2 parziali · copiato in collaudi/, K01 archiviato
+2026-11-29 15:16 · K02 · in lavoro · guardia ✅ (solo collaudi/K02.json) · collaudo parziale spinto · nessuna
