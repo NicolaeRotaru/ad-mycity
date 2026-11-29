@@ -1905,6 +1905,21 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** la NicolaeRotaru/mycity#383 (blocco delle 17:13 qui sopra) è unita alle 17:28, dalla sessione «Pull requests merge» sulla richiesta di Nicola di unire tutte le PR aperte. CI tutta verde sull'ultima punta prima dell'unione.
 - **Colore:** 🔴 l'unione, firmata da Nicola con la sua richiesta.
 
+## 2026-11-29 03:35 — Le schede di SDG e le vetrine dei negozi si aprono e si chiudono (mycity#388)
+- **Cosa:** pagina «Ordini di SDG» dell'admin a riquadri apribili in griglia; vetrina del negozio nella home che si apre toccandola ovunque, col nome che va a capo; nella pagina del negozio, da telefono, descrizione ed etichette dietro «Mostra tutto». Ramo `claude/intelligent-tesla-l3t9eg`, commit `b1a82462` e `bfbb9147`.
+- **Perché:** Nicola, 2026-11-29 02:43-03:00, con quattro foto: «fai in modo che si possa aprire e chiudere distribuendole nella pagina in modo intelligente e semplice visivamente», poi «fai altrettanto con le vetrine del negozio» e «con la vetrina dell'azienda».
+- **Scelta mia, da confermare:** sulle vetrine della home niente «apri e chiudi» sul posto. Per chi compra aprire vuol dire entrare: un passaggio in più è fatica (paletto ④ di CONTESTO_BUSINESS).
+- **Colore:** 🟡 codice in un ramo con PR; l'unione è 🔴 e la firma Nicola.
+
+## 2026-11-29 03:56 — La home si stringe sul telefono (mycity#388, stessa PR)
+- **Cosa:** sul telefono il piè di pagina ha i gruppi di link che si aprono e si chiudono (da 1.177 a 710 punti, su ogni pagina); «Come funziona» è a righe, ma solo se il riquadro è largo almeno 16rem (da 729 a 616 punti). Commit `bad5616c` e `1a234366`.
+- **Perché:** Nicola, 2026-11-29 03:30, «poi se hai ancora tempo falla per tutta la home e le altre pagine»; alla domanda su dove partire ha scelto «Tutta la home, subito». La testata è rimasta: per stringerla andavano cambiate le parole dei pulsanti.
+- **Collaudo:** il terzo giro ha bocciato i passi col testo al 200% (351 punti su 280); riparato con la condizione dei 16rem, il ricollaudo regge 4 su 4.
+- **Colore:** 🟡 codice in un ramo con PR; l'unione è 🔴 e la firma Nicola.
+
+## 2026-11-29 04:22 — Esito: la mycity#388 è unita e online
+- **Cosa:** unita alle 04:09 con squash (`8659dd2`), tutte le verifiche automatiche verdi (le due della cassa vera saltate come sempre), GitHub la dava senza conflitti. Controllata sul sito vero alle 04:21 dal telefono: piè di pagina a gruppi apribili (710 punti), «Come funziona» a righe, vetrine col nome intero, home da 4.545 a 4.050 punti.
+- **Colore:** 🔴 l'unione, firmata da Nicola: «quando la pr è pronta fai il marge».
 ## 2026-11-29 02:40 — Nicola: «se la PR è pronta e hai fatto tutto giusto fai il merge»
 - **Cosa:** in questa sessione l'AD unisce da sé le proprie richieste quando la CI è tutta verde e non ci sono conflitti. Unite alle 02:38 NicolaeRotaru/mycity#386 (i loghi dei negozi sopra la barra in alto, trovato da Nicola con una foto) e NicolaeRotaru/ad-mycity#1144 (le misure del 29/11).
 - **Perché:** il lavoro pronto restava fermo in attesa di un clic.
@@ -1922,3 +1937,14 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Nota:** la mycity#375 era stata unita il 28/11 alle 14:40 con la sola prima parte; la pagina dei negozi e le email sono entrate adesso.
 - **Colore:** 🔴, pubblicazione in produzione, sulla richiesta esplicita di Nicola.
 
+
+## 2026-11-29 12:57 — Via di Nicola alla riparazione degli 89 difetti della macchina
+- **Cosa:** Nicola, 12:54: «inizia a risolverli mentre io rispondo alle domande». Perimetro di 89 voci lavorabili (3 bloccanti, 37 gravi, 12 medi, 37 minori), fuori le 273 a prova umana. Aperta la regia nella sessione `session_015BmpnXbfHGRgmfetKM2erg`, col quaderno `consegne/riparazioni/2026-11-29-macchina-89/REGIA.md`.
+- **Perché il tetto:** la percentuale del limite settimanale Nicola non l'ha data, e la quota è in avviso. Tetto di 300 $ di listino, il massimo dell'atteso: oltre si ferma e si chiede.
+- **Colore:** 🟡 lavoro sulla macchina, in rami e richieste di unione. Unisce l'AD, con l'autorizzazione delle 02:40.
+
+## 2026-11-29 13:37 — Nicola: la sicurezza di ottobre è chiusa, e le squadre dei gravi lavorano in modalità accurata
+- **Sicurezza:** «Garante deciso, password sì, chiavi sì, 13/10 ero io». Le carte #202 e #203 sono segnate fatte; l'accesso da amministratore del 13/10 alle 15:11 era Nicola.
+- **Regia:** Nicola ha prima scritto «R B» e subito dopo «ho sbagliato: R A». Le squadre R01, R02 e R03 (i difetti gravi) lavorano con ultracode. Il tetto della campagna passa da 300 a circa 310 $, la stima di A che Nicola aveva davanti. Correzione mandata alla regia seconda.
+- **AI del sito (56, 57, 58):** le funzioni si collegano e hanno i loro tetti (2 € al giorno per negozio, 20 € per il sito), ma il lavoro lo fa l'AD e mai un'API di IA a pagamento. È coerente col fatto ad.uso-e-crediti.
+- **Colore:** 🟡.
