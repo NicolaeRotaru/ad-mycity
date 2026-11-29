@@ -38,7 +38,14 @@
       "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m04",
       "onda": 1,
       "ultracode": false,
-      "aperta": "2026-11-29 13:27"
+      "aperta": "2026-11-29 13:27",
+      "finita": {
+        "quando": "2026-11-29 14:40",
+        "punta": "7f49ef986914e18d3fafe028fde8076629b35870",
+        "testa": "3def718207544bc922f28b8b3b6207b33237457e",
+        "verifica": "rosso: kpi-registro (R04-007), .riparazione/ in allocazione-check, riga ESITO, radiografia; fuori territorio, li fa la regia all unione",
+        "costo_usd_ultimo_letto": 12.97
+      }
     },
     "R05": {
       "id": "session_015BmpnXRf1w1rgTVVFJvKho",
@@ -71,6 +78,17 @@
         "R05"
       ],
       "aperta": "2026-11-29 14:25",
+      "ultracode": false
+    },
+    "K02": {
+      "id": "session_015BmpnZ4Y5XNMtrMzzeGAL8",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-k02",
+      "partenza": "a536f27648b44711fa7917f874720ba856a854e9",
+      "riparatori": [
+        "R04",
+        "R06"
+      ],
+      "aperta": "2026-11-29 15:03",
       "ultracode": false
     }
   },
@@ -114,5 +132,9 @@
     "quando": "2026-11-29 14:14",
     "token": 336196,
     "costo_usd": 8.49
+  },
+  "costo_non_leggibile": {
+    "dal": "2026-11-29 15:03",
+    "cosa": "get_session non mostra più usage.cost_usd, né alla regia né alle figlie: il freno diventa la storia, 300 mila token per collaudatore"
   }
 }

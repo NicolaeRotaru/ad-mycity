@@ -22,3 +22,14 @@
 2026-11-29 14:18 · R06 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
 2026-11-29 14:18 · onda 1 · prova-unione ⏳
 2026-11-29 14:26 · R05 · finita · guardia ✅ · referto 10 voci di 10 (6 riparate, 2 parziali, 2 serve_file_altrui), verifica rosso_dichiarato · unione ⏳ · K01 aperto per R05; a R05: tenere rosso_dichiarato fino al cancello sull'albero unito
+2026-11-29 15:02 · R01 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 15:02 · R02 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 15:02 · R03 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 15:02 · R04 · in lavoro FINITA · guardia ✅ · referto 🔴 12 voci · unione (sotto) · nessuna
+2026-11-29 15:02 · R05 · in lavoro FINITA · guardia ✅ · referto 🔴 10 voci · unione (sotto) · nessuna
+2026-11-29 15:02 · R06 · in lavoro · guardia ✅ · referto ⏳ 12 voci · unione (sotto) · nessuna
+2026-11-29 15:02 · K01 · ramo non ancora spinto · guardia – · collaudo – · nessuna
+2026-11-29 15:02 · onda 1 · prova-unione ⏳
+2026-11-29 15:03 · R04 · finita · guardia ✅ · referto 12 voci di 12 (8 riparate, 3 parziali, 1 già riparata, 1 serve_file_altrui), verifica rossa fuori territorio · unione ⏳ · accettata; collaudo a K02
+2026-11-29 15:03 · R06 · BLOCKED sulla decisione della verifica · guardia ✅ · referto 12 voci, finita false · unione ⏳ · send_message: strada (a), rosso_dichiarato; collaudo a K02
+2026-11-29 15:03 · K01 · in lavoro su R05, 245 mila token, subagente qa fermo su un permesso Bash · ramo ⏳ · solo R05; R04 e R06 a K02 (aperto)
