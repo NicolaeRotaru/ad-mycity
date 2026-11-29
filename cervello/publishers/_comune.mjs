@@ -39,7 +39,7 @@ import { pausaAttiva } from "../consenso-azione.mjs";
  * esiti dei publisher hanno già la forma «non è partito, ed ecco perché», quindi un rifiuto si
  * racconta da solo senza far esplodere il giro.
  */
-export async function postJSON(url, headers, body) {
+export async function postJSON(url, headers, body, { fetchFn = fetch, timeoutMs = TIMEOUT_FETCH_MS } = {}) {
   if (!LIVE) {
     return { ok: false, status: 0, bloccato: true, text: "DRY-RUN: AUTOPILOT_LIVE non è 1 — niente esce davvero" };
   }
@@ -47,8 +47,22 @@ export async function postJSON(url, headers, body) {
   if (pausa.bloccante) {
     return { ok: false, status: 0, bloccato: true, text: `cancello: ${pausa.motivo}` };
   }
-  const r = await fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
-  return { ok: r.ok, status: r.status, text: (await r.text()).slice(0, 300) };
+  // Un errore di rete o un server che non risponde diventano un esito («non è partito, ed ecco perché»),
+  // non un'eccezione che uccide il giro né una richiesta appesa per sempre.
+  try {
+    const r = await fetchConTimeout(url, { method: "POST", headers, body: JSON.stringify(body) }, { fetchFn, timeoutMs });
+    return { ok: r.ok, status: r.status, text: (await r.text()).slice(0, 300) };
+  } catch (e) {
+    return { ok: false, status: 0, text: `errore di rete o timeout (${timeoutMs} ms): ${e?.message || e}` };
+  }
+}
+
+// Tempo massimo di una chiamata verso il mondo. Oltre, la chiamata si interrompe.
+export const TIMEOUT_FETCH_MS = 15000;
+
+// fetch con un AbortSignal che scatta allo scadere del tempo. `fetchFn` è iniettabile per provarlo senza rete.
+export function fetchConTimeout(url, init = {}, { fetchFn = fetch, timeoutMs = TIMEOUT_FETCH_MS } = {}) {
+  return fetchFn(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
 }
 
 // Applica i parametri UTM a un eventuale link nel testo (tracciamento campagne in GA4/PostHog).

@@ -207,9 +207,43 @@ export function salvaCalendario(voci, percorso = CALENDARIO) {
   }
 }
 
-// Il punto in cui l'autopilota esegue il publisher.
+// Lock di file all'avvio dello scheduler: due giri insieme pubblicherebbero due volte.
+// Un lock lasciato da un processo morto (pid non più vivo) si riprende.
+export function prendiLock(percorso) {
+  const scrivi = () => writeFileSync(percorso, String(process.pid), { flag: "wx" });
+  try {
+    scrivi();
+    return { ok: true };
+  } catch (e) {
+    if (e.code !== "EEXIST") return { ok: false, motivo: `lock non scrivibile: ${e.message}` };
+  }
+  const pid = Number(String(readFileSync(percorso, "utf8")).trim());
+  let vivo = false;
+  if (pid > 0) {
+    try { process.kill(pid, 0); vivo = true; } catch (e) { vivo = e.code === "EPERM"; }
+  }
+  if (vivo) return { ok: false, motivo: `un altro giro è già in corso (pid ${pid}, lock ${percorso})` };
+  try {
+    unlinkSync(percorso);
+    scrivi();
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, motivo: `lock non ripreso: ${e.message}` };
+  }
+}
+
+export function rilasciaLock(percorso) {
+  try { unlinkSync(percorso); } catch { /* già tolto */ }
+}
+
+// Il punto in cui l'autopilota esegue il publisher. Un'eccezione del publisher diventa
+// l'esito «errore», non la morte del processo.
 export async function eseguiPublisher(pub, voce, ctx) {
-  return await pub(voce, ctx);
+  try {
+    return await pub(voce, ctx);
+  } catch (e) {
+    return { canale: voce.canale, stato: "errore", dettaglio: `il publisher ha lanciato: ${e?.message || e}` };
+  }
 }
 
 function stato() {
@@ -242,7 +276,16 @@ export async function giro(tutto, opz = {}) {
   const trovaPub = opz.publisherPer || publisherPer;
   const cancello = opz.cancello || cancelloInvio;
 
-  return await giroConLock(tutto, { live, calendario, coda, trovaPub, cancello });
+  const lock = prendiLock(`${calendario}.lock`);
+  if (!lock.ok) {
+    console.log(`⛔ Non parto: ${lock.motivo}.`);
+    return { partito: false, motivo: lock.motivo };
+  }
+  try {
+    return await giroConLock(tutto, { live, calendario, coda, trovaPub, cancello });
+  } finally {
+    rilasciaLock(`${calendario}.lock`);
+  }
 }
 
 async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, cancello }) {
@@ -327,11 +370,13 @@ async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, canc
       voce.storico = conStorico(voce, { quando: timbroMinuto(), statoPrima: voce.stato, esito: r.stato });
       voce.stato = "pubblicato";
       voce.pubblicatoIl = new Date().toISOString();
+      // SUBITO su disco, voce per voce: se il processo muore dopo, quelle già uscite non si rimandano.
+      if (!salvaCalendario([voce], calendario)) {
+        console.error(`‼️ ${voce.id} è uscita ma il calendario non si salva: mi fermo per non rimandarla.`);
+        break;
+      }
     }
   }
-
-  // Se in LIVE abbiamo pubblicato qualcosa, persistiamo lo stato aggiornato del calendario.
-  if (LIVE && pubblicate) salvaCalendario(daFare.filter((x) => x.stato === "pubblicato"), calendario);
 
   console.log(`\n✅ Fatto. ${LIVE ? `pubblicate: ${pubblicate} · bloccate dal consenso: ${bloccate} · ` : ""}non verdi da accodare: ${daAccodare} · accodate ora: ${accodate} · già in coda: ${giaInCoda} · errori: ${errori} · saltate: ${saltate}`);
   console.log(`   log: creativi/output/autopilot-log.jsonl${!LIVE ? "  (DRY-RUN: niente e' partito davvero, ma le proposte sono in coda)" : ""}`);
