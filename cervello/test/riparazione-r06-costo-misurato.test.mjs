@@ -168,6 +168,11 @@ test("costo-ai scrive il verdetto della misura nel registro, accanto al numero s
 
 test("il tetto scende quando la copertura sale, e non risale quando torna giù", () => {
   conCopia({ voci: unoSuQuattro, tetto: 50 }, ({ radice, tettoCopia, registro }) => {
+    // Secondo giro: il tetto si abbassa su una settimana di giorni, non sul giorno di oggi da solo.
+    // Sei giorni nello storico con la stessa copertura (3 misurati su 4) più oggi: 28 giri, giorno peggiore 25%.
+    const settimana = JSON.parse(readFileSync(registro, "utf8"));
+    settimana.storico_giorni = Array.from({ length: 6 }, (_, i) => ({ data: `2026-11-${22 + i}`, copertura: { con_numero: 4, misurati: 3 } }));
+    writeFileSync(registro, JSON.stringify(settimana, null, 2));
     const a = gira(radice, "costo-ai.mjs", ["--abbassa-tetto-misura"]);
     assert.equal(a.uscita, 0);
     assert.equal(JSON.parse(readFileSync(tettoCopia, "utf8")).tetto, 25, "25% senza misura: il tetto scende da 50 a 25");

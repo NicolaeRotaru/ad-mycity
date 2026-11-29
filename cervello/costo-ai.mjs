@@ -16,6 +16,7 @@ import { dirname, join } from "node:path";
 import { AD_ROOT, nowPiacenza, stampSegnale } from "./git-github.mjs";
 import { tokenPerGate } from "./fonte-numero.mjs";
 import { msDaTimbro } from "./ora-piacenza.mjs";
+import { coperturaMisura } from "./conto-motore.mjs";
 
 const JSON_MODE = process.argv.includes("--json");
 // Dove vive il registro. L'override esiste perche' una prova possa far girare il comando VERO su un
@@ -138,15 +139,61 @@ export const TETTO_MISURA_FILE = process.env.COSTO_MISURA_TETTO_FILE || join(AD_
 /** Un tetto è un numero vero: `null`, una stringa o una chiave tolta non valgono zero. */
 const eTetto = (t) => typeof t === "number" && Number.isFinite(t);
 
-/** Quanti run del conto NON hanno una misura vera (stima grezza, o nessun numero), in percentuale. */
+/**
+ * Quanti run del conto NON hanno una misura vera, in percentuale: è il rovescio della COPERTURA
+ * (`coperturaMisura` di conto-motore.mjs), con la stessa popolazione. I giri saltati entrano nel
+ * conto con `--token=0` (giro.sh): non hanno speso niente, quindi non sono «senza misura» — la
+ * copertura li esclude, e prima questo tetto li contava: 2 misurati e 2 saltati davano copertura
+ * 100% e quota senza misura 50%, rosso falso col tetto a 0.
+ */
 export function quotaSenzaMisura(voci) {
-  const tutte = Array.isArray(voci) ? voci.filter(Boolean) : [];
-  const misurati = tutte.filter((v) => Number.isFinite(Number(v?.token)) && Number(v.token) > 0 && v?.stima_grezza !== true).length;
+  const c = coperturaMisura((Array.isArray(voci) ? voci : []).filter(Boolean));
   return {
-    run: tutte.length,
-    misurati,
-    quota_pct: tutte.length ? Math.round(((tutte.length - misurati) / tutte.length) * 100) : null,
+    run: c.run,
+    con_numero: c.misurati + c.stimati,
+    misurati: c.misurati,
+    quota_pct: c.copertura_pct === null ? null : 100 - c.copertura_pct,
   };
+}
+
+/**
+ * Su quanti giorni si abbassa il tetto, e con quanti giri almeno. Un giorno solo non basta: un giorno
+ * con un run solo e misurato portava il tetto a 0 per sempre, e il primo giro stimato dopo era rosso.
+ *  · 7 giorni con dei giri misurabili: una settimana intera, così ci stanno i giorni feriali e il fine
+ *    settimana, che hanno giri diversi;
+ *  · 20 giri con un numero in tutto (circa tre al giorno): sotto, un giro solo sposta la quota di
+ *    cinque punti o più;
+ *  · il tetto scende alla quota del giorno PEGGIORE della finestra, non alla media: un tetto sotto un
+ *    giorno normale farebbe rosso il prossimo giorno normale.
+ */
+export const FINESTRA_TETTO_GIORNI = 7;
+export const MIN_GIRI_TETTO = 20;
+
+/** La copertura di un giorno com'è archiviata nello storico. */
+export function coperturaDelGiorno(voci) {
+  const q = quotaSenzaMisura(voci);
+  return { con_numero: q.con_numero, misurati: q.misurati };
+}
+
+/**
+ * La quota su cui abbassare il tetto, dalla finestra di giorni (oggi + lo storico, i più recenti).
+ * PURA. `quota_pct` null quando la finestra non basta: allora il tetto non si tocca.
+ */
+export function quotaPerAbbassare(vociOggi, storico = [], { giorni = FINESTRA_TETTO_GIORNI, minimo = MIN_GIRI_TETTO } = {}) {
+  const valido = (g) => g && Number.isFinite(g.con_numero) && Number.isFinite(g.misurati) && g.con_numero > 0;
+  const finestra = [coperturaDelGiorno(vociOggi), ...(Array.isArray(storico) ? storico : []).map((g) => g?.copertura)]
+    .filter(valido)
+    .slice(0, giorni);
+  const giri = finestra.reduce((s, g) => s + g.con_numero, 0);
+  const base = { giorni: finestra.length, giri, finestra_giorni: giorni, minimo_giri: minimo };
+  if (finestra.length < giorni) {
+    return { ...base, quota_pct: null, motivo: `servono ${giorni} giorni con dei giri misurabili, ne ho ${finestra.length}` };
+  }
+  if (giri < minimo) {
+    return { ...base, quota_pct: null, motivo: `servono almeno ${minimo} giri con un numero in ${giorni} giorni, ne ho ${giri}` };
+  }
+  const quote = finestra.map((g) => Math.round(((g.con_numero - g.misurati) / g.con_numero) * 100));
+  return { ...base, quota_pct: Math.max(...quote), motivo: null };
 }
 
 /**
@@ -159,7 +206,7 @@ export function verdettoQuotaStimati({ voci, tetto } = {}) {
   if (!eTetto(tetto)) {
     return { ...base, ok: null, senza_tetto: true, motivo: "nessun tetto leggibile sulla quota di run senza misura: senza un massimo non posso dire se la misura vera si è scollegata (⚪, non ✅)" };
   }
-  if (q.quota_pct === null) return { ...base, ok: null, senza_tetto: false, motivo: "zero run nel conto: niente da misurare (⚪, non ✅)" };
+  if (q.quota_pct === null) return { ...base, ok: null, senza_tetto: false, motivo: "nessun run con un numero nel conto (zero run, o solo giri saltati): niente da misurare (⚪, non ✅)" };
   if (q.quota_pct > tetto) {
     return { ...base, ok: false, senza_tetto: false, motivo: `${q.quota_pct}% dei run senza misura vera contro un tetto di ${tetto}%: la misura si è scollegata, o si registra a stima ciò che prima si misurava` };
   }
@@ -247,13 +294,18 @@ function main() {
       console.error(`⛔ non abbasso niente: ${letto.motivo}. Il tetto si rimette a mano, con un perché.`);
       process.exit(2);
     }
-    const q = quotaSenzaMisura(stato.oggi?.voci || []);
+    // Non il giorno di oggi da solo: la finestra di giorni (quotaPerAbbassare), o niente.
+    const q = quotaPerAbbassare(stato.oggi?.voci || [], stato.storico_giorni || []);
+    if (q.quota_pct === null) {
+      console.log(`Il tetto resta ${letto.tetto}%: ${q.motivo}. Un giorno solo non abbassa il tetto.`);
+      process.exit(0);
+    }
     const nuovo = tettoCheScende(letto.tetto, q.quota_pct);
     if (nuovo < letto.tetto) {
       writeFileSync(TETTO_MISURA_FILE, JSON.stringify({ ...letto.conf, tetto: nuovo, aggiornato: oggiData }, null, 2) + "\n", "utf8");
-      console.log(`📉 Tetto della quota senza misura sceso da ${letto.tetto}% a ${nuovo}%. (Scende e non risale.)`);
+      console.log(`📉 Tetto della quota senza misura sceso da ${letto.tetto}% a ${nuovo}% (giorno peggiore di ${q.giorni} giorni, ${q.giri} giri). (Scende e non risale.)`);
     } else {
-      console.log(`Il tetto resta ${letto.tetto}%: oggi la quota senza misura è ${q.quota_pct ?? "non misurata"}${q.quota_pct === null ? "" : "%"}, e un tetto non si alza mai.`);
+      console.log(`Il tetto resta ${letto.tetto}%: il giorno peggiore della finestra è al ${q.quota_pct}%, e un tetto non si alza mai.`);
     }
     process.exit(0);
   }
@@ -287,6 +339,8 @@ function main() {
       token_stimati: stato.oggi.token_stimati || 0,
       token_per_gate: perGateIeri.valore ?? 0,
       durata_sec_totale: stato.oggi.durata_sec_totale,
+      // AR-746 — la copertura del giorno, per abbassare il tetto su una finestra e non su un giorno.
+      copertura: coperturaDelGiorno(stato.oggi.voci),
     });
     if (stato.storico_giorni.length > 60) stato.storico_giorni = stato.storico_giorni.slice(0, 60);
     stato.oggi = { data: oggiData, runs: 0, token_totali: 0, durata_sec_totale: 0, voci: [] };
