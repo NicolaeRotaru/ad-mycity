@@ -49,3 +49,4 @@
 2026-11-29 15:53 · K02 secondo · primo tempo (8057d53) · R04-006 regge, R04-011 regge, R04-007 parziale con due diff serve_file_altrui applicabili (kpi-registro.json; sentinelle.ts:84 e api/alert/route.ts:81, 11 su 11 verdi con la diff) · valida-collaudo in attesa di R06 · per l'unione: azioni.md:97 non elenca il nuovo id del «non misurato»
 2026-11-29 16:15 · K02 secondo · ramo fermo a 8057d53: atteso, aspetta R06 secondo · R06 secondo in lavoro (ultimo commit 16:05, R06-007) · segnale messo fra i noti, sorveglianza rilanciata
 2026-11-29 16:16 · regia sesta · aperta (session_015BmpnZUoagRpPrWvL7Xz5S), id in sessioni.json · sorveglianza muta rilanciata
+2026-11-29 16:17 · R06 secondo · BLOCKED: revisore C fermo su un permesso Bash; 26,19 $ (oltre il 70% di 35 $), lavoro non spinto, cancello verde su 4bea5d1 · interrotta e chiesta la consegna subito, senza revisore C
