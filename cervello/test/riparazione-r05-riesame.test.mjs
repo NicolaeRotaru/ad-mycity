@@ -88,3 +88,39 @@ test("la riserva del riesame conta le lenti attese: con meno pacchetti che lenti
   assert.equal(largo.etichette.filter((l) => l.startsWith("riesame")).length, 3, "un revisore per lente");
   assert.deepEqual(largo.esito.agenti.saltati, []);
 });
+
+test("un pacchetto dal piano senza file (file: []) tiene comunque il posto di un revisore: a tetto stretto il riesame non salta", async () => {
+  // Il piano di schede-pacchetto da' file [] a ogni pacchetto con territorio «(...)» senza percorsi citati.
+  // La riserva contava le lenti dei file del piano: zero lenti, zero posti, e il revisore saltava dal tetto.
+  const schede = {
+    ondata: 5,
+    pacchetti: [{ chiave: "lib/v/m.ts", file: [], rischio: "soldi", lente: "l-v", difetti: [{ chiave: "k1", titolo: "t", gravita: "grave" }] }],
+    lenti_per_file: { "lib/v/m.ts": "lv" },
+  };
+  const squadra = (l) => (/^squadra/.test(l) ? { ramo: "r", worktree: "wv", commit: "cv", chiusi: ["k1"], file_toccati: ["lib/v/m.ts"] } : undefined);
+  for (let max = 1; max <= 8; max++) {
+    let c = 0;
+    const { esito } = await lancia((l) => (l.startsWith("collaudo") && ++c <= 2 ? { regge: false, perche: "rosso", difetti: [] } : squadra(l)), { ...ARGS, schede, max_agenti: max });
+    const saltatiRiesame = esito.agenti.saltati.filter((l) => l.startsWith("riesame"));
+    // Un posto per il riesame e' sempre tenuto: se il riesame e' saltato, e' perche' il tetto e' piu' stretto del
+    // minimo possibile (squadra + collaudo + riesame = 3), non perche' le squadre si sono mangiate la riserva.
+    if (max >= 3) assert.deepEqual(saltatiRiesame, [], "tetto " + max + ": il riesame deve avere il suo posto");
+  }
+});
+
+test("la riserva del riesame ha il tetto di 4: con sei lenti attese si tengono quattro posti, non sei", async () => {
+  // Un pacchetto a rischio con sei file in sei lenti: il riesame fonde le lenti in 4 revisori, quindi la riserva
+  // e' min(4, 6) = 4. Tetto 7: una squadra e due collaudi hanno i loro tre posti, i revisori i quattro tenuti.
+  // Senza il tetto la riserva sarebbe 6 e i collaudi salterebbero dal tetto per tenere due posti che nessuno usa.
+  const file = ["lib/t/a.ts", "lib/t/b.ts", "lib/t/c.ts", "lib/t/d.ts", "lib/t/e.ts", "lib/t/f.ts"];
+  const schede = {
+    ondata: 6,
+    pacchetti: [{ chiave: "lib/t/a.ts", file, rischio: "soldi", lente: "l1", difetti: [{ chiave: "k1", titolo: "t", gravita: "grave" }] }],
+    lenti_per_file: Object.fromEntries(file.map((f, i) => [f, "lente-" + i])),
+  };
+  const r = await lancia(undefined, { ...ARGS, schede, max_agenti: 7 });
+  assert.deepEqual(r.esito.agenti.saltati, [], "ne' la squadra, ne' i due collaudi, ne' un revisore saltati dal tetto");
+  assert.equal(r.etichette.filter((l) => /^squadra/.test(l)).length, 1);
+  assert.equal(r.etichette.filter((l) => l.startsWith("riesame")).length, 4, "sei lenti fuse in quattro revisori");
+  assert.equal(r.esito.agenti.usati, 7);
+});

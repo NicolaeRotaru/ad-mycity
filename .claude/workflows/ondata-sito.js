@@ -137,7 +137,9 @@ for (const p of PAC) {
 }
 // Il riesame fa un revisore per LENTE (non per pacchetto): il posto tenuto da parte si conta sulle lenti attese
 // dal piano, le stesse con cui il riesame raggruppera' i file (lenti_per_file, poi la lente del pacchetto), con tetto 4.
-const LENTI_ATTESE = new Set(PAC.flatMap((p) => p.file.map((f) => LPF[f] || p.lente || "qa-flussi")))
+// Un pacchetto che dal piano non dichiara file (file: []) conta comunque la sua lente: il riesame guarda lo stesso
+// i file che la squadra tocca, e prima di contare sulle lenti la riserva era almeno uno.
+const LENTI_ATTESE = new Set(PAC.flatMap((p) => (p.file.length ? p.file.map((f) => LPF[f] || p.lente || "qa-flussi") : [p.lente || "qa-flussi"])))
 const RISERVA_RIESAME = Math.min(MAX_REVISORI, LENTI_ATTESE.size)
 
 // ── i freni ────────────────────────────────────────────────────────────────────────────────────
