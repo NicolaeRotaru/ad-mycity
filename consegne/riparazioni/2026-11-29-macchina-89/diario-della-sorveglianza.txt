@@ -52,3 +52,5 @@
 2026-11-29 16:17 · R06 secondo · BLOCKED: revisore C fermo su un permesso Bash; 26,19 $ (oltre il 70% di 35 $), lavoro non spinto, cancello verde su 4bea5d1 · interrotta e chiesta la consegna subito, senza revisore C
 2026-11-29 17:57 · R06 secondo · finita (punta a3dd01b, testa 4bea5d1), 26,19 $ · guardia ✅ · referto 7 voci del giro (5 riparate, 2 parziali), solo rosso il rosso_dichiarato · unione ⏳ · mandata a K02 secondo
 2026-11-29 17:57 · spesa · circa 151 $ (103 alle 15:28 + R04 secondo 5,53 + R06 secondo 26,19 + K02 secondo 5,08 + quinta 9,78 + sesta 2,42) · R01-R03 secondo: ultracode attivo in get_session, 0 token · all'AD: proiezione con ultracode circa 345 $, senza circa 260 $, tetto 310 $
+2026-11-29 18:16 · K02 secondo · un revisore qa (R06-002, R06-003) fermo su un permesso Bash: secondo caso oggi dopo R06 secondo · detto di fermarlo e giudicare lui le due voci · primi verdetti: rimessa ok su 7, 012 regge, 011 non chiusa del tutto
+2026-11-29 18:16 · sorveglianza muta · fermata dal tetto di 2 ore del sottofondo, senza segnali: il battito di 7200 s è uguale al tetto e non esce mai pulito · rilanciata con SORVEGLIA_BATTITO=6600
