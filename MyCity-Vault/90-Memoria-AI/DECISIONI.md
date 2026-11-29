@@ -1892,3 +1892,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 ## 2026-11-28 17:28 — Esito: il menu dell'account e la campanella dell'admin sono uniti
 - **Cosa:** la NicolaeRotaru/mycity#383 (blocco delle 17:13 qui sopra) è unita alle 17:28, dalla sessione «Pull requests merge» sulla richiesta di Nicola di unire tutte le PR aperte. CI tutta verde sull'ultima punta prima dell'unione.
 - **Colore:** 🔴 l'unione, firmata da Nicola con la sua richiesta.
+
+## 2026-11-29 02:40 — Nicola: «se la PR è pronta e hai fatto tutto giusto fai il merge»
+- **Cosa:** in questa sessione l'AD unisce da sé le proprie richieste quando la CI è tutta verde e non ci sono conflitti. Unite alle 02:38 NicolaeRotaru/mycity#386 (i loghi dei negozi sopra la barra in alto, trovato da Nicola con una foto) e NicolaeRotaru/ad-mycity#1144 (le misure del 29/11).
+- **Perché:** il lavoro pronto restava fermo in attesa di un clic.
+- **Colore:** 🔴 l'unione sul sito (è una pubblicazione), firmata da Nicola con questa frase. Non è scritta in `registro-fatti.json` (`flusso.pr-sempre`): vale per questa sessione finché lui non dice che vale sempre.
+
+## 2026-11-29 02:45 — Nicola: «riapri quelli fermi dal 5 novembre e trova i file delle 20 a metà»
+- **Cosa:** tolto il rinvio del 5/11 dalle 123 voci della macchina («li riprendiamo dopo aver finito di risolvere il marketplace»). Il testo del rinvio resta nella scheda, nel campo `ripresa_tolta`: non si cancella niente. Scritto il campo `dove` nelle 20 voci a metà o senza indirizzo, coi file che esistono alla base.
+- **Cosa è venuto fuori:** le 123 sono tutte a prova umana, quindi il perimetro le tiene ancora fuori dalle lavorabili. Le 9 voci senza indirizzo sono entrate: le lavorabili salgono da 80 a 89. Due voci sembrano già risolte e restano da confermare: AR-618 (0 senior su 120 senza il campo model) e AR-047 (oggi c'è una sola cartella memoria-squadra).
+- **Colore:** 🟡, chiesto da Nicola.
