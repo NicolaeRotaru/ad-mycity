@@ -1,0 +1,206 @@
+{
+  "sessione": "R04",
+  "aggiornato": "2026-11-29 14:06",
+  "finita": false,
+  "testa": "e173fd57f021a38c4be5cabd45da6428efc567a0",
+  "verifica": {
+    "comando": "node cervello/cancello-lotto.mjs",
+    "esito": "",
+    "testa": "",
+    "nota": ""
+  },
+  "voci": [
+    {
+      "id": "R04-001",
+      "chiave": "AR-193",
+      "esito": "parziale",
+      "commit": "35fbe8a2c8b261751c7a363deb33ad20f53b21bf",
+      "file_toccati": [
+        "cervello/glossario-kpi-check.mjs"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r04-ritorno-contenuti.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r04-ritorno-contenuti.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base 35fbe8a2c8b261751c7a363deb33ad20f53b21bf^ --file cervello/glossario-kpi-check.mjs --prove cervello/test/riparazione-r04-ritorno-contenuti.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": false,
+      "cosa_ho_fatto": "Il guardiano del glossario dei KPI legge anche il calendario editoriale: una voce «pubblicato» senza `riferimento`, o senza una lettura in `risultati` dopo 24 ore e dopo 7 giorni, lo fa uscire 1; un calendario illeggibile 2. Oggi nessuna voce è uscita: resta 0 (0 contenuti usciti).",
+      "cosa_resta": "(1) Chi scrive il riferimento: i publisher non restituiscono l'id del contenuto uscito e l'autopilota non lo salva nel calendario (serve_file_altrui). (2) I lettori veri delle metriche a 24h e 7g, che scrivano `risultati: [{letto_il, reach, …}]` nella voce: servono le chiavi di lettura dei canali (Meta insights, Business Profile performance, Resend): parte non_codice finché le chiavi non ci sono. Il ramo n8n non restituisce un id: quelle uscite resteranno «senza riferimento». La clausola (a) della scheda era già vera: kpi-registro.json obbliga file e funzione per ogni KPI, glossario-kpi.mjs:103-105 fallisce se mancano e :176-188 controlla che la funzione esista.",
+      "serve_file_altrui": [
+        {
+          "file": "cervello/autopilot.mjs",
+          "modifica": "riga ~268, dopo `voce.stato = \"pubblicato\";` aggiungere `if (r.riferimento) voce.riferimento = String(r.riferimento);`. Riga ~278, sostituire `if (agg) { v.stato = \"pubblicato\"; v.pubblicatoIl = agg.pubblicatoIl; v.storico = agg.storico; }` con `if (agg) { v.stato = \"pubblicato\"; v.pubblicatoIl = agg.pubblicatoIl; v.storico = agg.storico; if (agg.riferimento) v.riferimento = agg.riferimento; }`"
+        },
+        {
+          "file": "cervello/publishers/facebook.mjs",
+          "modifica": "riga 55: `return esito(\"facebook\", r.ok ? \"inviato\" : \"errore\", r.ok ? \"\" : `${r.status} ${r.text}`);` → `return { ...esito(\"facebook\", r.ok ? \"inviato\" : \"errore\", r.ok ? \"\" : `${r.status} ${r.text}`), riferimento: r.ok ? (/\"post_id\"\\s*:\\s*\"([^\"]+)\"/.exec(r.text)?.[1] ?? /\"id\"\\s*:\\s*\"([^\"]+)\"/.exec(r.text)?.[1] ?? null) : null };` (Graph: {id} su /feed, {id, post_id} su /photos: per le metriche serve post_id)"
+        },
+        {
+          "file": "cervello/publishers/instagram.mjs",
+          "modifica": "riga 67: stessa forma, `riferimento: p.ok ? (/\"id\"\\s*:\\s*\"([^\"]+)\"/.exec(p.text)?.[1] ?? null) : null` (media_publish risponde {id})"
+        },
+        {
+          "file": "cervello/publishers/gbp.mjs",
+          "modifica": "riga 63: stessa forma, `riferimento: r.ok ? (/\"name\"\\s*:\\s*\"([^\"]+)\"/.exec(r.text)?.[1] ?? null) : null` (localPosts risponde {name: accounts/…/localPosts/…})"
+        },
+        {
+          "file": "cervello/publishers/telegram.mjs",
+          "modifica": "riga 45: stessa forma, `riferimento: r.ok ? (/\"message_id\"\\s*:\\s*(\\d+)/.exec(r.text)?.[1] ?? null) : null` (postJSON tronca la risposta a 300 caratteri: la regex regge, JSON.parse no)"
+        },
+        {
+          "file": "cervello/publishers/email.mjs",
+          "modifica": "riga 53: stessa forma, `riferimento: r.ok ? (/\"id\"\\s*:\\s*\"([^\"]+)\"/.exec(r.text)?.[1] ?? null) : null` (Resend risponde {id})"
+        },
+        {
+          "file": "cervello/giro.sh",
+          "modifica": "facoltativo, riga 665: `GLOSSARIO_KPI_TITOLO=\"HARD — AR-962: un numero senza definizione condivisa\"` → `GLOSSARIO_KPI_TITOLO=\"HARD — AR-962/AR-193: un numero senza definizione condivisa, o un contenuto uscito senza ritorno\"` (le righe del problema arrivano già giuste nell'uscita)"
+        }
+      ],
+      "mutante": {
+        "file": "cervello/glossario-kpi-check.mjs",
+        "cerca": "    if (oreDaUscita >= orePrima && letture.length === 0) {",
+        "sostituisci": "    if (false) {"
+      },
+      "verifica_cantiere": {
+        "comando": "node --test cervello/test/riparazione-r04-ritorno-contenuti.test.mjs"
+      },
+      "nota_fix": "Scheda e codice non concordano: publishers/index.mjs non serviva (il guardiano non lo importa: la prova «come sul server» di glossario-kpi.test.mjs copia solo i file in cervello/ e un import di publishers/ l'avrebbe accecata); la regola sta in pubblicazioniSenzaRitorno, pura ed esportata da glossario-kpi-check.mjs, e misura il dato del calendario, non una dichiarazione dei canali."
+    },
+    {
+      "id": "R04-002",
+      "chiave": "AR-962",
+      "esito": "gia_riparato_prima",
+      "prova": "Alla base 35b75adb: cervello/documenti-di-governo.mjs:73 dà alla voce glossario-kpi `guardiano: \"cervello/glossario-kpi-check.mjs\"` (nessuna attesa); cervello/kpi-registro.json elenca 42 KPI con file e funzione; cervello/giro.sh:657 lancia il guardiano a ogni giro; `node --test cervello/test/glossario-kpi.test.mjs` verde (25 casi) e `node cervello/glossario-kpi-check.mjs` esce 0 (42 KPI, 3 vetrine su 3, 144 campi, 56 righe nel glossario). È il lavoro del 15/11 descritto nella nota_fix della scheda: la scheda è rimasta «aperto».",
+      "verifica_cantiere": {
+        "comando": "node --test cervello/test/glossario-kpi.test.mjs"
+      },
+      "nota_fix": "Le tre clausole sono già in codice dal 15/11; quello che il guardiano non copre (le altre rotte di numeri del Pannello) è la scheda AR-1175, non questa."
+    },
+    {
+      "id": "R04-003",
+      "chiave": "AR-739",
+      "esito": "riparato",
+      "commit": "de2fdeb4a512f181e093d6f12a3029f6c7dcbd16",
+      "file_toccati": [
+        "cervello/vps/setup.sh"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r04-setup-riallinea.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r04-setup-riallinea.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base de2fdeb4a512f181e093d6f12a3029f6c7dcbd16^ --file cervello/vps/setup.sh --prove cervello/test/riparazione-r04-setup-riallinea.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "Prima di checkout -f e reset --hard, setup.sh passa `git status --porcelain` delle cartelle di memoria a `scritture-a-rischio.mjs decidi` e su «metti-da-parte» fa `stash push -u` con nome parlante e identità propria; senza node o senza risposta vale il caso prudente; se la stash non riesce il codice non si riallinea. La prova esegue il blocco vero di setup.sh su un repo git temporaneo (origin nudo, HOME vuota, nessuna identità git).",
+      "mutante": {
+        "file": "cervello/vps/setup.sh",
+        "cerca": "    if [ \"$_azione\" = \"metti-da-parte\" ]; then",
+        "sostituisci": "    if false; then"
+      },
+      "verifica_cantiere": {
+        "comando": "node --test cervello/test/riparazione-r04-setup-riallinea.test.mjs"
+      },
+      "nota_fix": "scritture-a-rischio.mjs non è cambiato: setup.sh usa il suo comando `decidi` esistente. Protegge le quattro cartelle di memoria come aggiorna-cervello.sh; le modifiche al codice fuori da lì il riallineamento le riporta indietro apposta."
+    },
+    {
+      "id": "R04-004",
+      "chiave": "AR-742",
+      "esito": "parziale",
+      "commit": "e173fd57f021a38c4be5cabd45da6428efc567a0",
+      "file_toccati": [
+        "cervello/cancelli-commit.mjs"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r04-cancelli-specchio.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r04-cancelli-specchio.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base e173fd57f021a38c4be5cabd45da6428efc567a0^ --file cervello/cancelli-commit.mjs --prove cervello/test/riparazione-r04-cancelli-specchio.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": false,
+      "cosa_ho_fatto": "`cancelli-commit.mjs rapporto --specchio <file> --macchina <nome>` copia il conto fuori da .git, una sezione per macchina, unendo le forzature già viste (unisciSpecchio, pura): un clone nuovo col registro vuoto non azzera la storia, una seconda macchina si somma, niente doppioni; specchio illeggibile non sovrascritto e registro illeggibile → uscita 2. Prova solo in cartelle temporanee.",
+      "cosa_resta": "Agganciarlo al giro e portarne il numero nel referto di salute: tutti e due in file non miei.",
+      "serve_file_altrui": [
+        {
+          "file": "cervello/giro.sh",
+          "modifica": "dopo la riga 669 (l'echo di GLOSSARIO_KPI_VINCOLO) aggiungere:\n  # AR-742: il conto dei commit forzati vive in .git e non esce dalla macchina: lo specchio lo copia nella memoria, una sezione per macchina.\n  node \"$SCRIPT_DIR/cancelli-commit.mjs\" rapporto --git-dir \"$(git -C \"$REPO\" rev-parse --absolute-git-dir)\" --specchio \"$REPO/MyCity-Vault/90-Memoria-AI/auto-coscienza/cancelli-commit.json\" --macchina \"$(hostname)\" >/dev/null 2>&1 || echo \"[$(ts)] ⚠️  AR-742: commit forzati contati o specchio cieco — node cervello/cancelli-commit.mjs rapporto\" >&2"
+        },
+        {
+          "file": "cervello/salute.mjs",
+          "modifica": "un organo «cancelli del commit» che legge MyCity-Vault/90-Memoria-AI/auto-coscienza/cancelli-commit.json: ❌ se bypass_totali > 0 (con l'ultima forzatura di ogni macchina in macchine.<nome>.bypass_visti), ✅ se 0, ⚪ se il file manca o non si legge"
+        }
+      ],
+      "mutante": {
+        "file": "cervello/cancelli-commit.mjs",
+        "cerca": "  for (const b of Array.isArray(prima[nome]?.bypass_visti) ? prima[nome].bypass_visti : []) viste.set(chiaveBypass(b), b);",
+        "sostituisci": "  // le forzature di prima non si uniscono più"
+      },
+      "verifica_cantiere": {
+        "comando": "node --test cervello/test/riparazione-r04-cancelli-specchio.test.mjs"
+      },
+      "nota_fix": "Non scrive dal post-commit apposta: un file tracciato riscritto a ogni commit sporcherebbe l'albero a ogni commit. Lo specchio lo scrive chi lancia il rapporto (il giro), e il giro lo porta via con la memoria. Anche la mutazione `if (iSpecchio >= 0) {` → `if (false) {` è rossa."
+    },
+    {
+      "id": "R04-005",
+      "chiave": "AR-748",
+      "esito": "serve_file_altrui",
+      "serve_file_altrui": [
+        {
+          "file": "cervello/sentinella-dati.mjs",
+          "modifica": "diff (si applica alla base: git apply --check verde):\n--- a/cervello/sentinella-dati.mjs\n+++ b/cervello/sentinella-dati.mjs\n@@ -222,6 +222,7 @@\n     sensori_max_ciechi: 0, salute_voto: null, radiografia_ore: null, volano_tasso: null,\n     // AR-035: cassa/runway (rischio esistenziale n.1) — la sentinella deve LEGGERE cassa-runway.json\n     runway_mesi: null, runway_stato: null, runway_soglia: null, giri_sconosciuto: null,\n+    cassa_allarme_zitto: false, // AR-748: l'allarme della cassa preso in carico, con la sua scadenza\n     // AR-036: fonti web (sentinella-fonti.mjs → fonti-salute.json)\n     fonti_allerta_critico: null,\n     fonti_cieco: null, // AR-860: il sensore delle fonti non ha potuto guardare (⚪, non «tutto bene»)\n@@ -347,6 +348,8 @@\n   s.runway_stato = typeof cassa.stato === \"string\" ? cassa.stato : null;\n   s.runway_soglia = typeof cassa.soglia_allerta_mesi === \"number\" ? cassa.soglia_allerta_mesi : null;\n   s.giri_sconosciuto = typeof cassa.giri_sconosciuto === \"number\" ? cassa.giri_sconosciuto : null;\n+  // AR-748: preso in carico con una scadenza (presa-in-carico.mjs) l'allarme non squilla, e la sentinella non lo scavalca.\n+  s.cassa_allarme_zitto = cassa?.allarme?.suona === false;\n \n   const fonti = readJson(FONTI_SALUTE_PATH, {});\n   s.fonti_allerta_critico = Array.isArray(fonti.allerta_peso_critico) && fonti.allerta_peso_critico.length\n@@ -566,17 +569,32 @@\n   // dedupPersistente era già impostato ma NON funzionava (AR-114): la firma era il numero di giri, che\n   // cambia ad ogni giro, quindi \"stessa firma\" non era mai vero e la diagnosi si riaccodava ogni volta\n   // (76 volte in 9 giorni, verificato nel DB). Fix: firma stabile (\"cieco\"), il titolo tiene il conteggio.\n+  // AR-748 — ma con la firma fissa la card nasceva UNA volta sola, a 5 giri, e poi il contatore è salito\n+  // a 406 (oggi 436) senza produrre più nessun evento. La firma adesso è lo SCALINO: 5, 10, 20, 40… giri,\n+  // ognuno il doppio del precedente. Dentro uno scalino il dedup tiene (niente riaccodamento a ogni giro,\n+  // la cura di AR-114 resta); quando il conto raddoppia la card torna, e dice che è raddoppiato.\n+  // Preso in carico con una scadenza, l'allarme tace: lo decide presa-in-carico.mjs, non la sentinella.\n   if (\n     s.runway_stato === \"sconosciuto\"\n     && typeof s.giri_sconosciuto === \"number\"\n     && s.giri_sconosciuto >= CASSA_SCONOSCIUTO_GIRI\n+    && !s.cassa_allarme_zitto\n   ) {\n+    const primo = Math.max(1, CASSA_SCONOSCIUTO_GIRI); // una soglia a 0 dall'ambiente non deve girare all'infinito\n+    let scalino = primo;\n+    while (scalino * 2 <= s.giri_sconosciuto) scalino *= 2;\n+    const volta = Math.round(Math.log2(scalino / primo)) + 1;\n+    const ripetuta = volta > 1\n+      ? ` È la ${volta}ª volta che lo segnalo: il conto è raddoppiato dall'ultima (era ${scalino / 2} giri), e nessuno l'ha preso in carico.`\n+      : \"\";\n     eventi.push({\n       ambito: \"macchina\", chiave: \"cassa_sconosciuta\", colore: \"🟡\", reparto: \"finanza\", cooldownOre: 24,\n       dedupPersistente: true,\n-      titolo: `Sensore-cassa cieco da ${s.giri_sconosciuto} giri (runway sconosciuto)`,\n-      firma: \"cieco\",\n-      prompt: `Sentinella macchina 🧠 — SENSORE-CASSA CIECO: runway 'sconosciuto' da ${s.giri_sconosciuto} giri (cassa-runway.json). Verifica: Stripe spesso GIÀ ok (cassa letta); blocco tipico = BURN_MENSILE_EUR mancante nel .env VPS. Prepara diagnosi per Nicola (consegne/finanza/) — NON muovere denaro da solo.`,\n+      titolo: volta > 1\n+        ? `Sensore-cassa cieco da ${s.giri_sconosciuto} giri: ${volta}ª segnalazione, nessuno l'ha preso in carico`\n+        : `Sensore-cassa cieco da ${s.giri_sconosciuto} giri (runway sconosciuto)`,\n+      firma: `cieco-da-${scalino}`,\n+      prompt: `Sentinella macchina 🧠 — SENSORE-CASSA CIECO: runway 'sconosciuto' da ${s.giri_sconosciuto} giri (cassa-runway.json).${ripetuta} Verifica: Stripe spesso GIÀ ok (cassa letta); blocco tipico = BURN_MENSILE_EUR mancante nel .env VPS. Prepara diagnosi per Nicola (consegne/finanza/), oppure la presa in carico con una scadenza — NON muovere denaro da solo.`,\n     });\n   }\n \n"
+        }
+      ],
+      "prova": "La regola M6b di sentinella-dati.mjs (righe 565-581) usa `firma: \"cieco\"` fissa con dedupPersistente: valutaCooldown (riga 808-812) non riaccoda mai la stessa firma, quindi la card nasce una volta a 5 giri e poi il contatore sale (oggi 436) senza nessun evento. Con la diff, su una copia in cartella temporanea: 9 giri → cieco-da-5, 10 → cieco-da-10 «2ª segnalazione», 436 → cieco-da-320 «7ª», 640 → cieco-da-640; allarme preso in carico (allarme.suona false) → nessun evento. Il codice di oggi dà «cieco» a 406, 436 e 640, e suona anche preso in carico.",
+      "nota": "Il contatore in cassa-runway.json non l'ho toccato (lo riscrive il sensore). glossario-kpi-check.mjs NON legge cassa-runway.json: costruisce il documento della cassa con documentoCassa su valori finti (giriPrecedenti 0), quindi non può sorvegliare il contatore vero. Prova da scrivere insieme alla diff (da chi tocca sentinella-dati): valutaRegole su giri 9, 10, 436 e su cassa_allarme_zitto true; con la base la firma è sempre «cieco» e la prova è rossa. Le prove esistenti che importano sentinella-dati non le ho lanciate sulla copia; nessuna asserisce la firma «cieco» (cercato).",
+      "mutante": {
+        "file": "cervello/sentinella-dati.mjs",
+        "cerca": "      firma: `cieco-da-${scalino}`,",
+        "sostituisci": "      firma: \"cieco\","
+      },
+      "nota_fix": "La cura sta nella sentinella, non nel sensore: la firma diventa lo scalino del contatore (5, 10, 20, 40… giri), il titolo dice quante volte è stato segnalato, e la presa in carico lo zittisce."
+    }
+  ],
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "La messa da parte dell'aggiornamento crea la stash ma esce con errore se manca una cartella di memoria",
+      "dimensione": "trovato-riparando",
+      "severita": "minore",
+      "file": "cervello/vps/aggiorna-cervello.sh:464",
+      "descrizione": "Con una cartella di MEM_DIRS assente, git 2.43 salva la stash ma esce 1 (pathspec che non corrisponde) e lascia la cartella sporca. Lo script legge l'1 come «non sono riuscito», esce 5, e al passo dopo ne fa un'altra: le stash si accumulano. Oggi le quattro cartelle esistono, quindi è latente. Provato su un repo temporaneo."
+    },
+    {
+      "titolo": "Se git status non risponde, l'aggiornamento decide «procedi» invece del caso prudente",
+      "dimensione": "trovato-riparando",
+      "severita": "minore",
+      "file": "cervello/vps/aggiorna-cervello.sh:457",
+      "descrizione": "_porcelain=\"$(git status … 2>/dev/null || true)\": se git status fallisce l'uscita è vuota, e decidi su un'uscita vuota risponde procedi. Il checkout -f allora parte senza aver guardato, contro il commento «cieco non è procedi». In setup.sh è evitato controllando il codice d'uscita di git status."
+    },
+    {
+      "titolo": "L'installazione rilanciata da root potrebbe non riallineare mai il repo del servizio",
+      "dimensione": "trovato-riparando",
+      "severita": "minore",
+      "file": "cervello/vps/setup.sh:91",
+      "descrizione": "Il repo appartiene a mycity e i comandi git li lancia root. Da git 2.35.2 questo dà «dubious ownership» se manca safe.directory: il fetch fallisce in silenzio e si arriva sempre al WARN. Fuori dalla voce, non verificato su un server vero."
+    }
+  ],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 1,
+    "nota": "lotto 1: 1 subagente modello grande (293 mila token, 123 strumenti)"
+  }
+}
