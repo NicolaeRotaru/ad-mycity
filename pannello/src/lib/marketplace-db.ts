@@ -393,7 +393,8 @@ export async function getRetention(): Promise<{ connected: boolean; [k: string]:
     }
     const tempoMedio2 = gap.length ? gap.reduce((a, b) => a + b, 0) / gap.length : 0;
     const ltvMedio = n ? clienti.reduce((s, c) => s + c.spesa, 0) / n : 0;
-    const ordiniTot = paid.length;
+    // Gli ordini si contano dalle date leggibili dei clienti: una riga storta non e' un ordine di nessuno.
+    const ordiniTot = clienti.reduce((s, c) => s + c.t.length, 0);
 
     // Coorti per mese del PRIMO ordine (ultime 6): % che ha poi riacquistato.
     const fmtMese = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit" });
