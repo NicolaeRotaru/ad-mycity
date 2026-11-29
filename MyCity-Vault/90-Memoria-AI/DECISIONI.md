@@ -1899,3 +1899,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Scelta mia, da confermare:** sulle vetrine della home niente «apri e chiudi» sul posto. Per chi compra aprire vuol dire entrare: un passaggio in più è fatica (paletto ④ di CONTESTO_BUSINESS).
 - **Colore:** 🟡 codice in un ramo con PR; l'unione è 🔴 e la firma Nicola.
 
+## 2026-11-29 04:40 — La home si stringe sul telefono (mycity#388, stessa PR)
+- **Cosa:** sul telefono il piè di pagina ha i gruppi di link che si aprono e si chiudono (da 1.177 a 710 punti, su ogni pagina); «Come funziona» è a righe, ma solo se il riquadro è largo almeno 16rem (da 729 a 616 punti). Commit `bad5616c` e `1a234366`.
+- **Perché:** Nicola, 2026-11-29 03:30, «poi se hai ancora tempo falla per tutta la home e le altre pagine»; alla domanda su dove partire ha scelto «Tutta la home, subito». La testata è rimasta: per stringerla andavano cambiate le parole dei pulsanti.
+- **Collaudo:** il terzo giro ha bocciato i passi col testo al 200% (351 punti su 280); riparato con la condizione dei 16rem, il ricollaudo regge 4 su 4.
+- **Colore:** 🟡 codice in un ramo con PR; l'unione è 🔴 e la firma Nicola.
+
