@@ -1,0 +1,439 @@
+{
+  "sessione": "R06",
+  "aggiornato": "2026-11-29 14:45",
+  "finita": false,
+  "testa": "9d415070d83ed7145bb81256c37d1dee0a659414",
+  "verifica": {
+    "comando": "node cervello/cancello-lotto.mjs",
+    "esito": "",
+    "testa": "",
+    "nota": ""
+  },
+  "voci": [
+    {
+      "id": "R06-001",
+      "chiave": "AR-726",
+      "esito": "riparato",
+      "commit": "51bca58d8",
+      "file_toccati": [
+        "cervello/sonda-volano.mjs"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r06-sonda-volano.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r06-sonda-volano.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base 51bca58^ --file cervello/sonda-volano.mjs --prove cervello/test/riparazione-r06-sonda-volano.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "Aperti (da_fare) e chiusi vengono da contaDifetti(cantiere.difetti) in tutti e due i punti; su un cantiere illeggibile valgono null, non 0. La prova fa girare il main() vero da una copia in cartella temporanea, con un cantiere finto dove meta e lista non concordano: vince la lista.",
+      "mutante": {
+        "file": "cervello/sonda-volano.mjs",
+        "cerca": "  const difettiAperti = contoCantiere.da_fare;",
+        "sostituisci": "  const difettiAperti = cantiere.meta?.aperti ?? contoCantiere.da_fare;"
+      },
+      "verifica_comando": "node --test cervello/test/riparazione-r06-sonda-volano.test.mjs",
+      "nota_fix": "La sonda scriveva nello storico i totali del riassunto meta; adesso li conta sulla lista con la porta unica di stati-cantiere.",
+      "verificato_da": "collaudatore sonnet (non costruttore): mutante dichiarato rosso; altre 2 mutazioni (chiusi da meta.chiusi, da_fare→aperti) rosse; ricontato il cantiere vero 813 chiusi/373 da fare = contaDifetti"
+    },
+    {
+      "id": "R06-002",
+      "chiave": "AR-734",
+      "esito": "riparato",
+      "commit": "799218f8f",
+      "file_toccati": [
+        "cervello/sorvegliante.mjs"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r06-sorvegliante.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r06-sorvegliante.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base 799218f^ --file cervello/sorvegliante.mjs --prove cervello/test/riparazione-r06-sorvegliante.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "In bustaPerIlModello una voce vista almeno 3 volte (la soglia del cancello dello Stop) diventa una riga sola che sale di un gradino (media→grave, grave→insistente), nomina `node cervello/sorvegliante.mjs` e non ruba i 4 posti alle voci nuove. La prova misura il gradino, non il testo. atti-veri.mjs non toccato: la voce prova-accecata non è più vera.",
+      "mutante": {
+        "file": "cervello/sorvegliante.mjs",
+        "cerca": "  const ripetuta = (v) => (v.gravita === \"grave\" || v.gravita === \"media\") && volte(v) >= INSISTENZA;",
+        "sostituisci": "  const ripetuta = (v) => false;"
+      },
+      "verifica_comando": "node --test cervello/test/riparazione-r06-sorvegliante.test.mjs",
+      "nota_fix": "Oltre 3 ripetizioni la voce diventa una riga di riassunto che sale di gravità e nomina il comando; il cancello dello Stop continua a contare solo le gravi.",
+      "verificato_da": "collaudatore sonnet: mutante dichiarato rosso 4/5; soglia a 1, gravità non salita, ripetute non tolte dalle gravi: tutte rosse; variante scomoda (voce nuova + ripetuta) regge"
+    },
+    {
+      "id": "R06-003",
+      "chiave": "AR-746",
+      "esito": "riparato",
+      "commit": "fb3d601c5",
+      "file_toccati": [
+        "cervello/costo-ai.mjs",
+        "cervello/metabolismo.mjs",
+        "cervello/costo-misurato-tetto.json"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r06-costo-misurato.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r06-costo-misurato.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base fb3d601^ --file cervello/costo-ai.mjs,cervello/metabolismo.mjs,cervello/costo-misurato-tetto.json --prove cervello/test/riparazione-r06-costo-misurato.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "Tetto nuovo cervello/costo-misurato-tetto.json (forma di attese-senza-fine, {tetto:100}). In costo-ai.mjs le funzioni pure quotaSenzaMisura, verdettoQuotaStimati e tettoCheScende (Math.min) più `--abbassa-tetto-misura`, che non alza mai; il verdetto finisce anche in costo-ai.json (misura_vera). Il metabolismo chiama la stessa funzione ed esce 1 sopra il tetto, 2 se il tetto manca, invece di stampare e basta.",
+      "mutante": {
+        "file": "cervello/costo-ai.mjs",
+        "cerca": "  if (q.quota_pct > tetto) {",
+        "sostituisci": "  if (false) {"
+      },
+      "verifica_comando": "node --test cervello/test/riparazione-r06-costo-misurato.test.mjs",
+      "nota_fix": "La quota di run senza misura vera ha un tetto che scende e non risale; sopra il tetto il metabolismo frena (uscita 1). Oggi il tetto è 100 perché 13 run su 13 sono stimati: scende col comando quando arriva la prima misura vera.",
+      "verificato_da": "collaudatore sonnet: mutante dichiarato rosso 2/7; uscita 1 sopra tetto e 2 senza tetto verificate mutando; ricontato 13/13 stimati. Nota: Math.min e la guardia del comando si coprono a vicenda (ognuna da sola resta verde, insieme rosse): debolezza minore della prova, non del codice"
+    },
+    {
+      "id": "R06-004",
+      "chiave": "AR-798",
+      "esito": "gia_riparato_prima",
+      "commit": "7106c3eb9",
+      "file_toccati": [],
+      "prova_file": [
+        "cervello/test/riparazione-r06-puntatori.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r06-puntatori.test.mjs",
+      "prova": "node --test cervello/test/riparazione-r06-puntatori.test.mjs → 5/5 verdi sulla base; togliendo da doveAncora la riga `if (dove.some((i) => i < fine)) return \"intestazione\";` 3 casi su 5 diventano rossi. Il guardiano è già agganciato al cancello (cervello/cancello-lotto.mjs:1165); sul deposito esce 0, con 504 ancoraggi su 687 dichiarati ciechi e mai contati come copertura.",
+      "verifica_comando": "node --test cervello/test/riparazione-r06-puntatori.test.mjs",
+      "nota": "La scheda è vecchia: dice «in costruzione, non agganciato», oggi l'aggancio c'è. Il commit aggiunge solo una prova che misura la clausola dell'intestazione sulla variante scomoda (il caso emigra, l'intestazione resta): consiglio di affiancarla alla verifica della scheda. Buco dichiarato senza tetto: sui 504 ciechi il guardiano resta verde per costruzione; un tetto sul numero assoluto farebbe rosso ogni lotto, perché ogni prova nuova porta per regola il difetto in testa.",
+      "mutante": {
+        "file": "cervello/puntatori-scollegati.mjs",
+        "cerca": "  if (dove.some((i) => i < fine)) return \"intestazione\";",
+        "sostituisci": "  if (false) return \"intestazione\";"
+      },
+      "verificato_da": "collaudatore sonnet: mutante dichiarato rosso 3/5; some→every e i<fine→i<1 rosse; aggancio cancello-lotto.mjs:1165 e 504/687 riverificati"
+    },
+    {
+      "id": "R06-005",
+      "chiave": "AR-210",
+      "esito": "riparato",
+      "commit": "6825cd858",
+      "file_toccati": [
+        "cervello/autopilot.mjs",
+        "cervello/porte-pubbliche.mjs"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r06-onesta-porte.test.mjs"
+      ],
+      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-onesta-porte.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base 8e49ca09e --file cervello/autopilot.mjs,cervello/porte-pubbliche.mjs --prove cervello/test/riparazione-r06-onesta-porte.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "(a) eseguiPublisher applica le guardie della porta (onestà + consenso) prima di chiamare il publisher: se il testo viola, il publisher non parte e la voce va in coda col motivo. (b) cervello/porte-pubbliche.mjs (nuovo) è l'elenco unico delle porte verso il pubblico con le guardie richieste; `node cervello/porte-pubbliche.mjs` esce 1 se una porta ne è priva, e l'autopilota consulta davvero quell'elenco; se l'elenco non si carica blocca tutto. I commit 6c45d670c e 11206a1b5 sono della stessa voce (fail-closed e un testo d'errore tolto). onesta-check.mjs non toccato.",
+      "mutante": {
+        "file": "cervello/autopilot.mjs",
+        "cerca": "  const g = applicaGuardie(\"autopilot-publisher\", voce);",
+        "sostituisci": "  const g = { ok: true };"
+      },
+      "verifica_comando": "node cervello/porte-pubbliche.mjs && node --test cervello/test/riparazione-r06-onesta-porte.test.mjs",
+      "nota_fix": "Il controllo d'onestà è un passaggio obbligato dell'autopilota, e le porte verso il pubblico stanno in un elenco solo che fallisce se una porta è senza guardia. Limite: la porta pannello-mani è dichiarata ma la sua guardia la esegue mani.ts, che l'elenco non esegue."
+    },
+    {
+      "id": "R06-006",
+      "chiave": "AR-386",
+      "esito": "riparato",
+      "commit": "c40606ebe",
+      "file_toccati": [
+        "cervello/autopilot.mjs"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r06-accodamento.test.mjs"
+      ],
+      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-accodamento.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base c40606ebe^ --file cervello/autopilot.mjs --prove cervello/test/riparazione-r06-accodamento.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "Una voce non verde si accoda sempre, anche a vuoto; è marcata accodata nel calendario (scrittura atomica) e al secondo passaggio non si riscrive; il riepilogo separa da accodare, accodate ora e già in coda. I due commit dopo (22865624f, b30b7af8e) toccano solo la prova. Le righe che le mutazioni dei due difetti già chiusi cercano in autopilot.mjs sono rimaste identiche, e applicandole il-semaforo-che-lascia-passare.test.mjs diventa rosso. Tutte le prove a vuoto: env -i, AUTOPILOT_LIVE mai impostato, publisher finto, file temporanei, nessuna rete.",
+      "mutante": {
+        "file": "cervello/autopilot.mjs",
+        "cerca": "    if (!LIVE && effettivo !== \"🟢\") { accodaNonVerde(); continue; }",
+        "sostituisci": "    if (false) { accodaNonVerde(); continue; }"
+      },
+      "verifica_comando": "node --test cervello/test/riparazione-r06-accodamento.test.mjs",
+      "nota_fix": "L'accodamento dei non verdi non dipende più da LIVE; solo la pubblicazione ne dipende."
+    },
+    {
+      "id": "R06-007",
+      "chiave": "AR-398",
+      "esito": "riparato",
+      "commit": "8e49ca09e",
+      "file_toccati": [
+        "cervello/autopilot.mjs",
+        "cervello/publishers/_comune.mjs"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r06-salvataggio.test.mjs"
+      ],
+      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-salvataggio.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo . --base 8e49ca09e^ --file cervello/autopilot.mjs,cervello/publishers/_comune.mjs --prove cervello/test/riparazione-r06-salvataggio.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "Il calendario si salva subito dopo ogni invio riuscito (file temporaneo + rename); ogni chiamata al publisher è in try/catch con esito errore; il fetch condiviso ha un timeout con AbortSignal; il giro prende un lock di file (<calendario>.lock, ripreso se il processo è morto). Se un invio riesce ma il calendario non si salva, il giro si ferma per non rimandarlo. Prove solo a vuoto.",
+      "mutante": {
+        "file": "cervello/autopilot.mjs",
+        "cerca": "      if (!salvaCalendario([voce], calendario)) {",
+        "sostituisci": "      if (false) {"
+      },
+      "verifica_comando": "node --test cervello/test/riparazione-r06-salvataggio.test.mjs",
+      "nota_fix": "Lo stato pubblicato si salva sul disco voce per voce, con un lock e un timeout: un'interruzione a metà non rimanda i contenuti già usciti."
+    },
+    {
+      "id": "R06-008",
+      "chiave": "AR-727",
+      "esito": "serve_file_altrui",
+      "serve_file_altrui": [
+        {
+          "file": "pannello/src/lib/cantiere-snello.ts",
+          "modifica": "In eChiuso, `return String(d?.stato ?? \"\") === \"chiuso\";` diventa `return statoDi(d) === \"chiuso\";`, e si toglie il commento «⚠️ L UNICA DIFFERENZA FRA LE DUE CASE». File mio, ma va applicato insieme alle due prove qui sotto o le lascia rosse."
+        },
+        {
+          "file": "cervello/test/parola-senza-padrone.test.mjs",
+          "modifica": "Il caso «⑤ l UNICO punto in cui le due divergono…» diventa «⑤ le due case concordano anche su uno stato scritto con gli spazi»: eChiuso(\" chiuso \") === true, contaDifetti([conSpazi]).chiusi === 1, e su una lista con \" chiuso \", \" aperto \", \"chiuso\" i chiusi e i da_fare del Pannello coincidono con quelli del cervello. Oggi il caso pretende il comportamento sbagliato (chiusi 0)."
+        },
+        {
+          "file": "cervello/test/un-totale-che-salta-uno-stato.test.mjs",
+          "modifica": "Il caso «③ l UNICA differenza fra le due case è lo spazio…» diventa «③ le due case concordano anche quando lo stato è scritto con gli spazi, campo per campo»: pannello.contoCantiere(conSpazi).chiusi === 1 (oggi pretende 0), e la vecchia trappola «nessuna scheda vera ha spazi» diventa il confronto dei due conti sul cantiere vero con gli spazi aggiunti a ogni stato, su totale, chiusi, aperti, in_corso, da_riverificare, altri, da_fare. Non allarga la prova: la trappola misurava una divergenza che con la correzione non può più esistere."
+        },
+        {
+          "file": "cervello/test/riparazione-r06-stato-con-spazi.test.mjs",
+          "modifica": "File nuovo, nella diff: prova standard node:test che fallisce sulla base (eChiuso del Pannello) e che prova-rimessa sa leggere."
+        }
+      ],
+      "diff": "diff --git a/cervello/test/parola-senza-padrone.test.mjs b/cervello/test/parola-senza-padrone.test.mjs\nindex ca8bfaf1e..24c6cc4ca 100644\n--- a/cervello/test/parola-senza-padrone.test.mjs\n+++ b/cervello/test/parola-senza-padrone.test.mjs\n@@ -251,19 +251,19 @@ prova(\"⑤ `eChiusa` e `eChiuso` concordano su ogni stato che esiste davvero\", (\n   }\n });\n \n-prova(\"⑤ l'UNICO punto in cui le due divergono è dichiarato — e il Pannello si contraddice da solo\", () => {\n-  // Trovato da questa prova, non ricordato. `eChiuso` del Pannello NON toglie gli spazi, ma il suo\n-  // stesso `contaDifetti` li toglie per fare `per_stato`. Su una scheda scritta `\" chiuso \"` la\n-  // stessa funzione la conta chiusa in una colonna e da fare nel totale. Qui la regola giusta è\n-  // togliere gli spazi (uno spazio in un JSON è un refuso, non un altro stato), quindi le due\n-  // divergono APPOSTA finché `pannello/src/lib/cantiere-snello.ts` — che non è di questa corsia —\n-  // non viene allineato. Il giorno che lo sarà, questo caso diventa rosso e l'esenzione va tolta.\n+prova(\"⑤ le due case concordano anche su uno stato scritto con gli spazi\", () => {\n+  // Era l'unico punto in cui divergevano: `eChiuso` del Pannello non toglieva gli spazi, e il suo\n+  // stesso `contaDifetti` contava `\" chiuso \"` chiusa in `per_stato` e da fare nel totale. Allineato:\n+  // uno spazio in un JSON è un refuso, non un sesto stato, di qua come di là.\n   const conSpazi = { stato: \" chiuso \" };\n   assert.equal(eChiusa(conSpazi), true, \"per il cervello uno spazio non cambia lo stato\");\n-  assert.equal(pannello.eChiuso(conSpazi), false, \"se il Pannello è stato allineato, togli questa esenzione\");\n+  assert.equal(pannello.eChiuso(conSpazi), true, \"uno spazio in un JSON è un refuso, non un sesto stato\");\n   const c = pannello.contaDifetti([conSpazi]);\n-  assert.equal(c.per_stato.chiuso, 1, \"…e intanto la stessa funzione la mette fra le chiuse\");\n-  assert.equal(c.chiusi, 0, \"…ma non la conta chiusa: è la contraddizione, misurata\");\n+  assert.equal(c.per_stato.chiuso, 1);\n+  assert.equal(c.chiusi, 1, \"la stessa funzione non si contraddice più fra una colonna e il totale\");\n+  const lista = [conSpazi, { stato: \" aperto \" }, { stato: \"chiuso\" }];\n+  assert.equal(pannello.contaDifetti(lista).chiusi, contaDifetti(lista).chiusi, \"i due totali dei chiusi coincidono\");\n+  assert.equal(pannello.contaDifetti(lista).da_fare, contaDifetti(lista).da_fare, \"e quelli da fare pure\");\n });\n \n prova(\"⑤ la scheda della Cabina non rifà più il filtro a mano sui difetti\", () => {\ndiff --git a/cervello/test/riparazione-r06-stato-con-spazi.test.mjs b/cervello/test/riparazione-r06-stato-con-spazi.test.mjs\nnew file mode 100644\nindex 000000000..d5616c667\n--- /dev/null\n+++ b/cervello/test/riparazione-r06-stato-con-spazi.test.mjs\n@@ -0,0 +1,26 @@\n+// R06 · una scheda con lo stato scritto con gli spazi deve contare uguale per il cervello e per il Pannello.\n+// Prima eChiuso del Pannello confrontava lo stato così com'era, eChiusa del cervello toglieva gli spazi:\n+// su \" chiuso \" i due totali dei chiusi divergevano di uno.\n+import { test } from \"node:test\";\n+import assert from \"node:assert/strict\";\n+import { join, dirname } from \"node:path\";\n+import { fileURLToPath } from \"node:url\";\n+\n+const REPO = join(dirname(fileURLToPath(import.meta.url)), \"..\", \"..\");\n+const pannello = await import(join(REPO, \"pannello/src/lib/cantiere-snello.ts\"));\n+const { contaDifetti, eChiusa } = await import(join(REPO, \"cervello/stati-cantiere.mjs\"));\n+\n+test(\"uno stato scritto con gli spazi è chiuso anche per il Pannello\", () => {\n+  const conSpazi = { stato: \" chiuso \" };\n+  assert.equal(eChiusa(conSpazi), true);\n+  assert.equal(pannello.eChiuso(conSpazi), true);\n+});\n+\n+test(\"con gli spazi attorno allo stato i due conti dei chiusi e dei da fare coincidono\", () => {\n+  const lista = [{ stato: \" chiuso \" }, { stato: \" aperto \" }, { stato: \"chiuso\" }, { stato: \"in-corso \" }];\n+  const suo = pannello.contaDifetti(lista);\n+  const mio = contaDifetti(lista);\n+  assert.equal(suo.chiusi, 2);\n+  assert.equal(suo.chiusi, mio.chiusi);\n+  assert.equal(suo.da_fare, mio.da_fare);\n+});\ndiff --git a/cervello/test/un-totale-che-salta-uno-stato.test.mjs b/cervello/test/un-totale-che-salta-uno-stato.test.mjs\nindex 45b626849..8cfca4113 100644\n--- a/cervello/test/un-totale-che-salta-uno-stato.test.mjs\n+++ b/cervello/test/un-totale-che-salta-uno-stato.test.mjs\n@@ -172,17 +172,19 @@ prova(\"③ cervello e Pannello concordano anche sui casi limite, uno stato nuovo\n   assert.equal(pannello.contoCantiere(null).letto, false, \"anche di là un non-letto non è uno zero\");\n });\n \n-prova(\"③ l'UNICA differenza fra le due case è lo spazio, ed è dichiarata — e oggi non costa niente\", () => {\n-  // Il verso giusto è togliere gli spazi. Le due risposte opposte sono però pinzate una per parte da\n-  // `cervello/test/parola-senza-padrone.test.mjs`, che non è di questa corsia: allinearle lascerebbe\n-  // rosso il test di qualcun altro. Quindi la differenza resta MISURATA, e la trappola è qui sotto.\n+prova(\"③ le due case concordano anche quando lo stato è scritto con gli spazi, campo per campo\", () => {\n+  // Era l'unica differenza fra le due case, e la trappola che stava qui la teneva ferma. Adesso il\n+  // Pannello toglie gli spazi come il cervello: la prova più forte non è più «nessuna scheda vera ha\n+  // spazi», ma «anche se TUTTE li avessero, i due conti direbbero lo stesso numero».\n   const conSpazi = [{ id: \"S\", stato: \" chiuso \" }];\n   assert.equal(contaDifetti(conSpazi).chiusi, 1, \"per il cervello uno spazio non cambia lo stato\");\n-  assert.equal(pannello.contoCantiere(conSpazi).chiusi, 0, \"se il Pannello è stato allineato, togli questa esenzione\");\n-  // LA TRAPPOLA: finché nessuna scheda vera ha spazi attorno allo stato, i due totali coincidono.\n-  // Il giorno che ne comparisse una, questo diventa rosso invece di far divergere due numeri.\n-  const conSpaziVeri = VERO.difetti.filter(Boolean).filter((d) => typeof d.stato === \"string\" && d.stato !== d.stato.trim());\n-  assert.deepEqual(conSpaziVeri.map((d) => d.id), [], \"una scheda con lo stato scritto male: adesso i due conti divergono davvero\");\n+  assert.equal(pannello.contoCantiere(conSpazi).chiusi, 1, \"e nemmeno per il Pannello\");\n+  const sporcati = VERO.difetti.filter(Boolean).map((d) => (typeof d.stato === \"string\" ? { ...d, stato: ` ${d.stato} ` } : d));\n+  const mio = contaDifetti(sporcati);\n+  const suo = pannello.contoCantiere(sporcati);\n+  for (const k of [\"totale\", \"chiusi\", \"aperti\", \"in_corso\", \"da_riverificare\", \"altri\", \"da_fare\"]) {\n+    assert.equal(suo[k], mio[k], `con gli spazi attorno a ogni stato le due case non dicono lo stesso numero su «${k}»`);\n+  }\n });\n \n // ═══ ④ CHI NON HA UNA DATA DI NASCITA è un ignoto dichiarato ═════════════════════════════════════\ndiff --git a/pannello/src/lib/cantiere-snello.ts b/pannello/src/lib/cantiere-snello.ts\nindex 4a02d455a..483b73e31 100644\n--- a/pannello/src/lib/cantiere-snello.ts\n+++ b/pannello/src/lib/cantiere-snello.ts\n@@ -92,26 +92,15 @@ export function statoDi(d: Difetto): string {\n   return String(d?.stato ?? \"\").trim() || STATO_ASSENTE;\n }\n \n-/** Un difetto è chiuso se lo dice il suo stato. Tutto il resto (aperto, in-corso, da-riverificare) è «da fare». */\n+/**\n+ * Un difetto è chiuso se lo dice il suo stato. Tutto il resto (aperto, in-corso, da-riverificare) è «da fare».\n+ * Passa da `statoDi`, come `eChiusa` nel cervello: uno spazio attorno allo stato in un JSON è un refuso,\n+ * non un sesto stato, e una scheda scritta `\" chiuso \"` non può essere chiusa di là e da fare di qua.\n+ */\n export function eChiuso(d: Difetto): boolean {\n-  return String(d?.stato ?? \"\") === \"chiuso\";\n+  return statoDi(d) === \"chiuso\";\n }\n \n-/**\n- * ⚠️ L'UNICA DIFFERENZA FRA LE DUE CASE, DICHIARATA QUI E NON NASCOSTA.\n- *\n- * `eChiuso` qui sopra NON toglie gli spazi; `eChiusa` nel cervello sì. Su una scheda scritta\n- * `\" chiuso \"` le due danno verdetti diversi. Il verso giusto è togliere gli spazi — uno spazio in\n- * un JSON è un refuso, non un sesto stato — ma le DUE risposte opposte sono pinzate, una per parte,\n- * da `cervello/test/parola-senza-padrone.test.mjs`, che non appartiene a questa corsia: allinearle\n- * lascerebbe rosso il test di qualcun altro. Quindi la differenza resta, e resta MISURATA: la patch\n- * (una riga qui, un caso lì) è in mano all'AD.\n- *\n- * Quanto costa oggi: **niente di misurabile**. Nessuna delle 716 schede del cantiere ha uno stato\n- * con spazi attorno — verificato una per una da `cervello/test/un-totale-che-salta-uno-stato.test.mjs`,\n- * che è anche la trappola: il giorno che ne comparisse una, quel test diventa rosso invece di\n- * lasciare che i due totali divergano di uno senza che nessuno lo veda.\n- */\n export type ContoStati = {\n   letto: boolean;\n   motivo: string | null;\n",
+      "rimessa_provata": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base d1490fa98^ --file pannello/src/lib/cantiere-snello.ts --prove cervello/test/riparazione-r06-stato-con-spazi.test.mjs,cervello/test/parola-senza-padrone.test.mjs,cervello/test/un-totale-che-salta-uno-stato.test.mjs --comando \"node --test {prove}\" --json",
+        "nota": "Girata sul ramo con la diff applicata (commit d1490fa98 e a38cb46c4), prima di toglierla."
+      },
+      "mutante": {
+        "file": "pannello/src/lib/cantiere-snello.ts",
+        "cerca": "  return statoDi(d) === \"chiuso\";",
+        "sostituisci": "  return String(d?.stato ?? \"\") === \"chiuso\";"
+      },
+      "verifica_comando": "node --test cervello/test/riparazione-r06-stato-con-spazi.test.mjs",
+      "verificato_da": "collaudatore del lotto 1 (sonnet, non costruttore): diff applicata in una copia, 2 test modificati + cantiere-snello.test.mjs e contatore-piu-vecchio-dei-difetti.test.mjs verdi (15 su 15), due mutazioni su eChiuso rosse, test nuovi rossi sulla base; RadiografiaDiSe.tsx usa eChiuso (righe 147 e 151)",
+      "nota": "La regia aveva detto sì (condizione 4: se guardia-ramo è rossa la voce torna serve_file_altrui). Applicata nei commit d1490fa98 e a38cb46c4, guardia-ramo rossa: «le due prove usano anche file di altre sessioni dell onda». Tolta col commit 9d415070d (revert, nessuna riscrittura); guardia-ramo poi verde. La diff completa è nel campo diff: si applica con git apply sulla testa del ramo."
+    },
+    {
+      "id": "R06-009",
+      "chiave": "AR-731",
+      "esito": "riparato",
+      "commit": "6514d2aa2",
+      "file_toccati": [
+        "cervello/stato-sensori.mjs"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r06-stato-sensori.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r06-stato-sensori.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base 6514d2a^ --file cervello/stato-sensori.mjs --prove cervello/test/riparazione-r06-stato-sensori.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "`path` è il percorso restituito da scriviJsonAtomico (nella sabbiera quando la radice è deviata) e null quando non scrive (freno della memoria o ambiente non configurato); la spiegazione usa quello e dice quando è deviata. Nessun chiamante leggeva `.path`.",
+      "mutante": {
+        "file": "cervello/stato-sensori.mjs",
+        "cerca": "  return { scritto: true, path: scritto, spiegazione: `Scritto: ${scritto}${altrove}` };",
+        "sostituisci": "  return { scritto: true, path, spiegazione: `Scritto: ${path}` };"
+      },
+      "verifica_comando": "node --test cervello/test/riparazione-r06-stato-sensori.test.mjs",
+      "nota_fix": "La porta dei sensori racconta il file davvero scritto, e null quando non scrive.",
+      "verificato_da": "collaudatore sonnet: mutante dichiarato rosso; altre 2 mutazioni rosse; i 4 chiamanti di scriviStatoSensore non leggono .path"
+    },
+    {
+      "id": "R06-010",
+      "chiave": "AR-733",
+      "esito": "riparato",
+      "commit": "47c6983f8",
+      "file_toccati": [
+        "cervello/lezione-nuova.mjs"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r06-id-lezione.test.mjs"
+      ],
+      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-id-lezione.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 110 node cervello/prova-rimessa.mjs --repo . --base 47c6983f8^ --file cervello/lezione-nuova.mjs --prove cervello/test/riparazione-r06-id-lezione.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "numeroDiId(id, prefisso) pura, solo cifre e intero sicuro, usata nel calcolo del massimo: L-AAAA-MMGG-1e3 dà progressivo 2; 0x10 e suffissi non numerici non spostano la numerazione. La seconda rete (il ciclo) era raggiungibile: oltre 2^53 il +1 non sale e il vecchio codice girava all'infinito; tenuta con un'uscita (oltre gli interi esatti non conia, id null col motivo), provata in un processo figlio con timeout. I commit b562fe2ae e e94e15d12 toccano solo la prova.",
+      "mutante": {
+        "file": "cervello/lezione-nuova.mjs",
+        "cerca": "    const n = numeroDiId(id, prefisso);",
+        "sostituisci": "    const n = Number(String(id).slice(prefisso.length));"
+      },
+      "verifica_comando": "node --test cervello/test/riparazione-r06-id-lezione.test.mjs",
+      "nota_fix": "Il numero di un id si legge solo dalle cifre; la seconda rete contro l'id doppio è raggiungibile e ha un'uscita invece di un ciclo infinito."
+    },
+    {
+      "id": "R06-011",
+      "chiave": "AR-735",
+      "esito": "riparato",
+      "commit": "14d5856b7",
+      "file_toccati": [
+        "pannello/src/app/page.tsx",
+        "pannello/src/lib/pallino-e-precarico.ts"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r06-pallino.test.mjs"
+      ],
+      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-pallino.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 110 node cervello/prova-rimessa.mjs --repo . --base 14d5856b7^ --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-pallino.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "esitoPallino pura (pannello/src/lib/pallino-e-precarico.ts, nuovo) con tre esiti: letta, non-letta, non-so, e riceve incompleto; haRispostaNonLetta in page.tsx la chiama con threadConvDiLista(...).incompleto; a schermo non-so è un pallino al 30%. La prova esegue il chiamante estratto da page.tsx. testi-elenco.ts solo letto. Typecheck del Pannello non lanciato: manca node_modules.",
+      "mutante": {
+        "file": "pannello/src/app/page.tsx",
+        "cerca": "    incompleto: threadConvDiLista(c, gruppo).incompleto,",
+        "sostituisci": "    incompleto: false,"
+      },
+      "verifica_comando": "node --test cervello/test/riparazione-r06-pallino.test.mjs",
+      "nota_fix": "Il pallino della risposta ha un terzo stato, «non lo so», quando le righe del thread non sono ancora tornate."
+    },
+    {
+      "id": "R06-012",
+      "chiave": "AR-736",
+      "esito": "riparato",
+      "commit": "96453f11b",
+      "file_toccati": [
+        "pannello/src/app/page.tsx",
+        "pannello/src/lib/pallino-e-precarico.ts"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r06-precarico.test.mjs"
+      ],
+      "prova_comando": "env -i PATH=$PATH HOME=$HOME node --test cervello/test/riparazione-r06-precarico.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "env -i PATH=$PATH HOME=$HOME timeout 110 node cervello/prova-rimessa.mjs --repo . --base 96453f11b^ --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-precarico.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "idsDaRimettereInGioco(chiesti, tornate) pura rimette in gioco solo gli id non arrivati affatto, non quelli arrivati vuoti; precaricaTestiDelleChat la usa al posto del tutti-o-nessuno, con un try/catch attorno alla lettura (un errore di rete rimette in gioco tutti). Prova: chiesti 10, tornati 8 di cui uno vuoto → rimessi i 2 mancanti. Typecheck del Pannello non lanciato: manca node_modules.",
+      "mutante": {
+        "file": "pannello/src/app/page.tsx",
+        "cerca": "    idsDaRimettereInGioco(ids, dettagli).forEach((id) => testiChiestiRef.current.delete(id));",
+        "sostituisci": "    if (dettagli.length === 0) ids.forEach((id) => testiChiestiRef.current.delete(id));"
+      },
+      "verifica_comando": "node --test cervello/test/riparazione-r06-precarico.test.mjs",
+      "nota_fix": "Una riga chiesta al precarico e non tornata si richiede al giro dopo; una arrivata vuota no."
+    }
+  ],
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "La sonda del volano conta ancora a mano gli aperti per il voto e i chiusi recenti",
+      "dimensione": "trovato-riparando",
+      "severita": "minore",
+      "file": "cervello/sonda-volano.mjs:290",
+      "descrizione": "`apertiDifetti` usa `d.stato !== \"chiuso\"` (riga ~290) e `difettiChiusiRecenti` usa `d.stato === \"chiuso\"` (riga ~223), senza togliere gli spazi: su uno stato \" chiuso \" divergono da eChiusa. Cura: usare eChiusa/eDaFare di stati-cantiere."
+    },
+    {
+      "titolo": "Il freno sul tetto della spesa stimata esce rosso ma il giro lo ignora",
+      "dimensione": "guardiani-e-guardrail",
+      "severita": "minore",
+      "file": "cervello/giro.sh:1006",
+      "descrizione": "Il giro lancia il metabolismo con `sensore \"metabolismo.mjs\" 3 || true`: l uscita 1 (sopra il tetto) o 2 (tetto mancante) non ferma niente e nessun cancello la legge. Era così anche prima per la soglia dei token. Cura possibile: leggere l uscita del metabolismo in un cancello (non in cancello-lotto, dove esce 1 anche per il budget del giorno) o separare l uscita del tetto. Trovato dal collaudo del lotto 1. Il collaudo l ha detto medio; l elenco ammesso è bloccante/grave/minore e oggi il tetto è 100, quindi non può ancora scattare: minore."
+    },
+    {
+      "titolo": "Le mutazioni dell autopilota cercano righe intere con gli spazi davanti e rompono i commit anche per un cambio innocuo",
+      "dimensione": "guardiani-e-guardrail",
+      "severita": "minore",
+      "file": "cervello/mutanti.json",
+      "descrizione": "Le voci dei due difetti già chiusi su cervello/autopilot.mjs cercano righe intere con l indentazione fissa: il commit hook segna prova accecata se la riga cambia anche solo di spazi. Meglio ancorarle a una chiamata o a una condizione."
+    },
+    {
+      "titolo": "La porta del Pannello nell elenco delle porte pubbliche è solo dichiarata, nessun controllo la esegue",
+      "dimensione": "guardiani-e-guardrail",
+      "severita": "minore",
+      "file": "cervello/porte-pubbliche.mjs",
+      "descrizione": "Il controllo delle porte fallisce se manca una guardia nell elenco, ma non verifica che mani.ts le applichi davvero: chi togliesse il controllo d onestà da mani.ts non renderebbe rosso nulla. Serve una prova che esegua mani.ts."
+    },
+    {
+      "titolo": "L autopilota lanciato a mano senza LIVE ora scrive «accodata» nel calendario vero",
+      "dimensione": "worker",
+      "severita": "minore",
+      "file": "cervello/autopilot.mjs",
+      "descrizione": "Per non duplicare la coda le voci accodate si marcano nel calendario anche a vuoto, come chiede la scheda: lanciare il giro a mano senza AUTOPILOT_LIVE sul calendario vero lo modifica. Va saputo prima di lanciarlo."
+    }
+  ],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 5,
+    "nota": "lotto 1 modello grande (310k token); lotto 2 sonnet (185k); collaudo lotto 1 sonnet (86k); collaudo lotto 2 sonnet in corso; R06-008 applicata e tolta a mano dal capo squadra"
+  },
+  "per_la_regia": [
+    {
+      "cosa": "registrare la radiografia in corsa sui file toccati (scrive auto-coscienza/radiografia-in-corsa.json, fuori dal mio territorio)",
+      "comandi": [
+        "node cervello/radiografia-in-corsa.mjs registra --dimensione rischio-sicurezza-se --toccati --trovati 0",
+        "node cervello/radiografia-in-corsa.mjs registra --dimensione robustezza-errori --toccati --trovati 0"
+      ],
+      "nota": "Le lenti le hanno portate i due collaudi (lotto 1 e lotto 2): da --da-fare restano macchina/rischio-sicurezza-se (autopilot, lezione-nuova, porte-pubbliche, publishers/_comune, sonda-volano, stato-sensori, costo-ai, metabolismo, sorvegliante) e pannello/robustezza-errori (pallino-e-precarico.ts, page.tsx). È l unico motivo per cui cancello-lotto esce 1 insieme alla riga ESITO."
+    },
+    {
+      "cosa": "riga ESITO nel quaderno del reparto (scrive la memoria)",
+      "comandi": [
+        "node cervello/chiusura-loop.mjs registra tech \"R06 campagna 2026-11-29-macchina-89: 12 voci della macchina\" \"10 riparate o già riparate, 1 serve_file_altrui, rimessa regge su tutte le riparate\" \"12 voci chiuse in due lotti\" \"9 riparate + 1 già riparata prima, 1 rimandata alla regia per due prove comuni\" \"#riparazione #macchina\""
+      ]
+    },
+    {
+      "cosa": "aggiungere a cervello/mutanti.json le mutazioni delle voci riparate (campo mutante di ogni voce), e aggiornare verifica/nota_fix delle schede col campo verifica_comando/nota_fix"
+    },
+    {
+      "cosa": "lanciare il typecheck del Pannello all unione (qui manca node_modules): tocca page.tsx e il file nuovo pannello/src/lib/pallino-e-precarico.ts, importato da page.tsx con percorso relativo ../lib/…"
+    },
+    {
+      "cosa": "agganciare una guardia allo strumento SendMessage in .claude/settings.json o dichiararlo esente: il cancello dello Stop lo segnala come non sorvegliato (usato per avvisare un subagente)"
+    }
+  ]
+}
