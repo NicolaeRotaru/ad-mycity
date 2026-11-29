@@ -1,5 +1,5 @@
 ---
-data: 2026-11-29 13:52
+data: 2026-11-29 14:00
 tipo: quaderno della regia
 campagna: 2026-11-29-macchina-89
 ---
@@ -59,8 +59,7 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - R01-R03 con ultracode (A): circa 18 $ a chiusa, campagna circa 310 $. È la scelta di Nicola: il tetto nuovo è questo.
 - R01-R03 senza ultracode (B): circa 11 $ a chiusa, campagna circa 225 $. Consiglio B.
 
-## Stato (2026-11-29 13:52, regia terza)
-- Regia terza: `session_015BmpnVy2qqpgEwrJcbggU9`, in `sessioni.json`. La seconda è in `regista_seconda`.
+## Stato (2026-11-29 14:00, regia terza)
 - Piani di R04, R05 e R06 approvati dalla seconda alle 13:33. Tutte e tre scrivono a me.
 - R05: il test comune con R02 rimesso com'era, guardia verde alle 13:50 (aedba22). R05-002 resta serve_file_altrui.
 - La cura di R05-002 resta nel codice: il caso 40 di `ondata-sito.test.mjs` è rosso sul ramo apposta. Va detto a K01.
@@ -70,7 +69,8 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - Il loro compito sta nel prompt di sistema. Il via: prima riga «ruolo-freno: riparatore-gravi», poi «Via. Lavori con ultracode…».
 - A R03 secondo va il piano della R03 vecchia, già letto: due deroghe approvate (due sensori di soldi in un lotto, revisori per lotto).
 - PR #1149 abbonata alla regia terza. La sorveglianza muta gira in sottofondo, con un giro di riserva alle 14:16.
-- L'avviso al 70% del tetto di R04, R05 e R06 (17,5 $ su 25) lo tengo io: le figlie non vedono il loro costo.
+- Costi verso le 14:00: R04 10,30 $, R05 7,09 $, R06 11,28 $ su 25 ciascuna. R04 e R06 avvisate: modello piccolo sui minori, stop a 17,5 $.
+- Regia terza (id in `sessioni.json`) alle 14:00: 297 mila token e 6,01 $. Passa la mano a 350 mila.
 
 ## Cosa resta
 1. Quando l'AD dice che l'ultracode è acceso: get_session di ognuna, il via, la riga all'AD. Poi i piani di R01 e R02 contro le schede.
