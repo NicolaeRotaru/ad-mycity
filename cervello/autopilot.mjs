@@ -27,7 +27,7 @@
 //
 // Lo scheduler NON tocca mai mycity-live: agisce solo su canali esterni via i publisher.
 
-import { readFileSync, writeFileSync, appendFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync, existsSync, renameSync, unlinkSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { publisherPer, coloreMinimoPer, destinatarioPer, CANALI_DISPONIBILI } from "./publishers/index.mjs";
@@ -133,12 +133,12 @@ async function cancelloInvio(voce) {
   return { live: true, motivo: `consenso OK (canale 🟢, destinatario "${dest}" sbloccato, pausa off)` };
 }
 
-function caricaCalendario() {
+function caricaCalendario(percorso = CALENDARIO) {
   try {
-    const dati = JSON.parse(readFileSync(CALENDARIO, "utf8"));
+    const dati = JSON.parse(readFileSync(percorso, "utf8"));
     return Array.isArray(dati.voci) ? dati.voci : [];
   } catch (e) {
-    console.error(`Impossibile leggere il calendario (${CALENDARIO}): ${e.message}`);
+    console.error(`Impossibile leggere il calendario (${percorso}): ${e.message}`);
     return [];
   }
 }
@@ -155,8 +155,8 @@ function logga(record) {
   appendFileSync(LOG_FILE, JSON.stringify({ ts: new Date().toISOString(), ...record }) + "\n");
 }
 
-// Accoda in AZIONI-IN-ATTESA.md un'azione 🔴 pronta per la firma di Nicola.
-function accoda(voce) {
+// Accoda in AZIONI-IN-ATTESA.md un'azione pronta per la firma di Nicola. `motivo` dice perché non parte.
+function accodaIn(coda, voce, motivo = "tocca clienti reali / canale a rischio consenso → serve firma di Nicola.") {
   const blocco =
     `\n## [AUTOPILOT] 🔴 Pubblicare "${voce.titolo || voce.id}" su ${voce.canale} (${voce.data})\n` +
     `- **Canale:** ${voce.canale}\n` +
@@ -164,19 +164,52 @@ function accoda(voce) {
     (voce.subject ? `- **Oggetto:** ${voce.subject}\n` : "") +
     (voce.mediaRef ? `- **Media:** ${voce.mediaRef}\n` : "") +
     `- **UTM:** ${JSON.stringify(voce.utm || {})}\n` +
-    `- **Perche' 🔴:** tocca clienti reali / canale a rischio consenso → serve firma di Nicola.\n` +
+    `- **Perche' 🔴:** ${motivo}\n` +
     `- **Come far partire:** \`AUTOPILOT_LIVE=1 node cervello/autopilot.mjs giro --tutto\` (con le chiavi del canale) oppure approva qui.\n`;
   try {
-    if (!existsSync(CODA)) {
-      mkdirSync(dirname(CODA), { recursive: true });
-      writeFileSync(CODA, "# ⏳ AZIONI IN ATTESA (firma di Nicola)\n");
+    if (!existsSync(coda)) {
+      mkdirSync(dirname(coda), { recursive: true });
+      writeFileSync(coda, "# ⏳ AZIONI IN ATTESA (firma di Nicola)\n");
     }
-    appendFileSync(CODA, blocco);
+    appendFileSync(coda, blocco);
     return true;
   } catch (e) {
     console.warn(`(nota) non ho potuto scrivere in AZIONI-IN-ATTESA.md: ${e.message}`);
     return false;
   }
+}
+
+// Scrittura atomica: file temporaneo accanto + rename. Se il processo muore a metà resta il file
+// vecchio intero, mai uno tagliato.
+export function scriviAtomico(percorso, testo) {
+  const tmp = `${percorso}.${process.pid}.tmp`;
+  writeFileSync(tmp, testo);
+  renameSync(tmp, percorso);
+}
+
+// Salva SUBITO nel calendario lo stato delle voci date (pubblicata / accodata). Rilegge il file e
+// aggiorna solo quelle per id, così non perde nient'altro. true = salvato.
+export function salvaCalendario(voci, percorso = CALENDARIO) {
+  try {
+    const dati = JSON.parse(readFileSync(percorso, "utf8"));
+    for (const v of dati.voci) {
+      const agg = voci.find((x) => x.id === v.id);
+      if (!agg) continue;
+      for (const k of ["stato", "pubblicatoIl", "storico", "accodata", "accodataIl"]) {
+        if (agg[k] !== undefined) v[k] = agg[k];
+      }
+    }
+    scriviAtomico(percorso, JSON.stringify(dati, null, 2));
+    return true;
+  } catch (e) {
+    console.error(`‼️ calendario NON salvato (${percorso}): ${e.message}`);
+    return false;
+  }
+}
+
+// Il punto in cui l'autopilota esegue il publisher.
+export async function eseguiPublisher(pub, voce, ctx) {
+  return await pub(voce, ctx);
 }
 
 function stato() {
@@ -201,29 +234,46 @@ function stato() {
   console.log("  Per l'invio reale: collega le chiavi (cervello/collega-le-mani.md) + AUTOPILOT_LIVE=1");
 }
 
-async function giro(tutto) {
-  const voci = caricaCalendario();
+// `opz` serve alle prove (publisher finto, cancello finto, file temporanei, modalità): in produzione è vuoto.
+export async function giro(tutto, opz = {}) {
+  const live = opz.live ?? LIVE;
+  const calendario = opz.calendario || CALENDARIO;
+  const coda = opz.coda || CODA;
+  const trovaPub = opz.publisherPer || publisherPer;
+  const cancello = opz.cancello || cancelloInvio;
+
+  return await giroConLock(tutto, { live, calendario, coda, trovaPub, cancello });
+}
+
+async function giroConLock(tutto, { live: LIVE, calendario, coda, trovaPub, cancello }) {
+  // L'accodamento scrive nella coda di QUESTO giro (quella vera, o quella temporanea di una prova).
+  const accoda = (v, motivo) => accodaIn(coda, v, motivo);
+  const voci = caricaCalendario(calendario);
   const daFare = voci.filter((v) => inScadenza(v, tutto));
   if (!daFare.length) {
     console.log(`Nessuna voce in scadenza (oggi ${oggiISO()}). Tutto a posto.`);
-    return;
+    return { partito: true, pubblicate: 0, accodate: 0, daAccodare: 0, giaInCoda: 0, saltate: 0, bloccate: 0, errori: 0 };
   }
   console.log(`🛰️  Autopilot: ${daFare.length} voci da processare — ${LIVE ? "LIVE" : "DRY-RUN"}\n`);
 
-  let pubblicate = 0, accodate = 0, saltate = 0, bloccate = 0;
+  let pubblicate = 0, accodate = 0, saltate = 0, bloccate = 0, daAccodare = 0, giaInCoda = 0, errori = 0;
   for (const voce of daFare) {
-    const pub = publisherPer(voce.canale);
+    const pub = trovaPub(voce.canale);
     if (!pub) {
       console.log(`⚠️  Canale sconosciuto "${voce.canale}" per ${voce.id} — salto. (disponibili: ${CANALI_DISPONIBILI.join(", ")})`);
       saltate++; continue;
     }
+    // Già accodata in un passaggio precedente: non si riscrive lo stesso blocco in coda.
+    if (voce.accodata) { giaInCoda++; continue; }
 
-    // CANCELLO SEMAFORO — FAIL-CLOSED (AR-072/AR-073/AR-109): in LIVE parte da solo SOLO il verde,
+    // CANCELLO SEMAFORO — FAIL-CLOSED (AR-072/AR-073/AR-109): parte da solo SOLO il verde,
     // e il verde deve reggere anche dal lato del CANALE, non solo dichiararsi tale nel file-dati.
-    // Giallo, rosso, colore mancante o scritto male → si accoda per la firma di Nicola. Mai sorprese.
+    // Giallo, rosso, colore mancante o scritto male → si accoda per la firma di Nicola, SEMPRE,
+    // anche a vuoto: accodare è una proposta (reversibile), solo la pubblicazione dipende da LIVE.
     const minimo = coloreMinimoPer(voce.canale, voce);
     const effettivo = coloreEffettivo(voce);
-    if (LIVE && effettivo !== "🟢") {
+    const accodaNonVerde = () => {
+      daAccodare++;
       const dichiarato = normalizzaColore(voce.colore);
       // Se il canale ha alzato il colore, dillo: è l'informazione che prima mancava del tutto.
       const perche = SCALA[minimo] > SCALA[dichiarato]
@@ -231,16 +281,24 @@ async function giro(tutto) {
         : `colore ${dichiarato}`;
       const ok = accoda(voce);
       console.log(`🚦 ${voce.id} (${voce.canale}) → ${EMOJI_A_PAROLA[effettivo]} ${effettivo}: ${perche} → ACCODATO per firma di Nicola${ok ? "" : " (coda non scrivibile)"}.`);
-      logga({ id: voce.id, canale: voce.canale, colore: voce.colore, colore_minimo: minimo, colore_effettivo: effettivo, esito: "accodato-non-verde" });
-      accodate++; continue;
-    }
+      logga({ id: voce.id, canale: voce.canale, colore: voce.colore, colore_minimo: minimo, colore_effettivo: effettivo, esito: "accodato-non-verde", live: LIVE });
+      if (ok) {
+        voce.accodata = true;
+        voce.accodataIl = new Date().toISOString();
+        salvaCalendario([voce], calendario);
+        accodate++;
+      }
+    };
+    if (LIVE && effettivo !== "🟢") { accodaNonVerde(); continue; }
+    // A vuoto lo stesso: accodare è una proposta, solo la pubblicazione dipende da LIVE.
+    if (!LIVE && effettivo !== "🟢") { accodaNonVerde(); continue; }
 
     // AR-109 + AR-103: anche il verde non parte "al buio". PAUSA (fail-closed) + destinatario in
     // allowlist — e cancello pieno di consenso se la voce cita una casella firmata. Se nega,
     // l'invio degrada a DRY-RUN col motivo stampato: nulla parte in silenzio.
     let modo = LIVE;
     if (LIVE) {
-      const g = await cancelloInvio(voce);
+      const g = await cancello(voce);
       if (!g.live) {
         modo = false;
         bloccate++;
@@ -249,8 +307,13 @@ async function giro(tutto) {
       }
     }
 
-    // Esegue il publisher (in dry-run stampa solo cosa farebbe).
-    const r = await pub(voce, { live: modo, log: console.log });
+    // Esegue il publisher (in dry-run stampa solo cosa farebbe). La cattura degli errori sta
+    // dentro eseguiPublisher.
+    const r = await eseguiPublisher(pub, voce, { live: modo, log: console.log });
+    if (r.stato === "errore") {
+      errori++;
+      console.log(`❌ ${voce.id} (${voce.canale}) errore del publisher: ${r.dettaglio}`);
+    }
     logga({ id: voce.id, canale: voce.canale, colore: voce.colore, colore_effettivo: effettivo, live: modo, ...r });
 
     // `modo`, non LIVE: se il cancello ha degradato a DRY-RUN, la voce NON è stata pubblicata e
@@ -258,9 +321,6 @@ async function giro(tutto) {
     if (modo && r.stato === "inviato") {
       pubblicate++;
       // AR-209 (a) — LA TRACCIA, PRIMA DI TOCCARE IL CALENDARIO.
-      // L'altro esecutore (esegui-azione.mjs) scriveva una riga in DECISIONI.md a ogni invio
-      // reale; l'autopilota no, e una pubblicazione vera non lasciava niente di ricostruibile da
-      // terzi. La riga la costruisce il pezzo condiviso, così le due strade scrivono lo stesso.
       tracciaPubblicazione(voce, r.stato);
       // AR-209 (b) — lo stato deve cambiare (altrimenti la voce si ripubblica), ma la storia di
       // com'era NON si cancella: le si mette accanto una riga di storico.
@@ -271,17 +331,11 @@ async function giro(tutto) {
   }
 
   // Se in LIVE abbiamo pubblicato qualcosa, persistiamo lo stato aggiornato del calendario.
-  if (LIVE && pubblicate) {
-    const dati = JSON.parse(readFileSync(CALENDARIO, "utf8"));
-    for (const v of dati.voci) {
-      const agg = daFare.find((x) => x.id === v.id && x.stato === "pubblicato");
-      if (agg) { v.stato = "pubblicato"; v.pubblicatoIl = agg.pubblicatoIl; v.storico = agg.storico; }
-    }
-    writeFileSync(CALENDARIO, JSON.stringify(dati, null, 2));
-  }
+  if (LIVE && pubblicate) salvaCalendario(daFare.filter((x) => x.stato === "pubblicato"), calendario);
 
-  console.log(`\n✅ Fatto. ${LIVE ? `pubblicate: ${pubblicate} · bloccate dal consenso: ${bloccate} · ` : ""}accodate(🔴): ${accodate} · saltate: ${saltate}`);
-  console.log(`   log: creativi/output/autopilot-log.jsonl${!LIVE ? "  (DRY-RUN: niente e' partito davvero)" : ""}`);
+  console.log(`\n✅ Fatto. ${LIVE ? `pubblicate: ${pubblicate} · bloccate dal consenso: ${bloccate} · ` : ""}non verdi da accodare: ${daAccodare} · accodate ora: ${accodate} · già in coda: ${giaInCoda} · errori: ${errori} · saltate: ${saltate}`);
+  console.log(`   log: creativi/output/autopilot-log.jsonl${!LIVE ? "  (DRY-RUN: niente e' partito davvero, ma le proposte sono in coda)" : ""}`);
+  return { partito: true, pubblicate, accodate, daAccodare, giaInCoda, saltate, bloccate, errori };
 }
 
 // Il CLI parte solo se questo file è LANCIATO, non quando lo importa un test (che deve poter
