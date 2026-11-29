@@ -1989,3 +1989,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Memoria:** le cinque richieste (#1151-#1155) avevano il cancello rosso. Quattro solo per i testi difficili; la #1152 anche perché lo strumento `coerenza-fatti.mjs registra` riordina tutto `registro-fatti.json`, e il controllo della forma lo ferma. Riunite in un ramo solo, conflitti risolti tenendo tutte le righe, registro rimesso nell'ordine di main col solo fatto nuovo, testi riscritti in frasi brevi.
 - **Non unita:** ad-mycity#1149, bozza della riparazione degli 89 difetti, ancora in lavorazione.
 - **Colore:** 🔴 l'unione del sito va in produzione: firmata da Nicola con questa richiesta. 🟡 la memoria.
+
+## 2026-11-30 00:57 — Nicola: togliere la cuffietta tonda dell'assistenza in basso a destra
+- **Cosa:** Nicola, alle 00:38: «Guarda l'icona in basso a destra sopra il menù, toglila, anche dentro il marketplace, nell'account del cliente/consumatore». L'icona era il pulsante tondo dell'assistenza, montato per tutto il sito a chi ha fatto l'accesso: cliente, negoziante, fattorino. Tolta da tutto il sito.
+- **Come:** il layout non la monta più; il componente resta per rimetterla con una riga. Una prova nuova diventa rossa se qualcuno la rimonta. PR NicolaeRotaru/mycity#394, aperta alle 00:57, da unire con la firma di Nicola.
+- **Perché va bene:** chi deve scrivere ha ancora Contatti (modulo e WhatsApp) e Aiuto. La chat di assistenza invece non si apre più: quel pulsante era la sua unica porta.
+- **Colore:** 🟡 codice del sito in un ramo, con avviso a Nicola. L'unione resta sua.
