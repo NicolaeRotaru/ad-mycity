@@ -1,8 +1,8 @@
 {
   "sessione": "R04",
-  "aggiornato": "2026-11-29 14:06",
+  "aggiornato": "2026-11-29 14:31",
   "finita": false,
-  "testa": "e173fd57f021a38c4be5cabd45da6428efc567a0",
+  "testa": "3def718207544bc922f28b8b3b6207b33237457e",
   "verifica": {
     "comando": "node cervello/cancello-lotto.mjs",
     "esito": "",
@@ -99,10 +99,11 @@
       "rimessa": {
         "esito": "regge",
         "uscita": 0,
-        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base de2fdeb4a512f181e093d6f12a3029f6c7dcbd16^ --file cervello/vps/setup.sh --prove cervello/test/riparazione-r04-setup-riallinea.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base de2fdeb4a512f181e093d6f12a3029f6c7dcbd16^ --file cervello/vps/setup.sh --prove cervello/test/riparazione-r04-setup-riallinea.test.mjs --comando \"node --test {prove}\" --json",
+        "nota": "rilanciata dopo la correzione 3def718"
       },
       "copre_tutta_la_voce": true,
-      "cosa_ho_fatto": "Prima di checkout -f e reset --hard, setup.sh passa `git status --porcelain` delle cartelle di memoria a `scritture-a-rischio.mjs decidi` e su «metti-da-parte» fa `stash push -u` con nome parlante e identità propria; senza node o senza risposta vale il caso prudente; se la stash non riesce il codice non si riallinea. La prova esegue il blocco vero di setup.sh su un repo git temporaneo (origin nudo, HOME vuota, nessuna identità git).",
+      "cosa_ho_fatto": "Prima di checkout -f e reset --hard, setup.sh passa `git status --porcelain` delle cartelle di memoria a `scritture-a-rischio.mjs decidi` e su «metti-da-parte» fa `stash push -u` con nome parlante e identità propria; senza node o senza risposta vale il caso prudente; se la stash non riesce il codice non si riallinea. La prova esegue il blocco vero di setup.sh su un repo git temporaneo (origin nudo, HOME vuota, nessuna identità git). Correzione: la prova non ha più il salto condizionato, costruisce un PATH finto con e senza node e gira sempre (5 casi).",
       "mutante": {
         "file": "cervello/vps/setup.sh",
         "cerca": "    if [ \"$_azione\" = \"metti-da-parte\" ]; then",
@@ -111,7 +112,8 @@
       "verifica_cantiere": {
         "comando": "node --test cervello/test/riparazione-r04-setup-riallinea.test.mjs"
       },
-      "nota_fix": "scritture-a-rischio.mjs non è cambiato: setup.sh usa il suo comando `decidi` esistente. Protegge le quattro cartelle di memoria come aggiorna-cervello.sh; le modifiche al codice fuori da lì il riallineamento le riporta indietro apposta."
+      "nota_fix": "scritture-a-rischio.mjs non è cambiato: setup.sh usa il suo comando `decidi` esistente. Protegge le quattro cartelle di memoria come aggiorna-cervello.sh; le modifiche al codice fuori da lì il riallineamento le riporta indietro apposta.",
+      "commit_correzione": "3def718207544bc922f28b8b3b6207b33237457e"
     },
     {
       "id": "R04-004",
@@ -130,15 +132,17 @@
       "rimessa": {
         "esito": "regge",
         "uscita": 0,
-        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base e173fd57f021a38c4be5cabd45da6428efc567a0^ --file cervello/cancelli-commit.mjs --prove cervello/test/riparazione-r04-cancelli-specchio.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo . --base e173fd57f021a38c4be5cabd45da6428efc567a0^ --file cervello/cancelli-commit.mjs --prove cervello/test/riparazione-r04-cancelli-specchio.test.mjs --comando \"node --test {prove}\" --json",
+        "nota": "rilanciata dopo la correzione 59773b0"
       },
       "copre_tutta_la_voce": false,
-      "cosa_ho_fatto": "`cancelli-commit.mjs rapporto --specchio <file> --macchina <nome>` copia il conto fuori da .git, una sezione per macchina, unendo le forzature già viste (unisciSpecchio, pura): un clone nuovo col registro vuoto non azzera la storia, una seconda macchina si somma, niente doppioni; specchio illeggibile non sovrascritto e registro illeggibile → uscita 2. Prova solo in cartelle temporanee.",
+      "cosa_ho_fatto": "`cancelli-commit.mjs rapporto --specchio <file> --macchina <nome>` copia il conto fuori da .git, una sezione per macchina, unendo le forzature già viste (unisciSpecchio, pura): un clone nuovo col registro vuoto non azzera la storia, una seconda macchina si somma, niente doppioni; specchio illeggibile non sovrascritto e registro illeggibile → uscita 2. Prova solo in cartelle temporanee. Correzione: lo specchio si scrive con la penna condivisa scriviJsonAtomico (freno della sola lettura) e il file non contiene più il percorso del vault: misura-che-non-sporca torna verde (scrittori crudi 49 su 49).",
       "cosa_resta": "Agganciarlo al giro e portarne il numero nel referto di salute: tutti e due in file non miei.",
       "serve_file_altrui": [
         {
           "file": "cervello/giro.sh",
-          "modifica": "dopo la riga 669 (l'echo di GLOSSARIO_KPI_VINCOLO) aggiungere:\n  # AR-742: il conto dei commit forzati vive in .git e non esce dalla macchina: lo specchio lo copia nella memoria, una sezione per macchina.\n  node \"$SCRIPT_DIR/cancelli-commit.mjs\" rapporto --git-dir \"$(git -C \"$REPO\" rev-parse --absolute-git-dir)\" --specchio \"$REPO/MyCity-Vault/90-Memoria-AI/auto-coscienza/cancelli-commit.json\" --macchina \"$(hostname)\" >/dev/null 2>&1 || echo \"[$(ts)] ⚠️  AR-742: commit forzati contati o specchio cieco — node cervello/cancelli-commit.mjs rapporto\" >&2"
+          "modifica": "dopo la riga 669 (l'echo di GLOSSARIO_KPI_VINCOLO) aggiungere:\n  # AR-742: il conto dei commit forzati vive in .git e non esce dalla macchina: lo specchio lo copia nella memoria, una sezione per macchina.\n  node \"$SCRIPT_DIR/cancelli-commit.mjs\" rapporto --git-dir \"$(git -C \"$REPO\" rev-parse --absolute-git-dir)\" --specchio \"$REPO/MyCity-Vault/90-Memoria-AI/auto-coscienza/cancelli-commit.json\" --macchina \"$(hostname)\" >/dev/null 2>&1 || echo \"[$(ts)] ⚠️  AR-742: commit forzati contati o specchio cieco — node cervello/cancelli-commit.mjs rapporto\" >&2",
+          "nota": "il percorso dello specchio va passato con --specchio: il file non ha più un percorso predefinito"
         },
         {
           "file": "cervello/salute.mjs",
@@ -153,7 +157,8 @@
       "verifica_cantiere": {
         "comando": "node --test cervello/test/riparazione-r04-cancelli-specchio.test.mjs"
       },
-      "nota_fix": "Non scrive dal post-commit apposta: un file tracciato riscritto a ogni commit sporcherebbe l'albero a ogni commit. Lo specchio lo scrive chi lancia il rapporto (il giro), e il giro lo porta via con la memoria. Anche la mutazione `if (iSpecchio >= 0) {` → `if (false) {` è rossa."
+      "nota_fix": "Non scrive dal post-commit apposta: un file tracciato riscritto a ogni commit sporcherebbe l'albero a ogni commit. Lo specchio lo scrive chi lancia il rapporto (il giro), e il giro lo porta via con la memoria. Anche la mutazione `if (iSpecchio >= 0) {` → `if (false) {` è rossa.",
+      "commit_correzione": "59773b0681fdd8f8a61e5a3d36c3a1ba1af8c5ee"
     },
     {
       "id": "R04-005",
@@ -173,6 +178,243 @@
         "sostituisci": "      firma: \"cieco\","
       },
       "nota_fix": "La cura sta nella sentinella, non nel sensore: la firma diventa lo scalino del contatore (5, 10, 20, 40… giri), il titolo dice quante volte è stato segnalato, e la presa in carico lo zittisce."
+    },
+    {
+      "id": "R04-006",
+      "chiave": "AR-898",
+      "esito": "riparato",
+      "commit": "fca01775b",
+      "file_toccati": [
+        "pannello/src/lib/marketplace-db.ts"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r04-ripiego-148.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r04-ripiego-148.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "node cervello/prova-rimessa.mjs --repo . --base fca01775b^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-ripiego-148.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "leggiCarrelli ricorda per 10 minuti (memoria pura creaMemoriaRipiego, orologio passato dal chiamante) che la 148 manca, solo se il ripiego e' riuscito: due aperture fanno 3 domande, non 4; dopo il tempo si riprova.",
+      "mutante": {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "cerca": "if (!MEMORIA_RIPIEGO_148.saltaSonda(adesso)) {",
+        "sostituisci": "if (true) {"
+      },
+      "verifica_cantiere": {
+        "comando": "node --test cervello/test/riparazione-r04-ripiego-148.test.mjs"
+      },
+      "nota_fix": "Il ripiego ha memoria a tempo: la sonda fallita non si ripete a ogni apertura.",
+      "verificato_da": "collaudo B (sonnet, non costruttore): prova verde, mutante rosso, tsc 0, 10 prove vicine verdi; DUBBIO minore: un errore passeggero della domanda precisa fa ricordare per 10 minuti che la 148 manca anche se c'è (difetto nato dal lotto, nel registro dei nuovi)"
+    },
+    {
+      "id": "R04-007",
+      "chiave": "AR-899",
+      "esito": "parziale",
+      "commit": "e66404b34",
+      "file_toccati": [
+        "pannello/src/lib/marketplace-db.ts",
+        "pannello/src/lib/metriche-cabina.ts"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r04-carrelli-troncati.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r04-carrelli-troncati.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "node cervello/prova-rimessa.mjs --repo . --base e66404b34^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-carrelli-troncati.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": false,
+      "cosa_ho_fatto": "selectRowsEsito chiede il totale (Prefer count=exact per i carrelli), legge Content-Range e restituisce troncato; con 10.000 righe e totale 25000 (o senza totale e pieno al tetto) i numeri carrelli* escono undefined e carrelli_troncato:true.",
+      "mutante": {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "cerca": "const seLetto = (n: number) => (cartsR.ok && !cartsR.troncato ? n : undefined);",
+        "sostituisci": "const seLetto = (n: number) => (cartsR.ok ? n : undefined);"
+      },
+      "verifica_cantiere": {
+        "comando": "node --test cervello/test/riparazione-r04-carrelli-troncati.test.mjs"
+      },
+      "nota_fix": "La lettura tagliata dal tetto si dichiara, non si spaccia per totale.",
+      "cosa_resta": "La riga del nuovo campo nel registro dei KPI: il cruscotto consegna carrelli_troncato e il guardiano del glossario lo segna fuori registro finché non è fra i non_kpi. Senza quella riga sul ramo restano rossi glossario-kpi.test.mjs e riparazione-r04-ritorno-contenuti.test.mjs (il guardiano esce 1). Provato su una copia: con la riga, guardiano e le due prove escono 0.",
+      "serve_file_altrui": [
+        {
+          "file": "cervello/kpi-registro.json",
+          "modifica": "diff --git a/cervello/kpi-registro.json b/cervello/kpi-registro.json\nindex 7bad938e2..5989ebfb1 100644\n--- a/cervello/kpi-registro.json\n+++ b/cervello/kpi-registro.json\n@@ -13,7 +13,8 @@\n     { \"campo\": \"connected\", \"natura\": \"flag\", \"perche\": \"dice se almeno una fonte risponde, non è un numero del business\" },\n     { \"campo\": \"dati_affidabili\", \"natura\": \"flag\", \"perche\": \"dice se ordini e profili sono stati letti: serve a non scambiare uno zero per errore con uno zero vero\" },\n     { \"campo\": \"marketplace_collegato\", \"natura\": \"flag\", \"perche\": \"dice se il database del marketplace risponde\" },\n-    { \"campo\": \"traffico_collegato\", \"natura\": \"flag\", \"perche\": \"dice se PostHog risponde\" }\n+    { \"campo\": \"traffico_collegato\", \"natura\": \"flag\", \"perche\": \"dice se PostHog risponde\" },\n+    { \"campo\": \"carrelli_troncato\", \"natura\": \"flag\", \"perche\": \"dice se la lettura dei carrelli si è fermata al tetto delle diecimila righe: quando è vero i conti dei carrelli escono vuoti invece che più bassi del vero\" }\n    ]\n   },\n   {"
+        }
+      ],
+      "verificato_da": "collaudo B (sonnet, non costruttore): prova verde, mutante rosso, tsc 0, 10 prove vicine verdi; varianti Content-Range assente, */*, malformato, 9000/10000, 10000/10000, 25000: regge"
+    },
+    {
+      "id": "R04-008",
+      "chiave": "AR-904",
+      "esito": "riparato",
+      "commit": "896084593",
+      "file_toccati": [
+        "pannello/src/lib/marketplace-db.ts",
+        "pannello/src/lib/metriche-cabina.ts"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r04-cabina-errore-lettura.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r04-cabina-errore-lettura.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "node cervello/prova-rimessa.mjs --repo . --base 896084593^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-cabina-errore-lettura.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "La parte data era gia' chiusa da AR-897 (isOggi guarda la data); ho chiuso la clausola rimasta: il catch di getMetriche ora risponde con errore_lettura:true e il messaggio «Errore durante la lettura dei dati», non piu' solo connected:false con l'errore grezzo. Funzione pura esitoErroreLettura nel modulo nuovo (commit 0d9e40f7c, R04-varie).",
+      "mutante": {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "cerca": "return esitoErroreLettura(e);",
+        "sostituisci": "return { connected: false, error: e.message };"
+      },
+      "verifica_cantiere": {
+        "comando": "node --test cervello/test/riparazione-r04-cabina-errore-lettura.test.mjs"
+      },
+      "nota_fix": "Il catch di getMetriche distingue l'errore di calcolo da «non collegato» (campo errore_lettura).",
+      "nota": "connected resta false (le route a valle lo usano per non mostrare dati): la UI che vuole scrivere un testo diverso deve leggere errore_lettura (file altrui).",
+      "verificato_da": "collaudo B (sonnet, non costruttore): prova verde, mutante rosso, tsc 0, 10 prove vicine verdi; il vero «non collegato» resta distinto; nota: nessuno a valle legge ancora errore_lettura"
+    },
+    {
+      "id": "R04-009",
+      "chiave": "AR-905",
+      "esito": "riparato",
+      "commit": "14bf9572d",
+      "file_toccati": [
+        "pannello/src/lib/marketplace-db.ts",
+        "pannello/src/app/api/metriche/funnel/route.ts"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r04-funnel-carrelli.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r04-funnel-carrelli.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "node cervello/prova-rimessa.mjs --repo . --base 14bf9572d^ --file pannello/src/lib/marketplace-db.ts,pannello/src/app/api/metriche/funnel/route.ts --prove cervello/test/riparazione-r04-funnel-carrelli.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "Il funnel chiede al database last_activity>=adesso-7g e recovered non vero (una domanda sola, senza recovered_at); se la lettura e' tagliata il numero e' null con carrelli_misurati:false e carrelli_troncato:true. Orologio finto nella prova.",
+      "mutante": {
+        "file": "pannello/src/app/api/metriche/funnel/route.ts",
+        "cerca": "const carrelliMisurati = cartsR.ok && !cartsR.troncato;",
+        "sostituisci": "const carrelliMisurati = cartsR.ok;"
+      },
+      "verifica_cantiere": {
+        "comando": "node --test cervello/test/riparazione-r04-funnel-carrelli.test.mjs"
+      },
+      "nota_fix": "Il filtro dei sette giorni sta nella domanda e il taglio al tetto si dichiara.",
+      "verificato_da": "collaudo B (sonnet, non costruttore): prova verde, mutante rosso, tsc 0, 10 prove vicine verdi; query vera con ISO e Z, recovered null e false contati, true escluso: regge"
+    },
+    {
+      "id": "R04-010",
+      "chiave": "AR-909",
+      "esito": "riparato",
+      "commit": "e0844bf24",
+      "file_toccati": [
+        "pannello/src/lib/marketplace-db.ts",
+        "pannello/src/lib/metriche-cabina.ts"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r04-ultimo-ordine.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r04-ultimo-ordine.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "node cervello/prova-rimessa.mjs --repo . --base e0844bf24^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-ultimo-ordine.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "ultimoOrdinePerCliente salta le righe con data illeggibile prima del Math.max: il dormiente resta nel conto (1, non 0). Righe diverse da R04-008: commit separati.",
+      "mutante": {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "cerca": "const ultimoOrdine = ultimoOrdinePerCliente(orders);",
+        "sostituisci": "const ultimoOrdine: Record<string, number> = {}; for (const o of orders) { if (o.user_id) ultimoOrdine[o.user_id] = Math.max(ultimoOrdine[o.user_id] || 0, t(o.created_at)); }"
+      },
+      "verifica_cantiere": {
+        "comando": "node --test cervello/test/riparazione-r04-ultimo-ordine.test.mjs"
+      },
+      "nota_fix": "La data illeggibile si scarta dove la data si aggrega, non solo dove si formatta.",
+      "verificato_da": "collaudo B (sonnet, non costruttore): prova verde, mutante rosso, tsc 0, 10 prove vicine verdi; tutte le date storte, vuota, null, numero, futuro: regge"
+    },
+    {
+      "id": "R04-011",
+      "chiave": "AR-910",
+      "esito": "riparato",
+      "commit": "ae70f8dd2",
+      "file_toccati": [
+        "pannello/src/lib/marketplace-db.ts",
+        "pannello/src/lib/metriche-cabina.ts"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r04-retention-fantasma.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r04-retention-fantasma.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "node cervello/prova-rimessa.mjs --repo . --base ae70f8dd2^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-retention-fantasma.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "raggruppaPerCliente controlla la data prima di aprire la casella del cliente: niente cliente fantasma fra i paganti, LTV non dimezzato.",
+      "mutante": {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "cerca": "const clienti = raggruppaPerCliente(paid);",
+        "sostituisci": "const perCliente: Record<string, { t: number[]; spesa: number }> = {}; for (const o of paid) { const k = String(o.user_id); (perCliente[k] ||= { t: [], spesa: 0 }); const quando = new Date(o.created_at).getTime(); if (Number.isNaN(quando)) continue; perCliente[k].t.push(quando); perCliente[k].spesa += Number(o.total_price) || 0; } const clienti = Object.values(perCliente);"
+      },
+      "verifica_cantiere": {
+        "comando": "node --test cervello/test/riparazione-r04-retention-fantasma.test.mjs"
+      },
+      "nota_fix": "Il controllo della data va prima della creazione della chiave del cliente.",
+      "verificato_da": "collaudo B (sonnet, non costruttore): prova verde, mutante rosso, tsc 0, 10 prove vicine verdi; DUBBIO minore fuori dalle clausole della voce: ordini_validi e ordini_per_cliente contano ancora le righe con data storta (nel registro dei nuovi)"
+    },
+    {
+      "id": "R04-012",
+      "chiave": "AR-911",
+      "esito": "riparato",
+      "commit": "189993712",
+      "file_toccati": [
+        "pannello/src/lib/marketplace-db.ts",
+        "pannello/src/lib/metriche-cabina.ts"
+      ],
+      "prova_file": [
+        "cervello/test/riparazione-r04-pattern-totale.test.mjs"
+      ],
+      "prova_comando": "node --test cervello/test/riparazione-r04-pattern-totale.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "rimessa": {
+        "esito": "regge",
+        "uscita": 0,
+        "comando": "node cervello/prova-rimessa.mjs --repo . --base 189993712^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-pattern-totale.test.mjs --comando \"node --test {prove}\" --json"
+      },
+      "copre_tutta_la_voce": true,
+      "cosa_ho_fatto": "Un insieme solo (ordiniConOraLeggibile) per il totale e per le barre: totale == somma delle barre.",
+      "mutante": {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "cerca": "const validi = ordiniConOraLeggibile(orders);",
+        "sostituisci": "const validi = orders.filter((o) => o.payment_status !== \"FAILED\" && o.created_at);"
+      },
+      "verifica_cantiere": {
+        "comando": "node --test cervello/test/riparazione-r04-pattern-totale.test.mjs"
+      },
+      "nota_fix": "Totale e barre nascono dallo stesso filtro."
     }
   ],
   "nuovi_difetti_visti": [
@@ -196,11 +438,67 @@
       "severita": "minore",
       "file": "cervello/vps/setup.sh:91",
       "descrizione": "Il repo appartiene a mycity e i comandi git li lancia root. Da git 2.35.2 questo dà «dubious ownership» se manca safe.directory: il fetch fallisce in silenzio e si arriva sempre al WARN. Fuori dalla voce, non verificato su un server vero."
+    },
+    {
+      "titolo": "In Retention il totale degli ordini conta ancora quelli con la data illeggibile",
+      "dimensione": "robustezza-errori",
+      "severita": "minore",
+      "file": "pannello/src/lib/marketplace-db.ts (getRetention, const ordiniTot = paid.length)",
+      "descrizione": "Dopo la correzione del cliente fantasma, ordini_validi e ordini_per_cliente includono righe che non finiscono in nessun cliente."
+    },
+    {
+      "titolo": "Il funnel legge gli ordini con un tetto di diecimila righe senza dire se sono tagliati",
+      "dimensione": "robustezza-errori",
+      "severita": "minore",
+      "file": "pannello/src/app/api/metriche/funnel/route.ts:33",
+      "descrizione": "Stessa malattia dei carrelli: ordini avviati e pagati possono uscire come misurati anche quando la lettura è tagliata."
+    },
+    {
+      "titolo": "Le altre letture della Cabina hanno lo stesso tetto e nessuno guarda il segnale di taglio",
+      "dimensione": "robustezza-errori",
+      "severita": "minore",
+      "file": "pannello/src/lib/marketplace-db.ts:170",
+      "descrizione": "orders, profiles e store_reviews si leggono con limit=10000; il campo troncato ora esiste ma dati_affidabili non lo considera."
+    },
+    {
+      "titolo": "Gli altri errori di lettura della Cabina si presentano ancora come database non collegato",
+      "dimensione": "robustezza-errori",
+      "severita": "minore",
+      "file": "pannello/src/lib/marketplace-db.ts:381",
+      "descrizione": "I catch di getRetention, getPatternOrari, getHealthNegozi e altri (righe ~381, 417, 504, 575, 610, 696, 727) restituiscono connected:false con l'errore grezzo, senza distinguere l'errore di lettura come ora fa getMetriche."
+    },
+    {
+      "titolo": "La pagina della Cabina non legge i due segnali nuovi di errore di lettura e di conto tagliato",
+      "dimensione": "verità-dati",
+      "severita": "minore",
+      "file": "pannello/src/app/page.tsx:2237",
+      "descrizione": "errore_lettura e carrelli_troncato arrivano dalle letture ma la pagina (file di un'altra sessione) non li mostra: il messaggio resta «non collegato» e il numero tagliato non diventa un trattino."
+    },
+    {
+      "titolo": "Un errore passeggero fa credere alla Cabina per dieci minuti che manchi la migrazione dei carrelli",
+      "dimensione": "robustezza-errori",
+      "severita": "minore",
+      "file": "pannello/src/lib/marketplace-db.ts:161",
+      "descrizione": "Nato dal lotto (R04-006): leggiCarrelli ricorda il ripiego dopo QUALSIASI errore della domanda precisa, anche un 500 passeggero, e per 10 minuti i carrelli recuperati escono vuoti anche con la colonna presente. La memoria andrebbe accesa solo sull'errore di colonna mancante. Trovato dal collaudo."
+    },
+    {
+      "titolo": "Il referto della campagna conta come file senza casa nel conto dello sforzo",
+      "dimensione": "trovato-riparando",
+      "severita": "minore",
+      "file": "cervello/allocazione-check.mjs (destinazioneDi)",
+      "descrizione": ".riparazione/referto-R04.json non ha una destinazione: quota-che-non-vede-i-quaderni.test.mjs diventa rosso sul ramo (zona cieca 14 oltre il tetto 13). Succede a ogni ramo di riparazione che porta il suo referto, non è del codice riparato."
     }
   ],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 1,
-    "nota": "lotto 1: 1 subagente modello grande (293 mila token, 123 strumenti)"
+    "agenti": 5,
+    "nota": "lotto 1 modello grande; lotto 2 sonnet; correzione sonnet; collaudo A e B sonnet"
+  },
+  "per_la_regia": {
+    "esito_nel_quaderno": "node cervello/chiusura-loop.mjs registra tech \"R04 onda 1 campagna 2026-11-29-macchina-89: 12 voci\" \"<scorecard>\" \"<atteso>\" \"<reale>\" \"#riparazione\" — scrive nel quaderno del reparto, file non mio: «verdetti senza lettore» resta rosso sul ramo finché non lo lanci",
+    "radiografia_del_perimetro": "node cervello/radiografia-in-corsa.mjs --da-fare, poi per ogni dimensione: node cervello/radiografia-in-corsa.mjs registra --dimensione <chiave> --toccati --trovati <n> [--schede …] — scrive radiografia-in-corsa.json, file non mio: resta rosso sul ramo",
+    "registro_kpi": "applica la diff di R04-007 su cervello/kpi-registro.json: senza, il guardiano del glossario e due prove restano rossi",
+    "allocazione": "quota-che-non-vede-i-quaderni rosso per .riparazione/referto-R04.json senza destinazione: sparisce quando il referto esce dal ramo all'unione, o con una casa per .riparazione/ in destinazioneDi",
+    "mutanti": "ogni voce riparata porta il suo mutante nel campo mutante, da riportare in cervello/mutanti.json"
   }
 }
