@@ -90,5 +90,10 @@
     }
   },
   "passaggio_regia_token": 350000,
-  "passaggio_regia_fonte": "Nicola «S B», 2026-11-29 verso le 13:50, riportato dall AD"
+  "passaggio_regia_fonte": "Nicola «S B», 2026-11-29 verso le 13:50, riportato dall AD",
+  "passaggio_terza": {
+    "quando": "2026-11-29 14:14",
+    "token": 336196,
+    "costo_usd": 8.49
+  }
 }
