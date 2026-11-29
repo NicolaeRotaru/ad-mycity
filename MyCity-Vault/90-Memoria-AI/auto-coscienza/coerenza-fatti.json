@@ -1,12 +1,12 @@
 {
-  "data": "2026-11-29 13:51",
+  "data": "2026-11-29 15:53",
   "esito": "ok",
-  "copertura": 2528,
+  "copertura": 2525,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 95,
   "cacce_aperte": 116,
-  "file_scansionati": 2528,
+  "file_scansionati": 2525,
   "incoerenze": [],
   "cacce": [
     {
