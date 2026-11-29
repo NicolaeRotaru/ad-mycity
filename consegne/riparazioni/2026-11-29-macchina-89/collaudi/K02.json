@@ -4,8 +4,8 @@
     "R04",
     "R06"
   ],
-  "aggiornato": "2026-11-29 15:52",
-  "finita": false,
+  "aggiornato": "2026-11-29 18:15",
+  "finita": true,
   "voci": [
     {
       "id": "R04-001",
@@ -186,17 +186,26 @@
     {
       "id": "R06-002",
       "chiave": "AR-734",
-      "verdetto": "parziale",
+      "verdetto": "regge",
       "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
-        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 51bca58d8bc2d7c5561db371a8e01c85f38f8912 --file cervello/sorvegliante.mjs --prove cervello/test/riparazione-r06-sorvegliante.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "git -C ../wt-R06 checkout --detach 8ec4246 && env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 8ec4246^ --file cervello/sorvegliante.mjs --prove cervello/test/riparazione-r06-sorvegliante-stop.test.mjs --comando \"node --test {prove}\" --json"
       },
       "lenti": [
         "chiude_tutta",
         "nata_rotta"
       ],
-      "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. La media ripetuta sale a grave nella busta (sorvegliante.mjs:1522), ma è solo un etichetta: vociInsistenti (sorvegliante.mjs:1479), che la voce nomina nel Dove, filtra ancora gravita===\"grave\" sul dato registrato, quindi cancello-stop.mjs:1413 non vede mai una media ripetuta (prova del qa: media vista 6 volte, Stop muto). Per le gravi lo Stop contava già dalle 3 ripetizioni. Il libro mastro scrive ancora «avvisa». La ripetizione resta senza effetto fuori dal testo: la voce non è chiusa tutta."
+      "nota": "Ricollaudo di K02 secondo (2026-11-29 18:15) sul giro di correzione di R06 (2a148df..4bea5d1). Il qa partito su questa voce si è fermato su un permesso che nessuno poteva dare: fermato su indicazione della regia, il giudizio l'ho finito io sul codice e sulle sue prove (k02b-r06-002-stop-media.test.mjs, 7 su 7 verdi, lette prima di lanciarle). La mancanza di K02 è chiusa: vociInsistenti include una media vista 2×INSISTENZA volte, quindi il verdetto vero di cancello-stop.mjs blocca e la nomina alla sesta volta; il libro mastro scrive «blocca» dalla terza (graviConSalite), come dice la busta. Accanto non rompe: le gravi bloccano dalle 3 ripetizioni come prima (il «blocca» del mastro nasceva già da tutte le gravi), una media vista 5 volte non blocca, una media curata esce, le informative non contano mai, l'anti-cappio dello Stop (giaBloccato) regge. Le prove esistenti di sorvegliante e cancello-stop: 270 su 270 verdi alla testa; la mutazione di AR-497 resta riconoscibile e la sua prova va rossa.",
+      "primo_giro_K02": {
+        "verdetto": "parziale",
+        "giudizio": "pieno",
+        "rimessa": {
+          "uscita": 0,
+          "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 51bca58d8bc2d7c5561db371a8e01c85f38f8912 --file cervello/sorvegliante.mjs --prove cervello/test/riparazione-r06-sorvegliante.test.mjs --comando \"node --test {prove}\" --json"
+        },
+        "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. La media ripetuta sale a grave nella busta (sorvegliante.mjs:1522), ma è solo un etichetta: vociInsistenti (sorvegliante.mjs:1479), che la voce nomina nel Dove, filtra ancora gravita===\"grave\" sul dato registrato, quindi cancello-stop.mjs:1413 non vede mai una media ripetuta (prova del qa: media vista 6 volte, Stop muto). Per le gravi lo Stop contava già dalle 3 ripetizioni. Il libro mastro scrive ancora «avvisa». La ripetizione resta senza effetto fuori dal testo: la voce non è chiusa tutta."
+      }
     },
     {
       "id": "R06-003",
@@ -205,13 +214,22 @@
       "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
-        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 799218f8f60dba42c20cbda5b9e22ddb6e080f25 --file cervello/costo-ai.mjs,cervello/metabolismo.mjs,cervello/costo-misurato-tetto.json --prove cervello/test/riparazione-r06-costo-misurato.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "git -C ../wt-R06 checkout --detach ae70033 && env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 04e193a^ --file cervello/costo-ai.mjs --prove cervello/test/riparazione-r06-tetto-finestra.test.mjs --comando \"node --test {prove}\" --json"
       },
       "lenti": [
         "chiude_tutta",
         "nata_rotta"
       ],
-      "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. Il tetto c è e scende, ma conta la popolazione sbagliata: i giri saltati entrano con --token=0 (giro.sh:2065) e quotaSenzaMisura li conta senza misura (costo-ai.mjs:144), mentre coperturaMisura li esclude (conto-motore.mjs:138). 2 giri misurati e 2 saltati: copertura 100%, quota senza misura 50%, rosso falso col tetto a 0. --abbassa-tetto-misura (costo-ai.mjs:244-256) guarda solo stato.oggi.voci: un giorno con un run solo misurato porta il tetto a 0 per sempre. Oggi dorme (tetto 100), ma il tetto non è legato alla copertura che la voce nomina."
+      "nota": "Ricollaudo di K02 secondo (2026-11-29 18:15) sul giro di correzione di R06 (2a148df..4bea5d1). Giudizio finito da me sul codice e sulle prove del qa fermato (k02b-r06-003-tetto-misura.test.mjs: 6 verdi e 3 rosse). Il caso di K02 è chiuso: i giri saltati (--token=0) escono dalla quota come dalla copertura; 2 misurati e 2 saltati col tetto a 0 non danno più rosso; un giorno solo non porta il tetto a 0; il tetto non sale; la finestra di 7 giorni scende al giorno peggiore; al cambio di data il giorno archiviato porta la copertura giusta. Le prove esistenti del conto (152) sono verdi. Resta la stessa malattia da un'altra porta: un giro registrato SENZA numero conta «senza misura» nella quota (costo-ai.mjs:149-158) mentre la copertura lo ignora (conto-motore.mjs:138). Il commento di costo-ai.mjs:146 dice che oggi nessuno lo registra, ma ritmo.sh:326 lo fa quando il controllo delta salta il ritmo (RUN_AI diverso da 1: niente --token). Prova rossa K02b-003g: 12 giri misurati più 1 ritmo saltato, copertura 100%, quota 8%: rosso falso col tetto a 0. Prova rossa K02b-003i: una settimana misurata con un ritmo saltato al giorno porta il tetto al 5%, poi 10 misurati più il ritmo danno il 9%: rosso falso. Oggi dorme (tetto 100). Limite, non difetto (ae70033): sotto i 10 giri il verdetto è ⚪ «troppo presto», non ✅; nel registro vero 4 giorni su 14 hanno meno di 10 giri (1, 4, 5, 2), e lì un giorno tutto a stima non si giudica (K02b-003h).",
+      "primo_giro_K02": {
+        "verdetto": "parziale",
+        "giudizio": "pieno",
+        "rimessa": {
+          "uscita": 0,
+          "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 799218f8f60dba42c20cbda5b9e22ddb6e080f25 --file cervello/costo-ai.mjs,cervello/metabolismo.mjs,cervello/costo-misurato-tetto.json --prove cervello/test/riparazione-r06-costo-misurato.test.mjs --comando \"node --test {prove}\" --json"
+        },
+        "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. Il tetto c è e scende, ma conta la popolazione sbagliata: i giri saltati entrano con --token=0 (giro.sh:2065) e quotaSenzaMisura li conta senza misura (costo-ai.mjs:144), mentre coperturaMisura li esclude (conto-motore.mjs:138). 2 giri misurati e 2 saltati: copertura 100%, quota senza misura 50%, rosso falso col tetto a 0. --abbassa-tetto-misura (costo-ai.mjs:244-256) guarda solo stato.oggi.voci: un giorno con un run solo misurato porta il tetto a 0 per sempre. Oggi dorme (tetto 100), ma il tetto non è legato alla copertura che la voce nomina."
+      }
     },
     {
       "id": "R06-004",
@@ -231,13 +249,22 @@
       "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
-        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 8e49ca09ea670ce4203821125dd87e71dc960875 --file cervello/autopilot.mjs,cervello/porte-pubbliche.mjs --prove cervello/test/riparazione-r06-onesta-porte.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "git -C ../wt-R06 checkout --detach 9ac2766 && env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base c3d88ea^ --file cervello/porte-pubbliche.mjs --prove cervello/test/riparazione-r06-oggetto-email.test.mjs --comando \"node --test {prove}\" --json"
       },
       "lenti": [
         "chiude_tutta",
         "nata_rotta"
       ],
-      "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. (a) fatto con un buco: email.mjs:39 ripiega su voce.titolo per l oggetto, ma la guardia (porte-pubbliche.mjs:20) controlla solo subject e testo: un titolo «Il 100% dei clienti… 3.000 ordini» col testo pulito passa ok:true. (b) non chiuso: cervello/esegui-azione.mjs manda email, Telegram e n8n verso WhatsApp e social senza controllo d onestà e non sta nelle 2 porte di porte-pubbliche.mjs:28-39, mentre cervello/uscite-reali.json la elenca già: gli elenchi ora sono due, non «uno solo», e la causa ⑤ della voce si ripete. Sul calendario vero 0 voci su 6 bloccate: nessun danno oggi."
+      "nota": "Ricollaudo di K02 secondo (2026-11-29 18:15) sul giro di correzione di R06 (2a148df..4bea5d1), giudicato da un qa nuovo e non costruttore. La parte nei file di R06 regge: il titolo usato come oggetto si controlla solo sull'email (9ac2766, nato dopo il revisore interno) e nessun altro publisher manda fuori il titolo (Facebook, Instagram, GBP e Telegram mandano solo testo e immagine), quindi non c'è un buco. Le istruzioni serve_file_altrui (esegui-azione.mjs, uscite-reali.json, la riga «esegui-azione» in PORTE di porte-pubbliche.mjs) si applicano pulite sulla testa 4bea5d1: ogni testo cercato c'è una volta sola. Esegui-azione.mjs e uscite-reali.json sono identici anche su a536f27, porte-pubbliche.mjs è un file di R06. Applicate a mano in una diff vera: guardiano delle porte verde con 3 porte, 116 prove esistenti verdi, consenso-azione.bats 7 su 7, uscite-check 0. Un testo disonesto si ferma a vuoto su email, Telegram, notifica e n8n col motivo in vista, il testo pulito esce identico e il consenso resta dopo l'onestà. Ma NON reggono del tutto: la porta applica il metro dei testi pubblici anche agli avvisi Telegram a Nicola («Ritira entro le 18», «La PR #1107 è pronta da unire» si fermano), e un payload n8n senza «testo» si controlla per intero e si ferma per il numero di telefono del destinatario. Con AZIONI_LIVE acceso non partirebbero, e il comando esce 0. Prove rosse solo con la diff: k02b-r06-qa1-patch.test.mjs (2 su 3). Serve una decisione su quale metro per la chat di Nicola e per n8n senza testo.",
+      "primo_giro_K02": {
+        "verdetto": "parziale",
+        "giudizio": "pieno",
+        "rimessa": {
+          "uscita": 0,
+          "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 8e49ca09ea670ce4203821125dd87e71dc960875 --file cervello/autopilot.mjs,cervello/porte-pubbliche.mjs --prove cervello/test/riparazione-r06-onesta-porte.test.mjs --comando \"node --test {prove}\" --json"
+        },
+        "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. (a) fatto con un buco: email.mjs:39 ripiega su voce.titolo per l oggetto, ma la guardia (porte-pubbliche.mjs:20) controlla solo subject e testo: un titolo «Il 100% dei clienti… 3.000 ordini» col testo pulito passa ok:true. (b) non chiuso: cervello/esegui-azione.mjs manda email, Telegram e n8n verso WhatsApp e social senza controllo d onestà e non sta nelle 2 porte di porte-pubbliche.mjs:28-39, mentre cervello/uscite-reali.json la elenca già: gli elenchi ora sono due, non «uno solo», e la causa ⑤ della voce si ripete. Sul calendario vero 0 voci su 6 bloccate: nessun danno oggi."
+      }
     },
     {
       "id": "R06-006",
@@ -246,28 +273,46 @@
       "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
-        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 6514d2aa2c668c231b6a39abbcf7ca408fa0f227 --file cervello/autopilot.mjs --prove cervello/test/riparazione-r06-accodamento.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "git -C ../wt-R06 checkout --detach ea2dd49 && env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 03cfcca^ --file cervello/autopilot.mjs --prove cervello/test/riparazione-r06-accodamento-versione.test.mjs --comando \"node --test {prove}\" --json"
       },
       "lenti": [
         "chiude_tutta",
         "nata_rotta"
       ],
-      "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. Il marchio «accodata» chiesto dalla voce è nuovo (alla base non esisteva) e nessun file lo azzera (grep su cervello/ e pannello/src). autopilot.mjs:321 salta ogni voce accodata PRIMA di guardare il colore: una voce gialla accodata a vuoto e poi portata a verde finisce in giaInCoda e il publisher non viene mai chiamato; lo stesso per una voce bocciata dall onestà e poi corretta. Alla base, a vuoto non restava traccia e la voce diventata verde usciva. Il riparatore ha dichiarato che la prova a vuoto scrive accodata nel calendario vero, non che poi la voce non esce più. Cura: saltare solo se accodata e il colore è ancora non verde, o azzerare il marchio quando la voce cambia."
+      "nota": "Ricollaudo di K02 secondo (2026-11-29 18:15) sul giro di correzione di R06 (2a148df..4bea5d1), giudicato da un qa nuovo e non costruttore, il difetto rivisto da me sul codice. La rottura di K02 non c'è più: una voce gialla accodata a vuoto e poi portata a verde esce; una voce corretta dopo l'onestà esce. L'impronta cambia per testo, oggetto, immagine, data, UTM, destinatario e canale, e non per stato, colore, marchi, storico od ordine delle chiavi. Una voce identica non si riaccoda e il colore effettivo si calcola prima del salto. Il vecchio marchio senza impronta dà al massimo una card in più. Ma la correzione rompe un caso accanto: autopilot.mjs:568 marchia «onesta» ogni voce che eseguiPublisher ferma, anche quando la ferma il fail-closed di autopilot.mjs:39 perché l'elenco delle porte non si carica. Poi accodataQuestaVersione (autopilot.mjs:213) la salta finché il testo resta uguale: un guasto passeggero diventa un parcheggio per sempre. Vale anche se si allentano le regole d'onestà (il passaggio a «solo-claim» previsto in onesta-check.mjs non libera le voci ferme). Prova rossa: «006×005: una voce onesta fermata perché l'elenco delle porte non si caricava esce quando l'elenco torna», in k02b-r06-qa1.test.mjs. Cura: al salto, saltare solo se applicaGuardie nega ancora. Minore: lo stesso UTM con le chiavi in un altro ordine conta come versione nuova (autopilot.mjs:205) e dà una card in più.",
+      "primo_giro_K02": {
+        "verdetto": "rompe_altro",
+        "giudizio": "pieno",
+        "rimessa": {
+          "uscita": 0,
+          "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 6514d2aa2c668c231b6a39abbcf7ca408fa0f227 --file cervello/autopilot.mjs --prove cervello/test/riparazione-r06-accodamento.test.mjs --comando \"node --test {prove}\" --json"
+        },
+        "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. Il marchio «accodata» chiesto dalla voce è nuovo (alla base non esisteva) e nessun file lo azzera (grep su cervello/ e pannello/src). autopilot.mjs:321 salta ogni voce accodata PRIMA di guardare il colore: una voce gialla accodata a vuoto e poi portata a verde finisce in giaInCoda e il publisher non viene mai chiamato; lo stesso per una voce bocciata dall onestà e poi corretta. Alla base, a vuoto non restava traccia e la voce diventata verde usciva. Il riparatore ha dichiarato che la prova a vuoto scrive accodata nel calendario vero, non che poi la voce non esce più. Cura: saltare solo se accodata e il colore è ancora non verde, o azzerare il marchio quando la voce cambia."
+      }
     },
     {
       "id": "R06-007",
       "chiave": "AR-398",
-      "verdetto": "parziale",
+      "verdetto": "rompe_altro",
       "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
-        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base b30b7af8e56beaa6b99da80344d5eb446494dbab --file cervello/autopilot.mjs,cervello/publishers/_comune.mjs --prove cervello/test/riparazione-r06-salvataggio.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "git -C ../wt-R06 checkout --detach 4bea5d1 && env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base e018dd7^ --file cervello/autopilot.mjs --prove cervello/test/riparazione-r06-in-invio.test.mjs,cervello/test/riparazione-r06-salvataggio.test.mjs --comando \"node --test {prove}\" --json"
       },
       "lenti": [
         "chiude_tutta",
         "nata_rotta"
       ],
-      "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. Parte fatta che regge: salvataggio voce per voce con temporaneo e rename (scriviAtomico), try/catch, timeout di 15 s su postJSON per tutti i publisher; nessun passo indietro rispetto alla base. Parte che non regge, dichiarata come fatta: autopilot.mjs:399-400 «mi fermo per non rimandarla» è falso, il giro si ferma ma al giro dopo la voce già uscita riparte (provato a vuoto con publisher finto: viste [\"uno\"] due volte); un file di lock vuoto (titolare vivo fra creazione e scrittura del pid) si legge pid 0 e si ruba (autopilot.mjs:228-233). Cosa resta: non completo, mancano il doppio post dopo un salvataggio fallito, il furto del lock a un titolare vivo, il pid riusato che blocca il giro con «un altro giro è già in corso», e .lock e .<pid>.tmp fuori da .gitignore. Da riscrivere prima dell unione. AUTOPILOT_LIVE spento: oggi dorme."
+      "nota": "Ricollaudo di K02 secondo (2026-11-29 18:15) sul giro di correzione di R06 (2a148df..4bea5d1), giudicato da un qa nuovo e non costruttore. Prova rimessa: al primo lancio avevo messo anche publishers/_comune.mjs in --file e l'uscita era 1, ma in questo giro quel file cambia solo un commento: tolto da --file e rilanciato una volta, uscita 0. La parte fatta regge. Il segno «in invio» va sul disco prima del publisher. Tre processi insieme per tre tornate su quattro voci: ogni voce esce una volta sola, e non restano né lock né file di furto. Il lock vecchio di un processo vivo blocca, quello di un processo morto si riprende. Un pid riusato si legge giusto. 006 e 007 non si pestano. Ma la correzione rompe una traccia accanto, una regressione di AR-209. Lo storico di una voce pubblicata (autopilot.mjs:597) scrive statoPrima «in_invio» invece di «programmato», perché il segno di autopilot.mjs:543 arriva prima e non lascia una riga sua: lo stato vero di prima si perde. Nessun programma legge quel campo, ma è la traccia delle decisioni. Prova rossa: «007 × AR-209: dopo una pubblicazione lo storico dice da quale stato veniva la voce», in k02b-r06-qa1.test.mjs. Cura di una riga: usare statoPrima, che c'è già. Restano parziali come dichiarato due cose. La diff del .gitignore si applica pulita su 4bea5d1, il file è identico su a536f27, e i tre schemi prendono esattamente i file che l'autopilota scrive: questa regge. Un invio fermato dalla pausa (bloccato) diventa «incerto»: dichiarato da R06, confermato.",
+      "primo_giro_K02": {
+        "verdetto": "parziale",
+        "giudizio": "pieno",
+        "rimessa": {
+          "uscita": 0,
+          "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base b30b7af8e56beaa6b99da80344d5eb446494dbab --file cervello/autopilot.mjs,cervello/publishers/_comune.mjs --prove cervello/test/riparazione-r06-salvataggio.test.mjs --comando \"node --test {prove}\" --json"
+        },
+        "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. Parte fatta che regge: salvataggio voce per voce con temporaneo e rename (scriviAtomico), try/catch, timeout di 15 s su postJSON per tutti i publisher; nessun passo indietro rispetto alla base. Parte che non regge, dichiarata come fatta: autopilot.mjs:399-400 «mi fermo per non rimandarla» è falso, il giro si ferma ma al giro dopo la voce già uscita riparte (provato a vuoto con publisher finto: viste [\"uno\"] due volte); un file di lock vuoto (titolare vivo fra creazione e scrittura del pid) si legge pid 0 e si ruba (autopilot.mjs:228-233). Cosa resta: non completo, mancano il doppio post dopo un salvataggio fallito, il furto del lock a un titolare vivo, il pid riusato che blocca il giro con «un altro giro è già in corso», e .lock e .<pid>.tmp fuori da .gitignore. Da riscrivere prima dell unione. AUTOPILOT_LIVE spento: oggi dorme."
+      }
     },
     {
       "id": "R06-009",
@@ -306,28 +351,46 @@
       "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
-        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base e94e15d124ace92e0d778e113d782c49053f6775 --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-pallino.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "git -C ../wt-R06 checkout --detach 83dadcc && env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 33cce66^ --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-pallino-letta.test.mjs --comando \"node --test {prove}\" --json"
       },
       "lenti": [
         "chiude_tutta",
         "nata_rotta"
       ],
-      "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. I due chiamanti (page.tsx:3650 e 3835) confrontano con ===, bene. Ma threadIncompleto = idsDaRileggerePerThread(...).length>0 (testi-elenco.ts:51-52) e un lavoro chiuso con risposta vuota, o senza domanda, resta per sempre fra le righe da rileggere (recupero-thread.ts:66-71): il thread resta incompleto per sempre, esitoPallino (pallino-e-precarico.ts:31) torna «non-so» e il pallino sbiadito «Sto ancora leggendo i testi» (page.tsx:3668/3858) resta acceso per sempre. Prima lì non c era nessun pallino. In più è parziale: incompleto si guarda solo senza nessuna risposta visibile; con l ultima visibile già letta e righe nuove mute torna «letta»."
+      "nota": "Ricollaudo di K02 secondo (2026-11-29 18:15) sul giro di correzione di R06 (2a148df..4bea5d1), giudicato da un qa nuovo e non costruttore; le sue prove le ho rilanciate io (k02b-r06-011-pallino.test.mjs, 1 verde e 3 rosse alla testa). La rottura principale di K02 è curata: un lavoro chiuso con risposta vuota, riletto e tornato chiuso, dà «letta» e il conteggio mostra il numero vero. Ma restano tre cose. (1) La parte che K02 chiamava parziale non è toccata, anche se il referto dice copre_tutta_la_voce: a pallino-e-precarico.ts:32 «fpLetta === fp → letta» arriva prima di ogni controllo su incompleto, quindi con l'ultima risposta visibile già letta e una riga nuova muta il pallino dice «letta» (prova rossa «K02 parziale…»; il modo in cui il caso nasce nell'app vera, oltre i 40 turni, è ragionato dal codice, non provato). (2) Nata da questo giro, rara: testiTornati (page.tsx:2946/2962) non perde mai un id; un lavoro in errore con risposta vuota, riletto, riarmato dalla sentinella e chiuso fra due poll conta come letto, e il pallino dice «letta» su una risposta mai vista (prima «non lo so»). Prova rossa «riaperto dopo essere stato letto…». (3) Lo sbiadito che non si spegne, cioè la rottura di K02, resta raggiungibile da un'altra strada nata al primo giro: una riga riletta mentre era aperta e chiusa fra due poll non si richiede più (page.tsx:2950-2952) e il pallino resta «non lo so» finché Nicola non apre la chat (prova rossa «residuo…»). Verdi: i due chiamanti (page.tsx:3660 e 3845) usano lo stesso stato, l'aggiornamento è funzionale, i 25 file di prova esistenti sul pallino sono verdi.",
+      "primo_giro_K02": {
+        "verdetto": "rompe_altro",
+        "giudizio": "pieno",
+        "rimessa": {
+          "uscita": 0,
+          "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base e94e15d124ace92e0d778e113d782c49053f6775 --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-pallino.test.mjs --comando \"node --test {prove}\" --json"
+        },
+        "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. I due chiamanti (page.tsx:3650 e 3835) confrontano con ===, bene. Ma threadIncompleto = idsDaRileggerePerThread(...).length>0 (testi-elenco.ts:51-52) e un lavoro chiuso con risposta vuota, o senza domanda, resta per sempre fra le righe da rileggere (recupero-thread.ts:66-71): il thread resta incompleto per sempre, esitoPallino (pallino-e-precarico.ts:31) torna «non-so» e il pallino sbiadito «Sto ancora leggendo i testi» (page.tsx:3668/3858) resta acceso per sempre. Prima lì non c era nessun pallino. In più è parziale: incompleto si guarda solo senza nessuna risposta visibile; con l ultima visibile già letta e righe nuove mute torna «letta»."
+      }
     },
     {
       "id": "R06-012",
       "chiave": "AR-736",
-      "verdetto": "rompe_altro",
+      "verdetto": "regge",
       "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
-        "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 14d5856b72efe05acc29e1def10c37dc48ff4bbd --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-precarico.test.mjs --comando \"node --test {prove}\" --json"
+        "comando": "git -C ../wt-R06 checkout --detach 88e79be && env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 88e79be^ --file pannello/src/lib/pallino-e-precarico.ts --prove pannello/tsconfig.json --comando \"npx --prefix pannello tsc --noEmit --project {prove} || node -e \\\"require('assert').fail('typecheck del Pannello rosso')\\\"\" --json"
       },
       "lenti": [
         "chiude_tutta",
         "nata_rotta"
       ],
-      "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. Il comportamento è giusto (solo le righe non arrivate tornano in gioco, un errore di rete le rimette tutte), ma non compila: page.tsx:2952 passa dettagli, tipo LavoroThread[] con id facoltativo (recupero-thread.ts:29-30, via parla.ts:196), a idsDaRimettereInGioco(tornate: Array<{ id: string }>) (pallino-e-precarico.ts:42). Con strict:true (pannello/tsconfig.json:7) è TS2345: riprodotto da K02 con /opt/node22/bin/tsc --strict sugli stessi tipi (rc 2, «Type string | undefined is not assignable to type string»). Rosso il typecheck della CI e la build del Pannello. Cura di una riga: tornate: Array<{ id?: string }>. Il riparatore aveva il typecheck ⚪ (manca node_modules)."
+      "nota": "Ricollaudo di K02 secondo (2026-11-29 18:15) sul giro di correzione di R06 (2a148df..4bea5d1), giudicato da un qa nuovo e non costruttore. La rottura di K02 non c'è più: il typecheck del Pannello alla testa esce 0, e così c4-typecheck-del-pannello. tornate: Array<{ id?: string }> (pallino-e-precarico.ts:44) chiude il TS2345 di page.tsx:2961. Accanto non rompe: una risposta senza id o con id vuoto non fa tacere una riga chiesta. L'id chiesto non trova la sua riga, torna in gioco e al poll dopo arriva. Con id veri l'esito è identico a prima (k02b-r06-012-precarico.test.mjs, 2 su 2, sul precarico vero di page.tsx). Le 82 prove di R06 sono verdi alla testa.",
+      "primo_giro_K02": {
+        "verdetto": "rompe_altro",
+        "giudizio": "pieno",
+        "rimessa": {
+          "uscita": 0,
+          "comando": "env -i PATH=$PATH HOME=$HOME timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 14d5856b72efe05acc29e1def10c37dc48ff4bbd --file pannello/src/app/page.tsx,pannello/src/lib/pallino-e-precarico.ts --prove cervello/test/riparazione-r06-precarico.test.mjs --comando \"node --test {prove}\" --json"
+        },
+        "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. Il comportamento è giusto (solo le righe non arrivate tornano in gioco, un errore di rete le rimette tutte), ma non compila: page.tsx:2952 passa dettagli, tipo LavoroThread[] con id facoltativo (recupero-thread.ts:29-30, via parla.ts:196), a idsDaRimettereInGioco(tornate: Array<{ id: string }>) (pallino-e-precarico.ts:42). Con strict:true (pannello/tsconfig.json:7) è TS2345: riprodotto da K02 con /opt/node22/bin/tsc --strict sugli stessi tipi (rc 2, «Type string | undefined is not assignable to type string»). Rosso il typecheck della CI e la build del Pannello. Cura di una riga: tornate: Array<{ id?: string }>. Il riparatore aveva il typecheck ⚪ (manca node_modules)."
+      }
     }
   ],
   "campione": {}
