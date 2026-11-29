@@ -62,8 +62,8 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 ## Stato (2026-11-29 13:52, regia terza)
 - Regia terza: `session_015BmpnVy2qqpgEwrJcbggU9`, in `sessioni.json`. La seconda è in `regista_seconda`.
 - Piani di R04, R05 e R06 approvati dalla seconda alle 13:33. Tutte e tre scrivono a me.
-- R05: rosso alle 13:44, aveva toccato `cervello/test/ondata-sito.test.mjs`, comune con R02. Lo rimette com'era.
-- R05-002 diventa serve_file_altrui: la modifica al test vecchio la applico io all'unione.
+- R05: il test comune con R02 rimesso com'era, guardia verde alle 13:50 (aedba22). R05-002 resta serve_file_altrui.
+- La cura di R05-002 resta nel codice: il caso 40 di `ondata-sito.test.mjs` è rosso sul ramo apposta. Va detto a K01.
 - 13:37, Nicola all'AD: «ho sbagliato: R A». R01-R03 con ultracode, tetto 310 $.
 - La seconda ha archiviato le vecchie R01-R03: 4,93 $ spesi, niente spinto. Alle 13:46 ha aperto le «secondo», id in `sessioni.json`.
 - Ultracode è spento: `create_session` dal 29/11 rifiuta un prompt che comincia con «/». Lo accende Nicola dall'app.
@@ -76,5 +76,5 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 1. Quando l'AD dice che l'ultracode è acceso: get_session di ognuna, il via, la riga all'AD. Poi i piani di R01 e R02 contro le schede.
 2. R03-015 è già riparata: nel referto di R03 deve uscire come tale, col comando di `gia-riparate.json`.
 3. A ogni giro: `sorveglia.sh`, list_sessions per le figlie ferme, costo delle figlie con get_session.
-4. F2: K01 per R04-R06, K02 per R01-R03. F3 unione, con la modifica di R05-002 al test comune, controllore C01, FERMATA 2 all'AD.
+4. F2: K01 per R04-R06, K02 per R01-R03. F3 unione: subito dopo m05 la diff di R05-002 al test comune, poi le prove, controllore C01, FERMATA 2 all'AD.
 5. Dopo l'onda 1: le 8 voci sui file di Nicola, il controllore finale, la riga in `misure.json`.
