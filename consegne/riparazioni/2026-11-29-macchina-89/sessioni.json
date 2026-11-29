@@ -50,8 +50,14 @@
   },
   "collaudatori": {},
   "scelta_nicola_r01_r03": {
-    "scelta": "B, senza ultracode",
-    "quando": "2026-11-29 13:35",
-    "fonte": "AD, session_015BmpnWFwbHRBXuK9B7HRYz"
+    "scelta": "A, con ultracode (corregge B delle 13:35)",
+    "quando": "2026-11-29 13:37",
+    "fonte": "AD, session_015BmpnWFwbHRBXuK9B7HRYz, e regia seconda",
+    "tetto_campagna_usd": 310,
+    "precedente": {
+      "scelta": "B, senza ultracode",
+      "quando": "2026-11-29 13:35",
+      "fonte": "AD, session_015BmpnWFwbHRBXuK9B7HRYz"
+    }
   }
 }

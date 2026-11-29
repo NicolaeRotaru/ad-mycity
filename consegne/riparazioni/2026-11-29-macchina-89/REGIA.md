@@ -1,5 +1,5 @@
 ---
-data: 2026-11-29 13:34
+data: 2026-11-29 13:50
 tipo: quaderno della regia
 campagna: 2026-11-29-macchina-89
 ---
@@ -7,7 +7,7 @@ campagna: 2026-11-29-macchina-89
 # Regia · riparazione dei difetti della macchina (89 voci)
 
 In breve: sei sessioni riparano 81 difetti della macchina, la regia ne tiene 8 sui file di Nicola.
-Tutte e sei lavorano senza ultracode: R04-R06 dalle 13:33, R01-R03 dalle 13:39.
+R04-R06 lavorano senza ultracode dalle 13:33. R01-R03 ripartono con ultracode dalle 13:44.
 
 ## In parole semplici
 La campagna chiude i difetti della macchina che si possono riparare senza una prova umana: sono 89.
@@ -17,7 +17,7 @@ Esempio: R05 ripara 10 difetti piccoli in due file, tra cui la ricerca di una fr
 Niente finché la campagna non si chiude: il lavoro sta su rami a parte e nella PR #1149, in bozza.
 
 ## Cosa devi fare
-Niente, per ora: la scelta su R01, R02 e R03 l'hai data (senza ultracode). La prossima domanda arriva alla fermata dopo l'onda 1.
+Niente, per ora: su R01, R02 e R03 hai scelto ultracode (13:37, «ho sbagliato: R A»). La prossima domanda arriva alla fermata dopo l'onda 1.
 
 ## Cosa non ho verificato
 Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
@@ -26,8 +26,10 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - **Via:** 2026-11-29 12:54, in chat all'AD: «Tu mi hai detto di darti il via per i 89 difetti rimasti, inizia a risolverli mentre io rispondo alle domande».
 - **Voci a prova umana:** fuori. Sono 273, comprese le 123 riaperte.
 - **Quota:** la percentuale del limite settimanale Nicola non l'ha data. Alle 12:55 era «avviso», senza extra.
-- **Tetto: 300 $ di listino** per tutta la campagna. Stima: minimo 170, atteso 260-300, massimo 700.
-- Oltre i 300 $ ci si ferma e si chiede all'AD. Il tetto non si alza a metà onda (regola 2 del 15/11).
+- **Il tetto di spesa è di 310 $ di listino** per tutta la campagna, e finisce con lei.
+- Prima era di 300 $. Lo ha alzato Nicola alle 13:37 insieme a «R A», perché l'ultracode costa di più a chiusa.
+- Stima: minimo 170 $, atteso 260-310 $, massimo 700 $.
+- Oltre i 310 $ ci si ferma e si chiede all'AD. Il tetto non si alza a metà onda (regola 2 del 15/11).
 - **Unioni:** le fa l'AD (DECISIONI 2026-11-29 02:40). La regia apre la PR in bozza e dice all'AD quando è pronta.
 
 ## Il perimetro
@@ -57,24 +59,20 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - R01-R03 con ultracode (A): circa 18 $ a chiusa, campagna circa 310 $, sopra il tetto.
 - R01-R03 senza ultracode (B): circa 11 $ a chiusa, campagna circa 225 $. Consiglio B.
 
-## Stato (2026-11-29 13:34, regia seconda)
-- Regia seconda: `session_015BmpnZ2Mr5a2nTTZ8znMDV`, scritta in `sessioni.json`. La regia prima non tocca più il ramo.
-- Piani di R04, R05 e R06 approvati alle 13:33. R04 a 1,71 $ su 25 alla consegna del piano.
-- R05: i difetti del banco escono «parziale» col mutante nel referto. AR-908 esce serve_file_altrui (la prova importa un file di R04).
-- PR #1149 abbonata alla regia seconda.
-- Nicola ha scelto B alle 13:35 («R B», riportato dall'AD): R01-R03 senza ultracode. Aperte alle 13:39, tetto 35 $ ciascuna, id in `sessioni.json`.
-- Il controllo «verdetti senza lettore» era rosso per questo file: un file nuovo deve avere zero punti difficili. Riscritto.
-
-## Passaggio (2026-11-29 13:42, regia seconda → regia terza)
-- La regia seconda passa la mano a 252 mila token e 4,71 $. Il suo pavimento era circa 165 mila: ha lavorato circa 87 mila token.
-- Misura per la regola dei 250 mila: col pavimento a 165 mila ogni regia ha circa 85 mila token di lavoro. Detto all'AD, che decide con Nicola se alzarla.
-- Le sei figlie scrivono ancora alla regia seconda: le ho avvisate dell'id nuovo. Un messaggio che arriva a me lo giro alla regia terza.
-- PR #1149: staccata dalla regia seconda, abbonala tu (subscribe_pr_activity). I controlli programmati della seconda sono cancellati.
+## Stato (2026-11-29 13:50, regia terza)
+- Regia terza: `session_015BmpnVy2qqpgEwrJcbggU9`, in `sessioni.json`. La seconda è in `regista_seconda`.
+- Piani di R04, R05 e R06 approvati dalla seconda alle 13:33. Tutte e tre scrivono a me.
+- R05: rosso alle 13:44, aveva toccato `cervello/test/ondata-sito.test.mjs`, comune con R02. Lo rimette com'era.
+- R05-002 diventa serve_file_altrui: la modifica al test vecchio la applico io all'unione.
+- 13:37, Nicola all'AD: «ho sbagliato: R A». R01-R03 con ultracode, tetto 310 $.
+- La seconda ha archiviato le vecchie R01-R03 (niente spinto) e aperto «R01 secondo», «R02 secondo» e «R03 secondo».
+- Gli id nuovi me li manda lei. Poi controllo ultracode e lo confermo all'AD.
+- PR #1149 abbonata alla regia terza. La sorveglianza muta gira in sottofondo, con un giro di riserva alle 14:16.
+- L'avviso al 70% del tetto di R04, R05 e R06 (17,5 $ su 25) lo tengo io: le figlie non vedono il loro costo.
 
 ## Cosa resta
-0. Il tuo id in `sessioni.json` → `regista` (la seconda va in `regista_seconda`). Commit e push.
-1. Approva i piani di R01-R03 contro le schede. Il loro prompt (regole del giro e cose delicate per sessione) è nel primo evento di ognuna: per una sessione «secondo» si copia da lì.
-2. R03-015 (AR-618) è già riparata: nel referto di R03 deve uscire come tale, col comando di `gia-riparate.json`.
-3. Primo `send_later` di sorveglianza a 30 minuti dall'ultima apertura, e a 10 minuti una `list_sessions`. A ogni giro `sorveglia.sh` e il costo delle figlie con get_session.
-4. F2: K01 per R04-R06, K02 per R01-R03. F3 unione, controllore C01, FERMATA 2 all'AD.
+1. Gli id di R01-R03 secondo in `sessioni.json`, controllo di ultracode, riga all'AD. Poi i loro piani contro le schede.
+2. R03-015 è già riparata: nel referto di R03 deve uscire come tale, col comando di `gia-riparate.json`.
+3. A ogni giro: `sorveglia.sh`, list_sessions per le figlie ferme, costo delle figlie con get_session.
+4. F2: K01 per R04-R06, K02 per R01-R03. F3 unione, con la modifica di R05-002 al test comune, controllore C01, FERMATA 2 all'AD.
 5. Dopo l'onda 1: le 8 voci sui file di Nicola, il controllore finale, la riga in `misure.json`.
