@@ -57,7 +57,11 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 ## Stato (2026-11-29 15:08, regia quarta)
 - R01-R03 «secondo» ferme dalle 13:46: aspettano il clic di Nicola sull'ultracode. Via pronti in `via-R0N.txt` dello scratchpad della quarta (testo anche qui sotto, Cosa resta 1).
 - get_session non mostra più `is_ultracode_active` né `usage.cost_usd` delle altre sessioni. Le figlie a volte vedono il loro. Freno dei collaudatori: 300 mila token.
-- **Regola della campagna sulla verifica:** chi finisce scrive `verifica.esito` "rosso_dichiarato" se i soli rossi di cancello-lotto stanno fuori dal suo territorio (radiografia, riga ESITO, `.riparazione/` in allocazione-check, diff serve_file_altrui). All'unione la regia li fa e rilancia il cancello sull'albero unito; se verde, il riparatore cambia l'esito con lo SHA dell'integrazione. Mai «verde» scritto su un rosso.
+- **La regola della campagna sulla verifica.** A volte i soli rossi di cancello-lotto stanno fuori dal territorio di chi ripara.
+  - Esempi: la radiografia, la riga ESITO, `.riparazione/` in allocazione-check, una diff serve_file_altrui.
+  - Allora chi finisce scrive `verifica.esito` "rosso_dichiarato". Mai «verde» scritto su un rosso.
+  - All'unione la regia fa quei passi e rilancia il cancello sull'albero unito.
+  - Se esce verde, il riparatore cambia l'esito e scrive lo SHA dell'integrazione.
 - R04 finita 14:40 (punta 7f49ef9, testa 3def718): 8 riparate, 3 parziali, 1 già, 1 sfa. Diff di `kpi-registro.json` in R04-007.
 - R05 finita 14:23 (punta 138c95a, testa da83a06): 6 riparate, 2 parziali, 2 sfa. Diff del caso 40 in R05-002; R05-004 insieme al test del tempo.
 - R06 finita 15:04 (punta 2a148df, testa 9d41507): 9 riparate, 1 già, 1 parziale (R06-007, dubbi sull'autopilota), 1 sfa (R06-008).
