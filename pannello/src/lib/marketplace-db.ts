@@ -152,11 +152,19 @@ async function selectRows(table: string, qs: string): Promise<any[]> {
  * si ripiega su quelle che ci sono da sempre — perdendo il conto dei recuperi,
  * che diventa «non lo so», non «zero».
  */
-export async function leggiCarrelli(): Promise<{ rows: any[]; ok: boolean; troncato: boolean; conRecupero: boolean }> {
-  const preciso = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: true }), { contaTotale: true });
+export async function leggiCarrelli(
+  opz: { daMs?: number | null; soloAbbandonati?: boolean } = {}
+): Promise<{ rows: any[]; ok: boolean; troncato: boolean; conRecupero: boolean }> {
+  // Chi vuole solo gli abbandonati (con il filtro del tempo fatto nel database) non ha bisogno
+  // di `recovered_at`: una domanda sola, senza passare dal ripiego della migrazione 148.
+  if (opz.soloAbbandonati) {
+    const solo = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: false, ...opz }), { contaTotale: true });
+    return { ...solo, conRecupero: false };
+  }
+  const preciso = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: true, ...opz }), { contaTotale: true });
   if (preciso.ok) return { ...preciso, conRecupero: true };
   // La migrazione 148 non e' applicata la': si rinuncia al QUANDO, non al FATTO.
-  const base = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: false }), { contaTotale: true });
+  const base = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: false, ...opz }), { contaTotale: true });
   return { ...base, conRecupero: false };
 }
 
