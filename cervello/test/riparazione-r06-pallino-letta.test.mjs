@@ -70,7 +70,7 @@ const chiuso = (id) => ({ id, tipo: "chat", stato: "fatto", richiesta: "Ciao", r
 test("un lavoro chiuso con risposta vuota, riletto e tornato vuoto, spegne il «non lo so»", async () => {
   const lavori = [chiuso("L1")];
   const gruppo = { lavori };
-  const { funzione, stato } = precarico(lavori, async (ids) => ids.map((id) => ({ id, richiesta: "Ciao", risultato: "" })));
+  const { funzione, stato } = precarico(lavori, async (ids) => ids.map((id) => ({ id, stato: "fatto", richiesta: "Ciao", risultato: "" })));
   assert.equal(pallino(c, lette, {}, null, false, gruppo, stato.tornati), "non-so", "prima della lettura non lo so");
   await funzione(lavori);
   assert.equal(pallino(c, lette, {}, null, false, gruppo, stato.tornati), "letta", "tornato vuoto: è letto, il pallino si spegne");
@@ -79,7 +79,7 @@ test("un lavoro chiuso con risposta vuota, riletto e tornato vuoto, spegne il «
 test("finché una riga non è tornata il pallino resta «non lo so»", async () => {
   const lavori = [chiuso("L1"), chiuso("L2")];
   const gruppo = { lavori };
-  const { funzione, stato } = precarico(lavori, async (ids) => ids.filter((id) => id === "L1").map((id) => ({ id, risultato: "" })));
+  const { funzione, stato } = precarico(lavori, async (ids) => ids.filter((id) => id === "L1").map((id) => ({ id, stato: "fatto", risultato: "" })));
   await funzione(lavori);
   assert.equal(pallino(c, lette, {}, null, false, gruppo, stato.tornati), "non-so", "L2 non è tornato: non lo so ancora");
 });
@@ -89,4 +89,13 @@ test("una lettura caduta non conta come letta", async () => {
   const { funzione, stato } = precarico(lavori, async () => { throw new Error("rete"); });
   await funzione(lavori);
   assert.equal(pallino(c, lette, {}, null, false, { lavori }, stato.tornati), "non-so");
+});
+
+test("una riga tornata vuota mentre il lavoro era ancora aperto non conta come letta", async () => {
+  // Letta «in attesa», poi chiusa fra due poll: la risposta può esserci nel database. Non è un vuoto vero.
+  const lavori = [{ id: "L1", tipo: "chat", stato: "in_attesa", richiesta: "", risultato: "" }];
+  const { funzione, stato } = precarico(lavori, async (ids) => ids.map((id) => ({ id, stato: "in_attesa", richiesta: "Ciao", risultato: "" })));
+  await funzione(lavori);
+  const chiusoDopo = { lavori: [{ id: "L1", tipo: "chat", stato: "fatto", richiesta: "Ciao", risultato: "" }] };
+  assert.equal(pallino(c, lette, {}, null, false, chiusoDopo, stato.tornati), "non-so", "tornata aperta: non so ancora se c'è una risposta");
 });

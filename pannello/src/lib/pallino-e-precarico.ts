@@ -59,9 +59,19 @@ export function incompletoDopoLettura(
   return daRileggere.some((id) => !tornati.has(id));
 }
 
-/** Aggiunge gli id tornati dal precarico (anche vuoti) a quelli già noti. Stesso Set se non c'è niente di nuovo. */
-export function conTornati(prima: ReadonlySet<string>, tornate: Array<{ id?: string }>): ReadonlySet<string> {
-  const nuovi = (tornate || []).map((r) => r.id).filter((id): id is string => !!id && !prima.has(id));
+/** Gli stati in cui un lavoro non si muove più: solo lì una risposta vuota è vuota per sempre. */
+const CHIUSI = new Set(["fatto", "errore", "annullato"]);
+
+/**
+ * Aggiunge gli id tornati dal precarico a quelli già noti, ma SOLO le righe tornate già chiuse: una riga
+ * tornata vuota mentre il lavoro era ancora aperto può ricevere la risposta dopo, e contarla come letta
+ * spegnerebbe il pallino su una risposta che esiste. Stesso Set se non c'è niente di nuovo.
+ */
+export function conTornati(prima: ReadonlySet<string>, tornate: Array<{ id?: string; stato?: string }>): ReadonlySet<string> {
+  const nuovi = (tornate || [])
+    .filter((r) => CHIUSI.has(String(r?.stato ?? "")))
+    .map((r) => r.id)
+    .filter((id): id is string => !!id && !prima.has(id));
   if (nuovi.length === 0) return prima;
   return new Set([...prima, ...nuovi]);
 }

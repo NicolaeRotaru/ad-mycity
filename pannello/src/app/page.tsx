@@ -3679,7 +3679,7 @@ Rispondi in italiano, in modo concreto e operativo. Se ti servono dati che non v
                         <span className="truncate">{c.titolo}</span>
                       </div>
                       <div className="conv-row-meta">
-                        {conteggioMessaggiDaMostrare(effMsgs.filter((m) => !m.prompt).length, thread.incompleto)} messaggi ·{" "}
+                        {conteggioMessaggiDaMostrare(effMsgs.filter((m) => !m.prompt).length, incompletoDopoLettura(thread.incompleto, idsDaRileggerePerThread(gruppo?.lavori ?? []), testiTornati))} messaggi ·{" "}
                         {fa(tsConvAggiornato(c, gruppo))}
                         {convId === c.id && <span className="text-brand font-medium"> · aperta ora</span>}
                       </div>
@@ -3870,7 +3870,7 @@ Rispondi in italiano, in modo concreto e operativo. Se ti servono dati che non v
                           <span className="truncate text-[12.5px]">{c.titolo || "Conversazione"}</span>
                         </div>
                         <div className="conv-row-meta text-[10.5px]">
-                          {conteggioMessaggiDaMostrare(effMsgs.filter((m) => !m.prompt).length, thread.incompleto)} msg ·{" "}
+                          {conteggioMessaggiDaMostrare(effMsgs.filter((m) => !m.prompt).length, incompletoDopoLettura(thread.incompleto, idsDaRileggerePerThread(gruppo?.lavori ?? []), testiTornati))} msg ·{" "}
                           {fa(tsConvAggiornato(c, gruppo))}
                         </div>
                       </button>
