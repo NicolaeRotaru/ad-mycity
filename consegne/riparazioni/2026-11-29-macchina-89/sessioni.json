@@ -154,6 +154,6 @@
   },
   "costo_non_leggibile": {
     "dal": "2026-11-29 15:03",
-    "cosa": "get_session non mostra più usage.cost_usd, né alla regia né alle figlie: il freno diventa la storia, 300 mila token per collaudatore"
+    "cosa": "usage.cost_usd compare in get_session solo a turno chiuso (R04 alle 15:09: 18,52 $). Le sessioni a turno aperto non si leggono; l AD le legge e le dà a richiesta"
   }
 }

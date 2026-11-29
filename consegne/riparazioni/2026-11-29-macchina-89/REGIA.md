@@ -56,7 +56,7 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 
 ## Stato (2026-11-29 15:08, regia quarta)
 - R01-R03 «secondo» ferme dalle 13:46: aspettano il clic di Nicola sull'ultracode. Via pronti in `via-R0N.txt` dello scratchpad della quarta (testo anche qui sotto, Cosa resta 1).
-- get_session non mostra più `is_ultracode_active` né `usage.cost_usd` delle altre sessioni. Le figlie a volte vedono il loro. Freno dei collaudatori: 300 mila token.
+- `usage.cost_usd` in get_session compare solo a turno chiuso; l'AD legge i costi e li dà a richiesta. Freno dei collaudatori: 300 mila token. `is_ultracode_active` non compare più.
 - **La regola della campagna sulla verifica.** A volte i soli rossi di cancello-lotto stanno fuori dal territorio di chi ripara.
   - Esempi: la radiografia, la riga ESITO, `.riparazione/` in allocazione-check, una diff serve_file_altrui.
   - Allora chi finisce scrive `verifica.esito` "rosso_dichiarato". Mai «verde» scritto su un rosso.
