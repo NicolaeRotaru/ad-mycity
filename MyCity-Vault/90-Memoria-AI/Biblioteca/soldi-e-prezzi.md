@@ -6,7 +6,7 @@ senior: finanza
 ---
 # Scaffale: i conti di un marketplace locale
 
-**In due righe:** come si tengono i conti di un marketplace, secondo gli esperti che ho letto. Per MyCity conta una cosa: il canone regge, la percentuale no.
+**In due righe:** quali numeri guardare in un marketplace e come fissare il prezzo, secondo gli esperti che ho letto. La conclusione per MyCity sta qui sotto.
 
 ## Il punto adesso
 - **Fatto:** lo scaffale raccoglie 15 idee sui conti di un marketplace, con gli esperti che le sostengono e cosa cambia per MyCity.
@@ -96,7 +96,7 @@ Ma nessuno l'ha ancora misurato su negozi di Piacenza.
 ### 7. Il «metro» del prezzo deve crescere col valore
 **L'idea.** Il metro è la cosa su cui si paga: a utente, a ordine, a fascia. Funziona se il cliente vuole che
 cresca, anche pagando di più. Pagare per utente di solito è sbagliato: il valore non sta nel numero di utenti.
-**Da chi.** Patrick Campbell, ProfitWell. **Solidità:** opinione basata su dati di molte aziende (letti di seconda mano).
+**Da chi.** Campbell, di ProfitWell. **Solidità:** opinione basata su dati di molte aziende (letti di seconda mano).
 **Per MyCity.** Le tre fasce crescono per quantità di servizi. Funziona se il negozio sente che più servizi
 vogliono dire più incassi. Se non lo sente, scende di fascia o disdice.
 
@@ -131,13 +131,13 @@ paragrafo 7). Ogni mese una riga: coorte di ottobre, di novembre, quanti sono to
 **Da chi.** David Skok, letto solo in riassunti di terzi. **Solidità:** opinione diffusa, ma un critico nota
 che se il valore nel tempo è una stima debole, anche il 3 a 1 lo è.
 **L'idea collegata.** I piccoli negozi disdicono spesso. Le stime che girano dicono circa il 3% al mese.
-Il dato è di seconda mano, senza una ricerca originale dietro (Point Nine, SaaStr).
+Il dato viene da Point Nine e SaaStr, che lo riportano senza ricerca propria.
 **Per MyCity.** Il primo mese a metà prezzo **è** costo d'acquisto, come il kit QR e vetrofania in
 copisteria. Lo stesso vale per le ore di Nicola. Si contano tutti.
 
 ### 12. Sta in piedi o no? «Default alive»
 **L'idea.** Con le spese di oggi e la crescita degli ultimi mesi, arrivi in utile prima di finire i soldi?
-Graham la chiama «default alive» (vivo per inerzia) o «default dead» (morto per inerzia). Il pericolo è
+Graham la chiama «default alive», cioè vivo per inerzia. L'opposto è «default dead», morto per inerzia. Il pericolo è
 accorgersene tardi: spese ferme, crescita lenta, niente tempo per rimediare. Lui lo chiama «fatal pinch».
 **Da chi.** Paul Graham, ottobre 2015. **Solidità:** opinione di chi ha visto migliaia di startup.
 **Per MyCity.** Zero dipendenti vuol dire spese fisse basse e quasi ferme. È un vantaggio enorme: bastano pochi
@@ -177,34 +177,34 @@ Prima quelle che si vedono in cassa entro 2-4 settimane.
 
 1. 🟢 verde — **Riconciliazione a tre vie ogni mese**, partendo dagli ordini di Pane Quotidiano: ordine,
    incasso Stripe, trasferimento al negozio, con rimborsi e storni. Più il conto in tre righe: GMV, ricavo, cassa.
-   *Cinque domande:* lavoro interno, nessuna fatica per negozio e cittadino, nessun paletto toccato, si vede subito.
-2. ✅ già fatto il 31/10/2026 (verifica dell'AD del 28/11) — ~~**Correggere la frase sui tempi del bonifico** sul sito, in un branch: «il trasferimento parte
-   un'ora dopo la consegna; i soldi sono disponibili dopo circa 3 giorni lavorativi dal pagamento (7 il primo)».
+   *Cinque domande:* lavoro interno. Nessuna fatica per negozio e cittadino. Nessun paletto toccato. Si vede subito.
+2. ✅ già fatto il 31/10/2026, verificato dall'AD il 28/11. ~~**Correggere la frase sui tempi del bonifico** sul sito, in un branch. Frase proposta: «il trasferimento parte
+   un'ora dopo la consegna. I soldi sono disponibili dopo circa 3 giorni lavorativi dal pagamento, 7 il primo».
    Prima va letta la pagina «Guadagni» per vedere cosa dice davvero. *Cinque domande:* protegge la fiducia del
-   negozio; zero fatica in più; nessun paletto; evita la prima delusione nelle prime settimane.
+   negozio. Zero fatica in più. Nessun paletto toccato. Evita la prima delusione nelle prime settimane.~~
 3. 🟢 verde — **Report «quanto ti ha reso il canone»** per ogni negozio: vendite in più via MyCity, margine
-   stimato, confronto col canone. Preparo il modello; mandarlo ai negozi è 🟡/🔴. *Cinque domande:* è il report
-   in linguaggio di cassa del paletto 6; zero fatica; è la prova del primo risultato entro 2-4 settimane.
-4. 🔴 rosso (decide Nicola) — **Valutare la garanzia al posto della metà prezzo**: «primo risultato o non paghi
-   il primo mese» (leva già scritta in CONTESTO, paragrafo 5) invece di uno sconto che si dà a tutti. Se il
+   stimato, confronto col canone. Preparo il modello. Mandarlo ai negozi è 🟡/🔴. *Cinque domande:* è il report
+   in linguaggio di cassa del paletto 6. Zero fatica. È la prova del primo risultato entro 2-4 settimane.
+4. 🔴 rosso, decide Nicola — **Valutare la garanzia al posto della metà prezzo**: «primo risultato o non paghi
+   il primo mese». La leva è già scritta in CONTESTO, paragrafo 5. Sostituisce uno sconto che si dà a tutti. Se il
    risultato arriva, la garanzia non costa nulla. Lo sconto si paga sempre. *Cinque domande:* toglie il rischio al
-   negozio, nessuna fatica in più, lega il prezzo al paletto 4. È un cambio di prezzo, quindi solo con la firma.
+   negozio. Nessuna fatica in più. Lega il prezzo al paletto 4. È un cambio di prezzo, quindi solo con la firma.
 5. 🟢 verde — **Conto della consegna per ordine**: con quale spesa minima o costo di consegna l'ordine con rider
-   non perde soldi. Cambiare davvero il prezzo è 🔴. *Cinque domande:* niente app nuove; tocca il cittadino solo se
-   si cambia il prezzo; si vede in cassa subito, perché ogni ordine in perdita è cassa che esce.
+   non perde soldi. Cambiare davvero il prezzo è 🔴. *Cinque domande:* niente app nuove. Tocca il cittadino solo se
+   si cambia il prezzo. Si vede in cassa subito, perché ogni ordine in perdita è cassa che esce.
 6. 🟢 verde — **Prova «vivo per inerzia» una volta al mese**: spese fisse, margine per canone dopo SDG, canoni
-   pagati che servono per pareggiare, mesi di autonomia. *Cinque domande:* lavoro interno; serve a decidere quanti
+   pagati che servono per pareggiare, mesi di autonomia. *Cinque domande:* lavoro interno. Serve a decidere quanti
    negozi firmare prima di spendere in acquisizione.
 7. 🟢 verde per le domande, 🔴 per farle — **Mettere alla prova il listino** con le tre domande di Ramanujam
    (accettabile, caro, troppo caro) durante le visite di vendita, su 5-10 negozi dei segmenti in calendario.
-   Scrivo il copione; le domande le fa Nicola o il partner. *Cinque domande:* nessuna funzione nuova; capire
+   Scrivo il copione; le domande le fa Nicola o il partner. *Cinque domande:* nessuna funzione nuova. Capire
    il prezzo giusto evita disdette dopo il primo mese.
 8. 🟢 verde — **Contare tutto il costo d'acquisto**: metà prezzo del primo mese, kit in copisteria, ore di Nicola.
-   E da subito: disdette al mese e mesi per ripagare un negozio. *Cinque domande:* lavoro interno; la regola dei
-   90 giorni (CONTESTO, paragrafo 8) si vede solo se si misura dal primo mese.
+   E da subito: disdette al mese e mesi per ripagare un negozio. *Cinque domande:* lavoro interno. La regola dei
+   90 giorni sta in CONTESTO, paragrafo 8. Si vede solo se si misura dal primo mese.
 9. 🟡 giallo — **Incassare il canone con un abbonamento Stripe separato**, non trattenuto dalle vendite del
    negozio. Costruirlo in un branch è 🟡; il primo addebito vero è 🔴. *Cinque domande:* niente app nuove per il
-   negozio; rispetta il paletto 1, perché il canone non sembra una tassa sulle vendite.
+   negozio. Rispetta il paletto 1, perché il canone non sembra una tassa sulle vendite.
 
 ## Regole proposte per il quaderno del senior
 Testo pronto da incollare in `MyCity-Vault/07-Agenti/kit/finanza-KIT.md`. **Non incollato**: lo decide Nicola.
@@ -255,12 +255,12 @@ Testo pronto da incollare in `MyCity-Vault/07-Agenti/kit/finanza-KIT.md`. **Non 
 - **Andrew Chen, «The Cold Start Problem»** (2021). Come parte una rete piccola, città per città. Non l'ho letto:
   lo cito perché l'autore è uno dei quattro delle 13 metriche. Utile più allo scaffale strategia.
 
-## Cosa non ho letto o verificato
+## Cosa non ho verificato
 - **Gurley, Skok e Campbell li ho visti solo nei risultati di ricerca.** I loro siti sono bloccati dalla rete
   della sessione: abovethecrowd.com, forentrepreneurs.com e il blog di Christoph Janz rispondono 403.
 - **Le tariffe Stripe in euro non le ho verificate.** La pagina globale dice 2 dollari al mese per conto attivo e
-  0,25% più 25 centesimi per payout. Le cifre in euro e il costo per carta europea vanno lette sul conto Stripe.
-- **Il 3% di disdette al mese** per i piccoli negozi: dato di seconda mano, senza una ricerca originale dietro.
+  0,25% più 25 centesimi per payout. Per le cifre in euro e per il costo di una carta europea serve il conto Stripe.
+- **Il 3% di disdette al mese** per i piccoli negozi: lo riportano blog di settore, nessuno mostra la fonte dei dati.
 - **Le percentuali di Glovo, Deliveroo e Just Eat** vengono da giornali di settore, in parte del 2020-2021.
 - **Non ho letto:** le spese fisse mensili di MyCity, la parte del canone che va al partner SDG
   (`sdg.abbonamenti`), il fatto `pricing.commissione` intero. Senza questi numeri la prova «vivo per inerzia»
@@ -286,9 +286,14 @@ Lette davvero (pagina scaricata e letta):
 
 Viste solo nei risultati di ricerca (estratti, non la pagina intera):
 12. Bill Gurley, «A Rake Too Far: Optimal Platform Pricing Strategy», 18/4/2013 — https://abovethecrowd.com/2013/04/18/a-rake-too-far-optimal-platformpricing-strategy/
-13. David Skok su LTV e CAC, tramite riassunti — https://www.forentrepreneurs.com/ltv-cac/ · https://chartmogul.com/blog/saas-growth-lessons-from-david-skok-at-saastock-on-tour-nyc · https://www.kellblog.com/the-ultimate-saas-metric-ltv-cac/
+13. David Skok su LTV e CAC, tramite riassunti:
+    - https://www.forentrepreneurs.com/ltv-cac/
+    - https://chartmogul.com/blog/saas-growth-lessons-from-david-skok-at-saastock-on-tour-nyc
+    - https://www.kellblog.com/the-ultimate-saas-metric-ltv-cac/
 14. Patrick Campbell sul metro del prezzo, tramite riassunti — https://ltse.com/insights/product-pricing-for-startups-value-metrics · https://productled.com/value-metrics/
-15. Stripe, prezzi di Connect (pagina globale) — https://stripe.com/connect/pricing · https://support.stripe.com/questions/monetizing-payments-with-stripe-connect
+15. Stripe, prezzi di Connect, pagina globale:
+    - https://stripe.com/connect/pricing
+    - https://support.stripe.com/questions/monetizing-payments-with-stripe-connect
 16. Disdette dei piccoli clienti — https://writing.pointnine.com/p/saas-metrics-benchmarking-your-churn · https://www.saastr.com/the-challenge-with-smb-saas-high-growth-can-only-mask-high-churn-for-just-so-long/
 17. Percentuali delle piattaforme di consegna in Italia — https://www.gamberorosso.it/notizie/quanto-costa-il-food-delivery-ai-ristoranti-conviene-davvero/ · https://www.scattidigusto.it/delivery-commissioni-fino-al-50-i-ristoranti-invocano-laiuto-del-governo
 18. a16z, software come primo aggancio per l'offerta — https://a16z.com/healthcare-marketplaces-where-art-thou/
@@ -297,5 +302,5 @@ Viste solo nei risultati di ricerca (estratti, non la pagina intera):
 Dal nostro codice e dalla nostra memoria (non sono esperti, sono i fatti di casa):
 - `MyCity-Vault/90-Memoria-AI/registro-fatti.json`, fatti `pricing.abbonamento` e `logistica.consegne-e-kit`
 - `CONTESTO_BUSINESS.md`, paragrafi 3-8
-- codice del sito: `lib/stripe/payout.ts` (addebiti e trasferimenti separati, `source_transaction`, storni),
-  `lib/stripe/tempi-bonifico.ts` (attesa di un'ora dopo la consegna)
+- codice del sito, file `lib/stripe/payout.ts`: addebiti e trasferimenti separati, `source_transaction`, storni
+- codice del sito, file `lib/stripe/tempi-bonifico.ts`: attesa di un'ora dopo la consegna

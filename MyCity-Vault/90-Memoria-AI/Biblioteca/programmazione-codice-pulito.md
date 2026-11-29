@@ -6,19 +6,19 @@ senior: tech
 ---
 # Scaffale: scrivere codice pulito, rivederlo e togliere quello che non serve
 
-**In due righe:** il codice che non serve costa ogni giorno, e una revisione funziona solo se la modifica è piccola. Il primo controllo da mettere sul sito è knip.
+**In due righe:** il codice che non serve costa ogni giorno, e una revisione funziona solo se la modifica è piccola. Il primo controllo da aggiungere al sito è knip.
 
 ## Il punto adesso
 - **Fatto:** lo scaffale raccoglie le regole di Beck, Fowler, refactoring.guru, Google e knip, con una lista di controllo per le PR del sito.
 - **In corso:** niente.
-- **Tocca a te:** decidere se partire con knip, per due settimane solo come rapporto.
+- **Tocca a te:** decidere se far partire knip.
 
 ## In parole semplici
 Ho studiato quattro cose. Le regole del design semplice di Kent Beck. Gli «odori del codice» di Martin Fowler e di refactoring.guru. La guida di Google alla revisione del codice. E knip, il programma che trova il codice morto.
 La cosa più utile per MyCity sta in due frasi. **Il codice che non serve costa ogni giorno, anche se nessuno lo usa. E una revisione funziona solo se la modifica è abbastanza piccola da essere capita tutta.**
 Sul sito oggi le modifiche sono grandi: delle ultime 30 entrate in produzione, metà supera le 662 righe cambiate e 12 superano le 1.000. Google considera ragionevoli 100 righe e quasi sempre troppe 1.000.
 E nessun programma controlla i file, le funzioni esportate e le librerie che nessuno usa più: ESLint guarda solo dentro il singolo file.
-Il primo controllo da mettere è knip. Per due settimane solo come rapporto, poi come freno sulle cose nuove.
+Si parte da knip, che per due settimane resta un semplice rapporto e poi diventa un freno sulle cose nuove.
 
 ## Gli esperti e perché proprio loro
 | Chi | Di cosa è esperto | Perché è autorevole | Cosa ho letto | Gratis o a pagamento |
@@ -28,7 +28,7 @@ Il primo controllo da mettere è knip. Per due settimane solo come rapporto, poi
 | refactoring.guru | catalogo illustrato di odori e rimedi | il catalogo più usato per imparare odori e rimedi, con esempi anche in TypeScript | la pagina «Dispensables» (letta) | gratis; corso e libro a pagamento |
 | Google, eng-practices | revisione del codice in una grande azienda | è la guida interna di Google, resa pubblica | «The Standard of Code Review», «What to look for», «Small CLs», «Speed», «Handling pushback» (lette) | gratis |
 | knip (Lars Kappert) | codice morto in JavaScript e TypeScript | guarda insieme file, export e librerie, e ha un plugin per Next.js | «Why use Knip?», «Production Mode», «Resolve reported issues», «Issue Types» (lette) | gratis, licenza libera |
-| Bacchelli e Bird, Microsoft Research | cosa succede davvero in una revisione | studio del 2013 su sviluppatori Microsoft: osservazioni, interviste, centinaia di commenti classificati a mano | solo ricerca | gratis |
+| Bacchelli e Bird (Microsoft) | cosa succede davvero in una revisione | studio del 2013 su sviluppatori Microsoft: osservazioni, interviste, centinaia di commenti classificati a mano | solo ricerca | gratis |
 | SmartBear su Cisco | quanto codice si rivede bene in una volta | 2.500 revisioni su 3,2 milioni di righe; ma è chi vende lo strumento di revisione | solo ricerca | gratis |
 | GitClear | cosa fanno gli assistenti AI al codice | 211 milioni di righe cambiate dal 2020 al 2024; vende analisi del codice | solo ricerca | gratis |
 
@@ -120,8 +120,8 @@ Le cinque domande valgono uguali per tutte. Non cambiano abitudini a negozianti 
 
 1. 🟡 **La lista di controllo qui sotto diventa obbligatoria sulle PR che toccano i soldi.** Vuol dire pagamenti, ordini, rimborsi e pagamenti ai negozi. Il collaudatore risponde sì o no e allega le risposte alla PR. Cinque domande: zero fatica fuori, e protegge il percorso dove un errore è un incasso perso.
 2. 🟡 **knip nella CI: due settimane solo come rapporto, poi freno sulle cose nuove.** Nel primo giro si leggono i risultati e si tolgono i falsi allarmi con la configurazione. I morti veri si cancellano: restano nella storia di git, quindi si recuperano. Poi la CI diventa rossa solo se una PR aggiunge un file, un export o una libreria inutile. Cinque domande: lavoro interno, il sito diventa più piccolo e più facile da riparare.
-3. 🟡 **Un tetto di 400 righe di logica scritta a mano per PR, prove escluse.** Sopra si spezza: prima il riordino, poi la modifica. Migrazioni e file generati non contano. 400 è un punto di partenza, a metà fra le 662 di oggi e le 100 di Google, e deve scendere. Cinque domande: zero effetti fuori, la revisione torna a poter leggere ogni riga.
-4. 🟡 **Riordino e cambi di comportamento in PR separate.** Spostare, rinominare, riformattare: una PR. Cambiare cosa fa il sito: un'altra. Cinque domande: zero effetti fuori, e ogni PR si annulla da sola senza trascinarsi dietro l'altra.
+3. 🟡 **Un tetto di 400 righe di logica scritta a mano per PR, prove escluse.** Sopra, si divide il lavoro in due PR. Migrazioni e file generati non contano. 400 è un punto di partenza, a metà fra le 662 di oggi e le 100 di Google, e deve scendere. Cinque domande: zero effetti fuori, la revisione torna a poter leggere ogni riga.
+4. 🟡 **Riordino e cambi di comportamento in PR separate.** Una PR sposta, rinomina o riformatta. Un'altra cambia cosa fa il sito. Cinque domande: zero effetti fuori, e ogni PR si annulla da sola senza trascinarsi dietro l'altra.
 5. 🟢 **Prima di scrivere un aiutante, cercarlo in `lib/`.** È una regola per il quaderno e non costa niente. Primo caso da guardare: le tre `formatDate`, da confrontare prima di unirle, perché potrebbero dare formati diversi apposta.
 6. 🟡 **jscpd, un rilevatore di copia-incolla, solo come rapporto su `lib/` e `app/api/`.** Serve a vedere i doppioni prima che si separino come i due `ErrorState`. Cinque domande: interno.
 7. 🟡 **I tre `catch {}` vuoti.** Quello della condivisione in `app/lists/[id]/page.tsx:289` è quasi certamente giusto (l'utente chiude la finestra di condivisione), ma va scritto il perché. Gli altri due, `app/profile/addresses/page.tsx:92` e `lib/analytics/posthog.tsx:403`, vanno letti: un errore inghiottito non lo vede nessuno. Cinque domande: piccolo e reversibile.
@@ -134,12 +134,12 @@ Si risponde sì o no. Un «no» su una domanda in grassetto ferma la PR.
 **Prima di leggere il codice**
 - **La PR fa una cosa sola? La descrizione dice perché?**
 - Sta sotto le 400 righe di logica scritta a mano (prove, migrazioni e file generati esclusi)?
-- Riordino e cambi di comportamento sono in PR separate?
+- Il riordino sta in una PR e i cambi di comportamento in un'altra?
 - **Serve adesso a un negozio o a un cliente reale?** Se no, è una funzione costruita in anticipo.
 
 **Design**
 - Ogni pezzo sta nel posto unico che gli spetta? Esempio: l'indirizzo del sito si prende da `env.appUrl()`. La chiave di servizio si prende da `getAdminSupabase()`.
-- Ho guardato il file intero, non solo le righe cambiate?
+- Ho letto tutto il file, e non solo le righe cambiate?
 - Ho escluso un modo con meno righe o meno pezzi che fa la stessa cosa?
 - Ogni parametro, opzione e astrazione nuova ha già oggi chi la usa?
 
@@ -179,7 +179,7 @@ Solo proposte: non ho installato niente. Il tempo che ciascuno aggiunge alla CI 
 | `@typescript-eslint/no-floating-promises` | operazioni avviate senza `await` né gestione, dove l'errore si perde | il lint deve leggere i tipi e diventa più lento: da misurare | niente |
 | Un tetto sulle esenzioni | conta `eslint-disable` e `@ts-ignore`, e fallisce se salgono | un piccolo script nel cancello, scritto attento alle scorciatoie 9 e 11 | 77 e 2, nessun tetto |
 
-Il primo da mettere è knip. È l'unico che copre un buco che oggi nessuno guarda, e il codice morto è proprio quello che una macchina senza memoria non riesce a riconoscere da sola.
+Si parte da knip perché copre un buco che oggi nessuno guarda. Il codice morto è proprio ciò che una macchina senza memoria non riconosce da sola.
 
 ## Regole proposte per il quaderno del senior
 Testo pronto per `MyCity-Vault/07-Agenti/kit/tech-KIT.md`. Non l'ho incollato: lo decide Nicola.
@@ -221,8 +221,8 @@ CODICE PULITO — da rileggere prima di ogni PR sul sito
 ## Cosa non ho verificato
 - **WebFetch non apriva martinfowler.com e refactoring.guru** (il nome del sito non risolveva). Con curl sì: ho letto tre pagine di Fowler e una di refactoring.guru. Le altre idee di Fowler le ho viste solo negli estratti della ricerca, e lì le ho segnate così.
 - **Non ho fatto girare knip né jscpd sul sito.** In `/home/user/mycity` non ci sono le librerie installate e la regola era non installare niente. Quanti file ed export morti ci siano davvero, non lo so.
-- **Le tre `formatDate` non le ho confrontate.** Potrebbero dare formati diversi apposta.
-- **La dimensione delle PR** l'ho misurata alle 14:20 sulle ultime 30 entrate in `main` (fino al commit `228d1ca`), su una copia del repo con la storia troncata. Comprende prove, migrazioni e file generati, quindi esagera un po'. La più grande, 29.726 righe, è quasi certamente un file generato.
+- **Le tre `formatDate` non le ho confrontate.** Forse hanno formati diversi per una ragione.
+- **La dimensione delle PR** l'ho misurata alle 14:20 sulle ultime 30 entrate in `main` (fino al commit `228d1ca`), su una copia del repo con la storia troncata. Il conto include prove, migrazioni e file generati, perciò è un po' gonfiato. La più grande, 29.726 righe, è quasi certamente un file generato.
 - **Che `no-empty` stia in `eslint:recommended`** lo ricordo dalla documentazione di ESLint, ma oggi non l'ho riletto.
 - SmartBear e GitClear vendono strumenti: i loro numeri vanno presi con cautela. Lo studio di Bacchelli e Bird è del 2013, su persone di Microsoft, non su agenti AI.
 - I dettagli di jscpd (`--min-tokens` a 50, `--threshold`, `--exitCode`) vengono da estratti di ricerca, in parte da una copia riscritta in Rust: vanno riletti sul README originale prima di montarlo.
@@ -237,7 +237,7 @@ Letta: pagina aperta e letta. Ricerca: vista solo negli estratti dei risultati d
 5. Google, «How to handle pushback», parte «Cleaning It Up Later»: https://raw.githubusercontent.com/google/eng-practices/master/review/reviewer/pushback.md. Letta in parte
 6. knip, «Why use Knip?»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/explanations/why-use-knip.md. Letta
 7. knip, «Production Mode»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/features/production-mode.md. Letta
-8. knip, «Resolve reported issues»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/guides/handling-issues.mdx. Letta in parte
+8. knip, guida «Resolve reported issues»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/guides/handling-issues.mdx. Letta in parte
 9. knip, «Issue Types»: https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/reference/issue-types.md. Letta
 10. Martin Fowler, «Beck Design Rules»: https://martinfowler.com/bliki/BeckDesignRules.html. Letta
 11. Martin Fowler, «Code Smell»: https://martinfowler.com/bliki/CodeSmell.html. Letta

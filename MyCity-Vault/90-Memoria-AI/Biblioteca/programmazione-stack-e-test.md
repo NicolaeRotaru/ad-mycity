@@ -11,7 +11,7 @@ senior: sdet
 ## Il punto adesso
 - **Fatto:** studiate le documentazioni ufficiali dello stack del sito e due autori sulle prove (Fowler e Google), con dieci proposte per MyCity.
 - **In corso:** niente.
-- **Tocca a te:** leggi la sorpresa su React 19 contro React 18 e firma le proposte segnate 🟡.
+- **Tocca a te:** leggi la sorpresa su React 19 contro React 18 e firma le proposte segnate 🟡. I limiti dello studio stanno in fondo, sotto «Cosa non ho verificato».
 
 ## In parole semplici
 Ho studiato la documentazione ufficiale degli strumenti con cui è fatto il sito (Next.js, React, TypeScript,
@@ -102,7 +102,7 @@ La seconda: una prova vale solo se l'abbiamo vista diventare rossa almeno una vo
   scaffale): «Never prove an allowed write with `lives_ok`. It passes when the write matched zero rows».
   Per MyCity: una prova che controlla solo «nessun errore» resta verde anche se non ha cambiato niente.
 - **Le regole lente si sistemano con due mosse.** Da chi: Supabase (fatto). Prima mossa: un indice
-  su ogni colonna che la regola filtra. Seconda: avvolgere la chiamata in una `select`, cioè `(select auth.uid())`. Così Postgres lo calcola una volta sola.
+  su ogni colonna che la regola filtra. Seconda: scrivere `select auth.uid()` fra parentesi. Postgres lo calcola così una volta sola.
 - **Sul server non ci si fida del cookie.** Da chi: Supabase, guida al client lato server (fatto): «_Never_ trust
   `supabase.auth.getSession()` inside server code», perché il cookie si può falsificare. Si usa `getClaims()`.
   Per MyCity: 64 file usano `getUser()`, che verifica. I 2 file con `getSession()` stanno nel browser.
@@ -121,7 +121,7 @@ La seconda: una prova vale solo se l'abbiamo vista diventare rossa almeno una vo
   viene segnata «flaky», ma il risultato finale è verde. Per MyCity: in CI `retries: 2`. Nessuno vede quante
   prove sono passate al secondo tentativo, se non lo legge apposta.
 
-### La piramide e le prove instabili
+### Piramide delle prove e instabilità
 - **Tante prove piccole, poche prove grandi.** Da chi: Vocke su martinfowler.com (opinione molto condivisa): «The
   more high-level you get the fewer tests you should have». Per un negozio online il percorso da provare nel
   browser è uno: «searching for a product, putting it in the shopping basket and doing a checkout. That's it.»
@@ -179,9 +179,8 @@ Le prove non portano soldi da sole: proteggono il primo incasso. Prima le propos
 10. **Prove in sviluppo:** React monta tutto due volte e la cache è spenta. Un bug di cache non si vede, e una
     chiamata doppia si vede anche quando in produzione non c'è.
 
-## Come si scrive una prova che diventa rossa se il difetto c'è
-L'asticella della macchina dice: un difetto grave nasce con una prova che diventa rossa se il difetto c'è. Ecco il
-metodo, in otto passi.
+## Il metodo per una prova che sa cadere
+La regola della casa è l'asticella. Un difetto grave nasce con una prova che cade quando lui è presente. Il metodo ha otto passi.
 1. **Parti dal difetto, scritto come lo vede una persona.** Per esempio: «il negozio B prova a cambiare il prezzo
    del pane del negozio A; il prezzo resta quello». Il nome del file lo dice già. Il sito lo fa bene.
 2. **Scegli il piano più basso che può vedere il difetto.** Una regola RLS si prova in SQL o con il client Supabase.
@@ -275,14 +274,14 @@ Letta davvero = testo scaricato e letto. Solo nei risultati = vista nei risultat
 2. Next.js, la cache. Letta davvero. https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/caching.mdx
 3. Next.js, sicurezza dei dati. Letta davvero. https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/data-security.mdx
 4. Next.js, installazione (React integrato). Letta davvero. https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/01-getting-started/01-installation.mdx
-5. Next.js, prove con Playwright. Letta davvero. https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/testing/playwright.mdx
+5. Next.js, guida alle prove nel browser con Playwright. Letta davvero. https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/testing/playwright.mdx
 6. Next.js, prove con Vitest. Letta davvero. https://raw.githubusercontent.com/vercel/next.js/v15.5.0/docs/01-app/02-guides/testing/vitest.mdx
 7. React, effetti e pulizia. Letta davvero. https://raw.githubusercontent.com/reactjs/react.dev/main/src/content/learn/synchronizing-with-effects.md
 8. React, «You Might Not Need an Effect». Letta davvero. https://raw.githubusercontent.com/reactjs/react.dev/main/src/content/learn/you-might-not-need-an-effect.md
 9. React, idratazione. Letta davvero. https://raw.githubusercontent.com/reactjs/react.dev/main/src/content/reference/react-dom/client/hydrateRoot.md
 10. TypeScript, noUncheckedIndexedAccess. Letta davvero. https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/tsconfig-reference/copy/en/options/noUncheckedIndexedAccess.md
 11. Supabase, regole RLS e come si provano. Letta davvero. https://raw.githubusercontent.com/supabase/supabase/master/apps/docs/content/guides/database/postgres/row-level-security.mdx
-12. Supabase, client lato server. Letta davvero; solo le parti su sessione e cookie. https://raw.githubusercontent.com/supabase/supabase/master/apps/docs/content/guides/auth/server-side/creating-a-client.mdx
+12. Supabase, creare il client sul server. Letta davvero; solo le parti su sessione e cookie. https://raw.githubusercontent.com/supabase/supabase/master/apps/docs/content/guides/auth/server-side/creating-a-client.mdx
 13. Playwright, buone pratiche. Letta davvero. https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/best-practices-js.md
 14. Playwright, controlli prima del clic. Letta davvero. https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/actionability.md
 15. Playwright, login riusato. Letta davvero. https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/auth.md

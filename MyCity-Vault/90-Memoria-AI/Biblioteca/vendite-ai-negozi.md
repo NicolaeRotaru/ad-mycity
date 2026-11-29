@@ -6,7 +6,7 @@ senior: vendite
 ---
 # Scaffale: come si vende un abbonamento a un negoziante di 50-60 anni che non si fida della tecnologia
 
-**In due righe:** si vende un negozio alla volta, di persona, facendo noi il lavoro. Un negoziante si giudica da ciò che fa, non da ciò che dice.
+**In due righe:** la vendita è un lavoro manuale e vicino, fatto di persona. Chi ascolta vede i fatti del negoziante, non le sue parole.
 
 ## Il punto adesso
 - **Fatto:** lo scaffale raccoglie 27 idee su interviste, avvio dei marketplace e obiezioni, con 9 azioni per MyCity.
@@ -19,8 +19,8 @@ La seconda: perché all'inizio si fa a mano ciò che poi si automatizza (Paul Gr
 conquistano chi vende (a16z, NFX). La quarta: come si rispondono le obiezioni delle piccole imprese.
 
 La cosa più utile per MyCity: **si vende a un negozio alla volta, di persona, facendo noi il lavoro.** Un
-negoziante si giudica da cosa fa: se dà i dati, se prova, se presenta un vicino. Quello che dice conta poco,
-e «bello, interessante» non vale niente. Con un solo negozio vero, Pane Quotidiano, vuol dire questo: prima lo
+negoziante si giudica da cosa fa: se dà i dati, se prova, se presenta un vicino. «Bello, interessante» non
+vale niente. Con un solo negozio vero, Pane Quotidiano, vuol dire questo: prima lo
 facciamo incassare, poi lo usiamo come prova per il vicino.
 
 ## Gli esperti e perché proprio loro
@@ -49,9 +49,8 @@ Fonte: riassunti del libro. Tutte **opinione di un esperto**, nessun test su per
 4. **Tre tipi di dato inquinato.** Primo, i complimenti. Secondo, le promesse vaghe sul futuro («poi ci
    provo»). Terzo, le idee o richieste di funzioni, utili solo se scavo il problema dietro. Per MyCity: «bello,
    ne parliamo» va scritto in pipeline come **zero**, non come «interessato».
-5. **Cerca impegno e avanzamento, non entusiasmo.** Un buon incontro finisce con qualcosa che il negoziante
-   mette sul tavolo. Può essere tempo («rivediamoci giovedì»), una presentazione («ti presento il macellaio
-   accanto») o dati («ti do il listino»). Se finisce con «mi faccia sapere», è un no gentile. Per MyCity: ogni
+5. **Cerca impegno e avanzamento, non entusiasmo.** Un buon incontro finisce con un impegno del negoziante. Il tempo: «rivediamoci giovedì». Una presentazione: «ti presento il macellaio accanto». I
+   dati: «ti do il listino». Se finisce con «mi faccia sapere», è un no gentile. Per MyCity: ogni
    incontro chiude con un passo concreto datato, altrimenti si segna «non qualificato».
 
 ### B. Fare le cose che non scalano (Paul Graham)
@@ -104,7 +103,7 @@ Chen via Lenny's Newsletter (analisi di marketplace reali, secondaria, letta sol
 19. **Il negoziante guarda al margine.** NFX: in B2B il compratore pensa al margine e sa che la tua commissione
     lo morde; teme di dipendere da te. Per MyCity: canone fisso e leggibile, niente commissioni sullo scontrino
     esistente (la frase «zero commissioni» non si dice mai da sola: vedi CONTESTO_BUSINESS).
-20. **Offri valore concreto e personale ai partner (a16z/Chowbus).** Linxin Wen: dopo circa 30 ristoranti
+20. **Offri valore concreto e personale ai partner, caso Chowbus.** Linxin Wen: dopo circa 30 ristoranti
     visitati porta a porta, un titolare disse sì; quel giorno chiese agli amici di ordinare da lui. Il titolare
     la vide lavorare, divenne suo sostenitore e le portò altri ristoranti vicini. Principio suo:
     «Provide tangible, personalized value to partners» (dai valore tangibile e personale ai partner). Poi: menu
@@ -151,7 +150,7 @@ Prima quelle che si vedono in cassa entro 2-4 settimane.
    di Paul Graham e NFX.
 6. 🟢 **Cercare prima i negozi che oggi vendono zero fuori dal bancone** (soldi nuovi). Paletto «niente
    percentuale su quello che già vendeva»: coerente.
-7. 🟡 **Biglietto o telefonata dopo il primo ordine ricevuto** (idea Wufoo), fatto dal partner o dalla macchina
+7. 🟡 **Biglietto o telefonata dopo il primo ordine ricevuto** (idea del punto 10), fatto dal partner o dalla macchina
    via canale già esistente. Solo dopo un ordine vero.
 8. 🔴 **Qualunque offerta economica** (prova gratuita, mese regalato): si propone a Nicola con numeri di
    @finanza; non si improvvisa mai in trattativa.
@@ -190,7 +189,7 @@ Non servono altri libri adesso.
 
 ## Cosa non ho verificato
 - **Il Mom Test non l'ho letto.** Le idee 1-5 vengono da riassunti trovati in ricerca web (Shortform, Unusual VC,
-  Readwise) e dalla mia conoscenza del libro. Non ho aperto nessuna pagina del libro. Ho trovato anche un PDF
+  Readwise). Vengono anche dalla mia conoscenza del libro. Non ho aperto nessuna pagina del libro. Ho trovato anche un PDF
   ospitato da un'università canadese, ma non l'ho aperto: non so se sia autorizzato.
 - **a16z ed NFX:** ho letto per intero il pezzo a16z di Chowbus e NFX «19 Tactics», più l'inizio di «24 Ways».
   Il pezzo di Chen e la tesi sul «lato difficile» li ho visti solo come estratti in ricerca. Li cito, non li
