@@ -3,7 +3,7 @@
   "riparatori": [
     "R04"
   ],
-  "aggiornato": "2026-11-29 15:40",
+  "aggiornato": "2026-11-29 15:55",
   "finita": false,
   "voci": [
     {
@@ -65,22 +65,32 @@
     {
       "id": "R04-006",
       "chiave": "AR-898",
-      "verdetto": "regge",
-      "giudizio": "nessuno",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base fca01775b6946b0fb49bb8e4577bbf8182328531^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-ripiego-148.test.mjs --comando \"node --test {prove}\" --json"
-      }
+      },
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. La prova della voce (3 domande, non 4) regge. Ma la memoria del ripiego scivola: marketplace-db.ts:172 chiama ricorda(adesso) anche quando la sonda e stata saltata, e la Cabina legge ogni 60 s (page.tsx:2253-2256). Finché la Cabina resta aperta la domanda precisa non si riprova mai: se Nicola applica la 148 i recuperi restano «—», e un solo errore passeggero della domanda precisa vale quanto la Cabina resta aperta, non 10 minuti. Prima della correzione la sonda si riprovava a ogni lettura. Prova rossa: cervello/test/k02-ripiego-scorrevole.test.mjs (2 casi, nella copia del collaudo). Cura nel suo file: ricordare solo quando la sonda è partita ed è stata rifiutata per la colonna che manca, non per un errore di rete."
     },
     {
       "id": "R04-007",
       "chiave": "AR-899",
-      "verdetto": "regge",
-      "giudizio": "nessuno",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base e66404b34ca56419e6864c4f3da557984383e0ec^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-carrelli-troncati.test.mjs --comando \"node --test {prove}\" --json"
-      }
+      },
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Giudicato da un qa (non costruttore), rivisto da K02 sul codice. Il pezzo fatto regge (content-range con totale, senza, con *, 206) e il parziale è detto giusto: le 10 prove rosse del ramo sono tutte «carrelli_troncato fuori registro», e con la diff su kpi-registro.json applicata nella mia copia tornano verdi. Ma con la lettura tagliata carrelli esce undefined, e sentinelle.ts:84 e api/alert/route.ts:70/81 lo leggono come 0 (Number(m[k] || 0)): con 25.000 carrelli abbandonati S-carrelli e l allarme tacciono, prima scattavano con 10000. Prova rossa: cervello/test/k02-carrelli-troncati-sentinella.test.mjs. Cura: i lettori devono distinguere «non misurato» da zero (file altrui, serve_file_altrui), oppure il numero dal Content-Range come prima strada della voce."
     },
     {
       "id": "R04-008",
@@ -101,41 +111,61 @@
       "id": "R04-009",
       "chiave": "AR-905",
       "verdetto": "regge",
-      "giudizio": "nessuno",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base 14bf9572d251de76e46853a4ba31562936f40439^ --file pannello/src/lib/marketplace-db.ts,pannello/src/app/api/metriche/funnel/route.ts --prove cervello/test/riparazione-r04-funnel-carrelli.test.mjs --comando \"node --test {prove}\" --json"
-      }
+      },
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Giudicato da un qa (non costruttore). Domanda vera last_activity=gte.<ISO Z>&recovered=not.is.true&limit=10000 con Prefer count=exact: sintassi PostgREST giusta, not.is.true conta anche recovered null. getMetriche senza argomenti invariata; NumeriReport.tsx:391 gestisce il null. Nessun difetto."
     },
     {
       "id": "R04-010",
       "chiave": "AR-909",
       "verdetto": "regge",
-      "giudizio": "nessuno",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base e0844bf2442c73a2f4ce3f87760bf35e461c6c02^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-ultimo-ordine.test.mjs --comando \"node --test {prove}\" --json"
-      }
+      },
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Giudicato da un qa (non costruttore). Date null, vuote, storte, future: il dormiente resta nel conto. Difetto accanto della stessa classe, non nato da qui e non dichiarato: getHealthNegozi, marketplace-db.ts:473-474, Math.max(...tempi) con un NaN fa uscire «verde, attivo» un negozio fermo da 70 giorni con una riga storta (k02-date-storte-vicine.test.mjs, secondo caso). Va nel registro come nuovo."
     },
     {
       "id": "R04-011",
       "chiave": "AR-910",
-      "verdetto": "regge",
-      "giudizio": "nessuno",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base ae70f8dd24a2160af46ca1ad59aea58c83b6b828^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-retention-fantasma.test.mjs --comando \"node --test {prove}\" --json"
-      }
+      },
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Giudicato da un qa (non costruttore), rivisto da K02. Il caso della voce torna (clienti_paganti 1, ltv 100). Ma la correzione peggiora un numero accanto: ordiniTot = paid.length (marketplace-db.ts:367) conta ancora le righe storte, e con il cliente fantasma tolto dal denominatore ordini_per_cliente nel caso della voce passa da 1 (giusto) a 2, con un cliente solo che ha un ordine solo (k02-date-storte-vicine.test.mjs, primo caso). Il riparatore l ha dichiarato fra i nuovi, ma resta un numero a schermo sbagliato nato dalla correzione, e la cura è una riga nel suo file: contare gli ordini dalle date leggibili dei clienti."
     },
     {
       "id": "R04-012",
       "chiave": "AR-911",
       "verdetto": "regge",
-      "giudizio": "nessuno",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base 189993712f4297baf973bf6a2f98879f75718d07^ --file pannello/src/lib/marketplace-db.ts --prove cervello/test/riparazione-r04-pattern-totale.test.mjs --comando \"node --test {prove}\" --json"
-      }
+      },
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Giudicato da un qa (non costruttore): mancava il collaudo interno. Righe null, solo FAILED, tutte storte; lettori NumeriReport.tsx:299/324 e api/metriche/route.ts:130. Totale uguale alla somma delle barre per ora e per giorno. Con tutte le righe storte l ora di punta esce null invece di 00:00. Nessun difetto."
     }
   ],
   "campione": {}
