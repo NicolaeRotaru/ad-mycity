@@ -1,0 +1,11 @@
+{
+  "regista": "session_015BmpnXbfHGRgmfetKM2erg",
+  "pr": 1149,
+  "sha_regista": "a536f27648b44711fa7917f874720ba856a854e9",
+  "sessioni": {
+    "R04": { "id": "session_015BmpnXQL8i8EkQdxJ5kZ3E", "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m04", "onda": 1, "ultracode": false, "aperta": "2026-11-29 13:27" },
+    "R05": { "id": "session_015BmpnXRf1w1rgTVVFJvKho", "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m05", "onda": 1, "ultracode": false, "aperta": "2026-11-29 13:27" },
+    "R06": { "id": "session_015BmpnWqxU8CwRwgVYjZyHA", "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m06", "onda": 1, "ultracode": false, "aperta": "2026-11-29 13:27" }
+  },
+  "collaudatori": {}
+}
