@@ -35,15 +35,11 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 **In parole semplici.** Hai scelto alle 15:10 che ogni cliente abbia un indirizzo tutto suo, per esempio raquel-cafe.vercel.app. Il codice è pronto e collaudato da due collaudatori diversi: tutti e due dicono che regge. Quando il sito di un cliente è pronto, il marketplace aggiunge il suo indirizzo al progetto su Vercel. A quell'indirizzo si vede solo il sito del cliente, e Google lo può mostrare. In più un lavoro automatico ogni 10 minuti raccoglie i siti finiti: prima andavano online solo quando aprivi «Ordini di SDG».
 
-**Cosa cambia per te.** Il titolare vede e manda ai clienti l'indirizzo nuovo. Le attività di prova (il nome comincia con «PROVA») restano all'indirizzo vecchio, nascosto a Google. Oggi l'unico sito pronto è «PROVA - Raquel Cafè», quindi per adesso nessun sito prende l'indirizzo: il primo sarà il primo cliente vero.
+**Cosa cambia per te.** Il titolare vede e manda ai clienti l'indirizzo nuovo. Le attività di prova (il nome comincia con «PROVA») restano all'indirizzo vecchio, nascosto a Google. Oggi l'unico sito pronto è «PROVA - Raquel Cafè», quindi per adesso nessun sito prende l'indirizzo. Il primo indirizzo arriverà con un cliente che ha detto sì.
 
-**Cosa devi fare tu, in quest'ordine.**
-1. Su Vercel: la tua foto in alto a destra → Account Settings → Tokens → Create. Nome «siti dei clienti», Scope «nicolaerotaru's projects», scadenza 1 anno.
-2. Nel progetto mycity: Settings → Environment Variables → Add. Nome `SITI_VERCEL_TOKEN`, ambiente solo Production, spunta Sensitive. La chiave non va mai in chat.
-3. «Migrazioni a mano» con la 999zh.
-4. Unisci la richiesta mycity numero 390.
+**Cosa devi fare tu, in quest'ordine.** La richiesta mycity numero 390 è già unita: il codice è online e aspetta la chiave. Primo passo, su Vercel: la tua foto in alto a destra → Account Settings → Tokens → Create. Nome «siti dei clienti», Scope «nicolaerotaru's projects», scadenza 1 anno. Secondo passo, nel progetto mycity: Settings → Environment Variables → Add. Nome `SITI_VERCEL_TOKEN`, ambiente solo Production, spunta Sensitive. La chiave non va mai in chat. Terzo passo: «Migrazioni a mano» con la 999zh. Finché non c'è la chiave non cambia niente: i siti restano all'indirizzo vecchio.
 
-**Cosa non ho verificato.** Non ho mai chiamato Vercel davvero. Si vedrà al primo cliente vero se Vercel accetta un nome .vercel.app scelto da noi e se l'indirizzo è aperto a tutti. Se rifiuta, il lavoro automatico diventa rosso e lo scrive: non si rompe niente. La chiave apre tutti i progetti del tuo account Vercel, non uno solo.
+**Cosa non ho verificato.** Non ho mai chiamato Vercel davvero. Due cose si vedranno solo con un cliente vero. La prima: se Vercel accetta un nome .vercel.app scelto da noi. La seconda: se l'indirizzo è aperto a tutti. Se rifiuta, il lavoro automatico diventa rosso e lo scrive: non si rompe niente. La chiave apre tutti i progetti del tuo account Vercel, non uno solo.
 
 Cosa cambia: ogni cliente vero che accetta ha il sito online da solo, al suo indirizzo nome.vercel.app, entro 10 minuti da quando l'AD finisce i testi (appena i lavori automatici sono accesi).
 Se va bene: al primo cliente vero controllo che il suo indirizzo risponda, poi si passa al dominio vero per chi lo vuole.

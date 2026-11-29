@@ -1983,3 +1983,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché:** l'analisi di 28 attività col dossier stava solo nella tabella di n8n, che i venditori non vedono. Con la pagina vuota, il venditore in strada non ha da chi andare.
 - **Colore:** 🟡 codice in rami e richieste di unione. 🔴 restano a Nicola: segreto su Vercel, credenziale su n8n, «ok ripubblica» del flusso 16.
 
+## 2026-11-29 20:45 — Nicola: controllare tutte le PR aperte e unire quelle giuste
+- **Cosa:** Nicola, in questa sessione (29/11 sera): «Controlla tutte le pr aperte e se è stato tutto giusto fai il merge». Aperte: 3 sul sito, 1 su N8N, 6 sulla memoria, 0 su SDG.
+- **Unite alle 20:42-20:43:** mycity#390 (indirizzo nome.vercel.app), mycity#391 (menu admin, notte, categorie), mycity#392 (due voci e quattro caselle dell'agente), N8N#45 (flusso 16 verso la mappa). Controlli: le prove automatiche verdi su ognuna; le tre del sito unite insieme in locale senza conflitti, tipi puliti, 16.823 prove su 16.823; N8N 387 prove passate e 1 saltata. Ho letto il portiere (`middleware.ts`), il lavoro a orario e la migrazione 999zh: senza la chiave `SITI_VERCEL_TOKEN` il codice non chiama Vercel e la rotta vecchia non usa la colonna nuova.
+- **Memoria:** le cinque richieste (#1151-#1155) avevano il cancello rosso. Quattro solo per i testi difficili; la #1152 anche perché lo strumento `coerenza-fatti.mjs registra` riordina tutto `registro-fatti.json`, e il controllo della forma lo ferma. Riunite in un ramo solo, conflitti risolti tenendo tutte le righe, registro rimesso nell'ordine di main col solo fatto nuovo, testi riscritti in frasi brevi.
+- **Non unita:** ad-mycity#1149, bozza della riparazione degli 89 difetti, ancora in lavorazione.
+- **Colore:** 🔴 l'unione del sito va in produzione: firmata da Nicola con questa richiesta. 🟡 la memoria.

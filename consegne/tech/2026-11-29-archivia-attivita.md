@@ -9,13 +9,23 @@ fatto: clienti.archiviazione (registro-fatti.json)
 
 > Di cosa parla: il tasto che, quando un'attività non diventa cliente, spegne tutto in un colpo senza cancellare niente. Serve alla sessione che lo costruisce: c'è tutto quello che le serve, senza rileggere la chat.
 
+**In breve.** Chi dice no esce dalla vetrina con un clic, e il suo lavoro resta. Niente si cancella.
+
+**In parole semplici.** Un esempio: Movida Cafè dice no. Oggi «Elimina» lo toglie dal sito, ma il foglio, il Drive e n8n tengono tutto, sparso. Il tasto nuovo spegne ogni pezzo insieme e non cancella niente.
+
+**Cosa cambia per te.** Il no di un'attività si segna con un tocco, col motivo. Il suo lavoro resta pronto da riusare.
+
+**Cosa devi fare.** Per ora niente: aspetti le richieste di unione della sessione che lo costruisce.
+
+**Cosa non ho verificato.** Il tasto non esiste ancora: qui c'è solo il piano.
+
 ## Cosa ha deciso Nicola (29/11 verso le 15:35)
 1. Un'attività che non diventa cliente, o che smette, **si archivia, non si cancella**. Il lavoro fatto si tiene per riusarlo e per imparare.
 2. Dopo **6 mesi** di archivio si tolgono da soli i dati personali del titolare. Il lavoro resta, senza la persona.
 3. Tutto continua a partire al sì del titolare (fatto `agenzia.lavoro-all-accettazione`, non si tocca).
 
 ## Perché serve (il difetto di oggi)
-«Elimina» (`mycity/app/api/admin/users/[id]/delete/route.ts` → `cancellaAccount` in `lib/account/cancellazione.ts`) cancella davvero nel sito: 40 tabelle in CASCADE su `profiles` (`bozze_sito`, `schede_clienti`, `analisi_negozi`, `ordini_sdg`, `preventivi_con_codice`, `abbonamenti_servizi`…). Fuori dal sito non avvisa nessuno. Il 29/11 alle 14:47 Nicola ha cancellato 6 venditori. Restano 4 righe nel foglio «Social Clienti» (luna-rossa-pizzeria, prova-sdg-attivita, movida-cafe, osteria-carducci), le loro cartelle Drive e 11 lavori nella tabella n8n «Schede per il venditore» (`Stmyk8hvuUYE2sHa`). **Quelle 11 righe sono l'unica copia del lavoro: non toccarle.**
+«Elimina» cancella davvero nel sito. Il codice sta in `mycity/app/api/admin/users/[id]/delete/route.ts`, che chiama `cancellaAccount` in `lib/account/cancellazione.ts`. Cancella 40 tabelle legate a `profiles` con CASCADE: `bozze_sito`, `schede_clienti`, `analisi_negozi`, `ordini_sdg`, `preventivi_con_codice`, `abbonamenti_servizi` e altre. Fuori dal sito non avvisa nessuno. Il 29/11 alle 14:47 Nicola ha cancellato 6 venditori. Restano 4 righe nel foglio «Social Clienti» (luna-rossa-pizzeria, prova-sdg-attivita, movida-cafe, osteria-carducci), le loro cartelle Drive e 11 lavori nella tabella n8n «Schede per il venditore» (`Stmyk8hvuUYE2sHa`). **Quelle 11 righe sono l'unica copia del lavoro: non toccarle.**
 
 ## Cosa costruire
 **A · Sito (`NicolaeRotaru/mycity`)**
