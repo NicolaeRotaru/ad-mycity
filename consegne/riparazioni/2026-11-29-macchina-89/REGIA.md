@@ -65,7 +65,15 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - Nicola ha scelto B alle 13:35 («R B», riportato dall'AD): R01-R03 senza ultracode. Aperte alle 13:39, tetto 35 $ ciascuna, id in `sessioni.json`.
 - Il controllo «verdetti senza lettore» era rosso per questo file: un file nuovo deve avere zero punti difficili. Riscritto.
 
+## Passaggio (2026-11-29 13:42, regia seconda → regia terza)
+- La regia seconda passa la mano a 252 mila token e 4,71 $. Il suo pavimento era circa 165 mila: ha lavorato circa 87 mila token.
+- Misura per la regola dei 250 mila: col pavimento a 165 mila ogni regia ha circa 85 mila token di lavoro. Detto all'AD, che decide con Nicola se alzarla.
+- Le sei figlie scrivono ancora alla regia seconda: le ho avvisate dell'id nuovo. Un messaggio che arriva a me lo giro alla regia terza.
+- PR #1149: staccata dalla regia seconda. Abbonala con subscribe_pr_activity (NicolaeRotaru, ad-mycity, 1149).
+- I due controlli programmati della regia seconda (13:39 e 13:51) sono cancellati: la regia terza programma i suoi.
+
 ## Cosa resta
+0. Il tuo id in `sessioni.json` → `regista` (la seconda va in `regista_seconda`). Commit e push.
 1. Approva i piani di R01-R03 contro le schede. Il loro prompt (regole del giro e cose delicate per sessione) è nel primo evento di ognuna: per una sessione «secondo» si copia da lì.
 2. R03-015 (AR-618) è già riparata: nel referto di R03 deve uscire come tale, col comando di `gia-riparate.json`.
 3. Primo `send_later` di sorveglianza a 30 minuti dall'ultima apertura, e a 10 minuti una `list_sessions`. A ogni giro `sorveglia.sh` e il costo delle figlie con get_session.
