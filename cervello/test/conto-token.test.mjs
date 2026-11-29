@@ -8,7 +8,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -280,6 +280,27 @@ test("--sessione su un transcript di subagente esce 2 e dice perché: le righe c
     assert.match(p.stderr, /2 righe con usage escluse perché laterali/);
     assert.match(p.stderr, /usa --dir/);
     assert.doesNotMatch(p.stderr, /nessuna riga con usage/, "le righe con usage c'erano: dirlo manda a cercare il guasto altrove");
+  } finally {
+    rmSync(radice, { recursive: true, force: true });
+  }
+});
+
+test("lanciato per davvero da un percorso con uno spazio o da un collegamento, il programma parla: non esce muto con 0", () => {
+  // Prima la guardia di avvio confrontava stringhe: con «%20» nell'URL o con un collegamento non partiva il main,
+  // e il comando usciva 0 senza stampare niente, come se avesse misurato.
+  const radice = mkdtempSync(join(tmpdir(), "conto token "));
+  try {
+    const conSpazio = join(radice, "cartella con spazio");
+    mkdirSync(conSpazio);
+    const copia = join(conSpazio, "conto-token.mjs");
+    writeFileSync(copia, readFileSync(SCRIPT));
+    const collegamento = join(radice, "collegamento.mjs");
+    symlinkSync(SCRIPT, collegamento);
+    for (const [nome, file] of [["spazio", copia], ["collegamento", collegamento]]) {
+      const r = spawnSync(process.execPath, [file], { encoding: "utf8" }); // niente opzioni: il programma deve dirlo
+      assert.equal(r.status, 2, `${nome}: senza opzioni esce 2 (cieco), non 0 muto. stderr=${r.stderr}`);
+      assert.match(r.stderr, /serve esattamente uno/, `${nome}: deve spiegare cosa manca`);
+    }
   } finally {
     rmSync(radice, { recursive: true, force: true });
   }
