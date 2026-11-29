@@ -68,11 +68,9 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - R06: K02, 4 reggono, 4 parziali (002, 003, 005, 007) e 3 rompe_altro (006, 011, 012 che non compila). 008 è serve_file_altrui, con la diff applicabile. **R06 secondo** (session_015BmpnXugjg8pfAdcQ4R56q) ha consegnato alle 17:56: punta a3dd01b, testa 4bea5d1, 26,19 $. 012, 006, 011, 002, 003 riparate; 005 parziale (esegui-azione.mjs, uscite-reali.json, porte-pubbliche.mjs insieme); 007 parziale (.gitignore). Guardia verde, solo il rosso_dichiarato. Alle 16:17 la sesta l'ha interrotta: il suo revisore C era fermo su un permesso Bash.
 - **K02 secondo** (session_015BmpnVxCjajHRJmq4nqMdE, ramo k02, punta 8057d53): ha giudicato R04 secondo. R06 secondo gli è stata mandata alle 17:58, con attenzione su 006, 011 e 003.
 - **Limite della sorveglianza muta:** un secondo «finita» della stessa sessione non suona, perché «finita R06» era già fra i noti. Il «finita» dei giri di correzione arriva solo dal messaggio della figlia.
-- Le tre sessioni di prima sono archiviate. K02 è costato 16,34 $, R04 18,52 $, R06 22,55 $.
 
 ## Passaggio (2026-11-29 16:20, regia quinta → regia sesta)
-- La quinta passa la mano a 318 mila token, prima della soglia di 350 mila.
-- La quinta ha detto a R06 secondo, K02 secondo e all'AD di scrivere alla sesta. Si è tolta dalla PR #1149 e ha spento la sua sorveglianza muta: la sesta si abbona e la rilancia.
+- La quinta passa la mano a 318 mila token. R06 secondo, K02 secondo e l'AD scrivono alla sesta. I costi delle sessioni archiviate stanno in `sessioni.json`.
 
 ## Cosa resta
 0. Fatto dalla sesta (16:16): id, PR #1149, sorveglianza muta.
