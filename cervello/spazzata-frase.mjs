@@ -58,14 +58,19 @@ export function posizioni(piatto, parole) {
   for (;;) {
     const inizio = piatto.indexOf(parole[0], da);
     if (inizio < 0) return trovate;
-    let fine = inizio + parole[0].length;
-    let ok = true;
-    for (let i = 1; i < parole.length; i++) {
-      const dove = piatto.indexOf(parole[i], fine);
-      if (dove < 0 || dove - fine > DISTANZA_MASSIMA) { ok = false; break; }
-      fine = dove + parole[i].length;
+    // Una parola puo' comparire piu' volte dentro la finestra: la prima non e' per forza quella
+    // giusta. Si tengono TUTTE le fini possibili dopo ogni parola e si torna indietro da sole.
+    let fini = [inizio + parole[0].length];
+    for (let i = 1; i < parole.length && fini.length; i++) {
+      const prossime = new Set();
+      for (const fine of fini) {
+        for (let dove = piatto.indexOf(parole[i], fine); dove >= 0 && dove - fine <= DISTANZA_MASSIMA; dove = piatto.indexOf(parole[i], dove + 1)) {
+          prossime.add(dove + parole[i].length);
+        }
+      }
+      fini = [...prossime];
     }
-    if (ok) trovate.push(inizio);
+    if (fini.length) trovate.push(inizio);
     da = inizio + 1;
   }
 }
