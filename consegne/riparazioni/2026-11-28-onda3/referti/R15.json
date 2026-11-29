@@ -1,0 +1,161 @@
+{
+ "sessione": "R15",
+ "worktree": "/home/user/mycity/.claude/worktrees/agent-ae0c75eae868595aa",
+ "ramo": "claude/onda3-R15",
+ "testa": "50756e0ff45efd986c128982e68a8d1d41f87eaf",
+ "voci": [
+  {
+   "id": "R15-001",
+   "chiave": "architettura|email partita ma non segnata: la notte dopo riparte, e se fallisce l'allarme dice «non partita» per un'email già arrivata",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-r03-email-partita.test.ts tests/unit/riparazione-r09-allarme-forse-partita.test.ts --reporter=dot",
+   "non_vacuita": "",
+   "prova": "La metà «l'allarme dice non partita» è già riparata sulla base: lib/privacy/avvisi-a-chi-aspetta.ts:452-453 e :486 (un tentativo preso con segnaIlNo, :458, senza «partita» né «fallita» rende l'esito 'forse-partita', non 'bloccata') e app/api/cron/process-deletions/route.ts:856-857 (l'allarme dice «può essere arrivata»). Le due prove qui sopra sono verdi (6 casi).",
+   "cosa_resta": "Resta, per scelta del 27/10 («meglio due volte che nessuna»), la seconda spedizione la notte dopo quando il segno «partita» non si scrive (il registro lo rifiuta 3 volte, :492-509). Nessuna modifica: toglierla cambia un avviso dovuto per legge. Già chiesta da R14 il 26/11, decisione ancora aperta.",
+   "serve_file_altrui": "",
+   "domanda": "Quando il segno «partita» non si scrive (audit_logs rifiuta 3 volte in 2,5 s), la notte dopo l'email di spiegazione si rispedisce: la teniamo così (rischio: la persona riceve la stessa email due volte) o un tentativo senza esito non si rispedisce più (rischio: zero email per un avviso dovuto per legge, resta l'allarme «forse partita» all'amministratore)?"
+  },
+  {
+   "id": "R15-002",
+   "chiave": "performance|le pagine di prodotto, negozio e categoria non usano la cache che dichiarano, e rileggono due volte la stessa riga a ogni visita",
+   "esito": "parziale",
+   "commit": "50756e0ff45efd986c128982e68a8d1d41f87eaf",
+   "file": [
+    "app/u/[handle]/page.tsx",
+    "lib/supabase/lettura-per-metadati.ts",
+    "tests/unit/onda3-r15-002-nessuna-cache-dichiarata-che-non-c-e.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r15-002-nessuna-cache-dichiarata-che-non-c-e.test.ts tests/unit/riparazione-onda2-r04-013-cache-dichiarata.test.ts --reporter=dot",
+   "non_vacuita": "Con app/u/[handle]/page.tsx della base 2 casi su 3 rossi: «il profilo dichiara una copia che non esiste: expected 300 to be +0».",
+   "prova": "",
+   "cosa_resta": "Fatta la parte che non dipende da scelte: l'ultima cache dichiarata e inesistente (/u/[handle], revalidate = 300, mentre app/layout.tsx:132 impone force-dynamic) ora dice 0, come prodotto, categoria, vetrina e pagine su misura (onda 2, R04-013, a730d4af2); il commento di lettura-per-metadati.ts non parla più di pagine che dichiarano un revalidate. La doppia lettura era già riparata (R10, 22/11). Resta la cache vera delle letture (unstable_cache come la home): è una scelta, già chiesta dall'onda 2.",
+   "serve_file_altrui": "",
+   "domanda": "Vuoi una cache vera delle letture di scheda prodotto, vetrina e categoria (come la home, 60 secondi con tag), sapendo che prezzo, sconto e disponibilità mostrati possono essere vecchi fino a quel tempo (cassa e rotte ricontrollano)? O le pagine restano costruite a ogni visita?"
+  },
+  {
+   "id": "R15-003",
+   "chiave": "privacy-legale|l'informativa privacy non dice che chiediamo la data di nascita, il codice fiscale, il mezzo e la targa al fattorino, e la data di nascita al negozio",
+   "esito": "riparato",
+   "commit": "bb3c7630af4cdb076121ea3f86c64481c98a3dbb",
+   "file": [
+    "app/privacy/page.tsx",
+    "tests/unit/onda3-r15-003-informativa-dati-del-fattorino.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r15-003-informativa-dati-del-fattorino.test.tsx --reporter=dot",
+   "non_vacuita": "Con app/privacy/page.tsx della base 2 casi su 3 rossi: «nessuna voce dei dati Rider nomina data di nascita (legal_birth_date, app/rider/onboarding/page.tsx)» e «nessuna riga di conservazione per i dati scritti nel modulo d'iscrizione». La prova parte dalle colonne che i moduli veri scrivono.",
+   "prova": "",
+   "cosa_resta": "Sezione 2: nuove voci «Dati di chi gestisce il negozio» (nome, cognome, data di nascita per i 18 anni) e «Dati del Rider» (nome, cognome, data di nascita, codice fiscale, mezzo, targa, scadenze di patente e polizza RC). Sezione 3: riga «Iscrizione di Venditori e Rider» con conservazione «fino alla cancellazione dell'account, anche se la domanda viene respinta», che è quello che il codice fa oggi. Finalità e base giuridica sono una bozza da far validare a un legale, come le altre righe. Moduli e rotta non toccati: non serviva.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R15-004",
+   "chiave": "qa-flussi|una ricerca per email con la rpc caduta risponde «nessun utente» invece di dire che non ha potuto cercare",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r03-001-ricerca-email-non-lette-non-dice-cercato-su-tutti.test.ts tests/unit/riparazione-onda2-r04-016-email-non-arrivate-ricerca-ed-esportazione.test.ts --reporter=dot",
+   "non_vacuita": "",
+   "prova": "app/admin/users/page.tsx (testa del ramo): :216 logger.warn e null quando la RPC cade con un codice diverso da PGRST202 (R04-016); :350-352 con email cadute e zero righe la ricerca lancia e la pagina NON dice «Ho cercato su tutti» (R03-001, bee2d3056, round 1); :786-795 la riga «Le email degli utenti non sono arrivate… la ricerca non ha potuto guardare fra le email» compare anche in ricerca; :658-660 l'esportazione CSV si ferma con le email cadute. Prove verdi.",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R15-005",
+   "chiave": "qa-flussi|il modulo contatti e la porta cancella account giudicano support_email in due modi",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "Ancora vero: lib/legal/titolare.ts:454-470 (ilModuloArrivaSenzaDatabase pretende SUPPORT_EMAIL sul dominio dei contatti) contro app/api/contact/route.ts:191-212 (inoltraSenzaDatabase inoltra a qualunque indirizzo) e :116-136 (avviso col database acceso, idem).",
+   "cosa_resta": "Nessuna modifica: allineare i due giudizi vuol dire scegliere un verso, e il verso dipende dal valore vero di SUPPORT_EMAIL, che su Vercel produzione non c'era (lavori di Nicola del 3/11; richiesta di crearla del 26/11). Allineare il modulo alla porta era già stato provato e tolto (R24, cd86f3b0 → revert e8081209). Con SUPPORT_EMAIL sul dominio del sito (come .env.example: support@mycity-marketplace.com) i due giudizi coincidono già.",
+   "serve_file_altrui": "",
+   "domanda": "Quando crei SUPPORT_EMAIL su Vercel produzione, su che dominio sarà? Se è su mycity-marketplace.com non serve altro. Se è una casella su un altro dominio (Gmail, mycity.it su Zoho…) ed è letta davvero, la porta «Cancella account» va allineata al modulo (accettare qualunque dominio); se non è sicuro che qualcuno la legga, il modulo va allineato alla porta (senza database non inoltra fuori dominio e risponde 503)."
+  },
+  {
+   "id": "R15-006",
+   "chiave": "qa-flussi|nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì",
+   "esito": "scelta_di_nicola",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "prova": "Ancora vero: app/orders/[id]/dispute/page.tsx non ha campi per i file; il reclamo nasce in app/api/disputes/route.ts:63-75 (Body senza foto, insert senza photo_urls); disputes non ha colonne per le foto (027:329-342); app/admin/disputes/page.tsx non mostra immagini.",
+   "cosa_resta": "Non fatto: la voce stessa chiede una migrazione firmata da Nicola, e il reclamo si scrive in una rotta che non è mia. Solo la parte dei miei file (campo foto nella pagina, miniature nel pannello) caricherebbe foto private che nessuno salva nel reclamo: file orfani di dati personali, peggio di niente. Piano completo per quando c'è il sì: (1) migrazione: disputes.photo_urls jsonb NOT NULL DEFAULT '[]' con CHECK (array di al massimo 8 percorsi); contenitore privato (nuovo `disputes`, oppure `returns` della 500 se applicata) con regola: scrive solo chi apre il reclamo nella cartella <suo id>/<ordine>/, leggono lui, il negozio di disputes.against_id e l'amministratore; (2) pagina del reclamo: campo «Aggiungi foto (fino a 8)» col caricamento del reso (lib/storage/carica-immagine.ts), anteprima con link a scadenza; (3) pannello reclami: miniature con createSignedUrl; (4) informativa: riga per le foto dei reclami coi tempi; (5) cancellazione e copie: il contenitore fra quelli svuotati.",
+   "serve_file_altrui": "app/api/disputes/route.ts: Body con photoPaths: z.array(z.string().regex(^<user.id>/<orderId>/[^/]+$)).max(8).default([]), controllo che ogni percorso stia nella cartella del cliente e dell'ordine, e photo_urls: body.photoPaths nell'insert in disputes. lib/storage/regole-secchi.ts: la regola del contenitore (privato, TIPI_IMMAGINE, 10 MiB). lib/account/cancellazione.ts SECCHI_CON_FILE_PERSONALI e scripts/backup-db.sh SECCHI_SVUOTATI_DALL_APP: aggiungere il contenitore. La pagina del negozio che mostra i reclami (se c'è): le stesse miniature.",
+   "domanda": "Vuoi le foto nei reclami? Se sì: firmi la migrazione (colonna photo_urls su disputes e un contenitore privato per le foto, leggibili solo da chi apre il reclamo, dal negozio interessato e dall'amministratore), e le foto vanno in un contenitore nuovo `disputes` o nello stesso `returns` della migrazione 500 (che va prima applicata)? Quanto le teniamo dopo la chiusura del reclamo?"
+  },
+  {
+   "id": "R15-007",
+   "chiave": "qa-flussi|nel modulo del reso il controllo del ripensamento guarda tutto l ordine, non l articolo scelto",
+   "esito": "gia_riparato_prima",
+   "commit": "",
+   "file": [],
+   "verifica_comando": "npx vitest run tests/unit/riparazione-r04-reso-pane-pagina.test.tsx tests/unit/riparazione-onda2-r04-001-reso-risposte-fuori-ordine.test.tsx tests/unit/riparazione-r06-reso-modulo-articolo.test.tsx --reporter=dot",
+   "non_vacuita": "",
+   "prova": "app/orders/[id]/return/page.tsx:140 la chiave dell'esito è ordine|riga scelta e :159 la domanda porta orderItemId; app/api/returns/create/route.ts:58-60 (esitoDelRipensamento filtra la riga). Riparato il 27/11 (9382fe03b, R04-001) e rifinito nell'onda 2 (un esito per riga). La prova riparazione-r04-reso-pane-pagina «ordine misto, scelta la sola riga del pane: il motivo si spegne; scelto il miele torna offerto» è verde.",
+   "cosa_resta": "",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R15-008",
+   "chiave": "qa-flussi|ogni visitatore senza account fa una richiesta rifiutata alla vista dei nomi su ogni scheda prodotto e vetrina",
+   "esito": "riparato",
+   "commit": "81fbc54d9ef1e3ba65be8ab42fd5671e431d14e6",
+   "file": [
+    "lib/queries/seller-public-profiles.ts",
+    "tests/unit/onda3-r15-008-visitatore-senza-account-non-chiede-i-nomi.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r15-008-visitatore-senza-account-non-chiede-i-nomi.test.ts tests/unit/i-nomi-si-leggono-anche-coi-profili-chiusi.test.ts tests/unit/i-nomi-pubblici-li-legge-solo-chi-ha-l-account.test.ts --reporter=dot",
+   "non_vacuita": "Con fetchNomiPubblici del commit prima 3 casi su 6 rossi: il rifiuto 42501 a un visitatore finiva in logger.warn («expected [ Array(1) ] to deeply equal []»), la vista si richiedeva a ogni scheda («expected [ 'nomi_pubblici', 'nomi_pubblici' ] to have a length of 1»), e il ripiego su profiles rifiutato dopo la 541 era scritto come guasto.",
+   "prova": "",
+   "cosa_resta": "Il rifiuto della vista (o di profiles dopo la 541) a chi non ha la sessione non è più un guasto nei registri, e la funzione impara la porta chiusa: dalla scheda successiva, nella stessa scheda del browser, il visitatore non la chiede più (zero richieste dopo la 164+541). Il ripiego di prima della 164 resta: senza la vista il visitatore legge ancora da profiles il nome di chi ha il profilo pubblico (prova esistente verde). Chi ha l'account chiede sempre, e un rifiuto per lui resta un avviso. Resta una richiesta rifiutata alla prima pagina con firme di ogni scheda del browser aperta: saltarla del tutto senza sapere se la 164 è in produzione romperebbe il ripiego.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R15-009",
+   "chiave": "qa-flussi|i nomi pubblici dei negozi si leggono con un solo .in senza blocchi",
+   "esito": "riparato",
+   "commit": "73de07594d4794051a186c39d2fc75b94bdff9f2",
+   "file": [
+    "lib/queries/seller-public-profiles.ts",
+    "tests/unit/onda3-r15-009-nomi-pubblici-a-blocchi.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r15-009-nomi-pubblici-a-blocchi.test.ts --reporter=dot",
+   "non_vacuita": "Con fetchNomiPubblici della base 2 casi su 3 rossi: 250 autori → un .in da 250 id → 414 → «expected +0 to be 250», sia sulla vista sia sul ripiego su profiles.",
+   "prova": "",
+   "cosa_resta": "Vista nomi_pubblici e ripiego su profiles a blocchi da cento (leggiInBlocchi, come leggiDallaVista). Visto ma non toccato (non nella voce): il ripiego di fetchNomiDeiClienti senza la 181 fa ancora .in('user_id', daCercare) su orders con tutti gli id.",
+   "serve_file_altrui": "",
+   "domanda": ""
+  },
+  {
+   "id": "R15-010",
+   "chiave": "sicurezza-auth|il cambio di ruolo di un utente non finisce nel registro delle azioni amministrative",
+   "esito": "riparato",
+   "commit": "777474f3483006560a7467f89036e5603b1be0d5",
+   "file": [
+    "app/admin/users/page.tsx",
+    "migrations/onda3_R15_1_il_cambio_di_ruolo_resta_nel_registro.sql",
+    "tests/sql/rls/onda3-r15-il-cambio-di-ruolo-nel-registro.test.sql",
+    "tests/unit/onda3-r15-010-il-ruolo-non-si-riscrive-sopra.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-r15-010-il-ruolo-non-si-riscrive-sopra.test.ts --reporter=dot && PGHOST=/tmp/pg-r15 PGPORT=5415 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -d t -f tests/sql/rls/onda3-r15-il-cambio-di-ruolo-nel-registro.test.sql",
+   "non_vacuita": "SQL: senza trigger e funzione della onda3_R15_1, 4 controlli su 8 ROTTI (zero righe user.role_change per la promozione a negozio e ad amministratore). Vitest: con la pagina della base 2 casi su 3 rossi: il telefono corretto da chi aveva davanti «Venditore» riscriveva la promozione ad amministratore («expected 'seller' to be 'admin'») e la scrittura non portava il filtro sul ruolo.",
+   "prova": "",
+   "cosa_resta": "Il registro lo scrive il database (trigger AFTER UPDATE OF role su profiles, SECURITY DEFINER, solo quando il ruolo cambia e c'è una persona dietro, auth.uid()): autore, ruolo prima e dopo, nella stessa transazione, per ogni strada (anche la console del browser). La pagina scrive solo se il ruolo è ancora quello di partenza (.eq('role', …) nella stessa UPDATE) e lo dice se è cambiato. Migrazione idempotente, provata due volte di fila. Da applicare in produzione. L'etichetta in italiano nel catalogo manca (vedi serve_file_altrui): la pagina Audit log mostra il codice «user.role_change».",
+   "serve_file_altrui": "lib/audit-azioni.ts: aggiungere 'user.role_change' ad AZIONI_AUDIT e in ETICHETTE_AZIONI_AUDIT 'user.role_change': 'Ruolo dell’utente cambiato' (così il filtro della pagina Audit log la offre).",
+   "domanda": ""
+  }
+ ],
+ "nuovi_difetti_visti": [
+  "privacy-legale: la potatura dei respinti (documenti_da_cancellare_respinti, migrazione 320) toglie solo i documenti caricati; data di nascita, codice fiscale, targa, mezzo e scadenze di un fattorino o negozio respinto restano sul profilo finché la persona non cancella l'account (l'informativa ora lo dice, ma è una conservazione senza limite per chi non è mai entrato).",
+  "qa-flussi: lib/queries/seller-public-profiles.ts fetchNomiDeiClienti, ripiego senza la 181: .in('user_id', daCercare) su orders con tutti gli id in un colpo solo, stessa causa del 414 oltre ~216 clienti diversi.",
+  "sicurezza-auth: app/admin/users/page.tsx «Modifica utente» salva anche nome, telefono, indirizzo e nome del negozio con l'ultima scrittura che vince (ora protetta solo dal ruolo di partenza): due amministratori sulla stessa scheda si sovrascrivono i contatti senza avviso."
+ ]
+}

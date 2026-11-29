@@ -1,0 +1,123 @@
+{
+ "voci": [
+  {
+   "id": "R03-004",
+   "verdetto": "non_regge",
+   "problema": "Il rimborso PIENO in credito ripreso dopo un guasto si riconosce solo se il segno wallet:<chiave> e' sull'ordine. Ma ora il segno nasce nella stessa scrittura della quota: se cade proprio quella scrittura (o il processo muore fra wallet_credit e quota+segno) restano credito uscito, refunded_amount_cents = lordo, quota del negozio NON tolta e nessun segno. Alla ripresa il tetto (quantoSiPuoRestituire = 0) ferma refundOrder prima della prenotazione 'ripresa' della 412, avanza risponde 409 «gia' rimborsato per intero» a «rimborsato», e «chiudi senza rimborso» PASSA (giaColCredito guarda solo il segno). Risultato: reso chiuso «senza rimborso» con 40 EUR di credito in tasca alla cliente e il negozio pagato per intero (seller_payout_reversed_cents resta 0). Il referto dice che il doppio guasto resta solo senza la 412: falso per il rimborso pieno. Secondario (latente finche' i contanti non li paga Stripe): su un ordine TRANSFERRED lo storno Stripe e il segno restano due scritture separate; una ripresa dopo un crash in mezzo storna di nuovo con chiave diversa (reversal_<id>_tot_<nuovo totale>).",
+   "prova": "lib/stripe/payout.ts:2218-2242 (segno guardato prima del tetto, solo se c'e') e :2280-2285 (safeAmountCents<=0 -> RimborsoNonRitentabile prima di prenotaIlRimborso); app/api/returns/[id]/avanza/route.ts:280 (giaColCredito = solo il segno) e :295 (CANCELED). Prova eseguita: caso C aggiunto alla prova del riparatore (stesso finto database e stessa 412 finta), apriEDecidi(4000) con giuAlSegno=true: dopo il guasto ordine refunded=4000, reversed=0, stripe_refund_id=null, credito a diario 4000; avanza CANCELED -> 200 {status:CANCELED}; in un secondo giro avanza REFUNDED -> 409 «Questo ordine è già stato rimborsato per intero». File: /tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/prova-r03-004-caso-C.test.ts (gira nella copia /tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/copia).",
+   "correzione_proposta": "In refundOrder, prima del tetto: contanti + idempotencyKey + nessun segno + chiave nel libro della 412 (rimborso_gia_prenotato) + riga a diario per la chiave (accreditoADiario) => ripresa: niente prenotazione, niente credito, importo = cifra a diario, poi quota+segno e stato. In avanza calcolare giaColCredito anche dalla riga di wallet_ledger (reason cod_refund, ref return_<id>), non solo dal segno, cosi' CANCELED si blocca e REFUNDED registra. Per il ramo TRANSFERRED: scrivere il segno insieme a seller_payout_reversed_cents nello storno, o guardare il libro prima di stornare."
+  },
+  {
+   "id": "R03-005",
+   "verdetto": "regge_con_nota",
+   "problema": "Il conto dello storno regge: la quota scritta prima che il bonifico sia registrato la riprende riprendiLaQuotaArrivataDuranteIlBonifico, perche' legge la riga restituita dalla scrittura TRANSFERRED; quella scritta dopo fallisce sul payout_status e va nello storno. Mai tutte e due le cose. Nota: su un rimborso PIENO in cui il ramo TRANSFERRED di addebitaQuotaVenditoreSeNonPagato non riesce a stornare (errore Stripe passeggero), refundOrder scrive comunque payout_status=REFUNDED. Il controllo R17-025 poi rilegge, trova il bonifico e lo storna (stornaIlBonificoDellOrdineRimborsato, REVERSED). Subito dopo il blocco `if (recuperoNonRiuscito)` riscrive REVERSAL_FAILED senza condizione e manda «Vanno recuperati a mano»: i soldi sono già rientrati e l'avviso invita a riprenderli una seconda volta. Anche nel caso riuscito lo stato finale è REFUNDED con stripe_transfer_id pieno, invece di REVERSED. Prima di R03-005 questo ramo non esisteva. Resta latente finché i bonifici Stripe sono spenti.",
+   "prova": "lib/stripe/payout.ts:1340-1352 (storno nel ramo TRANSFERRED, recuperoNonRiuscito), :2438-2440 (statoDelNegozio dallo stato letto all'inizio), :2768-2775 (R17-025), :2797-2802 (REVERSAL_FAILED senza condizione). Tracciato nel codice, non provato.",
+   "correzione_proposta": "Scrivere REVERSAL_FAILED con .eq('payout_status', <stato atteso>) o saltarlo se lo storno R17-025 è riuscito; con quotaTolta da storno, togliere payout_status dallo stato scritto (o usare REVERSED)."
+  },
+  {
+   "id": "R03-006",
+   "verdetto": "regge",
+   "problema": "Esito parziale per scelta, come dice il referto (la compensazione è una decisione di Nicola). Il testo nuovo dell'avviso sugli HELD è vero: «Da versare» e la 916 contano netto meno seller_payout_reversed_cents, quindi la quota è già tolta.",
+   "prova": "lib/stripe/payout.ts:1983-1991; migrations/916:205-206 (somma netto - reversed); app/admin/payouts/page.tsx:213-216 (conto su netto dopo storni).",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R03-007",
+   "verdetto": "regge",
+   "problema": "L'avviso parte su PAID_MANUALLY anche con contantiPagabiliDaStripe, una volta per chiave. contanti_da_recuperare (916) conta giusto sia il pieno (REFUNDED → tutto il versato) sia il parziale (r1 - r0, dalla quota scritta da addebita).",
+   "prova": "lib/stripe/payout.ts:2699-2702 e 1962; migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql:395-399.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R03-009",
+   "verdetto": "regge",
+   "problema": "order_items.order_id è ON DELETE CASCADE e nessuna migrazione lo ricrea. Su order_items ci sono solo un trigger AFTER (registro) e trigger BEFORE INSERT/UPDATE. L'unico FK verso order_items (returns.order_item_id) è SET NULL.",
+   "prova": "migrations/001_create_tables.sql:39; Postgres 16 locale con 281 migrazioni: pg_constraint order_items_order_id_fkey confdeltype='c'.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R03-012",
+   "verdetto": "regge",
+   "problema": "Il controllo è una lettura, ma la scrittura del ritiro è condizionata a status = stato letto, e decide scrive APPROVED con la cifra in una sola scrittura condizionata: nessuna finestra. APPROVED con la cifra e senza refund_id esiste solo col rimborso in volo o uscito.",
+   "prova": "app/api/returns/[id]/avanza/route.ts:222 e 395-407; app/api/returns/[id]/decide/route.ts:200-211, 229, 304-308.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R05-001",
+   "verdetto": "regge",
+   "problema": "La sintassi PostgREST è valida (and/or annidati, not.eq, not.in.(...)) e combacia con le condizioni di riga della 916: HELD, cod, stripe_transfer_id null, contestazione null/WON, reclamo null/RESOLVED, coalesce(payment_status,'')<>'REFUNDED'. DELIVERED e seller_payout_cents non null arrivano da consegnati(). pagabile() è lo stesso insieme, '' compreso.",
+   "prova": "app/admin/payouts/page.tsx:262-295, 425-438; migrations/916:205-221 e 228-242.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R05-006",
+   "verdetto": "regge_con_nota",
+   "problema": "orderIds obbligatorio; con PGRST202 o 42883 la rotta risponde 503 e non ripiega. La pagina manda sempre gli id del gruppo, rimborsati compresi. Nota: la forma a due argomenti resta chiamabile a mano da un amministratore via PostgREST.",
+   "prova": "app/api/admin/cod-remittance/route.ts:24, 62-74; app/admin/cod-remittance/page.tsx:194-198.",
+   "correzione_proposta": "(facoltativo) REVOKE della forma (uuid,date) in una migrazione."
+  },
+  {
+   "id": "R05-007",
+   "verdetto": "regge",
+   "problema": "Nessuna doppia sottrazione: i rimborsi e le contestazioni perse passano tutti da seller_payout_reversed_cents (reverseOrderTransfer); dispute_seller_reversed_cents è solo un promemoria, un sottoinsieme. La riga della tabella non si somma a nessun altro totale.",
+   "prova": "lib/guadagni/negozio.ts:64-66; lib/stripe/webhook/dispute.ts:227 e 258; app/seller/earnings/page.tsx:419.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R06-004",
+   "verdetto": "regge",
+   "problema": "Uno solo per ordine: indice unico parziale disputes_one_open_per_order (status open/under_review). La lettura prima è solo un'ottimizzazione: il 23505 rilegge quello aperto.",
+   "prova": "lib/ordini/reclamo-dei-contanti.ts:60-90; Postgres locale: CREATE UNIQUE INDEX disputes_one_open_per_order ... WHERE status = ANY('{open,under_review}').",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R06-011",
+   "verdetto": "regge_con_nota",
+   "problema": "Corpi identici a 127 e 501, salvo la chiusura condizionata e il lucchetto: la prova SQL dà 6/6 sul database ricostruito. Nota: una giornata già chiusa non si riapre se arriva un incasso dopo (la riga non si tocca: «com'era»). Inoltre una consegna che va in commit mentre la conferma conta v_restano non si vede (READ COMMITTED, il lucchetto copre solo due conferme). Il sorvegliante e la 999n contano dagli ordini, quindi nessun soldo si perde.",
+   "prova": "migrations/onda3_R06_1_...sql:69-83 e 129-145; tests/sql/rls/onda3-r06-...test.sql: verde.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R04-003",
+   "verdetto": "regge",
+   "problema": "Non ho trovato un abuso. Tutti i FK di user_id, seller_id, rider_id (verso profiles) e cash_collected_by (verso auth.users) sono validati e immediati, quindi «la persona non esiste più» con valore non nullo è possibile solo dentro la cascata della stessa istruzione. authenticated non ha DELETE su profiles, nessuna FORCE RLS, e il controllo dello stacco richiede NEW = OLD fuori dai legami. Una funzione SECURITY DEFINER chiamata dal browser non può staccare una persona che esiste. I trigger BEFORE che girano prima (orders_paletti_dei_soldi, anche nella versione nuova di onda3_R07_1) non toccano NEW. I corpi sono identici a 179 e 861 salvo il blocco nuovo, e nessuna migrazione successiva (R07, R09, R10 compresi) ridefinisce i due guardiani.",
+   "prova": "migrations/onda3_R04_1_...sql:93-110 e 197-206; Postgres locale: FK convalidated=t, condeferrable=f; diff dei corpi con 179 e 861; prove onda3-r04 15/15 e 31-la-cancellazione 6/6 verdi.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R04-004",
+   "verdetto": "regge_con_nota",
+   "problema": "L'abbonamento in contanti si ferma PRIMA del ③, il passo che può fallire. Se il ③ fallisce e poi la richiesta viene ritirata, l'abbonamento resta canceled, la pagina torna demo e nessuno lo dice. Contraddice il commento «fin qui non abbiamo toccato niente di ciò che la persona vede», ma c'è già un precedente: il cliente Stripe si cancella prima del ③.",
+   "prova": "lib/account/cancellazione.ts:1266-1280; lib/agenzia/abbonamento-contanti.ts:126-136.",
+   "correzione_proposta": "(facoltativo) Avviso agli amministratori se il ③ fallisce dopo aver fermato l'abbonamento."
+  },
+  {
+   "id": "R08-001",
+   "verdetto": "non_regge",
+   "problema": "Il freno per email (3 ogni 15 minuti) si consuma PRIMA della verifica anti-robot. Chiunque, senza risolvere il captcha, manda 3 richieste con l'email della vittima e un gettone falso: la vittima, col captcha vero, riceve 429 «Hai chiesto troppi link» per 15 minuti. Ripetuto ogni 15 minuti da un solo indirizzo (il freno per rete è 5/15 min), la blocca per sempre. Il client non ripiega su Supabase con RATE_LIMITED (vaIlRipiego: codice nostro → «rifiutato»), quindi il recupero password della vittima è chiuso. Il resto regge: captcha prima di generateLink, link costruito su env.appUrl() con next fisso (nessun open redirect), 503 prima del gettone se la posta non è configurata, stessa risposta con e senza account. Resta la differenza di tempi (una chiamata a Resend), che il referto dichiara.",
+   "prova": "app/api/auth/recupero-password/route.ts:78-83 (frenoEmail) prima di :85-87 (verifyTurnstileToken); lib/auth/chiedi-link-di-recupero.ts:58-62. Prova eseguita con il freno vero (in memoria) e il captcha che accetta solo il gettone vero: 3×400 dall'attaccante, poi la vittima → 429 RATE_LIMITED. File: /tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/prova-r08-001-freno.test.ts (gira nella copia /tmp/claude-0/-home-user-mycity/95aeabe4-3ba8-55de-b92e-32a9001432b9/scratchpad/collaudo3/copia).",
+   "correzione_proposta": "Spostare rateLimitAsync('recupero-password-email:…') DOPO verifyTurnstileToken (il freno per rete può restare prima), così solo le richieste che hanno passato il captcha consumano il freno della vittima."
+  },
+  {
+   "id": "R08-006",
+   "verdetto": "regge",
+   "problema": "La bozza è invisibile e 'draft' è nello status_check. salva_prodotto_e_varianti, anche nella versione nuova di onda3_R10_1, accetta la chiave di servizio e 'status'. Il ripiego senza funzione passa da draft a stato voluto con una scrittura condizionata. Nota minima: un alimentare senza dichiarazioni ora cade sul passaggio draft→available (zz_prodotti_alimentari_dichiarazioni) col messaggio «prodotto e varianti non si sono salvati insieme» invece che all'inserimento.",
+   "prova": "app/api/admin/products/route.ts:210-239, 251, 279-282; migrations/onda3_R10_1_minori_r10_database.sql:221, 254-268.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R08-010",
+   "verdetto": "regge_con_nota",
+   "problema": "VALIDATE non può fallire sulle righe di produzione scritte con sessioni UTC sotto la 156: il giorno di Roma non è mai indietro rispetto a UTC e gli anni crescono soltanto. Fallirebbe solo su una riga scritta nell'ultimo giorno da una sessione in un fuso più avanti di Roma, o se la 156 mancasse in produzione: non ne ho trovato traccia. Nota: NOT VALID e VALIDATE nella stessa transazione non accorciano il lucchetto (ACCESS EXCLUSIVE fino al COMMIT). Su profiles è innocuo.",
+   "prova": "migrations/onda3_R08_1_...sql:36-48; prova SQL onda3-r08 6/6 verde, il vincolo risulta convalidato.",
+   "correzione_proposta": ""
+  },
+  {
+   "id": "R01-006",
+   "verdetto": "regge_con_nota",
+   "problema": "Nessuna SQL injection: il secchio entra come variabile psql citata :'secchio', da argv senza shell e da una lista bianca. Solo secchi pubblici, controllati due volte: regole-secchi.ts e storage.buckets.public. I nomi viaggiano in esadecimale e il traversal è controllato. Nota, già vera anche con l'API: un negozio che carica 'x' e 'x/y.jpg' nella sua cartella (o un nome che esce dalla radice) fa lanciare l'intera copia notturna delle foto ogni notte (EEXIST/ENOTDIR o «fuori dalla cartella»).",
+   "prova": "scripts/copia-foto.mjs:147-180, 330-345.",
+   "correzione_proposta": "(facoltativo) Saltare e segnalare il singolo nome illeggibile o in collisione invece di far fallire tutta la copia."
+  }
+ ]
+}

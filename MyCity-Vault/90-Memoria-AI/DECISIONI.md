@@ -1830,3 +1830,81 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa ho trovato:** il dominio vero è collegato a Vercel e funziona: `www.mycity-marketplace.com` risponde 200, il dominio senza `www` rimanda lì. Ma anche `mycity-phi.vercel.app`, l'indirizzo che Vercel dà al progetto, resta acceso e non rimanda da nessuna parte. Nicola lo apriva da lì. Il browser tiene accesso e carrello separati per indirizzo, mentre email, ritorni da Stripe e link del sito portano su `www`. Nei registri di Supabase delle 24 ore fino alle 14:10: 1.235 chiamate da pagine su `mycity-phi`, 5.746 dal dominio; 5 accessi con Google su 28 tornavano sull'indirizzo vecchio.
 - **Cosa ho fatto:** rimando permanente (308) nel middleware del sito, solo per `mycity-phi.vercel.app`, solo pagine GET e HEAD. Anteprime, singole pubblicazioni e `/api/` restano fuori. Collaudo separato del senior `qa`: nessun difetto grave, 3 casi mancanti nella prova, aggiunti. PR NicolaeRotaru/mycity#377. Il flusso n8n 17 apriva il sito sull'indirizzo vecchio: PR NicolaeRotaru/N8N#44.
 - **Colore:** 🟡 per le due PR. L'unione e quindi la produzione sono 🔴: la firma è di Nicola.
+
+## 2026-11-28 17:13 — Il menu dell'account sul telefono e la campanella dell'admin (🟡, aspetta la firma di Nicola)
+- **Orari:** ora di Piacenza.
+- **Cosa ha chiesto Nicola (15:45, foto dal telefono, entrato come admin):** le voci dell'account «in forma di menu… molto più bella», controllando cliente, venditore e rider; e capire perché dalla campanella la notifica lo manda «nella versione venditore».
+- **Cosa ho trovato:** la riga di pillole stava solo nell'area account (cliente, admin, negozio in modalità acquisto) e nel pannello demo del preventivo. Nel database l'admin aveva 3 notifiche «Ordine di servizio per SDG» col link `/seller/ordini-sdg`: il link era sbagliato alla fonte, in `lib/agenzia/ordine-sdg.ts`.
+- **Cosa ho fatto:** un menu nuovo (riquadro + pannello dal basso a gruppi) al posto della riga; il link alla fonte verso `/admin/ordini-sdg`; per l'admin ogni link `/seller…` di una notifica si gira verso l'admin quando la notifica si mostra, così le 3 vecchie si aprono giuste senza scrivere nel database. Un collaudatore separato ha bocciato il primo giro per il tasto Indietro; corretto, regge al ricollaudo. PR NicolaeRotaru/mycity#383.
+- **Scelta dell'AD:** niente correzione delle 3 righe nel database (sarebbe stata una scrittura: 🔴); la regola al momento della lettura copre anche eventuali link vecchi futuri.
+- **Colore:** 🟡 per la PR. L'unione e quindi la produzione sono 🔴: la firma è di Nicola.
+## 2026-11-28 15:05 — La scheda del venditore deve trovare sito e social: riparazione nel sito (🟡, via di Nicola)
+- **Chi e quando:** Nicola, in chat all'AD (`session_01R8112KVAViFh8xEc1bvSAu`), alle 13:24: «Parti con la riparazione gratis nel sito e nei tenant [n8n]». Prima, alle 13:10, aveva chiesto perché la caffetteria di prova non aveva il sito nell'analisi.
+- **Cosa è stato fatto:** nel ramo `ccr-a62e06b9-vjlwcw` di mycity, commit `35c9de1` e `62d8966`. Il venditore può copiare sito o Instagram dalla scheda Google. Il sito indovinato prova più indirizzi. Il programma apre il sito e le pagine che l'AD ha visto. Il sito confermato entra nel negozio, l'Instagram sicuro va al flusso 16 come indizio.
+- **Un cambio rispetto alla proposta:** la lettura delle pagine doveva stare nel flusso 14 di n8n. Il 14 ha una regola scritta, «non chiama la rete», e il lettore di pagine del sito controlla gli indirizzi dentro la connessione. Quindi sta nel sito, e n8n non cambia.
+- **Collaudo:** primo giro bocciato da tutti e due i collaudatori (omonimi con una parola in comune, rinvii verso Facebook, nomi fatti di sole parole comuni). Riparato; 35 prove rosse se si toglie la riparazione; 15.675 prove del sito verdi al primo giro. Ricollaudo in corso alle 15:05.
+- **Colore:** 🟡. Il sito cambia in produzione solo quando Nicola unisce la richiesta.
+
+## 2026-11-28 15:30 — La scheda che non trovava sito e social: terzo collaudo rosso, la scelta a Nicola (🟡)
+- **Stato:** tre giri di collaudo, tre bocciature, ogni volta riparate con prove che diventano rosse se si toglie la riparazione. Commit `c891b62` nel ramo `ccr-a62e06b9-vjlwcw` di mycity. Nessuna richiesta di unione aperta.
+- **Il nodo:** gli omonimi esatti («Bar Sport», «Bar Roma») e gli indirizzi scritti in modo diverso da Google tirano in direzioni opposte. Il controllo dell'indirizzo ferma l'omonimo ma scarta il sito vero quando la pagina scrive «Via Mazzini» e Google «Via Giuseppe Mazzini» (8 casi su 8 nel terzo collaudo).
+- **Regola applicata:** al terzo rosso non parte un quarto giro (skill `collaudo`). Portate a Nicola tre strade; consigliata «restringi».
+
+## 2026-11-28 15:45 — La Gestione social di SDG diventa lo standard per ogni cliente
+- **Chi l'ha chiesto:** Nicola, in chat alle 15:12: «è stato fatto veramente molto bene e vorrei che venisse usato come base, come standard; poi va personalizzato in base al cliente e in base all'abbonamento».
+- **Cosa ho fatto:** il piano di ogni cliente ora esce nella forma del piano Premium di SDG e si disegna con la stessa pagina. Dal cliente prende tipo, città, profili trovati e la frase su misura del preventivo. Dall'abbonamento prende quantità, strati, scheda Google, recensioni e misure, dal listino. Non copia ai clienti quello che SDG aveva solo per sé (pubblicità, LinkedIn, TikTok, lista WhatsApp, festivi senza post). All'AD chiedo anche il pilastro di ogni contenuto. Fatto `agenzia.social-standard`. Ramo `ccr-e624507c-jsrvr3` di mycity.
+- **Colore:** 🟡: codice in un ramo con la richiesta di unione. L'unione è di Nicola.
+
+## 2026-11-28 16:55 — Anche l'Analisi di mercato di SDG diventa lo standard per ogni cliente
+- **Chi l'ha chiesto:** Nicola, in chat verso le 15:50: «è molto molto bella e vorrei che venisse usato come standard questo per tutti… questa analisi che si fa sul cliente la si usa per personalizzare il servizio».
+- **Cosa ho fatto:** l'analisi di ogni cliente esce nella forma di quella di SDG. All'AD chiedo anche forze e debolezze, concorrenti, clienti tipo e numeri con la fonte, con le regole legali del 26/11. Una voce che le rompe si toglie, l'analisi resta. I concorrenti sono 3 nel Base, 6 nel Business e 8 nel Premium, come dice il listino. L'analisi pronta cuce anche il piano social («Da dove partiamo»). Fatto `agenzia.analisi-standard`.
+- **Collaudo:** due collaudatori separati. Il primo ha trovato una data impossibile che faceva crollare la pagina, un pilastro storto che scartava il piano e una promessa su Google fuori listino. Il secondo un voto detto senza «Google» che passava. Tutto chiuso, ogni difetto con la sua prova. Tre buchi vecchi messi nel registro del sito.
+- **Colore:** 🟡: codice in un ramo con la richiesta di unione. L'unione è di Nicola.
+## 2026-11-28 15:05 — Unite tutte le PR aperte; la ad-mycity#1048 chiusa senza unirla (🔴 sito, 🟡 memoria, firma di Nicola)
+- **Orari:** ora di Piacenza.
+- **Cosa ha chiesto Nicola (14:37, dal telefono):** guardare tutte le PR aperte, parlare con le sessioni che le hanno aperte, risolverle e unirle tutte, anche le vecchie.
+- **Unite nel sito (prove della CI tutte verdi, squash):** mycity#377 (14:39), #376 (14:39), #375 (14:40), #378 (15:01), #379 (15:12, il sito del cliente online al sì del titolare). Nessuna porta migrazioni.
+- **Unite nella memoria:** ad-mycity#1128 (14:40), #1127 (14:42), #1130 (14:43), #1132 (15:01), #1131 (15:02). N8N#44 unita alle 14:39.
+- **Conflitti risolti sui rami delle PR, senza push forzato:** la #1127 era in conflitto solo per GitHub, che non applica la regola `merge=union` di `.gitattributes` su DECISIONI.md. La #1130 si scontrava in BACHECA-SESSIONI.md (tenute tutte e due le righe) e in `coerenza-fatti.json` (rigenerato, guardiano dei fatti con esito 0). La #1131 si scontrava in LAVORO-APERTO.md, `memoria-squadra/tech.md` (tenute le righe di tutti e due i lati) e `radiografia-in-corsa.json` (unite le scansioni dei due lati, tetto di 400).
+- **Un errore mio, riparato:** la #1127 l'ho unita senza aspettare il controllo dei guardiani, che era rosso. Mancavano due cose: la radiografia fresca di 3 file (tech.md e le skill armonia e riparazione) e la riga di esito nel quaderno. Alle 16:05 ho riguardato i 3 file con le lenti coerenza-agenti e cadenza-esecuzione: 0 difetti, le classi e il programma che citano esistono nel sito. Ho registrato la radiografia e la riga di esito in `memoria-squadra/ad.md`. Lezione: sulla memoria si aspetta anche il controllo dei guardiani, non solo le prove del sito.
+- **La ad-mycity#1048 (dal link Google Maps alla proposta):** chiusa senza unirla alle 15:00, su scelta di Nicola. Il ramo `ccr-10d852cc-3k2kuk` resta su GitHub. Il programma che legge la pagina pubblica di Google Maps non entra nella macchina.
+- **Le sessioni:** «Mycity.fi versioning display issue» aspettava il sì per le sue tre PR: avvisata alle 14:45. «Website deployment issue» avvisata alle 15:00 per mycity#379 e ad-mycity#1133. Le altre PR venivano da sessioni che da qui non si raggiungono (indirizzi `session_01R8112…`): i corpi delle PR dicevano «unire quando vuoi».
+- **Colore:** 🔴 per le unioni sul sito, che vanno in produzione; 🟡 per la memoria. Fatte sulla richiesta esplicita di Nicola.
+## 2026-11-28 14:55 — Il sito del cliente va online da solo all'accettazione, sul marketplace (🟡, PR mycity#379; unione 🔴 di Nicola)
+- **Cosa ha chiesto Nicola (verso le 14:10, foto dal telefono della pagina di prova di Raquel Cafè):** «non mi è uscito il sito»; il sito fatto e finito deve partire da solo al sì del titolare ed «essere già su Vercel»; «dimmi cosa hai bisogno».
+- **Perché usciva l'elenco dei testi:** all'accettazione l'AD scriveva solo i testi (colonna `sito` di `ordini_sdg`); nessuno li trasformava in un sito né lo pubblicava. I tre ordini di prova (Raquel Cafè, Movida Cafè, prova SDG) hanno i testi pronti dalle 12:29.
+- **Fatto:** mycity#379. Rotta `app/sito/[indirizzo]/[[...pagina]]` che costruisce il sito intero (HTML a sé, senza script) dai testi dell'AD e dai dati veri del negozio, con la firma dell'armonia; frasi da bozza tolte; indirizzo `/sito/<nome>-<8 cifre>`, `noindex`; la pagina del titolare dice «Il tuo sito è online». Il compito dell'AD ora chiede testi finiti. 27 prove nuove; collaudo di un agente separato: 2 gravi (negozio respinto online; «da confermare» nel sottotitolo) e 6 minori, corretti tutti tranne uno minore dichiarato. Suite completa: 15.673 verdi; le 5 rosse erano mie e sono corrette.
+- **Perché sul marketplace e non un progetto Vercel per cliente:** creare un progetto per cliente vuole una chiave `VERCEL_TOKEN` che il sito non ha (lo script del Caffè di Piacenza è fermo per lo stesso motivo). Il marketplace è già su Vercel: zero chiavi, online all'unione.
+- **Serve da Nicola:** unire la #379; se vuole l'indirizzo proprio per cliente, il token Vercel.
+- **Colore:** 🟡 il codice su un ramo con PR; 🔴 l'unione, che va in produzione.
+- **Esito, 2026-11-28 15:16:** la mycity#379 è unita alle 15:12 (squash e12e89c), sul sì di Nicola dato alla sessione «Pull requests merge». Alle 15:16 `www.mycity-marketplace.com/sito/raquel-cafe-ffb27af9` rispondeva 200 su tre pagine, con `noindex`, senza «da confermare» e senza errori nella pagina. Il sito di Movida Cafè risponde 200; il nome vecchio rimanda (308).
+
+## 2026-11-28 16:05 — Lo standard del sito per abbonamento (🟡, PR mycity#381; unione 🔴 di Nicola)
+- **Cosa ha detto Nicola (verso le 15:30):** il sito del Raquel «non è bello», nemmeno da Base; «crea qualcosa che va a spiegare come deve essere strutturato un sito web in base all'abbonamento e seguire quella linea … deve essere bello figo».
+- **Fatto:** lo standard in un documento (`cervello/siti/standard-sito-per-abbonamento.md`) e in codice (mycity `lib/agenzia/sito-finito/standard.ts`). Base una pagina completa, Business cinque pagine, Premium sette. Il sito nuovo è sul metro del Caffè di Piacenza, coi disegni a un tratto finché non ci sono le foto vere. L'AD riceve lo standard e scrive i contenuti in quella forma. Registrato il fatto `sito.standard-per-abbonamento`.
+- **Foto:** niente foto a tema. Da questa sessione la rete blocca Pexels, e foto non controllate non si pubblicano. Restano le foto vere del negozio.
+- **Collaudo:** un agente separato ha trovato 2 difetti medi e 3 minori, corretti tutti, con le prove. Suite completa: 15.723 prove verdi.
+- **Serve da Nicola:** unire la mycity#381; dire se rifare i testi del Raquel col compito nuovo.
+- **Colore:** 🟡 il codice su un ramo con PR; 🔴 l'unione, che va in produzione.
+
+## 2026-11-28 16:25 — La scheda del venditore: scelta «restringi», collaudo che regge (🟡, delega di Nicola)
+- **Chi e quando:** Nicola, alle 15:35, alla domanda dopo il terzo rosso: «Scegli tu, l'importante è che faccia bene il suo lavoro». L'AD ha scelto «restringi».
+- **Cosa vuol dire:** nel negozio e al flusso 16 entra solo ciò che è certo: il sito o il profilo copiato dal venditore, un sito che porta il nostro indirizzo, il sito della mappa libera. Un sito trovato solo dal nome si mostra nella scheda «da controllare». Quando il titolare dice sì, il venditore lo conferma con un clic e allora entra.
+- **Collaudo:** quinto giro (il primo sulla scelta «restringi») bocciato per un difetto solo, riparato; il ricollaudo dice che regge. Cinque minori, tre riparati subito; restano: «21/23» e «snc 23» non letti come civico, e a SDG la lista dei social non guarda da dove viene il profilo.
+- **Commit:** `35c9de1`, `62d8966`, `c891b62`, `8b68cb7`, `2b7ab1e`, `15921e0` nel ramo `ccr-a62e06b9-vjlwcw` di mycity.
+
+- **Esito, 2026-11-28 16:20:** la mycity#381 e la ad-mycity#1133 sono unite alle 16:13, dalla sessione «Pull requests merge» sul sì di Nicola. Alle 16:18 il sito del Raquel Cafè era online nella versione Business: quattro pagine (Home, Il locale, Cosa offriamo, Contatti), nessun «da confermare», caratteri e disegni caricati, nessun errore nella pagina. I vecchi `/chi-siamo` e `/dove-siamo` rimandano (308) alle pagine nuove.
+
+## 2026-11-28 17:28 — Esito: il menu dell'account e la campanella dell'admin sono uniti
+- **Cosa:** la NicolaeRotaru/mycity#383 (blocco delle 17:13 qui sopra) è unita alle 17:28, dalla sessione «Pull requests merge» sulla richiesta di Nicola di unire tutte le PR aperte. CI tutta verde sull'ultima punta prima dell'unione.
+- **Colore:** 🔴 l'unione, firmata da Nicola con la sua richiesta.
+
+## 2026-11-29 02:40 — Nicola: «se la PR è pronta e hai fatto tutto giusto fai il merge»
+- **Cosa:** in questa sessione l'AD unisce da sé le proprie richieste quando la CI è tutta verde e non ci sono conflitti. Unite alle 02:38 NicolaeRotaru/mycity#386 (i loghi dei negozi sopra la barra in alto, trovato da Nicola con una foto) e NicolaeRotaru/ad-mycity#1144 (le misure del 29/11).
+- **Perché:** il lavoro pronto restava fermo in attesa di un clic.
+- **Colore:** 🔴 l'unione sul sito (è una pubblicazione), firmata da Nicola con questa frase. Non è scritta in `registro-fatti.json` (`flusso.pr-sempre`): vale per questa sessione finché lui non dice che vale sempre.
+
+## 2026-11-29 02:45 — Nicola: «riapri quelli fermi dal 5 novembre e trova i file delle 20 a metà»
+- **Cosa:** tolto il rinvio del 5/11 dalle 123 voci della macchina («li riprendiamo dopo aver finito di risolvere il marketplace»). Il testo del rinvio resta nella scheda, nel campo `ripresa_tolta`: non si cancella niente. Scritto il campo `dove` nelle 20 voci a metà o senza indirizzo, coi file che esistono alla base.
+- **Cosa è venuto fuori:** le 123 sono tutte a prova umana, quindi il perimetro le tiene ancora fuori dalle lavorabili. Le 9 voci senza indirizzo sono entrate: le lavorabili salgono da 80 a 89. Due voci sembrano già risolte e restano da confermare: AR-618 (0 senior su 120 senza il campo model) e AR-047 (oggi c'è una sola cartella memoria-squadra).
+- **Colore:** 🟡, chiesto da Nicola.

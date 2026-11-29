@@ -1,0 +1,195 @@
+{
+  "sessione": "R09",
+  "worktree": "/home/user/mycity/.claude/worktrees/agent-a518c7cc8c776a4dd",
+  "ramo": "claude/onda3-R09",
+  "testa": "7a881b84d61c2f02d6f9de6281ffc6705c2265fa",
+  "migrazioni": [
+    "migrations/onda3_R09_1_freno_avviso_scadenza_e_carrello.sql (provvisoria, 4 parti: R09-003 colonna products.external_sync_error_at e guardia della 996; R09-009 funzione risposta_avvisa_chi_ha_chiesto; R09-010 colonna profiles.kyc_id_doc_expires_on; R09-007 vista ordini_disponibili_rider con la colonna carrello). Il nome provvisorio fa rossa tests/unit/migrations-integrity.test.ts (convenzione NNN_snake_case) finche la regia non la rinumera."
+  ],
+  "prove_altrui_toccate": [
+    "tests/unit/riparazione-onda2-r02-010-permesso-restituito.test.ts (importa lib/products/externalSync.ts e le due rotte, mie): il suo database finto applicava ogni update senza filtri; ora una scrittura su external_sync_error_at risponde come PostgREST senza la colonna, cosi la prova resta sul contatore che voleva provare. Nessuna asserzione cambiata."
+  ],
+  "voci": [
+    {
+      "id": "R09-001",
+      "chiave": "ai-endpoints|col budget ai finito il prodotto importato viene segnato in errore e resta frenato sei ore anche quando il budget torna",
+      "esito": "gia_riparato_prima",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "npx vitest run tests/unit/riparazione-onda2-r02-010-permesso-restituito.test.ts tests/unit/riparazione-r02-spesa-ai-non-e-errore-del-prodotto.test.ts tests/unit/onda3-r09-003-freno-nel-database.test.ts --reporter=dot",
+      "non_vacuita": "Nessuna modifica di produzione per questa voce. Il caso residuo del collaudo K02 (prodotto gia in errore ripreso a budget finito) e coperto dalla prova onda 2 e da «budget AI finito: il permesso torna nel database» di onda3-r09-003, che diventa rossa togliendo la cura di R09-003.",
+      "prova": "Su main fe6a65f4: app/api/products/[id]/external-refresh/route.ts:99-105 (fermoPerSpesaAi: stato di prima, non 'error'; :104 restituisciRitentoDopoErrore se il permesso era preso) e app/api/cron/external-price-alerts/route.ts:170-178 (giro fermo al primo tetto/spesa sconosciuta, nessuno segnato, :175 permesso restituito; :189 idem per il modello mancante); lib/rate-limit.ts:309 restituisciColpo. Commit e0de00c3 (onda 1) e 9f7485b0e (onda 2, R02-010). Con R09-003 il permesso torna anche nel database (restituisciRitentoDopoErrore svuota external_sync_error_at).",
+      "cosa_resta": "",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R09-002",
+      "chiave": "ai-endpoints|la lettura di più prodotti da foto chiede 6000 token in un tentativo da 60 secondi",
+      "esito": "parziale",
+      "commit": "76ba1e762",
+      "file": [
+        "app/api/vision/extract-products/route.ts",
+        "tests/unit/onda3-r09-002-tempo-della-lettura-multipla.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r09-002-tempo-della-lettura-multipla.test.ts tests/unit/api-vision-extract-products.test.ts tests/unit/riparazione-r03-foto-solo-si-vero.test.ts tests/unit/riparazione-r03-durata-delle-rotte-ai.test.ts --reporter=dot",
+      "non_vacuita": "Con la rotta riportata a main (git show 76ba1e762 -- app/api/vision/extract-products/route.ts | git apply -R) le 2 prove di onda3-r09-002 sono rosse: timeoutMs assente (la chiamata usa il minuto del client) e senzaRitentativi assente.",
+      "prova": "",
+      "cosa_resta": "L'unico tentativo ora dura quanto resta dei 120 s della rotta (vercel.json) meno 10 s, circa 108 s, senza ritentativi: 6000 token arrivano da 56 token/s in su invece che da 100. Sotto i 56 token/s (il Copilot usa 40 come 'fornitore lento') la risposta piu lunga cade ancora. Abbassare il tetto vuol dire accettare piu risposte tagliate (seTagliata rifiuta): soglia di prodotto. Velocita reale del modello non misurata.",
+      "serve_file_altrui": "",
+      "domanda": "Lettura di piu prodotti da foto: con circa 108 s per tentativo teniamo il tetto a 6000 token (cade solo sotto 56 token/s), o lo abbassiamo per i fornitori lenti (es. 4000), accettando che con 10-12 foto ed etichette complete la risposta venga rifiutata come tagliata?"
+    },
+    {
+      "id": "R09-003",
+      "chiave": "ai-endpoints|il freno di sei ore sui prodotti importati in errore regge solo con upstash: senza, ogni copia del sito ripaga le chiamate ai",
+      "esito": "riparato",
+      "commit": "088e2409a",
+      "file": [
+        "migrations/onda3_R09_1_freno_avviso_scadenza_e_carrello.sql",
+        "lib/database.types.ts",
+        "lib/products/externalSync.ts",
+        "app/api/products/[id]/external-refresh/route.ts",
+        "app/api/cron/external-price-alerts/route.ts",
+        "tests/unit/onda3-r09-003-freno-nel-database.test.ts",
+        "tests/sql/rls/onda3-r09-freno-nel-database.test.sql",
+        "tests/unit/riparazione-onda2-r02-010-permesso-restituito.test.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r09-003-freno-nel-database.test.ts tests/unit/riparazione-onda2-r02-010-permesso-restituito.test.ts --reporter=dot && PGHOST=<dir> PGPORT=5409 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -d t -f tests/sql/rls/onda3-r09-freno-nel-database.test.sql",
+      "non_vacuita": "Con lib/products/externalSync.ts e le due rotte riportate a main (git show 088e2409a -- <i tre file> | git apply -R) 5 prove su 7 di onda3-r09-003 sono rosse: due copie concedono due ritentativi, due copie insieme ne prendono piu di uno, l'errore del giro non scrive l'ora (un'altra copia ripaga la chiamata un'ora dopo), «aggiorna ora» non la scrive, il permesso a budget finito non torna nel database. Le 2 restanti (errore scritto dopo non cancellato; senza colonna resta il contatore) sono guardie. SQL: senza la parte 1 il file si ferma alla colonna mancante; il controllo 2 (il negozio non svuota la colonna) richiede la guardia rifatta.",
+      "prova": "",
+      "cosa_resta": "La migrazione provvisoria va rinumerata e applicata da Nicola (prima della migrazione il codice ripiega sul contatore di prima, nessun freno in meno). L'AI dei negozi e spenta al lancio: oggi il freno non scatta comunque. Upstash in produzione resta utile per gli altri freni, ma non serve piu a questo.",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R09-004",
+      "chiave": "microcopy|lo stesso invio del lotto ai rimasto senza risposta dice «scartalo e avviane un altro» a 3 minuti e «chiedi all'assistenza prima di avviarne un altro» a 24 ore",
+      "esito": "riparato",
+      "commit": "ea545e4ee",
+      "file": [
+        "app/seller/products/ai-batch/page.tsx",
+        "tests/unit/onda3-r09-004-lo-stesso-consiglio-a-3-minuti-e-a-24-ore.test.tsx"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r09-004-lo-stesso-consiglio-a-3-minuti-e-a-24-ore.test.tsx tests/unit/riparazione-r02-invio-incerto-senza-rotella.test.tsx tests/unit/riparazione-r02-scarta-dalla-pagina.test.tsx --reporter=dot",
+      "non_vacuita": "Con la pagina riportata a main la prova «a 10 minuti» e rossa (il riquadro dice ancora «Scartalo e avviane un altro»); la prova «a 25 ore» resta verde: fissa il consiglio gia scritto dalla rotta dello stato.",
+      "prova": "",
+      "cosa_resta": "Il riquadro dei 3 minuti dice ora quello che dice la riga delle 24 ore (status/route.ts): il lotto potrebbe essere partito e pagato, chiedi all'assistenza prima di avviarne un altro (collegamento a /contact), scartalo solo dopo la conferma. «Scarta» resta, unico modo di sbloccare il negozio.",
+      "serve_file_altrui": "",
+      "domanda": "Facoltativa: il consiglio unico adesso e quello prudente (chiedere all'assistenza prima di ripartire, per non pagare due volte il lotto). Se preferisci il contrario (ripartire subito accettando il rischio), vanno cambiati insieme questo riquadro e il motivo delle 24 ore in app/api/ai/catalog-batch/status/route.ts con lib/ai/statoLavoroCatalogo.ts."
+    },
+    {
+      "id": "R09-005",
+      "chiave": "privacy-legale|nel riquadro «venduto da» il cliente non trova l'email del negozio",
+      "esito": "scelta_di_nicola",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Ancora vero su main: components/products/VendutoDa.tsx:57-69 mostra nome, sede, P.IVA e telefono; lib/queries/venduto-da.ts:49-72 (DatiVendutoDa e colonne) non ha email; nel database c'e solo profiles.business_pec, fuori dalla vista seller_public_profiles.",
+      "cosa_resta": "Nessun file toccato: colonna, fonte e modulo dipendono dalla scelta. Dopo la scelta: una parte in piu nella migrazione della regia (la colonna in fondo a seller_public_profiles, ed eventualmente profiles.<email_pubblica>), in VendutoDa e venduto-da.ts una riga «Email» con mailto (lettura con ripiego se la vista non ha ancora la colonna, come per la 126), e la pagina del negozio per scriverla (app/seller/profile, non mia).",
+      "serve_file_altrui": "app/seller/profile/page.tsx e la rotta che salva il profilo del negozio: il campo dell'email pubblica (se si sceglie un campo nuovo).",
+      "domanda": "Nel riquadro «Venduto da» (art. 49 c.1 lett. c Cod. Consumo) quale email mostriamo: la PEC che il negozio da gia all'iscrizione (oggi privata: la 126 la tiene fuori apposta) o un campo nuovo «email pubblica di contatto» da far compilare? Se la PEC: va bene pubblicarla anche per i negozi gia iscritti senza chiederglielo?"
+    },
+    {
+      "id": "R09-006",
+      "chiave": "qa-flussi|due veloci pagate con la carta nello stesso momento con un fattorino solo passano tutte e due",
+      "esito": "scelta_di_nicola",
+      "commit": "",
+      "file": [],
+      "verifica_comando": "",
+      "non_vacuita": "",
+      "prova": "Ancora vero su main: app/api/stripe/checkout/route.ts:475-483 e :638-648 decidono la veloce con veloceSiPuo (lettura dei fattorini liberi) prima della sessione Stripe; l'ordine nasce nel webhook dopo il pagamento; il lucchetto della 840 vale solo per i contanti.",
+      "cosa_resta": "Nessun file toccato. Serve la prenotazione del fattorino prima del pagamento (piano di R15 del 26/11): funzione SQL con lo stesso lucchetto della 840 che conta fattorini accesi contro veloci in corso piu prenotazioni vive e scrive la scadenza, chiamata dalla rotta dopo l'insert di pending_checkouts (23514 -> riga liberata e 409), expires_at della sessione = min(riserva, N); la funzione dei contanti che conta anche le prenotazioni. La carta e spenta al lancio.",
+      "serve_file_altrui": "Il webhook Stripe (nascita dell'ordine) e il cron expire-checkouts/pulizia, per liberare la prenotazione alla scadenza o all'ordine nato.",
+      "domanda": "R15-010, ancora aperta: quanto dura la prenotazione del fattorino per una veloce pagata con la carta (N minuti) e cosa si fa alla scadenza se il cliente paga dopo (si rifiuta/rimborsa o si consegna lo stesso)?"
+    },
+    {
+      "id": "R09-007",
+      "chiave": "qa-flussi|due ordini dello stesso carrello possono finire a due fattorini diversi, e il secondo fa un viaggio intero per 1 euro",
+      "esito": "parziale",
+      "commit": "7fbebc742",
+      "file": [
+        "migrations/onda3_R09_1_freno_avviso_scadenza_e_carrello.sql",
+        "lib/database.types.ts",
+        "app/rider/page.tsx",
+        "lib/rider/giri-della-bacheca.ts",
+        "tests/unit/onda3-r09-007-giro-nella-bacheca.test.tsx",
+        "tests/sql/rls/onda3-r09-carrello-nella-bacheca.test.sql"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r09-007-giro-nella-bacheca.test.tsx tests/unit/riparazione-onda2-r11-006-lo-stesso-carrello-a-un-fattorino.test.ts tests/unit/riparazione-r04-presa-ordine.test.tsx --reporter=dot && psql -d t -f tests/sql/rls/onda3-r09-carrello-nella-bacheca.test.sql",
+      "non_vacuita": "Con app/rider/page.tsx riportata a main 4 prove su 6 di onda3-r09-007 sono rosse (pane e frutta di Maria in due schede, nessun «Accetta il giro», nessuna riga sul negozio in preparazione, nessuna rilettura senza la colonna). SQL: senza la parte 4 la vista non ha `carrello` e il file si ferma.",
+      "prova": "",
+      "cosa_resta": "Fatto: la vista ordini_disponibili_rider porta l'impronta del carrello (md5 di cliente e chiave: gruppo/sessione Stripe, cod_cart_key o tentativo di cassa) e la bacheca mostra gli ordini pronti dello stesso carrello in una scheda sola, col compenso del giro e «Accetta il giro» (prendi_ordine della 999r li prende insieme); prima della migrazione la pagina rilegge senza la colonna. Resta: la migrazione va rinumerata e applicata (anche la 999r/999p); la regola sugli ordini del carrello ancora in preparazione.",
+      "serve_file_altrui": "",
+      "domanda": "Quando il primo fattorino prende gli ordini pronti di un carrello, quelli dello stesso carrello ancora in preparazione vanno tenuti per lui o restano liberi sulla bacheca? (Oggi restano liberi: la scheda del giro lo dice.)"
+    },
+    {
+      "id": "R09-008",
+      "chiave": "qa-flussi|una migrazione che aggiunge una colonna non si può consegnare da sola: i tipi generati vanno rigenerati nello stesso commit",
+      "esito": "parziale",
+      "commit": "088e2409a",
+      "file": [
+        "lib/database.types.ts"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r11-tipi-che-possono-restare-vuoti.test.ts tests/unit/riparazione-r11-viste-nei-tipi.test.ts --reporter=dot",
+      "non_vacuita": "Le due prove di guardia confrontano lib/database.types.ts con l'uscita di scripts/gen-db-types.mjs: con la migrazione nuova e i tipi di main sono rosse; con i tipi rigenerati nello stesso commit sono verdi (088e2409a, b1dfc8c8a, 7fbebc742).",
+      "prova": "",
+      "cosa_resta": "In quest'onda la regola e applicata a R09: chi ha la fascia di migrazioni ha anche lib/database.types.ts e lo rigenera nello stesso commit della migrazione (fatto in 088e2409a, b1dfc8c8a, 7fbebc742). Le due prove (non mie) restano come sono. Resta la regola nel programma che scrive le schede, e all'unione: se altre sessioni di quest'onda aggiungono colonne senza il file dei tipi, lib/database.types.ts va rigenerato dopo aver unito tutte le migrazioni (node scripts/gen-db-types.mjs), non risolto a mano nel conflitto.",
+      "serve_file_altrui": "Programma della regia che scrive le schede (ad-mycity, cervello/riparazione): assegnare lib/database.types.ts alla sessione che ha una fascia di migrazioni (una sola per onda), oppure rigenerarlo all'unione.",
+      "domanda": ""
+    },
+    {
+      "id": "R09-009",
+      "chiave": "qa-flussi|la risposta del negozio svuotata e riscritta dall api riavvisa il cliente ogni volta",
+      "esito": "riparato",
+      "commit": "981e16914",
+      "file": [
+        "migrations/onda3_R09_1_freno_avviso_scadenza_e_carrello.sql",
+        "tests/sql/rls/onda3-r09-risposta-riscritta-non-riavvisa.test.sql"
+      ],
+      "verifica_comando": "PGHOST=<dir> PGPORT=5409 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -d t -f tests/sql/rls/onda3-r09-risposta-riscritta-non-riavvisa.test.sql && psql -d t -f tests/sql/rls/riparazione-s01-05.test.sql && psql -d t -f tests/sql/rls/riparazione-r13-risposta-a-se-stesso.test.sql",
+      "non_vacuita": "Rieseguite sul database la 993 e la 995 (la funzione di prima), la prova e rossa in 4 controlli su 6: 4 voci invece di 1 dopo tre giri svuota-riscrivi dal negozio, 4 invece di 1 dal server, l'id fisso assente. Con la parte 2 della migrazione 6 verdi; s01-05, r01, r13, r16, r12 restano verdi (e tutta la suite SQL: run.sh verde).",
+      "prova": "",
+      "cosa_resta": "La migrazione provvisoria va rinumerata e applicata dopo la 993 e la 995. Le domande risposte prima della migrazione, svuotate e riscritte, avvisano al piu una volta ancora (la loro voce aveva un id a caso).",
+      "serve_file_altrui": "",
+      "domanda": ""
+    },
+    {
+      "id": "R09-010",
+      "chiave": "rls-database|manca la colonna della scadenza del documento d'identità: si può controllare solo patente e polizza",
+      "esito": "parziale",
+      "commit": "b1dfc8c8a",
+      "file": [
+        "migrations/onda3_R09_1_freno_avviso_scadenza_e_carrello.sql",
+        "lib/database.types.ts",
+        "tests/sql/rls/onda3-r09-scadenza-documento-identita.test.sql"
+      ],
+      "verifica_comando": "PGHOST=<dir> PGPORT=5409 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -d t -f tests/sql/rls/onda3-r09-scadenza-documento-identita.test.sql",
+      "non_vacuita": "Senza la parte 3 della migrazione la prova si ferma: column \"kyc_id_doc_expires_on\" does not exist. Con la parte 3: 5 verdi (data, vuota per tutti, il fattorino non la scrive dal browser, la patente si scrive ancora, il server la scrive).",
+      "prova": "",
+      "cosa_resta": "Fatto: profiles.kyc_id_doc_expires_on (date, vuota, scrivibile solo dal server: fuori dall'elenco della 861), tipi rigenerati. Resta: chiederla al caricamento del documento, mostrarla nella scheda dello staff, e la regola su cosa succede a documento scaduto. La migrazione va rinumerata e applicata.",
+      "serve_file_altrui": "app/api/kyc/documenti-rider/[id]/route.ts: nel select aggiungere kyc_id_doc_expires_on e in documento_fronte/documento_retro mettere scade_il: data.kyc_id_doc_expires_on ?? null. La rotta di caricamento del documento d'identita (app/api/kyc/...) e il modulo (app/rider/onboarding e la pagina documenti del negozio): chiedere la data e scriverla col client di servizio.",
+      "domanda": "Documento d'identita scaduto: cosa deve succedere (blocco delle consegne come patente e polizza nella 270, avviso al fattorino o al negozio, solo segnalazione allo staff)? E va chiesta la scadenza anche ai negozi o solo ai fattorini?"
+    },
+    {
+      "id": "R09-011",
+      "chiave": "stati-ui|la modifica prodotto dell'amministratore senza rete si apre con le categorie vuote se non erano in memoria",
+      "esito": "gia_riparato_prima",
+      "commit": "7a881b84d",
+      "file": [
+        "tests/unit/onda3-r09-011-admin-categorie-cadute-o-in-volo.test.tsx"
+      ],
+      "verifica_comando": "npx vitest run tests/unit/onda3-r09-011-admin-categorie-cadute-o-in-volo.test.tsx tests/unit/riparazione-r10-admin-categorie-senza-rete.test.tsx tests/unit/riparazione-onda2-r10-013-admin-modulo-resta-montato.test.tsx --reporter=dot",
+      "non_vacuita": "Nessuna modifica di produzione. La prova nuova (richiesta dal collaudo K02, che aveva trovato debole quella di R10-012) e rossa togliendo dalla pagina categorieInLettura dal caricamento (:178) o categorieNonLette dalla guardia (:179): 2 prove su 3 rosse.",
+      "prova": "Su main fe6a65f4: app/admin/products/[id]/edit/page.tsx:178 (il modulo aspetta le categorie anche in caricamento) e :179-192 («Non riesco a leggere le categorie» con Riprova se la lettura e caduta o ferma senza rete e l'elenco non e in memoria) — commit 79111053 (R10-012); :122-137 e :158-163 dopo un 409 con rilettura caduta il modulo non riparte coi numeri vecchi e non dice «ho riletto», riparte appena una rilettura riesce — commit 4c2cbe83c (R10-013, onda 2).",
+      "cosa_resta": "",
+      "serve_file_altrui": "",
+      "domanda": ""
+    }
+  ],
+  "nuovi_difetti_visti": [
+    "test-infra|una prova che finge un modulo con vi.mock(..., importOriginal) e poi usa vi.resetModules per simulare «un'altra copia del sito» non ottiene moduli nuovi: il modulo vero resta quello della prima importazione (visto con lib/products/externalSync: le «copie» dividevano lo stesso contatore e la prova passava anche senza la cura). Per simulare piu copie va finto il livello sotto (qui lib/ai/run), non il modulo da provare.",
+    "privacy-legale|la potatura dei documenti (171 documenti_iscrizione_a_meta_togli e 135 sui respinti) svuota solo i percorsi dei file: le date di scadenza dei documenti tolti (rider_license_expires_on, rider_insurance_expires_on, rider_haccp_expires_on, e ora kyc_id_doc_expires_on) restano sul profilo.",
+    "ai-endpoints|nella GET di external-refresh il cancello di 30 minuti per prodotto (ext-refresh:<id>) e ancora per copia senza Upstash; per i prodotti non in errore il doppio lavoro lo ferma gia la presa condizionata su 'pending', quindi pesa poco."
+  ]
+}

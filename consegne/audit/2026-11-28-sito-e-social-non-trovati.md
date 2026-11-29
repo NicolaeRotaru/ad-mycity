@@ -80,6 +80,18 @@ Prima le cose gratis e sicure, poi quelle che chiedono una tua scelta.
 
 Le cinque domande di `CONTESTO_BUSINESS.md`: la proposta non tocca il negoziante né il cittadino. Rende vera la scheda che il venditore porta in negozio. Nessun paletto toccato.
 
+## Cosa è stato fatto (aggiornato il 2026-11-28 16:25)
+
+Nicola ha dato il via alle 13:24. La riparazione è nel sito, ramo `ccr-a62e06b9-vjlwcw` di mycity.
+
+- **Il campo del venditore.** Sotto il link c'è «Sito o Instagram, se li vedi sulla scheda Google». Il sito si apre e vale se porta il nome del locale. Il profilo entra come trovato.
+- **Il sito indovinato.** Prova fino a 12 indirizzi, anche il nome senza parole comuni e il nome del profilo. «Raquel Caffè» non si scarta più.
+- **Quello che l'AD ha visto.** Il programma apre il sito che l'AD indica e fino a 3 pagine dei risultati. Da lì prende sito e profili col nome del locale. Facebook, Instagram, Google e i portali non si aprono mai, nemmeno dopo un rinvio.
+- **Cosa entra nel negozio.** Entra solo ciò che è certo: copiato dal venditore, col nostro indirizzo, o dalla mappa libera. Un sito trovato solo dal nome resta nella scheda «da controllare». Quando il titolare dice sì, il venditore spunta «il sito è il loro?» e allora entra. Lo stesso vale per l'Instagram che va al flusso 16.
+- **Un cambio rispetto alla proposta.** La lettura delle pagine sta nel sito e non in n8n: il flusso 14 per regola non chiama la rete.
+
+Il collaudo ha fatto cinque giri. I primi tre hanno trovato omonimi, rinvii verso Facebook e nomi fatti di sole parole comuni. Il terzo rosso ha portato la scelta a Nicola, che l'ha lasciata all'AD: «restringi». L'ultimo giro regge.
+
 ---
 
 ## Dettagli tecnici

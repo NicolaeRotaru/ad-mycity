@@ -1,0 +1,1159 @@
+{
+ "privacy-legale|lo sconto scritto su un evento appare ai clienti come «-20%», ma la cassa non lo applica mai": [
+  {
+   "onda": 1,
+   "id": "R01-002",
+   "esito": "parziale",
+   "nota": "(1) Il badge «-n%» su /events: vedi serve_file_altrui. (2) L'archivio prima dell'azzeramento della 880 è una migrazione, non permessa in quest'onda. File proposto: migrations/879_gli_sconti_degli_eventi_si_archiviano_prima_di_toglierli.sql (879 libero, prima della 880 che non si tocca). SQL esatto: BEGIN; CREATE SCHEMA IF NOT EXISTS private; REVOKE ALL ON SCHEMA private FROM PUBLIC, anon, authenticated; CREATE TABLE IF NOT EXISTS private.sconti_eventi_archiviati (event_id uuid PRIMARY KEY, title text NOT NULL, discount_percent int NOT NULL, status text NOT NULL, starts_at timestamptz NOT NULL, ends_at timestamptz NOT NULL, event_created_at timestamptz NOT NULL, archiviato_at timestamptz NOT NULL DEFAULT now()); ALTER TABLE private.sconti_eventi_archiviati ENABLE ROW LEVEL SECURITY; REVOKE ALL ON private.sconti_eventi_archiviati FROM PUBLIC, anon, authenticated; INSERT INTO private.sconti_eventi_archiviati (event_id, title, discount_percent, status, starts_at, ends_at, event_created_at) SELECT id, title, discount_percent, status, starts_at, ends_at, created_at FROM public.marketplace_events WHERE discount_percent IS NOT NULL ON CONFLICT (event_id) DO NOTHING; COMMIT; — event_id senza chiave esterna apposta, così la prova resta se l'evento si cancella. Va applicata PRIMA della 880. (3) Una prova SQL tests/sql/rls/riparazione-r01-…test.sql che copra gli eventi già salvati va scritta nell'onda delle migrazioni, con --sql. (4) Finché l'archivio non c'è, salvare dal pannello un evento vecchio azzera lo sconto senza traccia (app/admin/events/page.tsx:123 sulla testa, :109 sulla base; l'avviso nell'elenco non dice che salvare di nuovo l'evento cancella lo sconto)."
+  }
+ ],
+ "privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»": [
+  {
+   "onda": 1,
+   "id": "R01-001",
+   "esito": "serve_file_altrui",
+   "nota": "(1) Nicola: su Vercel produzione mettere NEXT_PUBLIC_TITOLARE_NOME, _INDIRIZZO, _PIVA, _PEC (più _EMAIL_PRIVACY, e _REA/_CAPITALE se è una società), poi ripubblicare il sito (il piede le legge nel browser). L'indirizzo è dovuto già oggi. Aprire la posizione fiscale e decidere la soglia dei 5000 € (commento in lib/legal/titolare.ts:213-214) col commercialista o il legale. (2) Dal collaudo interno sulla correzione tolta, da sistemare quando si riprende: una P.IVA segnaposto non nota («N/A», «-», «TODO», «in attesa», «IT 000 000 000 00» con spazi) fa ripassare «MyCity S.r.l.»; `nudo` (titolare.ts:146,151 del commit 707e2cc) toglie le lettere accentate, quindi «MyCity Società Cooperativa», «MyCity Società a r.l.», «MyCity Italia S.r.l.», «S.r.l. MyCity», «MyCity Ltd/SA» passano ancora. (3) Il «deploy che fallisce se manca la P.IVA» proposto dal registro è una scelta di Nicola."
+  }
+ ],
+ "microcopy|i messaggi di formato rifiutato elencano ancora heic e heif come caricabili": [
+  {
+   "onda": 1,
+   "id": "R01-004",
+   "esito": "parziale",
+   "nota": "friendlyError (lib/errors.ts:356) dice ancora «…AVIF, HEIC o HEIF» quando è il deposito a rifiutare: file non mio, vedi serve_file_altrui."
+  }
+ ],
+ "privacy-legale|una recensione segnalata come falsa non si può accogliere né togliere": [
+  {
+   "onda": 1,
+   "id": "R01-007",
+   "esito": "scelta_di_nicola",
+   "nota": "Dopo la scelta. Se si cancella: app/api/admin/segnalazioni/accogli/route.ts:39 accetta anche tipo 'recensione' e fa DELETE col client di servizio su reviews poi store_reviews per id, con writeAudit; poi la pagina del pannello la chiama come fa per il prodotto. Se si nasconde serve una migrazione: ALTER TABLE public.reviews ADD COLUMN nascosta_at timestamptz; ALTER TABLE public.store_reviews ADD COLUMN nascosta_at timestamptz; e le due regole di lettura pubbliche (129/709) con AND nascosta_at IS NULL; poi il controllo nella rotta guarda nascosta_at."
+  }
+ ],
+ "privacy-legale|nel pannello delle segnalazioni lo staff decide su una recensione senza vederla: nessun link e nessun testo": [
+  {
+   "onda": 1,
+   "id": "R01-006",
+   "esito": "parziale",
+   "nota": "Il codice copre tutta la voce, ma nessun revisore interno l'ha smentita (fermato per il tetto di spesa): nel dubbio resta parziale finché il collaudo non controlla i permessi della nuova lettura GET /api/segnalazioni?recensione=<uuid> (withAdminAuth + client di servizio)."
+  }
+ ],
+ "privacy-legale|le domande sotto i prodotti si pubblicano subito, non si possono segnalare una per una e nessuno può toglierle": [
+  {
+   "onda": 1,
+   "id": "R01-013",
+   "esito": "parziale",
+   "nota": "Moderazione prima della pubblicazione e un tasto del negozio per nascondere le domande sui suoi prodotti: scelte di Nicola."
+  },
+  {
+   "onda": 2,
+   "id": "R01-013",
+   "esito": "serve_nicola",
+   "pacchetto": "A-privacy-legale",
+   "commit": "",
+   "cosa_resta": "Moderazione prima della pubblicazione e tasto del negozio per nascondere le domande sui suoi prodotti.",
+   "domanda": "Le domande sotto i prodotti devono aspettare un'approvazione prima di comparire? Il negozio può nascondere le domande sui propri prodotti?"
+  }
+ ],
+ "privacy-legale|il venditore può rimettere in vendita da solo un prodotto tolto dopo una segnalazione accolta": [
+  {
+   "onda": 1,
+   "id": "R01-010",
+   "esito": "parziale",
+   "nota": "Migrazione (onda delle migrazioni): ALTER TABLE public.products ADD COLUMN IF NOT EXISTS tolto_dallo_staff_at timestamptz; UPDATE public.products p SET tolto_dallo_staff_at = s.deciso_at FROM public.segnalazioni s WHERE s.tipo='prodotto' AND s.stato='accolta' AND s.oggetto_id=p.id AND p.status IS DISTINCT FROM 'available'; CREATE OR REPLACE FUNCTION public.prodotto_tolto_lo_rimette_lo_staff() RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$ BEGIN IF NEW.tolto_dallo_staff_at IS DISTINCT FROM OLD.tolto_dallo_staff_at AND NOT public.is_admin() AND current_user NOT IN ('service_role','postgres','supabase_admin') THEN RAISE EXCEPTION 'Solo lo staff toglie o rimette un prodotto dopo una segnalazione' USING ERRCODE='42501'; END IF; IF NEW.tolto_dallo_staff_at IS NOT NULL AND NEW.status = 'available' THEN RAISE EXCEPTION 'Prodotto tolto dopo una segnalazione accolta: lo rimette in vendita solo lo staff' USING ERRCODE='42501'; END IF; RETURN NEW; END $$; DROP TRIGGER IF EXISTS prodotto_tolto_lo_rimette_lo_staff ON public.products; CREATE TRIGGER prodotto_tolto_lo_rimette_lo_staff BEFORE UPDATE OF status, tolto_dallo_staff_at ON public.products FOR EACH ROW EXECUTE FUNCTION public.prodotto_tolto_lo_rimette_lo_staff(); — il trigger vale anche per le scritture con la chiave di servizio (rotte AI); lo sblocco dello staff (tolto_dallo_staff_at = NULL) dura anche dopo Disattiva/Attiva; restano scoperte le copie fatte con INSERT (Duplica, import)."
+  }
+ ],
+ "privacy-legale|l'obbligo di dichiarare allergeni e ingredienti vale solo finché la categoria principale si chiama esattamente «alimentari», e dal pannello quel nome si può cambiare": [
+  {
+   "onda": 1,
+   "id": "R01-014",
+   "esito": "serve_file_altrui",
+   "nota": ""
+  }
+ ],
+ "privacy-legale|la bozza di chi non completa l'accesso non si cancella all'uscita dall'account o per un altro utente": [
+  {
+   "onda": 1,
+   "id": "R01-012",
+   "esito": "parziale",
+   "nota": "Una bozza lasciata da un ospite che non completa l'accesso passa al primo utente che entra dopo su quel browser (piu-account.ts:216, e checkout/page.tsx:528 la riprende senza guardare chi l'ha scritta né quando). Serve una scadenza nella lettura (bozzaLetta): scartare la bozza se sceltaIl è più vecchio di N minuti; N lo decide Nicola. Dal collaudo interno: la pulizia scatta solo su SIGNED_OUT; una sessione scaduta che arriva come INITIAL_SESSION vuota (lib/account/piu-account.ts:314) lascia la bozza. Le copie messe da parte al cambio account (mycity:da-parte:<id>:mc_checkout_draft, piu-account.ts:61 e 193) non le toglie nessuno, neanche dimenticaTutti (riga 180)."
+  },
+  {
+   "onda": 2,
+   "id": "R01-012",
+   "esito": "parziale",
+   "pacchetto": "A-privacy-legale",
+   "commit": "63374a418",
+   "cosa_resta": "La bozza lasciata da un ospite che non completa l'accesso passa ancora al primo utente che entra dopo su quel browser (app/checkout/page.tsx:528 la riprende senza scadenza). Serve una scadenza in bozzaLetta (lib/bozza-checkout.ts, il campo sceltaIl è già salvato): il valore lo decide Nicola.",
+   "domanda": "Dopo quanto tempo la bozza della cassa scritta da un ospite (nome, telefono, indirizzo) va scartata se nessuno la riprende? Attenzione: R03-025 sostiene apposta il caso «bozza scelta alle 22:30, link di conferma dell'email aperto alle 8:15 del giorno dopo»; una scadenza breve (30-60 min) protegge i dispositivi condivisi ma rompe quel caso."
+  }
+ ],
+ "privacy-legale|con il fornitore onfido acceso, ogni chiamata (fino a 5 l'ora) crea da onfido una nuova scheda con nome, email e data di nascita, ma senza caricare i documenti. restano schede orfane con dati personali, e alla cancellazione dell'account nessuno le toglie": [
+  {
+   "onda": 1,
+   "id": "R01-015",
+   "esito": "parziale",
+   "nota": "Collegare le chiamate nei file altrui (vedi serve_file_altrui). Le schede create prima, senza id salvato, si tolgono a mano dal pannello Onfido. Dal collaudo interno: se GET /checks/{id} fallisce (5xx, 429, timeout) startCheck ignora letto:false e crea comunque una scheda nuova (lib/kyc/providers.ts:181): va fermato con ok:false come il PUT non riuscito (righe 189-191). cancellaScheda risponde 'niente' se il controllo è sparito ma la scheda può esistere ancora (providers.ts:150), senza traccia nel registro."
+  }
+ ],
+ "ai-endpoints|il tetto giornaliero di spesa ai in produzione non è condiviso: ogni copia del sito conta per sé": [
+  {
+   "onda": 1,
+   "id": "R02-002",
+   "esito": "parziale",
+   "nota": "Con la lettura del conto condiviso che funziona e la scrittura (registra_spesa_ai) rotta, una copia nuova si ferma solo dopo la prima scrittura fallita, a chiamata finita: nel frattempo la prenotazione interna lascia passare le chiamate parallele fino al tetto confrontandole col conto vecchio (misurato dal revisore: tetto 1 €, 3 copie da 200 chiamate parallele, 1,725 € spesi, conto a 0). Punti: lib/ai/tettoSpesa.ts:433-444 e :463-474 (R02), lib/ai/run.ts:267-290 (non è in nessuna scheda dell onda). Cura proposta: in produzione scrivere la stima nel conto condiviso prima della chiamata (prenotazione condivisa) e fermarsi se quella scrittura fallisce; prova con chiamate parallele (la prova di oggi, riparazione-r02-tetto-spesa.test.ts:165-176, fa una chiamata alla volta). Non fatta: tetto dei subagenti e della spesa raggiunti."
+  }
+ ],
+ "ai-endpoints|il segno di fine dell'applicazione del catalogo non lo scrive nessuno": [
+  {
+   "onda": 1,
+   "id": "R02-003",
+   "esito": "parziale",
+   "nota": "Migrazione (onda delle migrazioni): ALTER TABLE public.catalog_ai_jobs ADD COLUMN IF NOT EXISTS applicazione_finita_il timestamptz; più lib/database.types.ts rigenerato (Row: applicazione_finita_il: string | null; Insert/Update: applicazione_finita_il?: string | null). Poi /apply (app/api/ai/catalog-batch/apply/route.ts) scriverebbe: (1) alla prenotazione, riga 131: .update({ status: 'applied', updated_at: new Date().toISOString(), applicazione_finita_il: null }); (2) prima della risposta finale, dopo il blocco if (ripetibile) (riga ~455), quando il lavoro resta 'applied' (!ripetibile): await admin.from('catalog_ai_jobs').update({ applicazione_finita_il: new Date().toISOString() }).eq('id', job.id).eq('seller_id', user.id).eq('status', 'applied'); (3) la stessa scrittura nelle due uscite anticipate (righe 164-171 e 228-235) quando rimettiPronto() torna un motivo (il lavoro resta 'applied'). La rotta di avvio legge già la colonna (COLONNA_FINE_APPLICAZIONE) e, col commit della voce sull'attesa, regge anche finché la colonna non c'è. Una prova nuova su /apply: dopo un'applicazione finita il segno c'è, e l'avvio subito dopo dà 200."
+  }
+ ],
+ "ai-endpoints|col budget ai finito il prodotto importato viene segnato in errore e resta frenato sei ore anche quando il budget torna": [
+  {
+   "onda": 1,
+   "id": "R02-007",
+   "esito": "parziale",
+   "nota": "collaudo K02: parziale"
+  }
+ ],
+ "ai-endpoints|il freno di sei ore sui prodotti importati in errore regge solo con upstash: senza, ogni copia del sito ripaga le chiamate ai": [
+  {
+   "onda": 1,
+   "id": "R02-010",
+   "esito": "parziale",
+   "nota": "Migrazione (onda delle migrazioni, numero da assegnare; il 26/11 era 890, libero): ALTER TABLE public.products ADD COLUMN IF NOT EXISTS external_sync_error_at timestamptz; COMMENT ON COLUMN public.products.external_sync_error_at IS 'Ora dell''ultimo aggiornamento dei dati esterni andato in errore. Serve al freno di sei ore, uguale per tutte le copie del sito.'; — poi il codice del commit 9136d2120cadb9e1b64beb22ef2303d951b2ca0c (git show 9136d212): in lib/products/externalSync.ts ritentoDopoErroreConsentito legge external_sync_error_at e nega se piu' recente di RIPROVA_DOPO_ERRORE_MS (ripiego al contatore se la lettura fallisce); in app/api/cron/external-price-alerts/route.ts e app/api/products/[id]/external-refresh/route.ts (doRefresh) un update a parte, senza guardare l'esito, { external_sync_error_at: new Date().toISOString() } subito dopo l'update che segna 'error' (con R02-007 i fermi per spesa AI non passano piu' da li'). Aggiornare lib/database.types.ts con la colonna. Le prove del commit: tests/unit/riparazione-r03-freno-nel-database.test.ts, tests/unit/riparazione-r03-freno-scritto-negli-errori.test.ts, tests/sql/rls/riparazione-r03-freno-errore-prezzi-esterni.test.sql (da rinominare col prefisso r02)."
+  },
+  {
+   "onda": 2,
+   "id": "R02-010",
+   "esito": "parziale",
+   "pacchetto": "B-ai-catalogo",
+   "commit": "9f7485b0e",
+   "cosa_resta": "Il freno di sei ore senza Upstash resta per copia (ogni copia ripaga le chiamate AI): serve la scelta di Nicola. Strada A senza codice: UPSTASH_REDIS_REST_URL e UPSTASH_REDIS_REST_TOKEN in produzione. Strada B: colonna products.external_sync_error_at + codice del commit 9136d212 (onda 1, non ripreso).",
+   "domanda": "Freno di sei ore fra copie: variabili Upstash in produzione (nessun codice) oppure colonna nuova external_sync_error_at (migrazione + commit 9136d212)?"
+  }
+ ],
+ "qa-flussi|la funzione che salva prodotto e varianti in una scrittura sola esiste nel database ma non la chiama nessuno, e le prove la impediscono": [
+  {
+   "onda": 1,
+   "id": "R02-011",
+   "esito": "serve_file_altrui",
+   "nota": "La parte della pagina del negozio porta una scelta (dove resta la traccia, che la 709 non scrive): se Nicola preferisce, la voce può diventare scelta_di_nicola solo per quel pezzo."
+  },
+  {
+   "onda": 2,
+   "id": "R02-011",
+   "esito": "parziale",
+   "pacchetto": "B-ai-catalogo",
+   "commit": "9ac6d720d, 0ad32ab8f",
+   "cosa_resta": "Pagina di modifica del negozio (app/seller/products/[id]/edit/page.tsx) ancora in due passi (PATCH /api/seller/products/:id + saveProductVariants dal browser, con rientro R16-004). Non fatto: chiamare la funzione dal browser salterebbe la traccia che scrive la rotta PATCH (origine 'venditore-modulo', campiDallAi, prima/dopo). Proposta che la conserva: la PATCH del venditore riceve anche varianti e scorteViste e chiama salva_prodotto_e_varianti col client di chi chiama dentro salvaProdottoTracciato, poi scrive la traccia come oggi; ripiego ai due passi su PGRST202. Ostacolo visto: la lista colonne ammesse della funzione (709) non ha tipo, durata_minuti, dove_servizio (999g) -> un servizio salvato con varianti cadrebbe con colonna_non_ammessa finche' una migrazione non la aggiorna.",
+   "domanda": "Pagina di modifica del negozio: la traccia del salvataggio resta nella rotta PATCH del venditore (che chiamerebbe la funzione lato server, proposta sopra), oppure va spostata altrove (es. nel database)? E le modifiche alle varianti dal modulo vanno anche loro nella traccia?"
+  }
+ ],
+ "api-backend|la funzione che muore fra l'ordine e gli articoli lascia la merce riservata senza nessuno che la liberi": [
+  {
+   "onda": 1,
+   "id": "R03-001",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: tetto di questa sessione (25 $). La regia ha deciso di riprenderla nel giro dopo. Indizio del 26/11: reserve_stock parte prima di orders.insert e di order_items, e il ripristino legge solo order_items; senza migrazioni (una riserva scritta) è probabile solo un parziale."
+  }
+ ],
+ "api-backend|se l'email «nuovo ordine» al negozio non parte, nessuno se ne accorge e nessuno la rimanda": [
+  {
+   "onda": 1,
+   "id": "R03-002",
+   "esito": "parziale",
+   "nota": "lib/stripe/webhook/fascia-al-pagamento.ts:168 e lib/stripe/webhook/giftcard.ts:174/181 non vanno in coda: il destinatario può non avere un account, ed email_queue vuole user_id NOT NULL (lì resta l'avviso agli amministratori). Il giro send-emails gira solo con LAVORI_A_ORARIO=accesi (lib/cron/fermo-dei-lavori.ts): lo decide Nicola."
+  },
+  {
+   "onda": 2,
+   "id": "R03-002",
+   "esito": "serve_nicola",
+   "pacchetto": "C1-backend-cron",
+   "commit": "d359042dad88c435c5e17ab74720aac65b9cc774",
+   "cosa_resta": "«Nuovo ordine» al negozio (carta e contanti) va in coda dall'onda 1 (65a9208d, de496d2a). Qui sono entrati in coda anche l'avviso del rimborso automatico senza ordine e l'email del buono a chi l'ha comprato (solo se l'indirizzo è quello dell'account). Restano: (1) il destinatario del buono regalo, che può non avere un account: email_queue.user_id è NOT NULL, servirebbe una colonna per l'indirizzo e il giro send-emails che la legga (migrazione + codice), non fatto; per lui resta l'avviso agli amministratori. (2) La coda la svuota il giro send-emails, che dal calendario di Vercel gira solo con LAVORI_A_ORARIO=accesi (lib/cron/fermo-dei-lavori.ts): finché il fermo è acceso nessuno rimanda niente in automatico.",
+   "domanda": "Nicola: quando metti LAVORI_A_ORARIO=accesi su Vercel (Production)? Finché resta spento, le email rimesse in coda (Nuovo ordine, conferme, rimborsi) non le rimanda nessuno da solo: parte solo una chiamata a mano con ?a_mano=1. Vuoi anche che l'email del buono al destinatario senza account entri in coda (serve una migrazione su email_queue)?"
+  }
+ ],
+ "deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma": [
+  {
+   "onda": 1,
+   "id": "R03-003",
+   "esito": "parziale",
+   "nota": "Per Nicola, su Vercel → Production: creare RESEND_API_KEY (Sensitive), RESEND_FROM (mittente del dominio verificato su Resend) e SUPPORT_EMAIL (una casella letta davvero). Poi ripubblicare e fare un ordine di prova, controllando che arrivino l'email «Nuovo ordine» al negozio e la conferma al cliente."
+  }
+ ],
+ "pagamenti-stripe|dopo un guasto, chiudere il reso con i passi normali registra due volte lo stesso rimborso, e al negozio la sua parte viene tolta due volte": [
+  {
+   "onda": 1,
+   "id": "R03-004",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: tetto di questa sessione (25 $). La regia ha deciso di riprenderla nel giro dopo. Il 26/11 il tentativo in refundOrder è stato tolto: tre varianti peggiori della base (ripresa fra segno e credito oltre metà ordine, rimborso pieno con «importo rimborso non valido», seconda chiamata con la stessa chiave dopo il segno). Vanno usate come prove."
+  }
+ ],
+ "pagamenti-stripe|rimborso parziale mentre il bonifico stripe al negozio è in partenza (processing): la quota risulta ripresa ma non rientra mai": [
+  {
+   "onda": 1,
+   "id": "R03-007",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: dopo le smentite S1/S2 la spesa era 15,03 $, sopra la soglia di 14 $ concordata con la regia per aprire L3/L4; al 70% (17,5 $) non si aprono lotti nuovi. Da riassegnare."
+  }
+ ],
+ "pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio": [
+  {
+   "onda": 1,
+   "id": "R03-008",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: dopo le smentite S1/S2 la spesa era 15,03 $, sopra la soglia di 14 $ concordata con la regia per aprire L3/L4; al 70% (17,5 $) non si aprono lotti nuovi. Da riassegnare. Da guardare insieme: il difetto nuovo sull avviso «togli X € dal prossimo bonifico» per gli ordini HELD dopo la 916 (nuovi_difetti_visti) e lo stato PAID_MANUALLY sovrascritto da REFUNDED."
+  }
+ ],
+ "pagamenti-stripe|un rimborso dopo il bonifico a mano al negozio fa sparire i soldi da recuperare": [
+  {
+   "onda": 1,
+   "id": "R03-009",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: dopo le smentite S1/S2 la spesa era 15,03 $, sopra la soglia di 14 $ concordata con la regia per aprire L3/L4; al 70% (17,5 $) non si aprono lotti nuovi. Da riassegnare. Stesso meccanismo della voce sorella sul rimborso dopo il bonifico del lunedì (lib/stripe/payout.ts:1186): vanno lavorate insieme, come approvato dalla regia."
+  }
+ ],
+ "pagamenti-stripe|se il cliente viene rimborsato prima che il suo ordine nasca, l'ordine nasce lo stesso come pagato e il negozio viene pagato": [
+  {
+   "onda": 1,
+   "id": "R03-010",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: tetto di questa sessione (25 $). La regia ha deciso di riprenderla nel giro dopo. Resta la finestra del carrello già pagato a metà, descritta nella nota del 26/11."
+  }
+ ],
+ "api-backend|cancellazione utente e annullo ordine dell'amministrazione rispondono 500 senza scrivere nel registro": [
+  {
+   "onda": 1,
+   "id": "R03-011",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la regia non ha approvato il lotto dei minori (L5) in questa sessione, per la spesa. Da riassegnare."
+  }
+ ],
+ "api-backend|il tetto della notte lascia indietro gli account nell'ordine della rpc, non dal più vecchio: chi è già oltre il mese può essere rimandato ogni notte, senza avviso del termine": [
+  {
+   "onda": 1,
+   "id": "R03-012",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la regia non ha approvato il lotto dei minori (L5) in questa sessione, per la spesa. Da riassegnare."
+  }
+ ],
+ "api-backend|il tetto di tempo della notte non è rigido: l'ultimo account preso può sforare, e la cancellazione di un account non ha un limite di tempo suo": [
+  {
+   "onda": 1,
+   "id": "R03-013",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la regia non ha approvato il lotto dei minori (L5) in questa sessione, per la spesa. Da riassegnare."
+  }
+ ],
+ "api-backend|un account preso poco prima del tetto del ciclo non ha un tempo suo": [
+  {
+   "onda": 1,
+   "id": "R03-014",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la regia non ha approvato il lotto dei minori (L5) in questa sessione, per la spesa. Da riassegnare."
+  }
+ ],
+ "api-backend|il giro delle notifiche push può mandare due volte se due giri si sovrappongono (ritentativo di vercel o chiamata a mano)": [
+  {
+   "onda": 1,
+   "id": "R03-015",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la regia non ha approvato il lotto dei minori (L5) in questa sessione, per la spesa. Da riassegnare."
+  }
+ ],
+ "api-backend|le notifiche push partono due volte se due giri del cron si sovrappongono: la presa in carico non è atomica": [
+  {
+   "onda": 1,
+   "id": "R03-016",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la regia non ha approvato il lotto dei minori (L5) in questa sessione, per la spesa. Da riassegnare."
+  }
+ ],
+ "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane": [
+  {
+   "onda": 1,
+   "id": "R04-001",
+   "esito": "parziale",
+   "nota": "(1) Un pane salvato sulla sola radice «Alimentari» (sottocategoria facoltativa nel modulo prodotto), senza spunta e senza conservazione «Frigorifero», resta recedibile: nessun dato lo distingue dalla dispensa. Serve la sottocategoria obbligatoria in components/seller/ProductForm.tsx (non mio). (2) La regola si appoggia agli slug delle categorie: se dal pannello si cambia lo slug di «panificio», si spegne. (3) Collaudo V1: nella pagina due risposte fuori ordine si sovrascrivono (app/orders/[id]/return/page.tsx:121-136: un solo esitoRipensamento invece di uno per riga). Ordine misto: miele → «Ho cambiato idea» → pane; se la risposta del miele arriva dopo quella del pane, il motivo si riaccende e non si richiede più. L'invio lo rifiuta comunque (400): il danno resta nella pagina. Cura: tenere gli esiti per chiave (un oggetto {chiave: rifiuto}) invece di un esito solo. (4) Collaudo V1: la rotta riconosce solo «frigorifero» esatto (app/api/returns/create/route.ts:73); «In frigorifero», «Frigo» o la chiave «Conservazione» con la maiuscola passano (201), e il caricamento da file accetta testo libero (lib/products/righe-dal-file.ts:82). Cura: /frigo/i sul valore e chiave cercata senza badare alle maiuscole. (5) «Altro» su un pane con la nota «ho cambiato idea» passa (201). Il giro di correzione non l'ho fatto: la spesa era già oltre il 70% del limite."
+  },
+  {
+   "onda": 2,
+   "id": "R04-001",
+   "esito": "parziale",
+   "pacchetto": "D-frontend",
+   "commit": "6f82dffc0",
+   "cosa_resta": "(a) La regola dei freschi resta appoggiata agli slug delle categorie (panificio, salumeria…): cambiare lo slug dal pannello la spegne (vale anche per la guardia degli allergeni, che però lo slug lo blocca nel database: migrazione 363). (b) La sottocategoria obbligatoria vale solo nel modulo prodotto in creazione: caricamento da file, proposte AI e nuovo prodotto dell'amministratore possono ancora salvare un pane sulla sola radice «Alimentari». (c) «Altro» non si rifiuta: il reso nasce con la nota per il negozio. (d) Se la domanda GET della pagina cade, per quella riga non si richiede (decide l'invio, come prima). La prova comune tests/unit/riparazione-r07-reso-pane.test.tsx sulla base è già verde.",
+   "domanda": "«Altro» su un prodotto escluso dal recesso: oggi il reso nasce e il negozio legge «Prodotto escluso dal recesso: se il cliente ci ha solo ripensato, il reso non è dovuto». Va invece rifiutato quando la nota parla di ripensamento (col rischio di rifiutare un difetto vero descritto male)? E «Freezer» resta fuori dai freschi (domanda già aperta dall'onda 1)?"
+  }
+ ],
+ "frontend-ux|cancellare una categoria con l'obbligo degli allergeni dà un errore generico invece del motivo del database": [
+  {
+   "onda": 1,
+   "id": "R04-004",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la spesa di R04 era già oltre il 70% del limite (21,56 $ su 25 alle 02:19) dopo i tre gravi e i loro revisori. Va riassegnata in un'onda dopo."
+  }
+ ],
+ "frontend-ux|i link ai documenti del fattorino scadono dopo 2 minuti a pannello aperto": [
+  {
+   "onda": 1,
+   "id": "R04-005",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la spesa di R04 era già oltre il 70% del limite (21,56 $ su 25 alle 02:19) dopo i tre gravi e i loro revisori. Va riassegnata in un'onda dopo. Nota del 26/11: i link si rileggono quando la scheda torna in primo piano, ma restando sul pannello scadono comunque."
+  }
+ ],
+ "frontend-ux|le pagine di prodotti, negozi e categorie che non esistono rispondono «tutto ok» invece di «non trovato»": [
+  {
+   "onda": 1,
+   "id": "R04-006",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la spesa di R04 era già oltre il 70% del limite (21,56 $ su 25 alle 02:19) dopo i tre gravi e i loro revisori. Va riassegnata in un'onda dopo. Nota del 26/11: ancora vero (app/loading.tsx, app/product/[id]/layout.tsx:164-167)."
+  },
+  {
+   "onda": 2,
+   "id": "R04-006",
+   "esito": "serve_nicola",
+   "pacchetto": "D-frontend",
+   "commit": "",
+   "cosa_resta": "Tutto: nessuna modifica fatta. Se Nicola sceglie la 404 vera: togliere app/loading.tsx e app/store/loading.tsx (restano gli scheletri di app/product/[id]/loading.tsx e app/store/[id]/loading.tsx, che stanno dentro i gusci e non bloccano la 404) e aggiornare le due prove comuni qui sopra.",
+   "domanda": "Per avere la 404 vera su prodotti, negozi e categorie che non esistono vanno tolte le due attese generali (app/loading.tsx, app/store/loading.tsx). In cambio, cliccando un prodotto, un negozio o una pagina senza attesa propria, la pagina di prima resta ferma finché il server non ha letto la riga (nessuna barra «Stiamo caricando…» né scheletro del negozio in quell'attimo). Oggi la pagina inesistente risponde 200 e disegna «non trovato» dopo. Togliamo le attese (404 vera) o le teniamo?"
+  }
+ ],
+ "frontend-ux|dopo la conferma della newsletter il sito porta in home con ?newsletter=confermata, ma nessuna pagina legge quel parametro: chi conferma non vede nessun esito": [
+  {
+   "onda": 1,
+   "id": "R04-007",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la spesa di R04 era già oltre il 70% del limite (21,56 $ su 25 alle 02:19) dopo i tre gravi e i loro revisori. Va riassegnata in un'onda dopo."
+  }
+ ],
+ "frontend-ux|mancano «finito per oggi» e «chiuso fino al…», promessi ai negozi della prima ondata": [
+  {
+   "onda": 1,
+   "id": "R04-008",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la spesa di R04 era già oltre il 70% del limite (21,56 $ su 25 alle 02:19) dopo i tre gravi e i loro revisori. Va riassegnata in un'onda dopo. Nota del 26/11: proposta senza migrazione, cioè i due segni dentro il JSON store_hours; servono anche app/seller/profile/page.tsx e il freno della cassa, che non sono di R04."
+  },
+  {
+   "onda": 2,
+   "id": "R04-008",
+   "esito": "serve_nicola",
+   "pacchetto": "D-frontend",
+   "commit": "",
+   "cosa_resta": "Tutto: non l'ho rimesso perché è stato tolto apposta e tocca il freno della cassa, la veloce in attesa e la pagina del profilo del negozio.",
+   "domanda": "«Finito per oggi» e «Chiuso fino al…» erano stati fatti (R26-012) e poi annullati il 26/11 alle 23:15 senza motivo scritto. Li rimettiamo? Se sì: (a) i due segni dentro il JSON degli orari (store_hours), senza migrazione, come proposto; (b) una veloce già in attesa quando il negozio preme «finito per oggi» scade subito, o ha ancora i 20 minuti del freno contati dalla pressione (domanda R11-008)?"
+  }
+ ],
+ "frontend-ux|altri percorsi di facebook non elencati possono essere salvati come nome del profilo": [
+  {
+   "onda": 1,
+   "id": "R04-011",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la spesa di R04 era già oltre il 70% del limite (21,56 $ su 25 alle 02:19) dopo i tre gravi e i loro revisori. Va riassegnata in un'onda dopo. Nota del 26/11: parziale, perché un percorso sconosciuto di una sola parola resta indistinguibile da un nome vero."
+  },
+  {
+   "onda": 2,
+   "id": "R04-011",
+   "esito": "parziale",
+   "pacchetto": "D-frontend",
+   "commit": "e661210f6",
+   "cosa_resta": "Un percorso di una parola che l'elenco non conosce e senza coda resta indistinguibile da un nome vero: è il limite della forma del link (la regola dei 5 caratteri di Facebook non vale per i nomi storici come «cnn», e fermerebbe pagine vere).",
+   "domanda": ""
+  }
+ ],
+ "frontend-ux|orari passati alla cassa e 409 della rotta contanti: le prove cercano parole nel sorgente, non fanno girare pagina e rotta": [
+  {
+   "onda": 1,
+   "id": "R04-012",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la spesa di R04 era già oltre il 70% del limite (21,56 $ su 25 alle 02:19) dopo i tre gravi e i loro revisori. Va riassegnata in un'onda dopo. Nota del 26/11: parziale; le due prove vecchie non sono di R04 e la prova che monta la cassa manca."
+  }
+ ],
+ "performance|le pagine di prodotto, negozio e categoria non usano la cache che dichiarano, e rileggono due volte la stessa riga a ogni visita": [
+  {
+   "onda": 1,
+   "id": "R04-013",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la spesa di R04 era già oltre il 70% del limite (21,56 $ su 25 alle 02:19) dopo i tre gravi e i loro revisori. Va riassegnata in un'onda dopo. Nota del 26/11: resta solo la cache dichiarata che non conta."
+  },
+  {
+   "onda": 2,
+   "id": "R04-013",
+   "esito": "serve_nicola",
+   "pacchetto": "D-frontend",
+   "commit": "a730d4af2",
+   "cosa_resta": "Le dichiarazioni ora dicono il vero; il guadagno di velocità di una cache vera delle letture (come la home con unstable_cache) non c'è: è una scelta.",
+   "domanda": "Vuoi una cache vera delle letture di scheda prodotto e categoria (come la home, 60 secondi), sapendo che prezzo, sconto e disponibilità mostrati possono essere vecchi fino a quel tempo (la cassa e le rotte ricontrollano)? O le pagine restano costruite a ogni visita?"
+  }
+ ],
+ "qa-flussi|il nome del negozio nel pannello admin non ha il tetto di 80 caratteri: oltre, il database lo rifiuta col messaggio generico": [
+  {
+   "onda": 1,
+   "id": "R04-014",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la spesa di R04 era già oltre il 70% del limite (21,56 $ su 25 alle 02:19) dopo i tre gravi e i loro revisori. Va riassegnata in un'onda dopo. Nota del 26/11: ancora vero (app/admin/users/page.tsx:1023)."
+  }
+ ],
+ "qa-flussi|l'elenco utenti e l'esportazione csv perdono le email oltre le prime mille righe": [
+  {
+   "onda": 1,
+   "id": "R04-015",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la spesa di R04 era già oltre il 70% del limite (21,56 $ su 25 alle 02:19) dopo i tre gravi e i loro revisori. Va riassegnata in un'onda dopo."
+  }
+ ],
+ "qa-flussi|se le email non arrivano, l'elenco dei più recenti le mostra vuote senza una riga che lo dica": [
+  {
+   "onda": 1,
+   "id": "R04-016",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: la spesa di R04 era già oltre il 70% del limite (21,56 $ su 25 alle 02:19) dopo i tre gravi e i loro revisori. Va riassegnata in un'onda dopo. Nota del 26/11: R08 l'aveva dato per riparato, il collaudo l'ha detto parziale."
+  }
+ ],
+ "pagamenti-stripe|i contanti vecchi ancora da versare spariscono dal pannello dei bonifici quando gli ordini consegnati superano mille": [
+  {
+   "onda": 1,
+   "id": "R05-001",
+   "esito": "parziale",
+   "nota": "collaudo K03: parziale"
+  }
+ ],
+ "pagamenti-stripe|il pannello dei bonifici non dice a nicola quanto versare a ogni negozio il lunedì": [
+  {
+   "onda": 1,
+   "id": "R05-002",
+   "esito": "parziale",
+   "nota": "Se il giorno d inizio dei contanti pagati da Stripe non si legge, la pagina torna a contarli «Da versare» (app/admin/payouts/page.tsx:507-510, inizioStripe = daStripe.isSuccess ? data : null). Casi provati dal revisore: (A) rotta in errore con PAGAMENTI_CONTANTI_DA_STRIPE_DAL=2026-11-16: il tasto chiama segna_bonifico_manuale con anche gli ordini dal 16 e p_importo_cents 4000 invece di 1000, solo con un avviso rosso; lo stesso, senza avviso, mentre la lettura è in corso o ripete (circa 2 s con retry 1); (B) prima lettura buona, rilettura caduta: React Query tiene il dato ma isSuccess è false e «Da versare lunedì» passa da 10,00 a 40,00 €. La 916 non lo ferma (guarda solo lo stato dell ordine). Cura da fare in page.tsx: usare daStripe.data anche quando la rilettura cade, e finché non c è nessun dato (in lettura o in errore) trattare come lettura caduta i contanti HELD (niente tasto «Bonifico fatto» per quei negozi), come la regola già scritta per resi e reclami; aggiornare il caso di tests/unit/riparazione-r05-bonifici-del-lunedi.test.tsx:330-338, che oggi si aspetta 40,00 con la lettura caduta. Minore: la rotta chiama inizioContantiDaStripe() a ogni richiesta e con la variabile vuota scrive un logger.warn ogni 60 s per scheda aperta. Non fatto per la soglia di spesa della sessione."
+  }
+ ],
+ "pagamenti-stripe|il bonifico di rimborso al cliente non si può segnare come fatto, e nessuno controlla la scadenza dei 14 giorni": [
+  {
+   "onda": 1,
+   "id": "R05-004",
+   "esito": "parziale",
+   "nota": "(1) Nicola applica migrations/910_il_bonifico_di_rimborso_si_segna_fatto.sql. Finché non c è, la pagina dice «Non riesco a leggere i bonifici» e il pezzo del cron (serve_file_altrui) non va messo. (2) Dopo le due prove comuni cambiate (serve_file_altrui), in lib/rimborsi/bonifici-da-fare.ts, funzione avvisoDelBonificoDaFare: togliere dalla frase della causale il pezzo « Questo avviso arriva a ogni amministratore: prima di pagare cerca questa causale nei movimenti del conto. Se c è, è già pagato.» (resta «Nella causale del bonifico scrivi «${causale}».»), cambiare link: /admin/orders in link: PAGINA_DEI_BONIFICI e togliere il commento del 26/11 alle righe 187-190; solo con la 910 applicata, sennò resta senza guardia contro il doppio pagamento. (3) Partenza del termine dei reclami, se Nicola dice sì (domanda): nell onda delle migrazioni, questo SQL esatto:\nCREATE OR REPLACE FUNCTION public.admin_bonifici_rimborso()\nRETURNS TABLE (\n  order_id uuid,\n  chiave text,\n  centesimi integer,\n  cliente_nome text,\n  cliente_email text,\n  chiesto_il timestamptz,\n  stato text,\n  fatto_da_nome text,\n  fatto_il timestamptz,\n  respinto_da_nome text,\n  respinto_il timestamptz\n)\nLANGUAGE plpgsql\nSTABLE\nSECURITY DEFINER\nSET search_path TO 'public'\nAS $function$\nBEGIN\n  IF NOT (public.is_admin() OR coalesce((SELECT auth.jwt() ->> 'role'), '') = 'service_role') THEN\n    RAISE EXCEPTION 'bonifici di rimborso: riservato agli amministratori' USING ERRCODE = '42501';\n  END IF;\n\n  RETURN QUERY\n    SELECT o.id,\n           m[2],\n           m[1]::int,\n           coalesce(nullif(btrim(p.full_name), ''), nullif(btrim(o.delivery_full_name), '')),\n           u.email::text,\n           coalesce(r.created_at, d.created_at),\n           coalesce(b.stato, 'DA_FARE'),\n           pf.full_name,\n           b.fatto_il,\n           pr.full_name,\n           b.respinto_il\n      FROM public.orders o\n      CROSS JOIN LATERAL regexp_split_to_table(o.stripe_refund_id, ',') AS s(segno)\n      CROSS JOIN LATERAL regexp_match(btrim(s.segno), '^bonifico:([0-9]+):(.+)$') AS m\n      LEFT JOIN private.bonifici_rimborso b ON b.chiave = m[2] AND b.order_id = o.id\n      LEFT JOIN public.returns r ON m[2] = 'return_' || r.id::text AND r.order_id = o.id\n      LEFT JOIN public.disputes d ON m[2] = 'dispute_' || d.id::text AND d.order_id = o.id\n      LEFT JOIN public.profiles p ON p.id = o.user_id\n      LEFT JOIN auth.users u ON u.id = o.user_id\n      LEFT JOIN public.profiles pf ON pf.id = b.fatto_da\n      LEFT JOIN public.profiles pr ON pr.id = b.respinto_da\n     WHERE o.stripe_refund_id LIKE '%bonifico:%'\n       AND length(m[1]) <= 9;\nEND;\n$function$;\n\nFino ad allora i bonifici dei reclami hanno il «termine sconosciuto»: stanno in evidenza sulla pagina, ma nessun allarme li guarda."
+  }
+ ],
+ "pagamenti-stripe|il freno del conto stripe di prova vale solo sulle anteprime di vercel, e il suo errore arriva al negoziante come errore generico": [
+  {
+   "onda": 1,
+   "id": "R05-009",
+   "esito": "non_fatto",
+   "nota": "Lotto L6 non aperto: dopo L5 la spesa della sessione era arrivata al 70% del limite (17 $ su 25), e la regola della campagna vieta lotti nuovi oltre quella soglia. Da riassegnare."
+  }
+ ],
+ "pagamenti-stripe|una contestazione che arriva prima che l'ordine nasca (carrello ancora in attesa) esce in silenzio": [
+  {
+   "onda": 1,
+   "id": "R05-010",
+   "esito": "non_fatto",
+   "nota": "Lotto L6 non aperto: dopo L5 la spesa della sessione era arrivata al 70% del limite (17 $ su 25), e la regola della campagna vieta lotti nuovi oltre quella soglia. Da riassegnare."
+  }
+ ],
+ "pagamenti-stripe|una contestazione che arriva senza ordini con il carrello ancora aperto viene lavorata in silenzio": [
+  {
+   "onda": 1,
+   "id": "R05-011",
+   "esito": "non_fatto",
+   "nota": "Lotto L6 non aperto: dopo L5 la spesa della sessione era arrivata al 70% del limite (17 $ su 25), e la regola della campagna vieta lotti nuovi oltre quella soglia. Da riassegnare."
+  }
+ ],
+ "stati-ui|la descrizione proposta nella chat assistenza arriva intera ma su una riga sola": [
+  {
+   "onda": 1,
+   "id": "R05-013",
+   "esito": "non_fatto",
+   "nota": "Lotto L6 non aperto: dopo L5 la spesa della sessione era arrivata al 70% del limite (17 $ su 25), e la regola della campagna vieta lotti nuovi oltre quella soglia. Da riassegnare."
+  }
+ ],
+ "qa-flussi|un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai": [
+  {
+   "onda": 1,
+   "id": "R06-001",
+   "esito": "parziale",
+   "nota": "Manca la scadenza automatica dell'ordine ACCEPTED dopo la fascia: annullo con rimborso come per il NEW, oppure passaggio all'amministrazione. È una scelta di Nicola: nel codice della base non c'è una costante né un commento che la decida, e app/api/cron/expire-stale-orders/route.ts:165 e :247 guarda ancora solo NEW. Resta anche il punto debole segnato il 16/11: con una fascia, l'allarme suona alla fine della fascia e non all'ultimo ritiro utile, perché abbiamo seguito la soglia scritta nel fix del registro. Punto debole visto dal revisore: la lettura prende gli ultimi 50 ACCEPTED per accepted_at decrescente (app/api/cron/operational-alerts/route.ts:381-382); con più di 50 accettati ancora in fascia (i «Domani») quelli scaduti più vecchi restano fuori. La «regola generale» del fix (ogni stato non finale ha un tempo massimo) è coperta solo come allarme: l'ultimo caso della prova fa suonare un ordine fermo da 3 giorni in ogni stato non finale dell'elenco; un tempo massimo con scadenza per ogni stato resta legato alla scelta di Nicola."
+  },
+  {
+   "onda": 2,
+   "id": "R06-001",
+   "esito": "parziale",
+   "pacchetto": "E2-ordini-consegne",
+   "commit": "6c533ccb8",
+   "cosa_resta": "Fatto: l'allarme ACCETTATO_MAI_PRONTO legge gli accettati a pagine (50 per pagina, fino a 1000): anche oltre i primi cinquanta la fascia finita fa suonare l'allarme. Resta (scelta di Nicola): la scadenza automatica dell'accettato mai pronto. Inoltre l'allarme suona alla fine della fascia, non all'ultimo ritiro utile.",
+   "domanda": "Un ordine accettato e mai segnato «Pronto» dopo la fine della fascia (o dopo 2 ore se manca la fascia) va annullato da solo con rimborso, come il NEW, o resta fermo con l'allarme finché decide l'amministrazione? E con quale margine dopo la fascia?"
+  }
+ ],
+ "qa-flussi|la posizione del negozio può finire lontano da piacenza, o restare quella vecchia, e il modulo la salva lo stesso": [
+  {
+   "onda": 1,
+   "id": "R06-002",
+   "esito": "parziale",
+   "nota": "Il profilo scrive store_lat e store_lng direttamente dal browser: il controllo sta solo nel browser (app/seller/profile/page.tsx:73). Serve una guardia nel database, ma in quest'onda niente migrazioni. SQL da mettere nell'onda delle migrazioni: create or replace function public.posizione_negozio_in_area() returns trigger language plpgsql set search_path = public as $$ begin if new.store_lat is not null and new.store_lng is not null and (tg_op = 'INSERT' or new.store_lat is distinct from old.store_lat or new.store_lng is distinct from old.store_lng) and not (new.store_lat between 44.93 and 45.15 and new.store_lng between 9.55 and 9.85) then raise exception 'posizione del negozio fuori da Piacenza e dintorni' using errcode = '23514'; end if; return new; end $$; create trigger profiles_posizione_negozio_in_area before insert or update of store_lat, store_lng on public.profiles for each row execute function public.posizione_negozio_in_area(); I numeri sono quelli di AREA_SERVITA (lib/ordini/zona-di-consegna.ts:88) e vanno allineati se Nicola sceglie un raggio. Il resto della voce c'era già sulla base 2ba05a7: testo cambiato rimette confermata=false, Cerca/GPS/tocco fuori area non confermano, la rotta delle mappe cerca nel riquadro, apply rifiuta fuori area (apply/route.ts:191). Il revisore ha smentito in parte la correzione: components/StoreLocationPicker.tsx:180 prende per città qualunque lettera dopo l'ultima virgola (/\\p{L}/u), quindi «Via Roma, 12/B», «Via Roma, 12 bis» e «Via Roma 12, int. 3» restano «…, Italia» senza Piacenza e possono ancora confermare la via omonima di un altro comune dentro il riquadro. Va stretta la regola (per esempio: la coda è una città solo se non comincia con un numero e non è «bis», «int.», «scala»), con quei tre casi nella prova. Non corretto per il limite di spesa."
+  },
+  {
+   "onda": 2,
+   "id": "R06-002",
+   "esito": "parziale",
+   "pacchetto": "E2-ordini-consegne",
+   "commit": "06bc548c5",
+   "cosa_resta": "Fatto: guardia nel database (trigger su store_lat/store_lng, riquadro AREA_SERVITA, errore 23514, NULL ammesso, righe vecchie non toccate), frase leggibile in friendlyError, e il civico dopo la virgola («12/B», «12 bis», «int. 3», «scala B») non conta più come città. Resta: la migrazione va rinumerata e applicata da Nicola, ed è da fare la scelta del raggio.",
+   "domanda": "Il negozio può stare ovunque nel riquadro AREA_SERVITA (negli angoli arriva a ~17,7 km dal centro, Podenzano compreso) o va limitato a un raggio dal centro di Piacenza? Se sì, quale? (Nel caso cambiano insieme la migrazione e AREA_SERVITA; la prova controlla che coincidano.)"
+  }
+ ],
+ "qa-flussi|se il fattorino sparisce senza dichiarare i contanti, l'ordine resta in consegna per sempre e l'amministratore non può chiuderlo": [
+  {
+   "onda": 1,
+   "id": "R06-004",
+   "esito": "parziale",
+   "nota": "1) Nessuna rotta né pulsante chiama chiudiConsegnaDaAmministratore: oggi l'amministratore non può ancora chiudere l'ordine (file altrui, in serve_file_altrui). 2) Nicola deve applicare la migrazione 360 sul database (non codice). 3) PICKED_UP resta escluso per scelta del collaudo del 12/11: lì la consegna si annulla. 4) Il fix prometteva di chiudere con la stessa funzione anche l'ordine con carta, ma la 360 rifiuta tutto ciò che non è in contanti: servirebbe una migrazione nuova, nell'onda delle migrazioni: CREATE OR REPLACE FUNCTION public.admin_chiudi_consegna uguale alla 360, con «IF o.payment_method IS DISTINCT FROM 'cod' THEN … NON_IN_CONTANTI» cambiata in «IF o.payment_method IS DISTINCT FROM 'cod' AND o.payment_status IS DISTINCT FROM 'PAID' THEN …» e «v_incassava := o.cash_confirmed_at IS NULL;» in «v_incassava := o.payment_method = 'cod' AND o.cash_confirmed_at IS NULL;». Prima va provato con le prove SQL l'effetto sul pagamento del fattorino con carta. 5) La pagina Rimesse COD filtra solo DELIVERED (app/admin/cod-remittance/page.tsx:134,147) e non mostra le consegne in contanti ferme in strada: è la seconda lettura descritta in serve_file_altrui. 6) Rischio latente visto dal revisore, oggi non raggiungibile: lib/cassa/registra-incasso.ts:334 guarda solo error.code === '42501', ma anche il guardiano degli ordini (migrations/179:84,95,104,113,132) e altri trigger sollevano 42501; se uno scattasse dentro la 360, l'amministratore leggerebbe «solo un amministratore» senza riga nei log. Meglio distinguere anche il messaggio («permission denied for function»)."
+  }
+ ],
+ "api-backend|doppio tocco sull annullo con la carta: il secondo dice «rimborso fallito» e manda agli amministratori un falso «carrello da sistemare a mano»": [
+  {
+   "onda": 1,
+   "id": "R06-008",
+   "esito": "parziale",
+   "nota": "Il revisore ha lasciato un dubbio: il secondo tocco chiama ricalcolaLaConsegnaDelGiro (lib/ordini/annulla.ts:333) prima del rimborso, e con GIA_ANNULLATO non rimette il carrello. Non è provato che quella scrittura dia gli stessi valori del primo annullo. Sulla base il carrello non veniva rimesso comunque (rimetti trovava la riga cambiata), quindi la correzione non peggiora; ma finché una prova non lo fissa la voce resta parziale."
+  }
+ ],
+ "architettura|sul ramo carta l'annullo non prende il turno prima del rimborso: due annulli da strade diverse possono restituire il credito due volte": [
+  {
+   "onda": 1,
+   "id": "R06-011",
+   "esito": "serve_file_altrui",
+   "nota": "La correzione è scritta e verificata in locale ma non è nel ramo, perché farebbe cadere una prova altrui. Va applicata insieme alla modifica qui sopra: in lib/ordini/annulla.ts, sul ramo carta, prendere il turno con un update condizionato sullo stato prima del giro e del rimborso (consegnati esclusi), passare annullatoDaChiChiama a refundOrder, e nel catch riportare vivo l'ordine se i soldi non sono usciti; prova nuova tests/unit/riparazione-r06-turno-annullo-carta.test.ts (senza il turno cade in 3 casi sul comportamento); nella V6 di tests/unit/il-ricalcolo-dopo-un-annullo-regge-veloce-rimborso-caduto-e-annulli-insieme.test.ts (importa annulla.ts) il gancio passa da 2 a 3 e la divisione da 1600/1500 a 1800/1300, somma sempre 31 €. Con le due modifiche: 81 file, 601 prove verdi, tsc ed eslint puliti. La toppa intera (circa 15 kB) la mando alla regista nel messaggio finale."
+  }
+ ],
+ "architettura|il carrello in contanti si ritrova solo dalla tabella contro il doppio clic: senza quella riga la regola del negozio che rifiuta non scatta e nessuno lo sa": [
+  {
+   "onda": 1,
+   "id": "R06-009",
+   "esito": "non_fatto",
+   "nota": "limite di spesa della sessione (lotto fermato al 75%: regola della regia, tetto duro 23 $)"
+  }
+ ],
+ "frontend-ux|nella scheda ordine del negozio compaiono «il rider sta gestendo la consegna» su un ordine annullato e «il rider incassa» su uno già consegnato": [
+  {
+   "onda": 1,
+   "id": "R06-014",
+   "esito": "non_fatto",
+   "nota": "limite di spesa della sessione (lotto fermato al 75%: regola della regia, tetto duro 23 $)"
+  }
+ ],
+ "api-backend|il cron degli ordini scaduti ricopia la logica di annullo invece di usare annullaerimborsa": [
+  {
+   "onda": 1,
+   "id": "R06-005",
+   "esito": "non_fatto",
+   "nota": "limite di spesa della sessione (lotto fermato al 75%: regola della regia, tetto duro 23 $)"
+  },
+  {
+   "onda": 2,
+   "id": "R06-005",
+   "esito": "parziale",
+   "pacchetto": "E2-ordini-consegne",
+   "commit": "0658358a9, bd57931bd",
+   "cosa_resta": "Fatto il pezzo che costava soldi: la restituzione del credito MyCity è ora una funzione sola (restituisciIlCreditoDellOrdine, tre tentativi idempotenti), usata da annullaERimborsa e dal giro, che prima ci provava una volta sola. Restano copiati nel giro, per scelta: la presa NEW→CANCELED prima del rimborso, con rimessa in coda se Stripe cade; il ripristino della merce; gli avvisi a fine giro (R04-018). annullaERimborsa non sa rimettere in coda né rimandare le email del carrello, e insegnarglielo tocca 23 prove del giro. Va deciso se la riscrittura vale.",
+   "domanda": ""
+  }
+ ],
+ "api-backend|il giro che annulla legge al massimo 100 ordini fermi, senza un ordine: una veloce scaduta può restare fuori dal giro": [
+  {
+   "onda": 1,
+   "id": "R06-006",
+   "esito": "non_fatto",
+   "nota": "limite di spesa della sessione (lotto fermato al 75%: regola della regia, tetto duro 23 $)"
+  }
+ ],
+ "deploy-sre|con molti ordini scaduti nello stesso giro, le email di annullo partono tutte insieme dopo la risposta": [
+  {
+   "onda": 1,
+   "id": "R06-012",
+   "esito": "non_fatto",
+   "nota": "limite di spesa della sessione (lotto fermato al 75%: regola della regia, tetto duro 23 $)"
+  }
+ ],
+ "flussi-conversione|con la carta e il credito mycity, quando il carrello scade tutto nessuna email dice che il credito è tornato": [
+  {
+   "onda": 1,
+   "id": "R06-013",
+   "esito": "non_fatto",
+   "nota": "limite di spesa della sessione (lotto fermato al 75%: regola della regia, tetto duro 23 $)"
+  }
+ ],
+ "immagini-media|le prove di sviluppo seminano 240 foto di prodotto da placehold.co": [
+  {
+   "onda": 1,
+   "id": "R07-002",
+   "esito": "non_fatto",
+   "nota": "Lotto 4 non aperto: al 70% del limite di spesa (17,86 $ su 25 $) la regia ha fermato i lotti nuovi."
+  }
+ ],
+ "layout-responsive|a 320 px col testo al 200% il bollino «zero rischio» della cassa esce ancora di 18 px": [
+  {
+   "onda": 1,
+   "id": "R07-003",
+   "esito": "non_fatto",
+   "nota": "Lotto 4 non aperto: al 70% del limite di spesa (17,86 $ su 25 $) la regia ha fermato i lotti nuovi."
+  }
+ ],
+ "microcopy|alcuni errori di zod restano in inglese: discriminatedunion, multipleof, finite, startswith, datetime": [
+  {
+   "onda": 1,
+   "id": "R07-004",
+   "esito": "non_fatto",
+   "nota": "Lotto 4 non aperto: al 70% del limite di spesa (17,86 $ su 25 $) la regia ha fermato i lotti nuovi."
+  }
+ ],
+ "qa-flussi|il salvataggio di prodotto e varianti non è una scrittura sola: resta una finestra di millisecondi": [
+  {
+   "onda": 1,
+   "id": "R07-005",
+   "esito": "serve_file_altrui",
+   "nota": "Il POST di creazione resta in due passi: la funzione lavora solo su un prodotto che esiste già."
+  },
+  {
+   "onda": 2,
+   "id": "R07-005",
+   "esito": "parziale",
+   "pacchetto": "B-ai-catalogo",
+   "commit": "7abc67775",
+   "cosa_resta": "Il POST di creazione resta in due passi (la funzione lavora su un prodotto esistente). La pagina di modifica del negozio: vedi R02-011 (scelta di Nicola sulla traccia).",
+   "domanda": "Vedi R02-011 (traccia della pagina del negozio)."
+  }
+ ],
+ "qa-flussi|il collegamento del negozio a stripe e il bonifico manuale non hanno nessuna prova": [
+  {
+   "onda": 1,
+   "id": "R07-006",
+   "esito": "parziale",
+   "nota": "Niente nel codice. È una voce di sole prove, quindi la prova rimessa non si può applicare: non c'è una correzione da togliere. Al suo posto ci sono 21 mutanti a mano, tutti rossi, con il metodo approvato dalla regia l'1:17 del 27/11. Resta solo che la regia o Nicola la promuovano a riparato, perché per valida-referto un riparato vuole la rimessa con uscita 0."
+  }
+ ],
+ "qa-flussi|il campanello del sito conta ancora gruppi e aggiornamenti d'ordine di chi li ha spenti": [
+  {
+   "onda": 1,
+   "id": "R07-007",
+   "esito": "non_fatto",
+   "nota": "Lotto 4 non aperto: al 70% del limite di spesa (17,86 $ su 25 $) la regia ha fermato i lotti nuovi."
+  },
+  {
+   "onda": 2,
+   "id": "R07-007",
+   "esito": "serve_nicola",
+   "pacchetto": "F1-qa-notifiche",
+   "commit": "3c009f1fa",
+   "cosa_resta": "Per togliere 'order' dal campanello bisogna prima spostare quegli avvisi in 'system' (codice + grilletti SQL); poi basta una riga in categorieDiNotificheSpente. Non fatto senza la decisione.",
+   "domanda": "Spegnendo «Aggiornamenti ordini», il campanello (e la lista) devono nascondere anche gli avvisi d'ordine, come fa già la push? Se sì, gli avvisi che non sono aggiornamenti d'ordine (abbonamento non pagato, sponsorizzazione, servizi...) vanno prima spostati nella categoria 'system', che non si spegne."
+  }
+ ],
+ "qa-flussi|il campanello del sito e la lista delle notifiche contano ancora le promozioni (e le newsletter) di chi le ha spente": [
+  {
+   "onda": 1,
+   "id": "R07-008",
+   "esito": "non_fatto",
+   "nota": "Lotto 4 non aperto: al 70% del limite di spesa (17,86 $ su 25 $) la regia ha fermato i lotti nuovi."
+  }
+ ],
+ "qa-flussi|la cassa accetta ordini senza limite nella stessa fascia oraria, mentre il tetto deciso è 5": [
+  {
+   "onda": 1,
+   "id": "R07-009",
+   "esito": "parziale",
+   "nota": "Nella base mancano la rotta dei contanti, il numero modificabile dal pannello, la fascia spenta in cassa e il lucchetto: la nota del 26/11 li elenca come ancora da fare. Restano poi le fasce che si sovrappongono con etichette diverse, il cliente con un altro indirizzo, logger.error e la domanda sulle pagine della carta. In lib/quando-arriva.ts servono fasciaNelCalendario(etichetta, sceltaIl) con giornoLocale, fasceSiSovrappongono(a, b) (stesso giorno e daA < aB && daB < aA) ed etichetteCheSiSovrappongono(etichetta)."
+  },
+  {
+   "onda": 2,
+   "id": "R07-009",
+   "esito": "parziale",
+   "pacchetto": "F1-qa-notifiche",
+   "commit": "f058b0aed",
+   "cosa_resta": "La decisione di Nicola sulle pagine della carta (vedi domanda): oggi le pagine Stripe aperte non contano e il webhook non ricontrolla. Non fatti: il numero modificabile dal pannello (ORDINI_PER_FASCIA resta 5, scritto anche nel trigger) e la fascia piena spenta o avvisata in cassa prima del clic (oggi la si scopre dal 409). La migrazione va rinumerata e applicata.",
+   "domanda": "Le pagine della carta ancora da pagare non contano come giri e il webhook non ricontrolla (il trigger nuovo non ferma mai gli ordini 'card', apposta): si contano le pagine Stripe aperte come giri prenotati, o al webhook si rimborsa quando la fascia si è riempita nel frattempo? Al lancio la carta è spenta, quindi oggi non succede."
+  }
+ ],
+ "qa-flussi|l'aiutante attendi() può dire «sospeso per sempre» per un import solo lento, e il permesso permettisospeso vale per l'ultima accendi": [
+  {
+   "onda": 1,
+   "id": "R07-011",
+   "esito": "non_fatto",
+   "nota": "Lotto 4 non aperto per il limite di spesa. Il file tests/unit/aiuti/schermo.ts non è nella lista di R07: l'esito previsto è serve_file_altrui, ma la modifica esatta non è stata scritta."
+  }
+ ],
+ "sicurezza-auth|col captcha acceso su supabase il cambio password fallirebbe sempre, con l'errore letto come «password non corretta»": [
+  {
+   "onda": 1,
+   "id": "R07-012",
+   "esito": "serve_file_altrui",
+   "nota": "La pagina del profilo deve montare il riquadro anti-robot e mandare il gettone."
+  }
+ ],
+ "sicurezza-auth|annullando un ordine già pagato in contanti, chi amministra legge una frase mozzata e un'istruzione che non si può eseguire": [
+  {
+   "onda": 1,
+   "id": "R07-013",
+   "esito": "parziale",
+   "nota": "collaudo K02: parziale"
+  }
+ ],
+ "sicurezza-auth|col captcha acceso su supabase il reinvio della mail di conferma fallirebbe: resend parte senza gettone": [
+  {
+   "onda": 1,
+   "id": "R07-014",
+   "esito": "serve_file_altrui",
+   "nota": "La pagina di verifica dell'email deve avere il riquadro anti-robot e passare il gettone."
+  }
+ ],
+ "sicurezza-auth|senza il gettone anti-robot la pagina dice che il gettone «è stato rigenerato», anche quando il riquadro non si è caricato": [
+  {
+   "onda": 1,
+   "id": "R07-015",
+   "esito": "parziale",
+   "nota": "collaudo K02: parziale"
+  }
+ ],
+ "api-backend|l'annullo dal sito, il rifiuto del negozio e il cliente assente rispondono 500 senza riga nel registro quando l'annullo fallisce": [
+  {
+   "onda": 1,
+   "id": "R08-001",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: lotto 2 (modello piccolo) non partito, perché la spesa era al 69% del limite (13,84 $ su 20 $) dopo il lotto 1 e la sua smentita. Da riassegnare. Nota del piano: il rifiuto del negozio e il cliente assente stanno in rotte non di R08."
+  }
+ ],
+ "api-backend|la pagina d'errore dice «abbiamo registrato il problema», ma un errore nel telefono del cliente non lo registra nessuno": [
+  {
+   "onda": 1,
+   "id": "R08-002",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: lotto 2 non partito, spesa al 69% del limite (13,84 $ su 20 $) dopo il lotto 1. Da riassegnare."
+  }
+ ],
+ "api-backend|la guardia della cancellazione dice un importo gonfiato su una giornata di cassa riaperta": [
+  {
+   "onda": 1,
+   "id": "R08-004",
+   "esito": "non_fatto",
+   "nota": "Lavorata e tolta dal ramo prima del push: la smentita del revisore ha trovato che, contando solo gli ordini AWAITING_REMITTANCE sulla giornata riaperta, un ordine incassato e poi rimborsato per intero (REFUNDED, contanti ancora in tasca al fattorino, che app/admin/cod-remittance/page.tsx con la regola R29-011 chiede ancora) portava la giornata a 0 e la guardia rispondeva «libera», dove prima bloccava: il verso pericoloso. In più la lettura degli ordini non aveva filtro di data né paginazione (tetto di 1000 righe). Un giro di correzione più una nuova smentita non stavano nel limite di spesa (13,84 $ su 20 $ a fine lotto 1). Il diff tolto è in R08, nel blocco note della sessione (cartella tolti/), e la cura giusta è descritta qui. Cura giusta: sulla giornata riaperta sommare gli ordini cod DELIVERED AWAITING_REMITTANCE più i REFUNDED con incasso registrato di quel giorno (eccesso nel dubbio), con la lettura ristretta al fattorino e all'intervallo del giorno di Piacenza; se la lettura cade, il registro come oggi. La frase fissata da chi-aspetta-la-cancellazione-sa-perche-aspetta non cambia."
+  }
+ ],
+ "api-backend|una giornata di cassa riaperta dichiara come «non ancora versati» anche i contanti già versati quel giorno": [
+  {
+   "onda": 1,
+   "id": "R08-005",
+   "esito": "non_fatto",
+   "nota": "Stessa cura e stessa sorte della voce insieme (una sola riga, contantiAncoraDaVersare): tolta dal ramo dopo la smentita, perché la cifra presa solo dagli AWAITING_REMITTANCE perdeva i rimborsati con i contanti ancora in mano e lasciava andare la cancellazione. La cura giusta è scritta sulla voce insieme."
+  }
+ ],
+ "api-backend|un fattorino che incassa contanti dopo aver versato nello stesso giorno può avere contanti nuovi invisibili alla guardia della cancellazione": [
+  {
+   "onda": 1,
+   "id": "R08-006",
+   "esito": "non_fatto",
+   "nota": "Lavorata e tolta dal ramo prima del push: la smentita del revisore ha trovato che la riapertura della giornata (remitted_at: null in aggiornaQuadratura) saltava i REFUNDED e rompeva app/admin/cod-remittance/page.tsx:100-106 e :161, che usa remitted_at come ora dell'ultima rimessa: su una giornata riaperta un ordine rimborsato già versato tornava fra i contanti da chiedere. In più riquadra-casse rifà solo ieri e oggi. Un giro di correzione più una nuova smentita non stavano nel limite di spesa (13,84 $ su 20 $ a fine lotto 1). Il diff tolto è in R08, nel blocco note della sessione (cartella tolti/), e la cura giusta è descritta qui. Cura suggerita, senza toccare il significato di remitted_at: la guardia della cancellazione (lib/account/cancellazione.ts) legge anche, direttamente dagli ordini, i contanti del fattorino ancora in mano (cod DELIVERED AWAITING_REMITTANCE con incasso registrato, più i REFUNDED con incasso dopo l'ultima rimessa), qualunque sia lo stato della riga di cod_reconciliations."
+  }
+ ],
+ "api-backend|la pulizia delle casse abbandonate chiude la rivendicazione anche se il codice non è tornato": [
+  {
+   "onda": 1,
+   "id": "R08-007",
+   "esito": "serve_file_altrui",
+   "nota": ""
+  }
+ ],
+ "api-backend|la rotta delle cancellazioni copia una stringa privata della libreria degli avvisi": [
+  {
+   "onda": 1,
+   "id": "R08-008",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: lotto 2 non partito, spesa al 69% del limite dopo il lotto 1. Da riassegnare. Indizio del 26/11 (R14): la funzione c'è già in lib/privacy/avvisi-a-chi-aspetta.ts, manca farla usare alla rotta del giro notturno (app/api/cron/process-deletions/route.ts), che non è di R08: probabile serve_file_altrui."
+  }
+ ],
+ "api-backend|l'invio subito delle notifiche push prende le righe guardando solo pushed_at, e può correre col giro del cron": [
+  {
+   "onda": 1,
+   "id": "R08-009",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: lotto 2 non partito, spesa al 69% del limite dopo il lotto 1. Da riassegnare. Indizio del 26/11: nessuna migrazione, basta la scrittura condizionata già usata in lib/push/subito.ts."
+  }
+ ],
+ "architettura|le schede degli agenti restano in n8n dopo la cancellazione dell'account": [
+  {
+   "onda": 1,
+   "id": "R08-010",
+   "esito": "non_codice",
+   "nota": "Prima serve Nicola in n8n: nel flusso 14c (webhook venditori-scheda) un'azione «archivia» che riceve {azione:'archivia', email}, toglie l'email dalle righe di «Schede per il venditore» senza cancellarle e risponde {ok:true, archiviate:<quante>}. Una chiamata scritta oggi è stata tolta dal ramo dopo la smentita, perché con l'azione che non esiste (o senza il segreto, adCollegato() falso) fermava la cancellazione di OGNI agente dopo il ② e lo Stripe: account vivo ma mezzo svuotato, notte rossa, CANCELLAZIONE_NON_ESEGUITA dopo 9 giorni e termine di legge (art. 12.3) superato. Quando l'azione c'è: la chiamata (bloccante come Stripe) va in cancellaAccount PRIMA del ②, con una prova di contratto sul nodo n8n vero; e lo scarico dei dati (app/api/account/export/route.ts, non di R08) deve aggiungere schede_agente: await elencoSchede(email in minuscolo) da lib/agenti/n8n.ts."
+  }
+ ],
+ "architettura|se il registro degli invii non si legge, l'allarme dice «non partita, non è un intoppo di una notte» anche alla prima notte e per un'email forse arrivata": [
+  {
+   "onda": 1,
+   "id": "R08-011",
+   "esito": "non_fatto",
+   "nota": "Non lavorata: lotto 2 non partito, spesa al 69% del limite dopo il lotto 1. Da riassegnare."
+  }
+ ],
+ "privacy-legale|il buono regalo manda a stripe nome, email e messaggio privato del destinatario, e lì non si cancellano mai": [
+  {
+   "onda": 1,
+   "id": "R08-012",
+   "esito": "parziale",
+   "nota": "Già nella base (5/11): descrizione generica sulla ricevuta e chiave anti-doppione con un'impronta al posto dell'email (route.ts:80 e :117-122). Resta da togliere nome, email e messaggio dai metadati di Stripe (route.ts:85-92). Servono una tabella nuova (migrazione, vietata in quest'onda) e una modifica al webhook, che non è mio: per questo nessun commit, perché cambiare solo la rotta romperebbe la consegna del codice quando la vendita si riaccende. SQL (migrations/1070_buono_regalo_in_attesa.sql): CREATE TABLE IF NOT EXISTS public.gift_card_in_attesa (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), buyer_id uuid REFERENCES auth.users(id) ON DELETE SET NULL, amount_cents integer NOT NULL CHECK (amount_cents > 0), recipient_name text CHECK (recipient_name IS NULL OR length(recipient_name) <= 120), recipient_email text CHECK (recipient_email IS NULL OR length(recipient_email) <= 200), message text CHECK (message IS NULL OR length(message) <= 500), created_at timestamptz NOT NULL DEFAULT now()); CREATE INDEX IF NOT EXISTS gift_card_in_attesa_buyer_idx ON public.gift_card_in_attesa (buyer_id); ALTER TABLE public.gift_card_in_attesa ENABLE ROW LEVEL SECURITY; REVOKE ALL ON public.gift_card_in_attesa FROM PUBLIC, anon, authenticated; GRANT ALL ON public.gift_card_in_attesa TO service_role; NOTIFY pgrst, 'reload schema'; (da aggiungere anche all'elenco dei permessi della 425, se la sua guardia lo chiede). Dopo la migrazione, tutto insieme: (1) app/api/gift-cards/checkout/route.ts (mio): prima di Stripe inserire la riga col client di servizio e mandare nei metadati solo kind, buyer_id, amount_cents e attesa_id; chiave di riserva giftcard_${user.id}_${attesa.id}. (2) lib/account/cancellazione.ts (mio): in TABELLE_CON_DATI_PERSONALI {tabella:'gift_card_in_attesa', colonna:'buyer_id', azzera:{recipient_name:null, recipient_email:null, message:null}, sopravvive:true}. (3) e (4): i due file altrui elencati. Se qualche sessione di pagamento esiste già (la vendita è spenta, forse nessuna), si svuota con stripe.checkout.sessions.update(id, {metadata:{recipient_name:'',recipient_email:'',message:''}}). Tutto prima di riaccendere BUONI_REGALO_IN_VENDITA (lib/funzioni-al-lancio.ts:46)."
+  }
+ ],
+ "privacy-legale|il campo città della cassa è testo libero": [
+  {
+   "onda": 1,
+   "id": "R09-016",
+   "esito": "scelta_di_nicola",
+   "nota": ""
+  }
+ ],
+ "privacy-legale|prima dell'acquisto la scheda prodotto e il carrello dicono «escluso dal recesso» solo con la spunta, non per il pane escluso per categoria": [
+  {
+   "onda": 1,
+   "id": "R09-015",
+   "esito": "parziale",
+   "nota": "La regola della rotta dei resi non era esportata e la rotta non è mia: l'aiutante ne è una copia fedele. Le copie restano due finché la rotta non importa la regola dall'aiutante. Finché le copie sono due, se divergono le prove restano verdi (il revisore ha tolto una categoria dall'aiutante: verde). Il carrello fa una lettura in più, in serie, prima di scorte e zona (app/cart/page.tsx:331-345)."
+  }
+ ],
+ "architettura|il conto del carrello ha una seconda copia che nessuna pagina usa, e la prova «lo schermo fa lo stesso conto del server» controlla proprio quella": [
+  {
+   "onda": 1,
+   "id": "R09-005",
+   "esito": "parziale",
+   "nota": "Prima le due modifiche in serve_file_altrui, poi si cancella components/checkout/useTotaliCarrello.ts (file di R09, nell'onda dopo). Il controllo della CI sui moduli orfani va in .github/workflows/ci.yml, che non è di R09. Per le due rotte AI serve la decisione di Nicola."
+  }
+ ],
+ "microcopy|in tanti punti l'euro è ancora scritto all'inglese: «€12.50», «€0 – €500+», «€ 2,50»": [
+  {
+   "onda": 1,
+   "id": "R09-012",
+   "esito": "parziale",
+   "nota": "74 righe del grep, in circa 50 file che non sono di R09. Molte sono toFixed su un numero (valori di input, CSV), non un prezzo scritto male."
+  }
+ ],
+ "architettura|anche il freno della veloce trova il carrello in contanti solo dalla riga di cod_checkout_attempts": [
+  {
+   "onda": 1,
+   "id": "R09-007",
+   "esito": "parziale",
+   "nota": "Serve una chiave del carrello sugli ordini, cioè una migrazione (onda delle migrazioni). Poi la rotta dei contanti deve scriverla e il freno deve leggerla quando la riga manca."
+  }
+ ],
+ "architettura|una fascia «domani» inviata alle 23:59 e arrivata alla rotta dopo mezzanotte si giudica sul giorno dopo": [
+  {
+   "onda": 1,
+   "id": "R09-009",
+   "esito": "serve_file_altrui",
+   "nota": ""
+  }
+ ],
+ "architettura|il commento e la prova dicono che la bozza della cassa scade, ma la scadenza è stata tolta": [
+  {
+   "onda": 1,
+   "id": "R09-003",
+   "esito": "serve_file_altrui",
+   "nota": ""
+  }
+ ],
+ "architettura|la frase della zona vive in quattro posti (cassa, spedizioni, rifiuto, tendina della posizione) piu' faq e «vicino a te»: le tiene allineate solo una prova": [
+  {
+   "onda": 1,
+   "id": "R09-004",
+   "esito": "parziale",
+   "nota": "Nei file di R09 resta una copia scritta a mano: components/home-sections/HomeSectionRenderer.tsx:83 («Fino a ${RAGGIO_CONSEGNA_KM} km dal negozio, negli orari di apertura.»), che la prova non vede (cerca solo «fino a» minuscolo e il file non è nel suo elenco): non chiusa per il tetto di spesa della sessione, va nel giro dopo insieme al commento di lib/ordini/zona-di-consegna.ts:4-9, che deve nominare anche HomeSectionRenderer e app/about/page.tsx:32. Fuori da R09: le due copie nei metadati qui sotto e app/about/page.tsx:32 («${RAGGIO_CONSEGNA_KM} km»). app/shipping/page.tsx:137 non è una copia: usa CONFINE_DELLA_ZONA."
+  }
+ ],
+ "navigazione-gerarchia|la larghezza del contenuto cambia tre volte lungo il percorso d'acquisto": [
+  {
+   "onda": 1,
+   "id": "R09-013",
+   "esito": "parziale",
+   "nota": "La vetrina del negozio è ancora a max-w-5xl (costante non di R09); lo scheletro e le pagine d'errore del prodotto e del negozio non hanno max-w-7xl (file non di R09). Gli stati vuoti di carrello e cassa (max-w-2xl) sono stretti di proposito, ma senza px-4 non hanno margine sul telefono: fuori da questa voce."
+  }
+ ],
+ "architettura|la regola che vieta i tipi «qualunque» non è accesa: 46 sono passati, e 40 permessi di saltare il controllo non saltano niente": [
+  {
+   "onda": 1,
+   "id": "R09-001",
+   "esito": "parziale",
+   "nota": "Misurato sulla base con eslint su app components lib. (a) 29 direttive morte in file non di R09: finché ci sono, --report-unused-disable-directives a errore nello script lint renderebbe rosso il lint su file altrui. (b) 36 any a warn in 16 file, nessuno di R09: quando saranno tipizzati si toglie da .eslintrc.json l'override a warn."
+  },
+  {
+   "onda": 2,
+   "id": "R09-001",
+   "esito": "parziale",
+   "pacchetto": "G-architettura",
+   "commit": "ba3f722b1",
+   "cosa_resta": "22 any ad avviso in 8 file (erano 36 in 16): app/api/cron/send-emails/route.ts 10, lib/analytics/sentry-config.ts 6, uno ciascuno in app/orders/[id]/return/page.tsx, lib/analytics/riconcilia-consenso.ts, lib/analytics/server.ts, lib/coupons.ts, lib/email/avviso-messaggio-negozio.ts, lib/ordini/rivendica-il-codice-sconto.ts. Quasi tutti sono la forma del client Supabase passato dalle prove ({ from: (t) => any }): serve un tipo strutturale comune per il lettore, poi l'override si toglie.",
+   "domanda": ""
+  }
+ ],
+ "architettura|la fila per richiesta delle email si appoggia a un file interno di next.js": [
+  {
+   "onda": 1,
+   "id": "R09-006",
+   "esito": "non_fatto",
+   "nota": "Due motivi. (1) La prova esistente tests/unit/riparazione-r09-dopo-la-risposta-una-fila-per-richiesta.test.ts è comune (usa anche lib/logger.ts, di un'altra sessione) e, com'è in 2ba05a74, diventa rossa con la correzione (2 casi su 2): la cambia solo la regista. La modifica che serviva: togliere il vi.mock di next/dist/server/app-render/work-async-storage.external e simulare le due richieste con AsyncResource, stessi due casi e stesse attese (il testo esatto è nel commit d7e3261). (2) Il revisore ha trovato un passo indietro latente in d7e3261: il JSDoc (lib/api/dopo-la-risposta.ts:62) indica after(() => nellaFila(lavoro)); dentro after() Next lega ogni callback al suo contesto, quindi con la chiave di default ogni lavoro apre una fila sua e due lavori della stessa richiesta non stanno più in fila (alla base sì). Oggi nessuno chiama nellaFila da fuori. Quindi d7e3261 NON va applicato così: prima nellaFila deve prendere la chiave quando il lavoro si registra (nel flusso della richiesta), non quando gira dentro after()."
+  }
+ ],
+ "architettura|in home ogni sezione chiede di nuovo alla vetrina lo stesso negozio, e ogni fascia compare un giro di rete più tardi": [
+  {
+   "onda": 1,
+   "id": "R09-008",
+   "esito": "serve_file_altrui",
+   "nota": "L'unione delle domande in volo per lo stesso negozio è già nel file (solo browser). Restano la memoria a tempo tra sezioni che arrivano in momenti diversi (compete ai chiamanti con la cache di React Query: gli 8 casi rossi del 26/11 lo provano) e la memoria per richiesta lato server."
+  }
+ ],
+ "architettura|un altro finto scritto a mano risponde alle letture degli avvisi nelle prove della cancellazione": [
+  {
+   "onda": 1,
+   "id": "R09-010",
+   "esito": "serve_file_altrui",
+   "nota": "La prova non importa e non legge per nome nessun file di R09: nomina '@/lib/api/dopo-la-risposta' solo dentro un vi.mock e importa app/api/account/delete/route, lib/privacy/avvisi-a-chi-aspetta e lib/cron-cancellazioni, nessuno di R09. È comune, quindi non toccata."
+  }
+ ],
+ "frontend-ux|con uno sconto frazionario sotto lo 0,5% il bollino della scheda prodotto mostra «-0%»": [
+  {
+   "onda": 1,
+   "id": "R10-004",
+   "esito": "parziale",
+   "nota": "Nella scheda prodotto (ProductCard.tsx:73) il prezzo barrato resta quando lo scontato arrotondato al centesimo è uguale al prezzo (1,00 € con 0,3%: barrato 1,00 e prezzo 1,00): la cura giusta è mostrare il barrato solo se lo scontato in centesimi è minore del prezzo. Non fatta per il limite di spesa. Lo stesso «-0%» esce in due file altrui (vedi serve_file_altrui)."
+  }
+ ],
+ "coerenza-brand|ombre nere fredde accanto alle ombre calde del brand; il token creato apposta non è usato mai": [
+  {
+   "onda": 1,
+   "id": "R10-001",
+   "esito": "serve_file_altrui",
+   "nota": "Nei file di R10 non resta nessuna ombra fredda (curati dalla base del 26/11). Le occorrenze rimaste sono tutte in file altrui. Corrispondenza usata: shadow-sm→shadow-warm-sm, shadow/shadow-md→shadow-warm, shadow-lg→shadow-warm-lg, shadow-xl/2xl→shadow-warm-xl (su fondo bianco puro valutare shadow-sm-neutral / shadow-card, come dice tailwind.config.ts:186). Comando: grep -rnE \"(^|[^-a-z])(hover:|focus:|group-hover:)?shadow(-sm|-md|-lg|-xl|-2xl)?[ \\\"'`}]\" app components --include=*.tsx | grep -v shadow-sm-neutral"
+  }
+ ],
+ "tipografia|la scala delle dimensioni del testo viene scavalcata circa trecentotrenta volte": [
+  {
+   "onda": 1,
+   "id": "R10-014",
+   "esito": "parziale",
+   "nota": "222 text-[Npx] in app e components. Nei file di R10 ne restano 2 senza gradino: app/orders/[id]/page.tsx:806 (11px), app/orders/page.tsx:326 (sm:text-[32px]). 220 in file altrui (68×13px, 68×11px, 25×10px che hanno il gradino text-2xs, 9×15px, 7×17px, 6×26px, 4×22px, 4×12px, 4×12.5px, 5×14px, 3×18px, 2×24px, 1×30px…). Comando: grep -rnoE \"text-\\[[0-9.]+px\\]\" app components --include=*.tsx. I valori senza gradino chiedono la scelta di Nicola (domande_per_nicola)."
+  },
+  {
+   "onda": 2,
+   "id": "R10-014",
+   "esito": "parziale",
+   "pacchetto": "H-brand-qa",
+   "commit": "5ca1107de",
+   "cosa_resta": "Fatta la parte meccanica: 25×10px→text-2xs, 4×12→text-xs, 5×14→text-sm, 3×18→text-lg, 2×24→text-2xl, 1×30→text-3xl (i gradini di Tailwind portano anche l'interlinea dove non c'è un leading-*). Restano 189 misure senza gradino: 76×11px, 67×13px, 9×15px, 7×17px, 7×32px, 6×26px, 4×22px, 4×12.5px, 3×34px, 2×13.5px, 1×9px, 1×28px, 1×54px, 1×2rem.",
+   "domanda": "Scala del testo: per le misure che non hanno un gradino esatto, quale gradino uso? 11px (76 usi) e 13px (67) stanno fra 10/12 e 12/14; poi 15px (9), 17px (7), 22px (4), 26px (6), 32px (7), 34px (3). Oppure si aggiungono gradini nuovi alla scala?"
+  }
+ ],
+ "coerenza-brand|la scala tipografica è aggirata 330 volte con misure a mano": [
+  {
+   "onda": 1,
+   "id": "R10-002",
+   "esito": "parziale",
+   "nota": "Come la voce gemella: 222 text-[Npx], 2 nei file di R10 senza gradino, 220 in file altrui. Comando: grep -rnoE \"text-\\[[0-9.]+px\\]\" app components --include=*.tsx"
+  },
+  {
+   "onda": 2,
+   "id": "R10-002",
+   "esito": "parziale",
+   "pacchetto": "H-brand-qa",
+   "commit": "5ca1107de",
+   "cosa_resta": "Stesso difetto di R10-014: restano 189 misure senza gradino, serve la scelta di Nicola.",
+   "domanda": "La stessa di R10-014."
+  }
+ ],
+ "flussi-conversione|nel pannello del negozio non c'è un posto dove vedere e approvare le anteprime": [
+  {
+   "onda": 1,
+   "id": "R10-003",
+   "esito": "scelta_di_nicola",
+   "nota": ""
+  }
+ ],
+ "qa-flussi|negli strumenti di prova, il finto usesearchparams crea un oggetto nuovo a ogni giro (in next resta lo stesso): le prove montate non vedono le gare sull indirizzo": [
+  {
+   "onda": 1,
+   "id": "R10-010",
+   "esito": "serve_file_altrui",
+   "nota": "Aiutante comune importato da altre prove, non fra i file di R10."
+  }
+ ],
+ "performance|nel pannello del negozio ogni link della barra laterale, precaricato, fa ripassare il controllo d'accesso con due chiamate a supabase": [
+  {
+   "onda": 1,
+   "id": "R10-005",
+   "esito": "parziale",
+   "nota": "Le voci della barra laterale e il marchio non si precaricano più. Restano col precarico le sotto-voci della barra in components/seller/MenuAccount.tsx:129 (/seller/abbonamento) e :144 (/seller/profile), che partono quando si apre il menu (file altrui, vedi serve_file_altrui). Fuori dalla barra laterale, nello stesso guscio, fanno ancora ripassare il middleware «Pubblica prodotto» (SellerShell.tsx:636-642, barra in alto, su ogni pagina), l'avatar verso /seller/profile (:673) e i link della tendina notifiche (:322, :354): non sono nominati dalla voce e li ho lasciati."
+  }
+ ],
+ "qa-flussi|il testo di un errore vero arriva a sentry senza oscurare email e telefoni": [
+  {
+   "onda": 1,
+   "id": "R10-008",
+   "esito": "parziale",
+   "nota": "Gli errori che non passano dal logger arrivano a Sentry in chiaro (onRequestError instrumentation.ts:26-29, app/**/error.tsx e app/global-error.tsx, unhandledrejection di lib/analytics/sentry.tsx:68, edge): ripulisciEvento non tocca exception.values; si chiude con la modifica in serve_file_altrui. Resta anche l'email codificata in un indirizzo («mario%40x.it»), non curata per non mettere una regola lenta sui testi lunghi. Il collaudo ha trovato anche: falsi positivi nuovi portati dal commit (con il prefisso `[A-Za-z]:` di lib/logger.ts:73 si oscurano campi chiave:valore come «order_id:3331234567», «sku:0012345678», e «305/1000000», «03/1234567»); falsi positivi già presenti («350000000», «Content-Length: 312345678», coordinate lunghe); falsi negativi («0523 / 123456», «333  1234567», «%2B39…», «tel%3A%2B39…», numeri stranieri +41/+44, cifre a tutta larghezza); email che passano («mario%40x.it», «\"mario\"@x.it», «mario@localhost», «mario＠x.it»)."
+  }
+ ],
+ "stati-ui|la modifica prodotto dell'amministratore senza rete si apre con le categorie vuote se non erano in memoria": [
+  {
+   "onda": 1,
+   "id": "R10-012",
+   "esito": "parziale",
+   "nota": "collaudo K02: parziale"
+  }
+ ],
+ "stati-ui|nella pagina di amministrazione del prodotto, quando torna la rete, il caricamento prende il posto del modulo e le modifiche si perdono; senza rete il modulo si apre con 0 taglie": [
+  {
+   "onda": 1,
+   "id": "R10-013",
+   "esito": "non_fatto",
+   "nota": "La cura 169ce728 (il modulo resta montato al ritorno della rete; senza rete «Senza rete… taglie» invece di 0 taglie) è stata ritirata con 9ff70b0f: il collaudo ha trovato «rompe_altro». Una volta aperto il modulo, page.tsx:174 non guardava più error ed erroreVarianti: dopo un 409 (:118-125) con rilettura caduta il modulo ripartiva con scorta e taglie vecchie dicendo «ho riletto il prodotto», mentre prima compariva la pagina «Errore» con Riprova. Una cura nuova deve tenere il modulo montato ma mostrare l'errore della rilettura dopo un 409 (e non dire «ho riletto»). Non rifatta per il limite di spesa (70% superato). Torna il comportamento della base; resta la cura di R10-012 nello stesso file."
+  }
+ ],
+ "qa-flussi|il carrello si riempie di nuovo con la spesa già pagata o già tolta, se si usano due dispositivi o non si torna da stripe": [
+  {
+   "onda": 1,
+   "id": "R10-006",
+   "esito": "serve_file_altrui",
+   "nota": "(1) Con la chiave vecchia (solo un numero) la prima apertura segue la regola di prima e una riga tolta altrove può tornare una volta: curarla vuol dire usare l'orologio di un altro dispositivo, che può cancellare un prodotto aggiunto qui. (2) Se tutti e due i dispositivi sono cambiati dall'ultimo allineamento, fondiCarrelli unisce e la riga tolta torna: servirebbero le righe tolte ricordate, con il rischio di cancellare un prodotto rimesso apposta. Nessuna cura sicura e piccola."
+  },
+  {
+   "onda": 2,
+   "id": "R10-006",
+   "esito": "parziale",
+   "pacchetto": "H-brand-qa",
+   "commit": "47a21203d",
+   "cosa_resta": "Fatta la parte sicura: al primo avviso del pagamento il webhook toglie da user_carts la quantità pagata di ogni riga (scrittura condizionata a updated_at, non lancia mai). Restano i due casi senza una cura piccola e sicura: (1) con la chiave di allineamento vecchia (solo un numero) una riga tolta altrove può tornare una volta; (2) se tutti e due i dispositivi sono cambiati dall'ultimo allineamento, fondiCarrelli unisce e la riga tolta torna. Nessuna pulizia una tantum fatta.",
+   "domanda": "Carrello fra due dispositivi: va bene che una riga tolta altrove possa tornare una volta (chiave vecchia, o tutti e due i dispositivi cambiati)? L'alternativa è una pulizia una tantum dei carrelli salvati, che però può far perdere un prodotto aggiunto da poco."
+  }
+ ],
+ "qa-flussi|una prova dei contanti sostituisce tutti gli orari con «può sempre servire»": [
+  {
+   "onda": 1,
+   "id": "R10-011",
+   "esito": "serve_file_altrui",
+   "nota": "Prova comune (importa file di R03, R07, R09): non toccata. Una copia senza il finto, fuori dal deposito, è 4/4 verde con orologio vero e fisso."
+  }
+ ],
+ "deploy-sre|chat e recensioni del negozio, senza la 181, scrivono un avviso a ogni apertura e non usano il ripiego dei nomi": [
+  {
+   "onda": 1,
+   "id": "R11-001",
+   "esito": "serve_file_altrui",
+   "nota": "Pronta anche una prova mia, non committata perché rossa senza la cura: tests/unit/riparazione-r11-nomi-dei-clienti-ripiego.test.ts (4 casi su conInsegnaDelNegozio/nomiDeiClienti con un client finto: senza la funzione → «Maria Rossi» dagli ordini e «Cliente» per chi non ha ordinato; rpc chiamata 1 volta; con la funzione gli ordini non si leggono; un guasto vero non legge gli ordini). La regista può chiederla; la r09 modificata copre già la chiamata unica. Con la cura, la prima apertura senza la 181 scrive due avvisi una volta sola (quello per pagina di questo file e quello per processo di fetchNomiDeiClienti)."
+  }
+ ],
+ "microcopy|sulla bacheca del fattorino una casella dice ancora «rating» in inglese": [
+  {
+   "onda": 1,
+   "id": "R11-003",
+   "esito": "non_fatto",
+   "nota": "Non fatta: il lotto 2 non è partito. La sessione ha superato il 70% del limite di spesa (14,24 $ su 20 $) durante il lotto 1, e la regia ha detto di non aprire lotti nuovi."
+  }
+ ],
+ "qa-flussi|la prova «la cassa disegna il modulo» non gira in nessun lavoro della ci": [
+  {
+   "onda": 1,
+   "id": "R11-004",
+   "esito": "non_fatto",
+   "nota": "Non fatta: il lotto 2 non è partito. La sessione ha superato il 70% del limite di spesa (14,24 $ su 20 $) durante il lotto 1, e la regia ha detto di non aprire lotti nuovi."
+  }
+ ],
+ "qa-flussi|le prove dei permessi in sql certificano un database ricostruito dai file, non quello vero": [
+  {
+   "onda": 1,
+   "id": "R11-005",
+   "esito": "parziale",
+   "nota": "1) Le due modifiche qui sopra (file non miei). 2) Poi, nel flusso della deriva (mio, onda dopo): MANCANTI_ESPORTA: $RUNNER_TEMP/mancanti.txt (la cartella temporanea del runner) nel passo «Confronta il repository con il database vero», e un passo «SALTA_MIGRAZIONI=$RUNNER_TEMP/mancanti.txt bash tests/sql/harness/apply.sh mycity_come_produzione && bash tests/sql/harness/run.sh mycity_come_produzione» verso il Postgres del giro: le prove dei permessi girano sul database come la produzione l'ha, e una rossa vuol dire «produzione diversa dal deposito». 3) Al primo giro vero (Nicola, workflow_dispatch) vedere i conti: il confronto non è mai girato contro la produzione, e la 161 non applicata e le differenze fra lo shim Supabase locale e Supabase (permessi di default di anon/authenticated, schema storage) possono dare conti diversi da zero da subito; 4) rls-locale su postgres:17 non provato qui (Postgres 17 non installato; il 26/11 il lotto R01 e il revisore l'avevano visto verde: apply 235/0, run.sh, db pieno, check-drift)."
+  }
+ ],
+ "qa-flussi|due ordini dello stesso carrello possono finire a due fattorini diversi, e il secondo fa un viaggio intero per 1 euro": [
+  {
+   "onda": 1,
+   "id": "R11-006",
+   "esito": "parziale",
+   "nota": "1) La migrazione con la prendi_ordine qui sopra (vietata in quest'onda). 2) La bacheca raggruppata per carrello: la vista ordini_disponibili_rider (ultima definizione nella 161) non porta nessuna chiave del carrello, e negli ordini in contanti la chiave non sta sulla riga dell'ordine; raggruppare in app/rider/page.tsx senza quella colonna vorrebbe dire indovinare (zona, fascia, ora), cioè unire ordini di clienti diversi: niente modifica alla pagina. Serve aggiungere alla vista, in fondo, una colonna tipo `md5(coalesce(o.stripe_transfer_group, (SELECT a.chiave FROM cod_checkout_attempts a WHERE a.user_id = o.user_id AND a.order_ids @> jsonb_build_array(jsonb_build_object('id', o.id::text)) LIMIT 1))) AS carrello`, poi la pagina raggruppa per `carrello` (leggendo la colonna solo dopo che la migrazione è applicata, o la lettura della bacheca si rompe). 3) Regola da Nicola: gli ordini del carrello ancora in preparazione, quando il primo fattorino ha preso il resto, vanno tenuti per lui o restano liberi? (oggi la funzione nuova li lascia liberi.)"
+  },
+  {
+   "onda": 2,
+   "id": "R11-006",
+   "esito": "parziale",
+   "pacchetto": "E2-ordini-consegne",
+   "commit": "953ffc1e1",
+   "cosa_resta": "Fatto: prendi_ordine prende, nella stessa transazione, anche gli altri ordini PRONTI e liberi dello stesso carrello (carta: stripe_transfer_group o stripe_session_id; contanti: cod_checkout_attempts.order_ids; sempre lo stesso cliente). Le righe si bloccano in ordine di id, la risposta porta `insieme` e la bacheca lo dice nel messaggio. Resta: la migrazione va rinumerata e applicata; la bacheca non raggruppa ancora per carrello (serve una colonna nella vista ordini_disponibili_rider, vedi onda 1); la regola sugli ordini ancora in preparazione.",
+   "domanda": "Quando il primo fattorino ha preso gli ordini pronti di un carrello, quelli dello stesso carrello ancora in preparazione vanno tenuti per lui o restano liberi sulla bacheca? (Oggi restano liberi.)"
+  }
+ ],
+ "qa-flussi|nessuna prova nel browser gira mai sullo schermo di un telefono, e su telefono una è già rossa": [
+  {
+   "onda": 1,
+   "id": "R11-010",
+   "esito": "non_fatto",
+   "nota": "Non fatta: il lotto 2 non è partito. La sessione ha superato il 70% del limite di spesa (14,24 $ su 20 $) durante il lotto 1, e la regia ha detto di non aprire lotti nuovi."
+  }
+ ],
+ "qa-flussi|una prova del collegamento stripe passa solo grazie al caso precedente: i tre flag non si azzerano tra un caso e l'altro": [
+  {
+   "onda": 1,
+   "id": "R11-011",
+   "esito": "non_fatto",
+   "nota": "Non fatta: il lotto 2 non è partito. La sessione ha superato il 70% del limite di spesa (14,24 $ su 20 $) durante il lotto 1, e la regia ha detto di non aprire lotti nuovi."
+  }
+ ],
+ "stati-ui|oncount della griglia non sa dire «non so»: con la griglia ferma al tetto la categoria può restare su un numero vecchio": [
+  {
+   "onda": 1,
+   "id": "R11-012",
+   "esito": "non_fatto",
+   "nota": "Non fatta: il lotto 2 non è partito. La sessione ha superato il 70% del limite di spesa (14,24 $ su 20 $) durante il lotto 1, e la regia ha detto di non aprire lotti nuovi."
+  }
+ ],
+ "tipografia|otto spaziature diverse per la stessa etichetta maiuscola": [
+  {
+   "onda": 1,
+   "id": "R11-013",
+   "esito": "non_fatto",
+   "nota": "Non fatta: il lotto 2 non è partito. La sessione ha superato il 70% del limite di spesa (14,24 $ su 20 $) durante il lotto 1, e la regia ha detto di non aprire lotti nuovi."
+  }
+ ],
+ "sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot": [
+  {
+   "onda": 1,
+   "id": "R12-012",
+   "esito": "parziale",
+   "nota": "(1) L'anti-robot: il fornitore è una scelta di Nicola. (2) Questo freno ferma solo chi passa dalla pagina: chi chiama Supabase direttamente con la chiave pubblica lo ferma solo Supabase, con il CAPTCHA e i limiti in Authentication (non codice, Nicola). (3) La rotta morta app/api/auth/signup/route.ts resta (non è un mio file): o si cancella, o si collega dopo la scelta dell'anti-robot."
+  }
+ ],
+ "qa-flussi|il ritiro in negozio è ancora spento, mentre nicola ha deciso che al lancio è acceso e gratis per il cliente": [
+  {
+   "onda": 1,
+   "id": "R12-009",
+   "esito": "serve_file_altrui",
+   "nota": "I due buchi della nota del 26/11 sono CHIUSI nella base (verificato leggendo il codice). (a) Commissione sui ritiri pagati al banco: app/api/orders/cod/route.ts:1597-1636 scrive application_fee_cents (10% della merce) su ogni ordine in contanti; confirm_pickup_by_seller (migrations/179:145-220) lo porta a CASH_IN_STORE; app/admin/payouts/page.tsx:116-163 e migrations/916:225-290 (segna_bonifico_manuale) tolgono la commissione dal bonifico del lunedì. (b) Codice di ritiro: nasce all'inserimento dell'ordine (migrations/016:76-98), il cliente lo vede su ACCEPTED/READY (app/orders/[id]/page.tsx:236-243), il negozio lo scrive (app/seller/orders/[id]/page.tsx:403-420, 612-640), confirm_pickup_by_seller lo controlla (blocco di 15 minuti dopo 5 errori). (c) Costo zero per il cliente: lib/ordini/prezzi.ts:175-180 e :237. L'interruttore in lib/ritiro-in-negozio.ts (mio file) NON l'ho acceso: acceso da solo fa diventare rosse 10 prove in 7 file non miei (il riparatore ne aveva contate 7 in 4; il revisore, con la suite intera, 10 in 7), e la cassa scriverebbe «Sconto 0%». Va acceso NELLO STESSO COMMIT delle modifiche sopra: riga 22 RITIRO_IN_NEGOZIO_ATTIVO = true e commento 7-21 riscritto, con la prova nuova tests/unit/riparazione-r12-ritiro-acceso.test.ts (rossa da spento, verde da acceso).  Pezzo non_codice per Nicola: controllare che le migrazioni 124, 179 e 916 siano applicate in produzione. La patch pronta (git apply --check ok sulla testa 311a140e) è qui sotto per intero.\n\n--- PATCH ---\ndiff --git a/lib/ritiro-in-negozio.ts b/lib/ritiro-in-negozio.ts\nindex 4ec40feb..cc00ef3f 100644\n--- a/lib/ritiro-in-negozio.ts\n+++ b/lib/ritiro-in-negozio.ts\n@@ -7,16 +7,20 @@\n /**\n  * Il ritiro in negozio si puo' scegliere in cassa?\n  *\n- * No, per adesso: coi negozi non se n'e' ancora parlato (lo sconto per il ritiro,\n- * `PICKUP_DISCOUNT_PERCENT` in lib/constants.ts, e' a zero per lo stesso motivo).\n+ * Si', dal lancio (regola ritiro.in-negozio, Nicola 1/11/2026): gratis per il\n+ * cliente (col ritiro la consegna vale zero, lib/ordini/prezzi.ts), pagato con la\n+ * carta o in contanti al banco, e MyCity prende comunque la sua commissione.\n+ * Lo sconto per il ritiro (`PICKUP_DISCOUNT_PERCENT` in lib/constants.ts) resta a\n+ * zero: coi negozi non se n'e' parlato.\n  *\n- * 5/11/2026 — Come si chiude un ritiro: la via del venditore ESISTE. La funzione\n- * `confirm_pickup_by_seller` (migrazione 124, rifatta nella 179) porta l'ordine\n- * da «pronto» a «consegnato» col codice del ritiro e fa pagare il negozio; la\n- * usa app/seller/orders/[id]/page.tsx. Prima qui c'era scritto che il solo modo\n- * di chiudere un ordine era il bottone del fattorino: non e' piu' vero.\n+ * Come si chiude un ritiro: il negozio scrive il codice che il cliente gli mostra\n+ * (`confirm_pickup_by_seller`, migrazione 124 rifatta nella 179, da\n+ * app/seller/orders/[id]/page.tsx). L'ordine passa a «consegnato»; se era in\n+ * contanti diventa CASH_IN_STORE: il negozio ha gia' tutto in cassa e la\n+ * commissione MyCity si toglie dal bonifico del lunedi' (segna_bonifico_manuale,\n+ * migrazione 916; il resto va in fattura).\n  *\n- * Si riaccende cambiando questa riga in `true`, dopo aver controllato che le\n- * migrazioni 124 e 179 siano applicate in produzione.\n+ * Fuori dal codice: le migrazioni 124, 179 e 916 devono essere applicate in\n+ * produzione, se no il ritiro non si chiude o la commissione non si segna.\n  */\n-export const RITIRO_IN_NEGOZIO_ATTIVO = false;\n+export const RITIRO_IN_NEGOZIO_ATTIVO = true;\ndiff --git a/tests/unit/riparazione-r12-ritiro-acceso.test.ts b/tests/unit/riparazione-r12-ritiro-acceso.test.ts\nnew file mode 100644\nindex 00000000..3b1c2e03\n--- /dev/null\n+++ b/tests/unit/riparazione-r12-ritiro-acceso.test.ts\n@@ -0,0 +1,41 @@\n+import { describe, it, expect } from 'vitest';\n+import { RITIRO_IN_NEGOZIO_ATTIVO } from '@/lib/ritiro-in-negozio';\n+import { prezziDelCarrello } from '@/lib/ordini/prezzi';\n+import { compensoRiderCents } from '@/lib/shipping';\n+\n+/**\n+ * R12-009 — Il ritiro in negozio è acceso dal lancio, e per il cliente è gratis (regola\n+ * ritiro.in-negozio, Nicola 1/11): niente consegna da pagare, niente fattorino, solo la merce.\n+ */\n+const carrello = (pickupInStore: boolean) =>\n+  prezziDelCarrello({\n+    gruppi: [{ sellerId: 'forno', subtotalCents: 1250 }],\n+    coordinateNegozio: () => ({ lat: 45.05, lng: 9.69 }),\n+    consegnaLat: 45.06,\n+    consegnaLng: 9.7,\n+    pickupInStore,\n+    couponSpedizioneGratis: false,\n+    couponScontoCents: 0,\n+    consegnaVeloce: false,\n+  });\n+\n+describe('R12-009 · il ritiro in negozio è acceso e gratis per il cliente', () => {\n+  it('IL CASO DELLA VOCE — l’interruttore è acceso', () => {\n+    expect(RITIRO_IN_NEGOZIO_ATTIVO).toBe(true);\n+  });\n+\n+  it('col ritiro il cliente paga solo la merce: consegna e spedizione a zero', () => {\n+    const ritiro = carrello(true);\n+    expect(ritiro.grandDeliveryFeeCents).toBe(0);\n+    expect(ritiro.grandShippingCents).toBe(0);\n+    expect(ritiro.consegna.totaleCents).toBe(0);\n+    expect(ritiro.grandTotalCents).toBe(1250);\n+    expect(compensoRiderCents({ pickupInStore: true, negozioInPiu: false })).toBe(0);\n+  });\n+\n+  it('controprova: la stessa spesa portata a casa paga la consegna', () => {\n+    const casa = carrello(false);\n+    expect(casa.grandDeliveryFeeCents).toBeGreaterThan(0);\n+    expect(casa.grandTotalCents).toBeGreaterThan(1250);\n+  });\n+});\n"
+  }
+ ],
+ "qa-flussi|la prova di prima sulle rotte del collegamento a stripe usa un database finto che ignora i filtri": [
+  {
+   "onda": 1,
+   "id": "R12-011",
+   "esito": "parziale",
+   "nota": "Quattro mutanti del revisore restano verdi con la prova nuova: (1) tolto .in(\"status\", RECLAMI_APERTI) sui reclami in app/api/stripe/payout/route.ts:19, che è proprio il caso della voce: nel finto manca un reclamo CHIUSO sul mio ordine; (2) tolti i controlli dispute_status e internal_dispute_status (payout/route.ts:24-25): nessun caso ha una contestazione sul MIO ordine; (3) tolto delivered_at dalla select (payout/route.ts:18): il finto ignora le colonne di select() (prova r12:56), quindi l’ora d’attesa può saltare senza che la prova se ne accorga; (4) un campo in più nell’aggiornamento di lib/stripe/payout.ts:71-75: la prova nuova usa toMatchObject (r12:316) dove la vecchia usava toEqual (r06:270), quindi qui è più debole della vecchia. Cura: aggiungere al finto un reclamo chiuso e una contestazione sul mio ordine, far rispettare le colonne di select() e tornare a toEqual sull’aggiornamento. Non l’ho fatta: il giro di correzione non entrava nel limite di spesa."
+  }
+ ],
+ "flussi-conversione|se la migrazione del prezzo pagato arriva a pagina aperta, lo scorrimento infinito può mescolare due ordini": [
+  {
+   "onda": 1,
+   "id": "R12-006",
+   "esito": "parziale",
+   "nota": "Un 57014 su una pagina dopo la prima, letta sul prezzo pagato come la prima, ripiega ancora sul prezzo pieno e mescola i due ordini (griglia-prodotti.ts:397-409): il revisore lo ha mostrato con una sonda (pagina 1 [otto, dodici-al-25] sul pagato, pagina 2 [dieci, dodici-al-25] sul pieno: dodici-al-25 esce due volte e nove-e-99 mai). In più comeLaPrima (:392) ignora il segno dei 5 minuti, quindi ogni pagina dopo riprova il pagato, aspetta il tempo scaduto e ripiega. Cura minima: se la pagina non è la prima ed è stata letta come la prima, rilanciare l’errore invece di ripiegare («Carica altri» mostra «riprova»), con una prova sul 57014 alla pagina 2. Non l’ho fatta: il giro di correzione non entrava nel limite di spesa della sessione."
+  }
+ ]
+}

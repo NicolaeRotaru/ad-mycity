@@ -1,0 +1,261 @@
+{
+ "sessione": "cucitura-D",
+ "worktree": "/home/user/mycity/.claude/worktrees/agent-a2fda6757e14e90cf",
+ "ramo": "claude/onda3-cucitura-D",
+ "testa": "b0fb12b9917a44a4b329290f4acd2d3570d6b0be",
+ "voci": [
+  {
+   "id": "R14-004",
+   "chiave": "api-backend|quando un pagamento viene rimborsato perché l'importo o la fascia non tornano, il codice di benvenuto torna ma la sua rivendicazione resta aperta",
+   "esito": "riparato",
+   "commit": "5f39418a4",
+   "file": [
+    "lib/stripe/webhook/carrello-scaduto.ts",
+    "tests/unit/onda3-cucitura-r14-004-carrello-scaduto-chiude-con-la-funzione-comune.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r14-004-carrello-scaduto-chiude-con-la-funzione-comune.test.ts tests/unit/riparazione-r08-benvenuto-dopo-la-sessione-scaduta.test.ts --reporter=dot",
+   "non_vacuita": "Con carrello-scaduto.ts di prima 2 casi su 3 rossi: con la scrittura su coupon_redemptions caduta per strada il webhook rigettava («fetch failed», Stripe riprova su un carrello già EXPIRED e la rivendicazione resta aperta), e la copia locale della chiusura c’era ancora.",
+   "cosa_resta": "",
+   "domanda": null
+  },
+  {
+   "id": "R14-005",
+   "chiave": "architettura|quattro gruppi di file del sito si importano a giro chiuso, uno passa per i bonifici ai negozi, e nessuna prova lo ferma",
+   "esito": "riparato",
+   "commit": "f856ab45e",
+   "file": [
+    "lib/analytics/ga.ts (nuovo)",
+    "lib/analytics/events.ts",
+    "lib/analytics/posthog.tsx",
+    "lib/agenzia/senza-prezzo.ts (nuovo)",
+    "lib/agenzia/scheda-cliente.ts",
+    "lib/agenzia/rapporto.ts",
+    "lib/stripe/webhook/posta-non-partita.ts",
+    "tests/unit/onda3-cucitura-r14-005-i-tre-giri-chiusi.test.ts",
+    "tests/unit/onda3-r14-005-nessun-giro-di-import.test.ts",
+    "tests/unit/quello-che-si-dichiara-e-quello-che-arriva.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r14-005-i-tre-giri-chiusi.test.ts tests/unit/onda3-r14-005-nessun-giro-di-import.test.ts tests/unit/quello-che-si-dichiara-e-quello-che-arriva.test.ts --reporter=dot",
+   "non_vacuita": "Con i file di produzione di prima 6 casi rossi: i tre giri (events↔posthog, rapporto↔scheda-cliente, comune↔posta-non-partita) tornano, la guardia di tutto il sito trova giri non noti, e i nomi spostati non si trovano. GIRI_NOTI ora è vuoto; la guardia controlla anche da sola che la ricerca riconosca un giro (grafo finto a→b→c→a).",
+   "cosa_resta": "Nessun giro di import fra app/, lib/ e components/. `ga` sta in lib/analytics/ga.ts (events.ts la riesporta), senzaPrezzo/senzaValuta in lib/agenzia/senza-prezzo.ts (scheda-cliente.ts le riesporta), posta-non-partita.ts prende notifyAdmins da comune.ts con un import al momento dell’uso (comune.ts importa provaAMandare da lì; i chiamanti di provaAMandare in ordini.ts e fascia-al-pagamento.ts sono del giro 3). La prova dei consensi legge il cancello di GA4 in ga.ts. `npm run verify` fa già girare tutta la suite: niente da aggiungere.",
+   "domanda": null
+  },
+  {
+   "id": "R14-006",
+   "chiave": "pagamenti-stripe|con la carta accesa si può pagare anche un negozio che non ha finito la verifica stripe",
+   "esito": "riparato",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Nessuna modifica: la nota facoltativa tocca app/checkout/page.tsx, che è del giro 3 (rimandata_giro3 per la sola nota; il difetto originale è chiuso lato server da R14). Modifica esatta: in app/checkout/page.tsx leggere per i negozi del carrello se accettano la carta (profiles.stripe_account_id + stripe_payouts_enabled, con una lettura server o una rotta GET col client di servizio che restituisca solo un sì/no per negozio) e passare a PaymentMethodSelector (components/checkout/PaymentMethodSelector.tsx, non del giro 3) una prop nuova, per esempio `negoziSoloContanti: string[]`, che spenga la scelta della carta e dica «<negozio> accetta per ora solo il pagamento in contanti alla consegna»; e mostrare nel toast il messaggio del 409 di /api/stripe/checkout. La carta è comunque spenta al lancio (CARTA_ACCESA).",
+   "domanda": null
+  },
+  {
+   "id": "R14-012",
+   "chiave": "pagamenti-stripe|un rimborso pieno che arriva mentre parte il compenso del fattorino gli lascia il compenso",
+   "esito": "riparato",
+   "commit": "1d44afca3",
+   "file": [
+    "lib/stripe/webhook/rimborsi.ts",
+    "tests/unit/onda3-cucitura-r14-012-rimborso-dal-cruscotto-rilegge-il-compenso.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r14-012-rimborso-dal-cruscotto-rilegge-il-compenso.test.ts tests/unit/onda3-r14-012-rimborso-pieno-mentre-parte-il-compenso-del-fattorino.test.ts --reporter=dot",
+   "non_vacuita": "Con rimborsi.ts di prima: «il fattorino tiene il compenso di un ordine rimborsato per intero: expected [] to have length 1» (il giro registra TRANSFERRED fra la lettura del webhook e la sua scrittura «rimborsato»). Le 24 prove esistenti del webhook dei rimborsi restano verdi.",
+   "cosa_resta": "La gara è chiusa su tutte e due le strade del rimborso pieno: refundOrder (R14) e ora il rimborso dal cruscotto Stripe (handleChargeRefunded scrive «rimborsato», poi rilegge il compenso per pagamento e storna la riga riletta; rilettura caduta = prima lettura, come prima). Resta solo la domanda qui sotto, su un caso diverso (rimborso pieno arrivato PRIMA del turno del compenso).",
+   "domanda": "Un rimborso pieno arrivato PRIMA che il giro versi il compenso del fattorino (dalle 3 alle 24 ore dopo la consegna): oggi il giro lo versa lo stesso e nessuno lo riprende, mentre se il compenso è già partito il rimborso pieno lo riprende. Va pagato il fattorino che ha consegnato (e allora anche il rimborso pieno dopo il bonifico non dovrebbe riprenderglielo) o no (e allora il giro non deve versarlo sugli ordini rimborsati per intero)?"
+  },
+  {
+   "id": "R14-015",
+   "chiave": "qa-flussi|il negozio può riprendersi la merce difettosa e chiudere il reso senza rimborso, senza scrivere perché, e il cliente non riceve nessuna email",
+   "esito": "riparato",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Nessuna modifica: la nota facoltativa tocca components/seller/ReturnRequestCard.tsx, che è del giro 3 (rimandata_giro3 per la sola nota; il difetto è chiuso nella rotta da R14). Modifica esatta: su un reso RECEIVED che non è un recesso, il pulsante «Chiudi senza rimborso» dice che serve il motivo nella nota (arriva al cliente per email) e resta spento finché la nota, ripulita, è sotto MOTIVO_MINIMO_CARATTERI (lib/rimborsi/regole-del-rimborso.ts); oggi il negozio lo scopre dal 409.",
+   "domanda": null
+  },
+  {
+   "id": "R15-002",
+   "chiave": "performance|le pagine di prodotto, negozio e categoria non usano la cache che dichiarano, e rileggono due volte la stessa riga a ogni visita",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Lato codice non resta niente che non dipenda dalla scelta: cache dichiarate allineate a force-dynamic e doppia lettura già riparate (R15, R10). Resta solo la cache vera delle letture.",
+   "domanda": "Vuoi una cache vera delle letture di scheda prodotto, vetrina e categoria (come la home, 60 secondi con tag), sapendo che prezzo, sconto e disponibilità mostrati possono essere vecchi fino a quel tempo (cassa e rotte ricontrollano)? O le pagine restano costruite a ogni visita?"
+  },
+  {
+   "id": "R15-006",
+   "chiave": "qa-flussi|nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Nessuna modifica: serve una migrazione firmata da Nicola (colonna e contenitore privato); la parte delle sole pagine caricherebbe foto private che nessun reclamo salva. Il piano completo è nel referto di R15 (cosa_resta).",
+   "domanda": "Vuoi le foto nei reclami? Se sì: firmi la migrazione (colonna photo_urls su disputes e un contenitore privato per le foto, leggibili solo da chi apre il reclamo, dal negozio interessato e dall'amministratore), e le foto vanno in un contenitore nuovo `disputes` o nello stesso `returns` della migrazione 500 (che va prima applicata)? Quanto le teniamo dopo la chiusura del reclamo?"
+  },
+  {
+   "id": "R15-010",
+   "chiave": "sicurezza-auth|il cambio di ruolo di un utente non finisce nel registro delle azioni amministrative",
+   "esito": "riparato",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "grep -n \"'user.role_change'\" lib/audit-azioni.ts",
+   "non_vacuita": "",
+   "cosa_resta": "La nota era già applicata nell’integrazione (f783660b8): lib/audit-azioni.ts:40 ha 'user.role_change' in AZIONI_AUDIT e :82 l’etichetta «Ruolo cambiato», quindi il filtro della pagina Audit log la offre. Resta da applicare in produzione la migrazione 999zc (fuori dal codice).",
+   "domanda": null
+  },
+  {
+   "id": "R16-001",
+   "chiave": "deploy-sre|il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+   "esito": "fuori_dal_codice",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "La parte del codice è fatta (R16: /api/health dettagliato, avviso REGISTRATORE_ERRORI_SPENTO, runbook). Restano solo azioni su Vercel e fuori: chiave di Sentry oppure le due variabili Upstash in Production, SUPPORT_EMAIL, la chiave di servizio, il monitor esterno su /api/health/ready.",
+   "domanda": "Per vedere gli errori del sito al lancio: accendiamo Sentry (NEXT_PUBLIC_SENTRY_DSN, piano gratuito, regione UE) oppure mettiamo su Vercel → Production le due variabili Upstash (UPSTASH_REDIS_REST_URL e UPSTASH_REDIS_REST_TOKEN, che servono anche al freno anti-abuso, R16-011)? E accendi un monitor esterno gratuito su /api/health/ready con l'avviso sul telefono?"
+  },
+  {
+   "id": "R16-002",
+   "chiave": "performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+   "esito": "rimandata_giro3",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Rimandata al giro 3: app/stores/page.tsx e app/category/[slug]/layout.tsx sono di R18/R19. Modifica esatta per /stores (la più misurata, 4 s su rete lenta): (1) spostare fetchStoresData da app/stores/page.tsx in un modulo nuovo lib/queries/negozi-della-citta.ts come `domandaNegoziDellaCitta(supa) = { queryKey: queryKeys.stores.page, queryFn: () => fetchStoresData(supa) }`, usata da page.tsx col client del browser (stessa chiave, stessa forma), e aggiornare tests/unit/minori-s09-negozi.test.ts:16-18 perché legga il modulo nuovo; (2) app/stores/layout.tsx (non del giro 3) diventa `async`: `const qc = new QueryClient(); try { await Promise.race([qc.prefetchQuery(domandaNegoziDellaCitta(creaClientAnonimo())), new Promise((r) => setTimeout(r, 2500))]); } catch {} return <HydrationBoundary state={dehydrate(qc)}>{children}</HydrationBoundary>;` (un precarico che cade o tarda consegna uno stato vuoto e il browser fa come prima); (3) lo stesso per la prima pagina della griglia in app/category/[slug]/layout.tsx, con la chiave esatta di queryKeys.products.grid usata da ProductGrid (attenzione a creatiDal e ai filtri presi dall’indirizzo). /search e /store/[id]/[slug] non sono del giro 3, ma un layout non riceve i parametri della ricerca: lì serve un involucro server della pagina (page.tsx → componente server che legge searchParams, precarica e passa al componente client), da fare dopo che /stores ha provato lo schema e con l’LCP misurato da un telefono in 4G, come chiede la voce stessa. /near resta nel browser (posizione del telefono). Nessuna modifica in questa cucitura.",
+   "domanda": null
+  },
+  {
+   "id": "R16-003",
+   "chiave": "performance|ogni pagina aperta fa tre letture uguali per tutti direttamente al database, e le categorie le legge due o tre volte",
+   "esito": "riparato",
+   "commit": "87929e1da",
+   "file": [
+    "app/admin/branding/page.tsx",
+    "tests/unit/onda3-cucitura-r16-003-marchio-salvato-subito-nella-testata.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r16-003-marchio-salvato-subito-nella-testata.test.tsx --reporter=dot",
+   "non_vacuita": "Con la pagina di prima: «la testata resta col marchio di prima fino a un minuto» (dopo il salvataggio la cache del marchio pubblico era solo invalidata e avrebbe riletto dalla rotta in cache di 60 s).",
+   "cosa_resta": "Applicata la nota: dopo il salvataggio il marchio pubblico prende subito quello salvato, ripulito come lo legge il sito (normalizeBranding). Gli altri visitatori lo vedono allo scadere della cache della rotta (s-maxage 60, stale-while-revalidate 300), come previsto da R16.",
+   "domanda": null
+  },
+  {
+   "id": "R16-004",
+   "chiave": "privacy-legale|il lotto riaccende una rotta che alla base era morta: il fattorino vede «kyc inviato, verifica in corso», ma nessuna parte del sistema chiude mai quello stato. i difetti qui sotto erano dormienti e ora si possono raggiungere",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Lato codice resta solo una funzione da progettare per un fornitore spento: in produzione, senza KYC_PROVIDER=onfido e la sua chiave, la verifica è la revisione manuale, che Approva/Rifiuta ora chiudono (R16). Una verifica di Onfido resterebbe PENDING perché /api/kyc/webhook non esiste; si scrive solo se Onfido si accende (app/api/kyc/start-check/route.ts è anche del giro 3).",
+   "domanda": "Pensi di accendere Onfido (KYC_PROVIDER=onfido con la chiave su Vercel)? Se sì, prima va scritto /api/kyc/webhook (firma HMAC col token del webhook di Onfido, chiude kyc_provider_status APPROVED/REJECTED); finché resta spento la verifica è la revisione manuale, già chiusa da Approva/Rifiuta."
+  },
+  {
+   "id": "R16-005",
+   "chiave": "privacy-legale|sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+   "esito": "scelta_di_nicola",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "Lato codice è fatto quello che non dipende dalla scelta (prezzo al chilo in scheda quando il peso si legge, segnaposto e testo d’aiuto del campo «Peso / Quantità», lettura della quantità netta in lib/products/quantita-netta.ts). Resta la scelta del peso netto obbligatorio per gli alimenti confezionati.",
+   "domanda": "Per gli alimentari venduti «a pezzo» o «a confezione», rendiamo obbligatorio il peso netto come numero più unità (g, kg, ml, l) e rifiutiamo il salvataggio senza? E i prodotti già pubblicati senza peso (7 in produzione al 26/11): li nascondiamo finché il negozio non lo scrive, o chiediamo solo al negozio di completarli?"
+  },
+  {
+   "id": "R16-010",
+   "chiave": "sicurezza-auth|senza il gettone anti-robot la pagina dice che il gettone «è stato rigenerato», anche quando il riquadro non si è caricato",
+   "esito": "riparato",
+   "commit": "9e4cf7864",
+   "file": [
+    "lib/auth/errori-nuova-password.ts",
+    "app/reset-password/page.tsx",
+    "app/sign-in/page.tsx",
+    "app/api/auth/signin/route.ts",
+    "app/api/auth/signup/route.ts",
+    "tests/unit/onda3-cucitura-r16-010-il-gettone-che-manca-non-e-rigenerato.test.tsx",
+    "tests/unit/riparazione-r23-captcha-recupero-password.test.tsx"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r16-010-il-gettone-che-manca-non-e-rigenerato.test.tsx tests/unit/riparazione-r23-captcha-recupero-password.test.tsx tests/unit/onda3-r16-010-il-gettone-che-manca-e-quello-speso.test.ts tests/unit/riparazione-r07-captcha-una-volta.test.ts tests/unit/riparazione-r28-registrazione-dal-server.test.ts --reporter=dot",
+   "non_vacuita": "Coi file di prima 6 casi su 9 rossi: /reset-password traduceva «no captcha response» in «Qualcosa non ha funzionato. Riprova» e «invalid captcha token» in «Link di reset non valido»; col riquadro che non si carica /reset-password e «Password dimenticata?» mandavano la richiesta senza gettone; accesso e registrazione rispondevano «CAPTCHA non valido» (→ «rigenerato») al gettone mancante. La prova R23 sul doppio invio è aggiornata: il secondo invio senza gettone ora non parte (prima partiva senza), e il gettone speso non torna mai due volte.",
+   "cosa_resta": "Fatte le tre modifiche della nota, più la stessa guardia su «Password dimenticata?» della pagina di accesso (che mandava il link senza gettone anche col riquadro rotto). Registrazione (app/sign-up/page.tsx, giro 3), verifica email e contatti avevano già la guardia.",
+   "domanda": null
+  },
+  {
+   "id": "R16-011",
+   "chiave": "sicurezza-auth|il freno contro chi prova mille password vale per ogni copia del sito, perché manca il contatore condiviso",
+   "esito": "fuori_dal_codice",
+   "commit": null,
+   "file": [],
+   "verifica_comando": "",
+   "non_vacuita": "",
+   "cosa_resta": "La parte del codice è fatta (R16: variabili Upstash lette ripulite). Resta la cura fuori dal codice: le due variabili Upstash in Vercel → Production e un nuovo deploy.",
+   "domanda": "Crei un database Upstash Redis (va bene il gratuito, regione UE) e metti UPSTASH_REDIS_REST_URL e UPSTASH_REDIS_REST_TOKEN in Vercel → Production come Sensitive, poi ripubblichi? Senza, il limite sui tentativi di accesso vale per ogni copia del sito, e anche l'allarme ERRORI_DEL_SITO resta muto (R16-001)."
+  },
+  {
+   "id": "R17-003",
+   "chiave": "privacy-legale|chi cancella l'account da negozio o da fattorino lascia aperto il suo conto stripe collegato, e noi perdiamo il codice per chiuderlo",
+   "esito": "scelta_di_nicola",
+   "commit": "4ea0b9fff",
+   "file": [
+    "lib/privacy/potature-ritenzione.ts",
+    "lib/account/cancellazione.ts",
+    "app/privacy/page.tsx",
+    "tests/unit/aiuti/finto-database-dei-rimborsi.ts",
+    "tests/unit/onda3-cucitura-r17-003-il-codice-del-conto-stripe-resta.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r17-003-il-codice-del-conto-stripe-resta.test.ts tests/unit/onda3-r17-003-il-conto-stripe-da-chiudere.test.ts tests/unit/onda3-r02-006-registro-delle-azioni.test.tsx tests/unit/l-avviso-del-bonifico-resta-utile-dopo-la-cancellazione.test.ts --reporter=dot",
+   "non_vacuita": "Coi file di prima: «il codice del conto collegato da chiudere è stato azzerato» (dopo 13 mesi la potatura azzerava anche i dettagli della riga account.cancellazione.conto_stripe_da_chiudere) e l’informativa non diceva l’eccezione. Il database finto condiviso dei rimborsi ora sa fare `not(colonna, 'eq', X)` come PostgREST (la prova dei dieci anni di potature lo usa).",
+   "cosa_resta": "Fatto: la potatura notturna dei 12 mesi lascia stare i dettagli della riga AZIONE_CONTO_STRIPE_DA_CHIUDERE (il codice acct_…), la cancellazione usa lo stesso nome, l’informativa dice l’eccezione («resta finché il conto non viene chiuso»). Resta la chiusura del conto, che è una scelta (domanda). Facoltativo non fatto: un elenco «Conti Stripe da chiudere» in app/admin/payouts/page.tsx (oggi c’è la campanella a ogni amministratore).",
+   "domanda": "Quando un negozio o un fattorino cancella l'account, il suo conto Stripe collegato lo chiudiamo noi in automatico (accounts.del: Stripe lo accetta solo a saldo zero, e lo faremmo solo dopo che i suoi bonifici trattenuti sono tutti rilasciati), oppure resta a mano tua partendo dall'avviso che adesso ti arriva nella campanella? E confermi la riga dell’informativa: il codice del conto Stripe collegato di chi ha cancellato l’account resta «finché il conto non viene chiuso» (nessun segno di chiusura esiste oggi: senza la chiusura automatica resta finché qualcuno non lo toglie a mano)?"
+  },
+  {
+   "id": "R17-006",
+   "chiave": "qa-flussi|chi spegne gli aggiornamenti d'ordine non riceve neanche gli avvisi di abbonamento, sponsorizzazione, premi e l'sos dei rider, perché stanno nella categoria «order»",
+   "esito": "riparato",
+   "commit": "69701e810",
+   "file": [
+    "lib/stripe/webhook/sponsorizzati.ts",
+    "lib/stripe/webhook/servizi.ts",
+    "components/hooks/useNotificationsCount.ts (solo commento)",
+    "migrations/onda3_CD_1_avvisi_di_servizio_fuori_dagli_ordini.sql",
+    "tests/sql/rls/onda3-cucitura-r17-006-avvisi-di-servizio.test.sql",
+    "tests/unit/onda3-cucitura-r17-006-avvisi-di-servizio-fuori-dagli-ordini.test.ts"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-r17-006-avvisi-di-servizio-fuori-dagli-ordini.test.ts --reporter=dot ; PGHOST=… PGPORT=5484 PGUSER=postgres bash tests/sql/harness/apply.sh t && psql -d t -f tests/sql/rls/onda3-cucitura-r17-006-avvisi-di-servizio.test.sql",
+   "non_vacuita": "Vitest coi file di prima e senza la migrazione: 5 casi su 6 rossi. SQL su un database ricostruito saltando la migrazione (SALTA_MIGRAZIONI): 3 controlli su 6 rossi (SOS «order «🆘 SOS RIDER»», traguardo «order», premio senza categoria); con la migrazione 6/6 verdi, migrazione applicata due volte di fila senza errori, e tutta tests/sql/rls verde.",
+   "cosa_resta": "Migrazione nuova da applicare in produzione e da rinumerare (nome provvisorio: il test migrations-integrity diventa rosso, atteso). CREATE OR REPLACE delle tre funzioni in vigore (215, 030 già senza faccina, 037) con category 'system'; i permessi restano quelli di prima (provato). L’SOS nella campanella perde anche la faccina («SOS RIDER», come il push diretto). Fuori dal difetto, scelta di prodotto: se il campanello debba smettere di contare 'order' per chi spegne gli aggiornamenti d’ordine (components/hooks/useNotificationsCount.ts).",
+   "domanda": null
+  },
+  {
+   "id": "EMOJI-GIRO2",
+   "chiave": null,
+   "esito": "rimandata_giro3",
+   "commit": "b0fb12b99",
+   "file": [
+    "app/api/admin/users/[id]/moderate/route.ts",
+    "app/api/returns/[id]/avanza/route.ts",
+    "app/api/returns/[id]/decide/route.ts",
+    "lib/stripe/webhook/abbonamenti.ts",
+    "lib/stripe/webhook/contestazione-parziale-vinta.ts",
+    "lib/stripe/webhook/dispute.ts",
+    "lib/stripe/webhook/pagamento-senza-ordine.ts",
+    "lib/stripe/webhook/quadratura.ts",
+    "lib/stripe/webhook/rimborsi-da-fuori.ts",
+    "lib/stripe/webhook/rimborsi.ts",
+    "tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts",
+    "tests/unit/onda3-cucitura-emoji-giro2-titoli-senza-faccine.test.ts",
+    "+10 prove che leggevano i titoli vecchi"
+   ],
+   "verifica_comando": "npx vitest run tests/unit/onda3-cucitura-emoji-giro2-titoli-senza-faccine.test.ts tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts --reporter=dot",
+   "non_vacuita": "Coi file di produzione di prima 12 casi rossi (dieci file con titoli che cominciano con una faccina, i titoli nuovi non si trovano, e la guardia di tutto il sito senza più quei file nell’elenco d’attesa). 140 file di prova che importano i moduli toccati verdi; le prove che cercavano i titoli con la faccina (anche quelle col toEqual([]) che sarebbero passate a vuoto) ora cercano i titoli nuovi.",
+   "cosa_resta": "Tolte 41 faccine in testa ai titoli in 10 file; app/api/orders/cod/route.ts era già pulito e lascia l’elenco. In ASPETTANO_IL_GIRO2 restano solo i 4 file del giro 3, con questa modifica esatta (togliere la faccina e lo spazio in testa al titolo): app/api/returns/create/route.ts:304, :312, :332 («↩️ Nuova richiesta di reso…»); lib/stripe/payout.ts:545, :607, :673, :937, :954, :1189, :2360 (due: «💶 Riprendi …», «💶 Rimborso su un contante da versare a …»), :2467, :2595, :3029, :3132, :3246, :3302, :3368 («⚠️ …»); lib/stripe/webhook/fascia-al-pagamento.ts:107, :136, :152, :200 (due) («⚠️ …», «💶 …»); lib/stripe/webhook/ordini.ts:315 («⚠️ Ordine fantasma da ripulire a mano»). Poi togliere i quattro file da ASPETTANO_IL_GIRO2 (tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts) e dall’elenco atteso in tests/unit/onda3-cucitura-emoji-giro2-titoli-senza-faccine.test.ts, e aggiornare le prove che cercano quei titoli con la faccina (grep dei titoli vecchi in tests/unit).",
+   "domanda": null
+  }
+ ]
+}
