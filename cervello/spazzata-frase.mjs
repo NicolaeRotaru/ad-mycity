@@ -103,6 +103,20 @@ function* fileDi(radice, saltati) {
   }
 }
 
+/** La colonna (da 1) nella riga ORIGINALE di un punto della riga appiattita: due posti sulla stessa riga non sono lo stesso posto. */
+export function colonnaDi(riga, spostamento) {
+  let piatta = 0;
+  let precedenteSpazio = false;
+  for (let i = 0; i < riga.length; i++) {
+    const spazio = /\s/.test(riga[i]);
+    if (spazio && precedenteSpazio) continue;
+    if (piatta === spostamento) return i + 1;
+    piatta += 1;
+    precedenteSpazio = spazio;
+  }
+  return riga.length + 1;
+}
+
 export function spazza(repo, frase) {
   const parole = comeRegola(frase);
   if (!parole) return { errore: 'frase vuota' };
@@ -144,7 +158,7 @@ export function spazza(repo, frase) {
         const n = rigaDi(dove);
         const testo = (righe[n] || '').trim();
         const commento = /^(\/\/|\*|\/\*|\{\s*\/\*)/.test(testo);
-        const voce = { file: relative(repo, file), riga: n + 1, testo: testo.slice(0, 160), commento };
+        const voce = { file: relative(repo, file), riga: n + 1, colonna: colonnaDi(righe[n] || '', dove - inizi[n]), testo: testo.slice(0, 160), commento };
         (commento ? nei_commenti : posti).push(voce);
       }
     }
@@ -173,6 +187,11 @@ function main() {
   })();
   const frasi = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--repo' && argv[i - 1] !== '--attese');
 
+  if (attese !== null && frasi.length > 1) {
+    console.error(`⛔ --attese e' uno solo e le frasi sono ${frasi.length}: il conto della scheda vale per una frase. Lancia una frase alla volta, ognuna con il suo --attese.`);
+    process.exit(3);
+  }
+
   if (!existsSync(repo)) {
     console.error(`⛔ Non trovo il repo del sito in «${repo}». Passa --repo o imposta MARKETPLACE_REPO.`);
     process.exit(3);
@@ -197,10 +216,10 @@ function main() {
     }
     const dove = `letti ${esito.file_letti} file in ${esito.cartelle_lette} cartelle su ${CARTELLE.length}` + (esito.mancanti.length ? ` (non lette: ${esito.mancanti.join(', ')})` : '');
     console.log(`\n🧹 «${frase}» — posti veri: ${esito.posti.length} (piu' ${esito.nei_commenti.length} dentro commenti, che l'utente non legge) — ${dove}`);
-    for (const p of esito.posti) console.log(`   · ${p.file}:${p.riga}  ${p.testo}`);
+    for (const p of esito.posti) console.log(`   · ${p.file}:${p.riga}:${p.colonna}  ${p.testo}`);
     if (esito.nei_commenti.length && argv.includes('--commenti')) {
       console.log('   — nei commenti:');
-      for (const p of esito.nei_commenti) console.log(`     · ${p.file}:${p.riga}  ${p.testo}`);
+      for (const p of esito.nei_commenti) console.log(`     · ${p.file}:${p.riga}:${p.colonna}  ${p.testo}`);
     }
     if (attese !== null) {
       if (esito.posti.length > attese) {
