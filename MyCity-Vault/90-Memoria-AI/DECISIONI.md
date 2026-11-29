@@ -1908,3 +1908,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** tolto il rinvio del 5/11 dalle 123 voci della macchina («li riprendiamo dopo aver finito di risolvere il marketplace»). Il testo del rinvio resta nella scheda, nel campo `ripresa_tolta`: non si cancella niente. Scritto il campo `dove` nelle 20 voci a metà o senza indirizzo, coi file che esistono alla base.
 - **Cosa è venuto fuori:** le 123 sono tutte a prova umana, quindi il perimetro le tiene ancora fuori dalle lavorabili. Le 9 voci senza indirizzo sono entrate: le lavorabili salgono da 80 a 89. Due voci sembrano già risolte e restano da confermare: AR-618 (0 senior su 120 senza il campo model) e AR-047 (oggi c'è una sola cartella memoria-squadra).
 - **Colore:** 🟡, chiesto da Nicola.
+
+## 2026-11-29 03:29 — Unita la mycity#387: la pagina dei negozi con la loro firma e le email in proporzione (🔴, firma di Nicola)
+- **Cosa ha chiesto Nicola:** «se è pronta e hai fatto tutto giusto mergia la pr».
+- **Prima di unire:** su GitHub 10 controlli verdi e 1 saltato apposta (la cassa vera), sulla testa esatta 7707b149, base uguale a main, nessun conflitto. Il ramo era allineato a main: 9 conflitti con le riparazioni dell'onda 3 risolti tenendo i loro testi.
+- **Fatto:** unione con squash, commit 2dd5759. Su main va online da solo su Vercel.
+- **Nota:** la mycity#375 era stata unita il 28/11 alle 14:40 con la sola prima parte; la pagina dei negozi e le email sono entrate adesso.
+- **Colore:** 🔴, pubblicazione in produzione, sulla richiesta esplicita di Nicola.
+
