@@ -2285,6 +2285,16 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 > la conferma del dato dal negozio (restano «da procurare», non li scrive nessun autofill).
 <!-- SUPERVISIONE-NEGOZI:FINE -->
 
+## Rispondi alle domande che sbloccano 68 difetti, anche poche alla volta (aggiunta 2026-11-29 03:25)
+- **Reparto:** l'AD, con @segreteria-ea che ha diviso le schede.
+- **Colore:** 🟢. Sono domande: rispondere non cambia niente da solo, ogni risposta la scrivo io nelle schede.
+- **Il perché:** il 29/11 Nicola ha chiesto quali difetti a prova umana chiedono solo una sua risposta, senza gesti in altre app. Sono 68 su 341: 11 della macchina e 57 del sito.
+- **Contenuto:** le domande numerate e divise per argomento stanno in consegne/ad/2026-11-29-domande-per-nicola.md. Si risponde col numero, per esempio «47: 90 giorni».
+- **Cosa cambia:** ogni risposta sblocca un difetto. Con 47 la riga dell'informativa sul registro delle email dice per quanto lo teniamo, e il sito lo cancella dopo quel tempo.
+- **Se va bene:** le voci sbloccate entrano nella prossima riparazione, insieme alle altre che riparo io.
+
+---
+
 ## Correggi la didascalia di due post del Tropico che chiamano sangria il frozen alla fragola (aggiunta 2026-11-27 22:25)
 - **Reparto:** @content-social, con l'AD.
 - **Colore:** 🟡. Si cambia il testo di post già pubblicati sulle pagine di un cliente: niente si elimina, ma lo vedono i suoi clienti.

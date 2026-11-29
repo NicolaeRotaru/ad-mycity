@@ -13,7 +13,7 @@ Ci sono difetti che una macchina non può chiudere da sola. Alcuni chiedono una 
 
 ## Cosa cambia per te
 
-Ogni risposta sblocca un difetto. Per esempio, alla domanda 31 rispondi «90 giorni» e io scrivo quel tempo nel sito e nell'informativa.
+Ogni risposta sblocca un difetto. Per esempio, alla domanda 47 rispondi «90 giorni» e io scrivo quel tempo nel sito e nell'informativa.
 
 ## Cosa devi fare
 
