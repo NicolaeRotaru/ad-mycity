@@ -1927,3 +1927,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** Nicola, 12:54: «inizia a risolverli mentre io rispondo alle domande». Perimetro di 89 voci lavorabili (3 bloccanti, 37 gravi, 12 medi, 37 minori), fuori le 273 a prova umana. Aperta la regia nella sessione `session_015BmpnXbfHGRgmfetKM2erg`, col quaderno `consegne/riparazioni/2026-11-29-macchina-89/REGIA.md`.
 - **Perché il tetto:** la percentuale del limite settimanale Nicola non l'ha data, e la quota è in avviso. Tetto di 300 $ di listino, il massimo dell'atteso: oltre si ferma e si chiede.
 - **Colore:** 🟡 lavoro sulla macchina, in rami e richieste di unione. Unisce l'AD, con l'autorizzazione delle 02:40.
+
+## 2026-11-29 13:37 — Nicola: la sicurezza di ottobre è chiusa, e le squadre dei gravi lavorano in modalità accurata
+- **Sicurezza:** «Garante deciso, password sì, chiavi sì, 13/10 ero io». Le carte #202 e #203 sono segnate fatte; l'accesso da amministratore del 13/10 alle 15:11 era Nicola.
+- **Regia:** Nicola ha prima scritto «R B» e subito dopo «ho sbagliato: R A». Le squadre R01, R02 e R03 (i difetti gravi) lavorano con ultracode. Il tetto della campagna passa da 300 a circa 310 $, la stima di A che Nicola aveva davanti. Correzione mandata alla regia seconda.
+- **AI del sito (56, 57, 58):** le funzioni si collegano e hanno i loro tetti (2 € al giorno per negozio, 20 € per il sito), ma il lavoro lo fa l'AD e mai un'API di IA a pagamento. È coerente col fatto ad.uso-e-crediti.
+- **Colore:** 🟡.
