@@ -33,3 +33,13 @@ export function esitoPallino(d: DatiPallino): EsitoPallino {
   if (!d.tsUltimaRisposta) return "non-letta";
   return new Date(d.tsUltimaRisposta).getTime() > new Date(d.lettaAt).getTime() ? "non-letta" : "letta";
 }
+
+/**
+ * Quali id del precarico vanno rimessi in gioco (cioè richiesti di nuovo al giro dopo): SOLO quelli
+ * che non sono tornati affatto. Una riga arrivata vuota è un lavoro che davvero non ha testo e non si
+ * richiede ogni otto secondi.
+ */
+export function idsDaRimettereInGioco(chiesti: string[], tornate: Array<{ id: string }>): string[] {
+  const arrivati = new Set((tornate || []).map((r) => r.id));
+  return (chiesti || []).filter((id) => !arrivati.has(id));
+}

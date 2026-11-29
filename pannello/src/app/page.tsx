@@ -162,7 +162,7 @@ import {
   threadDiLista,
 } from "@/lib/testi-elenco";
 // import relativo (non «@/»): il collaudo della prova rimessa segue così il file da questa pagina
-import { esitoPallino, type EsitoPallino } from "../lib/pallino-e-precarico";
+import { esitoPallino, idsDaRimettereInGioco, type EsitoPallino } from "../lib/pallino-e-precarico";
 import { bloccoMemoriaChat } from "@/lib/memoria-chat";
 import { bollaUtenteDaTesto, mergeThreadMsgs, messaggiUguali, PLACEHOLDER_ALLEGATI } from "@/lib/chat-thread-merge";
 import {
@@ -2941,13 +2941,16 @@ Rispondi in italiano, in modo concreto e operativo. Se ti servono dati che non v
     const ids = idsDaPrecaricareInElenco(lista, mappa, testiChiestiRef.current);
     if (ids.length === 0) return;
     ids.forEach((id) => testiChiestiRef.current.add(id));
-    const dettagli = await leggiDettagliLavori(ids);
-    if (dettagli.length === 0) {
-      // Non è «questi lavori non hanno testo»: è «non sono riuscito a leggere». Tolgo il segno di
-      // «già chiesto» e ci riprovo al giro dopo, invece di restare muto fino al ricaricamento.
-      ids.forEach((id) => testiChiestiRef.current.delete(id));
-      return;
+    let dettagli: Awaited<ReturnType<typeof leggiDettagliLavori>> = [];
+    try {
+      dettagli = await leggiDettagliLavori(ids);
+    } catch {
+      // errore di rete: nessuna riga è arrivata, tutte tornano in gioco (sotto)
     }
+    // Non «tutti o nessuno»: tolgo il segno di «già chiesto» solo alle righe NON arrivate affatto (lettura
+    // fallita o parziale). Una riga arrivata vuota è un lavoro senza testo: non va richiesta ogni otto secondi.
+    idsDaRimettereInGioco(ids, dettagli).forEach((id) => testiChiestiRef.current.delete(id));
+    if (dettagli.length === 0) return;
     const prima = lavoriRef.current;
     const dopo = fondiDettagli(prima, dettagli);
     if (!lavoriUguali(prima, dopo)) setLavori(dopo);
