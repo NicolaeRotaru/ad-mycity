@@ -30,7 +30,7 @@ test("0x10, spazi e suffissi non numerici non spostano la numerazione", () => {
   }
 });
 
-test("numeroDiId legge solo cifre intere sicure", () => {
+test("la lettura del numero legge solo cifre intere sicure", () => {
   assert.equal(numero(P + "07", P), 7);
   assert.equal(numero(P + "1e3", P), null);
   assert.equal(numero(P + "0x10", P), null);
