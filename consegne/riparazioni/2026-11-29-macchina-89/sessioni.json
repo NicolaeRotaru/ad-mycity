@@ -82,7 +82,7 @@
       }
     },
     "R06": {
-      "id": "session_015BmpnWqxU8CwRwgVYjZyHA",
+      "id": "session_015BmpnXugjg8pfAdcQ4R56q",
       "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m06",
       "onda": 1,
       "ultracode": false,
@@ -94,6 +94,28 @@
         "verifica": "rosso_dichiarato: radiografia, verdetti senza lettore, .riparazione/ in allocazione-check",
         "costo_usd": 21.84,
         "nota": "oltre il 70% senza avviso: la regia non legge più cost_usd delle figlie"
+      },
+      "primo": {
+        "id": "session_015BmpnWqxU8CwRwgVYjZyHA",
+        "archiviata": "2026-11-29 15:27",
+        "costo_usd": 22.55,
+        "perche": "386 mila token: il giro di correzione lo fa R06 secondo"
+      },
+      "titolo": "R06 secondo",
+      "giro_correzione": {
+        "aperta": "2026-11-29 15:27",
+        "partenza": "2a148df90005a047f40f0ca332c2a72a5f40cb43",
+        "voci": [
+          "R06-012",
+          "R06-006",
+          "R06-011",
+          "R06-002",
+          "R06-003",
+          "R06-005",
+          "R06-007"
+        ],
+        "perche": "tre rompe_altro (012 non compila) e quattro parziali nella parte che sta nei suoi file",
+        "ultracode": false
       }
     }
   },
@@ -142,6 +164,19 @@
           "getHealthNegozi marketplace-db.ts:473-474, Math.max con NaN: verde a un negozio fermo da 70 giorni (classe AR-909, non nato da R04)",
           "guardiano dei KPI rosso fisso al primo contenuto, e giro.sh:667 dice «KPI senza definizione»"
         ]
+      },
+      "finita": {
+        "quando": "2026-11-29 15:25",
+        "punta": "0a5498841bdeae8fc7ad20ed69857071039e893b",
+        "esito": "R04: 8 reggono, 3 rompe_altro (006, 007, 011). R06: 4 reggono (001, 004, 009, 010), 4 parziali (002, 003, 005, 007), 3 rompe_altro (006, 011, 012), 008 serve_file_altrui con la diff che si applica pulita su 9d41507",
+        "valida_collaudo": "verde, rilanciato dalla regia quinta alle 15:28; guardia-ramo verde (solo collaudi/K02.json)",
+        "costo_usd": 14.16,
+        "token": 298590,
+        "nuovi": [
+          "RadiografiaDiSe.tsx:588 senza riserva su null (estetico)",
+          "scrivi-json.mjs:137 in sola lettura torna null senza stampare, ma il messaggio dice «vedi qui sopra»"
+        ],
+        "per_il_ricollaudo": "K02 è a 298 mila token: il ricollaudo di R04 secondo e R06 secondo lo fa «K02 secondo»"
       }
     }
   },

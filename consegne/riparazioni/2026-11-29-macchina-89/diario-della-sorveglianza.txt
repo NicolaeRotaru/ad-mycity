@@ -40,3 +40,5 @@
 2026-11-29 15:21 · R04 · giro di correzione · guardia – · referto – · unione – · aperto R04 secondo (session_015BmpnYF2pT72mT8Wm9GxQy) dalla punta 7f49ef9 per 006, 007, 011; R04 primo archiviato
 2026-11-29 15:21 · K02 · in lavoro · voci R06 nel collaudo (11 reggono finora, finita false) · nessuna
 2026-11-29 15:23 · R04 · piano del giro di correzione arrivato (3 voci, prove in file propri, 1 subagente sonnet) · approvato con due note: conto dei carrelli con gli stessi filtri della lettura normale; niente secondi tentativi
+2026-11-29 15:28 · K02 · finita · guardia ✅ (solo collaudi/K02.json) · valida-collaudo ✅ · R06: 4 reggono, 4 parziali, 3 rompe_altro (012 non compila), 008 diff applicabile · copiato in collaudi/
+2026-11-29 15:28 · R06 · giro di correzione · aperto R06 secondo (session_015BmpnXugjg8pfAdcQ4R56q) dalla punta 2a148df per 012, 006, 011 e le parziali 002, 003, 005, 007; R06 primo archiviato (22,55 $)
