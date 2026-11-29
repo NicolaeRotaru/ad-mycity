@@ -21,7 +21,7 @@ campagna: 2026-11-29-macchina-89
 - File: `perimetro.json`, `piano.json` in questa cartella.
 - **Ridivisa dalla regia (2026-11-29 13:20)**, prima di aprire qualunque sessione: con la divisione di `dividi` tutte e 6 le sessioni avevano gravi, quindi tutte con ultracode. Impaccate per gruppi di file in comune (nessun file con due padroni, le 4 rimandate entrano): `copertura-prima` e `segnaposti` verdi.
   - R01 ha 15 voci, con 2 bloccanti e 10 gravi. R02 ne ha 16, con 11 gravi. R03 ne ha 16, con 12 gravi.
-  - In R03 c'è anche un minore delicato: AR-1022, i token visibili nell'ambiente delle prove.
+  - In R02 c'è anche un minore delicato: AR-1022, i token visibili nell'ambiente delle prove.
   - R01-R03 lavorano con ultracode solo se Nicola lo conferma (vedi sotto).
   - R04 12 · R05 10 · R06 12: soli medi e minori, testo riletto voce per voce, nessun delicato → senza ultracode.
   - Alla regia restano 8 voci che toccano i file condivisi (CLAUDE.md, MANUALE-AD.md, COMANDI.md, settings.json, malattie.json): una corsia sola sul ramo unito, dopo l'onda 1, perché quei file sono di Nicola (🟡 con firma).
