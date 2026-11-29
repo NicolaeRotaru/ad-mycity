@@ -1948,3 +1948,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Regia:** Nicola ha prima scritto «R B» e subito dopo «ho sbagliato: R A». Le squadre R01, R02 e R03 (i difetti gravi) lavorano con ultracode. Il tetto della campagna passa da 300 a circa 310 $, la stima di A che Nicola aveva davanti. Correzione mandata alla regia seconda.
 - **AI del sito (56, 57, 58):** le funzioni si collegano e hanno i loro tetti (2 € al giorno per negozio, 20 € per il sito), ma il lavoro lo fa l'AD e mai un'API di IA a pagamento. È coerente col fatto ad.uso-e-crediti.
 - **Colore:** 🟡.
+
+## 2026-11-29 16:18 — Menu dell'admin, modalità notturna, categorie richiudibili: richiesta di unione aperta
+- **Cosa:** tre richieste di Nicola dalle foto del pannello admin (13:59 e 14:04): il piede della barra admin diventa un menu come quello del venditore; MyCity ha la modalità notturna; ogni categoria dell'admin è una finestra che si apre e si chiude. Tutto in NicolaeRotaru/mycity#391, ramo `claude/gallant-albattani-ha41jd`.
+- **Come, la notte:** i colori di Tailwind diventano variabili (fondi e tinte separati); di giorno valgono gli esadecimali di sempre, quindi il sito chiaro non cambia. Il server legge il cookie `mc_tema` (tecnico, dichiarato nella pagina Cookie). Scelta mia: la notte parte spenta per tutti e si accende solo con l'interruttore, perché alcuni colori scritti a mano nei componenti non la seguono ancora; «come il telefono» automatico si può aggiungere dopo.
+- **Collaudo:** bocciato al primo giro (Tailwind ricopiava le regole di `addBase` che nominano classi per ogni variante: 93 copie, CSS da 230 KB a 1,3 MB; e i link nudi di app/globals.css vincevano a pari peso). Lezione per chi scrive plugin di Tailwind: nei selettori di `addBase` le classi delle utilità si scrivono come attributi `[class~="…"]`. Il freno è la prova che compila il CSS vero e conta le regole della notte.
+- **Colore:** 🟡 (codice in un ramo, PR aperta; l'unione è di Nicola).
+
