@@ -15,3 +15,22 @@ test("una frase che non c'e' non viene inventata", () => {
   const testo = "uno due tre " + "x".repeat(60) + " quattro";
   assert.deepEqual(posizioni(appiattisci(testo), comeRegola("uno due tre quattro")), []);
 });
+
+test("la ricerca della parola dopo non scandisce oltre la finestra: i caratteri scanditi crescono col file", () => {
+  // Si contano (in modo deterministico, niente cronometro) i caratteri che indexOf attraversa.
+  // Il file e' fatto di tante «a» e la frase cerca una «zzz» che non c'e': senza finestra ogni «a»
+  // scandisce fino a fine file (quadrato), con la finestra ne scandisce una manciata.
+  const piatto = "a ".repeat(10000);
+  const lunghezza = piatto.length;
+  const originale = String.prototype.indexOf;
+  let scanditi = 0;
+  String.prototype.indexOf = function (cerca, da = 0) {
+    const r = originale.call(this, cerca, da);
+    scanditi += r < 0 ? this.length - da : r - da + String(cerca).length;
+    return r;
+  };
+  let trovate;
+  try { trovate = posizioni(piatto, ["a", "zzz"]); } finally { String.prototype.indexOf = originale; }
+  assert.deepEqual(trovate, []);
+  assert.ok(scanditi < 60 * lunghezza, `scanditi ${scanditi} caratteri su un file da ${lunghezza}: ${(scanditi / lunghezza).toFixed(0)} volte il file, e' il quadrato`);
+});

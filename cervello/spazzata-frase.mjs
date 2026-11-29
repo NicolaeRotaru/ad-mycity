@@ -64,8 +64,11 @@ export function posizioni(piatto, parole) {
     for (let i = 1; i < parole.length && fini.length; i++) {
       const prossime = new Set();
       for (const fine of fini) {
-        for (let dove = piatto.indexOf(parole[i], fine); dove >= 0 && dove - fine <= DISTANZA_MASSIMA; dove = piatto.indexOf(parole[i], dove + 1)) {
-          prossime.add(dove + parole[i].length);
+        // Si guarda SOLO dentro la finestra: la ricerca si ferma dove la finestra finisce, invece di
+        // scandire fino a fine file e scartare dopo. Cosi' il costo cresce col file, non col quadrato.
+        const finestra = piatto.slice(fine, fine + DISTANZA_MASSIMA + parole[i].length);
+        for (let dove = finestra.indexOf(parole[i]); dove >= 0; dove = finestra.indexOf(parole[i], dove + 1)) {
+          prossime.add(fine + dove + parole[i].length);
         }
       }
       fini = [...prossime];
