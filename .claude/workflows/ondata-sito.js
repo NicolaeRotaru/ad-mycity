@@ -135,7 +135,10 @@ for (const p of PAC) {
   if (!Array.isArray(p.file)) p.file = []
   if (!p.rischio) p.rischio = "nessuno"
 }
-const RISERVA_RIESAME = Math.min(MAX_REVISORI, PAC.length)
+// Il riesame fa un revisore per LENTE (non per pacchetto): il posto tenuto da parte si conta sulle lenti attese
+// dal piano, le stesse con cui il riesame raggruppera' i file (lenti_per_file, poi la lente del pacchetto), con tetto 4.
+const LENTI_ATTESE = new Set(PAC.flatMap((p) => p.file.map((f) => LPF[f] || p.lente || "qa-flussi")))
+const RISERVA_RIESAME = Math.min(MAX_REVISORI, LENTI_ATTESE.size)
 
 // ── i freni ────────────────────────────────────────────────────────────────────────────────────
 const HA_BUDGET = typeof budget !== "undefined" && budget && budget.total

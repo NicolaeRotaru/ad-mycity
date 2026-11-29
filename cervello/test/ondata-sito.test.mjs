@@ -706,10 +706,12 @@ test("AR-1015 — il motivo di un riesame mancato dice quale freno: budget, tett
   for (const s of b.esito.riesame_non_concluso) assert.match(s.perche, /budget/, s.lente);
   assert.doesNotMatch(b.esito.motivo, /non ha risposto|tetto/, "un budget finito non e' un revisore muto ne' un tetto");
   assert.match(b.esito.motivo, /budget del motore finito/);
-  // Tetto: un pacchetto con due file in due lenti, tetto 3, riserva del riesame 1: il secondo revisore non c'entra.
-  const due = { ondata: 7, pacchetti: [{ chiave: "components/cart/Pay.tsx", file: ["components/cart/Pay.tsx", "components/cart/Riga.tsx"], rischio: "nessuno", lente: "frontend-ux", difetti: [{ chiave: "frontend-ux|pulsante sparito", titolo: "Pulsante sparito", gravita: "grave" }] }],
+  // Tetto: il piano dichiara un file solo (una lente, riserva 1), ma la squadra tocca anche un file di un'altra
+  // lente fuori dal piano: il riesame ne vuole due, e il secondo non ha posto. (Con le lenti del piano la riserva
+  // le copre tutte: un riesame saltato dal tetto resta possibile solo per le lenti che il piano non vedeva.)
+  const due = { ondata: 7, pacchetti: [{ chiave: "components/cart/Pay.tsx", file: ["components/cart/Pay.tsx"], rischio: "nessuno", lente: "frontend-ux", difetti: [{ chiave: "frontend-ux|pulsante sparito", titolo: "Pulsante sparito", gravita: "grave" }] }],
     lenti_per_file: { "components/cart/Pay.tsx": "frontend-ux", "components/cart/Riga.tsx": "design-system" } };
-  const t = await lancia(undefined, { ...ARGS, schede: due, max_agenti: 3 });
+  const t = await lancia((l) => (l === "squadra:components-cart-pay-tsx" ? { ramo: "r", worktree: "w", commit: "c9", chiusi: ["frontend-ux|pulsante sparito"], file_toccati: ["components/cart/Pay.tsx", "components/cart/Riga.tsx"] } : undefined), { ...ARGS, schede: due, max_agenti: 4 });
   assert.equal(t.esito.riesame_non_concluso.length, 1, JSON.stringify(t.esito.riesame_non_concluso));
   assert.match(t.esito.riesame_non_concluso[0].perche, /tetto degli agenti/);
   assert.match(t.esito.motivo, /tetto degli agenti raggiunto/);
@@ -1147,4 +1149,23 @@ test("un grave nato su un pacchetto gia' fermato da un altro riesame non lancia 
   assert.equal(esito.gravi_aperti.length, 1, "il grave non sparisce");
   assert.match(esito.gravi_aperti[0].perche, /gia' fermo/);
   assert.equal(esito.chiedi_a_nicola, true);
+});
+
+test("la riserva del riesame conta le lenti attese: con meno pacchetti che lenti e un tetto stretto nessun revisore resta senza posto", async () => {
+  // Un solo pacchetto a rischio con tre file in tre lenti: servono tre revisori. Tetto 8: la riserva di UN
+  // posto (min(4, pacchetti)) lasciava alle squadre i posti dei revisori, e un revisore saltava dal tetto.
+  const schede = {
+    ondata: 4,
+    pacchetti: [{ chiave: "lib/s/m.ts", file: ["lib/s/m.ts", "lib/s/n.ts", "lib/s/o.ts"], rischio: "soldi", lente: "l1", difetti: [{ chiave: "k1", titolo: "t", gravita: "grave" }] }],
+    lenti_per_file: { "lib/s/m.ts": "l1", "lib/s/n.ts": "l2", "lib/s/o.ts": "l3" },
+  };
+  let c = 0;
+  const scenario = (l) => (l.startsWith("collaudo") && ++c <= 2 ? { regge: false, perche: "rosso", difetti: [] } : undefined);
+  const stretto = await lancia(scenario, { ...ARGS, schede, max_agenti: 8 });
+  assert.deepEqual(stretto.esito.agenti.saltati.filter((l) => l.startsWith("riesame")), [], "nessun revisore saltato dal tetto");
+  assert.ok(stretto.esito.agenti.usati <= 8);
+  c = 0;
+  const largo = await lancia(scenario, { ...ARGS, schede, max_agenti: 9 });
+  assert.equal(largo.etichette.filter((l) => l.startsWith("riesame")).length, 3, "un revisore per lente");
+  assert.deepEqual(largo.esito.agenti.saltati, []);
 });
