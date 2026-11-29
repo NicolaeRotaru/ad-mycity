@@ -7,7 +7,7 @@ campagna: 2026-11-29-macchina-89
 # Regia · riparazione dei difetti della macchina (89 voci)
 
 In breve: sei sessioni riparano 81 difetti della macchina, la regia ne tiene 8 sui file di Nicola.
-**Ferma per limite settimanale al 96%, riparte dopo il rinnovo di giovedì 3/12 alle 10:00** (Nicola, 29/11 verso le 18:25, via AD; la riaccensione la decide lui). Stato alle 18:56: R04-R06 collaudate, nessuna figlia al lavoro, R01-R03 mai partite, spesa circa 174 $; sorveglianza muta spenta e PR #1149 non più seguita: la regia che riparte le rilancia.
+**Ferma per limite settimanale al 96%, riparte dopo il rinnovo di giovedì 3/12 alle 10:00.** Lo ha detto Nicola verso le 18:25, tramite l'AD. La riaccensione la decide lui. Alle 18:56 nessuna figlia lavora: R04-R06 sono collaudate, R01-R03 mai partite. Spesa: circa 174 $ sui 310 $ del tetto. Sorveglianza muta spenta, PR #1149 non più seguita: le rilancia la regia che riparte.
 
 ## In parole semplici
 La campagna chiude i difetti della macchina che si possono riparare senza una prova umana: sono 89.
