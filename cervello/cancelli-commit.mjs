@@ -25,8 +25,10 @@
 // Due cure insieme, perché una sola non basta: il messaggio non insegna più il comando, **e** il
 // passaggio viene contato. Togliere l'istruzione senza contare sposterebbe solo il problema.
 
-import { existsSync, appendFileSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, appendFileSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { hostname } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 /** Il marcatore che dice «sto misurando il trigger: la skill è spostata, non cancellata». */
 export const NOME_MARCATORE_MISURA = "MISURA-TRIGGER-IN-CORSO";
@@ -96,7 +98,7 @@ export function contaBypass(testo) {
   // `null` = il registro non si è potuto leggere. Il conto non è zero: non c'è. Chi legge deve
   // vedere `letto: false` e dire «non lo so» invece di stampare una fila di zeri rassicuranti.
   if (testo === null || testo === undefined) {
-    return { letto: false, totale: null, controllati: null, bypass: null, non_applicabili: null, ultimi_bypass: [] };
+    return { letto: false, totale: null, controllati: null, bypass: null, non_applicabili: null, ultimi_bypass: [], tutti_bypass: [] };
   }
   const righe = String(testo).split("\n").filter((r) => r.trim());
   const voci = righe.map((r) => {
@@ -110,7 +112,80 @@ export function contaBypass(testo) {
     bypass: voci.filter((v) => v.esito === "bypass").length,
     non_applicabili: voci.filter((v) => v.esito === "non-applicabile").length,
     ultimi_bypass: voci.filter((v) => v.esito === "bypass").slice(-5),
+    // Tutte, non le ultime cinque: lo specchio (AR-742) le unisce a quelle già viste.
+    tutti_bypass: voci.filter((v) => v.esito === "bypass"),
   };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AR-742 — LO SPECCHIO: il conto che vive in .git non esce dalla macchina che lo scrive.
+// Il registro sta in `.git/registro-cancelli.log`, ed è giusto così: non è contenuto del progetto e
+// non deve finire in una PR. Ma allora il numero delle forzature sul server Nicola non lo vede, e a
+// ogni clone nuovo riparte da zero. Lo specchio è una copia del conto FUORI da .git, in un file che
+// il giro porta con la memoria: una sezione per macchina, e le forzature viste si UNISCONO a quelle
+// di prima invece di sostituirle. Così un clone nuovo, col registro vuoto, non azzera la storia.
+
+/** Dove il giro tiene lo specchio, dentro la memoria che esce dalla macchina. */
+export const SPECCHIO_PREDEFINITO = "MyCity-Vault/90-Memoria-AI/auto-coscienza/cancelli-commit.json";
+
+const chiaveBypass = (b) => `${b?.quando ?? ""}\t${b?.sha ?? ""}`;
+
+/**
+ * Lo specchio nuovo, dal precedente e dal conto di adesso. PURA.
+ *
+ * `precedente` = lo specchio già scritto (o null se non c'era). Le forzature di questa macchina si
+ * uniscono a quelle già viste (stessa ora e stesso commit = la stessa), quelle delle altre macchine
+ * restano com'erano. Un conto non letto (`letto: false`) non produce uno specchio: torna null.
+ */
+export function unisciSpecchio(precedente, conto, { macchina, quando } = {}) {
+  if (!conto || conto.letto !== true) return null;
+  const nome = String(macchina || "").trim() || "sconosciuta";
+  const prima = precedente && typeof precedente === "object" && precedente.macchine && typeof precedente.macchine === "object" ? precedente.macchine : {};
+  const macchine = { ...prima };
+  const viste = new Map();
+  for (const b of Array.isArray(prima[nome]?.bypass_visti) ? prima[nome].bypass_visti : []) viste.set(chiaveBypass(b), b);
+  for (const b of Array.isArray(conto.tutti_bypass) ? conto.tutti_bypass : conto.ultimi_bypass || []) {
+    if (!viste.has(chiaveBypass(b))) viste.set(chiaveBypass(b), { quando: b.quando, sha: b.sha, motivo: b.motivo });
+  }
+  macchine[nome] = {
+    aggiornato: quando,
+    registro_locale: { totale: conto.totale, controllati: conto.controllati, bypass: conto.bypass, non_applicabili: conto.non_applicabili },
+    bypass_visti: [...viste.values()],
+  };
+  const bypassTotali = Object.values(macchine).reduce((n, m) => n + (Array.isArray(m?.bypass_visti) ? m.bypass_visti.length : 0), 0);
+  return {
+    _cosa_e: "I commit che hanno saltato i cancelli, copiati fuori da .git perché il numero esca dalla macchina che lo scrive (AR-742). Lo scrive `node cervello/cancelli-commit.mjs rapporto --specchio <file>`.",
+    aggiornato: quando,
+    bypass_totali: bypassTotali,
+    macchine,
+  };
+}
+
+/**
+ * Scrive lo specchio unendolo a quello che c'è già. Uno specchio che c'è ma non si legge NON si
+ * sovrascrive: è storia, e un conto ripartito da zero sarebbe la bugia rassicurante.
+ * @returns {{scritto: boolean, perche: string, specchio?: object}}
+ */
+export function scriviSpecchio(file, conto, { macchina, quando } = {}) {
+  if (!conto || conto.letto !== true) return { scritto: false, perche: "il registro dei cancelli non si è potuto leggere: lo specchio resta com'era" };
+  let precedente = null;
+  if (existsSync(file)) {
+    try {
+      precedente = JSON.parse(readFileSync(file, "utf8"));
+    } catch (e) {
+      return { scritto: false, perche: `lo specchio ${file} c'è ma non si legge (${e?.message || e}): non lo sovrascrivo` };
+    }
+  }
+  const specchio = unisciSpecchio(precedente, conto, { macchina, quando });
+  try {
+    mkdirSync(dirname(file), { recursive: true });
+    const tmp = `${file}.scrittura-${process.pid}`;
+    writeFileSync(tmp, JSON.stringify(specchio, null, 2) + "\n");
+    renameSync(tmp, file);
+  } catch (e) {
+    return { scritto: false, perche: `lo specchio ${file} non si scrive: ${e?.message || e}` };
+  }
+  return { scritto: true, perche: "", specchio };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -263,6 +338,23 @@ function main(argv) {
 
   if (cmd === "rapporto") {
     const c = contaBypass(leggiRegistro(gitDir));
+    // AR-742: con --specchio il conto si copia anche fuori da .git (il giro lo porta con la memoria).
+    // Uno specchio chiesto e non scritto è un cieco: il rapporto esce 2, qualunque sia il conto.
+    const iSpecchio = argv.indexOf("--specchio");
+    if (iSpecchio >= 0) {
+      const iMacchina = argv.indexOf("--macchina");
+      const dato = argv[iSpecchio + 1];
+      const fileSpecchio = dato && !dato.startsWith("--") ? dato : join(dirname(fileURLToPath(import.meta.url)), "..", SPECCHIO_PREDEFINITO);
+      const s = scriviSpecchio(fileSpecchio, c, {
+        macchina: iMacchina >= 0 && argv[iMacchina + 1] ? argv[iMacchina + 1] : hostname(),
+        quando: new Date().toISOString().slice(0, 16).replace("T", " "),
+      });
+      if (!s.scritto) {
+        console.error(`⚪ SPECCHIO DEI CANCELLI non scritto: ${s.perche}`);
+        if (argv.includes("--json")) console.log(JSON.stringify(c, null, 2));
+        return 2;
+      }
+    }
     if (argv.includes("--json")) {
       console.log(JSON.stringify(c, null, 2));
       return c.letto ? 0 : 2;
