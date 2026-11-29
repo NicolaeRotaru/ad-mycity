@@ -2,3 +2,4 @@
 # Formato letto da: node cervello/riparazione-sessioni.mjs perimetro --risposte <questo file>
 # chiave<TAB>numero della domanda<TAB>risposta<TAB>quando
 pagamenti-stripe|con la carta il fattorino viene pagato o no su un ordine rimborsato a seconda dell'orario del rimborso	1	A: il fattorino viene pagato sempre a consegna fatta; refundOrder e il webhook dei rimborsi non riprendono il suo compenso, a qualunque ora arrivi il rimborso	2026-11-29 03:40
+pagamenti-stripe|su un rimborso parziale al negozio si toglie una quota sbagliata, anche quando si rimborsa solo la consegna	2	A: sui rimborsi parziali la quota del negozio si calcola solo sulla merce rimborsata (90%); se si rimborsa solo la consegna, al negozio non si toglie niente	2026-11-29 03:43
