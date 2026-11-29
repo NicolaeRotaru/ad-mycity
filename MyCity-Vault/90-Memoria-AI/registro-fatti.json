@@ -2233,11 +2233,37 @@
     {
       "id": "strategia.zero-dipendenti",
       "nome": "MyCity non ha dipendenti: la macchina fa l'online, i partner il fisico",
-      "valore": "MyCity non ha dipendenti e non li avrà mai. È un'azienda autonoma: la macchina, cioè l'AD digitale con i suoi senior, gestisce da sola tutte le sfere dell'azienda che si possono fare online, al posto dei dipendenti: marketing, sviluppo, vendite, conti, assistenza e il resto. Dove serve una presenza fisica nel mondo reale, che la macchina ancora non può avere, MyCity usa partner commerciali: per esempio scattiDG per foto e video (agenzia.nome). Nicola resta il proprietario: la rotta, le firme e le responsabilità legali sono sue (CLAUDE.md, «Cosa resta umano»). Le conseguenze ancora aperte, cioè i piani scritti prima che prevedono di assumere rider o un coordinatore, stanno in LAVORO-APERTO.md.",
-      "fonte": "Nicola in chat all'AD (session_01R8112L1aM88gNk6hpnU6gX), 28/11/2026 verso le 12:20: «MyCity è senza dipendenti, è autonoma, sa ragionare, è viva, non ha bisogno di dipendenti [...] sfrutta i partner commerciali solo lì dove non può arrivare fisicamente, invece dove lei può fare da sola online, sostituendo i dipendenti. Si parla di marketing, si parla di sviluppo e via dicendo [...] I dipendenti, come ho detto, non li avrà mai.»",
-      "aggiornato": "2026-11-28 12:25",
-      "storia": [],
-      "caccia": [],
+      "valore": "MyCity non ha dipendenti e non li avrà mai. È un'azienda autonoma: la macchina, cioè l'AD digitale con i suoi senior, gestisce da sola tutte le sfere dell'azienda che si possono fare online, al posto dei dipendenti: marketing, sviluppo, vendite, conti, assistenza e il resto. Dove serve una presenza fisica nel mondo reale, che la macchina ancora non può avere, MyCity usa partner commerciali: per esempio scattiDG per foto e video (agenzia.nome), e per le consegne un'azienda partner con i suoi rider, pagata per il servizio. Nicola resta il proprietario: la rotta, le firme e le responsabilità legali sono sue (CLAUDE.md, «Cosa resta umano»). I piani scritti prima che prevedevano di assumere rider o un coordinatore sono stati riscritti il 28/11/2026, su richiesta di Nicola.",
+      "fonte": "Nicola in chat all'AD (session_01R8112L1aM88gNk6hpnU6gX), 28/11/2026 verso le 12:20: «MyCity è senza dipendenti [...] I dipendenti, come ho detto, non li avrà mai.»; verso le 12:40: «Sì, togli il fatto che MyCity ha dei dipendenti perché non avrà mai dipendenti».",
+      "aggiornato": "2026-11-28 14:09",
+      "storia": [
+        {
+          "valore": "MyCity non ha dipendenti e non li avrà mai. È un'azienda autonoma: la macchina, cioè l'AD digitale con i suoi senior, gestisce da sola tutte le sfere dell'azienda che si possono fare online, al posto dei dipendenti: marketing, sviluppo, vendite, conti, assistenza e il resto. Dove serve una presenza fisica nel mondo reale, che la macchina ancora non può avere, MyCity usa partner commerciali: per esempio scattiDG per foto e video (agenzia.nome). Nicola resta il proprietario: la rotta, le firme e le responsabilità legali sono sue (CLAUDE.md, «Cosa resta umano»). Le conseguenze ancora aperte, cioè i piani scritti prima che prevedono di assumere rider o un coordinatore, stanno in LAVORO-APERTO.md.",
+          "fino_a": "2026-11-28 14:09"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "oltre cui si assume il 1° rider",
+          "dal": "2026-11-28 14:09"
+        },
+        {
+          "pattern": "Primo hire = \"hub master\"",
+          "dal": "2026-11-28 14:09"
+        },
+        {
+          "pattern": "il primo coordinatore umano",
+          "dal": "2026-11-28 14:09"
+        },
+        {
+          "pattern": "Assumere/ingaggiare un rider",
+          "dal": "2026-11-28 14:09"
+        },
+        {
+          "pattern": "MyCity non ha dipendenti e non li avrà mai. È un'azienda autonoma: la macchina, cioè l'AD digitale con i suoi senior, gestisce da sola tutte le sfere dell'azienda che si possono fare online, al posto dei dipendenti: marketing, sviluppo, vendite, conti, assistenza e il resto. Dove serve una presenza fisica nel mondo reale, che la macchina ancora non può avere, MyCity usa partner commerciali: per esempio scattiDG per foto e video (agenzia.nome). Nicola resta il proprietario: la rotta, le firme e le responsabilità legali sono sue (CLAUDE.md, «Cosa resta umano»). Le conseguenze ancora aperte, cioè i piani scritti prima che prevedono di assumere rider o un coordinatore, stanno in LAVORO-APERTO.md.",
+          "dal": "2026-11-28 14:09"
+        }
+      ],
       "esenzioni": []
     },
     {

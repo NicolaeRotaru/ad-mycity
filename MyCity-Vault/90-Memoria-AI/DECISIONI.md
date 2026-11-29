@@ -1792,6 +1792,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Aperto:** quattro documenti prevedono ancora assunzioni: `06-Piani/Piano Operativo.md` riga 122, `05-Soldi-Rischi/Rischi & Compliance.md` riga 24, `05-Soldi-Rischi/REGISTRO-RISCHI.json` riga 48, `07-Agenti/kit/people-talent-KIT.md` riga 160. Non li ho riscritti: due sono pagine di Nicola, e il rimedio per i rider è una scelta legale. La domanda a Nicola è in LAVORO-APERTO.
 - **Colore:** 🟢 per la memoria; la riscrittura dei piani è 🟡 e aspetta la firma di Nicola.
 
+## 2026-11-28 13:10 — Tolti i dipendenti dai piani, e parte la biblioteca della macchina (decisioni di Nicola)
+- **Cosa ha detto Nicola:** verso le 12:40: «togli il fatto che MyCity ha dei dipendenti perché non avrà mai dipendenti [...] prendi tutto in scaffale e inizia a studiare il più possibile [...] studia anche tantissimo la programmazione [...] impara su ogni sfera dell'azienda, ogni reparto».
+- **Fatto, dipendenti:** riscritti sette punti in sei file (Piano Operativo, Operazioni & Logistica, Piano Finanziario, Rischi & Compliance, REGISTRO-RISCHI, people-talent nel KIT e nella scheda). Al posto delle assunzioni, un'azienda di consegne partner con i suoi rider. Il fatto `strategia.zero-dipendenti` caccia le frasi vecchie.
+- **Fatto, rete:** alle 13:00 Nicola ha approvato sulla card 20 siti in sola lettura nell'ambiente Default (elenco in `Biblioteca/README.md`).
+- **Fatto, studio:** creata `Biblioteca/` con regole e formato; 12 senior in parallelo, uno scaffale ciascuno. Preventivo: 12 agenti da 80-150 mila token, circa 1-1,8 milioni in tutto, sotto il tetto dei 2 milioni (regola ⑱).
+- **Colore:** 🟢 per lo studio e la memoria; 🟡 per i piani riscritti (firmati da Nicola in chat) e per le regole che entreranno nei KIT (aspettano la firma).
 ## 2026-11-28 13:15 — Le PR del 28/11: la #355 entra da sola, e la #1122 entra sistemata (🔴, firma di Nicola)
 - **Orari:** ora di Piacenza.
 - **Correzione della voce delle 12:45:** la mycity#355 non è entrata con la #374. Alle 12:58 un'altra sessione l'ha corretta con la stessa modifica, byte per byte. Ho unito la #355 (squash 3650c067) e chiuso la #374 come doppione. La ad-mycity#1121 è chiusa con un rimando alla #1123, perché qui i merge normali non sono ammessi.
@@ -1824,6 +1830,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa ho trovato:** il dominio vero è collegato a Vercel e funziona: `www.mycity-marketplace.com` risponde 200, il dominio senza `www` rimanda lì. Ma anche `mycity-phi.vercel.app`, l'indirizzo che Vercel dà al progetto, resta acceso e non rimanda da nessuna parte. Nicola lo apriva da lì. Il browser tiene accesso e carrello separati per indirizzo, mentre email, ritorni da Stripe e link del sito portano su `www`. Nei registri di Supabase delle 24 ore fino alle 14:10: 1.235 chiamate da pagine su `mycity-phi`, 5.746 dal dominio; 5 accessi con Google su 28 tornavano sull'indirizzo vecchio.
 - **Cosa ho fatto:** rimando permanente (308) nel middleware del sito, solo per `mycity-phi.vercel.app`, solo pagine GET e HEAD. Anteprime, singole pubblicazioni e `/api/` restano fuori. Collaudo separato del senior `qa`: nessun difetto grave, 3 casi mancanti nella prova, aggiunti. PR NicolaeRotaru/mycity#377. Il flusso n8n 17 apriva il sito sull'indirizzo vecchio: PR NicolaeRotaru/N8N#44.
 - **Colore:** 🟡 per le due PR. L'unione e quindi la produzione sono 🔴: la firma è di Nicola.
+
+## 2026-11-28 15:49 — Armonia nascosta: chi ha una firma, email e ricevute, la pagina dei negozi (🟡, firma di Nicola)
+- **Cosa ha chiesto Nicola:** «ti dico di sì a tutte e 3 le domande». Le domande erano tre proposte dell'AD con la sua raccomandazione: niente firma personale per clienti e rider; email e ricevute in armonia, solo con proporzioni; accelerare sulla pagina dei negozi, mostrando le immagini prima di unire.
+- **Come l'ho letto:** il sì vale per le tre raccomandazioni. Per la prima, quindi, clienti e rider NON hanno una firma personale. È la strada prudente: se Nicola intendeva il contrario, la firma personale si può aggiungere dopo, mentre togliere una profilazione già fatta no.
+- **Fatto:** la copertina della pagina di ogni negozio, quando non ha una foto, porta la trama della firma di quel negozio nella parte alta. La firma nasce dal giorno d'iscrizione a Piacenza, e la bozza del sito usa ora lo stesso giorno, prima era quello in UTC. Le email e le ricevute hanno la cornice con gli spazi di Fibonacci, la colonna di 610 px e i titoli a 26 px. Le immagini sono andate a Nicola prima dell'unione.
+- **Colore:** 🟡. Codice sul ramo della mycity#375, da unire dopo che Nicola ha visto le immagini.
 
 ## 2026-11-28 17:13 — Il menu dell'account sul telefono e la campanella dell'admin (🟡, aspetta la firma di Nicola)
 - **Orari:** ora di Piacenza.
@@ -1899,7 +1911,7 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Scelta mia, da confermare:** sulle vetrine della home niente «apri e chiudi» sul posto. Per chi compra aprire vuol dire entrare: un passaggio in più è fatica (paletto ④ di CONTESTO_BUSINESS).
 - **Colore:** 🟡 codice in un ramo con PR; l'unione è 🔴 e la firma Nicola.
 
-## 2026-11-29 04:40 — La home si stringe sul telefono (mycity#388, stessa PR)
+## 2026-11-29 03:56 — La home si stringe sul telefono (mycity#388, stessa PR)
 - **Cosa:** sul telefono il piè di pagina ha i gruppi di link che si aprono e si chiudono (da 1.177 a 710 punti, su ogni pagina); «Come funziona» è a righe, ma solo se il riquadro è largo almeno 16rem (da 729 a 616 punti). Commit `bad5616c` e `1a234366`.
 - **Perché:** Nicola, 2026-11-29 03:30, «poi se hai ancora tempo falla per tutta la home e le altre pagine»; alla domanda su dove partire ha scelto «Tutta la home, subito». La testata è rimasta: per stringerla andavano cambiate le parole dei pulsanti.
 - **Collaudo:** il terzo giro ha bocciato i passi col testo al 200% (351 punti su 280); riparato con la condizione dei 16rem, il ricollaudo regge 4 su 4.
@@ -1908,4 +1920,20 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 ## 2026-11-29 04:22 — Esito: la mycity#388 è unita e online
 - **Cosa:** unita alle 04:09 con squash (`8659dd2`), tutte le verifiche automatiche verdi (le due della cassa vera saltate come sempre), GitHub la dava senza conflitti. Controllata sul sito vero alle 04:21 dal telefono: piè di pagina a gruppi apribili (710 punti), «Come funziona» a righe, vetrine col nome intero, home da 4.545 a 4.050 punti.
 - **Colore:** 🔴 l'unione, firmata da Nicola: «quando la pr è pronta fai il marge».
+## 2026-11-29 02:40 — Nicola: «se la PR è pronta e hai fatto tutto giusto fai il merge»
+- **Cosa:** in questa sessione l'AD unisce da sé le proprie richieste quando la CI è tutta verde e non ci sono conflitti. Unite alle 02:38 NicolaeRotaru/mycity#386 (i loghi dei negozi sopra la barra in alto, trovato da Nicola con una foto) e NicolaeRotaru/ad-mycity#1144 (le misure del 29/11).
+- **Perché:** il lavoro pronto restava fermo in attesa di un clic.
+- **Colore:** 🔴 l'unione sul sito (è una pubblicazione), firmata da Nicola con questa frase. Non è scritta in `registro-fatti.json` (`flusso.pr-sempre`): vale per questa sessione finché lui non dice che vale sempre.
+
+## 2026-11-29 02:45 — Nicola: «riapri quelli fermi dal 5 novembre e trova i file delle 20 a metà»
+- **Cosa:** tolto il rinvio del 5/11 dalle 123 voci della macchina («li riprendiamo dopo aver finito di risolvere il marketplace»). Il testo del rinvio resta nella scheda, nel campo `ripresa_tolta`: non si cancella niente. Scritto il campo `dove` nelle 20 voci a metà o senza indirizzo, coi file che esistono alla base.
+- **Cosa è venuto fuori:** le 123 sono tutte a prova umana, quindi il perimetro le tiene ancora fuori dalle lavorabili. Le 9 voci senza indirizzo sono entrate: le lavorabili salgono da 80 a 89. Due voci sembrano già risolte e restano da confermare: AR-618 (0 senior su 120 senza il campo model) e AR-047 (oggi c'è una sola cartella memoria-squadra).
+- **Colore:** 🟡, chiesto da Nicola.
+
+## 2026-11-29 03:29 — Unita la mycity#387: la pagina dei negozi con la loro firma e le email in proporzione (🔴, firma di Nicola)
+- **Cosa ha chiesto Nicola:** «se è pronta e hai fatto tutto giusto mergia la pr».
+- **Prima di unire:** su GitHub 10 controlli verdi e 1 saltato apposta (la cassa vera), sulla testa esatta 7707b149, base uguale a main, nessun conflitto. Il ramo era allineato a main: 9 conflitti con le riparazioni dell'onda 3 risolti tenendo i loro testi.
+- **Fatto:** unione con squash, commit 2dd5759. Su main va online da solo su Vercel.
+- **Nota:** la mycity#375 era stata unita il 28/11 alle 14:40 con la sola prima parte; la pagina dei negozi e le email sono entrate adesso.
+- **Colore:** 🔴, pubblicazione in produzione, sulla richiesta esplicita di Nicola.
 

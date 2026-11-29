@@ -86,6 +86,22 @@ prova("⑥ un campo che NON è del lotto non fa scattare niente (la nota, il tit
   assert.deepEqual(t, [], "altrimenti ogni ritocco di prosa entrerebbe nel banco delle mutazioni");
 });
 
+prova("⑪ un campo di lavoro NATO DOPO è visibile da subito: il rinvio tolto, l'indirizzo scritto (AR-756)", () => {
+  // 29/11, quarta volta della stessa forma: Nicola fa togliere il rinvio del 5/11 da 123 schede e
+  // scrivere dove stanno 20 voci. Nessuno dei quattro campi dell'elenco chiuso cambia, quindi il
+  // metro di prima vedeva «zero difetti toccati» col cantiere cambiato, e la CI usciva 2.
+  const conRinvio = { difetti: prima.difetti.map((d) => (d.id === "AR-2" ? { ...d, ripresa: "rimandato da Nicola" } : { ...d })) };
+  const tolto = { difetti: conRinvio.difetti.map((d) => (d.id === "AR-2" ? { ...prima.difetti[1], ripresa_tolta: { era: d.ripresa } } : { ...d })) };
+  assert.deepEqual(difettiToccati(tolto, conRinvio), ["AR-2"], "togliere un rinvio è riaprire il lavoro su quella scheda");
+  assert.deepEqual(difettiToccati(conModifica("AR-3", { dove: "cervello/x.mjs" }), prima), ["AR-3"], "dire dove sta un difetto è lavorarci");
+  assert.deepEqual(difettiToccati(conModifica("AR-1", { campo_di_domani: 1 }), prima), ["AR-1"], "un campo che ancora non esiste non deve aspettare che qualcuno lo aggiunga a un elenco");
+});
+
+prova("⑫ ma i campi di prosa restano fuori: note, timbri e fonti non sono lavoro sulla scheda", () => {
+  const t = difettiToccati(conModifica("AR-3", { nota: "x", nota_timbro: "y", impatto_crescita_nota: "z", chiuso_il_fonte: "w", lezione: "v", timbro_ricostruito: true }), prima);
+  assert.deepEqual(t, [], "altrimenti il server, che riscrive le note a ogni giro, accenderebbe il banco delle mutazioni su tutto");
+});
+
 prova("⑦ senza un termine di paragone il metro dice «non lo so», non «niente»", () => {
   assert.equal(difettiToccati(prima, null), null, "un vuoto qui verrebbe letto come «nessun difetto toccato»");
 });
