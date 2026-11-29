@@ -161,6 +161,8 @@ import {
   idsDaPrecaricareInElenco,
   threadDiLista,
 } from "@/lib/testi-elenco";
+// import relativo (non «@/»): il collaudo della prova rimessa segue così il file da questa pagina
+import { esitoPallino, type EsitoPallino } from "../lib/pallino-e-precarico";
 import { bloccoMemoriaChat } from "@/lib/memoria-chat";
 import { bollaUtenteDaTesto, mergeThreadMsgs, messaggiUguali, PLACEHOLDER_ALLEGATI } from "@/lib/chat-thread-merge";
 import {
@@ -359,7 +361,7 @@ function messaggiConvEffettivi(c: Conversazione, gruppo?: GruppoLavori | null): 
   return threadConvDiLista(c, gruppo).messaggi;
 }
 
-/** Pallino rosso: l'ultimo messaggio reale è una risposta AI e Nicola non l'ha ancora aperta/letta. */
+/** Pallino rosso: l'ultimo messaggio reale è una risposta AI e Nicola non l'ha ancora aperta/letta. Tre esiti: letta · non letta · non lo so. */
 function haRispostaNonLetta(
   c: Conversazione,
   convLette: Record<string, string>,
@@ -367,18 +369,17 @@ function haRispostaNonLetta(
   convAttiva: string | null,
   chatVisibile: boolean,
   gruppo?: GruppoLavori | null
-): boolean {
+): EsitoPallino {
   // convId resta impostato anche fuori dall'Assistente (es. Plancia): nascondere il pallino
   // solo quando la chat è DAVVERO aperta a schermo, altrimenti le risposte AD «di sfondo» spariscono.
-  if (chatVisibile && convAttiva === c.id) return false;
-  const fp = fpUltimaRisposta(c, gruppo);
-  if (!fp) return false;
-  if (convLetteFp[c.id] === fp) return false;
-  const lettaAt = convLette[c.id];
-  if (!lettaAt) return false;
-  const ts = tsUltimoAssistantFinale(c, gruppo);
-  if (!ts) return true;
-  return new Date(ts).getTime() > new Date(lettaAt).getTime();
+  return esitoPallino({
+    chatAperta: chatVisibile && convAttiva === c.id,
+    fp: fpUltimaRisposta(c, gruppo),
+    fpLetta: convLetteFp[c.id],
+    lettaAt: convLette[c.id],
+    tsUltimaRisposta: tsUltimoAssistantFinale(c, gruppo),
+    incompleto: threadConvDiLista(c, gruppo).incompleto,
+  });
 }
 
 function mergeListaConversazioni(prev: Conversazione[], incoming: Conversazione[], convAttiva: string | null): Conversazione[] {
@@ -3660,7 +3661,8 @@ Rispondi in italiano, in modo concreto e operativo. Se ti servono dati che non v
                     />
                     <button type="button" onClick={() => continuaConversazione(c.id)} className="flex-1 min-w-0 text-left">
                       <div className={`conv-row-title flex items-center gap-1.5 ${convId === c.id ? "text-brand" : ""}`}>
-                        {nonLetta && <span className="w-2 h-2 rounded-full bg-red-500 shrink-0 inline-block" title="Nuova risposta non letta" />}
+                        {nonLetta === "non-letta" && <span className="w-2 h-2 rounded-full bg-red-500 shrink-0 inline-block" title="Nuova risposta non letta" />}
+                        {nonLetta === "non-so" && <span className="w-2 h-2 rounded-full bg-red-500/30 shrink-0 inline-block" title="Sto ancora leggendo i testi: non so se c'è una risposta nuova" />}
                         <span className="truncate">{c.titolo}</span>
                       </div>
                       <div className="conv-row-meta">
@@ -3846,8 +3848,11 @@ Rispondi in italiano, in modo concreto e operativo. Se ti servono dati che non v
                         className="flex-1 min-w-0 text-left"
                       >
                         <div className={`conv-row-title flex items-center gap-1 ${attiva ? "text-brand" : ""}`}>
-                          {nonLetta && (
+                          {nonLetta === "non-letta" && (
                             <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" title="Nuova risposta non letta" />
+                          )}
+                          {nonLetta === "non-so" && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-red-500/30 shrink-0" title="Sto ancora leggendo i testi: non so se c'è una risposta nuova" />
                           )}
                           <span className="truncate text-[12.5px]">{c.titolo || "Conversazione"}</span>
                         </div>
