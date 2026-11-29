@@ -1922,3 +1922,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Nota:** la mycity#375 era stata unita il 28/11 alle 14:40 con la sola prima parte; la pagina dei negozi e le email sono entrate adesso.
 - **Colore:** 🔴, pubblicazione in produzione, sulla richiesta esplicita di Nicola.
 
+
+## 2026-11-29 12:57 — Via di Nicola alla riparazione degli 89 difetti della macchina
+- **Cosa:** Nicola, 12:54: «inizia a risolverli mentre io rispondo alle domande». Perimetro di 89 voci lavorabili (3 bloccanti, 37 gravi, 12 medi, 37 minori), fuori le 273 a prova umana. Aperta la regia nella sessione `session_015BmpnXbfHGRgmfetKM2erg`, col quaderno `consegne/riparazioni/2026-11-29-macchina-89/REGIA.md`.
+- **Perché il tetto:** la percentuale del limite settimanale Nicola non l'ha data, e la quota è in avviso. Tetto di 300 $ di listino, il massimo dell'atteso: oltre si ferma e si chiede.
+- **Colore:** 🟡 lavoro sulla macchina, in rami e richieste di unione. Unisce l'AD, con l'autorizzazione delle 02:40.
