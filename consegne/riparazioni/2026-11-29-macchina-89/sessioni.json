@@ -86,7 +86,18 @@
         "R05"
       ],
       "aperta": "2026-11-29 14:25",
-      "ultracode": false
+      "ultracode": false,
+      "finita": {
+        "quando": "2026-11-29 15:05",
+        "punta": "e47fec7",
+        "esito": "R05: 7 reggono, 2 parziali (004, 008), 0 non reggono, 0 rompe_altro; valida-collaudo verde",
+        "per_l_unione": [
+          "R05-004: la diff di stampo-check non va applicata così, manca la stampa delle scadute: giro di correzione",
+          "R05-002 e R05-009: le diff reggono",
+          "R05-008: nella sostanza chiusa, resta parziale perché la rimessa esce 2"
+        ],
+        "archiviata": "2026-11-29 15:09"
+      }
     },
     "K02": {
       "id": "session_015BmpnZ4Y5XNMtrMzzeGAL8",
