@@ -108,7 +108,21 @@
         "R06"
       ],
       "aperta": "2026-11-29 15:03",
-      "ultracode": false
+      "ultracode": false,
+      "verdetti_R04": {
+        "quando": "2026-11-29 15:15",
+        "commit": "c83c086",
+        "esito": "8 reggono, 3 rompe_altro (006, 007, 011), 0 non reggono",
+        "cure": {
+          "R04-006": "ricordare il ripiego solo quando la sonda è partita ed è stata rifiutata per la colonna che manca (marketplace-db.ts:172)",
+          "R04-007": "carrelli undefined letto come 0 da sentinelle.ts:84 e api/alert/route.ts:70/81: il numero dal Content-Range nel suo file, o i lettori (file altrui)",
+          "R04-011": "ordiniTot = paid.length (riga 367) conta ancora le righe storte: una riga nel suo file"
+        },
+        "nuovi": [
+          "getHealthNegozi marketplace-db.ts:473-474, Math.max con NaN: verde a un negozio fermo da 70 giorni (classe AR-909, non nato da R04)",
+          "guardiano dei KPI rosso fisso al primo contenuto, e giro.sh:667 dice «KPI senza definizione»"
+        ]
+      }
     }
   },
   "scelta_nicola_r01_r03": {
