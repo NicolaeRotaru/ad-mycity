@@ -20,7 +20,7 @@
 // quelli attesi — cioe' se la scheda ne stava mancando qualcuno. 3 se non ha potuto misurare.
 // Un errore di misura non esce mai 0: un verde muto e' peggio di un rosso.
 
-import { readFileSync, readdirSync, lstatSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, lstatSync, statSync, existsSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
 
 const CARTELLE = ['app', 'components', 'lib', 'messages'];
@@ -78,9 +78,12 @@ export function posizioni(piatto, parole) {
   }
 }
 
-function* fileDi(radice) {
+// `saltati` e' la lista dove `fileDi` scrive tutto cio' che NON ha letto (un collegamento, una
+// sottocartella che non si apre): chi spazza lo versa fra i «non letti», cosi' un posto saltato in
+// silenzio non puo' firmare un verde sopra codice mai aperto.
+function* fileDi(radice, saltati) {
   let voci;
-  try { voci = readdirSync(radice); } catch { return; }
+  try { voci = readdirSync(radice); } catch { saltati.push([radice, 'non si apre']); return; }
   for (const v of voci) {
     if (SALTA.has(v)) continue;
     const p = join(radice, v);
@@ -88,8 +91,14 @@ function* fileDi(radice) {
     try { st = lstatSync(p); } catch { continue; }
     // I collegamenti simbolici non si seguono: uno solo dentro app/ faceva contare 41 volte lo
     // stesso posto, e faceva leggere file fuori dal repo con un percorso che sembrava interno.
-    if (st.isSymbolicLink()) continue;
-    if (st.isDirectory()) yield* fileDi(p);
+    // Ma non si saltano in silenzio: se puntano a una cartella o a un file leggibile, si dichiara.
+    if (st.isSymbolicLink()) {
+      let vero;
+      try { vero = statSync(p); } catch { continue; }
+      if (vero.isDirectory() || ESTENSIONI.has(extname(v))) saltati.push([p, 'collegamento']);
+      continue;
+    }
+    if (st.isDirectory()) yield* fileDi(p, saltati);
     else if (ESTENSIONI.has(extname(v))) yield p;
   }
 }
@@ -112,9 +121,10 @@ export function spazza(repo, frase) {
     // «4 cartelle su 4» avendone guardate 3. Si conta dopo aver davvero potuto leggerla.
     try { readdirSync(radice); } catch { mancanti.push(cartella + ' (non si apre)'); continue; }
     cartelle_lette += 1;
-    for (const file of fileDi(radice)) {
+    const saltati = [];
+    for (const file of fileDi(radice, saltati)) {
       let grezzo;
-      try { grezzo = readFileSync(file, 'utf8'); } catch { continue; }
+      try { grezzo = readFileSync(file, 'utf8'); } catch { saltati.push([file, 'non si apre']); continue; }
       file_letti += 1;
       const righe = grezzo.split('\n');
       // Appiattisco TUTTO il file in una stringa sola, tenendo da parte dove comincia ogni riga:
@@ -138,6 +148,7 @@ export function spazza(repo, frase) {
         (commento ? nei_commenti : posti).push(voce);
       }
     }
+    for (const [percorso, perche] of saltati) mancanti.push(`${relative(repo, percorso)} (${perche})`);
   }
   return { frase, posti, nei_commenti, cartelle_lette, file_letti, mancanti };
 }
