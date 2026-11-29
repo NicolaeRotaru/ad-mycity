@@ -7,7 +7,7 @@ campagna: 2026-11-29-macchina-89
 # Regia · riparazione dei difetti della macchina (89 voci)
 
 In breve: sei sessioni riparano 81 difetti della macchina, la regia ne tiene 8 sui file di Nicola.
-Tre sessioni lavorano dalle 13:33, tre aspettano una scelta di Nicola sul costo.
+Tutte e sei lavorano senza ultracode: R04-R06 dalle 13:33, R01-R03 dalle 13:39.
 
 ## In parole semplici
 La campagna chiude i difetti della macchina che si possono riparare senza una prova umana: sono 89.
@@ -17,7 +17,7 @@ Esempio: R05 ripara 10 difetti piccoli in due file, tra cui la ricerca di una fr
 Niente finché la campagna non si chiude: il lavoro sta su rami a parte e nella PR #1149, in bozza.
 
 ## Cosa devi fare
-Scegliere se R01, R02 e R03 lavorano con ultracode (vedi «Il costo per chiusa»). La domanda è all'AD.
+Niente, per ora: la scelta su R01, R02 e R03 l'hai data (senza ultracode). La prossima domanda arriva alla fermata dopo l'onda 1.
 
 ## Cosa non ho verificato
 Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
@@ -62,15 +62,12 @@ Il costo delle sessioni lo leggo io con get_session: le figlie non lo vedono.
 - Piani di R04, R05 e R06 approvati alle 13:33. R04 a 1,71 $ su 25 alla consegna del piano.
 - R05: i difetti del banco escono «parziale» col mutante nel referto. AR-908 esce serve_file_altrui (la prova importa un file di R04).
 - PR #1149 abbonata alla regia seconda.
+- Nicola ha scelto B alle 13:35 («R B», riportato dall'AD): R01-R03 senza ultracode. Aperte alle 13:39, tetto 35 $ ciascuna, id in `sessioni.json`.
 - Il controllo «verdetti senza lettore» era rosso per questo file: un file nuovo deve avere zero punti difficili. Riscritto.
 
 ## Cosa resta
-1. Alla risposta di Nicola: apri R01-R03 (`ruolo-freno: riparatore-gravi`, tetto 35 $, 8 subagenti). Con A il prompt è `/effort ultracode` e il compito arriva con send_message.
-   - Il prompt: prima riga `ruolo-freno: …`, poi «leggi cervello/riparazione/LEGGIMI-riparatore.md nel tuo deposito», poi la scheda dalla sezione «Dove lavori» in giù.
-   - Poi le regole del giro: niente Workflow, una voce per commit, niente id altrui nei commit, il tetto, il worktree `../regia` per `--cartella`. Il testo intero sta in `list_events` di R04.
-   - Nelle schede R01-R03 la riga `regista:` porta l'id della regia prima: nel prompt metti quello della regia seconda.
-   - I delicati si leggono dal testo della voce, non solo dalla dimensione.
-2. Nel prompt di R03: AR-618 è già riparata, va nel referto come tale col comando di `gia-riparate.json`.
+1. Approva i piani di R01-R03 contro le schede. Il loro prompt (regole del giro e cose delicate per sessione) è nel primo evento di ognuna: per una sessione «secondo» si copia da lì.
+2. R03-015 (AR-618) è già riparata: nel referto di R03 deve uscire come tale, col comando di `gia-riparate.json`.
 3. Primo `send_later` di sorveglianza a 30 minuti dall'ultima apertura, e a 10 minuti una `list_sessions`. A ogni giro `sorveglia.sh` e il costo delle figlie con get_session.
 4. F2: K01 per R04-R06, K02 per R01-R03. F3 unione, controllore C01, FERMATA 2 all'AD.
 5. Dopo l'onda 1: le 8 voci sui file di Nicola, il controllore finale, la riga in `misure.json`.

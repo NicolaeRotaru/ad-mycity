@@ -4,9 +4,53 @@
   "pr": 1149,
   "sha_regista": "a536f27648b44711fa7917f874720ba856a854e9",
   "sessioni": {
-    "R04": { "id": "session_015BmpnXQL8i8EkQdxJ5kZ3E", "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m04", "onda": 1, "ultracode": false, "aperta": "2026-11-29 13:27" },
-    "R05": { "id": "session_015BmpnXRf1w1rgTVVFJvKho", "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m05", "onda": 1, "ultracode": false, "aperta": "2026-11-29 13:27" },
-    "R06": { "id": "session_015BmpnWqxU8CwRwgVYjZyHA", "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m06", "onda": 1, "ultracode": false, "aperta": "2026-11-29 13:27" }
+    "R01": {
+      "id": "session_015BmpnWhk7qVabw6hWJjUVB",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m01",
+      "onda": 1,
+      "ultracode": false,
+      "aperta": "2026-11-29 13:39"
+    },
+    "R02": {
+      "id": "session_015BmpnWFBSYcc44j2bv1cRz",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m02",
+      "onda": 1,
+      "ultracode": false,
+      "aperta": "2026-11-29 13:39"
+    },
+    "R03": {
+      "id": "session_015BmpnV6hSAXBSQTugo5S8h",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m03",
+      "onda": 1,
+      "ultracode": false,
+      "aperta": "2026-11-29 13:39"
+    },
+    "R04": {
+      "id": "session_015BmpnXQL8i8EkQdxJ5kZ3E",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m04",
+      "onda": 1,
+      "ultracode": false,
+      "aperta": "2026-11-29 13:27"
+    },
+    "R05": {
+      "id": "session_015BmpnXRf1w1rgTVVFJvKho",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m05",
+      "onda": 1,
+      "ultracode": false,
+      "aperta": "2026-11-29 13:27"
+    },
+    "R06": {
+      "id": "session_015BmpnWqxU8CwRwgVYjZyHA",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m06",
+      "onda": 1,
+      "ultracode": false,
+      "aperta": "2026-11-29 13:27"
+    }
   },
-  "collaudatori": {}
+  "collaudatori": {},
+  "scelta_nicola_r01_r03": {
+    "scelta": "B, senza ultracode",
+    "quando": "2026-11-29 13:35",
+    "fonte": "AD, session_015BmpnWFwbHRBXuK9B7HRYz"
+  }
 }
