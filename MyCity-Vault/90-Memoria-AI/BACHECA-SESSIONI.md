@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-01 21:41
+aggiornato: 2026-12-01 21:54
 regole: cervello/sessioni-insieme.md
 ---
 
