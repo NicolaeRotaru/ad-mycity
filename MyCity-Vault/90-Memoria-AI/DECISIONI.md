@@ -2012,3 +2012,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Nota:** la chiave è passata una volta dalla sessione dell'AD per arrivare a Vercel, su richiesta di Nicola.
 - **Resta a Nicola:** il giro a mano del flusso 16 adesso, oppure lunedì 7/12 alle 7:10.
 - **Colore:** 🔴 firmato da Nicola.
+
+## 2026-12-01 17:55 — «Fai il giro»: la mappa dei clienti per i venditori è piena
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 17:48: «Ok, allora fai il giro. Voglio visualizzare le attività che già hai». Prima aveva chiesto se costava crediti: zero euro, le analisi passano dal piano Max.
+- **Fatto:** giro a mano del flusso 16, esecuzione 7964, dalle 17:50 alle 17:55, riuscito.
+- **Risultato sul sito** (tabella `clienti_da_visitare`, letta alle 17:56): 616 righe, tutte con la posizione. 88 da visitare con analisi (28 della settimana del 23/11, 60 di quella del 30/11) e 1 esclusa con analisi. 527 senza analisi, cioè la fila.
+- **Effetto:** le 30 analisi di oggi sono quelle che sarebbero toccate a lunedì 7/12; lunedì il flusso fa le 30 successive.
+- **Colore:** 🔴 firmato da Nicola.
