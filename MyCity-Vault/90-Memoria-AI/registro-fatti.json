@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-11-29 15:40",
+  "aggiornato": "2026-12-01 21:41",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -2406,6 +2406,16 @@
           "aggiornato": "2026-12-01 17:06"
         }
       ],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "avvisi.canale-nicola",
+      "nome": "Dove arrivano a Nicola avvisi e approvazioni",
+      "valore": "Nicola non vuole più ricevere niente su Telegram: tutti gli avvisi, i briefing, le schede, le bozze e le approvazioni devono arrivargli sul sito (Nicola, 1/12/2026 21:40, parole sue: «mi dà fastidio dover aprire Telegram ed è un casino»). Il sito non è ancora scelto in modo definitivo: per ora sarà MyCity, su cui si lavora ancora per un po'. Non è ancora costruito: finché la pagina sul sito non c'è, i flussi n8n restano come sono. Ogni flusso o funzione NUOVA che deve avvisare Nicola si progetta per il sito, non per Telegram.",
+      "fonte": "Nicola in chat all'AD, 2026-12-01 21:40",
+      "aggiornato": "2026-12-01 21:41",
+      "storia": [],
       "caccia": [],
       "esenzioni": []
     }
