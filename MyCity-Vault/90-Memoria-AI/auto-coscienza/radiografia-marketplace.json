@@ -410,12 +410,12 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 3643,
+    "findings": 3644,
     "bloccanti": 37,
     "gravi": 686,
-    "minori": 2901,
+    "minori": 2902,
     "agenti": null,
-    "aggiornato": "2026-11-30 01:35"
+    "aggiornato": "2026-12-01 13:22"
   },
   "confronto_precedente": {
     "data": "2026-11-05",
@@ -104971,6 +104971,18 @@
       "fix": "In pianoDallaRisposta scartare le frasi che legano una frequenza alla scheda Google, o più in generale le quantità diverse da quelle della fascia."
     },
     {
+      "dimensione": "qa-flussi",
+      "reparto": "Flussi critici",
+      "severita": "minore",
+      "stato": "aperto",
+      "file": "components/MobileTabBar.tsx:221-222",
+      "fonte": "collaudo indipendente della correzione della striscia sotto «Vai alla cassa», 2026-12-01 13:14 (repo mycity, ramo ccr-197a2498-9dtdzv) — preesistente",
+      "titolo": "Il pulsante tondo «Tu» dell'amministratore copre la parte destra di «Vai alla cassa» e «Aggiungi al carrello»",
+      "descrizione": "Il pulsante «Tu» (solo amministratore non venditore) sta a bottom-24, cioè 96px fissi, fuori dal registro delle corsie (lib/ui/barra-in-fondo.ts). Misurato in Chromium 412×915 su /cart: copre 56px di larghezza di «Vai alla cassa»; in altezza 28,5px su 48 senza barra gestuale (prima della correzione del 1/12 erano 43) e 41,5px con barra gestuale di 34px (prima 27). Il «Tu» del venditore (bottom-44) e il pulsante dell'assistenza si sovrappongono fra loro di 29,5px con barra gestuale.",
+      "impatto": "Un amministratore su iPhone che tocca il lato destro di «Vai alla cassa» apre il menu account invece di andare alla cassa.",
+      "fix": "Dare al pulsante «Tu» il fondo `fondoDiChiGalleggia(tutteLeCorsie(), respiro)` e decidere con il pulsante dell'assistenza chi sta sopra chi (oggi galleggiano tutti e due a destra senza una corsia)."
+    },
+    {
       "dimensione": "frontend-ux",
       "reparto": "Account",
       "severita": "minore",
@@ -105008,20 +105020,20 @@
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-11-30 01:35",
+    "aggiornato": "2026-12-01 13:22",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 298,
+    "findings_aperti": 299,
     "findings_chiusi": 3345,
-    "findings_tot": 3643,
+    "findings_tot": 3644,
     "aperti_per_severita": {
       "bloccante": 4,
       "grave": 40,
-      "minore": 254,
+      "minore": 255,
       "altre": 0
     },
-    "dichiarati_dal_referto": 3643,
+    "dichiarati_dal_referto": 3644,
     "divergenza_dal_dichiarato": 0,
     "data_scan": "2026-11-06",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."
