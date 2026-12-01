@@ -2008,3 +2008,26 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** Nicola, chat dell’AD, verso le 17:50: il link d’invito deve valere per sempre per quell'account, e in Admin deve vedere chi è agente e poterlo togliere.
 - **Fatto:** sul ramo ccr-66c5500a-mr3cvd del sito (commit 7d02482). Voce nel menu, accesso che porta alla pagina dell'agente, vecchio link che propone di entrare. Admin → Agenti esisteva già: cambiate le parole dei pulsanti in «Togli l'accesso» e «Ridai l'accesso». «Elimina» si legge «archivia»: la riga resta con la data.
 - **Colore:** 🟡 il ramo; 🔴 l'unione, che va in produzione.
+## 2026-11-30 00:57 — Nicola: togliere la cuffietta tonda dell'assistenza in basso a destra
+- **Cosa:** Nicola, alle 00:38: «Guarda l'icona in basso a destra sopra il menù, toglila, anche dentro il marketplace, nell'account del cliente/consumatore». L'icona era il pulsante tondo dell'assistenza, montato per tutto il sito a chi ha fatto l'accesso: cliente, negoziante, fattorino. Tolta da tutto il sito.
+- **Come:** il layout non la monta più; il componente resta per rimetterla con una riga. Una prova nuova diventa rossa se qualcuno la rimonta. PR NicolaeRotaru/mycity#394, aperta alle 00:57, da unire con la firma di Nicola.
+- **Perché va bene:** chi deve scrivere ha ancora Contatti (modulo e WhatsApp) e Aiuto. La chat di assistenza invece non si apre più: quel pulsante era la sua unica porta.
+- **Colore:** 🟡 codice del sito in un ramo, con avviso a Nicola. L'unione resta sua.
+## 2026-11-30 01:24 — Nicola: gli altri account in una sola finestra che si apre
+- **Cosa:** Nicola, alle 00:48 con una foto del menu del negozio: «vedi i link degli altri account a sinistra? mettili in un sola finestra che si puo aprire». Fatto in NicolaeRotaru/mycity#395, ramo `claude/adoring-wright-5iob7k`. Al posto di una riga per ogni account c'è «Cambia account · N altri account», che apre e chiude una finestrella con gli account e «Aggiungi un altro account». Vale per negozio, admin, cliente e fattorino, perché il blocco è uno solo (`components/account/CambiaAccount.tsx`).
+- **Scelte mie:** finestra dentro il menu e non di lato, perché funziona uguale nei cinque posti dove il blocco compare. Senza altri account resta solo «Aggiungi», perché aprire una finestra per una voce sola è un clic in più per niente.
+- **Collaudo:** al primo giro bocciato. Sul telefono la riga scappava da sotto il dito e un doppio tocco premeva «Aggiungi» o un account. Le correzioni sono tre. Nei menu che crescono verso l'alto la finestra si apre sopra la riga. Appena aperta, per 377 millisecondi, la finestra ignora i clic. Il menu di negozio e admin ha un'altezza massima. Il secondo giro è passato su 4 domande su 4. Tre minori restano nel registro del sito. Niente terzo giro, come dice la regola delle due ondate.
+- **Errore mio, rimediato subito:** scrivendo il registro del sito con Python, un carattere speciale ha interrotto la scrittura a metà e il file è rimasto vuoto. L'ho ripristinato da git prima di qualsiasi salvataggio; poi ho inserito le righe con Node, scrivendo prima su un file a parte. Lezione: un file grande della memoria non si riscrive per intero; si inserisce il testo e si scrive prima su una copia.
+- **Colore:** 🟡. Il codice sta in un ramo con la PR aperta. L'unione va in produzione e la decide Nicola.
+
+## 2026-12-01 17:51 — Nicola: unire tutte le PR, anche le sette chiuse poco prima
+- **Cosa:** alle 17:01 Nicola ha scritto «fai il merge di tutte le PR». Non ce n'era nessuna aperta. Alle 16:56 il suo account ne aveva chiuse sette senza unirle, in 8 secondi: forse un'altra sessione. Nicola ha scelto di riaprirle tutte e sette.
+- **Unite:** sul sito la barra «Vai alla cassa» del carrello (mycity#396) e la cuffietta dell'assistenza tolta (mycity#394). In n8n «Archivia cliente» (N8N#46). Nella memoria tre PR (ad-mycity#1158, #1159, #1157).
+- **Sistemato prima di unire:** i registri delle scansioni e dei difetti del sito erano scritti da più PR insieme. Ho tenuto le voci di tutte e rifatto i conti con lo stesso calcolo della macchina: 3.644 voci, 299 aperte. Una riga di LAVORO-APERTO era troppo lunga e fermava le verifiche: l'ho spezzata.
+- **Non unita, per scelta di Nicola:** la bozza della riparazione degli 89 difetti (ad-mycity#1149). Dentro ci sono 2 sessioni su 6, il controllo finale non è fatto, e riparte giovedì 3/12 alle 10:00. Resta aperta.
+- **Colore:** 🔴, firmato da Nicola in chat. Le unioni del sito vanno in produzione.
+
+## 2026-12-01 19:14 — Nicola: «Se è tutto pronto, fai il merge»
+- **Unita:** NicolaeRotaru/mycity#397 (negozio gratis «Solo MyCity», servizi non più in verticale, agenti che rientrano senza un link nuovo), con tutte le prove su GitHub verdi: unità, integrazione, browser, telefono, accessibilità, database, build.
+- **Memoria:** ad-mycity#1161 aveva un conflitto con main (BACHECA-SESSIONI e LAVORO-APERTO, righe aggiunte da due sessioni nello stesso punto): tenute tutte e due le parti.
+- **Colore:** 🔴 l'unione del sito va in produzione: firmata da Nicola con questa richiesta. 🟡 la memoria.
