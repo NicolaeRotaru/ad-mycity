@@ -2066,3 +2066,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Regola da subito:** un flusso o una funzione nuova che deve avvisare Nicola si progetta per il sito, non per Telegram. Fatto `avvisi.canale-nicola` nel registro.
 - **Aperto:** i 4 controlli spenti (sentinella, sito che risponde, radar, numeri del mattino e della sera) oggi scrivono solo su Telegram. Chiesto a Nicola se accenderli lo stesso nel frattempo.
 - **Colore:** 🔴 scelta di Nicola; la costruzione sarà 🟡, su un ramo con PR.
+
+## 2026-12-01 23:36 — Il programma dei fatti non rimescola più il registro (🟡, firma di Nicola)
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 23:30: «firmo il difetto del registro» (scritto «fermo il difetto della regia»: letto così dall'AD, e detto a Nicola).
+- **Il difetto:** `coerenza-fatti.mjs registra --nuovo` ordinava tutto l'elenco dei fatti per id. Il registro su main non è ordinato: il 1/12 un fatto nuovo ha cambiato 269 righe e `forma-json.mjs` ha bocciato la ad-mycity#1163.
+- **Fatto:** tolta la riga del riordino; il fatto nuovo va in coda. Prova nuova `cervello/test/registra-non-rimescola-il-registro.test.mjs`: rossa sul codice vecchio (2 casi su 3), verde sul nuovo (3 su 3), di nuovo rossa rimettendo il riordino. Verdi anche le 42 prove che nominano il programma e le 6 della sua prova bats.
+- **Colore:** 🟡, modifica della macchina con la firma di Nicola; la PR la unisce lui.
