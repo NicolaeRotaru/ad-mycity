@@ -10,8 +10,8 @@ fonte: richiesta di Nicola del 27/11/2026 ~16:00; ricerca web del 27/11/2026
 Questa è l'analisi di SDG come se fosse un'attività qualsiasi che compra il Premium: dove sta, chi ha intorno, cosa le manca, cosa fare per prima. SDG lavora con tutte le attività locali che devono digitalizzarsi (negozi, bar e ristoranti, artigiani, estetiste e parrucchieri, palestre, studi professionali, B&B) e gestisce tutta la loro infrastruttura online. In una riga: **SDG ha un'offerta chiara e a buon prezzo, ma sul web non si trova**. Per esempio: chi cerca «agenzia social Piacenza» su Google oggi trova Meteora Web e Sì4Web, non SDG. Non abbiamo trovato né un sito, né profili social, né una scheda Google intestati a SDG o a scattiDG. Per un'agenzia che vende visibilità è il primo problema da sistemare. Il secondo: i clienti paganti sono ancora uno.
 
 ## Cosa cambia per te
-- SDG si presenta con prezzi scritti (300 / 600 / 900 € al mese). Le agenzie locali che abbiamo trovato non pubblicano nessun prezzo: è un vantaggio che oggi nessuno sa.
-- Premium a 900 € costa meno della metà di un'agenzia completa (oltre 2.000 € al mese secondo Cronoshare) ma è tanto per un'attività piccola: va proposto a ristoranti, B&B e locali con margine.
+- SDG si presenta con prezzi scritti (100 / 200 / 300 € al mese, dal 02/12/2026). Le agenzie locali che abbiamo trovato non pubblicano nessun prezzo: è un vantaggio che oggi nessuno sa.
+- Premium a 300 € costa circa un settimo di un'agenzia completa (oltre 2.000 € al mese secondo Cronoshare). Con questi prezzi il rischio non è più il prezzo per il cliente: è il margine di SDG, perché foto, video e visite costano ore di lavoro.
 - Vendere ai primi 3 clienti non richiede soldi, richiede tempo tuo: circa 8 ore a settimana per quattro settimane.
 
 ## Cosa devi fare
@@ -109,7 +109,7 @@ Nota di onestà: sui quattro locali ho solo schede di presentazione, nessun list
 - Attività nuove o con più sedi → **Premium**.
 
 ## 6. Prezzi
-Base 300 · Business 600 · Premium 900 € al mese, primo mese a metà prezzo (150 / 300 / 450 €). Il Base sta nella fascia del freelance, ma comprende sito e scheda Google. Il Business sta nella fascia dei pacchetti da 300-700 €. Il Premium sta sotto le agenzie complete, che partono da oltre 2.000 €. Il rischio è il Premium: va venduto solo a chi ha margine.
+Base 100 · Business 200 · Premium 300 € al mese, primo mese a metà prezzo (50 / 100 / 150 €), dal 02/12/2026 (prima 300 / 600 / 900). Il Base costa meno di qualunque freelance e comprende sito e scheda Google. Il Business sta sotto i pacchetti base da 300-700 €. Il Premium costa quanto il pacchetto base più economico, con foto e video ogni mese. Il rischio è il margine di SDG: le ore di foto, video e visite vanno contate fascia per fascia.
 
 ## 7. Presenza online di SDG (ricerca del 27/11/2026)
 | Canale | Stato |

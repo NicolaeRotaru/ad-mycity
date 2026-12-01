@@ -2066,3 +2066,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Regola da subito:** un flusso o una funzione nuova che deve avvisare Nicola si progetta per il sito, non per Telegram. Fatto `avvisi.canale-nicola` nel registro.
 - **Aperto:** i 4 controlli spenti (sentinella, sito che risponde, radar, numeri del mattino e della sera) oggi scrivono solo su Telegram. Chiesto a Nicola se accenderli lo stesso nel frattempo.
 - **Colore:** 🔴 scelta di Nicola; la costruzione sarà 🟡, su un ramo con PR.
+
+## 2026-12-02 00:02 — Nicola: abbonamenti a 100, 200 e 300 euro al mese
+- **Cosa:** «Metti i prezzi dei abbonamenti a 100, 200 e 300€». Base 100, Business 200, Premium 300 euro al mese. Prima erano 300, 600 e 900 (27/11). Vale per MyCity e per SDG, che vendono gli stessi tre abbonamenti.
+- **Scelte dell'AD, da confermare:** il primo mese resta a metà (50, 100, 150 euro), perché Nicola ha cambiato solo i prezzi. Gli abbonamenti già attivi non si toccano: tre Business veri a 500 e 600 euro, decisione a Nicola (card #280).
+- **Fatto:** registro dei fatti (`sdg.abbonamenti`, `pricing.abbonamento`, `pricing.worker-negozi`, `agenzia.listino`); listino del sito, testi del lavoro di SDG e migrazione 999zj nella richiesta mycity (ramo `ccr-21f95a00-ugx7qm`); sito SDG (SDG#3); flussi 16 e 19 (N8N#48); schede e proposte dei tre clienti, piano di dicembre del Tropico, mappa dell'azienda, programma delle schede.
+- **Non fatto, aspetta la firma:** unione delle tre richieste, la 999zj sul database vero, la ripubblicazione dei flussi 16 e 19 (card #279). Il PDF del preventivo di Ora del Gusto dice ancora i prezzi vecchi.
+- **Colore:** 🔴 decisione di Nicola sui prezzi; il lavoro sui rami è 🟡; unione, database e flussi vivi restano 🔴.
