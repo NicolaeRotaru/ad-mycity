@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-02 00:40 | AD (chat dell'AD) | **I punti del tipo di negozio restano quelli di prima, col fresco in testa** («No, teniamo la vecchia regola»), anche se oggi i 3 abbonamenti veri sono tutti di bar e ristoranti. |
 | 2026-12-01 22:40 | AD (chat dell'AD) | **Inserimento di massa delle attività, i servizi dopo.** Nella lista dei clienti da visitare tornano forni e panetterie, entrano quasi tutte le categorie (fuori catene, supermercati, tabaccherie, scommesse, usato). La priorità è «chi vende subito su MyCity», il resto lo sceglie l'AD. Pane Quotidiano e i negozi già su MyCity diventano segnaposto verdi toccabili. Flusso 16: N8N#47; il sito è in costruzione sul ramo ccr-7ce68f46-zppx6p. |
 | 2026-12-01 21:54 | AD (chat dell’AD) | Le attività chiuse vanno tolte dalla mappa dei clienti; da ogni scheda della mappa un pulsante «Analizza» che fa partire subito l’analisi. Fatto nella richiesta mycity#398, da unire con la sua firma |
 | 2026-12-01 21:40 | AD (chat «dove sono le analisi di mercato») | **«Non voglio più ricevere nulla su Telegram, li voglio ricevere sul sito, tutto».** Il sito non è ancora scelto: per ora MyCity. Solo annotata, si costruisce più avanti. Da subito: nessun flusso o funzione nuova avvisa Nicola su Telegram, si progetta per il sito. Fatto `avvisi.canale-nicola` |

@@ -2075,3 +2075,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Da fare al suo ok:** unire la #47, ripubblicare il flusso 16 su n8n e farlo girare una volta.
 - **Colore:** 🟡 i rami e le PR; 🔴 l'unione e la ripubblicazione del flusso, che cambiano la lista vera degli agenti.
 
+## 2026-12-02 00:40 — Nicola: i punti del tipo di negozio restano quelli di prima, fresco in testa
+- **Chi e quando:** Nicola, chat dell'AD, 2/12 verso le 00:40: «No, teniamo la vecchia regola».
+- **Il contesto:** l'AD aveva mostrato che i pesi dei tipi (fresco 100, regali 70, cura della persona 60, bar e ristoranti 45, artigiani 35, altri 25) vengono dalla ricerca di agosto e non da dati di guadagno. Nel database i 3 abbonamenti veri (Business, 600 € al mese) sono tutti di bar e ristoranti; il fresco ha solo Pane Quotidiano, con 6 ordini per 91,60 € in cinque mesi. L'AD consigliava bar e ristoranti primi.
+- **Deciso:** i pesi dei tipi non cambiano. Restano anche le altre scelte della sera del 1/12: punti per le attività vicine, telefono e orari; niente punti per la distanza da Pane Quotidiano né per sito e social mancanti. Lettura dell'AD, da confermare se Nicola intendeva tornare alla regola intera di prima.
+- **Colore:** 🟢 annotazione; nessun codice cambiato (N8N#47 ha già questi pesi).
+
