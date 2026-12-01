@@ -2054,6 +2054,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Memoria:** ad-mycity#1161 aveva un conflitto con main (BACHECA-SESSIONI e LAVORO-APERTO, righe aggiunte da due sessioni nello stesso punto): tenute tutte e due le parti.
 - **Colore:** 🔴 l'unione del sito va in produzione: firmata da Nicola con questa richiesta. 🟡 la memoria.
 
+## 2026-12-01 21:54 — Nicola: togliere le attività chiuse dalla mappa; «Analizza» da ogni scheda
+- **Cosa:** delle 5 attività aperte dalla lista, 5 erano «chiuse definitivamente» su Google Maps. Vuole che si tolgano, e un pulsante «Analizza» che porti alla pagina della scheda e parta subito.
+- **Fatto:** richiesta NicolaeRotaru/mycity#398. «Chiusa per sempre» la segna anche un agente, se libera o sua: cambia la regola del 28/11 («esclusa la decide l’admin») solo per le chiusure definitive. L’attività resta nel database come «esclusa».
+- **Non fatto:** il controllo automatico delle 615 attività. Google Maps è a pagamento, OpenStreetMap è bloccato dalla rete di questo ambiente.
+- **Colore:** 🟡 la richiesta; 🔴 l’unione.
 ## 2026-12-01 21:40 — Nicola: niente più Telegram, tutto sul sito (🔴, decisione di Nicola; solo annotata)
 - **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 21:40. Parole sue: «non voglio più ricevere nulla su Telegram, li voglio ricevere sul sito, tutto», «mi dà fastidio dover aprire Telegram ed è un casino».
 - **Cosa:** avvisi, briefing, schede, bozze e approvazioni devono arrivare a Nicola sul sito. Quale sito non è deciso: per ora MyCity, su cui si lavora ancora per un po'.
