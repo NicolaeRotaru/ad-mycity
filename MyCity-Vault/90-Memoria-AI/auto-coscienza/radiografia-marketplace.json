@@ -104969,6 +104969,18 @@
       "descrizione": "Se l'AD scrive «un post a settimana sulla scheda Google» in canali_e_tono, il piano è accettato e la frase si vede anche nella pagina di un cliente Base. Oggi c'è solo la regola scritta nel compito dell'AD.",
       "impatto": "Una promessa fuori listino può arrivare al titolare.",
       "fix": "In pianoDallaRisposta scartare le frasi che legano una frequenza alla scheda Google, o più in generale le quantità diverse da quelle della fascia."
+    },
+    {
+      "dimensione": "qa-flussi",
+      "reparto": "Flussi critici",
+      "severita": "minore",
+      "stato": "aperto",
+      "file": "components/MobileTabBar.tsx:221-222",
+      "fonte": "collaudo indipendente della correzione della striscia sotto «Vai alla cassa», 2026-12-01 13:14 (repo mycity, ramo ccr-197a2498-9dtdzv) — preesistente",
+      "titolo": "Il pulsante tondo «Tu» dell'amministratore copre la parte destra di «Vai alla cassa» e «Aggiungi al carrello»",
+      "descrizione": "Il pulsante «Tu» (solo amministratore non venditore) sta a bottom-24, cioè 96px fissi, fuori dal registro delle corsie (lib/ui/barra-in-fondo.ts). Misurato in Chromium 412×915 su /cart: copre 56px di larghezza di «Vai alla cassa»; in altezza 28,5px su 48 senza barra gestuale (prima della correzione del 1/12 erano 43) e 41,5px con barra gestuale di 34px (prima 27). Il «Tu» del venditore (bottom-44) e il pulsante dell'assistenza si sovrappongono fra loro di 29,5px con barra gestuale.",
+      "impatto": "Un amministratore su iPhone che tocca il lato destro di «Vai alla cassa» apre il menu account invece di andare alla cassa.",
+      "fix": "Dare al pulsante «Tu» il fondo `fondoDiChiGalleggia(tutteLeCorsie(), respiro)` e decidere con il pulsante dell'assistenza chi sta sopra chi (oggi galleggiano tutti e due a destra senza una corsia)."
     }
   ],
   "sync_scan": {
