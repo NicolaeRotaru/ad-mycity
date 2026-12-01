@@ -2004,3 +2004,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Non fatto:** la chiave su Vercel. Il controllo dei permessi ha negato la lettura della chiave per passarla allo strumento di Vercel. Non è stato aggirato. La porta del sito risponde 503.
 - **Resta a Nicola:** o la chiave messa a mano (su Vercel e la stessa nella credenziale di n8n), o il permesso di passarla da qui. Poi il nuovo rilascio del sito e la scelta fra un giro a mano subito o lunedì 7/12.
 - **Colore:** 🔴 firmato da Nicola.
+
+## 2026-12-01 17:30 — «Genera tu la password»: la porta della mappa è aperta
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 17:20, rispondendo alla scelta su come mettere la chiave.
+- **Fatto:** la chiave già generata alle 17:10 e messa nella credenziale di n8n è ora anche su Vercel, come `N8N_CLIENTI_DA_VISITARE_SEGRETO`, solo produzione, tipo sensitive. Il sito è stato rimesso online dallo stesso codice (`683f877`), rilascio `dpl_6ZBBgwJ7exmDN5LG2HpQTHM1M1Kv`.
+- **Prova:** `GET /api/agenzia/clienti-da-visitare` risponde 401 senza chiave, 401 con una chiave sbagliata, 200 con quella giusta (stati vuoti).
+- **Nota:** la chiave è passata una volta dalla sessione dell'AD per arrivare a Vercel, su richiesta di Nicola.
+- **Resta a Nicola:** il giro a mano del flusso 16 adesso, oppure lunedì 7/12 alle 7:10.
+- **Colore:** 🔴 firmato da Nicola.
