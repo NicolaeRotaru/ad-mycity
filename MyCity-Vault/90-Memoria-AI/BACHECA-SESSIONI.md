@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-01 17:51
+aggiornato: 2026-12-01 21:41
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-01 21:40 | AD (chat «dove sono le analisi di mercato») | **«Non voglio più ricevere nulla su Telegram, li voglio ricevere sul sito, tutto».** Il sito non è ancora scelto: per ora MyCity. Solo annotata, si costruisce più avanti. Da subito: nessun flusso o funzione nuova avvisa Nicola su Telegram, si progetta per il sito. Fatto `avvisi.canale-nicola` |
 | 2026-12-01 17:51 | AD (sessione «merge di tutte le PR») | **«Fai il merge di tutte le PR».** Alle 16:56 sette PR erano state chiuse senza unirle, in 8 secondi, dal suo account. Nicola ha scelto di riaprirle tutte. Unite sei: mycity#396 e #394, N8N#46, ad-mycity#1158, #1159 e #1157. Prima sono state sistemate le righe in conflitto nei registri, tenendo le voci di tutte. **La bozza ad-mycity#1149 resta aperta per scelta di Nicola:** la riparazione degli 89 difetti è a metà e riparte giovedì 3/12 alle 10:00. Nessuna sessione la chiuda. |
 | 2026-12-01 17:50 | AD (chat dell’AD) | Il link d’invito degli agenti vale per sempre per quell'account: l'agente rientra nella sua pagina quando vuole, senza un link nuovo. In Admin si vede chi è agente e gli si può togliere l'accesso (si archivia, non si cancella). Fatto sul ramo del sito, da unire con la sua firma |
 | 2026-12-01 17:40 | AD (chat dell'AD) | Il negozio entrato gratis su MyCity ha il titolare dentro e vende col 10% («Sì, entra e vende»). Alle 17:20 aveva chiesto di farlo subito, insieme alla scritta dei servizi in verticale: fatto sul ramo del sito, da unire con la sua firma |

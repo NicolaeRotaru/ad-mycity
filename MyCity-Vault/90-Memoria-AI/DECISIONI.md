@@ -2053,3 +2053,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Unita:** NicolaeRotaru/mycity#397 (negozio gratis «Solo MyCity», servizi non più in verticale, agenti che rientrano senza un link nuovo), con tutte le prove su GitHub verdi: unità, integrazione, browser, telefono, accessibilità, database, build.
 - **Memoria:** ad-mycity#1161 aveva un conflitto con main (BACHECA-SESSIONI e LAVORO-APERTO, righe aggiunte da due sessioni nello stesso punto): tenute tutte e due le parti.
 - **Colore:** 🔴 l'unione del sito va in produzione: firmata da Nicola con questa richiesta. 🟡 la memoria.
+
+## 2026-12-01 21:40 — Nicola: niente più Telegram, tutto sul sito (🔴, decisione di Nicola; solo annotata)
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 21:40. Parole sue: «non voglio più ricevere nulla su Telegram, li voglio ricevere sul sito, tutto», «mi dà fastidio dover aprire Telegram ed è un casino».
+- **Cosa:** avvisi, briefing, schede, bozze e approvazioni devono arrivare a Nicola sul sito. Quale sito non è deciso: per ora MyCity, su cui si lavora ancora per un po'.
+- **Non fatto adesso, per sua scelta:** «segnala perché non ci puoi lavorare adesso». I flussi n8n restano come sono finché la pagina sul sito non c'è.
+- **Regola da subito:** un flusso o una funzione nuova che deve avvisare Nicola si progetta per il sito, non per Telegram. Fatto `avvisi.canale-nicola` nel registro.
+- **Aperto:** i 4 controlli spenti (sentinella, sito che risponde, radar, numeri del mattino e della sera) oggi scrivono solo su Telegram. Chiesto a Nicola se accenderli lo stesso nel frattempo.
+- **Colore:** 🔴 scelta di Nicola; la costruzione sarà 🟡, su un ramo con PR.
