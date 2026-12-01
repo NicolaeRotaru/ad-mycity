@@ -1990,6 +1990,24 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Non unita:** ad-mycity#1149, bozza della riparazione degli 89 difetti, ancora in lavorazione.
 - **Colore:** 🔴 l'unione del sito va in produzione: firmata da Nicola con questa richiesta. 🟡 la memoria.
 
+## 2026-12-01 17:06 — Nicola: MyCity è gratuita, si guadagna solo sui servizi; si inseriscono tutte le attività
+- **Cosa:** Nicola, chat dell'AD, 2026-12-01 17:05: MyCity è gratuita, sono i servizi ad avere un costo. La consegna non ci fa guadagnare (va a ripagare i corrieri); il 10% ripaga tutto il resto; quello che rimane sono spiccioli. Adesso si inseriscono tutte le attività dentro MyCity, perché essendo gratuita è più facile.
+- **Da costruire (sito):** nella pagina del venditore, la scelta di inserire solo il negozio senza offrire i servizi; e la scritta dei servizi che oggi esce in verticale.
+- **Fatto:** registrato pricing.mycity_gratuita nel registro dei fatti (inserito a mano, perché lo strumento riordina tutto il file); voci aperte in LAVORO-APERTO e in BACHECA-SESSIONI.
+- **Non fatto, per scelta di Nicola:** niente codice adesso, il limite settimanale è al 98%.
+- **Aperto:** un negozio iscritto senza servizi può vendere col 10% o ha solo la vetrina?
+- **Colore:** 🟢 annotazione in memoria. Il lavoro sul sito sarà 🟡 in un ramo, l'unione 🔴.
+
+## 2026-12-01 17:50 — Nicola: «Solo MyCity» si costruisce subito; il titolare entra e vende
+- **Cosa:** Nicola, chat dell'AD, 17:20: «Aggiungi già dentro la pagina del venditore la possibilità di inserire solo dentro MyCity senza offrire servizi», e sistemare la scritta dei servizi in verticale. Alla domanda dell'AD (17:40): il titolare di un negozio gratis «entra e vende». Prima risposta sbagliata («solo presenza»), corretta da Nicola: «Ho sbagliato, non ho letto».
+- **Fatto:** sul ramo ccr-66c5500a-mr3cvd del sito. Scelta «Solo MyCity» nella pagina dell'agente; il titolare entra dal link senza abbonamento, senza visita e senza ordine a SDG; il segno è il campo già esistente «visibile senza abbonamento» (migrazione 709), quindi nessuna migrazione nuova. Scritta dei servizi: due colonne al posto di tre.
+- **Cosa cambia rispetto a prima:** la modalità demo del 24/11 («non si vedono finché non pagano») non vale per i negozi entrati con «Solo MyCity».
+- **Colore:** 🟡 il ramo; 🔴 l'unione, che va in produzione: aspetta la firma di Nicola.
+
+## 2026-12-01 17:57 — Nicola: gli agenti rientrano senza un link nuovo; in Admin si vede chi è agente
+- **Cosa:** Nicola, chat dell’AD, verso le 17:50: il link d’invito deve valere per sempre per quell'account, e in Admin deve vedere chi è agente e poterlo togliere.
+- **Fatto:** sul ramo ccr-66c5500a-mr3cvd del sito (commit 7d02482). Voce nel menu, accesso che porta alla pagina dell'agente, vecchio link che propone di entrare. Admin → Agenti esisteva già: cambiate le parole dei pulsanti in «Togli l'accesso» e «Ridai l'accesso». «Elimina» si legge «archivia»: la riga resta con la data.
+- **Colore:** 🟡 il ramo; 🔴 l'unione, che va in produzione.
 ## 2026-11-30 00:57 — Nicola: togliere la cuffietta tonda dell'assistenza in basso a destra
 - **Cosa:** Nicola, alle 00:38: «Guarda l'icona in basso a destra sopra il menù, toglila, anche dentro il marketplace, nell'account del cliente/consumatore». L'icona era il pulsante tondo dell'assistenza, montato per tutto il sito a chi ha fatto l'accesso: cliente, negoziante, fattorino. Tolta da tutto il sito.
 - **Come:** il layout non la monta più; il componente resta per rimetterla con una riga. Una prova nuova diventa rossa se qualcuno la rimonta. PR NicolaeRotaru/mycity#394, aperta alle 00:57, da unire con la firma di Nicola.
@@ -2030,3 +2048,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Sistemato prima di unire:** i registri delle scansioni e dei difetti del sito erano scritti da più PR insieme. Ho tenuto le voci di tutte e rifatto i conti con lo stesso calcolo della macchina: 3.644 voci, 299 aperte. Una riga di LAVORO-APERTO era troppo lunga e fermava le verifiche: l'ho spezzata.
 - **Non unita, per scelta di Nicola:** la bozza della riparazione degli 89 difetti (ad-mycity#1149). Dentro ci sono 2 sessioni su 6, il controllo finale non è fatto, e riparte giovedì 3/12 alle 10:00. Resta aperta.
 - **Colore:** 🔴, firmato da Nicola in chat. Le unioni del sito vanno in produzione.
+
+## 2026-12-01 19:14 — Nicola: «Se è tutto pronto, fai il merge»
+- **Unita:** NicolaeRotaru/mycity#397 (negozio gratis «Solo MyCity», servizi non più in verticale, agenti che rientrano senza un link nuovo), con tutte le prove su GitHub verdi: unità, integrazione, browser, telefono, accessibilità, database, build.
+- **Memoria:** ad-mycity#1161 aveva un conflitto con main (BACHECA-SESSIONI e LAVORO-APERTO, righe aggiunte da due sessioni nello stesso punto): tenute tutte e due le parti.
+- **Colore:** 🔴 l'unione del sito va in produzione: firmata da Nicola con questa richiesta. 🟡 la memoria.
