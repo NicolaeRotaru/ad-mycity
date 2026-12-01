@@ -2003,3 +2003,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Fatto:** sul ramo ccr-66c5500a-mr3cvd del sito. Scelta «Solo MyCity» nella pagina dell'agente; il titolare entra dal link senza abbonamento, senza visita e senza ordine a SDG; il segno è il campo già esistente «visibile senza abbonamento» (migrazione 709), quindi nessuna migrazione nuova. Scritta dei servizi: due colonne al posto di tre.
 - **Cosa cambia rispetto a prima:** la modalità demo del 24/11 («non si vedono finché non pagano») non vale per i negozi entrati con «Solo MyCity».
 - **Colore:** 🟡 il ramo; 🔴 l'unione, che va in produzione: aspetta la firma di Nicola.
+
+## 2026-12-01 18:15 — Nicola: gli agenti rientrano senza un link nuovo; in Admin si vede chi è agente
+- **Cosa:** Nicola, chat dell'AD, verso le 18:00: il link d'invito deve valere per sempre per quell'account, e in Admin deve vedere chi è agente e poterlo togliere.
+- **Fatto:** sul ramo ccr-66c5500a-mr3cvd del sito (commit 7d02482). Voce nel menu, accesso che porta alla pagina dell'agente, vecchio link che propone di entrare. Admin → Agenti esisteva già: cambiate le parole dei pulsanti in «Togli l'accesso» e «Ridai l'accesso». «Elimina» si legge «archivia»: la riga resta con la data.
+- **Colore:** 🟡 il ramo; 🔴 l'unione, che va in produzione.
