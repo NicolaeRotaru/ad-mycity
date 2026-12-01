@@ -2066,3 +2066,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Regola da subito:** un flusso o una funzione nuova che deve avvisare Nicola si progetta per il sito, non per Telegram. Fatto `avvisi.canale-nicola` nel registro.
 - **Aperto:** i 4 controlli spenti (sentinella, sito che risponde, radar, numeri del mattino e della sera) oggi scrivono solo su Telegram. Chiesto a Nicola se accenderli lo stesso nel frattempo.
 - **Colore:** 🔴 scelta di Nicola; la costruzione sarà 🟡, su un ramo con PR.
+
+## 2026-12-01 22:40 — Nicola: la lista dei clienti da visitare segue l'inserimento di massa
+- **Chi e quando:** Nicola, chat dell'AD, 1/12 tra le 22:17 e le 22:40. Parole sue: «adesso ci focalizziamo sull'inserire le attività in modo massiccio. Poi troveremo il modo di convincerle a beneficiare dei nostri servizi».
+- **Le sue quattro scelte:** ① forni e panetterie tornano nella lista (la regola del 28/11 valeva finché Pane Quotidiano era l'unico negozio) · ② entrano quasi tutte le categorie, anche elettronica, telefonia, officine, agenzie di viaggio e chioschi; restano fuori catene e supermercati, tabaccherie, scommesse e usato (l'AD tiene fuori anche ingrosso, compro oro, finanziarie, armi ed erotico, per le regole del marketplace) · ③ la lista resta ordinata per priorità, ma su altri dati: «vende subito su MyCity», il resto «fai tu» · ④ Pane Quotidiano e ogni negozio già su MyCity diventano un segnaposto verde «già su MyCity», che si può toccare.
+- **La priorità scelta dall'AD:** fresco 100, regali 70, cura della persona 60, bar e ristoranti 45, pescheria e artigiani 35, altri 25; poi 2 punti per ogni altra attività entro 150 m (al massimo 20), 5 per il telefono, 3 per gli orari. Tolti i punti per la distanza da Pane Quotidiano e per sito o social mancanti. Le recensioni di Google non si usano: il parere legale del 26/11 vieta di salvarne i dati.
+- **Fatto:** NicolaeRotaru/N8N#47 (flusso 16: 41 prove verdi, nove mutazioni nuove tutte rosse). Il segnaposto verde è sul ramo ccr-7ce68f46-zppx6p del sito, in costruzione.
+- **Da fare al suo ok:** unire la #47, ripubblicare il flusso 16 su n8n e farlo girare una volta.
+- **Colore:** 🟡 i rami e le PR; 🔴 l'unione e la ripubblicazione del flusso, che cambiano la lista vera degli agenti.
+
