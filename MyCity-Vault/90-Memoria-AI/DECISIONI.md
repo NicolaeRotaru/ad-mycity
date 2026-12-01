@@ -2020,6 +2020,28 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Errore mio, rimediato subito:** scrivendo il registro del sito con Python, un carattere speciale ha interrotto la scrittura a metà e il file è rimasto vuoto. L'ho ripristinato da git prima di qualsiasi salvataggio; poi ho inserito le righe con Node, scrivendo prima su un file a parte. Lezione: un file grande della memoria non si riscrive per intero; si inserisce il testo e si scrive prima su una copia.
 - **Colore:** 🟡. Il codice sta in un ramo con la PR aperta. L'unione va in produzione e la decide Nicola.
 
+## 2026-12-01 17:15 — «ok segreto, ok ripubblica»: la mappa dei clienti si accende a metà
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 17:05, dopo la domanda «come mai la mappa dei potenziali negozi nella pagina dei venditori non è disponibile».
+- **Perché era vuota:** i tre passi del 29/11 non erano mai stati fatti. Mancavano la chiave su Vercel, la credenziale su n8n e la ripubblicazione del flusso 16. La tabella del sito aveva 0 righe. Il giro del 30/11 alle 7:14 aveva scritto solo nella tabella di n8n. Il passo era rimasto in chat, senza card in «Da approvare».
+- **Fatto:** credenziale Header Auth «MyCity · clienti da visitare» su n8n (`Gqwh1IPU1chfX1r4`), con una chiave casuale nuova. Flusso 16 ripubblicato da N8N main `f3fbdf7` con `costruisci.mjs --manda --vero --segreto-sito`: versione `5f078f7e`, attiva, 23 nodi; «Leggi gli stati dal sito» e «Manda la fila al sito» usano la credenziale nuova.
+- **Non fatto:** la chiave su Vercel. Il controllo dei permessi ha negato la lettura della chiave per passarla allo strumento di Vercel. Non è stato aggirato. La porta del sito risponde 503.
+- **Resta a Nicola:** o la chiave messa a mano (su Vercel e la stessa nella credenziale di n8n), o il permesso di passarla da qui. Poi il nuovo rilascio del sito e la scelta fra un giro a mano subito o lunedì 7/12.
+- **Colore:** 🔴 firmato da Nicola.
+
+## 2026-12-01 17:30 — «Genera tu la password»: la porta della mappa è aperta
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 17:20, rispondendo alla scelta su come mettere la chiave.
+- **Fatto:** la chiave già generata alle 17:10 e messa nella credenziale di n8n è ora anche su Vercel, come `N8N_CLIENTI_DA_VISITARE_SEGRETO`, solo produzione, tipo sensitive. Il sito è stato rimesso online dallo stesso codice (`683f877`), rilascio `dpl_6ZBBgwJ7exmDN5LG2HpQTHM1M1Kv`.
+- **Prova:** `GET /api/agenzia/clienti-da-visitare` risponde 401 senza chiave, 401 con una chiave sbagliata, 200 con quella giusta (stati vuoti).
+- **Nota:** la chiave è passata una volta dalla sessione dell'AD per arrivare a Vercel, su richiesta di Nicola.
+- **Resta a Nicola:** il giro a mano del flusso 16 adesso, oppure lunedì 7/12 alle 7:10.
+- **Colore:** 🔴 firmato da Nicola.
+
+## 2026-12-01 17:55 — «Fai il giro»: la mappa dei clienti per i venditori è piena
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 17:48: «Ok, allora fai il giro. Voglio visualizzare le attività che già hai». Prima aveva chiesto se costava crediti: zero euro, le analisi passano dal piano Max.
+- **Fatto:** giro a mano del flusso 16, esecuzione 7964, dalle 17:50 alle 17:55, riuscito.
+- **Risultato sul sito** (tabella `clienti_da_visitare`, letta alle 17:56): 616 righe, tutte con la posizione. 88 da visitare con analisi (28 della settimana del 23/11, 60 di quella del 30/11) e 1 esclusa con analisi. 527 senza analisi, cioè la fila.
+- **Effetto:** le 30 analisi di oggi sono quelle che sarebbero toccate a lunedì 7/12; lunedì il flusso fa le 30 successive.
+- **Colore:** 🔴 firmato da Nicola.
 ## 2026-12-01 17:51 — Nicola: unire tutte le PR, anche le sette chiuse poco prima
 - **Cosa:** alle 17:01 Nicola ha scritto «fai il merge di tutte le PR». Non ce n'era nessuna aperta. Alle 16:56 il suo account ne aveva chiuse sette senza unirle, in 8 secondi: forse un'altra sessione. Nicola ha scelto di riaprirle tutte e sette.
 - **Unite:** sul sito la barra «Vai alla cassa» del carrello (mycity#396) e la cuffietta dell'assistenza tolta (mycity#394). In n8n «Archivia cliente» (N8N#46). Nella memoria tre PR (ad-mycity#1158, #1159, #1157).
