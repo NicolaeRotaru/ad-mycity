@@ -3,35 +3,6 @@
   "aggiornato": "2026-12-01 13:15",
   "scansioni": [
     {
-      "quando": "2026-08-27 09:07",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/auto-fix.mjs": "f88d3216b4a2",
-        "cervello/bottega/guardia-esecuzione.mjs": "8c62ea73c934",
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/bottega/testo-lavoro.mjs": "1f66c1b2498c",
-        "cervello/c4-cancelli.mjs": "299ad678f271",
-        "cervello/cancello-lotto.mjs": "a8d1e97f144a",
-        "cervello/consenso-azione.mjs": "f94cfabeb520",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a",
-        "cervello/mutazioni-senza-esecutore.mjs": "932199cb3e2f",
-        "cervello/ordini-in-ritardo.mjs": "b10571f16793",
-        "cervello/prove-difetti.mjs": "72043249d62a",
-        "cervello/sentinella-dati.mjs": "9e84f5094709",
-        "cervello/sorvegliante.mjs": "e7b0e63ffa68",
-        "cervello/tasso-lezioni.mjs": "594643c191c3",
-        "cervello/vincoli-senza-cieco.mjs": "1d996103a596"
-      }
-    },
-    {
       "quando": "2026-08-27 09:30",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
@@ -8925,6 +8896,21 @@
       "nota": "",
       "file": {
         "app/api/agente/analizza/route.ts": "1f69bfee27e6"
+      }
+    },
+    {
+      "quando": "2026-11-30 00:50",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/layout.tsx": "c7126639e797",
+        "components/SupportChatButton.tsx": "ddd95e3bb5bd"
       }
     },
     {
