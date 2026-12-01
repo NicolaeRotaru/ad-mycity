@@ -1989,3 +1989,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Memoria:** le cinque richieste (#1151-#1155) avevano il cancello rosso. Quattro solo per i testi difficili; la #1152 anche perché lo strumento `coerenza-fatti.mjs registra` riordina tutto `registro-fatti.json`, e il controllo della forma lo ferma. Riunite in un ramo solo, conflitti risolti tenendo tutte le righe, registro rimesso nell'ordine di main col solo fatto nuovo, testi riscritti in frasi brevi.
 - **Non unita:** ad-mycity#1149, bozza della riparazione degli 89 difetti, ancora in lavorazione.
 - **Colore:** 🔴 l'unione del sito va in produzione: firmata da Nicola con questa richiesta. 🟡 la memoria.
+
+## 2026-12-01 17:06 — Nicola: MyCity è gratuita, si guadagna solo sui servizi; si inseriscono tutte le attività
+- **Cosa:** Nicola, chat dell'AD, 2026-12-01 17:05: MyCity è gratuita, sono i servizi ad avere un costo. La consegna non ci fa guadagnare (va a ripagare i corrieri); il 10% ripaga tutto il resto; quello che rimane sono spiccioli. Adesso si inseriscono tutte le attività dentro MyCity, perché essendo gratuita è più facile.
+- **Da costruire (sito):** nella pagina del venditore, la scelta di inserire solo il negozio senza offrire i servizi; e la scritta dei servizi che oggi esce in verticale.
+- **Fatto:** registrato pricing.mycity_gratuita nel registro dei fatti (inserito a mano, perché lo strumento riordina tutto il file); voci aperte in LAVORO-APERTO e in BACHECA-SESSIONI.
+- **Non fatto, per scelta di Nicola:** niente codice adesso, il limite settimanale è al 98%.
+- **Aperto:** un negozio iscritto senza servizi può vendere col 10% o ha solo la vetrina?
+- **Colore:** 🟢 annotazione in memoria. Il lavoro sul sito sarà 🟡 in un ramo, l'unione 🔴.
