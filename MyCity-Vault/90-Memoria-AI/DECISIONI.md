@@ -2059,3 +2059,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Fatto:** richiesta NicolaeRotaru/mycity#398. «Chiusa per sempre» la segna anche un agente, se libera o sua: cambia la regola del 28/11 («esclusa la decide l’admin») solo per le chiusure definitive. L’attività resta nel database come «esclusa».
 - **Non fatto:** il controllo automatico delle 615 attività. Google Maps è a pagamento, OpenStreetMap è bloccato dalla rete di questo ambiente.
 - **Colore:** 🟡 la richiesta; 🔴 l’unione.
+## 2026-12-01 21:40 — Nicola: niente più Telegram, tutto sul sito (🔴, decisione di Nicola; solo annotata)
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 21:40. Parole sue: «non voglio più ricevere nulla su Telegram, li voglio ricevere sul sito, tutto», «mi dà fastidio dover aprire Telegram ed è un casino».
+- **Cosa:** avvisi, briefing, schede, bozze e approvazioni devono arrivare a Nicola sul sito. Quale sito non è deciso: per ora MyCity, su cui si lavora ancora per un po'.
+- **Non fatto adesso, per sua scelta:** «segnala perché non ci puoi lavorare adesso». I flussi n8n restano come sono finché la pagina sul sito non c'è.
+- **Regola da subito:** un flusso o una funzione nuova che deve avvisare Nicola si progetta per il sito, non per Telegram. Fatto `avvisi.canale-nicola` nel registro.
+- **Aperto:** i 4 controlli spenti (sentinella, sito che risponde, radar, numeri del mattino e della sera) oggi scrivono solo su Telegram. Chiesto a Nicola se accenderli lo stesso nel frattempo.
+- **Colore:** 🔴 scelta di Nicola; la costruzione sarà 🟡, su un ramo con PR.
