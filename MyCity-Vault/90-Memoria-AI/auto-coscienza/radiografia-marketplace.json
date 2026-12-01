@@ -410,12 +410,12 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 3640,
+    "findings": 3643,
     "bloccanti": 37,
     "gravi": 686,
-    "minori": 2898,
+    "minori": 2901,
     "agenti": null,
-    "aggiornato": "2026-11-28 18:45"
+    "aggiornato": "2026-11-30 01:35"
   },
   "confronto_precedente": {
     "data": "2026-11-05",
@@ -501,10 +501,10 @@
       "chiave": "frontend-ux",
       "nome": "Interfaccia",
       "fonte": "marketplace",
-      "totale": 25,
+      "totale": 28,
       "bloccanti": 0,
       "gravi": 1,
-      "minori": 24
+      "minori": 27
     },
     {
       "chiave": "dati-analytics",
@@ -104969,23 +104969,59 @@
       "descrizione": "Se l'AD scrive «un post a settimana sulla scheda Google» in canali_e_tono, il piano è accettato e la frase si vede anche nella pagina di un cliente Base. Oggi c'è solo la regola scritta nel compito dell'AD.",
       "impatto": "Una promessa fuori listino può arrivare al titolare.",
       "fix": "In pianoDallaRisposta scartare le frasi che legano una frequenza alla scheda Google, o più in generale le quantità diverse da quelle della fascia."
+    },
+    {
+      "dimensione": "frontend-ux",
+      "reparto": "Account",
+      "severita": "minore",
+      "stato": "aperto",
+      "file": "components/account/CambiaAccount.tsx",
+      "fonte": "secondo collaudo indipendente della finestra «Cambia account», 2026-11-30 00:40 (repo mycity, ramo claude/adoring-wright-5iob7k, commit de11ab3e)",
+      "titolo": "Nei menu che devono scorrere la riga «Cambia account» scende quando si apre la finestra",
+      "descrizione": "Con la finestra aperta il menu del negozio o dell'admin supera l'altezza dello schermo e scorre dall'alto: la riga scende di 63-111 px (misurato a 1366x650 e 1280x600). Lo stesso sul foglio del telefono già alto al massimo (115 px a 375x667, 81 px a 360x740). Dopo l'attesa di 377 ms un doppio clic lento (Windows accetta fino a 500 ms) preme l'account arrivato sotto il mouse.",
+      "impatto": "Raro: serve uno schermo basso, 4-5 account salvati e un doppio clic lento. Si cambia account senza volerlo.",
+      "fix": "All'apertura misurare la riga prima e dopo e spostare lo scorrimento del contenitore della stessa differenza, così la riga resta ferma."
+    },
+    {
+      "dimensione": "frontend-ux",
+      "reparto": "Account",
+      "severita": "minore",
+      "stato": "aperto",
+      "file": "tests/unit/piu-account-e-cambio-senza-uscire.test.tsx",
+      "fonte": "secondo collaudo indipendente della finestra «Cambia account», 2026-11-30 00:40 (repo mycity, ramo claude/adoring-wright-5iob7k, commit de11ab3e)",
+      "titolo": "Le prove non si accorgono se l'attesa dopo l'apertura della finestra scende a 100 ms",
+      "descrizione": "La prova del doppio tocco fa il secondo clic a 0 ms dall'apertura: un'attesa accorciata a 100 ms resterebbe verde.",
+      "impatto": "Una modifica futura può togliere la protezione dal doppio tocco senza che nessuna prova diventi rossa.",
+      "fix": "Aggiungere un secondo clic a ATTESA_DOPO_APERTURA_MS meno 50 ms, che deve essere ignorato."
+    },
+    {
+      "dimensione": "frontend-ux",
+      "reparto": "Account",
+      "severita": "minore",
+      "stato": "aperto",
+      "file": "components/account/CambiaAccount.tsx",
+      "fonte": "secondo collaudo indipendente della finestra «Cambia account», 2026-11-30 00:40 (repo mycity, ramo claude/adoring-wright-5iob7k, commit de11ab3e)",
+      "titolo": "L'attesa di 377 ms dopo l'apertura vale anche per i clic dati con la tastiera",
+      "descrizione": "Con Invio sulla riga, Tab e Invio su un account entro 377 ms non succede niente, e niente lo dice. Con la tastiera nessuna voce si sposta sotto il dito.",
+      "impatto": "Minimo: basta premere di nuovo; un lettore di schermo impiega più di 377 ms ad annunciare la voce.",
+      "fix": "Applicare l'attesa solo ai clic di dito e mouse (event.detail > 0)."
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-11-29 03:22",
+    "aggiornato": "2026-11-30 01:35",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 295,
+    "findings_aperti": 298,
     "findings_chiusi": 3345,
-    "findings_tot": 3640,
+    "findings_tot": 3643,
     "aperti_per_severita": {
       "bloccante": 4,
       "grave": 40,
-      "minore": 251,
+      "minore": 254,
       "altre": 0
     },
-    "dichiarati_dal_referto": 3640,
+    "dichiarati_dal_referto": 3643,
     "divergenza_dal_dichiarato": 0,
     "data_scan": "2026-11-06",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."
