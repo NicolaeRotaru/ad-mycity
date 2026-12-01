@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-11-29 03:25
+aggiornato: 2026-12-01 17:51
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,14 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-01 17:51 | AD (sessione «merge di tutte le PR») | **«Fai il merge di tutte le PR».** Alle 16:56 sette PR erano state chiuse senza unirle, in 8 secondi, dal suo account. Nicola ha scelto di riaprirle tutte. Unite sei: mycity#396 e #394, N8N#46, ad-mycity#1158, #1159 e #1157. Prima sono state sistemate le righe in conflitto nei registri, tenendo le voci di tutte. **La bozza ad-mycity#1149 resta aperta per scelta di Nicola:** la riparazione degli 89 difetti è a metà e riparte giovedì 3/12 alle 10:00. Nessuna sessione la chiuda. |
+| 2026-12-01 17:50 | AD (chat dell’AD) | Il link d’invito degli agenti vale per sempre per quell'account: l'agente rientra nella sua pagina quando vuole, senza un link nuovo. In Admin si vede chi è agente e gli si può togliere l'accesso (si archivia, non si cancella). Fatto sul ramo del sito, da unire con la sua firma |
+| 2026-12-01 17:40 | AD (chat dell'AD) | Il negozio entrato gratis su MyCity ha il titolare dentro e vende col 10% («Sì, entra e vende»). Alle 17:20 aveva chiesto di farlo subito, insieme alla scritta dei servizi in verticale: fatto sul ramo del sito, da unire con la sua firma |
+| 2026-12-01 17:05 | AD (chat dell'AD) | MyCity è gratuita: si guadagna solo sui servizi, perché la consegna va ai corrieri e il 10% ripaga il resto. Adesso si inseriscono tutte le attività su MyCity. Nella pagina del venditore servono due cose: la scelta «solo il negozio, senza servizi» e la scritta dei servizi in riga, non in verticale. Solo annotato: si fa quando si sblocca il limite settimanale (oggi al 98%). Fatto nel registro: pricing.mycity_gratuita |
+| 2026-11-29 20:45 | AD (sessione «controllo delle PR aperte») | «Controlla tutte le PR aperte e se è stato tutto giusto fai il merge». Unite alle 20:42-20:43 le tre del sito (mycity#390, #391, #392) e la N8N#45, dopo le prove sulle tre insieme: 16.823 su 16.823. Le cinque della memoria sono riunite in una richiesta sola, coi testi riscritti. La bozza ad-mycity#1149 resta aperta: è ancora in lavorazione |
+| 2026-11-29 15:43 | AD (sessione «mappa dei clienti») | **La mappa dei clienti va riempita con l'analisi già fatta.** Le due pagine dell'agente diventano due voci in alto. La scheda ha quattro caselle: nome e città, link Maps, social, sito. Ne basta una. Il ponte da n8n al sito mancava: ora è costruito. Si accende con il segreto, la credenziale e «ok ripubblica» |
+| 2026-11-29 15:35 | AD (sessione «Dati delle attività cancellate») | **Le attività che non diventano clienti si archiviano, non si cancellano**, per riusare il lavoro e imparare. Dopo 6 mesi si tolgono da soli i dati personali del titolare; il lavoro resta. Tutto continua a partire al sì del titolare. Fatto `clienti.archiviazione`; il tasto «Archivia attività» si costruisce in una sessione separata |
+| 2026-11-29 15:18 | AD (sessione «diagnosi col metodo del venditore») | **La diagnosi gratuita usa anche il metodo del venditore**: nel modulo del sito SDG il titolare incolla il link di Google Maps, il sito e i social, così l'attività si analizza come fa il venditore. Fatto nella NicolaeRotaru/SDG#2, aspetta il suo sì. La versione che parte da sola resta la «diagnosi a distanza», ferma sulle tre domande del 27/11 |
 | 2026-11-29 03:25 | AD (sessione «Salva idea vetrina») | **Da fare quando si sblocca il limite settimanale** (giovedì 3/12 alle 10:00, da ricontrollare): «mycity compila in automatico i dati dell'azienda dentro la vetrina e gli chiede solo quello che gli manca». Salvato come voce nel lavoro aperto, sezione 2. Vale la regola sui dati certi della riga del 28/11 alle 15:35, qui sotto. Nessun lavoro partito |
 | 2026-11-29 02:45 | AD (sessione «Difetti rimasti e risolvibili») | **riaprire i 123 difetti della macchina fermati il 5/11** («li riprendiamo dopo aver finito di risolvere il marketplace»): fatto, ma sono tutti a prova umana, quindi restano fuori dalle lavorabili finché non dice di includerli. E **trovare i file delle 20 voci a metà**: fatto, scritti nel campo `dove` |
 | 2026-11-29 02:40 | AD (stessa sessione) | «se la PR è pronta e hai fatto tutto giusto fai il merge». Vale per il lavoro aperto in questa sessione. Sono entrate così NicolaeRotaru/mycity#386 (i loghi sopra la barra) e NicolaeRotaru/ad-mycity#1144 |

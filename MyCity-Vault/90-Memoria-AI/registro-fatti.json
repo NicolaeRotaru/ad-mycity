@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-11-29 13:19",
+  "aggiornato": "2026-11-29 15:40",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -429,6 +429,16 @@
       "valore": "Categorie al lancio, firmate da Nicola il 2026-10-29 00:05: niente abbigliamento per ora; tutto il resto sì, per i piccoli negozi che Glovo e Deliveroo non guardano: spesa fresca (pane e forno, frutta e verdura, macelleria, salumi e formaggi, latticini, gastronomia fresca, pasta fresca, dispensa), cura della persona, parafarmacia, regali e ricorrenze. L'albero va reso più ampio, con più sottocategorie di quello proposto il 29/10 alle 00:40. Pane Quotidiano vende pane, verdura fresca, alimentari e cura della persona.",
       "fonte": "Nicola in chat, 2026-10-29 00:05 (carta #219, punto 1)",
       "aggiornato": "2026-10-29 00:06",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "clienti.archiviazione",
+      "nome": "Le attività che non diventano clienti si archiviano",
+      "valore": "Un'attività che non diventa cliente, o che smette, non si cancella: si archivia (Nicola, 29/11/2026 verso le 15:35). Un tasto solo, «Archivia attività», spegne tutto in un colpo e dappertutto: sito e vetrina nascosti, accesso bloccato, abbonamento in contanti fermato, riga del foglio «Social Clienti» archiviata, cartella Drive spostata in «Archivio clienti», contenuti futuri tolti dal Calendario. Si riapre con un clic. Tutto il lavoro fatto (analisi, sito, piano editoriale, schede) si tiene per riusarlo e per imparare. Dopo 6 mesi di archivio si tolgono da soli i dati personali del titolare; il lavoro resta, senza la persona. «Elimina» resta solo per chi chiede per legge di cancellare i suoi dati. Tutto il lavoro continua a partire al sì del titolare: il piano lo mette in atto SDG dal primo appuntamento.",
+      "fonte": "Nicola in chat all'AD, 29/11/2026 verso le 15:35: «si archivia perché quei dati recuperati e tutto quello che viene fatto si possono anche riutilizzare o imparare da essi», «6 mesi», «va fatto tutto al sì dell'imprenditore»",
+      "aggiornato": "2026-11-29 15:40",
       "storia": [],
       "caccia": [],
       "esenzioni": []
@@ -2381,6 +2391,22 @@
           "dal": "2026-11-28 15:48"
         }
       ],
+      "esenzioni": []
+    },
+    {
+      "id": "pricing.mycity_gratuita",
+      "nome": "MyCity gratuita: si guadagna solo sui servizi",
+      "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): l'agente sceglie «Solo MyCity» al posto di un abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%.",
+      "fonte": "Nicola, 2026-12-01 17:05 e 17:40, chat dell'AD",
+      "aggiornato": "2026-12-01 17:50",
+      "storia": [
+        {
+          "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi.",
+          "fonte": "Nicola, 2026-12-01 17:05, chat dell'AD",
+          "aggiornato": "2026-12-01 17:06"
+        }
+      ],
+      "caccia": [],
       "esenzioni": []
     }
   ]

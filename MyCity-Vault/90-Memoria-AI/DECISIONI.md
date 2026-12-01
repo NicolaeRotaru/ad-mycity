@@ -1948,3 +1948,86 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Regia:** Nicola ha prima scritto «R B» e subito dopo «ho sbagliato: R A». Le squadre R01, R02 e R03 (i difetti gravi) lavorano con ultracode. Il tetto della campagna passa da 300 a circa 310 $, la stima di A che Nicola aveva davanti. Correzione mandata alla regia seconda.
 - **AI del sito (56, 57, 58):** le funzioni si collegano e hanno i loro tetti (2 € al giorno per negozio, 20 € per il sito), ma il lavoro lo fa l'AD e mai un'API di IA a pagamento. È coerente col fatto ad.uso-e-crediti.
 - **Colore:** 🟡.
+
+## 2026-11-29 14:45 — Il sito di SDG si vede dal pannello, non più solo il link a GitHub
+- **Cosa:** Nicola alle 14:37, con due foto: il sito SDG su Vercel c'è, perché il pannello dava il link di GitHub e non l'anteprima. Causa: la scheda del 27/11 era rimasta «da_pubblicare» senza indirizzo. Scritto `online` e `https://sdg-nine-woad.vercel.app` nei due sito.json; prova che diventa rossa se l'indirizzo sparisce.
+- **Dove:** NicolaeRotaru/mycity#389 (da unire, firma di Nicola).
+- **Non verificato:** da qui la rete non arriva a vercel.app e il collegamento Vercel non vede il progetto «sdg».
+- **Colore:** 🟡.
+
+## 2026-11-29 15:55 — Ogni sito di un cliente avrà il suo indirizzo nome.vercel.app
+- **Cosa:** Nicola alle 15:00 ha chiesto se il sito automatico va su Vercel da solo; alle 15:10 ha scelto «deve essere indirizzo nome.vercel.app per ogni cliente» (fra le due strade proposte: sottodominio di MyCity o nome.vercel.app). Costruito nella NicolaeRotaru/mycity#390: un progetto Vercel solo (il marketplace), un indirizzo aggiunto per ogni sito pronto, il portiere che a quell'indirizzo mostra solo il sito del cliente. Lavoro automatico nuovo `siti-dei-clienti` ogni 10 minuti, che raccoglie anche i siti finiti dall'AD.
+- **Scelte dell'AD:** la chiave sta nel progetto mycity su Vercel e non sul server della macchina, come avevo detto prima: il sito diventa pronto dentro il marketplace, e lì ci sono già chiavi più delicate (database, pagamenti). I nomi si provano in tre forme. Le attività di prova («PROVA …») non prendono mai un indirizzo pubblico: l'unico sito pronto, «PROVA - Raquel Cafè», avrebbe preso raquel-cafe.vercel.app col nome di un bar vero che non è cliente. Sul suo indirizzo il sito si può indicizzare; il provvisorio resta noindex.
+- **Collaudo:** due collaudatori diversi (lente «nasce rotto?» e lente «sa diventare rosso?»), tutti e due «regge». I loro minori sono chiusi nel ramo: tempi dentro i 30 secondi della pagina, coda che non si intasa, errori col motivo giusto, allarme su «nessun nome libero».
+- **Tocca a Nicola:** card #278 (chiave, migrazione 999zh, unione).
+- **Colore:** 🔴 per la chiave e il rilascio, che sono di Nicola; il codice nel ramo è 🟡.
+## 2026-11-29 15:48 — La diagnosi gratuita del sito SDG chiede Maps, sito e social
+- **Cosa:** Nicola, 15:18, con la foto di /contatti: la diagnosi deve sfruttare il metodo del venditore, col link di Maps, i social e il sito in una casella apposta. Cinque caselle facoltative nel modulo, link controllati e puliti nel messaggio. NicolaeRotaru/SDG#2, base `claude/sweet-edison-14n1wk` (il ramo principale del sito SDG).
+- **Perché così e non automatica:** il modulo oggi compone solo un messaggio, senza server. Le caselle servono in tutte e due le strade: ora al venditore, che incolla i link nella sua pagina; domani alla diagnosi che parte da sola, ferma sulle tre domande del 27/11 e sul consumo del piano Max.
+- **Collaudo:** un collaudatore che non l'ha costruito: regge, sei minori, quattro corretti.
+- **Colore:** 🟡 codice in un ramo con PR; unisce Nicola. Pubblicare i contatti sul sito resta 🔴, carta «Metti i contatti veri nel sito SDG».
+## 2026-11-29 15:35 — Nicola: le attività che non diventano clienti si archiviano, i dati personali dopo 6 mesi, il lavoro parte sempre al sì
+- **Il motivo della domanda:** alle 15:05 Nicola ha chiesto perché, cancellati 6 venditori alle 14:47, i dati non erano spariti da soli. Il tasto «Elimina» pulisce il sito, ma non avvisa il foglio «Social Clienti», il Drive e n8n.
+- **① Si archivia, non si cancella:** «perché quei dati recuperati e tutto quello che viene fatto si possono anche riutilizzare o imparare da essi». Si costruisce un tasto «Archivia attività» che spegne tutto dappertutto e si riapre con un clic.
+- **② 6 mesi:** dopo 6 mesi di archivio si tolgono da soli i dati personali del titolare. Il lavoro resta, senza la persona.
+- **③ Tutto al sì del titolare:** resta com'è, «perché il piano creato verrà fin da subito messo in atto dalla SDG dal primo appuntamento». La proposta dell'AD di spostare il piano dopo il primo pagamento è scartata.
+- **Dove:** fatto `clienti.archiviazione`; quaderno `consegne/tech/2026-11-29-archivia-attivita.md`; costruzione in una sessione separata.
+- **Colore:** 🟡 (codice in rami e PR); la migrazione sul database vero resta 🔴.
+## 2026-11-29 16:18 — Menu dell'admin, modalità notturna, categorie richiudibili: richiesta di unione aperta
+- **Cosa:** tre richieste di Nicola dalle foto del pannello admin (13:59 e 14:04): il piede della barra admin diventa un menu come quello del venditore; MyCity ha la modalità notturna; ogni categoria dell'admin è una finestra che si apre e si chiude. Tutto in NicolaeRotaru/mycity#391, ramo `claude/gallant-albattani-ha41jd`.
+- **Come, la notte:** i colori di Tailwind diventano variabili (fondi e tinte separati); di giorno valgono gli esadecimali di sempre, quindi il sito chiaro non cambia. Il server legge il cookie `mc_tema` (tecnico, dichiarato nella pagina Cookie). Scelta mia: la notte parte spenta per tutti e si accende solo con l'interruttore, perché alcuni colori scritti a mano nei componenti non la seguono ancora; «come il telefono» automatico si può aggiungere dopo.
+- **Collaudo:** bocciato al primo giro (Tailwind ricopiava le regole di `addBase` che nominano classi per ogni variante: 93 copie, CSS da 230 KB a 1,3 MB; e i link nudi di app/globals.css vincevano a pari peso). Lezione per chi scrive plugin di Tailwind: nei selettori di `addBase` le classi delle utilità si scrivono come attributi `[class~="…"]`. Il freno è la prova che compila il CSS vero e conta le regole della notte.
+- **Colore:** 🟡 (codice in un ramo, PR aperta; l'unione è di Nicola).
+## 2026-11-29 16:15 — Nicola: la mappa dei clienti si riempie, le pagine dell'agente hanno due voci in alto e quattro caselle
+- **Cosa:** Nicola, 15:43: «hai già fatto l'analisi, come mai non l'hai inserita?», poi le due voci in alto e le quattro caselle (ne basta una). La mappa era vuota perché il lato n8n del ponte non era mai stato costruito il 28/11, e mancano segreto e credenziale. Costruito il lato n8n (flusso 16) con le sue prove; sul sito le due voci e le quattro caselle, con prove rosse sul codice vecchio e verdi sul nuovo.
+- **Perché:** l'analisi di 28 attività col dossier stava solo nella tabella di n8n, che i venditori non vedono. Con la pagina vuota, il venditore in strada non ha da chi andare.
+- **Colore:** 🟡 codice in rami e richieste di unione. 🔴 restano a Nicola: segreto su Vercel, credenziale su n8n, «ok ripubblica» del flusso 16.
+
+## 2026-11-29 20:45 — Nicola: controllare tutte le PR aperte e unire quelle giuste
+- **Cosa:** Nicola, in questa sessione (29/11 sera): «Controlla tutte le pr aperte e se è stato tutto giusto fai il merge». Aperte: 3 sul sito, 1 su N8N, 6 sulla memoria, 0 su SDG.
+- **Unite alle 20:42-20:43:** mycity#390 (indirizzo nome.vercel.app), mycity#391 (menu admin, notte, categorie), mycity#392 (due voci e quattro caselle dell'agente), N8N#45 (flusso 16 verso la mappa). Controlli: le prove automatiche verdi su ognuna; le tre del sito unite insieme in locale senza conflitti, tipi puliti, 16.823 prove su 16.823; N8N 387 prove passate e 1 saltata. Ho letto il portiere (`middleware.ts`), il lavoro a orario e la migrazione 999zh: senza la chiave `SITI_VERCEL_TOKEN` il codice non chiama Vercel e la rotta vecchia non usa la colonna nuova.
+- **Memoria:** le cinque richieste (#1151-#1155) avevano il cancello rosso. Quattro solo per i testi difficili; la #1152 anche perché lo strumento `coerenza-fatti.mjs registra` riordina tutto `registro-fatti.json`, e il controllo della forma lo ferma. Riunite in un ramo solo, conflitti risolti tenendo tutte le righe, registro rimesso nell'ordine di main col solo fatto nuovo, testi riscritti in frasi brevi.
+- **Non unita:** ad-mycity#1149, bozza della riparazione degli 89 difetti, ancora in lavorazione.
+- **Colore:** 🔴 l'unione del sito va in produzione: firmata da Nicola con questa richiesta. 🟡 la memoria.
+
+## 2026-12-01 17:06 — Nicola: MyCity è gratuita, si guadagna solo sui servizi; si inseriscono tutte le attività
+- **Cosa:** Nicola, chat dell'AD, 2026-12-01 17:05: MyCity è gratuita, sono i servizi ad avere un costo. La consegna non ci fa guadagnare (va a ripagare i corrieri); il 10% ripaga tutto il resto; quello che rimane sono spiccioli. Adesso si inseriscono tutte le attività dentro MyCity, perché essendo gratuita è più facile.
+- **Da costruire (sito):** nella pagina del venditore, la scelta di inserire solo il negozio senza offrire i servizi; e la scritta dei servizi che oggi esce in verticale.
+- **Fatto:** registrato pricing.mycity_gratuita nel registro dei fatti (inserito a mano, perché lo strumento riordina tutto il file); voci aperte in LAVORO-APERTO e in BACHECA-SESSIONI.
+- **Non fatto, per scelta di Nicola:** niente codice adesso, il limite settimanale è al 98%.
+- **Aperto:** un negozio iscritto senza servizi può vendere col 10% o ha solo la vetrina?
+- **Colore:** 🟢 annotazione in memoria. Il lavoro sul sito sarà 🟡 in un ramo, l'unione 🔴.
+
+## 2026-12-01 17:50 — Nicola: «Solo MyCity» si costruisce subito; il titolare entra e vende
+- **Cosa:** Nicola, chat dell'AD, 17:20: «Aggiungi già dentro la pagina del venditore la possibilità di inserire solo dentro MyCity senza offrire servizi», e sistemare la scritta dei servizi in verticale. Alla domanda dell'AD (17:40): il titolare di un negozio gratis «entra e vende». Prima risposta sbagliata («solo presenza»), corretta da Nicola: «Ho sbagliato, non ho letto».
+- **Fatto:** sul ramo ccr-66c5500a-mr3cvd del sito. Scelta «Solo MyCity» nella pagina dell'agente; il titolare entra dal link senza abbonamento, senza visita e senza ordine a SDG; il segno è il campo già esistente «visibile senza abbonamento» (migrazione 709), quindi nessuna migrazione nuova. Scritta dei servizi: due colonne al posto di tre.
+- **Cosa cambia rispetto a prima:** la modalità demo del 24/11 («non si vedono finché non pagano») non vale per i negozi entrati con «Solo MyCity».
+- **Colore:** 🟡 il ramo; 🔴 l'unione, che va in produzione: aspetta la firma di Nicola.
+
+## 2026-12-01 17:57 — Nicola: gli agenti rientrano senza un link nuovo; in Admin si vede chi è agente
+- **Cosa:** Nicola, chat dell’AD, verso le 17:50: il link d’invito deve valere per sempre per quell'account, e in Admin deve vedere chi è agente e poterlo togliere.
+- **Fatto:** sul ramo ccr-66c5500a-mr3cvd del sito (commit 7d02482). Voce nel menu, accesso che porta alla pagina dell'agente, vecchio link che propone di entrare. Admin → Agenti esisteva già: cambiate le parole dei pulsanti in «Togli l'accesso» e «Ridai l'accesso». «Elimina» si legge «archivia»: la riga resta con la data.
+- **Colore:** 🟡 il ramo; 🔴 l'unione, che va in produzione.
+## 2026-11-30 00:57 — Nicola: togliere la cuffietta tonda dell'assistenza in basso a destra
+- **Cosa:** Nicola, alle 00:38: «Guarda l'icona in basso a destra sopra il menù, toglila, anche dentro il marketplace, nell'account del cliente/consumatore». L'icona era il pulsante tondo dell'assistenza, montato per tutto il sito a chi ha fatto l'accesso: cliente, negoziante, fattorino. Tolta da tutto il sito.
+- **Come:** il layout non la monta più; il componente resta per rimetterla con una riga. Una prova nuova diventa rossa se qualcuno la rimonta. PR NicolaeRotaru/mycity#394, aperta alle 00:57, da unire con la firma di Nicola.
+- **Perché va bene:** chi deve scrivere ha ancora Contatti (modulo e WhatsApp) e Aiuto. La chat di assistenza invece non si apre più: quel pulsante era la sua unica porta.
+- **Colore:** 🟡 codice del sito in un ramo, con avviso a Nicola. L'unione resta sua.
+## 2026-11-30 01:24 — Nicola: gli altri account in una sola finestra che si apre
+- **Cosa:** Nicola, alle 00:48 con una foto del menu del negozio: «vedi i link degli altri account a sinistra? mettili in un sola finestra che si puo aprire». Fatto in NicolaeRotaru/mycity#395, ramo `claude/adoring-wright-5iob7k`. Al posto di una riga per ogni account c'è «Cambia account · N altri account», che apre e chiude una finestrella con gli account e «Aggiungi un altro account». Vale per negozio, admin, cliente e fattorino, perché il blocco è uno solo (`components/account/CambiaAccount.tsx`).
+- **Scelte mie:** finestra dentro il menu e non di lato, perché funziona uguale nei cinque posti dove il blocco compare. Senza altri account resta solo «Aggiungi», perché aprire una finestra per una voce sola è un clic in più per niente.
+- **Collaudo:** al primo giro bocciato. Sul telefono la riga scappava da sotto il dito e un doppio tocco premeva «Aggiungi» o un account. Le correzioni sono tre. Nei menu che crescono verso l'alto la finestra si apre sopra la riga. Appena aperta, per 377 millisecondi, la finestra ignora i clic. Il menu di negozio e admin ha un'altezza massima. Il secondo giro è passato su 4 domande su 4. Tre minori restano nel registro del sito. Niente terzo giro, come dice la regola delle due ondate.
+- **Errore mio, rimediato subito:** scrivendo il registro del sito con Python, un carattere speciale ha interrotto la scrittura a metà e il file è rimasto vuoto. L'ho ripristinato da git prima di qualsiasi salvataggio; poi ho inserito le righe con Node, scrivendo prima su un file a parte. Lezione: un file grande della memoria non si riscrive per intero; si inserisce il testo e si scrive prima su una copia.
+- **Colore:** 🟡. Il codice sta in un ramo con la PR aperta. L'unione va in produzione e la decide Nicola.
+
+## 2026-12-01 17:51 — Nicola: unire tutte le PR, anche le sette chiuse poco prima
+- **Cosa:** alle 17:01 Nicola ha scritto «fai il merge di tutte le PR». Non ce n'era nessuna aperta. Alle 16:56 il suo account ne aveva chiuse sette senza unirle, in 8 secondi: forse un'altra sessione. Nicola ha scelto di riaprirle tutte e sette.
+- **Unite:** sul sito la barra «Vai alla cassa» del carrello (mycity#396) e la cuffietta dell'assistenza tolta (mycity#394). In n8n «Archivia cliente» (N8N#46). Nella memoria tre PR (ad-mycity#1158, #1159, #1157).
+- **Sistemato prima di unire:** i registri delle scansioni e dei difetti del sito erano scritti da più PR insieme. Ho tenuto le voci di tutte e rifatto i conti con lo stesso calcolo della macchina: 3.644 voci, 299 aperte. Una riga di LAVORO-APERTO era troppo lunga e fermava le verifiche: l'ho spezzata.
+- **Non unita, per scelta di Nicola:** la bozza della riparazione degli 89 difetti (ad-mycity#1149). Dentro ci sono 2 sessioni su 6, il controllo finale non è fatto, e riparte giovedì 3/12 alle 10:00. Resta aperta.
+- **Colore:** 🔴, firmato da Nicola in chat. Le unioni del sito vanno in produzione.
+
+## 2026-12-01 19:14 — Nicola: «Se è tutto pronto, fai il merge»
+- **Unita:** NicolaeRotaru/mycity#397 (negozio gratis «Solo MyCity», servizi non più in verticale, agenti che rientrano senza un link nuovo), con tutte le prove su GitHub verdi: unità, integrazione, browser, telefono, accessibilità, database, build.
+- **Memoria:** ad-mycity#1161 aveva un conflitto con main (BACHECA-SESSIONI e LAVORO-APERTO, righe aggiunte da due sessioni nello stesso punto): tenute tutte e due le parti.
+- **Colore:** 🔴 l'unione del sito va in produzione: firmata da Nicola con questa richiesta. 🟡 la memoria.

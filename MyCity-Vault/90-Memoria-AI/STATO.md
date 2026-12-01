@@ -1,8 +1,17 @@
 ---
 tipo: stato
-aggiornato: 2026-11-28 04:15
+aggiornato: 2026-11-29 20:45
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> ✅ **2026-11-29 20:45 — Stasera sono entrate le tre richieste del sito e quella dei flussi. Due di queste aspettano Nicola per accendersi.**
+>
+> Nicola ha scritto «controlla tutte le PR aperte e se è stato tutto giusto fai il merge». Sono entrate alle 20:42 e alle 20:43. Prima le tre del sito sono state provate insieme: 16.823 prove passate su 16.823.
+> - **mycity#390.** Ogni sito di un cliente avrà il suo indirizzo, per esempio raquel-cafe.vercel.app. Si accende con la chiave `SITI_VERCEL_TOKEN` su Vercel e con la migrazione 999zh (card #278).
+> - **mycity#391.** Il menu dell'admin è come quello del negozio, MyCity ha la modalità notturna, le categorie si aprono e si chiudono. È già attiva.
+> - **mycity#392 e N8N#45.** La mappa dei clienti per i venditori. Si riempie lunedì 30/11 alle 7:10 se prima arrivano il segreto, la credenziale su n8n e l'«ok ripubblica».
+>
+> Le cinque richieste della memoria sono riunite in una sola. La bozza della riparazione degli 89 difetti resta aperta, perché è ancora in lavorazione.
 
 > ✅ **2026-11-28 04:15 — Il database vero ha di nuovo tutte le migrazioni del codice.**
 >

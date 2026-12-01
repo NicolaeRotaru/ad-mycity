@@ -52,3 +52,7 @@ Non so quante lettere servono per un'iscrizione: non abbiamo misure nostre.
 - Non toccare il lavoro aperto «chi paga in contanti non esce dalla demo»: lo tiene un'altra sessione dell'AD (`LAVORO-APERTO.md`, voce del 26/11 16:25).
 - Scrivi a Nicola come dice `cervello/scrittura-umana.md` in ad-mycity: «Il punto adesso», poi «Cosa non ho verificato», codici solo sotto «Dettagli tecnici».
 - Memoria: a fine lavoro aggiorna questa pagina e la voce in `LAVORO-APERTO.md` di ad-mycity, con PR su main.
+
+### Aggiornamento del 2026-11-29 15:48 (AD)
+Nicola, 15:18: la diagnosi deve sfruttare il metodo del venditore, col link di Maps, i social e il sito in una casella apposta. Sul sito SDG le caselle ci sono già (NicolaeRotaru/SDG#2): Maps, sito, Instagram, Facebook, TikTok, lette con le regole di `lib/agenti/link.ts` e `canale-venditore.ts`. La pagina pubblica `/diagnosi` deve prendere gli stessi ingressi, non solo «nome o link di Maps»: il link di Maps va in `testo`, il sito o il profilo in `canale` di `/api/agente/analizza`. Le tre domande qui sopra restano aperte.
+
