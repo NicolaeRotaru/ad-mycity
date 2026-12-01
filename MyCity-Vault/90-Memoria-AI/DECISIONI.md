@@ -1997,3 +1997,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Non fatto, per scelta di Nicola:** niente codice adesso, il limite settimanale è al 98%.
 - **Aperto:** un negozio iscritto senza servizi può vendere col 10% o ha solo la vetrina?
 - **Colore:** 🟢 annotazione in memoria. Il lavoro sul sito sarà 🟡 in un ramo, l'unione 🔴.
+
+## 2026-12-01 17:50 — Nicola: «Solo MyCity» si costruisce subito; il titolare entra e vende
+- **Cosa:** Nicola, chat dell'AD, 17:20: «Aggiungi già dentro la pagina del venditore la possibilità di inserire solo dentro MyCity senza offrire servizi», e sistemare la scritta dei servizi in verticale. Alla domanda dell'AD (17:40): il titolare di un negozio gratis «entra e vende». Prima risposta sbagliata («solo presenza»), corretta da Nicola: «Ho sbagliato, non ho letto».
+- **Fatto:** sul ramo ccr-66c5500a-mr3cvd del sito. Scelta «Solo MyCity» nella pagina dell'agente; il titolare entra dal link senza abbonamento, senza visita e senza ordine a SDG; il segno è il campo già esistente «visibile senza abbonamento» (migrazione 709), quindi nessuna migrazione nuova. Scritta dei servizi: due colonne al posto di tre.
+- **Cosa cambia rispetto a prima:** la modalità demo del 24/11 («non si vedono finché non pagano») non vale per i negozi entrati con «Solo MyCity».
+- **Colore:** 🟡 il ramo; 🔴 l'unione, che va in produzione: aspetta la firma di Nicola.
