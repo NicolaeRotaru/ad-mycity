@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-11-29 03:25
+aggiornato: 2026-12-01 17:51
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,7 +28,8 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
-| 2026-12-01 17:05 | AD (sessione «mappa dei potenziali negozi») | **«ok segreto, ok ripubblica».** Il flusso 16 è ripubblicato con la credenziale nuova su n8n. Manca la chiave su Vercel: l'ha fermata il controllo dei permessi. Nessun'altra sessione ripubblichi il 16 senza la credenziale `Gqwh1IPU1chfX1r4` |
+| 2026-12-01 17:51 | AD (sessione «merge di tutte le PR») | **«Fai il merge di tutte le PR».** Alle 16:56 sette PR erano state chiuse senza unirle, in 8 secondi, dal suo account. Nicola ha scelto di riaprirle tutte. Unite sei: mycity#396 e #394, N8N#46, ad-mycity#1158, #1159 e #1157. Prima sono state sistemate le righe in conflitto nei registri, tenendo le voci di tutte. **La bozza ad-mycity#1149 resta aperta per scelta di Nicola:** la riparazione degli 89 difetti è a metà e riparte giovedì 3/12 alle 10:00. Nessuna sessione la chiuda. |
+| 2026-12-01 17:05 | AD (sessione «mappa dei potenziali negozi») | **«ok segreto, ok ripubblica», poi «genera tu la password» e «fai il giro».** La stessa chiave è su n8n (credenziale `Gqwh1IPU1chfX1r4`) e su Vercel. Il flusso 16 è ripubblicato e il sito rimesso online. Il giro a mano delle 17:50 ha portato sulla mappa 616 attività, 88 con l'analisi. Nessun'altra sessione ripubblichi il 16 senza quella credenziale |
 | 2026-11-29 20:45 | AD (sessione «controllo delle PR aperte») | «Controlla tutte le PR aperte e se è stato tutto giusto fai il merge». Unite alle 20:42-20:43 le tre del sito (mycity#390, #391, #392) e la N8N#45, dopo le prove sulle tre insieme: 16.823 su 16.823. Le cinque della memoria sono riunite in una richiesta sola, coi testi riscritti. La bozza ad-mycity#1149 resta aperta: è ancora in lavorazione |
 | 2026-11-29 15:43 | AD (sessione «mappa dei clienti») | **La mappa dei clienti va riempita con l'analisi già fatta.** Le due pagine dell'agente diventano due voci in alto. La scheda ha quattro caselle: nome e città, link Maps, social, sito. Ne basta una. Il ponte da n8n al sito mancava: ora è costruito. Si accende con il segreto, la credenziale e «ok ripubblica» |
 | 2026-11-29 15:35 | AD (sessione «Dati delle attività cancellate») | **Le attività che non diventano clienti si archiviano, non si cancellano**, per riusare il lavoro e imparare. Dopo 6 mesi si tolgono da soli i dati personali del titolare; il lavoro resta. Tutto continua a partire al sì del titolare. Fatto `clienti.archiviazione`; il tasto «Archivia attività» si costruisce in una sessione separata |
