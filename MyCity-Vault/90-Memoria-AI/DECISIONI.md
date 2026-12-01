@@ -2060,7 +2060,7 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Non fatto:** il controllo automatico delle 615 attività. Google Maps è a pagamento, OpenStreetMap è bloccato dalla rete di questo ambiente.
 - **Colore:** 🟡 la richiesta; 🔴 l’unione.
 
-## 2026-12-01 00:35 — Nicola: la pagina dell'agente nel menu principale
+## 2026-12-02 00:35 — Nicola: la pagina dell'agente nel menu principale
 - **Cosa:** «Ti avevo chiesto di mettere dentro l'account di chi ha aperto il link del venditore una nuova pagina dentro il menù principale». La voce stava solo nella tendina del computer, che sul telefono non c'è.
 - **Fatto:** doveva entrare in NicolaeRotaru/mycity#398, ma un'altra sessione l'ha unito alle 22:08, prima di questa parte: ora è in mycity#401. «Agente» al posto di «Cerca» nella barra in basso del telefono, in cima al pannello «Tu», e nella testata del computer.
 - **Colore:** 🟡 la richiesta; 🔴 l'unione.
