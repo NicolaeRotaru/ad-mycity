@@ -34,9 +34,9 @@ SDG è l'agenzia di MyCity per web, social, foto e video. I servizi si vendono c
 
 | Fascia | Prezzo al mese | Cosa comprende (sintesi) |
 |---|---|---|
-| Base | 300 € | Foto all'avvio, sito di una pagina, 8 post al mese, scheda Google sistemata, rapporto all'avvio |
-| Business | 600 € | Foto all'avvio e ogni 3 mesi, sito completo, 12 post e 2 video al mese, risposte alle recensioni, rapporto mensile con 3 concorrenti |
-| Premium | 900 € | Foto e video ogni mese, sito aggiornato ogni mese, 20 post, 4 video, storie, scheda Google curata, rapporto ogni settimana con fino a 5 concorrenti, un incontro al mese, referente tutto tuo |
+| Base | 100 € | Foto all'avvio, sito di una pagina, 8 post al mese, scheda Google sistemata, rapporto all'avvio |
+| Business | 200 € | Foto all'avvio e ogni 3 mesi, sito completo, 12 post e 2 video al mese, risposte alle recensioni, rapporto mensile con 3 concorrenti |
+| Premium | 300 € | Foto e video ogni mese, sito aggiornato ogni mese, 20 post, 4 video, storie, scheda Google curata, rapporto ogni settimana con fino a 5 concorrenti, un incontro al mese, referente tutto tuo |
 
 Nessun vincolo, disdetta con 30 giorni, primo mese a metà prezzo, pagamento in contanti di persona. Il 10% resta solo sui prodotti venduti tramite MyCity con consegna. I clienti oggi: Tropico Latino (Premium di prova, 4 pagine social), Ora del Gusto (primo pagante, in corso), Pane Quotidiano (negozio su MyCity).
 
@@ -76,7 +76,7 @@ Nota di onestà: sui quattro locali ho solo schede di presentazione, nessun list
 - C'è un solo cliente pagante.
 - Si paga solo in contanti.
 - Tutto dipende da Nicola e da scattiDG.
-- 900 € sono tanti per un'attività piccola.
+- Con prezzi così bassi il margine di SDG dipende dalle ore di foto, video e visite: vanno contate fascia per fascia.
 - Troppi settori da seguire insieme.
 - La diagnosi gratuita non è ancora online.
 
@@ -109,7 +109,7 @@ Nota di onestà: sui quattro locali ho solo schede di presentazione, nessun list
 - Attività nuove o con più sedi → **Premium**.
 
 ## 6. Prezzi
-Base 100 · Business 200 · Premium 300 € al mese, primo mese a metà prezzo (50 / 100 / 150 €), dal 02/12/2026 (prima 300 / 600 / 900). Il Base costa meno di qualunque freelance e comprende sito e scheda Google. Il Business sta sotto i pacchetti base da 300-700 €. Il Premium costa quanto il pacchetto base più economico, con foto e video ogni mese. Il rischio è il margine di SDG: le ore di foto, video e visite vanno contate fascia per fascia.
+Base 100 · Business 200 · Premium 300 € al mese, primo mese a metà prezzo (50 / 100 / 150 €), dal 02/12/2026 (prima 300 / 600 / 900). Il Base costa meno della cifra più bassa indicata per un freelance (300 €) e comprende sito e scheda Google. Il Business sta sotto i pacchetti base da 300-700 €. Il Premium costa quanto il pacchetto base più economico, con foto e video ogni mese. Il rischio è il margine di SDG: le ore di foto, video e visite vanno contate fascia per fascia.
 
 ## 7. Presenza online di SDG (ricerca del 27/11/2026)
 | Canale | Stato |

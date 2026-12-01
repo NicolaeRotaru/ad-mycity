@@ -37,18 +37,19 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 **In parole semplici.** Tre attività vere pagano già il Business in contanti, a un prezzo più alto di quello nuovo. Caffè di Piacenza paga 500 euro al mese, Ristorante Alla Piazza Koya e Te La Do Io La Merenda ne pagano 600. Da stanotte il Business costa 200 euro. Il prezzo nuovo vale per chi entra da adesso: le righe già attive non le ho toccate.
 
-**Cosa cambia per te.** Se scendono a 200, nessuno dei tre scopre di pagare il triplo di quello che vede sul sito. Se restano come sono, rispetti il prezzo concordato, ma il primo che apre la pagina Abbonamenti vede 200 euro.
+**Cosa cambia per te.** Due dei tre non hanno ancora firmato dal link: Caffè di Piacenza e Ristorante Alla Piazza Koya. Appena unisci la richiesta di mycity, il loro link dice «Business 200 € al mese, il primo mese 100 €». Se firmano, l'ordine a SDG e la pagina dell'agente dicono invece 500 o 600 euro, cioè quello che c'è nella loro riga. Il titolare firma una cifra e gliene chiediamo un'altra.
+Per questo la #280 va decisa **prima** di unire la richiesta di mycity. Se scendono a 200, link e ordine dicono la stessa cifra. Se restano come sono, prima di unire va cambiato il link, perché mostri il loro prezzo e non il listino.
 
-**Cosa devi fare tu.** Scrivermi una delle due. «Scendono a 200 dal prossimo mese»: è il mio consiglio. Oppure «restano come sono».
+**Cosa devi fare tu.** Scrivermi una delle due, prima di unire mycity. «Scendono a 200»: è il mio consiglio, perché è il prezzo che i due titolari leggeranno sul link. Oppure «restano come sono», e allora sistemo il link prima dell'unione.
 
 **Cosa non ho verificato.** Non so cosa è stato detto ai tre titolari a voce, né se qualcuno ha già pagato il secondo mese. La quarta riga attiva, «PROVA - Raquel Cafè» a 600 euro, è una prova: la lascio fuori.
 
 Cosa cambia: Caffè di Piacenza passa da 500 a 200 euro al mese, Alla Piazza Koya e Te La Do Io La Merenda da 600 a 200.
-Se va bene: preparo la modifica del database per le tre righe e te la porto da lanciare con «Migrazioni a mano».
+Se va bene: preparo la modifica del database per le tre righe e te la porto da lanciare con «Migrazioni a mano», insieme alla 999zj.
 
 - **Colore:** 🔴 (prezzi a clienti veri, scrittura sul database)
 - **Reparto:** finanza
-- **Dettagli tecnici:** tabella `abbonamenti_servizi`, letta in sola lettura il 2026-12-02 verso le 00:15: 4 righe `active`, tutte `business` e `contanti`. `canone_centesimi` 50000 per Caffè di Piacenza (27/11 16:45), 60000 per PROVA - Raquel Cafè (28/11 10:19), Ristorante Alla Piazza Koya (29/11 23:54) e Te La Do Io La Merenda (30/11 14:31). Sostituisce la #273.
+- **Dettagli tecnici:** tabella `abbonamenti_servizi`, letta in sola lettura il 2026-12-02 verso le 00:15: 4 righe `active`, tutte `business` e `contanti`. `canone_centesimi` 50000 per Caffè di Piacenza (27/11 16:45), 60000 per PROVA - Raquel Cafè (28/11 10:19), Ristorante Alla Piazza Koya (29/11 23:54) e Te La Do Io La Merenda (30/11 14:31). Il collaudo del 2026-12-02 ha trovato il caso del link: preventivi letti in sola lettura verso le 00:50, «aperto» per Caffè di Piacenza e Alla Piazza Koya (nessun ordine a SDG), «accettato» per Te La Do Io La Merenda e per la prova. Codice: `sbloccaInContanti` risponde «gia-sbloccata» e non riscrive il canone (lib/agenzia/abbonamento-contanti.ts:131), `creaOrdineSdg` prende il canone dalla riga (ordine-sdg.ts:179-182), il link mostra il listino (leggi-preventivo.ts:151-153). Da sapere anche: `cambiaFascia` riscrive il canone dal listino, quindi un Business a 600 che passa al Premium pagherebbe 300. Sostituisce la #273.
 
 ### 🔴 #279 — Unisci le tre richieste coi prezzi nuovi, poi aggiorno io vetrina e flussi · ⏳ accodata 2026-12-02 00:35 · @ad
 
@@ -59,8 +60,9 @@ Se va bene: preparo la modifica del database per le tre righe e te la porto da l
 **Cosa cambia per te.** Preventivi, pagina Abbonamento, vetrina di SDG su MyCity, sito SDG e bozze su Telegram dicono tutti 100, 200 e 300 euro.
 
 **Cosa devi fare tu.**
-1. Unire la richiesta di mycity e quella dei flussi n8n insieme. Poi quella del sito SDG, quando vuoi.
-2. Scrivermi «ok 279». Lancio io la modifica 999zj, che porta i tre prodotti di SDG in vetrina a 100, 200 e 300 euro. Poi ripubblico i flussi 16 e 19.
+1. Prima rispondere alla #280: due clienti hanno il preventivo ancora da firmare e il link cambierebbe prezzo.
+2. Unire la richiesta di mycity e quella dei flussi n8n insieme. Poi quella del sito SDG, quando vuoi.
+3. Scrivermi «ok 279». Lancio io la modifica 999zj, che porta i tre prodotti di SDG in vetrina a 100, 200 e 300 euro. Poi ripubblico i flussi 16 e 19.
 
 **Cosa non ho verificato.** Sul database vero la 999zj non è mai girata. Non ho ripubblicato i flussi vivi su n8n. Nel controllo completo del sito tutte le prove dei prezzi sono verdi. Resta rossa una prova del carrello in contanti, che è rossa anche sul codice di prima, senza le mie modifiche.
 
@@ -69,7 +71,7 @@ Se va bene: controllo in sola lettura i tre prezzi della vetrina SDG e che il fl
 
 - **Colore:** 🔴 (prezzi, sito online, database, flussi vivi)
 - **Reparto:** ad
-- **Dettagli tecnici:** NicolaeRotaru/mycity#MYCITY_PR, NicolaeRotaru/N8N#48, NicolaeRotaru/SDG#3, tutte dal ramo `ccr-21f95a00-ugx7qm`. `migrations/999zj_i_tre_abbonamenti_di_sdg_costano_100_200_300.sql` cambia solo nome e prezzo; la descrizione della 999e resta. Preferiti sui tre prodotti letti il 2026-12-02: 0, quindi nessuna notifica «prezzo abbassato». `site_settings.agenzia` è vuoto: i prezzi vengono dal codice. Sostituisce la #271 e la #272.
+- **Dettagli tecnici:** NicolaeRotaru/mycity#402, NicolaeRotaru/N8N#48, NicolaeRotaru/SDG#3, tutte dal ramo `ccr-21f95a00-ugx7qm`. `migrations/999zj_i_tre_abbonamenti_di_sdg_costano_100_200_300.sql` cambia solo nome e prezzo; la descrizione della 999e resta. Preferiti sui tre prodotti letti il 2026-12-02: 0, quindi nessuna notifica «prezzo abbassato». `site_settings.agenzia` è vuoto: i prezzi vengono dal codice. Sostituisce la #271 e la #272.
 
 ### 🔴 #278 — Dai ai siti dei clienti il loro indirizzo nome.vercel.app · ⏳ accodata 2026-11-29 15:55 · @ad
 
@@ -165,7 +167,7 @@ Se va bene: riguardo se i flussi di lavoro e Vercel funzionano ancora coi reposi
 
 ### 🔴 #273 — Decidi se Grida Caffè e Caffè di Piacenza restano a 500 euro al mese · ⏳ accodata 2026-11-27 18:40 · @finanza
 
-**Stato:** ↪️ superata dalla #280 il 2026-12-02 00:35: i prezzi sono scesi a 100, 200 e 300 euro, e la domanda adesso è se i Business già venduti scendono a 200.
+**Stato:** ✅ CHIUSA il 2026-12-02 00:35, superata dalla #280: i prezzi sono scesi a 100, 200 e 300 euro, e la domanda adesso è se i Business già venduti scendono a 200.
 
 **In parole semplici.** Oggi pomeriggio due attività hanno attivato il Business in contanti: Grida Caffè alle 16:24 e Caffè di Piacenza alle 16:45. Tutte e due a 500 euro al mese, il prezzo di allora. Alle 17:10 hai portato il Business a 600 euro.
 
@@ -184,7 +186,7 @@ Se va bene: lo scrivo nel registro dei fatti, così rapporto e preventivo dicono
 
 ### 🔴 #272 — Ripubblica il flusso n8n 19 coi prezzi nuovi · ⏳ accodata 2026-11-27 18:20 · @builder-automazioni
 
-**Stato:** ↪️ superata dalla #279 il 2026-12-02 00:35: i prezzi sono cambiati di nuovo (100, 200 e 300 euro), il codice dei due flussi è nella N8N#48. Il 16 è acceso dal 28/11 alle 02:00 e dice ancora 300, 600 e 900 €.
+**Stato:** ✅ CHIUSA il 2026-12-02 00:35, superata dalla #279: i prezzi sono cambiati di nuovo (100, 200 e 300 euro), il codice dei due flussi è nella N8N#48. Il 16 è acceso dal 28/11 alle 02:00 e dice ancora 300, 600 e 900 €.
 
 **In parole semplici.** Due flussi di n8n scrivono ancora i prezzi vecchi. Il 19 prepara le bozze degli abbonamenti che ti arrivano su Telegram. Il 16 dice alla ricerca delle attività da visitare quanto costano gli abbonamenti.
 Per esempio: oggi la bozza Business direbbe «500 € al mese, primo mese 250 €», invece di 600 e 300.
@@ -2406,7 +2408,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ## Manda a Ora del Gusto il preventivo di SDG e fallo iscrivere su MyCity (aggiunta 2026-11-24 02:20, corretta 03:50)
 - **Reparto:** @onboarding-negozi · **Colore:** 🔴 (preventivo a un cliente vero; iscrizione sul sito vero)
-- **Contenuto:** preventivo di SDG Agenzia `consegne/preventivi/2026-11-24-ora-del-gusto/preventivo-sdg-ora-del-gusto.pdf` (Base 300 · Business 600 consigliato · Premium 900 €/mese, primo mese a metà, prezzi del 27/11 — il PDF è stato rifatto il 2026-11-27 17:35 coi prezzi nuovi; nessun vincolo con 30 giorni di preavviso). Prima di mandarlo scrivi a mano email e WhatsApp di SDG e il nome del titolare. Iscrizione MyCity: il titolare da mycity-marketplace.com/sell, tipo «Bar o caffetteria».
+- **Contenuto:** preventivo di SDG Agenzia `consegne/preventivi/2026-11-24-ora-del-gusto/preventivo-sdg-ora-del-gusto.pdf` (⚠️ il PDF dice Base 300 · Business 600 · Premium 900 €/mese, i prezzi del 27/11: dal 2026-12-02 sono 100, 200 e 300, quindi va rifatto prima di mandarlo; nessun vincolo con 30 giorni di preavviso). Prima di mandarlo scrivi a mano email e WhatsApp di SDG e il nome del titolare. Iscrizione MyCity: il titolare da mycity-marketplace.com/sell, tipo «Bar o caffetteria».
 - **Cosa cambia:** Ora del Gusto diventa il primo cliente degli abbonamenti di SDG. Col Business sono 200 euro al mese, il primo mese 100: i prezzi decisi da Nicola il 2/12. ⚠️ Il PDF dice ancora 300, 600 e 900 euro: prima di mandarlo va rifatto coi prezzi nuovi (la scheda e la proposta di Ora del Gusto sono già rifatte, 2026-12-02).
 - **Se va bene:** firmato il preventivo, fissi l'incontro nel locale per foto, scheda Google e primi post.
 
