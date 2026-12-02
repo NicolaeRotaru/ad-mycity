@@ -1,8 +1,8 @@
 {
   "sessione": "S01",
   "base_sito": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
-  "aggiornato": "2026-12-02 15:10",
-  "finita": false,
+  "aggiornato": "2026-12-02 15:11",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -365,7 +365,12 @@
     ]
   },
   "difetti": [],
-  "scartati": [],
+  "scartati": [
+    {
+      "id": "S01-001",
+      "perche": "il verificatore (security nuovo) l’ha smentito come grave, nel dubbio: la strada dipende da un’impostazione della piattaforma che di norma la chiude; resta al più un minore (regola ⑳)"
+    }
+  ],
   "regressioni": [],
   "ricontrolli": [
     {
@@ -633,12 +638,30 @@
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 0,
+    "agenti": 7,
     "permesso_regista": null,
-    "usd": null,
-    "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "usd": 21.6,
+    "usd_perche": "usage.cost_usd di get_session senza id, letto alle 2026-12-02 15:11 prima della chiusura: il conto finale sarà poco più alto",
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 51,
+      "input": 109,
+      "scritti_cache": 201638,
+      "letti_cache": 10153281,
+      "uscita": 51586,
+      "entrata_totale": 10355028
+    },
+    "token_subagenti": {
+      "agenti": 7,
+      "agenti_misurati": 7,
+      "turni": 376,
+      "input": 752,
+      "scritti_cache": 791833,
+      "letti_cache": 38560257,
+      "uscita": 264112,
+      "entrata_totale": 39352842
+    },
+    "nota": "2 cercatori qa (L01, L02) + 5 verificatori (4 qa, 1 security). Un primo lancio del cercatore L01 è stato fermato dal filtro dei permessi prima di partire (il mandato chiedeva anche una lettura anonima delle impostazioni GitHub del deposito del sito): rilanciato senza quella parte, non conta come agente. Sessione con effort xhigh (get_session); ogni chiusura di una voce grave ha un verificatore."
   }
 }
