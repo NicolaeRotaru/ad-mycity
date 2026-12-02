@@ -64,5 +64,5 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 - La PR in bozza non l'ho controllata: alla regia `gh api` è negato.
 
 ## Il prossimo passo
-1. FERMATA 2 mandata all'AD. Si aspetta il «via la seconda» di Nicola e la percentuale della quota letta in app.
+1. FERMATA 2 mandata all'AD alle 00:20 del 3/12. Si aspetta il «via la seconda» di Nicola e la percentuale della quota letta in app.
 2. Col via, l'AD apre una regia nuova che legge `PASSAGGIO-1.md` e poi questo quaderno.
