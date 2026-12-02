@@ -3,7 +3,7 @@
 // Uso: NODE_USE_ENV_PROXY=1 node genera-video.mjs --calendario <file.json> [--id <reel>] [--da] [--a] [--max 8]
 //      [--modello bytedance/seedance-v1.0-pro-fast] [--risoluzione 720x1280] [--prova]
 // Scrive video-ai/<id>.mp4 e i fotogrammi pronti per il motore in video-ai/<id>/f0001.jpg… (1080×1920, 30 al secondo).
-// ATTENZIONE: Vercel fa partire i video solo con almeno 10 $ caricati (card #283). Una clip costa da 0,10 a 0,25 $.
+// ATTENZIONE: Vercel fa partire i video solo con almeno 10 $ caricati (card #289). Una clip costa da 0,10 a 0,25 $.
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,7 +51,7 @@ for (const c of daFare) {
   } catch (e) {
     const m = String(e?.message || e);
     console.error(`✗ ${c.id}: ${m.slice(0, 220)}`);
-    if (/minimum balance|credit|top-up|insufficient/i.test(m)) { console.error('FERMO: servono almeno 10 $ caricati sull\'AI Gateway (card #283).'); break; }
+    if (/minimum balance|credit|top-up|insufficient/i.test(m)) { console.error('FERMO: servono almeno 10 $ caricati sull\'AI Gateway (card #289).'); break; }
   }
 }
 writeFileSync(join(OUT, 'registro.json'), JSON.stringify(reg, null, 1));

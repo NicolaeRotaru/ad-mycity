@@ -553,22 +553,22 @@
     "foto": null
    },
    {
-    "titolo": "Base · 300 € al mese",
+    "titolo": "Base · 100 € al mese",
     "testo": "Foto all'avvio, sito di una pagina, post ogni mese, scheda Google sistemata. Per chi parte da zero.",
     "foto": null
    },
    {
-    "titolo": "Business · 600 € al mese",
+    "titolo": "Business · 200 € al mese",
     "testo": "Foto ogni 3 mesi, sito completo, post e video ogni mese, risposte alle recensioni.",
     "foto": null
    },
    {
-    "titolo": "Premium · 900 € al mese",
+    "titolo": "Premium · 300 € al mese",
     "testo": "Foto e video ogni mese, post, video e storie, scheda Google curata, analisi ogni settimana.",
     "foto": null
    },
    {
-    "titolo": "Il primo mese: 150 · 300 · 450 €",
+    "titolo": "Il primo mese: 50 · 100 · 150 €",
     "testo": "Poi il prezzo pieno. Disdetta con 30 giorni di preavviso, nessun vincolo. Per ora si paga di persona.",
     "foto": "sdg-2026-12-05-f2"
    },
@@ -590,8 +590,8 @@
     "prompt": "hands holding a phone over a counter in a cosy shop, soft light, shallow depth of field, 4:5 vertical composition, photorealistic editorial photograph, soft neon light, shallow depth of field, no faces of identifiable people, no text, no logos, no readable signs, no recognizable real place"
    }
   ],
-  "didascalia": "Quanto costa far curare a noi il tuo online? Tre abbonamenti: Base 300 €, Business 600 €, Premium 900 € al mese. Il primo mese costa la metà (150, 300 o 450 €), poi il prezzo pieno. Nessun vincolo: disdici con 30 giorni di preavviso.\n\nNon sai quale ti serve? Guardiamo insieme la tua attività: scrivici DIAGNOSI in DM, è gratis.",
-  "testo_tiktok": "Base 300, Business 600, Premium 900 € al mese. Primo mese a metà prezzo, nessun vincolo. Scrivi DIAGNOSI in DM.",
+  "didascalia": "Quanto costa far curare a noi il tuo online? Tre abbonamenti: Base 100 €, Business 200 €, Premium 300 € al mese. Il primo mese costa la metà (50, 100 o 150 €), poi il prezzo pieno. Nessun vincolo: disdici con 30 giorni di preavviso.\n\nNon sai quale ti serve? Guardiamo insieme la tua attività: scrivici DIAGNOSI in DM, è gratis.",
+  "testo_tiktok": "Base 100, Business 200, Premium 300 € al mese. Primo mese a metà prezzo, nessun vincolo. Scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
    "#attivitalocali",
@@ -627,9 +627,9 @@
    "adesivo": "quiz",
    "adesivo_testo": "Primo mese del Base?",
    "opzioni": [
-    "150 €",
-    "300 €",
-    "450 €"
+    "50 €",
+    "100 €",
+    "150 €"
    ],
    "foto": null
   },
@@ -658,9 +658,9 @@
   "pilastro": "Abbonamenti e auguri",
   "obiettivo": "messaggi",
   "titolo": "Il primo mese a metà",
-  "gancio": "Primo mese a metà prezzo: 150, 300 o",
+  "gancio": "Primo mese a metà prezzo: 50, 100 o",
   "storia": {
-   "testo": "Primo mese a metà prezzo: 150, 300 o 450 € secondo l'abbonamento. Nessun vincolo. Per sapere quale ti serve: Scrivici DIAGNOSI in DM.",
+   "testo": "Primo mese a metà prezzo: 50, 100 o 150 € secondo l'abbonamento. Nessun vincolo. Per sapere quale ti serve: Scrivici DIAGNOSI in DM.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2748,9 +2748,9 @@
    "adesivo": "quiz",
    "adesivo_testo": "Primo mese del Business?",
    "opzioni": [
-    "300 €",
-    "450 €",
-    "600 €"
+    "100 €",
+    "150 €",
+    "200 €"
    ],
    "foto": null
   },
@@ -2790,21 +2790,21 @@
    },
    {
     "durata": 3,
-    "testo": "Base: 300 € → 150 €",
+    "testo": "Base: 100 € → 50 €",
     "sotto": null,
     "foto": "sdg-2026-12-15-f1",
     "stile": "numero"
    },
    {
     "durata": 3,
-    "testo": "Business: 600 € → 300 €",
+    "testo": "Business: 200 € → 100 €",
     "sotto": null,
     "foto": "sdg-2026-12-15-f2",
     "stile": "numero"
    },
    {
     "durata": 3,
-    "testo": "Premium: 900 € → 450 €",
+    "testo": "Premium: 300 € → 150 €",
     "sotto": null,
     "foto": "sdg-2026-12-15-f3",
     "stile": "numero"
@@ -2857,8 +2857,8 @@
    "umore": "energico",
    "bpm": 112
   },
-  "didascalia": "Il primo mese costa la metà.\n\nBase: 300 € diventa 150 €. Business: 600 € diventa 300 €. Premium: 900 € diventa 450 €. Poi il prezzo pieno, senza vincoli: disdici con 30 giorni di preavviso. Per ora si paga di persona.\n\nNon sai quale ti serve? Scrivici DIAGNOSI in DM e te lo diciamo dopo aver guardato la tua attività.",
-  "testo_tiktok": "Primo mese a metà prezzo: 150, 300 o 450 €. Nessun vincolo. Scrivi DIAGNOSI in DM.",
+  "didascalia": "Il primo mese costa la metà.\n\nBase: 100 € diventa 50 €. Business: 200 € diventa 100 €. Premium: 300 € diventa 150 €. Poi il prezzo pieno, senza vincoli: disdici con 30 giorni di preavviso. Per ora si paga di persona.\n\nNon sai quale ti serve? Scrivici DIAGNOSI in DM e te lo diciamo dopo aver guardato la tua attività.",
+  "testo_tiktok": "Primo mese a metà prezzo: 50, 100 o 150 €. Nessun vincolo. Scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
    "#attivitalocali",

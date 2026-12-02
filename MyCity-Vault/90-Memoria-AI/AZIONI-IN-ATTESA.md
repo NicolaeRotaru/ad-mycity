@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-11-16 01:38** — Automatico: **66 aperte · 125 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-02 20:52** — Automatico: **96 aperte · 129 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -31,7 +31,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #283 — Carica 25 dollari sull'AI Gateway per fare i video veri dei reel · ⏳ accodata 2026-12-02 21:45 · @ai-video
+### 🔴 #289 — Carica 25 dollari sull'AI Gateway per fare i video veri dei reel · ⏳ accodata 2026-12-02 21:45 · @ai-video
 
 **Aggiornamento 2026-12-02 22:50:** Nicola carica i 25 € verso martedì 8/12. Nel frattempo c'è la strada gratuita a mano: il kit con le 9 foto dei reel eroe e la frase da incollare in un'app video AI dal telefono (https://claude.ai/artifact/GX5SHk2Wijr3NksGRmRbpx). Le clip tornano in una cartella Drive, con il nome scritto nel kit.
 
@@ -40,7 +40,7 @@ Esempio: con 25 dollari caricati se ne possono spendere 15 in video (circa 60-90
 
 **Cosa cambia per te.** I reel eroe passano da foto in movimento a video veri, con voce narrante e musica vera. Le clip partono dalle nostre foto, così lo stile resta lo stesso.
 
-**Cosa devi fare tu.** Su vercel.com, team «nicolaerotaru's projects», scheda AI Gateway, pulsante per comprare crediti («Buy credits» o «Top up»): 25 dollari. Poi scrivimi «ok 283». Se preferisci partire più piccolo, con 12 dollari se ne spendono solo 2 in video, circa 10 clip.
+**Cosa devi fare tu.** Su vercel.com, team «nicolaerotaru's projects», scheda AI Gateway, pulsante per comprare crediti («Buy credits» o «Top up»): 25 dollari. Poi scrivimi «ok 289». Se preferisci partire più piccolo, con 12 dollari se ne spendono solo 2 in video, circa 10 clip.
 
 **Cosa non ho verificato.** La qualità delle clip non l'ho vista: ne faccio una di prova prima delle altre. La voce narrante non l'ho ascoltata, da qui non sento l'audio.
 
@@ -51,14 +51,16 @@ Dettagli: modelli provati il 2/12, tutti fermi su «Video generation requires a 
 
 ---
 
-### 🔴 #282 — Guarda la prima settimana dei social e dimmi cosa può uscire · ⏳ accodata 2026-12-02 20:10 · @content-social
+### 🔴 #288 — Guarda la prima settimana dei social e dimmi cosa può uscire · ⏳ accodata 2026-12-02 20:10 · @content-social
+
+**Aggiornamento 2026-12-03 00:25:** tre pezzi di SDG del 5 dicembre erano montati coi prezzi vecchi (300, 600 e 900 euro). Sono il carosello «Quanto costa…» e due storie, il quiz e «Il primo mese a metà». Il calendario adesso dice i prezzi nuovi: 100, 200 e 300 euro, e il primo mese 50, 100 e 150. I file già montati invece vanno rifatti prima di uscire. I due pezzi del 15 dicembre non sono ancora montati: nasceranno già coi prezzi nuovi.
 
 **In parole semplici.** La prima settimana dei social di MyCity e di SDG è montata: dal 3 al 9 dicembre, un contenuto nel feed e tre storie al giorno per ogni marchio. Sono 56 pezzi: 14 nel feed e 42 storie. Ogni pezzo ha il suo file con la didascalia per Instagram e Facebook, il testo per TikTok e gli hashtag.
 Esempio: giovedì 3 dicembre alle 18:30 MyCity apre col reel «Una città resta accesa a turno».
 
-**Cosa cambia per te.** Niente è uscito. Esce solo quello che approvi, e solo dopo che i profili esistono (card #279).
+**Cosa cambia per te.** Niente è uscito. Esce solo quello che approvi, e solo dopo che i profili esistono (card #285).
 
-**Cosa devi fare tu.** Guardare i pezzi e rispondere «ok 282», oppure dirmi la data dei pezzi da cambiare. Per gli adesivi delle storie (sondaggi, quiz, link) nel file di ogni storia c'è scritto quale mettere dall'app.
+**Cosa devi fare tu.** Guardare i pezzi e rispondere «ok 288», oppure dirmi la data dei pezzi da cambiare. Per gli adesivi delle storie (sondaggi, quiz, link) nel file di ogni storia c'è scritto quale mettere dall'app.
 
 **Cosa non ho verificato.** La musica non l'ho ascoltata: da qui non sento l'audio, ho misurato solo il volume. Le foto sono fatte con l'AI e portano la scritta «Foto creata con l'AI»: all'uscita va accesa anche l'etichetta della piattaforma. Il collaudo indipendente ha fermato 10 pezzi su 56, e sono stati corretti tutti (`consegne/social/collaudo-settimana-1.md`). Resta una sola scelta tua: cosa include ogni abbonamento di SDG, nel carosello del 5 dicembre. Finché non lo confermi, il testo resta senza quantità.
 
@@ -69,7 +71,7 @@ Dettagli: file in `creativi/studio-social/output/<marchio>/<giorno>/<id>/` (non 
 
 ---
 
-### 🔴 #281 — Chiedi a Pane Quotidiano se possiamo presentarlo sui social · ⏳ accodata 2026-12-02 20:10 · @content-social
+### 🔴 #287 — Chiedi a Pane Quotidiano se possiamo presentarlo sui social · ⏳ accodata 2026-12-02 20:10 · @content-social
 
 **In parole semplici.** Tre contenuti di MyCity nominano Pane Quotidiano, l'unico negozio vero: il benvenuto del 10 dicembre e i prodotti della settimana del 17 (kefir di capra) e del 28 (pesto bio). Usano solo il nome, l'indirizzo e le pagine del negozio su MyCity, senza prezzi e senza persone. Prima di nominarlo serve il suo sì.
 
@@ -84,7 +86,7 @@ Se va bene: segno il sì con data e ora; se dice no o non risponde entro il 9 di
 
 ---
 
-### 🔴 #280 — Metti la chiave dell'AI Gateway per le foto realistiche dei social · ⏳ accodata 2026-12-02 20:10 · ✅ FATTO 2026-12-02 20:30 · @ai-designer
+### 🔴 #286 — Metti la chiave dell'AI Gateway per le foto realistiche dei social · ⏳ accodata 2026-12-02 20:10 · ✅ FATTO 2026-12-02 20:30 · @ai-designer
 
 **Stato:** ✅ FATTO. Nicola ha salvato la chiave dal modulo sicuro verso le 20:30. Funziona col credito gratuito di Vercel (5 $): non servono i modelli a pagamento. Le 65 foto della prima settimana sono costate 1,60 $; la seconda settimana ne chiede 61, circa 1,40 $. Se il credito finisce prima della fine del mese, comprarne altro è una scelta di Nicola.
 
@@ -103,7 +105,7 @@ Dettagli: `creativi/studio-social/genera-foto.mjs --calendario <file> --da --a -
 
 ---
 
-### 🔴 #279 — Apri i profili social di MyCity e di SDG · ⏳ accodata 2026-12-02 20:10 · @marketing
+### 🔴 #285 — Apri i profili social di MyCity e di SDG · ⏳ accodata 2026-12-02 20:10 · @marketing
 
 **In parole semplici.** Per pubblicare servono sei profili: Instagram, Facebook e TikTok per MyCity, e gli stessi per SDG. Non so se qualcuno esiste già. Per MyCity ho proposto `@mycity.piacenza`.
 
@@ -115,6 +117,74 @@ Dettagli: `creativi/studio-social/genera-foto.mjs --calendario <file> --da --a -
 
 Cosa cambia: MyCity e SDG hanno una casa sui social e possono pubblicare ogni giorno.
 Se va bene: aggiorno i nomi nei file, e quando le pagine sono collegate a Meta propongo di farle pubblicare dal flusso che già pubblica per i clienti.
+
+---
+
+### 🔴 #284 — Crea la chiave anti-robot vera di Cloudflare e mettila su Vercel · ⏳ accodata 2026-12-02 21:06 · @ad
+
+**In parole semplici.** Quando entri nel sito, un riquadro di Cloudflare controlla che sei una persona e non un programma. Oggi quel riquadro usa la chiave di prova di Cloudflare. È la scritta «Solo per test» che si vede nella pagina di accesso. Una chiave di prova lascia passare tutti, quindi oggi il controllo non ferma nessun programma.
+
+**Cosa cambia per te.** Con la chiave vera, i programmi che provano mille password vengono fermati all'accesso, alla registrazione e ai contatti. Le persone vere non vedono differenze.
+
+**Cosa devi fare tu.** Primo passo, su Cloudflare: nel menu Turnstile aggiungi un widget. Nome «MyCity», dominio www.mycity-marketplace.com, modalità «Managed». Cloudflare ti dà due chiavi: quella del sito e quella segreta. Secondo passo, su Vercel nel progetto mycity: la chiave del sito va in `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, quella segreta in `TURNSTILE_SECRET_KEY`. Solo Production, e sulla segreta la spunta Sensitive. Terzo passo: rifai la pubblicazione, perché la chiave del sito entra nelle pagine solo con un rilascio nuovo. Le chiavi non vanno mai in chat.
+
+**Cosa non ho verificato.** La scritta «Solo per test» l'ha vista la sessione che ha riparato l'accesso, nella tua foto del login. Io non ho letto i valori su Vercel, quindi non so se anche la chiave segreta oggi è quella di prova.
+
+Cosa cambia: l'accesso, la registrazione e i contatti fermano davvero i programmi automatici, e la pagina di accesso non dice più «Solo per test».
+Se va bene: apro la pagina di accesso e controllo che la scritta sia sparita.
+
+Dettagli: le chiavi si leggono in `lib/env.ts` (`turnstileSiteKey`, `turnstileSecretKey`) e `lib/captcha.ts`. Segnalato nella NicolaeRotaru/mycity#406, unita il 2026-12-02 alle 20:57.
+
+---
+
+### 🔴 #283 — Cancella la palestra, il database di prova acceso dal 7 novembre · ⏳ accodata 2026-12-02 16:30 · @ad
+
+**In parole semplici.** La palestra è il database finto che usavamo per provare il sito. Il suo database esiste dal 7/11 e costa circa 0,32 $ al giorno: finora circa 8 $. È fermo a 178 migrazioni su 291, e da questa sessione non si raggiunge. Così com'è non serve a niente.
+
+**Cosa cambia per te.** La spesa si ferma. Per il giro con l'ordine vero la rifarei apposta, al passo col codice di oggi, solo quando la vuoi.
+
+**Cosa devi fare tu.** Scrivi «ok 283» e la cancello io dal pannello del database. Oppure scrivi «tienila» se la vuoi usare a breve.
+
+**Cosa non ho verificato.** Non ho guardato se il progetto Vercel della palestra ha altre spese: di solito un'anteprima non ne ha.
+
+Cosa cambia: smette la spesa di circa 0,32 $ al giorno sulla fattura di Supabase.
+Se va bene: tolgo anche la riga «Alla fine, con Nicola: cancellare il ramo del database di prova» dal lavoro aperto.
+
+Dettagli: è il ramo Supabase `palestra` del progetto Mycity, `yilfozxodylguhcjdqvy`. La carta 232, firmata il 7/11, diceva: «la copia del database si cancella appena le prove sono finite». Cancellarlo è irreversibile: i dati finti si perdono, il codice no.
+
+---
+
+### 🔴 #282 — Archivia il negozio di prova «PROVA - Raquel Cafè», che i clienti vedono · ⏳ accodata 2026-12-02 16:30 · @ad
+
+**In parole semplici.** Fra i 3 negozi che vede un cliente c'è «PROVA - Raquel Cafè». È il negozio della prova del 28/11: è approvato, non ha prodotti e dice «Chiuso ora» a ogni ora.
+
+**Cosa cambia per te.** Il cliente vede solo i negozi veri: Pane Quotidiano e SDG Agenzia. Non si cancella niente: il negozio si sospende e si riattiva quando vuoi.
+
+**Cosa devi fare tu.** In Admin → Utenti trovi «PROVA - Raquel Cafè» e premi «Sospendi». Oppure scrivi «ok 282» e lo sospendo io dal pannello di amministrazione.
+
+**Cosa non ho verificato.** Non so se il sito di prova del Raquel Cafè, nato dall'abbonamento di prova, serve ancora a qualcuno per le prove dei siti dei clienti.
+
+Cosa cambia: «PROVA - Raquel Cafè» sparisce dalla vetrina e dalla ricerca dei clienti; i suoi dati restano.
+Se va bene: nella vetrina restano solo i negozi veri, finché non arriva il prossimo approvato.
+
+Dettagli: profilo seller approvato il 28/11, 0 prodotti, `store_hours` vuoto, abbonamento Business di prova in `abbonamenti_servizi`. Letto in sola lettura il 2/12 alle 15:10.
+
+---
+
+### 🟡 #281 — Unisci la riparazione del titolare in verifica e scegli tre cose sul percorso del negozio · ⏳ accodata 2026-12-02 16:30 · @ad
+
+**In parole semplici.** Mi hai chiesto di occuparmi di tutto il percorso, dall'agente al cliente che compra. Il percorso si ferma dopo la conferma del titolare: dei 2 che hanno confermato dal link, nessuno ha poi scritto partita IVA, chi firma, orari o prodotti. La parte che dipendeva dal sito l'ho riparata: il titolare in verifica apre «Dati del negozio» e legge cosa manca per essere approvato. Due collaudatori indipendenti l'hanno provata; le due bocciature sono corrette.
+
+**Cosa cambia per te.** Al prossimo accesso il titolare di Te La Do Io legge: «Per approvare il tuo negozio ci manca la partita IVA e i dati di chi firma». Poi scrive tutto in una pagina sola. Il tuo avviso dice «ora si può approvare» solo quando è vero.
+
+**Cosa devi fare tu.** La richiesta del sito è già unita, il 2/12 alle 21:05. Resta da rispondere a tre scelte, bastano le sigle. A1: la vetrina si compila da sola con orari, telefono e posizione che la scheda dell'agente ha già trovato (consiglio sì, in una sessione a parte col suo preventivo). A2: un negozio si vede sul marketplace solo con almeno un prodotto e gli orari (consiglio sì). A4: gli abbonamenti di SDG fuori dalle liste della home per i clienti (consiglio sì).
+
+**Cosa non ho verificato.** Non l'ho visto in un browser vero: le pagine le hanno montate le prove con profili finti. L'ordine vero sul sito non l'ho fatto, per non scrivere un ordine finto nel database.
+
+Cosa cambia: il titolare entrato dal link sa cosa scrivere per essere approvato, e tu sai quando puoi approvarlo.
+Se va bene: con A1 parte la sessione della vetrina che si compila da sola; con A2 e A4 due riparazioni piccole sul sito.
+
+Dettagli: richiesta del sito https://github.com/NicolaeRotaru/mycity/pull/408 · referto `consegne/audit/2026-12-02-percorso-intero.md` · storia in DECISIONI 2026-12-02 16:30.
 
 ---
 
@@ -135,25 +205,6 @@ Dettagli: https://github.com/NicolaeRotaru/mycity/pull/390 — `lib/agenzia/sito
 
 ---
 
-### 🔴 #277 — Unisci il sito che va online da solo · ⏳ accodata 2026-11-28 14:55 · ✅ FATTO 2026-11-28 15:12 · @ad
-
-**Stato:** ✅ FATTO. La mycity#379 è unita alle 15:12, sul sì di Nicola dato alla sessione che unisce le richieste. Alle 15:16 il sito di Raquel Cafè rispondeva online, senza nessun «da confermare».
-
-**In parole semplici.** Quando il titolare accetta dal link, la macchina scriveva solo i testi del sito: per questo nella pagina di prova del Raquel Cafè hai visto l'elenco con «da confermare». Adesso quei testi diventano subito un sito vero, con pagine, menu, indirizzo e «Come arrivare». Lo serve il marketplace, che è già su Vercel: non serve nessuna chiave.
-Esempio vero: il Raquel Cafè avrà il suo sito a www.mycity-marketplace.com/sito/raquel-cafe-ffb27af9 appena unisci.
-
-**Cosa cambia per te.** Ogni cliente che accetta ha il sito online da solo, senza passare da SDG. Nella sua pagina «Sito web» legge «Il tuo sito è online» e ha il pulsante per aprirlo e l'indirizzo da mandare ai clienti.
-
-**Cosa devi fare tu.** Unire la richiesta mycity numero 379: l'unione va subito in produzione. Se vuoi un indirizzo tutto suo per ogni cliente, metti anche una chiave di Vercel nel progetto del sito.
-
-**Cosa non ho verificato.** Il sito l'ho generato coi testi veri del Raquel Cafè e l'ho fotografato da file, ma non l'ho visto online: ci va solo con l'unione. I profili di prova non hanno foto, telefono né orari, quindi oggi il sito è fatto di testo e indirizzo.
-
-Cosa cambia: Raquel Cafè, Movida Cafè e la prova SDG hanno il sito online subito dopo l'unione; i prossimi clienti lo hanno appena l'AD scrive i testi.
-Se va bene: con la chiave di Vercel l'AD dà a ogni cliente un indirizzo suo, poi il dominio.
-
-Dettagli: https://github.com/NicolaeRotaru/mycity/pull/379 — rotta `app/sito/[indirizzo]/[[...pagina]]/route.ts`, costruzione `lib/agenzia/sito-finito/`. La chiave è `VERCEL_TOKEN` nelle variabili del progetto mycity. Storia in DECISIONI 2026-11-28 14:55.
-
-
 ### 🟡 #276 — Dimmi il sito del Raquel Cafè e scegli se ripariamo l'analisi che non trova i siti · ⏳ accodata 2026-11-28 13:23 · @ad
 
 **Stato:** ▶️ VIA 2026-11-28 13:24 («Parti con la riparazione gratis nel sito e nei tenant»). La riparazione è nel sito: mycity#382, da unire. Restano a te: l'indirizzo del sito del Raquel (prova finale) e la chiave del browser di Google su Vercel.
@@ -172,6 +223,8 @@ Se va bene: l'AD apre due richieste di unione, una nel sito e una in n8n. Le col
 
 Dettagli: referto `consegne/audit/2026-11-28-sito-e-social-non-trovati.md` (ad-mycity#1126). Riparazione A nel sito: `lib/agenti/sito.ts`, campo facoltativo «Sito o Instagram» nella pagina del venditore, passaggio del sito trovato dall'AD a `app/api/agente/aggiungi/route.ts`. Riparazione B: passo «pagine da leggere» nel flusso 14 di n8n. La chiave è `NEXT_PUBLIC_GOOGLE_MAPS_CHIAVE`, limitata al dominio. Instagram con l'API di Meta resta 🔴 a parte.
 
+---
+
 ### 🟡 #275 — Guarda quanto del limite settimanale hai usato, prima di far ripartire la campagna dei 200 · ⏳ accodata 2026-11-27 06:21 · @ad
 
 **Stato:** ⏳ in attesa.
@@ -189,6 +242,8 @@ Cosa cambia: sai se la campagna dei 200 può ripartire adesso o deve aspettare i
 Se va bene: con la percentuale sotto la metà e la tua autorizzazione, la regia unisce i sette rami verdi e fa collaudare gli ultimi quattro.
 
 Dettagli: scheda di K01 (`session_015BmpnXZw6B1LCCHKMiTyZb`), `rate_limit_info` seven_day `allowed_warning`. Diario: `consegne/riparazioni/2026-11-27-duecento/REGIA.md`, riga delle 06:21. Nata come 267 alle 06:21 sul ramo della campagna; all'unione con main il 267 era già preso, quindi diventa 275. La carta 243 chiedeva la stessa lettura per la settimana fino al 19/11: è superata da questa, e la chiude l'AD.
+
+---
 
 ### 🔴 #274 — Decidi se rendere privati i repository della memoria e del sito · ⏳ accodata 2026-11-27 18:40 · @security
 
@@ -210,9 +265,11 @@ Se va bene: riguardo se i flussi di lavoro e Vercel funzionano ancora coi reposi
 - **Reparto:** security
 - **Dettagli tecnici:** visibilità letta il 27/11 alle 18:35: mycity public, ad-mycity public, N8N public, SDG private. Collaudo: `memoria-squadra/security.md`, riga del 27/11. Alternativa più lunga: tenere i JSON del lavoro consegnato in una tabella Supabase con RLS invece che nel codice. La riscrittura della storia dei rami non basta, perché l'analisi è anche in ad-mycity, `consegne/sdg-premium/`.
 
+---
+
 ### 🔴 #273 — Decidi se Grida Caffè e Caffè di Piacenza restano a 500 euro al mese · ⏳ accodata 2026-11-27 18:40 · @finanza
 
-**Stato:** ⏳ in attesa di Nicola
+**Stato:** ✅ CHIUSA il 2026-12-02 00:35, superata dalla #280: i prezzi sono scesi a 100, 200 e 300 euro, e la domanda adesso è se i Business già venduti scendono a 200.
 
 **In parole semplici.** Oggi pomeriggio due attività hanno attivato il Business in contanti: Grida Caffè alle 16:24 e Caffè di Piacenza alle 16:45. Tutte e due a 500 euro al mese, il prezzo di allora. Alle 17:10 hai portato il Business a 600 euro.
 
@@ -229,9 +286,11 @@ Se va bene: lo scrivo nel registro dei fatti, così rapporto e preventivo dicono
 - **Reparto:** finanza
 - **Dettagli tecnici:** tabella `abbonamenti_servizi`, letta in sola lettura il 27/11 alle 18:30: 2 righe, fascia business, `canone_centesimi` 50000, origine contanti, stato active, create alle 15:24 e 15:45 UTC. La migrazione 999d non le tocca.
 
+---
+
 ### 🔴 #272 — Ripubblica il flusso n8n 19 coi prezzi nuovi · ⏳ accodata 2026-11-27 18:20 · @builder-automazioni
 
-**Stato:** ⏳ in attesa di Nicola, solo per il 19. Il 16 è ripubblicato e acceso dal 28/11 alle 02:00, sulla parola di Nicola «accendi la mappa» (01:50): ora dice 300, 600 e 900 €.
+**Stato:** ✅ CHIUSA il 2026-12-02 00:35, superata dalla #279: i prezzi sono cambiati di nuovo (100, 200 e 300 euro), il codice dei due flussi è nella N8N#48. Il 16 è acceso dal 28/11 alle 02:00 e dice ancora 300, 600 e 900 €.
 
 **In parole semplici.** Due flussi di n8n scrivono ancora i prezzi vecchi. Il 19 prepara le bozze degli abbonamenti che ti arrivano su Telegram. Il 16 dice alla ricerca delle attività da visitare quanto costano gli abbonamenti.
 Per esempio: oggi la bozza Business direbbe «500 € al mese, primo mese 250 €», invece di 600 e 300.
@@ -252,9 +311,11 @@ Se va bene: la prossima bozza che ti arriva dice 600 euro per il Business.
   - `flussi/16-attivita-da-visitare/costruisci.mjs`: il LISTINO.
   - La prova 8 del 19 confronta il listino col sito MyCity. È verde solo col ramo mycity dei prezzi nuovi.
 
+---
+
 ### 🔴 #271 — Metti in vetrina i prezzi nuovi dei tre abbonamenti di SDG · ⏳ accodata 2026-11-27 18:20 · @ad
 
-**Stato:** ⏳ in attesa di Nicola, dopo l'unione della richiesta di mycity
+**Stato:** ✅ FATTO prima del 2026-12-02: letta in sola lettura verso le 00:15, la vetrina di SDG dice 300, 600 e 900 euro, quindi la 999d è stata applicata. I prezzi nuovi (100, 200 e 300) li porta la 999zj: card #279.
 
 **In parole semplici.** Nella vetrina di SDG su MyCity i tre abbonamenti sono prodotti, coi prezzi scritti nel database. Oggi lì c'è ancora «Abbonamento Business — 500 € al mese». La modifica 999d li riscrive a 300, 600 e 900 euro, con le descrizioni del listino.
 
@@ -270,6 +331,8 @@ Se va bene: controllo in sola lettura che i tre prezzi siano cambiati e te lo sc
 - **Colore:** 🔴 (scrittura sul database vero, prezzi)
 - **Reparto:** ad
 - **Dettagli tecnici:** `migrations/999d_i_tre_abbonamenti_di_sdg_costano_300_600_900.sql`. UPDATE solo sui prodotti `11111111-1111-1111-1111-5d90000001{01,02,03}`; si può rieseguire. Il nome 999d viene dopo la 999 nell'ordine `LC_ALL=C`, e il campo «ultima» del pulsante accetta tre cifre più una lettera. Letto il 27/11 alle 18:30 in sola lettura: `site_settings.agenzia` vuoto (nessun prezzo che scavalchi il codice), prodotti ancora coi prezzi di prima, 500 e 999 euro per Business e Premium.
+
+---
 
 ### 🟡 #270 — Dimmi quali profili social ha SDG, o aprili, per far partire il piano di dicembre · ⏳ accodata 2026-11-27 18:20 · @content-social
 
@@ -294,11 +357,13 @@ Se va bene: produco i primi sette contenuti coi colori del sito SDG e li metto n
 - **Reparto:** content-social
 - **Dettagli tecnici:** piano in `consegne/sdg-premium/social.json` e `social.md`. Per produrre si usa la skill `contenuti-cliente`, che crea `clienti/sdg.json` nel repo N8N. La pubblicità su Meta (circa 150 € proposti) resta 🔴 a parte.
 
+---
+
 ### 🔴 #269 — Metti i contatti veri nel sito SDG prima di pubblicarlo · ⏳ accodata 2026-11-27 18:20 · @ad
 
 **Stato:** ⏳ in attesa di Nicola
 
-**In parole semplici.** Il sito SDG rifatto per il Premium è pronto: parla alle attività locali di Piacenza, ha i tre abbonamenti a 300, 600 e 900 euro, e non c'è niente di inventato. Ma email e WhatsApp sono vuoti, quindi il modulo dei contatti resta spento.
+**In parole semplici.** Il sito SDG rifatto per il Premium è pronto: parla alle attività locali di Piacenza, ha i tre abbonamenti a 100, 200 e 300 euro (prezzi del 2/12, nella SDG#3), e non c'è niente di inventato. Ma email e WhatsApp sono vuoti, quindi il modulo dei contatti resta spento.
 
 **Cosa cambia per te.** Con i contatti veri, chi apre il sito può chiedere la diagnosi gratuita e scriverti su WhatsApp.
 
@@ -316,6 +381,8 @@ Se va bene: metto i dati, rifaccio il collaudo e il sito si pubblica dal ramo, p
 - **Colore:** 🔴 (pubblicazione e dati veri)
 - **Reparto:** ad
 - **Dettagli tecnici:** repo NicolaeRotaru/SDG, ramo `ccr-3e25a9cc-8rdzdt`, ultimo commit 1fb96b3. Campi in `src/lib/site.ts`: `email`, `whatsapp`, `phone`, `socials`; su Vercel la variabile `NEXT_PUBLIC_SITE_URL`.
+
+---
 
 ### 🔴 #268 — Dai a SDG una chiave per entrare nella sua pagina venditore · ⏳ accodata 2026-11-27 16:35 · @ad
 
@@ -361,6 +428,8 @@ Se va bene: entri, apri Servizi e guardi Sito web, Gestione social e Analisi del
   ```
   Le pagine col lavoro consegnato arrivano con la richiesta di unione di mycity, ramo `ccr-3e25a9cc-8rdzdt`. Finché non è unita, entrando vedi ancora i preventivi.
 
+---
+
 ### 🟡 #267 — Carica su n8n i controlli sui contenuti già usciti o cambiati · ⏳ accodata 2026-11-27 15:21 · @builder-automazioni
 
 **Stato:** ⏳ in attesa di Nicola
@@ -383,6 +452,8 @@ Se va bene: l'AD prova il flusso su una riga di prova già pubblicata, ti mostra
 - **Reparto:** builder-automazioni
 - **Dettagli tecnici:** flusso n8n `q940FBnc4sfqdneZ` (resta spento, si avvia a mano). Al via, quattro passi. ① Si leggono foglio e chat dal flusso vivo. ② Si genera il flusso con `node flussi/ad-studio/consegna.mjs proponi --json --foglio … --chat …`, dal main del deposito N8N: contiene il commit `a05bbb7`, unito con la N8N#34. ③ Si aggiorna il flusso su n8n. ④ Si confrontano i 17 nodi con quelli generati. Con la N8N#37 cambia anche «AD · Tasti su Telegram» (`zSRD1vaX2SDyDgBm`, acceso). I due flussi si generano dallo stesso commit e si caricano insieme. Se ne entra uno solo, ogni tasto Approva risponde «non è più uguale».
 
+---
+
 ### 🟡 #266 — Guarda il ricontrollo del sito e unisci la richiesta, se ti va bene · ⏳ accodata 2026-11-26 15:30 · @ad
 
 **Stato:** ⏳ in attesa di Nicola, senza fretta
@@ -402,6 +473,8 @@ Se va bene: la riparazione in corso lavora su una lista più corta e più vera.
 - **Colore:** 🟡
 - **Reparto:** ad
 - **Dettagli tecnici:** referto `consegne/audit/2026-11-26-radiografia.md`, quaderno `consegne/radiografia/2026-11-26-ricontrollo/REGIA.md`, ramo `ccr-aa566c13-nvkbaw`.
+
+---
 
 ### 🔴 #265 — Apri Google Cloud e DataForSEO per il rapporto dell'imprenditore, e di' se accetti il rischio sulle recensioni · ⏳ accodata 2026-11-26 14:55 · @builder-automazioni
 
@@ -445,6 +518,8 @@ Per esempio: un cliente la cui scheda viene cancellata per sbaglio, prima poteva
 - **Verifica dopo, prima prova:** `select count(*) from pg_policies where schemaname='public' and tablename='profiles' and cmd='INSERT'` deve dare 0.
 - **Verifica dopo, seconda prova:** `has_table_privilege('authenticated','public.profiles','INSERT')` deve dare false.
 
+---
+
 ### 🟡 #263 — Genera la chiave della routine «Chiedi all'AD» e scegli il modello · ⏳ accodata 2026-11-25 13:35 · @builder-automazioni
 
 **Stato:** ✅ FATTO 2026-11-25 17:11
@@ -486,6 +561,8 @@ Per esempio: il 21/11 il ricontrollo ha guardato 459 voci aperte e ne ha chiuse 
 - **Ultracode:** si spegne con `prepara --ultracode no`.
 - **Il freno:** `cervello/riparazione/freno-subagenti.mjs`, ruolo `cercatore`. Si aggancia in `.claude/settings.json` di ad-mycity, come nel sito.
 
+---
+
 ### 🔴 #261 — Accendi il collegamento fra MyCity e n8n, e incolla la chiave per l'analisi del mattino · ⏳ accodata 2026-11-24 03:40 · @builder-automazioni
 
 **In parole semplici.** Hai chiesto due cose, e sono pronte su n8n. La prima: quando un'attività si iscrive su MyCity, entra da sola nella scheda Clienti col lavoro del modulo 12. La seconda: l'analisi del marketplace che fa l'AD ogni giro, senza la radiografia, ora è il flusso n8n «17 · Analisi del marketplace» e ti arriva ogni mattina alle 8:10 su Telegram.
@@ -506,6 +583,8 @@ Cosa cambia: ogni attività che si iscrive su MyCity entra nella scheda Clienti 
 Se va bene: dopo il primo giro col database vero si confrontano i suoi numeri con quelli del Pannello, e si decide se salvare il riassunto anche nella card del Pannello.
 
 Dettagli: flussi n8n `xu0RPgoSNsDaP7xn` (16, acceso, MODALITA vero), `C5DH4QtG2YgKqYvK` (18, acceso, chiamato dal 16) ed `E9yH0gDDPe37fA8g` (17, spento). Il 18 usa la stessa chiave del database del 17: finché non la incolli, scrive «non misurato». Sorgenti in NicolaeRotaru/N8N, cartella `flussi/` (`LEGGIMI.md`). Sito: `lib/agenzia/flusso-n8n.ts`, `app/api/seller/apply/route.ts`. Indirizzo del webhook: `https://n8n-shdy.sliplane.app/webhook/mycity-nuovo-cliente`.
+
+---
 
 ### 🟡 #260 — Unisci l'onda 5 del sito e rispondi alle sue domande quando hai tempo · ⏳ accodata 2026-11-17 13:15
 
@@ -528,6 +607,8 @@ Se va bene: dopo l'unione si segnano le chiusure col programma delle chiusure, e
 
 Dettagli: quaderno `consegne/riparazioni/2026-11-12-sito-tutto/REGIA-ONDA-5.md`, collaudi K17 e K18, controllo C05. Una falla riservata è stata data a Nicola solo in chat.
 
+---
+
 ### 🟡 #259 — Dimmi cosa fare dell'ordine del 13 novembre, fermo nel negozio da venerdì · ⏳ accodata 2026-11-16 01:41 · @operations
 
 **Numero cambiato il 17/11:** nella richiesta del giro del 16/11 (#974) questa carta era la #256. Quel numero era già della carta dell'onda 3, accodata il 15/11 alle 11:35, e la 257 e la 258 sono nate dopo. Il primo numero libero è 259.
@@ -544,6 +625,8 @@ Di quanto fidarsi: l'ordine e i suoi orari li ho letti dal database del sito sta
 
 Cosa cambia: l'unico ordine aperto del sito si chiude, oppure diventa la prima consegna vera.
 Se va bene: con la strada (c) è il primo ordine consegnato. Il passo dopo è il primo pagamento con la carta sul conto Stripe del fornaio, carta #182.
+
+---
 
 ### 🟡 #258 — Rispondi alla fermata dell'onda 3: due modifiche piccole e un difetto dei pagamenti · ⏳ accodata 2026-11-16 08:50
 
@@ -573,6 +656,8 @@ Se va bene: una sessione corta costruisce le due modifiche, una collaudatrice pr
 
 Dettagli: fermata della regia O3 quattro del 16/11 alle 08:40, in `consegne/riparazioni/2026-11-12-sito-tutto/REGIA-ONDA-3.md`. Guardia: `cervello/riparazione-sessioni.mjs`, riga 1187. Sito: ramo `claude/sito-onda-3` su `cb8effaa`. R27 su `claude/sito-onda-3-k13` (`d418e80`): reggono 013 e 017 (più una già riparata), fuori 005, 016, 018, 019 che «rompono altro».
 
+---
+
 ### 🟡 #257 — Fai entrare nel sito le 6 riparazioni di R27, bloccate da un falso allarme · ⏳ accodata 2026-11-16 02:00
 
 **Stato:** ↪️ ASSORBITA 2026-11-16 08:50 nella carta 258, domanda 1. Il collaudo di R27 ha cambiato i numeri: delle sue riparazioni ne reggono 3, e solo 2 sono chiusure nuove.
@@ -593,6 +678,8 @@ Cosa cambia: con la «a», le 6 riparazioni di R27 possono entrare nel sito in q
 Se va bene: una sessione corta costruisce la modifica, una collaudatrice prova a romperla, tu la unisci, e la regista scrive la tua eccezione nel piano prima di unire R27.
 
 Dettagli: il controllo è alla riga 1187 di `cervello/riparazione-sessioni.mjs`. La modifica lo fa passare da `ctx.deroga(...)`. Poi aggiunge la regola alla lista `REGOLE_PER_COMMIT`, alla riga 858. È lo stesso schema di `id_nel_commit`, righe 1181-1185. Lo stato della regia è in `consegne/riparazioni/2026-11-12-sito-tutto/REGIA-ONDA-3.md`, blocco «Stato al passaggio (16/11 alle 01:55)».
+
+---
 
 ### 🟡 #256 — Scegli quanta onda 3 del sito partire prima di giovedì · ⏳ accodata 2026-11-15 11:35
 
@@ -615,6 +702,8 @@ Cosa cambia: entro giovedì si chiudono circa 30-45 difetti del sito, con una sp
 Se va bene: giovedì dopo le 10:00 parte il resto dell'onda 3, col preventivo fatto sui costi misurati in questo pezzo.
 
 Dettagli: `consegne/riparazioni/2026-11-12-sito-tutto/FERMATA-1-ONDA-3.md` (richiesta di unione ad-mycity#968).
+
+---
 
 ### 🟡 #253 — Firma l'eccezione per il pulsante di emergenza del fattorino · ⏳ accodata 2026-11-14 17:16
 
@@ -1288,26 +1377,6 @@ Contenuto: `consegne/audit/2026-10-25-consumo-token.md`.
 **Cosa devi fare tu, solo dopo che la #206 è online.** I passi esatti sono nel referto `consegne/audit/2026-10-16-prima-ondata-sito.md`, alla sezione «I passi dopo l'unione»: i due collegamenti da incollare e il nome del file. Il file si può lanciare due volte senza danni, ma non prima della pubblicazione.
 
 **Se va bene:** chiudo i due difetti dopo la prova vera, la password chiesta dal computer e cambiata dal telefono.
-
----
-
-### 🔴 #203 — Cambia oggi le chiavi del database del sito: una chiave segreta non è più segreta · ⏳ accodata 2026-10-11 23:15 · ✅ FATTO (detto da Nicola il 2026-11-29 13:37) · @ad
-
-> ✅ **2026-11-29 13:37 — Fatto, lo dice Nicola in chat.** È la risposta 50 delle domande: «Garante deciso, password sì, chiavi sì, 13/10 ero io». La decisione sul Garante è presa col DPO. Le password dell'amministratore sono cambiate e l'account di prova è bloccato: è la #202. Le chiavi del database sono cambiate: è questa #203. L'accesso da amministratore del 13/10 alle 15:11 era Nicola, non un'intrusione. Nessun sensore lo ha verificato da solo: vale la sua parola.
-
-> ⏰ **2026-10-31 09:15 — Ancora aperta: l'ho ricontrollato oggi.** La procedura nuova te l'ho scritta in chat stamattina. La parte della chiave di servizio sul sito aspetta l'unione dell'ondata 1.
-
-> ⏰ **2026-10-24 14:20 — È ancora la cosa più urgente.** Il piano di riparazione la mette oggi, insieme alla #202, prima di tutto il resto. Finché la chiave vecchia vive, il giorno della chiave della #210 non può partire.
-
-> ⚠️ **2026-10-12 17:55 — Ancora aperta.** Accettata 244 volte in 24 ore, tutte letture del sito. Nel database nessuna traccia di intrusi. La procedura collaudata è in chat del 12/10.
-
-**In parole semplici.** Una chiave del database è finita dove la vede chiunque. Dove e perché sono in chat: questo file è pubblico.
-
-**Cosa cambia:** finché funziona, chi la trova legge e cambia i dati del sito. Toglierla da Vercel non basta: va spenta su Supabase.
-
-**Cosa devi fare tu.** I passi della chat del 12/10, nell'ordine. Mai tornare a una pubblicazione vecchia. Sul Garante decidi col DPO entro mercoledì 14 ottobre in serata.
-
-**Se va bene:** controllo che il sito pubblicato abbia solo la chiave pubblica.
 
 ---
 
@@ -2389,6 +2458,9 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 > ⚠️ **Scritture al database: si approva un gruppo alla volta** (niente «ok a tutte»). Ogni gruppo
 > è un valore DEDOTTO dalla macchina, non fornito dal negozio; per prezzo/orari/descrizione serve prima
 > la conferma del dato dal negozio (restano «da procurare», non li scrive nessun autofill).
+
+---
+
 <!-- SUPERVISIONE-NEGOZI:FINE -->
 
 ## Rispondi alle domande che sbloccano 68 difetti, anche poche alla volta (aggiunta 2026-11-29 03:25)
@@ -2440,9 +2512,10 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Reparto:** @content-social, con @marketing e @finanza.
 - **Colore:** 🔴. Cambia cosa vendiamo ai clienti.
 - **Contenuto:** il modello delle tre fasce è in `cervello/modelli/piano-editoriale-fasce.json`. L'esempio del Tropico a dicembre è in `consegne/clienti/tropico-latino/piano-editoriale-2026-12.html`.
-  - Base, 300 €: 8 contenuti con 2 reel dalle foto. Poi 4 storie, 4 post e 4 foto su Google, il sito di una pagina.
-  - Business, 600 €: 12 contenuti con 4 reel, di cui 2 girati. Poi 12 storie, 8 post e 8 foto su Google, TikTok e le risposte alle recensioni. In più un messaggio WhatsApp alla lista, una mossa al mese, un creator a trimestre e una spinta pubblicitaria.
-  - Premium, 900 €: 20 contenuti con 8 reel, di cui 4 girati. Una storia ogni sera di apertura, 12 post e 15 foto su Google, TikTok e YouTube Shorts. In più 2 WhatsApp, una email, l'evento, 2 creator, campagne su Meta e Google, giornali e aziende vicine.
+  - ⚠️ Dal 2026-12-02 i prezzi sono 100, 200 e 300 euro: queste quantità erano pensate per 300, 600 e 900, quindi vanno riviste prima della firma.
+  - Base, 100 €: 8 contenuti con 2 reel dalle foto. Poi 4 storie, 4 post e 4 foto su Google, il sito di una pagina.
+  - Business, 200 €: 12 contenuti con 4 reel, di cui 2 girati. Poi 12 storie, 8 post e 8 foto su Google, TikTok e le risposte alle recensioni. In più un messaggio WhatsApp alla lista, una mossa al mese, un creator a trimestre e una spinta pubblicitaria.
+  - Premium, 300 €: 20 contenuti con 8 reel, di cui 4 girati. Una storia ogni sera di apertura, 12 post e 15 foto su Google, TikTok e YouTube Shorts. In più 2 WhatsApp, una email, l'evento, 2 creator, campagne su Meta e Google, giornali e aziende vicine.
   - La frase del Premium: «tutti i mestieri di un'agenzia completa». Si dice chiaro che il lavoro ripetitivo lo fa l'intelligenza artificiale. Mai «50 persone».
   - Insieme decidi il tetto dei clienti Premium, io dico 5, e mi dici il costo di scattiDG.
 - **Cosa cambia:** dopo il tuo sì aggiorno il preventivo sul sito, la proposta che nasce dalla foto e il registro dei fatti. Lo faccio nello stesso lavoro. Il prossimo cliente vede le quantità nuove.
@@ -2452,8 +2525,8 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ## Manda a Ora del Gusto il preventivo di SDG e fallo iscrivere su MyCity (aggiunta 2026-11-24 02:20, corretta 03:50)
 - **Reparto:** @onboarding-negozi · **Colore:** 🔴 (preventivo a un cliente vero; iscrizione sul sito vero)
-- **Contenuto:** preventivo di SDG Agenzia `consegne/preventivi/2026-11-24-ora-del-gusto/preventivo-sdg-ora-del-gusto.pdf` (Base 300 · Business 600 consigliato · Premium 900 €/mese, primo mese a metà, prezzi del 27/11 — il PDF è stato rifatto il 2026-11-27 17:35 coi prezzi nuovi; nessun vincolo con 30 giorni di preavviso). Prima di mandarlo scrivi a mano email e WhatsApp di SDG e il nome del titolare. Iscrizione MyCity: il titolare da mycity-marketplace.com/sell, tipo «Bar o caffetteria».
-- **Cosa cambia:** Ora del Gusto diventa il primo cliente degli abbonamenti di SDG. Col Business sono 600 euro al mese, il primo mese 300. Sono i prezzi decisi da Nicola il 27/11.
+- **Contenuto:** preventivo di SDG Agenzia `consegne/preventivi/2026-11-24-ora-del-gusto/preventivo-sdg-ora-del-gusto.pdf` (⚠️ il PDF dice Base 300 · Business 600 · Premium 900 €/mese, i prezzi del 27/11: dal 2026-12-02 sono 100, 200 e 300, quindi va rifatto prima di mandarlo; nessun vincolo con 30 giorni di preavviso). Prima di mandarlo scrivi a mano email e WhatsApp di SDG e il nome del titolare. Iscrizione MyCity: il titolare da mycity-marketplace.com/sell, tipo «Bar o caffetteria».
+- **Cosa cambia:** Ora del Gusto diventa il primo cliente degli abbonamenti di SDG. Col Business sono 200 euro al mese, il primo mese 100: i prezzi decisi da Nicola il 2/12. ⚠️ Il PDF dice ancora 300, 600 e 900 euro: prima di mandarlo va rifatto coi prezzi nuovi (la scheda e la proposta di Ora del Gusto sono già rifatte, 2026-12-02).
 - **Se va bene:** firmato il preventivo, fissi l'incontro nel locale per foto, scheda Google e primi post.
 
 ---
@@ -2462,5 +2535,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 125.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 129.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.

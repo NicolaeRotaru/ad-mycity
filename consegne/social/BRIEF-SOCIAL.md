@@ -48,7 +48,7 @@ Se i profili @mycity.piacenza e quelli di SDG esistono già: per ora li tratto c
 
 **SDG Agenzia** — sito non ancora online (CTA = messaggio in DM, non un link)
 - Si occupa di tutto l'online delle attività locali di Piacenza: foto e video, sito, social, scheda Google, analisi.
-- Tre abbonamenti al mese: Base 300 €, Business 600 €, Premium 900 €. **Primo mese a metà prezzo** (150 / 300 / 450 €).
+- Tre abbonamenti al mese: Base 100 €, Business 200 €, Premium 300 €. **Primo mese a metà prezzo** (50 / 100 / 150 €).
   Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.
 - La porta d'ingresso è la **diagnosi gratuita**: mostra a un titolare cosa gli manca online.
 - Al titolare si dice «**la tua attività**», mai «il tuo negozio». Non si parla di tecnologia né di «AI»: si parla di clienti, incassi e tempo.

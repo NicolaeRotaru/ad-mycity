@@ -1,0 +1,102 @@
+{
+  "data": "2026-12-02 16:00",
+  "tipo": "radiografia-marketplace",
+  "fonte": "il percorso intero dall'agente al cliente (Nicola, 2/12: «ti occupi di tutto il filone»): i minori lasciati aperti dai due collaudi indipendenti della riparazione «il titolare entrato dal link vede cosa manca» (mycity ramo ccr-a1de8807-xhvzil). Ognuno visto e provato da un collaudatore che non aveva costruito; non riverificati da un secondo agente (minori: verificato false)",
+  "codice_analizzato": "mycity ccr-a1de8807-xhvzil (64962f6f e seguenti)",
+  "totale": 5,
+  "bloccanti": 0,
+  "gravi": 0,
+  "minori": 5,
+  "dimensioni": [
+    {
+      "dimensione": "frontend-ux",
+      "findings": [
+        {
+          "dimensione": "frontend-ux",
+          "titolo": "In «Dati del negozio» la partita IVA si chiede due volte quando manca e il modulo dei bonifici non vede quella appena salvata",
+          "severita": "minore",
+          "file": "app/seller/profile/page.tsx · components/seller/DatiPerIBonifici.tsx",
+          "descrizione": "A un negozio senza partita IVA la pagina mostra il riquadro «Partita IVA» e, più in basso, il modulo «Dati per i bonifici» che ha anche lui il campo. Salvata dal riquadro, il modulo dei bonifici resta col campo vuoto: legge i dati una volta sola all'apertura. Se il negoziante la riscrive diversa, la rotta risponde 409 «c'è già» e non sovrascrive niente.",
+          "impatto": "Il titolare di Te La Do Io scrive la partita IVA in alto, poi scende ai bonifici e trova di nuovo il campo vuoto: pensa che non sia stata salvata.",
+          "fix": "Nel modulo dei bonifici mostrare la partita IVA già scritta in sola lettura, e rileggere i valori iniziali quando cambiano.",
+          "causa_radice": "Due moduli scrivono la stessa colonna dalla stessa pagina, e il secondo copia i valori iniziali solo al primo disegno.",
+          "prova": "montaggio in jsdom del collaudo A del 2/12: dopo il salvataggio dal riquadro, il valore del campo nei bonifici resta \"\"",
+          "prova_tipo": "montaggio",
+          "prova_eseguita": true,
+          "verificato": false,
+          "giro": 1,
+          "fonte_radiografia": "percorso-intero-2026-12-02"
+        },
+        {
+          "dimensione": "frontend-ux",
+          "titolo": "Il titolo della pagina dice «Profilo negozio» mentre la voce del menu in verifica dice «Dati del negozio»",
+          "severita": "minore",
+          "file": "app/seller/profile/page.tsx · components/seller/SellerShell.tsx",
+          "descrizione": "Il negozio in verifica tocca «Dati del negozio» nel menu e arriva su una pagina intitolata «Profilo negozio». Il negozio approvato la raggiunge da «Profilo e impostazioni».",
+          "impatto": "Chi entra per la prima volta non è sicuro di essere nella pagina giusta.",
+          "fix": "Un nome solo per la stessa pagina, in titolo e voci di menu.",
+          "causa_radice": "La voce di menu nuova è nata con un nome diverso da quello della pagina.",
+          "prova": "lettura del codice, collaudo B del 2/12",
+          "prova_tipo": "lettura",
+          "prova_eseguita": false,
+          "verificato": false,
+          "giro": 1,
+          "fonte_radiografia": "percorso-intero-2026-12-02"
+        },
+        {
+          "dimensione": "frontend-ux",
+          "titolo": "Col pagamento dell'abbonamento fallito il negozio in verifica riceve un link all'aiuto che per lui è chiuso",
+          "severita": "minore",
+          "file": "components/seller/PianoNelProfilo.tsx:49 · lib/auth/decisione-portiere.ts",
+          "descrizione": "PianoNelProfilo, ora visibile anche in verifica in «Dati del negozio», manda a /seller/help quando il pagamento è fallito. Il portiere non apre /seller/help a chi non è approvato e lo rimanda alla pagina d'attesa.",
+          "impatto": "Raro: oggi il pagamento online degli abbonamenti è spento e si paga in contanti.",
+          "fix": "Per chi è in verifica, mandare alla pagina dell'abbonamento o ai contatti.",
+          "causa_radice": "Il riquadro del piano è stato scritto per il negozio approvato.",
+          "prova": "lettura del codice, collaudo B del 2/12",
+          "prova_tipo": "lettura",
+          "prova_eseguita": false,
+          "verificato": false,
+          "giro": 1,
+          "fonte_radiografia": "percorso-intero-2026-12-02"
+        }
+      ]
+    },
+    {
+      "dimensione": "api-backend",
+      "findings": [
+        {
+          "dimensione": "api-backend",
+          "titolo": "Il modulo /sell accetta la partita IVA «00000000000» che poi l'approvazione rifiuta",
+          "severita": "minore",
+          "file": "app/api/seller/apply/route.ts:54 · lib/admin/regole-approvazione.ts (partitaIvaValida)",
+          "descrizione": "Il controllo locale della partita IVA in /api/seller/apply non esclude la sequenza di soli zeri, che torna col calcolo della cifra di controllo. L'approvazione la rifiuta. Il negozio resta con una partita IVA «non valida» che da «Dati del negozio» non si riscrive: si corregge solo da «Modifica la richiesta».",
+          "impatto": "Un negoziante che prova il modulo con tutti zeri resta bloccato all'approvazione finché non ricompila la richiesta.",
+          "fix": "Usare in /api/seller/apply la stessa partitaIvaValida di lib/admin/regole-approvazione.ts.",
+          "causa_radice": "Due controlli della partita IVA scritti in due file.",
+          "prova": "collaudo A del 2/12: confronto delle due funzioni sul valore 00000000000",
+          "prova_tipo": "comando",
+          "prova_eseguita": true,
+          "verificato": false,
+          "giro": 1,
+          "fonte_radiografia": "percorso-intero-2026-12-02"
+        },
+        {
+          "dimensione": "api-backend",
+          "titolo": "Se la partita IVA entra dal modulo dei bonifici l'avviso a Nicola dice «dati fiscali cambiati» e non se il negozio si può approvare",
+          "severita": "minore",
+          "file": "app/api/seller/apply/route.ts:506-511",
+          "descrizione": "La PATCH dei dati per i bonifici, alla prima partita IVA di un negozio in attesa, manda «Dati fiscali del negozio cambiati… verificati all'approvazione». La rotta della partita IVA e quella di chi firma ora dicono «ora si può approvare» o cosa manca ancora; questa no.",
+          "impatto": "Nicola riceve l'avviso ma non sa se può approvare: deve aprire la scheda e provare.",
+          "fix": "Per un negozio in attesa, scrivere nell'avviso cosaMancaAlNegozioPerLApprovazione come nelle altre due rotte.",
+          "causa_radice": "Tre rotte scrivono dati che l'approvazione pretende, con tre avvisi diversi.",
+          "prova": "lettura del codice, collaudo B del 2/12",
+          "prova_tipo": "lettura",
+          "prova_eseguita": false,
+          "verificato": false,
+          "giro": 1,
+          "fonte_radiografia": "percorso-intero-2026-12-02"
+        }
+      ]
+    }
+  ]
+}

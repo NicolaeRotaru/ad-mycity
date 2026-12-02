@@ -82,7 +82,7 @@ a{color:inherit}
 </style>
 <header class="band">
   <h1>${TITOLO}</h1>
-  <p class="sub">Dal ${giornoLungo(DA)} al ${giornoLungo(A)}, MyCity e SDG: per ogni giorno il contenuto del feed, le tre storie e i testi da incollare. Le foto sono fatte con l'AI e lo dicono in un angolo; quando pubblichi accendi anche l'etichetta AI della piattaforma. I reel eroe hanno la voce narrante fatta con l'AI: va detto anche nel testo. Niente è pubblicato: per il via scrivi «ok 282», o la data di cosa cambiare.</p>
+  <p class="sub">Dal ${giornoLungo(DA)} al ${giornoLungo(A)}, MyCity e SDG: per ogni giorno il contenuto del feed, le tre storie e i testi da incollare. Le foto sono fatte con l'AI e lo dicono in un angolo; quando pubblichi accendi anche l'etichetta AI della piattaforma. I reel eroe hanno la voce narrante fatta con l'AI: va detto anche nel testo. Niente è pubblicato: per il via scrivi «ok 288», o la data di cosa cambiare.</p>
   <div class="tabs" role="group" aria-label="Marchio"><button id="b-mycity" aria-pressed="true">MyCity</button><button id="b-sdg" aria-pressed="false">SDG Agenzia</button></div>
 </header>
 <main id="lista"></main>
