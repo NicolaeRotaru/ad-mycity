@@ -8,6 +8,9 @@ const DIR = dirname(fileURLToPath(import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = resolve(arg('out', join(DIR, 'output')));
 const DA = arg('da', '2026-12-03'), A = arg('a', '2026-12-09');
+const TITOLO = arg('titolo', 'Social, prima settimana'), FILE = arg('file', 'galleria.html');
+const MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const giornoLungo = (g) => { const d = new Date(g + 'T12:00:00'); return d.getDate() + ' ' + MESI[d.getMonth()]; };
 const CAL = { mycity: '../../consegne/social/mycity/calendario-30-giorni.json', sdg: '../../consegne/social/sdg/calendario-30-giorni.json' };
 
 const voci = [], file = [];
@@ -23,11 +26,12 @@ for (const [marchio, rel] of Object.entries(CAL)) {
       dir: cart, media, didascalia: v.didascalia || '', tiktok: v.testo_tiktok || '', hashtag: (v.hashtag || []).join(' '),
       commento: v.primo_commento || '', adesivo: v.storia && v.storia.adesivo !== 'nessuno' ? `${v.storia.adesivo}: «${v.storia.adesivo_testo || ''}»${v.storia.opzioni ? ' · ' + v.storia.opzioni.join(' / ') : ''}` : '',
       storia: v.storia ? v.storia.testo : '', confermare: v.da_confermare || [], link: v.link || '',
+      virale: v.formato_virale ? { formato: v.formato_virale, perche: v.perche_virale || '', commento: v.commento || '' } : null,
     });
   }
 }
 const dati = JSON.stringify(voci).replace(/</g, '\\u003c');
-const html = `<title>Social prima settimana</title>
+const html = `<title>${TITOLO.replace(/,/g, '')}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -77,8 +81,8 @@ a{color:inherit}
 @media(max-width:600px){.giorno{grid-template-columns:minmax(0,1fr);gap:12px}.feed video{width:216px;height:384px}.feed .car,.feed .car img,.feed img.post{width:240px}.feed .car img,.feed img.post{height:300px}.storia video{width:120px;height:213px}}
 </style>
 <header class="band">
-  <h1>Social, prima settimana</h1>
-  <p class="sub">Dal 3 al 9 dicembre, MyCity e SDG: per ogni giorno il contenuto del feed, le tre storie e i testi da incollare. Le foto sono fatte con l'AI e lo dicono in un angolo; quando pubblichi accendi anche l'etichetta AI della piattaforma. Niente è pubblicato: per il via scrivi «ok 282», o la data di cosa cambiare.</p>
+  <h1>${TITOLO}</h1>
+  <p class="sub">Dal ${giornoLungo(DA)} al ${giornoLungo(A)}, MyCity e SDG: per ogni giorno il contenuto del feed, le tre storie e i testi da incollare. Le foto sono fatte con l'AI e lo dicono in un angolo; quando pubblichi accendi anche l'etichetta AI della piattaforma. I reel eroe hanno la voce narrante fatta con l'AI: va detto anche nel testo. Niente è pubblicato: per il via scrivi «ok 282», o la data di cosa cambiare.</p>
   <div class="tabs" role="group" aria-label="Marchio"><button id="b-mycity" aria-pressed="true">MyCity</button><button id="b-sdg" aria-pressed="false">SDG Agenzia</button></div>
 </header>
 <main id="lista"></main>
@@ -99,7 +103,8 @@ const storia = (v) => '<div class="pezzo storia"><video controls playsinline pre
 function testi(f, ss) {
   let h = '<div class="testi">';
   if (f) {
-    h += '<h3>' + esc(f.titolo) + '</h3><p class="pil">' + esc(f.pilastro) + '</p>';
+    h += '<h3>' + esc(f.titolo) + '</h3><p class="pil">' + esc(f.pilastro) + (f.virale ? ' · reel eroe con voce narrante' : '') + '</p>';
+    if (f.virale) h += '<div class="nota" style="background:var(--card)"><b>Perché può girare:</b> ' + esc(f.virale.perche) + (f.virale.commento ? '<br><b>La domanda per i commenti:</b> ' + esc(f.virale.commento) : '') + '</div>';
     if (f.didascalia) h += '<p>' + esc(f.didascalia) + '</p><p class="tag">' + esc(f.hashtag) + '</p>';
     if (f.tiktok) h += '<p><b>TikTok:</b> ' + esc(f.tiktok) + '</p>';
     if (f.commento) h += '<p><b>Primo commento su Facebook:</b> ' + esc(f.commento) + '</p>';
@@ -125,6 +130,6 @@ mostra(location.hash === '#sdg' ? 'sdg' : 'mycity');
 }
 </script>
 `;
-writeFileSync(join(OUT, 'galleria.html'), html);
-writeFileSync(join(OUT, 'galleria-file.json'), JSON.stringify(file, null, 1));
+writeFileSync(join(OUT, FILE), html);
+writeFileSync(join(OUT, FILE.replace('.html', '-file.json')), JSON.stringify(file, null, 1));
 console.log(`galleria: ${voci.length} voci, ${file.length} file`);
