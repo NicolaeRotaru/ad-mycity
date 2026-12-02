@@ -56,6 +56,9 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
   4 non verificabili perché dipendono dalla produzione. Difetti nuovi: 0. Costo 8,84 $ contro una stima di 3,67 $.
   Una voce aperta è una falla: i dettagli stanno solo nella chat di S01, eventi 44ca320a-57a3-463c-ab3b-5fcd1d7c7be3
   e fdf6f801-cf06-465e-b365-3912a4289842. Due domande per Nicola sono nel referto, da portare alla FERMATA 2.
+- 00:09 S02 finita, referto verde. Un grave nuovo, confermato da un verificatore diverso con prova rossa:
+  un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio. 4 scartati, 0 regressioni.
+  Costo 35,42 $ contro una stima di 21,5 $. Il punto 2 della soglia del pilota è passato.
 - La PR in bozza non l'ho controllata: alla regia `gh api` è negato. La apre o la controlla l'AD.
 
 ## Il prossimo passo (la regia)
