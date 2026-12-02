@@ -52,6 +52,10 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 - SHA_REGISTA = b3642f9b6fef3d21a9b265052653c10b47ca9648.
 - 23:39 aperte S01, S02 e S03, senza ultracode. Gli id stanno in `sessioni.json`. Sorveglianza muta accesa.
 - 23:41 primo push di S03, poi di S01 e S02: tutte e tre partite, nessun rosso.
+- 23:54 S01 finita, referto verde. Ricontrollate 13 voci su 13: nessuna chiusa, 7 cambiate, 2 ancora vere,
+  4 non verificabili perché dipendono dalla produzione. Difetti nuovi: 0. Costo 8,84 $ contro una stima di 3,67 $.
+  Una voce aperta è una falla: i dettagli stanno solo nella chat di S01, eventi 44ca320a-57a3-463c-ab3b-5fcd1d7c7be3
+  e fdf6f801-cf06-465e-b365-3912a4289842. Due domande per Nicola sono nel referto, da portare alla FERMATA 2.
 - La PR in bozza non l'ho controllata: alla regia `gh api` è negato. La apre o la controlla l'AD.
 
 ## Il prossimo passo (la regia)

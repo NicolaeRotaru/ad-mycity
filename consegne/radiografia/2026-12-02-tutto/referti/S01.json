@@ -1,0 +1,341 @@
+{
+  "sessione": "S01",
+  "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "aggiornato": "2026-12-02 23:53",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "vercel.json",
+      "lib/email/sentinella-posta-ordini.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "migrations/999v_la_rimessa_chiude_la_giornata_solo_se_non_resta_niente.sql",
+        "righe": "1-150"
+      },
+      {
+        "file": "migrations/999n_la_cassa_da_versare_si_conta_dagli_ordini.sql",
+        "righe": "1-110"
+      },
+      {
+        "file": "migrations/126_radiografia_22_agosto.sql",
+        "righe": "480-560"
+      },
+      {
+        "file": "migrations/195_un_alimento_senza_ingredienti_non_si_pubblica.sql",
+        "righe": "10-146"
+      },
+      {
+        "file": "migrations/363_l_obbligo_degli_allergeni_e_una_proprieta_della_categoria.sql",
+        "righe": "35-110"
+      },
+      {
+        "file": "migrations/184_il_reclamo_chiuso_libera_il_bonifico.sql",
+        "righe": "1-63"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "195-245"
+      },
+      {
+        "file": "migrations/143_wallet_credit_idempotente.sql",
+        "righe": "70-105"
+      },
+      {
+        "file": "migrations/178_falla_r83.sql",
+        "righe": "195-226"
+      },
+      {
+        "file": "migrations/119_radiografia_18_agosto.sql",
+        "righe": "60-108"
+      },
+      {
+        "file": "migrations/150_l_ordine_pronto_e_consegnato_arrivano_per_email.sql",
+        "righe": "1-40"
+      },
+      {
+        "file": "migrations/215_minori_s04_database.sql",
+        "righe": "380-400"
+      },
+      {
+        "file": "migrations/001_create_tables.sql",
+        "righe": "85-100"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "920-1036"
+      },
+      {
+        "file": "lib/cassa/quadratura.ts",
+        "righe": "55-108"
+      },
+      {
+        "file": "lib/products/salvataggio-tracciato.ts",
+        "righe": "360-460"
+      },
+      {
+        "file": "app/api/admin/disputes/[id]/resolve/route.ts",
+        "righe": "150-222"
+      },
+      {
+        "file": "app/api/cron/send-emails/route.ts",
+        "righe": "75-100"
+      },
+      {
+        "file": ".github/workflows/deploy-dopo-ci.yml",
+        "righe": "1-260"
+      },
+      {
+        "file": ".github/workflows/ci.yml",
+        "righe": "1095-1160"
+      },
+      {
+        "file": "lib/email/client.ts",
+        "righe": "50-110"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "190-222"
+      },
+      {
+        "file": "app/api/returns/create/route.ts",
+        "righe": "47-145"
+      },
+      {
+        "file": "app/orders/[id]/return/page.tsx",
+        "righe": "548-566"
+      },
+      {
+        "file": "lib/ordini/recesso.ts",
+        "righe": "20-227"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "170-225"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3235-3300"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "righe": "836-856"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "tests/sql/harness/apply.sh mycity_s01_a (Postgres locale)",
+        "esito": "293 migrazioni applicate, 0 fallite; poi 6 prove SQL nello scratchpad (rimessa, allergeni, comprabile, email, regola dei prodotti, buono regalo)"
+      },
+      {
+        "file": "lib/ordini/recesso.ts",
+        "comando": "node --experimental-strip-types prova-pane.ts (copia identica nello scratchpad)",
+        "esito": "3 pani sotto Panificio rifiutati, 2 casi limite accettati; controprova rossa"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "lo stato vero della produzione: variabili di Vercel, regola «Main» nelle impostazioni di GitHub, righe e trigger sul database vero, migrazioni 999n e 999v applicate o no",
+        "perche": "divieto del §1: niente strumenti di Vercel, del database vero né chiamate al sito vero; il repo del sito è fuori dall'accesso GitHub di questa sessione"
+      }
+    ]
+  },
+  "difetti": [],
+  "scartati": [],
+  "regressioni": [],
+  "ricontrolli": [
+    {
+      "chiave": "api-backend|confermata una rimessa, la giornata del fattorino risulta versata anche per i contanti che incassa dopo, e la guardia della cancellazione lo lascia andare",
+      "esito": "cambiato",
+      "prova": "psql -X -q -d mycity_s01_a -f <scratchpad>/prove-A/v1-rimessa.sql (dopo marketplace/tests/sql/harness/apply.sh mycity_s01_a: 293 migrazioni, 0 fallite)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "conferma alle 15 → giornata chiusa; incasso alle 18 → il registro dice ancora «versata»; la guardia 999n conta 3700 centesimi su 1 giornata e blocca; la lettura di ripiego dal solo registro conta 0 giornate",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La guardia ora conta dagli ordini (cancellazione.ts:983-1012, funzione della 999n) e la 999v scrive remitted_at solo se non resta niente. Restano due cose: il registro dice ancora «versata» dopo un incasso successivo (quadratura.ts:96-107 non riapre la giornata) e, se la 999n manca in produzione, il codice torna in silenzio al registro (cancellazione.ts:1009-1036). 999n e 999v sono marcate «NON APPLICATA»: lo stato vero da qui non si vede.",
+      "falla": false
+    },
+    {
+      "chiave": "api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta",
+      "esito": "cambiato",
+      "prova": "psql -X -q -d mycity_s01_a -f <scratchpad>/prove-A/v2-allergeni.sql && node --experimental-strip-types <scratchpad>/prove-A/v2-regola-app.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "DB: nome, prezzo, invio con attributi uguali SALVATO; cambio di peso e passaggio a sottocategoria della stessa radice RIFIUTATO (allergeni). controlloDellaModifica risponde null (nessun controllo)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Dal modulo l'app non lo ammette più: ProductForm.tsx:930-942 blocca prima di salvare. Il trigger ora è zz_prodotti_alimentari_dichiarazioni (363:35-110). Il disaccordo resta sulla strada del server e dell'assistente: salvataggio-tracciato.ts:403-412 e prontoPerLaVendita.ts:122-131 lasciano passare un cambio di attributi o di sottocategoria nella stessa radice, il DB lo rifiuta e butta via anche il resto della modifica.",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|la regola che dovrebbe fermare il codice rosso esiste su github ma è spenta, non guarda nessun ramo e aspetta un controllo che non esiste",
+      "esito": "non_verificabile",
+      "prova": "cd marketplace && grep -n -A1 '^  cancello-main:' .github/workflows/ci.yml; grep -n '\"main\": true' vercel.json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ci.yml:1105-1106 «cancello-main: name: Main»; vercel.json:8 \"main\": true",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La terza parte del titolo nel codice non vale più: il controllo «Main» ora esiste (ci.yml:1105, aspetta tutti i lavori). Se la regola su GitHub sia spenta e senza rami lo dicono solo le impostazioni di GitHub, che da qui non si guardano. Resta che vercel.json:8 pubblica a ogni unione su main senza aspettare la CI.",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma",
+      "esito": "non_verificabile",
+      "prova": "cd marketplace && grep -n \"skipped: RESEND_API_KEY non configurata\\|'RESEND_API_KEY',\\|'RESEND_FROM',\" lib/email/client.ts app/api/health/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "client.ts:104 l'email salta senza chiave; health/route.ts:124,130 le due variabili sono in ENV_IMPORTANTI",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Se la chiave manca, il codice non spedisce (client.ts:101-106), ma ora avvisa: campanella agli amministratori per ogni ordine (cod/route.ts:206-222), email in coda (client.ts:279-283), /api/health «degradato». Se la variabile sia su Vercel da qui non si vede (divieto).",
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|gli ordini già fermati dal trigger della 063 restano con dispute_status open: la 184 vale solo per i reclami nuovi",
+      "esito": "cambiato",
+      "prova": "cd marketplace && grep -rnE \"SET +dispute_status *= *NULL|dispute_status: *null\" migrations scripts app lib | grep -v database.types",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "una sola riga: app/api/admin/disputes/[id]/resolve/route.ts:170; nessuna migrazione o script ripulisce le righe vecchie",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Un reclamo ancora aperto, quando si chiude, si porta via il vecchio OPEN (route.ts:165-172). Un reclamo già chiuso risponde 409 (route.ts:210-212), quindi quegli ordini restano fermi per sempre: il giro dei bonifici li esclude (release-payouts:94, 916:217). Quante righe così esistano in produzione da qui non si vede.",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|in vendita ci sono 7 alimenti su 9 senza allergeni né ingredienti, e la migrazione nuova li lascia comprabili",
+      "esito": "non_verificabile",
+      "prova": "psql -X -q -d mycity_s01_a -f <scratchpad>/prove-A/v4-comprabile.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "un alimento in vendita senza allergeni né ingredienti, dopo la vendita di 1 pezzo: ancora available, stock 9",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il conteggio 7 su 9 è un dato della produzione (divieto: da qui non si guarda). Nel codice nessuna migrazione toglie dalla vendita gli alimenti vecchi incompleti: la 195 (righe 34-41) li lascia comprabili per scelta; il checkout non controlla gli allergeni e AllergensAccordion.tsx:42 nasconde la sezione vuota.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|le email «ordine pronto» e «ordine consegnato» in produzione non partono mai: il grilletto che le accoda non c'è",
+      "esito": "non_verificabile",
+      "prova": "psql -X -q -d mycity_s01_a -f <scratchpad>/prove-A/v5-email.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nella copia trg_enqueue_order_status_email esiste ed è attivo; un ordine ACCEPTED→READY mette in coda order_ready",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nel repo la 150 crea il trigger (righe 162-164) e la 215:394 ridefinisce la funzione. Se in produzione ci sia non si vede da qui (divieto) e dipende da chi applica le migrazioni. C'è una sentinella (lib/email/sentinella-posta-ordini.ts) che segnala la posta muta.",
+      "falla": false
+    },
+    {
+      "chiave": "rls-database|la regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'",
+      "esito": "ancora_vero",
+      "prova": "psql -X -q -d mycity_s01_a -f <scratchpad>/prove-A/v6-rls-prodotti.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "un negozio, col ruolo del browser, inserisce un prodotto available senza foto né descrizione e lo rimette in vendita da bozza a 9999: tutto passa; 3 righe in activity_events",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La policy «Sellers can update their own products» (001:92, senza WITH CHECK) c'è ancora e authenticated ha INSERT e UPDATE. new/page.tsx:295-297 inserisce ancora dal browser (l'import ora passa dal server). «Senza traccia» va corretto in parte: il trigger 073 scrive activity_events, ma writeAudit e i controlli della porta unica si saltano. Solo i propri prodotti; allergeni e campi protetti restano difesi dal DB.",
+      "falla": false
+    },
+    {
+      "chiave": "rls-database|un buono regalo valido non si riesce a riscattare: il sito risponde che non hai i permessi",
+      "esito": "ancora_vero",
+      "prova": "psql -X -q -d mycity_s01_a -f <scratchpad>/prove-A/v7-buono.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "RISCATTO RIFIUTATO: SQLSTATE 42501 «profiles: campo riservato non modificabile»; saldo resta 0",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il browser chiama la rpc da authenticated (gift-cards/page.tsx:170): redeem_gift_card (178) → wallet_credit → _wallet_apply (143:95) aggiorna wallet_balance_cents, e la guardia dei profili (ultima versione 999u) lascia passare solo amministratore, ruolo di servizio o il flag allow_profile_write, che nessuna di queste funzioni accende.",
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+      "esito": "cambiato",
+      "prova": "cd <scratchpad>/prove-B/recesso && node --experimental-strip-types --no-warnings prova-pane.ts; echo exit=$? (copie identiche di lib/ordini/recesso.ts e lib/ordini/recesso-per-categoria.ts)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "3 pani su 3 sotto Panificio RIFIUTATI; i 2 casi limite (pane sulla sola radice Alimentari, pane senza categoria) ACCETTATI; controprova: tolto «panificio» dai freschi la prova va rossa",
+      "verificato": true,
+      "verificato_da": "qa nuovo: chiusura smentita, è «cambiato» — rilanciata la prova, il pane sulla radice Alimentari senza la spunta «non recedibile» passa ancora; limite concreto (catalogo del 6-7/11: 4 prodotti su 9 sulla sola radice)",
+      "nota": "Il pane sotto Panificio ora è rifiutato davvero: pagina e invio usano esitoDelRipensamento (app/api/returns/create/route.ts:61-115, 235-238), la pagina spegne «Ho cambiato idea» (page.tsx:554-562) e il browser non apre più resi da solo (migrazione 153). Resta aperto per il pane salvato sulla sola radice «Alimentari» o senza categoria, se il negozio non ha messo la spunta «non recedibile» (parte spenta); il salvataggio non ricontrolla un prodotto già in vendita (salvataggio-tracciato.ts:407-415).",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|le foto dei resi restano pubbliche su internet per sempre, anche dopo che il cliente cancella l'account",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": "(nel referto privato)",
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "chiave": "privacy-legale|la consegna è un incasso di mycity, ma per quei soldi non nasce nessun documento fiscale e i termini mandano il cliente a chiedere la fattura al negozio",
+      "esito": "cambiato",
+      "prova": "cd marketplace && grep -n 'Per le spese di consegna rivolgiti a MyCity' app/terms/page.tsx; grep -rn -i -E 'fattur|ricevut|invoice' --include=*.ts lib app | grep -i -E 'consegna|delivery|shipping'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "terms/page.tsx:216 presente; nessun codice emette un documento per la consegna (solo commenti e il pdf dell'etichetta)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "I Termini non mandano più il cliente dal negozio: app/terms/page.tsx:209-217 dice che la consegna la incassa MyCity. Resta vero che per quei soldi non nasce nessun documento fiscale: il commento a 205-208 lo ammette («lo decide Nicola»).",
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio",
+      "esito": "cambiato",
+      "prova": "cd marketplace && grep -n \"bonificoDellaQuota === 'PAID_MANUALLY'\" lib/stripe/payout.ts; grep -n 'dal bonifico del lunedì: chiedilo' app/admin/payouts/page.tsx; grep -rn PAID_MANUALLY app/api/cron lib/cron lib/rimborsi",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "payout.ts:3292 presente; payouts/page.tsx:847-848 «Non è tolto dal bonifico del lunedì: chiedilo al negozio»; nessun giro automatico che lo scali",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Ora il rimborso dopo un bonifico segnato a mano manda l'avviso «Riprendi X dal negozio» (payout.ts:3292-3294, 2459-2520) e la pagina bonifici mostra «Da recuperare dal negozio». Ma niente lo riprende davvero: non si scala dal lunedì dopo, va chiesto a mano. Il fatto firmato pagamenti.rimborso-contanti dice invece che il sito toglie al negozio il 90%.",
+      "falla": false
+    }
+  ],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [
+    "Rimborso di un ordine in contanti dopo il bonifico del lunedì: il fatto firmato dice che il sito toglie al negozio il 90%, il codice invece manda solo l'avviso «chiedilo al negozio» e non lo scala dal lunedì dopo. Quale delle due vale?",
+    "Le spese di consegna le incassa MyCity, ma per quei soldi non nasce nessun documento fiscale (i Termini lo dicono, il codice lo lascia a te): chi lo emette, e quando?"
+  ],
+  "conto": {
+    "agenti": 3,
+    "permesso_regista": null,
+    "usd": 8.84,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 33,
+      "input": 65,
+      "scritti_cache": 150111,
+      "letti_cache": 5657924,
+      "uscita": 27176,
+      "entrata_totale": 5808100
+    },
+    "token_subagenti": {
+      "agenti": 3,
+      "turni": 170,
+      "input": 340,
+      "scritti_cache": 354051,
+      "letti_cache": 14765704,
+      "uscita": 84944,
+      "entrata_totale": 15120095
+    },
+    "nota": "usd = usage.cost_usd di get_session (lettura delle 23:51 di Piacenza, comprende i subagenti; gli ultimi passi lo alzano di poco). Stima della scheda 3,67 $: superata di circa 2,4 volte, quasi tutto nei due ricontrollori (293 migrazioni su Postgres locale e 6 prove SQL). Tre subagenti qa: due ricontrollori (7 voci database, 6 voci codice dell'app) e un verificatore per l'unica chiusura proposta, smentita."
+  }
+}
