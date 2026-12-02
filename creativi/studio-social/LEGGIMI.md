@@ -11,6 +11,8 @@ Questa cartella trasforma il calendario dei social in file pronti da pubblicare.
 Ogni contenuto è una pagina disegnata nei colori del marchio. Un programma la fotografa 30 volte al secondo e la monta in video, con una musica scritta da programma.
 Esempio: il reel di MyCity del 3 dicembre si apre con una saracinesca che si alza. Ogni cambio di scena è una saracinesca che sale, l'idea del «Turno». I reel di SDG cambiano scena con una barra lime.
 
+> **Lo standard Premium.** Il 2/12/2026 Nicola ha detto: «l'impegno che hai messo adesso dovrai tenerlo come standard, che sarà la versione premium». Il livello delle prime due settimane di MyCity e SDG è il minimo per il Premium (fatto `social.standard-premium`).
+
 ## Cosa cambia per te
 - Un comando fa una settimana intera di contenuti. Per esempio la prima settimana dei due marchi (56 pezzi) si fa in circa 20 minuti.
 - Senza chiave delle foto gli sfondi sono disegni animati. Con la chiave dell'AI Gateway diventano foto realistiche, con la scritta «Foto creata con l'AI».

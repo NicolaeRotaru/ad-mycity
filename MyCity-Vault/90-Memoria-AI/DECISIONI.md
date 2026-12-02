@@ -2107,3 +2107,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché non ci sono ancora video AI veri:** Vercel risponde «Video generation requires a minimum balance of $10» su tutti i 7 modelli provati. Il generatore (`genera-video.mjs`) e il montaggio delle clip sono pronti e provati con una clip finta. Spesa da decidere: card #283.
 - **Credito:** 5 $ gratuiti spesi tutti in foto (191), musica (3 brani) e voci (8 reel); restano 0,14 $.
 - **Un difetto mio, corretto:** nel reel di Santa Lucia «Ore 22» faceva comparire l'orologio delle fasce di consegna. Ora l'orologio e la mappa compaiono solo quando la scena parla di consegne.
+
+## 2026-12-02 22:25 — Il livello dei social del 2/12 diventa lo standard Premium (firma di Nicola)
+- **Parole di Nicola** (verso le 22:10): «l'impegno che hai messo adesso per creare questi contenuti dovrai tenerlo come standard, che sarà la versione premium».
+- **Dove l'ho scritto:** fatto `social.standard-premium` nel registro; sezione nella skill `contenuti-cliente`; comando «contenuti premium» in `COMANDI.md`; riga in testa al `LEGGIMI.md` di `creativi/studio-social`.
+- **Freno:** solo testo per ora. Nessun programma controlla che un pezzo Premium abbia foto, voce e collaudo. Se la regola salta una volta, diventa un controllo del motore (regola ㉕).
+- **Aperto:** quanto dello standard prendono Base e Business lo decide Nicola.
