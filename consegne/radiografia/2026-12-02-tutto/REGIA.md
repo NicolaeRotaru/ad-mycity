@@ -51,7 +51,7 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
   Per il primo serviva la copia del sito, che mancava: l'ha portata `collega-marketplace.mjs`.
 - SHA_REGISTA = b3642f9b6fef3d21a9b265052653c10b47ca9648.
 - 23:39 aperte S01, S02 e S03, senza ultracode. Gli id stanno in `sessioni.json`. Sorveglianza muta accesa.
-- 23:41 primo push di S03. S01 e S02 al lavoro, nessun rosso.
+- 23:41 primo push di S03, poi di S01 e S02: tutte e tre partite, nessun rosso.
 - La PR in bozza non l'ho controllata: alla regia `gh api` è negato. La apre o la controlla l'AD.
 
 ## Il prossimo passo (la regia)
