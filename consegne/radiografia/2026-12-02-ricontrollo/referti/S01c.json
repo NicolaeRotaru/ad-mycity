@@ -622,16 +622,16 @@
       "falla": false
     },
     {
-      "chiave": "pagamenti-stripe|sui buoni regalo la contestazione va in una sola direzione: una richiesta di informazioni della banca annulla il buono, e se mycity vince non torna",
+      "chiave": "pagamenti-stripe|falla di sicurezza r327 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "esito": "cambiato",
-      "prova": "sed -n 29,61p lib/stripe/webhook/contestazione-buoni.ts; sed -n 100,121p lib/stripe/webhook/dispute.ts; grep -rln -i 'gift_card.*riattiv\\|gift_card_reactivate' migrations",
+      "prova": "(nel referto privato)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "Una richiesta di informazioni ora fa solo un avviso (dispute.ts:100). Alla vittoria parte solo un avviso «va riattivato a mano». Nessuna funzione di riattivazione nelle migrazioni.",
+      "esito_prova": "(nel referto privato)",
       "verificato": false,
       "verificato_da": null,
-      "nota": "Una richiesta di informazioni non annulla più il buono. Resta che dopo una contestazione vinta il buono non torna da solo: l'amministratore riceve solo un avviso.",
-      "falla": false
+      "nota": "(nel referto privato)",
+      "falla": true
     },
     {
       "chiave": "pagamenti-stripe|se la banca rifiuta un rimborso, il negozio viene pagato di nuovo anche se la merce gli è già tornata",
@@ -646,16 +646,16 @@
       "falla": false
     },
     {
-      "chiave": "pagamenti-stripe|una sponsorizzazione o un abbonamento rimborsati o contestati in banca restano attivi",
+      "chiave": "pagamenti-stripe|falla di sicurezza r326 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "esito": "cambiato",
-      "prova": "grep -n spegniLaSponsorizzazioneDelPagamento lib/stripe/webhook/rimborsi.ts lib/stripe/webhook/dispute.ts; grep -n -i 'invoice\\|abbonament' lib/stripe/webhook/dispute.ts lib/stripe/webhook/comune.ts",
+      "prova": "(nel referto privato)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "rimborsi.ts:99 chiude la sponsorizzazione, dispute.ts:115 la mette in pausa con avviso (sponsorizzati.ts:39-69). Per la fattura dell'abbonamento non c'è nessun ramo.",
+      "esito_prova": "(nel referto privato)",
       "verificato": false,
       "verificato_da": null,
-      "nota": "La sponsorizzazione ora si chiude se rimborsata e va in pausa con avviso se contestata. L'abbonamento resta attivo, senza avviso all'amministratore.",
-      "falla": false
+      "nota": "(nel referto privato)",
+      "falla": true
     },
     {
       "chiave": "privacy-legale|la posizione del fattorino quando preme sos resta salvata per sempre, e l'informativa non ne parla",
@@ -682,7 +682,7 @@
       "falla": true
     },
     {
-      "chiave": "rls-database|chi apre un reclamo può indirizzarlo a un negozio qualunque, e il negozio giusto non lo vede",
+      "chiave": "rls-database|falla di sicurezza r323 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "esito": "ancora_vero",
       "prova": "(nel referto privato)",
       "prova_tipo": "comando",

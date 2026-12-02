@@ -2020,7 +2020,7 @@
       "falla": false
     },
     {
-      "chiave": "privacy-legale|nome, telefono e indirizzo di chi non completa l'accesso restano nel browser senza scadenza, e chi apre la cassa dopo li trova già scritti",
+      "chiave": "privacy-legale|falla di sicurezza r320 da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "esito": "cambiato",
       "prova": "(nel referto privato)",
       "prova_tipo": "comando",
@@ -2190,7 +2190,7 @@
       "prova": "sed -n 45,58p marketplace/migrations/424_un_reclamo_non_resta_legato_a_un_ordine_che_non_esiste.sql",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "Righe 46-47: se il vincolo esiste già (anche NOT VALID) il ciclo salta tutto, VALIDATE compreso. Nessuna migrazione dopo la 424 ripulisce gli orfani o rilancia il VALIDATE.",
+      "esito_prova": "Se il vincolo c'è già, la migrazione salta anche il controllo finale; nessuna migrazione successiva lo rilancia.",
       "verificato": false,
       "verificato_da": null,
       "nota": "Gli orfani in produzione non si vedono dal codice: quella metà resta da controllare sul database.",
@@ -2244,19 +2244,19 @@
       "falla": false
     },
     {
-      "chiave": "rls-database|la regola di cancellazione del venditore lascia cancellare dal browser un prodotto mai venduto, senza riga in audit_logs",
+      "chiave": "rls-database|falla di sicurezza r324 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "esito": "ancora_vero",
-      "prova": "grep -rn 'Sellers can delete their own products' marketplace/migrations; grep -c audit_logs marketplace/migrations/140_nome_prodotto_sulla_riga_ordine.sql",
+      "prova": "(nel referto privato)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "La regola nasce in 002:42 e nessuna migrazione la toglie; il trigger della 140 blocca solo i prodotti venduti o recensiti e scrive 0 righe in audit_logs.",
+      "esito_prova": "(nel referto privato)",
       "verificato": false,
       "verificato_da": null,
-      "nota": "La cancellazione finisce solo in activity_events (trigger della 073), non in audit_logs.",
-      "falla": false
+      "nota": "(nel referto privato)",
+      "falla": true
     },
     {
-      "chiave": "rls-database|punti fedeltà e premio invito restano al cliente anche quando l'ordine viene rimborsato",
+      "chiave": "rls-database|falla di sicurezza r321 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "esito": "cambiato",
       "prova": "(nel referto privato)",
       "prova_tipo": "lettura-codice",
@@ -2472,16 +2472,16 @@
       "falla": false
     },
     {
-      "chiave": "api-backend|chi ha il link può esaurire i tentativi e bloccare per un giorno il titolare vero",
+      "chiave": "api-backend|falla di sicurezza r325 da chiudere (api): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "esito": "ancora_vero",
-      "prova": "grep -n 'max: 15, windowMs: 24' marketplace/app/api/preventivo/[codice]/codice/route.ts",
+      "prova": "(nel referto privato)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "Riga 47: tetto di 15 codici al giorno per link, contato prima di leggere l'email; chi ha il link lo consuma e il titolare resta fermo fino a domani.",
+      "esito_prova": "(nel referto privato)",
       "verificato": false,
       "verificato_da": null,
-      "nota": "Oggi arriva un avviso a Nicola e un messaggio che spiega il blocco (link-fermo-per-oggi), ma il blocco resta.",
-      "falla": false
+      "nota": "(nel referto privato)",
+      "falla": true
     },
     {
       "chiave": "qa-flussi|dopo un reso già rimborsato il server ne accetta un altro sullo stesso ordine, mentre la pagina dice che non si può",
@@ -2756,7 +2756,7 @@
       "falla": false
     },
     {
-      "chiave": "privacy-legale|la bozza di chi non completa l'accesso non si cancella all'uscita dall'account o per un altro utente",
+      "chiave": "privacy-legale|falla di sicurezza r322 da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "esito": "cambiato",
       "prova": "(nel referto privato)",
       "prova_tipo": "comando",

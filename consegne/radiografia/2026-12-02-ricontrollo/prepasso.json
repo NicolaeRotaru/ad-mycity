@@ -89,27 +89,27 @@
       "dichiarata_riparata": false
     },
     {
-      "chiave": "pagamenti-stripe|sui buoni regalo la contestazione va in una sola direzione: una richiesta di informazioni della banca annulla il buono, e se mycity vince non torna",
+      "chiave": "pagamenti-stripe|falla di sicurezza r327 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "gravita": "minore",
       "classe": "righe_toccate",
       "conferma": "2026-11-21 16:27 (riverifica_21_11)",
       "commit": "1ad51b4c18d5",
       "spariti": [],
       "toccati": [
-        "lib/stripe/webhook/dispute.ts"
+        "(nel referto privato)"
       ],
       "righe_fuori": [],
       "dichiarata_riparata": false
     },
     {
-      "chiave": "rls-database|chi apre un reclamo può indirizzarlo a un negozio qualunque, e il negozio giusto non lo vede",
+      "chiave": "rls-database|falla di sicurezza r323 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "gravita": "minore",
       "classe": "righe_toccate",
       "conferma": "2026-11-26 15:11 (riverifica_26_11)",
       "commit": "ed12ed8ec819",
       "spariti": [],
       "toccati": [
-        "app/orders/[id]/dispute/page.tsx"
+        "(nel referto privato)"
       ],
       "righe_fuori": [],
       "dichiarata_riparata": false
@@ -831,15 +831,14 @@
       "dichiarata_riparata": false
     },
     {
-      "chiave": "rls-database|punti fedeltà e premio invito restano al cliente anche quando l'ordine viene rimborsato",
+      "chiave": "rls-database|falla di sicurezza r321 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "gravita": "minore",
       "classe": "righe_toccate",
       "conferma": "2026-11-21 16:27 (riverifica_21_11)",
       "commit": "1ad51b4c18d5",
       "spariti": [],
       "toccati": [
-        "lib/stripe/payout.ts",
-        "lib/stripe/webhook/rimborsi.ts"
+        "(nel referto privato)"
       ],
       "righe_fuori": [],
       "dichiarata_riparata": false
@@ -952,16 +951,14 @@
       "dichiarata_riparata": false
     },
     {
-      "chiave": "privacy-legale|nome, telefono e indirizzo di chi non completa l'accesso restano nel browser senza scadenza, e chi apre la cassa dopo li trova già scritti",
+      "chiave": "privacy-legale|falla di sicurezza r320 da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "gravita": "minore",
       "classe": "righe_toccate",
       "conferma": "2026-11-26 15:11 (riverifica_26_11)",
       "commit": "ed12ed8ec819",
       "spariti": [],
       "toccati": [
-        "app/checkout/page.tsx",
-        "components/Navbar.tsx",
-        "app/cookies/page.tsx"
+        "(nel referto privato)"
       ],
       "righe_fuori": [],
       "dichiarata_riparata": false
@@ -1217,21 +1214,17 @@
       "dichiarata_riparata": false
     },
     {
-      "chiave": "pagamenti-stripe|una sponsorizzazione o un abbonamento rimborsati o contestati in banca restano attivi",
+      "chiave": "pagamenti-stripe|falla di sicurezza r326 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "gravita": "minore",
       "classe": "righe_toccate",
       "conferma": "2026-11-26 15:11 (riverifica_26_11)",
       "commit": "ed12ed8ec819",
       "spariti": [],
       "toccati": [
-        "lib/stripe/webhook/rimborsi.ts",
-        "lib/stripe/webhook/dispute.ts",
-        "lib/stripe/webhook/comune.ts",
-        "lib/stripe/webhook/sponsorizzati.ts",
-        "lib/stripe/webhook/abbonamenti.ts"
+        "(nel referto privato)"
       ],
       "righe_fuori": [
-        "lib/stripe/webhook/sponsorizzati.ts:245"
+        "(nel referto privato)"
       ],
       "dichiarata_riparata": false
     },
@@ -2154,14 +2147,14 @@
       "dichiarata_riparata": false
     },
     {
-      "chiave": "rls-database|la regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'",
+      "chiave": "rls-database|falla di sicurezza r319 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "gravita": "grave",
       "classe": "file_ambigui",
       "conferma": "2026-11-26 15:11 (riverifica_26_11)",
       "commit": "ed12ed8ec819",
       "spariti": [],
       "toccati": [
-        "app/seller/products/import/page.tsx"
+        "(nel referto privato)"
       ],
       "righe_fuori": [],
       "dichiarata_riparata": false
@@ -2477,7 +2470,7 @@
       "dichiarata_riparata": false
     },
     {
-      "chiave": "rls-database|la regola di cancellazione del venditore lascia cancellare dal browser un prodotto mai venduto, senza riga in audit_logs",
+      "chiave": "rls-database|falla di sicurezza r324 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "gravita": "minore",
       "classe": "senza_file",
       "conferma": "2026-11-26 15:11 (riverifica_26_11)",
@@ -2849,15 +2842,14 @@
       "dichiarata_riparata": false
     },
     {
-      "chiave": "privacy-legale|la bozza di chi non completa l'accesso non si cancella all'uscita dall'account o per un altro utente",
+      "chiave": "privacy-legale|falla di sicurezza r322 da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "gravita": "minore",
       "classe": "righe_toccate",
       "conferma": "2026-11-26 (nascita)",
       "commit": "a07c5b387c64",
       "spariti": [],
       "toccati": [
-        "components/Navbar.tsx",
-        "components/providers/QueryProvider.tsx"
+        "(nel referto privato)"
       ],
       "righe_fuori": [],
       "dichiarata_riparata": false
@@ -2916,14 +2908,14 @@
       "dichiarata_riparata": false
     },
     {
-      "chiave": "api-backend|chi ha il link può esaurire i tentativi e bloccare per un giorno il titolare vero",
+      "chiave": "api-backend|falla di sicurezza r325 da chiudere (api): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "gravita": "minore",
       "classe": "righe_toccate",
       "conferma": "2026-11-27 17:20 (nascita)",
       "commit": "1eb461adbe5a",
       "spariti": [],
       "toccati": [
-        "app/api/preventivo/[codice]/codice/route.ts"
+        "(nel referto privato)"
       ],
       "righe_fuori": [],
       "dichiarata_riparata": false

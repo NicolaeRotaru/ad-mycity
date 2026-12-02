@@ -5669,18 +5669,19 @@
     {
       "dimensione": "pagamenti-stripe",
       "reparto": "Pagamenti",
-      "titolo": "Sui buoni regalo la contestazione va in una sola direzione: una richiesta di informazioni della banca annulla il buono, e se MyCity vince non torna",
+      "titolo": "Falla di sicurezza R327 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "riservato": true,
       "severita": "minore",
-      "file": "lib/stripe/webhook/dispute.ts:115-153 · lib/stripe/webhook/dispute.ts:362-363 · migrations/178_falla_r83.sql:69-72 · migrations/178_falla_r83.sql:139-148",
-      "descrizione": "Nel ramo «nessun ordine» (dispute.ts:115-140) si annulla subito il buono con gift_card_void_for_payment; il controllo sulla semplice richiesta di informazioni (eUnaRichiestaDiInformazioni, 151-153) arriva dopo e vale solo per gli ordini. La funzione azzera il buono e, se già riscattato, scala il credito del cliente (178:139-148). Nessuna funzione lo riattiva: il vincolo 178:69-72 lo impedisce, e handleDisputeClosed esce subito senza ordini (dispute.ts:362-363), quindi né una vittoria né la chiusura della richiesta restituiscono il buono.",
-      "impatto": "Il giorno in cui si riaccende la vendita dei buoni: una cliente compra un buono da 50 € e lo riscatta; la sua banca chiede solo informazioni; il buono si annulla e le spariscono 50 € di credito, e anche se MyCity vince non le tornano.",
-      "fix": "Nel ramo senza ordini, se è una richiesta di informazioni solo avvisare l'amministratore; aggiungere una funzione che riattiva il buono annullato per contestazione, da chiamare su vittoria e su chiusura della richiesta. Da scrivere nel «Per riaccendere» di BUONI_REGALO_IN_VENDITA.",
+      "file": "(nel referto privato)",
+      "descrizione": "nel referto privato",
+      "impatto": "nel referto privato",
+      "fix": "nel referto privato",
       "fonte": "marketplace",
       "stato": "aperto",
-      "prova": "cd marketplace && cp <scratchpad>/s03/g3/zz-s03-g3-buono-contestazione.test.ts tests/unit/ && npx vitest run tests/unit/zz-s03-g3-buono-contestazione.test.ts; rm -f tests/unit/zz-s03-g3-buono-contestazione.test.ts",
+      "prova": "nel referto privato",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "causa_radice": "L'annullo del buono è stato aggiunto prima della distinzione fra richiesta di informazioni e contestazione vera, e non è stato riallineato; il ciclo della contestazione è modellato solo sugli ordini.",
+      "causa_radice": "nel referto privato",
       "giro": 1,
       "verificato": true,
       "fonte_radiografia": "radiografia 2026-11-06 · S03",
@@ -5688,47 +5689,48 @@
         "esito": "parziale",
         "sessione": "R11",
         "collaudo": "parziale",
-        "perche": "parziale: La riattivazione automatica del buono: serve una migrazione nuova con una funzione che riaccende un buono annullato per 'disputed' (la 178 lo vieta senza saldo zero) e rimette saldo e credito ripreso, chiamata alla vittoria e alla chiusura della richiesta. Il registro dice di scriverla nel «Per riaccendere» di BUONI_REGALO_IN_VENDITA, oggi spento: per ora la riattivazione la fa un amministratore, avvisato. Dal qa: se la richiesta d'informazioni diventa una contestazione vera arriva solo charge.dispute.updated/closed, non un nuovo created: il buono resta valido mentre i soldi sono tolti (il webhook gestisce solo created e closed, app/api/stripe/webhook/route.ts, non mio). E una contestazione persa senza ordini non fa niente. L'avviso ora lo dice invece di promettere che il buono resta valido. Dal collaudo K04: se la lettura di gift_cards alla vittoria fallisce c'è solo un log; un annullo in attesa in gift_card_pending_voids può spegnere il buono dopo una vittoria."
+        "perche": "(nel referto privato)"
       },
       "riparazione_15_11": {
         "esito": "parziale",
         "sessione": "R11",
         "collaudo": "parziale",
-        "perche": "parziale: La riattivazione automatica del buono: serve una migrazione nuova con una funzione che riaccende un buono annullato per 'disputed' (la 178 lo vieta senza saldo zero) e rimette saldo e credito ripreso, chiamata alla vittoria e alla chiusura della richiesta. Il registro dice di scriverla nel «Per riaccendere» di BUONI_REGALO_IN_VENDITA, oggi spento: per ora la riattivazione la fa un amministratore, avvisato. Dal qa: se la richiesta d'informazioni diventa una contestazione vera arriva solo charge.dispute.updated/closed, non un nuovo created: il buono resta valido mentre i soldi sono tolti (il webhook gestisce solo created e closed, app/api/stripe/webhook/route.ts, non mio). E una contestazione persa senza ordini non fa niente. L'avviso ora lo dice invece di promettere che il buono resta valido. Dal collaudo K04: se la lettura di gift_cards alla vittoria fallisce c'è solo un log; un annullo in attesa in gift_card_pending_voids può spegnere il buono dopo una vittoria."
+        "perche": "(nel referto privato)"
       },
       "riparazione_16_11": {
         "esito": "parziale",
         "sessione": "R11",
         "collaudo": "parziale",
-        "perche": "parziale: La riattivazione automatica del buono: serve una migrazione nuova con una funzione che riaccende un buono annullato per 'disputed' (la 178 lo vieta senza saldo zero) e rimette saldo e credito ripreso, chiamata alla vittoria e alla chiusura della richiesta. Il registro dice di scriverla nel «Per riaccendere» di BUONI_REGALO_IN_VENDITA, oggi spento: per ora la riattivazione la fa un amministratore, avvisato. Dal qa: se la richiesta d'informazioni diventa una contestazione vera arriva solo charge.dispute.updated/closed, non un nuovo created: il buono resta valido mentre i soldi sono tolti (il webhook gestisce solo created e closed, app/api/stripe/webhook/route.ts, non mio). E una contestazione persa senza ordini non fa niente. L'avviso ora lo dice invece di promettere che il buono resta valido. Dal collaudo K04: se la lettura di gift_cards alla vittoria fallisce c'è solo un log; un annullo in attesa in gift_card_pending_voids può spegnere il buono dopo una vittoria."
+        "perche": "(nel referto privato)"
       },
       "riparazione_17_11": {
         "esito": "parziale",
         "sessione": "R11",
         "collaudo": "parziale",
-        "perche": "parziale: La riattivazione automatica del buono: serve una migrazione nuova con una funzione che riaccende un buono annullato per 'disputed' (la 178 lo vieta senza saldo zero) e rimette saldo e credito ripreso, chiamata alla vittoria e alla chiusura della richiesta. Il registro dice di scriverla nel «Per riaccendere» di BUONI_REGALO_IN_VENDITA, oggi spento: per ora la riattivazione la fa un amministratore, avvisato. Dal qa: se la richiesta d'informazioni diventa una contestazione vera arriva solo charge.dispute.updated/closed, non un nuovo created: il buono resta valido mentre i soldi sono tolti (il webhook gestisce solo created e closed, app/api/stripe/webhook/route.ts, non mio). E una contestazione persa senza ordini non fa niente. L'avviso ora lo dice invece di promettere che il buono resta valido. Dal collaudo K04: se la lettura di gift_cards alla vittoria fallisce c'è solo un log; un annullo in attesa in gift_card_pending_voids può spegnere il buono dopo una vittoria."
+        "perche": "(nel referto privato)"
       },
       "riverifica_21_11": {
         "data": "2026-11-21 16:27",
         "esito": "cambiato",
-        "prova": "lib/stripe/webhook/dispute.ts:97 con contestazione-buoni.ts:29-38: una richiesta di informazioni ora manda solo un avviso. contestazione-buoni.ts:40-60: se MyCity vince, il buono non viene riattivato e parte solo un avviso «va riattivato a mano». Eseguito npx vitest run tests/unit/riparazione-r11-buono-regalo-contestato.test.ts.",
+        "prova": "(nel referto privato)",
         "codice": "1ad51b4c18d58b3e2a2cac6e60f1bbc61f086f46",
-        "nota": "La prima metà è sistemata: la richiesta di informazioni non annulla più il buono. La seconda metà resta: se MyCity vince, il buono annullato non torna da solo. Si avvisano gli amministratori, che devono riattivarlo a mano. Manca la funzione del database per la riattivazione."
+        "nota": "(nel referto privato)"
       },
       "riparazione_onda3": {
         "esito": "scelta_di_nicola",
         "sessione": "R05-010 · R05 + cucitura-A (PR #385)",
-        "cosa_resta": "Fatto il cambio indipendente (il «Per riaccendere» della vendita dei buoni nomina la riattivazione automatica, chi la chiama e chi la fa oggi). Resta la funzione del database (una migrazione) e la chiamata in dispute.ts (giro 2): dipende dalla domanda.",
-        "domanda": "La riattivazione automatica del buono vinto in contestazione la scrivo adesso (spende uno dei 6 nomi di migrazione rimasti) o resta nel «Per riaccendere» della vendita dei buoni, che oggi è spenta?",
+        "cosa_resta": "(nel referto privato)",
+        "domanda": "(nel referto privato)",
         "il": "2026-11-28 18:45"
       },
       "fuori_dal_referto": true,
       "riverifica_2_12": {
         "data": "2026-12-02 22:59",
         "esito": "cambiato",
-        "prova": "sed -n 29,61p lib/stripe/webhook/contestazione-buoni.ts; sed -n 100,121p lib/stripe/webhook/dispute.ts; grep -rln -i 'gift_card.*riattiv\\|gift_card_reactivate' migrations",
+        "prova": "(nel referto privato)",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
-        "nota": "Una richiesta di informazioni non annulla più il buono. Resta che dopo una contestazione vinta il buono non torna da solo: l'amministratore riceve solo un avviso."
+        "nota": "(nel referto privato)",
+        "falla": true
       }
     },
     {
@@ -7693,46 +7695,47 @@
     {
       "dimensione": "rls-database",
       "reparto": "Permessi sul database",
-      "titolo": "Chi apre un reclamo può indirizzarlo a un negozio qualunque, e il negozio giusto non lo vede",
+      "titolo": "Falla di sicurezza R323 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "riservato": true,
       "severita": "minore",
-      "file": "migrations/215_minori_s04_database.sql:276-277 · migrations/027_growth_engagement_foundations.sql:350-351 · app/orders/[id]/dispute/page.tsx:92-95",
-      "descrizione": "La regola di inserimento dei reclami (215:276-277) controlla che l'ordine sia di chi lo apre, ma non che against_id sia il negozio di quell'ordine. La lettura (027:350-351) si basa su against_id. Il sito scrive against_id = seller dell'ordine (dispute/page.tsx:92-95), ma chi chiama il database direttamente può metterci chi vuole.",
-      "impatto": "Esempio: un cliente apre un reclamo sul suo ordine del Pane Quotidiano ma lo indirizza a un altro negozio. In amministrazione il reclamo risulta «contro» il negozio sbagliato. Il blocco del bonifico scatta comunque sull'ordine giusto, quindi i soldi non si spostano.",
-      "fix": "Nel WITH CHECK aggiungere `against_id = (select seller_id from orders where id = order_id)` per il cliente, e viceversa per il negozio, oppure un trigger che lo calcola dall'ordine.",
+      "file": "(nel referto privato)",
+      "descrizione": "nel referto privato",
+      "impatto": "nel referto privato",
+      "fix": "nel referto privato",
       "fonte": "marketplace",
       "stato": "aperto",
-      "prova": "Su una copia locale piena, in BEGIN…ROLLBACK, come cliente con un ordine consegnato del negozio 1111: insert in disputes con against_id = negozio 2222; poi lettura come 2222 e come 1111.",
+      "prova": "nel referto privato",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "causa_radice": "Il campo è scritto dal client invece di essere calcolato dal database.",
+      "causa_radice": "nel referto privato",
       "giro": 1,
       "verificato": true,
       "fonte_radiografia": "radiografia 2026-11-06 · S05",
       "riverifica_7_11": {
         "data": "2026-11-07 12:55",
         "esito": "confermato_in_palestra",
-        "prova": "confermato in palestra: S05-P002",
+        "prova": "(nel referto privato)",
         "run": "palestra, lotto 1 (wf_4d902b34-f87), verificatori indipendenti"
       },
       "riverifica_21_11": {
         "data": "2026-11-21 16:27",
         "esito": "ancora_vero",
-        "prova": "[tolto per riservatezza dal CF del 21/11: il dettaglio resta nella chat della sessione]",
+        "prova": "(nel referto privato)",
         "codice": "1ad51b4c18d58b3e2a2cac6e60f1bbc61f086f46",
-        "nota": null
+        "nota": "(nel referto privato)"
       },
       "riparazione_22_11": {
         "esito": "non_fatto",
         "sessione": "R01",
         "collaudo": null,
-        "perche": "non_fatto: permessi: va all'onda dei delicati, con ultracode (decisione della regista, 21/11 23:24)"
+        "perche": "(nel referto privato)"
       },
       "riverifica_24_11": {
         "data": "2026-11-24 12:54",
         "esito": "ancora_vero",
-        "prova": "migrations/215_minori_s04_database.sql:276-290 · migrations/027_growth_engagement_foundations.sql:350-355 · app/api/disputes/route.ts:55-72",
+        "prova": "(nel referto privato)",
         "codice": "e67ed29d86a207d58c0faf9afb55f8315bbf9d4a",
-        "nota": "Cambiato solo il percorso del sito: la pagina del reclamo passa da /api/disputes, che scrive against_id lato server. Chi scrive direttamente nel database può ancora mettere un negozio qualunque."
+        "nota": "(nel referto privato)"
       },
       "riverifica_26_11": {
         "data": "2026-11-26 15:11",
@@ -30439,44 +30442,45 @@
     {
       "dimensione": "rls-database",
       "reparto": "Permessi sul database",
-      "titolo": "Punti fedeltà e premio invito restano al cliente anche quando l'ordine viene rimborsato",
+      "titolo": "Falla di sicurezza R321 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "riservato": true,
       "severita": "minore",
-      "file": "migrations/045_fix_achievements_trigger_total_price.sql:16-56 (alla consegna: 1 punto per euro più i badge) · migrations/087_wallet_and_redemption.sql:135 (convert_loyalty_to_credit trasforma subito i punti in credito, 100 punti = 5 €) · migrations/089_referral_reward_on_delivery.sql:16-40 (5 € a chi ha invitato alla prima consegna) · lib/stripe/payout.ts e lib/stripe/webhook/rimborsi.ts:28-60 (rimborsi: nessuna restituzione di punti o premio)",
-      "descrizione": "Alla consegna il database dà al cliente 1 punto per ogni euro dell'ordine (check_buyer_achievements_on_order) più i punti dei badge (unlock_achievement). Se è il primo ordine di un invitato, dà anche 5 € di credito a chi l'ha invitato (reward_referrer_on_delivery). I punti diventano credito subito: non c'è un periodo di attesa. Nessun percorso di rimborso li toglie: annullo, reso, contestazione o rimborso dal cruscotto Stripe. In produzione le sole funzioni che chiamano award_loyalty_points sono le sei che DANNO punti. Nel codice del sito non c'è nessuna chiamata. Il 5% di cashback e il premio invito restano anche quando i soldi tornano indietro per intero.\n\nScenario: 1) Un cliente ordina un oggetto da 200 € e se lo fa consegnare: riceve 200 punti, più i punti del badge del primo ordine. 2) In /profile/loyalty converte 200 punti in 10 € di credito MyCity. 3) Entro 14 giorni apre il reso (diritto di recesso) e riceve il rimborso pieno di 200 €. 4) I 10 € restano sul suo saldo e li spende al prossimo ordine in contanti. Al negozio li paga MyCity. Si ripete a ogni reso. Allo stesso modo un invitato fa il primo ordine, lo rende, e chi l'ha invitato tiene i 5 €.",
-      "impatto": "Su ogni ordine rimborsato MyCity perde circa il 5% dell'importo, più 5 € se era il primo ordine di un invitato. È ripetibile senza limiti da chi compra e rende, e non lo segnala nessun controllo.",
-      "fix": "In una migrazione nuova, i punti di un ordine maturano dopo la finestra di reso. ① ALTER TABLE public.loyalty_transactions ADD COLUMN disponibile_dal timestamptz NOT NULL DEFAULT now(); ② in check_buyer_achievements_on_order si inserisce la riga «order_completed» con disponibile_dal = now() + interval '14 days'; ③ convert_loyalty_to_credit accetta solo i punti con disponibile_dal <= now(); ④ al rimborso (accumula_rimborso) si inserisce award_loyalty_points(user, -floor(importo rimborsato), 'order_refunded', order_id). Lo stesso per l'invito: reward_referrer_on_delivery segna il premio come «maturo dal» delivered_at + 14 giorni, e lo accredita un giro notturno solo se l'ordine non è stato rimborsato.",
+      "file": "(nel referto privato)",
+      "descrizione": "nel referto privato",
+      "impatto": "nel referto privato",
+      "fix": "nel referto privato",
       "fonte": "marketplace",
       "stato": "aperto",
-      "prova": "Sulla produzione: select string_agg(proname, ', ') filter (where prosrc ilike '%award_loyalty_points%' and proname<>'award_loyalty_points'), string_agg(proname, ', ') filter (where prosrc ilike '%REFUNDED%') from pg_proc where pronamespace='public'::regnamespace;  — nel codice: grep -rn \"award_loyalty_points\\|loyalty\" lib/stripe/payout.ts lib/ordini/annulla.ts lib/stripe/webhook/ app/api/returns/",
+      "prova": "nel referto privato",
       "prova_tipo": "query",
-      "prova_eseguita": "Le funzioni che chiamano award_loyalty_points sono award_photo_review_bonus, check_buyer_achievements_on_order, convert_loyalty_to_credit, handle_new_profile_welcome_bonus, touch_loyalty_streak e unlock_achievement: tutte danno punti, nessuna sta su un rimborso. Le sole funzioni che guardano REFUNDED sono accumula_rimborso e storna_rimborso, che non toccano i punti. grep sui percorsi di rimborso e reso del sito: zero risultati. In prod ci sono 9 conti punti con 589 punti in tutto. · Verifica tecnica: Produzione, sola lettura. I chiamanti di award_loyalty_points sono touch_loyalty_streak, check_buyer_achievements_on_order, handle_new_profile_welcome_bonus, award_photo_review_bonus, unlock_achievement e convert_loyalty_to_credit. Nessuna funzione cita loyalty insieme a refund o rimbors. reward_referrer_on_delivery chiama wallet_credit. I trigger su orders trg_buyer_achievements e trg_reward_referrer_on_delivery sono abilitati (O). Codice: grep di order_refunded, clawback, storno punti e revoca premio in migrations, lib e app: zero risultati. grep di loyalty o referr in lib/stripe, lib/ordini, app/api/returns e app/api/seller/orders: zero. Lette 045:16-56 e 087:119-130, returns/create:60-90 e returns/[id]/decide:90-120.",
+      "prova_eseguita": true,
       "giro": 2,
       "verificato": true,
       "fonte_radiografia": "radiografia 2026-10-11 · corsie: rls-database · id R264 · si ripara: migrazione-database",
       "riverifica_1_11": {
         "data": "2026-11-01 11:46",
         "esito": "presente",
-        "prova": "Nessun percorso di rimborso toglie punti o premio invito. In lib/stripe/payout.ts, lib/stripe/webhook/rimborsi.ts e dispute.ts non c'è nessun riferimento a loyalty o referral. Nelle migrazioni non c'è nessuna funzione che li riprende.",
+        "prova": "(nel referto privato)",
         "run": "wf_dcfb0332-2b2",
         "codice": "045df7f5"
       },
       "fuori_dal_referto": true,
-      "nota_5_11": "2026-11-05 17:40 — dieci sessioni del 5/11, S04 (ramo claude/youthful-gates-blkxmk-m04, unito in claude/youthful-gates-blkxmk): serve una scelta di Nicola.  Quando un ordine viene rimborsato, togliamo i punti fedeltà e il premio invito anche se il credito è già stato speso (saldo che può andare sotto zero)? Oggi punti e inviti sono spenti al lancio.",
-      "domanda_per_nicola": "Quando un ordine viene rimborsato, togliamo i punti fedeltà e il premio invito anche se il credito è già stato speso (saldo che può andare sotto zero)? Oggi punti e inviti sono spenti al lancio.",
+      "nota_5_11": "nel referto privato",
+      "domanda_per_nicola": "nel referto privato",
       "riverifica_6_11": {
         "data": "2026-11-06 19:13",
         "esito": "ancora_vero",
-        "prova": "psql: pg_proc con loyalty_transactions e REFUND/CANCEL; colonne di loyalty_transactions",
+        "prova": "(nel referto privato)",
         "run": "radiografia 2026-11-06 · S01 (session_015BmpnXbX6VZwivvy7fbRF2) · verifica wf_cb60977a-9e3",
         "codice": "db5164c52e856c0e3eab1c02197ae755fca76eb3",
-        "nota": "Punti e premio invito restano ancora al cliente dopo il rimborso."
+        "nota": "(nel referto privato)"
       },
       "riverifica_21_11": {
         "data": "2026-11-21 16:27",
         "esito": "ancora_vero",
-        "prova": "grep -rlE -i \"loyalty|referral|award_loyalty\" lib/stripe/webhook/ lib/stripe/payout.ts lib/rimborsi/ app/api/admin/orders app/api/stripe | wc -l; pg_trigger su orders",
+        "prova": "(nel referto privato)",
         "codice": "1ad51b4c18d58b3e2a2cac6e60f1bbc61f086f46",
-        "nota": "[tolto per riservatezza dal CF del 21/11: il dettaglio resta nella chat della sessione]"
+        "nota": "(nel referto privato)"
       },
       "riverifica_2_12": {
         "data": "2026-12-02 22:59",
@@ -32299,74 +32303,75 @@
     {
       "dimensione": "privacy-legale",
       "reparto": "Privacy e legale",
-      "titolo": "Nome, telefono e indirizzo di chi non completa l'accesso restano nel browser senza scadenza, e chi apre la cassa dopo li trova già scritti",
+      "titolo": "Falla di sicurezza R320 da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "riservato": true,
       "severita": "minore",
-      "file": "app/checkout/page.tsx:1112-1126 (salva la bozza prima di mandare all'accesso) · app/checkout/page.tsx:456-487 (la bozza si cancella solo quando qualcuno riapre la cassa) · lib/bozza-checkout.ts:55-73 (dentro c'è tutto il modulo) · app/checkout/page.tsx:421 (il modulo: nome, indirizzo, città, CAP, telefono, note) · components/Navbar.tsx:63-71 (uscire dall'account non la cancella) · app/cookies/page.tsx (mc_checkout_draft non è elencato)",
-      "descrizione": "Un ospite compila la cassa e preme Conferma. Il sito salva nome, indirizzo, telefono e note («citofono Rossi, cancello 1234») nella memoria permanente del browser (localStorage). Poi lo manda all'accesso. La bozza si cancella solo quando qualcuno riapre la cassa su quel browser. Se l'ospite rinuncia, o conferma l'email da un altro dispositivo, i dati restano lì senza scadenza. L'uscita dall'account non li cancella. La Cookie policy non elenca questa voce. Il commento #112 spiega perché si è passati da sessionStorage a localStorage, ma non ha messo una scadenza.\n\nScenario: 1) Su un PC di famiglia o un telefono prestato, Anna compila la cassa come ospite, preme Conferma e chiude quando le chiede di accedere. 2) Una settimana dopo il fratello entra col suo account e apre la cassa. 3) Il modulo si riempie col nome, il telefono, l'indirizzo e le note di Anna. Può anche sovrascrivere l'indirizzo salvato di lui, a seconda di quale effetto arriva per ultimo. Se lui non guarda, l'ordine parte all'indirizzo di Anna. Cosa dovrebbe succedere: la bozza scade dopo poche ore e si cancella all'uscita dall'account.",
-      "impatto": "Dati di una persona esposti a chi usa lo stesso browser dopo di lei (riservatezza, art. 5.1.f e 25 del GDPR). Rischio minore di consegna all'indirizzo sbagliato.",
-      "fix": "Salvare nella bozza la data di scrittura e scartarla se ha più di 2 ore. Cancellarla anche all'uscita dall'account (lo stesso ascoltatore della Navbar che già scollega le notifiche) e all'accesso di un utente diverso. Aggiungere la voce nella Cookie policy, fra le strettamente necessarie.",
+      "file": "(nel referto privato)",
+      "descrizione": "nel referto privato",
+      "impatto": "nel referto privato",
+      "fix": "nel referto privato",
       "fonte": "marketplace",
       "stato": "aperto",
-      "prova": "Lettura di app/checkout/page.tsx:1117 (localStorage.setItem('mc_checkout_draft', …form…)) e :464-485 (getItem e removeItem solo dentro l'effetto della pagina cassa). grep -rn 'mc_checkout_draft' su app, components e lib: nessun'altra cancellazione. Navbar.handleSignOut non tocca localStorage.",
+      "prova": "nel referto privato",
       "prova_tipo": "lettura-codice",
-      "prova_eseguita": "La bozza contiene fullName, address, city, zip, phone e notes. Nessuna scadenza è salvata o controllata. Nessuna rimozione all'uscita. · Verifica tecnica: Ho letto checkout/page.tsx:1105-1130 e 450-492. grep -rn 'mc_checkout_draft' su app, components e lib: solo le tre righe della cassa. grep su localStorage.clear, removeItem('mc_ e SIGNED_OUT: nessuna pulizia all'uscita. Ho letto la struttura di bozzaDaSalvare e bozzaLetta in lib/bozza-checkout.ts e cercato 'checkout_draft' in cookies/page.tsx: non c'è.",
+      "prova_eseguita": true,
       "giro": 2,
       "verificato": true,
       "fonte_radiografia": "radiografia 2026-10-11 · corsie: privacy-legale · id R211 · si ripara: codice",
       "riverifica_1_11": {
         "data": "2026-11-01 11:46",
         "esito": "presente",
-        "prova": "app/checkout/page.tsx:1224 salva mc_checkout_draft in localStorage senza scadenza. Si toglie solo quando la cassa si riapre (:501-502). L'uscita dall'account non la tocca, e app/cookies/page.tsx non la nomina.",
+        "prova": "(nel referto privato)",
         "run": "wf_dcfb0332-2b2",
         "codice": "045df7f5"
       },
       "fuori_dal_referto": true,
-      "nota_5_11": "2026-11-05 17:40 — dieci sessioni del 5/11, S07 (ramo claude/youthful-gates-blkxmk-m07, unito in claude/youthful-gates-blkxmk): non fatto. Nessuna modifica. La scadenza della bozza (lib/bozza-checkout.ts) e la cancellazione all'uscita (components/Navbar.tsx) sono fuori dal mio territorio; e la Cookie policy va aggiornata (pagina legale).",
+      "nota_5_11": "nel referto privato",
       "riverifica_6_11": {
         "data": "2026-11-06 19:13",
         "esito": "ancora_vero",
-        "prova": "grep -rn mc_checkout_draft app components lib; app/checkout/page.tsx:497-522, 1284",
+        "prova": "(nel referto privato)",
         "run": "radiografia 2026-11-06 · S01 (session_015BmpnXbX6VZwivvy7fbRF2) · verifica wf_cb60977a-9e3",
         "codice": "db5164c52e856c0e3eab1c02197ae755fca76eb3",
-        "nota": "La bozza con nome, telefono e indirizzo resta nel browser senza scadenza."
+        "nota": "(nel referto privato)"
       },
       "riparazione_13_11": {
         "esito": "senza_referto",
         "sessione": "R19",
         "collaudo": null,
-        "perche": "il riparatore non l'ha scritta nel referto"
+        "perche": "(nel referto privato)"
       },
       "riparazione_15_11": {
         "esito": "parziale",
         "sessione": "R19",
         "collaudo": "rompe_altro",
-        "perche": "parziale: (a) Il caso dell ospite che entra in un altro account aspetta la scelta di Nicola (domanda sotto). (b) Il ricollaudo ha trovato che la correzione 8d9e830a (nome e telefono dal predefinito dell account) cambia senza dirlo il telefono scritto da ospite dalla stessa persona (app/checkout/page.tsx:624-632) e crea il doppione descritto in R19-004: va tolta quella sostituzione. (c) Nota: lib/bozza-checkout.ts:92 nessun margine se l orologio torna indietro di 1 secondo."
+        "perche": "(nel referto privato)"
       },
       "riparazione_16_11": {
         "esito": "parziale",
         "sessione": "R19",
         "collaudo": "rompe_altro",
-        "perche": "parziale: (a) Il caso dell ospite che entra in un altro account aspetta la scelta di Nicola (domanda sotto). (b) Il ricollaudo ha trovato che la correzione 8d9e830a (nome e telefono dal predefinito dell account) cambia senza dirlo il telefono scritto da ospite dalla stessa persona (app/checkout/page.tsx:624-632) e crea il doppione descritto in R19-004: va tolta quella sostituzione. (c) Nota: lib/bozza-checkout.ts:92 nessun margine se l orologio torna indietro di 1 secondo."
+        "perche": "(nel referto privato)"
       },
       "riparazione_17_11": {
         "esito": "parziale",
         "sessione": "R19",
         "collaudo": "rompe_altro",
-        "perche": "parziale: (a) Il caso dell ospite che entra in un altro account aspetta la scelta di Nicola (domanda sotto). (b) Il ricollaudo ha trovato che la correzione 8d9e830a (nome e telefono dal predefinito dell account) cambia senza dirlo il telefono scritto da ospite dalla stessa persona (app/checkout/page.tsx:624-632) e crea il doppione descritto in R19-004: va tolta quella sostituzione. (c) Nota: lib/bozza-checkout.ts:92 nessun margine se l orologio torna indietro di 1 secondo."
+        "perche": "(nel referto privato)"
       },
       "riverifica_21_11": {
         "data": "2026-11-21 16:27",
         "esito": "ancora_vero",
-        "prova": "app/checkout/page.tsx:1316-1328 (salvataggio) e :527-555 (ripresa e cancellazione); lib/bozza-checkout.ts (bozzaRiportataAOggi); components/Navbar.tsx:195-202; grep mc_checkout_draft fuori dalla cassa: zero risultati",
+        "prova": "(nel referto privato)",
         "codice": "1ad51b4c18d58b3e2a2cac6e60f1bbc61f086f46",
-        "nota": "[tolto per riservatezza dal CF del 21/11: il dettaglio resta nella chat della sessione]"
+        "nota": "(nel referto privato)"
       },
       "riverifica_24_11": {
         "data": "2026-11-24 12:54",
         "esito": "ancora_vero",
-        "prova": "app/checkout/page.tsx:1318 (localStorage.setItem mc_checkout_draft) e :528-555 (lettura e cancellazione solo nella cassa); lib/bozza-checkout.ts:97-115 (bozzaLetta non scarta per età); components/providers/QueryProvider.tsx:18 (pulisce solo le bozze del reclamo); components/Navbar.tsx:195-200 (l'uscita non tocca la bozza)",
+        "prova": "(nel referto privato)",
         "codice": "e67ed29d86a207d58c0faf9afb55f8315bbf9d4a",
-        "nota": null
+        "nota": "(nel referto privato)"
       },
       "riverifica_26_11": {
         "data": "2026-11-26 15:11",
@@ -36992,62 +36997,63 @@
     {
       "dimensione": "pagamenti-stripe",
       "reparto": "Pagamenti",
-      "titolo": "Una sponsorizzazione o un abbonamento rimborsati o contestati in banca restano attivi",
+      "titolo": "Falla di sicurezza R326 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "riservato": true,
       "severita": "minore",
-      "file": "lib/stripe/webhook/rimborsi.ts:29-43 · lib/stripe/webhook/dispute.ts:31-40 · lib/stripe/webhook/comune.ts:43-69 · lib/stripe/webhook/sponsorizzati.ts:234-245 · lib/stripe/webhook/abbonamenti.ts:66-74",
-      "descrizione": "Rimborsi e contestazioni cercano solo negli ordini (per payment_intent o charge). Un rimborso fatto dal cruscotto Stripe o una contestazione aperta da un negoziante sul pagamento della sponsorizzazione, o sulla fattura dell'abbonamento, non trovano nessun ordine e finiscono in un'uscita silenziosa. La vetrina sponsorizzata resta «active» fino alla data di fine, e l'abbonamento resta «attivo». Il primo giro lo aveva segnalato come probabile ma non verificato: qui è verificato.\n\nScenario: Un negozio compra 7 giorni di vetrina, poi contesta l'addebito con la sua banca e vince: Stripe toglie a MyCity l'importo e la commissione della contestazione. charge.dispute.created arriva, findOrdersForDispute torna vuoto, il gestore scrive solo un avviso nel log ed esce. La sponsorizzazione resta in cima alla ricerca fino alla fine dei 7 giorni.",
-      "impatto": "Importi piccoli, ma è visibilità regalata e nessun avviso all'amministratore: nel caso della sponsorizzazione la contestazione non compare nemmeno in /admin/disputes.",
-      "fix": "Se non si trova un ordine, cercare in sponsored_listings (tramite la sessione o il payment_intent) e nei profili per la fattura dell'abbonamento. Mettere la vetrina in pausa o chiudere l'abbonamento, e avvisare gli amministratori in ogni caso. Implementa @backend-dev; la contestazione resta a @dispute.",
+      "file": "(nel referto privato)",
+      "descrizione": "nel referto privato",
+      "impatto": "nel referto privato",
+      "fix": "nel referto privato",
       "fonte": "marketplace",
       "stato": "aperto",
-      "prova": "Lettura: rimborsi.ts:35-43 (select su orders per stripe_payment_intent, return se vuoto); dispute.ts:31-40 (findOrdersForDispute, se vuoto logger.warn e return); comune.ts:43-69 cerca solo nella tabella orders; sponsorizzati.ts salva stripe_session_id ma nessun gestore lo usa per tornare indietro.",
+      "prova": "nel referto privato",
       "prova_tipo": "lettura-codice",
-      "prova_eseguita": "Nessun ramo collega charge.refunded o charge.dispute.* a sponsored_listings o a profiles.stripe_subscription_id. L'uscita è silenziosa per i rimborsi e solo nel log per le contestazioni. · Verifica tecnica: Ho letto rimborsi.ts:31-43: si cerca solo in orders per stripe_payment_intent e, se non c'è nulla, si esce in silenzio. Ho letto dispute.ts:31-40: findOrdersForDispute torna vuoto, c'è solo logger.warn e poi return. In comune.ts:43-69 la ricerca va solo su orders. In sponsorizzati.ts:77-88 si fa l'insert con stripe_session_id. In abbonamenti.ts:43-124 nessun gestore per i rimborsi. In app/api/stripe/webhook/route.ts:169-180 charge.refunded e charge.dispute.* vanno solo a quei due gestori. Ho cercato sponsored_listings in tutto app/lib/components: nessuna scrittura legata a rimborsi o contestazioni, solo l'insert del webhook e la pausa manuale dell'amministratore. Nelle migrazioni non c'è nessun trigger. Ho cercato subscription_status: serve solo al banner, al pulsante di gestione e al controllo anti-doppione. Ho verificato prezzo e durata della vetrina in app/api/sponsored/checkout/route.ts:21-22.",
+      "prova_eseguita": true,
       "giro": 2,
       "verificato": true,
       "fonte_radiografia": "radiografia 2026-10-11 · corsie: pagamenti-stripe · id R270 · si ripara: codice",
       "riverifica_1_11": {
         "data": "2026-11-01 11:46",
         "esito": "presente",
-        "prova": "Se non trova ordini, il rimborso (lib/stripe/webhook/rimborsi.ts:53-77) e la contestazione (lib/stripe/webhook/dispute.ts:119-138) ora spengono solo un buono regalo. Sponsorizzazioni e abbonamenti restano attivi.",
+        "prova": "(nel referto privato)",
         "run": "wf_dcfb0332-2b2",
         "codice": "045df7f5"
       },
       "fuori_dal_referto": true,
-      "nota_5_11": "2026-11-05 17:40 — dieci sessioni del 5/11, S01 (ramo claude/youthful-gates-blkxmk-m01, unito in claude/youthful-gates-blkxmk): non fatto.  Sponsorizzazioni e abbonamenti rimborsati o contestati: serve cercarli in sponsored_listings/abbonamenti e metterli in pausa. Funzioni spente al lancio; non fatto.",
+      "nota_5_11": "nel referto privato",
       "riverifica_6_11": {
         "data": "2026-11-06 19:13",
         "esito": "ancora_vero",
-        "prova": "lib/stripe/webhook/rimborsi.ts:57-75; lib/stripe/webhook/dispute.ts:120-132; grep sponsor/subscription in dispute.ts e comune.ts",
+        "prova": "(nel referto privato)",
         "run": "radiografia 2026-11-06 · S01 (session_015BmpnXbX6VZwivvy7fbRF2) · verifica wf_cb60977a-9e3",
         "codice": "db5164c52e856c0e3eab1c02197ae755fca76eb3",
-        "nota": "I buoni regalo ora si spengono, ma vetrina e abbonamento rimborsati o contestati restano attivi."
+        "nota": "(nel referto privato)"
       },
       "riparazione_16_11": {
         "esito": "senza_referto",
         "sessione": "R28",
         "collaudo": null,
-        "perche": "il riparatore non l'ha scritta nel referto"
+        "perche": "(nel referto privato)"
       },
       "riparazione_17_11": {
         "esito": "parziale",
         "sessione": "R28",
         "collaudo": "parziale",
-        "perche": "parziale: L'abbonamento (scelta di Nicola, domanda sotto); dopo una contestazione vinta la sponsorizzazione in pausa la riaccende a mano un amministratore (glielo dice l'avviso)."
+        "perche": "(nel referto privato)"
       },
       "riverifica_21_11": {
         "data": "2026-11-21 16:27",
         "esito": "cambiato",
-        "prova": "lib/stripe/webhook/sponsorizzati.ts:39-69, chiamata da rimborsi.ts:83 e dispute.ts:110: la sponsorizzazione rimborsata per intero si chiude, quella contestata va in pausa con avviso. Per l'abbonamento rimborsi.ts, dispute.ts e comune.ts non hanno nessun ramo (nessuna occorrenza di subscription o invoice). Eseguito npx vitest run tests/unit/riparazione-r28-sponsorizzazione-rimborsata.test.ts.",
+        "prova": "(nel referto privato)",
         "codice": "1ad51b4c18d58b3e2a2cac6e60f1bbc61f086f46",
-        "nota": "La sponsorizzazione è sistemata, salvo il rimborso parziale, che per scelta non la spegne. L'abbonamento rimborsato o contestato resta attivo: non c'è nessun gestore."
+        "nota": "(nel referto privato)"
       },
       "riverifica_24_11": {
         "data": "2026-11-24 12:54",
         "esito": "cambiato",
-        "prova": "lib/stripe/webhook/rimborsi.ts:83-84 · lib/stripe/webhook/dispute.ts:110-111 · app/api/stripe/webhook/route.ts:165-176",
+        "prova": "(nel referto privato)",
         "codice": "e67ed29d86a207d58c0faf9afb55f8315bbf9d4a",
-        "nota": "Rimborsi e contestazioni spengono o mettono in pausa la sponsorizzazione. In rimborsi.ts, dispute.ts e comune.ts l'abbonamento compare solo nei commenti: un abbonamento rimborsato o contestato resta attivo."
+        "nota": "(nel referto privato)"
       },
       "riverifica_26_11": {
         "data": "2026-11-26 15:11",
@@ -37060,9 +37066,10 @@
       "riverifica_2_12": {
         "data": "2026-12-02 22:59",
         "esito": "cambiato",
-        "prova": "grep -n spegniLaSponsorizzazioneDelPagamento lib/stripe/webhook/rimborsi.ts lib/stripe/webhook/dispute.ts; grep -n -i 'invoice\\|abbonament' lib/stripe/webhook/dispute.ts lib/stripe/webhook/comune.ts",
+        "prova": "(nel referto privato)",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
-        "nota": "La sponsorizzazione ora si chiude se rimborsata e va in pausa con avviso se contestata. L'abbonamento resta attivo, senza avviso all'amministratore."
+        "nota": "(nel referto privato)",
+        "falla": true
       }
     },
     {
@@ -68638,9 +68645,9 @@
       "riverifica_2_12": {
         "data": "2026-12-02 22:59",
         "esito": "cambiato",
-        "prova": "psql -X -d mycity_s01_l01 -f prove/L01/02-allergeni.sql ; npx vitest run --config prove/L01/vitest.l01.config.mts 02-app",
+        "prova": "due prove a comando sulla copia di prova del lotto L01: una sul database, una sui test dell'app",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
-        "nota": "Dal modulo ora blocca il modulo stesso: ProductForm.tsx:930-943 pretende gli allergeni prima di scrivere. Il disaccordo app/trigger resta sulla porta del server e sull'assistente (sottocategoria nella stessa radice, attributi)."
+        "nota": "Dal modulo ora l'alimento senza allergeni si ferma prima di essere scritto. In due casi le regole dell'app e quelle del database non sono ancora d'accordo."
       }
     },
     {
@@ -83522,8 +83529,8 @@
       "file": "migrations/001: regola «Sellers can update their own products» mai revocata; il pacchetto ha corretto solo il commento",
       "descrizione": "grep -lE 'DROP POLICY (IF EXISTS )?\"Sellers can update their own products\"' migrations/*.sql → nessun file",
       "fonte": "ondata 4 del piano dei difetti (run wf_dc9216f4-6e2), difetto vecchio visto strada facendo, collaudo A, 31/10/2026",
-      "doppione_di": "rls-database|la regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'",
-      "doppione_di_titolo": "La regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'",
+      "doppione_di": "rls-database|falla di sicurezza r319 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "doppione_di_titolo": "Falla di sicurezza R319 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "doppione_il": "2026-11-01 11:46",
       "doppione_perche": "Tutte e tre dicono che la regola «Sellers can update their own products» della migrazione 001 (riga 92) non è mai stata tolta. Il browser del negoziante scrive ancora i prodotti saltando traccia e controlli, e una sola migrazione chiude tutte e tre.",
       "doppione_fonte": "registro senza doppioni (run wf_dcfb0332-2b2), confermato dal contestatore",
@@ -83595,50 +83602,51 @@
       "severita": "grave",
       "stato": "aperto",
       "nato_oggi": false,
-      "titolo": "La regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'",
-      "file": "migrations/001_create_tables.sql:92 (mai tolta) e app/seller/products/import/page.tsx, primo insert di new/page.tsx",
-      "descrizione": "Prova SQL da scrivere: da venditore autenticato, update products set price=1 where id=<suo>. Oggi riesce e nella traccia non resta nulla. Il lotto ha solo corretto il commento: tocca a @security con una migrazione.",
+      "titolo": "Falla di sicurezza R319 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "riservato": true,
+      "file": "(nel referto privato)",
+      "descrizione": "nel referto privato",
       "fonte": "ondata 4 del piano dei difetti (run wf_dc9216f4-6e2), difetto vecchio visto strada facendo, collaudo B, 31/10/2026",
-      "nota_riparazione": "2026-11-01 20:01 · lotto #280: Fermo per una scelta di Nicola: chiuderla con una migrazione rompe il salvataggio del modulo (api/seller/products/[id]) e il bottone Nascondi, che scrivono col client dell'utente. Il referto raccomanda di spostarli prima sul server, poi chiudere la regola.",
+      "nota_riparazione": "nel referto privato",
       "fuori_dal_referto": true,
       "riverifica_6_11": {
         "data": "2026-11-06 19:13",
         "esito": "ancora_vero",
-        "prova": "psql -f scratchpad/l07_prodotti.sql; migrations/001_create_tables.sql:92-94",
+        "prova": "(nel referto privato)",
         "run": "radiografia 2026-11-06 · S01 (session_015BmpnXbX6VZwivvy7fbRF2) · verifica wf_cb60977a-9e3",
         "codice": "db5164c52e856c0e3eab1c02197ae755fca76eb3",
-        "nota": "Il browser puo ancora scrivere i prodotti direttamente; una traccia nel registro attivita ora c e."
+        "nota": "(nel referto privato)"
       },
       "riparazione_13_11": {
         "esito": "senza_referto",
         "sessione": "R18",
         "collaudo": null,
-        "perche": "il riparatore non l'ha scritta nel referto"
+        "perche": "(nel referto privato)"
       },
       "riparazione_15_11": {
         "esito": "serve_file_altrui",
         "sessione": "R18",
         "collaudo": null,
-        "perche": "serve_file_altrui: La pagina d'import l'ha già chiusa R09-006 (346e8147): app/seller/products/import/page.tsx:181 chiama caricaSulServer, nessun insert nella pagina. Il precedente R09 copriva solo l'UPDATE; la voce nomina anche l'insert di new/page.tsx, quindi servono la rotta nuova e DROP+REVOKE dell'INSERT. Dopo la migrazione le scritture col client amministrativo lasciano actor NULL nel registro attività (il trigger usa auth.uid()); chi ha scritto resta in audit_logs e activity_events via writeAudit. CARICAMENTO_DA_FILE_ACCESO=false (lib/funzioni-al-lancio.ts:79): oggi la rotta d'import non è viva. La patch /home/user/r18-attrezzi/lotti/r18-001-serve-file-altrui.patch è stata scritta prima di R18-021: da aggiornare col numero dopo la 425 e con la prova permessi-scritti (revisore A). migrazione-su-database-pieno.sh prova solo l ultima migrazione per numero: il «verde» dichiarato non riguardava questa migrazione."
+        "perche": "(nel referto privato)"
       },
       "riparazione_16_11": {
         "esito": "serve_file_altrui",
         "sessione": "R18",
         "collaudo": null,
-        "perche": "serve_file_altrui: La pagina d'import l'ha già chiusa R09-006 (346e8147): app/seller/products/import/page.tsx:181 chiama caricaSulServer, nessun insert nella pagina. Il precedente R09 copriva solo l'UPDATE; la voce nomina anche l'insert di new/page.tsx, quindi servono la rotta nuova e DROP+REVOKE dell'INSERT. Dopo la migrazione le scritture col client amministrativo lasciano actor NULL nel registro attività (il trigger usa auth.uid()); chi ha scritto resta in audit_logs e activity_events via writeAudit. CARICAMENTO_DA_FILE_ACCESO=false (lib/funzioni-al-lancio.ts:79): oggi la rotta d'import non è viva. La patch /home/user/r18-attrezzi/lotti/r18-001-serve-file-altrui.patch è stata scritta prima di R18-021: da aggiornare col numero dopo la 425 e con la prova permessi-scritti (revisore A). migrazione-su-database-pieno.sh prova solo l ultima migrazione per numero: il «verde» dichiarato non riguardava questa migrazione."
+        "perche": "(nel referto privato)"
       },
       "riparazione_17_11": {
         "esito": "serve_file_altrui",
         "sessione": "R18",
         "collaudo": null,
-        "perche": "serve_file_altrui: La pagina d'import l'ha già chiusa R09-006 (346e8147): app/seller/products/import/page.tsx:181 chiama caricaSulServer, nessun insert nella pagina. Il precedente R09 copriva solo l'UPDATE; la voce nomina anche l'insert di new/page.tsx, quindi servono la rotta nuova e DROP+REVOKE dell'INSERT. Dopo la migrazione le scritture col client amministrativo lasciano actor NULL nel registro attività (il trigger usa auth.uid()); chi ha scritto resta in audit_logs e activity_events via writeAudit. CARICAMENTO_DA_FILE_ACCESO=false (lib/funzioni-al-lancio.ts:79): oggi la rotta d'import non è viva. La patch /home/user/r18-attrezzi/lotti/r18-001-serve-file-altrui.patch è stata scritta prima di R18-021: da aggiornare col numero dopo la 425 e con la prova permessi-scritti (revisore A). migrazione-su-database-pieno.sh prova solo l ultima migrazione per numero: il «verde» dichiarato non riguardava questa migrazione."
+        "perche": "(nel referto privato)"
       },
       "riverifica_21_11": {
         "data": "2026-11-21 16:27",
         "esito": "ancora_vero",
-        "prova": "psql -f prove/L04/v08_v09_prodotti_dal_browser.sql e prove/L04/v09_update_dal_browser.sql; lettura app/seller/products/new/page.tsx:279-281",
+        "prova": "(nel referto privato)",
         "codice": "1ad51b4c18d58b3e2a2cac6e60f1bbc61f086f46",
-        "nota": "[tolto per riservatezza dal CF del 21/11: il dettaglio resta nella chat della sessione]"
+        "nota": "(nel referto privato)"
       },
       "riverifica_26_11": {
         "data": "2026-11-26 15:11",
@@ -83655,7 +83663,9 @@
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "(nel referto privato)",
         "falla": true
-      }
+      },
+      "impatto": "nel referto privato",
+      "fix": "nel referto privato"
     },
     {
       "dimensione": "frontend-ux",
@@ -83835,8 +83845,8 @@
       "file": "migrations/001_create_tables.sql:92-94 «Sellers can update their own products», mai tolta da nessuna migrazione successiva",
       "descrizione": "grep -rn 'Sellers can update their own products' migrations: solo la CREATE, nessun DROP. Serve una migrazione o un trigger (@security).",
       "fonte": "ondata 4 del piano dei difetti (run wf_dc9216f4-6e2), difetto vecchio visto strada facendo, collaudo B, 31/10/2026",
-      "doppione_di": "rls-database|la regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'",
-      "doppione_di_titolo": "La regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'",
+      "doppione_di": "rls-database|falla di sicurezza r319 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "doppione_di_titolo": "Falla di sicurezza R319 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "doppione_il": "2026-11-01 11:46",
       "doppione_perche": "Tutte e tre dicono che la regola «Sellers can update their own products» della migrazione 001 (riga 92) non è mai stata tolta. Il browser del negoziante scrive ancora i prodotti saltando traccia e controlli, e una sola migrazione chiude tutte e tre.",
       "doppione_fonte": "registro senza doppioni (run wf_dcfb0332-2b2), confermato dal contestatore",
@@ -93364,35 +93374,37 @@
     {
       "dimensione": "rls-database",
       "reparto": "Permessi sul database",
-      "titolo": "la regola di cancellazione del venditore lascia cancellare dal browser un prodotto mai venduto, senza riga in audit_logs",
+      "titolo": "Falla di sicurezza R324 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "riservato": true,
       "severita": "minore",
-      "file": "pg_policies: products «Sellers can delete their own products»",
-      "descrizione": "Nessuna pagina del venditore la usa più (dal 27/8 il tasto nasconde, non cancella); un prodotto venduto o recensito è già protetto dal trigger 140; resta solo il registro attività col trigger.",
-      "impatto": "",
-      "fix": "",
+      "file": "(nel referto privato)",
+      "descrizione": "nel referto privato",
+      "impatto": "nel referto privato",
+      "fix": "nel referto privato",
       "fonte": "nato dalla riparazione 2026-11-12-sito-tutto · R18",
       "stato": "aperto",
       "riverifica_21_11": {
         "data": "2026-11-21 16:27",
         "esito": "ancora_vero",
-        "prova": "psql -d mycity_s01b_l04 -f prove/L04/v08_v09_prodotti_dal_browser.sql (DELETE come ruolo authenticated)",
+        "prova": "(nel referto privato)",
         "codice": "1ad51b4c18d58b3e2a2cac6e60f1bbc61f086f46",
-        "nota": "Il trigger trg_activity_log scrive in activity_log, non in audit_logs."
+        "nota": "(nel referto privato)"
       },
       "riverifica_26_11": {
         "data": "2026-11-26 15:11",
         "esito": "ancora_vero",
-        "prova": "migrations/002_categories_and_extras.sql:42-44; migrations/140_nome_prodotto_sulla_riga_ordine.sql:100-131",
+        "prova": "(nel referto privato)",
         "codice": "ed12ed8ec8190e1132b690f6e034c30f0a5d55ba",
-        "nota": null
+        "nota": "(nel referto privato)"
       },
       "fuori_dal_referto": true,
       "riverifica_2_12": {
         "data": "2026-12-02 22:59",
         "esito": "ancora_vero",
-        "prova": "grep -rn 'Sellers can delete their own products' marketplace/migrations; grep -c audit_logs marketplace/migrations/140_nome_prodotto_sulla_riga_ordine.sql",
+        "prova": "(nel referto privato)",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
-        "nota": "La cancellazione finisce solo in activity_events (trigger della 073), non in audit_logs."
+        "nota": "(nel referto privato)",
+        "falla": true
       }
     },
     {
@@ -106149,24 +106161,25 @@
     {
       "dimensione": "privacy-legale",
       "reparto": "Privacy e legale",
-      "titolo": "la bozza di chi non completa l'accesso non si cancella all'uscita dall'account o per un altro utente",
+      "titolo": "Falla di sicurezza R322 da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "riservato": true,
       "severita": "minore",
-      "file": "components/Navbar.tsx, components/providers/QueryProvider.tsx",
-      "descrizione": "La pulizia all'uscita è la voce madre «nome, telefono e indirizzo di chi non completa l'accesso…», ancora aperta: qui solo per memoria.",
-      "impatto": "",
-      "fix": "",
+      "file": "(nel referto privato)",
+      "descrizione": "nel referto privato",
+      "impatto": "nel referto privato",
+      "fix": "nel referto privato",
       "fonte": "nato dalla riparazione 2026-11-26-tutti-onda3 · R26",
       "stato": "aperto",
       "riparazione_28_11": {
         "esito": "parziale",
         "sessione": "onda 2 (PR #370)",
-        "perche": "La bozza lasciata da un ospite che non completa l'accesso passa ancora al primo utente che entra dopo su quel browser (app/checkout/page.tsx:528 la riprende senza scadenza). Serve una scadenza in bozzaLetta (lib/bozza-checkout.ts, il campo sceltaIl è già salvato): il valore lo decide Nicola."
+        "perche": "(nel referto privato)"
       },
       "riparazione_onda3": {
         "esito": "scelta_di_nicola",
         "sessione": "R02-012 · R02 + cucitura-A (PR #385)",
-        "cosa_resta": "Il primo cambio chiesto (dimenticaTutti che toglie anche le copie messe da parte) c'e' gia': dimenticaTutti chiama scrivi([], d) dopo aver tolto CHIAVE_UTENTE_DEL_BROWSER, e scrivi toglie ogni mycity:da-parte:* di chi non e' in elenco (elenco vuoto = tutte). Verificato con un deposito che ha key/length come il localStorage vero. Resta solo la scadenza della bozza in bozzaLetta (lib/bozza-checkout.ts), di durata da decidere.",
-        "domanda": "Dopo quanto tempo la bozza della cassa scritta da un ospite (nome, telefono, indirizzo) va scartata se nessuno la riprende? Attenzione: R03-025 sostiene il caso «bozza alle 22:30, link di conferma email aperto alle 8:15 del giorno dopo»; una scadenza breve (30-60 min) protegge i dispositivi condivisi ma rompe quel caso.",
+        "cosa_resta": "(nel referto privato)",
+        "domanda": "(nel referto privato)",
         "il": "2026-11-28 18:45"
       },
       "fuori_dal_referto": true,
@@ -106568,29 +106581,31 @@
     {
       "dimensione": "api-backend",
       "reparto": "Sicurezza",
-      "titolo": "Chi ha il link può esaurire i tentativi e bloccare per un giorno il titolare vero",
-      "file": "app/api/preventivo/[codice]/codice/route.ts",
-      "descrizione": "I tetti per link (15 codici e 30 tentativi al giorno) valgono per chiunque abbia il link: chi lo consuma ferma anche il titolare.",
-      "impatto": "Basso: chi ha il link può comunque accettare con la propria email, e Nicola lo vede nell'avviso.",
-      "fix": "Da decidere: un modo per Nicola di riaprire il link da Admin, o un tetto per email oltre a quello per link.",
+      "titolo": "Falla di sicurezza R325 da chiudere (API): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "riservato": true,
+      "file": "(nel referto privato)",
+      "descrizione": "nel referto privato",
+      "impatto": "nel referto privato",
+      "fix": "nel referto privato",
       "severita": "minore",
       "stato": "aperto",
-      "fonte": "terzo collaudo indipendente della sicurezza della conferma col codice dell'email, 2026-11-27 17:20 (repo mycity, ramo claude/adoring-fermat-2d0bi6)",
+      "fonte": "terzo collaudo indipendente della sicurezza, 2026-11-27 17:20 (repo mycity, ramo claude/adoring-fermat-2d0bi6)",
       "dove_si_ripara": "da decidere",
       "riparazione_onda3": {
         "esito": "scelta_di_nicola",
         "sessione": "R03-011 · R03 + cucitura-A (PR #385)",
-        "cosa_resta": "La parte indipendente e' fatta (giro 1). Resta la scelta fra tasto «riapri il link per oggi» e tetto per email.",
-        "domanda": "Nicola: per il titolare bloccato da chi ha il link, vuoi un tasto in Admin → Preventivi che riapre il link per oggi (azzera i tetti del giorno di quel link), oppure un tetto per email in aggiunta a quello per link (più permissivo per chi usa la propria email, ma più email possibili a nome di MyCity)?",
+        "cosa_resta": "(nel referto privato)",
+        "domanda": "(nel referto privato)",
         "il": "2026-11-28 18:45"
       },
       "fuori_dal_referto": true,
       "riverifica_2_12": {
         "data": "2026-12-02 22:59",
         "esito": "ancora_vero",
-        "prova": "grep -n 'max: 15, windowMs: 24' marketplace/app/api/preventivo/[codice]/codice/route.ts",
+        "prova": "(nel referto privato)",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
-        "nota": "Oggi arriva un avviso a Nicola e un messaggio che spiega il blocco (link-fermo-per-oggi), ma il blocco resta."
+        "nota": "(nel referto privato)",
+        "falla": true
       }
     },
     {
