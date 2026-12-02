@@ -33,7 +33,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ### 🔴 #283 — Cancella la palestra, il database di prova acceso dal 7 novembre · ⏳ accodata 2026-12-02 16:30 · @ad
 
-**In parole semplici.** La palestra è la copia del sito per le prove, con dati finti. Il suo database esiste dal 7/11 e costa circa 0,32 $ al giorno: finora circa 8 $. È fermo a 178 migrazioni su 291, e da questa sessione non si raggiunge. Così com'è non serve a niente.
+**In parole semplici.** La palestra è il database finto che usavamo per provare il sito. Il suo database esiste dal 7/11 e costa circa 0,32 $ al giorno: finora circa 8 $. È fermo a 178 migrazioni su 291, e da questa sessione non si raggiunge. Così com'è non serve a niente.
 
 **Cosa cambia per te.** La spesa si ferma. Per il giro con l'ordine vero la rifarei apposta, al passo col codice di oggi, solo quando la vuoi.
 
@@ -44,7 +44,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 Cosa cambia: smette la spesa di circa 0,32 $ al giorno sulla fattura di Supabase.
 Se va bene: tolgo anche la riga «Alla fine, con Nicola: cancellare il ramo del database di prova» dal lavoro aperto.
 
-Dettagli: ramo Supabase `palestra` del progetto Mycity (`yilfozxodylguhcjdqvy`), carta 232 firmata il 7/11 («la copia del database si cancella appena le prove sono finite»). Cancellarlo è irreversibile: i dati finti si perdono, il codice no.
+Dettagli: è il ramo Supabase `palestra` del progetto Mycity, `yilfozxodylguhcjdqvy`. La carta 232, firmata il 7/11, diceva: «la copia del database si cancella appena le prove sono finite». Cancellarlo è irreversibile: i dati finti si perdono, il codice no.
 
 ---
 
@@ -69,7 +69,7 @@ Dettagli: profilo seller approvato il 28/11, 0 prodotti, `store_hours` vuoto, ab
 
 **In parole semplici.** Mi hai chiesto di occuparmi di tutto il percorso, dall'agente al cliente che compra. Il percorso si ferma dopo la conferma del titolare: dei 2 che hanno confermato dal link, nessuno ha poi scritto partita IVA, chi firma, orari o prodotti. La parte che dipendeva dal sito l'ho riparata: il titolare in verifica apre «Dati del negozio» e legge cosa manca per essere approvato. Due collaudatori indipendenti l'hanno provata; le due bocciature sono corrette.
 
-**Cosa cambia per te.** Il titolare di Te La Do Io, al prossimo accesso, legge «Per approvare il tuo negozio ci manca la partita IVA e i dati di chi firma» e li scrive in una pagina sola. Il tuo avviso dice «ora si può approvare» solo quando è vero.
+**Cosa cambia per te.** Al prossimo accesso il titolare di Te La Do Io legge: «Per approvare il tuo negozio ci manca la partita IVA e i dati di chi firma». Poi scrive tutto in una pagina sola. Il tuo avviso dice «ora si può approvare» solo quando è vero.
 
 **Cosa devi fare tu.** Primo: unire la richiesta del sito, se ti va bene. Non servono migrazioni. Secondo: rispondere a tre scelte, bastano le sigle. A1: la vetrina si compila da sola con orari, telefono e posizione che la scheda dell'agente ha già trovato (consiglio sì, in una sessione a parte col suo preventivo). A2: un negozio si vede sul marketplace solo con almeno un prodotto e gli orari (consiglio sì). A4: gli abbonamenti di SDG fuori dalle liste della home per i clienti (consiglio sì).
 
