@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-02 00:40
+aggiornato: 2026-12-02 14:35
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-02 14:15 | AD (sessione «merge di tutte le PR») | **«Guarda tutte le PR e se sono pronte fai il merge di tutte».** Su 12 PR aperte ne ho unite 5, quelle con le prove verdi: mycity#401 e #403, N8N#47, ad-mycity#1166 e #1169. Le altre 7 restano aperte. Le 4 dei prezzi a 100, 200 e 300 euro aspettano la card #280. La ad-mycity#1167 ha il cancello rosso. Le bozze mycity#399 e ad-mycity#1149 restano bozze. |
 | 2026-12-02 00:15 | AD (sessione «merge di tutte le PR») | **«Fai il tuo lavoro»**, poi «Sì, lanciale tu» alla domanda sulle 15 migrazioni che mancavano in produzione, dalla 999u alla 999zi. Lanciate con «Migrazioni a mano» alle 00:16, dentro alle 00:30. Ora «Archivia» funziona. Le due prove che cadevano intorno a mezzanotte sono corrette nella mycity#400 |
 | 2026-12-01 21:54 | AD (chat dell’AD) | Le attività chiuse vanno tolte dalla mappa dei clienti; da ogni scheda della mappa un pulsante «Analizza» che fa partire subito l’analisi. Fatto nella richiesta mycity#398, da unire con la sua firma |
 | 2026-12-01 21:40 | AD (chat «dove sono le analisi di mercato») | **«Non voglio più ricevere nulla su Telegram, li voglio ricevere sul sito, tutto».** Il sito non è ancora scelto: per ora MyCity. Solo annotata, si costruisce più avanti. Da subito: nessun flusso o funzione nuova avvisa Nicola su Telegram, si progetta per il sito. Fatto `avvisi.canale-nicola` |
