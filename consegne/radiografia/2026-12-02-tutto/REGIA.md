@@ -65,12 +65,13 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 - La regia è a 224 mila token, vicino ai 250 mila: l'onda 2 la porta una regia nuova (`PASSAGGIO-1.md`).
 - La PR in bozza è la #1181, con base ccr-318f2b74-kzl42w: l'ha aperta alle 00:27 la sessione che segue la radiografia.
 
-## La regia dell'onda 2, alle 00:27 del 3/12
-- La regia nuova è session_01R8112KfuR38fZ6EFqPi4Ve. L'ha aperta session_01R8112KPe7SVAxXo41DnPTp.
-- Fermate, domande ed esito vanno a quella sessione con send_message. Alle 00:21 Nicola le ha affidato la radiografia.
-- Passo 1 fatto. La quota è `allowed` e `isUsingOverage` è false.
-- Passo 2 fatto. Il sito è collegato al commit 81ae0ca93700…, lo stesso dell'onda 1.
-- Passo 3 fatto. L'onda 2 parte da 82fbac688d2b4fa1bc6d0104e4010e2a88ff1f4c, l'ultimo commit su `trovati.txt`.
+## La regia dell'onda 2, alle 00:37 del 3/12
+- La regia è session_01R8112KfuR38fZ6EFqPi4Ve. Riferisce a session_01R8112KPe7SVAxXo41DnPTp, che segue la radiografia.
+- Passi 1 e 2 fatti. La quota è `allowed`, senza extra. Il sito è al commit 81ae0ca93700…, lo stesso dell'onda 1.
+- Nicola ha reso riservate nove voci, da R319 a R327. Qui sono riscritte nella stessa forma del ricontrollo.
+- Per questo l'onda 2 parte da 169096d80658754236471c7160bcbb4a2b9ffff1, che ha già le riservate e `trovati.txt`.
+- Rosso noto: `copertura-prima` vede R319 in `da-ricontrollare.txt`. È la lista dell'onda 1, già fatta: non si tocca.
+- Il ramo di S01 e la storia hanno ancora il testo vecchio di R319. Riscriverli lo decide Nicola.
 
 ## Il prossimo passo
 1. Si confronta il preventivo atteso, circa 265 $, con la settimana rimasta. Se non lo regge, ci si ferma.
