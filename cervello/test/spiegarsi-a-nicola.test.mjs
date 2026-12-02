@@ -245,3 +245,9 @@ test("il frontmatter in testa non è una voce", () => {
 test("una parola di scelta dentro un titolo citato non fa della voce una scelta", () => {
   assert.deepEqual(decisioniSenzaRisposta(conTocca("- **Tocca a te:** leggi «Un'osservazione importante da decidere» in fondo al referto.")), []);
 });
+
+test("«niente… finché non mi dici se» è una scelta vera; il futuro si salta solo per la stima", () => {
+  assert.equal(decisioniSenzaRisposta(conTocca("- **Tocca a te:** niente da fare finché non mi dici se chiudo le sessioni.")).length, 1);
+  assert.equal(sbagliNonDetti(["- Dopo la rilettura il costo è 81 $ contro i 55 $ previsti."]).length, 1, "«dopo» non è il futuro");
+  assert.equal(sbagliNonDetti(["- La rilettura è costata 81 $. Il prossimo pezzo costerà 55 $."]).length, 0, "la stima del pezzo dopo non è il metro");
+});

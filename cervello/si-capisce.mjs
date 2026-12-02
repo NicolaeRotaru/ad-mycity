@@ -821,7 +821,8 @@ export function vociTroppoPiene(righe = []) {
  * della PRIMA frase, oppure una parola di scelta. D7: «una decisione sui rider» sfuggiva, perché
  * `decid\w*` non prende «decisione».
  */
-const PAROLE_DI_SCELTA = /\bvuoi che\b|\bse vuoi\b|\bpreferisci\b|\bscegli\w*|\bscelt[ae]\b|\bdecid\w*|\bdecision[ei]\b|ti consiglio|\bpropongo\b|\bo no\b|\boppure no\b|\bfirmar\w*|\bscartar\w*/i;
+const CHIEDE_DI_DIRE = /\bdimmi se\b|\bmi dici se\b|\bvuoi che\b/i;
+const PAROLE_DI_SCELTA = /\bdimmi se\b|\bmi dici se\b|\bvuoi che\b|\bse vuoi\b|\bpreferisci\b|\bscegli\w*|\bscelt[ae]\b|\bdecid\w*|\bdecision[ei]\b|ti consiglio|\bpropongo\b|\bo no\b|\boppure no\b|\bfirmar\w*|\bscartar\w*/i;
 const primaFrase = (t) => String(t).replace(/\*\*/g, "").split(/(?<=[.!?])\s+/)[0] || "";
 /** «Niente», «nulla», «nessuna»: la riga che dice che non c'è niente da fare non è una scelta (D2). */
 const NIENTE = /^\s*(?:\*\*)?\s*(niente|nulla|nessun[ao]?)\b/i;
@@ -830,7 +831,9 @@ const NIENTE = /^\s*(?:\*\*)?\s*(niente|nulla|nessun[ao]?)\b/i;
 const senzaCitazioni = (t) => String(t).replace(/[«"“][^«»"“”\n]{0,120}[»"”]/g, " ");
 const eUnaScelta = (v) => {
   const t = senzaCitazioni(v.testo);
-  return !NIENTE.test(t) && ((v.apertura && /\?\s*$/.test(v.apertura)) || /\?\s*$/.test(primaFrase(t)) || PAROLE_DI_SCELTA.test(t));
+  // «niente da fare finché non mi dici se chiudo le sessioni» è una scelta vera, anche se apre con «niente».
+  if (NIENTE.test(t) && !CHIEDE_DI_DIRE.test(t)) return false;
+  return ((v.apertura && /\?\s*$/.test(v.apertura)) || /\?\s*$/.test(primaFrase(t)) || PAROLE_DI_SCELTA.test(t));
 };
 /** La risposta pronta da copiare, fra virgolette basse o dritte: «Rispondi «sì» oppure «no»», «per esempio: "…"». */
 const RISPOSTA_PRONTA = /(rispond\w*|scrivi\w*|basta|per esempio)[^«"“\n]{0,60}[«"“][^»"”\n]{1,80}[»"”]/i;
@@ -902,7 +905,7 @@ const IMPORTO = /(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?\s*(?:\$|€|euro\b|dollari
 const SPIA_SPESA = /\bspeso\b|\bcostat[oaie]\b|\bcosto\b|spesa finale|spesa vera/gi;
 const SPIA_PREVISTO = /ti avevo detto|\bprevist\w*|\bpreventiv\w*|\bstima\w*|\bstimat\w*|\bmassimo\b|\btetto\b/gi;
 /** Una stima del lavoro DOPO non è il metro di quello già fatto (D5: «il prossimo pezzo è stimato 55 $»). */
-const FUTURO = /\bprossim\w*|\bcoster[àa]\b|\bsar[àa]\b|\bservir[àa]\b|\bdopo\b|\bseconda parte\b/i;
+const FUTURO = /\bprossim\w*|\bcoster[àa]\b|\bsar[àa]\b|\bservir[àa]\b|\bseconda parte\b/i;
 const SBAGLIO_DETTO = /(sbagliat\w*|ho sbagliato|errore|stimato male)/i;
 
 /** La frase che contiene la posizione `i`: [inizio, fine). */
@@ -929,10 +932,10 @@ function importoDi(testo, da) {
 }
 
 /** Il primo importo che una famiglia di parole-spia si porta dietro, saltando le frasi sul futuro. */
-function primoImporto(testo, spia) {
+function primoImporto(testo, spia, { saltaIlFuturo = false } = {}) {
   for (const m of testo.matchAll(spia)) {
     const [a, b] = frasaDi(testo, m.index);
-    if (FUTURO.test(testo.slice(a, b))) continue;
+    if (saltaIlFuturo && FUTURO.test(testo.slice(a, b))) continue;
     const v = importoDi(testo, m.index);
     if (v != null) return v;
   }
@@ -951,7 +954,7 @@ export function sbagliNonDetti(righe = []) {
     // un esempio di cosa non scrivere, non una spesa. Trovato sul primo messaggio scritto con questa misura.
     const t = v.testo.replace(/«[^«»\n]{0,160}»/g, " ").replace(/\*\*/g, "");
     const speso = primoImporto(t, SPIA_SPESA);
-    const previsto = primoImporto(t, SPIA_PREVISTO);
+    const previsto = primoImporto(t, SPIA_PREVISTO, { saltaIlFuturo: true });
     if (speso == null || previsto == null || !(speso > previsto)) continue;
     if (SBAGLIO_DETTO.test(t) && /perch[eé]/i.test(t)) continue;
     fuori.push({ riga: v.riga, speso, previsto, frase: inizioDi(t) });
