@@ -2085,3 +2085,14 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Ricontrollo in sola lettura:** le 15 sono nel registro. `attivita_archiviate` esiste con RLS accesa: anon non la legge, authenticated non ci scrive. Restano 0 righe d'ordine senza la copia del recesso. Dalle 00:25 Vercel non ha errori. La home risponde 200, e in vetrina restano Pane Quotidiano, PROVA - Raquel Cafè e SDG Agenzia.
 - **Collegato:** due prove dipendevano dall'ora. La `16-i-filtri-tagliano-nel-database` era rossa alle 23:59, perché il negozio di prova chiudeva alle 23:59. La `contanti-lo-stesso-carrello-giorni-dopo-e-un-ordine-nuovo` era rossa fra mezzanotte e l'una, perché «domani» cambiava giorno. Corrette tutte e due nella mycity#400.
 - **Non fatto:** la prova di velocità `riparazione-r21-prezzo-pagato-veloce`, rossa sulle macchine lente (2,78 volte contro le 3 richieste). È proposta a Nicola come lavoro a parte: cambiarle la soglia è una scelta.
+
+## 2026-12-02 16:35 — Il percorso intero: il titolare in verifica vede cosa manca e apre «Dati del negozio» (🟡, da unire con la firma di Nicola)
+
+- **Chi l'ha chiesto:** Nicola, alle 15:04: «ti occupi di tutto il filone», dall'agente che inserisce il negozio al cliente che compra. La radiografia del sito la fa un'altra sessione.
+- **Cosa ho misurato, in sola lettura:** 4 attività aggiunte dagli agenti, 2 titolari confermati dal link (uno è la prova di Raquel Cafè), 0 dati e 0 prodotti dopo la conferma. Te La Do Io: entrato una volta il 30/11 alle 14:35, 0 avvisi ricevuti. 0 negozi nuovi su 6 con orari o posizione. «PROVA - Raquel Cafè» approvato e visibile, vuoto.
+- **Le cause nel sito:** la pagina d'attesa diceva «ultimo passo: chi firma» e la partita IVA, pretesa dall'approvazione, non si chiedeva; «Dati del negozio» era chiusa a chi è in verifica; l'avviso a Nicola diceva «ora si può approvare» anche senza partita IVA.
+- **Cosa ho fatto:** NicolaeRotaru/mycity#408, ramo `ccr-a1de8807-xhvzil`. Collaudo con due lenti, due collaudatori `tech` e `qa` che non avevano costruito: bocciata la pagina d'attesa che non si rinfrescava e 4 prove vecchie; corrette, con prove rosse senza la correzione. Cinque minori nel registro del sito. Armonia da 25/385 a 30/386.
+- **Perché non l'ordine vero:** sul sito vero avrebbe scritto un ordine finto; la palestra è indietro di 113 migrazioni e non raggiungibile da questa sessione.
+- **Carte accodate:** #281 (unione e scelte A1, A2, A4), #279 (archiviare Raquel), #280 (cancellare la palestra).
+- **Colore:** 🟡, codice in un ramo con richiesta di unione; l'unione e le carte 🔴 sono di Nicola.
+

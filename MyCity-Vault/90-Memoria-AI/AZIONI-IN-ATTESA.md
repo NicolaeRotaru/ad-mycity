@@ -31,6 +31,57 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🟡 #281 — Unisci la riparazione del titolare in verifica e scegli tre cose sul percorso del negozio · ⏳ accodata 2026-12-02 16:30 · @ad
+
+**In parole semplici.** Mi hai chiesto di occuparmi di tutto il percorso, dall'agente al cliente che compra. Il percorso si ferma dopo la conferma del titolare: dei 2 che hanno confermato dal link, nessuno ha poi scritto partita IVA, chi firma, orari o prodotti. La parte che dipendeva dal sito l'ho riparata: il titolare in verifica apre «Dati del negozio» e legge cosa manca per essere approvato. Due collaudatori indipendenti l'hanno provata; le due bocciature sono corrette.
+
+**Cosa cambia per te.** Il titolare di Te La Do Io, al prossimo accesso, legge «Per approvare il tuo negozio ci manca la partita IVA e i dati di chi firma» e li scrive in una pagina sola. Il tuo avviso dice «ora si può approvare» solo quando è vero.
+
+**Cosa devi fare tu.** Primo: unire la richiesta del sito, se ti va bene. Non servono migrazioni. Secondo: rispondere a tre scelte, bastano le sigle. A1: la vetrina si compila da sola con orari, telefono e posizione che la scheda dell'agente ha già trovato (consiglio sì, in una sessione a parte col suo preventivo). A2: un negozio si vede sul marketplace solo con almeno un prodotto e gli orari (consiglio sì). A4: gli abbonamenti di SDG fuori dalle liste della home per i clienti (consiglio sì).
+
+**Cosa non ho verificato.** Non l'ho visto in un browser vero: le pagine le hanno montate le prove con profili finti. L'ordine vero sul sito non l'ho fatto, per non scrivere un ordine finto nel database.
+
+Cosa cambia: il titolare entrato dal link sa cosa scrivere per essere approvato, e tu sai quando puoi approvarlo.
+Se va bene: con A1 parte la sessione della vetrina che si compila da sola; con A2 e A4 due riparazioni piccole sul sito.
+
+Dettagli: richiesta del sito https://github.com/NicolaeRotaru/mycity/pull/408 · referto `consegne/audit/2026-12-02-percorso-intero.md` · storia in DECISIONI 2026-12-02 16:30.
+
+---
+
+### 🔴 #280 — Cancella la palestra, il database di prova acceso dal 7 novembre · ⏳ accodata 2026-12-02 16:30 · @ad
+
+**In parole semplici.** La palestra è la copia del sito per le prove, con dati finti. Il suo database esiste dal 7/11 e costa circa 0,32 $ al giorno: finora circa 8 $. È fermo a 178 migrazioni su 291, e da questa sessione non si raggiunge. Così com'è non serve a niente.
+
+**Cosa cambia per te.** La spesa si ferma. Per il giro con l'ordine vero la rifarei apposta, al passo col codice di oggi, solo quando la vuoi.
+
+**Cosa devi fare tu.** Scrivi «ok 280» e la cancello io dal pannello del database. Oppure scrivi «tienila» se la vuoi usare a breve.
+
+**Cosa non ho verificato.** Non ho guardato se il progetto Vercel della palestra ha altre spese: di solito un'anteprima non ne ha.
+
+Cosa cambia: smette la spesa di circa 0,32 $ al giorno sulla fattura di Supabase.
+Se va bene: tolgo anche la riga «Alla fine, con Nicola: cancellare il ramo del database di prova» dal lavoro aperto.
+
+Dettagli: ramo Supabase `palestra` del progetto Mycity (`yilfozxodylguhcjdqvy`), carta 232 firmata il 7/11 («la copia del database si cancella appena le prove sono finite»). Cancellarlo è irreversibile: i dati finti si perdono, il codice no.
+
+---
+
+### 🔴 #279 — Archivia il negozio di prova «PROVA - Raquel Cafè», che i clienti vedono · ⏳ accodata 2026-12-02 16:30 · @ad
+
+**In parole semplici.** Fra i 3 negozi che vede un cliente c'è «PROVA - Raquel Cafè». È il negozio della prova del 28/11: è approvato, non ha prodotti e dice «Chiuso ora» a ogni ora.
+
+**Cosa cambia per te.** Il cliente vede solo i negozi veri: Pane Quotidiano e SDG Agenzia. Non si cancella niente: il negozio si sospende e si riattiva quando vuoi.
+
+**Cosa devi fare tu.** In Admin → Utenti trovi «PROVA - Raquel Cafè» e premi «Sospendi». Oppure scrivi «ok 279» e lo sospendo io dal pannello di amministrazione.
+
+**Cosa non ho verificato.** Non so se il sito di prova del Raquel Cafè, nato dall'abbonamento di prova, serve ancora a qualcuno per le prove dei siti dei clienti.
+
+Cosa cambia: «PROVA - Raquel Cafè» sparisce dalla vetrina e dalla ricerca dei clienti; i suoi dati restano.
+Se va bene: nella vetrina restano solo i negozi veri, finché non arriva il prossimo approvato.
+
+Dettagli: profilo seller approvato il 28/11, 0 prodotti, `store_hours` vuoto, abbonamento Business di prova in `abbonamenti_servizi`. Letto in sola lettura il 2/12 alle 15:10.
+
+---
+
 ### 🔴 #278 — Dai ai siti dei clienti il loro indirizzo nome.vercel.app · ⏳ accodata 2026-11-29 15:55 · @ad
 
 **In parole semplici.** Hai scelto alle 15:10 che ogni cliente abbia un indirizzo tutto suo, per esempio raquel-cafe.vercel.app. Il codice è pronto e collaudato da due collaudatori diversi: tutti e due dicono che regge. Quando il sito di un cliente è pronto, il marketplace aggiunge il suo indirizzo al progetto su Vercel. A quell'indirizzo si vede solo il sito del cliente, e Google lo può mostrare. In più un lavoro automatico ogni 10 minuti raccoglie i siti finiti: prima andavano online solo quando aprivi «Ordini di SDG».
