@@ -65,14 +65,15 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 - La regia è a 224 mila token, vicino ai 250 mila: l'onda 2 la porta una regia nuova (`PASSAGGIO-1.md`).
 - La PR in bozza è la #1181, con base ccr-318f2b74-kzl42w: l'ha aperta alle 00:27 la sessione che segue la radiografia.
 
-## Onda 2: stato adesso (3/12 00:27)
-- Regia nuova session_01R8112KfuR38fZ6EFqPi4Ve («Regia ricerca completa seconda»), aperta da session_01R8112KPe7SVAxXo41DnPTp.
-  Fermate, domande ed esito vanno lì con send_message (00:21: Nicola le ha affidato la radiografia, l'AD ha confermato).
-- Passo 1 fatto: quota `allowed`, `isUsingOverage false` (seven_day). Passo 2 fatto: sito collegato a 81ae0ca93700…, lo stesso.
-- Passo 3 fatto: partenza dell'onda 2 = 82fbac688d2b4fa1bc6d0104e4010e2a88ff1f4c (ultimo commit su `trovati.txt`).
-- In attesa: la percentuale della quota letta da Nicola. Fino ad allora S04, S04b, S05, S06, S06b e S07 restano chiuse.
+## La regia dell'onda 2, alle 00:27 del 3/12
+- La regia nuova è session_01R8112KfuR38fZ6EFqPi4Ve. L'ha aperta session_01R8112KPe7SVAxXo41DnPTp.
+- Fermate, domande ed esito vanno a quella sessione con send_message. Alle 00:21 Nicola le ha affidato la radiografia.
+- Passo 1 fatto. La quota è `allowed` e `isUsingOverage` è false.
+- Passo 2 fatto. Il sito è collegato al commit 81ae0ca93700…, lo stesso dell'onda 1.
+- Passo 3 fatto. L'onda 2 parte da 82fbac688d2b4fa1bc6d0104e4010e2a88ff1f4c, l'ultimo commit su `trovati.txt`.
 
 ## Il prossimo passo
-1. Con la percentuale: preventivo atteso circa 265 $ (PASSAGGIO-1). Se la settimana non lo regge, ci si ferma e si chiede.
-2. Apri le sei sessioni (passo 4 del passaggio), scrivi `sessioni.json`, poi la sorveglianza muta (passo 5).
-3. S01, S02 e S03 si archiviano dopo il controllore finale.
+1. Si confronta il preventivo atteso, circa 265 $, con la settimana rimasta. Se non lo regge, ci si ferma.
+2. Si aprono le sei sessioni, come dice il passo 4 del passaggio. I loro dati vanno in `sessioni.json`.
+3. Si accende la sorveglianza muta, come dice il passo 5 del passaggio.
+4. S01, S02 e S03 si archiviano dopo il controllore finale.
