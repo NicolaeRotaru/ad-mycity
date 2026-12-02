@@ -19,6 +19,9 @@ riparazione, quindi prima si rilegge il già trovato (regola 1 della skill), poi
   rifiutato di nuovo il prompt «/effort ultracode» (nessuna parola prima della barra). Le chiusure gravi di S01 restano
   col verificatore indipendente del LEGGIMI, e il CF le ricontrolla con le mutazioni.
 - 14:44 primo push di tutte e tre, `sorveglia` senza rossi; segnali visti in `rossi-noti.txt`. PR in bozza: #1172.
+- 14:53 S01c finita (99eb3cf), guardia e referto verdi: 33 minori, 20 vere · 8 cambiate · 3 non verificabili ·
+  2 chiuse; 0 nuovi; 7,77 $. Due voci pubbliche sono falle: dettagli solo nella chat di S01c
+  (session_01R8112P24h24ufYX3DHbBfk), da rendere riservate con `applica` → `da-riservare.txt`.
 - Prossimo: `sorveglia --onda 1 --attendi` in sottofondo; a fine onda referti, `doppioni`, fermata 2 all'AD.
 
 ## Le scelte di Nicola
