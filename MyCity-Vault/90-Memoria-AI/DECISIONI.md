@@ -2188,3 +2188,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Memoria:** ad-mycity#1167, #1171, #1173, #1176 e #1177 erano tutte in conflitto con main. Riunite in una richiesta sola. Due sessioni avevano dato i numeri 279 e 280 a carte diverse: restano alle carte dei prezzi, nate prima, e quelle del percorso del negozio diventano 282 e 283. Le carte 203, 277, 279 e 280 dicevano «FATTO» ma avevano ancora l'icona rossa: chiuse e archiviate. Così la coda torna sotto il tetto di 200.000 caratteri del controllo di leggibilità.
 - **Nuova carta #284:** la chiave anti-robot vera di Cloudflare. La #406 la nominava, ma nessuno l'aveva scritta nella coda.
 - **Colore:** 🔴 l'unione del sito va in produzione, firmata da Nicola con la richiesta del 29/11 che ora ha ripetuto. 🟡 la memoria.
+## 2026-12-03 00:28 — Nicola: la radiografia passa alla sessione «Radiografia completa e deleghe», e «si» alla seconda onda
+- **Cosa:** alle 00:19 Nicola ha chiesto di collegarsi alla «Radiografia completa» e a tutte le sessioni sotto di lei, e di dire che la radiografia la segue questa sessione. Avvisate sei sessioni, tutte hanno risposto «ricevuto». L'AD «regola per spiegare» tiene solo quel lavoro.
+- **La seconda onda:** alle 00:28 Nicola ha risposto «si». Sei sessioni di ricerca, stimate 229 $ dal programma e circa 265 $ con le misure della prima onda, circa 9 punti della settimana. Aperta la «Regia ricerca completa seconda» (`session_01R8112KfuR38fZ6EFqPi4Ve`). Le sei sessioni partono solo con la percentuale della quota letta in app (regola ㉗).
+- **La prima onda:** 4 gravi nuovi verificati, nessun bloccante, 77,90 $ contro 63 attesi e 120 di tetto. Bozza ad-mycity#1181.
+- **Aperto:** tre domande a Nicola (rimborso in contanti, documento fiscale delle spese di consegna, canone da 50 euro della sola vetrina).
+- **Colore:** 🟡 spesa sotto firma di Nicola, nessuna scrittura sul sito o sul mondo vero.
