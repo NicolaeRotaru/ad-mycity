@@ -38,6 +38,8 @@ riparazione, quindi prima si rilegge il già trovato (regola 1 della skill), poi
 
 ## Il prossimo passo (dopo il via)
 1. L'AD apre la regista (`create_session`, `outcome_branch` = `ccr-318f2b74-kzl42w`, effort xhigh, auto).
+   La regista, per prima cosa: `node cervello/collega-marketplace.mjs`, poi
+   `git -C marketplace fetch --unshallow origin main`; il commit `bcd636be…` deve esserci (`git -C marketplace cat-file -e bcd636be860da38bb10f7a03e45552a1ad4344b1`).
 2. La regista: `schede --cartella $C --ramo ccr-318f2b74-kzl42w --regista <suo id>`, poi `copertura-prima` e
    `segnaposti` verdi, commit e push: quello è `SHA_REGISTA`.
 3. Le tre cercatrici, rami `ccr-318f2b74-kzl42w-s01`, `-s01b`, `-s01c`; id e ore in `sessioni.json`.
