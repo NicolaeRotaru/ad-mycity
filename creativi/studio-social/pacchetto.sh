@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Il pacchetto da pubblicare: stessi contenuti, file più leggeri (Instagram e TikTok ricomprimono comunque).
+# Reel e storie 1080×1920 H.264 CRF 24 · slide e post JPEG di qualità alta · testi.md accanto.
+# Uso: bash pacchetto.sh <giorno-da> <giorno-a>   → output/pacchetto/<marchio>/<giorno>/<id>/
+set -euo pipefail
+cd "$(dirname "$0")"
+DA=$1; A=$2
+for d in output/mycity/*/*/ output/sdg/*/*/; do
+  g=$(basename "$(dirname "$d")"); [[ "$g" < "$DA" || "$g" > "$A" ]] && continue
+  rel=${d#output/}; dst="output/pacchetto/$rel"; mkdir -p "$dst"
+  cp "$d/testi.md" "$dst/"
+  for f in reel.mp4 storia.mp4; do
+    [ -f "$d/$f" ] && ffmpeg -y -loglevel error -i "$d/$f" -c:v libx264 -crf 24 -preset medium -profile:v high -pix_fmt yuv420p -c:a copy -movflags +faststart "$dst/$f"
+  done
+  for f in copertina.jpg storia.jpg; do [ -f "$d/$f" ] && cp "$d/$f" "$dst/"; done
+  for f in "$d"/slide-*.png "$d"/post.png; do
+    [ -f "$f" ] && ffmpeg -y -loglevel error -i "$f" -q:v 2 "$dst/$(basename "${f%.png}").jpg"
+  done
+done
+du -sh output/pacchetto
