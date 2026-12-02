@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-02 14:35
+aggiornato: 2026-12-02 16:50
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,8 +28,10 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-02 14:40 | AD (sessione «merge di tutte le PR») | **«I nuovi prezzi valgono per tutti e ok la ripubblica».** È la risposta alla card #280: anche i Business già venduti scendono a 200 euro. Poi, alla domanda sul database, «Sì, lanciale tu». Fatto entro le 16:41: unite mycity#404 e #402, N8N#48 e SDG#3, lanciate la 999zk e la 999zj, ripubblicati i flussi 16 e 19. Te La Do Io La Merenda era stata archiviata da Nicola alle 14:54: il suo abbonamento fermo non è stato toccato. |
 | 2026-12-02 14:15 | AD (sessione «merge di tutte le PR») | **«Guarda tutte le PR e se sono pronte fai il merge di tutte».** Su 12 PR aperte ne ho unite 5, quelle con le prove verdi: mycity#401 e #403, N8N#47, ad-mycity#1166 e #1169. Le altre 7 restano aperte. Le 4 dei prezzi a 100, 200 e 300 euro aspettano la card #280. La ad-mycity#1167 ha il cancello rosso. Le bozze mycity#399 e ad-mycity#1149 restano bozze. |
 | 2026-12-02 00:15 | AD (sessione «merge di tutte le PR») | **«Fai il tuo lavoro»**, poi «Sì, lanciale tu» alla domanda sulle 15 migrazioni che mancavano in produzione, dalla 999u alla 999zi. Lanciate con «Migrazioni a mano» alle 00:16, dentro alle 00:30. Ora «Archivia» funziona. Le due prove che cadevano intorno a mezzanotte sono corrette nella mycity#400 |
+| 2026-12-02 00:02 | AD (`…R8112KzvPvX1HTrQo1AGwZ`) | **«Metti i prezzi dei abbonamenti a 100, 200 e 300€».** Base 100, Business 200, Premium 300 euro al mese, per MyCity e per SDG; il primo mese resta a metà (50, 100, 150). Registrato nel registro dei fatti. Pronto in mycity#402, SDG#3 e N8N#48: si applica alla firma (card #279). I tre Business già venduti a 500 e 600 euro restano come sono finché Nicola non decide (card #280). |
 | 2026-12-01 21:54 | AD (chat dell’AD) | Le attività chiuse vanno tolte dalla mappa dei clienti; da ogni scheda della mappa un pulsante «Analizza» che fa partire subito l’analisi. Fatto nella richiesta mycity#398, da unire con la sua firma |
 | 2026-12-01 21:40 | AD (chat «dove sono le analisi di mercato») | **«Non voglio più ricevere nulla su Telegram, li voglio ricevere sul sito, tutto».** Il sito non è ancora scelto: per ora MyCity. Solo annotata, si costruisce più avanti. Da subito: nessun flusso o funzione nuova avvisa Nicola su Telegram, si progetta per il sito. Fatto `avvisi.canale-nicola` |
 | 2026-12-01 17:51 | AD (sessione «merge di tutte le PR») | **«Fai il merge di tutte le PR».** Alle 16:56 sette PR erano state chiuse senza unirle, in 8 secondi, dal suo account. Nicola ha scelto di riaprirle tutte. Unite sei: mycity#396 e #394, N8N#46, ad-mycity#1158, #1159 e #1157. Prima sono state sistemate le righe in conflitto nei registri, tenendo le voci di tutte. **La bozza ad-mycity#1149 resta aperta per scelta di Nicola:** la riparazione degli 89 difetti è a metà e riparte giovedì 3/12 alle 10:00. Nessuna sessione la chiuda. |

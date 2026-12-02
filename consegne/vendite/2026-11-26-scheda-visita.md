@@ -24,7 +24,7 @@ Per esempio: se il titolare dice «costa troppo», la risposta è «sono 10 € 
 Possiamo spiegare il servizio e iscrivere i titolari già oggi. C'erano tre cose che potevano fare brutta figura davanti al titolare. Una è chiusa, due restano.
 
 - **La percentuale sulle vendite: chiusa il 26/11 verso le 14:15.** Nicola, tramite la sessione dei consensi: «il 10% resta, ma resta solamente sui prodotti venduti tramite il sito, perché c'è la delivery che bisogna pagarla». Chi ha l'abbonamento paga il canone più il 10% sui prodotti venduti dal sito. La scheda adesso dice così. Il 10% sui servizi prenotati dal sito è ancora da decidere, e la scheda non ne parla.
-- **Chi vuole solo la vetrina.** Oggi un'attività nuova esce dalla prova solo se paga un abbonamento, cioè almeno 300 € al mese. La vetrina da sola non ha ancora un prezzo: Nicola il 24/11 ha detto che cambia, ma non quanto. La scheda dice «la richiamiamo appena c'è».
+- **Chi vuole solo la vetrina.** Oggi un'attività nuova esce dalla prova solo se paga un abbonamento, cioè almeno 100 € al mese (prezzi del 02/12/2026). La vetrina da sola non ha ancora un prezzo: Nicola il 24/11 ha detto che cambia, ma non quanto. La scheda dice «la richiamiamo appena c'è».
 - **Le consegne.** Nel sito c'è 1 fattorino iscritto e 0 approvati. Un ordine con consegna resta fermo, com'è successo il 13/11.
 
 ## Cosa devi fare
