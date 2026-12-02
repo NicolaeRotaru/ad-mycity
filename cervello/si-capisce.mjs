@@ -600,7 +600,11 @@ export function ripetizioniInterne(testo) {
   // insiemi di almeno 3 parole piene devono avere per forza 3 parole piene in comune (0,85 × 3 =
   // 2,55, e le parole non si contano a metà). Quindi confronto solo le frasi che condividono almeno
   // tre parole piene: quelle che scarto non avrebbero potuto superare la soglia comunque.
-  const { elenco, voceInFondo } = frasiColFondo(senzaCodice(righe));
+  // Le etichette in grassetto chiuse dal punto («**Quanto pesa ogni passo.**», «**Fatto.**») sono titoli:
+  // da quando chiudono la frase (2/12) si leggevano come frasi a sé, e un titolo che annuncia il paragrafo
+  // sembrava il suo doppione. Il collaudo del 2/12 ne ha contate 426 su 768 segnalazioni nuove.
+  const senzaEtichette = senzaCodice(righe).map((r) => r.replace(/^(\s*(?:[-*+]\s+|\d{1,3}[.)]\s+)?)\*\*[^*\n]*[.?!:]\s*\*\*/, "$1"));
+  const { elenco, voceInFondo } = frasiColFondo(senzaEtichette);
   const insiemi = elenco.map(paroleP1ene);
   const doveCompare = new Map(); // parola piena → le frasi che la contengono
   insiemi.forEach((s, i) => {
@@ -764,11 +768,14 @@ export function inizioAppendice(righe = []) {
 export function voci(righe = []) {
   const fuori = [];
   let cur = null;
+  // Il frontmatter in testa non è una voce: sono metadati, non una spiegazione.
+  const daQui = String(righe[0] ?? "").trim() === "---" ? righe.findIndex((r, i) => i > 0 && String(r).trim() === "---") + 1 : 0;
   const chiudi = () => {
     if (cur) fuori.push(cur);
     cur = null;
   };
   righe.forEach((r, i) => {
+    if (i < daQui) return;
     if (!r.trim() || TITOLO_MD.test(r) || /^\s*\|/.test(r) || /^\s*([-*_])(\s*\1){2,}\s*$/.test(r)) return chiudi();
     if (VOCE_DI_ELENCO.test(r) || /^\s*\*\*/.test(r)) {
       chiudi();
@@ -806,11 +813,31 @@ export function vociTroppoPiene(righe = []) {
 }
 
 /** Le parole che dicono che una voce chiede a Nicola di scegliere. */
-const SPIA_DI_DECISIONE = /\?|\bscegli\w*|\bdecid\w*|\brispondi\b|\bpreferisci\b|ti consiglio|\bpropongo\b|\bo no\b/i;
-/** La risposta pronta da copiare: «Rispondi "sì" oppure "no"», «una frase basta, per esempio: «…»». */
-const RISPOSTA_PRONTA = /(rispond\w*|scrivi\w*|basta|per esempio)[^«\n]{0,60}«[^»\n]{1,80}»/i;
-/** Le righe del punto che chiudono «Tocca a te». */
-const ETICHETTA_DEL_PUNTO = (nome) => new RegExp(`^\\s*(?:[-*+]\\s+)?(?:\\*\\*)?\\s*${nome}\\b`, "i");
+/**
+ * Le parole che dicono che una voce chiede a Nicola di SCEGLIERE (non di fare).
+ *
+ * Collaudo del 2/12, bocciatura D3: «rispondi al messaggio del fornaio» e «Non trovi il menu?» sono
+ * azioni, non scelte. Un «rispondi» da solo o un «?» in mezzo non bastano: conta un «?» alla fine
+ * della PRIMA frase, oppure una parola di scelta. D7: «una decisione sui rider» sfuggiva, perché
+ * `decid\w*` non prende «decisione».
+ */
+const PAROLE_DI_SCELTA = /\bvuoi che\b|\bse vuoi\b|\bpreferisci\b|\bscegli\w*|\bscelt[ae]\b|\bdecid\w*|\bdecision[ei]\b|ti consiglio|\bpropongo\b|\bo no\b|\boppure no\b|\bfirmar\w*|\bscartar\w*/i;
+const primaFrase = (t) => String(t).replace(/\*\*/g, "").split(/(?<=[.!?])\s+/)[0] || "";
+/** «Niente», «nulla», «nessuna»: la riga che dice che non c'è niente da fare non è una scelta (D2). */
+const NIENTE = /^\s*(?:\*\*)?\s*(niente|nulla|nessun[ao]?)\b/i;
+// Le parole di scelta dentro le virgolette sono un titolo citato («leggi «Un'osservazione importante da
+// decidere»»), non la scelta: citare non è usare, come per i sottintesi.
+const senzaCitazioni = (t) => String(t).replace(/[«"“][^«»"“”\n]{0,120}[»"”]/g, " ");
+const eUnaScelta = (v) => {
+  const t = senzaCitazioni(v.testo);
+  return !NIENTE.test(t) && ((v.apertura && /\?\s*$/.test(v.apertura)) || /\?\s*$/.test(primaFrase(t)) || PAROLE_DI_SCELTA.test(t));
+};
+/** La risposta pronta da copiare, fra virgolette basse o dritte: «Rispondi «sì» oppure «no»», «per esempio: "…"». */
+const RISPOSTA_PRONTA = /(rispond\w*|scrivi\w*|basta|per esempio)[^«"“\n]{0,60}[«"“][^»"”\n]{1,80}[»"”]/i;
+/** Un'etichetta del punto in grassetto («**Quando vuoi.**») o semplice («- Quando vuoi:»). */
+const ETICHETTA_IN_GRASSETTO = (nome) => new RegExp(`^\\s*(?:[-*+]\\s+)?\\*\\*\\s*${nome}\\b`, "i");
+const ETICHETTA_SEMPLICE = (nome) => new RegExp(`^(?:[-*+]\\s+)?${nome}\\s*[.:]`, "i");
+const NUMERATA = /^\s*(?:\d{1,3}[.)]\s+\*\*|\*\*\s*\d{1,3}[.)])/;
 
 /**
  * OGNI DECISIONE È UNA DOMANDA, CON LA RISPOSTA PRONTA. Dentro «Tocca a te», ogni voce che chiede a
@@ -825,29 +852,38 @@ export function decisioniSenzaRisposta(righe = []) {
   const punto = rigaDelPunto(righe);
   if (!punto) return [];
   let da = -1;
-  for (let i = punto.inizio + 1; i < punto.fine; i++) if (ETICHETTA_DEL_PUNTO("tocca a te").test(righe[i])) { da = i; break; }
-  if (da === -1) return [];
-  let a = punto.fine;
-  for (let i = da + 1; i < punto.fine; i++) {
-    if (["quando vuoi", "costo", "fatto", "in corso"].some((n) => ETICHETTA_DEL_PUNTO(n).test(righe[i]))) { a = i; break; }
+  for (let i = punto.inizio + 1; i < punto.fine; i++) {
+    if (ETICHETTA_IN_GRASSETTO("tocca a te").test(righe[i]) || ETICHETTA_SEMPLICE("tocca a te").test(righe[i].trim())) { da = i; break; }
   }
+  if (da === -1) return [];
   // Le voci: quello che segue l'etichetta sulla sua riga, poi ogni riga che apre in grassetto. Le righe
   // senza grassetto stanno dentro la voce di sopra; se sopra non c'è una voce, sono una voce loro.
   const elenco = [];
   const resto = righe[da].replace(/^\s*(?:[-*+]\s+)?(?:\*\*)?\s*tocca a te\s*[.:]?\s*(?:\*\*)?\s*[.:]?/i, "").trim();
-  if (resto) elenco.push({ riga: da + 1, testo: resto, apertura: null, numerata: false });
-  let cur = null;
-  for (let i = da + 1; i < a; i++) {
+  if (resto) {
+    // D1: «- **Tocca a te:** **Vuoi che chiuda le sessioni?** … Rispondi «sì»». La domanda può stare
+    // sulla stessa riga dell'etichetta, ed è la forma canonica della Regola 3-ter.
+    const m = APERTURA_IN_GRASSETTO.exec(resto);
+    elenco.push({ riga: da + 1, testo: resto, apertura: m ? m[1].trim() : null, numerata: m ? NUMERATA.test(resto) : false });
+  }
+  let cur = elenco[0] && elenco[0].apertura ? elenco[0] : null;
+  for (let i = da + 1; i < punto.fine; i++) {
     const r = righe[i];
     if (!r.trim()) continue;
+    // Dove finisce «Tocca a te». D4: «- Costo: circa 92 $» DENTRO una scelta è una sua voce, non la
+    // riga Costo del punto. Un'etichetta semplice chiude solo se non c'è una scelta aperta; quella in
+    // grassetto chiude sempre.
+    const nomi = ["quando vuoi", "costo", "fatto", "in corso"];
+    if (nomi.some((n) => ETICHETTA_IN_GRASSETTO(n).test(r))) break;
+    if (!cur && nomi.some((n) => ETICHETTA_SEMPLICE(n).test(r.trim()))) break;
     const m = APERTURA_IN_GRASSETTO.exec(r);
     if (m) {
-      cur = { riga: i + 1, testo: r, apertura: m[1].trim(), numerata: /^\s*(?:\d{1,3}[.)]\s+\*\*|\*\*\s*\d{1,3}[.)])/.test(r) };
+      cur = { riga: i + 1, testo: r, apertura: m[1].trim(), numerata: NUMERATA.test(r) };
       elenco.push(cur);
     } else if (cur) cur.testo += "\n" + r;
     else elenco.push({ riga: i + 1, testo: r, apertura: null, numerata: VOCE_DI_ELENCO.test(r) && /^\s*\d/.test(r) });
   }
-  const decisioni = elenco.filter((v) => SPIA_DI_DECISIONE.test(v.testo));
+  const decisioni = elenco.filter(eUnaScelta);
   const fuori = [];
   for (const d of decisioni) {
     const manca = [];
@@ -861,21 +897,46 @@ export function decisioniSenzaRisposta(righe = []) {
 
 /** Un importo in soldi, all'italiana: «1.457 $», «4,40 €», «81 dollari». */
 const IMPORTO = /(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?\s*(?:\$|€|euro\b|dollari\b)/gi;
-// «spesa» da sola no: qui vuol dire anche la spesa del negozio, cioè la merce.
-const SPIA_SPESA = /(\bspeso\b|\bcostat[oaie]\b|costo finale|costo vero|spesa finale|spesa vera)/i;
-const SPIA_PREVISTO = /(ti avevo detto|previst\w*|preventiv\w*|stima\w*|stimat\w*|massimo|tetto)/i;
+// «spesa» da sola no: qui vuol dire anche la spesa del negozio, cioè la merce. «Costo» sì (D6: la riga
+// «- **Costo:** 81 $, il preventivo era 55 $» del punto).
+const SPIA_SPESA = /\bspeso\b|\bcostat[oaie]\b|\bcosto\b|spesa finale|spesa vera/gi;
+const SPIA_PREVISTO = /ti avevo detto|\bprevist\w*|\bpreventiv\w*|\bstima\w*|\bstimat\w*|\bmassimo\b|\btetto\b/gi;
+/** Una stima del lavoro DOPO non è il metro di quello già fatto (D5: «il prossimo pezzo è stimato 55 $»). */
+const FUTURO = /\bprossim\w*|\bcoster[àa]\b|\bsar[àa]\b|\bservir[àa]\b|\bdopo\b|\bseconda parte\b/i;
 const SBAGLIO_DETTO = /(sbagliat\w*|ho sbagliato|errore|stimato male)/i;
+
+/** La frase che contiene la posizione `i`: [inizio, fine). */
+function frasaDi(testo, i) {
+  let a = 0;
+  for (const m of testo.slice(0, i).matchAll(/[.!?](?=\s)/g)) a = m.index + 1;
+  const dopo = testo.slice(i).search(/[.!?](\s|$)/);
+  return [a, dopo === -1 ? testo.length : i + dopo + 1];
+}
+
 /**
- * L'importo che appartiene a una parola-spia: il primo entro 80 caratteri dopo, oppure, se dopo non c'è,
- * l'ultimo entro 40 caratteri prima («costato 81 $ invece dei 55 $ stimati»: 55 sta prima di «stimati»).
+ * L'importo che appartiene a una parola-spia, DENTRO la sua frase: il primo dopo la parola, oppure
+ * l'ultimo prima («costato 81 $ invece dei 55 $ stimati»: 55 sta prima di «stimati»). La frase è il
+ * confine giusto: D5 prendeva la stima del pezzo dopo, scritta nella frase dopo.
  */
-function importoDi(testo, da, finePrima) {
+function importoDi(testo, da) {
+  const [a, b] = frasaDi(testo, da);
   const valore = (m) => Number(m[1].replace(/\./g, "") + (m[2] ? `.${m[2]}` : ""));
-  const tutti = [...testo.matchAll(IMPORTO)];
-  const dopo = tutti.find((m) => m.index >= da);
-  if (dopo && dopo.index - da <= 80) return valore(dopo);
-  const prima = tutti.filter((m) => m.index + m[0].length <= da && da - (m.index + m[0].length) <= 40 && m.index < finePrima).pop();
+  const nella = [...testo.matchAll(IMPORTO)].filter((m) => m.index >= a && m.index < b);
+  const dopo = nella.find((m) => m.index >= da);
+  if (dopo) return valore(dopo);
+  const prima = nella.filter((m) => m.index < da).pop();
   return prima ? valore(prima) : null;
+}
+
+/** Il primo importo che una famiglia di parole-spia si porta dietro, saltando le frasi sul futuro. */
+function primoImporto(testo, spia) {
+  for (const m of testo.matchAll(spia)) {
+    const [a, b] = frasaDi(testo, m.index);
+    if (FUTURO.test(testo.slice(a, b))) continue;
+    const v = importoDi(testo, m.index);
+    if (v != null) return v;
+  }
+  return null;
 }
 
 /**
@@ -888,12 +949,9 @@ export function sbagliNonDetti(righe = []) {
   for (const v of voci(righe)) {
     // CITARE NON È USARE, come per i sottintesi: «è costata 81 $ invece dei 55 $ stimati» fra virgolette è
     // un esempio di cosa non scrivere, non una spesa. Trovato sul primo messaggio scritto con questa misura.
-    const t = v.testo.replace(/«[^«»\n]{0,160}»/g, " ");
-    const s = SPIA_SPESA.exec(t);
-    const p = SPIA_PREVISTO.exec(t);
-    if (!s || !p) continue;
-    const speso = importoDi(t, s.index, Infinity);
-    const previsto = importoDi(t, p.index, Infinity);
+    const t = v.testo.replace(/«[^«»\n]{0,160}»/g, " ").replace(/\*\*/g, "");
+    const speso = primoImporto(t, SPIA_SPESA);
+    const previsto = primoImporto(t, SPIA_PREVISTO);
     if (speso == null || previsto == null || !(speso > previsto)) continue;
     if (SBAGLIO_DETTO.test(t) && /perch[eé]/i.test(t)) continue;
     fuori.push({ riga: v.riga, speso, previsto, frase: inizioDi(t) });

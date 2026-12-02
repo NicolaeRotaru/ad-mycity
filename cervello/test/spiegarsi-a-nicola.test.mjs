@@ -186,3 +186,62 @@ test("lo sforamento scritto all'italiana, con la stima dopo l'importo, si vede l
 test("uno sforamento citato fra virgolette è un esempio, non una spesa", () => {
   assert.equal(sbagliNonDetti(["- Prima passava una frase come «è costata 81 $ invece dei 55 $ stimati». Adesso viene fermata."]).length, 0);
 });
+
+// ── La bocciatura del collaudo del 2/12 (D1-D7): i messaggi esatti del collaudatore ────────────────
+
+const conTocca = (riga, altre = []) => messaggio({ tocca: [riga, ...altre] }).split("\n");
+
+test("D1: la domanda in grassetto sulla riga dell'etichetta vale (forma della Regola 3-ter)", () => {
+  assert.deepEqual(decisioniSenzaRisposta(conTocca("- **Tocca a te:** **Vuoi che chiuda le tre sessioni finite?** Hanno finito e si riaprono se servono. Rispondi «sì» oppure «no».")), []);
+});
+
+test("D2: «niente» non è una scelta, anche se poi nomina decidere, scegliere o preferire", () => {
+  for (const r of [
+    "- **Tocca a te:** niente da decidere stasera.",
+    "- **Tocca a te:** niente da scegliere, ho fatto tutto io.",
+    "- **Tocca a te:** niente. Se preferisci rivederla prima, la richiesta è la #1180.",
+  ]) assert.deepEqual(decisioniSenzaRisposta(conTocca(r)), [], r);
+});
+
+test("D3: un'azione da fare non è una scelta, nemmeno con «rispondi» o con un «?» in mezzo", () => {
+  for (const r of [
+    "- **Tocca a te:** rispondi al messaggio del fornaio su WhatsApp, il testo pronto è in consegne.",
+    "- **Tocca a te:** entra in Netsons e sistema le due caselle della posta. Non trovi il menu? È sotto «Gestione DNS».",
+  ]) assert.deepEqual(decisioniSenzaRisposta(conTocca(r)), [], r);
+});
+
+test("D4: «- Costo:» dentro una scelta è una sua voce, non chiude «Tocca a te»", () => {
+  const righe = conTocca("**Tocca a te.**", ["**Faccio partire la seconda onda?**", "- Costo: circa 92 $, con un limite di 120 $.", "- Rispondi «sì» oppure «no»."]);
+  assert.deepEqual(decisioniSenzaRisposta(righe), []);
+});
+
+test("D5: «come previsto» e la stima del pezzo dopo non sono uno sforamento", () => {
+  assert.equal(sbagliNonDetti(["- **Fatto:** la rilettura è costata 81 $, come previsto. Il prossimo pezzo è stimato 55 $."]).length, 0);
+  assert.equal(sbagliNonDetti(["- **Costo:** la rilettura è costata 95 $. Il prossimo pezzo è stimato 92 $."]).length, 0);
+});
+
+test("D6: lo sforamento con la stima dopo l'importo, o sulla riga Costo, si vede", () => {
+  for (const r of [
+    "- **Fatto:** ho speso 81 $ contro i 55 $ previsti.",
+    "- **Fatto:** la rilettura è costata 81 $ invece dei 55 $ stimati.",
+    "- **Costo:** 81 $, il preventivo era 55 $.",
+  ]) assert.equal(sbagliNonDetti([r]).length, 1, r);
+});
+
+test("D7: «una decisione sui rider» è una scelta senza domanda e senza risposta pronta", () => {
+  const d = decisioniSenzaRisposta(conTocca("- **Tocca a te:** una decisione sui rider, perché fra quattro giorni cambia la legge."));
+  assert.equal(d.length, 1);
+});
+
+test("la risposta pronta vale anche fra virgolette dritte", () => {
+  assert.deepEqual(decisioniSenzaRisposta(conTocca("**Tocca a te.**", ["**Chiudo le sessioni?**", '- Rispondi "sì" oppure "no".'])), []);
+});
+
+test("il frontmatter in testa non è una voce", () => {
+  const fm = ["---", "tipo: prova", "nota: una. due. tre. quattro. cinque. sei frasi corte qui dentro, tutte di quattro parole.", "---"];
+  assert.equal(vociTroppoPiene(fm).length, 0);
+});
+
+test("una parola di scelta dentro un titolo citato non fa della voce una scelta", () => {
+  assert.deepEqual(decisioniSenzaRisposta(conTocca("- **Tocca a te:** leggi «Un'osservazione importante da decidere» in fondo al referto.")), []);
+});
