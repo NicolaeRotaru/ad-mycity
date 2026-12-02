@@ -146,7 +146,10 @@
     // SDG parla quasi sempre di Google e di DIAGNOSI: se vincesse ogni grafica, le foto sparirebbero. Restano disegnati
     // solo prezzi, calendario delle feste e ricerca. Nelle storie vince sempre la foto (Nicola: foto nella maggior parte).
     const SPIEGANO = marchio === 'mycity' ? ['telefono', 'orologio', 'mappa'] : ['prezzi', 'calendario', 'ricerca'];
-    const vinceGrafica = !opts.preferisciFoto && SPIEGANO.includes(spiega) && !(marchio === 'mycity' && spiega === 'telefono' && !opts.schermate);
+    // l'orologio delle fasce e la mappa servono solo quando si parla davvero di consegne: «Ore 22» in una storia di Santa Lucia no
+    const parlaDiConsegne = /fasc|consegn|ordin|ritir|carrell|\bkm\b|raggio/i.test(testoScena || '');
+    const pertinente = marchio !== 'mycity' || spiega === 'telefono' || parlaDiConsegne;
+    const vinceGrafica = !opts.preferisciFoto && pertinente && SPIEGANO.includes(spiega) && !(marchio === 'mycity' && spiega === 'telefono' && !opts.schermate);
     // 0) un video AI vero (fotogrammi in video-ai/<id>/), se il generatore l'ha fatto: vince sulla foto
     if (idFoto && opts.video && opts.video[idFoto] && !vinceGrafica) {
       const vd = opts.video[idFoto];

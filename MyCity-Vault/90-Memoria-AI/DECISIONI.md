@@ -2099,3 +2099,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Spesa:** 65 foto della prima settimana per 1,60 $ del credito gratuito; la seconda settimana ne chiede 61, circa 1,40 $. Comprare crediti resta una scelta di Nicola.
 - **Collaudo indipendente** (qa-designer con la lente del direttore creativo): 10 pezzi su 56 fermati prima della coda, tra cui due errori di fatto davanti al pubblico. Il calendario di SDG era quello del 2027. La schermata del sito mostrava il profilo di sistema «SDG Agenzia» come negozio. Corretti tutti, nei testi e nel motore. Il carosello prezzi di SDG resta senza quantità finché Nicola non conferma cosa include ogni abbonamento.
 - **Regola nuova del motore:** le scene che spiegano (pagine vere del sito, orologio delle fasce, chat DIAGNOSI, prezzi, calendario) restano disegnate; la foto realistica va alle scene d'atmosfera e alle storie, che senza foto loro prendono quella del contenuto del giorno.
+
+
+## 2026-12-02 22:00 — Social: reel eroe virali con voce e musica vera; i video AI aspettano il credito (🟢 creare · 🔴 spesa)
+- **Chi l'ha chiesto:** Nicola: «impegnati ancora di più, fai cose che diventano veramente virali, fai video» e «non solo immagini».
+- **Cosa ho fatto:** il direttore creativo ha scritto 16 reel eroe (8 per marchio, al posto dei reel più deboli). Il motore li monta come scene parlate: voce ElevenLabs v3 (circa 1-2 centesimi a reel), sottotitoli parola per parola, musica vera ElevenLabs Music (tre brani: caldo, natalizio, energico), movimento animato dentro le foto (nebbia, neve, vapore, lucine). Gli 8 delle prime due settimane sono montati e sulle due pagine.
+- **Perché non ci sono ancora video AI veri:** Vercel risponde «Video generation requires a minimum balance of $10» su tutti i 7 modelli provati. Il generatore (`genera-video.mjs`) e il montaggio delle clip sono pronti e provati con una clip finta. Spesa da decidere: card #283.
+- **Credito:** 5 $ gratuiti spesi tutti in foto (191), musica (3 brani) e voci (8 reel); restano 0,14 $.
+- **Un difetto mio, corretto:** nel reel di Santa Lucia «Ore 22» faceva comparire l'orologio delle fasce di consegna. Ora l'orologio e la mappa compaiono solo quando la scena parla di consegne.
