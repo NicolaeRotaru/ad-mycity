@@ -2059,6 +2059,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Fatto:** richiesta NicolaeRotaru/mycity#398. «Chiusa per sempre» la segna anche un agente, se libera o sua: cambia la regola del 28/11 («esclusa la decide l’admin») solo per le chiusure definitive. L’attività resta nel database come «esclusa».
 - **Non fatto:** il controllo automatico delle 615 attività. Google Maps è a pagamento, OpenStreetMap è bloccato dalla rete di questo ambiente.
 - **Colore:** 🟡 la richiesta; 🔴 l’unione.
+
+## 2026-12-02 00:35 — Nicola: la pagina dell'agente nel menu principale
+- **Cosa:** «Ti avevo chiesto di mettere dentro l'account di chi ha aperto il link del venditore una nuova pagina dentro il menù principale». La voce stava solo nella tendina del computer, che sul telefono non c'è.
+- **Fatto:** doveva entrare in NicolaeRotaru/mycity#398, ma un'altra sessione l'ha unito alle 22:08, prima di questa parte: ora è in mycity#401. «Agente» al posto di «Cerca» nella barra in basso del telefono, in cima al pannello «Tu», e nella testata del computer.
+- **Colore:** 🟡 la richiesta; 🔴 l'unione.
 ## 2026-12-01 21:40 — Nicola: niente più Telegram, tutto sul sito (🔴, decisione di Nicola; solo annotata)
 - **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 21:40. Parole sue: «non voglio più ricevere nulla su Telegram, li voglio ricevere sul sito, tutto», «mi dà fastidio dover aprire Telegram ed è un casino».
 - **Cosa:** avvisi, briefing, schede, bozze e approvazioni devono arrivare a Nicola sul sito. Quale sito non è deciso: per ora MyCity, su cui si lavora ancora per un po'.
