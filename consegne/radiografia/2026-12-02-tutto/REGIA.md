@@ -45,13 +45,18 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 
 ## Stato adesso
 - 23:50 F0 fatto dall'AD: `prepara` e `preventivo` verdi. Schede e controlli li fa la regia.
-- 23:55 regia session_01R8112LAjG5haaZNvdizDgE (ramo radiografia-tutto-2026-12-02), quota `allowed`, niente overage.
+- 23:38 regia session_01R8112LAjG5haaZNvdizDgE (ramo radiografia-tutto-2026-12-02), quota `allowed`, niente overage.
   Schede scritte (18), `copertura-prima` e `segnaposti` verdi (serviva `collega-marketplace.mjs`: la copia mancava).
+- SHA_REGISTA = b3642f9b6fef3d21a9b265052653c10b47ca9648.
+- 23:39 aperte S01, S02, S03 senza ultracode (id in `sessioni.json`). Sorveglianza muta accesa.
+- PR in bozza: non verificata da qui (`gh api` negato alla regia); la apre o la controlla l'AD.
 
 ## Il prossimo passo (la regia)
-1. `get_session` senza id: scrivi qui il tuo id. Quota `allowed` e niente overage, altrimenti fermati.
-2. `node cervello/radiografia-sessioni.mjs schede --cartella consegne/radiografia/2026-12-02-tutto --ramo <il tuo ramo> --regista <il tuo id>`
-3. `copertura-prima` e `segnaposti` verdi, commit e push: lo SHA è `SHA_REGISTA`, scrivilo qui.
-4. Apri S01, S02, S03 (F1 della skill), senza ultracode, e scrivi `sessioni.json` con l'ora d'apertura.
-5. Sorveglianza muta. A fine onda: `doppioni`, FERMATA 2 all'AD (session_01R8112L31fJmucFZHCncKHk) con send_message,
-   col costo vero contro la soglia qui sopra. Non si apre l'onda 2 senza il «via la seconda» di Nicola.
+Fatti 1-4 (id, schede, controlli, aperture). Restano:
+1. Attesa in sottofondo: `node cervello/radiografia-sessioni.mjs sorveglia --cartella consegne/radiografia/2026-12-02-tutto --onda 1 --attendi`
+   (esce 1 = segnale nuovo: rilancia senza `--attendi`, correggi con send_message, annota in `rossi-noti.txt`;
+   esce 4 = battito: scrivi `stato-sessioni.json` con `cost_usd` delle figlie). Tetto onda 1: 120 $.
+2. A fine onda: referti con `git checkout origin/<ramo>-sNN -- consegne/radiografia/2026-12-02-tutto/referti/SNN.json`,
+   poi `doppioni`, commit e push, archivia le figlie verdi.
+3. FERMATA 2 all'AD (session_01R8112L31fJmucFZHCncKHk) con send_message, col costo vero contro la soglia qui sopra.
+   Non si apre l'onda 2 senza il «via la seconda» di Nicola.
