@@ -1,20 +1,578 @@
 {
   "sessione": "S06b",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 00:40",
+  "aggiornato": "2026-12-03 00:56",
   "finita": false,
-  "lotti": [],
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "components/ShareCartButton.tsx",
+      "components/StickyAddToCart.tsx",
+      "components/store-sections/HoursSection.tsx",
+      "components/store-sections/orari-schema.ts",
+      "components/store-sections/PromotionsSection.tsx",
+      "components/SearchBar.tsx",
+      "components/StoreProductExplorer.tsx",
+      "components/StoreLocationPicker.tsx",
+      "components/SupportChatModal.tsx",
+      "components/store-sections/useStorePageData.ts",
+      "components/store-sections/SectionContext.ts",
+      "components/store-sections/riepilogo-recensioni.ts",
+      "components/store-sections/FeaturedSection.tsx",
+      "components/store-sections/ProductGridSection.tsx",
+      "components/StoreFeaturedStrip.tsx",
+      "components/store-sections/CollectionSection.tsx",
+      "components/store-sections/SectionRenderer.tsx",
+      "components/RecentlyViewed.tsx",
+      "components/SimilarProducts.tsx",
+      "components/SponsoredCarousel.tsx",
+      "components/ServiceWorkerRegister.tsx",
+      "components/store-sections/ContactSection.tsx",
+      "components/StoreShowcase.tsx",
+      "components/store-sections/BannerSection.tsx",
+      "components/store-sections/RichTextSection.tsx",
+      "components/store-sections/VideoSection.tsx",
+      "components/SellerShoppingBanner.tsx",
+      "components/SbloccaScorrimentoAlCambioPagina.tsx",
+      "components/SimpleQR.tsx",
+      "lib/cart.ts",
+      "lib/cart-sync.ts",
+      "lib/bozza-checkout.ts",
+      "lib/delivery.ts",
+      "lib/geo.ts",
+      "lib/geocodifica.ts",
+      "lib/account/cambio-password.ts",
+      "lib/account/turno-della-cancellazione.ts",
+      "lib/account/archiviazione-motivi.ts",
+      "lib/account/piu-account.ts",
+      "lib/account-menu.ts",
+      "lib/assistenza/porta.ts",
+      "lib/banner-vetrina.ts",
+      "lib/griglia-prodotti.ts",
+      "lib/cms-page.ts",
+      "lib/cms.ts",
+      "components/WelcomeCreditBanner.tsx",
+      "components/Turnstile.tsx",
+      "components/VerifyCodeDialog.tsx",
+      "lib/ordini/riserve-abbandonate.ts",
+      "lib/ordini/risposta-ordini-cod.ts",
+      "lib/ordini/riuso-della-cassa-aperta.ts",
+      "lib/ordini/rivendica-il-codice-sconto.ts",
+      "lib/ordini/scadenza-accettazione.ts",
+      "lib/ordini/soldi-sulla-carta.ts",
+      "lib/ordini/tentativi-aperti-da-liberare.ts",
+      "lib/ordini/tentativo.ts",
+      "lib/ordini/termine-del-recesso.ts",
+      "lib/ordini/tetto-dei-contanti.ts",
+      "lib/ordini/tetto-ordini.ts",
+      "lib/ordini/un-altro-reso.ts",
+      "lib/ordini/valida-carrello.ts",
+      "lib/ordini/zona-di-consegna.ts",
+      "lib/posizione.ts",
+      "lib/preferiti/tocco-del-cuore.ts",
+      "lib/products/express.ts",
+      "lib/products/mycitySeller.ts",
+      "lib/products/nascondi.ts",
+      "lib/products/persistVariants.ts",
+      "lib/products/persistVariantsServer.ts",
+      "lib/promessa-consegna.ts",
+      "lib/quando-arriva.ts",
+      "lib/queries/promo-attive.ts",
+      "lib/queries/consegna-veloce-del-negozio.ts",
+      "lib/queries/cache-pubblica.ts",
+      "lib/queries/fasce-prodotti.ts",
+      "lib/queries/catalogo.ts",
+      "lib/queries/griglia-prodotti.ts",
+      "lib/products/variants.ts",
+      "lib/products/quantita-netta.ts",
+      "lib/queries/preferiti.ts",
+      "lib/queries/profili-pubblici.ts",
+      "lib/queries/negozio-dell-ordine.ts",
+      "lib/queries/controparte-della-chat.ts",
+      "lib/queries/cruscotto-oggi.ts",
+      "lib/queries/negozio-del-mese.ts",
+      "lib/queries/keys.ts",
+      "lib/queries/precarico.ts",
+      "lib/queries/metadati-vetrina.ts",
+      "lib/queries/categorie-piene.ts",
+      "lib/queries/categorie-pubbliche.ts",
+      "lib/queries/categorie-dei-negozi.ts",
+      "lib/products/qualityMarks.ts",
+      "lib/products/servizio.ts",
+      "lib/products/sdgSeller.ts",
+      "lib/products/visionShared.ts",
+      "lib/products/salva-dal-browser.ts",
+      "lib/products/uploadImages.ts",
+      "lib/store-hours.ts",
+      "lib/tempo-piacenza.ts",
+      "lib/tempo/giorno-locale.ts",
+      "lib/ritiro-in-negozio.ts",
+      "lib/shipping.ts",
+      "lib/shipping-coordinate.ts",
+      "lib/riordino.ts",
+      "lib/queries/riepilogo-recensioni-negozio.ts",
+      "lib/queries/scheda-con-venduto-da.ts",
+      "lib/store-trust.ts",
+      "lib/ricerca/riquadro-suggerimenti.ts",
+      "lib/queries/venduto-da.ts",
+      "lib/queries/suggerimenti-ricerca.ts",
+      "lib/queries/seller-public-profiles.ts",
+      "lib/queries/vetrina-con-memoria.ts",
+      "lib/queries/vetrina-del-sito.ts",
+      "lib/queries/vetrina-negozi.ts",
+      "lib/shipping-etichetta/label.ts",
+      "lib/shipping-etichetta/testo-winansi.ts",
+      "lib/stato-vista.ts",
+      "lib/vista-query.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "components/SupportChatButton.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "components/store-sections/HeroSection.tsx",
+        "righe": "55-130"
+      },
+      {
+        "file": "components/StoreListRow.tsx",
+        "righe": "25-100"
+      },
+      {
+        "file": "components/StorePreviewCard.tsx",
+        "righe": "40-100"
+      },
+      {
+        "file": "components/StoreStoryRing.tsx",
+        "righe": "20-78"
+      },
+      {
+        "file": "components/StoryViewer.tsx",
+        "righe": "20-22"
+      },
+      {
+        "file": "components/StoryViewer.tsx",
+        "righe": "94-94"
+      },
+      {
+        "file": "components/StoryViewer.tsx",
+        "righe": "151-151"
+      },
+      {
+        "file": "components/StoryViewer.tsx",
+        "righe": "231-272"
+      },
+      {
+        "file": "components/store-sections/ReviewsSection.tsx",
+        "righe": "1-300"
+      },
+      {
+        "file": "components/Segnala.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "1-372"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "514-637"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "983-1064"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "1226-1479"
+      },
+      {
+        "file": "lib/account/archiviazione.ts",
+        "righe": "36-160"
+      },
+      {
+        "file": "lib/category-attributes.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/category-attributes.ts",
+        "righe": "186-369"
+      },
+      {
+        "file": "components/VendorForm.tsx",
+        "righe": "1-330"
+      },
+      {
+        "file": "components/SupportProductAssistant.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/ordini/veloce-non-confermata.ts",
+        "righe": "1-206"
+      },
+      {
+        "file": "lib/ordini/veloce-non-confermata.ts",
+        "righe": "376-700"
+      },
+      {
+        "file": "lib/products/aiPatch.ts",
+        "righe": "1-25"
+      },
+      {
+        "file": "lib/products/aiSnapshot.ts",
+        "righe": "1-25"
+      },
+      {
+        "file": "lib/products/avvisoDellaDettatura.ts",
+        "righe": "1-25"
+      },
+      {
+        "file": "lib/products/draftFromVision.ts",
+        "righe": "1-25"
+      },
+      {
+        "file": "lib/products/economics.ts",
+        "righe": "1-25"
+      },
+      {
+        "file": "lib/products/externalAlert.ts",
+        "righe": "1-25"
+      },
+      {
+        "file": "lib/products/externalSync.ts",
+        "righe": "1-25"
+      },
+      {
+        "file": "lib/products/externalSyncShared.ts",
+        "righe": "1-25"
+      },
+      {
+        "file": "lib/products/prontoPerLaVendita.ts",
+        "righe": "40-240"
+      },
+      {
+        "file": "lib/products/schema.ts",
+        "righe": "125-315"
+      },
+      {
+        "file": "lib/products/salvataggio-tracciato.ts",
+        "righe": "56-215"
+      },
+      {
+        "file": "lib/products/rehostImages.ts",
+        "righe": "1-130"
+      },
+      {
+        "file": "lib/products/righe-dal-file.ts",
+        "righe": "1-92"
+      },
+      {
+        "file": "lib/store-site.ts",
+        "righe": "1-200"
+      },
+      {
+        "file": "lib/store-site.ts",
+        "righe": "300-470"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "components/StickyAddToCart.tsx",
+        "comando": "npx vitest run tests/unit/zz-s06b-l01-tmp.test.tsx (copia temporanea di scratchpad/L01/tests/unit/l01-barra-esaurito-varianti.test.tsx, cancellata subito)",
+        "esito": "ROSSO, 1 su 1: la barra scrive «Esaurito» / «Non disponibile» su una maglia con le taglie disponibili"
+      },
+      {
+        "file": "components/store-sections/HoursSection.tsx",
+        "comando": "npx vitest run tests/unit/zz-s06b-l01-tmp.test.tsx (copia temporanea di scratchpad/L01/l01-orari-vetrina.test.tsx, cancellata subito; orologio finto: sabato 00:30, 29/3/2026 03:30, 25/10/2026 02:30, 25/12 chiuso per data, 24/12 23:30Z)",
+        "esito": "VERDE, 5 su 5: orari giusti a mezzanotte, al cambio dell'ora e nei giorni chiusi per data"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "comando": "npx vitest run --root . --dir <scratchpad>/L02 l02-cancellazione-ordine-aperto",
+        "esito": "ROSSO, 2 su 2 (difetto presente)"
+      },
+      {
+        "file": "lib/ordini/scadenza-accettazione.ts",
+        "comando": "copia temporanea di scratchpad/l04/fuzz-scadenza.test.ts in tests/unit/zz-s06b-l04-tmp.test.ts, npx vitest run, poi cancellata (orologio finto)",
+        "esito": "VERDE: 6 negozi tipo, 9 giorni (cambi dell'ora 29/3 e 25/10, sabato e domenica), un istante ogni 7 minuti: la scadenza cade sempre dopo la nascita dell'ordine"
+      },
+      {
+        "file": "lib/ordini/scadenza-accettazione.ts",
+        "comando": "idem con scratchpad/l04/fuzz-scadenza-2.test.ts",
+        "esito": "VERDE: scadenza mai oltre la fine della fascia, giorno e ora di Piacenza giusti anche nei cambi dell'ora e il 31/12; la veloce venduta ha da 20 a 180 minuti prima di scadere"
+      },
+      {
+        "file": "lib/ordini/termine-del-recesso.ts",
+        "comando": "copia temporanea di scratchpad/l04/recesso.test.ts, npx vitest run, poi cancellata",
+        "esito": "VERDE: Pasquetta 2026-2028, Natale e Santo Stefano, consegna notturna nel cambio dell'ora; il reso si chiede fino alle 23:59 del quattordicesimo giorno"
+      },
+      {
+        "file": "lib/promessa-consegna.ts",
+        "comando": "npx vitest run --config <scratchpad>/l05/vitest.l05.config.mjs esplora (con TZ=UTC e TZ=Europe/Rome, orologio finto)",
+        "esito": "verde: riga della scheda, vetrina, fasce di oggi e di domani coerenti a mezzanotte, 29/3/2026 01:30 e 03:30, 25/10/2026 02:30, sabato 23:59, vigilia di Natale 20:00, sabato 12:59 col forno che chiude alle 13"
+      },
+      {
+        "file": "lib/products/qualityMarks.ts",
+        "comando": "npx vitest run --config <scratchpad>/l05/vitest.l05.config.mjs l05-marchio",
+        "esito": "ROSSO 3 su 3 (difetto presente)"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "comando": "TZ=UTC npx vitest run --config scratchpad/L06/vitest.l06.config.mjs --dir scratchpad/L06 orari-esplora (orologio finto)",
+        "esito": "verde: romeNow, chiaveDiOggi e negozioPuoServire giusti al 29/3, al 25/10, a mezzanotte e nelle chiusure di Natale"
+      },
+      {
+        "file": "lib/tempo-piacenza.ts",
+        "comando": "stessa config, scarto.test.ts (orologio finto)",
+        "esito": "inizioGiornoPiacenza giusto il 29/3, 25/10, 26/10; scarto di 1 minuto solo con secondi ≥31, mai usato così (minore, non scritto)"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "components/store-sections/StoreNav.tsx (letto solo in parte: solo i collegamenti (grep href))",
+        "perche": "guardati solo i punti utili alla ricerca, non riga per riga"
+      },
+      {
+        "cosa": "components/store-sections/VideoAlClic.tsx (letto solo in parte: solo iframe e src (grep))",
+        "perche": "guardati solo i punti utili alla ricerca, non riga per riga"
+      },
+      {
+        "cosa": "components/StoreMediaCarousel.tsx, StoreMediaManager.tsx, GallerySection.tsx, FaqSection.tsx, misure-vetrina.ts, ScheletroNegozio.tsx, SectionHeading.tsx, SkeletonCard.tsx, StoreAvatar.tsx, StoreLocationPickerLazy.tsx",
+        "perche": "solo estetici o lato negozio (S07), senza logica del viaggio del cliente"
+      },
+      {
+        "cosa": "components/VendorForm.tsx 330-588 e components/SupportProductAssistant.tsx 60-753",
+        "perche": "strumenti del negoziante, perimetro S07"
+      },
+      {
+        "cosa": "lib/account/cancellazione.ts 373-513 e 638-1225 (file, KYC, Stripe, cassa del fattorino)",
+        "perche": "privacy e lavori a orario (S09, S08), fuori dal viaggio del cliente"
+      },
+      {
+        "cosa": "lib/account/archiviazione.ts 160-434",
+        "perche": "giro a orario e cabina (S08)"
+      },
+      {
+        "cosa": "aiPatch, draftFromVision, externalSync, externalAlert, aiSnapshot, avvisoDellaDettatura, economics oltre l'intestazione",
+        "perche": "strumenti AI e sincronizzazione del negozio, perimetro S07"
+      },
+      {
+        "cosa": "veloce-non-confermata.ts righe 206-376 e 700-1131",
+        "perche": "è il lavoro a orario (S08), già coperto da circa 25 voci del registro"
+      },
+      {
+        "cosa": "atomicità della riserva dell'ultimo pezzo in contanti",
+        "perche": "vive nelle migrazioni (S05)"
+      },
+      {
+        "cosa": "strada della carta e codici sconto oltre la lettura",
+        "perche": "spenti al lancio (lib/funzioni-al-lancio.ts: carta e codici sconto in cassa spenti)"
+      },
+      {
+        "cosa": "prontoPerLaVendita.ts righe 240-819 e salvataggio-tracciato.ts righe 215-605",
+        "perche": "strumenti del negozio (bozze dall'AI, porta di scrittura), perimetro S07"
+      },
+      {
+        "cosa": "rotte della consegna veloce e creazione dell'ordine",
+        "perche": "fuori lotto: controllata solo la logica pura che usano"
+      },
+      {
+        "cosa": "due filtri .or() insieme in griglia-prodotti senza la migrazione 911",
+        "perche": "serve PostgREST vero per provarlo"
+      },
+      {
+        "cosa": "lib/store-site.ts righe 200-300 e 470-528",
+        "perche": "schemi ed editor del sito vetrina del negozio, fuori dal percorso d'acquisto"
+      },
+      {
+        "cosa": "funzioni SQL usate dal lotto (search_products_smart, store_cards, store_review_stats, vista seller_public_profiles)",
+        "perche": "il database è di S05; letti solo i filtri di visibilità"
+      }
+    ]
   },
-  "difetti": [],
+  "difetti": [
+    {
+      "id": "S06b-001",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "Al telefono la barra d'acquisto in fondo scrive «Esaurito» su un prodotto con le taglie tutte disponibili, finché il cliente non sceglie la taglia",
+      "severita": "grave",
+      "file": "components/StickyAddToCart.tsx:75-76 · components/StickyAddToCart.tsx:206-217 · app/product/[id]/page.tsx:636 · app/product/[id]/page.tsx:1802-1810 · app/product/[id]/page.tsx:97",
+      "descrizione": "StickyAddToCart conosce solo due stati: available vero dà «Aggiungi», available falso dà «Esaurito» (sotto i 640px, riga 216) e «Non disponibile» (aria-label alla riga 208, testo alla 217). La scheda gli passa available={canAdd} (riga 1808). canAdd (riga 636) è falso anche quando needsVariantChoice è vero, cioè quando il cliente non ha ancora scelto la variante. Le scelte partono vuote (selectedOptions = {} alla riga 97) e non c'è preselezione. La barra compare appena si apre la scheda se il pulsante principale sta sotto la piega: su ogni prodotto con varianti la prima cosa che il cliente legge in fondo allo schermo è «Esaurito», mentre il pulsante principale più sopra dice «Scegli le opzioni».",
+      "impatto": "Martedì sera Giulia apre dal telefono una maglia con le taglie S, M e L, 4 pezzi ciascuna, da 25 €. In fondo allo schermo legge «Esaurito» e chiude la pagina: il negozio perde la vendita di un prodotto che aveva. Vale anche per una torta in formato piccolo o grande o un prodotto a peso. Chi usa un lettore di schermo sente «Non disponibile».",
+      "fix": "Dare alla barra un terzo stato: una prop daScegliere che fa scrivere «Scegli le opzioni» e porta ai selettori; la scheda passa daScegliere={needsVariantChoice} e «Esaurito» resta solo per isOutOfStock. Aggiungere la prova alle prove della scheda.",
+      "causa_radice": "La barra nasce con un booleano solo, available; quando la scheda le ha passato canAdd, che somma cinque motivi diversi per non poter aggiungere, «non si può aggiungere adesso» è diventato «esaurito».",
+      "prova": "cd marketplace && cp <scratchpad>/L01/tests/unit/l01-barra-esaurito-varianti.test.tsx tests/unit/zz-s06b-l01-tmp.test.tsx && npx vitest run tests/unit/zz-s06b-l01-tmp.test.tsx; rm -f tests/unit/zz-s06b-l01-tmp.test.tsx (rende la scheda vera e la barra vera, pulsante principale sotto la piega)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO, 1 fallito su 1: barra in fondo {testoTelefono:'Esaurito', nomeAccessibile:'Non disponibile'}; la controprova passa: il pulsante principale dice «Scegli le opzioni»",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova al commit, rossa 1 su 1; nessuna preselezione della taglia, la barra si vede già all’apertura; gravità grave al limite basso (toccando compare «Scegli la taglia»); non riparato su main",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S06b-002",
+      "trovato_da": "L02",
+      "dimensione": "qa-flussi",
+      "titolo": "Se il cliente ha chiesto di cancellare l'account e ha ancora un ordine da consegnare, la cancellazione toglie indirizzo e telefono anche da quell'ordine, e il fattorino non sa più dove andare",
+      "severita": "grave",
+      "file": "lib/account/cancellazione.ts:327-340 · lib/account/cancellazione.ts:1292-1345 · lib/account/cancellazione.ts:1444 · migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql:33-53 · app/api/admin/users/[id]/delete/route.ts:86",
+      "descrizione": "Nell'elenco TABELLE_CON_DATI_PERSONALI la voce orders (righe 327-340) azzera nome, telefono, indirizzo, CAP, note e coordinate su tutti gli ordini del cliente (.eq('user_id', id)), senza guardare lo stato. cancellaAccount (1292 e seguenti) li ripulisce (1345) e poi cancella l'utente (1444), senza controllare se il cliente ha un ordine pagato o in contanti non ancora consegnato. Le due strade d'ingresso non lo fermano: il giro notturno prende chi restituisce process_expired_deletions, che dalla migrazione 572 esclude chi ha ordini aperti solo se è il negozio (o.seller_id = p.id, riga 40), mai il cliente (o.user_id); la rotta dell'amministratore chiama cancellaAccount subito, senza controllo. In più le rotte d'ordine non bloccano chi ha deletion_requested_at: si può ordinare durante i 7 giorni di attesa.",
+      "impatto": "Maria chiede di cancellare l'account martedì 24/11 alle 20:00. Martedì 1/12 alle 21:00 ordina con la carta da Pane Quotidiano: 15 € più 3 di consegna, per «Domani · 9:00–11:00». Mercoledì 2/12 alle 05:00 gira il giro notturno e la richiesta ha più di 7 giorni: l'ordine accettato e pagato perde via, telefono, citofono e coordinate, e l'account sparisce. Alle 9 il fattorino ha il pane ma non sa dove portarlo né chi chiamare. Maria ha pagato 18 € e non riceve niente, e non ha più l'email per sapere cosa è successo.",
+      "fix": "Una guardia sola per tutte e due le strade: cancellaAccount rinvia (motivo nuovo, per esempio ordini_aperti_cliente, contato fra i rinvii e non fra i guasti) se esiste un ordine con user_id = id, consegna diversa da DELIVERED e CANCELED, e pagamento in contanti oppure pagato; poi si estende process_expired_deletions con lo stesso NOT EXISTS su o.user_id.",
+      "causa_radice": "Il caso «ordini aperti» è stato chiuso solo per il negozio (migrazione 572); la pulizia degli ordini è stata scritta pensando a ordini già consegnati, senza filtrare lo stato.",
+      "prova": "cd marketplace && npx vitest run --root . --dir <scratchpad>/L02 l02-cancellazione-ordine-aperto (file: <scratchpad>/L02/tests/unit/l02-cancellazione-ordine-aperto.test.ts)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO, 2 falliti su 2: (1) per l'ordine aperto «Domani · 9:00–11:00» attesi indirizzo 'Via Roma 10', telefono e coordinate, ricevuti tutti null; (2) cancellaAccount atteso {ok:false, accountCancellato:false}, ricevuto {ok:true, accountCancellato:true, indirizzoDellOrdineAperto:null}",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S06b-003",
+      "trovato_da": "L05",
+      "dimensione": "frontend-ux",
+      "titolo": "Sulla scheda prodotto compare il bollino DOP, DOC o IGP appena la sigla è scritta da qualche parte nel testo: anche se parla del vino da abbinare, o se dice «non DOP»",
+      "severita": "grave",
+      "file": "lib/products/qualityMarks.ts:36-43 · lib/products/qualityMarks.ts:84-90 · app/product/[id]/page.tsx:645 · lib/queries/catalogo.ts:132-138 · app/product/[id]/page.tsx:1050",
+      "descrizione": "deriveQualityMarks unisce nome e descrizione in un testo solo (qualityMarks.ts:85) e accende il bollino DOP, DOC, DOCG, IGP, IGT o STG se trova la sigla come parola intera (riga 87), senza guardare il soggetto della frase né una negazione. La scheda prodotto chiama la funzione sul prodotto intero (page.tsx:645) e lo mostra accanto all’acquisto senza condizioni né filtro per categoria (page.tsx:1050): a schermo la sigla, nel suggerimento al passaggio il nome esteso, per esempio «Denominazione di Origine Controllata». Per i tag invece catalogo.ts:132-138 lascia passare solo Km 0 e Artigianale, perché i tag li scrive anche l'AI; la descrizione può scriverla anche l'AI, ma nessuno la filtra.",
+      "impatto": "Un sabato di dicembre una salumeria di Piacenza mette in vendita un «Salame nostrano stagionato» a 14 € con la descrizione «Ottimo con un bicchiere di Gutturnio DOC»: sulla scheda il salame porta il bollino DOC. Lo stesso con «Coppa stagionata (non DOP)», che riceve il bollino DOP, e con un grattugiato da 2,50 € descritto come «alternativa al Parmigiano Reggiano DOP». Il cliente compra credendo che il prodotto sia certificato, e MyCity si espone per un'indicazione d'origine falsa generata dal sito, non dal negozio.",
+      "fix": "Accendere le denominazioni solo da una casella esplicita del negoziante (un attributo, come Bio e Senza glutine), oppure solo dal nome del prodotto e mai dalla descrizione; in più ignorare la sigla preceduta da una negazione («non», «senza») o da un paragone («tipo», «alternativa a», «con», «abbinato a»). Aggiungere i tre casi in tests/unit/qualityMarks.test.ts.",
+      "causa_radice": "La regola delle denominazioni è nata per riconoscere «Coppa Piacentina DOP» nel nome, poi è stata allargata a tutto il testo libero senza la cautela già adottata per i tag scritti dall'AI e per la negazione e il paragone in schema.ts.",
+      "prova": "cd marketplace && npx vitest run --config <scratchpad>/l05/vitest.l05.config.mjs l05-marchio (file: <scratchpad>/l05/l05-marchio-dop-dalla-descrizione.test.ts)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO, 3 falliti su 3: salame con «Gutturnio DOC» → ['DOC']; «Coppa stagionata (non DOP)» → ['DOP']; grattugiato «alternativa al Parmigiano Reggiano DOP» → ['DOP']",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova al commit, rossa 3 su 3 sul codice vero, più un caso suo (anolini con «Grana Padano DOP» → DOP) rosso; il bollino si vede davvero (page.tsx:645 e 1050), nessun test lo dichiara voluto; grave regge; non riparato su main",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
   "scartati": [],
   "regressioni": [],
   "ricontrolli": [],
-  "prove_per_la_palestra": [],
-  "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "prove_per_la_palestra": [
+    {
+      "id": "S06b-P001",
+      "funzione": "barra d'acquisto in fondo su un prodotto con varianti",
+      "chi": "cliente",
+      "file": "app/product/[id]/page.tsx",
+      "dati_di_prova": "un prodotto di prova con varianti (Taglia S/M/L, 4 pezzi ciascuna) in un negozio di prova approvato",
+      "passi": "1) aprire la scheda dal telefono, largo 390px; 2) senza scorrere leggere il pulsante della barra in fondo; 3) toccarlo; 4) salire, scegliere la taglia M, riscendere e rileggere la barra",
+      "atteso": "al passo 2 la barra invita a scegliere la taglia, non dice «Esaurito»; al passo 4 dice «Aggiungi»",
+      "limite": "provato con il DOM finto di jsdom, non su un telefono vero"
+    },
+    {
+      "id": "S06b-P002",
+      "funzione": "cancellazione dell'account con un ordine in corso (strada dell'amministratore)",
+      "chi": "cliente",
+      "file": "app/api/admin/users/[id]/delete/route.ts",
+      "dati_di_prova": "cliente di prova con un ordine in contanti accettato per la fascia di domani, su un ambiente di prova",
+      "passi": "1) il cliente ordina per «Domani · 9:00–11:00»; 2) il negozio accetta; 3) l'amministratore elimina quel cliente da Admin → Utenti; 4) si apre l'ordine come negozio e come fattorino",
+      "atteso": "l'eliminazione viene rifiutata o rinviata finché l'ordine è aperto; l'ordine tiene indirizzo e telefono",
+      "limite": "solo su un ambiente di prova, mai su un account vero"
+    },
+    {
+      "id": "S06b-P003",
+      "funzione": "carrello su due dispositivi dopo un acquisto",
+      "chi": "cliente",
+      "file": "components/CartCrossDeviceSync.tsx",
+      "dati_di_prova": "un account di prova, telefono e computer, due prodotti di due negozi",
+      "passi": "1) sul computer metti pane e latte; 2) sul telefono, con lo stesso account, compra solo il pane; 3) sul computer aggiungi le uova prima di ricaricare; 4) ricarica il computer",
+      "atteso": "sul computer restano latte e uova; il pane già pagato non torna",
+      "limite": "verificato solo leggendo il codice, non nel browser"
+    },
+    {
+      "id": "S06b-P004",
+      "funzione": "ordine sull'ultima finestra di una fascia",
+      "chi": "cliente",
+      "file": "lib/ordini/scadenza-accettazione.ts",
+      "dati_di_prova": "negozio di prova con orario continuato 8-20, pagamento in contanti, indirizzo in zona",
+      "passi": "1) alle 16:58 ordina per «Oggi · 16:30–18:00»; 2) controlla email e campanella del negozio: dicono «entro le 17:00»; 3) dalla scheda del negozio accetta alle 17:10; 4) controlla lo stato dopo il giro delle 17:30",
+      "atteso": "l'ordine accettato alle 17:10 resta vivo e arriva nella fascia; se nessuno accetta, l'annullo arriva al cliente entro le 17:30 con un testo chiaro",
+      "limite": "misurato dal codice: la cassa vende la fascia con 1-10 minuti di margine (343 casi nella prova a tappeto); il danno per una persona vera va visto dal vivo"
+    },
+    {
+      "id": "S06b-P005",
+      "funzione": "freno della veloce che sposta su una fascia quasi chiusa",
+      "chi": "cliente",
+      "file": "lib/ordini/veloce-non-confermata.ts",
+      "dati_di_prova": "negozio di prova aperto 8-20 che non conferma",
+      "passi": "1) alle 16:47 ordina la veloce; 2) non confermare; 3) alle 16:57-17:00 il freno sposta l'ordine: leggi cosa scrive al cliente; 4) controlla se l'ordine viene annullato al giro delle 17:30",
+      "atteso": "il cliente non legge «arriva nella fascia 16:30–18:00» per poi ricevere un annullo mezz'ora dopo",
+      "limite": "il freno sceglie la prima fascia che la cassa offrirebbe in quel momento: scelta di progetto, effetto da vedere dal vivo"
+    },
+    {
+      "id": "S06b-P006",
+      "funzione": "bollino della denominazione protetta sulla scheda prodotto",
+      "chi": "cliente",
+      "file": "app/product/[id]/page.tsx",
+      "dati_di_prova": "un prodotto di prova di un negozio di prova, categoria Alimentari, nome «Salame nostrano stagionato», descrizione «Ottimo con un bicchiere di Gutturnio DOC», nessuna casella spuntata",
+      "passi": "1) aprire la scheda del prodotto da cliente anonimo; 2) guardare i bollini sotto il nome",
+      "atteso": "nessun bollino DOC: il salame non è un vino DOC",
+      "limite": "solo su un database di prova, mai su un negozio vero"
+    },
+    {
+      "id": "S06b-P007",
+      "funzione": "giorno chiuso per data mostrato al cliente",
+      "chi": "cliente",
+      "file": "components/store-sections/HeroSection.tsx",
+      "dati_di_prova": "negozio di prova con orari lun-sab 9-13 e 16:30-19:30 e una chiusura per la data di oggi",
+      "passi": "1) aprire la vetrina in orario di apertura; 2) guardare copertina, elenco negozi «aperti ora» e scheda prodotto; 3) mettere un prodotto nel carrello e scegliere una fascia di oggi o la veloce",
+      "atteso": "ovunque «Chiuso oggi», nessuna fascia di oggi proposta",
+      "limite": "copertina e liste usano isOpenNow che non legge le chiusure: forse mostrano «Aperto» mentre la cassa rifiuta; da confermare a mano"
+    }
+  ],
+  "domande_per_nicola": [
+    "Il secondo reso: oggi un reso ancora aperto blocca la richiesta di reso di un altro articolo dello stesso ordine (lib/ordini/un-altro-reso.ts e l'indice 119 nel database). Se il primo reso si chiude dopo il quattordicesimo giorno, il cliente non riesce più a comunicare il recesso sul secondo articolo. È una scelta voluta o va permesso il secondo reso entro i 14 giorni? (da guardare anche con S09, la sessione delle leggi)"
+  ],
+  "conto": {
+    "agenti": 0,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
