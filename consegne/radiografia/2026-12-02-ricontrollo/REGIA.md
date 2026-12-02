@@ -22,7 +22,12 @@ riparazione, quindi prima si rilegge il già trovato (regola 1 della skill), poi
 - 14:53 S01c finita (99eb3cf), guardia e referto verdi: 33 minori, 20 vere · 8 cambiate · 3 non verificabili ·
   2 chiuse; 0 nuovi; 7,77 $. Due voci pubbliche sono falle: dettagli solo nella chat di S01c
   (session_01R8112P24h24ufYX3DHbBfk), da rendere riservate con `applica` → `da-riservare.txt`.
-- Prossimo: `sorveglia --onda 1 --attendi` in sottofondo; a fine onda referti, `doppioni`, fermata 2 all'AD.
+- 14:54 S01b finita (549bd5a), verde: 120 voci, 12 chiuse · 76 vere · 23 cambiate · 9 non verificabili; 0 nuovi;
+  19,98 $. Tre falle fra le voci pubbliche (dettagli nella chat di S01b, session_01R8112Pip9G56KLTBhDRxze); due voci
+  di soldi («1 € in più», «2 € in più») lasciate non riservate: da chiedere a Nicola con `da-riservare.txt`.
+- 14:58 **fermata sulla spesa all'AD**: figlie 37,63 $ (S01 9,88 e al lavoro), con regia e AD 43,36 $ contro l'atteso
+  42,64. Proposta: S01 finisce, tetto 55,43 $ totali; se Nicola dice stop, `interrupt_session` su S01.
+- Prossimo: aspettare la risposta e la fine di S01; poi referti, `doppioni`, fermata 2 all'AD.
 
 ## Le scelte di Nicola
 - 14:26 «Fai partire la radiografia completa». Letta come: sito, prima il ricontrollo, poi il profilo `tutto`.
