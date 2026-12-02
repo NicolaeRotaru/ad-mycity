@@ -1,0 +1,21 @@
+{
+ "modello": "elevenlabs/eleven-v3",
+ "durate": [
+  3.318,
+  3.788,
+  2.769,
+  4.519,
+  3.161,
+  3.709,
+  3.239
+ ],
+ "testi": [
+  "Stanotte, a Piacenza, nessun bambino dorme davvero.",
+  "Ore 20: la letterina, in stampatello.",
+  "Ore 21: qualcosa per l'asinello.",
+  "Ore 22: occhi chiusi. E guai a sbirciare.",
+  "Intanto, fuori, Santa Lucia fa il suo turno.",
+  "Al mattino: la sorpresa. E il piatto vuoto.",
+  "Tu cosa lasciavi a Santa Lucia? Scrivilo sotto."
+ ]
+}
