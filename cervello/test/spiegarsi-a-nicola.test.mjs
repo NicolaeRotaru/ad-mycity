@@ -182,3 +182,7 @@ test("lo sforamento scritto all'italiana, con la stima dopo l'importo, si vede l
   assert.equal(sbagliNonDetti(["- Il pezzo di prova è costato 63 $, il tetto era 120 $."]).length, 0, "sotto il tetto: niente da ammettere");
   assert.equal(sbagliNonDetti(["- Ho fatto la spesa per 30 €, il massimo era 20 €."]).length, 0, "«spesa» qui è la merce, non un costo");
 });
+
+test("uno sforamento citato fra virgolette è un esempio, non una spesa", () => {
+  assert.equal(sbagliNonDetti(["- Prima passava una frase come «è costata 81 $ invece dei 55 $ stimati». Adesso viene fermata."]).length, 0);
+});

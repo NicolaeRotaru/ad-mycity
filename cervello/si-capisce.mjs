@@ -886,7 +886,9 @@ function importoDi(testo, da, finePrima) {
 export function sbagliNonDetti(righe = []) {
   const fuori = [];
   for (const v of voci(righe)) {
-    const t = v.testo;
+    // CITARE NON È USARE, come per i sottintesi: «è costata 81 $ invece dei 55 $ stimati» fra virgolette è
+    // un esempio di cosa non scrivere, non una spesa. Trovato sul primo messaggio scritto con questa misura.
+    const t = v.testo.replace(/«[^«»\n]{0,160}»/g, " ");
     const s = SPIA_SPESA.exec(t);
     const p = SPIA_PREVISTO.exec(t);
     if (!s || !p) continue;
