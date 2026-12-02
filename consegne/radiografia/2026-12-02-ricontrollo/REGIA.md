@@ -30,6 +30,9 @@ Ne hanno chiuse 17, per esempio il tasto «Bonifico fatto», che oggi funziona. 
 - Falle: i dettagli sono nelle chat delle sessioni (id in `sessioni.json`). S01b chiede di decidere su due voci di soldi.
 - I $ sono quelli di `get_session` all'archiviazione (15:16): i referti dicono meno (21,60 · 19,98 · 7,77).
 - Passaggio: `PASSAGGIO-1.md`. Il prossimo passo è lì.
+- 22:09 Nicola: «Si al controllo». L'AD apre il CF session_01R8112Lh8MVXWWFCqdV6Gtm (ramo `-cf`, da `ad5a964`,
+  tetto 12 $) e la regia seconda session_01R8112L7pP9CbEtyRwH7zDu. Spesa dell'AD fino a qui: 3,87 $.
+- 22:11 la regia seconda manda il suo id al CF; `conti` ancora verde. Si aspetta l'esito del CF, poi il passo 2.
 
 ## Le scelte di Nicola
 - 14:26 «Fai partire la radiografia completa». Letta come: sito, prima il ricontrollo, poi il profilo `tutto`.
