@@ -861,17 +861,21 @@ export function decisioniSenzaRisposta(righe = []) {
 
 /** Un importo in soldi, all'italiana: «1.457 $», «4,40 €», «81 dollari». */
 const IMPORTO = /(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?\s*(?:\$|€|euro\b|dollari\b)/gi;
-const SPIA_SPESA = /(ho speso|abbiamo speso|ha speso|è costat[oa]|sono costat[ei]|costo finale|costo vero|spesa finale|spesa vera)/i;
+// «spesa» da sola no: qui vuol dire anche la spesa del negozio, cioè la merce.
+const SPIA_SPESA = /(\bspeso\b|\bcostat[oaie]\b|costo finale|costo vero|spesa finale|spesa vera)/i;
 const SPIA_PREVISTO = /(ti avevo detto|previst\w*|preventiv\w*|stima\w*|stimat\w*|massimo|tetto)/i;
 const SBAGLIO_DETTO = /(sbagliat\w*|ho sbagliato|errore|stimato male)/i;
-function primoImportoDopo(testo, da) {
-  IMPORTO.lastIndex = 0;
-  for (const m of testo.matchAll(IMPORTO)) {
-    if (m.index < da) continue;
-    if (m.index - da > 80) return null;
-    return Number(m[1].replace(/\./g, "") + (m[2] ? `.${m[2]}` : ""));
-  }
-  return null;
+/**
+ * L'importo che appartiene a una parola-spia: il primo entro 80 caratteri dopo, oppure, se dopo non c'è,
+ * l'ultimo entro 40 caratteri prima («costato 81 $ invece dei 55 $ stimati»: 55 sta prima di «stimati»).
+ */
+function importoDi(testo, da, finePrima) {
+  const valore = (m) => Number(m[1].replace(/\./g, "") + (m[2] ? `.${m[2]}` : ""));
+  const tutti = [...testo.matchAll(IMPORTO)];
+  const dopo = tutti.find((m) => m.index >= da);
+  if (dopo && dopo.index - da <= 80) return valore(dopo);
+  const prima = tutti.filter((m) => m.index + m[0].length <= da && da - (m.index + m[0].length) <= 40 && m.index < finePrima).pop();
+  return prima ? valore(prima) : null;
 }
 
 /**
@@ -886,8 +890,8 @@ export function sbagliNonDetti(righe = []) {
     const s = SPIA_SPESA.exec(t);
     const p = SPIA_PREVISTO.exec(t);
     if (!s || !p) continue;
-    const speso = primoImportoDopo(t, s.index);
-    const previsto = primoImportoDopo(t, p.index);
+    const speso = importoDi(t, s.index, Infinity);
+    const previsto = importoDi(t, p.index, Infinity);
     if (speso == null || previsto == null || !(speso > previsto)) continue;
     if (SBAGLIO_DETTO.test(t) && /perch[eé]/i.test(t)) continue;
     fuori.push({ riga: v.riga, speso, previsto, frase: inizioDi(t) });

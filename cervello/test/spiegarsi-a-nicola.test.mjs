@@ -176,3 +176,9 @@ test("sotto «**Dettagli tecnici**» in grassetto le misure nuove tacciono: lì 
   const sopra = messaggio({ fatto: [fitta.replace(/uno|due|tre|quattro|cinque|sei|sette|otto/g, "pronto da guardare")] });
   assert.ok(tipi(sopra).includes("voce-troppo-piena"), "sopra la riga la stessa voce resta un muro");
 });
+
+test("lo sforamento scritto all'italiana, con la stima dopo l'importo, si vede lo stesso", () => {
+  assert.equal(sbagliNonDetti(["- È costato 81 $ invece dei 55 $ stimati."]).length, 1);
+  assert.equal(sbagliNonDetti(["- Il pezzo di prova è costato 63 $, il tetto era 120 $."]).length, 0, "sotto il tetto: niente da ammettere");
+  assert.equal(sbagliNonDetti(["- Ho fatto la spesa per 30 €, il massimo era 20 €."]).length, 0, "«spesa» qui è la merce, non un costo");
+});
