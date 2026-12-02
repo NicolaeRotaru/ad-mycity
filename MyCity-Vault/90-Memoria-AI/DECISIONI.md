@@ -2148,3 +2148,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Carte accodate:** #281 (unione e scelte A1, A2, A4), #282 (archiviare Raquel), #283 (cancellare la palestra).
 - **Colore:** 🟡, codice in un ramo con richiesta di unione; l'unione e le carte 🔴 sono di Nicola.
 
+
+## 2026-12-02 18:49 — L'appuntamento dal link si prende anche entrando gratis, ed è obbligatorio (mycity#409, unita)
+- **Cosa:** Nicola, 2/12: dal link del venditore il titolare sceglie il giorno dell'appuntamento anche con «Solo MyCity» (gratis), non solo con gli abbonamenti, e senza giorno non entra (insieme a email e password). Il server rifiuta la conferma senza giorno finché c'è un orario libero; a calendario pieno si entra e lo chiamiamo. Con «Solo MyCity» l'appuntamento serve a mettere online il negozio (prodotti, prezzi, foto); testi di pagina, email, riquadro del negozio, avviso a Nicola e lista preventivi senza «SDG».
+- **Scelta dell'AD, da confermare:** un calendario solo per le due visite (stessi orari della visita SDG, la stessa ora non va a due attività). Se a mettere online i negozi va una persona diversa dal team SDG, servono due calendari.
+- **Prove:** batteria completa 16.897 verdi e 1 saltata; tsc e eslint puliti; anteprima Vercel verde; collaudo indipendente «regge» (2 minori: il primo corretto, la pagina rimasta aperta oltre mezzanotte si ricarica; il secondo teorico, lasciato). Prove nuove rosse sul codice vecchio o togliendo l'obbligo.
+- **Unione:** su firma di Nicola («quando la pr è pronta fai il merge»). La CI di GitHub non è partita sulla PR (i commit spinti da queste sessioni non la accendono): coperta con le prove qui e la build Vercel. Merge 3fd4923 su main alle 18:48.
+- **Non verificato:** la pagina in un browser vero; che la CI su main parta e il rilascio vada online.
