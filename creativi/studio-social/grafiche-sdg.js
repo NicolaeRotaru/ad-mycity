@@ -170,7 +170,7 @@
     [/search|\bcerca|vicino a me|near me|query/i, 'ricerca'],
     [/\bdm\b|direct message|chat|messag|diagnos|whatsapp|inbox|scrivi/i, 'chat'],
     [/google|maps|scheda|listing|profile card|business card/i, 'scheda'],
-    [/calend|holiday|festiv|feste|orari|opening hours|closed|chius/i, 'calendario'],
+    [/calend|holiday|festiv|feste|orari|opening hours/i, 'calendario'],
     [/camera|photo|foto|lens|picture|shoot|scatt|blurry|sfocat/i, 'foto'],
     [/review|recension|stars|stelle|rating/i, 'recensioni'],
     [/price|prezz|abbonament|plan|euro|€|premium|business|base/i, 'prezzi'],

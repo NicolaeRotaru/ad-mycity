@@ -117,8 +117,10 @@
     const spiega = marchio === 'mycity'
       ? (/pane quotidiano|kefir|pesto|hummus|pudding/i.test(testoScena || '') ? 'telefono' : MC.scegli(testoScena, '', null))
       : SG.scegli(testoScena, '', null);
-    const SPIEGANO = marchio === 'mycity' ? ['telefono', 'orologio', 'mappa'] : ['chat', 'prezzi', 'calendario', 'ricerca', 'scheda', 'recensioni', 'lista', 'griglia', 'notifiche'];
-    const vinceGrafica = SPIEGANO.includes(spiega) && !(marchio === 'mycity' && spiega === 'telefono' && !opts.schermate);
+    // SDG parla quasi sempre di Google e di DIAGNOSI: se vincesse ogni grafica, le foto sparirebbero. Restano disegnati
+    // solo prezzi, calendario delle feste e ricerca. Nelle storie vince sempre la foto (Nicola: foto nella maggior parte).
+    const SPIEGANO = marchio === 'mycity' ? ['telefono', 'orologio', 'mappa'] : ['prezzi', 'calendario', 'ricerca'];
+    const vinceGrafica = !opts.preferisciFoto && SPIEGANO.includes(spiega) && !(marchio === 'mycity' && spiega === 'telefono' && !opts.schermate);
     // 1) una foto AI vera, se il generatore l'ha fatta
     if (idFoto && opts.foto && opts.foto[idFoto] && !vinceGrafica) {
       box.innerHTML = `<img src="${opts.foto[idFoto]}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`
@@ -335,7 +337,7 @@
     let f = null;
     const idFotoStoria = st.foto || opts.fotoRiserva || null;
     if (idFotoStoria) {
-      f = fondoAnimato(voce, idFotoStoria, st.testo, opts, M, marchio);
+      f = fondoAnimato(voce, idFotoStoria, st.testo, { ...opts, preferisciFoto: true }, M, marchio);
       el.appendChild(f.el);
     }
     const pal = M.fondi[(n - 1) % M.fondi.length];
