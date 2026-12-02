@@ -319,8 +319,9 @@ Le regole del punto:
 
 Vale per ogni messaggio a Nicola che racconta un lavoro o gli chiede qualcosa, cioè per ogni messaggio col punto.
 
-1. **Una riga, un fatto.** Nel punto si scrive a elenco, una frase corta per voce. Una voce con cinque frasi o più
-   è un muro: il controllo la ferma.
+1. **Una riga, un fatto.** Si scrive a elenco, una frase corta per voce, in tutto il messaggio sopra i Dettagli
+   tecnici: il punto, «Cosa non ho verificato», l'elenco in fondo. Una voce con cinque frasi o più è un muro: il
+   controllo la ferma.
 2. **Ogni scelta è una domanda numerata.** In «Tocca a te» ogni decisione apre con una domanda in grassetto che
    finisce col «?». Se le decisioni sono più d'una, ognuna ha il suo numero. Sotto, cinque pezzi in quest'ordine:
    - cos'è;

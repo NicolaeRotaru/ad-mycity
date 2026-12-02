@@ -1004,7 +1004,7 @@ export const COPERTURA = {
   },
   "decisione-senza-risposta": {
     unita: "le voci di «Tocca a te», nei messaggi col punto",
-    cieco: "una decisione scritta senza nessuna parola-spia, e i tre pezzi che non si contano: cos'è, l'esempio, il consiglio col perché",
+    cieco: "una scelta senza parole-spia («dimmi se chiudo»), le scelte scritte come titoli «### 1.» che chiudono il punto, e i tre pezzi che non si contano: cos'è, l'esempio, il consiglio col perché",
   },
   "voce-troppo-piena": {
     unita: "la voce di elenco o il paragrafo, nei messaggi col punto",
