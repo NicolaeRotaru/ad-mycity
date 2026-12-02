@@ -2085,3 +2085,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Ricontrollo in sola lettura:** le 15 sono nel registro. `attivita_archiviate` esiste con RLS accesa: anon non la legge, authenticated non ci scrive. Restano 0 righe d'ordine senza la copia del recesso. Dalle 00:25 Vercel non ha errori. La home risponde 200, e in vetrina restano Pane Quotidiano, PROVA - Raquel Cafè e SDG Agenzia.
 - **Collegato:** due prove dipendevano dall'ora. La `16-i-filtri-tagliano-nel-database` era rossa alle 23:59, perché il negozio di prova chiudeva alle 23:59. La `contanti-lo-stesso-carrello-giorni-dopo-e-un-ordine-nuovo` era rossa fra mezzanotte e l'una, perché «domani» cambiava giorno. Corrette tutte e due nella mycity#400.
 - **Non fatto:** la prova di velocità `riparazione-r21-prezzo-pagato-veloce`, rossa sulle macchine lente (2,78 volte contro le 3 richieste). È proposta a Nicola come lavoro a parte: cambiarle la soglia è una scelta.
+
+
+## 2026-12-02 15:51 · Quattro difetti dal telefono di Nicola (🟡, mycity#406)
+- **Cosa:** accesso che aspetta il gettone anti-bot invece di dare errore al primo tocco; un contatore unico per i blocchi dello scorrimento (il menu admin del telefono bloccava due volte e sbloccava una); le attività archiviate solo nella scheda «Archiviati» di Admin → Utenti; la pagina dell'agente resta chiara di notte e 11 scritte troppo chiare scurite.
+- **Perché:** segnalati da Nicola il 2026-12-02 tra le 14:52 e le 15:03, con tre foto. Tre difetti riprodotti da prove rosse sul codice di prima (avviso «Completa il controllo anti-bot», `overflow: hidden` rimasto dopo il menu, archiviata in «Tutti»), il quarto da una prova che monta /agente coi fogli veri di notte.
+- **Scelte:** la pagina dell'agente resta chiara di notte (`tema-sempre-chiaro`), come i siti dei clienti, invece di rifarle una tavolozza notturna. «Esporta CSV» lasciato com'è: esporta gli iscritti, archiviate comprese.
+- **Collaudo:** senior qa, 12 domande chiuse: 0 bloccanti, 3 minori nell'accesso e una prova che non misurava, corretti nel secondo commit con tre prove nuove.
+- **Trovato strada facendo (🔴, accodato):** il sito vero usa la chiave di prova di Cloudflare per il controllo anti-bot. Non toccato: è una variabile di produzione su Vercel.

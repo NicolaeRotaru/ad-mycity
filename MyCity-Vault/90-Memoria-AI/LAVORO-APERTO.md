@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-02 01:02
+aggiornato: 2026-12-02 15:51
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -240,6 +240,9 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 ## 2 · Il mio lavoro sul sito
 
 ### Ancora da fare
+
+- **Quattro difetti dal telefono di Nicola: accesso al primo tocco, pagina che scorre, archiviate a parte, scritte che si leggono di notte. Richiesta aperta il 2026-12-02 15:51 (NicolaeRotaru/mycity#406), da unire.** Segnalati il 2026-12-02 tra le 14:52 e le 15:03. Collaudo indipendente: 0 bloccanti, 3 minori nell'accesso, chiusi nel secondo commit. `npm run verify` verde (2.769 file di prove). Restano aperte tre cose piccole: «Esporta CSV» esporta anche le archiviate; contatti, conferma dell'email e cambio password dicono ancora «Completa il controllo» a chi preme troppo presto; in Admin → Utenti le archiviate si vedono per un attimo finché l'archivio non è caricato.
+- **Il controllo anti-bot del sito vero usa la chiave di prova di Cloudflare (aperto 2026-12-02 15:51).** Visto nella foto del login del 2/12 («Solo per test») e nelle pagine del sito vero (`1x00000000000000000000AA`). Tocca a Nicola: chiave vera su Cloudflare e su Vercel. I passi sono in AZIONI-IN-ATTESA, «Metti la chiave vera del controllo anti-bot».
 
 - **Le 15 migrazioni che mancavano sono nel database vero: FATTO il 2026-12-02 alle 00:30 (aperto 2026-12-02 00:05).** Dal 28/11 nessuno lanciava «Migrazioni a mano». Il sito si pubblica da solo a ogni unione, le modifiche al database no. La sentinella notturna lo segnava rosso dal 28/11, e il pulsante «Archivia» falliva per questo. Nicola ha scritto «fai il tuo lavoro» e alla domanda ha risposto «Sì, lanciale tu». L'AD le ha lette prima: nessuna cancella dati. Una riempie una colonna nuova sulle 19 righe d'ordine, un'altra toglie la spunta «escluso dal recesso» ai non alimentari, ma nessun prodotto l'aveva. Ricontrollo in sola lettura alle 00:35: le 15 sono nel registro e la tabella dell'archivio ha le regole accese. Il sito non ha errori nuovi e in vetrina restano 3 negozi su 3. **Collegato, fatto:** due prove del sito diventavano rosse intorno a mezzanotte, senza difetti nel sito. Sono corrette nella NicolaeRotaru/mycity#400. **Ancora aperto:** la prova di velocità del prezzo pagato diventa rossa quando la macchina della verifica è lenta. Nicola ha una scheda per farla sistemare in una sessione sua.
 - **Tutto sul sito, niente più Telegram (aperto 2026-12-01 21:41).** Nicola non vuole più aprire Telegram: «è un casino». Avvisi, briefing, schede, bozze e approvazioni devono arrivargli sul sito. Per ora il sito è MyCity, ma non è ancora deciso. Si fa dopo, quando si lavora su MyCity. Fino ad allora i flussi n8n restano come sono. Un esempio di cosa sposta: i tasti Approva e Rifiuta dei contenuti del Tropico, oggi sotto il messaggio di Telegram. Da subito, niente di nuovo nasce su Telegram. Fatto `avvisi.canale-nicola`. (aggiornato 2026-12-01 21:41)
