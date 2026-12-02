@@ -182,7 +182,7 @@
   "da_riservare_nota": "sono voci con falla: false: applica non le conta. Prima di applica la regia le porta a falla: true (prova, esito_prova, nota e verificato_da a «(nel referto privato)»), oppure le porta a Nicola voce per voce. Comprende le due voci di soldi di S01b",
   "buchi": [
     "15 voci non verificabili da una copia (S01 3, S01b 9, S01c 3): servono GitHub, Vercel, Supabase o Stripe veri, vietati qui. Le 3 gravi: la regola «Main» su GitHub, la chiave della posta fra le variabili di produzione, gli ordini con contestazione ancora aperta",
-    "S01-001, scartato nel dubbio: il verdetto dipende da un'impostazione del database vero; il controllo che lo decide è nella chat di S01. Se l'esito è contrario, la voce torna grave",
+    "S01-001, scartato nel dubbio: smentito come grave dal verificatore, si decide sul sito vero; il controllo è nella chat di S01. Se l'esito è contrario, la voce torna grave",
     "48 voci tenute aperte dal programma senza che un agente le rileggesse (4 gravi e 27 minori con le righe ferme, 17 minori ferme): una riparazione fatta in un altro file non si vede",
     "Le chiusure del bonifico e della posizione valgono sul codice: sul sito vero dipendono dall'applicazione delle migrazioni 916 e 999q (la 999q dice «la applica Nicola»), cioè dal bloccante del rilascio senza migrazioni, ancora aperto",
     "Riservatezza senza i dettagli privati: l'aiutante che doveva leggerli dalle chat delle tre sessioni è stato fermato dai controlli di sicurezza del modello; il confronto delle otto parole fra le 10 falle e i testi pubblici non è fatto",

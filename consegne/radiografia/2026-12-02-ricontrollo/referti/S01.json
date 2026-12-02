@@ -368,7 +368,7 @@
   "scartati": [
     {
       "id": "S01-001",
-      "perche": "il verificatore (security nuovo) l’ha smentito come grave, nel dubbio: la strada dipende da un’impostazione della piattaforma che di norma la chiude; resta al più un minore (regola ⑳)"
+      "perche": "smentito come grave dal verificatore, resta al più minore (regola ⑳)"
     }
   ],
   "regressioni": [],

@@ -38,7 +38,7 @@ Il costo è andato oltre il preventivo: circa 75 $ contro un massimo di 55 $. Vu
 
 Niente, per far andare avanti il lavoro. Quando vuoi:
 - Mi dici, voce per voce, se nascondere nel registro i titoli di 29 voci che sono falle. Falla vuol dire che qualcuno potrebbe vedere, cambiare o pagare quello che non dovrebbe.
-- Delle 29, dieci le hanno segnate le sessioni. Le altre 19 le ha trovate il controllore finale, e due sono di soldi («1 € in più», «2 € in più»). Io non le ho nascoste da sola: lo decidi tu.
+- Delle 29, dieci le hanno segnate le sessioni. Le altre 19 le ha trovate il controllore finale, e due riguardano i soldi. Io non le ho nascoste da sola: lo decidi tu.
 - Guardi e unisci la richiesta di unione.
 - Controlli che le migrazioni 916 e 999q siano applicate in produzione.
 
@@ -47,7 +47,7 @@ Niente, per far andare avanti il lavoro. Quando vuoi:
 - Nessuna sessione aveva lo sforzo massimo (ultracode): era previsto sulle voci gravi, ma non si è acceso.
 - I dettagli delle falle stanno solo nelle chat delle sessioni. Il controllore finale non li ha confrontati coi testi pubblici: il suo aiutante è stato fermato dai controlli di sicurezza.
 - I 15 non verificabili comprendono 3 gravi. Dipendono da GitHub, dalla posta e dai pagamenti veri, che da qui non si toccano.
-- Un difetto è stato scartato nel dubbio: dipende da un'impostazione del database vero. Se l'esito è contrario, torna grave.
+- Un difetto è stato scartato nel dubbio: il verificatore l'ha smentito come grave. Si decide sul sito vero; se l'esito è contrario, torna grave.
 - I 48 difetti tenuti aperti dal programma non li ha riletti nessuno.
 - Il costo della regia seconda è una stima di 5 $, e quello del controllore finale (10,3 $) viene dai token.
 
