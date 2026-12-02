@@ -1,0 +1,24 @@
+chiave	gravita	classe	agli_agenti	conferma	commit	dichiarata_riparata	spariti	toccati	righe_fuori
+rls-database|un buono regalo valido non si riesce a riscattare: il sito risponde che non hai i permessi	grave	senza_data	sì	2026-11-07 (nascita)	-	no			
+api-backend|confermata una rimessa, la giornata del fattorino risulta versata anche per i contanti che incassa dopo, e la guardia della cancellazione lo lascia andare	grave	fermo	sì	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	sì			
+privacy-legale|le recensioni dei clienti non si possono segnalare, mentre i termini promettono di togliere quelle non genuine	grave	fermo	no	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma	grave	senza_data	sì	2026-11-05 (nascita)	-	no			
+pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio	grave	fermo	sì	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	sì			
+privacy-legale|la consegna è un incasso di mycity, ma per quei soldi non nasce nessun documento fiscale e i termini mandano il cliente a chiedere la fattura al negozio	grave	senza_data	sì	2026-11-06 19:13 (riverifica_6_11)	-	no			
+privacy-legale|le foto dei resi restano pubbliche su internet per sempre, anche dopo che il cliente cancella l'account	grave	senza_data	sì	2026-11-24 12:54 (riverifica_24_11)	-	no			
+privacy-legale|il negozio può chiudere un recesso senza rimborso dopo 14 giorni anche se il cliente ha riportato o spedito la merce, perché il cliente non ha modo di dirlo	grave	fermo	no	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+qa-flussi|un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai	grave	fermo	no	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+qa-flussi|un fattorino con patente o assicurazione scaduta continua a prendere consegne, e il profilo gli dice solo «in scadenza»	grave	fermo	no	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»	bloccante	fermo	no	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+deploy-sre|la regola che dovrebbe fermare il codice rosso esiste su github ma è spenta, non guarda nessun ramo e aspetta un controllo che non esiste	grave	senza_data	sì	2026-11-24 12:54 (riverifica_24_11)	-	no			
+pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18	grave	fermo	no	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+qa-flussi|le email «ordine pronto» e «ordine consegnato» in produzione non partono mai: il grilletto che le accoda non c'è	grave	senza_data	sì	2026-10-24 10:45 (riverifica)	-	no			
+deploy-sre|ogni unione su main pubblica in produzione senza aspettare la ci	bloccante	fermo	no	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio	bloccante	fermo	no	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+sicurezza-auth|il tetto di tre secondi del portiere puo bruciare la sessione di un cliente che era regolarmente dentro	grave	fermo	no	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta	grave	senza_file	sì	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane	grave	fermo	sì	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	sì			
+rls-database|la regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'	grave	file_ambigui	sì	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+pagamenti-stripe|gli ordini già fermati dal trigger della 063 restano con dispute_status open: la 184 vale solo per i reclami nuovi	grave	senza_file	sì	-	-	no			
+privacy-legale|in vendita ci sono 7 alimenti su 9 senza allergeni né ingredienti, e la migrazione nuova li lascia comprabili	grave	senza_file	sì	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi	grave	fermo	no	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			

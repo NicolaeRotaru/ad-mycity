@@ -1,0 +1,1273 @@
+{
+  "versione": 1,
+  "creato": "2026-12-02 23:37",
+  "profilo": "tutto",
+  "base": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "diff": null,
+  "temi_scelti": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12"
+  ],
+  "minori_aperti": 246,
+  "soglia_minori": 100,
+  "minori_ammessi": false,
+  "gravita_cercate": [
+    "bloccante",
+    "grave"
+  ],
+  "ricontrollo": [
+    "bloccante",
+    "grave"
+  ],
+  "palestra_prima": true,
+  "onda_pilota": {
+    "cercatrici": [
+      "S02",
+      "S03"
+    ],
+    "perche": "la ricerca a lotti non ha ancora una misura: dopo la prima onda si guarda il costo vero, e si va avanti solo col sì di Nicola"
+  },
+  "voci_da_ricontrollare": 13,
+  "prepasso": {
+    "voci": 23,
+    "guardate": 13,
+    "tenute_dal_programma": 10,
+    "per_classe": {
+      "senza_data": 6,
+      "fermo": 13,
+      "senza_file": 3,
+      "file_ambigui": 1
+    },
+    "storia_corta": true
+  },
+  "ultracode_modo": "no",
+  "cerca_nuovi": true,
+  "file_perimetro": 4797,
+  "codice_fuori_profilo": 0,
+  "lenti_fuori": [],
+  "angoli_fuori": [],
+  "sessioni": {
+    "S01": {
+      "tema": "S01",
+      "nome": "Ricontrollo dei difetti aperti",
+      "rischio": "alto",
+      "lenti": [],
+      "angoli": [],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "voci_gravi": true,
+      "lotti": [
+        {
+          "id": "L01",
+          "voci": 13
+        }
+      ],
+      "onda": 1
+    },
+    "S02": {
+      "tema": "S02",
+      "nome": "I soldi senza carta",
+      "rischio": "alto",
+      "lenti": [
+        "pagamenti-stripe",
+        "qa-flussi"
+      ],
+      "angoli": [
+        "X-soldi",
+        "X-regole-business",
+        "Z-rimborso-contanti",
+        "X-concorrenza"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 9,
+          "kb": 283
+        },
+        {
+          "id": "L02",
+          "file": 21,
+          "kb": 292
+        },
+        {
+          "id": "L03",
+          "file": 31,
+          "kb": 298
+        },
+        {
+          "id": "L04",
+          "file": 36,
+          "kb": 282
+        },
+        {
+          "id": "L05",
+          "file": 8,
+          "kb": 64
+        }
+      ],
+      "onda": 1
+    },
+    "S03": {
+      "tema": "S03",
+      "nome": "La carta e Stripe",
+      "rischio": "alto",
+      "lenti": [
+        "pagamenti-stripe"
+      ],
+      "angoli": [],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 33,
+          "kb": 292
+        },
+        {
+          "id": "L02",
+          "file": 13,
+          "kb": 295
+        },
+        {
+          "id": "L03",
+          "file": 23,
+          "kb": 249
+        }
+      ],
+      "onda": 1
+    },
+    "S04": {
+      "tema": "S04",
+      "nome": "L'attaccante",
+      "rischio": "alto",
+      "lenti": [
+        "sicurezza-auth",
+        "ai-endpoints"
+      ],
+      "angoli": [
+        "Y-attaccante-anonimo",
+        "Y-attaccante-cliente",
+        "Y-attaccante-negozio-rider",
+        "Z-account-di-prova"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 32,
+          "kb": 280
+        },
+        {
+          "id": "L02",
+          "file": 30,
+          "kb": 300
+        },
+        {
+          "id": "L03",
+          "file": 23,
+          "kb": 252
+        },
+        {
+          "id": "L04",
+          "file": 24,
+          "kb": 264
+        },
+        {
+          "id": "L05",
+          "file": 19,
+          "kb": 289
+        },
+        {
+          "id": "L06",
+          "file": 33,
+          "kb": 288
+        },
+        {
+          "id": "L07",
+          "file": 42,
+          "kb": 299
+        },
+        {
+          "id": "L08",
+          "file": 41,
+          "kb": 297
+        }
+      ],
+      "onda": 2
+    },
+    "S04b": {
+      "tema": "S04",
+      "nome": "L'attaccante",
+      "rischio": "alto",
+      "lenti": [
+        "sicurezza-auth",
+        "ai-endpoints"
+      ],
+      "angoli": [
+        "Y-attaccante-anonimo",
+        "Y-attaccante-cliente",
+        "Y-attaccante-negozio-rider",
+        "Z-account-di-prova"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 27,
+          "kb": 297
+        }
+      ],
+      "onda": 2
+    },
+    "S05": {
+      "tema": "S05",
+      "nome": "Il database",
+      "rischio": "alto",
+      "lenti": [
+        "rls-database"
+      ],
+      "angoli": [
+        "X-permessi-db-live",
+        "Y-dati-veri-incoerenti",
+        "Z-database-a-163",
+        "Z-account-di-prova"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 44,
+          "kb": 295
+        },
+        {
+          "id": "L02",
+          "file": 83,
+          "kb": 294
+        },
+        {
+          "id": "L03",
+          "file": 32,
+          "kb": 300
+        },
+        {
+          "id": "L04",
+          "file": 47,
+          "kb": 297
+        },
+        {
+          "id": "L05",
+          "file": 55,
+          "kb": 300
+        },
+        {
+          "id": "L06",
+          "file": 52,
+          "kb": 297
+        },
+        {
+          "id": "L07",
+          "file": 12,
+          "kb": 270
+        },
+        {
+          "id": "L08",
+          "file": 7,
+          "kb": 79
+        }
+      ],
+      "onda": 2
+    },
+    "S06": {
+      "tema": "S06",
+      "nome": "Il viaggio del cliente",
+      "rischio": "alto",
+      "lenti": [
+        "qa-flussi",
+        "api-backend",
+        "frontend-ux"
+      ],
+      "angoli": [
+        "X-flussi-utente",
+        "Y-tempo-e-date",
+        "X-concorrenza"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 20,
+          "kb": 202
+        },
+        {
+          "id": "L02",
+          "file": 16,
+          "kb": 261
+        },
+        {
+          "id": "L03",
+          "file": 19,
+          "kb": 286
+        },
+        {
+          "id": "L04",
+          "file": 22,
+          "kb": 230
+        },
+        {
+          "id": "L05",
+          "file": 23,
+          "kb": 297
+        },
+        {
+          "id": "L06",
+          "file": 47,
+          "kb": 299
+        },
+        {
+          "id": "L07",
+          "file": 45,
+          "kb": 300
+        },
+        {
+          "id": "L08",
+          "file": 37,
+          "kb": 298
+        }
+      ],
+      "onda": 2
+    },
+    "S06b": {
+      "tema": "S06",
+      "nome": "Il viaggio del cliente",
+      "rischio": "alto",
+      "lenti": [
+        "qa-flussi",
+        "api-backend",
+        "frontend-ux"
+      ],
+      "angoli": [
+        "X-flussi-utente",
+        "Y-tempo-e-date",
+        "X-concorrenza"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 50,
+          "kb": 272
+        },
+        {
+          "id": "L02",
+          "file": 24,
+          "kb": 294
+        },
+        {
+          "id": "L03",
+          "file": 32,
+          "kb": 299
+        },
+        {
+          "id": "L04",
+          "file": 30,
+          "kb": 291
+        },
+        {
+          "id": "L05",
+          "file": 33,
+          "kb": 300
+        },
+        {
+          "id": "L06",
+          "file": 22,
+          "kb": 152
+        }
+      ],
+      "onda": 2
+    },
+    "S07": {
+      "tema": "S07",
+      "nome": "Chi lavora: negozio e fattorino",
+      "rischio": "alto",
+      "lenti": [
+        "frontend-ux",
+        "qa-flussi"
+      ],
+      "angoli": [
+        "X-regole-business"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 28,
+          "kb": 288
+        },
+        {
+          "id": "L02",
+          "file": 38,
+          "kb": 295
+        },
+        {
+          "id": "L03",
+          "file": 20,
+          "kb": 299
+        },
+        {
+          "id": "L04",
+          "file": 23,
+          "kb": 299
+        },
+        {
+          "id": "L05",
+          "file": 44,
+          "kb": 293
+        },
+        {
+          "id": "L06",
+          "file": 28,
+          "kb": 297
+        },
+        {
+          "id": "L07",
+          "file": 37,
+          "kb": 294
+        },
+        {
+          "id": "L08",
+          "file": 24,
+          "kb": 202
+        }
+      ],
+      "onda": 2
+    },
+    "S08": {
+      "tema": "S08",
+      "nome": "La cabina di Nicola, gli avvisi, gli errori silenziosi",
+      "rischio": "alto",
+      "lenti": [
+        "api-backend",
+        "dati-analytics"
+      ],
+      "angoli": [
+        "Y-errori-silenziosi",
+        "Y-avvisi-e-notifiche"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 26,
+          "kb": 284
+        },
+        {
+          "id": "L02",
+          "file": 23,
+          "kb": 297
+        },
+        {
+          "id": "L03",
+          "file": 25,
+          "kb": 282
+        },
+        {
+          "id": "L04",
+          "file": 27,
+          "kb": 300
+        },
+        {
+          "id": "L05",
+          "file": 44,
+          "kb": 298
+        },
+        {
+          "id": "L06",
+          "file": 24,
+          "kb": 260
+        }
+      ],
+      "onda": 3
+    },
+    "S09": {
+      "tema": "S09",
+      "nome": "Privacy, leggi e promesse",
+      "rischio": "medio",
+      "lenti": [
+        "privacy-legale"
+      ],
+      "angoli": [
+        "X-privacy-ciclo",
+        "Y-promesse-vs-codice",
+        "Z-documenti-fiscali"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 23,
+          "kb": 284
+        },
+        {
+          "id": "L02",
+          "file": 19,
+          "kb": 234
+        },
+        {
+          "id": "L03",
+          "file": 13,
+          "kb": 297
+        },
+        {
+          "id": "L04",
+          "file": 9,
+          "kb": 150
+        }
+      ],
+      "onda": 3
+    },
+    "S10": {
+      "tema": "S10",
+      "nome": "L'aspetto",
+      "rischio": "medio",
+      "lenti": [
+        "layout-responsive",
+        "coerenza-brand",
+        "tipografia",
+        "accessibilita-visiva",
+        "stati-ui",
+        "immagini-media",
+        "mobile-pwa",
+        "flussi-conversione",
+        "microcopy",
+        "navigazione-gerarchia",
+        "performance-percepita",
+        "accessibilita"
+      ],
+      "angoli": [
+        "X-sito-dal-vero"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 26,
+          "kb": 285
+        },
+        {
+          "id": "L02",
+          "file": 16,
+          "kb": 284
+        },
+        {
+          "id": "L03",
+          "file": 22,
+          "kb": 287
+        },
+        {
+          "id": "L04",
+          "file": 36,
+          "kb": 297
+        },
+        {
+          "id": "L05",
+          "file": 21,
+          "kb": 256
+        },
+        {
+          "id": "L06",
+          "file": 22,
+          "kb": 297
+        },
+        {
+          "id": "L07",
+          "file": 16,
+          "kb": 296
+        },
+        {
+          "id": "L08",
+          "file": 18,
+          "kb": 299
+        }
+      ],
+      "onda": 3
+    },
+    "S10b": {
+      "tema": "S10",
+      "nome": "L'aspetto",
+      "rischio": "medio",
+      "lenti": [
+        "layout-responsive",
+        "coerenza-brand",
+        "tipografia",
+        "accessibilita-visiva",
+        "stati-ui",
+        "immagini-media",
+        "mobile-pwa",
+        "flussi-conversione",
+        "microcopy",
+        "navigazione-gerarchia",
+        "performance-percepita",
+        "accessibilita"
+      ],
+      "angoli": [
+        "X-sito-dal-vero"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 35,
+          "kb": 299
+        },
+        {
+          "id": "L02",
+          "file": 45,
+          "kb": 297
+        },
+        {
+          "id": "L03",
+          "file": 46,
+          "kb": 298
+        },
+        {
+          "id": "L04",
+          "file": 30,
+          "kb": 292
+        },
+        {
+          "id": "L05",
+          "file": 39,
+          "kb": 247
+        },
+        {
+          "id": "L06",
+          "file": 29,
+          "kb": 299
+        },
+        {
+          "id": "L07",
+          "file": 53,
+          "kb": 277
+        },
+        {
+          "id": "L08",
+          "file": 45,
+          "kb": 297
+        }
+      ],
+      "onda": 3
+    },
+    "S10c": {
+      "tema": "S10",
+      "nome": "L'aspetto",
+      "rischio": "medio",
+      "lenti": [
+        "layout-responsive",
+        "coerenza-brand",
+        "tipografia",
+        "accessibilita-visiva",
+        "stati-ui",
+        "immagini-media",
+        "mobile-pwa",
+        "flussi-conversione",
+        "microcopy",
+        "navigazione-gerarchia",
+        "performance-percepita",
+        "accessibilita"
+      ],
+      "angoli": [
+        "X-sito-dal-vero"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 16,
+          "kb": 130
+        }
+      ],
+      "onda": 3
+    },
+    "S11": {
+      "tema": "S11",
+      "nome": "Il sito vero, dal vivo",
+      "rischio": "medio",
+      "lenti": [
+        "performance",
+        "deploy-sre",
+        "mobile-pwa",
+        "performance-percepita"
+      ],
+      "angoli": [
+        "X-produzione-dal-vivo",
+        "X-sito-dal-vero"
+      ],
+      "prefissi": [
+        "live"
+      ],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 15,
+          "kb": 298
+        },
+        {
+          "id": "L02",
+          "file": 9,
+          "kb": 56
+        }
+      ],
+      "onda": 3
+    },
+    "S12": {
+      "tema": "S12",
+      "nome": "Il codice dentro",
+      "rischio": "medio",
+      "lenti": [
+        "architettura",
+        "ai-endpoints"
+      ],
+      "angoli": [
+        "X-prove-automatiche"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 29,
+          "kb": 279
+        },
+        {
+          "id": "L02",
+          "file": 25,
+          "kb": 292
+        },
+        {
+          "id": "L03",
+          "file": 36,
+          "kb": 299
+        },
+        {
+          "id": "L04",
+          "file": 35,
+          "kb": 287
+        },
+        {
+          "id": "L05",
+          "file": 22,
+          "kb": 264
+        },
+        {
+          "id": "L06",
+          "file": 39,
+          "kb": 288
+        },
+        {
+          "id": "L07",
+          "file": 44,
+          "kb": 299
+        },
+        {
+          "id": "L08",
+          "file": 31,
+          "kb": 237
+        }
+      ],
+      "onda": 4
+    },
+    "S12b": {
+      "tema": "S12",
+      "nome": "Il codice dentro",
+      "rischio": "medio",
+      "lenti": [
+        "architettura",
+        "ai-endpoints"
+      ],
+      "angoli": [
+        "X-prove-automatiche"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 18,
+          "kb": 290
+        },
+        {
+          "id": "L02",
+          "file": 40,
+          "kb": 300
+        },
+        {
+          "id": "L03",
+          "file": 30,
+          "kb": 290
+        },
+        {
+          "id": "L04",
+          "file": 31,
+          "kb": 288
+        },
+        {
+          "id": "L05",
+          "file": 28,
+          "kb": 299
+        },
+        {
+          "id": "L06",
+          "file": 34,
+          "kb": 300
+        },
+        {
+          "id": "L07",
+          "file": 41,
+          "kb": 282
+        },
+        {
+          "id": "L08",
+          "file": 11,
+          "kb": 300
+        }
+      ],
+      "onda": 4
+    },
+    "S12c": {
+      "tema": "S12",
+      "nome": "Il codice dentro",
+      "rischio": "medio",
+      "lenti": [
+        "architettura",
+        "ai-endpoints"
+      ],
+      "angoli": [
+        "X-prove-automatiche"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 31,
+          "kb": 289
+        },
+        {
+          "id": "L02",
+          "file": 22,
+          "kb": 93
+        },
+        {
+          "id": "L03",
+          "file": 1,
+          "kb": 724
+        },
+        {
+          "id": "L04",
+          "file": 27,
+          "kb": 47
+        }
+      ],
+      "onda": 4
+    }
+  },
+  "onde": [
+    [
+      "S01",
+      "S02",
+      "S03"
+    ],
+    [
+      "S04",
+      "S04b",
+      "S05",
+      "S06",
+      "S06b",
+      "S07"
+    ],
+    [
+      "S08",
+      "S09",
+      "S10",
+      "S10b",
+      "S10c",
+      "S11"
+    ],
+    [
+      "S12",
+      "S12b",
+      "S12c"
+    ]
+  ],
+  "preventivo": {
+    "sessioni": 18,
+    "onde": 4,
+    "lotti": 97,
+    "verificatori_attesi": 36,
+    "agenti": 133,
+    "subagenti_max_per_sessione": 10,
+    "usd": 599.7,
+    "token": 23550000,
+    "serve_firma": true,
+    "dollari": {
+      "sessioni": [
+        {
+          "sessione": "S01",
+          "tipo": "ricontrollo",
+          "ultracode": false,
+          "unita": 13,
+          "misurata": true,
+          "atteso": 3.67,
+          "minimo": 1.98,
+          "massimo": 3.67,
+          "fonte": "radiografia del 2/12 (ricontrollo)",
+          "chiusi_attesi": 1
+        },
+        {
+          "sessione": "S02",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 5,
+          "misurata": false,
+          "atteso": 21.5,
+          "minimo": 17.2,
+          "massimo": 43,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S03",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 3,
+          "misurata": false,
+          "atteso": 16.5,
+          "minimo": 13.2,
+          "massimo": 33,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S04",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 8,
+          "misurata": false,
+          "atteso": 29,
+          "minimo": 23.2,
+          "massimo": 58,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S04b",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 1,
+          "misurata": false,
+          "atteso": 11.5,
+          "minimo": 9.2,
+          "massimo": 23,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S05",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 8,
+          "misurata": false,
+          "atteso": 29,
+          "minimo": 23.2,
+          "massimo": 58,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S06",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 8,
+          "misurata": false,
+          "atteso": 29,
+          "minimo": 23.2,
+          "massimo": 58,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S06b",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 6,
+          "misurata": false,
+          "atteso": 24,
+          "minimo": 19.2,
+          "massimo": 48,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S07",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 8,
+          "misurata": false,
+          "atteso": 29,
+          "minimo": 23.2,
+          "massimo": 58,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S08",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 6,
+          "misurata": false,
+          "atteso": 24,
+          "minimo": 19.2,
+          "massimo": 48,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S09",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 4,
+          "misurata": false,
+          "atteso": 19,
+          "minimo": 15.2,
+          "massimo": 38,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S10",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 8,
+          "misurata": false,
+          "atteso": 29,
+          "minimo": 23.2,
+          "massimo": 58,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S10b",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 8,
+          "misurata": false,
+          "atteso": 29,
+          "minimo": 23.2,
+          "massimo": 58,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S10c",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 1,
+          "misurata": false,
+          "atteso": 11.5,
+          "minimo": 9.2,
+          "massimo": 23,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S11",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 2,
+          "misurata": false,
+          "atteso": 14,
+          "minimo": 11.2,
+          "massimo": 28,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S12",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 8,
+          "misurata": false,
+          "atteso": 29,
+          "minimo": 23.2,
+          "massimo": 58,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S12b",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 8,
+          "misurata": false,
+          "atteso": 29,
+          "minimo": 23.2,
+          "massimo": 58,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S12c",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 4,
+          "misurata": false,
+          "atteso": 19,
+          "minimo": 15.2,
+          "massimo": 38,
+          "fonte": "stima di temi.json, mai misurata: il primo giro è un pilota",
+          "chiusi_attesi": 0
+        }
+      ],
+      "quota_regia_e_cf": 0.51,
+      "fonte_quota": "dalla misura usata",
+      "usd_sessioni": {
+        "minimo": 316.38,
+        "atteso": 396.67,
+        "massimo": 789.67
+      },
+      "usd": {
+        "minimo": 478.33,
+        "atteso": 599.7,
+        "massimo": 1193.86
+      },
+      "chiusi_attesi": 1,
+      "usd_per_chiusa_attesa": 5.54,
+      "percento_settimana": 19.7,
+      "per_onda": [
+        {
+          "onda": 1,
+          "sessioni": [
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "atteso": 62.99
+        },
+        {
+          "onda": 2,
+          "sessioni": [
+            "S04",
+            "S04b",
+            "S05",
+            "S06",
+            "S06b",
+            "S07"
+          ],
+          "atteso": 229.05
+        },
+        {
+          "onda": 3,
+          "sessioni": [
+            "S08",
+            "S09",
+            "S10",
+            "S10b",
+            "S10c",
+            "S11"
+          ],
+          "atteso": 191.25
+        },
+        {
+          "onda": 4,
+          "sessioni": [
+            "S12",
+            "S12b",
+            "S12c"
+          ],
+          "atteso": 116.41
+        }
+      ],
+      "mai_misurate": [
+        "S02",
+        "S03",
+        "S04",
+        "S04b",
+        "S05",
+        "S06",
+        "S06b",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S10b",
+        "S10c",
+        "S11",
+        "S12",
+        "S12b",
+        "S12c"
+      ],
+      "avvisi": [
+        "S02: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S03: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S04: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S04b: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S05: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S06: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S06b: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S07: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S08: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S09: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S10: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S10b: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S10c: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S11: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S12: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S12b: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)",
+        "S12c: cerca a lotti mai misurato: stima di temi.json, da pilotare con la soglia scritta prima (regola 10 del 15/11)"
+      ]
+    },
+    "calcolato": "2026-12-02 23:37"
+  }
+}

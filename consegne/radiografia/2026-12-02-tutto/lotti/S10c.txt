@@ -1,0 +1,17 @@
+# lotto<TAB>file  (si legge con grep '^L01\t', mai per intero)
+L01	lib/installabile.ts
+L01	lib/media/foto-del-negozio.ts
+L01	lib/preload-foto.ts
+L01	lib/site-branding.ts
+L01	lib/store-customization.ts
+L01	lib/store-site.ts
+L01	lib/ui/altezza-barra-azioni.ts
+L01	lib/ui/barra-in-fondo.ts
+L01	lib/ui/freno-doppio-tocco.ts
+L01	lib/ui/schede-in-fondo.ts
+L01	lib/zod-i18n.ts
+L01	messages/en.json
+L01	messages/it.json
+L01	public/manifest.json
+L01	public/offline.html
+L01	public/sw.js

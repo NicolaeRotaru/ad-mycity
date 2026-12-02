@@ -1,0 +1,55 @@
+---
+tipo: quaderno di bordo della regia
+data: 2026-12-02 23:50
+radiografia: consegne/radiografia/2026-12-02-tutto
+---
+
+# Regia della ricerca completa del 2/12: si parte col pezzo di prova (onda 1)
+
+**In parole semplici.** Nicola ha chiesto di cercare i difetti nuovi del sito, su tutti i 12 temi.
+Si parte solo con un pezzo di prova: il ricontrollo di 13 voci (S01) e due sessioni che cercano (S02, S03).
+Si guarda quanto costa davvero e cosa trova, poi si decide se andare avanti.
+**Cosa cambia per te.** Il pezzo di prova costa circa 63 $ (da 32 a 80 $), con un tetto di 120 $.
+**Cosa devi fare.** Niente prima della fine dell'onda 1: alla FERMATA 2 decidi «via la seconda» oppure no.
+**Cosa non ho verificato.** La ricerca a lotti non è mai stata misurata: tutte le cifre delle cercatrici sono stime.
+
+## Le scelte di Nicola
+- 2/12 23:40 (nella sessione vecchia, dopo aver letto `consegne/audit/2026-12-02-spiegarsi-meglio/dopo.md`): la
+  proposta era «partire solo con un primo pezzo di prova da circa 92 $, con un limite di 120 $» e la soglia qui sotto.
+- 2/12 23:47 (sessione dell'AD session_01R8112L31fJmucFZHCncKHk): «risolvi ciò che devi risolvere e parti con la
+  radiografia». L'AD lo legge come via all'onda 1 sola, col tetto di 120 $ e la soglia proposta.
+- NON firmato: le onde 2, 3 e 4. Servono «via la seconda» e la percentuale della quota letta in app (regola ㉗),
+  perché da lì in poi la spesa supera i 100 $.
+
+## La soglia del pilota (scritta prima del via, regola 4)
+La seconda onda si propone a Nicola solo se tutte e due sono vere:
+1. S02 e S03 insieme sono costate al massimo il doppio della loro stima: 2 × 38 $ = 76 $.
+2. Hanno portato almeno un bloccante o un grave nuovo, verificato da un agente che non l'ha trovato.
+Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto dell'onda 1 è 120 $ e non si alza.
+
+## Le scelte dell'AD
+- Profilo `tutto`, come nel passaggio. Il ricontrollo largo è appena fatto (2/12, PR #1172): qui S01 ha solo le 13
+  voci che il prepasso non ha potuto decidere.
+- Ultracode `no` su tutte: il 26/11 e il 2/12 `create_session` ha rifiutato «/effort», e mandato dopo arriva come testo.
+- Minori aperti 246 (soglia 100): niente minori nuovi (regola ⑳). Si cercano solo bloccanti e gravi.
+- Palestra: il profilo `tutto` non la chiede. Non fatta.
+- Il ramo parte da `ccr-318f2b74-kzl42w` (PR #1172 non ancora unita), così il registro è quello del ricontrollo.
+
+## I numeri
+- Sito `81ae0ca93700328c5b55df471ea677f696b240ab` (lo stesso del preventivo della sessione vecchia).
+- 18 sessioni in 4 onde: S01 S02 S03 | S04 S04b S05 S06 S06b S07 | S08 S09 S10 S10b S10c S11 | S12 S12b S12c.
+- Prepasso: 23 voci, 10 tenute aperte dal programma, 13 agli agenti. 97 lotti, 36 verificatori attesi.
+- Preventivo senza ultracode: 478 · 600 · 1.194 $, circa il 20% della settimana (30,5 $ a punto, da rimisurare).
+- Per onda: 63 · 229 · 191 · 116 $. Onda 1: S01 3,67 $ · S02 21,5 $ (17-43) · S03 16,5 $ (13-33), più la regia.
+- Quota alle 23:45: `status allowed`, `isUsingOverage false`.
+
+## Stato adesso
+- 23:50 F0 fatto dall'AD: `prepara` e `preventivo` verdi. Schede e controlli li fa la regia.
+
+## Il prossimo passo (la regia)
+1. `get_session` senza id: scrivi qui il tuo id. Quota `allowed` e niente overage, altrimenti fermati.
+2. `node cervello/radiografia-sessioni.mjs schede --cartella consegne/radiografia/2026-12-02-tutto --ramo <il tuo ramo> --regista <il tuo id>`
+3. `copertura-prima` e `segnaposti` verdi, commit e push: lo SHA è `SHA_REGISTA`, scrivilo qui.
+4. Apri S01, S02, S03 (F1 della skill), senza ultracode, e scrivi `sessioni.json` con l'ora d'apertura.
+5. Sorveglianza muta. A fine onda: `doppioni`, FERMATA 2 all'AD (session_01R8112L31fJmucFZHCncKHk) con send_message,
+   col costo vero contro la soglia qui sopra. Non si apre l'onda 2 senza il «via la seconda» di Nicola.
