@@ -1,0 +1,83 @@
+{
+  "_cosa_e": "Piano a pacchetti scritto a mano dall AD nello stesso formato di pacchetti-lotto.mjs --scrivi, solo sulle voci scelte (PIANO.md).",
+  "generato": "2026-12-02 15:45",
+  "registro": "sito",
+  "solo_gravi": true,
+  "ondate": [
+    [
+      {
+        "chiave": "app/api/cron/operational-alerts/route.ts",
+        "difetti": [
+          {
+            "chiave": "qa-flussi|un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai"
+          }
+        ]
+      },
+      {
+        "chiave": "lib/email/client.ts",
+        "difetti": [
+          {
+            "chiave": "api-backend|se l'email «nuovo ordine» al negozio non parte, nessuno se ne accorge e nessuno la rimanda"
+          }
+        ]
+      },
+      {
+        "chiave": "app/orders/[id]/return/page.tsx",
+        "difetti": [
+          {
+            "chiave": "privacy-legale|le foto dei resi restano pubbliche su internet per sempre, anche dopo che il cliente cancella l'account"
+          },
+          {
+            "chiave": "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane"
+          }
+        ]
+      },
+      {
+        "chiave": "migrations/126_radiografia_22_agosto.sql",
+        "difetti": [
+          {
+            "chiave": "api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta"
+          }
+        ]
+      },
+      {
+        "chiave": "components/Segnala.tsx",
+        "difetti": [
+          {
+            "chiave": "privacy-legale|le recensioni dei clienti non si possono segnalare, mentre i termini promettono di togliere quelle non genuine"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "chiave": "lib/stripe/payout.ts",
+        "difetti": [
+          {
+            "chiave": "pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio"
+          }
+        ]
+      },
+      {
+        "chiave": "components/StoreLocationPicker.tsx",
+        "difetti": [
+          {
+            "chiave": "qa-flussi|la posizione del negozio può finire lontano da piacenza, o restare quella vecchia, e il modulo la salva lo stesso"
+          }
+        ]
+      },
+      {
+        "chiave": "lib/agenzia/rapporto.ts",
+        "difetti": [
+          {
+            "chiave": "architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi"
+          }
+        ]
+      }
+    ]
+  ],
+  "fuori_dalle_squadre": {
+    "qa-flussi|le email «ordine pronto» e «ordine consegnato» in produzione non partono mai: il grilletto che le accoda non c'è": "gia_riparato_prima: in produzione trg_enqueue_order_status_email e enqueue_order_status_email esistono (select count(*) from pg_trigger where tgname=trg_enqueue_order_status_email → 1, letto il 2026-12-02 15:40); la 150 è nel registro delle migrazioni",
+    "deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma": "non_codice, in parte riparata: RESEND_API_KEY e RESEND_FROM sono in Production su Vercel (creati il 2026-11-06), SUPPORT_EMAIL manca ancora → a Nicola"
+  }
+}

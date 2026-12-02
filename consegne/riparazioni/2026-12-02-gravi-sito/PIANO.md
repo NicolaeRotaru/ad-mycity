@@ -2,12 +2,21 @@
 tipo: quaderno-di-bordo
 data: 2026-12-02 15:05
 fonte: AD digitale, su «chiudi i gravi del sito» di Nicola (2026-12-02 ~14:50)
-stato: FERMATA 1 — aspetta il «via» di Nicola
+stato: ondata 1 in corso (via di Nicola 2026-12-02 ~15:20)
 ---
 
 # Riparazione dei gravi del sito — 2/12/2026
 
-## Stato adesso
+## Stato adesso (2026-12-02 15:50)
+- «Via» di Nicola. Ondata 1 lanciata: workflow `ondata-snella`, run `wf_f88b0a14-a8e`, 5 pacchetti, base `07d6c336`.
+  Piano: `piano-pacchetti.json` (ondata 2 = payout, posizione negozio, voto Google). Dipendenze del sito installate.
+- CORREZIONE: i lavori a orario NON sono rotti. Sono fermi apposta dal 31/10 (`lib/cron/fermo-dei-lavori.ts`):
+  si accendono con `LAVORI_A_ORARIO=accesi` su Vercel dopo il primo giro a mano con Nicola. Non va nel registro.
+- Fuori dalle squadre: email pronto/consegnato = già riparata (grilletto in produzione) · chiave della posta =
+  RESEND c'è, manca SUPPORT_EMAIL (a Nicola) · «Bonifico fatto» = in produzione funziona (funzione e vincolo ci
+  sono), manca solo la migrazione nel deposito: rimandata, non si incontra al lancio.
+
+## Stato alla fermata 1
 - Perimetro fatto col programma (`perimetro.json`, base sito `07d6c336`): 44 seri nel registro, 16 lavorabili,
   24 riservate, 4 senza percorso.
 - Rilette a mano le 16 lavorabili e le 4 senza percorso (regola 4 del 21/11): 14 si riparano col codice, 5 no.
