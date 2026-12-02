@@ -1,8 +1,15 @@
 ---
 tipo: archivio-azioni
-aggiornato: 2026-11-16 01:38
+aggiornato: 2026-12-02 20:52
 fonte: cervello/housekeeping-azioni.mjs
 ---
+
+# 🗄️ Archivio — le card già chiuse
+
+> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
+> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
+> Ultima pulizia: 2026-12-02 20:52 · 129 card totali.
+> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
 
 # 🗄️ Archivio — le card già chiuse
 
@@ -3648,3 +3655,85 @@ Se va bene: una sessione nuova controlla solo le modifiche nuove, con un tetto d
 
 Cosa cambia: con le firme, il sito vero riceve le 78 voci chiuse dell'onda 2 nel giro di un'ora.
 Se va bene: la regista controlla online la cassa, il salvataggio di un prodotto e un rimborso, e te lo scrive.
+
+---
+
+### ✅ #280 — Decidi se i tre Business già venduti scendono a 200 euro · ⏳ accodata 2026-12-02 00:35 · ✅ FATTO 2026-12-02 16:14 · @finanza
+
+**Stato:** ✅ FATTO. Nicola ha risposto il 2/12 verso le 14:40: «I nuovi prezzi valgono per tutti». Poi ha scelto «Sì, lanciale tu». La modifica 999zk è entrata nel database alle 16:14.
+
+**In parole semplici.** Tre attività vere pagavano il Business in contanti più del prezzo nuovo. Caffè di Piacenza pagava 500 euro al mese. Ristorante Alla Piazza Koya e Te La Do Io La Merenda ne pagavano 600. Adesso Caffè di Piacenza e Alla Piazza Koya pagano 200 euro.
+
+**Cosa cambia per te.** I due che non hanno ancora firmato leggono 200 euro sul link. Quando firmano, anche l'ordine a SDG dice 200 euro.
+
+**Cosa devi fare tu.** Niente.
+
+**Cosa non ho verificato.** Le promesse fatte di persona ai tre titolari non le conosco. Te La Do Io La Merenda l'hai archiviata tu alle 14:54. Il suo abbonamento fermo resta a 600 euro. Il suo ordine a SDG invece è sceso a 200. Se la riapri, dimmelo: l'abbonamento va portato a 200, e va deciso il primo mese, oggi a 300.
+
+Cosa cambia: Caffè di Piacenza passa da 500 a 200 euro al mese, Alla Piazza Koya da 600 a 200.
+Se va bene: niente altro da fare.
+
+- **Colore:** 🔴 (prezzi a clienti veri, scrittura sul database)
+- **Reparto:** finanza
+- **Dettagli tecnici:** NicolaeRotaru/mycity#404, migrazione `999zk`. «Migrazioni a mano», esecuzione 46908983638, tutti i passi verdi. Riletto in sola lettura alle 16:20. In `abbonamenti_servizi` Caffè di Piacenza e Alla Piazza Koya sono a 20000. Te La Do Io La Merenda è `canceled` a 60000. L'archivio l'ha fermata alle 14:54, e il filtro della 999zk l'ha lasciata stare. In `ordini_sdg` la sua riga ha canone 20000 e primo mese 30000. «PROVA - Raquel Cafè» resta a 60000. Collaudo indipendente del senior qa: promossa. Sostituisce la #273.
+
+---
+
+### ✅ #279 — Unisci le tre richieste coi prezzi nuovi, poi aggiorno io vetrina e flussi · ⏳ accodata 2026-12-02 00:35 · ✅ FATTO 2026-12-02 16:41 · @ad
+
+**Stato:** ✅ FATTO. Nicola ha scelto «Sì, lanciale tu» il 2/12 pomeriggio.
+
+**In parole semplici.** I tre abbonamenti costano 100, 200 e 300 euro al mese. Il primo mese resta a metà: 50, 100 e 150 euro. Lo dicono i preventivi, la vetrina di SDG su MyCity e le bozze del flusso 19.
+
+**Cosa cambia per te.** Ogni preventivo nuovo dice 100, 200 e 300 euro. Alle 16:45 ho aperto la pagina del Business di SDG sul sito vero: dice «200 € al mese».
+
+**Cosa devi fare tu.** Niente.
+
+**Cosa non ho verificato.** Il sito di SDG è unito, ma non è ancora pubblicato da nessuna parte. Il primo giro del 16, alle 16:28, non ha letto la mappa di OpenStreetMap. Il secondo è partito alle 16:41: ha letto la mappa e alle 16:50 aspettava le schede dall'AD.
+
+Cosa cambia: dal 2/12 ogni preventivo nuovo dice Base 100, Business 200, Premium 300 euro al mese.
+Se va bene: niente altro da fare.
+
+- **Colore:** 🔴 (prezzi, sito online, database, flussi vivi)
+- **Reparto:** ad
+- **Dettagli tecnici:** unite alle 16:25 NicolaeRotaru/mycity#402, NicolaeRotaru/N8N#48 e NicolaeRotaru/SDG#3. La 999zj è entrata con «Migrazioni a mano», esecuzione 46914333469, tutti i passi verdi. I tre prodotti di SDG sono a 100, 200 e 300. Ripubblicati alle 16:27 «15 · Bozze dei 3 abbonamenti» e «16 · Attività da visitare». Sono accesi, e il 16 è in modalità vera. La versione di prima resta nella storia di n8n. Sostituisce la #271 e la #272.
+
+---
+
+### ✅ #277 — Unisci il sito che va online da solo · ⏳ accodata 2026-11-28 14:55 · ✅ FATTO 2026-11-28 15:12 · @ad
+
+**Stato:** ✅ FATTO. La mycity#379 è unita alle 15:12, sul sì di Nicola dato alla sessione che unisce le richieste. Alle 15:16 il sito di Raquel Cafè rispondeva online, senza nessun «da confermare».
+
+**In parole semplici.** Quando il titolare accetta dal link, la macchina scriveva solo i testi del sito: per questo nella pagina di prova del Raquel Cafè hai visto l'elenco con «da confermare». Adesso quei testi diventano subito un sito vero, con pagine, menu, indirizzo e «Come arrivare». Lo serve il marketplace, che è già su Vercel: non serve nessuna chiave.
+Esempio vero: il Raquel Cafè avrà il suo sito a www.mycity-marketplace.com/sito/raquel-cafe-ffb27af9 appena unisci.
+
+**Cosa cambia per te.** Ogni cliente che accetta ha il sito online da solo, senza passare da SDG. Nella sua pagina «Sito web» legge «Il tuo sito è online» e ha il pulsante per aprirlo e l'indirizzo da mandare ai clienti.
+
+**Cosa devi fare tu.** Unire la richiesta mycity numero 379: l'unione va subito in produzione. Se vuoi un indirizzo tutto suo per ogni cliente, metti anche una chiave di Vercel nel progetto del sito.
+
+**Cosa non ho verificato.** Il sito l'ho generato coi testi veri del Raquel Cafè e l'ho fotografato da file, ma non l'ho visto online: ci va solo con l'unione. I profili di prova non hanno foto, telefono né orari, quindi oggi il sito è fatto di testo e indirizzo.
+
+Cosa cambia: Raquel Cafè, Movida Cafè e la prova SDG hanno il sito online subito dopo l'unione; i prossimi clienti lo hanno appena l'AD scrive i testi.
+Se va bene: con la chiave di Vercel l'AD dà a ogni cliente un indirizzo suo, poi il dominio.
+
+Dettagli: https://github.com/NicolaeRotaru/mycity/pull/379 — rotta `app/sito/[indirizzo]/[[...pagina]]/route.ts`, costruzione `lib/agenzia/sito-finito/`. La chiave è `VERCEL_TOKEN` nelle variabili del progetto mycity. Storia in DECISIONI 2026-11-28 14:55.
+
+---
+
+### ✅ #203 — Cambia oggi le chiavi del database del sito: una chiave segreta non è più segreta · ⏳ accodata 2026-10-11 23:15 · ✅ FATTO (detto da Nicola il 2026-11-29 13:37) · @ad
+
+> ✅ **2026-11-29 13:37 — Fatto, lo dice Nicola in chat.** È la risposta 50 delle domande: «Garante deciso, password sì, chiavi sì, 13/10 ero io». La decisione sul Garante è presa col DPO. Le password dell'amministratore sono cambiate e l'account di prova è bloccato: è la #202. Le chiavi del database sono cambiate: è questa #203. L'accesso da amministratore del 13/10 alle 15:11 era Nicola, non un'intrusione. Nessun sensore lo ha verificato da solo: vale la sua parola.
+
+> ⏰ **2026-10-31 09:15 — Ancora aperta: l'ho ricontrollato oggi.** La procedura nuova te l'ho scritta in chat stamattina. La parte della chiave di servizio sul sito aspetta l'unione dell'ondata 1.
+
+> ⏰ **2026-10-24 14:20 — È ancora la cosa più urgente.** Il piano di riparazione la mette oggi, insieme alla #202, prima di tutto il resto. Finché la chiave vecchia vive, il giorno della chiave della #210 non può partire.
+
+> ⚠️ **2026-10-12 17:55 — Ancora aperta.** Accettata 244 volte in 24 ore, tutte letture del sito. Nel database nessuna traccia di intrusi. La procedura collaudata è in chat del 12/10.
+
+**In parole semplici.** Una chiave del database è finita dove la vede chiunque. Dove e perché sono in chat: questo file è pubblico.
+
+**Cosa cambia:** finché funziona, chi la trova legge e cambia i dati del sito. Toglierla da Vercel non basta: va spenta su Supabase.
+
+**Cosa devi fare tu.** I passi della chat del 12/10, nell'ordine. Mai tornare a una pubblicazione vecchia. Sul Garante decidi col DPO entro mercoledì 14 ottobre in serata.
+
+**Se va bene:** controllo che il sito pubblicato abbia solo la chiave pubblica.

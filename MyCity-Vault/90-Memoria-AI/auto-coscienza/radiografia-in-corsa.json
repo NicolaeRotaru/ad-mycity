@@ -1,295 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-01 23:36",
+  "aggiornato": "2026-12-02 16:50",
   "scansioni": [
-    {
-      "quando": "2026-08-27 09:59",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/auto-fix.mjs": "f88d3216b4a2",
-        "cervello/bottega/guardia-esecuzione.mjs": "8c62ea73c934",
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/bottega/testo-lavoro.mjs": "1f66c1b2498c",
-        "cervello/c4-cancelli.mjs": "299ad678f271",
-        "cervello/cancello-lotto.mjs": "e8ce2d15565b",
-        "cervello/consenso-azione.mjs": "f94cfabeb520",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a",
-        "cervello/mutazioni-senza-esecutore.mjs": "932199cb3e2f",
-        "cervello/ordini-in-ritardo.mjs": "b10571f16793",
-        "cervello/prove-difetti.mjs": "72043249d62a",
-        "cervello/sentinella-dati.mjs": "9e84f5094709",
-        "cervello/sorvegliante.mjs": "e7b0e63ffa68",
-        "cervello/stati-che-nessuno-capisce.mjs": "15939e753cd3",
-        "cervello/tasso-lezioni.mjs": "594643c191c3",
-        "cervello/vincoli-senza-cieco.mjs": "1d996103a596",
-        "cervello/workflow-partono.mjs": "721f536b6e30"
-      }
-    },
-    {
-      "quando": "2026-08-27 10:26",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-846"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/auto-fix.mjs": "f88d3216b4a2",
-        "cervello/bottega/guardia-esecuzione.mjs": "8c62ea73c934",
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/bottega/testo-lavoro.mjs": "1f66c1b2498c",
-        "cervello/c4-cancelli.mjs": "299ad678f271",
-        "cervello/cancello-lotto.mjs": "e8ce2d15565b",
-        "cervello/consenso-azione.mjs": "f94cfabeb520",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a",
-        "cervello/mutazioni-senza-esecutore.mjs": "932199cb3e2f",
-        "cervello/ordini-in-ritardo.mjs": "b10571f16793",
-        "cervello/permessi-elenco.mjs": "3e1d0cc4a8c6",
-        "cervello/prove-difetti.mjs": "72043249d62a",
-        "cervello/sentinella-dati.mjs": "9e84f5094709",
-        "cervello/sorvegliante.mjs": "e7b0e63ffa68",
-        "cervello/stati-che-nessuno-capisce.mjs": "15939e753cd3",
-        "cervello/tasso-lezioni.mjs": "594643c191c3",
-        "cervello/vincoli-senza-cieco.mjs": "1d996103a596",
-        "cervello/workflow-partono.mjs": "721f536b6e30"
-      }
-    },
-    {
-      "quando": "2026-08-27 11:14",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-848"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/auto-fix.mjs": "f88d3216b4a2",
-        "cervello/bottega/guardia-esecuzione.mjs": "8c62ea73c934",
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/bottega/testo-lavoro.mjs": "1f66c1b2498c",
-        "cervello/c4-cancelli.mjs": "299ad678f271",
-        "cervello/cancello-lotto.mjs": "e8ce2d15565b",
-        "cervello/chiusura-dichiarata.mjs": "ebb99d7aa3a0",
-        "cervello/consenso-azione.mjs": "f94cfabeb520",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a",
-        "cervello/mutazioni-senza-esecutore.mjs": "932199cb3e2f",
-        "cervello/ordini-in-ritardo.mjs": "b10571f16793",
-        "cervello/permessi-elenco.mjs": "3e1d0cc4a8c6",
-        "cervello/prova-ammissibile.mjs": "828f669d042f",
-        "cervello/prove-difetti.mjs": "72043249d62a",
-        "cervello/sentinella-dati.mjs": "9e84f5094709",
-        "cervello/sorvegliante.mjs": "e7b0e63ffa68",
-        "cervello/stati-che-nessuno-capisce.mjs": "15939e753cd3",
-        "cervello/tasso-lezioni.mjs": "594643c191c3",
-        "cervello/vincoli-senza-cieco.mjs": "1d996103a596",
-        "cervello/workflow-partono.mjs": "721f536b6e30"
-      }
-    },
-    {
-      "quando": "2026-08-27 11:51",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "AR-848",
-        "AR-849"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/auto-fix.mjs": "f88d3216b4a2",
-        "cervello/bottega/guardia-esecuzione.mjs": "8c62ea73c934",
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/bottega/testo-lavoro.mjs": "1f66c1b2498c",
-        "cervello/c4-cancelli.mjs": "299ad678f271",
-        "cervello/cancello-lotto.mjs": "e8ce2d15565b",
-        "cervello/chiusura-dichiarata.mjs": "ebb99d7aa3a0",
-        "cervello/consenso-azione.mjs": "f94cfabeb520",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/housekeeping-azioni.mjs": "5a9d8c2c2e3a",
-        "cervello/mutazioni-senza-esecutore.mjs": "932199cb3e2f",
-        "cervello/ordini-in-ritardo.mjs": "b10571f16793",
-        "cervello/permessi-elenco.mjs": "3e1d0cc4a8c6",
-        "cervello/prova-ammissibile.mjs": "2f6350b4a038",
-        "cervello/prove-difetti.mjs": "72043249d62a",
-        "cervello/sentinella-dati.mjs": "9e84f5094709",
-        "cervello/sorvegliante.mjs": "e7b0e63ffa68",
-        "cervello/stati-che-nessuno-capisce.mjs": "15939e753cd3",
-        "cervello/tasso-lezioni.mjs": "594643c191c3",
-        "cervello/vincoli-senza-cieco.mjs": "1d996103a596",
-        "cervello/workflow-partono.mjs": "721f536b6e30"
-      }
-    },
-    {
-      "quando": "2026-08-27 12:08",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/auto-fix.mjs": "f88d3216b4a2",
-        "cervello/bottega/guardia-esecuzione.mjs": "834a9e314961",
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/bottega/testo-lavoro.mjs": "1f66c1b2498c",
-        "cervello/c4-cancelli.mjs": "299ad678f271",
-        "cervello/cancello-lotto.mjs": "7a822f5e94f5",
-        "cervello/chiusura-dichiarata.mjs": "ebb99d7aa3a0",
-        "cervello/consenso-azione.mjs": "f94cfabeb520",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/housekeeping-azioni.mjs": "cd156928c1d9",
-        "cervello/mutazioni-senza-esecutore.mjs": "932199cb3e2f",
-        "cervello/non-vacuita.mjs": "f39a813c32ec",
-        "cervello/ordini-in-ritardo.mjs": "b10571f16793",
-        "cervello/perimetro-mutazioni.mjs": "f0e5685f1d74",
-        "cervello/permessi-elenco.mjs": "3e1d0cc4a8c6",
-        "cervello/prova-ammissibile.mjs": "2f6350b4a038",
-        "cervello/prove-difetti.mjs": "72043249d62a",
-        "cervello/sentinella-dati.mjs": "9e84f5094709",
-        "cervello/sorvegliante.mjs": "8e9881d67734",
-        "cervello/stati-che-nessuno-capisce.mjs": "15939e753cd3",
-        "cervello/tasso-lezioni.mjs": "594643c191c3",
-        "cervello/vincoli-senza-cieco.mjs": "1d996103a596",
-        "cervello/workflow-partono.mjs": "721f536b6e30"
-      }
-    },
-    {
-      "quando": "2026-08-27 13:28",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-853"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/auto-fix.mjs": "f88d3216b4a2",
-        "cervello/bottega/guardia-esecuzione.mjs": "834a9e314961",
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/bottega/testo-lavoro.mjs": "1f66c1b2498c",
-        "cervello/c4-cancelli.mjs": "299ad678f271",
-        "cervello/cancello-lotto.mjs": "7a822f5e94f5",
-        "cervello/chiusura-dichiarata.mjs": "ebb99d7aa3a0",
-        "cervello/consenso-azione.mjs": "f94cfabeb520",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/housekeeping-azioni.mjs": "cd156928c1d9",
-        "cervello/mutazioni-senza-esecutore.mjs": "932199cb3e2f",
-        "cervello/ordini-in-ritardo.mjs": "b10571f16793",
-        "cervello/permessi-elenco.mjs": "3e1d0cc4a8c6",
-        "cervello/prossimo-ar.mjs": "d0a20027efa6",
-        "cervello/prova-ammissibile.mjs": "2f6350b4a038",
-        "cervello/prove-difetti.mjs": "72043249d62a",
-        "cervello/sentinella-dati.mjs": "9e84f5094709",
-        "cervello/sorvegliante.mjs": "8e9881d67734",
-        "cervello/stati-che-nessuno-capisce.mjs": "15939e753cd3",
-        "cervello/tasso-lezioni.mjs": "594643c191c3",
-        "cervello/vincoli-senza-cieco.mjs": "1d996103a596",
-        "cervello/workflow-partono.mjs": "721f536b6e30"
-      }
-    },
-    {
-      "quando": "2026-08-27 14:40",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-854"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/auto-fix.mjs": "f88d3216b4a2",
-        "cervello/bottega/guardia-esecuzione.mjs": "834a9e314961",
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/bottega/testo-lavoro.mjs": "1f66c1b2498c",
-        "cervello/c4-cancelli.mjs": "299ad678f271",
-        "cervello/cancello-lotto.mjs": "7a822f5e94f5",
-        "cervello/chiusura-dichiarata.mjs": "ebb99d7aa3a0",
-        "cervello/consenso-azione.mjs": "f94cfabeb520",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/housekeeping-azioni.mjs": "cd156928c1d9",
-        "cervello/mutazioni-senza-esecutore.mjs": "932199cb3e2f",
-        "cervello/ordini-in-ritardo.mjs": "b10571f16793",
-        "cervello/permessi-elenco.mjs": "3e1d0cc4a8c6",
-        "cervello/prossimo-ar.mjs": "d0a20027efa6",
-        "cervello/prova-ammissibile.mjs": "2f6350b4a038",
-        "cervello/prove-difetti.mjs": "72043249d62a",
-        "cervello/sentinella-dati.mjs": "9e84f5094709",
-        "cervello/si-capisce.mjs": "843c2654ed0e",
-        "cervello/sorvegliante.mjs": "8e9881d67734",
-        "cervello/stati-che-nessuno-capisce.mjs": "15939e753cd3",
-        "cervello/tasso-lezioni.mjs": "594643c191c3",
-        "cervello/vincoli-senza-cieco.mjs": "1d996103a596",
-        "cervello/workflow-partono.mjs": "721f536b6e30"
-      }
-    },
-    {
-      "quando": "2026-08-27 15:08",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-856"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/auto-fix.mjs": "f88d3216b4a2",
-        "cervello/bottega/guardia-esecuzione.mjs": "834a9e314961",
-        "cervello/bottega/scelta-worker.mjs": "6d90444eadbe",
-        "cervello/bottega/testo-lavoro.mjs": "1f66c1b2498c",
-        "cervello/c4-cancelli.mjs": "299ad678f271",
-        "cervello/cancello-lotto.mjs": "7a822f5e94f5",
-        "cervello/chiusura-dichiarata.mjs": "ebb99d7aa3a0",
-        "cervello/consenso-azione.mjs": "f94cfabeb520",
-        "cervello/costo-ai.mjs": "6c9b6b375cc0",
-        "cervello/guardiano-tempo.mjs": "a7c2e6632a07",
-        "cervello/housekeeping-azioni.mjs": "cd156928c1d9",
-        "cervello/mutazioni-senza-esecutore.mjs": "932199cb3e2f",
-        "cervello/ordini-in-ritardo.mjs": "b10571f16793",
-        "cervello/permessi-elenco.mjs": "3e1d0cc4a8c6",
-        "cervello/prossimo-ar.mjs": "d0a20027efa6",
-        "cervello/prova-ammissibile.mjs": "2f6350b4a038",
-        "cervello/prove-difetti.mjs": "72043249d62a",
-        "cervello/sentinella-dati.mjs": "9e84f5094709",
-        "cervello/si-capisce.mjs": "843c2654ed0e",
-        "cervello/sorvegliante.mjs": "8e9881d67734",
-        "cervello/stati-che-nessuno-capisce.mjs": "15939e753cd3",
-        "cervello/tasso-lezioni.mjs": "594643c191c3",
-        "cervello/vincoli-senza-cieco.mjs": "1d996103a596",
-        "cervello/workflow-partono.mjs": "721f536b6e30"
-      }
-    },
     {
       "quando": "2026-08-27 16:10",
       "casa": "macchina",
@@ -8947,6 +8659,138 @@
       "nota": "",
       "file": {
         "cervello/coerenza-fatti.mjs": "b25736c72435"
+      }
+    },
+    {
+      "quando": "2026-12-02 00:02",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/agente/aggiungi/route.ts": "97e7c225e5f7"
+      }
+    },
+    {
+      "quando": "2026-12-02 00:58",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "migrations/999zj_i_tre_abbonamenti_di_sdg_costano_100_200_300.sql": "bf34322c56bb"
+      }
+    },
+    {
+      "quando": "2026-12-02 00:58",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/seller/abbonamento/page.tsx": "dc61f7de2eba"
+      }
+    },
+    {
+      "quando": "2026-12-02 00:58",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "collaudo qa x2",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Nei file toccati niente di aperto: le frasi imprecise dell'analisi SDG trovate dal collaudo sono corrette in ee3e726. Il caso del link a 200 con canone 500/600 (preventivo aperto) sta in file non toccati (abbonamento-contanti.ts, leggi-preventivo.ts, ordine-sdg.ts), c'era già prima, ed è nella card #280.",
+      "file": {
+        "lib/agenti/scheda.ts": "7f0faf8e4942",
+        "lib/agenzia/lavoro-consegnato/sdg/analisi.json": "2c3129a3a920",
+        "lib/agenzia/lavoro-consegnato/sdg/sito.json": "9470900e4665",
+        "lib/agenzia/lavoro-consegnato/sdg/social.json": "a186d5b762fd",
+        "lib/agenzia/preventivo.ts": "d582ed081932"
+      }
+    },
+    {
+      "quando": "2026-12-02 14:53",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/mappa-azienda.mjs": "4cde2e1a0c77",
+        "cervello/scheda-cliente.mjs": "91a530c5c36c"
+      }
+    },
+    {
+      "quando": "2026-12-02 16:49",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/admin/regole-approvazione.ts": "a740c0bff291",
+        "lib/auth/decisione-portiere.ts": "534e34db1785",
+        "lib/seller/cosa-manca-alla-vetrina.ts": "14a52d8d1bdd"
+      }
+    },
+    {
+      "quando": "2026-12-02 16:50",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "Il modulo /sell accetta la partita IVA «00000000000» che poi l'approvazione rifiuta",
+        "Se la partita IVA entra dal modulo dei bonifici l'avviso a Nicola dice «dati fiscali cambiati» e non se il negozio si può approvare"
+      ],
+      "nota": "",
+      "file": {
+        "app/api/seller/partita-iva/route.ts": "304e43770d53",
+        "app/api/seller/titolare/route.ts": "cdd80212925a"
+      }
+    },
+    {
+      "quando": "2026-12-02 16:50",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "In «Dati del negozio» la partita IVA si chiede due volte quando manca e il modulo dei bonifici non vede quella appena salvata",
+        "Il titolo della pagina dice «Profilo negozio» mentre la voce del menu in verifica dice «Dati del negozio»",
+        "Col pagamento dell'abbonamento fallito il negozio in verifica riceve un link all'aiuto che per lui è chiuso"
+      ],
+      "nota": "",
+      "file": {
+        "app/sell/page.tsx": "293128304bb9",
+        "app/seller/layout.tsx": "a9e98d4a521d",
+        "app/seller/partita-iva/page.tsx": "1739e497ebe4",
+        "app/seller/profile/page.tsx": "f80ec9574a7b",
+        "components/seller/PartitaIvaDelNegozio.tsx": "8f3910ad24f0",
+        "components/seller/SellerShell.tsx": "4ba29954b638"
       }
     }
   ]
