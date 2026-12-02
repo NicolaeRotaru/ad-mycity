@@ -2138,3 +2138,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **I flussi:** «15 · Bozze dei 3 abbonamenti» e «16 · Attività da visitare» ripubblicati alle 16:27, accesi, il 16 in modalità vera. Il primo giro del 16, alle 16:28, non ha letto la mappa di OpenStreetMap. Il secondo, alle 16:41, l'ha letta e aspettava le schede dall'AD.
 - **Ricontrollato in sola lettura:** i tre prodotti di SDG sono a 100, 200 e 300. La pagina del Business di SDG sul sito vero dice «200 € al mese». `site_settings.agenzia` è vuoto, quindi i prezzi vengono dal codice.
 - **La memoria dei prezzi:** la ad-mycity#1170 era bocciata dal controllo di leggibilità e in conflitto con main. L'ho unita nella ad-mycity#1173, con le frasi difficili riscritte e la radiografia registrata.
+## 2026-12-02 16:35 — Il percorso intero: il titolare in verifica vede cosa manca e apre «Dati del negozio» (🟡, da unire con la firma di Nicola)
+
+- **Chi l'ha chiesto:** Nicola, alle 15:04: «ti occupi di tutto il filone», dall'agente che inserisce il negozio al cliente che compra. La radiografia del sito la fa un'altra sessione.
+- **Cosa ho misurato, in sola lettura:** 4 attività aggiunte dagli agenti, 2 titolari confermati dal link (uno è la prova di Raquel Cafè), 0 dati e 0 prodotti dopo la conferma. Te La Do Io: entrato una volta il 30/11 alle 14:35, 0 avvisi ricevuti. 0 negozi nuovi su 6 con orari o posizione. «PROVA - Raquel Cafè» approvato e visibile, vuoto.
+- **Le cause nel sito:** la pagina d'attesa diceva «ultimo passo: chi firma» e la partita IVA, pretesa dall'approvazione, non si chiedeva; «Dati del negozio» era chiusa a chi è in verifica; l'avviso a Nicola diceva «ora si può approvare» anche senza partita IVA.
+- **Cosa ho fatto:** NicolaeRotaru/mycity#408, ramo `ccr-a1de8807-xhvzil`. Collaudo con due lenti, due collaudatori `tech` e `qa` che non avevano costruito: bocciata la pagina d'attesa che non si rinfrescava e 4 prove vecchie; corrette, con prove rosse senza la correzione. Cinque minori nel registro del sito. Armonia da 25/385 a 30/386.
+- **Perché non l'ordine vero:** sul sito vero avrebbe scritto un ordine finto; la palestra è indietro di 113 migrazioni e non raggiungibile da questa sessione.
+- **Carte accodate:** #281 (unione e scelte A1, A2, A4), #282 (archiviare Raquel), #283 (cancellare la palestra).
+- **Colore:** 🟡, codice in un ramo con richiesta di unione; l'unione e le carte 🔴 sono di Nicola.
+
