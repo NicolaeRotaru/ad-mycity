@@ -2,7 +2,7 @@
 tipo: strategia
 data: 2026-12-02 19:30
 autore: AD digitale
-fonte: richiesta di Nicola del 2/12/2026; ricerca `consegne/social/ricerca-piacenza-organico.md`; calendari in `consegne/social/mycity/` e `consegne/social/sdg/`
+fonte: la richiesta di Nicola del 2/12/2026, la ricerca `consegne/social/ricerca-piacenza-organico.md` e i calendari in `consegne/social/mycity/` e `consegne/social/sdg/`
 colore: verde per il piano e le bozze; rosso per ogni pubblicazione, per scrivere a persone o gruppi e per ogni spesa
 ---
 
@@ -22,7 +22,7 @@ Esempio: il 10 dicembre MyCity pubblica il reel «Benvenuto su MyCity: Pane Quot
 - Niente esce senza il tuo via. Pubblicare resta una tua firma.
 
 ## Cosa devi fare
-- **Aprire o confermare i sei profili**: Instagram, Facebook e TikTok per MyCity e per SDG. Per MyCity ho proposto `@mycity.piacenza`.
+- **Aprire o confermare i sei profili**, tre per marchio. Per MyCity ho proposto `@mycity.piacenza`.
 - **Mettere la chiave dell'AI Gateway** per le foto realistiche. Senza la chiave, gli sfondi sono disegni.
 - **Chiedere al titolare di Pane Quotidiano** se va bene nominarlo nei 3 pezzi che parlano di lui (10, 17 e 28 dicembre).
 - **Guardare la prima settimana** e dirmi sì, no o cosa cambiare.

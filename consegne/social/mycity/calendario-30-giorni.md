@@ -8,18 +8,20 @@ stato: da_approvare
 
 # Calendario social MyCity: 3 dicembre 2026 - 1 gennaio 2027
 
+> **In due righe.** Trenta giorni di contenuti di MyCity, già scritti: ogni giorno un pezzo nel feed e tre storie. Esce solo quello che approvi.
+
 ## In parole semplici
-Questo è il calendario di 30 giorni per Instagram, Facebook e TikTok di MyCity. Ogni giorno c'è **1 contenuto nel feed e 3 storie**: in tutto 30 pezzi di feed (20 reel, 6 caroselli, 4 post foto) e 90 storie. Esempio: il 10 dicembre esce il reel «Benvenuto su MyCity: Pane Quotidiano», quel giorno ci sono anche 3 storie (buongiorno alle 8, quiz alle 13, link alle 20:30). Parlano a due pubblici: i piacentini che comprano e i titolari che possono entrare gratis. Ogni pezzo sceglie uno solo. Il contratto completo di ogni pezzo (scene, testi, didascalie, prompt delle immagini) sta nel file `calendario-30-giorni.json`; questa pagina è la versione da leggere.
+Questo è il calendario di 30 giorni per Instagram, Facebook e TikTok di MyCity. Ogni giorno c'è **1 contenuto nel feed e 3 storie**: in tutto 30 pezzi di feed (20 reel, 6 caroselli, 4 post foto) e 90 storie. Esempio: il 10 dicembre esce il reel «Benvenuto su MyCity: Pane Quotidiano», quel giorno ci sono anche 3 storie (buongiorno alle 8, quiz alle 13, link alle 20:30). Parlano a due pubblici: i piacentini che comprano e i titolari che possono entrare gratis. Ogni pezzo sceglie uno solo. Il contratto completo di ogni pezzo sta nel file `calendario-30-giorni.json`: scene, testi, didascalie e prompt delle immagini. Questa pagina è la versione da leggere.
 
 ## Cosa cambia per te
-Non devi scrivere niente: i testi sono già pronti. Il feed ha una regola semplice. Ogni giorno si pubblica una sola cosa: di solito alle 18:30, e alle 11:30 in molte domeniche e nei festivi (l'ora esatta è nella tabella). Le storie escono alle 8:00, alle 13:00 e alle 20:30. La prima settimana (3-9 dicembre) presenta il profilo: chi siamo (3/12), come funziona (4/12), entra gratis (5/12).
+Non devi scrivere niente: i testi sono già pronti. Il feed ha una regola semplice. Ogni giorno si pubblica una sola cosa: di solito alle 18:30, e alle 11:30 in molte domeniche e nei festivi (l'ora esatta è nella tabella). Le storie escono alle 8:00, alle 13:00 e alle 20:30. La prima settimana, dal 3 al 9 dicembre, presenta il profilo. Il 3 dicembre dice chi siamo, il 4 come funziona, il 5 che si entra gratis.
 
 ## Cosa devi fare
-1. **Dire sì o no al calendario.** Se vuoi cambiare un pezzo, dimmi la data. Niente esce senza il tuo via (pubblicare è 🔴).
-2. **Confermare i profili.** Il nome `@mycity.piacenza` è «da aprire»: non so se esistono già su Instagram, Facebook e TikTok.
-3. **Chiedere il via al titolare di Pane Quotidiano** per i 3 pezzi che lo nominano (10, 17 e 28 dicembre: benvenuto e due prodotti della settimana). Ci serve il suo ok a nome, indirizzo e post collaborativo. Se non lo dà, si sostituiscono con pezzi generici.
-4. **Far leggere a un piacentino** i pezzi con modi di dire, piatti e curiosità (16, 20, 11, 25, 27 dicembre): sono segnati [DA VALIDARE].
-5. **Guardare le prime foto AI** prima di fidarti dei prompt (vedi sotto, «Cosa non ho verificato»).
+- **Dire sì o no al calendario.** Se vuoi cambiare un pezzo, dimmi la data. Niente esce senza il tuo via (pubblicare è 🔴).
+- **Confermare i profili.** Il nome `@mycity.piacenza` è «da aprire»: non so se esistono già su Instagram, Facebook e TikTok.
+- **Chiedere il via al titolare di Pane Quotidiano** per i 3 pezzi che lo nominano (10, 17 e 28 dicembre: benvenuto e due prodotti della settimana). Ci serve il suo ok a nome, indirizzo e post collaborativo. Se non lo dà, si sostituiscono con pezzi generici.
+- **Far leggere a un piacentino** i pezzi con modi di dire, piatti e curiosità (16, 20, 11, 25, 27 dicembre): sono segnati [DA VALIDARE].
+- **Guardare le prime foto AI** prima di fidarti dei prompt (vedi sotto, «Cosa non ho verificato»).
 
 ## Cosa non ho verificato
 - **I profili social.** Non so se `@mycity.piacenza` esiste.
@@ -41,9 +43,9 @@ Pilastri del feed: Piacenza che ami 9 · Come funziona 6 · Dietro la saracinesc
 
 Le **storie** hanno sempre lo stesso ritmo: 8:00 buongiorno o gancio, 13:00 interazione (sondaggio, quiz, domanda), 20:30 invito o dietro le quinte. Gli adesivi si mettono a mano nell'app: nel JSON c'è scritto quale e con che testo. Su TikTok le storie sono facoltative.
 
-I **due formati ricorrenti** vivono sul sito: «Benvenuto su MyCity» (10/12) e «Il prodotto della settimana» (17 e 28/12). Per ora si usano solo con Pane Quotidiano e senza prezzi in grafica.
+I **due formati ricorrenti** vivono sul sito. «Benvenuto su MyCity» esce il 10/12, «Il prodotto della settimana» il 17 e il 28/12. Per ora si usano solo con Pane Quotidiano e senza prezzi in grafica.
 
-**Il link** ha sempre i parametri di tracciamento (`utm_campaign=mycity-2026-12`); su Facebook va nel primo commento. I pezzi per i titolari non hanno link: l'invito è scrivere «ENTRO» in messaggio privato.
+**Il link** ha sempre i parametri di tracciamento: `utm_campaign=mycity-2026-12`. Su Facebook va nel primo commento. I pezzi per i titolari non hanno link: l'invito è scrivere «ENTRO» in messaggio privato.
 
 
 ## Settimana 1 (lancio del profilo)
@@ -99,7 +101,7 @@ I **due formati ricorrenti** vivono sul sito: «Benvenuto su MyCity» (10/12) e 
 | Giorno | Ora | Formato | Titolo | Pilastro | Per chi | Storie 8:00 · 13:00 · 20:30 |
 |---|---|---|---|---|---|---|
 | gio 31/12 | 18:30 | reel | Capodanno: il brindisi della città | Stagione e comunità | piacentini | gancio · sondaggio · conto-alla-rovescia |
-| ven 1/1 | 11:30 | post | Il primo caffè del 2027 | Piacenza che ami | piacentini | gancio · domanda · link |
+| ven 1/1 | 11:30 | post | Il primo caffè del 2027 | Piacenza che ami | piacentini | apre con una domanda, chiude col link |
 
 ## Dettagli tecnici
 - File completo: `consegne/social/mycity/calendario-30-giorni.json` (120 voci nella forma del brief, sezione 4, ordinate per giorno e ora, tutte con `stato: "da_approvare"`).

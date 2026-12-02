@@ -7,6 +7,8 @@ fonte: richiesta di Nicola del 2/12/2026 («è giunta l'ora di creare i social d
 
 # Il brief dei social di MyCity e di SDG
 
+> **In due righe.** Questo foglio fissa la forma comune dei contenuti social di MyCity e SDG: i formati, i fatti veri e le regole. Chi scrive, disegna o controlla i pezzi parte da qui.
+
 ## In parole semplici
 Questo foglio è il contratto comune di chi lavora ai social dei due siti di Nicola: MyCity e SDG.
 Lo leggono la ricerca, chi scrive i calendari, il motore che disegna le grafiche e chi controlla.
@@ -31,7 +33,8 @@ Se i profili @mycity.piacenza e quelli di SDG esistono già: per ora li tratto c
 - **Non ci sono foto:** si usano immagini e video fatti con l'AI. Livello premium.
 - Il lato fisico (volantini, visite) lo fa Nicola: qui non ce ne occupiamo.
 
-## 2. I fatti veri da usare (letti il 2/12/2026; altri numeri NON si inventano)
+## 2. I fatti veri da usare, letti il 2/12/2026
+Gli altri numeri NON si inventano.
 **MyCity** — sito `https://www.mycity-marketplace.com`
 - Cosa fa: digitalizza le attività locali di Piacenza e promuove i loro prodotti e servizi attraverso il marketplace.
 - Per i negozi è **gratis** entrare e stare su MyCity. Si paga il 10% solo su quello che si vende tramite la piattaforma.
@@ -46,7 +49,7 @@ Se i profili @mycity.piacenza e quelli di SDG esistono già: per ora li tratto c
 - Marchio: terracotta `#C0492C`, senape `#E8A33D`, oliva `#5A7C42`, panna `#FBF7F0`, inchiostro `#2C2A28` (più le loro tinte del sito: `#A03B25`, `#F4BC53`). Caratteri Fraunces + Inter.
 - Handle proposto: `@mycity.piacenza` (da aprire o confermare).
 
-**SDG Agenzia** — sito non ancora online (CTA = messaggio in DM, non un link)
+**SDG Agenzia**: il sito non è ancora online, quindi l'invito finale è un messaggio in DM, non un link.
 - Si occupa di tutto l'online delle attività locali di Piacenza: foto e video, sito, social, scheda Google, analisi.
 - Tre abbonamenti al mese: Base 100 €, Business 200 €, Premium 300 €. **Primo mese a metà prezzo** (50 / 100 / 150 €).
   Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.
@@ -66,7 +69,7 @@ Se i profili @mycity.piacenza e quelli di SDG esistono già: per ora li tratto c
 3. **Una idea per contenuto.** Gancio nei primi 2 secondi. Testo sullo schermo leggibile senza audio.
 4. **Testo dentro la zona sicura** dei 9:16: tra 260 e 1580 px dall'alto (sopra e sotto lo coprono i pulsanti).
 5. **File puliti per ogni piattaforma**: mai il filigrana di TikTok su Instagram (penalizza).
-6. **Massimo 5 hashtag** su Instagram (regola della piattaforma), parole chiave vere nella didascalia (si cerca anche lì).
+6. **Massimo 5 hashtag** su Instagram: è la regola della piattaforma. Le parole chiave vere vanno nella didascalia, perché si cerca anche lì.
 7. **Link solo con UTM**: `?utm_source=<instagram|facebook|tiktok>&utm_medium=social&utm_campaign=<marchio>-<aaaa-mm>&utm_content=<id>`.
    Su Facebook il link va nel primo commento.
 8. **Niente spam**: niente messaggi a persone o gruppi senza un motivo vero. Scrivere a persone reali è 🔴: si prepara, firma Nicola.
