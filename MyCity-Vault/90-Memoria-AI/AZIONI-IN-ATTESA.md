@@ -33,6 +33,8 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ### 🔴 #283 — Carica 25 dollari sull'AI Gateway per fare i video veri dei reel · ⏳ accodata 2026-12-02 21:45 · @ai-video
 
+**Aggiornamento 2026-12-02 22:50:** Nicola carica i 25 € verso martedì 8/12. Nel frattempo c'è la strada gratuita a mano: il kit con le 9 foto dei reel eroe e la frase da incollare in un'app video AI dal telefono (https://claude.ai/artifact/GX5SHk2Wijr3NksGRmRbpx). Le clip tornano in una cartella Drive, con il nome scritto nel kit.
+
 **In parole semplici.** Hai chiesto video veri, perché sono quelli che diventano virali. Vercel fa partire i video AI solo con almeno 10 dollari caricati: col credito gratuito rifiuta. Una clip di 5 secondi costa da 10 a 25 centesimi, secondo il modello e la risoluzione. Esempi di clip: mani che chiudono i tortelli, il pane che esce dal forno, la saracinesca che si alza nella nebbia.
 Esempio: con 25 dollari caricati se ne possono spendere 15 in video (circa 60-90 clip, cioè 2 reel eroe a settimana per marchio per tutto il mese). Gli altri 10 restano come fondo minimo che Vercel chiede, e poi servono per le foto.
 
