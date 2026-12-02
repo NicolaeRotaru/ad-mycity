@@ -333,8 +333,9 @@
     const el = document.createElement('div');
     el.className = 'scena';
     let f = null;
-    if (st.foto) {
-      f = fondoAnimato(voce, st.foto, st.testo, opts, M, marchio);
+    const idFotoStoria = st.foto || opts.fotoRiserva || null;
+    if (idFotoStoria) {
+      f = fondoAnimato(voce, idFotoStoria, st.testo, opts, M, marchio);
       el.appendChild(f.el);
     }
     const pal = M.fondi[(n - 1) % M.fondi.length];

@@ -34,6 +34,14 @@ const schermate = Object.fromEntries(['home', 'negozi', 'negozio', 'prodotto-kef
   .filter((n) => existsSync(join(DIR, 'assets', 'schermate', `${n}.png`))).map((n) => [n, `assets/schermate/${n}.png`]));
 const fotoAi = (voce) => Object.fromEntries((voce.foto_ai || [])
   .filter((f) => existsSync(join(DIR, 'foto-ai', `${f.id}.jpg`))).map((f) => [f.id, `foto-ai/${f.id}.jpg`]));
+// Una storia senza foto sua prende una foto del contenuto del feed dello stesso giorno: le tre storie
+// si legano al reel del giorno e la foto realistica c'è quasi sempre, senza generarne altre.
+const TUTTE = JSON.parse(readFileSync(CAL, 'utf8'));
+function fotoDelGiorno(voce, n) {
+  const feed = TUTTE.find((v) => v.giorno === voce.giorno && v.marchio === voce.marchio && v.formato !== 'storia');
+  const ids = Object.keys(feed ? fotoAi(feed) : {});
+  return ids.length ? { id: ids[(n - 1) % ids.length], src: `foto-ai/${ids[(n - 1) % ids.length]}.jpg` } : null;
+}
 
 function testi(v) {
   const st = v.storia || {};
@@ -114,6 +122,10 @@ async function lavora(page, voce) {
   const cartella = join(OUT, voce.marchio, voce.giorno, voce.id);
   mkdirSync(cartella, { recursive: true });
   const opts = { schermate, foto: fotoAi(voce) };
+  if (voce.formato === 'storia' && !voce.storia?.foto) {
+    const n = Number(String(voce.id).match(/storia-(\d)/)?.[1] || 1), r = fotoDelGiorno(voce, n + 1);
+    if (r) { opts.foto[r.id] = r.src; opts.fotoRiserva = r.id; }
+  }
   const t0 = Date.now();
   if (voce.formato === 'reel') {
     const r = await video(page, voce, { ...opts, formato: 'reel' }, cartella, 'reel', true);
