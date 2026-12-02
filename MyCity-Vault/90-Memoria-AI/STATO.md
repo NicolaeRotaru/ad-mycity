@@ -1,8 +1,17 @@
 ---
 tipo: stato
-aggiornato: 2026-12-02 14:45
+aggiornato: 2026-12-02 21:06
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> ✅ **2026-12-02 21:06 — Stasera sono entrate tre richieste del sito. Due di queste aspettano una mossa di Nicola per valere del tutto.**
+>
+> Nicola ha scritto «continua a fare il tuo lavoro». Prima le tre richieste sono state provate insieme: 16.941 prove passate su 16.941.
+> - **I quattro difetti del telefono.** L'accesso al primo tocco, la pagina che scorre, le archiviate a parte, le scritte che si leggono di notte. Manca la chiave anti-robot vera di Cloudflare (carta #284).
+> - **Il titolare entrato dal link** vede cosa manca per essere approvato, e lo scrive in «Dati del negozio». Restano tre scelte nella carta #281.
+> - **L'email del nuovo ordine** va in coda se la posta è spenta. La coda si svuota quando i lavori automatici si riaccendono.
+>
+> Le cinque richieste della memoria sono riunite in una sola.
 
 > ✅ **2026-12-02 14:45 — Dal 1/12 al 2/12 sono entrate dodici richieste, quasi tutte di memoria. I numeri chiave più sotto sono ancora quelli dell'ultima misura.**
 >

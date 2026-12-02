@@ -31,6 +31,23 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #284 — Crea la chiave anti-robot vera di Cloudflare e mettila su Vercel · ⏳ accodata 2026-12-02 21:06 · @ad
+
+**In parole semplici.** Quando entri nel sito, un riquadro di Cloudflare controlla che sei una persona e non un programma. Oggi quel riquadro usa la chiave di prova di Cloudflare. È la scritta «Solo per test» che si vede nella pagina di accesso. Una chiave di prova lascia passare tutti, quindi oggi il controllo non ferma nessun programma.
+
+**Cosa cambia per te.** Con la chiave vera, i programmi che provano mille password vengono fermati all'accesso, alla registrazione e ai contatti. Le persone vere non vedono differenze.
+
+**Cosa devi fare tu.** Primo passo, su Cloudflare: nel menu Turnstile aggiungi un widget. Nome «MyCity», dominio www.mycity-marketplace.com, modalità «Managed». Cloudflare ti dà due chiavi: quella del sito e quella segreta. Secondo passo, su Vercel nel progetto mycity: la chiave del sito va in `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, quella segreta in `TURNSTILE_SECRET_KEY`. Solo Production, e sulla segreta la spunta Sensitive. Terzo passo: rifai la pubblicazione, perché la chiave del sito entra nelle pagine solo con un rilascio nuovo. Le chiavi non vanno mai in chat.
+
+**Cosa non ho verificato.** La scritta «Solo per test» l'ha vista la sessione che ha riparato l'accesso, nella tua foto del login. Io non ho letto i valori su Vercel, quindi non so se anche la chiave segreta oggi è quella di prova.
+
+Cosa cambia: l'accesso, la registrazione e i contatti fermano davvero i programmi automatici, e la pagina di accesso non dice più «Solo per test».
+Se va bene: apro la pagina di accesso e controllo che la scritta sia sparita.
+
+Dettagli: le chiavi si leggono in `lib/env.ts` (`turnstileSiteKey`, `turnstileSecretKey`) e `lib/captcha.ts`. Segnalato nella NicolaeRotaru/mycity#406, unita il 2026-12-02 alle 20:57.
+
+---
+
 ### 🔴 #283 — Cancella la palestra, il database di prova acceso dal 7 novembre · ⏳ accodata 2026-12-02 16:30 · @ad
 
 **In parole semplici.** La palestra è il database finto che usavamo per provare il sito. Il suo database esiste dal 7/11 e costa circa 0,32 $ al giorno: finora circa 8 $. È fermo a 178 migrazioni su 291, e da questa sessione non si raggiunge. Così com'è non serve a niente.
@@ -71,7 +88,7 @@ Dettagli: profilo seller approvato il 28/11, 0 prodotti, `store_hours` vuoto, ab
 
 **Cosa cambia per te.** Al prossimo accesso il titolare di Te La Do Io legge: «Per approvare il tuo negozio ci manca la partita IVA e i dati di chi firma». Poi scrive tutto in una pagina sola. Il tuo avviso dice «ora si può approvare» solo quando è vero.
 
-**Cosa devi fare tu.** Primo: unire la richiesta del sito, se ti va bene. Non servono migrazioni. Secondo: rispondere a tre scelte, bastano le sigle. A1: la vetrina si compila da sola con orari, telefono e posizione che la scheda dell'agente ha già trovato (consiglio sì, in una sessione a parte col suo preventivo). A2: un negozio si vede sul marketplace solo con almeno un prodotto e gli orari (consiglio sì). A4: gli abbonamenti di SDG fuori dalle liste della home per i clienti (consiglio sì).
+**Cosa devi fare tu.** La richiesta del sito è già unita, il 2/12 alle 21:05. Resta da rispondere a tre scelte, bastano le sigle. A1: la vetrina si compila da sola con orari, telefono e posizione che la scheda dell'agente ha già trovato (consiglio sì, in una sessione a parte col suo preventivo). A2: un negozio si vede sul marketplace solo con almeno un prodotto e gli orari (consiglio sì). A4: gli abbonamenti di SDG fuori dalle liste della home per i clienti (consiglio sì).
 
 **Cosa non ho verificato.** Non l'ho visto in un browser vero: le pagine le hanno montate le prove con profili finti. L'ordine vero sul sito non l'ho fatto, per non scrivere un ordine finto nel database.
 
