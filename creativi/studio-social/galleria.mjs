@@ -63,7 +63,7 @@ body:not(.sdg) .tabs button[aria-pressed=true]{color:#fff}
 .feed img.post{width:300px;height:375px;object-fit:cover}
 .storia video{width:150px;height:267px;object-fit:cover}
 .etic{font-size:13px;color:var(--muted);font-weight:600}
-.testi{font-size:15px;line-height:1.5;max-width:62ch}
+.testi{font-size:15px;line-height:1.5;max-width:62ch;overflow-wrap:anywhere}
 .testi h3{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
 .testi .pil{font-size:13px;color:var(--muted);margin:0 0 10px}
 .testi p{margin:0 0 10px;white-space:pre-wrap}
