@@ -59,6 +59,7 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 - 00:09 S02 finita, referto verde. Un grave nuovo, confermato da un verificatore diverso con prova rossa:
   un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio. 4 scartati, 0 regressioni.
   Costo 35,42 $ contro una stima di 21,5 $. Il punto 2 della soglia del pilota è passato.
+  Per il controllore finale: S02 l'ha tenuto pubblico come la voce gemella; va deciso se riservarlo.
 - La PR in bozza non l'ho controllata: alla regia `gh api` è negato. La apre o la controlla l'AD.
 
 ## Il prossimo passo (la regia)
