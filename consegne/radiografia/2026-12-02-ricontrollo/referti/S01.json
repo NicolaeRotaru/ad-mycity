@@ -1,9 +1,14 @@
 {
   "sessione": "S01",
   "base_sito": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
-  "aggiornato": "2026-12-02 15:01",
+  "aggiornato": "2026-12-02 15:10",
   "finita": false,
   "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
     {
       "id": "L02",
       "esito": "fatto",
@@ -11,15 +16,536 @@
     }
   ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "vercel.json",
+      "migrations/999v_la_rimessa_chiude_la_giornata_solo_se_non_resta_niente.sql",
+      "migrations/999q_la_posizione_del_negozio_resta_in_area.sql",
+      "tests/sql/rls/onda3-r06-la-rimessa-chiude-la-giornata-solo-se-non-resta-niente.test.sql",
+      "lib/ordini/recesso.ts",
+      "tests/unit/riparazione-r04-reso-pane-domanda.test.ts",
+      "tests/sql/rls/riparazione-r22-da-recuperare.test.sql"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "migrations/999n_la_cassa_da_versare_si_conta_dagli_ordini.sql",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/cassa/quadratura.ts",
+        "righe": "60-108"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "920-1037"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "380-500"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "750-800"
+      },
+      {
+        "file": "migrations/363_l_obbligo_degli_allergeni_e_una_proprieta_della_categoria.sql",
+        "righe": "30-115"
+      },
+      {
+        "file": "lib/products/salvataggio-tracciato.ts",
+        "righe": "1-40"
+      },
+      {
+        "file": "lib/products/salvataggio-tracciato.ts",
+        "righe": "365-470"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "912-962"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "1330-1375"
+      },
+      {
+        "file": ".github/workflows/deploy-dopo-ci.yml",
+        "righe": "30-80"
+      },
+      {
+        "file": ".github/workflows/deploy-dopo-ci.yml",
+        "righe": "115-170"
+      },
+      {
+        "file": ".github/workflows/deploy-dopo-ci.yml",
+        "righe": "208-352"
+      },
+      {
+        "file": ".github/workflows/deploy-dopo-ci.yml",
+        "righe": "403-579"
+      },
+      {
+        "file": ".github/workflows/ci.yml",
+        "righe": "1105-1112"
+      },
+      {
+        "file": "docs/hosting-vercel.md",
+        "righe": "155-175"
+      },
+      {
+        "file": "lib/email/client.ts",
+        "righe": "60-128"
+      },
+      {
+        "file": "lib/email/client.ts",
+        "righe": "250-333"
+      },
+      {
+        "file": "migrations/184_il_reclamo_chiuso_libera_il_bonifico.sql",
+        "righe": "8-63"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "1-60"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "217-260"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "365-420"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "righe": "340-370"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "righe": "540-560"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "righe": "620-660"
+      },
+      {
+        "file": "app/api/returns/[id]/avanza/route.ts",
+        "righe": "55-130"
+      },
+      {
+        "file": "app/api/returns/[id]/avanza/route.ts",
+        "righe": "180-360"
+      },
+      {
+        "file": "app/api/returns/[id]/avanza/route.ts",
+        "righe": "465-480"
+      },
+      {
+        "file": "lib/rimborsi/regole-del-rimborso.ts",
+        "righe": "344-432"
+      },
+      {
+        "file": "lib/legal/titolare.ts",
+        "righe": "100-320"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1344-1356"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1640-1662"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1725-1745"
+      },
+      {
+        "file": "components/StoreLocationPicker.tsx",
+        "righe": "44-92"
+      },
+      {
+        "file": "components/StoreLocationPicker.tsx",
+        "righe": "196-232"
+      },
+      {
+        "file": "components/StoreLocationPicker.tsx",
+        "righe": "280-300"
+      },
+      {
+        "file": "components/VendorForm.tsx",
+        "righe": "280-300"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "155-170"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "righe": "60-100"
+      },
+      {
+        "file": "app/rider/profile/page.tsx",
+        "righe": "187-257"
+      },
+      {
+        "file": "migrations/270_patente_o_polizza_scadute_non_prendono_consegne.sql",
+        "righe": "1-60"
+      },
+      {
+        "file": "migrations/001_create_tables.sql",
+        "righe": "85-96"
+      },
+      {
+        "file": "app/seller/products/new/page.tsx",
+        "righe": "270-300"
+      },
+      {
+        "file": "lib/auth/decisione-portiere.ts",
+        "righe": "1-140"
+      },
+      {
+        "file": "lib/auth/cookie-di-sessione.ts",
+        "righe": "140-460"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "650-765"
+      },
+      {
+        "file": "app/api/returns/create/route.ts",
+        "righe": "1-300"
+      },
+      {
+        "file": "app/orders/[id]/return/page.tsx",
+        "righe": "130-205"
+      },
+      {
+        "file": "lib/ordini/recesso-per-categoria.ts",
+        "righe": "1-121"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "86-200"
+      },
+      {
+        "file": "app/api/admin/segnalazioni/accogli/route.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/api/segnalazioni/route.ts",
+        "righe": "336-453"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "380-392"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "528-545"
+      },
+      {
+        "file": "lib/agenzia/rapporto.ts",
+        "righe": "76-145"
+      },
+      {
+        "file": "app/api/cron/send-emails/route.ts",
+        "righe": "440-520"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "538-560"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "180-230"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "431-460"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "righe": "36-130"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "righe": "261-335"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1785-1800"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2440-2530"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3260-3330"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "tests/sql/harness/apply.sh mycity_s01_l01 (e mycity_s01_l02)",
+        "esito": "291 migrazioni applicate, 0 fallite"
+      },
+      {
+        "file": "tests/sql/rls/riparazione-r22-bonifico-fatto.test.sql",
+        "comando": "psql -X -v ON_ERROR_STOP=1 -d mycity_s01_l01 -f tests/sql/rls/riparazione-r22-bonifico-fatto.test.sql",
+        "esito": "exit 0, 25 ok"
+      },
+      {
+        "file": "tests/sql/rls/riparazione-r22-pagato-a-mano.test.sql",
+        "comando": "psql -X -v ON_ERROR_STOP=1 -d mycity_s01_l01 -f tests/sql/rls/riparazione-r22-pagato-a-mano.test.sql",
+        "esito": "exit 0, 4 ok"
+      },
+      {
+        "file": "tests/unit/la-regola-main-aspetta-un-controllo-che-esiste.test.ts",
+        "comando": "npx vitest run tests/unit/la-regola-main-aspetta-un-controllo-che-esiste.test.ts tests/unit/onda3-r01-002-rilascio-dietro-interruttore.test.ts",
+        "esito": "27 verdi"
+      },
+      {
+        "file": "tests/unit/il-sito-dice-chi-c-e-dietro.test.tsx",
+        "comando": "npx vitest run tests/unit/il-sito-dice-chi-c-e-dietro.test.tsx",
+        "esito": "4 verdi"
+      },
+      {
+        "file": "tests/unit/il-modulo-del-negozio-non-salva-una-posizione-mai-data.test.tsx",
+        "comando": "npx vitest run tests/unit/il-modulo-del-negozio-non-salva-una-posizione-mai-data.test.tsx tests/unit/riparazione-onda2-r06-002-posizione-in-area-nel-database.test.ts",
+        "esito": "8 verdi"
+      },
+      {
+        "file": "tests/unit/riparazione-r03-profilo-documento-scaduto.test.tsx",
+        "comando": "npx vitest run tests/unit/riparazione-r03-profilo-documento-scaduto.test.tsx",
+        "esito": "5 verdi"
+      },
+      {
+        "file": "tests/unit/riparazione-r06-tetto-per-getuser.test.ts",
+        "comando": "npx vitest run tests/unit/il-portiere-non-chiude-fuori-chi-aspetta-e-non-perde-il-rinnovo.test.ts tests/unit/riparazione-r06-tetto-per-getuser.test.ts (con la prova L02-01)",
+        "esito": "22 verdi"
+      },
+      {
+        "file": "tests/unit/riparazione-r04-reso-pane-pagina.test.tsx",
+        "comando": "npx vitest run tests/unit/riparazione-r04-reso-pane-pagina.test.tsx tests/unit/riparazione-r07-reso-pane.test.tsx",
+        "esito": "5 verdi"
+      },
+      {
+        "file": "tests/unit/riparazione-r02-recensioni-segnalabili.test.tsx",
+        "comando": "npx vitest run tests/unit/riparazione-r02-recensioni-segnalabili.test.tsx (con la prova L02-03)",
+        "esito": "4 verdi"
+      },
+      {
+        "file": "tests/unit/riparazione-r03-posta-rimandata.test.ts",
+        "comando": "npx vitest run tests/unit/riparazione-r03-posta-rimandata.test.ts tests/unit/riparazione-r03-posta-rimandata-carta.test.ts tests/unit/riparazione-r03-posta-rimandata-contanti.test.ts tests/unit/riparazione-r03-email-rifiutata-si-vede.test.ts (con la prova L02-05)",
+        "esito": "18 verdi"
+      },
+      {
+        "file": "tests/unit/onda3-r03-007-rimborso-dopo-il-bonifico-segnato-fatto.test.ts",
+        "comando": "npx vitest run tests/unit/onda3-r03-007-rimborso-dopo-il-bonifico-segnato-fatto.test.ts tests/unit/onda3-r14-013-rimborso-pieno-e-bonifico-a-mano-segnato-in-quel-momento.test.ts",
+        "esito": "8 verdi"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "variabili di produzione su Vercel (chiave della posta, dati del titolare)",
+        "perche": "vietato leggere Vercel"
+      },
+      {
+        "cosa": "righe del database vero (dispute OPEN, alimenti senza allergeni, migrazioni 916, 999n, 999q, 999v applicate o no)",
+        "perche": "vietato toccare il database di produzione"
+      },
+      {
+        "cosa": "stato e bersagli della regola «Main» nelle impostazioni GitHub del deposito del sito",
+        "perche": "impostazioni fuori dal deposito; il primo mandato con la lettura anonima è stato fermato dal filtro dei permessi"
+      },
+      {
+        "cosa": "le chiamate vere a PostgREST per le prove sulle regole per riga",
+        "perche": "niente rete verso il sito vero: le prove girano sul Postgres locale col ruolo authenticated simulato"
+      }
+    ]
   },
   "difetti": [],
   "scartati": [],
   "regressioni": [],
   "ricontrolli": [
+    {
+      "chiave": "api-backend|confermata una rimessa, la giornata del fattorino risulta versata anche per i contanti che incassa dopo, e la guardia della cancellazione lo lascia andare",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "chiave": "api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta",
+      "esito": "cambiato",
+      "prova": "psql -X -d mycity_s01_l01 -f prove/L01/02-allergeni.sql ; npx vitest run --config prove/L01/vitest.l01.config.mts 02-app",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "psql: cambio di prezzo OK; spostamento alimentari→panificio: ERROR 23514; attributes {peso}: ERROR 23514. vitest 2/2: controlloDellaModifica=null e cosaMancaDopoLaModifica=[] per gli stessi due casi, quindi l'app li ammette.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Dal modulo ora blocca il modulo stesso: ProductForm.tsx:930-943 pretende gli allergeni prima di scrivere. Il disaccordo app/trigger resta sulla porta del server e sull'assistente (sottocategoria nella stessa radice, attributi).",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
+      "esito": "ancora_vero",
+      "prova": "node -e (legge git.deploymentEnabled.main e buildCommand da vercel.json, build e script da package.json) ; .github/workflows/deploy-dopo-ci.yml:34-38",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "main: true, buildCommand: (nessuno), build: next build, script con migra: [db:types, db:check-drift]. Il workflow scrive: «Oggi Vercel pubblica da solo a ogni unione su main, SENZA aspettare la CI e SENZA applicare le migrazioni».",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "render.yaml non c'è più: la strada è Vercel. Il passo migrazioni di deploy-dopo-ci gira solo con RILASCIO_DOPO_CI=1 e i segreti; finché vercel.json ha main true, Vercel pubblica comunque in parallelo.",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|la regola che dovrebbe fermare il codice rosso esiste su github ma è spenta, non guarda nessun ramo e aspetta un controllo che non esiste",
+      "esito": "non_verificabile",
+      "prova": "npx vitest run tests/unit/la-regola-main-aspetta-un-controllo-che-esiste.test.ts tests/unit/onda3-r01-002-rilascio-dietro-interruttore.test.ts ; .github/workflows/ci.yml:1105-1106",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "2 file, 27/27 verdi: il controllo «Main» ora esiste (ci.yml:1105, name: Main). docs/hosting-vercel.md:162-165 descrive ancora la regola «spenta e senza bersaglio».",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "«Aspetta un controllo che non esiste» è riparato nel codice. Stato e bersagli del ruleset su GitHub sono impostazioni fuori dal deposito: da qui non si leggono.",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|ogni unione su main pubblica in produzione senza aspettare la ci",
+      "esito": "ancora_vero",
+      "prova": "node -e 'console.log(require(\"./vercel.json\").git.deploymentEnabled.main)' ; .github/workflows/deploy-dopo-ci.yml:34-36",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "true",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "vercel.json:6-10 pubblica ancora a ogni unione su main; il workflow stesso dice che la strada dopo la CI non è ancora l'unica.",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma",
+      "esito": "non_verificabile",
+      "prova": "lib/email/client.ts:90-105 · app/api/health/route.ts:124-130",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Senza RESEND_API_KEY sendEmail salta l'invio (skipped) e scrive solo un avviso; health elenca RESEND_API_KEY e RESEND_FROM fra le variabili importanti.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Dipende dalle variabili Production su Vercel, che è vietato leggere.",
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|gli ordini già fermati dal trigger della 063 restano con dispute_status open: la 184 vale solo per i reclami nuovi",
+      "esito": "non_verificabile",
+      "prova": "grep -i -E \"set dispute_status|dispute_status = (null|'won'|'lost')\" sulle 124 migrazioni dopo la 184 ; migrations/184_il_reclamo_chiuso_libera_il_bonifico.sql:45-49 ; app/api/cron/release-payouts/route.ts:94",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Solo la 916 (righe 217, 238), e solo come filtro (IS NULL OR 'WON'): nessuna bonifica delle righe vecchie. Il giro dei bonifici esclude ancora gli OPEN.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nel codice nessuna bonifica; quanti ordini restano OPEN lo dicono solo il database vero e Stripe, tutti e due vietati.",
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|il tasto «bonifico fatto» del pannello dei bonifici risponde con un errore: la sua migrazione non è più nel deposito",
+      "esito": "non_piu_vero",
+      "prova": "psql -X -v ON_ERROR_STOP=1 -d mycity_s01_l01 -f tests/sql/rls/riparazione-r22-bonifico-fatto.test.sql ; idem tests/sql/rls/riparazione-r22-pagato-a-mano.test.sql ; psql pg_get_function_identity_arguments(segna_bonifico_manuale)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 0, 25 «ok» e 0 ROTTO; exit 0, 4 «ok». Argomenti della funzione = quelli che manda app/admin/payouts/page.tsx:355-361. Senza la 916 le due prove cadono (funzione assente).",
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore): rilanciate le due prove (25 ok, 4 ok); chiamata come la pagina (ruolo authenticated, claims admin, argomenti da JSON): bonifico da 2800 centesimi risponde 2 senza errore, secondo clic idempotente; negozio e anon respinti. Resta solo l'applicazione della 916 in produzione, che è un passo di rilascio",
+      "nota": "La migrazione 916 è nel deposito. Se in produzione non è applicata il tasto sbaglia ancora, ma quello è il difetto del rilascio senza migrazioni."
+    },
+    {
+      "chiave": "privacy-legale|il negozio può chiudere un recesso senza rimborso dopo 14 giorni anche se il cliente ha riportato o spedito la merce, perché il cliente non ha modo di dirlo",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "chiave": "privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»",
+      "esito": "cambiato",
+      "prova": "npx vitest run --config prove/L01/vitest.l01.config.mts 10-titolare ; npx vitest run tests/unit/il-sito-dice-chi-c-e-dietro.test.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "2/2 e 4/4 verdi. Senza variabili NEXT_PUBLIC_TITOLARE_*: nomePubblico «Nicolae Rotaru (MyCity)», rigaIdentita «Titolare: Nicolae Rotaru», sede/P.IVA/PEC = null, datiObbligatoriMancanti = [sede, partita IVA, PEC].",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il nome della persona ora c'è. Sede, P.IVA e PEC restano vuote nel codice (lib/legal/titolare.ts:226-251). Le variabili di produzione non si possono vedere.",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|in vendita ci sono 7 alimenti su 9 senza allergeni né ingredienti, e la migrazione nuova li lascia comprabili",
+      "esito": "ancora_vero",
+      "prova": "psql -X -d mycity_s01_l01 -f prove/L01/11-comprabile.sql ; migrations/363_l_obbligo_degli_allergeni_e_una_proprieta_della_categoria.sql:52-60 ; app/api/orders/cod/route.ts:1649-1658",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Coppa in salumeria, available, attributes {}: reserve_stock passa, giacenza 5→4, resta available. Nessuna migrazione dopo la 363 toglie dalla vendita.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il meccanismo è confermato e la rotta dei contanti non controlla gli allergeni. Il conto 7 su 9 viene dalla produzione e non è verificabile.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|la posizione del negozio può finire lontano da piacenza, o restare quella vecchia, e il modulo la salva lo stesso",
+      "esito": "non_piu_vero",
+      "prova": "psql -X -d mycity_s01_l01 -f prove/L01/12-posizione.sql ; npx vitest run --config prove/L01/vitest.l01.config.mts 12-picker ; npx vitest run tests/unit/il-modulo-del-negozio-non-salva-una-posizione-mai-data.test.tsx tests/unit/riparazione-onda2-r06-002-posizione-in-area-nel-database.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Napoli dal browser: ERROR 23514 «fuori da Piacenza e dintorni»; dentro Piacenza: accettato. Picker 2/2: indirizzo riscritto senza Cerca → confermata=false; tocco a Milano → false. Moduli 8/8. Col difetto Napoli passava.",
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore): rilanciate le prove (Napoli 23514, picker 2/2, moduli 8/8) più il picker vero dentro i due moduli veri, 8/8: indirizzo riscritto senza «Cerca» o «Cerca» che trova Napoli non salvano. Restano due minori fuori dal modulo (scrittura a mano senza la 999q, corsa durante «Cerca»)",
+      "nota": "Quattro guardie: picker, moduli (VendorForm.tsx:290, SellerApplicationForm.tsx:161), profilo e domanda (dentroLAreaServita), database 999q. La 999q dice «la applica Nicola», ma la strada del modulo resta chiusa anche senza."
+    },
+    {
+      "chiave": "qa-flussi|un fattorino con patente o assicurazione scaduta continua a prendere consegne, e il profilo gli dice solo «in scadenza»",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "chiave": "qa-flussi|un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai",
+      "esito": "cambiato",
+      "prova": "grep -o \"eq('delivery_status', '...')\" app/api/cron/operational-alerts/route.ts app/api/cron/expire-stale-orders/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "operational-alerts: ACCEPTED ASSIGNED DELIVERED NEW OUT_FOR_DELIVERY PICKED_UP READY. expire-stale-orders: CANCELED NEW.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "L'allarme ora suona: ACCETTATO_MAI_PRONTO (route.ts:382-447) e RITIRATO_MAI_IN_CONSEGNA (:465-487). Un ordine accettato e mai pronto continua a non scadere mai (con la carta il cliente resta addebitato).",
+      "falla": false
+    },
+    {
+      "chiave": "rls-database|la regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
     {
       "chiave": "sicurezza-auth|il tetto di tre secondi del portiere puo bruciare la sessione di un cliente che era regolarmente dentro",
       "esito": "cambiato",
