@@ -43,7 +43,7 @@ Se i profili @mycity.piacenza e quelli di SDG esistono già: per ora li tratto c
   Gli altri profili sono di sistema o di prova: non si nominano.
 - Numeri reali al 2/12: 3 negozi pubblici, 8 prodotti, 6 ordini in tutto. **Non si citano** come vanto.
 - Tagline: «La spesa che tiene viva la città.» · Piattaforma creativa: «Il Turno» (`consegne/marketing/PIATTAFORMA-CREATIVA.md`).
-- Marchio: terracotta `#C0492C`, senape `#E8A33D`, oliva `#5A7C42`, panna `#FBF7F0`, inchiostro `#2C2A28`. Caratteri Fraunces + Inter.
+- Marchio: terracotta `#C0492C`, senape `#E8A33D`, oliva `#5A7C42`, panna `#FBF7F0`, inchiostro `#2C2A28` (più le loro tinte del sito: `#A03B25`, `#F4BC53`). Caratteri Fraunces + Inter.
 - Handle proposto: `@mycity.piacenza` (da aprire o confermare).
 
 **SDG Agenzia** — sito non ancora online (CTA = messaggio in DM, non un link)
@@ -52,7 +52,7 @@ Se i profili @mycity.piacenza e quelli di SDG esistono già: per ora li tratto c
   Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.
 - La porta d'ingresso è la **diagnosi gratuita**: mostra a un titolare cosa gli manca online.
 - Al titolare si dice «**la tua attività**», mai «il tuo negozio». Non si parla di tecnologia né di «AI»: si parla di clienti, incassi e tempo.
-- Marchio: fondo nero `#0b0b0d`, carta `#f3f0ea`, lime `#d2ff3a`, viola `#8b6cff`, corallo `#ff5a3c`. Caratteri Bricolage Grotesque + Inter.
+- Marchio: fondo nero `#0b0b0d`, carta `#f3f0ea`, lime `#d2ff3a`, viola `#8b6cff`, corallo `#ff5a3c`. Caratteri Bricolage Grotesque + Inter, e JetBrains Mono per le righe piccole (come sul sito di SDG).
 - Esiste già un piano di dicembre (57 pezzi): `consegne/sdg-premium/social.json` e `social.md`. Si riusa e si porta al ritmo nuovo.
 - Mai nomi di clienti (Tropico, Ora del Gusto, Pane Quotidiano…) come «casi» pubblici di SDG.
 

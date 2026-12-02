@@ -16,6 +16,11 @@ const PAGINE = {
   negozi: '/stores',
   negozio: '/store/c0b240c0-2a86-4218-9d0f-5154f08ff929', // Pane Quotidiano, l'unico negozio vero
 };
+// Nella foto a pagina intera la barra fissa in basso del sito finirebbe a metà pagina, sopra i contenuti:
+// prima di scattare si nascondono gli elementi fissati al bordo basso (barra di navigazione, avvisi).
+async function nascondiBarre(p) {
+  await p.evaluate(() => { for (const el of document.querySelectorAll('body *')) { const c = getComputedStyle(el); if ((c.position === 'fixed' || c.position === 'sticky') && c.bottom === '0px') el.style.display = 'none'; } });
+}
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, locale: 'it-IT' });
 const p = await ctx.newPage();
@@ -24,6 +29,7 @@ for (const [nome, via] of Object.entries(PAGINE)) {
   const rifiuta = p.getByRole('button', { name: /rifiuta tutto/i });
   if (await rifiuta.count()) await rifiuta.first().click().catch(() => {});
   await p.waitForTimeout(1500);
+  await nascondiBarre(p);
   await p.screenshot({ path: join(OUT, `${nome}.png`), fullPage: true });
   console.log('ok', nome);
 }
@@ -43,6 +49,7 @@ for (const [nome, via] of Object.entries(PRODOTTI)) {
     buona = !/Errore nel caricamento del prodotto/i.test(await p.innerText('body'));
   }
   if (!buona) { console.log('SALTATA (errore sul sito)', nome); continue; }
+  await nascondiBarre(p);
   await p.screenshot({ path: join(OUT, `${nome}.png`), fullPage: true });
   console.log('ok', nome);
 }

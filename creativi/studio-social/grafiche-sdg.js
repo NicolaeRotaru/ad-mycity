@@ -61,8 +61,10 @@
       return fondo(t) + telefono(inner, 250, 240);
     },
     calendario(t) { // le feste: orari da sistemare
-      const giorni = Array.from({ length: 35 }, (_, i) => i - 1);
-      const rossi = [7, 24, 25, 26, 31];
+      // dicembre 2026: il 1° è un martedì (colonna 2 col lunedì in testa); feste: Immacolata, vigilia, Natale, Santo Stefano, San Silvestro
+      const primo = (new Date(2026, 11, 1).getDay() + 6) % 7;
+      const giorni = Array.from({ length: 35 }, (_, i) => i - primo + 1);
+      const rossi = [8, 24, 25, 26, 31];
       const celle = giorni.map((g, i) => {
         const vis = g >= 1 && g <= 31, r = rossi.includes(g), on = r && t > 0.6 + rossi.indexOf(g) * 0.25;
         return `<div style="height:96px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 38px 'Bricolage Grotesque';
@@ -165,9 +167,9 @@
     },
   };
   const REGOLE = [
+    [/search|\bcerca|vicino a me|near me|query/i, 'ricerca'],
+    [/\bdm\b|direct message|chat|messag|diagnos|whatsapp|inbox|scrivi/i, 'chat'],
     [/google|maps|scheda|listing|profile card|business card/i, 'scheda'],
-    [/search|cerca|vicino a me|near me|query/i, 'ricerca'],
-    [/\bdm\b|direct message|chat|messag|diagnos|whatsapp|inbox/i, 'chat'],
     [/calend|holiday|festiv|feste|orari|opening hours|closed|chius/i, 'calendario'],
     [/camera|photo|foto|lens|picture|shoot|scatt|blurry|sfocat/i, 'foto'],
     [/review|recension|stars|stelle|rating/i, 'recensioni'],

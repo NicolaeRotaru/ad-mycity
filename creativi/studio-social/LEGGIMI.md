@@ -21,7 +21,8 @@ Niente. Questa cartella non pubblica niente: esce solo quello che approvi.
 
 ## Cosa non ho verificato
 - La musica non l'ho ascoltata: da qui non sento l'audio. Ho controllato solo il volume (−14 LUFS, la norma di Instagram).
-- Il generatore delle foto non è stato provato davvero, perché la chiave non c'è ancora.
+- Le foto realistiche le fa il credito gratuito dell'AI Gateway (5 $ al mese): FLUX.2 klein per quasi tutte, circa 1,7 centesimi l'una, e FLUX.2 pro per la prima foto dei reel e la copertina dei caroselli. La prima settimana (62 foto) è costata circa 1,5 $.
+- Le scene che spiegano (pagine vere del sito, orologio delle fasce, chat di DIAGNOSI, prezzi, calendario) restano disegnate anche quando c'è la foto: la foto va alle scene d'atmosfera.
 - Fuori dai contenitori cloud non l'ho provato: servono Playwright col suo Chromium, ffmpeg e Python con numpy.
 
 ---
@@ -32,7 +33,7 @@ Niente. Questa cartella non pubblica niente: esce solo quello che approvi.
 ```bash
 npm install                                   # caratteri dei marchi e AI SDK, una volta
 node schermate.mjs                            # pagine vere di MyCity → assets/schermate/
-node genera-foto.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json --da 2026-12-03 --a 2026-12-09 --max 40
+NODE_USE_ENV_PROXY=1 AI_GATEWAY_API_KEY=proxy-injected node genera-foto.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json --da 2026-12-03 --a 2026-12-09 --max 40
 node rendi.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json --da 2026-12-03 --a 2026-12-09 --paralleli 3
 node rendi.mjs ... --prova                    # 3 fotogrammi per voce, per guardare l'impaginazione in pochi secondi
 python3 provino.py provino.jpg output/mycity/*/*/prova-1.jpg --col 6   # tutte le prove in un'immagine

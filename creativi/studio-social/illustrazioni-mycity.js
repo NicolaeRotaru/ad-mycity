@@ -273,16 +273,19 @@
       s += pagnotta(240, 1240, 1.1);
       return svg(s, '#F1E5D3');
     },
-    orologio(t) {
+    orologio(t, testo) {
       let s = `<rect width="1080" height="1920" fill="${C.panna}"/>`;
       s += `<circle cx="540" cy="680" r="380" fill="${C.terra}"/><circle cx="540" cy="680" r="340" fill="${C.panna}"/>`;
       for (let i = 0; i < 12; i++) { const a = (i * 30 * Math.PI) / 180; s += `<line x1="${540 + Math.sin(a) * 290}" y1="${680 - Math.cos(a) * 290}" x2="${540 + Math.sin(a) * 320}" y2="${680 - Math.cos(a) * 320}" stroke="${C.ink}" stroke-width="${i % 3 ? 8 : 16}" stroke-linecap="round"/>`; }
-      const m = t * 60, h = 7.5 * 30 + t * 5;
+      // l'ora scritta nella scena («Ore 6», «alle 7:30»): lancette ferme lì, così l'orologio non contraddice il testo
+      const o = String(testo || '').match(/(?:ore|alle|le|sono le)\s+(\d{1,2})(?:[:.](\d{2}))?/i);
+      const hh = o ? Number(o[1]) % 12 : 7, mm = o && o[2] ? Number(o[2]) : (o ? 0 : 30);
+      const m = mm * 6, h = hh * 30 + mm * 0.5;
       s += `<line x1="540" y1="680" x2="540" y2="460" stroke="${C.ink}" stroke-width="22" stroke-linecap="round" transform="rotate(${h} 540 680)"/>`;
       s += `<line x1="540" y1="680" x2="540" y2="400" stroke="${C.senape}" stroke-width="14" stroke-linecap="round" transform="rotate(${m} 540 680)"/><circle cx="540" cy="680" r="24" fill="${C.ink}"/>`;
       const fasce = ['7:30', '9:00', '11:00', '13:00', '16:30', '18:00', '19:30'];
       fasce.forEach((f, i) => {
-        const x = 90 + (i % 4) * 230, y = 1140 + Math.floor(i / 4) * 120, on = Math.floor(t * 1.2) % 7 === i;
+        const x = 90 + (i % 4) * 230, y = 1140 + Math.floor(i / 4) * 120, on = o ? Number(f.split(':')[0]) === (hh || 12) || (i === 0 && hh === 7) : Math.floor(t * 1.2) % 7 === i;
         s += `<rect x="${x}" y="${y}" width="200" height="88" rx="44" fill="${on ? C.senape : '#fff'}" stroke="${C.ink}" stroke-opacity=".12" stroke-width="3"/><text x="${x + 100}" y="${y + 58}" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="42" fill="${C.ink}">${f}</text>`;
       });
       return svg(s, C.panna);

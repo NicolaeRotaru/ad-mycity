@@ -85,7 +85,8 @@
     box.innerHTML = `${M.motivo('#C0492C')}<div style="position:absolute;left:-260px;top:140px;width:980px;height:980px;background:radial-gradient(closest-side,#E8A33D 0%,transparent 100%);opacity:.32"></div>
       <div class="tel" style="position:absolute;left:258px;top:200px;width:564px;height:1060px;border-radius:76px;background:#141210;padding:16px;box-shadow:0 50px 110px rgba(44,42,40,.35)">
         <div style="position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#fff">
-          <img class="shot" src="${src}" style="position:absolute;left:0;top:0;width:532px">
+          <div style="position:absolute;left:0;right:0;top:0;height:64px;background:#C0492C;z-index:2"></div>
+          <img class="shot" src="${src}" style="position:absolute;left:0;top:64px;width:532px">
           <div style="position:absolute;top:14px;left:50%;transform:translateX(-50%);width:140px;height:38px;border-radius:19px;background:#141210"></div>
           <div class="tocco" style="position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(232,163,61,.45);border:6px solid #E8A33D;opacity:0"></div>
         </div></div>`;
@@ -94,7 +95,7 @@
       el: box,
       update(tl) {
         const img = box.querySelector('.shot'), h = img.naturalHeight ? (img.naturalHeight * 532) / img.naturalWidth : 2000;
-        const corsa = Math.min(Math.max(0, h - 1028), 900);
+        const corsa = Math.min(Math.max(0, h - 964), 900);
         img.style.transform = `translateY(${(-corsa * easeIO((tl - 0.6) / 2.6)).toFixed(1)}px)`;
         const tel = box.querySelector('.tel'); tel.style.transform = `translateY(${((1 - ease(tl / 0.6)) * 80).toFixed(1)}px) rotate(${(Math.sin(tl * 0.8) * 0.8).toFixed(2)}deg)`;
         const tc = box.querySelector('.tocco'), k = (tl - 2.4) / 0.6;
@@ -111,8 +112,15 @@
     const suf = 'd' + (++NUMERO_DISEGNO);
     const box = document.createElement('div');
     box.className = 'fondo';
+    // La grafica che spiega (le pagine vere del sito, l'orologio delle fasce, la chat di DIAGNOSI, i prezzi, il calendario)
+    // vince sulla foto: la foto realistica va alle scene d'atmosfera, che sono la maggior parte.
+    const spiega = marchio === 'mycity'
+      ? (/pane quotidiano|kefir|pesto|hummus|pudding/i.test(testoScena || '') ? 'telefono' : MC.scegli(testoScena, '', null))
+      : SG.scegli(testoScena, '', null);
+    const SPIEGANO = marchio === 'mycity' ? ['telefono', 'orologio', 'mappa'] : ['chat', 'prezzi', 'calendario', 'ricerca', 'scheda', 'recensioni', 'lista', 'griglia', 'notifiche'];
+    const vinceGrafica = SPIEGANO.includes(spiega) && !(marchio === 'mycity' && spiega === 'telefono' && !opts.schermate);
     // 1) una foto AI vera, se il generatore l'ha fatta
-    if (idFoto && opts.foto && opts.foto[idFoto]) {
+    if (idFoto && opts.foto && opts.foto[idFoto] && !vinceGrafica) {
       box.innerHTML = `<img src="${opts.foto[idFoto]}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`
         + (marchio === 'mycity' ? '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,42,40,0) 45%,rgba(44,42,40,.35) 100%)"></div>' : '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.15) 0%,rgba(11,11,13,0) 30%)"></div>')
         + `<div class="chip-ai" style="position:absolute;top:286px;right:64px;font:600 22px Inter;color:#fff;background:rgba(0,0,0,.38);padding:9px 18px;border-radius:999px;letter-spacing:.02em">Foto creata con l'AI</div>`;
@@ -126,12 +134,13 @@
       const id = vero ? 'telefono' : MC.scegli(testoScena, prompt);
       if (id === 'telefono' && opts.schermate) {
         const pr = (testoScena || '').match(/kefir|pesto|hummus|pudding/i);
-        const quale = pr ? 'prodotto-' + pr[0].toLowerCase() : /pane quotidiano|bottega|vetrina|shop page|store/i.test(desc) ? 'negozio' : /\bnegozi\b|elenco|list/i.test(desc) ? 'negozi' : 'home';
+        // l'elenco dei negozi e la home mostrano anche i profili di sistema e di prova: si mostra solo il negozio vero
+        const quale = pr ? 'prodotto-' + pr[0].toLowerCase() : 'negozio';
         const src = opts.schermate[quale] || opts.schermate.home;
         if (src) return telefonoVero(src, M);
       }
       const fn = MC.SCENE[id === 'telefono' ? 'borsa' : id] || MC.SCENE.portici;
-      return { el: box, id, update: (tl) => { box.innerHTML = unici(fn(tl), suf); box.firstChild.style.transform = `scale(${(1.02 + tl * 0.01).toFixed(4)})`; box.firstChild.style.transformOrigin = '50% 40%'; } };
+      return { el: box, id, update: (tl) => { box.innerHTML = unici(fn(tl, testoScena), suf); box.firstChild.style.transform = `scale(${(1.02 + tl * 0.01).toFixed(4)})`; box.firstChild.style.transformOrigin = '50% 40%'; } };
     }
     const id = SG.scegli(testoScena, prompt), fn = SG.SCENE[id] || SG.SCENE.neon;
     return { el: box, id, update: (tl) => { box.innerHTML = unici(fn(tl), suf); } };
@@ -139,7 +148,7 @@
 
   // ——— Le scene del reel ———
   function dividiLista(testo) {
-    const v = String(testo || '').split(/\.\s+|\s+·\s+|;\s*|\s+—\s+/).map((s) => s.replace(/\.$/, '').trim()).filter(Boolean);
+    const v = String(testo || '').split(/(?<!\b\d)\.\s+|\s+·\s+|;\s*|\s+—\s+/).map((s) => s.replace(/\.$/, '').trim()).filter(Boolean);
     return v.length >= 2 && v.length <= 5 ? v : null;
   }
   function trovaNumero(testo) {
@@ -335,7 +344,7 @@
     el.insertAdjacentHTML('beforeend', `<div class="carta" style="position:absolute;left:70px;right:70px;top:${top}px;${f ? `background:${S.bg};border-radius:44px;padding:44px 50px;${marchio === 'sdg' ? 'border:2px solid rgba(243,240,234,.12);' : 'box-shadow:0 30px 80px rgba(44,42,40,.28);'}` : 'padding:0 20px;'}">
       <div style="font:${marchio === 'sdg' ? "600 26px 'JetBrains Mono'" : '800 26px Inter'};letter-spacing:.18em;color:${S.acc};margin-bottom:22px">${esc(kicker)}</div>
       <div class="titolo" style="font-family:'${M.display}';font-weight:${M.peso};letter-spacing:${M.track};line-height:1.04;color:${S.fg}">${parole(st.testo, M, S.acc)}</div>
-      ${adesivo && st.adesivo_testo && st.adesivo_testo !== st.testo ? `<div class="sotto" style="font:700 40px Inter;color:${S.muto};opacity:.85;margin-top:24px">${esc(st.adesivo_testo)}</div>` : ''}
+
       <div style="margin-top:28px">${M.firma(32, f ? (marchio === 'mycity' ? '#C0492C' : S.fg) : pal.fg, f ? (marchio === 'mycity' ? '#E8A33D' : '#d2ff3a') : pal.acc)}</div></div>`);
     let finestra = null;
     if (!f && !adesivo) {
