@@ -6,3 +6,4 @@ finita S01c
 finita S01b
 spesa oltre il 70% del preventivo atteso
 finita S01
+spesa oltre il 100% del preventivo atteso
