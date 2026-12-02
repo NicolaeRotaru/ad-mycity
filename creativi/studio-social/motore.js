@@ -104,6 +104,32 @@
       },
     };
   }
+  // ——— Movimento vero dentro le foto (cinemagraph): nebbia, neve, vapore, lucine, pioggia, neon ———
+  // Si sceglie dalle parole della foto e della scena. Non è un video AI: è un velo animato sopra la foto, gratis.
+  function effettiFoto(testo) {
+    const t = String(testo || '').toLowerCase(), e = [];
+    if (/fog|nebbia|mist|haze/.test(t)) e.push('nebbia');
+    if (/snow|neve|christmas|natal|santa lucia|winter night|festive/.test(t)) e.push('neve');
+    if (/steam|coffee|caff|espresso|cappuccin|brodo|broth|soup|out of the oven|from the oven|forno|hot |tea\b|tisana/.test(t)) e.push('vapore');
+    if (/fairy lights|string lights|lucine|bokeh|garland|twinkl|luminarie|christmas lights/.test(t)) e.push('lucine');
+    if (/rain|pioggia|wet cobbl|wet street|drizzle|bagnat/.test(t)) e.push('pioggia');
+    if (/neon/.test(t)) e.push('neon');
+    return e;
+  }
+  function veloAnimato(effetti, tl, seme = 7) {
+    if (!effetti.length) return '';
+    let r = seme; const rnd = () => ((r = (r * 16807) % 2147483647) / 2147483647);
+    let g = '';
+    if (effetti.includes('nebbia')) for (let i = 0; i < 5; i++) { const y = 700 + i * 190, dx = ((tl * (22 + i * 9) + i * 380) % 1900) - 700; g += `<ellipse cx="${dx + 450}" cy="${y}" rx="760" ry="120" fill="#fff" opacity="${(0.10 + 0.04 * Math.sin(tl + i)).toFixed(3)}" filter="url(#sfuma)"/>`; }
+    if (effetti.includes('neve')) for (let i = 0; i < 90; i++) { const x0 = rnd() * 1080, sp = 60 + rnd() * 110, z = 2 + rnd() * 5, y = ((rnd() * 1920 + tl * sp) % 1990) - 40, x = x0 + Math.sin(tl * 0.9 + i) * 22; g += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${z.toFixed(1)}" fill="#fff" opacity="${(0.55 + rnd() * 0.4).toFixed(2)}"/>`; }
+    if (effetti.includes('vapore')) for (let i = 0; i < 7; i++) { const ph = (tl * 0.45 + i / 7) % 1, x = 380 + (i % 4) * 110 + Math.sin(tl * 1.3 + i) * 30, y = 1000 - ph * 520; g += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(60 + ph * 120).toFixed(0)}" ry="${(90 + ph * 160).toFixed(0)}" fill="#fff" opacity="${(0.16 * Math.sin(ph * Math.PI)).toFixed(3)}" filter="url(#sfuma)"/>`; }
+    if (effetti.includes('lucine')) for (let i = 0; i < 26; i++) { const x = rnd() * 1080, y = 200 + rnd() * 900, z = 10 + rnd() * 26, o = 0.25 + 0.35 * Math.abs(Math.sin(tl * (1.5 + rnd() * 2) + i)); g += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${z.toFixed(0)}" fill="#FFD98A" opacity="${o.toFixed(2)}" filter="url(#sfuma2)"/>`; }
+    if (effetti.includes('pioggia')) for (let i = 0; i < 110; i++) { const x = rnd() * 1180 - 50, sp = 1300 + rnd() * 700, y = ((rnd() * 1920 + tl * sp) % 2000) - 60, l = 28 + rnd() * 40; g += `<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x - l * 0.18).toFixed(0)}" y2="${(y + l).toFixed(0)}" stroke="#fff" stroke-width="2" opacity="${(0.18 + rnd() * 0.2).toFixed(2)}"/>`; }
+    let neon = '';
+    if (effetti.includes('neon')) { const f = 0.06 * (1 + Math.sin(tl * 23) * Math.sin(tl * 7.1)); neon = `<rect width="1080" height="1920" fill="#8b6cff" opacity="${Math.max(0, f).toFixed(3)}" style="mix-blend-mode:screen"/>`; }
+    return `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;pointer-events:none"><defs><filter id="sfuma" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="38"/></filter><filter id="sfuma2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>${g}${neon}</svg>`;
+  }
+
   // Ogni disegno ha nomi interni suoi (sfumature, filtri): due disegni nella stessa pagina con lo stesso nome
   // si rubano le sfumature, e quello nascosto le spegne all'altro (il cielo diventava nero dalla seconda scena).
   let NUMERO_DISEGNO = 0;
@@ -132,11 +158,12 @@
     }
     // 1) una foto AI vera, se il generatore l'ha fatta
     if (idFoto && opts.foto && opts.foto[idFoto] && !vinceGrafica) {
-      box.innerHTML = `<img src="${opts.foto[idFoto]}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`
+      const effetti = effettiFoto(descrizioneFoto(voce, idFoto) + ' ' + (testoScena || ''));
+      box.innerHTML = `<img src="${opts.foto[idFoto]}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div class="velo" style="position:absolute;inset:0"></div>`
         + (marchio === 'mycity' ? '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,42,40,0) 45%,rgba(44,42,40,.35) 100%)"></div>' : '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.15) 0%,rgba(11,11,13,0) 30%)"></div>')
         + `<div class="chip-ai" style="position:absolute;top:286px;right:64px;font:600 22px Inter;color:#fff;background:rgba(0,0,0,.38);padding:9px 18px;border-radius:999px;letter-spacing:.02em">Foto creata con l'AI</div>`;
-      const img = box.firstChild;
-      return { el: box, ai: true, update: (tl) => { img.style.transform = `scale(${(1.04 + tl * 0.012).toFixed(4)}) translateY(${(-tl * 4).toFixed(1)}px)`; } };
+      const img = box.firstChild, velo = box.querySelector('.velo');
+      return { el: box, ai: true, update: (tl) => { img.style.transform = `scale(${(1.04 + tl * 0.012).toFixed(4)}) translateY(${(-tl * 4).toFixed(1)}px)`; if (effetti.length) velo.innerHTML = unici(veloAnimato(effetti, tl, (idFoto || 'x').length * 131), suf); } };
     }
     const prompt = descrizioneFoto(voce, idFoto), desc = (testoScena || '') + ' ' + prompt;
     if (marchio === 'mycity') {
