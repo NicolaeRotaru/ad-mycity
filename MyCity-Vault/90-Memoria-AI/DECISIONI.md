@@ -2094,3 +2094,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Prove:** le 12 prove che toccano il pulsante sono verdi (150 casi). Batteria completa: 16.890 verdi e 1 rossa, la R11-007, corretta e ora verde. `tsc` ed `eslint` puliti.
 - **Errore mio:** al primo messaggio avevo capito «una sezione nuova» e l'avevo costruita. Nicola ha corretto alle 15:25. La sezione è stata tolta prima di qualsiasi commit.
 
+## 2026-12-02 17:50 — Unito il pulsante «Aggiungi attività» che si preme subito (🔴 produzione, firma di Nicola)
+- **Chi e quando:** Nicola, chat dell'AD (session_01R8112ND1ivBz6tbfaPnqSS), 2/12 verso le 17:30 (ora stimata, non registrata al minuto): «Controlla la PR, riparala e fai il merge. Mi serve subito.»
+- **Cosa:** NicolaeRotaru/mycity#407 unita alle 17:50 (squash, commit 92fdbf9). Il sito vero si aggiorna da solo con Vercel quando arriva su main.
+- **Riparazione:** l'unica prova rossa (`tests/unit/agenti/aggiungi-attivita.test.ts`, «iscrive l attività della scheda») era rossa su GitHub e verde qui. GitHub usa Node 24, qui c'era Node 22: con Node 24 la prova guardava il lavoro dopo la risposta prima che finisse. Ora la prova tiene il lavoro di `after` e lo aspetta con `finito()`; sistemate allo stesso modo altre quattro prove che guardavano troppo presto o un «niente» che non poteva fallire. Commit f122964 sul ramo `ccr-27835fd3-f1ylsu`.
+- **Prove:** con Node 24 la batteria completa qui dà 16.893 verdi e 1 saltata su 16.894, come su GitHub; eslint e tsc puliti. GitHub non ha rifatto le prove sul commit della correzione (i commit spinti da questa sessione non le accendono): la prova di GitHub è quella su main dopo l'unione.
+- **Non verificato:** il tempo vero sul telefono.
