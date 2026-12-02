@@ -49,7 +49,7 @@ function testi(v) {
     `# ${v.titolo}`, '',
     `- **Quando:** ${v.giorno} alle ${v.ora} · **Formato:** ${v.formato} · **Dove:** ${(v.canali || []).join(', ')}`,
     `- **Pilastro:** ${v.pilastro} · **Obiettivo:** ${v.obiettivo}`,
-    `- **Etichetta AI:** ${Object.keys(fotoAi(v)).length ? 'SÌ, accendi «Info AI» / «Contenuto generato dall\'AI»' : 'non serve: illustrazioni disegnate, nessuna foto realistica'}`,
+    `- **Etichetta AI:** ${existsSync(join(DIR, 'voci', v.id, 'durate.json')) ? 'SÌ: foto e voce fatte con l\'AI. Accendi «Info AI» / «Contenuto generato dall\'AI» e lascia «voce AI» nel testo' : Object.keys(fotoAi(v)).length ? 'SÌ, accendi «Info AI» / «Contenuto generato dall\'AI»' : 'non serve: illustrazioni disegnate, nessuna foto realistica'}`,
   ];
   if (v.formato === 'storia') {
     righe.push('', '## Storia', `Testo: ${st.testo || ''}`);
@@ -95,19 +95,43 @@ async function video(page, voce, opts, cartella, nome, conMusica) {
   }
   let wav = null;
   if (conMusica) {
-    wav = join(cartella, '_musica.wav');
+    wav = join(cartella, '_audio.wav');
     const umore = voce.musica?.umore || (voce.marchio === 'sdg' ? 'energico' : 'caldo');
     const seme = [...voce.id].reduce((a, c) => a + c.charCodeAt(0), 0) % 997;
-    execFileSync('python3', [join(DIR, 'musica.py'), wav, String(durata), umore, String(seme), info.tagli.map((x) => x.toFixed(2)).join(',')], { stdio: 'ignore' });
+    // la musica vera (musica-vera/<umore>.mp3) se c'è; altrimenti quella scritta da programma
+    const vicini = { ironico: ['ironico', 'caldo'], calmo: ['calmo', 'caldo'], natalizio: ['natalizio', 'caldo'], energico: ['energico', 'caldo'], caldo: ['caldo'] };
+    const vera = (vicini[umore] || [umore, 'caldo']).map((u) => join(DIR, 'musica-vera', `${u}.mp3`)).find((f) => existsSync(f));
+    let base = join(cartella, '_base.wav');
+    if (vera) {
+      const lung = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', vera]).toString());
+      const da = Math.max(0, ((seme * 7.3) % Math.max(1, lung - durata - 2)));
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', da.toFixed(2), '-t', String(durata), '-i', vera, '-af', `afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, durata - 1.2).toFixed(2)}:d=1.2`, '-ar', '48000', '-ac', '2', base]);
+    } else {
+      execFileSync('python3', [join(DIR, 'musica.py'), base, String(durata), umore, String(seme), info.tagli.map((x) => x.toFixed(2)).join(',')], { stdio: 'ignore' });
+    }
+    // la voce narrante, frase per frase all'inizio della sua scena; la musica scende sotto la voce
+    const frasi = (opts.voceFile || []).map((f, k) => (f ? { f, t: info.inizi[k] + 0.08 } : null)).filter(Boolean);
+    if (frasi.length) {
+      const ing = ['-y', '-loglevel', 'error', '-i', base];
+      frasi.forEach((x) => ing.push('-i', x.f));
+      const ritardi = frasi.map((x, k) => `[${k + 1}:a]aresample=48000,adelay=${Math.round(x.t * 1000)}|${Math.round(x.t * 1000)},volume=1.0[v${k}]`).join(';');
+      const mix = `${ritardi};${frasi.map((_, k) => `[v${k}]`).join('')}amix=inputs=${frasi.length}:normalize=0:duration=longest[voce];[voce]asplit=2[voce1][voce2];[0:a]volume=0.55[mus];[mus][voce1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350[duck];[duck][voce2]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[out]`;
+      execFileSync('ffmpeg', [...ing, '-filter_complex', mix, '-map', '[out]', '-ar', '48000', wav]);
+    } else {
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', base, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', wav]);
+    }
+    rmSync(base);
   }
   const file = join(cartella, `${nome}.mp4`);
   const a = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-'];
-  if (wav) a.push('-i', wav, '-filter_complex', '[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[a]', '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '160k', '-shortest');
+  // l'audio si allunga col silenzio fino alla fine del video: con -shortest un audio più corto di pochi millesimi chiudeva il video
+  if (wav) a.push('-i', wav, '-map', '0:v', '-map', '1:a', '-af', 'apad', '-c:a', 'aac', '-b:a', '160k', '-t', durata.toFixed(3));
   a.push('-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-movflags', '+faststart', file);
   const ff = spawn('ffmpeg', a, { stdio: ['pipe', 'inherit', 'inherit'] });
   const fatto = new Promise((r, j) => ff.on('close', (c) => (c === 0 ? r() : j(new Error('ffmpeg ' + c)))));
+  let chiuso = false; ff.stdin.on('error', () => { chiuso = true; });
   const n = Math.round(durata * FPS);
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n && !chiuso; i++) {
     await page.evaluate((x) => window.render(x), i / FPS);
     const buf = await scatta(page, 1920);
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
@@ -122,6 +146,11 @@ async function lavora(page, voce) {
   const cartella = join(OUT, voce.marchio, voce.giorno, voce.id);
   mkdirSync(cartella, { recursive: true });
   const opts = { schermate, foto: fotoAi(voce) };
+  const dv = join(DIR, 'voci', voce.id, 'durate.json');
+  if (voce.formato === 'reel' && existsSync(dv)) {
+    const d = JSON.parse(readFileSync(dv, 'utf8'));
+    opts.voce = d.durate; opts.voceFile = d.durate.map((x, k) => (x ? join(DIR, 'voci', voce.id, `${k}.mp3`) : null));
+  }
   if (voce.formato === 'storia' && !voce.storia?.foto) {
     const n = Number(String(voce.id).match(/storia-(\d)/)?.[1] || 1), r = fotoDelGiorno(voce, n + 1);
     if (r) { opts.foto[r.id] = r.src; opts.fotoRiserva = r.id; }

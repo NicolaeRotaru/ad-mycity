@@ -31,6 +31,24 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #283 — Carica 25 dollari sull'AI Gateway per fare i video veri dei reel · ⏳ accodata 2026-12-02 21:45 · @ai-video
+
+**In parole semplici.** Hai chiesto video veri, perché sono quelli che diventano virali. Vercel fa partire i video AI solo con almeno 10 dollari caricati: col credito gratuito rifiuta. Una clip di 5 secondi costa da 10 a 25 centesimi, secondo il modello e la risoluzione. Esempi di clip: mani che chiudono i tortelli, il pane che esce dal forno, la saracinesca che si alza nella nebbia.
+Esempio: con 25 dollari caricati se ne possono spendere 15 in video (circa 60-90 clip, cioè 2 reel eroe a settimana per marchio per tutto il mese). Gli altri 10 restano come fondo minimo che Vercel chiede, e poi servono per le foto.
+
+**Cosa cambia per te.** I reel eroe passano da foto in movimento a video veri, con voce narrante e musica vera. Le clip partono dalle nostre foto, così lo stile resta lo stesso.
+
+**Cosa devi fare tu.** Su vercel.com, team «nicolaerotaru's projects», scheda AI Gateway, pulsante per comprare crediti («Buy credits» o «Top up»): 25 dollari. Poi scrivimi «ok 283». Se preferisci partire più piccolo, con 12 dollari se ne spendono solo 2 in video, circa 10 clip.
+
+**Cosa non ho verificato.** La qualità delle clip non l'ho vista: ne faccio una di prova prima delle altre. La voce narrante non l'ho ascoltata, da qui non sento l'audio.
+
+Cosa cambia: i reel eroe di MyCity e SDG diventano video veri da 9-22 secondi, il formato che l'algoritmo spinge di più verso chi non ci segue.
+Se va bene: faccio una clip di prova, la guardo, poi genero le clip dei reel eroe della prima e della seconda settimana e le rimonto.
+
+Dettagli: modelli provati il 2/12, tutti fermi su «Video generation requires a minimum balance of $10»: Seedance 1.0 Pro Fast (0,02 $/s a 720p), Veo 3.1 Lite (0,03-0,05 $/s), Kling 2.5 Turbo (0,042 $/s), Wan 2.6 Flash, Grok Imagine, MiniMax H3.
+
+---
+
 ### 🔴 #282 — Guarda la prima settimana dei social e dimmi cosa può uscire · ⏳ accodata 2026-12-02 20:10 · @content-social
 
 **In parole semplici.** La prima settimana dei social di MyCity e di SDG è montata: dal 3 al 9 dicembre, un contenuto nel feed e tre storie al giorno per ogni marchio. Sono 56 pezzi: 14 nel feed e 42 storie. Ogni pezzo ha il suo file con la didascalia per Instagram e Facebook, il testo per TikTok e gli hashtag.

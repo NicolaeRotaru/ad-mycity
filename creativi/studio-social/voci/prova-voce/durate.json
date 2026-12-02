@@ -1,0 +1,17 @@
+{
+ "modello": "elevenlabs/eleven-v3",
+ "durate": [
+  3.631,
+  2.769,
+  4.362,
+  3.553,
+  1.071
+ ],
+ "testi": [
+  "Lo senti questo silenzio? Sono le sei, a Piacenza.",
+  "Qualcuno, adesso, sta alzando una saracinesca.",
+  "È il suo turno. Lo fa ogni mattina, anche quando piove.",
+  "Il tuo turno è più facile: ordini dal negozio vicino a casa.",
+  "Fai il tuo turno."
+ ]
+}

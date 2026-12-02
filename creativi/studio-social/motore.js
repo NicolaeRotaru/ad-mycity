@@ -271,6 +271,53 @@
     };
   }
 
+  // ——— La scena parlata: foto a tutto schermo, voce narrante, sottotitoli grandi parola per parola ———
+  // È il formato dei reel che girano di più: si capisce anche senza audio, e la parola accesa tiene l'occhio sullo schermo.
+  function pezziKaraoke(frase) {
+    const parole = String(frase || '').split(/\s+/).filter(Boolean), pezzi = [];
+    let cur = [];
+    parole.forEach((p, k) => { cur.push(k); if (cur.length === 3 || /[.,!?:;»]$/.test(p)) { pezzi.push(cur); cur = []; } });
+    if (cur.length) pezzi.push(cur);
+    // ogni parola pesa quanto le sue lettere: la voce ci mette di più sulle parole lunghe
+    const pesi = parole.map((p) => Math.max(2, p.replace(/[^\p{L}\p{N}]/gu, '').length + 1));
+    const tot = pesi.reduce((a, b) => a + b, 0);
+    let acc = 0; const inizio = pesi.map((w) => { const x = acc / tot; acc += w; return x; });
+    return { parole, pezzi, inizio };
+  }
+  function scenaParlata(sc, i, voce, M, marchio, opts, durVoce) {
+    const el = document.createElement('div');
+    el.className = 'scena';
+    const f = fondoAnimato(voce, sc.foto, sc.testo, opts, M, marchio);
+    el.appendChild(f.el);
+    const acc = marchio === 'sdg' ? '#d2ff3a' : '#F4BC53';
+    el.insertAdjacentHTML('beforeend', `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.35) 100%)"></div>
+      ${marchio === 'mycity' ? `<div style="position:absolute;left:64px;top:272px;background:#FBF7F0;border-radius:999px;padding:12px 26px;display:flex;align-items:center;gap:12px">${M.firma(32)}<span style="font:700 22px Inter;letter-spacing:.14em;color:#7a6f66">PIACENZA</span></div>`
+        : `<div style="position:absolute;left:64px;top:280px">${M.firma(46)}</div>`}
+      <div class="karaoke" style="position:absolute;left:60px;right:60px;top:1040px;height:470px;display:flex;align-items:center;justify-content:center;text-align:center"></div>`);
+    const k = pezziKaraoke(sc.voce || sc.testo);
+    const box = el.querySelector('.karaoke');
+    let ultimo = -1;
+    return {
+      el,
+      misura() {},
+      update(tl) {
+        f.update(tl);
+        const kf = f.el.firstChild; if (kf && kf.style) kf.style.transform = `scale(${(1.12 - 0.07 * ease(tl / 0.6) + tl * 0.012).toFixed(4)})`;
+        const u = Math.max(0, Math.min(0.999, (tl - 0.08) / Math.max(0.5, durVoce)));
+        let w = 0; while (w + 1 < k.parole.length && k.inizio[w + 1] <= u) w++;
+        const pz = k.pezzi.findIndex((p) => p.includes(w));
+        if (pz !== ultimo || true) {
+          box.innerHTML = `<div style="font:800 ${marchio === 'sdg' ? 104 : 96}px '${M.display}';letter-spacing:${M.track};line-height:1.06;color:#fff;text-shadow:0 6px 28px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.5)">${(k.pezzi[pz] || []).map((j) => {
+            const on = j === w, x = on ? back(Math.min(1, (u - k.inizio[j]) * 12)) : 1;
+            // lo spazio fra le parole è un margine: la parola accesa si ingrandisce poco e non si mangia lo spazio
+            return `<span class="parola" style="display:inline-block;margin:0 .14em;${on ? `color:${acc};transform:translateY(${(-6 * x).toFixed(1)}px) scale(${(1 + 0.04 * x).toFixed(3)})` : ''}">${esc(k.parole[j])}</span>`;
+          }).join('')}</div>`;
+          ultimo = pz;
+        }
+      },
+    };
+  }
+
   // ——— Il reel ———
   let STATO = null;
   function preparaReel(voce, opts, M, marchio) {
@@ -281,10 +328,12 @@
     const lista = scene.map((sc, i) => {
       const ultima = i === scene.length - 1;
       let s;
+      const dv = opts.voce && opts.voce[i] ? opts.voce[i] : 0;
       if (sc.stile === 'cta' || (ultima && !sc.foto)) s = scenaCta(sc, voce, M, marchio);
+      else if (dv) s = scenaParlata(sc, i, voce, M, marchio, opts, dv);
       else if (sc.foto || (marchio === 'mycity' && /pane quotidiano|kefir|pesto|hummus|pudding/i.test(sc.testo || ''))) s = scenaIllustrata(sc, i, voce, M, marchio, opts);
       else { const pal = M.fondi[paletta++ % M.fondi.length]; s = scenaTesto(sc, i, voce, M, marchio, opts, pal, false); }
-      const d = Math.max(1.6, Number(sc.durata) || 2.5);
+      const d = dv ? Math.max(1.4, dv + 0.3) : Math.max(1.6, Number(sc.durata) || 2.5);
       const r = { ...s, inizio: t0, durata: d };
       t0 += d;
       s.el.style.zIndex = String(100 - i);
@@ -294,12 +343,13 @@
     });
     // misura con tutte le scene visibili una alla volta
     lista.forEach((s) => { s.el.style.display = 'block'; s.misura && s.misura(); s.el.style.display = 'none'; });
-    STATO = { tipo: 'reel', lista, durata: t0 + 0.25, marchio, M };
-    return { durata: STATO.durata, larghezza: 1080, altezza: 1920, tagli: lista.slice(1).map((s) => s.inizio) };
+    STATO = { tipo: 'reel', lista, durata: t0 + 0.25, marchio, M, tr: opts.voce ? 0.22 : 0.38 };
+    return { durata: STATO.durata, larghezza: 1080, altezza: 1920, tagli: lista.slice(1).map((s) => s.inizio), inizi: lista.map((s) => s.inizio) };
   }
-  const TR = 0.38;
+  let TR = 0.38;
   function renderReel(t) {
     const { lista, marchio } = STATO;
+    TR = STATO.tr || 0.38;
     lista.forEach((s, i) => {
       const fine = s.inizio + s.durata, prossima = lista[i + 1];
       const visibile = t >= s.inizio && (t < fine + TR || i === lista.length - 1) ;
