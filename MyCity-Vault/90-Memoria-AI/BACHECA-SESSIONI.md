@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-02 00:40
+aggiornato: 2026-12-02 17:58
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-02 17:30 (stimata) | AD (chat dell’AD) | **«Controlla la PR, riparala e fai il merge. Mi serve subito.»** È la richiesta mycity#407, il pulsante «Aggiungi attività» che compare in 2-6 secondi sulla pagina dell’agente. La prova rossa è corretta e la richiesta è unita alle 17:50: il sito vero si aggiorna da solo con Vercel. Resta da provarlo sul telefono |
 | 2026-12-02 00:15 | AD (sessione «merge di tutte le PR») | **«Fai il tuo lavoro»**, poi «Sì, lanciale tu» alla domanda sulle 15 migrazioni che mancavano in produzione, dalla 999u alla 999zi. Lanciate con «Migrazioni a mano» alle 00:16, dentro alle 00:30. Ora «Archivia» funziona. Le due prove che cadevano intorno a mezzanotte sono corrette nella mycity#400 |
 | 2026-12-01 21:54 | AD (chat dell’AD) | Le attività chiuse vanno tolte dalla mappa dei clienti; da ogni scheda della mappa un pulsante «Analizza» che fa partire subito l’analisi. Fatto nella richiesta mycity#398, da unire con la sua firma |
 | 2026-12-01 21:40 | AD (chat «dove sono le analisi di mercato») | **«Non voglio più ricevere nulla su Telegram, li voglio ricevere sul sito, tutto».** Il sito non è ancora scelto: per ora MyCity. Solo annotata, si costruisce più avanti. Da subito: nessun flusso o funzione nuova avvisa Nicola su Telegram, si progetta per il sito. Fatto `avvisi.canale-nicola` |

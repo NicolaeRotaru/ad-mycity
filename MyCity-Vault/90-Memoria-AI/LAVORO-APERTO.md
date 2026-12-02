@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-02 01:02
+aggiornato: 2026-12-02 17:58
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -241,6 +241,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ### Ancora da fare
 
+- **Il pulsante «Aggiungi attività» si preme subito: unito il 2026-12-02 alle 17:50 (NicolaeRotaru/mycity#407), resta da provare sul telefono.** Sulla pagina dell'agente il pulsante compare con la prima parte della scheda, in 2-6 secondi, invece che dopo circa un minuto. L'analisi dell'AD continua da sola e completa il negozio dopo; il flusso 16 parte coi dati completi. Nicola verso le 17:30 (ora stimata) ha detto «riparala e fai il merge, mi serve subito»: l'unica prova rossa guardava il lavoro dopo la risposta troppo presto con Node 24, corretta e unita. **Resta a te:** provarlo sul telefono con un'attività vera e dirmi quanti secondi passano davvero. **Non verificato:** il tempo vero sul telefono e l'attesa di 120 secondi su Vercel vero.
 - **Le 15 migrazioni che mancavano sono nel database vero: FATTO il 2026-12-02 alle 00:30 (aperto 2026-12-02 00:05).** Dal 28/11 nessuno lanciava «Migrazioni a mano». Il sito si pubblica da solo a ogni unione, le modifiche al database no. La sentinella notturna lo segnava rosso dal 28/11, e il pulsante «Archivia» falliva per questo. Nicola ha scritto «fai il tuo lavoro» e alla domanda ha risposto «Sì, lanciale tu». L'AD le ha lette prima: nessuna cancella dati. Una riempie una colonna nuova sulle 19 righe d'ordine, un'altra toglie la spunta «escluso dal recesso» ai non alimentari, ma nessun prodotto l'aveva. Ricontrollo in sola lettura alle 00:35: le 15 sono nel registro e la tabella dell'archivio ha le regole accese. Il sito non ha errori nuovi e in vetrina restano 3 negozi su 3. **Collegato, fatto:** due prove del sito diventavano rosse intorno a mezzanotte, senza difetti nel sito. Sono corrette nella NicolaeRotaru/mycity#400. **Ancora aperto:** la prova di velocità del prezzo pagato diventa rossa quando la macchina della verifica è lenta. Nicola ha una scheda per farla sistemare in una sessione sua.
 - **Tutto sul sito, niente più Telegram (aperto 2026-12-01 21:41).** Nicola non vuole più aprire Telegram: «è un casino». Avvisi, briefing, schede, bozze e approvazioni devono arrivargli sul sito. Per ora il sito è MyCity, ma non è ancora deciso. Si fa dopo, quando si lavora su MyCity. Fino ad allora i flussi n8n restano come sono. Un esempio di cosa sposta: i tasti Approva e Rifiuta dei contenuti del Tropico, oggi sotto il messaggio di Telegram. Da subito, niente di nuovo nasce su Telegram. Fatto `avvisi.canale-nicola`. (aggiornato 2026-12-01 21:41)
 - **«Agente» nel menu principale, per chi ha aperto il link d'invito. Richiesta aperta il 2026-12-02 alle 00:37 (NicolaeRotaru/mycity#401), da unire.** Nicola l'aveva chiesto, e prima la voce stava solo nella tendina del computer, che sul telefono non c'è. Ora sta nella barra in basso del telefono, al posto di «Cerca», in cima al pannello «Tu» e nella testata del computer. Doveva entrare col #398, ma è arrivata dopo che un'altra sessione l'aveva già unito.
