@@ -124,6 +124,9 @@ const SEGNI_DI_SPIEGAZIONE = /(cio[eè]'?|ovvero|vale a dire|che sarebbe|si chia
 const SOTTINTESI = [
   "come dicevo", "come sopra", "come già detto", "come sai", "ovviamente", "com'è noto",
   "di stamattina", "di ieri sera", "la seconda volta oggi", "la terza volta oggi", "lo stesso di prima",
+  // 2/12: «le altre tre risposte del messaggio di prima restano in attesa». Tutto il pendente sta in un
+  // messaggio solo: chi rimanda a un altro messaggio costringe Nicola a cercarlo (Regola 3-quater).
+  "messaggio di prima", "messaggio precedente", "messaggio sopra",
 ];
 
 /** Quanti sottintesi sono sorvegliati: serve alla prova che impedisce di svuotare l'elenco. */
@@ -200,7 +203,9 @@ export function frasi(testo) {
     .replace(ABBREVIAZIONI, (m) => m.replace(".", "\u0000"))
     .replace(/\b([A-Z])\.\s/g, "$1 ")
     .replace(/^[ \t]*\|(.+)\|[ \t]*$/gm, (_, riga) => riga.split("|").join(".\n"))
-    .split(/(?<=[.!?:])\s+|\n{2,}/)
+    // «**Fatto.** Ho finito…»: il punto chiuso dentro il grassetto chiude la frase lo stesso (2/12: un
+    // titolo in grassetto finiva attaccato alla frase dopo, e una frase da 25 parole diventava da 31).
+    .split(/(?<=[.!?:][*_]{0,2})\s+|\n{2,}/)
     .map((f) => f.replace(/\u0000/g, ".").replace(/[#*>|`_-]/g, " ").trim())
     .filter((f) => f.split(/\s+/).filter(Boolean).length >= 4);
 }
@@ -514,6 +519,38 @@ function blocchiDiComandi(righe) {
   return fuori;
 }
 
+/**
+ * Le frasi del testo, segnando quelle che stanno in una voce di elenco dell'appendice (le sezioni dopo
+ * «Cosa non ho verificato»). Le funzioni che usa (`inizioAppendice`) stanno più sotto: si chiamano a
+ * modulo caricato, quindi l'ordine nel file non conta.
+ */
+function frasiColFondo(righe) {
+  const da = inizioAppendice(righe);
+  if (da === -1) {
+    const elenco = frasi(righe.join("\n"));
+    return { elenco, voceInFondo: elenco.map(() => false) };
+  }
+  const elenco = [];
+  const voceInFondo = [];
+  const metti = (testo, inFondo) => {
+    for (const f of frasi(testo)) {
+      elenco.push(f);
+      voceInFondo.push(inFondo);
+    }
+  };
+  metti(righe.slice(0, da).join("\n"), false);
+  let paragrafo = [];
+  for (const r of righe.slice(da)) {
+    if (VOCE_DI_ELENCO.test(r)) {
+      metti(paragrafo.join("\n"), false);
+      paragrafo = [];
+      metti(r, true);
+    } else paragrafo.push(r);
+  }
+  metti(paragrafo.join("\n"), false);
+  return { elenco, voceInFondo };
+}
+
 /** Le ripetizioni dentro un solo testo. Pura: si prova su una stringa. */
 export function ripetizioniInterne(testo) {
   const righe = parteDiNicola(testo);
@@ -563,7 +600,7 @@ export function ripetizioniInterne(testo) {
   // insiemi di almeno 3 parole piene devono avere per forza 3 parole piene in comune (0,85 × 3 =
   // 2,55, e le parole non si contano a metà). Quindi confronto solo le frasi che condividono almeno
   // tre parole piene: quelle che scarto non avrebbero potuto superare la soglia comunque.
-  const elenco = frasi(senzaCodice(righe).join("\n"));
+  const { elenco, voceInFondo } = frasiColFondo(senzaCodice(righe));
   const insiemi = elenco.map(paroleP1ene);
   const doveCompare = new Map(); // parola piena → le frasi che la contengono
   insiemi.forEach((s, i) => {
@@ -582,6 +619,8 @@ export function ripetizioniInterne(testo) {
     }
     for (const [j, comuni] of vicini) {
       if (comuni < 3) continue; // sotto la soglia per costruzione: non c'è niente da calcolare
+      // Una voce dell'elenco in fondo citata più su come esempio non è un doppione (Regola 3-quater).
+      if (voceInFondo[i] !== voceInFondo[j]) continue;
       if (somiglianzaFraInsiemi(insiemi[i], insiemi[j]) < SOGLIA_STESSA_FRASE_QUI) continue;
       if (stessaIntelaiatura(elenco[i], elenco[j])) continue; // due voci dello stesso elenco
       const g = gruppoDi.get(j);
@@ -664,6 +703,208 @@ export function indiceDellaPrimaRispostaNumerata(righe = []) {
   return -1;
 }
 
+// ─────────────────────────────────────────────────────────────────────────────────────────────────
+// SPIEGARSI A NICOLA — Regola 3-quater di scrittura-umana.md (2/12/2026).
+//
+// Nicola, 2/12 alle 23:30: «ti stai spiegando in modo complesso, rendi più comprensibile quello che
+// dici senza tralasciare i dettagli». Alle 23:40, letto il messaggio riscritto: «modifica la regola
+// che usi per spiegarmi». I due messaggi, prima e dopo, stanno in `cervello/test/fixture/spiegarsi/`.
+//
+// Questo strumento sbagliava in tutte e due le direzioni. Il messaggio che Nicola NON ha capito era
+// verde, con voto di difficoltà 2,5. Il modello che ha capito era rosso, con quattro accuse false.
+// Il difetto vero del primo non era nelle frasi: era nei blocchi. Paragrafi da sette fatti, decisioni
+// nascoste dentro i paragrafi senza una risposta pronta, uno sforamento detto senza dire «ho
+// sbagliato». Ognuna di queste cose si conta senza capire il senso, e qui sotto si conta.
+//
+// Valgono solo sui messaggi a Nicola, cioè sui testi con «Il punto adesso»: è lì che lui decide.
+// ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+/** Una voce di elenco: trattino, asterisco o numero in testa. */
+const VOCE_DI_ELENCO = /^\s*(?:[-*+]|\d{1,3}[.)])\s+\S/;
+/** Un titolo markdown. */
+const TITOLO_MD = /^\s{0,3}#{1,6}\s/;
+/** L'etichetta in grassetto con cui si apre una voce: «**Fatto.**», «- **Le 29 voci.**», «**1. Vuoi…?**». */
+const APERTURA_IN_GRASSETTO = /^\s*(?:[-*+]\s+|\d{1,3}[.)]\s+)?\*\*([^*\n]+)\*\*/;
+
+/** Dove sta «Il punto adesso»: { inizio, fine } sulle righe (fine esclusa), oppure null. PURA. */
+export function rigaDelPunto(righe = []) {
+  const inizio = righe.findIndex((r) => /^\s{0,3}#{1,4}\s*il punto adesso\b/i.test(r));
+  if (inizio === -1) return null;
+  for (let i = inizio + 1; i < righe.length; i++) if (TITOLO_MD.test(righe[i])) return { inizio, fine: i };
+  return { inizio, fine: righe.length };
+}
+
+/**
+ * Dove comincia l'appendice: il primo titolo dopo «Cosa non ho verificato», oppure -1. PURA.
+ *
+ * La regola nuova vuole gli elenchi lunghi in fondo, con ogni voce detta per intero. Un esempio preso
+ * da quell'elenco e detto più su («per esempio il numero 23: chi ha il link…») NON è una ripetizione:
+ * è la stessa voce citata, e chi legge la ritrova col suo numero.
+ */
+export function inizioAppendice(righe = []) {
+  const quarto = righe.findIndex(
+    (r) => r.replace(/[#*_`:]/g, " ").replace(/\s+/g, " ").trim().toLowerCase() === "cosa non ho verificato",
+  );
+  if (quarto === -1) return -1;
+  for (let i = quarto + 1; i < righe.length; i++) if (TITOLO_MD.test(righe[i])) return i;
+  return -1;
+}
+
+/** Le voci di un testo: ogni voce di elenco e ogni paragrafo, con la riga dove comincia. PURA. */
+export function voci(righe = []) {
+  const fuori = [];
+  let cur = null;
+  const chiudi = () => {
+    if (cur) fuori.push(cur);
+    cur = null;
+  };
+  righe.forEach((r, i) => {
+    if (!r.trim() || TITOLO_MD.test(r) || /^\s*\|/.test(r) || /^\s*([-*_])(\s*\1){2,}\s*$/.test(r)) return chiudi();
+    if (VOCE_DI_ELENCO.test(r) || /^\s*\*\*/.test(r)) {
+      chiudi();
+      cur = { riga: i + 1, testo: r };
+      return;
+    }
+    if (cur) cur.testo += "\n" + r;
+    else cur = { riga: i + 1, testo: r };
+  });
+  chiudi();
+  return fuori;
+}
+
+const inizioDi = (t) => {
+  const f = String(t).replace(/[#*>|`_]/g, " ").replace(/\s+/g, " ").trim();
+  return f.slice(0, 60) + (f.length > 60 ? "…" : "");
+};
+
+/**
+ * UNA RIGA, UN FATTO. Da qui in su una voce è un muro: chi legge perde il primo fatto prima del quinto.
+ *
+ * Misurato sui due messaggi del 2/12. Quello che Nicola non ha capito aveva un «Fatto.» con sette frasi
+ * e una decisione con sette frasi. Il modello non supera mai tre frasi per voce, etichetta esclusa.
+ * Il due punti non conta come fine frase: «sono 287: 4 bloccano il lancio…» è un fatto solo.
+ */
+export const FRASI_PER_VOCE_ROSSA = 5;
+export function vociTroppoPiene(righe = []) {
+  const fuori = [];
+  for (const v of voci(righe)) {
+    const senzaEtichetta = v.testo.replace(APERTURA_IN_GRASSETTO, "").replace(/:\s/g, ", ");
+    const quante = frasi(senzaEtichetta).length;
+    if (quante >= FRASI_PER_VOCE_ROSSA) fuori.push({ riga: v.riga, quante, frase: inizioDi(v.testo) });
+  }
+  return fuori;
+}
+
+/** Le parole che dicono che una voce chiede a Nicola di scegliere. */
+const SPIA_DI_DECISIONE = /\?|\bscegli\w*|\bdecid\w*|\brispondi\b|\bpreferisci\b|ti consiglio|\bpropongo\b|\bo no\b/i;
+/** La risposta pronta da copiare: «Rispondi "sì" oppure "no"», «una frase basta, per esempio: «…»». */
+const RISPOSTA_PRONTA = /(rispond\w*|scrivi\w*|basta|per esempio)[^«\n]{0,60}«[^»\n]{1,80}»/i;
+/** Le righe del punto che chiudono «Tocca a te». */
+const ETICHETTA_DEL_PUNTO = (nome) => new RegExp(`^\\s*(?:[-*+]\\s+)?(?:\\*\\*)?\\s*${nome}\\b`, "i");
+
+/**
+ * OGNI DECISIONE È UNA DOMANDA, CON LA RISPOSTA PRONTA. Dentro «Tocca a te», ogni voce che chiede a
+ * Nicola di scegliere deve aprire con una domanda in grassetto che finisce col «?», numerata se le
+ * decisioni sono più d'una, e portare la risposta esatta da scrivere fra virgolette.
+ *
+ * Il caso: «Le 29 voci da nascondere o no nel registro.» era un titolo, non una domanda, e la
+ * seconda scelta non diceva cosa rispondere. Nicola doveva capire da solo che c'era da scegliere.
+ * Gli altri tre pezzi della regola (cos'è, l'esempio, il consiglio col perché) non si contano da qui.
+ */
+export function decisioniSenzaRisposta(righe = []) {
+  const punto = rigaDelPunto(righe);
+  if (!punto) return [];
+  let da = -1;
+  for (let i = punto.inizio + 1; i < punto.fine; i++) if (ETICHETTA_DEL_PUNTO("tocca a te").test(righe[i])) { da = i; break; }
+  if (da === -1) return [];
+  let a = punto.fine;
+  for (let i = da + 1; i < punto.fine; i++) {
+    if (["quando vuoi", "costo", "fatto", "in corso"].some((n) => ETICHETTA_DEL_PUNTO(n).test(righe[i]))) { a = i; break; }
+  }
+  // Le voci: quello che segue l'etichetta sulla sua riga, poi ogni riga che apre in grassetto. Le righe
+  // senza grassetto stanno dentro la voce di sopra; se sopra non c'è una voce, sono una voce loro.
+  const elenco = [];
+  const resto = righe[da].replace(/^\s*(?:[-*+]\s+)?(?:\*\*)?\s*tocca a te\s*[.:]?\s*(?:\*\*)?\s*[.:]?/i, "").trim();
+  if (resto) elenco.push({ riga: da + 1, testo: resto, apertura: null, numerata: false });
+  let cur = null;
+  for (let i = da + 1; i < a; i++) {
+    const r = righe[i];
+    if (!r.trim()) continue;
+    const m = APERTURA_IN_GRASSETTO.exec(r);
+    if (m) {
+      cur = { riga: i + 1, testo: r, apertura: m[1].trim(), numerata: /^\s*(?:\d{1,3}[.)]\s+\*\*|\*\*\s*\d{1,3}[.)])/.test(r) };
+      elenco.push(cur);
+    } else if (cur) cur.testo += "\n" + r;
+    else elenco.push({ riga: i + 1, testo: r, apertura: null, numerata: VOCE_DI_ELENCO.test(r) && /^\s*\d/.test(r) });
+  }
+  const decisioni = elenco.filter((v) => SPIA_DI_DECISIONE.test(v.testo));
+  const fuori = [];
+  for (const d of decisioni) {
+    const manca = [];
+    if (!d.apertura || !/\?\s*$/.test(d.apertura)) manca.push("la domanda in grassetto che finisce col «?»");
+    if (decisioni.length > 1 && !d.numerata) manca.push("il numero");
+    if (!RISPOSTA_PRONTA.test(d.testo)) manca.push("la risposta pronta da scrivere («Rispondi «sì» oppure «no»»)");
+    if (manca.length) fuori.push({ riga: d.riga, manca, frase: inizioDi(d.testo) });
+  }
+  return fuori;
+}
+
+/** Un importo in soldi, all'italiana: «1.457 $», «4,40 €», «81 dollari». */
+const IMPORTO = /(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?\s*(?:\$|€|euro\b|dollari\b)/gi;
+const SPIA_SPESA = /(ho speso|abbiamo speso|ha speso|è costat[oa]|sono costat[ei]|costo finale|costo vero|spesa finale|spesa vera)/i;
+const SPIA_PREVISTO = /(ti avevo detto|previst\w*|preventiv\w*|stima\w*|stimat\w*|massimo|tetto)/i;
+const SBAGLIO_DETTO = /(sbagliat\w*|ho sbagliato|errore|stimato male)/i;
+function primoImportoDopo(testo, da) {
+  IMPORTO.lastIndex = 0;
+  for (const m of testo.matchAll(IMPORTO)) {
+    if (m.index < da) continue;
+    if (m.index - da > 80) return null;
+    return Number(m[1].replace(/\./g, "") + (m[2] ? `.${m[2]}` : ""));
+  }
+  return null;
+}
+
+/**
+ * L'ERRORE DETTO CHIARO. Se una voce dice che si è speso più di quanto si era detto, deve dire anche
+ * «ho sbagliato» e perché. Il caso: «Il costo finale è circa 81 $, contro un massimo previsto di 55 $.»
+ * Il modello: «Ho speso circa 81 $. Ti avevo detto massimo 55 $. Ho sbagliato la stima perché…».
+ */
+export function sbagliNonDetti(righe = []) {
+  const fuori = [];
+  for (const v of voci(righe)) {
+    const t = v.testo;
+    const s = SPIA_SPESA.exec(t);
+    const p = SPIA_PREVISTO.exec(t);
+    if (!s || !p) continue;
+    const speso = primoImportoDopo(t, s.index);
+    const previsto = primoImportoDopo(t, p.index);
+    if (speso == null || previsto == null || !(speso > previsto)) continue;
+    if (SBAGLIO_DETTO.test(t) && /perch[eé]/i.test(t)) continue;
+    fuori.push({ riga: v.riga, speso, previsto, frase: inizioDi(t) });
+  }
+  return fuori;
+}
+
+/**
+ * Le parole di casa che il 2/12 Nicola non ha capito, anche se alcune stanno nel glossario. Per ora è
+ * un AVVISO: la Regola 1 dice che le parole del glossario si usano liberamente, e cambiarla nei messaggi
+ * a Nicola è una scelta sua (proposta nella Regola 3-quater, in attesa della sua firma).
+ */
+export const PAROLE_DI_CASA = [
+  "rilettura", "regista", "controllo finale", "falla", "falle", "registro", "ramo", "deposito", "soglia",
+  "onda", "onde", "migrazione", "migrazioni", "prepasso", "referto",
+];
+export function paroleDiCasa(righe = []) {
+  const fuori = [];
+  for (const parola of PAROLE_DI_CASA) {
+    const re = new RegExp(`(?<![\\wÀ-ÿ])${parola}(?![\\wÀ-ÿ])`, "i");
+    const i = righe.findIndex((r) => re.test(r));
+    if (i === -1 || SEGNI_DI_SPIEGAZIONE.test(righe[i])) continue;
+    fuori.push({ riga: i + 1, parola });
+  }
+  return fuori;
+}
+
 export const COPERTURA = {
   "parola-mia": { unita: "la parola", cieco: "una parola nuova che non è in nessun elenco: la prende `paroleNuove`" },
   "frase-lunga": { unita: "la frase", cieco: "un testo fatto di frasi corte che nell'insieme non dice niente" },
@@ -687,6 +928,18 @@ export const COPERTURA = {
     unita: "il testo intero",
     cieco: "un testo corto di righe ma denso di idee, dove i blocchi servirebbero lo stesso",
   },
+  "decisione-senza-risposta": {
+    unita: "le voci di «Tocca a te», nei messaggi col punto",
+    cieco: "una decisione scritta senza nessuna parola-spia, e i tre pezzi che non si contano: cos'è, l'esempio, il consiglio col perché",
+  },
+  "voce-troppo-piena": {
+    unita: "la voce di elenco o il paragrafo, nei messaggi col punto",
+    cieco: "quattro fatti diversi in quattro frasi della stessa voce: sotto la soglia passano",
+  },
+  "sbaglio-non-detto": {
+    unita: "la voce, nei messaggi col punto",
+    cieco: "lo sforamento detto in due voci diverse, o con la stima nominata prima della spesa nella stessa frase",
+  },
 };
 
 /**
@@ -704,6 +957,8 @@ export function misura(testo, { noteAGlossario = null, testoGlossario = null, pr
   const minutiStimati = Math.max(1, Math.round(parole / 180));
   const problemi = [];
   const avvisi = [];
+  const conPunto = puntoPresente(corpo);
+  const punto = conPunto ? rigaDelPunto(righeNicola) : null;
 
   // ① Le parole della macchina: nel glossario si studiano, fuori dal glossario vanno spiegate.
   //
@@ -884,6 +1139,40 @@ export function misura(testo, { noteAGlossario = null, testoGlossario = null, pr
     problemi.push({ riga: r.riga, tipo: "gia-detto-qui", trovato: r.trovato, frase: r.frase, dico: r.dico });
   }
 
+  // ③-quinquies SPIEGARSI A NICOLA (Regola 3-quater, 2/12): solo sui messaggi col punto.
+  if (conPunto) {
+    for (const d of decisioniSenzaRisposta(righeNicola)) {
+      problemi.push({
+        riga: d.riga,
+        tipo: "decisione-senza-risposta",
+        trovato: `manca ${d.manca.join(", ")}`,
+        frase: d.frase,
+        dico: "ogni scelta è una domanda numerata in grassetto col «?», con cos'è, un esempio, il consiglio col perché e la risposta esatta da scrivere",
+      });
+    }
+    for (const v of vociTroppoPiene(righeNicola)) {
+      problemi.push({
+        riga: v.riga,
+        tipo: "voce-troppo-piena",
+        trovato: `${v.quante} frasi in una voce sola`,
+        frase: v.frase,
+        dico: "una riga, un fatto: spezzala in un elenco, una frase corta per voce",
+      });
+    }
+    for (const e of sbagliNonDetti(righeNicola)) {
+      problemi.push({
+        riga: e.riga,
+        tipo: "sbaglio-non-detto",
+        trovato: `speso ${e.speso} contro ${e.previsto} previsti`,
+        frase: e.frase,
+        dico: "hai superato quello che avevi detto: scrivi «ho sbagliato la stima» e perché",
+      });
+    }
+    for (const w of paroleDiCasa(righeNicola)) {
+      avvisi.push({ riga: w.riga, dico: `«${w.parola}» è una parola di casa: spiegala la prima volta, o di' la cosa con parole di tutti i giorni` });
+    }
+  }
+
   // ③-bis L'aria fritta: parole che sembrano spiegare e non dicono niente. Blocca, perché è
   // esattamente il tipo di riga che costringe Nicola a rileggere per capire che non c'era niente.
   for (const a of ariaFritta(testo)) {
@@ -907,7 +1196,10 @@ export function misura(testo, { noteAGlossario = null, testoGlossario = null, pr
   // Nicola scrive «1) … 2) … 3)», la mia risposta parte da «1)» perché è lì che cade l'occhio, e i
   // blocchi non trovano più un posto dove stare. Un promemoria non lo cura — la seconda volta lo
   // salti lo stesso. Quello che lo cura è cambiare l'ordine: prima le quattro risposte, poi i numeri.
-  const primaRisposta = indiceDellaPrimaRispostaNumerata(righeNicola);
+  // Le domande numerate DENTRO il punto sono le decisioni della Regola 3-quater, e il punto sta sopra
+  // «Cosa non ho verificato» per regola (3-ter): lì i numeri sono al loro posto. Si guarda il resto.
+  const righeFuoriDalPunto = punto ? righeNicola.map((r, i) => (i >= punto.inizio && i < punto.fine ? "" : r)) : righeNicola;
+  const primaRisposta = indiceDellaPrimaRispostaNumerata(righeFuoriDalPunto);
   const rispondeAiNumeri = primaRisposta !== -1;
   if (rispondeAiNumeri) {
     const sopra = righeNicola.slice(0, primaRisposta).join("\n");
@@ -930,7 +1222,6 @@ export function misura(testo, { noteAGlossario = null, testoGlossario = null, pr
   // Le domande numerate da sole non bastano più a pretenderli: una risposta di tre righe a «1) 2)»
   // resta una risposta di tre righe. L'ORDINE invece resta preteso sempre — se i blocchi ci sono,
   // vanno sopra i numeri (AR-517): quel controllo è qui sopra e non si tocca.
-  const conPunto = puntoPresente(corpo);
   const bloccoPresente = (b) => (conPunto && COPERTI_DAL_PUNTO.includes(b)) || new RegExp(b.replace(/\s+/g, "\\s+"), "i").test(corpo);
   if (testoLungo || (rispondeAiNumeri && !testoCorto)) {
     for (const blocco of BLOCCHI) {
@@ -960,7 +1251,11 @@ export function misura(testo, { noteAGlossario = null, testoGlossario = null, pr
   // e un controllo che accusa a torto viene spento (è la storia di AR-490 e AR-493).
   if (testoLungo) {
     // Il riassunto: solo sui testi davvero lunghi. Su un testo da 2 minuti sarebbe una casella in più.
-    if (minutiStimati >= MINUTI_CHE_VOGLIONO_UN_RIASSUNTO && !SEGNI_DI_RIASSUNTO.test(corpo)) {
+    // Il punto in cima È il riassunto (Regola 3-ter: «deve bastare da solo»). In cima vuol dire: al massimo
+    // tre righe prima, frontmatter escluso. Il 2/12 il modello di Nicola apriva con una riga e poi il punto.
+    const daQui = righeNicola[0]?.trim() === "---" ? righeNicola.findIndex((r, i) => i > 0 && r.trim() === "---") + 1 : 0;
+    const puntoInCima = punto != null && righeNicola.slice(daQui, punto.inizio).filter((r) => r.trim()).length <= 3;
+    if (minutiStimati >= MINUTI_CHE_VOGLIONO_UN_RIASSUNTO && !SEGNI_DI_RIASSUNTO.test(corpo) && !puntoInCima) {
       problemi.push({
         riga: 1,
         tipo: "manca-riassunto",
@@ -1342,6 +1637,9 @@ function main() {
     "parola-mia": "🗣️  parole mie, fuori dal glossario",
     incisi: "🧩 due idee dentro una frase sola",
     sottinteso: "🕳️  do per scontato quello che ha visto solo la macchina",
+    "decisione-senza-risposta": "❓ una scelta senza la domanda o senza la risposta pronta",
+    "voce-troppo-piena": "🧱 troppi fatti in una voce sola",
+    "sbaglio-non-detto": "🙊 hai speso più del previsto e non dici che hai sbagliato",
   };
   console.log(`❌ ${problemi.length} punti che costringono Nicola a rileggere\n`);
   for (const tipo of Object.keys(etichette)) {

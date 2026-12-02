@@ -12797,6 +12797,42 @@
    "cerca": "    const altrove = valori({ lotti: r.lotti, difetti:",
    "sostituisci": "    const altrove = valori({ difetti:",
    "test": "cervello/test/radiografia-sessioni.test.mjs"
+  },
+  {
+   "lotto": null,
+   "difetto": "spiegarsi-a-nicola",
+   "nome": "il muro di fatti torna a passare: un «Fatto.» con sette frasi non viene più fermato",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "    if (quante >= FRASI_PER_VOCE_ROSSA) fuori.push({ riga: v.riga, quante, frase: inizioDi(v.testo) });",
+   "sostituisci": "    if (false) fuori.push({ riga: v.riga, quante, frase: inizioDi(v.testo) });",
+   "test": "cervello/test/spiegarsi-a-nicola.test.mjs"
+  },
+  {
+   "lotto": null,
+   "difetto": "spiegarsi-a-nicola",
+   "nome": "una decisione senza la risposta pronta torna a passare: Nicola deve indovinare cosa scrivere",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "    if (!RISPOSTA_PRONTA.test(d.testo)) manca.push(",
+   "sostituisci": "    if (false) manca.push(",
+   "test": "cervello/test/spiegarsi-a-nicola.test.mjs"
+  },
+  {
+   "lotto": null,
+   "difetto": "spiegarsi-a-nicola",
+   "nome": "lo sforamento detto senza «ho sbagliato» e senza il perché torna a passare",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "    if (SBAGLIO_DETTO.test(t) && /perch[eé]/i.test(t)) continue;",
+   "sostituisci": "    continue;",
+   "test": "cervello/test/spiegarsi-a-nicola.test.mjs"
+  },
+  {
+   "lotto": null,
+   "difetto": "spiegarsi-a-nicola",
+   "nome": "il modello di Nicola torna rosso: le domande numerate dentro il punto contano come «numeri prima delle risposte»",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "  const primaRisposta = indiceDellaPrimaRispostaNumerata(righeFuoriDalPunto);",
+   "sostituisci": "  const primaRisposta = indiceDellaPrimaRispostaNumerata(righeNicola);",
+   "test": "cervello/test/spiegarsi-a-nicola.test.mjs"
   }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

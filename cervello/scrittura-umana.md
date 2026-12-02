@@ -294,6 +294,7 @@ Le regole del punto:
 - **Prima una o due frasi che dicono tutto**, poi le righe. Chi legge solo quelle sa cosa è successo e se deve fare
   qualcosa.
 - **Niente numeri davanti alle righe del punto**, solo trattini: i numeri sopra i blocchi li ferma la Regola 3-bis.
+  Fanno eccezione le scelte dentro «Tocca a te»: dal 2/12 sono domande numerate (Regola 3-quater).
 - **Una riga per cosa da fare**, col verbo e il posto: «nella chat della regista», «nella richiesta di unione».
   Mai «decidi tu» senza dire cosa.
 - **Il costo, sempre due numeri** (Nicola, 13/11 alle 01:07): quello della sessione, cioè `usage.cost_usd` di
@@ -306,6 +307,64 @@ Le regole del punto:
   sempre**, perché è il blocco che sparisce più spesso. Poi la riga dei Dettagli tecnici, come prima.
 - I quattro blocchi restano validi: un testo che li ha non sbaglia. `si-capisce.mjs` accetta tutte e due le forme
   (`puntoPresente`), e un «punto» senza la riga «Tocca a te» non conta come punto.
+
+## Regola 3-quater — una riga, un fatto; ogni scelta è una domanda (2/12/2026)
+
+> Nicola, 2/12 alle 23:30: *«ti stai spiegando in modo complesso, rendi più comprensibile quello che dici senza
+> tralasciare i dettagli»*. Alle 23:40, letto lo stesso messaggio riscritto: *«modifica la regola che usi per spiegarmi»*.
+>
+> I due messaggi veri stanno in `cervello/test/fixture/spiegarsi/`: `prima.md` è quello che non ha capito, `dopo.md`
+> è il modello. Hanno gli stessi fatti e gli stessi numeri. Il controllo dei testi dava verde al primo (voto 2,5) e
+> rosso al secondo. Il difetto non era nelle frasi: era nei blocchi.
+
+Vale per ogni messaggio a Nicola che racconta un lavoro o gli chiede qualcosa, cioè per ogni messaggio col punto.
+
+1. **Una riga, un fatto.** Nel punto si scrive a elenco, una frase corta per voce. Una voce con cinque frasi o più
+   è un muro: il controllo la ferma.
+2. **Ogni scelta è una domanda numerata.** In «Tocca a te» ogni decisione apre con una domanda in grassetto che
+   finisce col «?». Se le decisioni sono più d'una, ognuna ha il suo numero. Sotto, cinque pezzi in quest'ordine:
+   - cos'è;
+   - un esempio vero;
+   - cosa consiglio, e perché;
+   - cosa succede se la risposta è no;
+   - la risposta esatta da scrivere: «Rispondi «sì» oppure «no»».
+   Il controllo guarda la domanda, il numero e la risposta pronta. Gli altri tre pezzi li guarda chi scrive.
+3. **Il perché di ogni richiesta, e una frase pronta da copiare.** «Mi serve perché la ricerca costa molto.»
+   «Una frase basta, per esempio: «sono al 30%, limite 120, ok la regola».»
+4. **L'errore detto chiaro.** Se ho speso più di quanto avevo detto, lo scrivo con le parole giuste: «Ti avevo detto
+   massimo 55 $. Ho sbagliato la stima perché…». Il controllo ferma lo sforamento detto senza «ho sbagliato» e senza
+   il perché.
+5. **Tutto il pendente in un messaggio solo.** Mai «le altre risposte del messaggio di prima»: le domande ancora
+   aperte si rimettono qui, intere. Il controllo legge il rimando come un sottinteso.
+6. **Niente tolto.** I numeri restano tutti. Gli elenchi lunghi vanno in fondo, dopo «Cosa non ho verificato», con
+   ogni voce detta per intero, con chi e cosa («anche uno da cui non ha comprato»). Un esempio preso da quell'elenco
+   e citato più su non è una ripetizione. Sigle e path restano sotto «Dettagli tecnici».
+7. **Le parole di casa — proposta, aspetta la firma di Nicola.** Nei messaggi a Nicola una parola di casa si spiega
+   la prima volta, oppure si dice con parole di tutti i giorni, **anche se sta nel glossario**. Per esempio
+   «l'elenco dei difetti» invece di «registro», «una sessione diversa li ha provati di nuovo» invece di «controllo
+   finale», «aggiornamenti del database» invece di «migrazioni». Oppure la parola resta, spiegata: «L'elenco è
+   pubblico su GitHub: chiunque può leggerlo». Questo cambia la Regola 1 solo nei messaggi a Nicola; negli altri testi
+   la Regola 1 resta com'è. Finché Nicola non firma, il controllo dà un avviso e non un rosso (`PAROLE_DI_CASA`).
+
+Il punto in cima vale come riassunto. Un messaggio lungo che apre col punto, entro le prime tre righe, non ha bisogno
+di altre «due righe» sopra.
+
+### Prima → Dopo (2/12, gli stessi fatti)
+
+| Prima (Nicola non ha capito) | Dopo (il modello) |
+|---|---|
+| «**Fatto.** La rilettura è finita e scritta nel registro. Delle 175 voci rilette, 17 non ci sono più: 3 gravi e 14 minori. Le voci aperte del sito scendono da 304 a 287…» — sette fatti in un paragrafo | «Ne ho ricontrollati 175. Ne ho tolti 17 dall'elenco, perché nel frattempo sono stati riparati: 3 gravi e 14 piccoli.» Poi, nella voce sotto: «Nell'elenco restavano 304 difetti aperti, ora sono 287…» — un fatto per voce |
+| «**Le 29 voci da nascondere o no nel registro.** Sono difetti già pubblici…» — un titolo, non una domanda | «**1. Vuoi nascondere alcuni difetti dall'elenco pubblico?**», e sotto cos'è, l'esempio del numero 23, il consiglio, cosa succede se no, e «Rispondi «ok le 9», «tutte», «nessuna» oppure i numeri che vuoi.» |
+| «Mi servono tre cose. La percentuale del limite settimanale che vedi nell'app.» | «Lo vedi nell'app, in percentuale. Mi serve perché la ricerca costa molto.» E alla fine: «Una frase basta, per esempio: «sono al 30%, limite 120, ok la regola».» |
+| «Il costo finale è circa 81 $, contro un massimo previsto di 55 $.» | «Ho speso circa 81 $. Ti avevo detto massimo 55 $. Ho sbagliato la stima perché ogni difetto grave ha chiesto una prova in più.» |
+| «Le altre tre risposte del messaggio di prima restano in attesa.» | Un messaggio solo, con dentro le quattro domande e i tre numeri. |
+| «Nasconderle toglie il testo dalla pagina di oggi, ma non dalla storia del deposito.» | «Nasconderli toglie la frase dalla pagina di oggi. Ma GitHub conserva tutte le versioni vecchie, quindi chi cerca bene la trova ancora.» |
+
+**I controlli che la tengono in piedi** (regola ㉕: una regola che ha fallito diventa un programma):
+```bash
+node cervello/si-capisce.mjs bozza.md                    # ferma i muri, le scelte senza risposta, gli sbagli non detti
+node --test cervello/test/spiegarsi-a-nicola.test.mjs    # prima.md rosso, dopo.md verde
+```
 
 ## Le 6 mosse (falle sempre, in quest'ordine)
 
