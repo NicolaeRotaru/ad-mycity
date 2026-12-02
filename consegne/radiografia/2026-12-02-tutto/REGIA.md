@@ -68,7 +68,8 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 ## La regia dell'onda 2, alle 00:37 del 3/12
 - La regia è session_01R8112KfuR38fZ6EFqPi4Ve. Riferisce a session_01R8112KPe7SVAxXo41DnPTp, che segue la radiografia.
 - Passi 1 e 2 fatti. La quota è `allowed`, senza extra. Il sito è al commit 81ae0ca93700…, lo stesso dell'onda 1.
-- Nicola ha reso riservate nove voci, da R319 a R327. Qui sono riscritte nella stessa forma del ricontrollo.
+- Il 2/12 alle 23:59 Nicola ha detto «ok tutto»: nove voci sono riservate, da R319 a R327 (commit f651952e5dd5).
+- R319 è la voce 4 delle 13 di S01. Le nove sono riscritte qui nella forma del ricontrollo: in F2 `applica` le aggancia.
 - Per questo l'onda 2 parte da 169096d80658754236471c7160bcbb4a2b9ffff1, che ha già le riservate e `trovati.txt`.
 - Rosso noto: `copertura-prima` vede R319 in `da-ricontrollare.txt`. È la lista dell'onda 1, già fatta: non si tocca.
 - Il ramo di S01 e la storia hanno ancora il testo vecchio di R319. Riscriverli lo decide Nicola.
@@ -77,4 +78,3 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 1. Si confronta il preventivo atteso, circa 265 $, con la settimana rimasta. Se non lo regge, ci si ferma.
 2. Si aprono le sei sessioni, come dice il passo 4 del passaggio. I loro dati vanno in `sessioni.json`.
 3. Si accende la sorveglianza muta, come dice il passo 5 del passaggio.
-4. S01, S02 e S03 si archiviano dopo il controllore finale.
