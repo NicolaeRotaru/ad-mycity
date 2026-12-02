@@ -74,7 +74,7 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 - Il ramo di S01 e la storia hanno ancora il testo vecchio di R319. Riscriverli lo decide Nicola.
 - 00:40, il via. Nicola in app legge la quota al 16%; con l'onda 2 si arriva verso il 25%. Il tetto è circa 265 $.
 - Le schede sono rifatte col mio id. L'onda 2 parte da c3d8580274698bfb410a8e4d6822d2f1a7c6b108: riservate, `trovati.txt`, schede.
-- S04, S04b, S05, S06, S06b e S07 aperte alle 00:40, senza ultracode. Alle 00:43 S04, S04b e S06 hanno già spinto.
-
+- S04, S04b, S05, S06, S06b e S07 aperte alle 00:40, senza ultracode. Tutte hanno spinto entro le 00:45.
 ## Il prossimo passo
-1. Sorveglianza muta in sottofondo. A «spesa oltre il 100%», extra o blocco della quota ci si ferma e si avvisa.
+1. Sorveglianza muta. Alle 00:58 la spesa è 188 $ su 265: oltre il tetto ci si ferma, e il resto diventa un'onda a parte.
+2. 01:01: niente sessioni oltre 12 subagenti senza Nicola. Il permesso dato a S07 alle 00:58 è ritirato.
