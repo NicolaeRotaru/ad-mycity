@@ -2,6 +2,7 @@
 tipo: esempio «prima» (messaggi a Nicola che non ha capito)
 data: 2026-12-02 23:40
 nota: due messaggi dell'AD del 2/12 sera. Nicola, dopo il secondo: «ti stai spiegando in modo complesso, rendi più comprensibile quello che dici senza tralasciare i dettagli». si-capisce.mjs li aveva dati verdi entrambi (voto di difficoltà 2,5 il primo).
+riservate: voci 4, 6, 7, 8, 10, 22, 23, 27 e 29 rese neutre su firma di Nicola del 2/12. I testi veri restano solo in chat.
 ---
 
 # Messaggio 1 (23:16, esito della rilettura)
@@ -34,13 +35,13 @@ Segnate dalle sessioni:
 1. Il fattorino risulta in regola anche per i contanti incassati dopo il versamento.
 2. Il negozio può chiudere un recesso senza rimborso, anche se la merce è tornata.
 3. Un fattorino con patente o assicurazione scaduta continua a consegnare.
-4. Il venditore può scrivere i prodotti dal browser, senza controlli né traccia.
+4. Voce 4 riservata, coi dettagli solo in chat.
 5. Un rimborso arrivato dopo il bonifico del lunedì non si riprende mai al negozio.
-6. Nome, telefono e indirizzo restano nel browser, e chi viene dopo li trova.
-7. Punti fedeltà e premio invito restano al cliente anche dopo il rimborso.
-8. La bozza dei dati non si cancella all'uscita dall'account.
+6. Voce 6 riservata, coi dettagli solo in chat.
+7. Voce 7 riservata, coi dettagli solo in chat.
+8. Voce 8 riservata, coi dettagli solo in chat.
 9. Un fattorino con la pagina vecchia aperta può scrivere la posizione su un ordine annullato.
-10. Un cliente può mandare un reclamo a un negozio qualunque.
+10. Voce 10 riservata, coi dettagli solo in chat.
 
 Segnate dal controllo finale:
 11. La «spedizione gratuita» sotto 30 € fa pagare 1 € di consegna.
@@ -54,14 +55,14 @@ Segnate dal controllo finale:
 19. La classifica degli inviti mostra più dati personali del necessario.
 20. Se manca una posizione, il limite dei 10 km non scatta.
 21. Due ordini veloci con un solo fattorino passano tutti e due.
-22. Il venditore può cancellare dal browser un prodotto, senza traccia.
-23. Chi ha il link può bloccare per un giorno il titolare vero.
+22. Voce 22 riservata, coi dettagli solo in chat.
+23. Voce 23 riservata, coi dettagli solo in chat.
 24. Lo sconto di MyCity lo paga il negozio.
 25. Sette alimenti su nove sono in vendita senza allergeni né ingredienti.
 26. Se la banca rifiuta un rimborso, il negozio viene pagato due volte.
-27. Una sponsorizzazione o un abbonamento rimborsati restano attivi.
+27. Voce 27 riservata, coi dettagli solo in chat.
 28. La pagina dei resi accetta il ripensamento anche sul pane.
-29. Una richiesta di informazioni della banca annulla un buono regalo, e non torna più.
+29. Voce 29 riservata, coi dettagli solo in chat.
 
 ---
 

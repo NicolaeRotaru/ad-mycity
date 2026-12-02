@@ -976,9 +976,9 @@ export function sbagliNonDetti(righe = []) {
 }
 
 /**
- * Le parole di casa che il 2/12 Nicola non ha capito, anche se alcune stanno nel glossario. Per ora è
- * un AVVISO: la Regola 1 dice che le parole del glossario si usano liberamente, e cambiarla nei messaggi
- * a Nicola è una scelta sua (proposta nella Regola 3-quater, in attesa della sua firma).
+ * Le parole di casa che il 2/12 Nicola non ha capito, anche se alcune stanno nel glossario. Nicola ha
+ * firmato la regola alle 23:59 («ok tutto»), ma qui resta un AVVISO: capire se una parola è spiegata non si
+ * conta bene, e il suo modello stesso usa «regista» senza spiegarla. È «solo testo» per il rosso (regola ㉕).
  */
 export const PAROLE_DI_CASA = [
   "rilettura", "regista", "controllo finale", "falla", "falle", "registro", "ramo", "deposito", "soglia",
@@ -1020,7 +1020,7 @@ export const COPERTURA = {
   },
   "decisione-senza-risposta": {
     unita: "le voci di «Tocca a te», nei messaggi col punto",
-    cieco: "una scelta senza parole-spia («firma le proposte»), una cortesia con «se vuoi» dentro un'azione letta come scelta, le scelte scritte come titoli «### 1.» che chiudono il punto, un'icona davanti a «Tocca a te», e i tre pezzi che non si contano: cos'è, l'esempio, il consiglio col perché",
+    cieco: "una scelta senza parole-spia («firma le proposte»), una cortesia con «se vuoi» dentro un'azione letta come scelta, anche dopo «niente.», le scelte scritte come titoli «### 1.» che chiudono il punto, un'icona davanti a «Tocca a te», e i tre pezzi che non si contano: cos'è, l'esempio, il consiglio col perché",
   },
   "voce-troppo-piena": {
     unita: "la voce di elenco o il paragrafo, nei messaggi col punto",
@@ -1028,7 +1028,7 @@ export const COPERTURA = {
   },
   "sbaglio-non-detto": {
     unita: "la voce, nei messaggi col punto",
-    cieco: "lo sforamento detto in due voci diverse, e una stima del passato con una parola del futuro a meno di 30 caratteri («il prossimo era stimato…»)",
+    cieco: "lo sforamento detto in due voci diverse, e una stima del passato con una parola del futuro a meno di 30 caratteri («il prossimo era stimato…», «il secondo pezzo era stimato…»)",
   },
 };
 

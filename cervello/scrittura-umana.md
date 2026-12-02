@@ -138,6 +138,8 @@ Il confine è un altro:
 - la parola è **del mestiere vero** (`commit`, `branch`, `deploy`, `webhook`, `rollback`) → usala e
   spiegala la prima volta di **ogni testo**, non la prima volta nella vita. Vale anche fuori da qui:
   impararla gli serve davvero.
+- **eccezione, nei messaggi a Nicola** (firmata il 2/12): anche le parole del glossario si spiegano la prima
+  volta, o si dicono con parole di tutti i giorni. È il punto 7 della Regola 3-quater.
 
 ```bash
 node cervello/si-capisce.mjs --parole     # quali parole uso e non sono nel glossario
@@ -340,12 +342,14 @@ Vale per ogni messaggio a Nicola che racconta un lavoro o gli chiede qualcosa, c
 6. **Niente tolto.** I numeri restano tutti. Gli elenchi lunghi vanno in fondo, dopo «Cosa non ho verificato», con
    ogni voce detta per intero, con chi e cosa («anche uno da cui non ha comprato»). Un esempio preso da quell'elenco
    e citato più su non è una ripetizione. Sigle e path restano sotto «Dettagli tecnici».
-7. **Le parole di casa — proposta, aspetta la firma di Nicola.** Nei messaggi a Nicola una parola di casa si spiega
-   la prima volta, oppure si dice con parole di tutti i giorni, **anche se sta nel glossario**. Per esempio
-   «l'elenco dei difetti» invece di «registro», «una sessione diversa li ha provati di nuovo» invece di «controllo
-   finale», «aggiornamenti del database» invece di «migrazioni». Oppure la parola resta, spiegata: «L'elenco è
-   pubblico su GitHub: chiunque può leggerlo». Questo cambia la Regola 1 solo nei messaggi a Nicola; negli altri testi
-   la Regola 1 resta com'è. Finché Nicola non firma, il controllo dà un avviso e non un rosso (`PAROLE_DI_CASA`).
+7. **Le parole di casa** (firmata da Nicola il 2/12 alle 23:59 con «ok tutto»). Nei messaggi a Nicola una parola
+   di casa si spiega la prima volta, oppure si dice con parole di tutti i giorni, **anche se sta nel glossario**. Per
+   esempio «l'elenco dei difetti» invece di «registro», «una sessione diversa li ha provati di nuovo» invece di
+   «controllo finale», «aggiornamenti del database» invece di «migrazioni». Oppure la parola resta, spiegata:
+   «L'elenco è pubblico su GitHub: chiunque può leggerlo». Questo cambia la Regola 1 solo nei messaggi a Nicola; negli
+   altri testi la Regola 1 resta com'è. **Solo testo per il rosso:** il controllo dà un avviso (`PAROLE_DI_CASA`), perché
+   capire se una parola è spiegata non si conta bene. La prova è il modello stesso: usa «regista» senza spiegarla, e un
+   rosso lì sarebbe un falso allarme.
 
 Il punto in cima vale come riassunto. Un messaggio lungo che apre col punto, entro le prime tre righe, non ha bisogno
 di altre «due righe» sopra.

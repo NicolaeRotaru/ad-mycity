@@ -2169,3 +2169,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Resta a Nicola:** le parole di casa spiegate anche se stanno nel glossario, solo nei messaggi a lui. Cambia la Regola 1: è una proposta, oggi il controllo dà solo un avviso.
 - **Ricerca:** Nicola, 23:47: «risolvi ciò che devi risolvere e parti con la radiografia». Letto come via all'onda 1 sola (S01 ricontrollo di 13 voci, S02 e S03 cercano), circa 63 $ con tetto 120 $, soglia del pilota in `consegne/radiografia/2026-12-02-tutto/REGIA.md`. Preventivo intero senza ultracode 478 · 600 · 1.194 $. Regista `session_01R8112LAjG5haaZNvdizDgE`, partita alle 23:38. Le onde 2-4 vogliono «via la seconda» e la percentuale letta in app.
 - **Colore:** 🟡 auto-modifica, firmata da Nicola alle 23:40. 🟡 la ricerca, sotto i 100 $.
+
+## 2026-12-03 00:05 — Nicola: «ok tutto» sulle cinque domande della regola e del ricontrollo
+
+- **Cosa:** sì alla regola delle parole di casa (Regola 3-quater, punto 7), che resta un avviso nel controllo perché spiegata o no non si conta bene. Nascondere 9 difetti dell'elenco pubblico (4, 6, 7, 8, 10, 22, 23, 27, 29 dell'elenco del 2/12) e rendere neutre le frasi vicine. Lasciare com'è la storia di GitHub. Chiudere le tre sessioni finite del ricontrollo (fatto alle 00:01).
+- **Come:** sul ramo della regola i 9 testi sono già neutri. Sul ramo del ricontrollo (#1172) li rende riservati una sessione dedicata, con i numeri R319-R327. Uno dei 9 è fra le 13 voci che l'onda 1 della ricerca sta ricontrollando: la regista lo sa in chat, e il nome nuovo si aggancia a fine onda.
+- **Colore:** 🟡 firmato da Nicola alle 23:59.
