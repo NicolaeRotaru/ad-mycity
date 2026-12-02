@@ -6,6 +6,9 @@ radiografia: consegne/radiografia/2026-12-02-ricontrollo
 
 # Regia del ricontrollo del 2/12: onda finita alle 15:12, la regia passa la mano
 
+**In due righe.** Il ricontrollo è finito alle 23:03: 17 voci chiuse su 175 rilette, nessun difetto nuovo.
+Il registro è scritto nella richiesta #1172; le voci riservate le decide Nicola.
+
 **In parole semplici.** Nicola ha chiesto la «radiografia completa» alle 14:26. Prima si rilegge il già trovato:
 le 175 voci aperte che il programma non ha potuto decidere da solo. Le tre sessioni le hanno guardate tutte.
 Ne hanno chiuse 17, per esempio il tasto «Bonifico fatto», che oggi funziona. Difetti nuovi: nessuno.
@@ -16,9 +19,10 @@ Ne hanno chiuse 17, per esempio il tasto «Bonifico fatto», che oggi funziona. 
 ## Stato adesso
 - Via di Nicola alle 14:35. Spesa dell'AD fino al via: 2,61 $. Regista: session_01R8112MBg5o1roa5xFCJhwg.
 - 14:37 schede e controlli verdi; `SHA_REGISTA` = `9433499316a68d7d3db68829cd918033773ab7c7`. PR in bozza: #1172.
-- 14:38 aperte S01, S01b, S01c (`sessioni.json`). **S01 senza ultracode**: `create_session` rifiuta «/effort».
+- 14:38 aperte S01, S01b, S01c (`sessioni.json`). **S01 senza ultracode**: il perché è sotto, nelle scelte dell'AD.
 - 14:58 fermata sulla spesa; l'AD alle 14:57: S01 continua, tetto 55 $ totali. Nicola non ha ancora risposto.
-- 15:12 tutte finite; `sorveglia`, `valida-referto` ×3 e `doppioni` verdi; referti in `referti/`.
+- 15:12 tutte finite. Sono verdi `sorveglia`, `doppioni` e i tre `valida-referto`.
+- I referti sono in `referti/`.
 
 | Sessione | Voci | Chiuse | Cambiate | Ancora vere | Non verificabili | Falle | $ |
 |---|---|---|---|---|---|---|---|
@@ -26,7 +30,8 @@ Ne hanno chiuse 17, per esempio il tasto «Bonifico fatto», che oggi funziona. 
 | S01b | 120 | 12 | 23 | 76 | 9 | 3 | 24,41 |
 | S01c | 33 | 2 | 8 | 20 | 3 | 2 | 9,09 |
 
-- Totale: 175 voci, 17 chiuse (attese 31), 0 nuovi, 1 scartato (S01-001). Figlie 56,07 $ · regia circa 5,5 $ · AD 2,61 $.
+- Totale: 17 voci chiuse su 175, contro le 31 attese. Nessun difetto nuovo, uno scartato: S01-001.
+- Spesa: figlie 56,07 $ · regia circa 5,5 $ · AD 2,61 $.
 - Falle: i dettagli sono nelle chat delle sessioni (id in `sessioni.json`). S01b chiede di decidere su due voci di soldi.
 - I $ sono quelli di `get_session` all'archiviazione (15:16): i referti dicono meno (21,60 · 19,98 · 7,77).
 - Passaggio: `PASSAGGIO-1.md`. Il prossimo passo è lì.
