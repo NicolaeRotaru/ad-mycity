@@ -28,8 +28,8 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
-| 02/12 23:59 | AD, sessione della regola per spiegarsi | «ok tutto»: sì alla regola delle parole di casa nei messaggi a lui. Si nascondono 9 difetti dell'elenco pubblico (4, 6, 7, 8, 10, 22, 23, 27, 29) e si rendono neutre le frasi vicine. La storia di GitHub resta com'è. Chiuse le tre sessioni finite del ricontrollo |
-| 02/12 23:47 | AD, sessione della regola per spiegarsi | «risolvi ciò che devi risolvere e parti con la radiografia»: via all'onda 1 della ricerca completa, circa 63 $, tetto 120 $ |
+| 02/12 23:59 | AD, risposta alle cinque domande | «ok tutto»: sì alla regola delle parole di casa nei messaggi a lui. Si nascondono 9 difetti dell'elenco pubblico (4, 6, 7, 8, 10, 22, 23, 27, 29) e si rendono neutre le frasi vicine. La storia di GitHub resta com'è. Chiuse le tre sessioni finite del ricontrollo |
+| 02/12 23:47 | AD, chat appena aperta | «risolvi ciò che devi risolvere e parti con la radiografia»: via all'onda 1 della ricerca completa, circa 63 $, tetto 120 $ |
 | 02/12 23:40 | AD, sessione vecchia | «modifica la regola che usi per spiegarmi»: firma della Regola 3-quater |
 | 2026-12-02 21:06 | AD (la stessa chat del 29/11 sera) | **«Continua a fare il tuo lavoro»**, nella sessione dove il 29/11 aveva chiesto di unire le PR giuste. Unite mycity#405, #406 e #408. Le cinque richieste della memoria sono riunite in una sola. Le bozze restano aperte |
 | 2026-12-02 17:30 (stimata) | AD (chat dell’AD) | **«Controlla la PR, riparala e fai il merge. Mi serve subito.»** È la richiesta mycity#407, il pulsante «Aggiungi attività» che compare in 2-6 secondi sulla pagina dell’agente. La prova rossa è corretta e la richiesta è unita alle 17:50: il sito vero si aggiorna da solo con Vercel. Resta da provarlo sul telefono |
