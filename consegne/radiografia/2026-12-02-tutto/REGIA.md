@@ -70,11 +70,11 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 - Passi 1 e 2 fatti. La quota è `allowed`, senza extra. Il sito è al commit 81ae0ca93700…, lo stesso dell'onda 1.
 - Il 2/12 alle 23:59 Nicola ha detto «ok tutto»: nove voci sono riservate, da R319 a R327 (commit f651952e5dd5).
 - R319 è la voce 4 delle 13 di S01. Le nove sono riscritte qui nella forma del ricontrollo: in F2 `applica` le aggancia.
-- Per questo l'onda 2 parte da 169096d80658754236471c7160bcbb4a2b9ffff1, che ha già le riservate e `trovati.txt`.
 - Rosso noto: `copertura-prima` vede R319 in `da-ricontrollare.txt`. È la lista dell'onda 1, già fatta: non si tocca.
 - Il ramo di S01 e la storia hanno ancora il testo vecchio di R319. Riscriverli lo decide Nicola.
+- 00:40, il via. Nicola in app legge la quota al 16%; con l'onda 2 si arriva verso il 25%. Il tetto è circa 265 $.
+- Le schede sono rifatte col mio id. L'onda 2 parte da c3d8580274698bfb410a8e4d6822d2f1a7c6b108: riservate, `trovati.txt`, schede.
+- S04, S04b, S05, S06, S06b e S07 aperte alle 00:40, senza ultracode. Id e rami stanno in `sessioni.json`.
 
 ## Il prossimo passo
-1. Si confronta il preventivo atteso, circa 265 $, con la settimana rimasta. Se non lo regge, ci si ferma.
-2. Si aprono le sei sessioni, come dice il passo 4 del passaggio. I loro dati vanno in `sessioni.json`.
-3. Si accende la sorveglianza muta, come dice il passo 5 del passaggio.
+1. Sorveglianza muta in sottofondo. A «spesa oltre il 100%», extra o blocco della quota ci si ferma e si avvisa.

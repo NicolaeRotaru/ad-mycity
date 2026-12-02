@@ -1,8 +1,15 @@
 {
-  "regista": "session_01R8112LAjG5haaZNvdizDgE",
+  "regista": "session_01R8112KfuR38fZ6EFqPi4Ve",
+  "regista_onda_1": "session_01R8112LAjG5haaZNvdizDgE",
   "sessioni": {
     "S01": {"id": "session_01R8112K77h35ozGkdEcRb8g", "ramo": "radiografia-tutto-2026-12-02-s01", "onda": 1, "partenza": "b3642f9b6fef3d21a9b265052653c10b47ca9648", "aperta": "2026-12-02 23:39"},
     "S02": {"id": "session_01R8112PP2X5EPygeghpWSEF", "ramo": "radiografia-tutto-2026-12-02-s02", "onda": 1, "partenza": "b3642f9b6fef3d21a9b265052653c10b47ca9648", "aperta": "2026-12-02 23:39"},
-    "S03": {"id": "session_01R8112LMHkxKjYgnMgJhwxZ", "ramo": "radiografia-tutto-2026-12-02-s03", "onda": 1, "partenza": "b3642f9b6fef3d21a9b265052653c10b47ca9648", "aperta": "2026-12-02 23:39"}
+    "S03": {"id": "session_01R8112LMHkxKjYgnMgJhwxZ", "ramo": "radiografia-tutto-2026-12-02-s03", "onda": 1, "partenza": "b3642f9b6fef3d21a9b265052653c10b47ca9648", "aperta": "2026-12-02 23:39"},
+    "S04": {"id": "session_01R8112PgVzPKpQKuMkquGom", "ramo": "radiografia-tutto-2026-12-02-s04", "onda": 2, "partenza": "c3d8580274698bfb410a8e4d6822d2f1a7c6b108", "aperta": "2026-12-03 00:40"},
+    "S04b": {"id": "session_01R8112MbfDv6yg8wAaz5gfV", "ramo": "radiografia-tutto-2026-12-02-s04b", "onda": 2, "partenza": "c3d8580274698bfb410a8e4d6822d2f1a7c6b108", "aperta": "2026-12-03 00:40"},
+    "S05": {"id": "session_01R8112PboDR5M2ZjGy7KmST", "ramo": "radiografia-tutto-2026-12-02-s05", "onda": 2, "partenza": "c3d8580274698bfb410a8e4d6822d2f1a7c6b108", "aperta": "2026-12-03 00:40"},
+    "S06": {"id": "session_01R8112N7JBwq4G6j481HVr6", "ramo": "radiografia-tutto-2026-12-02-s06", "onda": 2, "partenza": "c3d8580274698bfb410a8e4d6822d2f1a7c6b108", "aperta": "2026-12-03 00:40"},
+    "S06b": {"id": "session_01R8112Mhf8N3cmFjhPiWFTz", "ramo": "radiografia-tutto-2026-12-02-s06b", "onda": 2, "partenza": "c3d8580274698bfb410a8e4d6822d2f1a7c6b108", "aperta": "2026-12-03 00:40"},
+    "S07": {"id": "session_01R8112NNbwgbph3uaY2zECi", "ramo": "radiografia-tutto-2026-12-02-s07", "onda": 2, "partenza": "c3d8580274698bfb410a8e4d6822d2f1a7c6b108", "aperta": "2026-12-03 00:40"}
   }
 }
