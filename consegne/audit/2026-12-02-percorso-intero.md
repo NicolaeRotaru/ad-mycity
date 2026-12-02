@@ -29,7 +29,7 @@ La palestra è ferma. Il database di prova ha 178 migrazioni su 291, e da questa
 
 ## Cosa devi fare
 Unire la richiesta del sito quando il collaudo è verde: il link è nel messaggio in chat.
-Poi rispondere alle cinque scelte. Bastano le sigle, per esempio «A1 sì, A2 sì, A3 archivia, A4 sì, A5 cancella».
+Poi rispondere alle cinque scelte. Bastano le sigle, per esempio «A1 sì, A2 sì, A4 sì, ok 279, ok 280». Sono anche in coda fra le carte da approvare: #281 per A1, A2 e A4, #279 per A3, #280 per A5.
 
 ---
 
@@ -48,6 +48,8 @@ Poi rispondere alle cinque scelte. Bastano le sigle, per esempio «A1 sì, A2 s�
 | 9. Compra | Carrello, cassa, contanti alla consegna | **Funziona** fino all'indirizzo: carrello 9,00 € con consegna 4,00 €, fasce orarie giuste col negozio chiuso | 6 ordini nel database, tutti su Pane Quotidiano |
 
 ## Cosa ho riparato (richiesta di unione sul sito)
+Due collaudatori che non avevano costruito l'hanno provata, uno per lente. Hanno bocciato due cose, tutte e due corrette: la pagina d'attesa che non si aggiornava dopo il salvataggio, e 4 prove vecchie da rifare. Cinque difetti minori rimasti sono nel registro dei difetti del sito.
+
 - Il titolare in verifica apre **«Dati del negozio»**: orari, telefono, posizione sulla mappa, partita IVA, dati di chi firma, dati per i bonifici.
 - In cima alla pagina legge il vero. Per esempio: «Per approvarlo ci manca la partita IVA e i dati di chi firma». Prima la pagina diceva «Negozio attivo».
 - La pagina d'attesa e quella della richiesta dicono **cosa manca davvero**, con la stessa regola che usi tu per approvare. Prima dicevano «ultimo passo» anche quando mancava la partita IVA.
@@ -69,7 +71,7 @@ L'approvazione resta tua. Cambia solo il momento in cui il cliente lo vede.
 
 **A3. Consiglio di archiviare «PROVA - Raquel Cafè».**
 È un negozio di prova, e i clienti lo vedono fra i 3 negozi. Non si cancella niente.
-Lo sospendi da Admin → Utenti, oppure lo faccio io se mi scrivi «archivia Raquel».
+Lo sospendi da Admin → Utenti, oppure lo faccio io se mi scrivi «ok 279».
 
 **A4. Consiglio di togliere gli abbonamenti SDG dalle liste della home.**
 Chi cerca la spesa vede per primo «Abbonamento Premium — 900 € al mese».
