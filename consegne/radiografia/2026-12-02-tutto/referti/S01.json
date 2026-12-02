@@ -237,16 +237,16 @@
       "falla": false
     },
     {
-      "chiave": "rls-database|la regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'",
+      "chiave": "rls-database|falla di sicurezza r319 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "esito": "ancora_vero",
-      "prova": "psql -X -q -d mycity_s01_a -f <scratchpad>/prove-A/v6-rls-prodotti.sql",
+      "prova": "(nel referto privato)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "un negozio, col ruolo del browser, inserisce un prodotto available senza foto né descrizione e lo rimette in vendita da bozza a 9999: tutto passa; 3 righe in activity_events",
+      "esito_prova": "(nel referto privato)",
       "verificato": false,
       "verificato_da": null,
-      "nota": "La policy «Sellers can update their own products» (001:92, senza WITH CHECK) c'è ancora e authenticated ha INSERT e UPDATE. new/page.tsx:295-297 inserisce ancora dal browser (l'import ora passa dal server). «Senza traccia» va corretto in parte: il trigger 073 scrive activity_events, ma writeAudit e i controlli della porta unica si saltano. Solo i propri prodotti; allergeni e campi protetti restano difesi dal DB.",
-      "falla": false
+      "nota": "(nel referto privato)",
+      "falla": true
     },
     {
       "chiave": "rls-database|un buono regalo valido non si riesce a riscattare: il sito risponde che non hai i permessi",

@@ -223,7 +223,7 @@
       "dichiarata_riparata": true
     },
     {
-      "chiave": "rls-database|la regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'",
+      "chiave": "rls-database|falla di sicurezza r319 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "gravita": "grave",
       "classe": "file_ambigui",
       "conferma": "2026-12-02 22:59 (riverifica_2_12)",

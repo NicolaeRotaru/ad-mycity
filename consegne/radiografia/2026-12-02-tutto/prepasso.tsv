@@ -18,7 +18,7 @@ deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un d
 sicurezza-auth|il tetto di tre secondi del portiere puo bruciare la sessione di un cliente che era regolarmente dentro	grave	fermo	no	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
 api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta	grave	senza_file	sì	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
 frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane	grave	fermo	sì	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	sì			
-rls-database|la regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'	grave	file_ambigui	sì	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
+rls-database|falla di sicurezza r319 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa	grave	file_ambigui	sì	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
 pagamenti-stripe|gli ordini già fermati dal trigger della 063 restano con dispute_status open: la 184 vale solo per i reclami nuovi	grave	senza_file	sì	-	-	no			
 privacy-legale|in vendita ci sono 7 alimenti su 9 senza allergeni né ingredienti, e la migrazione nuova li lascia comprabili	grave	senza_file	sì	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
 architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi	grave	fermo	no	2026-12-02 22:59 (riverifica_2_12)	81ae0ca93700	no			
