@@ -4,14 +4,14 @@ data: 2026-12-02 23:50
 radiografia: consegne/radiografia/2026-12-02-tutto
 ---
 
-# Regia della ricerca completa del 2/12: si parte col pezzo di prova (onda 1)
+# Regia della ricerca completa del 2/12: l'onda di prova è finita e ha passato la soglia
 
 **In parole semplici.** Nicola ha chiesto di cercare i difetti nuovi del sito, su tutti i 12 temi.
-Si parte solo con un pezzo di prova. S01 ricontrolla 13 voci. S02 e S03 cercano difetti nuovi.
-Si guarda quanto costa davvero e cosa trova, poi si decide se andare avanti.
-**Cosa cambia per te.** Il pezzo di prova costa circa 63 $ (da 32 a 80 $), con un tetto di 120 $.
-**Cosa devi fare.** Niente prima della fine dell'onda 1: alla FERMATA 2 decidi «via la seconda» oppure no.
-**Cosa non ho verificato.** La ricerca a lotti non è mai stata misurata: tutte le cifre delle cercatrici sono stime.
+È partito solo un pezzo di prova, con tre sessioni: S01 ha ricontrollato 13 voci, S02 e S03 hanno cercato.
+Hanno trovato 4 difetti gravi nuovi, tutti confermati da un secondo agente. La prova è costata 77,90 $.
+**Cosa cambia per te.** La soglia per proporre la seconda onda è passata: 62,96 $ spesi su 76 $ ammessi.
+**Cosa devi fare.** Decidere «via la seconda» oppure no, e leggere in app la percentuale della quota.
+**Cosa non ho verificato.** Il sito vero: le sessioni non lo possono toccare, quindi 4 voci restano da guardare lì.
 
 ## Le scelte di Nicola
 - 2/12 23:40 (nella sessione vecchia, dopo aver letto `consegne/audit/2026-12-02-spiegarsi-meglio/dopo.md`): la
@@ -43,32 +43,26 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 - Per onda: 63 · 229 · 191 · 116 $. Onda 1: S01 3,67 $ · S02 21,5 $ (17-43) · S03 16,5 $ (13-33), più la regia.
 - Quota alle 23:45: `status allowed`, `isUsingOverage false`.
 
-## Stato adesso
-- 23:50 F0 fatto dall'AD: `prepara` e `preventivo` verdi. Schede e controlli li fa la regia.
-- 23:38 la regia è partita. Id: session_01R8112LAjG5haaZNvdizDgE. Ramo: radiografia-tutto-2026-12-02.
-  Quota `allowed`, niente overage.
-- Le schede delle 18 sessioni sono scritte. I due controlli `copertura-prima` e `segnaposti` sono verdi.
-  Per il primo serviva la copia del sito, che mancava: l'ha portata `collega-marketplace.mjs`.
-- SHA_REGISTA = b3642f9b6fef3d21a9b265052653c10b47ca9648.
-- 23:39 aperte S01, S02 e S03, senza ultracode. Gli id stanno in `sessioni.json`. Sorveglianza muta accesa.
-- 23:41 primo push di S03, poi di S01 e S02: tutte e tre partite, nessun rosso.
-- 23:54 S01 finita, referto verde. Ricontrollate 13 voci su 13: nessuna chiusa, 7 cambiate, 2 ancora vere,
-  4 non verificabili perché dipendono dalla produzione. Difetti nuovi: 0. Costo 8,84 $ contro una stima di 3,67 $.
-  Una voce aperta è una falla: i dettagli stanno solo nella chat di S01, eventi 44ca320a-57a3-463c-ab3b-5fcd1d7c7be3
-  e fdf6f801-cf06-465e-b365-3912a4289842. Due domande per Nicola sono nel referto, da portare alla FERMATA 2.
-- 00:09 S02 finita, referto verde. Un grave nuovo, confermato da un verificatore diverso con prova rossa:
-  un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio. 4 scartati, 0 regressioni.
-  Costo 35,42 $ contro una stima di 21,5 $. Il punto 2 della soglia del pilota è passato.
-  Per il controllore finale: S02 l'ha tenuto pubblico come la voce gemella; va deciso se riservarlo.
-- La PR in bozza non l'ho controllata: alla regia `gh api` è negato. La apre o la controlla l'AD.
+## Stato adesso: fine dell'onda 1 (3/12 00:15)
+- Regia session_01R8112LAjG5haaZNvdizDgE, ramo radiografia-tutto-2026-12-02. SHA_REGISTA b3642f9b6fef3d21a9b265052653c10b47ca9648.
+- S01, S02 e S03 aperte alle 23:39 senza ultracode, finite fra le 23:54 e le 00:13. Gli id stanno in `sessioni.json`.
+  I tre referti sono verdi e stanno in `referti/`. `doppioni` è verde: 4 difetti tenuti, nessuno già nel registro.
+- S01 ha ricontrollato 13 voci: nessuna chiusa, 7 cambiate, 2 ancora vere, 4 legate alla produzione.
+  Una voce aperta è una falla. I dettagli stanno solo nella chat di S01: eventi 44ca320a-57a3-463c-ab3b-5fcd1d7c7be3
+  e fdf6f801-cf06-465e-b365-3912a4289842.
+- S02 ha trovato un grave: un ritiro pagato in contanti e poi rimborsato lascia i soldi al negozio.
+  S02 l'ha tenuto pubblico come la voce gemella: il controllore finale decide se riservarlo.
+- S03 ha trovato tre gravi. Accendere le sponsorizzate accende anche la vetrina da 50 euro al mese.
+  Una contestazione in banca su un carrello di due negozi riprende troppo poco al secondo negozio.
+  Dopo un rimborso parziale, se la quota del negozio non si scrive, il negozio viene pagato per intero.
+- Costo misurato con `get_session`: S01 10,27 $ · S02 36,78 $ · S03 26,18 $ · regia 4,67 $ = 77,90 $.
+  Il preventivo atteso dell'onda era 63 $, il tetto 120 $. Le cercatrici sono costate 1,66 volte la stima.
+- La soglia del pilota è passata. S02 + S03 = 62,96 $, sotto il limite di 76 $. I gravi verificati sono 4.
+- Le figlie non le ho archiviate, apposta: lo strumento lo vuole dopo l'ok di una persona, e le prove di S02 e S03
+  stanno nei loro contenitori. Si archiviano dopo il controllore finale.
+- La regia è a 224 mila token, vicino ai 250 mila: l'onda 2 la porta una regia nuova (`PASSAGGIO-1.md`).
+- La PR in bozza non l'ho controllata: alla regia `gh api` è negato.
 
-## Il prossimo passo (la regia)
-I passi da 1 a 4 sono fatti: id, schede, controlli, aperture. Restano questi.
-1. Attesa in sottofondo: `node cervello/radiografia-sessioni.mjs sorveglia --cartella consegne/radiografia/2026-12-02-tutto --onda 1 --attendi`
-   (esce 1 = segnale nuovo: rilancia senza `--attendi`, correggi con send_message, annota in `rossi-noti.txt`;
-   esce 4 = battito: scrivi `stato-sessioni.json` con `cost_usd` delle figlie). Tetto onda 1: 120 $.
-2. A fine onda si prendono i referti dai rami delle sessioni. Il comando, per ogni sessione:
-   `git checkout origin/<ramo>-sNN -- $C/referti/SNN.json`, dove `$C` è la cartella di questo quaderno.
-   Poi `doppioni`, commit e push. Le figlie finite e verdi si archiviano.
-3. FERMATA 2 all'AD (session_01R8112L31fJmucFZHCncKHk) con send_message, col costo vero contro la soglia qui sopra.
-   Non si apre l'onda 2 senza il «via la seconda» di Nicola.
+## Il prossimo passo
+1. FERMATA 2 mandata all'AD. Si aspetta il «via la seconda» di Nicola e la percentuale della quota letta in app.
+2. Col via, l'AD apre una regia nuova che legge `PASSAGGIO-1.md` e poi questo quaderno.

@@ -1,0 +1,11 @@
+{
+  "aggiornato": "2026-12-03 00:15",
+  "sessioni": {
+    "S01": {"stato": "IDLE", "cost_usd": 10.27},
+    "S02": {"stato": "IDLE", "cost_usd": 36.78},
+    "S03": {"stato": "COMPLETED", "cost_usd": 26.18}
+  },
+  "spesa_usd": 73.23,
+  "regia_usd": 4.67,
+  "quota": {"status": "allowed", "isUsingOverage": false}
+}
