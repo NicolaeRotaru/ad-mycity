@@ -2,12 +2,20 @@
 tipo: quaderno-di-bordo
 data: 2026-12-02 15:05
 fonte: AD digitale, su «chiudi i gravi del sito» di Nicola (2026-12-02 ~14:50)
-stato: ondata 1 in corso (via di Nicola 2026-12-02 ~15:20)
+stato: FERMATA 2 — ondata 1 fatta, aspetta 4 scelte di Nicola (2026-12-02 16:55)
 ---
 
 # Riparazione dei gravi del sito — 2/12/2026
 
-## Stato adesso (2026-12-02 15:50)
+## Stato adesso (2026-12-02 16:55)
+- Ondata 1 finita: 2 pacchetti su 5 reggono (email «nuovo ordine» in coda; foto del reso fuori dalla cache).
+  Unite sul ramo del sito `ccr-6472e7d5-oketeb` @ 442ac92, `npm run verify` verde (16.890/16.891), PR mycity#405.
+  Esito intero: `esito-ondata-1.json`. Registro: 11 voci nuove (3644-3654), note sulle 6 lavorate.
+- Le 4 scelte chieste a Nicola: ① ordine accettato mai «Pronto» (consiglio: a lui, non annullo) ② colonna «nascosta»
+  per le recensioni (migrazione, «ok migrazioni») ③ allergeni: tenere il blocco, il modulo dice perché ④ ondata 2.
+- Costo: sessione 20,72 $ (era 2,94 $ prima del lavoro) → ondata 1 ≈ 18 $, ≈ 9 $ per voce chiusa.
+
+## Stato dopo il via (2026-12-02 15:50)
 - «Via» di Nicola. Ondata 1 lanciata: workflow `ondata-snella`, run `wf_f88b0a14-a8e`, 5 pacchetti, base `07d6c336`.
   Piano: `piano-pacchetti.json` (ondata 2 = payout, posizione negozio, voto Google). Dipendenze del sito installate.
 - CORREZIONE: i lavori a orario NON sono rotti. Sono fermi apposta dal 31/10 (`lib/cron/fermo-dei-lavori.ts`):
