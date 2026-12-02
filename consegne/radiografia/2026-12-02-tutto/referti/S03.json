@@ -1,20 +1,287 @@
 {
   "sessione": "S03",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-02 23:40",
+  "aggiornato": "2026-12-03 00:01",
   "finita": false,
-  "lotti": [],
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "lib/funzioni-al-lancio.ts",
+      "lib/stripe/conto-di-prova.ts",
+      "lib/stripe/client.ts",
+      "lib/stripe/carta-del-negozio.ts",
+      "lib/stripe/pausa-della-divisione.ts",
+      "lib/stripe/elenco-dei-rimborsi.ts",
+      "lib/pagamenti/tasso-autorizzazione.ts",
+      "lib/rimborsi/divisione-del-rimborso.ts",
+      "lib/rimborsi/credito-da-controllare.ts",
+      "lib/rimborsi/email-dei-resi.ts",
+      "lib/rimborsi/email-del-reso-chiuso.ts",
+      "lib/rimborsi/email-del-reso-approvato.ts",
+      "app/api/stripe/checkout/route.ts",
+      "app/api/stripe/webhook/route.ts",
+      "app/api/stripe/payout/route.ts",
+      "app/api/stripe/connect/login/route.ts",
+      "app/api/stripe/connect/onboarding/route.ts",
+      "app/api/stripe/connect/rider-onboarding/route.ts",
+      "app/api/stripe/connect/refresh-status/route.ts",
+      "app/api/seller/subscription/checkout/route.ts",
+      "app/api/seller/subscription/portal/route.ts",
+      "app/api/sponsored/checkout/route.ts",
+      "app/api/gift-cards/checkout/route.ts",
+      "app/seller/promote/data-campagna.ts",
+      "lib/stripe/recupero-pagamento-buoni.ts",
+      "lib/stripe/rimborsi-da-dividere.ts",
+      "lib/stripe/rimborso-respinto.ts",
+      "lib/stripe/ripartizione.ts",
+      "lib/stripe/salva-conto.ts",
+      "lib/stripe/storno-senza-esito.ts",
+      "lib/stripe/tempi-bonifico.ts",
+      "lib/stripe/webhook/abbonamenti.ts",
+      "lib/stripe/webhook/articoli-del-tentativo-morto.ts",
+      "lib/stripe/webhook/carrello-scaduto.ts",
+      "lib/stripe/webhook/comune.ts",
+      "lib/stripe/webhook/contestazione-buoni.ts",
+      "lib/stripe/webhook/servizi.ts",
+      "lib/stripe/webhook/contestazione-parziale-vinta.ts",
+      "lib/stripe/webhook/contestazione-prima-dell-ordine.ts",
+      "lib/stripe/webhook/dispute-storni.ts",
+      "lib/stripe/webhook/dispute.ts",
+      "lib/stripe/webhook/esito.ts",
+      "lib/stripe/webhook/fascia-al-pagamento.ts",
+      "lib/stripe/webhook/firma.ts",
+      "lib/stripe/webhook/giftcard.ts",
+      "lib/stripe/webhook/ordini.ts",
+      "lib/stripe/webhook/pagamenti.ts",
+      "lib/stripe/webhook/pagamento-senza-ordine.ts",
+      "lib/stripe/webhook/posta-non-partita.ts",
+      "lib/stripe/webhook/quadratura.ts",
+      "lib/stripe/webhook/quanto-restituire.ts",
+      "lib/stripe/webhook/registro-eventi.ts",
+      "lib/stripe/webhook/rimborsi-da-fuori.ts",
+      "lib/stripe/webhook/rimborsi.ts",
+      "lib/stripe/webhook/rimborso-respinto-dalla-banca.ts",
+      "lib/stripe/webhook/rivendicazione-del-codice.ts",
+      "lib/stripe/webhook/sponsorizzati.ts",
+      "lib/stripe/webhook/tipi-abbonamento.ts",
+      "lib/stripe/webhook/trasferimenti.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/rimborsi/regole-del-rimborso.ts",
+        "righe": "20-495"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1-1840"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2612-3010"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3254-3254"
+      },
+      {
+        "file": "lib/agenzia/cassa-servizi.ts",
+        "righe": "60-170"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "righe": "200-360"
+      },
+      {
+        "file": "app/api/cron/release-payouts/route.ts",
+        "righe": "150-300"
+      },
+      {
+        "file": "lib/shipping.ts",
+        "righe": "29-37"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "320-360"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "670-760"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1129-1250"
+      },
+      {
+        "file": "lib/db/ripiego-a-gradini.ts",
+        "righe": "50-68"
+      },
+      {
+        "file": "lib/db/migrazione-124.ts",
+        "righe": "32-47"
+      },
+      {
+        "file": "migrations/160_la_merce_torna_a_scaffale_una_volta_sola.sql",
+        "righe": "1-140"
+      },
+      {
+        "file": "lib/agenzia/abbonamento-attivo-n8n.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "tests/unit/api-stripe-webhook-dispute.test.ts",
+        "righe": "1-109"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "app/api/seller/subscription/checkout/route.ts",
+        "comando": "npx vitest run tests/unit/S03-L01-1.test.ts (copia dallo scratchpad, poi tolta)",
+        "esito": "rossa: 200 con addebito di 5000 al mese, abbonamenti_servizi mai letto"
+      },
+      {
+        "file": "lib/stripe/webhook/rimborsi.ts",
+        "comando": "npx vitest run tests/unit/S03-L02-1.test.ts (copia dallo scratchpad, poi tolta)",
+        "esito": "rossa: 2700 invece di 1800"
+      },
+      {
+        "file": "lib/stripe/webhook/dispute.ts",
+        "comando": "npx vitest run tests/unit/S03-L03-1.test.ts (copia dallo scratchpad, poi tolta)",
+        "esito": "2 rossi su 2"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "app/regali/page.tsx e app/regali/categorie-regalabili.ts",
+        "perche": "solo vetrina e categorie, nessun soldo"
+      },
+      {
+        "cosa": "la parte grafica di app/admin/sponsored/page.tsx e app/profile/gift-cards/page.tsx",
+        "perche": "lette solo le chiamate ai dati"
+      },
+      {
+        "cosa": "le variabili d'ambiente di produzione e gli eventi iscritti al webhook di Stripe",
+        "perche": "Stripe e il database vero sono chiusi a chiave per le sessioni"
+      },
+      {
+        "cosa": "lib/stripe/payout.ts righe ~1840-2612 e ~3010-3523",
+        "perche": "il lotto L02 era troppo denso per un solo aiutante"
+      },
+      {
+        "cosa": "il comportamento vero di Stripe (portale clienti, tempi reali dei rimborsi respinti)",
+        "perche": "Stripe è chiuso a chiave per le sessioni"
+      },
+      {
+        "cosa": "le migrazioni davvero applicate in produzione e il comportamento reale di PostgREST",
+        "perche": "servirebbe il database vero, chiuso a chiave per le sessioni"
+      },
+      {
+        "cosa": "l'ordine e i tempi reali degli eventi Stripe (es. created e funds_withdrawn in parallelo)",
+        "perche": "ragionati sul codice, non provati: Stripe è chiuso a chiave"
+      },
+      {
+        "cosa": "Stripe vero: conti, chiavi, eventi iscritti al webhook, variabili d'ambiente di produzione",
+        "perche": "Stripe, Vercel e il database vero sono chiusi a chiave per le sessioni (LEGGIMI §1): si è guardato solo il codice"
+      },
+      {
+        "cosa": "lib/rimborsi/bonifici-da-fare.ts: letto solo in parte (60-160 e gli export)",
+        "perche": "lettura mirata alle chiamate ai dati e all'interruttore, non riga per riga"
+      },
+      {
+        "cosa": "app/seller/promote/page.tsx: letto solo in parte (prezzi, interruttore e chiamata)",
+        "perche": "lettura mirata alle chiamate ai dati e all'interruttore, non riga per riga"
+      },
+      {
+        "cosa": "app/profile/gift-cards/page.tsx: letto solo in parte (chiamate ai dati e interruttore)",
+        "perche": "lettura mirata alle chiamate ai dati e all'interruttore, non riga per riga"
+      },
+      {
+        "cosa": "app/admin/sponsored/page.tsx: letto solo in parte (scritture)",
+        "perche": "lettura mirata alle chiamate ai dati e all'interruttore, non riga per riga"
+      },
+      {
+        "cosa": "components/rider/RiderConnectButton.tsx: letto solo in parte (chiamate)",
+        "perche": "lettura mirata alle chiamate ai dati e all'interruttore, non riga per riga"
+      },
+      {
+        "cosa": "app/regali/RegaliClient.tsx: letto solo in parte (chiamate)",
+        "perche": "lettura mirata alle chiamate ai dati e all'interruttore, non riga per riga"
+      }
+    ]
   },
-  "difetti": [],
-  "scartati": [],
+  "difetti": [
+    {
+      "id": "S03-001",
+      "trovato_da": "L01",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Accendendo le sponsorizzate si accende anche l'abbonamento della vetrina da 50 euro al mese, che il negozio paga in più sopra al Base già pagato in contanti",
+      "severita": "grave",
+      "file": "lib/funzioni-al-lancio.ts:105-110 · app/api/seller/subscription/checkout/route.ts:40 · app/api/seller/subscription/checkout/route.ts:56-78 · app/api/seller/subscription/checkout/route.ts:143-174 · app/seller/earnings/commissione.ts:95-96 · app/api/sponsored/checkout/route.ts:35 · app/seller/promote/page.tsx:133 · components/seller/SubscriptionBanner.tsx:34 · components/seller/SubscriptionBanner.tsx:59",
+      "descrizione": "Un solo interruttore, ABBONAMENTO_NEGOZI_ACCESO (funzioni-al-lancio.ts:110), apre insieme le sponsorizzate (sponsored/checkout:35, promote/page:133) e la cassa dell'abbonamento della vetrina (subscription/checkout:40). Quella cassa apre un abbonamento Stripe ricorrente da ABBONAMENTO_CENTESIMI_MESE = 5000 al mese (commissione.ts:95), «Accesso alla piattaforma per i venditori · 50,00 €/mese» (righe 151-163). Prima di aprirla controlla solo venditore approvato, non già attivo sul profilo, con un incasso (righe 46-78): non legge abbonamenti_servizi, dove sta il Base/Business/Premium pagato in contanti, e non applica il listino 100/200/300 né il primo mese a metà. Il banner del pannello (SubscriptionBanner:34,59) mostra «Attiva 50,00 €/mese» a ogni negozio con un incasso.",
+      "impatto": "Un giorno di dicembre Nicola accende l'interruttore per vendere le vetrine sponsorizzate da 4,99 € a settimana. Un negozio che paga già il Base, 100 € al mese in contanti con la vetrina compresa, vede dalla sera stessa «Attiva 50,00 €/mese»: se preme, Stripe gli addebita 50 € subito e poi ogni mese, 600 € l'anno in più, mentre il registro dei fatti dice che stare su MyCity non costa niente.",
+      "fix": "Separare l'interruttore (uno per le sponsorizzate); ritirare la cassa della vetrina da 50 € o rimandarla alla pagina dell'abbonamento ai servizi col listino; togliere il banner «Attiva 50 €/mese» legato allo stesso interruttore. Se la cassa deve restare, che rifiuti un negozio con un abbonamento ai servizi attivo e che cerchi il cliente Stripe anche per tipo.",
+      "causa_radice": "Il listino è cambiato (vetrina compresa nei tre abbonamenti ai servizi, 02/12/2026; MyCity gratuita per i negozi) ma il vecchio canone da 50 € è rimasto vivo nel codice, legato allo stesso interruttore delle sponsorizzate, e nessuna prova lo confronta con l'abbonamento ai servizi.",
+      "prova": "cp /tmp/claude-0/-home-user-ad-mycity/698c726f-1737-5c23-86f3-1e685511ccf7/scratchpad/prove/S03-L01-1.test.ts /home/user/ad-mycity/marketplace/tests/unit/ && cd /home/user/ad-mycity/marketplace && npx vitest run tests/unit/S03-L01-1.test.ts; rm -f tests/unit/S03-L01-1.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSA due volte su due: la rotta vera con l'interruttore acceso e un negozio col Base in contanti risponde 200 e crea la sessione con unit_amount 5000, recurring month, «Accesso alla piattaforma per i venditori · 50,00 €/mese»; tabelle lette solo profiles e orders, mai abbonamenti_servizi.",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova sul commit 81ae0ca, rossa (risposta 200, addebito 5000 al mese, abbonamenti_servizi mai letto); i mock non creano il difetto; grave regge come impatto ma dorme finché l'interruttore è spento; non riparato su main",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S03-003",
+      "trovato_da": "L03",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "In un carrello di due negozi, se uno è già stato rimborsato e il cliente contesta in banca il resto, all'altro negozio si riprende meno della metà del dovuto, e se la contestazione si perde nessuno lo sa",
+      "severita": "grave",
+      "file": "lib/stripe/webhook/dispute.ts:83-90 · lib/stripe/webhook/dispute.ts:163-170 · lib/stripe/webhook/dispute.ts:243-245 · lib/stripe/webhook/dispute.ts:518-520 · lib/stripe/webhook/quanto-restituire.ts:72-94",
+      "descrizione": "handleDisputeCreated legge gli ordini del pagamento senza refunded_amount_cents né payment_status (righe 83-90), calcola la parte contestata come dispute.amount diviso il lordo di TUTTI gli ordini (163-168) e applica la stessa parte al netto di ogni negozio (169-170) e al compenso del fattorino (245). Se un ordine del carrello era già stato rimborsato, la banca contesta solo quello che resta ma la parte resta piccola: all'ordine rimasto si riprende solo una frazione. Alla chiusura persa, contestazioneDiUnaParte (quanto-restituire.ts:72-94) toglie i rimborsi, vede una contestazione intera e va nel ramo «persa intera», dove nonStornati (dispute.ts:518-520) salta ogni ordine col promemoria maggiore di zero: l'ordine stornato solo in parte non compare nell'avviso. Apertura e chiusura contano la stessa cosa in due modi diversi.",
+      "impatto": "Un carrello pagato con carta: Pane Quotidiano 30 € più un secondo negozio 20 €, un solo pagamento da 50 €. Pane Quotidiano rifiuta l'ordine e il sito rimborsa 30 €. Il cliente contesta in banca i 20 € rimasti. La banca toglie 20 € a MyCity, ma al secondo negozio (netto 18 €) se ne riprendono 7,20. Se la contestazione si perde, al negozio restano 10,80 € più il 60% del compenso del fattorino, che paga MyCity, e l'avviso «Chargeback perso» nomina solo l'ordine già rimborsato.",
+      "fix": "All'apertura leggere anche refunded_amount_cents (e wallet_applied_cents, come la chiusura) e calcolare la parte contestata sul lordo che resta a ciascun ordine, escludendo quelli che non hanno più niente; usare una sola funzione per apertura e chiusura; alla chiusura persa confrontare lo stornato con la quota attesa, non solo «promemoria maggiore di zero», e scrivere la differenza nell'avviso agli amministratori.",
+      "causa_radice": "La correzione «dopo un rimborso la banca contesta al massimo quello che resta» è entrata solo nella chiusura (contestazioneDiUnaParte); il calcolo all'apertura usa ancora il lordo pieno, e il controllo della chiusura guarda solo se un promemoria esiste, non se basta.",
+      "prova": "cp /tmp/claude-0/-home-user-ad-mycity/698c726f-1737-5c23-86f3-1e685511ccf7/scratchpad/prove/S03-L03-1.test.ts /home/user/ad-mycity/marketplace/tests/unit/ && cd /home/user/ad-mycity/marketplace && npx vitest run tests/unit/S03-L03-1.test.ts; rm -f /home/user/ad-mycity/marketplace/tests/unit/S03-L03-1.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Rossi 2 test su 2: apertura col codice vero «expected 720 to be 1800» (al secondo negozio si riprendono 7,20 € invece di 18); apertura, stato scritto, chiusura persa «expected false to be true» (al negozio restano 10,80 € e nessun avviso nomina il suo ordine).",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova sul commit 81ae0ca, 2 rossi su 2 coi gestori veri; stato di partenza reale; nessun altro giro recupera la differenza; grave regge; non riparato su main",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "scartati": [
+    {
+      "id": "S03-002",
+      "perche": "vero, ma minore: regola ⑳. Prova rossa (2700 invece di 1800), ma perde solo la quota del primo rimborso e servono tre eventi rari insieme"
+    }
+  ],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 7,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": "parziale"
+  }
 }
