@@ -1,0 +1,23 @@
+{
+ "modello": "elevenlabs/eleven-v3",
+ "durate": [
+  2.586,
+  3.971,
+  3.866,
+  2.926,
+  1.802,
+  3.396,
+  4.441,
+  3.474
+ ],
+ "testi": [
+  "Indovina cos'è. Hai tre secondi.",
+  "Hummus di ceci. Biologico, e senza aglio.",
+  "E questo? Sembra latte. È kefir di capra.",
+  "Il verde lo indovini da solo: pesto bio.",
+  "E per finire, un budino.",
+  "Da Pane Quotidiano, Via Calzolai 25.",
+  "Bio dal 1976. E adesso lo ordini da casa.",
+  "Kefir di capra: lo proveresti? Sì o no."
+ ]
+}
