@@ -4,7 +4,7 @@ data: 2026-12-02 14:30
 radiografia: consegne/radiografia/2026-12-02-ricontrollo
 ---
 
-# Regia del ricontrollo del 2/12: preparato, aspetta il via di Nicola
+# Regia del ricontrollo del 2/12: via di Nicola alle 14:35, la regista parte
 
 **In due righe.** Nicola ha chiesto la «radiografia completa» alle 14:26. Dal 26/11 sono state unite tre onde di
 riparazione, quindi prima si rilegge il già trovato (regola 1 della skill), poi con un altro via si cerca.
@@ -12,11 +12,13 @@ riparazione, quindi prima si rilegge il già trovato (regola 1 della skill), poi
 ## Stato adesso
 - Fatto dall'AD (sessione session_01R8112LaYEemhPNxmP13Ga9): quota, copia del sito con la storia intera, `prepara`
   e `preventivo` verdi. Preventivo della ricerca completa calcolato a parte, solo per la fermata 1.
-- Manca: il via di Nicola (fermata 1). Poi la regista, le schede, `copertura-prima`, `segnaposti`, le sessioni.
+- Via di Nicola alle 14:35. Manca tutto il resto: la regista scrive le schede, fa i controlli e apre le sessioni.
+- Spesa dell'AD fino al via: 2,61 $ (get_session alle 14:35). Va nella somma delle regie per `misura`.
 
 ## Le scelte di Nicola
 - 14:26 «Fai partire la radiografia completa». Letta come: sito, prima il ricontrollo, poi il profilo `tutto`.
-- Fermata 1 del ricontrollo: in attesa.
+- 14:35 «Via»: vale come via della fermata 1 del ricontrollo, col preventivo di 34,11 · 42,64 · 55,43 $.
+  La ricerca completa (profilo `tutto`) NON è firmata: resta all'AD, dopo il ricontrollo.
 
 ## Le scelte dell'AD
 - Profilo `ricontrollo` per primo: dopo il 26/11 sono entrate nel sito le onde 2 e 3 della riparazione (#370, #384,
