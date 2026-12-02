@@ -11,7 +11,7 @@ fonte: AD digitale (giro, cervello/giro.md)
 > - **Il titolare entrato dal link** vede cosa manca per essere approvato, e lo scrive in «Dati del negozio». Restano tre scelte nella carta #281.
 > - **L'email del nuovo ordine** va in coda se la posta è spenta. La coda si svuota quando i lavori automatici si riaccendono.
 >
-> Le cinque richieste della memoria sono riunite in una sola.
+> La memoria di oggi era sparsa in cinque richieste: entra tutta con una.
 
 > ✅ **2026-12-02 14:45 — Dal 1/12 al 2/12 sono entrate dodici richieste, quasi tutte di memoria. I numeri chiave più sotto sono ancora quelli dell'ultima misura.**
 >
