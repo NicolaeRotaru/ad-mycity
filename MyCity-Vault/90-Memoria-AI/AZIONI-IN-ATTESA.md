@@ -2377,3 +2377,16 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 > 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 125.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
+
+---
+
+## Metti la chiave vera del controllo anti-bot al posto di quella di prova (aggiunta 2026-12-02 15:25)
+- **Reparto:** @security, con @devops-sre.
+- **Colore:** 🔴. Si cambiano due impostazioni del sito in produzione: le fai tu, o mi dai il via.
+- **Contenuto:** il riquadro anti-bot del sito vero usa la chiave **di prova** di Cloudflare. Si vede dalla scritta «Solo per test. Se visibile, segnalarlo al proprietario del sito» sotto «Operazione completata!», nella foto del login del 2/12 alle 14:52. L'ho controllato da qui il 2/12 alle 15:10: le pagine del sito vero contengono la chiave pubblica di prova `1x00000000000000000000AA`. Una chiave di prova dice sempre «passa», quindi oggi accesso, registrazione, contatti e newsletter sono difesi solo dal limite di tentativi.
+  1. Su dash.cloudflare.com → Turnstile → «Add widget»: nome MyCity, dominio `mycity-marketplace.com` (e `www.mycity-marketplace.com`), modalità «Managed».
+  2. Su Vercel, nel progetto del marketplace → Settings → Environment Variables (Production): `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = la chiave del sito, `TURNSTILE_SECRET_KEY` = la chiave segreta. Tutte e due insieme: con una sola, accesso e registrazione si chiudono per tutti.
+  3. Una nuova pubblicazione (Redeploy) perché la chiave pubblica entri nelle pagine.
+  4. Se Supabase ha il controllo anti-bot acceso (Authentication → Attack Protection → Captcha), anche lì va la chiave segreta nuova.
+- **Cosa cambia:** il controllo anti-bot comincia a fermare davvero i programmi che provano password a raffica. La scritta «Solo per test» sparisce dal login.
+- **Se va bene:** provo io accesso, registrazione e «Password dimenticata?» sul sito vero e ti scrivo l'esito.
