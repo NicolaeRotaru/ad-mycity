@@ -45,6 +45,8 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 
 ## Stato adesso
 - 23:50 F0 fatto dall'AD: `prepara` e `preventivo` verdi. Schede e controlli li fa la regia.
+- 23:55 regia session_01R8112LAjG5haaZNvdizDgE (ramo radiografia-tutto-2026-12-02), quota `allowed`, niente overage.
+  Schede scritte (18), `copertura-prima` e `segnaposti` verdi (serviva `collega-marketplace.mjs`: la copia mancava).
 
 ## Il prossimo passo (la regia)
 1. `get_session` senza id: scrivi qui il tuo id. Quota `allowed` e niente overage, altrimenti fermati.
