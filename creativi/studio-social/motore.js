@@ -121,6 +121,15 @@
     // solo prezzi, calendario delle feste e ricerca. Nelle storie vince sempre la foto (Nicola: foto nella maggior parte).
     const SPIEGANO = marchio === 'mycity' ? ['telefono', 'orologio', 'mappa'] : ['prezzi', 'calendario', 'ricerca'];
     const vinceGrafica = !opts.preferisciFoto && SPIEGANO.includes(spiega) && !(marchio === 'mycity' && spiega === 'telefono' && !opts.schermate);
+    // 0) un video AI vero (fotogrammi in video-ai/<id>/), se il generatore l'ha fatto: vince sulla foto
+    if (idFoto && opts.video && opts.video[idFoto] && !vinceGrafica) {
+      const vd = opts.video[idFoto];
+      box.innerHTML = `<img src="${vd.dir}/f0001.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`
+        + (marchio === 'mycity' ? '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,42,40,0) 45%,rgba(44,42,40,.35) 100%)"></div>' : '')
+        + `<div class="chip-ai" style="position:absolute;top:286px;right:64px;font:600 22px Inter;color:#fff;background:rgba(0,0,0,.38);padding:9px 18px;border-radius:999px">Video creato con l'AI</div>`;
+      const img = box.firstChild;
+      return { el: box, ai: true, update: (tl) => { const k = Math.max(1, Math.min(vd.n, 1 + Math.floor(tl * 30))); const src = `${vd.dir}/f${String(k).padStart(4, '0')}.jpg`; if (!img.src.endsWith(src)) img.src = src; } };
+    }
     // 1) una foto AI vera, se il generatore l'ha fatta
     if (idFoto && opts.foto && opts.foto[idFoto] && !vinceGrafica) {
       box.innerHTML = `<img src="${opts.foto[idFoto]}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`

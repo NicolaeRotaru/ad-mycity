@@ -55,7 +55,16 @@ primo commento, adesivo da mettere a mano, cose da confermare).
 | `musica.py` | musica originale per umore: caldo, natalizio, energico, calmo, ironico; un fruscio a ogni taglio |
 | `schermate.mjs` | fotografa home, elenco negozi, Pane Quotidiano e i suoi quattro prodotti; se la pagina mostra un errore riprova, poi la salta |
 | `genera-foto.mjs` | foto realistiche dalle descrizioni `foto_ai` (AI Gateway, credenziale sull'host `ai-gateway.vercel.sh` messa dal proxy); le scrive alla misura giusta in `foto-ai/` con `registro.json` |
+| `genera-voce.mjs` | voce narrante in italiano (ElevenLabs v3) per i reel con `voce` nelle scene: una frase per scena in `voci/<reel>/`; col credito gratuito 5 frasi al minuto, quindi una ogni 13 secondi |
+| `genera-musica.mjs` | musica vera e originale (ElevenLabs Music) in `musica-vera/<umore>.mp3`: un brano da 75 s (circa 0,19 $) serve molti reel, ognuno ne prende un tratto |
+| `genera-video.mjs` | video veri: ogni foto di un reel eroe diventa una clip da 5 s col movimento di `video_ai`, scomposta in fotogrammi in `video-ai/<id>/`; Vercel li fa partire solo con almeno 10 $ caricati |
+| `pacchetto.sh` | il pacchetto leggero da pubblicare (1080×1920, H.264 CRF 24, slide in JPEG) in `output/pacchetto/` |
+| `galleria.mjs` | la pagina per guardare e approvare la settimana, un giorno per riga |
 | `provino.py` | affianca le immagini in un provino unico |
+
+**I reel eroe (voce narrante).** Se una scena ha `voce`, il motore la monta come scena parlata: foto (o clip video) a tutto
+schermo, sottotitoli grandi che si accendono parola per parola, voce sopra, musica vera che scende quando si parla. La durata
+della scena la decide la voce. Se esiste `video-ai/<id>/f0001.jpg`, la clip vince sulla foto e porta la scritta «Video creato con l'AI».
 
 **Regole del disegno.** Testo fra 260 e 1580 px dall'alto (sopra e sotto lo coprono i pulsanti). Una idea per scena.
 Le parole chiave si colorano da sole (al massimo due per scena). Prima di consegnare: `CHECKLIST-BRAND.md` e `ONESTA-RULES.md`.

@@ -132,7 +132,8 @@ async function video(page, voce, opts, cartella, nome, conMusica) {
   let chiuso = false; ff.stdin.on('error', () => { chiuso = true; });
   const n = Math.round(durata * FPS);
   for (let i = 0; i < n && !chiuso; i++) {
-    await page.evaluate((x) => window.render(x), i / FPS);
+    // con le clip video ogni fotogramma cambia immagine: si aspetta che sia caricata prima di fotografare
+    await page.evaluate(async (x) => { window.render(x); await Promise.all([...document.images].filter((im) => !im.complete).map((im) => new Promise((r) => { im.onload = im.onerror = r; }))); }, i / FPS);
     const buf = await scatta(page, 1920);
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
   }
@@ -146,6 +147,9 @@ async function lavora(page, voce) {
   const cartella = join(OUT, voce.marchio, voce.giorno, voce.id);
   mkdirSync(cartella, { recursive: true });
   const opts = { schermate, foto: fotoAi(voce) };
+  // le clip dei video AI, già scomposte in fotogrammi da genera-video.mjs
+  opts.video = Object.fromEntries((voce.video_ai || []).map((c) => [c.id, join(DIR, 'video-ai', c.id)])
+    .filter(([, d]) => existsSync(join(d, 'f0001.jpg'))).map(([id, d]) => [id, { dir: `video-ai/${id}`, n: readdirSync(d).filter((f) => f.endsWith('.jpg')).length }]));
   const dv = join(DIR, 'voci', voce.id, 'durate.json');
   if (voce.formato === 'reel' && existsSync(dv)) {
     const d = JSON.parse(readFileSync(dv, 'utf8'));

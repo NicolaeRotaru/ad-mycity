@@ -26,8 +26,18 @@ for (const v of voci) {
     const f = join(cart, `${k}.mp3`);
     if (!sc.voce) { durate.push(0); continue; }
     if (!existsSync(f)) {
-      const { audio } = await generateSpeech({ model: gateway.speechModel(MODELLO), text: sc.voce, language: 'it', maxRetries: 1 });
-      writeFileSync(f, audio.uint8Array);
+      // col credito gratuito ElevenLabs accetta 5 frasi al minuto: una ogni 13 secondi, e se dice «troppe» si aspetta un minuto
+      for (let prova = 1; ; prova++) {
+        try {
+          const { audio } = await generateSpeech({ model: gateway.speechModel(MODELLO), text: sc.voce, language: 'it', maxRetries: 0 });
+          writeFileSync(f, audio.uint8Array);
+          break;
+        } catch (e) {
+          if (prova < 4 && /rate limit|429/i.test(String(e?.message || e))) { await new Promise((r) => setTimeout(r, 65000)); continue; }
+          throw e;
+        }
+      }
+      await new Promise((r) => setTimeout(r, 13000));
     }
     durate.push(Number(durata(f).toFixed(3)));
   }
