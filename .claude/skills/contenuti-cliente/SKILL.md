@@ -29,3 +29,14 @@ Leggila prima di cominciare: è scritta dal Tropico del 26-27/11, la prima volta
 - **Esce solo quello che Nicola approva** su Telegram. La sessione non pubblica e non cambia lo stato delle righe.
 - Prima di occupare orari nel Calendario, si avvisa la sessione che pubblica i contenuti di quel cliente, se c'è.
 - Una domanda a Nicola solo se manca un fatto: un orario, un giorno di chiusura, un nome.
+
+## Lo standard Premium (Nicola, 2/12/2026 verso le 22:10)
+«L'impegno che hai messo adesso dovrai tenerlo come standard, che sarà la versione premium.» Il riferimento sono i social di
+MyCity e SDG del 2/12 (fatto `social.standard-premium` nel registro). Per un cliente Premium, e per MyCity e SDG, ogni settimana:
+- **foto realistica di sfondo nella maggior parte dei pezzi**: foto vere del cliente se ci sono, altrimenti AI con la scritta «Foto creata con l'AI»;
+- **2 reel eroe** pensati per diventare virali: gancio sotto 1,5 s, voce narrante in italiano, musica vera, sottotitoli parola per parola,
+  finale che torna all'inizio; video AI veri quando c'è il credito;
+- **storie con la foto**, scene che spiegano disegnate (pagine vere del sito, prezzi, calendario);
+- **un collaudo indipendente** prima della consegna (marchio, onestà, zona sicura, voto ai ganci), poi **una pagina** per guardare e approvare.
+Lo strumento è `creativi/studio-social/` (leggi il suo `LEGGIMI.md`): calendario JSON → `genera-foto` → `genera-voce` → `rendi` → `pacchetto` → `galleria`.
+Quanto ne prendono Base e Business lo decide Nicola: finché non lo dice, non si promette ai clienti Base e Business.

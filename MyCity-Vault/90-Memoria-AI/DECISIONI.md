@@ -2093,6 +2093,33 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Collegato:** due prove dipendevano dall'ora. La `16-i-filtri-tagliano-nel-database` era rossa alle 23:59, perché il negozio di prova chiudeva alle 23:59. La `contanti-lo-stesso-carrello-giorni-dopo-e-un-ordine-nuovo` era rossa fra mezzanotte e l'una, perché «domani» cambiava giorno. Corrette tutte e due nella mycity#400.
 - **Non fatto:** la prova di velocità `riparazione-r21-prezzo-pagato-veloce`, rossa sulle macchine lente (2,78 volte contro le 3 richieste). È proposta a Nicola come lavoro a parte: cambiarle la soglia è una scelta.
 
+
+## 2026-12-02 20:15 — I social di MyCity e SDG: strategia, calendari di 30 giorni e motore dei contenuti (🟢 creare · 🔴 pubblicare)
+- **Chi l'ha chiesto:** Nicola, 2/12/2026 nel pomeriggio: «è giunta l'ora di creare i social dei miei siti». Ogni giorno 2-3 storie e un post, reel o carosello, ovunque (Instagram, Facebook, TikTok), niente campagne a pagamento, il massimo della gente raggiunta a Piacenza, foto e video fatti con l'AI. Poi: «buona parte dei contenuti devono avere la foto realistica di sfondo».
+- **Cosa ho fatto:** brief comune (`consegne/social/BRIEF-SOCIAL.md`), ricerca sui canali gratuiti e sugli algoritmi (`ricerca-piacenza-organico.md`, senior intelligence), due calendari di 30 giorni dal 3/12 al 1/1 con 120 pezzi ciascuno (senior content-social), strategia (`STRATEGIA-SOCIAL.md`), motore `creativi/studio-social/` (scene disegnate a codice, pagine vere del sito, musica originale, montaggio ffmpeg), prima settimana montata (56 pezzi).
+- **Perché così:** le foto realistiche chiedono la chiave dell'AI Gateway di Vercel. L'MCP di Vercel risponde 401 sull'AI Gateway. Nicola ha chiuso due volte il modulo della chiave, poi ha chiesto come recuperarla. Il motore parte coi disegni e mette la foto al posto del disegno appena esiste `foto-ai/<id>.jpg`, senza rifare il calendario. Stima per il mese dei due marchi: 247 foto, circa 5-12 €.
+- **Cosa resta a Nicola:** card #285 (profili), #286 (chiave e crediti: spesa sua), #287 (sì di Pane Quotidiano), #288 (via alla prima settimana).
+- **Visto strada facendo:** il 2/12 verso le 19:30 le quattro pagine prodotto di Pane Quotidiano hanno risposto «Errore nel caricamento del prodotto» per alcuni minuti, su tutti i tentativi. Dieci minuti dopo si aprivano di nuovo. Il guasto c'è e va e viene. Non è stato indagato: va nel registro dei difetti del sito, non in questo lavoro.
+
+## 2026-12-02 21:15 — Social: foto realistiche col credito gratuito dell'AI Gateway e correzioni del collaudo (🟢)
+- **Cosa è successo:** Nicola ha salvato la chiave dell'AI Gateway verso le 20:30. Il credito gratuito di Vercel (5 $) non apre tutti i modelli: Seedream, FLUX 3, GPT Image e Muse rispondono «free tier users do not have access». Funzionano FLUX.2 klein (circa 1,7 centesimi a foto verticale), FLUX.2 pro (circa 4,5 centesimi), MAI-Image-2.7-Flash e Recraft V4.1 Flash. Scelta: klein per quasi tutto, pro per la prima foto dei reel e la copertina dei caroselli.
+- **Spesa:** 65 foto della prima settimana per 1,60 $ del credito gratuito; la seconda settimana ne chiede 61, circa 1,40 $. Comprare crediti resta una scelta di Nicola.
+- **Collaudo indipendente** (qa-designer con la lente del direttore creativo): 10 pezzi su 56 fermati prima della coda, tra cui due errori di fatto davanti al pubblico. Il calendario di SDG era quello del 2027. La schermata del sito mostrava il profilo di sistema «SDG Agenzia» come negozio. Corretti tutti, nei testi e nel motore. Il carosello prezzi di SDG resta senza quantità finché Nicola non conferma cosa include ogni abbonamento.
+- **Regola nuova del motore:** le scene che spiegano (pagine vere del sito, orologio delle fasce, chat DIAGNOSI, prezzi, calendario) restano disegnate; la foto realistica va alle scene d'atmosfera e alle storie, che senza foto loro prendono quella del contenuto del giorno.
+
+
+## 2026-12-02 22:00 — Social: reel eroe virali con voce e musica vera; i video AI aspettano il credito (🟢 creare · 🔴 spesa)
+- **Chi l'ha chiesto:** Nicola: «impegnati ancora di più, fai cose che diventano veramente virali, fai video» e «non solo immagini».
+- **Cosa ho fatto:** il direttore creativo ha scritto 16 reel eroe (8 per marchio, al posto dei reel più deboli). Il motore li monta come scene parlate: voce ElevenLabs v3 (circa 1-2 centesimi a reel), sottotitoli parola per parola, musica vera ElevenLabs Music (tre brani: caldo, natalizio, energico), movimento animato dentro le foto (nebbia, neve, vapore, lucine). Gli 8 delle prime due settimane sono montati e sulle due pagine.
+- **Perché non ci sono ancora video AI veri:** Vercel risponde «Video generation requires a minimum balance of $10» su tutti i 7 modelli provati. Il generatore (`genera-video.mjs`) e il montaggio delle clip sono pronti e provati con una clip finta. Spesa da decidere: card #289.
+- **Credito:** 5 $ gratuiti spesi tutti in foto (191), musica (3 brani) e voci (8 reel); restano 0,14 $.
+- **Un difetto mio, corretto:** nel reel di Santa Lucia «Ore 22» faceva comparire l'orologio delle fasce di consegna. Ora l'orologio e la mappa compaiono solo quando la scena parla di consegne.
+
+## 2026-12-02 22:25 — Il livello dei social del 2/12 diventa lo standard Premium (firma di Nicola)
+- **Parole di Nicola** (verso le 22:10): «l'impegno che hai messo adesso per creare questi contenuti dovrai tenerlo come standard, che sarà la versione premium».
+- **Dove l'ho scritto:** fatto `social.standard-premium` nel registro; sezione nella skill `contenuti-cliente`; comando «contenuti premium» in `COMANDI.md`; riga in testa al `LEGGIMI.md` di `creativi/studio-social`.
+- **Freno:** solo testo per ora. Nessun programma controlla che un pezzo Premium abbia foto, voce e collaudo. Se la regola salta una volta, diventa un controllo del motore (regola ㉕).
+- **Aperto:** quanto dello standard prendono Base e Business lo decide Nicola.
 ## 2026-12-02 16:15 — Il pulsante «Aggiungi attività» si preme subito, senza aspettare l'analisi (🟡, firma di Nicola sulla PR)
 - **Chi e quando:** l'AD, su richiesta di Nicola delle 14:00 e chiarimento delle 15:25: «quel pulsante deve essere velocissimo, tipo meno di 10 secondi, perché non abbiamo tempo di analizzare».
 - **Cosa:** sulla pagina dell'agente il pulsante compare con la prima scheda (2-6 secondi) invece che a scheda finita (circa un minuto). La rotta non rifiuta più la scheda in corso. Il lavoro lento si fa dopo la risposta: si aspetta l'AD fino a 120 secondi, si aprono le pagine, si completa il negozio (solo campi vuoti, solo a preventivo aperto) e poi parte il flusso 16. NicolaeRotaru/mycity#407, ramo `ccr-27835fd3-f1ylsu`.
@@ -2169,3 +2196,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Non fatto apposta:** le 29 falle non sono state nascoste nel registro. Lo decide Nicola voce per voce (10 in `da-riservare.txt`, 19 nel campo `da_riservare` del controllo finale).
 - **Costo:** 74,61 $ nella riga (sessioni dai referti 49,35 · regia 14,96 · CF 10,3); con i costi di `get_session` circa 81 $. Preventivo 34,11 · 42,64 · 55,43 $.
 - **Colore:** 🟡 memoria e registro, in una richiesta da unire (ad-mycity#1172).
+## 2026-12-03 00:28 — Nicola: la radiografia passa alla sessione «Radiografia completa e deleghe», e «si» alla seconda onda
+- **Cosa:** alle 00:19 Nicola ha chiesto di collegarsi alla «Radiografia completa» e a tutte le sessioni sotto di lei, e di dire che la radiografia la segue questa sessione. Avvisate sei sessioni, tutte hanno risposto «ricevuto». L'AD «regola per spiegare» tiene solo quel lavoro.
+- **La seconda onda:** alle 00:28 Nicola ha risposto «si». Sei sessioni di ricerca, stimate 229 $ dal programma e circa 265 $ con le misure della prima onda, circa 9 punti della settimana. Aperta la «Regia ricerca completa seconda» (`session_01R8112KfuR38fZ6EFqPi4Ve`). Le sei sessioni partono solo con la percentuale della quota letta in app (regola ㉗).
+- **La prima onda:** 4 gravi nuovi verificati, nessun bloccante, 77,90 $ contro 63 attesi e 120 di tetto. Bozza ad-mycity#1181.
+- **Aperto:** tre domande a Nicola (rimborso in contanti, documento fiscale delle spese di consegna, canone da 50 euro della sola vetrina).
+- **Colore:** 🟡 spesa sotto firma di Nicola, nessuna scrittura sul sito o sul mondo vero.
