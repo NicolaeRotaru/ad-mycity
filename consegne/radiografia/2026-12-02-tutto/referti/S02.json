@@ -1,8 +1,8 @@
 {
   "sessione": "S02",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 00:01",
-  "finita": false,
+  "aggiornato": "2026-12-03 00:08",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -563,8 +563,8 @@
       "dimensione": "qa-flussi",
       "titolo": "Un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: Nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione",
       "severita": "grave",
-      "file": "lib/stripe/payout.ts:3214-3226 · lib/stripe/payout.ts:3252-3295 · migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql:232-246 · migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql:396-406 · app/admin/payouts/page.tsx:166-176 · app/admin/payouts/page.tsx:270-271 · lib/rimborsi/regole-del-rimborso.ts:93-97 · app/api/returns/[id]/decide/route.ts:256-295 · app/api/returns/[id]/avanza/route.ts:472-480 · lib/guadagni/negozio.ts:178-195 · lib/ritiro-in-negozio.ts:17-21",
-      "descrizione": "Ritiro in negozio pagato in contanti al banco: dopo confirm_pickup_by_seller l'ordine è cod, DELIVERED, PAID con payout_status CASH_IN_STORE e il negozio ha in cassa tutto l'importo. Se un reclamo o un reso si chiude col rimborso: (1) contantiIncassati è vero (regole-del-rimborso.ts:93-97) e refundOrder fa partire il bonifico al cliente, che fa Nicola; (2) la quota del negozio (18 € su 20; 9 € su un rimborso di 10 €) viene solo scritta in seller_payout_reversed_cents (payout.ts:3214-3226, 3252); (3) l'avviso agli amministratori «trattieni/riprendi la quota» parte solo con bonifico HELD o PAID_MANUALLY (payout.ts:3288-3295), su CASH_IN_STORE nessun avviso; (4) la 916 toglie per sempre il ritiro rimborsato, anche in parte, dal conto del lunedì (righe 236-240) senza trattenere quota né commissione, e contanti_da_recuperare legge solo le righe di tipo 'contanti' (riga 404), quindi il ritiro non compare mai; (5) il pannello dei bonifici esclude anche lui i ritiri rimborsati (page.tsx:166-176, 270-271). Il commento di lib/ritiro-in-negozio.ts:17-21 promette che la commissione si toglie dal bonifico del lunedì: dopo un rimborso non succede. Ci si arriva da tre strade, tutte in refundOrder: il reclamo chiuso col rimborso, il reso approvato dal negozio (decide, righe 256-295) e il reso che avanza (avanza, righe 472-480). La pagina Guadagni del negozio (negozio.ts:178-195) su un ritiro rimborsato conta ancora i soldi «in cassa al banco» e la commissione da togliere dal lunedì. Trovato in modo indipendente da tre lotti (L05, L01, L02) e visto da un quarto (L03).",
+      "file": "lib/stripe/payout.ts:3214-3226 · lib/stripe/payout.ts:3252-3295 · migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql:232-246 · migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql:396-406 · app/admin/payouts/page.tsx:166-176 · app/admin/payouts/page.tsx:270-271 · lib/rimborsi/regole-del-rimborso.ts:93-97 · app/api/returns/[id]/decide/route.ts:256-295 · app/api/returns/[id]/avanza/route.ts:472-480 · lib/guadagni/negozio.ts:178-195 · lib/ritiro-in-negozio.ts:17-21 · lib/stripe/payout.ts:2993-3004",
+      "descrizione": "Ritiro in negozio pagato in contanti al banco: dopo confirm_pickup_by_seller l'ordine è cod, DELIVERED, PAID con payout_status CASH_IN_STORE e il negozio ha in cassa tutto l'importo. Se un reclamo o un reso si chiude col rimborso: (1) contantiIncassati è vero (regole-del-rimborso.ts:93-97) e refundOrder fa partire il bonifico al cliente, che fa Nicola; (2) la quota del negozio (18 € su 20; 9 € su un rimborso di 10 €) viene solo scritta in seller_payout_reversed_cents (payout.ts:3214-3226, 3252); (3) l'avviso agli amministratori «trattieni/riprendi la quota» parte solo con bonifico HELD o PAID_MANUALLY (payout.ts:3288-3295), su CASH_IN_STORE nessun avviso; (4) la 916 toglie per sempre il ritiro rimborsato, anche in parte, dal conto del lunedì (righe 236-240) senza trattenere quota né commissione, e contanti_da_recuperare legge solo le righe di tipo 'contanti' (riga 404), quindi il ritiro non compare mai; (5) il pannello dei bonifici esclude anche lui i ritiri rimborsati (page.tsx:166-176, 270-271). Il commento di lib/ritiro-in-negozio.ts:17-21 promette che la commissione si toglie dal bonifico del lunedì: dopo un rimborso non succede. Ci si arriva da tre strade, tutte in refundOrder: il reclamo chiuso col rimborso, il reso approvato dal negozio (decide, righe 256-295) e il reso che avanza (avanza, righe 472-480). La pagina Guadagni del negozio (negozio.ts:178-195) su un ritiro rimborsato conta ancora i soldi «in cassa al banco» e la commissione da togliere dal lunedì. Trovato in modo indipendente da tre lotti (L05, L01, L02) e visto da un quarto (L03). Sul rimborso parziale lo stato non si muove più: payout.ts:2993-3004 cambia payout_status solo sul rimborso pieno, quindi il ritiro resta CASH_IN_STORE e PARTIALLY_REFUNDED per sempre; segna_bonifico_manuale lo rifiuta (BONIFICO_CAMBIATO) e la pagina lo mostra «In sospeso» senza un pulsante per regolarlo: la commissione sul resto non si regola mai, e se il cliente aveva usato credito MyCity anche quella parte dovuta al negozio resta ferma (al lancio è raro: punti, buoni e inviti sono spenti).",
       "impatto": "Sabato 5/12 Giulia ritira 20 € di pane da Pane Quotidiano e paga in contanti al banco; lunedì apre un reclamo e l'amministratore lo chiude con un rimborso di 20 €. Nicola le fa un bonifico di 20 €, il forno tiene i 20 € in cassa, il lunedì dopo il bonifico al forno esce pieno con trattenuta zero e niente in fattura: MyCity perde 20 € (18 di merce, 2 di commissione) e nessuna pagina lo segnala. Su un rimborso parziale di 10 € la perdita è 10 €.",
       "fix": "Trattarlo come un contante col bonifico già partito: in refundOrder, con bonifico CASH_IN_STORE (o ritiro già regolato), mandare l'avviso «Riprendi X da <negozio>» (avvisaDellaQuotaDaTrattenere(..., true)); nella 916 far leggere a contanti_da_recuperare anche i ritiri CASH_IN_STORE rimborsati (mai regolati, da orders; regolati, tipo 'ritiro') con da_recuperare = quota stornata, e far accettare a segna_bonifico_manuale il ritiro rimborsato in parte trattenendo quota stornata più commissione sul resto e mettendo in fattura quello che il bonifico non copre. Più una prova SQL sui tre casi (pieno, parziale, regolato e poi rimborsato).",
       "causa_radice": "Il recupero della quota dopo un rimborso dei contanti è stato riparato per i due stati del bonifico delle consegne (HELD e PAID_MANUALLY); CASH_IN_STORE, dove il negozio ha già tutti i soldi in cassa, è rimasto fuori, e la 916 lo esclude dal lunedì come se il rimborso fosse una pausa, senza strada che lo riporti dentro. Riparato in un ramo solo.",
@@ -573,53 +573,9 @@
       "prova_eseguita": true,
       "esito_prova": "vitest: 2 failed, 1 passed. Rimborso pieno: payout_status=REFUNDED, seller_payout_reversed_cents=1800, avvisi solo «Bonifico di rimborso da fare» e i due del reclamo, nessuno dice di riprendere 18 €. Rimborso parziale: resta CASH_IN_STORE, reversed=900, manca l'avviso dei 9 €. Controllo del rivelatore verde: lo stesso ordine consegnato a domicilio (HELD) riceve l'avviso dei 18 €. SQL su Postgres locale: 4 controlli rossi (bonifico del lunedì 1800 con trattenuto 0 e fattura 0; contanti_da_recuperare senza righe nei tre casi; segna_bonifico_manuale sul ritiro rimborsato in parte risponde BONIFICO_CAMBIATO).",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciate le due prove sul suo database (vitest 2 rossi e 1 verde di controllo, SQL 4 rossi su 293 migrazioni); nessuna strada recupera i soldi (release-payouts, riquadra-casse, bonifici-da-fare, pagina dei bonifici); ritiro al banco acceso dal lancio: grave regge",
       "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false
-    },
-    {
-      "id": "S02-003",
-      "trovato_da": "L01",
-      "dimensione": "qa-flussi",
-      "titolo": "Un ritiro al banco rimborsato anche solo in parte esce per sempre dal bonifico del lunedì: il negozio non riceve il credito MyCity usato dal cliente e MyCity non prende la commissione",
-      "severita": "grave",
-      "file": "app/admin/payouts/page.tsx:167-178 · app/admin/payouts/page.tsx:270-271 · app/admin/payouts/page.tsx:289-294 · migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql:225-244 · lib/guadagni/negozio.ts:264-265",
-      "descrizione": "Un rimborso parziale su un ritiro lascia il pagamento PARTIALLY_REFUNDED e il bonifico al negozio CASH_IN_STORE con payout_at vuoto, e lo stato non cambia più. La pagina dei bonifici lo esclude dal conto del lunedì in tre punti: ritiroDaRegolare (page.tsx:167-178), RITIRO_PAGABILE (270-271) e pagabile (289-294); la 916 lo rifiuta (righe 225-244, «NOT IN ('REFUNDED','PARTIALLY_REFUNDED')»); gruppoDelPannello lo mostra come «Incassato al banco», fuori da ogni totale. Il commento della 916 dice «la commissione aspetta», ma nessun percorso la riprende quando il reso è chiuso. Per i contanti consegnati il rimborso parziale è ammesso (netto meno gli storni); il ritiro non ha l'equivalente.",
-      "impatto": "Sabato 12/12 Anna ritira da Pane Quotidiano 20 € di spesa: usa 15 € di credito MyCity e paga 5 € al banco. Martedì un prodotto da 2 € viene rimborsato. Da lunedì 21/12 in poi il negozio non riceve mai i 13 € che gli spettano (15 € di credito meno 2 € di commissione), e MyCity non incassa la commissione sui 18 € rimasti. Nessuna riga lo dice.",
-      "fix": "Nella 916 e nella pagina ammettere i ritiri PARTIALLY_REFUNDED col reso chiuso, ricalcolando credito e commissione sul venduto rimasto; oppure chiudere il ritiro rimborsato in parte con una regolazione esplicita (credito residuo meno commissione residua) in contoDelLunedi e in segna_bonifico_manuale, come nettoDopoStorni per i contanti.",
-      "causa_radice": "«Rimborso in corso» e «rimborsato in parte, chiuso» sono trattati come lo stesso cancello; sui ritiri PARTIALLY_REFUNDED è uno stato finale, quindi il cancello non si riapre mai.",
-      "prova": "cd marketplace && tests/sql/harness/apply.sh mycity_s02_l01 && psql -d mycity_s02_l01 -f tests/unit/_radiografia_s02_L01/ritiro-rimborsato-e-bonifico-del-lunedi.sql (copia nello scratchpad della sessione S02, prove/L01)",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "293 migrazioni applicate. Controllo «lunedì: contante c2 + commissione del ritiro a2 si segnano» (700 cent): t, verde. «Il ritiro a1 rimborsato in parte entra in un bonifico del lunedì»: f, «P0001 BONIFICO_CAMBIATO: 1 ordini non sono più da segnare».",
-      "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
-      "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false
-    },
-    {
-      "id": "S02-005",
-      "trovato_da": "L02",
-      "dimensione": "pagamenti-stripe",
-      "titolo": "Nel reso parziale in contanti al negozio si toglie meno del 90% della merce resa: la differenza la paga MyCity",
-      "severita": "grave",
-      "file": "lib/stripe/payout.ts:3213-3220 · app/api/returns/[id]/decide/route.ts:271-291",
-      "descrizione": "La regola firmata pagamenti.rimborso-contanti dice «la sera toglie al negozio il 90% della merce rimborsata». refundOrder divide invece in proporzione sul lordo dell'ordine: sellerShare = round(importo × seller_payout_cents / gross_total_cents) (payout.ts:3214-3220). Il lordo contiene la consegna, che non è merce del negozio, quindi su ogni reso parziale di merce al negozio si toglie meno del 90% e la differenza la paga MyCity. decide (righe 271-291) passa di qui per ogni reso approvato con importo.",
-      "impatto": "Lunedì 7/12 Pane Quotidiano consegna in contanti 20,00 € di pane più 3,00 € di consegna (netto al negozio 18,00 €). Il cliente rende un filone da 10,00 € e il negozio approva: al negozio si tolgono 7,83 € invece di 9,00 €, e 1,17 € li paga MyCity. Se rende tutta la merce (20,00 €) al negozio restano 2,35 € su merce tornata tutta indietro.",
-      "fix": "Fare la proporzione sulla merce e non sul lordo: quota = round(min(importo, merce residua) × seller_payout_cents / (gross_total_cents − consegna)), col tetto restaAlNegozio; la parte del rimborso oltre la merce (la consegna) resta a carico di MyCity.",
-      "causa_radice": "Il denominatore della proporzione è il lordo con dentro la consegna, mentre la regola firmata parla di merce.",
-      "prova": "cd marketplace && npx vitest run tests/unit/_radiografia_s02_L02/reso-parziale-contanti-90-per-cento.test.ts (copia nello scratchpad della sessione S02, prove/L02)",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "rossa, 2 su 2: reso da 10 € su un ordine da 20+3 €, tolti al negozio 783 centesimi invece di 900; reso di tutta la merce (20 €), tolti 1565 invece di 1800 e al negozio restano 235.",
-      "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
-      "gia_noto": "pagamenti-stripe|nei resi parziali il negozio restituisce meno di quanto ha incassato su quel prodotto: la differenza la paga mycity",
       "perimetro_altrui": null,
       "riservato": false
     }
@@ -630,8 +586,16 @@
       "perche": "doppione di S02-001: lo stesso ritiro al banco rimborsato senza recupero, trovato dal lotto L01 con la sua prova (vitest 3 rossi su 4, contanti_da_recuperare vuoto)"
     },
     {
+      "id": "S02-003",
+      "perche": "unito a S02-001: confermata solo la parte senza credito (ritiro rimborsato in parte fermo, commissione mai regolata), già dentro S02-001; il credito al negozio al lancio non si raggiunge"
+    },
+    {
       "id": "S02-004",
       "perche": "doppione di S02-001: lo stesso ritiro al banco rimborsato senza recupero, trovato dal lotto L02 dalla strada del reso approvato dal negozio (vitest 2 rossi su 2)"
+    },
+    {
+      "id": "S02-005",
+      "perche": "vero, ma minore (regola ⑳): è la voce minore aperta «nei resi parziali il negozio restituisce meno…»; il verificatore ha visto 783 invece di 900, differenza sotto 2,70 € per reso"
     }
   ],
   "regressioni": [],
@@ -639,12 +603,27 @@
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 5,
+    "agenti": 8,
     "permesso_regista": null,
-    "usd": null,
+    "usd": 35.42,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "token_sessione": {
+      "turni": 40,
+      "input": 86,
+      "scritti_cache": 215985,
+      "letti_cache": 8323385,
+      "uscita": 62573,
+      "entrata_totale": 8539456
+    },
+    "token_subagenti": {
+      "agenti": 8,
+      "turni": 503,
+      "input": 1006,
+      "scritti_cache": 1524410,
+      "letti_cache": 80998225,
+      "uscita": 349406,
+      "entrata_totale": 82523641
+    },
+    "nota": "5 cercatori qa (uno per lotto) e 3 verificatori qa; usd da get_session (usage.cost_usd) a fine lavoro, prima degli ultimi due passi"
   }
 }
