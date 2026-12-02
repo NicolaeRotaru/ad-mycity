@@ -7,7 +7,7 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 # Regia della ricerca completa del 2/12: si parte col pezzo di prova (onda 1)
 
 **In parole semplici.** Nicola ha chiesto di cercare i difetti nuovi del sito, su tutti i 12 temi.
-Si parte solo con un pezzo di prova: il ricontrollo di 13 voci (S01) e due sessioni che cercano (S02, S03).
+Si parte solo con un pezzo di prova. S01 ricontrolla 13 voci. S02 e S03 cercano difetti nuovi.
 Si guarda quanto costa davvero e cosa trova, poi si decide se andare avanti.
 **Cosa cambia per te.** Il pezzo di prova costa circa 63 $ (da 32 a 80 $), con un tetto di 120 $.
 **Cosa devi fare.** Niente prima della fine dell'onda 1: alla FERMATA 2 decidi «via la seconda» oppure no.
@@ -45,18 +45,22 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 
 ## Stato adesso
 - 23:50 F0 fatto dall'AD: `prepara` e `preventivo` verdi. Schede e controlli li fa la regia.
-- 23:38 regia session_01R8112LAjG5haaZNvdizDgE (ramo radiografia-tutto-2026-12-02), quota `allowed`, niente overage.
-  Schede scritte (18), `copertura-prima` e `segnaposti` verdi (serviva `collega-marketplace.mjs`: la copia mancava).
+- 23:38 la regia è partita. Id: session_01R8112LAjG5haaZNvdizDgE. Ramo: radiografia-tutto-2026-12-02.
+  Quota `allowed`, niente overage.
+- Le schede delle 18 sessioni sono scritte. I due controlli `copertura-prima` e `segnaposti` sono verdi.
+  Per il primo serviva la copia del sito, che mancava: l'ha portata `collega-marketplace.mjs`.
 - SHA_REGISTA = b3642f9b6fef3d21a9b265052653c10b47ca9648.
-- 23:39 aperte S01, S02, S03 senza ultracode (id in `sessioni.json`). Sorveglianza muta accesa.
-- PR in bozza: non verificata da qui (`gh api` negato alla regia); la apre o la controlla l'AD.
+- 23:39 aperte S01, S02 e S03, senza ultracode. Gli id stanno in `sessioni.json`. Sorveglianza muta accesa.
+- 23:41 primo push di S03. S01 e S02 al lavoro, nessun rosso.
+- La PR in bozza non l'ho controllata: alla regia `gh api` è negato. La apre o la controlla l'AD.
 
 ## Il prossimo passo (la regia)
-Fatti 1-4 (id, schede, controlli, aperture). Restano:
+I passi da 1 a 4 sono fatti: id, schede, controlli, aperture. Restano questi.
 1. Attesa in sottofondo: `node cervello/radiografia-sessioni.mjs sorveglia --cartella consegne/radiografia/2026-12-02-tutto --onda 1 --attendi`
    (esce 1 = segnale nuovo: rilancia senza `--attendi`, correggi con send_message, annota in `rossi-noti.txt`;
    esce 4 = battito: scrivi `stato-sessioni.json` con `cost_usd` delle figlie). Tetto onda 1: 120 $.
-2. A fine onda: referti con `git checkout origin/<ramo>-sNN -- consegne/radiografia/2026-12-02-tutto/referti/SNN.json`,
-   poi `doppioni`, commit e push, archivia le figlie verdi.
+2. A fine onda si prendono i referti dai rami delle sessioni. Il comando, per ogni sessione:
+   `git checkout origin/<ramo>-sNN -- $C/referti/SNN.json`, dove `$C` è la cartella di questo quaderno.
+   Poi `doppioni`, commit e push. Le figlie finite e verdi si archiviano.
 3. FERMATA 2 all'AD (session_01R8112L31fJmucFZHCncKHk) con send_message, col costo vero contro la soglia qui sopra.
    Non si apre l'onda 2 senza il «via la seconda» di Nicola.
