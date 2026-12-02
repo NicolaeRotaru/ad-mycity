@@ -34,6 +34,9 @@ Ne hanno chiuse 17, per esempio il tasto «Bonifico fatto», che oggi funziona. 
 - Il CF è session_01R8112Lh8MVXWWFCqdV6Gtm, ramo `-cf`, partito da `ad5a964`.
 - La regia seconda è session_01R8112L7pP9CbEtyRwH7zDu. Il costo dell'AD, sommando le sue regie, è 3,87 $.
 - 22:11 la regia seconda manda il suo id al CF. `conti` è ancora verde. Si aspetta l'esito del CF, poi il passo 2.
+- 22:24 il CF finisce: conti e copertura verdi, le 3 chiusure gravi confermate, 19 voci da riservare. Costo 10,3 $.
+- 23:03 F2 fatto: misura, `applica` (17 chiuse su 175, aperte da 304 a 287), referto, memoria, esito. Ramo spinto.
+- Resta all'AD: la richiesta di unione fuori bozza (da qui `gh api` è negato) e le 29 falle a Nicola.
 
 ## Le scelte di Nicola
 - 14:26 «Fai partire la radiografia completa». Letta come: sito, prima il ricontrollo, poi il profilo `tutto`.
