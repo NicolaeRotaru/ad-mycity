@@ -62,13 +62,13 @@
     },
     {
       "dove": "referti/S01b.json",
-      "campo": "rls-database «la regola di cancellazione del venditore lascia cancellare…» · prova, esito_prova",
-      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+      "campo": "rls-database «Falla di sicurezza R324 da chiudere…» · prova, esito_prova",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati): resa riservata su firma di Nicola del 2/12 23:59"
     },
     {
       "dove": "referti/S01b.json",
-      "campo": "api-backend «chi ha il link può esaurire i tentativi…» · esito_prova, nota",
-      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+      "campo": "api-backend «Falla di sicurezza R325 da chiudere…» · esito_prova, nota",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati): resa riservata su firma di Nicola del 2/12 23:59"
     },
     {
       "dove": "referti/S01.json",
@@ -87,8 +87,8 @@
     },
     {
       "dove": "referti/S01c.json",
-      "campo": "pagamenti-stripe «una sponsorizzazione o un abbonamento rimborsati o contestati…» · esito_prova, nota",
-      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+      "campo": "pagamenti-stripe «Falla di sicurezza R326 da chiudere…» · esito_prova, nota",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati): resa riservata su firma di Nicola del 2/12 23:59"
     },
     {
       "dove": "referti/S01.json",
@@ -97,8 +97,8 @@
     },
     {
       "dove": "referti/S01c.json",
-      "campo": "pagamenti-stripe «sui buoni regalo la contestazione va in una…» · esito_prova",
-      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+      "campo": "pagamenti-stripe «Falla di sicurezza R327 da chiudere…» · esito_prova",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati): resa riservata su firma di Nicola del 2/12 23:59"
     },
     {
       "dove": "referti/S01.json",
@@ -108,12 +108,12 @@
     {
       "dove": "referti/S01b.json",
       "campo": "qa-flussi «rilanciando la migrazione 424 la validazione non si…» · esito_prova",
-      "cosa": "nomina una rotta, una tabella o una funzione vicina a una voce con falla: true; nel dubbio, da guardare prima di applica"
+      "cosa": "campi riscritti in modo neutro su firma di Nicola del 2/12 23:59"
     },
     {
       "dove": "referti/S01.json",
       "campo": "api-backend «un alimento gia' in vendita senza allergeni non…» · prova, nota",
-      "cosa": "nomina una rotta, una tabella o una funzione vicina a una voce con falla: true; nel dubbio, da guardare prima di applica"
+      "cosa": "campi riscritti in modo neutro su firma di Nicola del 2/12 23:59"
     },
     {
       "dove": "referti/S01c.json",
@@ -170,14 +170,14 @@
     "qa-flussi|privacy: una classifica degli inviti mostra dati personali oltre il necessario (inviti spenti al lancio)",
     "architettura|se manca la posizione del negozio o dell'indirizzo, il confine dei 10 km non scatta: l'ordine passa a qualunque distanza",
     "qa-flussi|due veloci pagate con la carta nello stesso momento con un fattorino solo passano tutte e due",
-    "rls-database|la regola di cancellazione del venditore lascia cancellare dal browser un prodotto mai venduto, senza riga in audit_logs",
-    "api-backend|chi ha il link può esaurire i tentativi e bloccare per un giorno il titolare vero",
+    "rls-database|falla di sicurezza r324 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+    "api-backend|falla di sicurezza r325 da chiudere (api): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
     "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
     "privacy-legale|in vendita ci sono 7 alimenti su 9 senza allergeni né ingredienti, e la migrazione nuova li lascia comprabili",
     "pagamenti-stripe|se la banca rifiuta un rimborso, il negozio viene pagato di nuovo anche se la merce gli è già tornata",
-    "pagamenti-stripe|una sponsorizzazione o un abbonamento rimborsati o contestati in banca restano attivi",
+    "pagamenti-stripe|falla di sicurezza r326 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
     "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
-    "pagamenti-stripe|sui buoni regalo la contestazione va in una sola direzione: una richiesta di informazioni della banca annulla il buono, e se mycity vince non torna"
+    "pagamenti-stripe|falla di sicurezza r327 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa"
   ],
   "da_riservare_nota": "sono voci con falla: false: applica non le conta. Prima di applica la regia le porta a falla: true (prova, esito_prova, nota e verificato_da a «(nel referto privato)»), oppure le porta a Nicola voce per voce. Comprende le due voci di soldi di S01b",
   "buchi": [

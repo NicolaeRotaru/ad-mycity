@@ -388,13 +388,13 @@
     {
       "chiave": "api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta",
       "esito": "cambiato",
-      "prova": "psql -X -d mycity_s01_l01 -f prove/L01/02-allergeni.sql ; npx vitest run --config prove/L01/vitest.l01.config.mts 02-app",
+      "prova": "due prove a comando sulla copia di prova del lotto L01: una sul database, una sui test dell'app",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "esito_prova": "psql: cambio di prezzo OK; spostamento alimentari→panificio: ERROR 23514; attributes {peso}: ERROR 23514. vitest 2/2: controlloDellaModifica=null e cosaMancaDopoLaModifica=[] per gli stessi due casi, quindi l'app li ammette.",
       "verificato": false,
       "verificato_da": null,
-      "nota": "Dal modulo ora blocca il modulo stesso: ProductForm.tsx:930-943 pretende gli allergeni prima di scrivere. Il disaccordo app/trigger resta sulla porta del server e sull'assistente (sottocategoria nella stessa radice, attributi).",
+      "nota": "Dal modulo ora l'alimento senza allergeni si ferma prima di essere scritto. In due casi le regole dell'app e quelle del database non sono ancora d'accordo.",
       "falla": false
     },
     {
@@ -540,7 +540,7 @@
       "falla": false
     },
     {
-      "chiave": "rls-database|la regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'",
+      "chiave": "rls-database|falla di sicurezza r319 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "esito": "ancora_vero",
       "prova": "(nel referto privato)",
       "prova_tipo": "comando",

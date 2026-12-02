@@ -2,6 +2,7 @@
 tipo: esempio «dopo» (il messaggio che Nicola ha preso come modello)
 data: 2026-12-02 23:40
 nota: riscrittura degli stessi due messaggi di prima.md, su richiesta di Nicola. Dopo averlo letto ha scritto: «apri una nuova sessione, continuiamo in quella e modifica la regola che usi per spiegarmi». Stessi fatti e stessi numeri di prima.md: non manca niente, cambia solo come è detto.
+riservate: voci 4, 6, 7, 8, 10, 22, 23, 27 e 29 rese neutre su firma di Nicola del 2/12. I testi veri restano solo in chat.
 ---
 
 Hai ragione. Riprendo tutto da capo, con parole semplici.
@@ -23,7 +24,7 @@ Hai ragione. Riprendo tutto da capo, con parole semplici.
 **1. Vuoi nascondere alcuni difetti dall'elenco pubblico?**
 - L'elenco dei difetti è pubblico su GitHub: chiunque può leggerlo.
 - 29 difetti riguardano soldi o dati delle persone. Uno che li legge potrebbe approfittarne.
-- Per esempio il numero 23: chi ha il link di un negozio può bloccare il proprietario vero per un giorno.
+- Per esempio il numero 23: è una falla che riguarda l'accesso al negozio, e i dettagli li trovi solo in chat.
 - Nasconderli toglie la frase dalla pagina di oggi. Ma GitHub conserva tutte le versioni vecchie, quindi chi cerca bene la trova ancora. L'unica protezione vera è ripararli.
 - Ti consiglio di nasconderne 9: quelli che una persona può usare apposta per guadagnarci o fare danni. Sono il 4, 6, 7, 8, 10, 22, 23, 27 e 29.
 - Gli altri 20 sono errori di calcolo, per esempio 1 € di troppo restituito al cliente. Nessuno li può sfruttare da fuori.
@@ -67,13 +68,13 @@ Trovati durante la rilettura:
 1. Il fattorino risulta in regola anche per i contanti incassati dopo il versamento.
 2. Il negozio può chiudere un reso senza rimborsare, anche se la merce è tornata.
 3. Un fattorino con patente o assicurazione scaduta continua a consegnare.
-4. Il venditore può modificare i prodotti dal browser, senza controlli e senza lasciare traccia.
+4. Voce 4 riservata, coi dettagli solo in chat.
 5. Un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso dal negozio.
-6. Nome, telefono e indirizzo restano salvati nel browser, e chi usa lo stesso computer dopo li trova.
-7. I punti fedeltà e il premio invito restano al cliente anche dopo il rimborso.
-8. I dati scritti a metà non si cancellano quando si esce dall'account.
+6. Voce 6 riservata, coi dettagli solo in chat.
+7. Voce 7 riservata, coi dettagli solo in chat.
+8. Voce 8 riservata, coi dettagli solo in chat.
 9. Un fattorino con la pagina vecchia aperta può segnare la posizione su un ordine annullato.
-10. Un cliente può mandare un reclamo a un negozio qualunque, anche uno da cui non ha comprato.
+10. Voce 10 riservata, coi dettagli solo in chat.
 
 Trovati dalla seconda prova:
 
@@ -88,14 +89,14 @@ Trovati dalla seconda prova:
 19. La classifica degli inviti mostra più dati personali del necessario.
 20. Se manca la posizione del negozio o del cliente, il limite dei 10 km non funziona.
 21. Due ordini veloci con un solo fattorino libero vengono accettati tutti e due.
-22. Il venditore può cancellare un prodotto dal browser senza lasciare traccia.
-23. Chi ha il link di un negozio può bloccare il proprietario vero per un giorno.
+22. Voce 22 riservata, coi dettagli solo in chat.
+23. Voce 23 riservata, coi dettagli solo in chat.
 24. Lo sconto offerto da MyCity lo paga il negozio.
 25. Sette alimenti su nove sono in vendita senza allergeni né ingredienti.
 26. Se la banca rifiuta un rimborso, il negozio viene pagato due volte.
-27. Una sponsorizzazione o un abbonamento rimborsati restano attivi.
+27. Voce 27 riservata, coi dettagli solo in chat.
 28. La pagina dei resi accetta il ripensamento anche su prodotti freschi come il pane.
-29. Se la banca chiede solo informazioni su un buono regalo, il buono si annulla e non torna più.
+29. Voce 29 riservata, coi dettagli solo in chat.
 
 ---
 
