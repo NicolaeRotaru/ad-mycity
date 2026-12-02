@@ -1,8 +1,8 @@
 {
   "sessione": "S03",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 00:01",
-  "finita": false,
+  "aggiornato": "2026-12-03 00:13",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -341,8 +341,8 @@
       "prova_eseguita": true,
       "esito_prova": "ROSSA, 3 test su 3: carta — rimborso 11,50 € uscito, HELD, stornato 0, nessun avviso; contanti — stornato 0 e avviso «9,00 € già tolti da Da versare»; credito — segno wallet scritto, stornato 0, il nuovo tentativo non toglie niente. refundOrder vero, guasto iniettato su una sola scrittura (codice 57014).",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata due volte sul commit 81ae0ca, 3 rossi su 3 col refundOrder vero e un solo guasto; nessun giro recupera la quota; grave regge sul lato basso; non riparato su main",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -357,14 +357,31 @@
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
-  "domande_per_nicola": [],
+  "domande_per_nicola": [
+    "Il canone da 50 euro al mese della sola vetrina vale ancora per qualcuno (per esempio un negozio entrato prima del 02/12)? Se no, la cassa da 50 euro va ritirata prima di accendere le sponsorizzate; se sì, va scritto nel registro dei fatti."
+  ],
   "conto": {
     "agenti": 8,
     "permesso_regista": null,
-    "usd": null,
+    "usd": 26.18,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": "parziale"
+    "token_sessione": {
+      "turni": 42,
+      "input": 86,
+      "scritti_cache": 198618,
+      "letti_cache": 8574655,
+      "uscita": 53900,
+      "entrata_totale": 8773359
+    },
+    "token_subagenti": {
+      "agenti": 8,
+      "turni": 331,
+      "input": 662,
+      "scritti_cache": 1252152,
+      "letti_cache": 47854086,
+      "uscita": 299637,
+      "entrata_totale": 49106900
+    },
+    "nota": "8 subagenti qa: 4 cercatori (L01, L02, L03, L02b per le righe di payout.ts che L02 non aveva coperto) e 4 verificatori. usd = cost_usd di get_session a fine lavoro, che sembra comprendere anche i subagenti (letti dalla cache 56,5 milioni contro 8,6 della sessione più 47,9 dei subagenti)."
   }
 }
