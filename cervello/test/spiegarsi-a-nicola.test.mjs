@@ -168,3 +168,11 @@ test("il punto in cima vale come riassunto; un punto sepolto in fondo no", () =>
   assert.ok(tipi(sepolto).includes("manca-riassunto"));
   assert.ok(rigaDelPunto(sepolto.split("\n")).inizio > 3);
 });
+
+test("sotto «**Dettagli tecnici**» in grassetto le misure nuove tacciono: lì si scrive per chi esegue", () => {
+  const fitta = "- Ramo uno, commit due. Cartella tre. Regista quattro. Sito cinque, preventivo sei. Onda sette, tetto otto.";
+  const t = messaggio({ dopoIlPunto: ["", "**Dettagli tecnici**", fitta] });
+  assert.ok(!tipi(t).includes("voce-troppo-piena"), "i dettagli non sono la spiegazione");
+  const sopra = messaggio({ fatto: [fitta.replace(/uno|due|tre|quattro|cinque|sei|sette|otto/g, "pronto da guardare")] });
+  assert.ok(tipi(sopra).includes("voce-troppo-piena"), "sopra la riga la stessa voce resta un muro");
+});

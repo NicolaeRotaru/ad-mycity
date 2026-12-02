@@ -726,6 +726,16 @@ const TITOLO_MD = /^\s{0,3}#{1,6}\s/;
 /** L'etichetta in grassetto con cui si apre una voce: «**Fatto.**», «- **Le 29 voci.**», «**1. Vuoi…?**». */
 const APERTURA_IN_GRASSETTO = /^\s*(?:[-*+]\s+|\d{1,3}[.)]\s+)?\*\*([^*\n]+)\*\*/;
 
+/**
+ * Le righe prima di «**Dettagli tecnici**» scritto in grassetto, che è la forma di `CLAUDE.md`.
+ * `parteDiNicola` taglia solo sul titolo con «#»: per le misure qui sotto la riga in grassetto vale
+ * uguale, perché i dettagli sono scritti per chi esegue e lì un elenco fitto è al suo posto. PURA.
+ */
+export function primaDeiDettagli(righe = []) {
+  const i = righe.findIndex((r) => /^\s*\*\*\s*dettagl\w*\s+tecnic\w*\s*\*\*\s*:?\s*$/i.test(r));
+  return i === -1 ? righe : righe.slice(0, i);
+}
+
 /** Dove sta «Il punto adesso»: { inizio, fine } sulle righe (fine esclusa), oppure null. PURA. */
 export function rigaDelPunto(righe = []) {
   const inizio = righe.findIndex((r) => /^\s{0,3}#{1,4}\s*il punto adesso\b/i.test(r));
@@ -1141,7 +1151,8 @@ export function misura(testo, { noteAGlossario = null, testoGlossario = null, pr
 
   // ③-quinquies SPIEGARSI A NICOLA (Regola 3-quater, 2/12): solo sui messaggi col punto.
   if (conPunto) {
-    for (const d of decisioniSenzaRisposta(righeNicola)) {
+    const righeSpiegazione = primaDeiDettagli(righeNicola);
+    for (const d of decisioniSenzaRisposta(righeSpiegazione)) {
       problemi.push({
         riga: d.riga,
         tipo: "decisione-senza-risposta",
@@ -1150,7 +1161,7 @@ export function misura(testo, { noteAGlossario = null, testoGlossario = null, pr
         dico: "ogni scelta è una domanda numerata in grassetto col «?», con cos'è, un esempio, il consiglio col perché e la risposta esatta da scrivere",
       });
     }
-    for (const v of vociTroppoPiene(righeNicola)) {
+    for (const v of vociTroppoPiene(righeSpiegazione)) {
       problemi.push({
         riga: v.riga,
         tipo: "voce-troppo-piena",
@@ -1159,7 +1170,7 @@ export function misura(testo, { noteAGlossario = null, testoGlossario = null, pr
         dico: "una riga, un fatto: spezzala in un elenco, una frase corta per voce",
       });
     }
-    for (const e of sbagliNonDetti(righeNicola)) {
+    for (const e of sbagliNonDetti(righeSpiegazione)) {
       problemi.push({
         riga: e.riga,
         tipo: "sbaglio-non-detto",
@@ -1168,7 +1179,7 @@ export function misura(testo, { noteAGlossario = null, testoGlossario = null, pr
         dico: "hai superato quello che avevi detto: scrivi «ho sbagliato la stima» e perché",
       });
     }
-    for (const w of paroleDiCasa(righeNicola)) {
+    for (const w of paroleDiCasa(righeSpiegazione)) {
       avvisi.push({ riga: w.riga, dico: `«${w.parola}» è una parola di casa: spiegala la prima volta, o di' la cosa con parole di tutti i giorni` });
     }
   }
