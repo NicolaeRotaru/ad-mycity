@@ -40,7 +40,7 @@ Esempio: giovedì 3 dicembre alle 18:30 MyCity apre col reel «Una città resta 
 
 **Cosa devi fare tu.** Guardare i pezzi e rispondere «ok 282», oppure dirmi la data dei pezzi da cambiare. Per gli adesivi delle storie (sondaggi, quiz, link) nel file di ogni storia c'è scritto quale mettere dall'app.
 
-**Cosa non ho verificato.** Gli sfondi sono disegni finché non c'è la chiave delle foto (card #280). La musica non l'ho ascoltata: da qui non sento l'audio, ho misurato solo il volume.
+**Cosa non ho verificato.** La musica non l'ho ascoltata: da qui non sento l'audio, ho misurato solo il volume. Le foto sono fatte con l'AI e portano la scritta «Foto creata con l'AI»: all'uscita va accesa anche l'etichetta della piattaforma. Il collaudo indipendente ha fermato 10 pezzi su 56, e sono stati corretti tutti (`consegne/social/collaudo-settimana-1.md`). Resta una sola scelta tua: cosa include ogni abbonamento di SDG, nel carosello del 5 dicembre. Finché non lo confermi, il testo resta senza quantità.
 
 Cosa cambia: dal 3 dicembre MyCity e SDG pubblicano ogni giorno un reel o un carosello e tre storie, su Instagram, Facebook e TikTok, senza spendere in pubblicità.
 Se va bene: preparo la seconda settimana (10-16 dicembre) con le foto realistiche, se la chiave c'è.
@@ -64,7 +64,9 @@ Se va bene: segno il sì con data e ora; se dice no o non risponde entro il 9 di
 
 ---
 
-### 🔴 #280 — Metti la chiave dell'AI Gateway per le foto realistiche dei social · ⏳ accodata 2026-12-02 20:10 · @ai-designer
+### 🔴 #280 — Metti la chiave dell'AI Gateway per le foto realistiche dei social · ⏳ accodata 2026-12-02 20:10 · ✅ FATTO 2026-12-02 20:30 · @ai-designer
+
+**Stato:** ✅ FATTO. Nicola ha salvato la chiave dal modulo sicuro verso le 20:30. Funziona col credito gratuito di Vercel (5 $): non servono i modelli a pagamento. Le 65 foto della prima settimana sono costate 1,60 $; la seconda settimana ne chiede 61, circa 1,40 $. Se il credito finisce prima della fine del mese, comprarne altro è una scelta di Nicola.
 
 **In parole semplici.** Hai chiesto che buona parte dei contenuti abbia una foto realistica di sfondo. Le foto le fa l'AI Gateway di Vercel, sullo stesso account del sito. I calendari hanno già 247 descrizioni pronte: 116 per MyCity e 131 per SDG. Senza la chiave gli sfondi restano disegni.
 
