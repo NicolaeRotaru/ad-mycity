@@ -5,3 +5,4 @@ ramo S01c ccr-318f2b74-kzl42w-s01c
 finita S01c
 finita S01b
 spesa oltre il 70% del preventivo atteso
+finita S01
