@@ -10,6 +10,11 @@
       "perche": null
     },
     {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
       "id": "L03",
       "esito": "fatto",
       "perche": null
@@ -54,6 +59,9 @@
       "lib/stripe/webhook/comune.ts",
       "lib/stripe/webhook/contestazione-buoni.ts",
       "lib/stripe/webhook/servizi.ts",
+      "migrations/412_il_libro_dei_rimborsi_ha_una_chiave_per_prenotazione.sql",
+      "tests/unit/aiuti/finto-database-dei-rimborsi.ts",
+      "tests/unit/onda3-r03-007-rimborso-dopo-il-bonifico-segnato-fatto.test.ts",
       "lib/stripe/webhook/contestazione-parziale-vinta.ts",
       "lib/stripe/webhook/contestazione-prima-dell-ordine.ts",
       "lib/stripe/webhook/dispute-storni.ts",
@@ -112,6 +120,46 @@
       },
       {
         "file": "lib/stripe/payout.ts",
+        "righe": "1100-1440"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1695-3523"
+      },
+      {
+        "file": "lib/rimborsi/regole-del-rimborso.ts",
+        "righe": "142-238"
+      },
+      {
+        "file": "lib/rimborsi/bonifici-da-fare.ts",
+        "righe": "156-230"
+      },
+      {
+        "file": "app/api/returns/[id]/avanza/route.ts",
+        "righe": "240-500"
+      },
+      {
+        "file": "app/api/returns/[id]/decide/route.ts",
+        "righe": "255-330"
+      },
+      {
+        "file": "app/api/admin/disputes/[id]/resolve/route.ts",
+        "righe": "300-335"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "195-260"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "360-420"
+      },
+      {
+        "file": "tests/unit/rimborso-carta-non-lo-paga-mycity.test.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
         "righe": "320-360"
       },
       {
@@ -155,6 +203,11 @@
         "esito": "rossa: 2700 invece di 1800"
       },
       {
+        "file": "lib/stripe/payout.ts",
+        "comando": "npx vitest run tests/unit/S03-L02b-1.test.ts (copia dallo scratchpad, poi tolta)",
+        "esito": "3 rossi su 3"
+      },
+      {
         "file": "lib/stripe/webhook/dispute.ts",
         "comando": "npx vitest run tests/unit/S03-L03-1.test.ts (copia dallo scratchpad, poi tolta)",
         "esito": "2 rossi su 2"
@@ -180,6 +233,14 @@
       {
         "cosa": "il comportamento vero di Stripe (portale clienti, tempi reali dei rimborsi respinti)",
         "perche": "Stripe è chiuso a chiave per le sessioni"
+      },
+      {
+        "cosa": "app/api/cron/release-payouts/route.ts e lib/stripe/webhook/rimborsi-da-fuori.ts: lette a grep solo sui filtri del bonifico",
+        "perche": "servivano solo a capire a valle del difetto"
+      },
+      {
+        "cosa": "il giro dei bonifici eseguito davvero (netto meno stornato)",
+        "perche": "letto nel codice e nella migrazione 916, non eseguito"
       },
       {
         "cosa": "le migrazioni davvero applicate in produzione e il comportamento reale di PostgREST",
@@ -263,6 +324,28 @@
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
+    },
+    {
+      "id": "S03-004",
+      "trovato_da": "L02",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Se dopo un rimborso parziale non si riesce a scrivere la quota del negozio, il negozio viene pagato per intero e nessuno lo sa; sui contanti l'avviso a Nicola dice pure che la quota è già tolta",
+      "severita": "grave",
+      "file": "lib/stripe/payout.ts:3249-3258 · lib/stripe/payout.ts:3287-3294 · lib/stripe/payout.ts:3301-3312 · lib/stripe/payout.ts:1784-1788 · lib/stripe/payout.ts:1799-1803 · lib/stripe/payout.ts:1824-1825",
+      "descrizione": "Rimborso parziale su un ordine col bonifico al negozio non ancora partito (HELD, o PAID_MANUALLY sui contanti): prima i soldi escono al cliente, poi refundOrder chiama addebitaQuotaVenditoreSeNonPagato per togliere la quota del negozio dal bonifico futuro (seller_payout_reversed_cents). Se quella scrittura cade (errore del database 1784-1788, rilettura caduta 1799-1803, ordine che cambia a ogni tentativo 1824-1825) la funzione restituisce `fermo` ({cents: 0}) e scrive solo una riga nel log: identico a «niente da togliere». La coda di refundOrder (3252-3258) non distingue i due casi: niente REVERSAL_FAILED, niente avviso agli amministratori. Aggravanti: sui contanti l'avviso si sceglie sullo stato letto all'inizio (3287-3290) e dice «X € già tolti da Da versare… versa quello che c'è scritto», che è falso; sul rimborso solo in credito il segno wallet:<chiave> si scrive anche con la quota caduta (3301-3312), e un nuovo tentativo esce subito senza togliere la quota. A valle release-payouts versa netto − stornato sugli HELD a carta, e segna_bonifico_fatto (migrazione 916) fa lo stesso sui contanti.",
+      "impatto": "Ordine in contanti di Pane Quotidiano da 23,00 €, al negozio 18,00 €, rimessa confermata. Mercoledì un reso parziale rimborsa 11,50 € e la quota del negozio è 9,00 €; il database va in timeout una volta proprio su quella scrittura. A Nicola arriva «9,00 € già tolti da Da versare», lunedì la pagina dei bonifici gli dice di versare 18,00 € e lui li versa: MyCity perde 9,00 €. Con la carta il giro dei bonifici versa 18,00 € invece di 9,00 €, senza avviso. Basta un solo guasto passeggero.",
+      "fix": "addebitaQuotaVenditoreSeNonPagato restituisca un esito distinto quando non riesce a scrivere; in refundOrder quell'esito diventi un lavoro dichiarato come lo storno caduto (avviso agli amministratori una volta sola, o bonifico fermo finché la quota non è scritta); l'avviso «già tolti» si scelga dallo stato alla scrittura, mai da quello letto all'inizio; il segno wallet:<chiave> non si scriva se la quota è caduta.",
+      "causa_radice": "Il ritorno `fermo` vuol dire due cose diverse, «niente da togliere» e «non sono riuscito a toglierla», e la coda di refundOrder tratta sempre il primo caso; le protezioni per «i soldi sono già usciti» coprono solo lo storno su Stripe del bonifico già partito, non la quota da togliere dal bonifico futuro.",
+      "prova": "cp /tmp/claude-0/-home-user-ad-mycity/698c726f-1737-5c23-86f3-1e685511ccf7/scratchpad/prove/S03-L02b-1.test.ts /home/user/ad-mycity/marketplace/tests/unit/ && cd /home/user/ad-mycity/marketplace && npx vitest run tests/unit/S03-L02b-1.test.ts; rm -f /home/user/ad-mycity/marketplace/tests/unit/S03-L02b-1.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSA, 3 test su 3: carta — rimborso 11,50 € uscito, HELD, stornato 0, nessun avviso; contanti — stornato 0 e avviso «9,00 € già tolti da Da versare»; credito — segno wallet scritto, stornato 0, il nuovo tentativo non toglie niente. refundOrder vero, guasto iniettato su una sola scrittura (codice 57014).",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
     }
   ],
   "scartati": [
@@ -276,7 +359,7 @@
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 7,
+    "agenti": 8,
     "permesso_regista": null,
     "usd": null,
     "usd_perche": null,
