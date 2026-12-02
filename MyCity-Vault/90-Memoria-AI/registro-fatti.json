@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-01 21:41",
+  "aggiornato": "2026-12-02 20:03",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -2415,6 +2415,16 @@
       "valore": "Nicola non vuole più ricevere niente su Telegram: tutti gli avvisi, i briefing, le schede, le bozze e le approvazioni devono arrivargli sul sito (Nicola, 1/12/2026 21:40, parole sue: «mi dà fastidio dover aprire Telegram ed è un casino»). Il sito non è ancora scelto in modo definitivo: per ora sarà MyCity, su cui si lavora ancora per un po'. Non è ancora costruito: finché la pagina sul sito non c'è, i flussi n8n restano come sono. Ogni flusso o funzione NUOVA che deve avvisare Nicola si progetta per il sito, non per Telegram.",
       "fonte": "Nicola in chat all'AD, 2026-12-01 21:40",
       "aggiornato": "2026-12-01 21:41",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "social.ritmo",
+      "nome": "Il ritmo dei social di MyCity e SDG",
+      "valore": "I social di MyCity e di SDG (Nicola, 2/12/2026): ogni giorno, per ogni marchio, 2-3 storie e un contenuto nel feed (reel, carosello o post; i reel sono i preferiti), pubblicati su Instagram, Facebook e TikTok. Nessuna campagna a pagamento: solo crescita organica, il massimo della gente raggiunta a Piacenza. Le foto e i video si fanno con l'AI finché non ci sono quelli veri; buona parte dei contenuti deve avere una foto realistica di sfondo, con l'etichetta AI. Pubblicare resta una firma di Nicola.",
+      "fonte": "Nicola in chat il 2/12/2026, pomeriggio e sera",
+      "aggiornato": "2026-12-02 20:03",
       "storia": [],
       "caccia": [],
       "esenzioni": []

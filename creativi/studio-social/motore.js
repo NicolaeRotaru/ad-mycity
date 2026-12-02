@@ -1,0 +1,430 @@
+// Il motore dei contenuti: da una voce del calendario (consegne/social/<marchio>/calendario-30-giorni.json)
+// costruisce la pagina e la anima. Lo usa rendi.mjs con Playwright:
+//   window.prepara(voce, {formato, indice, schermate, foto})  → { durata, larghezza, altezza }
+//   window.render(t)                                         → disegna l'istante t (secondi)
+// Formati: 'reel' (1080×1920, scene in sequenza), 'storia' (1080×1920, 6 s), 'slide' (1080×1350, ferma).
+(function () {
+  const ease = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+  const easeIO = (x) => { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const back = (x) => { x = Math.max(0, Math.min(1, x)); const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  const MC = window.ILLUSTRAZIONI_MYCITY, SG = window.GRAFICHE_SDG;
+  const MARCHI = {
+    mycity: {
+      display: 'Fraunces', peso: 800, testo: 'Inter', mono: 'Inter', track: '-0.02em',
+      evidenzia: /^(gratis|gratuit\w*|3\s?€|turno|piacenz\w*|piacentin\w*|vicin\w*|botteg\w*|negozi\w*|natale|lucia|2027|tuoi|casa|città)$/i,
+      fondi: [
+        { bg: '#C0492C', fg: '#FBF7F0', acc: '#F4BC53', liste: '#A03B25' },
+        { bg: '#2C2A28', fg: '#FBF7F0', acc: '#E8A33D', liste: '#3b3734' },
+        { bg: '#E8A33D', fg: '#2C2A28', acc: '#A03B25', liste: '#d9932e' },
+        { bg: '#FBF7F0', fg: '#2C2A28', acc: '#C0492C', liste: '#efe6d8' },
+      ],
+      scheda: { bg: '#FBF7F0', fg: '#2C2A28', acc: '#C0492C', muto: '#7a6f66' },
+      firma: (h = 40, col = '#C0492C', acc = '#E8A33D') => `<span style="font:800 ${h}px Fraunces;letter-spacing:-0.02em;color:${col}"><span style="color:${acc}">My</span>City</span>`,
+      piede: 'mycity-marketplace.com',
+      motivo: (col) => `<div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg, ${col} 0 6px, transparent 6px 30px);opacity:.10"></div>`,
+    },
+    sdg: {
+      display: 'Bricolage Grotesque', peso: 800, testo: 'Inter', mono: 'JetBrains Mono', track: '-0.035em',
+      evidenzia: /^(diagnosi|gratis|gratuit\w*|client\w*|google|recension\w*|orari|metà|tempo|attività|online|foto|dm)$/i,
+      fondi: [
+        { bg: '#0b0b0d', fg: '#f3f0ea', acc: '#d2ff3a', liste: '#1c1c22' },
+        { bg: '#d2ff3a', fg: '#0b0b0d', acc: '#8b6cff', liste: '#c3f02b' },
+        { bg: '#8b6cff', fg: '#0b0b0d', acc: '#f3f0ea', liste: '#7d5ef5' },
+        { bg: '#131317', fg: '#f3f0ea', acc: '#ff5a3c', liste: '#1c1c22' },
+      ],
+      scheda: { bg: 'transparent', fg: '#f3f0ea', acc: '#d2ff3a', muto: '#9a978f' },
+      firma: (h = 40, col = '#f3f0ea', acc = '#d2ff3a') => `<span style="font:800 ${h}px 'Bricolage Grotesque';letter-spacing:-0.04em;color:${col}">SDG<span style="color:${acc}">.</span></span>`,
+      piede: 'SDG Agenzia · Piacenza',
+      motivo: (col) => `<div style="position:absolute;inset:0;background-image:linear-gradient(${col} 2px,transparent 2px),linear-gradient(90deg,${col} 2px,transparent 2px);background-size:90px 90px;opacity:.10"></div>`,
+    },
+  };
+
+  // ——— Testo: parole animabili, evidenziate, adattate allo spazio ———
+  function parole(testo, M, acc, opz = {}) {
+    let n = 0;
+    return String(testo ?? '').split(/(\s+)/).map((w) => {
+      if (/^\s+$/.test(w)) return ' ';
+      const pulita = w.replace(/[«»"“”.,:;!?()]/g, '');
+      const ev = (M.evidenzia.test(pulita) && n < 2) || /^«?[A-ZÀ-Ü]{4,}»?[.,!?]?$/.test(w);
+      if (ev) n++;
+      const stile = ev ? (opz.marcatore ? `background:${acc};color:${opz.marcatoreTesto};padding:0 .12em;border-radius:.12em;` : `color:${acc};${M === MARCHI.mycity ? 'font-style:italic;' : ''}`) : '';
+      return `<span class="parola" style="${stile}">${esc(w)}</span>`;
+    }).join('');
+  }
+  function adatta(el, max, min, maxH, maxW) {
+    let lo = min, hi = max, best = min;
+    while (lo <= hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      el.style.fontSize = mid + 'px';
+      const larg = Math.min(maxW, el.clientWidth || maxW);
+      const parolaLarga = [...el.querySelectorAll('.parola')].some((p) => p.offsetWidth > larg + 2);
+      if (el.scrollHeight <= maxH && el.scrollWidth <= el.clientWidth + 2 && !parolaLarga) { best = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    el.style.fontSize = best + 'px';
+    return best;
+  }
+  function animaParole(root, tl, inizio, passo, M) {
+    root.querySelectorAll('.parola').forEach((p, k) => {
+      const x = (tl - inizio - k * passo) / 0.42;
+      const e = back(x), o = Math.max(0, Math.min(1, x * 2.2));
+      p.style.opacity = o.toFixed(3);
+      p.style.transform = M === MARCHI.sdg ? `translateY(${((1 - e) * 60).toFixed(1)}px) skewY(${((1 - ease(x)) * 6).toFixed(2)}deg)` : `translateY(${((1 - e) * 46).toFixed(1)}px)`;
+    });
+  }
+
+  // ——— Sfondi: illustrazione, grafica SDG, foto AI se esiste, schermata vera nel telefono ———
+  function descrizioneFoto(voce, idFoto) {
+    const f = (voce.foto_ai || []).find((x) => x.id === idFoto);
+    return f ? f.prompt : '';
+  }
+  function telefonoVero(src, M) {
+    const box = document.createElement('div');
+    box.style.cssText = 'position:absolute;inset:0';
+    box.innerHTML = `${M.motivo('#C0492C')}<div style="position:absolute;left:-180px;top:220px;width:820px;height:820px;border-radius:50%;background:#E8A33D;opacity:.28;filter:blur(30px)"></div>
+      <div class="tel" style="position:absolute;left:258px;top:200px;width:564px;height:1060px;border-radius:76px;background:#141210;padding:16px;box-shadow:0 50px 110px rgba(44,42,40,.35)">
+        <div style="position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#fff">
+          <img class="shot" src="${src}" style="position:absolute;left:0;top:0;width:532px">
+          <div style="position:absolute;top:14px;left:50%;transform:translateX(-50%);width:140px;height:38px;border-radius:19px;background:#141210"></div>
+          <div class="tocco" style="position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(232,163,61,.45);border:6px solid #E8A33D;opacity:0"></div>
+        </div></div>`;
+    box.style.background = '#FBF7F0';
+    return {
+      el: box,
+      update(tl) {
+        const img = box.querySelector('.shot'), h = img.naturalHeight ? (img.naturalHeight * 532) / img.naturalWidth : 2000;
+        const corsa = Math.min(Math.max(0, h - 1028), 900);
+        img.style.transform = `translateY(${(-corsa * easeIO((tl - 0.6) / 2.6)).toFixed(1)}px)`;
+        const tel = box.querySelector('.tel'); tel.style.transform = `translateY(${((1 - ease(tl / 0.6)) * 80).toFixed(1)}px) rotate(${(Math.sin(tl * 0.8) * 0.8).toFixed(2)}deg)`;
+        const tc = box.querySelector('.tocco'), k = (tl - 2.4) / 0.6;
+        tc.style.left = '240px'; tc.style.top = '560px';
+        tc.style.opacity = k > 0 && k < 1 ? (1 - k).toFixed(2) : 0; tc.style.transform = `scale(${0.6 + k * 0.8})`;
+      },
+    };
+  }
+  function fondoAnimato(voce, idFoto, testoScena, opts, M, marchio) {
+    const box = document.createElement('div');
+    box.className = 'fondo';
+    // 1) una foto AI vera, se il generatore l'ha fatta
+    if (idFoto && opts.foto && opts.foto[idFoto]) {
+      box.innerHTML = `<img src="${opts.foto[idFoto]}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`
+        + (marchio === 'mycity' ? '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,42,40,0) 45%,rgba(44,42,40,.35) 100%)"></div>' : '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.15) 0%,rgba(11,11,13,0) 30%)"></div>')
+        + `<div class="chip-ai" style="position:absolute;top:286px;right:64px;font:600 22px Inter;color:#fff;background:rgba(0,0,0,.38);padding:9px 18px;border-radius:999px;letter-spacing:.02em">Foto creata con l'AI</div>`;
+      const img = box.firstChild;
+      return { el: box, ai: true, update: (tl) => { img.style.transform = `scale(${(1.04 + tl * 0.012).toFixed(4)}) translateY(${(-tl * 4).toFixed(1)}px)`; } };
+    }
+    const prompt = descrizioneFoto(voce, idFoto), desc = (testoScena || '') + ' ' + prompt;
+    if (marchio === 'mycity') {
+      // il negozio vero e i suoi prodotti si mostrano con le pagine vere del sito
+      const vero = /pane quotidiano|kefir|pesto|hummus|pudding/i.test(testoScena || '');
+      const id = vero ? 'telefono' : MC.scegli(testoScena, prompt);
+      if (id === 'telefono' && opts.schermate) {
+        const pr = (testoScena || '').match(/kefir|pesto|hummus|pudding/i);
+        const quale = pr ? 'prodotto-' + pr[0].toLowerCase() : /pane quotidiano|bottega|vetrina|shop page|store/i.test(desc) ? 'negozio' : /\bnegozi\b|elenco|list/i.test(desc) ? 'negozi' : 'home';
+        const src = opts.schermate[quale] || opts.schermate.home;
+        if (src) return telefonoVero(src, M);
+      }
+      const fn = MC.SCENE[id === 'telefono' ? 'borsa' : id] || MC.SCENE.portici;
+      return { el: box, id, update: (tl) => { box.innerHTML = fn(tl); box.firstChild.style.transform = `scale(${(1.02 + tl * 0.01).toFixed(4)})`; box.firstChild.style.transformOrigin = '50% 40%'; } };
+    }
+    const id = SG.scegli(testoScena, prompt), fn = SG.SCENE[id] || SG.SCENE.neon;
+    return { el: box, id, update: (tl) => { box.innerHTML = fn(tl); } };
+  }
+
+  // ——— Le scene del reel ———
+  function dividiLista(testo) {
+    const v = String(testo || '').split(/\.\s+|\s+·\s+|;\s*|\s+—\s+/).map((s) => s.replace(/\.$/, '').trim()).filter(Boolean);
+    return v.length >= 2 && v.length <= 5 ? v : null;
+  }
+  function trovaNumero(testo) {
+    const m = String(testo || '').match(/(\d{1,2}:\d{2}|\d+(?:[.,]\d+)?\s?(?:€|%|km|minuti|min|anni)|\b\d{1,4}\b)/i);
+    return m ? m[1] : null;
+  }
+
+  function scenaTesto(sc, i, voce, M, marchio, opts, pal, ultima) {
+    const el = document.createElement('div');
+    el.className = 'scena';
+    el.style.background = pal.bg;
+    const lista = sc.stile === 'lista' ? dividiLista(sc.testo) : null;
+    const numero = sc.stile === 'numero' ? trovaNumero(sc.testo) : null;
+    const isCta = sc.stile === 'cta' || ultima;
+    let corpo = '';
+    if (isCta) return scenaCta(sc, voce, M, marchio);
+    if (lista) {
+      corpo = `<div class="blocco" style="position:absolute;left:96px;right:96px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:34px">
+        ${lista.map((v) => `<div class="voce" style="display:flex;align-items:center;gap:34px"><div style="flex:none;width:96px;height:96px;border-radius:${marchio === 'sdg' ? '26px' : '50%'};background:${pal.acc};display:flex;align-items:center;justify-content:center;font:800 56px Inter;color:${pal.bg}">✓</div>
+          <div class="tv" style="font:${M.peso} 78px '${M.display}';letter-spacing:${M.track};line-height:1.05;color:${pal.fg}">${parole(v, M, pal.acc)}</div></div>`).join('')}
+        ${sc.sotto ? `<div class="sotto" style="font:700 40px ${M.testo};color:${pal.acc};margin-top:20px;padding-left:130px">${esc(sc.sotto)}</div>` : ''}</div>`;
+    } else {
+      corpo = `<div class="blocco" style="position:absolute;left:90px;right:90px;top:300px;height:1240px;display:flex;flex-direction:column;justify-content:center">
+        ${numero ? `<div class="num" style="font:${M.peso} 330px '${M.display}';letter-spacing:-0.05em;line-height:.9;color:${pal.acc};margin-bottom:30px">${esc(numero)}</div>` : ''}
+        <div class="titolo" style="font-family:'${M.display}';font-weight:${M.peso};letter-spacing:${M.track};line-height:1.02;color:${pal.fg}">${parole(sc.testo, M, pal.acc, marchio === 'sdg' && i % 2 ? { marcatore: true, marcatoreTesto: pal.bg } : {})}</div>
+        ${sc.sotto ? `<div class="sotto" style="font:700 44px ${M.testo};color:${pal.acc};margin-top:38px;letter-spacing:-0.01em">${esc(sc.sotto)}</div>` : ''}</div>`;
+    }
+    el.innerHTML = M.motivo(pal.fg) + (marchio === 'mycity' ? `<div class="disco" style="position:absolute;width:900px;height:900px;border-radius:50%;left:420px;top:1180px;background:${pal.acc};opacity:.16"></div><div class="disco2" style="position:absolute;width:420px;height:420px;border-radius:50%;left:-160px;top:120px;border:28px solid ${pal.acc};opacity:.14"></div>` : '') + (marchio === 'sdg' ? `<div style="position:absolute;left:90px;top:300px;font:600 26px 'JetBrains Mono';letter-spacing:.12em;color:${pal.acc}">// ${String(i + 1).padStart(2, '0')}</div>` : '') + corpo;
+    return {
+      el,
+      misura() {
+        const t = el.querySelector('.titolo');
+        if (t) adatta(t, numero ? 120 : 150, 60, numero ? 520 : 820, 900);
+        el.querySelectorAll('.tv').forEach((x) => adatta(x, 84, 48, 260, 760));
+      },
+      update(tl) {
+        animaParole(el, tl, i === 0 ? 0 : 0.12, marchio === 'sdg' ? 0.045 : 0.06, M);
+        const d1 = el.querySelector('.disco'), d2 = el.querySelector('.disco2');
+        if (d1) d1.style.transform = `translate(${(-tl * 22).toFixed(1)}px, ${(-tl * 14).toFixed(1)}px) scale(${(0.9 + 0.1 * ease(tl / 0.8)).toFixed(3)})`;
+        if (d2) d2.style.transform = `translate(${(tl * 16).toFixed(1)}px, ${(tl * 10).toFixed(1)}px)`;
+        const n = el.querySelector('.num'); if (n) { const k = back(tl / 0.5); n.style.transform = `scale(${(0.6 + 0.4 * k).toFixed(3)})`; n.style.transformOrigin = '0 50%'; }
+        el.querySelectorAll('.voce').forEach((v, k) => { const e = ease((tl - 0.1 - k * 0.22) / 0.4); v.style.opacity = e; v.style.transform = `translateX(${((1 - e) * -80).toFixed(1)}px)`; });
+        const s = el.querySelector('.sotto'); if (s) { const e = ease((tl - 0.55) / 0.45); s.style.opacity = e; s.style.transform = `translateY(${((1 - e) * 24).toFixed(1)}px)`; }
+      },
+    };
+  }
+
+  function scenaIllustrata(sc, i, voce, M, marchio, opts) {
+    const el = document.createElement('div');
+    el.className = 'scena';
+    const f = fondoAnimato(voce, sc.foto, sc.testo, opts, M, marchio);
+    el.appendChild(f.el);
+    const box = document.createElement('div');
+    if (marchio === 'mycity') {
+      const S = M.scheda;
+      box.innerHTML = `<div class="carta" style="position:absolute;left:64px;right:64px;bottom:330px;background:${S.bg};border-radius:46px;padding:46px 54px 44px;box-shadow:0 30px 80px rgba(44,42,40,.28)">
+        ${i === 0 ? `<div style="font:800 26px Inter;letter-spacing:.2em;color:${S.acc};text-transform:uppercase;margin-bottom:18px">${esc(voce.pilastro || '')}</div>` : ''}
+        <div class="titolo" style="font-family:Fraunces;font-weight:800;letter-spacing:-0.02em;line-height:1.04;color:${S.fg}">${parole(sc.testo, M, S.acc)}</div>
+        ${sc.sotto ? `<div class="sotto" style="font:600 38px Inter;color:${S.muto};margin-top:20px">${esc(sc.sotto)}</div>` : ''}
+        </div><div style="position:absolute;left:64px;top:272px;background:#FBF7F0;border-radius:999px;padding:12px 26px;box-shadow:0 10px 30px rgba(44,42,40,.18);display:flex;align-items:center;gap:12px">${M.firma(32)}<span style="font:700 22px Inter;letter-spacing:.14em;color:#7a6f66">PIACENZA</span></div>`;
+    } else {
+      const S = M.scheda;
+      box.innerHTML = `<div style="position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(11,11,13,0) 0%,rgba(11,11,13,.92) 38%,#0b0b0d 70%)"></div>
+        <div class="carta" style="position:absolute;left:90px;right:90px;bottom:350px">
+        ${i === 0 ? `<div style="font:600 26px 'JetBrains Mono';letter-spacing:.14em;color:${S.acc};text-transform:uppercase;margin-bottom:22px">// ${esc(voce.pilastro || '')}</div>` : ''}
+        <div class="titolo" style="font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:-0.035em;line-height:1;color:${S.fg}">${parole(sc.testo, M, S.acc)}</div>
+        ${sc.sotto ? `<div class="sotto" style="font:600 38px Inter;color:${S.muto};margin-top:22px">${esc(sc.sotto)}</div>` : ''}</div>`;
+    }
+    el.appendChild(box);
+    return {
+      el,
+      misura() { adatta(el.querySelector('.titolo'), marchio === 'sdg' ? 120 : 112, 56, marchio === 'sdg' ? 440 : 450, marchio === 'sdg' ? 900 : 860); },
+      update(tl) {
+        f.update(tl);
+        const c = el.querySelector('.carta'), e = ease((tl - (i === 0 ? 0 : 0.05)) / 0.5);
+        c.style.transform = `translateY(${((1 - e) * 120).toFixed(1)}px)`; c.style.opacity = Math.min(1, e * 1.6).toFixed(3);
+        animaParole(el, tl, i === 0 ? 0 : 0.18, marchio === 'sdg' ? 0.045 : 0.055, M);
+        const s = el.querySelector('.sotto'); if (s) { const k = ease((tl - 0.6) / 0.4); s.style.opacity = k; }
+      },
+    };
+  }
+
+  function scenaCta(sc, voce, M, marchio) {
+    const el = document.createElement('div');
+    el.className = 'scena';
+    if (marchio === 'mycity') {
+      el.style.background = '#C0492C';
+      el.innerHTML = `${M.motivo('#FBF7F0')}
+        <div style="position:absolute;left:0;right:0;top:340px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 90px">
+          <img class="logo" src="assets/mycity-icona.svg" style="width:200px;height:200px;border-radius:44px;box-shadow:0 24px 60px rgba(0,0,0,.25)">
+          <div class="wm" style="margin-top:46px">${M.firma(150, '#FBF7F0', '#F4BC53')}</div>
+          <div class="titolo" style="margin-top:40px;font:800 70px Fraunces;letter-spacing:-0.02em;line-height:1.06;color:#FBF7F0">${parole(sc.testo, M, '#F4BC53')}</div>
+          ${sc.sotto ? `<div class="pill" style="margin-top:44px;background:#E8A33D;color:#2C2A28;font:800 44px Inter;padding:24px 46px;border-radius:999px">${esc(sc.sotto)}</div>` : ''}
+          ${/mycity-marketplace/.test(sc.sotto || '') ? '' : '<div class="dom" style="margin-top:60px;font:700 36px Inter;color:#FBF7F0;opacity:.9">mycity-marketplace.com</div>'}</div>`;
+    } else {
+      el.style.background = '#0b0b0d';
+      const diag = /diagnosi/i.test((sc.testo || '') + (sc.sotto || '') + (voce.cta || ''));
+      el.innerHTML = `${M.motivo('#f3f0ea')}<div style="position:absolute;width:900px;height:900px;left:90px;top:300px;border-radius:50%;background:#8b6cff;filter:blur(170px);opacity:.4"></div>
+        <div style="position:absolute;left:90px;right:90px;top:330px;display:flex;flex-direction:column;align-items:flex-start">
+          <div class="wm">${M.firma(190)}</div>
+          <div style="font:600 28px 'JetBrains Mono';letter-spacing:.16em;color:#9a978f;margin-top:6px">AGENZIA · PIACENZA</div>
+          <div class="titolo" style="margin-top:70px;font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:-0.035em;line-height:1;color:#f3f0ea">${parole(sc.testo, M, '#d2ff3a')}</div>
+          ${diag ? `<div class="pill" style="margin-top:60px;display:flex;align-items:center;gap:22px;background:#d2ff3a;color:#0b0b0d;font:800 64px 'Bricolage Grotesque';padding:26px 46px;border-radius:999px;letter-spacing:.02em"><span class="tipo"></span><span style="font:500 30px Inter">in DM</span></div>` : (sc.sotto ? `<div class="pill" style="margin-top:56px;background:#d2ff3a;color:#0b0b0d;font:800 44px Inter;padding:24px 44px;border-radius:999px">${esc(sc.sotto)}</div>` : '')}
+          ${diag && sc.sotto ? `<div class="sotto" style="margin-top:34px;font:600 40px Inter;color:#9a978f">${esc(sc.sotto)}</div>` : ''}</div>`;
+    }
+    return {
+      el,
+      misura() { adatta(el.querySelector('.titolo'), marchio === 'sdg' ? 110 : 76, 48, marchio === 'sdg' ? 460 : 330, 900); },
+      update(tl) {
+        const l = el.querySelector('.logo'); if (l) l.style.transform = `scale(${(0.5 + 0.5 * back(tl / 0.5)).toFixed(3)}) rotate(${((1 - ease(tl / 0.6)) * -12).toFixed(2)}deg)`;
+        const w = el.querySelector('.wm'), e = ease((tl - 0.1) / 0.5); w.style.opacity = e; w.style.transform = `translateY(${((1 - e) * 40).toFixed(1)}px)`;
+        animaParole(el, tl, 0.35, 0.05, M);
+        const p = el.querySelector('.pill'); if (p) { const k = back((tl - 0.9) / 0.5); p.style.transform = `scale(${Math.max(0, k).toFixed(3)})`; }
+        const tp = el.querySelector('.tipo'); if (tp) { const s = 'DIAGNOSI'; tp.textContent = s.slice(0, Math.max(0, Math.min(s.length, Math.floor((tl - 1.1) * 12)))) || ' '; }
+        const d = el.querySelector('.dom'); if (d) d.style.opacity = ease((tl - 1.2) / 0.4) * 0.9;
+        const so = el.querySelector('.sotto'); if (so) so.style.opacity = ease((tl - 1.6) / 0.4);
+      },
+    };
+  }
+
+  // ——— Il reel ———
+  let STATO = null;
+  function preparaReel(voce, opts, M, marchio) {
+    const stage = document.getElementById('stage');
+    stage.style.height = '1920px';
+    const scene = voce.scene || [];
+    let t0 = 0, paletta = 0;
+    const lista = scene.map((sc, i) => {
+      const ultima = i === scene.length - 1;
+      let s;
+      if (sc.stile === 'cta' || (ultima && !sc.foto)) s = scenaCta(sc, voce, M, marchio);
+      else if (sc.foto || (marchio === 'mycity' && /pane quotidiano|kefir|pesto|hummus|pudding/i.test(sc.testo || ''))) s = scenaIllustrata(sc, i, voce, M, marchio, opts);
+      else { const pal = M.fondi[paletta++ % M.fondi.length]; s = scenaTesto(sc, i, voce, M, marchio, opts, pal, false); }
+      const d = Math.max(1.6, Number(sc.durata) || 2.5);
+      const r = { ...s, inizio: t0, durata: d };
+      t0 += d;
+      s.el.style.zIndex = String(100 - i);
+      s.el.style.display = 'none';
+      stage.appendChild(s.el);
+      return r;
+    });
+    // misura con tutte le scene visibili una alla volta
+    lista.forEach((s) => { s.el.style.display = 'block'; s.misura && s.misura(); s.el.style.display = 'none'; });
+    STATO = { tipo: 'reel', lista, durata: t0 + 0.25, marchio, M };
+    return { durata: STATO.durata, larghezza: 1080, altezza: 1920, tagli: lista.slice(1).map((s) => s.inizio) };
+  }
+  const TR = 0.38;
+  function renderReel(t) {
+    const { lista, marchio } = STATO;
+    lista.forEach((s, i) => {
+      const fine = s.inizio + s.durata, prossima = lista[i + 1];
+      const visibile = t >= s.inizio && (t < fine + TR || i === lista.length - 1) ;
+      if (!visibile) { s.el.style.display = 'none'; return; }
+      s.el.style.display = 'block';
+      s.update(t - s.inizio);
+      // uscita: MyCity alza la saracinesca (la scena sale), SDG taglia con la barra lime
+      if (prossima && t >= fine) {
+        const k = easeIO((t - fine) / TR);
+        if (marchio === 'mycity') { s.el.style.transform = `translateY(${(-1920 * k).toFixed(1)}px)`; s.el.style.boxShadow = '0 30px 0 #7D8386, 0 60px 60px rgba(0,0,0,.25)'; s.el.style.clipPath = ''; }
+        else { s.el.style.transform = ''; s.el.style.clipPath = `inset(0 ${(100 * k).toFixed(2)}% 0 0)`; }
+      } else { s.el.style.transform = ''; s.el.style.clipPath = ''; s.el.style.boxShadow = ''; }
+    });
+    // la barra lime di SDG sul bordo del taglio
+    let barra = document.getElementById('barra');
+    if (marchio === 'sdg') {
+      if (!barra) { barra = document.createElement('div'); barra.id = 'barra'; barra.style.cssText = 'position:absolute;top:0;bottom:0;width:70px;background:#d2ff3a;z-index:999'; document.getElementById('stage').appendChild(barra); }
+      const att = lista.find((s, i) => lista[i + 1] && t >= s.inizio + s.durata && t < s.inizio + s.durata + TR);
+      if (att) { const k = easeIO((t - att.inizio - att.durata) / TR); barra.style.display = 'block'; barra.style.left = `${(1080 * (1 - k) - 35).toFixed(1)}px`; } else barra.style.display = 'none';
+    }
+  }
+
+  // ——— La storia (6 secondi) ———
+  function preparaStoria(voce, opts, M, marchio) {
+    const stage = document.getElementById('stage');
+    stage.style.height = '1920px';
+    const st = voce.storia || {};
+    const n = Number(String(voce.id).match(/storia-(\d)/)?.[1] || 1);
+    const ora = Number(String(voce.ora || '12').split(':')[0]);
+    const etichette = { sondaggio: 'SONDAGGIO', quiz: 'QUIZ', domanda: 'DOMANDA', 'conto-alla-rovescia': 'CONTO ALLA ROVESCIA', link: 'DAL SITO' };
+    const kicker = etichette[st.adesivo] || (ora < 11 ? (marchio === 'mycity' ? 'BUONGIORNO, PIACENZA' : 'IL CONSIGLIO DEL MATTINO') : ora >= 18 ? 'STASERA' : 'OGGI');
+    const adesivo = st.adesivo && st.adesivo !== 'nessuno';
+    const el = document.createElement('div');
+    el.className = 'scena';
+    let f = null;
+    if (st.foto) {
+      f = fondoAnimato(voce, st.foto, st.testo, opts, M, marchio);
+      el.appendChild(f.el);
+    }
+    const pal = M.fondi[(n - 1) % M.fondi.length];
+    if (!f) { el.style.background = pal.bg; el.insertAdjacentHTML('beforeend', M.motivo(pal.fg)); }
+    const S = f ? (marchio === 'mycity' ? M.scheda : { bg: 'rgba(11,11,13,.86)', fg: '#f3f0ea', acc: '#d2ff3a', muto: '#9a978f' }) : { bg: 'transparent', fg: pal.fg, acc: pal.acc, muto: pal.fg };
+    const top = adesivo ? 300 : (f ? 1000 : 520);
+    el.insertAdjacentHTML('beforeend', `<div class="carta" style="position:absolute;left:70px;right:70px;top:${top}px;${f ? `background:${S.bg};border-radius:44px;padding:44px 50px;${marchio === 'sdg' ? 'border:2px solid rgba(243,240,234,.12);' : 'box-shadow:0 30px 80px rgba(44,42,40,.28);'}` : 'padding:0 20px;'}">
+      <div style="font:${marchio === 'sdg' ? "600 26px 'JetBrains Mono'" : '800 26px Inter'};letter-spacing:.18em;color:${S.acc};margin-bottom:22px">${esc(kicker)}</div>
+      <div class="titolo" style="font-family:'${M.display}';font-weight:${M.peso};letter-spacing:${M.track};line-height:1.04;color:${S.fg}">${parole(st.testo, M, S.acc)}</div>
+      ${adesivo && st.adesivo_testo && st.adesivo_testo !== st.testo ? `<div class="sotto" style="font:700 40px Inter;color:${S.muto};opacity:.85;margin-top:24px">${esc(st.adesivo_testo)}</div>` : ''}
+      <div style="margin-top:28px">${M.firma(32, f ? (marchio === 'mycity' ? '#C0492C' : S.fg) : pal.fg, f ? (marchio === 'mycity' ? '#E8A33D' : '#d2ff3a') : pal.acc)}</div></div>`);
+    let finestra = null;
+    if (!f && !adesivo) {
+      finestra = fondoAnimato(voce, null, st.testo, opts, M, marchio);
+      const w = document.createElement('div');
+      w.style.cssText = `position:absolute;left:70px;right:70px;top:1010px;height:560px;border-radius:44px;overflow:hidden;${marchio === 'sdg' ? 'border:2px solid rgba(243,240,234,.14)' : 'box-shadow:0 24px 60px rgba(44,42,40,.22)'}`;
+      finestra.el.style.cssText = 'position:absolute;left:-70px;top:-420px;width:1080px;height:1920px';
+      w.appendChild(finestra.el); el.appendChild(w);
+    }
+    stage.appendChild(el);
+    const tit = el.querySelector('.titolo');
+    if (!f && !adesivo) el.querySelector('.carta').style.top = '300px';
+    adatta(tit, f ? 92 : 132, 52, adesivo ? 560 : (f ? 360 : 560), 900);
+    STATO = { tipo: 'storia', el, f, finestra, M, marchio };
+    return { durata: 6, larghezza: 1080, altezza: 1920, tagli: [] };
+  }
+  function renderStoria(t) {
+    const { el, f, finestra, M } = STATO;
+    if (f) f.update(t);
+    if (finestra) finestra.update(t);
+    const c = el.querySelector('.carta'), e = ease(t / 0.55);
+    c.style.transform = `translateY(${((1 - e) * 80).toFixed(1)}px)`; c.style.opacity = Math.min(1, e * 1.5);
+    animaParole(el, t, 0.1, 0.05, M);
+    const s = el.querySelector('.sotto'); if (s) s.style.opacity = ease((t - 0.8) / 0.4) * 0.85;
+  }
+
+  // ——— Le slide del carosello e il post (1080×1350, fermi) ———
+  function pannello(voce, idFoto, testo, opts, M, marchio, h, t) {
+    const f = fondoAnimato(voce, idFoto, testo, opts, M, marchio);
+    f.update(t);
+    const y0 = Math.max(0, Math.min(1920 - h, 700 - h / 2));
+    const wrap = document.createElement('div');
+    wrap.style.cssText = `position:absolute;left:0;top:0;width:1080px;height:${h}px;overflow:hidden`;
+    f.el.style.cssText = `position:absolute;left:0;top:${-y0}px;width:1080px;height:1920px`;
+    wrap.appendChild(f.el);
+    if (f.ai) { const c = f.el.querySelector('.chip-ai'); if (c) { c.remove(); c.style.top = '56px'; c.style.right = 'auto'; c.style.left = '60px'; wrap.appendChild(c); } }
+    return wrap;
+  }
+  function preparaSlide(voce, opts, M, marchio) {
+    const stage = document.getElementById('stage');
+    stage.style.height = '1350px';
+    const slides = voce.slide || [];
+    const k = opts.indice || 0, n = slides.length, sl = slides[k] || {};
+    const el = document.createElement('div');
+    el.className = 'scena';
+    el.style.height = '1350px';
+    const copertina = k === 0, ultima = n > 1 && k === n - 1;
+    const pal = ultima ? M.fondi[0] : M.fondi[(k + (marchio === 'sdg' ? 0 : 3)) % M.fondi.length];
+    const conFoto = !!sl.foto && !ultima;
+    const titoloMax = copertina ? 124 : 92;
+    const pagina = n > 1 ? `<div style="position:absolute;top:56px;right:60px;font:700 28px ${M.mono === 'Inter' ? 'Inter' : "'JetBrains Mono'"};padding:12px 22px;border-radius:999px;background:rgba(0,0,0,.28);color:#fff">${k + 1}/${n}</div>` : '';
+    const piede = `<div style="position:absolute;left:70px;right:70px;bottom:52px;display:flex;justify-content:space-between;align-items:center">${M.firma(40, conFoto ? (marchio === 'mycity' ? '#C0492C' : '#f3f0ea') : pal.fg, conFoto ? (marchio === 'mycity' ? '#E8A33D' : '#d2ff3a') : pal.acc)}
+      <div style="font:600 26px Inter;color:${conFoto ? (marchio === 'mycity' ? '#7a6f66' : '#9a978f') : pal.fg};opacity:.85">${copertina && n > 1 ? 'Scorri →' : esc(M.piede)}</div></div>`;
+    if (conFoto) {
+      const h = copertina ? 1350 : 760;
+      el.appendChild(pannello(voce, sl.foto, sl.titolo + ' ' + sl.testo, opts, M, marchio, h, 1.6));
+      const S = marchio === 'mycity' ? M.scheda : { bg: '#0b0b0d', fg: '#f3f0ea', acc: '#d2ff3a', muto: '#9a978f' };
+      el.style.background = S.bg === 'transparent' ? '#0b0b0d' : S.bg;
+      el.insertAdjacentHTML('beforeend', copertina
+        ? `<div class="carta" style="position:absolute;left:60px;right:60px;bottom:150px;background:${marchio === 'mycity' ? '#FBF7F0' : 'rgba(11,11,13,.9)'};border-radius:44px;padding:48px 52px">
+            <div class="titolo" style="font-family:'${M.display}';font-weight:${M.peso};letter-spacing:${M.track};line-height:1.02;color:${S.fg}">${parole(sl.titolo, M, S.acc)}</div>
+            ${sl.testo ? `<div class="testo" style="font:600 38px Inter;line-height:1.3;color:${S.muto};margin-top:22px">${esc(sl.testo)}</div>` : ''}</div>`
+        : `<div style="position:absolute;left:0;right:0;top:760px;bottom:0;background:${marchio === 'mycity' ? '#FBF7F0' : '#0b0b0d'}"></div>
+           <div class="carta" style="position:absolute;left:70px;right:70px;top:810px">
+            <div class="titolo" style="font-family:'${M.display}';font-weight:${M.peso};letter-spacing:${M.track};line-height:1.04;color:${S.fg}">${parole(sl.titolo, M, S.acc)}</div>
+            ${sl.testo ? `<div class="testo" style="font:500 38px Inter;line-height:1.32;color:${S.muto};margin-top:18px">${esc(sl.testo)}</div>` : ''}</div>`);
+      el.insertAdjacentHTML('beforeend', pagina + piede);
+    } else {
+      el.style.background = pal.bg;
+      el.insertAdjacentHTML('beforeend', M.motivo(pal.fg) + `<div class="carta" style="position:absolute;left:80px;right:80px;top:150px;bottom:190px;display:flex;flex-direction:column;justify-content:center">
+        ${!copertina && !ultima ? `<div style="font:${M.peso} 150px '${M.display}';color:${pal.acc};line-height:.9;letter-spacing:-0.04em;margin-bottom:30px">${String(k).padStart(2, '0')}</div>` : ''}
+        <div class="titolo" style="font-family:'${M.display}';font-weight:${M.peso};letter-spacing:${M.track};line-height:1.02;color:${pal.fg}">${parole(sl.titolo, M, pal.acc)}</div>
+        ${sl.testo ? `<div class="testo" style="font:500 42px Inter;line-height:1.32;color:${pal.fg};opacity:.88;margin-top:30px">${esc(sl.testo)}</div>` : ''}</div>` + pagina + piede);
+    }
+    stage.appendChild(el);
+    const tit = el.querySelector('.titolo'), tx = el.querySelector('.testo');
+    const spazio = conFoto ? (copertina ? 330 : 300) : (tx ? 560 : 820);
+    adatta(tit, conFoto && !copertina ? 80 : titoloMax, 46, spazio, conFoto && copertina ? 870 : 920);
+    if (tx) adatta(tx, 44, 28, conFoto ? (copertina ? 220 : 300) : 420, 920);
+    el.querySelectorAll('.parola').forEach((p) => { p.style.opacity = 1; });
+    STATO = { tipo: 'slide' };
+    return { durata: 0, larghezza: 1080, altezza: 1350, tagli: [] };
+  }
+
+  window.prepara = function (voce, opts = {}) {
+    document.getElementById('stage').innerHTML = '';
+    const marchio = voce.marchio === 'sdg' ? 'sdg' : 'mycity', M = MARCHI[marchio];
+    if (opts.formato === 'storia') return preparaStoria(voce, opts, M, marchio);
+    if (opts.formato === 'slide') return preparaSlide(voce, opts, M, marchio);
+    return preparaReel(voce, opts, M, marchio);
+  };
+  window.render = function (t) {
+    if (!STATO) return;
+    if (STATO.tipo === 'reel') renderReel(t);
+    else if (STATO.tipo === 'storia') renderStoria(t);
+  };
+})();

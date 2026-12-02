@@ -31,6 +31,71 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #282 — Guarda la prima settimana dei social e dimmi cosa può uscire · ⏳ accodata 2026-12-02 20:10 · @content-social
+
+**In parole semplici.** La prima settimana dei social di MyCity e di SDG è montata: dal 3 al 9 dicembre, un contenuto nel feed e tre storie al giorno per ogni marchio. Sono 56 pezzi: 14 nel feed e 42 storie. Ogni pezzo ha il suo file con la didascalia per Instagram e Facebook, il testo per TikTok e gli hashtag.
+Esempio: giovedì 3 dicembre alle 18:30 MyCity apre col reel «Una città resta accesa a turno».
+
+**Cosa cambia per te.** Niente è uscito. Esce solo quello che approvi, e solo dopo che i profili esistono (card #279).
+
+**Cosa devi fare tu.** Guardare i pezzi e rispondere «ok 282», oppure dirmi la data dei pezzi da cambiare. Per gli adesivi delle storie (sondaggi, quiz, link) nel file di ogni storia c'è scritto quale mettere dall'app.
+
+**Cosa non ho verificato.** Gli sfondi sono disegni finché non c'è la chiave delle foto (card #280). La musica non l'ho ascoltata: da qui non sento l'audio, ho misurato solo il volume.
+
+Cosa cambia: dal 3 dicembre MyCity e SDG pubblicano ogni giorno un reel o un carosello e tre storie, su Instagram, Facebook e TikTok, senza spendere in pubblicità.
+Se va bene: preparo la seconda settimana (10-16 dicembre) con le foto realistiche, se la chiave c'è.
+
+Dettagli: file in `creativi/studio-social/output/<marchio>/<giorno>/<id>/` (non nel deposito: sono video pesanti), calendari `consegne/social/mycity|sdg/calendario-30-giorni.json`, strategia `consegne/social/STRATEGIA-SOCIAL.md`.
+
+---
+
+### 🔴 #281 — Chiedi a Pane Quotidiano se possiamo presentarlo sui social · ⏳ accodata 2026-12-02 20:10 · @content-social
+
+**In parole semplici.** Tre contenuti di MyCity nominano Pane Quotidiano, l'unico negozio vero: il benvenuto del 10 dicembre e i prodotti della settimana del 17 (kefir di capra) e del 28 (pesto bio). Usano solo il nome, l'indirizzo e le pagine del negozio su MyCity, senza prezzi e senza persone. Prima di nominarlo serve il suo sì.
+
+**Cosa cambia per te.** Se dice sì, il video può uscire anche sul suo profilo come post in collaborazione, e lo vedono i suoi clienti.
+
+**Cosa devi fare tu.** Mandargli il messaggio già scritto, a voce o su WhatsApp: `consegne/social/mycity/messaggio-pane-quotidiano.md`. Poi dirmi cosa ha risposto.
+
+**Cosa non ho verificato.** Se Pane Quotidiano ha un profilo Instagram o Facebook suo.
+
+Cosa cambia: il primo negozio di MyCity diventa il volto dei social, e il suo pubblico scopre MyCity.
+Se va bene: segno il sì con data e ora; se dice no o non risponde entro il 9 dicembre, cambio i tre pezzi con pezzi senza nome.
+
+---
+
+### 🔴 #280 — Metti la chiave dell'AI Gateway per le foto realistiche dei social · ⏳ accodata 2026-12-02 20:10 · @ai-designer
+
+**In parole semplici.** Hai chiesto che buona parte dei contenuti abbia una foto realistica di sfondo. Le foto le fa l'AI Gateway di Vercel, sullo stesso account del sito. I calendari hanno già 247 descrizioni pronte: 116 per MyCity e 131 per SDG. Senza la chiave gli sfondi restano disegni.
+
+**Cosa cambia per te.** Ogni foto costa da 2 a 5 centesimi. Il mese intero dei due marchi costa circa 5-12 €, la prima settimana circa 1-3 €. Su ogni foto c'è la scritta piccola «Foto creata con l'AI», e sulle piattaforme si accende l'etichetta.
+
+**Cosa devi fare tu.** Su vercel.com, team «nicolaerotaru's projects», scheda AI Gateway, voce API Keys: «Create Key», poi copiala. Mettila nelle impostazioni dell'ambiente della sessione: Modifica, Network secrets, indirizzo `ai-gateway.vercel.sh`, tipo Bearer. Non incollarla in chat. Se Vercel chiede di comprare crediti, decidi tu la cifra.
+
+**Cosa non ho verificato.** Se sul tuo account c'è il credito gratuito del mese: da qui non riesco a leggerlo. Il generatore non l'ho potuto provare davvero, perché la chiave non c'è ancora.
+
+Cosa cambia: i reel, i caroselli e le storie dei due marchi hanno foto realistiche di sfondo al posto dei disegni, senza rifare niente a mano.
+Se va bene: lancio il generatore sulla prima settimana (62 foto), guardo le foto una per una e rimonto i contenuti.
+
+Dettagli: `creativi/studio-social/genera-foto.mjs --calendario <file> --da --a --max`, modello di base `bytedance/seedream-5.5`, ripiego `bfl/flux-3-image`; registro delle foto in `creativi/studio-social/foto-ai/registro.json`.
+
+---
+
+### 🔴 #279 — Apri i profili social di MyCity e di SDG · ⏳ accodata 2026-12-02 20:10 · @marketing
+
+**In parole semplici.** Per pubblicare servono sei profili: Instagram, Facebook e TikTok per MyCity, e gli stessi per SDG. Non so se qualcuno esiste già. Per MyCity ho proposto `@mycity.piacenza`.
+
+**Cosa cambia per te.** Con i profili aperti si comincia il 3 dicembre, o il giorno dopo che li apri. I calendari slittano da soli.
+
+**Cosa devi fare tu.** Aprire i profili come «account aziendale» e pubblico, con «Piacenza» nel nome e nella bio. Su Instagram e Facebook collega le pagine a Meta Business Suite, così un solo caricamento esce su tutti e due. Poi dimmi i nomi scelti, così li scrivo nei contenuti e nel sito di SDG.
+
+**Cosa non ho verificato.** Se i nomi sono liberi.
+
+Cosa cambia: MyCity e SDG hanno una casa sui social e possono pubblicare ogni giorno.
+Se va bene: aggiorno i nomi nei file, e quando le pagine sono collegate a Meta propongo di farle pubblicare dal flusso che già pubblica per i clienti.
+
+---
+
 ### 🔴 #278 — Dai ai siti dei clienti il loro indirizzo nome.vercel.app · ⏳ accodata 2026-11-29 15:55 · @ad
 
 **In parole semplici.** Hai scelto alle 15:10 che ogni cliente abbia un indirizzo tutto suo, per esempio raquel-cafe.vercel.app. Il codice è pronto e collaudato da due collaudatori diversi: tutti e due dicono che regge. Quando il sito di un cliente è pronto, il marketplace aggiunge il suo indirizzo al progetto su Vercel. A quell'indirizzo si vede solo il sito del cliente, e Google lo può mostrare. In più un lavoro automatico ogni 10 minuti raccoglie i siti finiti: prima andavano online solo quando aprivi «Ordini di SDG».

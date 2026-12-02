@@ -1,0 +1,5910 @@
+[
+  {
+    "id": "mc-2026-12-03-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-03",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Buongiorno, Piacenza. Oggi apriamo il profilo.",
+    "gancio": "Buongiorno, Piacenza. Oggi apriamo il profilo.",
+    "storia": {
+      "testo": "Buongiorno, Piacenza. Oggi apriamo il profilo.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1203-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1203-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic quiet foggy Emilian street at sunrise, brick porticoes, warm shop light on cobblestones, 35mm f/2, soft terracotta palette. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Seguici",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-03-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-03",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Dove fai di solito la spesa?",
+    "gancio": "Dove fai di solito la spesa?",
+    "storia": {
+      "testo": "Dove fai di solito la spesa?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Dove fai di solito la spesa?",
+      "opzioni": [
+        "Negozio sotto casa",
+        "Supermercato grande"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-03-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-03",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "condivisioni",
+    "titolo": "Chi siamo: una città resta accesa a turno",
+    "gancio": "Una città resta accesa a turno.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Una città resta accesa a turno.",
+        "sotto": null,
+        "foto": "mc1203-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Il bottegaio alza la saracinesca.",
+        "sotto": "ogni mattina",
+        "foto": "mc1203-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Tu fai la spesa.",
+        "sotto": "il tuo turno",
+        "foto": "mc1203-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "MyCity: ordini dal negozio vicino a casa tua.",
+        "sotto": null,
+        "foto": "mc1203-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Ritiro gratis. Consegna 3 €.",
+        "sotto": "per tutto il carrello",
+        "foto": null,
+        "stile": "lista"
+      },
+      {
+        "durata": 3,
+        "testo": "Per le attività di Piacenza entrare è gratis.",
+        "sotto": null,
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "La spesa che tiene viva la città.",
+        "sotto": "Fai il tuo turno.",
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1203-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic early morning in an Emilian old town street, a metal roller shutter of a small shop half raised revealing warm light inside, brick walls and terracotta tones, thin fog, 35mm lens f/2, soft blue hour light, shallow depth of field, calm cinematic atmosphere. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1203-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic close-up of a shopkeeper's hands in a flour-dusted apron arranging loaves on a wooden counter, no face visible, warm tungsten light, 50mm lens f/1.8, rustic wood and linen textures. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1203-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic shot from behind of a person walking under old brick porticoes carrying a paper bag with a baguette and a jar, winter coat, soft fog, terracotta and ochre palette, 35mm lens, shallow depth of field. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1203-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic empty porticoed street in Emilia at dawn, wet cobblestones reflecting warm shop window glow, light mist, brick arches, 28mm lens, moody cinematic color grade. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 92
+    },
+    "didascalia": "Una città resta accesa solo se, a turno, qualcuno alza la saracinesca. Il bottegaio la mattina. Tu quando fai la spesa.\n\nMyCity è il posto dove ordini dal negozio vicino a casa: ritiro gratis, oppure te la portano a 3 € per tutto il carrello. Per le attività di Piacenza entrare è gratis.\n\nLa spesa che tiene viva la città.\n\nMandalo a una persona che vive a Piacenza.",
+    "testo_tiktok": "Una città resta accesa a turno. MyCity: la spesa dal negozio vicino a casa, a Piacenza. Ritiro gratis, consegna 3 €. Mandalo a un piacentino.",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza"
+    ],
+    "cta": "Mandalo a una persona che vive a Piacenza.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Profilo @mycity.piacenza da aprire/confermare",
+      "Foto AI: etichetta «Info AI» in pubblicazione"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-03-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-03",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: Chi siamo in 10 secondi: la spesa dal negozio vicino a ca...",
+    "gancio": "Chi siamo in 10 secondi: la spesa dal",
+    "storia": {
+      "testo": "Chi siamo in 10 secondi: la spesa dal negozio vicino a casa. Ritiro gratis.",
+      "adesivo": "link",
+      "adesivo_testo": "Guarda come funziona",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-03-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-04-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-04",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Quanti passaggi per ordinare dal negozio sotto casa? Oggi...",
+    "gancio": "Quanti passaggi per ordinare dal negozio sotto casa?",
+    "storia": {
+      "testo": "Quanti passaggi per ordinare dal negozio sotto casa? Oggi te li mostro.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1204-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1204-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic hand holding a smartphone with a blurred abstract screen beside a paper bag with a loaf on a kitchen table, warm morning light, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel di oggi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-04-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-04",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Quanto costa la consegna per tutto il carrello?",
+    "gancio": "Quanto costa la consegna per tutto il carrello?",
+    "storia": {
+      "testo": "Quanto costa la consegna per tutto il carrello?",
+      "adesivo": "quiz",
+      "adesivo_testo": "Quanto costa la consegna per tutto il carrello? Risposta giusta: 3 €",
+      "opzioni": [
+        "3 €",
+        "7 €",
+        "12 €"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-04-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-04",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "salvataggi",
+    "titolo": "Come funziona: la spesa dal negozio vicino in 4 passi",
+    "gancio": "La spesa del negozio vicino: 4 passi.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "La spesa dal negozio vicino: 4 passi.",
+        "sotto": null,
+        "foto": "mc1204-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "1. Scegli il negozio",
+        "sotto": "e riempi il carrello",
+        "foto": "mc1204-b",
+        "stile": "lista"
+      },
+      {
+        "durata": 3,
+        "testo": "2. Scegli la fascia",
+        "sotto": "dalle 7:30 alle 21",
+        "foto": null,
+        "stile": "lista"
+      },
+      {
+        "durata": 3,
+        "testo": "3. Ritiri gratis",
+        "sotto": "oppure consegna a 3 €",
+        "foto": "mc1204-c",
+        "stile": "lista"
+      },
+      {
+        "durata": 3,
+        "testo": "4. Paghi in contanti",
+        "sotto": "alla consegna",
+        "foto": "mc1204-d",
+        "stile": "lista"
+      },
+      {
+        "durata": 3,
+        "testo": "Se prendi da più negozi: +1 € per ognuno in più.",
+        "sotto": "consegna fino a 5 km dal negozio",
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Salvalo per quando ti serve.",
+        "sotto": "mycity-marketplace.com",
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1204-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic overhead shot of a rustic kitchen table with a smartphone placed beside a wicker basket of bread, a jar of honey and a bunch of herbs, warm morning window light, 35mm lens, terracotta ceramic plate, cozy Emilian home mood. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1204-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic close-up of a hand holding a paper shopping bag filled with a loaf, a glass jar and a bunch of parsley, small neighborhood shop counter blurred behind, warm light, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1204-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic view from inside a small food shop looking out at a quiet porticoed street in morning light, wooden counter in foreground with a paper bag ready for pickup, brick walls, soft fog outside, 35mm. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1204-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic hand opening a wooden front door of an old brick building to receive a paper bag, only the hand and bag visible, warm hallway light, terracotta tiles, 35mm lens. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "energico",
+      "bpm": 104
+    },
+    "didascalia": "La spesa dal negozio vicino a casa, in 4 passi.\n\n1. Scegli il negozio e riempi il carrello.\n2. Scegli la fascia oraria che ti sta bene, dalle 7:30 alle 21.\n3. Ritiri in negozio gratis, oppure te la portano: 3 € per tutto il carrello, +1 € per ogni negozio in più (fino a 5 km dal negozio).\n4. Paghi in contanti alla consegna.\n\nSalvalo: ti servirà la prossima volta che hai finito il latte.\n\nIl link per iniziare è in bio.",
+    "testo_tiktok": "Come ordinare dal negozio vicino a Piacenza in 4 passi: scegli, scegli la fascia, ritiro gratis o consegna 3 €, paghi in contanti. Salvalo.",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza"
+    ],
+    "cta": "Salvalo e provalo: link in bio.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-04-feed",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-04-feed",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Controllare i prezzi di consegna sul sito il giorno della pubblicazione"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-04-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-04",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: Prova a ordinare adesso: scegli il negozio, scegli la fas...",
+    "gancio": "Prova a ordinare adesso: scegli il negozio, scegli",
+    "storia": {
+      "testo": "Prova a ordinare adesso: scegli il negozio, scegli la fascia.",
+      "adesivo": "link",
+      "adesivo_testo": "Provalo adesso",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-04-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-05-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-05",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Storia 08:00: Hai un'attività a Piacenza? Oggi parliamo con te.",
+    "gancio": "Hai un'attività a Piacenza? Oggi parliamo con te.",
+    "storia": {
+      "testo": "Hai un'attività a Piacenza? Oggi parliamo con te.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il carosello",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-05-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-05",
+    "ora": "11:30",
+    "formato": "carosello",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Hai un'attività a Piacenza? Entra gratis",
+    "gancio": "Hai un'attività? Entri gratis.",
+    "slide": [
+      {
+        "titolo": "Hai un'attività a Piacenza?",
+        "testo": "Entri gratis su MyCity. Ti diciamo come in 5 slide.",
+        "foto": "mc1205-a"
+      },
+      {
+        "titolo": "Una vetrina in più",
+        "testo": "I tuoi prodotti sono online, a un tocco da chi abita vicino a te.",
+        "foto": "mc1205-b"
+      },
+      {
+        "titolo": "Zero per entrare",
+        "testo": "Non c'è un costo d'ingresso e non c'è un canone per stare su MyCity.",
+        "foto": null
+      },
+      {
+        "titolo": "Paghi solo se vendi",
+        "testo": "Il 10% solo su quello che vendi tramite MyCity. Se non vendi, non paghi.",
+        "foto": null
+      },
+      {
+        "titolo": "I clienti restano tuoi",
+        "testo": "Chi compra da te è un cliente tuo. Non lo affittiamo a nessuno.",
+        "foto": "mc1205-c"
+      },
+      {
+        "titolo": "Scrivici in messaggio",
+        "testo": "Mandaci «ENTRO» in DM: ti spieghiamo i prossimi passi senza impegno.",
+        "foto": null
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1205-a",
+        "formato": "4:5",
+        "prompt": "Photorealistic shopkeeper's hands turning a hand-written wooden «open» style sign blank side (no text) on the glass door of a small shop at dawn, brick wall, terracotta color, warm interior light, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1205-b",
+        "formato": "4:5",
+        "prompt": "Photorealistic shop window display of an Emilian delicatessen without readable labels: jars, cured meats on a wooden board, loaves in a basket, warm light, reflections of a street at dusk, 50mm lens. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1205-c",
+        "formato": "4:5",
+        "prompt": "Photorealistic close-up of a notebook with handwritten blurred names and a pen beside a coffee cup on an old wooden shop counter, no readable text, warm tungsten light, 85mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": "Hai un'attività a Piacenza? Su MyCity entri gratis.\n\nNon c'è un costo d'ingresso. Paghi il 10% solo su quello che vendi tramite MyCity: se non vendi, non paghi. E i clienti restano tuoi.\n\nVuoi capire come funziona? Mandaci «ENTRO» in messaggio privato e ti rispondiamo noi.",
+    "testo_tiktok": "Hai un negozio o un'attività a Piacenza? Entrare su MyCity è gratis, 10% solo su quello che vendi, i clienti restano tuoi. Scrivici ENTRO in DM.",
+    "hashtag": [
+      "#piacenza",
+      "#commerciolocale",
+      "#negoziopiacenza"
+    ],
+    "cta": "Scrivici «ENTRO» in messaggio privato.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Verificare sul sito il testo esatto della commissione prima di pubblicare"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-05-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-05",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: La tua attività ha una vetrina online?",
+    "gancio": "La tua attività ha una vetrina online?",
+    "storia": {
+      "testo": "La tua attività ha una vetrina online?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "La tua attività ha una vetrina online?",
+      "opzioni": [
+        "Sì",
+        "Non ancora"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-05-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-05",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "messaggi",
+    "titolo": "Storia 20:30: Entrare su MyCity è gratis. Cosa vuoi sapere prima di ent...",
+    "gancio": "Entrare su MyCity è gratis. Cosa vuoi sapere",
+    "storia": {
+      "testo": "Entrare su MyCity è gratis. Cosa vuoi sapere prima di entrare?",
+      "adesivo": "domanda",
+      "adesivo_testo": "Cosa vuoi sapere prima di entrare?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivici la domanda",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-06-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-06",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "condivisioni",
+    "titolo": "Storia 08:00: Domenica. Nebbia sui portici. Buongiorno.",
+    "gancio": "Domenica. Nebbia sui portici. Buongiorno.",
+    "storia": {
+      "testo": "Domenica. Nebbia sui portici. Buongiorno.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1206-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1206-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic foggy porticoed street on a Sunday morning, warm cafe light, no people, brick arches, 35mm f/2, terracotta and cream palette. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Mandalo a chi si sveglia tardi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-06-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-06",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "condivisioni",
+    "titolo": "La domenica mattina a Piacenza: nebbia, portici, colazione",
+    "gancio": "Domenica mattina a Piacenza.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Domenica mattina a Piacenza.",
+        "sotto": null,
+        "foto": "mc1206-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "testo": "La nebbia sta ancora sui portici.",
+        "sotto": null,
+        "foto": "mc1206-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "testo": "Il caffè fuma.",
+        "sotto": null,
+        "foto": "mc1206-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "testo": "Il pane è ancora caldo.",
+        "sotto": null,
+        "foto": "mc1206-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "testo": "Nessuno ha fretta.",
+        "sotto": null,
+        "foto": "mc1206-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Con chi faresti colazione?",
+        "sotto": "taggalo nei commenti",
+        "foto": null,
+        "stile": "domanda"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1206-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic Sunday morning in an Emilian old town, porticoes with brick arches, thin fog, warm light from a cafe, empty street, 28mm lens, soft color grade with terracotta and cream tones. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1206-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic macro of a steaming espresso cup and a croissant on a small marble table by a window, fogged glass, warm morning light, 85mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1206-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic loaf of country bread cut open with steam rising, on linen cloth over a wooden board, flour dust in the air, 50mm f/2, warm backlight. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1206-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic two people seen from behind sharing an umbrella-less walk under porticoes with a paper bag, winter scarves, quiet street, 35mm lens, soft fog. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "calmo",
+      "bpm": 78
+    },
+    "didascalia": "Domenica mattina a Piacenza: la nebbia sui portici, il caffè che fuma, il pane ancora caldo. Nessuno ha fretta.\n\nCon chi faresti colazione oggi? Taggalo qui sotto.",
+    "testo_tiktok": "Domenica mattina a Piacenza: nebbia, portici, caffè e pane caldo. Con chi faresti colazione? Taggalo.",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza"
+    ],
+    "cta": "Taggalo nei commenti.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-06-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-06",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Colazione: dolce o salata?",
+    "gancio": "Colazione: dolce o salata?",
+    "storia": {
+      "testo": "Colazione: dolce o salata?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Colazione: dolce o salata?",
+      "opzioni": [
+        "Dolce",
+        "Salata"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-06-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-06",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: Qual è il quartiere di Piacenza dove faresti colazione pe...",
+    "gancio": "Qual è il quartiere di Piacenza dove faresti",
+    "storia": {
+      "testo": "Qual è il quartiere di Piacenza dove faresti colazione per sempre?",
+      "adesivo": "domanda",
+      "adesivo_testo": "Il tuo quartiere per la colazione",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-07-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-07",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "salvataggi",
+    "titolo": "Storia 08:00: Alle 6 qualcuno ha già alzato la saracinesca. E tu?",
+    "gancio": "Alle 6 qualcuno ha già alzato la saracinesca.",
+    "storia": {
+      "testo": "Alle 6 qualcuno ha già alzato la saracinesca. E tu?",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1207-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1207-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic metal shutter half raised on a small shop in early blue hour, warm light inside, brick wall, 35mm f/2, no person. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-07-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-07",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: A che ora ti alzi?",
+    "gancio": "A che ora ti alzi?",
+    "storia": {
+      "testo": "A che ora ti alzi?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "A che ora ti alzi?",
+      "opzioni": [
+        "Prima delle 7",
+        "Dopo le 7"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-07-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-07",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "salvataggi",
+    "titolo": "Alle 6 del mattino: chi alza la saracinesca",
+    "gancio": "Ore 6: qualcuno è già in bottega.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Ore 6: qualcuno è già in bottega.",
+        "sotto": null,
+        "foto": "mc1207-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Si accendono le luci.",
+        "sotto": null,
+        "foto": "mc1207-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Si sistema il banco.",
+        "sotto": null,
+        "foto": "mc1207-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Si controlla cosa è arrivato.",
+        "sotto": null,
+        "foto": "mc1207-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Poi si alza la saracinesca.",
+        "sotto": null,
+        "foto": "mc1207-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "La città si accende così.",
+        "sotto": "grazie a chi fa il turno del mattino",
+        "foto": null,
+        "stile": "frase"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1207-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic metal roller shutter of a small neighborhood shop rising in early morning, warm light spilling out onto wet cobblestones, brick wall, blue hour, 35mm f/2, no person visible. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1207-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic hand pressing a vintage light switch on a brick wall inside a dark shop, first warm light turning on, 50mm lens, moody cinematic. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1207-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic hands arranging jars and a wooden crate of vegetables on a shop counter before opening, wooden shelves in soft light, no face visible, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1207-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic hands opening a cardboard delivery box of fresh bread and dairy in the back room of a small shop, steam of cold morning air, warm bulb light, 35mm, shallow depth of field. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 88
+    },
+    "didascalia": "Alle 6 del mattino, in centro, qualcuno è già in bottega. Accende le luci, sistema il banco, controlla cosa è arrivato. Poi alza la saracinesca.\n\nLa città si accende così, a turno. Questo è il turno del mattino.\n\nSalvalo e mandalo a chi non lo sapeva.",
+    "testo_tiktok": "6 del mattino: chi alza la saracinesca delle botteghe di Piacenza. Il turno del mattino. Salvalo.",
+    "hashtag": [
+      "#piacenza",
+      "#botteghe",
+      "#negozidiquartiere",
+      "#vivipiacenza"
+    ],
+    "cta": "Salvalo e mandalo a chi non lo sapeva.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Scene illustrative generiche, non una bottega precisa"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-07-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-07",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "condivisioni",
+    "titolo": "Storia 20:30: Il turno del mattino. Grazie a chi lo fa. Mandalo al tuo ...",
+    "gancio": "Il turno del mattino. Grazie a chi lo",
+    "storia": {
+      "testo": "Il turno del mattino. Grazie a chi lo fa. Mandalo al tuo negoziante di fiducia.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Mandalo",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-08-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-08",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 08:00: Buon ponte, Piacenza.",
+    "gancio": "Buon ponte, Piacenza.",
+    "storia": {
+      "testo": "Buon ponte, Piacenza.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1208-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1208-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic Italian old town street with Christmas lights strung between brick buildings at dusk, soft fog, 35mm f/1.8, warm bokeh. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi al post",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-08-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-08",
+    "ora": "11:30",
+    "formato": "post",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Ponte dell'Immacolata: la città che si accende",
+    "gancio": "Oggi si comincia il Natale.",
+    "slide": [
+      {
+        "titolo": "Oggi comincia il Natale.",
+        "testo": "La prima luce, il primo giro in centro. Qual è il tuo posto di Piacenza per il giro di oggi?",
+        "foto": "mc1208-a"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1208-a",
+        "formato": "4:5",
+        "prompt": "Photorealistic winter evening in an Emilian town, brick porticoes with strings of warm white lights, a few blurred people walking with scarves, light fog, 35mm f/1.8, bokeh, terracotta and gold palette, no recognizable landmark. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": "Oggi si comincia il Natale: le prime luci, il primo giro in centro, la sciarpa fuori dall'armadio.\n\nQual è il tuo posto di Piacenza per il giro di oggi? Scrivilo qui sotto: facciamo il giro dei vostri posti.",
+    "testo_tiktok": "Ponte dell'Immacolata a Piacenza: dove fai il primo giro di Natale? Scrivilo nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#natale",
+      "#vivipiacenza"
+    ],
+    "cta": "Scrivi qui sotto il tuo posto.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-08-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-08",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Dove fai il primo giro di Natale?",
+    "gancio": "Dove fai il primo giro di Natale?",
+    "storia": {
+      "testo": "Dove fai il primo giro di Natale?",
+      "adesivo": "domanda",
+      "adesivo_testo": "Il tuo posto del primo giro di Natale",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-08-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-08",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "condivisioni",
+    "titolo": "Storia 20:30: Santa Lucia arriva fra il 12 e il 13. Quanto manca?",
+    "gancio": "Santa Lucia arriva fra il 12 e il",
+    "storia": {
+      "testo": "Santa Lucia arriva fra il 12 e il 13. Quanto manca?",
+      "adesivo": "conto-alla-rovescia",
+      "adesivo_testo": "Santa Lucia, notte fra il 12 e il 13 dicembre",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Attiva il promemoria",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-09-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-09",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "condivisioni",
+    "titolo": "Storia 08:00: Hai finito il latte? Succede a tutti, fidati.",
+    "gancio": "Hai finito il latte? Succede a tutti, fidati.",
+    "storia": {
+      "testo": "Hai finito il latte? Succede a tutti, fidati.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-09-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-09",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Ordini la spesa dal telefono?",
+    "gancio": "Ordini la spesa dal telefono?",
+    "storia": {
+      "testo": "Ordini la spesa dal telefono?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Ordini la spesa dal telefono?",
+      "opzioni": [
+        "Sì, spesso",
+        "Mai"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-09-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-09",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "condivisioni",
+    "titolo": "POV: ti accorgi di aver finito il latte alle 7:30",
+    "gancio": "POV: hai finito il latte.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "POV: hai finito il latte.",
+        "sotto": null,
+        "foto": "mc1209-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "testo": "Sono le 7:30. Devi uscire.",
+        "sotto": null,
+        "foto": "mc1209-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Apri MyCity.",
+        "sotto": "scegli il negozio sotto casa",
+        "foto": "mc1209-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Scegli la fascia: 7:30-9.",
+        "sotto": null,
+        "foto": null,
+        "stile": "lista"
+      },
+      {
+        "durata": 3,
+        "testo": "Oppure passi tu a ritirare: gratis.",
+        "sotto": null,
+        "foto": "mc1209-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Colazione salva.",
+        "sotto": null,
+        "foto": "mc1209-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "testo": "Mandalo a chi non ha mai latte in casa.",
+        "sotto": null,
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1209-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic open empty refrigerator interior in a warm kitchen at early morning, a single empty glass bottle on the shelf, cool light mixed with warm window light, 35mm, humorous mood. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1209-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic close-up of a smartphone held in hand showing an abstract blurred colorful grid with no readable text, kitchen background with coffee pot, morning light, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1209-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic small neighborhood dairy shop counter with glass bottles of milk and a wheel of cheese, a hand taking a paper bag, warm light, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1209-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic breakfast table with a bowl of milk and cereal, a steaming coffee cup, sunlit window, linen napkin, 50mm f/2, cozy home mood. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "ironico",
+      "bpm": 100
+    },
+    "didascalia": "POV: sono le 7:30, devi uscire e scopri che il latte è finito.\n\nCon MyCity ordini dal negozio sotto casa, scegli la fascia (la prima è 7:30-9) e ritiri gratis, oppure te la portano a 3 €.\n\nMandalo a chi non ha mai il latte in casa.",
+    "testo_tiktok": "POV: hai finito il latte alle 7:30. Ordina dal negozio sotto casa a Piacenza, ritiro gratis o consegna 3 €. Mandalo a chi finisce sempre il latte.",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza"
+    ],
+    "cta": "Mandalo a chi non ha mai il latte in casa.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-09-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-09",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: La prima fascia è 7:30-9. Guarda come ordinare dal negozi...",
+    "gancio": "La prima fascia è 7:30-9. Guarda come ordinare",
+    "storia": {
+      "testo": "La prima fascia è 7:30-9. Guarda come ordinare dal negozio sotto casa.",
+      "adesivo": "link",
+      "adesivo_testo": "Guarda come ordinare",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-09-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-10-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-10",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Oggi diamo il benvenuto a Pane Quotidiano, Via Calzolai 25.",
+    "gancio": "Oggi diamo il benvenuto a Pane Quotidiano, Via",
+    "storia": {
+      "testo": "Oggi diamo il benvenuto a Pane Quotidiano, Via Calzolai 25.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-10-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-10",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Da quando Pane Quotidiano fa alimenti bio e dietetici?",
+    "gancio": "Da quando Pane Quotidiano fa alimenti bio e",
+    "storia": {
+      "testo": "Da quando Pane Quotidiano fa alimenti bio e dietetici?",
+      "adesivo": "quiz",
+      "adesivo_testo": "Da quando Pane Quotidiano fa alimenti bio e dietetici? Risposta giusta: 1976",
+      "opzioni": [
+        "1976",
+        "1996",
+        "2006"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-10-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-10",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "visite al sito",
+    "titolo": "Benvenuto su MyCity: Pane Quotidiano, bio dal 1976",
+    "gancio": "Benvenuto su MyCity: Pane Quotidiano.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Benvenuto su MyCity: Pane Quotidiano.",
+        "sotto": null,
+        "foto": null,
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Via Calzolai 25, Piacenza.",
+        "sotto": null,
+        "foto": "mc1210-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Alimenti bio e dietetici dal 1976.",
+        "sotto": "fonte: scheda del negozio",
+        "foto": "mc1210-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Kefir di latte di capra biologico.",
+        "sotto": null,
+        "foto": null,
+        "stile": "lista"
+      },
+      {
+        "durata": 3,
+        "testo": "Hummus di ceci biologico, senza aglio.",
+        "sotto": null,
+        "foto": null,
+        "stile": "lista"
+      },
+      {
+        "durata": 3,
+        "testo": "Pesto Genovese Bio.",
+        "sotto": null,
+        "foto": null,
+        "stile": "lista"
+      },
+      {
+        "durata": 3,
+        "testo": "Ora li ordini da casa.",
+        "sotto": "ritiro gratis o consegna 3 €",
+        "foto": "mc1210-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Fai il tuo turno: link in bio.",
+        "sotto": null,
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1210-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic generic evening street of a quiet Italian town with a small organic food shop lit from inside, glass door, brick facade, no readable sign, 35mm f/2, warm and cold light contrast. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1210-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic wooden shelves with assorted organic glass jars and bottles of generic unlabeled products, green plants, warm light, 50mm f/2, natural linen details. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1210-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic hands carrying a paper bag from a small shop towards a home doorway, only hands and bag, early evening, 35mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 96
+    },
+    "didascalia": "Benvenuto su MyCity, Pane Quotidiano.\n\nVia Calzolai 25, a Piacenza: alimenti bio e dietetici dal 1976. In vetrina su MyCity trovi, tra gli altri, il kefir di latte di capra biologico, l'hummus di ceci senza aglio e il Pesto Genovese Bio.\n\nOrdini da casa, ritiri gratis o te li portano a 3 €.\n\nIl link per ordinare è in bio.",
+    "testo_tiktok": "Benvenuto su MyCity, Pane Quotidiano: alimenti bio e dietetici a Piacenza dal 1976. Ordina da casa, ritiro gratis o consegna 3 €.",
+    "hashtag": [
+      "#piacenza",
+      "#bio",
+      "#botteghe",
+      "#vivipiacenza"
+    ],
+    "cta": "Ordina dal link in bio.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-10-feed",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-10-feed",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "OK del titolare di Pane Quotidiano a nome, indirizzo e post collaborativo (invito al post)",
+      "Foto AI illustrative: nessuna foto reale del negozio disponibile; sostituire con foto vere se il titolare le manda",
+      "Niente prezzi in grafica"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-10-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-10",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: La vetrina di Pane Quotidiano su MyCity: ritiro gratis o ...",
+    "gancio": "La vetrina di Pane Quotidiano su MyCity: ritiro",
+    "storia": {
+      "testo": "La vetrina di Pane Quotidiano su MyCity: ritiro gratis o consegna a 3 €.",
+      "adesivo": "link",
+      "adesivo_testo": "Vedi la vetrina",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-10-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-11-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-11",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 08:00: Pisarei e fasö: li hai mai fatti in casa?",
+    "gancio": "Pisarei e fasö: li hai mai fatti in",
+    "storia": {
+      "testo": "Pisarei e fasö: li hai mai fatti in casa?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Pisarei e fasö: li hai mai fatti in casa?",
+      "opzioni": [
+        "Sì",
+        "Solo al ristorante"
+      ],
+      "foto": "mc1211-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1211-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic bowl of small dumplings with beans in a rustic ceramic bowl, steam, wooden table, 50mm f/2, warm window light. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-11-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-11",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Quale di questi NON è un piatto piacentino?",
+    "gancio": "Quale di questi NON è un piatto piacentino?",
+    "storia": {
+      "testo": "Quale di questi NON è un piatto piacentino?",
+      "adesivo": "quiz",
+      "adesivo_testo": "Quale NON è un piatto piacentino? Risposta giusta: pizzoccheri",
+      "opzioni": [
+        "Tortelli con la coda",
+        "Anolini",
+        "Pizzoccheri"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-11-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-11",
+    "ora": "18:30",
+    "formato": "carosello",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "salvataggi",
+    "titolo": "5 cose da mangiare per sentirsi piacentini",
+    "gancio": "Quanti ne hai assaggiati?",
+    "slide": [
+      {
+        "titolo": "Quanti ne hai assaggiati?",
+        "testo": "5 piatti e prodotti per dirti davvero piacentino. Salva e vai a spuntare.",
+        "foto": "mc1211-a"
+      },
+      {
+        "titolo": "Pisarei e fasö",
+        "testo": "Gnocchetti di pane e pangrattato con i fagioli. Il piatto di casa.",
+        "foto": "mc1211-b"
+      },
+      {
+        "titolo": "Tortelli con la coda",
+        "testo": "Il nome si capisce guardandoli. La sfoglia chiusa con la «coda».",
+        "foto": "mc1211-c"
+      },
+      {
+        "titolo": "Anolini in brodo",
+        "testo": "Il brodo che riscalda l'inverno, soprattutto a Natale.",
+        "foto": "mc1211-d"
+      },
+      {
+        "titolo": "Coppa, pancetta e salame",
+        "testo": "Tre salumi piacentini DOP: il tagliere non si discute.",
+        "foto": "mc1211-e"
+      },
+      {
+        "titolo": "Quanti ne hai già fatti?",
+        "testo": "Scrivi il tuo numero qui sotto e il piatto che manca.",
+        "foto": null
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1211-a",
+        "formato": "4:5",
+        "prompt": "Photorealistic flat lay of an Emilian table with a checkered tablecloth, wooden board, small plates and a glass of red wine, warm window light, 35mm, terracotta colors. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1211-b",
+        "formato": "4:5",
+        "prompt": "Photorealistic bowl of small dumplings with beans in broth, rustic ceramic bowl, steam, wooden spoon, 50mm f/2, warm light, dark wood table. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1211-c",
+        "formato": "4:5",
+        "prompt": "Photorealistic tray of freshly made stuffed pasta with a pinched tail on a floured wooden board, rolling pin beside it, 50mm f/2, window light. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1211-d",
+        "formato": "4:5",
+        "prompt": "Photorealistic small pasta in golden clear broth in a white bowl, steaming, Christmas-time table with a linen napkin and a candle, 85mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1211-e",
+        "formato": "4:5",
+        "prompt": "Photorealistic wooden board with slices of cured pork products: coppa, pancetta, salami, with bread and a small knife, rustic table, 50mm f/2, warm light. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": "Quanti ne hai assaggiati? Cinque cose da mangiare per sentirsi piacentini: pisarei e fasö, tortelli con la coda, anolini in brodo, coppa, pancetta e salame piacentini DOP.\n\nSalva il carosello e vai a spuntare. Poi scrivici il tuo numero e il piatto che manca.",
+    "testo_tiktok": "5 piatti piacentini da assaggiare: pisarei e fasö, tortelli con la coda, anolini in brodo, coppa pancetta e salame DOP. Quanti ne hai fatti?",
+    "hashtag": [
+      "#piacenza",
+      "#cucinapiacentina",
+      "#emiliaromagna",
+      "#vivipiacenza"
+    ],
+    "cta": "Salva e scrivici quanti ne hai fatti.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Controllare con un piacentino descrizioni dei piatti",
+      "DOP: coppa, pancetta e salame piacentini sono DOP, confermare sul disciplinare"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-11-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-11",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "salvataggi",
+    "titolo": "Storia 20:30: Il carosello di oggi: 5 cose da mangiare per sentirsi pia...",
+    "gancio": "Il carosello di oggi: 5 cose da mangiare",
+    "storia": {
+      "testo": "Il carosello di oggi: 5 cose da mangiare per sentirsi piacentini. Salvalo.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vai al post",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-12-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-12",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "condivisioni",
+    "titolo": "Storia 08:00: Stanotte arriva Santa Lucia.",
+    "gancio": "Stanotte arriva Santa Lucia.",
+    "storia": {
+      "testo": "Stanotte arriva Santa Lucia.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1212-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1212-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic child's slippers by a bed under dim blue night light, door ajar with warm glow, no face, 35mm f/1.8, magical but realistic. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-12-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-12",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Santa Lucia o Babbo Natale?",
+    "gancio": "Santa Lucia o Babbo Natale?",
+    "storia": {
+      "testo": "Santa Lucia o Babbo Natale?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Santa Lucia o Babbo Natale?",
+      "opzioni": [
+        "Santa Lucia",
+        "Babbo Natale"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-12-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-12",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "condivisioni",
+    "titolo": "Stanotte arriva Santa Lucia",
+    "gancio": "Stanotte arriva Santa Lucia.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Stanotte arriva Santa Lucia.",
+        "sotto": null,
+        "foto": "mc1212-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "A Piacenza porta i regali ai bambini.",
+        "sotto": "nella notte fra il 12 e il 13",
+        "foto": "mc1212-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Qualcuno prepara un piatto da lasciare.",
+        "sotto": null,
+        "foto": "mc1212-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Qualcuno si ricorda di non guardare.",
+        "sotto": null,
+        "foto": "mc1212-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "E al mattino: la sorpresa.",
+        "sotto": null,
+        "foto": "mc1212-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Cosa trovavi tu, da piccolo?",
+        "sotto": "scrivilo nei commenti",
+        "foto": null,
+        "stile": "domanda"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1212-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic child's bedroom window at night in a brick house with soft snowflake-like frost, warm lamp glow, a small stocking hanging, 35mm f/1.8, magical but realistic mood, no person. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1212-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic wooden table in the morning with small wrapped gifts, a clementine and chocolate coins in a basket, string lights, 50mm f/2, warm soft light. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1212-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic plate with a glass of milk and biscuits on a kitchen table at night, soft lamp, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1212-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic small child's slippers beside a bed in dim blue light, a door slightly open with warm light, no face, 35mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "natalizio",
+      "bpm": 84
+    },
+    "didascalia": "Stanotte, fra il 12 e il 13 dicembre, a Piacenza arriva Santa Lucia e porta i regali ai bambini.\n\nQualcuno prepara qualcosa da lasciare, qualcuno ricorda di non guardare. Al mattino, la sorpresa.\n\nCosa trovavi tu, da piccolo? Scrivilo qui sotto.",
+    "testo_tiktok": "Santa Lucia a Piacenza: la notte fra il 12 e il 13 porta i regali ai bambini. Cosa trovavi tu, da piccolo?",
+    "hashtag": [
+      "#piacenza",
+      "#natale",
+      "#vivipiacenza"
+    ],
+    "cta": "Scrivi cosa trovavi da piccolo.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Dettaglio «piatto da lasciare»: confermare l'usanza locale con un piacentino"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-12-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-12",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: Cosa lasci per Santa Lucia?",
+    "gancio": "Cosa lasci per Santa Lucia?",
+    "storia": {
+      "testo": "Cosa lasci per Santa Lucia?",
+      "adesivo": "domanda",
+      "adesivo_testo": "Cosa lasci per Santa Lucia?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-13-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-13",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Storia 08:00: Titolare, la domenica mattina: i conti sul tavolo?",
+    "gancio": "Titolare, la domenica mattina: i conti sul tavolo?",
+    "storia": {
+      "testo": "Titolare, la domenica mattina: i conti sul tavolo?",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1213-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1213-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic kitchen table with a ledger, coffee cup and reading glasses on a Sunday morning, no person, warm window light, 50mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-13-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-13",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Quanto costa entrare su MyCity? Niente",
+    "gancio": "Quanto costa entrare su MyCity?",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Quanto costa entrare su MyCity?",
+        "sotto": null,
+        "foto": "mc1213-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "testo": "Niente.",
+        "sotto": null,
+        "foto": null,
+        "stile": "numero"
+      },
+      {
+        "durata": 3,
+        "testo": "Niente canone. Niente costo d'ingresso.",
+        "sotto": null,
+        "foto": "mc1213-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Il 10% lo paghi solo su quello che vendi.",
+        "sotto": null,
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Se non vendi, non paghi.",
+        "sotto": null,
+        "foto": "mc1213-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "E i clienti restano tuoi.",
+        "sotto": null,
+        "foto": "mc1213-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Hai un'attività a Piacenza?",
+        "sotto": "scrivici «ENTRO» in DM",
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1213-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic shopkeeper's hands counting no money at an old wooden counter, empty open palm gesture, small shop interior, warm tungsten light, 85mm f/1.8, no face. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1213-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic empty cash register drawer open on a wooden counter with a pen and a small notebook, warm light, shallow depth of field, 50mm. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1213-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic shopkeeper's hand resting reassuringly on a closed ledger on a wooden counter, small shop interior, warm light, 85mm f/1.8, no face. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "calmo",
+      "bpm": 90
+    },
+    "didascalia": "Domanda che ci fanno i titolari: quanto costa entrare su MyCity?\n\nNiente. Non c'è un canone e non c'è un costo d'ingresso. Il 10% lo paghi solo su quello che vendi tramite MyCity: se non vendi, non paghi. E i clienti restano tuoi.\n\nHai un'attività a Piacenza? Scrivici «ENTRO» in messaggio privato.",
+    "testo_tiktok": "Hai un negozio a Piacenza? Entrare su MyCity è gratis. 10% solo su quello che vendi, i clienti restano tuoi. Scrivici ENTRO in DM.",
+    "hashtag": [
+      "#piacenza",
+      "#commerciolocale",
+      "#negoziopiacenza"
+    ],
+    "cta": "Scrivici «ENTRO» in messaggio privato.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Verificare sul sito il testo esatto della commissione"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-13-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-13",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Quanto paga un titolare per entrare su MyCity?",
+    "gancio": "Quanto paga un titolare per entrare su MyCity?",
+    "storia": {
+      "testo": "Quanto paga un titolare per entrare su MyCity?",
+      "adesivo": "quiz",
+      "adesivo_testo": "Quanto paga un titolare per entrare su MyCity? Risposta giusta: niente",
+      "opzioni": [
+        "Niente",
+        "Un canone mensile",
+        "Una quota d'ingresso"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-13-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-13",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "messaggi",
+    "titolo": "Storia 20:30: Hai domande da titolare? Scrivici qui, ti rispondiamo noi.",
+    "gancio": "Hai domande da titolare? Scrivici qui, ti rispondiamo",
+    "storia": {
+      "testo": "Hai domande da titolare? Scrivici qui, ti rispondiamo noi.",
+      "adesivo": "domanda",
+      "adesivo_testo": "La tua domanda da titolare",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Fai la tua domanda",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-14-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-14",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "salvataggi",
+    "titolo": "Storia 08:00: Lunedì. Il pane da qui, il miele da là. Una sola consegna.",
+    "gancio": "Lunedì. Il pane da qui, il miele da",
+    "storia": {
+      "testo": "Lunedì. Il pane da qui, il miele da là. Una sola consegna.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-14-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-14",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Con due negozi nel carrello, quanto paghi di consegna?",
+    "gancio": "Con due negozi nel carrello, quanto paghi di",
+    "storia": {
+      "testo": "Con due negozi nel carrello, quanto paghi di consegna?",
+      "adesivo": "quiz",
+      "adesivo_testo": "Con due negozi quanto paghi di consegna? Risposta giusta: 4 €",
+      "opzioni": [
+        "3 €",
+        "4 €",
+        "6 €"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-14-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-14",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "salvataggi",
+    "titolo": "Pane da un negozio, miele da un altro: quanto spendi di consegna",
+    "gancio": "Due negozi, un solo giro: quanto costa?",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Due negozi, un solo giro: quanto costa?",
+        "sotto": null,
+        "foto": "mc1214-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Il pane da un negozio.",
+        "sotto": null,
+        "foto": "mc1214-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Il miele da un altro.",
+        "sotto": null,
+        "foto": "mc1214-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Consegna: 3 € per tutto il carrello.",
+        "sotto": null,
+        "foto": null,
+        "stile": "numero"
+      },
+      {
+        "durata": 3,
+        "testo": "+1 € per ogni negozio in più.",
+        "sotto": null,
+        "foto": null,
+        "stile": "numero"
+      },
+      {
+        "durata": 3,
+        "testo": "Due negozi: 3 € + 1 € = 4 €.",
+        "sotto": "per esempio",
+        "foto": "mc1214-c",
+        "stile": "lista"
+      },
+      {
+        "durata": 3,
+        "testo": "Oppure ritiri tu: gratis.",
+        "sotto": null,
+        "foto": "mc1214-d",
+        "stile": "frase"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1214-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic loaf of rustic bread in a paper bag on a wooden counter, small shop, warm morning light, 50mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1214-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic jar of golden honey with a wooden dipper on a linen cloth, window backlight creating a glow, 85mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1214-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic kitchen table with a paper bag of bread and a jar of honey side by side, warm light, hand placing a jar, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1214-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic person from behind walking out of a shop with a paper bag under the arm, porticoes, soft fog, 35mm. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "energico",
+      "bpm": 100
+    },
+    "didascalia": "Il pane da un negozio, il miele da un altro. Quanto spendi di consegna?\n\n3 € per tutto il carrello, +1 € per ogni negozio in più. Quindi, per esempio, con due negozi: 4 €. Se ritiri tu in negozio, gratis.\n\nSalvalo: è il conto che ti serve a metà settimana.",
+    "testo_tiktok": "Consegna MyCity a Piacenza: 3 € per tutto il carrello, +1 € per ogni negozio in più. Ritiro in negozio gratis. Salvalo.",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza"
+    ],
+    "cta": "Salvalo per quando fai l'ordine.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-14-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-14",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: Fai il tuo carrello: ritiro gratis oppure consegna.",
+    "gancio": "Fai il tuo carrello: ritiro gratis oppure consegna.",
+    "storia": {
+      "testo": "Fai il tuo carrello: ritiro gratis oppure consegna.",
+      "adesivo": "link",
+      "adesivo_testo": "Vai al carrello",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-14-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-15-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-15",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Storia 08:00: Titolari: oggi rispondiamo alle domande che ci fate.",
+    "gancio": "Titolari: oggi rispondiamo alle domande che ci fate.",
+    "storia": {
+      "testo": "Titolari: oggi rispondiamo alle domande che ci fate.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il carosello",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-15-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-15",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "messaggi",
+    "titolo": "Storia 13:00: Cosa vorresti sapere prima di entrare su MyCity?",
+    "gancio": "Cosa vorresti sapere prima di entrare su MyCity?",
+    "storia": {
+      "testo": "Cosa vorresti sapere prima di entrare su MyCity?",
+      "adesivo": "domanda",
+      "adesivo_testo": "Cosa vorresti sapere prima di entrare?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-15-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-15",
+    "ora": "18:30",
+    "formato": "carosello",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Le 4 domande dei titolari prima di entrare",
+    "gancio": "Le 4 domande che ci fanno i titolari.",
+    "slide": [
+      {
+        "titolo": "Le 4 domande che ci fanno i titolari.",
+        "testo": "Tutte le risposte, senza giri di parole.",
+        "foto": "mc1215-a"
+      },
+      {
+        "titolo": "Quanto costa entrare?",
+        "testo": "Niente. Su MyCity si entra e si sta gratis.",
+        "foto": null
+      },
+      {
+        "titolo": "E poi cosa pago?",
+        "testo": "Il 10% solo su quello che vendi tramite MyCity.",
+        "foto": null
+      },
+      {
+        "titolo": "I clienti di chi sono?",
+        "testo": "Tuoi. Chi compra da te resta un tuo cliente.",
+        "foto": "mc1215-b"
+      },
+      {
+        "titolo": "E se non vendo?",
+        "testo": "Non paghi niente. La vetrina resta.",
+        "foto": null
+      },
+      {
+        "titolo": "Come si comincia?",
+        "testo": "Scrivici «ENTRO» in messaggio privato. Ti rispondiamo noi.",
+        "foto": "mc1215-c"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1215-a",
+        "formato": "4:5",
+        "prompt": "Photorealistic shopkeeper leaning on the counter seen from behind, arms folded, in a small brick shop, warm light, soft focus, no face, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1215-b",
+        "formato": "4:5",
+        "prompt": "Photorealistic regular customer's hand placing a coin or paper bag on a wooden counter, close-up, warm light, 85mm f/1.8, no face. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1215-c",
+        "formato": "4:5",
+        "prompt": "Photorealistic smartphone lying on a wooden shop counter next to a coffee cup showing a blurred chat bubble with no readable text, warm light, 50mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": "Le 4 domande che ci fanno i titolari prima di entrare su MyCity.\n\nQuanto costa? Niente. Cosa pago? Il 10% solo su quello che vendi. I clienti di chi sono? Tuoi. E se non vendo? Non paghi.\n\nSe hai un'attività a Piacenza scrivici «ENTRO» in messaggio privato.",
+    "testo_tiktok": "Negozi di Piacenza: le 4 domande su MyCity. Gratis entrare, 10% solo su quello che vendi, clienti tuoi. Scrivi ENTRO in DM.",
+    "hashtag": [
+      "#piacenza",
+      "#commerciolocale",
+      "#negoziopiacenza"
+    ],
+    "cta": "Scrivici «ENTRO» in messaggio privato.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Verificare il testo della commissione sul sito"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-15-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-15",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "messaggi",
+    "titolo": "Storia 20:30: I clienti restano tuoi. Scrivici «ENTRO» in privato.",
+    "gancio": "I clienti restano tuoi. Scrivici «ENTRO» in privato.",
+    "storia": {
+      "testo": "I clienti restano tuoi. Scrivici «ENTRO» in privato.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivici «ENTRO»",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-16-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-16",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "condivisioni",
+    "titolo": "Storia 08:00: Nebbia. Portici. Pane. Capisci?",
+    "gancio": "Nebbia. Portici. Pane. Capisci?",
+    "storia": {
+      "testo": "Nebbia. Portici. Pane. Capisci?",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1216-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1216-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic foggy porticoes of an Emilian town with a loaf of bread in a paper bag on a stone ledge in foreground, 35mm f/2, muted terracotta palette. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-16-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-16",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Nebbia: «non è niente» o «non si vede niente»?",
+    "gancio": "Nebbia: «non è niente» o «non si vede",
+    "storia": {
+      "testo": "Nebbia: «non è niente» o «non si vede niente»?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Nebbia: «non è niente» o «non si vede niente»?",
+      "opzioni": [
+        "Non è niente",
+        "Non si vede niente"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-16-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-16",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "condivisioni",
+    "titolo": "Cose che capisce solo chi vive a Piacenza",
+    "gancio": "Lo capisce solo chi vive a Piacenza.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Lo capisce solo chi vive a Piacenza.",
+        "sotto": null,
+        "foto": "mc1216-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "testo": "La nebbia che «non è niente».",
+        "sotto": null,
+        "foto": "mc1216-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "testo": "Il portico quando piove.",
+        "sotto": null,
+        "foto": "mc1216-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "testo": "Il pane, poi il resto.",
+        "sotto": null,
+        "foto": "mc1216-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "testo": "«Passo a prenderlo io.»",
+        "sotto": null,
+        "foto": "mc1216-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "testo": "Il «ciau» a chi non conosci.",
+        "sotto": "[DA VALIDARE]",
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Mandalo a chi ci ha capito.",
+        "sotto": null,
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1216-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic dense winter fog over a quiet Emilian town square edge with a lone streetlamp, brick facades, 35mm f/2, muted terracotta and gray palette, no landmark. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1216-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic rain falling in front of brick arcade arches, warm shop light on wet pavement, people sheltering as blurred silhouettes, 35mm, cinematic. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1216-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic bakery loaf on a wooden counter beside a paper bag, flour dust, warm light, 50mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1216-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic two hands exchanging a paper bag across a shop counter, warm tungsten light, no faces, 85mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "ironico",
+      "bpm": 100
+    },
+    "didascalia": "Lo capisce solo chi vive a Piacenza: la nebbia che «non è niente», il portico quando piove, il pane prima e il resto dopo, il «passo a prenderlo io», il saluto a uno che non conosci.\n\nMandalo a chi ci ha capito.",
+    "testo_tiktok": "Cose che capisce solo chi vive a Piacenza: nebbia, portici, il pane prima. Mandalo a un piacentino.",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza"
+    ],
+    "cta": "Mandalo a chi ci ha capito.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Il «ciau» e ogni modo di dire: validare con un madrelingua piacentino"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-16-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-16",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: Qual è la cosa che capisce solo chi è di Piacenza?",
+    "gancio": "Qual è la cosa che capisce solo chi",
+    "storia": {
+      "testo": "Qual è la cosa che capisce solo chi è di Piacenza?",
+      "adesivo": "domanda",
+      "adesivo_testo": "La cosa che capisce solo chi è di Piacenza",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-17-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-17",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Il prodotto della settimana è bianco, di capra e sta in u...",
+    "gancio": "Il prodotto della settimana è bianco, di capra",
+    "storia": {
+      "testo": "Il prodotto della settimana è bianco, di capra e sta in un vasetto di vetro.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda la prossima storia",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-17-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-17",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Kefir: lo hai mai provato?",
+    "gancio": "Kefir: lo hai mai provato?",
+    "storia": {
+      "testo": "Kefir: lo hai mai provato?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Kefir: lo hai mai provato?",
+      "opzioni": [
+        "Sì",
+        "Mai"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-17-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-17",
+    "ora": "18:30",
+    "formato": "post",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "visite al sito",
+    "titolo": "Il prodotto della settimana: Kefir di latte di capra biologico",
+    "gancio": "Il prodotto della settimana.",
+    "slide": [
+      {
+        "titolo": "Il prodotto della settimana: kefir di latte di capra biologico",
+        "testo": "Da Pane Quotidiano, Via Calzolai 25. 200 g, in vetro.",
+        "foto": "mc1217-a"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1217-a",
+        "formato": "4:5",
+        "prompt": "Photorealistic generic glass jar of white creamy fermented drink on a pale wooden shelf next to green leaves and a linen cloth, soft diffused window light, 85mm f/2, minimal bright composition, label area blank. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": "Il prodotto della settimana: kefir di latte di capra biologico, 200 g, in vetro.\n\nLo trovi da Pane Quotidiano, Via Calzolai 25, a Piacenza: alimenti bio e dietetici dal 1976. Su MyCity lo ordini da casa, ritiri gratis o consegna a 3 €.\n\nIl link è in bio.",
+    "testo_tiktok": "Prodotto della settimana: kefir di latte di capra biologico di Pane Quotidiano, Piacenza. Ordina da casa su MyCity.",
+    "hashtag": [
+      "#piacenza",
+      "#bio",
+      "#botteghe",
+      "#vivipiacenza"
+    ],
+    "cta": "Ordinalo dal link in bio.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-17-feed",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-17-feed",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "OK del titolare di Pane Quotidiano",
+      "Immagine AI illustrativa, non il prodotto vero: caption «immagine illustrativa»",
+      "Niente prezzi in grafica"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-17-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-17",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: Kefir di latte di capra biologico, da Pane Quotidiano. Lo...",
+    "gancio": "Kefir di latte di capra biologico, da Pane",
+    "storia": {
+      "testo": "Kefir di latte di capra biologico, da Pane Quotidiano. Lo vedi qui.",
+      "adesivo": "link",
+      "adesivo_testo": "Vedi il prodotto",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-17-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-18-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-18",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "salvataggi",
+    "titolo": "Storia 08:00: Sette fasce orarie, dalle 7:30 alle 21. Una è la tua.",
+    "gancio": "Sette fasce orarie, dalle 7:30 alle 21. Una",
+    "storia": {
+      "testo": "Sette fasce orarie, dalle 7:30 alle 21. Una è la tua.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1218-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1218-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic vintage wall clock in a warm kitchen at early morning, steam from a coffee cup below, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il carosello",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-18-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-18",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Mattina o sera?",
+    "gancio": "Mattina o sera?",
+    "storia": {
+      "testo": "Mattina o sera?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Per la spesa: mattina o sera?",
+      "opzioni": [
+        "Mattina",
+        "Sera"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-18-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-18",
+    "ora": "18:30",
+    "formato": "carosello",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "salvataggi",
+    "titolo": "Guida alle fasce orarie: quando scegliere cosa",
+    "gancio": "Quale fascia scegliere?",
+    "slide": [
+      {
+        "titolo": "Quale fascia scegliere?",
+        "testo": "7 fasce, dalle 7:30 alle 21. Ti aiutiamo a scegliere.",
+        "foto": "mc1218-a"
+      },
+      {
+        "titolo": "7:30 - 9",
+        "testo": "Per chi ha finito il latte e scappa al lavoro.",
+        "foto": null
+      },
+      {
+        "titolo": "9 - 11 e 11 - 13",
+        "testo": "La mattina in casa: arriva con calma, anche per il pranzo.",
+        "foto": "mc1218-b"
+      },
+      {
+        "titolo": "13 - 16:30",
+        "testo": "Il pomeriggio lungo: perfetta se ci sei in pausa.",
+        "foto": null
+      },
+      {
+        "titolo": "16:30 - 18 e 18 - 19:30",
+        "testo": "Per la cena: ordina nel pomeriggio, arriva prima di cucinare.",
+        "foto": "mc1218-c"
+      },
+      {
+        "titolo": "19:30 - 21",
+        "testo": "Per chi torna tardi. Ritiro in negozio sempre gratis.",
+        "foto": null
+      },
+      {
+        "titolo": "Salvalo",
+        "testo": "La fascia la scegli tu. Il link per ordinare è in bio.",
+        "foto": null
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1218-a",
+        "formato": "4:5",
+        "prompt": "Photorealistic vintage wall clock above a kitchen door in warm morning light, wooden table with coffee, 35mm f/2, cozy home, terracotta. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1218-b",
+        "formato": "4:5",
+        "prompt": "Photorealistic lunch table set for two with bread, olive oil and a bowl of soup, sunlit window, 50mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1218-c",
+        "formato": "4:5",
+        "prompt": "Photorealistic kitchen counter at dusk with vegetables being chopped, warm lamp, hands only, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": "Quale fascia scegliere? Sono sette, dalle 7:30 alle 21.\n\n7:30-9 per le mattine di corsa. 9-11 e 11-13 per la mattina in casa. 13-16:30 per il pomeriggio. 16:30-18 e 18-19:30 per la cena. 19:30-21 per chi torna tardi.\n\nSalvalo: ti serve quando fai l'ordine. Il link è in bio.",
+    "testo_tiktok": "Fasce orarie MyCity a Piacenza: 7:30-9, 9-11, 11-13, 13-16:30, 16:30-18, 18-19:30, 19:30-21. Guida per scegliere. Salvalo.",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza"
+    ],
+    "cta": "Salvalo per quando fai l'ordine.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-18-feed",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-18-feed",
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-18-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-18",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: Scegli la tua fascia e prova a ordinare.",
+    "gancio": "Scegli la tua fascia e prova a ordinare.",
+    "storia": {
+      "testo": "Scegli la tua fascia e prova a ordinare.",
+      "adesivo": "link",
+      "adesivo_testo": "Scegli la fascia",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-18-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-19-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-19",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "condivisioni",
+    "titolo": "Storia 08:00: Sabato prima di Natale. In bottega c'è già la fila?",
+    "gancio": "Sabato prima di Natale. In bottega c'è già",
+    "storia": {
+      "testo": "Sabato prima di Natale. In bottega c'è già la fila?",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1219-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1219-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic small shop counter in December with brown paper, twine and string lights, no person, warm tungsten light, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-19-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-19",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "salvataggi",
+    "titolo": "Il sabato prima di Natale in bottega",
+    "gancio": "Sabato prima di Natale. Dietro il banco.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Sabato prima di Natale. Dietro il banco.",
+        "sotto": null,
+        "foto": "mc1219-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Si impacchettano i regali.",
+        "sotto": null,
+        "foto": "mc1219-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Si riempiono i cesti.",
+        "sotto": null,
+        "foto": "mc1219-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Si risponde a tutti, con calma.",
+        "sotto": null,
+        "foto": "mc1219-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Si chiude tardi.",
+        "sotto": null,
+        "foto": "mc1219-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Per fare il turno di tutti.",
+        "sotto": "grazie a chi lavora il sabato",
+        "foto": null,
+        "stile": "frase"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1219-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic small shop counter on a December Saturday, warm string lights in the window, wooden counter with brown paper and twine, no person, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1219-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic hands wrapping a small gift in brown paper with red twine, warm tungsten light, 85mm f/1.8, no face. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1219-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic wicker gift basket being filled with jars, bread, and a bottle of wine, straw and linen, warm light, 50mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1219-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic shopkeeper's hands handing a paper bag across a counter to a customer's hands, Christmas lights bokeh behind, no faces, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "natalizio",
+      "bpm": 90
+    },
+    "didascalia": "Il sabato prima di Natale, in bottega: si impacchettano i regali, si riempiono i cesti, si risponde a tutti con calma, si chiude tardi.\n\nÈ il turno di chi lavora mentre noi facciamo i regali. Grazie.\n\nSalvalo e mandalo al tuo negoziante di fiducia.",
+    "testo_tiktok": "Sabato prima di Natale dietro il banco di una bottega di Piacenza: regali, cesti, tante persone. Grazie a chi fa il turno.",
+    "hashtag": [
+      "#piacenza",
+      "#botteghe",
+      "#negozidiquartiere",
+      "#vivipiacenza"
+    ],
+    "cta": "Mandalo al tuo negoziante di fiducia.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Scene illustrative generiche, non una bottega precisa"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-19-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-19",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Regali: già fatti o ancora tutto da fare?",
+    "gancio": "Regali: già fatti o ancora tutto da fare?",
+    "storia": {
+      "testo": "Regali: già fatti o ancora tutto da fare?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Regali: già fatti o ancora tutto da fare?",
+      "opzioni": [
+        "Già fatti",
+        "Ancora da fare"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-19-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-19",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: Se non hai ancora comprato: ordina dal negozio sotto casa.",
+    "gancio": "Se non hai ancora comprato: ordina dal negozio",
+    "storia": {
+      "testo": "Se non hai ancora comprato: ordina dal negozio sotto casa.",
+      "adesivo": "link",
+      "adesivo_testo": "Ordina adesso",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-19-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-20-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-20",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 08:00: Sai dirlo in piacentino? Oggi giochiamo.",
+    "gancio": "Sai dirlo in piacentino? Oggi giochiamo.",
+    "storia": {
+      "testo": "Sai dirlo in piacentino? Oggi giochiamo.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-20-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-20",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Sai dirlo in piacentino? Il gioco dei commenti",
+    "gancio": "Sai dirlo in piacentino?",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Sai dirlo in piacentino?",
+        "sotto": null,
+        "foto": "mc1220-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "«Ti offro un caffè»",
+        "sotto": "scrivilo nei commenti",
+        "foto": "mc1220-a",
+        "stile": "domanda"
+      },
+      {
+        "durata": 3,
+        "testo": "«Passo a prenderlo io»",
+        "sotto": "scrivilo nei commenti",
+        "foto": "mc1220-b",
+        "stile": "domanda"
+      },
+      {
+        "durata": 3,
+        "testo": "«È pronto, vieni a tavola»",
+        "sotto": "scrivilo nei commenti",
+        "foto": "mc1220-c",
+        "stile": "domanda"
+      },
+      {
+        "durata": 3,
+        "testo": "I più bei commenti finiscono nelle storie.",
+        "sotto": null,
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Dai, fateci imparare.",
+        "sotto": "[DA VALIDARE] da un madrelingua",
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1220-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic cafe table by a window with an espresso cup and a handwritten blank paper napkin, fog outside, warm light, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1220-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic hands exchanging a paper bag in a shop doorway, brick wall, warm light, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1220-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic family dinner table with a steaming pot and plates, grandmother's hands serving, no faces, warm tungsten light, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "ironico",
+      "bpm": 98
+    },
+    "didascalia": "Il gioco della domenica: sai dirlo in piacentino?\n\n«Ti offro un caffè». «Passo a prenderlo io». «È pronto, vieni a tavola».\n\nScrivilo nei commenti come lo diresti tu. Le risposte più belle le mettiamo nelle storie, e imparano tutti.",
+    "testo_tiktok": "Sai dirlo in piacentino? Ti offro un caffè, passo a prenderlo io, è pronto a tavola. Scrivilo nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza"
+    ],
+    "cta": "Scrivilo nei commenti.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Nessuna frase dialettale proposta da noi: le risposte vanno validate da un madrelingua prima di rilanciarle",
+      "Chiedere il permesso agli autori dei commenti prima di citarli nelle storie"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-20-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-20",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Scrivi come diresti in piacentino: «Ti offro un caffè».",
+    "gancio": "Scrivi come diresti in piacentino: «Ti offro un",
+    "storia": {
+      "testo": "Scrivi come diresti in piacentino: «Ti offro un caffè».",
+      "adesivo": "domanda",
+      "adesivo_testo": "«Ti offro un caffè» in piacentino",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-20-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-20",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: Le risposte più belle le rilanciamo, previa verifica con ...",
+    "gancio": "Le risposte più belle le rilanciamo, previa verifica",
+    "storia": {
+      "testo": "Le risposte più belle le rilanciamo, previa verifica con un madrelingua. [DA VALIDARE]",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Continua a scrivere",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [
+      "Verifica dialetto con un madrelingua"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-21-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-21",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Storia 08:00: Titolare, mancano pochi giorni a Natale.",
+    "gancio": "Titolare, mancano pochi giorni a Natale.",
+    "storia": {
+      "testo": "Titolare, mancano pochi giorni a Natale.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-21-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-21",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: La tua attività ha già pensato a una vetrina online?",
+    "gancio": "La tua attività ha già pensato a una",
+    "storia": {
+      "testo": "La tua attività ha già pensato a una vetrina online?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Vetrina online: l'hai già pensata?",
+      "opzioni": [
+        "Sì",
+        "Ci sto pensando"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-21-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-21",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Titolare: il Natale in vetrina, gratis",
+    "gancio": "Titolare, il Natale ti arriva in casa.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Titolare, il tuo Natale non finisce in vetrina.",
+        "sotto": null,
+        "foto": "mc1221-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Chi cerca un regalo guarda prima il telefono.",
+        "sotto": null,
+        "foto": "mc1221-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Su MyCity la tua vetrina c'è.",
+        "sotto": "gratis, ordini dal tuo telefono",
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Paghi il 10% solo su quello che vendi.",
+        "sotto": null,
+        "foto": "mc1221-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "I clienti restano tuoi.",
+        "sotto": null,
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Hai un'attività a Piacenza?",
+        "sotto": "scrivici «ENTRO» in DM",
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1221-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic shop window in December with warm lights and a hand-arranged display of gift baskets without readable labels, brick street, 35mm f/2, evening glow. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1221-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic person from behind scrolling a smartphone in a cozy living room with a Christmas tree glowing in the background, shallow depth of field, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1221-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic shopkeeper's hands tying a ribbon on a brown paper bag on a wooden counter, Christmas lights, no face, 85mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "natalizio",
+      "bpm": 92
+    },
+    "didascalia": "Titolare, il tuo Natale non finisce in vetrina. Chi cerca un regalo guarda prima il telefono.\n\nSu MyCity la tua vetrina c'è, gratis. Paghi il 10% solo su quello che vendi, e i clienti restano tuoi.\n\nHai un'attività a Piacenza? Scrivici «ENTRO» in messaggio privato.",
+    "testo_tiktok": "Negozi di Piacenza: il Natale arriva anche dal telefono. Entra gratis su MyCity, 10% solo su quello che vendi. Scrivi ENTRO in DM.",
+    "hashtag": [
+      "#piacenza",
+      "#commerciolocale",
+      "#negoziopiacenza"
+    ],
+    "cta": "Scrivici «ENTRO» in messaggio privato.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Verificare il testo della commissione sul sito"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-21-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-21",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "messaggi",
+    "titolo": "Storia 20:30: Cosa ti frena dall'entrare su MyCity? Rispondi, ti ascolt...",
+    "gancio": "Cosa ti frena dall'entrare su MyCity? Rispondi, ti",
+    "storia": {
+      "testo": "Cosa ti frena dall'entrare su MyCity? Rispondi, ti ascoltiamo.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Cosa ti frena dall'entrare?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-22-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-22",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "salvataggi",
+    "titolo": "Storia 08:00: Regalo dell'ultimo minuto: sì, si può.",
+    "gancio": "Regalo dell'ultimo minuto: sì, si può.",
+    "storia": {
+      "testo": "Regalo dell'ultimo minuto: sì, si può.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-22-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-22",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Il ritiro in negozio costa...",
+    "gancio": "Il ritiro in negozio costa...",
+    "storia": {
+      "testo": "Il ritiro in negozio costa...",
+      "adesivo": "quiz",
+      "adesivo_testo": "Il ritiro in negozio costa... Risposta giusta: niente, è gratis",
+      "opzioni": [
+        "Niente",
+        "3 €",
+        "1 €"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-22-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-22",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "salvataggi",
+    "titolo": "Regalo dell'ultimo momento: ritiro gratis",
+    "gancio": "Regalo dell'ultimo minuto? Esiste.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Regalo dell'ultimo minuto? Esiste.",
+        "sotto": null,
+        "foto": "mc1222-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Scegli dal negozio sotto casa.",
+        "sotto": null,
+        "foto": "mc1222-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Scegli la fascia che ti sta bene.",
+        "sotto": null,
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Ritiri tu: gratis.",
+        "sotto": null,
+        "foto": "mc1222-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Oppure te lo portano: 3 €.",
+        "sotto": null,
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Ordina presto: i giorni sono pochi.",
+        "sotto": null,
+        "foto": "mc1222-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Salvalo per il 23.",
+        "sotto": null,
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1222-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic panicked-looking hands holding a list on a kitchen table, scattered ribbons and brown paper, Christmas tree glow, humorous mood, no face, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1222-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic small neighborhood shop shelf with gift-ready jars and baskets, warm lights, 50mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1222-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic person from behind leaving a shop with a wrapped gift and a paper bag, Christmas lights, 35mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1222-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic neatly wrapped gift on a wooden table beside a ribbon and a candle, 85mm f/1.8, warm light. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "energico",
+      "bpm": 108
+    },
+    "didascalia": "Il regalo dell'ultimo minuto esiste.\n\nScegli dal negozio sotto casa, scegli la fascia, ritiri tu gratis oppure te lo portano a 3 €. Ordina presto, che i giorni sono pochi.\n\nSalvalo per il 23.",
+    "testo_tiktok": "Regalo di Natale dell'ultimo minuto a Piacenza: ordina dal negozio sotto casa, ritiro gratis o consegna 3 €. Salvalo.",
+    "hashtag": [
+      "#piacenza",
+      "#natale",
+      "#vivipiacenza"
+    ],
+    "cta": "Salvalo per il 23.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Controllare disponibilità e giorni di consegna sul sito prima di pubblicare"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-22-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-22",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: Ordina presto: i giorni sono pochi.",
+    "gancio": "Ordina presto: i giorni sono pochi.",
+    "storia": {
+      "testo": "Ordina presto: i giorni sono pochi.",
+      "adesivo": "link",
+      "adesivo_testo": "Ordina adesso",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-22-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-23-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-23",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "salvataggi",
+    "titolo": "Storia 08:00: Come si fa un cesto di Natale? Dietro le quinte, oggi.",
+    "gancio": "Come si fa un cesto di Natale? Dietro",
+    "storia": {
+      "testo": "Come si fa un cesto di Natale? Dietro le quinte, oggi.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1223-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1223-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic empty wicker basket with straw and a ribbon on a wooden counter, warm light, 50mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-23-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-23",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Cesto di Natale: dolce o salato?",
+    "gancio": "Cesto di Natale: dolce o salato?",
+    "storia": {
+      "testo": "Cesto di Natale: dolce o salato?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Cesto di Natale: dolce o salato?",
+      "opzioni": [
+        "Dolce",
+        "Salato"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-23-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-23",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "visite al sito",
+    "titolo": "Come si prepara un cesto di Natale",
+    "gancio": "Come nasce un cesto di Natale.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Come nasce un cesto di Natale.",
+        "sotto": null,
+        "foto": "mc1223-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Prima la paglia.",
+        "sotto": null,
+        "foto": "mc1223-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Poi il pane e i vasetti.",
+        "sotto": null,
+        "foto": "mc1223-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Qualcosa di dolce.",
+        "sotto": null,
+        "foto": "mc1223-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Qualcosa da bere.",
+        "sotto": null,
+        "foto": "mc1223-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Un fiocco. E fatto.",
+        "sotto": null,
+        "foto": "mc1223-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Chiedilo al tuo negozio di fiducia.",
+        "sotto": null,
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1223-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic empty wicker basket on a wooden counter filled with straw, warm shop light, 50mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1223-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic basket with a loaf of bread, glass jars of preserves and a bottle of red wine, linen cloth, 50mm f/2, warm. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1223-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic plate of Italian Christmas sweets and dried fruit on a wooden board, candles, 85mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1223-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic finished gift basket with a red ribbon on a table beside a lit Christmas tree, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "natalizio",
+      "bpm": 90
+    },
+    "didascalia": "Come nasce un cesto di Natale: la paglia, il pane e i vasetti, qualcosa di dolce, qualcosa da bere, un fiocco.\n\nChiedilo al tuo negozio di fiducia: farlo da loro è sempre più bello che da uno scaffale.\n\nSe vuoi ordinare da casa, il link è in bio.",
+    "testo_tiktok": "Come nasce un cesto di Natale di una bottega di Piacenza: paglia, pane, vasetti, un fiocco. Chiedilo al tuo negozio di fiducia.",
+    "hashtag": [
+      "#piacenza",
+      "#natale",
+      "#vivipiacenza"
+    ],
+    "cta": "Chiedilo al tuo negozio di fiducia, o ordina dal link in bio.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-23-feed",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-23-feed",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Scene illustrative generiche: nessun negozio nominato"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-23-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-23",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "condivisioni",
+    "titolo": "Storia 20:30: Quanto manca a Natale?",
+    "gancio": "Quanto manca a Natale?",
+    "storia": {
+      "testo": "Quanto manca a Natale?",
+      "adesivo": "conto-alla-rovescia",
+      "adesivo_testo": "Natale: 25 dicembre",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Attiva il promemoria",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-24-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-24",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "commenti",
+    "titolo": "Storia 08:00: Buona Vigilia, Piacenza.",
+    "gancio": "Buona Vigilia, Piacenza.",
+    "storia": {
+      "testo": "Buona Vigilia, Piacenza.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1224-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1224-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic window of a small shop at night with a wreath and candle, light mist outside, brick wall, 35mm f/1.8, golden glow. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi al post",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-24-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-24",
+    "ora": "11:30",
+    "formato": "post",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "commenti",
+    "titolo": "Vigilia: buon Natale a chi ha tenuto aperto",
+    "gancio": "Vigilia di Natale. Grazie.",
+    "slide": [
+      {
+        "titolo": "Buona vigilia, Piacenza.",
+        "testo": "Grazie a chi ha tenuto la luce accesa fino all'ultimo. Domani fermiamoci.",
+        "foto": "mc1224-a"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1224-a",
+        "formato": "4:5",
+        "prompt": "Photorealistic warm window of a small shop closing on Christmas Eve, a lit candle and a wreath on the door, brick wall, light snow-like mist outside, 35mm f/1.8, golden and terracotta glow, no readable text. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": "Vigilia di Natale. Grazie a chi ha tenuto la luce accesa fino all'ultimo: i negozi, i fornai, chi ti ha servito stamattina.\n\nDomani fermiamoci tutti. Cosa c'è sulla tua tavola? Scrivilo qui sotto.",
+    "testo_tiktok": "Vigilia di Natale a Piacenza: grazie a chi ha tenuto la luce accesa. Cosa c'è sulla tua tavola?",
+    "hashtag": [
+      "#piacenza",
+      "#natale",
+      "#vivipiacenza"
+    ],
+    "cta": "Scrivi cosa c'è sulla tua tavola.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-24-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-24",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Stasera: pesce o carne?",
+    "gancio": "Stasera: pesce o carne?",
+    "storia": {
+      "testo": "Stasera: pesce o carne?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Stasera: pesce o carne?",
+      "opzioni": [
+        "Pesce",
+        "Carne"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-24-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-24",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "condivisioni",
+    "titolo": "Storia 20:30: Grazie a chi ha lavorato oggi. Buon Natale.",
+    "gancio": "Grazie a chi ha lavorato oggi. Buon Natale.",
+    "storia": {
+      "testo": "Grazie a chi ha lavorato oggi. Buon Natale.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Condividi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-25-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-25",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 08:00: Buon Natale.",
+    "gancio": "Buon Natale.",
+    "storia": {
+      "testo": "Buon Natale.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1225-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1225-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic Christmas table with white tablecloth, candles, and a steaming tureen of broth, warm light, 35mm f/2, no people. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi al post",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-25-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-25",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "condivisioni",
+    "titolo": "Natale a Piacenza: la tavola e il brodo",
+    "gancio": "Natale a Piacenza comincia dal brodo.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Natale a Piacenza comincia dal brodo.",
+        "sotto": null,
+        "foto": "mc1225-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Il brodo caldo.",
+        "sotto": null,
+        "foto": "mc1225-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Gli anolini.",
+        "sotto": null,
+        "foto": "mc1225-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "La tavola lunga.",
+        "sotto": null,
+        "foto": "mc1225-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Qualcuno che arriva sempre in ritardo.",
+        "sotto": null,
+        "foto": "mc1225-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Buon Natale.",
+        "sotto": "scrivi cosa non manca mai a casa tua",
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1225-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic big pot of golden broth steaming on a stove in a warm Emilian kitchen, 50mm f/2, window light, wooden spoon. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1225-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic close-up of small stuffed pasta in a white bowl of golden broth, steam rising, candlelight, 85mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1225-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic long Christmas table with white tablecloth, candles, bread and wine, many plates, no people, warm light, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1225-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic front door of a brick house opening with a hand holding a gift bag, warm hallway light, no face, 35mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "natalizio",
+      "bpm": 82
+    },
+    "didascalia": "Natale a Piacenza comincia dal brodo caldo. Gli anolini, la tavola lunga, qualcuno che arriva sempre in ritardo.\n\nBuon Natale a te e ai tuoi. Cosa non manca mai sulla tavola di casa tua? Scrivilo qui sotto.",
+    "testo_tiktok": "Natale a Piacenza: il brodo, gli anolini, la tavola lunga. Cosa non manca mai a casa tua? Buon Natale.",
+    "hashtag": [
+      "#piacenza",
+      "#natale",
+      "#vivipiacenza"
+    ],
+    "cta": "Scrivi cosa non manca mai sulla tua tavola.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Tradizione degli anolini in brodo a Natale: confermare con un piacentino"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-25-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-25",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Cosa non manca mai sulla tua tavola?",
+    "gancio": "Cosa non manca mai sulla tua tavola?",
+    "storia": {
+      "testo": "Cosa non manca mai sulla tua tavola?",
+      "adesivo": "domanda",
+      "adesivo_testo": "Cosa non manca mai sulla tua tavola?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-25-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-25",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: Oggi si riposa. Ci vediamo domani.",
+    "gancio": "Oggi si riposa. Ci vediamo domani.",
+    "storia": {
+      "testo": "Oggi si riposa. Ci vediamo domani.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Buone feste",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-26-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-26",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "commenti",
+    "titolo": "Storia 08:00: Santo Stefano. Cosa avanza?",
+    "gancio": "Santo Stefano. Cosa avanza?",
+    "storia": {
+      "testo": "Santo Stefano. Cosa avanza?",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-26-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-26",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "visite al sito",
+    "titolo": "Santo Stefano: il frigo vuoto dopo le feste",
+    "gancio": "Santo Stefano: frigo pieno di avanzi.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Santo Stefano: il frigo è pieno di avanzi.",
+        "sotto": null,
+        "foto": "mc1226-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Ma manca il pane. E il latte.",
+        "sotto": null,
+        "foto": "mc1226-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Ordini dal negozio sotto casa.",
+        "sotto": null,
+        "foto": "mc1226-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Scegli la fascia.",
+        "sotto": null,
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Ritiri in pigiama? Gratis.",
+        "sotto": "o consegna a 3 €",
+        "foto": "mc1226-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Link in bio.",
+        "sotto": null,
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1226-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic open refrigerator filled with covered dishes of leftovers, a cozy kitchen in winter light, humorous mood, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1226-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic smartphone held in hand in a messy post-Christmas living room, blurred screen with no readable text, 50mm f/1.8, warm light. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1226-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic person from behind in a wool coat over pajamas holding a paper bag at a shop door, cold morning, 35mm, humorous mood. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "ironico",
+      "bpm": 96
+    },
+    "didascalia": "Santo Stefano: il frigo è pieno di avanzi ma manca il pane. E il latte.\n\nOrdini dal negozio sotto casa, scegli la fascia, ritiri tu gratis oppure te lo portano a 3 €.\n\nIl link è in bio.",
+    "testo_tiktok": "Santo Stefano a Piacenza: frigo pieno di avanzi ma manca il pane. Ordina dal negozio sotto casa. Ritiro gratis, consegna 3 €.",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza"
+    ],
+    "cta": "Ordina dal link in bio.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-26-feed",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-26-feed",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Controllare quali negozi sono aperti e consegnano il 26/12 prima di invitare a ordinare"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-26-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-26",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Avanzi per colazione: sì o no?",
+    "gancio": "Avanzi per colazione: sì o no?",
+    "storia": {
+      "testo": "Avanzi per colazione: sì o no?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Avanzi per colazione: sì o no?",
+      "opzioni": [
+        "Sì",
+        "No"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-26-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-26",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: Manca il pane? Ordina dal negozio sotto casa.",
+    "gancio": "Manca il pane? Ordina dal negozio sotto casa.",
+    "storia": {
+      "testo": "Manca il pane? Ordina dal negozio sotto casa.",
+      "adesivo": "link",
+      "adesivo_testo": "Ordina adesso",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-26-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-27-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-27",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "salvataggi",
+    "titolo": "Storia 08:00: Quanto conosci Piacenza? Quiz di oggi.",
+    "gancio": "Quanto conosci Piacenza? Quiz di oggi.",
+    "storia": {
+      "testo": "Quanto conosci Piacenza? Quiz di oggi.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il carosello",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-27-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-27",
+    "ora": "11:30",
+    "formato": "carosello",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "salvataggi",
+    "titolo": "5 cose da sapere sulla città (quiz per salvare)",
+    "gancio": "Quanto conosci Piacenza?",
+    "slide": [
+      {
+        "titolo": "Quanto conosci Piacenza?",
+        "testo": "5 cose da sapere sulla nostra città. Salva e sfida un amico.",
+        "foto": "mc1227-a"
+      },
+      {
+        "titolo": "La Primogenita d'Italia",
+        "testo": "Così è chiamata Piacenza, per essere stata la prima città a chiedere di unirsi al Regno d'Italia, nel 1848.",
+        "foto": "mc1227-b"
+      },
+      {
+        "titolo": "Un fiume, il Po",
+        "testo": "La città guarda il fiume più lungo d'Italia: qui il Po non è sullo sfondo, è casa.",
+        "foto": "mc1227-c"
+      },
+      {
+        "titolo": "Una cucina, tre DOP",
+        "testo": "Coppa, pancetta e salame: tre salumi DOP che nascono in questa terra.",
+        "foto": "mc1227-d"
+      },
+      {
+        "titolo": "Portici e nebbia",
+        "testo": "Se non l'hai mai attraversata a novembre, non puoi dire di conoscerla.",
+        "foto": "mc1227-e"
+      },
+      {
+        "titolo": "Quanto ne sapevi?",
+        "testo": "Scrivi il tuo punteggio (su 5) qui sotto.",
+        "foto": null
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1227-a",
+        "formato": "4:5",
+        "prompt": "Photorealistic ancient brick wall of an Italian old town with a blue-hour sky, warm street lamp, 35mm f/2, no landmark. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1227-b",
+        "formato": "4:5",
+        "prompt": "Photorealistic detail of an old stone wall with a blank weathered plaque, soft side light, 85mm f/2, illustration-like calm mood. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1227-c",
+        "formato": "4:5",
+        "prompt": "Photorealistic wide river landscape at dawn with mist on the water and poplar trees on the bank, soft golden light, 35mm, calm mood. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1227-d",
+        "formato": "4:5",
+        "prompt": "Photorealistic wooden board with slices of cured pork products and a small knife, rustic table, 50mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1227-e",
+        "formato": "4:5",
+        "prompt": "Photorealistic brick porticoes in winter fog, a lone passerby silhouette far away, 35mm f/2, no landmark. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": "Quanto conosci Piacenza? Cinque cose da sapere sulla nostra città: la Primogenita d'Italia, il Po, le tre DOP del tagliere, i portici, la nebbia.\n\nSalva il carosello, sfida un amico e scrivi qui sotto il tuo punteggio su 5.",
+    "testo_tiktok": "Quanto conosci Piacenza? 5 cose da sapere: Primogenita d'Italia, il Po, le DOP, portici e nebbia. Qual è il tuo punteggio?",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza"
+    ],
+    "cta": "Scrivi il tuo punteggio su 5.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Verificare «Primogenita d'Italia» e anno 1848 su fonte storica",
+      "Verificare «fiume più lungo d'Italia» e i tre DOP"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-27-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-27",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Quale fiume passa accanto a Piacenza?",
+    "gancio": "Quale fiume passa accanto a Piacenza?",
+    "storia": {
+      "testo": "Quale fiume passa accanto a Piacenza?",
+      "adesivo": "quiz",
+      "adesivo_testo": "Quale fiume passa accanto a Piacenza? Risposta giusta: il Po",
+      "opzioni": [
+        "Il Po",
+        "L'Adige",
+        "L'Arno"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-27-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-27",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "salvataggi",
+    "titolo": "Storia 20:30: Salva il carosello e sfida un amico.",
+    "gancio": "Salva il carosello e sfida un amico.",
+    "storia": {
+      "testo": "Salva il carosello e sfida un amico.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vai al post",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-28-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-28",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Il prodotto della settimana è verde.",
+    "gancio": "Il prodotto della settimana è verde.",
+    "storia": {
+      "testo": "Il prodotto della settimana è verde.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1228-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1228-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic small glass jar of basil pesto with fresh basil leaves on marble, bright window light, 85mm f/1.8, label blank. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-28-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-28",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Pesto: pasta o pane?",
+    "gancio": "Pesto: pasta o pane?",
+    "storia": {
+      "testo": "Pesto: pasta o pane?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Pesto: pasta o pane?",
+      "opzioni": [
+        "Pasta",
+        "Pane"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-28-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-28",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "visite al sito",
+    "titolo": "Il prodotto della settimana: Pesto Genovese Bio",
+    "gancio": "Il prodotto della settimana: il pesto.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Il prodotto della settimana: il pesto.",
+        "sotto": null,
+        "foto": "mc1228-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Pesto Genovese Bio.",
+        "sotto": "120 g",
+        "foto": "mc1228-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Da Pane Quotidiano.",
+        "sotto": "Via Calzolai 25, Piacenza",
+        "foto": "mc1228-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Bio e dietetici dal 1976.",
+        "sotto": "fonte: scheda del negozio",
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Un cucchiaio e la pasta è fatta.",
+        "sotto": null,
+        "foto": "mc1228-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Lo ordini su MyCity.",
+        "sotto": "ritiro gratis o consegna 3 €",
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Link in bio.",
+        "sotto": null,
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1228-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic small glass jar of green basil pesto beside a handful of fresh basil leaves on a marble surface, 85mm f/1.8, bright window light, label area blank. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1228-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic wooden shelf in a small food shop with assorted organic jars, plants, linen, warm morning light, 35mm f/2, label-free jars. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1228-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic pasta in a bowl topped with green basil sauce and a fork twirling, steam, wooden table, 50mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 98
+    },
+    "didascalia": "Il prodotto della settimana: Pesto Genovese Bio, 120 g.\n\nLo trovi da Pane Quotidiano, Via Calzolai 25, a Piacenza: alimenti bio e dietetici dal 1976. Su MyCity lo ordini da casa, ritiro gratis o consegna a 3 €.\n\nIl link è in bio.",
+    "testo_tiktok": "Prodotto della settimana: Pesto Genovese Bio di Pane Quotidiano a Piacenza. Ordina su MyCity, ritiro gratis, consegna 3 €.",
+    "hashtag": [
+      "#piacenza",
+      "#bio",
+      "#botteghe",
+      "#vivipiacenza"
+    ],
+    "cta": "Ordinalo dal link in bio.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-28-feed",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-28-feed",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "OK del titolare di Pane Quotidiano",
+      "Immagini AI illustrative, non il prodotto vero",
+      "Niente prezzi in grafica"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-28-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-28",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: Pesto Genovese Bio da Pane Quotidiano, 120 g. Lo vedi qui.",
+    "gancio": "Pesto Genovese Bio da Pane Quotidiano, 120 g.",
+    "storia": {
+      "testo": "Pesto Genovese Bio da Pane Quotidiano, 120 g. Lo vedi qui.",
+      "adesivo": "link",
+      "adesivo_testo": "Vedi il prodotto",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-28-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-29-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-29",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Storia 08:00: Titolare, prima della fine dell'anno.",
+    "gancio": "Titolare, prima della fine dell'anno.",
+    "storia": {
+      "testo": "Titolare, prima della fine dell'anno.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-29-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-29",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Prima del 2027: hai già una vetrina online?",
+    "gancio": "Prima del 2027: hai già una vetrina online?",
+    "storia": {
+      "testo": "Prima del 2027: hai già una vetrina online?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Prima del 2027: hai già una vetrina online?",
+      "opzioni": [
+        "Sì",
+        "No"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-29-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-29",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Titolare: prima del 2027, una vetrina in più",
+    "gancio": "Prima del 2027, una vetrina in più.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Prima del 2027, una vetrina in più.",
+        "sotto": null,
+        "foto": "mc1229-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Entrare su MyCity è gratis.",
+        "sotto": null,
+        "foto": "mc1229-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Il 10% solo su quello che vendi.",
+        "sotto": null,
+        "foto": null,
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "I clienti restano tuoi.",
+        "sotto": null,
+        "foto": "mc1229-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Si comincia con un messaggio.",
+        "sotto": null,
+        "foto": "mc1229-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Scrivici «ENTRO» in DM.",
+        "sotto": "la tua attività, la tua vetrina",
+        "foto": null,
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1229-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic shop door in the early morning with a hand turning a key, December light, brick wall, no text, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1229-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic shopkeeper's apron and hands behind the counter, reassuring pose, warm shop light, no face, 85mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1229-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic smartphone held by a hand in a small shop, blurred messaging screen with no readable text, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "calmo",
+      "bpm": 88
+    },
+    "didascalia": "Prima del 2027, una vetrina in più per la tua attività.\n\nEntrare su MyCity è gratis, il 10% lo paghi solo su quello che vendi, i clienti restano tuoi. Si comincia con un messaggio.\n\nHai un'attività a Piacenza? Scrivici «ENTRO» in privato.",
+    "testo_tiktok": "Negozi di Piacenza: prima del 2027 una vetrina in più. Gratis entrare su MyCity, 10% solo su quello che vendi. Scrivi ENTRO in DM.",
+    "hashtag": [
+      "#piacenza",
+      "#commerciolocale",
+      "#negoziopiacenza"
+    ],
+    "cta": "Scrivici «ENTRO» in privato.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Verificare il testo della commissione sul sito"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-29-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-29",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "messaggi",
+    "titolo": "Storia 20:30: Scrivici «ENTRO» e ti spieghiamo come si comincia.",
+    "gancio": "Scrivici «ENTRO» e ti spieghiamo come si comincia.",
+    "storia": {
+      "testo": "Scrivici «ENTRO» e ti spieghiamo come si comincia.",
+      "adesivo": "domanda",
+      "adesivo_testo": "La tua domanda prima di entrare",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivici «ENTRO»",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-30-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-30",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "commenti",
+    "titolo": "Storia 08:00: Cosa metti nella lista del 2027? Noi: fare la spesa dai n...",
+    "gancio": "Cosa metti nella lista del 2027? Noi: fare",
+    "storia": {
+      "testo": "Cosa metti nella lista del 2027? Noi: fare la spesa dai nostri.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il carosello",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-30-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-30",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Un buon proposito per Piacenza nel 2027?",
+    "gancio": "Un buon proposito per Piacenza nel 2027?",
+    "storia": {
+      "testo": "Un buon proposito per Piacenza nel 2027?",
+      "adesivo": "domanda",
+      "adesivo_testo": "Un buon proposito per Piacenza nel 2027",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-30-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-30",
+    "ora": "18:30",
+    "formato": "carosello",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Il tuo 2027 comincia con una vetrina",
+    "gancio": "Il 2027 della tua attività.",
+    "slide": [
+      {
+        "titolo": "Il 2027 della tua attività.",
+        "testo": "Tre cose da mettere sulla lista di gennaio.",
+        "foto": "mc1230-a"
+      },
+      {
+        "titolo": "1. Fatti trovare",
+        "testo": "Una vetrina online dove chi abita vicino a te può ordinare.",
+        "foto": "mc1230-b"
+      },
+      {
+        "titolo": "2. Tieni i tuoi clienti",
+        "testo": "Chi compra da te resta un tuo cliente.",
+        "foto": null
+      },
+      {
+        "titolo": "3. Paga solo se vendi",
+        "testo": "Il 10% solo su quello che vendi tramite MyCity. Entrare è gratis.",
+        "foto": null
+      },
+      {
+        "titolo": "Il primo passo è un messaggio",
+        "testo": "Scrivici «ENTRO» in privato. Ti rispondiamo noi.",
+        "foto": "mc1230-c"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1230-a",
+        "formato": "4:5",
+        "prompt": "Photorealistic wall calendar page for the new year with blank dates on a wooden shop wall, pen beside it, warm morning light, no readable text, 50mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1230-b",
+        "formato": "4:5",
+        "prompt": "Photorealistic shop window with warm glow viewed from the street at dusk, brick facade, reflections, 35mm f/1.8, no readable signs. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1230-c",
+        "formato": "4:5",
+        "prompt": "Photorealistic hand typing on a smartphone resting on a wooden counter beside a notebook and coffee, blurred screen, 85mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": "Il 2027 della tua attività, tre cose da mettere sulla lista.\n\n1. Fatti trovare, con una vetrina dove ordina chi abita vicino a te. 2. Tieni i tuoi clienti: restano tuoi. 3. Paga solo se vendi: entrare è gratis, il 10% è solo su quello che vendi.\n\nIl primo passo è un messaggio: scrivici «ENTRO» in privato.",
+    "testo_tiktok": "Il 2027 della tua attività a Piacenza: una vetrina, clienti tuoi, 10% solo su quello che vendi. Scrivi ENTRO in DM.",
+    "hashtag": [
+      "#piacenza",
+      "#commerciolocale",
+      "#negoziopiacenza"
+    ],
+    "cta": "Scrivici «ENTRO» in privato.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Verificare il testo della commissione sul sito"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-30-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-30",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: Domani si brinda: ordina oggi quello che ti manca.",
+    "gancio": "Domani si brinda: ordina oggi quello che ti",
+    "storia": {
+      "testo": "Domani si brinda: ordina oggi quello che ti manca.",
+      "adesivo": "link",
+      "adesivo_testo": "Ordina adesso",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-30-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-31-storia-1",
+    "marchio": "mycity",
+    "giorno": "2026-12-31",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "commenti",
+    "titolo": "Storia 08:00: Ultimo giorno dell'anno. Buongiorno, Piacenza.",
+    "gancio": "Ultimo giorno dell'anno. Buongiorno, Piacenza.",
+    "storia": {
+      "testo": "Ultimo giorno dell'anno. Buongiorno, Piacenza.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc1231-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc1231-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic quiet foggy porticoed street on the last morning of the year, warm cafe glow, 35mm f/2, no people, no landmark. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il reel",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-31-storia-2",
+    "marchio": "mycity",
+    "giorno": "2026-12-31",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Cenone: a casa o fuori?",
+    "gancio": "Cenone: a casa o fuori?",
+    "storia": {
+      "testo": "Cenone: a casa o fuori?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Cenone: a casa o fuori?",
+      "opzioni": [
+        "A casa",
+        "Fuori"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Vota",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-31-feed",
+    "marchio": "mycity",
+    "giorno": "2026-12-31",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "condivisioni",
+    "titolo": "Capodanno: il brindisi della città",
+    "gancio": "L'ultima sera dell'anno, Piacenza.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "L'ultima sera dell'anno, Piacenza.",
+        "sotto": null,
+        "foto": "mc1231-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Il tagliere è pronto.",
+        "sotto": null,
+        "foto": "mc1231-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "I bicchieri anche.",
+        "sotto": null,
+        "foto": "mc1231-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Qualcuno è già in ritardo.",
+        "sotto": null,
+        "foto": "mc1231-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Grazie a chi ha fatto il turno quest'anno.",
+        "sotto": null,
+        "foto": "mc1231-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Cosa speri nel 2027?",
+        "sotto": "scrivilo nei commenti",
+        "foto": null,
+        "stile": "domanda"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1231-a",
+        "formato": "9:16",
+        "prompt": "Photorealistic winter night in an Emilian old town, porticoes with warm lights and mist, a lone streetlamp, 35mm f/1.8, golden bokeh, no landmark. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1231-b",
+        "formato": "9:16",
+        "prompt": "Photorealistic New Year's Eve table with a wooden board of cured meats and cheese, candles, 50mm f/2, warm. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1231-c",
+        "formato": "9:16",
+        "prompt": "Photorealistic two flutes of sparkling wine clinking on a festive table, golden bokeh lights, 85mm f/1.8, hands only. No text, no logos, no readable signs, no recognizable real landmark."
+      },
+      {
+        "id": "mc1231-d",
+        "formato": "9:16",
+        "prompt": "Photorealistic apartment door opening with warm light and a guest's hand holding a bottle, 35mm f/2, no face. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": {
+      "umore": "natalizio",
+      "bpm": 100
+    },
+    "didascalia": "L'ultima sera dell'anno, Piacenza. Il tagliere è pronto, i bicchieri anche, qualcuno è già in ritardo.\n\nGrazie a chi ha fatto il turno quest'anno: nelle botteghe, nelle case, dietro un banco. Cosa speri per il 2027? Scrivilo qui sotto.",
+    "testo_tiktok": "Ultima sera dell'anno a Piacenza: grazie a chi ha fatto il turno. Cosa speri nel 2027? Scrivilo nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#natale",
+      "#vivipiacenza"
+    ],
+    "cta": "Scrivi cosa speri nel 2027.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-31-storia-3",
+    "marchio": "mycity",
+    "giorno": "2026-12-31",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "condivisioni",
+    "titolo": "Storia 20:30: Quanto manca a mezzanotte?",
+    "gancio": "Quanto manca a mezzanotte?",
+    "storia": {
+      "testo": "Quanto manca a mezzanotte?",
+      "adesivo": "conto-alla-rovescia",
+      "adesivo_testo": "Capodanno: mezzanotte",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Attiva il promemoria",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-01-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-01",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 08:00: Buon anno, Piacenza.",
+    "gancio": "Buon anno, Piacenza.",
+    "storia": {
+      "testo": "Buon anno, Piacenza.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0101-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0101-st1",
+        "formato": "9:16",
+        "prompt": "Photorealistic New Year morning espresso cups on a marble table by a window with misty porticoes outside, 85mm f/1.8, calm warm mood. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi al post",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-01-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-01",
+    "ora": "11:30",
+    "formato": "post",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Il primo caffè del 2027",
+    "gancio": "Il primo caffè del 2027.",
+    "slide": [
+      {
+        "titolo": "Il primo caffè del 2027.",
+        "testo": "Buon anno, Piacenza. Con chi lo bevi?",
+        "foto": "mc0101-a"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0101-a",
+        "formato": "4:5",
+        "prompt": "Photorealistic New Year morning, a steaming espresso cup on a small marble table beside a window overlooking porticoes in soft winter fog, two cups, 85mm f/1.8, warm and calm mood, no landmark. No text, no logos, no readable signs, no recognizable real landmark."
+      }
+    ],
+    "musica": null,
+    "didascalia": "Il primo caffè del 2027. Buon anno, Piacenza.\n\nCon chi lo bevi? Taggalo qui sotto.",
+    "testo_tiktok": "Il primo caffè del 2027 a Piacenza. Buon anno. Con chi lo bevi?",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza"
+    ],
+    "cta": "Taggalo nei commenti.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-01-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-01",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: Il tuo buon proposito per quest'anno?",
+    "gancio": "Il tuo buon proposito per quest'anno?",
+    "storia": {
+      "testo": "Il tuo buon proposito per quest'anno?",
+      "adesivo": "domanda",
+      "adesivo_testo": "Il tuo buon proposito per quest'anno",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-01-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-01",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: Il nostro: tenere accesa la città. Fai il tuo turno.",
+    "gancio": "Il nostro: tenere accesa la città. Fai il",
+    "storia": {
+      "testo": "Il nostro: tenere accesa la città. Fai il tuo turno.",
+      "adesivo": "link",
+      "adesivo_testo": "Inizia dal sito",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Tocca il link",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2027-01-01-storia-3",
+    "primo_commento": null,
+    "etichetta_ai": false,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  }
+]
