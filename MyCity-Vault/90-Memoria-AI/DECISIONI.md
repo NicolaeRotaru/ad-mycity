@@ -2093,3 +2093,14 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Ondata 1** (workflow `ondata-snella`, wf_f88b0a14-a8e, 10 agenti, 0,88 milioni di token senza cache): 5 pacchetti, 2 reggono (email «nuovo ordine» che va in coda con la posta spenta; foto del reso non più in cache per un anno). Non reggono 3: ordine accettato fermo (manca una scelta di Nicola), allergeni contro la 126 (la 195 toglie quel trigger), recensioni (segnalare c'era già, manca nascondere).
 - **Registro:** 11 voci nuove (4 gravi, 7 minori; 2 minori nate dal lotto), note sulle 6 voci lavorate. Chiusure solo dopo che Nicola unisce.
 - **Fermo:** il workflow chiede Nicola (3 pacchetti su 5 non reggono). L'ondata 2 (payout, posizione del negozio, voto nel rapporto) parte solo con un suo sì.
+
+## 2026-12-03 00:40 — Riparazione dei gravi del sito: le quattro scelte di Nicola e l'ondata 2 (🟡)
+- **Cosa ha risposto Nicola** (circa 00:30): «1 a te, 2 sì, 3 sì, 4 via».
+  1. Ordine accettato e mai «Pronto»: passa a lui, il sito non annulla e non rimborsa da solo. L'allarme agli amministratori c'è già; si aggiunge la prova che la scelta tenga.
+  2. Recensioni: sì alla casella «nascosta». Serve una migrazione: la scrivo, si applica solo dopo «ok migrazioni».
+  3. Allergeni: il blocco resta, il modulo dice «aggiungi gli allergeni per salvare». Letto in produzione: il guardiano vivo è quello della 195, non della 126.
+  4. Ondata 2: via.
+- **Unita da Nicola:** mycity#405 (cbe7964). Scritte 2 chiusure nel registro con la prova (`chiudi-sito.mjs`, frammenti in `consegne/riparazioni/2026-12-02-gravi-sito/chiusure-405/`). Le due prove girano verdi su main.
+- **Ondata 2** (workflow `ondata-snella`, wf_7b780cf6-35c, base main 81ae0ca): 5 pacchetti, nessuna migrazione tranne una possibile nel pacchetto dei rimborsi (`999zl`, codice che regge anche prima che sia applicata). Pacchetti: rimborso dopo il bonifico, «Nuovo ordine» che salta se l'indirizzo del negozio non si legge, allergeni, ordine accettato mai «Pronto», posizione del negozio.
+- **Ondata 3, dopo:** recensioni nascoste (migrazione `999zm`), foto dei resi in un secchio privato (migrazione), voto nel rapporto. Spostata la minore sulla chiave di idempotenza della coda: tocca anche il file dei rimborsi.
+- **Costo:** l'ondata 2 ha 5 voci invece di 4, perché le scelte 1 e 2 aggiungono lavoro. Stima 15-20 $ per l'ondata 2 e 8-10 $ per la 3.

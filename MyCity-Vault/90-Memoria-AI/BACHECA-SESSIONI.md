@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-03 00:30 | AD (sessione «chiudi i gravi del sito») | **«1 a te, 2 sì, 3 sì, 4 via».** Ordine accettato e mai «Pronto»: passa a Nicola, il sito non annulla da solo. Recensioni: casella «nascosta» (migrazione dopo «ok migrazioni»). Allergeni: il blocco resta, il modulo dice cosa aggiungere. Seconda ondata della riparazione: via (lanciata alle 00:35) |
 | 2026-12-02 00:15 | AD (sessione «merge di tutte le PR») | **«Fai il tuo lavoro»**, poi «Sì, lanciale tu» alla domanda sulle 15 migrazioni che mancavano in produzione, dalla 999u alla 999zi. Lanciate con «Migrazioni a mano» alle 00:16, dentro alle 00:30. Ora «Archivia» funziona. Le due prove che cadevano intorno a mezzanotte sono corrette nella mycity#400 |
 | 2026-12-01 21:54 | AD (chat dell’AD) | Le attività chiuse vanno tolte dalla mappa dei clienti; da ogni scheda della mappa un pulsante «Analizza» che fa partire subito l’analisi. Fatto nella richiesta mycity#398, da unire con la sua firma |
 | 2026-12-01 21:40 | AD (chat «dove sono le analisi di mercato») | **«Non voglio più ricevere nulla su Telegram, li voglio ricevere sul sito, tutto».** Il sito non è ancora scelto: per ora MyCity. Solo annotata, si costruisce più avanti. Da subito: nessun flusso o funzione nuova avvisa Nicola su Telegram, si progetta per il sito. Fatto `avvisi.canale-nicola` |

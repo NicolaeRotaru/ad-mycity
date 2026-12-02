@@ -415,7 +415,7 @@
     "gravi": 686,
     "minori": 2902,
     "agenti": null,
-    "aggiornato": "2026-12-01 13:22"
+    "aggiornato": "2026-12-03 00:36"
   },
   "confronto_precedente": {
     "data": "2026-11-05",
@@ -10828,7 +10828,7 @@
         "domanda": "Una recensione segnalata e accolta come falsa o illecita va nascosta (reversibile se l'autore reclama; serve una migrazione) o cancellata (non si può rimettere)? E l'autore va avvisato con la motivazione (DSA art. 17: per me sì)?",
         "il": "2026-11-28 18:45"
       },
-      "riparazione_02_12": "Ondata 2/12: segnalare una recensione si può già sulla base, e i Termini lo dicono. Manca il togliere dal pannello: senza una colonna per nascondere vorrebbe dire cancellare, contro la regola «non si cancella, si archivia». Vedi la scheda nuova «Le recensioni non hanno un modo di essere nascoste». Il pacchetto non è stato unito."
+      "riparazione_02_12": "Ondata 2/12: segnalare una recensione si può già sulla base, e i Termini lo dicono. Manca il togliere dal pannello: senza una colonna per nascondere vorrebbe dire cancellare, contro la regola «non si cancella, si archivia». Vedi la scheda nuova «Le recensioni non hanno un modo di essere nascoste». Il pacchetto non è stato unito. — 2026-12-03 00:40 scelta di Nicola: «sì» alla casella «nascosta». Ondata 3, con migrazione da applicare dopo «ok migrazioni»."
     },
     {
       "dimensione": "privacy-legale",
@@ -17983,7 +17983,7 @@
       "impatto": "Il fatto avvisi.negozio del registro dice: «Al lancio il negozio sa dell'ordine per email»; l'app arriva dopo il 15/11. Il fatto lancio.data dice che «pronto» significa che si ordina senza che Nicola segua ogni ordine. Esempio: Resend rifiuta l'invio per la quota del piano superata, la chiave revocata o il dominio non più verificato. Da quel momento nessun negozio riceve «Nuovo ordine» e nessun cliente riceve la conferma, ma il sito risponde «ordine fatto». Nei log di Vercel restano righe generiche senza numero d'ordine, e Sentry è spento (#152). Le altre reti sono deboli: la campanella del sito, che il fornaio non guarda, e l'allarme ORDER_STUCK_NEW dopo un'ora. Sulla consegna veloce i 10 minuti per confermare scadono prima. Sui rimborsi in contanti il cliente non riceve la richiesta dell'IBAN, e chi amministra crede che non abbia risposto.",
       "fix": "Una variante di sendEmail che lancia l'errore quando c'è ok:false senza skipped, da usare in provaAMandare e nei due invii della cassa in contanti. In alternativa provaAMandare legge il valore restituito: su ok:false scrive logger.error con orderId e sellerId e chiama notifyAdmins con unaVoltaPer = 'posta-ordine:'+orderId. Correzione di classe: l'email «Nuovo ordine» al negozio e la richiesta dell'IBAN entrano in email_queue, che ha già tentativi, rinvio crescente e allarme EMAIL_BACKLOG (app/api/cron/send-emails). Così un rifiuto di Resend viene riprovato invece di sparire. Prova di regressione: lo script qui sotto deve uscire con 0.",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "prova": "D=/tmp/claude-0/-home-user/d986906a-4c5d-52c8-b691-e857422e00f9/scratchpad/tmp-verifica-Y-errori-silenziosi; cd $D && NODE_PATH=/home/user/mycity/node_modules /home/user/mycity/node_modules/.bin/esbuild prova-email.ts --bundle --platform=node --format=cjs --tsconfig=/home/user/mycity/tsconfig.json --outfile=prova-email.cjs && RESEND_API_KEY=re_finta RESEND_FROM='MyCity <ordini@example.com>' NEXT_PUBLIC_SUPABASE_URL=https://example.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY=x SUPABASE_SERVICE_ROLE_KEY=x UNSUBSCRIBE_SECRET=segretoditest1234567890 node prova-email.cjs. Lo script chiama le funzioni vere, provaAMandare('avviso al negozio', {orderId:'ORD-PROVA'}, () => sendEmail(...)), con Resend non raggiungibile. Esce con 1 se l'invio è fallito e la riga con il numero d'ordine non è stata scritta. Rieseguito il 2026-11-05 dal verificatore: esitoInvio {ok:false, error:'Unable to fetch data. The request could not be resolved.'}, logConOrdineEScritto false, unica riga «[email] invio fallito dopo retry» senza ordine, exit=1.",
       "prova_tipo": "comando",
       "prova_eseguita": true,
@@ -18056,7 +18056,10 @@
         "cosa_resta": "Nessuna modifica in quest'onda. Restano le due cose delle onde prima: (1) l'email del buono al destinatario senza account non va in coda (email_queue.user_id NOT NULL: serve una migrazione + il giro send-emails), lib/stripe/webhook/giftcard.ts:231; (2) la coda la svuota solo il giro send-emails, fermo finché LAVORI_A_ORARIO non è «accesi» (lib/cron/fermo-dei-lavori.ts).",
         "domanda": "Nicola: quando metti LAVORI_A_ORARIO=accesi su Vercel (Production)? Finché resta spento, le email rimesse in coda (Nuovo ordine, conferme, rimborsi) non le rimanda nessuno da solo. E vuoi che l'email del buono al destinatario senza account entri in coda (serve una migrazione su email_queue)?",
         "il": "2026-11-28 18:45"
-      }
+      },
+      "chiuso_il": "2026-12-03 00:36",
+      "chiuso_da": "PR #405 · cbe7964",
+      "nota_riparazione": "con la posta spenta l'email «Nuovo ordine» va in coda (rimettiInCoda) invece di perdersi; unita con mycity#405 (cbe7964) — prova: npx vitest run tests/unit/ondata1-posta-spenta-rimanda-nuovo-ordine.test.ts — mutazione: collaudo qa lente A, workflow wf_f88b0a14-a8e (2026-12-02): difetto rimesso nel codice, la prova cade; con la correzione torna verde"
     },
     {
       "dimensione": "api-backend",
@@ -19961,7 +19964,7 @@
       "impatto": "Il cliente fotografa il pacco arrivato rotto, e spesso nella foto c'è l'etichetta col suo nome e indirizzo. Poi chiede di essere cancellato. La foto resta raggiungibile senza accesso da chiunque abbia il link, e il negozio continua a vederla attaccata al reso ormai anonimo: proprio la foto lo rende di nuovo riconoscibile. È lo stesso difetto già riparato per le foto delle recensioni (725), rimasto aperto sui resi. Viola il diritto alla cancellazione (art. 17).",
       "fix": "Soluzione preferita: spostare le foto dei resi in un secchio privato con link firmati, come le prove di consegna (`cod-proof`). Se si resta su `products`, la pulizia deve scendere in modo ricorsivo nella cartella dell'utente, non di un livello solo. La funzione deve poi contare come rimossi solo i file elencati davvero, perché oggi una cartella scambiata per file viene contata come rimossa. Aggiungere `photo_urls: []` all'azzeramento della riga `returns`. Aggiungere `stories` all'elenco. Aggiungere una potatura delle foto orfane in `<utente>/returns/` e una riga nell'informativa. La prova di comportamento qui sotto deve passare da rossa a verde, e deve tornare rossa se si toglie la discesa ricorsiva.",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "prova": "Prova di comportamento (chiama la cancellazione vera su un magazzino finto con una foto di reso): cd /home/user/mycity && T=<cartella temporanea> && ./node_modules/.bin/esbuild lib/account/cancellazione.ts --bundle --platform=node --format=cjs --packages=external --outfile=\"$T/canc.cjs\" --log-level=error && CANC=\"$T/canc.cjs\" NODE_PATH=$PWD/node_modules node -e \"const c=require(process.env.CANC);const U='u1',F=U+'/returns/o1/pacco-rotto.jpg';const m={products:new Set([F])};const ls=(s,p)=>{p=p.replace(/\\/+\\$/,'')+'/';const v=new Map();for(const f of m[s]||[]){if(!f.startsWith(p))continue;const[a,...r]=f.slice(p.length).split('/');v.set(a,r.length?null:'id')}return[...v].map(([name,id])=>({name,id}))};const admin={storage:{from:s=>({list:async(p,o)=>({data:ls(s,p).slice(o.offset,o.offset+o.limit),error:null}),remove:async ps=>{ps.forEach(x=>m[s]&&m[s].delete(x));return{error:null}}})}};c.cancellaFilePersonali(admin,U).then(e=>{if(m.products.has(F)){console.log('ROSSO',JSON.stringify(e));process.exit(1)}console.log('VERDE')})\" → eseguita il 2026-11-05: stampa «ROSSO {\"rimossi\":0,\"errori\":[]}», uscita 1. Mutazione provata: con 'products' aggiunto all'elenco resta ROSSO con «rimossi\":1». Il conto mente e la foto resta, quindi la correzione a metà non passa. Seconda conferma, la prova del collega: SECCHI_CON_FILE_PERSONALI senza 'products' e returns.azzera senza photo_urls, ROSSO con uscita 1.",
       "prova_tipo": "comando",
       "prova_eseguita": true,
@@ -20004,7 +20007,10 @@
         "cosa_resta": "Prima serve migrations/500 (magazzino chiuso returns) in produzione (azione di Nicola); poi il commit unico di tre file del giro 1, di cui lib/account/cancellazione.ts e' del giro 2 (SECCHI_CON_FILE_PERSONALI con 'returns'), insieme a lib/storage/regole-secchi.ts e scripts/backup-db.sh. La potatura delle foto orfane dei resi mai inviati passa da lib/privacy/potature-ritenzione.ts ma gira da app/api/cron/process-deletions/route.ts e si dichiara in app/privacy/page.tsx (giro 2), e vuole un modo di elencare gli oggetti del deposito: non fatta. Storie e vetrina del negozio cancellato: domanda.",
         "domanda": "Applicare migrations/500 (magazzino chiuso `returns`) in produzione, o confermare che c'è già? Alla cancellazione di un negozio vanno tolte anche le storie (`stories`) e logo e foto della vetrina in products/<negozio>/? (oggi lo script delle copie tratta `stories` come un secchio che l'app non svuota mai).",
         "il": "2026-11-28 18:45"
-      }
+      },
+      "chiuso_il": "2026-12-03 00:36",
+      "chiuso_da": "PR #405 · cbe7964",
+      "nota_riparazione": "la foto del reso non resta in cache un anno e la pulizia la raggiunge; resta aperta la voce del secchio pubblico finché il conto è attivo (registrata a parte); unita con mycity#405 (cbe7964) — prova: npx vitest run tests/unit/ondata1-la-foto-del-reso-non-resta-in-cache-un-anno.test.tsx — mutazione: collaudo qa lente A, workflow wf_f88b0a14-a8e (2026-12-02): difetto rimesso nel codice, la prova cade; con la correzione torna verde"
     },
     {
       "dimensione": "privacy-legale",
@@ -22913,7 +22919,7 @@
         "domanda": "Un ordine accettato e mai segnato «Pronto», passato l'ultimo ritiro utile (o 2 ore dall'accettazione senza fascia), va annullato da solo con rimborso come il NEW scaduto, o resta fermo con l'allarme finché decide l'amministrazione? Se si annulla: con quale margine dopo l'ultimo ritiro?",
         "il": "2026-11-28 18:45"
       },
-      "riparazione_02_12": "Ondata 2/12: gli allarmi su ACCEPTED e PICKED_UP ci sono già sulla base (operational-alerts, controlli 5d e 6b). Resta la scadenza automatica dell'accettato oltre la fascia: annullo con rimborso o passaggio all'amministrazione. Nessuna decisione in DECISIONI.",
+      "riparazione_02_12": "Ondata 2/12: gli allarmi su ACCEPTED e PICKED_UP ci sono già sulla base (operational-alerts, controlli 5d e 6b). Resta la scadenza automatica dell'accettato oltre la fascia: annullo con rimborso o passaggio all'amministrazione. Nessuna decisione in DECISIONI. — 2026-12-03 00:40 risposta di Nicola: «a te». L'accettato mai «Pronto» passa a lui, il sito non annulla e non rimborsa da solo. In ondata 2 la squadra mette la prova della scelta e della regola generale.",
       "domanda_per_nicola": "Un ordine accettato dal negozio e mai segnato «Pronto» oltre la fine della fascia: lo annulliamo da soli con rimborso, o lo passiamo all'amministrazione (a te) senza annullarlo?"
     },
     {
@@ -67964,7 +67970,7 @@
         "codice": "ed12ed8ec8190e1132b690f6e034c30f0a5d55ba",
         "nota": "Il trigger ora lascia passare i salvataggi che non toccano attributi o categoria, ma rifiuta ancora sottocategoria e attributi, che l'app (salvataggio-tracciato.ts:381-405) ammette."
       },
-      "riparazione_02_12": "Ondata 2/12: correzione bocciata al collaudo. La 195 toglie il trigger della 126, quindi correggere la 126 non basta; e la 126 è già applicata in produzione, lo script la salta per numero. Vedi la scheda nuova «Con la 195 il trigger della 126 sparisce». Il pacchetto non è stato unito."
+      "riparazione_02_12": "Ondata 2/12: correzione bocciata al collaudo. La 195 toglie il trigger della 126, quindi correggere la 126 non basta; e la 126 è già applicata in produzione, lo script la salta per numero. Vedi la scheda nuova «Con la 195 il trigger della 126 sparisce». Il pacchetto non è stato unito. — 2026-12-03 00:40 letto in produzione (pg_trigger): c'è solo zz_prodotti_alimentari_dichiarazioni della 195, il trigger della 126 non esiste più. Scelta di Nicola: il blocco resta, il modulo dice cosa aggiungere. In ondata 2 sul lato app, senza migrazioni."
     },
     {
       "titolo": "La regola 'mai in vetrina incompleto' vale solo all'ingresso: un prodotto gia' in vendita puo' perdere le foto o la descrizione",
@@ -105143,7 +105149,8 @@
       "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
       "nato_dal_lotto": false,
       "pacchetto_ondata": "components/Segnala.tsx",
-      "verificato": false
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 00:40 scelta di Nicola: «sì» alla casella «nascosta» (la recensione sparisce dal sito, resta nel database). Ondata 3."
     },
     {
       "dimensione": "rls-database",
