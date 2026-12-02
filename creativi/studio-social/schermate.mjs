@@ -27,7 +27,7 @@ const p = await ctx.newPage();
 for (const [nome, via] of Object.entries(PAGINE)) {
   await p.goto(SITO + via, { waitUntil: 'networkidle', timeout: 60000 });
   const rifiuta = p.getByRole('button', { name: /rifiuta tutto/i });
-  if (await rifiuta.count()) await rifiuta.first().click().catch(() => {});
+  if (await rifiuta.count()) await rifiuta.first().click().catch((e) => console.warn(`avviso dei cookie non chiuso su ${nome}: ${e.message}`));
   await p.waitForTimeout(1500);
   await nascondiBarre(p);
   await p.screenshot({ path: join(OUT, `${nome}.png`), fullPage: true });

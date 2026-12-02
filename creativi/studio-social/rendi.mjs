@@ -148,8 +148,11 @@ async function lavora(page, voce) {
   mkdirSync(cartella, { recursive: true });
   const opts = { schermate, foto: fotoAi(voce) };
   // le clip dei video AI, già scomposte in fotogrammi da genera-video.mjs
+  // Il motore chiede i fotogrammi per numero (f0001, f0002…): si contano quelli di fila, perché un buco
+  // nella numerazione sarebbe un'immagine mancante a metà clip, non un fotogramma in più.
+  const fotogrammi = (d) => { let n = 0; while (existsSync(join(d, `f${String(n + 1).padStart(4, '0')}.jpg`))) n++; return n; };
   opts.video = Object.fromEntries((voce.video_ai || []).map((c) => [c.id, join(DIR, 'video-ai', c.id)])
-    .filter(([, d]) => existsSync(join(d, 'f0001.jpg'))).map(([id, d]) => [id, { dir: `video-ai/${id}`, n: readdirSync(d).filter((f) => f.endsWith('.jpg')).length }]));
+    .map(([id, d]) => [id, fotogrammi(d)]).filter(([, n]) => n > 0).map(([id, n]) => [id, { dir: `video-ai/${id}`, n }]));
   const dv = join(DIR, 'voci', voce.id, 'durate.json');
   if (voce.formato === 'reel' && existsSync(dv)) {
     const d = JSON.parse(readFileSync(dv, 'utf8'));
