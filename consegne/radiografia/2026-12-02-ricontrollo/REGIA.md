@@ -4,7 +4,7 @@ data: 2026-12-02 14:30
 radiografia: consegne/radiografia/2026-12-02-ricontrollo
 ---
 
-# Regia del ricontrollo del 2/12: via di Nicola alle 14:35, la regista parte
+# Regia del ricontrollo del 2/12: le tre cercatrici lavorano dalle 14:38
 
 **In due righe.** Nicola ha chiesto la «radiografia completa» alle 14:26. Dal 26/11 sono state unite tre onde di
 riparazione, quindi prima si rilegge il già trovato (regola 1 della skill), poi con un altro via si cerca.
@@ -12,8 +12,13 @@ riparazione, quindi prima si rilegge il già trovato (regola 1 della skill), poi
 ## Stato adesso
 - Fatto dall'AD (sessione session_01R8112LaYEemhPNxmP13Ga9): quota, copia del sito con la storia intera, `prepara`
   e `preventivo` verdi. Preventivo della ricerca completa calcolato a parte, solo per la fermata 1.
-- Via di Nicola alle 14:35. Manca tutto il resto: la regista scrive le schede, fa i controlli e apre le sessioni.
-- Spesa dell'AD fino al via: 2,61 $ (get_session alle 14:35). Va nella somma delle regie per `misura`.
+- Via di Nicola alle 14:35. Spesa dell'AD fino al via: 2,61 $ (get_session alle 14:35): va nella somma delle regie.
+- 14:36 la regista è session_01R8112MBg5o1roa5xFCJhwg. Copia del sito con la storia intera (4.875 commit), `bcd636be` c'è.
+- 14:37 schede, `copertura-prima` e `segnaposti` verdi. `SHA_REGISTA` = `9433499316a68d7d3db68829cd918033773ab7c7`.
+- 14:37-14:38 aperte S01, S01b, S01c (id in `sessioni.json`). **S01 gira SENZA ultracode**: `create_session` ha
+  rifiutato di nuovo il prompt «/effort ultracode» (nessuna parola prima della barra). Le chiusure gravi di S01 restano
+  col verificatore indipendente del LEGGIMI, e il CF le ricontrolla con le mutazioni.
+- Prossimo: `sorveglia --onda 1 --attendi` in sottofondo; a fine onda referti, `doppioni`, fermata 2 all'AD.
 
 ## Le scelte di Nicola
 - 14:26 «Fai partire la radiografia completa». Letta come: sito, prima il ricontrollo, poi il profilo `tutto`.
