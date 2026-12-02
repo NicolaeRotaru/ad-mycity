@@ -2067,6 +2067,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Aperto:** i 4 controlli spenti (sentinella, sito che risponde, radar, numeri del mattino e della sera) oggi scrivono solo su Telegram. Chiesto a Nicola se accenderli lo stesso nel frattempo.
 - **Colore:** 🔴 scelta di Nicola; la costruzione sarà 🟡, su un ramo con PR.
 
+## 2026-12-01 23:36 — Il programma dei fatti non rimescola più il registro (🟡, firma di Nicola)
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 23:30: «firmo il difetto del registro» (scritto «fermo il difetto della regia»: letto così dall'AD, e detto a Nicola).
+- **Il difetto:** `coerenza-fatti.mjs registra --nuovo` ordinava tutto l'elenco dei fatti per id. Il registro su main non è ordinato: il 1/12 un fatto nuovo ha cambiato 269 righe e `forma-json.mjs` ha bocciato la ad-mycity#1163.
+- **Fatto:** tolta la riga del riordino; il fatto nuovo va in coda. Prova nuova `cervello/test/registra-non-rimescola-il-registro.test.mjs`: rossa sul codice vecchio (2 casi su 3), verde sul nuovo (3 su 3), di nuovo rossa rimettendo il riordino. Verdi anche le 42 prove che nominano il programma e le 6 della sua prova bats.
+- **Colore:** 🟡, modifica della macchina con la firma di Nicola; la PR la unisce lui.
 ## 2026-12-02 00:16 — Le 15 migrazioni che mancavano entrano nel database vero (🔴, firmato da Nicola)
 - **Chi e quando:** l'AD, dopo «fai il tuo lavoro» di Nicola. Alla domanda «lancio io Migrazioni a mano?» Nicola ha risposto «Sì, lanciale tu», il 2/12 verso le 00:15.
 - **Perché:** il pulsante «Archivia» del pannello admin falliva. Vercel aveva registrato 4 errori: la tabella `attivita_archiviate` mancava. La sentinella «Deriva migrazioni» era rossa dal 28/11 e contava 15 migrazioni mancanti, dalla 999u alla 999zi. Dal 28/11 alle 14:05 nessuno aveva lanciato «Migrazioni a mano».

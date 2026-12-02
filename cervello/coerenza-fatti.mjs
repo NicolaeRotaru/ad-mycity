@@ -463,8 +463,10 @@ function registra(argv) {
 
   if (nuovo) {
     fatto = { id, nome: flags.nome || id, valore, fonte: flags.fonte || "", aggiornato: ora, storia: [], caccia: [], esenzioni: [] };
+    // In coda, senza riordinare: il registro vero non è in ordine alfabetico, e un `sort` qui
+    // rimescolava tutto l'elenco (1/12/2026: una riga nuova = 269 righe cambiate, PR bocciata da
+    // forma-json.mjs). Prova: cervello/test/registra-non-rimescola-il-registro.test.mjs.
     registro.fatti.push(fatto);
-    registro.fatti.sort((a, b) => a.id.localeCompare(b.id));
   } else if (valoreVecchio !== valore) {
     fatto.storia = fatto.storia || [];
     fatto.storia.push({ valore: valoreVecchio, fino_a: ora });
