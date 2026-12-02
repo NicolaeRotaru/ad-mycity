@@ -822,7 +822,8 @@ export function vociTroppoPiene(righe = []) {
  * `decid\w*` non prende «decisione».
  */
 const CHIEDE_DI_DIRE = /\bdimmi se\b|\bmi dici se\b|\bvuoi che\b/i;
-const PAROLE_DI_SCELTA = /\bdimmi se\b|\bmi dici se\b|\bvuoi che\b|\bse vuoi\b|\bpreferisci\b|\bscegli\w*|\bscelt[ae]\b|\bdecid\w*|\bdecision[ei]\b|ti consiglio|\bpropongo\b|\bo no\b|\boppure no\b|\bfirmar\w*|\bscartar\w*/i;
+// «se preferisci rivederla prima» è una cortesia dentro un'azione (ricollaudo del 2/12, difetto 5): non conta.
+const PAROLE_DI_SCELTA = /\bdimmi se\b|\bmi dici se\b|\bvuoi che\b|\bse vuoi\b|\bscegli\w*|\bscelt[ae]\b|\bdecid\w*|\bdecision[ei]\b|ti consiglio|\bpropongo\b|\bo no\b|\boppure no\b|\bfirmar\w*|\bscartar\w*/i;
 const primaFrase = (t) => String(t).replace(/\*\*/g, "").split(/(?<=[.!?])\s+/)[0] || "";
 /** «Niente», «nulla», «nessuna»: la riga che dice che non c'è niente da fare non è una scelta (D2). */
 const NIENTE = /^\s*(?:\*\*)?\s*(niente|nulla|nessun[ao]?)\b/i;
@@ -830,9 +831,15 @@ const NIENTE = /^\s*(?:\*\*)?\s*(niente|nulla|nessun[ao]?)\b/i;
 // decidere»»), non la scelta: citare non è usare, come per i sottintesi.
 const senzaCitazioni = (t) => String(t).replace(/[«"“][^«»"“”\n]{0,120}[»"”]/g, " ");
 const eUnaScelta = (v) => {
-  const t = senzaCitazioni(v.testo);
-  // «niente da fare finché non mi dici se chiudo le sessioni» è una scelta vera, anche se apre con «niente».
-  if (NIENTE.test(t) && !CHIEDE_DI_DIRE.test(t)) return false;
+  let t = senzaCitazioni(v.testo);
+  // «Niente» toglie solo la sua frase. «niente di urgente. Se vuoi chiudere anche il rischio…» resta una
+  // scelta (ricollaudo, difetto 1); «niente da fare finché non mi dici se chiudo» lo è già nella prima frase.
+  if (NIENTE.test(t)) {
+    const prima = primaFrase(t);
+    if (CHIEDE_DI_DIRE.test(prima)) return true;
+    t = t.replace(/\*\*/g, "").slice(prima.length);
+    return /\?\s*$/.test(primaFrase(t.trim())) || PAROLE_DI_SCELTA.test(t);
+  }
   return ((v.apertura && /\?\s*$/.test(v.apertura)) || /\?\s*$/.test(primaFrase(t)) || PAROLE_DI_SCELTA.test(t));
 };
 /** La risposta pronta da copiare, fra virgolette basse o dritte: «Rispondi «sì» oppure «no»», «per esempio: "…"». */
@@ -876,11 +883,14 @@ export function decisioniSenzaRisposta(righe = []) {
     // Dove finisce «Tocca a te». D4: «- Costo: circa 92 $» DENTRO una scelta è una sua voce, non la
     // riga Costo del punto. Un'etichetta semplice chiude solo se non c'è una scelta aperta; quella in
     // grassetto chiude sempre.
-    const nomi = ["quando vuoi", "costo", "fatto", "in corso"];
+    const nomi = ["quando vuoi", "fatto", "in corso"];
     if (nomi.some((n) => ETICHETTA_IN_GRASSETTO(n).test(r))) break;
-    if (!cur && nomi.some((n) => ETICHETTA_SEMPLICE(n).test(r.trim()))) break;
+    if (!cur && [...nomi, "costo"].some((n) => ETICHETTA_IN_GRASSETTO(n).test(r) || ETICHETTA_SEMPLICE(n).test(r.trim()))) break;
     const m = APERTURA_IN_GRASSETTO.exec(r);
-    if (m) {
+    // «- **Rispondi:** «sì» oppure «no»», «- **Costo:** circa 92 $»: un'etichetta col due punti dentro una
+    // scelta aperta è una sua voce, non una scelta nuova (ricollaudo, difetto 3).
+    const etichettaInterna = m && cur && (/:\s*$/.test(m[1]) || /^\s*:/.test(r.slice(m[0].length)));
+    if (m && !etichettaInterna) {
       cur = { riga: i + 1, testo: r, apertura: m[1].trim(), numerata: NUMERATA.test(r) };
       elenco.push(cur);
     } else if (cur) cur.testo += "\n" + r;
@@ -905,7 +915,10 @@ const IMPORTO = /(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?\s*(?:\$|€|euro\b|dollari
 const SPIA_SPESA = /\bspeso\b|\bcostat[oaie]\b|\bcosto\b|spesa finale|spesa vera/gi;
 const SPIA_PREVISTO = /ti avevo detto|\bprevist\w*|\bpreventiv\w*|\bstima\w*|\bstimat\w*|\bmassimo\b|\btetto\b/gi;
 /** Una stima del lavoro DOPO non è il metro di quello già fatto (D5: «il prossimo pezzo è stimato 55 $»). */
-const FUTURO = /\bprossim\w*|\bcoster[àa]\b|\bsar[àa]\b|\bservir[àa]\b|\bseconda parte\b/i;
+// Guardato solo VICINO alla parola della stima (30 caratteri prima, fino al suo importo): «ho speso 81 $
+// contro i 55 $ previsti, perché dopo la prima prova…» parla del passato (ricollaudo, difetto 2), mentre «il
+// secondo pezzo è stimato 92 $» parla del lavoro che viene (difetto 4).
+const FUTURO = /\bprossim\w*|\bcoster[àa]\b|\bsar[àa]\b|\bservir[àa]\b|\b(?:second|terz|quart|nuov|altr)[oa] (?:pezzo|giro|onda|parte|fase|lotto|passo)\b|\bpezzo dopo\b/i;
 const SBAGLIO_DETTO = /(sbagliat\w*|ho sbagliato|errore|stimato male)/i;
 
 /** La frase che contiene la posizione `i`: [inizio, fine). */
@@ -935,7 +948,7 @@ function importoDi(testo, da) {
 function primoImporto(testo, spia, { saltaIlFuturo = false } = {}) {
   for (const m of testo.matchAll(spia)) {
     const [a, b] = frasaDi(testo, m.index);
-    if (saltaIlFuturo && FUTURO.test(testo.slice(a, b))) continue;
+    if (saltaIlFuturo && FUTURO.test(testo.slice(Math.max(a, m.index - 30), m.index + m[0].length + 25))) continue;
     const v = importoDi(testo, m.index);
     if (v != null) return v;
   }
@@ -1007,7 +1020,7 @@ export const COPERTURA = {
   },
   "decisione-senza-risposta": {
     unita: "le voci di «Tocca a te», nei messaggi col punto",
-    cieco: "una scelta senza parole-spia («dimmi se chiudo»), le scelte scritte come titoli «### 1.» che chiudono il punto, e i tre pezzi che non si contano: cos'è, l'esempio, il consiglio col perché",
+    cieco: "una scelta senza parole-spia («firma le proposte»), una cortesia con «se vuoi» dentro un'azione letta come scelta, le scelte scritte come titoli «### 1.» che chiudono il punto, un'icona davanti a «Tocca a te», e i tre pezzi che non si contano: cos'è, l'esempio, il consiglio col perché",
   },
   "voce-troppo-piena": {
     unita: "la voce di elenco o il paragrafo, nei messaggi col punto",
@@ -1015,7 +1028,7 @@ export const COPERTURA = {
   },
   "sbaglio-non-detto": {
     unita: "la voce, nei messaggi col punto",
-    cieco: "lo sforamento detto in due voci diverse, o con la stima nominata prima della spesa nella stessa frase",
+    cieco: "lo sforamento detto in due voci diverse, e una stima del passato con una parola del futuro a meno di 30 caratteri («il prossimo era stimato…»)",
   },
 };
 

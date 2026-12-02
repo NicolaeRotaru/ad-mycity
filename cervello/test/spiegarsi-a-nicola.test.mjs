@@ -251,3 +251,26 @@ test("«niente… finché non mi dici se» è una scelta vera; il futuro si salt
   assert.equal(sbagliNonDetti(["- Dopo la rilettura il costo è 81 $ contro i 55 $ previsti."]).length, 1, "«dopo» non è il futuro");
   assert.equal(sbagliNonDetti(["- La rilettura è costata 81 $. Il prossimo pezzo costerà 55 $."]).length, 0, "la stima del pezzo dopo non è il metro");
 });
+
+// ── Il ricollaudo del 2/12: cinque difetti, i messaggi esatti del ricollaudatore ───────────────────
+
+test("ricollaudo 1: «niente di urgente. Se vuoi…» resta una scelta", () => {
+  assert.equal(decisioniSenzaRisposta(conTocca("- **Tocca a te:** niente di urgente. Se vuoi chiudere anche il rischio, serve un campo nel piano: lo spiego sotto.")).length, 1);
+});
+
+test("ricollaudo 2: un «dopo» lontano dalla stima non nasconde lo sforamento", () => {
+  assert.equal(sbagliNonDetti(["- **Fatto:** ho speso 81 $ contro i 55 $ previsti, perché dopo la prima prova ne è servita un'altra."]).length, 1);
+});
+
+test("ricollaudo 3: «- **Rispondi:**» e «- **Costo:**» in grassetto sono voci della scelta aperta", () => {
+  assert.deepEqual(decisioniSenzaRisposta(conTocca("**Tocca a te.**", ["**Faccio partire il primo pezzo della ricerca?**", "- Cos'è: un primo giro di prova.", "- **Rispondi:** «sì» oppure «no»."])), []);
+  assert.deepEqual(decisioniSenzaRisposta(conTocca("**Tocca a te.**", ["**Faccio partire il primo pezzo della ricerca?**", "- **Costo:** circa 92 $, con un limite di 120 $.", "- Rispondi «sì» oppure «no»."])), []);
+});
+
+test("ricollaudo 4: la stima del «secondo pezzo» è del lavoro che viene", () => {
+  assert.equal(sbagliNonDetti(["- **Fatto:** la rilettura è costata 95 $. Il secondo pezzo è stimato 92 $."]).length, 0);
+});
+
+test("ricollaudo 5: «se preferisci rivederla prima» dentro un'azione non è una scelta", () => {
+  assert.deepEqual(decisioniSenzaRisposta(conTocca("- **Tocca a te:** unisci la richiesta #1180. Se preferisci rivederla prima, è la pagina col tasto verde.")), []);
+});
