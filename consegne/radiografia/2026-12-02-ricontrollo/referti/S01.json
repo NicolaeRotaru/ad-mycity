@@ -1,15 +1,118 @@
 {
   "sessione": "S01",
   "base_sito": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
-  "aggiornato": "2026-12-02 14:39",
+  "aggiornato": "2026-12-02 15:01",
   "finita": false,
-  "lotti": [],
-  "copertura": { "file_letti_interi": [], "file_letti_in_parte": [], "file_eseguiti": [], "non_guardato": [] },
+  "lotti": [
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [],
+    "file_letti_in_parte": [],
+    "file_eseguiti": [],
+    "non_guardato": []
+  },
   "difetti": [],
   "scartati": [],
   "regressioni": [],
-  "ricontrolli": [],
+  "ricontrolli": [
+    {
+      "chiave": "sicurezza-auth|il tetto di tre secondi del portiere puo bruciare la sessione di un cliente che era regolarmente dentro",
+      "esito": "cambiato",
+      "prova": "npx vitest run prove/L02/L02-01-tetto-portiere.test.ts tests/unit/il-portiere-non-chiude-fuori-chi-aspetta-e-non-perde-il-rinnovo.test.ts tests/unit/riparazione-r06-tetto-per-getuser.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "3 file, 22 test verdi. Tessera in scadenza: tetto 10 s, un rinnovo che arriva a 3,5 s viene consegnato. Rinnovo a 11 s: risposta 'scaduto', il cookie nuovo arriva tardi e la sessione non è affidabile.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il tetto di 3 s non cade più su un rinnovo: middleware.ts:655-669 usa tettoPerGetUser (lib/auth/cookie-di-sessione.ts:411-416), 10 s entro 120 s dalla scadenza. Resta un tetto di 10 s: un rinnovo più lento brucia ancora la sessione.",
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+      "esito": "cambiato",
+      "prova": "npx vitest run prove/L02/L02-02-reso-pane.test.ts tests/unit/riparazione-r04-reso-pane-domanda.test.ts ; npx vitest run tests/unit/riparazione-r04-reso-pane-pagina.test.tsx tests/unit/riparazione-r07-reso-pane.test.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "2 file 11 verdi + 2 file 5 verdi. Pane con spunta spenta: GET /api/returns/create dà il rifiuto «escluso dal recesso»; POST CHANGED_MIND risponde 400 e non inserisce niente; DAMAGED passa. Col difetto (conta solo la spunta) rifiuto null e 201: rosso.",
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore): rilanciati 2+2 file, 11 e 5 verdi; col difetto rimesso 3 test su 5 rossi. Sulla rotta: un pane sulla sola radice «Alimentari» (o «Dispensa», o una sottocategoria «Pane» fuori da Panificio) con la spunta spenta riceve ancora 201 su «Ho cambiato idea»; peso del resto: minore",
+      "nota": "Riparato per i pani sotto Panificio: la pagina chiede a GET /api/returns/create (page.tsx:177), che esclude i freschi per categoria. Resta aperto: un pane sulla sola radice «Alimentari» (salvato prima del 28/11), in «Dispensa» o in una «Pane» fuori da Panificio, con la spunta spenta, riceve ancora 201 su «Ho cambiato idea».",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|le recensioni dei clienti non si possono segnalare, mentre i termini promettono di togliere quelle non genuine",
+      "esito": "cambiato",
+      "prova": "npx vitest run prove/L02/L02-03-recensione-non-si-toglie.test.ts tests/unit/riparazione-r02-recensioni-segnalabili.test.tsx ; psql -X -d mycity_s01_l02 -c \"select tablename,policyname,cmd from pg_policies where tablename in ('reviews','store_reviews')\"",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "2 file 4 verdi: la recensione si segnala; accogli su una recensione dà 409 senza scritture; nessun file admin aggiorna o cancella reviews/store_reviews. pg_policies: solo INSERT e SELECT.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Ora le recensioni si segnalano, ma l'amministratore non ha strumenti per toglierle: puoTogliere esclude la recensione (app/admin/segnalazioni/page.tsx:140), accogli risponde 409 (accogli/route.ts:41-43). I Termini (app/terms/page.tsx:534-537) promettono ancora la rimozione.",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi",
+      "esito": "ancora_vero",
+      "prova": "npx vitest run prove/L02/L02-04-voto-senza-google.test.ts --disableConsoleIntercept",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1 verde. Passano fraseMostrabile: «Il locale ha 4,6 stelle e i clienti lodano i dolci», «Media di 4.5 stelle…», «Quattro stelle e mezzo…», «I clienti gli danno 5 stelle…». Scartate le controprove con Google, «su 5», «/5».",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "lib/agenzia/rapporto.ts:101 NUMERO_DI_GOOGLE vuole google/maps/tripadvisor vicino al voto; :105 UN_VOTO vuole «su 5» o «/5». «N stelle» detto senza fonte non tocca nessuna regola.",
+      "falla": false
+    },
+    {
+      "chiave": "api-backend|se l'email «nuovo ordine» al negozio non parte, nessuno se ne accorge e nessuno la rimanda",
+      "esito": "non_piu_vero",
+      "prova": "npx vitest run prove/L02/L02-05-nuovo-ordine-rimandato.test.ts tests/unit/riparazione-r03-posta-rimandata.test.ts tests/unit/riparazione-r03-posta-rimandata-carta.test.ts tests/unit/riparazione-r03-posta-rimandata-contanti.test.ts tests/unit/riparazione-r03-email-rifiutata-si-vede.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "5 file, 18 verdi. Resend rifiuta «Nuovo ordine» con rimandaA: ok:false e 1 riga in email_queue {user_id del negozio, template posta_rimandata}. Col difetto la coda resta vuota: rosso. Su ok:false parte l'avviso agli admin.",
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore): rilanciati 6 file, 19 verdi; in più sul Postgres locale la riga posta_rimandata entra in email_queue e claim_pending_emails la restituisce. Chiusura confermata; restano solo buchi minori o di configurazione",
+      "nota": "Carta (lib/stripe/webhook/ordini.ts:458) e contanti (app/api/orders/cod/route.ts:2147) passano rimandaA del negozio; il giro send-emails la rispedisce. Resta fuori l'esito ignoto dopo il tetto di 10 s (avviso agli admin sì, coda no)."
+    },
+    {
+      "chiave": "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+      "esito": "ancora_vero",
+      "prova": "npx vitest run prove/L02/L02-06-sconto-pagato-dal-negozio.test.ts --disableConsoleIntercept",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "2 verdi. prezziDelCarrello con 20 € e codice da 5 €: total 1800 (coupon 500, consegna 300). computeOrderSplit: subtotal 1500, commissione 150, netto negozio 1350. Senza codice il netto è 1800.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "lib/stripe/client.ts:544 calcola la base sul totale già scontato (lib/ordini/prezzi.ts:332-335), per carta e contanti. Dormiente: CODICI_SCONTO_IN_CASSA=false (lib/funzioni-al-lancio.ts:118). Resta la scelta di Nicola su chi paga.",
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    }
+  ],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 0,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
