@@ -1,0 +1,194 @@
+{
+  "aggiornato": "2026-12-02 22:24",
+  "commit_controllato": "ad5a964ead8c991140c5dd47ab9970d28795c00b",
+  "conti": "verde",
+  "rossi_conti": [],
+  "copertura_dopo": "verde (0 file: profilo ricontrollo, nessuna ricerca nuova)",
+  "riservatezza": [
+    {
+      "dove": "referti/S01b.json",
+      "campo": "architettura «il codice «spedizione gratuita» sotto 30 € a…» · esito_prova, nota",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "pagamenti-stripe «l'euro torna sul credito prima della scrittura della…» · prova, esito_prova",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "pagamenti-stripe «ordine coperto dal credito e pagato con la…» · prova, esito_prova",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "pagamenti-stripe «se il credito mycity copre quasi tutto l…» · prova, esito_prova",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "pagamenti-stripe «se il negozio conferma mentre parte il rimborso,…» · esito_prova",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "pagamenti-stripe «rimborso parziale con la carta prima dei bonifici:…» · prova, esito_prova",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "pagamenti-stripe «nei resi parziali il negozio restituisce meno di…» · esito_prova",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "api-backend «dopo la 184 il compenso del fattorino parte…» · esito_prova",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "qa-flussi «privacy: una classifica degli inviti mostra dati personali…» · esito_prova, nota",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "architettura «se manca la posizione del negozio o dell'indirizzo,…» · esito_prova, nota",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "qa-flussi «due veloci pagate con la carta nello stesso…» · esito_prova",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "rls-database «la regola di cancellazione del venditore lascia cancellare…» · prova, esito_prova",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "api-backend «chi ha il link può esaurire i tentativi…» · esito_prova, nota",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01.json",
+      "campo": "pagamenti-stripe «il codice sconto di mycity lo paga il…» · esito_prova, nota",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01.json",
+      "campo": "privacy-legale «in vendita ci sono 7 alimenti su 9…» · esito_prova, nota",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01c.json",
+      "campo": "pagamenti-stripe «se la banca rifiuta un rimborso, il negozio…» · prova, esito_prova, nota",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01c.json",
+      "campo": "pagamenti-stripe «una sponsorizzazione o un abbonamento rimborsati o contestati…» · esito_prova, nota",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01.json",
+      "campo": "frontend-ux «la pagina di richiesta reso accetta il ripensamento…» · nota, verificato_da",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01c.json",
+      "campo": "pagamenti-stripe «sui buoni regalo la contestazione va in una…» · esito_prova",
+      "cosa": "voce con falla: false che è una falla per la definizione (soldi o dati) e il cui campo aggiunge il come al titolo pubblico: da riservare"
+    },
+    {
+      "dove": "referti/S01.json",
+      "campo": "pagamenti-stripe «gli ordini già fermati dal trigger della 063…» · prova, esito_prova, nota",
+      "cosa": "nomina una rotta, una tabella o una funzione vicina a una voce con falla: true; nel dubbio, da guardare prima di applica"
+    },
+    {
+      "dove": "referti/S01b.json",
+      "campo": "qa-flussi «rilanciando la migrazione 424 la validazione non si…» · esito_prova",
+      "cosa": "nomina una rotta, una tabella o una funzione vicina a una voce con falla: true; nel dubbio, da guardare prima di applica"
+    },
+    {
+      "dove": "referti/S01.json",
+      "campo": "api-backend «un alimento gia' in vendita senza allergeni non…» · prova, nota",
+      "cosa": "nomina una rotta, una tabella o una funzione vicina a una voce con falla: true; nel dubbio, da guardare prima di applica"
+    },
+    {
+      "dove": "referti/S01c.json",
+      "campo": "qa-flussi «il fattorino nuovo non può finire l'iscrizione: la…» · esito_prova, nota",
+      "cosa": "nomina una rotta, una tabella o una funzione vicina a una voce con falla: true; nel dubbio, da guardare prima di applica"
+    },
+    {
+      "dove": "referti/S01.json",
+      "campo": "scartati · S01-001 · perche",
+      "cosa": "lascia capire che la strada esiste e cosa la chiude: meglio «smentito come grave dal verificatore, resta al più minore»"
+    },
+    {
+      "dove": "PASSAGGIO-1.md",
+      "campo": "Dettagli tecnici · riga «Falle»",
+      "cosa": "cita le cifre di due voci di soldi (già nelle chiavi pubbliche): da generalizzare se le due voci si riservano"
+    },
+    {
+      "dove": "referti/S01c.json",
+      "campo": "architettura «zod, resend, @sentry/nextjs, minimatch e glob…» · esito_prova, nota",
+      "cosa": "nomina pacchetti e avvisi di npm audit: informazione già pubblica, non da riservare (giudizio del CF)"
+    }
+  ],
+  "riservatezza_come": "due subagenti security nuovi sui testi pubblici (referti, REGIA, PASSAGGIO, grezzo, trovati, diario, doppioni), divisi a metà per il tetto di spesa: uno S01b, l'altro il resto. Senza i dettagli privati delle 10 falle: la regola delle otto parole non è misurata (vedi buchi). Le voci con falla: true sono tutte pulite",
+  "sorpresa": [
+    {
+      "chiave": "pagamenti-stripe|il tasto «bonifico fatto» del pannello dei bonifici risponde con un errore: la sua migrazione non è più nel deposito",
+      "comando": "copia del sito alla base bcd636b, database mycity_cf_v1 ricostruito (291 migrazioni, 0 fallite): psql -X -v ON_ERROR_STOP=1 -f tests/sql/rls/riparazione-r22-bonifico-fatto.test.sql e riparazione-r22-pagato-a-mano.test.sql; pg_get_function_arguments(segna_bonifico_manuale); mutazione: drop della funzione della 916 su una copia del database",
+      "esito": "verde come scritto: exit 0, 25 ok e 4 ok, 0 rotti; argomenti (p_seller, p_order_ids, p_riferimento, p_ritiri, p_importo_cents) uguali alla chiamata di app/admin/payouts/page.tsx:355-361; col difetto exit 3, «function public.segna_bonifico_manuale(...) does not exist». Chiusura confermata sul codice; sul sito vero vale quando la 916 è applicata (rilascio senza migrazioni, bloccante ancora aperto)"
+    },
+    {
+      "chiave": "qa-flussi|la posizione del negozio può finire lontano da piacenza, o restare quella vecchia, e il modulo la salva lo stesso",
+      "comando": "npx vitest run tests/unit/il-modulo-del-negozio-non-salva-una-posizione-mai-data.test.tsx tests/unit/riparazione-onda2-r06-002-posizione-in-area-nel-database.test.ts e i tre tests/unit/riparazione-r27-posizione-del-negozio-{profilo,selettore,server}; update di profiles a Napoli e a Piacenza su mycity_cf_v1; mutazione A: guardia di components/VendorForm.tsx:290 spenta; mutazione B: guardie di app/seller/profile/page.tsx:73 e app/api/seller/apply/route.ts:191 spente",
+      "esito": "verde: 8/8 e 13/13; Napoli → ERROR 23514 dal trigger della 999q, Piacenza accettata. A: 1 rosso su 4. B: i due file citati restano verdi (non coprono profilo e domanda), i file r27 profilo e server danno 4 rossi. Chiusura confermata; la prova citata va completata coi tre file r27 (le prove prove/L01 erano nello scratchpad di S01, non rilanciabili)"
+    },
+    {
+      "chiave": "api-backend|se l'email «nuovo ordine» al negozio non parte, nessuno se ne accorge e nessuno la rimanda",
+      "comando": "npx vitest run tests/unit/riparazione-r03-posta-rimandata{,-carta,-contanti,-giro2}.test.ts tests/unit/riparazione-r03-email-rifiutata-si-vede.test.ts; su mycity_cf_v1 una riga posta_rimandata in email_queue e claim_pending_emails(10); mutazione A: rimandaA del negozio a null in lib/stripe/webhook/ordini.ts:458 e app/api/orders/cod/route.ts:2147; mutazione B: niente rimettiInCoda in lib/email/client.ts:258",
+      "esito": "verde: 5 file, 17/17; la riga viene presa (1). A: 2 rossi su 5; B: 2 rossi su 11. Chiusura confermata (la prova prove/L02 era nello scratchpad di S01, non rilanciabile)"
+    }
+  ],
+  "sorpresa_nota": "il grezzo ha 0 difetti: al posto dei tre a caso, le tre chiusure gravi di S01 (fatte senza ultracode) riprovate dal CF dalla prova, con una mutazione ciascuna",
+  "togli": [],
+  "verifiche": [],
+  "verifiche_nota": "nessuna chiusura grave lasciata non_verificabile da un verificatore fermo: le 3 non_verificabile di S01 dipendono dal sito vero",
+  "da_riservare": [
+    "architettura|il codice «spedizione gratuita» sotto 30 € a negozio fa pagare parte della consegna (1 € su 20 €): il nome promette gratis",
+    "pagamenti-stripe|l'euro torna sul credito prima della scrittura della fascia: se il negozio accetta in quell'istante, un annullo dopo rende 1 € in più",
+    "pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+    "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+    "pagamenti-stripe|se il negozio conferma mentre parte il rimborso, mycity perde 1 € a ogni corsa (scelta dichiarata, avviso agli admin)",
+    "pagamenti-stripe|rimborso parziale con la carta prima dei bonifici: a negozio e fattorino va più di quanto resta del pagamento, su ogni spesa fino a 30 € col codice «spedizione gratuita»",
+    "pagamenti-stripe|nei resi parziali il negozio restituisce meno di quanto ha incassato su quel prodotto: la differenza la paga mycity",
+    "api-backend|dopo la 184 il compenso del fattorino parte anche con un reclamo interno aperto: è un cambio non dichiarato nella migrazione",
+    "qa-flussi|privacy: una classifica degli inviti mostra dati personali oltre il necessario (inviti spenti al lancio)",
+    "architettura|se manca la posizione del negozio o dell'indirizzo, il confine dei 10 km non scatta: l'ordine passa a qualunque distanza",
+    "qa-flussi|due veloci pagate con la carta nello stesso momento con un fattorino solo passano tutte e due",
+    "rls-database|la regola di cancellazione del venditore lascia cancellare dal browser un prodotto mai venduto, senza riga in audit_logs",
+    "api-backend|chi ha il link può esaurire i tentativi e bloccare per un giorno il titolare vero",
+    "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+    "privacy-legale|in vendita ci sono 7 alimenti su 9 senza allergeni né ingredienti, e la migrazione nuova li lascia comprabili",
+    "pagamenti-stripe|se la banca rifiuta un rimborso, il negozio viene pagato di nuovo anche se la merce gli è già tornata",
+    "pagamenti-stripe|una sponsorizzazione o un abbonamento rimborsati o contestati in banca restano attivi",
+    "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+    "pagamenti-stripe|sui buoni regalo la contestazione va in una sola direzione: una richiesta di informazioni della banca annulla il buono, e se mycity vince non torna"
+  ],
+  "da_riservare_nota": "sono voci con falla: false: applica non le conta. Prima di applica la regia le porta a falla: true (prova, esito_prova, nota e verificato_da a «(nel referto privato)»), oppure le porta a Nicola voce per voce. Comprende le due voci di soldi di S01b",
+  "buchi": [
+    "15 voci non verificabili da una copia (S01 3, S01b 9, S01c 3): servono GitHub, Vercel, Supabase o Stripe veri, vietati qui. Le 3 gravi: la regola «Main» su GitHub, la chiave della posta fra le variabili di produzione, gli ordini con contestazione ancora aperta",
+    "S01-001, scartato nel dubbio: il verdetto dipende da un'impostazione del database vero; il controllo che lo decide è nella chat di S01. Se l'esito è contrario, la voce torna grave",
+    "48 voci tenute aperte dal programma senza che un agente le rileggesse (4 gravi e 27 minori con le righe ferme, 17 minori ferme): una riparazione fatta in un altro file non si vede",
+    "Le chiusure del bonifico e della posizione valgono sul codice: sul sito vero dipendono dall'applicazione delle migrazioni 916 e 999q (la 999q dice «la applica Nicola»), cioè dal bloccante del rilascio senza migrazioni, ancora aperto",
+    "Riservatezza senza i dettagli privati: l'aiutante che doveva leggerli dalle chat delle tre sessioni è stato fermato dai controlli di sicurezza del modello; il confronto delle otto parole fra le 10 falle e i testi pubblici non è fatto",
+    "Il corpo della PR #1172 non l'ho letto (lettura negata da qui): va controllato quando la regia lo scrive"
+  ],
+  "agenti": 3,
+  "usd": 10.3,
+  "usd_perche": "get_session non dà usage.cost_usd: stima dai token dei trascritti (sessione 7,34 $ + subagenti 2,64 $, a prezzi di listino) più la chiusura; tetto 12 $"
+}

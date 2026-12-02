@@ -99,7 +99,7 @@
       "angoli": [],
       "prefissi": [],
       "tetto": 12,
-      "ultracode": true,
+      "ultracode": false,
       "voci_gravi": true,
       "lotti": [
         {
@@ -111,7 +111,9 @@
           "voci": 7
         }
       ],
-      "onda": 1
+      "onda": 1,
+      "ultracode_previsto": true,
+      "ultracode_nota": "previsto, ma non si è acceso: create_session rifiuta un prompt con «/» (REGIA.md, 14:38). Corretto dalla regia seconda il 2026-12-02 22:59, prima della riga delle misure, perché la misura dica la configurazione vera"
     },
     "S01b": {
       "tema": "S01",
