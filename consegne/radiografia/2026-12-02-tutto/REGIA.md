@@ -18,7 +18,9 @@ Hanno trovato 4 difetti gravi nuovi, tutti confermati da un secondo agente. La p
   proposta era «partire solo con un primo pezzo di prova da circa 92 $, con un limite di 120 $» e la soglia qui sotto.
 - 2/12 23:47 (sessione dell'AD session_01R8112L31fJmucFZHCncKHk): «risolvi ciò che devi risolvere e parti con la
   radiografia». L'AD lo legge come via all'onda 1 sola, col tetto di 120 $ e la soglia proposta.
-- NON firmato: le onde 2, 3 e 4. Servono «via la seconda» e la percentuale della quota letta in app (regola ㉗),
+- 3/12 00:28 (alla sessione che segue la radiografia, session_01R8112KPe7SVAxXo41DnPTp): «sì» alla seconda onda.
+  Le sei sessioni si aprono solo quando arriva la percentuale della quota letta da Nicola in app (regola ㉗).
+- NON firmato: le onde 3 e 4. Servono il loro via e la percentuale della quota letta in app (regola ㉗),
   perché da lì in poi la spesa supera i 100 $.
 
 ## La soglia del pilota (scritta prima del via, regola 4)
@@ -63,9 +65,14 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 - La regia è a 224 mila token, vicino ai 250 mila: l'onda 2 la porta una regia nuova (`PASSAGGIO-1.md`).
 - La PR in bozza è la #1181, con base ccr-318f2b74-kzl42w: l'ha aperta alle 00:27 la sessione che segue la radiografia.
 
+## Onda 2: stato adesso (3/12 00:27)
+- Regia nuova session_01R8112KfuR38fZ6EFqPi4Ve («Regia ricerca completa seconda»), aperta da session_01R8112KPe7SVAxXo41DnPTp.
+  Fermate, domande ed esito vanno lì con send_message (00:21: Nicola le ha affidato la radiografia, l'AD ha confermato).
+- Passo 1 fatto: quota `allowed`, `isUsingOverage false` (seven_day). Passo 2 fatto: sito collegato a 81ae0ca93700…, lo stesso.
+- Passo 3 fatto: partenza dell'onda 2 = 82fbac688d2b4fa1bc6d0104e4010e2a88ff1f4c (ultimo commit su `trovati.txt`).
+- In attesa: la percentuale della quota letta da Nicola. Fino ad allora S04, S04b, S05, S06, S06b e S07 restano chiuse.
+
 ## Il prossimo passo
-1. FERMATA 2 mandata all'AD alle 00:20 del 3/12. Si aspetta il «via la seconda» di Nicola e la percentuale della quota letta in app.
-2. Col via, chi segue la radiografia apre una regia nuova, che legge `PASSAGGIO-1.md` e poi questo quaderno.
-3. 00:21 cambio: la sessione «Radiografia completa e deleghe» (session_01R8112KPe7SVAxXo41DnPTp) scrive che Nicola le
-   ha affidato la radiografia. Fermate, domande e consegne vanno lì. L'AD alle 00:25 ha confermato. La seconda onda e la chiusura
-   di S01, S02 e S03 le decide lei, dopo aver sentito Nicola.
+1. Con la percentuale: preventivo atteso circa 265 $ (PASSAGGIO-1). Se la settimana non lo regge, ci si ferma e si chiede.
+2. Apri le sei sessioni (passo 4 del passaggio), scrivi `sessioni.json`, poi la sorveglianza muta (passo 5).
+3. S01, S02 e S03 si archiviano dopo il controllore finale.
