@@ -17,6 +17,10 @@ fonte: AD digitale (giro, cervello/giro.md)
 >
 > Aspettano Nicola i quattro controlli di n8n spenti dal 25/11: serve la sua chiave di n8n, oppure li accende lui. Il resto è nella pagina del lavoro aperto.
 
+> 💶 **2026-12-02 00:35 — I tre abbonamenti costano 100, 200 e 300 euro al mese. Il cambio è pronto, si accende quando unisci.**
+>
+> Nicola ha scritto «Metti i prezzi dei abbonamenti a 100, 200 e 300€». Prima erano 300, 600 e 900. Il primo mese resta a metà: 50, 100 e 150 euro. Il registro dei fatti dice già i prezzi nuovi. Sito MyCity, sito SDG e flussi n8n aspettano l'unione (card #279). Oggi pagano il Business tre attività vere: una a 500 euro e due a 600. Se scendono a 200 lo decide Nicola (card #280), e va deciso prima di unire: due di loro non hanno ancora firmato dal link, che dopo l'unione direbbe 200 euro.
+
 > ✅ **2026-11-29 20:45 — Stasera sono entrate le tre richieste del sito e quella dei flussi. Due di queste aspettano Nicola per accendersi.**
 >
 > Nicola ha scritto «controlla tutte le PR aperte e se è stato tutto giusto fai il merge». Sono entrate alle 20:42 e alle 20:43. Prima le tre del sito sono state provate insieme: 16.823 prove passate su 16.823.

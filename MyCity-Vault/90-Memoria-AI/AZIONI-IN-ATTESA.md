@@ -31,6 +31,44 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #280 — Decidi se i tre Business già venduti scendono a 200 euro · ⏳ accodata 2026-12-02 00:35 · ✅ FATTO 2026-12-02 16:14 · @finanza
+
+**Stato:** ✅ FATTO. Nicola ha risposto il 2/12 verso le 14:40: «I nuovi prezzi valgono per tutti». Poi ha scelto «Sì, lanciale tu». La modifica 999zk è entrata nel database alle 16:14.
+
+**In parole semplici.** Tre attività vere pagavano il Business in contanti più del prezzo nuovo. Caffè di Piacenza pagava 500 euro al mese. Ristorante Alla Piazza Koya e Te La Do Io La Merenda ne pagavano 600. Adesso Caffè di Piacenza e Alla Piazza Koya pagano 200 euro.
+
+**Cosa cambia per te.** I due che non hanno ancora firmato leggono 200 euro sul link. Quando firmano, anche l'ordine a SDG dice 200 euro.
+
+**Cosa devi fare tu.** Niente.
+
+**Cosa non ho verificato.** Le promesse fatte di persona ai tre titolari non le conosco. Te La Do Io La Merenda l'hai archiviata tu alle 14:54. Il suo abbonamento fermo resta a 600 euro. Il suo ordine a SDG invece è sceso a 200. Se la riapri, dimmelo: l'abbonamento va portato a 200, e va deciso il primo mese, oggi a 300.
+
+Cosa cambia: Caffè di Piacenza passa da 500 a 200 euro al mese, Alla Piazza Koya da 600 a 200.
+Se va bene: niente altro da fare.
+
+- **Colore:** 🔴 (prezzi a clienti veri, scrittura sul database)
+- **Reparto:** finanza
+- **Dettagli tecnici:** NicolaeRotaru/mycity#404, migrazione `999zk`. «Migrazioni a mano», esecuzione 46908983638, tutti i passi verdi. Riletto in sola lettura alle 16:20. In `abbonamenti_servizi` Caffè di Piacenza e Alla Piazza Koya sono a 20000. Te La Do Io La Merenda è `canceled` a 60000. L'archivio l'ha fermata alle 14:54, e il filtro della 999zk l'ha lasciata stare. In `ordini_sdg` la sua riga ha canone 20000 e primo mese 30000. «PROVA - Raquel Cafè» resta a 60000. Collaudo indipendente del senior qa: promossa. Sostituisce la #273.
+
+### 🔴 #279 — Unisci le tre richieste coi prezzi nuovi, poi aggiorno io vetrina e flussi · ⏳ accodata 2026-12-02 00:35 · ✅ FATTO 2026-12-02 16:41 · @ad
+
+**Stato:** ✅ FATTO. Nicola ha scelto «Sì, lanciale tu» il 2/12 pomeriggio.
+
+**In parole semplici.** I tre abbonamenti costano 100, 200 e 300 euro al mese. Il primo mese resta a metà: 50, 100 e 150 euro. Lo dicono i preventivi, la vetrina di SDG su MyCity e le bozze del flusso 19.
+
+**Cosa cambia per te.** Ogni preventivo nuovo dice 100, 200 e 300 euro. Alle 16:45 ho aperto la pagina del Business di SDG sul sito vero: dice «200 € al mese».
+
+**Cosa devi fare tu.** Niente.
+
+**Cosa non ho verificato.** Il sito di SDG è unito, ma non è ancora pubblicato da nessuna parte. Il primo giro del 16, alle 16:28, non ha letto la mappa di OpenStreetMap. Il secondo è partito alle 16:41: ha letto la mappa e alle 16:50 aspettava le schede dall'AD.
+
+Cosa cambia: dal 2/12 ogni preventivo nuovo dice Base 100, Business 200, Premium 300 euro al mese.
+Se va bene: niente altro da fare.
+
+- **Colore:** 🔴 (prezzi, sito online, database, flussi vivi)
+- **Reparto:** ad
+- **Dettagli tecnici:** unite alle 16:25 NicolaeRotaru/mycity#402, NicolaeRotaru/N8N#48 e NicolaeRotaru/SDG#3. La 999zj è entrata con «Migrazioni a mano», esecuzione 46914333469, tutti i passi verdi. I tre prodotti di SDG sono a 100, 200 e 300. Ripubblicati alle 16:27 «15 · Bozze dei 3 abbonamenti» e «16 · Attività da visitare». Sono accesi, e il 16 è in modalità vera. La versione di prima resta nella storia di n8n. Sostituisce la #271 e la #272.
+
 ### 🔴 #278 — Dai ai siti dei clienti il loro indirizzo nome.vercel.app · ⏳ accodata 2026-11-29 15:55 · @ad
 
 **In parole semplici.** Hai scelto alle 15:10 che ogni cliente abbia un indirizzo tutto suo, per esempio raquel-cafe.vercel.app. Il codice è pronto e collaudato da due collaudatori diversi: tutti e due dicono che regge. Quando il sito di un cliente è pronto, il marketplace aggiunge il suo indirizzo al progetto su Vercel. A quell'indirizzo si vede solo il sito del cliente, e Google lo può mostrare. In più un lavoro automatico ogni 10 minuti raccoglie i siti finiti: prima andavano online solo quando aprivi «Ordini di SDG».
@@ -125,7 +163,7 @@ Se va bene: riguardo se i flussi di lavoro e Vercel funzionano ancora coi reposi
 
 ### 🔴 #273 — Decidi se Grida Caffè e Caffè di Piacenza restano a 500 euro al mese · ⏳ accodata 2026-11-27 18:40 · @finanza
 
-**Stato:** ⏳ in attesa di Nicola
+**Stato:** ✅ CHIUSA il 2026-12-02 00:35, superata dalla #280: i prezzi sono scesi a 100, 200 e 300 euro, e la domanda adesso è se i Business già venduti scendono a 200.
 
 **In parole semplici.** Oggi pomeriggio due attività hanno attivato il Business in contanti: Grida Caffè alle 16:24 e Caffè di Piacenza alle 16:45. Tutte e due a 500 euro al mese, il prezzo di allora. Alle 17:10 hai portato il Business a 600 euro.
 
@@ -144,7 +182,7 @@ Se va bene: lo scrivo nel registro dei fatti, così rapporto e preventivo dicono
 
 ### 🔴 #272 — Ripubblica il flusso n8n 19 coi prezzi nuovi · ⏳ accodata 2026-11-27 18:20 · @builder-automazioni
 
-**Stato:** ⏳ in attesa di Nicola, solo per il 19. Il 16 è ripubblicato e acceso dal 28/11 alle 02:00, sulla parola di Nicola «accendi la mappa» (01:50): ora dice 300, 600 e 900 €.
+**Stato:** ✅ CHIUSA il 2026-12-02 00:35, superata dalla #279: i prezzi sono cambiati di nuovo (100, 200 e 300 euro), il codice dei due flussi è nella N8N#48. Il 16 è acceso dal 28/11 alle 02:00 e dice ancora 300, 600 e 900 €.
 
 **In parole semplici.** Due flussi di n8n scrivono ancora i prezzi vecchi. Il 19 prepara le bozze degli abbonamenti che ti arrivano su Telegram. Il 16 dice alla ricerca delle attività da visitare quanto costano gli abbonamenti.
 Per esempio: oggi la bozza Business direbbe «500 € al mese, primo mese 250 €», invece di 600 e 300.
@@ -167,7 +205,7 @@ Se va bene: la prossima bozza che ti arriva dice 600 euro per il Business.
 
 ### 🔴 #271 — Metti in vetrina i prezzi nuovi dei tre abbonamenti di SDG · ⏳ accodata 2026-11-27 18:20 · @ad
 
-**Stato:** ⏳ in attesa di Nicola, dopo l'unione della richiesta di mycity
+**Stato:** ✅ FATTO prima del 2026-12-02: letta in sola lettura verso le 00:15, la vetrina di SDG dice 300, 600 e 900 euro, quindi la 999d è stata applicata. I prezzi nuovi (100, 200 e 300) li porta la 999zj: card #279.
 
 **In parole semplici.** Nella vetrina di SDG su MyCity i tre abbonamenti sono prodotti, coi prezzi scritti nel database. Oggi lì c'è ancora «Abbonamento Business — 500 € al mese». La modifica 999d li riscrive a 300, 600 e 900 euro, con le descrizioni del listino.
 
@@ -211,7 +249,7 @@ Se va bene: produco i primi sette contenuti coi colori del sito SDG e li metto n
 
 **Stato:** ⏳ in attesa di Nicola
 
-**In parole semplici.** Il sito SDG rifatto per il Premium è pronto: parla alle attività locali di Piacenza, ha i tre abbonamenti a 300, 600 e 900 euro, e non c'è niente di inventato. Ma email e WhatsApp sono vuoti, quindi il modulo dei contatti resta spento.
+**In parole semplici.** Il sito SDG rifatto per il Premium è pronto: parla alle attività locali di Piacenza, ha i tre abbonamenti a 100, 200 e 300 euro (prezzi del 2/12, nella SDG#3), e non c'è niente di inventato. Ma email e WhatsApp sono vuoti, quindi il modulo dei contatti resta spento.
 
 **Cosa cambia per te.** Con i contatti veri, chi apre il sito può chiedere la diagnosi gratuita e scriverti su WhatsApp.
 
@@ -2353,9 +2391,10 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Reparto:** @content-social, con @marketing e @finanza.
 - **Colore:** 🔴. Cambia cosa vendiamo ai clienti.
 - **Contenuto:** il modello delle tre fasce è in `cervello/modelli/piano-editoriale-fasce.json`. L'esempio del Tropico a dicembre è in `consegne/clienti/tropico-latino/piano-editoriale-2026-12.html`.
-  - Base, 300 €: 8 contenuti con 2 reel dalle foto. Poi 4 storie, 4 post e 4 foto su Google, il sito di una pagina.
-  - Business, 600 €: 12 contenuti con 4 reel, di cui 2 girati. Poi 12 storie, 8 post e 8 foto su Google, TikTok e le risposte alle recensioni. In più un messaggio WhatsApp alla lista, una mossa al mese, un creator a trimestre e una spinta pubblicitaria.
-  - Premium, 900 €: 20 contenuti con 8 reel, di cui 4 girati. Una storia ogni sera di apertura, 12 post e 15 foto su Google, TikTok e YouTube Shorts. In più 2 WhatsApp, una email, l'evento, 2 creator, campagne su Meta e Google, giornali e aziende vicine.
+  - ⚠️ Dal 2026-12-02 i prezzi sono 100, 200 e 300 euro: queste quantità erano pensate per 300, 600 e 900, quindi vanno riviste prima della firma.
+  - Base, 100 €: 8 contenuti con 2 reel dalle foto. Poi 4 storie, 4 post e 4 foto su Google, il sito di una pagina.
+  - Business, 200 €: 12 contenuti con 4 reel, di cui 2 girati. Poi 12 storie, 8 post e 8 foto su Google, TikTok e le risposte alle recensioni. In più un messaggio WhatsApp alla lista, una mossa al mese, un creator a trimestre e una spinta pubblicitaria.
+  - Premium, 300 €: 20 contenuti con 8 reel, di cui 4 girati. Una storia ogni sera di apertura, 12 post e 15 foto su Google, TikTok e YouTube Shorts. In più 2 WhatsApp, una email, l'evento, 2 creator, campagne su Meta e Google, giornali e aziende vicine.
   - La frase del Premium: «tutti i mestieri di un'agenzia completa». Si dice chiaro che il lavoro ripetitivo lo fa l'intelligenza artificiale. Mai «50 persone».
   - Insieme decidi il tetto dei clienti Premium, io dico 5, e mi dici il costo di scattiDG.
 - **Cosa cambia:** dopo il tuo sì aggiorno il preventivo sul sito, la proposta che nasce dalla foto e il registro dei fatti. Lo faccio nello stesso lavoro. Il prossimo cliente vede le quantità nuove.
@@ -2365,8 +2404,8 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ## Manda a Ora del Gusto il preventivo di SDG e fallo iscrivere su MyCity (aggiunta 2026-11-24 02:20, corretta 03:50)
 - **Reparto:** @onboarding-negozi · **Colore:** 🔴 (preventivo a un cliente vero; iscrizione sul sito vero)
-- **Contenuto:** preventivo di SDG Agenzia `consegne/preventivi/2026-11-24-ora-del-gusto/preventivo-sdg-ora-del-gusto.pdf` (Base 300 · Business 600 consigliato · Premium 900 €/mese, primo mese a metà, prezzi del 27/11 — il PDF è stato rifatto il 2026-11-27 17:35 coi prezzi nuovi; nessun vincolo con 30 giorni di preavviso). Prima di mandarlo scrivi a mano email e WhatsApp di SDG e il nome del titolare. Iscrizione MyCity: il titolare da mycity-marketplace.com/sell, tipo «Bar o caffetteria».
-- **Cosa cambia:** Ora del Gusto diventa il primo cliente degli abbonamenti di SDG. Col Business sono 600 euro al mese, il primo mese 300. Sono i prezzi decisi da Nicola il 27/11.
+- **Contenuto:** preventivo di SDG Agenzia `consegne/preventivi/2026-11-24-ora-del-gusto/preventivo-sdg-ora-del-gusto.pdf` (⚠️ il PDF dice Base 300 · Business 600 · Premium 900 €/mese, i prezzi del 27/11: dal 2026-12-02 sono 100, 200 e 300, quindi va rifatto prima di mandarlo; nessun vincolo con 30 giorni di preavviso). Prima di mandarlo scrivi a mano email e WhatsApp di SDG e il nome del titolare. Iscrizione MyCity: il titolare da mycity-marketplace.com/sell, tipo «Bar o caffetteria».
+- **Cosa cambia:** Ora del Gusto diventa il primo cliente degli abbonamenti di SDG. Col Business sono 200 euro al mese, il primo mese 100: i prezzi decisi da Nicola il 2/12. ⚠️ Il PDF dice ancora 300, 600 e 900 euro: prima di mandarlo va rifatto coi prezzi nuovi (la scheda e la proposta di Ora del Gusto sono già rifatte, 2026-12-02).
 - **Se va bene:** firmato il preventivo, fissi l'incontro nel locale per foto, scheda Google e primi post.
 
 ---
