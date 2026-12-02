@@ -18,6 +18,7 @@ riparazione, quindi prima si rilegge il già trovato (regola 1 della skill), poi
 - 14:37-14:38 aperte S01, S01b, S01c (id in `sessioni.json`). **S01 gira SENZA ultracode**: `create_session` ha
   rifiutato di nuovo il prompt «/effort ultracode» (nessuna parola prima della barra). Le chiusure gravi di S01 restano
   col verificatore indipendente del LEGGIMI, e il CF le ricontrolla con le mutazioni.
+- 14:44 primo push di tutte e tre, `sorveglia` senza rossi; segnali visti in `rossi-noti.txt`. PR in bozza: #1172.
 - Prossimo: `sorveglia --onda 1 --attendi` in sottofondo; a fine onda referti, `doppioni`, fermata 2 all'AD.
 
 ## Le scelte di Nicola
