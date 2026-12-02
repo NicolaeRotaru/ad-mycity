@@ -61,7 +61,7 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 - Le figlie non le ho archiviate, apposta: lo strumento lo vuole dopo l'ok di una persona, e le prove di S02 e S03
   stanno nei loro contenitori. Si archiviano dopo il controllore finale.
 - La regia è a 224 mila token, vicino ai 250 mila: l'onda 2 la porta una regia nuova (`PASSAGGIO-1.md`).
-- La PR in bozza non l'ho controllata: alla regia `gh api` è negato.
+- La PR in bozza è la #1181, con base ccr-318f2b74-kzl42w: l'ha aperta alle 00:27 la sessione che segue la radiografia.
 
 ## Il prossimo passo
 1. FERMATA 2 mandata all'AD alle 00:20 del 3/12. Si aspetta il «via la seconda» di Nicola e la percentuale della quota letta in app.
