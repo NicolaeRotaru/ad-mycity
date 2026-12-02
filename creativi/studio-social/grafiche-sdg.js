@@ -8,8 +8,8 @@
   const fondo = (t, accento = C.violet) => `
     <div style="position:absolute;inset:0;background:${C.ink}"></div>
     <div style="position:absolute;inset:0;background-image:linear-gradient(${C.line} 2px,transparent 2px),linear-gradient(90deg,${C.line} 2px,transparent 2px);background-size:90px 90px;opacity:.35;transform:translateY(${(t * 12) % 90}px)"></div>
-    <div style="position:absolute;width:900px;height:900px;left:${-200 + Math.sin(t * 0.6) * 60}px;top:${120 + Math.cos(t * 0.5) * 40}px;border-radius:50%;background:${accento};filter:blur(160px);opacity:.38"></div>
-    <div style="position:absolute;width:700px;height:700px;right:${-220 + Math.cos(t * 0.7) * 50}px;top:${600 + Math.sin(t * 0.4) * 50}px;border-radius:50%;background:${C.lime};filter:blur(170px);opacity:.16"></div>`;
+    <div style="position:absolute;width:1500px;height:1500px;left:${-500 + Math.sin(t * 0.6) * 60}px;top:${-180 + Math.cos(t * 0.5) * 40}px;background:radial-gradient(closest-side,${accento} 0%,transparent 100%);opacity:.42"></div>
+    <div style="position:absolute;width:1300px;height:1300px;right:${-520 + Math.cos(t * 0.7) * 50}px;top:${300 + Math.sin(t * 0.4) * 50}px;background:radial-gradient(closest-side,${C.lime} 0%,transparent 100%);opacity:.16"></div>`;
   const telefono = (inner, x = 250, y = 250, s = 1, rot = 0) => `
     <div style="position:absolute;left:${x}px;top:${y}px;width:580px;height:1000px;transform:scale(${s}) rotate(${rot}deg);transform-origin:50% 0;border-radius:78px;background:#000;padding:18px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 3px #2a2a33 inset">
       <div style="position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#15151a">

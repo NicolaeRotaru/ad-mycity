@@ -82,7 +82,7 @@
   function telefonoVero(src, M) {
     const box = document.createElement('div');
     box.style.cssText = 'position:absolute;inset:0';
-    box.innerHTML = `${M.motivo('#C0492C')}<div style="position:absolute;left:-180px;top:220px;width:820px;height:820px;border-radius:50%;background:#E8A33D;opacity:.28;filter:blur(30px)"></div>
+    box.innerHTML = `${M.motivo('#C0492C')}<div style="position:absolute;left:-260px;top:140px;width:980px;height:980px;background:radial-gradient(closest-side,#E8A33D 0%,transparent 100%);opacity:.32"></div>
       <div class="tel" style="position:absolute;left:258px;top:200px;width:564px;height:1060px;border-radius:76px;background:#141210;padding:16px;box-shadow:0 50px 110px rgba(44,42,40,.35)">
         <div style="position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#fff">
           <img class="shot" src="${src}" style="position:absolute;left:0;top:0;width:532px">
@@ -103,7 +103,12 @@
       },
     };
   }
+  // Ogni disegno ha nomi interni suoi (sfumature, filtri): due disegni nella stessa pagina con lo stesso nome
+  // si rubano le sfumature, e quello nascosto le spegne all'altro (il cielo diventava nero dalla seconda scena).
+  let NUMERO_DISEGNO = 0;
+  const unici = (html, suf) => html.replace(/\bid="([^"]+)"/g, `id="$1-${suf}"`).replace(/url\(#([^)]+)\)/g, `url(#$1-${suf})`);
   function fondoAnimato(voce, idFoto, testoScena, opts, M, marchio) {
+    const suf = 'd' + (++NUMERO_DISEGNO);
     const box = document.createElement('div');
     box.className = 'fondo';
     // 1) una foto AI vera, se il generatore l'ha fatta
@@ -126,10 +131,10 @@
         if (src) return telefonoVero(src, M);
       }
       const fn = MC.SCENE[id === 'telefono' ? 'borsa' : id] || MC.SCENE.portici;
-      return { el: box, id, update: (tl) => { box.innerHTML = fn(tl); box.firstChild.style.transform = `scale(${(1.02 + tl * 0.01).toFixed(4)})`; box.firstChild.style.transformOrigin = '50% 40%'; } };
+      return { el: box, id, update: (tl) => { box.innerHTML = unici(fn(tl), suf); box.firstChild.style.transform = `scale(${(1.02 + tl * 0.01).toFixed(4)})`; box.firstChild.style.transformOrigin = '50% 40%'; } };
     }
     const id = SG.scegli(testoScena, prompt), fn = SG.SCENE[id] || SG.SCENE.neon;
-    return { el: box, id, update: (tl) => { box.innerHTML = fn(tl); } };
+    return { el: box, id, update: (tl) => { box.innerHTML = unici(fn(tl), suf); } };
   }
 
   // ——— Le scene del reel ———
@@ -232,7 +237,7 @@
     } else {
       el.style.background = '#0b0b0d';
       const diag = /diagnosi/i.test((sc.testo || '') + (sc.sotto || '') + (voce.cta || ''));
-      el.innerHTML = `${M.motivo('#f3f0ea')}<div style="position:absolute;width:900px;height:900px;left:90px;top:300px;border-radius:50%;background:#8b6cff;filter:blur(170px);opacity:.4"></div>
+      el.innerHTML = `${M.motivo('#f3f0ea')}<div style="position:absolute;width:1500px;height:1500px;left:-210px;top:0px;background:radial-gradient(closest-side,#8b6cff 0%,transparent 100%);opacity:.45"></div>
         <div style="position:absolute;left:90px;right:90px;top:330px;display:flex;flex-direction:column;align-items:flex-start">
           <div class="wm">${M.firma(190)}</div>
           <div style="font:600 28px 'JetBrains Mono';letter-spacing:.16em;color:#9a978f;margin-top:6px">AGENZIA · PIACENZA</div>
