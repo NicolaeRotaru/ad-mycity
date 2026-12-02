@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-02 20:52** — Automatico: **96 aperte · 129 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-03 00:36** — Automatico: **98 aperte · 133 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -83,25 +83,6 @@ Dettagli: file in `creativi/studio-social/output/<marchio>/<giorno>/<id>/` (non 
 
 Cosa cambia: il primo negozio di MyCity diventa il volto dei social, e il suo pubblico scopre MyCity.
 Se va bene: segno il sì con data e ora; se dice no o non risponde entro il 9 dicembre, cambio i tre pezzi con pezzi senza nome.
-
----
-
-### 🔴 #286 — Metti la chiave dell'AI Gateway per le foto realistiche dei social · ⏳ accodata 2026-12-02 20:10 · ✅ FATTO 2026-12-02 20:30 · @ai-designer
-
-**Stato:** ✅ FATTO. Nicola ha salvato la chiave dal modulo sicuro verso le 20:30. Funziona col credito gratuito di Vercel (5 $): non servono i modelli a pagamento. Le 65 foto della prima settimana sono costate 1,60 $; la seconda settimana ne chiede 61, circa 1,40 $. Se il credito finisce prima della fine del mese, comprarne altro è una scelta di Nicola.
-
-**In parole semplici.** Hai chiesto che buona parte dei contenuti abbia una foto realistica di sfondo. Le foto le fa l'AI Gateway di Vercel, sullo stesso account del sito. I calendari hanno già 247 descrizioni pronte: 116 per MyCity e 131 per SDG. Senza la chiave gli sfondi restano disegni.
-
-**Cosa cambia per te.** Ogni foto costa da 2 a 5 centesimi. Il mese intero dei due marchi costa circa 5-12 €, la prima settimana circa 1-3 €. Su ogni foto c'è la scritta piccola «Foto creata con l'AI», e sulle piattaforme si accende l'etichetta.
-
-**Cosa devi fare tu.** Su vercel.com, team «nicolaerotaru's projects», scheda AI Gateway, voce API Keys: «Create Key», poi copiala. Mettila nelle impostazioni dell'ambiente della sessione: Modifica, Network secrets, indirizzo `ai-gateway.vercel.sh`, tipo Bearer. Non incollarla in chat. Se Vercel chiede di comprare crediti, decidi tu la cifra.
-
-**Cosa non ho verificato.** Se sul tuo account c'è il credito gratuito del mese: da qui non riesco a leggerlo. Il generatore non l'ho potuto provare davvero, perché la chiave non c'è ancora.
-
-Cosa cambia: i reel, i caroselli e le storie dei due marchi hanno foto realistiche di sfondo al posto dei disegni, senza rifare niente a mano.
-Se va bene: lancio il generatore sulla prima settimana (62 foto), guardo le foto una per una e rimonto i contenuti.
-
-Dettagli: `creativi/studio-social/genera-foto.mjs --calendario <file> --da --a --max`, modello di base `bytedance/seedream-5.5`, ripiego `bfl/flux-3-image`; registro delle foto in `creativi/studio-social/foto-ai/registro.json`.
 
 ---
 
@@ -264,73 +245,6 @@ Se va bene: riguardo se i flussi di lavoro e Vercel funzionano ancora coi reposi
 - **Colore:** 🔴. Quello che è già stato letto non torna indietro. Si toccano le impostazioni dei tuoi account.
 - **Reparto:** security
 - **Dettagli tecnici:** visibilità letta il 27/11 alle 18:35: mycity public, ad-mycity public, N8N public, SDG private. Collaudo: `memoria-squadra/security.md`, riga del 27/11. Alternativa più lunga: tenere i JSON del lavoro consegnato in una tabella Supabase con RLS invece che nel codice. La riscrittura della storia dei rami non basta, perché l'analisi è anche in ad-mycity, `consegne/sdg-premium/`.
-
----
-
-### 🔴 #273 — Decidi se Grida Caffè e Caffè di Piacenza restano a 500 euro al mese · ⏳ accodata 2026-11-27 18:40 · @finanza
-
-**Stato:** ✅ CHIUSA il 2026-12-02 00:35, superata dalla #280: i prezzi sono scesi a 100, 200 e 300 euro, e la domanda adesso è se i Business già venduti scendono a 200.
-
-**In parole semplici.** Oggi pomeriggio due attività hanno attivato il Business in contanti: Grida Caffè alle 16:24 e Caffè di Piacenza alle 16:45. Tutte e due a 500 euro al mese, il prezzo di allora. Alle 17:10 hai portato il Business a 600 euro.
-
-**Cosa cambia per te.** Se restano a 500, rispetti il prezzo con cui le hai vendute: è la scelta più pulita col cliente. Se passano a 600, vanno avvisate prima del rinnovo.
-
-**Cosa devi fare tu.** Scrivermi una delle due. «Restano a 500»: il consiglio. Oppure «passano a 600 dal [mese]».
-
-**Cosa non ho verificato.** Non so cosa è stato detto ai due titolari a voce. Nel database non ho cambiato niente: è in sola lettura.
-
-Cosa cambia: si decide quanto pagano dal secondo mese i primi due abbonamenti in contanti.
-Se va bene: lo scrivo nel registro dei fatti, così rapporto e preventivo dicono il prezzo giusto per loro.
-
-- **Colore:** 🔴 (prezzi a clienti veri)
-- **Reparto:** finanza
-- **Dettagli tecnici:** tabella `abbonamenti_servizi`, letta in sola lettura il 27/11 alle 18:30: 2 righe, fascia business, `canone_centesimi` 50000, origine contanti, stato active, create alle 15:24 e 15:45 UTC. La migrazione 999d non le tocca.
-
----
-
-### 🔴 #272 — Ripubblica il flusso n8n 19 coi prezzi nuovi · ⏳ accodata 2026-11-27 18:20 · @builder-automazioni
-
-**Stato:** ✅ CHIUSA il 2026-12-02 00:35, superata dalla #279: i prezzi sono cambiati di nuovo (100, 200 e 300 euro), il codice dei due flussi è nella N8N#48. Il 16 è acceso dal 28/11 alle 02:00 e dice ancora 300, 600 e 900 €.
-
-**In parole semplici.** Due flussi di n8n scrivono ancora i prezzi vecchi. Il 19 prepara le bozze degli abbonamenti che ti arrivano su Telegram. Il 16 dice alla ricerca delle attività da visitare quanto costano gli abbonamenti.
-Per esempio: oggi la bozza Business direbbe «500 € al mese, primo mese 250 €», invece di 600 e 300.
-
-**Cosa cambia per te.** Le bozze e le schede delle attività da visitare dicono 300, 600 e 900 euro, come il sito.
-
-**Cosa devi fare tu.** Unire la richiesta di unione del repo N8N sul ramo `ccr-3e25a9cc-8rdzdt`, poi scrivere «ok 272». Ripubblico io i due flussi, oppure la sessione dei flussi se è aperta.
-
-**Cosa non ho verificato.** I flussi vivi non li ho toccati. Le prove del codice sono verdi: 11 su 11 per il 19, 24 su 24 per il 16.
-
-Cosa cambia: le bozze degli abbonamenti su Telegram e la ricerca delle attività usano i prezzi nuovi.
-Se va bene: la prossima bozza che ti arriva dice 600 euro per il Business.
-
-- **Colore:** 🔴 (cambia due flussi vivi che parlano di prezzi)
-- **Reparto:** builder-automazioni
-- **Dettagli tecnici:** repo NicolaeRotaru/N8N, commit 7deaba8.
-  - `flussi/19-bozze-abbonamenti/codice/prepara-bozze.js`: prezzoMese 60000 e 90000. I testi dell'analisi sono allineati al sito.
-  - `flussi/16-attivita-da-visitare/costruisci.mjs`: il LISTINO.
-  - La prova 8 del 19 confronta il listino col sito MyCity. È verde solo col ramo mycity dei prezzi nuovi.
-
----
-
-### 🔴 #271 — Metti in vetrina i prezzi nuovi dei tre abbonamenti di SDG · ⏳ accodata 2026-11-27 18:20 · @ad
-
-**Stato:** ✅ FATTO prima del 2026-12-02: letta in sola lettura verso le 00:15, la vetrina di SDG dice 300, 600 e 900 euro, quindi la 999d è stata applicata. I prezzi nuovi (100, 200 e 300) li porta la 999zj: card #279.
-
-**In parole semplici.** Nella vetrina di SDG su MyCity i tre abbonamenti sono prodotti, coi prezzi scritti nel database. Oggi lì c'è ancora «Abbonamento Business — 500 € al mese». La modifica 999d li riscrive a 300, 600 e 900 euro, con le descrizioni del listino.
-
-**Cosa cambia per te.** Chi guarda la vetrina di SDG vede gli stessi prezzi del preventivo e del sito SDG.
-
-**Cosa devi fare tu.** Prima unire la richiesta di unione di mycity sul ramo `ccr-3e25a9cc-8rdzdt`. Poi lanciare «Migrazioni a mano» con 999d, oppure scrivermi «ok 271» e la lancio io. La 999b e la 999c sono di altre due sessioni: vanno prima, ma questa non dipende da loro.
-
-**Cosa non ho verificato.** Sul database vero non è mai girata. Il collaudo l'ha fatta girare tre volte su una copia ricostruita da tutte le migrazioni: tocca solo i tre prodotti di SDG. Da sapere: cambiare il prezzo fa partire una notifica «prezzo abbassato» a chi ha il Premium nei preferiti. Oggi alle 18:30 erano 0, e prima di applicarla li riconto.
-
-Cosa cambia: i tre prodotti di SDG in vetrina passano a 300, 600 e 900 euro al mese.
-Se va bene: controllo in sola lettura che i tre prezzi siano cambiati e te lo scrivo.
-
-- **Colore:** 🔴 (scrittura sul database vero, prezzi)
-- **Reparto:** ad
-- **Dettagli tecnici:** `migrations/999d_i_tre_abbonamenti_di_sdg_costano_300_600_900.sql`. UPDATE solo sui prodotti `11111111-1111-1111-1111-5d90000001{01,02,03}`; si può rieseguire. Il nome 999d viene dopo la 999 nell'ordine `LC_ALL=C`, e il campo «ultima» del pulsante accetta tre cifre più una lettera. Letto il 27/11 alle 18:30 in sola lettura: `site_settings.agenzia` vuoto (nessun prezzo che scavalchi il codice), prodotti ancora coi prezzi di prima, 500 e 999 euro per Business e Premium.
 
 ---
 
@@ -2535,5 +2449,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 129.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 133.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
