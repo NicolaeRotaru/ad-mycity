@@ -4,6 +4,10 @@ aggiornato: 2026-12-02 21:06
 fonte: AD digitale (giro, cervello/giro.md)
 ---
 
+> 🩻 **2026-12-02 23:03 — Il ricontrollo del 2/12 ha chiuso 17 difetti del sito: le voci aperte passano da 304 a 287.**
+>
+> Tre sessioni hanno riletto 175 difetti aperti al commit bcd636b del sito. I gravi aperti scendono da 40 a 37, i minori da 260 a 246, i bloccanti restano 4. Nessun difetto nuovo. Costo circa 75 $ contro 43 $ attesi, circa 4,40 $ per chiuso. Bonifico e posizione del negozio sono chiusi nel codice, ma in produzione valgono solo con le migrazioni 916 e 999q. Fra le aperte ci sono 29 falle da nascondere o no: lo decide Nicola, voce per voce. Referto: `consegne/audit/2026-12-02-radiografia.md`.
+
 > ✅ **2026-12-02 21:06 — Stasera sono entrate tre richieste del sito. Due di queste aspettano una mossa di Nicola per valere del tutto.**
 >
 > Nicola ha scritto «continua a fare il tuo lavoro». Prima le tre richieste sono state provate insieme: 16.941 prove passate su 16.941.

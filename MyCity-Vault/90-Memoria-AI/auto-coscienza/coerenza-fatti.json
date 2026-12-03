@@ -1,12 +1,12 @@
 {
-  "data": "2026-12-03 00:26",
+  "data": "2026-12-03 02:10",
   "esito": "ok",
-  "copertura": 2555,
+  "copertura": 2584,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 100,
-  "cacce_aperte": 129,
-  "file_scansionati": 2555,
+  "cacce_aperte": 133,
+  "file_scansionati": 2584,
   "incoerenze": [],
   "cacce": [
     {
@@ -391,6 +391,18 @@
       "fatto": "pricing.abbonamento",
       "pattern": "Il listino di MyCity sono tre abbonamenti mensili: Base 300 euro, Business 600 euro, Premium 900 euro (Nicola, 27/11/2026 verso le 17:45). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (150, 300 e 450 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
       "dal": "2026-12-02 00:27",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pricing.abbonamento",
+      "pattern": "Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia",
+      "dal": "2026-12-03 01:08",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pricing.abbonamento",
+      "pattern": "Il listino di MyCity sono tre abbonamenti mensili: Base 100 euro, Business 200 euro, Premium 300 euro (Nicola, 02/12/2026; dal 27/11/2026 erano 300, 600 e 900). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (50, 100 e 150 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
+      "dal": "2026-12-03 01:08",
       "copie_trovate": 0
     },
     {
@@ -781,6 +793,18 @@
       "fatto": "agenzia.analisi-standard",
       "pattern": "L'Analisi di mercato di SDG è lo standard per ogni cliente, come la Gestione social (Nicola, 28/11/2026 verso le 15:50: «è molto molto bella e vorrei che venisse usato come standard questo per tutti; poi va personalizzato in base all'abbonamento e in base al cliente»). La forma è quella dell'analisi che SDG ha fatto per sé: sintesi, numeri chiave con la fonte, il mercato, i concorrenti coi punti forti e deboli, forze-debolezze-opportunità-minacce, i clienti tipo, la presenza online, cosa fare in ordine con la settimana, le fonti. Dall'abbonamento: le parti del rapporto (agenzia.rapporto-imprenditore), quanti concorrenti (3 nel Base, 5 nel Business, 8 nel Premium) e cosa comprende la fascia. Dal cliente: l'analisi all'avvio scritta dall'AD e i profili trovati. Le regole legali del 26/11 restano: niente prezzi, voti, recensioni o nomi di persona; per questo la parte «i prezzi a confronto» di SDG ai clienti non c'è. L'analisi del cliente serve anche a personalizzare gli altri servizi (Nicola: «questa analisi che si fa sul cliente la si usa per personalizzare il servizio»): il piano social mostra «Da dove partiamo» con quello che l'analisi ha visto sui suoi social e sui concorrenti.",
       "dal": "2026-11-28 15:48",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pricing.mycity_gratuita",
+      "pattern": "l'agente sceglie «Solo MyCity» al posto di un abbonamento",
+      "dal": "2026-12-03 01:08",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pricing.mycity_gratuita",
+      "pattern": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): l'agente sceglie «Solo MyCity» al posto di un abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%.",
+      "dal": "2026-12-03 01:08",
       "copie_trovate": 0
     }
   ],

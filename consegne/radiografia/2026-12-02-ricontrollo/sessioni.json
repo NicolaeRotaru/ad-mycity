@@ -1,0 +1,8 @@
+{
+  "regista": "session_01R8112MBg5o1roa5xFCJhwg",
+  "sessioni": {
+    "S01": {"id": "session_01R8112PLgPF4HfzbfxQgJce", "ramo": "ccr-318f2b74-kzl42w-s01", "onda": 1, "partenza": "9433499316a68d7d3db68829cd918033773ab7c7", "aperta": "2026-12-02 14:37"},
+    "S01b": {"id": "session_01R8112Pip9G56KLTBhDRxze", "ramo": "ccr-318f2b74-kzl42w-s01b", "onda": 1, "partenza": "9433499316a68d7d3db68829cd918033773ab7c7", "aperta": "2026-12-02 14:38"},
+    "S01c": {"id": "session_01R8112P24h24ufYX3DHbBfk", "ramo": "ccr-318f2b74-kzl42w-s01c", "onda": 1, "partenza": "9433499316a68d7d3db68829cd918033773ab7c7", "aperta": "2026-12-02 14:38"}
+  }
+}
