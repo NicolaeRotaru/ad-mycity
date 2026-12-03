@@ -3830,3 +3830,19 @@ Se va bene: controllo in sola lettura che i tre prezzi siano cambiati e te lo sc
 - **Colore:** 🔴 (scrittura sul database vero, prezzi)
 - **Reparto:** ad
 - **Dettagli tecnici:** `migrations/999d_i_tre_abbonamenti_di_sdg_costano_300_600_900.sql`. UPDATE solo sui prodotti `11111111-1111-1111-1111-5d90000001{01,02,03}`; si può rieseguire. Il nome 999d viene dopo la 999 nell'ordine `LC_ALL=C`, e il campo «ultima» del pulsante accetta tre cifre più una lettera. Letto il 27/11 alle 18:30 in sola lettura: `site_settings.agenzia` vuoto (nessun prezzo che scavalchi il codice), prodotti ancora coi prezzi di prima, 500 e 999 euro per Business e Premium.
+
+---
+
+## 🧹 Spostata dalla coda il 2026-12-03 09:15 — una carta già fatta il 27/11
+
+Era rimasta nella coda nel formato nuovo (`## titolo` con la riga «✅ Fatto»), che lo strumento che archivia non riconosce: cerca solo `### ✅`. È chiusa: la mycity#349 è unita dal 27/11 alle 17:55. Spostata a mano perché la coda era tornata oltre il campo visivo del controllo (201.011 caratteri su 200.000) con la card nuova della campagna dei gravi del sito (ad-mycity#1174).
+
+## Unisci la pagina nuova del link del preventivo, coi tre abbonamenti e il codice dell'email (aggiunta 2026-11-27 17:40)
+
+> ✅ 2026-11-27 17:55 — Fatto: Nicola ha detto sì, la sessione delle PR ha unito la mycity#349.
+
+- **Reparto:** @tech, con @security per il collaudo.
+- **Colore:** 🔴. L'unione manda il sito online.
+- **Contenuto:** NicolaeRotaru/mycity#349. Il link apre la pagina coi tre abbonamenti, la scelta del venditore già segnata. Il titolare conferma col codice dell'email ed entra nella sua pagina. Nessun aggiornamento del database e nessuna chiave obbligatoria: il segreto `CODICE_PREVENTIVO_SECRET` su Vercel è facoltativo.
+- **Cosa cambia:** il prossimo titolare che apre il link, per esempio quello di Grida Caffè, vede subito il Business segnato. Conferma, scrive il codice ed entra con l'abbonamento sbloccato, senza passare dalla demo.
+- **Se va bene:** al primo titolare vero si guarda che il codice arrivi e che l'ingresso funzioni. Poi si chiudono i tre minori del registro, a partire dall'avviso quando un link si ferma per troppi tentativi.

@@ -107,10 +107,10 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 3653,
+    "findings": 3675,
     "bloccanti": 37,
-    "gravi": 687,
-    "minori": 2929,
+    "gravi": 692,
+    "minori": 2946,
     "agenti": null
   },
   "confronto_precedente": {
@@ -12946,7 +12946,8 @@
         "prova": "npx vitest run prove/L02/L02-03-recensione-non-si-toglie.test.ts tests/unit/riparazione-r02-recensioni-segnalabili.test.tsx ; psql -X -d mycity_s01_l02 -c \"select tablename,policyname,cmd from pg_policies where tablename in ('reviews','store_reviews')\"",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Ora le recensioni si segnalano, ma l'amministratore non ha strumenti per toglierle: puoTogliere esclude la recensione (app/admin/segnalazioni/page.tsx:140), accogli risponde 409 (accogli/route.ts:41-43). I Termini (app/terms/page.tsx:534-537) promettono ancora la rimozione."
-      }
+      },
+      "riparazione_02_12": "Ondata 2/12: segnalare una recensione si può già sulla base, e i Termini lo dicono. Manca il togliere dal pannello: senza una colonna per nascondere vorrebbe dire cancellare, contro la regola «non si cancella, si archivia». Vedi la scheda nuova «Le recensioni non hanno un modo di essere nascoste». Il pacchetto non è stato unito. — 2026-12-03 00:40 scelta di Nicola: «sì» alla casella «nascosta». Ondata 3, con migrazione da applicare dopo «ok migrazioni». — 2026-12-03 03:05 ondata 3: ramo fix/ondata-3-app-api-admin-segnalazioni-accogli-route (10ea201), NON unito: per il collaudo non regge dopo la correzione, decide Nicola. Sulla base segnalare una recensione si può già; il ramo aggiunge la prova che ogni recensione ha il suo «Segnala» e il nascondere dal pannello. Vedi la voce «Le recensioni non hanno un modo di essere nascoste»."
     },
     {
       "dimensione": "privacy-legale",
@@ -17405,7 +17406,8 @@
         "prova": "lib/email/client.ts:90-105 · app/api/health/route.ts:124-130",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Dipende dalle variabili Production su Vercel, che è vietato leggere."
-      }
+      },
+      "riparazione_02_12": "2/12 16:35: in parte riparata. RESEND_API_KEY e RESEND_FROM sono in Production su Vercel dal 2026-11-06; SUPPORT_EMAIL manca ancora. Tocca a Nicola."
     },
     {
       "dimensione": "deploy-sre",
@@ -18142,7 +18144,7 @@
       "impatto": "Il fatto avvisi.negozio del registro dice: «Al lancio il negozio sa dell'ordine per email»; l'app arriva dopo il 15/11. Il fatto lancio.data dice che «pronto» significa che si ordina senza che Nicola segua ogni ordine. Esempio: Resend rifiuta l'invio per la quota del piano superata, la chiave revocata o il dominio non più verificato. Da quel momento nessun negozio riceve «Nuovo ordine» e nessun cliente riceve la conferma, ma il sito risponde «ordine fatto». Nei log di Vercel restano righe generiche senza numero d'ordine, e Sentry è spento (#152). Le altre reti sono deboli: la campanella del sito, che il fornaio non guarda, e l'allarme ORDER_STUCK_NEW dopo un'ora. Sulla consegna veloce i 10 minuti per confermare scadono prima. Sui rimborsi in contanti il cliente non riceve la richiesta dell'IBAN, e chi amministra crede che non abbia risposto.",
       "fix": "Una variante di sendEmail che lancia l'errore quando c'è ok:false senza skipped, da usare in provaAMandare e nei due invii della cassa in contanti. In alternativa provaAMandare legge il valore restituito: su ok:false scrive logger.error con orderId e sellerId e chiama notifyAdmins con unaVoltaPer = 'posta-ordine:'+orderId. Correzione di classe: l'email «Nuovo ordine» al negozio e la richiesta dell'IBAN entrano in email_queue, che ha già tentativi, rinvio crescente e allarme EMAIL_BACKLOG (app/api/cron/send-emails). Così un rifiuto di Resend viene riprovato invece di sparire. Prova di regressione: lo script qui sotto deve uscire con 0.",
       "fonte": "marketplace",
-      "stato": "gia_riparato_prima",
+      "stato": "riparato",
       "prova": "D=/tmp/claude-0/-home-user/d986906a-4c5d-52c8-b691-e857422e00f9/scratchpad/tmp-verifica-Y-errori-silenziosi; cd $D && NODE_PATH=/home/user/mycity/node_modules /home/user/mycity/node_modules/.bin/esbuild prova-email.ts --bundle --platform=node --format=cjs --tsconfig=/home/user/mycity/tsconfig.json --outfile=prova-email.cjs && RESEND_API_KEY=re_finta RESEND_FROM='MyCity <ordini@example.com>' NEXT_PUBLIC_SUPABASE_URL=https://example.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY=x SUPABASE_SERVICE_ROLE_KEY=x UNSUBSCRIBE_SECRET=segretoditest1234567890 node prova-email.cjs. Lo script chiama le funzioni vere, provaAMandare('avviso al negozio', {orderId:'ORD-PROVA'}, () => sendEmail(...)), con Resend non raggiungibile. Esce con 1 se l'invio è fallito e la riga con il numero d'ordine non è stata scritta. Rieseguito il 2026-11-05 dal verificatore: esitoInvio {ok:false, error:'Unable to fetch data. The request could not be resolved.'}, logConOrdineEScritto false, unica riga «[email] invio fallito dopo retry» senza ordine, exit=1.",
       "prova_tipo": "comando",
       "prova_eseguita": true,
@@ -18223,7 +18225,9 @@
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Carta (lib/stripe/webhook/ordini.ts:458) e contanti (app/api/orders/cod/route.ts:2147) passano rimandaA del negozio; il giro send-emails la rispedisce. Resta fuori l'esito ignoto dopo il tetto di 10 s (avviso agli admin sì, coda no)."
       },
-      "nota_riparazione": "Già riparato nel codice unito (ricontrollo della radiografia del 2/12, S01, confermato dal verificatore). npx vitest run prove/L02/L02-05-nuovo-ordine-rimandato.test.ts tests/unit/riparazione-r03-posta-rimandata.test.ts tests/unit/riparazione-r03-posta-rimandata-carta.test.ts tests/unit/riparazione-r03-posta-rimandata-contanti.test.ts tests/unit/riparazione-r03-email-rifiutata-si-vede.test.ts"
+      "nota_riparazione": "con la posta spenta l'email «Nuovo ordine» va in coda (rimettiInCoda) invece di perdersi; unita con mycity#405 (cbe7964) — prova: npx vitest run tests/unit/ondata1-posta-spenta-rimanda-nuovo-ordine.test.ts — mutazione: collaudo qa lente A, workflow wf_f88b0a14-a8e (2026-12-02): difetto rimesso nel codice, la prova cade; con la correzione torna verde — Anche il ricontrollo del 2/12 sul main la dava già a posto: Già riparato nel codice unito (ricontrollo della radiografia del 2/12, S01, confermato dal verificatore). npx vitest run prove/L02/L02-05-nuovo-ordine-rimandato.test.ts tests/unit/riparazione-r03-posta-rimandata.test.ts tests/unit/riparazione-r03-posta-rimandata-carta.test.ts tests/unit/riparazione-r03-posta-rimandata-contanti.test.ts tests/unit/riparazione-r03-email-rifiutata-si-vede.test.ts",
+      "chiuso_il": "2026-12-03 00:36",
+      "chiuso_da": "PR #405 · cbe7964"
     },
     {
       "dimensione": "api-backend",
@@ -19209,7 +19213,7 @@
       "impatto": "È il caso normale dei contanti: il recesso dura 14 giorni e il bonifico è settimanale. Un cliente reclama mercoledì per un ordine già pagato al negozio lunedì. MyCity gli restituisce tutto col bonifico e il negozio tiene il suo netto. Su una spesa da 23 € (20 di merce più 3 di consegna) MyCity perde 23 € invece di 5 €, e il negozio tiene 18 € che non gli spettano.",
       "fix": "Si appoggia sullo stato del bonifico a mano. Se l'ordine risulta già pagato a mano, la quota (sellerShare) si scrive come debito del negozio, cioè una riga in un registro dei movimenti del negozio, e il «Da versare lunedì» la sottrae. Non va scritta sullo stesso ordine. Nello stesso passaggio parte un avviso agli admin con negozio, cifra e ordine, per esempio «togli 18,00 € dal prossimo bonifico a Pane Quotidiano». Prova da aggiungere: un rimborso pieno su un ordine pagato a mano riduce di 18 € il da versare del lunedì dopo.",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "prova": "Comando in sola lettura (la prova sta fuori dal repo e usa il finto database delle prove del repo): cd /home/user/mycity && node_modules/.bin/vitest run --config /tmp/claude-0/-home-user/d986906a-4c5d-52c8-b691-e857422e00f9/scratchpad/tmp-verifica-X-soldi/vitest.config.mjs rimborso-dopo-bonifico. La prova chiama la rotta vera di chiusura dei reclami e la refundOrder vera. L'ordine è di Pane Quotidiano, in contanti, da 23 € (lordo 2300, netto 1800), HELD con la rimessa confermata, cioè già versato a mano. Il reclamo si chiude con un rimborso pieno di 2300. Risultato: la rotta risponde 200, payout_status diventa REFUNDED, seller_payout_reversed_cents vale 1800 sullo stesso ordine. Le tabelle toccate sono solo orders, disputes, profiles e notifications, e non nasce nessuna riga di debito. L'unico avviso agli admin è «Bonifico di 23,00 € da fare al cliente». La prova esce rossa: nessun avviso né debito per i 18 € già versati al negozio.",
       "prova_tipo": "comando",
       "prova_eseguita": true,
@@ -19283,7 +19287,11 @@
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "(nel referto privato)",
         "falla": true
-      }
+      },
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: riparato (690cafa): il debito si scrive in debiti_dei_negozi (migrazione 999zl, da applicare dopo «ok migrazioni») e Nicola è avvisato; prima della migrazione il rimborso passa lo stesso. La trattenuta sul bonifico dopo resta a mano: nessun meccanismo nel codice. Unito sul ramo del sito, chiusura dopo l'unione di Nicola.",
+      "chiuso_il": "2026-12-03 02:41",
+      "chiuso_da": "PR #411 · 832c321",
+      "nota_riparazione": "il rimborso dopo il bonifico scrive il debito del negozio in debiti_dei_negozi e avvisa Nicola; senza la migrazione 999zl (non ancora applicata) il rimborso passa e Nicola è avvisato che il debito non è scritto. Trattenuta sul bonifico dopo: a mano. Unita con mycity#411 (832c321) — prova: npx vitest run tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts — mutazione: collaudo qa lente A, workflow wf_7b780cf6-35c (2026-12-03): difetto rimesso nel codice, la prova cade; con la correzione torna verde"
     },
     {
       "dimensione": "pagamenti-stripe",
@@ -20143,7 +20151,7 @@
       "impatto": "Il cliente fotografa il pacco arrivato rotto, e spesso nella foto c'è l'etichetta col suo nome e indirizzo. Poi chiede di essere cancellato. La foto resta raggiungibile senza accesso da chiunque abbia il link, e il negozio continua a vederla attaccata al reso ormai anonimo: proprio la foto lo rende di nuovo riconoscibile. È lo stesso difetto già riparato per le foto delle recensioni (725), rimasto aperto sui resi. Viola il diritto alla cancellazione (art. 17).",
       "fix": "Soluzione preferita: spostare le foto dei resi in un secchio privato con link firmati, come le prove di consegna (`cod-proof`). Se si resta su `products`, la pulizia deve scendere in modo ricorsivo nella cartella dell'utente, non di un livello solo. La funzione deve poi contare come rimossi solo i file elencati davvero, perché oggi una cartella scambiata per file viene contata come rimossa. Aggiungere `photo_urls: []` all'azzeramento della riga `returns`. Aggiungere `stories` all'elenco. Aggiungere una potatura delle foto orfane in `<utente>/returns/` e una riga nell'informativa. La prova di comportamento qui sotto deve passare da rossa a verde, e deve tornare rossa se si toglie la discesa ricorsiva.",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "prova": "Prova di comportamento (chiama la cancellazione vera su un magazzino finto con una foto di reso): cd /home/user/mycity && T=<cartella temporanea> && ./node_modules/.bin/esbuild lib/account/cancellazione.ts --bundle --platform=node --format=cjs --packages=external --outfile=\"$T/canc.cjs\" --log-level=error && CANC=\"$T/canc.cjs\" NODE_PATH=$PWD/node_modules node -e \"const c=require(process.env.CANC);const U='u1',F=U+'/returns/o1/pacco-rotto.jpg';const m={products:new Set([F])};const ls=(s,p)=>{p=p.replace(/\\/+\\$/,'')+'/';const v=new Map();for(const f of m[s]||[]){if(!f.startsWith(p))continue;const[a,...r]=f.slice(p.length).split('/');v.set(a,r.length?null:'id')}return[...v].map(([name,id])=>({name,id}))};const admin={storage:{from:s=>({list:async(p,o)=>({data:ls(s,p).slice(o.offset,o.offset+o.limit),error:null}),remove:async ps=>{ps.forEach(x=>m[s]&&m[s].delete(x));return{error:null}}})}};c.cancellaFilePersonali(admin,U).then(e=>{if(m.products.has(F)){console.log('ROSSO',JSON.stringify(e));process.exit(1)}console.log('VERDE')})\" → eseguita il 2026-11-05: stampa «ROSSO {\"rimossi\":0,\"errori\":[]}», uscita 1. Mutazione provata: con 'products' aggiunto all'elenco resta ROSSO con «rimossi\":1». Il conto mente e la foto resta, quindi la correzione a metà non passa. Seconda conferma, la prova del collega: SECCHI_CON_FILE_PERSONALI senza 'products' e returns.azzera senza photo_urls, ROSSO con uscita 1.",
       "prova_tipo": "comando",
       "prova_eseguita": true,
@@ -20186,7 +20194,10 @@
         "cosa_resta": "Prima serve migrations/500 (magazzino chiuso returns) in produzione (azione di Nicola); poi il commit unico di tre file del giro 1, di cui lib/account/cancellazione.ts e' del giro 2 (SECCHI_CON_FILE_PERSONALI con 'returns'), insieme a lib/storage/regole-secchi.ts e scripts/backup-db.sh. La potatura delle foto orfane dei resi mai inviati passa da lib/privacy/potature-ritenzione.ts ma gira da app/api/cron/process-deletions/route.ts e si dichiara in app/privacy/page.tsx (giro 2), e vuole un modo di elencare gli oggetti del deposito: non fatta. Storie e vetrina del negozio cancellato: domanda.",
         "domanda": "Applicare migrations/500 (magazzino chiuso `returns`) in produzione, o confermare che c'è già? Alla cancellazione di un negozio vanno tolte anche le storie (`stories`) e logo e foto della vetrina in products/<negozio>/? (oggi lo script delle copie tratta `stories` come un secchio che l'app non svuota mai).",
         "il": "2026-11-28 18:45"
-      }
+      },
+      "chiuso_il": "2026-12-03 00:36",
+      "chiuso_da": "PR #405 · cbe7964",
+      "nota_riparazione": "la foto del reso non resta in cache un anno e la pulizia la raggiunge; resta aperta la voce del secchio pubblico finché il conto è attivo (registrata a parte); unita con mycity#405 (cbe7964) — prova: npx vitest run tests/unit/ondata1-la-foto-del-reso-non-resta-in-cache-un-anno.test.tsx — mutazione: collaudo qa lente A, workflow wf_f88b0a14-a8e (2026-12-02): difetto rimesso nel codice, la prova cade; con la correzione torna verde"
     },
     {
       "dimensione": "privacy-legale",
@@ -22657,7 +22668,8 @@
         "nota": "Quattro guardie: picker, moduli (VendorForm.tsx:290, SellerApplicationForm.tsx:161), profilo e domanda (dentroLAreaServita), database 999q. La 999q dice «la applica Nicola», ma la strada del modulo resta chiusa anche senza.",
         "sul_sito_vero": "Chiuso nel codice alla base bcd636b. La guardia del database vale sul sito vero solo con la migrazione 999q applicata (la applica Nicola): il controllore finale del 2/12 lo ha riprovato rosso col difetto rimesso."
       },
-      "nota_riparazione": "Già riparato nel codice unito (ricontrollo della radiografia del 2/12, S01, confermato dal verificatore). psql -X -d mycity_s01_l01 -f prove/L01/12-posizione.sql ; npx vitest run --config prove/L01/vitest.l01.config.mts 12-picker ; npx vitest run tests/unit/il-modulo-del-negozio-non-salva-una-posizione-mai-data.test.tsx tests/unit/riparazione-onda2-r06-002-posizione-in-area-nel-database.test.ts"
+      "nota_riparazione": "Già riparato nel codice unito (ricontrollo della radiografia del 2/12, S01, confermato dal verificatore). psql -X -d mycity_s01_l01 -f prove/L01/12-posizione.sql ; npx vitest run --config prove/L01/vitest.l01.config.mts 12-picker ; npx vitest run tests/unit/il-modulo-del-negozio-non-salva-una-posizione-mai-data.test.tsx tests/unit/riparazione-onda2-r06-002-posizione-in-area-nel-database.test.ts",
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: riparato (9ea3f2a): una risposta di «Cerca» arrivata tardi non conferma più la posizione di un indirizzo vecchio. Piacenza era già sulla base. Unito sul ramo del sito, chiusura dopo l'unione. — 2026-12-03 02:45: unita con mycity#411 (832c321). La voce era già gia_riparato_prima dal ricontrollo del 2/12 22:59; la 411 aggiunge la guardia sulla risposta di «Cerca» arrivata tardi, con la prova tests/unit/la-ricerca-arrivata-tardi-non-conferma-la-posizione-vecchia.test.tsx (verde su main)."
     },
     {
       "dimensione": "qa-flussi",
@@ -23073,7 +23085,7 @@
       "impatto": "Un ordine si perde in silenzio. Con la carta il cliente resta addebitato e aspetta senza limite, e non può annullare da solo (nota 391). Caso realistico: il fornaio accetta di corsa e si dimentica «Pronto».",
       "fix": "Due allarmi nuovi: ACCEPTED oltre la fine della fascia (o 2 ore senza fascia), e PICKED_UP da più di 30 minuti. Dopo la fascia, un ACCEPTED va all'amministrazione o si annulla con rimborso come il NEW. Una regola generale: ogni stato non finale ha un tempo massimo, con una prova che fallisce se ne nasce uno senza.",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "prova": "Prova eseguita sul codice vero del sorvegliante, con una prova unitaria in scratchpad che finge il database e applica davvero i filtri su delivery_status. Comando: `cd /home/user/mycity && node_modules/.bin/vitest run --config /tmp/claude-0/-home-user/d986906a-4c5d-52c8-b691-e857422e00f9/scratchpad/tmp-verifica-Y-attaccante-negozio-rider/vt/vitest.config.mjs`. Dati: un ordine NEW fermo da 10 ore (controllo positivo), un ACCEPTED da 10 ore, un PICKED_UP da 3 ore. Esito: il NEW suona (ORDER_STUCK_NEW), mentre la prova diventa rossa con «ordine ACCEPTED da 10 ore senza allarme». Stati chiesti alla tabella ordini, registrati: NEW, OUT_FOR_DELIVERY, DELIVERED, READY, ASSIGNED; mai ACCEPTED né PICKED_UP.",
       "prova_tipo": "comando",
       "prova_eseguita": true,
@@ -23160,7 +23172,12 @@
         "prova": "grep -o \"eq('delivery_status', '...')\" app/api/cron/operational-alerts/route.ts app/api/cron/expire-stale-orders/route.ts",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "L'allarme ora suona: ACCETTATO_MAI_PRONTO (route.ts:382-447) e RITIRATO_MAI_IN_CONSEGNA (:465-487). Un ordine accettato e mai pronto continua a non scadere mai (con la carta il cliente resta addebitato)."
-      }
+      },
+      "riparazione_02_12": "Ondata 2/12: gli allarmi su ACCEPTED e PICKED_UP ci sono già sulla base (operational-alerts, controlli 5d e 6b). Resta la scadenza automatica dell'accettato oltre la fascia: annullo con rimborso o passaggio all'amministrazione. Nessuna decisione in DECISIONI. — 2026-12-03 00:40 risposta di Nicola: «a te». L'accettato mai «Pronto» passa a lui, il sito non annulla e non rimborsa da solo. In ondata 2 la squadra mette la prova della scelta e della regola generale. — 2026-12-03 01:45 ondata 2: riparato (d2f0d9b): prova della scelta (expire-stale-orders non tocca ACCEPTED né PICKED_UP) e della regola «ogni stato non finale ha un allarme»; l'allarme dice a Nicola cosa fare. Unito sul ramo del sito, chiusura dopo l'unione.",
+      "domanda_per_nicola": "Un ordine accettato dal negozio e mai segnato «Pronto» oltre la fine della fascia: lo annulliamo da soli con rimborso, o lo passiamo all'amministrazione (a te) senza annullarlo?",
+      "chiuso_il": "2026-12-03 02:41",
+      "chiuso_da": "PR #411 · 832c321",
+      "nota_riparazione": "scelta di Nicola: l'ordine accettato e mai «Pronto» passa a lui, il sito non annulla; prova che expire-stale-orders non tocca ACCEPTED né PICKED_UP e che ogni stato non finale ha un allarme; il testo dell'allarme dice cosa fare. Unita con mycity#411 (832c321) — prova: npx vitest run tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts — mutazione: collaudo qa lente A, workflow wf_7b780cf6-35c (2026-12-03): difetto rimesso nel codice, la prova cade; con la correzione torna verde"
     },
     {
       "dimensione": "qa-flussi",
@@ -41508,7 +41525,8 @@
         "cosa_resta": "Nessun codice da cambiare: le email non partono perché il giro /api/cron/send-emails in produzione non ha la chiave di servizio di Supabase né le chiavi della posta (carta #154). Non ho letto il database di produzione (strumenti vietati).",
         "domanda": "Nicola: metti su Vercel Production SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY e RESEND_FROM, poi segui un ordine vero fino all'email «ordine pronto» spedita (riga in email_queue con sent_at). Dopo quel controllo la voce si chiude?",
         "il": "2026-11-28 18:45"
-      }
+      },
+      "riparazione_02_12": "2/12 16:35: già riparata prima. In produzione trg_enqueue_order_status_email e enqueue_order_status_email esistono (select count(*) from pg_trigger where tgname='trg_enqueue_order_status_email' → 1) e la 150 è nel registro delle migrazioni. Si chiude con la chiusura del lotto. Le email partono quando si accendono i lavori a orario (LAVORI_A_ORARIO)."
     },
     {
       "dimensione": "qa-flussi",
@@ -68648,7 +68666,8 @@
         "prova": "due prove a comando sulla copia di prova del lotto L01: una sul database, una sui test dell'app",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Dal modulo ora l'alimento senza allergeni si ferma prima di essere scritto. In due casi le regole dell'app e quelle del database non sono ancora d'accordo."
-      }
+      },
+      "riparazione_02_12": "Ondata 2/12: correzione bocciata al collaudo. La 195 toglie il trigger della 126, quindi correggere la 126 non basta; e la 126 è già applicata in produzione, lo script la salta per numero. Vedi la scheda nuova «Con la 195 il trigger della 126 sparisce». Il pacchetto non è stato unito. — 2026-12-03 00:40 letto in produzione (pg_trigger): c'è solo zz_prodotti_alimentari_dichiarazioni della 195, il trigger della 126 non esiste più. Scelta di Nicola: il blocco resta, il modulo dice cosa aggiungere. In ondata 2 sul lato app, senza migrazioni. — 2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-products-prontoperlavendita-ts (ff47e0f), NON unito: non regge dopo la correzione. La pagina di modifica legge le categorie senza la colonna della 363: un sugo in una categoria segnata fuori da «alimentari» passa dal modulo e il database lo rifiuta. Oggi quel caso non ha dati (una sola radice con l'obbligo). Il ramo ripara anche «Esaurito». Nata sul ramo: la scheda della chat spegne Applica se la proposta nomina una sottocategoria ignorata."
     },
     {
       "titolo": "La regola 'mai in vetrina incompleto' vale solo all'ingresso: un prodotto gia' in vendita puo' perdere le foto o la descrizione",
@@ -82828,7 +82847,8 @@
         "prova": "npx vitest run prove/L02/L02-02-reso-pane.test.ts tests/unit/riparazione-r04-reso-pane-domanda.test.ts ; npx vitest run tests/unit/riparazione-r04-reso-pane-pagina.test.tsx tests/unit/riparazione-r07-reso-pane.test.tsx",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Riparato per i pani sotto Panificio: la pagina chiede a GET /api/returns/create (page.tsx:177), che esclude i freschi per categoria. Resta aperto: un pane sulla sola radice «Alimentari» (salvato prima del 28/11), in «Dispensa» o in una «Pane» fuori da Panificio, con la spunta spenta, riceve ancora 201 su «Ho cambiato idea»."
-      }
+      },
+      "riparazione_02_12": "Ondata 2/12: la squadra lo dà già chiuso sulla base (la pagina chiede a GET /api/returns/create e spegne il motivo; la rotta usa recesso-per-categoria). Da chiudere con la prova esistente dopo un rilancio: npx vitest run tests/unit/riparazione-onda2-r09-015-recesso-una-regola-sola.test.ts tests/unit/onda3-cucitura-r04-001-le-categorie-dei-freschi-non-si-spengono.test.ts"
     },
     {
       "dimensione": "architettura",
@@ -106825,7 +106845,8 @@
         "prova": "npx vitest run prove/L02/L02-04-voto-senza-google.test.ts --disableConsoleIntercept",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "lib/agenzia/rapporto.ts:101 NUMERO_DI_GOOGLE vuole google/maps/tripadvisor vicino al voto; :105 UN_VOTO vuole «su 5» o «/5». «N stelle» detto senza fonte non tocca nessuna regola."
-      }
+      },
+      "riparazione_02_12": "2026-12-03 03:05 ondata 3: ramo fix/ondata-3-lib-agenzia-rapporto-ts (0fd5f3a), NON unito: ferma «4,5 stelle fra i clienti» ma scarta per errore gli alberghi («L'Hotel Roma a 4 stelle», «albergo diffuso a 3 stelle»), e una frase scartata fa cadere tutta la bozza del sito dell'AD (sito-dell-ordine-ad.ts:283). Passano ancora, anche sulla base: voti a parole («quattro stelle e mezzo», «cinque stelle piene»), «230 voti», «5 stelline», «9 su 10», «duecento recensioni», «hotel da 4 stelle su 5». La rincorsa delle varianti non converge: per riprendere serve un altro modo (togliere la sola frase invece della bozza intera, e lasciare la categoria ufficiale degli alberghi)."
     },
     {
       "dimensione": "architettura",
@@ -106984,23 +107005,369 @@
       "verificato": false,
       "fonte_radiografia": "resoconto-venditore-2026-12-03",
       "fuori_dal_referto": true
+    },
+    {
+      "dimensione": "qa-flussi",
+      "reparto": "Flussi critici",
+      "titolo": "L'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+      "severita": "minore",
+      "file": "app/api/cron/operational-alerts/route.ts:445-451 (ASSIGNED filtrato con .lt('ready_at', 30 min fa), limit 10 senza ordine)",
+      "descrizione": "Prova della squadra: Letto nel codice, non provato con una prova. Esempio: un ordine pronto da 2 ore e preso dal fattorino un minuto fa fa scattare subito DELIVERY_STALLED («non ritirato da >30min»).",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-02 16:35",
+      "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "app/api/cron/operational-alerts/route.ts",
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: resta: orders non ha un'ora dell'assegnazione (prendi_ordine scrive solo rider_id e ASSIGNED). Serve una migrazione con assigned_at."
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "Se la lettura dell'indirizzo del negozio fallisce, il «Nuovo ordine» salta in silenzio: niente avviso, niente coda",
+      "severita": "grave",
+      "file": "lib/stripe/webhook/ordini.ts:430-432 · app/api/orders/cod/route.ts:2136-2138",
+      "descrizione": "Prova della squadra: getUserById non lancia: risponde {data:{user:null}, error}; l'errore non si legge e `if (!sellerEmail) return;` rende undefined, che avvisaSeLaPostaNonParte ignora (vuole ok===false).",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-02 16:35",
+      "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/email/client.ts",
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-stripe-webhook-ordini-ts (6b693f4), NON unito: non regge dopo la correzione. La lettura dell'indirizzo che fallisce ora va in coda e avvisa; resta rosso il testo «avvisa tu» quando Resend rifiuta, che si corregge in lib/email/client.ts (fuori territorio). Nati sul ramo, da sistemare se si riprende: «È in coda» anche se la scrittura in email_queue fallisce; «l'email «email «Nuovo ordine»»» doppia."
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "L'avviso agli amministratori dice «Avvisa tu il destinatario» anche quando l'email è già in coda",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/posta-non-partita.ts:48-56",
+      "descrizione": "Prova della squadra: Su ok:false il testo non distingue tra «rimessa in coda» e «persa»: rischio di doppio avviso manuale al negozio.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-02 16:35",
+      "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/email/client.ts",
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-stripe-webhook-ordini-ts (6b693f4), NON unito: non regge dopo la correzione. Il collaudo lo trova ancora sul rifiuto di Resend (voci 12 e 14 dell'esito)."
+    },
+    {
+      "dimensione": "architettura",
+      "reparto": "Architettura",
+      "titolo": "Le foto dei resi stanno ancora nel secchio pubblico products finché il conto del cliente è attivo",
+      "severita": "grave",
+      "file": "lib/storage/foto-del-reso.ts:37 (secchioDelleFotoDelReso) · lib/storage/regole-secchi.ts (manca la riga 'returns') · scripts/backup-db.sh:413",
+      "descrizione": "Prova della squadra: Il passaggio richiede la migrazione 500 applicata (DB, rosso), poi la riga 'returns' in regole-secchi e 'returns' in SECCHI_CON_FILE_PERSONALI e SECCHI_SVUOTATI_DALL_APP: tutto fuori territorio. Il guardiano in onda3-r04-002 riga 241 lo impone già.",
+      "fonte": "marketplace",
+      "stato": "riparato",
+      "trovato_il": "2026-12-02 16:35",
+      "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "app/orders/[id]/return/page.tsx",
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 03:05 ondata 3: riparato (ab9d099): il secchio «returns» (migrazione 500, già in produzione) ha la sua riga in regole-secchi, entra in SECCHI_CON_FILE_PERSONALI e SECCHI_SVUOTATI_DALL_APP e nel backup; la scheda del reso apre le foto nuove con un link a scadenza. Le foto vecchie restano in products: spostarle è un lavoro sui dati, da proporre a Nicola. Chiusura dopo l'unione di Nicola.",
+      "chiuso_il": "2026-12-03 02:59",
+      "chiuso_da": "PR #415 · 1a535c1",
+      "nota_riparazione": "le foto nuove dei resi vanno nel secchio privato returns (migrazione 500, già in produzione), entrano nella cancellazione dell account e nel backup; le vecchie restano in products, spostarle è un lavoro sui dati da proporre a Nicola. Unita con mycity#415 (1a535c1) — prova: npx vitest run tests/unit/onda3-le-foto-dei-resi-nel-magazzino-chiuso-davvero.test.ts — mutazione: collaudo qa lente A, workflow wf_5a66b57d-5c9 (2026-12-03): difetto rimesso nel codice, la prova cade; con la correzione torna verde"
+    },
+    {
+      "dimensione": "rls-database",
+      "reparto": "Permessi sul database",
+      "titolo": "Rimettere la 126 dopo la 195 riaccende il vecchio trigger accanto al nuovo",
+      "severita": "minore",
+      "file": "migrations/126 (DROP/CREATE TRIGGER prodotti_alimentari_allergeni) contro il commento della 195, che dice che la 126 non tocca il guardiano della 195",
+      "descrizione": "Prova della squadra: Se la 126 gira dopo la 195, crea di nuovo prodotti_alimentari_allergeni, che scatta insieme a zz_prodotti_alimentari_dichiarazioni. Con questo fix il vecchio trigger non blocca più i salvataggi che non peggiorano niente.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-02 16:35",
+      "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "migrations/126_radiografia_22_agosto.sql",
+      "verificato": false
+    },
+    {
+      "dimensione": "rls-database",
+      "reparto": "Permessi sul database",
+      "titolo": "Il trigger 126 scatta prima di trg_auto_republish: una bozza rimessa in vendita dallo stock passa senza controllo",
+      "severita": "minore",
+      "file": "migrations/126: il trigger guarda solo UPDATE OF status, attributes, category_id e il suo nome viene prima in ordine alfabetico; corretto nella 195, che va ancora firmata",
+      "descrizione": "Visto dalla squadra leggendo il codice.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-02 16:35",
+      "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "migrations/126_radiografia_22_agosto.sql",
+      "verificato": false
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "Un messaggio segnalato non si può accogliere né togliere dal pannello",
+      "severita": "minore",
+      "file": "app/admin/segnalazioni/page.tsx:137-140 (puoTogliere esclude 'messaggio'); app/api/segnalazioni/route.ts:390",
+      "descrizione": "Prova della squadra: Su una scheda con tipo 'messaggio' e decisione 'accolta', decidi lancia 'Per questo tipo di contenuto non c'è ancora un modo di toglierlo da qui'. La PATCH risponde 'non si toglie da qui'.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-02 16:35",
+      "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "components/Segnala.tsx",
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 03:05 ondata 3: resta: per nascondere un messaggio serve una colonna su messages, cioè una seconda migrazione (ne era ammessa una). Da proporre a Nicola."
+    },
+    {
+      "dimensione": "privacy-legale",
+      "reparto": "Privacy e legale",
+      "titolo": "Le recensioni non hanno un modo di essere nascoste: si possono solo cancellare",
+      "severita": "grave",
+      "file": "lib/database.types.ts reviews/store_reviews Row (nessuna colonna di visibilità); app/api/segnalazioni/route.ts:382-388 controlla solo che la riga esista",
+      "descrizione": "Prova della squadra: Le Row di reviews e store_reviews non hanno is_public, nascosta o archiviata. contenutoAncoraOnline considera tolta una recensione solo se la riga non esiste più. Va in contrasto con la regola «non si cancella, si archivia».",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-02 16:35",
+      "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "components/Segnala.tsx",
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 00:40 scelta di Nicola: «sì» alla casella «nascosta» (la recensione sparisce dal sito, resta nel database). Ondata 3. — 2026-12-03 03:05 ondata 3: ramo fix/ondata-3-app-api-admin-segnalazioni-accogli-route (10ea201), NON unito: per il collaudo non regge dopo la correzione, decide Nicola. Riparato sul ramo con la migrazione 999zm (nascosta_il, nascosta_da, motivo_nascosta su reviews e store_reviews, RLS e medie senza le nascoste; da applicare dopo «ok migrazioni»); prima della migrazione le pagine mostrano le recensioni come oggi. Nati sul ramo (minori, da scrivere come voci se si unisce): la pagella del negozio legge store_reviews col client di servizio senza filtro su nascosta_il e conta le nascoste nel voto (app/api/seller/pagella/route.ts:47) · l'amministratore collegato vede le nascoste nella pagina del prodotto e nella media · «Accolta» due volte manda due avvisi e riscrive la data · il riassunto prende le ultime N righe prima di togliere le nascoste · chi ha la recensione nascosta rivede il modulo e poi riceve «hai già recensito»."
+    },
+    {
+      "dimensione": "rls-database",
+      "reparto": "Permessi sul database",
+      "titolo": "Con la 195 il trigger della 126 sparisce: un alimento vecchio senza allergeni, spostato o ritoccato, resta rifiutato",
+      "severita": "grave",
+      "file": "migrations/195_un_alimento_senza_ingredienti_non_si_pubblica.sql: DROP TRIGGER prodotti_alimentari_allergeni, poi zz_prodotti_alimentari_dichiarazioni con v_cambia su attributes/category_id",
+      "descrizione": "Prova della squadra: Script con195.mts nello scratchpad p126, sul worktree 126: exit 1. Spostamento Alimentari->Pane e cambio di peso danno 23514; controlloDellaModifica li ammette (null). Con la sola 126: tutti ok. Il cambio di prezzo a scheda identica passa gia' con la 195.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-02 16:35",
+      "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "migrations/126_radiografia_22_agosto.sql",
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-products-prontoperlavendita-ts (ff47e0f), NON unito: non regge dopo la correzione. Vedi la nota sulla voce dell'alimento che non si salva."
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "Con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email",
+      "severita": "minore",
+      "file": "lib/email/client.ts rimettiInCoda (metadata senza idempotencyKey) chiamata ora anche da rimandaQuandoLaPostaTorna; esempio: ripresa del rimborso, lib/stripe/payout.ts:2715",
+      "descrizione": "Prova della squadra: Rimborso emesso, poi ripreso, con RESEND_API_KEY assente in production: due righe posta_rimandata con chiavi email-queue/<id> diverse, quindi Resend non le riconosce come doppione",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-02 16:35",
+      "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
+      "nato_dal_lotto": true,
+      "pacchetto_ondata": "lib/email/client.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "microcopy",
+      "reparto": "microcopy",
+      "titolo": "La campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni dopo",
+      "severita": "minore",
+      "file": "app/api/orders/cod/route.ts:206-222 e lib/stripe/webhook/posta-non-partita.ts:70-90; la scadenza a 3 giorni (scade_at) e' nel giro send-emails, e vale anche per ordini gia' annullati",
+      "descrizione": "Visto dalla squadra leggendo il codice.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-02 16:35",
+      "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
+      "nato_dal_lotto": true,
+      "pacchetto_ondata": "lib/email/client.ts",
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-stripe-webhook-ordini-ts (6b693f4), NON unito: non regge dopo la correzione. Con la posta spenta la campanella per ordine dice ancora «avvisa tu il negozio» (voce 5 dell'esito)."
+    },
+    {
+      "dimensione": "pagamenti-stripe",
+      "reparto": "Pagamenti",
+      "titolo": "Il debito non si registra quando lo storno di un bonifico Stripe già partito non riesce",
+      "severita": "minore",
+      "file": "lib/stripe/payout.ts refundOrder, ramo REVERSAL_FAILED / recuperoNonRiuscito",
+      "descrizione": "Prova (squadra): Oggi parte solo l'avviso «Quota del negozio da recuperare a mano», senza una riga fra i debiti. Si potrebbe usare la stessa registraIlDebitoDelNegozio.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/stripe/payout.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "pagamenti-stripe",
+      "reparto": "Pagamenti",
+      "titolo": "Ordine HELD già pagato a mano senza segnare «Bonifico fatto»: il sito non lo vede",
+      "severita": "minore",
+      "file": "lib/stripe/payout.ts avvisaDellaQuotaDaTrattenere (ramo HELD)",
+      "descrizione": "Prova (squadra): Su questo caso nessun debito viene scritto: c'è solo la frase nell'avviso «se l'avevi già pagato a mano...».",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/stripe/payout.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "Se la coda della posta non accetta la riga, nessun amministratore lo sa",
+      "severita": "minore",
+      "file": "lib/email/client.ts:293-313 rimettiInCoda",
+      "descrizione": "Prova (squadra): Su errore dell'insert in email_queue c'e' solo logger.error, e la funzione non e' esportata: posta-non-partita.ts ha dovuto ricopiare la forma della riga posta_rimandata.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/stripe/webhook/ordini.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "Il «Nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo",
+      "severita": "minore",
+      "file": "app/api/cron/send-emails/route.ts (modello posta_rimandata, scade_at a 3 giorni)",
+      "descrizione": "Prova (squadra): Il giro spedisce la riga posta_rimandata senza guardare lo stato dell'ordine; ora gli avvisi lo dicono, ma l'email parte comunque.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/stripe/webhook/ordini.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "pagamenti-stripe",
+      "reparto": "Pagamenti",
+      "titolo": "L'avviso del debito dice «il negozio la vede», ma nessuna pagina del sito legge debiti_dei_negozi",
+      "severita": "minore",
+      "file": "lib/stripe/payout.ts avvisaDellaQuotaDaTrattenere, testo con debito scritto",
+      "descrizione": "Prova (collaudo A): grep -rn debiti_dei_negozi app components lib → solo l'insert in lib/stripe/payout.ts, nessuna lettura in pagine venditore o admin",
+      "fonte": "marketplace",
+      "stato": "riparato",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": true,
+      "pacchetto_ondata": "lib/stripe/payout.ts",
+      "verificato": false,
+      "chiuso_il": "2026-12-03 02:41",
+      "chiuso_da": "PR #411 · 832c321",
+      "nota_riparazione": "l'avviso non dice più che il negozio vede il debito: nessuna pagina del negozio mostra i debiti. Unita con mycity#411 (832c321) — prova: npx vitest run tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts — mutazione: prova aggiunta dall'altra sessione AD in 0dcf38b: col testo vecchio («il negozio la vede») la prova cade"
+    },
+    {
+      "dimensione": "qa-flussi",
+      "reparto": "Flussi critici",
+      "titolo": "Il GPS usato mentre «Cerca» lavora non è coperto dalle prove: togliere il suo conteggio lascia verdi i test",
+      "severita": "minore",
+      "file": "components/StoreLocationPicker.tsx useMyLocation riga 264 (mossaRef.current += 1); tests/unit/la-ricerca-arrivata-tardi-non-conferma-la-posizione-vecchia.test.tsx",
+      "descrizione": "Prova (collaudo A): Test: stub navigator.geolocation (45.055, 9.7), Cerca, clic sul GPS, poi arriva la risposta; expect ultima = GPS confermata. Verde oggi. Con sed -i '264{/mossaRef.current += 1;/d}' resta verde la suite del team e questo test va rosso.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": true,
+      "pacchetto_ondata": "components/StoreLocationPicker.tsx",
+      "verificato": false
+    },
+    {
+      "dimensione": "frontend-ux",
+      "reparto": "Interfaccia",
+      "titolo": "Un alimento vecchio senza allergeni non si può segnare «Esaurito» dal modulo: chiede allergeni che il database non pretende",
+      "severita": "grave",
+      "file": "components/seller/ProductForm.tsx ~1008-1020, ramo `else if (finalStatus !== 'draft')`: controllo dei campi obbligatori anche per status 'sold'",
+      "descrizione": "Prova (collaudo B): Nel worktree: npx vitest run --config /tmp/claude-0/-home-user/cd01b3cb-b01a-5086-8a9b-87a97497bc8b/scratchpad/esaurito/vitest.config.mts è rosso. La 195 e controlloDellaModifica (statoDopo≠available) accettano sold. Il blocco c'era già; il delta aggiunge «Per salvare aggiungi gli allergeni».",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/products/prontoPerLaVendita.ts",
+      "verificato": false,
+      "riparazione_02_12": "Sulla base (81ae0ca) ProductForm chiede i campi obbligatori per ogni stato tranne la bozza, «Esaurito» compreso. Il ramo fix/ondata-2-lib-products-prontoperlavendita-ts (ff47e0f) lo ripara con la prova tests/unit/un-alimento-vecchio-segnato-esaurito-si-salva.test.tsx, ma il ramo non è unito (non regge per un altro caso). Tocca 4 prodotti su 5 in vendita di Pane Quotidiano, quelli senza dichiarazioni."
+    },
+    {
+      "dimensione": "qa-flussi",
+      "reparto": "Flussi critici",
+      "titolo": "La prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma IN (...)",
+      "severita": "minore",
+      "file": "tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts statiDiConsegnaDelDatabase: regex `CHECK (delivery_status IN (...))`",
+      "descrizione": "Prova (collaudo B): Se una migrazione futura scrive il vincolo come `= ANY (ARRAY[...])`, la prova tiene la lista vecchia e non diventa rossa su uno stato nuovo. Buco nella prova, il codice di oggi fa giusto.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": true,
+      "pacchetto_ondata": "app/api/cron/operational-alerts/route.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "Sotto una radice con l'obbligo diversa da Alimentari il modulo non vede l'obbligo: niente Allergeni/Ingredienti, la 363 rifiuta",
+      "severita": "minore",
+      "file": "app/seller/products/[id]/edit/page.tsx:201 e app/seller/products/new/page.tsx:82 select('id, name, slug, parent_id'); anche lib/products/salvataggio-tracciato.ts:418",
+      "descrizione": "Prova (collaudo B): npx vitest run --config .../scratchpad/lenteb-pronto/vitest.config.mts --dir .../scratchpad/lenteb-pronto -t Gastronomia/Sughi: SENZA colonna onSubmit parte con category_id sughi e attributi vuoti; CON colonna fermo. Dipende da radici con l'obbligo in produzione (non lette).",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/products/prontoPerLaVendita.ts",
+      "verificato": false,
+      "declassata": "2026-12-03 01:45 dall'AD: grave per il collaudo B, ma oggi nessuna radice diversa da «alimentari» ha richiede_dichiarazioni_alimentari (query in sola lettura su categories: una sola radice, alimentari). Torna grave appena se ne segna un'altra. Stessa famiglia delle voci 6 e 16 dell'esito dell'ondata 2."
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "Il riassunto AI delle recensioni ignora l'errore di lettura e risponde come se non ci fossero recensioni",
+      "severita": "minore",
+      "file": "app/api/ai/reviews-summary/route.ts (lettura reviews: errore diverso da colonna mancante non gestito)",
+      "descrizione": "Prova (squadra): Già così sulla base: { data: righe } senza controllo di error. Non l'ho toccato.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 03:05",
+      "trovato_da": "ondata snella 3 del 3/12 (workflow wf_5a66b57d-5c9), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "app/api/admin/segnalazioni/accogli/route.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "deploy-sre",
+      "reparto": "Rilascio e affidabilita'",
+      "titolo": "Le foto nuove dei resi escono dalla copia delle foto che gira sempre",
+      "severita": "minore",
+      "file": "scripts/copia-foto.mjs:202 secchiDaCopiare; docs/backup-restore.md:223 (vecchio elenco senza returns)",
+      "descrizione": "Prova (collaudo B): node: secchiDaCopiare('products returns') restituisce solo products («returns non è dichiarato pubblico: saltato»). Le foto restano solo nella copia rclone, che è facoltativa. Non so se è accesa: le variabili GitHub danno 403. Serve una decisione di Nicola.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 03:05",
+      "trovato_da": "ondata snella 3 del 3/12 (workflow wf_5a66b57d-5c9), riparazione dei gravi del sito",
+      "nato_dal_lotto": true,
+      "pacchetto_ondata": "lib/storage/foto-del-reso.ts",
+      "verificato": false
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-03 03:56",
+    "aggiornato": "2026-12-03 09:05",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 291,
-    "findings_chiusi": 3362,
-    "findings_tot": 3653,
+    "findings_aperti": 308,
+    "findings_chiusi": 3367,
+    "findings_tot": 3675,
     "aperti_per_severita": {
       "bloccante": 4,
-      "grave": 37,
-      "minore": 250,
+      "grave": 38,
+      "minore": 266,
       "altre": 0
     },
-    "dichiarati_dal_referto": 3653,
+    "dichiarati_dal_referto": 3675,
     "divergenza_dal_dichiarato": 0,
     "data_scan": "2026-12-02",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."

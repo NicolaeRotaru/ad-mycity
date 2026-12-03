@@ -1,0 +1,261 @@
+{
+  "casa": "sito",
+  "profilo": "scelta",
+  "creato": "2026-12-02 14:40",
+  "registro": "MyCity-Vault/90-Memoria-AI/auto-coscienza/radiografia-marketplace.json",
+  "deposito": "NicolaeRotaru/mycity",
+  "base": "07d6c336ab88f09d79f5ae451b377def1b6582f2",
+  "filtri": {
+    "gravita": [
+      "bloccante",
+      "grave"
+    ],
+    "dimensioni": null,
+    "chiavi": null,
+    "nati_dal": null,
+    "diff": null,
+    "anche_umani": false,
+    "anche_rimandati": false
+  },
+  "conti": {
+    "aperti": 299,
+    "nel_filtro": 44,
+    "lavorabili": 16,
+    "riservate": 24,
+    "domande": 0,
+    "rimandati": 0,
+    "umani": 0,
+    "sospese": 0,
+    "senza_percorso": 4
+  },
+  "lavorabili": [
+    {
+      "chiave": "privacy-legale|le recensioni dei clienti non si possono segnalare, mentre i termini promettono di togliere quelle non genuine",
+      "titolo": "Le recensioni dei clienti non si possono segnalare, mentre i Termini promettono di togliere quelle non genuine",
+      "gravita": "grave",
+      "dimensione": "privacy-legale",
+      "file": [
+        "app/product/[id]/page.tsx",
+        "components/store-sections/ReviewsSection.tsx",
+        "components/Segnala.tsx",
+        "app/api/segnalazioni/route.ts",
+        "app/terms/page.tsx"
+      ]
+    },
+    {
+      "chiave": "deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma",
+      "titolo": "Sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma",
+      "gravita": "grave",
+      "dimensione": "deploy-sre",
+      "file": [
+        "lib/email/client.ts",
+        "app/api/orders/cod/route.ts",
+        "app/api/health/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|se l'email «nuovo ordine» al negozio non parte, nessuno se ne accorge e nessuno la rimanda",
+      "titolo": "Se l'email «Nuovo ordine» al negozio non parte, nessuno se ne accorge e nessuno la rimanda",
+      "gravita": "grave",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/email/client.ts",
+        "lib/stripe/webhook/comune.ts",
+        "app/api/orders/cod/route.ts",
+        "lib/stripe/webhook/ordini.ts",
+        "lib/stripe/payout.ts",
+        "lib/stripe/webhook/rimborsi.ts",
+        "lib/stripe/webhook/fascia-al-pagamento.ts",
+        "lib/stripe/webhook/giftcard.ts"
+      ]
+    },
+    {
+      "chiave": "pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio",
+      "titolo": "Un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio",
+      "gravita": "grave",
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "lib/stripe/payout.ts"
+      ]
+    },
+    {
+      "chiave": "privacy-legale|la consegna è un incasso di mycity, ma per quei soldi non nasce nessun documento fiscale e i termini mandano il cliente a chiedere la fattura al negozio",
+      "titolo": "La consegna è un incasso di MyCity, ma per quei soldi non nasce nessun documento fiscale e i Termini mandano il cliente a chiedere la fattura al negozio",
+      "gravita": "grave",
+      "dimensione": "privacy-legale",
+      "file": [
+        "app/terms/page.tsx"
+      ]
+    },
+    {
+      "chiave": "privacy-legale|le foto dei resi restano pubbliche su internet per sempre, anche dopo che il cliente cancella l'account",
+      "titolo": "Le foto dei resi restano pubbliche su internet per sempre, anche dopo che il cliente cancella l'account",
+      "gravita": "grave",
+      "dimensione": "privacy-legale",
+      "file": [
+        "app/orders/[id]/return/page.tsx",
+        "lib/storage/carica-immagine.ts",
+        "lib/storage/percorso-caricamento.ts",
+        "lib/account/cancellazione.ts",
+        "migrations/002_categories_and_extras.sql",
+        "components/seller/ReturnRequestCard.tsx"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|la posizione del negozio può finire lontano da piacenza, o restare quella vecchia, e il modulo la salva lo stesso",
+      "titolo": "La posizione del negozio può finire lontano da Piacenza, o restare quella vecchia, e il modulo la salva lo stesso",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "components/StoreLocationPicker.tsx",
+        "app/api/geocode/route.ts",
+        "app/api/seller/apply/route.ts",
+        "app/seller/profile/page.tsx"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai",
+      "titolo": "Un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "app/api/cron/operational-alerts/route.ts",
+        "app/api/cron/expire-stale-orders/route.ts"
+      ]
+    },
+    {
+      "chiave": "privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»",
+      "titolo": "Il sito non dice chi c'è dietro: niente nome, sede, partita IVA né PEC, il titolare risulta solo «MyCity»",
+      "gravita": "bloccante",
+      "dimensione": "privacy-legale",
+      "file": [
+        "lib/legal/titolare.ts",
+        "app/privacy/page.tsx",
+        "app/terms/page.tsx",
+        "components/Footer.tsx"
+      ]
+    },
+    {
+      "chiave": "deploy-sre|la regola che dovrebbe fermare il codice rosso esiste su github ma è spenta, non guarda nessun ramo e aspetta un controllo che non esiste",
+      "titolo": "La regola che dovrebbe fermare il codice rosso esiste su GitHub ma è spenta, non guarda nessun ramo e aspetta un controllo che non esiste",
+      "gravita": "grave",
+      "dimensione": "deploy-sre",
+      "file": [
+        "vercel.json",
+        ".github/workflows/deploy-dopo-ci.yml"
+      ]
+    },
+    {
+      "chiave": "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+      "titolo": "Il codice sconto di MyCity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+      "gravita": "grave",
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "lib/stripe/client.ts",
+        "lib/stripe/webhook/ordini.ts",
+        "app/api/orders/cod/route.ts",
+        "lib/ordini/prezzi.ts",
+        "app/seller/earnings/commissione.ts",
+        "app/seller/help/domande.ts",
+        "app/terms/page.tsx",
+        "migrations/014_mvp_sprint.sql"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|le email «ordine pronto» e «ordine consegnato» in produzione non partono mai: il grilletto che le accoda non c'è",
+      "titolo": "Le email «ordine pronto» e «ordine consegnato» in produzione non partono mai: il grilletto che le accoda non c'è",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "migrations/150_l_ordine_pronto_e_consegnato_arrivano_per_email.sql",
+        "app/api/cron/send-emails/route.ts"
+      ]
+    },
+    {
+      "chiave": "deploy-sre|ogni unione su main pubblica in produzione senza aspettare la ci",
+      "titolo": "Ogni unione su main pubblica in produzione senza aspettare la CI",
+      "gravita": "bloccante",
+      "dimensione": "deploy-sre",
+      "file": [
+        ".github/workflows/deploy-dopo-ci.yml",
+        "vercel.json"
+      ]
+    },
+    {
+      "chiave": "deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
+      "titolo": "Il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
+      "gravita": "bloccante",
+      "dimensione": "deploy-sre",
+      "file": [
+        ".github/workflows/deploy-dopo-ci.yml",
+        ".github/workflows/ci.yml",
+        "package.json"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+      "titolo": "La pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+      "gravita": "grave",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/orders/[id]/return/page.tsx",
+        "app/api/returns/create/route.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi",
+      "titolo": "Un voto detto senza la parola «Google» passa il controllo comune delle frasi",
+      "gravita": "grave",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/rapporto.ts"
+      ]
+    }
+  ],
+  "fuori": {
+    "riservate": [
+      "pagamenti-stripe|falla di sicurezza r312 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "sicurezza-auth|falla di sicurezza r296 da chiudere (sicurezza degli accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "sicurezza-auth|falla di sicurezza r309 da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "rls-database|falla di sicurezza r297 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "rls-database|falla di sicurezza r298 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "rls-database|falla di sicurezza r313 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "rls-database|un buono regalo valido non si riesce a riscattare: il sito risponde che non hai i permessi",
+      "api-backend|falla di sicurezza r304 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "api-backend|falla di sicurezza r305 da chiudere (flussi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "api-backend|confermata una rimessa, la giornata del fattorino risulta versata anche per i contanti che incassa dopo, e la guardia della cancellazione lo lascia andare",
+      "privacy-legale|falla di sicurezza r310 da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "deploy-sre|falla di sicurezza r262 da chiudere (rilascio): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "pagamenti-stripe|falla di sicurezza r264 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "privacy-legale|il negozio può chiudere un recesso senza rimborso dopo 14 giorni anche se il cliente ha riportato o spedito la merce, perché il cliente non ha modo di dirlo",
+      "rls-database|falla di sicurezza r265 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "rls-database|falla di sicurezza r266 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "rls-database|falla di sicurezza r267 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "rls-database|falla di sicurezza r268 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "sicurezza-auth|falla di sicurezza r263 da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "qa-flussi|un fattorino con patente o assicurazione scaduta continua a prendere consegne, e il profilo gli dice solo «in scadenza»",
+      "sicurezza-auth|falla di sicurezza r7 da chiudere (sicurezza degli accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "sicurezza-auth|falla di sicurezza r15 da chiudere (sicurezza degli accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "sicurezza-auth|il tetto di tre secondi del portiere puo bruciare la sessione di un cliente che era regolarmente dentro",
+      "rls-database|la regola per riga della migrazione 001 lascia scrivere i prodotti dal browser, senza traccia ne' controllo di vendibilita'"
+    ],
+    "domande": [],
+    "rimandati": [],
+    "umani": [],
+    "sospese": [],
+    "senza_percorso": [
+      "api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta",
+      "pagamenti-stripe|gli ordini già fermati dal trigger della 063 restano con dispute_status open: la 184 vale solo per i reclami nuovi",
+      "privacy-legale|in vendita ci sono 7 alimenti su 9 senza allergeni né ingredienti, e la migrazione nuova li lascia comprabili",
+      "pagamenti-stripe|il tasto «bonifico fatto» del pannello dei bonifici risponde con un errore: la sua migrazione non è più nel deposito"
+    ]
+  },
+  "percorsi_spariti": [
+    {
+      "chiave": "deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
+      "file": [
+        "render.yaml"
+      ]
+    }
+  ]
+}
