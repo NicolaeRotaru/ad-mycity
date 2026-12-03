@@ -1,9 +1,14 @@
 {
   "sessione": "S12c",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 19:10",
+  "aggiornato": "2026-12-03 19:55",
   "finita": false,
   "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
     {
       "id": "L02",
       "esito": "fatto",
@@ -22,6 +27,33 @@
   ],
   "copertura": {
     "file_letti_interi": [
+      "lib/stripe/webhook/dispute-storni.ts",
+      "lib/stripe/webhook/contestazione-buoni.ts",
+      "lib/stripe/webhook/esito.ts",
+      "lib/stripe/webhook/tipi-abbonamento.ts",
+      "lib/stripe/webhook/dispute.ts",
+      "lib/stripe/webhook/rimborsi.ts",
+      "lib/stripe/webhook/rimborso-respinto-dalla-banca.ts",
+      "lib/stripe/webhook/pagamento-senza-ordine.ts",
+      "lib/stripe/webhook/registro-eventi.ts",
+      "lib/stripe/webhook/quanto-restituire.ts",
+      "lib/stripe/webhook/giftcard.ts",
+      "lib/stripe/webhook/sponsorizzati.ts",
+      "lib/stripe/webhook/servizi.ts",
+      "lib/stripe/webhook/abbonamenti.ts",
+      "lib/stripe/webhook/comune.ts",
+      "lib/stripe/webhook/carrello-scaduto.ts",
+      "lib/stripe/webhook/quadratura.ts",
+      "lib/stripe/webhook/articoli-del-tentativo-morto.ts",
+      "lib/stripe/webhook/rivendicazione-del-codice.ts",
+      "lib/stripe/webhook/pagamenti.ts",
+      "lib/stripe/webhook/contestazione-parziale-vinta.ts",
+      "lib/stripe/webhook/contestazione-prima-dell-ordine.ts",
+      "lib/stripe/webhook/posta-non-partita.ts",
+      "lib/stripe/ripartizione.ts",
+      "lib/stripe/storno-senza-esito.ts",
+      "lib/stripe/salva-conto.ts",
+      "lib/stripe/tempi-bonifico.ts",
       "lib/stripe/webhook/trasferimenti.ts",
       "lib/supabase/anonimo.ts",
       "lib/supabase/auth-server.ts",
@@ -57,6 +89,22 @@
       "migrations/999_l_abbonamento_in_contanti.sql"
     ],
     "file_letti_in_parte": [
+      {
+        "file": "lib/stripe/webhook/rimborsi-da-fuori.ts",
+        "righe": "59-582"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "8-477"
+      },
+      {
+        "file": "lib/stripe/webhook/firma.ts",
+        "righe": "36-104"
+      },
+      {
+        "file": "lib/stripe/webhook/fascia-al-pagamento.ts",
+        "righe": "39-177"
+      },
       {
         "file": "lib/zod-i18n.ts",
         "righe": "1-30"
@@ -119,6 +167,46 @@
       }
     ],
     "file_eseguiti": [
+      {
+        "file": "lib/stripe/webhook/dispute.ts",
+        "comando": "screening: 96 mutazioni di una riga sui 27 file del lotto, ognuna con vitest related più le circa 580 prove che nominano Stripe (log/screen.sh)",
+        "esito": "82 rosse, 14 sopravvissute: 6 riportate, le altre equivalenti o senza effetto dimostrato"
+      },
+      {
+        "file": "lib/stripe/webhook/dispute.ts",
+        "comando": "bash prove/L01-1.sh",
+        "esito": "exit 1"
+      },
+      {
+        "file": "lib/stripe/webhook/registro-eventi.ts",
+        "comando": "bash prove/L01-2.sh",
+        "esito": "exit 1"
+      },
+      {
+        "file": "lib/stripe/webhook/rimborsi.ts",
+        "comando": "bash prove/L01-3.sh",
+        "esito": "exit 1, scartato: la migrazione 160 rende restore_stock_for_order idempotente nel database"
+      },
+      {
+        "file": "lib/stripe/webhook/pagamento-senza-ordine.ts",
+        "comando": "bash prove/L01-4.sh e log/solo-fascia67.sh",
+        "esito": "exit 1 su ognuna delle tre righe"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "comando": "bash prove/L01-5.sh",
+        "esito": "exit 1"
+      },
+      {
+        "file": "lib/stripe/webhook/abbonamenti.ts",
+        "comando": "bash prove/L01-6.sh",
+        "esito": "exit 1 (la riga 237 invece è protetta)"
+      },
+      {
+        "file": "lib/stripe/webhook/fascia-al-pagamento.ts",
+        "comando": "bash prove/L01-7.sh",
+        "esito": "exit 1"
+      },
       {
         "file": "lib/stripe/webhook/trasferimenti.ts",
         "comando": "bash prove/L02-1.sh (mutanti sullo storno parziale e sul fattorino, 31 file di prove del webhook)",
@@ -259,6 +347,18 @@
       {
         "cosa": "le 19 storie Storybook oltre alle righe import",
         "perche": "niente chiavi né chiamate vere negli import; Storybook non gira in CI"
+      },
+      {
+        "cosa": "i commenti dei file del lotto L01 e le righe 178-225 di fascia-al-pagamento.ts",
+        "perche": "budget della sessione: letto solo il codice"
+      },
+      {
+        "cosa": "mutazioni su sponsorizzati.ts:111, giftcard.ts:147, servizi.ts:59, dispute.ts:519",
+        "perche": "budget della sessione"
+      },
+      {
+        "cosa": "la verifica indipendente dei sei gravi del lotto L01",
+        "perche": "budget della sessione: la regista ha chiesto niente subagenti nuovi, la verifica passa al controllore finale"
       }
     ]
   },
@@ -282,24 +382,134 @@
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata L02-1.sh (exit 1) e rifatta su 36 file con 5 prove in più: mutanti verdi, controllo rosso; regge grave per la guardia del parziale; non riparato sul main 7560b76"
+    },
+    {
+      "id": "S12c-003",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "Nelle contestazioni carta i conti del fattorino non hanno prove: si toglie il controllo contro il doppio storno e 578 file restano verdi",
+      "severita": "grave",
+      "file": "lib/stripe/webhook/dispute.ts:243-249 · lib/stripe/webhook/dispute.ts:431-441 · lib/stripe/payout.ts:1463 · tests/unit/contestazione-vinta-paga-anche-il-fattorino.test.ts:97-122",
+      "descrizione": "dispute.ts:246 (fattorinoGiaStornato) è l'unica cosa che impedisce un secondo reverseRiderTransfer quando Stripe riconsegna dispute.created di una contestazione parziale. La chiave anti-doppione di payout.ts:1463 (reversal_rider_<id>_tot_<giàStornato+quota>) cambia a ogni passaggio, quindi Stripe non ferma il secondo storno. Messo false al posto del controllo: 30 file collegati e 578 file Stripe (3.898 casi) restano verdi. Lo stesso vale per dispute.ts:436, dove alla contestazione vinta si toglie dal contatore del fattorino quanto gli era stato stornato. L'unica prova (contestazione-vinta-paga-anche-il-fattorino) usa un ordine di prova senza rider_payout_reversed_cents, quindi la sua attesa di 0 non può fallire. Le righe gemelle del negozio (dispute-storni.ts:51 e dispute.ts:380) invece sono protette.",
+      "impatto": "Martedì un cliente contesta in banca metà di un carrello da 30 €, e il fattorino aveva un compenso di 3 €: gli si tolgono 1,50 €. L'avviso agli amministratori fallisce, la rotta risponde 500 e Stripe ripete l'avviso. Se una modifica toglie quel controllo, al fattorino si tolgono altri 1,50 € e nessuna prova diventa rossa. Con la riga 436 cambiata, dopo una contestazione vinta un rimborso successivo non gli riprende più i 3 €, e MyCity li perde.",
+      "fix": "In tests/unit/un-avviso-ripetuto-non-rifa-il-lavoro.test.ts, che ha già una finta Stripe fedele sulle chiavi, aggiungere il caso: contestazione parziale ripetuta con il fattorino già pagato, deve risultare un solo storno al fattorino. Nella prova della contestazione vinta mettere rider_payout_reversed_cents 300 e dispute_rider_reversed_cents 300 nell'ordine di prova e attendersi 0; con un rimborso precedente (400 stornati, di cui 300 per la contestazione) attendersi 100.",
+      "causa_radice": "La parte del fattorino è nata accanto a quella del negozio. Le prove sono state scritte sul negozio o sul solo stato HELD, e gli ordini di prova lasciano vuoti i contatori del fattorino.",
+      "prova": "bash /tmp/claude-0/s/603215856818/scratchpad/prove/L01-1.sh",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1. Riga 246: 30/30 file collegati e 578/578 file Stripe verdi (3898 casi). Riga 436: anche lì tutto verde. DIFETTO PRESENTE.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
       "verificato": false,
       "verificato_da": null
     },
     {
-      "id": "S12c-002",
-      "trovato_da": "L04",
+      "id": "S12c-004",
+      "trovato_da": "L01",
       "dimensione": "qa-flussi",
-      "titolo": "Otto prove del database non le lancia nessun controllo: tolto il blocco ai doppi abbonamenti in contanti, la CI resta tutta verde",
+      "titolo": "Un avviso Stripe già lavorato e riconsegnato dopo 5 minuti si rilavora da capo se cade un filtro, e nessuna prova se ne accorge",
       "severita": "grave",
-      "file": "tests/sql/harness/999-l-abbonamento-in-contanti.sh:64-65 · migrations/999_l_abbonamento_in_contanti.sql:28 · migrations/999_l_abbonamento_in_contanti.sql:49-51 · .github/workflows/ci.yml:280-343 · lib/agenzia/abbonamento-contanti.ts:121-157 · app/api/admin/abbonamenti-in-contanti/route.ts:15-33",
-      "descrizione": "In tests/sql/harness ci sono 13 script di prova: la CI (job «Controlli database», ci.yml:280-343) ne lancia 5. Gli altri 8 (707-e-708, 999, 999b, 999c, la-158, la-159, la-160, riparazione-r12) non li nomina nessun workflow né package.json; per 4 una prova unitaria ne legge solo il testo. Le migrazioni 999/999b/999c dichiarano «LA PROVA: tests/sql/harness/…» (999:28), ma quella prova non gira mai. Sul commit di oggi le 8 sono verdi (2,5 minuti in tutto): non sono marcite, sono staccate. Effetto dimostrato sulla 999: sbloccaInContanti (abbonamento-contanti.ts:121-157) legge le righe, poi scrive; contro due «Sì» simultanei la sola difesa è l'indice unico abbonamenti_servizi_un_contanti_in_corso (999:49-51), e il codice si affida al suo errore 23505. Tolte quelle 3 righe in una copia: apply+run.sh (161 file), le 2775 prove unitarie, r07, database-pieno, nato-prima e tipi restano verdi; solo lo script 999 (righe 64-65) diventa rosso.",
-      "impatto": "Se una migrazione futura ricrea la tabella o perde l'indice, nessun controllo se ne accorge. Esempio: lunedì 7/12 l'agente preme «Sì» Premium dal telefono mentre il titolare accetta Base dal link del preventivo: nascono due righe in contanti attive per lo stesso negozio, e la pagina admin «abbonamenti in contanti» (il promemoria di quanto incassare, route.ts:15-33) elenca due canoni da ritirare, 300 + 100 = 400 euro al mese, invece di uno solo.",
-      "fix": "Aggiungere al job «Controlli database» un passo che lancia tutti i tests/sql/harness/*.sh tranne apply.sh e run.sh (un ciclo, ognuno col suo nome di database), più una prova unitaria che diventa rossa se uno script dell'impalcatura non è nominato da ci.yml. Costo: circa 2,5 minuti per giro.",
-      "causa_radice": "Ogni prova di migrazione nuova nasce come script a sé, e va aggiunta a mano in ci.yml: la regola «un controllo che nessuno lancia non è una rete» è scritta in un commento (ci.yml, passo del 7/9), ma non c'è un guardiano che la faccia rispettare.",
-      "prova": "bash /tmp/claude-0/s/603215856818/scratchpad/prove/L04-1.sh ; FULL=1 bash /tmp/claude-0/s/603215856818/scratchpad/prove/L04-2.sh",
+      "file": "lib/stripe/webhook/registro-eventi.ts:100-111 · app/api/stripe/webhook/route.ts:79 · app/api/stripe/webhook/route.ts:237 · tests/unit/dopo-un-errore-stripe-riprende-il-turno.test.ts:129-137 · tests/unit/dopo-un-errore-stripe-riprende-il-turno.test.ts:188-192",
+      "descrizione": "La rotta scrive claimed_at già all'inserimento (route.ts:79) e a fine lavoro scrive solo processed=true (route.ts:237), senza azzerare claimed_at. Su un doppione, prendiIlTurno riprende i turni più vecchi di 5 minuti: .eq('processed', false) (registro-eventi.ts:104) è l'unica cosa che esclude gli avvisi finiti. Tolto quel filtro: 23 file collegati e 578 file Stripe restano verdi. La prova «avviso già lavorato: occupato» usa claimed_at=null, uno stato che la rotta non scrive più dal 21/8; la prova dei doppioni riconsegna subito, con un turno di meno di 5 minuti.",
+      "impatto": "Un carrello viene pagato alle 10:00, la risposta 200 si perde e Stripe riconsegna alle 11:00 (riprova per 3 giorni). Senza quel filtro l'intero gestore ripartirebbe. Oggi i gestori ricontrollano quasi tutto da soli (carrello COMPLETED, rimborso già scritto), ma si doppierebbero gli avvisi senza chiave e la chiamata a n8n del primo abbonamento ai servizi (servizi.ts:117-119); il primo gestore che non ricontrolla pagherebbe due volte, e nessuna prova diventerebbe rossa.",
+      "fix": "In dopo-un-errore-stripe-riprende-il-turno.test.ts aggiungere una riga con turno di 10 minuti fa e processed=true, con attesa 'occupato'. Aggiungere anche un caso sulla rotta: processed=true e claimed_at di 10 minuti fa danno 200 duplicated e il gestore non parte.",
+      "causa_radice": "Dal 21/8 il turno si prende all'inserimento, ma la prova del caso «già lavorato» è rimasta sullo stato di prima (claimed_at NULL), dove la riga 104 non conta.",
+      "prova": "bash /tmp/claude-0/s/603215856818/scratchpad/prove/L01-2.sh",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "L04-1 exit=1: «prove di migrazione mai lanciate: 8». L04-2 FULL=1 exit=1: A) 161 file SQL, 0 rossi veri come in CI; B) Test Files 2775 passed (2775); A+) r07, database-pieno, nato-prima, tipi-aggiornati tutti 0; C) 999 exit=1 «✗ un secondo abbonamento in contanti in corso — doveva essere rifiutato, invece è passato». L04-3 exit=0: le 8 sono verdi sul commit 81ae0ca.",
+      "esito_prova": "exit 1. 23/23 file collegati (186 casi) e 578/578 file Stripe (3898 casi) verdi col filtro tolto: DIFETTO PRESENTE.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "verificato": false,
+      "verificato_da": null
+    },
+    {
+      "id": "S12c-005",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "Su un pagamento arrivato a carrello scaduto, chiuso o con fascia persa, il «non rimborsare se l'ordine è già nato» non ha prove in 3 posti",
+      "severita": "grave",
+      "file": "lib/stripe/webhook/pagamento-senza-ordine.ts:91-107 · lib/stripe/webhook/pagamento-senza-ordine.ts:157-162 · lib/stripe/webhook/fascia-al-pagamento.ts:65-70",
+      "descrizione": "Prima del rimborso automatico, i tre rami di handleCheckoutCompleted guardano se dalla sessione sono già nati degli ordini, e in quel caso non rimborsano: carrello EXPIRED (riga 97), carrello CANCELED/MISMATCH (riga 159), fascia di consegna non più possibile (fascia-al-pagamento.ts:67). Sostituito ciascun controllo con if(false): 48-51 file collegati e 578 file Stripe restano verdi. Le prove dei tre rimborsi girano tutte con zero ordini nel database.",
+      "impatto": "Sabato alle 9:58 Maria paga 24 € di pane a Pane Quotidiano. Il primo passaggio del webhook crea l'ordine e muore prima di segnare COMPLETED; il giro dei carrelli scaduti segna EXPIRED (la gara già vista in S06-001); Stripe riconsegna l'avviso. Senza il controllo, Maria viene rimborsata di 24 € in automatico, poi charge.refunded annulla l'ordine che il forno sta preparando; se l'ordine era già consegnato, la merce è regalata.",
+      "fix": "Aggiungere una prova per ramo, con un ordine della stessa sessione già presente. Attese: refunds.create non chiamato e avviso «ordini già creati» agli amministratori.",
+      "causa_radice": "Le prove dei rimborsi automatici sono nate per il caso «carrello senza ordini». Il controllo sugli ordini già nati è stato aggiunto dopo, senza una prova sua.",
+      "prova": "bash /tmp/claude-0/s/603215856818/scratchpad/prove/L01-4.sh",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1 su ciascuna riga. Riga 97: 48/48 e 578/578 verdi. Riga 159: 48/48 e 578/578 verdi. Fascia riga 67 (stessa prova lanciata da sola): 51/51 e 578/578 verdi. Il rilancio finale dello script a tre righe è stato fermato per budget, dopo che 97 e 159 erano già di nuovo risultate col difetto presente.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "verificato": false,
+      "verificato_da": null
+    },
+    {
+      "id": "S12c-006",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "La commissione di MyCity scritta su ogni ordine con carta può diventare zero senza che nessuna delle 3.972 prove se ne accorga",
+      "severita": "grave",
+      "file": "lib/stripe/webhook/ordini.ts:201-205 · lib/stripe/webhook/ordini.ts:236 · lib/guadagni/negozio.ts:141 · lib/metriche-venditore.ts:169",
+      "descrizione": "ordini.ts:236 scrive application_fee_cents = feeCents, che viene da computeOrderSplit. Messo 0 al suo posto: 48 file collegati e 590 file restano verdi (tutti quelli che nominano Stripe, application_fee_cents o computeOrderSplit). La riga gemella seller_payout_cents (237) invece è protetta. Il campo lo leggono i Guadagni del negozio (negozio.ts:141), le metriche (netto = incassato − commissione, metriche-venditore.ts:169) e la pagina admin dei bonifici.",
+      "impatto": "Un ordine di pane da 20 € pagato con carta: il forno riceve giustamente 18 €, ma sull'ordine resta commissione 0. I Guadagni mostrano «commissione 0,00» e un netto di 20 invece di 18; i totali della commissione del 10% contano 0 per quell'ordine, e nessuna prova diventa rossa.",
+      "fix": "In una prova del webhook di acquisto con carta (per esempio con-la-carta-l-acquisto-porta-la-chiave-della-cassa.test.ts) verificare application_fee_cents = lordo − seller_payout_cents − quota consegna, cioè 200 su un ordine da 20 €.",
+      "causa_radice": "Le prove sulla riga dell'ordine controllano solo il campo che muove i soldi (seller_payout_cents), non quello che leggono le pagine e i conti.",
+      "prova": "bash /tmp/claude-0/s/603215856818/scratchpad/prove/L01-5.sh",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1. 48/48 file collegati (278 casi) e 590/590 file (3972 casi) verdi con la commissione a 0: DIFETTO PRESENTE.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "verificato": false,
+      "verificato_da": null
+    },
+    {
+      "id": "S12c-007",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "Se cade il filtro sul cliente Stripe, una fattura d'abbonamento non pagata segna «in ritardo» e avvisa tutti i profili: nessuna prova lo vede",
+      "severita": "grave",
+      "file": "lib/stripe/webhook/abbonamenti.ts:269-290",
+      "descrizione": "In handleInvoicePaymentFailed l'aggiornamento di profiles (righe 270-275) è delimitato solo da .eq('stripe_customer_id', customerId) (riga 273). Il giro delle righe 277-290 manda la campanella «Pagamento abbonamento non riuscito» a ogni riga restituita. Tolto il filtro: 31 file collegati e 584 file Stripe restano verdi. Il filtro gemello di handleSubscriptionChanged (riga 237) invece è protetto: cambiandolo diventa rossa la prova un-avviso-vecchio-dell-abbonamento.",
+      "impatto": "Fallisce la fattura da 50 € della vetrina di un solo negozio. Senza il filtro, subscription_status diventa past_due su tutti i profili (negozi, clienti, fattorini), tutti ricevono «Non siamo riusciti ad addebitare l'abbonamento» e il banner in /seller dice «in ritardo» a ogni negozio. Nessuna prova diventa rossa.",
+      "fix": "Aggiungere una prova con due negozi e due clienti Stripe: la fattura rifiutata del primo deve cambiare e avvisare solo il primo.",
+      "causa_radice": "Le prove degli abbonamenti controllano lo stato scritto, non quale riga viene scritta.",
+      "prova": "bash /tmp/claude-0/s/603215856818/scratchpad/prove/L01-6.sh",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1. 31/31 file collegati (276 casi) e 584/584 file (3949 casi) verdi col filtro tolto: DIFETTO PRESENTE.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "verificato": false,
+      "verificato_da": null
+    },
+    {
+      "id": "S12c-008",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "Con la fascia di consegna persa, il carrello rimette in vendita la merce «solo se ancora in attesa»: il filtro si toglie e le prove restano verdi",
+      "severita": "grave",
+      "file": "lib/stripe/webhook/fascia-al-pagamento.ts:100-113 · app/api/cron/expire-checkouts/route.ts:236-273",
+      "descrizione": "rimborsaLaFasciaPersa chiude il carrello e chiama restore_stock solo se la riga era PENDING (.eq('status','PENDING'), riga 104). Il giro dei carrelli scaduti (expire-checkouts:238-269) fa lo stesso lavoro, e restore_stock somma per articoli senza un segno di «già fatto». Tolto il filtro: 51 file collegati e 580 file Stripe restano verdi. I due gemelli, carrello-scaduto.ts:43 e quadratura.ts:92, invece sono protetti.",
+      "impatto": "Il pagamento dell'ultimo pezzo arriva negli ultimi secondi della riserva, con la fascia ormai passata (la gara di S06-001). Il giro segna EXPIRED e rimette 1 pezzo in vendita; il webhook, senza il filtro, riscrive CANCELED e ne rimette un altro. In vetrina c'è un pezzo che non esiste: il cliente successivo lo paga e va rimborsato.",
+      "fix": "Aggiungere una prova: carrello letto PENDING che diventa EXPIRED prima della chiusura per fascia persa. Attesa: restore_stock chiamato zero volte dal webhook.",
+      "causa_radice": "Dei tre rami che chiudono il carrello, solo questo non ha una prova sulla gara con il giro dei carrelli scaduti.",
+      "prova": "bash /tmp/claude-0/s/603215856818/scratchpad/prove/L01-7.sh",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1. 51/51 file collegati (289 casi) e 580/580 file (3904 casi) verdi col filtro tolto: DIFETTO PRESENTE.",
       "perche_umano": null,
       "gia_noto": null,
       "perimetro_altrui": null,
@@ -308,7 +518,12 @@
       "verificato_da": null
     }
   ],
-  "scartati": [],
+  "scartati": [
+    {
+      "id": "S12c-002",
+      "perche": "vero, ma minore: regola ⑳. Il verificatore ha confermato le 8 prove mai lanciate, ma oggi l indice c è e funziona: il danno vuole una migrazione futura che lo tolga"
+    }
+  ],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
