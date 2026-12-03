@@ -192,7 +192,9 @@ try {
       base = `http://${i.public_ipaddr.trim()}:${p}`;
       try { const s0 = await ponte('stato'); if ('lanciato' in s0) break; } catch { /* il server non risponde ancora */ }
     }
-    if (/error|exited/.test(i.actual_status || '') || /error/i.test(i.status_msg || '')) throw new Error(`stato ${i.actual_status}: ${i.status_msg}`);
+    // Trappola pagata il 3/12: durante il caricamento status_msg elenca i pacchetti installati («liberror-perl»…),
+    // quindi la parola «error» dentro il messaggio non vuol dire niente: conta solo lo stato o un messaggio che COMINCIA con Error.
+    if (/^(error|exited)/.test(i.actual_status || '') || /^\s*error\b/i.test(i.status_msg || '')) throw new Error(`stato ${i.actual_status}: ${i.status_msg}`);
   }
   misure.avvio_s = Math.round((Date.now() - t0) / 1000);
   log(`Accesa in ${misure.avvio_s} s. Carico il lavoro.`);
