@@ -6,7 +6,7 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 # Regia della ricerca completa del 2/12: partono le onde 3 e 4
 
 > **In due righe.** Le onde 1 e 2 sono finite e unite a main con la PR #1181. Alle 17:12 del 3/12 Nicola ha dato il
-> via all'onda 3 (tetto 225 $) e all'onda 4 (tetto 135 $), che parte da sola se l'onda 3 resta sotto il suo tetto.
+> via alle onde 3 e 4. L'onda 4 parte da sola se l'onda 3 resta sotto il suo tetto di 225 $.
 
 **In parole semplici.** Nicola ha chiesto di cercare i difetti nuovi del sito, su 12 temi in 18 sessioni, divise in quattro onde.
 **Cosa cambia per te.** Restano nove sessioni: sei nell'onda 3 e tre nell'onda 4. Poi il controllore finale e la chiusura.
@@ -17,10 +17,12 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - 2/12 23:47 (AD, session_01R8112L31fJmucFZHCncKHk): via all'onda 1 sola, prova da circa 92 $, tetto 120 $.
 - 3/12 00:28 (session_01R8112KPe7SVAxXo41DnPTp): «sì» all'onda 2. Via alle 00:40, quota al 16% in app, tetto 265 $.
 - 3/12 01:50: risposte agli undici dubbi dei referti, in `BACHECA-SESSIONI.md` (riga delle 01:40). Valgono per il CF.
-- **3/12 17:12 (AD, session_015BmpnYcMyL3jWJEzFdfqMv):** via all'onda 3 (S08 S09 S10 S10b S10c S11) e all'onda 4
-  (S12 S12b S12c). Quota letta in app: sotto il 40% del limite settimanale. **Tetto onda 3: 225 $.**
-- **L'onda 4 parte da sola**, senza fermata, se l'onda 3 è rimasta sotto 225 $ e `get_session` non mostra extra a
-  pagamento né blocco. **Tetto onda 4: 135 $.** Poi il controllore finale e la chiusura (F2).
+- **3/12 17:12, all'AD in session_015BmpnYcMyL3jWJEzFdfqMv.** Via all'onda 3: S08 S09 S10 S10b S10c S11.
+  Via anche all'onda 4: S12 S12b S12c. Quota letta in app: sotto il 40% del limite settimanale.
+- **Tetto dell'onda 3: 225 $.** L'onda 4 parte da sola, senza fermata, se l'onda 3 resta sotto 225 $.
+  Serve anche che `get_session` non mostri extra a pagamento né blocco. **Tetto dell'onda 4: 135 $.**
+- Un esempio: l'onda 3 finisce a 210 $ con la quota pulita, e l'onda 4 parte. Finisce a 230 $: ci si ferma.
+- Dopo l'onda 4 vengono il controllore finale e la chiusura (F2).
 - **Oltre un tetto ci si ferma** e lo si dice all'AD. Il tetto non si alza a metà onda (regola 14).
 
 ## Le scelte dell'AD
@@ -43,8 +45,8 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - La falla di S01 ha i dettagli solo nella chat di S01 (eventi 44ca320a-57a3-463c-ab3b-5fcd1d7c7be3 e fdf6f801-cf06-465e-b365-3912a4289842).
 - Le falle sugli accessi R7, R15, R263, R296 e R309 non hanno file nel registro: forse lo stesso tema delle due di S04b.
 - S02: il ritiro pagato in contanti e poi rimborsato è pubblico come la gemella. Decide il CF.
-- S05-007 non tocca la produzione (0 profili respinti); S05-001: rilanciare le semine cancellerebbe la quadratura del
-  fattorino demo. Dettagli in `controlli-database-S05.md`.
+- S05-007 non tocca la produzione: i profili respinti sono 0.
+- S05-001: rilanciare le semine cancellerebbe la quadratura del fattorino demo. Dettagli in `controlli-database-S05.md`.
 - R319 ha ancora il testo vecchio nel ramo di S01 e nella storia: riscriverlo lo decide Nicola.
 - Nessuna figlia si archivia prima del CF: le prove stanno nei loro contenitori.
 
