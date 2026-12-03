@@ -1,8 +1,8 @@
 {
   "sessione": "S12c",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 19:50",
-  "finita": false,
+  "aggiornato": "2026-12-03 20:08",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -404,39 +404,17 @@
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
-      "verificato": false,
-      "verificato_da": null
-    },
-    {
-      "id": "S12c-004",
-      "trovato_da": "L01",
-      "dimensione": "qa-flussi",
-      "titolo": "Un avviso Stripe già lavorato e riconsegnato dopo 5 minuti si rilavora da capo se cade un filtro, e nessuna prova se ne accorge",
-      "severita": "grave",
-      "file": "lib/stripe/webhook/registro-eventi.ts:100-111 · app/api/stripe/webhook/route.ts:79 · app/api/stripe/webhook/route.ts:237 · tests/unit/dopo-un-errore-stripe-riprende-il-turno.test.ts:129-137 · tests/unit/dopo-un-errore-stripe-riprende-il-turno.test.ts:188-192",
-      "descrizione": "La rotta scrive claimed_at già all'inserimento (route.ts:79) e a fine lavoro scrive solo processed=true (route.ts:237), senza azzerare claimed_at. Su un doppione, prendiIlTurno riprende i turni più vecchi di 5 minuti: .eq('processed', false) (registro-eventi.ts:104) è l'unica cosa che esclude gli avvisi finiti. Tolto quel filtro: 23 file collegati e 578 file Stripe restano verdi. La prova «avviso già lavorato: occupato» usa claimed_at=null, uno stato che la rotta non scrive più dal 21/8; la prova dei doppioni riconsegna subito, con un turno di meno di 5 minuti.",
-      "impatto": "Un carrello viene pagato alle 10:00, la risposta 200 si perde e Stripe riconsegna alle 11:00 (riprova per 3 giorni). Senza quel filtro l'intero gestore ripartirebbe. Oggi i gestori ricontrollano quasi tutto da soli (carrello COMPLETED, rimborso già scritto), ma si doppierebbero gli avvisi senza chiave e la chiamata a n8n del primo abbonamento ai servizi (servizi.ts:117-119); il primo gestore che non ricontrolla pagherebbe due volte, e nessuna prova diventerebbe rossa.",
-      "fix": "In dopo-un-errore-stripe-riprende-il-turno.test.ts aggiungere una riga con turno di 10 minuti fa e processed=true, con attesa 'occupato'. Aggiungere anche un caso sulla rotta: processed=true e claimed_at di 10 minuti fa danno 200 duplicated e il gestore non parte.",
-      "causa_radice": "Dal 21/8 il turno si prende all'inserimento, ma la prova del caso «già lavorato» è rimasta sullo stato di prima (claimed_at NULL), dove la riga 104 non conta.",
-      "prova": "bash /tmp/claude-0/s/603215856818/scratchpad/prove/L01-2.sh",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "exit 1. 23/23 file collegati (186 casi) e 578/578 file Stripe (3898 casi) verdi col filtro tolto: DIFETTO PRESENTE.",
-      "perche_umano": null,
-      "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata L01-1.sh (exit 1) e controprova col finto Stripe fedele alle chiavi: con la riga 246 cambiata il fattorino subisce due storni invece di uno; regge grave per la 246, la 436 da sola minore; non riparato sul main 7560b76"
     },
     {
       "id": "S12c-005",
       "trovato_da": "L01",
       "dimensione": "qa-flussi",
-      "titolo": "Su un pagamento arrivato a carrello scaduto, chiuso o con fascia persa, il «non rimborsare se l'ordine è già nato» non ha prove in 3 posti",
+      "titolo": "Su un pagamento arrivato a carrello scaduto o con fascia persa, il «non rimborsare se l’ordine è già nato» non ha prove in 2 posti",
       "severita": "grave",
-      "file": "lib/stripe/webhook/pagamento-senza-ordine.ts:91-107 · lib/stripe/webhook/pagamento-senza-ordine.ts:157-162 · lib/stripe/webhook/fascia-al-pagamento.ts:65-70",
-      "descrizione": "Prima del rimborso automatico, i tre rami di handleCheckoutCompleted guardano se dalla sessione sono già nati degli ordini, e in quel caso non rimborsano: carrello EXPIRED (riga 97), carrello CANCELED/MISMATCH (riga 159), fascia di consegna non più possibile (fascia-al-pagamento.ts:67). Sostituito ciascun controllo con if(false): 48-51 file collegati e 578 file Stripe restano verdi. Le prove dei tre rimborsi girano tutte con zero ordini nel database.",
+      "file": "lib/stripe/webhook/pagamento-senza-ordine.ts:91-107 · lib/stripe/webhook/fascia-al-pagamento.ts:65-70",
+      "descrizione": "Prima del rimborso automatico, i tre rami di handleCheckoutCompleted guardano se dalla sessione sono già nati degli ordini, e in quel caso non rimborsano: carrello EXPIRED (riga 97), carrello CANCELED/MISMATCH (riga 159), fascia di consegna non più possibile (fascia-al-pagamento.ts:67). Sostituito ciascun controllo con if(false): 48-51 file collegati e 578 file Stripe restano verdi. Le prove dei tre rimborsi girano tutte con zero ordini nel database. Dopo la verifica: il terzo ramo (pagamento-senza-ordine.ts:159, carrello CANCELED/MISMATCH) è scoperto ma senza danno pratico, perché alla riconsegna si esce alla riga 166 o in cartaGiaTornata senza rimborso; il danno vero resta sulla riga 97 e su fascia-al-pagamento.ts:67.",
       "impatto": "Sabato alle 9:58 Maria paga 24 € di pane a Pane Quotidiano. Il primo passaggio del webhook crea l'ordine e muore prima di segnare COMPLETED; il giro dei carrelli scaduti segna EXPIRED (la gara già vista in S06-001); Stripe riconsegna l'avviso. Senza il controllo, Maria viene rimborsata di 24 € in automatico, poi charge.refunded annulla l'ordine che il forno sta preparando; se l'ordine era già consegnato, la merce è regalata.",
       "fix": "Aggiungere una prova per ramo, con un ordine della stessa sessione già presente. Attese: refunds.create non chiamato e avviso «ordini già creati» agli amministratori.",
       "causa_radice": "Le prove dei rimborsi automatici sono nate per il caso «carrello senza ordini». Il controllo sugli ordini già nati è stato aggiunto dopo, senza una prova sua.",
@@ -448,30 +426,8 @@
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
-      "verificato": false,
-      "verificato_da": null
-    },
-    {
-      "id": "S12c-006",
-      "trovato_da": "L01",
-      "dimensione": "qa-flussi",
-      "titolo": "La commissione di MyCity scritta su ogni ordine con carta può diventare zero senza che nessuna delle 3.972 prove se ne accorga",
-      "severita": "grave",
-      "file": "lib/stripe/webhook/ordini.ts:201-205 · lib/stripe/webhook/ordini.ts:236 · lib/guadagni/negozio.ts:141 · lib/metriche-venditore.ts:169",
-      "descrizione": "ordini.ts:236 scrive application_fee_cents = feeCents, che viene da computeOrderSplit. Messo 0 al suo posto: 48 file collegati e 590 file restano verdi (tutti quelli che nominano Stripe, application_fee_cents o computeOrderSplit). La riga gemella seller_payout_cents (237) invece è protetta. Il campo lo leggono i Guadagni del negozio (negozio.ts:141), le metriche (netto = incassato − commissione, metriche-venditore.ts:169) e la pagina admin dei bonifici.",
-      "impatto": "Un ordine di pane da 20 € pagato con carta: il forno riceve giustamente 18 €, ma sull'ordine resta commissione 0. I Guadagni mostrano «commissione 0,00» e un netto di 20 invece di 18; i totali della commissione del 10% contano 0 per quell'ordine, e nessuna prova diventa rossa.",
-      "fix": "In una prova del webhook di acquisto con carta (per esempio con-la-carta-l-acquisto-porta-la-chiave-della-cassa.test.ts) verificare application_fee_cents = lordo − seller_payout_cents − quota consegna, cioè 200 su un ordine da 20 €.",
-      "causa_radice": "Le prove sulla riga dell'ordine controllano solo il campo che muove i soldi (seller_payout_cents), non quello che leggono le pagine e i conti.",
-      "prova": "bash /tmp/claude-0/s/603215856818/scratchpad/prove/L01-5.sh",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "exit 1. 48/48 file collegati (278 casi) e 590/590 file (3972 casi) verdi con la commissione a 0: DIFETTO PRESENTE.",
-      "perche_umano": null,
-      "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata L01-4.sh (exit 1); il solo rosso sulla riga 97 era da carico (verde da solo 2 volte su 2 con la riga cambiata); regge grave su riga 97 e fascia :67, la 159 senza danno pratico; non riparato sul main 7560b76"
     },
     {
       "id": "S12c-007",
@@ -492,36 +448,26 @@
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
-      "verificato": false,
-      "verificato_da": null
-    },
-    {
-      "id": "S12c-008",
-      "trovato_da": "L01",
-      "dimensione": "qa-flussi",
-      "titolo": "Con la fascia di consegna persa, il carrello rimette in vendita la merce «solo se ancora in attesa»: il filtro si toglie e le prove restano verdi",
-      "severita": "grave",
-      "file": "lib/stripe/webhook/fascia-al-pagamento.ts:100-113 · app/api/cron/expire-checkouts/route.ts:236-273",
-      "descrizione": "rimborsaLaFasciaPersa chiude il carrello e chiama restore_stock solo se la riga era PENDING (.eq('status','PENDING'), riga 104). Il giro dei carrelli scaduti (expire-checkouts:238-269) fa lo stesso lavoro, e restore_stock somma per articoli senza un segno di «già fatto». Tolto il filtro: 51 file collegati e 580 file Stripe restano verdi. I due gemelli, carrello-scaduto.ts:43 e quadratura.ts:92, invece sono protetti.",
-      "impatto": "Il pagamento dell'ultimo pezzo arriva negli ultimi secondi della riserva, con la fascia ormai passata (la gara di S06-001). Il giro segna EXPIRED e rimette 1 pezzo in vendita; il webhook, senza il filtro, riscrive CANCELED e ne rimette un altro. In vetrina c'è un pezzo che non esiste: il cliente successivo lo paga e va rimborsato.",
-      "fix": "Aggiungere una prova: carrello letto PENDING che diventa EXPIRED prima della chiusura per fascia persa. Attesa: restore_stock chiamato zero volte dal webhook.",
-      "causa_radice": "Dei tre rami che chiudono il carrello, solo questo non ha una prova sulla gara con il giro dei carrelli scaduti.",
-      "prova": "bash /tmp/claude-0/s/603215856818/scratchpad/prove/L01-7.sh",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "exit 1. 51/51 file collegati (289 casi) e 580/580 file (3904 casi) verdi col filtro tolto: DIFETTO PRESENTE.",
-      "perche_umano": null,
-      "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata L01-6.sh (exit 1, 31+584 file verdi, nessuna prova dimenticata), nessuna difesa contro un UPDATE senza filtro nel sito; regge grave per l impatto, oggi dormiente (abbonamento negozi e carta spenti nel codice); non riparato sul main 7560b76"
     }
   ],
   "scartati": [
     {
       "id": "S12c-002",
       "perche": "vero, ma minore: regola ⑳. Il verificatore ha confermato le 8 prove mai lanciate, ma oggi l indice c è e funziona: il danno vuole una migrazione futura che lo tolga"
+    },
+    {
+      "id": "S12c-004",
+      "perche": "vero, ma minore: regola ⑳. Il verificatore ha confermato la prova (riga 104 tolta, tutto verde), ma i gestori ricontrollano da soli: il danno è un avviso doppio, zero euro"
+    },
+    {
+      "id": "S12c-006",
+      "perche": "vero, ma minore: regola ⑳. Il verificatore ha confermato la prova, ma nessun calcolo di soldi legge il campo sugli ordini con carta: resta un numero sbagliato a schermo"
+    },
+    {
+      "id": "S12c-008",
+      "perche": "vero, ma minore: regola ⑳. Il verificatore ha confermato che la riga è una difesa senza prove, ma il chiamante esclude già i carrelli chiusi: resta una gara di 1-3 secondi, merce contata due volte"
     }
   ],
   "regressioni": [],
@@ -529,30 +475,30 @@
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 9,
+    "agenti": 12,
     "permesso_regista": "regista quinta 19:49: budget 48 $ e 6 verificatori in più",
-    "usd": 32.2,
+    "usd": 42.65,
     "usd_perche": null,
     "token_sessione": {
       "agenti": 1,
       "agenti_misurati": 1,
-      "turni": 52,
-      "input": 109,
-      "scritti_cache": 196291,
-      "letti_cache": 10244475,
-      "uscita": 51839,
-      "entrata_totale": 10440875
+      "turni": 101,
+      "input": 222,
+      "scritti_cache": 269112,
+      "letti_cache": 24811816,
+      "uscita": 78990,
+      "entrata_totale": 25081150
     },
     "token_subagenti": {
-      "agenti": 6,
-      "agenti_misurati": 6,
-      "turni": 387,
-      "input": 776,
-      "scritti_cache": 2807782,
-      "letti_cache": 44671736,
-      "uscita": 259189,
-      "entrata_totale": 47480294
+      "agenti": 12,
+      "agenti_misurati": 12,
+      "turni": 532,
+      "input": 1070,
+      "scritti_cache": 3257335,
+      "letti_cache": 51735174,
+      "uscita": 342169,
+      "entrata_totale": 54993579
     },
-    "nota": "PROVVISORIO, referto non finito: usd = 32,20 $ letto dalla regista alle 19:47 (get_session da qui non lo mostra). Alle 19:49 la regista ha alzato il budget a 48 $ per sei verificatori, uno per ogni grave di L01: tre sono in corso."
+    "nota": "usd = usage.cost_usd letto dalla regista con get_session alle 20:08 del 3/12 (subagenti compresi): get_session senza id da qui non lo mostra. 12 subagenti: 4 cercatori (L01-L04) e 8 verificatori (2 per L02 e L04, 6 per L01). Alle 19:45 la regista ha fermato i subagenti nuovi (30,28 $ su 36) e L01 si è chiuso in anticipo; alle 19:49 ha alzato il budget a 48 $ per i sei verificatori. Il cancello dello stop segnala SendMessage (usato per chiudere L01) come strumento che nessuna guardia sorveglia: fuori dal perimetro di questo ramo."
   }
 }
