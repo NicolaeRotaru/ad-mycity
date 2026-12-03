@@ -23,7 +23,7 @@
 //   segnaposti   nessun «[DA VALIDARE]» (anche minuscolo) né «{{» nei testi a schermo e in testi.md
 //   onesta-sdg   nei testi di SDG mai «AI», «IA» né «intelligenza artificiale» (in maiuscolo: «ai clienti» va bene)
 //   collaudo     ogni giorno dentro un file di collaudo del marchio (frontmatter tipo: collaudo, da:, a:, marchi:, esito:),
-//                e il più recente (data:) con un esito che comincia con corretto / via libera / regge / approvato / pronto
+//                e il più recente (data:) con esito esattamente: corretto / via libera / regge / approvato / pronto (note a parte)
 // --elenco <file> scrive i pezzi controllati (marchio/giorno/id): pacchetto.sh impacchetta solo quelli.
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -240,12 +240,11 @@ const collaudi = [];
   }
 })(COLLAUDI, 0);
 const marchiDi = (k) => (k.marchi ? k.marchi.toLowerCase().replace(/[[\]"']/g, '').split(/[,\s]+/).filter(Boolean) : null);
-// L'esito passa solo se COMINCIA con una parola buona: le frasi negative si possono scrivere in mille modi
-// («non regge», «respinto», «da rivedere»), quelle buone sono poche. Se più collaudi coprono lo stesso giorno,
-// decide il più recente (campo data:, a parità il nome del file).
-const BUONO = /^\s*(corrett|via libera|regge|approvat|pronto)/i;
-// …e senza riserve: «regge con riserva», «approvato solo in parte», «pronto? no», «via libera (fermo restando…)» non bastano
-const RISERVA = /riserv|in parte|\?|\bse\b|\bnon\b|\bno\b|rifar|restando|tranne|salvo|\bma\b|\bperò\b|eccett/i;
+// L'esito è una formula esatta, senza altro testo: le note vanno in un campo a parte (note:). Un elenco di parole
+// buone o vietate non è mai completo («via libera: non ho trovato difetti» era rosso, «regge — da rivedere il reel 2»
+// era verde): la formula esatta toglie tutti e due gli errori. Le virgolette YAML si tolgono.
+const FORMULE = ['corretto', 'via libera', 'regge', 'approvato', 'pronto'];
+const esitoBuono = (e) => FORMULE.includes(String(e || '').trim().replace(/^["']|["']$/g, '').trim().replace(/[.!]$/, '').toLowerCase());
 const recente = (a, b) => String(b.data || '').localeCompare(String(a.data || '')) || b.file.localeCompare(a.file);
 for (const m of marchi) {
   const scoperti = [], negativi = new Map();
@@ -253,10 +252,10 @@ for (const m of marchi) {
     if (!voci.some((v) => v.marchio === m && v.giorno === g)) continue;
     const copre = collaudi.filter((k) => k.da <= g && k.a >= g && (!marchiDi(k) || marchiDi(k).includes(m))).sort(recente);
     if (!copre.length) scoperti.push(g);
-    else if (!BUONO.test(copre[0].esito || '') || RISERVA.test(copre[0].esito || '')) negativi.set(copre[0].file, copre[0].esito || '(nessun esito)');
+    else if (!esitoBuono(copre[0].esito)) negativi.set(copre[0].file, copre[0].esito || '(nessun esito)');
   }
   if (scoperti.length) rosso('collaudo', m, `${scoperti.length} giorni senza collaudo indipendente (${scoperti[0]}…${scoperti.at(-1)}): serve un file collaudo*.md in ${COLLAUDI} con frontmatter tipo: collaudo, data:, da:, a:, marchi:, esito:`);
-  for (const [f, e] of negativi) rosso('collaudo', m, `il collaudo più recente, ${f.split('/').pop()}, dice «${e}»: l'esito deve cominciare con «corretto», «via libera», «regge», «approvato» o «pronto», senza riserve`);
+  for (const [f, e] of negativi) rosso('collaudo', m, `il collaudo più recente, ${f.split('/').pop()}, dice «${e}»: l'esito dev'essere esattamente una di queste parole: corretto, via libera, regge, approvato, pronto. Le note vanno nel campo note:`);
 }
 
 // ── il referto ─────────────────────────────────────────────────────────────────────────────────

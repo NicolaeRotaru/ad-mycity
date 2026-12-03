@@ -201,14 +201,14 @@ test('verde se il collaudo, a correzioni fatte, dice «corretto» (anche con fin
   assert.equal(r.codice, 0, JSON.stringify(r.referto?.rossi));
 });
 
-for (const esito of ['non regge', 'respinto, rifare i reel', 'da rivedere', '', 'Regge con riserva: rifare 2 reel', 'pronto? no', 'Approvato solo in parte', 'Via libera (fermo restando i reel)']) {
+for (const esito of ['non regge', 'respinto, rifare i reel', 'da rivedere', '', 'Regge con riserva: rifare 2 reel', 'pronto? no', 'Approvato solo in parte', 'Via libera (fermo restando i reel)', 'regge — da rivedere il reel 2', 'approvato, manca la copertina del reel 3']) {
   test(`rosso se l'esito del collaudo è «${esito}»`, () => rossoSu(settimana('mycity', {
     file: (_, __, coll) => writeFileSync(join(coll, 'collaudo-settimana-1.md'), `---\ntipo: collaudo\nda: 2026-12-03\na: 2026-12-09\nesito: ${esito}\n---\n`),
   }), 'collaudo'));
 }
 
-test('verde con «via libera, tutto confermato» e «regge, nessun rosso»', () => {
-  for (const esito of ['via libera, tutto confermato', 'regge, nessun rosso']) {
+test('verde con le formule esatte, anche fra virgolette o in maiuscolo', () => {
+  for (const esito of ['via libera', '"via libera"', 'Regge', 'corretto.', "'approvato'", 'pronto']) {
     const r = controlla(settimana('mycity', { file: (_, __, coll) => writeFileSync(join(coll, 'collaudo-settimana-1.md'), `---\ntipo: collaudo\nda: 2026-12-03\na: 2026-12-09\nesito: ${esito}\n---\n`) }));
     assert.equal(r.codice, 0, `${esito}: ${JSON.stringify(r.referto?.rossi)}`);
   }

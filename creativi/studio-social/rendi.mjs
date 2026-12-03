@@ -125,7 +125,8 @@ async function video(page, voce, opts, cartella, nome, conMusica) {
     rmSync(base);
   }
   const file = join(cartella, `${nome}.mp4`);
-  const a = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-'];
+  // i fotogrammi arrivano come JPEG (scatta): -c:v mjpeg lo dice a ffmpeg, che dalla 6.1 non lo indovina più dal tubo
+  const a = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-'];
   // l'audio si allunga col silenzio fino alla fine del video: con -shortest un audio più corto di pochi millesimi chiudeva il video
   if (wav) a.push('-i', wav, '-map', '0:v', '-map', '1:a', '-af', 'apad', '-c:a', 'aac', '-b:a', '160k', '-t', durata.toFixed(3));
   a.push('-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-movflags', '+faststart', file);
