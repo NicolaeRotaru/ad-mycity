@@ -70,9 +70,22 @@ export async function renderi(browser, htmlFile, { pdf, png, wmm, hmm, pdfOpts =
   const page = await browser.newPage({ viewport: { width: Math.ceil(wmm * 3.7795), height: Math.ceil(hmm * 3.7795) }, deviceScaleFactor: 2 });
   await page.goto('file://' + htmlFile); await page.evaluate(() => document.fonts.ready);
   if (pdf) await page.pdf({ path: pdf, width: wmm + 'mm', height: hmm + 'mm', printBackground: true, pageRanges: '1', ...pdfOpts });
+  if (pdf) esattoMediaBox(pdf, wmm, hmm);
   if (cssPng) await page.addStyleTag({ content: cssPng });
   if (png) await page.screenshot({ path: png, fullPage: true });
   const qrBoxes = await page.evaluate(() => [...document.querySelectorAll('[data-qr]')].map(e => { const r = e.getBoundingClientRect(); const k = 25.4 / 96; return { id: e.dataset.qr, url: e.dataset.url, x: r.x * k, y: r.y * k, w: r.width * k, h: r.height * k, quiet: +e.dataset.quiet, n: +e.dataset.n }; }));
   await page.close();
   return qrBoxes;
+}
+
+// Chromium arrotonda la pagina al pixel intero (fino a 0,26 mm in più, in basso e a destra).
+// Qui il MediaBox viene riportato alla misura esatta in mm (stessa lunghezza di testo: gli offset del PDF restano validi).
+function esattoMediaBox(file, wmm, hmm) {
+  let b = fs.readFileSync(file); let t = b.toString('latin1');
+  t = t.replace(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g, (m, W, H) => {
+    const nw = wmm * 72 / 25.4, nh = hmm * 72 / 25.4, oh = +H;
+    for (let d = 5; d >= 0; d--) { const n = `/MediaBox [0 ${(oh - nh).toFixed(d)} ${nw.toFixed(d)} ${oh.toFixed(d)}]`; if (n.length <= m.length) return n.padEnd(m.length, ' '); }
+    return m;
+  });
+  fs.writeFileSync(file, Buffer.from(t, 'latin1'));
 }
