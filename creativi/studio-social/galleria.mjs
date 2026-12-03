@@ -1,5 +1,5 @@
 // Prepara la pagina per guardare e approvare i contenuti montati (un giorno per riga, i due marchi).
-// Uso: node galleria.mjs --da 2026-12-03 --a 2026-12-09 [--out output]
+// Uso: node galleria.mjs --da 2026-12-03 --a 2026-12-09 [--out output] [--marchi mycity] [--titolo …] [--testo …]
 // Scrive <out>/galleria.html e <out>/galleria-file.json (l'elenco dei file da pubblicare accanto alla pagina).
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -11,7 +11,9 @@ const DA = arg('da', '2026-12-03'), A = arg('a', '2026-12-09');
 const TITOLO = arg('titolo', 'Social, prima settimana'), FILE = arg('file', 'galleria.html');
 const MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const giornoLungo = (g) => { const d = new Date(g + 'T12:00:00'); return d.getDate() + ' ' + MESI[d.getMonth()]; };
-const CAL = { mycity: '../../consegne/social/mycity/calendario-30-giorni.json', sdg: '../../consegne/social/sdg/calendario-30-giorni.json' };
+const MARCHI = arg('marchi', 'mycity,sdg').split(',');
+const CAL = Object.fromEntries(Object.entries({ mycity: '../../consegne/social/mycity/calendario-30-giorni.json', sdg: '../../consegne/social/sdg/calendario-30-giorni.json' }).filter(([m]) => MARCHI.includes(m)));
+const TESTO = arg('testo', `Dal ${giornoLungo(DA)} al ${giornoLungo(A)}, MyCity e SDG: per ogni giorno il contenuto del feed, le tre storie e i testi da incollare. Le foto sono fatte con l'AI e lo dicono in un angolo; quando pubblichi accendi anche l'etichetta AI della piattaforma. I reel eroe hanno la voce narrante fatta con l'AI: va detto anche nel testo. Niente è pubblicato: per il via scrivi «ok 288», o la data di cosa cambiare.`);
 
 const voci = [], file = [];
 for (const [marchio, rel] of Object.entries(CAL)) {
@@ -82,8 +84,8 @@ a{color:inherit}
 </style>
 <header class="band">
   <h1>${TITOLO}</h1>
-  <p class="sub">Dal ${giornoLungo(DA)} al ${giornoLungo(A)}, MyCity e SDG: per ogni giorno il contenuto del feed, le tre storie e i testi da incollare. Le foto sono fatte con l'AI e lo dicono in un angolo; quando pubblichi accendi anche l'etichetta AI della piattaforma. I reel eroe hanno la voce narrante fatta con l'AI: va detto anche nel testo. Niente è pubblicato: per il via scrivi «ok 288», o la data di cosa cambiare.</p>
-  <div class="tabs" role="group" aria-label="Marchio"><button id="b-mycity" aria-pressed="true">MyCity</button><button id="b-sdg" aria-pressed="false">SDG Agenzia</button></div>
+  <p class="sub">${TESTO.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>
+  ${MARCHI.length > 1 ? '<div class="tabs" role="group" aria-label="Marchio"><button id="b-mycity" aria-pressed="true">MyCity</button><button id="b-sdg" aria-pressed="false">SDG Agenzia</button></div>' : ''}
 </header>
 <main id="lista"></main>
 <script>
@@ -115,8 +117,8 @@ function testi(f, ss) {
 }
 function mostra(marchio) {
   document.body.classList.toggle('sdg', marchio === 'sdg');
-  document.getElementById('b-mycity').setAttribute('aria-pressed', marchio === 'mycity');
-  document.getElementById('b-sdg').setAttribute('aria-pressed', marchio === 'sdg');
+  document.getElementById('b-mycity')?.setAttribute('aria-pressed', marchio === 'mycity');
+  document.getElementById('b-sdg')?.setAttribute('aria-pressed', marchio === 'sdg');
   const giorni = [...new Set(V.filter((v) => v.marchio === marchio).map((v) => v.giorno))].sort();
   document.getElementById('lista').innerHTML = giorni.map((g) => {
     const vv = V.filter((v) => v.marchio === marchio && v.giorno === g);
@@ -124,9 +126,10 @@ function mostra(marchio) {
     return '<section class="giorno band"><div class="data">' + data(g) + '<small>' + (f ? esc(f.formato) : '') + '</small></div><div class="riga"><div class="media">' + (f ? feed(f) : '') + ss.map(storia).join('') + '</div>' + testi(f, ss) + '</div></section>';
   }).join('');
 }
-document.getElementById('b-mycity').onclick = () => mostra('mycity');
-document.getElementById('b-sdg').onclick = () => mostra('sdg');
-mostra(location.hash === '#sdg' ? 'sdg' : 'mycity');
+const M1 = ${JSON.stringify(MARCHI)};
+if (document.getElementById('b-mycity')) document.getElementById('b-mycity').onclick = () => mostra('mycity');
+if (document.getElementById('b-sdg')) document.getElementById('b-sdg').onclick = () => mostra('sdg');
+mostra(location.hash === '#sdg' && M1.includes('sdg') ? 'sdg' : M1[0]);
 }
 </script>
 `;

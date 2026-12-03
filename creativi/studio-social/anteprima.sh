@@ -2,12 +2,14 @@
 # Copia leggera dei pezzi montati, solo per GUARDARLI in una pagina privata (non è il pacchetto da pubblicare:
 # quello lo fa pacchetto.sh, e solo col controllo dello standard Premium verde).
 # Video 720×1280 H.264 CRF 28 con audio AAC 96k, slide e post in JPEG. Poi la galleria nella stessa cartella.
-# Uso: bash anteprima.sh <giorno-da> <giorno-a> <cartella>   → <cartella>/<marchio>/<giorno>/<id>/ + galleria.html
+# Uso: bash anteprima.sh <giorno-da> <giorno-a> <cartella> [altre opzioni di galleria.mjs, es. --marchi mycity --titolo …]
+#   → <cartella>/<marchio>/<giorno>/<id>/ + galleria.html (con --marchi mycity copia solo MyCity)
 set -uo pipefail
 cd "$(dirname "$0")"
-DA=$1; A=$2; OUT=$3
+DA=$1; A=$2; OUT=$3; shift 3
+MARCHI=mycity,sdg; for ((i=1; i<=$#; i++)); do [ "${!i}" = --marchi ] && { j=$((i+1)); MARCHI=${!j}; }; done
 mkdir -p "$OUT"
-for d in output/mycity/2026-* output/sdg/2026-*; do
+for d in $(for m in ${MARCHI//,/ }; do echo output/$m/2026-*; done); do
   g=$(basename "$d"); [[ "$g" < "$DA" || "$g" > "$A" ]] && continue
   for p in "$d"/*/; do
     rel=${p#output/}; dst="$OUT/$rel"; mkdir -p "$dst"
@@ -21,5 +23,5 @@ for d in output/mycity/2026-* output/sdg/2026-*; do
     done
   done
 done
-node galleria.mjs --da "$DA" --a "$A" --out "$OUT"
+node galleria.mjs --da "$DA" --a "$A" --out "$OUT" "$@"
 du -sh "$OUT"
