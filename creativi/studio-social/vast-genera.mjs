@@ -148,7 +148,12 @@ async function ponte(percorso, dati = null, binario = false) {
   const r = await fetch(PONTE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: `${base}/${S}/${percorso}`, dati }) });
   if (!r.ok) throw new Error(`ponte ${percorso}: ${r.status} ${(await r.text()).slice(0, 200)}`);
   const buf = Buffer.from(await r.arrayBuffer());
-  return binario ? buf : JSON.parse(buf.toString('utf8') || '{}');
+  // Trappola pagata il 3/12: se la scheda non risponde, n8n chiude con 200 e corpo VUOTO. Vuoto = errore, sempre.
+  if (!buf.length) throw new Error(`ponte ${percorso}: risposta vuota (la scheda non risponde o il ponte è fallito)`);
+  if (binario) return buf;
+  const j = JSON.parse(buf.toString('utf8'));
+  if (j.errore) throw new Error(`ponte ${percorso}: ${j.errore}`);
+  return j;
 }
 
 let base = '';
@@ -170,7 +175,7 @@ try {
     const p = i.ports?.[`${PORTA}/tcp`]?.[0]?.HostPort;
     if (i.actual_status === 'running' && i.public_ipaddr && p) {
       base = `http://${i.public_ipaddr.trim()}:${p}`;
-      try { await ponte('stato'); break; } catch { /* il server non risponde ancora */ }
+      try { const s0 = await ponte('stato'); if ('lanciato' in s0) break; } catch { /* il server non risponde ancora */ }
     }
     if (/error|exited/.test(i.actual_status || '') || /error/i.test(i.status_msg || '')) throw new Error(`stato ${i.actual_status}: ${i.status_msg}`);
   }
@@ -179,7 +184,10 @@ try {
   for (const nome of ['avvia.sh', 'lavoro.py']) await ponte(`carica/${nome}`, readFileSync(join(DIR, 'vast', nome)).toString('base64'));
   await ponte('carica/lavoro.json', Buffer.from(JSON.stringify(lavoro)).toString('base64'));
   for (const fid of daCaricare) await ponte(`carica/img-${fid}.jpg`, readFileSync(join(DIR, 'foto-ai', `${fid}.jpg`)).toString('base64'));
-  await ponte('esegui');
+  if (!(await ponte('esegui')).ok) throw new Error('la scheda non ha avviato il lavoro');
+  await dorme(20000);
+  const s1 = await ponte('stato');
+  if (/No such file/.test(s1.registro || '')) throw new Error('i file non sono arrivati sulla scheda: ' + s1.registro.slice(-300));
   const t1 = Date.now();
 
   // ---------- 4. avanzamento e scarico a mano a mano ----------
