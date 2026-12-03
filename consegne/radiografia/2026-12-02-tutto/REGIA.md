@@ -15,7 +15,7 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 
 ## Le scelte di Nicola
 - 2/12 23:47: via all'onda 1 (tetto 120 $). 3/12 00:28: via all'onda 2 (tetto 265 $). 01:50: risposte agli undici dubbi, in `BACHECA-SESSIONI.md`.
-- 3/12 17:12: via all'onda 3 (tetto 225 $); l'onda 4 doveva partire da sola. Non è partita: l'onda 3 è stata tagliata.
+- 3/12 17:12: via all'onda 3, con un tetto di 225 $. L'onda 4 doveva partire da sola. Non è partita, perché l'onda 3 è stata tagliata.
 - **3/12 18:20, all'AD in session_015BmpnYcMyL3jWJEzFdfqMv: strada B.**
   - I 13 lotti rimasti: tutti gli 8 di S10; L03 L04 L05 L07 L08 di S10b. E l'onda 4: S12 S12b S12c, 20 lotti.
   - Poi il controllore finale e la chiusura (F2).
@@ -34,10 +34,12 @@ radiografia: consegne/radiografia/2026-12-02-tutto
   - Verificano anche gli 8 gravi già scritti: costa meno qui che al controllore finale, e il referto torna verde.
 - Il budget di ogni sessione è scritto nel prompt. Con al massimo 4 lotti insieme, prima di ogni lotto nuovo leggono il proprio costo.
   - S10 secondo 75 $ · S10b secondo 55 $ · S12 72 $ · S12b 72 $ · S12c 36 $. Fanno 310 $; restano 20 $ per la regia.
+  - Un esempio: S12c ha 36 $. Se è a 20 $ con un lotto in corso, il conto è 20 + 9 + 9 = 38 $. Supera 36: il lotto nuovo non parte.
 - Schede rifatte col mio id alle 18:22: `segnaposti` verde.
 
-## Le scelte dell'AD (restano)
-- Profilo `tutto`, ultracode spento, niente minori nuovi (246 aperti, soglia 100).
+## Le scelte dell'AD, che restano
+- Profilo `tutto` e ultracode spento.
+- Niente minori nuovi: ne restano aperti 246, sopra la soglia di 100.
 - Il sito resta a 81ae0ca93700328c5b55df471ea677f696b240ab. Il main del sito è 9 commit avanti (#399, #410-#417): il CF guarda se un difetto è già riparato lì.
 
 ## I numeri

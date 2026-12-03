@@ -30,3 +30,6 @@ finita S09
 finita S08
 finita S10
 finita S10b
+ramo S12b radiografia-tutto-2026-12-02-s12b
+ramo S12c radiografia-tutto-2026-12-02-s12c
+ramo S12 radiografia-tutto-2026-12-02-s12
