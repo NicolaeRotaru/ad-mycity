@@ -106946,10 +106946,10 @@
       "stato": "aperto",
       "file": "app/preventivo/[codice]/page.tsx",
       "fonte": "secondo collaudo indipendente di «su MyCity e l’abbonamento non si escludono», 2026-12-03 01:50 (repo mycity, ramo ccr-33830f16-10a0u4, commit ce5cf3c)",
-      "titolo": "Prima della migrazione 999zl il «sì» con abbonamento del venditore non si vede fermo sul link",
+      "titolo": "Prima della migrazione 999zm il «sì» con abbonamento del venditore non si vede fermo sul link",
       "descrizione": "Senza la colonna su_mycity il «sì» con abbonamento non si scrive: il link mostra la casella «su MyCity» modificabile. Se il titolare la toglie, il server risponde 409 al codice.",
-      "impatto": "Solo finché la 999zl non è applicata: il server tiene, la pagina offre una scelta che poi rifiuta.",
-      "fix": "Applicare la 999zl; in alternativa la pagina legge senzaColonnaMyCity e non offre il «no».",
+      "impatto": "Solo finché la 999zm non è applicata: il server tiene, la pagina offre una scelta che poi rifiuta.",
+      "fix": "Applicare la 999zm; in alternativa la pagina legge senzaColonnaMyCity e non offre il «no».",
       "fuori_dal_referto": true
     },
     {
@@ -106967,7 +106967,7 @@
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-03 02:20",
+    "aggiornato": "2026-12-03 02:13",
     "letto": true,
     "motivo": null,
     "forma": "elenco",

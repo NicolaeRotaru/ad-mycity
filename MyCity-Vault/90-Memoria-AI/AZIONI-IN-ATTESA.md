@@ -33,18 +33,18 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ### 🔴 #290 — Unisci MyCity e servizi separati, poi lancia la migrazione del segno «su MyCity» · ⏳ accodata 2026-12-03 01:35 · @ad
 
-**In parole semplici.** Alle 00:31 hai scritto che MyCity e i servizi non si escludono. Adesso il venditore sceglie a parte tre cose: se il negozio va su MyCity, l'abbonamento (anche nessuno) e i servizi. Sul link il titolare vede fermo quello che ha scelto il venditore, e sceglie solo il resto. Per sapere chi ha detto «solo i servizi» serve un segno nuovo nel database: lo aggiunge la migrazione 999zl.
+**In parole semplici.** Alle 00:31 hai scritto che MyCity e i servizi non si escludono. Adesso il venditore sceglie a parte tre cose: se il negozio va su MyCity, l'abbonamento (anche nessuno) e i servizi. Sul link il titolare vede fermo quello che ha scelto il venditore, e sceglie solo il resto. Per sapere chi ha detto «solo i servizi» serve un segno nuovo nel database: lo aggiunge la migrazione 999zm.
 
 **Cosa cambia per te.** Un'estetista può prendere il Base per sito e social senza comparire sul marketplace. Un bar col Business resta su MyCity anche se smette di pagare i servizi, perché MyCity è gratis; la scheda e la pagella invece si chiudono, come oggi.
 
-**Cosa devi fare tu.** Primo, unire la richiesta del sito numero 410. Secondo, lanciare «Migrazioni a mano» con la 999zl, oppure scrivermi «ok 290» e la lancio io. L'ordine conta poco: senza la migrazione il sito va come prima, e rifiuta solo «No, solo i servizi».
+**Cosa devi fare tu.** Primo, unire la richiesta del sito numero 410. Secondo, lanciare «Migrazioni a mano» con la 999zm, oppure scrivermi «ok 290» e la lancio io. L'ordine conta poco: senza la migrazione il sito va come prima, e rifiuta solo «No, solo i servizi».
 
 **Cosa non ho verificato.** Non ho aperto le pagine in un browser vero, né sul telefono. La migrazione non è mai girata su un database vero: il collaudatore l'ha letta riga per riga, non l'ha eseguita. Nei preventivi già aperti con una fascia del venditore, il titolare non può più cambiarla dal link.
 
 Cosa cambia: chi sceglie solo i servizi non compare sul marketplace, e chi è su MyCity ci resta anche senza abbonamento.
 Se va bene: controllo in sola lettura che la colonna nuova ci sia e che i negozi di oggi siano ancora tutti in vetrina come prima.
 
-Dettagli: https://github.com/NicolaeRotaru/mycity/pull/410. La migrazione è `migrations/999zl_su_mycity_e_i_servizi_non_si_escludono.sql`: aggiunge `profiles.su_mycity` e riscrive `negozio_in_vetrina`. Il controllo sta in `lib/agenzia/scelte-del-venditore.ts` e `lib/agenzia/solo-mycity.ts`. Prove del sito: 16.970 su 16.970.
+Dettagli: https://github.com/NicolaeRotaru/mycity/pull/410. La migrazione è `migrations/999zm_su_mycity_e_i_servizi_non_si_escludono.sql`: aggiunge `profiles.su_mycity` e riscrive `negozio_in_vetrina`. Il controllo sta in `lib/agenzia/scelte-del-venditore.ts` e `lib/agenzia/solo-mycity.ts`. Prove del sito: 16.970 su 16.970.
 ### 🔴 #289 — Carica 25 dollari sull'AI Gateway per fare i video veri dei reel · ⏳ accodata 2026-12-02 21:45 · @ai-video
 
 **Aggiornamento 2026-12-02 22:50:** Nicola carica i 25 € verso martedì 8/12. Nel frattempo c'è la strada gratuita a mano: il kit con le 9 foto dei reel eroe e la frase da incollare in un'app video AI dal telefono (https://claude.ai/artifact/GX5SHk2Wijr3NksGRmRbpx). Le clip tornano in una cartella Drive, con il nome scritto nel kit.
