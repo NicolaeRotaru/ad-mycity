@@ -1,0 +1,23 @@
+{
+  "nota": "Voci che sembravano già riparate, provate dalla regia seconda con un comando, non con un agente (REGIA.md, regole da tenere).",
+  "voci": [
+    {
+      "chiave": "AR-618",
+      "sessione": "R03",
+      "voce": "R03-015",
+      "quando": "2026-11-29 13:30",
+      "comando": "la prova registrata nella voce (prova.comando del cantiere): conta i mansionari in .claude/agents con model: nel frontmatter, esce 1 se sono zero",
+      "uscita": "120 mansionari su 120 dichiarano un modello · uscita 0",
+      "esito": "già riparata: la prova registrata passa alla base. R03 non la lavora; va nel referto come già riparata con questo comando."
+    },
+    {
+      "chiave": "AR-047",
+      "sessione": null,
+      "voce": null,
+      "quando": "2026-11-29 13:30",
+      "comando": "find . -type d -name memoria-squadra -not -path './node_modules/*' -not -path './.git/*'",
+      "uscita": "./memoria-squadra (una cartella sola)",
+      "esito": "sembra riparata, ma è fra le 11 sospese del perimetro: fuori dalle 89. Da dire all'AD, non si chiude da qui."
+    }
+  ]
+}

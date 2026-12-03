@@ -135,7 +135,12 @@ for (const p of PAC) {
   if (!Array.isArray(p.file)) p.file = []
   if (!p.rischio) p.rischio = "nessuno"
 }
-const RISERVA_RIESAME = Math.min(MAX_REVISORI, PAC.length)
+// Il riesame fa un revisore per LENTE (non per pacchetto): il posto tenuto da parte si conta sulle lenti attese
+// dal piano, le stesse con cui il riesame raggruppera' i file (lenti_per_file, poi la lente del pacchetto), con tetto 4.
+// Un pacchetto che dal piano non dichiara file (file: []) conta comunque la sua lente: il riesame guarda lo stesso
+// i file che la squadra tocca, e prima di contare sulle lenti la riserva era almeno uno.
+const LENTI_ATTESE = new Set(PAC.flatMap((p) => (p.file.length ? p.file.map((f) => LPF[f] || p.lente || "qa-flussi") : [p.lente || "qa-flussi"])))
+const RISERVA_RIESAME = Math.min(MAX_REVISORI, LENTI_ATTESE.size)
 
 // ── i freni ────────────────────────────────────────────────────────────────────────────────────
 const HA_BUDGET = typeof budget !== "undefined" && budget && budget.total
@@ -618,6 +623,9 @@ while (aperti.length && giro < MAX_GIRI) {
   for (const d of aperti) {
     const e = padroneDi(d)
     if (!e) { restano.push({ ...d, perche: "non so di quale pacchetto e': il file in «dove» non e' fra i file toccati del gruppo del revisore" }); continue }
+    // Un pacchetto gia' fermo (un'altra lente del suo riesame non e' conclusa) non ha un ramo che si ricuce: la
+    // squadra e i collaudi della correzione sarebbero agenti spesi per niente. Il grave resta aperto, col perche'.
+    if (e.stato !== "regge") { restano.push({ ...d, pacchetto: e.p.chiave, perche: "il pacchetto e' gia' fermo («" + e.stato + "»): la correzione non parte su un ramo che non si ricuce" }); continue }
     if (!per.has(e)) per.set(e, [])
     per.get(e).push({ ...d, pacchetto: e.p.chiave })
   }

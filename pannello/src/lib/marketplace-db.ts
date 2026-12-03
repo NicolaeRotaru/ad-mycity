@@ -2,6 +2,7 @@
 // memoria dell'assistente. Usa Supabase/PostgREST via fetch (solo richieste GET).
 
 import { demoAttivo, metricheDemo } from "@/lib/demo";
+import { esitoErroreLettura, ultimoOrdinePerCliente, raggruppaPerCliente, ordiniConOraLeggibile, letturaTroncata, limiteDaQs, richiestaCarrelli, creaMemoriaRipiego, totaleDaContentRange } from "@/lib/metriche-cabina";
 
 const URL = process.env.MARKETPLACE_SUPABASE_URL;
 const KEY = process.env.MARKETPLACE_SUPABASE_KEY;
@@ -91,19 +92,32 @@ export async function marketplaceSelect(table: string, qs: string): Promise<any[
  * affidabili, non sono "0 reale"); `ok:true` con `rows:[]` = zero vero (query riuscita, nessuna riga).
  * Sola lettura: solo GET. Logghiamo comunque l'errore (visibile nei log Vercel).
  */
-export async function selectRowsEsito(table: string, qs: string): Promise<{ rows: any[]; ok: boolean }> {
+export async function selectRowsEsito(
+  table: string,
+  qs: string,
+  opz?: { contaTotale?: boolean }
+): Promise<{ rows: any[]; ok: boolean; troncato: boolean; totale: number | null; colonnaMancante?: boolean }> {
   try {
-    const res = await fetch(`${URL}/rest/v1/${table}?${qs}`, { headers: headers(), cache: "no-store" });
+    const res = await fetch(`${URL}/rest/v1/${table}?${qs}`, {
+      headers: headers(opz?.contaTotale ? { Prefer: "count=exact" } : undefined),
+      cache: "no-store",
+    });
     if (!res.ok) {
       const body = await res.text().catch(() => "");
       console.error(`[marketplace-db] query '${table}' fallita: ${res.status} ${body.slice(0, 200)}`);
-      return { rows: [], ok: false };
+      // Il database ha RIFIUTATO una colonna (42703): e' una risposta, non un guasto passeggero.
+      const colonnaMancante = res.status === 400 && (/"code"\s*:\s*"42703"/.test(body) || /column \S+ does not exist/i.test(body));
+      return { rows: [], ok: false, troncato: false, totale: null, colonnaMancante };
     }
     const d = await res.json();
-    return { rows: Array.isArray(d) ? d : [], ok: true };
+    const rows = Array.isArray(d) ? d : [];
+    // Il tetto `limit=` taglia in silenzio: lo si dice (col totale del Content-Range se c'e').
+    const contentRange = res.headers?.get?.("content-range");
+    const troncato = letturaTroncata(rows.length, limiteDaQs(qs), contentRange);
+    return { rows, ok: true, troncato, totale: totaleDaContentRange(contentRange) };
   } catch (e: any) {
     console.error(`[marketplace-db] query '${table}' errore di rete: ${e?.message || e}`);
-    return { rows: [], ok: false };
+    return { rows: [], ok: false, troncato: false, totale: null };
   }
 }
 
@@ -141,19 +155,54 @@ async function selectRows(table: string, qs: string): Promise<any[]> {
  * si ripiega su quelle che ci sono da sempre — perdendo il conto dei recuperi,
  * che diventa «non lo so», non «zero».
  */
-const CARRELLI_COLONNE_SEMPRE = "recovered,last_activity";
-const CARRELLI_COLONNE_CON_RECUPERO = `${CARRELLI_COLONNE_SEMPRE},recovered_at`;
-
-export async function leggiCarrelli(): Promise<{ rows: any[]; ok: boolean; conRecupero: boolean }> {
-  const preciso = await selectRowsEsito(
-    "abandoned_carts",
-    `select=${CARRELLI_COLONNE_CON_RECUPERO}&limit=10000`
-  );
-  if (preciso.ok) return { ...preciso, conRecupero: true };
+export async function leggiCarrelli(
+  opz: { daMs?: number | null; soloAbbandonati?: boolean } = {}
+): Promise<{ rows: any[]; ok: boolean; troncato: boolean; totale: number | null; conRecupero: boolean; abbandonatiTotale: number | null }> {
+  // Chi vuole solo gli abbandonati (con il filtro del tempo fatto nel database) non ha bisogno
+  // di `recovered_at`: una domanda sola, senza passare dal ripiego della migrazione 148.
+  if (opz.soloAbbandonati) {
+    const solo = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: false, ...opz }), { contaTotale: true });
+    // Qui la domanda ha gia' i filtri degli abbandonati: tagliata, il suo totale e' il conto.
+    const abbandonatiTotale = !solo.ok ? null : solo.troncato ? solo.totale : solo.rows.length;
+    return { ...solo, conRecupero: false, abbandonatiTotale };
+  }
+  const adesso = Date.now();
+  let colonnaRifiutata = false;
+  if (!MEMORIA_RIPIEGO_148.saltaSonda(adesso)) {
+    const preciso = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: true, ...opz }), { contaTotale: true });
+    if (preciso.ok) return { ...preciso, conRecupero: true, abbandonatiTotale: await totaleAbbandonati(preciso, opz) };
+    colonnaRifiutata = preciso.colonnaMancante === true;
+  }
   // La migrazione 148 non e' applicata la': si rinuncia al QUANDO, non al FATTO.
-  const base = await selectRowsEsito("abandoned_carts", `select=${CARRELLI_COLONNE_SEMPRE}&limit=10000`);
-  return { ...base, conRecupero: false };
+  const base = await selectRowsEsito("abandoned_carts", richiestaCarrelli({ conRecupero: false, ...opz }), { contaTotale: true });
+  // Si ricorda SOLO se la sonda e' partita adesso ed e' stata rifiutata per la colonna che manca.
+  // Una sonda saltata non rinnova la memoria (la Cabina legge ogni minuto: si allungherebbe per
+  // sempre), e un 500 o una rete che cade non dicono che la 148 manca.
+  if (colonnaRifiutata && base.ok) MEMORIA_RIPIEGO_148.ricorda(adesso);
+  return { ...base, conRecupero: false, abbandonatiTotale: await totaleAbbandonati(base, opz) };
 }
+
+/**
+ * Quanti carrelli abbandonati (`recovered` non vero) con gli STESSI filtri della lettura.
+ * Lettura intera: si contano le righe. Lettura tagliata dal tetto: una domanda di solo conto
+ * (stessa finestra di tempo, `recovered=not.is.true`, una riga, totale dal Content-Range), cosi'
+ * il numero resta vero oltre le diecimila righe e non cambia significato. Se il database non da'
+ * il totale («*») esce `null`: «non misurato», mai uno zero.
+ */
+async function totaleAbbandonati(
+  lettura: { rows: any[]; ok: boolean; troncato: boolean },
+  opz: { daMs?: number | null }
+): Promise<number | null> {
+  if (!lettura.ok) return null;
+  if (!lettura.troncato) return lettura.rows.filter((c) => c?.recovered !== true).length;
+  const qs = richiestaCarrelli({ conRecupero: false, daMs: opz.daMs, soloAbbandonati: true }).replace(/(^|&)limit=\d+/, "$1limit=1");
+  const conto = await selectRowsEsito("abandoned_carts", qs, { contaTotale: true });
+  return conto.ok ? conto.totale : null;
+}
+
+/** Per quanto tempo si ricorda che la 148 manca: poi si riprova (la migrazione puo' arrivare). */
+const RIPIEGO_148_MS = 10 * 60 * 1000;
+const MEMORIA_RIPIEGO_148 = creaMemoriaRipiego(RIPIEGO_148_MS);
 
 export type Metriche = {
   connected: boolean;
@@ -230,13 +279,14 @@ export async function getMetriche(): Promise<Metriche> {
     const recuperati = carts.filter((c) => c.recovered === true);
     const quanti = (righe: any[], campo: string, dentro: (iso: string) => boolean) =>
       righe.filter((c) => c[campo] && dentro(c[campo])).length;
-    const seLetto = (n: number) => (cartsR.ok ? n : undefined);
-    const seRecupero = (n: number) => (cartsR.ok && cartsR.conRecupero ? n : undefined);
+    // Una lettura tagliata dal tetto non e' un conto: «non so» (undefined) e il segnale `carrelli_troncato`.
+    // Il totale degli abbandonati fa eccezione: `leggiCarrelli` lo chiede al database (vedi sotto).
+    const seLetto = (n: number) => (cartsR.ok && !cartsR.troncato ? n : undefined);
+    const seRecupero = (n: number) => (cartsR.ok && !cartsR.troncato && cartsR.conRecupero ? n : undefined);
 
-    const ultimoOrdine: Record<string, number> = {};
-    for (const o of orders) {
-      if (o.user_id) ultimoOrdine[o.user_id] = Math.max(ultimoOrdine[o.user_id] || 0, t(o.created_at));
-    }
+    // Una riga con la data illeggibile si salta PRIMA del Math.max: con un NaN dentro il cliente
+    // avrebbe «ultimo ordine» NaN per sempre e sparirebbe dal conto dei dormienti.
+    const ultimoOrdine = ultimoOrdinePerCliente(orders);
     const ultimi = Object.values(ultimoOrdine);
     // Clienti attivi = clienti distinti che hanno ordinato nella finestra.
     const attiviIn = (pred: (iso: string) => boolean) =>
@@ -271,7 +321,9 @@ export async function getMetriche(): Promise<Metriche> {
       // --- Carrelli --- il tempo di un carrello e' `last_activity`, non `created_at`
       // (vedi la nota sopra `leggiCarrelli`). Se la lettura non e' riuscita il
       // numero non esiste: la Cabina mostra "—" e Nicola sa che non e' misurato.
-      carrelli: seLetto(abbandonati.length),
+      carrelli_troncato: cartsR.ok && cartsR.troncato,
+      // Il numero vero anche oltre il tetto (conto del database); `undefined` solo se non misurato.
+      carrelli: cartsR.abbandonatiTotale ?? undefined,
       carrelli_oggi: seLetto(quanti(abbandonati, "last_activity", isOggi)),
       carrelli_7g: seLetto(quanti(abbandonati, "last_activity", (iso) => t(iso) >= d7)),
       carrelli_30g: seLetto(quanti(abbandonati, "last_activity", (iso) => t(iso) >= d30)),
@@ -304,7 +356,9 @@ export async function getMetriche(): Promise<Metriche> {
       recensioni_totali: ratings.length,
     };
   } catch (e: any) {
-    return { connected: false, error: e.message };
+    // Il database e' collegato (si e' appena letto): qui si e' rotto il calcolo. Si dice, e non
+    // si lascia scrivere «database non collegato» (`errore_lettura` distingue le due cause).
+    return esitoErroreLettura(e);
   }
 }
 
@@ -320,17 +374,9 @@ export async function getRetention(): Promise<{ connected: boolean; [k: string]:
     const orders = await selectRows("orders", "select=user_id,total_price,payment_status,created_at&limit=10000");
     const paid = orders.filter((o) => o.payment_status === "PAID" && o.user_id && o.created_at);
 
-    // Raggruppa per cliente: tempi degli ordini + spesa totale.
-    const perCliente: Record<string, { t: number[]; spesa: number }> = {};
-    for (const o of paid) {
-      const k = String(o.user_id);
-      (perCliente[k] ||= { t: [], spesa: 0 });
-      const quando = new Date(o.created_at).getTime();
-      if (Number.isNaN(quando)) continue; // riga senza data leggibile: non conta, non spegne
-      perCliente[k].t.push(quando);
-      perCliente[k].spesa += Number(o.total_price) || 0;
-    }
-    const clienti = Object.values(perCliente);
+    // Raggruppa per cliente: tempi degli ordini + spesa totale. La data si controlla prima di
+    // aprire la casella del cliente: chi ha solo righe storte non e' un cliente pagante.
+    const clienti = raggruppaPerCliente(paid);
     const n = clienti.length;
     const conRiacquisto = clienti.filter((c) => c.t.length >= 2).length;
     const uno = clienti.filter((c) => c.t.length === 1).length;
@@ -347,7 +393,8 @@ export async function getRetention(): Promise<{ connected: boolean; [k: string]:
     }
     const tempoMedio2 = gap.length ? gap.reduce((a, b) => a + b, 0) / gap.length : 0;
     const ltvMedio = n ? clienti.reduce((s, c) => s + c.spesa, 0) / n : 0;
-    const ordiniTot = paid.length;
+    // Gli ordini si contano dalle date leggibili dei clienti: una riga storta non e' un ordine di nessuno.
+    const ordiniTot = clienti.reduce((s, c) => s + c.t.length, 0);
 
     // Coorti per mese del PRIMO ordine (ultime 6): % che ha poi riacquistato.
     const fmtMese = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit" });
@@ -392,7 +439,8 @@ export async function getPatternOrari(): Promise<{ connected: boolean; [k: strin
   if (!marketplaceDbConnected()) return { connected: false };
   try {
     const orders = await selectRows("orders", "select=created_at,payment_status&limit=10000");
-    const validi = orders.filter((o) => o.payment_status !== "FAILED" && o.created_at);
+    // Un insieme solo per il totale e per le barre: le righe con la data illeggibile restano fuori da tutti e due.
+    const validi = ordiniConOraLeggibile(orders);
     const fmtH = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" });
     const fmtW = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Rome", weekday: "short" });
     const wmap: Record<string, number> = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
@@ -401,7 +449,6 @@ export async function getPatternOrari(): Promise<{ connected: boolean; [k: strin
     const perGiorno = new Array(7).fill(0) as number[];
     for (const o of validi) {
       const d = new Date(o.created_at);
-      if (Number.isNaN(d.getTime())) continue; // una data storta toglie la riga, non la schermata
       perOra[parseInt(fmtH.format(d), 10) % 24]++;
       const w = wmap[fmtW.format(d)];
       if (w != null) perGiorno[w]++;

@@ -1,0 +1,18 @@
+Piano della VECCHIA R03 (session_015BmpnV6hSAXBSQTugo5S8h, archiviata alle 13:44), mandato alle 13:43 e girato dalla regia seconda alla regia terza alle 13:47.
+Da riusare nel via a «R03 secondo»: «il piano della R03 di prima è questo, approvato con queste correzioni», così non lo riscrive da capo.
+
+DECISIONI DELLA REGIA TERZA (2026-11-29 13:52)
+- Deroga (a), due gravi di soldi nello stesso lotto L1: APPROVATA. R03-004 (sensore-cassa.mjs) e R03-001 (sentinella-dati.mjs, sentinelle.md, dispute.md) sono due sensori che leggono soltanto, su file diversi, e Stripe non si chiama mai. Condizioni: un commit per voce, due file di prova separati, il revisore A le guarda tutte e due.
+- Deroga (b), un revisore per lotto (4-6 voci) invece di uno per grave: APPROVATA. Il LEGGIMI non chiede un revisore per grave, chiede di restare dentro il tetto: 8 subagenti = 4 lotti + 3 revisori + 1 giro di correzione.
+- R03-015 (AR-618): già riparata, va nel referto come gia_riparato_prima col comando di gia-riparate.json (120 mansionari su 120 con model:, uscita 0).
+- Con ultracode acceso il tetto resta 8 subagenti.
+
+IL TESTO DEL PIANO, COM'ERA
+R03 — PIANO. Ramo m03 dalla base 35b75ad (non spinto), copia ../regia a a536f27 riuscita. Codice non aperto: il piano viene dalla scheda e dal registro compatto. Subagenti 8 = 4 lotti + 3 revisori + 1 giro di correzione. R03-015 (AR-618): nessun subagente, gia_riparato_prima col prova.comando del cantiere, rilanciato e con l'uscita vera.
+L1, soldi, modello grande: R03-004 AR-190 sensore-cassa (la pista di cassa calcolata dai dati, prova riparazione-r03-cassa.test.mjs con saldo e costi finti, Stripe mai chiamato) · R03-001 AR-128 sentinella-dati + sentinelle.md + dispute.md (una contestazione aperta vicina alla scadenza accende l'allarme; senza chiave «non_configurato»; prova riparazione-r03-contestazioni.test.mjs; la prova di oggi è un grep e non basta per un grave).
+L2, permessi: R03-013 AR-1024 prima (agent-registry-check con radice finta non scrive nella Cabina vera) · R03-007 AR-584 qa.md + controllo (chi legge soltanto non ha Write/Edit; tocca solo qa.md, gli altri 119 serve_file_altrui, il controllo non deve tingere di rosso il giro) · R03-010 AR-611 package.json e lock (next, sharp, postcss, nanoid alla versione corretta più vicina; prova senza rete sulle versioni del lock; npm audit --omit=dev, typecheck e prove del Pannello nel referto).
+L3, sensori e salute: R03-008 AR-588 (sensore rosso da N giri senza card → guardiano rosso; JSON finto) · R03-006 AR-576 (trend da 45 a 4 = discesa, non «=») · R03-003 AR-181 (previsione sbagliata archiviata senza causa → rifiutata) · R03-016 AR-728 (frasi «detto» passano dal misuratore).
+L4, radiografie e freni: R03-009 AR-598 (freno chiuso → nessun agent(); radiografia.js e audit-design.js serve_file_altrui) · R03-002 AR-133 (Pannello fra le dimensioni, cadenza nel giro; forse in parte già fatto) · R03-011 AR-640 (battito vecchio a lavoro non finito → rosso) · R03-012 AR-641 (annunciati ≠ scritti → rosso; 161 schede mancanti nel referto, atteso parziale) · R03-005 AR-192 (registro del sito senza chiusure da N giorni → allarme) · R03-014 AR-184 (promuove solo lezioni mature che esistono).
+Revisori in sola lettura: A su L1+L2, B su L3, C su L4, ognuno in un worktree suo. Poi un subagente per il giro di correzione.
+Regole nel mandato: niente database, Stripe, deploy, messaggi, chiavi; solo i suoi file; una voce per commit; prova-rimessa da ../regia; JSON dei sensori mai a mano; prove nuove in cervello/test/riparazione-r03-<tema>.test.mjs.
+Alla fine: cancello-lotto, radiografia-in-corsa, referto finita con verifica.testa, valida-referto e guardia-ramo da ../regia, SHA della punta.

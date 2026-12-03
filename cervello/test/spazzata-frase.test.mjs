@@ -227,6 +227,27 @@ prova("un collegamento non fa contare due volte lo stesso posto", () => {
   assert.equal(esito.posti.length, 1, `il posto vero e' uno: contati ${esito.posti.length}`);
 });
 
+prova("una cartella di partenza che e' un collegamento non si legge e ferma il conto", () => {
+  // La seconda difesa sui collegamenti: non la voce dentro una cartella, ma la cartella di partenza
+  // stessa (`app -> /altrove`). Tolta quella, la frase dentro `fuori` finiva fra i posti veri.
+  const conLink = mkdtempSync(join(tmpdir(), "spazzata-partenza-"));
+  for (const c of ["components", "lib", "messages"]) mkdirSync(join(conLink, c), { recursive: true });
+  const fuori = mkdtempSync(join(tmpdir(), "spazzata-fuori-"));
+  writeFileSync(join(fuori, "segreto.ts"), "consegna gratuita sopra i 30 euro");
+  writeFileSync(join(conLink, "lib", "x.ts"), "niente");
+  symlinkSync(fuori, join(conLink, "app"));
+  const esito = spazza(conLink, "consegna gratuita sopra i 30 euro");
+  let uscita = 0;
+  try {
+    execFileSync("node", [COMANDO, "consegna gratuita sopra i 30 euro", "--repo", conLink, "--attese", "0"], { encoding: "utf8", stdio: "pipe" });
+  } catch (e) { uscita = e.status; }
+  rmSync(conLink, { recursive: true, force: true });
+  rmSync(fuori, { recursive: true, force: true });
+  assert.ok(esito.mancanti.some((m) => m.startsWith("app")), "la cartella di partenza collegata va dichiarata fra le non lette");
+  assert.equal(esito.posti.length, 0, "si sono letti file fuori dal repo attraverso il collegamento");
+  assert.equal(uscita, 3, `uscita ${uscita}: con la cartella di partenza collegata il conto non vale`);
+});
+
 prova("un repo che non esiste non e' «zero posti»", () => {
   let uscita = 0;
   try {

@@ -84,12 +84,44 @@ if [ -d "$APP_DIR/.git" ]; then
   # RAMO UNICO (Fase 2): codice e memoria vivono entrambi su 'main'; il giro committa/pusha con
   # rebase non-force sotto lock, quindi il riallineamento non perde il vault. Niente '|| true' muto: logghiamo.
   git -C "$APP_DIR" remote set-url origin "$CLONE_URL"
-  if git -C "$APP_DIR" fetch origin "$REPO_BRANCH" 2>/dev/null \
+  # 🛟 Prima di riportare indietro il codice si guarda il lavoro non salvato (stessa regola del giro in
+  # aggiorna-cervello.sh). `checkout -f` e `reset --hard` cancellano la memoria scritta e non committata:
+  # «durante l'installazione l'albero dovrebbe essere pulito» non è un freno. Decide la funzione pura
+  # di cervello/scritture-a-rischio.mjs; senza di lei (node o il file mancano, git status non risponde)
+  # vale il caso prudente, cioè mettere da parte. La memoria va in una stash con un nome che si capisce
+  # (git stash list): non si cancella niente. Se metterla da parte non riesce, il codice NON si riallinea.
+  _riallinea=0
+  if git -C "$APP_DIR" fetch origin "$REPO_BRANCH" 2>/dev/null; then
+    _riallinea=1
+    _mem_dirs=()
+    for _d in MyCity-Vault consegne creativi memoria-squadra; do
+      if [ -e "$APP_DIR/$_d" ]; then _mem_dirs+=("$_d"); fi
+    done
+    _azione=metti-da-parte
+    if [ "${#_mem_dirs[@]}" -eq 0 ]; then
+      _azione=procedi
+    elif _porcelain="$(git -C "$APP_DIR" status --porcelain -- "${_mem_dirs[@]}" 2>/dev/null)" \
+       && command -v node >/dev/null 2>&1 && [ -f "$APP_DIR/cervello/scritture-a-rischio.mjs" ]; then
+      _azione="$(printf '%s\n' "$_porcelain" | node "$APP_DIR/cervello/scritture-a-rischio.mjs" decidi 2>/dev/null || true)"
+      case "$_azione" in procedi|metti-da-parte) : ;; *) _azione=metti-da-parte ;; esac
+    fi
+    if [ "$_azione" = "metti-da-parte" ]; then
+      if git -C "$APP_DIR" -c user.name="mycity setup" -c user.email="setup@mycity.invalid" \
+           stash push -u -m "setup.sh: memoria non salvata, messa al sicuro prima di riallineare il codice ($(date '+%Y-%m-%d %H:%M'))" \
+           -- "${_mem_dirs[@]}" >/dev/null 2>&1; then
+        echo "   memoria non salvata messa al sicuro in una stash prima del riallineamento (git stash list per riprenderla)"
+      else
+        _riallinea=0
+        echo "   STOP: c'e' memoria scritta e non salvata e non sono riuscito a metterla da parte: il codice NON si riallinea." >&2
+      fi
+    fi
+  fi
+  if [ "$_riallinea" = 1 ] \
      && git -C "$APP_DIR" checkout -f "$REPO_BRANCH" 2>/dev/null \
      && git -C "$APP_DIR" reset --hard "origin/$REPO_BRANCH" 2>/dev/null; then
     echo "   codice aggiornato a origin/$REPO_BRANCH"
   else
-    echo "   WARN: aggiornamento del codice fallito (controlla rete/token/permessi)." >&2
+    echo "   WARN: aggiornamento del codice fallito o fermato (controlla rete/token/permessi e i messaggi qui sopra)." >&2
   fi
 else
   git clone --branch "$REPO_BRANCH" "$CLONE_URL" "$APP_DIR"

@@ -12,6 +12,7 @@
    "non_kpi": [
     { "campo": "connected", "natura": "flag", "perche": "dice se almeno una fonte risponde, non è un numero del business" },
     { "campo": "dati_affidabili", "natura": "flag", "perche": "dice se ordini e profili sono stati letti: serve a non scambiare uno zero per errore con uno zero vero" },
+    { "campo": "carrelli_troncato", "natura": "flag", "perche": "dice se la lettura dei carrelli si è fermata al tetto di diecimila righe: allora il conto dei carrelli abbandonati è «non so», non un numero (R04-007, 2026-12-03)" },
     { "campo": "marketplace_collegato", "natura": "flag", "perche": "dice se il database del marketplace risponde" },
     { "campo": "traffico_collegato", "natura": "flag", "perche": "dice se PostHog risponde" }
    ]
