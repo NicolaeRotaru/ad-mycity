@@ -1,24 +1,24 @@
 {
   "_cosa_e": "🔎 GUARDIANO DELLE PROVE — classifica la prova di ogni difetto non chiuso del cantiere e smaschera quelli che nessun guardiano potrà mai chiudere (prova umana, o puntatore che indica il file sbagliato). Nasce dal caso AR-144/AR-117 del 2026-07-25: fix mergiato e provato, ma il cantiere continuava a contarlo aperto. Scritto da cervello/cantiere-prove.mjs.",
   "_cosa_NON_prova": "Non prova che le prove siano BUONE: classifica la loro FORMA (comando eseguibile / pattern nel codice / verifica umana) e se il puntatore esiste. Una prova comportamentale che passa anche col fix rotto — una prova vacua — qui risulta sana: quello lo scopre solo chi rompe il fix apposta e guarda se diventa rossa.",
-  "aggiornato": "2026-12-03 02:17",
+  "aggiornato": "2026-12-03 02:30",
   "giorni_sospetto": 3,
-  "difetti_aperti": 373,
-  "difetti_da_fare": 373,
+  "difetti_aperti": 376,
+  "difetti_da_fare": 376,
   "conto": {
     "letto": true,
     "motivo": null,
-    "totale": 1186,
+    "totale": 1189,
     "chiusi": 813,
-    "aperti": 362,
+    "aperti": 365,
     "in_corso": 1,
     "da_riverificare": 10,
     "altri": 0,
-    "da_fare": 373,
+    "da_fare": 376,
     "senza_data_nascita": 17,
     "per_stato": {
       "chiuso": 813,
-      "aperto": 362,
+      "aperto": 365,
       "da-riverificare": 10,
       "in-corso": 1
     },
@@ -26,13 +26,13 @@
   },
   "bilancio": {
     "torna": true,
-    "attese": 373,
-    "viste": 373,
+    "attese": 376,
+    "viste": 376,
     "fuori": 0,
-    "motivo": "bilancio a posto: 813 chiuse + 373 classificate = 1186 schede, e ogni stato vivo è dentro (362 aperto · 1 in-corso · 10 da-riverificare)"
+    "motivo": "bilancio a posto: 813 chiuse + 376 classificate = 1189 schede, e ogni stato vivo è dentro (365 aperto · 1 in-corso · 10 da-riverificare)"
   },
   "per_classe": {
-    "umana": 326,
+    "umana": 329,
     "prova-debole-su-grave": 28,
     "auto-comando": 15,
     "auto-sospetta": 4
@@ -446,7 +446,7 @@
       "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo"
     }
   ],
-  "non_auto_chiudibili": 358,
+  "non_auto_chiudibili": 361,
   "bloccanti_ciechi": [
     "AR-518",
     "AR-568",
@@ -1932,6 +1932,42 @@
     },
     {
       "id": "AR-1196",
+      "stato": "aperto",
+      "alias": [
+        {
+          "campo": "severita",
+          "canonico": "gravita",
+          "valore": "minore",
+          "anche_canonico": false
+        }
+      ]
+    },
+    {
+      "id": "AR-1197",
+      "stato": "aperto",
+      "alias": [
+        {
+          "campo": "severita",
+          "canonico": "gravita",
+          "valore": "minore",
+          "anche_canonico": false
+        }
+      ]
+    },
+    {
+      "id": "AR-1198",
+      "stato": "aperto",
+      "alias": [
+        {
+          "campo": "severita",
+          "canonico": "gravita",
+          "valore": "minore",
+          "anche_canonico": false
+        }
+      ]
+    },
+    {
+      "id": "AR-1199",
       "stato": "aperto",
       "alias": [
         {
@@ -6971,6 +7007,45 @@
       "prova_obbligatoria": false,
       "non_giudicabile": true,
       "titolo": "Il controllo dei referti ferma un riparatore che ha rimesso com'erano le prove comuni, perché la sua verifica ",
+      "classe": "umana",
+      "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
+      "auto_chiudibile": false
+    },
+    {
+      "id": "AR-1197",
+      "gravita": "minore",
+      "eta_giorni": 0,
+      "impatto_crescita": "basso",
+      "prova_esegue": false,
+      "prova_obbligatoria": false,
+      "non_giudicabile": false,
+      "titolo": "Il controllo dei messaggi a Nicola legge come una scelta la cortesia «se vuoi» scritta dopo «niente.»",
+      "classe": "umana",
+      "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
+      "auto_chiudibile": false
+    },
+    {
+      "id": "AR-1198",
+      "gravita": "minore",
+      "eta_giorni": 0,
+      "impatto_crescita": "basso",
+      "prova_esegue": false,
+      "prova_obbligatoria": false,
+      "non_giudicabile": false,
+      "titolo": "Lo sforamento detto del «secondo pezzo» passa, perché quelle parole valgono come lavoro futuro anche al passat",
+      "classe": "umana",
+      "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
+      "auto_chiudibile": false
+    },
+    {
+      "id": "AR-1199",
+      "gravita": "minore",
+      "eta_giorni": 0,
+      "impatto_crescita": "basso",
+      "prova_esegue": false,
+      "prova_obbligatoria": false,
+      "non_giudicabile": false,
+      "titolo": "Lo sforamento passa se la stima vecchia viene presentata come «il prossimo pezzo» detto ieri",
       "classe": "umana",
       "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
       "auto_chiudibile": false
