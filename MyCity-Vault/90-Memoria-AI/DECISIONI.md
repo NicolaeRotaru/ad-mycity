@@ -2313,3 +2313,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** sito, mycity#417 unita alle 17:07, tutta verde. Memoria, #1195 unita alle 17:14, #1194 e #1196 dopo il loro CI verde. La #1149, la campagna dei difetti della macchina, unita a metà: entrano R04 e R05.
 - **Le riparazioni:** sulle tre PR della memoria il controllo di leggibilità era rosso per frasi lunghe: spezzate, nessun fatto cambiato. Sulla #1196 la coda delle azioni superava i 200.000 caratteri che il controllo legge: la card 289, già fatta alle 17:00, ora sta nell'archivio. Sulla #1149 tre prove rosse: il segnale dei carrelli tagliati al tetto è registrato come interruttore, e sono applicate due modifiche alle prove già collaudate dalla campagna.
 - **Colore:** 🔴 l'unione del sito va in produzione; la firma è la frase di Nicola qui sopra.
+
+## 2026-12-03 20:42 — Chiusura della ricerca completa del 2/12: il registro accetta i ricontrolli su voci già chiuse, e due voci diventano riservate (🟡, firmato da Nicola)
+- **Chi e quando:** Nicola, all'AD nella chat `…YcMyL3jW`, verso le 20:42 del 3/12. Lo mette in pratica la regia sesta.
+- **Il problema:** il passo che scrive il registro era rosso per due voci ricontrollate da S01 la sera del 2/12. Nella notte due riparazioni le avevano chiuse: mycity#405 e mycity#411.
+- **Strada A:** il programma della radiografia cambia. Un ricontrollo su una voce già chiusa diventa una nota sulla voce, e la voce resta chiusa. La regola ha una prova e due mutazioni che la fanno diventare rossa. La collaudano due agenti che non l'hanno scritta.
+- **Riservate nel registro:** «Le foto dei resi restano pubbliche…» e «Un buono regalo valido non si riesce a riscattare…». Solo nel registro: la storia e i rami non si riscrivono, come per R319.
+- **Colore:** 🟡 modifica alla macchina e alla memoria, firmata da Nicola.
