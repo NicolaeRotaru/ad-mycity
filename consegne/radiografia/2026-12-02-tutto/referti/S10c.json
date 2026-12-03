@@ -1,20 +1,146 @@
 {
   "sessione": "S10c",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 17:17",
+  "aggiornato": "2026-12-03 17:31",
   "finita": false,
-  "lotti": [],
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "lib/installabile.ts",
+      "lib/media/foto-del-negozio.ts",
+      "lib/preload-foto.ts",
+      "lib/site-branding.ts",
+      "lib/store-customization.ts",
+      "lib/store-site.ts",
+      "lib/ui/altezza-barra-azioni.ts",
+      "lib/ui/barra-in-fondo.ts",
+      "lib/ui/freno-doppio-tocco.ts",
+      "lib/ui/schede-in-fondo.ts",
+      "lib/zod-i18n.ts",
+      "messages/it.json",
+      "public/manifest.json",
+      "public/offline.html"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "public/sw.js",
+        "righe": "7-24"
+      },
+      {
+        "file": "public/sw.js",
+        "righe": "143-143"
+      },
+      {
+        "file": "public/sw.js",
+        "righe": "191-240"
+      },
+      {
+        "file": "public/sw.js",
+        "righe": "265-284"
+      },
+      {
+        "file": "public/sw.js",
+        "righe": "326-326"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "messages/it.json",
+        "comando": "node scratchpad/L01/chiavi.mjs marketplace (confronto chiavi it/en)",
+        "esito": "135 chiavi su 135 uguali; l'unico segnaposto diverso (search.countLine) è un falso positivo sul plurale"
+      },
+      {
+        "file": "messages/en.json",
+        "comando": "node scratchpad/L01/chiavi.mjs marketplace (confronto chiavi it/en)",
+        "esito": "135 chiavi su 135 uguali a it.json; non letto a occhio"
+      },
+      {
+        "file": "messages/it.json",
+        "comando": "node scratchpad/L01/chiavi-usate.mjs marketplace (chiavi usate nel codice)",
+        "esito": "158 usi, 0 mancanti, exit 0"
+      },
+      {
+        "file": "lib/store-customization.ts",
+        "comando": "node scratchpad/L01/contrasto.mjs (contrasto degli 8 colori della vetrina e della pagina offline)",
+        "esito": "tutti almeno 4,5 a 1 sul bianco (minimo oliva 4,78); exit 0"
+      },
+      {
+        "file": "public/offline.html",
+        "comando": "node scratchpad/L01/foto-offline.cjs (foto Playwright a 360 e 1280 pixel)",
+        "esito": "centrata, niente scorrimento orizzontale, bottone 107x44 visibile"
+      },
+      {
+        "file": "public/manifest.json",
+        "comando": "python3 lettura dell'intestazione PNG delle tre icone",
+        "esito": "192x192, 512x512, maskable 512x512 con il marchio nella zona sicura"
+      },
+      {
+        "file": "lib/store-site.ts",
+        "comando": "cd scratchpad/L01/deps && node --experimental-strip-types prova-sito-sparisce.ts",
+        "esito": "rosso, exit 1: il sito salvato torna quello di partenza alla rilettura"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "public/sw.js nel dettaglio (cache, notifiche, registrazione)",
+        "perche": "è il perimetro mobile-pwa della sessione S10"
+      },
+      {
+        "cosa": "il contenuto inglese di en.json letto a occhio",
+        "perche": "il sito forza sempre l'italiano: oggi nessun utente lo vede"
+      },
+      {
+        "cosa": "le barre in fondo (cassa, carrello, prodotto) fotografate su un telefono",
+        "perche": "il sito intero non si avvia senza Supabase; posizioni calcolate dalle formule di barra-in-fondo.ts e globals.css"
+      },
+      {
+        "cosa": "la vetrina del negozio col tema scuro fotografata",
+        "perche": "solo calcolo del contrasto; i casi bassi trovati sono minori, che questa radiografia non scrive"
+      }
+    ]
   },
-  "difetti": [],
+  "difetti": [
+    {
+      "id": "S10c-001",
+      "trovato_da": "L01",
+      "dimensione": "stati-ui",
+      "titolo": "Il negoziante legge «Sito salvato!» ma il sito del suo negozio torna quello di partenza: spariscono pagine, menu e tema",
+      "severita": "grave",
+      "file": "lib/store-site.ts:371-377 · lib/store-site.ts:150-154 · app/api/seller/site/route.ts:24-35 · app/api/seller/site/route.ts:47-59 · components/seller/site/SectionConfigForm.tsx:154-166 · components/seller/site/SiteEditor.tsx:58 · components/seller/site/SiteEditor.tsx:96-103 · components/store-sections/useStorePageData.ts:118 · app/store/[id]/[slug]/layout.tsx:47-49",
+      "descrizione": "Il browser controlla il blocco «Testo» solo com'è scritto (SiteEditor.tsx:96-103). Il server fa lo stesso controllo, poi lo pulisce con sanitizeRichText (route.ts:52) e lo salva senza ricontrollarlo (route.ts:54-59). Nella pulizia ogni spazio non separabile (U+00A0, frequente nel copia-incolla da documenti e pagine web) diventa «&nbsp;», cinque caratteri in più: un testo accettato a 3.935 caratteri si salva a 4.130, sopra il tetto di 4.000. Alla rilettura normalizeSite (store-site.ts:371-377) controlla il sito in blocco e, per una sola sezione fuori regola, restituisce il sito di partenza: le pagine aggiunte vanno in «non trovata» (layout [slug]:47-49), il menu si spegne, il tema torna «classico». Il contatore del campo (SectionConfigForm.tsx:154-166) segna 4.130 su 4.000 ma il pulsante Salva non è bloccato e compare «Sito salvato!». Ricaricando, l'editor parte da normalizeSite (SiteEditor.tsx:58) e mostra la vetrina di partenza: il primo Salva la scrive nel database e il sito vero è perso.",
+      "impatto": "Un forno incolla da un documento una pagina «Chi siamo» di circa 3.900 caratteri e la mette nel menu. Legge «Sito salvato!». I clienti che arrivano dal QR o da WhatsApp su /store/<id>/chi-siamo trovano «Pagina del negozio non trovata», e la vetrina perde menu e tema. Il negoziante riapre l'editor, trova tutto azzerato e, se salva, perde il lavoro per sempre. Serve un testo lungo vicino al tetto con spazi non separabili, ma il danno è totale e silenzioso.",
+      "fix": "Nella rotta PUT ricontrollare con storeSiteSchema dopo sanitizeSite e rispondere 400 col nome del blocco se non passa; bloccare Salva nel browser quando un campo supera il tetto. Rendere normalizeSite tollerante come normalizeHomeSite: scartare solo la sezione non valida, tenere pagine, menu e tema, e lasciare un avviso nel log.",
+      "causa_radice": "Il controllo in scrittura e quello in lettura non sono simmetrici: il server trasforma il testo dopo averlo validato e non lo rivalida, e la lettura butta via tutto il sito per un solo campo. La stessa classe è già stata chiusa per la home e per la personalizzazione della vetrina, ma non per il sito del negozio.",
+      "prova": "cd /tmp/claude-0/s/760862425277/scratchpad/L01/deps && node --experimental-strip-types prova-sito-sparisce.ts; echo exit=$? (copie di lib/store-site.ts, lib/sanitize-html.ts e aCapoInHtml di SectionConfigForm.tsx:86-94 al commit della scheda; zod 3.25.76, isomorphic-dompurify 2.25.0, dompurify 3.4.17 come nel package-lock del sito)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "grezzo 3.935 caratteri, lo schema accetta; salvato dopo la pulizia 4.130 (tetto 4.000); riletto: 1 pagina, tema classico, menu spento, pagina chi-siamo assente; ROSSO, exit=1",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
   "scartati": [],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 0,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
