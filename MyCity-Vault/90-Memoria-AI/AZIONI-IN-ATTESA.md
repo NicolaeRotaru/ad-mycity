@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-02 20:52** — Automatico: **96 aperte · 129 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-03 00:36** — Automatico: **98 aperte · 133 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -30,6 +30,76 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 <!-- radiografia-totale-sito-3-9 -->
 
 <!-- fasce-nuove-della-cassa -->
+
+### 🔴 #289 — Carica 25 dollari sull'AI Gateway per fare i video veri dei reel · ⏳ accodata 2026-12-02 21:45 · @ai-video
+
+**Aggiornamento 2026-12-02 22:50:** Nicola carica i 25 € verso martedì 8/12. Nel frattempo c'è la strada gratuita a mano: il kit con le 9 foto dei reel eroe e la frase da incollare in un'app video AI dal telefono (https://claude.ai/artifact/GX5SHk2Wijr3NksGRmRbpx). Le clip tornano in una cartella Drive, con il nome scritto nel kit.
+
+**In parole semplici.** Hai chiesto video veri, perché sono quelli che diventano virali. Vercel fa partire i video AI solo con almeno 10 dollari caricati: col credito gratuito rifiuta. Una clip di 5 secondi costa da 10 a 25 centesimi, secondo il modello e la risoluzione. Esempi di clip: mani che chiudono i tortelli, il pane che esce dal forno, la saracinesca che si alza nella nebbia.
+Esempio: con 25 dollari caricati se ne possono spendere 15 in video (circa 60-90 clip, cioè 2 reel eroe a settimana per marchio per tutto il mese). Gli altri 10 restano come fondo minimo che Vercel chiede, e poi servono per le foto.
+
+**Cosa cambia per te.** I reel eroe passano da foto in movimento a video veri, con voce narrante e musica vera. Le clip partono dalle nostre foto, così lo stile resta lo stesso.
+
+**Cosa devi fare tu.** Su vercel.com, team «nicolaerotaru's projects», scheda AI Gateway, pulsante per comprare crediti («Buy credits» o «Top up»): 25 dollari. Poi scrivimi «ok 289». Se preferisci partire più piccolo, con 12 dollari se ne spendono solo 2 in video, circa 10 clip.
+
+**Cosa non ho verificato.** La qualità delle clip non l'ho vista: ne faccio una di prova prima delle altre. La voce narrante non l'ho ascoltata, da qui non sento l'audio.
+
+Cosa cambia: i reel eroe di MyCity e SDG diventano video veri da 9-22 secondi, il formato che l'algoritmo spinge di più verso chi non ci segue.
+Se va bene: faccio una clip di prova, la guardo, poi genero le clip dei reel eroe della prima e della seconda settimana e le rimonto.
+
+Dettagli: modelli provati il 2/12, tutti fermi su «Video generation requires a minimum balance of $10»: Seedance 1.0 Pro Fast (0,02 $/s a 720p), Veo 3.1 Lite (0,03-0,05 $/s), Kling 2.5 Turbo (0,042 $/s), Wan 2.6 Flash, Grok Imagine, MiniMax H3.
+
+---
+
+### 🔴 #288 — Guarda la prima settimana dei social e dimmi cosa può uscire · ⏳ accodata 2026-12-02 20:10 · @content-social
+
+**Aggiornamento 2026-12-03 00:25:** tre pezzi di SDG del 5 dicembre erano montati coi prezzi vecchi (300, 600 e 900 euro). Sono il carosello «Quanto costa…» e due storie, il quiz e «Il primo mese a metà». Il calendario adesso dice i prezzi nuovi: 100, 200 e 300 euro, e il primo mese 50, 100 e 150. I file già montati invece vanno rifatti prima di uscire. I due pezzi del 15 dicembre non sono ancora montati: nasceranno già coi prezzi nuovi.
+
+**In parole semplici.** La prima settimana dei social di MyCity e di SDG è montata: dal 3 al 9 dicembre, un contenuto nel feed e tre storie al giorno per ogni marchio. Sono 56 pezzi: 14 nel feed e 42 storie. Ogni pezzo ha il suo file con la didascalia per Instagram e Facebook, il testo per TikTok e gli hashtag.
+Esempio: giovedì 3 dicembre alle 18:30 MyCity apre col reel «Una città resta accesa a turno».
+
+**Cosa cambia per te.** Niente è uscito. Esce solo quello che approvi, e solo dopo che i profili esistono (card #285).
+
+**Cosa devi fare tu.** Guardare i pezzi e rispondere «ok 288», oppure dirmi la data dei pezzi da cambiare. Per gli adesivi delle storie (sondaggi, quiz, link) nel file di ogni storia c'è scritto quale mettere dall'app.
+
+**Cosa non ho verificato.** La musica non l'ho ascoltata: da qui non sento l'audio, ho misurato solo il volume. Le foto sono fatte con l'AI e portano la scritta «Foto creata con l'AI»: all'uscita va accesa anche l'etichetta della piattaforma. Il collaudo indipendente ha fermato 10 pezzi su 56, e sono stati corretti tutti (`consegne/social/collaudo-settimana-1.md`). Resta una sola scelta tua: cosa include ogni abbonamento di SDG, nel carosello del 5 dicembre. Finché non lo confermi, il testo resta senza quantità.
+
+Cosa cambia: dal 3 dicembre MyCity e SDG pubblicano ogni giorno un reel o un carosello e tre storie, su Instagram, Facebook e TikTok, senza spendere in pubblicità.
+Se va bene: preparo la seconda settimana (10-16 dicembre) con le foto realistiche, se la chiave c'è.
+
+Dettagli: file in `creativi/studio-social/output/<marchio>/<giorno>/<id>/` (non nel deposito: sono video pesanti), calendari `consegne/social/mycity|sdg/calendario-30-giorni.json`, strategia `consegne/social/STRATEGIA-SOCIAL.md`.
+
+---
+
+### 🔴 #287 — Chiedi a Pane Quotidiano se possiamo presentarlo sui social · ⏳ accodata 2026-12-02 20:10 · @content-social
+
+**In parole semplici.** Tre contenuti di MyCity nominano Pane Quotidiano, l'unico negozio vero. Sono il benvenuto del 10 dicembre e due prodotti della settimana: il kefir di capra il 17 e il pesto bio il 28. Usano solo il nome, l'indirizzo e le pagine del negozio su MyCity, senza prezzi e senza persone. Prima di nominarlo serve il suo sì.
+
+**Cosa cambia per te.** Se dice sì, il video può uscire anche sul suo profilo come post in collaborazione, e lo vedono i suoi clienti.
+
+**Cosa devi fare tu.** Mandargli il messaggio già scritto, a voce o su WhatsApp: `consegne/social/mycity/messaggio-pane-quotidiano.md`. Poi dirmi cosa ha risposto.
+
+**Cosa non ho verificato.** Se Pane Quotidiano ha un profilo Instagram o Facebook suo.
+
+Cosa cambia: il primo negozio di MyCity diventa il volto dei social, e il suo pubblico scopre MyCity.
+Se va bene: segno il sì con data e ora; se dice no o non risponde entro il 9 dicembre, cambio i tre pezzi con pezzi senza nome.
+
+---
+
+### 🔴 #285 — Apri i profili social di MyCity e di SDG · ⏳ accodata 2026-12-02 20:10 · @marketing
+
+**In parole semplici.** Per pubblicare servono sei profili: Instagram, Facebook e TikTok per MyCity, e gli stessi per SDG. Non so se qualcuno esiste già. Per MyCity ho proposto `@mycity.piacenza`.
+
+**Cosa cambia per te.** Con i profili aperti si comincia il 3 dicembre, o il giorno dopo che li apri. I calendari slittano da soli.
+
+**Cosa devi fare tu.** Aprire i profili come «account aziendale» e pubblico, con «Piacenza» nel nome e nella bio. Su Instagram e Facebook collega le pagine a Meta Business Suite, così un solo caricamento esce su tutti e due. Poi dimmi i nomi scelti, così li scrivo nei contenuti e nel sito di SDG.
+
+**Cosa non ho verificato.** Se i nomi sono liberi.
+
+Cosa cambia: MyCity e SDG hanno una casa sui social e possono pubblicare ogni giorno.
+Se va bene: aggiorno i nomi nei file, e quando le pagine sono collegate a Meta propongo di farle pubblicare dal flusso che già pubblica per i clienti.
+
+---
 
 ### 🔴 #284 — Crea la chiave anti-robot vera di Cloudflare e mettila su Vercel · ⏳ accodata 2026-12-02 21:06 · @ad
 
@@ -175,73 +245,6 @@ Se va bene: riguardo se i flussi di lavoro e Vercel funzionano ancora coi reposi
 - **Colore:** 🔴. Quello che è già stato letto non torna indietro. Si toccano le impostazioni dei tuoi account.
 - **Reparto:** security
 - **Dettagli tecnici:** visibilità letta il 27/11 alle 18:35: mycity public, ad-mycity public, N8N public, SDG private. Collaudo: `memoria-squadra/security.md`, riga del 27/11. Alternativa più lunga: tenere i JSON del lavoro consegnato in una tabella Supabase con RLS invece che nel codice. La riscrittura della storia dei rami non basta, perché l'analisi è anche in ad-mycity, `consegne/sdg-premium/`.
-
----
-
-### 🔴 #273 — Decidi se Grida Caffè e Caffè di Piacenza restano a 500 euro al mese · ⏳ accodata 2026-11-27 18:40 · @finanza
-
-**Stato:** ✅ CHIUSA il 2026-12-02 00:35, superata dalla #280: i prezzi sono scesi a 100, 200 e 300 euro, e la domanda adesso è se i Business già venduti scendono a 200.
-
-**In parole semplici.** Oggi pomeriggio due attività hanno attivato il Business in contanti: Grida Caffè alle 16:24 e Caffè di Piacenza alle 16:45. Tutte e due a 500 euro al mese, il prezzo di allora. Alle 17:10 hai portato il Business a 600 euro.
-
-**Cosa cambia per te.** Se restano a 500, rispetti il prezzo con cui le hai vendute: è la scelta più pulita col cliente. Se passano a 600, vanno avvisate prima del rinnovo.
-
-**Cosa devi fare tu.** Scrivermi una delle due. «Restano a 500»: il consiglio. Oppure «passano a 600 dal [mese]».
-
-**Cosa non ho verificato.** Non so cosa è stato detto ai due titolari a voce. Nel database non ho cambiato niente: è in sola lettura.
-
-Cosa cambia: si decide quanto pagano dal secondo mese i primi due abbonamenti in contanti.
-Se va bene: lo scrivo nel registro dei fatti, così rapporto e preventivo dicono il prezzo giusto per loro.
-
-- **Colore:** 🔴 (prezzi a clienti veri)
-- **Reparto:** finanza
-- **Dettagli tecnici:** tabella `abbonamenti_servizi`, letta in sola lettura il 27/11 alle 18:30: 2 righe, fascia business, `canone_centesimi` 50000, origine contanti, stato active, create alle 15:24 e 15:45 UTC. La migrazione 999d non le tocca.
-
----
-
-### 🔴 #272 — Ripubblica il flusso n8n 19 coi prezzi nuovi · ⏳ accodata 2026-11-27 18:20 · @builder-automazioni
-
-**Stato:** ✅ CHIUSA il 2026-12-02 00:35, superata dalla #279: i prezzi sono cambiati di nuovo (100, 200 e 300 euro), il codice dei due flussi è nella N8N#48. Il 16 è acceso dal 28/11 alle 02:00 e dice ancora 300, 600 e 900 €.
-
-**In parole semplici.** Due flussi di n8n scrivono ancora i prezzi vecchi. Il 19 prepara le bozze degli abbonamenti che ti arrivano su Telegram. Il 16 dice alla ricerca delle attività da visitare quanto costano gli abbonamenti.
-Per esempio: oggi la bozza Business direbbe «500 € al mese, primo mese 250 €», invece di 600 e 300.
-
-**Cosa cambia per te.** Le bozze e le schede delle attività da visitare dicono 300, 600 e 900 euro, come il sito.
-
-**Cosa devi fare tu.** Unire la richiesta di unione del repo N8N sul ramo `ccr-3e25a9cc-8rdzdt`, poi scrivere «ok 272». Ripubblico io i due flussi, oppure la sessione dei flussi se è aperta.
-
-**Cosa non ho verificato.** I flussi vivi non li ho toccati. Le prove del codice sono verdi: 11 su 11 per il 19, 24 su 24 per il 16.
-
-Cosa cambia: le bozze degli abbonamenti su Telegram e la ricerca delle attività usano i prezzi nuovi.
-Se va bene: la prossima bozza che ti arriva dice 600 euro per il Business.
-
-- **Colore:** 🔴 (cambia due flussi vivi che parlano di prezzi)
-- **Reparto:** builder-automazioni
-- **Dettagli tecnici:** repo NicolaeRotaru/N8N, commit 7deaba8.
-  - `flussi/19-bozze-abbonamenti/codice/prepara-bozze.js`: prezzoMese 60000 e 90000. I testi dell'analisi sono allineati al sito.
-  - `flussi/16-attivita-da-visitare/costruisci.mjs`: il LISTINO.
-  - La prova 8 del 19 confronta il listino col sito MyCity. È verde solo col ramo mycity dei prezzi nuovi.
-
----
-
-### 🔴 #271 — Metti in vetrina i prezzi nuovi dei tre abbonamenti di SDG · ⏳ accodata 2026-11-27 18:20 · @ad
-
-**Stato:** ✅ FATTO prima del 2026-12-02: letta in sola lettura verso le 00:15, la vetrina di SDG dice 300, 600 e 900 euro, quindi la 999d è stata applicata. I prezzi nuovi (100, 200 e 300) li porta la 999zj: card #279.
-
-**In parole semplici.** Nella vetrina di SDG su MyCity i tre abbonamenti sono prodotti, coi prezzi scritti nel database. Oggi lì c'è ancora «Abbonamento Business — 500 € al mese». La modifica 999d li riscrive a 300, 600 e 900 euro, con le descrizioni del listino.
-
-**Cosa cambia per te.** Chi guarda la vetrina di SDG vede gli stessi prezzi del preventivo e del sito SDG.
-
-**Cosa devi fare tu.** Prima unire la richiesta di unione di mycity sul ramo `ccr-3e25a9cc-8rdzdt`. Poi lanciare «Migrazioni a mano» con 999d, oppure scrivermi «ok 271» e la lancio io. La 999b e la 999c sono di altre due sessioni: vanno prima, ma questa non dipende da loro.
-
-**Cosa non ho verificato.** Sul database vero non è mai girata. Il collaudo l'ha fatta girare tre volte su una copia ricostruita da tutte le migrazioni: tocca solo i tre prodotti di SDG. Da sapere: cambiare il prezzo fa partire una notifica «prezzo abbassato» a chi ha il Premium nei preferiti. Oggi alle 18:30 erano 0, e prima di applicarla li riconto.
-
-Cosa cambia: i tre prodotti di SDG in vetrina passano a 300, 600 e 900 euro al mese.
-Se va bene: controllo in sola lettura che i tre prezzi siano cambiati e te lo scrivo.
-
-- **Colore:** 🔴 (scrittura sul database vero, prezzi)
-- **Reparto:** ad
-- **Dettagli tecnici:** `migrations/999d_i_tre_abbonamenti_di_sdg_costano_300_600_900.sql`. UPDATE solo sui prodotti `11111111-1111-1111-1111-5d90000001{01,02,03}`; si può rieseguire. Il nome 999d viene dopo la 999 nell'ordine `LC_ALL=C`, e il campo «ultima» del pulsante accetta tre cifre più una lettera. Letto il 27/11 alle 18:30 in sola lettura: `site_settings.agenzia` vuoto (nessun prezzo che scavalchi il codice), prodotti ancora coi prezzi di prima, 500 e 999 euro per Business e Premium.
 
 ---
 
@@ -2446,5 +2449,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 129.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 133.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.

@@ -1,0 +1,21 @@
+{
+ "modello": "elevenlabs/eleven-v3",
+ "durate": [
+  3.239,
+  3.631,
+  4.754,
+  1.802,
+  2.847,
+  3.553,
+  3.971
+ ],
+ "testi": [
+  "Hai alzato la serranda. Su Google è ancora giù.",
+  "Le luci, la macchina del caffè, il banco.",
+  "Intanto qualcuno ti cerca. Legge: chiuso.",
+  "Perché gli orari sono quelli vecchi.",
+  "Tu sei aperto. Per lui, no.",
+  "Salvalo. Controlla orari, feste e telefono.",
+  "Oppure scrivici DIAGNOSI: lo controlliamo noi."
+ ]
+}

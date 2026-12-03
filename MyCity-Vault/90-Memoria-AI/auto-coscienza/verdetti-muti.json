@@ -1,10 +1,10 @@
 {
   "_cosa_e": "📮 Quante volte ho consegnato un lavoro il cui esito non è arrivato dove Nicola legge (AR-474). Il tetto SCENDE e non risale: aggiungerne uno è un errore, portarne via è il lavoro.",
-  "misurato": "2026-12-02 23:09",
+  "misurato": "2026-12-03 01:37",
   "finestra_giorni": 30,
-  "commit_esaminati": 65,
+  "commit_esaminati": 66,
   "esclusi_worker": 0,
-  "consegne": 65,
+  "consegne": 66,
   "mute": 1,
   "tasso": 2,
   "ultime_mute": [
@@ -22,7 +22,7 @@
   ],
   "cabina": {
     "stato_aggiornato": "2026-12-02 21:06",
-    "ultima_consegna": "2026-12-02 21:11",
+    "ultima_consegna": "2026-12-03 00:51",
     "giorni_indietro": 0
   },
   "tetti": {

@@ -1,0 +1,1372 @@
+[
+  {
+    "id": "mc-2026-12-03-virale",
+    "marchio": "mycity",
+    "giorno": "2026-12-03",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "sostituisce": "mc-2026-12-03-feed",
+    "formato_virale": "Storia in tre atti (nostalgia)",
+    "perche_virale": "Commenti: tutti hanno un negozio che non c'è più e vogliono nominarlo; invii in DM a chi se lo ricorda.",
+    "loop": "L'ultima scena torna sulla stessa saracinesca chiusa della prima e chiede «qual è il tuo?»: la frase d'apertura «C'era un negozio…» riparte come risposta.",
+    "commento": "Qual è il negozio di Piacenza che ti manca di più?",
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Il debutto: il negozio che non c'è più, e la città che si riaccende a turno",
+    "gancio": "C'era un negozio che oggi non c'è più.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "voce": "C'era un negozio che oggi non c'è più.",
+        "testo": "C'era un negozio che oggi non c'è più.",
+        "sotto": null,
+        "foto": "mc1203v-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "voce": "Lì ti chiamavano per nome. Sapevano cosa volevi.",
+        "testo": "Lì ti chiamavano per nome.",
+        "sotto": null,
+        "foto": "mc1203v-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Poi, un lunedì, la saracinesca non si è alzata.",
+        "testo": "Poi, un lunedì, non ha più aperto.",
+        "sotto": null,
+        "foto": "mc1203v-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Le città si spengono così. Una vetrina alla volta.",
+        "testo": "Una vetrina alla volta.",
+        "sotto": null,
+        "foto": "mc1203v-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Ma si possono anche riaccendere.",
+        "testo": "Ma si possono riaccendere.",
+        "sotto": null,
+        "foto": "mc1203v-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "A turno. Ogni volta che compri sotto casa.",
+        "testo": "A turno: ogni volta che compri sotto casa.",
+        "sotto": null,
+        "foto": "mc1203v-f",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Qual è il negozio che ti manca? Scrivilo sotto.",
+        "testo": "Qual è il negozio che ti manca?",
+        "sotto": "scrivilo nei commenti",
+        "foto": "mc1203v-a",
+        "stile": "domanda"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1203v-a",
+        "formato": "9:16",
+        "prompt": "Closed metal roller shutter of a small old shop under a stone arcade at dusk in a generic northern Italian town, faded green paint, one warm streetlight, light mist, 35mm f/2, melancholic mood, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1203v-b",
+        "formato": "9:16",
+        "prompt": "Close-up of an elderly shopkeeper's hands wrapping a small package in brown paper on a worn wooden counter, seen from above, warm tungsten light, 50mm f/1.8, soft film grain, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1203v-c",
+        "formato": "9:16",
+        "prompt": "Empty shop window with dust on the glass and a blank sheet of paper taped inside, bare shelves behind, grey winter afternoon light, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1203v-d",
+        "formato": "9:16",
+        "prompt": "Night street of a generic Emilian town: a row of warmly lit shop windows with one dark empty window in the middle, wet cobblestones, light fog, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1203v-e",
+        "formato": "9:16",
+        "prompt": "Roller shutter half raised at dawn revealing warm golden light inside a small food shop, blue hour outside, breath of steam in cold air, 35mm f/2, seen from the street, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1203v-f",
+        "formato": "9:16",
+        "prompt": "Hands passing a brown paper bag across a wooden shop counter, one hand giving and one receiving, warm light, 50mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "video_ai": [
+      {
+        "id": "mc1203v-a",
+        "prompt": "Slow push-in on a closed roller shutter at dusk, light mist drifting under the arcade, streetlight flickering softly, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1203v-b",
+        "prompt": "Close-up, old hands folding brown paper around a small package and tying a string, slow motion, warm light, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1203v-c",
+        "prompt": "Very slow dolly towards a dusty empty shop window, a blank paper sheet trembling slightly in a draft, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1203v-d",
+        "prompt": "Slow lateral dolly along a row of lit shop windows at night, one window dark, fog drifting over wet cobblestones, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1203v-e",
+        "prompt": "Roller shutter rising slowly at dawn, warm light spilling onto the wet street, steam in the cold air, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1203v-f",
+        "prompt": "Hands passing a paper bag across a wooden counter, gentle handoff, shallow depth of field, 5 seconds, photorealistic, no text, no faces"
+      }
+    ],
+    "musica": {
+      "umore": "calmo",
+      "bpm": 76
+    },
+    "didascalia": "C'era un negozio che oggi non c'è più. Ognuno di noi, a Piacenza, ne ha uno: quello dove ti chiamavano per nome.\n\nLe città si spengono una vetrina alla volta. E si riaccendono allo stesso modo: a turno, ogni volta che compri da chi sta sotto casa. Per questo nasce MyCity, la spesa dai negozi di Piacenza, da ordinare online.\n\nQual è il negozio che ti manca di più? Scrivilo qui sotto.",
+    "testo_tiktok": "Qual è il negozio di Piacenza che ti manca di più? Le città si spengono una vetrina alla volta e si riaccendono a turno. MyCity: la spesa dai negozi di Piacenza.",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza",
+      "#negozidiquartiere"
+    ],
+    "cta": "Scrivi nei commenti il negozio che ti manca.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-03-virale",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-03-virale",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Nei commenti arriveranno nomi di negozi chiusi veri: rispondere con garbo, mai commentare perché hanno chiuso",
+      "Sostituisce il debutto del 3/12, che il collaudo dava come non pronto (schermata del sito rovinata): se il motore non monta la voce entro domani, esce il vecchio corretto e questo slitta",
+      "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-06-virale",
+    "marchio": "mycity",
+    "giorno": "2026-12-06",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "sostituisce": "mc-2026-12-06-feed",
+    "formato_virale": "La domanda che divide (identità locale)",
+    "perche_virale": "Commenti a valanga (si risponde con una parola, zero fatica) e invii in DM a chi la pensa al contrario.",
+    "loop": "L'ultima scena ripete la domanda del gancio «Emilia o Lombardia?» sulla stessa pianura della scena 2: chi rivede riconta gli argomenti.",
+    "commento": "Emilia o Lombardia? Una parola sola.",
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "Emilia o Lombardia? La domanda che a Piacenza divide le famiglie",
+    "gancio": "A Piacenza questa domanda divide le famiglie.",
+    "scene": [
+      {
+        "durata": 3,
+        "voce": "A Piacenza, questa domanda divide le famiglie.",
+        "testo": "A Piacenza questa domanda divide le famiglie.",
+        "sotto": null,
+        "foto": "mc1206v-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2,
+        "voce": "Siamo Emilia… o Lombardia?",
+        "testo": "Emilia o Lombardia?",
+        "sotto": null,
+        "foto": "mc1206v-b",
+        "stile": "domanda"
+      },
+      {
+        "durata": 3,
+        "voce": "Emilia: qui comincia, o finisce, la Via Emilia.",
+        "testo": "Emilia: qui comincia (o finisce) la Via Emilia.",
+        "sotto": null,
+        "foto": "mc1206v-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Lombardia: attraversi il Po e sei già di là.",
+        "testo": "Lombardia: passi il Po e sei di là.",
+        "sotto": null,
+        "foto": "mc1206v-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Emilia: i tortelli con la coda.",
+        "testo": "Emilia: i tortelli con la coda.",
+        "sotto": null,
+        "foto": "mc1206v-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Lombardia: la nebbia è la stessa di Lodi.",
+        "testo": "Lombardia: la nebbia è quella di Lodi.",
+        "sotto": null,
+        "foto": "mc1206v-f",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Risposta giusta? Piacenza. E basta.",
+        "testo": "Risposta giusta: Piacenza. E basta.",
+        "sotto": null,
+        "foto": "mc1206v-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "E tu? Una parola, qui sotto.",
+        "testo": "Emilia o Lombardia?",
+        "sotto": "una parola nei commenti",
+        "foto": "mc1206v-b",
+        "stile": "domanda"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1206v-a",
+        "formato": "9:16",
+        "prompt": "Sunday family lunch table seen from behind the chairs, hands passing a steaming bowl, checked tablecloth, bread basket, warm window light, 35mm f/2, only hands and backs, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1206v-b",
+        "formato": "9:16",
+        "prompt": "Aerial view of a wide misty river plain at dawn in northern Italy, rows of poplars, fields, a large river curving through fog, soft pastel light, drone shot, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1206v-c",
+        "formato": "9:16",
+        "prompt": "An ancient Roman-style straight stone road crossing flat countryside fields in winter, cypress-free, low sun, frost on the grass, 24mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1206v-d",
+        "formato": "9:16",
+        "prompt": "A long generic steel truss bridge over a wide river disappearing into thick fog, early morning, muted colors, 35mm, not a recognizable real bridge, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1206v-e",
+        "formato": "9:16",
+        "prompt": "Close-up of hands closing fresh green ricotta tortelli with a braided tail on a floured wooden board, flour dust, warm kitchen light, 50mm macro, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1206v-f",
+        "formato": "9:16",
+        "prompt": "Thick winter fog over flat fields and a lonely country road with leafless trees, grey soft light, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "video_ai": [
+      {
+        "id": "mc1206v-a",
+        "prompt": "Hands passing a steaming bowl across a family table, steam curling up, slow motion, warm Sunday light, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1206v-b",
+        "prompt": "Slow aerial drift over a misty river plain at dawn, poplars emerging from the fog, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1206v-c",
+        "prompt": "Low slow tracking shot along an ancient straight stone road through frosty fields, low winter sun, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1206v-d",
+        "prompt": "Slow push-in on a steel bridge vanishing into thick fog over a wide river, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1206v-e",
+        "prompt": "Macro close-up, fingers pinching and braiding the tail of a fresh tortello on a floured board, flour dust in the light, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1206v-f",
+        "prompt": "Static wide shot, thick fog slowly rolling across flat fields and a country road, 5 seconds, photorealistic, no text, no faces"
+      }
+    ],
+    "musica": {
+      "umore": "ironico",
+      "bpm": 104
+    },
+    "didascalia": "A Piacenza c'è una domanda che divide le famiglie: siamo Emilia o Lombardia?\n\nPer l'Emilia: la Via Emilia comincia, o finisce, proprio qui. E i tortelli con la coda.\nPer la Lombardia: passi il Po e sei già di là. E la nebbia è la stessa di Lodi.\n\nRisposta giusta: Piacenza, e basta. Ma tu cosa rispondi? Una parola sola, nei commenti.",
+    "testo_tiktok": "Piacenza: Emilia o Lombardia? La domanda che divide le famiglie piacentine. Rispondi con una parola nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#piacentini",
+      "#vivipiacenza",
+      "#emiliaromagna"
+    ],
+    "cta": "Rispondi con una parola: Emilia o Lombardia.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-06-virale",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-06-virale",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Far rileggere il tono a un piacentino: deve far sorridere, non offendere chi si sente lombardo",
+      "Ponte, pianura e strada sono atmosfere generiche, non il ponte vero sul Po né un tratto vero della Via Emilia",
+      "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-10-virale",
+    "marchio": "mycity",
+    "giorno": "2026-12-10",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "sostituisce": "mc-2026-12-10-feed",
+    "formato_virale": "Indovina + ASMR artigianale",
+    "perche_virale": "Tempo di visione e rivisioni: il gioco «indovina» tiene fino alla risposta e il cucchiaio che affonda è ASMR che si guarda due volte; commenti sì o no sul kefir.",
+    "loop": "L'ultima immagine è di nuovo il cucchiaio nel vasetto della prima scena: chi rivede prova a indovinare in tempo.",
+    "commento": "Kefir di capra: lo proveresti? Sì o no.",
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "visite al sito",
+    "titolo": "Benvenuto su MyCity, Pane Quotidiano: indovina cosa c'è nel vasetto",
+    "gancio": "Indovina cos'è. Hai 3 secondi.",
+    "scene": [
+      {
+        "durata": 3,
+        "voce": "Indovina cos'è. Hai tre secondi.",
+        "testo": "Indovina cos'è.",
+        "sotto": "hai 3 secondi",
+        "foto": "mc1210v-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Hummus di ceci. Biologico, e senza aglio.",
+        "testo": "Hummus di ceci, bio, senza aglio.",
+        "sotto": null,
+        "foto": "mc1210v-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "E questo? Sembra latte. È kefir di capra.",
+        "testo": "Sembra latte. È kefir di capra.",
+        "sotto": null,
+        "foto": "mc1210v-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Il verde lo indovini da solo: pesto bio.",
+        "testo": "Pesto bio.",
+        "sotto": null,
+        "foto": "mc1210v-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 2,
+        "voce": "E per finire, un budino.",
+        "testo": "E un budino.",
+        "sotto": null,
+        "foto": "mc1210v-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Da Pane Quotidiano, Via Calzolai 25.",
+        "testo": "Pane Quotidiano, Via Calzolai 25.",
+        "sotto": null,
+        "foto": "mc1210v-f",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Bio dal 1976. E adesso lo ordini da casa.",
+        "testo": "Bio dal 1976. Ora su MyCity.",
+        "sotto": "ritiro gratis o consegna 3 €",
+        "foto": "mc1210v-g",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Kefir di capra: lo proveresti? Sì o no.",
+        "testo": "Kefir di capra: lo proveresti?",
+        "sotto": "sì o no nei commenti",
+        "foto": "mc1210v-a",
+        "stile": "domanda"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1210v-a",
+        "formato": "9:16",
+        "prompt": "Extreme macro of a wooden spoon sinking into a thick creamy beige spread in an unlabeled glass jar, soft side window light, dark linen background, 100mm macro, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1210v-b",
+        "formato": "9:16",
+        "prompt": "Top view of a bowl of hummus with a swirl of olive oil, whole chickpeas and paprika, rustic ceramic bowl on a wooden table, natural light, 50mm, only food, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1210v-c",
+        "formato": "9:16",
+        "prompt": "Close-up of a thick white fermented milk drink being poured from an unlabeled glass bottle into a small glass, creamy texture, soft daylight, 85mm, only hands and glass, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1210v-d",
+        "formato": "9:16",
+        "prompt": "Close-up of a spoon lifting bright green basil pesto from an unlabeled glass jar, fresh basil leaves and pine nuts around, natural light, 85mm macro, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1210v-e",
+        "formato": "9:16",
+        "prompt": "Close-up of a small glass cup of creamy pudding with a spoon breaking the surface, soft warm light, linen napkin, 85mm macro, no brand, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1210v-f",
+        "formato": "9:16",
+        "prompt": "Evening view of a small organic food shop in a generic quiet Italian street, warm light from the glass door, wooden shelves with jars inside, brick facade, no readable sign, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1210v-g",
+        "formato": "9:16",
+        "prompt": "Hands receiving a brown paper bag of groceries at a home doorway in the evening, warm hallway light behind, 35mm f/1.8, only hands and bag, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "video_ai": [
+      {
+        "id": "mc1210v-a",
+        "prompt": "Extreme macro, a wooden spoon slowly sinking into a thick creamy spread in a glass jar, ASMR slow motion, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1210v-b",
+        "prompt": "Top-down close-up, olive oil being drizzled in a swirl over a bowl of hummus, slow motion, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1210v-c",
+        "prompt": "Close-up slow motion pour of a thick white drink into a glass, creamy ripples, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1210v-d",
+        "prompt": "Macro, a spoon lifting glossy green pesto from a jar, a basil leaf falling beside it, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1210v-e",
+        "prompt": "Macro, a spoon breaking the smooth surface of a creamy pudding, slow motion, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1210v-f",
+        "prompt": "Slow push-in towards a warmly lit small shop door on a quiet evening street, light mist, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1210v-g",
+        "prompt": "Hands receiving a paper bag at a doorway, warm hallway light, gentle handheld movement, 5 seconds, photorealistic, no text, no faces"
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 92
+    },
+    "didascalia": "Indovina cos'è, prima della risposta.\n\nHummus di ceci biologico senza aglio, kefir di latte di capra biologico, Pesto Genovese Bio e un budino: li trovi da Pane Quotidiano, in Via Calzolai 25 a Piacenza, alimenti bio e dietetici dal 1976.\n\nOra li ordini su MyCity: ritiro in negozio gratis, oppure te li portano con 3 € per tutto il carrello, nella fascia che scegli tu. Paghi in contanti alla consegna.\n\nE tu, il kefir di capra lo proveresti? Sì o no, qui sotto. Il link è in bio.",
+    "testo_tiktok": "Indovina cos'è: hummus, kefir di capra, pesto bio. Pane Quotidiano, Via Calzolai 25 a Piacenza, bio dal 1976. Ora su MyCity: spesa a domicilio a Piacenza o ritiro gratis.",
+    "hashtag": [
+      "#piacenza",
+      "#bio",
+      "#vivipiacenza",
+      "#spesaadomicilio"
+    ],
+    "cta": "Ordina dal link in bio.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-10-virale",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-10-virale",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "OK del titolare di Pane Quotidiano a nome, indirizzo e post collaborativo (resta il vincolo del pezzo che sostituisce)",
+      "Prodotti visti sulle schermate del sito al 2/12 (kefir, hummus, pesto, budino): ricontrollare il giorno prima che siano ancora ordinabili",
+      "Vasetti AI senza etichetta, non i prodotti veri: meglio mettere nelle scene 2-5 le foto vere dalla pagina del negozio appena il motore le prende a schermo singolo",
+      "Niente prezzi dei prodotti in grafica",
+      "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-12-virale",
+    "marchio": "mycity",
+    "giorno": "2026-12-12",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "sostituisce": "mc-2026-12-12-feed",
+    "formato_virale": "Il conto alla rovescia della notte (storia in tre atti)",
+    "perche_virale": "Invii in DM tra fratelli, cugini e genitori («ti ricordi?») proprio la sera giusta, e commenti di ricordi: è il rito più personale di dicembre.",
+    "loop": "Si chiude sulla stessa cameretta al buio della prima scena: «tu cosa lasciavi?» riporta a «stanotte nessun bambino dorme».",
+    "commento": "Tu cosa lasciavi a Santa Lucia?",
+    "pilastro": "Stagione e comunità",
+    "obiettivo": "condivisioni",
+    "titolo": "Santa Lucia: stanotte, a Piacenza, nessun bambino dorme davvero",
+    "gancio": "Stanotte, a Piacenza, nessun bambino dorme davvero.",
+    "scene": [
+      {
+        "durata": 3,
+        "voce": "Stanotte, a Piacenza, nessun bambino dorme davvero.",
+        "testo": "Stanotte, a Piacenza, nessun bambino dorme davvero.",
+        "sotto": null,
+        "foto": "mc1212v-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Ore 20: la letterina, in stampatello.",
+        "testo": "Ore 20: la letterina.",
+        "sotto": null,
+        "foto": "mc1212v-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Ore 21: qualcosa per l'asinello.",
+        "testo": "Ore 21: qualcosa per l'asinello.",
+        "sotto": null,
+        "foto": "mc1212v-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Ore 22: occhi chiusi. E guai a sbirciare.",
+        "testo": "Ore 22: guai a sbirciare.",
+        "sotto": null,
+        "foto": "mc1212v-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Intanto, fuori, Santa Lucia fa il suo turno.",
+        "testo": "Intanto Santa Lucia fa il suo turno.",
+        "sotto": null,
+        "foto": "mc1212v-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Al mattino: la sorpresa. E il piatto vuoto.",
+        "testo": "Al mattino: la sorpresa.",
+        "sotto": null,
+        "foto": "mc1212v-f",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Tu cosa lasciavi a Santa Lucia? Scrivilo sotto.",
+        "testo": "Tu cosa lasciavi a Santa Lucia?",
+        "sotto": "scrivilo nei commenti",
+        "foto": "mc1212v-a",
+        "stile": "domanda"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1212v-a",
+        "formato": "9:16",
+        "prompt": "A child's bedroom at night seen from the doorway, a small star-shaped nightlight, a teddy bear on a neatly tucked bed, blue moonlight through the window, 35mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1212v-b",
+        "formato": "9:16",
+        "prompt": "A child's handwritten letter on a kitchen table with colored crayons scattered around, the writing blurred and unreadable, warm lamp light, 50mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1212v-c",
+        "formato": "9:16",
+        "prompt": "A small plate with a handful of hay and a carrot on a windowsill at night, frost on the glass, a cup beside it, soft blue light, 50mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1212v-d",
+        "formato": "9:16",
+        "prompt": "A bedroom door left ajar with a warm strip of hallway light on the floor, dark room, quiet night, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1212v-e",
+        "formato": "9:16",
+        "prompt": "Small donkey hoofprints in fresh frost along a quiet cobbled street at night, a warm lantern glow in the distance, Christmas lights in windows, 35mm f/2, no people, no animal visible, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1212v-f",
+        "formato": "9:16",
+        "prompt": "Morning light on a windowsill: an empty plate with crumbs and a few hay strands, wrapped gifts below, soft golden sunrise, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "video_ai": [
+      {
+        "id": "mc1212v-a",
+        "prompt": "Very slow push-in into a dark bedroom lit by a small nightlight, curtains moving slightly, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1212v-b",
+        "prompt": "Close-up, a crayon rolling across a handwritten letter on a kitchen table, warm lamp light, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1212v-c",
+        "prompt": "Slow push-in on a plate of hay and a carrot on a frosty windowsill at night, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1212v-d",
+        "prompt": "Static shot, the strip of hallway light under a door slowly narrowing as the door closes, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1212v-e",
+        "prompt": "Slow low tracking shot along small hoofprints in the frost at night, a distant lantern glowing, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1212v-f",
+        "prompt": "Slow tilt down from morning light on an empty plate to wrapped gifts below, 5 seconds, photorealistic, no text, no faces"
+      }
+    ],
+    "musica": {
+      "umore": "natalizio",
+      "bpm": 80
+    },
+    "didascalia": "Stanotte, fra il 12 e il 13 dicembre, a Piacenza arriva Santa Lucia.\n\nLa letterina, qualcosa per l'asinello, gli occhi chiusi e guai a sbirciare. E fuori, Santa Lucia che fa il suo turno di notte.\n\nTu cosa lasciavi a Santa Lucia? Scrivilo qui sotto, e mandalo a chi faceva la notte con te.",
+    "testo_tiktok": "Santa Lucia a Piacenza: la notte fra il 12 e il 13 nessun bambino dorme davvero. Tu cosa lasciavi per l'asinello?",
+    "hashtag": [
+      "#piacenza",
+      "#santalucia",
+      "#natalepiacenza",
+      "#piacentini"
+    ],
+    "cta": "Scrivi cosa lasciavi a Santa Lucia, e mandalo a chi faceva la notte con te.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-12-virale",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-12-virale",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Le usanze della notte (letterina, qualcosa per l'asinello, non sbirciare) sono diffuse nel Nord: confermarle con un piacentino; se una non torna, si toglie quella scena",
+      "Data della notte di Santa Lucia: ricontrollare sulla pagina del Comune come chiede la ricerca",
+      "Nessun bambino nelle immagini, e nessun adulto che mette i regali: il pezzo non svela niente ai bambini che lo guardano",
+      "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-19-virale",
+    "marchio": "mycity",
+    "giorno": "2026-12-19",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "sostituisce": "mc-2026-12-19-feed",
+    "formato_virale": "Stessa città, due vite",
+    "perche_virale": "Invii in DM («mandalo a chi gira ancora per parcheggiare») e commenti di schieramento; il botta e risposta ogni 2,5 secondi tiene il tempo di visione.",
+    "loop": "Finisce sulla stessa strada di Natale della prima scena con «tu sei lui o lei?»: chi rivede si cerca nelle due vite.",
+    "commento": "Tu, il sabato prima di Natale, sei lui o lei?",
+    "pilastro": "Come funziona",
+    "obiettivo": "visite al sito",
+    "titolo": "Stesso sabato prima di Natale, due piacentini: uno perde la mattina",
+    "gancio": "Due piacentini. Uno perde la mattina.",
+    "scene": [
+      {
+        "durata": 3,
+        "voce": "Due piacentini, un sabato. Uno perde la mattina.",
+        "testo": "Due piacentini. Uno perde la mattina.",
+        "sotto": null,
+        "foto": "mc1219v-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Lui: gira in tondo per parcheggiare.",
+        "testo": "Lui: gira per parcheggiare.",
+        "sotto": null,
+        "foto": "mc1219v-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Lei: ha ordinato ieri sera, dal divano.",
+        "testo": "Lei: ha ordinato ieri sera.",
+        "sotto": null,
+        "foto": "mc1219v-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Lui: il Liston pieno, e la borsa che si rompe.",
+        "testo": "Lui: la folla. La borsa rotta.",
+        "sotto": null,
+        "foto": "mc1219v-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Lei: arriva tutto nella sua fascia.",
+        "testo": "Lei: arriva nella sua fascia.",
+        "sotto": null,
+        "foto": "mc1219v-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Il bello? Il negozio è lo stesso, quello di sempre.",
+        "testo": "Il negozio è lo stesso.",
+        "sotto": null,
+        "foto": "mc1219v-f",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Consegna tre euro. O ritiri gratis.",
+        "testo": "Consegna 3 €. Ritiro gratis.",
+        "sotto": "per tutto il carrello",
+        "foto": "mc1219v-g",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Tu, sabato, sei lui o lei? Mandalo a lui.",
+        "testo": "Tu sei lui o lei?",
+        "sotto": "mandalo a chi gira ancora per parcheggiare",
+        "foto": "mc1219v-a",
+        "stile": "domanda"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1219v-a",
+        "formato": "9:16",
+        "prompt": "Busy winter shopping street of a generic Emilian town on a foggy Saturday morning, Christmas lights between buildings, people seen only from behind carrying bags, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1219v-b",
+        "formato": "9:16",
+        "prompt": "View from inside a car through a foggy windshield, wipers moving, blurred Christmas lights and brake lights ahead, steering wheel hands only, no license plates, 35mm, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1219v-c",
+        "formato": "9:16",
+        "prompt": "Hands holding a phone and a cup of coffee on a sofa under a knitted Christmas blanket, morning window light, screen blurred, 50mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1219v-d",
+        "formato": "9:16",
+        "prompt": "A torn paper shopping bag on wet pavement with oranges rolling out, shoes of a person seen from behind, Christmas lights reflected in puddles, 35mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1219v-e",
+        "formato": "9:16",
+        "prompt": "Hands receiving a brown paper bag of groceries at a home front door, warm hallway light, foggy morning outside, 35mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1219v-f",
+        "formato": "9:16",
+        "prompt": "Interior of a small traditional food shop in a generic Italian town, wooden counter, shelves of jars and bread, warm light, shopkeeper seen only from behind, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1219v-g",
+        "formato": "9:16",
+        "prompt": "A brown paper bag ready on a wooden shop counter with a blank tag, warm light, Christmas garland in soft focus behind, 50mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "video_ai": [
+      {
+        "id": "mc1219v-a",
+        "prompt": "Slow handheld walk behind shoppers on a foggy Christmas street, lights twinkling overhead, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1219v-b",
+        "prompt": "Inside a car, wipers sweeping a foggy windshield, blurred Christmas lights ahead, slow crawl, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1219v-c",
+        "prompt": "Close-up, hands sipping coffee and scrolling a phone under a knitted blanket, calm morning light, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1219v-d",
+        "prompt": "Slow motion, oranges rolling out of a torn paper bag onto wet pavement, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1219v-e",
+        "prompt": "Front door opening, hands receiving a paper bag, warm light, foggy morning outside, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1219v-f",
+        "prompt": "Slow dolly along a wooden counter of a small food shop, shopkeeper seen from behind arranging goods, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1219v-g",
+        "prompt": "Slow push-in on a paper bag waiting on a shop counter, Christmas garland twinkling behind, 5 seconds, photorealistic, no text, no faces"
+      }
+    ],
+    "musica": {
+      "umore": "ironico",
+      "bpm": 112
+    },
+    "didascalia": "Stesso sabato prima di Natale, stessa città.\n\nLui gira per parcheggiare, si perde nella folla e torna con la borsa rotta. Lei ha ordinato la sera prima dal divano su MyCity, e la spesa arriva nella fascia che ha scelto.\n\nIl bello è che il negozio è lo stesso: quello di Piacenza, di sempre. Consegna 3 € per tutto il carrello, oppure ritiro in negozio gratis.\n\nTu sei lui o lei? Mandalo a chi gira ancora per parcheggiare.",
+    "testo_tiktok": "Sabato prima di Natale a Piacenza: tu giri per parcheggiare o hai già ordinato dal divano? Spesa a domicilio a Piacenza con MyCity: consegna 3 € o ritiro gratis.",
+    "hashtag": [
+      "#piacenza",
+      "#natalepiacenza",
+      "#spesaadomicilio",
+      "#vivipiacenza"
+    ],
+    "cta": "Mandalo a chi gira ancora per parcheggiare.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-19-virale",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-19-virale",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "«Il Liston»: confermare con un piacentino che si dice così della via dello struscio in centro; se no, la voce dice «il centro pieno»",
+      "Provare sul sito che la sera prima si prenota una fascia del giorno dopo (il collaudo non l'ha verificato)",
+      "Nessuna via vera di Piacenza nelle immagini: sono atmosfere generiche",
+      "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-23-virale",
+    "marchio": "mycity",
+    "giorno": "2026-12-23",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "sostituisce": "mc-2026-12-23-feed",
+    "formato_virale": "Classifica + ASMR artigianale",
+    "perche_virale": "Rivisioni e tempo di visione: i suoni ravvicinati si riascoltano e la classifica tiene fino al numero 1, promesso nel gancio; commenti col proprio suono.",
+    "loop": "L'ultima scena torna alla bottega buia della prima e dice «riascolta»: il video riparte dalla classifica.",
+    "commento": "Qual è il tuo suono numero 1 del Natale?",
+    "pilastro": "Dietro la saracinesca",
+    "obiettivo": "condivisioni",
+    "titolo": "I 5 suoni del Natale in bottega, dal quinto al primo",
+    "gancio": "Alza il volume: i 5 suoni del Natale.",
+    "scene": [
+      {
+        "durata": 3,
+        "voce": "Alza il volume. Il numero uno si sente all'alba.",
+        "testo": "Alza il volume.",
+        "sotto": "i 5 suoni del Natale",
+        "foto": "mc1223v-g",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2,
+        "voce": "Cinque: la carta del pacchetto.",
+        "testo": "Numero 5: la carta del pacchetto.",
+        "sotto": null,
+        "foto": "mc1223v-a",
+        "stile": "numero"
+      },
+      {
+        "durata": 2,
+        "voce": "Quattro: la campanella.",
+        "testo": "Numero 4: la campanella della porta.",
+        "sotto": null,
+        "foto": "mc1223v-b",
+        "stile": "numero"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Tre: il coltello nel pane che scrocchia.",
+        "testo": "Numero 3: il pane che scrocchia.",
+        "sotto": null,
+        "foto": "mc1223v-c",
+        "stile": "numero"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Due: il brodo che sobbolle dalla mattina.",
+        "testo": "Numero 2: il brodo che sobbolle.",
+        "sotto": null,
+        "foto": "mc1223v-d",
+        "stile": "numero"
+      },
+      {
+        "durata": 3,
+        "voce": "Uno: la saracinesca che si alza alla Vigilia.",
+        "testo": "Numero 1: la saracinesca alla Vigilia.",
+        "sotto": null,
+        "foto": "mc1223v-e",
+        "stile": "numero"
+      },
+      {
+        "durata": 3,
+        "voce": "È il suono di chi fa il turno anche oggi.",
+        "testo": "Il suono di chi fa il turno anche oggi.",
+        "sotto": null,
+        "foto": "mc1223v-f",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Qual è il tuo numero uno? Riascolta e scrivilo.",
+        "testo": "Il tuo numero 1?",
+        "sotto": "scrivilo nei commenti",
+        "foto": "mc1223v-g",
+        "stile": "domanda"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1223v-g",
+        "formato": "9:16",
+        "prompt": "Dark small food shop at dawn seen from inside, thin lines of golden light and Christmas lights coming through the slats of a closed roller shutter, dust in the air, 35mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1223v-a",
+        "formato": "9:16",
+        "prompt": "Macro of hands folding red and gold Christmas wrapping paper around a box on a wooden counter, crisp paper texture, warm light, 85mm macro, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1223v-b",
+        "formato": "9:16",
+        "prompt": "Close-up of a small brass shop door bell swinging above a glass door, warm interior light, frosty glass, 85mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1223v-c",
+        "formato": "9:16",
+        "prompt": "Macro of a bread knife cutting through a crusty rustic loaf, crumbs flying, wooden board, warm side light, 100mm macro, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1223v-d",
+        "formato": "9:16",
+        "prompt": "A large pot of golden broth gently simmering on a stove, steam rising, winter kitchen window behind, warm light, 50mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1223v-e",
+        "formato": "9:16",
+        "prompt": "Roller shutter of a small shop rising at dawn, Christmas lights and a garland visible inside, blue cold morning outside, wet street, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1223v-f",
+        "formato": "9:16",
+        "prompt": "Hands arranging goods on a wooden shop counter at dawn, warm light, Christmas garland, shopkeeper seen only from behind, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "video_ai": [
+      {
+        "id": "mc1223v-g",
+        "prompt": "Static shot inside a dark shop, golden light beams through shutter slats, dust floating, Christmas lights blinking, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1223v-a",
+        "prompt": "Macro, hands folding and creasing Christmas wrapping paper, crisp texture, slow motion, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1223v-b",
+        "prompt": "Close-up, a brass door bell swinging and ringing as a door opens, slow motion, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1223v-c",
+        "prompt": "Extreme close-up, a knife sawing through a crusty loaf, crumbs bursting, slow motion ASMR, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1223v-d",
+        "prompt": "Close-up, golden broth simmering with small bubbles, steam rising slowly, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1223v-e",
+        "prompt": "Roller shutter rising at dawn revealing a lit shop with Christmas lights, steam in the cold air, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1223v-f",
+        "prompt": "Hands arranging a shop counter at dawn, warm light, calm movements, seen from behind, 5 seconds, photorealistic, no text, no faces"
+      }
+    ],
+    "musica": {
+      "umore": "calmo",
+      "bpm": 70
+    },
+    "didascalia": "Alza il volume: i cinque suoni del Natale, dal quinto al primo.\n\nNumero 5, la carta del pacchetto. Numero 4, la campanella della porta. Numero 3, il coltello nel pane che scrocchia. Numero 2, il brodo che sobbolle dalla mattina. Numero 1, la saracinesca che si alza la mattina della Vigilia.\n\nÈ il suono di chi fa il turno anche oggi, perché tu trovi tutto pronto. Grazie.\n\nIl turno puoi farlo anche tu: la spesa dai negozi di Piacenza è su MyCity, link in bio. Qual è il tuo numero uno? Scrivilo qui sotto.",
+    "testo_tiktok": "I 5 suoni del Natale a Piacenza, dal quinto al primo: ASMR dalla bottega. Qual è il tuo numero 1?",
+    "hashtag": [
+      "#piacenza",
+      "#natalepiacenza",
+      "#asmr",
+      "#botteghe"
+    ],
+    "cta": "Scrivi il tuo suono numero 1.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-23-virale",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-23-virale",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Effetti sonori (carta, campanella, pane, brodo, saracinesca) da una libreria senza diritti, alzati sopra la musica: senza suoni il pezzo perde metà della forza",
+      "Nel testo a schermo «Numero 5:» invece di «5.»: il motore spezza le liste sul punto seguito da spazio (difetto segnato dal collaudo)",
+      "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-25-virale",
+    "marchio": "mycity",
+    "giorno": "2026-12-25",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "sostituisce": "mc-2026-12-25-feed",
+    "formato_virale": "POV + domanda che divide",
+    "perche_virale": "Commenti di schieramento facilissimi (bastano tre parole) e invii ai parenti il giorno stesso, mentre il brodo è sul fuoco.",
+    "loop": "La domanda finale ripete i due primi round sulla stessa tavola del gancio: chi rivede si rifà la sua classifica.",
+    "commento": "Anolini o tortelli? Cappone o manzo? Rispondi con tre parole.",
+    "pilastro": "Piacenza che ami",
+    "obiettivo": "commenti",
+    "titolo": "POV: è Natale a Piacenza e a tavola si apre il dibattito",
+    "gancio": "POV: Natale. A tavola si litiga.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "voce": "POV: è Natale, e a tavola si litiga.",
+        "testo": "POV: Natale. A tavola si litiga.",
+        "sotto": null,
+        "foto": "mc1225v-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Primo round: anolini o tortelli?",
+        "testo": "Anolini o tortelli?",
+        "sotto": "«anvein», direbbe la nonna [DA VALIDARE]",
+        "foto": "mc1225v-b",
+        "stile": "domanda"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Secondo round: brodo di cappone o manzo?",
+        "testo": "Cappone o manzo?",
+        "sotto": null,
+        "foto": "mc1225v-c",
+        "stile": "domanda"
+      },
+      {
+        "durata": 3,
+        "voce": "Terzo round: parmigiano, cucchiaio o montagna?",
+        "testo": "Parmigiano: un cucchiaio o una montagna?",
+        "sotto": null,
+        "foto": "mc1225v-d",
+        "stile": "domanda"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Il nonno ha già deciso. Da sempre.",
+        "testo": "Il nonno ha già deciso. Da sempre.",
+        "sotto": null,
+        "foto": "mc1225v-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Su una cosa, però, si è tutti d'accordo: il bis.",
+        "testo": "Tutti d'accordo solo sul bis.",
+        "sotto": null,
+        "foto": "mc1225v-f",
+        "stile": "frase"
+      },
+      {
+        "durata": 1.5,
+        "voce": "Buon Natale, Piacenza.",
+        "testo": "Buon Natale, Piacenza.",
+        "sotto": null,
+        "foto": "mc1225v-g",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "E tu da che parte stai? Rispondi con tre parole.",
+        "testo": "Anolini o tortelli? Cappone o manzo?",
+        "sotto": "rispondi con tre parole",
+        "foto": "mc1225v-a",
+        "stile": "domanda"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1225v-a",
+        "formato": "9:16",
+        "prompt": "Long festive Christmas lunch table seen from behind the chairs, hands reaching for bowls of broth, candles, red napkins, steam, warm light, 35mm f/2, only hands and backs, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1225v-b",
+        "formato": "9:16",
+        "prompt": "Two bowls side by side on a festive table: small round stuffed pasta in clear golden broth, and green ricotta tortelli with a braided tail with butter and sage, top view, warm light, 50mm, only food, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1225v-c",
+        "formato": "9:16",
+        "prompt": "A large pot of golden clear broth on a stove with vegetables and a piece of meat, steam, winter kitchen, warm light, 50mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1225v-d",
+        "formato": "9:16",
+        "prompt": "Grated parmesan cheese falling like snow onto a bowl of pasta in broth, macro, warm light, dark background, 100mm macro, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1225v-e",
+        "formato": "9:16",
+        "prompt": "Close-up of an elderly man's hands holding a ladle over a soup tureen, festive tablecloth, warm light, 50mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1225v-f",
+        "formato": "9:16",
+        "prompt": "Hands passing an empty bowl across a festive table asking for seconds, crumbs and wine glasses around, warm light, 35mm, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1225v-g",
+        "formato": "9:16",
+        "prompt": "Window seen from inside a warm home on Christmas day, fog outside, Christmas lights and a candle on the sill, soft light, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "video_ai": [
+      {
+        "id": "mc1225v-a",
+        "prompt": "Slow dolly along a festive table, hands reaching across, steam rising from bowls of broth, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1225v-b",
+        "prompt": "Top-down slow push-in on two bowls side by side, broth steaming, butter glistening on the tortelli, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1225v-c",
+        "prompt": "Close-up, a ladle lifting golden broth from a steaming pot, slow motion, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1225v-d",
+        "prompt": "Slow motion macro, grated cheese falling like snow onto a bowl of broth, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1225v-e",
+        "prompt": "Old hands firmly serving broth with a ladle into a bowl, steam, warm festive light, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1225v-f",
+        "prompt": "Hands sliding an empty bowl across a table for a second serving, cheerful movement, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1225v-g",
+        "prompt": "Static shot, fog drifting outside a window while Christmas lights blink on the sill, 5 seconds, photorealistic, no text, no faces"
+      }
+    ],
+    "musica": {
+      "umore": "natalizio",
+      "bpm": 96
+    },
+    "didascalia": "POV: è Natale a Piacenza e a tavola si apre il dibattito.\n\nPrimo round: anolini o tortelli? Secondo round: brodo di cappone o di manzo? Terzo round: il parmigiano, un cucchiaio o una montagna?\n\nIl nonno ha già deciso, da sempre. Ma sul bis si è tutti d'accordo.\n\nBuon Natale, Piacenza. Tu da che parte stai? Rispondi con tre parole qui sotto.",
+    "testo_tiktok": "Natale a Piacenza: anolini o tortelli? Brodo di cappone o di manzo? Rispondi con tre parole.",
+    "hashtag": [
+      "#piacenza",
+      "#natalepiacenza",
+      "#anolini",
+      "#piacentini"
+    ],
+    "cta": "Rispondi con tre parole.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-25-virale",
+    "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-25-virale",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Anolini in brodo e tortelli con la coda come piatti del Natale piacentino: confermare con un piacentino (il calendario lo segnava già)",
+      "«anvein» (anolini in dialetto): grafia da validare con un madrelingua; se non arriva, la riga «sotto» della scena 2 diventa null",
+      "Il nonno: solo mani, nessuna faccia",
+      "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2026-12-29-virale",
+    "marchio": "mycity",
+    "giorno": "2026-12-29",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "sostituisce": "mc-2026-12-29-feed",
+    "formato_virale": "Prima/dopo (per i titolari)",
+    "perche_virale": "Messaggi in DM con la parola ENTRO (il segnale più forte) e invii fra titolari; la paura concreta del cliente perso alle 21 tiene fino al «dopo».",
+    "loop": "L'ultima frase «la vetrina resta accesa» mostra una vetrina illuminata nella stessa notte delle 21 della prima scena: rivedendo, il «prima» e il «dopo» stanno in fila.",
+    "commento": "Titolare: a che ora abbassi la saracinesca?",
+    "pilastro": "Hai un'attività? Entra gratis",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Titolare: alle 21 un cliente ti cerca e tu sei chiuso. Prima e dopo MyCity",
+    "gancio": "Titolare: alle 21 un cliente ti cerca.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "voce": "Titolare: alle 21 un cliente ti cerca.",
+        "testo": "Titolare: alle 21 un cliente ti cerca.",
+        "sotto": null,
+        "foto": "mc1229v-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2,
+        "voce": "Prima: trova la saracinesca giù.",
+        "testo": "Prima: saracinesca giù.",
+        "sotto": null,
+        "foto": "mc1229v-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Riproverà domani? O andrà altrove?",
+        "testo": "O andrà altrove?",
+        "sotto": null,
+        "foto": "mc1229v-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Dopo: ordina lo stesso, dalla tua vetrina MyCity.",
+        "testo": "Dopo: ordina lo stesso, su MyCity.",
+        "sotto": null,
+        "foto": "mc1229v-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Domattina ritira gratis, o se lo fa portare.",
+        "testo": "Ritiro gratis o consegna.",
+        "sotto": null,
+        "foto": "mc1229v-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Entrare è gratis. E restarci, anche.",
+        "testo": "Entrare è gratis. Restare, anche.",
+        "sotto": null,
+        "foto": "mc1229v-f",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Il dieci per cento, solo su ciò che vendi qui.",
+        "testo": "10% solo su ciò che vendi qui.",
+        "sotto": "al banco non cambia niente",
+        "foto": "mc1229v-f",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "voce": "Scrivi ENTRO in DM. E la vetrina resta accesa.",
+        "testo": "Scrivi ENTRO in DM.",
+        "sotto": "la tua vetrina, accesa anche alle 21",
+        "foto": "mc1229v-g",
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc1229v-a",
+        "formato": "9:16",
+        "prompt": "A person seen only from behind standing in front of a closed shop roller shutter at night, phone glowing in hand, wet street, cold blue light, 35mm f/1.8, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1229v-b",
+        "formato": "9:16",
+        "prompt": "Close-up of a closed metal roller shutter at night with raindrops, a padlock at the bottom, cold streetlight, 50mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1229v-c",
+        "formato": "9:16",
+        "prompt": "Feet in winter shoes walking away on a wet night street, reflections of lights in puddles, 35mm, only feet, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1229v-d",
+        "formato": "9:16",
+        "prompt": "Hands holding a phone on a sofa at night, screen glow on the hands, cozy lamp light, blurred screen, 50mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1229v-e",
+        "formato": "9:16",
+        "prompt": "A brown paper bag ready on a wooden shop counter in the morning with a blank tag, sunlight through the shop window, 50mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1229v-f",
+        "formato": "9:16",
+        "prompt": "Open glass door of a small traditional shop in the morning, warm light inside, wooden shelves, welcoming, no readable sign, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc1229v-g",
+        "formato": "9:16",
+        "prompt": "A small shop window glowing warmly at night on a dark quiet street, goods softly lit, light fog, 35mm f/2, no readable sign, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "video_ai": [
+      {
+        "id": "mc1229v-a",
+        "prompt": "Slow push-in behind a person looking at a phone in front of a closed shutter at night, light rain, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1229v-b",
+        "prompt": "Close-up, raindrops running down a closed roller shutter at night, streetlight reflections, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1229v-c",
+        "prompt": "Low tracking shot, feet walking away on a wet street at night, puddle reflections, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1229v-d",
+        "prompt": "Close-up, thumb tapping a phone screen on a cozy sofa at night, soft lamp light, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1229v-e",
+        "prompt": "Morning light sweeping across a paper bag waiting on a shop counter, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1229v-f",
+        "prompt": "Slow push-in through the open door of a small shop in the morning, warm light inside, 5 seconds, photorealistic, no text, no faces"
+      },
+      {
+        "id": "mc1229v-g",
+        "prompt": "Static wide shot, a shop window glowing in the night fog, light shimmering, 5 seconds, photorealistic, no text, no faces"
+      }
+    ],
+    "musica": {
+      "umore": "energico",
+      "bpm": 108
+    },
+    "didascalia": "Titolare, sono le 21 e un cliente ti cerca.\n\nPrima: trova la saracinesca giù, e forse va altrove. Dopo: ordina lo stesso dalla tua vetrina su MyCity, e domattina ritira gratis in negozio o se lo fa portare.\n\nEntrare su MyCity è gratis, e anche restarci. Paghi il 10% solo su quello che vendi tramite MyCity: quello che vendi al banco resta com'è.\n\nVuoi la tua vetrina accesa anche alle 21? Scrivici ENTRO in DM.",
+    "testo_tiktok": "Titolare a Piacenza: alle 21 un cliente ti cerca e sei chiuso. Su MyCity entri gratis e paghi il 10% solo su ciò che vendi lì. Scrivi ENTRO in DM.",
+    "hashtag": [
+      "#piacenza",
+      "#negoziopiacenza",
+      "#commerciolocale",
+      "#titolare"
+    ],
+    "cta": "Scrivici ENTRO in DM.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Chi fa la consegna non si nomina: «se lo fa portare» resta generico come il brief",
+      "Provare sul sito che un ordine fatto alle 21 si ritira o si riceve il mattino dopo",
+      "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
+    ],
+    "stato": "da_approvare"
+  }
+]
