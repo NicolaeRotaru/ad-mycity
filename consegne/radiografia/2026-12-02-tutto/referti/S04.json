@@ -1,0 +1,1365 @@
+{
+  "sessione": "S04",
+  "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "aggiornato": "2026-12-03 01:18",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L07",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L08",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "app/accetta-condizioni/page.tsx",
+      "app/api/account/accetta-condizioni/route.ts",
+      "app/api/account/cambia-password/route.ts",
+      "app/api/account/delete/route.ts",
+      "app/api/account/export/route.ts",
+      "app/api/admin/abbonamenti-in-contanti/route.ts",
+      "app/api/admin/agenti/route.ts",
+      "app/api/admin/assistenza/route.ts",
+      "app/api/admin/bozze-sito/route.ts",
+      "app/api/admin/branding/route.ts",
+      "app/api/admin/categories/route.ts",
+      "app/api/admin/chiudi-consegna/route.ts",
+      "app/api/admin/cms/[slug]/route.ts",
+      "app/api/admin/cod-incasso-dichiarato/route.ts",
+      "app/api/admin/cod-remittance/route.ts",
+      "app/api/admin/configurazione/route.ts",
+      "app/api/admin/contanti-da-stripe/route.ts",
+      "app/api/admin/credito-del-rimborso/route.ts",
+      "app/api/admin/daily-drops/route.ts",
+      "app/api/admin/home/route.ts",
+      "app/api/admin/lavoro-consegnato/route.ts",
+      "app/api/admin/orders/rimborsi-da-dividere/route.ts",
+      "app/api/admin/preventivi-col-link/route.ts",
+      "app/api/admin/products/route.ts",
+      "app/api/admin/registro-visite/route.ts",
+      "app/api/admin/segnalazioni/accogli/route.ts",
+      "app/api/admin/users/[id]/archivia/route.ts",
+      "app/api/admin/users/[id]/delete/route.ts",
+      "app/api/admin/users/[id]/kyc/route.ts",
+      "app/api/admin/users/[id]/moderate/route.ts",
+      "app/api/admin/users/[id]/riapri/route.ts",
+      "app/api/agente/aggiungi/route.ts",
+      "app/api/agente/analizza/route.ts",
+      "app/api/agente/attivita/route.ts",
+      "app/api/agente/clienti/route.ts",
+      "app/api/agente/io/route.ts",
+      "app/api/agente/schede/route.ts",
+      "app/api/agente/stato/route.ts",
+      "app/api/agenzia/analisi-canali/route.ts",
+      "app/api/agenzia/bozza-sito/route.ts",
+      "app/api/agenzia/clienti-da-visitare/route.ts",
+      "app/api/agenzia/nuova-attivita/route.ts",
+      "app/api/agenzia/scheda-cliente/route.ts",
+      "app/api/ai/answer-qa/route.ts",
+      "app/api/ai/barcode-lookup/route.ts",
+      "app/api/ai/catalog-apply/route.ts",
+      "app/api/ai/catalog-batch/cancel/route.ts",
+      "app/api/ai/catalog-create/route.ts",
+      "lib/agenti/rotta.ts",
+      "lib/agenti/attivita.ts",
+      "lib/agenti/aggiungi.ts",
+      "lib/agenti/n8n.ts",
+      "lib/api/porta-col-segreto.ts",
+      "app/api/auth/signin/route.ts",
+      "app/api/auth/signup/route.ts",
+      "app/api/auth/recupero-password/route.ts",
+      "app/api/chat/conversations/route.ts",
+      "app/api/chat/mark-read/route.ts",
+      "app/api/chat/messages/route.ts",
+      "app/api/contact/route.ts",
+      "app/api/consent/route.ts",
+      "app/api/consegna/veloce/route.ts",
+      "app/api/consegna/veloce/negozi/route.ts",
+      "app/api/catalogo/categorie/route.ts",
+      "app/api/catalogo/vetrina/route.ts",
+      "app/api/ai/reviews-summary/route.ts",
+      "app/api/ai/seo/route.ts",
+      "app/api/cron/archivio-sei-mesi/route.ts",
+      "app/api/cron/external-price-alerts/route.ts",
+      "app/api/marketplace/import-fetch/route.ts",
+      "app/api/kyc/documenti-rider/[id]/route.ts",
+      "app/api/kyc/upload-document/route.ts",
+      "app/api/kyc/start-check/route.ts",
+      "app/api/orders/[id]/cancel/route.ts",
+      "app/api/gift-cards/checkout/route.ts",
+      "app/api/disputes/route.ts",
+      "app/api/geocode/route.ts",
+      "app/api/locale/route.ts",
+      "app/api/image/remove-bg/route.ts",
+      "app/api/invito-agente/attiva/route.ts",
+      "app/api/invito-agente/stato/route.ts",
+      "app/api/newsletter/route.ts",
+      "app/api/newsletter/confirm/route.ts",
+      "app/api/csp-report/route.ts",
+      "app/api/cron/siti-dei-clienti/route.ts",
+      "app/api/cron/veloce-non-confermata/route.ts",
+      "app/api/cron/riquadra-casse/route.ts",
+      "app/api/cron/release-payouts/route.ts",
+      "app/api/preventivo/[codice]/accetta/route.ts",
+      "app/api/preventivo/[codice]/codice/route.ts",
+      "app/api/preventivo/[codice]/paga/route.ts",
+      "app/api/profili-pubblici/route.ts",
+      "app/api/returns/chi-comanda-il-reso.ts",
+      "app/api/returns/ripensamento/route.ts",
+      "app/api/returns/create/route.ts",
+      "app/api/returns/[id]/decide/route.ts",
+      "app/api/rider/incassi-da-dichiarare/route.ts",
+      "app/api/rider/cash-confirm/route.ts",
+      "app/api/rider/orders/[id]/cliente-assente/route.ts",
+      "app/api/rider/sos/avvisa/route.ts",
+      "app/api/rider/anagrafica/route.ts",
+      "app/api/sdg/ordini/route.ts",
+      "app/api/products/[id]/external-refresh/route.ts",
+      "app/api/products/rehost-images/route.ts",
+      "app/api/segnalazioni/esito/comunica.ts",
+      "lib/agenzia/richiesta-dal-sito.ts",
+      "app/api/segnalazioni/route.ts",
+      "app/api/seller/analisi-sito/route.ts",
+      "app/api/seller/apply/route.ts",
+      "app/api/seller/canali/route.ts",
+      "app/api/seller/lavoro-consegnato/route.ts",
+      "app/api/seller/orders/[id]/label/route.ts",
+      "app/api/seller/orders/[id]/merce-rientrata/route.ts",
+      "app/api/seller/orders/[id]/reject/route.ts",
+      "app/api/seller/pagella/route.ts",
+      "app/api/seller/partita-iva/route.ts",
+      "app/api/seller/preventivo/paga/route.ts",
+      "app/api/seller/preventivo/route.ts",
+      "app/api/seller/products/[id]/route.ts",
+      "app/api/seller/products/import/route.ts",
+      "app/api/seller/reviews/[id]/reply/route.ts",
+      "app/api/seller/scheda-cliente/route.ts",
+      "app/api/seller/site/route.ts",
+      "app/api/seller/subscription/checkout/route.ts",
+      "app/api/seller/subscription/portal/route.ts",
+      "app/api/seller/titolare/route.ts",
+      "app/api/seller/visita-sdg/route.ts",
+      "app/api/sponsored/checkout/route.ts",
+      "app/api/stripe/connect/login/route.ts",
+      "app/api/stripe/connect/onboarding/route.ts",
+      "app/api/stripe/connect/refresh-status/route.ts",
+      "app/api/stripe/connect/rider-onboarding/route.ts",
+      "app/api/stripe/payout/route.ts",
+      "app/api/stripe/webhook/route.ts",
+      "app/api/support/conversation/route.ts",
+      "app/api/track/route.ts",
+      "app/api/unsubscribe/route.ts",
+      "lib/sanitize-html.ts",
+      "lib/stripe/salva-conto.ts",
+      "lib/api/provenienza.ts",
+      "app/api/vision/extract-products/route.ts",
+      "app/api/vision/photo-order/route.ts",
+      "app/auth/callback/route.ts",
+      "app/auth/confirm/route.ts",
+      "app/auth/recupero/route.ts",
+      "app/sign-up/azioni.ts",
+      "app/reset-password/layout.tsx",
+      "app/sign-in/layout.tsx",
+      "app/sign-up/layout.tsx",
+      "app/sito-del-dominio/[[...pagina]]/route.ts",
+      "app/sito/[indirizzo]/[[...pagina]]/route.ts",
+      "components/Honeypot.tsx",
+      "lib/admin/account-assistenza.ts",
+      "lib/admin/editor-della-home.ts",
+      "lib/admin/elenco-utenti.ts",
+      "lib/admin/esporta-csv.ts",
+      "lib/admin/esporta-utenti.ts",
+      "lib/admin/ricerca-prodotti.ts",
+      "lib/admin/scritture-delle-campagne.ts",
+      "lib/admin/segnalazioni-testi.ts",
+      "lib/admin/spese-del-cliente.ts",
+      "lib/ai/esitoCopilot.ts",
+      "lib/ai/moderation.ts",
+      "lib/ai/patchSchema.ts",
+      "lib/ai/productContext.ts",
+      "lib/ai/recinto.ts",
+      "lib/ai/regole-copilot.ts",
+      "lib/api/segreti.ts",
+      "lib/api/middleware.ts",
+      "lib/api/corpo.ts",
+      "lib/api/leggi-json.ts",
+      "lib/api/responses.ts",
+      "lib/api/errore-database.ts",
+      "lib/api/dopo-la-risposta.ts",
+      "lib/api/fila-per-richiesta.ts",
+      "lib/html-escape.ts",
+      "lib/csv-sicuro.ts",
+      "lib/captcha.ts",
+      "lib/funzioni-al-lancio.ts",
+      "lib/net/ssrf-guard.ts",
+      "lib/indirizzo-immagine-ammesso.ts",
+      "lib/auth/cookie-di-sessione.ts",
+      "lib/auth/decisione-portiere.ts",
+      "lib/auth/link-email.ts",
+      "lib/auth/conferma-email.ts",
+      "lib/auth/accettazione-testi.ts",
+      "lib/auth/gettone-in-arrivo.ts",
+      "lib/auth/segno-recupero.ts",
+      "lib/auth/href-di-accesso.ts",
+      "lib/auth/uscita.ts",
+      "lib/auth/chiedi-link-di-recupero.ts",
+      "lib/auth/email-recupero-password.ts",
+      "lib/auth/errori-anti-robot.ts",
+      "lib/auth/errore-di-accesso.ts",
+      "lib/auth/errori-nuova-password.ts",
+      "lib/ai/run.ts",
+      "lib/ai/schedaSicura.ts",
+      "lib/ai/statoLavoroCatalogo.ts",
+      "lib/ai/taglia-alla-frase.ts",
+      "lib/ai/tetti-bozza.ts",
+      "lib/kyc/types.ts",
+      "lib/kyc/esame-del-documento.ts",
+      "lib/kyc/esame-rider.ts",
+      "lib/kyc/providers.ts",
+      "lib/stripe/webhook/firma.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/api/admin/disputes/[id]/resolve/route.ts",
+        "righe": "30-130"
+      },
+      {
+        "file": "app/api/admin/disputes/[id]/resolve/route.ts",
+        "righe": "300-345"
+      },
+      {
+        "file": "app/api/admin/disputes/[id]/resolve/route.ts",
+        "righe": "445-515"
+      },
+      {
+        "file": "app/api/admin/orders/[id]/cancel/route.ts",
+        "righe": "15-120"
+      },
+      {
+        "file": "app/api/admin/orders/[id]/cancel/route.ts",
+        "righe": "218-222"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "250-300"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "520-600"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "680-800"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "1640-1680"
+      },
+      {
+        "file": "app/reset-password/page.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "app/reset-password/page.tsx",
+        "righe": "243-243"
+      },
+      {
+        "file": "app/profile/settings/page.tsx",
+        "righe": "360-400"
+      },
+      {
+        "file": "supabase/config.toml",
+        "righe": "60-106"
+      },
+      {
+        "file": "app/api/ai/catalog-chat/route.ts",
+        "righe": "1-120"
+      },
+      {
+        "file": "app/api/ai/catalog-chat/route.ts",
+        "righe": "230-544"
+      },
+      {
+        "file": "app/api/ai/copilot/route.ts",
+        "righe": "140-351"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/status/route.ts",
+        "righe": "35-105"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/status/route.ts",
+        "righe": "150-225"
+      },
+      {
+        "file": "lib/agenti/inviti.ts",
+        "righe": "1-99"
+      },
+      {
+        "file": "lib/agenti/clienti.ts",
+        "righe": "30-215"
+      },
+      {
+        "file": "lib/agenti/rete.ts",
+        "righe": "35-157"
+      },
+      {
+        "file": "lib/agenti/link.ts",
+        "righe": "130-187"
+      },
+      {
+        "file": "lib/agenti/completa-dopo.ts",
+        "righe": "51-76"
+      },
+      {
+        "file": "lib/agenzia/nuova-attivita.ts",
+        "righe": "100-135"
+      },
+      {
+        "file": "lib/agenzia/nuova-attivita.ts",
+        "righe": "279-380"
+      },
+      {
+        "file": "lib/ai/client.ts",
+        "righe": "205-225"
+      },
+      {
+        "file": "app/api/ai/translate/route.ts",
+        "righe": "1-110"
+      },
+      {
+        "file": "app/api/ai/variants/route.ts",
+        "righe": "1-6"
+      },
+      {
+        "file": "app/api/ai/variants/route.ts",
+        "righe": "71-76"
+      },
+      {
+        "file": "app/api/ai/voice-product/route.ts",
+        "righe": "61-120"
+      },
+      {
+        "file": "app/api/cron/abandoned-carts/route.ts",
+        "righe": "100-283"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "60-110"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "1192-1192"
+      },
+      {
+        "file": "app/api/cron/expire-checkouts/route.ts",
+        "righe": "32-32"
+      },
+      {
+        "file": "app/api/cron/expire-checkouts/route.ts",
+        "righe": "334-334"
+      },
+      {
+        "file": "app/api/cron/expire-stale-orders/route.ts",
+        "righe": "143-145"
+      },
+      {
+        "file": "app/api/cron/expire-stale-orders/route.ts",
+        "righe": "582-583"
+      },
+      {
+        "file": "lib/supabase/auth-server.ts",
+        "righe": "1-48"
+      },
+      {
+        "file": "lib/rate-limit.ts",
+        "righe": "180-320"
+      },
+      {
+        "file": "lib/rate-limit.ts",
+        "righe": "357-397"
+      },
+      {
+        "file": "lib/email/avviso-messaggio-negozio.ts",
+        "righe": "60-151"
+      },
+      {
+        "file": "migrations/026_chat_messaging.sql",
+        "righe": "30-95"
+      },
+      {
+        "file": "migrations/154_la_chat_non_si_intesta_a_un_altro.sql",
+        "righe": "60-85"
+      },
+      {
+        "file": "app/api/cron/process-deletions/route.ts",
+        "righe": "170-480"
+      },
+      {
+        "file": "app/api/cron/send-emails/route.ts",
+        "righe": "140-624"
+      },
+      {
+        "file": "app/api/cron/send-push/route.ts",
+        "righe": "36-285"
+      },
+      {
+        "file": "app/api/health/route.ts",
+        "righe": "152-212"
+      },
+      {
+        "file": "app/api/health/route.ts",
+        "righe": "426-457"
+      },
+      {
+        "file": "app/api/health/ready/route.ts",
+        "righe": "60-196"
+      },
+      {
+        "file": "lib/products/externalSync.ts",
+        "righe": "191-271"
+      },
+      {
+        "file": "lib/geocodifica.ts",
+        "righe": "140-230"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "289-560"
+      },
+      {
+        "file": "lib/cron/fermo-dei-lavori.ts",
+        "righe": "25-130"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "376-420"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "842-860"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "1059-1062"
+      },
+      {
+        "file": "lib/agenti/inviti.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": "migrations/999zd_il_turno_della_cancellazione_e_la_quarta_prova.sql",
+        "righe": "1-90"
+      },
+      {
+        "file": "migrations/865_gli_agenti_entrano_solo_dal_link.sql",
+        "righe": "108-119"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "74-160"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "500-700"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "940-1420"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1670-1700"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1740-1800"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "2120-2180"
+      },
+      {
+        "file": "app/api/returns/[id]/avanza/route.ts",
+        "righe": "1-320"
+      },
+      {
+        "file": "lib/agenzia/codice-dal-link.ts",
+        "righe": "20-96"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "180-300"
+      },
+      {
+        "file": "lib/cassa/registra-incasso.ts",
+        "righe": "73-100"
+      },
+      {
+        "file": "lib/cassa/registra-incasso.ts",
+        "righe": "165-194"
+      },
+      {
+        "file": "lib/ordini/valida-carrello.ts",
+        "righe": "103-175"
+      },
+      {
+        "file": "lib/queries/profili-pubblici.ts",
+        "righe": "1-90"
+      },
+      {
+        "file": "lib/products/rehostImages.ts",
+        "righe": "90-174"
+      },
+      {
+        "file": "lib/products/externalSync.ts",
+        "righe": "185-260"
+      },
+      {
+        "file": "lib/agenzia/link-fermo-per-oggi.ts",
+        "righe": "37-52"
+      },
+      {
+        "file": "lib/shopping-access.ts",
+        "righe": "68-103"
+      },
+      {
+        "file": "lib/modalita-demo.ts",
+        "righe": "1-16"
+      },
+      {
+        "file": "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql",
+        "righe": "100-120"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "81-1291"
+      },
+      {
+        "file": "app/api/vision/extract-product/route.ts",
+        "righe": "195-330"
+      },
+      {
+        "file": "app/api/vision/extract-product/route.ts",
+        "righe": "330-530"
+      },
+      {
+        "file": "lib/products/salvataggio-tracciato.ts",
+        "righe": "1-260"
+      },
+      {
+        "file": "lib/products/salvataggio-tracciato.ts",
+        "righe": "540-575"
+      },
+      {
+        "file": "lib/products/righe-dal-file.ts",
+        "righe": "33-92"
+      },
+      {
+        "file": "lib/ordini/valida-carrello.ts",
+        "righe": "103-190"
+      },
+      {
+        "file": "lib/store-site.ts",
+        "righe": "100-140"
+      },
+      {
+        "file": "lib/store-site.ts",
+        "righe": "255-320"
+      },
+      {
+        "file": "lib/store-site.ts",
+        "righe": "417-420"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "359-418"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "62-81"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "760-800"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "472-541"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "575-592"
+      },
+      {
+        "file": "app/reset-password/page.tsx",
+        "righe": "1-260"
+      },
+      {
+        "file": "app/sign-in/page.tsx",
+        "righe": "255-345"
+      },
+      {
+        "file": "app/sign-up/page.tsx",
+        "righe": "200-235"
+      },
+      {
+        "file": "components/Turnstile.tsx",
+        "righe": "1-150"
+      },
+      {
+        "file": "components/PhotoReviewUpload.tsx",
+        "righe": "120-185"
+      },
+      {
+        "file": "lib/ai/client.ts",
+        "righe": "195-234"
+      },
+      {
+        "file": "lib/ai/batch.ts",
+        "righe": "1-130"
+      },
+      {
+        "file": "lib/ai/catalogBatch.ts",
+        "righe": "100-350"
+      },
+      {
+        "file": "lib/ai/regolaCopilot.ts",
+        "righe": "1-85"
+      },
+      {
+        "file": "lib/ai/tetti-testo.ts",
+        "righe": "1-23"
+      },
+      {
+        "file": "lib/env.ts",
+        "righe": "107-107"
+      },
+      {
+        "file": "lib/env.ts",
+        "righe": "204-232"
+      },
+      {
+        "file": "lib/supabase/server.ts",
+        "righe": "96-127"
+      },
+      {
+        "file": "lib/ai/client.ts",
+        "righe": "104-125"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "app/api/admin/abbonamenti-in-contanti/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/agenti/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/assistenza/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/bozze-sito/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/branding/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/categories/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/chiudi-consegna/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/cms/[slug]/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/cod-incasso-dichiarato/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/cod-remittance/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/configurazione/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/contanti-da-stripe/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/credito-del-rimborso/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/daily-drops/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/disputes/[id]/resolve/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/home/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/lavoro-consegnato/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/orders/[id]/cancel/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/orders/rimborsi-da-dividere/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/preventivi-col-link/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/products/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/registro-visite/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/segnalazioni/accogli/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/users/[id]/archivia/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/users/[id]/delete/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/users/[id]/kyc/route.ts",
+        "comando": "prova vitest temporanea: ogni metodo esportato chiamato da estraneo, cliente, negozio approvato, fattorino e utente in attesa (copia nello scratchpad della sessione)",
+        "esito": "130 verdi: tutte rispondono 401/403 e prima del rifiuto non parte nessuna lettura o scrittura oltre al proprio profilo"
+      },
+      {
+        "file": "app/api/admin/abbonamenti-in-contanti/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/agenti/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/assistenza/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/bozze-sito/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/branding/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/categories/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/chiudi-consegna/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/cms/[slug]/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/cod-incasso-dichiarato/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/cod-remittance/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/configurazione/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/contanti-da-stripe/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/credito-del-rimborso/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/daily-drops/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/disputes/[id]/resolve/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/home/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/lavoro-consegnato/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/orders/[id]/cancel/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/orders/rimborsi-da-dividere/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/preventivi-col-link/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/products/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/registro-visite/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/segnalazioni/accogli/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/users/[id]/archivia/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/users/[id]/delete/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/admin/users/[id]/kyc/route.ts",
+        "comando": "stessa prova col ruolo admin (controllo di sensibilità)",
+        "esito": "26 rossi su 26, come previsto: la guardia del ruolo è l'unica cosa che ferma ogni rotta"
+      },
+      {
+        "file": "app/api/cron/abandoned-carts/route.ts",
+        "comando": "prova vitest temporanea sul cancello del segreto dei sei cron (copia nello scratchpad della sessione)",
+        "esito": "12 verdi su 12: senza segreto configurato 503; segreto assente, vuoto, sbagliato, senza Bearer o in Basic 401; il client admin non viene mai toccato"
+      },
+      {
+        "file": "app/api/cron/archivio-sei-mesi/route.ts",
+        "comando": "prova vitest temporanea sul cancello del segreto dei sei cron (copia nello scratchpad della sessione)",
+        "esito": "12 verdi su 12: senza segreto configurato 503; segreto assente, vuoto, sbagliato, senza Bearer o in Basic 401; il client admin non viene mai toccato"
+      },
+      {
+        "file": "app/api/cron/expire-checkouts/route.ts",
+        "comando": "prova vitest temporanea sul cancello del segreto dei sei cron (copia nello scratchpad della sessione)",
+        "esito": "12 verdi su 12: senza segreto configurato 503; segreto assente, vuoto, sbagliato, senza Bearer o in Basic 401; il client admin non viene mai toccato"
+      },
+      {
+        "file": "app/api/cron/expire-stale-orders/route.ts",
+        "comando": "prova vitest temporanea sul cancello del segreto dei sei cron (copia nello scratchpad della sessione)",
+        "esito": "12 verdi su 12: senza segreto configurato 503; segreto assente, vuoto, sbagliato, senza Bearer o in Basic 401; il client admin non viene mai toccato"
+      },
+      {
+        "file": "app/api/cron/external-price-alerts/route.ts",
+        "comando": "prova vitest temporanea sul cancello del segreto dei sei cron (copia nello scratchpad della sessione)",
+        "esito": "12 verdi su 12: senza segreto configurato 503; segreto assente, vuoto, sbagliato, senza Bearer o in Basic 401; il client admin non viene mai toccato"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "comando": "prova vitest temporanea sul cancello del segreto dei sei cron (copia nello scratchpad della sessione)",
+        "esito": "12 verdi su 12: senza segreto configurato 503; segreto assente, vuoto, sbagliato, senza Bearer o in Basic 401; il client admin non viene mai toccato"
+      },
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "bash tests/sql/harness/apply.sh mycity_s04_l04",
+        "esito": "293 migrazioni applicate, 0 fallite"
+      },
+      {
+        "file": "app/api/seller/orders/[id]/reject/route.ts",
+        "comando": "prova vitest temporanea: un negozio che non è quello dell'ordine prova a rifiutarlo e a rimettere la merce (copia nello scratchpad della sessione)",
+        "esito": "2 verdi su 2: 404 sul rifiuto e nessun annullo; la merce rientrata passa al database l'id di chi chiama"
+      },
+      {
+        "file": "app/api/seller/orders/[id]/merce-rientrata/route.ts",
+        "comando": "prova vitest temporanea: un negozio che non è quello dell'ordine prova a rifiutarlo e a rimettere la merce (copia nello scratchpad della sessione)",
+        "esito": "2 verdi su 2: 404 sul rifiuto e nessun annullo; la merce rientrata passa al database l'id di chi chiama"
+      },
+      {
+        "file": "app/auth/callback/route.ts",
+        "comando": "prova vitest temporanea con ritorni ostili, Origin estraneo, sito cliente con dati ostili e formule CSV (copia nello scratchpad della sessione)",
+        "esito": "49 verdi su 49: 16 ritorni ostili restano sul nostro dominio; next riflesso solo scappato; POST con Origin estraneo o null non verifica il codice; il sito cliente con dati ostili non contiene tag né attributi eseguibili; 13 inizi di formula CSV neutralizzati"
+      },
+      {
+        "file": "app/auth/confirm/route.ts",
+        "comando": "prova vitest temporanea con ritorni ostili, Origin estraneo, sito cliente con dati ostili e formule CSV (copia nello scratchpad della sessione)",
+        "esito": "49 verdi su 49: 16 ritorni ostili restano sul nostro dominio; next riflesso solo scappato; POST con Origin estraneo o null non verifica il codice; il sito cliente con dati ostili non contiene tag né attributi eseguibili; 13 inizi di formula CSV neutralizzati"
+      },
+      {
+        "file": "lib/agenzia/sito-finito/costruisci.ts",
+        "comando": "prova vitest temporanea con ritorni ostili, Origin estraneo, sito cliente con dati ostili e formule CSV (copia nello scratchpad della sessione)",
+        "esito": "49 verdi su 49: 16 ritorni ostili restano sul nostro dominio; next riflesso solo scappato; POST con Origin estraneo o null non verifica il codice; il sito cliente con dati ostili non contiene tag né attributi eseguibili; 13 inizi di formula CSV neutralizzati"
+      },
+      {
+        "file": "lib/csv-sicuro.ts",
+        "comando": "prova vitest temporanea con ritorni ostili, Origin estraneo, sito cliente con dati ostili e formule CSV (copia nello scratchpad della sessione)",
+        "esito": "49 verdi su 49: 16 ritorni ostili restano sul nostro dominio; next riflesso solo scappato; POST con Origin estraneo o null non verifica il codice; il sito cliente con dati ostili non contiene tag né attributi eseguibili; 13 inizi di formula CSV neutralizzati"
+      },
+      {
+        "file": "app/api/vision/extract-products/route.ts",
+        "comando": "prova vitest temporanea col portiere vero del middleware (copia nello scratchpad della sessione)",
+        "esito": "5 verdi su 5: cliente, fattorino e negozio non approvato 403 prima del modello; negozio approvato con l'AI spenta 503 senza chiamare il fornitore; POST da un altro sito 403"
+      },
+      {
+        "file": "app/api/vision/photo-order/route.ts",
+        "comando": "prova vitest temporanea col portiere vero del middleware (copia nello scratchpad della sessione)",
+        "esito": "5 verdi su 5: cliente, fattorino e negozio non approvato 403 prima del modello; negozio approvato con l'AI spenta 503 senza chiamare il fornitore; POST da un altro sito 403"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "La logica dei soldi nelle rotte admin di risoluzione delle dispute e di annullo ordine",
+        "perche": "Rotte solo admin con la guardia provata; importi e rimborsi sono di S02/S03"
+      },
+      {
+        "cosa": "Il resto di app/admin/users/page.tsx (circa 1400 righe di interfaccia)",
+        "perche": "Solo scansione: il cambio di ruolo dal browser si difende nel database, perimetro S05"
+      },
+      {
+        "cosa": "Le impostazioni di Supabase Auth e le chiavi del sito vero, fuori dal deposito",
+        "perche": "Non stanno nel codice, e il progetto vero è vietato"
+      },
+      {
+        "cosa": "Le funzioni del database chiamate dalle rotte admin",
+        "perche": "Funzioni con permessi alti: perimetro S05"
+      },
+      {
+        "cosa": "Il prompt che il sito manda all'AD per la scheda dell'agente e il flusso n8n che lo esegue",
+        "perche": "Chi esegue il modello e cosa può fare sta in n8n, fuori dal deposito del sito e dal lotto."
+      },
+      {
+        "cosa": "Le rotte AI con l'interruttore acceso (costi, modelli, filtri)",
+        "perche": "L'interruttore dell'AI per i negozi è spento e il client blocca ogni chiamata; tetti e modelli sono di S12, cosa fanno gli strumenti di S07."
+      },
+      {
+        "cosa": "Quali secchi dell’archivio dei file sono pubblici",
+        "perche": "Perimetro S05"
+      },
+      {
+        "cosa": "lib/api/middleware.ts per intero",
+        "perche": "File di un altro lotto: letti solo i wrapper usati qui."
+      },
+      {
+        "cosa": "La logica di scadenza e rimborso dentro expire-checkouts ed expire-stale-orders",
+        "perche": "Perimetro pagamenti (S02/S03): controllato solo il cancello del segreto"
+      },
+      {
+        "cosa": "Il corpo di operational-alerts, righe 111-1288",
+        "perche": "Lavoro interno dietro il segreto: controllati solo il cancello e l'escape dell'HTML"
+      },
+      {
+        "cosa": "Cosa fanno e quanto spendono le rotte AI del lotto",
+        "perche": "Perimetri S07 e S12; tutte respingono prima di tutto perché gli interruttori dell'AI sono spenti"
+      },
+      {
+        "cosa": "Le regole del database della chat",
+        "perche": "Perimetro S05"
+      },
+      {
+        "cosa": "La logica dei bonifici chiamata dal giro che li rilascia",
+        "perche": "Perimetro pagamenti (S02/S03): guardato solo chi può far partire la rotta"
+      },
+      {
+        "cosa": "lib/ordini/annulla.ts oltre la riga 560 e il rimborso nei carrelli di più negozi",
+        "perche": "Perimetro S03: il controllo di proprietà dell'annullo è prima di ogni scrittura"
+      },
+      {
+        "cosa": "lib/account/cancellazione.ts e lib/privacy/potature-ritenzione.ts nel dettaglio",
+        "perche": "Solo ricerca: fuori mandato"
+      },
+      {
+        "cosa": "lib/agenzia/* (giro dei siti dei clienti)",
+        "perche": "Nessun indirizzo dato dall'utente scaricato dal server trovato con la ricerca; non letto a fondo"
+      },
+      {
+        "cosa": "public/sw.js",
+        "perche": "Fuori lotto, non letto a fondo"
+      },
+      {
+        "cosa": "process-deletions righe 480-1123",
+        "perche": "Aiutanti interni dietro il segreto dei cron"
+      },
+      {
+        "cosa": "app/api/orders/cod/route.ts righe 160-500, 700-940, 1420-1670, 1800-2120, 2180-2327",
+        "perche": "La rotta ha 2327 righe: lette le parti dove si decide chi paga cosa (corpo, negozi e prodotti, prezzi dal server, sconto, credito, scrittura dell'ordine, email); non letti doppio invio, rollback, campanelle e statistiche."
+      },
+      {
+        "cosa": "app/api/returns/[id]/avanza/route.ts righe 320-621",
+        "perche": "Parte del rimborso dopo il controllo di chi comanda, che è stato letto (righe 1-320) ed è corretto."
+      },
+      {
+        "cosa": "lib/ordini/annulla.ts, lib/stripe/payout.ts (refundOrder), lib/net/ssrf-guard.ts, lib/rider/prova-del-fattorino.ts, lib/rate-limit",
+        "perche": "Fuori dal lotto: controllato solo che le rotte li chiamino dopo il controllo della proprietà."
+      },
+      {
+        "cosa": "Regole RLS della tabella dei resi",
+        "perche": "Perimetro di S05."
+      },
+      {
+        "cosa": "app/api/vision/extract-product/route.ts righe 1-195 e il secondo giro con la ricerca web",
+        "perche": "L'AI per i negozi è spenta nel client; prompt e abuso del modello sono di S07/S12"
+      },
+      {
+        "cosa": "app/api/stripe/checkout/route.ts righe 1-80",
+        "perche": "La rotta è chiusa dall'interruttore della carta, che è di S03: letti i controlli su negozio, prodotto, prezzi e cassa"
+      },
+      {
+        "cosa": "I gestori del webhook di Stripe in lib/stripe/webhook/*",
+        "perche": "Fuori lotto: nella rotta verificati firma, eventi di prova, conti collegati e anti-doppione"
+      },
+      {
+        "cosa": "Cosa fanno i flussi n8n che ricevono i dati dalle rotte del negozio",
+        "perche": "Stanno fuori dal deposito e n8n è vietato"
+      },
+      {
+        "cosa": "Regole per riga di prodotti, ordini e profili, e le funzioni con permessi alti",
+        "perche": "Perimetro S05"
+      },
+      {
+        "cosa": "Tetti di spesa e modelli dell'AI",
+        "perche": "Perimetro S12"
+      },
+      {
+        "cosa": "Cosa fanno gli strumenti AI del negozio",
+        "perche": "Perimetro S07"
+      },
+      {
+        "cosa": "Regole del secchio delle foto delle recensioni e scritture delle campagne dal browser",
+        "perche": "Policy di storage e RLS: perimetro S05"
+      },
+      {
+        "cosa": "Il portiere che riscrive gli host dei siti cliente",
+        "perche": "Fuori lotto: verificato solo che la rotta accetta soltanto host di siti cliente"
+      },
+      {
+        "cosa": "Cosa è raggiungibile dalla rete interna del sito vero",
+        "perche": "Vietato toccare Vercel e il sito vero"
+      },
+      {
+        "cosa": "Il router di Next acceso, con percorsi codificati",
+        "perche": "Servirebbe il server avviato: le prove sono state fatte sui gestori"
+      },
+      {
+        "cosa": "I tetti di spesa dell'AI",
+        "perche": "Perimetro S12"
+      },
+      {
+        "cosa": "L'indirizzo del chiamante e il freno di rete in lib/rate-limit.ts",
+        "perche": "Fuori dal lotto"
+      },
+      {
+        "cosa": "Le rotte AI senza interruttore proprio",
+        "perche": "Verificato solo che il client AI rifiuta con l'interruttore spento; cosa fanno gli strumenti è di S07"
+      },
+      {
+        "cosa": "app/api/ai/catalog-apply-bulk/route.ts: letto solo con ricerche mirate",
+        "perche": "controlli di proprietà e scritture, 1-329"
+      },
+      {
+        "cosa": "app/api/ai/catalog-batch/apply/route.ts: letto solo con ricerche mirate",
+        "perche": "controlli di proprietà e scritture, 1-489"
+      },
+      {
+        "cosa": "app/api/ai/catalog-batch/start/route.ts: letto solo con ricerche mirate",
+        "perche": "controlli di proprietà e scritture, 1-377"
+      },
+      {
+        "cosa": "app/api/ai/catalog-create-bulk/route.ts: letto solo con ricerche mirate",
+        "perche": "controlli di proprietà e scritture, 1-256"
+      },
+      {
+        "cosa": "app/api/ai/description/route.ts: letto solo con ricerche mirate",
+        "perche": "porta, interruttore e letture"
+      },
+      {
+        "cosa": "app/api/ai/diagnose/route.ts: letto solo con ricerche mirate",
+        "perche": "porta, interruttore e letture"
+      },
+      {
+        "cosa": "app/api/ai/improve-product/route.ts: letto solo con ricerche mirate",
+        "perche": "porta, interruttore e foto"
+      },
+      {
+        "cosa": "app/api/ai/product-chat/route.ts: letto solo con ricerche mirate",
+        "perche": "porta, interruttore e foto"
+      },
+      {
+        "cosa": "app/api/vision/extract-product/route.ts: il resto letto solo con ricerche mirate",
+        "perche": "195-330 letto; 330-530 solo ricerca su database, fetch e strumenti"
+      },
+      {
+        "cosa": "lib/email/unsubscribe.ts: letto solo con ricerche mirate",
+        "perche": "fino alla verifica HMAC"
+      },
+      {
+        "cosa": "app/auth/verify-email/page.tsx: letto solo con ricerche mirate",
+        "perche": "parametri, fetch, link e redirect"
+      },
+      {
+        "cosa": "lib/admin/etichette.ts: letto solo con ricerche mirate",
+        "perche": "funzioni pure, nessun accesso a database o rete"
+      },
+      {
+        "cosa": "lib/admin/regole-approvazione.ts: letto solo con ricerche mirate",
+        "perche": "funzioni pure, nessun accesso a database o rete"
+      },
+      {
+        "cosa": "lib/admin/vista-dei-coupon.ts: letto solo con ricerche mirate",
+        "perche": "funzioni pure, nessun accesso a database o rete"
+      },
+      {
+        "cosa": "lib/admin/vista-delle-campagne.ts: letto solo con ricerche mirate",
+        "perche": "funzioni pure, nessun accesso a database o rete"
+      },
+      {
+        "cosa": "lib/ai/tettoSpesa.ts: letto solo con ricerche mirate",
+        "perche": "solo la struttura: i tetti di spesa sono di S12"
+      },
+      {
+        "cosa": "lib/safe-redirect.ts: letto solo con ricerche mirate",
+        "perche": "safeInternalPath"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S04-001",
+      "trovato_da": "L03",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "sicurezza-auth",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S04-002",
+      "trovato_da": "L03",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "sicurezza-auth",
+      "prova_tipo": "umano",
+      "prova_eseguita": false,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S04-003",
+      "trovato_da": "L08",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (API): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "sicurezza-auth",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S04-004",
+      "trovato_da": "L02",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "sicurezza-auth",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S04-005",
+      "trovato_da": "L01",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "sicurezza-auth",
+      "prova_tipo": "umano",
+      "prova_eseguita": false,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S04-006",
+      "trovato_da": "L04",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "sicurezza-auth",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S04-007",
+      "trovato_da": "L04",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (permessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "sicurezza-auth",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    }
+  ],
+  "scartati": [
+    {
+      "id": "S04-008",
+      "perche": "il verificatore l’ha smentito: una regola del database già rimette in revisione chi cambia quei dati, e la prova guardava solo che la scrittura passasse"
+    }
+  ],
+  "regressioni": [],
+  "ricontrolli": [],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 12,
+    "permesso_regista": "nessun permesso oltre 12 (regista, 3/12 01:13)",
+    "usd": 40.16,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 60,
+      "input": 136,
+      "scritti_cache": 249279,
+      "letti_cache": 13754112,
+      "uscita": 56654,
+      "entrata_totale": 14003527
+    },
+    "token_subagenti": {
+      "agenti": 12,
+      "turni": 701,
+      "input": 1402,
+      "scritti_cache": 1821619,
+      "letti_cache": 89930896,
+      "uscita": 398705,
+      "entrata_totale": 91753917
+    },
+    "nota": "8 cercatori (uno per lotto) e 4 verificatori, due falle ciascuno, come ha detto la regista. usd = usage.cost_usd di get_session, letto alle 2026-12-03 01:18."
+  }
+}

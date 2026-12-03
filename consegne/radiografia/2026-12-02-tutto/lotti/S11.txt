@@ -1,0 +1,25 @@
+# lotto<TAB>file  (si legge con grep '^L01\t', mai per intero)
+L01	.github/workflows/backup-db.yml
+L01	.github/workflows/ci.yml
+L01	.github/workflows/deploy-dopo-ci.yml
+L01	.github/workflows/deriva-migrazioni-produzione.yml
+L01	.github/workflows/migrazioni-a-mano.yml
+L01	app/api/health/ready/route.ts
+L01	app/api/health/route.ts
+L01	app/opengraph-image.tsx
+L01	app/robots.ts
+L01	app/sitemap.ts
+L01	app/status/page.tsx
+L01	components/PushNotificationOptIn.tsx
+L01	components/PWAInstallBanner.tsx
+L01	components/ServiceWorkerRegister.tsx
+L01	lib/env.ts
+L02	lib/health-env.ts
+L02	lib/health/checks.ts
+L02	lib/health/titolare-check.ts
+L02	lib/installabile.ts
+L02	next.config.js
+L02	public/manifest.json
+L02	public/offline.html
+L02	public/sw.js
+L02	vercel.json

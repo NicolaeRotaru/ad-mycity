@@ -1,0 +1,270 @@
+{
+  "base": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "sintesi": {
+    "voci": 23,
+    "guardate": 13,
+    "tenute_dal_programma": 10,
+    "per_classe": {
+      "senza_data": 6,
+      "fermo": 13,
+      "senza_file": 3,
+      "file_ambigui": 1
+    },
+    "storia_corta": true
+  },
+  "esiti": [
+    {
+      "chiave": "rls-database|un buono regalo valido non si riesce a riscattare: il sito risponde che non hai i permessi",
+      "gravita": "grave",
+      "classe": "senza_data",
+      "conferma": "2026-11-07 (nascita)",
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|confermata una rimessa, la giornata del fattorino risulta versata anche per i contanti che incassa dopo, e la guardia della cancellazione lo lascia andare",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": true
+    },
+    {
+      "chiave": "privacy-legale|le recensioni dei clienti non si possono segnalare, mentre i termini promettono di togliere quelle non genuine",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma",
+      "gravita": "grave",
+      "classe": "senza_data",
+      "conferma": "2026-11-05 (nascita)",
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": true
+    },
+    {
+      "chiave": "privacy-legale|la consegna è un incasso di mycity, ma per quei soldi non nasce nessun documento fiscale e i termini mandano il cliente a chiedere la fattura al negozio",
+      "gravita": "grave",
+      "classe": "senza_data",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|le foto dei resi restano pubbliche su internet per sempre, anche dopo che il cliente cancella l'account",
+      "gravita": "grave",
+      "classe": "senza_data",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il negozio può chiudere un recesso senza rimborso dopo 14 giorni anche se il cliente ha riportato o spedito la merce, perché il cliente non ha modo di dirlo",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|un fattorino con patente o assicurazione scaduta continua a prendere consegne, e il profilo gli dice solo «in scadenza»",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»",
+      "gravita": "bloccante",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|la regola che dovrebbe fermare il codice rosso esiste su github ma è spenta, non guarda nessun ramo e aspetta un controllo che non esiste",
+      "gravita": "grave",
+      "classe": "senza_data",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|le email «ordine pronto» e «ordine consegnato» in produzione non partono mai: il grilletto che le accoda non c'è",
+      "gravita": "grave",
+      "classe": "senza_data",
+      "conferma": "2026-10-24 10:45 (riverifica)",
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|ogni unione su main pubblica in produzione senza aspettare la ci",
+      "gravita": "bloccante",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
+      "gravita": "bloccante",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "sicurezza-auth|il tetto di tre secondi del portiere puo bruciare la sessione di un cliente che era regolarmente dentro",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta",
+      "gravita": "grave",
+      "classe": "senza_file",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": true
+    },
+    {
+      "chiave": "rls-database|falla di sicurezza r319 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gravita": "grave",
+      "classe": "file_ambigui",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|gli ordini già fermati dal trigger della 063 restano con dispute_status open: la 184 vale solo per i reclami nuovi",
+      "gravita": "grave",
+      "classe": "senza_file",
+      "conferma": null,
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|in vendita ci sono 7 alimenti su 9 senza allergeni né ingredienti, e la migrazione nuova li lascia comprabili",
+      "gravita": "grave",
+      "classe": "senza_file",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    }
+  ]
+}

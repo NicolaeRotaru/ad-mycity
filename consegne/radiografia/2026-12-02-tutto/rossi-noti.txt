@@ -1,0 +1,19 @@
+ramo S03 radiografia-tutto-2026-12-02-s03
+ramo S01 radiografia-tutto-2026-12-02-s01
+ramo S02 radiografia-tutto-2026-12-02-s02
+finita S01
+finita S02
+finita S03
+ramo S04 radiografia-tutto-2026-12-02-s04
+ramo S04b radiografia-tutto-2026-12-02-s04b
+ramo S06 radiografia-tutto-2026-12-02-s06
+ramo S05 radiografia-tutto-2026-12-02-s05
+ramo S06b radiografia-tutto-2026-12-02-s06b
+ramo S07 radiografia-tutto-2026-12-02-s07
+finita S06b
+finita S07
+finita S04b
+quota allowed_warning
+finita S05
+finita S06
+finita S04
