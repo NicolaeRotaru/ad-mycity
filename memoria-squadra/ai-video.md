@@ -7,6 +7,7 @@ reparto: ai-video
 > Cosa ho imparato. Leggi all'inizio, aggiungi un ESITO alla fine di ogni lavoro.
 
 ## Esiti
+- 2026-12-03 12:57 · 3/12 12:50 Nicola: video solo su vast.ai; fermi Gateway, kit a mano, Kaggle e Modal · V4 C5 A4 K5 I2 M4 E3 (media 3.86) · atteso nessuna sessione spende più in video fuori da vast.ai → reale PR ad-mycity#1196 aperta, genera-video fermo (exit 2), 2 sessioni avvisate; programma vast.ai da costruire; credito vast.ai 0 dollari · #vast #video #decisione
 - 2026-07-01 · giro web · Reels IG 2026: formato scoperta (>4× interazioni vs singola immagine; watch medio 8,5 s YoY raddoppiato); caroselli per save · https://metricool.com/press-release-instagram-study-2026/ · reel bottega: hook 3 s + sottotitoli leggibili; non trattare IG come TikTok · #reel #instagram #format
 2026-06-24 · script reel S1-S4 · riusati piano-editoriale+pitch-garetti invece di riscrivere · 8 reel pronti (1 volto-saracinesca, 1 cargo-bike, 1 DOP-spedire, 1 ZTL-83€) · lezione: ancorare ogni reel a dato reale Garetti (Duomo 44, 3 DOP, ZTL 8-19) e mai numeri finti di iscritti · #reel #faro #causa
 2026-06-26 · reel-ricetta "la vera stella" (da Cortilia C4OCvpwoWa3) · format hook-a-domanda + prodotto-eroe DOP funziona per food locale (salvabilità+share) · cover 9:16 vera resa riusando spirito template prodotto-dop; gerarchia hook=domanda→risposta gialla SOTTO la domanda (non sopra) · lezione: la risposta-stella va DOPO la domanda, mai prima, o uccide il gap di curiosità · #reel #ricetta #cortilia #dop

@@ -8,9 +8,13 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { experimental_generateVideo as generateVideo } from 'ai';
-import { createGateway } from '@ai-sdk/gateway';
 globalThis.AI_SDK_LOG_WARNINGS = false;
+// Fermo dal 3/12/2026 12:50: Nicola, «ora creeremo contenuti video solo con vast, gli altri generatori non servono più».
+// Lo script resta come archivio (non si cancella niente) ma non spende più credito dell'AI Gateway in video.
+console.error('FERMO: dal 3/12/2026 i video si fanno solo su vast.ai (decisione di Nicola). Questo script dell\'AI Gateway non si usa più.');
+process.exit(2);
+const { experimental_generateVideo: generateVideo } = await import('ai');
+const { createGateway } = await import('@ai-sdk/gateway');
 const DIR = dirname(fileURLToPath(import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const CAL = resolve(arg('calendario', ''));

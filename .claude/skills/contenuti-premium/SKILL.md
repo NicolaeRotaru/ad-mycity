@@ -47,7 +47,7 @@ Le regole d'onestà stanno più sotto. Quanto Premium prendono Base e Business l
 
 ### Prima di cominciare (5 minuti)
 1. Leggi `creativi/studio-social/LEGGIMI.md` (i file del motore) e `consegne/social/BRIEF-SOCIAL.md` (il contratto JSON delle voci del calendario).
-2. Controlla il credito: `get_ai_gateway_usage` (strumento Vercel) o la pagina del gateway. **Se la settimana costa più del credito rimasto, fermati e chiedi** (vedi «Quando fermarsi»).
+2. Controlla il credito: `get_ai_gateway_usage` (strumento Vercel) o la pagina del gateway. Se la settimana ha clip video, guarda anche il credito di vast.ai: `curl -s https://console.vast.ai/api/v0/users/current/`, campo `credit` (dal 3/12 i video si fanno solo lì). **Se la settimana costa più del credito rimasto, fermati e chiedi** (vedi «Quando fermarsi»).
 3. Lavora su un ramo tuo. Nei contenitori cloud: `export NODE_USE_ENV_PROXY=1 PLAYWRIGHT_PATH=/opt/node22/lib/node_modules/playwright`, poi `cd creativi/studio-social && npm install` (una volta).
 
 ### Il processo (l'ordine che ha funzionato il 2/12)
@@ -80,7 +80,8 @@ Il controllo da solo, quando vuoi: `node controlla-premium.mjs --calendario ../.
 | **due settimane complete** (191 foto + 3 brani + 8 voci) | | **~4,86 $** |
 - Col credito gratuito (5 $) funzionano solo: `bfl/flux-2-klein-9b`, `bfl/flux-2-pro`, `microsoft/mai-image-2.7-flash`, `recraft/recraft-v4.1-flash`. Seedream, FLUX 3, GPT Image e Muse rispondono «free tier».
 - **FLUX vuole `providerOptions.blackForestLabs.{width,height}`** per la piena risoluzione: senza, esce piccola.
-- **Il video AI parte solo con almeno 10 $ caricati** (provati tutti e 7 i modelli). Senza, la strada è gratuita e a mano: `consegne/social/kit-video/` (Google Flow 50 crediti al giorno, Dreamina, Kling, TikTok AI Alive), oppure Kaggle (T4 gratis) + ComfyUI + Wan 2.2 TI2V-5B, che prova la sessione locale «Generatore clip video MyCity» sul PC di Nicola. Le clip pronte vanno in `video-ai/<id>/f0001.jpg…` e il motore le preferisce alla foto.
+- **I video AI si fanno solo su vast.ai** (Nicola, 3/12/2026 12:50: «ora creeremo contenuti video solo con vast, gli altri generatori non servono più»). Modello Wan 2.2 TI2V-5B (licenza Apache 2.0) in ComfyUI, su una scheda noleggiata: la RTX 5090 costava da 0,39 $ l'ora il 3/12; la stima è 3-4 minuti a clip, non ancora provata. Ogni noleggio spende soldi veri: è 🔴, parte con la firma di Nicola, e la macchina si distrugge appena le clip sono scaricate. La chiave sta nell'ambiente cloud «SDG» (host `console.vast.ai`, la mette il proxy). Il programma che noleggia, genera e scarica non c'è ancora: si parte da `genera_clip.py` della sessione «Generatore clip video MyCity», sul PC di Nicola. Non si usano più: i video dell'AI Gateway (`genera-video.mjs`, fermo), il kit gratuito a mano (`consegne/social/kit-video/`, archiviato), Kaggle e Modal. Le clip pronte vanno in `video-ai/<id>/f0001.jpg…` e il motore le preferisce alla foto.
+- **Settimane 3 e 4 (17-30/12): anche foto e voci su vast.ai** (Nicola, 3/12 17:00: «Tutto su vast.ai»). Modelli gratuiti con licenza commerciale; la strada la costruisce la sessione «Settimane 3 e 4 dei social su vast.ai». Finché non è provata, il passo 4 e il passo 5 qui sopra restano quelli dell'AI Gateway.
 - Lo strumento MCP di Vercel per le immagini risponde 401: si usa `genera-foto.mjs`.
 - Nei contenitori serve `NODE_USE_ENV_PROXY=1`, se no le chiamate non escono.
 

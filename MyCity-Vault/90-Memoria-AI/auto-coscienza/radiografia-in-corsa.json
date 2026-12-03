@@ -4,44 +4,6 @@
   "scansioni": [
     {
       "quando": "2026-09-03 22:35",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-896"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/spazzata-frase.mjs": "a314e0ead823"
-      }
-    },
-    {
-      "quando": "2026-09-03 22:35",
-      "casa": "pannello",
-      "dimensione": "robustezza-errori",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "AR-897",
-        "AR-898",
-        "AR-899",
-        "AR-900",
-        "AR-904",
-        "AR-905"
-      ],
-      "nota": "",
-      "file": {
-        "pannello/src/components/NumeriReport.tsx": "1df36c296ffa",
-        "pannello/src/lib/marketplace-db.ts": "b78f71788f6f"
-      }
-    },
-    {
-      "quando": "2026-09-03 22:35",
       "casa": "pannello",
       "dimensione": "coerenza-azioni",
       "repo": "ad",
@@ -8280,6 +8242,34 @@
       "nota": "",
       "file": {
         "scripts/backup-db.sh": "221d332a1044"
+      }
+    },
+    {
+      "quando": "2026-12-03 12:52",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/contenuti-premium/SKILL.md": "e908e9ae310d"
+      }
+    },
+    {
+      "quando": "2026-12-03 17:04",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/contenuti-premium/SKILL.md": "fd94066f7536"
       }
     },
     {
