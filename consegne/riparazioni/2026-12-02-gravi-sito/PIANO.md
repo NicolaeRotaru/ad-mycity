@@ -16,7 +16,9 @@ stato: ONDATA 3 finita; #411 unita e chiusa; foto in mycity#415; 4 rami aspettan
 - 02:41 mycity#411 unita (832c321, senza 999zl): chiuse nel registro rimborso dopo bonifico, avviso del debito,
   ordine fermo (`chiusure-411/`); la posizione era già gia_riparato_prima (nota). Foto ricucite su main `15a941d`
   → `73e5542`, copertura registrata, PR mycity#415.
-- Aspettano Nicola: «ok migrazioni» (999zl, poi 999zm) · rami ondata 2 (email, allergeni) · rami ondata 3 (recensioni,
+- ATTENZIONE (altra sessione, 02:52): il numero 999zm è già della mycity#410. Se le recensioni si uniscono, la loro
+  migrazione va rinumerata al primo libero (`ls migrations | grep 999z` su main, probabile 999zn) + `npm run db:types`.
+- Aspettano Nicola: «ok migrazioni» (999zl, poi quella delle recensioni) · rami ondata 2 (email, allergeni) · rami ondata 3 (recensioni,
   voto).
 
 ## Stato a 02:00
