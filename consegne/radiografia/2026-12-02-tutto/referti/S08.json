@@ -1,8 +1,8 @@
 {
   "sessione": "S08",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 17:41",
-  "finita": false,
+  "aggiornato": "2026-12-03 17:45",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -721,31 +721,9 @@
       "prova_eseguita": true,
       "esito_prova": "1 verde e 1 rosso. Controllo: logger.error fa 1 chiamata al conto Upstash (mc:errori-del-sito:production:…). Prova: onRequestError (instrumentation.ts vero) con un errore di render di /product/[id]: chiamate al conto 0, AssertionError «errore della pagina non contato: l'allarme ERRORI_DEL_SITO non lo vede».",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (lo stesso che ha verificato S08-001, su permesso della regista): rilanciata la prova, 1 verde e 1 rosso; onRequestError non conta l errore; grave regge; identico su main 7560b76",
       "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false
-    },
-    {
-      "id": "S08-008",
-      "trovato_da": "L06",
-      "dimensione": "api-backend",
-      "titolo": "Il telefono del negozio non suona quando nasce l'ordine: l'invio subito della notifica c'è ma nessuno lo chiama, e il giro ogni 5 minuti che lo sostituisce è spento finché non si accendono i lavori a orario",
-      "severita": "grave",
-      "file": "lib/push/subito.ts:116-205 · app/api/orders/cod/route.ts:2101-2180 · lib/stripe/webhook/ordini.ts:377 · app/api/cron/send-push/route.ts:24-37 · lib/cron/fermo-dei-lavori.ts:58-64",
-      "descrizione": "mandaSubitoLaPushDelNuovoOrdine (lib/push/subito.ts:116-205) è pronta ma nessuna rotta la chiama: né la rotta dei contanti (che dopo la risposta manda solo le email) né il webhook della carta (che a ordini.ts:377 scrive solo la campanella). La push al negozio parte solo dal giro app/api/cron/send-push, ogni 5 minuti; e quel giro, chiamato dal calendario di Vercel, con la configurazione predefinita risponde «fermo» e non manda niente (fermo-dei-lavori.ts:58-64: serve LAVORI_A_ORARIO=accesi). Il registro ha già questo difetto come minore («fino a 5 minuti dopo»): la prova mostra che la causa è l'aiutante non collegato, che finché i lavori sono fermi il ritardo diventa «mai», e che anche dopo resta il ritardo del giro, contro il fatto controllo.tre-livelli («il sito fa suonare i telefoni in pochi secondi»). Si propone di alzarlo a grave.",
-      "impatto": "Martedì alle 12:05 arriva un ordine veloce da 12 € per Pane Quotidiano: il freno della veloce dà 10 minuti al negozio. Con i lavori fermi il telefono del fornaio non suona mai; con i lavori accesi suona fra le 12:05 e le 12:10, cioè può arrivare a metà della finestra. Il negozio che non sa dell'ordine è una delle tre paure di controllo.tre-livelli.",
-      "fix": "Chiamare mandaSubitoLaPushDelNuovoOrdine(admin, orderIds) dentro dopoLaRisposta subito dopo aver scritto le campanelle, nella rotta dei contanti e nel webhook della carta (dopo suonaLaCampanellaAiNegozi): l'aiutante prende le campanelle in modo atomico e ridà al giro quelle non mandate, quindi non ci sono doppioni. Prova: dopo POST /api/orders/cod web-push.sendNotification deve essere chiamato almeno una volta. La rete di sicurezza (send-push) parte solo con LAVORI_A_ORARIO=accesi.",
-      "causa_radice": "La riparazione R02-004 ha scritto l'aiutante e le sue regole ma non l'ha collegato alle due rotte; il commento del giro (send-push/route.ts:24-29) lo dichiara. E la rete di sicurezza dipende da un interruttore spento per difetto.",
-      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L06/_s08_l06_push_nuovo_ordine.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l06_push_nuovo_ordine.test.ts --silent=false; rm tests/unit/_s08_l06_push_nuovo_ordine.test.ts",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "2 rossi. Primo: POST /api/orders/cod vero, web-push finto: email al negozio true, push mandate dalla rotta 0, AssertionError «nessuna push alla creazione dell'ordine». Secondo: GET /api/cron/send-push vero (segreto giusto, LAVORI_A_ORARIO vuota): 200 {ok:true, fermo:true} e push mandate 0.",
-      "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
-      "gia_noto": "deploy-sre|la notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi",
       "perimetro_altrui": null,
       "riservato": false
     }
@@ -762,6 +740,10 @@
     {
       "id": "S08-006",
       "perche": "vero, ma minore (regola ⑳): l'allarme ORDINE_DA_ACCETTARE ogni 5 minuti, la campanella e la telefonata di Nicola coprono l'ordine; un 429 sulla lettura è improbabile"
+    },
+    {
+      "id": "S08-008",
+      "perche": "vero, ma resta minore come nel registro (gia_noto): al lancio l email al negozio parte subito e Nicola telefona; ORDINE_DA_ACCETTARE avvisa dopo 5 minuti; i lavori fermi sono un passo previsto"
     }
   ],
   "regressioni": [
@@ -775,12 +757,30 @@
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 0,
-    "permesso_regista": null,
-    "usd": null,
+    "agenti": 12,
+    "permesso_regista": "no a 14 subagenti; sì a far verificare S08-007 e S08-008 da due dei sei verificatori già lanciati, uno per difetto, nessuno dei due cercatore di quei gravi",
+    "usd": 53.83,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 61,
+      "input": 134,
+      "scritti_cache": 253514,
+      "letti_cache": 14423497,
+      "uscita": 82127,
+      "entrata_totale": 14677145
+    },
+    "token_subagenti": {
+      "agenti": 12,
+      "agenti_misurati": 12,
+      "turni": 846,
+      "input": 1696,
+      "scritti_cache": 2066426,
+      "letti_cache": 135118212,
+      "uscita": 485501,
+      "entrata_totale": 137186334
+    },
+    "nota": "6 cercatori qa (uno per lotto) e 6 verificatori qa; due verificatori ripresi con un secondo grave ciascuno, senza lanci nuovi. Costo da get_session usage.cost_usd alle 2026-12-03 17:45."
   }
 }
