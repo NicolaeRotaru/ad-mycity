@@ -1,7 +1,7 @@
 {
   "sessione": "S10",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:49",
+  "aggiornato": "2026-12-03 18:52",
   "finita": false,
   "lotti": [
     {
@@ -31,8 +31,8 @@
     },
     {
       "id": "L06",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L07",
@@ -98,7 +98,15 @@
       "app/admin/cod-remittance/page.tsx",
       "app/admin/bonifici-rimborso/page.tsx",
       "app/admin/credito-del-rimborso/page.tsx",
-      "app/admin/error.tsx"
+      "app/admin/error.tsx",
+      "app/product/error.tsx",
+      "app/rider/error.tsx",
+      "app/returns/page.tsx",
+      "app/profile/returns/page.tsx",
+      "app/regali/page.tsx",
+      "app/regali/RegaliClient.tsx",
+      "app/promozioni/page.tsx",
+      "app/promozioni/layout.tsx"
     ],
     "file_letti_in_parte": [
       {
@@ -592,6 +600,106 @@
       {
         "file": "app/terms/page.tsx",
         "righe": "325-360"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "60-91"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "172-222"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "483-577"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "594-603"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "633-829"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1088-1174"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1336-1495"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1780-1832"
+      },
+      {
+        "file": "app/reset-password/page.tsx",
+        "righe": "104-489"
+      },
+      {
+        "file": "app/profile/gift-cards/page.tsx",
+        "righe": "196-258"
+      },
+      {
+        "file": "app/profile/loyalty/page.tsx",
+        "righe": "26-250"
+      },
+      {
+        "file": "app/profile/achievements/page.tsx",
+        "righe": "11-149"
+      },
+      {
+        "file": "app/profile/settings/page.tsx",
+        "righe": "700-745"
+      },
+      {
+        "file": "app/profile/settings/page.tsx",
+        "righe": "830-949"
+      },
+      {
+        "file": "app/profile/addresses/page.tsx",
+        "righe": "32-241"
+      },
+      {
+        "file": "app/profile/referral/page.tsx",
+        "righe": "1-14"
+      },
+      {
+        "file": "app/profile/referral/page.tsx",
+        "righe": "59-59"
+      },
+      {
+        "file": "app/profile/referral/leaderboard/page.tsx",
+        "righe": "1-8"
+      },
+      {
+        "file": "app/profile/referral/leaderboard/page.tsx",
+        "righe": "104-108"
+      },
+      {
+        "file": "app/rider/availability/page.tsx",
+        "righe": "14-324"
+      },
+      {
+        "file": "app/rider/earnings/page.tsx",
+        "righe": "3-236"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "185-230"
+      },
+      {
+        "file": "components/StickyAddToCart.tsx",
+        "righe": "18-217"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "238-252"
       }
     ],
     "file_eseguiti": [
@@ -779,9 +887,33 @@
         "file": "app/admin/disputes/page.tsx",
         "comando": "prove/L01/virgola.mjs e prove/L01/virgola-lang-it.mjs",
         "esito": "pista scartata: «12,50» nel campo Rimborso dipende dalla lingua del browser (1250 senza italiano, 12.50 con it-IT) e il server ha il tetto del rimborsabile"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "comando": "prove/L06/scheda.mjs tel base e pc base (dati finti iniettati nel browser)",
+        "esito": "telefono 390: nessuno sbordo, la barra fissa «Aggiungi» resta visibile in fondo; computer 1440: «Aggiungi al carrello» e «Compra ora» sopra la piega; consegna «da 3,00 € per tutto il carrello» come il registro"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "comando": "prove/L06/contrasto.mjs",
+        "esito": "contrasti sopra soglia: Aggiungi al carrello 8,52:1, Compra ora 17,35:1, prezzo 16,25:1, IVA inclusa 4,6:1"
+      },
+      {
+        "file": "app/reset-password/page.tsx",
+        "comando": "prove/L06/foto2.mjs anon /reset-password con link scaduto e con codice aperto altrove --solo-tel",
+        "esito": "in entrambi i casi un messaggio chiaro col modulo per chiedere un link nuovo"
+      },
+      {
+        "file": "app/regali/page.tsx",
+        "comando": "foto.mjs e prove/L06/foto2.mjs su profilo, disponibilità e guadagni del fattorino, resi, regali, promozioni, reimposta password, scheda prodotto",
+        "esito": "nessuna pagina più larga della finestra a 390 e 1440; con buoni, inviti, classifica e punti spenti le pagine lo dicono in modo onesto"
       }
     ],
     "non_guardato": [
+      {
+        "cosa": "i lotti L02",
+        "perche": "vedi il perché di ogni lotto"
+      },
       {
         "cosa": "i lotti L02, L06",
         "perche": "vedi il perché di ogni lotto"
@@ -897,6 +1029,22 @@
       {
         "cosa": "L01: pagine admin piene di dati (reclami, rimesse, bonifici con righe vere)",
         "perche": "il finto database risponde vuoto: i conti controllati leggendo il codice"
+      },
+      {
+        "cosa": "L06: scheda prodotto con varianti, promo attiva o prodotto escluso dal recesso per categoria",
+        "perche": "servono altre risposte finte; la barra «Esaurito» sulle taglie è già nota (S06b-001)"
+      },
+      {
+        "cosa": "L06: app/profile/settings/page.tsx righe 1-699 e 950-1003 (cambio password ed email, esportazione dei dati)",
+        "perche": "budget del lotto: priorità a scheda, reset, resi e regali"
+      },
+      {
+        "cosa": "L06: il cambio password con una sessione di recupero attiva",
+        "perche": "il finto database non emette PASSWORD_RECOVERY: il modulo letto solo nel codice"
+      },
+      {
+        "cosa": "L06: app/profile/page.tsx e app/profile/layout.tsx nel dettaglio",
+        "perche": "guardati solo dal testo estratto sul telefono"
       }
     ]
   },
