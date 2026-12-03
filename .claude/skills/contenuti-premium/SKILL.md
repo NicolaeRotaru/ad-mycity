@@ -37,11 +37,12 @@ Dei tempi, il 2/12 ne sono stati misurati solo due. Il montaggio: 56 pezzi su 56
 Per ogni marchio e ogni settimana:
 - **ogni giorno** un pezzo del feed (reel, carosello o post) e **almeno 2 storie** (il calendario ne ha 3);
 - **almeno metà dei pezzi con foto realistica o video** (foto vere del cliente se ci sono, altrimenti AI con la scritta «Foto creata con l'AI»);
-- **2 reel eroe** con voce narrante: gancio sotto 1,5 s, sottotitoli parola per parola, musica vera, finale che torna all'inizio;
+- **2 reel eroe** con voce narrante per ogni settimana del calendario: gancio sotto 1,5 s, sottotitoli parola per parola, musica vera, finale che torna all'inizio. La voce dev'essere allineata alle scene (una durata per ogni scena parlata, lo stesso testo) e il reel montato **dopo** la voce;
 - **reel fra 9 e 30 s**, con copertina, audio a **−14 LUFS**;
 - **etichetta AI** chiesta in `testi.md` quando il pezzo usa foto, video o voce AI;
 - **zero segnaposti** (`[DA VALIDARE]`, `{{`) nei testi a schermo;
-- **un collaudo indipendente** della settimana, scritto in un file (vedi il passo 7).
+- **un collaudo indipendente** che copre ogni giorno, scritto in un file (passo 8), con un esito che non dice «da correggere»: a correzioni fatte l'esito diventa «corretto»;
+- **nel pacchetto solo i pezzi controllati**: niente cartelle orfane, scartate o di marchi in bozza.
 Le regole d'onestà stanno più sotto. Quanto Premium prendono Base e Business lo decide Nicola: finché non lo dice, non si promette.
 
 ### Prima di cominciare (5 minuti)
@@ -98,6 +99,9 @@ Tutte corrette nel motore il 2/12. Se ne rivedi una, è una regressione: corregg
 - le sfocature erano lente → gradienti;
 - le grafiche di SDG coprivano quasi tutte le foto;
 - la parola accesa dei sottotitoli si mangiava lo spazio;
+- **(3/12) `ffmpeg` dentro un ciclo `while read` si mangia l'elenco** → sempre `ffmpeg -nostdin` negli script;
+- **(3/12) `ffprobe` su un'immagine rotta esce con 0 e larghezza 0** → si guarda il numero, non il codice d'uscita;
+- **(3/12) una skill nuova in `.claude/skills/` sparisce dal commit** se non ha la sua riga `!.claude/skills/<nome>` nel `.gitignore`;
 - **(3/12) le storie senza foto loro prendono la foto del feed del giorno, ma `testi.md` diceva «etichetta AI: non serve»**: 133 storie su 180. Corretto in `rendi.mjs`; il controllo lo ferma.
 
 ### Le regole delle piattaforme
