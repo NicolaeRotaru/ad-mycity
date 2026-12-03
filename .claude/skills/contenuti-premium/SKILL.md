@@ -37,12 +37,12 @@ Dei tempi, il 2/12 ne sono stati misurati solo due. Il montaggio: 56 pezzi su 56
 Per ogni marchio e ogni settimana:
 - **ogni giorno** un pezzo del feed (reel, carosello o post) e **almeno 2 storie** (il calendario ne ha 3);
 - **almeno metà dei pezzi con foto realistica o video** (foto vere del cliente se ci sono, altrimenti AI con la scritta «Foto creata con l'AI»);
-- **2 reel eroe** con voce narrante per ogni settimana del calendario: gancio sotto 1,5 s, sottotitoli parola per parola, musica vera, finale che torna all'inizio. La voce dev'essere allineata alle scene (una durata per ogni scena parlata, lo stesso testo) e il reel montato **dopo** la voce;
+- **2 reel eroe** con voce narrante per ogni settimana del calendario: gancio sotto 1,5 s, sottotitoli parola per parola, musica vera, finale che torna all'inizio. La voce dev'essere allineata alle scene (una durata per ogni scena parlata, lo stesso testo) e il reel montato con quella voce: `rendi.mjs` lascia accanto al reel `voce-usata.json`, e se la voce si rifà il reel si rimonta;
 - **reel fra 9 e 30 s**, con copertina, audio a **−14 LUFS**;
 - **etichetta AI** chiesta in `testi.md` quando il pezzo usa foto, video o voce AI;
 - **zero segnaposti** (`[DA VALIDARE]`, `{{`) nei testi a schermo;
-- **un collaudo indipendente** che copre ogni giorno, scritto in un file (passo 8), con un esito che non dice «da correggere»: a correzioni fatte l'esito diventa «corretto»;
-- **nel pacchetto solo i pezzi controllati**: niente cartelle orfane, scartate o di marchi in bozza.
+- **un collaudo indipendente** che copre ogni giorno, scritto in un file (passo 8), e il collaudo più recente (campo `data:`) deve avere un esito che **comincia** con «corretto», «via libera», «regge», «approvato» o «pronto». Tutto il resto è rosso;
+- **nel pacchetto solo i pezzi controllati**: niente cartelle orfane, scartate o di marchi in bozza. Il pacchetto vecchio dei giorni rifatti va in `output/archivio-pacchetti/`.
 Le regole d'onestà stanno più sotto. Quanto Premium prendono Base e Business lo decide Nicola: finché non lo dice, non si promette.
 
 ### Prima di cominciare (5 minuti)
@@ -60,7 +60,7 @@ Le regole d'onestà stanno più sotto. Quanto Premium prendono Base e Business l
 | 5 | **Voci dei reel eroe** | AD | `node genera-voce.mjs --calendario <cal> --da <D> --a <A>` → `voci/<id>/durate.json` | una frase ogni 13 s (limite 5 al minuto) |
 | 6 | **Musica** (solo se manca l'umore) | AD | `node genera-musica.mjs <umore> "descrizione in inglese"` → `musica-vera/<umore>.mp3`; un brano da 75 s serve molti reel | non misurato |
 | 7 | **Montaggio** | AD | `node rendi.mjs --calendario <cal> --da <D> --a <A> --paralleli 3` | 56 pezzi in ~20 min |
-| 8 | **Collaudo indipendente** | `qa-designer` con la lente del `direttore-creativo` | provini con `bash revisione.sh <marchio> <D> <A>`; referto in `consegne/social/collaudo-settimana-N.md` col frontmatter `tipo: collaudo`, `da:`, `a:`, `marchi:`, `esito:` | non misurato |
+| 8 | **Collaudo indipendente** | `qa-designer` con la lente del `direttore-creativo` | provini con `bash revisione.sh <marchio> <D> <A>`; referto in `consegne/social/collaudo-settimana-N.md` col frontmatter `tipo: collaudo`, `da:`, `a:`, `marchi:`, `data:`, `esito:` | non misurato |
 | 9 | **Correzioni** | AD | nei testi del calendario e, se serve, nel motore; poi rimonta solo i pezzi toccati (`--id <id>`); a lavoro fatto l'esito del collaudo diventa «corretto» | variabile |
 | 10 | **Reel eroe** | `direttore-creativo` | giudica i ganci e uccide il debole prima delle voci, non dopo | non misurato |
 | 11 | **Pacchetto** | AD | `bash pacchetto.sh <D> <A>` → `output/pacchetto/`. **Fa girare `controlla-premium.mjs` e si ferma se è rosso** | il controllo: ~1 s a pezzo |

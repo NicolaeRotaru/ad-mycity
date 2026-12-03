@@ -159,6 +159,8 @@ async function lavora(page, voce) {
   if (voce.formato === 'reel' && existsSync(dv)) {
     const d = JSON.parse(readFileSync(dv, 'utf8'));
     opts.voce = d.durate; opts.voceFile = d.durate.map((x, k) => (x ? join(DIR, 'voci', voce.id, `${k}.mp3`) : null));
+    // l'impronta della voce usata: controlla-premium.mjs la confronta con voci/<id>/durate.json (l'ora dei file non basta)
+    writeFileSync(join(cartella, 'voce-usata.json'), JSON.stringify({ durate: d.durate, testi: d.testi || [] }));
   }
   if (voce.formato === 'storia' && !voce.storia?.foto) {
     const n = Number(String(voce.id).match(/storia-(\d)/)?.[1] || 1), r = fotoDelGiorno(voce, n + 1);

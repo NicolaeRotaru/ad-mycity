@@ -11,7 +11,8 @@
 // Le regole (ognuna ha un codice, che compare nelle righe rosse):
 //   foto         almeno metà dei pezzi di ogni marchio con foto realistica o video (file in foto-ai/ o video-ai/)
 //   reel-eroe    almeno 2 reel eroe con voce ogni settimana del calendario e per marchio (1 se l'ultima ha meno di 4 giorni);
-//                voci/<id>/durate.json allineato alle scene parlate (durate per indice, stesso testo); reel.mp4 più nuovo della voce
+//                voci/<id>/durate.json allineato alle scene parlate (durate per indice, stesso testo); accanto al reel
+//                voce-usata.json (lo scrive rendi.mjs) uguale a quella voce
 //   feed         ogni giorno e per marchio almeno un reel, carosello o post
 //   storie       ogni giorno e per marchio almeno 2 storie; ogni storia con storia.mp4 (che si apre) e storia.jpg
 //   reel-file    ogni reel con reel.mp4 e copertina.jpg, lungo fra 9 e 30 secondi
@@ -22,7 +23,7 @@
 //   segnaposti   nessun «[DA VALIDARE]» (anche minuscolo) né «{{» nei testi a schermo e in testi.md
 //   onesta-sdg   nei testi di SDG mai «AI», «IA» né «intelligenza artificiale» (in maiuscolo: «ai clienti» va bene)
 //   collaudo     ogni giorno dentro un file di collaudo del marchio (frontmatter tipo: collaudo, da:, a:, marchi:, esito:),
-//                con un esito che non dice «da correggere», «bocciato» o «fermo»
+//                e il più recente (data:) con un esito che comincia con corretto / via libera / regge / approvato / pronto
 // --elenco <file> scrive i pezzi controllati (marchio/giorno/id): pacchetto.sh impacchetta solo quelli.
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -179,7 +180,13 @@ for (const v of voci) {
     if (existsSync(c(v, 'reel.mp4'))) {
       const d = sonda(c(v, 'reel.mp4'), durata);
       const dv = join(STUDIO, 'voci', v.id, 'durate.json');
-      if (existsSync(dv) && statSync(c(v, 'reel.mp4')).mtimeMs < statSync(dv).mtimeMs) rosso('reel-eroe', chi, 'reel.mp4 è più vecchio della voce: è stato montato prima, quindi la voce non c\'è. Rimonta il reel');
+      if ((v.scene || []).some((x) => x.voce) && existsSync(dv)) {
+        // rendi.mjs scrive accanto al reel la voce che ha usato: se manca o è diversa, il reel non ha questa voce
+        const impronta = (f) => { try { const j = JSON.parse(readFileSync(f, 'utf8')); return JSON.stringify([j.durate || [], j.testi || []]); } catch { return 'illeggibile'; } };
+        const usata = c(v, 'voce-usata.json');
+        if (!existsSync(usata)) rosso('reel-eroe', chi, 'manca voce-usata.json accanto al reel: è stato montato senza voce o da un motore vecchio. Rimonta il reel');
+        else if (impronta(usata) !== impronta(dv)) rosso('reel-eroe', chi, 'il reel è stato montato con una voce diversa da quella di adesso (voce-usata.json ≠ voci/<id>/durate.json). Rimonta il reel');
+      }
       if (!(d >= 9 && d <= 30)) rosso('reel-file', chi, `il reel dura ${d == null ? '?' : d.toFixed(1)} s: deve stare fra 9 e 30`);
       if (!haAudio(c(v, 'reel.mp4'))) rosso('audio', chi, 'il reel non ha audio');
       else {
@@ -233,18 +240,21 @@ const collaudi = [];
   }
 })(COLLAUDI, 0);
 const marchiDi = (k) => (k.marchi ? k.marchi.toLowerCase().replace(/[[\]"']/g, '').split(/[,\s]+/).filter(Boolean) : null);
-const NEGATIVO = /da correggere|bocciat|ferm|rosso|da rifare/i;
+// L'esito passa solo se COMINCIA con una parola buona: le frasi negative si possono scrivere in mille modi
+// («non regge», «respinto», «da rivedere»), quelle buone sono poche. Se più collaudi coprono lo stesso giorno,
+// decide il più recente (campo data:, a parità il nome del file).
+const BUONO = /^\s*(corrett|via libera|regge|approvat|pronto)/i;
+const recente = (a, b) => String(b.data || '').localeCompare(String(a.data || '')) || b.file.localeCompare(a.file);
 for (const m of marchi) {
-  // ogni giorno dev'essere dentro un collaudo del marchio, e quel collaudo non può dire «da correggere»
   const scoperti = [], negativi = new Map();
   for (const g of giorni) {
     if (!voci.some((v) => v.marchio === m && v.giorno === g)) continue;
-    const copre = collaudi.filter((k) => k.da <= g && k.a >= g && (!marchiDi(k) || marchiDi(k).includes(m)));
+    const copre = collaudi.filter((k) => k.da <= g && k.a >= g && (!marchiDi(k) || marchiDi(k).includes(m))).sort(recente);
     if (!copre.length) scoperti.push(g);
-    else if (copre.every((k) => !k.esito || NEGATIVO.test(k.esito))) for (const k of copre) negativi.set(k.file, k.esito || '(nessun esito)');
+    else if (!BUONO.test(copre[0].esito || '')) negativi.set(copre[0].file, copre[0].esito || '(nessun esito)');
   }
-  if (scoperti.length) rosso('collaudo', m, `${scoperti.length} giorni senza collaudo indipendente (${scoperti[0]}…${scoperti.at(-1)}): serve un file collaudo*.md in ${COLLAUDI} con frontmatter tipo: collaudo, da:, a:, marchi:, esito:`);
-  for (const [f, e] of negativi) rosso('collaudo', m, `il collaudo ${f.split('/').pop()} dice «${e}»: a correzioni fatte scrivi nell'esito «corretto» (o fai un collaudo nuovo)`);
+  if (scoperti.length) rosso('collaudo', m, `${scoperti.length} giorni senza collaudo indipendente (${scoperti[0]}…${scoperti.at(-1)}): serve un file collaudo*.md in ${COLLAUDI} con frontmatter tipo: collaudo, data:, da:, a:, marchi:, esito:`);
+  for (const [f, e] of negativi) rosso('collaudo', m, `il collaudo più recente, ${f.split('/').pop()}, dice «${e}»: l'esito deve cominciare con «corretto», «via libera», «regge», «approvato» o «pronto»`);
 }
 
 // ── il referto ─────────────────────────────────────────────────────────────────────────────────

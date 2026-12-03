@@ -65,7 +65,7 @@ function settimana(marchio = 'mycity', ritocca = {}) {
     const scene = (v.scene || []).filter((s) => s.voce);
     if (scene.length) { mkdirSync(join(dir, 'voci', v.id), { recursive: true }); writeFileSync(join(dir, 'voci', v.id, 'durate.json'), JSON.stringify({ durate: scene.map(() => 2.5) })); }
     const c = join(out, v.marchio, v.giorno, v.id); mkdirSync(c, { recursive: true });
-    if (v.formato === 'reel') { copyFileSync(VIDEO.giusto, join(c, 'reel.mp4')); writeFileSync(join(c, 'copertina.jpg'), 'jpg'); }
+    if (v.formato === 'reel') { copyFileSync(VIDEO.giusto, join(c, 'reel.mp4')); if (scene.length) writeFileSync(join(c, 'voce-usata.json'), JSON.stringify({ durate: scene.map(() => 2.5) })); writeFileSync(join(c, 'copertina.jpg'), 'jpg'); }
     else if (v.formato === 'storia') { copyFileSync(VIDEO.corto, join(c, 'storia.mp4')); writeFileSync(join(c, 'storia.jpg'), 'jpg'); }
     else if (v.formato === 'post') copyFileSync(PNG, join(c, 'post.png'));
     else v.slide.forEach((_, k) => copyFileSync(PNG, join(c, `slide-0${k + 1}.png`)));
@@ -201,6 +201,23 @@ test('verde se il collaudo, a correzioni fatte, dice «corretto» (anche con fin
   assert.equal(r.codice, 0, JSON.stringify(r.referto?.rossi));
 });
 
+for (const esito of ['non regge', 'respinto, rifare i reel', 'da rivedere', '']) {
+  test(`rosso se l'esito del collaudo è «${esito}»`, () => rossoSu(settimana('mycity', {
+    file: (_, __, coll) => writeFileSync(join(coll, 'collaudo-settimana-1.md'), `---\ntipo: collaudo\nda: 2026-12-03\na: 2026-12-09\nesito: ${esito}\n---\n`),
+  }), 'collaudo'));
+}
+
+test('verde con «via libera, tutto confermato» e «regge, nessun rosso»', () => {
+  for (const esito of ['via libera, tutto confermato', 'regge, nessun rosso']) {
+    const r = controlla(settimana('mycity', { file: (_, __, coll) => writeFileSync(join(coll, 'collaudo-settimana-1.md'), `---\ntipo: collaudo\nda: 2026-12-03\na: 2026-12-09\nesito: ${esito}\n---\n`) }));
+    assert.equal(r.codice, 0, `${esito}: ${JSON.stringify(r.referto?.rossi)}`);
+  }
+});
+
+test('decide il collaudo più recente: un ricollaudo bocciato batte il via libera vecchio', () => rossoSu(settimana('mycity', {
+  file: (_, __, coll) => writeFileSync(join(coll, 'collaudo-settimana-1-ricollaudo.md'), '---\ntipo: collaudo\ndata: 2026-12-04 10:00\nda: 2026-12-03\na: 2026-12-09\nesito: non regge\n---\n'),
+}), 'collaudo'));
+
 test('rosso se il collaudo copre solo una parte dei giorni', () => rossoSu(settimana('mycity', {
   file: (_, __, coll) => writeFileSync(join(coll, 'collaudo-settimana-1.md'), '---\ntipo: collaudo\nda: 2026-12-09\na: 2026-12-09\nesito: via libera\n---\n'),
 }), 'collaudo'));
@@ -232,12 +249,20 @@ test('rosso se una scena muta in testa fa slittare le voci', () => rossoSu(setti
   calendario: (v) => { v.find((x) => x.id === 'mycity-2026-12-03-virale').scene.unshift({ testo: 'Apertura muta', foto: 'mycity-2026-12-03-a' }); },
 }), 'reel-eroe'));
 
-test('rosso se il reel è stato montato prima della voce', () => rossoSu(settimana('mycity', {
-  file: (dir, out) => {
-    const r = join(out, 'mycity', '2026-12-03', 'mycity-2026-12-03-virale', 'reel.mp4');
-    utimesSync(r, new Date('2026-12-01T10:00:00Z'), new Date('2026-12-01T10:00:00Z'));
-  },
+test('rosso se il reel è stato montato senza la voce (manca voce-usata.json)', () => rossoSu(settimana('mycity', {
+  file: (_, out) => rmSync(join(out, 'mycity', '2026-12-03', 'mycity-2026-12-03-virale', 'voce-usata.json')),
 }), 'reel-eroe'));
+
+test('rosso se la voce è stata rifatta dopo il montaggio', () => rossoSu(settimana('mycity', {
+  file: (dir) => writeFileSync(join(dir, 'voci', 'mycity-2026-12-06-virale', 'durate.json'), JSON.stringify({ durate: [2.9, 3.1] })),
+}), 'reel-eroe'));
+
+test('l\'ora dei file non conta: un output riportato con l\'ora vecchia resta verde', () => {
+  const r = controlla(settimana('mycity', { file: (_, out) => {
+    const f = join(out, 'mycity', '2026-12-03', 'mycity-2026-12-03-virale', 'reel.mp4'); utimesSync(f, new Date('2026-01-01'), new Date('2026-01-01'));
+  } }));
+  assert.equal(r.codice, 0, JSON.stringify(r.referto?.rossi));
+});
 
 test('rosso con [da validare] minuscolo', () => rossoSu(settimana('mycity', {
   calendario: (v) => { v.find((x) => x.formato === 'post').didascalia = 'Ecco il pane [da validare]'; },
@@ -270,6 +295,15 @@ test('pacchetto.sh impacchetta solo i pezzi controllati e si ferma sul rosso', (
   assert.equal(r.status, 0, r.stderr + r.stdout);
   assert.ok(existsSync(join(caso.dir, 'output', 'pacchetto', 'mycity', '2026-12-03', 'mycity-2026-12-03-virale', 'reel.mp4')));
   assert.ok(!existsSync(join(caso.dir, 'output', 'pacchetto', 'mycity', '2026-12-05', 'mycity-vecchio-id')), 'la cartella orfana è finita nel pacchetto');
+  // secondo giro dopo una correzione: una slide tolta e un pezzo rinominato non devono restare nel pacchetto
+  const cal = JSON.parse(readFileSync(caso.cal, 'utf8'));
+  cal.find((v) => v.id === 'mycity-2026-12-04-feed').slide.pop();
+  rmSync(join(caso.dir, 'output', 'mycity', '2026-12-04', 'mycity-2026-12-04-feed', 'slide-02.png'));
+  writeFileSync(caso.cal, JSON.stringify(cal));
+  const r1 = spawnSync('bash', [join(caso.dir, 'pacchetto.sh'), GIORNI[0], GIORNI.at(-1)], { encoding: 'utf8', env });
+  assert.equal(r1.status, 0, r1.stderr + r1.stdout);
+  assert.ok(!existsSync(join(caso.dir, 'output', 'pacchetto', 'mycity', '2026-12-04', 'mycity-2026-12-04-feed', 'slide-02.jpg')), 'la slide tolta è rimasta nel pacchetto');
+  assert.ok(existsSync(join(caso.dir, 'output', 'archivio-pacchetti')), 'il pacchetto vecchio non è stato archiviato');
   rmSync(join(caso.dir, 'collaudi', 'collaudo-settimana-1.md'));
   rmSync(join(caso.dir, 'output', 'pacchetto'), { recursive: true });
   const r2 = spawnSync('bash', [join(caso.dir, 'pacchetto.sh'), GIORNI[0], GIORNI.at(-1)], { encoding: 'utf8', env });

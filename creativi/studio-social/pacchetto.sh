@@ -13,6 +13,14 @@ ELENCO=$(mktemp)
 if ! node controlla-premium.mjs "${args[@]}" --da "$DA" --a "$A" --elenco "$ELENCO"; then
   echo "Pacchetto fermo: lo standard Premium non c'è. Correggi i punti qui sopra e rilancia." >&2; rm -f "$ELENCO"; exit 1
 fi
+# Il pacchetto vecchio dei giorni da rifare si archivia (mai cancellare): così non restano slide tolte, pezzi scartati
+# o id rinominati da un giro precedente.
+ORA=$(date +%Y%m%d-%H%M%S)
+for p in output/pacchetto/*/*/; do
+  [ -d "$p" ] || continue
+  g=$(basename "$p"); [[ "$g" < "$DA" || "$g" > "$A" ]] && continue
+  m=$(basename "$(dirname "$p")"); mkdir -p "output/archivio-pacchetti/$ORA/$m"; mv "$p" "output/archivio-pacchetti/$ORA/$m/$g"
+done
 # Solo i pezzi che il controllo ha guardato: niente cartelle orfane, scartate o di marchi fuori dal controllo.
 while read -r rel; do
   [ -n "$rel" ] || continue
