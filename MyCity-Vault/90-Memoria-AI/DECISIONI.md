@@ -2320,3 +2320,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché così:** il prodotto è una pagina sola, il kit visita, da leggere in cinque minuti in macchina. Nessuno della squadra contatta i negozi: prepara, Nicola parla. Prezzi e condizioni si citano dal registro dei fatti, mai copiati. Nessuna leva fuori listino (sconti, mesi gratis, garanzie) è autorizzata: resta 🔴.
 - **Effetto collaterale voluto:** il numero dei senior passa da 120 a 128 in tutti i file vivi; le frasi storiche restano vere, scritte in parole.
 - **Colore:** 🟡 modifica alla macchina; la firma è la frase di Nicola qui sopra.
+
+## 2026-12-03 23:25 — La squadra conquista negozi: il controllo dei fogli si ferma al terzo rosso, decide Nicola (🟡)
+- **Chi e quando:** l'AD, seguito della richiesta di Nicola delle 22:20 («crea un intera squadra di senior ed esperti che mi aiutano a convincere i negozi/botteghe ad entrare»).
+- **Cosa:** tre collaudi indipendenti della lente «sa diventare rosso?» su tre fogli di visita veri (una macelleria, un forno, una frutta e verdura). Tutti e tre bocciati. Il controllo `cervello/kit-visita-check.mjs` dopo il secondo giro prende le frasi già viste, ma l'ultimo collaudo gli ha fatto passare 31 frasi false su 33 scritte in modo nuovo.
+- **Perché ci si ferma:** la regola del collaudo vieta il quarto giro sullo stesso pezzo. La scelta fra restringi, semplifica o continua è di Nicola (card in AZIONI-IN-ATTESA, 23:25). Intanto la pagina della squadra e COMANDI dicono il vero: il verde del controllo non vuol dire che ogni fatto torna.
+- **Corretto nel frattempo, perché erano fatti sbagliati e non un giro nuovo:** i kit non propongono più busta di fine giornata, richiami, ordinazioni con data e prenotazioni; gli esempi di orario non cadono più a negozio chiuso; la risposta sul telefono dice come si avvisa il negozio oggi (`avvisi.negozio`). La regola «vale la riga più recente del registro» è tolta: sceglieva la riga sbagliata. Un contrasto si scrive e si chiede a Nicola.
+- **Colore:** 🟡 modifica alla macchina, dentro la firma di Nicola delle 22:20.

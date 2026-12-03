@@ -33,15 +33,18 @@ le visite non dicono quali funzionano.
 ## Chi c'è
 Il capofila è vendite, che sceglie il negozio dalla fila di `negozi.ingresso`. Con lui lavorano otto colleghi.
 Sei scrivono una parte del foglio della visita: la tabella più sotto dice quale. Gli altri due lavorano prima e dopo.
-allenatore-vendita fa la prova in chat prima della visita e il ripasso dopo. passaparola-negozianti chiede una
+allenatore-vendita fa la prova in chat prima della visita e, dopo, il debrief: l'analisi di com'è andata. passaparola-negozianti chiede una
 presentazione quando un negozio dentro ha visto un risultato vero. Ogni senior ha il suo kit in
 `MyCity-Vault/07-Agenti/kit/<nome>-KIT.md`.
 
 ## Dopo la visita
-L'allenatore fa il ripasso dalle note di Nicola: un punto forte e una cosa da cambiare. Le obiezioni nuove entrano
+L'allenatore fa il debrief dalle note di Nicola: un punto forte e una cosa da cambiare. Le obiezioni nuove entrano
 nell'elenco. Il profilo del titolare si confronta con quello che è successo. Vendite aggiorna la fila dei negozi.
 
 ## Un solo foglio in uscita
+Se hai solo la foto o il nome di un'attività nuova, la skill `scheda-da-foto` fa la scheda e il preventivo. Per
+convincere un negozio si usa il foglio della visita: riusa i dati della scheda, se c'è, e prende le risposte alle
+obiezioni solo dal catalogo di gestione-obiezioni. Al banco si porta una pagina sola, questa.
 Il prodotto della squadra è **una pagina sola**: `consegne/vendite/AAAA-MM-GG-kit-visita-<negozio>.md`.
 La apre vendite. Ogni collega scrive solo la sua parte lì dentro, e non apre file suoi per la stessa visita.
 | Parte del foglio, nell'ordine in cui si legge | Chi la scrive |

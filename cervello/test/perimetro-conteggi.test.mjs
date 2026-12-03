@@ -9,7 +9,7 @@
 // sbagliato, deve essere trovato. Se quella torna verde per sbaglio, il perimetro è di nuovo un
 // elenco e il difetto è tornato senza che nessuno lo veda.
 //
-// La seconda che conta davvero è quella sui sottoinsiemi: «73 senior su 128» è una frase giusta, e
+// La seconda che conta davvero è quella sui sottoinsiemi: «73 senior su 120» è una frase giusta, e
 // una guardia che la chiama errore si impara a scorrere in due giorni. Un freno rumoroso è un freno
 // spento — con l'aggravante che sembra acceso.
 
@@ -64,9 +64,9 @@ test("il reale+1 è ammesso: l'AD a volte si conta e a volte no", () => {
   assert.equal(conteggiDi("x.md", "130 agenti", 128).length, 1);
 });
 
-test("LA SECONDA CHE CONTA: «73 senior su 128» è una frase giusta, non un errore", () => {
-  assert.equal(conteggiDi("cervello/eta-referto.mjs", "73 senior su 128 non hanno mai consegnato", 128).length, 0);
-  assert.equal(eParziale("73 senior su 128", "73 senior".length), true);
+test("LA SECONDA CHE CONTA: «73 senior su 120» è una frase giusta, non un errore", () => {
+  assert.equal(conteggiDi("cervello/eta-referto.mjs", "73 senior su 120 non hanno mai consegnato", 128).length, 0);
+  assert.equal(eParziale("73 senior su 120", "73 senior".length), true);
 });
 
 test("anche una scomposizione è un conto di un gruppo, non del roster", () => {

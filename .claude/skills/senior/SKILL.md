@@ -13,7 +13,7 @@ description: >-
 
 # Radiografia dei senior — il mansionario
 
-> 120 mansionari sono un organigramma solo se rispondono. Altrimenti sono 120 file.
+> 128 mansionari sono un organigramma solo se rispondono. Altrimenti sono 128 file.
 > Il difetto tipico di questo organo non è l'agente che sbaglia: è **l'agente che non viene mai
 > chiamato**, e che quindi non sbaglia mai — e nessuno se ne accorge.
 

@@ -356,7 +356,7 @@ async function sonda() {
     const fermo = mancante || a.vuoto || gg > GIORNI_STALLO;
     return {
       reparto,
-      deroga: derogheConQuaderno.includes(reparto), // AR-623: non è uno dei 120, ma il suo lavoro conta
+      deroga: derogheConQuaderno.includes(reparto), // AR-623: non è uno dei senior, ma il suo lavoro conta
       esiste: a.esiste,
       mancante,
       righe_esito: a.righe,
