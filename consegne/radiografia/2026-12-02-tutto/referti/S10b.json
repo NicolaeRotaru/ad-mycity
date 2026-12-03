@@ -1,7 +1,7 @@
 {
   "sessione": "S10b",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:45",
+  "aggiornato": "2026-12-03 18:48",
   "finita": false,
   "lotti": [
     {
@@ -1167,13 +1167,13 @@
       "impatto": "Il titolare di un bar col Business da 200 € al mese legge che orari, menu e prezzi «li controlliamo insieme» e che niente esce senza il suo sì; accetta, e il sito va online subito con prezzi e orari presi in rete e mai confermati: un cliente trova chiuso o un prezzo che il banco non fa.",
       "fix": "Allineare i testi alla regola firmata: togliere «niente va online senza il tuo sì» da SitoPronto e AnteprimaServizio e dire cosa succede («va online appena è pronto, con quello che sappiamo; quello da confermare lo sistemiamo con te dopo»); oppure tenere fuori dal sito pubblicato quello che è da confermare. Col sito già online la frase non si può comunque scrivere.",
       "causa_radice": "I testi della bozza sono del 24-27/11, quando valeva l'anteprima da approvare; la firma del 28/11 («il sito va online subito») ha cambiato solo i pezzi che lavorano dopo l'accettazione.",
-      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/L05-sito-senza-il-tuo-si.cjs",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-013.cjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "exit 1: i componenti veri resi da soli dicono «niente va online senza il tuo sì» in tre punti (SitoPronto di un bar, SitoPronto di SDG con l'iframe del sito già online, la bozza in AnteprimaServizio), contro il registro che dice online subito",
+      "esito_prova": "exit 1: SitoPronto di SDG col sito già online e «Niente va online senza il tuo sì»; stessa frase nel SitoPronto di un bar e nella bozza di AnteprimaServizio",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: agenzia.lavoro-all-accettazione (28/11 15:16) dice online subito senza anteprima, nessuna firma più recente; i componenti resi da soli promettono il sì in 3 casi su 3; grave regge (attenuante: oggi SitoPronto solo per due attività); ancora su main 7560b76",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -1189,13 +1189,13 @@
       "impatto": "Un bar sceglie il Business da 200 € al mese convinto che la vetrina sia compresa, vende 1.000 € in un mese tramite MyCity e nel bonifico del lunedì trova 100 € in meno, che nessuna pagina del preventivo gli aveva detto.",
       "fix": "Aggiungere a FRASE_CONDIZIONI (lib/agenzia/preventivo.ts) una frase letta da COMMISSIONE_PERCENTO («Sui prodotti venduti tramite MyCity resta il 10%, come per tutti»), che arriva da sola su AbbonamentiInBreve, /seller/abbonamento e sul link; correggere il commento di testa (righe 16-19).",
       "causa_radice": "I testi del preventivo nascono con la regola del 24/11 (canone sì, percentuale no), che il commento di preventivo.ts:18 descrive ancora; il 26/11 la regola è cambiata e la frase non è stata aggiunta.",
-      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/L05-abbonati-senza-il-10.cjs",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-014.cjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "exit 1: AbbonamentiInBreve reso da solo mostra 100 e 200 € al mese senza il 10%; FRASE_CONDIZIONI non lo nomina, «Solo MyCity» sì; /seller/abbonamento dal server locale come negozio non lo dice; il registro dice che il 10% resta",
+      "esito_prova": "exit 1: nessuna delle superfici dell'abbonamento nomina il 10%, lo nomina solo «Solo MyCity»; /seller/abbonamento:210 dice «comprendono … la vetrina su MyCity»",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: pricing.commissione (26/11) e pricing.abbonamento (2/12) dicono che il 10% resta; FRASE_CONDIZIONI, AbbonamentiInBreve, fasce e /seller/abbonamento non lo nominano, solo «Solo MyCity» sì; grave regge; su main 7560b76 riparato solo in parte (la pagina del link ora lo dice)",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -1211,35 +1211,13 @@
       "impatto": "Un titolare che ha già il suo sito legge che «il sito nuovo va lì» e stampa quell'indirizzo sui volantini; il sito nuovo esce invece su un indirizzo vercel.app e sul suo resta il vecchio. Chi non ha un sito si aspetta un .it comprato da noi che non arriverà.",
       "fix": "Mostrare nella bozza l'indirizzo che il sito avrà davvero (percorsoDelSito o il primo candidato di candidatiDelDominio), dire il dominio proprio come «più avanti, su richiesta» senza promettere l'acquisto; a chi ha già un sito «lo colleghiamo quando sarà possibile».",
       "causa_radice": "indirizzoSuggerito() del 23/11 inventa «<nome>.it» per rendere vera l'anteprima; dal 28-29/11 la consegna è passata a /sito/… e poi a nome.vercel.app, ma la bozza legge ancora il vecchio suggerimento.",
-      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/L05-dominio-promesso.cjs",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-015.cjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "exit 1: l'anteprima resa promette «fornodiprova.it … prima di comprarlo verifichiamo che sia libero»; gli indirizzi dati dal codice sono /sito/forno-di-prova-00000000 e forno-di-prova*.vercel.app; il registro dice «per ora /sito/»; nessun codice compra un dominio",
+      "esito_prova": "exit 1: «fornodiprova.it … prima di comprarlo verifichiamo che sia libero» e «lo teniamo, e il sito nuovo va lì», contro /sito/forno-di-prova-00000000 e forno-di-prova.vercel.app",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
-      "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false
-    },
-    {
-      "id": "S10b-016",
-      "trovato_da": "L05",
-      "dimensione": "flussi-conversione",
-      "titolo": "Al negozio approvato senza abbonamento la dashboard dice che per andare online deve pagare almeno 100 euro al mese, mentre stare su MyCity è gratis",
-      "severita": "grave",
-      "file": "lib/agenzia/riquadro-abbonamento.ts:35-37 · components/seller/RiquadroAbbonamento.tsx:95-99 · migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql:8-13",
-      "descrizione": "In cima alla dashboard il negozio iscritto da solo e approvato legge «La tua vetrina non è ancora visibile sul marketplace» e «Scegli un abbonamento: appena è attivo, la tua vetrina va online e i servizi li facciamo noi», con le tre fasce da 100, 200 e 300 € al mese; nessuna via gratis. Il segno visibile_senza_abbonamento lo mette solo l'agente che sceglie «Solo MyCity». Il registro (pricing.mycity_gratuita, 1-2/12) dice: «MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente». È legato a S10b-006 (profilo contro dashboard): la risposta di Nicola qui sotto dice quale dei due testi è giusto.",
-      "impatto": "Un fornaio si iscrive da /sell il 4/12 e viene approvato: legge che per farsi vedere deve pagare almeno 100 € al mese, e se ne va o paga per una cosa che è gratuita. È il contrario del motivo per cui ora si inseriscono tutte le attività: essendo gratuita, è più facile farle entrare.",
-      "fix": "Serve la decisione di Nicola: un negozio iscritto da solo e approvato entra gratis come quelli inseriti dall'agente? Se sì, all'approvazione si mette visibile_senza_abbonamento, o la dashboard offre «Solo MyCity, gratis col 10%». In ogni caso il testo non lega la vetrina all'abbonamento.",
-      "causa_radice": "La modalità demo del 24-27/11 (migrazione 709) è venuta prima della decisione «MyCity gratuita» dell'1-2/12; la via gratis è stata aggiunta solo nel percorso dell'agente (lib/agenzia/solo-mycity.ts).",
-      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/L05-vetrina-a-pagamento.cjs",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "exit 1: il registro dice MyCity gratis; la dashboard al telefono, dal server locale come negozio, chiede l'abbonamento per la vetrina con 100, 200 e 300 € al mese e nessuna via gratis",
-      "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: bozza resa da sola promette il .it da comprare (o «il sito nuovo va lì»), le funzioni vere danno solo /sito/… e *.vercel.app, nessun codice compra o collega un dominio; grave regge; ancora su main 7560b76",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -1257,6 +1235,10 @@
     {
       "id": "S10b-011",
       "perche": "vero ma minore (regola ⑳): la linea del tempo sbaglia solo sulla pagina del negoziante, dove targhetta e riquadro del codice dicono il ritiro giusto; nessun soldo né dato toccato"
+    },
+    {
+      "id": "S10b-016",
+      "perche": "smentito: il testo segue la regola firmata negozi.modalita-demo (27/11), ancora in vigore; diventa grave solo se Nicola decide che anche chi si iscrive da solo entra gratis (domanda per Nicola)"
     }
   ],
   "regressioni": [],
@@ -1265,7 +1247,7 @@
   "domande_per_nicola": [
     "Il pulsante «Contatta il venditore» apre la chat interna, mentre il fatto del 31/10 sul contatto dalla scheda dice WhatsApp o telefono: è una decisione non ancora eseguita, non un difetto d'aspetto. Va bene così fino al pacchetto previsto?",
     "Nel registro dei fatti negozi.modalita-demo (27/11) dice che un negozio esce dalla demo solo con un abbonamento, mentre pricing.mycity_gratuita (3/12 01:08) dice che un negozio entra gratis e vende col 10% anche senza abbonamento: oggi vale il secondo? Il registro va allineato.",
-    "Un negozio che si iscrive da solo e viene approvato deve entrare gratis e farsi vedere sul marketplace come quelli inseriti dall'agente con «Solo MyCity»? Dalla risposta dipende se si cambia solo il testo della dashboard o anche la regola dei negozi nuovi in modalità demo (difetti S10b-016 e S10b-006)."
+    "Un negozio che si iscrive da solo e viene approvato deve entrare gratis e farsi vedere sul marketplace come quelli inseriti dall'agente con «Solo MyCity»? Dalla risposta dipende se si cambia solo il testo della dashboard o anche la regola dei negozi nuovi in modalità demo (la voce scartata S10b-016 e il difetto S10b-006): oggi la regola firmata negozi.modalita-demo dice che esce dalla demo solo con un abbonamento, mentre pricing.mycity_gratuita parla della via gratis solo tramite il venditore."
   ],
   "conto": {
     "agenti": 8,
