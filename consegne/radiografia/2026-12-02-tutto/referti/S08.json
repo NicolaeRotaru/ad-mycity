@@ -1,20 +1,839 @@
 {
   "sessione": "S08",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 17:18",
+  "aggiornato": "2026-12-03 17:37",
   "finita": false,
-  "lotti": [],
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "app/admin/layout.tsx",
+      "app/admin/error.tsx",
+      "app/admin/ordini-sdg/page.tsx",
+      "app/admin/pages/page.tsx",
+      "app/admin/page.tsx",
+      "app/admin/agenti/page.tsx",
+      "app/admin/archivio/page.tsx",
+      "app/admin/bonifici-rimborso/page.tsx",
+      "app/admin/credito-del-rimborso/page.tsx",
+      "app/admin/bozze-sito/page.tsx",
+      "app/admin/lavoro-consegnato/page.tsx",
+      "app/admin/cod-remittance/page.tsx",
+      "app/admin/disputes/page.tsx",
+      "app/admin/orders/page.tsx",
+      "app/admin/orders/[id]/page.tsx",
+      "app/admin/home/page.tsx",
+      "app/api/admin/configurazione/route.ts",
+      "components/hooks/useNotificationsCount.ts",
+      "lib/vista-query.ts",
+      "lib/pagamenti/tasso-autorizzazione.ts",
+      "app/admin/today/page.tsx",
+      "app/admin/sos/page.tsx",
+      "app/admin/sos/lettura-degli-sos.ts",
+      "app/admin/preventivi/page.tsx",
+      "app/api/admin/abbonamenti-in-contanti/route.ts",
+      "app/api/admin/agenti/route.ts",
+      "app/api/admin/assistenza/route.ts",
+      "app/api/admin/bozze-sito/route.ts",
+      "app/api/admin/branding/route.ts",
+      "app/api/admin/categories/route.ts",
+      "app/api/admin/chiudi-consegna/route.ts",
+      "app/api/admin/cms/[slug]/route.ts",
+      "app/api/admin/cod-incasso-dichiarato/route.ts",
+      "app/admin/payouts/page.tsx",
+      "lib/queries/cruscotto-oggi.ts",
+      "app/api/cron/operational-alerts/route.ts",
+      "app/api/cron/expire-checkouts/route.ts",
+      "app/api/cron/expire-stale-orders/route.ts",
+      "app/api/cron/abandoned-carts/route.ts",
+      "app/api/cron/external-price-alerts/route.ts",
+      "app/api/cron/archivio-sei-mesi/route.ts",
+      "app/api/admin/cod-remittance/route.ts",
+      "app/api/admin/contanti-da-stripe/route.ts",
+      "app/api/admin/credito-del-rimborso/route.ts",
+      "app/api/admin/daily-drops/route.ts",
+      "app/api/admin/disputes/[id]/resolve/route.ts",
+      "app/api/admin/home/route.ts",
+      "app/api/admin/lavoro-consegnato/route.ts",
+      "app/api/admin/orders/[id]/cancel/route.ts",
+      "app/api/admin/orders/rimborsi-da-dividere/route.ts",
+      "app/api/admin/preventivi-col-link/route.ts",
+      "app/api/admin/products/route.ts",
+      "app/api/admin/registro-visite/route.ts",
+      "app/api/admin/segnalazioni/accogli/route.ts",
+      "app/api/admin/users/[id]/archivia/route.ts",
+      "app/api/admin/users/[id]/delete/route.ts",
+      "app/api/admin/users/[id]/kyc/route.ts",
+      "app/api/admin/users/[id]/moderate/route.ts",
+      "app/api/admin/users/[id]/riapri/route.ts",
+      "lib/account/archiviazione.ts",
+      "lib/cron/fermo-dei-lavori.ts",
+      "lib/audit.ts",
+      "lib/rimborsi/credito-da-controllare.ts",
+      "vercel.json",
+      "app/api/cron/send-push/route.ts",
+      "app/api/cron/send-emails/route.ts",
+      "app/api/cron/veloce-non-confermata/route.ts",
+      "app/api/cron/siti-dei-clienti/route.ts",
+      "app/api/cron/riquadra-casse/route.ts",
+      "app/api/health/route.ts",
+      "app/api/health/ready/route.ts",
+      "app/api/newsletter/route.ts",
+      "app/api/newsletter/confirm/route.ts",
+      "app/api/unsubscribe/route.ts",
+      "app/api/track/route.ts",
+      "app/api/support/conversation/route.ts",
+      "app/status/page.tsx",
+      "app/error.tsx",
+      "app/global-error.tsx",
+      "components/admin/RimborsiDaDividere.tsx",
+      "components/admin/ChiudiConsegna.tsx",
+      "components/admin/ArchiviaAttivita.tsx",
+      "lib/push/send.ts",
+      "lib/email/sentinella-posta-ordini.ts",
+      "lib/health/checks.ts",
+      "instrumentation.ts",
+      "instrumentation-client.ts",
+      "lib/analytics/sentry-config.ts",
+      "lib/analytics/sentry.tsx",
+      "lib/analytics/errore-registrato.ts",
+      "lib/activity.ts",
+      "lib/cron-health.ts",
+      "lib/cron-cancellazioni.ts",
+      "lib/carrelli-abbandonati.ts",
+      "lib/admin/esporta-csv.ts",
+      "lib/admin/esporta-utenti.ts",
+      "lib/admin/elenco-utenti.ts",
+      "lib/admin/regole-approvazione.ts",
+      "lib/admin/scritture-delle-campagne.ts",
+      "lib/admin/vista-dei-coupon.ts",
+      "lib/admin/account-assistenza.ts",
+      "lib/admin/editor-della-home.ts",
+      "lib/admin/ricerca-prodotti.ts",
+      "lib/admin/segnalazioni-testi.ts",
+      "lib/admin/spese-del-cliente.ts",
+      "lib/analytics/ga.ts",
+      "lib/analytics/gtag-avvio.ts",
+      "lib/analytics/ambiente.ts",
+      "lib/analytics/server.ts",
+      "lib/analytics/tracciamento.ts",
+      "lib/analytics/indirizzo-senza-dati-personali.ts",
+      "lib/analytics/registro-accessi.ts",
+      "lib/analytics/riconcilia-consenso.ts",
+      "lib/analytics/visita-prodotto.ts",
+      "lib/analytics/ga-client-id.ts",
+      "lib/analytics/varianti-dai-cookie.ts",
+      "lib/assistenza/porta.ts",
+      "components/SupportChatButton.tsx",
+      "components/SupportChatModal.tsx",
+      "components/analytics/EventiAccessoOAuth.tsx",
+      "sentry.server.config.ts",
+      "sentry.edge.config.ts",
+      "lib/email/client.ts",
+      "lib/email/ritmo-della-coda.ts",
+      "lib/push/subito.ts",
+      "lib/push/dispositivo.ts",
+      "lib/esito-scrittura.ts",
+      "lib/logger.ts",
+      "lib/health/titolare-check.ts",
+      "lib/health-env.ts",
+      "lib/salute-marketplace.ts",
+      "lib/letture-cruscotto.ts",
+      "lib/email/avviso-messaggio-negozio.ts",
+      "lib/email/annullo-nel-carrello.ts",
+      "lib/email/unsubscribe.ts",
+      "lib/user-agent.ts",
+      "lib/experiments.ts",
+      "lib/stripe/webhook/posta-non-partita.ts",
+      "lib/analytics/filmato-senza-dati-personali.ts",
+      "lib/analytics/chiave-checkout.ts",
+      "lib/analytics/porta-di-ingresso.ts",
+      "lib/admin/etichette.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/admin/activity/page.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "app/admin/funnel/page.tsx",
+        "righe": "1-260"
+      },
+      {
+        "file": "app/admin/events/page.tsx",
+        "righe": "100-185"
+      },
+      {
+        "file": "app/admin/coupons/page.tsx",
+        "righe": "60-140"
+      },
+      {
+        "file": "app/admin/audit/page.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "app/admin/delivery/page.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "components/admin/AdminSidebar.tsx",
+        "righe": "40-140"
+      },
+      {
+        "file": "components/admin/AdminSidebar.tsx",
+        "righe": "236-329"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "169-330"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "470-490"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "610-640"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "704-770"
+      },
+      {
+        "file": "lib/rimborsi/bonifici-da-fare.ts",
+        "righe": "291-395"
+      },
+      {
+        "file": "lib/cassa/quadratura.ts",
+        "righe": "60-108"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2960-3185"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "140-330"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "380-500"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "540-580"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "600-680"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "700-740"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "1-300"
+      },
+      {
+        "file": "app/admin/shop-of-month/page.tsx",
+        "righe": "1-140"
+      },
+      {
+        "file": "app/admin/products/page.tsx",
+        "righe": "55-135"
+      },
+      {
+        "file": "app/admin/products/[id]/edit/page.tsx",
+        "righe": "36-160"
+      },
+      {
+        "file": "app/admin/products/new/page.tsx",
+        "righe": "95-135"
+      },
+      {
+        "file": "app/admin/support/page.tsx",
+        "righe": "30-110"
+      },
+      {
+        "file": "app/admin/support-chat/page.tsx",
+        "righe": "20-60"
+      },
+      {
+        "file": "app/admin/sponsored/page.tsx",
+        "righe": "85-150"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "610-641"
+      },
+      {
+        "file": "lib/guadagni/negozio.ts",
+        "righe": "215-302"
+      },
+      {
+        "file": "lib/cassa/registra-incasso.ts",
+        "righe": "40-373"
+      },
+      {
+        "file": "lib/stato-vista.ts",
+        "righe": "52-92"
+      },
+      {
+        "file": "lib/supabase/blocchi.ts",
+        "righe": "1-20"
+      },
+      {
+        "file": "lib/supabase/blocchi.ts",
+        "righe": "72-95"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "610-806"
+      },
+      {
+        "file": "lib/api/segreti.ts",
+        "righe": "20-39"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "44-75"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "500-650"
+      },
+      {
+        "file": "lib/stripe/webhook/comune.ts",
+        "righe": "127-172"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "183-215"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "505-700"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3090-3180"
+      },
+      {
+        "file": "migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/api/cron/release-payouts/route.ts",
+        "righe": "1-557"
+      },
+      {
+        "file": "app/api/cron/process-deletions/route.ts",
+        "righe": "96-182"
+      },
+      {
+        "file": "components/admin/AdminSidebar.tsx",
+        "righe": "100-200"
+      },
+      {
+        "file": "components/admin/MenuAccountAdmin.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "components/admin/home/HomeSectionsEditor.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "630-807"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "2025-2045"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "2125-2170"
+      },
+      {
+        "file": "lib/cassa/registra-incasso.ts",
+        "righe": "321-373"
+      },
+      {
+        "file": "lib/analytics/posthog.tsx",
+        "righe": "1-620"
+      },
+      {
+        "file": "lib/analytics/events.ts",
+        "righe": "1-285"
+      },
+      {
+        "file": "lib/admin/vista-delle-campagne.ts",
+        "righe": "140-343"
+      },
+      {
+        "file": "lib/audit-azioni.ts",
+        "righe": "1-113"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "640-800"
+      },
+      {
+        "file": "lib/csv-sicuro.ts",
+        "righe": "60-107"
+      },
+      {
+        "file": "lib/consent.ts",
+        "righe": "45-57"
+      },
+      {
+        "file": "lib/consent.ts",
+        "righe": "179-183"
+      },
+      {
+        "file": "lib/errors.ts",
+        "righe": "1-300"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "227-307"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "2100-2200"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "405-470"
+      },
+      {
+        "file": "lib/stripe/webhook/comune.ts",
+        "righe": "100-290"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "270-300"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "336-345"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "707-777"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "905-945"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "app/api/admin/configurazione/route.ts",
+        "comando": "cp /tmp/claude-0/s/980333123894/scratchpad/L01/_s08_l01_avviso_chiave.test.tsx tests/unit/ && npx vitest run tests/unit/_s08_l01_avviso_chiave.test.tsx",
+        "esito": "2 rossi, 1 verde: rotta 503 senza chiave, riquadro assente"
+      },
+      {
+        "file": "tests/unit/la-cabina-admin-non-scambia-un-guasto-per-un-vuoto.test.tsx",
+        "comando": "npx vitest run tests/unit/<file>, una alla volta, su questa e altre 17 prove delle voci chiuse del lotto L01",
+        "esito": "tutte verdi: nessuna altra regressione"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "comando": "cp /tmp/claude-0/s/980333123894/scratchpad/L02/_s08_l02_resi-caduti.test.tsx tests/unit/ && npx vitest run tests/unit/_s08_l02_resi-caduti.test.tsx",
+        "esito": "1 verde, 1 rosso: il difetto c'è"
+      },
+      {
+        "file": "tests/unit/il-cruscotto-di-oggi-non-dice-zero-quando-non-ha-letto.test.ts",
+        "comando": "npx vitest run tests/unit/il-cruscotto-di-oggi-non-dice-zero-quando-non-ha-letto.test.ts",
+        "esito": "11 verdi"
+      },
+      {
+        "file": "tests/unit/la-consolle-degli-sos-non-dice-tutto-tranquillo-al-buio.test.ts",
+        "comando": "npx vitest run tests/unit/la-consolle-degli-sos-non-dice-tutto-tranquillo-al-buio.test.ts",
+        "esito": "9 verdi"
+      },
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "bash tests/sql/harness/apply.sh mycity_s08_l03",
+        "esito": "293 migrazioni applicate, 0 fallite; poi psql sul database mycity_s08_l03: tutti gli stati usati dal sorvegliante esistono; la memoria allarmi tiene 24h30"
+      },
+      {
+        "file": "app/api/admin/users/[id]/archivia/route.ts",
+        "comando": "cp /tmp/claude-0/s/980333123894/scratchpad/L03/_s08_l03_archivio_ordini_aperti.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l03_archivio_ordini_aperti.test.ts",
+        "esito": "rosso: 200 ok, accesso chiuso, ordine ACCEPTED"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "comando": "cp /tmp/claude-0/s/980333123894/scratchpad/L03/_s08_l03_sorvegliante_annullato_non_rimborsato.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l03_sorvegliante_annullato_non_rimborsato.test.ts",
+        "esito": "rosso: 200 nessuna anomalia, storno fallito non sorvegliato"
+      },
+      {
+        "file": "app/api/cron/send-push/route.ts",
+        "comando": "cp /tmp/claude-0/s/980333123894/scratchpad/L04/_s08_l04_push_muta.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l04_push_muta.test.ts",
+        "esito": "2 rossi: 403 per 12 giri dà 200 ok e battito riuscito; 410 segna la notifica gestita senza errori né avvisi"
+      },
+      {
+        "file": "tests/unit/ogni-lavoro-periodico-e-sorvegliato.test.ts",
+        "comando": "npx vitest run tests/unit/ogni-lavoro-periodico-e-sorvegliato.test.ts",
+        "esito": "4 verdi"
+      },
+      {
+        "file": "tests/unit/cron-health.test.ts",
+        "comando": "npx vitest run tests/unit/cron-health.test.ts",
+        "esito": "7 verdi"
+      },
+      {
+        "file": "tests/unit/onda3-r06-006-il-lavoro-che-passa-ma-non-riesce.test.ts",
+        "comando": "npx vitest run tests/unit/onda3-r06-006-il-lavoro-che-passa-ma-non-riesce.test.ts",
+        "esito": "5 verdi"
+      },
+      {
+        "file": "tests/unit/riparazione-onda2-r08-002-errore-registrato-davvero.test.tsx",
+        "comando": "npx vitest run tests/unit/riparazione-onda2-r08-002-errore-registrato-davvero.test.tsx",
+        "esito": "13 verdi"
+      },
+      {
+        "file": "lib/analytics/indirizzo-senza-dati-personali.ts",
+        "comando": "cp /tmp/claude-0/s/980333123894/scratchpad/L05/_s08_l05_probe2.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l05_probe2.test.ts",
+        "esito": "email e telefoni oscurati; un caso raro di URIError giudicato minore e non scritto"
+      },
+      {
+        "file": "tests/unit/l-email-della-carta-legge-gli-orari-del-negozio.test.ts",
+        "comando": "npx vitest run tests/unit/l-email-della-carta-legge-gli-orari-del-negozio.test.ts",
+        "esito": "1 verde (base di confronto)"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "comando": "cp /tmp/claude-0/s/980333123894/scratchpad/L06/_s08_l06_indirizzo_negozio_carta.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l06_indirizzo_negozio_carta.test.ts",
+        "esito": "1 rosso"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "comando": "cp /tmp/claude-0/s/980333123894/scratchpad/L06/_s08_l06_indirizzo_negozio_contanti.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l06_indirizzo_negozio_contanti.test.ts",
+        "esito": "1 rosso"
+      },
+      {
+        "file": "instrumentation.ts",
+        "comando": "cp /tmp/claude-0/s/980333123894/scratchpad/L06/_s08_l06_errori_non_contati.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l06_errori_non_contati.test.ts",
+        "esito": "1 verde, 1 rosso"
+      },
+      {
+        "file": "lib/push/subito.ts",
+        "comando": "cp /tmp/claude-0/s/980333123894/scratchpad/L06/_s08_l06_push_nuovo_ordine.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l06_push_nuovo_ordine.test.ts",
+        "esito": "2 rossi"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "app/admin/daily-drops, branding, categories, pages/[slug]",
+        "perche": "pagine di contenuto: guardate solo le letture e le scritture sui dati"
+      },
+      {
+        "cosa": "resto di activity (330-521) e funnel (260-513)",
+        "perche": "pagine di analisi già coperte da molte voci riparate"
+      },
+      {
+        "cosa": "funzioni del database e regole di accesso dal vivo",
+        "perche": "database vero vietato, database locale riservato ad altri lotti; lette solo le migrazioni"
+      },
+      {
+        "cosa": "app/admin/users/page.tsx righe 740-1712 (disegno, schede, esportazione)",
+        "perche": "guardate con grep solo le scritture e la gestione degli errori"
+      },
+      {
+        "cosa": "app/admin/sponsored, shop-of-month, segnalazioni oltre le righe indicate",
+        "perche": "fuori dal cuore S08 e già coperti nel registro"
+      },
+      {
+        "cosa": "contenuto dei lavori a orario",
+        "perche": "lo guarda la sessione del tema"
+      },
+      {
+        "cosa": "le prove esistenti dei lavori a orario del lotto",
+        "perche": "la suite intera non si lancia; eseguite solo le due prove nuove"
+      },
+      {
+        "cosa": "interni di refundOrder e annullaERimborsa oltre le righe citate",
+        "perche": "perimetro delle sessioni sui pagamenti"
+      },
+      {
+        "cosa": "le regole del Pannello (secondo livello) oltre una ricerca di parole",
+        "perche": "progetto separato"
+      },
+      {
+        "cosa": "valori veri in produzione di LAVORI_A_ORARIO, SUPPORT_EMAIL, Sentry e Upstash",
+        "perche": "vietato l'accesso a Vercel e al database vero"
+      },
+      {
+        "cosa": "app/api/cron/process-deletions/route.ts righe 183-1123",
+        "perche": "privacy e cancellazioni, fuori dal cuore S08; guardato solo il percorso di conteggio"
+      },
+      {
+        "cosa": "lib/ordini/veloce-non-confermata.ts e lib/agenzia/* chiamati dai lavori a orario",
+        "perche": "contenuto dei lavori: lo guarda la sessione del tema"
+      },
+      {
+        "cosa": "components/admin/LoadError.tsx, AdminUI.tsx, corpo di ExternalDataPanel e HomeSectionConfigForm",
+        "perche": "componenti di presentazione senza scritture né conteggi"
+      },
+      {
+        "cosa": "stato reale di produzione (lavori a orario, chiavi VAPID)",
+        "perche": "vietato toccare Vercel e il database vero"
+      },
+      {
+        "cosa": "contenuto dei lavori a orario e doppio giro",
+        "perche": "fuori dal lotto (L03, L04)"
+      },
+      {
+        "cosa": "lib/analytics/posthog.tsx righe 620-666 (misure web-vitals)",
+        "perche": "PostHog è spento al lancio (lib/funzioni-al-lancio.ts:141)"
+      },
+      {
+        "cosa": "comportamento reale di Sentry sul sito vero",
+        "perche": "vietato toccare Vercel e il sito vero; dal codice risulta spento per scelta, già nel registro come minore"
+      },
+      {
+        "cosa": "dominio e mittente veri della posta (mittente verificato su Resend, SPF, DKIM, DMARC)",
+        "perche": "si vede solo dal pannello di Resend o dalle variabili di Vercel, vietati da qui"
+      },
+      {
+        "cosa": "valore vero di LAVORI_A_ORARIO e durata massima della rotta dei contanti su Vercel",
+        "perche": "vietato leggere Vercel; l'accensione dei lavori è già tracciata nel lavoro aperto"
+      },
+      {
+        "cosa": "lib/errors.ts righe 300-471 e il resto di lib/email/templates.ts",
+        "perche": "traduzioni di messaggi e testi: letti solo i pezzi del nuovo ordine e i link"
+      }
+    ]
   },
-  "difetti": [],
+  "difetti": [
+    {
+      "id": "S08-001",
+      "trovato_da": "L02",
+      "dimensione": "dati-analytics",
+      "titolo": "Se il controllo di resi e reclami non riesce, il pannello dei bonifici scrive «Fermo: reclamo o contestazione» su ogni contante e dice a Nicola che lunedì non c'è niente da versare, senza avvisarlo",
+      "severita": "grave",
+      "file": "app/admin/payouts/page.tsx:470-491 · app/admin/payouts/page.tsx:492-498 · lib/guadagni/negozio.ts:237-252",
+      "descrizione": "La lettura dei bonifici controlla resi e reclami a blocchi di 150 ordini (righe 478-486). Se anche una sola di queste letture fallisce, `letturaCaduta` diventa vero e tutti i contanti HELD ricevono `pratica_aperta = true` (righe 488-491). Fermare il pagamento è voluto: il commento dice «Una lettura caduta li ferma tutti». Il guasto però non esce dalla funzione: l'oggetto restituito (righe 492-498) non porta `letturaCaduta`, e quindi la pagina non mostra nessun avviso. Ogni riga viene poi classificata da `fermoPerReclamo`/`gruppoDelPannello` (lib/guadagni/negozio.ts:237-252) come «Fermo: reclamo o contestazione». Il risultato a schermo: «Da versare lunedì» a 0,00 €, il riquadro «Contanti da versare» a 0 senza la parola «almeno», il tasto «Bonifico fatto» sparito, e su ogni contante la scritta di un reclamo che non esiste. La lettura degli ordini è riuscita, quindi la schermata di errore (vistaDaQuery) non scatta. Il guasto si ripara da solo alla rilettura successiva, che parte ogni 60 secondi solo con la scheda in primo piano: è un errore di passaggio, non fisso.",
+      "impatto": "Lunedì 7/12 mattina Nicola apre «Payout venditori» per il bonifico a Pane Quotidiano: 25,00 € di contanti consegnati il 2/12, rimessa confermata. Una lettura dei resi va in timeout. La pagina mostra «Da versare lunedì 0,00 €» e la riga «Fermo: reclamo o contestazione», senza tasto e senza avviso. Nicola chiude convinto che ci sia un reclamo e che non ci sia niente da pagare: il bonifico salta o slitta, oppure chiama il fornaio per un reclamo inesistente. È proprio la paura «soldi sbagliati» e il caso «un errore di lettura diventa niente da fare».",
+      "fix": "Restituire `letturaCaduta` insieme alle righe. Con la lettura caduta: mostrare in cima un avviso rosso («Non riesco a controllare resi e reclami: i contanti da versare sono fermi finché non li leggo. Riprova») con il tasto Riprova. Dare alle righe un'etichetta loro («Fermo: resi e reclami non letti») al posto di «reclamo o contestazione». Mostrare «Contanti da versare» e «Da versare lunedì» come «non so» e non come 0,00 €. Il blocco del tasto resta com'è.",
+      "causa_radice": "Il ripiego sicuro (fermare tutto) riusa il segnale `pratica_aperta`, che significa «c'è un reclamo», e la bandierina del guasto resta dentro queryFn. Così uno stato «non lo so» diventa uno stato normale con un significato falso: la stessa famiglia di difetti che altrove è già stata chiusa con vistaDaQuery.",
+      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L02/_s08_l02_resi-caduti.test.tsx tests/unit/ && npx vitest run tests/unit/_s08_l02_resi-caduti.test.tsx ; rm tests/unit/_s08_l02_resi-caduti.test.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Il test monta la pagina vera con React Query vero, la rotta admin vera per contanti-da-stripe e un Supabase finto che applica i filtri (copia dell'attrezzatura di riparazione-r05-bonifici-del-lunedi.test.tsx). Il finto fa fallire la sola tabella `returns`. Risultato: 1 superato, 1 fallito. Controllo (resi letti): «Da versare lunedì 25,00 €» e riga «Da versare». Difetto (resi non letti): DA VERSARE LUNEDI = «0,00 €», RIGA = «#CONTAN18 novContanti25,00 €Fermo: reclamo o contestazione», AVVISO RESI = false. AssertionError: «nessun reclamo esiste, ma la riga dice Fermo: reclamo o contestazione».",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-002",
+      "trovato_da": "L03",
+      "dimensione": "api-backend",
+      "titolo": "Se Nicola archivia un negozio che ha ordini pagati ancora aperti, il sito risponde «fatto» e nessuno prepara più quegli ordini: il negozio non può più entrare per accettarli o prepararli",
+      "severita": "grave",
+      "file": "app/api/admin/users/[id]/archivia/route.ts:61-90 · lib/account/archiviazione.ts:60-153 · lib/account/archiviazione.ts:126-133 · app/api/admin/users/[id]/delete/route.ts:70-79 · migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql:33-53 · app/api/cron/operational-alerts/route.ts:423-443",
+      "descrizione": "La rotta controlla solo il ruolo (61-64), poi chiama archiviaAttivita (65) e risponde {ok:true} (90). archiviaAttivita (60-153) legge soltanto gli abbonamenti (78-97). Poi scrive la riga d'archivio e chiude l'accesso con un blocco di 100 anni (126-133). Non legge mai gli ordini del negozio. Un ordine NEW o ACCEPTED pagato con la carta resta aperto, ma il titolare non può più entrare per accettarlo, segnarlo «Pronto» o rifiutarlo. La cancellazione (process_expired_deletions, migrazione 572, righe 33-53) aspetta proprio gli ordini aperti e i soldi da incassare. L'archiviazione no, eppure per i negozi ha preso il posto di «Elimina»: la rotta delete (70-79) accetta di cancellare un negozio solo se è già archiviato. La risposta non contiene nessun avviso, quindi chi ha premuto il tasto non sa che ci sono clienti in attesa. Il primo segnale arriva dal sorvegliante come ACCETTATO_MAI_PRONTO, ma solo dopo la fine della fascia (operational-alerts 423-443). Gli ordini NEW scadono e si annullano da soli senza che il negozio li abbia mai visti.",
+      "impatto": "Martedì alle 10:00 un negozio che smette viene archiviato (motivo «altro»). Ha in corso un ordine con la carta da 18 €, accettato per «Oggi · 13:00–16:30». La rotta risponde 200, il titolare viene buttato fuori e l'ordine resta ACCEPTED. Il cliente ha pagato e aspetta la consegna. Nicola lo scopre solo dall'allarme «accettato e mai pronto» dopo le 16:30, e deve annullarlo e rimborsarlo a mano. Gli ordini «Domani» del negozio, ancora in NEW, scadono e si annullano senza che il negozio li veda.",
+      "fix": "Prima di scrivere la riga d'archivio, archiviaAttivita deve leggere gli ordini del negozio con la stessa regola della 572: ordini non consegnati e non annullati, pagati o in contanti, più i bonifici HELD, PENDING_SELLER_ONBOARDING, PROCESSING, FAILED e AWAITING_REMITTANCE. Se ce ne sono, la rotta risponde 409 con il numero degli ordini e la frase «chiudili o annullali, poi archivia». In alternativa si archivia ma l'accesso si chiude solo dopo l'ultimo ordine, e la risposta elenca gli ordini aperti. Il caso va aggiunto come prova in tests/unit/l-attivita-si-archivia-e-non-si-cancella.test.ts.",
+      "causa_radice": "L'archiviazione (29/11) è nata per i prospect, che non hanno ordini, e ha copiato le guardie di «Elimina» sulle persone: admin, non se stessi, 20 all'ora. Non ha copiato quella sugli ordini, che in «Elimina» vive nel database (572) e non nella rotta.",
+      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L03/_s08_l03_archivio_ordini_aperti.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l03_archivio_ordini_aperti.test.ts; rm -f tests/unit/_s08_l03_archivio_ordini_aperti.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO (1 failed). Riga stampata: ESITO 200 {ok:true, archiviata:{id:…, n8n:spento}} accesso chiuso: true ordine: ACCEPTED. AssertionError: archiviato con un ordine pagato aperto, accesso del negozio chiuso, nessun avviso.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-003",
+      "trovato_da": "L03",
+      "dimensione": "api-backend",
+      "titolo": "Un ordine pagato con la carta, annullato e mai rimborsato, non fa suonare nessun allarme: il sorvegliante risponde «nessuna anomalia» mentre il cliente ha pagato per niente",
+      "severita": "grave",
+      "file": "app/api/cron/operational-alerts/route.ts:136-617 · app/api/cron/operational-alerts/route.ts:986-997 · app/api/cron/expire-stale-orders/route.ts:279-301 · app/api/cron/expire-stale-orders/route.ts:363-382 · app/api/cron/expire-stale-orders/route.ts:567-570 · lib/stripe/webhook/comune.ts:152-160 · lib/stripe/payout.ts:681-688",
+      "descrizione": "Il sorvegliante interroga gli ordini per NEW, ACCEPTED, READY, ASSIGNED, PICKED_UP, OUT_FOR_DELIVERY e DELIVERED, più gli stati del bonifico PROCESSING, FAILED, PENDING_SELLER_ONBOARDING, AWAITING_REMITTANCE e HELD (136-617). Non guarda mai CANCELED con payment_status PAID o PARTIALLY_REFUNDED, cioè il caso più grave fra i «soldi sbagliati». Non guarda nemmeno payout_status REVERSAL_FAILED, il bonifico al negozio da riprendere a mano. Ci sono almeno tre strade che lasciano un ordine annullato e pagato. (a) Il giro degli ordini scaduti lo prende (NEW→CANCELED, 279-301) e la funzione muore prima del rimborso: non c'è nessun tetto di tempo nel ciclo, maxDuration è 300 s e Stripe ha timeout di 10 s con 2 ritentativi. Nessun giro lo riprende, perché cerca solo NEW. (b) Il rimborso è «non ritentabile»: l'ordine resta annullato e l'unico segnale è un notifyAdmins (363-382). Se la lettura degli amministratori cade, notifyAdmins non lancia, scrive solo una riga di log e torna «nessuno» (comune.ts 152-160). (c) Lo storno del bonifico fallisce: payout.ts 681-688 manda un avviso una volta sola, con .catch(() => undefined). In tutti e tre i casi il giro risponde 200 {ok:true} anche con daChiudereAMano>0 (567-570), quindi neppure CRON_IN_ERRORE scatta. Nel caso misurato il sorvegliante risponde 200 «No anomalies detected» (986-997). Il Pannello conta tutti gli ordini annullati insieme («N consegne annullate»), senza distinguere quelli non rimborsati.",
+      "impatto": "Sabato alle 12:30 il giro degli ordini scaduti annulla un ordine con la carta da 18 € che il negozio non ha accettato in tempo. Il rimborso non parte: la funzione viene chiusa a metà, oppure Stripe risponde con un errore non ritentabile e l'avviso agli amministratori non si scrive. Il cliente vede «annullato» e non riceve né email né rimborso. Ogni 5 minuti il sorvegliante gira e dice «nessuna anomalia». Lo si scopre solo quando il cliente reclama o contesta l'addebito alla banca: un chargeback costa la cifra più la commissione della contestazione.",
+      "fix": "Aggiungere al sorvegliante due controlli sullo STATO, ognuno con il proprio error in controlliSaltati. Primo: ordini con payment_method='card', payment_status in (PAID, PARTIALLY_REFUNDED), delivery_status='CANCELED', canceled_at più vecchio di 30 minuti e refunded_amount_cents minore del lordo (chiave ANNULLATO_NON_RIMBORSATO|<id>, unaVoltaAlGiorno). Secondo: payout_status='REVERSAL_FAILED' (chiave STORNO_FALLITO|<id>, unaVoltaAlGiorno). In expire-stale-orders: smettere di prendere ordini nuovi oltre circa 240 s dall'inizio, come fa già external-price-alerts, e rispondere 500 quando daChiudereAMano o failed sono maggiori di 0, così lavoriInErrore lo vede.",
+      "causa_radice": "Il sorvegliante segue gli ordini «vivi» e gli stati di bonifico in attesa. Gli stati finali che restano sbagliati (annullato ma pagato, storno fallito) sono affidati a un avviso una tantum scritto nel momento dell'evento. È l'opposto della regola scritta nello stesso file al punto 11: «il controllo si fa sullo STATO, non sull'evento».",
+      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L03/_s08_l03_sorvegliante_annullato_non_rimborsato.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l03_sorvegliante_annullato_non_rimborsato.test.ts; rm -f tests/unit/_s08_l03_sorvegliante_annullato_non_rimborsato.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO (1 failed). Il finto database applica davvero i filtri (attrezzo esistente tests/unit/_onda3-r16-finto-sorvegliante.ts) e contiene due ordini: uno CANCELED, carta, PAID, refunded_amount_cents 0, annullato 3 ore fa; uno con payout_status REVERSAL_FAILED. Uscita: ESITO 200 {alerts:0, message:No anomalies detected, chiavi:[]} · STORNO_FALLITO_SORVEGLIATO false · AssertionError: nessun allarme per l'ordine annullato con i soldi ancora trattenuti.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-004",
+      "trovato_da": "L04",
+      "dimensione": "api-backend",
+      "titolo": "Se il servizio push rifiuta tutte le notifiche, il telefono del negozio non suona e nessun allarme lo segnala: il giro risponde «tutto a posto»",
+      "severita": "grave",
+      "file": "lib/push/send.ts:150-171 · app/api/cron/send-push/route.ts:241-253 · app/api/cron/send-push/route.ts:59 · app/api/cron/send-push/route.ts:281 · lib/api/middleware.ts:776-805 · lib/logger.ts:523-527 · lib/health/checks.ts:207-215",
+      "descrizione": "In sendPushToUser, solo 404 e 410 sono trattati come errori definitivi (lib/push/send.ts:153). Ogni altro rifiuto (401 o 403 per chiavi VAPID che non corrispondono all'iscrizione del telefono, 400, 413, 429, 5xx, timeout) finisce in un logger.warn (:164-167). Sul server logger.warn scrive solo nella console di Vercel (lib/logger.ts:523-527): niente Sentry e niente conto ERRORI_DEL_SITO. Il giro send-push conta questi casi come «retried» (route.ts:241-253), ridà la notifica al giro dopo e risponde 200 {ok:true} (:281). Così withCronAuth scrive sia il battito sia la riga «send-push:riuscito» (middleware.ts:804), e CRON_IN_ERRORE non può scattare. La notifica viene riletta solo per 60 minuti (route.ts:59), poi esce dalla finestra e non parte mai. Nessuna riga resta da nessuna parte. Anche /status mostra «Notifiche push: Operativo» solo perché le due chiavi sono presenti (checks.ts:207-215), e /api/health guarda solo la loro presenza.",
+      "impatto": "Esempio: sabato 5/12 alle 8:10 arriva a Pane Quotidiano un ordine in contanti da 12,50 €. La campanella «Nuovo ordine!» (category 'order', app/api/orders/cod/route.ts:2033-2038) viene tentata 12 volte in un'ora, rifiutata con 403 tutte le volte, e poi abbandonata. Il telefono del fornaio non suona. Basta una rotazione delle chiavi VAPID senza un nuovo deploy perché il sito non faccia più suonare nessun telefono, né quello del negozio né quello di Nicola per i suoi avvisi. Restano verdi /api/health, /status, il semaforo dei lavori e Sentry, quindi il primo livello di «controllo.tre-livelli» si spegne senza che nessuno lo veda.",
+      "fix": "Trattare 400, 401, 403 e 413 come rifiuti definitivi, scritti con logger.error e un notifyAdmins una volta al giorno per servizio («le notifiche push vengono rifiutate: chiavi VAPID?»). In send-push, se nel giro risultano sent===0 e retried>0, scrivere logger.error e rispondere 500, così scatta CRON_IN_ERRORE. Aggiungere in operational-alerts un sensore sullo stato: notifiche 'order' più vecchie di 15 minuti con pushed_at nullo → allarme PUSH_NON_PARTITE. In checkPush, mostrare «Operativo» solo se nell'ultima ora c'è stata almeno una consegna riuscita.",
+      "causa_radice": "Il contratto «delivered/total» distingue solo «niente da consegnare» da «fallimento passeggero». Ogni rifiuto che non è 404/410 è considerato passeggero per definizione. In più il livello warn lato server non arriva a nessun sorvegliante, e la risposta del giro dice ok qualunque cosa sia successa alle consegne.",
+      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L04/_s08_l04_push_muta.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l04_push_muta.test.ts -t 'dodici giri' ; rm tests/unit/_s08_l04_push_muta.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO. Gira il vero send-push con il vero withCronAuth e il vero sendPushToUser; il push service è finto e rifiuta con 403. Dopo 12 giri: status 200, corpo {ok:true, sent:0, processed:1, retried:1}, invii 12, errori 0, avvisi 12, battiti [send-push, send-push:riuscito], segnate []. AssertionError: la push del nuovo ordine non parte da un'ora e nessun allarme lo vede.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-005",
+      "trovato_da": "L04",
+      "dimensione": "api-backend",
+      "titolo": "Quando il telefono del negozio non è più iscritto alle notifiche, il «Nuovo ordine!» risulta consegnato e nessuno avvisa il negozio né Nicola",
+      "severita": "grave",
+      "file": "lib/push/send.ts:134 · lib/push/send.ts:153-154 · app/api/cron/send-push/route.ts:248-251 · components/Navbar.tsx:201-206",
+      "descrizione": "Quando il servizio push risponde 404 o 410, l'iscrizione viene cancellata in silenzio (lib/push/send.ts:153-154): non c'è nessun log e l'esito della cancellazione non viene letto. Lo stesso succede quando il negoziante esce dall'account sul telefono (Navbar.tsx:203-205) o cancella i dati di Chrome. Dal giro successivo la persona ha zero iscrizioni: sendPushToUser restituisce {delivered:0,total:0} (:134) e send-push segna la notifica come gestita, perché «non c'era niente da consegnare» (route.ts:248-251). La risposta resta 200 ok. Nel codice non esiste nessun sensore su push_subscriptions: compare solo nell'export dell'account, nella Navbar e nel pulsante di attivazione. Quindi un negozio attivo senza nessun telefono iscritto non risulta da nessuna parte.",
+      "impatto": "Esempio: martedì 8/12 il fornaio di Pane Quotidiano svuota i dati del browser, oppure esce dall'account sul telefono. Il primo ordine successivo (per esempio 18 € in contanti alle 7:45) produce la campanella «Nuovo ordine!», che viene segnata come mandata senza raggiungere nessun telefono. Succede lo stesso a tutti gli ordini seguenti, per settimane: zero errori, zero avvisi, giro verde. Rimane solo l'email: la promessa «il sito fa suonare i telefoni in pochi secondi» è falsa per quel negozio e nessuno lo sa, nemmeno Nicola, che riceve i suoi avvisi sullo stesso canale.",
+      "fix": "Quando si cancella l'ultima iscrizione di un negozio o di un amministratore (404/410), oppure quando una notifica 'order' destinata a un negozio trova total===0: scrivere logger.error e mandare un notifyAdmins una volta al giorno per persona («il telefono di Pane Quotidiano non riceve più gli avvisi: va riattivato»). Mostrare nel pannello, per ogni negozio attivo, se ha almeno un telefono iscritto. Aggiungere in operational-alerts un allarme sullo stato: negozi con ordini negli ultimi 7 giorni e zero push_subscriptions. Leggere l'esito della delete.",
+      "causa_radice": "«Nessuna iscrizione» viene trattata come una scelta di chi riceve («non c'era niente da consegnare»), anche per gli avvisi d'ordine destinati a un negozio. Nessuno ha previsto un sensore sul canale che deve far suonare il telefono.",
+      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L04/_s08_l04_push_muta.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l04_push_muta.test.ts -t '410' ; rm tests/unit/_s08_l04_push_muta.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO. Il push service finto risponde 410 e si fanno due giri: status [200,200], corpo {ok:true, sent:0, processed:1, retried:0}, invii 1, errori 0, avvisi 0, iscrizioni rimaste 0, segnate [n1]. AssertionError: il «Nuovo ordine» del negozio è segnato come mandato senza essere arrivato a nessun telefono, e nessun allarme lo dice.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-006",
+      "trovato_da": "L06",
+      "dimensione": "api-backend",
+      "titolo": "Se il sito non riesce a leggere l'indirizzo del negozio, l'email «Nuovo ordine» non parte e nessuno lo sa: niente riga d'errore, niente avviso a Nicola, niente coda",
+      "severita": "grave",
+      "file": "lib/stripe/webhook/ordini.ts:430-458 · app/api/orders/cod/route.ts:2127-2152 · lib/stripe/webhook/posta-non-partita.ts:37-43 · lib/stripe/webhook/comune.ts:260-274",
+      "descrizione": "Tutte e due le strade del nuovo ordine leggono l'indirizzo del negozio con admin.auth.admin.getUserById e buttano via `error`: carta lib/stripe/webhook/ordini.ts:431-433, contanti app/api/orders/cod/route.ts:2129-2131 (`const { data: sellerAuth } = await ...; if (!sellerEmail) return;`). Se Supabase Auth risponde con un errore (429, 5xx, rete) supabase-js non lancia: torna data.user=null e la funzione esce con `return` senza scrivere niente. Sulla carta il callback di provaAMandare restituisce undefined e avvisaSeLaPostaNonParte (posta-non-partita.ts:43) esce zitto perché l'esito non è {ok:false}; sui contanti si esce prima ancora di sendEmail. Risultato: nessuna sendEmail, quindi niente `rimandaA` e niente riga in email_queue, nessun notifyAdmins «Email non partita», nessun logger.error (quindi nemmeno il conto ERRORI_DEL_SITO). Sui contanti, se invece qualcosa lancia dentro alVenditore, il catch scrive solo logger.warn (cod/route.ts:2151), che sul server non va né a Sentry né al conto. Lo stesso caso per l'email di annullo al negozio è già gestito bene (lib/ordini/annulla.ts:920-926: logger.error e avviso agli amministratori): la strada più importante, il nuovo ordine, è rimasta indietro.",
+      "impatto": "Sabato 5/12 alle 9:40 una cliente ordina da Pane Quotidiano 8,50 € in contanti (o paga con la carta: Stripe ha già incassato). In quel secondo Supabase Auth risponde 429 alla lettura dell'indirizzo del negozio. Il fornaio non riceve l'email, che per il fatto avvisi.negozio è il canale del lancio; ha solo la campanella dentro il sito, e la push arriva solo dal giro a orario. Nicola non riceve l'avviso «Email non partita», nel registro non c'è una riga, la coda non la rimanda: se nessuno guarda la campanella l'ordine scade non accettato e la cliente aspetta per niente.",
+      "fix": "Nelle due strade leggere `error` di getUserById come fa lib/ordini/annulla.ts:920-926: se c'è errore o manca l'indirizzo, logger.error e notifyAdmins con unaVoltaPer (posta-non-partita:<ordine>) e, per l'errore passeggero, mettere comunque il messaggio in email_queue come posta rimandata (il giro legge l'indirizzo al momento di spedire). In alternativa far restituire al callback un esito {ok:false,error:'indirizzo del negozio non letto'} così avvisaSeLaPostaNonParte lo vede. Il catch di alVenditore nei contanti passi da logger.warn a logger.error.",
+      "causa_radice": "Le riparazioni R03-002 e R03-003 hanno messo la rete (coda e avviso) attorno a sendEmail, ma la rete scatta solo se sendEmail viene chiamata e risponde {ok:false}: la lettura dell'indirizzo prima di sendEmail è rimasta fuori, con l'errore ignorato e un `return` muto.",
+      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L06/_s08_l06_indirizzo_negozio_carta.test.ts /tmp/claude-0/s/980333123894/scratchpad/L06/_s08_l06_indirizzo_negozio_contanti.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l06_indirizzo_negozio_carta.test.ts --silent=false; npx vitest run tests/unit/_s08_l06_indirizzo_negozio_contanti.test.ts --silent=false; rm tests/unit/_s08_l06_indirizzo_negozio_*.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO tutte e due. Carta (webhook vero handleCheckoutCompleted, getUserById finto che risponde 429): email al negozio false, errori nel registro [], avvisi agli admin 0, righe in coda 0, tabelle scritte [orders, order_items, notifications]: AssertionError «email Nuovo ordine persa e nessuno lo sa». Contanti (POST /api/orders/cod vero): email al negozio false, email al cliente true, errori [], avvisi agli admin 0, righe in coda 0: stesso AssertionError.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-007",
+      "trovato_da": "L06",
+      "dimensione": "api-backend",
+      "titolo": "Una pagina o una rotta che va in errore non entra nel conto degli errori: con Sentry spento l'allarme degli errori del sito non suona, e la pagina di salute dice che li conta",
+      "severita": "grave",
+      "file": "instrumentation.ts:26-29 · lib/logger.ts:438-457 · lib/logger.ts:529-566 · app/api/health/route.ts:404-407",
+      "descrizione": "Con Sentry spento per scelta, l'unico sensore degli errori del server è il conto in Upstash (R01-005) che legge operational-alerts (allarme ERRORI_DEL_SITO). Quel conto lo fa salire solo logger.error (lib/logger.ts:561-563, contaErroreDelSito). Gli errori che una rotta o una pagina lancia senza catturarli Next li consegna a onRequestError (instrumentation.ts:26-28), che chiama soltanto Sentry.captureRequestError: senza DSN non succede niente, l'errore resta solo nei log di Vercel. Non è un caso raro: withAuth chiama l'handler senza try (lib/api/middleware.ts:337-344) e 21 file route.ts su 159 non hanno nessun try. Intanto /api/health (route.ts:406) scrive «registratore degli errori (Sentry) spento: gli errori del server li conta il sorvegliante e li dice con l'allarme ERRORI_DEL_SITO»: vero solo per gli errori scritti a mano. È diverso dal minore aperto sull'errore del giorno del lancio che dipende dalla chiave di Upstash mancante: questo resta anche con Upstash configurato.",
+      "impatto": "Lunedì 7/12 una rotta senza try (o la scheda di un prodotto di Pane Quotidiano con un dato strano) lancia e risponde 500 a ogni cliente per tutta la mattina. Il conto resta a zero, operational-alerts non suona, e il Pannello che per controllo.tre-livelli «legge gli errori nuovi di Sentry» non trova niente perché Sentry è spento. «Pagine con errori» è una delle tre paure da coprire per prime: Nicola lo scopre da un cliente che telefona.",
+      "fix": "In instrumentation.ts, dentro onRequestError, far salire anche il conto: chiamare logger.error(err, { path, routePath, routeType }) (che conta e manda a Sentry se c'è) oppure esportare contaErroreDelSito da lib/logger.ts e chiamarlo prima di captureRequestError. Finché non è fatto, la frase di /api/health va corretta (dice di contare quello che non conta).",
+      "causa_radice": "Il contatore è stato agganciato dentro logger.error, ma gli errori non catturati non passano mai dal logger: il loro unico gancio, onRequestError, è rimasto legato solo a Sentry, che è spento.",
+      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L06/_s08_l06_errori_non_contati.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l06_errori_non_contati.test.ts --silent=false; rm tests/unit/_s08_l06_errori_non_contati.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1 verde e 1 rosso. Controllo: logger.error fa 1 chiamata al conto Upstash (mc:errori-del-sito:production:…). Prova: onRequestError (instrumentation.ts vero) con un errore di render di /product/[id]: chiamate al conto 0, AssertionError «errore della pagina non contato: l'allarme ERRORI_DEL_SITO non lo vede».",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-008",
+      "trovato_da": "L06",
+      "dimensione": "api-backend",
+      "titolo": "Il telefono del negozio non suona quando nasce l'ordine: l'invio subito della notifica c'è ma nessuno lo chiama, e il giro ogni 5 minuti che lo sostituisce è spento finché non si accendono i lavori a orario",
+      "severita": "grave",
+      "file": "lib/push/subito.ts:116-205 · app/api/orders/cod/route.ts:2101-2180 · lib/stripe/webhook/ordini.ts:377 · app/api/cron/send-push/route.ts:24-37 · lib/cron/fermo-dei-lavori.ts:58-64",
+      "descrizione": "mandaSubitoLaPushDelNuovoOrdine (lib/push/subito.ts:116-205) è pronta ma nessuna rotta la chiama: né la rotta dei contanti (che dopo la risposta manda solo le email) né il webhook della carta (che a ordini.ts:377 scrive solo la campanella). La push al negozio parte solo dal giro app/api/cron/send-push, ogni 5 minuti; e quel giro, chiamato dal calendario di Vercel, con la configurazione predefinita risponde «fermo» e non manda niente (fermo-dei-lavori.ts:58-64: serve LAVORI_A_ORARIO=accesi). Il registro ha già questo difetto come minore («fino a 5 minuti dopo»): la prova mostra che la causa è l'aiutante non collegato, che finché i lavori sono fermi il ritardo diventa «mai», e che anche dopo resta il ritardo del giro, contro il fatto controllo.tre-livelli («il sito fa suonare i telefoni in pochi secondi»). Si propone di alzarlo a grave.",
+      "impatto": "Martedì alle 12:05 arriva un ordine veloce da 12 € per Pane Quotidiano: il freno della veloce dà 10 minuti al negozio. Con i lavori fermi il telefono del fornaio non suona mai; con i lavori accesi suona fra le 12:05 e le 12:10, cioè può arrivare a metà della finestra. Il negozio che non sa dell'ordine è una delle tre paure di controllo.tre-livelli.",
+      "fix": "Chiamare mandaSubitoLaPushDelNuovoOrdine(admin, orderIds) dentro dopoLaRisposta subito dopo aver scritto le campanelle, nella rotta dei contanti e nel webhook della carta (dopo suonaLaCampanellaAiNegozi): l'aiutante prende le campanelle in modo atomico e ridà al giro quelle non mandate, quindi non ci sono doppioni. Prova: dopo POST /api/orders/cod web-push.sendNotification deve essere chiamato almeno una volta. La rete di sicurezza (send-push) parte solo con LAVORI_A_ORARIO=accesi.",
+      "causa_radice": "La riparazione R02-004 ha scritto l'aiutante e le sue regole ma non l'ha collegato alle due rotte; il commento del giro (send-push/route.ts:24-29) lo dichiara. E la rete di sicurezza dipende da un interruttore spento per difetto.",
+      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L06/_s08_l06_push_nuovo_ordine.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l06_push_nuovo_ordine.test.ts --silent=false; rm tests/unit/_s08_l06_push_nuovo_ordine.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "2 rossi. Primo: POST /api/orders/cod vero, web-push finto: email al negozio true, push mandate dalla rotta 0, AssertionError «nessuna push alla creazione dell'ordine». Secondo: GET /api/cron/send-push vero (segreto giusto, LAVORI_A_ORARIO vuota): 200 {ok:true, fermo:true} e push mandate 0.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": "deploy-sre|la notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi",
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
   "scartati": [],
-  "regressioni": [],
+  "regressioni": [
+    {
+      "chiave": "deploy-sre|nessuna pagina admin mostra la configurazione mancante (chiave di servizio, dati del titolare)",
+      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L01/_s08_l01_avviso_chiave.test.tsx tests/unit/ && npx vitest run tests/unit/_s08_l01_avviso_chiave.test.tsx ; rm tests/unit/_s08_l01_avviso_chiave.test.tsx",
+      "esito_prova": "2 rossi, 1 verde. Senza SUPABASE_SERVICE_ROLE_KEY la rotta /api/admin/configurazione risponde 503 «Auth non configurato»: withAdminAuth chiama authenticate, che legge il profilo con getAdminSupabase e senza chiave lancia (lib/api/middleware.ts:272-282, 316-318, 610-614). La Panoramica fa `if (!res.ok) return null` (app/admin/page.tsx:164-183) e il riquadro «Chiave di servizio di Supabase non configurata» (app/admin/page.tsx:247-258) non compare mai. Il caso di controllo con una risposta 200 {chiaveDiServizio:false} è verde: la pagina sa mostrarlo, è la rotta che non arriva a dirglielo. Per la parte «chiave di servizio» la voce chiusa è tornata vera; per i dati del titolare il riquadro funziona."
+    }
+  ],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 0,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
