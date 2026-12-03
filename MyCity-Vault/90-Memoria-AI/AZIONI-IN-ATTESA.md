@@ -47,6 +47,8 @@ Se va bene: controllo in sola lettura che la colonna nuova ci sia e che i negozi
 Dettagli: https://github.com/NicolaeRotaru/mycity/pull/410. La migrazione è `migrations/999zm_su_mycity_e_i_servizi_non_si_escludono.sql`: aggiunge `profiles.su_mycity` e riscrive `negozio_in_vetrina`. Il controllo sta in `lib/agenzia/scelte-del-venditore.ts` e `lib/agenzia/solo-mycity.ts`. Prove del sito: 16.970 su 16.970.
 ### 🔴 #289 — Carica 10 dollari su vast.ai per i video dei reel e 5 sull'AI Gateway per le foto · ⏳ accodata 2026-12-02 21:45 · @ai-video
 
+Stato: ✅ FATTO 2026-12-03 17:00. Su vast.ai Nicola ha caricato 10 $. I 5 $ sull'AI Gateway non servono: alle 17:00 ha scelto «Tutto su vast.ai» anche per foto e voci delle settimane 3 e 4.
+
 **Cambiata il 2026-12-03 12:50, su decisione di Nicola:** «ora creeremo contenuti video solo con vast, gli altri generatori non servono più». I video non passano più dall'AI Gateway: si noleggia una scheda video su vast.ai e la si spegne appena le clip sono pronte. Una RTX 5090 costava da 0,39 $ l'ora il 3/12. La stima è 3-4 minuti a clip, più circa un quarto d'ora per preparare la macchina: 9 clip costano meno di mezzo dollaro. Oggi l'account vast.ai ha 0 $ e nessun pagamento collegato. L'AI Gateway resta per le foto, le voci e la musica: le settimane 3 e 4 costano circa 5 $, secondo i costi misurati il 2/12 (due settimane complete 4,86 $).
 
 **Cosa devi fare tu, adesso.** Su vast.ai, pagina «Billing», carica 10 dollari. Su vercel.com, scheda AI Gateway, carica 5 dollari. Poi scrivimi «ok 289». Ogni noleggio te lo mostro prima, con il prezzo all'ora e il tetto di spesa.

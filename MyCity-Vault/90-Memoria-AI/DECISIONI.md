@@ -2287,3 +2287,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa resta uguale:** foto, voci e musica restano sull'AI Gateway. Le 8 clip già fatte su Kaggle nella notte non si buttano: decide Nicola se usarle.
 - **Cosa cambia nei file:** skill `contenuti-premium` (la strada dei video), `creativi/studio-social/LEGGIMI.md`, card #289 (ora 10 $ su vast.ai e 5 $ sull'AI Gateway), `LAVORO-APERTO.md`, bacheca delle sessioni.
 - **Colore:** 🟡 per la macchina (ricetta e motore, nella PR). Ogni noleggio su vast.ai è 🔴: spende soldi veri e parte con la firma di Nicola. La chiave vast.ai l'ha salvata Nicola alle 12:40 nell'ambiente cloud «SDG»; l'account ha 0 $ e nessun pagamento collegato.
+
+## 2026-12-03 17:00 — Settimane 3 e 4 dei social: anche foto e voci su vast.ai
+- **Cosa:** alle 17:00 l'AD ha chiesto «con cosa faccio foto, voci e musica delle settimane 3 e 4?», con tre strade: 5 $ sull'AI Gateway, tutto su vast.ai, oppure foto su vast e voci sul Gateway. Nicola ha scelto **«Tutto su vast.ai»**. Foto (FLUX.1 schnell o un altro modello a licenza commerciale), voci (TTS italiano a licenza commerciale) e clip (Wan 2.2) si fanno su una scheda noleggiata. La musica riusa i tre brani che ci sono già. L'AI Gateway non si ricarica: resta a 0,14 $.
+- **Soldi:** su vast.ai Nicola ha caricato 10 $ (letti alle 17:00). Per questo lavoro il tetto è 5 $, con la macchina distrutta a fine lotto. I 5 $ sull'AI Gateway della card #289 non servono più.
+- **Chi lo fa:** la sessione «Settimane 3 e 4 dei social su vast.ai» (`session_01R8112L59PteEZubbB8TbAL`), aperta dall'AD alle 17:04. Prima fa una prova piccola (3 foto, 1 voce, 1 clip) e aspetta il via dell'AD.
+- **Da sapere:** le voci delle settimane 3 e 4 suoneranno diverse da quelle di ElevenLabs delle settimane 1 e 2. Da questo contenitore le macchine vast.ai non si raggiungono, perché la rete accetta solo nomi di host: i file passano da n8n.
+- **Colore:** 🔴 la spesa, autorizzata da Nicola con la risposta e col tetto. 🟡 il programma nuovo e i flussi n8n, in una PR.

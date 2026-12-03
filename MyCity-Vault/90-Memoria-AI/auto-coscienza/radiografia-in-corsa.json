@@ -1,26 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-03 12:52",
+  "aggiornato": "2026-12-03 17:04",
   "scansioni": [
-    {
-      "quando": "2026-09-03 21:01",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "La fascia di consegna arriva dal browser come testo libero e apre la cassa quando il negozio e chiuso",
-        "La nuova bandiera annullaLOrdine apre la strada alla merce rimessa a scaffale due volte",
-        "Il codice sconto a uso unico resta bruciato: la liberazione della riserva vecchia arriva dopo che il codice e gia stato richiesto"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "950465e4824d",
-        "lib/stripe/payout.ts": "5fbf89550071"
-      }
-    },
     {
       "quando": "2026-09-03 21:01",
       "casa": "marketplace",
@@ -8386,6 +8367,20 @@
       "nota": "",
       "file": {
         ".claude/skills/contenuti-premium/SKILL.md": "e908e9ae310d"
+      }
+    },
+    {
+      "quando": "2026-12-03 17:04",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/contenuti-premium/SKILL.md": "fd94066f7536"
       }
     }
   ]
