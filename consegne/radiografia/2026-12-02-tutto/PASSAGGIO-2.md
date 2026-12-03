@@ -47,6 +47,9 @@ La apre session_01R8112KPe7SVAxXo41DnPTp, che segue la radiografia. `create_sess
 - 01:08: S04b ha finito, verde, 14,18 $. Porta 2 falle riservate: i dettagli stanno solo nella chat di S04b.
   Per il controllore finale: le falle riservate sugli accessi R7, R15, R263, R296 e R309 non hanno file nel registro.
   Potrebbero toccare lo stesso tema delle due di S04b.
+- 01:14: S05 ha finito, verde, 54,32 $: 2 gravi pubblici e 5 falle riservate, coi dettagli solo nella sua chat.
+  Il suo S05-007 tocca la produzione: la migrazione 320 si blocca, e con lei le 108 dopo. 11 domande nel referto.
+  Spesa alle 01:14: circa 216 $ letti, più quello che S04 ha speso dopo le 00:55. Al lavoro restano S04 e S06.
 - 01:13: S04 ha 8 falle riservate, 2 gravi e 6 minori, coi dettagli solo nella sua chat. Il referto è verde, e cambia dopo le verifiche.
   Ha chiesto 16 subagenti: no. I suoi 4 verificatori prendono fino a 3 falle ciascuno, le gravi per prime.
 - 01:11, dalla regia dell'onda 1: sul ramo di S02 qualcuno ha aperto la richiesta di unione #1182. S02 dice che non è sua.
