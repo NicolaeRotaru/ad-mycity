@@ -1,20 +1,456 @@
 {
   "sessione": "S12",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:20",
+  "aggiornato": "2026-12-03 18:39",
   "finita": false,
-  "lotti": [],
+  "lotti": [
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "app/api/vision/extract-product/route.ts",
+      "app/api/vision/extract-products/route.ts",
+      "app/api/vision/photo-order/route.ts",
+      "components/AIDescriptionButton.tsx",
+      "components/providers/QueryProvider.tsx",
+      "lib/abbonamento-portale.ts",
+      "lib/abbonamento-primo-incasso.ts",
+      "lib/account/archiviazione-motivi.ts",
+      "lib/account/cambio-password.ts",
+      "lib/account/turno-della-cancellazione.ts",
+      "lib/activity.ts",
+      "lib/admin/account-assistenza.ts",
+      "lib/admin/editor-della-home.ts",
+      "lib/admin/esporta-csv.ts",
+      "lib/admin/esporta-utenti.ts",
+      "lib/admin/etichette.ts",
+      "lib/ai/client.ts",
+      "lib/products/visionShared.ts",
+      "lib/admin/regole-approvazione.ts",
+      "lib/admin/ricerca-prodotti.ts",
+      "lib/admin/scritture-delle-campagne.ts",
+      "lib/admin/segnalazioni-testi.ts",
+      "lib/admin/spese-del-cliente.ts",
+      "lib/admin/vista-dei-coupon.ts",
+      "lib/admin/vista-delle-campagne.ts",
+      "lib/agenti/aggiungi.ts",
+      "lib/agenti/analizza-dal-link.ts",
+      "lib/agenti/attivita.ts",
+      "lib/agenti/canale-venditore.ts",
+      "lib/agenti/caselle.ts",
+      "lib/agenti/clienti-vista.ts",
+      "lib/agenti/clienti.ts",
+      "lib/agenti/codice.ts",
+      "lib/agenti/compito.ts",
+      "lib/agenti/completa-dopo.ts",
+      "lib/agenti/conferma-ad.ts",
+      "lib/agenti/fasce.ts",
+      "lib/agenti/inviti.ts",
+      "lib/agenti/link.ts",
+      "lib/agenti/mai-lette.ts",
+      "lib/agenti/n8n.ts",
+      "lib/agenti/passi-di-sdg.ts",
+      "lib/agenti/profili.ts",
+      "lib/agenti/rete.ts",
+      "lib/agenti/rotta.ts",
+      "lib/agenti/scheda.ts",
+      "lib/agenti/su-misura.ts",
+      "lib/agenzia/abbonamento-attivo-n8n.ts",
+      "lib/agenzia/abbonamento-contanti.ts",
+      "lib/agenzia/abbonamento-di-sdg.ts",
+      "lib/agenzia/analisi-dell-ordine-ad.ts",
+      "lib/agenzia/analisi-standard.ts",
+      "app/api/agente/stato/route.ts",
+      "app/api/agente/attivita/route.ts",
+      "tests/unit/agenzia/abbonamento-in-contanti.test.ts",
+      "vitest.config.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/account/archiviazione.ts",
+        "righe": "54-434"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "165-372"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "500-700"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "905-1065"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "1226-1479"
+      },
+      {
+        "file": "lib/account/piu-account.ts",
+        "righe": "1-330"
+      },
+      {
+        "file": "lib/admin/elenco-utenti.ts",
+        "righe": "185-309"
+      },
+      {
+        "file": "lib/account-menu.ts",
+        "righe": "1-92"
+      },
+      {
+        "file": "components/SupportProductAssistant.tsx",
+        "righe": "150-420"
+      },
+      {
+        "file": "components/SupportChatModal.tsx",
+        "righe": "60-160"
+      },
+      {
+        "file": "lib/ai/run.ts",
+        "righe": "340-680"
+      },
+      {
+        "file": "lib/ai/productContext.ts",
+        "righe": "1-83"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "840-880"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "1180-1200"
+      },
+      {
+        "file": "components/seller/BulkPhotoCreate.tsx",
+        "righe": "85-145"
+      },
+      {
+        "file": "components/seller/PhotoFillButton.tsx",
+        "righe": "30-120"
+      },
+      {
+        "file": "lib/products/uploadImages.ts",
+        "righe": "1-101"
+      },
+      {
+        "file": "lib/api/corpo.ts",
+        "righe": "80-100"
+      },
+      {
+        "file": "lib/storage/regole-secchi.ts",
+        "righe": "49-60"
+      },
+      {
+        "file": "lib/stripe/webhook/abbonamenti.ts",
+        "righe": "39-51"
+      },
+      {
+        "file": "lib/stripe/webhook/abbonamenti.ts",
+        "righe": "60-240"
+      },
+      {
+        "file": "app/api/admin/users/[id]/archivia/route.ts",
+        "righe": "40-97"
+      },
+      {
+        "file": "lib/funzioni-al-lancio.ts",
+        "righe": "100-116"
+      },
+      {
+        "file": "vercel.json",
+        "righe": "1-40"
+      },
+      {
+        "file": "tests/unit/l-attivita-si-archivia-e-non-si-cancella.test.ts",
+        "righe": "1-130"
+      },
+      {
+        "file": "tests/unit/minori-s10-vision.test.ts",
+        "righe": "1-114"
+      },
+      {
+        "file": "tests/unit/riparazione-r03-tempo-sotto-la-rotta.test.ts",
+        "righe": "1-123"
+      },
+      {
+        "file": "lib/agenti/osm.ts",
+        "righe": "145-204"
+      },
+      {
+        "file": "lib/agenti/sito.ts",
+        "righe": "100-200"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "100-260"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "439-449"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "473-485"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "575-624"
+      },
+      {
+        "file": "lib/agenzia/ordine-sdg.ts",
+        "righe": "150-200"
+      },
+      {
+        "file": "lib/agenzia/ordine-sdg.ts",
+        "righe": "270-300"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "86-130"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "290-380"
+      },
+      {
+        "file": "lib/agenzia/leggi-preventivo.ts",
+        "righe": "130-165"
+      },
+      {
+        "file": "app/preventivo/[codice]/page.tsx",
+        "righe": "55-100"
+      },
+      {
+        "file": "lib/agenzia/pezzi-dell-ordine.ts",
+        "righe": "90-184"
+      },
+      {
+        "file": "lib/agenzia/lavoro-dell-ordine.ts",
+        "righe": "60-90"
+      },
+      {
+        "file": "components/sdg/OrdiniSdg.tsx",
+        "righe": "120-160"
+      },
+      {
+        "file": "app/api/agente/aggiungi/route.ts",
+        "righe": "75-100"
+      },
+      {
+        "file": "app/api/agente/aggiungi/route.ts",
+        "righe": "160-220"
+      },
+      {
+        "file": "app/api/agente/analizza/route.ts",
+        "righe": "25-85"
+      },
+      {
+        "file": "app/api/agente/clienti/route.ts",
+        "righe": "40-71"
+      },
+      {
+        "file": "lib/agenzia/cassa-servizi.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/agenzia/rapporto.ts",
+        "righe": "118-124"
+      },
+      {
+        "file": "lib/agenzia/rapporto.ts",
+        "righe": "743-751"
+      },
+      {
+        "file": "lib/agenzia/pagamento-servizi.ts",
+        "righe": "18-26"
+      },
+      {
+        "file": "app/api/admin/users/[id]/moderate/route.ts",
+        "righe": "238-242"
+      },
+      {
+        "file": "app/api/admin/users/[id]/moderate/route.ts",
+        "righe": "353-353"
+      },
+      {
+        "file": "tests/unit/agenzia/l-ordine-di-servizio-arriva-a-sdg.test.ts",
+        "righe": "1-210"
+      },
+      {
+        "file": "tests/unit/agenti/su-misura.test.tsx",
+        "righe": "195-236"
+      },
+      {
+        "file": "tests/unit/agenti/aggiungi-attivita.test.ts",
+        "righe": "25-95"
+      },
+      {
+        "file": "tests/unit/agenti/aggiungi-attivita.test.ts",
+        "righe": "270-300"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "tests/unit/api-vision-extract.test.ts",
+        "comando": "npx vitest run (14 file sulle rotte vision)",
+        "esito": "14 file, 123 prove verdi"
+      },
+      {
+        "file": "tests/unit/l-attivita-si-archivia-e-non-si-cancella.test.ts",
+        "comando": "npx vitest run con la correzione candidata, poi ripristinato",
+        "esito": "2 file, 23/23 verdi con la correzione: la prova distingue"
+      },
+      {
+        "file": "app/api/vision/extract-product/route.ts",
+        "comando": "mutazione di needsVerification, poi i 10 file di prova che importano la rotta",
+        "esito": "1 prova rossa: la suite se ne accorge"
+      },
+      {
+        "file": "tests/unit/agenti/su-misura.test.tsx",
+        "comando": "npx vitest run su-misura.test.tsx paletti.test.ts l-ordine-di-servizio-arriva-a-sdg.test.ts chi-accetta-dal-link-ha-la-pagina-sbloccata.test.ts",
+        "esito": "60 passed: la suite di oggi non vede i due difetti"
+      },
+      {
+        "file": "tests/unit/agenzia/il-sito-e-l-analisi-nascono-con-l-ordine.test.ts",
+        "comando": "npx vitest run il-sito-e-l-analisi-nascono-con-l-ordine.test.ts l-analisi-di-sdg-e-lo-standard.test.tsx",
+        "esito": "54 passed"
+      },
+      {
+        "file": "lib/agenzia/abbonamento-contanti.ts",
+        "comando": "mutazioni nel worktree (righe 71, 72, 159), poi npx vitest run sulle 4 prove del modulo",
+        "esito": "riga 71: le prove restano verdi (minore); righe 72 e 159: 1 failed (prove buone)"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "L02: components/providers/ToastProvider.tsx, components/SupportChatButton.tsx",
+        "perche": "interfaccia senza soldi né AI, con prove dedicate; fuori dalle lenti"
+      },
+      {
+        "cosa": "L02: lib/account/cancellazione.ts righe 1-164, 373-499, 700-904, 1065-1225",
+        "perche": "zona già scavata da S06b/S09; fuori dalle lenti architettura/AI"
+      },
+      {
+        "cosa": "L02: lib/account/piu-account.ts 330-457, lib/admin/elenco-utenti.ts 1-184",
+        "perche": "logica di schede e ricerca admin coperta da prove; priorità bassa per le lenti"
+      },
+      {
+        "cosa": "L02: components/SupportProductAssistant.tsx 1-149 e 420-753, resto di SupportChatModal",
+        "perche": "disegno a video; la parte che crea prodotti è di S07"
+      },
+      {
+        "cosa": "L02: limite di 4,5 MB di Vercel sul corpo con 12 foto in base64",
+        "perche": "le dimensioni vere delle foto non sono dimostrabili senza foto reali"
+      },
+      {
+        "cosa": "L03: lib/agenti/sito.ts righe 1-99 e 200-381",
+        "perche": "scraping di dati pubblici, nessun soldo; letto solo a pezzi"
+      },
+      {
+        "cosa": "L03: lib/agenti/osm.ts righe 1-144",
+        "perche": "dati pubblici della mappa, nessun soldo"
+      },
+      {
+        "cosa": "L03: flusso n8n 14/14b (validazione della risposta dell'AD prima di «pronta»)",
+        "perche": "non è nel repo del sito: non si può provare se una risposta vuota arriva come «pronta»"
+      },
+      {
+        "cosa": "L03: lib/agenti/rete.ts e inviti.ts sul lato abuso",
+        "perche": "perimetro S04"
+      }
+    ]
   },
-  "difetti": [],
+  "difetti": [
+    {
+      "id": "S12-001",
+      "trovato_da": "L02",
+      "dimensione": "architettura",
+      "titolo": "Se archivi un negozio che ha l'abbonamento venditore con la carta, Stripe continua a prendergli 50 € al mese e lui non può più entrare per disdirlo",
+      "severita": "grave",
+      "file": "lib/account/archiviazione.ts:74-87 · lib/account/archiviazione.ts:127 · lib/abbonamento-portale.ts:14 · lib/stripe/webhook/abbonamenti.ts:186-190 · app/seller/earnings/commissione.ts:95 · app/api/admin/users/[id]/archivia/route.ts:73",
+      "descrizione": "La stessa regola è scritta in due posti diversi, e le due versioni non controllano la stessa cosa. La regola è: c'è un abbonamento pagato con la carta ancora in corso? archiviaAttivita (righe 74-87) promette nel commento «un abbonamento pagato con la carta non si lascia correre», ma cerca solo in `abbonamenti_servizi` con origine 'stripe', cioè gli abbonamenti ai servizi SDG. L'abbonamento venditore da 50 €/mese non sta lì. Il webhook lo scrive su `profiles.stripe_subscription_id` e `profiles.subscription_status` (abbonamenti.ts:186-190), e il portale lo legge da lì con STATI_ABBONAMENTO_IN_CORSO (abbonamento-portale.ts:14). L'archiviazione quindi va avanti e risponde 200. Poi chiude l'accesso con un blocco di 100 anni (riga 127). Nessuno chiama Stripe: nel codice non c'è nessun subscriptions.cancel. Il negozio, bloccato, non può più aprire «Gestisci abbonamento» per disdire.",
+      "impatto": "Il 10 dicembre una panetteria abbonata (subscription_status 'active') dice «non mi interessa più» e Nicola la archivia. Il pannello risponde «fatto». Stripe però continua ad addebitare 50 € ogni mese a una bottega che non si vede più e non può entrare. Il cliente su Stripe lo cancella solo la cancellazione per legge o il giro dei 6 mesi (propagaLaCancellazioneAStripe, archiviazione.ts:346). Quindi gli addebiti possono essere fino a circa 6, cioè 300 €, da rimborsare a mano, più la contestazione del negozio. Oggi l'abbonamento è spento al lancio (ABBONAMENTO_NEGOZI_ACCESO=false): il caso riguarda gli abbonamenti già in corso, per cui la rotta del portale resta aperta apposta. Dal giorno in cui l'abbonamento si riaccende, riguarda ogni negozio abbonato che si archivia.",
+      "fix": "In archiviaAttivita leggere anche `profiles.subscription_status` e usare la regola unica abbonamentoInCorso() di lib/abbonamento-portale.ts. Se il negozio è in corso, rispondere `abbonamento_con_carta` (409, come per i servizi SDG). In alternativa disdire l'abbonamento su Stripe prima di chiudere l'accesso. Poi togliere il controllo scritto due volte e tenere un solo 'abbonamento con la carta in corso?' per portale, archivio e cancellazione.",
+      "causa_radice": "Ci sono due tipi di abbonamento Stripe in due tabelle: venditore su profiles, servizi SDG su abbonamenti_servizi. Il controllo dell'archivio (collaudo del 29/11) è nato pensando solo al secondo e non riusa la regola già esistente in lib/abbonamento-portale.ts. La prova esistente (l-attivita-si-archivia-e-non-si-cancella.test.ts:339) semina solo l'abbonamento dei servizi.",
+      "prova": "cd /tmp/claude-0/s/642152247148/scratchpad/wt-L02 && npx vitest run tests/unit/s12/L02-archiviare-un-negozio-abbonato-non-lascia-correre-la-carta.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO: «archiviato con la carta che continua a pagare: {\"status\":200,\"accessoChiuso\":true,\"chiamateStripe\":[],\"subscription_status\":\"active\"}». Controprova: con una correzione candidata (lettura di profiles.subscription_status → abbonamento_con_carta) la prova diventa verde, e la suite esistente dell'archivio resta verde (2 file, 23/23). La correzione poi è stata tolta e il file ripristinato.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-002",
+      "trovato_da": "L03",
+      "dimensione": "architettura",
+      "titolo": "Il titolare conferma dal link un prezzo, ma l'ordine a SDG e la pagina dell'agente gli fanno ritirare quello vecchio",
+      "severita": "grave",
+      "file": "lib/agenzia/abbonamento-contanti.ts:128-131 · lib/agenzia/abbonamento-contanti.ts:39-44 · lib/agenzia/ordine-sdg.ts:179-182 · app/preventivo/[codice]/page.tsx:72-79 · lib/agenti/passi-di-sdg.ts:51-53 · lib/agenzia/preventivo-col-codice.ts:337 · lib/agenzia/preventivo-col-codice.ts:373 · tests/unit/agenzia/l-ordine-di-servizio-arriva-a-sdg.test.ts:85 · tests/unit/agenzia/l-ordine-di-servizio-arriva-a-sdg.test.ts:155",
+      "descrizione": "Il canone viene calcolato in due posti che non si parlano. Quando l'agente preme «Sì, aggiungi», sbloccaInContanti scrive la riga in contanti col listino di quel giorno (righe 135-144). Quando il titolare conferma la stessa fascia dal link, sbloccaInContanti trova la riga e risponde «gia-sbloccata» (riga 131) senza toccare il canone. La pagina del link però mostra il listino di oggi (page.tsx:74-78, p.prezzi[f], e metà di quello come primo mese). Poi creaOrdine prende il canone dalla riga (ordine-sdg.ts:179-180) e calcola il primo mese su quello (riga 182). I passi letti dall'agente scrivono «Al primo servizio SDG ritira in contanti il primo mese: X» con quell'importo (passi-di-sdg.ts:53). La prova esistente dell'ordine ha la riga a 50.000 centesimi, il Business del 24/11, e si aspetta 50.000 nell'ordine: con il Business a 20.000 conferma proprio lo scarto.",
+      "impatto": "Il 1/12 un agente preme «Sì» col Business per un bar: la riga nasce a 600 €/mese (listino del 27/11). Il 2/12 Nicola porta i prezzi a 100/200/300. Il 3/12 il titolare apre il link, legge «Business · 200 €, il primo mese 100 €» e conferma. L'ordine a SDG dice 600 €/mese e primo mese 300 €. L'agente legge «ritira 300 €». Al primo servizio SDG chiede in contanti il triplo di quello che il titolare ha firmato. Ogni cambio di listino (tre in otto giorni: 24/11, 27/11, 2/12) riapre la stessa finestra.",
+      "fix": "Una sola fonte per il canone al momento della conferma. Raccomandato: alla conferma dal link, se la riga in contanti della stessa fascia non è ancora stata incassata, il canone passa al prezzo mostrato e confermato. In pratica sbloccaInContanti fa come cambiaFascia anche a fascia uguale quando il canone è diverso. In alternativa, la pagina del link mostra il canone della riga quando ce n'è una in corso. La scelta fra le due la fa Nicola (regola sdg.abbonamenti: «i già attivi tengono il canone»). Aggiornare anche la prova con la riga a 50.000.",
+      "causa_radice": "Il canone della riga in contanti è un promemoria scritto una volta, e nessuno lo riallinea quando il titolare conferma. La pagina e l'ordine leggono due fonti diverse (listino e riga), e la prova dell'ordine è stata scritta quando le due fonti coincidevano.",
+      "prova": "cd /tmp/claude-0/s/642152247148/scratchpad/wt-L03 && VITE_CONFIG_NATIVE_IGNORE_WARNING=true npx vitest run --config tests/s12/vitest.s12.config.ts tests/s12/L03-il-canone-accettato-dal-link.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSA: 1 failed. AssertionError: expected { canone: 60000, primoMese: 30000 } to deeply equal { canone: 20000, primoMese: 10000 }. Il flusso è quello vero: leggiPreventivoColCodice, accettaPreventivoColCodice, sbloccaInContanti vero e creaOrdineSdg, con DB finto. Le prove esistenti dello stesso percorso restano verdi: 60 passed.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-003",
+      "trovato_da": "L03",
+      "dimensione": "ai-endpoints",
+      "titolo": "Il filtro che toglie dalla scheda le promesse oltre l'abbonamento è spento sul Premium e non capisce «a settimana»",
+      "severita": "grave",
+      "file": "lib/agenti/scheda.ts:282-290 · lib/agenti/scheda.ts:299-306 · lib/agenti/scheda.ts:417-422 · lib/agenti/scheda.ts:434-438 · lib/agenzia/ordine-sdg.ts:281-291 · lib/agenti/attivita.ts:86",
+      "descrizione": "promessaFuoriFascia dovrebbe scartare le frasi dell'AD che promettono più post o video di quelli del listino. Ha tre buchi. Primo: per il Premium SOPRA vale null e la funzione esce subito (riga 290, «if (!sopra) return false»), prima dei controlli sui numeri delle righe 299-306. Così nel Premium passa qualunque numero di post e video. Secondo: il numero si confronta sempre col listino mensile, anche se la frase dice «a settimana» o «al giorno». Nel Business «2 video brevi a settimana» passa (2 ≤ 2), e nel Base «un post al giorno» passa (1 ≤ 8). Terzo: pulisci usa il filtro solo su su_misura (434-438), non su perche_consigliato, gancio e offerta (417-422). Il testo su misura della fascia scelta non resta nella scheda: entra nell'ordine di SDG (ordine-sdg.ts:281-291, dallaScheda.servizi) e nei passi «perLui» dell'agente (attivita.ts:86).",
+      "impatto": "La scheda di un bar consiglia il Business, e l'AD scrive «2 video brevi a settimana». Il listino stesso dice «12 post al mese, 3 a settimana, con 2 video brevi», quindi è un errore facile. La frase passa: l'agente la usa per vendere a 200 € al mese, e SDG la ritrova come istruzione nell'ordine. Promessi 8 video al mese contro i 2 del listino: o SDG li gira in perdita, o il titolare si sente ingannato. Nel Premium da 300 € la stessa frase con «10 video al mese» (listino 4) passa senza nessun controllo.",
+      "fix": "Separare i controlli sui numeri dalla regola «fascia più alta»: niente return anticipato, il confronto con post e video del listino vale anche nel Premium. Riportare il numero al mese quando la frase dice «a settimana» (×4) o «al giorno»/«ogni giorno» (×30). Usare lo stesso controllo, con la fascia consigliata, su perche_consigliato, gancio e offerta.",
+      "causa_radice": "Il ritorno anticipato era pensato per la sola regola SOPRA (la frase che nomina una fascia più alta) e ha spento per errore anche i controlli numerici. Le prove del collaudo del 27/11 (su-misura.test.tsx, FUORI/GIUSTE) non hanno nessun caso Premium oltre il listino e nessuna unità di tempo.",
+      "prova": "cd /tmp/claude-0/s/642152247148/scratchpad/wt-L03 && VITE_CONFIG_NATIVE_IGNORE_WARNING=true npx vitest run --config tests/s12/vitest.s12.config.ts tests/s12/L03-promesse-fuori-fascia.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSA: 5 failed | 1 passed. Premium «10 video al mese e 40 post» → false (atteso true). Business «2 video brevi a settimana» → false. Base «un post al giorno» → false. pulisci lascia nella scheda la frase su misura del Premium con 10 video. pulisci lascia perche_consigliato del Base che promette 4 video. Passa solo il controllo del listino (20/4/2/8). tests/unit/agenti/su-misura.test.tsx e paletti.test.ts restano verdi.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
   "scartati": [],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 9,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": "in corso: il costo si scrive a fine sessione",
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": "referto parziale"
+  }
 }
