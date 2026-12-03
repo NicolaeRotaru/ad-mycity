@@ -2327,3 +2327,22 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché ci si ferma:** la regola del collaudo vieta il quarto giro sullo stesso pezzo. La scelta fra restringi, semplifica o continua è di Nicola (card in AZIONI-IN-ATTESA, 23:25). Intanto la pagina della squadra e COMANDI dicono il vero: il verde del controllo non vuol dire che ogni fatto torna.
 - **Corretto nel frattempo, perché erano fatti sbagliati e non un giro nuovo:** i kit non propongono più busta di fine giornata, richiami, ordinazioni con data e prenotazioni; gli esempi di orario non cadono più a negozio chiuso; la risposta sul telefono dice come si avvisa il negozio oggi (`avvisi.negozio`). La regola «vale la riga più recente del registro» è tolta: sceglieva la riga sbagliata. Un contrasto si scrive e si chiede a Nicola.
 - **Colore:** 🟡 modifica alla macchina, dentro la firma di Nicola delle 22:20.
+## 2026-12-03 20:42 — Chiusura della ricerca completa del 2/12: il registro accetta i ricontrolli su voci già chiuse, e due voci diventano riservate (🟡, firmato da Nicola)
+- **Chi e quando:** Nicola, all'AD nella chat `…YcMyL3jW`, verso le 20:42 del 3/12. Lo mette in pratica la regia sesta.
+- **Il problema:** il passo che scrive il registro era rosso per due voci ricontrollate da S01 la sera del 2/12. Nella notte due riparazioni le avevano chiuse: mycity#405 e mycity#411.
+- **Strada A:** il programma della radiografia cambia. Un ricontrollo su una voce già chiusa diventa una nota sulla voce, e la voce resta chiusa. La regola ha una prova e due mutazioni che la fanno diventare rossa. La collaudano due agenti che non l'hanno scritta.
+- **Riservate nel registro:** «Le foto dei resi restano pubbliche…» e «Un buono regalo valido non si riesce a riscattare…». Solo nel registro: la storia e i rami non si riscrivono, come per R319.
+- **Colore:** 🟡 modifica alla macchina e alla memoria, firmata da Nicola.
+## 2026-12-03 21:45 — Gravi del sito: unire tre riparazioni ferme, lasciare il voto senza Google (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, chat «chiudi i gravi del sito», 3/12 verso le 21:45: «unisci, unisci, unisci, lascia».
+- **Cosa:** si uniscono l'email «nuovo ordine» quando l'indirizzo del negozio non si legge, gli alimenti senza allergeni e le recensioni nascoste. Il voto senza Google nel rapporto resta fuori: il ramo non si unisce e non si cancella.
+- **Perché:** le tre unite riparano il loro difetto grave e lasciano solo difetti minori, scritti nel registro. Il voto senza Google scartava per errore gli alberghi.
+- **Cosa non è firmato:** «ok migrazioni». La migrazione delle recensioni prende il numero 999zo e non si applica. Il codice funziona anche senza.
+- **Colore:** 🔴, l'unione del sito va in produzione. La firma è la frase di Nicola qui sopra.
+
+## 2026-12-03 22:20 — Gravi del sito: unite mycity#418 e ad-mycity#1198 (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, chat «chiudi i gravi del sito», 3/12 verso le 21:55: «ripara la pr e fai il marge».
+- **La riparazione:** sulla 418 erano rossi due controlli: le prove col database, che non partivano, e il via libera per main, che dipende da loro. La causa era il server di GitHub, con la porta già occupata e troppe richieste al registro. Rilanciati solo quei controlli: verdi. Nessuna riga di codice cambiata.
+- **Cosa:** mycity#418 unita come aa6954b, con tutti i controlli verdi. ad-mycity#1198 unita come d997c86. Le migrazioni 999zl e 999zo restano da applicare: «ok migrazioni» non è arrivato.
+- **Dopo:** 6 voci gravi chiuse nel registro, con le prove rifatte sul main unito: 45 su 45.
+- **Colore:** 🔴, l'unione del sito va in produzione. La firma è la frase di Nicola qui sopra.

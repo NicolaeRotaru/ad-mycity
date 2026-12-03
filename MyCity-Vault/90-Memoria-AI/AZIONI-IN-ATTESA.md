@@ -31,6 +31,23 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🟡 #291 — Scegli come continuare la ricerca dei difetti del sito dopo l'onda 3 · ⏳ accodata 2026-12-03 18:16 · @ad
+
+**In parole semplici.** L'onda 3 della ricerca dei difetti è finita alle 18:05 con 17 gravi nuovi. Ha speso circa 210 $ su 225. Per restare sotto il tetto ho fermato due sessioni a metà, e 13 lotti di ricerca sono rimasti da fare.
+
+**Cosa cambia per te.** L'onda 4 non è partita da sola. La tua regola la permetteva, ma l'onda 3 è rimasta sotto il tetto solo grazie al taglio. Oggi un lotto costa circa 9 $, non 2,5 come stimato. Con 135 $ l'onda 4 fa circa 15 lotti su 20.
+
+**Cosa devi fare tu.** Scegliere una strada e dirla all'AD. Prima strada: l'onda 4, circa 180 $ per finirla. Seconda: i 13 lotti rimasti, circa 120 $. Terza: tutte e due, circa 300 $. Quarta: subito il controllore finale.
+
+**Cosa non ho verificato.** Otto dei 17 gravi non hanno ancora un verificatore: li controlla il controllore finale. Per esempio, chi sceglie il ritiro in negozio legge ancora «paga alla consegna».
+
+Cosa cambia: con l'onda 4 o i lotti rimasti si trovano altri difetti, e si spende di più; col controllore finale si chiude prima.
+Se va bene: l'AD apre la regia nuova dal foglio di passaggio e parte con la strada scelta.
+
+Dettagli: quaderno `consegne/radiografia/2026-12-02-tutto/REGIA.md`, passaggio `PASSAGGIO-3.md` nella stessa cartella, PR ad-mycity#1197 in bozza.
+
+---
+
 ### 🔴 #290 — Unisci MyCity e servizi separati, poi lancia la migrazione del segno «su MyCity» · ⏳ accodata 2026-12-03 01:35 · @ad
 
 **In parole semplici.** Alle 00:31 hai scritto che MyCity e i servizi non si escludono. Adesso il venditore sceglie a parte tre cose: se il negozio va su MyCity, l'abbonamento (anche nessuno) e i servizi. Sul link il titolare vede fermo quello che ha scelto il venditore, e sceglie solo il resto. Per sapere chi ha detto «solo i servizi» serve un segno nuovo nel database: lo aggiunge la migrazione 999zm.
@@ -2399,20 +2416,6 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Contenuto:** per ognuna l'AD scrive la riga nuova con `node cervello/coerenza-fatti.mjs registra`, la caccia alla frase vecchia e la data. Poi la verifica, finché passa. `CONTESTO_BUSINESS.md` e `CLAUDE.md` sono tuoi: lì l'AD propone il testo e lo cambia solo col tuo sì.
 - **Cosa cambia:** i senior smettono di trovare nel registro due risposte diverse alla stessa domanda. Oggi la squadra si ferma e ti chiede; dopo, la risposta giusta è una sola.
 - **Se va bene:** rispondi «sì righe vecchie». L'AD le riscrive in un lavoro solo e te le mostra prima di toccare i due file tuoi.
-
----
-
-## Scegli cosa fare di quattro riparazioni del sito rimaste in sospeso (aggiunta 2026-12-03 09:05)
-- **Reparto:** l'AD, campagna «chiudi i gravi del sito» del 2-3/12.
-- **Colore:** 🔴. Ogni riparazione unita va subito online sul sito vero. Per le recensioni serve anche «ok migrazioni».
-- **Il perché:** quattro riparazioni non hanno superato il collaudo dopo un giro di correzione. La regola dice che a quel punto decide Nicola.
-- **Contenuto:** per ognuna basta una parola fra «unisci», «riprova» e «lascia».
-  - Email «nuovo ordine» quando il sito non legge l'indirizzo del negozio. Il consiglio è «unisci»: il difetto grave è riparato, resta una frase sbagliata nell'avviso.
-  - Alimenti senza allergeni. Il consiglio è «unisci»: il modulo dice cosa manca, e il caso che resta oggi non ha dati.
-  - Recensioni nascoste. Il consiglio è «unisci»: una recensione segnalata si nasconde senza cancellarla. Resta la pagella del negozio, che la conta ancora nel voto.
-  - Voto senza «Google» nel rapporto. Il consiglio è «lascia»: la riparazione scarta per errore gli alberghi.
-- **Cosa cambia:** con «unisci» apro una richiesta per ogni riparazione, e la unisci tu. Esempio: le recensioni nascoste vanno online, e la casella si accende dopo il tuo «ok migrazioni».
-- **Se va bene:** le voci gravi si chiudono nel registro, con la loro prova. Il quaderno è consegne/riparazioni/2026-12-02-gravi-sito/PIANO.md.
 
 ---
 

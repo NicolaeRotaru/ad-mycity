@@ -1,0 +1,59 @@
+# I gravi del grezzo contro il main del sito (7560b76, #417), base 81ae0ca93700328c5b55df471ea677f696b240ab
+# Fatto da un programma della regia sesta, 3/12 20:45: git diff --name-only base..main (89 file) incrociato coi file di ogni grave.
+# RIPROVA = almeno un file del grave è cambiato sul main: il CF rilancia la prova sul main.
+# INVARIATO = nessun file del grave è cambiato: il difetto resta com è (una riparazione altrove non si vede da qui).
+
+RIPROVA  	S12-003	grave	lib/agenti/attivita.ts
+RIPROVA  	S08-002	grave	app/api/cron/operational-alerts/route.ts
+RIPROVA  	S08-003	grave	app/api/cron/operational-alerts/route.ts,lib/stripe/payout.ts
+INVARIATO	S08-007	grave	
+RIPROVA  	S12-002	grave	lib/agenzia/abbonamento-contanti.ts,app/preventivo/[codice]/page.tsx,lib/agenzia/preventivo-col-codice.ts
+INVARIATO	S08-001	grave	
+RIPROVA  	S10-001	grave	app/preventivo/[codice]/ConfermaAbbonamento.tsx
+RIPROVA  	S10-002	grave	lib/agenzia/solo-mycity.ts
+INVARIATO	S10-005	grave	
+INVARIATO	S10b-003	grave	
+INVARIATO	S10b-004	grave	
+INVARIATO	S10b-012	grave	
+INVARIATO	S06b-003	grave	
+INVARIATO	S10-008	grave	
+RIPROVA  	S10-003	grave	app/preventivo/[codice]/(demo)/abbonamento/page.tsx,app/preventivo/[codice]/page.tsx
+INVARIATO	S10-007	grave	
+INVARIATO	S10-009	grave	
+INVARIATO	S10b-001	grave	
+INVARIATO	S10b-002	grave	
+INVARIATO	S10b-006	grave	
+INVARIATO	S10b-010	grave	
+INVARIATO	S10b-013	grave	
+RIPROVA  	S10b-014	grave	app/preventivo/[codice]/ConfermaAbbonamento.tsx
+INVARIATO	S10b-015	grave	
+INVARIATO	S03-001	grave	
+INVARIATO	S03-003	grave	
+RIPROVA  	S03-004	grave	lib/stripe/payout.ts
+RIPROVA  	S12c-001	grave	lib/stripe/payout.ts
+INVARIATO	S07-004	grave	
+INVARIATO	S09-001	grave	
+INVARIATO	S09-002	grave	
+INVARIATO	S09-003	grave	
+INVARIATO	S09-005	grave	
+RIPROVA  	S02-001	grave	lib/stripe/payout.ts
+INVARIATO	S06-001	grave	
+INVARIATO	S06b-001	grave	
+RIPROVA  	S06b-002	grave	lib/account/cancellazione.ts
+INVARIATO	S07-008	grave	
+INVARIATO	S12b-002	grave	
+RIPROVA  	S12c-003	grave	lib/stripe/payout.ts
+INVARIATO	S12c-005	grave	
+INVARIATO	S12c-007	grave	
+RIPROVA  	S05-001	grave	app/admin/products/new/page.tsx
+INVARIATO	S05-002	grave	
+INVARIATO	S05-003	grave	
+INVARIATO	S05-004	grave	
+INVARIATO	S05-007	grave	
+INVARIATO	S04-001	grave	
+INVARIATO	S04-002	grave	
+INVARIATO	S04b-001	grave	
+INVARIATO	S04b-002	grave	
+INVARIATO	S10b-005	grave	
+INVARIATO	S10b-007	grave	
+INVARIATO	S10c-001	grave	
