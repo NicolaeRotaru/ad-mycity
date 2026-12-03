@@ -28,3 +28,5 @@ finita S10c
 finita S11
 finita S09
 finita S08
+finita S10
+finita S10b
