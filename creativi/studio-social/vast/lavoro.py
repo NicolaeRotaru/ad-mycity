@@ -49,7 +49,9 @@ for fase, (repo, attesa) in MODELLI.items():
     try:
         info = json.load(urllib.request.urlopen(f"https://huggingface.co/api/models/{repo}", timeout=30))
         lic = (info.get("cardData") or {}).get("license") or next((t[8:] for t in info.get("tags", []) if t.startswith("license:")), None)
-        licenze[fase] = {"repo": repo, "licenza": lic, "ok": lic == attesa, "gated": info.get("gated")}
+        # Trappola pagata il 3/12 (0,30 $): FLUX.1-schnell è Apache 2.0 ma «gated», cioè chiede login e token.
+        # Sulla scheda non va nessun token: un modello gated qui NON si usa.
+        licenze[fase] = {"repo": repo, "licenza": lic, "ok": lic == attesa and not info.get("gated"), "gated": info.get("gated")}
     except Exception as e:
         licenze[fase] = {"repo": repo, "licenza": None, "ok": False, "errore": str(e)[:200]}
 json.dump(licenze, open(OUT + "/licenze.json", "w"), indent=1)

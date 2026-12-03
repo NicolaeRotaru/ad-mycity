@@ -259,7 +259,7 @@ try {
     }
     if (st.finito) break;
     // lavoro.py cattura gli errori dei singoli pezzi; un Traceback nel registro vuol dire che si è fermato tutto
-    if (/Traceback|ERROR: /.test(risposta.registro || '')) throw new Error('il lavoro sulla scheda si è fermato:\n' + risposta.registro.slice(-1500));
+    if (/Traceback|LAVORO FALLITO|ERROR: |\w+Error: /.test(risposta.registro || '')) throw new Error('il lavoro sulla scheda si è fermato:\n' + risposta.registro.slice(-1500));
     if (Date.now() - ultimoAvanzamento > 30 * 60e3) throw new Error('nessun avanzamento da 30 minuti:\n' + (risposta.registro || '').slice(-1500));
   }
   misure.modelli_e_lavoro_s = Math.round((Date.now() - t1) / 1000);

@@ -11,5 +11,5 @@ echo "torch $TV"
 pip install -q "torch==$TV" "diffusers>=0.35.1" "transformers>=4.51,<5" accelerate sentencepiece protobuf ftfy hf_transfer \
   "huggingface_hub>=0.34" imageio imageio-ffmpeg "kokoro>=0.9.4" soundfile pillow
 echo "librerie pronte $(date -u +%FT%TZ)"
-python3 lavoro.py
+python3 lavoro.py || { echo "LAVORO FALLITO $(date -u +%FT%TZ)"; exit 1; }
 echo "fine $(date -u +%FT%TZ)"
