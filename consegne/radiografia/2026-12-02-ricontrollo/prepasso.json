@@ -1,0 +1,3022 @@
+{
+  "base": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
+  "sintesi": {
+    "voci": 223,
+    "guardate": 175,
+    "tenute_dal_programma": 48,
+    "per_classe": {
+      "righe_toccate": 147,
+      "righe_ferme": 31,
+      "senza_file": 21,
+      "fermo": 17,
+      "file_ambigui": 3,
+      "senza_data": 2,
+      "file_spariti": 2
+    },
+    "storia_corta": false
+  },
+  "esiti": [
+    {
+      "chiave": "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/checkout/page.tsx",
+        "lib/ordini/riepilogo-cassa.ts",
+        "app/api/orders/cod/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|dopo un reso già rimborsato il server ne accetta un altro sullo stesso ordine, mentre la pagina dice che non si può",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-08 01:44 (riverifica_7_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/api/returns/create/route.ts",
+        "app/orders/[id]/stato-del-reso.ts",
+        "app/api/cron/release-payouts/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|gli orari dei negozi non conoscono i festivi: a natale e al patrono la cassa vende consegne come in un giorno qualunque",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/store-hours.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|con «cliente assente» la merce torna subito in vendita sul sito mentre è ancora nello zaino del fattorino",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "app/api/rider/orders/[id]/cliente-assente/route.ts",
+        "lib/ordini/annulla.ts",
+        "app/rider/orders/[id]/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/orders/[id]/dispute/page.tsx",
+        "app/admin/disputes/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|falla di sicurezza r327 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "(nel referto privato)"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "rls-database|falla di sicurezza r323 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "(nel referto privato)"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "rls-database|un buono regalo valido non si riesce a riscattare: il sito risponde che non hai i permessi",
+      "gravita": "grave",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-07 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/profile/gift-cards/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|la regola che vieta i tipi «qualunque» non è accesa: 46 sono passati, e 40 permessi di saltare il controllo non saltano niente",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        ".eslintrc.json"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|al quarto messaggio in un'ora con la stessa email, il modulo contatti dice che il sito è guasto invece di dire di aspettare",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-07 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/api/contact/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|la ricerca degli indirizzi chiama il servizio pubblico delle mappe più volte al secondo, senza un freno per tutto il sito",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-07 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/api/geocode/route.ts",
+        "lib/geocodifica.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|confermata una rimessa, la giornata del fattorino risulta versata anche per i contanti che incassa dopo, e la guardia della cancellazione lo lascia andare",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/cassa/quadratura.ts",
+        "app/api/admin/cod-remittance/route.ts",
+        "lib/account/cancellazione.ts",
+        "app/api/cron/operational-alerts/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": true
+    },
+    {
+      "chiave": "privacy-legale|le recensioni dei clienti non si possono segnalare, mentre i termini promettono di togliere quelle non genuine",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/product/[id]/page.tsx",
+        "components/Segnala.tsx",
+        "app/api/segnalazioni/route.ts",
+        "app/terms/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|nel riquadro «venduto da» il cliente non trova l'email del negozio",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-08 01:44 (riverifica_7_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "components/products/VendutoDa.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|i termini chiamano i tempi di consegna «stimati e non vincolanti», mentre in cassa il cliente sceglie la sua fascia oraria",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-08 01:44 (riverifica_7_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/promesse-pubbliche.ts",
+        "components/checkout/DeliverySlotPicker.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "flussi-conversione|nel pannello del negozio non c'è un posto dove vedere e approvare le anteprime",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "components/seller/SellerShell.tsx",
+        "app/seller/dashboard/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "microcopy|la descrizione del negozio vero comincia a metà frase e promette pane e miele che online non vende",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "flussi-conversione|«vendi su mycity» è solo un muro di accesso: niente prezzo, niente vantaggi, nessuna persona da contattare",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "components/SellerApplicationForm.tsx",
+        "app/faq/page.tsx",
+        "components/home-sections/HomeSectionRenderer.tsx"
+      ],
+      "righe_fuori": [
+        "components/SellerApplicationForm.tsx:403"
+      ],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "navigazione-gerarchia|il menu del negoziante ha quattordici voci, fra cui sponsorizzate a pagamento e storie, per un fornaio solo",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "components/seller/SellerShell.tsx",
+        "app/seller/promote/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-05 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/email/client.ts",
+        "app/api/orders/cod/route.ts",
+        "app/api/health/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|il pulsante delle migrazioni si ferma a metà se nel database c'è anche un solo ordine chiuso con la posizione del fattorino rimasta e senza fattorino",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "app/api/orders/cod/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|la copia «notturna» e il controllo «del mattino» partono con sette-otto ore di ritardo",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-05 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        ".github/workflows/backup-db.yml",
+        ".github/workflows/deriva-migrazioni-produzione.yml"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|la notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "app/api/cron/send-push/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|se l'email «nuovo ordine» al negozio non parte, nessuno se ne accorge e nessuno la rimanda",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "lib/email/client.ts",
+        "lib/stripe/webhook/comune.ts",
+        "app/api/orders/cod/route.ts",
+        "lib/stripe/webhook/ordini.ts",
+        "lib/stripe/payout.ts",
+        "lib/stripe/webhook/rimborsi.ts",
+        "lib/stripe/webhook/fascia-al-pagamento.ts",
+        "lib/stripe/webhook/giftcard.ts"
+      ],
+      "righe_fuori": [
+        "lib/stripe/webhook/ordini.ts:542"
+      ],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|le segnalazioni anonime non hanno il controllo anti-robot e accettano qualunque codice, anche di prodotti o negozi che non esistono",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/api/segnalazioni/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/payout.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": true
+    },
+    {
+      "chiave": "pagamenti-stripe|con la carta il fattorino viene pagato o no su un ordine rimborsato a seconda dell'orario del rimborso",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/cron/release-payouts/route.ts",
+        "lib/stripe/payout.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|su un rimborso parziale al negozio si toglie una quota sbagliata, anche quando si rimborsa solo la consegna",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/payout.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|l'email «nuovo ordine» dice al negozio 19 euro, cioè la sua merce più la consegna di mycity, invece dei 15 della sua vendita",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/email/templates.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|la consegna è un incasso di mycity, ma per quei soldi non nasce nessun documento fiscale e i termini mandano il cliente a chiedere la fattura al negozio",
+      "gravita": "grave",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/terms/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|le foto dei resi restano pubbliche su internet per sempre, anche dopo che il cliente cancella l'account",
+      "gravita": "grave",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "app/orders/[id]/return/page.tsx",
+        "lib/storage/carica-immagine.ts",
+        "lib/account/cancellazione.ts",
+        "components/seller/ReturnRequestCard.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il negozio può chiudere un recesso senza rimborso dopo 14 giorni anche se il cliente ha riportato o spedito la merce, perché il cliente non ha modo di dirlo",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/returns/[id]/avanza/route.ts",
+        "lib/rimborsi/regole-del-rimborso.ts",
+        "components/seller/ReturnRequestCard.tsx",
+        "app/api/cron/release-payouts/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|quando un negozio che ha venduto cancella l'account, partita iva, codice fiscale, ragione sociale e iban si cancellano subito, anche se servono ai conti per dieci anni",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/account/cancellazione.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|i termini promettono 30 giorni di preavviso via email prima di ogni modifica, ma la versione nuova è entrata in vigore il giorno stesso e nessuna email esiste",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/terms/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|le domande sotto i prodotti si pubblicano subito, non si possono segnalare una per una e nessuno può toglierle",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "components/ProductQA.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|le copie notturne del database passano da github, che l'informativa non nomina, e non si dice quanto restano",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        ".github/workflows/backup-db.yml",
+        "scripts/backup-db.sh",
+        "app/privacy/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il negozio continua a leggere telefono, indirizzo e note di casa dei clienti di tutti gli ordini passati, per dieci anni",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/privacy/page.tsx",
+        "lib/account/cancellazione.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|i nomi di sedici account cancellati restano nel registro delle azioni",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/api/admin/users/[id]/moderate/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|le promozioni del negozio mostrano il prezzo barrato senza il prezzo più basso dei trenta giorni prima",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/seller/promotions/page.tsx",
+        "components/ActivePromoBadge.tsx",
+        "app/product/[id]/page.tsx",
+        "lib/funzioni-al-lancio.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|la copia di sicurezza delle foto tiene per sempre anche quelle che la persona ha fatto cancellare",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "scripts/backup-db.sh",
+        "lib/account/cancellazione.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|l'informativa non dice quanto teniamo i messaggi dei contatti e della chat, e per l'email con l'iban scrive «finché non la cancelliamo»",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/privacy/page.tsx",
+        "lib/privacy/potature-ritenzione.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|chi cancella l'account da negozio o da fattorino lascia aperto il suo conto stripe collegato, e noi perdiamo il codice per chiuderlo",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "lib/account/cancellazione.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|la posizione del fattorino quando preme sos resta salvata per sempre, e l'informativa non ne parla",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/privacy/page.tsx",
+        "lib/privacy/potature-ritenzione.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|la posizione del negozio può finire lontano da piacenza, o restare quella vecchia, e il modulo la salva lo stesso",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "components/StoreLocationPicker.tsx",
+        "app/api/geocode/route.ts",
+        "app/api/seller/apply/route.ts",
+        "app/seller/profile/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/cron/operational-alerts/route.ts",
+        "app/api/cron/expire-stale-orders/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|la cassa accetta ordini senza limite nella stessa fascia oraria, mentre il tetto deciso è 5",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/quando-arriva.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|un prodotto caricato da nicola per un negozio va in vendita subito, senza che il negoziante confermi prezzo e allergeni",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/api/admin/products/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|il fattorino resta «online» per sempre: la mattina dopo il sito vende la consegna veloce anche se nessuno è in servizio",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/rider/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|due ordini dello stesso carrello possono finire a due fattorini diversi, e il secondo fa un viaggio intero per 1 euro",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "app/rider/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|il nome scritto alla registrazione si perde e il profilo resta senza nome",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|il negozio sospeso non vede più gli ordini aperti e non li può né preparare né rifiutare",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/seller/layout.tsx",
+        "app/api/admin/users/[id]/moderate/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-07 12:55 (riverifica_7_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/sign-up/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "sicurezza-auth|il freno contro chi prova mille password vale per ogni copia del sito, perché manca il contatore condiviso",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-05 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/rate-limit.ts",
+        "app/api/health/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "sicurezza-auth|la chiave segreta del controllo anti-robot è salvata su vercel in forma leggibile, unica fra i segreti",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-05 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|mancano «finito per oggi» e «chiuso fino al…», promessi ai negozi della prima ondata",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "components/seller/StoreHoursEditor.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|il piè di pagina porta a sei profili social che nessuno ha confermato, e il nome non è quello usato dal marchio",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "components/Footer.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|il cliente legge «il tuo rider» e il negozio legge «cliente» al posto dei nomi, perché le due strade nuove per i nomi non esistono nel database vero",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-05 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/queries/seller-public-profiles.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|la cassa non salva l'indirizzo: al secondo ordine il cliente riscrive tutto da capo",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/checkout/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "rls-database|falla di sicurezza r321 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "(nel referto privato)"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|un fattorino con patente o assicurazione scaduta continua a prendere consegne, e il profilo gli dice solo «in scadenza»",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/rider/profile/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|il carrello si riempie di nuovo con la spesa già pagata o già tolta, se si usano due dispositivi o non si torna da stripe",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "components/CartCrossDeviceSync.tsx",
+        "lib/cart.ts",
+        "app/orders/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/rider/page.tsx",
+        "lib/quando-arriva.ts",
+        "app/api/orders/cod/route.ts",
+        "app/api/stripe/checkout/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|se il cliente non ha il codice di consegna sotto mano, l'ordine non si chiude più: nessuna alternativa e nessun allarme",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/orders/[id]/page.tsx",
+        "app/rider/orders/[id]/page.tsx",
+        "lib/email/templates.ts",
+        "app/api/cron/operational-alerts/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|il reso vale sempre per tutto l'ordine: il cliente non può dire quale articolo, e al negozio si propone di rimborsare tutto e subito",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/orders/[id]/return/page.tsx",
+        "app/api/returns/create/route.ts",
+        "app/seller/orders/[id]/page.tsx",
+        "components/seller/ReturnRequestCard.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»",
+      "gravita": "bloccante",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "lib/legal/titolare.ts",
+        "app/privacy/page.tsx",
+        "app/terms/page.tsx",
+        "components/Footer.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il negozio può mettere qualunque «prezzo pieno» barrato e il sito scrive «risparmi x €», senza guardare il prezzo più basso degli ultimi 30 giorni",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "components/seller/ProductForm.tsx",
+        "app/product/[id]/page.tsx",
+        "app/api/ai/improve-product/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|falla di sicurezza r320 da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "(nel referto privato)"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|chi cancella l'account perde il credito mycity senza avviso, anche quando quel credito è il rimborso di un reso o un buono regalo pagato",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/account/cancellazione.ts",
+        "app/profile/settings/page.tsx",
+        "lib/stripe/payout.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|sulla commissione i termini dicono «10% iva esclusa», il codice trattiene il 10% del prezzo lordo, e né commissione né abbonamento vengono mai fatturati al negozio",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/terms/page.tsx",
+        "lib/stripe/client.ts",
+        "app/seller/earnings/commissione.ts",
+        "app/seller/help/domande.ts",
+        "app/api/seller/subscription/checkout/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il negozio accetta i termini con una sola spunta: foro di piacenza, limiti di responsabilità e sospensione non sono approvati per iscritto, quindi contro di lui non valgono",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "components/SellerApplicationForm.tsx",
+        "app/terms/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il sito suggerisce di cercare il vino ma non controlla mai i 18 anni: non lo chiede all'iscrizione, non lo segnala sul prodotto e non lo fa verificare alla consegna",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "components/SearchBar.tsx",
+        "app/about/page.tsx",
+        "app/terms/page.tsx",
+        "app/sign-up/page.tsx",
+        "lib/maggiore-eta.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|l'email di conferma d'ordine non è una conferma di contratto: niente prodotti, niente venditore, niente diritto di recesso",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/email/templates.ts",
+        "app/api/orders/cod/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "lib/category-attributes.ts",
+        "lib/products/schema.ts",
+        "app/product/[id]/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|le pagine di prodotti, negozi e categorie che non esistono rispondono «tutto ok» invece di «non trovato»",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/product/[id]/layout.tsx",
+        "app/category/[slug]/layout.tsx",
+        "app/u/[handle]/page.tsx",
+        "app/store/[id]/[slug]/layout.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|la pagina clienti del negozio mostra solo i nomi, senza contatti né esportazione, e consiglia offerte che non si possono mandare",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/seller/customers/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|la regola che dovrebbe fermare il codice rosso esiste su github ma è spenta, non guarda nessun ramo e aspetta un controllo che non esiste",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "vercel.json",
+        ".github/workflows/deploy-dopo-ci.yml"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/logger.ts",
+        "app/api/health/route.ts",
+        "app/api/cron/operational-alerts/route.ts",
+        "docs/runbook.md"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|le anteprime delle modifiche mostrano un sito senza database: nicola non può vedere una modifica prima di unirla",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-10-11 (nascita)",
+      "commit": "70a92992bc67",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "ai-endpoints|due funzioni ai sono pubblicate ma nessuna pagina le usa: la bozza di risposta ai clienti e il riassunto delle recensioni",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/client.ts",
+        "lib/stripe/webhook/ordini.ts",
+        "app/api/orders/cod/route.ts",
+        "lib/ordini/prezzi.ts",
+        "app/seller/earnings/commissione.ts",
+        "app/seller/help/domande.ts",
+        "app/terms/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|la pagina di pagamento stripe obbliga il cliente a riscrivere tutto l'indirizzo di fatturazione",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/client.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|nei resi parziali il negozio restituisce meno di quanto ha incassato su quel prodotto: la differenza la paga mycity",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/payout.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|se il cliente viene rimborsato dopo la consegna, al fattorino si riprendono i 3 euro senza dirglielo, e la sua pagina guadagni li mostra ancora «in arrivo»",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/payout.ts",
+        "lib/stripe/webhook/rimborsi.ts",
+        "lib/stripe/webhook/dispute.ts",
+        "app/rider/earnings/page.tsx",
+        "app/api/rider/cash-confirm/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|se la banca rifiuta un rimborso, il negozio viene pagato di nuovo anche se la merce gli è già tornata",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/webhook/rimborsi.ts",
+        "app/api/cron/release-payouts/route.ts",
+        "lib/stripe/payout.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|falla di sicurezza r326 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "(nel referto privato)"
+      ],
+      "righe_fuori": [
+        "(nel referto privato)"
+      ],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "app/api/orders/cod/route.ts",
+        "lib/stripe/webhook/ordini.ts",
+        "app/checkout/page.tsx",
+        "app/orders/page.tsx",
+        "lib/analytics/events.ts",
+        "app/orders/[id]/page.tsx",
+        "lib/ordini/annulla.ts",
+        "app/api/seller/orders/[id]/reject/route.ts",
+        "app/api/cron/expire-stale-orders/route.ts",
+        "lib/stripe/webhook/rimborsi.ts"
+      ],
+      "righe_fuori": [
+        "lib/stripe/webhook/ordini.ts:515"
+      ],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|gli strumenti degli sviluppatori portano altre 19 falle note, 10 alte, ma nessuna arriva al sito",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|le falle note nelle librerie sono passate da 3 a 15, ma oggi nessuna colpisce il sito in produzione",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [
+        "lib/sanitize-html.ts:47"
+      ],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "performance|le pagine di prodotto, negozio e categoria non usano la cache che dichiarano, e rileggono due volte la stessa riga a ogni visita",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/layout.tsx",
+        "app/product/[id]/layout.tsx",
+        "app/store/[id]/[slug]/layout.tsx",
+        "app/category/[slug]/layout.tsx",
+        "app/u/[handle]/page.tsx",
+        "lib/supabase/lettura-per-metadati.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "performance|ogni pagina scarica due caratteri in corsivo che quasi nessuna pagina usa",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/layout.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "sicurezza-auth|la protezione contro le password già rubate è spenta su supabase auth",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-10-11 21:30 (riverifica)",
+      "commit": "70a92992bc67",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "rls-database|in produzione la tabella dei prodotti ha due regole in più che nel codice, e un indice degli ordini è doppio",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-07 12:55 (riverifica_7_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|il credito mycity si spende solo pagando in contanti: chi paga con carta non può usare il buono regalo",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/stripe/checkout/route.ts",
+        "app/api/orders/cod/route.ts",
+        "app/checkout/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|un solo metodo di pagamento elettronico: la carta, per scelta scritta nel codice",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/client.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|l'informativa non dice ai venditori che dati fiscali e incassi vanno comunicati all'agenzia delle entrate (dac7)",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/privacy/page.tsx",
+        "app/terms/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|chi fa una segnalazione lascia la sua email lì per sempre",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/api/segnalazioni/route.ts",
+        "components/Segnala.tsx",
+        "app/privacy/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|la coda delle email non si svuota mai",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/cron/send-emails/route.ts",
+        "app/api/cron/operational-alerts/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "performance|quasi tutte le pagine del sito nascono vuote e le riempie il browser con chiamate al database, non solo la home e la scheda prodotto",
+      "gravita": "minore",
+      "classe": "file_ambigui",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/orders/page.tsx",
+        "app/orders/[id]/page.tsx",
+        "app/seller/orders/page.tsx",
+        "app/seller/dashboard/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|le email «ordine pronto» e «ordine consegnato» in produzione non partono mai: il grilletto che le accoda non c'è",
+      "gravita": "grave",
+      "classe": "righe_ferme",
+      "conferma": "2026-10-24 10:45 (riverifica)",
+      "commit": "3ee0d5343009",
+      "spariti": [],
+      "toccati": [
+        "app/api/cron/send-emails/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|fra «il negozio ha accettato» e «consegnato» il cliente non ha nessuna via d'uscita",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/orders/[id]/cancel/route.ts",
+        "app/orders/[id]/page.tsx",
+        "app/api/returns/create/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "ai-endpoints|un solo venditore può bruciare da solo il budget ai giornaliero di tutto il sito e lasciare gli altri negozi a «riprova domani»",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/ai/run.ts",
+        "lib/products/externalSync.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "dati-analytics|le statistiche di visita di vercel non sono attive, e quindi nessuno sa quanta gente entra",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|ogni unione su main pubblica in produzione senza aspettare la ci",
+      "gravita": "bloccante",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "vercel.json",
+        ".github/workflows/deploy-dopo-ci.yml"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "coerenza-brand|la scala tipografica è aggirata 330 volte con misure a mano",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "components/seller/SellerShell.tsx",
+        "app/rider/earnings/page.tsx",
+        "app/search/page.tsx",
+        "components/admin/AdminSidebar.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "coerenza-brand|la primitiva card è usata in 10 file, mentre 141 card sono ridisegnate a mano con quattro raggi diversi",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "components/ui/Card.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/stores/page.tsx",
+        "app/cart/page.tsx",
+        "app/seller/dashboard/page.tsx",
+        "app/seller/reviews/page.tsx",
+        "app/seller/customers/page.tsx",
+        "app/orders/[id]/return/page.tsx",
+        "app/profile/loyalty/page.tsx",
+        "lib/format.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "tipografia|la scala delle dimensioni del testo viene scavalcata circa trecentotrenta volte",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/globals.css",
+        "components/ProductCard.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "mobile-pwa|il manifest blocca l'app in verticale e non ha le schermate per la finestra d'installazione",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "flussi-conversione|chi sceglie il ritiro in negozio non dice mai a che ora passa",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/checkout/page.tsx",
+        "components/checkout/PaymentMethodSelector.tsx",
+        "app/api/orders/cod/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "microcopy|nella campanella metà degli avvisi comincia con una faccina e metà no",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "app/api/cron/expire-checkouts/route.ts",
+        "app/api/cron/expire-stale-orders/route.ts",
+        "lib/email/templates.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "microcopy|il cambio di lingua è un interruttore finto: il sito accetta la scelta, la salva e poi la ignora",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/product/[id]/page.tsx",
+        "app/search/page.tsx",
+        "app/category/[slug]/page.tsx",
+        "app/stores/page.tsx",
+        "app/near/page.tsx",
+        "components/ProductGrid.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
+      "gravita": "bloccante",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        ".github/workflows/deploy-dopo-ci.yml",
+        ".github/workflows/ci.yml",
+        "package.json"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "sicurezza-auth|il tetto di tre secondi del portiere puo bruciare la sessione di un cliente che era regolarmente dentro",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/auth/decisione-portiere.ts",
+        "middleware.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|il ritorno indietro del rilascio riporta il codice ma non il database",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        ".github/workflows/deploy-dopo-ci.yml"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "rls-database|security_barrier su sette viste della vetrina: scelta giusta per la sicurezza — effetto sulla velocita non misurato",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "sicurezza-auth|se la notifica non parte nessuno lo sa, e i tre passi non sono legati",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/admin/users/[id]/moderate/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|l'avviso del bonifico da fare, con dentro l'email del cliente, resta fra le notifiche degli amministratori anche a bonifico pagato, e dal sito non si può cancellare",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/privacy/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|un negozio sospeso con il profilo pubblico acceso: cliente e fattorino non ne vedono più nome e indirizzo",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/rider/orders/[id]/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il lotto riaccende una rotta che alla base era morta: il fattorino vede «kyc inviato, verifica in corso», ma nessuna parte del sistema chiude mai quello stato. i difetti qui sotto erano dormienti e ora si possono raggiungere",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/kyc/start-check/route.ts",
+        "app/api/cron/operational-alerts/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "flussi-conversione|il confine dei 10 km è in linea d'aria, ma la bici va per strada: 10 km in linea d'aria possono essere 12-14 km da pedalare",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/zona-di-consegna.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta",
+      "gravita": "grave",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|il cron degli ordini scaduti ricopia la logica di annullo invece di usare annullaerimborsa",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "app/api/cron/expire-stale-orders/route.ts",
+        "lib/ordini/annulla.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|se manca la posizione del negozio o dell'indirizzo, il confine dei 10 km non scatta: l'ordine passa a qualunque distanza",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/zona-di-consegna.ts",
+        "app/api/orders/cod/route.ts",
+        "app/api/stripe/checkout/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|il codice «spedizione gratuita» sotto 30 € a negozio fa pagare parte della consegna (1 € su 20 €): il nome promette gratis",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/prezzi.ts",
+        "app/admin/coupons/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|col codice, sotto 30 € a negozio la piattaforma resta a zero e paga di tasca la commissione stripe di ogni addebito",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/prezzi.ts",
+        "app/admin/coupons/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|email partita ma non segnata: la notte dopo riparte, e se fallisce l'allarme dice «non partita» per un'email già arrivata",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/privacy/avvisi-a-chi-aspetta.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|audit_logs, il registro delle azioni amministrative, diventa il lucchetto delle email, scritto fuori da lib/audit.ts e dal catalogo",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/privacy/avvisi-a-chi-aspetta.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|il finto clienteavvisi è riscritto in quattro posti e la prova da 1033 righe mescola rotte, notte e una scansione del sorgente",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "tests/unit/aiuti/finto-giro-notturno.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|senza la casella vera, l'unico recapito del titolare nell'informativa e nella cookie policy è il modulo web",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/legal/titolare.ts",
+        "app/privacy/page.tsx",
+        "app/cookies/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|rimborso parziale con la carta prima dei bonifici: a negozio e fattorino va più di quanto resta del pagamento, su ogni spesa fino a 30 € col codice «spedizione gratuita»",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/prezzi.ts",
+        "lib/stripe/payout.ts",
+        "app/admin/coupons/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|nessun giro notturno di mutazioni sul percorso dei soldi: un controllo nuovo su incasso o bonifico puo' entrare senza una prova che lo tenga",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "sicurezza-auth|il conteggio dei rinnovi di sessione arrivati tardi può restare a zero in produzione",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "middleware.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|con una fascia oraria l ordine passa anche senza nessun fattorino approvato: il controllo del fattorino vale solo per la veloce",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/orders/cod/route.ts",
+        "app/api/stripe/checkout/route.ts",
+        "lib/stripe/payout.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|al negozio che si collega a stripe il sito chiede anche il permesso di incassare carte, che con questo schema non gli serve",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/client.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/annulla.ts",
+        "lib/ordini/prezzi.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il §4 dei termini dice che la consegna si rifà «come se avessi ordinato solo dai rimasti», ma col codice e il tetto non è così",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/terms/page.tsx",
+        "lib/ordini/prezzi.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|col codice e il tetto la piattaforma paga di tasca sua una parte dei bonifici, e nessuna prova guarda i bonifici dopo un annullo",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/prezzi.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|il codice pgrst204 su una colonna della 124 ora fa scattare il ripiego per tutti: con la cache dello schema di postgrest vecchia, la scrittura salta gross_total_cents anche a migrazione applicata",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/db/migrazione-124.ts",
+        "lib/ordini/annulla.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/annulla.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|con più negozi, l'ordine rimasto costa di più dopo l'accettazione (frutta da 13 a 15 euro) e il cliente non può tirarsi indietro",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/prezzi.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|l'euro torna sul credito prima della scrittura della fascia: se il negozio accetta in quell'istante, un annullo dopo rende 1 € in più",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/veloce-non-confermata.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|se il negozio conferma mentre parte il rimborso, mycity perde 1 € a ogni corsa (scelta dichiarata, avviso agli admin)",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/veloce-non-confermata.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "microcopy|la riga dice «il tempo per accettarlo è finito, si sta annullando» mentre l'ordine si può ancora accettare",
+      "gravita": "minore",
+      "classe": "file_ambigui",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/seller/orders/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "microcopy|ora dell'una scritta male: «entro le 1:15», «alle 1:15» invece di «entro l'1:15», «all'1:15»",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|le due rotte accettano ancora le sei fasce di prima che nicola ha tolto",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/quando-arriva.ts",
+        "app/api/orders/cod/route.ts",
+        "app/api/stripe/checkout/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|per le fasce di domani non conta il ritiro di oggi: lunedì alle 17 «domani · 7:30–9:00» non si offre",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/store-hours.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|la cassa accetta un ordine che il negozio deve accettare entro lo stesso minuto",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/store-hours.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|i negozi già salvati a roma restano a roma finché non riaprono il profilo",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/orders/[id]/return/page.tsx",
+        "app/api/returns/create/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": true
+    },
+    {
+      "chiave": "architettura|con un indirizzo senza coordinate il confine dei 5 km non si controlla, e la veloce 30-60 min si vende a qualunque distanza",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/zona-di-consegna.ts",
+        "lib/constants.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|veloce al confine dei 5 km: i 55 minuti contano la linea d'aria, sulla strada (6-7 km, lo dice constants.ts) sono circa 61",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "rls-database|falla di sicurezza r319 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gravita": "grave",
+      "classe": "file_ambigui",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "(nel referto privato)"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|«cliente assente» annulla e rimborsa con un tocco, senza traccia delle telefonate; il controllo dello stato vive solo nella rotta",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/api/rider/orders/[id]/cliente-assente/route.ts",
+        "lib/ordini/annulla.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|da controllare sui dati: un negozio che oggi ha salvato 7 giorni vuoti diventa chiuso sempre appena esce la modifica",
+      "gravita": "minore",
+      "classe": "senza_data",
+      "conferma": null,
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|stesso carrello entro 12 ore con un'altra fascia o un altro indirizzo: la cassa risponde «fatto» con l'ordine di prima",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/checkout/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": true
+    },
+    {
+      "chiave": "architettura|ferie salvate con l'editor di prima su 3 giorni o meno: il negozio resta aperto a qualunque ora",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/store-hours.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/webhook/ordini.ts",
+        "app/api/stripe/checkout/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "microcopy|le notifiche di benvenuto già consegnate promettono ancora 5 euro sopra 10 euro di spesa",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": null,
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|«ai per i negozi» spenta ferma anche l'ai dei clienti (riassunto recensioni, risposte, ordine da foto)",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|gli ordini già fermati dal trigger della 063 restano con dispute_status open: la 184 vale solo per i reclami nuovi",
+      "gravita": "grave",
+      "classe": "senza_file",
+      "conferma": null,
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|dopo la 184 il compenso del fattorino parte anche con un reclamo interno aperto: è un cambio non dichiarato nella migrazione",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/api/cron/release-payouts/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|se il cliente ritira il reso mentre il negozio lo approva con rimborso, il reso resta annullato coi soldi gia' usciti",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/returns/[id]/decide/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": true
+    },
+    {
+      "chiave": "rls-database|manca la colonna della scadenza del documento d'identità: si può controllare solo patente e polizza",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|la nuova regola del database sulla posizione va applicata insieme al rilascio: senza, un fattorino con la pagina vecchia aperta può ancora scrivere la posizione su un ordine annullato",
+      "gravita": "minore",
+      "classe": "senza_data",
+      "conferma": null,
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|l'informativa privacy promette «ti rispondiamo entro un mese»: frase nuova che nicola deve approvare",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/privacy/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|in vendita ci sono 7 alimenti su 9 senza allergeni né ingredienti, e la migrazione nuova li lascia comprabili",
+      "gravita": "grave",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|un negozio storico sospeso senza partita iva non si può più riattivare, se nel profilo non è scritto chi l'aveva approvato",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|con il rilascio automatico acceso il ritorno indietro automatico non scatta quasi mai",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "vercel.json"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|privacy: una classifica degli inviti mostra dati personali oltre il necessario (inviti spenti al lancio)",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/orders/[id]/cancel/route.ts",
+        "app/api/seller/orders/[id]/reject/route.ts",
+        "app/api/orders/cod/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|il modulo contatti e la porta cancella account giudicano support_email in due modi",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/api/contact/route.ts",
+        "lib/legal/titolare.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|indirizzo, cap e città del profilo non si correggono più",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/profile/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|due regole diverse per il tetto del portiere sulla sessione",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "middleware.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il campo città della cassa è testo libero",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-12 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "components/checkout/ShippingAddressForm.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|una recensione segnalata come falsa non si può accogliere né togliere",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-12 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/api/segnalazioni/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|lo scheletro del negozio impedisce il 404 vero sulle pagine dei negozi anche senza lo scheletro della radice",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-12 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|il precarico proposto nel layout pesa su ogni pagina (costo dichiarato, da far decidere a chi lo applica)",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/layout.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "rls-database|falla di sicurezza r324 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "rls-database|altre regole degli amministratori leggono profiles coi permessi di chi chiede invece di usare is_admin()",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|la scrittura della contestazione vinta toglie il numero del tentativo del bonifico anche quando a mancare è solo la cache di postgrest",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-12 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "immagini-media|next.config.js ammette ancora le immagini di placehold.co, che il sito non usa più",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-12 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "next.config.js"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il link «ho già un account» lascia nome, indirizzo e telefono nel browser senza scadenza",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-12 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/checkout/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|due migrazioni citano una migrazione 426 sui profili che nel deposito non c'è",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-12 (nascita)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "migrations/425_i_permessi_del_sito_sono_scritti_nelle_migrazioni.sql"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|l'icona a cuore accanto ad «appena arrivati» in home",
+      "gravita": "minore",
+      "classe": "file_spariti",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [
+        "components/home/HomeSectionRenderer.tsx"
+      ],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|rilanciando la migrazione 424 la validazione non si riprova, e in produzione due movimenti punti orfani vanno ripuliti prima del validate",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|la prova rimessa rifiuta un albero con modifiche non salvate, quindi una voce serve_file_altrui (patch senza commit) si controlla solo a mano",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|le prove unitarie montano i componenti con react 18.3.1, ma il sito gira con il react 19.2 di next",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "package.json"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "ai-endpoints|la lettura di più prodotti da foto chiede 6000 token in un tentativo da 60 secondi",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "app/api/vision/extract-products/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|zod, resend, @sentry/nextjs, minimatch e glob, librerie che vanno nel sito, hanno 10 avvisi pubblici di npm audit (zod alto) che si chiudono solo con aggiornamenti che rompono",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "package.json"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|altri percorsi di facebook non elencati possono essere salvati come nome del profilo",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/store-customization.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": true
+    },
+    {
+      "chiave": "deploy-sre|l'avviso «registratore degli errori acceso solo sul server» resta finché non si rifà il deploy",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/cron/operational-alerts/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|un tasso di conversione fra il 50% e il 99% resta verde anche se gonfiato dal consenso ai cookie",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "app/seller/analytics/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|la chiave di cifratura del link di disiscrizione si ricava con lo stesso calcolo usato per firmare i link vecchi",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/email/unsubscribe.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|il fattorino nuovo non può finire l'iscrizione: la pagina dei documenti lo tiene fuori finché non è approvato",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/auth/decisione-portiere.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|il conto della cassa riceve ancora le coordinate di negozio e consegna, che non entrano più in nessun conto",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-21 16:27 (riverifica_21_11)",
+      "commit": "1ad51b4c18d5",
+      "spariti": [],
+      "toccati": [
+        "lib/ordini/prezzi.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "layout-responsive|a 1024 px col testo al 200% le pagine pubbliche scorrono di lato per la fascia animata in alto, non per il piede",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "layout-responsive|col testo al 200% a 280 px il banner dei cookie esce dal suo riquadro",
+      "gravita": "minore",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|una migrazione che aggiunge una colonna non si può consegnare da sola: i tipi generati vanno rigenerati nello stesso commit",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/database.types.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "microcopy|la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|due veloci pagate con la carta nello stesso momento con un fattorino solo passano tutte e due",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/stripe/checkout/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "dati-analytics|la pulizia delle proprietà degli eventi posthog, in eccezione, lascia passare le proprietà originali",
+      "gravita": "minore",
+      "classe": "file_spariti",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [
+        "components/posthog.tsx"
+      ],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|il tasto «bonifico fatto» del pannello dei bonifici risponde con un errore: la sua migrazione non è più nel deposito",
+      "gravita": "grave",
+      "classe": "senza_file",
+      "conferma": "2026-11-26 (nascita)",
+      "commit": "a07c5b387c64",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|un negozio che chiude solo uno o due giorni resta «sempre aperto» negli altri",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 (nascita)",
+      "commit": "a07c5b387c64",
+      "spariti": [],
+      "toccati": [
+        "lib/store-hours.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|il reso di un solo articolo: il cliente vede il prezzo pieno della riga, il negozio si vede proporre la riga meno la sua parte di sconto",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-26 (nascita)",
+      "commit": "a07c5b387c64",
+      "spariti": [],
+      "toccati": [
+        "app/seller/orders/[id]/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|il campanello del sito conta ancora gruppi e aggiornamenti d'ordine di chi li ha spenti",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 (nascita)",
+      "commit": "a07c5b387c64",
+      "spariti": [],
+      "toccati": [
+        "components/hooks/useNotificationsCount.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-26 (nascita)",
+      "commit": "a07c5b387c64",
+      "spariti": [],
+      "toccati": [
+        "app/cart/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|la funzione che salva prodotto e varianti in una scrittura sola esiste nel database ma non la chiama nessuno, e le prove la impediscono",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 (nascita)",
+      "commit": "a07c5b387c64",
+      "spariti": [],
+      "toccati": [
+        "tests/unit/aiuti/salva-varianti-finta.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|falla di sicurezza r322 da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 (nascita)",
+      "commit": "a07c5b387c64",
+      "spariti": [],
+      "toccati": [
+        "(nel referto privato)"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 (nascita)",
+      "commit": "a07c5b387c64",
+      "spariti": [],
+      "toccati": [
+        "app/api/orders/cod/route.ts",
+        "app/profile/addresses/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|le schede degli agenti restano in n8n dopo la cancellazione dell'account",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 22:15 (nascita)",
+      "commit": "6e528c548b32",
+      "spariti": [],
+      "toccati": [
+        "lib/account/cancellazione.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|col pagamento online acceso il «sì» sblocca ancora in contanti e la cassa rifiuta",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-27 03:40 (nascita)",
+      "commit": "675fe357413a",
+      "spariti": [],
+      "toccati": [
+        "app/api/agente/aggiungi/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|in admin «contanti da ritirare» resta per sempre: manca «incassato» e il promemoria del mese",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-27 03:40 (nascita)",
+      "commit": "675fe357413a",
+      "spariti": [],
+      "toccati": [
+        "app/admin/preventivi/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|falla di sicurezza r325 da chiudere (api): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-27 17:20 (nascita)",
+      "commit": "1eb461adbe5a",
+      "spariti": [],
+      "toccati": [
+        "(nel referto privato)"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "rls-database|senza la migrazione 999b la stessa ora della visita si dà a due attività",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-27 18:20 (nascita)",
+      "commit": "6d22756cee98",
+      "spariti": [],
+      "toccati": [
+        "lib/agenzia/preventivo-col-codice.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-28 16:40 (nascita)",
+      "commit": "0cbd6d646add",
+      "spariti": [],
+      "toccati": [
+        "lib/agenzia/rapporto.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-28 16:40 (nascita)",
+      "commit": "0cbd6d646add",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|il campo «canali e tono» scritto dall'ad non è confrontato col listino",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-11-28 16:40 (nascita)",
+      "commit": "0cbd6d646add",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|il pulsante tondo «tu» dell'amministratore copre la parte destra di «vai alla cassa» e «aggiungi al carrello»",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-12-01 13:14 (nascita)",
+      "commit": "8275ead2e155",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|nei menu che devono scorrere la riga «cambia account» scende quando si apre la finestra",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-30 00:40 (nascita)",
+      "commit": "13c26d4a0054",
+      "spariti": [],
+      "toccati": [
+        "components/account/CambiaAccount.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|le prove non si accorgono se l'attesa dopo l'apertura della finestra scende a 100 ms",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-30 00:40 (nascita)",
+      "commit": "13c26d4a0054",
+      "spariti": [],
+      "toccati": [
+        "tests/unit/piu-account-e-cambio-senza-uscire.test.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|l'attesa di 377 ms dopo l'apertura vale anche per i clic dati con la tastiera",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-30 00:40 (nascita)",
+      "commit": "13c26d4a0054",
+      "spariti": [],
+      "toccati": [
+        "components/account/CambiaAccount.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    }
+  ]
+}

@@ -89,6 +89,19 @@ const CAMPAGNA_FERMA = "13fe89c0a4ad16fe05dd9a08e604361b454343ce";
 const CAMPAGNA = mkdtempSync(join(tmpdir(), "campagna-12-11-ferma-"));
 // Si cancella solo una cartella temporanea: se qualcuno rimette qui il percorso vivo, la campagna vera non sparisce.
 process.on("exit", () => { if (CAMPAGNA.startsWith(join(tmpdir(), "campagna-12-11-ferma-"))) rmSync(CAMPAGNA, { recursive: true, force: true }); });
+// Il REGISTRO del sito si prende fermo anche lui, da un commit di main (3/12 notte, la #1179 unita).
+// Perché: il 2/12 nove voci sono diventate «falle riservate», e il titolo riservato cambia la chiave.
+// Quattro voci dei referti del 12/11 (R09-002, R11-022, R18-001, R19-009) non si trovavano più nel registro
+// vivo, e applica si fermava per quello, non per le regole che questa prova difende. Dati fermi, registro fermo.
+const REGISTRO_FERMO = "8425e74ec77a14e8a9c30bdd5afbc8378f50f94a";
+const CARTELLA_REGISTRO = mkdtempSync(join(tmpdir(), "campagna-12-11-ferma-registro-"));
+const REGISTRO = join(CARTELLA_REGISTRO, "radiografia-marketplace.json");
+process.on("exit", () => { if (CARTELLA_REGISTRO.startsWith(join(tmpdir(), "campagna-12-11-ferma-"))) rmSync(CARTELLA_REGISTRO, { recursive: true, force: true }); });
+{
+  const reg = spawnSync("git", ["show", `${REGISTRO_FERMO}:MyCity-Vault/90-Memoria-AI/auto-coscienza/radiografia-marketplace.json`], { cwd: RADICE, maxBuffer: 1 << 30 });
+  if (reg.status !== 0) throw new Error(`il registro fermo (${REGISTRO_FERMO}) non c'è in git: ${reg.stderr}`);
+  writeFileSync(REGISTRO, reg.stdout);
+}
 {
   const tar = spawnSync("git", ["archive", "--format=tar", `${CAMPAGNA_FERMA}:consegne/riparazioni/2026-11-12-sito-tutto`], { cwd: RADICE, maxBuffer: 1 << 30 });
   if (tar.status !== 0) throw new Error(`la campagna ferma (${CAMPAGNA_FERMA}) non c'è in git: ${tar.stderr}`);
@@ -106,7 +119,7 @@ function applicaSulla12_11(conK10) {
     // Dal 15/11 K10 sta anche nella cartella vera della campagna: «senza K10» lo toglie dalla copia.
     if (conK10) writeFileSync(join(C, "collaudi/K10.json"), readFileSync(K10_VERO));
     else rmSync(join(C, "collaudi/K10.json"), { force: true });
-    const r = spawnSync(process.execPath, [PROGRAMMA, "applica", "--cartella", C], { encoding: "utf8", cwd: RADICE });
+    const r = spawnSync(process.execPath, [PROGRAMMA, "applica", "--cartella", C, "--registro", REGISTRO], { encoding: "utf8", cwd: RADICE });
     let dec = [];
     try { dec = JSON.parse(readFileSync(join(C, "decisioni.json"), "utf8")).decisioni; } catch { /* applica fermo: niente decisioni */ }
     return { r, dec };
@@ -193,7 +206,7 @@ function sulla12_11ConCampo(campo, comando = "applica") {
     if (campo === undefined) delete p.campione_fino_a_40_dall_onda;
     else p.campione_fino_a_40_dall_onda = campo;
     writeFileSync(join(C, "piano.json"), JSON.stringify(p));
-    const r = spawnSync(process.execPath, [PROGRAMMA, comando, "--cartella", C], { encoding: "utf8", cwd: RADICE });
+    const r = spawnSync(process.execPath, [PROGRAMMA, comando, "--cartella", C, "--registro", REGISTRO], { encoding: "utf8", cwd: RADICE });
     const leggi = (rel) => { try { return readFileSync(join(C, rel), "utf8"); } catch { return null; } };
     const dec = (() => { try { return JSON.parse(leggi("decisioni.json")).decisioni; } catch { return []; } })();
     return { r, dec, aDaRicollaudare: leggi("pronte/A-da-ricollaudare.txt") ?? "" };

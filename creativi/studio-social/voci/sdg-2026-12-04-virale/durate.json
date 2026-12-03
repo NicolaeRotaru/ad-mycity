@@ -1,0 +1,23 @@
+{
+ "modello": "elevenlabs/eleven-v3",
+ "durate": [
+  3.318,
+  3.161,
+  2.691,
+  2.847,
+  3.082,
+  3.788,
+  3.082,
+  3.318
+ ],
+ "testi": [
+  "Oggi hai perso un cliente. E non lo saprai mai.",
+  "Lei cerca un regalo dal divano. Sono le 22.",
+  "Trova la tua attività: orari non indicati.",
+  "L'ultima foto? Una vetrina d'estate.",
+  "Allora scorre. E sceglie un altro posto.",
+  "Domani alzi la serranda. E non saprai niente.",
+  "La diagnosi gratuita ti mostra cosa vede lei.",
+  "Scrivici DIAGNOSI in DM. Prima che scorra."
+ ]
+}
