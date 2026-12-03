@@ -63,6 +63,7 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - R319 ha ancora il testo vecchio nel ramo di S01 e nella storia: riscriverlo lo decide Nicola.
 - La pista di S11 sulla posta: la pagina dello stato dice «Operativo», la voce «manca la chiave della posta» va ricontrollata.
 - Domanda di S09: in produzione la verifica d'identità dei venditori passa da Onfido?
+- 19:58, chiesto dall'AD: in S10-005 (copia nella cartella) la frase vecchia sul 10% è riscritta senza citarla. Il guardiano dei fatti era rosso sulla PR; ora è verde.
 - S10 segnala che lo strumento SendMessage dei subagenti non ha una guardia nella macchina.
   - Anche la regia quinta l'ha usato una volta, alle 18:51, per una lettura dei costi. Poi più. Il freno o l'esenzione li decide Nicola.
 - La falla riservata S12b-001 (minore) ha i dettagli solo nella chat di S12b, session_015BmpnWhXxkCiQWjgAvFsLE.
