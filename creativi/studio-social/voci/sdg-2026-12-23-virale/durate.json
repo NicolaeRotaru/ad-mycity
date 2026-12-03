@@ -1,0 +1,21 @@
+{
+ "modello": "hexgrad/Kokoro-82M (vast.ai), voce im_nicola",
+ "durate": [
+  4.101,
+  3.082,
+  3.553,
+  3.344,
+  3.161,
+  3.579,
+  3.422
+ ],
+ "testi": [
+  "Domani è la Vigilia. Ore 16: Google dice aperto.",
+  "Un cliente esce per l'ultimo regalo.",
+  "Ore 16 e 20. Arriva alla tua serranda.",
+  "Tu hai chiuso alle 13, come ogni Vigilia.",
+  "Lui non lo sapeva. E non se lo dimentica.",
+  "Oggi sei in tempo: scrivi gli orari delle feste.",
+  "Scrivici DIAGNOSI: ti diciamo cosa manca."
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "modello": "hexgrad/Kokoro-82M (vast.ai), voce im_nicola",
+ "durate": [
+  3.344,
+  3.683,
+  3.161,
+  3.579,
+  3.291,
+  3.109,
+  3.004,
+  3.422
+ ],
+ "testi": [
+  "Cose che fa solo un titolare, a dicembre.",
+  "Accende le lucine della vetrina. Poi le riconta.",
+  "Pranza in piedi, fra un cliente e l'altro.",
+  "Dice buone feste a tutti. E lo pensa davvero.",
+  "Alle 23 risponde ancora ai messaggi.",
+  "E il post sui social? Lo faccio domani.",
+  "Quest'ultima, almeno, la togliamo noi.",
+  "Mandalo a un collega. E scrivici DIAGNOSI."
+ ]
+}

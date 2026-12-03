@@ -1,0 +1,23 @@
+{
+ "modello": "hexgrad/Kokoro-82M (vast.ai), voce im_nicola",
+ "durate": [
+  3.527,
+  3.082,
+  2.873,
+  2.926,
+  2.09,
+  2.873,
+  2.064,
+  3.997
+ ],
+ "testi": [
+  "Stessa via, due attività. Dove entra il cliente?",
+  "La A: orari giusti, foto di questo mese.",
+  "La B: orari vuoti, una foto buia.",
+  "Stessa qualità. Stessa gentilezza.",
+  "Allora: dove entra?",
+  "Nella A. E la B non saprà mai perché.",
+  "Tu sei la A o la B?",
+  "Te lo dice la diagnosi gratuita. Scrivici DIAGNOSI."
+ ]
+}
