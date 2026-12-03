@@ -1,7 +1,7 @@
 {
   "sessione": "S12",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 19:01",
+  "aggiornato": "2026-12-03 19:02",
   "finita": false,
   "lotti": [
     {
@@ -28,6 +28,11 @@
       "id": "L06",
       "esito": "fatto",
       "perche": null
+    },
+    {
+      "id": "L08",
+      "esito": "non_fatto",
+      "perche": "budget della sessione: alle 19:00 il costo era 52,52 $ su 72 $, e con L05, L07 e un verificatore in corso la regista ha detto che L08 non ci sta (19:02)"
     }
   ],
   "copertura": {
@@ -732,6 +737,10 @@
       {
         "cosa": "L06: typecheck di tutto il progetto",
         "perche": "prova pesante; nei file del lotto non ci sono any, @ts-ignore né eslint-disable"
+      },
+      {
+        "cosa": "lotto L08 intero (31 file: lib/csv-sicuro.ts, lib/cron/*, lib/cron-health.ts, lib/cron-cancellazioni.ts, lib/coupons.ts, lib/contatto-whatsapp.ts, lib/contatti-pubblici.ts, lib/constants.ts e vicini)",
+        "perche": "budget della sessione: la regista ha fermato il lotto alle 19:02"
       }
     ]
   },
