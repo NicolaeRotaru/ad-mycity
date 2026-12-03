@@ -1,0 +1,23 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · im_nicola",
+ "durate": [
+  3.03,
+  3.553,
+  2.299,
+  3.448,
+  0.967,
+  3.082,
+  2.482,
+  3.109
+ ],
+ "testi": [
+  "I tuoi clienti parlano di te. Più di quanto pensi.",
+  "Al bar, nelle chat di famiglia, nei commenti sui social.",
+  "Qualcuno dice: vai lì, ti trovi bene.",
+  "E quella persona, la prima cosa che fa, ti cerca sul telefono.",
+  "Cosa trova?",
+  "Foto scure, orari vecchi, recensioni senza risposta?",
+  "Il passaparola si ferma lì. Sul telefono.",
+  "Fai la prova: cerca adesso il nome della tua attività."
+ ]
+}

@@ -2333,3 +2333,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** mycity#418 unita come aa6954b, con tutti i controlli verdi. ad-mycity#1198 unita come d997c86. Le migrazioni 999zl e 999zo restano da applicare: «ok migrazioni» non è arrivato.
 - **Dopo:** 6 voci gravi chiuse nel registro, con le prove rifatte sul main unito: 45 su 45.
 - **Colore:** 🔴, l'unione del sito va in produzione. La firma è la frase di Nicola qui sopra.
+
+## 2026-12-03 23:20 — La campagna social di gennaio 2027: «Piacenza resta accesa» e «Il piano di gennaio» (🟡 fatto, uscita 🔴 da firmare)
+- **Chi e quando:** Nicola, chat dell'AD, 3/12 sera: «guarda cosa sta facendo "Settimane 3 e 4 dei social su vast.ai" adesso concentrati e dai il massimo di te nel creare la migliore campagna sui social che riesci a fare».
+- **Cosa ho deciso:** non toccare il lavoro della sessione delle settimane 3 e 4 (17-30/12), e fare la campagna del mese scoperto, gennaio 2027, in file nuovi. Due idee: per MyCity le botteghe nominate dai clienti, per SDG un piano di quattro settimane per i titolari.
+- **Perché:** con un solo negozio e profili da zero, una campagna che chiede un nome non chiede assortimento, porta botteghe nuove a Nicola già segnalate dai loro clienti, e fa girare i post sui profili delle botteghe con i post in collaborazione. Passa le cinque domande di CONTESTO_BUSINESS (tabella nel documento).
+- **Cosa ho cambiato nel motore:** un disegno nuovo, la via accesa (`SCENE.viaAccesa`), che si usa solo se una scena ha il campo `via`; i calendari di dicembre non cambiano. Due programmi nuovi: `controlla-calendario.mjs` (il contratto del brief, verifica meccanica) e `unisci-calendario.mjs`.
+- **Onestà:** il numero di vetrine accese è sempre il numero vero di sì; nessun premio a chi partecipa; Pane Quotidiano solo col suo sì, con una riserva senza nomi.
+- **Cosa non è firmato:** l'uscita (#292), la spesa su vast.ai (#293), il messaggio a Pane Quotidiano (#294), il parere sui concorsi (#295).
+- **Colore:** 🟡 il lavoro (file e motore su un ramo, con la PR); 🔴 tutto quello che esce o spende, in attesa delle firme.

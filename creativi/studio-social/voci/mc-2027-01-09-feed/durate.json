@@ -1,0 +1,21 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
+ "durate": [
+  2.743,
+  3.553,
+  2.691,
+  3.004,
+  3.082,
+  4.545,
+  3.291
+ ],
+ "testi": [
+  "La prima vetrina di gennaio la accendiamo noi.",
+  "Pane Quotidiano. La prima bottega entrata su MyCity.",
+  "Biologico dal millenovecentosettantasei.",
+  "Sul sito trovi il kefir di capra, l'hummus, il pesto.",
+  "Perché ci ha creduto per prima, quando la via era ancora buia.",
+  "Ordini su MyCity. Ritiro gratis in bottega, o consegna da tre euro.",
+  "La prossima la scegli tu. Scrivi il nome della tua bottega."
+ ]
+}

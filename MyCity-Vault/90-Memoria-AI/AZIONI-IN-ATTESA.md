@@ -31,6 +31,78 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #292 — Guarda la campagna di gennaio e dimmi se può partire · ⏳ accodata 2026-12-03 23:20 · @ad
+
+**In parole semplici.** Il calendario dei social finiva il 1° gennaio: adesso c'è anche tutto gennaio 2027, per MyCity e per SDG. Sono 240 pezzi in tutto, 120 per marchio: un pezzo nel feed e tre storie al giorno, dal 2 al 31.
+MyCity fa la campagna «Piacenza resta accesa»: il 7 gennaio si spengono le luci di Natale, e chiediamo il nome della bottega che tiene accesa la tua via. Ogni settimana ne ringraziamo fino a tre con un video fatto per loro.
+SDG fa «Il piano di gennaio»: quattro settimane per i titolari, un compito da cinque minuti al giorno, e l'invito a scrivere DIAGNOSI.
+Esempio: giovedì 7 gennaio alle 18:30 esce il reel «Stanotte hanno spento le luci di Natale». La via disegnata si spegne, poi le vetrine si accendono una alla volta.
+
+**Cosa cambia per te.** Ogni nome scritto nei commenti è una bottega vera, segnalata da un suo cliente. Puoi presentarti dicendo «i tuoi clienti ti hanno nominato», invece di spiegare MyCity a freddo. La fatica: fino a tre botteghe a settimana, venti minuti al giorno di risposte.
+
+**Cosa devi fare tu.** Leggere il documento della campagna e guardare la galleria. Poi rispondere «ok 292», oppure dirmi cosa cambiare. Se vuoi la vetrofania «Qui la via resta accesa» per le botteghe accese, dimmelo: la stampa costa e la grafica si fa solo col tuo sì.
+
+**Cosa non ho verificato.** Le foto non sono fatte (card #293): nella galleria al loro posto ci sono disegni. Le voci ci sono, ma non le ho ascoltate. Sono da confermare due date: le luci si spengono il 6 gennaio, i saldi partono il 5. I profili social devono esistere prima del 2 gennaio (card #285).
+
+Cosa cambia: gennaio ha i suoi 240 pezzi già scritti, e la campagna di MyCity porta a te i nomi delle botteghe da visitare, segnalate dai loro clienti.
+Se va bene: monto foto e voci appena firmi la spesa, rifaccio il collaudo e ti porto la galleria finale.
+
+Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMPAGNA.md`. I calendari sono `consegne/social/mycity/calendario-gennaio-2027.json` e `consegne/social/sdg/calendario-gennaio-2027.json`. Il collaudo è `consegne/social/collaudo-gennaio-2027.md`.
+
+---
+
+### 🔴 #293 — Ricarica vast.ai di 10 $ per le foto e le clip di gennaio · ⏳ accodata 2026-12-03 23:20 · @ad
+
+**In parole semplici.** Per finire gennaio servono 237 foto e 33 clip video da 5 secondi. Le facciamo su vast.ai, come le settimane 3 e 4 di dicembre. Le voci dei 24 reel invece sono già fatte, gratis, qui sul processore: le ha lette Kokoro, un modello di voce con licenza libera anche per usi commerciali. La stima resta al massimo 10 $: le settimane 3 e 4 sono costate circa 4,69 $ per 112 pezzi, e gennaio ne ha 240. Il credito su vast.ai stasera è 5,18 $.
+
+**Cosa cambia per te.** Con la ricarica la campagna esce con le foto realistiche, come chiede lo standard Premium. Senza, i pezzi restano coi disegni al posto delle foto.
+
+**Cosa devi fare tu.** Ricaricare vast.ai di 10 $ e scrivere «ok 293». Ogni noleggio della scheda video lo spengo appena i file sono scaricati.
+
+**Cosa non ho verificato.** Il costo vero delle clip: la stima di 3-4 minuti a clip non è ancora stata provata. Lo misuro sulle prime cinque e mi fermo se supera la stima. Le voci non le ho ascoltate, perché da qui non sento l'audio: ho controllato solo come il modello legge le parole. Se preferisci le voci di vast.ai, si rifanno.
+
+Cosa cambia: 237 foto realistiche e 33 clip per la campagna di gennaio, per al massimo 10 $.
+Se va bene: genero foto e clip, rimonto tutto gennaio e lo ripasso al collaudo.
+
+Dettagli: le foto sono nei campi `foto_ai`: 123 di MyCity, 109 di SDG, 5 della riserva. Le clip sono in `video_ai`: 33, solo MyCity. Le voci sono nei campi `voce` delle scene. La strada su vast.ai la sta costruendo la sessione «Settimane 3 e 4 dei social su vast.ai».
+
+---
+
+### 🔴 #294 — Chiedi a Pane Quotidiano se il 9 gennaio accendiamo la sua vetrina per prima · ⏳ accodata 2026-12-03 23:20 · @content-social
+
+**In parole semplici.** Sabato 9 gennaio esce «La prima vetrina la accendiamo noi»: un reel su Pane Quotidiano, l'unica bottega di MyCity. Usa il nome, le pagine vere del sito e il «biologico dal 1976» che già usavamo a dicembre. Senza prezzi e senza persone. Serve il suo sì, come per i pezzi di dicembre (card #287).
+
+**Cosa cambia per te.** Se dice sì, pubblichiamo il reel insieme sul suo profilo e sul nostro, e i suoi clienti scoprono la campagna dal primo giorno. È la spinta più forte che abbiamo, con i profili che partono da zero.
+
+**Cosa devi fare tu.** Mandargli il messaggio già scritto entro il 6 gennaio. Lo trovi nel documento della campagna, sezione «I messaggi pronti». Se puoi, chiedigli anche quattro o cinque foto della bottega: prendono il posto delle foto fatte al computer. Poi dimmi cosa ha risposto.
+
+**Cosa non ho verificato.** Che «biologico dal 1976» sia esatto: va confermato col titolare.
+
+Cosa cambia: la prima vetrina accesa è una bottega vera, e il suo pubblico vede la campagna dal 9 gennaio.
+Se va bene: segno il sì con data e ora. Se dice no o non risponde entro il 7 gennaio, esce il pezzo di riserva sul mestiere del fornaio, senza nomi.
+
+Dettagli: pezzo `mc-2027-01-09-feed` nel calendario; riserva `consegne/social/mycity/gennaio-riserve.json`.
+
+---
+
+### 🔴 #295 — Fai controllare a un esperto che la campagna di gennaio non sia un concorso a premi · ⏳ accodata 2026-12-03 23:20 · @legale-privacy
+
+**In parole semplici.** Nella campagna di MyCity le persone scrivono il nome di una bottega, e noi ne scegliamo fino a tre a settimana per dedicare loro un video. Chi scrive non riceve niente e non compra niente. Per questo, secondo me, non è un concorso a premi.
+C'è però un dubbio. La legge sui concorsi (DPR 430/2001) vale anche per i premi dati ai negozianti. Un video regalato a una bottega scelta perché la nominano in tanti potrebbe essere letto così.
+
+**Cosa cambia per te.** Se un esperto conferma, la campagna parte com'è. Se ha dubbi, la soluzione è semplice. Chiamiamo il video «un racconto che dedichiamo alla bottega», non «un regalo». E scegliamo le botteghe con un criterio nostro, non contando i voti. Cambiano poche righe.
+
+**Cosa devi fare tu.** Far leggere il carosello delle regole dell'8 gennaio e il documento della campagna a un consulente, o al commercialista, entro il 5 gennaio. Poi dirmi la risposta.
+
+**Cosa non ho verificato.** Questo non è un parere legale: è la mia lettura delle regole.
+
+Cosa cambia: la campagna parte senza il rischio di essere scambiata per un concorso a premi non dichiarato.
+Se va bene: segno il parere in memoria e lascio i testi come sono, oppure li cambio come dice l'esperto.
+
+Dettagli: le regole sono nel pezzo `mc-2027-01-08-feed`; la sezione «Privacy e regole» di `CAMPAGNA.md`.
+
+---
+
 ### 🟡 #291 — Scegli come continuare la ricerca dei difetti del sito dopo l'onda 3 · ⏳ accodata 2026-12-03 18:16 · @ad
 
 **In parole semplici.** L'onda 3 della ricerca dei difetti è finita alle 18:05 con 17 gravi nuovi. Ha speso circa 210 $ su 225. Per restare sotto il tetto ho fermato due sessioni a metà, e 13 lotti di ricerca sono rimasti da fare.

@@ -1,0 +1,23 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
+ "durate": [
+  2.482,
+  2.821,
+  2.299,
+  2.508,
+  2.612,
+  2.821,
+  2.9,
+  2.534
+ ],
+ "testi": [
+  "Dietro ogni vetrina accesa c'è una sveglia.",
+  "Suona quando fuori è ancora notte, e fa freddo.",
+  "Il forno si accende prima della città.",
+  "La saracinesca sale prima del tuo caffè.",
+  "E si abbassa la sera, quando tu sei già a casa.",
+  "Ogni giorno. Anche a gennaio, anche con la nebbia.",
+  "A che ora suona la tua sveglia? Scrivilo qui sotto.",
+  "E scrivi la bottega che si alza prima di te."
+ ]
+}

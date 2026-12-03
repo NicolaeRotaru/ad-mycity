@@ -1,0 +1,21 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
+ "durate": [
+  2.9,
+  2.142,
+  2.482,
+  2.9,
+  2.09,
+  2.377,
+  3.396
+ ],
+ "testi": [
+  "C'è un negozio che ti conosce da quando eri bambino.",
+  "Sa come ti chiami. Sa cosa prendi.",
+  "Ti ha visto passare con lo zaino di scuola.",
+  "Poi ti ha visto tornare. Poi passare coi tuoi figli.",
+  "È ancora lì. Con la luce accesa.",
+  "Qual è il tuo? Scrivi il suo nome qui sotto.",
+  "Glielo diciamo noi. Ogni settimana ne accendiamo fino a tre."
+ ]
+}

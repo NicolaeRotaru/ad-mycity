@@ -1,0 +1,23 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
+ "durate": [
+  2.429,
+  2.403,
+  3.396,
+  1.959,
+  3.187,
+  3.474,
+  2.456,
+  3.527
+ ],
+ "testi": [
+  "Stanotte hanno spento le luci di Natale.",
+  "Il centro sembra più buio. Più vuoto.",
+  "Ma alle sei e mezza, in fondo alla via, si accende una luce.",
+  "Poi un'altra. E un'altra ancora.",
+  "Sono le botteghe. Tengono accesa la via anche a gennaio.",
+  "Qual è quella che tiene accesa la tua via? Scrivila qui sotto.",
+  "Ogni settimana ne accendiamo fino a tre.",
+  "Le luci di Natale si spengono. Le botteghe restano accese."
+ ]
+}

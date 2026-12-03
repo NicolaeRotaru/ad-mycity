@@ -1,0 +1,23 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
+ "durate": [
+  3.762,
+  2.873,
+  2.56,
+  1.75,
+  2.586,
+  2.821,
+  3.161,
+  2.482
+ ],
+ "testi": [
+  "Immagina. Stasera un tuo cliente scrive il nome della tua bottega.",
+  "Tu stai abbassando la saracinesca. Non lo sai.",
+  "Scrive che sei tu a tenere accesa la sua via.",
+  "Domani te lo diciamo noi.",
+  "Se ti va, ti regaliamo un video fatto per te.",
+  "E la tua vetrina si accende nella via di Piacenza.",
+  "Sei un cliente? Scrivi qui sotto il nome della tua bottega.",
+  "Hai una bottega? Scrivici ENTRO in privato."
+ ]
+}

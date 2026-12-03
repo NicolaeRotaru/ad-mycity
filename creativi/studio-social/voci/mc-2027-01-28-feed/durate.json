@@ -1,0 +1,21 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
+ "durate": [
+  2.377,
+  2.403,
+  3.004,
+  2.299,
+  2.142,
+  2.064,
+  2.534
+ ],
+ "testi": [
+  "Il sette gennaio questa via era buia.",
+  "Poi avete cominciato a scrivere dei nomi.",
+  "Una bottega per ogni via. Un nome per ogni ricordo.",
+  "Noi siamo andati a dirglielo, uno per uno.",
+  "Questa è la via che avete acceso voi.",
+  "Gennaio finisce. Il turno no.",
+  "Manca la tua bottega? Scrivila qui sotto."
+ ]
+}

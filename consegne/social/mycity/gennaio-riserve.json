@@ -1,0 +1,128 @@
+[
+  {
+    "id": "mc-2027-01-09-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-09",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Mestieri accesi",
+    "obiettivo": "commenti",
+    "titolo": "Mestieri accesi: il fornaio delle 6",
+    "gancio": "Il profumo del pane, alle sei.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "voce": "Il profumo del pane alle sei del mattino.",
+        "testo": "Il profumo del pane, alle sei.",
+        "sotto": null,
+        "foto": "mc0109r-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "voce": "L'impasto che riposa tutta la notte.",
+        "testo": "L'impasto che riposa di notte.",
+        "sotto": null,
+        "foto": "mc0109r-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Il forno aperto, la pala che va e viene.",
+        "testo": "Il forno aperto, la pala che va.",
+        "sotto": null,
+        "foto": "mc0109r-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.0,
+        "voce": "La crosta che canta appena esce.",
+        "testo": "La crosta che canta.",
+        "sotto": null,
+        "foto": "mc0109r-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.0,
+        "voce": "Il primo sacchetto, ancora caldo.",
+        "testo": "Il primo sacchetto, ancora caldo.",
+        "sotto": null,
+        "foto": "mc0109r-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "voce": "Un fornaio tiene accesa la via: la sveglia con il profumo.",
+        "testo": "Un fornaio sveglia la via col profumo.",
+        "sotto": null,
+        "foto": "mc0109r-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.5,
+        "voce": "Conosci un fornaio che tiene accesa la tua via? Scrivila nei commenti.",
+        "testo": "Conosci un fornaio che tiene accesa la tua via?",
+        "sotto": "scrivila nei commenti",
+        "foto": null,
+        "stile": "domanda",
+        "via": {
+          "accese": 1,
+          "spegni": false
+        }
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0109r-a",
+        "formato": "9:16",
+        "prompt": "Warm loaves of bread fresh from the oven on a wooden peel, steam rising, early morning bakery light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0109r-b",
+        "formato": "9:16",
+        "prompt": "Baker's floured hands kneading dough on a wooden table before dawn, soft tungsten light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0109r-c",
+        "formato": "9:16",
+        "prompt": "Long wooden peel sliding trays of bread in and out of a brick oven, glowing embers, 35mm f/2, no faces, hands and arms only, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0109r-d",
+        "formato": "9:16",
+        "prompt": "Close-up of a golden crusty loaf cracking as it cools on a rack, warm light, 100mm macro f/2.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0109r-e",
+        "formato": "9:16",
+        "prompt": "Hands handing over a paper bag of warm bread across a wooden counter at 6 am, warm light, 50mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 90
+    },
+    "didascalia": "Il profumo del pane alle sei del mattino. L'impasto che riposa tutta la notte, il forno aperto, la crosta che canta appena esce.\n\nA Piacenza un fornaio sveglia la via con il profumo.\n\nConosci un fornaio che tiene accesa la tua via? Scrivilo nei commenti.",
+    "testo_tiktok": "Fornaio a Piacenza: pane caldo alle sei del mattino. Botteghe Piacenza: scrivi il tuo nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#botteghepiacenza",
+      "#pane"
+    ],
+    "cta": "Scrivi nei commenti un fornaio che tiene accesa la tua via.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Riserva: esce solo se il titolare di Pane Quotidiano non dice sì al reel del 9 gennaio",
+      "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+    ],
+    "stato": "da_approvare"
+  }
+]

@@ -1,0 +1,21 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
+ "durate": [
+  2.325,
+  2.534,
+  2.612,
+  2.116,
+  2.351,
+  3.448,
+  4.18
+ ],
+ "testi": [
+  "Il rumore delle forbici sul nastro.",
+  "Il filo giusto, scelto fra mille rocchetti.",
+  "Un bottone che non trovi più da nessuna parte.",
+  "Un orlo da tirare su, in un minuto.",
+  "Un consiglio dato con gli spilli in bocca.",
+  "Una merceria tiene accesa la via: ripara, e tiene insieme.",
+  "Conosci una merceria che tiene accesa la tua via? Scrivila nei commenti."
+ ]
+}

@@ -1,0 +1,4811 @@
+[
+  {
+    "id": "mc-2027-01-02-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-02",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Il primo sabato dell'anno",
+    "gancio": "Buongiorno, Piacenza. Primo sabato dell'anno.",
+    "storia": {
+      "testo": "Buongiorno, Piacenza. Primo sabato dell'anno.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-02-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-02",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "condivisioni",
+    "titolo": "Il primo sabato dell'anno in bottega",
+    "gancio": "Il primo sabato dell'anno.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Il primo sabato dell'anno.",
+        "sotto": "2 gennaio",
+        "foto": "mc0102-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 4.0,
+        "testo": "La saracinesca si alza. Piano.",
+        "sotto": null,
+        "foto": "mc0102-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.0,
+        "testo": "Il pane è già caldo sul bancone.",
+        "sotto": null,
+        "foto": "mc0102-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.0,
+        "testo": "Qualcuno ti saluta per nome.",
+        "sotto": null,
+        "foto": "mc0102-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.0,
+        "testo": "Fuori, ancora le luci di Natale.",
+        "sotto": "ancora per pochi giorni",
+        "foto": "mc0102-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.0,
+        "testo": "Mercoledì si spengono. La via no.",
+        "sotto": null,
+        "foto": "mc0102-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "testo": "Dove fai il primo sabato dell'anno?",
+        "sotto": "scrivilo nei commenti",
+        "foto": "mc0102-e",
+        "stile": "domanda"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0102-a",
+        "formato": "9:16",
+        "prompt": "Shopkeeper's hands lifting a metal roller shutter at early morning in a northern Italian town, brick arcade, mist, warm light spilling out of the shop, 35mm f/2, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0102-b",
+        "formato": "9:16",
+        "prompt": "Warm loaves of bread on a worn wooden counter with a little steam, soft morning window light, 50mm f/1.8, only hands in frame, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0102-c",
+        "formato": "9:16",
+        "prompt": "Two people seen from behind chatting at a shop counter, one wearing a wool scarf, warm tungsten interior, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0102-d",
+        "formato": "9:16",
+        "prompt": "Strings of warm white Christmas lights under a brick arcade at blue hour, empty cobblestone street, light fog, 24mm f/2.8, generic northern Italian town, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0102-e",
+        "formato": "9:16",
+        "prompt": "Person seen from behind carrying a paper bag under a brick arcade on a foggy morning, winter coat, 50mm f/1.8, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 92
+    },
+    "didascalia": "Il primo sabato dell'anno, a Piacenza, comincia con una saracinesca che si alza.\n\nLe luci di Natale sono ancora accese in centro, ma mercoledì si spengono. Le botteghe restano.\n\nDove fai il tuo primo sabato dell'anno? Raccontacelo nei commenti.",
+    "testo_tiktok": "Primo sabato dell'anno a Piacenza: la bottega apre, il pane è caldo. Dove vai tu? Botteghe Piacenza, scrivilo nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#botteghepiacenza",
+      "#vivipiacenza"
+    ],
+    "cta": "Dove fai il primo sabato dell'anno? Scrivilo nei commenti.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-02-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-02",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Il tuo fornaio ti chiama per nome?",
+    "gancio": "Il tuo fornaio ti chiama per nome?",
+    "storia": {
+      "testo": "Il tuo fornaio ti chiama per nome?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Il tuo fornaio ti chiama per nome?",
+      "opzioni": [
+        "Sì, sempre",
+        "Ancora no"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-02-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-02",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: conto alla rovescia verso giovedì 7",
+    "gancio": "Giovedì ti chiediamo una cosa.",
+    "storia": {
+      "testo": "Giovedì ti chiediamo una cosa.",
+      "adesivo": "conto-alla-rovescia",
+      "adesivo_testo": "Giovedì 7 gennaio",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Attiva il promemoria",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-03-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-03",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Gennaio a Piacenza",
+    "gancio": "Domenica di gennaio. Nebbia o sole?",
+    "storia": {
+      "testo": "Domenica di gennaio. Nebbia o sole?",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-03-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-03",
+    "ora": "11:30",
+    "formato": "carosello",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "salvataggi",
+    "titolo": "Gennaio a Piacenza: cinque cose che si fanno solo adesso",
+    "gancio": "Cinque cose da fare solo a gennaio.",
+    "slide": [
+      {
+        "titolo": "Gennaio a Piacenza",
+        "testo": "Cinque cose che si fanno solo adesso. Salvale.",
+        "foto": "mc0103-a"
+      },
+      {
+        "titolo": "1. Camminare nella nebbia",
+        "testo": "Sotto i portici, con la sciarpa. A gennaio la città ha un'altra voce.",
+        "foto": "mc0103-b"
+      },
+      {
+        "titolo": "2. Mangiare qualcosa di caldo",
+        "testo": "Brodo, zuppe, pane appena fatto. L'inverno si batte così.",
+        "foto": "mc0103-c"
+      },
+      {
+        "titolo": "3. Guardare le ultime luci",
+        "testo": "Mercoledì 6 gennaio si spengono: restano pochi giorni.",
+        "foto": "mc0103-d"
+      },
+      {
+        "titolo": "4. Fare un giro dei saldi",
+        "testo": "Ma prima guarda la vetrina sotto casa: spesso è lì che trovi quello che cerchi.",
+        "foto": null
+      },
+      {
+        "titolo": "5. Salutare chi ha lavorato a Natale",
+        "testo": "Una bottega ha corso per un mese. Un «ciao, come va?» le fa bene.",
+        "foto": "mc0103-e"
+      },
+      {
+        "titolo": "E tu, cosa aggiungi?",
+        "testo": "Una sesta cosa da fare a gennaio. Scrivila nei commenti.",
+        "foto": null
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0103-a",
+        "formato": "4:5",
+        "prompt": "Brick porticoes of a generic northern Italian town in winter fog at dawn, warm shop light on cobblestones, 35mm f/2, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0103-b",
+        "formato": "4:5",
+        "prompt": "Foggy narrow street with brick walls and a lamp post glowing, empty, soft mist, 50mm f/1.8, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0103-c",
+        "formato": "4:5",
+        "prompt": "Steaming bowl of soup on a rustic wooden table beside a loaf of bread, hands holding a spoon, warm window light, 85mm f/1.8, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0103-d",
+        "formato": "4:5",
+        "prompt": "Strings of warm white Christmas lights over a brick arcade at blue hour, light fog, empty street, 35mm f/1.8, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0103-e",
+        "formato": "4:5",
+        "prompt": "Shopkeeper's hands handing a small paper bag over a wooden counter, customer's hand reaching, warm tungsten light, 50mm f/1.8, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 88
+    },
+    "didascalia": "Gennaio a Piacenza ha le sue cose.\n\nLa nebbia sotto i portici, qualcosa di caldo nel piatto, le ultime luci di Natale (mercoledì si spengono), i saldi, e un saluto a chi ha lavorato tutto dicembre.\n\nSalva il post per quando non sai cosa fare. E scrivici nei commenti la tua sesta cosa.",
+    "testo_tiktok": "Cinque cose da fare a Piacenza solo a gennaio: nebbia, qualcosa di caldo, ultime luci, saldi, un saluto alle botteghe. Quale aggiungi?",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#vivipiacenza",
+      "#botteghepiacenza"
+    ],
+    "cta": "Salva il post e scrivi la tua sesta cosa nei commenti.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Data dei saldi in Emilia-Romagna da confermare (5 gennaio trovato in una fonte sola)"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-03-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-03",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Domenica a Piacenza: cosa scegli?",
+    "gancio": "Domenica a Piacenza: cosa scegli?",
+    "storia": {
+      "testo": "Domenica a Piacenza: cosa scegli?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Domenica a Piacenza: cosa scegli?",
+      "opzioni": [
+        "Una passeggiata",
+        "Il divano"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-03-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-03",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: conto alla rovescia verso giovedì 7",
+    "gancio": "Ancora quattro giorni. Giovedì ti chiediamo una cosa.",
+    "storia": {
+      "testo": "Ancora quattro giorni. Giovedì ti chiediamo una cosa.",
+      "adesivo": "conto-alla-rovescia",
+      "adesivo_testo": "Giovedì 7 gennaio",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Attiva il promemoria",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-04-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-04",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Le ultime sere delle luci",
+    "gancio": "Guardale bene: mercoledì si spengono.",
+    "storia": {
+      "testo": "Guardale bene: mercoledì si spengono.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0104-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0104-st1",
+        "formato": "9:16",
+        "prompt": "Row of warm Christmas lights over a brick arcade at blue hour, last evenings, light fog, empty street, 35mm f/1.8, generic northern Italian town, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-04-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-04",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: La tua via ha ancora le luci?",
+    "gancio": "La tua via ha ancora le luci?",
+    "storia": {
+      "testo": "La tua via ha ancora le luci?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "La tua via ha ancora le luci?",
+      "opzioni": [
+        "Sì, accese",
+        "No, già spente"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-04-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-04",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: conto alla rovescia verso giovedì 7",
+    "gancio": "Tre giorni. Giovedì ti chiediamo una cosa.",
+    "storia": {
+      "testo": "Tre giorni. Giovedì ti chiediamo una cosa.",
+      "adesivo": "conto-alla-rovescia",
+      "adesivo_testo": "Giovedì 7 gennaio",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Attiva il promemoria",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-05-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-05",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Saldi",
+    "gancio": "Saldi: tu come li fai?",
+    "storia": {
+      "testo": "Saldi: tu come li fai?",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Data dei saldi in Emilia-Romagna da confermare (5 gennaio trovato in una fonte sola)"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-05-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-05",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Una vetrina ti ha mai fatto cambiare strada?",
+    "gancio": "Una vetrina ti ha mai fatto cambiare strada?",
+    "storia": {
+      "testo": "Una vetrina ti ha mai fatto cambiare strada?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Una vetrina ti ha mai fatto cambiare strada?",
+      "opzioni": [
+        "Sì, spesso",
+        "Mai"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-05-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-05",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Saldi: stessa città, due modi di farli",
+    "gancio": "Saldi: due modi di farli.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Saldi: due modi di farli.",
+        "sotto": null,
+        "foto": "mc0105-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 4.0,
+        "testo": "Il primo: scorri, scorri, scorri.",
+        "sotto": "e aspetti il corriere",
+        "foto": "mc0105-a",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "testo": "Il secondo: esci di casa.",
+        "sotto": null,
+        "foto": "mc0105-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "testo": "Passi sotto i portici.",
+        "sotto": null,
+        "foto": "mc0105-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.0,
+        "testo": "La vetrina è accesa.",
+        "sotto": "qualcuno ti consiglia davvero",
+        "foto": "mc0105-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "testo": "Stessa città. Due modi.",
+        "sotto": null,
+        "foto": "mc0105-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "testo": "Dove vai tu a guardare i saldi?",
+        "sotto": "scrivi la bottega nei commenti",
+        "foto": "mc0105-d",
+        "stile": "domanda"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0105-a",
+        "formato": "9:16",
+        "prompt": "Hand scrolling a phone with a blurred endless grid of colourful items on screen, no readable text, dim room, 50mm f/1.8, only hand, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0105-b",
+        "formato": "9:16",
+        "prompt": "Person seen from behind walking under a brick arcade on a winter evening, shop windows glowing warmly, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0105-c",
+        "formato": "9:16",
+        "prompt": "Lit shop window of a small boutique at dusk with folded sweaters and a wool scarf, reflections on glass, no labels, 50mm f/1.8, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0105-d",
+        "formato": "9:16",
+        "prompt": "Warm lit shop doorway under a brick arcade at dusk, a hand holding the door open, light fog, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "ironico",
+      "bpm": 104
+    },
+    "didascalia": "Saldi, a Piacenza: stessa città, due modi di farli.\n\nUno è scorrere sullo schermo e aspettare il corriere. L'altro è uscire, passare sotto i portici e trovare una vetrina accesa con qualcuno che ti consiglia davvero.\n\nTu dove vai a guardare i saldi? Scrivi la bottega nei commenti.",
+    "testo_tiktok": "Saldi a Piacenza: online o in bottega? Dove vai tu? Botteghe Piacenza, scrivilo nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#saldi",
+      "#botteghepiacenza"
+    ],
+    "cta": "Scrivi nei commenti la bottega dove vai a guardare i saldi.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Data dei saldi in Emilia-Romagna da confermare (5 gennaio trovato in una fonte sola)"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-05-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-05",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: conto alla rovescia verso giovedì 7",
+    "gancio": "Due giorni. Giovedì ti chiediamo una cosa.",
+    "storia": {
+      "testo": "Due giorni. Giovedì ti chiediamo una cosa.",
+      "adesivo": "conto-alla-rovescia",
+      "adesivo_testo": "Giovedì 7 gennaio",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Attiva il promemoria",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-06-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-06",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Befana: l'ultima sera delle luci",
+    "gancio": "Buongiorno e buona Befana, Piacenza.",
+    "storia": {
+      "testo": "Buongiorno e buona Befana, Piacenza.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Befana in centro il 6 gennaio 2027 da confermare prima di pubblicare"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-06-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-06",
+    "ora": "11:30",
+    "formato": "post",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Befana: stasera l'ultima sera delle luci",
+    "gancio": "Stasera l'ultima sera delle luci.",
+    "slide": [
+      {
+        "titolo": "Stasera l'ultima sera delle luci.",
+        "testo": "Si spengono le luci di Natale. Quale vetrina resta accesa in via tua? Giovedì te lo chiediamo.",
+        "foto": "mc0106-a"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0106-a",
+        "formato": "4:5",
+        "prompt": "Warm white Christmas lights over a brick arcade at blue hour, a few shop windows glowing below, light fog, empty cobblestone street, 35mm f/1.8, bokeh, generic northern Italian town, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0106-b",
+        "formato": "4:5",
+        "prompt": "Close-up of a lit shop window at dusk with a small wooden broom and a hanging stocking decoration, reflections of fairy lights, no text, 85mm f/1.8, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0106-c",
+        "formato": "4:5",
+        "prompt": "Person seen from behind walking under a lit arcade in winter, scarf, light fog, 50mm f/1.8, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "natalizio",
+      "bpm": 84
+    },
+    "didascalia": "Oggi è la Befana. Stasera, a Piacenza, è l'ultima sera delle luci di Natale.\n\nDomani le luci sono spente. Le botteghe no.\n\nGiovedì ti chiediamo una cosa. Intanto: stasera esci un momento e guardale bene.",
+    "testo_tiktok": "Befana a Piacenza: stasera l'ultima sera delle luci di Natale. Giovedì ti chiediamo una cosa sulle botteghe di Piacenza.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#befana",
+      "#vivipiacenza"
+    ],
+    "cta": "Guarda le luci stasera. Giovedì ti chiediamo una cosa.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Befana in centro il 6 gennaio 2027 da confermare prima di pubblicare"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-06-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-06",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: La Befana, da bambino, cosa ti portava?",
+    "gancio": "La Befana, da bambino, cosa ti portava?",
+    "storia": {
+      "testo": "La Befana, da bambino, cosa ti portava?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "La Befana, da bambino, cosa ti portava?",
+      "opzioni": [
+        "Carbone (dolce)",
+        "Dolci veri"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-06-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-06",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 20:30: conto alla rovescia verso giovedì 7",
+    "gancio": "Domani ti chiediamo una cosa.",
+    "storia": {
+      "testo": "Domani ti chiediamo una cosa.",
+      "adesivo": "conto-alla-rovescia",
+      "adesivo_testo": "Domani, giovedì 7 gennaio",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Attiva il promemoria",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-07-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-07",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Il lancio: scrivi la bottega",
+    "gancio": "Stanotte hanno spento le luci di Natale.",
+    "storia": {
+      "testo": "Stanotte hanno spento le luci di Natale.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0107-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0107-st1",
+        "formato": "9:16",
+        "prompt": "Brick arcade at night with the Christmas lights now switched off and a few shop windows still glowing warmly, light fog on cobblestones, 35mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-07-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-07",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Le botteghe restano accese: a che ora aprono nella tua via?",
+    "gancio": "Le botteghe restano accese: a che ora aprono nella tua via?",
+    "storia": {
+      "testo": "Le botteghe restano accese: a che ora aprono nella tua via?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Le botteghe restano accese: a che ora aprono nella tua via?",
+      "opzioni": [
+        "Presto",
+        "Un po' più tardi"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-07-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-07",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Le luci di Natale si spengono. Le botteghe restano accese.",
+    "storia": {
+      "testo": "Le luci di Natale si spengono. Le botteghe restano accese.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Quale bottega tiene accesa la tua via?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-08-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-08",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Come si accende una bottega",
+    "gancio": "Come si accende una bottega? Oggi nel feed, in cinque slide.",
+    "storia": {
+      "testo": "Come si accende una bottega? Oggi nel feed, in cinque slide.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0108-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0108-st1",
+        "formato": "9:16",
+        "prompt": "Hand holding a small glowing lantern in front of a dark shop window at dusk, brick wall, warm light, 50mm f/1.8, only hand, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-08-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-08",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Quanto è lunga la tua via?",
+    "gancio": "Quanto è lunga la tua via?",
+    "storia": {
+      "testo": "Quanto è lunga la tua via?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Quanto è lunga la tua via?",
+      "opzioni": [
+        "Una manciata di porte",
+        "Una lunga fila"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-08-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-08",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Basta il nome di una bottega. Niente di più.",
+    "storia": {
+      "testo": "Basta il nome di una bottega. Niente di più.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Il nome di una bottega. Basta quello.",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-09-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-09",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Sabato: una vetrina del mattino",
+    "gancio": "Sabato mattina: il profumo del pane. Guarda il reel.",
+    "storia": {
+      "testo": "Sabato mattina: il profumo del pane. Guarda il reel.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0109-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0109-st1",
+        "formato": "9:16",
+        "prompt": "Warm loaves of bread on a wooden counter at dawn, soft steam, 50mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Neutra di proposito: vale sia per il reel di Pane Quotidiano (AD) sia per la riserva del fornaio"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-09-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-09",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Il sabato mattina, il pane lo prendi...",
+    "gancio": "Il sabato mattina, il pane lo prendi...",
+    "storia": {
+      "testo": "Il sabato mattina, il pane lo prendi...",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Il sabato mattina, il pane lo prendi...",
+      "opzioni": [
+        "Presto",
+        "Mai prima di colazione"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-09-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-09",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "La prossima vetrina parte da un nome scritto da voi.",
+    "storia": {
+      "testo": "La prossima vetrina parte da un nome scritto da voi.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Chi accenderesti tu, la prossima?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-10-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-10",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Dimmi la tua via",
+    "gancio": "Dimmi la tua via. Il reel di oggi te lo chiede.",
+    "storia": {
+      "testo": "Dimmi la tua via. Il reel di oggi te lo chiede.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0110-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0110-st1",
+        "formato": "9:16",
+        "prompt": "Foggy winter street under a brick arcade with warm shop windows, empty, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-10-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-10",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Quante botteghe ci sono nella tua via?",
+    "gancio": "Quante botteghe ci sono nella tua via?",
+    "storia": {
+      "testo": "Quante botteghe ci sono nella tua via?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Quante botteghe ci sono nella tua via?",
+      "opzioni": [
+        "Meno di cinque",
+        "Più di cinque"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-10-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-10",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Dillo con una parola: la tua via, la tua bottega.",
+    "storia": {
+      "testo": "Dillo con una parola: la tua via, la tua bottega.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Dimmi la tua via. E la bottega che la illumina.",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-11-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-11",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Come funziona MyCity",
+    "gancio": "Hai mai ordinato dalla tua bottega di fiducia?",
+    "storia": {
+      "testo": "Hai mai ordinato dalla tua bottega di fiducia?",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-11-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-11",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Quanto costa portare a casa la spesa di una bottega?",
+    "gancio": "Quanto costa portare a casa la spesa di una bottega?",
+    "storia": {
+      "testo": "Quanto costa portare a casa la spesa di una bottega?",
+      "adesivo": "quiz",
+      "adesivo_testo": "Quanto costa portare a casa la spesa di una bottega?",
+      "opzioni": [
+        "3 € per tutto il carrello",
+        "Dipende dal peso",
+        "Gratis sempre"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-11-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-11",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "visite al sito",
+    "titolo": "Come funziona MyCity, per chi arriva adesso",
+    "gancio": "Sei arrivato adesso? Ecco MyCity.",
+    "scene": [
+      {
+        "durata": 3,
+        "testo": "Sei arrivato adesso? Ecco MyCity.",
+        "sotto": null,
+        "foto": "mc0111-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 4.0,
+        "testo": "Scegli dalle botteghe di Piacenza.",
+        "sotto": "pane, miele e non solo",
+        "foto": "mc0111-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "testo": "Scegli la fascia che ti va.",
+        "sotto": "dalle 7:30 alle 21",
+        "foto": "mc0111-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.0,
+        "testo": "Ti arriva a casa.",
+        "sotto": "fino a 5 km dal negozio",
+        "foto": "mc0111-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "testo": "3 € per tutto il carrello.",
+        "sotto": "+1 € per ogni negozio in più",
+        "foto": "mc0111-d",
+        "stile": "numero"
+      },
+      {
+        "durata": 4.0,
+        "testo": "Oppure passi tu: il ritiro è gratis.",
+        "sotto": null,
+        "foto": "mc0111-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.0,
+        "testo": "Si paga in contanti alla consegna.",
+        "sotto": null,
+        "foto": "mc0111-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "testo": "Provalo: il link è nel commento.",
+        "sotto": "MyCity: la spesa che tiene viva la città",
+        "foto": "mc0111-a",
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0111-a",
+        "formato": "9:16",
+        "prompt": "Hand holding a smartphone in front of a lit shop window at dusk, screen blurred and unreadable, brick wall, 35mm f/2, only hand, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0111-b",
+        "formato": "9:16",
+        "prompt": "Wooden shelf with jars of golden honey and loaves of bread in a small Emilian shop, warm light, no labels, 50mm f/1.8, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0111-c",
+        "formato": "9:16",
+        "prompt": "Hand opening a front door to receive a paper bag from a courier whose face is out of frame, winter morning light, 35mm f/2, hands only, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0111-d",
+        "formato": "9:16",
+        "prompt": "Close-up of coins and a small paper shopping bag on a wooden counter, warm tungsten light, 85mm f/1.8, no text, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0111-e",
+        "formato": "9:16",
+        "prompt": "Customer seen from behind at a shop counter receiving a wrapped package, brick arcade visible through the window, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "energico",
+      "bpm": 108
+    },
+    "didascalia": "MyCity, per chi arriva adesso.\n\nScegli dalle botteghe di Piacenza, scegli la fascia oraria che ti va e ricevi a casa, fino a 5 km dal negozio. Consegna: 3 € per tutto il carrello, +1 € per ogni negozio in più. Il ritiro in bottega è gratis. Si paga in contanti alla consegna.\n\nIl link è nel primo commento.",
+    "testo_tiktok": "Spesa a domicilio a Piacenza: botteghe Piacenza su MyCity, consegna 3 € per tutto il carrello, ritiro gratis. Link nel commento.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#spesaadomicilio",
+      "#botteghepiacenza"
+    ],
+    "cta": "Guarda il sito: il link è nel primo commento.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-11-feed",
+    "primo_commento": "Il sito, per chi vuole guardare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-11-feed",
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-11-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-11",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Sul sito scegli tu l'ora della consegna.",
+    "storia": {
+      "testo": "Sul sito scegli tu l'ora della consegna.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Quale vetrina ti aspetta quando torni a casa?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-12-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-12",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Mestieri accesi: la merceria",
+    "gancio": "Il rumore delle forbici sul nastro. Guarda il reel.",
+    "storia": {
+      "testo": "Il rumore delle forbici sul nastro. Guarda il reel.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-12-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-12",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Una merceria serve per...",
+    "gancio": "Una merceria serve per...",
+    "storia": {
+      "testo": "Una merceria serve per...",
+      "adesivo": "quiz",
+      "adesivo_testo": "Una merceria serve per...",
+      "opzioni": [
+        "Un bottone",
+        "Un orlo",
+        "Un consiglio"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-12-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-12",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Mestieri accesi",
+    "obiettivo": "commenti",
+    "titolo": "Mestieri accesi: la merceria",
+    "gancio": "Il rumore delle forbici sul nastro.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "voce": "Il rumore delle forbici sul nastro.",
+        "testo": "Il rumore delle forbici sul nastro.",
+        "sotto": null,
+        "foto": "mc0112-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3.0,
+        "voce": "Il filo giusto, scelto fra mille rocchetti.",
+        "testo": "Il filo giusto, fra mille rocchetti.",
+        "sotto": null,
+        "foto": "mc0112-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.0,
+        "voce": "Un bottone che non trovi più da nessuna parte.",
+        "testo": "Il bottone che non trovi più.",
+        "sotto": null,
+        "foto": "mc0112-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Un orlo da tirare su, in un minuto.",
+        "testo": "Un orlo tirato su, in un minuto.",
+        "sotto": null,
+        "foto": "mc0112-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Un consiglio dato con gli spilli in bocca.",
+        "testo": "Un consiglio, con gli spilli in bocca.",
+        "sotto": null,
+        "foto": "mc0112-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "voce": "Una merceria tiene accesa la via: ripara, e tiene insieme.",
+        "testo": "Una merceria tiene insieme la via.",
+        "sotto": null,
+        "foto": "mc0112-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.5,
+        "voce": "Conosci una merceria che tiene accesa la tua via? Scrivila nei commenti.",
+        "testo": "Conosci una merceria che tiene accesa la tua via?",
+        "sotto": "scrivila nei commenti",
+        "foto": null,
+        "stile": "domanda",
+        "via": {
+          "accese": 1,
+          "spegni": false
+        }
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0112-a",
+        "formato": "9:16",
+        "prompt": "Close-up of sharp tailor scissors cutting a ribbon on a wooden counter, wall of colourful thread spools blurred behind, warm tungsten light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0112-b",
+        "formato": "9:16",
+        "prompt": "Wall of hundreds of thread spools in many colours in a small old haberdashery, warm light, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0112-c",
+        "formato": "9:16",
+        "prompt": "Jar full of vintage buttons being sifted by fingers, warm tungsten light, 100mm macro f/2.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0112-d",
+        "formato": "9:16",
+        "prompt": "Hands folding up a trouser hem with pins on a worn wooden counter, tape measure around the neck out of frame, 50mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0112-e",
+        "formato": "9:16",
+        "prompt": "Haberdasher's hands threading a needle with a pincushion in the foreground, soft window light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "calmo",
+      "bpm": 84
+    },
+    "didascalia": "Il rumore delle forbici sul nastro. Il filo giusto, un bottone introvabile, un orlo tirato su in un minuto.\n\nA Piacenza una merceria tiene insieme la via, un punto alla volta.\n\nConosci una merceria che tiene accesa la tua via? Scrivila nei commenti.",
+    "testo_tiktok": "Merceria a Piacenza: il filo giusto, il bottone introvabile, l'orlo in un minuto. Botteghe Piacenza: scrivi la tua nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#botteghepiacenza",
+      "#merceria"
+    ],
+    "cta": "Scrivi nei commenti una merceria che tiene accesa la tua via.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-12-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-12",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Ogni settimana ne accendiamo fino a tre.",
+    "storia": {
+      "testo": "Ogni settimana ne accendiamo fino a tre.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Ogni settimana ne accendiamo fino a tre. Chi?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-13-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-13",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: La via accesa, settimana 1",
+    "gancio": "La via accesa: oggi la guardi nel feed.",
+    "storia": {
+      "testo": "La via accesa: oggi la guardi nel feed.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0113-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0113-st1",
+        "formato": "9:16",
+        "prompt": "Row of glowing shop windows along a foggy brick arcade at blue hour, no people, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-13-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-13",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Quando guardi una via di sera, cosa vedi prima?",
+    "gancio": "Quando guardi una via di sera, cosa vedi prima?",
+    "storia": {
+      "testo": "Quando guardi una via di sera, cosa vedi prima?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Quando guardi una via di sera, cosa vedi prima?",
+      "opzioni": [
+        "Le vetrine",
+        "I lampioni"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-13-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-13",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Ogni vetrina accesa nasce da un nome scritto da voi.",
+    "storia": {
+      "testo": "Ogni vetrina accesa nasce da un nome scritto da voi.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Scrivi il nome della bottega: lo leggiamo noi.",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-14-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-14",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Un cliente ha scritto il tuo nome",
+    "gancio": "Se un cliente scrive il nome di una bottega, il titolare non lo sa. Finché non glielo diciamo noi.",
+    "storia": {
+      "testo": "Se un cliente scrive il nome di una bottega, il titolare non lo sa. Finché non glielo diciamo noi.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0114-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0114-st1",
+        "formato": "9:16",
+        "prompt": "Close-up of a phone on a wooden counter with an unreadable blurred screen showing a message bubble, warm shop light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-14-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-14",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Ti hanno mai ringraziato per un consiglio?",
+    "gancio": "Ti hanno mai ringraziato per un consiglio?",
+    "storia": {
+      "testo": "Ti hanno mai ringraziato per un consiglio?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Ti hanno mai ringraziato per un consiglio?",
+      "opzioni": [
+        "Sì",
+        "Non ancora"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-14-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-14",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Un nome scritto qui è un grazie che arriva alla bottega.",
+    "storia": {
+      "testo": "Un nome scritto qui è un grazie che arriva alla bottega.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Chi dovrebbe sapere che qualcuno lo ha nominato?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-15-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-15",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Perché una bottega tiene accesa una via",
+    "gancio": "Perché una bottega tiene accesa una via? Il feed ti dà cinque motivi.",
+    "storia": {
+      "testo": "Perché una bottega tiene accesa una via? Il feed ti dà cinque motivi.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-15-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-15",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Il motivo più bello per entrare in una bottega?",
+    "gancio": "Il motivo più bello per entrare in una bottega?",
+    "storia": {
+      "testo": "Il motivo più bello per entrare in una bottega?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Il motivo più bello per entrare in una bottega?",
+      "opzioni": [
+        "Mi conoscono",
+        "Trovo cose vere"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-15-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-15",
+    "ora": "18:30",
+    "formato": "carosello",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "condivisioni",
+    "titolo": "Perché una bottega tiene accesa una via: cinque motivi",
+    "gancio": "Perché una bottega tiene accesa la via.",
+    "slide": [
+      {
+        "titolo": "Perché una bottega tiene accesa una via",
+        "testo": "Cinque motivi. Mandalo a chi ne ha una sotto casa.",
+        "foto": "mc0115-a"
+      },
+      {
+        "titolo": "1. La luce della vetrina fa strada",
+        "testo": "Di sera, in una via buia, la prima luce che vedi è la sua.",
+        "foto": "mc0115-b"
+      },
+      {
+        "titolo": "2. Sa come ti chiami",
+        "testo": "E sa cosa ti serve, spesso prima di te.",
+        "foto": null
+      },
+      {
+        "titolo": "3. Alza la saracinesca per prima",
+        "testo": "La mattina la via si sveglia perché qualcuno ha già aperto.",
+        "foto": "mc0115-c"
+      },
+      {
+        "titolo": "4. Fa girare la via",
+        "testo": "Una vetrina accesa invita a guardare anche la seconda.",
+        "foto": null
+      },
+      {
+        "titolo": "5. Non ha un orario di pietà",
+        "testo": "Resta lì anche quando fa freddo e le strade sono vuote.",
+        "foto": "mc0115-d"
+      },
+      {
+        "titolo": "Qual è la tua?",
+        "testo": "Scrivi nei commenti la bottega che tiene accesa la tua via.",
+        "foto": null
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0115-a",
+        "formato": "4:5",
+        "prompt": "Single glowing shop window on a dark brick arcade street at blue hour, light fog on cobblestones, 35mm f/1.8, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0115-b",
+        "formato": "4:5",
+        "prompt": "Warm light from a shop window falling on wet cobblestones at night, brick arcade, 50mm f/1.8, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0115-c",
+        "formato": "4:5",
+        "prompt": "Shopkeeper's hands lifting a metal roller shutter at dawn, mist, warm interior light, 35mm f/2, only hands, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0115-d",
+        "formato": "4:5",
+        "prompt": "Empty foggy winter street with one shop window glowing and a bicycle leaning on a brick wall, 35mm f/2, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "calmo",
+      "bpm": 80
+    },
+    "didascalia": "Perché una bottega tiene accesa una via? Cinque motivi.\n\nLa luce della vetrina fa strada. Sa come ti chiami. Alza la saracinesca per prima. Fa girare la via. Resta lì quando fa freddo.\n\nA Piacenza ce n'è una sotto casa tua. Scrivi nei commenti quale.",
+    "testo_tiktok": "Perché una bottega tiene accesa la via? Cinque motivi. Quale bottega tiene accesa la tua via, a Piacenza? Scrivila nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#botteghepiacenza",
+      "#vivipiacenza"
+    ],
+    "cta": "Scrivi nei commenti la bottega che tiene accesa la tua via.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-15-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-15",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Il sesto motivo lo scrivi tu.",
+    "storia": {
+      "testo": "Il sesto motivo lo scrivi tu.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Quale bottega fa luce nella tua via?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-16-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-16",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Mestieri accesi: il fruttivendolo",
+    "gancio": "Il profumo delle arance appena aperte. Guarda il reel.",
+    "storia": {
+      "testo": "Il profumo delle arance appena aperte. Guarda il reel.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-16-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-16",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Mestieri accesi",
+    "obiettivo": "commenti",
+    "titolo": "Mestieri accesi: il fruttivendolo",
+    "gancio": "Il profumo delle arance aperte.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "voce": "Il profumo delle arance appena aperte.",
+        "testo": "Il profumo delle arance aperte.",
+        "sotto": null,
+        "foto": "mc0116-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Le cassette scaricate prima dell'alba.",
+        "testo": "Le cassette, prima dell'alba.",
+        "sotto": null,
+        "foto": "mc0116-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.0,
+        "voce": "Una mela tastata, una mano che sa scegliere.",
+        "testo": "Una mano che sa scegliere.",
+        "sotto": null,
+        "foto": "mc0116-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "«Questa è dolce, quella è per la torta.»",
+        "testo": "Questa è dolce. Quella è per la torta.",
+        "sotto": null,
+        "foto": "mc0116-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.0,
+        "voce": "La verdura di stagione, mai quella che non c'è.",
+        "testo": "La verdura di stagione.",
+        "sotto": null,
+        "foto": "mc0116-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "voce": "Un fruttivendolo tiene accesa la via: la riempie di colore.",
+        "testo": "Un fruttivendolo riempie la via di colore.",
+        "sotto": null,
+        "foto": "mc0116-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.5,
+        "voce": "Conosci un fruttivendolo che tiene accesa la tua via? Scrivila nei commenti.",
+        "testo": "Conosci un fruttivendolo che tiene accesa la tua via?",
+        "sotto": "scrivila nei commenti",
+        "foto": null,
+        "stile": "domanda",
+        "via": {
+          "accese": 1,
+          "spegni": false
+        }
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0116-a",
+        "formato": "9:16",
+        "prompt": "Close-up of freshly cut oranges on a wooden crate, juicy segments catching morning light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0116-b",
+        "formato": "9:16",
+        "prompt": "Wooden crates of vegetables being unloaded at dawn in front of a small shop under a brick arcade, mist, 35mm f/2, no faces, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0116-c",
+        "formato": "9:16",
+        "prompt": "Hands testing the ripeness of a red apple at a fruit stand, warm morning light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0116-d",
+        "formato": "9:16",
+        "prompt": "Hands wrapping a bunch of leeks and winter vegetables in brown paper, rustic wooden counter, 50mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0116-e",
+        "formato": "9:16",
+        "prompt": "Greengrocer shop front at early morning, stacked colourful crates of winter vegetables, brick arcade, fog, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 96
+    },
+    "didascalia": "Il profumo delle arance appena aperte. Le cassette scaricate prima dell'alba, una mela scelta con la mano giusta, la verdura di stagione.\n\nA Piacenza un fruttivendolo riempie la via di colore.\n\nConosci un fruttivendolo che tiene accesa la tua via? Scrivilo nei commenti.",
+    "testo_tiktok": "Fruttivendolo a Piacenza: arance, mele, verdura di stagione. Botteghe Piacenza: scrivi il tuo nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#botteghepiacenza",
+      "#fruttaeverdura"
+    ],
+    "cta": "Scrivi nei commenti un fruttivendolo che tiene accesa la tua via.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-16-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-16",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Frutta e verdura di gennaio: cosa non manca mai?",
+    "gancio": "Frutta e verdura di gennaio: cosa non manca mai?",
+    "storia": {
+      "testo": "Frutta e verdura di gennaio: cosa non manca mai?",
+      "adesivo": "quiz",
+      "adesivo_testo": "Frutta e verdura di gennaio: cosa non manca mai?",
+      "opzioni": [
+        "Arance",
+        "Finocchi",
+        "Radicchio"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-16-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-16",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Ogni settimana ne accendiamo fino a tre.",
+    "storia": {
+      "testo": "Ogni settimana ne accendiamo fino a tre.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Una bottega, una via. Scrivile qui.",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-17-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-17",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Nebbia: la ami o la odi?",
+    "gancio": "A gennaio Piacenza la riconosci dalla nebbia.",
+    "storia": {
+      "testo": "A gennaio Piacenza la riconosci dalla nebbia.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0117-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0117-st1",
+        "formato": "9:16",
+        "prompt": "Dense winter fog over a brick arcade street at dawn, one shop window glowing, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-17-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-17",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: La nebbia: la ami o la odi?",
+    "gancio": "La nebbia: la ami o la odi?",
+    "storia": {
+      "testo": "La nebbia: la ami o la odi?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "La nebbia: la ami o la odi?",
+      "opzioni": [
+        "La amo",
+        "La odio"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-17-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-17",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Nella nebbia, la prima luce che vedi è una vetrina.",
+    "storia": {
+      "testo": "Nella nebbia, la prima luce che vedi è una vetrina.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Nella nebbia, quale vetrina si vede ancora?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-18-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-18",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Titolare: ti hanno nominato?",
+    "gancio": "Titolare, se ci leggi: se un cliente scrive il nome della tua bottega, ti scriviamo noi.",
+    "storia": {
+      "testo": "Titolare, se ci leggi: se un cliente scrive il nome della tua bottega, ti scriviamo noi.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-18-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-18",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Sai chi sono i clienti che ti nominano?",
+    "gancio": "Sai chi sono i clienti che ti nominano?",
+    "storia": {
+      "testo": "Sai chi sono i clienti che ti nominano?",
+      "adesivo": "quiz",
+      "adesivo_testo": "Sai chi sono i clienti che ti nominano?",
+      "opzioni": [
+        "Quasi tutti",
+        "Pochi",
+        "Nessuno"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-18-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-18",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Per i titolari",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Titolare: ti hanno nominato? Ecco cosa succede adesso",
+    "gancio": "Titolare: ti hanno nominato?",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Titolare: ti hanno nominato?",
+        "sotto": null,
+        "foto": "mc0118-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3.5,
+        "testo": "Se un cliente scrive il nome della tua bottega...",
+        "sotto": null,
+        "foto": "mc0118-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "...ti scriviamo noi, in privato.",
+        "sotto": null,
+        "foto": "mc0118-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "testo": "Se ci dici sì, ti facciamo un reel.",
+        "sotto": "fatto per te, gratis",
+        "foto": "mc0118-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "testo": "Lo pubblichiamo insieme, sul tuo profilo e sul nostro.",
+        "sotto": null,
+        "foto": "mc0118-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "testo": "La tua vetrina si accende nel disegno della via.",
+        "sotto": null,
+        "foto": "mc0118-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 3,
+        "testo": "Se dici no, non succede niente.",
+        "sotto": null,
+        "foto": "mc0118-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "testo": "Hai domande? Scrivici ENTRO in messaggio privato.",
+        "sotto": null,
+        "foto": "mc0118-a",
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0118-a",
+        "formato": "9:16",
+        "prompt": "Shopkeeper's hands holding a phone behind a wooden counter, screen blurred, warm tungsten light, 50mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0118-b",
+        "formato": "9:16",
+        "prompt": "Lit shop window at dusk under a brick arcade, light fog, a handwritten blank card in the glass, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0118-c",
+        "formato": "9:16",
+        "prompt": "Close-up of a hand typing a message on a smartphone on an old wooden counter, warm light, 85mm f/1.8, screen unreadable, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0118-d",
+        "formato": "9:16",
+        "prompt": "Hands arranging goods in a small shop window, warm light, brick wall behind, 50mm f/1.8, hands only, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0118-e",
+        "formato": "9:16",
+        "prompt": "Row of glowing shop windows along a foggy brick arcade at blue hour, no people, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 96
+    },
+    "didascalia": "Hai una bottega a Piacenza e un cliente ha scritto il tuo nome sotto un nostro post?\n\nAllora ti scriviamo noi, in privato. Se ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme: sul tuo profilo e sul nostro. La tua vetrina si accende nel disegno della via.\n\nSe dici no, non succede niente.\n\nEntrare e stare su MyCity è gratis; si paga il 10% solo su quello che vendi tramite MyCity.\n\nVuoi sapere di più? Scrivici ENTRO in messaggio privato.",
+    "testo_tiktok": "Titolari di Piacenza: un cliente ha scritto il nome della tua bottega? Ti scriviamo noi. Entrare su MyCity è gratis. Scrivi ENTRO in DM.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#commerciolocale",
+      "#negoziopiacenza"
+    ],
+    "cta": "Scrivici «ENTRO» in messaggio privato.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Verificare con l'AD che il reel regalato al titolare sia davvero gratis e senza condizioni, come da campagna"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-18-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-18",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Conosci un titolare? Fagli vedere il reel di oggi.",
+    "storia": {
+      "testo": "Conosci un titolare? Fagli vedere il reel di oggi.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Quale bottega vorresti vedere accesa?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-19-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-19",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Mestieri accesi: il calzolaio",
+    "gancio": "Il colpo secco del martello sulla suola. Guarda il reel.",
+    "storia": {
+      "testo": "Il colpo secco del martello sulla suola. Guarda il reel.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-19-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-19",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Le scarpe rotte: le aggiusti o le butti?",
+    "gancio": "Le scarpe rotte: le aggiusti o le butti?",
+    "storia": {
+      "testo": "Le scarpe rotte: le aggiusti o le butti?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Le scarpe rotte: le aggiusti o le butti?",
+      "opzioni": [
+        "Le aggiusto",
+        "Le butto"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-19-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-19",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Mestieri accesi",
+    "obiettivo": "commenti",
+    "titolo": "Mestieri accesi: il calzolaio",
+    "gancio": "Il colpo secco sulla suola.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "voce": "Il colpo secco del martello sulla suola.",
+        "testo": "Il colpo secco sulla suola.",
+        "sotto": null,
+        "foto": "mc0119-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Una suola nuova su una scarpa vecchia.",
+        "testo": "Una suola nuova, una scarpa vecchia.",
+        "sotto": null,
+        "foto": "mc0119-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.0,
+        "voce": "L'odore della colla e del cuoio.",
+        "testo": "Colla e cuoio.",
+        "sotto": null,
+        "foto": "mc0119-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Un tacco che tornava a casa storto.",
+        "testo": "Un tacco storto, raddrizzato.",
+        "sotto": null,
+        "foto": "mc0119-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Un paio di scarpe che durano ancora anni.",
+        "testo": "Scarpe che durano ancora anni.",
+        "sotto": null,
+        "foto": "mc0119-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.0,
+        "voce": "Un calzolaio tiene accesa la via: aggiusta invece di buttare.",
+        "testo": "Un calzolaio aggiusta, non butta.",
+        "sotto": null,
+        "foto": "mc0119-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.5,
+        "voce": "Conosci un calzolaio che tiene accesa la tua via? Scrivila nei commenti.",
+        "testo": "Conosci un calzolaio che tiene accesa la tua via?",
+        "sotto": "scrivila nei commenti",
+        "foto": null,
+        "stile": "domanda",
+        "via": {
+          "accese": 1,
+          "spegni": false
+        }
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0119-a",
+        "formato": "9:16",
+        "prompt": "Close-up of a cobbler's hammer striking a leather shoe sole on a last, workshop warm light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0119-b",
+        "formato": "9:16",
+        "prompt": "Old leather shoe being resoled on a workbench with tools and leather scraps, warm tungsten light, 50mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0119-c",
+        "formato": "9:16",
+        "prompt": "Close-up of brown leather offcuts, glue brush and nails on a worn workbench, warm light, 100mm macro f/2.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0119-d",
+        "formato": "9:16",
+        "prompt": "Hands straightening a heel on a leather shoe at a cobbler's bench, warm light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0119-e",
+        "formato": "9:16",
+        "prompt": "Pair of polished well-worn leather shoes on a wooden shelf in a small cobbler workshop, warm window light, 50mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "calmo",
+      "bpm": 86
+    },
+    "didascalia": "Il colpo secco del martello sulla suola. Una scarpa vecchia con una suola nuova, colla e cuoio, un tacco raddrizzato.\n\nA Piacenza un calzolaio aggiusta invece di buttare.\n\nConosci un calzolaio che tiene accesa la tua via? Scrivilo nei commenti.",
+    "testo_tiktok": "Calzolaio a Piacenza: suole, tacchi, scarpe che durano. Botteghe Piacenza: scrivi il tuo nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#botteghepiacenza",
+      "#calzolaio"
+    ],
+    "cta": "Scrivi nei commenti un calzolaio che tiene accesa la tua via.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-19-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-19",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Ogni settimana ne accendiamo fino a tre.",
+    "storia": {
+      "testo": "Ogni settimana ne accendiamo fino a tre.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Chi tiene accesa la tua via, anche d'inverno?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-20-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-20",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: La via accesa, settimana 2",
+    "gancio": "La via accesa, settimana 2: guarda il feed.",
+    "storia": {
+      "testo": "La via accesa, settimana 2: guarda il feed.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0120-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0120-st1",
+        "formato": "9:16",
+        "prompt": "Row of glowing shop windows along a foggy brick arcade at dusk, one more window lit than before, no people, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-20-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-20",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Una vetrina in più nella via: quanto cambia?",
+    "gancio": "Una vetrina in più nella via: quanto cambia?",
+    "storia": {
+      "testo": "Una vetrina in più nella via: quanto cambia?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Una vetrina in più nella via: quanto cambia?",
+      "opzioni": [
+        "Cambia molto",
+        "Poco"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-20-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-20",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Un nome scritto da voi, una vetrina accesa.",
+    "storia": {
+      "testo": "Un nome scritto da voi, una vetrina accesa.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Quale bottega non vorresti mai vedere spenta?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-21-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-21",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Dietro ogni vetrina accesa c'è una sveglia",
+    "gancio": "Dietro ogni vetrina accesa c'è una sveglia.",
+    "storia": {
+      "testo": "Dietro ogni vetrina accesa c'è una sveglia.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0121-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0121-st1",
+        "formato": "9:16",
+        "prompt": "Alarm clock showing early morning light on a bedside table next to a window with a street lamp outside, 50mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-21-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-21",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: A che ora si sveglia chi apre la bottega?",
+    "gancio": "A che ora si sveglia chi apre la bottega?",
+    "storia": {
+      "testo": "A che ora si sveglia chi apre la bottega?",
+      "adesivo": "quiz",
+      "adesivo_testo": "A che ora si sveglia chi apre la bottega?",
+      "opzioni": [
+        "Alle 5",
+        "Alle 6",
+        "Alle 7"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-21-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-21",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Le saracinesche si alzano presto. Qualcuno le conosce.",
+    "storia": {
+      "testo": "Le saracinesche si alzano presto. Qualcuno le conosce.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Chi alza la saracinesca per primo nella tua via?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-22-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-22",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Il ritiro in bottega è gratis",
+    "gancio": "Il ritiro in bottega è gratis. Il post di oggi spiega come.",
+    "storia": {
+      "testo": "Il ritiro in bottega è gratis. Il post di oggi spiega come.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-22-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-22",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Ritiro o consegna a casa?",
+    "gancio": "Ritiro o consegna a casa?",
+    "storia": {
+      "testo": "Ritiro o consegna a casa?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Ritiro o consegna a casa?",
+      "opzioni": [
+        "Ritiro",
+        "Consegna"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-22-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-22",
+    "ora": "18:30",
+    "formato": "carosello",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Come funziona",
+    "obiettivo": "visite al sito",
+    "titolo": "Il ritiro in bottega è gratis: come si fa",
+    "gancio": "Il ritiro in bottega è gratis.",
+    "slide": [
+      {
+        "titolo": "Il ritiro in bottega è gratis",
+        "testo": "Come si fa, in cinque passi. Salvalo.",
+        "foto": "mc0122-a"
+      },
+      {
+        "titolo": "1. Scegli sul sito",
+        "testo": "Apri MyCity e riempi il carrello con i prodotti delle botteghe di Piacenza.",
+        "foto": null
+      },
+      {
+        "titolo": "2. Scegli il ritiro",
+        "testo": "Quando ordini, scegli «ritiro in bottega» al posto della consegna.",
+        "foto": "mc0122-b"
+      },
+      {
+        "titolo": "3. Niente spese di consegna",
+        "testo": "Il ritiro è gratis. La consegna a casa invece costa 3 € per tutto il carrello, +1 € per ogni negozio in più.",
+        "foto": null
+      },
+      {
+        "titolo": "4. Passa in bottega",
+        "testo": "Entra, saluta, ritira. Due chiacchiere e un'occhiata alla vetrina.",
+        "foto": "mc0122-c"
+      },
+      {
+        "titolo": "5. Torna quando vuoi",
+        "testo": "Il ritiro tiene viva la bottega e la via. A te costa una passeggiata.",
+        "foto": "mc0122-d"
+      },
+      {
+        "titolo": "Dove ritiri tu?",
+        "testo": "Scrivi nei commenti la bottega dove passi più volentieri.",
+        "foto": null
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0122-a",
+        "formato": "4:5",
+        "prompt": "Customer seen from behind at a small shop counter with a paper bag, brick arcade through the window, warm light, 35mm f/2, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0122-b",
+        "formato": "4:5",
+        "prompt": "Hand holding a smartphone with a blurred unreadable screen in front of a shop window, dusk, 50mm f/1.8, only hand, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0122-c",
+        "formato": "4:5",
+        "prompt": "Shopkeeper's hands handing over a wrapped paper package across a worn wooden counter, customer's hand receiving, warm tungsten light, 50mm f/1.8, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0122-d",
+        "formato": "4:5",
+        "prompt": "Person seen from behind walking away under a brick arcade with a paper bag, winter fog, 35mm f/2, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 92
+    },
+    "didascalia": "Il ritiro in bottega, su MyCity, è gratis.\n\nScegli i prodotti sul sito, al posto della consegna scegli il ritiro, poi passa in bottega: entri, saluti, ritiri. La consegna a casa invece costa 3 € per tutto il carrello, +1 € per ogni negozio in più.\n\nA Piacenza una passeggiata sotto i portici fa bene a te e alla via. Dove ritiri tu? Scrivilo nei commenti.",
+    "testo_tiktok": "Ritiro in bottega gratis a Piacenza: scegli su MyCity, passa e ritiri. Botteghe Piacenza, spesa a domicilio o ritiro. Link nel commento.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#botteghepiacenza",
+      "#spesaadomicilio"
+    ],
+    "cta": "Salva il post e scrivi la bottega dove ritiri.",
+    "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-22-feed",
+    "primo_commento": "Il sito, per chi vuole guardare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-22-feed",
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Verificare sul sito come si chiama l'opzione del ritiro e come si paga al ritiro: il post non dice niente sul pagamento al ritiro"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-22-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-22",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Passare dalla bottega fa bene alla via.",
+    "storia": {
+      "testo": "Passare dalla bottega fa bene alla via.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Quale bottega è a due passi da te?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-23-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-23",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Mestieri accesi: la fioraia",
+    "gancio": "Il fruscio della carta attorno al mazzo. Guarda il reel.",
+    "storia": {
+      "testo": "Il fruscio della carta attorno al mazzo. Guarda il reel.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-23-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-23",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Mestieri accesi",
+    "obiettivo": "commenti",
+    "titolo": "Mestieri accesi: la fioraia",
+    "gancio": "Il fruscio della carta sul mazzo.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "voce": "Il fruscio della carta attorno al mazzo.",
+        "testo": "Il fruscio della carta sul mazzo.",
+        "sotto": null,
+        "foto": "mc0123-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Gambi tagliati in obliquo, uno alla volta.",
+        "testo": "Gambi tagliati in obliquo.",
+        "sotto": null,
+        "foto": "mc0123-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.0,
+        "voce": "L'acqua fredda nei secchi, alle sei del mattino.",
+        "testo": "Acqua fredda, alle sei del mattino.",
+        "sotto": null,
+        "foto": "mc0123-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.0,
+        "voce": "Un mazzo che chiede mille cose e ne dice una.",
+        "testo": "Un mazzo che dice una cosa sola.",
+        "sotto": null,
+        "foto": "mc0123-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.0,
+        "voce": "Il nastro annodato con due dita.",
+        "testo": "Il nastro annodato con due dita.",
+        "sotto": null,
+        "foto": "mc0123-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.0,
+        "voce": "Una fioraia tiene accesa la via: anche a gennaio ci mette colore.",
+        "testo": "Anche a gennaio, la via ha colore.",
+        "sotto": null,
+        "foto": "mc0123-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.5,
+        "voce": "Conosci una fioraia che tiene accesa la tua via? Scrivila nei commenti.",
+        "testo": "Conosci una fioraia che tiene accesa la tua via?",
+        "sotto": "scrivila nei commenti",
+        "foto": null,
+        "stile": "domanda",
+        "via": {
+          "accese": 1,
+          "spegni": false
+        }
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0123-a",
+        "formato": "9:16",
+        "prompt": "Close-up of hands wrapping a bouquet of winter flowers in kraft paper, soft window light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0123-b",
+        "formato": "9:16",
+        "prompt": "Florist's hands cutting a stem at an angle with sharp shears, wet wooden table, soft morning light, 100mm macro f/2.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0123-c",
+        "formato": "9:16",
+        "prompt": "Metal buckets of fresh flowers lined up in front of a small flower shop at dawn, under a brick arcade, mist, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0123-d",
+        "formato": "9:16",
+        "prompt": "Small bouquet of anemones and ranunculus on a wooden counter, warm light, 85mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0123-e",
+        "formato": "9:16",
+        "prompt": "Hands tying a ribbon around a bouquet, warm tungsten light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "calmo",
+      "bpm": 82
+    },
+    "didascalia": "Il fruscio della carta attorno al mazzo. Gambi tagliati in obliquo, acqua fredda alle sei del mattino, un nastro annodato con due dita.\n\nA Piacenza una fioraia, anche a gennaio, mette colore nella via.\n\nConosci una fioraia che tiene accesa la tua via? Scrivila nei commenti.",
+    "testo_tiktok": "Fioraia a Piacenza: mazzi, gambi, colore anche a gennaio. Botteghe Piacenza: scrivi la tua nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#botteghepiacenza",
+      "#fiori"
+    ],
+    "cta": "Scrivi nei commenti una fioraia che tiene accesa la tua via.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-23-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-23",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: A gennaio, un mazzo di fiori per...",
+    "gancio": "A gennaio, un mazzo di fiori per...",
+    "storia": {
+      "testo": "A gennaio, un mazzo di fiori per...",
+      "adesivo": "quiz",
+      "adesivo_testo": "A gennaio, un mazzo di fiori per...",
+      "opzioni": [
+        "Me",
+        "Qualcuno",
+        "La tavola"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-23-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-23",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Ogni settimana ne accendiamo fino a tre.",
+    "storia": {
+      "testo": "Ogni settimana ne accendiamo fino a tre.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Tre vetrine a settimana: chi accenderesti?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-24-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-24",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Un negozio che ti conosce da bambino",
+    "gancio": "C'è un negozio che ti conosce da quando eri bambino.",
+    "storia": {
+      "testo": "C'è un negozio che ti conosce da quando eri bambino.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0124-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0124-st1",
+        "formato": "9:16",
+        "prompt": "Child's hand holding the hand of an older person at a shop doorway, seen from behind, warm shop light, 50mm f/1.8, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-24-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-24",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Il negozio dell'infanzia c'è ancora?",
+    "gancio": "Il negozio dell'infanzia c'è ancora?",
+    "storia": {
+      "testo": "Il negozio dell'infanzia c'è ancora?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Il negozio dell'infanzia c'è ancora?",
+      "opzioni": [
+        "Sì, ancora lì",
+        "No, chiuso"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-24-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-24",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Scrivi il suo nome. Se c'è ancora, gli arriva.",
+    "storia": {
+      "testo": "Scrivi il suo nome. Se c'è ancora, gli arriva.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Quale negozio ti conosce da quando eri bambino?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-25-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-25",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Titolare: una vetrina in più",
+    "gancio": "Titolare: una vetrina in più, gratis. Guarda il reel.",
+    "storia": {
+      "testo": "Titolare: una vetrina in più, gratis. Guarda il reel.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-25-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-25",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Una vetrina in più, per una bottega, vale...",
+    "gancio": "Una vetrina in più, per una bottega, vale...",
+    "storia": {
+      "testo": "Una vetrina in più, per una bottega, vale...",
+      "adesivo": "quiz",
+      "adesivo_testo": "Una vetrina in più, per una bottega, vale...",
+      "opzioni": [
+        "Qualche cliente",
+        "Molti clienti",
+        "Dipende"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-25-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-25",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Per i titolari",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Titolare: una vetrina in più, gratis. Quanto ci vuole",
+    "gancio": "Una vetrina in più. Gratis.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "testo": "Una vetrina in più. Gratis.",
+        "sotto": null,
+        "foto": "mc0125-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 3,
+        "testo": "Entrare su MyCity non costa niente.",
+        "sotto": null,
+        "foto": "mc0125-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "testo": "Non c'è un canone. Non c'è un'iscrizione da pagare.",
+        "sotto": null,
+        "foto": "mc0125-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 4,
+        "testo": "Paghi il 10% solo su quello che vendi tramite MyCity.",
+        "sotto": null,
+        "foto": "mc0125-c",
+        "stile": "numero"
+      },
+      {
+        "durata": 3,
+        "testo": "I tuoi clienti restano tuoi.",
+        "sotto": null,
+        "foto": "mc0125-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 4,
+        "testo": "Quanto ci vuole? Tre passi.",
+        "sotto": "1. scrivi ENTRO · 2. ti rispondiamo · 3. scegli cosa mettere",
+        "foto": "mc0125-e",
+        "stile": "lista"
+      },
+      {
+        "durata": 3,
+        "testo": "Scrivici ENTRO in messaggio privato.",
+        "sotto": "senza impegno",
+        "foto": "mc0125-a",
+        "stile": "cta"
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0125-a",
+        "formato": "9:16",
+        "prompt": "Shopkeeper's hands turning a blank wooden sign on the glass door of a small shop at dawn, brick wall, warm interior light, 35mm f/2, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0125-b",
+        "formato": "9:16",
+        "prompt": "Lit shop window of a small Emilian delicatessen without readable labels: jars, a wooden board, a basket of bread, warm light, 50mm f/1.8, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0125-c",
+        "formato": "9:16",
+        "prompt": "Close-up of an old cash register drawer and a small stack of paper receipts with no readable text, warm tungsten light, 85mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0125-d",
+        "formato": "9:16",
+        "prompt": "Hands of a shopkeeper and a customer exchanging a paper bag over a wooden counter, warm light, 50mm f/1.8, hands only, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0125-e",
+        "formato": "9:16",
+        "prompt": "Hand holding a smartphone with an unreadable screen leaning on a wooden shop counter, warm light, 50mm f/1.8, only hand, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "energico",
+      "bpm": 104
+    },
+    "didascalia": "Titolari di Piacenza: una vetrina in più, gratis.\n\nEntrare e stare su MyCity non costa niente: non c'è un canone. Si paga il 10% solo su quello che vendi tramite MyCity. I tuoi clienti restano tuoi.\n\nTre passi: scrivi ENTRO in messaggio privato, ti rispondiamo, scegli cosa mettere. Senza impegno.",
+    "testo_tiktok": "Titolari di Piacenza: vetrina in più gratis su MyCity, 10% solo su quello che vendi, i clienti restano tuoi. Scrivi ENTRO in DM.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#commerciolocale",
+      "#negoziopiacenza"
+    ],
+    "cta": "Scrivici «ENTRO» in messaggio privato.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-25-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-25",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Conosci un titolare? Mandagli il reel.",
+    "storia": {
+      "testo": "Conosci un titolare? Mandagli il reel.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Dove ti chiamano per nome? Scrivi la bottega.",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-26-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-26",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Mestieri accesi: la gastronomia",
+    "gancio": "Il sibilo dell'affettatrice. Guarda il reel.",
+    "storia": {
+      "testo": "Il sibilo dell'affettatrice. Guarda il reel.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-26-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-26",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Cena veloce: cosa scegli?",
+    "gancio": "Cena veloce: cosa scegli?",
+    "storia": {
+      "testo": "Cena veloce: cosa scegli?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Cena veloce: cosa scegli?",
+      "opzioni": [
+        "Il piatto pronto",
+        "Cucino io"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-26-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-26",
+    "ora": "18:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Mestieri accesi",
+    "obiettivo": "commenti",
+    "titolo": "Mestieri accesi: la gastronomia",
+    "gancio": "Il sibilo dell'affettatrice.",
+    "scene": [
+      {
+        "durata": 3.0,
+        "voce": "Il sibilo dell'affettatrice sul prosciutto.",
+        "testo": "Il sibilo dell'affettatrice.",
+        "sotto": null,
+        "foto": "mc0126-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Una fetta sottile, appoggiata sulla carta.",
+        "testo": "Una fetta sottile, sulla carta.",
+        "sotto": null,
+        "foto": "mc0126-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Il piatto pronto per chi non ha tempo.",
+        "testo": "Il piatto pronto, per chi non ha tempo.",
+        "sotto": null,
+        "foto": "mc0126-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.0,
+        "voce": "«Lo assaggi prima, se vuoi.»",
+        "testo": "Lo assaggi prima, se vuoi.",
+        "sotto": null,
+        "foto": "mc0126-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.0,
+        "voce": "Il pacchetto chiuso con lo spago.",
+        "testo": "Il pacchetto chiuso con lo spago.",
+        "sotto": null,
+        "foto": "mc0126-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.5,
+        "voce": "Una gastronomia tiene accesa la via: ti fa tornare a casa con la cena.",
+        "testo": "Una gastronomia ti manda a casa con la cena.",
+        "sotto": null,
+        "foto": "mc0126-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.5,
+        "voce": "Conosci una gastronomia che tiene accesa la tua via? Scrivila nei commenti.",
+        "testo": "Conosci una gastronomia che tiene accesa la tua via?",
+        "sotto": "scrivila nei commenti",
+        "foto": null,
+        "stile": "domanda",
+        "via": {
+          "accese": 1,
+          "spegni": false
+        }
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0126-a",
+        "formato": "9:16",
+        "prompt": "Slicing machine slicing cured ham in thin translucent slices, warm tungsten light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0126-b",
+        "formato": "9:16",
+        "prompt": "Hands laying a thin slice of cured meat onto white wax paper on a counter, warm light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0126-c",
+        "formato": "9:16",
+        "prompt": "Display counter of an Emilian delicatessen with trays of ready dishes, no readable labels, warm light, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0126-d",
+        "formato": "9:16",
+        "prompt": "Hands offering a small taste of cheese on a wooden board across the counter, warm light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0126-e",
+        "formato": "9:16",
+        "prompt": "Hands tying a paper parcel with kitchen twine on a wooden counter, warm light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 94
+    },
+    "didascalia": "Il sibilo dell'affettatrice sul prosciutto. Una fetta sottile sulla carta, il piatto pronto per chi non ha tempo, un assaggio prima di decidere.\n\nA Piacenza una gastronomia ti manda a casa con la cena.\n\nConosci una gastronomia che tiene accesa la tua via? Scrivila nei commenti.",
+    "testo_tiktok": "Gastronomia a Piacenza: affettati, piatti pronti, un assaggio. Botteghe Piacenza: scrivi la tua nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#botteghepiacenza",
+      "#gastronomia"
+    ],
+    "cta": "Scrivi nei commenti una gastronomia che tiene accesa la tua via.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-26-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-26",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Ogni settimana ne accendiamo fino a tre.",
+    "storia": {
+      "testo": "Ogni settimana ne accendiamo fino a tre.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Un nome di bottega, un tocco: scrivilo qui.",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-27-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-27",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: La via accesa, settimana 3",
+    "gancio": "La via accesa, settimana 3: guarda il feed.",
+    "storia": {
+      "testo": "La via accesa, settimana 3: guarda il feed.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0127-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0127-st1",
+        "formato": "9:16",
+        "prompt": "Row of glowing shop windows along a foggy brick arcade at blue hour, no people, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-27-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-27",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: La via più bella di Piacenza di sera?",
+    "gancio": "La via più bella di Piacenza di sera?",
+    "storia": {
+      "testo": "La via più bella di Piacenza di sera?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "La via più bella di Piacenza di sera?",
+      "opzioni": [
+        "Quella sotto casa",
+        "Quella dei portici"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-27-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-27",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Ogni vetrina accesa è un nome che avete scritto voi.",
+    "storia": {
+      "testo": "Ogni vetrina accesa è un nome che avete scritto voi.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Quale bottega merita una vetrina in più?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-28-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-28",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Questa è la via che avete acceso",
+    "gancio": "Questa è la via che avete acceso.",
+    "storia": {
+      "testo": "Questa è la via che avete acceso.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0128-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0128-st1",
+        "formato": "9:16",
+        "prompt": "Long foggy brick arcade at blue hour with many warm shop windows glowing in a row, no people, 24mm f/2.8, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "La storia non dice quante vetrine sono accese: prima di pubblicare controllare che il disegno della via sia quello vero"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-28-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-28",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Ti ricordi una bottega che avete nominato?",
+    "gancio": "Ti ricordi una bottega che avete nominato?",
+    "storia": {
+      "testo": "Ti ricordi una bottega che avete nominato?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Ti ricordi una bottega che avete nominato?",
+      "opzioni": [
+        "Sì",
+        "Non ancora"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-28-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-28",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Ogni vetrina accesa è un nome scritto da voi.",
+    "storia": {
+      "testo": "Ogni vetrina accesa è un nome scritto da voi.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Manca una vetrina nella via? Scrivi quale.",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-29-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-29",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Titolare: a febbraio la tua vetrina",
+    "gancio": "Titolari: a febbraio la tua vetrina, accesa.",
+    "storia": {
+      "testo": "Titolari: a febbraio la tua vetrina, accesa.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-29-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-29",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Febbraio: una bottega nuova, quale vorresti?",
+    "gancio": "Febbraio: una bottega nuova, quale vorresti?",
+    "storia": {
+      "testo": "Febbraio: una bottega nuova, quale vorresti?",
+      "adesivo": "quiz",
+      "adesivo_testo": "Febbraio: una bottega nuova, quale vorresti?",
+      "opzioni": [
+        "Un panificio",
+        "Una libreria",
+        "Una merceria"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-29-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-29",
+    "ora": "18:30",
+    "formato": "carosello",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Per i titolari",
+    "obiettivo": "iscrizioni negozi",
+    "titolo": "Titolare: a febbraio la tua vetrina, accesa",
+    "gancio": "A febbraio la tua vetrina, accesa.",
+    "slide": [
+      {
+        "titolo": "A febbraio la tua vetrina, accesa",
+        "testo": "Per i titolari di Piacenza. Cinque cose da sapere.",
+        "foto": "mc0129-a"
+      },
+      {
+        "titolo": "1. Entrare è gratis",
+        "testo": "Non c'è un costo d'ingresso e non c'è un canone per stare su MyCity.",
+        "foto": null
+      },
+      {
+        "titolo": "2. Paghi solo se vendi",
+        "testo": "Il 10% solo su quello che vendi tramite MyCity. Se non vendi, non paghi.",
+        "foto": "mc0129-b"
+      },
+      {
+        "titolo": "3. I clienti restano tuoi",
+        "testo": "Chi compra da te è un cliente tuo. Non lo affittiamo a nessuno.",
+        "foto": null
+      },
+      {
+        "titolo": "4. Ogni settimana accendiamo le botteghe nominate",
+        "testo": "Se un cliente ti nomina e dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme a te.",
+        "foto": "mc0129-c"
+      },
+      {
+        "titolo": "5. La tua vetrina nel disegno della via",
+        "testo": "Ogni bottega accesa ha il suo posto nella via che i piacentini stanno accendendo.",
+        "foto": "mc0129-d"
+      },
+      {
+        "titolo": "Scrivici ENTRO",
+        "testo": "In messaggio privato, senza impegno. Ti spieghiamo i prossimi passi.",
+        "foto": null
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0129-a",
+        "formato": "4:5",
+        "prompt": "Shopkeeper's hands opening a roller shutter on the first morning of a new month, mist, warm light spilling out, brick arcade, 35mm f/2, only hands, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0129-b",
+        "formato": "4:5",
+        "prompt": "Close-up of a shopkeeper's hands counting coins at a wooden counter, warm tungsten light, 85mm f/1.8, only hands, no readable text, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0129-c",
+        "formato": "4:5",
+        "prompt": "Hands holding a smartphone filming a shop window at dusk, screen unreadable, warm glow, 50mm f/1.8, only hands, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0129-d",
+        "formato": "4:5",
+        "prompt": "Row of glowing shop windows along a foggy brick arcade at blue hour, no people, 35mm f/2, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "calmo",
+      "bpm": 88
+    },
+    "didascalia": "Titolari di Piacenza: a febbraio la tua vetrina, accesa.\n\nEntrare e stare su MyCity è gratis. Si paga il 10% solo su quello che vendi tramite MyCity. I tuoi clienti restano tuoi.\n\nSe un cliente ti nomina e ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme a te.\n\nVuoi sapere come funziona? Scrivici ENTRO in messaggio privato, senza impegno.",
+    "testo_tiktok": "Titolari di Piacenza: a febbraio la tua vetrina su MyCity. Gratis entrare, 10% solo su quello che vendi. Scrivi ENTRO in DM.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#commerciolocale",
+      "#negoziopiacenza"
+    ],
+    "cta": "Scrivici «ENTRO» in messaggio privato.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-29-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-29",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Conosci un titolare? Mandagli il carosello.",
+    "storia": {
+      "testo": "Conosci un titolare? Mandagli il carosello.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Febbraio si avvicina: quale bottega vuoi vedere accesa?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-30-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-30",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Le botteghe accese di gennaio",
+    "gancio": "Le botteghe accese di gennaio, tutte insieme nel feed.",
+    "storia": {
+      "testo": "Le botteghe accese di gennaio, tutte insieme nel feed.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0130-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0130-st1",
+        "formato": "9:16",
+        "prompt": "Many small warm shop windows glowing in a row along a brick arcade at night, light fog, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "La storia non dice quante vetrine sono accese: prima di pubblicare controllare che il disegno della via sia quello vero"
+    ],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-30-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-30",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Quante botteghe visiti in una settimana?",
+    "gancio": "Quante botteghe visiti in una settimana?",
+    "storia": {
+      "testo": "Quante botteghe visiti in una settimana?",
+      "adesivo": "quiz",
+      "adesivo_testo": "Quante botteghe visiti in una settimana?",
+      "opzioni": [
+        "Una",
+        "Due o tre",
+        "Di più"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-30-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-30",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Le avete scritte voi. Aggiungine una.",
+    "storia": {
+      "testo": "Le avete scritte voi. Aggiungine una.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Le botteghe di gennaio le avete scritte voi. Aggiungi la tua.",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-31-storia-1",
+    "marchio": "mycity",
+    "giorno": "2027-01-31",
+    "ora": "08:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "visite al sito",
+    "titolo": "Storia 08:00: Gennaio è finito. Le vetrine no.",
+    "gancio": "Gennaio è finito. Le vetrine no.",
+    "storia": {
+      "testo": "Gennaio è finito. Le vetrine no.",
+      "adesivo": "nessuno",
+      "adesivo_testo": null,
+      "opzioni": null,
+      "foto": "mc0131-st1"
+    },
+    "foto_ai": [
+      {
+        "id": "mc0131-st1",
+        "formato": "9:16",
+        "prompt": "Foggy brick arcade at dawn with shop windows still lit, the first light of morning, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Guarda il feed",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-31-storia-2",
+    "marchio": "mycity",
+    "giorno": "2027-01-31",
+    "ora": "13:00",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 13:00: un gioco della città: Il tuo gennaio, in una parola?",
+    "gancio": "Il tuo gennaio, in una parola?",
+    "storia": {
+      "testo": "Il tuo gennaio, in una parola?",
+      "adesivo": "quiz",
+      "adesivo_testo": "Il tuo gennaio, in una parola?",
+      "opzioni": [
+        "Freddo",
+        "Lento",
+        "Caldo"
+      ],
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Rispondi",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-31-storia-3",
+    "marchio": "mycity",
+    "giorno": "2027-01-31",
+    "ora": "20:30",
+    "formato": "storia",
+    "canali": [
+      "instagram",
+      "facebook"
+    ],
+    "pilastro": "Piacenza resta accesa",
+    "obiettivo": "commenti",
+    "titolo": "Storia 20:30: invito a nominare",
+    "gancio": "Ultima sera di gennaio. La via resta accesa.",
+    "storia": {
+      "testo": "Ultima sera di gennaio. La via resta accesa.",
+      "adesivo": "domanda",
+      "adesivo_testo": "Ultima sera di gennaio. Quale bottega tiene accesa la tua via?",
+      "opzioni": null,
+      "foto": null
+    },
+    "foto_ai": [],
+    "musica": null,
+    "didascalia": null,
+    "testo_tiktok": null,
+    "hashtag": [],
+    "cta": "Scrivi il nome della bottega",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [],
+    "stato": "da_approvare"
+  }
+]

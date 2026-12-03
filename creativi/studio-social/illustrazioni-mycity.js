@@ -344,6 +344,75 @@
     },
   };
 
+  // ——— La via accesa (campagna «Piacenza resta accesa», gennaio 2027) ———
+  // Una via di portici di notte con sei vetrine al piano terra. cfg (dal campo `via` della scena o della slide):
+  //   accese  quante vetrine sono accese alla fine (0-6): sono botteghe vere che hanno detto sì, o il disegno simbolico dei reel
+  //   da      quante sono già accese all'inizio (le altre si accendono una alla volta)
+  //   spegni  il filo delle luci di Natale si spegne nel primo secondo
+  //   nomi    i nomi sulle tende, solo di chi ha firmato il consenso (nell'ordine in cui si accendono)
+  //   statico tutto già fermo alla fine (slide e post)
+  const ORDINE_VIA = [2, 4, 0, 5, 1, 3]; // si accende prima il centro, poi i lati
+  function viaAccesa(t, testo, cfg = {}) {
+    const accese = Math.max(0, Math.min(6, Math.round(Number(cfg.accese) || 0)));
+    const da = Math.max(0, Math.min(accese, Math.round(Number(cfg.da) || 0)));
+    const ritmo = Number(cfg.ritmo) || 0.38, parte = cfg.spegni ? 1.1 : 0.3;
+    const nomi = Array.isArray(cfg.nomi) ? cfg.nomi : [];
+    const luce = (k) => { // k = posto nell'ordine di accensione
+      if (k >= accese) return 0;
+      if (cfg.statico || k < da) return 1;
+      return ease((t - parte - (k - da) * ritmo) / 0.32);
+    };
+    const r = rnd(21);
+    const P = 730; // dove comincia il portico: alto abbastanza perché il riquadro del testo non copra le vetrine
+    let s = '';
+    for (let i = 0; i < 26; i++) { const x = r() * 1080, y = 40 + r() * 330, tw = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.3 + i)); s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1.2 + r() * 1.8).toFixed(1)}" fill="#FFF1C9" opacity="${(tw * 0.55).toFixed(2)}"/>`; }
+    // le facciate: piani alti quasi tutti con le persiane chiuse
+    const fac = [[-40, 300, 400, '#5A3328'], [360, 250, 380, '#6A3A2B'], [740, 320, 380, '#4E2C23']];
+    for (const [x, y, w, col] of fac) {
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${P + 300 - y}" fill="${col}"/><rect x="${x - 8}" y="${y - 18}" width="${w + 16}" height="22" fill="#3a221b"/>`;
+      for (let p = 0; p < 3; p++) for (let c = 0; c < 3; c++) {
+        const wx = x + 40 + c * (w - 80) / 3 + 18, wy = y + 50 + p * ((P - y - 80) / 3), ww = (w - 80) / 3 - 36, wh = (P - y - 80) / 3 - 46;
+        const su = r() < 0.12;
+        s += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="${ww.toFixed(0)}" height="${wh.toFixed(0)}" rx="2" fill="${su ? C.luce : '#2a1a16'}" opacity="${su ? 0.8 : 1}"/>`;
+        if (!su) s += `<rect x="${(wx - 2).toFixed(0)}" y="${wy.toFixed(0)}" width="${(ww + 4).toFixed(0)}" height="${wh.toFixed(0)}" fill="${C.olivaScuro}" opacity=".85"/><line x1="${(wx + ww / 2).toFixed(0)}" x2="${(wx + ww / 2).toFixed(0)}" y1="${wy.toFixed(0)}" y2="${(wy + wh).toFixed(0)}" stroke="#2a1a16" stroke-width="3"/>`;
+      }
+    }
+    // il portico: sei archi, in fondo a ognuno una vetrina
+    s += `<rect x="0" y="${P}" width="1080" height="300" fill="#1b110e"/>`;
+    const aw = 180;
+    let alone = '', tende = '';
+    for (let i = 0; i < 6; i++) {
+      const ax = i * aw, k = ORDINE_VIA.indexOf(i), L = luce(k);
+      const vx = ax + 30, vy = P + 62, vw = aw - 60, vh = 208;
+      s += `<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="#140d0b"/>`;
+      if (L > 0) {
+        s += `<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="${C.luce}" opacity="${(L * 0.95).toFixed(2)}"/>`;
+        s += `<rect x="${vx}" y="${vy + vh * 0.45}" width="${vw}" height="${vh * 0.55}" fill="${C.senape}" opacity="${(L * 0.35).toFixed(2)}"/>`;
+        for (let q = 0; q < 3; q++) s += `<line x1="${vx + 10}" x2="${vx + vw - 10}" y1="${vy + 60 + q * 48}" y2="${vy + 60 + q * 48}" stroke="${C.terraScuro}" stroke-width="5" opacity="${(L * 0.55).toFixed(2)}"/>`;
+        for (let q = 0; q < 5; q++) s += `<rect x="${vx + 14 + q * 20}" y="${vy + 34 + (q % 3) * 48}" width="12" height="22" rx="3" fill="${[C.terra, C.oliva, C.ocra][q % 3]}" opacity="${(L * 0.7).toFixed(2)}"/>`;
+        alone += `<ellipse cx="${ax + aw / 2}" cy="${P + 365}" rx="150" ry="70" fill="url(#alone)" opacity="${(L * 0.55).toFixed(2)}"/>`;
+        // la tenda col nome (solo se c'è il consenso)
+        const nome = k >= 0 ? nomi[k] : null;
+        tende += `<path d="M${vx - 6} ${vy - 4} h${vw + 12} v22 ${Array.from({ length: 6 }, () => `q${(vw + 12) / 12} 14 ${(vw + 12) / 6} 0`).join(' ')} z" transform="translate(${-(vw + 12)} 0) translate(${vw + 12} 0)" fill="${k % 2 ? C.senape : C.terra}" opacity="${L.toFixed(2)}"/>`;
+        if (nome) tende += `<text x="${ax + aw / 2}" y="${vy - 30}" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="24" fill="${C.panna}" opacity="${L.toFixed(2)}">${String(nome).slice(0, 13).replace(/[<&>]/g, '')}</text>`;
+      }
+      // gli archi davanti
+      s += `<path d="M${ax} ${P} h${aw} v300 h-${aw * 0.12} v-170 a${aw * 0.38} ${aw * 0.38} 0 0 0 -${aw * 0.76} 0 v170 h-${aw * 0.12} z" fill="${['#5A3328', '#6A3A2B', '#4E2C23'][Math.min(2, Math.floor((ax + aw / 2) / 370))]}"/>`;
+    }
+    s += tende;
+    // il selciato col riflesso delle vetrine
+    s += selciato(P + 300, true) + alone;
+    // il filo delle luci di Natale che si spegne
+    if (cfg.spegni) {
+      const v = Math.max(0, 1 - ease((t - 0.2) / 0.85)), batt = v > 0 && v < 0.98 ? (Math.sin(t * 40) > 0 ? 1 : 0.35) : 1;
+      if (v > 0.01) s += `<g opacity="${(v * batt).toFixed(2)}">${festone(t, 470, 7)}</g>`;
+      s += `<path d="M-20 470 Q540 630 1100 470" fill="none" stroke="#1a100d" stroke-width="5"/>`;
+    }
+    s += nebbia(t, P + 230, 0.55);
+    return svg(s, C.notte);
+  }
+  SCENE.viaAccesa = viaAccesa;
+
   // Dalla descrizione della foto (o dal testo) alla scena giusta.
   const REGOLE = [
     [/shutter|saracinesc|roller/i, 'saracinesca'],

@@ -1,0 +1,21 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
+ "durate": [
+  1.593,
+  2.978,
+  2.664,
+  3.109,
+  2.926,
+  2.064,
+  3.109
+ ],
+ "testi": [
+  "Gennaio è finito.",
+  "Le luci di Natale sono in cantina da tre settimane.",
+  "Le vetrine invece sono ancora lì. Accese.",
+  "Domattina, alle sei e mezza, ne vedrai accendere una.",
+  "Entra. Saluta per nome. È così che si fa il turno.",
+  "La spesa che tiene viva la città.",
+  "Stanotte non si spegne niente. Ci vediamo domattina."
+ ]
+}
