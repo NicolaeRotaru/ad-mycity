@@ -1,0 +1,12 @@
+2026-12-02 14:43 · onda 1 · S01 · guardia ✅ · referto ⚪ 0 difetti
+2026-12-02 14:43 · onda 1 · S01b · guardia ✅ · referto ⚪ 0 difetti
+2026-12-02 14:43 · onda 1 · S01c · guardia ✅ · referto ⚪ 0 difetti
+2026-12-02 14:53 · onda 1 · S01 · guardia ✅ · referto ⚪ 0 difetti
+2026-12-02 14:53 · onda 1 · S01b · guardia ✅ · referto ⚪ 0 difetti
+2026-12-02 14:53 · onda 1 · S01c · guardia ✅ · referto ✅ 0 difetti · finita
+2026-12-02 14:54 · onda 1 · S01 · guardia ✅ · referto ⚪ 0 difetti
+2026-12-02 14:54 · onda 1 · S01b · guardia ✅ · referto ✅ 0 difetti · finita
+2026-12-02 14:54 · onda 1 · S01c · guardia ✅ · referto ✅ 0 difetti · finita
+2026-12-02 15:12 · onda 1 · S01 · guardia ✅ · referto ✅ 0 difetti · finita
+2026-12-02 15:12 · onda 1 · S01b · guardia ✅ · referto ✅ 0 difetti · finita
+2026-12-02 15:12 · onda 1 · S01c · guardia ✅ · referto ✅ 0 difetti · finita

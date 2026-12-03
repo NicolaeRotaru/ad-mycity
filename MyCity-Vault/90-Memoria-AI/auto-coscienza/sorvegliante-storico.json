@@ -2,45 +2,6 @@
   "_cosa_e": "La memoria lunga del sorvegliante: una riga per sessione archiviata, con le voci che sono rimaste aperte. Il battito vive fuori da git e muore con la copia; questo no.",
   "sessioni": [
     {
-      "quando": "2026-09-06T07:01:32.668Z",
-      "scatti": 213,
-      "voci": 1,
-      "per_classe": {
-        "prova-accecata": 1
-      },
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-09-06T08:03:25.943Z",
-      "scatti": 261,
-      "voci": 2,
-      "per_classe": {
-        "prova-accecata": 2
-      },
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-07T08:04:00.843Z",
-      "scatti": 12,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-07T08:06:52.555Z",
-      "scatti": 24,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-07T08:09:25.109Z",
-      "scatti": 43,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
       "quando": "2026-11-07T08:11:57.480Z",
       "scatti": 51,
       "voci": 0,
@@ -1458,7 +1419,42 @@
       "voci": 0,
       "per_classe": {},
       "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-02T21:26:05.455Z",
+      "scatti": 16,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-02T23:41:28.015Z",
+      "scatti": 50,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-03T00:04:22.981Z",
+      "scatti": 58,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-03T00:17:30.550Z",
+      "scatti": 68,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-03T00:35:18.073Z",
+      "scatti": 90,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
     }
   ],
-  "aggiornato": "2026-11-27T23:25:26.347Z"
+  "aggiornato": "2026-12-03T00:35:18.073Z"
 }
