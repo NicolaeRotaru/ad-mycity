@@ -900,8 +900,8 @@
       "prova_eseguita": true,
       "esito_prova": "exit 1: «frase 'bonifico quando la cassa torna': 1 volte · frase 'bonifico ogni lunedì': 2 volte», poi «ROSSO: la stessa pagina dà due tempi diversi per il bonifico dei contanti»",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: prova rilanciata, exit 1 dal testo della pagina; il fatto firmato dice solo «ogni lunedì», la frase sbagliata è quella del riquadro contanti (336-338); stessa classe della voce chiusa sui tempi del bonifico ma un tempo nuovo, non la stessa ricomparsa",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
