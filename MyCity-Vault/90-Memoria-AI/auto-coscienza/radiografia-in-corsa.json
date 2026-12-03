@@ -1,96 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-03 21:52",
+  "aggiornato": "2026-12-03 23:28",
   "scansioni": [
-    {
-      "quando": "2026-09-04 17:53",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-938"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/banco-a-corsie.mjs": "35369f6215f9",
-        "cervello/cancello-lotto.mjs": "16be0bc27b48",
-        "cervello/chiusura-loop.mjs": "65dd8beb6440",
-        "cervello/due-case.mjs": "636c4a93a494",
-        "cervello/esecuzione-prova.mjs": "89e0d6447233",
-        "cervello/freno-scattato.mjs": "32b11687fab1",
-        "cervello/mappa-copertura.mjs": "563535bd038a",
-        "cervello/mutazioni-senza-esecutore.mjs": "9e1a3eecc266",
-        "cervello/non-vacuita.mjs": "2810150eac3a",
-        "cervello/onesta-check.mjs": "fa9184fd7581",
-        "cervello/posto-o-contenuto.mjs": "dde8c2b51088",
-        "cervello/puntatori-scollegati.mjs": "b8145a150c3a",
-        "cervello/ricuci-corsie.mjs": "73c27658bb52",
-        "cervello/round6-applica.mjs": "312087a90f1a",
-        "cervello/test-cervello.mjs": "91e9eb7886e4",
-        "cervello/valida-contratti.mjs": "b5e2810d2112"
-      }
-    },
-    {
-      "quando": "2026-09-04 18:02",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/banco-a-corsie.mjs": "13602808ef82",
-        "cervello/cancello-lotto.mjs": "16be0bc27b48",
-        "cervello/chiusura-loop.mjs": "65dd8beb6440",
-        "cervello/due-case.mjs": "636c4a93a494",
-        "cervello/esecuzione-prova.mjs": "89e0d6447233",
-        "cervello/freno-scattato.mjs": "32b11687fab1",
-        "cervello/mappa-copertura.mjs": "563535bd038a",
-        "cervello/mutazioni-senza-esecutore.mjs": "9e1a3eecc266",
-        "cervello/non-vacuita.mjs": "2810150eac3a",
-        "cervello/onesta-check.mjs": "fa9184fd7581",
-        "cervello/posto-o-contenuto.mjs": "dde8c2b51088",
-        "cervello/puntatori-scollegati.mjs": "b8145a150c3a",
-        "cervello/ricuci-corsie.mjs": "73c27658bb52",
-        "cervello/round6-applica.mjs": "312087a90f1a",
-        "cervello/test-cervello.mjs": "91e9eb7886e4",
-        "cervello/valida-contratti.mjs": "b5e2810d2112"
-      }
-    },
-    {
-      "quando": "2026-09-05 08:51",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/banco-a-corsie.mjs": "13602808ef82",
-        "cervello/cancello-lotto.mjs": "16be0bc27b48",
-        "cervello/chiusura-loop.mjs": "65dd8beb6440",
-        "cervello/due-case.mjs": "eb9db3d0d086",
-        "cervello/esecuzione-prova.mjs": "89e0d6447233",
-        "cervello/freno-scattato.mjs": "32b11687fab1",
-        "cervello/mappa-copertura.mjs": "563535bd038a",
-        "cervello/mutazioni-senza-esecutore.mjs": "9e1a3eecc266",
-        "cervello/non-vacuita.mjs": "2810150eac3a",
-        "cervello/onesta-check.mjs": "fa9184fd7581",
-        "cervello/posto-o-contenuto.mjs": "dde8c2b51088",
-        "cervello/puntatori-scollegati.mjs": "b8145a150c3a",
-        "cervello/ricuci-corsie.mjs": "73c27658bb52",
-        "cervello/round6-applica.mjs": "312087a90f1a",
-        "cervello/test-cervello.mjs": "91e9eb7886e4",
-        "cervello/valida-contratti.mjs": "b5e2810d2112"
-      }
-    },
     {
       "quando": "2026-09-06 07:47",
       "casa": "macchina",
@@ -8277,6 +8188,80 @@
       "file": {
         "lib/database.types.ts": "3209bb79009b",
         "lib/products/prontoPerLaVendita.ts": "e1b6ee8ca137"
+      }
+    },
+    {
+      "quando": "2026-12-03 23:28",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/allenatore-vendita.md": "badb3c4b4d1c",
+        ".claude/agents/business-case-negozio.md": "2a6f2f31370b",
+        ".claude/agents/esperto-mestieri.md": "bed7c899eefc",
+        ".claude/agents/gestione-obiezioni.md": "2614e12913a5",
+        ".claude/agents/negoziatore.md": "9b979bc04318",
+        ".claude/agents/passaparola-negozianti.md": "c47e7fd75879",
+        ".claude/agents/prova-sociale.md": "4d582b97af2e",
+        ".claude/agents/psicologo-negoziante.md": "69522b70ad7c",
+        ".claude/agents/vendite.md": "a4e0a123686a"
+      }
+    },
+    {
+      "quando": "2026-12-03 23:28",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/salute/SKILL.md": "7871bd7cc856",
+        ".claude/skills/senior/SKILL.md": "9b47da920d00",
+        ".claude/workflows/auto-radiografia.js": "da2a9def1d92",
+        ".claude/workflows/radiografia-totale.js": "86c89a5b9f60",
+        "cervello/giro.sh": "87bf48888594"
+      }
+    },
+    {
+      "quando": "2026-12-03 23:28",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1197"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "d97272ef8e31",
+        "cervello/cancello-senior.mjs": "07107b454b67",
+        "cervello/cantiere-owner-check.mjs": "402325568a55",
+        "cervello/censimento-guardiani.mjs": "5409d1024208",
+        "cervello/censimento-macchina.mjs": "23e06fc159a5",
+        "cervello/chiusura-loop.mjs": "9e02e53b38e3",
+        "cervello/deferral-agenti.mjs": "04f88bd71148",
+        "cervello/kit-visita-check.mjs": "fd667b950b5b",
+        "cervello/mandato-owner.mjs": "ddc82e16e364",
+        "cervello/mappa-azienda.mjs": "26ff97461df2",
+        "cervello/mappa-macchina.mjs": "1ddda2a15dfc",
+        "cervello/porta-senior.mjs": "c0538fa0293b",
+        "cervello/prompt-senior.mjs": "056748ea59e2",
+        "cervello/quadro.mjs": "4be84d4707be",
+        "cervello/salute.mjs": "bbb9ea070dd9",
+        "cervello/stampo-check.mjs": "57e0c8c528e2",
+        "cervello/stampo-metro.mjs": "236bb1b54ac1",
+        "cervello/turno-senior.mjs": "a451354636cc",
+        "cervello/utilizzo-senior.mjs": "c814233a1607"
       }
     }
   ]

@@ -1,8 +1,16 @@
 ---
 tipo: stato
-aggiornato: 2026-12-02 21:06
+aggiornato: 2026-12-03 23:37
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> ✅ **2026-12-03 23:37 — È nata la squadra che aiuta Nicola con i negozi.**
+>
+> Serve a convincere botteghe e negozi a entrare. Gli otto nuovi lavorano con vendite, che fa da capofila. Ognuno ha un kit da leggere prima di una visita.
+> - **Chi c'è.** Lo psicologo del negoziante, l'esperto dei mestieri, il conto in euro del negozio, le obiezioni, le prove vere, il negoziatore, l'allenatore delle visite e il passaparola fra negozianti.
+> - **Il controllo dei fogli della visita è fermo.** È stato bocciato tre volte: su 33 frasi false nuove ne ha prese 2. Nicola sceglie fra restringi, semplifica o continua.
+> - **Quattro righe del registro si contraddicono.** Una carta chiede a Nicola il sì per riscriverle.
+> - I senior adesso sono 128. Il database qui non l'ho letto, quindi nessun numero nuovo.
 
 > 🩻 **2026-12-02 23:03 — Il ricontrollo del 2/12 ha chiuso 17 difetti del sito: le voci aperte passano da 304 a 287.**
 >
