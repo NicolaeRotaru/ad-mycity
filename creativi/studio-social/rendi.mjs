@@ -10,7 +10,7 @@
 // --prova rende solo 3 fotogrammi per voce (per guardare l'impaginazione in pochi secondi).
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, readdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, readdirSync, renameSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const require = createRequire(import.meta.url);
@@ -43,13 +43,15 @@ function fotoDelGiorno(voce, n) {
   return ids.length ? { id: ids[(n - 1) % ids.length], src: `foto-ai/${ids[(n - 1) % ids.length]}.jpg` } : null;
 }
 
-function testi(v) {
+// usaAi: il pezzo mostra davvero una foto o un video AI. Conta anche la foto presa in prestito dal feed del giorno:
+// 133 storie su 180 non hanno una foto loro e prima finivano con «non serve» pur mostrando una foto AI.
+function testi(v, usaAi = Object.keys(fotoAi(v)).length > 0) {
   const st = v.storia || {};
   const righe = [
     `# ${v.titolo}`, '',
     `- **Quando:** ${v.giorno} alle ${v.ora} · **Formato:** ${v.formato} · **Dove:** ${(v.canali || []).join(', ')}`,
     `- **Pilastro:** ${v.pilastro} · **Obiettivo:** ${v.obiettivo}`,
-    `- **Etichetta AI:** ${existsSync(join(DIR, 'voci', v.id, 'durate.json')) ? 'SÌ: foto e voce fatte con l\'AI. Accendi «Info AI» / «Contenuto generato dall\'AI» e lascia «voce AI» nel testo' : Object.keys(fotoAi(v)).length ? 'SÌ, accendi «Info AI» / «Contenuto generato dall\'AI»' : 'non serve: illustrazioni disegnate, nessuna foto realistica'}`,
+    `- **Etichetta AI:** ${existsSync(join(DIR, 'voci', v.id, 'durate.json')) ? 'SÌ: foto e voce fatte con l\'AI. Accendi «Info AI» / «Contenuto generato dall\'AI» e lascia «voce AI» nel testo' : usaAi ? 'SÌ, accendi «Info AI» / «Contenuto generato dall\'AI»' : 'non serve: illustrazioni disegnate, nessuna foto realistica'}`,
   ];
   if (v.formato === 'storia') {
     righe.push('', '## Storia', `Testo: ${st.testo || ''}`);
@@ -123,7 +125,8 @@ async function video(page, voce, opts, cartella, nome, conMusica) {
     rmSync(base);
   }
   const file = join(cartella, `${nome}.mp4`);
-  const a = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-'];
+  // i fotogrammi arrivano come JPEG (scatta): -c:v mjpeg lo dice a ffmpeg, che dalla 6.1 non lo indovina più dal tubo
+  const a = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-'];
   // l'audio si allunga col silenzio fino alla fine del video: con -shortest un audio più corto di pochi millesimi chiudeva il video
   if (wav) a.push('-i', wav, '-map', '0:v', '-map', '1:a', '-af', 'apad', '-c:a', 'aac', '-b:a', '160k', '-t', durata.toFixed(3));
   a.push('-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-movflags', '+faststart', file);
@@ -157,6 +160,7 @@ async function lavora(page, voce) {
   if (voce.formato === 'reel' && existsSync(dv)) {
     const d = JSON.parse(readFileSync(dv, 'utf8'));
     opts.voce = d.durate; opts.voceFile = d.durate.map((x, k) => (x ? join(DIR, 'voci', voce.id, `${k}.mp3`) : null));
+    opts.voceImpronta = JSON.stringify({ durate: d.durate, testi: d.testi || [] });
   }
   if (voce.formato === 'storia' && !voce.storia?.foto) {
     const n = Number(String(voce.id).match(/storia-(\d)/)?.[1] || 1), r = fotoDelGiorno(voce, n + 1);
@@ -164,7 +168,12 @@ async function lavora(page, voce) {
   }
   const t0 = Date.now();
   if (voce.formato === 'reel') {
+    // L'impronta della voce usata (controlla-premium.mjs la confronta con voci/<id>/durate.json) si scrive solo DOPO un
+    // montaggio vero e riuscito: mai in --prova, mai se il montaggio si rompe. Quella vecchia si archivia prima di montare.
+    const impronta = join(cartella, 'voce-usata.json');
+    if (!PROVA && existsSync(impronta)) renameSync(impronta, join(cartella, 'voce-usata-precedente.json'));
     const r = await video(page, voce, { ...opts, formato: 'reel' }, cartella, 'reel', true);
+    if (r && !PROVA && opts.voceImpronta && existsSync(r.file) && statSync(r.file).mtimeMs >= t0) writeFileSync(impronta, opts.voceImpronta);
     if (r) {
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', r.file, '-an', '-c:v', 'copy', join(cartella, 'reel-senza-musica.mp4')]);
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '1.0', '-i', r.file, '-frames:v', '1', '-q:v', '2', join(cartella, 'copertina.jpg')]);
@@ -180,7 +189,7 @@ async function lavora(page, voce) {
       writeFileSync(join(cartella, nome), await scatta(page, 1350, 'png'));
     }
   }
-  writeFileSync(join(cartella, 'testi.md'), testi(voce));
+  writeFileSync(join(cartella, 'testi.md'), testi(voce, Object.keys(opts.foto).length > 0 || Object.keys(opts.video).length > 0));
   console.log(`✓ ${voce.id} (${voce.formato}) in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 
