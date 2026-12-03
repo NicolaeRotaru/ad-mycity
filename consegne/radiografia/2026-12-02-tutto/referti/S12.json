@@ -1,7 +1,7 @@
 {
   "sessione": "S12",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:51",
+  "aggiornato": "2026-12-03 18:52",
   "finita": false,
   "lotti": [
     {
@@ -11,6 +11,11 @@
     },
     {
       "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
       "esito": "fatto",
       "perche": null
     },
@@ -77,6 +82,37 @@
       "app/api/agente/stato/route.ts",
       "app/api/agente/attivita/route.ts",
       "tests/unit/agenzia/abbonamento-in-contanti.test.ts",
+      "lib/agenzia/analisi.ts",
+      "lib/agenzia/archivio-n8n.ts",
+      "lib/agenzia/bozza-sito-ad.ts",
+      "lib/agenzia/bozze-in-attesa.ts",
+      "lib/agenzia/canale-trovato.ts",
+      "lib/agenzia/canali.ts",
+      "lib/agenzia/cassa-dal-link.ts",
+      "lib/agenzia/cassa-servizi.ts",
+      "lib/agenzia/codice-dal-link.ts",
+      "lib/agenzia/contenuti-servizi.ts",
+      "lib/agenzia/demo-dal-link.ts",
+      "lib/agenzia/dopo-iscrizione.ts",
+      "lib/agenzia/entra-dal-link.ts",
+      "lib/agenzia/etichetta-piano.ts",
+      "lib/agenzia/flusso-n8n.ts",
+      "lib/agenzia/indirizzi-demo.ts",
+      "lib/agenzia/indirizzi-servizi.ts",
+      "lib/agenzia/indizi-del-titolare.ts",
+      "lib/agenzia/lavoro-consegnato/quale-parte.ts",
+      "lib/agenzia/lavoro-consegnato/registro.ts",
+      "lib/agenzia/lavoro-consegnato/siti.ts",
+      "lib/agenzia/lavoro-consegnato/tipi.ts",
+      "lib/agenzia/lavoro-dell-ordine.ts",
+      "lib/agenzia/leggi-preventivo.ts",
+      "lib/agenzia/link-fermo-per-oggi.ts",
+      "lib/agenzia/mese-del-canone.ts",
+      "lib/agenzia/nomi-di-persona.ts",
+      "lib/agenzia/nuova-attivita.ts",
+      "lib/agenzia/nuovo-cliente-n8n.ts",
+      "lib/agenzia/offerta-su-misura.ts",
+      "lib/agenzia/orari-presi.ts",
       "lib/ai/tettoSpesa.ts",
       "lib/ai/decisioneTettoSpesa.ts",
       "lib/ai/run.ts",
@@ -253,20 +289,12 @@
         "righe": "290-380"
       },
       {
-        "file": "lib/agenzia/leggi-preventivo.ts",
-        "righe": "130-165"
-      },
-      {
         "file": "app/preventivo/[codice]/page.tsx",
         "righe": "55-100"
       },
       {
         "file": "lib/agenzia/pezzi-dell-ordine.ts",
         "righe": "90-184"
-      },
-      {
-        "file": "lib/agenzia/lavoro-dell-ordine.ts",
-        "righe": "60-90"
       },
       {
         "file": "components/sdg/OrdiniSdg.tsx",
@@ -287,10 +315,6 @@
       {
         "file": "app/api/agente/clienti/route.ts",
         "righe": "40-71"
-      },
-      {
-        "file": "lib/agenzia/cassa-servizi.ts",
-        "righe": "1-80"
       },
       {
         "file": "lib/agenzia/rapporto.ts",
@@ -327,6 +351,90 @@
       {
         "file": "tests/unit/agenti/aggiungi-attivita.test.ts",
         "righe": "270-300"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "118-185"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "200-250"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "366-385"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "454-456"
+      },
+      {
+        "file": "lib/agenzia/pagamento-servizi.ts",
+        "righe": "16-26"
+      },
+      {
+        "file": "lib/agenzia/scheda-cliente.ts",
+        "righe": "168-173"
+      },
+      {
+        "file": "lib/agenzia/scheda-dopo-abbonamento.ts",
+        "righe": "39-51"
+      },
+      {
+        "file": "lib/agenzia/ordine-sdg.ts",
+        "righe": "345-352"
+      },
+      {
+        "file": "lib/agenzia/sito-finito/leggi.ts",
+        "righe": "85-150"
+      },
+      {
+        "file": "app/api/seller/lavoro-consegnato/route.ts",
+        "righe": "1-22"
+      },
+      {
+        "file": "app/api/agente/aggiungi/route.ts",
+        "righe": "140-200"
+      },
+      {
+        "file": "app/api/agenzia/nuova-attivita/route.ts",
+        "righe": "1-89"
+      },
+      {
+        "file": "app/api/seller/apply/route.ts",
+        "righe": "350-380"
+      },
+      {
+        "file": "app/api/seller/preventivo/route.ts",
+        "righe": "95-112"
+      },
+      {
+        "file": "app/api/admin/abbonamenti-in-contanti/route.ts",
+        "righe": "20-37"
+      },
+      {
+        "file": "app/admin/preventivi/page.tsx",
+        "righe": "95-125"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "480-505"
+      },
+      {
+        "file": "lib/account/archiviazione.ts",
+        "righe": "140-175"
+      },
+      {
+        "file": "migrations/999zj_i_tre_abbonamenti_di_sdg_costano_100_200_300.sql",
+        "righe": "1-42"
+      },
+      {
+        "file": "tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts",
+        "righe": "1-240"
+      },
+      {
+        "file": "tests/unit/agenzia/_supabase-finto.ts",
+        "righe": "1-80"
       },
       {
         "file": "lib/agenzia/sito-finito/leggi.ts",
@@ -377,10 +485,6 @@
         "righe": "40-90"
       },
       {
-        "file": "lib/agenzia/analisi.ts",
-        "righe": "376-384"
-      },
-      {
         "file": "lib/funzioni-al-lancio.ts",
         "righe": "75-80"
       },
@@ -429,6 +533,11 @@
         "esito": "riga 71: le prove restano verdi (minore); righe 72 e 159: 1 failed (prove buone)"
       },
       {
+        "file": "lib/agenzia/flusso-n8n.ts",
+        "comando": "40 mutazioni (una riga di controllo tolta alla volta) su 15 file di lib/agenzia, ognuna con npx vitest related <file> --run",
+        "esito": "27 uccise, 13 sopravvissute. Fra le sopravvissute: il tempo massimo e il controllo dell'errore 500 nelle chiamate a n8n (flusso-n8n, nuovo-cliente-n8n, archivio-n8n), l'analisi ancora in preparazione e l'indirizzo del sito in lavoro-dell-ordine, la riscrittura di store_customization al secondo invio del modulo 12. Il codice di oggi è giusto: manca solo la prova. Il cercatore ne ha scritte 8 che uccidono 8 sopravvissute"
+      },
+      {
         "file": "lib/ai/tettoSpesa.ts",
         "comando": "33 file di prova del tetto di spesa, poi 15 mutazioni su tettoSpesa.ts, decisioneTettoSpesa.ts e run.ts",
         "esito": "base verde 145/145; 12 mutazioni uccise, 3 sopravvissute (resto azzerato durante la scrittura, immagini a 0 token nella stima, restituzione doppia non raggiungibile): sotto la soglia del grave"
@@ -474,6 +583,22 @@
       },
       {
         "cosa": "L03: lib/agenti/rete.ts e inviti.ts sul lato abuso",
+        "perche": "perimetro S04"
+      },
+      {
+        "cosa": "L04: se site_settings.agenzia.abbonamenti nel database vero contiene ancora canoni vecchi (300/600/900): leggiImpostazioniAgenzia li fa vincere sui prezzi del codice (100/200/300)",
+        "perche": "si vede solo leggendo il database vero, chiuso a chiave per la radiografia"
+      },
+      {
+        "cosa": "L04: se il Caffè di Piacenza ha anche una riga in ordini_sdg",
+        "perche": "serve il database vero"
+      },
+      {
+        "cosa": "L04: contenuto dei quattro json del lavoro consegnato oltre agli importi",
+        "perche": "testi di contenuto; la forma la controllano 7 prove sul registro"
+      },
+      {
+        "cosa": "L04: codice-dal-link.ts, entra-dal-link.ts, indizi-del-titolare.ts sotto il profilo abuso e chiavi",
         "perche": "perimetro S04"
       },
       {
@@ -554,7 +679,8 @@
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [
-    "Su Stripe c'è ancora qualche negozio con l'abbonamento venditore da 50 € al mese attivo, nato prima del 31/10? Se sì, archiviare quel negozio lascia correre la carta: fino a circa 6 addebiti, circa 300 €, prima che la cancellazione dei 6 mesi chiuda il cliente su Stripe. Da qui non si può contare: il database e Stripe sono chiusi a chiave per la radiografia."
+    "Su Stripe c'è ancora qualche negozio con l'abbonamento venditore da 50 € al mese attivo, nato prima del 31/10? Se sì, archiviare quel negozio lascia correre la carta: fino a circa 6 addebiti, circa 300 €, prima che la cancellazione dei 6 mesi chiuda il cliente su Stripe. Da qui non si può contare: il database e Stripe sono chiusi a chiave per la radiografia.",
+    "Nel database vero, le impostazioni dell'agenzia (site_settings, voce agenzia.abbonamenti) hanno già i prezzi nuovi 100/200/300? Se ci sono ancora 300/600/900, il codice dà la precedenza a quelli e ogni pagina mostra i prezzi vecchi. La migrazione 999zj li porta a 100/200/300, ma da qui non si vede se è stata applicata."
   ],
   "conto": {
     "agenti": 9,
