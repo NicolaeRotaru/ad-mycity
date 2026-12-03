@@ -1,0 +1,14 @@
+{
+  "name": "studio-social",
+  "private": true,
+  "type": "module",
+  "description": "Motore dei contenuti social di MyCity e SDG: reel, caroselli, post e storie da un calendario JSON.",
+  "dependencies": {
+    "@ai-sdk/gateway": "^4.0.160",
+    "@fontsource/bricolage-grotesque": "^5.1.0",
+    "@fontsource/fraunces": "^5.1.0",
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "ai": "^7.0.187"
+  }
+}

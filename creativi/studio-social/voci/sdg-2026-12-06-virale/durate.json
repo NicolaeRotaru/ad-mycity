@@ -1,0 +1,21 @@
+{
+ "modello": "elevenlabs/eleven-v3",
+ "durate": [
+  3.396,
+  2.194,
+  2.586,
+  3.239,
+  2.769,
+  3.004,
+  3.239
+ ],
+ "testi": [
+  "POV: è domenica, e apri il profilo di un'attività.",
+  "Ultimo post: agosto.",
+  "E ti chiedi: ma sarà ancora aperta?",
+  "Non scrivi, non chiami: vai altrove.",
+  "Ora gira il telefono: e se fosse il tuo?",
+  "Tu lavori. Il post lo prepariamo noi.",
+  "Scrivici DIAGNOSI: ti diciamo da dove partire."
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "modello": "elevenlabs/eleven-v3",
+ "durate": [
+  3.239,
+  3.239,
+  3.709,
+  2.847,
+  3.866,
+  3.004,
+  3.161,
+  4.127
+ ],
+ "testi": [
+  "Una recensione da una stella. Due finali.",
+  "Qualcuno scrive: servizio lento, mai più.",
+  "Finale uno: nessuna risposta. Resta lì.",
+  "Chi legge pensa: qui non importa a nessuno.",
+  "Finale due: rispondi con calma. Inviti a tornare.",
+  "Chi legge pensa: qui qualcuno ascolta.",
+  "Stessa recensione. Il finale lo scrivi tu.",
+  "Quali aspettano risposta? Scrivici DIAGNOSI."
+ ]
+}

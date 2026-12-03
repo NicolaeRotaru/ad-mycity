@@ -2511,6 +2511,26 @@
       "storia": [],
       "caccia": [],
       "esenzioni": []
+    },
+    {
+      "id": "social.ritmo",
+      "nome": "Il ritmo dei social di MyCity e SDG",
+      "valore": "I social di MyCity e di SDG (Nicola, 2/12/2026): ogni giorno, per ogni marchio, 2-3 storie e un contenuto nel feed (reel, carosello o post; i reel sono i preferiti), pubblicati su Instagram, Facebook e TikTok. Nessuna campagna a pagamento: solo crescita organica, il massimo della gente raggiunta a Piacenza. Le foto e i video si fanno con l'AI finché non ci sono quelli veri; buona parte dei contenuti deve avere una foto realistica di sfondo, con l'etichetta AI. Pubblicare resta una firma di Nicola.",
+      "fonte": "Nicola in chat il 2/12/2026, pomeriggio e sera",
+      "aggiornato": "2026-12-02 20:03",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "social.standard-premium",
+      "nome": "Lo standard Premium dei contenuti social",
+      "valore": "Il livello dei contenuti social fatti il 2/12/2026 per MyCity e SDG è lo standard della versione Premium (Nicola, 2/12/2026 verso le 22:10: «l'impegno che hai messo adesso dovrai tenerlo come standard, che sarà la versione premium»). Vuol dire: 1) la foto realistica di sfondo nella maggior parte dei contenuti (foto vere appena ci sono, altrimenti AI con la scritta e l'etichetta); 2) ogni settimana 2 reel eroe pensati per diventare virali, con gancio sotto 1,5 secondi, voce narrante in italiano, musica vera, sottotitoli parola per parola e finale che torna all'inizio, più video AI veri quando c'è il credito; 3) storie con la foto, le scene che spiegano disegnate (pagine vere del sito, prezzi, calendario); 4) un collaudo indipendente prima della consegna (marchio, onestà, zona sicura, gancio); 5) una pagina per guardare e approvare la settimana. Lo strumento è creativi/studio-social. Vale per i social di MyCity e di SDG e per i clienti col Premium; quanto ne prendono Base e Business lo decide Nicola.",
+      "fonte": "Nicola in chat il 2/12/2026 verso le 22:10",
+      "aggiornato": "2026-12-02 22:25",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
     }
   ]
 }
