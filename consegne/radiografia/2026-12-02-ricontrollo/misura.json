@@ -1,0 +1,39 @@
+{
+  "fase": "radiografia del 2/12 (ricontrollo)",
+  "cartella": "consegne/radiografia/2026-12-02-ricontrollo",
+  "data": "2026-12-02 22:59",
+  "profilo": "ricontrollo",
+  "base": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
+  "gruppi": [
+    {
+      "tipo": "ricontrollo",
+      "metodo": "lotti",
+      "ultracode": false,
+      "sessioni": 3,
+      "voci": 175,
+      "lotti": 13,
+      "subagenti": 18,
+      "usd": 49.35,
+      "chiusi": 17,
+      "esiti": {
+        "cambiato": 40,
+        "ancora_vero": 103,
+        "non_verificabile": 15,
+        "non_piu_vero": 17
+      },
+      "difetti": {
+        "bloccante": 0,
+        "grave": 0,
+        "minore": 0
+      }
+    }
+  ],
+  "usd_sessioni": 49.35,
+  "usd_regia": 14.96,
+  "usd_cf": 10.3,
+  "usd_regia_e_cf": 25.26,
+  "usd": 74.61,
+  "preventivo_atteso": 42.64,
+  "nota": "Ricontrollo in tre sessioni, nessuna con ultracode: era previsto su S01 (voci gravi), ma create_session rifiuta il prompt «/effort». Le sessioni costano 49,35 $ secondo i referti (letti prima della chiusura); get_session all'archiviazione dice 56,07 $. Regia 14,96 $ = AD 3,87 + regia prima 6,09 (get_session) + regia seconda 5,00 stimati (1,66 misurati alle 22:57, più il registro). CF 10,3 $ stimati dai token (get_session non dava cost_usd), 3 agenti. 17 chiuse su 175 voci (attese 31), 0 difetti nuovi, 10 falle fra le aperte, 19 voci pubbliche da riservare secondo il CF.",
+  "scritta_in": "cervello/radiografia/misure.json"
+}
