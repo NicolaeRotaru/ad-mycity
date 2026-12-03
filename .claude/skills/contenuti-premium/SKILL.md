@@ -105,6 +105,19 @@ Tutte corrette nel motore il 2/12. Se ne rivedi una, è una regressione: corregg
 - **(3/12) `ffprobe` su un'immagine rotta esce con 0 e larghezza 0** → si guarda il numero, non il codice d'uscita;
 - **(3/12) una skill nuova in `.claude/skills/` sparisce dal commit** se non ha la sua riga `!.claude/skills/<nome>` nel `.gitignore`;
 - **(3/12) le storie senza foto loro prendono la foto del feed del giorno, ma `testi.md` diceva «etichetta AI: non serve»**: 133 storie su 180. Corretto in `rendi.mjs`; il controllo lo ferma.
+- **(3/12 sera, vast.ai) i modelli disegnano volti anche se la descrizione dice «no faces»**: 11 foto su 130 (Qwen-Image) e 4 clip su 16 (Wan 2.2) avevano un volto riconoscibile. Dopo OGNI lotto si guardano tutte le foto e quattro fotogrammi per clip (`provino.py`), e le scartate si spostano in `foto-ai-scartate/` e `video-ai-scartate/` con il motivo nel LEGGIMI (mai cancellare): la scena torna al disegno o alla foto. Le clip si chiedono solo su scene senza persone o con persone lontane e di spalle; le foto con persone vanno descritte «solo mani» o «di spalle, lontano».
+- **(3/12 sera) i post e i caroselli della prova d'impaginazione (`--prova`) sono già file finiti**: montati prima che le foto ci siano, sembrano pronti e restano coi disegni. Dopo le foto si rimontano sempre `--formati carosello,post` (pochi secondi); il controllo li ferma dall'etichetta AI mancante.
+- **(3/12 sera) le foto AI si inventano calendari da muro e quaderni con date e parole**: un calendario sbagliato era già stato bloccante il 2/12. Al collaudo si guardano le scritte dentro le foto, non solo i testi del motore.
+
+### Su vast.ai: tempi e costi misurati il 3/12/2026
+| Cosa | Scheda | Misura |
+|---|---|---|
+| foto Qwen-Image + Lightning 8 passi (il modello va e viene dalla memoria) | RTX 6000 Ada / L40S | ~44-60 s a foto, ~1,4 centesimi a foto download compreso |
+| clip Wan 2.2 TI2V-5B, 81 fotogrammi (3,4 s), 30 passi | RTX PRO 5000 / 6000 Ada | ~187 s a clip |
+| voce Kokoro, una frase | qualsiasi | sotto 1 s |
+| download dei modelli (Qwen 58 GB + Wan 35 GB) | dipende dal proprietario | da 0 a 0,012 $ al GB: fino a 1,1 $ a scheda. **Si sceglie la scheda sul costo totale** (`vast-genera.mjs` lo fa) |
+| settimane 3-4 (130 foto, 8 voci, 16 clip, 4 schede in parallelo) | | ~2,9 $ di lotto + ~1,8 $ di prove: 4,69 $ in tutto, ~2 ore di schede |
+Più veloce: più schede insieme (`--inverti` per le foto dalla fine, `--parte k/n` per dividere le clip, `--riprendi <id>` per agganciarsi a una macchina accesa senza ripagare il download). Ogni scheda paga il suo download: con poche foto conviene una scheda sola. Le foto per le storie si possono togliere (prendono quella del feed del giorno): circa 0,4 $ in meno a settimana doppia.
 
 ### Le regole delle piattaforme
 - Instagram premia gli **invii in DM** e il **tempo di visione**; penalizza filigrane e contenuti non originali (aggiornamento del 30/4/2026). Il reel senza musica (`reel-senza-musica.mp4`) serve per mettere un audio di tendenza dall'app.
