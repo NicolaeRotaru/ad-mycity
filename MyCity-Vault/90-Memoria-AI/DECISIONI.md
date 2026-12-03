@@ -2194,3 +2194,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **La prima onda:** 4 gravi nuovi verificati, nessun bloccante, 77,90 $ contro 63 attesi e 120 di tetto. Bozza ad-mycity#1181.
 - **Aperto:** tre domande a Nicola (rimborso in contanti, documento fiscale delle spese di consegna, canone da 50 euro della sola vetrina).
 - **Colore:** 🟡 spesa sotto firma di Nicola, nessuna scrittura sul sito o sul mondo vero.
+## 2026-12-03 01:20 — Nicola: «crea veloce» la pagina per inserire i prodotti di chi entra «Solo MyCity»
+- **Cosa:** alle 00:05 Nicola ha chiesto una voce nel menu di Admin che apra una pagina per inserire i prodotti dei clienti «Solo MyCity» nella loro vetrina, e prima un modo per sapere quanti prodotti sono e in che giorni e fascia oraria passare. Costruito in mycity#413, ramo `claude/kind-carson-arbxp8`.
+- **Scelte mie, da confermare:** le risposte le dà il titolare nel link del preventivo, sotto l'appuntamento, e sono obbligatorie come l'appuntamento. Quantità in quattro fasce (fino a 20, 21-50, 51-100, più di 100), non un numero preciso: un tocco solo. Giorni da lunedì a sabato, come il calendario. Tre momenti: mattina 9–12, pomeriggio 14–17, sera 17–20. Nicola può correggerle da Admin. Si salvano sul preventivo (migrazione 999zl), non in una tabella nuova.
+- **Il modulo del prodotto:** è quello di Admin che c'era già, aperto col negozio scelto e bloccato; dopo ogni prodotto si svuota per il prossimo.
+- **Collaudo:** fatto da un senior separato. Nessun bloccante, una prova mancante e quattro minori, tutti sistemati prima della PR. Prove: 16.957 su 16.957.
+- **Colore:** 🟡 codice in un ramo con PR. 🔴 la migrazione e l'unione, che restano a Nicola.

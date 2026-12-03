@@ -8,6 +8,7 @@ reparto: tech
 > Formato: AAAA-MM-GG · contesto · cosa ha funzionato o no · numero · lezione · #tag
 
 ## Esiti
+- 2026-12-03 02:08 · Prodotti da inserire per Solo MyCity (mycity#413): costruito in un turno, collaudo separato con 0 bloccanti e 5 minori sistemati · V4 C5 A5 K5 I3 M4 E4 (media 4.29) · atteso funzione pronta con PR e prove verdi → reale PR aperta, 16957/16957 prove, migrazione 999zl da applicare · #solo-mycity #admin
 - 2026-12-02 17:01 · Percorso intero dall'agente al cliente: il titolare entrato dal link non poteva finire (partita IVA mai chiesta, Dati del negozio chiusa in verifica). mycity#408, 2 collaudi, 2 bocciature corrette · V5 C5 A4 K5 I3 M4 E3 (media 4.14) · atteso il titolare in verifica sa cosa manca e lo scrive in una pagina → reale fatto nel codice, da unire; nessun titolare vero l'ha ancora usato · #percorso-negozio
 - 2026-12-02 15:57 · Pulsante «Aggiungi attività» subito sulla pagina dell'agente (mycity#407) · V4 C5 A5 K5 I3 M4 E3 (media 4.14) · atteso pulsante sotto i 10 secondi, analisi dopo la risposta → reale pulsante con la prima scheda (2-6 s); 6 difetti dei collaudi chiusi; tempo vero sul telefono non misurato; prima ho costruito una sezione sbagliata · #agenti #velocita #collaudo
 - 2026-12-01 23:38 · registra --nuovo nel programma dei fatti rimescolava il registro · V5 C5 A5 K5 I2 M4 E4 (media 4.29) · atteso una riga nuova = solo il fatto in coda e la data → reale diff da 548 a 12 righe su una copia del registro vero; nessuna lettura dipendeva dall'ordine; collaudo indipendente PROMOSSA · #regressione #registro
