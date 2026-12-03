@@ -1,8 +1,8 @@
 {
   "sessione": "S06",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 00:57",
-  "finita": false,
+  "aggiornato": "2026-12-03 01:16",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -213,7 +213,9 @@
       "components/NearbyStoresMap.tsx",
       "components/LocationPill.tsx",
       "components/NewsletterForm.tsx",
-      "components/PushNotificationOptIn.tsx"
+      "components/PushNotificationOptIn.tsx",
+      "lib/stripe/webhook/carrello-scaduto.ts",
+      "lib/ordini/che-fine-ha-fatto-la-pagina-di-pagamento.ts"
     ],
     "file_letti_in_parte": [
       {
@@ -251,10 +253,6 @@
       {
         "file": "lib/ordini/annullo-del-cliente.ts",
         "righe": "1-21"
-      },
-      {
-        "file": "lib/stripe/webhook/carrello-scaduto.ts",
-        "righe": "16-95"
       },
       {
         "file": "lib/stripe/webhook/rivendicazione-del-codice.ts",
@@ -715,6 +713,46 @@
       {
         "file": "app/product/[id]/page.tsx",
         "righe": "1480-1500"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "1040-1291"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "600-700"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "826-880"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "78-92"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "60-300"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "440-477"
+      },
+      {
+        "file": "lib/ordini/valida-carrello.ts",
+        "righe": "103-200"
+      },
+      {
+        "file": "lib/ordini/riserve-abbandonate.ts",
+        "righe": "1-290"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "250-300"
+      },
+      {
+        "file": "lib/stripe/webhook/pagamento-senza-ordine.ts",
+        "righe": "280-310"
       }
     ],
     "file_eseguiti": [
@@ -812,6 +850,36 @@
         "file": "components/hooks/useNotificationsCount.ts",
         "comando": "[database locale mycity_s06_l08] psql -d mycity_s06_l08 -c '\\d notifications'",
         "esito": "category NOT NULL default 'order'"
+      },
+      {
+        "file": "migrations/161_quello_che_il_ripasso_del_9_settembre_aveva_riportato_indietro.sql",
+        "comando": "[<scratchpad>/prove/capo/concorrenza.sh] psql -d mycity_s06_capo -f <scratchpad>/prove/capo/seme.sql && <scratchpad>/prove/capo/concorrenza.sh",
+        "esito": "exit 0: reserve_stock(jsonb) regge a partenza simultanea e con incrocio forzato da lock — carta+carta, contanti+contanti, carta+contanti, stessa taglia: 1 pezzo preso, 1 rifiuto OUT_OF_STOCK (409), mai scorta negativa"
+      },
+      {
+        "file": "migrations/961_la_merce_riservata_resta_scritta_finche_l_ordine_non_la_prende.sql",
+        "comando": "[<scratchpad>/prove/capo/concorrenza.sh] <scratchpad>/prove/capo/concorrenza.sh",
+        "esito": "exit 0: il perdente in contanti non lascia riserve né ordini"
+      },
+      {
+        "file": "migrations/215_minori_s04_database.sql",
+        "comando": "[<scratchpad>/prove/capo/concorrenza.sh] <scratchpad>/prove/capo/concorrenza.sh",
+        "esito": "verde: taglie M e L comprate insieme lasciano la scorta del prodotto uguale alla somma delle varianti"
+      },
+      {
+        "file": "app/api/cron/expire-checkouts/route.ts",
+        "comando": "[<scratchpad>/prove/capo/scadenza-contro-pagamento.sh] <scratchpad>/prove/capo/scadenza-contro-pagamento.sh",
+        "esito": "d1 verde (riserva scaduta contro secondo acquisto); d2 ROSSO: 2 ordini su 1 pezzo (S06-001)"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "comando": "[<scratchpad>/prove/capo/scadenza-contro-pagamento.sh] <scratchpad>/prove/capo/scadenza-contro-pagamento.sh",
+        "esito": "exit 1: il COMPLETED senza condizione copre l'EXPIRED del giro (S06-001)"
+      },
+      {
+        "file": "migrations/080_product_variants.sql",
+        "comando": "[<scratchpad>/prove/capo/stallo.sh] <scratchpad>/prove/capo/stallo.sh",
+        "esito": "un minore non scritto (regola dei minori): due carrelli con gli stessi articoli in ordine opposto vanno in stallo, uno legge «non più disponibili», scorte coerenti"
       }
     ],
     "non_guardato": [
@@ -898,22 +966,63 @@
       {
         "cosa": "lib/queries/griglia-prodotti.ts e lib/paginazione.ts",
         "perche": "fuori lotto"
+      },
+      {
+        "cosa": "il percorso vero via PostgREST/supabase-js e la pagina di Stripe nella prova dell'ultimo pezzo",
+        "perche": "niente PostgREST né Stripe in locale: le scritture delle rotte sono riprodotte in psql nello stesso ordine, con le funzioni SQL vere"
+      },
+      {
+        "cosa": "pagamento in corso (3DS) mentre lo stesso cliente apre una seconda cassa",
+        "perche": "dipende da come Stripe risponde alla scadenza di una sessione con pagamento in corso: non si prova senza Stripe"
       }
     ]
   },
-  "difetti": [],
+  "difetti": [
+    {
+      "id": "S06-001",
+      "trovato_da": "capo",
+      "dimensione": "qa-flussi",
+      "titolo": "Se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte",
+      "severita": "grave",
+      "file": "lib/stripe/webhook/ordini.ts:99-120 · lib/stripe/webhook/ordini.ts:250-296 · lib/stripe/webhook/ordini.ts:461-471 · app/api/cron/expire-checkouts/route.ts:74-101 · app/api/cron/expire-checkouts/route.ts:236-269",
+      "descrizione": "Il webhook handleCheckoutCompleted legge lo stato del carrello una sola volta (righe 99-120, trova PENDING). Poi chiede la carta a Stripe (145) e fa i controlli. Crea l'ordine (252) e gli articoli (293) senza rileggere lo stato. Alla fine scrive COMPLETED senza nessuna condizione (461-471: dopo R81 COMPLETED si scrive per ultimo). Il giro expire-checkouts intanto prende i carrelli PENDING scaduti (74-79). Controlla se ci sono ordini con quella sessione (96-101) e non ne trova, perché il webhook non li ha ancora scritti. Rivendica PENDING→EXPIRED (236-241) e chiama restore_stock (264-269). Nessuno dei due blocca l'altro sulla riga del carrello. Il pezzo torna sullo scaffale mentre il suo ordine pagato nasce. Poi COMPLETED copre EXPIRED, così il carrello e la scorta sembrano normali e non parte nessun avviso. La rivendicazione condizionata del giro (già riparata) regge contro il webhook di scadenza. Non regge contro il webhook di pagamento: quello non prende mai il carrello.",
+      "impatto": "Martedì 9/12: un cliente apre il pagamento con carta alle 16:00 per l'ultima torta da 20 € di Pane Quotidiano. Paga alle 17:59:58, la pagina di Stripe scade alle 18:00:00. Il webhook è dentro la chiamata a Stripe quando alle 18:00 parte il giro: il giro rimette la torta a 1 e l'ordine pagato nasce lo stesso. Alle 18:01 un secondo cliente compra la stessa torta in contanti. Risultato: due ordini (uno già pagato 20 €) per una torta sola. Carrello COMPLETED, scaffale 0, nessun allarme. Lo scopre il negoziante quando non trova il secondo pezzo, e deve annullare e rimborsare a mano. Probabilità bassa: serve un pagamento negli ultimi secondi delle 2 ore (o una riconsegna di Stripe) proprio mentre passa il giro, che gira ogni 30 minuti. Il danno però è pieno e silenzioso.",
+      "fix": "Il webhook deve prendere il carrello prima di creare gli ordini, con una scrittura condizionata. Per esempio update pending_checkouts set preso_dal_webhook_at=now() where id=… and status='PENDING' returning id; se non torna niente, rilegge lo stato e va nel ramo EXPIRED/CANCELED (rimborso). Il giro, liberaRiserveAbbandonate e le altre rivendicazioni aggiungono .is('preso_dal_webhook_at', null). I presi da più di X minuti vanno trattati come i pagati a metà (avviso). Come rete in più: il COMPLETED finale con .eq('status','PENDING'); se non passa, avviso agli amministratori «ordine nato su un carrello già rimesso a scaffale: controlla la giacenza». In alternativa, una funzione SQL unica che crea gli ordini con SELECT … FOR UPDATE sul carrello e status='PENDING'.",
+      "causa_radice": "Il carrello ha due padroni che scrivono senza mettersi in fila. Il giro e il webhook di scadenza si rivendicano la riga, il webhook di pagamento no: legge, lavora per secondi (chiamate a Stripe) e chiude con una scrittura senza condizione. È la parte rimasta aperta del difetto chiuso «il giro che scade i carrelli può rimettere in vendita merce già venduta». Lì si è riparato il lato del giro. Spostare COMPLETED in fondo (R81) ha allargato la finestra del lato webhook.",
+      "prova": "S=/tmp/claude-0/-home-user-ad-mycity/1743368f-9c13-5cd8-b58e-bb05de144512/scratchpad; $S/pesante.sh createdb -T mycity_s06_base mycity_s06_capo 2>/dev/null; $S/pesante.sh psql -X -v ON_ERROR_STOP=1 -d mycity_s06_capo -f $S/prove/capo/seme.sql && $S/pesante.sh $S/prove/capo/scadenza-contro-pagamento.sh; echo exit=$?",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit=1, riprodotto due volte. d1 (giro contro secondo acquisto a +0/+0,05/+0,3 s) VERDE: un solo pezzo esce, a +0 il secondo cliente è rifiutato pulito. d2 ROSSO: 'ordini=2 carrello_pending=0 scaffale=0 stato_carrello=COMPLETED · GIRO:SCADUTO_E_RIMESSO_A_SCAFFALE WEBHOOK:STATO=PENDING WEBHOOK:ORDINE_PAGATO_CREATO CLIENTE2:ORDINE_CREATO · 2 ordini su 1 pezzo'. Tre sessioni psql in parallelo, con le stesse scritture nello stesso ordine del webhook, del giro e della cassa in contanti, e con le funzioni SQL vere (restore_stock, reserve_stock con riserva, chiudi_riserva_contanti). Rosso perché né le funzioni né le scritture mettono in fila i due attori sul carrello.",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova su un database suo, rossa come scritta (2 ordini su 1 pezzo); nessuna difesa nel codice o nel database; grave al limite basso (raro, danno pieno e silenzioso); non riparato su main",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
   "scartati": [],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 8,
+    "agenti": 10,
     "permesso_regista": null,
-    "usd": null,
+    "usd": 39.18,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": "in corso"
+    "token_sessione": {
+      "entrata_totale": 13244916,
+      "uscita": 56576,
+      "con_letture_cache": 13301492,
+      "senza_letture_cache": 267390
+    },
+    "token_subagenti": {
+      "entrata_totale": 94834716,
+      "uscita": 399963,
+      "con_letture_cache": 95234679,
+      "senza_letture_cache": 2216299
+    },
+    "nota": "10 subagenti su un tetto di 12: 8 cercatori di lotto, 1 cercatore del capo (due clienti sull'ultimo pezzo, in parallelo vero sul Postgres locale), 1 verificatore. usd = usage.cost_usd di get_session alle 2026-12-03 01:16, prima del push finale."
   }
 }
