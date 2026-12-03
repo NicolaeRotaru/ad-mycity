@@ -42,6 +42,8 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - 18:43: la regia è a 259 mila token, sopra i 250 mila. Costa 5 $ in tutto. Resta fino alla fine dell'onda, verso le 19:30.
   - Le letture dei costi le fa un aiutante. Prima del controllore finale si passa la mano. Detto all'AD.
 - 18:42: S12 era a 34 $ su 72 dopo 22 minuti, sopra la stima. Niente lotti nuovi finché non ne chiude uno.
+- 19:49: L01 di S12c ha portato 6 gravi senza verificatore. S12c voleva verificarli da sé: no, chi trova non conferma.
+  - Budget di S12c da 36 a 48 $ con soldi non usati da S10 e S10b, per 6 verificatori nuovi. Il tetto di 330 $ non cambia.
 
 ## Le scelte dell'AD, che restano
 - Profilo `tutto` e ultracode spento.
