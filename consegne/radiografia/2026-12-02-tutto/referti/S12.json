@@ -1,7 +1,7 @@
 {
   "sessione": "S12",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:40",
+  "aggiornato": "2026-12-03 18:51",
   "finita": false,
   "lotti": [
     {
@@ -11,6 +11,11 @@
     },
     {
       "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L06",
       "esito": "fatto",
       "perche": null
     }
@@ -72,6 +77,34 @@
       "app/api/agente/stato/route.ts",
       "app/api/agente/attivita/route.ts",
       "tests/unit/agenzia/abbonamento-in-contanti.test.ts",
+      "lib/ai/tettoSpesa.ts",
+      "lib/ai/decisioneTettoSpesa.ts",
+      "lib/ai/run.ts",
+      "lib/ai/batch.ts",
+      "lib/ai/catalogBatch.ts",
+      "lib/ai/moderation.ts",
+      "lib/ai/tetti-testo.ts",
+      "lib/ai/tetti-bozza.ts",
+      "lib/ai/regole-copilot.ts",
+      "lib/ai/regolaCopilot.ts",
+      "lib/ai/schedaSicura.ts",
+      "lib/ai/statoLavoroCatalogo.ts",
+      "lib/ai/taglia-alla-frase.ts",
+      "lib/ai/esitoCopilot.ts",
+      "lib/ai/patchSchema.ts",
+      "lib/agenzia/sito-finito/indirizzo.ts",
+      "lib/agenzia/sito-finito/dominio.ts",
+      "lib/agenzia/sito-finito/indirizzo-vercel.ts",
+      "lib/agenzia/sito-finito/portiere.ts",
+      "lib/agenzia/sito-finito/risposta.ts",
+      "lib/agenzia/sito-pagespeed.ts",
+      "lib/agenzia/solo-mycity.ts",
+      "lib/agenzia/visita.ts",
+      "lib/agenzia/tipi-attivita.ts",
+      "lib/agenzia/visita-sdg.ts",
+      "lib/analytics/chiave-checkout.ts",
+      "lib/analytics/ambiente.ts",
+      "lib/analytics/errore-registrato.ts",
       "vitest.config.ts"
     ],
     "file_letti_in_parte": [
@@ -114,10 +147,6 @@
       {
         "file": "components/SupportChatModal.tsx",
         "righe": "60-160"
-      },
-      {
-        "file": "lib/ai/run.ts",
-        "righe": "340-680"
       },
       {
         "file": "lib/ai/productContext.ts",
@@ -298,6 +327,74 @@
       {
         "file": "tests/unit/agenti/aggiungi-attivita.test.ts",
         "righe": "270-300"
+      },
+      {
+        "file": "lib/agenzia/sito-finito/leggi.ts",
+        "righe": "40-191"
+      },
+      {
+        "file": "lib/agenzia/sito-finito/costruisci.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": "lib/agenzia/sito-finito/costruisci.ts",
+        "righe": "142-148"
+      },
+      {
+        "file": "lib/agenzia/sito-finito/costruisci.ts",
+        "righe": "486-552"
+      },
+      {
+        "file": "lib/ai/productContext.ts",
+        "righe": "79-133"
+      },
+      {
+        "file": "lib/altezza-banner.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/start/route.ts",
+        "righe": "95-300"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/status/route.ts",
+        "righe": "170-230"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/apply/route.ts",
+        "righe": "195-235"
+      },
+      {
+        "file": "app/api/ai/description/route.ts",
+        "righe": "141-157"
+      },
+      {
+        "file": "app/api/health/route.ts",
+        "righe": "130-150"
+      },
+      {
+        "file": "lib/supabase/server.ts",
+        "righe": "40-90"
+      },
+      {
+        "file": "lib/agenzia/analisi.ts",
+        "righe": "376-384"
+      },
+      {
+        "file": "lib/funzioni-al-lancio.ts",
+        "righe": "75-80"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "446-450"
+      },
+      {
+        "file": "tests/unit/riparazione-r02-tetto-spesa.test.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "tests/unit/riparazione-r04-modello-ritirato.test.ts",
+        "righe": "1-80"
       }
     ],
     "file_eseguiti": [
@@ -330,6 +427,16 @@
         "file": "lib/agenzia/abbonamento-contanti.ts",
         "comando": "mutazioni nel worktree (righe 71, 72, 159), poi npx vitest run sulle 4 prove del modulo",
         "esito": "riga 71: le prove restano verdi (minore); righe 72 e 159: 1 failed (prove buone)"
+      },
+      {
+        "file": "lib/ai/tettoSpesa.ts",
+        "comando": "33 file di prova del tetto di spesa, poi 15 mutazioni su tettoSpesa.ts, decisioneTettoSpesa.ts e run.ts",
+        "esito": "base verde 145/145; 12 mutazioni uccise, 3 sopravvissute (resto azzerato durante la scrittura, immagini a 0 token nella stima, restituzione doppia non raggiungibile): sotto la soglia del grave"
+      },
+      {
+        "file": "lib/ai/catalogBatch.ts",
+        "comando": "51 prove del lotto, poi 4 mutazioni su catalogBatch.ts e batch.ts",
+        "esito": "3 uccise, 1 sopravvissuta (verdetto di conformità mancante preso come «a posto»); il cercatore ha scritto una prova che la uccide"
       }
     ],
     "non_guardato": [
@@ -368,6 +475,26 @@
       {
         "cosa": "L03: lib/agenti/rete.ts e inviti.ts sul lato abuso",
         "perche": "perimetro S04"
+      },
+      {
+        "cosa": "L06: lib/agenzia/sito-finito/costruisci.ts righe 150-480 (HTML e stile delle sezioni)",
+        "perche": "scrittura dell'HTML: perimetro S04"
+      },
+      {
+        "cosa": "L06: lib/ai/productContext.ts e lib/ai/recinto.ts per intero",
+        "perche": "prompt e recinto del testo di terzi: perimetro S04"
+      },
+      {
+        "cosa": "L06: lib/analytics/events.ts nel dettaglio",
+        "perche": "privacy e analytics non sono le lenti di S12"
+      },
+      {
+        "cosa": "L06: lib/agenzia/sito-finito/disegni.ts, non-trovato.ts, standard.ts",
+        "perche": "dati statici e disegni, nessun percorso di soldi o di AI"
+      },
+      {
+        "cosa": "L06: typecheck di tutto il progetto",
+        "perche": "prova pesante; nei file del lotto non ci sono any, @ts-ignore né eslint-disable"
       }
     ]
   },
@@ -431,7 +558,7 @@
   ],
   "conto": {
     "agenti": 9,
-    "permesso_regista": null,
+    "permesso_regista": "regista quinta session_015BmpnVbGtzW4tuu7h8Wf56, 3/12 18:38: fino a 20 subagenti, dentro il budget di 72 $",
     "usd": null,
     "usd_perche": "in corso: il costo si scrive a fine sessione",
     "token_sessione": {},
