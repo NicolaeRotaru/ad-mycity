@@ -10,18 +10,21 @@
 //
 // Le regole (ognuna ha un codice, che compare nelle righe rosse):
 //   foto         almeno metà dei pezzi di ogni marchio con foto realistica o video (file in foto-ai/ o video-ai/)
-//   reel-eroe    almeno 2 reel eroe con voce (voci/<id>/durate.json completo) ogni 7 giorni e per marchio
+//   reel-eroe    almeno 2 reel eroe con voce ogni settimana del calendario e per marchio (1 se l'ultima ha meno di 4 giorni);
+//                voci/<id>/durate.json allineato alle scene parlate (durate per indice, stesso testo); reel.mp4 più nuovo della voce
 //   feed         ogni giorno e per marchio almeno un reel, carosello o post
-//   storie       ogni giorno e per marchio almeno 2 storie; ogni storia con storia.mp4 e storia.jpg
+//   storie       ogni giorno e per marchio almeno 2 storie; ogni storia con storia.mp4 (che si apre) e storia.jpg
 //   reel-file    ogni reel con reel.mp4 e copertina.jpg, lungo fra 9 e 30 secondi
 //   audio        il reel a −14 LUFS (±1,5)
-//   slide        caroselli e post con le loro immagini
+//   slide        caroselli e post con le loro immagini, e nessuna immagine in più rimasta da un montaggio vecchio
 //   testi        ogni pezzo con testi.md
 //   etichetta-ai testi.md dice «SÌ» all'etichetta AI quando il pezzo usa foto, video o voce AI
-//   segnaposti   nessun «[DA VALIDARE]» né «{{» nei testi a schermo e in testi.md
-//   onesta-sdg   nei testi di SDG mai «AI» né «intelligenza artificiale»
-//   collaudo     un file di collaudo (frontmatter tipo: collaudo, da:, a:) che copre ogni settimana e ogni marchio
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+//   segnaposti   nessun «[DA VALIDARE]» (anche minuscolo) né «{{» nei testi a schermo e in testi.md
+//   onesta-sdg   nei testi di SDG mai «AI», «IA» né «intelligenza artificiale» (in maiuscolo: «ai clienti» va bene)
+//   collaudo     ogni giorno dentro un file di collaudo del marchio (frontmatter tipo: collaudo, da:, a:, marchi:, esito:),
+//                con un esito che non dice «da correggere», «bocciato» o «fermo»
+// --elenco <file> scrive i pezzi controllati (marchio/giorno/id): pacchetto.sh impacchetta solo quelli.
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -31,6 +34,7 @@ const argv = process.argv.slice(2);
 const tutti = (k) => argv.flatMap((a, i) => (a === `--${k}` && argv[i + 1] ? [argv[i + 1]] : []));
 const arg = (k, d) => tutti(k)[0] ?? d;
 const JSON_OUT = argv.includes('--json');
+const ELENCO = arg('elenco', null); // file dove scrivere i pezzi controllati (marchio/giorno/id), uno per riga: pacchetto.sh impacchetta solo quelli
 
 const CALENDARI = tutti('calendario');
 const DA = arg('da'), A = arg('a');
@@ -53,14 +57,15 @@ const TUTTE = CALENDARI.flatMap((f) => {
 });
 const voci = TUTTE.filter((v) => v.giorno >= DA && v.giorno <= A && v.stato !== 'bozza' && v.stato !== 'scartato');
 if (!voci.length) { console.error(`Nessun pezzo fra ${DA} e ${A}: niente da controllare.`); process.exit(2); }
-const marchi = [...new Set(voci.map((v) => v.marchio))].sort();
+// I marchi si prendono da TUTTO il calendario, non dai pezzi rimasti nell'intervallo: un marchio messo tutto in bozza
+// deve dare rosso (giorni senza pezzi), non sparire dal controllo mentre i suoi file restano in output/.
+const marchi = [...new Set(TUTTE.map((v) => v.marchio).filter(Boolean))].sort();
+const attivo = (v) => v.stato !== 'bozza' && v.stato !== 'scartato';
 
 const giorni = [];
 for (let d = new Date(`${DA}T12:00:00Z`); d <= new Date(`${A}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 1)) giorni.push(d.toISOString().split('T')[0]);
-const settimane = [];
-for (let i = 0; i < giorni.length; i += 7) settimane.push(giorni.slice(i, i + 7));
 
-const SEGNAPOSTO = /\[DA VALIDARE[^\]]*\]|\{\{[^}]*\}?\}?/;
+const SEGNAPOSTO = /\[DA VALIDARE[^\]]*\]|\{\{[^}]*\}?\}?/i;
 const cartella = (v) => join(USCITE, v.marchio, v.giorno, v.id);
 const c = (v, f) => join(cartella(v), f);
 
@@ -76,18 +81,29 @@ function haFoto(v) {
   }
   return false;
 }
-function haVoce(v) {
-  const n = (v.scene || []).filter((s) => s.voce).length;
+// rendi.mjs legge durate[k] come la voce della scena k (null = scena muta): il file deve avere una durata > 0 per
+// ogni scena parlata, nessuna per le mute, e (se c'è) lo stesso testo della scena. Altrimenti le frasi slittano.
+function haVoce(v, dire = false) {
+  const scene = v.scene || [];
+  if (!scene.some((s) => s.voce)) return false;
   const f = join(STUDIO, 'voci', v.id, 'durate.json');
-  if (!n || !existsSync(f)) return false;
-  try {
-    const d = JSON.parse(readFileSync(f, 'utf8')).durate || [];
-    return d.filter((x) => Number(x) > 0).length >= n;
-  } catch (e) {
+  if (!existsSync(f)) return false;
+  let d;
+  try { d = JSON.parse(readFileSync(f, 'utf8')); } catch (e) {
     // un file delle voci rotto non è «nessuna voce» detto in silenzio: lo si dice, una volta
     if (!rotti.has(v.id)) { rotti.add(v.id); rosso('reel-eroe', v.id, `voci/${v.id}/durate.json illeggibile: ${e.message}`); }
     return false;
   }
+  const dur = d.durate || [], testi = d.testi || [];
+  const norm = (x) => String(x || '').replace(/\s+/g, ' ').trim();
+  const guasto = scene.map((s, k) => {
+    if (s.voce && !(Number(dur[k]) > 0)) return `la scena ${k + 1} è parlata ma non ha durata`;
+    if (!s.voce && Number(dur[k]) > 0) return `la scena ${k + 1} è muta ma ha una voce: le frasi sono slittate`;
+    if (s.voce && testi.length && norm(testi[k]) !== norm(s.voce)) return `la scena ${k + 1} dice «${s.voce}» ma la voce registrata dice «${testi[k] ?? ''}»: rifai la voce`;
+    return null;
+  }).find(Boolean) || (dur.length > scene.length ? `durate.json ha ${dur.length} voci per ${scene.length} scene` : null);
+  if (guasto) { if (dire && !rotti.has(v.id)) { rotti.add(v.id); rosso('reel-eroe', v.id, guasto); } return false; }
+  return true;
 }
 const rotti = new Set();
 
@@ -98,11 +114,29 @@ for (const m of marchi) {
   if (conFoto * 2 < vm.length) rosso('foto', m, `${conFoto} pezzi su ${vm.length} con foto realistica o video: ne servono almeno ${Math.ceil(vm.length / 2)}`);
 }
 
-// ── 2. reel eroe con voce, 2 ogni 7 giorni (in proporzione per l'ultimo tratto corto) ──────────
-for (const m of marchi) for (const s of settimane) {
-  const richiesti = Math.round((2 * s.length) / 7);
-  const eroi = voci.filter((v) => v.marchio === m && v.formato === 'reel' && s.includes(v.giorno) && haVoce(v));
-  if (eroi.length < richiesti) rosso('reel-eroe', `${m} ${s[0]}…${s.at(-1)}`, `${eroi.length} reel eroe con voce: ne servono ${richiesti} (voci/<id>/durate.json con una durata per ogni scena parlata)`);
+// ── 2. reel eroe con voce, 2 ogni 7 giorni ─────────────────────────────────────────────────────
+// Le settimane sono quelle del calendario del marchio (dal suo primo giorno), non dell'intervallo chiesto: così
+// controllare un giorno solo guarda la sua settimana intera, e un reel senza voce non passa a fette.
+for (const m of marchi) {
+  const tutteM = TUTTE.filter((v) => v.marchio === m && attivo(v)).map((v) => v.giorno).sort();
+  if (!tutteM.length) continue;
+  const inizio = new Date(`${tutteM[0]}T12:00:00Z`), fine = tutteM.at(-1);
+  const blocchi = new Map();
+  for (const g of giorni) {
+    const n = Math.floor((new Date(`${g}T12:00:00Z`) - inizio) / 864e5 / 7);
+    if (n < 0 || g > fine) continue;
+    if (!blocchi.has(n)) {
+      const b = [];
+      for (let k = 0; k < 7; k++) { const d = new Date(inizio); d.setUTCDate(d.getUTCDate() + n * 7 + k); const x = d.toISOString().split('T')[0]; if (x <= fine) b.push(x); }
+      blocchi.set(n, b);
+    }
+  }
+  for (const s of blocchi.values()) {
+    const richiesti = s.length >= 4 ? 2 : 1;
+    const reel = TUTTE.filter((v) => v.marchio === m && v.formato === 'reel' && attivo(v) && s.includes(v.giorno));
+    const eroi = reel.filter((v) => haVoce(v, true));
+    if (eroi.length < richiesti) rosso('reel-eroe', `${m} ${s[0]}…${s.at(-1)}`, `${eroi.length} reel eroe con voce nella settimana del calendario: ne servono ${richiesti} (voci/<id>/durate.json allineato alle scene parlate)`);
+  }
 }
 
 // ── 3. ritmo: un pezzo del feed e almeno 2 storie al giorno ────────────────────────────────────
@@ -136,7 +170,7 @@ for (const v of voci) {
   const seg = aSchermo.join('\n').match(SEGNAPOSTO);
   if (seg) rosso('segnaposti', chi, `segnaposto nel calendario: «${seg[0]}»`);
   if (v.marchio === 'sdg') {
-    const ai = aSchermo.join('\n').match(/\bAI\b|\bA\.I\.|intelligenza artificiale/i);
+    const ai = aSchermo.join('\n').match(/\bAI\b|\bA\.I\.|\bIA\b|\bI\.A\.|[Ii]ntelligenza [Aa]rtificiale/); // maiuscole: «ai clienti» è una preposizione
     if (ai) rosso('onesta-sdg', chi, `per SDG non si dice «${ai[0]}»: si dice «la tua attività»`);
   }
   if (!existsSync(cartella(v))) { rosso('testi', chi, `manca la cartella delle uscite (${v.marchio}/${v.giorno}/${v.id}): il pezzo non è stato reso`); continue; }
@@ -144,6 +178,8 @@ for (const v of voci) {
     for (const f of ['reel.mp4', 'copertina.jpg']) if (!existsSync(c(v, f))) rosso('reel-file', chi, `manca ${f}`);
     if (existsSync(c(v, 'reel.mp4'))) {
       const d = sonda(c(v, 'reel.mp4'), durata);
+      const dv = join(STUDIO, 'voci', v.id, 'durate.json');
+      if (existsSync(dv) && statSync(c(v, 'reel.mp4')).mtimeMs < statSync(dv).mtimeMs) rosso('reel-eroe', chi, 'reel.mp4 è più vecchio della voce: è stato montato prima, quindi la voce non c\'è. Rimonta il reel');
       if (!(d >= 9 && d <= 30)) rosso('reel-file', chi, `il reel dura ${d == null ? '?' : d.toFixed(1)} s: deve stare fra 9 e 30`);
       if (!haAudio(c(v, 'reel.mp4'))) rosso('audio', chi, 'il reel non ha audio');
       else {
@@ -153,11 +189,16 @@ for (const v of voci) {
     }
   } else if (v.formato === 'storia') {
     for (const f of ['storia.mp4', 'storia.jpg']) if (!existsSync(c(v, f))) rosso('storie', chi, `manca ${f}`);
+    if (existsSync(c(v, 'storia.mp4')) && !(sonda(c(v, 'storia.mp4'), durata) > 0)) rosso('storie', chi, 'storia.mp4 non si apre: rimontala (il pacchetto si fermerebbe a metà)');
   } else {
     const n = (v.slide || []).length || 1;
     const nomi = v.formato === 'post' && n === 1 ? ['post.png'] : Array.from({ length: n }, (_, k) => `slide-${String(k + 1).padStart(2, '0')}.png`);
     const mancano = nomi.filter((f) => !existsSync(c(v, f)));
     if (mancano.length) rosso('slide', chi, `mancano ${mancano.join(', ')}`);
+    const rotte = nomi.filter((f) => existsSync(c(v, f)) && !sonda(c(v, f), (x) => execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width', '-of', 'csv=p=0', x], { encoding: 'utf8' }).trim().split('\n').some((w) => Number(w) > 0)));
+    if (rotte.length) rosso('slide', chi, `immagini che non si aprono: ${rotte.join(', ')}`);
+    const inPiu = readdirSync(cartella(v)).filter((f) => /^(slide-\d+|post)\.png$/.test(f) && !nomi.includes(f));
+    if (inPiu.length) rosso('slide', chi, `immagini in più rimaste da un montaggio vecchio: ${inPiu.join(', ')} (archiviale fuori da output/)`);
   }
   // testi.md ed etichetta AI
   const t = existsSync(c(v, 'testi.md')) ? readFileSync(c(v, 'testi.md'), 'utf8') : null;
@@ -175,7 +216,7 @@ for (const v of voci) {
 
 // ── 5. il collaudo indipendente della settimana ────────────────────────────────────────────────
 function frontmatter(testo) {
-  const m = testo.match(/^---\n([\s\S]*?)\n---/);
+  const m = testo.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---/);
   if (!m) return {};
   return Object.fromEntries(m[1].split('\n').map((r) => r.match(/^([\w-]+):\s*(.*)$/)).filter(Boolean).map((x) => [x[1], x[2].trim()]));
 }
@@ -191,14 +232,24 @@ const collaudi = [];
     }
   }
 })(COLLAUDI, 0);
-for (const m of marchi) for (const s of settimane) {
-  const copre = collaudi.filter((k) => k.da <= s.at(-1) && k.a >= s[0] && (!k.marchi || k.marchi.split(/[,\s]+/).includes(m)));
-  if (!copre.length) rosso('collaudo', `${m} ${s[0]}…${s.at(-1)}`, `nessun collaudo indipendente in ${COLLAUDI} (frontmatter tipo: collaudo, da:, a:, marchi:)`);
-  for (const k of copre) if (/da correggere|bocciat|fermo/i.test(k.esito || '')) avvisi.push(`${m} ${s[0]}…${s.at(-1)}: il collaudo ${k.file.split('/').pop()} dice «${k.esito}». Se le correzioni sono fatte, scrivilo nell'esito.`);
+const marchiDi = (k) => (k.marchi ? k.marchi.toLowerCase().replace(/[[\]"']/g, '').split(/[,\s]+/).filter(Boolean) : null);
+const NEGATIVO = /da correggere|bocciat|ferm|rosso|da rifare/i;
+for (const m of marchi) {
+  // ogni giorno dev'essere dentro un collaudo del marchio, e quel collaudo non può dire «da correggere»
+  const scoperti = [], negativi = new Map();
+  for (const g of giorni) {
+    if (!voci.some((v) => v.marchio === m && v.giorno === g)) continue;
+    const copre = collaudi.filter((k) => k.da <= g && k.a >= g && (!marchiDi(k) || marchiDi(k).includes(m)));
+    if (!copre.length) scoperti.push(g);
+    else if (copre.every((k) => !k.esito || NEGATIVO.test(k.esito))) for (const k of copre) negativi.set(k.file, k.esito || '(nessun esito)');
+  }
+  if (scoperti.length) rosso('collaudo', m, `${scoperti.length} giorni senza collaudo indipendente (${scoperti[0]}…${scoperti.at(-1)}): serve un file collaudo*.md in ${COLLAUDI} con frontmatter tipo: collaudo, da:, a:, marchi:, esito:`);
+  for (const [f, e] of negativi) rosso('collaudo', m, `il collaudo ${f.split('/').pop()} dice «${e}»: a correzioni fatte scrivi nell'esito «corretto» (o fai un collaudo nuovo)`);
 }
 
 // ── il referto ─────────────────────────────────────────────────────────────────────────────────
 const conFoto = voci.filter(haFoto).length;
+if (ELENCO) writeFileSync(ELENCO, voci.map((v) => `${v.marchio}/${v.giorno}/${v.id}`).join('\n') + '\n');
 const referto = { da: DA, a: A, pezzi: voci.length, con_foto: conFoto, marchi, verde: rossi.length === 0, rossi, avvisi };
 if (JSON_OUT) console.log(JSON.stringify(referto, null, 1));
 else {

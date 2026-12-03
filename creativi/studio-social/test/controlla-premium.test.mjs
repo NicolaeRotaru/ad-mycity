@@ -3,7 +3,7 @@
 // Uso: node --test creativi/studio-social/test/   (servono ffmpeg e ffprobe, per i due reel finti)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, copyFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, copyFileSync, readFileSync, existsSync, utimesSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -22,6 +22,8 @@ function video(nome, secondi, filtro) {
     '-f', 'lavfi', '-i', `anoisesrc=d=${secondi}:c=pink:a=0.3`, '-af', filtro, '-ar', '48000', '-c:v', 'libx264', '-c:a', 'aac', '-shortest', f]);
   VIDEO[nome] = f;
 }
+const PNG = join(BASE, 'slide.png');
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=white:s=108x135', '-frames:v', '1', PNG]);
 video('giusto', 12, 'loudnorm=I=-14:TP=-1.5:LRA=11');
 video('piano', 12, 'volume=-40dB');
 video('corto', 5, 'loudnorm=I=-14:TP=-1.5:LRA=11');
@@ -64,9 +66,9 @@ function settimana(marchio = 'mycity', ritocca = {}) {
     if (scene.length) { mkdirSync(join(dir, 'voci', v.id), { recursive: true }); writeFileSync(join(dir, 'voci', v.id, 'durate.json'), JSON.stringify({ durate: scene.map(() => 2.5) })); }
     const c = join(out, v.marchio, v.giorno, v.id); mkdirSync(c, { recursive: true });
     if (v.formato === 'reel') { copyFileSync(VIDEO.giusto, join(c, 'reel.mp4')); writeFileSync(join(c, 'copertina.jpg'), 'jpg'); }
-    else if (v.formato === 'storia') { writeFileSync(join(c, 'storia.mp4'), 'mp4'); writeFileSync(join(c, 'storia.jpg'), 'jpg'); }
-    else if (v.formato === 'post') writeFileSync(join(c, 'post.png'), 'png');
-    else v.slide.forEach((_, k) => writeFileSync(join(c, `slide-0${k + 1}.png`), 'png'));
+    else if (v.formato === 'storia') { copyFileSync(VIDEO.corto, join(c, 'storia.mp4')); writeFileSync(join(c, 'storia.jpg'), 'jpg'); }
+    else if (v.formato === 'post') copyFileSync(PNG, join(c, 'post.png'));
+    else v.slide.forEach((_, k) => copyFileSync(PNG, join(c, `slide-0${k + 1}.png`)));
     writeFileSync(join(c, 'testi.md'), `# ${v.titolo || v.id}\n\n- **Etichetta AI:** SÌ, accendi «Info AI»\n`);
   }
   writeFileSync(join(coll, 'collaudo-settimana-1.md'), `---\ntipo: collaudo\nda: 2026-12-03\na: 2026-12-09\nmarchi: ${marchio}\nesito: via libera\n---\n\n# Collaudo\n`);
@@ -122,6 +124,10 @@ test('rosso se manca la copertina del reel', () => rossoSu(settimana('mycity', {
 
 test('rosso se una storia non è stata resa', () => rossoSu(settimana('mycity', {
   file: (_, out) => rmSync(join(out, 'mycity', '2026-12-05', 'mycity-2026-12-05-storia-2', 'storia.mp4')),
+}), 'storie'));
+
+test('rosso se storia.mp4 è rotto', () => rossoSu(settimana('mycity', {
+  file: (_, out) => writeFileSync(join(out, 'mycity', '2026-12-05', 'mycity-2026-12-05-storia-1', 'storia.mp4'), 'non è un video'),
 }), 'storie'));
 
 test('rosso con una sola storia in un giorno', () => rossoSu(settimana('mycity', {
@@ -184,12 +190,91 @@ test('rosso se il collaudo è di un altro marchio', () => rossoSu(settimana('myc
   file: (_, __, coll) => writeFileSync(join(coll, 'collaudo-settimana-1.md'), '---\ntipo: collaudo\nda: 2026-12-03\na: 2026-12-09\nmarchi: sdg\n---\n'),
 }), 'collaudo'));
 
-test('un collaudo «da correggere» lascia un avviso, non un rosso', () => {
+test('rosso se il collaudo dice «da correggere»', () => rossoSu(settimana('mycity', {
+  file: (_, __, coll) => writeFileSync(join(coll, 'collaudo-settimana-1.md'), '---\ntipo: collaudo\nda: 2026-12-03\na: 2026-12-09\nesito: da correggere prima di accodare\n---\n'),
+}), 'collaudo'));
+
+test('verde se il collaudo, a correzioni fatte, dice «corretto» (anche con fine riga Windows e marchi in maiuscolo)', () => {
   const r = controlla(settimana('mycity', {
-    file: (_, __, coll) => writeFileSync(join(coll, 'collaudo-settimana-1.md'), '---\ntipo: collaudo\nda: 2026-12-03\na: 2026-12-09\nesito: da correggere prima di accodare\n---\n'),
+    file: (_, __, coll) => writeFileSync(join(coll, 'collaudo-settimana-1.md'), '---\r\ntipo: collaudo\r\nda: 2026-12-03\r\na: 2026-12-09\r\nmarchi: [MyCity, SDG]\r\nesito: corretto\r\n---\r\n'),
   }));
-  assert.equal(r.codice, 0);
-  assert.equal(r.referto.avvisi.length, 1);
+  assert.equal(r.codice, 0, JSON.stringify(r.referto?.rossi));
+});
+
+test('rosso se il collaudo copre solo una parte dei giorni', () => rossoSu(settimana('mycity', {
+  file: (_, __, coll) => writeFileSync(join(coll, 'collaudo-settimana-1.md'), '---\ntipo: collaudo\nda: 2026-12-09\na: 2026-12-09\nesito: via libera\n---\n'),
+}), 'collaudo'));
+
+test('rosso se un marchio del calendario è tutto in bozza nell\'intervallo', () => {
+  const caso = settimana('mycity');
+  const voci = JSON.parse(readFileSync(caso.cal, 'utf8'));
+  const sdg = calendario('sdg').map((v) => ({ ...v, stato: 'bozza' }));
+  writeFileSync(caso.cal, JSON.stringify([...voci, ...sdg]));
+  const r = controlla(caso);
+  assert.equal(r.codice, 1);
+  assert.ok(r.referto.rossi.some((x) => x.chi.startsWith('sdg')), JSON.stringify(regole(r)));
+});
+
+test('un giorno solo guarda la settimana intera: un reel eroe senza voce non passa a fette', () => {
+  const caso = settimana('mycity', { file: (dir) => rmSync(join(dir, 'voci', 'mycity-2026-12-06-virale'), { recursive: true }) });
+  for (const g of GIORNI) {
+    const r = spawnSync('node', [CONTROLLO, '--calendario', caso.cal, '--da', g, '--a', g, '--studio', caso.dir, '--collaudi', 'collaudi', '--json'], { encoding: 'utf8' });
+    assert.equal(r.status, 1, `il ${g} è uscito verde`);
+    assert.ok(JSON.parse(r.stdout).rossi.some((x) => x.regola === 'reel-eroe'));
+  }
+});
+
+test('rosso se la voce registrata dice un\'altra frase della scena', () => rossoSu(settimana('mycity', {
+  file: (dir) => writeFileSync(join(dir, 'voci', 'mycity-2026-12-03-virale', 'durate.json'), JSON.stringify({ durate: [2.5, 2.5], testi: ['C\'era un negozio.', 'Frase vecchia.'] })),
+}), 'reel-eroe'));
+
+test('rosso se una scena muta in testa fa slittare le voci', () => rossoSu(settimana('mycity', {
+  calendario: (v) => { v.find((x) => x.id === 'mycity-2026-12-03-virale').scene.unshift({ testo: 'Apertura muta', foto: 'mycity-2026-12-03-a' }); },
+}), 'reel-eroe'));
+
+test('rosso se il reel è stato montato prima della voce', () => rossoSu(settimana('mycity', {
+  file: (dir, out) => {
+    const r = join(out, 'mycity', '2026-12-03', 'mycity-2026-12-03-virale', 'reel.mp4');
+    utimesSync(r, new Date('2026-12-01T10:00:00Z'), new Date('2026-12-01T10:00:00Z'));
+  },
+}), 'reel-eroe'));
+
+test('rosso con [da validare] minuscolo', () => rossoSu(settimana('mycity', {
+  calendario: (v) => { v.find((x) => x.formato === 'post').didascalia = 'Ecco il pane [da validare]'; },
+}), 'segnaposti'));
+
+test('SDG: «ai clienti» è una preposizione e resta verde, «IA» è rosso', () => {
+  const ok = controlla(settimana('sdg', { calendario: (v) => { v.find((x) => x.formato === 'post').slide[0].testo = 'Rispondi ai clienti e ai messaggi'; } }));
+  assert.equal(ok.codice, 0, JSON.stringify(ok.referto?.rossi));
+  rossoSu(settimana('sdg', { calendario: (v) => { v.find((x) => x.formato === 'post').didascalia = 'Fatto con l\'IA'; } }), 'onesta-sdg');
+});
+
+test('rosso se una slide non si apre', () => rossoSu(settimana('mycity', {
+  file: (_, out) => writeFileSync(join(out, 'mycity', '2026-12-04', 'mycity-2026-12-04-feed', 'slide-01.png'), 'png finto'),
+}), 'slide'));
+
+test('rosso se una slide in più è rimasta da un montaggio vecchio', () => rossoSu(settimana('mycity', {
+  file: (_, out) => copyFileSync(PNG, join(out, 'mycity', '2026-12-04', 'mycity-2026-12-04-feed', 'slide-03.png')),
+}), 'slide'));
+
+test('pacchetto.sh impacchetta solo i pezzi controllati e si ferma sul rosso', () => {
+  const caso = settimana('mycity', {
+    file: (dir, out) => {
+      for (const f of ['pacchetto.sh', 'controlla-premium.mjs']) copyFileSync(join(QUI, '..', f), join(dir, f));
+      const orfano = join(out, 'mycity', '2026-12-05', 'mycity-vecchio-id'); mkdirSync(orfano, { recursive: true });
+      writeFileSync(join(orfano, 'testi.md'), 'Ciao {{nome}}');
+    },
+  });
+  const env = { ...process.env, CALENDARI: caso.cal, COLLAUDI: 'collaudi' };
+  const r = spawnSync('bash', [join(caso.dir, 'pacchetto.sh'), GIORNI[0], GIORNI.at(-1)], { encoding: 'utf8', env });
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  assert.ok(existsSync(join(caso.dir, 'output', 'pacchetto', 'mycity', '2026-12-03', 'mycity-2026-12-03-virale', 'reel.mp4')));
+  assert.ok(!existsSync(join(caso.dir, 'output', 'pacchetto', 'mycity', '2026-12-05', 'mycity-vecchio-id')), 'la cartella orfana è finita nel pacchetto');
+  rmSync(join(caso.dir, 'collaudi', 'collaudo-settimana-1.md'));
+  rmSync(join(caso.dir, 'output', 'pacchetto'), { recursive: true });
+  const r2 = spawnSync('bash', [join(caso.dir, 'pacchetto.sh'), GIORNI[0], GIORNI.at(-1)], { encoding: 'utf8', env });
+  assert.equal(r2.status, 1);
+  assert.ok(!existsSync(join(caso.dir, 'output', 'pacchetto')), 'col rosso il pacchetto non si fa');
 });
 
 test('uso sbagliato: esce 2', () => {
