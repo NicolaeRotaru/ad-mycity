@@ -1,6 +1,6 @@
 {
   "_cosa_e": "I costi misurati delle radiografie del sito. Il preventivo di una radiografia si fa SOLO da qui (come la riparazione, lezione 3 del 15/11), scegliendo le misure con la stessa configurazione: tipo di sessione (ricontrollo o cerca), metodo (lotti o sessione intera) e ultracode. Una riga per radiografia misurata, scritta dal comando `misura --scrivi` a fine lavoro; le righe vecchie non si riscrivono. Un gruppo senza dollari (usd null) non entra nel preventivo.",
-  "_aggiornato": "2026-12-02 22:59",
+  "_aggiornato": "2026-12-03 22:44",
   "misure": [
     {
       "fase": "radiografia del 6/11 in 12 sessioni",
@@ -164,6 +164,58 @@
       "usd": 74.61,
       "preventivo_atteso": 42.64,
       "nota": "Ricontrollo in tre sessioni, nessuna con ultracode: era previsto su S01 (voci gravi), ma create_session rifiuta il prompt «/effort». Le sessioni costano 49,35 $ secondo i referti (letti prima della chiusura); get_session all'archiviazione dice 56,07 $. Regia 14,96 $ = AD 3,87 + regia prima 6,09 (get_session) + regia seconda 5,00 stimati (1,66 misurati alle 22:57, più il registro). CF 10,3 $ stimati dai token (get_session non dava cost_usd), 3 agenti. 17 chiuse su 175 voci (attese 31), 0 difetti nuovi, 10 falle fra le aperte, 19 voci pubbliche da riservare secondo il CF."
+    },
+    {
+      "fase": "radiografia del 3/12 (tutto)",
+      "cartella": "consegne/radiografia/2026-12-02-tutto",
+      "data": "2026-12-03 22:44",
+      "profilo": "tutto",
+      "base": "81ae0ca93700328c5b55df471ea677f696b240ab",
+      "gruppi": [
+        {
+          "tipo": "ricontrollo",
+          "metodo": "lotti",
+          "ultracode": false,
+          "sessioni": 1,
+          "voci": 13,
+          "lotti": 1,
+          "subagenti": 3,
+          "usd": 8.84,
+          "chiusi": 0,
+          "esiti": {
+            "cambiato": 7,
+            "non_verificabile": 4,
+            "ancora_vero": 2
+          },
+          "difetti": {
+            "bloccante": 0,
+            "grave": 0,
+            "minore": 0
+          }
+        },
+        {
+          "tipo": "cerca",
+          "metodo": "lotti",
+          "ultracode": false,
+          "sessioni": 17,
+          "voci": null,
+          "lotti": 96,
+          "subagenti": 193,
+          "usd": 705.87,
+          "difetti": {
+            "bloccante": 0,
+            "grave": 54,
+            "minore": 8
+          }
+        }
+      ],
+      "usd_sessioni": 714.71,
+      "usd_regia": 75.26,
+      "usd_cf": 9.44,
+      "usd_regia_e_cf": 84.7,
+      "usd": 799.41,
+      "preventivo_atteso": 599.7,
+      "nota": "regia: onda 1 4,67 (PASSAGGIO-1) + onda 2 seconda e terza 15,77 stimati (237,35 dell'onda meno 221,58 dei referti: le sessioni non si leggono più) + quarta 12,04 + quinta 22,95 + sesta 19,83 letti con get_session alle 22:44; CF 9,44 con get_session"
     }
   ]
 }

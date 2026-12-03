@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-02 21:06
+aggiornato: 2026-12-03 22:50
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🩻 **2026-12-03 22:50 — La ricerca completa del 2/12 ha messo nel registro 61 difetti nuovi del sito: 53 gravi, 8 minori, nessun bloccante.**
+>
+> Diciotto sessioni in quattro onde, sul sito della sera del 2/12. Le voci aperte passano da 310 a 374. I gravi aperti da 32 a 86, quasi il triplo. Costo 799 $ contro 600 attesi. Dei 14 gravi riprovati sul main del sito, uno è già riparato e uno lo è a metà. Su firma di Nicola due voci sono diventate riservate nel registro, R343 e R344. Referto: `consegne/audit/2026-12-03-radiografia.md`.
 
 > 🩻 **2026-12-02 23:03 — Il ricontrollo del 2/12 ha chiuso 17 difetti del sito: le voci aperte passano da 304 a 287.**
 >

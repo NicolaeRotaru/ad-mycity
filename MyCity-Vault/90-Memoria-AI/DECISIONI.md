@@ -2333,3 +2333,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** mycity#418 unita come aa6954b, con tutti i controlli verdi. ad-mycity#1198 unita come d997c86. Le migrazioni 999zl e 999zo restano da applicare: «ok migrazioni» non è arrivato.
 - **Dopo:** 6 voci gravi chiuse nel registro, con le prove rifatte sul main unito: 45 su 45.
 - **Colore:** 🔴, l'unione del sito va in produzione. La firma è la frase di Nicola qui sopra.
+
+## 2026-12-03 22:50 — Chiusa la ricerca completa del 2/12: il registro è scritto (🟡, eseguito dalla regia sesta)
+- **Cosa:** la riga delle misure, poi il registro. Entrano 61 difetti nuovi: 53 gravi, 8 minori, nessun bloccante. Tre voci riaperte e tre note su voci chiuse nel frattempo. Le due voci firmate da Nicola alle 20:42 sono ora R343 e R344.
+- **Numeri:** voci aperte da 310 a 374; gravi aperti da 32 a 86. Costo 799,41 $ contro un preventivo atteso di 599,7 $.
+- **Da sapere:** la NicolaeRotaru/ad-mycity#1197 è stata unita alle 22:43 dall'account di Nicola, con dentro il cambio del programma, prima del verdetto del terzo collaudo. La chiusura continua sullo stesso ramo, e l'AD apre la richiesta nuova.
+- **Colore:** 🟡 memoria e registro, firmati da Nicola con la strada B e le risposte delle 20:42.
