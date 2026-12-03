@@ -1,7 +1,7 @@
 {
   "sessione": "S10",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:52",
+  "aggiornato": "2026-12-03 18:53",
   "finita": false,
   "lotti": [
     {
@@ -11,8 +11,8 @@
     },
     {
       "id": "L02",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L03",
@@ -106,7 +106,11 @@
       "app/regali/page.tsx",
       "app/regali/RegaliClient.tsx",
       "app/promozioni/page.tsx",
-      "app/promozioni/layout.tsx"
+      "app/promozioni/layout.tsx",
+      "app/admin/payouts/page.tsx",
+      "app/admin/preventivi/page.tsx",
+      "app/admin/today/page.tsx",
+      "app/admin/page.tsx"
     ],
     "file_letti_in_parte": [
       {
@@ -700,6 +704,54 @@
       {
         "file": "app/terms/page.tsx",
         "righe": "238-252"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "955-1233"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "1462-1506"
+      },
+      {
+        "file": "app/admin/products/page.tsx",
+        "righe": "84-98"
+      },
+      {
+        "file": "app/admin/products/page.tsx",
+        "righe": "180-311"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "1-30"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "134-322"
+      },
+      {
+        "file": "app/admin/support/page.tsx",
+        "righe": "120-228"
+      },
+      {
+        "file": "app/admin/sponsored/page.tsx",
+        "righe": "1-40"
+      },
+      {
+        "file": "app/admin/sponsored/page.tsx",
+        "righe": "224-240"
+      },
+      {
+        "file": "lib/queries/cruscotto-oggi.ts",
+        "righe": "56-62"
+      },
+      {
+        "file": "lib/queries/cruscotto-oggi.ts",
+        "righe": "120-200"
+      },
+      {
+        "file": "lib/guadagni/negozio.ts",
+        "righe": "246-302"
       }
     ],
     "file_eseguiti": [
@@ -907,6 +959,16 @@
         "file": "app/regali/page.tsx",
         "comando": "foto.mjs e prove/L06/foto2.mjs su profilo, disponibilità e guadagni del fattorino, resi, regali, promozioni, reimposta password, scheda prodotto",
         "esito": "nessuna pagina più larga della finestra a 390 e 1440; con buoni, inviti, classifica e punti spenti le pagine lo dicono in modo onesto"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "comando": "prove/L02/payouts-dati.mjs tel payouts",
+        "esito": "rosso exit 1: in cima 74,00 € contro 50,00 € del lunedì"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "comando": "foto.mjs admin --solo-tel su payouts, preventivi, today, admin, users, products, nuovo e modifica prodotto, segnalazioni, negozio del mese, sos, sponsorizzate, assistenza, chat, pagine",
+        "esito": "tutte 200, nessuna pagina scappa di lato"
       }
     ],
     "non_guardato": [
@@ -1045,6 +1107,18 @@
       {
         "cosa": "L06: app/profile/page.tsx e app/profile/layout.tsx nel dettaglio",
         "perche": "guardati solo dal testo estratto sul telefono"
+      },
+      {
+        "cosa": "L02: app/admin/users/page.tsx righe 1-954 e 1234-1712 (filtri, ricerca, modale di modifica, pannello fattorino)",
+        "perche": "1712 righe, budget del lotto: guardate solo le azioni sul telefono e il modale di approvazione"
+      },
+      {
+        "cosa": "L02: preventivi, «oggi», utenti, segnalazioni e sponsorizzate con dati a schermo",
+        "perche": "il finto database è vuoto: riempiti solo i pagamenti, il resto letto dal codice"
+      },
+      {
+        "cosa": "L02: app/admin/products/new, products/[id]/edit, sos, negozio del mese, chat, pagine del sito",
+        "perche": "solo ricerche sulla struttura e foto sul telefono: usano componenti fuori dal lotto"
       }
     ]
   },
@@ -1199,6 +1273,28 @@
       "perche_umano": null,
       "verificato": true,
       "verificato_da": "qa nuovo: prova rilanciata, exit 1 dal testo della pagina; il fatto firmato dice solo «ogni lunedì», la frase sbagliata è quella del riquadro contanti (336-338); stessa classe della voce chiusa sui tempi del bonifico ma un tempo nuovo, non la stessa ricomparsa",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-010",
+      "trovato_da": "L02",
+      "dimensione": "flussi-conversione",
+      "titolo": "In cima ai pagamenti ai negozi la cifra grande «Contanti da versare» somma anche le consegne di questa settimana, mentre il lunedì si versa solo la settimana prima",
+      "severita": "grave",
+      "file": "app/admin/payouts/page.tsx:645 · app/admin/payouts/page.tsx:664-668 · app/admin/payouts/page.tsx:763-767 · app/admin/payouts/page.tsx:819-834",
+      "descrizione": "Riga 645: dueCents = lunediCents + settimanaCents. Righe 666-668: il riquadro in cima somma dueCents, e l'etichetta (riga 764) è «Contanti da versare», senza dire «di cui lunedì». Più giù, nella scheda del negozio (819-834), c'è «Da versare lunedì» con la cifra giusta e sotto, in piccolo, «+ X € di questa settimana»; il tasto «Bonifico fatto · X €» (332-404) segna solo la parte del lunedì. Sul telefono il primo numero che si vede è quello del riquadro: la scheda del negozio arriva dopo tre riquadri e una nota. Il registro dei fatti (pagamenti.bonifico-contanti-al-negozio) dice che il lunedì si versano solo le consegne della settimana prima.",
+      "impatto": "Giovedì 3/12 un negozio ha due contanti confermati: 50 € consegnati il 27/11 e 24 € consegnati l'1/12. Sul telefono Nicola legge in cima «CONTANTI DA VERSARE 74,00 €» e fa un bonifico da 74 €, ma il tasto segna solo «Bonifico fatto · 50,00 €»: il lunedì dopo i 24 € tornano in «Da versare lunedì» e si pagano due volte, e intanto erano ancora esposti a un reso o a un rimborso.",
+      "fix": "Il riquadro in cima mostri la somma di lunediCents con l'etichetta «Da versare lunedì», e i soldi di questa settimana vadano nella `nota` di AdminStatCard (es. «+ 24,00 € il lunedì dopo»), oppure due riquadri separati con nomi diversi.",
+      "causa_radice": "Il totale in cima nasce come «tutto il dovuto» (commenti a :139 e :664); la regola del lunedì è stata aggiunta solo nelle schede dei negozi e nel tasto, e il riquadro è rimasto quello di prima.",
+      "prova": "cd /tmp/claude-0/s/845556479041/scratchpad/s10 && flock browser.lock node prove/L02/payouts-dati.mjs tel payouts; echo exit=$? (sul sito locale; lo script risponde al posto del finto database solo per orders, returns, disputes, rpc e /api/admin/contanti-da-stripe)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso, exit 1: in cima «Contanti da versare» 74,00 €, ma «Da versare lunedì» e il tasto «Bonifico fatto» fanno 50,00 €. Foto: prove/L02/payouts-tel.png",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
