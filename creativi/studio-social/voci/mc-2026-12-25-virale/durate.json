@@ -1,14 +1,14 @@
 {
- "modello": "hexgrad/Kokoro-82M (vast.ai), voce if_sara",
+ "modello": "Qwen/Qwen3-TTS-12Hz-1.7B (VoiceDesign + Base, vast.ai), voce disegnata «mycity»",
  "durate": [
-  2.978,
-  2.743,
   3.135,
+  2.456,
+  3.291,
   3.422,
-  2.691,
-  3.344,
-  2.273,
-  3.605
+  3.056,
+  3.866,
+  1.959,
+  3.291
  ],
  "testi": [
   "POV: è Natale, e a tavola si litiga.",
@@ -19,5 +19,31 @@
   "Su una cosa, però, si è tutti d'accordo: il bis.",
   "Buon Natale, Piacenza.",
   "E tu da che parte stai? Rispondi con tre parole."
- ]
+ ],
+ "metodo": {
+  "metodo": "di fila, tagliata per scena con Whisper",
+  "presa_scelta": 1,
+  "somiglianza_al_testo": 1,
+  "trascritto": " POV, è Natale e a tavola si litiga. Primo round, anolini o tortelli? Secondo round, brodo di cappone o manzo? Terzo round, parmigiano, cucchiaio o montagna? Il nonno ha già deciso. Da sempre. Su una cosa, però, si è tutti d'accordo. Il bis, buon Natale, Piacenza. E tu da che parte stai? Rispondi con tre parole.",
+  "prese": [
+   {
+    "presa": 0,
+    "somiglianza": 0.989,
+    "secondi": 24.56,
+    "tagliata": true
+   },
+   {
+    "presa": 1,
+    "somiglianza": 1,
+    "secondi": 24.56,
+    "tagliata": true
+   },
+   {
+    "presa": 2,
+    "somiglianza": 0.994,
+    "secondi": 24.16,
+    "tagliata": true
+   }
+  ]
+ }
 }

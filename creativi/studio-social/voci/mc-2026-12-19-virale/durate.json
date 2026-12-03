@@ -1,14 +1,14 @@
 {
- "modello": "hexgrad/Kokoro-82M (vast.ai), voce if_sara",
+ "modello": "Qwen/Qwen3-TTS-12Hz-1.7B (VoiceDesign + Base, vast.ai), voce disegnata «mycity»",
  "durate": [
-  3.579,
-  2.795,
-  3.004,
+  4.467,
+  2.873,
   3.37,
-  2.769,
-  3.527,
+  4.127,
+  3.135,
+  4.519,
   3.056,
-  3.03
+  3.082
  ],
  "testi": [
   "Due piacentini, un sabato. Uno perde la mattina.",
@@ -19,5 +19,31 @@
   "Il bello? Il negozio è lo stesso, quello di sempre.",
   "Consegna tre euro. O ritiri gratis.",
   "Tu, sabato, sei lui o lei? Mandalo a lui."
- ]
+ ],
+ "metodo": {
+  "metodo": "di fila, tagliata per scena con Whisper",
+  "presa_scelta": 0,
+  "somiglianza_al_testo": 1,
+  "trascritto": " Due piacentini, un sabato, uno perde la mattina. Lui gira in tondo per parcheggiare. Lei ha ordinato ieri sera dal divano. Lui, il centro pieno e la borsa che si rompe. Lei arriva tutto nella sua fascia. Il bello, il negozio è lo stesso, quello di sempre. Consegna tre euro o ritiri gratis. Tu sabato sei lui o lei? Mandalo a lui.",
+  "prese": [
+   {
+    "presa": 0,
+    "somiglianza": 1,
+    "secondi": 28.88,
+    "tagliata": true
+   },
+   {
+    "presa": 1,
+    "somiglianza": 1,
+    "secondi": 27.6,
+    "tagliata": true
+   },
+   {
+    "presa": 2,
+    "somiglianza": 1,
+    "secondi": 27.04,
+    "tagliata": true
+   }
+  ]
+ }
 }

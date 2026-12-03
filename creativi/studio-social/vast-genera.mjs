@@ -6,6 +6,9 @@
 //                        --calendario ../../consegne/social/sdg/calendario-30-giorni.json --da 2026-12-17 --a 2026-12-30 \
 //                        [--solo foto,voci,clip] [--max-foto N] [--max-voci N] [--max-clip N] [--passi 40]
 //                        [--clip-per-reel 2] [--min-vram 46] [--max-prezzo 1] [--max-ore 3] [--tetto 5] [--credito-minimo 6] [--via]
+//                        [--voce-motore qwen3] [--rifai-voci] [--prese-voce 3] [--min-disco 200] [--min-ram 90]
+//   --voce-motore qwen3 = voce disegnata a parole (Qwen3-TTS, Apache 2.0), letta DI FILA e tagliata per scena con Whisper;
+//   --rifai-voci rifà anche le voci già fatte (le vecchie vanno in voci-archiviate/, non si cancellano).
 //   Senza --via fa solo il preventivo: cosa farebbe, quale scheda, quanto costa all'ora. Con --via noleggia davvero (🔴, spesa).
 //   --prova = 3 foto, 1 voce e 1 clip (la foto della clip fra le tre).
 //
@@ -39,6 +42,9 @@ const MAXF = Number(arg('max-foto', PROVA ? 3 : 1e9)), MAXV = Number(arg('max-vo
 const PASSI = Number(arg('passi', 30));
 // 81 fotogrammi a 24 al secondo = 3,4 s: ogni frase dei reel dura circa 3 s (misurato il 3/12), e la clip costa ~0,6 volte quella da 5 s
 const FOTOGRAMMI = Number(arg('fotogrammi', 81));
+const VOCE_MOTORE = arg('voce-motore', 'kokoro'); // kokoro | qwen3 (voce disegnata a parole, letta di fila: più umana)
+const RIFAI_VOCI = argv.includes('--rifai-voci'); // rifà le voci già fatte: le vecchie si ARCHIVIANO in voci-archiviate/
+const MIN_DISCO = Number(arg('min-disco', 200)), MIN_RAM = Number(arg('min-ram', 90)); // GB: per un lavoro di sole voci bastano 60 e 16
 const MIN_VRAM = Number(arg('min-vram', 46)); // GB: Qwen-Image (20 miliardi di parametri) vuole una scheda da 48 GB
 const CLIP_PER_REEL = Number(arg('clip-per-reel', 2)); // Nicola, 3/12 verso le 18:40: «16 clip», cioè gancio e finale di ogni reel virale
 const CREDITO_MIN = Number(arg('credito-minimo', 0)); // il credito sotto cui non si scende (10 $ iniziali − 4 $ = 6)
@@ -60,6 +66,14 @@ const IMMAGINE = 'pytorch/pytorch:2.7.1-cuda12.8-cudnn9-runtime';
 const PONTE = 'https://n8n-shdy.sliplane.app/webhook/vast-ponte-335bdc829bd5d8d43ed6cde9';
 const VAST = 'https://console.vast.ai/api/v0';
 const VOCE = { mycity: 'if_sara', sdg: 'im_nicola' }; // Kokoro: voce femminile per MyCity, maschile per SDG
+// Qwen3-TTS: la voce si DISEGNA con una descrizione (nessuna persona vera clonata) e una frase di prova;
+// poi la stessa voce legge i reel. Misurato il 3/12: Kokoro prendeva 3-4 su 10 di naturalezza da Gemini.
+const PERSONA = {
+  mycity: { istruzione: 'Female, early thirties, native Italian from northern Italy (Emilia), warm and slightly husky mid-low voice. She talks casually to a friend, like a voice message: relaxed conversational rhythm, small natural breaths and short pauses, a smile in her voice, a light touch of playful irony. Not a radio announcer, not an advertisement, not reading a script.',
+    frase: 'Allora, ti devo raccontare una cosa. Sabato mattina ero lì in macchina, giravo in tondo… e la mia amica? Aveva già fatto tutto dal divano. Pazzesco, no?' },
+  sdg: { istruzione: 'Male, mid thirties, native Italian from northern Italy, warm baritone voice. He talks casually and confidently, like explaining something to a friend over coffee: natural rhythm, small breaths, a relaxed smile in the voice. Not a radio announcer, not an advertisement.',
+    frase: 'Guarda, te lo dico in due parole. Una foto fatta bene vale più di dieci post buttati lì. E si vede subito, eh.' },
+};
 const STILE = {
   mycity: 'Editorial documentary photograph, natural warm light, terracotta, ochre and olive tones, gentle film grain, true-to-life textures, shot on full-frame camera. Emilia-Romagna small historic town mood, winter.',
   sdg: 'Cinematic editorial photograph, modern creative-agency mood, deep blacks, soft practical lights with subtle violet and lime accents, true-to-life textures, shot on full-frame camera.',
@@ -103,8 +117,8 @@ foto = foto.slice(0, Math.max(MAXF, [...servonoPerClip].filter((id) => foto.some
 if (INVERTI) foto.reverse();
 let reel = [];
 if (SOLO.includes('voci')) for (const v of voci) {
-  if (v.formato !== 'reel' || !(v.scene || []).some((s) => s.voce) || existsSync(join(DIR, 'voci', v.id, 'durate.json'))) continue;
-  reel.push({ id: v.id, frasi: v.scene.map((s) => s.voce || ''), voce: VOCE[v.marchio] || 'if_sara' });
+  if (v.formato !== 'reel' || !(v.scene || []).some((s) => s.voce) || (!RIFAI_VOCI && existsSync(join(DIR, 'voci', v.id, 'durate.json')))) continue;
+  reel.push({ id: v.id, frasi: v.scene.map((s) => s.voce || ''), voce: VOCE[v.marchio] || 'if_sara', persona: PERSONA[v.marchio] ? v.marchio : 'mycity' });
 }
 reel = reel.slice(0, MAXV);
 // foto già fatte che servono alle clip: si caricano sulla scheda
@@ -112,6 +126,9 @@ const daCaricare = clip.filter((c) => !foto.some((f) => f.id === c.id) && exists
 const lavoro = {
   foto: foto.map(({ id, w, h, prompt }) => ({ id, w, h, prompt })),
   voci: reel,
+  voce_motore: VOCE_MOTORE,
+  persone: VOCE_MOTORE === 'qwen3' ? Object.fromEntries([...new Set(reel.map((r) => r.persona))].map((n) => [n, PERSONA[n]])) : undefined,
+  prese_voce: Number(arg('prese-voce', 3)),
   clip: clip.map(({ id, prompt }) => ({ id, prompt })),
   opzioni_clip: { w: 704, h: 1280, fotogrammi: FOTOGRAMMI, passi: PASSI, guida: 5.0 },
 };
@@ -150,7 +167,7 @@ async function offerte() {
   const q = {
     gpu_ram: { gte: MIN_VRAM * 1000 }, num_gpus: { eq: 1 }, rentable: { eq: true }, rented: { eq: false }, reliability2: { gte: 0.98 },
     // inet_down ≥ 1000: 58 GB di Qwen-Image, con meno di 1 Gbit/s il download costa più del lavoro
-    direct_port_count: { gte: 1 }, inet_down: { gte: 1000 }, disk_space: { gte: 200 }, cpu_ram: { gte: 90000 },
+    direct_port_count: { gte: 1 }, inet_down: { gte: 1000 }, disk_space: { gte: MIN_DISCO }, cpu_ram: { gte: MIN_RAM * 1000 },
     cuda_max_good: { gte: 12.8 }, dph_total: { lte: MAX_PREZZO }, type: 'on-demand', order: [['dph_total', 'asc']],
   };
   const j = await vast('GET', `/bundles/?q=${encodeURIComponent(JSON.stringify(q))}`);
@@ -167,10 +184,10 @@ const lista = RIPRENDI ? [] : await offerte();
 if (!RIPRENDI && !lista.length) { log('Nessuna scheda adatta sotto il prezzo massimo.'); process.exit(1); }
 // Trappola pagata il 3/12 (1,13 $ su una prova da 1,17): molti proprietari fanno pagare il download a gigabyte
 // (inet_down_cost, in $ per GB). I modelli pesano ~94 GB: la scheda si sceglie sul costo TOTALE, ore più download.
-const GB_MODELLI = RIPRENDI ? Number(arg('gb-scaricati', 94)) : (foto.length ? 58 : 0) + (clip.length ? 35 : 0) + (reel.length ? 1 : 0);
+const GB_MODELLI = RIPRENDI ? Number(arg('gb-scaricati', 94)) : (foto.length ? 58 : 0) + (clip.length ? 35 : 0) + (reel.length ? (VOCE_MOTORE === 'qwen3' ? 11 : 1) : 0);
 // tempi misurati il 3/12 sulla RTX 6000 Ada: foto ~60 s con offload (~25 s attesi con il modello fisso sulla scheda),
 // clip 470 s a 40 passi e 121 fotogrammi; preparazione e download ~10 min
-const oreLavoro = (foto.length * 25 + reel.length * 15 + clip.length * PASSI * 12 * Math.pow(FOTOGRAMMI / 121, 1.2)) / 3600;
+const oreLavoro = (foto.length * 25 + reel.length * (VOCE_MOTORE === 'qwen3' ? 120 : 15) + clip.length * PASSI * 12 * Math.pow(FOTOGRAMMI / 121, 1.2)) / 3600;
 // velocità rispetto alla RTX 6000 Ada (misurata): le schede Ampere (A40, A6000) vanno circa a metà. Stime, non misure.
 const VELOCITA = [[/H100/, 2], [/A100/, 1.2], [/L40S/, 1.1], [/6000Ada|RTX PRO 6000/, 1], [/RTX PRO 5000|5880Ada|L40\b/, 0.9], [/A40|A6000/, 0.55]];
 const velocita = (o) => (VELOCITA.find(([r]) => r.test(o.gpu_name || '')) || [null, 0.5])[1];
@@ -247,7 +264,7 @@ try {
   for (const o of lista.slice(0, 5)) {
     try {
       const r = await vast('PUT', `/asks/${o.id}/`, {
-        client_id: 'me', image: IMMAGINE, disk: 200, label: 'mycity-social', runtype: 'ssh_direc ssh_proxy',
+        client_id: 'me', image: IMMAGINE, disk: MIN_DISCO, label: 'mycity-social', runtype: 'ssh_direc ssh_proxy',
         env: { [`-p ${PORTA}:${PORTA}`]: '1' }, onstart,
       });
       if (r.new_contract) { id = r.new_contract; sc = o; break; }
@@ -332,7 +349,23 @@ try {
       const r = reel.find((x) => x.id === rid);
       if (!r) { presi.voci.add(rid); continue; }
       const cart = join(DIR, 'voci', rid);
+      // non si cancella niente: la voce vecchia va in archivio prima che arrivi la nuova
+      if (existsSync(join(cart, 'durate.json'))) {
+        mkdirSync(join(DIR, 'voci-archiviate'), { recursive: true });
+        const vecchio = JSON.parse(readFileSync(join(cart, 'durate.json'), 'utf8')).modello || '';
+        renameSync(cart, join(DIR, 'voci-archiviate', `${rid}-${/Kokoro/.test(vecchio) ? 'kokoro' : 'vecchia'}-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}`));
+      }
       mkdirSync(cart, { recursive: true });
+      let metodo = null;
+      if (VOCE_MOTORE === 'qwen3') {
+        try { metodo = JSON.parse((await ponte(`file/voci/${rid}/metodo.json`, null, true)).toString()); } catch { /* è un di più */ }
+        if (!existsSync(join(DIR, 'voci', `_riferimento-${r.persona}.mp3`))) try {
+          const rw = join(DIR, 'voci', `_riferimento-${r.persona}.wav`);
+          writeFileSync(rw, await ponte(`file/voci/_riferimento-${r.persona}.wav`, null, true));
+          execFileSync('ffmpeg', ['-nostdin', '-y', '-loglevel', 'error', '-i', rw, '-ar', '44100', '-b:a', '128k', rw.replace(/\.wav$/, '.mp3')]);
+          rmSync(rw);
+        } catch { /* la voce di prova serve solo per ascoltarla */ }
+      }
       const durate = [];
       for (const [k, frase] of r.frasi.entries()) {
         if (!frase) { durate.push(0); continue; }
@@ -344,7 +377,8 @@ try {
         if (!(d > 0.3)) throw new Error(`voce ${rid}/${k} vuota o rotta (durata ${d})`);
         durate.push(Number(d.toFixed(3)));
       }
-      writeFileSync(join(cart, 'durate.json'), JSON.stringify({ modello: `hexgrad/Kokoro-82M (vast.ai), voce ${r.voce}`, durate, testi: r.frasi }, null, 1));
+      const modello = VOCE_MOTORE === 'qwen3' ? `Qwen/Qwen3-TTS-12Hz-1.7B (VoiceDesign + Base, vast.ai), voce disegnata «${r.persona}»` : `hexgrad/Kokoro-82M (vast.ai), voce ${r.voce}`;
+      writeFileSync(join(cart, 'durate.json'), JSON.stringify({ modello, durate, testi: r.frasi, ...(metodo ? { metodo } : {}) }, null, 1));
       presi.voci.add(rid);
       log(`✓ voce ${rid}: ${durate.reduce((a, b) => a + b, 0).toFixed(1)} s`);
     }

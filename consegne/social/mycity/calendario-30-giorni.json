@@ -3498,7 +3498,8 @@
     "testo": "Lui: gira per parcheggiare.",
     "sotto": null,
     "foto": "mc1219v-b",
-    "stile": "frase"
+    "stile": "frase",
+    "suono": "clacson"
    },
    {
     "durata": 2.5,
@@ -3506,7 +3507,8 @@
     "testo": "Lei: ha ordinato ieri sera.",
     "sotto": null,
     "foto": "mc1219v-c",
-    "stile": "frase"
+    "stile": "frase",
+    "suono": "notifica"
    },
    {
     "durata": 3,
@@ -3514,7 +3516,8 @@
     "testo": "Lui: la folla. La borsa rotta.",
     "sotto": null,
     "foto": "mc1219v-d",
-    "stile": "frase"
+    "stile": "frase",
+    "suono": "strappo"
    },
    {
     "durata": 2.5,
@@ -3522,7 +3525,8 @@
     "testo": "Lei: arriva all'ora che ha scelto.",
     "sotto": null,
     "foto": "mc1219v-e",
-    "stile": "frase"
+    "stile": "frase",
+    "suono": "campanello"
    },
    {
     "durata": 3,
@@ -3530,7 +3534,8 @@
     "testo": "Il negozio è lo stesso.",
     "sotto": null,
     "foto": "mc1219v-f",
-    "stile": "frase"
+    "stile": "frase",
+    "suono": "campanella"
    },
    {
     "durata": 2.5,
@@ -3538,7 +3543,8 @@
     "testo": "Consegna 3 €. Ritiro gratis.",
     "sotto": "per tutto il carrello",
     "foto": "mc1219v-g",
-    "stile": "frase"
+    "stile": "frase",
+    "suono": "pop"
    },
    {
     "durata": 3,
@@ -4417,7 +4423,9 @@
     "testo": "Alza il volume.",
     "sotto": "i 5 suoni del Natale",
     "foto": "mc1223v-g",
-    "stile": "gancio"
+    "stile": "gancio",
+    "suono": "saracinesca",
+    "suono_vol": 0.55
    },
    {
     "durata": 2,
@@ -4425,7 +4433,9 @@
     "testo": "Numero 5: la carta del pacchetto.",
     "sotto": null,
     "foto": "mc1223v-a",
-    "stile": "numero"
+    "stile": "numero",
+    "suono": "carta",
+    "suono_vol": 1.0
    },
    {
     "durata": 2,
@@ -4433,7 +4443,9 @@
     "testo": "Numero 4: la campanella della porta.",
     "sotto": null,
     "foto": "mc1223v-b",
-    "stile": "numero"
+    "stile": "numero",
+    "suono": "campanella",
+    "suono_vol": 1.0
    },
    {
     "durata": 2.5,
@@ -4441,7 +4453,9 @@
     "testo": "Numero 3: il pane che scrocchia.",
     "sotto": null,
     "foto": "mc1223v-c",
-    "stile": "numero"
+    "stile": "numero",
+    "suono": "pane",
+    "suono_vol": 1.0
    },
    {
     "durata": 2.5,
@@ -4449,7 +4463,9 @@
     "testo": "Numero 2: il brodo che sobbolle.",
     "sotto": null,
     "foto": "mc1223v-d",
-    "stile": "numero"
+    "stile": "numero",
+    "suono": "brodo",
+    "suono_vol": 1.0
    },
    {
     "durata": 3,
@@ -4457,7 +4473,9 @@
     "testo": "Numero 1: la saracinesca alla Vigilia.",
     "sotto": null,
     "foto": "mc1223v-e",
-    "stile": "numero"
+    "stile": "numero",
+    "suono": "saracinesca",
+    "suono_vol": 1.0
    },
    {
     "durata": 3,
@@ -4817,7 +4835,8 @@
     "testo": "POV: Natale. A tavola si litiga.",
     "sotto": null,
     "foto": "mc1225v-a",
-    "stile": "gancio"
+    "stile": "gancio",
+    "suono": "posate"
    },
    {
     "durata": 2.5,
@@ -4825,7 +4844,8 @@
     "testo": "Anolini o tortelli?",
     "sotto": null,
     "foto": "mc1225v-b",
-    "stile": "domanda"
+    "stile": "domanda",
+    "suono": "pop"
    },
    {
     "durata": 2.5,
@@ -4833,7 +4853,8 @@
     "testo": "Cappone o manzo?",
     "sotto": null,
     "foto": "mc1225v-c",
-    "stile": "domanda"
+    "stile": "domanda",
+    "suono": "brodo"
    },
    {
     "durata": 3,
@@ -4841,7 +4862,8 @@
     "testo": "Parmigiano: un cucchiaio o una montagna?",
     "sotto": null,
     "foto": "mc1225v-d",
-    "stile": "domanda"
+    "stile": "domanda",
+    "suono": "grattugia"
    },
    {
     "durata": 2.5,
@@ -4857,7 +4879,8 @@
     "testo": "Tutti d'accordo solo sul bis.",
     "sotto": null,
     "foto": "mc1225v-a",
-    "stile": "frase"
+    "stile": "frase",
+    "suono": "posate"
    },
    {
     "durata": 1.5,
@@ -4865,7 +4888,8 @@
     "testo": "Buon Natale, Piacenza.",
     "sotto": null,
     "foto": "mc1225v-g",
-    "stile": "frase"
+    "stile": "frase",
+    "suono": "brindisi"
    },
    {
     "durata": 3,
@@ -5735,7 +5759,8 @@
     "testo": "Titolare: alle 21 un cliente ti cerca.",
     "sotto": null,
     "foto": "mc1229v-a",
-    "stile": "gancio"
+    "stile": "gancio",
+    "suono": "notifica"
    },
    {
     "durata": 2,
@@ -5743,7 +5768,8 @@
     "testo": "Prima: saracinesca giù.",
     "sotto": null,
     "foto": "mc1229v-b",
-    "stile": "frase"
+    "stile": "frase",
+    "suono": "saracinesca-giu"
    },
    {
     "durata": 2.5,
@@ -5759,7 +5785,8 @@
     "testo": "Dopo: ordina lo stesso, su MyCity.",
     "sotto": null,
     "foto": "mc1229v-d",
-    "stile": "frase"
+    "stile": "frase",
+    "suono": "notifica"
    },
    {
     "durata": 3,
@@ -5767,7 +5794,8 @@
     "testo": "Ritiro gratis o consegna.",
     "sotto": null,
     "foto": "mc1229v-e",
-    "stile": "frase"
+    "stile": "frase",
+    "suono": "campanella"
    },
    {
     "durata": 2.5,
@@ -5791,7 +5819,8 @@
     "testo": "Scrivi ENTRO in DM.",
     "sotto": "la tua vetrina, accesa anche alle 21",
     "foto": "mc1229v-g",
-    "stile": "frase"
+    "stile": "frase",
+    "suono": "notifica"
    }
   ],
   "foto_ai": [

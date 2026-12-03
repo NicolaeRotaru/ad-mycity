@@ -46,6 +46,13 @@ MODELLI = {
     "voci": ("hexgrad/Kokoro-82M", "apache-2.0"),
     "clip": ("Wan-AI/Wan2.2-TI2V-5B-Diffusers", "apache-2.0"),
 }
+if L.get("voce_motore") == "qwen3":
+    # voce più umana (3/12): disegnata a parole, poi letta di fila; Whisper trova dove finisce ogni frase
+    MODELLI.update({
+        "voce_disegno": ("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", "apache-2.0"),
+        "voce_clona": ("Qwen/Qwen3-TTS-12Hz-1.7B-Base", "apache-2.0"),
+        "trascrivi": ("openai/whisper-large-v3-turbo", "mit"),
+    })
 licenze = {}
 for fase, (repo, attesa) in MODELLI.items():
     try:
@@ -155,7 +162,7 @@ if L.get("foto") and licenze["foto"]["ok"]:
     del pipe; libera()
 
 # ---------- VOCI ----------
-if L.get("voci") and licenze["voci"]["ok"]:
+if L.get("voci") and L.get("voce_motore", "kokoro") == "kokoro" and licenze["voci"]["ok"]:
     stato["fase"] = "voci: scarico il modello"; salva()
     import numpy as np, soundfile as sf
     from kokoro import KPipeline
@@ -179,6 +186,150 @@ if L.get("voci") and licenze["voci"]["ok"]:
             stato["errori"].append({"pezzo": r["id"], "errore": str(e)[:300]})
         salva()
     del kp; libera()
+
+# ---------- VOCI con Qwen3-TTS ----------
+# Kokoro letto frase per frase suonava come un elenco (Gemini, 3/12: naturalezza 3-4 su 10, «nessun respiro»).
+# Qui la voce si DISEGNA con una descrizione (nessuna persona vera clonata), la stessa voce legge il reel DI FILA,
+# e il taglio per scena si mette nel punto più silenzioso dove Whisper sente finire ogni frase.
+# Più prese per reel: vince quella che Whisper trascrive più fedele al testo (niente parole saltate o inventate).
+if L.get("voci") and L.get("voce_motore") == "qwen3" and licenze["voce_disegno"]["ok"] and licenze["voce_clona"]["ok"]:
+    import re, difflib
+    import numpy as np, soundfile as sf, librosa
+    from qwen_tts import Qwen3TTSModel
+
+    def carica_tts(repo):
+        ultimo = None
+        for att in ("sdpa", None):
+            try:
+                kw = {"device_map": "cuda:0", "dtype": torch.bfloat16}
+                if att:
+                    kw["attn_implementation"] = att
+                m = Qwen3TTSModel.from_pretrained(repo, **kw)
+                stato["attenzione_voce"] = att or "predefinita"
+                return m
+            except Exception as e:
+                ultimo = e
+        raise ultimo
+
+    norm = lambda t: re.sub(r"[^a-zàèéìíòóùú]", "", t.lower())
+
+    def taglia(wav, sr, frasi):
+        """Divide la lettura di fila in un pezzo per frase. Ritorna (pezzi o None, somiglianza, trascritto)."""
+        w16 = librosa.resample(wav, orig_sr=sr, target_sr=16000)
+        out = asr({"raw": w16, "sampling_rate": 16000}, return_timestamps="word",
+                  generate_kwargs={"language": "italian", "task": "transcribe"})
+        parole = [c for c in out.get("chunks", []) if c.get("timestamp") and c["timestamp"][0] is not None]
+        testo_asr = out.get("text", "")
+        a, confini = "", []
+        for f in frasi:
+            a += norm(f); confini.append(len(a))
+        b, padrone = "", []
+        for i, c in enumerate(parole):
+            n = norm(c["text"]); b += n; padrone += [i] * len(n)
+        sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+        simil = sm.ratio()
+        if simil < 0.8 or not parole:
+            return None, simil, testo_asr
+        blocchi = [x for x in sm.get_matching_blocks() if x[2]]
+        def in_b(ia):
+            prima = None
+            for x, y, n in blocchi:
+                if x <= ia < x + n:
+                    return y + ia - x
+                if x + n <= ia:
+                    prima = y + n - 1
+            return prima
+        tagli, fr = [0], max(1, int(0.01 * sr))
+        for j in range(len(frasi) - 1):
+            ib = in_b(confini[j] - 1)
+            if ib is None or padrone[ib] + 1 >= len(parole):
+                return None, simil, testo_asr
+            wi = padrone[ib]
+            fine = parole[wi]["timestamp"][1] or parole[wi]["timestamp"][0]
+            inizio = parole[wi + 1]["timestamp"][0]
+            lo = int(max(0.0, min(fine, inizio) - 0.12) * sr)
+            hi = min(len(wav), int((max(fine, inizio) + 0.12) * sr))
+            if hi - lo > 3 * fr:
+                en = [float(np.sqrt(np.mean(wav[k:k + fr] ** 2))) for k in range(lo, hi - fr, max(1, fr // 2))]
+                t = lo + int(np.argmin(en)) * max(1, fr // 2) + fr // 2
+            else:
+                t = int((fine + inizio) / 2 * sr)
+            tagli.append(max(t, tagli[-1] + 1))
+        tagli.append(len(wav))
+        if any(tagli[k + 1] - tagli[k] < int(0.4 * sr) for k in range(len(tagli) - 1)):
+            return None, simil, testo_asr
+        pezzi = [wav[tagli[k]:tagli[k + 1]].copy() for k in range(len(tagli) - 1)]
+        # silenzio lungo in testa e in coda tolto (ne resta un respiro), dissolvenza di 8 ms ai bordi: niente clic
+        _, (i0, _) = librosa.effects.trim(pezzi[0], top_db=40)
+        pezzi[0] = pezzi[0][max(0, i0 - int(0.08 * sr)):]
+        _, (_, i1) = librosa.effects.trim(pezzi[-1], top_db=40)
+        pezzi[-1] = pezzi[-1][:min(len(pezzi[-1]), i1 + int(0.25 * sr))]
+        d = int(0.008 * sr)
+        for p in pezzi:
+            if len(p) > 2 * d:
+                p[:d] *= np.linspace(0, 1, d); p[-d:] *= np.linspace(1, 0, d)
+        return pezzi, simil, testo_asr
+
+    os.makedirs(f"{OUT}/voci", exist_ok=True)
+    stato["fase"] = "voci: disegno la voce"; salva()
+    s = time.time()
+    disegno = carica_tts(MODELLI["voce_disegno"][0])
+    riferimenti = {}
+    for nome, p in (L.get("persone") or {}).items():
+        wavs, sr = disegno.generate_voice_design(text=p["frase"], language="Italian", instruct=p["istruzione"])
+        w = np.asarray(wavs[0], dtype=np.float32)
+        sf.write(f"{OUT}/voci/_riferimento-{nome}.wav", w, sr)
+        riferimenti[nome] = (w, sr, p["frase"])
+    del disegno; libera()
+    tempo("disegno_voce", time.time() - s)
+    stato["fase"] = "voci: carico la voce e Whisper"; salva()
+    clona = carica_tts(MODELLI["voce_clona"][0])
+    prompt_di = {n: clona.create_voice_clone_prompt(ref_audio=(w, sr), ref_text=t) for n, (w, sr, t) in riferimenti.items()}
+    asr = None
+    if licenze["trascrivi"]["ok"]:
+        from transformers import pipeline
+        asr = pipeline("automatic-speech-recognition", model=MODELLI["trascrivi"][0], torch_dtype=torch.float16,
+                       device="cuda:0", chunk_length_s=30)
+
+    def leggi(testo, pr):
+        wavs, sr = clona.generate_voice_clone(text=testo, language="Italian", voice_clone_prompt=pr)
+        return np.asarray(wavs[0], dtype=np.float32), sr
+
+    for r in L["voci"]:
+        cart = f"{OUT}/voci/{r['id']}"
+        os.makedirs(cart, exist_ok=True)
+        stato["fase"] = f"voce {r['id']}"; salva()
+        try:
+            pr = prompt_di.get(r.get("persona")) or next(iter(prompt_di.values()))
+            idx = [k for k, f in enumerate(r["frasi"]) if f]
+            frasi = [r["frasi"][k].strip() for k in idx]
+            migliore, prese = None, []
+            for presa in range(int(L.get("prese_voce", 3))):
+                s = time.time()
+                wav, sr = leggi(" ".join(frasi), pr)
+                sf.write(f"{cart}/_presa-{presa}.wav", wav, sr)
+                pezzi, simil, trascritto = taglia(wav, sr, frasi) if asr else (None, 0.0, "")
+                prese.append({"presa": presa, "somiglianza": round(simil, 3), "secondi": round(len(wav) / sr, 2), "tagliata": pezzi is not None})
+                tempo("presa_voce", time.time() - s)
+                if pezzi and (migliore is None or simil > migliore[1]):
+                    migliore = (pezzi, simil, presa, trascritto, sr)
+            if migliore:
+                pezzi, simil, presa, trascritto, sr = migliore
+                for k, p in zip(idx, pezzi):
+                    sf.write(f"{cart}/{k}.wav", p, sr)
+                metodo = {"metodo": "di fila, tagliata per scena con Whisper", "presa_scelta": presa,
+                          "somiglianza_al_testo": round(simil, 3), "trascritto": trascritto, "prese": prese}
+            else:
+                for k, f in zip(idx, frasi):
+                    wav, sr = leggi(f, pr)
+                    sf.write(f"{cart}/{k}.wav", wav, sr)
+                metodo = {"metodo": "frase per frase (il taglio della lettura di fila non è riuscito)", "prese": prese}
+            json.dump(metodo, open(f"{cart}/metodo.json", "w"), ensure_ascii=False, indent=1)
+            stato["fatti"]["voci"].append(r["id"])
+        except Exception as e:
+            stato["errori"].append({"pezzo": r["id"], "errore": str(e)[:300], "dove": traceback.format_exc()[-600:]})
+        salva()
+    del clona; libera()
 
 # ---------- CLIP ----------
 if L.get("clip") and licenze["clip"]["ok"]:

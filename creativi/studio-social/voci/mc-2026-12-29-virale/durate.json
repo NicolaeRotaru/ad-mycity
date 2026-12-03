@@ -1,14 +1,14 @@
 {
- "modello": "hexgrad/Kokoro-82M (vast.ai), voce if_sara",
+ "modello": "Qwen/Qwen3-TTS-12Hz-1.7B (VoiceDesign + Base, vast.ai), voce disegnata «mycity»",
  "durate": [
-  3.344,
+  3.814,
+  2.769,
+  2.978,
+  4.127,
+  3.082,
+  3.109,
   2.586,
-  2.873,
-  3.527,
-  3.344,
-  2.952,
-  3.291,
-  3.683
+  3.971
  ],
  "testi": [
   "Titolare: alle 21 un cliente ti cerca.",
@@ -19,5 +19,31 @@
   "Entrare è gratis. E restarci, anche.",
   "Il dieci per cento, solo su ciò che vendi qui.",
   "Scrivi ENTRO in DM. E la vetrina resta accesa."
- ]
+ ],
+ "metodo": {
+  "metodo": "di fila, tagliata per scena con Whisper",
+  "presa_scelta": 0,
+  "somiglianza_al_testo": 0.97,
+  "trascritto": " TITOLARE Alle 21 un cliente ti cerca. Prima, trova la saracinesca giù. Riproverà domani? O andrà altrove? Dopo, ordina lo stesso. Dalla tua vetrina Mi City. Domattina ritira gratis o se lo fa portare. Entrare è gratis e restarci anche. Il 10% solo su ciò che vendi qui. Scrivi Entro in DM. E la vetrina resta accesa.",
+  "prese": [
+   {
+    "presa": 0,
+    "somiglianza": 0.97,
+    "secondi": 26.56,
+    "tagliata": true
+   },
+   {
+    "presa": 1,
+    "somiglianza": 0.945,
+    "secondi": 23.12,
+    "tagliata": true
+   },
+   {
+    "presa": 2,
+    "somiglianza": 0.943,
+    "secondi": 25.52,
+    "tagliata": true
+   }
+  ]
+ }
 }

@@ -1,0 +1,23 @@
+{
+ "modello": "hexgrad/Kokoro-82M (vast.ai), voce if_sara",
+ "durate": [
+  2.978,
+  2.743,
+  3.135,
+  3.422,
+  2.691,
+  3.344,
+  2.273,
+  3.605
+ ],
+ "testi": [
+  "POV: è Natale, e a tavola si litiga.",
+  "Primo round: anolini o tortelli?",
+  "Secondo round: brodo di cappone o manzo?",
+  "Terzo round: parmigiano, cucchiaio o montagna?",
+  "Il nonno ha già deciso. Da sempre.",
+  "Su una cosa, però, si è tutti d'accordo: il bis.",
+  "Buon Natale, Piacenza.",
+  "E tu da che parte stai? Rispondi con tre parole."
+ ]
+}

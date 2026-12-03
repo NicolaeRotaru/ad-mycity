@@ -1,27 +1,29 @@
 {
- "data": "03/12/2026, 23:10:07",
+ "data": "04/12/2026, 00:24:51",
  "scheda": {
-  "gpu": "RTX A4000",
-  "dph": 0.2022222222222222,
-  "luogo": "Japan, JP"
+  "gpu": "L40S",
+  "dph": 0.8703703703703703,
+  "luogo": "Finland, FI"
  },
  "misure": {
-  "avvio_s": 164,
-  "modelli_e_lavoro_s": 122
+  "avvio_s": 32,
+  "modelli_e_lavoro_s": 2258
  },
  "tempi_sulla_scheda": {
-  "carica_voci": [
-   6.9
+  "carica_clip": [
+   52.5
   ],
-  "frase": [
-   3.8,
-   0.1,
-   0.1,
-   0.1,
-   0.1,
-   0.1,
-   0.1,
-   0.1
+  "clip": [
+   212.1,
+   217.2,
+   216.5,
+   216.1,
+   217.3,
+   216.4,
+   217.7,
+   217.2,
+   222.6,
+   214.4
   ]
  },
  "licenze": {
@@ -53,7 +55,7 @@
  "errori": [],
  "fatti": {
   "foto": 0,
-  "voci": 1,
-  "clip": 0
+  "voci": 0,
+  "clip": 10
  }
 }

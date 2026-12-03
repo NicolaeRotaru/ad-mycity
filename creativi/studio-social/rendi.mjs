@@ -63,9 +63,17 @@ function testi(v, usaAi = Object.keys(fotoAi(v)).length > 0) {
   if (v.primo_commento) righe.push('', '## Primo commento (Facebook)', v.primo_commento);
   if (v.link) righe.push('', `**Link:** ${v.link}`);
   if (v.da_confermare && v.da_confermare.length) righe.push('', '## Da confermare prima di pubblicare', ...v.da_confermare.map((x) => `- ${x}`));
-  if (v.formato === 'reel') righe.push('', '> Due video: `reel.mp4` con la nostra musica originale; `reel-senza-musica.mp4` per mettere un audio di tendenza dall\'app (aiuta la portata).');
+  if (v.formato === 'reel') righe.push('', existsSync(join(DIR, 'voci', v.id, 'durate.json'))
+    ? '> Due video: `reel.mp4` con la nostra musica originale; `reel-senza-musica.mp4` con voce e suoni ma senza musica, per mettere sotto un audio di tendenza dall\'app a volume basso (aiuta la portata).'
+    : '> Due video: `reel.mp4` con la nostra musica originale; `reel-senza-musica.mp4` per mettere un audio di tendenza dall\'app (aiuta la portata).');
   return righe.join('\n') + '\n';
 }
+
+// gli effetti sonori si scrivono da programma (suoni.py, sempre uguali): se mancano si rifanno, in meno di un secondo
+if (!existsSync(join(DIR, 'suoni', 'aria.wav'))) execFileSync('python3', [join(DIR, 'suoni.py')], { stdio: 'ignore' });
+// volume di partenza di ogni effetto sotto la voce (0-1): i suoni lunghi o fitti stanno più bassi
+// Prima misura (4/12): a 0,35-0,55 e insieme alla voce Gemini non li sentiva proprio. Ora partono sul taglio, prima della frase.
+const VOLUME_SUONO = { aria: 0.12, fruscio: 0.35, pop: 0.6, brodo: 0.8, carta: 0.9, pane: 1.0, saracinesca: 0.85, 'saracinesca-giu': 0.9, campanella: 0.8, campanello: 0.85, notifica: 0.8, clacson: 0.9, strappo: 0.9, posate: 0.8, brindisi: 0.85, grattugia: 0.8, 'passi-neve': 0.8 };
 
 async function apri(browser) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
@@ -112,13 +120,46 @@ async function video(page, voce, opts, cartella, nome, conMusica) {
       execFileSync('python3', [join(DIR, 'musica.py'), base, String(durata), umore, String(seme), info.tagli.map((x) => x.toFixed(2)).join(',')], { stdio: 'ignore' });
     }
     // la voce narrante, frase per frase all'inizio della sua scena; la musica scende sotto la voce
-    const frasi = (opts.voceFile || []).map((f, k) => (f ? { f, t: info.inizi[k] + 0.08 } : null)).filter(Boolean);
-    if (frasi.length) {
+    // (con l'effetto sonoro la frase parte 0,3 s dopo: lo stesso ritardo che il motore dà al karaoke)
+    const frasi = (opts.voceFile || []).map((f, k) => (f ? { f, t: info.inizi[k] + 0.08 + (voce.scene?.[k]?.suono ? 0.3 : 0) } : null)).filter(Boolean);
+    // Gli effetti sonori (Gemini, 3/12: «senza suoni d'ambiente il video sembra un montaggio sterile»): il suono che la
+    // scena nomina (scene[k].suono, da suoni/), un fruscio leggero su ogni taglio e l'aria della stanza sotto tutto.
+    const sfx = [];
+    if (frasi.length || (voce.scene || []).some((sc) => sc.suono)) {
+      (voce.scene || []).forEach((sc, k) => {
+        for (const nome of [].concat(sc.suono || [])) {
+          const f = join(DIR, 'suoni', `${nome}.wav`);
+          if (existsSync(f) && info.inizi[k] !== undefined) sfx.push({ f, t: Math.max(0, info.inizi[k] + Number(sc.suono_t ?? -0.04)), vol: Number(sc.suono_vol ?? VOLUME_SUONO[nome] ?? 0.8) });
+        }
+      });
+      if (frasi.length && existsSync(join(DIR, 'suoni', 'fruscio.wav'))) for (const t of info.tagli) sfx.push({ f: join(DIR, 'suoni', 'fruscio.wav'), t: Math.max(0, t - 0.25), vol: VOLUME_SUONO.fruscio });
+    }
+    const aria = frasi.length && existsSync(join(DIR, 'suoni', 'aria.wav')) ? join(DIR, 'suoni', 'aria.wav') : null;
+    const mixa = (uscita, conLaMusica) => {
       const ing = ['-y', '-loglevel', 'error', '-i', base];
       frasi.forEach((x) => ing.push('-i', x.f));
-      const ritardi = frasi.map((x, k) => `[${k + 1}:a]aresample=48000,adelay=${Math.round(x.t * 1000)}|${Math.round(x.t * 1000)},volume=1.0[v${k}]`).join(';');
-      const mix = `${ritardi};${frasi.map((_, k) => `[v${k}]`).join('')}amix=inputs=${frasi.length}:normalize=0:duration=longest[voce];[voce]asplit=2[voce1][voce2];[0:a]volume=0.55[mus];[mus][voce1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350[duck];[duck][voce2]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[out]`;
-      execFileSync('ffmpeg', [...ing, '-filter_complex', mix, '-map', '[out]', '-ar', '48000', wav]);
+      sfx.forEach((x) => ing.push('-i', x.f));
+      if (aria) ing.push('-stream_loop', '-1', '-i', aria);
+      const g = [], dentro = [], ms = (t) => Math.round(t * 1000);
+      if (frasi.length) {
+        g.push(...frasi.map((x, k) => `[${k + 1}:a]aresample=48000,adelay=${ms(x.t)}|${ms(x.t)},volume=1.0[v${k}]`));
+        g.push(`${frasi.map((_, k) => `[v${k}]`).join('')}amix=inputs=${frasi.length}:normalize=0:duration=longest[voce]`, '[voce]asplit=2[voce1][voce2]');
+        g.push(`[0:a]volume=${conLaMusica ? 0.55 : 0}[mus]`, '[mus][voce1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350[duck]');
+        dentro.push('[duck]', '[voce2]');
+      } else { g.push(`[0:a]volume=${conLaMusica ? 1 : 0}[duck]`); dentro.push('[duck]'); }
+      if (sfx.length) {
+        g.push(...sfx.map((x, j) => `[${1 + frasi.length + j}:a]aresample=48000,adelay=${ms(x.t)}|${ms(x.t)},volume=${x.vol}[s${j}]`));
+        g.push(`${sfx.map((_, j) => `[s${j}]`).join('')}amix=inputs=${sfx.length}:normalize=0:duration=longest[sfx]`);
+        dentro.push('[sfx]');
+      }
+      if (aria) { g.push(`[${1 + frasi.length + sfx.length}:a]aresample=48000,atrim=0:${durata.toFixed(2)},volume=0.10[aria]`); dentro.push('[aria]'); }
+      g.push(`${dentro.join('')}amix=inputs=${dentro.length}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[out]`);
+      execFileSync('ffmpeg', [...ing, '-filter_complex', g.join(';'), '-map', '[out]', '-ar', '48000', uscita]);
+    };
+    if (frasi.length || sfx.length) {
+      mixa(wav, true);
+      // per l'audio di tendenza nell'app: voce e suoni restano, la nostra musica no
+      if (frasi.length) { opts.audioSenzaMusica = join(cartella, '_audio-senza-musica.wav'); mixa(opts.audioSenzaMusica, false); }
     } else {
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', base, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', wav]);
     }
@@ -161,6 +202,10 @@ async function lavora(page, voce) {
     const d = JSON.parse(readFileSync(dv, 'utf8'));
     opts.voce = d.durate; opts.voceFile = d.durate.map((x, k) => (x ? join(DIR, 'voci', voce.id, `${k}.mp3`) : null));
     opts.voceImpronta = JSON.stringify({ durate: d.durate, testi: d.testi || [] });
+    // reel con la voce (i virali): clip e foto vincono sempre su disegni e schermate, niente neve o vapore disegnati
+    // sopra (Gemini, 3/12: «schermate e disegni in mezzo ai video rompono l'illusione»; «la neve finta si vede»)
+    opts.preferisciFoto = true; opts.senzaVelo = true;
+    opts.voceDiFila = /di fila/.test(d.metodo?.metodo || '');
   }
   if (voce.formato === 'storia' && !voce.storia?.foto) {
     const n = Number(String(voce.id).match(/storia-(\d)/)?.[1] || 1), r = fotoDelGiorno(voce, n + 1);
@@ -175,7 +220,11 @@ async function lavora(page, voce) {
     const r = await video(page, voce, { ...opts, formato: 'reel' }, cartella, 'reel', true);
     if (r && !PROVA && opts.voceImpronta && existsSync(r.file) && statSync(r.file).mtimeMs >= t0) writeFileSync(impronta, opts.voceImpronta);
     if (r) {
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', r.file, '-an', '-c:v', 'copy', join(cartella, 'reel-senza-musica.mp4')]);
+      const senza = join(cartella, 'reel-senza-musica.mp4'), am = join(cartella, '_audio-senza-musica.wav');
+      if (existsSync(am)) {
+        execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', r.file, '-i', am, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac', '-b:a', '160k', '-shortest', senza]);
+        rmSync(am);
+      } else execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', r.file, '-an', '-c:v', 'copy', senza]);
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '1.0', '-i', r.file, '-frames:v', '1', '-q:v', '2', join(cartella, 'copertina.jpg')]);
     }
   } else if (voce.formato === 'storia') {

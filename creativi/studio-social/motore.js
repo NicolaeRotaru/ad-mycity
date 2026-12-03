@@ -157,7 +157,9 @@
         + (marchio === 'mycity' ? '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,42,40,0) 45%,rgba(44,42,40,.35) 100%)"></div>' : '')
         + `<div class="chip-ai" style="position:absolute;top:286px;right:64px;font:600 22px Inter;color:#fff;background:rgba(0,0,0,.38);padding:9px 18px;border-radius:999px">Video creato con l'AI</div>`;
       const img = box.firstChild;
-      return { el: box, ai: true, update: (tl) => { const k = Math.max(1, Math.min(vd.n, 1 + Math.floor(tl * 30))); const src = `${vd.dir}/f${String(k).padStart(4, '0')}.jpg`; if (!img.src.endsWith(src)) img.src = src; } };
+      // la clip dura ~3,4 s: se la scena è più lunga rallenta un poco (fino a 0,6×) invece di fermarsi sull'ultimo fotogramma
+      const vel = opts.durataScena ? Math.max(0.6, Math.min(1, (vd.n - 1) / ((opts.durataScena + 0.3) * 30))) : 1;
+      return { el: box, ai: true, update: (tl) => { const k = Math.max(1, Math.min(vd.n, 1 + Math.floor(tl * 30 * vel))); const src = `${vd.dir}/f${String(k).padStart(4, '0')}.jpg`; if (!img.src.endsWith(src)) img.src = src; } };
     }
     // 1) una foto AI vera, se il generatore l'ha fatta
     if (idFoto && opts.foto && opts.foto[idFoto] && !vinceGrafica) {
@@ -166,7 +168,7 @@
         + (marchio === 'mycity' ? '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,42,40,0) 45%,rgba(44,42,40,.35) 100%)"></div>' : '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.15) 0%,rgba(11,11,13,0) 30%)"></div>')
         + `<div class="chip-ai" style="position:absolute;top:286px;right:64px;font:600 22px Inter;color:#fff;background:rgba(0,0,0,.38);padding:9px 18px;border-radius:999px;letter-spacing:.02em">Foto creata con l'AI</div>`;
       const img = box.firstChild, velo = box.querySelector('.velo');
-      return { el: box, ai: true, update: (tl) => { img.style.transform = `scale(${(1.04 + tl * 0.012).toFixed(4)}) translateY(${(-tl * 4).toFixed(1)}px)`; if (effetti.length) velo.innerHTML = unici(veloAnimato(effetti, tl, (idFoto || 'x').length * 131), suf); } };
+      return { el: box, ai: true, update: (tl) => { img.style.transform = `scale(${(1.04 + tl * 0.012).toFixed(4)}) translateY(${(-tl * 4).toFixed(1)}px)`; if (effetti.length && !opts.senzaVelo) velo.innerHTML = unici(veloAnimato(effetti, tl, (idFoto || 'x').length * 131), suf); } };
     }
     const prompt = descrizioneFoto(voce, idFoto), desc = (testoScena || '') + ' ' + prompt;
     if (marchio === 'mycity') {
@@ -342,7 +344,7 @@
       update(tl) {
         f.update(tl);
         const kf = f.el.firstChild; if (kf && kf.style) kf.style.transform = `scale(${(1.12 - 0.07 * ease(tl / 0.6) + tl * 0.012).toFixed(4)})`;
-        const u = Math.max(0, Math.min(0.999, (tl - 0.08) / Math.max(0.5, durVoce)));
+        const u = Math.max(0, Math.min(0.999, (tl - 0.08 - (opts.ritardoVoce || 0)) / Math.max(0.5, durVoce)));
         let w = 0; while (w + 1 < k.parole.length && k.inizio[w + 1] <= u) w++;
         const pz = k.pezzi.findIndex((p) => p.includes(w));
         if (pz !== ultimo || true) {
@@ -368,11 +370,16 @@
       const ultima = i === scene.length - 1;
       let s;
       const dv = opts.voce && opts.voce[i] ? opts.voce[i] : 0;
+      // voce letta di fila (Qwen3, 4/12): le pause vere sono già dentro ogni pezzo, quindi fra una scena e l'altra
+      // basta un soffio; con la voce frase per frase servono 0,3 s, altrimenti le frasi si attaccano
+      // se la scena ha il suo effetto sonoro, la voce parte 0,3 s dopo: prima si sente il suono, poi la frase
+      const rit = dv && sc.suono ? 0.3 : 0;
+      const d = dv ? Math.max(1.2, dv + rit + (opts.voceDiFila ? 0.12 : 0.3)) : Math.max(1.6, Number(sc.durata) || 2.5);
+      const o = { ...opts, durataScena: d, ritardoVoce: rit };
       if (sc.stile === 'cta' || (ultima && !sc.foto)) s = scenaCta(sc, voce, M, marchio);
-      else if (dv) s = scenaParlata(sc, i, voce, M, marchio, opts, dv);
-      else if (sc.foto || (marchio === 'mycity' && /pane quotidiano|kefir|pesto|hummus|pudding/i.test(sc.testo || ''))) s = scenaIllustrata(sc, i, voce, M, marchio, opts);
-      else { const pal = M.fondi[paletta++ % M.fondi.length]; s = scenaTesto(sc, i, voce, M, marchio, opts, pal, false); }
-      const d = dv ? Math.max(1.4, dv + 0.3) : Math.max(1.6, Number(sc.durata) || 2.5);
+      else if (dv) s = scenaParlata(sc, i, voce, M, marchio, o, dv);
+      else if (sc.foto || (marchio === 'mycity' && /pane quotidiano|kefir|pesto|hummus|pudding/i.test(sc.testo || ''))) s = scenaIllustrata(sc, i, voce, M, marchio, o);
+      else { const pal = M.fondi[paletta++ % M.fondi.length]; s = scenaTesto(sc, i, voce, M, marchio, o, pal, false); }
       const r = { ...s, inizio: t0, durata: d };
       t0 += d;
       s.el.style.zIndex = String(100 - i);

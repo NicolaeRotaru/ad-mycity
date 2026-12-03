@@ -1,14 +1,14 @@
 {
- "modello": "hexgrad/Kokoro-82M (vast.ai), voce if_sara",
+ "modello": "Qwen/Qwen3-TTS-12Hz-1.7B (VoiceDesign + Base, vast.ai), voce disegnata «mycity»",
  "durate": [
-  3.5,
-  2.534,
-  2.142,
-  2.952,
-  3.03,
-  3.422,
-  3.082,
-  3.396
+  3.866,
+  2.664,
+  2.011,
+  3.056,
+  3.135,
+  3.683,
+  2.926,
+  3.971
  ],
  "testi": [
   "Alza il volume. Il numero uno si sente all'alba.",
@@ -19,5 +19,31 @@
   "Uno: la saracinesca che si alza alla Vigilia.",
   "È il suono di chi fa il turno anche oggi.",
   "Qual è il tuo numero uno? Riascolta e scrivilo."
- ]
+ ],
+ "metodo": {
+  "metodo": "di fila, tagliata per scena con Whisper",
+  "presa_scelta": 2,
+  "somiglianza_al_testo": 0.941,
+  "trascritto": " Alza il volume. Il numero 1 si sente all'alba. 5. La carta del pacchetto. 4. La campanella. 3. Il coltello nel pane che scrocchia. 2. Il brodo che sobbolle dalla mattina. 1. La saracinesca che si alza alla vigilia. È il suono di chi fa il turno anche oggi. Qual è il tuo numero 1? Riascolta e scrivilo.",
+  "prese": [
+   {
+    "presa": 0,
+    "somiglianza": 0.938,
+    "secondi": 25.36,
+    "tagliata": true
+   },
+   {
+    "presa": 1,
+    "somiglianza": 0.938,
+    "secondi": 22.88,
+    "tagliata": true
+   },
+   {
+    "presa": 2,
+    "somiglianza": 0.941,
+    "secondi": 25.36,
+    "tagliata": true
+   }
+  ]
+ }
 }
