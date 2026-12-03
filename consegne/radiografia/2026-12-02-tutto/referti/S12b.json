@@ -1,20 +1,717 @@
 {
   "sessione": "S12b",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:19",
+  "aggiornato": "2026-12-03 18:43",
   "finita": false,
-  "lotti": [],
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "lib/delivery.ts",
+      "lib/db/migrazione-124.ts",
+      "lib/db/migrazione-148.ts",
+      "lib/db/ripiego-a-gradini.ts",
+      "lib/env.ts",
+      "lib/email/client.ts",
+      "lib/email/unsubscribe.ts",
+      "lib/email/sentinella-posta-ordini.ts",
+      "lib/email/annullo-nel-carrello.ts",
+      "lib/email/ritmo-della-coda.ts",
+      "lib/dominio-unico.ts",
+      "lib/guadagni/negozio.ts",
+      "lib/guadagni/fattorino.ts",
+      "lib/guadagni/giorni.ts",
+      "lib/guadagni/tetto-ordini.ts",
+      "lib/funzioni-al-lancio.ts",
+      "lib/fasce-orarie.ts",
+      "lib/health/checks.ts",
+      "lib/health/titolare-check.ts",
+      "lib/health-env.ts",
+      "lib/kyc/esame-del-documento.ts",
+      "lib/kyc/esame-rider.ts",
+      "lib/kyc/types.ts",
+      "lib/format.ts",
+      "lib/esito-scrittura.ts",
+      "lib/letture-cruscotto.ts",
+      "lib/geo.ts",
+      "lib/fattorini-di-persona.ts",
+      "lib/foto-mancante.ts",
+      "lib/geocodifica.ts",
+      "lib/experiments.ts",
+      "lib/legal/versione.ts",
+      "lib/html-escape.ts",
+      "lib/liste/chiave-di-riga.ts",
+      "lib/image-loader.ts",
+      "lib/image-resize.ts",
+      "lib/immagini/heic-in-jpeg.ts",
+      "lib/immagini-base64.ts",
+      "lib/indirizzi-pubblici.ts",
+      "lib/hooks/useFormAutosave.ts",
+      "lib/ordini/prezzi.ts",
+      "lib/ordini/annullo-del-cliente.ts",
+      "lib/ordini/ordine-in-contanti-puo-nascere.ts",
+      "lib/order-status.ts",
+      "lib/ordini/esporta-ordini.ts",
+      "lib/loyalty.ts",
+      "lib/ordini/merce-che-tengo-io.ts",
+      "lib/ordini/recesso-per-categoria.ts",
+      "lib/ordini/chiave-del-carrello.ts",
+      "lib/ordini/chiave-dopo-l-errore.ts",
+      "lib/ordini/che-fine-ha-fatto-la-pagina-di-pagamento.ts",
+      "lib/ordini/posizione-rider.ts",
+      "lib/ordini/partenza.ts",
+      "lib/ordini/prezzo-cambiato.ts",
+      "lib/ordini/campanella.ts",
+      "lib/notifiche/indirizzo-per-chi-apre.ts",
+      "lib/ordini-recenti.ts",
+      "lib/maggiore-eta.ts",
+      "lib/ordini/fascia-leggibile.ts",
+      "lib/ordini/giri-della-fascia.ts",
+      "lib/ordini/fascia-consegna.ts",
+      "lib/ordini/coordinate-della-consegna.ts",
+      "lib/media/foto-del-negozio.ts",
+      "lib/notifiche-aspetto.ts",
+      "lib/modalita-demo.ts",
+      "lib/ordini/recesso.ts",
+      "lib/ordini/reclamo-aperto-dal-sito.ts",
+      "lib/ordini/reclamo-dei-contanti.ts",
+      "lib/ordini/riepilogo-cassa.ts",
+      "lib/ordini/riepilogo-ordine.ts",
+      "lib/ordini/riga-ordine.ts",
+      "lib/ordini/rimessa-a-scaffale.ts",
+      "lib/ordini/riserve-abbandonate.ts",
+      "lib/ordini/risposta-ordini-cod.ts",
+      "lib/ordini/riuso-della-cassa-aperta.ts",
+      "lib/ordini/rivendica-il-codice-sconto.ts",
+      "lib/ordini/scadenza-accettazione.ts",
+      "lib/ordini/soldi-sulla-carta.ts",
+      "lib/ordini/tentativi-aperti-da-liberare.ts",
+      "lib/ordini/tentativo.ts",
+      "lib/ordini/termine-del-recesso.ts",
+      "lib/ordini/tetto-dei-contanti.ts",
+      "lib/ordini/tetto-ordini.ts",
+      "lib/ordini/un-altro-reso.ts",
+      "lib/ordini/valida-carrello.ts",
+      "lib/ordini/zona-di-consegna.ts",
+      "lib/pagamenti/tasso-autorizzazione.ts",
+      "lib/paginazione.ts",
+      "lib/posizione.ts",
+      "lib/preload-foto.ts",
+      "lib/privacy/cancellazioni-in-sospeso.ts",
+      "lib/privacy/porta-dei-diritti.ts",
+      "lib/products/aiSnapshot.ts",
+      "lib/products/avvisoDellaDettatura.ts",
+      "lib/products/draftFromVision.ts",
+      "lib/products/economics.ts",
+      "lib/products/express.ts",
+      "lib/products/externalAlert.ts",
+      "lib/products/externalSyncShared.ts",
+      "lib/products/mycitySeller.ts",
+      "lib/products/nascondi.ts",
+      "lib/products/persistVariants.ts",
+      "lib/products/persistVariantsServer.ts",
+      "lib/products/quantita-netta.ts",
+      "lib/products/righe-dal-file.ts",
+      "lib/products/salva-dal-browser.ts",
+      "lib/products/schema.ts",
+      "lib/products/sdgSeller.ts",
+      "lib/products/variants.ts",
+      "lib/products/visionShared.ts",
+      "lib/promessa-consegna.ts",
+      "lib/promotions.ts",
+      "lib/push/dispositivo.ts",
+      "lib/push/send.ts",
+      "lib/push/subito.ts",
+      "lib/quando-arriva.ts",
+      "lib/queries/cache-pubblica.ts",
+      "lib/queries/catalogo.ts",
+      "lib/queries/categorie-dei-negozi.ts",
+      "lib/queries/categorie-piene.ts",
+      "lib/queries/categorie-pubbliche.ts",
+      "lib/queries/consegna-veloce-del-negozio.ts",
+      "lib/queries/controparte-della-chat.ts",
+      "lib/queries/cruscotto-oggi.ts",
+      "lib/queries/keys.ts",
+      "lib/queries/metadati-vetrina.ts",
+      "lib/queries/negozio-del-mese.ts",
+      "lib/queries/negozio-dell-ordine.ts",
+      "lib/queries/precarico.ts",
+      "lib/queries/preferiti.ts",
+      "lib/queries/profili-pubblici.ts",
+      "lib/queries/promo-attive.ts",
+      "lib/queries/riepilogo-recensioni-negozio.ts",
+      "lib/queries/scheda-con-venduto-da.ts",
+      "lib/queries/venduto-da.ts",
+      "lib/queries/vetrina-con-memoria.ts",
+      "lib/queries/vetrina-del-sito.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "100-300"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "412-730"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "960-1090"
+      },
+      {
+        "file": "lib/email/avviso-messaggio-negozio.ts",
+        "righe": "40-152"
+      },
+      {
+        "file": "lib/database.types.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": "lib/kyc/providers.ts",
+        "righe": "300-330"
+      },
+      {
+        "file": "lib/image-url.ts",
+        "righe": "88-175"
+      },
+      {
+        "file": "lib/indirizzo-immagine-ammesso.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/home-site.ts",
+        "righe": "500-527"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "righe": "160-230"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "righe": "465-500"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "203-262"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "150-250"
+      },
+      {
+        "file": "lib/ordini/fascia-consegna.ts",
+        "righe": "1-38"
+      },
+      {
+        "file": "lib/metriche-venditore.ts",
+        "righe": "60-134"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "1-662"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "1267-1372"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "1605-1711"
+      },
+      {
+        "file": "lib/metriche-venditore.ts",
+        "righe": "35-235"
+      },
+      {
+        "file": "lib/ordini/consegna-veloce.ts",
+        "righe": "1-248"
+      },
+      {
+        "file": "app/api/cron/expire-stale-orders/route.ts",
+        "righe": "250-350"
+      },
+      {
+        "file": "lib/ordini/veloce-non-confermata.ts",
+        "righe": "660-830"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1185-1205"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1380-1440"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "920-990"
+      },
+      {
+        "file": "lib/ordini/veloce-non-confermata.ts",
+        "righe": "1-118"
+      },
+      {
+        "file": "lib/ordini/veloce-non-confermata.ts",
+        "righe": "466-1131"
+      },
+      {
+        "file": "lib/privacy/avvisi-a-chi-aspetta.ts",
+        "righe": "160-292"
+      },
+      {
+        "file": "lib/privacy/avvisi-a-chi-aspetta.ts",
+        "righe": "630-760"
+      },
+      {
+        "file": "lib/privacy/colonne-personali.ts",
+        "righe": "1-100"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "688-770"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1425-1455"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1679-1790"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "righe": "440-456"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "righe": "880-905"
+      },
+      {
+        "file": "lib/rimborsi/regole-del-rimborso.ts",
+        "righe": "47-171"
+      },
+      {
+        "file": "app/api/returns/create/route.ts",
+        "righe": "180-215"
+      },
+      {
+        "file": "app/api/returns/create/route.ts",
+        "righe": "255-300"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "240-380"
+      },
+      {
+        "file": "lib/products/aiPatch.ts",
+        "righe": "1-50"
+      },
+      {
+        "file": "lib/products/aiPatch.ts",
+        "righe": "505-640"
+      },
+      {
+        "file": "lib/products/aiPatch.ts",
+        "righe": "800-1000"
+      },
+      {
+        "file": "lib/products/aiPatch.ts",
+        "righe": "1185-1322"
+      },
+      {
+        "file": "lib/products/prontoPerLaVendita.ts",
+        "righe": "47-192"
+      },
+      {
+        "file": "lib/products/prontoPerLaVendita.ts",
+        "righe": "510-680"
+      },
+      {
+        "file": "lib/products/salvataggio-tracciato.ts",
+        "righe": "55-160"
+      },
+      {
+        "file": "lib/products/salvataggio-tracciato.ts",
+        "righe": "376-605"
+      },
+      {
+        "file": "lib/products/servizio.ts",
+        "righe": "1-130"
+      },
+      {
+        "file": "lib/privacy/orfani-kyc.ts",
+        "righe": "30-55"
+      },
+      {
+        "file": "lib/privacy/orfani-kyc.ts",
+        "righe": "125-335"
+      },
+      {
+        "file": "lib/privacy/potature-ritenzione.ts",
+        "righe": "263-552"
+      },
+      {
+        "file": "lib/privacy/potature-ritenzione.ts",
+        "righe": "836-969"
+      },
+      {
+        "file": "lib/promesse-pubbliche.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/promesse-pubbliche.ts",
+        "righe": "180-345"
+      },
+      {
+        "file": "lib/promesse-pubbliche.ts",
+        "righe": "380-500"
+      },
+      {
+        "file": "lib/queries/seller-public-profiles.ts",
+        "righe": "1-385"
+      },
+      {
+        "file": "lib/queries/griglia-prodotti.ts",
+        "righe": "196-276"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "lib/db/migrazione-124.ts",
+        "comando": "tests/unit (9 file che importano lib/db/migrazione-124, migrazione-148, ripiego-a-gradini) :: W=/tmp/claude-0/s/714140648328/scratchpad/wt-L01; git -C /home/user/ad-mycity/marketplace worktree add --detach $W HEAD && ln -s /home/user/ad-mycity/marketplace/node_modules $W/node_modules && cd /tmp/claude-0/s/714140648328/scratchpad/wt-L01 && npx vitest run $(grep -rl 'migrazione-124\\|migrazione-148\\|ripiego-a-gradini' tests/unit) ; git -C /home/user/ad-mycity/marketplace worktree remove --force $W",
+        "esito": "9 file, 52 prove verdi"
+      },
+      {
+        "file": "scripts/gen-db-types.mjs",
+        "comando": "W=/tmp/claude-0/s/714140648328/scratchpad/wt-L01; git -C /home/user/ad-mycity/marketplace worktree add --detach $W HEAD && ln -s /home/user/ad-mycity/marketplace/node_modules $W/node_modules && cd /tmp/claude-0/s/714140648328/scratchpad/wt-L01 && node scripts/gen-db-types.mjs && git status --short lib/database.types.ts ; git -C /home/user/ad-mycity/marketplace worktree remove --force $W",
+        "esito": "89 tabelle, 932 colonne, nessuna differenza col file al commit"
+      },
+      {
+        "file": "lib/guadagni/negozio.ts",
+        "comando": "lib/guadagni/negozio.ts, fattorino.ts, giorni.ts (21 mutanti) :: cd /tmp/claude-0/s/714140648328/scratchpad/wt-L02 && node /tmp/claude-0/s/714140648328/scratchpad/prove/L02-mutanti.mjs /tmp/claude-0/s/714140648328/scratchpad/prove/L02-mutanti-guadagni.json",
+        "esito": "con le prove delle pagine (admin/payouts, seller/earnings, rider/earnings) 19 uccisi; sopravvivono N6 (consegne della domenica slittano al lunedì dopo: ritardo, non perdita) e F3 (in arrivo per metodi non carta: solo vetrina) -> minori"
+      },
+      {
+        "file": "lib/guadagni/negozio.ts",
+        "comando": "lib/guadagni/negozio.ts, tetto-ordini.ts (8 mutanti) :: cd /tmp/claude-0/s/714140648328/scratchpad/wt-L02 && node /tmp/claude-0/s/714140648328/scratchpad/prove/L02-mutanti.mjs /tmp/claude-0/s/714140648328/scratchpad/prove/L02-mutanti-guadagni-2.json",
+        "esito": "3 uccisi; 5 sopravvissuti su stati che sui contanti al lancio non nascono (FAILED, contanti senza stato, HELD senza data di consegna) o solo vetrina; la funzione 916 li rifiuta comunque -> minori, non scritti"
+      },
+      {
+        "file": "lib/fasce-orarie.ts",
+        "comando": "lib/fasce-orarie.ts (7 mutanti) :: cd /tmp/claude-0/s/714140648328/scratchpad/wt-L02 && node /tmp/claude-0/s/714140648328/scratchpad/prove/L02-mutanti.mjs /tmp/claude-0/s/714140648328/scratchpad/prove/L02-mutanti-fasce.json",
+        "esito": "6 uccisi su 187 file di prova; S1 (fasciaAmmessa accetta tutto) sopravvive ma è equivalente: campoFasciaConsegna e finestraDellaFascia rifiutano lo stesso"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "comando": "39 prove che importano lib/ordini/prezzi :: (worktree rimosso: ricrearlo come da mandato) /tmp/claude-0/s/714140648328/scratchpad/prove/L03-muta.sh lib/ordini/prezzi.ts '<4 mutazioni: tetto sconti, tetto consegna dopo annullo, codice spedizione gratis, veloce compresa>' ordini/prezzi",
+        "esito": "4 mutanti su 4 uccisi (da 4 a 13 casi rossi ciascuno)"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "comando": "39 prove che importano lib/ordini/annulla :: (worktree rimosso: ricrearlo come da mandato) /tmp/claude-0/s/714140648328/scratchpad/prove/L03-muta.sh lib/ordini/annulla.ts '<7 mutazioni: residuo del rimborso, totale dal giro, credito carta, credito contanti, codice contanti, codice carta, condizione cash_confirmed_at>' \"ordini/annulla'\"",
+        "esito": "7 mutanti su 7 uccisi"
+      },
+      {
+        "file": "lib/ordini/riepilogo-cassa.ts",
+        "comando": "tests/unit (11 prove di riepilogo-cassa) :: L04-mut.sh lib/ordini/riepilogo-cassa.ts …",
+        "esito": "credito oltre il totale e sconto a zero: viste"
+      },
+      {
+        "file": "lib/ordini/riepilogo-ordine.ts",
+        "comando": "tests/unit (6 prove di riepilogo-ordine + 60 della pagina dell'ordine) :: L04-mut.sh lib/ordini/riepilogo-ordine.ts …",
+        "esito": "«Paghi» su consegnato/annullato e bonifico col lordo: viste solo dalla pagina montata; credito tolto: vista"
+      },
+      {
+        "file": "tests/unit/il-giro-notturno-rende-il-resto-dopo-il-cruscotto.test.ts",
+        "comando": "L04-mut.sh lib/ordini/soldi-sulla-carta.ts …",
+        "esito": "vista"
+      },
+      {
+        "file": "lib/ordini/reclamo-dei-contanti.ts",
+        "comando": "tests/unit (3 prove del reclamo dei contanti) :: L04-mut.sh lib/ordini/reclamo-dei-contanti.ts …",
+        "esito": "guardia «niente da restituire» tolta: nessuna prova rossa (minore, non scritto)"
+      },
+      {
+        "file": "lib/ordini/riserve-abbandonate.ts",
+        "comando": "tests/unit (9 prove delle riserve abbandonate) :: L04-mut.sh lib/ordini/riserve-abbandonate.ts …",
+        "esito": "3 mutazioni viste; condizione PENDING sulla presa tolta: nessuna prova rossa (corsa sul magazzino, minore)"
+      },
+      {
+        "file": "lib/ordini/rivendica-il-codice-sconto.ts",
+        "comando": "tests/unit (5 prove del codice sconto) :: L04-mut.sh lib/ordini/rivendica-il-codice-sconto.ts …",
+        "esito": "vista"
+      },
+      {
+        "file": "lib/ordini/veloce-non-confermata.ts",
+        "comando": "tests/unit (35 prove del freno della veloce) :: L04-mut.sh lib/ordini/veloce-non-confermata.ts …",
+        "esito": "quota del negozio, total_price, credito doppio: tutte viste"
+      },
+      {
+        "file": "lib/promotions.ts",
+        "comando": "tests/unit (108 file che importano lib/promotions) :: cd /tmp/claude-0/s/714140648328/scratchpad/wt-L06 && npx vitest run $(grep -rl 'lib/promotions\\|fetchActiveDiscounts\\|discountedUnitCents\\|scontiNonLetti' tests/unit)",
+        "esito": "verdi: 108 file, 567 prove"
+      },
+      {
+        "file": "lib/promotions.ts",
+        "comando": "mutazione lib/promotions.ts (tolto mappa.scontiNonLetti = true) :: stesse prove nella copia",
+        "esito": "rosso: 1 fallita (minori-s01-promozioni.test.ts) — la rete esiste"
+      },
+      {
+        "file": "lib/promotions.ts",
+        "comando": "mutazione lib/promotions.ts (Math.round -> Math.floor in discountedUnitCents) :: stesse prove nella copia",
+        "esito": "rosso: 11 fallite — la rete esiste"
+      },
+      {
+        "file": "lib/quando-arriva.ts",
+        "comando": "mutazione lib/quando-arriva.ts (motivoFasciaRifiutata non trova mai il negozio chiuso) :: cd /tmp/claude-0/s/714140648328/scratchpad/wt-L06 && npx vitest run $(grep -rl 'quando-arriva\\|motivoFasciaRifiutata\\|motivoRitiroRifiutato' tests/unit)",
+        "esito": "rosso: 13 fallite su 921 — la rete esiste"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "lib/design/* nel dettaglio (calcoli di colore e tema notturno)",
+        "perche": "solo interfaccia, nessun percorso di soldi o dati: fuori dall'asticella grave/bloccante"
+      },
+      {
+        "cosa": "lib/email/templates.ts righe 1-100, 300-410, 730-960, 1090-1189 (testi di benvenuto, buoni regalo, preventivi, cancellazione)",
+        "perche": "testi senza cifre di ordine; le cifre degli importi sono state controllate sui chiamanti (cents/100 coerente ovunque)"
+      },
+      {
+        "cosa": "i chiamanti dei ripieghi fuori lotto (lib/stripe/payout.ts, webhook/dispute.ts, rimborso-respinto, cassa/registra-incasso, orders/cod)",
+        "perche": "letti solo nel punto del ripiego: sono di altri lotti"
+      },
+      {
+        "cosa": "uscita dell'AI",
+        "perche": "nessun file del lotto valida l'uscita di un modello: lib/immagini-base64.ts controlla solo l'immagine in ingresso"
+      },
+      {
+        "cosa": "lib/legal/titolare.ts e lib/legal/promessa-cliente-assente.ts riga per riga",
+        "perche": "testi legali già fitti di voci nel registro (titolare non identificabile aperto bloccante); qui solo i campi e le cifre"
+      },
+      {
+        "cosa": "lib/errors.ts e lib/home-site.ts riga per riga",
+        "perche": "traduzioni di messaggi e schema della home: nessun soldo, molte voci già nel registro"
+      },
+      {
+        "cosa": "mutanti sugli interruttori di lib/funzioni-al-lancio.ts",
+        "perche": "218 file di prova da lanciare per ogni mutante; verificato a lettura che le rotte del server leggono carta, codici sconto, buoni e abbonamento"
+      },
+      {
+        "cosa": "falle di sicurezza di lib/indirizzi-pubblici.ts e lib/indirizzo-immagine-ammesso.ts",
+        "perche": "perimetro S04"
+      },
+      {
+        "cosa": "lib/ordini/annulla.ts righe 663-1266 e 1373-1604 (email, lettura del carrello, scrittura del giro riga per riga)",
+        "perche": "coperte da 39 prove che uccidono ogni mutazione provata sui soldi; tempo speso sui file senza registro"
+      },
+      {
+        "cosa": "lib/logger.ts nel dettaglio (contatore errori su Upstash)",
+        "perche": "non tocca soldi né ordini; letto solo l'elenco delle chiavi oscurate"
+      },
+      {
+        "cosa": "lib/preferiti/tocco-del-cuore.ts e lib/privacy/iban-per-email.ts nel dettaglio",
+        "perche": "nessun percorso dei soldi; il registro ha già i minori su questi file"
+      },
+      {
+        "cosa": "veloce-non-confermata.ts righe 119-465 (scelta della fascia e avvisi)",
+        "perche": "coperte da 35 file di prove; mi sono concentrato sulle righe dei soldi (rimborso, credito, conto riscritto), tutte viste dalle mutazioni"
+      },
+      {
+        "cosa": "database vero, Stripe, sito in produzione",
+        "perche": "divieto del mandato: solo copia locale e prove unitarie"
+      },
+      {
+        "cosa": "file AI",
+        "perche": "nel lotto non ce ne sono"
+      },
+      {
+        "cosa": "aiPatch.ts righe 50-500 e 640-800 (regole delle dichiarazioni, tipi dei campi, propostaPerLaChat)",
+        "perche": "già passate da molte riparazioni (R41, R03-018, 1673): ho dato priorità ai percorsi che scrivono prezzo, scorta, stato e categoria"
+      },
+      {
+        "cosa": "potature-ritenzione.ts: la correttezza delle singole finestre di ritenzione e potaKycIscrizioneAMeta",
+        "perche": "S09 ha già lavorato su questo file (S09-001); ho solo verificato che le potature siano chiamate dal lavoro a orario (process-deletions, 0 4 * * *: sì)"
+      },
+      {
+        "cosa": "prove a mutazione sui percorsi dei soldi del lotto (prezzo>0 nel salvataggio, scorte delle varianti)",
+        "perche": "le prove che li coprono ci sono già (minori-s06-modifica-in-blocco, la-scorta-si-confronta-con-quella-vista…, la-porta-del-catalogo-non-scrive-una-scorta…)"
+      },
+      {
+        "cosa": "lib/queries/griglia-prodotti.ts righe 277-672 lette solo per grep",
+        "perche": "solo lettura di vetrina: le differenze di prezzo mostrato sono minori per convenzione del registro, la cassa ricalcola"
+      },
+      {
+        "cosa": "lib/queries/fasce-prodotti.ts, suggerimenti-ricerca.ts, vetrina-negozi.ts per intero",
+        "perche": "letture pubbliche con client anonimo sotto RLS 709; nessun effetto su soldi/dati oltre la vetrina"
+      },
+      {
+        "cosa": "le rotte che chiamano visionShared (app/api/vision/*) e lib/products/draftFromVision.ts",
+        "perche": "fuori lotto; verificato solo che la bozza AI nasce status='draft' e che la copia locale di normalizeLabel è identica"
+      },
+      {
+        "cosa": "prove SQL sul Postgres locale",
+        "perche": "non servite: nessun sospetto da provare sul database"
+      },
+      {
+        "cosa": "lib/db-rows.ts: letto solo in parte, a ricerche mirate (solo export)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/design/contrasto.ts: letto solo in parte, a ricerche mirate (solo export e chi li importa)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/design/cuore-preferito.ts: letto solo in parte, a ricerche mirate (solo export e chi li importa)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/design/tema-notturno.ts: letto solo in parte, a ricerche mirate (solo export e chi li importa)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/legal/titolare.ts: letto solo in parte, a ricerche mirate (grep campi e titolare())",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/legal/promessa-cliente-assente.ts: letto solo in parte, a ricerche mirate (grep esportazioni e cifre)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/errors.ts: letto solo in parte, a ricerche mirate (grep esportazioni)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/griglia-prodotti.ts: letto solo in parte, a ricerche mirate (grep esportazioni)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/installabile.ts: letto solo in parte, a ricerche mirate (grep esportazioni)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/hooks/index.ts: letto solo in parte, a ricerche mirate (grep esportazioni)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/immagine-categoria.ts: letto solo in parte, a ricerche mirate (grep esportazioni)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/logger.ts: letto solo in parte, a ricerche mirate (solo grep: chiavi oscurate e funzioni)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/products/externalSync.ts: letto solo in parte, a ricerche mirate (grep export/price/update)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/products/uploadImages.ts: letto solo in parte, a ricerche mirate (grep operazioni distruttive)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/queries/fasce-prodotti.ts: letto solo in parte, a ricerche mirate (solo grep su prezzo e sconto)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/queries/suggerimenti-ricerca.ts: letto solo in parte, a ricerche mirate (solo grep sui filtri di ricerca)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/queries/vetrina-negozi.ts: letto solo in parte, a ricerche mirate (solo grep su prezzo e funzioni)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      }
+    ]
   },
-  "difetti": [],
-  "scartati": [],
+  "difetti": [
+    {
+      "id": "S12b-001",
+      "trovato_da": "L03",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (API): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "api-backend",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S12b-002",
+      "trovato_da": "L04",
+      "dimensione": "qa-flussi",
+      "titolo": "Chi ritira in negozio e paga in contanti al banco legge sulla pagina dell'ordine «paghi al fattorino alla consegna», anche quando l'ordine è pronto in negozio",
+      "severita": "grave",
+      "file": "lib/ordini/riepilogo-ordine.ts:203-216 · lib/ordini/riepilogo-ordine.ts:96-97 · app/orders/[id]/page.tsx:897-901 · app/orders/[id]/page.tsx:448-455",
+      "descrizione": "statoPagamento (riepilogo-ordine.ts:203-216) decide cosa dire sul pagamento guardando solo metodo, stato del pagamento e stato della consegna: non riceve pickup_in_store. Su un ritiro in negozio in contanti (cod, PENDING, non consegnato) risponde «contanti-da-pagare», e la pagina dell'ordine (page.tsx:897-901) stampa «Paghi X € in contanti al fattorino alla consegna.». Succede in NEW, ACCEPTED e READY: in READY la stessa pagina dice sopra «Pronto in negozio · passa a ritirarlo e mostra il codice» e sotto «paghi al fattorino». Nello stesso riepilogo la riga gratis della consegna (riepilogo-ordine.ts:96-97) scrive «Consegna MyCity · Gratis» su un ordine che non ha consegna, e la testata (page.tsx:448-455, senza fascia → «30-60 min dalla conferma») scrive «Consegna stimata 30-60 min dalla conferma».",
+      "impatto": "Il ritiro in negozio è acceso dal lancio e la carta è spenta (CARTA_ACCESA=false): ogni ritiro è pagato in contanti al banco, quindi ogni ritiro mostra la frase sbagliata. Esempio: Giulia ordina 2 focacce da Pane Quotidiano (12,00 €) col ritiro; la pagina le dice «Paghi 12,00 € in contanti al fattorino alla consegna» e «Consegna stimata 30-60 min»: può restare a casa ad aspettare un fattorino che non arriverà mai, mentre il forno ha la spesa pronta e il tempo per ritirarla scorre. Il negoziante riceve la telefonata, e la prima esperienza del ritiro (il servizio nuovo) è una promessa falsa.",
+      "fix": "Passare pickup_in_store a statoPagamento (OrdinePerIlPagamento) e aggiungere il caso «contanti-al-banco» → «Paghi X € in contanti in negozio, quando ritiri»; nel riepilogo non creare la riga «Consegna MyCity · Gratis» quando pickup_in_store è vero (o chiamarla «Ritiro in negozio · Gratis»); nella testata usare «Ritiro in negozio» invece di «Consegna stimata 30-60 min». Una prova che monta la pagina con pickup_in_store=true (come prove/L04-1.test.ts).",
+      "causa_radice": "Le regole della pagina dell'ordine sono nate quando esisteva solo la consegna col fattorino; il ritiro in negozio è stato acceso dopo e le funzioni pure del riepilogo non ricevono nemmeno la colonna che lo distingue. Stessa classe di S10b-002 (la cassa, prima di ordinare): qui è la pagina dopo l'ordine, in un file diverso, e nessuna delle due riparazioni coprirebbe l'altra.",
+      "prova": "/tmp/claude-0/s/714140648328/scratchpad/prove/L04-1.sh",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1 (rosso), due esecuzioni: 3 prove fallite su 4. Stati NEW, ACCEPTED, READY: la pagina vera montata scrive «Consegna stimata 30-60 min dalla conferma … Consegna MyCity Gratis Totale 12,00 € Paghi 12,00 € in contanti al fattorino alla consegna.»; in READY sopra c'è «Pronto in negozio · passa a ritirarlo e mostra il codice». La quarta prova (verde) mostra che statoPagamento non riceve pickup_in_store e risponde «contanti-da-pagare».",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata L04-1.sh, exit 1 con 3 prove rosse su 4 (NEW, ACCEPTED, READY); i dati sono quelli che scrive la rotta dei contanti (app/api/orders/cod/route.ts:1783-1788); grave regge: ritiro acceso al lancio (lib/ritiro-in-negozio.ts:26) e carta spenta; non riparato su main 7560b76",
+      "gia_noto": null,
+      "perimetro_altrui": "S06",
+      "riservato": false
+    }
+  ],
+  "scartati": [
+    {
+      "id": "S12b-003",
+      "perche": "vero, ma minore: regola ⑳. Verificatore: prova rossa, ma AI_NEGOZI_ACCESA=false (lib/funzioni-al-lancio.ts:75) e la rotta risponde 503; torna grave se l'AI si riaccende"
+    },
+    {
+      "id": "S12b-004",
+      "perche": "vero, ma minore: regola ⑳. Verificatore: prova rossa, ma AI_NEGOZI_ACCESA=false (lib/funzioni-al-lancio.ts:75) e la rotta risponde 503; torna grave se l'AI si riaccende"
+    }
+  ],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
-  "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "domande_per_nicola": [
+    "Due difetti veri sono stati scartati come minori perché l'assistente AI dei negozi è spento al lancio. Primo: dalla chat dell'assistente un alimento può andare in vendita senza sottocategoria, e il cliente lo potrebbe restituire come un prodotto da dispensa. Secondo: correggendo la disponibilità dalla chat si rimettono in vendita pezzi già venduti online. Tutti e due tornano gravi il giorno in cui l'AI si riaccende. Vuoi che vadano nella lista delle cose da riparare prima di riaccenderla? Le prove sono pronte (S12b-003 e S12b-004 negli scartati)."
+  ],
+  "conto": {
+    "agenti": 12,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": "da misurare a fine sessione",
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
