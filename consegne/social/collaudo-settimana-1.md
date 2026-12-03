@@ -3,6 +3,9 @@ tipo: collaudo
 data: 2026-12-02 20:25
 autore: qa-designer, con la lente del direttore-creativo
 oggetto: prima settimana dei social di MyCity e SDG (3-9 dicembre 2026)
+da: 2026-12-03
+a: 2026-12-09
+marchi: mycity, sdg
 esito: da correggere prima di accodare
 ---
 
