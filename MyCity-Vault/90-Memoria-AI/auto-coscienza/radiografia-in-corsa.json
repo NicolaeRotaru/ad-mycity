@@ -1,171 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-03 21:50",
+  "aggiornato": "2026-12-03 21:52",
   "scansioni": [
-    {
-      "quando": "2026-09-03 23:13",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [
-        "AR-916"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/cancello-lotto.mjs": "4739d77dc387",
-        "cervello/chiusura-loop.mjs": "65dd8beb6440",
-        "cervello/due-case.mjs": "10b41939be29",
-        "cervello/esecuzione-prova.mjs": "43af9c1627c4",
-        "cervello/freno-scattato.mjs": "7453f460ba96",
-        "cervello/mappa-copertura.mjs": "563535bd038a",
-        "cervello/mutazioni-senza-esecutore.mjs": "9e1a3eecc266",
-        "cervello/non-vacuita.mjs": "27b312a5c8b2",
-        "cervello/onesta-check.mjs": "fa9184fd7581",
-        "cervello/posto-o-contenuto.mjs": "dde8c2b51088",
-        "cervello/puntatori-scollegati.mjs": "b8145a150c3a",
-        "cervello/ricuci-corsie.mjs": "73c27658bb52",
-        "cervello/round6-applica.mjs": "daa88dd4f75a",
-        "cervello/test-cervello.mjs": "91e9eb7886e4",
-        "cervello/valida-contratti.mjs": "b5e2810d2112"
-      }
-    },
-    {
-      "quando": "2026-09-03 23:58",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [
-        "AR-917"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/cancello-lotto.mjs": "498a154d65a5",
-        "cervello/chiusura-loop.mjs": "65dd8beb6440",
-        "cervello/due-case.mjs": "10b41939be29",
-        "cervello/esecuzione-prova.mjs": "43af9c1627c4",
-        "cervello/freno-scattato.mjs": "7453f460ba96",
-        "cervello/mappa-copertura.mjs": "563535bd038a",
-        "cervello/mutazioni-senza-esecutore.mjs": "9e1a3eecc266",
-        "cervello/non-vacuita.mjs": "e926e7dffd85",
-        "cervello/onesta-check.mjs": "fa9184fd7581",
-        "cervello/posto-o-contenuto.mjs": "dde8c2b51088",
-        "cervello/puntatori-scollegati.mjs": "b8145a150c3a",
-        "cervello/ricuci-corsie.mjs": "73c27658bb52",
-        "cervello/round6-applica.mjs": "daa88dd4f75a",
-        "cervello/test-cervello.mjs": "91e9eb7886e4",
-        "cervello/valida-contratti.mjs": "b5e2810d2112"
-      }
-    },
-    {
-      "quando": "2026-09-04 00:08",
-      "casa": "pannello",
-      "dimensione": "robustezza-errori",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "AR-908",
-        "AR-909"
-      ],
-      "nota": "",
-      "file": {
-        "pannello/src/lib/marketplace-db.ts": "b3897694df74"
-      }
-    },
-    {
-      "quando": "2026-09-04 00:09",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "AR-907",
-        "AR-912"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/spazzata-frase.mjs": "12c8b6557b6f"
-      }
-    },
-    {
-      "quando": "2026-09-04 11:12",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/cancello-lotto.mjs": "498a154d65a5",
-        "cervello/chiusura-loop.mjs": "65dd8beb6440",
-        "cervello/due-case.mjs": "10b41939be29",
-        "cervello/esecuzione-prova.mjs": "43af9c1627c4",
-        "cervello/freno-scattato.mjs": "7453f460ba96",
-        "cervello/mappa-copertura.mjs": "563535bd038a",
-        "cervello/mutazioni-senza-esecutore.mjs": "9e1a3eecc266",
-        "cervello/non-vacuita.mjs": "64d7ac3faec6",
-        "cervello/onesta-check.mjs": "fa9184fd7581",
-        "cervello/posto-o-contenuto.mjs": "dde8c2b51088",
-        "cervello/puntatori-scollegati.mjs": "b8145a150c3a",
-        "cervello/ricuci-corsie.mjs": "73c27658bb52",
-        "cervello/round6-applica.mjs": "daa88dd4f75a",
-        "cervello/test-cervello.mjs": "91e9eb7886e4",
-        "cervello/valida-contratti.mjs": "b5e2810d2112"
-      }
-    },
-    {
-      "quando": "2026-09-04 11:47",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/cancello-lotto.mjs": "f6accd5c861b",
-        "cervello/chiusura-loop.mjs": "65dd8beb6440",
-        "cervello/due-case.mjs": "636c4a93a494",
-        "cervello/esecuzione-prova.mjs": "89e0d6447233",
-        "cervello/freno-scattato.mjs": "32b11687fab1",
-        "cervello/mappa-copertura.mjs": "563535bd038a",
-        "cervello/mutazioni-senza-esecutore.mjs": "9e1a3eecc266",
-        "cervello/non-vacuita.mjs": "2810150eac3a",
-        "cervello/onesta-check.mjs": "fa9184fd7581",
-        "cervello/posto-o-contenuto.mjs": "dde8c2b51088",
-        "cervello/puntatori-scollegati.mjs": "b8145a150c3a",
-        "cervello/ricuci-corsie.mjs": "73c27658bb52",
-        "cervello/round6-applica.mjs": "312087a90f1a",
-        "cervello/test-cervello.mjs": "91e9eb7886e4",
-        "cervello/valida-contratti.mjs": "b5e2810d2112"
-      }
-    },
-    {
-      "quando": "2026-09-04 11:47",
-      "casa": "pannello",
-      "dimensione": "coerenza-azioni",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "pannello/src/app/api/azioni-pronte/route.ts": "01d54eb5a592"
-      }
-    },
     {
       "quando": "2026-09-04 17:53",
       "casa": "macchina",
@@ -8327,6 +8163,120 @@
       "nota": "",
       "file": {
         "cervello/radiografia-sessioni.mjs": "a28cd0f72670"
+      }
+    },
+    {
+      "quando": "2026-12-03 21:52",
+      "casa": "marketplace",
+      "dimensione": "sicurezza-auth",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "Se lo staff accoglie due volte, l'autore riceve due avvisi e la data di quando è stata nascosta si perde"
+      ],
+      "nota": "",
+      "file": {
+        "app/api/admin/segnalazioni/accogli/route.ts": "c4027e3b5cf8"
+      }
+    },
+    {
+      "quando": "2026-12-03 21:52",
+      "casa": "marketplace",
+      "dimensione": "ai-endpoints",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "Il riassunto delle recensioni prende le ultime N righe prima di togliere le nascoste: ne usa meno del previsto"
+      ],
+      "nota": "",
+      "file": {
+        "app/api/ai/reviews-summary/route.ts": "1e33e5acf8dc"
+      }
+    },
+    {
+      "quando": "2026-12-03 21:52",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "Con la posta spenta, la campanella del contante scrive «l'email «email «Nuovo ordine» al negozio»»"
+      ],
+      "nota": "",
+      "file": {
+        "app/api/orders/cod/route.ts": "84d0b46160f0",
+        "app/api/segnalazioni/route.ts": "1bab046f66ad"
+      }
+    },
+    {
+      "quando": "2026-12-03 21:52",
+      "casa": "marketplace",
+      "dimensione": "pagamenti-stripe",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "L'avviso della posta spenta dice «È in coda» anche quando la scrittura in email_queue è fallita"
+      ],
+      "nota": "",
+      "file": {
+        "lib/stripe/webhook/ordini.ts": "70da3eb9b240",
+        "lib/stripe/webhook/posta-non-partita.ts": "9a311c9257ea"
+      }
+    },
+    {
+      "quando": "2026-12-03 21:52",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "Un amministratore collegato vede le recensioni nascoste nella pagina del prodotto, e anche nella media"
+      ],
+      "nota": "",
+      "file": {
+        "migrations/999zo_le_recensioni_si_nascondono.sql": "415773065680"
+      }
+    },
+    {
+      "quando": "2026-12-03 21:52",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "La scheda della chat spegne Applica su un alimento vecchio se la proposta nomina una sottocategoria che il server ignora"
+      ],
+      "nota": "",
+      "file": {
+        "app/admin/segnalazioni/page.tsx": "f1e2bc3c0a52",
+        "components/seller/ProductForm.tsx": "53bb1c8c4386"
+      }
+    },
+    {
+      "quando": "2026-12-03 21:52",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/database.types.ts": "3209bb79009b",
+        "lib/products/prontoPerLaVendita.ts": "e1b6ee8ca137"
       }
     }
   ]

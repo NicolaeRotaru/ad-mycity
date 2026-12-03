@@ -2391,20 +2391,6 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 <!-- SUPERVISIONE-NEGOZI:FINE -->
 
-## Scegli cosa fare di quattro riparazioni del sito rimaste in sospeso (aggiunta 2026-12-03 09:05)
-- **Reparto:** l'AD, campagna «chiudi i gravi del sito» del 2-3/12.
-- **Colore:** 🔴. Ogni riparazione unita va subito online sul sito vero. Per le recensioni serve anche «ok migrazioni».
-- **Il perché:** quattro riparazioni non hanno superato il collaudo dopo un giro di correzione. La regola dice che a quel punto decide Nicola.
-- **Contenuto:** per ognuna basta una parola fra «unisci», «riprova» e «lascia».
-  - Email «nuovo ordine» quando il sito non legge l'indirizzo del negozio. Il consiglio è «unisci»: il difetto grave è riparato, resta una frase sbagliata nell'avviso.
-  - Alimenti senza allergeni. Il consiglio è «unisci»: il modulo dice cosa manca, e il caso che resta oggi non ha dati.
-  - Recensioni nascoste. Il consiglio è «unisci»: una recensione segnalata si nasconde senza cancellarla. Resta la pagella del negozio, che la conta ancora nel voto.
-  - Voto senza «Google» nel rapporto. Il consiglio è «lascia»: la riparazione scarta per errore gli alberghi.
-- **Cosa cambia:** con «unisci» apro una richiesta per ogni riparazione, e la unisci tu. Esempio: le recensioni nascoste vanno online, e la casella si accende dopo il tuo «ok migrazioni».
-- **Se va bene:** le voci gravi si chiudono nel registro, con la loro prova. Il quaderno è consegne/riparazioni/2026-12-02-gravi-sito/PIANO.md.
-
----
-
 ## Rispondi alle domande che sbloccano 68 difetti, anche poche alla volta (aggiunta 2026-11-29 03:25)
 - **Reparto:** l'AD, con @segreteria-ea che ha diviso le schede.
 - **Colore:** 🟢. Sono domande: rispondere non cambia niente da solo, ogni risposta la scrivo io nelle schede.
