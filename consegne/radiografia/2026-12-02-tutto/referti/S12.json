@@ -1,7 +1,7 @@
 {
   "sessione": "S12",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 19:02",
+  "aggiornato": "2026-12-03 19:03",
   "finita": false,
   "lotti": [
     {
@@ -26,6 +26,11 @@
     },
     {
       "id": "L06",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L07",
       "esito": "fatto",
       "perche": null
     },
@@ -169,6 +174,26 @@
       "lib/analytics/chiave-checkout.ts",
       "lib/analytics/ambiente.ts",
       "lib/analytics/errore-registrato.ts",
+      "lib/auth/decisione-portiere.ts",
+      "lib/auth/cookie-di-sessione.ts",
+      "lib/auth/conferma-email.ts",
+      "lib/auth/accettazione-testi.ts",
+      "lib/auth/chiedi-link-di-recupero.ts",
+      "lib/auth/email-recupero-password.ts",
+      "lib/auth/errore-di-accesso.ts",
+      "lib/auth/errori-anti-robot.ts",
+      "lib/auth/errori-nuova-password.ts",
+      "lib/api/dopo-la-risposta.ts",
+      "lib/api/fila-per-richiesta.ts",
+      "lib/api/corpo.ts",
+      "lib/api/leggi-json.ts",
+      "lib/api/provenienza.ts",
+      "lib/api/segreti.ts",
+      "lib/api/porta-col-segreto.ts",
+      "lib/api/errore-database.ts",
+      "lib/audit.ts",
+      "lib/assistenza/porta.ts",
+      "lib/analytics/porta-di-ingresso.ts",
       "vitest.config.ts"
     ],
     "file_letti_in_parte": [
@@ -311,10 +336,6 @@
       {
         "file": "lib/products/uploadImages.ts",
         "righe": "1-101"
-      },
-      {
-        "file": "lib/api/corpo.ts",
-        "righe": "80-100"
       },
       {
         "file": "lib/storage/regole-secchi.ts",
@@ -591,6 +612,82 @@
       {
         "file": "tests/unit/riparazione-r04-modello-ritirato.test.ts",
         "righe": "1-80"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "1-360"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "499-640"
+      },
+      {
+        "file": "lib/api/responses.ts",
+        "righe": "16-77"
+      },
+      {
+        "file": "lib/analytics/server.ts",
+        "righe": "140-309"
+      },
+      {
+        "file": "lib/analytics/sentry-config.ts",
+        "righe": "1-120"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "72-123"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "590-740"
+      },
+      {
+        "file": "lib/supabase/server.ts",
+        "righe": "96-130"
+      },
+      {
+        "file": "lib/errors.ts",
+        "righe": "85-146"
+      },
+      {
+        "file": "lib/legal/versione.ts",
+        "righe": "68-86"
+      },
+      {
+        "file": "app/api/auth/recupero-password/route.ts",
+        "righe": "56-122"
+      },
+      {
+        "file": "app/api/auth/signin/route.ts",
+        "righe": "100-170"
+      },
+      {
+        "file": "app/sign-in/page.tsx",
+        "righe": "36-70"
+      },
+      {
+        "file": "app/sign-in/page.tsx",
+        "righe": "255-300"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "557-565"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "194-201"
+      },
+      {
+        "file": "app/auth/callback/route.ts",
+        "righe": "58-105"
+      },
+      {
+        "file": "migrations/073_activity_tracking.sql",
+        "righe": "19-50"
+      },
+      {
+        "file": "migrations/027_growth_engagement_foundations.sql",
+        "righe": "154-175"
       }
     ],
     "file_eseguiti": [
@@ -643,6 +740,26 @@
         "file": "lib/ai/catalogBatch.ts",
         "comando": "51 prove del lotto, poi 4 mutazioni su catalogBatch.ts e batch.ts",
         "esito": "3 uccise, 1 sopravvissuta (verdetto di conformità mancante preso come «a posto»); il cercatore ha scritto una prova che la uccide"
+      },
+      {
+        "file": "tests/unit/un-intoppo-del-fornitore-non-butta-fuori-chi-e-gia-entrato.test.ts",
+        "comando": "15 file di prova del portiere e del cookie di sessione, poi 4 mutazioni (fornitore muto, cookie del ruolo, strumenti al negozio in verifica, cancellazioni)",
+        "esito": "base 108/108 verdi; 4 mutazioni su 4 fermate dalle prove"
+      },
+      {
+        "file": "tests/unit/la-riaccettazione-guarda-la-versione-a-verbale-non-la-data.test.ts",
+        "comando": "26 file di prova, 3 mutazioni su lib/auth/accettazione-testi.ts",
+        "esito": "3 mutazioni su 3 fermate"
+      },
+      {
+        "file": "tests/unit/minori-s10-accesso.test.ts",
+        "comando": "mutazioni su lib/auth/errore-di-accesso.ts e conferma-email.ts",
+        "esito": "fermate dalle prove"
+      },
+      {
+        "file": "tests/unit/onda3-r08-001-pagine-recupero.test.tsx",
+        "comando": "2 mutazioni su lib/auth/chiedi-link-di-recupero.ts",
+        "esito": "2 sopravvissute: il ripiego del recupero password quando la rotta cade con 5xx non ha prove. Il codice di oggi è giusto e non è un percorso normale: sotto la soglia del grave"
       }
     ],
     "non_guardato": [
@@ -737,6 +854,26 @@
       {
         "cosa": "L06: typecheck di tutto il progetto",
         "perche": "prova pesante; nei file del lotto non ci sono any, @ts-ignore né eslint-disable"
+      },
+      {
+        "cosa": "L07: lib/armonia/* (7 file)",
+        "perche": "geometria e grafica, fuori dalle lenti architettura e ai-endpoints; budget"
+      },
+      {
+        "cosa": "L07: lib/analytics/posthog.tsx, filmato-senza-dati-personali.ts, riconcilia-consenso.ts, visita-prodotto.ts, tracciamento.ts, gtag-avvio.ts, ga.ts, ga-client-id.ts, varianti-dai-cookie.ts, registro-accessi.ts, indirizzo-senza-dati-personali.ts, sentry.tsx",
+        "perche": "letti solo con grep (esportazioni usate, any, ts-ignore): privacy e misure non sono le lenti di S12"
+      },
+      {
+        "cosa": "L07: lib/api/middleware.ts righe 361-498 e 641-838 (freno di rete, lavori a orario, porte interne)",
+        "perche": "già coperti da più di 15 voci del registro; budget"
+      },
+      {
+        "cosa": "L07: lib/audit-azioni.ts",
+        "perche": "solo grep: audit_logs.action è testo libero, due liste non possono rifiutare una riga"
+      },
+      {
+        "cosa": "L07: il link di conferma rimandato (conferma-email.ts verso /auth/callback senza ?code=)",
+        "perche": "dipende dal modello email di Supabase in produzione, fuori dal deposito: non dimostrabile senza il servizio vero"
       },
       {
         "cosa": "lotto L08 intero (31 file: lib/csv-sicuro.ts, lib/cron/*, lib/cron-health.ts, lib/cron-cancellazioni.ts, lib/coupons.ts, lib/contatto-whatsapp.ts, lib/contatti-pubblici.ts, lib/constants.ts e vicini)",
