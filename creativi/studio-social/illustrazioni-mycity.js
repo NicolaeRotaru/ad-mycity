@@ -344,11 +344,12 @@
     },
   };
 
-  // ——— La via accesa (campagna «Piacenza resta accesa», gennaio 2027) ———
+  // ——— La via accesa (campagna «Piacenza resta accesa», dal 7 dicembre 2026 a gennaio 2027) ———
   // Una via di portici di notte con sei vetrine al piano terra. cfg (dal campo `via` della scena o della slide):
   //   accese  quante vetrine sono accese alla fine (0-6): sono botteghe vere che hanno detto sì, o il disegno simbolico dei reel
   //   da      quante sono già accese all'inizio (le altre si accendono una alla volta)
   //   spegni  il filo delle luci di Natale si spegne nel primo secondo
+  //   natale  il filo delle luci di Natale resta acceso (la fase di dicembre, prima del 6 gennaio)
   //   nomi    i nomi sulle tende, solo di chi ha firmato il consenso (nell'ordine in cui si accendono)
   //   statico tutto già fermo alla fine (slide e post)
   const ORDINE_VIA = [2, 4, 0, 5, 1, 3]; // si accende prima il centro, poi i lati
@@ -406,7 +407,8 @@
     if (cfg.esempio) s += `<g><rect x="380" y="${P - 128}" width="320" height="84" rx="42" fill="${C.panna}"/><text x="540" y="${P - 72}" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="44" letter-spacing="4" fill="${C.terraScuro}">ESEMPIO</text></g>`;
     // il selciato col riflesso delle vetrine
     s += selciato(P + 300, true) + alone;
-    // il filo delle luci di Natale che si spegne
+    // il filo delle luci di Natale: acceso e fermo a dicembre, o che si spegne la notte del 6 gennaio
+    if (cfg.natale && !cfg.spegni) s += festone(t, 470, 7);
     if (cfg.spegni) {
       const v = Math.max(0, 1 - ease((t - 0.2) / 0.85)), batt = v > 0 && v < 0.98 ? (Math.sin(t * 40) > 0 ? 1 : 0.35) : 1;
       if (v > 0.01) s += `<g opacity="${(v * batt).toFixed(2)}">${festone(t, 470, 7)}</g>`;

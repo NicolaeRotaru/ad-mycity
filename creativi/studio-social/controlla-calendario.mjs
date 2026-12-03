@@ -2,14 +2,15 @@
 // Controllo meccanico di un calendario social (contratto del brief, consegne/social/BRIEF-SOCIAL.md §4).
 // Nato il 3/12/2026 per i calendari di gennaio 2027: il generatore dei calendari di dicembre stava in una
 // cartella temporanea ed è sparito, quindi i controlli di forma non erano ripetibili.
-// Uso: node controlla-calendario.mjs <calendario.json> [--da AAAA-MM-GG --a AAAA-MM-GG] [--campagna mycity-2027-01] [--riserve]
+// Uso: node controlla-calendario.mjs <calendario.json> [--da AAAA-MM-GG --a AAAA-MM-GG] [--campagna mycity-2027-01] [--riserve | --aggiunta]
 // Esce 0 se è tutto a posto, 1 se c'è anche un solo errore. Gli avvisi non fanno uscire 1.
 import { readFileSync } from 'node:fs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const file = process.argv[2];
 if (!file || file.startsWith('--')) { console.error('uso: node controlla-calendario.mjs <calendario.json> [--da D --a A] [--campagna X] [--riserve]'); process.exit(2); }
-const riserve = process.argv.includes('--riserve');
+// --aggiunta: un calendario che si somma a un altro (la campagna di dicembre sopra il calendario di dicembre): niente controllo «tre storie al giorno»
+const riserve = process.argv.includes('--riserve') || process.argv.includes('--aggiunta');
 let voci;
 try { voci = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { console.error(`JSON non valido: ${e.message}`); process.exit(1); }
 if (!Array.isArray(voci)) { console.error('il calendario deve essere un array'); process.exit(1); }
@@ -35,8 +36,8 @@ for (const v of voci) {
   if (ids.has(id)) err(id, 'id doppio'); ids.add(id);
   for (const k of ['id', 'marchio', 'giorno', 'ora', 'formato', 'canali', 'pilastro', 'obiettivo', 'titolo', 'gancio', 'stato']) if (v[k] === undefined || v[k] === '') err(id, `manca il campo ${k}`);
   const pre = v.marchio === 'mycity' ? 'mc' : 'sdg';
-  const re = new RegExp(`^${pre}-${v.giorno}-(feed|virale|storia-[123])$`);
-  if (!re.test(id)) err(id, `id fuori forma (atteso ${pre}-${v.giorno}-feed|virale|storia-N)`);
+  const re = new RegExp(`^${pre}-${v.giorno}-(feed|virale|campagna|storia-[1-4])$`);
+  if (!re.test(id)) err(id, `id fuori forma (atteso ${pre}-${v.giorno}-feed|virale|campagna|storia-N)`);
   if (da && v.giorno < da) err(id, `giorno ${v.giorno} prima di ${da}`);
   if (a && v.giorno > a) err(id, `giorno ${v.giorno} dopo ${a}`);
   if (!/^\d{2}:\d{2}$/.test(v.ora || '')) err(id, `ora fuori forma: ${v.ora}`);

@@ -104,16 +104,16 @@ V.append(reel(
     'La nostalgia della fine delle feste, il giorno in cui tutti la sentono, e una domanda che chiede una parola sola: apre la serie del 7 gennaio.',
     pilastro='Stagione e comunità', da_confermare=[LUCI]))
 
-# ── Atto 1 · giovedì 7 gennaio: il lancio ──────────────────────────────────────────────────────────────
+# ── Atto 2 · giovedì 7 gennaio: le luci si spengono, le botteghe accese a dicembre restano (la campagna parte il 7/12/2026) ──────────────────────────────────────────────────────────────
 V.append(reel(
-    '2027-01-07', '18:30', 'Il lancio: stanotte hanno spento le luci di Natale', 'Stanotte hanno spento le luci di Natale.',
+    '2027-01-07', '18:30', 'Stanotte hanno spento le luci di Natale. Le botteghe no.', 'Stanotte hanno spento le luci di Natale.',
     [sc('Stanotte hanno spento le luci di Natale.', 'Stanotte hanno spento le luci di Natale.', 3, 'gancio', via={'accese': 0, 'spegni': True}),
      sc('Il centro sembra più buio.', 'Il centro sembra più buio. Più vuoto.', 2.5, 'mc0107v-a'),
      sc('Ma alle sei e mezza del mattino si accende una luce.', 'Ma alle sei e mezza del mattino, in fondo alla via, si accende una luce.', 3.5, 'mc0107v-d'),
      sc('Poi un\'altra.', 'Poi un\'altra. E un\'altra ancora.', 2.5, 'mc0107v-e'),
      sc('Sono le botteghe.', 'Sono le botteghe. Tengono accesa la via anche a gennaio.', 3.5, 'mc0107v-b'),
      sc('Qual è quella che tiene accesa la tua via?', 'Qual è quella che tiene accesa la tua via? Scrivila qui sotto.', 3.5, 'mc0107v-c', 'domanda'),
-     sc('Ogni settimana ne accendiamo fino a tre.', 'Ogni settimana, in questa via, ne accendiamo fino a tre.', 3, sotto='La via è ancora buia. Per poco.', via={'accese': 0}),
+     sc('Queste hanno detto sì a dicembre.', 'Queste hanno detto sì a dicembre. E ogni settimana ne scegliamo fino a tre.', 4, sotto='Ogni settimana ne scegliamo fino a tre.', via={'accese': N, 'da': N}),
      sc('Le luci di Natale si spengono. Le botteghe no.', 'Le luci di Natale si spengono. Le botteghe restano accese.', 3.5, 'cta', sotto='Fai il tuo turno.')],
     [foto('mc0107v-a', 'An empty arcaded street in an old Emilian town at night just after the holidays, bare hooks where Christmas lights used to hang, light fog, wet cobblestones, 35mm f/2, no people'),
      foto('mc0107v-b', 'Hands raising a metal roller shutter of a small shop at dawn, warm light spilling out from inside, breath visible in the cold air, seen from behind, 35mm, no faces'),
@@ -128,22 +128,22 @@ V.append(reel(
     'Stanotte a Piacenza hanno spento le luci di Natale.\n'
     'Ma in ogni via c\'è una bottega che alza la saracinesca anche a gennaio. Anche con la nebbia, anche quando entra poca gente.\n\n'
     'Qual è quella che tiene accesa la tua? Scrivi il suo nome qui sotto.\n'
-    'Ogni settimana ne accendiamo fino a tre: se il titolare dice sì, gli regaliamo un video fatto per lui, lo pubblichiamo insieme e la sua vetrina si accende nella nostra via.\n\n'
+    'Le vetrine che hanno detto sì a dicembre restano accese nella nostra via. Ogni settimana ne scegliamo fino a tre: se il titolare dice sì, gli regaliamo un video fatto per lui, lo pubblichiamo insieme e la sua vetrina si accende.\n\n'
     'Non è un concorso e non si vince niente: è un grazie.\n'
     'Le luci di Natale si spengono. Le botteghe restano accese.',
     'A Piacenza hanno spento le luci di Natale. Qual è la bottega che tiene accesa la tua via? Scrivila nei commenti. #piacenza #botteghepiacenza',
     'Scrivi il nome della bottega che tiene accesa la tua via.',
-    'La settima scena è la stessa via della prima, ancora buia: le vetrine le accenderanno le botteghe che diranno sì. Poi la firma, e si ricomincia dalla via spenta.',
+    'La settima scena è la stessa via della prima, senza le luci di Natale ma con le vetrine accese a dicembre. Poi la firma, e si ricomincia dalle luci che si spengono.',
     'Il manifesto: la via che si spegne e si riaccende, e la domanda a cui si risponde con un nome',
     'Chiede una cosa sola e facile: un nome. Fa sentire chi commenta dalla parte della sua città, e chi viene nominato lo riceve dal suo cliente: è il messaggio che il titolare ripubblica.',
     pilastro='Piacenza che ami', umore='caldo', bpm=78,
     primo_commento='Una bottega per commento, così le leggiamo tutte. Se sei tu il titolare, scrivici ENTRO in privato.',
     da_confermare=[LUCI, 'il tetto «fino a tre a settimana» va bene a Nicola, che contatta i titolari',
-                   'la scena 7 mostra la via con 0 vetrine accese: il 7 gennaio nessuna bottega ha ancora detto sì (anche se Pane Quotidiano ha già detto sì, la sua vetrina si accende sabato 9)']))
+                   'la scena 7 mostra le vetrine accese a dicembre: la fase di dicembre parte il 7/12/2026 (calendario-campagna-dicembre-2026.json)']))
 
 # ── venerdì 8 gennaio: le regole ───────────────────────────────────────────────────────────────────────
 V.append(slide_pezzo(
-    '2027-01-08', '18:30', 'carosello', 'Come si accende una bottega: le regole, in sette slide', 'Come si accende una bottega',
+    '2027-01-08', '18:30', 'carosello', 'Per chi arriva adesso: come si accende una bottega, in sette slide', 'Come si accende una bottega',
     [{'titolo': 'Come si accende una bottega', 'testo': 'Le regole, in sette slide. Salvale e mandale a chi ha una bottega del cuore.', 'foto': 'mc0108-a'},
      {'titolo': 'Primo: scrivi il suo nome', 'testo': 'Nei commenti dei nostri post, oppure rispondendo alla domanda nelle storie. Anche la via, se vuoi.', 'foto': None, 'via': {'accese': 0}},
      {'titolo': 'Secondo: leggiamo tutto', 'testo': 'Ogni settimana scegliamo fino a tre botteghe fra quelle che ci avete scritto.', 'foto': None, 'via': {'accese': 1, 'esempio': True}},
@@ -154,7 +154,7 @@ V.append(slide_pezzo(
     [foto('mc0108-a', 'A warm-lit small shop window under a brick arcade at night in winter, fog, a hand-written chalkboard blurred and unreadable, 35mm, no people', '4:5'),
      foto('mc0108-b', 'Two people talking across a small shop counter, seen from behind one of them, warm light, shelves out of focus, 50mm f/1.8, no identifiable faces', '4:5'),
      foto('mc0108-c', 'Hands holding a smartphone vertically inside a cozy small shop, the screen glowing but unreadable, shelves blurred behind, 50mm, no faces', '4:5')],
-    'Come si accende una bottega, in sette passi. Salva il post.\n\n'
+    'Per chi arriva adesso: come si accende una bottega, in sette passi. Salva il post.\n\n'
     'Scrivi il nome della bottega che tiene accesa la tua via. Ogni settimana ne scegliamo fino a tre, lo diciamo al titolare e, se dice sì, gli regaliamo un video fatto per lui.\n\n'
     'Non è un concorso: non si vince niente. È il nostro modo di dire grazie a chi tiene viva Piacenza anche a gennaio.',
     'Come funziona «Piacenza resta accesa»: scrivi la tua bottega nei commenti, ogni settimana ne accendiamo fino a tre. #piacenza',
@@ -162,7 +162,7 @@ V.append(slide_pezzo(
     primo_commento='Le regole complete sono qui sopra. Domande? Scrivile qui.',
     da_confermare=['legale: che il regalo del video a una bottega scelta fra le segnalate resti fuori dalle regole dei concorsi a premio (chi nomina non riceve niente)']))
 
-# ── sabato 9 gennaio: ACCESA n. 1, Pane Quotidiano (riserva in gennaio-riserve.json) ───────────────────
+# ── sabato 9 gennaio: Pane Quotidiano. DAL 3/12/2026 È IN RISERVA: si accende il 10 dicembre, il 9 gennaio esce il fornaio ───────────────────
 V.append(reel(
     '2027-01-09', '11:30', 'ACCESA n. 1: la prima la accendiamo noi, Pane Quotidiano', 'La prima vetrina la accendiamo noi.',
     [sc('La prima vetrina la accendiamo noi.', 'La prima vetrina di gennaio la accendiamo noi.', 3, 'gancio', via={'accese': 1}),
@@ -227,16 +227,16 @@ V.append(reel(
 PIU = ('Ogni vetrina accesa è una bottega che ha detto sì. La prima l\'abbiamo scelta noi, le altre le avete nominate voi. '
        'La prossima la scegli tu.')
 UNA = 'La prima luce è accesa: l\'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.'
-for giorno, n in [('2027-01-13', 1), ('2027-01-20', 2), ('2027-01-27', 3)]:
+for giorno, n in [('2027-01-13', 13), ('2027-01-20', 20), ('2027-01-27', 27)]:
     V.append(slide_pezzo(
-        giorno, '18:30', 'post', f'La via accesa, settimana {n}', f'La via accesa: settimana {n}',
-        [{'titolo': f'La via accesa: settimana {n}', 'testo': (UNA if N <= 1 else PIU), 'foto': None, 'via': {'accese': N}}],
+        giorno, '18:30', 'post', f'La via accesa: {n} gennaio', f'La via accesa: {n} gennaio',
+        [{'titolo': f'La via accesa: {n} gennaio', 'testo': (UNA if N <= 1 else PIU), 'foto': None, 'via': {'accese': N}}],
         [],
-        f'La nostra via, alla settimana {n} di «Piacenza resta accesa».\n'
+        f'La nostra via, al {n} gennaio.\n'
         + ('Per ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\n' if N <= 1 else
            'Ogni vetrina accesa è una bottega che ha detto sì: la prima l\'abbiamo scelta noi, le altre le avete nominate voi. I loro nomi sono sulle tende.\n\n')
         + 'Manca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.',
-        f'Settimana {n} di «Piacenza resta accesa»: la nostra via, con le botteghe accese finora. Manca la tua? #piacenza',
+        f'La via di «Piacenza resta accesa» al {n} gennaio: le botteghe accese finora. Manca la tua? #piacenza',
         'Scrivi la prossima bottega nei commenti', 'Piacenza che ami', 'commenti',
         da_confermare=[f'testo della slide se le vetrine accese sono più di una: «{PIU}»; con una sola: «{UNA}»',
                        'se non se n\'è accesa nessuna, il post non esce: al suo posto una storia «La via è ancora buia: scrivi il nome della tua bottega»']))
@@ -367,8 +367,8 @@ V.append(reel(
 
 # ── giovedì 28 gennaio: la via che avete acceso ────────────────────────────────────────────────────────
 V.append(reel(
-    '2027-01-28', '18:30', 'La via che abbiamo acceso insieme: il finale di gennaio', 'Il 7 gennaio questa via era buia.',
-    [sc('Il 7 gennaio questa via era buia.', 'Il sette gennaio questa via era buia.', 3, 'gancio', via={'accese': 0, 'spegni': True}),
+    '2027-01-28', '18:30', 'La via che abbiamo acceso insieme: il finale', 'Il 7 dicembre questa via era buia.',
+    [sc('Il 7 dicembre questa via era buia.', 'Il sette dicembre questa via era buia.', 3, 'gancio', via={'accese': 0, 'natale': True}),
      sc('Poi avete cominciato a scrivere.', 'Poi avete cominciato a scrivere dei nomi.', 3, 'mc0128v-c'),
      sc('Una bottega per ogni via.', 'Una bottega per ogni via. Un nome per ogni ricordo.', 3, 'mc0128v-d'),
      sc('Siamo andati a dirlo ai titolari.', 'E noi siamo andati a dirlo ai titolari.', 3, 'mc0128v-a'),
@@ -383,12 +383,12 @@ V.append(reel(
      video('mc0128v-d', 'Slow pan along a row of shop doors under an arcade in the morning'),
      video('mc0128v-a', 'A hand knocking on a shop glass door, slow, from behind'),
      video('mc0128v-b', 'Slow pan along an arcade street with lit shop windows in the morning fog')],
-    'Il 7 gennaio questa via era buia. Poi avete cominciato a scrivere dei nomi, e noi siamo andati a dirlo ai titolari.\n'
+    'Il 7 dicembre questa via era buia. Poi avete cominciato a scrivere dei nomi, e noi siamo andati a dirlo ai titolari.\n'
     'Questa è la via che abbiamo acceso insieme: ogni vetrina è una bottega di Piacenza che ha detto sì.\n\n'
     'Gennaio finisce, il turno no. Manca la tua bottega? Scrivila qui sotto.',
-    'La via delle botteghe che abbiamo acceso insieme a Piacenza a gennaio. Manca la tua? #piacenza #botteghepiacenza',
+    'La via delle botteghe che abbiamo acceso insieme a Piacenza, da dicembre a gennaio. Manca la tua? #piacenza #botteghepiacenza',
     'Manca la tua bottega? Scrivila qui sotto.',
-    'L\'ultima scena è la via accesa che risponde alla via buia della prima, come il reel del 7 gennaio.',
+    'L\'ultima scena è la via accesa che risponde alla via buia della prima, quella del lancio del 7 dicembre.',
     'Il finale: la stessa via del lancio, con le botteghe che hanno detto sì',
     'Chi ha nominato una bottega cerca la sua vetrina e lo manda a chi l\'ha nominata con lui; le botteghe accese lo ripubblicano.',
     pilastro='Stagione e comunità', umore='caldo', bpm=80,
@@ -460,6 +460,14 @@ for v in V:
     if any(w.get('accese', 0) > 0 and not w.get('esempio') for w in vie) and CONTA not in v['da_confermare']:
         v['da_confermare'].append(CONTA)
 
+# La campagna parte il 7/12/2026 (Nicola, 3/12 23:48) e Pane Quotidiano si accende il 10 dicembre: il suo reel del 9/1
+# («La prima vetrina la accendiamo noi») non è più vero. Va in riserva, non si cancella; il 9/1 esce il fornaio (pezzi-content-mycity.py).
+RIS = [v for v in V if v['id'] == 'mc-2027-01-09-feed']
+V = [v for v in V if v['id'] != 'mc-2027-01-09-feed']
+for v in RIS:
+    v['da_confermare'].insert(0, 'In riserva dal 3/12/2026: la campagna parte il 7 dicembre e Pane Quotidiano si accende il 10 dicembre, quindi «la prima vetrina di gennaio» non è più vera. Si usa solo se la fase di dicembre salta')
 with open(OUT, 'w', encoding='utf-8') as f:
     json.dump(V, f, ensure_ascii=False, indent=1)
-print(f'{len(V)} pezzi → {os.path.relpath(OUT)}')
+with open(os.path.join(QUI, '..', '..', 'mycity', 'gennaio-riserve.json'), 'w', encoding='utf-8') as f:
+    json.dump(RIS, f, ensure_ascii=False, indent=1)
+print(f'{len(V)} pezzi → {os.path.relpath(OUT)} · {len(RIS)} in riserva')

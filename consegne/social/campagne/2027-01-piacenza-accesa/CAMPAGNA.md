@@ -1,265 +1,191 @@
 ---
-data: 2026-12-03 23:50
+data: 2026-12-04 00:21
 tipo: campagna
-marchi: [mycity, sdg]
-periodo: 2027-01-02 → 2027-01-31
+marchi: [mycity]
+pubblico: titolari di attività di Piacenza
+periodo: 2026-12-07 → 2027-01-31
 stato: da_approvare
 ---
 
-# Piacenza resta accesa: la campagna di gennaio
+# Piacenza resta accesa: la campagna che porta i negozi su MyCity
 
-> **In due righe.** Tutto gennaio 2027 è scritto: 240 pezzi per MyCity e SDG, controllati da un programma.
-> MyCity chiede ai piacentini il nome della bottega che tiene accesa la loro via; per te ogni nome è un negozio da visitare.
+> **In due righe.** Dal 7 dicembre al 31 gennaio MyCity parla solo ai titolari di Piacenza, e chiede una cosa sola: scrivere ENTRO in privato.
+> Ogni pezzo risponde a una paura vera del negoziante con un fatto, e la via disegnata conta i negozi che entrano davvero.
 
 ## In parole semplici
-Il calendario dei social finisce il 1° gennaio. Questa è la campagna che viene dopo: tutto gennaio 2027, per MyCity e per SDG.
-L'idea di MyCity sta in una frase: **le luci di Natale si spengono, le botteghe restano accese.**
-Il 6 gennaio finisce il Natale in città. Il 7 chiediamo a chi ci segue una cosa sola: scrivere il nome della bottega che tiene accesa la sua via.
-Ogni settimana ne scegliamo fino a tre. Se il titolare dice sì, gli regaliamo un video fatto per lui e lo pubblichiamo insieme.
-La sua vetrina si accende anche in una via disegnata che ogni mercoledì mostra quante botteghe hanno detto sì.
-Per SDG la campagna si chiama «Il piano di gennaio». È per i titolari: quattro settimane, un compito da cinque minuti al giorno per farsi trovare meglio sul telefono.
-In numeri: 30 giorni, 240 pezzi in tutto, cioè 120 per marchio. Ogni giorno escono un pezzo nel feed e tre storie. I reel con la voce sono 24: 15 di MyCity e 9 di SDG.
+Hai deciso due cose. La campagna parte lunedì 7 dicembre. E deve convincere i negozi a entrare su MyCity: parla solo ai titolari.
+La frase è questa: **le luci di Natale si spengono il 6 gennaio, la tua vetrina può restare accesa.** Vuol dire che su MyCity i clienti ordinano anche quando il negozio è chiuso.
+Esempio: lunedì 7 dicembre alle 20:30, a negozio chiuso, esce il reel del lancio. In 28 secondi risponde a tre domande: quanto costa, chi fa il lavoro, di chi sono i clienti. Finisce con «Scrivici ENTRO».
+Poi ogni sera alle 21 una storia risponde a una domanda del negoziante. Il mercoledì alle 13 la via di MyCity mostra quante vetrine si sono accese. Ogni vetrina è un negozio vero entrato su MyCity.
+Gennaio è la seconda fase: le luci si spengono, il negozio ha più tempo, ed è il momento di entrare.
+La versione di prima, quella per i cittadini, è archiviata. SDG non cambia: lo rifai tu in una sessione nuova.
 
 ## Cosa cambia per te
-Gennaio smette di essere un buco: ogni giorno ha il suo pezzo, già scritto e già controllato da un programma.
-Ma soprattutto la campagna lavora per le vendite. Ogni nome scritto nei commenti è una bottega vera di Piacenza, segnalata da un suo cliente.
-È il modo più caldo di presentarti da un titolare: «i tuoi clienti ti hanno nominato». Non devi spiegare MyCity a freddo.
-La tua fatica: fino a tre botteghe a settimana da contattare, venti minuti al giorno di risposte, e il numero della via da aggiornare il mercoledì.
+La campagna lavora direttamente per le vendite: ogni messaggio ENTRO è un titolare che vuole sapere di più. Non devi più passare dai nomi scritti dai clienti.
+Il tuo lavoro: rispondere ai messaggi con le risposte pronte, e passare in negozio da chi dice sì. A dicembre molti diranno «a gennaio»: va bene, la campagna lo prevede.
+I 100 € di pubblicità vanno ai titolari di Piacenza, non a tutti i piacentini. Si paga per raggiungere poche persone giuste.
 
 ## Cosa devi fare
-- **Dire sì o no all'idea.** Se va bene, la campagna esce dal 2 gennaio.
-- **Firmare la spesa per le foto e le clip** (vast.ai). La stima: al massimo 10 $, calcolata sul costo delle settimane 3 e 4. È una card in «Da approvare». Le voci invece sono già fatte, gratis.
-- **Chiedere a Pane Quotidiano** se il 9 gennaio possiamo accendere la sua vetrina per prima, col nome. Il messaggio è pronto più sotto. Se non risponde, esce un pezzo di riserva sul mestiere del fornaio, senza nomi.
-- **Far guardare le regole a un esperto** prima del 7 gennaio: la campagna non dà premi a chi partecipa, quindi non dovrebbe contare come concorso. Lo dico io: conferma un esperto.
-- **Dirmi se la campagna continua a febbraio.** Per ora i pezzi di fine gennaio non lo promettono: il finale dice «Gennaio finisce. Le botteghe restano.»
+- **Dire sì o no entro domenica 6 dicembre.** Se va bene, il lancio esce lunedì 7 alle 20:30.
+- **Aprire i profili di MyCity e l'account Meta Business prima del 7 dicembre.** Senza profili non si parte.
+- **Firmare il piano dei 100 € di pubblicità.** Ogni sponsorizzazione la fai partire tu.
+- **Chiedere a Pane Quotidiano entro mercoledì 9 dicembre** se la sua vetrina può essere la prima accesa nella via di MyCity, il 10 dicembre. Il messaggio è pronto più sotto.
+- **Controllare due cose sul sito prima del 7 dicembre.** La campagna dice che il negozio può scaricare i contatti dei suoi clienti. E dice che ha un'app sola, che suona quando arriva un ordine. Se una delle due non è vera oggi, la tolgo dai pezzi.
 
 ## Cosa non ho verificato
-- **Le date esterne.** Lo spegnimento delle luci il 6 gennaio viene dal programma del Comune (21/11/2026-6/1/2027): da confermare. I saldi del 5 gennaio hanno una fonte sola.
-- **Quanta gente scriverà.** I profili partono quasi da zero: la campagna può prendere pochi nomi. Per questo c'è un piano B con una data precisa (più sotto).
-- **Le foto e le voci.** Le foto non sono ancora fatte, perché costano: nei video della galleria al loro posto ci sono disegni. Le voci le ha lette gratis Kokoro, un modello con licenza libera, ma non le ho ascoltate: da qui non sento l'audio.
-- **La regola sui concorsi.** È una mia lettura, non un parere legale.
-- **Il collaudo.** Un controllore indipendente ha trovato 8 errori gravi e 21 minori. Li ho corretti tutti nei calendari. Il suo secondo controllo è scritto nel referto del collaudo.
+- **Quanti titolari raggiunge la pubblicità.** Meta lo dice solo quando prepari l'inserzione. Con 3 € al giorno se ne raggiunge una parte.
+- **Lo scarico dei contatti e l'app degli ordini.** Sono regole del prodotto scritte nel registro, ma non ho controllato che il sito le abbia già.
+- **Il paragone col 15-30% delle piattaforme di consegna.** Viene dalla ricerca sui negozianti. Non nomina nessun marchio, ma va bene a te dirlo?
+- **Le foto e i video.** Li rifà una sessione nuova col metodo che sta rivedendo l'altra sessione. Qui ci sono i testi, i calendari e la voce del lancio.
+- **Gennaio.** Lo sta riscrivendo il senior dei contenuti: quando torna, lo faccio collaudare.
 
 ---
 
 ## Perché questa campagna (le cinque domande)
-Il manuale chiede cinque domande prima di costruire qualunque cosa. Questa campagna le passa così:
-
 | Domanda | Risposta |
 |---|---|
-| Quale abitudine cambia? | Chi segue la pagina passa da «guardo» a «faccio qualcosa per la mia bottega»: scrive un nome. È un gesto di due secondi. |
-| A quale negozio serve, e cosa gli fa incassare il primo mese? | Alla bottega di quartiere con clienti affezionati: fornai, mercerie, calzolai, fioristi, gastronomie. Riceve un video gratis e una vetrina in più su Instagram nel mese più povero dell'anno. |
-| Rompe uno degli otto paletti? | No. Il negozio non paga niente per il video, i suoi clienti restano suoi, non deve imparare un'app nuova. Il primo risultato (il video pubblicato) si vede in una settimana. |
-| Aggiunge fatica? | Al cittadino nessuna: un commento. Al titolare basta un sì. A te qualche telefonata e qualche visita. |
-| Si vede in cassa entro 2-4 settimane? | Non subito in ordini. Si vede in botteghe nuove da portare su MyCity: ogni nome è un contatto caldo. Gli ordini vengono dopo, quando le botteghe sono dentro. |
+| Quale abitudine cambia? | Il titolare passa da «vendo solo al banco» a «vendo anche a chi ordina dal telefono». Il primo gesto è piccolo: scrivere ENTRO. |
+| A quale negozio serve, e cosa gli fa incassare il primo mese? | A ogni attività che vende qualcosa: botteghe, bar, ristoranti, artigiani. Il primo mese incassa gli ordini arrivati dal sito, consegnati da noi. |
+| Rompe uno degli otto paletti? | No. MyCity è gratis per il negozio, e il 10% sta solo su quello che passa da MyCity. I clienti restano suoi. La pagina la prepariamo noi. |
+| Aggiunge fatica? | Al titolare un messaggio e una visita. A te le visite in negozio. |
+| Si vede in cassa entro 2-4 settimane? | Sì, in negozi entrati: ognuno è un catalogo in più sul sito. Gli ordini arrivano quando i negozi sono dentro. |
 
 ## L'idea: da dove nasce
-A gennaio Piacenza si spegne. Le luci di Natale tornano in cantina, la gente spende meno e il centro sembra più vuoto. In quel buio c'è chi alza la saracinesca comunque, ogni mattina, anche con la nebbia.
-Tutti ne hanno una: il fornaio sotto casa, la merceria dove ti conoscono, il bar dove ti chiamano per nome. Nessuno lo dice mai ad alta voce.
-La campagna dà alle persone un modo semplice per dirlo, e porta il messaggio al titolare. Per lui è un complimento vero, che arriva dai suoi clienti. Per noi è una porta aperta.
+Il titolare di Piacenza ha 52-62 anni e sta 10-12 ore al banco. Compra una sola cosa: più incassi con meno fatica.
+Si fida poco: delle agenzie web, e delle piattaforme di consegna che prendono dal 15 al 30% e si tengono il cliente.
+A gennaio la gente esce meno e il negozio si svuota. La campagna parte da lì: gli offre un modo per vendere anche ai clienti che restano a casa.
+Ogni pezzo risponde a una sua paura con un fatto, senza promesse: niente numeri di vendite che non abbiamo.
 
 ## Le frasi della campagna
 - **Il nome:** Piacenza resta accesa.
-- **La frase che chiude ogni pezzo grande:** Le luci di Natale si spengono. Le botteghe restano accese.
-- **L'invito:** Scrivi il nome della bottega che tiene accesa la tua via.
-- **La firma di sempre (dalla piattaforma creativa):** Fai il tuo turno.
-- **L'hashtag:** #PiacenzaRestaAccesa, nuovo: la ricerca non ha trovato nessuna campagna con questo nome.
+- **La frase del lancio:** Le luci di Natale si spengono. La tua vetrina può restare accesa.
+- **L'invito, sempre lo stesso:** Scrivi ENTRO in privato.
+- **Le risposte che tornano in tutti i pezzi:**
+  - Entrare non costa niente.
+  - Paghi il 10% solo su quello che vendi tramite MyCity.
+  - La pagina la prepariamo noi.
+  - Le consegne le facciamo noi.
+  - I clienti restano tuoi.
+- **Le parole che non usiamo:** «zero commissioni», «tecnologia», «AI», «concorso». Un programma le cerca e si ferma se le trova.
 
-## Come funziona, passo per passo
-1. Chi ci segue scrive nei commenti il nome di una bottega, oppure risponde alla domanda nelle storie della sera. Basta la via, mai l'indirizzo di casa.
-2. Leggiamo i nomi e scegliamo fino a tre botteghe a settimana. Contano i nomi che tornano più volte, ma anche la varietà dei mestieri e dei quartieri.
-   La scelta si fa almeno tre giorni prima dell'uscita: il venerdì per il martedì, il mercoledì per il sabato. Se il titolare non risponde entro due giorni, esce la riserva e il contatore resta com'era.
-3. Tu le contatti, a voce o su WhatsApp.
-4. Se il titolare dice sì, scatti quattro o sei foto della bottega. Noi facciamo il suo video e lo pubblichiamo insieme a lui, con l'invito «collabora» di Instagram.
-5. La sua vetrina si accende nella via disegnata, col suo nome sulla tenda, solo se ci dà il permesso scritto.
-6. Se dice no, non succede niente e non lo nominiamo da nessuna parte.
+## La via di MyCity: il contatore onesto
+Nei pezzi compare sempre la stessa via di notte: un portico con sei archi, e una vetrina in fondo a ogni arco.
+Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity che ci ha detto sì a comparire. Il suo nome va sulla tenda, solo col permesso scritto.
+Il 7 dicembre la via è buia. Dal 10 dicembre si accende la prima vetrina, Pane Quotidiano, se ci dà il permesso.
+Ogni pezzo con una vetrina accesa ha una nota: si rimonta il mercoledì mattina col numero vero. Se nessuno ha detto sì, la via resta buia e il testo lo dice.
+A dicembre sopra il portico c'è il filo delle luci di Natale acceso. Il 7 gennaio si spegne, e le vetrine restano.
+Per un titolare la via conta più di uno slogan. Vede che i colleghi della sua città entrano, ed è così che decide.
 
-**Non è un concorso.** Chi scrive un nome non riceve niente, e non c'è niente da comprare. Il video è un regalo alla bottega, non un premio per chi partecipa. Lo diciamo a chiare lettere nel carosello dell'8 gennaio.
+## La fase di dicembre, pezzo per pezzo
+Il calendario di dicembre c'è già e resta com'è. La campagna ci aggiunge 31 pezzi:
 
-## I quattro atti del mese
-| Quando | Atto | Cosa succede |
+| Quando | Pezzo | Cosa dice |
 |---|---|---|
-| 2-6 gennaio | Le ultime sere delle luci | Conto alla rovescia nelle storie. Il 4: «Guardale bene: mercoledì si spengono». Nel feed escono anche saldi e Befana. |
-| 7-13 gennaio | Il lancio | Il 7 esce il reel manifesto: la via si spegne e si riaccende. L'8 le regole, il 9 la prima vetrina (Pane Quotidiano), il 10 il gioco della via, il 13 la prima via del mercoledì. |
-| 12-26 gennaio | La via si accende | Una bottega accesa il martedì, una il sabato, se hanno detto sì. In mezzo, quattro reel che chiedono un nome in modi diversi. |
-| 28-31 gennaio | Il finale | Il 28 «La via che abbiamo acceso insieme», il 30 l'album delle botteghe pubblicato insieme a loro, il 31 «Gennaio è finito. Le vetrine no.» |
+| lun 7, 20:30 | il reel del lancio, con la voce, al posto del pezzo previsto quel giorno | Gennaio arriva e la gente esce meno. Gratis per il negozio, pagina e consegne le facciamo noi. Scrivici ENTRO. |
+| mar 8, 13:00 | il carosello delle sei domande, al posto del pezzo previsto quel giorno | Quanto costa, cosa c'è nel 10%, chi fa il lavoro, chi consegna, di chi sono i clienti, un'altra app? Poi: come si comincia. |
+| mer 16, 23 e 30, 13:00 | il post della via di MyCity, come secondo post del giorno | Le vetrine accese finora. La prossima può essere la tua. |
+| ogni sera alle 21, dal 7 dicembre al 1° gennaio | 26 storie di 15 parole al massimo | Una domanda del negoziante al giorno, con la risposta. Il 10 la prima vetrina, il 13 e il 20 due sondaggi, il 17 «dicembre è pieno, lo sappiamo». |
 
-## I reel principali di MyCity
-Sono dieci, tutti con la voce. Li ho scritti io; gli altri pezzi del feed e le storie li ha scritti il senior dei contenuti.
+Le ore sono quelle del titolare: la pausa pranzo e la sera dopo la chiusura. I due pezzi sostituiti non si cancellano: restano archiviati.
 
-| Giorno | Il gancio | A cosa serve |
-|---|---|---|
-| lun 4 | Guardale bene. Mercoledì si spengono. | La nostalgia di fine feste, e una domanda lasciata aperta fino a giovedì. |
-| gio 7 | Stanotte hanno spento le luci di Natale. | Il lancio. La via si spegne e resta buia: «Ogni settimana, in questa via, ne accendiamo fino a tre». |
-| sab 9 | La prima vetrina la accendiamo noi. | Pane Quotidiano, con le pagine vere del sito. Se non dice sì, esce la riserva sul fornaio. |
-| dom 10 | Dimmi la via dove passi ogni mattina. | Il gioco dei commenti: tu scrivi la via, gli altri rispondono con la bottega. |
-| gio 14 | Una bottega chiude. Te ne accorgi dopo. | Solo per i cittadini, senza la via: la saracinesca che non si alza più, e il nome da scrivere finché c'è. |
-| dom 17 | A gennaio Piacenza si riconosce dalla nebbia. | La domanda che divide («la ami o la odi?») e la vetrina vista da lontano. |
-| gio 21 | Dietro ogni vetrina accesa c'è una sveglia. | La giornata di chi alza la saracinesca. Chi ha una bottega si riconosce. |
-| dom 24 | C'è un negozio che ti conosce da bambino. | Una vita in sette scene. Si manda a chi c'era, e il nome nei commenti è già una segnalazione. |
-| gio 28 | Il 7 gennaio questa via era buia. | Il finale: la stessa via del lancio, con le botteghe vere che hanno detto sì. |
-| dom 31 | Gennaio è finito. | La chiusura che torna alla prima frase del 7. |
-
-Le altre voci del feed di MyCity:
-- l'8 il carosello delle regole;
-- il 13, il 20 e il 27 il post della via;
-- il 30 l'album;
-- sei pezzi «Mestieri accesi» (merceria, fruttivendolo, calzolaio, fioraia, gastronomia, più il fornaio di riserva), che celebrano un mestiere senza fare nomi.
-
-## La via disegnata: il contatore onesto
-Nei reel e nei post compare sempre la stessa via di notte: un portico con sei archi e una vetrina in fondo a ogni arco. Ogni bottega che dice sì accende una vetrina.
-L'ho aggiunta io al motore che monta i video: il 7 gennaio si vede il filo delle luci di Natale che si spegne, poi le vetrine che si accendono una alla volta.
-**La regola d'onestà:** ogni vetrina accesa è una bottega vera che ha detto sì. Prima del 9 gennaio la via è buia. Dal 9 ne è accesa una, Pane Quotidiano, se ci dà il permesso.
-Nei calendari il numero di prova è 1, cioè la sola Pane Quotidiano. Ogni pezzo con una vetrina accesa ha una nota da confermare: si rimonta il mercoledì mattina col numero vero e i nomi, prima di uscire.
-Se nessuna bottega ha detto sì, il post della via non esce e al suo posto esce un pezzo «Mestieri accesi». Le scene d'atmosfera usano le foto, non il disegno.
-Due casi a parte. Nel carosello delle regole (8 gennaio) il disegno porta la scritta «ESEMPIO». Dalla settima bottega in poi, l'ultima tenda dice «+N».
-Il controllo dei calendari diventa rosso se un pezzo accende una vetrina senza quella nota.
-
-## Il regalo per una bottega accesa
-- Un reel di 20 secondi fatto con le foto della sua bottega, pubblicato insieme sul suo profilo e sul nostro.
-- Una storia da ripubblicare, con il suo nome.
-- Un posto fisso nella via disegnata, fino al finale del 28 gennaio.
-- Se vuoi, una vetrofania «Qui la via resta accesa» per la sua porta. Stamparla costa: è una tua firma, e la grafica la prepara il designer solo se dici sì.
-Il regalo è uguale per tutti e non chiede niente in cambio. Non serve entrare su MyCity per riceverlo.
-Gli diciamo però che MyCity esiste ed è gratis per lui: se vuole, la porta è aperta.
+## La fase di gennaio
+La scrive il senior dei contenuti, con le stesse regole: un pezzo nel feed e tre storie al giorno, dal 2 al 31.
+Il 2-6 gennaio è il conto alla rovescia verso le luci spente. Il 7 esce il rilancio, la mattina dopo le luci spente.
+Dal 12 al 27 un pezzo per ogni paura del negoziante: costi, consegna, clienti, app, come arriva un ordine, quando arrivano i soldi. Il mercoledì c'è la via.
+Il 28 il finale, «La via che abbiamo acceso insieme», e il 31 la chiusura.
+Gli abbonamenti ai servizi, cioè foto, social e sito, compaiono al massimo in un paio di pezzi: sono una scelta a parte.
 
 ## Come la facciamo girare senza follower
-I profili partono quasi da zero: un post non basta a farsi vedere. Per questo la campagna si appoggia a chi ha già un pubblico.
-- **Pane Quotidiano** pubblica insieme a noi il pezzo del 9 gennaio. Così lo vedono i suoi clienti.
-- **Ogni bottega accesa** pubblica il suo video insieme a noi, e lo ripubblica nelle storie. I suoi clienti sono quelli che la nominano.
-- **L'album del 30 gennaio** si pubblica insieme a cinque botteghe al massimo (il limite di Instagram per i collaboratori).
-- **I gruppi Facebook di Piacenza:** due o tre post in tutto, solo dove le regole del gruppo lo permettono. Ognuno è una tua firma, come già scritto nella strategia.
-- **TikTok:** ogni pezzo ha «Piacenza» nel testo, per la scheda «Nelle vicinanze».
-- **Le tue visite:** quando passi in una bottega, puoi dire «scrivi il tuo nome nei commenti del 7 gennaio». È un passaparola vero.
-
-## SDG: Il piano di gennaio
-Per chi ha un'attività, gennaio è il mese col tempo libero. Il piano usa quel tempo: quattro settimane, una cosa alla volta.
-
-| Settimana | Tema | Il reel principale |
-|---|---|---|
-| sab 2 | L'annuncio | «Gennaio è più calmo? Usalo»: il piano comincia lunedì. |
-| 4-10 | La scheda Google | gio 7: «Sulla tua scheda è ancora dicembre?» (l'orario delle feste rimasto lì). dom 10: «Frasi che un titolare dice a gennaio». |
-| 11-17 | Le foto | gio 14: «I tuoi clienti parlano di te: chi ti cerca, cosa trova?». dom 17: «Di che anno è la tua foto?» |
-| 18-24 | Le recensioni | gio 21: «Le recensioni di Natale si chiedono adesso». dom 24: «Una recensione da una stella. Cosa rispondi?» |
-| 25-31 | Il profilo e il sito | gio 28: «San Valentino cade di domenica: la tua scheda cosa dice?». dom 31: «Quattro domande: la tua attività è a posto?» |
-
-Ogni lunedì esce un carosello «Settimana N di 4» da salvare. Ogni mattina nelle storie c'è «Compito di oggi, 5 minuti», in una frase di 15 parole al massimo.
-Ogni pezzo porta a una sola azione: scrivere DIAGNOSI in privato. La diagnosi è gratis.
-SDG parla della campagna di MyCity come di un fatto della città, senza nomi, e solo dall'8 gennaio: «Sui social di MyCity si nominano le botteghe della propria via».
-Sulle recensioni SDG dà un consiglio solo: chiederle a voce a ogni cliente, non solo a chi è contento, come vuole la regola di Google.
+- **La pubblicità:** 100 € in tutto, mostrata solo ai titolari di attività di Piacenza e dintorni. Va sul lancio, sulle sei domande e sul rilancio di gennaio.
+- **Pane Quotidiano:** ripubblica la storia del 10 dicembre, il giorno del suo benvenuto su MyCity. I colleghi lo vedono.
+- **Le tue visite:** ogni negozio che passi ha già visto il reel, o lo vede sul tuo telefono. Il passaparola fra colleghi di via è il canale più forte.
+- **I gruppi di commercianti:** se ci sono gruppi Facebook o chat dei commercianti di Piacenza, due o tre post in tutto, solo dove le regole lo permettono. Ognuno è una tua firma.
 
 ## Come misuriamo, e quando cambiamo strada
 Ogni mercoledì mattina guardo cinque numeri e te li scrivo in una riga:
-1. i nomi di botteghe scritti nei commenti e nelle storie;
-2. le botteghe che hai contattato e quante hanno detto sì;
-3. i messaggi ENTRO e DIAGNOSI arrivati;
-4. le visite al sito dai link della campagna;
-5. gli ordini su MyCity.
+1. i messaggi ENTRO arrivati;
+2. le visite in negozio fissate;
+3. i negozi entrati su MyCity;
+4. la pubblicità: euro spesi, titolari raggiunti, costo di un messaggio;
+5. le visite al sito dai link della campagna.
 
-**La regola per cambiare strada:** se il 13 gennaio i nomi sono meno di 10, passiamo al piano B. Il piano B ha tre mosse:
-- Due post in più nella cerchia della città, dove le regole lo permettono. Sono una tua firma.
-- Le botteghe che conosci già. Chiedi loro di farsi nominare dai clienti.
-- Pane Quotidiano. Gli chiediamo di invitare i suoi clienti a nominare la bottega del cuore.
-I follower non sono un obiettivo: contano i nomi, i sì e i messaggi.
+**La regola per cambiare strada:** se mercoledì 16 dicembre i messaggi ENTRO sono meno di 5, cambiamo il pezzo sponsorizzato e lo mostriamo a un altro gruppo di titolari. Lo stesso controllo si rifà il 13 gennaio.
+I follower e i mi piace non contano: contano i messaggi, le visite e i negozi entrati.
 
 ## I rischi e come li teniamo
 | Rischio | Come lo teniamo |
 |---|---|
-| Pochi nomi nei commenti | Il piano B, che parte il 13 gennaio con una regola precisa. |
-| Il titolare dice no | Non si nomina da nessuna parte. Il posto della settimana resta a un pezzo «Mestieri accesi» senza nomi. |
-| Qualcuno scrive un nome per prendere in giro un negozio | I nomi si leggono prima di scegliere. Nessun nome esce senza il sì scritto del titolare. |
-| Qualcuno scrive il suo indirizzo di casa | Si nasconde il commento. Chiediamo sempre e solo la via di passaggio. |
-| Sembra un concorso | Nessun premio a chi partecipa, scritto nel carosello delle regole. Un esperto lo controlla prima del 7. |
-| La via mostra più botteghe di quelle vere | Ogni pezzo con una vetrina accesa ha la nota «rimontare col numero vero», e il controllo dei calendari si ferma se manca. |
-
-## Privacy e regole
-- Citiamo un cittadino solo se ci dà il permesso, e mai con nome e cognome senza un sì scritto.
-- Le foto delle persone sono di spalle o da lontano. Il motore scrive «Foto creata con l'AI» su ogni foto AI, e l'etichetta AI si accende su ogni pezzo che la usa.
-- Il nome di una bottega va sulla tenda e nell'album solo col consenso scritto del titolare.
-- Le regole dei concorsi a premio (DPR 430/2001) non dovrebbero toccarci, perché chi partecipa non riceve niente. È da confermare con l'esperto legale.
+| Dicembre è il mese più pieno: i titolari non hanno tempo | Lo diciamo noi per primi: «dicembre è pieno, lo sappiamo». Chi scrive ENTRO a dicembre lo visiti a gennaio. |
+| Il titolare teme un'altra piattaforma che prende tanto | Il 10% detto chiaro, con cosa c'è dentro. Mai «zero commissioni» da solo. |
+| La via mostra più negozi di quelli veri | Il controllo dei calendari si ferma se un disegno accende vetrine senza la nota del numero vero. |
+| Un pezzo promette una cosa che il sito non fa ancora | I fatti stanno nelle note di ogni pezzo, con la loro casa nel registro. Prima di uscire controlli lo scarico dei contatti e l'app. |
+| La pubblicità costa più del previsto | Al massimo 3 € al giorno. Si ferma se un messaggio costa più del doppio che nel lancio. |
 
 ## I messaggi pronti
 Partono solo col tuo via: scrivere a persone vere è una tua firma.
 
-**Alla bottega nominata.** A voce o su WhatsApp.
-
-> Buongiorno, sono Nicola di MyCity. A gennaio sui nostri social chiediamo ai piacentini quale bottega tiene accesa la loro via, e alcuni suoi clienti hanno scritto il vostro nome.
-> Ci farebbe piacere ringraziarvi con un piccolo video sulla vostra bottega, fatto da noi, da pubblicare insieme sui vostri social e sui nostri. È gratis e non chiede niente in cambio.
-> Se le va, passo a fare quattro foto quando le è comodo. Se preferisce di no, nessun problema: non la nominiamo.
-
-**A Pane Quotidiano.** Entro il 6 gennaio.
-
-> Buongiorno! Dal 7 gennaio parte sui social di MyCity «Piacenza resta accesa»: le persone scrivono il nome della bottega che tiene accesa la loro via.
-> Vorremmo accendere per prima la vostra, sabato 9 gennaio: un reel sulla bottega, col vostro nome e i prodotti che avete sul sito, pubblicato insieme sul vostro profilo e sul nostro.
-> Ci date il permesso di usare il nome? Se ci mandate quattro o cinque foto della bottega, usiamo quelle al posto delle foto create al computer.
-
-**Nei gruppi Facebook.**
-
-> Le luci di Natale a Piacenza si sono spente, ma in ogni via c'è una bottega che alza la saracinesca anche a gennaio. Qual è quella della vostra via?
-> Le stiamo raccogliendo sulla pagina di MyCity: ogni settimana ne scegliamo fino a tre e, se dicono sì, le ringraziamo con un video fatto per loro. Non è un concorso, è un grazie.
-
-**Risposta a un commento con un nome.**
-
-> Grazie! Ogni settimana ne scegliamo fino a tre: se la scegliamo e dice sì, la sua vetrina si accende nella nostra via.
-
 **Risposta a un messaggio ENTRO.**
 
-> Ciao, grazie del messaggio! Entrare su MyCity è gratis: si paga il 10% solo su quello che vendi tramite MyCity. Ti chiamo io per passare in bottega quando ti è comodo: che orari preferisci?
+> Ciao, grazie del messaggio! Entrare su MyCity non costa niente. C'è il 10% sugli ordini che arrivano da MyCity, e dentro ci sono la pagina, la cassa, la consegna e i clienti nuovi.
+> La pagina la prepariamo noi. Passo in negozio quando ti è comodo, anche a gennaio: che giorno e che orario preferisci?
+
+**A Pane Quotidiano.** Entro mercoledì 9 dicembre, insieme al messaggio sul benvenuto del 10.
+
+> Buongiorno! Da lunedì sui social di MyCity c'è «Piacenza resta accesa», una campagna per i negozi della città.
+> Mostriamo una via disegnata in cui ogni vetrina accesa è un negozio entrato su MyCity. Vorremmo che la prima fosse la vostra, giovedì 10 dicembre, col vostro nome sulla tenda.
+> Ci date il permesso? E se vi va di ripubblicare la storia quel giorno, la vedono anche i vostri colleghi.
+
+**Nei gruppi di commercianti.**
+
+> Buongiorno a tutti. Sono Nicola di MyCity, il negozio online delle attività di Piacenza.
+> Per il negozio è gratis: si paga il 10% solo su quello che si vende tramite MyCity. Pagina e consegne le facciamo noi, e i clienti restano vostri.
+> Se volete saperne di più, scrivetemi in privato.
 
 ## Il tuo lavoro, settimana per settimana
 | Quando | Cosa | Tempo |
 |---|---|---|
-| prima del 2 gennaio | Via alla campagna, firma della spesa, messaggio a Pane Quotidiano | 15 minuti |
-| ogni giorno | Rispondere a commenti e messaggi, con le risposte pronte | 20 minuti |
-| ogni mercoledì e venerdì | Scegliere con me le botteghe delle uscite successive (fino a tre a settimana) | 10 minuti |
-| durante la settimana | Contattare le botteghe scelte e scattare quattro foto da chi dice sì | 20 minuti a bottega |
+| entro domenica 6 dicembre | Via alla campagna, profili e account Meta, firma della pubblicità, controllo di contatti e app | 30 minuti |
+| entro mercoledì 9 dicembre | Messaggio a Pane Quotidiano | 5 minuti |
+| ogni giorno | Rispondere ai messaggi ENTRO e alle domande nei commenti | 15 minuti |
+| durante la settimana | Visitare chi ha detto sì e preparare la sua pagina | 20 minuti a negozio |
 | ogni mercoledì mattina | Confermare il numero e i nomi della via: il post si rimonta | 5 minuti |
+| quando te lo dico | Far partire una sponsorizzazione da Gestione inserzioni | 5 minuti |
 
 ## Le fonti
-- Il programma «Natale a Piacenza», dal 21 novembre 2026 al 6 gennaio 2027: visitpiacenza.it.
-- I saldi invernali in Emilia-Romagna dal 5 gennaio 2027: money.it (fonte unica, da confermare).
-- I collaboratori di un post Instagram, fino a cinque: le guide di Instagram sulla funzione «collabora».
-- I prezzi della consegna, la commissione e gli abbonamenti di SDG: il registro dei fatti.
-- Il comportamento delle piattaforme (invii in privato, tempo di visione, «Nelle vicinanze» di TikTok): la strategia social.
+- Chi è il titolare e cosa teme: la ricerca sul negoziante, riassunta in `CONTESTO_BUSINESS.md`.
+- Entrare gratis, il 10%, la consegna, le regole del prodotto: il registro dei fatti.
+- Le luci di Natale fino al 6 gennaio: il programma «Natale a Piacenza», dal 21 novembre 2026 al 6 gennaio 2027, su visitpiacenza.it.
+- La partenza del 7 dicembre, i 100 € e «solo ai titolari»: le tue decisioni del 3 e del 4 dicembre, nel registro dei fatti e nella bacheca delle sessioni.
 
 ---
 
 ## Dettagli tecnici
 
-**File della campagna** (tutti in `consegne/social/`)
-- `mycity/calendario-gennaio-2027.json`, `sdg/calendario-gennaio-2027.json`: i calendari uniti, 120 voci ciascuno.
-- `mycity/gennaio-riserve.json`: la riserva `mc-2027-01-09-feed` («Mestieri accesi: il fornaio delle 6»), se Pane Quotidiano non dà il consenso.
-- `mycity/gennaio-parte-ad.json`, `sdg/gennaio-parte-ad.json`: i pezzi dell'AD (15 di MyCity, 9 di SDG).
-- `mycity/gennaio-parte-content.json`, `sdg/gennaio-parte-content.json`: i pezzi del senior `content-social` (105 e 111 voci).
-- `consegne/social/collaudo-gennaio-2027.md`: il referto del collaudo indipendente, con le correzioni.
-- `campagne/2027-01-piacenza-accesa/`: questo documento, `PIANO-PEZZI.md`, e i generatori `pezzi-ad-mycity.py`, `pezzi-ad-sdg.py`, `pezzi-content-mycity.py`, `pezzi-content-sdg/build.py`.
+**File della campagna** (in `consegne/social/`)
+- `mycity/calendario-campagna-dicembre-2026.json`: la fase di dicembre, 31 voci dal 7/12 al 1/1. `mc-2026-12-07-campagna` e `mc-2026-12-08-campagna` hanno `sostituisce` (`mc-2026-12-07-feed`, `mc-2026-12-08-feed`); gli altri si aggiungono al calendario di dicembre (`mycity/calendario-30-giorni.json`, dell'altra sessione).
+- `mycity/calendario-gennaio-2027.json` e `mycity/gennaio-riserve.json`: la fase di gennaio per i titolari, dal generatore `pezzi-gennaio-titolari.py` (affidato al senior `content-social` il 2026-12-04 00:20).
+- `campagne/2027-01-piacenza-accesa/`: questo documento, `PIANO-PUBBLICITA.md` (card #296), `rimonta-tutto.sh`, i generatori `pezzi-dicembre-mycity.py` e `pezzi-gennaio-titolari.py`.
+- `campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/`: la versione per i cittadini, archiviata il 2026-12-04 00:15 (con il suo `LEGGIMI.md`). I generatori lì dentro non si rilanciano.
+- SDG: `sdg/calendario-gennaio-2027.json` e i suoi generatori non sono toccati. Attenzione per la sessione di SDG: alcuni pezzi di SDG citano le nomine delle botteghe sui social di MyCity, che non ci sono più.
 
-**Rifare un calendario dopo una modifica**
+**Rifare e controllare dicembre**
 ```bash
-python3 consegne/social/campagne/2027-01-piacenza-accesa/pezzi-ad-mycity.py
+python3 consegne/social/campagne/2027-01-piacenza-accesa/pezzi-dicembre-mycity.py
 ```
 ```bash
-cd creativi/studio-social && node unisci-calendario.mjs ../../consegne/social/mycity/calendario-gennaio-2027.json ../../consegne/social/mycity/gennaio-parte-ad.json ../../consegne/social/mycity/gennaio-parte-content.json
+cd creativi/studio-social && node controlla-calendario.mjs ../../consegne/social/mycity/calendario-campagna-dicembre-2026.json --aggiunta
 ```
-```bash
-cd creativi/studio-social && node controlla-calendario.mjs ../../consegne/social/mycity/calendario-gennaio-2027.json --da 2027-01-02 --a 2027-01-31 --campagna mycity-2027-01
-```
-Per SDG usa gli stessi comandi con `sdg` e `--campagna sdg-2027-01`. `unisci-calendario.mjs` si ferma se due parti hanno lo stesso id.
+Il generatore si ferma se un testo pubblico contiene «zero commissioni», «concorso», «nomina», « ai » o «intelligenza artificiale» (funzione `pubblico`), e se una storia supera 15 parole.
+
+**I fatti nelle note** (`da_confermare` di ogni voce): `F_GRATIS` (`pricing.mycity_gratuita`), `F_DIECI` (`pricing.commissione`), `F_CONSEGNA` (`consegna.raggio`, `consegna.fasce-orarie`, `consegna.promessa`, `logistica.bici-consegna`), `F_CLIENTI`, `F_APP` e `F_PAGINA` (`prodotto.paletti`, regole 2, 3 e 5), `F_PIATTAFORME` (`CONTESTO_BUSINESS.md` §2.1), `F_CHI` (`strategia.cliente-core`).
 
 **Il disegno della via** (`creativi/studio-social/illustrazioni-mycity.js`, `SCENE.viaAccesa`)
-- In una scena, slide o storia: `"via": {"accese": n, "da": n, "spegni": true|false, "nomi": ["…"], "esempio": true|false}` e `"foto": null`.
-- Il disegno ha sei vetrine: da `accese` 7 in su, l'ultima tenda scrive «+N». `esempio` mette la scritta «ESEMPIO» sopra il portico.
-- `da` sono le vetrine già accese all'inizio della scena. `spegni` fa spegnere il filo delle luci di Natale. `nomi` vanno sulle tende, nell'ordine di accensione (centro, poi lati).
-- Il motore (`motore.js`) lo usa solo se il campo `via` c'è. I calendari di dicembre non cambiano.
-- Nelle slide e nei post l'inquadratura si centra sul portico. Nell'ultima scena dei reel, quella con la firma di MyCity, il disegno non c'è.
-- Il controllo `controlla-calendario.mjs` vuole `accese` intero e niente foto insieme al disegno. Da `accese` > 0, se non c'è `esempio`, vuole in `da_confermare` una nota che citi `via.accese` (regola aggiunta dopo il collaudo del 3/12; la prova: togliere la nota a `mc-2027-01-10-feed` lo fa diventare rosso).
+- `"via": {"accese": n, "da": n, "nomi": ["…"], "esempio": bool, "spegni": bool, "natale": bool}` e `"foto": null`.
+- Sei vetrine; da 7 in su l'ultima tenda scrive «+N». `natale` tiene acceso il filo delle luci (tutta la fase di dicembre), `spegni` lo spegne (il 7 gennaio).
+- `controlla-calendario.mjs` vuole, da `accese` > 0 e senza `esempio`, una nota in `da_confermare` che citi `via.accese` (la costante `CONTA`).
 
-**Il rimontaggio del mercoledì**
-1. In cima a `pezzi-ad-mycity.py` e `pezzi-content-mycity.py` cambia `N` col numero vero (i testi del 13, 20 e 27 cambiano da soli fra «una» e «più»); nei pezzi della via aggiungi `nomi`.
-2. Rilancia i due generatori e l'unione.
-3. Rimonta solo quel pezzo con `node rendi.mjs --calendario … --id mc-2027-01-13-feed`.
-Lo stesso vale per il finale (`mc-2027-01-28-feed`, scena 5) e per l'album (`mc-2027-01-30-feed`, slide 1 e 5).
+**Il rimontaggio del mercoledì:** cambia `N` e `NOMI` in cima a `pezzi-dicembre-mycity.py` (e a `pezzi-gennaio-titolari.py` a gennaio), rilancia il generatore, poi rimonta solo i pezzi della via con `node rendi.mjs --calendario … --id <id>`. A dicembre: `mc-2026-12-16-campagna`, `-23-`, `-30-` e le storie `mc-2026-12-10-storia-4`, `-16-`, `-23-`, `-30-`.
 
-**Link e misure:** `utm_campaign=mycity-2027-01` e `sdg-2027-01`, `utm_content` = id della voce.
+**Voci e video:** la voce del lancio (`creativi/studio-social/voci/mc-2026-12-07-campagna/`, Kokoro, 8 frasi) è rifatta sul testo nuovo. I video li rifà una sessione nuova con `bash consegne/social/campagne/2027-01-piacenza-accesa/rimonta-tutto.sh`. La parte della riserva del 9/1 nello script va aggiornata quando il calendario di gennaio è pronto.
 
-**Foto e video:** i prompt sono in `foto_ai` (in inglese, con «no text, no logos, no identifiable faces»). Nei reel eroe di MyCity c'è anche `video_ai`, per le clip di vast.ai.
+**Link e misure:** `utm_campaign=mycity-accesa-2026-12` a dicembre, `mycity-2027-01` a gennaio; `utm_content` = id della voce.

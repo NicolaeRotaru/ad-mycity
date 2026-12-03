@@ -149,11 +149,11 @@
   "campagna": "piacenza-resta-accesa",
   "formato_virale": "Il manifesto: la via che si spegne e si riaccende, e la domanda a cui si risponde con un nome",
   "perche_virale": "Chiede una cosa sola e facile: un nome. Fa sentire chi commenta dalla parte della sua città, e chi viene nominato lo riceve dal suo cliente: è il messaggio che il titolare ripubblica.",
-  "loop": "La settima scena è la stessa via della prima, ancora buia: le vetrine le accenderanno le botteghe che diranno sì. Poi la firma, e si ricomincia dalla via spenta.",
+  "loop": "La settima scena è la stessa via della prima, senza le luci di Natale ma con le vetrine accese a dicembre. Poi la firma, e si ricomincia dalle luci che si spengono.",
   "commento": "Scrivi il nome della bottega che tiene accesa la tua via.",
   "pilastro": "Piacenza che ami",
   "obiettivo": "commenti",
-  "titolo": "Il lancio: stanotte hanno spento le luci di Natale",
+  "titolo": "Stanotte hanno spento le luci di Natale. Le botteghe no.",
   "gancio": "Stanotte hanno spento le luci di Natale.",
   "scene": [
    {
@@ -209,14 +209,15 @@
     "stile": "domanda"
    },
    {
-    "durata": 3,
-    "voce": "Ogni settimana, in questa via, ne accendiamo fino a tre.",
-    "testo": "Ogni settimana ne accendiamo fino a tre.",
-    "sotto": "La via è ancora buia. Per poco.",
+    "durata": 4,
+    "voce": "Queste hanno detto sì a dicembre. E ogni settimana ne scegliamo fino a tre.",
+    "testo": "Queste hanno detto sì a dicembre.",
+    "sotto": "Ogni settimana ne scegliamo fino a tre.",
     "foto": null,
     "stile": "frase",
     "via": {
-     "accese": 0
+     "accese": 1,
+     "da": 1
     }
    },
    {
@@ -281,7 +282,7 @@
    "umore": "caldo",
    "bpm": 78
   },
-  "didascalia": "Stanotte a Piacenza hanno spento le luci di Natale.\nMa in ogni via c'è una bottega che alza la saracinesca anche a gennaio. Anche con la nebbia, anche quando entra poca gente.\n\nQual è quella che tiene accesa la tua? Scrivi il suo nome qui sotto.\nOgni settimana ne accendiamo fino a tre: se il titolare dice sì, gli regaliamo un video fatto per lui, lo pubblichiamo insieme e la sua vetrina si accende nella nostra via.\n\nNon è un concorso e non si vince niente: è un grazie.\nLe luci di Natale si spengono. Le botteghe restano accese.",
+  "didascalia": "Stanotte a Piacenza hanno spento le luci di Natale.\nMa in ogni via c'è una bottega che alza la saracinesca anche a gennaio. Anche con la nebbia, anche quando entra poca gente.\n\nQual è quella che tiene accesa la tua? Scrivi il suo nome qui sotto.\nLe vetrine che hanno detto sì a dicembre restano accese nella nostra via. Ogni settimana ne scegliamo fino a tre: se il titolare dice sì, gli regaliamo un video fatto per lui, lo pubblichiamo insieme e la sua vetrina si accende.\n\nNon è un concorso e non si vince niente: è un grazie.\nLe luci di Natale si spengono. Le botteghe restano accese.",
   "testo_tiktok": "A Piacenza hanno spento le luci di Natale. Qual è la bottega che tiene accesa la tua via? Scrivila nei commenti. #piacenza #botteghepiacenza",
   "hashtag": [
    "#piacenza",
@@ -296,8 +297,9 @@
   "da_confermare": [
    "data dello spegnimento delle luci: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "il tetto «fino a tre a settimana» va bene a Nicola, che contatta i titolari",
-   "la scena 7 mostra la via con 0 vetrine accese: il 7 gennaio nessuna bottega ha ancora detto sì (anche se Pane Quotidiano ha già detto sì, la sua vetrina si accende sabato 9)",
-   "voce narrante creata con l'AI: etichetta AI accesa"
+   "la scena 7 mostra le vetrine accese a dicembre: la fase di dicembre parte il 7/12/2026 (calendario-campagna-dicembre-2026.json)",
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -315,7 +317,7 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Piacenza che ami",
   "obiettivo": "salvataggi",
-  "titolo": "Come si accende una bottega: le regole, in sette slide",
+  "titolo": "Per chi arriva adesso: come si accende una bottega, in sette slide",
   "gancio": "Come si accende una bottega",
   "slide": [
    {
@@ -386,7 +388,7 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Come si accende una bottega, in sette passi. Salva il post.\n\nScrivi il nome della bottega che tiene accesa la tua via. Ogni settimana ne scegliamo fino a tre, lo diciamo al titolare e, se dice sì, gli regaliamo un video fatto per lui.\n\nNon è un concorso: non si vince niente. È il nostro modo di dire grazie a chi tiene viva Piacenza anche a gennaio.",
+  "didascalia": "Per chi arriva adesso: come si accende una bottega, in sette passi. Salva il post.\n\nScrivi il nome della bottega che tiene accesa la tua via. Ogni settimana ne scegliamo fino a tre, lo diciamo al titolare e, se dice sì, gli regaliamo un video fatto per lui.\n\nNon è un concorso: non si vince niente. È il nostro modo di dire grazie a chi tiene viva Piacenza anche a gennaio.",
   "testo_tiktok": "Come funziona «Piacenza resta accesa»: scrivi la tua bottega nei commenti, ogni settimana ne accendiamo fino a tre. #piacenza",
   "hashtag": [
    "#piacenza",
@@ -400,140 +402,6 @@
   "etichetta_ai": true,
   "da_confermare": [
    "legale: che il regalo del video a una bottega scelta fra le segnalate resti fuori dalle regole dei concorsi a premio (chi nomina non riceve niente)"
-  ],
-  "stato": "da_approvare"
- },
- {
-  "id": "mc-2027-01-09-feed",
-  "marchio": "mycity",
-  "giorno": "2027-01-09",
-  "ora": "11:30",
-  "formato": "reel",
-  "canali": [
-   "instagram",
-   "facebook",
-   "tiktok"
-  ],
-  "campagna": "piacenza-resta-accesa",
-  "formato_virale": "Benvenuto in bottega: la prima vetrina accesa, con le pagine vere del sito",
-  "perche_virale": "È la prova che la promessa del 7 gennaio è vera: una vetrina si accende davvero. Se il titolare lo ripubblica, lo vedono i suoi clienti.",
-  "loop": "Si chiude sulla stessa vetrina accesa della prima scena: la via ha una luce, la prossima la decide chi guarda.",
-  "commento": "Scrivi la prossima bottega da accendere.",
-  "pilastro": "Dietro la saracinesca",
-  "obiettivo": "visite al sito",
-  "titolo": "ACCESA n. 1: la prima la accendiamo noi, Pane Quotidiano",
-  "gancio": "La prima vetrina la accendiamo noi.",
-  "scene": [
-   {
-    "durata": 3,
-    "voce": "La prima vetrina di gennaio la accendiamo noi.",
-    "testo": "La prima vetrina la accendiamo noi.",
-    "sotto": null,
-    "foto": null,
-    "stile": "gancio",
-    "via": {
-     "accese": 1
-    }
-   },
-   {
-    "durata": 3.5,
-    "voce": "Pane Quotidiano. La prima bottega entrata su MyCity.",
-    "testo": "Pane Quotidiano.",
-    "sotto": null,
-    "foto": null,
-    "stile": "frase"
-   },
-   {
-    "durata": 2.5,
-    "voce": "Biologico dal millenovecentosettantasei.",
-    "testo": "Biologico dal 1976.",
-    "sotto": null,
-    "foto": "mc0109v-a",
-    "stile": "frase"
-   },
-   {
-    "durata": 3.5,
-    "voce": "Sul sito trovi il kefir di capra, l'hummus, il pesto.",
-    "testo": "Sul sito: kefir di capra, hummus, pesto.",
-    "sotto": null,
-    "foto": null,
-    "stile": "frase"
-   },
-   {
-    "durata": 3.5,
-    "voce": "Perché ci ha creduto per prima, quando la via era ancora buia.",
-    "testo": "Perché la accendiamo?",
-    "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "via": {
-     "accese": 1,
-     "da": 1
-    }
-   },
-   {
-    "durata": 4,
-    "voce": "Ordini su MyCity. Ritiro gratis in bottega, o consegna da tre euro.",
-    "testo": "Ritiro gratis, o consegna da 3 €.",
-    "sotto": null,
-    "foto": "mc0109v-b",
-    "stile": "frase"
-   },
-   {
-    "durata": 3.5,
-    "voce": "La prossima la scegli tu. Scrivi il nome della tua bottega.",
-    "testo": "La prossima la scegli tu.",
-    "sotto": "Fai il tuo turno.",
-    "foto": null,
-    "stile": "cta"
-   }
-  ],
-  "foto_ai": [
-   {
-    "id": "mc0109v-a",
-    "formato": "9:16",
-    "prompt": "Rustic wooden shelves with glass jars of honey and organic preserves in warm morning light, linen cloth, a loaf of bread, 50mm f/2, atmosphere only, not a real shop, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
-   },
-   {
-    "id": "mc0109v-b",
-    "formato": "9:16",
-    "prompt": "A paper shopping bag with a fresh loaf of bread placed on a doorstep of an old Emilian building in soft winter morning light, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
-   }
-  ],
-  "video_ai": [
-   {
-    "id": "mc0109v-a",
-    "prompt": "Slow push-in on wooden shelves with honey jars in warm morning light, 5 seconds, photorealistic, no text, no faces"
-   },
-   {
-    "id": "mc0109v-b",
-    "prompt": "A paper bag with bread on a doorstep, soft light changing slowly, static camera, 5 seconds, photorealistic, no text, no faces"
-   }
-  ],
-  "musica": {
-   "umore": "caldo",
-   "bpm": 88
-  },
-  "didascalia": "La prima vetrina di gennaio la accendiamo noi: Pane Quotidiano, la prima bottega entrata su MyCity.\n\nBiologico dal 1976. Sul sito trovi kefir di capra, hummus e pesto: ritiro in bottega gratis, oppure consegna a casa da 3 €, nella fascia oraria che scegli tu.\n\nLa prossima la scegli tu: scrivi nei commenti la bottega che tiene accesa la tua via.",
-  "testo_tiktok": "La prima bottega accesa di Piacenza: Pane Quotidiano, biologico dal 1976. La prossima la scegli tu. #piacenza #spesaadomiciliopiacenza",
-  "hashtag": [
-   "#piacenza",
-   "#PiacenzaRestaAccesa",
-   "#botteghepiacenza",
-   "#negozipiacenza"
-  ],
-  "cta": "Scrivi la prossima bottega da accendere.",
-  "link": "https://www.mycity-marketplace.com/store/c0b240c0-2a86-4218-9d0f-5154f08ff929/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-09-feed",
-  "primo_commento": "La bottega su MyCity: https://www.mycity-marketplace.com/store/c0b240c0-2a86-4218-9d0f-5154f08ff929/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-09-feed",
-  "etichetta_ai": true,
-  "da_confermare": [
-   "il sì del titolare di Pane Quotidiano a nome, pagina del sito e post insieme (stessa richiesta della card del messaggio a Pane Quotidiano)",
-   "«biologico dal 1976»: il dato viene dal calendario di dicembre, da confermare col titolare",
-   "se il titolare non dice sì entro il 7/1, esce la riserva «Mestieri accesi: il fornaio» (gennaio-riserve.json)",
-   "meglio 4-6 foto vere della bottega scattate da Nicola: sostituiscono le foto AI senza toccare i testi",
-   "consegna «da 3 €»: 3 € per una bottega con almeno 10 € di spesa; più botteghe o spese più piccole costano 1 € in più ciascuna (registro dei fatti, consegna.promessa)",
-   "voce narrante creata con l'AI: etichetta AI accesa",
-   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -716,11 +584,11 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Piacenza che ami",
   "obiettivo": "commenti",
-  "titolo": "La via accesa, settimana 1",
-  "gancio": "La via accesa: settimana 1",
+  "titolo": "La via accesa: 13 gennaio",
+  "gancio": "La via accesa: 13 gennaio",
   "slide": [
    {
-    "titolo": "La via accesa: settimana 1",
+    "titolo": "La via accesa: 13 gennaio",
     "testo": "La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.",
     "foto": null,
     "via": {
@@ -733,8 +601,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "La nostra via, alla settimana 1 di «Piacenza resta accesa».\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
-  "testo_tiktok": "Settimana 1 di «Piacenza resta accesa»: la nostra via, con le botteghe accese finora. Manca la tua? #piacenza",
+  "didascalia": "La nostra via, al 13 gennaio.\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
+  "testo_tiktok": "La via di «Piacenza resta accesa» al 13 gennaio: le botteghe accese finora. Manca la tua? #piacenza",
   "hashtag": [
    "#piacenza",
    "#PiacenzaRestaAccesa",
@@ -766,11 +634,11 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Piacenza che ami",
   "obiettivo": "commenti",
-  "titolo": "La via accesa, settimana 2",
-  "gancio": "La via accesa: settimana 2",
+  "titolo": "La via accesa: 20 gennaio",
+  "gancio": "La via accesa: 20 gennaio",
   "slide": [
    {
-    "titolo": "La via accesa: settimana 2",
+    "titolo": "La via accesa: 20 gennaio",
     "testo": "La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.",
     "foto": null,
     "via": {
@@ -783,8 +651,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "La nostra via, alla settimana 2 di «Piacenza resta accesa».\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
-  "testo_tiktok": "Settimana 2 di «Piacenza resta accesa»: la nostra via, con le botteghe accese finora. Manca la tua? #piacenza",
+  "didascalia": "La nostra via, al 20 gennaio.\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
+  "testo_tiktok": "La via di «Piacenza resta accesa» al 20 gennaio: le botteghe accese finora. Manca la tua? #piacenza",
   "hashtag": [
    "#piacenza",
    "#PiacenzaRestaAccesa",
@@ -816,11 +684,11 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Piacenza che ami",
   "obiettivo": "commenti",
-  "titolo": "La via accesa, settimana 3",
-  "gancio": "La via accesa: settimana 3",
+  "titolo": "La via accesa: 27 gennaio",
+  "gancio": "La via accesa: 27 gennaio",
   "slide": [
    {
-    "titolo": "La via accesa: settimana 3",
+    "titolo": "La via accesa: 27 gennaio",
     "testo": "La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.",
     "foto": null,
     "via": {
@@ -833,8 +701,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "La nostra via, alla settimana 3 di «Piacenza resta accesa».\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
-  "testo_tiktok": "Settimana 3 di «Piacenza resta accesa»: la nostra via, con le botteghe accese finora. Manca la tua? #piacenza",
+  "didascalia": "La nostra via, al 27 gennaio.\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
+  "testo_tiktok": "La via di «Piacenza resta accesa» al 27 gennaio: le botteghe accese finora. Manca la tua? #piacenza",
   "hashtag": [
    "#piacenza",
    "#PiacenzaRestaAccesa",
@@ -1470,23 +1338,23 @@
   "campagna": "piacenza-resta-accesa",
   "formato_virale": "Il finale: la stessa via del lancio, con le botteghe che hanno detto sì",
   "perche_virale": "Chi ha nominato una bottega cerca la sua vetrina e lo manda a chi l'ha nominata con lui; le botteghe accese lo ripubblicano.",
-  "loop": "L'ultima scena è la via accesa che risponde alla via buia della prima, come il reel del 7 gennaio.",
+  "loop": "L'ultima scena è la via accesa che risponde alla via buia della prima, quella del lancio del 7 dicembre.",
   "commento": "Manca la tua bottega? Scrivila qui sotto.",
   "pilastro": "Stagione e comunità",
   "obiettivo": "commenti",
-  "titolo": "La via che abbiamo acceso insieme: il finale di gennaio",
-  "gancio": "Il 7 gennaio questa via era buia.",
+  "titolo": "La via che abbiamo acceso insieme: il finale",
+  "gancio": "Il 7 dicembre questa via era buia.",
   "scene": [
    {
     "durata": 3,
-    "voce": "Il sette gennaio questa via era buia.",
-    "testo": "Il 7 gennaio questa via era buia.",
+    "voce": "Il sette dicembre questa via era buia.",
+    "testo": "Il 7 dicembre questa via era buia.",
     "sotto": null,
     "foto": null,
     "stile": "gancio",
     "via": {
      "accese": 0,
-     "spegni": true
+     "natale": true
     }
    },
    {
@@ -1585,8 +1453,8 @@
    "umore": "caldo",
    "bpm": 80
   },
-  "didascalia": "Il 7 gennaio questa via era buia. Poi avete cominciato a scrivere dei nomi, e noi siamo andati a dirlo ai titolari.\nQuesta è la via che abbiamo acceso insieme: ogni vetrina è una bottega di Piacenza che ha detto sì.\n\nGennaio finisce, il turno no. Manca la tua bottega? Scrivila qui sotto.",
-  "testo_tiktok": "La via delle botteghe che abbiamo acceso insieme a Piacenza a gennaio. Manca la tua? #piacenza #botteghepiacenza",
+  "didascalia": "Il 7 dicembre questa via era buia. Poi avete cominciato a scrivere dei nomi, e noi siamo andati a dirlo ai titolari.\nQuesta è la via che abbiamo acceso insieme: ogni vetrina è una bottega di Piacenza che ha detto sì.\n\nGennaio finisce, il turno no. Manca la tua bottega? Scrivila qui sotto.",
+  "testo_tiktok": "La via delle botteghe che abbiamo acceso insieme a Piacenza, da dicembre a gennaio. Manca la tua? #piacenza #botteghepiacenza",
   "hashtag": [
    "#piacenza",
    "#PiacenzaRestaAccesa",

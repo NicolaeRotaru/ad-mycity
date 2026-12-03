@@ -194,12 +194,12 @@
     ],
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "visite al sito",
-    "titolo": "Storia 20:30: conto alla rovescia verso giovedì 7",
-    "gancio": "Giovedì ti chiediamo una cosa.",
+    "titolo": "Storia 20:30: conto alla rovescia verso le luci spente del 6",
+    "gancio": "Mercoledì si spengono le luci di Natale. Le botteghe no.",
     "storia": {
-      "testo": "Giovedì ti chiediamo una cosa.",
+      "testo": "Mercoledì si spengono le luci di Natale. Le botteghe no.",
       "adesivo": "conto-alla-rovescia",
-      "adesivo_testo": "Giovedì 7 gennaio",
+      "adesivo_testo": "Mercoledì 6 gennaio, luci spente",
       "opzioni": null,
       "foto": null
     },
@@ -397,12 +397,12 @@
     ],
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "visite al sito",
-    "titolo": "Storia 20:30: conto alla rovescia verso giovedì 7",
-    "gancio": "Ancora quattro giorni. Giovedì ti chiediamo una cosa.",
+    "titolo": "Storia 20:30: conto alla rovescia verso le luci spente del 6",
+    "gancio": "Ancora tre sere di luci. Poi restano le vetrine.",
     "storia": {
-      "testo": "Ancora quattro giorni. Giovedì ti chiediamo una cosa.",
+      "testo": "Ancora tre sere di luci. Poi restano le vetrine.",
       "adesivo": "conto-alla-rovescia",
-      "adesivo_testo": "Giovedì 7 gennaio",
+      "adesivo_testo": "Mercoledì 6 gennaio, luci spente",
       "opzioni": null,
       "foto": null
     },
@@ -505,12 +505,12 @@
     ],
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "visite al sito",
-    "titolo": "Storia 20:30: conto alla rovescia verso giovedì 7",
-    "gancio": "Tre giorni. Giovedì ti chiediamo una cosa.",
+    "titolo": "Storia 20:30: conto alla rovescia verso le luci spente del 6",
+    "gancio": "Due sere di luci. Guarda bene anche le vetrine.",
     "storia": {
-      "testo": "Tre giorni. Giovedì ti chiediamo una cosa.",
+      "testo": "Due sere di luci. Guarda bene anche le vetrine.",
       "adesivo": "conto-alla-rovescia",
-      "adesivo_testo": "Giovedì 7 gennaio",
+      "adesivo_testo": "Mercoledì 6 gennaio, luci spente",
       "opzioni": null,
       "foto": null
     },
@@ -718,12 +718,12 @@
     ],
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "visite al sito",
-    "titolo": "Storia 20:30: conto alla rovescia verso giovedì 7",
-    "gancio": "Due giorni. Giovedì ti chiediamo una cosa.",
+    "titolo": "Storia 20:30: conto alla rovescia verso le luci spente del 6",
+    "gancio": "Domani sera le ultime luci di Natale. Le botteghe restano.",
     "storia": {
-      "testo": "Due giorni. Giovedì ti chiediamo una cosa.",
+      "testo": "Domani sera le ultime luci di Natale. Le botteghe restano.",
       "adesivo": "conto-alla-rovescia",
-      "adesivo_testo": "Giovedì 7 gennaio",
+      "adesivo_testo": "Mercoledì 6 gennaio, luci spente",
       "opzioni": null,
       "foto": null
     },
@@ -883,12 +883,12 @@
     ],
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "visite al sito",
-    "titolo": "Storia 20:30: conto alla rovescia verso giovedì 7",
-    "gancio": "Domani ti chiediamo una cosa.",
+    "titolo": "Storia 20:30: conto alla rovescia verso le luci spente del 6",
+    "gancio": "Stanotte si spengono le luci di Natale. Le vetrine accese restano.",
     "storia": {
-      "testo": "Domani ti chiediamo una cosa.",
+      "testo": "Stanotte si spengono le luci di Natale. Le vetrine accese restano.",
       "adesivo": "conto-alla-rovescia",
-      "adesivo_testo": "Domani, giovedì 7 gennaio",
+      "adesivo_testo": "Stanotte, luci spente",
       "opzioni": null,
       "foto": null
     },
@@ -916,7 +916,7 @@
     ],
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "visite al sito",
-    "titolo": "Storia 08:00: Il lancio: scrivi la bottega",
+    "titolo": "Storia 08:00: Luci spente, botteghe accese",
     "gancio": "Stanotte hanno spento le luci di Natale.",
     "storia": {
       "testo": "Stanotte hanno spento le luci di Natale.",
@@ -1157,9 +1157,135 @@
     "primo_commento": null,
     "etichetta_ai": true,
     "da_confermare": [
-      "Neutra di proposito: vale sia per il reel di Pane Quotidiano (AD) sia per la riserva del fornaio"
+      "Il reel del giorno è il fornaio, «Mestieri accesi», senza nomi"
     ],
     "stato": "da_approvare"
+  },
+  {
+    "id": "mc-2027-01-09-feed",
+    "marchio": "mycity",
+    "giorno": "2027-01-09",
+    "ora": "11:30",
+    "formato": "reel",
+    "canali": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "pilastro": "Mestieri accesi",
+    "obiettivo": "commenti",
+    "titolo": "Mestieri accesi: il fornaio delle 6",
+    "gancio": "Il profumo del pane, alle sei.",
+    "scene": [
+      {
+        "durata": 2.5,
+        "voce": "Il profumo del pane alle sei del mattino.",
+        "testo": "Il profumo del pane, alle sei.",
+        "sotto": null,
+        "foto": "mc0109r-a",
+        "stile": "gancio"
+      },
+      {
+        "durata": 2.5,
+        "voce": "L'impasto che riposa tutta la notte.",
+        "testo": "L'impasto che riposa di notte.",
+        "sotto": null,
+        "foto": "mc0109r-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.5,
+        "voce": "Il forno aperto, la pala che va e viene.",
+        "testo": "Il forno aperto, la pala che va.",
+        "sotto": null,
+        "foto": "mc0109r-c",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.0,
+        "voce": "La crosta che canta appena esce.",
+        "testo": "La crosta che canta.",
+        "sotto": null,
+        "foto": "mc0109r-d",
+        "stile": "frase"
+      },
+      {
+        "durata": 2.0,
+        "voce": "Il primo sacchetto, ancora caldo.",
+        "testo": "Il primo sacchetto, ancora caldo.",
+        "sotto": null,
+        "foto": "mc0109r-e",
+        "stile": "frase"
+      },
+      {
+        "durata": 3.5,
+        "voce": "Un fornaio tiene accesa la via: la sveglia con il profumo.",
+        "testo": "Un fornaio sveglia la via col profumo.",
+        "sotto": null,
+        "foto": "mc0109r-b",
+        "stile": "frase"
+      },
+      {
+        "durata": 4.5,
+        "voce": "Conosci un fornaio che tiene accesa la tua via? Scrivilo nei commenti.",
+        "testo": "Conosci un fornaio che tiene accesa la tua via?",
+        "sotto": "scrivilo nei commenti",
+        "foto": null,
+        "stile": "domanda",
+        "via": {
+          "accese": 1
+        }
+      }
+    ],
+    "foto_ai": [
+      {
+        "id": "mc0109r-a",
+        "formato": "9:16",
+        "prompt": "Warm loaves of bread fresh from the oven on a wooden peel, steam rising, early morning bakery light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0109r-b",
+        "formato": "9:16",
+        "prompt": "Baker's floured hands kneading dough on a wooden table before dawn, soft tungsten light, 85mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0109r-c",
+        "formato": "9:16",
+        "prompt": "Long wooden peel sliding trays of bread in and out of a brick oven, glowing embers, 35mm f/2, no faces, hands and arms only, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0109r-d",
+        "formato": "9:16",
+        "prompt": "Close-up of a golden crusty loaf cracking as it cools on a rack, warm light, 100mm macro f/2.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      },
+      {
+        "id": "mc0109r-e",
+        "formato": "9:16",
+        "prompt": "Hands handing over a paper bag of warm bread across a wooden counter at 6 am, warm light, 50mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      }
+    ],
+    "musica": {
+      "umore": "caldo",
+      "bpm": 90
+    },
+    "didascalia": "Il profumo del pane alle sei del mattino. L'impasto che riposa tutta la notte, il forno aperto, la crosta che canta appena esce.\n\nA Piacenza un fornaio sveglia la via con il profumo.\n\nConosci un fornaio che tiene accesa la tua via? Scrivilo nei commenti.",
+    "testo_tiktok": "Fornaio a Piacenza: pane caldo alle sei del mattino. Botteghe Piacenza: scrivi il tuo nei commenti.",
+    "hashtag": [
+      "#piacenza",
+      "#PiacenzaRestaAccesa",
+      "#botteghepiacenza",
+      "#pane"
+    ],
+    "cta": "Scrivi nei commenti un fornaio che tiene accesa la tua via.",
+    "link": null,
+    "primo_commento": null,
+    "etichetta_ai": true,
+    "da_confermare": [
+      "Dal 3/12/2026 23:48 la campagna parte il 7 dicembre e Pane Quotidiano si accende il 10 dicembre: il 9 gennaio esce questo pezzo, senza nomi, e il reel di Pane Quotidiano del 9 gennaio va in riserva (gennaio-riserve.json)",
+      "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+    ],
+    "stato": "da_approvare",
+    "loop": "L'ultima domanda torna al suono della prima scena («Il profumo del pane, alle sei.»): chi riguarda riparte dallo stesso rumore."
   },
   {
     "id": "mc-2027-01-09-storia-2",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Genera i pezzi "content" di gennaio 2027 per MyCity («Piacenza resta accesa»):
 #   consegne/social/mycity/gennaio-parte-content.json  (15 pezzi del feed + 90 storie)
-#   consegne/social/mycity/gennaio-riserve.json        (riserva del 9 gennaio: il fornaio)
+#   (il fornaio del 9 gennaio è nel calendario; la riserva del 9, Pane Quotidiano, la scrive pezzi-ad-mycity.py)
 # Uso: python3 consegne/social/campagne/2027-01-piacenza-accesa/pezzi-content-mycity.py   (poi controlla-calendario.mjs)
 import json, math, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
@@ -335,7 +335,7 @@ feed.append(mestiere('mc-2027-01-26-feed', '2027-01-26', '18:30', 'gastronomia',
   'Gastronomia a Piacenza: affettati, piatti pronti, un assaggio. Botteghe Piacenza: scrivi la tua nei commenti.',
   ['#botteghepiacenza', '#gastronomia']))
 
-riserva = mestiere('mc-2027-01-09-feed', '2027-01-09', '11:30', 'fornaio', 'un fornaio', 'Mestieri accesi: il fornaio delle 6',
+fornaio = mestiere('mc-2027-01-09-feed', '2027-01-09', '11:30', 'fornaio', 'un fornaio', 'Mestieri accesi: il fornaio delle 6',
   ('Il profumo del pane alle sei del mattino.', 'Il profumo del pane, alle sei.'),
   [('L\'impasto che riposa tutta la notte.', 'L\'impasto che riposa di notte.'),
    ('Il forno aperto, la pala che va e viene.', 'Il forno aperto, la pala che va.'),
@@ -351,23 +351,24 @@ riserva = mestiere('mc-2027-01-09-feed', '2027-01-09', '11:30', 'fornaio', 'un f
   'Il profumo del pane alle sei del mattino. L\'impasto che riposa tutta la notte, il forno aperto, la crosta che canta appena esce.\n\nA Piacenza un fornaio sveglia la via con il profumo.\n\nConosci un fornaio che tiene accesa la tua via? Scrivilo nei commenti.',
   'Fornaio a Piacenza: pane caldo alle sei del mattino. Botteghe Piacenza: scrivi il tuo nei commenti.',
   ['#botteghepiacenza', '#pane'],
-  dc=['Riserva: esce solo se il titolare di Pane Quotidiano non dice sì al reel del 9 gennaio: allora la via resta buia (0 vetrine accese)'], accese=0)
+  dc=['Dal 3/12/2026 23:48 la campagna parte il 7 dicembre e Pane Quotidiano si accende il 10 dicembre: il 9 gennaio esce questo pezzo, senza nomi, e il reel di Pane Quotidiano del 9 gennaio va in riserva (gennaio-riserve.json)'])
+feed.append(fornaio)
 
 # ================================================================ STORIE
 # per giorno: (tema, s1 testo, s1 sondaggio/None, s2 tipo, s2 testo, s2 domanda/None, s2 opzioni, s3 testo, s3 adesivo_testo)
 # s2: 'sondaggio' o 'quiz'. s3 dal 7/1: sempre domanda.
 STORIE = {
  2: ('Il primo sabato dell\'anno', 'Buongiorno, Piacenza. Primo sabato dell\'anno.', 'sondaggio', 'Il tuo fornaio ti chiama per nome?', ['Sì, sempre', 'Ancora no'],
-     'Giovedì ti chiediamo una cosa.', 'Giovedì 7 gennaio'),
+     'Mercoledì si spengono le luci di Natale. Le botteghe no.', 'Mercoledì 6 gennaio, luci spente'),
  3: ('Gennaio a Piacenza', 'Domenica di gennaio. Nebbia o sole?', 'sondaggio', 'Domenica a Piacenza: cosa scegli?', ['Una passeggiata', 'Il divano'],
-     'Ancora quattro giorni. Giovedì ti chiediamo una cosa.', 'Giovedì 7 gennaio'),
+     'Ancora tre sere di luci. Poi restano le vetrine.', 'Mercoledì 6 gennaio, luci spente'),
  4: ('Le ultime sere delle luci', 'Guardale bene: mercoledì si spengono.', 'sondaggio', 'La tua via ha ancora le luci?', ['Sì, accese', 'No, già spente'],
-     'Tre giorni. Giovedì ti chiediamo una cosa.', 'Giovedì 7 gennaio'),
+     'Due sere di luci. Guarda bene anche le vetrine.', 'Mercoledì 6 gennaio, luci spente'),
  5: ('Saldi', 'Saldi: tu come li fai?', 'sondaggio', 'Una vetrina ti ha mai fatto cambiare strada?', ['Sì, spesso', 'Mai'],
-     'Due giorni. Giovedì ti chiediamo una cosa.', 'Giovedì 7 gennaio'),
+     'Domani sera le ultime luci di Natale. Le botteghe restano.', 'Mercoledì 6 gennaio, luci spente'),
  6: ('Befana: l\'ultima sera delle luci', 'Buongiorno e buona Befana, Piacenza.', 'sondaggio', 'La Befana, da bambino, cosa ti portava?', ['Carbone (dolce)', 'Dolci veri'],
-     'Domani ti chiediamo una cosa.', 'Domani, giovedì 7 gennaio'),
- 7: ('Il lancio: scrivi la bottega', 'Stanotte hanno spento le luci di Natale.', 'nessuno', 'Le botteghe restano accese: a che ora aprono nella tua via?', ['Presto', 'Un po\' più tardi'],
+     'Stanotte si spengono le luci di Natale. Le vetrine accese restano.', 'Stanotte, luci spente'),
+ 7: ('Luci spente, botteghe accese', 'Stanotte hanno spento le luci di Natale.', 'nessuno', 'Le botteghe restano accese: a che ora aprono nella tua via?', ['Presto', 'Un po\' più tardi'],
      'Le luci di Natale si spengono. Le botteghe restano accese.', 'Quale bottega tiene accesa la tua via?'),
  8: ('Come si accende una bottega', 'Come si accende una bottega? Oggi nel feed, in sette slide.', 'nessuno', 'Quanto è lunga la tua via?', ['Una manciata di porte', 'Una lunga fila'],
      'Basta il nome di una bottega. Niente di più.', 'Il nome di una bottega. Basta quello.'),
@@ -450,14 +451,14 @@ for g in range(2, 32):
     # il quiz vuole una risposta giusta: c'è solo l'11 (il costo della consegna); le domande d'opinione sono sondaggi (N2)
     storie.append(storia(g, 2, t2, 'quiz' if g == 11 else 'sondaggio', t2, o2, 'un gioco della città: ' + t2, 'commenti', cta='Rispondi'))
     if g <= 6:
-        storie.append(storia(g, 3, t3, 'conto-alla-rovescia', a3, None, 'conto alla rovescia verso giovedì 7', 'visite al sito', cta='Attiva il promemoria'))
+        storie.append(storia(g, 3, t3, 'conto-alla-rovescia', a3, None, 'conto alla rovescia verso le luci spente del 6', 'visite al sito', cta='Attiva il promemoria'))
     else:
         storie.append(storia(g, 3, t3, 'domanda', a3, None, 'invito a nominare', 'commenti', cta='Scrivi il nome della bottega'))
 # note per le storie che dipendono da cose da confermare
 for v in storie:
     g = int(v['giorno'][-2:])
     if v['id'].endswith('storia-1') and g == 9:
-        v['da_confermare'].append('Neutra di proposito: vale sia per il reel di Pane Quotidiano (AD) sia per la riserva del fornaio')
+        v['da_confermare'].append('Il reel del giorno è il fornaio, «Mestieri accesi», senza nomi')
     if g == 5 and v['id'].endswith('storia-1'): v['da_confermare'].append(SALDI)
     if g == 6 and v['id'].endswith('storia-1'): v['da_confermare'].append(BEFANA)
     if g in (28, 30) and v['id'].endswith('storia-1'): v['da_confermare'].append(CONTA)
@@ -466,17 +467,17 @@ for v in storie:
 
 content = feed + storie
 content.sort(key=lambda v: (v['giorno'], v['ora'], v['id']))
-assert len(feed) == 15 and len(storie) == 90
+assert len(feed) == 16 and len(storie) == 90
 json.dump(content, open(os.path.join(OUT, 'gennaio-parte-content.json'), 'w'), ensure_ascii=False, indent=2)
-json.dump([riserva], open(os.path.join(OUT, 'gennaio-riserve.json'), 'w'), ensure_ascii=False, indent=2)
+# gennaio-riserve.json lo scrive pezzi-ad-mycity.py: dentro c'è il reel di Pane Quotidiano del 9/1, in riserva dal 3/12/2026
 
 # controlli miei (oltre a controlla-calendario.mjs)
 VIETATE = re.compile(r'vinci|premio|concorso|estrazione|\bgara\b|più votat|classifica dei voti|zero commissioni|pane quotidiano|\[DA VALIDARE\]', re.I)
-for v in content + [riserva]:
+for v in content:
     t = json.dumps(v, ensure_ascii=False)
     t = re.sub(r'"da_confermare": \[[^\]]*\]', '', t)
     m = VIETATE.search(t)
     assert not m, (v['id'], m.group(0))
 dom = [v['storia']['adesivo_testo'] for v in storie if v['id'].endswith('storia-3') and v['storia']['adesivo'] == 'domanda']
 assert len(dom) == len(set(dom)) == 25
-print('scritti', len(content), 'voci +', 1, 'riserva')
+print('scritti', len(content), 'voci')

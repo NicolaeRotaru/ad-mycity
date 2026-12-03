@@ -2342,3 +2342,18 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Onestà:** il numero di vetrine accese è sempre il numero vero di sì; nessun premio a chi partecipa; Pane Quotidiano solo col suo sì, con una riserva senza nomi.
 - **Cosa non è firmato:** l'uscita (#292), la spesa su vast.ai (#293), il messaggio a Pane Quotidiano (#294), il parere sui concorsi (#295).
 - **Colore:** 🟡 il lavoro (file e motore su un ramo, con la PR); 🔴 tutto quello che esce o spende, in attesa delle firme.
+
+## 2026-12-04 00:09 — La campagna di MyCity parte il 7 dicembre, con 100 € di pubblicità (🔴 deciso da Nicola, 🟡 lavoro fatto)
+- **Cosa:** «Piacenza resta accesa» parte lunedì 7 dicembre 2026 invece del 7 gennaio. Dicembre diventa la prima fase (luci di Natale accese, si chiedono i nomi delle botteghe), gennaio la seconda (luci spente, le vetrine restano). SDG resta a gennaio.
+- **Soldi:** 100 € di pubblicità, tutti in sponsorizzazioni Meta, solo per chi vive a Piacenza o entro 10 km. Il piano è in `consegne/social/campagne/2027-01-piacenza-accesa/PIANO-PUBBLICITA.md`, card #296. Ogni spesa parte con la firma di Nicola. La ricarica di vast.ai (#293) è a parte.
+- **Perché così:** il calendario di dicembre dell'altra sessione non si tocca. La campagna ci aggiunge un calendario suo (`consegne/social/mycity/calendario-campagna-dicembre-2026.json`), e sostituisce solo i pezzi del 7 e dell'8 dicembre, che restano archiviati. Pane Quotidiano si accende il 10/12, quindi il suo reel del 9/1 va in riserva ed esce il fornaio senza nomi.
+- **I video:** Nicola, 2026-12-04 00:09: li rifà una sessione nuova col metodo che l'altra sessione sta rivedendo. Il comando unico è `rimonta-tutto.sh`, accanto al documento della campagna.
+- **Colore:** 🟡 i file e il motore, su un ramo con la PR; 🔴 l'uscita, le spese e i messaggi a persone vere, in attesa delle card #285, #292-#296.
+
+## 2026-12-04 00:26 — La campagna di MyCity parla solo ai titolari: deve convincere i negozi a entrare (🔴 deciso da Nicola, 🟡 lavoro fatto)
+- **Cosa:** Nicola, 2026-12-04 00:10: «le campagne devono essere studiate per convincere i negozi ad aderire». Alla domanda dell'AD ha scelto «Solo ai titolari» per MyCity; per SDG: «adesso ci occupiamo solo di mycity, SDG lo farò in una nuova sessione».
+- **Fatto:** la versione per i cittadini è archiviata (`consegne/social/campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/`, copie identiche, niente cancellato). La fase di dicembre è riscritta per i titolari (`pezzi-dicembre-mycity.py`, 31 voci, controllo verde, voce del lancio rifatta con Kokoro). Documento, piano della pubblicità (ai titolari, obiettivo messaggi) e card #292-#296 riscritti; #295 superata. Gennaio affidato al senior content-social.
+- **Perché così:** il titolare (CONTESTO_BUSINESS §2.1) compra solo più incassi con meno fatica e si fida dei fatti e dei colleghi. Ogni pezzo risponde a una paura con un fatto del registro (gratis, 10% su quello che passa da MyCity, pagina e consegne fatte da noi, clienti suoi). La via disegnata conta i negozi entrati: è il passaparola dei colleghi reso visibile.
+- **Da verificare prima del 7/12:** che il sito permetta davvero lo scarico dei contatti e che l'app degli ordini sia pronta: i pezzi lo dicono (note `F_CLIENTI`, `F_APP`).
+- **Colore:** 🟡 file e generatori su un ramo con la PR; 🔴 l'uscita, la pubblicità, la spesa su vast.ai e i messaggi a Pane Quotidiano.
+
