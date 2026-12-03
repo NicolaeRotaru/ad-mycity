@@ -313,6 +313,7 @@ un elenco che da qui non si vede: il loro stato non è verificato.
 ## La quota
 | Quando | Chi l'ha vista | Stato |
 |---|---|---|
+| 03/12 02:00 | AD (sessione «chiudi i gravi del sito», `…m6CRB`) | avviso sul limite settimanale fino al 09/12 alle 02:00, niente uso extra, nessun blocco. La sessione è a 48,68 $. Detto a Nicola nel messaggio dopo l'ondata 2 |
 | 26/11 23:50 | Goku (`…V6RomU`) | avviso sul limite settimanale fino al 03/12 alle 10, niente uso extra, nessun blocco; uguale nella settima regia, in R21 secondo e in KS02. Detto a Nicola alle 23:50 |
 | 14/11 08:40 | la settima regista | uguale alla riga delle 07:54, senza cambiamenti. La sessione non mostra la sua spesa. Detto all'AD con la fermata 3 |
 | 14/11 07:54 | la regista · 6.0 (`…WFiSCa`) | avviso sul limite settimanale fino al 19/11 alle 10, niente uso extra, nessun blocco; uguale in C02 · 2.0, K08 · 2.0, cucitura e controllore PR e CI · 2.0. La regista 6.0 costa 0,70 $; le quattro sessioni aperte insieme 26 $ (C02 4,79, K08 3,63, PR e CI 4,95, cucitura 12,71), circa l'1% della settimana (stima). Detto all'AD, urgente, alle 07:55 |

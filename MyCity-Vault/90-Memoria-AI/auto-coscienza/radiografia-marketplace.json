@@ -19111,7 +19111,8 @@
         "cosa_resta": "Restano la compensazione automatica nel «Da versare lunedì» (app/admin/payouts/page.tsx e public.segna_bonifico_manuale con una migrazione nuova): decisione di soldi di Nicola. Niente di indipendente da fare.",
         "domanda": "Nicola: le quote da recuperare dei contanti già versati e poi rimborsati vuoi che si tolgano da sole dal prossimo «Da versare lunedì» dello stesso negozio (compensazione), o preferisci chiederle indietro al negozio? Oggi la pagina dei bonifici le mostra a parte e l'avviso dice di riprenderle.",
         "il": "2026-11-28 18:45"
-      }
+      },
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: riparato (690cafa): il debito si scrive in debiti_dei_negozi (migrazione 999zl, da applicare dopo «ok migrazioni») e Nicola è avvisato; prima della migrazione il rimborso passa lo stesso. La trattenuta sul bonifico dopo resta a mano: nessun meccanismo nel codice. Unito sul ramo del sito, chiusura dopo l'unione di Nicola."
     },
     {
       "dimensione": "pagamenti-stripe",
@@ -22422,7 +22423,8 @@
         "cosa_resta": "Resta solo la scelta del raggio, e l'applicazione in produzione della 999q (da Nicola).",
         "domanda": "Il negozio può stare ovunque nel riquadro AREA_SERVITA (negli angoli ~17,7 km dal centro, Podenzano compreso) o va limitato a un raggio dal centro di Piacenza? Se sì, quale? (Cambiano insieme lib/ordini/zona-di-consegna.ts:94 e la 999q; la prova controlla che coincidano.)",
         "il": "2026-11-28 18:45"
-      }
+      },
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: riparato (9ea3f2a): una risposta di «Cerca» arrivata tardi non conferma più la posizione di un indirizzo vecchio. Piacenza era già sulla base. Unito sul ramo del sito, chiusura dopo l'unione."
     },
     {
       "dimensione": "qa-flussi",
@@ -22919,7 +22921,7 @@
         "domanda": "Un ordine accettato e mai segnato «Pronto», passato l'ultimo ritiro utile (o 2 ore dall'accettazione senza fascia), va annullato da solo con rimborso come il NEW scaduto, o resta fermo con l'allarme finché decide l'amministrazione? Se si annulla: con quale margine dopo l'ultimo ritiro?",
         "il": "2026-11-28 18:45"
       },
-      "riparazione_02_12": "Ondata 2/12: gli allarmi su ACCEPTED e PICKED_UP ci sono già sulla base (operational-alerts, controlli 5d e 6b). Resta la scadenza automatica dell'accettato oltre la fascia: annullo con rimborso o passaggio all'amministrazione. Nessuna decisione in DECISIONI. — 2026-12-03 00:40 risposta di Nicola: «a te». L'accettato mai «Pronto» passa a lui, il sito non annulla e non rimborsa da solo. In ondata 2 la squadra mette la prova della scelta e della regola generale.",
+      "riparazione_02_12": "Ondata 2/12: gli allarmi su ACCEPTED e PICKED_UP ci sono già sulla base (operational-alerts, controlli 5d e 6b). Resta la scadenza automatica dell'accettato oltre la fascia: annullo con rimborso o passaggio all'amministrazione. Nessuna decisione in DECISIONI. — 2026-12-03 00:40 risposta di Nicola: «a te». L'accettato mai «Pronto» passa a lui, il sito non annulla e non rimborsa da solo. In ondata 2 la squadra mette la prova della scelta e della regola generale. — 2026-12-03 01:45 ondata 2: riparato (d2f0d9b): prova della scelta (expire-stale-orders non tocca ACCEPTED né PICKED_UP) e della regola «ogni stato non finale ha un allarme»; l'allarme dice a Nicola cosa fare. Unito sul ramo del sito, chiusura dopo l'unione.",
       "domanda_per_nicola": "Un ordine accettato dal negozio e mai segnato «Pronto» oltre la fine della fascia: lo annulliamo da soli con rimborso, o lo passiamo all'amministrazione (a te) senza annullarlo?"
     },
     {
@@ -67970,7 +67972,7 @@
         "codice": "ed12ed8ec8190e1132b690f6e034c30f0a5d55ba",
         "nota": "Il trigger ora lascia passare i salvataggi che non toccano attributi o categoria, ma rifiuta ancora sottocategoria e attributi, che l'app (salvataggio-tracciato.ts:381-405) ammette."
       },
-      "riparazione_02_12": "Ondata 2/12: correzione bocciata al collaudo. La 195 toglie il trigger della 126, quindi correggere la 126 non basta; e la 126 è già applicata in produzione, lo script la salta per numero. Vedi la scheda nuova «Con la 195 il trigger della 126 sparisce». Il pacchetto non è stato unito. — 2026-12-03 00:40 letto in produzione (pg_trigger): c'è solo zz_prodotti_alimentari_dichiarazioni della 195, il trigger della 126 non esiste più. Scelta di Nicola: il blocco resta, il modulo dice cosa aggiungere. In ondata 2 sul lato app, senza migrazioni."
+      "riparazione_02_12": "Ondata 2/12: correzione bocciata al collaudo. La 195 toglie il trigger della 126, quindi correggere la 126 non basta; e la 126 è già applicata in produzione, lo script la salta per numero. Vedi la scheda nuova «Con la 195 il trigger della 126 sparisce». Il pacchetto non è stato unito. — 2026-12-03 00:40 letto in produzione (pg_trigger): c'è solo zz_prodotti_alimentari_dichiarazioni della 195, il trigger della 126 non esiste più. Scelta di Nicola: il blocco resta, il modulo dice cosa aggiungere. In ondata 2 sul lato app, senza migrazioni. — 2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-products-prontoperlavendita-ts (ff47e0f), NON unito: non regge dopo la correzione. La pagina di modifica legge le categorie senza la colonna della 363: un sugo in una categoria segnata fuori da «alimentari» passa dal modulo e il database lo rifiuta. Oggi quel caso non ha dati (una sola radice con l'obbligo). Il ramo ripara anche «Esaurito». Nata sul ramo: la scheda della chat spegne Applica se la proposta nomina una sottocategoria ignorata."
     },
     {
       "titolo": "La regola 'mai in vetrina incompleto' vale solo all'ingresso: un prodotto gia' in vendita puo' perdere le foto o la descrizione",
@@ -105044,7 +105046,8 @@
       "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
       "nato_dal_lotto": false,
       "pacchetto_ondata": "app/api/cron/operational-alerts/route.ts",
-      "verificato": false
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: resta: orders non ha un'ora dell'assegnazione (prendi_ordine scrive solo rider_id e ASSIGNED). Serve una migrazione con assigned_at."
     },
     {
       "dimensione": "api-backend",
@@ -105059,7 +105062,8 @@
       "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
       "nato_dal_lotto": false,
       "pacchetto_ondata": "lib/email/client.ts",
-      "verificato": false
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-stripe-webhook-ordini-ts (6b693f4), NON unito: non regge dopo la correzione. La lettura dell'indirizzo che fallisce ora va in coda e avvisa; resta rosso il testo «avvisa tu» quando Resend rifiuta, che si corregge in lib/email/client.ts (fuori territorio). Nati sul ramo, da sistemare se si riprende: «È in coda» anche se la scrittura in email_queue fallisce; «l'email «email «Nuovo ordine»»» doppia."
     },
     {
       "dimensione": "api-backend",
@@ -105074,7 +105078,8 @@
       "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
       "nato_dal_lotto": false,
       "pacchetto_ondata": "lib/email/client.ts",
-      "verificato": false
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-stripe-webhook-ordini-ts (6b693f4), NON unito: non regge dopo la correzione. Il collaudo lo trova ancora sul rifiuto di Resend (voci 12 e 14 dell'esito)."
     },
     {
       "dimensione": "architettura",
@@ -105165,7 +105170,8 @@
       "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
       "nato_dal_lotto": false,
       "pacchetto_ondata": "migrations/126_radiografia_22_agosto.sql",
-      "verificato": false
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-products-prontoperlavendita-ts (ff47e0f), NON unito: non regge dopo la correzione. Vedi la nota sulla voce dell'alimento che non si salva."
     },
     {
       "dimensione": "api-backend",
@@ -105195,7 +105201,145 @@
       "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
       "nato_dal_lotto": true,
       "pacchetto_ondata": "lib/email/client.ts",
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-stripe-webhook-ordini-ts (6b693f4), NON unito: non regge dopo la correzione. Con la posta spenta la campanella per ordine dice ancora «avvisa tu il negozio» (voce 5 dell'esito)."
+    },
+    {
+      "dimensione": "pagamenti-stripe",
+      "reparto": "Pagamenti",
+      "titolo": "Il debito non si registra quando lo storno di un bonifico Stripe già partito non riesce",
+      "severita": "minore",
+      "file": "lib/stripe/payout.ts refundOrder, ramo REVERSAL_FAILED / recuperoNonRiuscito",
+      "descrizione": "Prova (squadra): Oggi parte solo l'avviso «Quota del negozio da recuperare a mano», senza una riga fra i debiti. Si potrebbe usare la stessa registraIlDebitoDelNegozio.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/stripe/payout.ts",
       "verificato": false
+    },
+    {
+      "dimensione": "pagamenti-stripe",
+      "reparto": "Pagamenti",
+      "titolo": "Ordine HELD già pagato a mano senza segnare «Bonifico fatto»: il sito non lo vede",
+      "severita": "minore",
+      "file": "lib/stripe/payout.ts avvisaDellaQuotaDaTrattenere (ramo HELD)",
+      "descrizione": "Prova (squadra): Su questo caso nessun debito viene scritto: c'è solo la frase nell'avviso «se l'avevi già pagato a mano...».",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/stripe/payout.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "Se la coda della posta non accetta la riga, nessun amministratore lo sa",
+      "severita": "minore",
+      "file": "lib/email/client.ts:293-313 rimettiInCoda",
+      "descrizione": "Prova (squadra): Su errore dell'insert in email_queue c'e' solo logger.error, e la funzione non e' esportata: posta-non-partita.ts ha dovuto ricopiare la forma della riga posta_rimandata.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/stripe/webhook/ordini.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "Il «Nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo",
+      "severita": "minore",
+      "file": "app/api/cron/send-emails/route.ts (modello posta_rimandata, scade_at a 3 giorni)",
+      "descrizione": "Prova (squadra): Il giro spedisce la riga posta_rimandata senza guardare lo stato dell'ordine; ora gli avvisi lo dicono, ma l'email parte comunque.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/stripe/webhook/ordini.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "pagamenti-stripe",
+      "reparto": "Pagamenti",
+      "titolo": "L'avviso del debito dice «il negozio la vede», ma nessuna pagina del sito legge debiti_dei_negozi",
+      "severita": "minore",
+      "file": "lib/stripe/payout.ts avvisaDellaQuotaDaTrattenere, testo con debito scritto",
+      "descrizione": "Prova (collaudo A): grep -rn debiti_dei_negozi app components lib → solo l'insert in lib/stripe/payout.ts, nessuna lettura in pagine venditore o admin",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": true,
+      "pacchetto_ondata": "lib/stripe/payout.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "qa-flussi",
+      "reparto": "Flussi critici",
+      "titolo": "Il GPS usato mentre «Cerca» lavora non è coperto dalle prove: togliere il suo conteggio lascia verdi i test",
+      "severita": "minore",
+      "file": "components/StoreLocationPicker.tsx useMyLocation riga 264 (mossaRef.current += 1); tests/unit/la-ricerca-arrivata-tardi-non-conferma-la-posizione-vecchia.test.tsx",
+      "descrizione": "Prova (collaudo A): Test: stub navigator.geolocation (45.055, 9.7), Cerca, clic sul GPS, poi arriva la risposta; expect ultima = GPS confermata. Verde oggi. Con sed -i '264{/mossaRef.current += 1;/d}' resta verde la suite del team e questo test va rosso.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": true,
+      "pacchetto_ondata": "components/StoreLocationPicker.tsx",
+      "verificato": false
+    },
+    {
+      "dimensione": "frontend-ux",
+      "reparto": "Interfaccia",
+      "titolo": "Un alimento vecchio senza allergeni non si può segnare «Esaurito» dal modulo: chiede allergeni che il database non pretende",
+      "severita": "grave",
+      "file": "components/seller/ProductForm.tsx ~1008-1020, ramo `else if (finalStatus !== 'draft')`: controllo dei campi obbligatori anche per status 'sold'",
+      "descrizione": "Prova (collaudo B): Nel worktree: npx vitest run --config /tmp/claude-0/-home-user/cd01b3cb-b01a-5086-8a9b-87a97497bc8b/scratchpad/esaurito/vitest.config.mts è rosso. La 195 e controlloDellaModifica (statoDopo≠available) accettano sold. Il blocco c'era già; il delta aggiunge «Per salvare aggiungi gli allergeni».",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/products/prontoPerLaVendita.ts",
+      "verificato": false,
+      "riparazione_02_12": "Sulla base (81ae0ca) ProductForm chiede i campi obbligatori per ogni stato tranne la bozza, «Esaurito» compreso. Il ramo fix/ondata-2-lib-products-prontoperlavendita-ts (ff47e0f) lo ripara con la prova tests/unit/un-alimento-vecchio-segnato-esaurito-si-salva.test.tsx, ma il ramo non è unito (non regge per un altro caso). Tocca 4 prodotti su 5 in vendita di Pane Quotidiano, quelli senza dichiarazioni."
+    },
+    {
+      "dimensione": "qa-flussi",
+      "reparto": "Flussi critici",
+      "titolo": "La prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma IN (...)",
+      "severita": "minore",
+      "file": "tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts statiDiConsegnaDelDatabase: regex `CHECK (delivery_status IN (...))`",
+      "descrizione": "Prova (collaudo B): Se una migrazione futura scrive il vincolo come `= ANY (ARRAY[...])`, la prova tiene la lista vecchia e non diventa rossa su uno stato nuovo. Buco nella prova, il codice di oggi fa giusto.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": true,
+      "pacchetto_ondata": "app/api/cron/operational-alerts/route.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "Sotto una radice con l'obbligo diversa da Alimentari il modulo non vede l'obbligo: niente Allergeni/Ingredienti, la 363 rifiuta",
+      "severita": "minore",
+      "file": "app/seller/products/[id]/edit/page.tsx:201 e app/seller/products/new/page.tsx:82 select('id, name, slug, parent_id'); anche lib/products/salvataggio-tracciato.ts:418",
+      "descrizione": "Prova (collaudo B): npx vitest run --config .../scratchpad/lenteb-pronto/vitest.config.mts --dir .../scratchpad/lenteb-pronto -t Gastronomia/Sughi: SENZA colonna onSubmit parte con category_id sughi e attributi vuoti; CON colonna fermo. Dipende da radici con l'obbligo in produzione (non lette).",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 01:45",
+      "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "lib/products/prontoPerLaVendita.ts",
+      "verificato": false,
+      "declassata": "2026-12-03 01:45 dall'AD: grave per il collaudo B, ma oggi nessuna radice diversa da «alimentari» ha richiede_dichiarazioni_alimentari (query in sola lettura su categories: una sola radice, alimentari). Torna grave appena se ne segna un'altra. Stessa famiglia delle voci 6 e 16 dell'esito dell'ondata 2."
     }
   ],
   "sync_scan": {

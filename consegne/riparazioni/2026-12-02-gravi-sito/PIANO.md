@@ -2,12 +2,21 @@
 tipo: quaderno-di-bordo
 data: 2026-12-02 15:05
 fonte: AD digitale, su «chiudi i gravi del sito» di Nicola (2026-12-02 ~14:50)
-stato: ONDATA 2 in corso (2026-12-03 00:40)
+stato: ONDATA 3 in corso; ondata 2 in mycity#411; 2 pacchetti aspettano Nicola (2026-12-03 02:00)
 ---
 
 # Riparazione dei gravi del sito — 2/12/2026
 
-## Stato adesso (2026-12-03 00:40)
+## Stato adesso (2026-12-03 02:00)
+- Ondata 2 (`wf_7b780cf6-35c`): reggono rimborso dopo bonifico (debito + migrazione `999zl`), accettato mai «Pronto»,
+  posizione negozio. Unite sul ramo del sito + tipi rigenerati (`8407fa1`), verify verde, PR mycity#411.
+- Non reggono (decide Nicola, regola «due ondate per funzione»): «Nuovo ordine» senza indirizzo (resta «avvisa tu» su
+  rifiuto Resend, fix in `lib/email/client.ts`) · allergeni (resta la 363 fuori da «alimentari»: in produzione nessuna).
+- Registro: voci 3655-3663. Esito intero: `esito-ondata-2.json`.
+- Ondata 3 lanciata 01:58 (`wf_5a66b57d-5c9`, base `8407fa1`): recensioni nascoste (`999zm`), foto resi in `returns`
+  (già in produzione, senza migrazione), voto nel rapporto. Quota: avviso settimanale fino al 9/12 02:00.
+
+## Stato a 00:40
 - Nicola ha unito mycity#405 (cbe7964): 2 chiusure scritte nel registro con la prova (`chiusure-405/`).
 - Scelte di Nicola (~00:30): ① accettato mai «Pronto» → a lui, niente annullo automatico ② recensioni: casella
   «nascosta» (migrazione dopo «ok migrazioni») ③ allergeni: blocco resta, il modulo dice cosa aggiungere ④ via.
@@ -30,15 +39,8 @@ stato: ONDATA 2 in corso (2026-12-03 00:40)
   sono), manca solo la migrazione nel deposito: rimandata, non si incontra al lancio.
 
 ## Stato alla fermata 1
-- Perimetro fatto col programma (`perimetro.json`, base sito `07d6c336`): 44 seri nel registro, 16 lavorabili,
-  24 riservate, 4 senza percorso.
-- Rilette a mano le 16 lavorabili e le 4 senza percorso (regola 4 del 21/11): 14 si riparano col codice, 5 no.
-- Trovato strada facendo, NON ancora nel registro: i lavori a orario di produzione sono fermi dal 30/7.
-  Prova: `curl -s https://www.mycity-marketplace.com/api/health` → `cron.ok:false`, 13 su 13 fermi;
-  tabella `cron_heartbeats`: `send-emails`, `send-push`, `operational-alerts`, `expire-*`, `release-payouts`,
-  `abandoned-carts`, `process-deletions` ultimo battito 2026-07-30; `expire-stale-orders` 2026-06-15.
-  Da registrare come bloccante (deploy-sre) al «via», con questa prova.
-- Metodo: ≤15 voci → ondata snella (`.claude/workflows/ondata-snella.js`), non sessioni.
+- Perimetro col programma (`perimetro.json`, base `07d6c336`): 44 seri, 16 lavorabili, 24 riservate, 4 senza percorso.
+  Rilette a mano: 14 col codice, 5 no. (La voce «lavori a orario fermi» era un errore mio: fermi apposta, vedi sopra.)
 
 ## Le 14 voci da riparare (pacchetti per file, due ondate da 4-5 squadre)
 1. NUOVO · lavori a orario fermi dal 30/7 (diagnosi + correzione; se la causa è un'impostazione Vercel → a Nicola)
@@ -70,10 +72,3 @@ stato: ONDATA 2 in corso (2026-12-03 00:40)
   (stima: 30,5 $ per punto, una misura sola).
 - Chiuse attese: da 2 (caso base) a 4 (onda 1) su 14 → ~17-20 $ per chiusa, oltre la soglia di 12 $: decide Nicola.
 - Agenti: tetto 12 subagenti per ondata (squadre `tech`, collaudo `qa` a due lenti: soldi e dati).
-
-## Prossimo passo, al «via»
-1. registrare il bloccante dei lavori a orario (`coerenza`/registro del sito) con la prova sopra;
-2. piano a pacchetti solo sulle 13 chiavi (pacchetti-lotto non filtra per chiave: piano scritto a mano nello
-   stesso formato, poi `schede-pacchetto.mjs --piano <piano> --ondata N --json`);
-3. workflow `ondata-snella` ondata 1 (voci 1-3, 5, 8, 9: lavori a orario, email, soldi), poi ondata 2;
-4. `npm run verify` + `node cervello/radiografia-in-corsa.mjs --repo ../mycity`, PR sul sito, migrazioni a parte.

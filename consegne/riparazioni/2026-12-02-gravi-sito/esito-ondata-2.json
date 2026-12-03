@@ -1,0 +1,752 @@
+{
+  "summary": "Ripara UN'ondata del sito col metodo snello: una squadra per pacchetto con la prova della macchina, un collaudo per tutta l'ondata, un giro di correzione al massimo, tetto 12 subagenti",
+  "agentCount": 12,
+  "logs": [
+    "pacchetto lib/products/prontoPerLaVendita.ts: la prova del sito non e' verde (uscita 1) → un rifacimento"
+  ],
+  "result": {
+    "ondata": 2,
+    "base": "81ae0ca93700328c5b55df471ea677f696b240ab",
+    "tetto": 12,
+    "agenti_usati": 12,
+    "saltati_per_tetto": [],
+    "pacchetti": [
+      {
+        "chiave": "lib/stripe/payout.ts",
+        "ramo": "fix/ondata-2-lib-stripe-payout-ts",
+        "worktree": "/home/user/mycity-ondate/o2-lib-stripe-payout-ts",
+        "commit": "690cafa",
+        "esito": "regge",
+        "motivo": "",
+        "chiusi": [
+          "pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio"
+        ],
+        "parziali": [
+          {
+            "chiave": "pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio",
+            "perche": "Il debito si scrive in debiti_dei_negozi e il negozio lo può leggere (RLS), ma nessuna pagina del negozio lo mostra ancora: la UI sta fuori dal territorio (frontend-dev)."
+          },
+          {
+            "chiave": "pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio",
+            "perche": "Non esiste un modo per trattenere la cifra sul bonifico dopo (la 916 somma solo gli ordini HELD). Il debito resta scritto e Nicola viene avvisato, ma la trattenuta la fa lui a mano."
+          }
+        ]
+      },
+      {
+        "chiave": "lib/stripe/webhook/ordini.ts",
+        "ramo": "fix/ondata-2-lib-stripe-webhook-ordini-ts",
+        "worktree": "/home/user/mycity-ondate/o2-lib-stripe-webhook-ordini-ts",
+        "commit": "6b693f4",
+        "esito": "non_regge",
+        "motivo": "dopo un giro di correzione: sito: Macchina: regge. Motivo vecchio chiuso. Aperto: «avviso dice avvisa tu anche se in coda» quando Resend rifiuta. Su 6b693f4, zz-collaudo-a-webhook V1 (validation_error sul negozio, paga()): riga in email_queue presente, l'avviso dice «Avvisa tu il destinatario.». vitest rosso.",
+        "chiusi": [
+          "sito: Worktree da 2ba7b1e, righe 1-134 del test carta + caso: VERCEL_ENV=production, RESEND_API_KEY='', paga(false). Il «Nuovo ordine» al negozio è in coda, ma l'unica campanella (chiave posta-spenta:<ordine>) dice «Avvisa tu il negozio e il cliente». vitest: rosso.",
+          "api-backend|se la lettura dell'indirizzo del negozio fallisce, il «nuovo ordine» salta in silenzio: niente avviso, niente coda",
+          "api-backend|l'avviso agli amministratori dice «avvisa tu il destinatario» anche quando l'email è già in coda",
+          "microcopy|la campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni dopo"
+        ],
+        "parziali": [
+          {
+            "chiave": "api-backend|l'avviso agli amministratori dice «avvisa tu il destinatario» anche quando l'email è già in coda",
+            "perche": "Sui rifiuti di Resend lib/email/client.ts (fuori territorio) non dice inCoda: lì resta «Avvisa tu». Con la posta spenta inCoda si deduce da rimandaA, non dall'esito dell'insert."
+          }
+        ]
+      },
+      {
+        "chiave": "lib/products/prontoPerLaVendita.ts",
+        "ramo": "fix/ondata-2-lib-products-prontoperlavendita-ts",
+        "worktree": "/home/user/mycity-ondate/o2-lib-products-prontoperlavendita-ts",
+        "commit": "ff47e0f",
+        "esito": "non_regge",
+        "motivo": "dopo un giro di correzione: sito: Macchina: regge. La pagina di modifica legge le categorie senza richiede_dichiarazioni_alimentari. Su ff47e0f, zz-collaudo-a-pronto: sugo senza allergeni in Gastronomia (363) spostato in Pasta fresca, il modulo lo manda e la 195 dà 23514. Col flag lo ferma. vitest rosso. | sito: Rosso: cd worktree && npx vitest run --config /tmp/claude-0/-home-user/cd01b3cb-b01a-5086-8a9b-87a97497bc8b/scratchpad/lenteb-pronto/vitest.config.mts --dir <stessa cartella> -t Gastronomia/Sughi. Categorie lette come la pagina (senza colonna 363): casa->sughi senza allergeni par",
+        "chiusi": [
+          "api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta",
+          "rls-database|con la 195 il trigger della 126 sparisce: un alimento vecchio senza allergeni, spostato o ritoccato, resta rifiutato"
+        ],
+        "parziali": []
+      },
+      {
+        "chiave": "app/api/cron/operational-alerts/route.ts",
+        "ramo": "fix/ondata-2-app-api-cron-operational-alerts-route-ts",
+        "worktree": "/home/user/mycity-ondate/o2-app-api-cron-operational-alerts-route-ts",
+        "commit": "d2f0d9b",
+        "esito": "regge",
+        "motivo": "",
+        "chiusi": [
+          "qa-flussi|un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai"
+        ],
+        "parziali": [
+          {
+            "chiave": "qa-flussi|l'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+            "perche": "orders non ha un'ora dell'assegnazione: prendi_ordine (migr. 661) scrive solo rider_id e delivery_status=ASSIGNED. Serve una migrazione (assigned_at), vietata in questa ondata."
+          }
+        ]
+      },
+      {
+        "chiave": "components/StoreLocationPicker.tsx",
+        "ramo": "fix/ondata-2-components-storelocationpicker-tsx",
+        "worktree": "/home/user/mycity-ondate/o2-components-storelocationpicker-tsx",
+        "commit": "9ea3f2a",
+        "esito": "regge",
+        "motivo": "",
+        "chiusi": [
+          "qa-flussi|la posizione del negozio può finire lontano da piacenza, o restare quella vecchia, e il modulo la salva lo stesso"
+        ],
+        "parziali": []
+      }
+    ],
+    "registro": [
+      {
+        "titolo": "Il debito non si registra quando lo storno di un bonifico Stripe già partito non riesce",
+        "gravita": "minore",
+        "dove": "lib/stripe/payout.ts refundOrder, ramo REVERSAL_FAILED / recuperoNonRiuscito",
+        "nato_dal_lotto": false,
+        "pacchetto": "lib/stripe/payout.ts",
+        "prova": "Oggi parte solo l'avviso «Quota del negozio da recuperare a mano», senza una riga fra i debiti. Si potrebbe usare la stessa registraIlDebitoDelNegozio.",
+        "fonte": "squadra"
+      },
+      {
+        "titolo": "Ordine HELD già pagato a mano senza segnare «Bonifico fatto»: il sito non lo vede",
+        "gravita": "minore",
+        "dove": "lib/stripe/payout.ts avvisaDellaQuotaDaTrattenere (ramo HELD)",
+        "nato_dal_lotto": false,
+        "pacchetto": "lib/stripe/payout.ts",
+        "prova": "Su questo caso nessun debito viene scritto: c'è solo la frase nell'avviso «se l'avevi già pagato a mano...».",
+        "fonte": "squadra"
+      },
+      {
+        "titolo": "Se la coda della posta non accetta la riga, nessun amministratore lo sa",
+        "gravita": "minore",
+        "dove": "lib/email/client.ts:293-313 rimettiInCoda",
+        "nato_dal_lotto": false,
+        "pacchetto": "lib/stripe/webhook/ordini.ts",
+        "prova": "Su errore dell'insert in email_queue c'e' solo logger.error, e la funzione non e' esportata: posta-non-partita.ts ha dovuto ricopiare la forma della riga posta_rimandata.",
+        "fonte": "squadra"
+      },
+      {
+        "titolo": "Il «Nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo",
+        "gravita": "minore",
+        "dove": "app/api/cron/send-emails/route.ts (modello posta_rimandata, scade_at a 3 giorni)",
+        "nato_dal_lotto": false,
+        "pacchetto": "lib/stripe/webhook/ordini.ts",
+        "prova": "Il giro spedisce la riga posta_rimandata senza guardare lo stato dell'ordine; ora gli avvisi lo dicono, ma l'email parte comunque.",
+        "fonte": "squadra"
+      },
+      {
+        "titolo": "Il testo di DELIVERY_STALLED dice «non ritirato da >30min» ma misura il tempo da quando l'ordine è pronto",
+        "gravita": "minore",
+        "dove": "app/api/cron/operational-alerts/route.ts punto 6 (ASSIGNED, .lt('ready_at'), limit 10 senza ordine)",
+        "nato_dal_lotto": false,
+        "prova": "Letto nel codice: un ordine pronto da 2 ore e preso un minuto fa fa suonare subito l'allarme. Collegato al parziale: manca assigned_at.",
+        "pacchetto": "app/api/cron/operational-alerts/route.ts",
+        "fonte": "squadra"
+      },
+      {
+        "titolo": "Con la posta spenta la campanella dice «avvisa tu il negozio» anche se il suo «Nuovo ordine» è già in coda",
+        "gravita": "minore",
+        "dove": "lib/stripe/webhook/posta-non-partita.ts avvisaSeLaPostaESpenta: chiave unaVoltaPer per ordine, la conferma al cliente non in coda arriva prima e vince",
+        "nato_dal_lotto": false,
+        "pacchetto": "lib/stripe/webhook/ordini.ts",
+        "prova": "Test del team carta (righe 1-134) + caso: VERCEL_ENV=production, RESEND_API_KEY='', paga(false), poi expect(campanella).not.toMatch(/avvisa tu il negozio/i). Rosso. Anche il test del team 'se la conferma al cliente non può andare in coda' fissa il testo sbagliato.",
+        "fonte": "collaudo A"
+      },
+      {
+        "titolo": "Prodotto spostato in una radice con l'obbligo della 363 (non «alimentari»): il modulo lo manda e il database lo rifiuta",
+        "gravita": "minore",
+        "dove": "lib/products/prontoPerLaVendita.ts cosaMancaPerIlControllo, ramo 'categoria': campiObbligatoriVuoti(topSlug) ignora richiede_dichiarazioni_alimentari",
+        "nato_dal_lotto": false,
+        "pacchetto": "lib/products/prontoPerLaVendita.ts",
+        "prova": "cosaMancaDopoLaModifica({prima:{status:'available',category_id:'casa',attributes:{}},update:{category_id:'sughi'},categories:[gastronomia flag true > sughi, casa]}) restituisce []: atteso ['Allergeni',…]. La 363 risponde 23514.",
+        "fonte": "collaudo A"
+      },
+      {
+        "titolo": "L'avviso del debito dice «il negozio la vede», ma nessuna pagina del sito legge debiti_dei_negozi",
+        "gravita": "minore",
+        "dove": "lib/stripe/payout.ts avvisaDellaQuotaDaTrattenere, testo con debito scritto",
+        "nato_dal_lotto": true,
+        "pacchetto": "lib/stripe/payout.ts",
+        "prova": "grep -rn debiti_dei_negozi app components lib → solo l'insert in lib/stripe/payout.ts, nessuna lettura in pagine venditore o admin",
+        "fonte": "collaudo A"
+      },
+      {
+        "titolo": "Il GPS usato mentre «Cerca» lavora non è coperto dalle prove: togliere il suo conteggio lascia verdi i test",
+        "gravita": "minore",
+        "dove": "components/StoreLocationPicker.tsx useMyLocation riga 264 (mossaRef.current += 1); tests/unit/la-ricerca-arrivata-tardi-non-conferma-la-posizione-vecchia.test.tsx",
+        "nato_dal_lotto": true,
+        "pacchetto": "components/StoreLocationPicker.tsx",
+        "prova": "Test: stub navigator.geolocation (45.055, 9.7), Cerca, clic sul GPS, poi arriva la risposta; expect ultima = GPS confermata. Verde oggi. Con sed -i '264{/mossaRef.current += 1;/d}' resta verde la suite del team e questo test va rosso.",
+        "fonte": "collaudo A"
+      },
+      {
+        "titolo": "Un alimento vecchio senza allergeni non si può segnare «Esaurito» dal modulo: chiede allergeni che il database non pretende",
+        "gravita": "grave",
+        "dove": "components/seller/ProductForm.tsx ~1008-1020, ramo `else if (finalStatus !== 'draft')`: controllo dei campi obbligatori anche per status 'sold'",
+        "nato_dal_lotto": false,
+        "pacchetto": "lib/products/prontoPerLaVendita.ts",
+        "prova": "Nel worktree: npx vitest run --config /tmp/claude-0/-home-user/cd01b3cb-b01a-5086-8a9b-87a97497bc8b/scratchpad/esaurito/vitest.config.mts è rosso. La 195 e controlloDellaModifica (statoDopo≠available) accettano sold. Il blocco c'era già; il delta aggiunge «Per salvare aggiungi gli allergeni».",
+        "fonte": "collaudo B"
+      },
+      {
+        "titolo": "L'avviso della posta spenta dice «È in coda» anche quando la scrittura in email_queue è fallita",
+        "gravita": "minore",
+        "dove": "lib/stripe/webhook/posta-non-partita.ts segnaLaCodaSeLaPostaESpenta: mette inCoda:true solo da skipped+rimandaA; rimettiInCoda (lib/email/client.ts:293) ingoia l'errore",
+        "nato_dal_lotto": true,
+        "pacchetto": "lib/stripe/webhook/ordini.ts",
+        "prova": "Leggendo: segnaLaCodaSeLaPostaESpenta non sa se l'insert è riuscito. Serve un doppio guasto (posta spenta e insert caduto), ma allora Nicola non chiama un negozio che non riceve l'ordine.",
+        "fonte": "collaudo B"
+      },
+      {
+        "titolo": "Con la posta spenta, la campanella del contante scrive «l'email «email «Nuovo ordine» al negozio»»",
+        "gravita": "minore",
+        "dove": "posta-non-partita.ts avvisaSeLaPostaESpenta (ramo inCoda: `l'email «${cosa}»`) + app/api/orders/cod/route.ts cosa='email «Nuovo ordine» al negozio'",
+        "nato_dal_lotto": true,
+        "pacchetto": "lib/stripe/webhook/ordini.ts",
+        "prova": "Leggendo: il ramo nuovo antepone «l'email «…»» a un cosa che contiene già «email «Nuovo ordine»». La prova r27 guarda solo 'in coda'.",
+        "fonte": "collaudo B"
+      },
+      {
+        "titolo": "Un rifiuto di Resend già rimesso in coda fa ancora dire agli admin «Avvisa tu il destinatario»",
+        "gravita": "minore",
+        "dove": "lib/stripe/webhook/posta-non-partita.ts ~60 (ramo non skipped); lib/email/client.ts:260 rimette in coda i rifiuti certi",
+        "nato_dal_lotto": false,
+        "pacchetto": "lib/stripe/webhook/ordini.ts",
+        "prova": "Leggendo: inCoda arriva solo su skipped. Il caso è scelto e scritto nel codice («meglio due avvisi»), ma la classe 3646/3654 resta aperta sui rifiuti.",
+        "fonte": "collaudo B"
+      },
+      {
+        "titolo": "La prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma IN (...)",
+        "gravita": "minore",
+        "dove": "tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts statiDiConsegnaDelDatabase: regex `CHECK (delivery_status IN (...))`",
+        "nato_dal_lotto": true,
+        "pacchetto": "app/api/cron/operational-alerts/route.ts",
+        "prova": "Se una migrazione futura scrive il vincolo come `= ANY (ARRAY[...])`, la prova tiene la lista vecchia e non diventa rossa su uno stato nuovo. Buco nella prova, il codice di oggi fa giusto.",
+        "fonte": "collaudo B"
+      },
+      {
+        "titolo": "Se Resend rifiuta il «Nuovo ordine», l'email va in coda ma l'avviso agli amministratori dice ancora «Avvisa tu il destinatario»",
+        "gravita": "minore",
+        "dove": "lib/stripe/webhook/posta-non-partita.ts avvisaSeLaPostaNonParte; lib/email/client.ts sendEmail, che non restituisce inCoda dopo rimettiInCoda",
+        "nato_dal_lotto": false,
+        "pacchetto": "lib/stripe/webhook/ordini.ts",
+        "prova": "Test vitest su 6b693f4, harness del test carta. Resend risponde {error:{name:'validation_error'}} per pane-quotidiano@negozio.test, poi paga(). C'è 1 riga in email_queue per il negozio, l'avviso dice «Avvisa tu il destinatario.». Rosso.",
+        "fonte": "collaudo A"
+      },
+      {
+        "titolo": "Posta spenta e coda che non scrive: la campanella dice «È in coda» ma nella coda non c'è niente",
+        "gravita": "minore",
+        "dove": "lib/stripe/webhook/posta-non-partita.ts segnaLaCodaSeLaPostaESpenta: mette inCoda:true senza sapere se rimettiInCoda è riuscito",
+        "nato_dal_lotto": true,
+        "pacchetto": "lib/stripe/webhook/ordini.ts",
+        "prova": "Test vitest su 6b693f4: VERCEL_ENV=production, RESEND_API_KEY vuota, insert su email_queue con errore, paga(true). La coda è vuota, ma la campanella «posta spenta» dice «È in coda: parte da sola…». Rosso. Servono due guasti insieme.",
+        "fonte": "collaudo A"
+      },
+      {
+        "titolo": "Il modulo prodotto non conosce le categorie alimentari segnate dalla 363 e manda salvataggi che il database rifiuta",
+        "gravita": "minore",
+        "dove": "app/seller/products/[id]/edit/page.tsx:201 e app/admin/products/[id]/edit/page.tsx:80, select('id, name, slug, parent_id'); stessa select nel server lib/products/salvataggio-tracciato.ts",
+        "nato_dal_lotto": false,
+        "pacchetto": "lib/products/prontoPerLaVendita.ts",
+        "prova": "Test vitest su ff47e0f: ProductForm con le categorie limitate alle colonne della select della pagina. Sugo in Gastronomia (flag 363) spostato da Sughi a Pasta fresca: onSubmit chiamato 1 volta. Con il flag passato invece si ferma. Rosso.",
+        "fonte": "collaudo A"
+      },
+      {
+        "titolo": "Sotto una radice con l'obbligo diversa da Alimentari il modulo non vede l'obbligo: niente Allergeni/Ingredienti, la 363 rifiuta",
+        "gravita": "grave",
+        "dove": "app/seller/products/[id]/edit/page.tsx:201 e app/seller/products/new/page.tsx:82 select('id, name, slug, parent_id'); anche lib/products/salvataggio-tracciato.ts:418",
+        "nato_dal_lotto": false,
+        "pacchetto": "lib/products/prontoPerLaVendita.ts",
+        "prova": "npx vitest run --config .../scratchpad/lenteb-pronto/vitest.config.mts --dir .../scratchpad/lenteb-pronto -t Gastronomia/Sughi: SENZA colonna onSubmit parte con category_id sughi e attributi vuoti; CON colonna fermo. Dipende da radici con l'obbligo in produzione (non lette).",
+        "fonte": "collaudo B"
+      },
+      {
+        "titolo": "La scheda della chat spegne Applica su un alimento vecchio se la proposta nomina una sottocategoria che il server ignora",
+        "gravita": "minore",
+        "dove": "lib/products/prontoPerLaVendita.ts avvisoSullaPubblicazione (cambiaCategoria: nominaUnaSottocategoria) + components/SupportProductAssistant.tsx:514; server lib/products/aiPatch.ts:1278",
+        "nato_dal_lotto": true,
+        "pacchetto": "lib/products/prontoPerLaVendita.ts",
+        "prova": "stesso config -t A1: proposta {description, subcategory_name:'Pane e forno'} senza category_slug su focaccia {peso} in vendita -> mancanti [Allergeni, Ingredienti], Applica spento; il server ignora la sottocategoria senza category_slug e il database accetterebbe.",
+        "fonte": "collaudo B"
+      }
+    ],
+    "copertura": [
+      {
+        "dimensione": "pagamenti-stripe",
+        "file": [
+          "lib/stripe/payout.ts",
+          "migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql",
+          "app/admin/payouts/page.tsx"
+        ],
+        "trovati": 1,
+        "lente": "A"
+      },
+      {
+        "dimensione": "api-backend",
+        "file": [
+          "lib/stripe/webhook/ordini.ts",
+          "lib/stripe/webhook/posta-non-partita.ts",
+          "app/api/orders/cod/route.ts",
+          "lib/email/client.ts"
+        ],
+        "trovati": 1,
+        "lente": "A"
+      },
+      {
+        "dimensione": "rls-database",
+        "file": [
+          "lib/products/prontoPerLaVendita.ts",
+          "components/seller/ProductForm.tsx",
+          "lib/category-attributes.ts",
+          "migrations/195_un_alimento_senza_ingredienti_non_si_pubblica.sql",
+          "migrations/363_l_obbligo_degli_allergeni_e_una_proprieta_della_categoria.sql"
+        ],
+        "trovati": 1,
+        "lente": "A"
+      },
+      {
+        "dimensione": "qa-flussi",
+        "file": [
+          "app/api/cron/operational-alerts/route.ts",
+          "app/api/cron/expire-stale-orders/route.ts",
+          "components/StoreLocationPicker.tsx"
+        ],
+        "trovati": 1,
+        "lente": "A"
+      },
+      {
+        "dimensione": "pagamenti-stripe",
+        "file": [
+          "lib/stripe/payout.ts",
+          "migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql",
+          "tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts",
+          "lib/stripe/webhook/ordini.ts",
+          "lib/stripe/webhook/posta-non-partita.ts",
+          "lib/email/client.ts",
+          "app/seller/earnings/page.tsx",
+          "app/admin/payouts/page.tsx"
+        ],
+        "trovati": 2,
+        "lente": "B"
+      },
+      {
+        "dimensione": "api-backend",
+        "file": [
+          "app/api/orders/cod/route.ts",
+          "tests/unit/il-nuovo-ordine-dalla-carta-non-salta-se-l-indirizzo-del-negozio-non-si-legge.test.ts",
+          "tests/unit/il-nuovo-ordine-in-contanti-non-salta-se-l-indirizzo-del-negozio-non-si-legge.test.ts",
+          "tests/unit/riparazione-r27-ordine-con-la-posta-spenta.test.ts",
+          "components/seller/ProductForm.tsx",
+          "app/seller/products/[id]/edit/page.tsx",
+          "app/api/seller/products/[id]/route.ts",
+          "tests/unit/un-alimento-gia-in-vendita-si-salva-come-dice-il-database.test.tsx",
+          "tests/unit/dalla-chat-un-alimento-non-va-in-vendita-senza-i-controlli-del-modulo.test.ts",
+          "tests/unit/il-copilot-dice-cosa-non-e-entrato.test.ts",
+          "app/api/cron/operational-alerts/route.ts",
+          "app/api/cron/expire-stale-orders/route.ts",
+          "app/api/seller/apply/route.ts"
+        ],
+        "trovati": 2,
+        "lente": "B"
+      },
+      {
+        "dimensione": "architettura",
+        "file": [
+          "lib/products/prontoPerLaVendita.ts",
+          "lib/category-attributes.ts",
+          "migrations/363_l_obbligo_degli_allergeni_e_una_proprieta_della_categoria.sql"
+        ],
+        "trovati": 0,
+        "lente": "B"
+      },
+      {
+        "dimensione": "qa-flussi",
+        "file": [
+          "tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts"
+        ],
+        "trovati": 1,
+        "lente": "B"
+      },
+      {
+        "dimensione": "frontend-ux",
+        "file": [
+          "components/StoreLocationPicker.tsx",
+          "app/seller/profile/page.tsx",
+          "components/VendorForm.tsx",
+          "components/SellerApplicationForm.tsx"
+        ],
+        "trovati": 0,
+        "lente": "B"
+      },
+      {
+        "dimensione": "prova della macchina (prova-rimessa)",
+        "file": [
+          "lib/stripe/webhook/ordini.ts",
+          "app/api/orders/cod/route.ts",
+          "lib/stripe/webhook/posta-non-partita.ts",
+          "lib/products/prontoPerLaVendita.ts",
+          "components/seller/ProductForm.tsx"
+        ],
+        "trovati": 0,
+        "lente": "A"
+      },
+      {
+        "dimensione": "variante scomoda sul codice di oggi: avvisi della posta (Resend rifiuta, coda rotta)",
+        "file": [
+          "lib/stripe/webhook/posta-non-partita.ts",
+          "lib/email/client.ts",
+          "lib/stripe/webhook/comune.ts"
+        ],
+        "trovati": 2,
+        "lente": "A"
+      },
+      {
+        "dimensione": "variante scomoda sul codice di oggi: modulo con le categorie della pagina vera (363)",
+        "file": [
+          "components/seller/ProductForm.tsx",
+          "app/seller/products/[id]/edit/page.tsx",
+          "app/admin/products/[id]/edit/page.tsx",
+          "lib/products/salvataggio-tracciato.ts",
+          "lib/category-attributes.ts"
+        ],
+        "trovati": 1,
+        "lente": "A"
+      },
+      {
+        "dimensione": "motivi della bocciatura di prima e casi di Nicola",
+        "file": [
+          "tests/unit/il-nuovo-ordine-dalla-carta-non-salta-se-l-indirizzo-del-negozio-non-si-legge.test.ts",
+          "tests/unit/un-alimento-gia-in-vendita-si-salva-come-dice-il-database.test.tsx"
+        ],
+        "trovati": 0,
+        "lente": "A"
+      },
+      {
+        "dimensione": "architettura",
+        "file": [
+          "lib/products/prontoPerLaVendita.ts",
+          "lib/category-attributes.ts",
+          "components/SupportProductAssistant.tsx",
+          "lib/products/aiPatch.ts",
+          "app/api/ai/catalog-batch/apply/route.ts",
+          "migrations/363_l_obbligo_degli_allergeni_e_una_proprieta_della_categoria.sql"
+        ],
+        "trovati": 1,
+        "lente": "B"
+      },
+      {
+        "dimensione": "api-backend",
+        "file": [
+          "components/seller/ProductForm.tsx",
+          "app/seller/products/[id]/edit/page.tsx",
+          "app/seller/products/new/page.tsx",
+          "app/api/seller/products/[id]/route.ts",
+          "lib/products/salvataggio-tracciato.ts",
+          "lib/products/schema.ts",
+          "tests/unit/un-alimento-spostato-in-gastronomia-chiede-allergeni-e-ingredienti.test.ts",
+          "tests/unit/un-alimento-vecchio-segnato-esaurito-si-salva.test.tsx",
+          "tests/unit/un-alimento-gia-in-vendita-si-salva-come-dice-il-database.test.tsx"
+        ],
+        "trovati": 1,
+        "lente": "B"
+      }
+    ],
+    "chiedi_a_nicola": true,
+    "motivo": "2 pacchetti su 5 non reggono dopo un giro di correzione: decide Nicola (regola ①: al massimo due ondate per funzione)",
+    "prossimi_passi": [
+      "ricuci i rami che reggono sopra 81ae0ca93700328c5b55df471ea677f696b240ab e lancia npm run verify UNA volta",
+      "registra la copertura: node cervello/radiografia-in-corsa.mjs registra --repo /home/user/mycity --dimensione <dimensione> --toccati --trovati <n>, per ogni riga di copertura",
+      "scrivi il registro nel registro del sito (vecchi e minori nati: diventano schede delle ondate dopo)",
+      "il conto: node cervello/conto-token.mjs --workflow <runId> (va nel referto)"
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Squadre"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Collaudo"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Correzione"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "squadra:lib-stripe-payout-ts",
+      "phaseIndex": 1,
+      "phaseTitle": "Squadre",
+      "agentId": "a7ca716e904fbae5a",
+      "agentType": "tech",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796254559030,
+      "queuedAt": 1796254559013,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "fix/ondata-2-lib-stripe-payout-ts",
+      "promptPreview": "Squadra del pacchetto «lib/stripe/payout.ts» dell'ondata 2 del sito (rischio: soldi). Lavori SOLO nel tuo worktree /home/user/mycity-ondate/o2-lib-stripe-payout-ts, sul ramo fix/ondata-2-lib-stripe-payout-ts.\n1. Il worktree: se non c'e' gia', git -C /home/user/mycity worktree add /home/user/mycity-ondate/o2-lib-stripe-payout-ts 81ae0ca93700328c5b55df471ea677f696b240ab -b fix/ondata-2-lib-stripe-pa…",
+      "promptFramed": true,
+      "lastProgressAt": 1796254968412,
+      "tokens": 104807,
+      "toolCalls": 26,
+      "durationMs": 409381,
+      "resultPreview": "{\"ramo\":\"fix/ondata-2-lib-stripe-payout-ts\",\"commit\":\"690cafa\",\"worktree\":\"/home/user/mycity-ondate/o2-lib-stripe-payout-ts\",\"chiusi\":[\"pagamenti-stripe|un rimborso arrivato dopo il bonifico del lunedì non viene mai ripreso al negozio\"],\"file_toccati\":[\"lib/stripe/payout.ts\",\"migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql\",\"tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lu…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "squadra:lib-stripe-webhook-ordini-ts",
+      "phaseIndex": 1,
+      "phaseTitle": "Squadre",
+      "agentId": "abbe97651f04ad3f8",
+      "agentType": "tech",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796254559031,
+      "queuedAt": 1796254559014,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "fix/ondata-2-lib-stripe-webhook-ordini-ts",
+      "promptPreview": "Squadra del pacchetto «lib/stripe/webhook/ordini.ts» dell'ondata 2 del sito (rischio: soldi). Lavori SOLO nel tuo worktree /home/user/mycity-ondate/o2-lib-stripe-webhook-ordini-ts, sul ramo fix/ondata-2-lib-stripe-webhook-ordini-ts.\n1. Il worktree: se non c'e' gia', git -C /home/user/mycity worktree add /home/user/mycity-ondate/o2-lib-stripe-webhook-ordini-ts 81ae0ca93700328c5b55df471ea677f696b240…",
+      "promptFramed": true,
+      "lastProgressAt": 1796255345734,
+      "tokens": 123919,
+      "toolCalls": 31,
+      "durationMs": 784830,
+      "resultPreview": "{\"ramo\":\"fix/ondata-2-lib-stripe-webhook-ordini-ts\",\"commit\":\"2ba7b1e\",\"worktree\":\"/home/user/mycity-ondate/o2-lib-stripe-webhook-ordini-ts\",\"chiusi\":[\"api-backend|se la lettura dell'indirizzo del negozio fallisce, il «nuovo ordine» salta in silenzio: niente avviso, niente coda\",\"microcopy|la campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni do…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "squadra:lib-products-prontoperlavendita-ts",
+      "phaseIndex": 1,
+      "phaseTitle": "Squadre",
+      "agentId": "a27ca3f210551f6f3",
+      "agentType": "tech",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796254968472,
+      "queuedAt": 1796254559014,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "fix/ondata-2-lib-products-prontoperlavendita-ts",
+      "promptPreview": "Squadra del pacchetto «lib/products/prontoPerLaVendita.ts» dell'ondata 2 del sito (rischio: dati). Lavori SOLO nel tuo worktree /home/user/mycity-ondate/o2-lib-products-prontoperlavendita-ts, sul ramo fix/ondata-2-lib-products-prontoperlavendita-ts.\n1. Il worktree: se non c'e' gia', git -C /home/user/mycity worktree add /home/user/mycity-ondate/o2-lib-products-prontoperlavendita-ts 81ae0ca93700328…",
+      "promptFramed": true,
+      "lastProgressAt": 1796255846729,
+      "tokens": 141858,
+      "toolCalls": 35,
+      "durationMs": 878256,
+      "resultPreview": "{\"ramo\":\"fix/ondata-2-lib-products-prontoperlavendita-ts\",\"commit\":\"f34780c\",\"worktree\":\"/home/user/mycity-ondate/o2-lib-products-prontoperlavendita-ts\",\"chiusi\":[\"api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta\",\"rls-database|con la 195 il trigger della 126 sparisce: un alimento vecchio senza allergeni, spostato o ritocc…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "squadra:app-api-cron-operational-alerts-route-ts",
+      "phaseIndex": 1,
+      "phaseTitle": "Squadre",
+      "agentId": "a8a15278c2c374bec",
+      "agentType": "tech",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796255345743,
+      "queuedAt": 1796254559015,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "fix/ondata-2-app-api-cron-operational-alerts-route-ts",
+      "promptPreview": "Squadra del pacchetto «app/api/cron/operational-alerts/route.ts» dell'ondata 2 del sito (rischio: soldi). Lavori SOLO nel tuo worktree /home/user/mycity-ondate/o2-app-api-cron-operational-alerts-route-ts, sul ramo fix/ondata-2-app-api-cron-operational-alerts-route-ts.\n1. Il worktree: se non c'e' gia', git -C /home/user/mycity worktree add /home/user/mycity-ondate/o2-app-api-cron-operational-alerts…",
+      "promptFramed": true,
+      "lastProgressAt": 1796255779805,
+      "tokens": 91441,
+      "toolCalls": 33,
+      "durationMs": 434062,
+      "resultPreview": "{\"ramo\":\"fix/ondata-2-app-api-cron-operational-alerts-route-ts\",\"commit\":\"d2f0d9b\",\"worktree\":\"/home/user/mycity-ondate/o2-app-api-cron-operational-alerts-route-ts\",\"chiusi\":[\"qa-flussi|un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai\"],\"parziali\":[{\"chiave\":\"qa-flussi|l'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, n…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "squadra:components-storelocationpicker-tsx",
+      "phaseIndex": 1,
+      "phaseTitle": "Squadre",
+      "agentId": "a70ea7159c4f0ba4a",
+      "agentType": "tech",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796255779814,
+      "queuedAt": 1796254559015,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "fix/ondata-2-components-storelocationpicker-tsx",
+      "promptPreview": "Squadra del pacchetto «components/StoreLocationPicker.tsx» dell'ondata 2 del sito (rischio: nessuno). Lavori SOLO nel tuo worktree /home/user/mycity-ondate/o2-components-storelocationpicker-tsx, sul ramo fix/ondata-2-components-storelocationpicker-tsx.\n1. Il worktree: se non c'e' gia', git -C /home/user/mycity worktree add /home/user/mycity-ondate/o2-components-storelocationpicker-tsx 81ae0ca93700…",
+      "promptFramed": true,
+      "lastProgressAt": 1796256101204,
+      "tokens": 70288,
+      "toolCalls": 17,
+      "durationMs": 321389,
+      "resultPreview": "{\"ramo\":\"fix/ondata-2-components-storelocationpicker-tsx\",\"commit\":\"9ea3f2a\",\"worktree\":\"/home/user/mycity-ondate/o2-components-storelocationpicker-tsx\",\"chiusi\":[\"qa-flussi|la posizione del negozio può finire lontano da piacenza, o restare quella vecchia, e il modulo la salva lo stesso\"],\"file_toccati\":[\"components/StoreLocationPicker.tsx\"],\"prove\":[\"tests/unit/la-ricerca-arrivata-tardi-non-confe…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "rifai:lib-products-prontoperlavendita-ts",
+      "phaseIndex": 1,
+      "phaseTitle": "Squadre",
+      "agentId": "ac3cfb1d164d7f0de",
+      "agentType": "tech",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796255846741,
+      "queuedAt": 1796255846735,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "fix/ondata-2-lib-products-prontoperlavendita-ts",
+      "promptPreview": "Squadra del pacchetto «lib/products/prontoPerLaVendita.ts» dell'ondata 2 del sito (rischio: dati). Lavori SOLO nel tuo worktree /home/user/mycity-ondate/o2-lib-products-prontoperlavendita-ts, sul ramo fix/ondata-2-lib-products-prontoperlavendita-ts.\n1. Il worktree: se non c'e' gia', git -C /home/user/mycity worktree add /home/user/mycity-ondate/o2-lib-products-prontoperlavendita-ts 81ae0ca93700328…",
+      "promptFramed": true,
+      "lastProgressAt": 1796256426116,
+      "tokens": 94783,
+      "toolCalls": 31,
+      "durationMs": 579375,
+      "resultPreview": "{\"ramo\":\"fix/ondata-2-lib-products-prontoperlavendita-ts\",\"commit\":\"81a2d40\",\"worktree\":\"/home/user/mycity-ondate/o2-lib-products-prontoperlavendita-ts\",\"chiusi\":[\"api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta\",\"rls-database|con la 195 il trigger della 126 sparisce: un alimento vecchio senza allergeni, spostato o ritocc…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "collaudo-A:ondata-2",
+      "phaseIndex": 2,
+      "phaseTitle": "Collaudo",
+      "agentId": "a2e4501bc6052c4c9",
+      "agentType": "tech",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796256426140,
+      "queuedAt": 1796256426126,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Collaudo dell'ondata 2 del sito, lente A, su TUTTI i pacchetti qui sotto, in un solo lavoro. Non hai scritto tu questo codice: il tuo mandato e' trovare dove non regge.\nLente A, sa diventare rosso? Lavori SOLO in worktree tuoi: quello della squadra lo legge la lente B nello stesso momento, e la prova della macchina riscrive i file. Per OGNI pacchetto: 0) un worktree pulito dal commit della squadra…",
+      "promptFramed": true,
+      "lastProgressAt": 1796256958375,
+      "tokens": 133726,
+      "toolCalls": 55,
+      "durationMs": 532233,
+      "resultPreview": "{\"pacchetti\":[{\"chiave\":\"lib/stripe/payout.ts\",\"regge\":true,\"boccia_per\":\"nessuno\",\"perche\":\"La prova della macchina regge. Varianti verdi sul codice di oggi: due resi con chiavi diverse dopo il bonifico danno 2 debiti con somma <=1800; un rimborso pieno scrive 1800. Migrazione 999zl con RLS corretta (lettura per seller_id o is_admin, nessuna scrittura per authenticated).\"},{\"chiave\":\"lib/stripe/w…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "collaudo-B:ondata-2",
+      "phaseIndex": 2,
+      "phaseTitle": "Collaudo",
+      "agentId": "a1a698892ed1e5c70",
+      "agentType": "qa",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796256426140,
+      "queuedAt": 1796256426127,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Collaudo dell'ondata 2 del sito, lente B, su TUTTI i pacchetti qui sotto, in un solo lavoro. Non hai scritto tu questo codice: il tuo mandato e' trovare dove non regge.\nLente B, nasce rotto? Per ogni ramo leggi il delta (git -C <worktree> diff 81ae0ca93700328c5b55df471ea677f696b240ab..HEAD -- <file toccati>), cerca gli altri chiamanti dei simboli cambiati (grep nel worktree), immagina la produzion…",
+      "promptFramed": true,
+      "lastProgressAt": 1796257015035,
+      "tokens": 138436,
+      "toolCalls": 60,
+      "durationMs": 588892,
+      "resultPreview": "{\"pacchetti\":[{\"chiave\":\"lib/stripe/payout.ts\",\"regge\":true,\"boccia_per\":\"nessuno\",\"perche\":\"Il debito si scrive una volta per rimborso (order_id+chiave, 23505 = già scritto). Senza la 999zl l'errore non ferma il rimborso e l'avviso dice NON scritto. RLS seller_id=auth.uid() è coerente con orders. Prova 3/3 verde, tsc pulito.\"},{\"chiave\":\"lib/stripe/webhook/ordini.ts\",\"regge\":true,\"boccia_per\":\"ne…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "correggi:lib-stripe-webhook-ordini-ts",
+      "phaseIndex": 3,
+      "phaseTitle": "Correzione",
+      "agentId": "adc5f945485fd3139",
+      "agentType": "tech",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796257015057,
+      "queuedAt": 1796257015045,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "fix/ondata-2-lib-stripe-webhook-ordini-ts",
+      "promptPreview": "Squadra del pacchetto «lib/stripe/webhook/ordini.ts» dell'ondata 2 del sito (rischio: soldi). Lavori SOLO nel tuo worktree /home/user/mycity-ondate/o2-lib-stripe-webhook-ordini-ts, sul ramo fix/ondata-2-lib-stripe-webhook-ordini-ts.\n1. Il worktree: se non c'e' gia', git -C /home/user/mycity worktree add /home/user/mycity-ondate/o2-lib-stripe-webhook-ordini-ts 81ae0ca93700328c5b55df471ea677f696b240…",
+      "promptFramed": true,
+      "lastProgressAt": 1796257574474,
+      "tokens": 90993,
+      "toolCalls": 34,
+      "durationMs": 559416,
+      "resultPreview": "{\"ramo\":\"fix/ondata-2-lib-stripe-webhook-ordini-ts\",\"commit\":\"6b693f4\",\"worktree\":\"/home/user/mycity-ondate/o2-lib-stripe-webhook-ordini-ts\",\"chiusi\":[\"sito: Worktree da 2ba7b1e, righe 1-134 del test carta + caso: VERCEL_ENV=production, RESEND_API_KEY='', paga(false). Il «Nuovo ordine» al negozio è in coda, ma l'unica campanella (chiave posta-spenta:<ordine>) dice «Avvisa tu il negozio e il client…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 10,
+      "label": "correggi:lib-products-prontoperlavendita-ts",
+      "phaseIndex": 3,
+      "phaseTitle": "Correzione",
+      "agentId": "a2ed24746ab89b9e2",
+      "agentType": "tech",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796257015057,
+      "queuedAt": 1796257015045,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "fix/ondata-2-lib-products-prontoperlavendita-ts",
+      "promptPreview": "Squadra del pacchetto «lib/products/prontoPerLaVendita.ts» dell'ondata 2 del sito (rischio: dati). Lavori SOLO nel tuo worktree /home/user/mycity-ondate/o2-lib-products-prontoperlavendita-ts, sul ramo fix/ondata-2-lib-products-prontoperlavendita-ts.\n1. Il worktree: se non c'e' gia', git -C /home/user/mycity worktree add /home/user/mycity-ondate/o2-lib-products-prontoperlavendita-ts 81ae0ca93700328…",
+      "promptFramed": true,
+      "lastProgressAt": 1796257347697,
+      "tokens": 72928,
+      "toolCalls": 21,
+      "durationMs": 328960,
+      "resultPreview": "{\"ramo\":\"fix/ondata-2-lib-products-prontoperlavendita-ts\",\"commit\":\"ff47e0f\",\"worktree\":\"/home/user/mycity-ondate/o2-lib-products-prontoperlavendita-ts\",\"chiusi\":[\"api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta\",\"rls-database|con la 195 il trigger della 126 sparisce: un alimento vecchio senza allergeni, spostato o ritocc…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 11,
+      "label": "collaudo-A-bis:ondata-2",
+      "phaseIndex": 3,
+      "phaseTitle": "Correzione",
+      "agentId": "aceb332b59ea6660d",
+      "agentType": "tech",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796257574495,
+      "queuedAt": 1796257574482,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Collaudo dell'ondata 2 del sito (ricollaudo dopo la correzione), lente A, su TUTTI i pacchetti qui sotto, in un solo lavoro. Non hai scritto tu questo codice: il tuo mandato e' trovare dove non regge.\nLente A, sa diventare rosso? Lavori SOLO in worktree tuoi: quello della squadra lo legge la lente B nello stesso momento, e la prova della macchina riscrive i file. Per OGNI pacchetto: 0) un worktree…",
+      "promptFramed": true,
+      "lastProgressAt": 1796257931543,
+      "tokens": 105277,
+      "toolCalls": 31,
+      "durationMs": 357046,
+      "resultPreview": "{\"pacchetti\":[{\"chiave\":\"lib/stripe/webhook/ordini.ts\",\"regge\":false,\"boccia_per\":\"sito\",\"perche\":\"Macchina: regge. Motivo vecchio chiuso. Aperto: «avviso dice avvisa tu anche se in coda» quando Resend rifiuta. Su 6b693f4, zz-collaudo-a-webhook V1 (validation_error sul negozio, paga()): riga in email_queue presente, l'avviso dice «Avvisa tu il destinatario.». vitest rosso.\"},{\"chiave\":\"lib/product…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 12,
+      "label": "collaudo-B-bis:ondata-2",
+      "phaseIndex": 3,
+      "phaseTitle": "Correzione",
+      "agentId": "a150c45db470f797a",
+      "agentType": "qa",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796257574496,
+      "queuedAt": 1796257574483,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Collaudo dell'ondata 2 del sito (ricollaudo dopo la correzione), lente B, su TUTTI i pacchetti qui sotto, in un solo lavoro. Non hai scritto tu questo codice: il tuo mandato e' trovare dove non regge.\nLente B, nasce rotto? Per ogni ramo leggi il delta (git -C <worktree> diff 81ae0ca93700328c5b55df471ea677f696b240ab..HEAD -- <file toccati>), cerca gli altri chiamanti dei simboli cambiati (grep nel …",
+      "promptFramed": true,
+      "lastProgressAt": 1796258119691,
+      "tokens": 120809,
+      "toolCalls": 37,
+      "durationMs": 545191,
+      "resultPreview": "{\"pacchetti\":[{\"chiave\":\"lib/products/prontoPerLaVendita.ts\",\"regge\":false,\"boccia_per\":\"sito\",\"perche\":\"Rosso: cd worktree && npx vitest run --config /tmp/claude-0/-home-user/cd01b3cb-b01a-5086-8a9b-87a97497bc8b/scratchpad/lenteb-pronto/vitest.config.mts --dir <stessa cartella> -t Gastronomia/Sughi. Categorie lette come la pagina (senza colonna 363): casa->sughi senza allergeni parte.\"}],\"difetti…"
+    }
+  ],
+  "totalTokens": 1289265,
+  "totalToolCalls": 411
+}
