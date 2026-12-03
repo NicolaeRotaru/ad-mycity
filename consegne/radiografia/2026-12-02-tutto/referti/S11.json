@@ -1,20 +1,291 @@
 {
   "sessione": "S11",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 17:17",
-  "finita": false,
-  "lotti": [],
+  "aggiornato": "2026-12-03 17:31",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "components/ServiceWorkerRegister.tsx",
+      "app/robots.ts",
+      "app/sitemap.ts",
+      "app/status/page.tsx",
+      "app/opengraph-image.tsx",
+      "lib/health-env.ts",
+      "lib/health/checks.ts",
+      "lib/health/titolare-check.ts",
+      "lib/installabile.ts",
+      "next.config.js",
+      "public/manifest.json",
+      "public/offline.html",
+      "public/sw.js",
+      "vercel.json"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": ".github/workflows/ci.yml",
+        "righe": "1-944"
+      },
+      {
+        "file": ".github/workflows/deploy-dopo-ci.yml",
+        "righe": "1-1042"
+      },
+      {
+        "file": ".github/workflows/backup-db.yml",
+        "righe": "111-196"
+      },
+      {
+        "file": ".github/workflows/backup-db.yml",
+        "righe": "241-340"
+      },
+      {
+        "file": ".github/workflows/backup-db.yml",
+        "righe": "530-546"
+      },
+      {
+        "file": ".github/workflows/backup-db.yml",
+        "righe": "580-689"
+      },
+      {
+        "file": ".github/workflows/migrazioni-a-mano.yml",
+        "righe": "30-70"
+      },
+      {
+        "file": ".github/workflows/migrazioni-a-mano.yml",
+        "righe": "200-216"
+      },
+      {
+        "file": ".github/workflows/migrazioni-a-mano.yml",
+        "righe": "299-315"
+      },
+      {
+        "file": ".github/workflows/migrazioni-a-mano.yml",
+        "righe": "431-437"
+      },
+      {
+        "file": ".github/workflows/deriva-migrazioni-produzione.yml",
+        "righe": "250-254"
+      },
+      {
+        "file": "app/api/health/ready/route.ts",
+        "righe": "1-196"
+      },
+      {
+        "file": "app/api/health/route.ts",
+        "righe": "1-260"
+      },
+      {
+        "file": "app/api/health/route.ts",
+        "righe": "325-345"
+      },
+      {
+        "file": "app/api/health/route.ts",
+        "righe": "434-436"
+      },
+      {
+        "file": "lib/env.ts",
+        "righe": "1-220"
+      },
+      {
+        "file": "components/PushNotificationOptIn.tsx",
+        "righe": "27-261"
+      },
+      {
+        "file": "components/PWAInstallBanner.tsx",
+        "righe": "51-88"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "340-460"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "555-600"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "640-672"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "845-856"
+      },
+      {
+        "file": "lib/funzioni-al-lancio.ts",
+        "righe": "90-125"
+      },
+      {
+        "file": "app/layout.tsx",
+        "righe": "135-146"
+      },
+      {
+        "file": "lib/agenzia/lavoro-consegnato/siti.ts",
+        "righe": "1-42"
+      },
+      {
+        "file": "lib/agenzia/sito-finito/dominio.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "scripts/prova-di-fumo.mjs",
+        "righe": "13-101"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "app/robots.ts",
+        "comando": "dal vivo su https://www.mycity-marketplace.com/robots.txt: curl -sS -D robots.h https://www.mycity-marketplace.com/robots.txt",
+        "esito": "200 in 1,0 s (dal container, via proxy); Host e Sitemap sul dominio www giusto, aree private chiuse, identico ad app/robots.ts"
+      },
+      {
+        "file": "app/sitemap.ts",
+        "comando": "dal vivo su https://www.mycity-marketplace.com/sitemap.xml: curl della sitemap, poi un curl alla volta (1 s di pausa) per ognuno dei 33 <loc>: codice, tempo, robots meta, canonical, title",
+        "esito": "33 su 33 rispondono 200 sul dominio www, fra 0,28 e 1,24 s (dal container, via proxy); nessuna pagina privata; un negozio di prova esposto (vedi regressioni)"
+      },
+      {
+        "file": "app/status/page.tsx",
+        "comando": "dal vivo su https://www.mycity-marketplace.com/status: curl a 16:21 e 16:26 GMT ed estrazione del testo",
+        "esito": "al primo giro un controllo vecchio di 2 h 38 min servito dalla cache e rinfrescato al secondo; titolo «Alcuni servizi sono rallentati» per Pagamenti «Non configurato» (decisione firmata: solo contanti al lancio) e Titolare «In completamento» (già noto); Email «Operativo — chiave di solo invio raggiungibile»"
+      },
+      {
+        "file": "app/opengraph-image.tsx",
+        "comando": "dal vivo su https://www.mycity-marketplace.com/opengraph-image: curl -sS -o og.png -D og.h https://www.mycity-marketplace.com/opengraph-image e controllo visivo",
+        "esito": "200, PNG 1200x630 da 158 KB in 1,3 s (dal container, via proxy), immutable per un anno, coerente col codice"
+      },
+      {
+        "file": "app/page.tsx",
+        "comando": "dal vivo su https://www.mycity-marketplace.com/: node scratchpad/L01/giro.js (Chromium, schermo da telefono, blocco di /api/ e di tutto ciò che non è GET/HEAD) su home, /stores, /category/alimentari, una scheda negozio, una scheda prodotto, /promozioni, /novita, /piu-venduti, /regali, /near",
+        "esito": "10 pagine su 10 a 200, zero risorse >=400, nessun link rotto; TTFB 226-516 ms, LCP 352-2468 ms (massimo su /stores), dal container via proxy e senza i dati che il blocco ha fermato; gli errori in console vengono solo dal blocco"
+      },
+      {
+        "file": "public/sw.js",
+        "comando": "dal vivo su https://www.mycity-marketplace.com/sw.js: curl -sS -D - https://www.mycity-marketplace.com/sw.js e diff con public/sw.js; in Chromium navigator.serviceWorker.getRegistrations() e caches.keys()",
+        "esito": "identico al commit, max-age=0 must-revalidate; un solo service worker attivo con scope /; pagine network-first, /api mai in cache, skipWaiting e clients.claim: nessuna pagina vecchia a chi è in rete dopo un rilascio"
+      },
+      {
+        "file": "public/manifest.json",
+        "comando": "dal vivo su https://www.mycity-marketplace.com/manifest.json: curl, diff con public/manifest.json, JSON.parse",
+        "esito": "identico e valido; non collegato nell'HTML, come vuole la decisione firmata APP_INSTALLABILE_ACCESA=false"
+      },
+      {
+        "file": "public/offline.html",
+        "comando": "dal vivo su https://www.mycity-marketplace.com/offline.html: curl e diff con public/offline.html",
+        "esito": "200, identico"
+      },
+      {
+        "file": "public/icon-512.png",
+        "comando": "dal vivo su https://www.mycity-marketplace.com/icon-512.png: curl e file su icon-192.png, icon-512.png, icon-maskable-512.png, icon-192.svg, icon-512.svg",
+        "esito": "tutte 200, i PNG misurano davvero 192x192 e 512x512"
+      },
+      {
+        "file": "next.config.js",
+        "comando": "dal vivo su https://www.mycity-marketplace.com/product/11111111-1111-1111-1111-5d9000000103: curl -sS -D - sulla home, su una scheda prodotto, su una scheda negozio e su un file /_next/static",
+        "esito": "CSP attiva e non report-only (nonce + strict-dynamic, niente unsafe-eval né unsafe-inline negli script), frame-ancestors 'none', HSTS 2 anni con preload, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, nosniff: identici a next.config.js:12-29 e middleware.ts:370-410; i file statici immutable per un anno"
+      },
+      {
+        "file": "public/sw.js",
+        "comando": "dal vivo su https://www.mycity-marketplace.com/faq: node scratchpad/L02-script/pwa.js (Chromium: prima visita, poi context.setOffline(true))",
+        "esito": "il service worker si installa e controlla la pagina; senza rete la scheda prodotto già vista arriva dalla cache, una pagina nuova mostra «Sei offline»; nessuna violazione CSP"
+      },
+      {
+        "file": "middleware.ts",
+        "comando": "dal vivo su https://mycity-marketplace.com/: curl -sS -D - su https://mycity-marketplace.com/ e http://www.mycity-marketplace.com/",
+        "esito": "tutti e due con 308 verso https://www."
+      },
+      {
+        "file": "vercel.json",
+        "comando": "confronto fra le cartelle di app/api/cron e l'elenco crons, ls dei 10 schemi di functions",
+        "esito": "13 lavori a orario su 13 programmati, ogni schema di functions corrisponde a file esistenti"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "/api/health e /api/health/ready dal vivo",
+        "perche": "vietati alle sessioni (nessuna chiamata /api/ al sito vero): letti solo come codice"
+      },
+      {
+        "cosa": "lo storico delle automazioni GitHub del sito (esiti di backup notturno, prova mensile di ripristino, sentinella della deriva, rilasci partiti con la CI rossa)",
+        "perche": "la lettura di Actions del deposito del sito con gh api è stata negata a questa sessione: i 5 workflow sono stati letti solo come file"
+      },
+      {
+        "cosa": "Vercel (rilasci, registri, variabili)",
+        "perche": "chiuso a chiave per le sessioni"
+      },
+      {
+        "cosa": "tempi e contenuto delle pagine con i dati veri (vetrina, prezzi, schede negozio piene)",
+        "perche": "nel giro del lotto L01 le chiamate /api/ e le letture rpc di Supabase (POST) sono state bloccate: l'LCP misurato è senza dati"
+      },
+      {
+        "cosa": "ci.yml righe 945-1179, migrazioni-a-mano.yml e deriva-migrazioni-produzione.yml per intero",
+        "perche": "il registro ha già circa 50 voci aperte o chiuse su questi file: letti per struttura e segreti"
+      },
+      {
+        "cosa": "il service worker dopo un rilascio vero",
+        "perche": "serve un deploy: valutato dalla strategia del sw.js servito, identico al commit"
+      },
+      {
+        "cosa": "offline e «Aggiungi a Home» su iPhone (WebKit), banner d'installazione e notifiche dal vivo",
+        "perche": "provato solo Chromium; il banner esce dopo più visite e attivare le notifiche scrive dati"
+      },
+      {
+        "cosa": "anteprima del sito di un cliente dentro l'area venditore contro X-Frame-Options DENY",
+        "perche": "serve un accesso con un account vero"
+      },
+      {
+        "cosa": "arrivo dei rapporti CSP a /api/csp-report",
+        "perche": "servirebbe un POST al sito vero"
+      },
+      {
+        "cosa": "robots.txt delle anteprime Vercel",
+        "perche": "gli indirizzi delle anteprime non sono noti né raggiungibili da qui"
+      }
+    ]
   },
   "difetti": [],
   "scartati": [],
-  "regressioni": [],
+  "regressioni": [
+    {
+      "chiave": "deploy-sre|il negozio di prova è ancora pubblico: su google, nella mappa del sito e nel conteggio dei negozi",
+      "prova": "curl -sS https://www.mycity-marketplace.com/sitemap.xml | grep -o 'https://www.mycity-marketplace.com/store/ffb27af9[^<]*' | while read u; do echo \"$u\"; curl -sS \"$u\" | grep -oE '<title>PROVA[^<]*</title>|noindex'; done",
+      "esito_prova": "rilanciata dal capo il 3/12 alle 17:31: stampa /store/ffb27af9-ad17-42a5-8215-a7ad3dfe0224 e <title>PROVA - Raquel Cafè a Piacenza — Acquista online · MyCity Piacenza</title>, nessun noindex. La voce del registro riguardava un altro profilo (44444444-…-aaaaaaaa0001): la classe di difetto è tornata con un negozio di prova nuovo, 200, zero prodotti, JSON-LD Store con indirizzo «Piazza Duomo, 23, 29121 Piacenza PC». Gravità invariata (minore)."
+    }
+  ],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 2,
+    "permesso_regista": null,
+    "usd": 8.33,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 23,
+      "input": 46,
+      "scritti_cache": 116392,
+      "letti_cache": 3559921,
+      "uscita": 15087,
+      "entrata_totale": 3676359
+    },
+    "token_subagenti": {
+      "agenti": 2,
+      "turni": 117,
+      "input": 234,
+      "scritti_cache": 355863,
+      "letti_cache": 14191799,
+      "uscita": 101796,
+      "entrata_totale": 14547896
+    },
+    "nota": "usd da get_session (usage.cost_usd 8.33, sessione con i subagenti). Due subagenti qa, uno per lotto; nessun verificatore perché nessun grave o bloccante nuovo. Pista per il ricontrollo (S01): /status dal vivo dice Email «Operativo — chiave di solo invio raggiungibile», quindi la voce aperta grave «sul sito vero manca la chiave della posta» va ricontrollata."
+  }
 }
