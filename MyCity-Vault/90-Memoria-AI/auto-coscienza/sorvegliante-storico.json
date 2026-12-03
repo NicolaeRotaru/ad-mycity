@@ -2,22 +2,6 @@
   "_cosa_e": "La memoria lunga del sorvegliante: una riga per sessione archiviata, con le voci che sono rimaste aperte. Il battito vive fuori da git e muore con la copia; questo no.",
   "sessioni": [
     {
-      "quando": "2026-11-07T08:17:02.537Z",
-      "scatti": 75,
-      "voci": 1,
-      "per_classe": {
-        "prova-accecata": 1
-      },
-      "mai_risolte": [
-        {
-          "classe": "prova-accecata",
-          "file": "cervello/riparazione-sessioni.mjs",
-          "cosa": "la mutazione di AR-1163 («un file di un altra sessione passa la guardia come quelli della sessione (lo sconfinamento del 5/11)») non trova più il suo pezzo in questo file",
-          "ripetuta": 1
-        }
-      ]
-    },
-    {
       "quando": "2026-11-07T08:19:35.194Z",
       "scatti": 84,
       "voci": 2,
@@ -1456,7 +1440,14 @@
       "voci": 0,
       "per_classe": {},
       "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-03T22:17:04.233Z",
+      "scatti": 116,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
     }
   ],
-  "aggiornato": "2026-12-03T20:06:32.647Z"
+  "aggiornato": "2026-12-03T22:17:04.235Z"
 }
