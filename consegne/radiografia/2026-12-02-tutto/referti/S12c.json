@@ -1,20 +1,325 @@
 {
   "sessione": "S12c",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:20",
+  "aggiornato": "2026-12-03 19:10",
   "finita": false,
-  "lotti": [],
+  "lotti": [
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "lib/stripe/webhook/trasferimenti.ts",
+      "lib/supabase/anonimo.ts",
+      "lib/supabase/auth-server.ts",
+      "lib/supabase/blocchi.ts",
+      "lib/supabase/client.ts",
+      "lib/supabase/lettura-per-metadati.ts",
+      "lib/supabase/server.ts",
+      "lib/tempo-piacenza.ts",
+      "lib/tempo/giorno-locale.ts",
+      "lib/testo-visibile.ts",
+      "lib/testo/pezzi-del-motivo.ts",
+      "lib/testo/scansioni-lineari.ts",
+      "lib/ui/freno-doppio-tocco.ts",
+      "lib/ui/altezza-barra-azioni.ts",
+      "lib/upload/firma-del-file.ts",
+      "lib/user-agent.ts",
+      "lib/vista-query.ts",
+      "lib/zod-frasi.ts",
+      "next.config.js",
+      "package.json",
+      "vitest.config.ts",
+      "vitest.integration.config.ts",
+      "playwright.config.ts",
+      "tsconfig.json",
+      "types/globals.d.ts",
+      "postcss.config.js",
+      "tests/sql/harness/run.sh",
+      "tests/sql/harness/999-l-abbonamento-in-contanti.sh",
+      "vercel.json",
+      ".npmrc",
+      "tests/unit/_setup.ts",
+      "tests/unit/postgres-usa-e-getta.ts",
+      "migrations/999_l_abbonamento_in_contanti.sql"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/zod-i18n.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": "lib/cassa/quadratura.ts",
+        "righe": "1-75"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "70-175"
+      },
+      {
+        "file": "lib/api/corpo.ts",
+        "righe": "1-116"
+      },
+      {
+        "file": "lib/api/responses.ts",
+        "righe": "32-77"
+      },
+      {
+        "file": ".github/workflows/ci.yml",
+        "righe": "1-700"
+      },
+      {
+        "file": "lib/agenzia/abbonamento-contanti.ts",
+        "righe": "84-163"
+      },
+      {
+        "file": "app/api/admin/abbonamenti-in-contanti/route.ts",
+        "righe": "13-33"
+      },
+      {
+        "file": ".eslintrc.json",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1129-1175"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1795-1830"
+      },
+      {
+        "file": "tests/unit/se-il-database-sbaglia-stripe-riprova.test.ts",
+        "righe": "260-300"
+      },
+      {
+        "file": "tests/unit/se-il-database-sbaglia-stripe-riprova.test.ts",
+        "righe": "400-460"
+      },
+      {
+        "file": "app/api/auth/signin/route.ts",
+        "righe": "95-170"
+      },
+      {
+        "file": "app/api/kyc/upload-document/route.ts",
+        "righe": "164-214"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "lib/stripe/webhook/trasferimenti.ts",
+        "comando": "bash prove/L02-1.sh (mutanti sullo storno parziale e sul fattorino, 31 file di prove del webhook)",
+        "esito": "exit 1: i due mutanti restano verdi, il controllo diventa rosso"
+      },
+      {
+        "file": "lib/stripe/webhook/trasferimenti.ts",
+        "comando": "mutante: stato del conto preso dall'avviso invece che riletto + vitest sui 31 file",
+        "esito": "2 rossi: protetto"
+      },
+      {
+        "file": "lib/tempo-piacenza.ts",
+        "comando": "node log/L02-confronto-giorno.mjs con TZ=UTC, Europe/Rome, America/New_York sui giorni del cambio d'ora 2026-2027",
+        "esito": "exit 0: le due mezzanotti di Piacenza coincidono"
+      },
+      {
+        "file": "lib/tempo-piacenza.ts",
+        "comando": "mutanti scarto fisso e giorno in UTC + vitest sui 56 file del tempo",
+        "esito": "7 e 10 rossi: protetto"
+      },
+      {
+        "file": "lib/tempo/giorno-locale.ts",
+        "comando": "mutante fuso UTC + vitest sui 56 file",
+        "esito": "2 rossi: protetto"
+      },
+      {
+        "file": "lib/upload/firma-del-file.ts",
+        "comando": "mutante combacia sempre + vitest sulle prove della firma e del caricamento",
+        "esito": "18 rossi: protetto"
+      },
+      {
+        "file": "lib/supabase/lettura-per-metadati.ts",
+        "comando": "mutante memoria condivisa + vitest sui 21 file",
+        "esito": "3 rossi: protetto"
+      },
+      {
+        "file": "lib/supabase/server.ts",
+        "comando": "grep: file use client che importano il client di servizio; moduli server col client del browser",
+        "esito": "nessuna falla"
+      },
+      {
+        "file": "next.config.js",
+        "comando": "grep ignoreBuildErrors, ignoreDuringBuilds, strict",
+        "esito": "nessun controllo spento, strict true"
+      },
+      {
+        "file": "package-lock.json",
+        "comando": "npm audit --json; npm audit --omit=dev --json",
+        "esito": "21 avvisi (1 critico, 5 alti); in produzione 12: cross-spawn solo Windows, ws non raggiunto, zod già nel registro come minore"
+      },
+      {
+        "file": "package-lock.json",
+        "comando": "npm ci --dry-run --ignore-scripts in una cartella isolata",
+        "esito": "exit 0, 1438 pacchetti: lock in pari"
+      },
+      {
+        "file": "package-lock.json",
+        "comando": "npm outdated --json; npm view next time",
+        "esito": "next 15.5.29 ultima della serie 15, nessun avviso sulle versioni esatte"
+      },
+      {
+        "file": "package-lock.json",
+        "comando": "node: licenze, doppioni, integrity delle librerie di produzione",
+        "esito": "nessuna GPL/AGPL/SSPL; una sola copia di next, react, stripe, supabase, zod; 0 voci senza integrity"
+      },
+      {
+        "file": "package-lock.json",
+        "comando": "node l03/misura.cjs (schema vero della cassa, corpo da 1 MB)",
+        "esito": "698.918 errori, picco 560 MB, 2,3 s, nessun crash"
+      },
+      {
+        "file": "package.json",
+        "comando": "npm run verify (Postgres locale acceso)",
+        "esito": "exit 0: typecheck verde, lint 0 errori e 57 avvisi, 2775 file e 16942 prove verdi, 1 saltata, 16m38s"
+      },
+      {
+        "file": "vitest.config.ts",
+        "comando": "npx vitest list --filesOnly contro find tests/unit",
+        "esito": "2775 = 2775"
+      },
+      {
+        "file": "vitest.integration.config.ts",
+        "comando": "npx vitest list --filesOnly --config vitest.integration.config.ts",
+        "esito": "2 = 2"
+      },
+      {
+        "file": "tests/sql/harness/999-l-abbonamento-in-contanti.sh",
+        "comando": "bash prove/L04-1.sh; bash prove/L04-3.sh; FULL=1 bash prove/L04-2.sh",
+        "esito": "L04-1 exit 1 (8 mai lanciate); L04-3 exit 0 (le 8 verdi sul commit); L04-2 exit 1 (tolto l'indice, solo la 999 se ne accorge)"
+      },
+      {
+        "file": "tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql",
+        "comando": "psql come root e come postgres",
+        "esito": "rosso come root, verde come postgres: ambiente, non difetto"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "dipendenze circolari con uno strumento",
+        "perche": "madge e dpdm non installati; controllati a mano solo gli import di trasferimenti.ts e server.ts"
+      },
+      {
+        "cosa": "il giorno di cassa calcolato in SQL",
+        "perche": "fuori dai file del lotto"
+      },
+      {
+        "cosa": "uso del client di servizio dentro le rotte",
+        "perche": "fuori dai file del lotto (S04, api-backend)"
+      },
+      {
+        "cosa": "memoria e concorrenza vere delle funzioni Vercel",
+        "perche": "divieto: nessun accesso a Vercel"
+      },
+      {
+        "cosa": "abuso con corpi da 1 MB sulle rotte pubbliche (zod)",
+        "perche": "perimetro S04; misure nello scratchpad"
+      },
+      {
+        "cosa": "avvisi su next 15 pubblicati fuori dal registro npm",
+        "perche": "nextjs.org non raggiungibile dalla sessione"
+      },
+      {
+        "cosa": "tests/integration su Supabase locale e prove e2e",
+        "perche": "servono docker e il browser"
+      },
+      {
+        "cosa": "copertura delle righe (vitest --coverage)",
+        "perche": "nessuna soglia configurata; non lanciata"
+      },
+      {
+        "cosa": "tailwind.config.ts",
+        "perche": "non tocca prove né tipi"
+      },
+      {
+        "cosa": "lib/ui/barra-in-fondo.ts e lib/ui/schede-in-fondo.ts oltre alle esportazioni",
+        "perche": "solo interfaccia, nessun soldo e nessun dato"
+      },
+      {
+        "cosa": "le 19 storie Storybook oltre alle righe import",
+        "perche": "niente chiavi né chiamate vere negli import; Storybook non gira in CI"
+      }
+    ]
   },
-  "difetti": [],
+  "difetti": [
+    {
+      "id": "S12c-001",
+      "trovato_da": "L02",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Storno parziale di un bonifico al negozio: se il sito lo prende per totale nessuna prova se ne accorge, e il resto non si riprende più",
+      "severita": "grave",
+      "file": "lib/stripe/webhook/trasferimenti.ts:39-48 · lib/stripe/webhook/trasferimenti.ts:57-60 · lib/stripe/payout.ts:1135-1137 · tests/unit/se-il-database-sbaglia-stripe-riprova.test.ts:271-284",
+      "descrizione": "handleTransferReversed decide in tre punti. Righe 39-48: uno storno PARZIALE (amount_reversed < amount) lascia payout_status com'è. Riga 54: lo storno totale scrive REVERSED. Righe 57-60: lo storno totale registra anche il compenso del fattorino. L'unico file che importa il gestore è la rotta del webhook, quindi solo 31 file di prove (243 casi) possono eseguirlo. Le uniche prove che mandano transfer.reversed (se-il-database-sbaglia-stripe-riprova.test.ts:271-284 e :410-445) usano sempre amount = amount_reversed = 3240, e solo sul bonifico al negozio. Mutante A, la guardia dello storno parziale spenta: 243 su 243 verdi. Mutante B, la scrittura di rider_payout_status puntata sul nulla: 243 su 243 verdi. Il controllo (>= cambiato in >) diventa rosso, quindi il banco funziona. L'intestazione del file (righe 16-17) dice «le prove esistenti sul webhook sono la dimostrazione che non si è rotto niente», ma su questi due rami non è vero.",
+      "impatto": "Esempio: ordine con carta da 50 € da Pane Quotidiano, 45 € già girati al negozio (TRANSFERRED). Reso di un articolo, rimborso da 20 €: refundOrder storna 18 € dal bonifico e lascia TRANSFERRED (payout.ts:1198). Stripe manda transfer.reversed con amount 4500 e amount_reversed 1800. Se un riordino toglie la guardia, come lo spostamento #12 che ha spostato il file fidandosi di queste prove, l'ordine passa a REVERSED. Il cliente poi contesta in banca i 30 € rimasti. reverseOrderTransfer parte solo da TRANSFERRED (payout.ts:1135): riprende 0 €. La piattaforma paga di tasca sua i 27 € rimasti al negozio, più la commissione della contestazione. Ramo B: uno storno del compenso del fattorino (3 €) fatto dal pannello Stripe resta «versato» nel database e nella sua pagina Guadagni.",
+      "fix": "Aggiungere due casi alle prove del webhook. (1) transfer.reversed con amount 4500 e amount_reversed 1800 su un ordine TRANSFERRED: payout_status resta TRANSFERRED; poi un secondo evento con amount_reversed 4500 porta a REVERSED. (2) transfer.reversed totale con id uguale a rider_transfer_id: rider_payout_status diventa REVERSED e payout_status del negozio non cambia. Poi la prova deve uscire con 0.",
+      "causa_radice": "Le prove di transfer.reversed sono nate per R81 (se la scrittura cade, Stripe riprova), non per decidere fra parziale e totale. La guardia del parziale è arrivata dopo, come riparazione (commento alle righe 35-38), senza una prova sua. Lo spostamento #12 ha dichiarato «nessuna logica cambiata» appoggiandosi a prove che quei rami non li toccano.",
+      "prova": "bash /tmp/claude-0/s/603215856818/scratchpad/prove/L02-1.sh",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "31 file di prove (243 casi). CONTROLLO, >= diventa >: ROSSO, 2 falliti. A, guardia dello storno parziale spenta: VERDE, 243 su 243 passati. B, storno del fattorino non registrato: VERDE, 243 su 243 passati. «ESITO: DIFETTO PRESENTE», exit=1. Riprodotto due volte.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "verificato": false,
+      "verificato_da": null
+    },
+    {
+      "id": "S12c-002",
+      "trovato_da": "L04",
+      "dimensione": "qa-flussi",
+      "titolo": "Otto prove del database non le lancia nessun controllo: tolto il blocco ai doppi abbonamenti in contanti, la CI resta tutta verde",
+      "severita": "grave",
+      "file": "tests/sql/harness/999-l-abbonamento-in-contanti.sh:64-65 · migrations/999_l_abbonamento_in_contanti.sql:28 · migrations/999_l_abbonamento_in_contanti.sql:49-51 · .github/workflows/ci.yml:280-343 · lib/agenzia/abbonamento-contanti.ts:121-157 · app/api/admin/abbonamenti-in-contanti/route.ts:15-33",
+      "descrizione": "In tests/sql/harness ci sono 13 script di prova: la CI (job «Controlli database», ci.yml:280-343) ne lancia 5. Gli altri 8 (707-e-708, 999, 999b, 999c, la-158, la-159, la-160, riparazione-r12) non li nomina nessun workflow né package.json; per 4 una prova unitaria ne legge solo il testo. Le migrazioni 999/999b/999c dichiarano «LA PROVA: tests/sql/harness/…» (999:28), ma quella prova non gira mai. Sul commit di oggi le 8 sono verdi (2,5 minuti in tutto): non sono marcite, sono staccate. Effetto dimostrato sulla 999: sbloccaInContanti (abbonamento-contanti.ts:121-157) legge le righe, poi scrive; contro due «Sì» simultanei la sola difesa è l'indice unico abbonamenti_servizi_un_contanti_in_corso (999:49-51), e il codice si affida al suo errore 23505. Tolte quelle 3 righe in una copia: apply+run.sh (161 file), le 2775 prove unitarie, r07, database-pieno, nato-prima e tipi restano verdi; solo lo script 999 (righe 64-65) diventa rosso.",
+      "impatto": "Se una migrazione futura ricrea la tabella o perde l'indice, nessun controllo se ne accorge. Esempio: lunedì 7/12 l'agente preme «Sì» Premium dal telefono mentre il titolare accetta Base dal link del preventivo: nascono due righe in contanti attive per lo stesso negozio, e la pagina admin «abbonamenti in contanti» (il promemoria di quanto incassare, route.ts:15-33) elenca due canoni da ritirare, 300 + 100 = 400 euro al mese, invece di uno solo.",
+      "fix": "Aggiungere al job «Controlli database» un passo che lancia tutti i tests/sql/harness/*.sh tranne apply.sh e run.sh (un ciclo, ognuno col suo nome di database), più una prova unitaria che diventa rossa se uno script dell'impalcatura non è nominato da ci.yml. Costo: circa 2,5 minuti per giro.",
+      "causa_radice": "Ogni prova di migrazione nuova nasce come script a sé, e va aggiunta a mano in ci.yml: la regola «un controllo che nessuno lancia non è una rete» è scritta in un commento (ci.yml, passo del 7/9), ma non c'è un guardiano che la faccia rispettare.",
+      "prova": "bash /tmp/claude-0/s/603215856818/scratchpad/prove/L04-1.sh ; FULL=1 bash /tmp/claude-0/s/603215856818/scratchpad/prove/L04-2.sh",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "L04-1 exit=1: «prove di migrazione mai lanciate: 8». L04-2 FULL=1 exit=1: A) 161 file SQL, 0 rossi veri come in CI; B) Test Files 2775 passed (2775); A+) r07, database-pieno, nato-prima, tipi-aggiornati tutti 0; C) 999 exit=1 «✗ un secondo abbonamento in contanti in corso — doveva essere rifiutato, invece è passato». L04-3 exit=0: le 8 sono verdi sul commit 81ae0ca.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "verificato": false,
+      "verificato_da": null
+    }
+  ],
   "scartati": [],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 0,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
