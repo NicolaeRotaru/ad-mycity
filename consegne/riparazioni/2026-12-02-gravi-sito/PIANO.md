@@ -61,6 +61,8 @@ Esempio: un cliente spende 23 euro, e il lunedì il negozio riceve i suoi 18. Il
 - Voto, per riprendere: togliere la sola frase, e lasciare la categoria degli alberghi.
 - Minore 3644: serve `assigned_at` su orders, cioè una migrazione.
 - Su mycity `RILASCIO_DOPO_CI` non vale 1.
-- mycity#418: ramo `ccr-6472e7d5-oketeb`, 10 cherry-pick puliti sopra main `7560b76`, più `2ff3aec` (999zo) e `1574621` (prova del lotto).
+- mycity#418: ramo `ccr-6472e7d5-oketeb`, 10 cherry-pick puliti sopra main `7560b76`.
+- In più `2ff3aec`, che rinumera la migrazione in 999zo.
+- In più `1574621`, che aggiorna la prova del lotto.
 - Dopo l'unione: chiudere nel registro le gravi dei tre pacchetti, con le prove e `chiudi-sito.mjs --pr 418`.
 - Memoria: ad-mycity#1174 unita (`3d0316a`).
