@@ -2307,3 +2307,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Come:** file presi dalle due pagine private delle settimane; caricati col flusso n8n «AD · Carica su Drive» (17 lotti, esecuzioni 9702-9735), il nodo «Prepara» svuotato alla fine. Nessun file cancellato, niente pubblicato sui social.
 - **Resta aperto:** 11 reel sopra i 4 MB non si scaricano dalle pagine (limite dello strumento): su Drive ci sono solo copertina e testi.
 - **Chiuso il 12:57:** gli 11 reel mancanti li ha caricati la sessione «Social media content strategy», che li aveva ancora nel contenitore, col via di Nicola dato in quella chat (esecuzioni n8n 9773-9794). Controllo dell'AD su Drive: nome, dimensione e md5 tornano su 11 reel su 11; nodo «Prepara» di nuovo vuoto. Su Drive ci sono tutti i 112 pezzi, 276 file.
+
+## 2026-12-03 17:30 — Unite tutte le PR aperte, dopo averle riparate (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, chat dell'AD (sessione «PR review e merge»), 3/12 verso le 17:05: «Controlla, ripara e fai il merge di tutte le pr».
+- **Cosa:** sito, mycity#417 unita alle 17:07, tutta verde. Memoria, #1195 unita alle 17:14, #1194 e #1196 dopo il loro CI verde. La #1149, la campagna dei difetti della macchina, unita a metà: entrano R04 e R05.
+- **Le riparazioni:** sulle tre PR della memoria il controllo di leggibilità era rosso per frasi lunghe: spezzate, nessun fatto cambiato. Sulla #1196 la coda delle azioni superava i 200.000 caratteri che il controllo legge: la card 289, già fatta alle 17:00, ora sta nell'archivio. Sulla #1149 tre prove rosse: il segnale dei carrelli tagliati al tetto è registrato come interruttore, e sono applicate due modifiche alle prove già collaudate dalla campagna.
+- **Colore:** 🔴 l'unione del sito va in produzione; la firma è la frase di Nicola qui sopra.
