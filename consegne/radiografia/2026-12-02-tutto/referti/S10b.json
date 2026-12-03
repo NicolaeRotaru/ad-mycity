@@ -1,7 +1,7 @@
 {
   "sessione": "S10b",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:31",
+  "aggiornato": "2026-12-03 18:42",
   "finita": false,
   "lotti": [
     {
@@ -21,8 +21,8 @@
     },
     {
       "id": "L04",
-      "esito": "non_fatto",
-      "perche": "seconda apertura (session S10b secondo) in corso: il lotto si rifà da capo"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L05",
@@ -36,8 +36,8 @@
     },
     {
       "id": "L07",
-      "esito": "non_fatto",
-      "perche": "seconda apertura (session S10b secondo) in corso: il lotto si rifà da capo"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L08",
@@ -99,7 +99,30 @@
       "components/seller/RiquadroAbbonamento.tsx",
       "components/seller/servizi-nel-menu.ts",
       "components/seller/pronto-a-incassare.ts",
-      "app/api/seller/site/route.ts"
+      "app/api/seller/site/route.ts",
+      "components/ProductCard.tsx",
+      "components/OrderTimeline.tsx",
+      "components/orders/ContactSheet.tsx",
+      "components/rider/CashConfirmDialog.tsx",
+      "components/rider/RiderShell.tsx",
+      "components/products/VendutoDa.tsx",
+      "components/products/AllergensAccordion.tsx",
+      "components/products/AttivaAbbonamento.tsx",
+      "components/products/FrequentlyBoughtTogether.tsx",
+      "components/preventivo/DemoShell.tsx",
+      "components/PromoTicker.tsx",
+      "components/QuandoSiVede.tsx",
+      "components/SbloccaScorrimentoAlCambioPagina.tsx",
+      "components/store-sections/HoursSection.tsx",
+      "components/store-sections/SectionContext.ts",
+      "components/store-sections/ProductGridSection.tsx",
+      "components/store-sections/FeaturedSection.tsx",
+      "components/store-sections/PromotionsSection.tsx",
+      "components/store-sections/ContactSection.tsx",
+      "components/store-sections/BannerSection.tsx",
+      "components/store-sections/SectionRenderer.tsx",
+      "components/store-sections/useStorePageData.ts",
+      "components/ShareCartButton.tsx"
     ],
     "file_letti_in_parte": [
       {
@@ -261,6 +284,70 @@
       {
         "file": "lib/api/middleware.ts",
         "righe": "499-560"
+      },
+      {
+        "file": "components/SearchBar.tsx",
+        "righe": "1-300"
+      },
+      {
+        "file": "components/ProductGrid.tsx",
+        "righe": "640-760"
+      },
+      {
+        "file": "components/products/SellerCard.tsx",
+        "righe": "110-196"
+      },
+      {
+        "file": "components/PWAInstallBanner.tsx",
+        "righe": "100-249"
+      },
+      {
+        "file": "components/PushNotificationOptIn.tsx",
+        "righe": "150-268"
+      },
+      {
+        "file": "components/NewsletterForm.tsx",
+        "righe": "150-159"
+      },
+      {
+        "file": "components/rider/SOSButton.tsx",
+        "righe": "215-243"
+      },
+      {
+        "file": "components/store-sections/HeroSection.tsx",
+        "righe": "1-345"
+      },
+      {
+        "file": "components/StorePreviewCard.tsx",
+        "righe": "55-135"
+      },
+      {
+        "file": "components/StoreListRow.tsx",
+        "righe": "28-95"
+      },
+      {
+        "file": "components/StoreProductExplorer.tsx",
+        "righe": "30-140"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "182-200"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "315-332"
+      },
+      {
+        "file": "components/seller/StoreHoursEditor.tsx",
+        "righe": "20-79"
+      },
+      {
+        "file": "app/store/[id]/page.tsx",
+        "righe": "1-177"
+      },
+      {
+        "file": "app/store/[id]/layout.tsx",
+        "righe": "1-148"
       }
     ],
     "file_eseguiti": [
@@ -438,6 +525,66 @@
         "file": "components/store-sections/BannerSection.tsx",
         "comando": "L06-banner-senza-foto.cjs (esbuild + renderToStaticMarkup, output nello scratchpad)",
         "esito": "senza foto html vuoto (exit 1), con foto 1540 caratteri"
+      },
+      {
+        "file": "components/ProductCard.tsx",
+        "comando": "foto.sh --ruolo buyer --dati L04 /search?q=pane telefono e computer",
+        "esito": "griglia corretta: sconto col barrato, «Ultimi 2», «Esaurito» col + spento, nessun + coperto"
+      },
+      {
+        "file": "components/products/VendutoDa.tsx",
+        "comando": "node prove/L04-vendutoda-sdg.cjs",
+        "esito": "exit 1 (S10b-010)"
+      },
+      {
+        "file": "components/OrderTimeline.tsx",
+        "comando": "node prove/L04-timeline-ritiro.cjs",
+        "esito": "exit 1 (S10b-011)"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "comando": "node prove/L04-sdg-scheda-merce.cjs",
+        "esito": "exit 1 (S10b-012)"
+      },
+      {
+        "file": "components/rider/CashConfirmDialog.tsx",
+        "comando": "render isolato misurato a 360x640, 375x667, 390x844",
+        "esito": "i pulsanti stanno nello schermo"
+      },
+      {
+        "file": "components/rider/RiderShell.tsx",
+        "comando": "sonda /rider come fattorino, telefono",
+        "esito": "SOS e barra a schede presenti"
+      },
+      {
+        "file": "app/store/[id]/page.tsx",
+        "comando": "prove/L07-h/guarda.cjs (pagina vera impacchettata con esbuild, CSS del server locale, dati di prova) telefono, computer, notte, schede Info e Recensioni",
+        "esito": "resa piena, 0 errori di console, nessuno sbordo, nessun testo sotto soglia in notte; copertina «Aperto ora» nei giorni chiusi (S10b-007)"
+      },
+      {
+        "file": "components/store-sections/SectionRenderer.tsx",
+        "comando": "guarda.cjs con banner, testo, collezione, galleria, video, FAQ, promozioni, griglia, menu della vetrina",
+        "esito": "nessun grave a vista su telefono, computer e notte"
+      },
+      {
+        "file": "components/StorePreviewCard.tsx",
+        "comando": "prove/L07-aperto-nei-giorni-chiusi.cjs",
+        "esito": "«Aperto ora · consegna domani» nel giorno chiuso"
+      },
+      {
+        "file": "components/StoreListRow.tsx",
+        "comando": "prove/L07-aperto-nei-giorni-chiusi.cjs",
+        "esito": "«Aperto» nel giorno chiuso"
+      },
+      {
+        "file": "components/ShareCartButton.tsx",
+        "comando": "prove/L07-condividi-contrasto.cjs",
+        "esito": "1,98:1"
+      },
+      {
+        "file": "app/sell/page.tsx",
+        "comando": "prove/L07-canone-contro-registro.cjs (server locale, /sell e /terms)",
+        "esito": "frase del canone presente"
       }
     ],
     "non_guardato": [
@@ -522,20 +669,84 @@
         "perche": "fermato dalla regista alle 17:52: l'onda 3 era a 202 $ sul tetto di 225 $ messo da Nicola; il lotto va in un'onda a parte"
       },
       {
-        "cosa": "lotto L04 (i suoi file, elenco in lotti/S10b.txt)",
-        "perche": "fermato dalla regista alle 17:52: l'onda 3 era a 202 $ sul tetto di 225 $ messo da Nicola; il lotto va in un'onda a parte"
-      },
-      {
         "cosa": "lotto L05 (i suoi file, elenco in lotti/S10b.txt)",
-        "perche": "fermato dalla regista alle 17:52: l'onda 3 era a 202 $ sul tetto di 225 $ messo da Nicola; il lotto va in un'onda a parte"
-      },
-      {
-        "cosa": "lotto L07 (i suoi file, elenco in lotti/S10b.txt)",
         "perche": "fermato dalla regista alle 17:52: l'onda 3 era a 202 $ sul tetto di 225 $ messo da Nicola; il lotto va in un'onda a parte"
       },
       {
         "cosa": "lotto L08 (i suoi file, elenco in lotti/S10b.txt)",
         "perche": "fermato dalla regista alle 17:52: l'onda 3 era a 202 $ sul tetto di 225 $ messo da Nicola; il lotto va in un'onda a parte"
+      },
+      {
+        "cosa": "la scheda prodotto intera nel browser (/product/<id>)",
+        "perche": "il layout del server legge con la chiave di servizio, che col banco non porta i dati di prova: risponde «Prodotto non trovato»; provati i componenti da soli"
+      },
+      {
+        "cosa": "ProductGrid oltre le viste e gli stati vuoti",
+        "perche": "853 righe con 40 voci già nel registro"
+      },
+      {
+        "cosa": "istruzioni per le notifiche su iPhone in PushNotificationOptIn",
+        "perche": "lente mobile-pwa, non di S10b; da vedere su un iPhone vero"
+      },
+      {
+        "cosa": "DemoShell contro pricing.mycity_gratuita e sdg.lessico",
+        "perche": "dal 27/11 il link del preventivo non porta più alle pagine demo: ci si arriva solo scrivendo l'indirizzo a mano"
+      },
+      {
+        "cosa": "QueryProvider, ToastProvider, ProductViewTracker",
+        "perche": "non disegnano niente sul percorso d'acquisto"
+      },
+      {
+        "cosa": "pagina /orders/<id> del cliente",
+        "perche": "non usa OrderTimeline né il lotto, a parte ContactSheet"
+      },
+      {
+        "cosa": "/store/<id> dal server locale con dati di prova",
+        "perche": "il layout legge il negozio sul server col client anonimo e il banco gli dà solo i dati comuni: la pagina vera è stata resa nel browser con un banco a parte (prove/L07-h/guarda.cjs)"
+      },
+      {
+        "cosa": "StoryViewer, StoreStoryRing, SupportChatButton, SupportChatModal, StickyAddToCart, SponsoredCarousel, StoreMediaCarousel, StoreMediaManager, StoreLocationPicker(Lazy), StoreShowcase, StoreFeaturedStrip, SimilarProducts, SellerShoppingBanner, StoreAvatar, SkeletonCard, SimpleQR, ServiceWorkerRegister",
+        "perche": "tempo del lotto speso su vetrina, schede, carrello condiviso e modulo negozio"
+      },
+      {
+        "cosa": "components/seller: SocialLinksFields, StoreHoursEditor (letto solo per le chiusure), StripeConnectButton, StripeDashboardButton, SubscriptionBanner, VisitaSdg, VoiceProductButton",
+        "perche": "tempo; area venditore fuori dal percorso d'acquisto"
+      },
+      {
+        "cosa": "codice di ReviewsSection, CollectionSection, GallerySection, FaqSection, VideoSection, VideoAlClic, StoreNav, RichTextSection",
+        "perche": "solo resi e misurati nella vetrina, non letti riga per riga"
+      },
+      {
+        "cosa": "elenco /stores con dati di prova",
+        "perche": "foto coperta da banner dei cookie e giro guidato; le schede rese a parte"
+      },
+      {
+        "cosa": "components/ProductQA.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep dei testi e degli stati), non per righe"
+      },
+      {
+        "cosa": "components/sdg/OrdiniSdg.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep dei testi), non per righe"
+      },
+      {
+        "cosa": "components/RecentlyViewed.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep dei prezzi), non per righe"
+      },
+      {
+        "cosa": "components/PhotoReviewUpload.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep dei testi), non per righe"
+      },
+      {
+        "cosa": "components/PublicProfileToggle.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep dei testi), non per righe"
+      },
+      {
+        "cosa": "components/products/ImportFromUrlBox.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep e interruttore AI), non per righe"
+      },
+      {
+        "cosa": "components/rider/RiderConnectButton.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep dei testi), non per righe"
       }
     ]
   },
@@ -546,8 +757,8 @@
       "dimensione": "microcopy",
       "titolo": "I Termini dicono ai negozi che un canone parte dopo il primo incasso, ma stare su MyCity ora è gratis",
       "severita": "grave",
-      "file": "app/terms/page.tsx:336-340 · app/seller/earnings/commissione.ts:111-117 · app/seller/earnings/commissione.ts:125",
-      "descrizione": "Al paragrafo della commissione i Termini stampano CANONE_NEGOZI, cioè «Nessun canone finché non incassi con MyCity.» (commissione.ts:116, il ramo usato quando l'abbonamento è spento). La frase lascia intendere che un canone parte dopo il primo incasso. Il registro dei fatti dice altro: pricing.mycity_gratuita (agg. 2026-12-03 01:08) «entrare e stare su MyCity non costa niente», si pagano solo i servizi; pricing.abbonamento «il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi». La stessa frase esce anche su /come-funziona (riga 109, tramite FRASE_PREZZO_NEGOZI). I Termini sono il testo che il negozio accetta alla registrazione (spunta in app/sign-up).",
+      "file": "app/terms/page.tsx:336-340 · app/seller/earnings/commissione.ts:111-117 · app/seller/earnings/commissione.ts:125 · components/SellerApplicationForm.tsx:193 · app/sell/layout.tsx:5-10",
+      "descrizione": "Al paragrafo della commissione i Termini stampano CANONE_NEGOZI, cioè «Nessun canone finché non incassi con MyCity.» (commissione.ts:116, il ramo usato quando l'abbonamento è spento). La frase lascia intendere che un canone parte dopo il primo incasso. Il registro dei fatti dice altro: pricing.mycity_gratuita (agg. 2026-12-03 01:08) «entrare e stare su MyCity non costa niente», si pagano solo i servizi; pricing.abbonamento «il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi». La stessa frase esce anche su /come-funziona (riga 109, tramite FRASE_PREZZO_NEGOZI). I Termini sono il testo che il negozio accetta alla registrazione (spunta in app/sign-up). La stessa frase (FRASE_PREZZO_NEGOZI) esce anche in grassetto nel modulo «Diventa venditore» (SellerApplicationForm.tsx:193), nella descrizione di /sell per Google e WhatsApp (sell/layout.tsx:5-10) e in /come-funziona (visto dal lotto L07 e dal verificatore della seconda apertura).",
       "impatto": "Un fornaio di Piacenza si iscrive oggi come venditore e spunta i Termini. Dentro legge che, dopo la prima vendita, gli arriverà un canone mensile; nel codice quel canone vale ancora 50 € (commissione.ts:95). Può rinunciare a iscriversi, oppure firmare un obbligo che MyCity non applica più. In tutti e due i casi il contratto contraddice il listino firmato da Nicola: niente costo per stare su MyCity, si pagano solo Base 100, Business 200 e Premium 300 €.",
       "fix": "Riscrivere la frase da pricing.mycity_gratuita e pricing.abbonamento, per esempio: «Stare su MyCity è gratuito: paghi solo il 10% su quello che vendi tramite MyCity. Gli abbonamenti ai servizi (Base, Business, Premium) sono una scelta a parte.» Poi alzare la versione dei Termini. Togliere il ramo «sospeso» da fraseCanone, oppure tenerlo solo per Pane Quotidiano.",
       "causa_radice": "Il 1-2/12 il prezzo è cambiato (MyCity gratuita, tre abbonamenti ai servizi), ma la frase unica dei prezzi in commissione.ts è rimasta quella del 26/10 (50 € sospesi fino al primo incasso). Termini e pagine la leggono tutti da lì. Vicino a S03-001 ma diverso: S03-001 riguarda l'addebito acceso dalle sponsorizzate, questo il testo del contratto.",
@@ -671,18 +882,116 @@
       "riservato": false,
       "verificato": true,
       "verificato_da": "qa nuovo (seconda apertura): negozio approvato in demo sul server locale, exit 1 (dashboard dice non visibile, profilo dice prodotti visibili); grave regge al limite (la frase del profilo è falsa per ogni negozio in demo); ancora presente su main 7560b76"
+    },
+    {
+      "id": "S10b-007",
+      "trovato_da": "L07",
+      "dimensione": "stati-ui",
+      "titolo": "Nel giorno in cui il negozio ha scritto «chiuso», la copertina della vetrina e le schede dei negozi dicono comunque «Aperto ora»",
+      "severita": "grave",
+      "file": "components/store-sections/HeroSection.tsx:70-71 · components/store-sections/HeroSection.tsx:181-193 · components/StorePreviewCard.tsx:81 · components/StorePreviewCard.tsx:91 · components/StoreListRow.tsx:34 · components/StoreListRow.tsx:82 · components/store-sections/HoursSection.tsx:46-50 · lib/store-hours.ts:329-332 · app/stores/page.tsx:271",
+      "descrizione": "Dall'editor degli orari il negozio può segnare dei giorni chiusi (store_hours.chiusure: Natale, il patrono, le ferie). Quei giorni li rispettano solo la cassa e la scheda «Orari» (HoursSection.tsx:46-50, che usa chiusoIlGiorno). La pillola verde della copertina (HeroSection.tsx:71), la scheda della home (StorePreviewCard.tsx:81) e la riga dell'elenco negozi (StoreListRow.tsx:34) guardano solo le ore della settimana con isOpenNow(hours[oggi]); lo stesso il filtro «Aperti ora» di /stores (app/stores/page.tsx:271). Sulla vetrina resa con i dati di prova (giovedì 3/12, oggi fra le chiusure, orari 00:00-23:59): in copertina «Aperto ora» in verde accanto a «Consegna domani», mentre la scheda Orari della stessa pagina dice «Chiuso oggi · Chiuso il 03/12»; le schede dicono «Aperto ora · consegna domani» e «Aperto».",
+      "impatto": "Martedì 8/12, Immacolata: il fornaio ha segnato «chiuso l'8/12». Una cliente apre la sua vetrina alle 10 e vede «Aperto ora» in verde: va in negozio a piedi, o non capisce perché la consegna è solo domani. Succede proprio nei festivi in arrivo (8/12, 25/12, 26/12).",
+      "fix": "Una funzione sola «aperto adesso» in lib/store-hours.ts che controlli prima chiusoIlGiorno(orari) e poi isOpenNow, usata da HeroSection, StorePreviewCard, StoreListRow, HeroStoreCard, ProductGrid e dal filtro di app/stores/page.tsx; nei giorni chiusi la pillola dice «Chiuso oggi», come la scheda Orari.",
+      "causa_radice": "Le chiusure per data sono state collegate solo alla cassa e a HoursSection; ogni pillola «Aperto ora» si calcola per conto suo con isOpenNow sugli orari settimanali.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-007.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: chiusoIlGiorno=true, isOpenNow=true, la riga dell'elenco resa da sola dice «Aperto» l'8/12 alle 10 col giorno segnato chiuso",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: orologio finto all'8/12 ore 10 con l'8/12 segnato chiuso, chiusoIlGiorno vero ma isOpenNow vero e StoreListRow dice «Aperto», exit 1; grave regge al limite basso; ancora su main 7560b76",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10b-010",
+      "trovato_da": "L04",
+      "dimensione": "microcopy",
+      "titolo": "Sulla pagina di un abbonamento di SDG il riquadro «Venduto da» dice che il contratto è col negozio e che MyCity gestisce pagamento e consegna",
+      "severita": "grave",
+      "file": "components/products/VendutoDa.tsx:46-69 · app/product/[id]/page.tsx:1324-1329 · app/product/[id]/page.tsx:1465 · migrations/707_sdg_agenzia_nel_marketplace.sql:90-99",
+      "descrizione": "La scheda prodotto monta «Venduto da» per ogni venditore, SDG compreso (page.tsx:1324-1329, nessuna eccezione per gli abbonamenti SDG). Per SDG la vista pubblica ha solo l'insegna «SDG Agenzia» (migrazione 707), quindi il riquadro stampa «Venduto da SDG Agenzia» e poi la frase fissa delle righe 65-68: «Il contratto di vendita è tra te e questo negozio. MyCity gestisce la vetrina, il pagamento e la consegna.» Nella stessa pagina il riquadro del prezzo dice «Venduto da MyCity · lo realizza SDG Agenzia» (page.tsx:1465): due venditori diversi sulla stessa schermata. Il registro dice che gli abbonamenti sono servizi di MyCity realizzati da SDG (sdg.abbonamenti) e si pagano in contanti di persona (sdg.pagamento); per un canone mensile non c'è consegna.",
+      "impatto": "Il titolare di un'attività apre «Abbonamento Base» (100 € al mese) prima di firmare e legge che il contratto sarebbe con SDG e non con MyCity, e che pagamento e consegna li gestisce il sito; invece pagherà in contanti al primo servizio. È proprio l'informazione su chi è l'altra parte del contratto che il riquadro esiste per dare giusta.",
+      "fix": "Per un venditore SDG il riquadro non mostra la frase pensata per la merce: scrive che la controparte è MyCity, che i servizi li realizza SDG Agenzia, che si pagano in contanti di persona e che non c'è consegna; oppure lo nasconde e lascia la riga di page.tsx:1465. Con una prova che renderizza il riquadro con l'id di SDG.",
+      "causa_radice": "«Venduto da» è nato per i negozi con merce; gli abbonamenti di SDG sono entrati come prodotti di un venditore di sistema e la scheda ha avuto eccezioni sul pulsante e sul riquadro del prezzo, non su questo blocco.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/L04-vendutoda-sdg.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: il riquadro renderizzato con la riga di SDG (migrazione 707) stampa «Venduto da SDG Agenzia Il contratto di vendita è tra te e questo negozio. MyCity gestisce la vetrina, il pagamento e la consegna.», contro sdg.abbonamenti e sdg.pagamento",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10b-011",
+      "trovato_da": "L04",
+      "dimensione": "stati-ui",
+      "titolo": "Su un ordine da ritirare in negozio la linea del tempo del negoziante dice «Ritirato dal fattorino, in corso»",
+      "severita": "grave",
+      "file": "components/OrderTimeline.tsx:39-52 · components/OrderTimeline.tsx:80-86 · app/seller/orders/[id]/page.tsx:525-534 · app/seller/orders/[id]/page.tsx:646-649 · migrations/999t_il_ritiro_in_negozio_non_corre_con_l_annullo.sql:77-78",
+      "descrizione": "OrderTimeline riceve ritiroInNegozio ma lo usa solo per l'etichetta del terzo passo: i cinque passi restano quelli della consegna, compreso «Ritirato dal fattorino» (riga 45). Su un ritiro pronto il passo attivo è il primo senza orario (riga 52), quindi si legge «Ritirato dal fattorino — In corso…». Chiuso il ritiro col codice, la 999t scrive solo delivered_at, e «Ritirato dal fattorino» compare spuntato senza ora prima di «Consegnato». Sulla stessa pagina il riquadro sotto dice «Il cliente viene a ritirare in negozio» (riga 649). Il ritiro è acceso dal lancio (ritiro.in-negozio).",
+      "impatto": "Un forno riceve un ritiro e lo segna «Pronto»: in cima alla pagina dell'ordine legge che il fattorino lo sta ritirando, mentre deve aspettare il cliente al banco. Il codice di ritiro impedisce di dare la borsa alla persona sbagliata, ma la schermata dice due cose opposte e lo storico di ogni ritiro al banco resta «ritirato dal fattorino».",
+      "fix": "Con ritiroInNegozio i passi diventano: Ordine ricevuto, Accettato dal negozio, Pronto per il ritiro, Ritirato dal cliente (con delivered_at); niente passo del fattorino. Con una prova che renderizza READY e DELIVERED col ritiro e fallisce se compare «fattorino».",
+      "causa_radice": "Si è corretto solo il testo del passo «pronto» (etichettaPronto); la forma della linea del tempo è rimasta quella della consegna.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/L04-timeline-ritiro.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: READY con ritiro: «… Pronto per il ritiro | Ritirato dal fattorino | In corso… | Consegnato»; DELIVERED con ritiro (solo delivered_at): «Ritirato dal fattorino | Consegnato | 03 dic, 11:10»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10b-012",
+      "trovato_da": "L04",
+      "dimensione": "flussi-conversione",
+      "titolo": "La pagina di un abbonamento di SDG promette consegna, pagamento alla consegna, costo di consegna e reso in 14 giorni, come per una pagnotta",
+      "severita": "grave",
+      "file": "app/product/[id]/page.tsx:199-201 · app/product/[id]/page.tsx:1115-1161",
+      "descrizione": "eUnServizio = eServizio(riga) && !eDiSdg(seller) (riga 201): gli abbonamenti di SDG sono di tipo «servizio», ma per SDG la formula dà false, e il riquadro verde prende il ramo della merce (righe 1122-1161): promessa di consegna (DeliveryCutoff), «paghi alla consegna», la riga dei 3 € di consegna e la frase del reso. L'eccezione per SDG è stata messa solo sul pulsante (AttivaAbbonamento).",
+      "impatto": "Sulla pagina del Business da 200 € al mese un titolare legge un orario di consegna, la consegna da 3 € e il reso entro 14 giorni; per un canone si paga in contanti al primo servizio (sdg.pagamento) e c'è la disdetta con 30 giorni di preavviso (sdg.abbonamenti), non il reso.",
+      "fix": "Per un venditore SDG il riquadro verde mostra le condizioni dell'abbonamento e il pagamento in contanti di persona, o usa il ramo dei servizi con un testo per SDG.",
+      "causa_radice": "La regola «SDG vince sul servizio» è stata scritta per non mostrare «Prenota scrivendo al negozio», e con essa è caduto anche il ramo che toglieva consegna e reso.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/L04-sdg-scheda-merce.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: la formula vera (eServizio, eDiSdg impacchettati) dà eUnServizio=false per un abbonamento SDG; il ramo preso (righe 1115-1161) contiene DeliveryCutoff, frasePagamento, rigaConsegna e fraseReso",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": "S10",
+      "riservato": false
     }
   ],
-  "scartati": [],
+  "scartati": [
+    {
+      "id": "S10b-008",
+      "perche": "vero ma minore (regola ⑳): 1,98:1 confermato, ma il pulsante sta in una finestra facoltativa del carrello e la stessa finestra offre «Invia via email» e «Copia testo» leggibili"
+    },
+    {
+      "id": "S10b-009",
+      "perche": "doppione di S10b-001 (stessa frase del canone, stessa causa in commissione.ts): le superfici in più che ha trovato L07 (modulo d'iscrizione, anteprima di /sell) sono aggiunte a S10b-001"
+    }
+  ],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [
-    "Il pulsante «Contatta il venditore» apre la chat interna, mentre il fatto del 31/10 sul contatto dalla scheda dice WhatsApp o telefono: è una decisione non ancora eseguita, non un difetto d'aspetto. Va bene così fino al pacchetto previsto?"
+    "Il pulsante «Contatta il venditore» apre la chat interna, mentre il fatto del 31/10 sul contatto dalla scheda dice WhatsApp o telefono: è una decisione non ancora eseguita, non un difetto d'aspetto. Va bene così fino al pacchetto previsto?",
+    "Nel registro dei fatti negozi.modalita-demo (27/11) dice che un negozio esce dalla demo solo con un abbonamento, mentre pricing.mycity_gratuita (3/12 01:08) dice che un negozio entra gratis e vende col 10% anche senza abbonamento: oggi vale il secondo? Il registro va allineato."
   ],
   "conto": {
     "agenti": 8,
-    "permesso_regista": null,
+    "permesso_regista": "regista quinta session_015BmpnVbGtzW4tuu7h8Wf56, 3/12 18:38: fino a 20 subagenti, dentro il budget di 55 $",
     "usd": 52.23,
     "usd_perche": null,
     "token_sessione": {
