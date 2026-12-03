@@ -1,20 +1,619 @@
 {
   "sessione": "S05",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 00:40",
-  "finita": false,
-  "lotti": [],
+  "aggiornato": "2026-12-03 01:12",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L07",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L08",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "lib/supabase/anonimo.ts",
+      "lib/supabase/auth-server.ts",
+      "lib/supabase/client.ts",
+      "lib/supabase/server.ts",
+      "lib/supabase/blocchi.ts",
+      "lib/supabase/lettura-per-metadati.ts",
+      "lib/storage/regole-secchi.ts",
+      "lib/storage/percorso-caricamento.ts",
+      "lib/storage/carica-immagine.ts",
+      "lib/storage/foto-del-reso.ts",
+      "lib/storage/foto-del-sito.ts",
+      "lib/storage/foto-di-casa.ts",
+      "lib/db/migrazione-124.ts",
+      "lib/db/migrazione-148.ts",
+      "lib/db/ripiego-a-gradini.ts",
+      "lib/db-rows.ts",
+      "migrations/065_stripe_event_log_processed.sql",
+      "migrations/087_wallet_and_redemption.sql",
+      "migrations/094_backfill_seller_payout_shipping.sql",
+      "migrations/096_cod_record_fees_backfill.sql",
+      "migrations/101_design_review_helpful_and_photos.sql",
+      "migrations/103_gift_card_balance_cap.sql",
+      "migrations/108b_seller_public_profiles_stripe_trust.sql",
+      "migrations/072_store_site.sql",
+      "migrations/090_external_imported_products.sql",
+      "migrations/109_fix_020_rls_columns.sql",
+      "migrations/110_public_profile_view.sql",
+      "migrations/111_rider_fee_cents.sql",
+      "migrations/112_seller_public_profiles.sql",
+      "migrations/113_revoke_public_writes_on_views.sql",
+      "migrations/114_hardening_radiografia.sql",
+      "migrations/116_soldi_radiografia.sql",
+      "migrations/141_i_conti_del_venditore_li_fa_il_database.sql",
+      "migrations/143_wallet_credit_idempotente.sql",
+      "migrations/146_paletti_sui_soldi.sql",
+      "migrations/147_ordina_per_prezzo_senza_scartabellare.sql",
+      "migrations/148_carrelli_recuperati.sql",
+      "migrations/323_le_varianti_si_salvano_tutte_o_nessuna.sql",
+      "migrations/160_la_merce_torna_a_scaffale_una_volta_sola.sql",
+      "migrations/166_il_promemoria_del_carrello_si_prende_una_volta.sql",
+      "migrations/163_la_consegna_in_contanti_si_chiude_dopo_l_incasso.sql",
+      "migrations/185_il_carrello_conta_gli_ordini_come_la_cassa.sql",
+      "migrations/230_un_ordine_con_lo_stato_vuoto_conta.sql",
+      "migrations/200_il_codice_sconto_torna_una_volta_per_ordine.sql",
+      "migrations/191_la_posizione_non_si_scrive_su_un_ordine_chiuso.sql",
+      "migrations/320_il_rifiuto_ha_la_sua_ora.sql",
+      "migrations/360_l_amministratore_chiude_la_consegna.sql",
+      "migrations/361_il_benvenuto_si_rivendica_una_volta_per_cliente.sql",
+      "migrations/364_una_domanda_si_segnala_e_si_nasconde.sql",
+      "migrations/365_iban_e_dati_fiscali_si_cambiano_solo_dal_server.sql",
+      "migrations/400_il_negozio_sospeso_non_si_rimette_in_coda.sql",
+      "migrations/412_il_libro_dei_rimborsi_ha_una_chiave_per_prenotazione.sql",
+      "migrations/421_il_nome_scritto_alla_registrazione_resta_nel_profilo.sql",
+      "migrations/422_la_regola_dell_amministratore_non_ferma_la_lettura_degli_eventi.sql",
+      "migrations/424_un_reclamo_non_resta_legato_a_un_ordine_che_non_esiste.sql",
+      "migrations/425_i_permessi_del_sito_sono_scritti_nelle_migrazioni.sql",
+      "migrations/429_due_promo_uguali_non_restano_attive_insieme.sql",
+      "migrations/450_gli_ultimi_visti_se_ne_vanno_col_consenso.sql",
+      "migrations/500_le_foto_dei_resi_in_un_secchio_privato.sql",
+      "migrations/501_la_rimessa_conferma_solo_gli_ordini_visti.sql",
+      "migrations/540_il_fattorino_sospeso_non_tocca_piu_le_consegne.sql",
+      "migrations/541_i_visitatori_non_leggono_la_tabella_dei_profili.sql",
+      "migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql",
+      "migrations/620_i_soldi_fra_gli_ordini_del_carrello_passano_in_una_transazione.sql",
+      "migrations/640_un_solo_lavoro_ai_aperto_per_negozio.sql",
+      "migrations/661_la_presa_persa_dice_se_l_ha_preso_un_altro.sql",
+      "migrations/701_non_ci_si_iscrive_a_un_evento_finito.sql",
+      "migrations/702_una_lista_non_ha_il_titolo_vuoto.sql",
+      "migrations/703_ogni_attivita_puo_iscriversi_e_ha_il_suo_preventivo.sql",
+      "migrations/704_il_preventivo_non_ha_piu_il_logo.sql",
+      "migrations/705_il_preventivo_ha_tre_abbonamenti.sql",
+      "migrations/706_gli_abbonamenti_dei_servizi.sql",
+      "migrations/707_sdg_agenzia_nel_marketplace.sql",
+      "migrations/708_ora_del_gusto_e_il_preventivo_con_il_codice.sql",
+      "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql",
+      "migrations/710_gli_abbonamenti_di_sdg_dicono_i_servizi_a_tre.sql",
+      "migrations/711_l_analisi_del_business_e_la_bozza_del_sito.sql",
+      "migrations/810_s02_controllo_03.sql",
+      "migrations/832_l_ordine_pronto_dice_anche_il_giorno.sql",
+      "migrations/840_due_veloci_insieme_non_passano_con_un_fattorino_solo.sql",
+      "migrations/860_il_traguardo_top_rated_conta_anche_le_recensioni_al_negozio.sql",
+      "migrations/861_i_dati_del_titolare_si_cambiano_solo_dal_server.sql",
+      "migrations/862_il_profilo_lo_crea_solo_la_registrazione.sql",
+      "migrations/863_gli_abbonamenti_di_sdg_dicono_il_rapporto_dell_imprenditore.sql",
+      "migrations/864_la_scheda_del_cliente_si_legge_solo_dal_server.sql",
+      "migrations/865_gli_agenti_entrano_solo_dal_link.sql",
+      "migrations/910_il_bonifico_di_rimborso_si_segna_fatto.sql",
+      "migrations/911_il_prezzo_che_si_paga_lo_calcola_il_database.sql",
+      "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+      "migrations/926_un_accesso_una_riga_anche_coi_due_segnali_insieme.sql",
+      "migrations/961_la_merce_riservata_resta_scritta_finche_l_ordine_non_la_prende.sql",
+      "migrations/999k_il_prodotto_tolto_dopo_una_segnalazione_lo_rimette_lo_staff.sql",
+      "migrations/999s_la_fascia_piena_ferma_i_contanti_anche_insieme.sql",
+      "migrations/999u_lo_stacco_alla_cancellazione_passa_i_guardiani.sql",
+      "migrations/999v_la_rimessa_chiude_la_giornata_solo_se_non_resta_niente.sql",
+      "migrations/999w_sconti_e_voto_del_negozio.sql",
+      "migrations/999x_i_diciotto_anni_si_contano_col_giorno_di_piacenza.sql",
+      "migrations/999z_minori_r10_database.sql",
+      "migrations/999za_l_utente_dell_attivita_lo_trova_il_database.sql",
+      "migrations/999zb_il_recesso_si_toglie_solo_agli_alimenti.sql",
+      "migrations/999zg_la_merce_rientrata_si_rimette_solo_su_un_annullo_chiuso.sql",
+      "migrations/999zi_l_attivita_si_archivia_e_non_si_cancella.sql",
+      "migrations/999zk_i_tre_business_gia_venduti_scendono_a_200.sql",
+      "scripts/applica-migrazioni-mancanti.sh",
+      "scripts/armonia-adozione.mjs",
+      "tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql",
+      "tests/sql/harness/apply.sh",
+      "tests/sql/harness/run.sh",
+      "tests/sql/harness/migrazione-su-database-pieno.sh",
+      "scripts/check-migration-drift.mjs",
+      "scripts/backup-db.sh",
+      "scripts/conta-migrazioni-mancanti.sh",
+      "scripts/copie-di-backup.mjs",
+      "scripts/copia-foto.sh",
+      "seeds/004_store_hours.sql",
+      "seeds/005_admin_and_rider.sql",
+      "seeds/006_admin_swap.sql",
+      "seeds/007_mycity_seller.sql",
+      "supabase/.gitignore",
+      "supabase/config.toml",
+      "tests/sql/harness/riparazione-r12-le-semine-girano.sh",
+      "lib/products/mycitySeller.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "migrations/026_chat_messaging.sql",
+        "righe": "11-45"
+      },
+      {
+        "file": "migrations/014_mvp_sprint.sql",
+        "righe": "165-178"
+      },
+      {
+        "file": "lib/storage/casella-di-caricamento.ts",
+        "righe": "1-330"
+      },
+      {
+        "file": "migrations/033_buyer_public_profile_zone_codes.sql",
+        "righe": "40-100"
+      },
+      {
+        "file": "migrations/035_seller_stories_cashback.sql",
+        "righe": "1-160"
+      },
+      {
+        "file": "migrations/058_marketplace_security_hardening.sql",
+        "righe": "20-40"
+      },
+      {
+        "file": "migrations/070_storage_and_rls_hardening.sql",
+        "righe": "25-50"
+      },
+      {
+        "file": "migrations/080_product_variants.sql",
+        "righe": "136-159"
+      },
+      {
+        "file": "migrations/097_cod_remittance.sql",
+        "righe": "1-60"
+      },
+      {
+        "file": "migrations/115_privacy_radiografia.sql",
+        "righe": "1-241"
+      },
+      {
+        "file": "migrations/119_radiografia_18_agosto.sql",
+        "righe": "53-930"
+      },
+      {
+        "file": "migrations/122_radiografia_20_agosto.sql",
+        "righe": "351-375"
+      },
+      {
+        "file": "migrations/124_radiografia_21_agosto.sql",
+        "righe": "30-70"
+      },
+      {
+        "file": "migrations/126_radiografia_22_agosto.sql",
+        "righe": "20-100"
+      },
+      {
+        "file": "migrations/127_minori_22_agosto.sql",
+        "righe": "885-968"
+      },
+      {
+        "file": "migrations/149_la_scheda_prodotto_ha_una_misura.sql",
+        "righe": "1-84"
+      },
+      {
+        "file": "migrations/161_quello_che_il_ripasso_del_9_settembre_aveva_riportato_indietro.sql",
+        "righe": "26-48"
+      },
+      {
+        "file": "migrations/179_l_interruttore_sull_ordine_non_si_accende_da_fuori.sql",
+        "righe": "1-225"
+      },
+      {
+        "file": "migrations/215_minori_s04_database.sql",
+        "righe": "125-295"
+      },
+      {
+        "file": "migrations/363_l_obbligo_degli_allergeni_e_una_proprieta_della_categoria.sql",
+        "righe": "1-60"
+      },
+      {
+        "file": "migrations/405_prodotto_e_varianti_si_salvano_insieme.sql",
+        "righe": "1-60"
+      },
+      {
+        "file": "migrations/940_la_ricerca_per_email_la_fa_il_database.sql",
+        "righe": "20-82"
+      },
+      {
+        "file": "docs/migrazioni-baseline-produzione.md",
+        "righe": "1-130"
+      },
+      {
+        "file": "seeds/001_piacenza_stores.sql",
+        "righe": "1-130"
+      },
+      {
+        "file": "seeds/002_logos_and_images.sql",
+        "righe": "1-60"
+      },
+      {
+        "file": "seeds/003_pexels_images.sql",
+        "righe": "1-60"
+      },
+      {
+        "file": "migrations/707_sdg_agenzia_nel_marketplace.sql",
+        "righe": "1-80"
+      },
+      {
+        "file": "scripts/copia-foto.mjs",
+        "righe": "60-391"
+      },
+      {
+        "file": "scripts/fetch-pexels-images.mjs",
+        "righe": "420-496"
+      },
+      {
+        "file": "scripts/gen-db-types.mjs",
+        "righe": "1-426"
+      },
+      {
+        "file": "scripts/prova-di-fumo.mjs",
+        "righe": "1-693"
+      },
+      {
+        "file": "scripts/controlla-regola-main.mjs",
+        "righe": "1-40"
+      },
+      {
+        "file": ".github/workflows/backup-db.yml",
+        "righe": "660-765"
+      },
+      {
+        "file": "docs/backup-restore.md",
+        "righe": "95-140"
+      },
+      {
+        "file": "lib/cassa/registra-incasso.ts",
+        "righe": "130-185"
+      },
+      {
+        "file": "app/api/admin/users/[id]/moderate/route.ts",
+        "righe": "90-135"
+      },
+      {
+        "file": "lib/stripe/webhook/registro-eventi.ts",
+        "righe": "43-127"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "588-625"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "bash tests/sql/harness/apply.sh mycity_s05_base (Postgres locale)",
+        "esito": "293 migrazioni applicate, 0 fallite"
+      },
+      {
+        "file": "tests/sql/harness/run.sh",
+        "comando": "bash tests/sql/harness/run.sh mycity_s05_runbase (copia della base)",
+        "esito": "161 file, 1 rosso: onda3-r10-salva-prodotto-colonne-nuove.test.sql, rosso solo lanciato come root e verde come postgres come in CI (prova da aggiornare, non un difetto grave)"
+      },
+      {
+        "file": "tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql",
+        "comando": "psql come root e poi con PGOPTIONS=\"-c role=postgres\"; copia con le preparazioni sotto SET LOCAL ROLE service_role",
+        "esito": "come root errore alla riga 37; come postgres 9 controlli verdi su 9; la 999k non blocca un negozio che salva un suo prodotto"
+      },
+      {
+        "file": "scripts/applica-migrazioni-mancanti.sh",
+        "comando": "SUPABASE_DB_URL=<database locale> bash scripts/applica-migrazioni-mancanti.sh, da vuoto (due volte) e su una copia ferma alla 916 e seminata",
+        "esito": "da vuoto 293 applicate e poi 0, schema identico alla base; si ferma al primo errore (uscita 3); sulla copia piena 50 applicate con uscita 0"
+      },
+      {
+        "file": "migrations/320_il_rifiuto_ha_la_sua_ora.sql",
+        "comando": "psql -v ON_ERROR_STOP=1 -f su un database fermo alla 319 con un profilo respinto che ha approved_at",
+        "esito": "ROSSA: profiles: campo riservato non modificabile (S05-007)"
+      },
+      {
+        "file": "migrations/065_stripe_event_log_processed.sql",
+        "comando": "rilancio dentro begin/rollback su una copia con un evento Stripe processed=false",
+        "esito": "ROSSA: l'evento diventa processed=true (S05-008, poi ridotto a minore e scartato)"
+      },
+      {
+        "file": "migrations/108b_seller_public_profiles_stripe_trust.sql",
+        "comando": "rilancio su una copia e confronto della definizione della vista",
+        "esito": "filtro della vetrina e security_barrier spariti (S05-008, poi ridotto a minore e scartato)"
+      },
+      {
+        "file": "migrations/999k_il_prodotto_tolto_dopo_una_segnalazione_lo_rimette_lo_staff.sql",
+        "comando": "rilancio di ognuna delle 50 migrazioni del lotto L06 con psql --single-transaction e ruolo postgres su una copia",
+        "esito": "0 rosse: tutte rieseguibili"
+      },
+      {
+        "file": "seeds/005_admin_and_rider.sql",
+        "comando": "psql -f su copie locali con le colonne di GoTrue, rilanciata dopo aver attaccato dati agli identificativi fissi",
+        "esito": "il rilancio perde dati (S05-001)"
+      },
+      {
+        "file": "seeds/007_mycity_seller.sql",
+        "comando": "psql -f su copie locali con le colonne di GoTrue, rilanciata dopo aver attaccato dati agli identificativi fissi",
+        "esito": "il rilancio perde dati (S05-001)"
+      },
+      {
+        "file": "seeds/001_piacenza_stores.sql",
+        "comando": "psql ON_ERROR_STOP su una copia con le colonne di GoTrue, poi seeds/002",
+        "esito": "uscita 0: 16 negozi, 240 prodotti; la 002 tocca solo il dominio finto"
+      },
+      {
+        "file": "scripts/backup-db.sh",
+        "comando": "database locale, gpg finto, BACKUP_DIR nello scratchpad; ripristino come la prova mensile",
+        "esito": "uscita 0, tre file; 94/94 tabelle, 322 funzioni, 86 trigger, 153/153 regole"
+      },
+      {
+        "file": "scripts/check-migration-drift.mjs",
+        "comando": "import di esitoDelConfronto su registri simulati",
+        "esito": "produzione simulata a 163: codice 2, 136 mancanti; nessun falso verde"
+      },
+      {
+        "file": "scripts/copia-foto.mjs",
+        "comando": "import di secchiPubblici e secchiDaCopiare",
+        "esito": "products, reviews, stories: uguali ai secchi pubblici del database di prova"
+      },
+      {
+        "file": "migrations/323_le_varianti_si_salvano_tutte_o_nessuna.sql",
+        "comando": "due negozi e due clienti di prova su una copia: prodotti, varianti, salva_varianti, ordini, carrelli come l'altro",
+        "esito": "verde: nessuno tocca o legge i dati dell'altro"
+      },
+      {
+        "file": "migrations/540_il_fattorino_sospeso_non_tocca_piu_le_consegne.sql",
+        "comando": "fattorini approvati e sospeso su una copia: presa, ritiro, consegna, lettura dei codici",
+        "esito": "verde: il fattorino vede e tocca solo i suoi ordini, il sospeso niente"
+      },
+      {
+        "file": "migrations/361_il_benvenuto_si_rivendica_una_volta_per_cliente.sql",
+        "comando": "claim_coupon in due sessioni concorrenti sullo stesso cliente",
+        "esito": "verde: una sola rivendicazione, uses_count 1"
+      },
+      {
+        "file": "migrations/360_l_amministratore_chiude_la_consegna.sql",
+        "comando": "funzioni dell'amministratore chiamate da negozio, cliente e fattorino su una copia",
+        "esito": "verde: tutte rifiutate"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "il database vero (conteggi, account presenti, migrazioni registrate)",
+        "perche": "chiuso a chiave per le sessioni (LEGGIMI §1): le domande vanno alla regista"
+      },
+      {
+        "cosa": "il servizio di accesso di Supabase (GoTrue)",
+        "perche": "in locale non c'è"
+      },
+      {
+        "cosa": "le rotte API che usano il client admin",
+        "perche": "perimetro della sessione S04"
+      },
+      {
+        "cosa": "main() di scripts/check-migration-drift.mjs collegato a un database",
+        "perche": "il pacchetto pg non è installato nel deposito e non si è installato: provata la logica pura"
+      },
+      {
+        "cosa": "scripts/fetch-pexels-images.mjs eseguito",
+        "perche": "chiamerebbe Pexels: letta solo la scrittura dell'SQL"
+      },
+      {
+        "cosa": "il servizio vero dello storage di Supabase",
+        "perche": "provato solo l'equivalente in SQL delle regole dei secchi"
+      },
+      {
+        "cosa": "lib/database.types.ts riga per riga",
+        "perche": "tipi generati, nessuna regola d'accesso"
+      },
+      {
+        "cosa": "la riesecuzione di tutte le migrazioni 001-146 sullo stato finale",
+        "perche": "provate solo quelle sospette; 068, 069, 079 e 033 cambiano dati se rilanciate, con impatto minore"
+      },
+      {
+        "cosa": "i minori visti strada facendo",
+        "perche": "non si scrivono: 246 minori aperti nel registro, sopra la soglia di 100 (regola ⑳)"
+      }
+    ]
   },
-  "difetti": [],
-  "scartati": [],
+  "difetti": [
+    {
+      "id": "S05-001",
+      "trovato_da": "L08",
+      "dimensione": "rls-database",
+      "titolo": "Rilanciare le semine 005 e 007, che si dicono rieseguibili, stacca dal negozio MyCity i suoi prodotti e i suoi ordini e cancella le quadrature dei contanti del fattorino",
+      "severita": "grave",
+      "file": "seeds/007_mycity_seller.sql:7-9 · seeds/007_mycity_seller.sql:22-25 · seeds/005_admin_and_rider.sql:3 · seeds/005_admin_and_rider.sql:34-37 · tests/sql/harness/riparazione-r12-le-semine-girano.sh:41-47 · app/admin/products/new/page.tsx:24-26",
+      "descrizione": "Le semine 005 e 007 si dichiarano «Idempotente» (righe 3 e 7), ma per ripartire pulite cancellano l'utente con l'identificativo fisso (DELETE FROM auth.users, 007:24-25 e 005:36-37) e poi lo ricreano. Con le chiavi esterne di oggi la cancellazione si propaga: il profilo sparisce e rinasce; products.seller_id, orders.seller_id e orders.rider_id passano a vuoto (SET NULL); le quadrature dei contanti del fattorino (cod_reconciliations) vengono cancellate (CASCADE). La 007 crea il negozio MyCity che serve all'importazione dei prodotti: il pannello dice che quel negozio c'è solo se è stata lanciata la semina (app/admin/products/new/page.tsx:24-26). La prova del deposito rilancia le semine due volte, ma su un database senza prodotti né ordini attaccati: per questo resta verde.",
+      "impatto": "Fra un mese il negozio MyCity ha 40 prodotti importati e 12 ordini per 300 €. Qualcuno rilancia la 007 nell'editor SQL di Supabase per «sistemare il profilo», e l'unico Supabase che esiste è la produzione. I 40 prodotti restano senza negozio, i 12 ordini spariscono dal suo pannello e dal conto dei bonifici. Rilanciando la 005, le quadrature dei contanti del fattorino demo vengono cancellate.",
+      "fix": "Nelle semine niente DELETE: si crea solo se manca (IF NOT EXISTS … THEN INSERT … END IF), come fanno già le migrazioni 707 e 708. Il negozio MyCity è un dato di produzione: va portato in una migrazione come la 707. La prova riparazione-r12 va estesa: prima del secondo giro attacca un prodotto, un ordine e una quadratura agli identificativi delle semine e controlla che i conteggi non cambino.",
+      "causa_radice": "Le semine sono nate per un database demo usa e getta, dove cancellare e ricreare non costa niente. Poi sono diventate il modo di creare oggetti di produzione (il negozio MyCity) senza cambiare schema, e non esiste un progetto Supabase di prova (supabase/config.toml:10-12).",
+      "prova": "Su una copia locale (mycity_s05_base più le colonne di GoTrue come in tests/sql/harness/riparazione-r12-le-semine-girano.sh:20-39): posa 005 e 007; aggiunge 2 prodotti del negozio 11111111-1111-1111-1111-c1ec0de00001, 1 ordine di quel negozio col fattorino 22222222-2222-2222-2222-aaaaaaaa0001 (44,40 €) e 1 quadratura del fattorino; rilancia 005 e 007; confronta i conteggi prima e dopo ed esce con 1 se cambiano.",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSA due volte su due (uscita 1): PRIMA 2 prodotti MyCity, 1 ordine MyCity, 1 ordine del fattorino, 1 quadratura; DOPO 0, 0, 0, 0. I 2 prodotti restano senza negozio, l'ordine ha negozio e fattorino vuoti.",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "security nuovo: rilanciata la prova su un database suo, prima 2/1/1/1 e dopo 0/0/0/0 con uscita 1; grave regge sulla 007, la 005 pesa meno",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S05-002",
+      "trovato_da": "L08",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "rls-database",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S05-003",
+      "trovato_da": "L07",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (permessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "rls-database",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S05-004",
+      "trovato_da": "L01",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "rls-database",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S05-005",
+      "trovato_da": "L01",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "rls-database",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S05-006",
+      "trovato_da": "L01",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (permessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "rls-database",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S05-007",
+      "trovato_da": "L04",
+      "dimensione": "rls-database",
+      "titolo": "La migrazione 320 si blocca su un database con anche un solo negozio o fattorino respinto, e con lei restano fuori tutte le migrazioni che vengono dopo",
+      "severita": "grave",
+      "file": "migrations/320_il_rifiuto_ha_la_sua_ora.sql:31-40 · migrations/119_radiografia_18_agosto.sql:66-105 · scripts/applica-migrazioni-mancanti.sh:33 · scripts/applica-migrazioni-mancanti.sh:359 · app/api/admin/users/[id]/moderate/route.ts:118-128",
+      "descrizione": "Alle righe 36-40 la 320 riempie la colonna nuova rejected_at con UPDATE public.profiles SET rejected_at = approved_at WHERE approval_status='rejected' AND rejected_at IS NULL AND approved_at IS NOT NULL. Lo fa come utente postgres, senza la chiave mycity.allow_profile_write. Il guardiano dei profili (enforce_profile_update_rules, versione della 119 righe 66-105, uguale nella versione finale) non esenta postgres e rejected_at non è fra le colonne permesse: risponde ERROR 42501 «profiles: campo riservato non modificabile». Lo script delle migrazioni gira con set -euo pipefail (riga 33) e psql --single-transaction (riga 359): la 320 torna indietro per intero e lo script si ferma lì. Il guaio cresce da solo: finché la 320 manca, la rotta di moderazione (route.ts:118-128) scrive l'ora del rifiuto in approved_at, e ogni nuovo rifiuto aggiunge una riga che fa fallire la 320. Sul banco di prova non si vede perché le migrazioni girano su tabelle vuote.",
+      "impatto": "Martedì 9/12 si preme il pulsante delle migrazioni per portare in produzione le correzioni dopo la 163. In tabella c'è un fattorino respinto il 20/11, a cui la rotta ha scritto approved_at. Lo script applica le migrazioni fino alla 319, si ferma sulla 320 e le 108 successive restano fuori, comprese 425 (i permessi del sito), 540 (il fattorino sospeso non tocca più le consegne) e 999zg. Il codice già rilasciato che le dà per scontate va in errore o ripiega.",
+      "fix": "Avvolgere il riempimento come fa la 160: DO $$ BEGIN PERFORM set_config('mycity.allow_profile_write','1',true); UPDATE public.profiles SET rejected_at = approved_at WHERE …; PERFORM set_config('mycity.allow_profile_write','',true); END $$. Aggiungere in tests/sql una prova che applica la 320 su un database con un profilo respinto che ha approved_at valorizzato. Per spegnere la classe: una prova di CI che applica ogni migrazione su un database con almeno una riga per stato in ogni tabella con guardiano.",
+      "causa_radice": "I guardiani per riga di profiles e orders non esentano il ruolo che applica le migrazioni, e i riempimenti si provano solo su tabelle vuote, dove il guardiano non scatta mai. È la stessa classe della prima stesura della 160 e della 191.",
+      "prova": "Database locale con l'impalcatura e tutte le migrazioni prima della 320 (ordine LC_ALL=C come tests/sql/harness/apply.sh). Da superutente, con SET LOCAL mycity.allow_profile_write='1': un utente seller con approval_status='rejected', is_approved=false, approved_at=now()-10 giorni. Poi psql -X -q -v ON_ERROR_STOP=1 -f migrations/320_il_rifiuto_ha_la_sua_ora.sql: la prova è rossa (uscita 1) se la 320 fallisce.",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ERROR: profiles: campo riservato non modificabile (riga 40 della 320, CONTEXT: enforce_profile_update_rules() line 35 at RAISE) · «ROSSA: la 320 non si applica su un database con un respinto», uscita 1. Dopo la 320, in ordine LC_ALL=C, vengono 108 migrazioni.",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova e lo script vero su un database fermo alla 319 con un venditore respinto; uscita 3, la 320 torna indietro e restano fuori 109 file; senza il respinto uscita 0; grave regge",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "scartati": [
+    {
+      "id": "S05-008",
+      "perche": "il verificatore l ha ridotto: il meccanismo è vero, ma lo script salta le migrazioni già registrate e serve un rilancio a mano contro una regola scritta; vero, ma minore: regola ⑳"
+    },
+    {
+      "id": "S05-009",
+      "perche": "il verificatore l'ha smentito: la premessa sul registro delle migrazioni di produzione non regge, quindi come difetto attuale non sta in piedi"
+    }
+  ],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
-  "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "domande_per_nicola": [
+    "A quale migrazione è ferma la produzione? Quante righe ha supabase_migrations.schema_migrations, il registro conosce la 001, e la 065 e la 108b sono riconosciute per numero o per nome?",
+    "Quanti profili in produzione hanno approval_status='rejected' con approved_at valorizzato (e rejected_at vuoto o assente)? Con anche uno solo la migrazione 320 non si applica (S05-007).",
+    "Quante righe di stripe_event_log hanno processed=true con processed_at uguale o quasi a claimed_at, nate fra il 22/8 e il 9/9? Sarebbero eventi Stripe falliti segnati «lavorati» dal rilancio a mano della 065 del 9/9: la 065 lo fa se rieseguita.",
+    "Quanti prodotti, ordini, recensioni e righe di wallet_ledger puntano oggi al negozio MyCity (11111111-1111-1111-1111-c1ec0de00001), e quante quadrature dei contanti ha il fattorino demo (22222222-2222-2222-2222-aaaaaaaa0001)? Misura cosa perderebbe un rilancio delle semine (S05-001).",
+    "Ci sono ordini con payout_status fuori dall'elenco della 916 o della 130 (per esempio PAID_MANUALLY), ed esiste una segna_bonifico_manuale fatta a mano con firma diversa? Se sì, quelle migrazioni si fermano.",
+    "I vincoli orders_payout_venditore_sensato e order_items_prezzo_non_negativo sono convalidati in produzione, e quante righe li violano?",
+    "Il negozio «PROVA - Raquel Cafè» (abbonamento attivo in contanti) è approvato e quindi visibile in vetrina al pubblico?",
+    "Ci sono prodotti con una segnalazione accolta che sono di nuovo in vendita? La 999k non li marca: la query è nel file, righe 24-27.",
+    "L'ordine SDG 90e73f90-… ha già pagato il primo mese da 300 €? La 999zk non lo tocca e il canone scende a 200 €.",
+    "Quando è stata l'ultima copia notturna riuscita in produzione, e c'erano tutti e tre i file .gpg (principale, utenti, elenco foto)?",
+    "Ci sono venditori approvati prima della 709 ma sospesi quando è stata applicata? Riattivati, resterebbero in modalità demo, cioè invisibili."
+  ],
+  "conto": {
+    "agenti": 12,
+    "permesso_regista": "nessun permesso oltre 12 (regista, 3/12 01:03)",
+    "usd": 54.32,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 60,
+      "input": 119,
+      "scritti_cache": 290835,
+      "letti_cache": 13685489,
+      "uscita": 71574,
+      "entrata_totale": 13976443
+    },
+    "token_subagenti": {
+      "agenti": 12,
+      "turni": 928,
+      "input": 1860,
+      "scritti_cache": 2140688,
+      "letti_cache": 136219889,
+      "uscita": 697817,
+      "entrata_totale": 138362437
+    },
+    "nota": "12 subagenti: 8 cercatori (uno per lotto) e 4 verificatori, ripresi con SendMessage per le voci arrivate dopo (al massimo 3 voci a testa, come ha chiesto la regista). usd è usage.cost_usd di get_session (letto alle 01:12 UTC, prima delle ultime verifiche, quindi per difetto). Token da conto-token.mjs sulla trascrizione e su subagents/."
+  }
 }
