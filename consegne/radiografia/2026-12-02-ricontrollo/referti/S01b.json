@@ -1,0 +1,2800 @@
+{
+  "sessione": "S01b",
+  "base_sito": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
+  "aggiornato": "2026-12-02 14:53",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L07",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L08",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "app/api/geocode/route.ts",
+      "app/api/rider/orders/[id]/cliente-assente/route.ts",
+      "lib/guadagni/fattorino.ts",
+      "lib/ordini/fascia-consegna.ts",
+      "components/CartCrossDeviceSync.tsx",
+      "lib/carrello-sul-server.ts",
+      "lib/agenzia/pagamento-servizi.ts",
+      "app/api/admin/abbonamenti-in-contanti/route.ts",
+      "app/api/preventivo/[codice]/codice/route.ts",
+      "lib/ordini/annullo-del-cliente.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": ".eslintrc.json",
+        "righe": "1-80"
+      },
+      {
+        "file": "tsconfig.json",
+        "righe": "1-20"
+      },
+      {
+        "file": "lib/ai/run.ts",
+        "righe": "255-345"
+      },
+      {
+        "file": "app/api/marketplace/import-fetch/route.ts",
+        "righe": "18-31"
+      },
+      {
+        "file": "app/api/ai/product-chat/route.ts",
+        "righe": "160-172"
+      },
+      {
+        "file": "app/api/vision/extract-product/route.ts",
+        "righe": "210-233"
+      },
+      {
+        "file": "app/api/ai/barcode-lookup/route.ts",
+        "righe": "68-72"
+      },
+      {
+        "file": "app/api/cron/expire-stale-orders/route.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": "app/api/cron/expire-stale-orders/route.ts",
+        "righe": "278-300"
+      },
+      {
+        "file": "app/api/returns/[id]/decide/route.ts",
+        "righe": "181-345"
+      },
+      {
+        "file": "app/api/returns/[id]/avanza/route.ts",
+        "righe": "113-113"
+      },
+      {
+        "file": "app/api/returns/[id]/avanza/route.ts",
+        "righe": "220-262"
+      },
+      {
+        "file": "app/api/returns/[id]/avanza/route.ts",
+        "righe": "300-370"
+      },
+      {
+        "file": "app/api/returns/[id]/avanza/route.ts",
+        "righe": "425-470"
+      },
+      {
+        "file": "lib/privacy/avvisi-a-chi-aspetta.ts",
+        "righe": "380-402"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "righe": "100-150"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "righe": "220-275"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "righe": "300-330"
+      },
+      {
+        "file": "app/admin/coupons/page.tsx",
+        "righe": "160-225"
+      },
+      {
+        "file": "lib/coupons.ts",
+        "righe": "190-206"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "905-930"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "540-560"
+      },
+      {
+        "file": "lib/ordini/zona-di-consegna.ts",
+        "righe": "1-90"
+      },
+      {
+        "file": "lib/ordini/coordinate-della-consegna.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "715-760"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "85-100"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "140-280"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "370-410"
+      },
+      {
+        "file": "lib/ordini/scadenza-accettazione.ts",
+        "righe": "130-200"
+      },
+      {
+        "file": "lib/fasce-orarie.ts",
+        "righe": "20-60"
+      },
+      {
+        "file": "lib/db/migrazione-124.ts",
+        "righe": "95-180"
+      },
+      {
+        "file": "tests/unit/riparazione-r02-finto-clienteavvisi.test.ts",
+        "righe": "1-40"
+      },
+      {
+        "file": "tests/unit/chi-vuole-cancellarsi-trova-una-strada-che-funziona.test.ts",
+        "righe": "495-502"
+      },
+      {
+        "file": "lib/sanitize-html.ts",
+        "righe": "30-46"
+      },
+      {
+        "file": "lib/ordini/zona-di-consegna.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/ordini/coordinate-della-consegna.ts",
+        "righe": "1-70"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1295-1345"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "715-750"
+      },
+      {
+        "file": "lib/legal/titolare.ts",
+        "righe": "25-40"
+      },
+      {
+        "file": "lib/legal/titolare.ts",
+        "righe": "345-365"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "415-440"
+      },
+      {
+        "file": "components/seller/SellerShell.tsx",
+        "righe": "27-80"
+      },
+      {
+        "file": "components/seller/AnteprimaServizio.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "components/seller/lavoro-consegnato/PianoEditorialeConsegnato.tsx",
+        "righe": "100-140"
+      },
+      {
+        "file": "components/StoreLocationPicker.tsx",
+        "righe": "16-53"
+      },
+      {
+        "file": "migrations/999q_la_posizione_del_negozio_resta_in_area.sql",
+        "righe": "1-57"
+      },
+      {
+        "file": "app/seller/customers/page.tsx",
+        "righe": "25-75"
+      },
+      {
+        "file": "app/seller/customers/page.tsx",
+        "righe": "110-235"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "180-200"
+      },
+      {
+        "file": "app/category/[slug]/layout.tsx",
+        "righe": "100-121"
+      },
+      {
+        "file": "app/loading.tsx",
+        "righe": "1-30"
+      },
+      {
+        "file": "components/PromoTicker.tsx",
+        "righe": "70-135"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "455-490"
+      },
+      {
+        "file": "components/CookieBanner.tsx",
+        "righe": "137-245"
+      },
+      {
+        "file": "lib/ordini/scadenza-accettazione.ts",
+        "righe": "260-320"
+      },
+      {
+        "file": "app/seller/orders/[id]/page.tsx",
+        "righe": "505-575"
+      },
+      {
+        "file": "migrations/029_welcome_credit_search_fts_price_alert.sql",
+        "righe": "30-45"
+      },
+      {
+        "file": "migrations/215_minori_s04_database.sql",
+        "righe": "1-20"
+      },
+      {
+        "file": "migrations/215_minori_s04_database.sql",
+        "righe": "190-225"
+      },
+      {
+        "file": "migrations/086_notify_buyer_on_order_status.sql",
+        "righe": "25-60"
+      },
+      {
+        "file": "migrations/832_l_ordine_pronto_dice_anche_il_giorno.sql",
+        "righe": "33-125"
+      },
+      {
+        "file": "app/api/returns/create/route.ts",
+        "righe": "325-345"
+      },
+      {
+        "file": "lib/stripe/webhook/fascia-al-pagamento.ts",
+        "righe": "165-180"
+      },
+      {
+        "file": "tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "tests/unit/aiuti/titoli-degli-avvisi.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/ordini/scadenza-accettazione.ts",
+        "righe": "240-345"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "210-250"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "720-740"
+      },
+      {
+        "file": "lib/legal/promessa-cliente-assente.ts",
+        "righe": "250-265"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "225-345"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "440-512"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "555-640"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "1285-1380"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "righe": "430-540"
+      },
+      {
+        "file": "tests/unit/col-codice-spedizione-gratuita-i-bonifici-stanno-nell-addebito.test.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "tests/unit/se-un-negozio-rifiuta-la-consegna-si-rifa-sui-negozi-rimasti.test.ts",
+        "righe": "23-23"
+      },
+      {
+        "file": "tests/unit/se-un-negozio-rifiuta-la-consegna-si-rifa-sui-negozi-rimasti.test.ts",
+        "righe": "36-36"
+      },
+      {
+        "file": "tests/unit/se-un-negozio-rifiuta-la-consegna-si-rifa-sui-negozi-rimasti.test.ts",
+        "righe": "98-108"
+      },
+      {
+        "file": "lib/stripe/webhook/fascia-al-pagamento.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "160-215"
+      },
+      {
+        "file": "lib/quando-arriva.ts",
+        "righe": "60-140"
+      },
+      {
+        "file": "lib/fasce-orarie.ts",
+        "righe": "50-101"
+      },
+      {
+        "file": "lib/ordini/veloce-non-confermata.ts",
+        "righe": "472-520"
+      },
+      {
+        "file": "lib/ordini/veloce-non-confermata.ts",
+        "righe": "670-700"
+      },
+      {
+        "file": "lib/ordini/veloce-non-confermata.ts",
+        "righe": "770-930"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "795-830"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1420-1515"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3190-3225"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3385-3420"
+      },
+      {
+        "file": "app/api/returns/[id]/avanza/route.ts",
+        "righe": "455-500"
+      },
+      {
+        "file": "app/api/returns/[id]/decide/route.ts",
+        "righe": "260-290"
+      },
+      {
+        "file": "lib/rimborsi/regole-del-rimborso.ts",
+        "righe": "47-60"
+      },
+      {
+        "file": "app/rider/earnings/page.tsx",
+        "righe": "30-70"
+      },
+      {
+        "file": "app/layout.tsx",
+        "righe": "36-95"
+      },
+      {
+        "file": "lib/supabase/lettura-per-metadati.ts",
+        "righe": "1-120"
+      },
+      {
+        "file": "lib/queries/precarico.ts",
+        "righe": "52-58"
+      },
+      {
+        "file": "lib/queries/precarico.ts",
+        "righe": "125-125"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "10-31"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "83-112"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "173-191"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "1065-1230"
+      },
+      {
+        "file": "lib/privacy/potature-ritenzione.ts",
+        "righe": "75-95"
+      },
+      {
+        "file": "app/profile/settings/page.tsx",
+        "righe": "928-962"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "righe": "450-523"
+      },
+      {
+        "file": "lib/legal/promessa-cliente-assente.ts",
+        "righe": "140-230"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "140-175"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "328-345"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "553-575"
+      },
+      {
+        "file": "app/api/kyc/start-check/route.ts",
+        "righe": "1-244"
+      },
+      {
+        "file": "app/api/admin/users/[id]/moderate/route.ts",
+        "righe": "170-215"
+      },
+      {
+        "file": "app/api/admin/users/[id]/moderate/route.ts",
+        "righe": "370-395"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "256-286"
+      },
+      {
+        "file": "lib/kyc/providers.ts",
+        "righe": "320-330"
+      },
+      {
+        "file": "app/rider/onboarding/page.tsx",
+        "righe": "250-300"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "66-73"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "305-330"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "1050-1070"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "1250-1275"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "576-600"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1080-1086"
+      },
+      {
+        "file": "components/SearchBar.tsx",
+        "righe": "15-40"
+      },
+      {
+        "file": "lib/ai/moderation.ts",
+        "righe": "55-90"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "120-200"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "1-20"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "448-455"
+      },
+      {
+        "file": "lib/privacy/iban-per-email.ts",
+        "righe": "25-56"
+      },
+      {
+        "file": "lib/category-attributes.ts",
+        "righe": "40-80"
+      },
+      {
+        "file": "app/seller/earnings/commissione.ts",
+        "righe": "70-125"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "497-548"
+      },
+      {
+        "file": "migrations/087_wallet_and_redemption.sql",
+        "righe": "29-40"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "245-340"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "655-700"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "850-870"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1180-1200"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "2060-2077"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "59-79"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "485-500"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "650-665"
+      },
+      {
+        "file": "lib/quando-arriva.ts",
+        "righe": "100-175"
+      },
+      {
+        "file": "lib/ordini/consegna-veloce.ts",
+        "righe": "150-160"
+      },
+      {
+        "file": "lib/auth/cookie-di-sessione.ts",
+        "righe": "370-450"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "660-670"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "365-376"
+      },
+      {
+        "file": "app/api/contact/route.ts",
+        "righe": "185-211"
+      },
+      {
+        "file": "lib/legal/titolare.ts",
+        "righe": "445-480"
+      },
+      {
+        "file": "app/orders/[id]/return/page.tsx",
+        "righe": "57-288"
+      },
+      {
+        "file": "components/seller/ReturnRequestCard.tsx",
+        "righe": "100-180"
+      },
+      {
+        "file": "migrations/019_rider_visibility.sql",
+        "righe": "25-75"
+      },
+      {
+        "file": "migrations/215_minori_s04_database.sql",
+        "righe": "60-124"
+      },
+      {
+        "file": "app/rider/page.tsx",
+        "righe": "330-365"
+      },
+      {
+        "file": "app/api/admin/products/route.ts",
+        "righe": "205-225"
+      },
+      {
+        "file": "app/api/admin/products/route.ts",
+        "righe": "375-390"
+      },
+      {
+        "file": "migrations/048_fix_security_definer_leaderboards.sql",
+        "righe": "15-58"
+      },
+      {
+        "file": "migrations/151_revoca_esecuzione_agli_anonimi.sql",
+        "righe": "65-90"
+      },
+      {
+        "file": "migrations/421_il_nome_scritto_alla_registrazione_resta_nel_profilo.sql",
+        "righe": "1-92"
+      },
+      {
+        "file": "app/profile/referral/leaderboard/page.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "migrations/424_un_reclamo_non_resta_legato_a_un_ordine_che_non_esiste.sql",
+        "righe": "34-71"
+      },
+      {
+        "file": "migrations/360_l_amministratore_chiude_la_consegna.sql",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "200-215"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "455-475"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "980-1075"
+      },
+      {
+        "file": "migrations/422_la_regola_dell_amministratore_non_ferma_la_lettura_degli_eventi.sql",
+        "righe": "1-20"
+      },
+      {
+        "file": "migrations/027_growth_engagement_foundations.sql",
+        "righe": "170-180"
+      },
+      {
+        "file": "migrations/027_growth_engagement_foundations.sql",
+        "righe": "347-360"
+      },
+      {
+        "file": "migrations/028_contact_messages.sql",
+        "righe": "45-60"
+      },
+      {
+        "file": "migrations/033_buyer_public_profile_zone_codes.sql",
+        "righe": "60-70"
+      },
+      {
+        "file": "migrations/037_rider_sos_admin_dashboard.sql",
+        "righe": "30-40"
+      },
+      {
+        "file": "migrations/070_storage_and_rls_hardening.sql",
+        "righe": "75-81"
+      },
+      {
+        "file": "migrations/127_minori_22_agosto.sql",
+        "righe": "180-200"
+      },
+      {
+        "file": "migrations/215_minori_s04_database.sql",
+        "righe": "120-140"
+      },
+      {
+        "file": "migrations/215_minori_s04_database.sql",
+        "righe": "521-550"
+      },
+      {
+        "file": "migrations/002_categories_and_extras.sql",
+        "righe": "35-55"
+      },
+      {
+        "file": "migrations/140_nome_prodotto_sulla_riga_ordine.sql",
+        "righe": "110-136"
+      },
+      {
+        "file": "migrations/073_activity_tracking.sql",
+        "righe": "135-175"
+      },
+      {
+        "file": "migrations/168_niente_regali_in_euro_e_punti_spenti.sql",
+        "righe": "1-120"
+      },
+      {
+        "file": "migrations/999zf_avvisi_di_servizio_fuori_dagli_ordini.sql",
+        "righe": "21-50"
+      },
+      {
+        "file": "migrations/184_il_reclamo_chiuso_libera_il_bonifico.sql",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/auth/cookie-di-sessione.ts",
+        "righe": "100-300"
+      },
+      {
+        "file": "lib/auth/cookie-di-sessione.ts",
+        "righe": "380-460"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "600-700"
+      },
+      {
+        "file": "lib/logger.ts",
+        "righe": "300-330"
+      },
+      {
+        "file": "lib/logger.ts",
+        "righe": "515-545"
+      },
+      {
+        "file": "lib/rate-limit.ts",
+        "righe": "1-310"
+      },
+      {
+        "file": "app/stores/page.tsx",
+        "righe": "288-292"
+      },
+      {
+        "file": "app/events/page.tsx",
+        "righe": "55-64"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1052-1060"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "278-282"
+      },
+      {
+        "file": "lib/metriche-venditore.ts",
+        "righe": "102-105"
+      },
+      {
+        "file": "lib/format.ts",
+        "righe": "83-88"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "15-40"
+      },
+      {
+        "file": "app/admin/preventivi/page.tsx",
+        "righe": "95-135"
+      },
+      {
+        "file": "app/api/admin/users/[id]/moderate/route.ts",
+        "righe": "120-170"
+      },
+      {
+        "file": "app/api/admin/users/[id]/moderate/route.ts",
+        "righe": "355-482"
+      },
+      {
+        "file": "app/api/agente/aggiungi/route.ts",
+        "righe": "1-225"
+      },
+      {
+        "file": "lib/agenzia/cassa-servizi.ts",
+        "righe": "92-107"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "850-900"
+      },
+      {
+        "file": "app/api/cron/release-payouts/route.ts",
+        "righe": "200-382"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "700-790"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "930-1015"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1437-1475"
+      },
+      {
+        "file": "lib/stripe/webhook/rimborsi.ts",
+        "righe": "270-292"
+      },
+      {
+        "file": "app/api/cron/send-push/route.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/stripe/webhook/fascia-al-pagamento.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/stripe/webhook/fascia-al-pagamento.ts",
+        "righe": "120-185"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "305-325"
+      },
+      {
+        "file": "tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "app/api/orders/[id]/cancel/route.ts",
+        "righe": "1-120"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "righe": "205-225"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "righe": "560-616"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "righe": "810-840"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "righe": "960-998"
+      },
+      {
+        "file": "lib/analytics/events.ts",
+        "righe": "240-290"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1250-1290"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1679-1730"
+      },
+      {
+        "file": "lib/ordini/coordinate-della-consegna.ts",
+        "righe": "1-122"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "50-85"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "640-760"
+      },
+      {
+        "file": "components/checkout/ShippingAddressForm.tsx",
+        "righe": "1-90"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "470-484"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1280-1310"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1586-1600"
+      },
+      {
+        "file": "app/profile/addresses/page.tsx",
+        "righe": "60-80"
+      },
+      {
+        "file": "app/api/returns/create/route.ts",
+        "righe": "255-300"
+      },
+      {
+        "file": "lib/ordini/un-altro-reso.ts",
+        "righe": "1-53"
+      },
+      {
+        "file": "app/orders/[id]/stato-del-reso.ts",
+        "righe": "1-57"
+      },
+      {
+        "file": "app/api/rider/orders/[id]/cliente-assente/route.ts",
+        "righe": "1-140"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "395-440"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "595-625"
+      },
+      {
+        "file": "lib/privacy/potature-ritenzione.ts",
+        "righe": "40-70"
+      },
+      {
+        "file": "lib/privacy/potature-ritenzione.ts",
+        "righe": "410-450"
+      },
+      {
+        "file": "app/api/segnalazioni/route.ts",
+        "righe": "336-392"
+      },
+      {
+        "file": "app/api/admin/segnalazioni/accogli/route.ts",
+        "righe": "1-79"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "134-142"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "286-300"
+      },
+      {
+        "file": "lib/ordini/consegna-veloce.ts",
+        "righe": "70-220"
+      },
+      {
+        "file": "app/api/vision/extract-products/route.ts",
+        "righe": "170-262"
+      },
+      {
+        "file": "lib/ai/run.ts",
+        "righe": "577-602"
+      },
+      {
+        "file": "components/providers/QueryProvider.tsx",
+        "righe": "78-110"
+      },
+      {
+        "file": "lib/ordini/riepilogo-cassa.ts",
+        "righe": "60-90"
+      },
+      {
+        "file": "app/layout.tsx",
+        "righe": "33-41"
+      },
+      {
+        "file": "app/layout.tsx",
+        "righe": "239-240"
+      },
+      {
+        "file": "app/layout.tsx",
+        "righe": "300-318"
+      },
+      {
+        "file": "lib/queries/precarico.ts",
+        "righe": "91-160"
+      },
+      {
+        "file": "lib/rimborsi/bonifici-da-fare.ts",
+        "righe": "150-240"
+      },
+      {
+        "file": "lib/privacy/colonne-personali.ts",
+        "righe": "95-130"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "414-414"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "436-436"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "83-115"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "168-191"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "240-280"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1-3"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "172-172"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "478-500"
+      },
+      {
+        "file": "app/stores/layout.tsx",
+        "righe": "1-26"
+      },
+      {
+        "file": "components/ProductGrid.tsx",
+        "righe": "115-135"
+      },
+      {
+        "file": "components/ProductGrid.tsx",
+        "righe": "750-750"
+      },
+      {
+        "file": "app/profile/page.tsx",
+        "righe": "14-32"
+      },
+      {
+        "file": "app/sell/page.tsx",
+        "righe": "95-120"
+      },
+      {
+        "file": "app/seller/analytics/page.tsx",
+        "righe": "350-376"
+      },
+      {
+        "file": "app/seller/analytics/letture-dell-andamento.ts",
+        "righe": "47-56"
+      },
+      {
+        "file": "app/seller/layout.tsx",
+        "righe": "83-87"
+      },
+      {
+        "file": "app/seller/layout.tsx",
+        "righe": "170-215"
+      },
+      {
+        "file": "components/ActivePromoBadge.tsx",
+        "righe": "30-70"
+      },
+      {
+        "file": "components/account/CambiaAccount.tsx",
+        "righe": "28-50"
+      },
+      {
+        "file": "components/account/CambiaAccount.tsx",
+        "righe": "120-225"
+      },
+      {
+        "file": "components/checkout/ShippingAddressForm.tsx",
+        "righe": "318-335"
+      },
+      {
+        "file": "components/home-sections/HomeSectionRenderer.tsx",
+        "righe": "226-236"
+      },
+      {
+        "file": "components/hooks/useNotificationsCount.ts",
+        "righe": "8-45"
+      },
+      {
+        "file": "components/providers/QueryProvider.tsx",
+        "righe": "40-60"
+      },
+      {
+        "file": "components/providers/QueryProvider.tsx",
+        "righe": "160-195"
+      },
+      {
+        "file": "lib/bozza-checkout.ts",
+        "righe": "40-115"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "520-560"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1365-1382"
+      },
+      {
+        "file": "lib/account/piu-account.ts",
+        "righe": "55-80"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "tests/unit/riparazione-r05-regola-tipi-qualunque.test.ts",
+        "comando": "node_modules/.bin/vitest run tests/unit/riparazione-r05-regola-tipi-qualunque.test.ts",
+        "esito": "4 verdi"
+      },
+      {
+        "file": "tests/unit/onda3-r03-012-il-reso-approvato-col-rimborso-non-si-ritira.test.ts",
+        "comando": "node_modules/.bin/vitest run tests/unit/onda3-r03-012-il-reso-approvato-col-rimborso-non-si-ritira.test.ts",
+        "esito": "3 verdi"
+      },
+      {
+        "file": "lib/api/corpo.ts",
+        "comando": "node_modules/.bin/eslint lib/api/corpo.ts lib/email/sentinella-posta-ordini.ts lib/queries/griglia-prodotti.ts",
+        "esito": "uscita 0, nessun errore"
+      },
+      {
+        "file": ".eslintrc.json",
+        "comando": "printf 'export const x: any = 1;\\n' | node_modules/.bin/eslint --stdin --stdin-filename lib/prova-l01.ts",
+        "esito": "uscita 1: Unexpected any"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "comando": "TZ=Europe/Rome node scratchpad/script/orari.cjs (jiti su store-hours e scadenza-accettazione)",
+        "esito": "12:45 true, 12:46 false, scadenza 12:45:59; domani 7:30 false; 7 vuoti = chiuso"
+      },
+      {
+        "file": "tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts",
+        "comando": "npx vitest run tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts",
+        "esito": "4 verdi (con 3 file esclusi in ASPETTANO_IL_GIRO2)"
+      },
+      {
+        "file": "tests/unit/riparazione-onda2-r10-006-carrello-pagato.test.ts",
+        "comando": "node_modules/.bin/vitest run tests/unit/riparazione-onda2-r10-006-carrello-pagato.test.ts",
+        "esito": "7 verdi"
+      },
+      {
+        "file": "tests/unit/onda3-r19-008-la-riga-tolta-non-torna-dall-altro-dispositivo.test.ts",
+        "comando": "node_modules/.bin/vitest run tests/unit/onda3-r19-008-la-riga-tolta-non-torna-dall-altro-dispositivo.test.ts tests/unit/riparazione-r17-carrello-fra-dispositivi.test.ts",
+        "esito": "15 verdi (2 file)"
+      },
+      {
+        "file": "tests/unit/riparazione-r28-reso-di-una-riga.test.tsx",
+        "comando": "node_modules/.bin/vitest run tests/unit/riparazione-r28-reso-di-una-riga.test.tsx",
+        "esito": "2 verdi"
+      },
+      {
+        "file": "tests/unit/onda3-r19-006-lo-stesso-carrello-con-un-altra-fascia.test.ts",
+        "comando": "node_modules/.bin/vitest run tests/unit/onda3-r19-006-lo-stesso-carrello-con-un-altra-fascia.test.ts",
+        "esito": "8 verdi"
+      },
+      {
+        "file": "tests/unit/onda3-r18-004-un-altro-reso-una-regola-sola.test.ts",
+        "comando": "npx vitest run tests/unit/onda3-r18-004-un-altro-reso-una-regola-sola.test.ts",
+        "esito": "8 verdi"
+      },
+      {
+        "file": "tests/unit/onda3-r18-005-cliente-assente-merce-in-vendita-al-rientro.test.ts",
+        "comando": "npx vitest run tests/unit/onda3-r18-005-cliente-assente-merce-in-vendita-al-rientro.test.ts",
+        "esito": "10 verdi"
+      },
+      {
+        "file": "tests/unit/riparazione-r21-segnalazioni-email.test.ts",
+        "comando": "npx vitest run tests/unit/riparazione-r21-segnalazioni-email.test.ts",
+        "esito": "3 verdi"
+      },
+      {
+        "file": "tests/unit/onda3-r09-002-tempo-della-lettura-multipla.test.ts",
+        "comando": "npx vitest run tests/unit/onda3-r09-002-tempo-della-lettura-multipla.test.ts",
+        "esito": "2 verdi"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "database vero (negozi con 7 giorni vuoti, schema PostgREST)",
+        "perche": "vietato in questo giro"
+      },
+      {
+        "cosa": "npm audit",
+        "perche": "richiede la rete verso il registro npm, vietata"
+      },
+      {
+        "cosa": "app/api/orders/cod/route.ts per intero",
+        "perche": "controllati solo per grep zona e codici sconto; la logica è la stessa della carta"
+      },
+      {
+        "cosa": "Cruscotto Vercel (Web Analytics, variabili Preview)",
+        "perche": "Strumenti Vercel vietati in questo compito"
+      },
+      {
+        "cosa": "Righe di produzione (profiles, products, notifications)",
+        "perche": "Database vero vietato"
+      },
+      {
+        "cosa": "Misura in browser di striscia e banner cookie al 200%",
+        "perche": "Niente server né browser: solo comandi mirati"
+      },
+      {
+        "cosa": "Variabili NEXT_PUBLIC_TITOLARE_* di produzione",
+        "perche": "Configurazione Vercel, non nel codice"
+      },
+      {
+        "cosa": "build del sito e HTML vero delle pagine",
+        "perche": "prova pesante vietata; .next assente: il precarico del corsivo di Inter è dedotto dal codice di next/font"
+      },
+      {
+        "cosa": "prove vitest sui rimborsi, sul freno della veloce e sul giro dopo un annullo",
+        "perche": "bastava la lettura per dire se il difetto c'è; nessuna prova esistente copre i casi dei titoli"
+      },
+      {
+        "cosa": "comportamento di Stripe con source_transaction quando i bonifici superano il resto dell'addebito",
+        "perche": "dipende dal servizio esterno, non dal codice"
+      },
+      {
+        "cosa": "pagine «use client» oltre le cinque citate",
+        "perche": "contate con find/grep, non lette una per una"
+      },
+      {
+        "cosa": "Stato reale in produzione (conti Stripe collegati chiusi o no, righe di email_queue, profili KYC)",
+        "perche": "divieto di usare database veri e Stripe: verifica solo dal codice"
+      },
+      {
+        "cosa": "Impostazioni di fatturazione nel pannello Stripe e fatture emesse fuori dal sito",
+        "perche": "configurazione di produzione, non nel codice"
+      },
+      {
+        "cosa": "Prove automatiche (vitest) dei moduli toccati",
+        "perche": "bastava la lettura del codice per rispondere sui titoli; prove non lanciate"
+      },
+      {
+        "cosa": "Orfani di loyalty_transactions e stato NOT VALID dei vincoli in produzione (voce migrazione 424)",
+        "perche": "Serve il database vero, vietato: dal codice si vede solo la metà sul rilancio."
+      },
+      {
+        "cosa": "Prove SQL sulle regole degli amministratori (harness Postgres locale)",
+        "perche": "Le definizioni ultime si leggono già dalle migrazioni; nessuna le riscrive dopo."
+      },
+      {
+        "cosa": "Seconda copia del carrello sul dispositivo che paga quando cambia il carrello mentre è su Stripe",
+        "perche": "Caso fuori dal titolo; le prove esistenti coprono il pagato e la riga tolta."
+      },
+      {
+        "cosa": "Stato del database, delle variabili Vercel e di Supabase Auth in produzione",
+        "perche": "Strumenti del database, di Vercel e di Stripe vietati: le voci di configurazione restano non_verificabile."
+      },
+      {
+        "cosa": "Comportamento reale su Vercel del rinnovo di sessione tardivo",
+        "perche": "Nessuna prova a runtime: solo lettura del codice."
+      },
+      {
+        "cosa": "Prove SQL sul Postgres locale",
+        "perche": "Non necessarie: le voci si decidono dal testo delle migrazioni."
+      },
+      {
+        "cosa": "Comportamento reale in produzione (cron attivi, chiavi VAPID, GA4/PostHog, Vercel)",
+        "perche": "Fuori mandato: solo codice al commit bcd636be, nessun accesso a servizi veri."
+      },
+      {
+        "cosa": "Dati reali della rubrica indirizzi (quanti hanno ancora coordinate vecchie)",
+        "perche": "Database vero vietato."
+      },
+      {
+        "cosa": "lib/push/subito.ts e lib/stripe/payout.ts per intero",
+        "perche": "Bastava sapere che nessuna rotta chiama la push subito e dove restano le faccine."
+      },
+      {
+        "cosa": "Misure reali nel browser (HTML servito, LCP, spostamento in pixel della riga «Cambia account»)",
+        "perche": "Niente sito acceso né browser: solo lettura del codice."
+      },
+      {
+        "cosa": "Approvazione di Nicola della frase «entro un mese»",
+        "perche": "Decisione umana: cercata solo in registro-fatti.json e DECISIONI.md."
+      },
+      {
+        "cosa": "Stato del database di produzione (colonne di profiles, avvisi già presenti in notifications)",
+        "perche": "Divieto di usare il database vero."
+      }
+    ]
+  },
+  "difetti": [],
+  "scartati": [],
+  "regressioni": [],
+  "ricontrolli": [
+    {
+      "chiave": "architettura|la regola che vieta i tipi «qualunque» non è accesa: 46 sono passati, e 40 permessi di saltare il controllo non saltano niente",
+      "esito": "non_piu_vero",
+      "prova": "printf 'export const x: any = 1;\\n' | eslint --stdin --stdin-filename lib/prova.ts ; poi lo stesso con un permesso inutile; vitest run tests/unit/riparazione-r05-regola-tipi-qualunque.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "La regola è accesa: .eslintrc.json:54 «no-explicit-any: error»; l'any dà errore (uscita 1), il permesso che non salta niente dà avviso (reportUnusedDisableDirectives). Prova r05: 4 verdi.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null
+    },
+    {
+      "chiave": "ai-endpoints|un solo venditore può bruciare da solo il budget ai giornaliero di tutto il sito e lasciare gli altri negozi a «riprova domani»",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'AI_GLOBAL_DAILY_BUDGET_EUR' lib/ai/run.ts ; grep -rn -i 'tetto.?per.?(negozio|venditore|utente)' lib app",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "run.ts:267 controllaTettoSpesaAi legge solo il tetto globale; nessun tetto per venditore. import-fetch e vision non hanno l'interruttore AI_NEGOZI_ACCESA, solo limiti per rotta e utente.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "api-backend|il cron degli ordini scaduti ricopia la logica di annullo invece di usare annullaerimborsa",
+      "esito": "ancora_vero",
+      "prova": "grep -c 'annullaERimborsa(' app/api/cron/expire-stale-orders/route.ts ; grep -n 'restore_stock_for_order\\|refundOrder' app/api/cron/expire-stale-orders/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 chiamate ad annullaERimborsa; il cron fa da sé passaggio a CANCELED (righe ~279-300), refundOrder (~333) e restore_stock_for_order (~446).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Ora riusa dagli annulli solo gli avvisi e la restituzione di codice e credito; il cuore dell'annullo resta ricopiato.",
+      "falla": false
+    },
+    {
+      "chiave": "api-backend|la ricerca degli indirizzi chiama il servizio pubblico delle mappe più volte al secondo, senza un freno per tutto il sito",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'rateLimitAsync' app/api/geocode/route.ts ; grep -n 'fetch(' lib/geocodifica.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Unico freno geocode:${ip} 30 al minuto (route.ts:27); lib/geocodifica.ts:183 chiama Nominatim diretto, senza freno globale, e una ricerca può farne due (vicino e lontano).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "api-backend|se il cliente ritira il reso mentre il negozio lo approva con rimborso, il reso resta annullato coi soldi gia' usciti",
+      "esito": "non_piu_vero",
+      "prova": "grep -n \"ret.status === 'APPROVED' && Number(ret.refund_amount_cents\" 'app/api/returns/[id]/avanza/route.ts' ; vitest run tests/unit/onda3-r03-012-il-reso-approvato-col-rimborso-non-si-ritira.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "avanza/route.ts:248 il ritiro da APPROVED con rimborso in volo risponde 409; da REQUESTED la scrittura .eq('status','REQUESTED') perde contro decide. decide controlla le 0 righe e avvisa. Prova: 3 verdi.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null
+    },
+    {
+      "chiave": "architettura|audit_logs, il registro delle azioni amministrative, diventa il lucchetto delle email, scritto fuori da lib/audit.ts e dal catalogo",
+      "esito": "ancora_vero",
+      "prova": "grep -n \"REGISTRO_INVII = 'audit_logs'\" lib/privacy/avvisi-a-chi-aspetta.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 382: REGISTRO_INVII = 'audit_logs', inserimenti diretti (righe ~438-521) fuori da lib/audit.ts con azioni privacy.avviso_cancellazione.* scritte lì.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "architettura|col codice, sotto 30 € a negozio la piattaforma resta a zero e paga di tasca la commissione stripe di ogni addebito",
+      "esito": "ancora_vero",
+      "prova": "sed -n 229,250p lib/ordini/prezzi.ts ; grep -n 'CODICI_SCONTO_IN_CASSA' lib/funzioni-al-lancio.ts",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "consegnaDaPagareCents regala la base fino a commissione+spedizione: a 20 € il cliente paga 1 €, piattaforma 2+1-3 = 0 e la commissione Stripe resta sua (computeOrderSplit non la passa al negozio).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Oggi dormiente: CODICI_SCONTO_IN_CASSA=false (lib/funzioni-al-lancio.ts:118), le rotte rifiutano i codici; torna appena si riaccendono.",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|con un indirizzo senza coordinate il confine dei 5 km non si controlla, e la veloce 30-60 min si vende a qualunque distanza",
+      "esito": "ancora_vero",
+      "prova": "sed -n 55,60p lib/ordini/zona-di-consegna.ts",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "riga 58: senza una delle 4 coordinate fuoriZonaDiConsegna risponde false; cassa carta e contanti lasciano passare (anche la veloce) e avvisano solo l'amministrazione (nonMisurati).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "architettura|da controllare sui dati: un negozio che oggi ha salvato 7 giorni vuoti diventa chiuso sempre appena esce la modifica",
+      "esito": "non_verificabile",
+      "prova": "TZ=Europe/Rome node scratch/orari.cjs (jiti su lib/store-hours.ts): orariImpostati con 7 liste vuote",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Il meccanismo c'è: 7 giorni vuoti valgono come orari impostati e negozioPuoServire risponde false (chiuso sempre).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Quanti negozi hanno oggi 7 giorni vuoti si vede solo nel database vero, vietato in questo giro.",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|il codice «spedizione gratuita» sotto 30 € a negozio fa pagare parte della consegna (1 € su 20 €): il nome promette gratis",
+      "esito": "ancora_vero",
+      "prova": "sed -n 241,250p lib/ordini/prezzi.ts ; grep -n 'Spedizione gratuita' app/admin/coupons/page.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "Sotto 30 € la consegna resta in parte da pagare (1 € su 20 €); l'opzione si chiama ancora «Spedizione gratuita» (coupons/page.tsx:193), con solo un avviso all'amministratore (195-199).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Oggi dormiente: CODICI_SCONTO_IN_CASSA=false, nessun codice passa in cassa; la regola e il nome restano.",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|il codice pgrst204 su una colonna della 124 ora fa scattare il ripiego per tutti: con la cache dello schema di postgrest vecchia, la scrittura salta gross_total_cents anche a migrazione applicata",
+      "esito": "ancora_vero",
+      "prova": "sed -n 136,180p lib/db/migrazione-124.ts",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "eSchemaIndietro: PGRST204 che nomina una colonna della 124 fa ancora scattare il ripiego (riga 144) e conRipiegoSchema scrive senza quei campi (riga 179).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Ora il caso scrive un errore con la diagnosi e il rimedio (righe 168-175), ma la scrittura salta lo stesso gross_total_cents.",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|il finto clienteavvisi è riscritto in quattro posti e la prova da 1033 righe mescola rotte, notte e una scansione del sorgente",
+      "esito": "cambiato",
+      "prova": "grep -n 'fintoGiroNotturno' tests/unit/chi-vuole-cancellarsi-*.test.ts tests/unit/la-spiegazione-*.test.ts tests/unit/chi-aspetta-*.test.ts ; wc -l tests/unit/chi-vuole-cancellarsi-*.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Il finto è uno solo (tests/unit/aiuti/finto-giro-notturno.ts) e i tre file lo importano; la scansione del sorgente è uscita (riga 498). Resta una prova da 946 righe con rotte e giro notturno insieme.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Metà del difetto è chiusa (finto unico, scansione spostata); resta il file grande che mescola rotte e notte.",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|la cassa accetta un ordine che il negozio deve accettare entro lo stesso minuto",
+      "esito": "ancora_vero",
+      "prova": "TZ=Europe/Rome node scratch/orari.cjs: negozioPuoServire(9-13/16:30-19:30, 'Oggi · 13:00–16:30', lun 12:45) ed entroQuandoAccettare",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Alle 12:45 la cassa accetta (true), alle 12:46 no; la scadenza per accettare è 12:45:59: il negozio ha meno di un minuto.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "architettura|le falle note nelle librerie sono passate da 3 a 15, ma oggi nessuna colpisce il sito in produzione",
+      "esito": "non_verificabile",
+      "prova": "node -e (versioni dal package-lock.json)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Versioni cambiate: next 15.5.29, sharp 0.35.5, dompurify 3.4.17, qs 6.17.1, fflate 0.4.9; tailwindcss 3.4.19 uguale.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il numero di falle note lo dà solo npm audit con la rete, vietata qui: non si può dire se oggi sono 15, di più o di meno.",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|per le fasce di domani non conta il ritiro di oggi: lunedì alle 17 «domani · 7:30–9:00» non si offre",
+      "esito": "ancora_vero",
+      "prova": "TZ=Europe/Rome node scratch/orari.cjs: negozioPuoServire(9-13/16:30-19:30, 'Domani · 7:30–9:00', lun 17:00)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Risponde false (non si offre) anche col negozio aperto fino alle 19:30; store-hours.ts ~245 ramo domani guarda solo gli orari di domani (scelta prudente in attesa di Nicola).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "architettura|se manca la posizione del negozio o dell'indirizzo, il confine dei 10 km non scatta: l'ordine passa a qualunque distanza",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'if (!storeLat || !storeLng || !deliveryLat || !deliveryLng) return false' marketplace/lib/ordini/zona-di-consegna.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 58: senza una coordinata la risposta è ancora «dentro zona»; le rotte contanti (route.ts:1325) e carta (route.ts:737) lasciano passare l'ordine",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il confine oggi è 5 km, non 10; in più gli amministratori ricevono una campanella per misurare a mano (nonMisurati), ma l'ordine passa lo stesso.",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|senza la casella vera, l'unico recapito del titolare nell'informativa e nella cookie policy è il modulo web",
+      "esito": "cambiato",
+      "prova": "grep -n 'export function altriCanaliDelTitolare\\|pec: casellaVera' marketplace/lib/legal/titolare.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "righe 236 e 356: informativa e cookie policy mostrano PEC e posta alla sede se configurate (app/privacy/page.tsx:426, app/cookies/page.tsx:197); senza casella, PEC e sede resta solo il modulo",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Dal 28/11 (R02-005) un secondo canale compare se ci sono PEC o sede; le variabili di produzione non si leggono dal codice.",
+      "falla": false
+    },
+    {
+      "chiave": "coerenza-brand|la scala tipografica è aggirata 330 volte con misure a mano",
+      "esito": "cambiato",
+      "prova": "cd marketplace && grep -rEo 'text-\\[[0-9.]+px\\]' app components --include=*.tsx --include=*.ts | wc -l",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "199 occorrenze oggi (erano 330); i file citati (SellerShell, rider/earnings, search, AdminSidebar) ne hanno 0, le più numerose ora in app/rider/page.tsx (19)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il difetto resta ma più piccolo e spostato su altre pagine.",
+      "falla": false
+    },
+    {
+      "chiave": "dati-analytics|le statistiche di visita di vercel non sono attive, e quindi nessuno sa quanta gente entra",
+      "esito": "ancora_vero",
+      "prova": "grep -rn '@vercel/analytics\\|<Analytics' marketplace/app marketplace/package.json | wc -l",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0: nessun pacchetto né componente Vercel Analytics nel codice, quindi le statistiche Vercel non possono raccogliere visite",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il cruscotto Vercel non è guardato (vietato); nel codice c'è solo GoogleAnalytics (app/layout.tsx:325), acceso o no secondo la configurazione.",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|le anteprime delle modifiche mostrano un sito senza database: nicola non può vedere una modifica prima di unirla",
+      "esito": "non_verificabile",
+      "prova": "Variabili d'ambiente Preview del progetto su Vercel",
+      "prova_tipo": "umano",
+      "prova_eseguita": false,
+      "esito_prova": "Serve il cruscotto Vercel, vietato in questo compito",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "È configurazione che vive solo su Vercel, non nel codice.",
+      "falla": false
+    },
+    {
+      "chiave": "flussi-conversione|nel pannello del negozio non c'è un posto dove vedere e approvare le anteprime",
+      "esito": "cambiato",
+      "prova": "grep -rn 'da_approvare' marketplace/app/seller marketplace/components/seller marketplace/app/api",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "solo PianoEditorialeConsegnato.tsx:125 mostra l'etichetta «Da approvare» in /seller/servizi/<slug> (menu Servizi); nessun pulsante né rotta per approvare",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Ora il negozio vede il lavoro consegnato con lo stato «Da approvare», ma non può approvarlo.",
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|i negozi già salvati a roma restano a roma finché non riaprono il profilo",
+      "esito": "ancora_vero",
+      "prova": "grep -rn '41\\.9028' marketplace/app marketplace/components marketplace/lib marketplace/migrations",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "solo components/StoreLocationPicker.tsx:19: Roma si riconosce solo aprendo il selettore; nessuna migrazione ripulisce le righe (la 999q guarda solo i cambi nuovi)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Quanti negozi siano ancora a Roma in produzione non si legge (database vietato).",
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|la pagina clienti del negozio mostra solo i nomi, senza contatti né esportazione, e consiglia offerte che non si possono mandare",
+      "esito": "cambiato",
+      "prova": "grep -n -i 'offert' marketplace/app/seller/customers/page.tsx; grep -c -i 'email\\|csv\\|esporta\\|download' marketplace/app/seller/customers/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«offert» solo nel commento 222-226 (riquadro offerte tolto); 0 per contatti o esportazione: la pagina mostra ancora solo nome, ordini, spesa",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il consiglio di mandare offerte non c'è più; restano solo i nomi, senza contatti né esportazione.",
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|le pagine di prodotti, negozi e categorie che non esistono rispondono «tutto ok» invece di «non trovato»",
+      "esito": "ancora_vero",
+      "prova": "ls marketplace/app/loading.tsx && grep -n \"oggi app/loading.tsx c'è ancora\" 'marketplace/app/product/[id]/layout.tsx'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "app/loading.tsx esiste; product/[id]/layout.tsx:193 ammette che la risposta parte con 200 e notFound() arriva in streaming (stesso commento in category/[slug]/layout.tsx:110)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "layout-responsive|a 1024 px col testo al 200% le pagine pubbliche scorrono di lato per la fascia animata in alto, non per il piede",
+      "esito": "ancora_vero",
+      "prova": "components/PromoTicker.tsx:107-120",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "striscia dentro min-w-0 overflow-hidden dal 12/11; la misura che ha visto il difetto è successiva e il file non ha cambi di impaginazione dopo",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Dal solo codice sembra contenuta: per chiuderla serve una misura in un browser.",
+      "falla": false
+    },
+    {
+      "chiave": "layout-responsive|col testo al 200% a 280 px il banner dei cookie esce dal suo riquadro",
+      "esito": "ancora_vero",
+      "prova": "grep -c 'break-words\\|min-w-0' marketplace/components/CookieBanner.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0: stesse classi di prima (p-3 sm:p-4 fuori, p-5 dentro, righe 137 e 139), niente a capo forzato",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "microcopy|la descrizione del negozio vero comincia a metà frase e promette pane e miele che online non vende",
+      "esito": "non_verificabile",
+      "prova": "profiles.store_description e products.category_id in produzione",
+      "prova_tipo": "umano",
+      "prova_eseguita": false,
+      "esito_prova": "Il dato vive solo nel database di produzione, lettura vietata; nessuna migrazione nel codice lo corregge",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Serve una lettura del database vero.",
+      "falla": false
+    },
+    {
+      "chiave": "microcopy|la riga dice «il tempo per accettarlo è finito, si sta annullando» mentre l'ordine si può ancora accettare",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'Il tempo per accettarlo è finito' marketplace/lib/ordini/scadenza-accettazione.ts; grep -n \"passaggioLecito(order.delivery_status, 'ACCEPTED'\" 'marketplace/app/seller/orders/[id]/page.tsx'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 304: la frase esce appena passa la scadenza; riga 563: il pulsante Accetta dipende solo dallo stato NEW, che resta finché il giro non annulla",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "microcopy|le notifiche di benvenuto già consegnate promettono ancora 5 euro sopra 10 euro di spesa",
+      "esito": "non_verificabile",
+      "prova": "grep -n \"WHERE title = 'Benvenuto su MyCity! Hai €5 di sconto'\" marketplace/migrations/215_minori_s04_database.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 210: la migrazione 215 riscrive le notifiche vecchie senza la promessa; se è applicata in produzione non si vede dal codice",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La correzione c'è nel codice; lo stato delle righe in produzione non è leggibile.",
+      "falla": false
+    },
+    {
+      "chiave": "microcopy|nella campanella metà degli avvisi comincia con una faccina e metà no",
+      "esito": "cambiato",
+      "prova": "cd marketplace && npx vitest run tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "4 verdi, ma la prova esclude 3 file con faccina: returns/create/route.ts:335 «↩️», webhook/fascia-al-pagamento.ts:173 «💶», webhook/ordini.ts:317 «⚠️»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Gli avvisi citati (086, cron, email) ora sono senza faccina; restano 3 titoli con la faccina, quindi l'incoerenza c'è ancora ma è piccola.",
+      "falla": false
+    },
+    {
+      "chiave": "microcopy|ora dell'una scritta male: «entro le 1:15», «alle 1:15» invece di «entro l'1:15», «all'1:15»",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'return `le ${ora}\\|entro le ${oraDaParete' marketplace/lib/ordini/scadenza-accettazione.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Righe 267, 268, 270, 312: l'articolo è sempre «le» davanti all'ora; nessun caso per l'una (oraDaParete riga 251 dà «1:15»). Il «.replace(/^le /,'')» poi dà «alle 1:15».",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|«cliente assente» annulla e rimborsa con un tocco, senza traccia delle telefonate; il controllo dello stato vive solo nella rotta",
+      "esito": "cambiato",
+      "prova": "grep -n \"eq('delivery_status', statoLetto)\" marketplace/lib/ordini/annulla.ts; grep -n 'I tentativi restano NON registrati' marketplace/lib/legal/promessa-cliente-assente.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "annulla.ts riga 462 (e 583): la scrittura ora è condizionata sullo stato letto. promessa-cliente-assente.ts riga 260: i tentativi di telefonata restano non registrati.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il controllo dello stato ora sta anche nella scrittura (eq sullo stato letto); resta vero che un tocco (con un confirm) annulla e rimborsa senza nessuna traccia delle telefonate.",
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|col codice e il tetto la piattaforma paga di tasca sua una parte dei bonifici, e nessuna prova guarda i bonifici dopo un annullo",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'La parte che non ci sta resta alla piattaforma' marketplace/lib/ordini/prezzi.ts; grep -l consegnaDopoLAnnullo marketplace/tests/unit/*.ts | xargs grep -l 'couponSpedizioneGratis: true' | xargs grep -l 'computeOrderSplit('",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "prezzi.ts riga 497: il tetto lascia la differenza alla piattaforma e il fattorino prende il compenso pieno. Nessuna prova unisce codice+annullo+conto dei bonifici (solo minori-s01-prezzi, che non annulla).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
+      "esito": "ancora_vero",
+      "prova": "grep -c \"veloceSiPuo\\|contaFattoriniOnline\" marketplace/lib/stripe/webhook/ordini.ts marketplace/lib/stripe/webhook/fascia-al-pagamento.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 e 0: il webhook rifà solo la regola della fascia (motivoFasciaRifiutata, ordini.ts 175-185), non fattorini online né finestra 8-21; veloceSiPuo resta solo nelle rotte.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|l'euro torna sul credito prima della scrittura della fascia: se il negozio accetta in quell'istante, un annullo dopo rende 1 € in più",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'rendiSulCredito(admin, c, dalCredito)\\|conRipiegoSchema<Risposta>(' marketplace/lib/ordini/veloce-non-confermata.ts; grep -n 'const walletCents' marketplace/lib/ordini/annulla.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Riga 786 rende il credito prima della scrittura (809); con zero righe al primo ordine si risponde «accettato» (894) senza abbassare wallet_applied_cents; annulla.ts 240 rende poi tutto wallet_applied_cents.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|le due rotte accettano ancora le sei fasce di prima che nicola ha tolto",
+      "esito": "ancora_vero",
+      "prova": "grep -n '...FASCE_DI_PRIMA.map' marketplace/lib/fasce-orarie.ts; grep -n campoFasciaConsegna marketplace/app/api/orders/cod/route.ts marketplace/app/api/stripe/checkout/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "fasce-orarie.ts riga 95: le sei fasce di prima sono in FASCE_AMMESSE; le due rotte (cod riga 114, checkout riga 120) usano campoFasciaConsegna che controlla quell'elenco.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|nei resi parziali il negozio restituisce meno di quanto ha incassato su quel prodotto: la differenza la paga mycity",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'safeAmountCents \\* sellerNet) / grossCents' marketplace/lib/stripe/payout.ts; grep -c quotaNegozioCents marketplace/app/api/returns/[id]/avanza/route.ts marketplace/app/api/returns/[id]/decide/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "payout.ts riga 3220 (righe spostate): la quota tolta al negozio è rimborso×netto/lordo, e il lordo contiene la consegna; le rotte dei resi non passano quotaNegozioCents (0 e 0).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'total_price: Math.max(0, centesimi(r.total_price) + riga.deltaCents)' marketplace/lib/ordini/annulla.ts; grep -n 'const walletCents' marketplace/lib/ordini/annulla.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Riga 1320: verso() ferma il totale a zero con max(0,…) mentre il lordo scende di tutto il delta; riga 240: il credito torna intero (wallet_applied_cents), senza togliere la parte ceduta.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|rimborso parziale con la carta prima dei bonifici: a negozio e fattorino va più di quanto resta del pagamento, su ogni spesa fino a 30 € col codice «spedizione gratuita»",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'if (isFull) {\\|const feeCents = order.rider_fee_cents' marketplace/lib/stripe/payout.ts; grep -n 'source_transaction' marketplace/lib/stripe/payout.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Il compenso del fattorino si riprende solo col rimborso pieno (riga 3402) e si versa sempre intero (803); la quota del negozio scende in proporzione al lordo (3220); i bonifici escono dallo stesso addebito (443, 1059).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|se il cliente viene rimborsato dopo la consegna, al fattorino si riprendono i 3 euro senza dirglielo, e la sua pagina guadagni li mostra ancora «in arrivo»",
+      "esito": "ancora_vero",
+      "prova": "grep -c REVERSED marketplace/lib/guadagni/fattorino.ts; grep -n \"inArrivo += compenso\" marketplace/lib/guadagni/fattorino.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 occorrenze di REVERSED: riga 74 conta in «in arrivo» ogni consegna con carta non TRANSFERRED, quindi anche quelle stornate; reverseRiderTransfer (payout.ts 1437-1488) non avvisa il fattorino.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'const consegnaAnnullato = Math.max(0' marketplace/lib/ordini/prezzi.ts; grep -n 'total_price: Math.max(0, centesimi(r.total_price)' marketplace/lib/ordini/annulla.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "prezzi.ts riga 514 e annulla.ts riga 1320: totale e consegna dell'annullato si fermano a zero, il lordo scende di tutto; la parte che non entra non viene tolta altrove.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|se il negozio conferma mentre parte il rimborso, mycity perde 1 € a ogni corsa (scelta dichiarata, avviso agli admin)",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'Veloce confermata dopo il rimborso dell' marketplace/lib/ordini/veloce-non-confermata.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Riga 887: il ramo esiste ancora; il rimborso (⑥, da riga 673) parte prima della scrittura condizionata della fascia (809), e se il negozio conferma la veloce resta con l'euro già reso.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "performance|le pagine di prodotto, negozio e categoria non usano la cache che dichiarano, e rileggono due volte la stessa riga a ogni visita",
+      "esito": "non_piu_vero",
+      "prova": "grep -n 'export const revalidate' marketplace/app/product/[id]/layout.tsx marketplace/app/store/[id]/layout.tsx marketplace/app/category/[slug]/layout.tsx; grep -n 'perRichiesta' marketplace/lib/queries/precarico.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Tutte dichiarano revalidate = 0 (nessuna cache promessa); precaricaProdotto (precarico.ts 125) e leggiPerMetadati usano cache() di React: una lettura per richiesta.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null
+    },
+    {
+      "chiave": "performance|ogni pagina scarica due caratteri in corsivo che quasi nessuna pagina usa",
+      "esito": "cambiato",
+      "prova": "grep -n 'preload' marketplace/app/layout.tsx; grep -n 'preload = true' marketplace/node_modules/next/dist/compiled/@next/font/dist/local/validate-local-font-function-call.js",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "layout.tsx riga 84: preload: false solo su Fraunces; Inter (righe 56-64) non lo dice, e per next/font/local il valore di partenza è preload = true per ogni file, corsivo compreso.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Fraunces corsivo non si precarica più; resta precaricato su ogni pagina il corsivo di Inter. Non verificato su una build vera (.next assente).",
+      "falla": false
+    },
+    {
+      "chiave": "performance|quasi tutte le pagine del sito nascono vuote e le riempie il browser con chiamate al database, non solo la home e la scheda prodotto",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && find app -name page.tsx | wc -l; find app -name page.tsx -exec grep -l \"^['\\\"]use client['\\\"]\" {} + | wc -l",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "138 pagine, 115 con «use client» (23 lato server). Le cinque vicine ai soldi citate (orders, orders/[id], seller/orders, seller/dashboard, admin/orders) sono ancora tutte «use client».",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|chi cancella l'account da negozio o da fattorino lascia aperto il suo conto stripe collegato, e noi perdiamo il codice per chiuderlo",
+      "esito": "cambiato",
+      "prova": "grep -n \"AZIONE_CONTO_STRIPE_DA_CHIUDERE,\\|title: 'Conto Stripe collegato da chiudere'\" marketplace/lib/account/cancellazione.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "righe 1169 e 1204: il codice acct_ si annota nel registro azioni (esente dalla potatura) e si avvisano gli admin; il conto però resta aperto, da chiudere a mano.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il codice non si perde più (registro azioni + avviso agli amministratori); resta vero che il conto Stripe non si chiude da solo.",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|chi cancella l'account perde il credito mycity senza avviso, anche quando quel credito è il rimborso di un reso o un buono regalo pagato",
+      "esito": "ancora_vero",
+      "prova": "grep -c -i 'wallet\\|credito' marketplace/lib/account/cancellazione.ts marketplace/app/api/account/delete/route.ts; grep -c credito marketplace/app/profile/settings/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "cancellazione.ts: 2 (solo buoni regalo del destinatario), delete/route.ts: 0, settings: 0. Nessun controllo del saldo e l'avviso (righe ~944-955) non nomina il credito; wallet_ledger resta ON DELETE CASCADE.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|il §4 dei termini dice che la consegna si rifà «come se avessi ordinato solo dai rimasti», ma col codice e il tetto non è così",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'come se avessi ordinato solo da loro' marketplace/lib/legal/promessa-cliente-assente.ts; grep -n 'let oltreIlTetto' marketplace/lib/ordini/prezzi.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 177: i Termini (generati da paragrafoDelRifiuto) promettono ancora «come se avessi ordinato solo da loro»; riga 501: il tetto in consegnaDopoLAnnullo c'è ancora.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|il lotto riaccende una rotta che alla base era morta: il fattorino vede «kyc inviato, verifica in corso», ma nessuna parte del sistema chiude mai quello stato. i difetti qui sotto erano dormienti e ora si possono raggiungere",
+      "esito": "non_piu_vero",
+      "prova": "grep -n 'kyc_provider_status: esito' 'marketplace/app/api/admin/users/[id]/moderate/route.ts'; grep -n \"in('role', \\['seller', 'rider'\\])\" marketplace/app/api/cron/operational-alerts/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 195: Approva/Rifiuta chiude la verifica manuale PENDING (APPROVED/REJECTED); riga 270: il sorvegliante delle 48 ore guarda anche i fattorini.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "In produzione il fornitore è la revisione manuale (lib/kyc/providers.ts:326); resta aperta solo una verifica Onfido, che al lancio non è accesa."
+    },
+    {
+      "chiave": "privacy-legale|il negozio accetta i termini con una sola spunta: foro di piacenza, limiti di responsabilità e sospensione non sono approvati per iscritto, quindi contro di lui non valgono",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'acceptTos\\|acceptPrivacy' marketplace/components/SellerApplicationForm.tsx; grep -rn 1341 marketplace/app marketplace/components | wc -l",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "righe 69-70: solo le spunte generiche Termini e Privacy; 0 riferimenti a una approvazione specifica (art. 1341 c.c.); §13, §14 e §17 (Foro di Piacenza) sono ancora nei Termini.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|il negozio può mettere qualunque «prezzo pieno» barrato e il sito scrive «risparmi x €», senza guardare il prezzo più basso degli ultimi 30 giorni",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'Risparmi {formatPrice(compareAtNum - prezzoPieno)}' 'marketplace/app/product/[id]/page.tsx'; grep -c -i '30\\|giorni\\|storico' marketplace/lib/sconto-mostrato.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 1086: «Risparmi» calcolato sul barrato scritto dal negozio; sconto-mostrato.ts: 0 righe su 30 giorni o storico prezzi. Il campo «Prezzo pieno (barrato)» resta libero nel modulo.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|il sito suggerisce di cercare il vino ma non controlla mai i 18 anni: non lo chiede all'iscrizione, non lo segnala sul prodotto e non lo fa verificare alla consegna",
+      "esito": "cambiato",
+      "prova": "grep -n 'Tolto «Vino dei Colli»' marketplace/components/SearchBar.tsx; grep -c -i alcol marketplace/lib/ai/moderation.ts marketplace/app/sign-up/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 21: il suggerimento «Vino dei Colli» è stato tolto; moderation.ts e sign-up: 0 righe sull'alcol. Nessun controllo dei 18 anni su prodotto, iscrizione o consegna.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il sito non suggerisce più il vino, ma un alcolico si può ancora mettere in vendita e comprare senza alcun controllo dell'età.",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|l'email di conferma d'ordine non è una conferma di contratto: niente prodotti, niente venditore, niente diritto di recesso",
+      "esito": "ancora_vero",
+      "prova": "grep -c -i recesso marketplace/lib/email/templates.ts; sed -n 144,190p marketplace/lib/email/templates.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 template con «recesso»; orderConfirmedBuyerTemplate mostra solo nome del negozio, numero, totale, fascia e pagamento: niente elenco prodotti, niente dati legali del venditore.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|l'informativa non dice ai venditori che dati fiscali e incassi vanno comunicati all'agenzia delle entrate (dac7)",
+      "esito": "ancora_vero",
+      "prova": "grep -c -i 'dac7\\|agenzia delle entrate' marketplace/app/privacy/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0: l'informativa non dice che dati fiscali e incassi dei venditori vanno comunicati all'Agenzia delle Entrate.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|l'informativa non dice quanto teniamo i messaggi dei contatti e della chat, e per l'email con l'iban scrive «finché non la cancelliamo»",
+      "esito": "cambiato",
+      "prova": "grep -n 'finché non la cancelliamo' marketplace/lib/privacy/iban-per-email.ts; grep -n 'Chat col negozio (messaggi\\|MESI_DEI_MESSAGGI_DEI_CONTATTI} mesi' marketplace/app/privacy/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "privacy righe 266 e 273: Contatti (24 mesi) e chat (fino alla cancellazione dell'account) ora hanno il loro tempo; iban-per-email.ts righe 37 e 52: l'email con l'IBAN resta «finché non la cancelliamo».",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Contatti e chat sono stati sistemati; resta senza scadenza l'email con l'IBAN (e la copia dei Contatti nella casella dell'assistenza).",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|la coda delle email non si svuota mai",
+      "esito": "ancora_vero",
+      "prova": "grep -rn -i \"from('email_queue').delete\\|delete from public.email_queue\\|delete from email_queue\" marketplace/lib marketplace/app marketplace/migrations | wc -l",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0: nessuna potatura delle righe spedite di email_queue (user_id, metadata); lib/privacy/potature-ritenzione.ts non la tocca. Le righe spariscono solo con la cancellazione dell'account.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|le copie notturne del database passano da github, che l'informativa non nomina, e non si dice quanto restano",
+      "esito": "ancora_vero",
+      "prova": "grep -c -i github marketplace/app/privacy/page.tsx; grep -n retention-days marketplace/.github/workflows/backup-db.yml",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 menzioni di GitHub nell'informativa (dice solo «backup giornalieri cifrati»); il workflow tiene le copie cifrate fra gli artefatti 30 giorni (righe 298 e 352), durata non scritta.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|falla di sicurezza r320 da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "chiave": "privacy-legale|sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+      "esito": "cambiato",
+      "prova": "grep -n 'R18-016 — Il campo resta facoltativo' marketplace/lib/category-attributes.ts; ls marketplace/lib/products/quantita-netta.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 58: il peso resta facoltativo; il file quantita-netta.ts esiste e la scheda mostra il prezzo al chilo/litro quando il peso è leggibile.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il prezzo al chilo ora compare se il negozio scrive un peso leggibile; ma il peso netto resta facoltativo, quindi senza peso non compare.",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|sulla commissione i termini dicono «10% iva esclusa», il codice trattiene il 10% del prezzo lordo, e né commissione né abbonamento vengono mai fatturati al negozio",
+      "esito": "cambiato",
+      "prova": "grep -n 'IVA_SULLA_COMMISSIONE =' marketplace/app/seller/earnings/commissione.ts; grep -n 'const subtotalCents = Math.max(0, totalCents' marketplace/lib/stripe/client.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 109: i Termini ora dicono «IVA secondo il regime fiscale di MyCity», non più «IVA esclusa»; riga 544: il 10% resta sul lordo IVA compresa; nessuna fattura della commissione o del canone (automatic_tax spento, riga 317).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La contraddizione esplicita «IVA esclusa» è sparita (frase neutra), ma la commissione è ancora sul lordo e né commissione né abbonamento vengono fatturati.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|con una fascia oraria l ordine passa anche senza nessun fattorino approvato: il controllo del fattorino vale solo per la veloce",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'contaFattoriniOnline' marketplace/app/api/orders/cod/route.ts marketplace/app/api/stripe/checkout/route.ts; grep -n 'rider\\|fattorin' marketplace/lib/quando-arriva.ts marketplace/lib/ordini/giri-della-fascia.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "I fattorini si contano solo dentro 'if (consegnaVeloce)' (cod ~1195, carta ~657 e ~493). La fascia passa da motivoFasciaRifiutata + rifiutoPerFasciaPiena, che guardano orari e capienza, mai i fattorini.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|due regole diverse per il tetto del portiere sulla sessione",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'export function tettoPer' marketplace/lib/auth/cookie-di-sessione.ts; grep -n 'tettoPerGetUser' marketplace/middleware.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Convivono tettoPerChiedereChiSei (riga 392: qualunque tessera = 10 s) e tettoPerGetUser (riga 411: 10 s solo se va rinnovata). Il middleware usa la seconda (riga 668); il commento stesso dice che la scelta resta aperta.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|il carrello si riempie di nuovo con la spesa già pagata o già tolta, se si usano due dispositivi o non si torna da stripe",
+      "esito": "non_piu_vero",
+      "prova": "grep -n 'togliIlPagatoDalCarrelloSalvato' marketplace/lib/stripe/webhook/ordini.ts marketplace/app/api/orders/cod/route.ts; npx vitest run tests/unit/riparazione-onda2-r10-006-carrello-pagato.test.ts tests/unit/onda3-r19-008-*.test.ts tests/unit/riparazione-r17-carrello-fra-dispositivi.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Il webhook carta (riga 375) e la rotta contanti (riga 2072) tolgono la merce pagata da user_carts; CartCrossDeviceSync confronta con l'ultimo allineamento e con la base (R17-009, R19-008). Prove: 22 verdi su 22.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null
+    },
+    {
+      "chiave": "qa-flussi|il modulo contatti e la porta cancella account giudicano support_email in due modi",
+      "esito": "ancora_vero",
+      "prova": "sed -n 191,196p marketplace/app/api/contact/route.ts; sed -n 454,468p marketplace/lib/legal/titolare.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "La rotta contatti inoltra se SUPPORT_EMAIL non è vuota (riga 195). ilModuloArrivaSenzaDatabase pretende anche chiave e mittente Resend e una casella sul dominio dei contatti (righe 461-467).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|il reso vale sempre per tutto l'ordine: il cliente non può dire quale articolo, e al negozio si propone di rimborsare tutto e subito",
+      "esito": "non_piu_vero",
+      "prova": "grep -n 'orderItemId: articoloScelto' 'marketplace/app/orders/[id]/return/page.tsx'; grep -n 'importoPropostoDelReso' marketplace/components/seller/ReturnRequestCard.tsx; npx vitest run tests/unit/riparazione-r28-reso-di-una-riga.test.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Il modulo fa scegliere l'articolo con più righe e lo manda (riga 288); la scheda del negozio propone il prezzo dell'articolo, non il totale (righe 117 e 179). Prova: 2 verdi.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null
+    },
+    {
+      "chiave": "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti",
+      "esito": "cambiato",
+      "prova": "grep -n 'rider_is_online' marketplace/migrations/215_minori_s04_database.sql; grep -n -i 'zone' marketplace/migrations/215_minori_s04_database.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Riga 96 e 118: gli avvisi 'in preparazione' e 'pronto' vanno solo ai fattorini con rider_is_online = true; la veloce conta solo quelli online. Righe 77-79: le zone preferite restano fuori dagli avvisi.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "L'interruttore ora conta (migrazione 215 e contaFattoriniOnline); le zone preferite ancora no: ordinano solo la bacheca, gli avvisi arrivano a tutti gli online.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|la funzione che salva prodotto e varianti in una scrittura sola esiste nel database ma non la chiama nessuno, e le prove la impediscono",
+      "esito": "non_piu_vero",
+      "prova": "grep -n \"rpc('salva_prodotto_e_varianti'\" marketplace/app/api/admin/products/route.ts; grep -n 'salva_prodotto_e_varianti' marketplace/tests/unit/aiuti/salva-varianti-finta.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "La rotta prodotti la chiama (righe 217 e 381); l'aiutante finto delle prove la conosce (riga 50) invece di rispondere 'rpc inattesa'.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null
+    },
+    {
+      "chiave": "qa-flussi|la prova rimessa rifiuta un albero con modifiche non salvate, quindi una voce serve_file_altrui (patch senza commit) si controlla solo a mano",
+      "esito": "ancora_vero",
+      "prova": "sed -n 270,280p /home/user/ad-mycity/cervello/prova-rimessa.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Riga 276-279: con git status non vuoto (a parte node_modules) risponde 'il worktree ha modifiche non committate' e si ferma. Nessuna modalità per una patch non committata.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì",
+      "esito": "ancora_vero",
+      "prova": "grep -c -i 'photo\\|foto' marketplace/app/api/disputes/route.ts 'marketplace/app/orders/[id]/dispute/page.tsx' marketplace/app/admin/disputes/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 occorrenze in tutti e tre i file. Lo schema della rotta accetta solo orderId, reason, description (righe 30-33); nessuna migrazione aggiunge una colonna foto a disputes.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|nessun giro notturno di mutazioni sul percorso dei soldi: un controllo nuovo su incasso o bonifico puo' entrare senza una prova che lo tenga",
+      "esito": "ancora_vero",
+      "prova": "ls marketplace/.github/workflows/; grep -rl -i 'stryker\\|mutat' marketplace/.github/workflows marketplace/package.json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Cinque flussi (backup-db, ci, deploy-dopo-ci, deriva-migrazioni-produzione, migrazioni-a-mano); nessuno parla di mutazioni. L'unico cron è la copia del database.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|privacy: una classifica degli inviti mostra dati personali oltre il necessario (inviti spenti al lancio)",
+      "esito": "cambiato",
+      "prova": "grep -n 'split_part' marketplace/migrations/421_il_nome_scritto_alla_registrazione_resta_nel_profilo.sql; grep -n \"referral_leaderboard\" marketplace/migrations/425_i_permessi_del_sito_sono_scritti_nelle_migrazioni.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Riga 76: la classifica dà solo il nome di battesimo (prima il nome intero). Ma la vista dà ancora a ogni utente con accesso user_id, store_name e conteggi dei primi 50 (riga 187), anche con la pagina spenta.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il nome intero è sparito (migrazione 421); resta l'identificativo dell'utente nella risposta, che la pagina usa solo come chiave.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|rilanciando la migrazione 424 la validazione non si riprova, e in produzione due movimenti punti orfani vanno ripuliti prima del validate",
+      "esito": "ancora_vero",
+      "prova": "sed -n 45,58p marketplace/migrations/424_un_reclamo_non_resta_legato_a_un_ordine_che_non_esiste.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Se il vincolo c'è già, la migrazione salta anche il controllo finale; nessuna migrazione successiva lo rilancia.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Gli orfani in produzione non si vedono dal codice: quella metà resta da controllare sul database.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|se il cliente non ha il codice di consegna sotto mano, l'ordine non si chiude più: nessuna alternativa e nessun allarme",
+      "esito": "cambiato",
+      "prova": "grep -n \"PICKED_UP\\|OUT_FOR_DELIVERY\" marketplace/app/api/cron/operational-alerts/route.ts; grep -n 'OUT_FOR_DELIVERY' marketplace/migrations/360_l_amministratore_chiude_la_consegna.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "L'allarme ora c'è: righe 207 e 471 (fermo in consegna >45 min, ritirato >30 min). L'amministratore chiude un contanti in OUT_FOR_DELIVERY (mig. 360). Il codice resta solo nella pagina ordine, in nessun avviso.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessuna alternativa per gli ordini con carta né per quelli chiusi dal fattorino direttamente da «ritirato»: lì resta solo l'annullo.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|stesso carrello entro 12 ore con un'altra fascia o un altro indirizzo: la cassa risponde «fatto» con l'ordine di prima",
+      "esito": "non_piu_vero",
+      "prova": "grep -n 'consegnaCambiata' marketplace/app/api/orders/cod/route.ts; npx vitest run tests/unit/onda3-r19-006-lo-stesso-carrello-con-un-altra-fascia.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Tutti e due i rami 'ripetuto' confrontano fascia e indirizzo (righe 682 e 864) e rispondono 409 invece di 'fatto' (R19-006). Prova: 8 verdi.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null
+    },
+    {
+      "chiave": "rls-database|altre regole degli amministratori leggono profiles coi permessi di chi chiede invece di usare is_admin()",
+      "esito": "ancora_vero",
+      "prova": "for p in rider_sos_admin_all zone_codes_admin_write audit_admin_read contact_admin_read contact_admin_update disputes_party_read disputes_admin_update; do grep -l \"$p\" marketplace/migrations/*.sql; done",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Tutte e sette restano come nate (037, 033, 027, 028, 070) con EXISTS su profiles e role = 'admin'; la 422 le nomina e le lascia apposta così. Nessuna usa is_admin().",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "rls-database|in produzione la tabella dei prodotti ha due regole in più che nel codice, e un indice degli ordini è doppio",
+      "esito": "non_verificabile",
+      "prova": "grep -n 'DROP POLICY IF EXISTS \"Admin sees all products\"\\|DROP INDEX public.order_items_order_idx' marketplace/migrations/127_minori_22_agosto.sql marketplace/migrations/215_minori_s04_database.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "127:195-196 cancella le due regole doppie, 215:133 cancella l'indice doppio: il codice ha già la pulizia.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La voce riguarda il database di produzione: se 127 e 215 vi siano applicate non si vede dal codice (strumenti del database vietati).",
+      "falla": false
+    },
+    {
+      "chiave": "rls-database|falla di sicurezza r324 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "chiave": "rls-database|falla di sicurezza r321 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "chiave": "sicurezza-auth|il conteggio dei rinnovi di sessione arrivati tardi può restare a zero in produzione",
+      "esito": "ancora_vero",
+      "prova": "grep -c waitUntil marketplace/middleware.ts; grep -n 'export async function middleware' marketplace/middleware.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 waitUntil; middleware(req) a riga 430 senza evento; il rinnovo tardivo si conta solo con logger.warn in alTardivo (riga 622), dopo che la risposta è partita.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Niente tiene viva la funzione dopo la risposta; il comportamento reale su Vercel non è osservato, confidenza media.",
+      "falla": false
+    },
+    {
+      "chiave": "sicurezza-auth|il freno contro chi prova mille password vale per ogni copia del sito, perché manca il contatore condiviso",
+      "esito": "non_verificabile",
+      "prova": "grep -n 'if (!UPSTASH_URL || !UPSTASH_TOKEN) return null' marketplace/lib/rate-limit.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Riga 229: senza le due variabili Upstash il freno ripiega ancora sul contatore in memoria della singola copia.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Dipende da due variabili Production su Vercel, che da qui non si possono guardare.",
+      "falla": false
+    },
+    {
+      "chiave": "sicurezza-auth|la chiave segreta del controllo anti-robot è salvata su vercel in forma leggibile, unica fra i segreti",
+      "esito": "non_verificabile",
+      "prova": "grep -rn TURNSTILE_SECRET_KEY marketplace/app/api/health/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Nel codice c'è solo il nome della variabile; come è salvata su Vercel (leggibile o sensibile) non compare nel deposito.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "È un'impostazione del progetto Vercel: strumenti Vercel vietati.",
+      "falla": false
+    },
+    {
+      "chiave": "sicurezza-auth|la protezione contro le password già rubate è spenta su supabase auth",
+      "esito": "non_verificabile",
+      "prova": "grep -rln pwnedpasswords marketplace/app marketplace/lib; grep -in leaked marketplace/supabase/config.toml",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Nessun controllo nel sito e nessuna impostazione nel deposito: il codice sa solo leggere l'errore «pwned» di Supabase.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "È un interruttore della dashboard Auth di produzione, non visibile dal codice.",
+      "falla": false
+    },
+    {
+      "chiave": "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso",
+      "esito": "cambiato",
+      "prova": "grep -n 'giorni fa`' marketplace/app/events/page.tsx; grep -n '{totaleRecensioni} recensioni' 'marketplace/app/product/[id]/page.tsx'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "events:63 scrive ancora «1 giorni fa» (fra 24 e 35 ore), product:1058 «1 recensioni». I punti citati (negozi, carrello, cruscotto, clienti, recensioni) usano ora pluralize.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Riparati tutti i punti del titolo citati; restano plurali fissi altrove (events, scheda prodotto, guadagni:281, SellerShell:385).",
+      "falla": false
+    },
+    {
+      "chiave": "tipografia|la scala delle dimensioni del testo viene scavalcata circa trecentotrenta volte",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -rEo 'text-\\[[^]]*(px|rem|em)\\]' app components lib | wc -l",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "202 dimensioni fuori scala (erano circa 330, 223 il 26/11); ProductCard ne ha ancora una (riga 251).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il numero cala ma la scala resta scavalcata in centinaia di punti.",
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|in admin «contanti da ritirare» resta per sempre: manca «incassato» e il promemoria del mese",
+      "esito": "ancora_vero",
+      "prova": "grep -n incassato marketplace/app/api/admin/abbonamenti-in-contanti/route.ts; grep -n 'contanti da ritirare al primo servizio' marketplace/app/admin/preventivi/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "route:16 «Lo stato «incassato» non c'è ancora»; preventivi:101 la frase resta fissa.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Dal 28/11 la pagina mostra canone, giorno dello sblocco e numero del mese, ma non c'è né «incassato» né un promemoria.",
+      "falla": false
+    },
+    {
+      "chiave": "sicurezza-auth|se la notifica non parte nessuno lo sa, e i tre passi non sono legati",
+      "esito": "cambiato",
+      "prova": "grep -n \"from('notifications').insert\\|await writeAudit\\|scriviSeLoStatoENoto(admin\" 'marketplace/app/api/admin/users/[id]/moderate/route.ts'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Notifica fallita: log a 388 e avviso all'admin a 453 (letto da admin/users:397). Restano tre scritture separate: stato 366, notifica 387, registro 396.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Riparata la parte «nessuno lo sa»; i tre passi non sono ancora legati in un'unica operazione.",
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|col pagamento online acceso il «sì» sblocca ancora in contanti e la cassa rifiuta",
+      "esito": "ancora_vero",
+      "prova": "grep -c 'pagamentoOnlineAttivo\\|PAGAMENTO_ONLINE' marketplace/app/api/agente/aggiungi/route.ts; grep -n 'Hai già un abbonamento attivo' marketplace/lib/agenzia/cassa-servizi.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 letture dell'interruttore: il «Sì» chiama sempre sbloccaInContanti (riga 185, stato active); la cassa rifiuta chi ha un abbonamento active (cassa-servizi:106-107).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Oggi l'interruttore è spento (PAGAMENTO_ONLINE_SERVIZI=false), quindi il difetto scatta solo alla riaccensione.",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|l'avviso «registratore degli errori acceso solo sul server» resta finché non si rifà il deploy",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'acceso solo sul server' marketplace/app/api/cron/operational-alerts/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Riga 888 (prima 677): l'avviso dipende da NEXT_PUBLIC_SENTRY_DSN, che entra solo alla build; il testo dice già «rifai il deploy».",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il fatto del titolo è vero e probabilmente voluto; chiuderlo come «non difetto» spetta a una persona.",
+      "falla": false
+    },
+    {
+      "chiave": "api-backend|dopo la 184 il compenso del fattorino parte anche con un reclamo interno aperto: è un cambio non dichiarato nella migrazione",
+      "esito": "ancora_vero",
+      "prova": "sed -n 304,312p marketplace/app/api/cron/release-payouts/route.ts | grep -c 'internal_dispute\\|disputes'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0: la ricerca dei compensi fattorino usa solo PAYOUT_DISPUTE_FILTER (riga 311, chargeback); né il giro né releaseRiderPayout leggono i reclami interni.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La 184 non dichiara il cambio per il fattorino; il commento del giro (291-294) parla solo di resi e chargeback.",
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|con la carta il fattorino viene pagato o no su un ordine rimborsato a seconda dell'orario del rimborso",
+      "esito": "ancora_vero",
+      "prova": "grep -n \"Un rimborso pieno di PRIMA del turno resta com'era\\|rider_payout_status !== 'TRANSFERRED' || !order.rider_transfer_id\" marketplace/lib/stripe/payout.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "payout.ts:960 rimborso prima del versamento: il giro paga il fattorino; 1441 lo storno parte solo se già TRANSFERRED. Esito diverso secondo l'orario.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La gara durante il versamento è chiusa (28/11), ma prima/dopo restano due esiti diversi.",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|la notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi",
+      "esito": "ancora_vero",
+      "prova": "grep -n send-push marketplace/vercel.json; grep -rn mandaSubitoLaPushDelNuovoOrdine marketplace/app marketplace/lib",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "vercel.json:26 ogni 5 minuti; l'aiutante per la push subito esiste solo in lib/push/subito.ts:116, nessuna rotta lo chiama (lo dice anche il commento in send-push/route.ts:26-31).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+      "esito": "ancora_vero",
+      "prova": "LC_ALL=C.UTF-8 grep -nP '[\\x{1F300}-\\x{1FAFF}\\x{2600}-\\x{27BF}]' marketplace/lib/stripe/webhook/fascia-al-pagamento.ts marketplace/lib/stripe/webhook/ordini.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Trova ancora titoli con faccina: fascia-al-pagamento.ts:129 (avviso admin), 157 e 221 (oggetto email al cliente), 173 (campanella al cliente); ordini.ts:317 (avviso admin).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Le rotte citate (annullo, rifiuto, contanti, resi) sono pulite; restano i due file del webhook Stripe, ancora nell'elenco delle eccezioni della guardia onda3-cucitura-r06-010.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|fra «il negozio ha accettato» e «consegnato» il cliente non ha nessuna via d'uscita",
+      "esito": "ancora_vero",
+      "prova": "grep -n \"delivery_status !== 'NEW'\" marketplace/app/api/orders/[id]/cancel/route.ts; grep -n 'isDelivered && (' marketplace/app/orders/[id]/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "cancel/route.ts:55 annulla solo in NEW; annullo-del-cliente.ts:20 risponde «non puoi più annullarlo»; reso e reclamo solo dentro isDelivered (page.tsx:564). Restano solo «Contatta il negozio» (se c'è il telefono) e la FAQ.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+      "esito": "ancora_vero",
+      "prova": "grep -rn \"'refund'\" marketplace/app marketplace/lib marketplace/components; grep -rln 'analytics/server' marketplace/app marketplace/lib",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Nessun evento refund per GA4; il server manda solo l'acquisto (cod/route.ts e webhook/ordini.ts). L'unico segnale è order_canceled dal browser, solo per l'annullo del cliente (orders/[id]/page.tsx:330).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'const conosciute' marketplace/components/checkout/ShippingAddressForm.tsx; grep -n 'coordinateDaIndirizziSalvati(admin' marketplace/app/api/stripe/checkout/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "La cassa usa le coordinate salvate senza ricerca (ShippingAddressForm.tsx:74) e la rotta carta le prende per prime senza ricontrollo (stripe/checkout/route.ts:702).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Corretto in parte: i contanti ricontrollano e correggono la rubrica se dice fuori zona (lib/ordini/coordinate-della-consegna.ts) e risalvare rifà la ricerca; nessuna correzione in blocco.",
+      "falla": false
+    },
+    {
+      "chiave": "api-backend|falla di sicurezza r325 da chiudere (api): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "chiave": "qa-flussi|dopo un reso già rimborsato il server ne accetta un altro sullo stesso ordine, mentre la pagina dice che non si può",
+      "esito": "non_piu_vero",
+      "prova": "cd marketplace && node_modules/.bin/vitest run tests/unit/onda3-r18-004-un-altro-reso-una-regola-sola.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "8 verdi: la rotta risponde 409 dopo un reso dell'intero ordine rimborsato e con ordine REFUNDED (returns/create/route.ts:264-289, regola unica lib/ordini/un-altro-reso.ts).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null
+    },
+    {
+      "chiave": "qa-flussi|con «cliente assente» la merce torna subito in vendita sul sito mentre è ancora nello zaino del fattorino",
+      "esito": "non_piu_vero",
+      "prova": "cd marketplace && node_modules/.bin/vitest run tests/unit/onda3-r18-005-cliente-assente-merce-in-vendita-al-rientro.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "10 verdi; cliente-assente/route.ts:81 passa merceNonTorna: true e annulla.ts:602 salta restore_stock_for_order; la merce torna in vendita da seller/orders/[id]/merce-rientrata.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null
+    },
+    {
+      "chiave": "privacy-legale|chi fa una segnalazione lascia la sua email lì per sempre",
+      "esito": "non_piu_vero",
+      "prova": "cd marketplace && node_modules/.bin/vitest run tests/unit/riparazione-r21-segnalazioni-email.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "3 verdi; potature-ritenzione.ts:424-430 azzera email e testo 12 mesi dopo la decisione (cron process-deletions, ogni notte); cancellazione.ts li azzera alla chiusura dell'account.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Una segnalazione mai decisa tiene l'email finché non viene decisa."
+    },
+    {
+      "chiave": "privacy-legale|una recensione segnalata come falsa non si può accogliere né togliere",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'const puoTogliere' marketplace/app/admin/segnalazioni/page.tsx; grep -rn \"from('reviews').delete\" marketplace/app marketplace/lib",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "page.tsx:140 esclude «recensione»: «Accolta» è disabilitata; nessuna rotta admin toglie una recensione. Il server accetta «rimosso» solo se la recensione è già sparita (segnalazioni/route.ts:382-388).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Cambiato solo lato server (R01-007): manca ancora il modo di togliere la recensione.",
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|il credito mycity si spende solo pagando in contanti: chi paga con carta non può usare il buono regalo",
+      "esito": "ancora_vero",
+      "prova": "grep -n \"usaCredito: paymentMethod === 'cod'\" marketplace/app/checkout/page.tsx; grep -ci credit marketplace/app/api/stripe/checkout/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "checkout/page.tsx:864 applica il credito solo con COD, riga 1689 lo dice al cliente; la rotta Stripe non nomina mai il credito (0 occorrenze).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|due veloci pagate con la carta nello stesso momento con un fattorino solo passano tutte e due",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'fattoriniOnline: await contaFattoriniOnline(admin)' marketplace/app/api/stripe/checkout/route.ts; grep -rni veloce marketplace/lib/stripe/webhook/",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Righe 498 e 664: il controllo conta solo gli ordini già nati (contaVelociInCorso legge orders); due pagine Stripe aperte insieme vedono 0 veloci; il webhook non ricontrolla la veloce (0 risultati).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "ai-endpoints|la lettura di più prodotti da foto chiede 6000 token in un tentativo da 60 secondi",
+      "esito": "non_piu_vero",
+      "prova": "cd marketplace && node_modules/.bin/vitest run tests/unit/onda3-r09-002-tempo-della-lettura-multipla.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "2 verdi; extract-products/route.ts:246 passa timeoutMs ≈108 s (120 s della rotta meno 10 di margine), run.ts:577-581 lo dà all'SDK; vercel.json:16 maxDuration 120.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null
+    },
+    {
+      "chiave": "flussi-conversione|chi sceglie il ritiro in negozio non dice mai a che ora passa",
+      "esito": "ancora_vero",
+      "prova": "grep -rn -i 'pickup_time\\|pickupTime\\|ora_ritiro' marketplace/app marketplace/lib marketplace/components; grep -n \"Vai tu quando l\" marketplace/app/checkout/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Nessun campo orario per il ritiro; checkout/page.tsx:1589 dice solo «Vai tu quando l'ordine è pronto».",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'refetchOnWindowFocus: false' marketplace/components/providers/QueryProvider.tsx; grep -n 'if (body.useCredit && grossTotalCents > 0)' marketplace/app/api/orders/cod/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Il saldo della cassa non si rilegge tornando sulla scheda (QueryProvider.tsx:91); il server toglie quel che resta (cod/route.ts:1679-1730) senza confrontarlo con il credito mostrato: l'ordine nasce senza sconto.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|il precarico proposto nel layout pesa su ogni pagina (costo dichiarato, da far decidere a chi lo applica)",
+      "esito": "ancora_vero",
+      "prova": "grep -n \"await precaricoDelSito\\|HydrationBoundary state={precarico}\" marketplace/app/layout.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "righe 240 e 300: il precarico (cache 60 s) si attende nel layout radice e avvolge tutte le pagine, /admin e /seller comprese.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "È un costo dichiarato in attesa della scelta di Nicola, non un guasto.",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|l'avviso del bonifico da fare, con dentro l'email del cliente, resta fra le notifiche degli amministratori anche a bonifico pagato, e dal sito non si può cancellare",
+      "esito": "ancora_vero",
+      "prova": "grep -c notifications marketplace/lib/privacy/potature-ritenzione.ts marketplace/migrations/910_il_bonifico_di_rimborso_si_segna_fatto.sql; grep -n \"Prendi l'IBAN solo\" marketplace/lib/rimborsi/bonifici-da-fare.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 e 0: nessuna potatura e il «Fatto» della 910 non toglie l'avviso; riga 194: l'avviso contiene ancora l'email del cliente.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "L'unica cancellazione (togliLAvvisoAgliAmministratori) scatta solo quando il rimborso cade; durata ancora da decidere.",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|l'informativa privacy promette «ti rispondiamo entro un mese»: frase nuova che nicola deve approvare",
+      "esito": "ancora_vero",
+      "prova": "grep -n \"entro un mese\" marketplace/app/privacy/page.tsx; grep -c \"entro un mese\" MyCity-Vault/90-Memoria-AI/registro-fatti.json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "righe 414 e 436: la frase c'è ancora; 0 nel registro-fatti (e nessuna riga in DECISIONI.md): l'approvazione di Nicola non risulta.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+      "esito": "cambiato",
+      "prova": "head -1 delle pagine search, stores, near, category; grep -c HydrationBoundary nei layout di stores, category e product",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "search/stores/near/category: 'use client' e 0 precarichi nei loro layout; product/[id]/layout.tsx: 2 (scheda e foto precaricate sul server).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La scheda prodotto (product/[id]/layout.tsx:190,280) e l'intestazione del negozio (store/[id]/layout.tsx:140-147) ora arrivano nell'HTML; restano solo-browser ricerca, categoria, /stores e /near, dove priority di ProductGrid.tsx:750 resta inutile.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|indirizzo, cap e città del profilo non si correggono più",
+      "esito": "ancora_vero",
+      "prova": "grep -n -E \"\\b(address|city|zip)\\b\" marketplace/app/profile/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nessun campo indirizzo/CAP/città nel Profilo (commento righe 19-21); /profile/addresses scrive user_addresses, non il profilo: i vecchi valori non si correggono.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il danno su /sell è chiuso; resta la scelta di Nicola: rimetterli o cancellarli dal database.",
+      "falla": false
+    },
+    {
+      "chiave": "flussi-conversione|«vendi su mycity» è solo un muro di accesso: niente prezzo, niente vantaggi, nessuna persona da contattare",
+      "esito": "ancora_vero",
+      "prova": "grep -n \"Serve un account per inviare la richiesta\" marketplace/app/sell/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 112: chi non ha fatto l'accesso vede solo titolo, questa frase e «Accedi o registrati» (righe 108-116); niente prezzo, vantaggi o contatto.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|un tasso di conversione fra il 50% e il 99% resta verde anche se gonfiato dal consenso ai cookie",
+      "esito": "ancora_vero",
+      "prova": "grep -n \"conversionRate >= 2 ? 'olive'\" marketplace/app/seller/analytics/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 372: ogni tasso da 2% in su è verde; tassoDiConversione dà null solo con ordini >= visite, quindi 50-99% resta verde.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|il negozio sospeso non vede più gli ordini aperti e non li può né preparare né rifiutare",
+      "esito": "ancora_vero",
+      "prova": "grep -n \"if (isSuspended)\" marketplace/app/seller/layout.tsx; grep -n \"target.role === 'rider'\" marketplace/app/api/admin/users/[id]/moderate/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 179: il sospeso vede solo il riquadro, nessuna eccezione per /seller/orders; righe 417 e 458: gli ordini aperti si toccano solo per i fattorini.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|le promozioni del negozio mostrano il prezzo barrato senza il prezzo più basso dei trenta giorni prima",
+      "esito": "ancora_vero",
+      "prova": "grep -rn -i \"price_history\\|prezzo più basso\" app components lib (escluso admin/audit); grep -n line-through components/ActivePromoBadge.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 risultati: nessuno storico prezzi; riga 67: barra ancora il prezzo di oggi. Le promozioni non hanno interruttore in funzioni-al-lancio.ts.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|l'attesa di 377 ms dopo l'apertura vale anche per i clic dati con la tastiera",
+      "esito": "ancora_vero",
+      "prova": "grep -n \"if (appenaAperta()) return\" marketplace/components/account/CambiaAccount.tsx; grep -c \"\\.detail\" stesso file",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "righe 140 e 159: l'attesa blocca ogni clic; 0 controlli su event.detail, quindi vale anche per Invio e spazio da tastiera.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|nei menu che devono scorrere la riga «cambia account» scende quando si apre la finestra",
+      "esito": "ancora_vero",
+      "prova": "grep -c -E \"scrollTop|scrollBy|getBoundingClientRect\" marketplace/components/account/CambiaAccount.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0: nessuna compensazione dello scorrimento; riga 223 mette la finestra sopra la riga (-order-1) nei menu che scorrono dall'alto.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Prova per lettura del codice; lo spostamento in pixel non l'ho rimisurato nel browser.",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|il campo città della cassa è testo libero",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'name=\"city\"' marketplace/components/checkout/ShippingAddressForm.tsx; grep -c -E \"<select|datalist\" stesso file",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 325: la città è un Input di testo libero; 0 select o datalist.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Scelta di prodotto in attesa di Nicola (elenco CAP → comune).",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|l'icona a cuore accanto ad «appena arrivati» in home",
+      "esito": "ancora_vero",
+      "prova": "grep -n \"<Heart size={14}\" marketplace/components/home-sections/HomeSectionRenderer.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "riga 231: il cuore è ancora nello stesso span dell'occhiello «Appena arrivati» (riga 234).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il file citato nella voce non esiste più: quello vero è components/home-sections/HomeSectionRenderer.tsx.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|il campanello del sito conta ancora gruppi e aggiornamenti d'ordine di chi li ha spenti",
+      "esito": "cambiato",
+      "prova": "grep -n \"spente.push\" marketplace/components/hooks/useNotificationsCount.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "righe 37-42: si tolgono promo, newsletter e ora anche 'group' (se spenti); 'order' non si toglie mai.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "I gruppi spenti non si contano più; restano contati gli aggiornamenti d'ordine spenti (scelta di prodotto aperta).",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|falla di sicurezza r322 da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    }
+  ],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 8,
+    "permesso_regista": null,
+    "usd": 19.98,
+    "usd_perche": null,
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 32,
+      "input": 69,
+      "scritti_cache": 181232,
+      "letti_cache": 6031631,
+      "uscita": 42402,
+      "entrata_totale": 6212932
+    },
+    "token_subagenti": {
+      "agenti": 8,
+      "agenti_misurati": 8,
+      "turni": 611,
+      "input": 1222,
+      "scritti_cache": 946609,
+      "letti_cache": 50916337,
+      "uscita": 261405,
+      "entrata_totale": 51864168
+    },
+    "nota": "8 subagenti qa, uno per lotto, nessun verificatore (tutte voci minori, nessun grave visto). usd = usage.cost_usd di get_session letto a fine lavoro (aggiornato dal servizio alle 14:52); 3 voci aperte segnate falla, dettagli solo in chat."
+  }
+}
