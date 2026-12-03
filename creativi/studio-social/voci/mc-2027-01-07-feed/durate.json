@@ -2,22 +2,18 @@
  "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
  "durate": [
   2.429,
-  2.403,
-  3.892,
-  1.959,
-  3.187,
-  3.474,
-  3.135,
-  3.527
+  2.22,
+  4.519,
+  5.329,
+  3.709,
+  2.795
  ],
  "testi": [
   "Stanotte hanno spento le luci di Natale.",
-  "Il centro sembra più buio. Più vuoto.",
-  "Ma alle sei e mezza del mattino, in fondo alla via, si accende una luce.",
-  "Poi un'altra. E un'altra ancora.",
-  "Sono le botteghe. Tengono accesa la via anche a gennaio.",
-  "Qual è quella che tiene accesa la tua via? Scrivila qui sotto.",
-  "Ogni settimana, in questa via, ne accendiamo fino a tre.",
-  "Le luci di Natale si spengono. Le botteghe restano accese."
+  "La tua vetrina può restare accesa.",
+  "Questa è la via di MyCity. Ogni vetrina accesa è un'attività entrata.",
+  "Entrare non costa niente. Paghi il dieci per cento solo su quello che vendi con MyCity.",
+  "La pagina e le consegne le facciamo noi. I clienti restano tuoi.",
+  "Scrivi ENTRO in privato. Passiamo noi in negozio."
  ]
 }

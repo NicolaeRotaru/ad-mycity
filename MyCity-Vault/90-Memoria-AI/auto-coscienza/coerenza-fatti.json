@@ -1,38 +1,13 @@
 {
-  "data": "2026-12-04 00:26",
-  "esito": "incoerenze",
-  "copertura": 3028,
+  "data": "2026-12-04 00:28",
+  "esito": "ok",
+  "copertura": 3030,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 101,
   "cacce_aperte": 139,
-  "file_scansionati": 3028,
-  "incoerenze": [
-    {
-      "fatto": "social.campagna-mycity",
-      "pattern": "scrivi il nome della bottega che tiene accesa la tua via",
-      "valore_nuovo": "La campagna social di MyCity «Piacenza resta accesa», dal 7/12/2026 al 31/1/2027, parla SOLO ai titolari di attività di Piacenza e deve convincerli a entrare su MyCity (Nicola, 4/12/2026 00:10: «le campagne devono essere studiate per convincere i negozi ad aderire»; alla domanda su come girarla: «Solo ai titolari»). Niente pezzi per i cittadini e niente nomine di botteghe da parte dei clienti. L'invito è sempre «scrivi ENTRO in privato». La via disegnata conta le attività entrate su MyCity che hanno detto sì a comparire. La versione per i cittadini è archiviata in consegne/social/campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/. SDG lo rifà Nicola in una sessione nuova.",
-      "file": "consegne/social/mycity/calendario-gennaio-2027.json",
-      "riga": 1133,
-      "testo": "\"commento\": \"Scrivi il nome della bottega che tiene accesa la tua via.\","
-    },
-    {
-      "fatto": "social.campagna-mycity",
-      "pattern": "scrivi il nome della bottega che tiene accesa la tua via",
-      "valore_nuovo": "La campagna social di MyCity «Piacenza resta accesa», dal 7/12/2026 al 31/1/2027, parla SOLO ai titolari di attività di Piacenza e deve convincerli a entrare su MyCity (Nicola, 4/12/2026 00:10: «le campagne devono essere studiate per convincere i negozi ad aderire»; alla domanda su come girarla: «Solo ai titolari»). Niente pezzi per i cittadini e niente nomine di botteghe da parte dei clienti. L'invito è sempre «scrivi ENTRO in privato». La via disegnata conta le attività entrate su MyCity che hanno detto sì a comparire. La versione per i cittadini è archiviata in consegne/social/campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/. SDG lo rifà Nicola in una sessione nuova.",
-      "file": "consegne/social/mycity/calendario-gennaio-2027.json",
-      "riga": 1273,
-      "testo": "\"cta\": \"Scrivi il nome della bottega che tiene accesa la tua via.\","
-    },
-    {
-      "fatto": "social.campagna-mycity",
-      "pattern": "scrivi il nome della bottega che tiene accesa la tua via",
-      "valore_nuovo": "La campagna social di MyCity «Piacenza resta accesa», dal 7/12/2026 al 31/1/2027, parla SOLO ai titolari di attività di Piacenza e deve convincerli a entrare su MyCity (Nicola, 4/12/2026 00:10: «le campagne devono essere studiate per convincere i negozi ad aderire»; alla domanda su come girarla: «Solo ai titolari»). Niente pezzi per i cittadini e niente nomine di botteghe da parte dei clienti. L'invito è sempre «scrivi ENTRO in privato». La via disegnata conta le attività entrate su MyCity che hanno detto sì a comparire. La versione per i cittadini è archiviata in consegne/social/campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/. SDG lo rifà Nicola in una sessione nuova.",
-      "file": "consegne/social/mycity/calendario-gennaio-2027.json",
-      "riga": 1479,
-      "testo": "\"didascalia\": \"Per chi arriva adesso: come si accende una bottega, in sette passi. Salva il post.\\n\\nScrivi il nome della bottega che tiene accesa la tua via. Ogni settimana ne scegliamo fino a tre, l"
-    }
-  ],
+  "file_scansionati": 3030,
+  "incoerenze": [],
   "cacce": [
     {
       "fatto": "ad.uso-e-crediti",
@@ -860,7 +835,7 @@
       "fatto": "social.campagna-mycity",
       "pattern": "scrivi il nome della bottega che tiene accesa la tua via",
       "dal": "2026-12-04 00:25",
-      "copie_trovate": 3
+      "copie_trovate": 0
     },
     {
       "fatto": "social.campagna-mycity",
@@ -879,5 +854,5 @@
     "MyCity-Vault/90-Memoria-AI/registro-fatti.json",
     "memoria-squadra/"
   ],
-  "istruzioni": "Riscrivi ogni file elencato col valore nuovo del fatto, poi riesegui `node cervello/coerenza-fatti.mjs` finché passa. Le cacce con 0 copie sono bonificate: chiudile con `chiudi-caccia <id>`."
+  "istruzioni": "Memoria coerente: nessuna copia vecchia nei file vivi."
 }

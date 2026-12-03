@@ -61,7 +61,7 @@ Il calendario di dicembre resta com'è. La campagna prende solo il posto dei pez
 
 **Cosa devi fare tu.** Leggere il documento della campagna e scrivere «ok 292» entro domenica 6 dicembre, oppure dirmi cosa cambiare. Prima del 7 controlla due cose sul sito: che il negozio possa scaricare i contatti dei clienti, e che abbia un'app sola per gli ordini. I pezzi lo dicono.
 
-**Cosa non ho verificato.** Gennaio lo sta riscrivendo il senior dei contenuti, e lo faccio collaudare quando torna. Le foto e i video li rifà una sessione nuova. Il paragone col 15-30% delle piattaforme di consegna viene dalla ricerca sui negozianti: dimmi se va bene dirlo.
+**Cosa non ho verificato.** Gennaio è scritto, 120 pezzi con 9 reel con voce, e il controllo lo passa. Il collaudo indipendente di dicembre e gennaio è in corso. Le foto e i video li rifà una sessione nuova. Il paragone col 15-30% delle piattaforme di consegna viene dalla ricerca sui negozianti: dimmi se va bene dirlo.
 
 Cosa cambia: dal 7 dicembre MyCity ha una campagna di otto settimane che chiede ai negozi di Piacenza di entrare, e ti porta i messaggi di chi è interessato.
 Se va bene: faccio collaudare dicembre e gennaio, e la sessione nuova monta i video col metodo nuovo prima del 7.
@@ -100,7 +100,7 @@ Dettagli: le foto sono nei campi `foto_ai` dei calendari, le clip in `video_ai`.
 **Cosa non ho verificato.** Che Pane Quotidiano voglia anche ripubblicare la storia: il messaggio glielo chiede, ma è facoltativo.
 
 Cosa cambia: la prima vetrina accesa nella via di MyCity è un negozio vero, già dal 10 dicembre.
-Se va bene: segno il sì con data e ora. Se dice no, la via resta buia e i testi lo dicono, finché un altro negozio non entra.
+Se va bene: segno il sì con data e ora. Se dice no, la via resta buia e i testi lo dicono, finché un altro negozio non entra. In quel caso rifaccio anche i reel del 7 e del 28 gennaio.
 
 Dettagli: la storia è `mc-2026-12-10-storia-4` in `consegne/social/mycity/calendario-campagna-dicembre-2026.json`; i post della via sono `mc-2026-12-16-campagna`, `-23-` e `-30-`.
 

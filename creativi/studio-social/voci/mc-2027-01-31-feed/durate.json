@@ -1,21 +1,19 @@
 {
  "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
  "durate": [
-  1.593,
-  2.978,
-  2.664,
-  3.109,
-  2.926,
-  2.064,
-  3.109
+  2.299,
+  3.344,
+  3.762,
+  5.329,
+  3.161,
+  2.795
  ],
  "testi": [
-  "Gennaio è finito.",
-  "Le luci di Natale sono in cantina da tre settimane.",
-  "Le vetrine invece sono ancora lì. Accese.",
-  "Domattina, alle sei e mezza, ne vedrai accendere una.",
-  "Entra. Saluta per nome. È così che si fa il turno.",
-  "La spesa che tiene viva la città.",
-  "Stanotte non si spegne niente. Ci vediamo domattina."
+  "Gennaio finisce. Com'è andato il tuo?",
+  "Più calmo del solito, forse. Con più tempo per pensare.",
+  "Se non hai ancora scritto, sei in tempo: febbraio comincia domani.",
+  "Entrare non costa niente. Paghi il dieci per cento solo su quello che vendi con MyCity.",
+  "La pagina la prepariamo noi. I clienti restano tuoi.",
+  "Scrivi ENTRO in privato. Passiamo noi in negozio."
  ]
 }

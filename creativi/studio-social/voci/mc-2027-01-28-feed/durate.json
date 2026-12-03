@@ -2,20 +2,18 @@
  "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
  "durate": [
   2.377,
-  2.403,
-  3.004,
-  2.403,
-  2.325,
-  2.064,
-  2.534
+  3.579,
+  2.847,
+  3.37,
+  3.709,
+  2.847
  ],
  "testi": [
-  "Il sette gennaio questa via era buia.",
-  "Poi avete cominciato a scrivere dei nomi.",
-  "Una bottega per ogni via. Un nome per ogni ricordo.",
-  "E noi siamo andati a dirlo ai titolari.",
-  "Questa è la via che abbiamo acceso insieme.",
-  "Gennaio finisce. Il turno no.",
-  "Manca la tua bottega? Scrivila qui sotto."
+  "Il sette dicembre questa via era buia.",
+  "Oggi c'è una vetrina accesa: la prima attività che è entrata.",
+  "Ogni vetrina accesa è un'attività che ha detto sì.",
+  "La prossima può essere la tua. Entrare non costa niente.",
+  "La pagina e le consegne le facciamo noi. I clienti restano tuoi.",
+  "Scrivi ENTRO in privato, e accendiamo la prossima."
  ]
 }

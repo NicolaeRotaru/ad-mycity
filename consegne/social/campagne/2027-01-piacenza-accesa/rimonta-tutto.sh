@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rimonta tutti i video e le immagini di «Piacenza resta accesa» dai calendari.
-# Fase di dicembre (7/12-1/1, solo MyCity), poi gennaio di MyCity e di SDG, poi la riserva del 9/1.
+# Fase di dicembre (7/12-1/1, solo MyCity), poi gennaio di MyCity e di SDG, poi le riserve di gennaio.
 # Le voci sono già nel deposito (creativi/studio-social/voci/ e voci-riserve/): non si rifanno.
 # Uso, dalla radice del deposito:  bash consegne/social/campagne/2027-01-piacenza-accesa/rimonta-tutto.sh
 # Nei contenitori cloud servono NODE_USE_ENV_PROXY=1 e PLAYWRIGHT_PATH (vedi creativi/studio-social/LEGGIMI.md).
@@ -12,12 +12,20 @@ node rendi.mjs --calendario ../../consegne/social/mycity/calendario-campagna-dic
 for m in mycity sdg; do
   node rendi.mjs --calendario ../../consegne/social/$m/calendario-gennaio-2027.json --da 2027-01-02 --a 2027-01-31 --paralleli "$P"
 done
-# La riserva (il reel di Pane Quotidiano del 9/1) ha lo stesso id del fornaio:
-# per montarla si scambiano le voci un momento, poi si rimettono a posto anche se il montaggio fallisce.
+# Le riserve di gennaio: si montano a parte, in output/riserve/. Se una riserva ha lo stesso id di un pezzo del calendario,
+# la sua voce sta in voci-riserve/<id>: per montarla si scambiano le voci un momento, e si rimettono a posto anche se il montaggio fallisce.
+RIS=../../consegne/social/mycity/gennaio-riserve.json
+IDS=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); d=d if isinstance(d,list) else d.get('voci',[]); print(' '.join(v['id'] for v in d))" "$RIS")
+if [ -z "$IDS" ]; then echo "nessuna riserva"; echo "FINE: i file sono in creativi/studio-social/output/"; exit 0; fi
 TMP="$(mktemp -d)"
-mv voci/mc-2027-01-09-feed "$TMP/voce-fornaio"
-rimetti() { rm -rf voci/mc-2027-01-09-feed; mv "$TMP/voce-fornaio" voci/mc-2027-01-09-feed; }
+SCAMBIATI=""
+rimetti() { for id in $SCAMBIATI; do rm -rf "voci/$id"; [ -d "$TMP/$id" ] && mv "$TMP/$id" "voci/$id"; done; }
 trap rimetti EXIT
-cp -r voci-riserve/mc-2027-01-09-feed voci/mc-2027-01-09-feed
-node rendi.mjs --calendario ../../consegne/social/mycity/gennaio-riserve.json --da 2027-01-09 --a 2027-01-09 --out output/riserve
-echo "FINE: i file sono in creativi/studio-social/output/ (riserva in output/riserve/)"
+for id in $IDS; do
+  if [ -d "voci-riserve/$id" ]; then
+    [ -d "voci/$id" ] && mv "voci/$id" "$TMP/$id"
+    cp -r "voci-riserve/$id" "voci/$id"; SCAMBIATI="$SCAMBIATI $id"
+  fi
+done
+node rendi.mjs --calendario "$RIS" --da 2027-01-02 --a 2027-01-31 --out output/riserve
+echo "FINE: i file sono in creativi/studio-social/output/ (riserve in output/riserve/)"
