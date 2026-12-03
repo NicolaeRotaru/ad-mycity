@@ -1,0 +1,23 @@
+{
+ "modello": "hexgrad/Kokoro-82M (vast.ai), voce if_sara",
+ "durate": [
+  3.579,
+  2.795,
+  3.004,
+  3.37,
+  2.769,
+  3.527,
+  3.056,
+  3.03
+ ],
+ "testi": [
+  "Due piacentini, un sabato. Uno perde la mattina.",
+  "Lui: gira in tondo per parcheggiare.",
+  "Lei: ha ordinato ieri sera, dal divano.",
+  "Lui: il Liston pieno, e la borsa che si rompe.",
+  "Lei: arriva tutto nella sua fascia.",
+  "Il bello? Il negozio è lo stesso, quello di sempre.",
+  "Consegna tre euro. O ritiri gratis.",
+  "Tu, sabato, sei lui o lei? Mandalo a lui."
+ ]
+}
