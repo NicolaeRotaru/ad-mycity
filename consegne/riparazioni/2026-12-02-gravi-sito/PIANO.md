@@ -2,12 +2,23 @@
 tipo: quaderno-di-bordo
 data: 2026-12-02 15:05
 fonte: AD digitale, su «chiudi i gravi del sito» di Nicola (2026-12-02 ~14:50)
-stato: ONDATA 3 in corso; ondata 2 in mycity#411; 2 pacchetti aspettano Nicola (2026-12-03 02:00)
+stato: ONDATA 3 finita (1 su 3 regge); verify della foto in corso; 4 rami aspettano Nicola (2026-12-03 03:10)
 ---
 
 # Riparazione dei gravi del sito — 2/12/2026
 
-## Stato adesso (2026-12-03 02:00)
+## Stato adesso (2026-12-03 03:10)
+- Ondata 3 (`wf_5a66b57d-5c9`) finita: regge solo foto dei resi (`ab9d099`, chiude la grave «foto dei resi nel secchio
+  pubblico» dopo l'unione). Non reggono: recensioni nascoste (`10ea201`, residuo minore: la pagella del negozio conta
+  le nascoste → consiglio «unisci») · voto senza Google (`0fd5f3a`, scarta gli alberghi e fa cadere la bozza intera
+  → consiglio «lascia», altro modo se si riprende). Esito: `esito-ondata-3.json`. Registro: 2 voci nuove (03:05) +
+  note sulle voci aperte. Costo ondata 3 ≈ 21 $ (sessione 69,96 $).
+- Ramo locale `integra-o3` = testa della 411 (`a984be5`) + foto (`fc47ae1`): verify in corso. Dopo l'unione della 411:
+  ripartire da main, cherry-pick `ab9d099`, copertura (architettura, deploy-sre), PR nuova.
+- Aspettano Nicola: «ok migrazioni» (999zl, poi 999zm) · rami ondata 2 (email, allergeni) · rami ondata 3 (recensioni,
+  voto).
+
+## Stato a 02:00
 - Ondata 2 (`wf_7b780cf6-35c`): reggono rimborso dopo bonifico (debito + migrazione `999zl`), accettato mai «Pronto»,
   posizione negozio. Unite sul ramo del sito + tipi rigenerati (`8407fa1`), verify verde, PR mycity#411.
 - Non reggono (decide Nicola, regola «due ondate per funzione»): «Nuovo ordine» senza indirizzo (resta «avvisa tu» su

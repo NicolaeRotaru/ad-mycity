@@ -12947,7 +12947,7 @@
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Ora le recensioni si segnalano, ma l'amministratore non ha strumenti per toglierle: puoTogliere esclude la recensione (app/admin/segnalazioni/page.tsx:140), accogli risponde 409 (accogli/route.ts:41-43). I Termini (app/terms/page.tsx:534-537) promettono ancora la rimozione."
       },
-      "riparazione_02_12": "Ondata 2/12: segnalare una recensione si può già sulla base, e i Termini lo dicono. Manca il togliere dal pannello: senza una colonna per nascondere vorrebbe dire cancellare, contro la regola «non si cancella, si archivia». Vedi la scheda nuova «Le recensioni non hanno un modo di essere nascoste». Il pacchetto non è stato unito. — 2026-12-03 00:40 scelta di Nicola: «sì» alla casella «nascosta». Ondata 3, con migrazione da applicare dopo «ok migrazioni»."
+      "riparazione_02_12": "Ondata 2/12: segnalare una recensione si può già sulla base, e i Termini lo dicono. Manca il togliere dal pannello: senza una colonna per nascondere vorrebbe dire cancellare, contro la regola «non si cancella, si archivia». Vedi la scheda nuova «Le recensioni non hanno un modo di essere nascoste». Il pacchetto non è stato unito. — 2026-12-03 00:40 scelta di Nicola: «sì» alla casella «nascosta». Ondata 3, con migrazione da applicare dopo «ok migrazioni». — 2026-12-03 03:05 ondata 3: ramo fix/ondata-3-app-api-admin-segnalazioni-accogli-route (10ea201), NON unito: per il collaudo non regge dopo la correzione, decide Nicola. Sulla base segnalare una recensione si può già; il ramo aggiunge la prova che ogni recensione ha il suo «Segnala» e il nascondere dal pannello. Vedi la voce «Le recensioni non hanno un modo di essere nascoste»."
     },
     {
       "dimensione": "privacy-legale",
@@ -106839,7 +106839,8 @@
         "prova": "npx vitest run prove/L02/L02-04-voto-senza-google.test.ts --disableConsoleIntercept",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "lib/agenzia/rapporto.ts:101 NUMERO_DI_GOOGLE vuole google/maps/tripadvisor vicino al voto; :105 UN_VOTO vuole «su 5» o «/5». «N stelle» detto senza fonte non tocca nessuna regola."
-      }
+      },
+      "riparazione_02_12": "2026-12-03 03:05 ondata 3: ramo fix/ondata-3-lib-agenzia-rapporto-ts (0fd5f3a), NON unito: ferma «4,5 stelle fra i clienti» ma scarta per errore gli alberghi («L'Hotel Roma a 4 stelle», «albergo diffuso a 3 stelle»), e una frase scartata fa cadere tutta la bozza del sito dell'AD (sito-dell-ordine-ad.ts:283). Passano ancora, anche sulla base: voti a parole («quattro stelle e mezzo», «cinque stelle piene»), «230 voti», «5 stelline», «9 su 10», «duecento recensioni», «hotel da 4 stelle su 5». La rincorsa delle varianti non converge: per riprendere serve un altro modo (togliere la sola frase invece della bozza intera, e lasciare la categoria ufficiale degli alberghi)."
     },
     {
       "dimensione": "architettura",
@@ -107001,7 +107002,8 @@
       "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
       "nato_dal_lotto": false,
       "pacchetto_ondata": "app/orders/[id]/return/page.tsx",
-      "verificato": false
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 03:05 ondata 3: riparato (ab9d099): il secchio «returns» (migrazione 500, già in produzione) ha la sua riga in regole-secchi, entra in SECCHI_CON_FILE_PERSONALI e SECCHI_SVUOTATI_DALL_APP e nel backup; la scheda del reso apre le foto nuove con un link a scadenza. Le foto vecchie restano in products: spostarle è un lavoro sui dati, da proporre a Nicola. Chiusura dopo l'unione di Nicola."
     },
     {
       "dimensione": "rls-database",
@@ -107046,7 +107048,8 @@
       "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
       "nato_dal_lotto": false,
       "pacchetto_ondata": "components/Segnala.tsx",
-      "verificato": false
+      "verificato": false,
+      "riparazione_02_12": "2026-12-03 03:05 ondata 3: resta: per nascondere un messaggio serve una colonna su messages, cioè una seconda migrazione (ne era ammessa una). Da proporre a Nicola."
     },
     {
       "dimensione": "privacy-legale",
@@ -107062,7 +107065,7 @@
       "nato_dal_lotto": false,
       "pacchetto_ondata": "components/Segnala.tsx",
       "verificato": false,
-      "riparazione_02_12": "2026-12-03 00:40 scelta di Nicola: «sì» alla casella «nascosta» (la recensione sparisce dal sito, resta nel database). Ondata 3."
+      "riparazione_02_12": "2026-12-03 00:40 scelta di Nicola: «sì» alla casella «nascosta» (la recensione sparisce dal sito, resta nel database). Ondata 3. — 2026-12-03 03:05 ondata 3: ramo fix/ondata-3-app-api-admin-segnalazioni-accogli-route (10ea201), NON unito: per il collaudo non regge dopo la correzione, decide Nicola. Riparato sul ramo con la migrazione 999zm (nascosta_il, nascosta_da, motivo_nascosta su reviews e store_reviews, RLS e medie senza le nascoste; da applicare dopo «ok migrazioni»); prima della migrazione le pagine mostrano le recensioni come oggi. Nati sul ramo (minori, da scrivere come voci se si unisce): la pagella del negozio legge store_reviews col client di servizio senza filtro su nascosta_il e conta le nascoste nel voto (app/api/seller/pagella/route.ts:47) · l'amministratore collegato vede le nascoste nella pagina del prodotto e nella media · «Accolta» due volte manda due avvisi e riscrive la data · il riassunto prende le ultime N righe prima di togliere le nascoste · chi ha la recensione nascosta rivede il modulo e poi riceve «hai già recensito»."
     },
     {
       "dimensione": "rls-database",
@@ -107247,6 +107250,36 @@
       "pacchetto_ondata": "lib/products/prontoPerLaVendita.ts",
       "verificato": false,
       "declassata": "2026-12-03 01:45 dall'AD: grave per il collaudo B, ma oggi nessuna radice diversa da «alimentari» ha richiede_dichiarazioni_alimentari (query in sola lettura su categories: una sola radice, alimentari). Torna grave appena se ne segna un'altra. Stessa famiglia delle voci 6 e 16 dell'esito dell'ondata 2."
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "Il riassunto AI delle recensioni ignora l'errore di lettura e risponde come se non ci fossero recensioni",
+      "severita": "minore",
+      "file": "app/api/ai/reviews-summary/route.ts (lettura reviews: errore diverso da colonna mancante non gestito)",
+      "descrizione": "Prova (squadra): Già così sulla base: { data: righe } senza controllo di error. Non l'ho toccato.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 03:05",
+      "trovato_da": "ondata snella 3 del 3/12 (workflow wf_5a66b57d-5c9), riparazione dei gravi del sito",
+      "nato_dal_lotto": false,
+      "pacchetto_ondata": "app/api/admin/segnalazioni/accogli/route.ts",
+      "verificato": false
+    },
+    {
+      "dimensione": "deploy-sre",
+      "reparto": "Rilascio e affidabilita'",
+      "titolo": "Le foto nuove dei resi escono dalla copia delle foto che gira sempre",
+      "severita": "minore",
+      "file": "scripts/copia-foto.mjs:202 secchiDaCopiare; docs/backup-restore.md:223 (vecchio elenco senza returns)",
+      "descrizione": "Prova (collaudo B): node: secchiDaCopiare('products returns') restituisce solo products («returns non è dichiarato pubblico: saltato»). Le foto restano solo nella copia rclone, che è facoltativa. Non so se è accesa: le variabili GitHub danno 403. Serve una decisione di Nicola.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-03 03:05",
+      "trovato_da": "ondata snella 3 del 3/12 (workflow wf_5a66b57d-5c9), riparazione dei gravi del sito",
+      "nato_dal_lotto": true,
+      "pacchetto_ondata": "lib/storage/foto-del-reso.ts",
+      "verificato": false
     }
   ],
   "sync_scan": {
