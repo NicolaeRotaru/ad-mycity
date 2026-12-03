@@ -56,7 +56,7 @@ Non ho riletto `registro-fatti.json`: mi fido del brief. Non so se il sito regis
 | Occhiello | Come funziona |
 | Titolo | A casa tua o in negozio |
 | Sottotitolo | Scegli dal telefono: ti portiamo la spesa o passi tu. |
-| Punto 1 | Consegna a casa: 3 €, dalle 7:30 alle 21:00, fino a 5 km dal negozio, in bici |
+| Punto 1 | Consegna a casa: da 3 €, dalle 7:30 alle 21:00, fino a 5 km dal negozio, in bici |
 | Punto 2 | Ritiro in negozio: gratis |
 | Punto 3 | Se ti arriva a casa, paghi alla consegna, anche in contanti |
 | Chiamata all'azione | nessuna (il QR è sul fronte) |
@@ -80,15 +80,17 @@ Se il sito NON è ancora aperto agli ordini alla stampa: **stampa solo il fronte
 |---|---|
 | Occhiello | Dalla tua città |
 | Titolo (5 parole, da 2 metri) | Scopri le attività di Piacenza |
-| Sottotitolo | Botteghe, bar, ristoranti, artigiani e servizi su un sito solo. |
+| Sottotitolo | Su un sito solo, a portata di telefono. |
 | Punto 1 | Botteghe, bar e ristoranti |
 | Punto 2 | Artigiani e servizi alla persona |
-| Punto 3 | Consegna a casa o ritiro gratis |
+| Punto 3 | Consegna a casa da 3 €, ritiro gratis |
 | Chiamata all'azione | Inquadra il QR con la fotocamera |
 | Sotto il QR | mycity-marketplace.com |
 | Piè di pagina | La tua città in un click |
 
 Punto 3 solo se il sito è aperto agli ordini il giorno della stampa. Altrimenti: **Tutti di Piacenza**.
+
+> **Correzione dell'AD, 2026-12-04 00:45** (dai due cancelli): sottotitolo della bacheca cambiato perché ripeteva i punti; «da 3 €» al posto di «3 €» e «Consegna a casa o ritiro gratis» riscritto perché si leggeva «consegna gratis». Fonte: `consegna.promessa`.
 
 **STRISCIA A STRAPPO (×5, circa 11 parole ciascuna; mini-QR 28 mm, stessa etichetta `volantino-bacheca`)**
 | Campo | Testo esatto |
@@ -158,7 +160,7 @@ Fonte: `registro-fatti.json`, come citato nel brief del 3/12/2026 (non riletto d
 | «Botteghe, bar e ristoranti» · «Artigiani e servizi alla persona» | `strategia.cliente-core`: dentro ci sono tutte le attività che vendono qualcosa (botteghe, bar, ristoranti, artigiani, servizi alla persona) |
 | «Le attività della tua città» · «Tutti di Piacenza» · «Scopri le attività di Piacenza» | Titolo della home: «MyCity Piacenza — Marketplace dei negozi della tua città» |
 | «Questa attività è su MyCity» | Vero per costruzione: il pezzo si lascia solo in attività che sono su MyCity e hanno detto sì. Non è nel registro: è una regola di distribuzione |
-| «Consegna a casa: 3 €» | `consegna.promessa` |
+| «Consegna a casa: da 3 €» · «Consegna a casa da 3 €, ritiro gratis» | `consegna.promessa` (3 € di base, +1 € per ogni negozio in più e per ogni negozio sotto i 10 €: per questo «da») |
 | «dalle 7:30 alle 21:00» | `consegna.fasce-orarie` |
 | «fino a 5 km dal negozio» | `consegna.raggio` |
 | «in bici» | `logistica.bici-consegna` |
