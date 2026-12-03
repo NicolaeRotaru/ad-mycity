@@ -1,5 +1,5 @@
 # I gravi del grezzo contro il main del sito (7560b76, #417), base 81ae0ca93700328c5b55df471ea677f696b240ab
-# Fatto da un programma della regia sesta, 3/12 20:45: git diff --name-only base..main (89 file) incrociato coi file di ogni grave.
+# Fatto da un programma della regia sesta, 3/12 20:12: git diff --name-only base..main (89 file) incrociato coi file di ogni grave.
 # RIPROVA = almeno un file del grave è cambiato sul main: il CF rilancia la prova sul main.
 # INVARIATO = nessun file del grave è cambiato: il difetto resta com è (una riparazione altrove non si vede da qui).
 

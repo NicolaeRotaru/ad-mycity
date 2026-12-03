@@ -72,9 +72,8 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - Se una sessione nuova non riesce a verificare un grave vecchio, lo verifica il CF (LEGGIMI-verificatore parte A, punto 4b).
 - Nessuna figlia si archivia prima del CF: le prove stanno nei loro contenitori.
 
-## La regia sesta (session_015BmpnZJTEGfb4phArr8QJ3, dalle 20:40): il CF e la chiusura
-- 20:45: `gravi-sul-main.txt`: 14 gravi su 54 toccano file cambiati sul main del sito, e il CF li riprova lì.
-- 20:33: CF finito, 9,44 $, conti verdi. Tolto S10b-001 (= S10-007): 61 difetti, 53 gravi. S07-004 = S06b-003 resta: il programma non lo toglie a mano.
+## La regia sesta (session_015BmpnZJTEGfb4phArr8QJ3, dalle 20:10): il CF e la chiusura
+- 20:12: `gravi-sul-main.txt`, 14 gravi su 54 da riprovare sul main. 20:33: CF finito, 9,44 $, conti verdi. Tolto S10b-001 (= S10-007): 61 difetti, 53 gravi. S07-004 = S06b-003 resta: il programma non lo toglie a mano.
   - Sul main: S10-003 già riparato (#416), S10b-014 in parte, 12 ancora veri.
 - 20:42, Nicola all'AD: strada A (il programma cambia, collaudo di altri) e le due voci riservate solo nel registro.
 - 22:55: registro scritto (61 nuovi, aperte 310 → 374), R343 e R344, referto e memoria. Cancello 🟡: manca solo il typecheck del Pannello.
