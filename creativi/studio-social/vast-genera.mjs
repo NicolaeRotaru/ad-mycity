@@ -46,6 +46,10 @@ const MAX_PREZZO = Number(arg('max-prezzo', 1));
 const MAX_ORE = Number(arg('max-ore', 3));
 const TETTO = Number(arg('tetto', 5)); // spesa massima di questo lavoro (Nicola, 3/12: 5 $)
 const VIA = ha('via');
+// --riprendi <id>: si aggancia a una macchina già accesa che sta lavorando (stesso calendario), senza noleggiare né ricaricare.
+// Serve quando il programma che l'ha noleggiata va fermato (es. per cambiare il freno) senza distruggere la macchina
+// e senza ripagare il download dei modelli. --prima = credito all'inizio del noleggio, --gb-scaricati = GB già scaricati.
+const RIPRENDI = arg('riprendi', null);
 const IMMAGINE = 'pytorch/pytorch:2.7.1-cuda12.8-cudnn9-runtime';
 const PONTE = 'https://n8n-shdy.sliplane.app/webhook/vast-ponte-335bdc829bd5d8d43ed6cde9';
 const VAST = 'https://console.vast.ai/api/v0';
@@ -135,13 +139,14 @@ async function offerte() {
   return (j.offers || []).filter((o) => !/\b(CN|HK|RU)\b/.test(o.geolocation || '') && /RTX PRO|L40|A40|A6000|6000Ada|5880Ada|A100|H100/.test(o.gpu_name || '') && !/CMP/.test(o.gpu_name || '') && !scartate[o.machine_id]);
 }
 
-const prima = await credito();
+let prima = await credito();
+if (RIPRENDI && arg('prima', null)) prima = Number(arg('prima'));
 log(`Credito vast.ai prima: ${prima.toFixed(2)} $ (tetto di questo lavoro: ${TETTO} $)`);
-const lista = await offerte();
-if (!lista.length) { log('Nessuna scheda adatta sotto il prezzo massimo.'); process.exit(1); }
+const lista = RIPRENDI ? [] : await offerte();
+if (!RIPRENDI && !lista.length) { log('Nessuna scheda adatta sotto il prezzo massimo.'); process.exit(1); }
 // Trappola pagata il 3/12 (1,13 $ su una prova da 1,17): molti proprietari fanno pagare il download a gigabyte
 // (inet_down_cost, in $ per GB). I modelli pesano ~94 GB: la scheda si sceglie sul costo TOTALE, ore più download.
-const GB_MODELLI = (foto.length ? 58 : 0) + (clip.length ? 35 : 0) + (reel.length ? 1 : 0);
+const GB_MODELLI = RIPRENDI ? Number(arg('gb-scaricati', 94)) : (foto.length ? 58 : 0) + (clip.length ? 35 : 0) + (reel.length ? 1 : 0);
 // tempi misurati il 3/12 sulla RTX 6000 Ada: foto ~60 s con offload (~25 s attesi con il modello fisso sulla scheda),
 // clip 470 s a 40 passi e 121 fotogrammi; preparazione e download ~10 min
 const oreLavoro = (foto.length * 25 + reel.length * 15 + clip.length * PASSI * 12 * Math.pow(FOTOGRAMMI / 121, 1.2)) / 3600;
@@ -153,6 +158,13 @@ const banda = (o) => (o.inet_down_cost || 0) * GB_MODELLI;
 const costoTot = (o) => oreDi(o) * o.dph_total + banda(o);
 lista.sort((a, b) => costoTot(a) - costoTot(b));
 let sc = lista[0];
+let istanza = null;
+if (RIPRENDI) {
+  istanza = (await vast('GET', `/instances/${RIPRENDI}/`)).instances || {};
+  if (istanza.actual_status !== 'running') { log(`La macchina ${RIPRENDI} non è accesa (${istanza.actual_status}): niente da riprendere.`); process.exit(1); }
+  sc = { id: RIPRENDI, gpu_name: istanza.gpu_name, dph_total: istanza.dph_total, reliability2: istanza.reliability2 || 0, geolocation: istanza.geolocation,
+    machine_id: istanza.machine_id, inet_down_cost: Number(arg('costo-download', istanza.inet_down_cost ?? 0)) };
+}
 const stimaOre = oreDi(sc);
 log(`Scheda: ${sc.gpu_name}, ${sc.dph_total.toFixed(3)} $/h + download ${(sc.inet_down_cost || 0).toFixed(4)} $/GB, affidabilità ${sc.reliability2.toFixed(3)}, ${sc.geolocation}, offerta ${sc.id}`);
 log(`Durata stimata: ${stimaOre.toFixed(1)} h · scheda ${(stimaOre * sc.dph_total).toFixed(2)} $ + download di ${GB_MODELLI} GB ${banda(sc).toFixed(2)} $ = circa ${costoTot(sc).toFixed(2)} $ (tetto ore: ${MAX_ORE}).`);
@@ -160,7 +172,7 @@ if (!VIA) { log('Solo preventivo: aggiungi --via per noleggiare (spesa vera, ser
 if (costoTot(sc) > TETTO) { log('La stima supera il tetto: non noleggio.'); process.exit(1); }
 if (CREDITO_MIN && prima - costoTot(sc) < CREDITO_MIN) { log(`La stima porterebbe il credito sotto ${CREDITO_MIN} $: non noleggio.`); process.exit(1); }
 
-const S = randomBytes(16).toString('hex');
+let S = randomBytes(16).toString('hex');
 const PORTA = 8080;
 const pontePy = gzipSync(readFileSync(join(DIR, 'vast', 'ponte.py'))).toString('base64');
 const onstart = `mkdir -p /work && echo '${pontePy}' | base64 -d | gunzip > /work/ponte.py && cd /work && PONTE_SEGRETO=${S} nohup python3 ponte.py ${PORTA} > /work/ponte.log 2>&1 &`;
@@ -191,9 +203,18 @@ async function ponte(percorso, dati = null, binario = false) {
 }
 
 let base = '';
-const t0 = Date.now();
+// in ripresa il tempo (e quindi la spesa) si conta dall'accensione vera della macchina
+const t0 = RIPRENDI && istanza?.start_date ? istanza.start_date * 1000 : Date.now();
 const misure = { avvio_s: null, modelli_e_lavoro_s: null };
 try {
+ if (RIPRENDI) {
+  id = RIPRENDI;
+  S = ((istanza.onstart || '').match(/PONTE_SEGRETO=([a-f0-9]+)/) || [])[1];
+  const p = istanza.ports?.[`${PORTA}/tcp`]?.[0]?.HostPort;
+  if (!S || !p) throw new Error('non trovo il segreto o la porta della macchina da riprendere');
+  base = `http://${istanza.public_ipaddr.trim()}:${p}`;
+  log(`Riprendo la macchina ${id} (${sc.gpu_name}, ${sc.dph_total.toFixed(3)} $/h), accesa da ${Math.round((Date.now() - t0) / 60000)} min.`);
+ } else {
   // le offerte economiche spariscono in pochi secondi: si prova la successiva, fino a 5
   for (const o of lista.slice(0, 5)) {
     try {
@@ -230,6 +251,7 @@ try {
   await dorme(20000);
   const s1 = await ponte('stato');
   if (/No such file/.test(s1.registro || '')) throw new Error('i file non sono arrivati sulla scheda: ' + s1.registro.slice(-300));
+ }
   const t1 = Date.now();
 
   // ---------- 4. avanzamento e scarico a mano a mano ----------
@@ -265,6 +287,7 @@ try {
     // scarico subito quello che è pronto: se la macchina cade, il fatto resta
     for (const fid of f.foto.filter((x) => !presi.foto.has(x))) {
       const fo = foto.find((x) => x.id === fid);
+      if (!fo) { presi.foto.add(fid); continue; } // in ripresa: già scaricata prima
       const [W, H] = fo.formato === '4:5' ? [1080, 1350] : fo.formato === '1:1' ? [1080, 1080] : [1080, 1920];
       mkdirSync(join(DIR, 'foto-ai'), { recursive: true });
       const grezza = join(DIR, 'foto-ai', `_${fid}.jpg`);
@@ -277,6 +300,7 @@ try {
     }
     for (const rid of f.voci.filter((x) => !presi.voci.has(x))) {
       const r = reel.find((x) => x.id === rid);
+      if (!r) { presi.voci.add(rid); continue; }
       const cart = join(DIR, 'voci', rid);
       mkdirSync(cart, { recursive: true });
       const durate = [];
@@ -295,11 +319,12 @@ try {
       log(`✓ voce ${rid}: ${durate.reduce((a, b) => a + b, 0).toFixed(1)} s`);
     }
     for (const cid of f.clip.filter((x) => !presi.clip.has(x))) {
+      const c = clip.find((x) => x.id === cid);
+      if (!c) { presi.clip.add(cid); continue; } // in ripresa: già scaricata prima
       const cart = join(DIR, 'video-ai', cid);
       mkdirSync(cart, { recursive: true });
       writeFileSync(join(cart, 'clip.mp4'), await ponte(`file/clip/${cid}.mp4`, null, true));
       execFileSync('ffmpeg', ['-nostdin', '-y', '-loglevel', 'error', '-i', join(cart, 'clip.mp4'), '-vf', 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30', '-q:v', '3', join(cart, 'f%04d.jpg')]);
-      const c = clip.find((x) => x.id === cid);
       regV[cid] = { modello: 'Wan-AI/Wan2.2-TI2V-5B (vast.ai)', prompt: c.prompt, voce: c.voce, marchio: c.marchio, passi: PASSI, creata: new Date().toISOString() };
       writeFileSync(join(DIR, 'video-ai', 'registro.json'), JSON.stringify(regV, null, 1));
       presi.clip.add(cid);
