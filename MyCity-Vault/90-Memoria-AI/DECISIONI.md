@@ -2249,3 +2249,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** alle 08:08 Nicola ha mandato la foto del link del preventivo e ha scritto «"I prodotti del tuo negozio" toglielo». Alla domanda su cosa togliere ha scelto tutto il riquadro, non solo il titolo. Chi entra «Solo MyCity» non risponde più a quanti prodotti, che giorni e che momento, e non viene più fermato. L'avviso a Nicola ora gli dice di chiederlo e scriverlo in Admin → Prodotti da inserire. La pagina di Admin resta.
 - **Perché:** decisione di Nicola. Il riquadro era nato poche ore prima (mycity#413, unita).
 - **Colore:** 🟡 codice del sito in un ramo. Richiesta di unione mycity#416, la firma sul merge è di Nicola.
+
+## 2026-12-03 08:50 — Il «Solo MyCity» del venditore non si cambia più dal link del preventivo
+- **Cosa:** verso le 08:30 Nicola ha scritto «il cliente non può cambiare ciò che aveva selezionato il venditore». L'AD ha spiegato cosa aveva capito e Nicola ha risposto «Hai capito bene». Il buco: il «Solo MyCity» del venditore si salvava come abbonamento vuoto, e dal link il titolare poteva scegliere un abbonamento e i servizi. Ora vede solo il negozio su MyCity, fermo, e il server rifiuta un abbonamento mandato a mano.
+- **Cosa resta uguale:** senza venditore l'abbonamento lo sceglie il titolare. Con un abbonamento del venditore e i servizi lasciati vuoti, i servizi li sceglie il titolare: è la regola del 2/12, che Nicola non ha cambiato.
+- **Colore:** 🟡 codice del sito in un ramo, nella stessa richiesta di unione della mycity#416. La firma sul merge è di Nicola.
