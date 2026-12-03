@@ -1,7 +1,7 @@
 {
   "sessione": "S12",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:39",
+  "aggiornato": "2026-12-03 18:40",
   "finita": false,
   "lotti": [
     {
@@ -400,18 +400,18 @@
       "dimensione": "ai-endpoints",
       "titolo": "Il filtro che toglie dalla scheda le promesse oltre l'abbonamento è spento sul Premium e non capisce «a settimana»",
       "severita": "grave",
-      "file": "lib/agenti/scheda.ts:282-290 · lib/agenti/scheda.ts:299-306 · lib/agenti/scheda.ts:417-422 · lib/agenti/scheda.ts:434-438 · lib/agenzia/ordine-sdg.ts:281-291 · lib/agenti/attivita.ts:86",
-      "descrizione": "promessaFuoriFascia dovrebbe scartare le frasi dell'AD che promettono più post o video di quelli del listino. Ha tre buchi. Primo: per il Premium SOPRA vale null e la funzione esce subito (riga 290, «if (!sopra) return false»), prima dei controlli sui numeri delle righe 299-306. Così nel Premium passa qualunque numero di post e video. Secondo: il numero si confronta sempre col listino mensile, anche se la frase dice «a settimana» o «al giorno». Nel Business «2 video brevi a settimana» passa (2 ≤ 2), e nel Base «un post al giorno» passa (1 ≤ 8). Terzo: pulisci usa il filtro solo su su_misura (434-438), non su perche_consigliato, gancio e offerta (417-422). Il testo su misura della fascia scelta non resta nella scheda: entra nell'ordine di SDG (ordine-sdg.ts:281-291, dallaScheda.servizi) e nei passi «perLui» dell'agente (attivita.ts:86).",
+      "file": "lib/agenti/scheda.ts:282-290 · lib/agenti/scheda.ts:299-306 · lib/agenti/scheda.ts:434-438 · lib/agenzia/ordine-sdg.ts:281-291 · lib/agenti/attivita.ts:86",
+      "descrizione": "promessaFuoriFascia dovrebbe scartare le frasi dell'AD che promettono più post o video di quelli del listino. Ha due buchi. Primo: per il Premium SOPRA vale null e la funzione esce subito (riga 290, «if (!sopra) return false»), prima dei controlli sui numeri delle righe 299-306. Così nel Premium passa qualunque numero di post e video. Secondo: il numero si confronta sempre col listino mensile, anche se la frase dice «a settimana» o «al giorno». Nel Business «2 video brevi a settimana» passa (2 ≤ 2), e nel Base «un post al giorno» passa (1 ≤ 8). Il gemello del cervello (cervello/scheda-cliente.mjs) invece controlla i numeri anche sul Premium e moltiplica per 4 i post «a settimana»: le due versioni della stessa regola dicono cose diverse. Il testo su misura che passa il filtro (pulisci, righe 434-438) entra nell'ordine di SDG (ordine-sdg.ts:281-291, dallaScheda.servizi) e nei passi «perLui» dell'agente (attivita.ts:86).",
       "impatto": "La scheda di un bar consiglia il Business, e l'AD scrive «2 video brevi a settimana». Il listino stesso dice «12 post al mese, 3 a settimana, con 2 video brevi», quindi è un errore facile. La frase passa: l'agente la usa per vendere a 200 € al mese, e SDG la ritrova come istruzione nell'ordine. Promessi 8 video al mese contro i 2 del listino: o SDG li gira in perdita, o il titolare si sente ingannato. Nel Premium da 300 € la stessa frase con «10 video al mese» (listino 4) passa senza nessun controllo.",
-      "fix": "Separare i controlli sui numeri dalla regola «fascia più alta»: niente return anticipato, il confronto con post e video del listino vale anche nel Premium. Riportare il numero al mese quando la frase dice «a settimana» (×4) o «al giorno»/«ogni giorno» (×30). Usare lo stesso controllo, con la fascia consigliata, su perche_consigliato, gancio e offerta.",
+      "fix": "Separare i controlli sui numeri dalla regola «fascia più alta»: niente return anticipato, il confronto con post e video del listino vale anche nel Premium. Riportare il numero al mese quando la frase dice «a settimana» (×4) o «al giorno»/«ogni giorno» (×30), come fa già cervello/scheda-cliente.mjs.",
       "causa_radice": "Il ritorno anticipato era pensato per la sola regola SOPRA (la frase che nomina una fascia più alta) e ha spento per errore anche i controlli numerici. Le prove del collaudo del 27/11 (su-misura.test.tsx, FUORI/GIUSTE) non hanno nessun caso Premium oltre il listino e nessuna unità di tempo.",
       "prova": "cd /tmp/claude-0/s/642152247148/scratchpad/wt-L03 && VITE_CONFIG_NATIVE_IGNORE_WARNING=true npx vitest run --config tests/s12/vitest.s12.config.ts tests/s12/L03-promesse-fuori-fascia.test.ts",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "ROSSA: 5 failed | 1 passed. Premium «10 video al mese e 40 post» → false (atteso true). Business «2 video brevi a settimana» → false. Base «un post al giorno» → false. pulisci lascia nella scheda la frase su misura del Premium con 10 video. pulisci lascia perche_consigliato del Base che promette 4 video. Passa solo il controllo del listino (20/4/2/8). tests/unit/agenti/su-misura.test.tsx e paletti.test.ts restano verdi.",
+      "esito_prova": "ROSSA: 5 failed | 1 passed. Premium «10 video al mese e 40 post» → false (atteso true). Business «2 video brevi a settimana» → false. Base «un post al giorno» → false. pulisci lascia nella scheda la frase su misura del Premium con 10 video. (Il quinto rosso, sul perché del consiglio, il verificatore non lo conta: quel controllo il filtro non l'ha mai promesso.) tests/unit/agenti/su-misura.test.tsx e paletti.test.ts restano verdi.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: prova rilanciata, 5 rossi come scritto; con frasi sue passano Premium «40 post e 10 reel al mese» e Base «5 post a settimana». Confermati i buchi Premium e «a settimana», tolto il terzo (mai promesso). Grave regge, al limite basso: nessuna risposta vera dell'AD così osservata.",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
