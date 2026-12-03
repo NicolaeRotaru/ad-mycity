@@ -425,6 +425,40 @@ test("applica: chiudere un grave vuole il verificatore; la chiave che non agganc
   const storta = applicaAlRegistro(problemi, [{ nome: "S01", r: { ricontrolli: [{ ...k, chiave: "x|y" }] } }], { data: "2026-11-20", base: "b", ora: "2026-11-20 10:00" });
   assert.ok(storta.rossi.some((x) => x.includes("aggancia 0 voci")));
 });
+test("applica: un ricontrollo su una voce chiusa da altri diventa una nota, e la voce resta chiusa (strada A, 3/12)", () => {
+  const opz = { data: "2026-12-03", base: "b", ora: "2026-12-03 21:00" };
+  const chiusa = { dimensione: "pagamenti-stripe", titolo: "Il rimborso dopo il bonifico non si riprende", severita: "grave", stato: "riparato", chiuso_da: "PR #411" };
+  const k = { chiave: "pagamenti-stripe|il rimborso dopo il bonifico non si riprende", esito: "cambiato", prova: "grep -n x lib/y.ts", prova_tipo: "comando", prova_eseguita: true, esito_prova: "riga 3", nota: "cambiata" };
+  const e = applicaAlRegistro([chiusa], [{ nome: "S01", r: { ricontrolli: [k] } }], opz);
+  assert.deepEqual(e.rossi, [], "una voce chiusa da altri non ferma più il registro");
+  assert.equal(e.problemi[0].stato, "riparato", "la chiusura di chi ripara non si scavalca");
+  assert.equal(e.problemi[0].chiuso_da, "PR #411");
+  assert.equal(e.problemi[0].riverifica_3_12?.voce_gia_chiusa, "riparato", "il ricontrollo resta come nota sulla voce");
+  assert.equal(e.problemi[0].riverifica_3_12?.esito, "cambiato");
+  assert.equal(e.conti.note_su_chiuse, 1);
+  assert.equal(e.conti.riverificati, 0, "una nota su una voce chiusa non conta come ricontrollo applicato");
+  // un «non più vero» su una voce chiusa non la sposta in «già riparato prima»
+  const npv = applicaAlRegistro([chiusa], [{ nome: "S01", r: { ricontrolli: [{ ...k, esito: "non_piu_vero", verificato: true, verificato_da: "qa" }] } }], opz);
+  assert.equal(npv.problemi[0].stato, "riparato");
+  assert.equal(npv.conti.chiusi, 0);
+  // una falla su una voce chiusa si porta lo stesso a Nicola: decide lui se nasconderla
+  const falla = applicaAlRegistro([chiusa], [{ nome: "S01", r: { ricontrolli: [{ ...k, falla: true }] } }], opz);
+  assert.deepEqual(falla.daRiservare, [{ chiave: k.chiave, sessione: "S01" }]);
+  assert.equal(falla.problemi[0].riverifica_3_12?.falla, true);
+  // tutti gli stati chiusi, non solo «riparato»
+  for (const stato of ["chiuso", "gia_riparato_prima"]) {
+    const x = applicaAlRegistro([{ ...chiusa, stato }], [{ nome: "S01", r: { ricontrolli: [k] } }], opz);
+    assert.deepEqual(x.rossi, [], stato);
+    assert.equal(x.problemi[0].stato, stato);
+  }
+  // uno stato che non è né aperto né chiuso resta rosso
+  const strana = applicaAlRegistro([{ ...chiusa, stato: "doppione" }], [{ nome: "S01", r: { ricontrolli: [k] } }], opz);
+  assert.ok(strana.rossi.some((x) => x.includes("non è aperta né chiusa")));
+  // la voce aperta va avanti come prima
+  const aperta = applicaAlRegistro([{ ...chiusa, stato: "aperto" }], [{ nome: "S01", r: { ricontrolli: [k] } }], opz);
+  assert.equal(aperta.conti.riverificati, 1);
+  assert.equal(aperta.problemi[0].riverifica_3_12?.voce_gia_chiusa, undefined);
+});
 test("preventivo: oltre 2 milioni di token serve la firma", () => {
   const T = JSON.parse(readFileSync(TEMI, "utf8"));
   const piano = { onde: [["S02"]], sessioni: { S02: { lotti: [{}, {}, {}] } } };

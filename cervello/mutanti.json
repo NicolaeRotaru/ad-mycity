@@ -11730,6 +11730,24 @@
    "test": "cervello/test/radiografia-sessioni.test.mjs"
   },
   {
+   "lotto": null,
+   "difetto": "radiografia-in-sessioni",
+   "file": "cervello/radiografia-sessioni.mjs",
+   "test": "cervello/test/radiografia-sessioni.test.mjs",
+   "nome": "strada A (3/12): un ricontrollo su una voce chiusa da altri torna rosso e ferma il registro",
+   "cerca": "      if (STATI_CHIUSI.has(v.stato)) {",
+   "sostituisci": "      if (false) {"
+  },
+  {
+   "lotto": null,
+   "difetto": "radiografia-in-sessioni",
+   "file": "cervello/radiografia-sessioni.mjs",
+   "test": "cervello/test/radiografia-sessioni.test.mjs",
+   "nome": "strada A (3/12): una falla vista su una voce già chiusa non arriva più a Nicola fra le voci da riservare",
+   "cerca": "        if (k.falla === true && k.esito !== \"non_piu_vero\") daRiservare.push({ chiave: k.chiave, sessione: nome });",
+   "sostituisci": "        if (false) daRiservare.push({ chiave: k.chiave, sessione: nome });"
+  },
+  {
    "difetto": "ci-tre-minuti · fette",
    "nome": "la ricucitura a schermo torna a uscire 0 con una fetta mancante",
    "file": "cervello/test-cervello.mjs",
