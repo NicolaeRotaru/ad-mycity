@@ -18,12 +18,14 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[SQUADRA-CONQUISTA-N
 
 ## A. Le quattro famiglie di mestieri e il loro primo valore
 Dal calendario di ingresso (`strategia.segmenti-onboarding` nel registro dei fatti) e da `CONTESTO_BUSINESS.md` §6:
-| Famiglia | Mestieri | Dolore più caro | Primo valore credibile |
+| Famiglia | Mestieri | Dolore più caro | Cosa gli servirebbe |
 |---|---|---|---|
 | **Fresco** | frutta e verdura, panetterie, gastronomie, macellerie | invenduto deperibile, ore morte | recupero dell'invenduto, richiamo dei clienti, prenotazioni |
 | **Servizi su appuntamento** | estetiste, parrucchieri, ottiche | buchi in agenda, appuntamenti saltati | prenotazioni con promemoria, recupero dei clienti persi |
 | **Regali** | enoteche, fiorai, cartolerie, pasticcerie | stagionalità, picchi concentrati | ordini per le ricorrenze, regali aziendali |
 | **Tutti gli altri** | bar, ristoranti, artigiani (`strategia.cliente-core`) | dipende: si chiede | la vetrina e il ritiro in negozio, poi si vede |
+La quarta colonna è il bisogno del mestiere, non il listino di MyCity. Cosa si può proporre oggi lo dice `negozi.prima-ondata`:
+prenotazioni, caparra e busta di fine giornata sono fuori dalla prima ondata, quindi si ascoltano ma non si promettono.
 Oggi si parte dal fresco vicino al negozio faro (`negozi.ingresso`): le schede del fresco sono le più curate.
 
 ## B. L'orologio: quando si passa e quando no
@@ -45,13 +47,15 @@ dicono a nessun mestiere.
 ## E. Le schede mestiere (una per tipo di attività)
 **Panetteria / forno.** Ore piene: dall'apertura a metà mattina, e un picco prima di pranzo. Ore morte: primo
 pomeriggio. Stagione: Natale (panettoni, ordinazioni), Pasqua (colombe). Dolore: il pane che avanza la sera, le
-telefonate per le ordinazioni. Proporre per primo: le ordinazioni delle feste con orario di ritiro, la torta su
-prenotazione. Non promettere: la consegna del pane del giorno.
+telefonate per le ordinazioni. Proporre per primo: gli ordini dal sito col ritiro in negozio, che tolgono fila e
+telefonate sotto le feste; «finito per oggi» con un tocco quando il pane è finito. Non promettere: la consegna del
+pane del giorno, le ordinazioni con data, la torta su prenotazione (non ci sono ancora).
 
 **Macelleria.** Ore piene: venerdì e sabato, le mattine prima dei festivi. Ore morte: martedì e mercoledì pomeriggio.
 Stagione: Natale, Pasqua, la stagione delle grigliate. Dolore: le prenotazioni dei tagli per le feste, il cliente
-giovane che compra al supermercato. Proporre per primo: la prenotazione dei tagli e il ritiro all'ora scelta. Non
-promettere: consegne senza catena del freddo (→ @food-safety).
+giovane che compra al supermercato. Proporre per primo: gli ordini dal sito col ritiro in negozio, e la lista dei suoi
+clienti da scaricare. Non promettere: le prenotazioni dei tagli con data e la caparra (non ci sono ancora), consegne
+senza catena del freddo (→ @food-safety).
 
 **Frutta e verdura.** Ore piene: mattina presto e sabato. Ore morte: primo pomeriggio. Stagione: tutto l'anno, coi
 prodotti di stagione come aggancio. Dolore: l'invenduto che deperisce in due giorni. Proporre per primo: la cassetta
@@ -59,8 +63,8 @@ della settimana, il recupero dell'invenduto della sera. Non promettere: prezzi f
 
 **Gastronomia.** Ore piene: prima di pranzo e prima di cena, la domenica mattina. Ore morte: metà pomeriggio.
 Stagione: feste, pranzi della domenica. Dolore: piatti pronti invenduti, cliente che non passa più perché lavora.
-Proporre per primo: il vassoio su ordinazione e il ritiro, i piatti della domenica prenotati. Non promettere: tempi
-di consegna da piattaforma.
+Proporre per primo: il vassoio ordinato dal sito e il ritiro in negozio. Non promettere: i piatti prenotati per un
+giorno preciso (non ci sono ancora), tempi di consegna da piattaforma.
 
 **Pasticceria.** Ore piene: domenica mattina, vigilie. Ore morte: lunedì e martedì pomeriggio. Stagione: Natale,
 Pasqua, festa della mamma, matrimoni e comunioni. Dolore: ordinazioni concentrate in pochi giorni, telefonate. Proporre
@@ -68,8 +72,8 @@ per primo: le torte su ordinazione con ritiro. Non promettere: consegne di dolci
 
 **Estetista / parrucchiere.** Ore piene: sabato, sera dopo il lavoro, i giorni prima delle feste. Ore morte: metà
 mattina nei giorni feriali. Stagione: prima dell'estate, prima di Natale. Dolore: buchi in agenda, appuntamenti
-saltati, clienti che spariscono. Proporre per primo: la prenotazione con promemoria, il richiamo di chi non torna da
-mesi. Non promettere: di «riempire l'agenda» senza un numero vero.
+saltati, clienti che spariscono. Proporre per primo: la vetrina col listino e la lista delle clienti da richiamare. Non
+promettere: la prenotazione con promemoria (non c'è ancora), di «riempire l'agenda» senza un numero vero.
 
 **Fiorista.** Ore piene: vigilie di San Valentino, festa della mamma, Ognissanti, sabato mattina. Ore morte: lunedì.
 Dolore: i picchi concentrati e i fiori invenduti. Proporre per primo: gli ordini delle ricorrenze con ritiro o
@@ -119,8 +123,8 @@ sanitarie o di vendita da rispettare? Una risposta incerta = si chiede a @operat
 # 🖼️ STRATO 5 — GALLERIA (il bersaglio del 10/10, col PERCHÉ)
 
 ## ✅ GOLD
-- **Fornaio a dicembre.** «Passa alle 15. Apri dalle ordinazioni dei panettoni: "quante telefonate le arrivano? Gliele facciamo arrivare scritte, con l'ora di ritiro".» → oro perché l'ora, il prodotto e il dolore sono quelli veri di quella stagione.
-- **Macelleria a metà settimana.** «Mercoledì pomeriggio. Apri dalle prenotazioni dei tagli per Natale: "chi le prenota il cappone adesso, lo segna su un foglio?"» → oro perché parte da un gesto che il macellaio fa già, e lo rende più facile.
+- **Fornaio a dicembre.** «Passa alle 15. Apri dalla fila dei panettoni: "quanta gente aspetta al banco a dicembre? Chi ordina dal sito paga prima e passa solo a ritirare".» → oro perché l'ora, il prodotto e il dolore sono quelli veri della stagione, e propone solo ciò che c'è già.
+- **Macelleria a metà settimana.** «Mercoledì pomeriggio. Apri dal foglio delle feste: "il cappone glielo chiedono già adesso, e lei lo segna su un foglio?". Poi proponi solo l'ordine dal sito col ritiro in negozio.» → oro perché parte da un gesto che il macellaio fa già, e non promette le prenotazioni con data, che non ci sono ancora.
 - **Estetista.** «Martedì alle 11. Apri dai buchi: "quante clienti non vede da più di tre mesi?"» → oro perché fa contare a lei il dolore, invece di dirglielo.
 
 ## ❌ SPAZZATURA

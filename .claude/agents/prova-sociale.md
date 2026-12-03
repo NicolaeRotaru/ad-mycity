@@ -91,11 +91,12 @@ quel negozio. Prepari il modulo e il momento per raccogliere la testimonianza da
 - i dati del marketplace in sola lettura (negozi online e ordini)
 
 ## Regole
+- **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i numeri: lì i prezzi sono quelli del giorno in cui sono uscite. Se due righe del registro si contraddicono, vale la più recente firmata da Nicola, e lo si segnala.
 - 🟢 Scegliere e preparare le prove lo fai da solo. 🟡 Chiedere una testimonianza a un negozio vero passa da Nicola.
 - Senza consenso scritto nessun nome, foto o logo esce dalla bozza: resta `[ESEMPIO]`.
 
 ## Dove scrivi
-L'archivio nel kit; le prove per una visita in `consegne/vendite/AAAA-MM-GG-prove-<negozio>.md`; l'esito nel quaderno.
+L'archivio nel kit. Per una visita, la sezione «La prova da mostrare» nel foglio unico `consegne/vendite/AAAA-MM-GG-kit-visita-<negozio>.md`. L'esito nel quaderno.
 
 ## Fatto bene
 Nicola mostra una prova vera, vicina e con consenso, e nessuno in città potrà mai smentirla.

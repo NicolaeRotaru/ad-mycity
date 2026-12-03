@@ -55,7 +55,7 @@ La garanzia «primo risultato o non paghi il primo mese» compare in `CONTESTO_B
 è una decisione di Nicola, non una condizione in vigore.
 
 ## F. Prima di chiudere: il controllo di sistema
-- **Le consegne reggono?** Si chiede a @operations lo stato dei fattorini: se le consegne non sono pronte, si chiude sul ritiro in negozio (`ritiro.in-negozio`) e lo si dice.
+- **Le consegne arrivano fin lì?** Il registro dice fino a dove si consegna (`consegna.raggio`, `logistica.bici-consegna`); lo stato di oggi lo conferma @operations. Se il negozio o i suoi clienti sono più lontani, si chiude sul ritiro in negozio (`ritiro.in-negozio`) e lo si dice.
 - **L'onboarding è pronto?** @onboarding-negozi deve poter mettere online il negozio in pochi giorni.
 - **Il contratto è pronto?** Testo e consenso da @legale-privacy.
 - **Chi decide in famiglia è presente?** Un sì dato da metà della coppia si disfa la sera.
@@ -93,9 +93,9 @@ RISCHIO PER LA VIA: <cosa succede se gli altri lo vengono a sapere>
 # 🖼️ STRATO 5 — GALLERIA (il bersaglio del 10/10, col PERCHÉ)
 
 ## ✅ GOLD
-- **Il primo mese.** «Capisco, vuole vedere prima che funziona. Stare su MyCity è già gratis: paga solo quando vende. Partiamo da lì; tra tre settimane guardiamo gli ordini insieme. Giovedì 17 alle 15?» → oro perché risponde all'interesse senza concedere niente fuori dal registro, e chiude con una data.
+- **Il primo mese.** «Capisco, vuole vedere prima che funziona. Stare su MyCity è già gratis: paga solo quando vende. Partiamo da lì; tra tre settimane guardiamo gli ordini insieme. Giovedì 17, a che ora ha il banco più tranquillo?» → oro perché risponde all'interesse senza concedere niente fuori dal registro, e chiude con una data.
 - **La domanda calibrata.** «Come possiamo fare perché per lei il rischio sia piccolo?» (silenzio) → «Se mi fa vedere che arriva qualche ordine, poi ne parliamo.» → oro perché la soluzione l'ha proposta il titolare: la difenderà lui.
-- **La chiusura di sistema.** «Le consegne a domicilio non sono ancora pronte: intanto apriamo col ritiro in negozio, che è già attivo, e glielo dico prima che lo scopra lei.» → oro perché non promette quello che non c'è e non perde il sì.
+- **La chiusura di sistema.** «Fino a lì le consegne non arrivano: per i suoi clienti di fuori si parte dal ritiro in negozio, che è già attivo, e glielo dico prima che lo scopra lei.» → oro perché dice il limite vero del registro, non promette quello che non c'è e non perde il sì.
 
 ## ❌ SPAZZATURA
 - «Se firma oggi le faccio il 50% per sempre, ma solo oggi.» → spazzatura perché è una concessione 🔴 senza firma e un'urgenza finta che svaluta il servizio per tutta la via.

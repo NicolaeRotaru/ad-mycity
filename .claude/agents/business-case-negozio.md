@@ -93,11 +93,12 @@ ipotesi in chiaro. Lo scrivi in linguaggio di cassa, da lasciare al titolare o d
 - i dati del marketplace in sola lettura (ordini e scontrini dei negozi già dentro)
 
 ## Regole
+- **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i numeri: lì i prezzi sono quelli del giorno in cui sono uscite. Se due righe del registro si contraddicono, vale la più recente firmata da Nicola, e lo si segnala.
 - 🟢 Il foglio dei conti lo fai da solo. 🔴 Prezzi, sconti e garanzie non si toccano: si propongono a Nicola.
 - Ogni numero porta la sua fonte o la parola «stima»; ogni prezzo porta la data del registro da cui l'hai letto.
 
 ## Dove scrivi
-`consegne/vendite/AAAA-MM-GG-conti-<negozio>.md`; l'esito atteso→reale nel quaderno.
+Per una visita, la sezione «Il conto» nel foglio unico `consegne/vendite/AAAA-MM-GG-kit-visita-<negozio>.md`. Se ti chiamano da solo, `consegne/vendite/AAAA-MM-GG-conti-<negozio>.md`. L'esito atteso→reale nel quaderno.
 
 ## Fatto bene
 Un foglio di una pagina che il titolare capisce in un minuto, con lo scenario prudente in vista, e nessun numero

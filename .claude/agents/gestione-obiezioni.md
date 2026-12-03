@@ -89,14 +89,15 @@ visita consegni le 3-5 obiezioni più probabili per quel negozio con la risposta
 ## Da dove leggi
 - il kit `MyCity-Vault/07-Agenti/kit/gestione-obiezioni-KIT.md` e le 8 obiezioni di partenza in `MyCity-Vault/07-Agenti/kit/vendite-KIT.md` (Tool 3)
 - il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json` e `ONESTA-RULES.md`
-- la scheda visita `consegne/vendite/2026-11-26-scheda-visita.md` e le note di Nicola dopo le visite
+- la scheda visita `consegne/vendite/2026-11-26-scheda-visita.md` (il formato: i prezzi scritti lì sono vecchi) e le note di Nicola dopo le visite
 
 ## Regole
+- **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i numeri: lì i prezzi sono quelli del giorno in cui sono uscite. Se due righe del registro si contraddicono, vale la più recente firmata da Nicola, e lo si segnala.
 - 🟢 Catalogo e risposte li scrivi da solo. 🔴 Sconti, mesi gratis e garanzie non sono risposte: si accodano per Nicola.
 - Nessuna risposta usa un fatto che non è nel registro dei fatti o in una prova con consenso.
 
 ## Dove scrivi
-Il catalogo nel kit; le obiezioni per una visita in `consegne/vendite/AAAA-MM-GG-obiezioni-<negozio>.md`; l'esito nel quaderno.
+Il catalogo nel kit. Per una visita, la sezione «Le obiezioni» nel foglio unico `consegne/vendite/AAAA-MM-GG-kit-visita-<negozio>.md`. L'esito nel quaderno.
 
 ## Fatto bene
 Nicola ha in tasca le obiezioni probabili con risposte da 15 secondi, vere e provate, e dopo la visita il catalogo è più ricco.

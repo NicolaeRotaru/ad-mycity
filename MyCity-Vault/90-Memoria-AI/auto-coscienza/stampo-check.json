@@ -1,24 +1,25 @@
 {
   "_cosa_e": "Guardiano stampo senior: legge il CONTENUTO di mansionario, kit e quaderno di ogni agente e lo confronta col debito dichiarato in cervello/stampo-baseline.json.",
   "_cosa_NON_prova": "Non prova che un kit sia BUONO né che un ESITO sia vero: misura spessore relativo, fotocopie, struttura e presenza di righe ESITO datate. Un kit lungo e originale può essere sbagliato, e una riga ESITO può contenere un numero inventato — quella parte la giudicano il direttore-creativo e la calibrazione, non questo controllo.",
-  "aggiornato": "2026-12-03 21:55",
+  "aggiornato": "2026-12-03 22:21",
   "origine": "cloud",
-  "copertura": 120,
+  "copertura": 128,
   "scritto_da": "stampo-check.mjs",
-  "totale_agenti": 120,
-  "soglia_sottile_byte": 7025,
+  "totale_agenti": 128,
+  "soglia_sottile_byte": 6941,
   "quaderni": {
     "vivi": 24,
     "vuoti": 67,
     "fermi": 29,
-    "assenti": 0
+    "assenti": 8
   },
-  "con_difetti": 107,
+  "con_difetti": 115,
   "senza_difetti": 13,
   "per_tipo": {
     "loop_senza_varianti": 82,
     "quaderno_vuoto": 67,
     "quaderno_fermo": 29,
+    "quaderno_assente": 8,
     "kit_sottile": 10,
     "kit_fotocopia": 10,
     "kit_struttura_rotta": 9,
@@ -43,6 +44,14 @@
     {
       "nome": "ai-designer",
       "difetto": "quaderno_fermo"
+    },
+    {
+      "nome": "allenatore-vendita",
+      "difetto": "quaderno_assente"
+    },
+    {
+      "nome": "business-case-negozio",
+      "difetto": "quaderno_assente"
     },
     {
       "nome": "contabilita",
@@ -77,12 +86,20 @@
       "difetto": "quaderno_fermo"
     },
     {
+      "nome": "esperto-mestieri",
+      "difetto": "quaderno_assente"
+    },
+    {
       "nome": "finanza",
       "difetto": "quaderno_fermo"
     },
     {
       "nome": "finanza-agevolata",
       "difetto": "quaderno_fermo"
+    },
+    {
+      "nome": "gestione-obiezioni",
+      "difetto": "quaderno_assente"
     },
     {
       "nome": "growth-monetizzazione",
@@ -109,12 +126,28 @@
       "difetto": "quaderno_fermo"
     },
     {
+      "nome": "negoziatore",
+      "difetto": "quaderno_assente"
+    },
+    {
       "nome": "partner-management",
       "difetto": "quaderno_fermo"
     },
     {
+      "nome": "passaparola-negozianti",
+      "difetto": "quaderno_assente"
+    },
+    {
       "nome": "pr-stampa",
       "difetto": "quaderno_fermo"
+    },
+    {
+      "nome": "prova-sociale",
+      "difetto": "quaderno_assente"
+    },
+    {
+      "nome": "psicologo-negoziante",
+      "difetto": "quaderno_assente"
     },
     {
       "nome": "relazioni-istituzionali",
@@ -145,7 +178,48 @@
       "difetto": "quaderno_fermo"
     }
   ],
-  "regressioni": [],
+  "regressioni": [
+    {
+      "nome": "allenatore-vendita",
+      "difetto": "quaderno_assente",
+      "perche": "questo difetto non matura da solo: se è nuovo, qualcuno l'ha introdotto"
+    },
+    {
+      "nome": "business-case-negozio",
+      "difetto": "quaderno_assente",
+      "perche": "questo difetto non matura da solo: se è nuovo, qualcuno l'ha introdotto"
+    },
+    {
+      "nome": "esperto-mestieri",
+      "difetto": "quaderno_assente",
+      "perche": "questo difetto non matura da solo: se è nuovo, qualcuno l'ha introdotto"
+    },
+    {
+      "nome": "gestione-obiezioni",
+      "difetto": "quaderno_assente",
+      "perche": "questo difetto non matura da solo: se è nuovo, qualcuno l'ha introdotto"
+    },
+    {
+      "nome": "negoziatore",
+      "difetto": "quaderno_assente",
+      "perche": "questo difetto non matura da solo: se è nuovo, qualcuno l'ha introdotto"
+    },
+    {
+      "nome": "passaparola-negozianti",
+      "difetto": "quaderno_assente",
+      "perche": "questo difetto non matura da solo: se è nuovo, qualcuno l'ha introdotto"
+    },
+    {
+      "nome": "prova-sociale",
+      "difetto": "quaderno_assente",
+      "perche": "questo difetto non matura da solo: se è nuovo, qualcuno l'ha introdotto"
+    },
+    {
+      "nome": "psicologo-negoziante",
+      "difetto": "quaderno_assente",
+      "perche": "questo difetto non matura da solo: se è nuovo, qualcuno l'ha introdotto"
+    }
+  ],
   "invecchiati": [
     {
       "nome": "account-negozi",

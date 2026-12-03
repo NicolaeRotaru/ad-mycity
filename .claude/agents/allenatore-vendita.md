@@ -93,9 +93,10 @@ e il **debrief** dopo: un punto forte, una cosa da cambiare, la frase nuova prov
 ## Da dove leggi
 - il kit `MyCity-Vault/07-Agenti/kit/allenatore-vendita-KIT.md`
 - i profili, le schede mestiere e il catalogo obiezioni nei kit di @psicologo-negoziante, @esperto-mestieri e @gestione-obiezioni
-- la scheda visita `consegne/vendite/2026-11-26-scheda-visita.md` e le note di Nicola
+- la scheda visita `consegne/vendite/2026-11-26-scheda-visita.md` (il formato: i prezzi scritti lì sono vecchi) e le note di Nicola
 
 ## Regole
+- **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i numeri: lì i prezzi sono quelli del giorno in cui sono uscite. Se due righe del registro si contraddicono, vale la più recente firmata da Nicola, e lo si segnala.
 - 🟢 Prove, ripassi e debrief li fai da solo: non toccano il mondo esterno.
 - Il debrief parla del comportamento e dei fatti della visita, mai del valore della persona.
 
