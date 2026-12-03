@@ -450,6 +450,9 @@
     const tit = el.querySelector('.titolo');
     if (!f && !adesivo) el.querySelector('.carta').style.top = '300px';
     adatta(tit, f ? 92 : 132, 52, adesivo ? 560 : (f ? 360 : 560), 900);
+    // Trappola del 3/12 (collaudo settimane 3-4): nelle storie con l'adesivo il riquadro parte a 300 e copriva la scritta
+    // «Foto creata con l'AI» (a 286). La scritta va subito sotto il riquadro, dentro la zona sicura.
+    if (f && f.ai && adesivo) { const chip = f.el.querySelector('.chip-ai'), carta = el.querySelector('.carta'); if (chip && carta) chip.style.top = (carta.offsetTop + carta.offsetHeight + 24) + 'px'; }
     STATO = { tipo: 'storia', el, f, finestra, M, marchio };
     return { durata: 6, larghezza: 1080, altezza: 1920, tagli: [] };
   }

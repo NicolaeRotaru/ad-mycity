@@ -18,6 +18,11 @@ const PAGINE = {
 };
 // Nella foto a pagina intera la barra fissa in basso del sito finirebbe a metà pagina, sopra i contenuti:
 // prima di scattare si nascondono gli elementi fissati al bordo basso (barra di navigazione, avvisi).
+// Niente prezzi dei prodotti nei contenuti (regola d'onestà; collaudo del 3/12: «5,00 €» in grande nel reel del pesto).
+// Si nasconde ogni testo-foglia che contiene il simbolo dell'euro: lo spazio resta, il prezzo no.
+async function nascondiPrezzi(p) {
+  await p.evaluate(() => document.querySelectorAll('body *').forEach((e) => { if (!e.children.length && /€/.test(e.textContent)) e.style.visibility = 'hidden'; }));
+}
 async function nascondiBarre(p) {
   await p.evaluate(() => { for (const el of document.querySelectorAll('body *')) { const c = getComputedStyle(el); if ((c.position === 'fixed' || c.position === 'sticky') && c.bottom === '0px') el.style.display = 'none'; } });
 }
@@ -30,6 +35,7 @@ for (const [nome, via] of Object.entries(PAGINE)) {
   if (await rifiuta.count()) await rifiuta.first().click().catch((e) => console.warn(`avviso dei cookie non chiuso su ${nome}: ${e.message}`));
   await p.waitForTimeout(1500);
   await nascondiBarre(p);
+  await nascondiPrezzi(p);
   await p.screenshot({ path: join(OUT, `${nome}.png`), fullPage: true });
   console.log('ok', nome);
 }
@@ -50,6 +56,7 @@ for (const [nome, via] of Object.entries(PRODOTTI)) {
   }
   if (!buona) { console.log('SALTATA (errore sul sito)', nome); continue; }
   await nascondiBarre(p);
+  await nascondiPrezzi(p);
   await p.screenshot({ path: join(OUT, `${nome}.png`), fullPage: true });
   console.log('ok', nome);
 }

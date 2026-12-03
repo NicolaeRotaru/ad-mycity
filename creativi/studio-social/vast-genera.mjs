@@ -149,7 +149,7 @@ async function offerte() {
   // niente host in Cina, Hong Kong e Russia: lì Hugging Face è lento o bloccato
   // solo schede da lavoro note: le GB10 (DGX Spark) hanno un processore ARM e l'immagine x86 non ci gira; le CMP sono schede da mining strozzate
   const scartate = leggiScartate();
-  return (j.offers || []).filter((o) => !/\b(CN|HK|RU)\b/.test(o.geolocation || '') && /RTX PRO|L40|A40|A6000|6000Ada|5880Ada|A100|H100/.test(o.gpu_name || '') && !/CMP/.test(o.gpu_name || '') && !scartate[o.machine_id]);
+  return (j.offers || []).filter((o) => !/\b(CN|HK|RU)\b/.test(o.geolocation || '') && /RTX PRO|L40|A40|A6000|6000Ada|5880Ada|A100|H100|RTX 3090|RTX 4090|RTX 5090|RTX A5000|RTX 4080/.test(o.gpu_name || '') && !/CMP/.test(o.gpu_name || '') && !scartate[o.machine_id]);
 }
 
 let prima = await credito();

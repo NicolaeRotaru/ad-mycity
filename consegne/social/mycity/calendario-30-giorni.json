@@ -3324,19 +3324,19 @@
   "gancio": "Quale fascia scegliere?",
   "slide": [
    {
-    "titolo": "Quale fascia scegliere?",
-    "testo": "7 fasce, dalle 7:30 alle 21. Ti aiutiamo a scegliere.",
+    "titolo": "Mattina o sera: quando ti arriva la spesa?",
+    "testo": "Sette momenti fra le 7:30 e le 21. Ti aiutiamo a scegliere.",
     "foto": "mc1218-a"
    },
    {
     "titolo": "7:30 - 9",
-    "testo": "Per chi ha finito il latte e scappa al lavoro.",
+    "testo": "Per il pane fresco prima di uscire di casa.",
     "foto": null
    },
    {
     "titolo": "9 - 11 e 11 - 13",
     "testo": "La mattina in casa: arriva con calma, anche per il pranzo.",
-    "foto": "mc1218-b"
+    "foto": null
    },
    {
     "titolo": "13 - 16:30",
@@ -3346,7 +3346,7 @@
    {
     "titolo": "16:30 - 18 e 18 - 19:30",
     "testo": "Per la cena: ordina nel pomeriggio, arriva prima di cucinare.",
-    "foto": "mc1218-c"
+    "foto": null
    },
    {
     "titolo": "19:30 - 21",
@@ -3510,7 +3510,7 @@
    },
    {
     "durata": 3,
-    "voce": "Lui: il Liston pieno, e la borsa che si rompe.",
+    "voce": "Lui: il centro pieno, e la borsa che si rompe.",
     "testo": "Lui: la folla. La borsa rotta.",
     "sotto": null,
     "foto": "mc1219v-d",
@@ -3519,7 +3519,7 @@
    {
     "durata": 2.5,
     "voce": "Lei: arriva tutto nella sua fascia.",
-    "testo": "Lei: arriva nella sua fascia.",
+    "testo": "Lei: arriva all'ora che ha scelto.",
     "sotto": null,
     "foto": "mc1219v-e",
     "stile": "frase"
@@ -3633,7 +3633,6 @@
   "primo_commento": "Il link per iniziare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2026-12&utm_content=mc-2026-12-19-virale",
   "etichetta_ai": true,
   "da_confermare": [
-   "«Il Liston»: confermare con un piacentino che si dice così della via dello struscio in centro; se no, la voce dice «il centro pieno»",
    "Provare sul sito che la sera prima si prenota una fascia del giorno dopo (il collaudo non l'ha verificato)",
    "Nessuna via vera di Piacenza nelle immagini: sono atmosfere generiche",
    "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
@@ -3858,7 +3857,7 @@
    "adesivo": "domanda",
    "adesivo_testo": "«Ti offro un caffè» in piacentino",
    "opzioni": null,
-   "foto": null
+   "foto": "mc1220-b"
   },
   "foto_ai": [],
   "musica": null,
@@ -4221,8 +4220,8 @@
    },
    {
     "durata": 3,
-    "testo": "Oppure te lo portano: 3 €.",
-    "sotto": null,
+    "testo": "Oppure te lo portano.",
+    "sotto": "consegna 3 € per tutto il carrello",
     "foto": null,
     "stile": "frase"
    },
@@ -4331,11 +4330,11 @@
   "titolo": "Storia 08:00: Come si fa un cesto di Natale? Dietro le quinte, oggi.",
   "gancio": "Come si fa un cesto di Natale? Dietro",
   "storia": {
-   "testo": "Come si fa un cesto di Natale? Dietro le quinte, oggi.",
+   "testo": "Alza il volume: stasera i 5 suoni del Natale in bottega.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
-   "foto": "mc1223-st1"
+   "foto": "mc1223v-b"
   },
   "foto_ai": [
    {
@@ -4656,7 +4655,7 @@
   "gancio": "Vigilia di Natale. Grazie.",
   "slide": [
    {
-    "titolo": "Buona vigilia, Piacenza.",
+    "titolo": "Buona Vigilia, Piacenza.",
     "testo": "Grazie a chi ha tenuto la luce accesa fino all'ultimo. Domani fermiamoci.",
     "foto": "mc1224-a"
    }
@@ -4849,7 +4848,7 @@
     "voce": "Il nonno ha già deciso. Da sempre.",
     "testo": "Il nonno ha già deciso. Da sempre.",
     "sotto": null,
-    "foto": "mc1225v-e",
+    "foto": "mc1225v-b",
     "stile": "frase"
    },
    {
@@ -4857,7 +4856,7 @@
     "voce": "Su una cosa, però, si è tutti d'accordo: il bis.",
     "testo": "Tutti d'accordo solo sul bis.",
     "sotto": null,
-    "foto": "mc1225v-f",
+    "foto": "mc1225v-a",
     "stile": "frase"
    },
    {
@@ -4962,7 +4961,6 @@
   "etichetta_ai": true,
   "da_confermare": [
    "Anolini in brodo e tortelli con la coda come piatti del Natale piacentino: confermare con un piacentino (il calendario lo segnava già)",
-   "«anvein» (anolini in dialetto): grafia da validare con un madrelingua; se non arriva, la riga «sotto» della scena 2 diventa null",
    "Il nonno: solo mani, nessuna faccia",
    "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
   ],
@@ -5092,7 +5090,7 @@
    },
    {
     "durata": 3,
-    "testo": "Ma manca il pane. E il latte.",
+    "testo": "Ma manca il pane.",
     "sotto": null,
     "foto": "mc1226-a",
     "stile": "frase"
@@ -5147,7 +5145,7 @@
    "umore": "ironico",
    "bpm": 96
   },
-  "didascalia": "Santo Stefano: il frigo è pieno di avanzi ma manca il pane. E il latte.\n\nOrdini dal negozio sotto casa, scegli la fascia, ritiri tu gratis oppure te lo portano a 3 €.\n\nIl link è in bio.",
+  "didascalia": "Santo Stefano: il frigo è pieno di avanzi, ma manca il pane.\n\nOrdini dal negozio sotto casa, scegli la fascia, ritiri tu gratis oppure te lo portano a 3 €.\n\nIl link è in bio.",
   "testo_tiktok": "Santo Stefano a Piacenza: frigo pieno di avanzi ma manca il pane. Ordina dal negozio sotto casa. Ritiro gratis, consegna 3 €.",
   "hashtag": [
    "#piacenza",
@@ -5283,12 +5281,12 @@
   "slide": [
    {
     "titolo": "Quanto conosci Piacenza?",
-    "testo": "5 cose da sapere sulla nostra città. Salva e sfida un amico.",
+    "testo": "4 cose da sapere sulla nostra città. Salva e sfida un amico.",
     "foto": "mc1227-a"
    },
    {
     "titolo": "La Primogenita d'Italia",
-    "testo": "Così è chiamata Piacenza, per essere stata la prima città a chiedere di unirsi al Regno d'Italia, nel 1848.",
+    "testo": "Così è chiamata Piacenza: nel 1848 fu la prima città a votare, con un plebiscito, l'unione al Regno di Sardegna. Il primo passo verso l'Italia unita.",
     "foto": "mc1227-b"
    },
    {
@@ -5307,8 +5305,8 @@
     "foto": "mc1227-e"
    },
    {
-    "titolo": "Quanto ne sapevi?",
-    "testo": "Scrivi il tuo punteggio (su 5) qui sotto.",
+    "titolo": "Quante ne sapevi?",
+    "testo": "Scrivi qui sotto quante ne sapevi, da 0 a 4.",
     "foto": null
    }
   ],
@@ -5340,14 +5338,14 @@
    }
   ],
   "musica": null,
-  "didascalia": "Quanto conosci Piacenza? Cinque cose da sapere sulla nostra città: la Primogenita d'Italia, il Po, le tre DOP del tagliere, i portici, la nebbia.\n\nSalva il carosello, sfida un amico e scrivi qui sotto il tuo punteggio su 5.",
-  "testo_tiktok": "Quanto conosci Piacenza? 5 cose da sapere: Primogenita d'Italia, il Po, le DOP, portici e nebbia. Qual è il tuo punteggio?",
+  "didascalia": "Quanto conosci Piacenza? Quattro cose da sapere sulla nostra città: la Primogenita d'Italia, il Po, le tre DOP del tagliere, portici e nebbia.\n\nSalva il carosello, sfida un amico e scrivi qui sotto quante ne sapevi, da 0 a 4.",
+  "testo_tiktok": "Quanto conosci Piacenza? 4 cose da sapere: Primogenita d'Italia, il Po, le DOP, portici e nebbia. Quante ne sapevi?",
   "hashtag": [
    "#piacenza",
    "#piacentini",
    "#vivipiacenza"
   ],
-  "cta": "Scrivi il tuo punteggio su 5.",
+  "cta": "Scrivi quante ne sapevi, da 0 a 4.",
   "link": null,
   "primo_commento": null,
   "etichetta_ai": true,
@@ -5776,7 +5774,7 @@
     "voce": "Entrare è gratis. E restarci, anche.",
     "testo": "Entrare è gratis. Restare, anche.",
     "sotto": null,
-    "foto": "mc1229v-f",
+    "foto": "mc1229v-g",
     "stile": "frase"
    },
    {
@@ -5784,7 +5782,7 @@
     "voce": "Il dieci per cento, solo su ciò che vendi qui.",
     "testo": "10% solo su ciò che vendi qui.",
     "sotto": "al banco non cambia niente",
-    "foto": "mc1229v-f",
+    "foto": "mc1229v-g",
     "stile": "frase"
    },
    {
@@ -5793,7 +5791,7 @@
     "testo": "Scrivi ENTRO in DM.",
     "sotto": "la tua vetrina, accesa anche alle 21",
     "foto": "mc1229v-g",
-    "stile": "cta"
+    "stile": "frase"
    }
   ],
   "foto_ai": [
@@ -5999,26 +5997,26 @@
   "pilastro": "Hai un'attività? Entra gratis",
   "obiettivo": "iscrizioni negozi",
   "titolo": "Il tuo 2027 comincia con una vetrina",
-  "gancio": "Il 2027 della tua attività.",
+  "gancio": "Gennaio: la tua attività si fa trovare?",
   "slide": [
    {
-    "titolo": "Il 2027 della tua attività.",
-    "testo": "Tre cose da mettere sulla lista di gennaio.",
-    "foto": "mc1230-a"
+    "titolo": "Gennaio: la tua attività si fa trovare?",
+    "testo": "Tre cose da mettere in lista. La terza: paghi solo se vendi.",
+    "foto": "mc1230-c"
    },
    {
-    "titolo": "1. Fatti trovare",
+    "titolo": "Fatti trovare",
     "testo": "Una vetrina online dove chi abita vicino a te può ordinare.",
-    "foto": "mc1230-b"
+    "foto": null
    },
    {
-    "titolo": "2. Tieni i tuoi clienti",
+    "titolo": "Tieni i tuoi clienti",
     "testo": "Chi compra da te resta un tuo cliente.",
     "foto": null
    },
    {
-    "titolo": "3. Paga solo se vendi",
-    "testo": "Il 10% solo su quello che vendi tramite MyCity. Entrare è gratis.",
+    "titolo": "Paghi solo se vendi",
+    "testo": "Entrare è gratis. Il 10% solo su quello che vendi tramite MyCity.",
     "foto": null
    },
    {
@@ -6045,7 +6043,7 @@
    }
   ],
   "musica": null,
-  "didascalia": "Il 2027 della tua attività, tre cose da mettere sulla lista.\n\n1. Fatti trovare, con una vetrina dove ordina chi abita vicino a te. 2. Tieni i tuoi clienti: restano tuoi. 3. Paga solo se vendi: entrare è gratis, il 10% è solo su quello che vendi.\n\nIl primo passo è un messaggio: scrivici «ENTRO» in privato.",
+  "didascalia": "Gennaio: la tua attività si fa trovare? Tre cose da mettere in lista.\n\nFatti trovare, con una vetrina dove ordina chi abita vicino a te. Tieni i tuoi clienti: restano tuoi. Paghi solo se vendi: entrare è gratis, il 10% è solo su quello che vendi tramite MyCity.\n\nIl primo passo è un messaggio: scrivici «ENTRO» in privato.",
   "testo_tiktok": "Il 2027 della tua attività a Piacenza: una vetrina, clienti tuoi, 10% solo su quello che vendi. Scrivi ENTRO in DM.",
   "hashtag": [
    "#piacenza",
@@ -6080,7 +6078,7 @@
    "adesivo": "link",
    "adesivo_testo": "Ordina adesso",
    "opzioni": null,
-   "foto": null
+   "foto": "mc1230-b"
   },
   "foto_ai": [],
   "musica": null,

@@ -3120,7 +3120,7 @@
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
-   "foto": null
+   "foto": "sdg-2026-12-17-f4"
   },
   "foto_ai": [],
   "didascalia": null,
@@ -3156,7 +3156,7 @@
     "Sì, purtroppo",
     "No, lo faccio ora"
    ],
-   "foto": null
+   "foto": "sdg-2026-12-17-f4"
   },
   "foto_ai": [],
   "didascalia": null,
@@ -3203,14 +3203,14 @@
     "durata": 3,
     "testo": "Dopo l'Epifania: «Dopo i saldi.»",
     "sotto": null,
-    "foto": "sdg-2026-12-17-f2",
+    "foto": null,
     "stile": "frase"
    },
    {
     "durata": 3,
     "testo": "Dopo i saldi: «In primavera.»",
     "sotto": null,
-    "foto": "sdg-2026-12-17-f2",
+    "foto": null,
     "stile": "frase"
    },
    {
@@ -3765,9 +3765,9 @@
    {
     "durata": 3,
     "voce": "Dice buone feste a tutti. E lo pensa davvero.",
-    "testo": "«Buone feste» a tutti. Sul serio.",
+    "testo": "Auguri a tutti. Sul serio.",
     "sotto": null,
-    "foto": "sdg-2026-12-20-v4",
+    "foto": "sdg-2026-12-20-v2",
     "stile": "frase"
    },
    {
@@ -3783,7 +3783,7 @@
     "voce": "E il post sui social? Lo faccio domani.",
     "testo": "Il post? «Domani.»",
     "sotto": null,
-    "foto": "sdg-2026-12-20-v6",
+    "foto": "sdg-2026-12-20-v7",
     "stile": "frase"
    },
    {
@@ -3800,7 +3800,7 @@
     "testo": "Mandalo a un collega.",
     "sotto": "e scrivici DIAGNOSI in DM",
     "foto": "sdg-2026-12-20-v1",
-    "stile": "cta"
+    "stile": "frase"
    }
   ],
   "foto_ai": [
@@ -3940,7 +3940,7 @@
   "titolo": "Domenica di Natale",
   "gancio": "Buona ultima domenica prima di Natale a chi",
   "storia": {
-   "testo": "Buona ultima domenica prima di Natale a chi lavora. Il telefono lo presidiamo noi: Scrivici DIAGNOSI in DM.",
+   "testo": "Buona ultima domenica prima di Natale a chi lavora. Quando hai un minuto: scrivici DIAGNOSI in DM.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4055,32 +4055,32 @@
     "foto": "sdg-2026-12-21-f1"
    },
    {
-    "titolo": "1. La scheda Google",
+    "titolo": "La scheda Google",
     "testo": "Orari, telefono, indirizzo, foto, descrizione.",
     "foto": null
    },
    {
-    "titolo": "2. Le recensioni",
+    "titolo": "Le recensioni",
     "testo": "Quante, quanto recenti, chi risponde.",
-    "foto": "sdg-2026-12-21-f2"
+    "foto": null
    },
    {
-    "titolo": "3. Le foto",
+    "titolo": "Le foto",
     "testo": "Sono chiare? Sono recenti? Mostrano cosa vendi?",
     "foto": null
    },
    {
-    "titolo": "4. I social",
+    "titolo": "I social",
     "testo": "Quando hai pubblicato l'ultima volta? Cosa vede chi arriva?",
     "foto": null
    },
    {
-    "titolo": "5. Il sito",
+    "titolo": "Il sito",
     "testo": "Si apre dal telefono? Ci sono orari e un tasto per chiamare?",
     "foto": null
    },
    {
-    "titolo": "6. Cosa fare per prima",
+    "titolo": "Cosa fare per prima",
     "testo": "Una lista corta, in ordine di importanza.",
     "foto": null
    },
@@ -4507,7 +4507,7 @@
     "durata": 3,
     "voce": "Oggi sei in tempo: scrivi gli orari delle feste.",
     "testo": "Oggi sei in tempo.",
-    "sotto": "orari del 24, 25, 26, 31 e del 6 gennaio",
+    "sotto": "orari del 24, 25, 26, 31, 1° e 6 gennaio",
     "foto": "sdg-2026-12-23-v6",
     "stile": "frase"
    },
@@ -4517,7 +4517,7 @@
     "testo": "Scrivici DIAGNOSI in DM",
     "sotto": null,
     "foto": "sdg-2026-12-23-v1",
-    "stile": "cta"
+    "stile": "frase"
    }
   ],
   "foto_ai": [
@@ -4582,7 +4582,7 @@
    "umore": "energico",
    "bpm": 110
   },
-  "didascalia": "Domani è la Vigilia. Ore 16: un cliente legge su Google «aperto fino alle 19» ed esce per l'ultimo regalo.\n\nAlle 16:20 arriva davanti alla tua serranda: hai chiuso alle 13, come ogni Vigilia. Lui non lo sapeva, e non se lo dimentica. (È un esempio.)\n\nOggi sei ancora in tempo: metti su Google gli orari del 24, 25, 26 e 31 dicembre, e del 6 gennaio.\n\nNon sai come fare? Scrivici DIAGNOSI in DM: ti diciamo cosa manca.",
+  "didascalia": "Domani è la Vigilia. Ore 16: un cliente legge su Google «aperto fino alle 19» ed esce per l'ultimo regalo.\n\nAlle 16:20 arriva davanti alla tua serranda: hai chiuso alle 13, come ogni Vigilia. Lui non lo sapeva, e non se lo dimentica. (È un esempio.)\n\nOggi sei ancora in tempo: metti su Google gli orari del 24, 25, 26 e 31 dicembre, del 1° e del 6 gennaio.\n\nNon sai come fare? Scrivici DIAGNOSI in DM: ti diciamo cosa manca.",
   "testo_tiktok": "Vigilia di Natale a Piacenza: Google dice aperto, tu hai chiuso alle 13. Titolare, metti oggi gli orari delle feste. Scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
@@ -4657,7 +4657,7 @@
   "titolo": "Consiglio: un grazie ai clienti",
   "gancio": "Consiglio: oggi due righe di grazie ai tuoi",
   "storia": {
-   "testo": "Consiglio: oggi due righe di grazie ai tuoi clienti nelle storie. Sono le più viste dell'anno.",
+   "testo": "Consiglio: oggi due righe di grazie ai tuoi clienti nelle storie. Bastano due righe e una foto del bancone.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4729,7 +4729,7 @@
   "slide": [
    {
     "titolo": "Buon Natale a chi apre presto e chiude tardi",
-    "testo": "Dalle attività di Piacenza: bar, negozi, studi, palestre, laboratori, B&B.\nA voi che alzate la serranda per primi: buone feste dal team di SDG Agenzia.",
+    "testo": "Dalle attività di Piacenza: bar, negozi, studi, palestre, laboratori, B&B.\nA voi che alzate la serranda per primi: tanti auguri dal team di SDG Agenzia.",
     "foto": "sdg-2026-12-24-f1"
    }
   ],
@@ -4976,7 +4976,7 @@
   "titolo": "Ripartiamo il 27",
   "gancio": "Dal 27 ripartiamo con i consigli di ogni",
   "storia": {
-   "testo": "Dal 27 ripartiamo con i consigli di ogni mattina. Se vuoi la diagnosi: Scrivici DIAGNOSI in DM.",
+   "testo": "Da domani ripartiamo con i consigli di ogni mattina. Se vuoi la diagnosi: scrivici DIAGNOSI in DM.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5045,13 +5045,13 @@
   ],
   "pilastro": "Prima e dopo (esempi dichiarati)",
   "obiettivo": "condivisioni",
-  "titolo": "ESEMPIO: la stessa vetrina, prima e dopo",
-  "gancio": "Esempio: stessa vetrina, altra impressione",
+  "titolo": "La stessa vetrina, prima e dopo (esempio)",
+  "gancio": "Stessa vetrina. Quale ti fa entrare?",
   "scene": [
    {
     "durata": 2,
-    "testo": "ESEMPIO: stessa vetrina, altra impressione",
-    "sotto": null,
+    "testo": "Stessa vetrina. Quale ti fa entrare?",
+    "sotto": "Esempio, non un cliente vero",
     "foto": "sdg-2026-12-26-f1",
     "stile": "gancio"
    },
@@ -5226,7 +5226,7 @@
   "titolo": "Consiglio: recensioni delle feste",
   "gancio": "Consiglio: rispondi alle recensioni arrivate durante le feste.",
   "storia": {
-   "testo": "Consiglio: rispondi alle recensioni arrivate durante le feste. Sono le più lette.",
+   "testo": "Consiglio: rispondi alle recensioni arrivate durante le feste. Anche solo con un grazie.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5275,7 +5275,7 @@
    {
     "durata": 2.5,
     "voce": "La A: orari giusti, foto di questo mese.",
-    "testo": "A: orari giusti, foto di dicembre.",
+    "testo": "A: tutto aggiornato, foto di dicembre.",
     "sotto": "ESEMPIO",
     "foto": "sdg-2026-12-27-v2",
     "stile": "frase"
@@ -5283,7 +5283,7 @@
    {
     "durata": 2.5,
     "voce": "La B: orari vuoti, una foto buia.",
-    "testo": "B: orari vuoti, foto buia.",
+    "testo": "B: niente aggiornato, foto buia.",
     "sotto": "ESEMPIO",
     "foto": "sdg-2026-12-27-v3",
     "stile": "frase"
@@ -5326,7 +5326,7 @@
     "testo": "Scrivici DIAGNOSI in DM",
     "sotto": "gratis",
     "foto": "sdg-2026-12-27-v1",
-    "stile": "cta"
+    "stile": "frase"
    }
   ],
   "foto_ai": [
@@ -5501,7 +5501,7 @@
   "titolo": "Consiglio: tre numeri",
   "gancio": "Consiglio: guarda chiamate, indicazioni e messaggi della tua",
   "storia": {
-   "testo": "Consiglio: guarda chiamate, indicazioni e messaggi della tua scheda. Sono i tre numeri che contano.",
+   "testo": "Consiglio: guarda chiamate, indicazioni e clic sul sito della tua scheda. Sono i tre numeri che contano.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5573,29 +5573,29 @@
     "foto": "sdg-2026-12-28-f1"
    },
    {
-    "titolo": "1. Le chiamate",
+    "titolo": "Le chiamate",
     "testo": "Quante persone hanno toccato «chiama» sulla tua scheda.",
     "foto": null
    },
    {
-    "titolo": "2. Le indicazioni",
+    "titolo": "Le indicazioni",
     "testo": "Quante hanno chiesto la strada per venire da te.",
-    "foto": "sdg-2026-12-28-f2"
+    "foto": null
    },
    {
-    "titolo": "3. I messaggi",
-    "testo": "Quanti ti hanno scritto e quanti hanno avuto risposta.",
+    "titolo": "I clic sul sito",
+    "testo": "Quanti dalla tua scheda sono passati al tuo sito.",
     "foto": null
    },
    {
     "titolo": "Dove si trovano",
-    "testo": "Dalla tua scheda Google, nella sezione dei risultati. Se non la vedi, probabilmente non è stata rivendicata.",
-    "foto": null
+    "testo": "Sulla tua scheda Google, alla voce «Rendimento». Se non la vedi, forse la scheda non è ancora tua: va rivendicata.",
+    "foto": "sdg-2026-12-28-f2"
    },
    {
     "titolo": "Perché contano",
-    "testo": "Una chiamata è un cliente quasi in negozio. Un like no.",
-    "foto": null
+    "testo": "Una chiamata è un cliente quasi alla porta. Un like no.",
+    "foto": "sdg-2026-12-28-f3"
    },
    {
     "titolo": "Ti facciamo vedere dove",
@@ -5620,7 +5620,7 @@
     "prompt": "a notebook and a pen beside a phone, moody evening light, violet neon, 4:5 vertical composition, photorealistic editorial photograph, soft neon light, shallow depth of field, no faces of identifiable people, no text, no logos, no readable signs, no recognizable real place"
    }
   ],
-  "didascalia": "Tre numeri che contano più dei like: quante persone ti hanno chiamato, quante hanno chiesto la strada, quanti ti hanno scritto. Sono già sulla tua scheda Google.\n\nSalvalo e guardali oggi. Se non sai dove trovarli, scrivici DIAGNOSI in DM e ti facciamo vedere dove.",
+  "didascalia": "Tre numeri che contano più dei like: quante persone ti hanno chiamato, quante hanno chiesto la strada, quante sono passate al tuo sito. Sono già sulla tua scheda Google.\n\nSalvalo e guardali oggi. Se non sai dove trovarli, scrivici DIAGNOSI in DM e ti facciamo vedere dove.",
   "testo_tiktok": "3 numeri da guardare dopo Natale sulla tua scheda Google. Scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
@@ -5772,7 +5772,7 @@
     "voce": "Proposito 2027: lo stesso dell'anno scorso?",
     "testo": "Proposito 2027: lo stesso del 2026?",
     "sotto": null,
-    "foto": "sdg-2026-12-29-v1",
+    "foto": "sdg-2026-12-29-v6",
     "stile": "gancio"
    },
    {
@@ -5820,8 +5820,8 @@
     "voce": "DIAGNOSI, in DM. Al tuo online pensiamo noi.",
     "testo": "Scrivici DIAGNOSI in DM",
     "sotto": "tu lavori, al tuo online pensiamo noi",
-    "foto": "sdg-2026-12-29-v1",
-    "stile": "cta"
+    "foto": "sdg-2026-12-29-v6",
+    "stile": "frase"
    }
   ],
   "foto_ai": [
@@ -6026,11 +6026,11 @@
   "pilastro": "Prima e dopo (esempi dichiarati)",
   "obiettivo": "commenti",
   "titolo": "ESEMPIO: un sito pensato per chi lo guarda dal telefono",
-  "gancio": "Esempio: un sito da telefono",
+  "gancio": "Il tuo sito si legge dal telefono?",
   "slide": [
    {
-    "titolo": "Esempio: un sito pensato per chi lo guarda dal telefono",
-    "testo": "Gli orari in alto. L'indirizzo. Un tasto per chiamare. Tre foto vere. Niente di più.\nÈ un esempio, non un cliente: così deve essere il sito di un'attività di Piacenza.",
+    "titolo": "Il tuo sito si legge dal telefono?",
+    "testo": "Quando sei aperto, in alto. L'indirizzo. Un tasto per chiamare. Tre foto vere. Niente di più.\nÈ un esempio, non un cliente: è il minimo per un'attività di Piacenza.",
     "foto": "sdg-2026-12-30-f1"
    }
   ],
@@ -6041,14 +6041,14 @@
     "prompt": "a smartphone standing on a wooden counter in a small shop at night, the screen glowing softly with a blurred simple page layout, no readable text, neon violet accent, 4:5 vertical composition, photorealistic editorial photograph, soft neon light, shallow depth of field, no faces of identifiable people, no text, no logos, no readable signs, no recognizable real place"
    }
   ],
-  "didascalia": "ESEMPIO, non un cliente vero: com'è fatto un sito pensato per chi lo guarda dal telefono. Gli orari in alto, l'indirizzo, un tasto per chiamare, tre foto vere. Niente di più.\n\nCosa cerchi tu quando apri il sito di un'attività? Scrivi DIAGNOSI nei commenti se vuoi che guardiamo il tuo.",
+  "didascalia": "Il tuo sito si legge dal telefono? Ecco un esempio, non un cliente vero. In alto, quando sei aperto. Poi l'indirizzo, un tasto per chiamare e tre foto vere. Niente di più.\n\nCosa cerchi tu quando apri il sito di un'attività? Scrivilo qui sotto. Se vuoi che guardiamo il tuo, scrivici DIAGNOSI in DM.",
   "testo_tiktok": "Esempio: un sito pensato per chi lo guarda dal telefono. Scrivi DIAGNOSI.",
   "hashtag": [
    "#piacenza",
    "#attivitalocali",
    "#negozipiacenza"
   ],
-  "cta": "Scrivi DIAGNOSI nei commenti",
+  "cta": "Scrivici DIAGNOSI in DM",
   "link": null,
   "primo_commento": null,
   "etichetta_ai": true,
