@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-03 00:31
+aggiornato: 2026-12-03 01:12
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,8 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-03 01:09 | AD (la chat dell'AD) | **«Rinnova una settimana»**: il permesso del vecchio programma del 25 luglio (round2-applica) era scaduto all'01:00, e ogni richiesta di unione della memoria era rossa. Verso l'01:40 Nicola ha dato lo stesso via anche alla sessione delle nove voci riservate («Rinnova e unisci»). È entrato quello, fino al 10/12, con la #1172: il rinnovo dell'AD non serve più. La scelta sulla cura, il terzo tentativo «R-F», resta a Nicola |
+| 2026-12-03 00:20 | AD (la chat dell'AD) | **«controlla tutte le pr riparale e poi fai il marge»**. Unite la #1180 alle 00:33 e la #1179 verso le 00:55. La #1172 si unisce dopo le 9 voci riservate, lasciando il suo ramo alla #1181. La mappa dei clienti mycity#399 fa il terzo giro, poi il collaudo. Restano in bozza la #1149 e la #1181 |
 | 2026-12-03 00:28 | Sessione «Radiografia completa e deleghe» (`…KPe7SV`) | **«si»** alla seconda onda della ricerca dei difetti nuovi del sito: sei sessioni, stimata 229 $ dal programma e circa 265 $ con le misure della prima onda. Alle 00:30 aperta la «Regia ricerca completa seconda» (`session_01R8112KfuR38fZ6EFqPi4Ve`) dal foglio PASSAGGIO-1.md. Le sei sessioni partono solo dopo la percentuale della quota letta da Nicola in app (regola ㉗). Nicola deve ancora rispondere su tre punti: il rimborso in contanti, il documento fiscale delle spese di consegna e il canone da 50 euro della sola vetrina |
 | 2026-12-03 00:19 | Sessione «Radiografia completa e deleghe» (`session_01R8112KPe7SVAxXo41DnPTp`) | Ha scritto: **«Collegati alla sessione radiografia completa e tutte le altre sotto di lei e digli che sarai tu ad occuparti della radiografia»**. Da adesso la radiografia la segue questa sessione, al posto dell'AD «AD: regola per spiegare + radiografia» (`…L31fJm`), che tiene la regola per spiegare. La «Regia ricerca completa 2/12» (`…LAjG5h`) e le sessioni S01, S02 e S03 riferiscono qui. Avvisate alle 00:19 tutte le sessioni vive sotto «Radiografia completa» (`…LaYEem`): la radice, l'AD, la regia e le tre cercatrici. Le sessioni archiviate dello stesso albero non sono state avvisate |
 | 2026-12-02 21:06 | AD (la stessa chat del 29/11 sera) | **«Continua a fare il tuo lavoro»**, nella sessione dove il 29/11 aveva chiesto di unire le PR giuste. Unite mycity#405, #406 e #408. Le cinque richieste della memoria sono riunite in una sola. Le bozze restano aperte |
