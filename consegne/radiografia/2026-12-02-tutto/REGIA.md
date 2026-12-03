@@ -3,15 +3,15 @@ tipo: quaderno di bordo della regia
 data: 2026-12-03 01:15
 radiografia: consegne/radiografia/2026-12-02-tutto
 ---
+# Regia della ricerca completa del 2/12: l'onda 2 sta finendo
 
-# Regia della ricerca completa del 2/12: l'onda di prova è finita e ha passato la soglia
+> **In due righe.** Dell'onda 2 hanno finito quattro sessioni su sei. La spesa è a 220,63 $ su un tetto di 265 $.
+> Restano S04 e S06. Alla fine la regia porta i referti e la fermata 2 alla sessione che segue la radiografia.
 
-**In parole semplici.** Nicola ha chiesto di cercare i difetti nuovi del sito, su tutti i 12 temi.
-È partito solo un pezzo di prova, con tre sessioni: S01 ha ricontrollato 13 voci, S02 e S03 hanno cercato.
-Hanno trovato 4 difetti gravi nuovi, tutti confermati da un secondo agente. La prova è costata 77,90 $.
-**Cosa cambia per te.** La soglia per proporre la seconda onda è passata: 62,96 $ spesi su 76 $ ammessi.
-**Cosa devi fare.** Decidere «via la seconda» oppure no, e leggere in app la percentuale della quota.
-**Cosa non ho verificato.** Il sito vero: le sessioni non lo possono toccare, quindi 4 voci restano da guardare lì.
+**In parole semplici.** Nicola ha chiesto di cercare i difetti nuovi del sito, su 12 temi in 18 sessioni. L'onda 1 era la prova.
+**Cosa cambia per te.** Ogni sessione finita ha il referto verde sul ramo. Per esempio S05 ha 7 difetti, e 5 sono riservati.
+**Cosa devi fare.** Niente adesso. Alla fermata 2 Nicola decide se far partire l'onda 3.
+**Cosa non ho verificato.** Il sito vero. Le sessioni guardano solo la copia: i difetti legati alla produzione restano da guardare lì.
 
 ## Le scelte di Nicola
 - 2/12 23:40 (nella sessione vecchia, dopo aver letto `consegne/audit/2026-12-02-spiegarsi-meglio/dopo.md`): la
@@ -51,8 +51,9 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 - S01 ha ricontrollato 13 voci: nessuna chiusa, 7 cambiate, 2 ancora vere, 4 legate alla produzione. Una è una falla:
   i dettagli solo nella chat di S01, eventi 44ca320a-57a3-463c-ab3b-5fcd1d7c7be3 e fdf6f801-cf06-465e-b365-3912a4289842.
 - S02, un grave: un ritiro pagato in contanti e poi rimborsato lascia i soldi al negozio. Pubblico come la gemella: decide il CF.
-- S03, tre gravi: le sponsorizzate accendono la vetrina da 50 euro al mese; la contestazione su un carrello di due negozi
-  riprende troppo poco al secondo; dopo un rimborso parziale senza quota scritta il negozio è pagato per intero.
+- S03, tre gravi. Le sponsorizzate accendono anche la vetrina da 50 euro al mese.
+  Una contestazione su un carrello di due negozi riprende troppo poco al secondo negozio.
+  Dopo un rimborso parziale senza la quota scritta, il negozio viene pagato per intero.
 - Costo: S01 10,27 $ · S02 36,78 $ · S03 26,18 $ · regia 4,67 $ = 77,90 $, contro 63 $ attesi e 120 $ di tetto.
 - La soglia del pilota è passata: S02 + S03 = 62,96 $ su 76 $, e 4 gravi verificati.
 - Le figlie si archiviano dopo il controllore finale: le prove stanno nei loro contenitori.
@@ -63,18 +64,17 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 - Rosso noto: `copertura-prima` vede R319 in `da-ricontrollare.txt`, la lista già fatta dell'onda 1. Non si tocca.
   Il ramo di S01 e la storia hanno ancora il testo vecchio di R319: riscriverli lo decide Nicola.
 - 00:40 il via, con la quota al 16% in app e il tetto a 265 $. Sei sessioni da c3d8580274698bfb410a8e4d6822d2f1a7c6b108, senza ultracode.
-- Finite e verdi: S06b con 3 gravi (30,73 $) e S07 con 2 gravi (43,01 $).
+- S06b ha finito, verde: 3 gravi, 30,73 $. Anche S07: 2 gravi, 43,01 $.
 
 ## La regia terza, dalle 01:10 del 3/12
 - session_01R8112LSTZ2vYww6Joo2B4H. La quota alle 01:12: `allowed_warning` (seven_day), senza extra. Il sito a 81ae0ca.
-- Finite e verdi: S04b con 2 gravi riservati (15,41 $); S05 con 8 lotti su 8, 5 gravi e 2 minori, 5 riservati (54,32 $).
+- S04b ha finito, verde: 2 gravi riservati, 15,41 $. Anche S05: 8 lotti su 8, 7 difetti, 5 riservati, 54,32 $.
 - S04 è stata ferma dalle 01:00 alle 01:13: il freno «difesa-cancellata» ha preso per cancellazione un comando innocuo.
   Alle 01:13 il suo processo è ripartito e il permesso in sospeso è sparito: il clic di Nicola non serve più.
   Fermarla dalla regia è stato negato, e anche spiegarle come evitare il freno: i freni li tocca solo Nicola.
-- 01:20, la spesa delle figlie: 220,63 $ su 265. Al lavoro restano S04 (il referto) e S06 (il collaudo finale).
+- 01:20, la spesa delle figlie: 220,63 $ su 265. S04 scrive il referto, S06 fa il collaudo finale.
 - Restano: niente oltre 12 subagenti senza Nicola; il permesso dato a S07 alle 00:58 è ritirato.
 
 ## Il prossimo passo
-1. Sorveglianza muta con un battito di 10 minuti (`--battito 600`). A ogni risveglio i costi in `stato-sessioni.json`.
-2. Oltre 265 $ ci si ferma e lo si dice subito.
-3. Fine onda: i sei referti, `doppioni`, commit e push, poi la fermata alla sessione che segue la radiografia.
+1. Sorveglianza muta, battito di 10 minuti (`--battito 600`): a ogni risveglio i costi. Oltre 265 $ mi fermo.
+2. Fine onda: i sei referti, `doppioni`, commit e push, poi la fermata alla sessione che segue la radiografia.
