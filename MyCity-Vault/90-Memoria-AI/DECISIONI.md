@@ -2280,3 +2280,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** verso le 08:30 Nicola ha scritto «il cliente non può cambiare ciò che aveva selezionato il venditore». L'AD ha spiegato cosa aveva capito e Nicola ha risposto «Hai capito bene». Il buco: il «Solo MyCity» del venditore si salvava come abbonamento vuoto, e dal link il titolare poteva scegliere un abbonamento e i servizi. Ora vede solo il negozio su MyCity, fermo, e il server rifiuta un abbonamento mandato a mano.
 - **Cosa resta uguale:** senza venditore l'abbonamento lo sceglie il titolare. Con un abbonamento del venditore e i servizi lasciati vuoti, i servizi li sceglie il titolare: è la regola del 2/12, che Nicola non ha cambiato.
 - **Colore:** 🟡 codice del sito in un ramo, nella stessa richiesta di unione della mycity#416. La firma sul merge è di Nicola.
+
+## 2026-12-03 12:35 — Frolla Couture entra «Solo MyCity», e la vetrina che si compila da sola diventa il processo standard
+- **Cosa:** alle 11:53 Nicola ha mandato il link della mappa di Frolla Couture: «Crea la vetrina di questa azienda, ha deciso di aderire solo con marketplace, la partita IVA la inserisci tu dopo». E: «c'è un processo che vorrei che fosse standard: compilare in automatico la vetrina del cliente con tutti i dati che si possono recuperare; i prodotti li inserisco stasera». Vale come «sì» alla A1 della carta #281.
+- **Fatto:** il link porta a Frolla Couture, via Felice Frasi 8/F; non è nel database. Dati pubblici raccolti con quanto fidarsi di ognuno (`consegne/clienti/2026-12-03-frolla-couture/vetrina.md`). Quaderno e preventivo per la sessione della vetrina che si compila da sola (`consegne/sessioni/2026-12-03-vetrina-si-compila-da-sola.md`).
+- **Non fatto, e perché:** il negozio non l'ho creato. Il processo standard è il «Sì, aggiungi» della pagina dell'agente, che chiede l'accesso di Nicola. Il lanciatore una tantum su n8n mi è stato negato dai permessi, e il flusso 20 non porta comunque il «Solo MyCity». Mai scritture nel database da qui.
+- **Rete:** aggiunto `maps.app.goo.gl` all'ambiente «SDG», col sì di Nicola sulla richiesta, per leggere i link della mappa.
+- **Colore:** 🟡 l'iscrizione (la fa Nicola dalla pagina dell'agente); 🟢 dati e quaderno. La sessione di costruzione parte al «sì» sul preventivo (regola ⑱: oltre 2 milioni di token si chiede prima).
+
