@@ -108900,22 +108900,22 @@
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-03 22:23",
+    "aggiornato": "2026-12-03 22:49",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 310,
-    "findings_chiusi": 3373,
-    "findings_tot": 3683,
+    "findings_aperti": 374,
+    "findings_chiusi": 3370,
+    "findings_tot": 3744,
     "aperti_per_severita": {
       "bloccante": 4,
-      "grave": 32,
-      "minore": 274,
+      "grave": 86,
+      "minore": 284,
       "altre": 0
     },
-    "dichiarati_dal_referto": 3683,
+    "dichiarati_dal_referto": 3744,
     "divergenza_dal_dichiarato": 0,
-    "data_scan": "2026-12-02",
+    "data_scan": "2026-12-03",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."
   }
 }
