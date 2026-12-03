@@ -184,7 +184,7 @@ function registra(args) {
   if (!q.ok) {
     console.error(`⛔ AR-348: «${reparto}» non è un reparto: ${q.motivo}.`);
     if (q.simili.length) console.error(`   Forse intendevi: ${q.simili.join(" · ")}`);
-    console.error(`   (I nomi validi sono i 120 file di .claude/agents/, più le deroghe dichiarate: ${DEROGHE_REPARTO.join(", ")}.)`);
+    console.error(`   (I nomi validi sono i file di .claude/agents/, più le deroghe dichiarate: ${DEROGHE_REPARTO.join(", ")}.)`);
     console.error("   Un ESITO scritto col nome sbagliato non è un ESITO mancante: è un ESITO che esiste e che nessuno leggerà.");
     process.exit(2);
   }
@@ -337,7 +337,7 @@ async function sonda() {
 
   // AR-623 — IL CONTATORE DEI QUADERNI VIVI NON CONTAVA IL QUADERNO DEL DIRETTORE.
   //
-  // La sonda partiva dal roster dei 128 agenti. `ad` e `supervisione` sono deroghe dichiarate (l'AD
+  // La sonda partiva dal roster dei centoventi agenti. `ad` e `supervisione` sono deroghe dichiarate (l'AD
   // non è un agente, è il direttore) e quindi non stavano nel roster; e siccome sono deroghe, la
   // lista dei «fuori roster» le saltava apposta. Risultato: il quaderno con più esiti di tutti —
   // quello dove finisce il lavoro del direttore — non compariva in nessuno dei due conti. Non era

@@ -163,8 +163,8 @@ Spunta PRIMA di mettere un negozio in pipeline alta. Una croce su un must = decl
 Rispondi al **bisogno sotto**, non alla parola. Mai difensivo: riconosci → riformula → togli rischio → un passo.
 1. **"Non ho tempo."** (= è complicato/è fatica?) → *"Lo so, per questo il lavoro lo faccio io: foto e
    caricamento, in 20 minuti è online e lei non si ferma un minuto. Il tempo lo metto io, non lei."*
-2. **"Quanto costa?"** (= ne vale la pena?) → *"Iniziare è zero, nessun costo fisso. Si paga solo una piccola
-   commissione quando arriva un ordine — cioè solo se le porto clienti. Se non vende, non paga."* (mai sconti: 🔴, vedi cancello).
+2. **"Quanto costa?"** (= ne vale la pena?) → *"Stare su MyCity non costa niente, nessun costo fisso. MyCity prende una parte di ogni
+   ordine che passa dal sito, anche dei clienti che lei ha già. Se non vende niente, non paga niente."* (la percentuale si legge in `pricing.commissione`) (mai sconti: 🔴, vedi cancello).
 3. **"Con Amazon/Glovo come faccio?"** (= sono troppo piccolo?) → *"Proprio per questo. Amazon non venderà mai
    la sua coppa fatta a mano. MyCity è il contrario di Amazon: è il centro di Piacenza che si difende. Lei è il prodotto, non il magazzino."*
 4. **"Non sono capace col digitale / col telefonino."** (= ho paura di fare brutta figura) → *"Non deve toccare

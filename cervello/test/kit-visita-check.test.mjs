@@ -13,12 +13,12 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { difettiKitVisita, fattiDalRegistro } from "../kit-visita-check.mjs";
+import { dataUltimoCambio, difettiKitVisita, fattiDalRegistro, fogliDaGiudicare } from "../kit-visita-check.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const RADICE = resolve(QUI, "../..");
@@ -28,9 +28,11 @@ const REGISTRO_VERO = JSON.parse(readFileSync(join(RADICE, "MyCity-Vault/90-Memo
 const FINTO = {
   fatti: [
     { id: "pricing.commissione", valore: "10% sul venduto tramite la piattaforma, su TUTTI gli ordini." },
-    { id: "pricing.abbonamento", valore: "Base 100 euro, Business 200 euro, Premium 300 euro (dal 27/11 erano 300, 600 e 900)." },
+    { id: "pricing.abbonamento", valore: "Base 100 euro, Business 200 euro, Premium 300 euro (dal 27/11 erano 300, 600 e 900). Primo mese a metà prezzo (50, 100 e 150 euro)." },
     { id: "negozi.prima-ondata", valore: "Fuori dalla prima ondata: caparra, prenotazioni. Contributi: oggi nessun bando è aperto." },
     { id: "pricing.mycity_gratuita", valore: "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente." },
+    { id: "consegna.promessa", valore: "Consegna: 3 euro di base per tutto il carrello. Si aggiunge 1 euro per ogni negozio in più nel carrello." },
+    { id: "consegna.raggio", valore: "Si consegna fino a 5 km dal negozio, misurati sul percorso di strada." },
   ],
 };
 const F = fattiDalRegistro(FINTO);
@@ -46,6 +48,9 @@ test("il registro VERO si legge: se cambia forma, il controllo diventa cieco e q
   const vero = fattiDalRegistro(REGISTRO_VERO);
   assert.ok(Number.isInteger(vero.commissione), "pricing.commissione non dà più una percentuale");
   assert.ok(vero.canoni.length >= 1, "pricing.abbonamento non dà più i canoni Base/Business/Premium");
+  assert.ok(Number.isInteger(vero.livelli.base), "pricing.abbonamento non dice più quanto costa il Base");
+  assert.ok(Number.isInteger(vero.raggioKm), "consegna.raggio non dice più fino a quanti km si consegna");
+  assert.equal(vero.consegnaPerCarrello, true, "consegna.promessa non dice più che la consegna si paga per tutto il carrello");
 });
 
 test("le frasi vere del kit di vendite di giugno diventano rosse", () => {
@@ -96,4 +101,107 @@ test("da riga di comando: un foglio con un prezzo vecchio esce 1, uno pulito esc
   assert.equal(r1.status, 1, r1.stdout + r1.stderr);
   assert.match(r1.stdout, /canone/);
   assert.equal(r0.status, 0, r0.stdout + r0.stderr);
+});
+
+test("i fogli più vecchi dell'ultimo cambio dei fatti sono storia: non si giudicano col listino nuovo", () => {
+  const { giudicati, storia } = fogliDaGiudicare(
+    ["2026-11-20-kit-visita-a.md", "2026-12-03-kit-visita-b.md", "2026-12-04-kit-visita-c.md", "2026-12-04-scheda.md"],
+    "2026-12-03",
+  );
+  assert.deepEqual(giudicati, ["2026-12-03-kit-visita-b.md", "2026-12-04-kit-visita-c.md"]);
+  assert.deepEqual(storia, ["2026-11-20-kit-visita-a.md"]);
+  assert.match(String(dataUltimoCambio(REGISTRO_VERO)), /^\d{4}-\d{2}-\d{2}$/, "il registro vero non dà più la data dell'ultimo cambio");
+});
+
+test("SUL REPO VERO: ogni foglio della visita nato dopo l'ultimo cambio dei fatti dice solo il vero", (t) => {
+  // È la guardia vera: un foglio con un prezzo, un bando o una garanzia vecchi non entra nel repo.
+  const cartella = join(RADICE, "consegne/vendite");
+  const nomi = existsSync(cartella) ? readdirSync(cartella) : [];
+  const { giudicati } = fogliDaGiudicare(nomi, dataUltimoCambio(REGISTRO_VERO));
+  if (!giudicati.length) {
+    // Zero fogli guardati è ⚪, non un verde: la prova lo dice invece di passare muta.
+    t.skip("nessun foglio della visita nato dopo l'ultimo cambio dei fatti: niente da guardare oggi");
+    return;
+  }
+  const fatti = fattiDalRegistro(REGISTRO_VERO);
+  const sbagliati = giudicati.flatMap((n) =>
+    difettiKitVisita(readFileSync(join(cartella, n), "utf8"), fatti).map((d) => `${n} riga ${d.riga} (${d.regola}): «${d.frase}»`),
+  );
+  assert.deepEqual(sbagliati, [], `fogli della visita con fatti che non tornano col registro (${giudicati.length} guardati)`);
+});
+
+// ─── IL SECONDO COLLAUDO (3/12/2026, un forno di Piazza Borgo) ───────────────────────────────
+// Il collaudatore ha scritto un foglio con 14 frasi sbagliate e la prima versione ne vedeva una. Sono
+// copiate esatte dai file vecchi del repo (checklist e dossier di luglio, scheda del 26/11, kit di giugno)
+// o scritte come le scrive chiunque, senza malafede.
+
+const contiene = (testo, regola) => assert.ok(regole(testo).includes(regola), `«${testo}» doveva essere rosso per ${regola}, è ${JSON.stringify(regole(testo))}`);
+
+test("le percentuali vecchie diventano rosse anche dopo una freccia, un «vs» o i due punti", () => {
+  contiene("Confronto choc: **Glovo/Deliveroo 25-30% → MyCity 12%.**", "percentuale");
+  contiene("| ☐ | Spiegato: 12% solo su ordini consegnati | |", "percentuale");
+  contiene('pitch "10-15% vs 30% + ti porto clienti"', "percentuale");
+  contiene("Si paga solo una piccola commissione quando arriva un ordine — cioè solo se le porto clienti.", "percentuale");
+  contiene("Zero commissioni sullo scontrino esistente.", "percentuale");
+});
+
+test("i canoni al giorno, del livello sbagliato o «solo se paga» diventano rossi", () => {
+  contiene("Sono 10 € al giorno, e il primo mese 5", "canone");
+  contiene("Il Base costa circa 10 € al giorno", "canone");
+  contiene("Il Base costa 300 euro al mese.", "canone");
+  contiene("Oggi un'attività nuova esce dalla prova solo se paga un abbonamento, cioè almeno 100 € al mese", "gratuita");
+  contiene("Senza abbonamento la vetrina non si vede sul marketplace.", "gratuita");
+});
+
+test("rimborsi dello Stato, garanzie dette come fatti e ordinazioni diventano rossi", () => {
+  contiene("non solo costo zero: lo Stato ti rimborsa il 40%, ma chiude il 21 luglio", "bando");
+  contiene("Nessun bando adesso, ma c'è il contributo dello Stato.", "bando");
+  contiene("Nessun negozio resta a 0 ordini la prima settimana.", "garanzia");
+  contiene("Il primo ordine arriva entro 72h.", "garanzia");
+  contiene("Per stare dentro non paga niente, e le garantisco il primo ordine entro la settimana.", "garanzia");
+  contiene("| novembre-dicembre | panetterie, pasticcerie | ordinazioni e regali delle feste |", "prima-ondata");
+  contiene("Proporre per primo: le torte su ordinazione con ritiro.", "prima-ondata");
+  contiene("I clienti possono prenotare il panettone per la vigilia", "prima-ondata");
+  contiene("Chi telefona per mettere da parte qualcosa può farlo dal sito.", "prima-ondata");
+});
+
+test("la consegna: «per negozio», «gratis» e oltre il raggio diventano rossi", () => {
+  contiene("La consegna costa 3 euro per negozio.", "consegna");
+  contiene("La consegna è gratis per i suoi clienti.", "consegna");
+  contiene("Consegniamo in tutta la provincia.", "consegna");
+  contiene("Le consegne arrivano fino a 10 km dal forno.", "consegna");
+});
+
+test("le frasi giuste del secondo collaudo restano verdi, anche andate a capo", () => {
+  const giuste = [
+    "Se prende il Base, il primo mese 50 euro al mese, poi 100 euro al mese.",
+    "Proporre per primo: gli ordini dal sito col ritiro in negozio. Non promettere: le prenotazioni dei tagli con data e la caparra (non ci sono\nancora), consegne senza catena del freddo.",
+    "Oggi nessun\nbando è aperto, e i contributi non si promettono.",
+    "La consegna costa 3 euro per tutto il carrello, più 1 euro per ogni negozio in più.",
+    "Si consegna fino a 5 km dal negozio; il ritiro in negozio è gratis per il cliente.",
+    "Se arrivano tre ordini da 15 euro, sono 45 euro al giorno di incasso in più.",
+    "Il 60% dei clienti chiede se fa consegne.",
+    "Il suo ricarico sul pane è del 40%, da confermare col titolare.",
+    "Non deve pagare niente per stare su MyCity.",
+    "Il fattorino è assicurato all'INAIL prima della prima consegna.",
+    "Con Glovo quanto le tolgono, il 30%?",
+    "TIPO PROBABILE: scottato — confidenza 60% — lo smentirebbe: se chiede subito dei prezzi.",
+    "Parole sue: il banco, il retrobottega, le prenotazioni di Natale (non proporle: non ci sono ancora).",
+    "- Leve fuori listino (sconti, mesi gratis, garanzie): nessuna è autorizzata, non si nominano.",
+    "- **Sconti, mesi gratis, garanzie:** non si offrono.",
+  ];
+  for (const g of giuste) assert.deepEqual(regole(g), [], g);
+});
+
+test("la riga del difetto è quella dove comincia la frase, anche in un paragrafo andato a capo", () => {
+  const d = difettiKitVisita("# Foglio\n\nPrima riga del paragrafo senza niente.\nSeconda riga: le garantisco\nil primo ordine.\n", F);
+  assert.equal(d.length, 1);
+  assert.equal(d[0].regola, "garanzia");
+  assert.equal(d[0].riga, 4);
+});
+
+test("da riga di comando: zero fogli guardati non è un verde", () => {
+  const vuota = mkdtempSync(join(tmpdir(), "kit-visita-vuota-"));
+  const r = spawnSync(process.execPath, [join(RADICE, "cervello/kit-visita-check.mjs"), join(vuota, "non-esiste-kit-visita.md")], { encoding: "utf8" });
+  assert.notEqual(r.status, 0, "un file che non c'è non può uscire verde");
 });

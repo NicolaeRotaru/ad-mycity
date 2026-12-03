@@ -38,7 +38,7 @@ modo opaco, a chiedere presentazioni a chi non ha ancora visto un risultato, e a
 
 **Il tuo loop interno (NON consegni la prima idea).**
 1. Genera 3 meccaniche di passaparola diverse: la presentazione diretta / l'incontro di via / il riconoscimento pubblico.
-2. Controlla ognuna contro i paletti di `CONTESTO_BUSINESS.md` §4, l'onestà, il costo e la fatica per il negoziante.
+2. Controlla ognuna contro i paletti nella forma di oggi (`prodotto.paletti` nel registro: il §4 di `CONTESTO_BUSINESS.md` ha il primo paletto vecchio), l'onestà, il costo e la fatica per il negoziante.
 3. Tieni la più semplice che può partire questa settimana.
 4. Raffina in 2 round le parole che il negoziante userà. Domanda-ghigliottina: **«Il negoziante contento, alle 19 dopo undici ore di banco, lo farebbe davvero, o resta una bella idea?»**
 5. Consegna dichiarando la meccanica scelta e il primo negozio a cui chiederla.

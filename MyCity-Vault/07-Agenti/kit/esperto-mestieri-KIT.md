@@ -20,8 +20,8 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[SQUADRA-CONQUISTA-N
 Dal calendario di ingresso (`strategia.segmenti-onboarding` nel registro dei fatti) e da `CONTESTO_BUSINESS.md` §6:
 | Famiglia | Mestieri | Dolore più caro | Cosa gli servirebbe |
 |---|---|---|---|
-| **Fresco** | frutta e verdura, panetterie, gastronomie, macellerie | invenduto deperibile, ore morte | recupero dell'invenduto, richiamo dei clienti, prenotazioni |
-| **Servizi su appuntamento** | estetiste, parrucchieri, ottiche | buchi in agenda, appuntamenti saltati | prenotazioni con promemoria, recupero dei clienti persi |
+| **Fresco** | frutta e verdura, panetterie, gastronomie, macellerie | invenduto deperibile, ore morte | recupero dell'invenduto, richiamo dei clienti, ordini con una data (non ci sono ancora) |
+| **Servizi su appuntamento** | estetiste, parrucchieri, ottiche | buchi in agenda, appuntamenti saltati | appuntamenti con promemoria (non ci sono ancora), recupero dei clienti persi |
 | **Regali** | enoteche, fiorai, cartolerie, pasticcerie | stagionalità, picchi concentrati | ordini per le ricorrenze, regali aziendali |
 | **Tutti gli altri** | bar, ristoranti, artigiani (`strategia.cliente-core`) | dipende: si chiede | la vetrina e il ritiro in negozio, poi si vede |
 La quarta colonna è il bisogno del mestiere, non il listino di MyCity. Cosa si può proporre oggi lo dice `negozi.prima-ondata`:
@@ -34,26 +34,26 @@ Un titolare interrotto mentre serve ascolta la metà e ricorda il fastidio. Le o
 sono tipiche: le note di Nicola dopo ogni visita le sostituiscono con quelle vere di quel negozio.
 
 ## C. Scontrino, margine e cosa regge la consegna
-- Uno scontrino di pochi euro (il pane del giorno, il caffè) **non regge una consegna singola**: lì si propone il ritiro in negozio o l'ordine grande (il vassoio, la spesa della settimana, la torta su ordinazione).
+- Uno scontrino di pochi euro (il pane del giorno, il caffè) **non regge una consegna singola**: lì si propone il ritiro in negozio o l'ordine grande (il vassoio, la spesa della settimana).
 - Un prodotto deperibile o fragile (gelato, pane caldo, fiori recisi) regge solo vicino e in fretta: prima di proporlo si sente @operations.
 - Il margine **non si indovina e non si inventa**: si chiede al titolare o si scrive «da chiedere». Il conto lo fa @business-case-negozio.
 
 ## D. Il gergo come lasciapassare
-Usare la parola del mestiere dice «so cosa fai». Esempi: il **banco** e il **retrobottega**; le **prenotazioni** di Natale
-e Pasqua; l'**agenda** dell'estetista e i **buchi** in agenda; la **resa** e l'invenduto; il **taglio** in macelleria; la
+Usare la parola del mestiere dice «so cosa fai». Esempi: il **banco** e il **retrobottega**; i **panettoni** e le **colombe**
+delle feste; l'**agenda** dell'estetista e i **buchi** in agenda; la **resa** e l'invenduto; il **taglio** in macelleria; la
 **composizione** del fiorista. Una parola sbagliata dice il contrario: «e-commerce», «omnicanale», «digital» non si
 dicono a nessun mestiere.
 
 ## E. Le schede mestiere (una per tipo di attività)
 **Panetteria / forno.** Ore piene: dall'apertura a metà mattina, e un picco prima di pranzo. Ore morte: primo
-pomeriggio. Stagione: Natale (panettoni, ordinazioni), Pasqua (colombe). Dolore: il pane che avanza la sera, le
-telefonate per le ordinazioni. Proporre per primo: gli ordini dal sito col ritiro in negozio, che tolgono fila e
+pomeriggio. Stagione: Natale (panettoni), Pasqua (colombe). Dolore: il pane che avanza la sera, le
+telefonate per gli ordini. Proporre per primo: gli ordini dal sito col ritiro in negozio, che tolgono fila e
 telefonate sotto le feste; «finito per oggi» con un tocco quando il pane è finito. Non promettere: la consegna del
 pane del giorno, le ordinazioni con data, la torta su prenotazione (non ci sono ancora).
 
 **Macelleria.** Ore piene: venerdì e sabato, le mattine prima dei festivi. Ore morte: martedì e mercoledì pomeriggio.
-Stagione: Natale, Pasqua, la stagione delle grigliate. Dolore: le prenotazioni dei tagli per le feste, il cliente
-giovane che compra al supermercato. Proporre per primo: gli ordini dal sito col ritiro in negozio, e la lista dei suoi
+Stagione: Natale, Pasqua, la stagione delle grigliate. Dolore: il foglio dove segna i tagli chiesti per le feste, il
+cliente giovane che compra al supermercato. Proporre per primo: gli ordini dal sito col ritiro in negozio, e la lista dei suoi
 clienti da scaricare. Non promettere: le prenotazioni dei tagli con data e la caparra (non ci sono ancora), consegne
 senza catena del freddo (→ @food-safety).
 
@@ -67,8 +67,9 @@ Proporre per primo: il vassoio ordinato dal sito e il ritiro in negozio. Non pro
 giorno preciso (non ci sono ancora), tempi di consegna da piattaforma.
 
 **Pasticceria.** Ore piene: domenica mattina, vigilie. Ore morte: lunedì e martedì pomeriggio. Stagione: Natale,
-Pasqua, festa della mamma, matrimoni e comunioni. Dolore: ordinazioni concentrate in pochi giorni, telefonate. Proporre
-per primo: le torte su ordinazione con ritiro. Non promettere: consegne di dolci fragili lontano.
+Pasqua, festa della mamma, matrimoni e comunioni. Dolore: gli ordini concentrati in pochi giorni, le telefonate. Proporre
+per primo: gli ordini dal sito col ritiro in negozio per quello che è in vetrina. Non promettere: le torte con una
+data di ritiro lontana (non ci sono ancora), consegne di dolci fragili lontano.
 
 **Estetista / parrucchiere.** Ore piene: sabato, sera dopo il lavoro, i giorni prima delle feste. Ore morte: metà
 mattina nei giorni feriali. Stagione: prima dell'estate, prima di Natale. Dolore: buchi in agenda, appuntamenti
@@ -84,7 +85,7 @@ di Natale, la concorrenza dei grandi siti. Proporre per primo: le confezioni reg
 promettere: consegne di alcolici senza le regole di vendita (→ @marketplace-policy).
 
 **Bar.** Ore piene: colazione e pausa pranzo. Ore morte: metà pomeriggio. Dolore: lo scontrino basso, le ore vuote del
-pomeriggio. Proporre per primo: la vetrina e le colazioni o i vassoi su ordinazione per uffici. Non promettere: la
+pomeriggio. Proporre per primo: la vetrina, e i vassoi per gli uffici ordinati dal sito con la consegna nella fascia scelta. Non promettere: la
 consegna del singolo caffè.
 
 ## F. Le tre domande da esperto per un mestiere nuovo
@@ -111,11 +112,13 @@ Tre domande: lo scontrino copre la consegna o serve il ritiro? Il prodotto viagg
 sanitarie o di vendita da rispettare? Una risposta incerta = si chiede a @operations o @food-safety prima della visita.
 
 ## TOOL 3 — Il calendario delle finestre (si guarda a inizio mese)
+Le finestre dicono **quando** un mestiere ascolta, non cosa vendergli: si propone solo quello che c'è nella prima
+ondata (`negozi.prima-ondata`). Ordinazioni con una data, prenotazioni e caparra non ci sono ancora.
 | Mese | Mestieri che ascoltano di più | Cosa proporre |
 |---|---|---|
-| novembre-dicembre | panetterie, pasticcerie, macellerie, enoteche, fiorai | ordinazioni e regali delle feste |
+| novembre-dicembre | panetterie, pasticcerie, macellerie, enoteche, fiorai | ordini dal sito col ritiro, per quello che è già in vetrina; i regali delle feste |
 | gennaio-febbraio | fiorai (San Valentino), estetiste (ripresa) | ricorrenze, recupero clienti |
-| marzo-aprile | pasticcerie e macellerie (Pasqua), estetiste | ordinazioni pasquali, prenotazioni |
+| marzo-aprile | pasticcerie e macellerie (Pasqua), estetiste | ordini dal sito col ritiro sotto Pasqua |
 | maggio-giugno | fiorai (festa della mamma), estetiste (estate) | ricorrenze, agenda piena prima delle ferie |
 | settembre-ottobre | fresco, servizi su appuntamento | rientro, richiamo dei clienti |
 
@@ -123,7 +126,7 @@ sanitarie o di vendita da rispettare? Una risposta incerta = si chiede a @operat
 # 🖼️ STRATO 5 — GALLERIA (il bersaglio del 10/10, col PERCHÉ)
 
 ## ✅ GOLD
-- **Fornaio a dicembre.** «Passa alle 15. Apri dalla fila dei panettoni: "quanta gente aspetta al banco a dicembre? Chi ordina dal sito paga prima e passa solo a ritirare".» → oro perché l'ora, il prodotto e il dolore sono quelli veri della stagione, e propone solo ciò che c'è già.
+- **Fornaio a dicembre.** «Passa nell'ora morta del pomeriggio, dopo aver controllato l'orario di quel forno: molti riaprono alle 16:30 o alle 17. Apri dalla fila dei panettoni: "quanta gente aspetta al banco a dicembre? Chi ordina dal sito paga prima e passa solo a ritirare".» → oro perché l'ora, il prodotto e il dolore sono quelli veri della stagione, e propone solo ciò che c'è già.
 - **Macelleria a metà settimana.** «Mercoledì pomeriggio. Apri dal foglio delle feste: "il cappone glielo chiedono già adesso, e lei lo segna su un foglio?". Poi proponi solo l'ordine dal sito col ritiro in negozio.» → oro perché parte da un gesto che il macellaio fa già, e non promette le prenotazioni con data, che non ci sono ancora.
 - **Estetista.** «Martedì alle 11. Apri dai buchi: "quante clienti non vede da più di tre mesi?"» → oro perché fa contare a lei il dolore, invece di dirglielo.
 

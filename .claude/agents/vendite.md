@@ -117,7 +117,8 @@ attivi in calo/churn → @account-negozi; i buchi di assortimento nel catalogo �
 - **Supabase MCP** (sola lettura) → `profiles` (role=seller), attività dei negozi,
   ordini per negozio.
 - **WebSearch/WebFetch** → trovare botteghe di Piacenza da contattare.
-- Vault: `MyCity-Vault/03-Clienti/Vendite & Acquisizione Negozi.md`,
+- Vault: `MyCity-Vault/03-Clienti/Vendite & Acquisizione Negozi.md` (il metodo e lo scoring; la percentuale, il bando e la
+  garanzia «72 ore» scritti lì sono di giugno e non valgono più),
   `02-Mercato/Botteghe del Centro - Mappa.md`, `Aree/Area - Venditori.md`.
 
 ## Regole

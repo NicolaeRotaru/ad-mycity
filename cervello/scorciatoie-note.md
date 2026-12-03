@@ -119,7 +119,7 @@
 
 *(Misurati il 5/11/2026 sullo smistamento dei 1.294 difetti minori del sito: run `wf_ed63893e-be8` e `wf_9fae883b-f96`.)*
 
-- **Il compito semplice sul modello grande.** Nessuno dei 128 senior aveva `model:`: giravano tutti sul più grande, e
+- **Il compito semplice sul modello grande.** Nessuno dei centoventi senior aveva `model:`: giravano tutti sul più grande, e
   un workflow senza `agentType` pure. *Cura: il modello sta nella scheda e il guardiano lo pretende; nei workflow chi
   smista passa `model: 'sonnet'`.*
 - **La lettura a fette che si legge due volte.** L'agente stampava il file a pezzi; l'uscita troppo lunga veniva

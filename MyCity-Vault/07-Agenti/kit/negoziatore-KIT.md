@@ -48,9 +48,10 @@ di solito, concede.
 |---|---|---|
 | Stare su MyCity gratis, percentuale sul venduto | chiunque, è nel registro | dirla sempre insieme alla percentuale |
 | Foto e vetrina preparate alla visita | chiunque, è nel registro (`negozi.prima-ondata`) | come passo piccolo |
+| Le condizioni dei servizi scritte nel listino (primo mese, disdetta) | chiunque, è nel registro (`pricing.abbonamento`) | solo se il titolare chiede dei servizi, rilette prima della visita |
 | Periodo di prova sui servizi, sconto, garanzia «primo risultato o non paga» | **solo con firma di Nicola** (🔴) | si prepara completa e si accoda in `MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md` |
 | Condizioni diverse per un solo negozio | **solo con firma di Nicola** (🔴) | si pesa come se valesse per tutta la via, perché la via lo saprà |
-A oggi la terza e la quarta riga **non hanno nessuna autorizzazione scritta**: al banco non si nominano.
+A oggi la quarta e la quinta riga **non hanno nessuna autorizzazione scritta**: al banco non si nominano.
 La garanzia «primo risultato o non paghi il primo mese» compare in `CONTESTO_BUSINESS.md` §5 come leva possibile, ma
 è una decisione di Nicola, non una condizione in vigore.
 

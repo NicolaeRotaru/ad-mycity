@@ -107,7 +107,7 @@ const DESTINAZIONE = [
   // stampo-check, tasso-lezioni e bootstrap-quaderni. La mappa conosceva solo l'indirizzo vecchio
   // (MyCity-Vault/90-Memoria-AI/memoria-squadra/, oggi archiviato con AR-342) e i 124 quaderni
   // finivano fra i non classificati: due terzi della zona cieca erano il loop di apprendimento dei
-  // 128 senior, cioè il lavoro della macchina su se stessa per definizione.
+  // centoventi senior, cioè il lavoro della macchina su se stessa per definizione.
   ["memoria-squadra/", "macchina"],
   ["consegne/ad/", "macchina"], // note di regia dell'AD su se stessa
   // Il banco di lavoro di un lotto di riparazione: il brief comune alle corsie, la misura di

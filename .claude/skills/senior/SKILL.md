@@ -55,7 +55,7 @@ La `description` **è** il meccanismo di accensione. Un mansionario perfetto die
 che non scatta non esiste.
 
 **Due pezzi, un solo contratto (25/11).** Nel frontmatter la `description` è UNA riga corta, circa
-150 byte, che dice quando usare il senior: è il testo che ogni sessione dell'AD carica per tutti i 120.
+150 byte, che dice quando usare il senior: è il testo che ogni sessione dell'AD carica per tutti i 128.
 Il testo lungo di smistamento («Delega qui per "…"» e i rimandi «(→ tema = **agente**)») sta nel corpo,
 sotto `## 🚪 Quando chiamarmi (smistamento)`. I guardiani dei confini leggono quel paragrafo con
 `portaDi` di `cervello/porta-senior.mjs`. Un rimando nuovo va lì, non nel frontmatter; la prova

@@ -80,7 +80,7 @@ NEGOZIO: <nome, via, mestiere>            FONTI: <recensioni, social, note di Ni
 CHI DECIDE: <titolare / coppia / con figlio / socio>
 TIPO PROBABILE: <tipo> — confidenza <%> — lo smentirebbe: <segnale>
 PAURA DOMINANTE: <una sola>
-FRASE D'APERTURA: «<una frase, nel suo linguaggio>»
+COME ENTRARE: <il tono e l'argomento da cui partire; la frase la scrive @vendite nel foglio>
 DUE COSE DA NON DIRE: 1) <…> 2) <…>
 SEGNALE PER CAMBIARE STRADA: <cosa vedi o senti, e cosa fai allora>
 OBIETTIVO REALISTICO DELLA VISITA: <iscrizione / foto / secondo appuntamento>

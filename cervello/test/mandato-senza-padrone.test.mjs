@@ -50,7 +50,8 @@ test("il mandato «Usa per …» viene letto: è la metà di scheda che il guard
 
 test("su tutte e 120 le schede vere si estraggono mandati: un verde per estrazione vuota sarebbe cecità", () => {
   const esito = analizzaMandati(REALI);
-  assert.equal(esito.schede, 120, "le schede reali devono essere 120");
+  const sulDisco = readdirSync(AGENTI).filter((f) => f.endsWith(".md")).length;
+  assert.equal(esito.schede, sulDisco, `le schede lette devono essere quelle sul disco (${sulDisco})`);
   assert.deepEqual(esito.senza_mandato, [], "ogni scheda deve avere almeno una frase di mandato leggibile");
   assert.ok(esito.frasi_mandato > 400, `frasi di mandato estratte: ${esito.frasi_mandato} (attese centinaia)`);
 });
@@ -135,7 +136,7 @@ test("il guardiano vero, lanciato sui 120 file, esce verde e dichiara quanto ha 
   const r = spawnSync("node", [join(QUI, "..", "keyword-owner-check.mjs"), "--json"], { encoding: "utf8" });
   const out = JSON.parse(r.stdout);
   assert.equal(r.status, 0, `il gate deve essere verde. Conflitti: ${JSON.stringify(out.conflitti)}`);
-  assert.equal(out.agenti, 120);
+  assert.equal(out.agenti, readdirSync(AGENTI).filter((f) => f.endsWith(".md")).length);
   assert.ok(out.frasi_mandato > 400, "il JSON deve dichiarare le frasi misurate, non solo 'ok'");
   assert.deepEqual(out.conflitti, []);
 });

@@ -12,7 +12,7 @@
 //
 // LA CAUSA DI SISTEMA (quinto perché, dalla scheda): il lavoro della macchina su sé stessa è stato
 // modellato come CONOSCENZA — un elenco di verità sulla macchina — e non come ESECUZIONE. Perciò
-// nessuno dei 128 senior è mai stato messo in mezzo.
+// nessuno dei centoventi senior di allora è mai stato messo in mezzo.
 //
 // ⚠️ QUESTO GUARDIANO OGGI È ROSSO, E DEVE ESSERLO. La scheda avverte: «il file che esiste ma non
 // fallisce mai è un cartello, non un cancello». Non ha un tetto discendente apposta — un tetto qui
@@ -147,7 +147,7 @@ export function verdettoGoverno(difetti, { agentiNoti, oggiMs } = {}) {
 // LA RIGA DI COMANDO — legge, giudica, stampa. Non scrive niente.
 // ═══════════════════════════════════════════════════════════════════════════
 
-/** I 128 senior che esistono davvero: i file di `.claude/agents/`, senza l'estensione. */
+/** I senior che esistono davvero: i file di `.claude/agents/`, senza l'estensione. */
 export function senioriSulDisco(root = ROOT) {
   const dir = join(root, ".claude", "agents");
   if (!existsSync(dir)) return [];

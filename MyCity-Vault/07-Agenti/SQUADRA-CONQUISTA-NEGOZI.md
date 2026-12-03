@@ -71,8 +71,8 @@ che il foglio non parte.
 
 ## Le regole della squadra
 - **Al banco solo i fatti del registro.** Prezzi, percentuali e condizioni si citano dal registro dei fatti.
-  Le chiavi sono `pricing.mycity_gratuita`, `pricing.commissione`, `pricing.abbonamento`, `ritiro.in-negozio` e
-  `prodotto.paletti`. Si rileggono prima di ogni giro di visite, e non si copiano a memoria.
+  Le chiavi sono `pricing.mycity_gratuita`, `pricing.commissione`, `pricing.abbonamento`, `ritiro.in-negozio`,
+  `consegna.promessa`, `consegna.raggio`, `negozi.prima-ondata` e `prodotto.paletti`. Si rileggono prima di ogni giro di visite, e non si copiano a memoria.
 - **Nessuna leva fuori listino senza firma.** Sconti, mesi gratis e garanzie sono 🔴. Si preparano e si accodano in
   `MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`. A oggi nessuna è autorizzata.
 - **Mai contatti a freddo.** La squadra non scrive, non telefona e non manda messaggi ai negozi.
@@ -88,7 +88,11 @@ che il foglio non parte.
   dice che il negozio entra gratis, si vede e vende: vale questa.
 - **Il foglio della visita è preparazione interna.** Non va al negozio, non si stampa per lui: non è un materiale
   pesante del cancello di allocazione, e si può fare anche per un negozio non ancora confermato.
-- **Gli otto paletti e le cinque domande** di `CONTESTO_BUSINESS.md` valgono per ogni proposta fatta al banco.
+- **Gli otto paletti e le cinque domande** di `CONTESTO_BUSINESS.md` valgono per ogni proposta fatta al banco, nella
+  forma di oggi scritta in `prodotto.paletti`. Il primo paletto l'ha cambiato Nicola il 1/11: la percentuale vale su tutti
+  gli ordini che passano dal sito, anche dei clienti che il negozio ha già. «Zero commissioni sullo scontrino» non si dice più.
+- **Chi visitare per primo lo dice `negozi.ingresso`:** il fresco vicino a Pane Quotidiano, cioè frutta e verdura,
+  macelleria e gastronomia. Un altro forno non è nella prima fila, ed è un concorrente di Pane Quotidiano.
 
 ## Come si misura
 Ogni senior ha la sua riga in `MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md`. Per la squadra intera conta un numero:
