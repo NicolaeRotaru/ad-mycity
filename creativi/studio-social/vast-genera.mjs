@@ -110,17 +110,26 @@ async function vast(metodo, percorso, corpo) {
   if (!r.ok) throw new Error(`vast ${metodo} ${percorso}: ${r.status} ${t.slice(0, 300)}`);
   return j;
 }
+// le schede (machine_id) che si sono spente da sole non si noleggiano più
+const FILE_SCARTATE = join(DIR, 'vast', 'schede-scartate.json');
+const leggiScartate = () => { try { return JSON.parse(readFileSync(FILE_SCARTATE, 'utf8')); } catch { return {}; } };
+function segnaScartata(o, motivo) {
+  const x = leggiScartate();
+  x[o.machine_id] = { gpu: o.gpu_name, luogo: o.geolocation, motivo: String(motivo).slice(0, 200), quando: ora() };
+  writeFileSync(FILE_SCARTATE, JSON.stringify(x, null, 1));
+}
 const credito = async () => (await vast('GET', '/users/current/')).credit;
 async function offerte() {
   const q = {
     gpu_ram: { gte: MIN_VRAM * 1000 }, num_gpus: { eq: 1 }, rentable: { eq: true }, rented: { eq: false }, reliability2: { gte: 0.98 },
-    direct_port_count: { gte: 1 }, inet_down: { gte: 400 }, disk_space: { gte: 200 }, cpu_ram: { gte: 90000 },
+    direct_port_count: { gte: 1 }, inet_down: { gte: 1000 }, // 58 GB di Qwen-Image: con meno di 1 Gbit/s il download costa più del lavoro disk_space: { gte: 200 }, cpu_ram: { gte: 90000 },
     cuda_max_good: { gte: 12.8 }, dph_total: { lte: MAX_PREZZO }, type: 'on-demand', order: [['dph_total', 'asc']],
   };
   const j = await vast('GET', `/bundles/?q=${encodeURIComponent(JSON.stringify(q))}`);
   // niente host in Cina, Hong Kong e Russia: lì Hugging Face è lento o bloccato
-  // GB10 (DGX Spark) ha un processore ARM: l'immagine pytorch x86 non ci gira
-  return (j.offers || []).filter((o) => !/\b(CN|HK|RU)\b/.test(o.geolocation || '') && !/GB10|GH200|GB200/.test(o.gpu_name || ''));
+  // solo schede da lavoro note: le GB10 (DGX Spark) hanno un processore ARM e l'immagine x86 non ci gira; le CMP sono schede da mining strozzate
+  const scartate = leggiScartate();
+  return (j.offers || []).filter((o) => !/\b(CN|HK|RU)\b/.test(o.geolocation || '') && /RTX PRO|L40|A40|A6000|6000Ada|A100|H100/.test(o.gpu_name || '') && !/CMP/.test(o.gpu_name || '') && !scartate[o.machine_id]);
 }
 
 const prima = await credito();
@@ -220,7 +229,17 @@ try {
     if (spesoOre * sc.dph_total > TETTO - 0.2) throw new Error('vicino al tetto di spesa');
     if (CREDITO_MIN && prima - spesoOre * sc.dph_total < CREDITO_MIN + 0.2) throw new Error(`vicino al credito minimo (${CREDITO_MIN} $)`);
     let risposta;
-    try { risposta = await ponte('stato'); } catch (e) { log('stato non letto:', e.message); continue; }
+    try { risposta = await ponte('stato'); } catch (e) {
+      log('stato non letto:', e.message);
+      // Trappola pagata il 3/12: la scheda A6000 di Florida si è spenta da sola («exited») e il programma aspettava 30 minuti.
+      // Se la scheda non risponde, si guarda subito lo stato vero su vast.ai.
+      const i = (await vast('GET', `/instances/${id}/`).catch(() => ({}))).instances || {};
+      if (i.actual_status && i.actual_status !== 'running') {
+        segnaScartata(sc, `${i.actual_status}: ${i.status_msg || ''}`);
+        throw new Error(`la scheda si è spenta da sola (${i.actual_status}, ${i.intended_status || ''}): la segno fra le scartate`);
+      }
+      continue;
+    }
     st = risposta.stato || {};
     const f = st.fatti || { foto: [], voci: [], clip: [] };
     const nuovaFirma = JSON.stringify([st.fase, f.foto.length, f.voci.length, f.clip.length]);
