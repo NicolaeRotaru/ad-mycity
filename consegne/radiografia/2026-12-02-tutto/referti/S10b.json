@@ -1,8 +1,8 @@
 {
   "sessione": "S10b",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 17:51",
-  "finita": true,
+  "aggiornato": "2026-12-03 18:19",
+  "finita": false,
   "lotti": [
     {
       "id": "L01",
@@ -17,17 +17,17 @@
     {
       "id": "L03",
       "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52: l'onda 3 era a 202 $ sul tetto di 225 $ messo da Nicola; il lotto va in un'onda a parte"
+      "perche": "seconda apertura (session S10b secondo) in corso: il lotto si rifà da capo"
     },
     {
       "id": "L04",
       "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52: l'onda 3 era a 202 $ sul tetto di 225 $ messo da Nicola; il lotto va in un'onda a parte"
+      "perche": "seconda apertura (session S10b secondo) in corso: il lotto si rifà da capo"
     },
     {
       "id": "L05",
       "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52: l'onda 3 era a 202 $ sul tetto di 225 $ messo da Nicola; il lotto va in un'onda a parte"
+      "perche": "seconda apertura (session S10b secondo) in corso: il lotto si rifà da capo"
     },
     {
       "id": "L06",
@@ -37,12 +37,12 @@
     {
       "id": "L07",
       "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52: l'onda 3 era a 202 $ sul tetto di 225 $ messo da Nicola; il lotto va in un'onda a parte"
+      "perche": "seconda apertura (session S10b secondo) in corso: il lotto si rifà da capo"
     },
     {
       "id": "L08",
       "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52: l'onda 3 era a 202 $ sul tetto di 225 $ messo da Nicola; il lotto va in un'onda a parte"
+      "perche": "seconda apertura (session S10b secondo) in corso: il lotto si rifà da capo"
     }
   ],
   "copertura": {
@@ -705,6 +705,6 @@
       "uscita": 475953,
       "entrata_totale": 150537309
     },
-    "nota": "8 cercatori qa, uno per lotto; nessun verificatore: la regista ha fermato l'onda 3 alle 17:52 (202 $ sul tetto di 225 $). L01, L02, L06 finiti; L03, L04, L05, L07, L08 fermati a metà. usd = usage.cost_usd di get_session, letto alle 2026-12-03 17:51; i 6 gravi restano verificato=false, li verifica il controllore finale."
+    "nota": "SECONDA APERTURA in corso dalle 2026-12-03 18:19. Prima apertura: 8 cercatori qa, 55,78 $ (fermata alle 17:52 per il tetto di spesa dell onda 3). 8 cercatori qa, uno per lotto; nessun verificatore: la regista ha fermato l'onda 3 alle 17:52 (202 $ sul tetto di 225 $). L01, L02, L06 finiti; L03, L04, L05, L07, L08 fermati a metà. usd = usage.cost_usd di get_session, letto alle 2026-12-03 17:51; i 6 gravi restano verificato=false, li verifica il controllore finale."
   }
 }
