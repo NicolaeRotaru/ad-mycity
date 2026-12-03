@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-02 22:25",
+  "aggiornato": "2026-12-03 01:46",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -1449,9 +1449,9 @@
     {
       "id": "pricing.abbonamento",
       "nome": "Abbonamento venditore MyCity",
-      "valore": "Il listino di MyCity sono tre abbonamenti mensili: Base 100 euro, Business 200 euro, Premium 300 euro (Nicola, 02/12/2026; dal 27/11/2026 erano 300, 600 e 900). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (50, 100 e 150 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
-      "fonte": "Nicola, chat all'AD session_01R8112KzvPvX1HTrQo1AGwZ, 02/12/2026 verso le 00:02: «Metti i prezzi dei abbonamenti a 100, 200 e 300€»",
-      "aggiornato": "2026-12-02 00:27",
+      "valore": "Il listino di MyCity sono tre abbonamenti mensili: Base 100 euro, Business 200 euro, Premium 300 euro (Nicola, 02/12/2026; dal 27/11/2026 erano 300, 600 e 900). Sono i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Stare su MyCity è una scelta a parte, gratis col 10% sul venduto (pricing.mycity_gratuita): si può avere solo MyCity, MyCity con un abbonamento, o solo un abbonamento senza stare sul marketplace (Nicola, 02/12/2026: «uno non esclude l'altro»; esempio: un'estetista che vuole sito e social e non vende). Primo mese a metà prezzo (50, 100 e 150 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
+      "fonte": "Nicola, chat all'AD, 02/12/2026: «si può selezionare MyCity o i servizi, ma uno non esclude l'altro» e, alla domanda sull'abbonamento senza MyCity, «è tutto giusto»",
+      "aggiornato": "2026-12-03 01:08",
       "storia": [
         {
           "valore": "50€/mese",
@@ -1484,6 +1484,10 @@
         {
           "valore": "Il listino di MyCity sono tre abbonamenti mensili: Base 300 euro, Business 600 euro, Premium 900 euro (Nicola, 27/11/2026 verso le 17:45). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (150, 300 e 450 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
           "fino_a": "2026-12-02 00:27"
+        },
+        {
+          "valore": "Il listino di MyCity sono tre abbonamenti mensili: Base 100 euro, Business 200 euro, Premium 300 euro (Nicola, 02/12/2026; dal 27/11/2026 erano 300, 600 e 900). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (50, 100 e 150 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
+          "fino_a": "2026-12-03 01:08"
         }
       ],
       "caccia": [
@@ -1561,6 +1565,14 @@
         {
           "pattern": "Il listino di MyCity sono tre abbonamenti mensili: Base 300 euro, Business 600 euro, Premium 900 euro (Nicola, 27/11/2026 verso le 17:45). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (150, 300 e 450 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
           "dal": "2026-12-02 00:27"
+        },
+        {
+          "pattern": "Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia",
+          "dal": "2026-12-03 01:08"
+        },
+        {
+          "pattern": "Il listino di MyCity sono tre abbonamenti mensili: Base 100 euro, Business 200 euro, Premium 300 euro (Nicola, 02/12/2026; dal 27/11/2026 erano 300, 600 e 900). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (50, 100 e 150 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
+          "dal": "2026-12-03 01:08"
         }
       ],
       "esenzioni": [
@@ -1755,11 +1767,25 @@
     {
       "id": "prodotto.spente-al-lancio",
       "nome": "Funzioni spente al lancio",
-      "valore": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, prezzo barrato scritto a mano, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26.",
-      "fonte": "Nicola, chat 2026-10-26 ~08:55, «ok 209, parti» e risposte brevi",
-      "aggiornato": "2026-10-26 09:04",
-      "storia": [],
-      "caccia": [],
+      "valore": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26. Il prezzo barrato scritto a mano invece resta acceso (Nicola, 29/11/2026, confermato il 03/12/2026 alle 01:40).",
+      "fonte": "Nicola, 03/12/2026 01:40, risposta 9 alle domande della radiografia: «si» (il prezzo barrato resta acceso, come deciso il 29/11)",
+      "aggiornato": "2026-12-03 01:46",
+      "storia": [
+        {
+          "valore": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, prezzo barrato scritto a mano, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26.",
+          "fino_a": "2026-12-03 01:46"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "Traduci, prezzo barrato scritto a mano, caricamento da file",
+          "dal": "2026-12-03 01:46"
+        },
+        {
+          "pattern": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, prezzo barrato scritto a mano, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26.",
+          "dal": "2026-12-03 01:46"
+        }
+      ],
       "esenzioni": []
     },
     {
@@ -2464,17 +2490,30 @@
     {
       "id": "pricing.mycity_gratuita",
       "nome": "MyCity gratuita: si guadagna solo sui servizi",
-      "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): l'agente sceglie «Solo MyCity» al posto di un abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%.",
-      "fonte": "Nicola, 2026-12-01 17:05 e 17:40, chat dell'AD",
-      "aggiornato": "2026-12-01 17:50",
+      "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): il venditore segna «Sì, su MyCity» e nessun abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%. Stare su MyCity e l'abbonamento ai servizi sono due scelte separate (Nicola, 02/12/2026: «uno non esclude l'altro»): chi vuole solo i servizi può non stare sul marketplace. Quello che il venditore ha scelto, il titolare dal link lo vede e non lo cambia; quello che il venditore ha lasciato vuoto, lo sceglie il titolare.",
+      "fonte": "Nicola, 2026-12-01 17:05 e 17:40, e 02/12/2026 in chat all'AD: «uno non esclude l'altro»; «il venditore non deve poter cambiare ciò che ha scelto il venditore, può solo vedere» (inteso: il titolare)",
+      "aggiornato": "2026-12-03 01:08",
       "storia": [
         {
           "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi.",
           "fonte": "Nicola, 2026-12-01 17:05, chat dell'AD",
           "aggiornato": "2026-12-01 17:06"
+        },
+        {
+          "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): l'agente sceglie «Solo MyCity» al posto di un abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%.",
+          "fino_a": "2026-12-03 01:08"
         }
       ],
-      "caccia": [],
+      "caccia": [
+        {
+          "pattern": "l'agente sceglie «Solo MyCity» al posto di un abbonamento",
+          "dal": "2026-12-03 01:08"
+        },
+        {
+          "pattern": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): l'agente sceglie «Solo MyCity» al posto di un abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%.",
+          "dal": "2026-12-03 01:08"
+        }
+      ],
       "esenzioni": []
     },
     {
