@@ -1,0 +1,23 @@
+{
+ "modello": "hexgrad/Kokoro-82M (vast.ai), voce if_sara",
+ "durate": [
+  3.344,
+  2.586,
+  2.873,
+  3.527,
+  3.344,
+  2.952,
+  3.291,
+  3.683
+ ],
+ "testi": [
+  "Titolare: alle 21 un cliente ti cerca.",
+  "Prima: trova la saracinesca giù.",
+  "Riproverà domani? O andrà altrove?",
+  "Dopo: ordina lo stesso, dalla tua vetrina MyCity.",
+  "Domattina ritira gratis, o se lo fa portare.",
+  "Entrare è gratis. E restarci, anche.",
+  "Il dieci per cento, solo su ciò che vendi qui.",
+  "Scrivi ENTRO in DM. E la vetrina resta accesa."
+ ]
+}
