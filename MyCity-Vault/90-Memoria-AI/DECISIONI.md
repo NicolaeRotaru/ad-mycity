@@ -2188,6 +2188,14 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Memoria:** ad-mycity#1167, #1171, #1173, #1176 e #1177 erano tutte in conflitto con main. Riunite in una richiesta sola. Due sessioni avevano dato i numeri 279 e 280 a carte diverse: restano alle carte dei prezzi, nate prima, e quelle del percorso del negozio diventano 282 e 283. Le carte 203, 277, 279 e 280 dicevano «FATTO» ma avevano ancora l'icona rossa: chiuse e archiviate. Così la coda torna sotto il tetto di 200.000 caratteri del controllo di leggibilità.
 - **Nuova carta #284:** la chiave anti-robot vera di Cloudflare. La #406 la nominava, ma nessuno l'aveva scritta nella coda.
 - **Colore:** 🔴 l'unione del sito va in produzione, firmata da Nicola con la richiesta del 29/11 che ora ha ripetuto. 🟡 la memoria.
+
+## 2026-12-02 23:03 — Il ricontrollo del 2/12 è scritto nel registro: 17 chiusi su 175, 29 falle a Nicola (🟡)
+- **Cosa:** il controllore finale (sì di Nicola alle 22:09) ha confermato le 3 chiusure gravi, con conti e copertura verdi. Poi la riga delle misure, `applica` e il referto. Voci aperte da 304 a 287.
+- **Scelta della regia:** nel piano S01 risultava con ultracode, ma non si era acceso. Corretto a «senza» prima della misura, perché il prossimo preventivo non parta da un numero falso. Il piano previsto resta scritto nel file.
+- **Scelta della regia:** il grezzo ha 0 difetti, quindi niente copia fra i referti del sito e niente digest, come il 26/11. Un referto vuoto diventerebbe «l'ultimo» della famiglia.
+- **Non fatto apposta:** le 29 falle non sono state nascoste nel registro. Lo decide Nicola voce per voce (10 in `da-riservare.txt`, 19 nel campo `da_riservare` del controllo finale).
+- **Costo:** 74,61 $ nella riga (sessioni dai referti 49,35 · regia 14,96 · CF 10,3); con i costi di `get_session` circa 81 $. Preventivo 34,11 · 42,64 · 55,43 $.
+- **Colore:** 🟡 memoria e registro, in una richiesta da unire (ad-mycity#1172).
 ## 2026-12-03 00:28 — Nicola: la radiografia passa alla sessione «Radiografia completa e deleghe», e «si» alla seconda onda
 - **Cosa:** alle 00:19 Nicola ha chiesto di collegarsi alla «Radiografia completa» e a tutte le sessioni sotto di lei, e di dire che la radiografia la segue questa sessione. Avvisate sei sessioni, tutte hanno risposto «ricevuto». L'AD «regola per spiegare» tiene solo quel lavoro.
 - **La seconda onda:** alle 00:28 Nicola ha risposto «si». Sei sessioni di ricerca, stimate 229 $ dal programma e circa 265 $ con le misure della prima onda, circa 9 punti della settimana. Aperta la «Regia ricerca completa seconda» (`session_01R8112KfuR38fZ6EFqPi4Ve`). Le sei sessioni partono solo con la percentuale della quota letta in app (regola ㉗).
@@ -2204,3 +2212,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Corretto dopo il verdetto:** l'esito di un collaudo adesso è una parola esatta («corretto», «via libera», «regge», «approvato», «pronto»), e le osservazioni vanno nel campo `note:`. Prima l'elenco delle parole sbagliava nei due sensi. In `rendi.mjs` c'è anche `-c:v mjpeg`: con l'ffmpeg 6.1 di questo contenitore nessun reel si montava. Prove: 52 su 52.
 - **Minori lasciati:** `rendi.mjs` esce con 0 anche quando un pezzo fallisce. Se una scena perde la voce ma la cartella delle voci resta, il reel la usa lo stesso.
 - **Colore:** 🟡 è nella PR ad-mycity#1187, da unire con la firma di Nicola.
+## 2026-12-03 01:09 — Il permesso del vecchio programma del 25 luglio: rinnovato su scelta di Nicola, fino al 10/12
+- **Cosa:** all'01:00 era scaduto il permesso che il registro delle porte dà a `cervello/round2-applica.mjs`. Da quel momento ogni richiesta di unione della memoria era rossa, anche quelle già riparate. Il sistema non ha lasciato rinnovare all'AD da solo: l'AD l'ha chiesto a Nicola, che all'01:09 ha risposto «Rinnova una settimana».
+- **Due chat, una scelta:** verso l'01:40 Nicola ha dato lo stesso via alla sessione delle nove voci riservate («Rinnova e unisci»). Quel rinnovo, fino al 10/12, è entrato con la #1172 alle 01:44. Il rinnovo dell'AD, fino al 9/12, è stato lasciato cadere per non avere due date.
+- **Perché:** togliere il programma senza la cura di AR-969 fa nascere falsi allarmi «difesa-rimossa». La cura aspetta ancora la scelta di Nicola sul terzo tentativo («R-F»).
+- **Colore:** 🟡 modifica alla macchina, firmata da Nicola. Se il 10/12 la cura non c'è, si rinnova solo con un perché nuovo.
