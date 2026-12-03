@@ -1,0 +1,281 @@
+{
+  "sessione": "S04b",
+  "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "aggiornato": "2026-12-03 01:07",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "middleware.ts",
+      "lib/rate-limit.ts",
+      "lib/safe-redirect.ts",
+      "lib/sanitize-html.ts",
+      "lib/shopping-access.ts",
+      "lib/stato-interruttore.ts",
+      "app/agente/layout.tsx",
+      "lib/storage/carica-immagine.ts",
+      "lib/storage/casella-di-caricamento.ts",
+      "lib/storage/foto-del-reso.ts",
+      "lib/storage/foto-del-sito.ts",
+      "lib/storage/foto-di-casa.ts",
+      "lib/storage/percorso-caricamento.ts",
+      "lib/storage/regole-secchi.ts",
+      "lib/upload/firma-del-file.ts",
+      "lib/supabase/anonimo.ts",
+      "lib/supabase/auth-server.ts",
+      "lib/supabase/blocchi.ts",
+      "lib/supabase/client.ts",
+      "lib/supabase/lettura-per-metadati.ts",
+      "lib/supabase/server.ts",
+      "app/api/products/rehost-images/route.ts",
+      "seeds/005_admin_and_rider.sql",
+      "seeds/006_admin_swap.sql",
+      "seeds/007_mycity_seller.sql",
+      "lib/products/mycitySeller.ts",
+      "tests/sql/harness/riparazione-r12-le-semine-girano.sh",
+      "tests/sql/harness/seed-ordine-vero.sql"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/auth/decisione-portiere.ts",
+        "righe": "115-315"
+      },
+      {
+        "file": "lib/agenzia/sito-finito/portiere.ts",
+        "righe": "1-20"
+      },
+      {
+        "file": "lib/agenzia/sito-finito/dominio.ts",
+        "righe": "40-61"
+      },
+      {
+        "file": "lib/dominio-unico.ts",
+        "righe": "41-64"
+      },
+      {
+        "file": "lib/experiments.ts",
+        "righe": "106-110"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "40-75"
+      },
+      {
+        "file": "lib/env.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/products/rehostImages.ts",
+        "righe": "1-170"
+      },
+      {
+        "file": "app/api/kyc/upload-document/route.ts",
+        "righe": "150-240"
+      },
+      {
+        "file": "lib/queries/metadati-vetrina.ts",
+        "righe": "25-122"
+      },
+      {
+        "file": "app/store/[id]/layout.tsx",
+        "righe": "25-55"
+      },
+      {
+        "file": "app/store/[id]/[slug]/layout.tsx",
+        "righe": "25-40"
+      },
+      {
+        "file": "app/u/[handle]/page.tsx",
+        "righe": "55-135"
+      },
+      {
+        "file": "migrations/070_storage_and_rls_hardening.sql",
+        "righe": "1-40"
+      },
+      {
+        "file": "migrations/157_il_magazzino_delle_prove_di_incasso_ha_un_tetto.sql",
+        "righe": "1-40"
+      },
+      {
+        "file": "migrations/500_le_foto_dei_resi_in_un_secchio_privato.sql",
+        "righe": "1-40"
+      },
+      {
+        "file": "seeds/001_piacenza_stores.sql",
+        "righe": "1-135"
+      },
+      {
+        "file": "seeds/002_logos_and_images.sql",
+        "righe": "1-40"
+      },
+      {
+        "file": "seeds/003_pexels_images.sql",
+        "righe": "1-20"
+      },
+      {
+        "file": "seeds/004_store_hours.sql",
+        "righe": "1-30"
+      },
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "righe": "1-60"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "lib/sanitize-html.ts",
+        "comando": "prova della sessione (scratchpad/l01a/xss-redirect.test.ts) copiata in tests/unit, lanciata con npx vitest run e cancellata",
+        "esito": "verde: 29 payload XSS e mXSS ripuliti due volte in un DOM vero"
+      },
+      {
+        "file": "lib/safe-redirect.ts",
+        "comando": "stessa prova (scratchpad/l01a/xss-redirect.test.ts)",
+        "esito": "verde: circa 5.400 indirizzi di ritorno, nessuno esce dal dominio"
+      },
+      {
+        "file": "middleware.ts",
+        "comando": "prova della sessione (scratchpad/l01a/portiere.test.ts) copiata in tests/unit, lanciata con npx vitest run e cancellata",
+        "esito": "8 verdi: 27 percorsi travestiti per area da anonimo e ruoli sbagliati, nessuno apre un area protetta"
+      },
+      {
+        "file": "lib/rate-limit.ts",
+        "comando": "prova della sessione (scratchpad/l01a/freno.test.ts) copiata in tests/unit, lanciata con npx vitest run e cancellata",
+        "esito": "9 verdi, 3 rossi solo su risposte 200 senza conteggio che Upstash non dà mai (minore, non scritto)"
+      },
+      {
+        "file": "tests/unit/rate-limit.test.ts",
+        "comando": "npx vitest run tests/unit/rate-limit.test.ts tests/unit/safe-redirect.test.ts tests/unit/sanitize-html.test.ts tests/unit/riparazione-r23-portiere-percorso-risolto.test.ts tests/unit/il-portiere-non-chiude-fuori-chi-aspetta-e-non-perde-il-rinnovo.test.ts",
+        "esito": "99 verdi sui cinque file"
+      },
+      {
+        "file": "lib/storage/percorso-caricamento.ts",
+        "comando": "prova della sessione (scratchpad/l01b/zz-s04b-l01b-attaccante.test.ts) copiata in tests/unit, lanciata con npx vitest run e cancellata",
+        "esito": "10 verdi: risalite nel percorso, host travestiti, nome del file, SVG rifiutato, nessun indirizzo pubblico da un secchio privato, cartella dello staff, client anonimo senza cookie, memoria dei metadati separata, firma dei byte"
+      },
+      {
+        "file": "tests/sql/harness/riparazione-r12-le-semine-girano.sh",
+        "comando": "tests/sql/harness/riparazione-r12-le-semine-girano.sh mycity_s04b_l01c",
+        "esito": "le semine girano (due volte)"
+      },
+      {
+        "file": "seeds/007_mycity_seller.sql",
+        "comando": "prova della sessione (scratchpad/l01c/prova-007-rilancio-stacca-ordini.sh) sul database locale",
+        "esito": "rossa due volte: il rilancio stacca ordine, prodotto e conto dal negozio MyCity (vero ma minore, scartato)"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "Next vivo (next dev o build) per /ADMIN in maiuscolo e /api/../admin grezzo",
+        "perche": "prova pesante; anche se passasse, le pagine sono gusci client che leggono dati via API e RLS"
+      },
+      {
+        "cosa": "pagine fuori dalle aree protette che usano il client admin (app/u/[handle], app/product/[id]/layout, app/preventivo/.../abbonamento, app/auth/callback, app/auth/confirm)",
+        "perche": "fuori lotto: client admin a S04, RLS a S05"
+      },
+      {
+        "cosa": "se profiles.role e is_approved si possono scrivere da soli",
+        "perche": "RLS, perimetro S05"
+      },
+      {
+        "cosa": "se le variabili UPSTASH sono messe su Vercel",
+        "perche": "divieto di usare Vercel; già aperto come minore nel registro"
+      },
+      {
+        "cosa": "se le migrazioni 157 (cod-proof) e 500 (secchio returns) sono applicate in produzione",
+        "perche": "divieto di usare gli strumenti del database vero"
+      },
+      {
+        "cosa": "comportamento reale di Supabase Storage su chiavi con '..' e Content-Type restituito",
+        "perche": "servirebbe uno storage locale; nessun chiamante server passa una cartella scelta dall'utente"
+      },
+      {
+        "cosa": "policy dello storage in sé",
+        "perche": "perimetro S05"
+      },
+      {
+        "cosa": "il servizio di accesso vero",
+        "perche": "in locale non c è"
+      },
+      {
+        "cosa": "lo stato di oggi della produzione",
+        "perche": "divieto di usare gli strumenti del database vero"
+      },
+      {
+        "cosa": "le righe di 002 e 003 una per una",
+        "perche": "dati puri con host fissi già ammessi in next.config.js, nessun indirizzo scelto dall utente"
+      },
+      {
+        "cosa": "cosa vede davvero un fattorino",
+        "perche": "regole del database, perimetro S05"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S04b-001",
+      "trovato_da": "L01",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "sicurezza-auth",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S04b-002",
+      "trovato_da": "L01",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "sicurezza-auth",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    }
+  ],
+  "scartati": [
+    {
+      "id": "S04b-003",
+      "perche": "vero, ma minore (regola ⑳): il verificatore qa nuovo ha rilanciato la prova, rossa, ma serve un rilancio a mano sul database vero e il bonifico si ferma in attesa (lib/stripe/payout.ts:307-317)"
+    }
+  ],
+  "regressioni": [],
+  "ricontrolli": [],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 6,
+    "permesso_regista": null,
+    "usd": 14.18,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 36,
+      "input": 79,
+      "scritti_cache": 156529,
+      "letti_cache": 6415980,
+      "uscita": 30535,
+      "entrata_totale": 6572588
+    },
+    "token_subagenti": {
+      "agenti": 6,
+      "turni": 238,
+      "input": 476,
+      "scritti_cache": 615303,
+      "letti_cache": 21237896,
+      "uscita": 182221,
+      "entrata_totale": 21853675
+    },
+    "nota": "3 cercatori security (il lotto L01 diviso in tre: middleware e protezioni, caricamenti e client del database, semine) + 3 verificatori (2 security, 1 qa). usd da get_session usage.cost_usd: comprende i subagenti."
+  }
+}

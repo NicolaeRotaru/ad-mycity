@@ -1,6 +1,7 @@
 {
-  "regista": "session_01R8112KfuR38fZ6EFqPi4Ve",
+  "regista": "session_01R8112LSTZ2vYww6Joo2B4H",
   "regista_onda_1": "session_01R8112LAjG5haaZNvdizDgE",
+  "regista_onda_2_seconda": "session_01R8112KfuR38fZ6EFqPi4Ve",
   "sessioni": {
     "S01": {"id": "session_01R8112K77h35ozGkdEcRb8g", "ramo": "radiografia-tutto-2026-12-02-s01", "onda": 1, "partenza": "b3642f9b6fef3d21a9b265052653c10b47ca9648", "aperta": "2026-12-02 23:39"},
     "S02": {"id": "session_01R8112PP2X5EPygeghpWSEF", "ramo": "radiografia-tutto-2026-12-02-s02", "onda": 1, "partenza": "b3642f9b6fef3d21a9b265052653c10b47ca9648", "aperta": "2026-12-02 23:39"},
