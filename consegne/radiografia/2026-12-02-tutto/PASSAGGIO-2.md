@@ -7,6 +7,9 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 
 # Passaggio 2: dalla regia seconda alla regia terza, a metà dell'onda 2
 
+> **In due righe.** Quattro sessioni dell'onda 2 lavorano ancora, e la spesa è a 188 $ su 265.
+> La regia terza le segue fino alla fine e porta la fermata.
+
 **In parole semplici.** L'onda 2 è a metà: due sessioni su sei hanno finito, quattro lavorano. La regia seconda è a
 316 mila token, oltre i 250 mila della regia corta, quindi passa la mano. La terza finisce l'onda 2 e porta la fermata.
 **Cosa cambia per te.** Niente da rifare: sessioni, costi, segnali visti e decisioni sono già sul ramo.
@@ -33,6 +36,7 @@ La apre session_01R8112KPe7SVAxXo41DnPTp, che segue la radiografia. `create_sess
 ## I primi passi della regia terza
 1. `get_session` senza id: quota e niente extra. Scrivi il tuo id in `REGIA.md` e nel campo `regista` di `sessioni.json`.
 2. A S04, S04b, S05 e S06 una riga con `send_message`: la regista adesso sei tu, con il tuo id. Le schede dicono il mio.
+   Per esempio, a S05 (session_01R8112PboDR5M2ZjGy7KmST): «La regista dell'onda 2 adesso è <id>: scrivi a lei».
 3. `node cervello/collega-marketplace.mjs`, poi `export MARKETPLACE_REPO=$PWD/marketplace` (sito a 81ae0ca).
 4. Sorveglianza muta in sottofondo. `rossi-noti.txt` ha già i sei «ramo», «finita S06b» e «finita S07»:
    `node cervello/radiografia-sessioni.mjs sorveglia --cartella consegne/radiografia/2026-12-02-tutto --onda 2 --attendi --battito 7000`
