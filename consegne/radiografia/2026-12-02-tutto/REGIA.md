@@ -55,7 +55,7 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - session_01R8112LSTZ2vYww6Joo2B4H. La quota alle 01:12: `allowed_warning` (seven_day), senza extra. Il sito a 81ae0ca.
 - S04 è stata ferma dalle 01:00 alle 01:13: un freno ha preso per cancellazione un comando innocuo. Fermarla mi è stato negato.
 - 01:30, l'onda 2 è finita. I sei referti sono verdi e stanno in `referti/`. `doppioni` è verde: 26 difetti tenuti.
-- L'onda 2 ha 22 difetti: 15 gravi e 7 minori, nessun bloccante. 14 sono falle riservate, coi dettagli solo nelle chat.
+- L'onda 2 ha 22 difetti: 15 gravi e 7 minori, nessuno del livello più alto. 14 sono falle riservate, coi dettagli solo nelle chat.
   Per sessione: S04 7 (41,16 $), S04b 2 (15,41 $), S05 7 (54,32 $), S06 1 (39,18 $), S06b 3 (30,73 $), S07 2 (43,01 $).
 - La spesa: figlie 223,81 $ più la regia seconda 13,54 $. Fa 237,35 $, contro 229 $ attesi e 265 $ di tetto.
 - Per il controllore finale: il bollino DOP di S06b-003 e di S07-004 sembra lo stesso difetto, ma `doppioni` non lo vede.
