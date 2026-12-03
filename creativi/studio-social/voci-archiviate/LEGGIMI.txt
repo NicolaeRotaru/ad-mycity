@@ -1,2 +1,5 @@
 Voci archiviate (non cancellate).
 mc-2026-12-19-virale-con-liston: la scena 4 diceva «il Liston pieno», che non è un nome di Piacenza (collaudo del 3/12). Rifatta con «il centro pieno».
+
+4/12/2026 00:50 — mc-2026-12-19-virale-disegno-troppo-lenta-202612040049: voce Qwen3 «disegnata col tono del reel»
+(VoiceDesign). 42 s di parlato contro 28,6 della voce copiata: il reel non sta nei 30 s. Rimessa la voce copiata.

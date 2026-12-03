@@ -1,0 +1,49 @@
+{
+ "modello": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign (vast.ai), voce disegnata «mycity» col tono del reel",
+ "durate": [
+  6.087,
+  4.18,
+  5.224,
+  5.12,
+  4.101,
+  7.027,
+  5.198,
+  5.355
+ ],
+ "testi": [
+  "Due piacentini, un sabato. Uno perde la mattina.",
+  "Lui: gira in tondo per parcheggiare.",
+  "Lei: ha ordinato ieri sera, dal divano.",
+  "Lui: il centro pieno, e la borsa che si rompe.",
+  "Lei: arriva tutto nella sua fascia.",
+  "Il bello? Il negozio è lo stesso, quello di sempre.",
+  "Consegna tre euro. O ritiri gratis.",
+  "Tu, sabato, sei lui o lei? Mandalo a lui."
+ ],
+ "metodo": {
+  "metodo": "di fila, tagliata per scena con Whisper",
+  "presa_scelta": 0,
+  "somiglianza_al_testo": 0.996,
+  "trascritto": " Due piacentini, un sabato. Uno perde la mattina. Lui gira intondo per parcheggiare. Lei ha ordinato ieri sera dal divano. Lui, il centro pieno e la borsa che si rompe. Lei arriva tutto nella sua fascia il Il bello. Il negozio è lo stesso. Quello di sempre. Consegna tre euro. O ritiri gratis. Tu, sabato, sei lui o lei. Mandalo a lui.",
+  "prese": [
+   {
+    "presa": 0,
+    "somiglianza": 0.996,
+    "secondi": 42,
+    "tagliata": true
+   },
+   {
+    "presa": 1,
+    "somiglianza": 0.994,
+    "secondi": 30,
+    "tagliata": true
+   },
+   {
+    "presa": 2,
+    "somiglianza": 0.994,
+    "secondi": 26.56,
+    "tagliata": true
+   }
+  ]
+ }
+}

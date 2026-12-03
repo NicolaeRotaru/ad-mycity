@@ -322,10 +322,13 @@ if L.get("voci") and L.get("voce_motore") == "qwen3" and licenze["voce_disegno"]
                 pezzi, simil, trascritto = taglia(wav, sr, frasi) if asr else (None, 0.0, "")
                 prese.append({"presa": presa, "somiglianza": round(simil, 3), "secondi": round(len(wav) / sr, 2), "tagliata": pezzi is not None})
                 tempo("presa_voce", time.time() - s)
-                if pezzi and (migliore is None or simil > migliore[1]):
-                    migliore = (pezzi, simil, presa, trascritto, sr)
+                # a fedeltà quasi uguale (entro un punto) vince la presa più corta: il 4/12 ha vinto una presa da 42 s
+                # (99,6%) su una da 26,6 s (99,4%) e il reel non stava più nei 30 s
+                if pezzi and (migliore is None or simil > migliore[1] + 0.01
+                              or (simil >= migliore[1] - 0.01 and len(wav) < migliore[5])):
+                    migliore = (pezzi, simil, presa, trascritto, sr, len(wav))
             if migliore:
-                pezzi, simil, presa, trascritto, sr = migliore
+                pezzi, simil, presa, trascritto, sr, _ = migliore
                 for k, p in zip(idx, pezzi):
                     sf.write(f"{cart}/{k}.wav", p, sr)
                 metodo = {"metodo": "di fila, tagliata per scena con Whisper", "presa_scelta": presa,
