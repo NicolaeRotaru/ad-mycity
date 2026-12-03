@@ -1,0 +1,20 @@
+{
+  "sessione": "S09",
+  "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "aggiornato": "2026-12-03 17:18",
+  "finita": false,
+  "lotti": [
+    { "id": "L01", "esito": "non_fatto", "perche": "in corso" },
+    { "id": "L02", "esito": "non_fatto", "perche": "in corso" },
+    { "id": "L03", "esito": "non_fatto", "perche": "in corso" },
+    { "id": "L04", "esito": "non_fatto", "perche": "in corso" }
+  ],
+  "copertura": { "file_letti_interi": [], "file_letti_in_parte": [], "file_eseguiti": [], "non_guardato": [] },
+  "difetti": [],
+  "scartati": [],
+  "regressioni": [],
+  "ricontrolli": [],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [],
+  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+}
