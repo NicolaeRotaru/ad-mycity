@@ -2,7 +2,7 @@
 tipo: quaderno-di-bordo
 data: 2026-12-02 15:05
 fonte: AD digitale, su «chiudi i gravi del sito» di Nicola (2026-12-02 ~14:50)
-stato: Nicola ha scelto alle 21:45 del 3/12. La richiesta con le tre riparazioni è in preparazione.
+stato: Nicola ha scelto alle 21:45 del 3/12. Le tre riparazioni sono nella richiesta mycity#418, da unire.
 ---
 
 # Riparazione dei gravi del sito — 2/12/2026
@@ -25,7 +25,7 @@ Esempio: un cliente spende 23 euro, e il lunedì il negozio riceve i suoi 18. Il
 
 ## Cosa devi fare
 - Dire «ok migrazioni» per la tabella dei debiti dei negozi. Senza, il rimborso passa lo stesso, ma il debito non viene scritto.
-- Unire la richiesta con le tre riparazioni scelte: email «nuovo ordine», alimenti senza allergeni, recensioni nascoste.
+- Unire la richiesta 418 con le tre riparazioni scelte: email «nuovo ordine», alimenti senza allergeni, recensioni nascoste.
 - Dire «ok migrazioni» anche per la casella «nascosta» delle recensioni.
 
 ## Cosa non ho verificato
@@ -61,5 +61,6 @@ Esempio: un cliente spende 23 euro, e il lunedì il negozio riceve i suoi 18. Il
 - Voto, per riprendere: togliere la sola frase, e lasciare la categoria degli alberghi.
 - Minore 3644: serve `assigned_at` su orders, cioè una migrazione.
 - Su mycity `RILASCIO_DOPO_CI` non vale 1.
-- Ramo del sito con le tre riparazioni: `ccr-6472e7d5-oketeb`, 10 cherry-pick puliti sopra main `7560b76`, più `2ff3aec`.
+- mycity#418: ramo `ccr-6472e7d5-oketeb`, 10 cherry-pick puliti sopra main `7560b76`, più `2ff3aec` (999zo) e `1574621` (prova del lotto).
+- Dopo l'unione: chiudere nel registro le gravi dei tre pacchetti, con le prove e `chiudi-sito.mjs --pr 418`.
 - Memoria: ad-mycity#1174 unita (`3d0316a`).
