@@ -91,17 +91,61 @@ if L.get("foto") and licenze["foto"]["ok"]:
             veloce = False
     else:
         pipe = DiffusionPipeline.from_pretrained(MODELLI["foto"][0], torch_dtype=torch.bfloat16)
-    pipe.enable_model_cpu_offload()
     stato["foto_veloce"] = veloce
-    tempo("carica_foto", time.time() - s)
     os.makedirs(OUT + "/foto", exist_ok=True)
     NEGF = "text, letters, words, watermark, logo, signage, readable sign, face, portrait, deformed hands, extra fingers, cartoon, illustration, CGI, plastic skin, oversaturated"
+    # Misurato il 3/12 sulla RTX 6000 Ada: con il modello che va e viene dalla memoria (offload) una foto prende ~60 s.
+    # Più veloce: prima si scrivono TUTTI i testi col codificatore sulla scheda, poi il codificatore esce e il modello
+    # delle immagini (41 GB) resta sulla scheda da 48 GB. Se non ci sta o qualcosa va storto, si torna all'offload.
+    modo = "offload"
+    embeds = {}
+    if veloce:
+        try:
+            pipe.text_encoder.to("cuda")
+            with torch.no_grad():
+                for f in L["foto"]:
+                    pe, pm = pipe.encode_prompt(prompt=f["prompt"], device=torch.device("cuda"), num_images_per_prompt=1)
+                    embeds[f["id"]] = (pe.to("cpu"), pm.to("cpu") if pm is not None else None)
+            pipe.text_encoder.to("cpu"); libera()
+            pipe.transformer.to("cuda"); pipe.vae.to("cuda")
+            modo = "tutto-sulla-scheda"
+        except Exception as e:
+            stato["errori"].append({"pezzo": "preparazione-veloce", "errore": str(e)[:300]})
+    def a_offload():
+        global modo
+        try:
+            pipe.to("cpu")
+        except Exception:
+            pass
+        libera()
+        pipe.enable_model_cpu_offload()
+        modo = "offload"
+    if modo == "offload":
+        a_offload()
+    stato["foto_modo"] = modo
+    tempo("carica_foto", time.time() - s)
+    def una_foto(f):
+        g = torch.Generator("cpu").manual_seed(f.get("seme", 7))
+        if not veloce:
+            return pipe(prompt=f["prompt"], width=f["w"], height=f["h"], generator=g, num_inference_steps=40, true_cfg_scale=4.0, negative_prompt=NEGF).images[0]
+        if modo == "tutto-sulla-scheda":
+            pe, pm = embeds[f["id"]]
+            return pipe(prompt_embeds=pe.to("cuda"), prompt_embeds_mask=pm.to("cuda") if pm is not None else None, width=f["w"], height=f["h"],
+                        generator=g, num_inference_steps=8, true_cfg_scale=1.0).images[0]
+        return pipe(prompt=f["prompt"], width=f["w"], height=f["h"], generator=g, num_inference_steps=8, true_cfg_scale=1.0).images[0]
     for f in L["foto"]:
         stato["fase"] = f"foto {f['id']}"; salva()
         try:
             s = time.time()
-            extra = dict(num_inference_steps=8, true_cfg_scale=1.0, negative_prompt=" ") if veloce else dict(num_inference_steps=40, true_cfg_scale=4.0, negative_prompt=NEGF)
-            img = pipe(prompt=f["prompt"], width=f["w"], height=f["h"], generator=torch.Generator("cpu").manual_seed(f.get("seme", 7)), **extra).images[0]
+            try:
+                img = una_foto(f)
+            except Exception as e:
+                if modo != "tutto-sulla-scheda":
+                    raise
+                # non ci sta o il dispositivo non torna: si passa all'offload e si rifà la stessa foto
+                stato["errori"].append({"pezzo": f["id"], "errore": "veloce fallito, passo all'offload: " + str(e)[:200]})
+                a_offload(); stato["foto_modo"] = modo
+                img = una_foto(f)
             img.save(f"{OUT}/foto/{f['id']}.jpg", quality=95)
             tempo("foto", time.time() - s)
             stato["fatti"]["foto"].append(f["id"])

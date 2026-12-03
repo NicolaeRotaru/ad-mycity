@@ -1,0 +1,73 @@
+{
+ "data": "03/12/2026, 19:22:53",
+ "scheda": {
+  "gpu": "RTX 6000Ada",
+  "dph": 0.5392592592592592,
+  "luogo": "California, US"
+ },
+ "misure": {
+  "avvio_s": 32,
+  "modelli_e_lavoro_s": 840
+ },
+ "tempi_sulla_scheda": {
+  "carica_foto": [
+   68.3
+  ],
+  "foto": [
+   69.5,
+   58.3,
+   60.9
+  ],
+  "carica_voci": [
+   2.8
+  ],
+  "frase": [
+   1.4,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1
+  ],
+  "carica_clip": [
+   48.5
+  ],
+  "clip": [
+   469.9
+  ]
+ },
+ "licenze": {
+  "foto": {
+   "repo": "Qwen/Qwen-Image",
+   "licenza": "apache-2.0",
+   "ok": true,
+   "gated": false
+  },
+  "acceleratore": {
+   "repo": "lightx2v/Qwen-Image-Lightning",
+   "licenza": "apache-2.0",
+   "ok": true,
+   "gated": false
+  },
+  "voci": {
+   "repo": "hexgrad/Kokoro-82M",
+   "licenza": "apache-2.0",
+   "ok": true,
+   "gated": false
+  },
+  "clip": {
+   "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+   "licenza": "apache-2.0",
+   "ok": true,
+   "gated": false
+  }
+ },
+ "errori": [],
+ "fatti": {
+  "foto": 3,
+  "voci": 1,
+  "clip": 1
+ }
+}

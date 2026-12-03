@@ -36,7 +36,9 @@ const CAL = args('calendario').map((c) => resolve(c));
 const DA = arg('da', '0000'), A = arg('a', '9999');
 const SOLO = (arg('solo', 'foto,voci,clip')).split(',');
 const MAXF = Number(arg('max-foto', PROVA ? 3 : 1e9)), MAXV = Number(arg('max-voci', PROVA ? 1 : 1e9)), MAXC = Number(arg('max-clip', PROVA ? 1 : 1e9));
-const PASSI = Number(arg('passi', 40));
+const PASSI = Number(arg('passi', 30));
+// 81 fotogrammi a 24 al secondo = 3,4 s: ogni frase dei reel dura circa 3 s (misurato il 3/12), e la clip costa ~0,6 volte quella da 5 s
+const FOTOGRAMMI = Number(arg('fotogrammi', 81));
 const MIN_VRAM = Number(arg('min-vram', 46)); // GB: Qwen-Image (20 miliardi di parametri) vuole una scheda da 48 GB
 const CLIP_PER_REEL = Number(arg('clip-per-reel', 2)); // Nicola, 3/12 verso le 18:40: «16 clip», cioè gancio e finale di ogni reel virale
 const CREDITO_MIN = Number(arg('credito-minimo', 0)); // il credito sotto cui non si scende (10 $ iniziali − 4 $ = 6)
@@ -94,7 +96,7 @@ const lavoro = {
   foto: foto.map(({ id, w, h, prompt }) => ({ id, w, h, prompt })),
   voci: reel,
   clip: clip.map(({ id, prompt }) => ({ id, prompt })),
-  opzioni_clip: { w: 704, h: 1280, fotogrammi: 121, passi: PASSI, guida: 5.0 },
+  opzioni_clip: { w: 704, h: 1280, fotogrammi: FOTOGRAMMI, passi: PASSI, guida: 5.0 },
 };
 log(`Lavoro: ${foto.length} foto, ${reel.length} reel con voce (${reel.reduce((a, r) => a + r.frasi.filter(Boolean).length, 0)} frasi), ${clip.length} clip.`);
 if (!foto.length && !reel.length && !clip.length) { log('Niente da fare.'); process.exit(0); }
@@ -130,20 +132,33 @@ async function offerte() {
   // niente host in Cina, Hong Kong e Russia: lì Hugging Face è lento o bloccato
   // solo schede da lavoro note: le GB10 (DGX Spark) hanno un processore ARM e l'immagine x86 non ci gira; le CMP sono schede da mining strozzate
   const scartate = leggiScartate();
-  return (j.offers || []).filter((o) => !/\b(CN|HK|RU)\b/.test(o.geolocation || '') && /RTX PRO|L40|A40|A6000|6000Ada|A100|H100/.test(o.gpu_name || '') && !/CMP/.test(o.gpu_name || '') && !scartate[o.machine_id]);
+  return (j.offers || []).filter((o) => !/\b(CN|HK|RU)\b/.test(o.geolocation || '') && /RTX PRO|L40|A40|A6000|6000Ada|5880Ada|A100|H100/.test(o.gpu_name || '') && !/CMP/.test(o.gpu_name || '') && !scartate[o.machine_id]);
 }
 
 const prima = await credito();
 log(`Credito vast.ai prima: ${prima.toFixed(2)} $ (tetto di questo lavoro: ${TETTO} $)`);
 const lista = await offerte();
 if (!lista.length) { log('Nessuna scheda adatta sotto il prezzo massimo.'); process.exit(1); }
+// Trappola pagata il 3/12 (1,13 $ su una prova da 1,17): molti proprietari fanno pagare il download a gigabyte
+// (inet_down_cost, in $ per GB). I modelli pesano ~94 GB: la scheda si sceglie sul costo TOTALE, ore più download.
+const GB_MODELLI = (foto.length ? 58 : 0) + (clip.length ? 35 : 0) + (reel.length ? 1 : 0);
+// tempi misurati il 3/12 sulla RTX 6000 Ada: foto ~60 s con offload (~25 s attesi con il modello fisso sulla scheda),
+// clip 470 s a 40 passi e 121 fotogrammi; preparazione e download ~10 min
+const oreLavoro = (foto.length * 25 + reel.length * 15 + clip.length * PASSI * 12 * Math.pow(FOTOGRAMMI / 121, 1.2)) / 3600;
+// velocità rispetto alla RTX 6000 Ada (misurata): le schede Ampere (A40, A6000) vanno circa a metà. Stime, non misure.
+const VELOCITA = [[/H100/, 2], [/A100/, 1.2], [/L40S/, 1.1], [/6000Ada|RTX PRO 6000/, 1], [/RTX PRO 5000|5880Ada|L40\b/, 0.9], [/A40|A6000/, 0.55]];
+const velocita = (o) => (VELOCITA.find(([r]) => r.test(o.gpu_name || '')) || [null, 0.5])[1];
+const oreDi = (o) => oreLavoro / velocita(o) + 10 / 60;
+const banda = (o) => (o.inet_down_cost || 0) * GB_MODELLI;
+const costoTot = (o) => oreDi(o) * o.dph_total + banda(o);
+lista.sort((a, b) => costoTot(a) - costoTot(b));
 let sc = lista[0];
-const stimaOre = (foto.length * 30 + reel.length * 60 + clip.length * PASSI * 9 + 25 * 60) / 3600; // stima grezza, da misurare
-log(`Scheda: ${sc.gpu_name}, ${sc.dph_total.toFixed(3)} $/h, affidabilità ${sc.reliability2.toFixed(3)}, ${sc.geolocation}, offerta ${sc.id}`);
-log(`Durata stimata: ${stimaOre.toFixed(1)} h, circa ${(stimaOre * sc.dph_total).toFixed(2)} $ (tetto ore: ${MAX_ORE}).`);
+const stimaOre = oreDi(sc);
+log(`Scheda: ${sc.gpu_name}, ${sc.dph_total.toFixed(3)} $/h + download ${(sc.inet_down_cost || 0).toFixed(4)} $/GB, affidabilità ${sc.reliability2.toFixed(3)}, ${sc.geolocation}, offerta ${sc.id}`);
+log(`Durata stimata: ${stimaOre.toFixed(1)} h · scheda ${(stimaOre * sc.dph_total).toFixed(2)} $ + download di ${GB_MODELLI} GB ${banda(sc).toFixed(2)} $ = circa ${costoTot(sc).toFixed(2)} $ (tetto ore: ${MAX_ORE}).`);
 if (!VIA) { log('Solo preventivo: aggiungi --via per noleggiare (spesa vera, serve la firma di Nicola).'); process.exit(0); }
-if (stimaOre * sc.dph_total > TETTO) { log('La stima supera il tetto: non noleggio.'); process.exit(1); }
-if (CREDITO_MIN && prima - stimaOre * sc.dph_total < CREDITO_MIN) { log(`La stima porterebbe il credito sotto ${CREDITO_MIN} $: non noleggio.`); process.exit(1); }
+if (costoTot(sc) > TETTO) { log('La stima supera il tetto: non noleggio.'); process.exit(1); }
+if (CREDITO_MIN && prima - costoTot(sc) < CREDITO_MIN) { log(`La stima porterebbe il credito sotto ${CREDITO_MIN} $: non noleggio.`); process.exit(1); }
 
 const S = randomBytes(16).toString('hex');
 const PORTA = 8080;
@@ -227,8 +242,9 @@ try {
     await dorme(30000);
     const spesoOre = (Date.now() - t0) / 3600e3;
     if (spesoOre > MAX_ORE) throw new Error(`superato il tetto di ${MAX_ORE} ore`);
-    if (spesoOre * sc.dph_total > TETTO - 0.2) throw new Error('vicino al tetto di spesa');
-    if (CREDITO_MIN && prima - spesoOre * sc.dph_total < CREDITO_MIN + 0.2) throw new Error(`vicino al credito minimo (${CREDITO_MIN} $)`);
+    const speso = spesoOre * sc.dph_total + banda(sc);
+    if (speso > TETTO - 0.2) throw new Error('vicino al tetto di spesa');
+    if (CREDITO_MIN && prima - speso < CREDITO_MIN + 0.2) throw new Error(`vicino al credito minimo (${CREDITO_MIN} $)`);
     let risposta;
     try { risposta = await ponte('stato'); } catch (e) {
       log('stato non letto:', e.message);
