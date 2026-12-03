@@ -73,8 +73,5 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - Nessuna figlia si archivia prima del CF: le prove stanno nei loro contenitori.
 
 ## Il prossimo passo
-1. Aprire le cinque sessioni, scrivere `sessioni.json`, avvisare l'AD.
-2. La sorveglianza: `sorveglia --cartella <C> --onda 4 --attendi --intervallo 120 --battito 600` in sottofondo.
-   - A ogni uscita anche `segnali --onda 3` per S10 e S10b, i costi con `get_session`, e `stato-sessioni.json`.
-3. Fine: referti nella cartella, `doppioni`, poi F2. La PR #1197 la toglie dalla bozza l'AD (da qui `gh api` è negato).
-4. Dopo `preventivo`, `git checkout` di `piano.json`: il comando ne riscrive l'ora.
+- 20:12: la strada B è finita, 31 lotti su 33, a circa 257 $ su 330. I referti sono nella cartella, `doppioni` verde.
+- Da qui lavora una regia nuova, aperta dall'AD: tutto quello che serve è in `PASSAGGIO-4.md`.
