@@ -1,0 +1,629 @@
+{
+  "sessione": "S02",
+  "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "aggiornato": "2026-12-03 00:08",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "app/admin/cod-remittance/page.tsx",
+      "app/admin/credito-del-rimborso/page.tsx",
+      "app/admin/coupons/page.tsx",
+      "app/api/cron/riquadra-casse/route.ts",
+      "app/api/cron/release-payouts/route.ts",
+      "app/api/orders/[id]/cancel/route.ts",
+      "app/api/returns/[id]/avanza/route.ts",
+      "lib/cassa/quadratura.ts",
+      "lib/ordini/reclamo-dei-contanti.ts",
+      "migrations/999v_la_rimessa_chiude_la_giornata_solo_se_non_resta_niente.sql",
+      "app/api/returns/[id]/decide/route.ts",
+      "app/api/returns/chi-comanda-il-reso.ts",
+      "app/api/returns/create/route.ts",
+      "app/api/returns/ripensamento/route.ts",
+      "app/api/rider/anagrafica/route.ts",
+      "app/api/rider/cash-confirm/route.ts",
+      "app/api/rider/incassi-da-dichiarare/route.ts",
+      "app/api/rider/orders/[id]/cliente-assente/route.ts",
+      "app/checkout/error.tsx",
+      "app/checkout/layout.tsx",
+      "app/rider/earnings/page.tsx",
+      "app/seller/earnings/commissione.ts",
+      "lib/guadagni/negozio.ts",
+      "lib/guadagni/fattorino.ts",
+      "lib/rider/leggi-incassi-da-dichiarare.ts",
+      "lib/cart.ts",
+      "lib/cassa/prova-incasso.ts",
+      "lib/cassa/registra-incasso.ts",
+      "lib/coupons.ts",
+      "lib/guadagni/giorni.ts",
+      "lib/guadagni/tetto-ordini.ts",
+      "lib/loyalty.ts",
+      "lib/ordini/annullo-del-cliente.ts",
+      "lib/ordini/campanella.ts",
+      "lib/ordini/che-fine-ha-fatto-la-pagina-di-pagamento.ts",
+      "lib/ordini/chiave-del-carrello.ts",
+      "lib/ordini/chiave-dopo-l-errore.ts",
+      "lib/ordini/consegna-veloce.ts",
+      "lib/ordini/esporta-ordini.ts",
+      "lib/ordini/merce-che-tengo-io.ts",
+      "lib/ordini/fascia-consegna.ts",
+      "components/checkout/OrderSummary.tsx",
+      "components/WelcomeCreditBanner.tsx",
+      "lib/ordini/prezzi.ts",
+      "lib/ordini/riepilogo-cassa.ts",
+      "lib/ordini/riepilogo-ordine.ts",
+      "lib/ordini/riga-ordine.ts",
+      "lib/ordini/reclamo-aperto-dal-sito.ts",
+      "lib/ordini/un-altro-reso.ts",
+      "lib/ordini/tetto-dei-contanti.ts",
+      "lib/ordini/soldi-sulla-carta.ts",
+      "lib/ordini/rimessa-a-scaffale.ts",
+      "lib/ordini/rivendica-il-codice-sconto.ts",
+      "lib/promotions.ts",
+      "lib/ordini/valida-carrello.ts",
+      "lib/ordini/ordine-in-contanti-puo-nascere.ts",
+      "lib/ordini/riuso-della-cassa-aperta.ts",
+      "lib/ordini/risposta-ordini-cod.ts",
+      "lib/ordini/tetto-ordini.ts",
+      "lib/ordini/recesso.ts",
+      "lib/ordini/termine-del-recesso.ts",
+      "lib/ordini/prezzo-cambiato.ts",
+      "lib/ordini/tentativo.ts",
+      "lib/ordini/partenza.ts",
+      "lib/rider/incasso-alla-consegna.ts",
+      "lib/rider/consegne-del-fattorino.ts",
+      "lib/rider/giri-della-bacheca.ts",
+      "lib/rider/prova-del-fattorino.ts",
+      "lib/rider/errore-gps.ts",
+      "lib/pagamenti/tasso-autorizzazione.ts",
+      "lib/rimborsi/bonifici-da-fare.ts",
+      "lib/rimborsi/credito-da-controllare.ts",
+      "lib/rimborsi/divisione-del-rimborso.ts",
+      "lib/rimborsi/email-dei-resi.ts",
+      "lib/rimborsi/email-del-reso-approvato.ts",
+      "lib/rimborsi/email-del-reso-chiuso.ts",
+      "lib/rimborsi/regole-del-rimborso.ts",
+      "lib/ritiro-in-negozio.ts",
+      "app/api/rider/sos/avvisa/route.ts",
+      "lib/ordini/giri-della-fascia.ts",
+      "lib/ordini/recesso-per-categoria.ts",
+      "lib/ordini/zona-di-consegna.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "righe": "1-640"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1-175"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1035-1060"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1200-1480"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1615-1830"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1962-2010"
+      },
+      {
+        "file": "lib/shipping.ts",
+        "righe": "60-175"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "780-800"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1690-1790"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1940-2000"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2455-2540"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2985-3010"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3150-3300"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "289-420"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "1-60"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "124-320"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "371-410"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "110-260"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "820-1160"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "1-260"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "330-385"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1405-1480"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1500-1530"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1690-1830"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2430-2520"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2612-2660"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2800-2880"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2990-3060"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3180-3320"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3380-3440"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1680-1781"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "1-700"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "1027-1140"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "1205-1711"
+      },
+      {
+        "file": "components/rider/CashConfirmDialog.tsx",
+        "righe": "1-330"
+      },
+      {
+        "file": "components/checkout/PaymentMethodSelector.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "lib/ordini/veloce-non-confermata.ts",
+        "righe": "760-960"
+      },
+      {
+        "file": "lib/ordini/tentativi-aperti-da-liberare.ts",
+        "righe": "57-139"
+      },
+      {
+        "file": "lib/ordini/riserve-abbandonate.ts",
+        "righe": "160-200"
+      },
+      {
+        "file": "lib/ordini/posizione-rider.ts",
+        "righe": "1-110"
+      },
+      {
+        "file": "lib/shipping.ts",
+        "righe": "34-175"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "117-126"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "1055-1135"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "1240-1312"
+      },
+      {
+        "file": "app/api/admin/orders/[id]/cancel/route.ts",
+        "righe": "30-130"
+      },
+      {
+        "file": "app/admin/disputes/page.tsx",
+        "righe": "395-470"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "righe": "880-915"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1640-1900"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2459-2525"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2612-3100"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3180-3460"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "150-420"
+      },
+      {
+        "file": "migrations/910_il_bonifico_di_rimborso_si_segna_fatto.sql",
+        "righe": "60-212"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "righe": "155-200"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "righe": "255-300"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1628-1760"
+      },
+      {
+        "file": "app/api/admin/disputes/[id]/resolve/route.ts",
+        "righe": "300-330"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "lib/stripe/payout.ts",
+        "comando": "npx vitest run tests/unit/_radiografia_s02_L01/rimborso-ritiro-al-banco.test.ts  (prova nello scratchpad della sessione S02: prove/L01/rimborso-ritiro-al-banco.test.ts)",
+        "esito": "3 rossi, 1 verde (controprova)"
+      },
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "tests/sql/harness/apply.sh mycity_s02_l01",
+        "esito": "293 applicate, 0 fallite"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "comando": "psql -d mycity_s02_l01 -f <file>  (prova nello scratchpad della sessione S02: prove/L01/ritiro-rimborsato-e-bonifico-del-lunedi.sql)",
+        "esito": "1 verde, 2 rossi"
+      },
+      {
+        "file": "app/api/returns/[id]/decide/route.ts",
+        "comando": "npx vitest run tests/unit/_radiografia_s02_L02/reso-ritiro-al-banco.test.ts  (prova nello scratchpad della sessione S02: prove/L02/reso-ritiro-al-banco.test.ts)",
+        "esito": "rossa, 2 su 2"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "comando": "npx vitest run tests/unit/_radiografia_s02_L02/reso-parziale-contanti-90-per-cento.test.ts  (prova nello scratchpad della sessione S02: prove/L02/reso-parziale-contanti-90-per-cento.test.ts)",
+        "esito": "rossa, 2 su 2"
+      },
+      {
+        "file": "lib/shipping.ts",
+        "comando": "npx vitest run tests/unit/_radiografia_s02_L03/il-giro-di-un-euro-in-contanti.test.ts  (prova nello scratchpad della sessione S02: prove/L03/il-giro-di-un-euro-in-contanti.test.ts)",
+        "esito": "11 verdi: compenso del fattorino su 500 carrelli a caso, 400 annulli a caso, contante e residuo al centesimo su 1000 ordini, giornate di cassa di 25 e 23 ore, bonifico del lunedì al netto degli storni"
+      },
+      {
+        "file": "tests/unit/minori-s01-carrello-annullo.test.ts",
+        "comando": "npx vitest run tests/unit/minori-s01-carrello-annullo.test.ts",
+        "esito": "4 verdi"
+      },
+      {
+        "file": "tests/unit/guadagni-che-tornano.test.ts",
+        "comando": "npx vitest run tests/unit/guadagni-che-tornano.test.ts",
+        "esito": "13 verdi"
+      },
+      {
+        "file": "tests/unit/il-compenso-del-fattorino-ha-una-casa-sola.test.ts",
+        "comando": "npx vitest run tests/unit/il-compenso-del-fattorino-ha-una-casa-sola.test.ts",
+        "esito": "3 verdi"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "comando": "npx vitest run tests/unit/_radiografia_s02_L04/un-euro-dal-prezzo-al-bonifico.test.ts  (prova nello scratchpad della sessione S02: prove/L04/un-euro-dal-prezzo-al-bonifico.test.ts)",
+        "esito": "verde: 3000 carrelli in contanti generati a caso (1-4 negozi, veloce, ritiro, credito): consegna, compenso del fattorino, commissione 10%, rimessa e riepilogo tornano"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "comando": "npx vitest run tests/unit/_radiografia_s02_L04/il-negozio-che-rifiuta-rifa-il-giro.test.ts  (prova nello scratchpad della sessione S02: prove/L04/il-negozio-che-rifiuta-rifa-il-giro.test.ts)",
+        "esito": "verde: 3000 carrelli con 1-2 annulli"
+      },
+      {
+        "file": "lib/ordini/veloce-non-confermata.ts",
+        "comando": "npx vitest run tests/unit/_radiografia_s02_L04/la-veloce-non-confermata-toglie-un-euro-solo.test.ts  (prova nello scratchpad della sessione S02: prove/L04/la-veloce-non-confermata-toglie-un-euro-solo.test.ts)",
+        "esito": "verde: 2000 carrelli"
+      },
+      {
+        "file": "tests/unit/riparazione-r07-annullo-contanti-chi-apre-il-reclamo.test.ts",
+        "comando": "npx vitest run tests/unit/riparazione-r07-annullo-contanti-chi-apre-il-reclamo.test.ts",
+        "esito": "3 verdi"
+      },
+      {
+        "file": "tests/unit/il-pannello-dei-contanti-dice-il-compenso-tenuto-davvero.test.ts",
+        "comando": "npx vitest run tests/unit/il-pannello-dei-contanti-dice-il-compenso-tenuto-davvero.test.ts",
+        "esito": "6 verdi"
+      },
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "tests/sql/harness/apply.sh mycity_s02_l05",
+        "esito": "applicate 293, fallite 0"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "comando": "npx vitest run tests/unit/_radiografia_s02_L05/ritiro-al-banco-rimborsato.test.ts  (prova nello scratchpad della sessione S02: prove/L05/ritiro-al-banco-rimborsato.test.ts)",
+        "esito": "rosso: 2 failed, 1 passed"
+      },
+      {
+        "file": "tests/unit/le-regole-del-rimborso.test.ts",
+        "comando": "npx vitest run tests/unit/le-regole-del-rimborso.test.ts",
+        "esito": "28 verdi"
+      },
+      {
+        "file": "tests/unit/onda3-r17-010-la-commissione-dei-ritiri-dal-bonifico.test.tsx",
+        "comando": "npx vitest run tests/unit/onda3-r17-010-la-commissione-dei-ritiri-dal-bonifico.test.tsx",
+        "esito": "2 verdi"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "app/api/orders/cod/route.ts righe 515-1035 e 2010-2327 (chiave del tentativo, ripetizioni, avvisi)",
+        "perche": "già radiografate in molti giri; controllati solo i soldi con grep. Il file (2.327 righe) meriterebbe un cercatore tutto per sé"
+      },
+      {
+        "cosa": "app/api/admin/disputes/[id]/resolve e returns/[id]/decide",
+        "perche": "fuori lotto, solo grep"
+      },
+      {
+        "cosa": "contanti pagati da Stripe in release-payouts (saldo, trasferimenti)",
+        "perche": "perimetro S03"
+      },
+      {
+        "cosa": "confirm_cod_remittance e la rimessa del fattorino in database",
+        "perche": "fuori lotto; fermata al riquadro della cassa"
+      },
+      {
+        "cosa": "compenso residuo del fattorino pagato via Stripe",
+        "perche": "perimetro S03"
+      },
+      {
+        "cosa": "app/checkout/page.tsx fuori dai pezzi dove si decidono i soldi",
+        "perche": "1967 righe con 131 voci già nel registro"
+      },
+      {
+        "cosa": "lib/ordini/annulla.ts:700-1027 (email, campanella e avvisi dell'annullo)",
+        "perche": "non muovono soldi"
+      },
+      {
+        "cosa": "codici sconto, punti fedeltà, inviti, credito di benvenuto: le corse fra due annulli che restituiscono lo stesso codice",
+        "perche": "al lancio sono spenti (CODICI_SCONTO_IN_CASSA e INVITI_E_PUNTI_ACCESI valgono false)"
+      },
+      {
+        "cosa": "un importo con la virgola nel pannello del fattorino letto da parseFloat",
+        "perche": "dipende dal browser, non si prova da riga di comando"
+      },
+      {
+        "cosa": "lib/ordini/veloce-non-confermata.ts righe 1-759 e 961-1131",
+        "perche": "ramo carta (S03); del ramo contanti letta la parte che riscrive totale, credito e lordo. Il file (1.131 righe) meriterebbe un passaggio a parte"
+      },
+      {
+        "cosa": "lib/ordini/scadenza-accettazione.ts nel dettaglio",
+        "perche": "scadenze e orari, non muove soldi"
+      },
+      {
+        "cosa": "il lavoro della sera che toglie al negozio il 90% del rimborsato",
+        "perche": "lavoro a orario fuori lotto; contenuto della quota guardato solo in payout.ts:3180-3235"
+      },
+      {
+        "cosa": "lib/stripe/rimborsi-da-dividere.ts e la divisione dei rimborsi fatti dal cruscotto Stripe",
+        "perche": "carta, perimetro S03"
+      },
+      {
+        "cosa": "lib/guadagni/negozio.ts e la pagina Guadagni su un ritiro rimborsato",
+        "perche": "stessa causa del difetto riportato, non verificata la cifra mostrata"
+      },
+      {
+        "cosa": "contanti dichiarati dal fattorino più bassi del totale (cash_collected_cents ignorato dal tetto del rimborso)",
+        "perche": "visto solo leggendo, non provato"
+      },
+      {
+        "cosa": "app/profile/loyalty/page.tsx: guardato solo per frammenti (grep su punti, credito, conversione)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "app/profile/referral/page.tsx: guardato solo per frammenti (grep su premi e interruttori)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "app/profile/referral/leaderboard/page.tsx: guardato solo per frammenti (grep sull'interruttore)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "components/checkout/CartGroupsList.tsx: guardato solo per frammenti (grep su prezzi)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "components/checkout/CouponInput.tsx: guardato solo per frammenti (grep su prezzi)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "components/checkout/DeliverySlotPicker.tsx: guardato solo per frammenti (grep su prezzi della veloce)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "components/checkout/ScheletroCassa.tsx: guardato solo per frammenti (di sfuggita: solo presentazione)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "components/checkout/StepCard.tsx: guardato solo per frammenti (di sfuggita: solo presentazione)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "components/checkout/StepIndicator.tsx: guardato solo per frammenti (di sfuggita: solo presentazione)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "components/checkout/ShippingAddressForm.tsx: guardato solo per frammenti (di sfuggita: solo presentazione)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "lib/ordini/fascia-leggibile.ts: guardato solo per frammenti (solo le firme)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "lib/ordini/coordinate-della-consegna.ts: guardato solo per frammenti (solo le firme)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "lib/ordini/scadenza-accettazione.ts: guardato solo per frammenti (grep su export e soldi)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      },
+      {
+        "cosa": "lib/constants.ts: guardato solo per frammenti (costanti della consegna e commissioneCents)",
+        "perche": "non muove soldi, o letto solo con grep sulle righe dei soldi"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S02-001",
+      "trovato_da": "L05",
+      "dimensione": "qa-flussi",
+      "titolo": "Un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: Nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione",
+      "severita": "grave",
+      "file": "lib/stripe/payout.ts:3214-3226 · lib/stripe/payout.ts:3252-3295 · migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql:232-246 · migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql:396-406 · app/admin/payouts/page.tsx:166-176 · app/admin/payouts/page.tsx:270-271 · lib/rimborsi/regole-del-rimborso.ts:93-97 · app/api/returns/[id]/decide/route.ts:256-295 · app/api/returns/[id]/avanza/route.ts:472-480 · lib/guadagni/negozio.ts:178-195 · lib/ritiro-in-negozio.ts:17-21 · lib/stripe/payout.ts:2993-3004",
+      "descrizione": "Ritiro in negozio pagato in contanti al banco: dopo confirm_pickup_by_seller l'ordine è cod, DELIVERED, PAID con payout_status CASH_IN_STORE e il negozio ha in cassa tutto l'importo. Se un reclamo o un reso si chiude col rimborso: (1) contantiIncassati è vero (regole-del-rimborso.ts:93-97) e refundOrder fa partire il bonifico al cliente, che fa Nicola; (2) la quota del negozio (18 € su 20; 9 € su un rimborso di 10 €) viene solo scritta in seller_payout_reversed_cents (payout.ts:3214-3226, 3252); (3) l'avviso agli amministratori «trattieni/riprendi la quota» parte solo con bonifico HELD o PAID_MANUALLY (payout.ts:3288-3295), su CASH_IN_STORE nessun avviso; (4) la 916 toglie per sempre il ritiro rimborsato, anche in parte, dal conto del lunedì (righe 236-240) senza trattenere quota né commissione, e contanti_da_recuperare legge solo le righe di tipo 'contanti' (riga 404), quindi il ritiro non compare mai; (5) il pannello dei bonifici esclude anche lui i ritiri rimborsati (page.tsx:166-176, 270-271). Il commento di lib/ritiro-in-negozio.ts:17-21 promette che la commissione si toglie dal bonifico del lunedì: dopo un rimborso non succede. Ci si arriva da tre strade, tutte in refundOrder: il reclamo chiuso col rimborso, il reso approvato dal negozio (decide, righe 256-295) e il reso che avanza (avanza, righe 472-480). La pagina Guadagni del negozio (negozio.ts:178-195) su un ritiro rimborsato conta ancora i soldi «in cassa al banco» e la commissione da togliere dal lunedì. Trovato in modo indipendente da tre lotti (L05, L01, L02) e visto da un quarto (L03). Sul rimborso parziale lo stato non si muove più: payout.ts:2993-3004 cambia payout_status solo sul rimborso pieno, quindi il ritiro resta CASH_IN_STORE e PARTIALLY_REFUNDED per sempre; segna_bonifico_manuale lo rifiuta (BONIFICO_CAMBIATO) e la pagina lo mostra «In sospeso» senza un pulsante per regolarlo: la commissione sul resto non si regola mai, e se il cliente aveva usato credito MyCity anche quella parte dovuta al negozio resta ferma (al lancio è raro: punti, buoni e inviti sono spenti).",
+      "impatto": "Sabato 5/12 Giulia ritira 20 € di pane da Pane Quotidiano e paga in contanti al banco; lunedì apre un reclamo e l'amministratore lo chiude con un rimborso di 20 €. Nicola le fa un bonifico di 20 €, il forno tiene i 20 € in cassa, il lunedì dopo il bonifico al forno esce pieno con trattenuta zero e niente in fattura: MyCity perde 20 € (18 di merce, 2 di commissione) e nessuna pagina lo segnala. Su un rimborso parziale di 10 € la perdita è 10 €.",
+      "fix": "Trattarlo come un contante col bonifico già partito: in refundOrder, con bonifico CASH_IN_STORE (o ritiro già regolato), mandare l'avviso «Riprendi X da <negozio>» (avvisaDellaQuotaDaTrattenere(..., true)); nella 916 far leggere a contanti_da_recuperare anche i ritiri CASH_IN_STORE rimborsati (mai regolati, da orders; regolati, tipo 'ritiro') con da_recuperare = quota stornata, e far accettare a segna_bonifico_manuale il ritiro rimborsato in parte trattenendo quota stornata più commissione sul resto e mettendo in fattura quello che il bonifico non copre. Più una prova SQL sui tre casi (pieno, parziale, regolato e poi rimborsato).",
+      "causa_radice": "Il recupero della quota dopo un rimborso dei contanti è stato riparato per i due stati del bonifico delle consegne (HELD e PAID_MANUALLY); CASH_IN_STORE, dove il negozio ha già tutti i soldi in cassa, è rimasto fuori, e la 916 lo esclude dal lunedì come se il rimborso fosse una pausa, senza strada che lo riporti dentro. Riparato in un ramo solo.",
+      "prova": "cd marketplace && npx vitest run tests/unit/_radiografia_s02_L05/ritiro-al-banco-rimborsato.test.ts ; psql -d mycity_s02_l05 -v ON_ERROR_STOP=0 -f ritiro-al-banco-rimborsato.sql (le due prove stanno nello scratchpad della sessione S02, prove/L05; prove gemelle in prove/L01 e prove/L02)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "vitest: 2 failed, 1 passed. Rimborso pieno: payout_status=REFUNDED, seller_payout_reversed_cents=1800, avvisi solo «Bonifico di rimborso da fare» e i due del reclamo, nessuno dice di riprendere 18 €. Rimborso parziale: resta CASH_IN_STORE, reversed=900, manca l'avviso dei 9 €. Controllo del rivelatore verde: lo stesso ordine consegnato a domicilio (HELD) riceve l'avviso dei 18 €. SQL su Postgres locale: 4 controlli rossi (bonifico del lunedì 1800 con trattenuto 0 e fattura 0; contanti_da_recuperare senza righe nei tre casi; segna_bonifico_manuale sul ritiro rimborsato in parte risponde BONIFICO_CAMBIATO).",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciate le due prove sul suo database (vitest 2 rossi e 1 verde di controllo, SQL 4 rossi su 293 migrazioni); nessuna strada recupera i soldi (release-payouts, riquadra-casse, bonifici-da-fare, pagina dei bonifici); ritiro al banco acceso dal lancio: grave regge",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "scartati": [
+    {
+      "id": "S02-002",
+      "perche": "doppione di S02-001: lo stesso ritiro al banco rimborsato senza recupero, trovato dal lotto L01 con la sua prova (vitest 3 rossi su 4, contanti_da_recuperare vuoto)"
+    },
+    {
+      "id": "S02-003",
+      "perche": "unito a S02-001: confermata solo la parte senza credito (ritiro rimborsato in parte fermo, commissione mai regolata), già dentro S02-001; il credito al negozio al lancio non si raggiunge"
+    },
+    {
+      "id": "S02-004",
+      "perche": "doppione di S02-001: lo stesso ritiro al banco rimborsato senza recupero, trovato dal lotto L02 dalla strada del reso approvato dal negozio (vitest 2 rossi su 2)"
+    },
+    {
+      "id": "S02-005",
+      "perche": "vero, ma minore (regola ⑳): è la voce minore aperta «nei resi parziali il negozio restituisce meno…»; il verificatore ha visto 783 invece di 900, differenza sotto 2,70 € per reso"
+    }
+  ],
+  "regressioni": [],
+  "ricontrolli": [],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 8,
+    "permesso_regista": null,
+    "usd": 35.42,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 40,
+      "input": 86,
+      "scritti_cache": 215985,
+      "letti_cache": 8323385,
+      "uscita": 62573,
+      "entrata_totale": 8539456
+    },
+    "token_subagenti": {
+      "agenti": 8,
+      "turni": 503,
+      "input": 1006,
+      "scritti_cache": 1524410,
+      "letti_cache": 80998225,
+      "uscita": 349406,
+      "entrata_totale": 82523641
+    },
+    "nota": "5 cercatori qa (uno per lotto) e 3 verificatori qa; usd da get_session (usage.cost_usd) a fine lavoro, prima degli ultimi due passi"
+  }
+}

@@ -2020,6 +2020,28 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Errore mio, rimediato subito:** scrivendo il registro del sito con Python, un carattere speciale ha interrotto la scrittura a metà e il file è rimasto vuoto. L'ho ripristinato da git prima di qualsiasi salvataggio; poi ho inserito le righe con Node, scrivendo prima su un file a parte. Lezione: un file grande della memoria non si riscrive per intero; si inserisce il testo e si scrive prima su una copia.
 - **Colore:** 🟡. Il codice sta in un ramo con la PR aperta. L'unione va in produzione e la decide Nicola.
 
+## 2026-12-01 17:15 — «ok segreto, ok ripubblica»: la mappa dei clienti si accende a metà
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 17:05, dopo la domanda «come mai la mappa dei potenziali negozi nella pagina dei venditori non è disponibile».
+- **Perché era vuota:** i tre passi del 29/11 non erano mai stati fatti. Mancavano la chiave su Vercel, la credenziale su n8n e la ripubblicazione del flusso 16. La tabella del sito aveva 0 righe. Il giro del 30/11 alle 7:14 aveva scritto solo nella tabella di n8n. Il passo era rimasto in chat, senza card in «Da approvare».
+- **Fatto:** credenziale Header Auth «MyCity · clienti da visitare» su n8n (`Gqwh1IPU1chfX1r4`), con una chiave casuale nuova. Flusso 16 ripubblicato da N8N main `f3fbdf7` con `costruisci.mjs --manda --vero --segreto-sito`: versione `5f078f7e`, attiva, 23 nodi; «Leggi gli stati dal sito» e «Manda la fila al sito» usano la credenziale nuova.
+- **Non fatto:** la chiave su Vercel. Il controllo dei permessi ha negato la lettura della chiave per passarla allo strumento di Vercel. Non è stato aggirato. La porta del sito risponde 503.
+- **Resta a Nicola:** o la chiave messa a mano (su Vercel e la stessa nella credenziale di n8n), o il permesso di passarla da qui. Poi il nuovo rilascio del sito e la scelta fra un giro a mano subito o lunedì 7/12.
+- **Colore:** 🔴 firmato da Nicola.
+
+## 2026-12-01 17:30 — «Genera tu la password»: la porta della mappa è aperta
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 17:20, rispondendo alla scelta su come mettere la chiave.
+- **Fatto:** la chiave già generata alle 17:10 e messa nella credenziale di n8n è ora anche su Vercel, come `N8N_CLIENTI_DA_VISITARE_SEGRETO`, solo produzione, tipo sensitive. Il sito è stato rimesso online dallo stesso codice (`683f877`), rilascio `dpl_6ZBBgwJ7exmDN5LG2HpQTHM1M1Kv`.
+- **Prova:** `GET /api/agenzia/clienti-da-visitare` risponde 401 senza chiave, 401 con una chiave sbagliata, 200 con quella giusta (stati vuoti).
+- **Nota:** la chiave è passata una volta dalla sessione dell'AD per arrivare a Vercel, su richiesta di Nicola.
+- **Resta a Nicola:** il giro a mano del flusso 16 adesso, oppure lunedì 7/12 alle 7:10.
+- **Colore:** 🔴 firmato da Nicola.
+
+## 2026-12-01 17:55 — «Fai il giro»: la mappa dei clienti per i venditori è piena
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 17:48: «Ok, allora fai il giro. Voglio visualizzare le attività che già hai». Prima aveva chiesto se costava crediti: zero euro, le analisi passano dal piano Max.
+- **Fatto:** giro a mano del flusso 16, esecuzione 7964, dalle 17:50 alle 17:55, riuscito.
+- **Risultato sul sito** (tabella `clienti_da_visitare`, letta alle 17:56): 616 righe, tutte con la posizione. 88 da visitare con analisi (28 della settimana del 23/11, 60 di quella del 30/11) e 1 esclusa con analisi. 527 senza analisi, cioè la fila.
+- **Effetto:** le 30 analisi di oggi sono quelle che sarebbero toccate a lunedì 7/12; lunedì il flusso fa le 30 successive.
+- **Colore:** 🔴 firmato da Nicola.
 ## 2026-12-01 17:51 — Nicola: unire tutte le PR, anche le sette chiuse poco prima
 - **Cosa:** alle 17:01 Nicola ha scritto «fai il merge di tutte le PR». Non ce n'era nessuna aperta. Alle 16:56 il suo account ne aveva chiuse sette senza unirle, in 8 secondi: forse un'altra sessione. Nicola ha scelto di riaprirle tutte e sette.
 - **Unite:** sul sito la barra «Vai alla cassa» del carrello (mycity#396) e la cuffietta dell'assistenza tolta (mycity#394). In n8n «Archivia cliente» (N8N#46). Nella memoria tre PR (ad-mycity#1158, #1159, #1157).
@@ -2031,3 +2053,230 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Unita:** NicolaeRotaru/mycity#397 (negozio gratis «Solo MyCity», servizi non più in verticale, agenti che rientrano senza un link nuovo), con tutte le prove su GitHub verdi: unità, integrazione, browser, telefono, accessibilità, database, build.
 - **Memoria:** ad-mycity#1161 aveva un conflitto con main (BACHECA-SESSIONI e LAVORO-APERTO, righe aggiunte da due sessioni nello stesso punto): tenute tutte e due le parti.
 - **Colore:** 🔴 l'unione del sito va in produzione: firmata da Nicola con questa richiesta. 🟡 la memoria.
+
+## 2026-12-01 21:54 — Nicola: togliere le attività chiuse dalla mappa; «Analizza» da ogni scheda
+- **Cosa:** delle 5 attività aperte dalla lista, 5 erano «chiuse definitivamente» su Google Maps. Vuole che si tolgano, e un pulsante «Analizza» che porti alla pagina della scheda e parta subito.
+- **Fatto:** richiesta NicolaeRotaru/mycity#398. «Chiusa per sempre» la segna anche un agente, se libera o sua: cambia la regola del 28/11 («esclusa la decide l’admin») solo per le chiusure definitive. L’attività resta nel database come «esclusa».
+- **Non fatto:** il controllo automatico delle 615 attività. Google Maps è a pagamento, OpenStreetMap è bloccato dalla rete di questo ambiente.
+- **Colore:** 🟡 la richiesta; 🔴 l’unione.
+
+## 2026-12-02 00:35 — Nicola: la pagina dell'agente nel menu principale
+- **Cosa:** «Ti avevo chiesto di mettere dentro l'account di chi ha aperto il link del venditore una nuova pagina dentro il menù principale». La voce stava solo nella tendina del computer, che sul telefono non c'è.
+- **Fatto:** doveva entrare in NicolaeRotaru/mycity#398, ma un'altra sessione l'ha unito alle 22:08, prima di questa parte: ora è in mycity#401. «Agente» al posto di «Cerca» nella barra in basso del telefono, in cima al pannello «Tu», e nella testata del computer.
+- **Colore:** 🟡 la richiesta; 🔴 l'unione.
+## 2026-12-01 21:40 — Nicola: niente più Telegram, tutto sul sito (🔴, decisione di Nicola; solo annotata)
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 21:40. Parole sue: «non voglio più ricevere nulla su Telegram, li voglio ricevere sul sito, tutto», «mi dà fastidio dover aprire Telegram ed è un casino».
+- **Cosa:** avvisi, briefing, schede, bozze e approvazioni devono arrivare a Nicola sul sito. Quale sito non è deciso: per ora MyCity, su cui si lavora ancora per un po'.
+- **Non fatto adesso, per sua scelta:** «segnala perché non ci puoi lavorare adesso». I flussi n8n restano come sono finché la pagina sul sito non c'è.
+- **Regola da subito:** un flusso o una funzione nuova che deve avvisare Nicola si progetta per il sito, non per Telegram. Fatto `avvisi.canale-nicola` nel registro.
+- **Aperto:** i 4 controlli spenti (sentinella, sito che risponde, radar, numeri del mattino e della sera) oggi scrivono solo su Telegram. Chiesto a Nicola se accenderli lo stesso nel frattempo.
+- **Colore:** 🔴 scelta di Nicola; la costruzione sarà 🟡, su un ramo con PR.
+
+## 2026-12-01 23:36 — Il programma dei fatti non rimescola più il registro (🟡, firma di Nicola)
+- **Chi e quando:** Nicola, in chat all'AD, 1/12 verso le 23:30: «firmo il difetto del registro» (scritto «fermo il difetto della regia»: letto così dall'AD, e detto a Nicola).
+- **Il difetto:** `coerenza-fatti.mjs registra --nuovo` ordinava tutto l'elenco dei fatti per id. Il registro su main non è ordinato: il 1/12 un fatto nuovo ha cambiato 269 righe e `forma-json.mjs` ha bocciato la ad-mycity#1163.
+- **Fatto:** tolta la riga del riordino; il fatto nuovo va in coda. Prova nuova `cervello/test/registra-non-rimescola-il-registro.test.mjs`: rossa sul codice vecchio (2 casi su 3), verde sul nuovo (3 su 3), di nuovo rossa rimettendo il riordino. Verdi anche le 42 prove che nominano il programma e le 6 della sua prova bats.
+- **Colore:** 🟡, modifica della macchina con la firma di Nicola; la PR la unisce lui.
+## 2026-12-02 00:02 — Nicola: abbonamenti a 100, 200 e 300 euro al mese
+- **Cosa:** «Metti i prezzi dei abbonamenti a 100, 200 e 300€». Base 100, Business 200, Premium 300 euro al mese. Prima erano 300, 600 e 900 (27/11). Vale per MyCity e per SDG, che vendono gli stessi tre abbonamenti.
+- **Scelte dell'AD, da confermare:** il primo mese resta a metà (50, 100, 150 euro), perché Nicola ha cambiato solo i prezzi. Gli abbonamenti già attivi non si toccano: tre Business veri a 500 e 600 euro, decisione a Nicola (card #280).
+- **Fatto:** registro dei fatti (`sdg.abbonamenti`, `pricing.abbonamento`, `pricing.worker-negozi`, `agenzia.listino`); listino del sito, testi del lavoro di SDG e migrazione 999zj nella richiesta mycity (ramo `ccr-21f95a00-ugx7qm`); sito SDG (SDG#3); flussi 16 e 19 (N8N#48); schede e proposte dei tre clienti, piano di dicembre del Tropico, mappa dell'azienda, programma delle schede.
+- **Non fatto, aspetta la firma:** unione delle tre richieste, la 999zj sul database vero, la ripubblicazione dei flussi 16 e 19 (card #279). Il PDF del preventivo di Ora del Gusto dice ancora i prezzi vecchi.
+- **Colore:** 🔴 decisione di Nicola sui prezzi; il lavoro sui rami è 🟡; unione, database e flussi vivi restano 🔴.
+- **Collaudo (2026-12-02 00:50, due collaudatori che non avevano costruito):** soldi e dati a posto (migrazione, cassa, freni), con un caso vero: Caffè di Piacenza e Alla Piazza Koya hanno il Business sbloccato e il preventivo ancora aperto, quindi dopo l'unione il link direbbe 200 euro e l'ordine a SDG 500 o 600. Messo come condizione nella card #280, da decidere prima dell'unione. Corretti la scheda visita, l'analisi di SDG e le carte #272/#273, che il Pannello avrebbe mostrato ancora da approvare.
+## 2026-12-02 00:16 — Le 15 migrazioni che mancavano entrano nel database vero (🔴, firmato da Nicola)
+- **Chi e quando:** l'AD, dopo «fai il tuo lavoro» di Nicola. Alla domanda «lancio io Migrazioni a mano?» Nicola ha risposto «Sì, lanciale tu», il 2/12 verso le 00:15.
+- **Perché:** il pulsante «Archivia» del pannello admin falliva. Vercel aveva registrato 4 errori: la tabella `attivita_archiviate` mancava. La sentinella «Deriva migrazioni» era rossa dal 28/11 e contava 15 migrazioni mancanti, dalla 999u alla 999zi. Dal 28/11 alle 14:05 nessuno aveva lanciato «Migrazioni a mano».
+- **Cosa ho letto prima:** nessuna delle 15 cancella dati. Le scritture fuori dalle funzioni sono tre. La 999zb toglie «escluso dal recesso» ai prodotti non alimentari: in produzione erano 0 su 8. La 999zb riempie anche `recesso_all_acquisto` sulle 19 righe d'ordine. La 999zh e la 999zi aggiungono una riga ciascuna ai battiti dei giri notturni.
+- **Cosa ho fatto:** «Migrazioni a mano» su main (dd63839) con APPLICA, 15 e 999zi. Esecuzione 46768105857, dalle 00:16 alle 00:30, tutti i passi verdi: conto, riconto, applicazione, seconda passata, sei controlli finali, registro uguale al codice.
+- **Ricontrollo in sola lettura:** le 15 sono nel registro. `attivita_archiviate` esiste con RLS accesa: anon non la legge, authenticated non ci scrive. Restano 0 righe d'ordine senza la copia del recesso. Dalle 00:25 Vercel non ha errori. La home risponde 200, e in vetrina restano Pane Quotidiano, PROVA - Raquel Cafè e SDG Agenzia.
+- **Collegato:** due prove dipendevano dall'ora. La `16-i-filtri-tagliano-nel-database` era rossa alle 23:59, perché il negozio di prova chiudeva alle 23:59. La `contanti-lo-stesso-carrello-giorni-dopo-e-un-ordine-nuovo` era rossa fra mezzanotte e l'una, perché «domani» cambiava giorno. Corrette tutte e due nella mycity#400.
+- **Non fatto:** la prova di velocità `riparazione-r21-prezzo-pagato-veloce`, rossa sulle macchine lente (2,78 volte contro le 3 richieste). È proposta a Nicola come lavoro a parte: cambiarle la soglia è una scelta.
+
+## 2026-12-02 16:40 — Riparazione dei gravi del sito, ondata 1 (🟡, «via» di Nicola alle 15:20 circa)
+- **Cosa ha chiesto Nicola:** «chiudi i gravi del sito», poi «Via» sul piano con preventivo (atteso 65 $, tetto 85 $).
+- **Perimetro:** 44 seri nel registro; 24 riservate e 5 non codice fuori; tolte prima di partire 3 voci già a posto in produzione (grilletto delle email pronto/consegnato, chiavi Resend, «Bonifico fatto»). Il codice sconto resta fuori: spento al lancio.
+- **Correzione di un mio errore:** avevo detto a Nicola che i lavori a orario erano rotti dal 30/7. Sono fermi apposta dal 31/10 (`lib/cron/fermo-dei-lavori.ts`), finché non si fa il primo giro a mano e lui mette `LAVORI_A_ORARIO=accesi`. Corretto nel messaggio dopo, prima di lavorare.
+- **Ondata 1** (workflow `ondata-snella`, wf_f88b0a14-a8e, 10 agenti, 0,88 milioni di token senza cache): 5 pacchetti, 2 reggono (email «nuovo ordine» che va in coda con la posta spenta; foto del reso non più in cache per un anno). Non reggono 3: ordine accettato fermo (manca una scelta di Nicola), allergeni contro la 126 (la 195 toglie quel trigger), recensioni (segnalare c'era già, manca nascondere).
+- **Registro:** 11 voci nuove (4 gravi, 7 minori; 2 minori nate dal lotto), note sulle 6 voci lavorate. Chiusure solo dopo che Nicola unisce.
+- **Fermo:** il workflow chiede Nicola (3 pacchetti su 5 non reggono). L'ondata 2 (payout, posizione del negozio, voto nel rapporto) parte solo con un suo sì.
+
+## 2026-12-03 00:40 — Riparazione dei gravi del sito: le quattro scelte di Nicola e l'ondata 2 (🟡)
+- **Cosa ha risposto Nicola** (circa 00:30): «1 a te, 2 sì, 3 sì, 4 via».
+  1. Ordine accettato e mai «Pronto»: passa a lui, il sito non annulla e non rimborsa da solo. L'allarme agli amministratori c'è già; si aggiunge la prova che la scelta tenga.
+  2. Recensioni: sì alla casella «nascosta». Serve una migrazione: la scrivo, si applica solo dopo «ok migrazioni».
+  3. Allergeni: il blocco resta, il modulo dice «aggiungi gli allergeni per salvare». Letto in produzione: il guardiano vivo è quello della 195, non della 126.
+  4. Ondata 2: via.
+- **Unita da Nicola:** mycity#405 (cbe7964). Scritte 2 chiusure nel registro con la prova (`chiudi-sito.mjs`, frammenti in `consegne/riparazioni/2026-12-02-gravi-sito/chiusure-405/`). Le due prove girano verdi su main.
+- **Ondata 2** (workflow `ondata-snella`, wf_7b780cf6-35c, base main 81ae0ca): 5 pacchetti, nessuna migrazione tranne una possibile nel pacchetto dei rimborsi (`999zl`, codice che regge anche prima che sia applicata). Pacchetti: rimborso dopo il bonifico, «Nuovo ordine» che salta se l'indirizzo del negozio non si legge, allergeni, ordine accettato mai «Pronto», posizione del negozio.
+- **Ondata 3, dopo:** recensioni nascoste (migrazione `999zm`), foto dei resi in un secchio privato (migrazione), voto nel rapporto. Spostata la minore sulla chiave di idempotenza della coda: tocca anche il file dei rimborsi.
+- **Costo:** l'ondata 2 ha 5 voci invece di 4, perché le scelte 1 e 2 aggiungono lavoro. Stima 15-20 $ per l'ondata 2 e 8-10 $ per la 3.
+
+## 2026-12-03 02:00 — Riparazione dei gravi del sito: esito dell'ondata 2 e partenza dell'ondata 3 (🟡)
+- **Ondata 2** (wf_7b780cf6-35c, 12 agenti su 12): reggono 3 pacchetti su 5. Il rimborso dopo il bonifico diventa un debito del negozio (migrazione `999zl`, da applicare dopo «ok migrazioni»; senza, il rimborso passa e Nicola è avvisato). L'ordine accettato e mai «Pronto» passa a Nicola, con la prova della scelta. La posizione del negozio non viene più confermata da una risposta in ritardo.
+- **Unite** sul ramo del sito `ccr-6472e7d5-oketeb` (ripartito da main `81ae0ca`): `npm run verify` con 16.955 prove passate e 2 rosse, cioè il file dei tipi da rigenerare. Rigenerato in `8407fa1`: 17 prove su 17 verdi, `tsc` pulito. Richiesta di unione: mycity#411.
+- **Non reggono dopo la correzione**, per la regola «al massimo due ondate per funzione» decide Nicola. ① «Nuovo ordine» quando l'indirizzo del negozio non si legge: il grave è riparato sul ramo, resta la frase «avvisa tu» quando Resend rifiuta (si corregge in `lib/email/client.ts`, fuori territorio). ② Allergeni: resta il caso di una categoria con l'obbligo fuori da «alimentari». Letto in produzione: oggi non ce n'è nessuna. Il ramo ripara anche «Esaurito», grave vero per 4 prodotti su 5 di Pane Quotidiano.
+- **Registro:** 9 voci nuove (3655-3663: 1 grave, «Esaurito»; 8 minori, una declassata dall'AD con la prova dei dati). Note sulle voci lavorate.
+- **Ondata 3** lanciata alle 01:58 (wf_5a66b57d-5c9, base `8407fa1`): recensioni nascoste (migrazione `999zm`), foto dei resi nel magazzino chiuso `returns`, voto nel rapporto. Il magazzino chiuso esiste già in produzione con le sue regole (letto alle 01:55): serve solo accenderlo nel codice, senza migrazione.
+- **Quota:** `get_session` dice avviso sul limite settimanale fino al 9/12 alle 02:00, nessun uso extra. La sessione è a 48,68 $ (20,72 $ alla fermata 2).
+
+## 2026-12-02 20:15 — I social di MyCity e SDG: strategia, calendari di 30 giorni e motore dei contenuti (🟢 creare · 🔴 pubblicare)
+- **Chi l'ha chiesto:** Nicola, 2/12/2026 nel pomeriggio: «è giunta l'ora di creare i social dei miei siti». Ogni giorno 2-3 storie e un post, reel o carosello, ovunque (Instagram, Facebook, TikTok), niente campagne a pagamento, il massimo della gente raggiunta a Piacenza, foto e video fatti con l'AI. Poi: «buona parte dei contenuti devono avere la foto realistica di sfondo».
+- **Cosa ho fatto:** brief comune (`consegne/social/BRIEF-SOCIAL.md`), ricerca sui canali gratuiti e sugli algoritmi (`ricerca-piacenza-organico.md`, senior intelligence), due calendari di 30 giorni dal 3/12 al 1/1 con 120 pezzi ciascuno (senior content-social), strategia (`STRATEGIA-SOCIAL.md`), motore `creativi/studio-social/` (scene disegnate a codice, pagine vere del sito, musica originale, montaggio ffmpeg), prima settimana montata (56 pezzi).
+- **Perché così:** le foto realistiche chiedono la chiave dell'AI Gateway di Vercel. L'MCP di Vercel risponde 401 sull'AI Gateway. Nicola ha chiuso due volte il modulo della chiave, poi ha chiesto come recuperarla. Il motore parte coi disegni e mette la foto al posto del disegno appena esiste `foto-ai/<id>.jpg`, senza rifare il calendario. Stima per il mese dei due marchi: 247 foto, circa 5-12 €.
+- **Cosa resta a Nicola:** card #285 (profili), #286 (chiave e crediti: spesa sua), #287 (sì di Pane Quotidiano), #288 (via alla prima settimana).
+- **Visto strada facendo:** il 2/12 verso le 19:30 le quattro pagine prodotto di Pane Quotidiano hanno risposto «Errore nel caricamento del prodotto» per alcuni minuti, su tutti i tentativi. Dieci minuti dopo si aprivano di nuovo. Il guasto c'è e va e viene. Non è stato indagato: va nel registro dei difetti del sito, non in questo lavoro.
+
+## 2026-12-02 21:15 — Social: foto realistiche col credito gratuito dell'AI Gateway e correzioni del collaudo (🟢)
+- **Cosa è successo:** Nicola ha salvato la chiave dell'AI Gateway verso le 20:30. Il credito gratuito di Vercel (5 $) non apre tutti i modelli: Seedream, FLUX 3, GPT Image e Muse rispondono «free tier users do not have access». Funzionano FLUX.2 klein (circa 1,7 centesimi a foto verticale), FLUX.2 pro (circa 4,5 centesimi), MAI-Image-2.7-Flash e Recraft V4.1 Flash. Scelta: klein per quasi tutto, pro per la prima foto dei reel e la copertina dei caroselli.
+- **Spesa:** 65 foto della prima settimana per 1,60 $ del credito gratuito; la seconda settimana ne chiede 61, circa 1,40 $. Comprare crediti resta una scelta di Nicola.
+- **Collaudo indipendente** (qa-designer con la lente del direttore creativo): 10 pezzi su 56 fermati prima della coda, tra cui due errori di fatto davanti al pubblico. Il calendario di SDG era quello del 2027. La schermata del sito mostrava il profilo di sistema «SDG Agenzia» come negozio. Corretti tutti, nei testi e nel motore. Il carosello prezzi di SDG resta senza quantità finché Nicola non conferma cosa include ogni abbonamento.
+- **Regola nuova del motore:** le scene che spiegano (pagine vere del sito, orologio delle fasce, chat DIAGNOSI, prezzi, calendario) restano disegnate; la foto realistica va alle scene d'atmosfera e alle storie, che senza foto loro prendono quella del contenuto del giorno.
+
+
+## 2026-12-02 22:00 — Social: reel eroe virali con voce e musica vera; i video AI aspettano il credito (🟢 creare · 🔴 spesa)
+- **Chi l'ha chiesto:** Nicola: «impegnati ancora di più, fai cose che diventano veramente virali, fai video» e «non solo immagini».
+- **Cosa ho fatto:** il direttore creativo ha scritto 16 reel eroe (8 per marchio, al posto dei reel più deboli). Il motore li monta come scene parlate: voce ElevenLabs v3 (circa 1-2 centesimi a reel), sottotitoli parola per parola, musica vera ElevenLabs Music (tre brani: caldo, natalizio, energico), movimento animato dentro le foto (nebbia, neve, vapore, lucine). Gli 8 delle prime due settimane sono montati e sulle due pagine.
+- **Perché non ci sono ancora video AI veri:** Vercel risponde «Video generation requires a minimum balance of $10» su tutti i 7 modelli provati. Il generatore (`genera-video.mjs`) e il montaggio delle clip sono pronti e provati con una clip finta. Spesa da decidere: card #289.
+- **Credito:** 5 $ gratuiti spesi tutti in foto (191), musica (3 brani) e voci (8 reel); restano 0,14 $.
+- **Un difetto mio, corretto:** nel reel di Santa Lucia «Ore 22» faceva comparire l'orologio delle fasce di consegna. Ora l'orologio e la mappa compaiono solo quando la scena parla di consegne.
+
+## 2026-12-02 22:25 — Il livello dei social del 2/12 diventa lo standard Premium (firma di Nicola)
+- **Parole di Nicola** (verso le 22:10): «l'impegno che hai messo adesso per creare questi contenuti dovrai tenerlo come standard, che sarà la versione premium».
+- **Dove l'ho scritto:** fatto `social.standard-premium` nel registro; sezione nella skill `contenuti-cliente`; comando «contenuti premium» in `COMANDI.md`; riga in testa al `LEGGIMI.md` di `creativi/studio-social`.
+- **Freno:** solo testo per ora. Nessun programma controlla che un pezzo Premium abbia foto, voce e collaudo. Se la regola salta una volta, diventa un controllo del motore (regola ㉕).
+- **Aperto:** quanto dello standard prendono Base e Business lo decide Nicola.
+## 2026-12-02 16:15 — Il pulsante «Aggiungi attività» si preme subito, senza aspettare l'analisi (🟡, firma di Nicola sulla PR)
+- **Chi e quando:** l'AD, su richiesta di Nicola delle 14:00 e chiarimento delle 15:25: «quel pulsante deve essere velocissimo, tipo meno di 10 secondi, perché non abbiamo tempo di analizzare».
+- **Cosa:** sulla pagina dell'agente il pulsante compare con la prima scheda (2-6 secondi) invece che a scheda finita (circa un minuto). La rotta non rifiuta più la scheda in corso. Il lavoro lento si fa dopo la risposta: si aspetta l'AD fino a 120 secondi, si aprono le pagine, si completa il negozio (solo campi vuoti, solo a preventivo aperto) e poi parte il flusso 16. NicolaeRotaru/mycity#407, ramo `ccr-27835fd3-f1ylsu`.
+- **Perché così:** il flusso 16 ha 10 corse al giorno e serve coi dati completi. Partire subito senza tipo né sito avrebbe riportato il difetto del 28/11, «partiva senza sito».
+- **Collaudi:** due giri indipendenti. Primo giro: omonimi fusi col solo «Piacenza», flusso 16 senza il lavoro dell'AD, pagine aperte prima della risposta. Secondo giro: attesa a giri invece che a orologio (fino a 390 s), «Loc.» e «P.zza» non letti come indirizzi, il tetto dei 20 secondi che su iOS 15 rompeva il pulsante. Tutti corretti, ognuno con una prova che torna rossa se si toglie. Trovato anche un difetto vecchio: l'indirizzo dell'AD non arrivava mai al negozio.
+- **Prove:** le 12 prove che toccano il pulsante sono verdi (150 casi). Batteria completa: 16.890 verdi e 1 rossa, la R11-007, corretta e ora verde. `tsc` ed `eslint` puliti.
+- **Errore mio:** al primo messaggio avevo capito «una sezione nuova» e l'avevo costruita. Nicola ha corretto alle 15:25. La sezione è stata tolta prima di qualsiasi commit.
+
+## 2026-12-02 17:50 — Unito il pulsante «Aggiungi attività» che si preme subito (🔴 produzione, firma di Nicola)
+- **Chi e quando:** Nicola, chat dell'AD (session_01R8112ND1ivBz6tbfaPnqSS), 2/12 verso le 17:30 (ora stimata, non registrata al minuto): «Controlla la PR, riparala e fai il merge. Mi serve subito.»
+- **Cosa:** NicolaeRotaru/mycity#407 unita alle 17:50 (squash, commit 92fdbf9). Il sito vero si aggiorna da solo con Vercel quando arriva su main.
+- **Riparazione:** l'unica prova rossa (`tests/unit/agenti/aggiungi-attivita.test.ts`, «iscrive l attività della scheda») era rossa su GitHub e verde qui. GitHub usa Node 24, qui c'era Node 22: con Node 24 la prova guardava il lavoro dopo la risposta prima che finisse. Ora la prova tiene il lavoro di `after` e lo aspetta con `finito()`; sistemate allo stesso modo altre quattro prove che guardavano troppo presto o un «niente» che non poteva fallire. Commit f122964 sul ramo `ccr-27835fd3-f1ylsu`.
+- **Prove:** con Node 24 la batteria completa qui dà 16.893 verdi e 1 saltata su 16.894, come su GitHub; eslint e tsc puliti. GitHub non ha rifatto le prove sul commit della correzione (i commit spinti da questa sessione non le accendono): la prova di GitHub è quella su main dopo l'unione.
+- **Non verificato:** il tempo vero sul telefono.
+## 2026-12-01 22:40 — Nicola: la lista dei clienti da visitare segue l'inserimento di massa
+- **Chi e quando:** Nicola, chat dell'AD, 1/12 tra le 22:17 e le 22:40. Parole sue: «adesso ci focalizziamo sull'inserire le attività in modo massiccio. Poi troveremo il modo di convincerle a beneficiare dei nostri servizi».
+- **Le sue quattro scelte:** ① forni e panetterie tornano nella lista (la regola del 28/11 valeva finché Pane Quotidiano era l'unico negozio) · ② entrano quasi tutte le categorie, anche elettronica, telefonia, officine, agenzie di viaggio e chioschi; restano fuori catene e supermercati, tabaccherie, scommesse e usato (l'AD tiene fuori anche ingrosso, compro oro, finanziarie, armi ed erotico, per le regole del marketplace) · ③ la lista resta ordinata per priorità, ma su altri dati: «vende subito su MyCity», il resto «fai tu» · ④ Pane Quotidiano e ogni negozio già su MyCity diventano un segnaposto verde «già su MyCity», che si può toccare.
+- **La priorità scelta dall'AD:** fresco 100, regali 70, cura della persona 60, bar e ristoranti 45, pescheria e artigiani 35, altri 25; poi 2 punti per ogni altra attività entro 150 m (al massimo 20), 5 per il telefono, 3 per gli orari. Tolti i punti per la distanza da Pane Quotidiano e per sito o social mancanti. Le recensioni di Google non si usano: il parere legale del 26/11 vieta di salvarne i dati.
+- **Fatto:** NicolaeRotaru/N8N#47 (flusso 16: 41 prove verdi, nove mutazioni nuove tutte rosse). Il segnaposto verde è sul ramo ccr-7ce68f46-zppx6p del sito, in costruzione.
+- **Da fare al suo ok:** unire la #47, ripubblicare il flusso 16 su n8n e farlo girare una volta.
+- **Colore:** 🟡 i rami e le PR; 🔴 l'unione e la ripubblicazione del flusso, che cambiano la lista vera degli agenti.
+
+## 2026-12-02 00:40 — Nicola: i punti del tipo di negozio restano quelli di prima, fresco in testa
+- **Chi e quando:** Nicola, chat dell'AD, 2/12 verso le 00:40: «No, teniamo la vecchia regola».
+- **Il contesto:** l'AD aveva mostrato che i pesi dei tipi (fresco 100, regali 70, cura della persona 60, bar e ristoranti 45, artigiani 35, altri 25) vengono dalla ricerca di agosto e non da dati di guadagno. Nel database i 3 abbonamenti veri (Business, 600 € al mese) sono tutti di bar e ristoranti; il fresco ha solo Pane Quotidiano, con 6 ordini per 91,60 € in cinque mesi. L'AD consigliava bar e ristoranti primi.
+- **Deciso:** i pesi dei tipi non cambiano. Restano anche le altre scelte della sera del 1/12: punti per le attività vicine, telefono e orari; niente punti per la distanza da Pane Quotidiano né per sito e social mancanti. Lettura dell'AD, da confermare se Nicola intendeva tornare alla regola intera di prima.
+- **Colore:** 🟢 annotazione; nessun codice cambiato (N8N#47 ha già questi pesi).
+
+## 2026-12-02 14:35 — Unite 5 PR su 12, le altre 7 aspettano (🔴, firmato da Nicola)
+- **Chi e quando:** Nicola, in chat all'AD, il 2/12 verso le 14:15: «Guarda tutte le pr e se sono pronte fai il marge di tutte».
+- **Cosa vuol dire «pronta»:** non è una bozza, si unisce senza conflitti, le prove della CI sono verdi, e la descrizione non chiede di aspettare. Il N8N non ha CI: le prove dei flussi le ho fatte girare io sul ramo, 402 passate su 404, nessuna rossa, 2 saltate.
+- **Unite alle 14:28-14:29, tutte con squash:** ad-mycity#1166 (il registro dei fatti non si rimescola), mycity#403 (la prova di velocità non dipende dal cronometro), N8N#47 (la lista dei clienti da visitare), ad-mycity#1169 (la memoria del menu «Agente») e mycity#401 («Agente» nel menu principale). La #401 va in produzione.
+- **Ferme, i prezzi a 100, 200 e 300 euro:** sono 4 PR che vanno insieme, mycity#402, N8N#48, SDG#3 e ad-mycity#1170. La mycity#402 chiede di decidere prima la card #280. Caffè di Piacenza e Alla Piazza Koya hanno il Business a 500 e 600 euro, non ancora firmato. Dopo l'unione il loro link direbbe 200 euro. La card è ancora aperta.
+- **Le prove rosse di quel gruppo:** la ad-mycity#1170 ha il cancello rosso, «verdetti senza lettore» e «radiografia del perimetro». Dopo l'unione della #1169 è anche in conflitto con main. La prova rossa della mycity#402 era quella dell'ora fra mezzanotte e l'una, già corretta su main dalla mycity#400.
+- **Ferme, le altre:** la ad-mycity#1167, memoria delle quattro scelte del 1/12 sera, ha il cancello rosso, «verdetti senza lettore». La mycity#399 è una bozza. La ad-mycity#1149 è una bozza aperta per scelta di Nicola fino a giovedì 3/12.
+- **Dopo:** la N8N#47 è nel codice, ma il flusso 16 vivo su n8n gira ancora con la lista vecchia. Ripubblicarlo vuole l'ok di Nicola.
+## 2026-12-02 16:41 — I prezzi nuovi valgono per tutti: unite le 4 PR, lanciate 2 migrazioni, ripubblicati 2 flussi (🔴, firmato da Nicola)
+- **Chi e quando:** Nicola, in chat all'AD, il 2/12 verso le 14:40: «I nuovi prezzi valgono per tutti e ok la ripubblica». Alla domanda «le lancio io le due modifiche del database?» ha scelto «Sì, lanciale tu».
+- **Cosa vuol dire:** è la risposta alla card #280. Caffè di Piacenza scende da 500 a 200 euro al mese, Alla Piazza Koya da 600 a 200. «Ok la ripubblica» vale per il flusso 16, la lista dei clienti da visitare.
+- **La modifica nuova:** mycity#404, migrazione 999zk. Cambia il canone di tre righe di `abbonamenti_servizi` e dell'ordine a SDG di Te La Do Io La Merenda. Ogni riga cambia solo se ha ancora il valore vecchio. Il collaudo indipendente del senior qa l'ha promossa, e ha chiesto un ordine di rilascio preciso.
+- **L'ordine seguito, per non avere mai un link diverso dall'ordine:** alle 15:58 unita la #404. Alle 16:14 la 999zk è entrata nel database. Alle 16:25 unite mycity#402, N8N#48 e SDG#3. Alle 16:41 è entrata la 999zj, la vetrina di SDG a 100, 200 e 300. Tutte e due le esecuzioni di «Migrazioni a mano» sono verdi.
+- **La sorpresa:** alle 14:54 Nicola ha archiviato Te La Do Io La Merenda, e l'archivio ha fermato il suo abbonamento. Il filtro della 999zk l'ha lasciato a 600 euro, com'era giusto. Il suo ordine a SDG invece è sceso a 200, perché quel filtro non guardava l'abbonamento: il collaudo l'aveva segnalato come rischio minore. Se Nicola la riapre, l'abbonamento va portato a 200 e va deciso il primo mese, oggi a 300.
+- **I flussi:** «15 · Bozze dei 3 abbonamenti» e «16 · Attività da visitare» ripubblicati alle 16:27, accesi, il 16 in modalità vera. Il primo giro del 16, alle 16:28, non ha letto la mappa di OpenStreetMap. Il secondo, alle 16:41, l'ha letta e aspettava le schede dall'AD.
+- **Ricontrollato in sola lettura:** i tre prodotti di SDG sono a 100, 200 e 300. La pagina del Business di SDG sul sito vero dice «200 € al mese». `site_settings.agenzia` è vuoto, quindi i prezzi vengono dal codice.
+- **La memoria dei prezzi:** la ad-mycity#1170 era bocciata dal controllo di leggibilità e in conflitto con main. L'ho unita nella ad-mycity#1173, con le frasi difficili riscritte e la radiografia registrata.
+## 2026-12-02 16:35 — Il percorso intero: il titolare in verifica vede cosa manca e apre «Dati del negozio» (🟡, da unire con la firma di Nicola)
+
+- **Chi l'ha chiesto:** Nicola, alle 15:04: «ti occupi di tutto il filone», dall'agente che inserisce il negozio al cliente che compra. La radiografia del sito la fa un'altra sessione.
+- **Cosa ho misurato, in sola lettura:** 4 attività aggiunte dagli agenti, 2 titolari confermati dal link (uno è la prova di Raquel Cafè), 0 dati e 0 prodotti dopo la conferma. Te La Do Io: entrato una volta il 30/11 alle 14:35, 0 avvisi ricevuti. 0 negozi nuovi su 6 con orari o posizione. «PROVA - Raquel Cafè» approvato e visibile, vuoto.
+- **Le cause nel sito:** la pagina d'attesa diceva «ultimo passo: chi firma» e la partita IVA, pretesa dall'approvazione, non si chiedeva; «Dati del negozio» era chiusa a chi è in verifica; l'avviso a Nicola diceva «ora si può approvare» anche senza partita IVA.
+- **Cosa ho fatto:** NicolaeRotaru/mycity#408, ramo `ccr-a1de8807-xhvzil`. Collaudo con due lenti, due collaudatori `tech` e `qa` che non avevano costruito: bocciata la pagina d'attesa che non si rinfrescava e 4 prove vecchie; corrette, con prove rosse senza la correzione. Cinque minori nel registro del sito. Armonia da 25/385 a 30/386.
+- **Perché non l'ordine vero:** sul sito vero avrebbe scritto un ordine finto; la palestra è indietro di 113 migrazioni e non raggiungibile da questa sessione.
+- **Carte accodate:** #281 (unione e scelte A1, A2, A4), #282 (archiviare Raquel), #283 (cancellare la palestra).
+- **Colore:** 🟡, codice in un ramo con richiesta di unione; l'unione e le carte 🔴 sono di Nicola.
+
+
+## 2026-12-02 18:49 — L'appuntamento dal link si prende anche entrando gratis, ed è obbligatorio (mycity#409, unita)
+- **Cosa:** Nicola, 2/12: dal link del venditore il titolare sceglie il giorno dell'appuntamento anche con «Solo MyCity» (gratis), non solo con gli abbonamenti, e senza giorno non entra (insieme a email e password). Il server rifiuta la conferma senza giorno finché c'è un orario libero; a calendario pieno si entra e lo chiamiamo. Con «Solo MyCity» l'appuntamento serve a mettere online il negozio (prodotti, prezzi, foto); testi di pagina, email, riquadro del negozio, avviso a Nicola e lista preventivi senza «SDG».
+- **Scelta dell'AD, da confermare:** un calendario solo per le due visite (stessi orari della visita SDG, la stessa ora non va a due attività). Se a mettere online i negozi va una persona diversa dal team SDG, servono due calendari.
+- **Prove:** batteria completa 16.897 verdi e 1 saltata; tsc e eslint puliti; anteprima Vercel verde; collaudo indipendente «regge» (2 minori: il primo corretto, la pagina rimasta aperta oltre mezzanotte si ricarica; il secondo teorico, lasciato). Prove nuove rosse sul codice vecchio o togliendo l'obbligo.
+- **Unione:** su firma di Nicola («quando la pr è pronta fai il merge»). La CI di GitHub non è partita sulla PR (i commit spinti da queste sessioni non la accendono): coperta con le prove qui e la build Vercel. Merge 3fd4923 su main alle 18:48.
+- **Non verificato:** la pagina in un browser vero; che la CI su main parta e il rilascio vada online.
+## 2026-12-02 21:06 — Nicola: «Continua a fare il tuo lavoro», cioè controllare le PR aperte e unire quelle giuste
+- **Cosa:** aperte 3 richieste del sito, 5 della memoria e 4 bozze. Unite mycity#405 e #406 alle 20:57, mycity#408 alle 21:05. Le bozze ad-mycity#1149, #1172, #1174 e mycity#399 restano aperte.
+- **Controlli sul sito:** le tre unite insieme in locale sopra main, senza conflitti. Prove: 16.941 su 16.941. Il controllo dei tipi trovava un errore in una prova della #408: il tipo della prova non aveva i campi nuovi. La CI non lo vede, perché fa solo la build e non compila le prove. Corretto con un commit sulla #408, prima di unirla.
+- **Memoria:** ad-mycity#1167, #1171, #1173, #1176 e #1177 erano tutte in conflitto con main. Riunite in una richiesta sola. Due sessioni avevano dato i numeri 279 e 280 a carte diverse: restano alle carte dei prezzi, nate prima, e quelle del percorso del negozio diventano 282 e 283. Le carte 203, 277, 279 e 280 dicevano «FATTO» ma avevano ancora l'icona rossa: chiuse e archiviate. Così la coda torna sotto il tetto di 200.000 caratteri del controllo di leggibilità.
+- **Nuova carta #284:** la chiave anti-robot vera di Cloudflare. La #406 la nominava, ma nessuno l'aveva scritta nella coda.
+- **Colore:** 🔴 l'unione del sito va in produzione, firmata da Nicola con la richiesta del 29/11 che ora ha ripetuto. 🟡 la memoria.
+## 2026-12-03 01:35 — Nicola: «MyCity e i servizi non si escludono», e il titolare vede le scelte del venditore senza cambiarle
+- **Cosa ha detto:** alle 00:31, con le foto del modulo del venditore e del link del titolare: «si può selezionare mycity o i servizi, ma uno non esclude l'altro», e «se il venditore non ha selezionato i servizi il cliente deve poterli selezionare». Alle 00:41: «è tutto giusto, ma il venditore non deve poter cambiare ciò che scelto il venditore, può solo vedere». L'ho letto come «il titolare può solo vedere». «Tutto giusto» confermava anche l'abbonamento senza MyCity (l'esempio dell'estetista). La chat era partita la sera del 2/12: nel codice e nel registro dei fatti la data è il 02/12.
+- **Cosa ho fatto:** la richiesta NicolaeRotaru/mycity#410. Il venditore risponde a tre domande separate: su MyCity sì o no, l'abbonamento (anche nessuno), i servizi (facoltativi). Sul link il titolare vede fermo quello che il venditore ha segnato, con «Scelto col venditore», e sceglie solo quello che è rimasto vuoto. Lo stesso controllo lo fa il server.
+- **Migrazione 999zl:** il segno nuovo `su_mycity` sul profilo e la regola della vetrina che lo guarda. Chi ha scelto solo i servizi non compare sul marketplace; chi ha detto sì resta in vetrina anche quando l'abbonamento finisce, perché MyCity è gratis. Senza la migrazione il sito funziona come prima, ma «No, solo i servizi» viene rifiutato.
+- **Collaudo:** un collaudatore separato ha trovato 11 difetti, 4 gravi. Il più serio: il segno vecchio della vetrina apre anche la scheda e la pagella, che sono a pagamento. Corretti 10 su 11. Il secondo giro non ha trovato difetti gravi; 3 minori restano scritti fra i reperti del sito. Prove del sito: 16.970 su 16.970.
+- **Fatti:** aggiornati `pricing.abbonamento` (l'abbonamento non comprende più per forza la vetrina) e `pricing.mycity_gratuita`. Il controllo di coerenza passa.
+- **Colore:** 🟡 la richiesta del sito, in un ramo, da unire con la firma di Nicola. 🔴 la migrazione 999zl tocca il database vero: la lancia Nicola.
+- **Non verificato:** le pagine in un browser vero; la migrazione su un database vero; i preventivi aperti prima, dove il titolare ora non può più cambiare la fascia del venditore.
+
+## 2026-12-02 23:03 — Il ricontrollo del 2/12 è scritto nel registro: 17 chiusi su 175, 29 falle a Nicola (🟡)
+- **Cosa:** il controllore finale (sì di Nicola alle 22:09) ha confermato le 3 chiusure gravi, con conti e copertura verdi. Poi la riga delle misure, `applica` e il referto. Voci aperte da 304 a 287.
+- **Scelta della regia:** nel piano S01 risultava con ultracode, ma non si era acceso. Corretto a «senza» prima della misura, perché il prossimo preventivo non parta da un numero falso. Il piano previsto resta scritto nel file.
+- **Scelta della regia:** il grezzo ha 0 difetti, quindi niente copia fra i referti del sito e niente digest, come il 26/11. Un referto vuoto diventerebbe «l'ultimo» della famiglia.
+- **Non fatto apposta:** le 29 falle non sono state nascoste nel registro. Lo decide Nicola voce per voce (10 in `da-riservare.txt`, 19 nel campo `da_riservare` del controllo finale).
+- **Costo:** 74,61 $ nella riga (sessioni dai referti 49,35 · regia 14,96 · CF 10,3); con i costi di `get_session` circa 81 $. Preventivo 34,11 · 42,64 · 55,43 $.
+- **Colore:** 🟡 memoria e registro, in una richiesta da unire (ad-mycity#1172).
+## 2026-12-03 00:28 — Nicola: la radiografia passa alla sessione «Radiografia completa e deleghe», e «si» alla seconda onda
+- **Cosa:** alle 00:19 Nicola ha chiesto di collegarsi alla «Radiografia completa» e a tutte le sessioni sotto di lei, e di dire che la radiografia la segue questa sessione. Avvisate sei sessioni, tutte hanno risposto «ricevuto». L'AD «regola per spiegare» tiene solo quel lavoro.
+- **La seconda onda:** alle 00:28 Nicola ha risposto «si». Sei sessioni di ricerca, stimate 229 $ dal programma e circa 265 $ con le misure della prima onda, circa 9 punti della settimana. Aperta la «Regia ricerca completa seconda» (`session_01R8112KfuR38fZ6EFqPi4Ve`). Le sei sessioni partono solo con la percentuale della quota letta in app (regola ㉗).
+- **La prima onda:** 4 gravi nuovi verificati, nessun bloccante, 77,90 $ contro 63 attesi e 120 di tetto. Bozza ad-mycity#1181.
+- **Aperto:** tre domande a Nicola (rimborso in contanti, documento fiscale delle spese di consegna, canone da 50 euro della sola vetrina).
+- **Colore:** 🟡 spesa sotto firma di Nicola, nessuna scrittura sul sito o sul mondo vero.
+
+## 2026-12-03 02:23 — L'agente vede il resoconto quando il titolare si iscrive dal link (NicolaeRotaru/mycity#414, aperta) 🟡
+- **Cosa:** Nicola, 3/12: «una volta che il cliente si è iscritto tramite il link, il venditore vede il resoconto: inscritto, i servizi selezionati ed il giorno e ora dell'appuntamento». Il «venditore» è l'agente MyCity (pagine `/agente`). Quattro righe: iscritto con giorno e ora, abbonamento, servizi confermati dal titolare, giorno e ora dell'appuntamento. Con un abbonamento in cima a «Adesso tocca a SDG»; con «Solo MyCity» nel riquadro dove l'agente ha creato il link (prima diceva solo «il titolare è entrato», senza appuntamento).
+- **Scelte dell'AD:** i servizi si leggono prima dall'ordine di SDG, poi dal preventivo; gratis o abbonamento lo decide il server (dal link il titolare può cambiare); con «Solo MyCity» la conferma si rilegge dopo 3 secondi; senza abbonamento leggibile i servizi «non si leggono», mai «tutti e quattro». Nessun dato del titolare nel riquadro.
+- **Prove:** 15 nuove, rosse con ognuna di 10 mutazioni; `npm run verify` 16.995 verdi su 16.996 (la rossa è caduta per il carico, da sola passa 6 su 6); collaudo indipendente: nessun bloccante né grave, 3 minori corretti; un quarto trovato rileggendo (la classe `.nota` che spegneva le note della pagina), corretto e coperto da una prova sul foglio compilato. Foto del riquadro: `consegne/resoconto-iscrizione-telefono.png`.
+- **Fuori da questo lavoro:** il segno «gratis» resta acceso se il titolare passa a un abbonamento; nel registro del sito come minore, da decidere con Nicola.
+- **Non verificato:** un'iscrizione vera dal link; la pagina dell'agente nel browser vero; il sito pubblicato.
+## 2026-12-03 01:20 — Nicola: «crea veloce» la pagina per inserire i prodotti di chi entra «Solo MyCity»
+- **Cosa:** alle 00:05 Nicola ha chiesto una voce nel menu di Admin che apra una pagina per inserire i prodotti dei clienti «Solo MyCity» nella loro vetrina, e prima un modo per sapere quanti prodotti sono e in che giorni e fascia oraria passare. Costruito in mycity#413, ramo `claude/kind-carson-arbxp8`.
+- **Scelte mie, da confermare:** le risposte le dà il titolare nel link del preventivo, sotto l'appuntamento, e sono obbligatorie come l'appuntamento. Quantità in quattro fasce (fino a 20, 21-50, 51-100, più di 100), non un numero preciso: un tocco solo. Giorni da lunedì a sabato, come il calendario. Tre momenti: mattina 9–12, pomeriggio 14–17, sera 17–20. Nicola può correggerle da Admin. Si salvano sul preventivo (migrazione 999zl), non in una tabella nuova.
+- **Il modulo del prodotto:** è quello di Admin che c'era già, aperto col negozio scelto e bloccato; dopo ogni prodotto si svuota per il prossimo.
+- **Collaudo:** fatto da un senior separato. Nessun bloccante, una prova mancante e quattro minori, tutti sistemati prima della PR. Prove: 16.957 su 16.957.
+- **Colore:** 🟡 codice in un ramo con PR. 🔴 la migrazione e l'unione, che restano a Nicola.
+## 2026-12-03 01:36 — Lo standard Premium dei social ha una ricetta e un controllo (🟡)
+- **Cosa:** Nicola l'ha chiesto il 2/12 verso le 23:30. L'AD ha girato il lavoro a una sessione nuova. La skill `contenuti-premium` è la ricetta per una settimana di contenuti Premium: comandi in ordine, costi per pezzo, trappole già pagate, quando fermarsi. `creativi/studio-social/controlla-premium.mjs` misura lo standard, che prima era scritto e basta (regola ㉕). È agganciato a `pacchetto.sh`, che non fa il pacchetto se il controllo è rosso, e a `revisione.sh`.
+- **Il collaudo:** tre collaudatori diversi, tre bocciature. Il primo ha trovato 7 buchi gravi, il secondo 2, il terzo 1. Il terzo: `rendi.mjs` scriveva l'impronta della voce prima del montaggio. Ognuno è stato corretto con la sua prova: le prove sono 50, e le nuove sono rosse sulla versione bocciata. La correzione dopo il terzo rosso è una riga spostata in `rendi.mjs`, e nessuno l'ha collaudata: per regola non parte un quarto giro, e la scelta passa a Nicola.
+- **Scoperte vere:** 133 storie su 180 mostrano la foto AI del feed del giorno, ma il loro `testi.md` diceva «etichetta AI: non serve». Corretto in `rendi.mjs`. Nel calendario di MyCity restano 4 «[DA VALIDARE]» nei testi a schermo (16, 20 e 25 dicembre). Il collaudo della settimana 1 dice ancora «da correggere», quindi la settimana 1 oggi esce rossa.
+- **Colore:** 🟡 è una modifica alla macchina, in una PR sopra ad-mycity#1179. Nessuna spesa e nessuna pubblicazione.
+## 2026-12-03 01:54 — Nicola: «fai il quarto collaudo». Il controllo Premium regge
+- **Cosa:** Nicola ha scelto di continuare. Un quarto collaudatore ha fatto girare davvero il programma che monta i video, con un browser finto. Il buco del terzo collaudo è chiuso: la voce si segna solo dopo un montaggio riuscito.
+- **Corretto dopo il verdetto:** l'esito di un collaudo adesso è una parola esatta («corretto», «via libera», «regge», «approvato», «pronto»), e le osservazioni vanno nel campo `note:`. Prima l'elenco delle parole sbagliava nei due sensi. In `rendi.mjs` c'è anche `-c:v mjpeg`: con l'ffmpeg 6.1 di questo contenitore nessun reel si montava. Prove: 52 su 52.
+- **Minori lasciati:** `rendi.mjs` esce con 0 anche quando un pezzo fallisce. Se una scena perde la voce ma la cartella delle voci resta, il reel la usa lo stesso.
+- **Colore:** 🟡 è nella PR ad-mycity#1187, da unire con la firma di Nicola.
+## 2026-12-03 01:40 — Nicola risponde alle domande della radiografia del 2/12 e chiede i controlli sul database
+- **La seconda onda:** finita alle 01:30, 22 difetti nuovi (15 gravi, 7 minori, 14 falle riservate), 237,35 $ contro 229 attesi e 265 di tetto. Regia terza `session_01R8112LSTZ2vYww6Joo2B4H`.
+- **Le risposte:** documento fiscale delle spese di consegna a carico di MyCity · il canone da 50 euro della sola vetrina non esiste più (la vecchia vetrina a pagamento va tolta prima delle sponsorizzate) · l'ordine SDG da 300 euro era una prova · chi si iscrive da solo diventa visibile scegliendo «MyCity», senza abbonamento obbligatorio · la frase «Nessun canone finché non incassi» si riscrive («MyCity è gratuita, si pagano solo i servizi») · il secondo reso si permette entro i 14 giorni · «Contatta il negozio» e «Prenota» = WhatsApp o telefono, niente chat · prezzo barrato scritto a mano acceso (fatto `prodotto.spente-al-lancio` aggiornato) · lo strumento senza freno va messo sotto controllo (modifica della macchina firmata) · vetrina dei negozi in verifica: «penso di sì, non lo so», da confermare.
+- **Aperto:** il rimborso in contanti, Nicola ha chiesto «il 90% di cosa?»: spiegato, aspetta la scelta fra la regola firmata e il codice.
+- **Controlli:** i 10 controlli di S05 sul database vero, in sola lettura, affidati a un agente alle 01:45.
+- **Colore:** 🟢 lettura dei dati e memoria; le correzioni al sito passano dalla riparazione (🟡).
+## 2026-12-03 01:09 — Il permesso del vecchio programma del 25 luglio: rinnovato su scelta di Nicola, fino al 10/12
+- **Cosa:** all'01:00 era scaduto il permesso che il registro delle porte dà a `cervello/round2-applica.mjs`. Da quel momento ogni richiesta di unione della memoria era rossa, anche quelle già riparate. Il sistema non ha lasciato rinnovare all'AD da solo: l'AD l'ha chiesto a Nicola, che all'01:09 ha risposto «Rinnova una settimana».
+- **Due chat, una scelta:** verso l'01:40 Nicola ha dato lo stesso via alla sessione delle nove voci riservate («Rinnova e unisci»). Quel rinnovo, fino al 10/12, è entrato con la #1172 alle 01:44. Il rinnovo dell'AD, fino al 9/12, è stato lasciato cadere per non avere due date.
+- **Perché:** togliere il programma senza la cura di AR-969 fa nascere falsi allarmi «difesa-rimossa». La cura aspetta ancora la scelta di Nicola sul terzo tentativo («R-F»).
+- **Colore:** 🟡 modifica alla macchina, firmata da Nicola. Se il 10/12 la cura non c'è, si rinnova solo con un perché nuovo.
+
+## 2026-12-03 08:15 — Il link del preventivo perde il riquadro «I prodotti del tuo negozio»
+- **Cosa:** alle 08:08 Nicola ha mandato la foto del link del preventivo e ha scritto «"I prodotti del tuo negozio" toglielo». Alla domanda su cosa togliere ha scelto tutto il riquadro, non solo il titolo. Chi entra «Solo MyCity» non risponde più a quanti prodotti, che giorni e che momento, e non viene più fermato. L'avviso a Nicola ora gli dice di chiederlo e scriverlo in Admin → Prodotti da inserire. La pagina di Admin resta.
+- **Perché:** decisione di Nicola. Il riquadro era nato poche ore prima (mycity#413, unita).
+- **Colore:** 🟡 codice del sito in un ramo. Richiesta di unione mycity#416, la firma sul merge è di Nicola.
+
+## 2026-12-03 08:50 — Il «Solo MyCity» del venditore non si cambia più dal link del preventivo
+- **Cosa:** verso le 08:30 Nicola ha scritto «il cliente non può cambiare ciò che aveva selezionato il venditore». L'AD ha spiegato cosa aveva capito e Nicola ha risposto «Hai capito bene». Il buco: il «Solo MyCity» del venditore si salvava come abbonamento vuoto, e dal link il titolare poteva scegliere un abbonamento e i servizi. Ora vede solo il negozio su MyCity, fermo, e il server rifiuta un abbonamento mandato a mano.
+- **Cosa resta uguale:** senza venditore l'abbonamento lo sceglie il titolare. Con un abbonamento del venditore e i servizi lasciati vuoti, i servizi li sceglie il titolare: è la regola del 2/12, che Nicola non ha cambiato.
+- **Colore:** 🟡 codice del sito in un ramo, nella stessa richiesta di unione della mycity#416. La firma sul merge è di Nicola.

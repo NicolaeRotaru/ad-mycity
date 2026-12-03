@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-11-29 15:40",
+  "aggiornato": "2026-12-03 01:46",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -65,9 +65,9 @@
     {
       "id": "agenzia.listino",
       "nome": "agenzia.listino",
-      "valore": "SUPERATO dal 24/11/2026: oggi si vendono solo i tre abbonamenti di MyCity, Base 300, Business 600 e Premium 900 euro al mese (pricing.abbonamento, sdg.abbonamenti). Resta qui come storia il listino per singolo servizio del 22/11: Listino del preventivo di MyCity (22/11/2026; foto e video col partner scattiDG): sito web professionale 500 € una volta; gestione automatica dei social (flusso n8n) 300 € al mese; foto e video (riprese, scatti, montaggio, ritocco) da 50 a 300 € al mese; logo e grafica su richiesta; la vetrina sul marketplace è dentro i tre abbonamenti di MyCity da 300, 600 e 900 euro al mese (= pricing.abbonamento, dal 27/11/2026). Sul sito: lib/agenzia/preventivo.ts (LISTINO), modificabile da site_settings.agenzia senza rifare il sito.",
-      "fonte": "Collaudo prezzi del 27/11/2026 18:20 (qa): il listino per singolo servizio del 22/11 risultava ancora presentato come attuale; dal 24/11 si vendono solo i tre abbonamenti (sdg.abbonamenti, pricing.abbonamento)",
-      "aggiornato": "2026-11-27 18:26",
+      "valore": "SUPERATO dal 24/11/2026: oggi si vendono solo i tre abbonamenti di MyCity, Base 100, Business 200 e Premium 300 euro al mese dal 02/12/2026 (pricing.abbonamento, sdg.abbonamenti). Resta qui come storia il listino per singolo servizio del 22/11: Listino del preventivo di MyCity (22/11/2026; foto e video col partner scattiDG): sito web professionale 500 € una volta; gestione automatica dei social (flusso n8n) 300 € al mese; foto e video (riprese, scatti, montaggio, ritocco) da 50 a 300 € al mese; logo e grafica su richiesta; la vetrina sul marketplace è dentro i tre abbonamenti di MyCity da 100, 200 e 300 euro al mese (= pricing.abbonamento, dal 02/12/2026). Sul sito: lib/agenzia/preventivo.ts (LISTINO), modificabile da site_settings.agenzia senza rifare il sito.",
+      "fonte": "Nicola, chat all'AD session_01R8112KzvPvX1HTrQo1AGwZ, 02/12/2026 verso le 00:02: «Metti i prezzi dei abbonamenti a 100, 200 e 300€»",
+      "aggiornato": "2026-12-02 00:27",
       "storia": [
         {
           "valore": "Listino del preventivo di MyCity (22/11/2026; foto e video col partner scattiDG): sito web professionale 500 € una volta; gestione automatica dei social (flusso n8n) 300 € al mese; foto e video (riprese, scatti, montaggio, ritocco) da 50 a 300 € al mese; logo e grafica su richiesta; vetrina sul marketplace 50 € al mese (= pricing.abbonamento). Sul sito: lib/agenzia/preventivo.ts (LISTINO), modificabile da site_settings.agenzia senza rifare il sito.",
@@ -76,12 +76,24 @@
         {
           "valore": "Listino del preventivo di MyCity (22/11/2026; foto e video col partner scattiDG): sito web professionale 500 € una volta; gestione automatica dei social (flusso n8n) 300 € al mese; foto e video (riprese, scatti, montaggio, ritocco) da 50 a 300 € al mese; logo e grafica su richiesta; la vetrina sul marketplace è dentro i tre abbonamenti di MyCity da 300, 600 e 900 euro al mese (= pricing.abbonamento, dal 27/11/2026). Sul sito: lib/agenzia/preventivo.ts (LISTINO), modificabile da site_settings.agenzia senza rifare il sito.",
           "fino_a": "2026-11-27 18:26"
+        },
+        {
+          "valore": "SUPERATO dal 24/11/2026: oggi si vendono solo i tre abbonamenti di MyCity, Base 300, Business 600 e Premium 900 euro al mese (pricing.abbonamento, sdg.abbonamenti). Resta qui come storia il listino per singolo servizio del 22/11: Listino del preventivo di MyCity (22/11/2026; foto e video col partner scattiDG): sito web professionale 500 € una volta; gestione automatica dei social (flusso n8n) 300 € al mese; foto e video (riprese, scatti, montaggio, ritocco) da 50 a 300 € al mese; logo e grafica su richiesta; la vetrina sul marketplace è dentro i tre abbonamenti di MyCity da 300, 600 e 900 euro al mese (= pricing.abbonamento, dal 27/11/2026). Sul sito: lib/agenzia/preventivo.ts (LISTINO), modificabile da site_settings.agenzia senza rifare il sito.",
+          "fino_a": "2026-12-02 00:27"
         }
       ],
       "caccia": [
         {
           "pattern": "Listino del preventivo di MyCity (22/11/2026; foto e video col partner scattiDG): sito web professionale 500 € una volta; gestione automatica dei social (flusso n8n) 300 € al mese; foto e video (riprese, scatti, montaggio, ritocco) da 50 a 300 € al mese; logo e grafica su richiesta; vetrina sul marketplace 50 € al mese (= pricing.abbonamento). Sul sito: lib/agenzia/preventivo.ts (LISTINO), modificabile da site_settings.agenzia senza rifare il sito.",
           "dal": "2026-11-27 17:29"
+        },
+        {
+          "pattern": "Base 300, Business 600 e Premium 900 euro al mese",
+          "dal": "2026-12-02 00:27"
+        },
+        {
+          "pattern": "SUPERATO dal 24/11/2026: oggi si vendono solo i tre abbonamenti di MyCity, Base 300, Business 600 e Premium 900 euro al mese (pricing.abbonamento, sdg.abbonamenti). Resta qui come storia il listino per singolo servizio del 22/11: Listino del preventivo di MyCity (22/11/2026; foto e video col partner scattiDG): sito web professionale 500 € una volta; gestione automatica dei social (flusso n8n) 300 € al mese; foto e video (riprese, scatti, montaggio, ritocco) da 50 a 300 € al mese; logo e grafica su richiesta; la vetrina sul marketplace è dentro i tre abbonamenti di MyCity da 300, 600 e 900 euro al mese (= pricing.abbonamento, dal 27/11/2026). Sul sito: lib/agenzia/preventivo.ts (LISTINO), modificabile da site_settings.agenzia senza rifare il sito.",
+          "dal": "2026-12-02 00:27"
         }
       ],
       "esenzioni": []
@@ -1437,9 +1449,9 @@
     {
       "id": "pricing.abbonamento",
       "nome": "Abbonamento venditore MyCity",
-      "valore": "Il listino di MyCity sono tre abbonamenti mensili: Base 300 euro, Business 600 euro, Premium 900 euro (Nicola, 27/11/2026 verso le 17:45). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (150, 300 e 450 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
-      "fonte": "Nicola, chat all'AD session_01R8112N4XVyUmvkBap6F8ru, 27/11/2026 verso le 17:45: «Annotalo questo anche per MyCity. MyCity offre questi abbonamenti €300, €600 e €900»",
-      "aggiornato": "2026-11-27 17:29",
+      "valore": "Il listino di MyCity sono tre abbonamenti mensili: Base 100 euro, Business 200 euro, Premium 300 euro (Nicola, 02/12/2026; dal 27/11/2026 erano 300, 600 e 900). Sono i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Stare su MyCity è una scelta a parte, gratis col 10% sul venduto (pricing.mycity_gratuita): si può avere solo MyCity, MyCity con un abbonamento, o solo un abbonamento senza stare sul marketplace (Nicola, 02/12/2026: «uno non esclude l'altro»; esempio: un'estetista che vuole sito e social e non vende). Primo mese a metà prezzo (50, 100 e 150 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
+      "fonte": "Nicola, chat all'AD, 02/12/2026: «si può selezionare MyCity o i servizi, ma uno non esclude l'altro» e, alla domanda sull'abbonamento senza MyCity, «è tutto giusto»",
+      "aggiornato": "2026-12-03 01:08",
       "storia": [
         {
           "valore": "50€/mese",
@@ -1468,6 +1480,14 @@
         {
           "valore": "50€/mese di listino, SOSPESO finché il negozio non incassa: niente canone fino ai primi incassi portati da MyCity (scelta 13 della carta #209, firmata da Nicola il 2026-10-26 con «ok 209»). APERTO dal 2026-11-24: Nicola ha detto che il prezzo di MyCity cambia, ma il valore nuovo non l'ha ancora detto. I tre abbonamenti da 300, 600 e 900 euro al mese sono un'altra cosa: sono servizi di MyCity realizzati tramite SDG Agenzia, il partner (Nicola, 24/11: «sono servizi che offre mycity, ma tramite SDG»; prezzi del 27/11, fatto sdg.abbonamenti).",
           "fino_a": "2026-11-27 17:29"
+        },
+        {
+          "valore": "Il listino di MyCity sono tre abbonamenti mensili: Base 300 euro, Business 600 euro, Premium 900 euro (Nicola, 27/11/2026 verso le 17:45). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (150, 300 e 450 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
+          "fino_a": "2026-12-02 00:27"
+        },
+        {
+          "valore": "Il listino di MyCity sono tre abbonamenti mensili: Base 100 euro, Business 200 euro, Premium 300 euro (Nicola, 02/12/2026; dal 27/11/2026 erano 300, 600 e 900). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (50, 100 e 150 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
+          "fino_a": "2026-12-03 01:08"
         }
       ],
       "caccia": [
@@ -1533,6 +1553,26 @@
         {
           "pattern": "50€/mese di listino, SOSPESO finché il negozio non incassa: niente canone fino ai primi incassi portati da MyCity (scelta 13 della carta #209, firmata da Nicola il 2026-10-26 con «ok 209»). APERTO dal 2026-11-24: Nicola ha detto che il prezzo di MyCity cambia, ma il valore nuovo non l'ha ancora detto. I tre abbonamenti da 300, 600 e 900 euro al mese sono un'altra cosa: sono servizi di MyCity realizzati tramite SDG Agenzia, il partner (Nicola, 24/11: «sono servizi che offre mycity, ma tramite SDG»; prezzi del 27/11, fatto sdg.abbonamenti).",
           "dal": "2026-11-27 17:29"
+        },
+        {
+          "pattern": "Primo mese a metà prezzo (150, 300 e 450 euro)",
+          "dal": "2026-12-02 00:27"
+        },
+        {
+          "pattern": "MyCity offre gli stessi tre abbonamenti: 300, 600 e 900 euro",
+          "dal": "2026-12-02 00:27"
+        },
+        {
+          "pattern": "Il listino di MyCity sono tre abbonamenti mensili: Base 300 euro, Business 600 euro, Premium 900 euro (Nicola, 27/11/2026 verso le 17:45). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (150, 300 e 450 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
+          "dal": "2026-12-02 00:27"
+        },
+        {
+          "pattern": "Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia",
+          "dal": "2026-12-03 01:08"
+        },
+        {
+          "pattern": "Il listino di MyCity sono tre abbonamenti mensili: Base 100 euro, Business 200 euro, Premium 300 euro (Nicola, 02/12/2026; dal 27/11/2026 erano 300, 600 e 900). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (50, 100 e 150 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
+          "dal": "2026-12-03 01:08"
         }
       ],
       "esenzioni": [
@@ -1607,9 +1647,9 @@
     {
       "id": "pricing.worker-negozi",
       "nome": "Prezzo del Worker per i negozi",
-      "valore": "Il Worker (social, recensioni, richiami, report) è compreso nei tre abbonamenti di MyCity (Base 300, Business 600, Premium 900 euro al mese), in misura crescente: vedi pricing.abbonamento (27/11/2026). Sostituisce «incluso nel canone della sola vetrina da 50 euro al mese fino a circa 50-100 negozi, poi altri 50 euro» dell'11/8 e del 24/11. Quanto Worker entra in ogni fascia: proposta dell'AD, da confermare con Nicola.",
-      "fonte": "Nicola, chat all'AD session_01R8112N4XVyUmvkBap6F8ru, 27/11/2026 verso le 17:45: «Annotalo questo anche per MyCity. MyCity offre questi abbonamenti €300, €600 e €900» (conseguenza: il Worker stava nel canone di MyCity, che ora sono i tre abbonamenti)",
-      "aggiornato": "2026-11-27 17:29",
+      "valore": "Il Worker (social, recensioni, richiami, report) è compreso nei tre abbonamenti di MyCity (Base 100, Business 200, Premium 300 euro al mese dal 02/12/2026), in misura crescente: vedi pricing.abbonamento. Sostituisce «incluso nel canone della sola vetrina da 50 euro al mese fino a circa 50-100 negozi, poi altri 50 euro» dell'11/8 e del 24/11. Quanto Worker entra in ogni fascia: proposta dell'AD, da confermare con Nicola.",
+      "fonte": "Nicola, chat all'AD session_01R8112KzvPvX1HTrQo1AGwZ, 02/12/2026 verso le 00:02: «Metti i prezzi dei abbonamenti a 100, 200 e 300€»",
+      "aggiornato": "2026-12-02 00:27",
       "storia": [
         {
           "valore": "Vetrina 99€/mese · Autopilot 299€/mese · Direttore Digitale 699-999€/mese (+ setup una tantum). Prodotto DIVERSO dall'abbonamento venditore marketplace (pricing.abbonamento = 50€/mese)",
@@ -1626,6 +1666,10 @@
         {
           "valore": "Il Worker è INCLUSO nell'abbonamento marketplace da 50 euro/mese fino a circa 50-100 negozi; oltre quella soglia diventa un servizio in più da altri 50 euro/mese (totale 100 euro/mese per negozio). Valore ripristinato il 2026-11-24: la riscrittura delle 02:15 legava il Worker ai tre abbonamenti, che invece sono di SDG (sdg.abbonamenti). Il prezzo di MyCity cambierà (pricing.abbonamento, APERTO).",
           "fino_a": "2026-11-27 17:29"
+        },
+        {
+          "valore": "Il Worker (social, recensioni, richiami, report) è compreso nei tre abbonamenti di MyCity (Base 300, Business 600, Premium 900 euro al mese), in misura crescente: vedi pricing.abbonamento (27/11/2026). Sostituisce «incluso nel canone della sola vetrina da 50 euro al mese fino a circa 50-100 negozi, poi altri 50 euro» dell'11/8 e del 24/11. Quanto Worker entra in ogni fascia: proposta dell'AD, da confermare con Nicola.",
+          "fino_a": "2026-12-02 00:27"
         }
       ],
       "caccia": [
@@ -1668,6 +1712,14 @@
         {
           "pattern": "Il Worker è INCLUSO nell'abbonamento marketplace da 50 euro/mese fino a circa 50-100 negozi; oltre quella soglia diventa un servizio in più da altri 50 euro/mese (totale 100 euro/mese per negozio). Valore ripristinato il 2026-11-24: la riscrittura delle 02:15 legava il Worker ai tre abbonamenti, che invece sono di SDG (sdg.abbonamenti). Il prezzo di MyCity cambierà (pricing.abbonamento, APERTO).",
           "dal": "2026-11-27 17:29"
+        },
+        {
+          "pattern": "(Base 300, Business 600, Premium 900 euro al mese)",
+          "dal": "2026-12-02 00:27"
+        },
+        {
+          "pattern": "Il Worker (social, recensioni, richiami, report) è compreso nei tre abbonamenti di MyCity (Base 300, Business 600, Premium 900 euro al mese), in misura crescente: vedi pricing.abbonamento (27/11/2026). Sostituisce «incluso nel canone della sola vetrina da 50 euro al mese fino a circa 50-100 negozi, poi altri 50 euro» dell'11/8 e del 24/11. Quanto Worker entra in ogni fascia: proposta dell'AD, da confermare con Nicola.",
+          "dal": "2026-12-02 00:27"
         }
       ],
       "esenzioni": []
@@ -1715,11 +1767,25 @@
     {
       "id": "prodotto.spente-al-lancio",
       "nome": "Funzioni spente al lancio",
-      "valore": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, prezzo barrato scritto a mano, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26.",
-      "fonte": "Nicola, chat 2026-10-26 ~08:55, «ok 209, parti» e risposte brevi",
-      "aggiornato": "2026-10-26 09:04",
-      "storia": [],
-      "caccia": [],
+      "valore": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26. Il prezzo barrato scritto a mano invece resta acceso (Nicola, 29/11/2026, confermato il 03/12/2026 alle 01:40).",
+      "fonte": "Nicola, 03/12/2026 01:40, risposta 9 alle domande della radiografia: «si» (il prezzo barrato resta acceso, come deciso il 29/11)",
+      "aggiornato": "2026-12-03 01:46",
+      "storia": [
+        {
+          "valore": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, prezzo barrato scritto a mano, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26.",
+          "fino_a": "2026-12-03 01:46"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "Traduci, prezzo barrato scritto a mano, caricamento da file",
+          "dal": "2026-12-03 01:46"
+        },
+        {
+          "pattern": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, prezzo barrato scritto a mano, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26.",
+          "dal": "2026-12-03 01:46"
+        }
+      ],
       "esenzioni": []
     },
     {
@@ -1792,9 +1858,9 @@
     {
       "id": "sdg.abbonamenti",
       "nome": "Abbonamenti di SDG Agenzia",
-      "valore": "Tre abbonamenti mensili ai servizi: Base 300 euro, Business 600 euro, Premium 900 euro (Nicola, 27/11/2026 verso le 17:10). Primo mese a metà prezzo: 150, 300 e 450 euro. SDG Agenzia non lavora solo coi negozi: lavora con tutte le attività locali che hanno bisogno di digitalizzarsi, e gestisce tutta la loro infrastruttura online, cioè tutto quello che riguarda l'online dell'attività (sito, social, scheda Google, foto e video, analisi, vetrina MyCity). Sono servizi di MyCity realizzati da SDG Agenzia, il partner di MyCity (Nicola, 24/11: «sono servizi che offre mycity, ma tramite SDG»). Ognuno comprende foto e video, social, sito web e scheda Google, in misura diversa (proposta dell'AD, da confermare). Oltre al canone resta il 10% sui prodotti venduti tramite MyCity, perché la consegna va pagata (Nicola, 26/11/2026 verso le 14:15; vedi pricing.commissione). Sui servizi prenotati e pagati dal sito è ancora aperto. Condizioni: nessun vincolo di durata, disdetta con 30 giorni di preavviso. Il titolare li vede coi prezzi nella proposta e li accetta dal link del preventivo; per ora li paga in contanti, di persona (sdg.pagamento, Nicola 26/11/2026 verso le 16:00): il pagamento con carta dentro il sito è spento finché la piattaforma dei pagamenti non è pronta. Primo cliente: Ora del Gusto (bar e pasticceria, Piacenza).",
-      "fonte": "Nicola, chat all'AD session_01R8112N4XVyUmvkBap6F8ru, 27/11/2026 verso le 17:10: «SDG non vende solo negozi, ma le attività locali che hanno bisogno di digitalizzare… si occupa di gestire tutta l'infrastruttura online… gli abbonamenti sono 300 euro, 600 euro e 900 euro»",
-      "aggiornato": "2026-11-27 17:21",
+      "valore": "Tre abbonamenti mensili ai servizi: Base 100 euro, Business 200 euro, Premium 300 euro (Nicola, 02/12/2026; dal 27/11 erano 300, 600 e 900). Primo mese a metà prezzo: 50, 100 e 150 euro. Gli abbonamenti già attivi tengono il canone con cui sono stati venduti finché Nicola non dice altro. SDG Agenzia non lavora solo coi negozi: lavora con tutte le attività locali che hanno bisogno di digitalizzarsi, e gestisce tutta la loro infrastruttura online, cioè tutto quello che riguarda l'online dell'attività (sito, social, scheda Google, foto e video, analisi, vetrina MyCity). Sono servizi di MyCity realizzati da SDG Agenzia, il partner di MyCity (Nicola, 24/11: «sono servizi che offre mycity, ma tramite SDG»). Ognuno comprende foto e video, social, sito web e scheda Google, in misura diversa (proposta dell'AD, da confermare). Oltre al canone resta il 10% sui prodotti venduti tramite MyCity, perché la consegna va pagata (Nicola, 26/11/2026 verso le 14:15; vedi pricing.commissione). Sui servizi prenotati e pagati dal sito è ancora aperto. Condizioni: nessun vincolo di durata, disdetta con 30 giorni di preavviso. Il titolare li vede coi prezzi nella proposta e li accetta dal link del preventivo; per ora li paga in contanti, di persona (sdg.pagamento, Nicola 26/11/2026 verso le 16:00): il pagamento con carta dentro il sito è spento finché la piattaforma dei pagamenti non è pronta. Primo cliente: Ora del Gusto (bar e pasticceria, Piacenza).",
+      "fonte": "Nicola, chat all'AD session_01R8112KzvPvX1HTrQo1AGwZ, 02/12/2026 verso le 00:02: «Metti i prezzi dei abbonamenti a 100, 200 e 300€»",
+      "aggiornato": "2026-12-02 00:27",
       "storia": [
         {
           "valore": "SDG Agenzia (l'agenzia di Nicola: web, marketing, foto e video) vende tre abbonamenti mensili: Base 300 euro, Business 500 euro, Premium 999 euro. Ognuno comprende tutti i servizi — foto e video, gestione dei social, sito web, scheda Google — in misura diversa (proposta dell'AD nel preventivo di Ora del Gusto, da confermare). Solo canone, nessuna percentuale. Condizioni scelte da Nicola il 24/11: nessun vincolo di durata, disdetta quando si vuole con 30 giorni di preavviso, primo mese a metà prezzo. Sono servizi di SDG, non di MyCity: dal 24/11 il menu «Servizi» è uscito dal marketplace. Primo cliente: Ora del Gusto (bar e pasticceria, Piacenza).",
@@ -1815,6 +1881,10 @@
         {
           "valore": "Tre abbonamenti mensili ai servizi: Base 300 euro, Business 500 euro, Premium 999 euro. Sono servizi di MyCity realizzati da SDG Agenzia, il partner di MyCity per foto, video, social e web (Nicola, 24/11: «sono servizi che offre mycity, ma tramite SDG»). Ognuno comprende foto e video, social, sito web e scheda Google, in misura diversa (proposta dell'AD, da confermare). Oltre al canone resta il 10% sui prodotti venduti tramite MyCity, perché la consegna va pagata (Nicola, 26/11/2026 verso le 14:15; vedi pricing.commissione). Sui servizi prenotati e pagati dal sito è ancora aperto. Condizioni: nessun vincolo di durata, disdetta con 30 giorni di preavviso, primo mese a metà prezzo. Il titolare li vede coi prezzi nella proposta e li accetta dal link del preventivo; per ora li paga in contanti, di persona (sdg.pagamento, Nicola 26/11/2026 verso le 16:00): il pagamento con carta dentro il sito è spento finché la piattaforma dei pagamenti non è pronta. Primo cliente: Ora del Gusto (bar e pasticceria, Piacenza).",
           "fino_a": "2026-11-27 17:21"
+        },
+        {
+          "valore": "Tre abbonamenti mensili ai servizi: Base 300 euro, Business 600 euro, Premium 900 euro (Nicola, 27/11/2026 verso le 17:10). Primo mese a metà prezzo: 150, 300 e 450 euro. SDG Agenzia non lavora solo coi negozi: lavora con tutte le attività locali che hanno bisogno di digitalizzarsi, e gestisce tutta la loro infrastruttura online, cioè tutto quello che riguarda l'online dell'attività (sito, social, scheda Google, foto e video, analisi, vetrina MyCity). Sono servizi di MyCity realizzati da SDG Agenzia, il partner di MyCity (Nicola, 24/11: «sono servizi che offre mycity, ma tramite SDG»). Ognuno comprende foto e video, social, sito web e scheda Google, in misura diversa (proposta dell'AD, da confermare). Oltre al canone resta il 10% sui prodotti venduti tramite MyCity, perché la consegna va pagata (Nicola, 26/11/2026 verso le 14:15; vedi pricing.commissione). Sui servizi prenotati e pagati dal sito è ancora aperto. Condizioni: nessun vincolo di durata, disdetta con 30 giorni di preavviso. Il titolare li vede coi prezzi nella proposta e li accetta dal link del preventivo; per ora li paga in contanti, di persona (sdg.pagamento, Nicola 26/11/2026 verso le 16:00): il pagamento con carta dentro il sito è spento finché la piattaforma dei pagamenti non è pronta. Primo cliente: Ora del Gusto (bar e pasticceria, Piacenza).",
+          "fino_a": "2026-12-02 00:27"
         }
       ],
       "caccia": [
@@ -1913,6 +1983,30 @@
         {
           "pattern": "Tre abbonamenti mensili ai servizi: Base 300 euro, Business 500 euro, Premium 999 euro. Sono servizi di MyCity realizzati da SDG Agenzia, il partner di MyCity per foto, video, social e web (Nicola, 24/11: «sono servizi che offre mycity, ma tramite SDG»). Ognuno comprende foto e video, social, sito web e scheda Google, in misura diversa (proposta dell'AD, da confermare). Oltre al canone resta il 10% sui prodotti venduti tramite MyCity, perché la consegna va pagata (Nicola, 26/11/2026 verso le 14:15; vedi pricing.commissione). Sui servizi prenotati e pagati dal sito è ancora aperto. Condizioni: nessun vincolo di durata, disdetta con 30 giorni di preavviso, primo mese a metà prezzo. Il titolare li vede coi prezzi nella proposta e li accetta dal link del preventivo; per ora li paga in contanti, di persona (sdg.pagamento, Nicola 26/11/2026 verso le 16:00): il pagamento con carta dentro il sito è spento finché la piattaforma dei pagamenti non è pronta. Primo cliente: Ora del Gusto (bar e pasticceria, Piacenza).",
           "dal": "2026-11-27 17:21"
+        },
+        {
+          "pattern": "Base 300 euro, Business 600 euro, Premium 900 euro",
+          "dal": "2026-12-02 00:27"
+        },
+        {
+          "pattern": "Base 300 €, Business 600 €, Premium 900 €",
+          "dal": "2026-12-02 00:27"
+        },
+        {
+          "pattern": "Base a 300 euro, Business a 600 euro e Premium a 900 euro",
+          "dal": "2026-12-02 00:27"
+        },
+        {
+          "pattern": "Primo mese a metà prezzo: 150, 300 e 450 euro",
+          "dal": "2026-12-02 00:27"
+        },
+        {
+          "pattern": "Abbonamenti a 300, 600 e 900 euro",
+          "dal": "2026-12-02 00:27"
+        },
+        {
+          "pattern": "Tre abbonamenti mensili ai servizi: Base 300 euro, Business 600 euro, Premium 900 euro (Nicola, 27/11/2026 verso le 17:10). Primo mese a metà prezzo: 150, 300 e 450 euro. SDG Agenzia non lavora solo coi negozi: lavora con tutte le attività locali che hanno bisogno di digitalizzarsi, e gestisce tutta la loro infrastruttura online, cioè tutto quello che riguarda l'online dell'attività (sito, social, scheda Google, foto e video, analisi, vetrina MyCity). Sono servizi di MyCity realizzati da SDG Agenzia, il partner di MyCity (Nicola, 24/11: «sono servizi che offre mycity, ma tramite SDG»). Ognuno comprende foto e video, social, sito web e scheda Google, in misura diversa (proposta dell'AD, da confermare). Oltre al canone resta il 10% sui prodotti venduti tramite MyCity, perché la consegna va pagata (Nicola, 26/11/2026 verso le 14:15; vedi pricing.commissione). Sui servizi prenotati e pagati dal sito è ancora aperto. Condizioni: nessun vincolo di durata, disdetta con 30 giorni di preavviso. Il titolare li vede coi prezzi nella proposta e li accetta dal link del preventivo; per ora li paga in contanti, di persona (sdg.pagamento, Nicola 26/11/2026 verso le 16:00): il pagamento con carta dentro il sito è spento finché la piattaforma dei pagamenti non è pronta. Primo cliente: Ora del Gusto (bar e pasticceria, Piacenza).",
+          "dal": "2026-12-02 00:27"
         }
       ],
       "esenzioni": [
@@ -2396,16 +2490,59 @@
     {
       "id": "pricing.mycity_gratuita",
       "nome": "MyCity gratuita: si guadagna solo sui servizi",
-      "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): l'agente sceglie «Solo MyCity» al posto di un abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%.",
-      "fonte": "Nicola, 2026-12-01 17:05 e 17:40, chat dell'AD",
-      "aggiornato": "2026-12-01 17:50",
+      "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): il venditore segna «Sì, su MyCity» e nessun abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%. Stare su MyCity e l'abbonamento ai servizi sono due scelte separate (Nicola, 02/12/2026: «uno non esclude l'altro»): chi vuole solo i servizi può non stare sul marketplace. Quello che il venditore ha scelto, il titolare dal link lo vede e non lo cambia; quello che il venditore ha lasciato vuoto, lo sceglie il titolare.",
+      "fonte": "Nicola, 2026-12-01 17:05 e 17:40, e 02/12/2026 in chat all'AD: «uno non esclude l'altro»; «il venditore non deve poter cambiare ciò che ha scelto il venditore, può solo vedere» (inteso: il titolare)",
+      "aggiornato": "2026-12-03 01:08",
       "storia": [
         {
           "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi.",
           "fonte": "Nicola, 2026-12-01 17:05, chat dell'AD",
           "aggiornato": "2026-12-01 17:06"
+        },
+        {
+          "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): l'agente sceglie «Solo MyCity» al posto di un abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%.",
+          "fino_a": "2026-12-03 01:08"
         }
       ],
+      "caccia": [
+        {
+          "pattern": "l'agente sceglie «Solo MyCity» al posto di un abbonamento",
+          "dal": "2026-12-03 01:08"
+        },
+        {
+          "pattern": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): l'agente sceglie «Solo MyCity» al posto di un abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%.",
+          "dal": "2026-12-03 01:08"
+        }
+      ],
+      "esenzioni": []
+    },
+    {
+      "id": "avvisi.canale-nicola",
+      "nome": "Dove arrivano a Nicola avvisi e approvazioni",
+      "valore": "Nicola non vuole più ricevere niente su Telegram: tutti gli avvisi, i briefing, le schede, le bozze e le approvazioni devono arrivargli sul sito (Nicola, 1/12/2026 21:40, parole sue: «mi dà fastidio dover aprire Telegram ed è un casino»). Il sito non è ancora scelto in modo definitivo: per ora sarà MyCity, su cui si lavora ancora per un po'. Non è ancora costruito: finché la pagina sul sito non c'è, i flussi n8n restano come sono. Ogni flusso o funzione NUOVA che deve avvisare Nicola si progetta per il sito, non per Telegram.",
+      "fonte": "Nicola in chat all'AD, 2026-12-01 21:40",
+      "aggiornato": "2026-12-01 21:41",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "social.ritmo",
+      "nome": "Il ritmo dei social di MyCity e SDG",
+      "valore": "I social di MyCity e di SDG (Nicola, 2/12/2026): ogni giorno, per ogni marchio, 2-3 storie e un contenuto nel feed (reel, carosello o post; i reel sono i preferiti), pubblicati su Instagram, Facebook e TikTok. Nessuna campagna a pagamento: solo crescita organica, il massimo della gente raggiunta a Piacenza. Le foto e i video si fanno con l'AI finché non ci sono quelli veri; buona parte dei contenuti deve avere una foto realistica di sfondo, con l'etichetta AI. Pubblicare resta una firma di Nicola.",
+      "fonte": "Nicola in chat il 2/12/2026, pomeriggio e sera",
+      "aggiornato": "2026-12-02 20:03",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "social.standard-premium",
+      "nome": "Lo standard Premium dei contenuti social",
+      "valore": "Il livello dei contenuti social fatti il 2/12/2026 per MyCity e SDG è lo standard della versione Premium (Nicola, 2/12/2026 verso le 22:10: «l'impegno che hai messo adesso dovrai tenerlo come standard, che sarà la versione premium»). Vuol dire: 1) la foto realistica di sfondo nella maggior parte dei contenuti (foto vere appena ci sono, altrimenti AI con la scritta e l'etichetta); 2) ogni settimana 2 reel eroe pensati per diventare virali, con gancio sotto 1,5 secondi, voce narrante in italiano, musica vera, sottotitoli parola per parola e finale che torna all'inizio, più video AI veri quando c'è il credito; 3) storie con la foto, le scene che spiegano disegnate (pagine vere del sito, prezzi, calendario); 4) un collaudo indipendente prima della consegna (marchio, onestà, zona sicura, gancio); 5) una pagina per guardare e approvare la settimana. Lo strumento è creativi/studio-social. Vale per i social di MyCity e di SDG e per i clienti col Premium; quanto ne prendono Base e Business lo decide Nicola.",
+      "fonte": "Nicola in chat il 2/12/2026 verso le 22:10",
+      "aggiornato": "2026-12-02 22:25",
+      "storia": [],
       "caccia": [],
       "esenzioni": []
     }

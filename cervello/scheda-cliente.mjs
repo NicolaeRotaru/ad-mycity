@@ -50,7 +50,7 @@ const REGISTRO = path.join(RADICE_REPO, CARTELLE_MEMORIA[0], '90-Memoria-AI', 'r
 // Le tre fasce come le scrive il sito (mycity, lib/agenzia/preventivo.ts → FASCE, 25/11/2026).
 export const FASCE = {
   base: {
-    nome: 'Base', centesimi: 30000, post: 8, video: 0,
+    nome: 'Base', centesimi: 10000, post: 8, video: 0,
     inPratica: { sito: 'Una pagina col vostro nome', piano: '8 contenuti al mese, senza video', foto: 'Una sessione all’avvio', analisi: 'Una, all’avvio' },
     perChi: 'Per essere online e vendere da subito, con un aiuto costante ma leggero.',
     servizi: [
@@ -62,7 +62,7 @@ export const FASCE = {
     ],
   },
   business: {
-    nome: 'Business', centesimi: 60000, post: 12, video: 2,
+    nome: 'Business', centesimi: 20000, post: 12, video: 2,
     inPratica: { sito: 'Più pagine col vostro nome', piano: '12 contenuti al mese, di cui 2 video brevi', foto: 'Una sessione di foto ogni tre mesi, più un video al mese', analisi: 'Una ogni mese' },
     perChi: 'Per crescere ogni settimana: più contenuti, più clienti che ti trovano.',
     servizi: [
@@ -74,7 +74,7 @@ export const FASCE = {
     ],
   },
   premium: {
-    nome: 'Premium', centesimi: 90000, post: 20, video: 4,
+    nome: 'Premium', centesimi: 30000, post: 20, video: 4,
     inPratica: { sito: 'Più pagine, aggiornato da noi ogni mese', piano: '20 contenuti al mese, 4 sono video, più le storie', foto: 'Foto e video ogni mese', analisi: 'Una ogni settimana, e un incontro al mese' },
     perChi: 'Il servizio completo: foto e video ogni mese, un referente tutto tuo.',
     servizi: [

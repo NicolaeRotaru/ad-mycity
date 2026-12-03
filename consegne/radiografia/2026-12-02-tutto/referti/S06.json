@@ -1,0 +1,1028 @@
+{
+  "sessione": "S06",
+  "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "aggiornato": "2026-12-03 01:16",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L07",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L08",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "app/api/orders/[id]/cancel/route.ts",
+      "app/api/cron/expire-checkouts/route.ts",
+      "app/api/cron/expire-stale-orders/route.ts",
+      "app/api/cron/veloce-non-confermata/route.ts",
+      "app/api/consegna/veloce/route.ts",
+      "app/api/consegna/veloce/negozi/route.ts",
+      "app/api/account/delete/route.ts",
+      "app/api/account/export/route.ts",
+      "app/api/account/cambia-password/route.ts",
+      "app/api/account/accetta-condizioni/route.ts",
+      "app/accetta-condizioni/page.tsx",
+      "app/api/catalogo/categorie/route.ts",
+      "app/api/catalogo/vetrina/route.ts",
+      "app/api/geocode/route.ts",
+      "app/api/marketplace/import-fetch/route.ts",
+      "app/admin/orders/[id]/page.tsx",
+      "app/admin/sos/lettura-degli-sos.ts",
+      "app/api/orders/cod/route.ts",
+      "app/api/products/[id]/external-refresh/route.ts",
+      "app/api/products/rehost-images/route.ts",
+      "app/api/profili-pubblici/route.ts",
+      "app/api/returns/chi-comanda-il-reso.ts",
+      "app/api/returns/create/route.ts",
+      "app/api/returns/ripensamento/route.ts",
+      "app/api/support/conversation/route.ts",
+      "app/auth/callback/route.ts",
+      "app/auth/recupero/route.ts",
+      "app/cart/layout.tsx",
+      "app/checkout/page.tsx",
+      "app/categorie/layout.tsx",
+      "app/categorie/page.tsx",
+      "app/category/[slug]/layout.tsx",
+      "app/category/error.tsx",
+      "app/checkout/error.tsx",
+      "app/checkout/layout.tsx",
+      "app/events/layout.tsx",
+      "app/favorites/layout.tsx",
+      "app/favorites/page.tsx",
+      "app/layout.tsx",
+      "app/lists/layout.tsx",
+      "app/loading.tsx",
+      "app/near/layout.tsx",
+      "lib/ordini/riepilogo-cassa.ts",
+      "lib/bozza-checkout.ts",
+      "lib/ordini/partenza.ts",
+      "lib/fasce-orarie.ts",
+      "app/near/page.tsx",
+      "app/not-found.tsx",
+      "app/notifications/layout.tsx",
+      "app/notifications/page.tsx",
+      "app/novita/layout.tsx",
+      "app/novita/page.tsx",
+      "app/orders/[id]/dispute/page.tsx",
+      "app/orders/[id]/error.tsx",
+      "app/orders/[id]/loading.tsx",
+      "app/orders/[id]/page.tsx",
+      "app/orders/[id]/return/page.tsx",
+      "app/orders/[id]/review/page.tsx",
+      "app/orders/[id]/stato-del-reso.ts",
+      "app/orders/layout.tsx",
+      "app/orders/page.tsx",
+      "app/page.tsx",
+      "app/piccoli-prezzi/page.tsx",
+      "app/piu-venduti/page.tsx",
+      "app/product/[id]/error.tsx",
+      "app/product/[id]/layout.tsx",
+      "app/product/[id]/loading.tsx",
+      "app/product/[id]/opengraph-image.tsx",
+      "lib/ordini/un-altro-reso.ts",
+      "lib/ordini/termine-del-recesso.ts",
+      "lib/ordini/riepilogo-ordine.ts",
+      "lib/ordini/fascia-leggibile.ts",
+      "lib/queries/negozio-dell-ordine.ts",
+      "lib/order-status.ts",
+      "lib/notifiche/indirizzo-per-chi-apre.ts",
+      "lib/storage/foto-del-reso.ts",
+      "app/profile/addresses/page.tsx",
+      "app/profile/gift-cards/page.tsx",
+      "app/profile/page.tsx",
+      "app/profile/layout.tsx",
+      "app/profile/returns/page.tsx",
+      "app/promozioni/page.tsx",
+      "app/promozioni/layout.tsx",
+      "app/regali/categorie-regalabili.ts",
+      "app/regali/page.tsx",
+      "app/regali/RegaliClient.tsx",
+      "app/reset-password/layout.tsx",
+      "app/robots.ts",
+      "app/search/layout.tsx",
+      "app/sell/iban.ts",
+      "app/product/error.tsx",
+      "app/shared-cart/page.tsx",
+      "components/CartCrossDeviceSync.tsx",
+      "app/sign-in/page.tsx",
+      "app/sign-up/azioni.ts",
+      "app/sitemap.ts",
+      "app/sito-del-dominio/[[...pagina]]/route.ts",
+      "app/sito/[indirizzo]/[[...pagina]]/route.ts",
+      "app/store/[id]/layout.tsx",
+      "app/store/[id]/page.tsx",
+      "app/store/[id]/[slug]/page.tsx",
+      "app/u/[handle]/handle.ts",
+      "app/u/[handle]/page.tsx",
+      "components/account/CambiaAccount.tsx",
+      "components/account/RicordaAccount.tsx",
+      "components/account/voci-account.ts",
+      "components/account/AccountShell.tsx",
+      "components/ActivePromoBadge.tsx",
+      "components/ActivityTracker.tsx",
+      "components/cart/CartUpsell.tsx",
+      "app/seller/earnings/commissione.ts",
+      "app/seller/products/import/csv.ts",
+      "app/seller/products/ai-batch/anteprima.ts",
+      "app/seller/dashboard/esito-stripe.ts",
+      "app/seller/customers/clienti.ts",
+      "app/seller/analytics/letture-dell-andamento.ts",
+      "app/seller/promote/data-campagna.ts",
+      "app/seller/promotions/stato-promo.ts",
+      "lib/auth/gettone-in-arrivo.ts",
+      "components/hooks/useGettoneInArrivo.ts",
+      "components/checkout/DeliverySlotPicker.tsx",
+      "components/checkout/OrderSummary.tsx",
+      "components/checkout/CouponInput.tsx",
+      "components/checkout/CartGroupsList.tsx",
+      "components/checkout/PaymentMethodSelector.tsx",
+      "components/checkout/ShippingAddressForm.tsx",
+      "components/checkout/StepIndicator.tsx",
+      "components/DeliveryMap.tsx",
+      "components/DeliveryMapLazy.tsx",
+      "components/DailyCheckIn.tsx",
+      "components/home/orari-di-oggi.ts",
+      "components/home/DropOfDay.tsx",
+      "components/home/PromoDeals.tsx",
+      "components/ContactSellerButton.tsx",
+      "components/ConfirmDialog.tsx",
+      "components/Honeypot.tsx",
+      "components/GoogleAnalytics.tsx",
+      "components/home/ShopOfMonthHero.tsx",
+      "components/hooks/useProfile.ts",
+      "components/hooks/useUtente.ts",
+      "components/hooks/useFavorites.ts",
+      "components/hooks/useFollowStore.ts",
+      "components/hooks/useServizi.ts",
+      "components/hooks/useNotificationsCount.ts",
+      "components/hooks/useMessagesUnread.ts",
+      "components/hooks/useShoppingMode.ts",
+      "components/hooks/useTemaNotturno.ts",
+      "components/OrderTimeline.tsx",
+      "components/ProductCard.tsx",
+      "components/ProductQA.tsx",
+      "components/PhotoReviewUpload.tsx",
+      "components/orders/ContactSheet.tsx",
+      "components/products/FrequentlyBoughtTogether.tsx",
+      "components/products/AttivaAbbonamento.tsx",
+      "components/products/ImportFromUrlBox.tsx",
+      "components/products/AllergensAccordion.tsx",
+      "components/products/SellerCard.tsx",
+      "components/products/VendutoDa.tsx",
+      "components/LiveActivityFeed.tsx",
+      "components/PublicProfileToggle.tsx",
+      "components/PromoTicker.tsx",
+      "components/QuandoSiVede.tsx",
+      "components/ProductViewTracker.tsx",
+      "components/NearbyStoresMap.tsx",
+      "components/LocationPill.tsx",
+      "components/NewsletterForm.tsx",
+      "components/PushNotificationOptIn.tsx",
+      "lib/stripe/webhook/carrello-scaduto.ts",
+      "lib/ordini/che-fine-ha-fatto-la-pagina-di-pagamento.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/admin/orders/page.tsx",
+        "righe": "60-200"
+      },
+      {
+        "file": "app/admin/disputes/page.tsx",
+        "righe": "60-200"
+      },
+      {
+        "file": "app/admin/disputes/page.tsx",
+        "righe": "395-478"
+      },
+      {
+        "file": "app/admin/delivery/page.tsx",
+        "righe": "1-150"
+      },
+      {
+        "file": "lib/ordini/scadenza-accettazione.ts",
+        "righe": "1-250"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "85-91"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "140-470"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "117-160"
+      },
+      {
+        "file": "lib/ordini/annullo-del-cliente.ts",
+        "righe": "1-21"
+      },
+      {
+        "file": "lib/stripe/webhook/rivendicazione-del-codice.ts",
+        "righe": "1-37"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "90-200"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "455-477"
+      },
+      {
+        "file": "lib/stripe/webhook/pagamento-senza-ordine.ts",
+        "righe": "77-132"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "1-40"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "245-300"
+      },
+      {
+        "file": "lib/ordini/riserve-abbandonate.ts",
+        "righe": "170-210"
+      },
+      {
+        "file": "lib/ordini/riserve-abbandonate.ts",
+        "righe": "270-300"
+      },
+      {
+        "file": "migrations/961_la_merce_riservata_resta_scritta_finche_l_ordine_non_la_prende.sql",
+        "righe": "30-170"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "670-730"
+      },
+      {
+        "file": "lib/auth/accettazione-testi.ts",
+        "righe": "142-179"
+      },
+      {
+        "file": "lib/legal/versione.ts",
+        "righe": "68-86"
+      },
+      {
+        "file": "lib/activity.ts",
+        "righe": "100-175"
+      },
+      {
+        "file": "lib/ordini/consegna-veloce.ts",
+        "righe": "74-114"
+      },
+      {
+        "file": "app/api/returns/[id]/avanza/route.ts",
+        "righe": "1-621"
+      },
+      {
+        "file": "app/api/returns/[id]/decide/route.ts",
+        "righe": "1-433"
+      },
+      {
+        "file": "app/auth/confirm/route.ts",
+        "righe": "1-211"
+      },
+      {
+        "file": "app/auth/verify-email/page.tsx",
+        "righe": "1-260"
+      },
+      {
+        "file": "app/carattere-del-marchio.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/rimborsi/regole-del-rimborso.ts",
+        "righe": "357-460"
+      },
+      {
+        "file": "lib/ordini/chiave-dopo-l-errore.ts",
+        "righe": "37-52"
+      },
+      {
+        "file": "lib/db/migrazione-124.ts",
+        "righe": "153-185"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "85-102"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "380-404"
+      },
+      {
+        "file": "lib/quando-arriva.ts",
+        "righe": "118-158"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "300-360"
+      },
+      {
+        "file": "lib/shopping-access.ts",
+        "righe": "66-103"
+      },
+      {
+        "file": "app/cart/page.tsx",
+        "righe": "1-700"
+      },
+      {
+        "file": "app/category/[slug]/page.tsx",
+        "righe": "1-266"
+      },
+      {
+        "file": "app/events/page.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "app/lists/page.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "app/lists/[id]/page.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "85-115"
+      },
+      {
+        "file": "lib/quando-arriva.ts",
+        "righe": "35-70"
+      },
+      {
+        "file": "lib/quando-arriva.ts",
+        "righe": "215-297"
+      },
+      {
+        "file": "lib/ordini/tentativo.ts",
+        "righe": "49-82"
+      },
+      {
+        "file": "lib/promotions.ts",
+        "righe": "22-62"
+      },
+      {
+        "file": "lib/queries/precarico.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "components/providers/QueryProvider.tsx",
+        "righe": "100-170"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "175-200"
+      },
+      {
+        "file": "migrations/036_curated_lists_and_indices.sql",
+        "righe": "1-70"
+      },
+      {
+        "file": "migrations/080_product_variants.sql",
+        "righe": "15-40"
+      },
+      {
+        "file": "app/api/disputes/route.ts",
+        "righe": "1-100"
+      },
+      {
+        "file": "app/api/returns/[id]/decide/route.ts",
+        "righe": "56-212"
+      },
+      {
+        "file": "lib/promotions.ts",
+        "righe": "22-80"
+      },
+      {
+        "file": "lib/queries/precarico.ts",
+        "righe": "30-40"
+      },
+      {
+        "file": "lib/queries/precarico.ts",
+        "righe": "86-125"
+      },
+      {
+        "file": "lib/riordino.ts",
+        "righe": "19-310"
+      },
+      {
+        "file": "lib/ordini/veloce-non-confermata.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/storage/foto-di-casa.ts",
+        "righe": "41-53"
+      },
+      {
+        "file": "lib/supabase/server.ts",
+        "righe": "13-53"
+      },
+      {
+        "file": "lib/tempo-piacenza.ts",
+        "righe": "20-77"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1-1060"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1380-1480"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1550-1640"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1715-1833"
+      },
+      {
+        "file": "app/profile/settings/page.tsx",
+        "righe": "1-560"
+      },
+      {
+        "file": "app/search/page.tsx",
+        "righe": "1-330"
+      },
+      {
+        "file": "app/search/page.tsx",
+        "righe": "560-640"
+      },
+      {
+        "file": "app/reset-password/page.tsx",
+        "righe": "1-260"
+      },
+      {
+        "file": "app/profile/loyalty/page.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "app/profile/referral/page.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "app/profile/referral/leaderboard/page.tsx",
+        "righe": "1-70"
+      },
+      {
+        "file": "app/profile/achievements/page.tsx",
+        "righe": "1-100"
+      },
+      {
+        "file": "lib/cart.ts",
+        "righe": "195-330"
+      },
+      {
+        "file": "lib/products/variants.ts",
+        "righe": "11-19"
+      },
+      {
+        "file": "lib/products/variants.ts",
+        "righe": "174-212"
+      },
+      {
+        "file": "lib/queries/griglia-prodotti.ts",
+        "righe": "425-470"
+      },
+      {
+        "file": "migrations/168_niente_regali_in_euro_e_punti_spenti.sql",
+        "righe": "1-124"
+      },
+      {
+        "file": "app/sign-up/page.tsx",
+        "righe": "1-300"
+      },
+      {
+        "file": "app/stores/page.tsx",
+        "righe": "1-300"
+      },
+      {
+        "file": "components/AddToListButton.tsx",
+        "righe": "1-140"
+      },
+      {
+        "file": "components/account/CampanellaConTendina.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "components/CategoryBar.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "app/shop-of-month/page.tsx",
+        "righe": "15-110"
+      },
+      {
+        "file": "app/store/[id]/opengraph-image.tsx",
+        "righe": "1-20"
+      },
+      {
+        "file": "lib/account/piu-account.ts",
+        "righe": "1-457"
+      },
+      {
+        "file": "lib/cart.ts",
+        "righe": "100-352"
+      },
+      {
+        "file": "components/Turnstile.tsx",
+        "righe": "60-160"
+      },
+      {
+        "file": "lib/supabase/lettura-per-metadati.ts",
+        "righe": "86-131"
+      },
+      {
+        "file": "lib/store-customization.ts",
+        "righe": "394-404"
+      },
+      {
+        "file": "lib/tempo-piacenza.ts",
+        "righe": "44-58"
+      },
+      {
+        "file": "lib/analytics/porta-di-ingresso.ts",
+        "righe": "58-69"
+      },
+      {
+        "file": "lib/auth/conferma-email.ts",
+        "righe": "86-93"
+      },
+      {
+        "file": "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql",
+        "righe": "1-135"
+      },
+      {
+        "file": "migrations/421_il_nome_scritto_alla_registrazione_resta_nel_profilo.sql",
+        "righe": "40-60"
+      },
+      {
+        "file": "components/home-sections/ReorderRail.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "components/cms/CmsBlockRenderer.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "components/home-sections/HomeSectionRenderer.tsx",
+        "righe": "380-420"
+      },
+      {
+        "file": "components/home/HeroStoreCard.tsx",
+        "righe": "60-190"
+      },
+      {
+        "file": "components/home/HomeEvents.tsx",
+        "righe": "20-60"
+      },
+      {
+        "file": "components/home/StoriesCarousel.tsx",
+        "righe": "120-175"
+      },
+      {
+        "file": "components/CategoryShowcase.tsx",
+        "righe": "180-260"
+      },
+      {
+        "file": "lib/quando-arriva.ts",
+        "righe": "1-311"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "380-425"
+      },
+      {
+        "file": "components/ProductGrid.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "components/ProductGrid.tsx",
+        "righe": "195-760"
+      },
+      {
+        "file": "components/Navbar.tsx",
+        "righe": "1-130"
+      },
+      {
+        "file": "components/Navbar.tsx",
+        "righe": "160-260"
+      },
+      {
+        "file": "components/MobileTabBar.tsx",
+        "righe": "1-130"
+      },
+      {
+        "file": "components/MobileAccountSheet.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "components/ImageUrlField.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "lib/cart.ts",
+        "righe": "180-260"
+      },
+      {
+        "file": "lib/push/dispositivo.ts",
+        "righe": "1-200"
+      },
+      {
+        "file": "lib/preferiti/tocco-del-cuore.ts",
+        "righe": "1-98"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "1-120"
+      },
+      {
+        "file": "lib/category-attributes.ts",
+        "righe": "25-110"
+      },
+      {
+        "file": "lib/category-attributes.ts",
+        "righe": "250-284"
+      },
+      {
+        "file": "lib/queries/fasce-prodotti.ts",
+        "righe": "269-295"
+      },
+      {
+        "file": "lib/queries/seller-public-profiles.ts",
+        "righe": "338-368"
+      },
+      {
+        "file": "lib/products/sdgSeller.ts",
+        "righe": "15-49"
+      },
+      {
+        "file": "lib/auth/uscita.ts",
+        "righe": "1-47"
+      },
+      {
+        "file": "components/providers/QueryProvider.tsx",
+        "righe": "136-192"
+      },
+      {
+        "file": "app/seller/orders/[id]/page.tsx",
+        "righe": "515-540"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1480-1500"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "1040-1291"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "600-700"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "826-880"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "78-92"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "60-300"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "440-477"
+      },
+      {
+        "file": "lib/ordini/valida-carrello.ts",
+        "righe": "103-200"
+      },
+      {
+        "file": "lib/ordini/riserve-abbandonate.ts",
+        "righe": "1-290"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "250-300"
+      },
+      {
+        "file": "lib/stripe/webhook/pagamento-senza-ordine.ts",
+        "righe": "280-310"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "lib/ordini/scadenza-accettazione.ts",
+        "comando": "[<scratchpad>/prove/L01/scadenza-dst.test.ts] npx vitest run --config <scratchpad>/vitest.s06.config.mjs <scratchpad>/prove/L01/scadenza-dst.test.ts",
+        "esito": "6 verdi: scadenza degli ordini mai accettati giusta ai cambi d'ora 25/10/2026 e 28/3/2027 e a mezzanotte di Roma, con e senza orari del negozio"
+      },
+      {
+        "file": "app/accetta-condizioni/page.tsx",
+        "comando": "[database locale mycity_s06_l01] psql -d mycity_s06_l01 -c \"select tablename, policyname, cmd from pg_policies where tablename in ('disputes','returns','rider_sos_events','consent_log','profiles')\"",
+        "esito": "chiavi e colonne lette dalle pagine admin esistono; consent_log_read_own evita il giro infinito cassa ↔ /accetta-condizioni"
+      },
+      {
+        "file": "lib/ordini/termine-del-recesso.ts",
+        "comando": "[<scratchpad>/prove/L02/date-del-lotto.test.ts] npx vitest run --config <scratchpad>/vitest.s06.config.mjs <scratchpad>/prove/L02/date-del-lotto.test.ts",
+        "esito": "5 verdi: fascia riportata dopo mezzanotte (25/10, capodanno, 29/3), giorno della fascia per il tetto dei giri, termine del recesso col passaggio all'ora solare"
+      },
+      {
+        "file": "app/api/returns/create/route.ts",
+        "comando": "[database locale mycity_s06_l02] psql -d mycity_s06_l02 -c \"select policyname, cmd, qual from pg_policies where tablename='returns'\" (più trigger, indici unici e CHECK di orders, order_items, cod_checkout_attempts)",
+        "esito": "returns in sola lettura per gli utenti; la funzione SQL della fascia conta il giorno nel fuso Europe/Rome come la regola JS"
+      },
+      {
+        "file": "lib/ordini/fascia-leggibile.ts",
+        "comando": "[<scratchpad>/prove/L03/mezzanotte-oggi.test.ts] npx vitest run --config <scratchpad>/vitest.s06.config.mjs <scratchpad>/prove/L03/mezzanotte-oggi.test.ts",
+        "esito": "3 verdi: «Oggi» di ieri inviato dopo mezzanotte rifiutato (409), «Domani» diventa «Oggi», cambio d'ora 25/10/2026 regge"
+      },
+      {
+        "file": "app/lists/[id]/page.tsx",
+        "comando": "[database locale mycity_s06_l03 (pg_policies)] psql -d mycity_s06_l03 -c \"select tablename, policyname, cmd, qual, with_check from pg_policies where tablename in ('pending_checkouts','user_addresses','event_rsvps','favorites','marketplace_events','product_variants','product_lists','product_list_items')\"",
+        "esito": "ognuno legge e scrive solo il suo; iscrizioni solo a eventi aperti"
+      },
+      {
+        "file": "lib/ordini/fascia-leggibile.ts",
+        "comando": "[<scratchpad>/prove/L04/fascia-al-cambio-ora.test.ts] TZ=UTC npx vitest run --config <scratchpad>/prove/L04/cfg/vitest.l04.config.mjs <scratchpad>/prove/L04/fascia-al-cambio-ora.test.ts",
+        "esito": "5 verdi: fascia e termine del recesso giusti a mezzanotte, 25/10, 29/3 e 31/12"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "comando": "[<scratchpad>/prove/L04/pagina-ordine-tutti-gli-stati.test.ts] npx vitest run --config <scratchpad>/prove/L04/cfg/vitest.l04.config.mjs <scratchpad>/prove/L04/pagina-ordine-tutti-gli-stati.test.ts",
+        "esito": "16 verdi: la pagina vera si monta negli 8 stati, a domicilio e col ritiro; sui contanti l'importo è al netto del credito"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "comando": "[<scratchpad>/prove/L04/reso-del-secondo-articolo.test.ts] npx vitest run --config <scratchpad>/prove/L04/cfg/vitest.l04.config.mjs <scratchpad>/prove/L04/reso-del-secondo-articolo.test.ts",
+        "esito": "rosso su un caso minore (non scritto, regola dei minori): dopo il rimborso di un articolo la pagina toglie «Richiedi reso» anche agli altri"
+      },
+      {
+        "file": "app/orders/[id]/review/page.tsx",
+        "comando": "[database locale mycity_s06_l04] psql: pg_policies, pg_constraint, pg_index e permessi di store_reviews, rider_reviews, notifications, order_delivery_codes, returns, disputes, orders, order_items",
+        "esito": "nessuna falla: recensione unica per ordine, notifiche solo is_read, codice di consegna a cliente e admin, un solo reso e reclamo aperto per ordine, 8 stati ammessi"
+      },
+      {
+        "file": "app/profile/addresses/page.tsx",
+        "comando": "[<scratchpad>/prove/L05/scritture-cliente.sql] psql -X -d mycity_s06_l05 -f <scratchpad>/prove/L05/scritture-cliente.sql",
+        "esito": "verde: il cliente salva profilo, notifiche, indirizzi e una recensione con foto; la seconda recensione urta il vincolo 23505 gestito dalla pagina; tutto con ROLLBACK"
+      },
+      {
+        "file": "app/profile/returns/page.tsx",
+        "comando": "[database locale mycity_s06_l05] psql: regole RLS di reviews, returns, gift_cards, user_addresses, order_items, orders e permessi per colonna di anon e authenticated",
+        "esito": "le letture delle pagine del lotto hanno i permessi necessari; la classifica degli inviti mostra solo il nome a chi ha l'accesso"
+      },
+      {
+        "file": "app/seller/promotions/stato-promo.ts",
+        "comando": "[<scratchpad>/prove/L06/controlli-verdi.test.ts] npx vitest run --config <scratchpad>/vitest.s06.config.mjs <scratchpad>/prove/L06/controlli-verdi.test.ts",
+        "esito": "10 verdi (controlli di copertura): promo «fino al» a mezzanotte e nei cambi d'ora 2026, mese del voto alle 00:30 dell'1/12, handle e jolly della ricerca, CSV con prezzi italiani e punto e virgola, promo scaduta, data campagna nel fuso di Roma, fusione del carrello fra due dispositivi"
+      },
+      {
+        "file": "components/account/CampanellaConTendina.tsx",
+        "comando": "[database locale mycity_s06_l06] psql -d mycity_s06_l06 -c '\\d public.notifications' ; '\\d public.shop_of_month_votes'",
+        "esito": "category NOT NULL default 'order'; voti con vincolo unico (voter_id, month)"
+      },
+      {
+        "file": "components/checkout/DeliverySlotPicker.tsx",
+        "comando": "[<scratchpad>/prove/L07/selettore-mezzanotte-e-ventuno.test.ts] npx vitest run --config <scratchpad>/vitest.s06.config.mjs <scratchpad>/prove/L07/selettore-mezzanotte-e-ventuno.test.ts",
+        "esito": "3 verdi: mezzanotte, 21:00 con domenica chiusa, notte del cambio d'ora 25/10/2026 senza fasce finte"
+      },
+      {
+        "file": "components/home/PromoDeals.tsx",
+        "comando": "[database locale mycity_s06_l07] psql -d mycity_s06_l07 -c \"select pg_get_functiondef('public.active_promo_products'::regproc)\"",
+        "esito": "le promozioni filtrano per stato attivo e date rispetto a now()"
+      },
+      {
+        "file": "components/ProductQA.tsx",
+        "comando": "[database locale mycity_s06_l08] psql -d mycity_s06_l08 -c \"select policyname, cmd, roles, qual, with_check from pg_policies where tablename in ('product_questions','push_subscriptions')\"",
+        "esito": "il negozio cambia solo la risposta (trigger domanda_non_si_riscrive); push_own_rw solo la propria riga"
+      },
+      {
+        "file": "components/LiveActivityFeed.tsx",
+        "comando": "[database locale mycity_s06_l08] psql -d mycity_s06_l08 -c \"select pg_get_viewdef('public.live_activity_public'::regclass, true)\" -c \"select pg_get_viewdef('public.nomi_pubblici'::regclass, true)\"",
+        "esito": "nessuna fuga di dati: città fissa, ora arrotondata, solo nome di battesimo per chi ha un account"
+      },
+      {
+        "file": "components/hooks/useNotificationsCount.ts",
+        "comando": "[database locale mycity_s06_l08] psql -d mycity_s06_l08 -c '\\d notifications'",
+        "esito": "category NOT NULL default 'order'"
+      },
+      {
+        "file": "migrations/161_quello_che_il_ripasso_del_9_settembre_aveva_riportato_indietro.sql",
+        "comando": "[<scratchpad>/prove/capo/concorrenza.sh] psql -d mycity_s06_capo -f <scratchpad>/prove/capo/seme.sql && <scratchpad>/prove/capo/concorrenza.sh",
+        "esito": "exit 0: reserve_stock(jsonb) regge a partenza simultanea e con incrocio forzato da lock — carta+carta, contanti+contanti, carta+contanti, stessa taglia: 1 pezzo preso, 1 rifiuto OUT_OF_STOCK (409), mai scorta negativa"
+      },
+      {
+        "file": "migrations/961_la_merce_riservata_resta_scritta_finche_l_ordine_non_la_prende.sql",
+        "comando": "[<scratchpad>/prove/capo/concorrenza.sh] <scratchpad>/prove/capo/concorrenza.sh",
+        "esito": "exit 0: il perdente in contanti non lascia riserve né ordini"
+      },
+      {
+        "file": "migrations/215_minori_s04_database.sql",
+        "comando": "[<scratchpad>/prove/capo/concorrenza.sh] <scratchpad>/prove/capo/concorrenza.sh",
+        "esito": "verde: taglie M e L comprate insieme lasciano la scorta del prodotto uguale alla somma delle varianti"
+      },
+      {
+        "file": "app/api/cron/expire-checkouts/route.ts",
+        "comando": "[<scratchpad>/prove/capo/scadenza-contro-pagamento.sh] <scratchpad>/prove/capo/scadenza-contro-pagamento.sh",
+        "esito": "d1 verde (riserva scaduta contro secondo acquisto); d2 ROSSO: 2 ordini su 1 pezzo (S06-001)"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "comando": "[<scratchpad>/prove/capo/scadenza-contro-pagamento.sh] <scratchpad>/prove/capo/scadenza-contro-pagamento.sh",
+        "esito": "exit 1: il COMPLETED senza condizione copre l'EXPIRED del giro (S06-001)"
+      },
+      {
+        "file": "migrations/080_product_variants.sql",
+        "comando": "[<scratchpad>/prove/capo/stallo.sh] <scratchpad>/prove/capo/stallo.sh",
+        "esito": "un minore non scritto (regola dei minori): due carrelli con gli stessi articoli in ordine opposto vanno in stallo, uno legge «non più disponibili», scorte coerenti"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "lib/ordini/annulla.ts, veloce-non-confermata.ts, consegna-veloce.ts, lib/stripe/payout.ts refundOrder per intero",
+        "perche": "di altri lotti (S06b, S02): aperte solo dove serviva a capire la rotta"
+      },
+      {
+        "cosa": "orario, autorizzazione, doppio giro e fallimento dei lavori a orario",
+        "perche": "li guarda S08"
+      },
+      {
+        "cosa": "le impostazioni di accesso di Supabase in produzione (cambio password)",
+        "perche": "non sono nel codice e il servizio vero è vietato"
+      },
+      {
+        "cosa": "lib/stripe/payout.ts e refundOrder dentro le rotte dei resi",
+        "perche": "fuori lotto: lette solo le firme"
+      },
+      {
+        "cosa": "pagine nel browser (verify-email, cassa)",
+        "perche": "lette nel codice, non aperte"
+      },
+      {
+        "cosa": "una prova a schermo della cassa con un browser",
+        "perche": "le decisioni dei soldi le prendono le rotte, che ricalcolano tutto dal database; il browser si usa solo se indispensabile"
+      },
+      {
+        "cosa": "i componenti importati dalle pagine (ProductGrid, StoreListRow, HomeSectionRenderer, AccountShell, ContactSheet, DeliveryMap) e la logica dei filtri «sotto i 10 €» e «novità»",
+        "perche": "file di altri lotti"
+      },
+      {
+        "cosa": "le rotte api/returns/[id]/avanza e api/returns/ripensamento",
+        "perche": "guardato solo come le chiamano le pagine del lotto"
+      },
+      {
+        "cosa": "cambio password e cambio email dal browser con sessione aperta (supabase.auth.updateUser)",
+        "perche": "dipende dalla configurazione vera di Supabase Auth, che in locale non c'è e il servizio vero è vietato"
+      },
+      {
+        "cosa": "filtro «aperti adesso» della ricerca",
+        "perche": "la logica sta in lib/store-hours.ts e components/ProductGrid.tsx, di altri lotti"
+      },
+      {
+        "cosa": "app/product/[id]/page.tsx righe 1060-1380 e 1480-1550",
+        "perche": "scorse con grep: solo presentazione"
+      },
+      {
+        "cosa": "app/sito/[indirizzo] e app/sito-del-dominio oltre alla rotta (lib/agenzia/sito-finito/*)",
+        "perche": "siti dei clienti dell'agenzia, non il viaggio del cliente del marketplace"
+      },
+      {
+        "cosa": "CategoryBar (seconda metà), BuyerOnboardingTour, AIDescriptionButton, InterruttoreNotturno, AccountSidebar, seller/help/domande.ts, layout, error e loading di shop-of-month, sign-in, sign-up, stores, store",
+        "perche": "solo interfaccia, testi o metadati, senza logica su ordini, soldi o dati di altri"
+      },
+      {
+        "cosa": "app/stores/page.tsx 300-433 e app/sign-up/page.tsx 300-458",
+        "perche": "solo il disegno della pagina; controllati con grep returnTo e Turnstile"
+      },
+      {
+        "cosa": "components/checkout/ScheletroCassa.tsx, components/checkout/StepCard.tsx",
+        "perche": "solo scheletro e cornice grafica, nessuna logica"
+      },
+      {
+        "cosa": "CookieBanner, Footer, EmptyState, ConfettiBurst, CollectionHeader",
+        "perche": "presentazione pura, fuori dal percorso d'acquisto"
+      },
+      {
+        "cosa": "HomeSectionRenderer oltre 380-420, ChipDelleCategorie, carattere-del-titolo",
+        "perche": "vetrina della home, controllate solo le rotte"
+      },
+      {
+        "cosa": "HowItWorks, HomeCtaLink, MaybeSection, ExperimentExposure, TrendingNow, CmsPageView",
+        "perche": "presentazione o statistiche, nessun effetto su ordini e soldi"
+      },
+      {
+        "cosa": "components/PWAInstallBanner.tsx e components/NearbyStoresMapLazy.tsx",
+        "perche": "invito all'installazione e caricamento pigro: niente soldi, ordini o dati"
+      },
+      {
+        "cosa": "components/Navbar.tsx righe 260-675 nel dettaglio",
+        "perche": "menu e stili; letta la logica di uscita, notifiche e conteggi"
+      },
+      {
+        "cosa": "lib/queries/griglia-prodotti.ts e lib/paginazione.ts",
+        "perche": "fuori lotto"
+      },
+      {
+        "cosa": "il percorso vero via PostgREST/supabase-js e la pagina di Stripe nella prova dell'ultimo pezzo",
+        "perche": "niente PostgREST né Stripe in locale: le scritture delle rotte sono riprodotte in psql nello stesso ordine, con le funzioni SQL vere"
+      },
+      {
+        "cosa": "pagamento in corso (3DS) mentre lo stesso cliente apre una seconda cassa",
+        "perche": "dipende da come Stripe risponde alla scadenza di una sessione con pagamento in corso: non si prova senza Stripe"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S06-001",
+      "trovato_da": "capo",
+      "dimensione": "qa-flussi",
+      "titolo": "Se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte",
+      "severita": "grave",
+      "file": "lib/stripe/webhook/ordini.ts:99-120 · lib/stripe/webhook/ordini.ts:250-296 · lib/stripe/webhook/ordini.ts:461-471 · app/api/cron/expire-checkouts/route.ts:74-101 · app/api/cron/expire-checkouts/route.ts:236-269",
+      "descrizione": "Il webhook handleCheckoutCompleted legge lo stato del carrello una sola volta (righe 99-120, trova PENDING). Poi chiede la carta a Stripe (145) e fa i controlli. Crea l'ordine (252) e gli articoli (293) senza rileggere lo stato. Alla fine scrive COMPLETED senza nessuna condizione (461-471: dopo R81 COMPLETED si scrive per ultimo). Il giro expire-checkouts intanto prende i carrelli PENDING scaduti (74-79). Controlla se ci sono ordini con quella sessione (96-101) e non ne trova, perché il webhook non li ha ancora scritti. Rivendica PENDING→EXPIRED (236-241) e chiama restore_stock (264-269). Nessuno dei due blocca l'altro sulla riga del carrello. Il pezzo torna sullo scaffale mentre il suo ordine pagato nasce. Poi COMPLETED copre EXPIRED, così il carrello e la scorta sembrano normali e non parte nessun avviso. La rivendicazione condizionata del giro (già riparata) regge contro il webhook di scadenza. Non regge contro il webhook di pagamento: quello non prende mai il carrello.",
+      "impatto": "Martedì 9/12: un cliente apre il pagamento con carta alle 16:00 per l'ultima torta da 20 € di Pane Quotidiano. Paga alle 17:59:58, la pagina di Stripe scade alle 18:00:00. Il webhook è dentro la chiamata a Stripe quando alle 18:00 parte il giro: il giro rimette la torta a 1 e l'ordine pagato nasce lo stesso. Alle 18:01 un secondo cliente compra la stessa torta in contanti. Risultato: due ordini (uno già pagato 20 €) per una torta sola. Carrello COMPLETED, scaffale 0, nessun allarme. Lo scopre il negoziante quando non trova il secondo pezzo, e deve annullare e rimborsare a mano. Probabilità bassa: serve un pagamento negli ultimi secondi delle 2 ore (o una riconsegna di Stripe) proprio mentre passa il giro, che gira ogni 30 minuti. Il danno però è pieno e silenzioso.",
+      "fix": "Il webhook deve prendere il carrello prima di creare gli ordini, con una scrittura condizionata. Per esempio update pending_checkouts set preso_dal_webhook_at=now() where id=… and status='PENDING' returning id; se non torna niente, rilegge lo stato e va nel ramo EXPIRED/CANCELED (rimborso). Il giro, liberaRiserveAbbandonate e le altre rivendicazioni aggiungono .is('preso_dal_webhook_at', null). I presi da più di X minuti vanno trattati come i pagati a metà (avviso). Come rete in più: il COMPLETED finale con .eq('status','PENDING'); se non passa, avviso agli amministratori «ordine nato su un carrello già rimesso a scaffale: controlla la giacenza». In alternativa, una funzione SQL unica che crea gli ordini con SELECT … FOR UPDATE sul carrello e status='PENDING'.",
+      "causa_radice": "Il carrello ha due padroni che scrivono senza mettersi in fila. Il giro e il webhook di scadenza si rivendicano la riga, il webhook di pagamento no: legge, lavora per secondi (chiamate a Stripe) e chiude con una scrittura senza condizione. È la parte rimasta aperta del difetto chiuso «il giro che scade i carrelli può rimettere in vendita merce già venduta». Lì si è riparato il lato del giro. Spostare COMPLETED in fondo (R81) ha allargato la finestra del lato webhook.",
+      "prova": "S=/tmp/claude-0/-home-user-ad-mycity/1743368f-9c13-5cd8-b58e-bb05de144512/scratchpad; $S/pesante.sh createdb -T mycity_s06_base mycity_s06_capo 2>/dev/null; $S/pesante.sh psql -X -v ON_ERROR_STOP=1 -d mycity_s06_capo -f $S/prove/capo/seme.sql && $S/pesante.sh $S/prove/capo/scadenza-contro-pagamento.sh; echo exit=$?",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit=1, riprodotto due volte. d1 (giro contro secondo acquisto a +0/+0,05/+0,3 s) VERDE: un solo pezzo esce, a +0 il secondo cliente è rifiutato pulito. d2 ROSSO: 'ordini=2 carrello_pending=0 scaffale=0 stato_carrello=COMPLETED · GIRO:SCADUTO_E_RIMESSO_A_SCAFFALE WEBHOOK:STATO=PENDING WEBHOOK:ORDINE_PAGATO_CREATO CLIENTE2:ORDINE_CREATO · 2 ordini su 1 pezzo'. Tre sessioni psql in parallelo, con le stesse scritture nello stesso ordine del webhook, del giro e della cassa in contanti, e con le funzioni SQL vere (restore_stock, reserve_stock con riserva, chiudi_riserva_contanti). Rosso perché né le funzioni né le scritture mettono in fila i due attori sul carrello.",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova su un database suo, rossa come scritta (2 ordini su 1 pezzo); nessuna difesa nel codice o nel database; grave al limite basso (raro, danno pieno e silenzioso); non riparato su main",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "scartati": [],
+  "regressioni": [],
+  "ricontrolli": [],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 10,
+    "permesso_regista": null,
+    "usd": 39.18,
+    "usd_perche": null,
+    "token_sessione": {
+      "entrata_totale": 13244916,
+      "uscita": 56576,
+      "con_letture_cache": 13301492,
+      "senza_letture_cache": 267390
+    },
+    "token_subagenti": {
+      "entrata_totale": 94834716,
+      "uscita": 399963,
+      "con_letture_cache": 95234679,
+      "senza_letture_cache": 2216299
+    },
+    "nota": "10 subagenti su un tetto di 12: 8 cercatori di lotto, 1 cercatore del capo (due clienti sull'ultimo pezzo, in parallelo vero sul Postgres locale), 1 verificatore. usd = usage.cost_usd di get_session alle 2026-12-03 01:16, prima del push finale."
+  }
+}

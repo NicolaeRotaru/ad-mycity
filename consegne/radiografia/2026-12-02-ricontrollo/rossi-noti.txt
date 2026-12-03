@@ -1,0 +1,9 @@
+# segnali già guardati dalla regista
+ramo S01 ccr-318f2b74-kzl42w-s01
+ramo S01b ccr-318f2b74-kzl42w-s01b
+ramo S01c ccr-318f2b74-kzl42w-s01c
+finita S01c
+finita S01b
+spesa oltre il 70% del preventivo atteso
+finita S01
+spesa oltre il 100% del preventivo atteso

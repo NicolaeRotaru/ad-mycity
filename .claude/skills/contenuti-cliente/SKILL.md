@@ -29,3 +29,11 @@ Leggila prima di cominciare: è scritta dal Tropico del 26-27/11, la prima volta
 - **Esce solo quello che Nicola approva** su Telegram. La sessione non pubblica e non cambia lo stato delle righe.
 - Prima di occupare orari nel Calendario, si avvisa la sessione che pubblica i contenuti di quel cliente, se c'è.
 - Una domanda a Nicola solo se manca un fatto: un orario, un giorno di chiusura, un nome.
+
+## Lo standard Premium (Nicola, 2/12/2026 verso le 22:10)
+«L'impegno che hai messo adesso dovrai tenerlo come standard, che sarà la versione premium.» Per un cliente Premium, e per
+MyCity e SDG, la ricetta intera sta nella skill **`contenuti-premium`**: comandi in ordine, costi per pezzo, trappole già pagate,
+quando fermarsi. Qui resta solo il confine: questa skill porta i colori del cliente e la consegna nel Calendario di n8n;
+il livello Premium (foto realistiche in almeno metà dei pezzi, 2 reel eroe con voce a settimana, collaudo indipendente) lo
+misura `creativi/studio-social/controlla-premium.mjs`, che diventa rosso se lo standard non c'è.
+Quanto ne prendono Base e Business lo decide Nicola: finché non lo dice, non si promette ai clienti Base e Business.

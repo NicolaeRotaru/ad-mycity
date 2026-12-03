@@ -1,8 +1,38 @@
 ---
 tipo: stato
-aggiornato: 2026-11-29 20:45
+aggiornato: 2026-12-02 21:06
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🩻 **2026-12-02 23:03 — Il ricontrollo del 2/12 ha chiuso 17 difetti del sito: le voci aperte passano da 304 a 287.**
+>
+> Tre sessioni hanno riletto 175 difetti aperti al commit bcd636b del sito. I gravi aperti scendono da 40 a 37, i minori da 260 a 246, i bloccanti restano 4. Nessun difetto nuovo. Costo circa 75 $ contro 43 $ attesi, circa 4,40 $ per chiuso. Bonifico e posizione del negozio sono chiusi nel codice, ma in produzione valgono solo con le migrazioni 916 e 999q. Fra le aperte ci sono 29 falle da nascondere o no: lo decide Nicola, voce per voce. Referto: `consegne/audit/2026-12-02-radiografia.md`.
+
+> ✅ **2026-12-02 21:06 — Stasera sono entrate tre richieste del sito. Due di queste aspettano una mossa di Nicola per valere del tutto.**
+>
+> Nicola ha scritto «continua a fare il tuo lavoro». Prima le tre richieste sono state provate insieme: 16.941 prove passate su 16.941.
+> - **I quattro difetti del telefono.** L'accesso al primo tocco, la pagina che scorre, le archiviate a parte, le scritte che si leggono di notte. Manca la chiave anti-robot vera di Cloudflare (carta #284).
+> - **Il titolare entrato dal link** vede cosa manca per essere approvato, e lo scrive in «Dati del negozio». Restano tre scelte nella carta #281.
+> - **L'email del nuovo ordine** va in coda se la posta è spenta. La coda si svuota quando i lavori automatici si riaccendono.
+>
+> La memoria di oggi era sparsa in cinque richieste: entra tutta con una.
+
+> ✅ **2026-12-02 14:45 — Dal 1/12 al 2/12 sono entrate dodici richieste, quasi tutte di memoria. I numeri chiave più sotto sono ancora quelli dell'ultima misura.**
+>
+> Questa sessione non ha letto il database: non ho numeri nuovi da scrivere. Qui sotto c'è cosa è entrato, in ordine di tempo.
+> - **1/12 pomeriggio.** La finestra «Cambia account» del menu, la striscia nel carrello, la cuffietta tolta dal sito, la pagina dell'agente.
+> - **1/12 sera.** La mappa dei clienti per i venditori: il flusso è ripubblicato, manca la chiave su Vercel. Poi «Chiusa per sempre» e «Analizza».
+> - **1/12 21:40.** La mappa di dove sono le analisi di mercato e di cosa è già un flusso n8n. La memoria di mercato è ferma al 16/11.
+> - **1/12 22:05.** Nicola non vuole più niente su Telegram: tutti gli avvisi andranno sul sito, per ora MyCity.
+> - **2/12 00:44.** Le 15 migrazioni sono nel database e «Archivia» funziona.
+> - **2/12 14:28.** Il programma dei fatti mette un fatto nuovo in fondo e non rimescola più il registro.
+> - **2/12 14:29.** «Agente» è nel menu principale del sito.
+>
+> Aspettano Nicola i quattro controlli di n8n spenti dal 25/11: serve la sua chiave di n8n, oppure li accende lui. Il resto è nella pagina del lavoro aperto.
+
+> 💶 **2026-12-02 00:35 — I tre abbonamenti costano 100, 200 e 300 euro al mese. Il cambio è pronto, si accende quando unisci.**
+>
+> Nicola ha scritto «Metti i prezzi dei abbonamenti a 100, 200 e 300€». Prima erano 300, 600 e 900. Il primo mese resta a metà: 50, 100 e 150 euro. Il registro dei fatti dice già i prezzi nuovi. Sito MyCity, sito SDG e flussi n8n aspettano l'unione (card #279). Oggi pagano il Business tre attività vere: una a 500 euro e due a 600. Se scendono a 200 lo decide Nicola (card #280), e va deciso prima di unire: due di loro non hanno ancora firmato dal link, che dopo l'unione direbbe 200 euro.
 
 > ✅ **2026-11-29 20:45 — Stasera sono entrate le tre richieste del sito e quella dei flussi. Due di queste aspettano Nicola per accendersi.**
 >
