@@ -11748,6 +11748,15 @@
    "sostituisci": "        if (false) daRiservare.push({ chiave: k.chiave, sessione: nome });"
   },
   {
+   "lotto": null,
+   "difetto": "radiografia-in-sessioni",
+   "file": "cervello/radiografia-sessioni.mjs",
+   "test": "cervello/test/radiografia-sessioni.test.mjs",
+   "nome": "strada A (3/12): un «ancora vero» visto sul codice di prima riapre la voce che chi ripara ha chiuso",
+   "cerca": "        conti.note_su_chiuse++;",
+   "sostituisci": "        conti.note_su_chiuse++; if (k.esito === \"ancora_vero\") v.stato = \"aperto\";"
+  },
+  {
    "difetto": "ci-tre-minuti · fette",
    "nome": "la ricucitura a schermo torna a uscire 0 con una fetta mancante",
    "file": "cervello/test-cervello.mjs",
