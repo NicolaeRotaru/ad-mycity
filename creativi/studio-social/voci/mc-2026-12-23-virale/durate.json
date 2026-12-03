@@ -1,0 +1,23 @@
+{
+ "modello": "hexgrad/Kokoro-82M (vast.ai), voce if_sara",
+ "durate": [
+  3.5,
+  2.534,
+  2.142,
+  2.952,
+  3.03,
+  3.422,
+  3.082,
+  3.396
+ ],
+ "testi": [
+  "Alza il volume. Il numero uno si sente all'alba.",
+  "Cinque: la carta del pacchetto.",
+  "Quattro: la campanella.",
+  "Tre: il coltello nel pane che scrocchia.",
+  "Due: il brodo che sobbolle dalla mattina.",
+  "Uno: la saracinesca che si alza alla Vigilia.",
+  "È il suono di chi fa il turno anche oggi.",
+  "Qual è il tuo numero uno? Riascolta e scrivilo."
+ ]
+}
