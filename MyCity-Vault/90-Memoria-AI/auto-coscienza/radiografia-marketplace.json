@@ -107,10 +107,10 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 3649,
+    "findings": 3652,
     "bloccanti": 37,
     "gravi": 687,
-    "minori": 2925,
+    "minori": 2928,
     "agenti": null
   },
   "confronto_precedente": {
@@ -269,10 +269,10 @@
       "chiave": "architettura",
       "nome": "Architettura",
       "fonte": "marketplace",
-      "totale": 290,
+      "totale": 291,
       "bloccanti": 0,
       "gravi": 47,
-      "minori": 243
+      "minori": 244
     },
     {
       "chiave": "dati-analytics",
@@ -106967,20 +106967,20 @@
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-03 01:37",
+    "aggiornato": "2026-12-03 02:20",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 287,
+    "findings_aperti": 290,
     "findings_chiusi": 3362,
-    "findings_tot": 3649,
+    "findings_tot": 3652,
     "aperti_per_severita": {
       "bloccante": 4,
       "grave": 37,
-      "minore": 246,
+      "minore": 249,
       "altre": 0
     },
-    "dichiarati_dal_referto": 3649,
+    "dichiarati_dal_referto": 3652,
     "divergenza_dal_dichiarato": 0,
     "data_scan": "2026-12-02",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."
