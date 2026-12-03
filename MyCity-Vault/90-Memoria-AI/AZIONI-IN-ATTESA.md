@@ -31,6 +31,24 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #295 — Guarda le settimane 3 e 4 dei social e dimmi cosa può uscire · ⏳ accodata 2026-12-03 23:20 · @content-social
+
+**In parole semplici.** Le settimane 3 e 4 dei social di MyCity e di SDG sono montate. Vanno dal 17 al 30 dicembre e sono 112 pezzi: 28 nel feed e 84 storie. Foto, voci e clip sono fatte su vast.ai, con modelli gratuiti a licenza commerciale (Qwen-Image, Kokoro, Wan 2.2), come hai scelto alle 17:00.
+Esempio: sabato 19 dicembre MyCity esce col reel «Due piacentini, un sabato», con voce narrante, sottotitoli e due clip video.
+
+**Cosa cambia per te.** Niente è uscito: esce solo quello che approvi. Il collaudo indipendente ha trovato 1 errore bloccante, 11 gravi e 19 minori, tutti corretti la sera del 3/12. Il ricontrollo del collaudo e la pagina per guardare i pezzi arrivano in questa card.
+
+**Cosa devi fare tu.** Guardare i pezzi e rispondere «ok 295», oppure dirmi la data dei pezzi da cambiare. Per i due prodotti della settimana di Pane Quotidiano (il kefir del 17 e il pesto del 28) vale la card #287: serve il sì del titolare.
+
+**Cosa non ho verificato.** Le voci e la musica non le ho ascoltate: da qui non sento l'audio. La voce è diversa da quella delle settimane 1 e 2 (era ElevenLabs, ora Kokoro: Sara per MyCity, Nicola per SDG). Le clip le ho guardate a fotogrammi fermi: un volto che compare per meno di un secondo potrebbe sfuggire. 11 foto e 4 clip con volti riconoscibili sono state scartate e archiviate: in quelle scene c'è un'altra foto o il disegno.
+
+Cosa cambia: dal 17 dicembre MyCity e SDG continuano a pubblicare ogni giorno un pezzo nel feed e tre storie, fino al 30.
+Se va bene: preparo il 31/12 e l'1/1, e le foto rifatte senza volti se vuoi (circa 0,3 $).
+
+Dettagli: spesa su vast.ai 4,84 $ su 10 (tetto 5 $), letta il 3/12 alle 23:10. Referto `consegne/social/collaudo-settimane-3-4.md`. Pezzi in `creativi/studio-social/output/<marchio>/2026-12-{17..30}/` (non nel deposito). Programma `creativi/studio-social/vast-genera.mjs`, ponte n8n «AD · Ponte vast.ai» (`Oyo8uRqRuJg2hdXB`). Sessione `session_01R8112L59PteEZubbB8TbAL`.
+
+---
+
 ### 🔴 #290 — Unisci MyCity e servizi separati, poi lancia la migrazione del segno «su MyCity» · ⏳ accodata 2026-12-03 01:35 · @ad
 
 **In parole semplici.** Alle 00:31 hai scritto che MyCity e i servizi non si escludono. Adesso il venditore sceglie a parte tre cose: se il negozio va su MyCity, l'abbonamento (anche nessuno) e i servizi. Sul link il titolare vede fermo quello che ha scelto il venditore, e sceglie solo il resto. Per sapere chi ha detto «solo i servizi» serve un segno nuovo nel database: lo aggiunge la migrazione 999zm.
