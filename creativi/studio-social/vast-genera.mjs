@@ -122,7 +122,8 @@ const credito = async () => (await vast('GET', '/users/current/')).credit;
 async function offerte() {
   const q = {
     gpu_ram: { gte: MIN_VRAM * 1000 }, num_gpus: { eq: 1 }, rentable: { eq: true }, rented: { eq: false }, reliability2: { gte: 0.98 },
-    direct_port_count: { gte: 1 }, inet_down: { gte: 1000 }, // 58 GB di Qwen-Image: con meno di 1 Gbit/s il download costa più del lavoro disk_space: { gte: 200 }, cpu_ram: { gte: 90000 },
+    // inet_down ≥ 1000: 58 GB di Qwen-Image, con meno di 1 Gbit/s il download costa più del lavoro
+    direct_port_count: { gte: 1 }, inet_down: { gte: 1000 }, disk_space: { gte: 200 }, cpu_ram: { gte: 90000 },
     cuda_max_good: { gte: 12.8 }, dph_total: { lte: MAX_PREZZO }, type: 'on-demand', order: [['dph_total', 'asc']],
   };
   const j = await vast('GET', `/bundles/?q=${encodeURIComponent(JSON.stringify(q))}`);
