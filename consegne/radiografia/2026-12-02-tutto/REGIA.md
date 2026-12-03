@@ -77,4 +77,4 @@ radiografia: consegne/radiografia/2026-12-02-tutto
   - Sul main: S10-003 già riparato (#416), S10b-014 in parte, 12 ancora veri.
 - 20:42, Nicola all'AD: strada A (il programma cambia, collaudo di altri) e le due voci riservate solo nel registro.
 - 22:55: registro scritto (61 nuovi, aperte 310 → 374), R343 e R344, referto e memoria. Cancello 🟡: manca solo il typecheck del Pannello.
-  - La #1197 è stata unita alle 22:43 col cambio della strada A, prima del terzo collaudo, che alle 23:20 regge. Lente B ferma su un permesso. Figlie non archiviate: le falle stanno nelle loro chat.
+  - La #1197 è stata unita alle 22:43 col cambio della strada A, prima del terzo collaudo, che alle 23:20 regge; regge anche la lente B. Figlie non archiviate: le falle stanno nelle loro chat.
