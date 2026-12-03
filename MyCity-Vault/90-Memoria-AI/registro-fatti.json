@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-03 01:08",
+  "aggiornato": "2026-12-03 01:46",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -1767,11 +1767,25 @@
     {
       "id": "prodotto.spente-al-lancio",
       "nome": "Funzioni spente al lancio",
-      "valore": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, prezzo barrato scritto a mano, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26.",
-      "fonte": "Nicola, chat 2026-10-26 ~08:55, «ok 209, parti» e risposte brevi",
-      "aggiornato": "2026-10-26 09:04",
-      "storia": [],
-      "caccia": [],
+      "valore": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26. Il prezzo barrato scritto a mano invece resta acceso (Nicola, 29/11/2026, confermato il 03/12/2026 alle 01:40).",
+      "fonte": "Nicola, 03/12/2026 01:40, risposta 9 alle domande della radiografia: «si» (il prezzo barrato resta acceso, come deciso il 29/11)",
+      "aggiornato": "2026-12-03 01:46",
+      "storia": [
+        {
+          "valore": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, prezzo barrato scritto a mano, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26.",
+          "fino_a": "2026-12-03 01:46"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "Traduci, prezzo barrato scritto a mano, caricamento da file",
+          "dal": "2026-12-03 01:46"
+        },
+        {
+          "pattern": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, prezzo barrato scritto a mano, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26.",
+          "dal": "2026-12-03 01:46"
+        }
+      ],
       "esenzioni": []
     },
     {

@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-03 01:35
+aggiornato: 2026-12-03 01:48
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-03 01:40 | La stessa sessione della radiografia (`…KPe7SV`) | **Risposte alle undici domande della radiografia**. ① «il 90% di cosa?»: spiegato, è la quota del negozio sulla merce rimborsata. ② Il documento fiscale delle spese di consegna lo emette MyCity; ③ il canone da 50 euro della sola vetrina non c'è più. ④ L'ordine SDG era una prova. ⑤ Chi si iscrive da solo è visibile solo se sceglie «MyCity», ma l'abbonamento non è obbligatorio. ⑥ La frase «Nessun canone finché non incassi» va riscritta. ⑦ Il secondo reso: come vuole la regola dei 14 giorni. ⑧ «Contatta il negozio» = WhatsApp o telefono, e «Prenota» uguale. ⑨ Il prezzo barrato resta acceso: fatto aggiornato. ⑩ La vetrina aperta anche ai negozi in verifica: «penso di sì, non lo so», da confermare. ⑪ Lo strumento senza freno va messo sotto controllo. «Fai le altre 10»: i controlli sul database vero, in sola lettura, partiti alle 01:45 |
 | 2026-12-03 01:09 | AD (la chat dell'AD) | **«Rinnova una settimana»**: il permesso del vecchio programma del 25 luglio (round2-applica) era scaduto all'01:00, e ogni richiesta di unione della memoria era rossa. Verso l'01:40 Nicola ha dato lo stesso via anche alla sessione delle nove voci riservate («Rinnova e unisci»). È entrato quello, fino al 10/12, con la #1172: il rinnovo dell'AD non serve più. La scelta sulla cura, il terzo tentativo «R-F», resta a Nicola |
 | 2026-12-03 00:31 e 00:41 | AD (chat dell'AD, `…R8112N8MBbjYacp9FuGw33`) | **«MyCity e i servizi: uno non esclude l'altro»**, e il titolare «può solo vedere» quello che ha scelto il venditore. Se il venditore non ha segnato i servizi, li sceglie il titolare. Sì anche all'abbonamento senza MyCity. Pronto in mycity#410, da unire con la sua firma. Serve la migrazione 999zl |
 | 2026-12-03 00:20 | AD (la chat dell'AD) | **«controlla tutte le pr riparale e poi fai il marge»**. Unite la #1180 alle 00:33 e la #1179 verso le 00:55. La #1172 si unisce dopo le 9 voci riservate, lasciando il suo ramo alla #1181. La mappa dei clienti mycity#399 fa il terzo giro, poi il collaudo. Restano in bozza la #1149 e la #1181 |
