@@ -58,8 +58,9 @@ radiografia: consegne/radiografia/2026-12-02-tutto
   cambiato dopo l'onda 1. S01 è finita nell'onda 1: il rosso è in `rossi-noti.txt`.
 
 ## Il prossimo passo
-1. Commit e push: quello SHA è la partenza dell'onda 3. PR nuova in bozza su ad-mycity.
-2. Aprire S08 S09 S10 S10b S10c S11 senza ultracode; id e ore in `sessioni.json`.
+1. Fatto alle 17:17: partenza dell'onda 3 al commit 1ea01085aafdfd7352442881125b008f8a513154.
+   La PR in bozza è la #1197, aperta dall'AD alle 17:22. A lavoro finito la toglie dalla bozza l'AD: qui gh api è negato.
+2. Fatto alle 17:17: S08 S09 S10 S10b S10c S11 aperte senza ultracode. Id e ore in `sessioni.json`.
 3. Sorveglianza muta: `node cervello/radiografia-sessioni.mjs sorveglia --cartella consegne/radiografia/2026-12-02-tutto --onda 3 --attendi --battito 7000`.
 4. A ogni risveglio, `get_session` delle figlie: la somma va in `stato-sessioni.json`. Oltre 225 $ ci si ferma.
 5. Fine onda 3: referti, `doppioni`, commit; se sotto 225 $ e quota pulita, l'onda 4 dal nuovo commit.
