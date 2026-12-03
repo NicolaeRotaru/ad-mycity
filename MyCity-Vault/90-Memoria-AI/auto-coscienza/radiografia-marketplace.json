@@ -107,10 +107,10 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 3649,
+    "findings": 3652,
     "bloccanti": 37,
     "gravi": 687,
-    "minori": 2925,
+    "minori": 2928,
     "agenti": null
   },
   "confronto_precedente": {
@@ -269,10 +269,10 @@
       "chiave": "architettura",
       "nome": "Architettura",
       "fonte": "marketplace",
-      "totale": 290,
+      "totale": 291,
       "bloccanti": 0,
       "gravi": 47,
-      "minori": 243
+      "minori": 244
     },
     {
       "chiave": "dati-analytics",
@@ -106925,23 +106925,62 @@
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": null
       }
+    },
+    {
+      "dimensione": "frontend-ux",
+      "reparto": "Venditore",
+      "severita": "minore",
+      "stato": "aperto",
+      "file": "lib/agenzia/riquadro-abbonamento.ts",
+      "fonte": "secondo collaudo indipendente di «su MyCity e l’abbonamento non si escludono», 2026-12-03 01:50 (repo mycity, ramo ccr-33830f16-10a0u4, commit ce5cf3c)",
+      "titolo": "Il riquadro della dashboard promette la vetrina a chi ha scelto solo i servizi",
+      "descrizione": "Un negozio con su_mycity falso e nessun abbonamento in corso (per esempio dopo «Ferma») legge «Scegli un abbonamento: appena è attivo, la tua vetrina va online». Con su_mycity falso la vetrina non si apre mai.",
+      "impatto": "Il titolare si aspetta di comparire sul marketplace pagando, e non succede.",
+      "fix": "Passare a statoRiquadro anche su_mycity, e per chi ha solo i servizi dire che l’abbonamento riattiva i servizi, non la vetrina.",
+      "fuori_dal_referto": true
+    },
+    {
+      "dimensione": "frontend-ux",
+      "reparto": "Venditore",
+      "severita": "minore",
+      "stato": "aperto",
+      "file": "app/preventivo/[codice]/page.tsx",
+      "fonte": "secondo collaudo indipendente di «su MyCity e l’abbonamento non si escludono», 2026-12-03 01:50 (repo mycity, ramo ccr-33830f16-10a0u4, commit ce5cf3c)",
+      "titolo": "Prima della migrazione 999zm il «sì» con abbonamento del venditore non si vede fermo sul link",
+      "descrizione": "Senza la colonna su_mycity il «sì» con abbonamento non si scrive: il link mostra la casella «su MyCity» modificabile. Se il titolare la toglie, il server risponde 409 al codice.",
+      "impatto": "Solo finché la 999zm non è applicata: il server tiene, la pagina offre una scelta che poi rifiuta.",
+      "fix": "Applicare la 999zm; in alternativa la pagina legge senzaColonnaMyCity e non offre il «no».",
+      "fuori_dal_referto": true
+    },
+    {
+      "dimensione": "architettura",
+      "reparto": "Venditore",
+      "severita": "minore",
+      "stato": "aperto",
+      "file": "lib/agenzia/solo-mycity.ts",
+      "fonte": "secondo collaudo indipendente di «su MyCity e l’abbonamento non si escludono», 2026-12-03 01:50 (repo mycity, ramo ccr-33830f16-10a0u4, commit ce5cf3c)",
+      "titolo": "Un negozio entrato gratis che poi prende un abbonamento tiene scheda e pagella aperte senza pagare",
+      "descrizione": "«Solo MyCity» scrive visibile_senza_abbonamento vero, che apre scheda e pagella. Se poi il titolare o un secondo «Sì» aggiunge un abbonamento, segnaSuMyCity scrive solo su_mycity e visibile resta vero: dopo «Ferma» scheda e pagella restano aperte.",
+      "impatto": "Nessuna perdita nuova rispetto all’1/12: è lo stato di un negozio entrato gratis. Il rapporto per fascia torna all’assaggio.",
+      "fix": "Decidere con Nicola se con un abbonamento visibile_senza_abbonamento torna falso (la vetrina resta per su_mycity).",
+      "fuori_dal_referto": true
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-03 01:37",
+    "aggiornato": "2026-12-03 02:13",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 287,
+    "findings_aperti": 290,
     "findings_chiusi": 3362,
-    "findings_tot": 3649,
+    "findings_tot": 3652,
     "aperti_per_severita": {
       "bloccante": 4,
       "grave": 37,
-      "minore": 246,
+      "minore": 249,
       "altre": 0
     },
-    "dichiarati_dal_referto": 3649,
+    "dichiarati_dal_referto": 3652,
     "divergenza_dal_dichiarato": 0,
     "data_scan": "2026-12-02",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."
