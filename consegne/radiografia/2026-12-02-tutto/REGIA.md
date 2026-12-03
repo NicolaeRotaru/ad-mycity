@@ -1,6 +1,6 @@
 ---
 tipo: quaderno di bordo della regia
-data: 2026-12-03 01:52
+data: 2026-12-03 02:07
 radiografia: consegne/radiografia/2026-12-02-tutto
 ---
 # Regia della ricerca completa del 2/12: l'onda 2 sta finendo
@@ -29,7 +29,6 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 ## I numeri
 - Sito `81ae0ca93700328c5b55df471ea677f696b240ab` (lo stesso del preventivo della sessione vecchia).
 - 18 sessioni in 4 onde: S01 S02 S03 | S04 S04b S05 S06 S06b S07 | S08 S09 S10 S10b S10c S11 | S12 S12b S12c.
-- Prepasso: 23 voci, 10 tenute aperte dal programma, 13 agli agenti. 97 lotti, 36 verificatori attesi.
 - Preventivo senza ultracode: 478 · 600 · 1.194 $, circa il 20% della settimana. Per onda: 63 · 229 · 191 · 116 $.
 
 ## L'onda 1, finita alle 00:15 del 3/12
@@ -49,8 +48,7 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 
 ## La regia seconda dell'onda 2 (00:37-01:08 del 3/12)
 - session_01R8112KfuR38fZ6EFqPi4Ve. Il 2/12 alle 23:59 Nicola ha detto «ok tutto»: riservate R319-R327 (commit f651952e5dd5).
-- Rosso noto: `copertura-prima` vede R319 in `da-ricontrollare.txt`, la lista già fatta dell'onda 1. Non si tocca.
-  Il ramo di S01 e la storia hanno ancora il testo vecchio di R319: riscriverli lo decide Nicola.
+- Rosso noto: `copertura-prima` vede R319 nella lista già fatta dell'onda 1. Il suo testo vecchio lo riscrive solo Nicola.
 - 00:40 il via, con la quota al 16% in app e il tetto a 265 $. Sei sessioni da c3d8580274698bfb410a8e4d6822d2f1a7c6b108, senza ultracode.
 
 ## La regia terza, dalle 01:10 del 3/12
@@ -74,7 +72,9 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - S07, il prezzo barrato resta acceso: il fatto è aggiornato in ad-mycity#1188.
 - S07, la vetrina dei negozi in verifica: «penso di sì, non lo so». Da confermare.
 - S07, lo strumento senza freno va messo sotto controllo.
-- I 10 controlli sul database chiesti da S05 li fa la sessione che segue la radiografia, in sola lettura.
+- 02:05, i 10 controlli sul database vero chiesti da S05, fatti solo leggendo: `controlli-database-S05.md`. Due contano.
+  S05-007 non tocca la produzione: i profili respinti sono 0. Resta un rischio solo per un database ricostruito.
+  S05-001: rilanciare le semine cancellerebbe l'unica quadratura del fattorino demo, che nel database vero esiste.
 
 ## Il prossimo passo
 1. La fermata 2 è fatta (01:31). L'onda 3 aspetta il via di Nicola; poi il controllore finale.
