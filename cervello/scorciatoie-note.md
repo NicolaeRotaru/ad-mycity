@@ -227,3 +227,15 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     scheda aperta per sempre dopo «Ferma». *Cura: prima di scrivere un tipo nuovo di riga in una tabella
     esistente, fai un grep di tutti i lettori e chiediti cosa vuol dire la riga per chi conta anche le
     righe chiuse o il loro numero, non solo per chi guarda quelle in corso.*
+37. **Lo spareggio per data che sceglie la riga sbagliata.** Il 3/12 la squadra conquista negozi aveva
+    una regola: «se due righe del registro si contraddicono, vale la più recente». Il terzo collaudo l'ha
+    seguita per una frutta e verdura. Ha vinto `strategia.segmenti-onboarding` (aggiornata il 23/11 per
+    un altro motivo), che dice «anti-spreco e richiami». Ha perso `negozi.prima-ondata` (1/11), che li
+    mette fuori. Il foglio proponeva al banco due funzioni che non ci sono. *Cura: la data di una riga dice
+    quando qualcuno l'ha toccata, non che è quella giusta. Un contrasto nel registro non si risolve con una
+    regola: si scrive e si chiede a Nicola, salvo i casi già chiusi da una sua frase, che si nominano.*
+38. **La prova che passa perché il programma va in crash.** La prova «zero fogli non è un verde» lanciava
+    il controllo su un file che non esiste e si aspettava un'uscita diversa da 0. Usciva 1 perché il
+    programma andava in crash leggendo il file, non perché sapeva dire «non ho guardato niente». Rimettendo
+    «esce 0 senza fogli», la prova restava verde. *Cura: la prova ricrea il caso vero (una cartella vuota
+    vera, in una copia) e si aspetta il codice preciso, non «qualunque cosa tranne 0».*

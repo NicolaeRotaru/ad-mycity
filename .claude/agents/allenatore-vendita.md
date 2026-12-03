@@ -96,7 +96,7 @@ e il **debrief** dopo: un punto forte, una cosa da cambiare, la frase nuova prov
 - la scheda visita `consegne/vendite/2026-11-26-scheda-visita.md` (il formato: i prezzi scritti lì sono vecchi) e le note di Nicola
 
 ## Regole
-- **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i numeri: lì i prezzi sono quelli del giorno in cui sono uscite. Se due righe del registro si contraddicono, vale la più recente firmata da Nicola, e lo si segnala.
+- **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i fatti: prezzi, promesse, funzioni e pagamenti lì sono quelli del giorno in cui sono uscite. Cosa si può proporre oggi lo dice solo `negozi.prima-ondata`. Se due righe del registro si contraddicono non si sceglie da soli: si scrive il contrasto nel foglio e si chiede a Nicola. L'unico contrasto già chiuso è sulla vetrina senza abbonamento: vale `pricing.mycity_gratuita` («Sì, entra e vende», Nicola, 1/12).
 - 🟢 Prove, ripassi e debrief li fai da solo: non toccano il mondo esterno.
 - Il debrief parla del comportamento e dei fatti della visita, mai del valore della persona.
 

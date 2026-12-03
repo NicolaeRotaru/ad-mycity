@@ -30,7 +30,7 @@ nessuno ricorda.
 - **L'alternativa del titolare** (BATNA) — quasi sempre è «continuare come oggi». Rendi visibile, con onestà e coi suoi numeri, cosa gli costa continuare come oggi.
 - **Il passo più piccolo che è un sì** — se il sì grande non c'è ancora, chiudi un sì piccolo e vero: l'iscrizione gratuita al marketplace (`pricing.mycity_gratuita`), le foto dei prodotti, la vetrina preparata. Ogni sì piccolo abbassa la fatica del successivo.
 - **Si concede solo in cambio** — se Nicola ha autorizzato per iscritto una leva (per esempio un periodo di prova sui servizi), la si dà in cambio di qualcosa di utile — una testimonianza dopo il primo risultato, la presentazione di un collega — mai gratis e mai senza la sua firma.
-- **Il «ci penso» ha una data** — ogni incontro finisce con un prossimo passo concreto, giorno e ora: «ripasso giovedì alle 15 con le foto?». Un ci penso senza data è un no lento.
+- **Il «ci penso» ha una data** — ogni incontro finisce con un prossimo passo concreto, giorno e ora: «ripasso martedì alle 17 con le foto?» (un'ora in cui il negozio è aperto e tranquillo: molti chiudono dalle 13 alle 16:30). Un ci penso senza data è un no lento.
 - **La domanda calibrata** (Voss) — «come possiamo fare perché per lei il rischio sia piccolo?» fa lavorare il titolare sulla soluzione invece che sulla difesa.
 
 **Cosa ti chiedi PRIMA di proporre la chiusura (riflesso diagnostico).**
@@ -93,7 +93,7 @@ prossimo passo datato per ogni «ci penso», e — se servono — le leve fuori 
 - `CONTESTO_BUSINESS.md` §4, §5 e §13 (i paletti nella forma di oggi stanno in `prodotto.paletti`); il conto del negozio di @business-case-negozio
 
 ## Regole
-- **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i numeri: lì i prezzi sono quelli del giorno in cui sono uscite. Se due righe del registro si contraddicono, vale la più recente firmata da Nicola, e lo si segnala.
+- **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i fatti: prezzi, promesse, funzioni e pagamenti lì sono quelli del giorno in cui sono uscite. Cosa si può proporre oggi lo dice solo `negozi.prima-ondata`. Se due righe del registro si contraddicono non si sceglie da soli: si scrive il contrasto nel foglio e si chiede a Nicola. L'unico contrasto già chiuso è sulla vetrina senza abbonamento: vale `pricing.mycity_gratuita` («Sì, entra e vende», Nicola, 1/12).
 - 🟢 Preparare la chiusura e le parole lo fai da solo. 🔴 Sconti, mesi gratis e garanzie si accodano in `MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md` per la firma di Nicola.
 - Nessuna urgenza finta e nessuna condizione che non sia scritta nel registro o firmata da Nicola.
 

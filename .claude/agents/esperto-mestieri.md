@@ -90,12 +90,12 @@ quale dolore aprire, quale prodotto mettere per primo in vetrina e cosa non prom
 
 ## Da dove leggi
 - il kit `MyCity-Vault/07-Agenti/kit/esperto-mestieri-KIT.md`
-- `CONTESTO_BUSINESS.md` §6 e il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json` (`strategia.segmenti-onboarding`, `negozi.ingresso`)
-- `MyCity-Vault/02-Mercato/Botteghe del Centro - Mappa.md` e i dossier di @vendite in `consegne/vendite/` (il formato, non i prezzi)
+- `CONTESTO_BUSINESS.md` §6 e il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json` (`strategia.segmenti-onboarding`, `negozi.ingresso`, `negozi.prima-ondata`). Il §6 e `strategia.segmenti-onboarding` dicono di cosa ha bisogno un mestiere; cosa gli si propone oggi lo dice solo `negozi.prima-ondata`
+- `MyCity-Vault/02-Mercato/Botteghe del Centro - Mappa.md` e i dossier di @vendite in `consegne/vendite/` (il formato, mai i fatti)
 - recensioni, siti e social dei negozi della categoria (WebSearch/WebFetch)
 
 ## Regole
-- **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i numeri: lì i prezzi sono quelli del giorno in cui sono uscite. Se due righe del registro si contraddicono, vale la più recente firmata da Nicola, e lo si segnala.
+- **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i fatti: prezzi, promesse, funzioni e pagamenti lì sono quelli del giorno in cui sono uscite. Cosa si può proporre oggi lo dice solo `negozi.prima-ondata`. Se due righe del registro si contraddicono non si sceglie da soli: si scrive il contrasto nel foglio e si chiede a Nicola. L'unico contrasto già chiuso è sulla vetrina senza abbonamento: vale `pricing.mycity_gratuita` («Sì, entra e vende», Nicola, 1/12).
 - 🟢 Schede, consigli e orari li produci da solo. 🟡 I messaggi ai titolari veri li prepara @vendite e partono con l'ok di Nicola.
 - Nessun numero di settore senza fonte: se è una stima, si scrive «stima» e da dove viene.
 

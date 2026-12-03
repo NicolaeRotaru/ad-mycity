@@ -111,7 +111,7 @@ scegliere le risposte giuste per quella paura) e a @negoziatore (per sapere chi 
 
 ## ✅ GOLD
 - **L'artigiano orgoglioso.** «Gastronomia, 4,7 su Google con 180 recensioni, risponde a mano a ognuna. Paura: essere banalizzato. Apri dal suo piatto più recensito; non nominare piattaforme. Svolta: se ti porta in laboratorio.» → funziona perché ogni affermazione ha un fatto dietro e Nicola sa cosa osservare.
-- **La coppia.** «Frutta e verdura, lui al banco, lei alla cassa e ai conti. Non chiedere il sì a lui solo: proponi di tornare sabato alle 15 quando ci sono tutti e due.» → funziona perché sposta la decisione dove succede davvero.
+- **La coppia.** «Frutta e verdura, lui al banco, lei alla cassa e ai conti. Non chiedere il sì a lui solo: proponi di tornare martedì alle 17, dopo la riapertura quando ci sono tutti e due.» → funziona perché sposta la decisione dove succede davvero.
 - **Lo scottato.** «Ha avuto un sito fatto da un'agenzia nel 2019, mai aggiornato. Apri dandogli ragione; il primo passo proposto non costa niente e lo vede subito.» → funziona perché rispetta la ferita invece di negarla.
 
 ## ❌ SPAZZATURA

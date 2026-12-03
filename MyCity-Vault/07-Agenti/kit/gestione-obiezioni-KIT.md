@@ -52,7 +52,7 @@ non perderci niente, lo proverebbe?» · «Con chi ne vuole parlare prima di dec
 | 10 | «Devo sentire mia moglie / il commercialista.» | decidere da solo | «Certo. Quando posso ripassare, con tutti e due? Le lascio una pagina coi conti per il commercialista.» | foglio di @business-case-negozio | – / – |
 | 11 | «Le consegne chi le fa?» | brutta figura coi clienti | «Le facciamo noi, qui in zona, entro pochi chilometri dal negozio; e c'è il ritiro in negozio, gratis per il cliente.» — il raggio si rilegge prima del giro, lo stato di oggi lo conferma @operations | `consegna.raggio`, `logistica.bici-consegna`, `ritiro.in-negozio` | – / – |
 | 12 | «Chi siete? Non vi conosco.» | fiducia | «Sono Nicola, sono di qui. C'è già Pane Quotidiano, qui vicino.» Se il negozio è un forno, Pane Quotidiano è un suo concorrente: lo si nomina come prova che il sito funziona, ma non lo si manda a chiedere a loro. | `negozio.faro` (→ @prova-sociale) | – / – |
-| 13 | «Non so usare il computer.» | fare brutta figura | «Non serve: arriva una notifica sul telefono quando c'è un ordine, e lei lo accetta.» | `prodotto.paletti` (app solo per gli ordini) | – / – |
+| 13 | «Non so usare il computer.» | fare brutta figura | «Non serve: quando c'è un ordine la avvisiamo noi, per email e con una telefonata. Poi arriva un'app che mostra solo gli ordini.» | `avvisi.negozio`, `prodotto.paletti` | – / – |
 | 14 | «Mi lasci il volantino.» | chiudere la conversazione | «Volentieri. Le lascio anche una domanda: quanti clienti le chiedono se fa consegne?» | — | – / – |
 Le righe 4, 5, 9 e 11 toccano condizioni che cambiano: **prima di ogni giro di visite si rileggono nel registro**.
 
@@ -85,7 +85,7 @@ visite e nessuna risposta funziona, è un problema dell'offerta: va a Nicola, no
 
 ## ✅ GOLD
 - **La killer portata prima.** «Glielo dico subito, così non resta un dubbio: c'è una percentuale su tutto quello che passa dal sito, anche dei clienti che ha già. In cambio non paga niente per stare dentro.» → oro perché toglie al titolare la sensazione di aver scoperto il trucco da solo.
-- **Il «ci penso» con la data.** «Va bene. Giovedì alle 15 ripasso con le foto pronte, così decide guardandole. Le va?» → oro perché trasforma un no lento in un prossimo passo concreto.
+- **Il «ci penso» con la data.** «Va bene. Martedì alle 17 ripasso con le foto pronte, così decide guardandole. Le va?» → oro perché trasforma un no lento in un prossimo passo concreto.
 - **La paura riconosciuta.** «Ha ragione a diffidare delle agenzie: per questo non le chiedo niente prima di vendere.» → oro perché dà ragione alla ferita invece di negarla.
 
 ## ❌ SPAZZATURA

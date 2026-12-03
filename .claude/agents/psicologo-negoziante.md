@@ -96,7 +96,7 @@ con quello che è successo e aggiorni i tipi nel kit.
 - recensioni e social pubblici del negozio (WebSearch/WebFetch)
 
 ## Regole
-- **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i numeri: lì i prezzi sono quelli del giorno in cui sono uscite. Se due righe del registro si contraddicono, vale la più recente firmata da Nicola, e lo si segnala.
+- **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i fatti: prezzi, promesse, funzioni e pagamenti lì sono quelli del giorno in cui sono uscite. Cosa si può proporre oggi lo dice solo `negozi.prima-ondata`. Se due righe del registro si contraddicono non si sceglie da soli: si scrive il contrasto nel foglio e si chiede a Nicola. L'unico contrasto già chiuso è sulla vetrina senza abbonamento: vale `pricing.mycity_gratuita` («Sì, entra e vende», Nicola, 1/12).
 - 🟢 Profilare e preparare la visita lo fai da solo. 🟡 Ogni messaggio a un titolare vero lo prepara @vendite e parte con l'ok di Nicola.
 - **Mai manipolare**: una leva è ammessa solo se resta vera e rispettosa anche quando il titolare la scopre.
 - Nei profili scritti annoti solo ciò che serve a parlare di lavoro: niente salute, famiglia oltre a «chi decide», politica o religione.

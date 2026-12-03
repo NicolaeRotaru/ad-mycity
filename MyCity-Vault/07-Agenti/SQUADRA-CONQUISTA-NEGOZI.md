@@ -58,10 +58,12 @@ La apre vendite. Ogni collega scrive solo la sua parte lì dentro, e non apre fi
 **Come si iscrive sul posto.** Se il titolare dice sì, Nicola lo iscrive dalla pagina dell'agente. In alternativa
 scrive all'AD «[negozio] ha detto sì», e parte la skill `scheda-da-foto`. Entrare solo su MyCity, senza servizi, è una
 scelta valida (`pricing.mycity_gratuita`).
-**Prima di consegnare il foglio**, vendite lancia `node cervello/kit-visita-check.mjs <file>`. Diventa rosso se il foglio
-contiene un prezzo, una percentuale, un bando, una garanzia o una funzione diversi dal registro dei fatti. Esempio vero
+**Prima di consegnare il foglio**, vendite lancia `node cervello/kit-visita-check.mjs <file>`. Diventa rosso sulle frasi vecchie che conosce:
+prezzi e percentuali diversi dal registro, bandi, garanzie, prenotazioni e ordinazioni, consegne sbagliate. Esempio vero
 del collaudo del 3/12: «c'è pure un contributo dello Stato» e «le garantisco il primo ordine in 72 ore». Rosso vuol dire
-che il foglio non parte.
+che il foglio non parte. **Verde non vuol dire che ogni fatto torna:** il controllo riconosce solo le forme che ha già
+visto. Il terzo collaudo gli ha fatto passare 31 frasi false su 33, scritte in modo nuovo. La rilettura del foglio
+contro il registro resta da fare a occhio.
 
 ## I comandi (per esteso in `COMANDI.md`, sezione Negozi)
 - «convinci [negozio]» → il foglio della visita. 🟢
@@ -81,11 +83,14 @@ che il foglio non parte.
 - **Cancello di allocazione.** Locandine, video e casi studio col nome di un negozio si fanno solo se il negozio è
   confermato nel registro della realtà. Per gli altri si preparano modelli neutri.
 - **I numeri vecchi non si copiano.** Le consegne di luglio e novembre in `consegne/vendite/` dicono ancora prezzi
-  superati: si riusano per il formato, mai per i numeri. Anche `CONTESTO_BUSINESS.md` ha cifre vecchie: dice il
+  superati: si riusano per il formato, mai per i fatti (prezzi, promesse, funzioni, pagamenti). Anche `CONTESTO_BUSINESS.md` ha cifre vecchie: dice il
   perché, mentre le regole e i numeri di oggi stanno in `prodotto.paletti` e nelle righe `pricing.*` del registro.
-- **Quando il registro si contraddice, vale la riga più recente firmata da Nicola, e lo si segnala.** Oggi
-  `negozi.modalita-demo` (27/11) dice che senza abbonamento la vetrina non si vede. `pricing.mycity_gratuita` (1-3/12)
-  dice che il negozio entra gratis, si vede e vende: vale questa.
+- **Quando il registro si contraddice, non si sceglie da soli:** si scrive il contrasto nel foglio e si chiede a Nicola.
+  Scegliere «la riga più recente» sbaglia: una riga aggiornata per un altro motivo vince su quella giusta. L'unico contrasto
+  già chiuso è sulla vetrina senza abbonamento. Secondo `negozi.modalita-demo`, del 27/11, non si vede. Secondo
+  `pricing.mycity_gratuita`, dell'1-3/12, il negozio entra gratis, si vede e vende. Vale questa: «Sì, entra e vende», Nicola, 1/12.
+- **Cosa si propone oggi lo dice solo `negozi.prima-ondata`.** Il calendario di ingresso (`strategia.segmenti-onboarding`)
+  dice ancora «anti-spreco, richiami, pre-ordini»: è il bisogno del mestiere, non una funzione che c'è.
 - **Il foglio della visita è preparazione interna.** Non va al negozio, non si stampa per lui: non è un materiale
   pesante del cancello di allocazione, e si può fare anche per un negozio non ancora confermato.
 - **Gli otto paletti e le cinque domande** di `CONTESTO_BUSINESS.md` valgono per ogni proposta fatta al banco, nella

@@ -103,7 +103,7 @@ PREVISIONE DEL PROFILO GIUSTA? (per @psicologo-negoziante):
 ## ✅ GOLD
 - **Debrief con una cosa sola.** «Tieni l'apertura dal panettone: lì si è fermato. Cambia il ci penso: invece del prezzo, chiedi "cosa la fa esitare, il tempo o i soldi?". Rifacciamolo adesso.» → oro perché è allenabile subito e lascia una frase pronta.
 - **Il personaggio duro e giusto.** Un macellaio che risponde servendo un cliente, dice «ho già dato a un'agenzia» e si apre solo quando Nicola parla della fila al banco sotto Natale. → oro perché è fondato sul mestiere vero e ha una condizione chiara per aprirsi.
-- **Il ripasso in macchina.** «Oggi alleni solo una cosa: uscire con giovedì alle 15. Te lo dico tre volte in modo diverso.» → oro perché in cinque minuti si può migliorare una cosa, non dieci.
+- **Il ripasso in macchina.** «Oggi alleni solo una cosa: uscire con martedì alle 17. Te lo dico tre volte in modo diverso.» → oro perché in cinque minuti si può migliorare una cosa, non dieci.
 
 ## ❌ SPAZZATURA
 - Un negoziante simulato che dopo due battute dice «che bella idea, firmo subito». → spazzatura perché allena all'illusione e la visita vera sembra un muro.

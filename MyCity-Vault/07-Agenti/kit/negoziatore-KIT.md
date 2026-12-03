@@ -77,8 +77,8 @@ CONTROLLO DI SISTEMA: consegne <ok/no> · onboarding <ok/no> · contratto <ok/no
 ```
 
 ## TOOL 2 — Il «ci penso» con la data
-Tre frasi, in ordine: riconoscere («giusto pensarci») · scoprire («cosa la fa esitare di più?») · fissare («giovedì
-alle 15 ripasso con le foto, così decide guardandole: va bene?»). Se non accetta nessuna data, si annota come no
+Tre frasi, in ordine: riconoscere («giusto pensarci») · scoprire («cosa la fa esitare di più?») · fissare («martedì
+alle 17 ripasso con le foto, così decide guardandole: va bene?»). Se non accetta nessuna data, si annota come no
 gentile e si riprova tra un mese, senza insistere.
 
 ## TOOL 3 — La leva 🔴 pronta per la firma (da accodare)

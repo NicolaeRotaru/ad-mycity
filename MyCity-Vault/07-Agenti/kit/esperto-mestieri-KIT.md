@@ -57,9 +57,11 @@ cliente giovane che compra al supermercato. Proporre per primo: gli ordini dal s
 clienti da scaricare. Non promettere: le prenotazioni dei tagli con data e la caparra (non ci sono ancora), consegne
 senza catena del freddo (→ @food-safety).
 
-**Frutta e verdura.** Ore piene: mattina presto e sabato. Ore morte: primo pomeriggio. Stagione: tutto l'anno, coi
+**Frutta e verdura.** Ore piene: mattina presto e sabato. Ore morte: metà pomeriggio, dopo la riapertura (molti chiudono dalle 13 alle 16:30: si controlla l'orario di quel negozio). Stagione: tutto l'anno, coi
 prodotti di stagione come aggancio. Dolore: l'invenduto che deperisce in due giorni. Proporre per primo: la cassetta
-della settimana, il recupero dell'invenduto della sera. Non promettere: prezzi fissi online su merce che cambia ogni giorno.
+mista di stagione ordinata dal sito, col ritiro in negozio o la consegna nella fascia scelta. Non promettere: la busta di fine
+giornata, la cassetta che torna da sola ogni settimana, i richiami ai clienti (non ci sono ancora), prezzi fissi online su
+merce che cambia ogni giorno.
 
 **Gastronomia.** Ore piene: prima di pranzo e prima di cena, la domenica mattina. Ore morte: metà pomeriggio.
 Stagione: feste, pranzi della domenica. Dolore: piatti pronti invenduti, cliente che non passa più perché lavora.

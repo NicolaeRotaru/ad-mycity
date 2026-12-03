@@ -23,9 +23,9 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[SQUADRA-CONQUISTA-N
 | La percentuale sul venduto | una parte di ogni ordine che passa dalla piattaforma, su tutti gli ordini | `pricing.commissione` |
 | Gli abbonamenti ai servizi | foto e video, social, sito, scheda Google, in tre livelli | `pricing.abbonamento`, `sdg.abbonamenti` |
 Prima di ogni conto si rileggono le tre righe del registro e si scrive nel foglio la data in cui sono state lette.
-Se due righe sono in contrasto, vale la più recente firmata da Nicola, e nel foglio lo si scrive. Oggi
-`negozi.modalita-demo` (27/11) dice che senza abbonamento la vetrina non si vede; `pricing.mycity_gratuita` (1-3/12)
-dice che il negozio entra gratis, si vede e vende: il conto usa la seconda e lo segnala a Nicola.
+Se due righe sono in contrasto non si sceglie da soli: nel foglio si scrive il contrasto e si chiede a Nicola. L'unico già
+chiuso: `negozi.modalita-demo` (27/11) dice che senza abbonamento la vetrina non si vede; `pricing.mycity_gratuita` (1-3/12)
+dice che il negozio entra gratis, si vede e vende («Sì, entra e vende», Nicola, 1/12): il conto usa la seconda.
 
 ## B. Le formule che servono davvero
 - **Incasso netto per ordine** = scontrino medio × (1 − percentuale MyCity).
@@ -65,7 +65,7 @@ bando chiuso promesso per errore (FESR Commercio Emilia-Romagna, chiuso il 23/6/
 ---
 # 🛠️ STRATO 4 — TOOLKIT (gli strumenti passo-passo)
 
-## TOOL 1 — Il foglio dei conti (una pagina, da lasciare al titolare)
+## TOOL 1 — Il foglio dei conti (una pagina per Nicola; al titolare si lascia solo se la chiede, con i soli numeri del registro e i suoi)
 ```
 NEGOZIO: <nome>       PREZZI LETTI DAL REGISTRO IL: <AAAA-MM-GG HH:MM>
 I SUOI NUMERI: scontrino medio <€> · margine lordo <%> (fonte: <detto dal titolare / stima>)
