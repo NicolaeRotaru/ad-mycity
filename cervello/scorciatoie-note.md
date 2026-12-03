@@ -227,3 +227,13 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     scheda aperta per sempre dopo «Ferma». *Cura: prima di scrivere un tipo nuovo di riga in una tabella
     esistente, fai un grep di tutti i lettori e chiediti cosa vuol dire la riga per chi conta anche le
     righe chiuse o il loro numero, non solo per chi guarda quelle in corso.*
+37. **Una voce per chiamata, quando il flusso vero passa un elenco mescolato.** Il 3/12 la prova della strada
+    A chiamava il registro con un ricontrollo per volta, su voci gravi con chi le aveva chiuse. Il referto vero
+    di S01 ne aveva tredici mescolati, aperte e chiuse alternate, e quasi tutte le chiuse erano minori. Sei
+    mutazioni passavano: un `continue` diventato `break` perdeva in silenzio l'aperta dopo una chiusa. *Cura:
+    la prova usa la forma del dato vero, con più voci mescolate e i campi come stanno nel registro.*
+38. **Il campo del giorno già presente, che la prova toglie dal confronto.** La stessa prova controllava che
+    ogni campo di una voce chiusa restasse com'era, tranne la nota del giorno. Così non vedeva la differenza fra
+    sovrascrivere una nota già scritta quel giorno, tenerla, o fondere le due. Succede da solo se applica si
+    rilancia con la stessa data, o se due radiografie dello stesso giorno scrivono lo stesso campo. *Cura: metti
+    in scena anche la voce che ha già il campo del giorno, e di' cosa deve succedere.*
