@@ -1,8 +1,8 @@
 {
   "sessione": "S10b",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:48",
-  "finita": false,
+  "aggiornato": "2026-12-03 18:54",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -41,8 +41,8 @@
     },
     {
       "id": "L08",
-      "esito": "non_fatto",
-      "perche": "seconda apertura (session S10b secondo) in corso: il lotto si rifà da capo"
+      "esito": "fatto",
+      "perche": null
     }
   ],
   "copertura": {
@@ -155,7 +155,30 @@
       "components/store-sections/BannerSection.tsx",
       "components/store-sections/SectionRenderer.tsx",
       "components/store-sections/useStorePageData.ts",
-      "components/ShareCartButton.tsx"
+      "components/ShareCartButton.tsx",
+      "lib/format.ts",
+      "components/WelcomeCreditBanner.tsx",
+      "components/ui/DeliveryCutoff.tsx",
+      "components/ui/Modal.tsx",
+      "components/ui/Button.tsx",
+      "components/Turnstile.tsx",
+      "components/VerifyCodeDialog.tsx",
+      "components/ui/RatingStars.tsx",
+      "components/ui/OrderStatusBadge.tsx",
+      "components/ui/SocialProof.tsx",
+      "components/ui/VerifiedBadge.tsx",
+      "components/ui/FotoConRipiego.tsx",
+      "components/ui/Toggle.tsx",
+      "lib/image-loader.ts",
+      "lib/image-url.ts",
+      "lib/image-resize.ts",
+      "lib/design/contrasto.ts",
+      "lib/foto-mancante.ts",
+      "lib/griglia-prodotti.ts",
+      "lib/altezza-banner.ts",
+      "lib/hooks/useFormAutosave.ts",
+      "lib/indirizzo-immagine-ammesso.ts",
+      "i18n.ts"
     ],
     "file_letti_in_parte": [
       {
@@ -445,6 +468,74 @@
       {
         "file": "app/store/[id]/layout.tsx",
         "righe": "1-148"
+      },
+      {
+        "file": "components/ui/AuthShell.tsx",
+        "righe": "36-190"
+      },
+      {
+        "file": "components/ui/Badge.tsx",
+        "righe": "19-52"
+      },
+      {
+        "file": "components/ui/Field.tsx",
+        "righe": "51-260"
+      },
+      {
+        "file": "components/ui/ErrorState.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "components/ui/LegalLayout.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "components/ui/MenuSezioni.tsx",
+        "righe": "1-170"
+      },
+      {
+        "file": "components/VendorForm.tsx",
+        "righe": "160-320"
+      },
+      {
+        "file": "components/VendorForm.tsx",
+        "righe": "500-505"
+      },
+      {
+        "file": "components/SupportProductAssistant.tsx",
+        "righe": "390-400"
+      },
+      {
+        "file": "components/SupportProductAssistant.tsx",
+        "righe": "455-505"
+      },
+      {
+        "file": "components/SupportProductAssistant.tsx",
+        "righe": "545-555"
+      },
+      {
+        "file": "lib/design/tema-notturno.ts",
+        "righe": "1-200"
+      },
+      {
+        "file": "lib/home-site.ts",
+        "righe": "70-90"
+      },
+      {
+        "file": "lib/home-site.ts",
+        "righe": "230-300"
+      },
+      {
+        "file": "lib/home-site.ts",
+        "righe": "404-544"
+      },
+      {
+        "file": "lib/immagine-categoria.ts",
+        "righe": "1-160"
+      },
+      {
+        "file": "lib/banner-vetrina.ts",
+        "righe": "85-90"
       }
     ],
     "file_eseguiti": [
@@ -752,6 +843,31 @@
         "file": "app/sell/page.tsx",
         "comando": "prove/L07-canone-contro-registro.cjs (server locale, /sell e /terms)",
         "esito": "frase del canone presente"
+      },
+      {
+        "file": "components/ui/AuthShell.tsx",
+        "comando": "foto.sh --vista entrambe --solo-misure /sign-in /sign-up /terms",
+        "esito": "6 viste: 200, nessuno sbordo, niente fuori schermo, zero errori in console"
+      },
+      {
+        "file": "components/ui/LegalLayout.tsx",
+        "comando": "stessa misura su /terms, telefono e computer",
+        "esito": "200, nessuno sbordo"
+      },
+      {
+        "file": "components/Turnstile.tsx",
+        "comando": "stessa misura su /sign-in e /sign-up",
+        "esito": "il riquadro anti-robot da 300px ci sta (342px utili a 390, 312 a 360)"
+      },
+      {
+        "file": "lib/design/tema-notturno.ts",
+        "comando": "node prove/L08-contrasti.cjs",
+        "esito": "exit 0: 21 coppie fondo/testo di Button, Badge, DeliveryCutoff, RatingStars, Toggle, VendorForm, VerifyCodeDialog sopra soglia di giorno e di notte (la più bassa 4,55)"
+      },
+      {
+        "file": "lib/design/contrasto.ts",
+        "comando": "node prove/L08-contrasti.cjs",
+        "esito": "exit 0"
       }
     ],
     "non_guardato": [
@@ -830,10 +946,6 @@
       {
         "cosa": "components/seller/SchedaGoogleUfficiale.tsx per intero",
         "perche": "letto solo con ricerche mirate (20-103 (grep)), non per righe"
-      },
-      {
-        "cosa": "lotto L08 (i suoi file, elenco in lotti/S10b.txt)",
-        "perche": "fermato dalla regista alle 17:52: l'onda 3 era a 202 $ sul tetto di 225 $ messo da Nicola; il lotto va in un'onda a parte"
       },
       {
         "cosa": "pagina di categoria (/category/alimentari) e chip delle categorie",
@@ -920,6 +1032,26 @@
         "perche": "foto coperta da banner dei cookie e giro guidato; le schede rese a parte"
       },
       {
+        "cosa": "components/ui/Breadcrumb.tsx, Card.tsx, LoadingState.tsx, QualityMarks.tsx",
+        "perche": "budget di passi stretto; mattoni a basso rischio per soldi e consegna"
+      },
+      {
+        "cosa": "lib/design/cuore-preferito.ts, lib/immagini-base64.ts, lib/hooks/index.ts, lib/cn.ts",
+        "perche": "budget; nessun prezzo, data o pulsante d'acquisto passa da qui"
+      },
+      {
+        "cosa": "il resto di SupportProductAssistant.tsx (circa 600 righe su 753) e la resa di VendorForm.tsx",
+        "perche": "letti solo i punti su prezzo, proposte e invio"
+      },
+      {
+        "cosa": "foto della finestra del codice di verifica e del modulo venditore al telefono",
+        "perche": "budget; misure controllate nel codice"
+      },
+      {
+        "cosa": "il tema notturno dal vero",
+        "perche": "sostituito dal calcolo delle coppie colore con le funzioni del tema"
+      },
+      {
         "cosa": "components/ProductQA.tsx per intero",
         "perche": "letto solo con ricerche mirate (grep dei testi e degli stati), non per righe"
       },
@@ -954,6 +1086,14 @@
       {
         "cosa": "components/seller/lavoro-consegnato/SitoConsegnato.tsx per intero",
         "perche": "letto solo con ricerche mirate (stringhe visibili (grep)), non per righe"
+      },
+      {
+        "cosa": "lib/cms.ts per intero",
+        "perche": "letto solo con ricerche mirate (ricerca dei testi pubblici), non per righe"
+      },
+      {
+        "cosa": "lib/cms-page.ts per intero",
+        "perche": "letto solo con ricerche mirate (ricerca dei testi pubblici), non per righe"
       }
     ]
   },
@@ -1246,34 +1386,33 @@
   "prove_per_la_palestra": [],
   "domande_per_nicola": [
     "Il pulsante «Contatta il venditore» apre la chat interna, mentre il fatto del 31/10 sul contatto dalla scheda dice WhatsApp o telefono: è una decisione non ancora eseguita, non un difetto d'aspetto. Va bene così fino al pacchetto previsto?",
-    "Nel registro dei fatti negozi.modalita-demo (27/11) dice che un negozio esce dalla demo solo con un abbonamento, mentre pricing.mycity_gratuita (3/12 01:08) dice che un negozio entra gratis e vende col 10% anche senza abbonamento: oggi vale il secondo? Il registro va allineato.",
     "Un negozio che si iscrive da solo e viene approvato deve entrare gratis e farsi vedere sul marketplace come quelli inseriti dall'agente con «Solo MyCity»? Dalla risposta dipende se si cambia solo il testo della dashboard o anche la regola dei negozi nuovi in modalità demo (la voce scartata S10b-016 e il difetto S10b-006): oggi la regola firmata negozi.modalita-demo dice che esce dalla demo solo con un abbonamento, mentre pricing.mycity_gratuita parla della via gratis solo tramite il venditore."
   ],
   "conto": {
-    "agenti": 8,
+    "agenti": 28,
     "permesso_regista": "regista quinta session_015BmpnVbGtzW4tuu7h8Wf56, 3/12 18:38: fino a 20 subagenti, dentro il budget di 55 $",
-    "usd": 52.23,
+    "usd": 99.77,
     "usd_perche": null,
     "token_sessione": {
-      "agenti": 1,
-      "agenti_misurati": 1,
-      "turni": 59,
-      "input": 126,
-      "scritti_cache": 207498,
-      "letti_cache": 11410984,
-      "uscita": 45634,
-      "entrata_totale": 11618608
+      "agenti": 2,
+      "agenti_misurati": 2,
+      "turni": 177,
+      "input": 370,
+      "scritti_cache": 525734,
+      "letti_cache": 41409185,
+      "uscita": 145893,
+      "entrata_totale": 41935289
     },
     "token_subagenti": {
-      "agenti": 8,
-      "agenti_misurati": 8,
-      "turni": 940,
-      "input": 1906,
-      "scritti_cache": 1944982,
-      "letti_cache": 148590421,
-      "uscita": 475953,
-      "entrata_totale": 150537309
+      "agenti": 28,
+      "agenti_misurati": 28,
+      "turni": 1678,
+      "input": 3390,
+      "scritti_cache": 3574323,
+      "letti_cache": 230475917,
+      "uscita": 903147,
+      "entrata_totale": 234053630
     },
-    "nota": "SECONDA APERTURA in corso dalle 2026-12-03 18:19. Prima apertura: 8 cercatori qa, 55,78 $ (fermata alle 17:52 per il tetto di spesa dell onda 3). 8 cercatori qa, uno per lotto; nessun verificatore: la regista ha fermato l'onda 3 alle 17:52 (202 $ sul tetto di 225 $). L01, L02, L06 finiti; L03, L04, L05, L07, L08 fermati a metà. usd = usage.cost_usd di get_session, letto alle 2026-12-03 17:51; i 6 gravi restano verificato=false, li verifica il controllore finale."
+    "nota": "Due aperture. Prima (fino alle 17:52): 8 cercatori qa, 55,78 $ (cifra della regista), fermata per il tetto di spesa dell'onda 3. Seconda (S10b secondo, dalle 18:19): 20 subagenti qa (5 cercatori L03 L04 L05 L07 L08, 15 verificatori: i 6 gravi vecchi e 9 nuovi), 43,99 $ letti dalla regista con get_session alle 18:54 del 3/12, perché qui get_session non mostra il costo. usd = 55,78 + 43,99. I token sono la somma delle due aperture (conto-token.mjs sulle due trascrizioni). Il banco di prova della seconda apertura: server locale del sito col finto Supabase nello scratchpad; le prove citate stanno nello scratchpad di questa sessione."
   }
 }
