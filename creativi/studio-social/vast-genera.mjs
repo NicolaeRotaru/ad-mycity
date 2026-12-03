@@ -119,7 +119,7 @@ const prima = await credito();
 log(`Credito vast.ai prima: ${prima.toFixed(2)} $ (tetto di questo lavoro: ${TETTO} $)`);
 const lista = await offerte();
 if (!lista.length) { log('Nessuna scheda adatta sotto il prezzo massimo.'); process.exit(1); }
-const sc = lista[0];
+let sc = lista[0];
 const stimaOre = (foto.length * 20 + reel.length * 60 + clip.length * PASSI * 7 + 20 * 60) / 3600; // stima grezza, da misurare
 log(`Scheda: ${sc.gpu_name}, ${sc.dph_total.toFixed(3)} $/h, affidabilità ${sc.reliability2.toFixed(3)}, ${sc.geolocation}, offerta ${sc.id}`);
 log(`Durata stimata: ${stimaOre.toFixed(1)} h, circa ${(stimaOre * sc.dph_total).toFixed(2)} $ (tetto ore: ${MAX_ORE}).`);
@@ -160,12 +160,18 @@ let base = '';
 const t0 = Date.now();
 const misure = { avvio_s: null, modelli_e_lavoro_s: null };
 try {
-  const r = await vast('PUT', `/asks/${sc.id}/`, {
-    client_id: 'me', image: IMMAGINE, disk: 150, label: 'mycity-social', runtype: 'ssh_direc ssh_proxy',
-    env: { [`-p ${PORTA}:${PORTA}`]: '1' }, onstart,
-  });
-  id = r.new_contract;
-  if (!id) throw new Error('noleggio senza numero: ' + JSON.stringify(r).slice(0, 300));
+  // le offerte economiche spariscono in pochi secondi: si prova la successiva, fino a 5
+  for (const o of lista.slice(0, 5)) {
+    try {
+      const r = await vast('PUT', `/asks/${o.id}/`, {
+        client_id: 'me', image: IMMAGINE, disk: 150, label: 'mycity-social', runtype: 'ssh_direc ssh_proxy',
+        env: { [`-p ${PORTA}:${PORTA}`]: '1' }, onstart,
+      });
+      if (r.new_contract) { id = r.new_contract; sc = o; break; }
+    } catch (e) { if (!/no_such_ask|not available/.test(e.message)) throw e; log(`offerta ${o.id} già presa, provo la prossima`); }
+  }
+  if (!id) throw new Error('nessuna delle prime 5 offerte era ancora libera');
+  log(`Scheda presa: ${sc.gpu_name}, ${sc.dph_total.toFixed(3)} $/h, ${sc.geolocation}.`);
   log(`Noleggiata: macchina ${id}. Aspetto che si accenda…`);
   // ---------- 3. accensione ----------
   for (;;) {
