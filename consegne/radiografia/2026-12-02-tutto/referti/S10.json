@@ -1,8 +1,8 @@
 {
   "sessione": "S10",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 17:51",
-  "finita": true,
+  "aggiornato": "2026-12-03 18:20",
+  "finita": false,
   "lotti": [
     {
       "id": "L01",
@@ -232,6 +232,6 @@
       "letti_cache": 79560272,
       "scritti_cache": 2089108
     },
-    "nota": "Fermata dalla regista alle 17:52 per il tetto di spesa dell'onda 3: otto cercatori fermati a metà, nessun verificatore lanciato. I due gravi restano verificato=false per il controllore finale. Sito acceso in locale (next build + next start) con un finto Supabase nello scratchpad che risponde vuoto e riconosce il ruolo dal cookie: nessun dato vero toccato. Lo strumento SendMessage (usato una volta per passare la pista della regista al lotto L04) non ha una guardia nella macchina: lo dice il cancello dello stop."
+    "nota": "Seconda apertura partita alle 18:20 (la prima fermata alle 17:52 per il tetto di spesa): si rifanno gli 8 lotti e si verificano S10-001 e S10-002. Fermata dalla regista alle 17:52 per il tetto di spesa dell'onda 3: otto cercatori fermati a metà, nessun verificatore lanciato. I due gravi restano verificato=false per il controllore finale. Sito acceso in locale (next build + next start) con un finto Supabase nello scratchpad che risponde vuoto e riconosce il ruolo dal cookie: nessun dato vero toccato. Lo strumento SendMessage (usato una volta per passare la pista della regista al lotto L04) non ha una guardia nella macchina: lo dice il cancello dello stop."
   }
 }
