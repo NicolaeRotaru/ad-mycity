@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-02 21:06
+aggiornato: 2026-12-03 01:35
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**MyCity e i servizi separati: da unire, e la migrazione 999zl da lanciare (aperto 2026-12-03 01:35).** Nicola ha scritto alle 00:31 «uno non esclude l'altro», e alle 00:41 che il titolare «può solo vedere» le scelte del venditore. È pronto nella NicolaeRotaru/mycity#410, collaudato e con tutte le prove verdi. Tocca a te: unirla, e lanciare la 999zl con «Migrazioni a mano». Senza la migrazione il sito va come prima, ma «No, solo i servizi» viene rifiutato.
 
 **Abbonamenti a 100, 200 e 300 euro: FATTO il 2026-12-02 alle 16:41 (aperto alle 00:02).** Nicola ha scritto «Metti i prezzi dei abbonamenti a 100, 200 e 300€». Il primo mese resta a metà: 50, 100 e 150. Il pomeriggio ha aggiunto «I nuovi prezzi valgono per tutti». Sono online il listino del sito MyCity e la vetrina di SDG. I flussi 16 e 19 sono ripubblicati. Caffè di Piacenza e Alla Piazza Koya pagano 200 euro invece di 500 e 600. **Da tenere d'occhio:** Te La Do Io La Merenda è archiviata dalle 14:54. Il suo ordine a SDG dice 200 euro, il suo abbonamento fermo ancora 600. Se Nicola la riapre, l'abbonamento va portato a 200 e va deciso il primo mese, oggi a 300. **In corso:** il giro del 16 partito alle 16:41 aspetta le schede dall'AD. Il primo giro, alle 16:28, non aveva letto la mappa. **Da rifare:** il PDF della scheda visita (`consegne/vendite/2026-11-26-scheda-visita.pdf`), ancora coi prezzi del 24/11. **Da rifare:** il PDF del preventivo di Ora del Gusto, ancora coi prezzi vecchi.
 
@@ -245,6 +247,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ### Ancora da fare
 
+- **Il venditore sceglie a parte MyCity, l'abbonamento e i servizi; il titolare vede le sue scelte e non le cambia. Aperta il 2026-12-03 01:35 (NicolaeRotaru/mycity#410), da unire.** Tre domande separate nel modulo del venditore. Sul link quello che il venditore ha segnato è fermo, con «Scelto col venditore», e il titolare sceglie solo il resto. Il segno nuovo `su_mycity` sta nella migrazione 999zl. Restano tre difetti minori fra i reperti del sito: il riquadro della dashboard per chi ha solo i servizi, il link prima della migrazione, e la scheda aperta a chi entra gratis e poi prende un abbonamento.
 - **I quattro difetti del telefono del 2/12 sono riparati: unita il 2026-12-02 alle 20:57 (NicolaeRotaru/mycity#406).** Il primo «Accedi» ora aspetta il controllo anti-robot e poi entra da solo. La pagina torna a scorrere dopo aver chiuso il menu. Le attività archiviate stanno solo in «Archiviati». Il titolo «Scheda del cliente» si legge di notte, e altre undici scritte troppo chiare sono più scure. **Tocca a Nicola:** la chiave anti-robot vera di Cloudflare, carta #284: oggi c'è quella di prova, che lascia passare tutti. **Restano tre minori:** «Esporta CSV» esporta anche le archiviate. Contatti, conferma dell'email e cambio password rispondono ancora «Completa il controllo» a chi preme troppo presto. Appena si apre Admin → Utenti, le archiviate si vedono per un attimo.
 - **Due riparazioni dei difetti seri: unita il 2026-12-02 alle 20:57 (NicolaeRotaru/mycity#405).** Se la posta è spenta, l'email «nuovo ordine» al negozio va in coda e parte quando la posta torna. La foto di un reso non resta più un anno nella cache. La coda delle email si svuota solo coi lavori automatici accesi, che oggi sono fermi apposta.
 - **Il pulsante «Aggiungi attività» si preme subito: unito il 2026-12-02 alle 17:50 (NicolaeRotaru/mycity#407), resta da provare sul telefono.** Sulla pagina dell'agente il pulsante compare con la prima parte della scheda, in 2-6 secondi, invece che dopo circa un minuto. L'analisi dell'AD continua da sola e completa il negozio dopo; il flusso 16 parte coi dati completi. Nicola verso le 17:30 (ora stimata) ha detto «riparala e fai il merge, mi serve subito»: l'unica prova rossa guardava il lavoro dopo la risposta troppo presto con Node 24, corretta e unita. **Resta a te:** provarlo sul telefono con un'attività vera e dirmi quanti secondi passano davvero. **Non verificato:** il tempo vero sul telefono e l'attesa di 120 secondi su Vercel vero.
