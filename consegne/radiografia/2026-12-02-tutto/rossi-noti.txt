@@ -16,3 +16,4 @@ finita S04b
 quota allowed_warning
 finita S05
 finita S06
+finita S04

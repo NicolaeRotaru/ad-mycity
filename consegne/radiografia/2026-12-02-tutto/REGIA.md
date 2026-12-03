@@ -1,16 +1,16 @@
 ---
 tipo: quaderno di bordo della regia
-data: 2026-12-03 01:15
+data: 2026-12-03 01:31
 radiografia: consegne/radiografia/2026-12-02-tutto
 ---
 # Regia della ricerca completa del 2/12: l'onda 2 sta finendo
 
-> **In due righe.** Dell'onda 2 hanno finito cinque sessioni su sei. La spesa è a 220,63 $ su un tetto di 265 $.
-> Resta S04. Alla fine la regia porta i referti e la fermata 2 alla sessione che segue la radiografia.
+> **In due righe.** L'onda 2 è finita: sei sessioni, 22 difetti nuovi, 237,35 $ spesi su un tetto di 265 $.
+> Adesso c'è la fermata 2. Le onde 3 e 4 partono solo col via di Nicola.
 
 **In parole semplici.** Nicola ha chiesto di cercare i difetti nuovi del sito, su 12 temi in 18 sessioni. L'onda 1 era la prova.
 **Cosa cambia per te.** Ogni sessione finita ha il referto verde sul ramo. Per esempio S05 ha 7 difetti, e 5 sono riservati.
-**Cosa devi fare.** Niente adesso. Alla fermata 2 Nicola decide se far partire l'onda 3.
+**Cosa devi fare.** Nicola decide se far partire l'onda 3, e legge in app la percentuale della quota.
 **Cosa non ho verificato.** Il sito vero. Le sessioni guardano solo la copia: i difetti legati alla produzione restano da guardare lì.
 
 ## Le scelte di Nicola
@@ -56,7 +56,7 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
   Dopo un rimborso parziale senza la quota scritta, il negozio viene pagato per intero.
 - Costo: S01 10,27 $ · S02 36,78 $ · S03 26,18 $ · regia 4,67 $ = 77,90 $, contro 63 $ attesi e 120 $ di tetto.
 - La soglia del pilota è passata: S02 + S03 = 62,96 $ su 76 $, e 4 gravi verificati.
-- Le figlie si archiviano dopo il controllore finale: le prove stanno nei loro contenitori.
+- Nessuna figlia, dell'onda 1 o della 2, si archivia prima del controllore finale: le prove stanno nei loro contenitori.
 - La PR in bozza è la #1181, con base ccr-318f2b74-kzl42w (aperta alle 00:27 dalla sessione che segue la radiografia).
 
 ## La regia seconda dell'onda 2 (00:37-01:08 del 3/12)
@@ -68,13 +68,13 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 
 ## La regia terza, dalle 01:10 del 3/12
 - session_01R8112LSTZ2vYww6Joo2B4H. La quota alle 01:12: `allowed_warning` (seven_day), senza extra. Il sito a 81ae0ca.
-- S04b ha finito, verde: 2 gravi riservati, 15,41 $. Anche S05: 8 lotti su 8, 7 difetti, 5 riservati, 54,32 $.
-- 01:23, S06 ha finito, verde: 8 lotti su 8, 1 grave pubblico, 39,18 $. Le prove stanno nel suo contenitore.
-- S04 è stata ferma dalle 01:00 alle 01:13: il freno «difesa-cancellata» ha preso per cancellazione un comando innocuo.
-  Poi il suo processo è ripartito da solo, e il clic di Nicola non è più servito.
+- S04 è stata ferma dalle 01:00 alle 01:13: un freno ha preso per cancellazione un comando innocuo. Poi è ripartita.
   Fermarla dalla regia è stato negato, e anche spiegarle come evitare il freno: i freni li tocca solo Nicola.
-- 01:25, la spesa delle figlie: 220,63 $ su 265. Lavora solo S04, sul referto. Il limite resta 12 subagenti a sessione.
+- 01:30, l'onda 2 è finita. I sei referti sono verdi e stanno in `referti/`. `doppioni` è verde: 26 difetti tenuti.
+- L'onda 2 ha 22 difetti: 15 gravi e 7 minori, nessun bloccante. 14 sono falle riservate, coi dettagli solo nelle chat.
+  Per sessione: S04 7 (41,16 $), S04b 2 (15,41 $), S05 7 (54,32 $), S06 1 (39,18 $), S06b 3 (30,73 $), S07 2 (43,01 $).
+- La spesa: figlie 223,81 $ più la regia seconda 13,54 $. Fa 237,35 $, contro 229 $ attesi e 265 $ di tetto.
+- Per il controllore finale: il bollino DOP di S06b-003 e di S07-004 sembra lo stesso difetto, ma `doppioni` non lo vede.
 
 ## Il prossimo passo
-1. Sorveglianza muta, battito di 10 minuti (`--battito 600`): a ogni risveglio i costi. Oltre 265 $ mi fermo.
-2. Fine onda: i sei referti, `doppioni`, commit e push, poi la fermata alla sessione che segue la radiografia.
+1. La fermata 2 alla sessione che segue la radiografia, con le domande e le note per il controllore finale.
