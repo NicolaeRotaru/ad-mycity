@@ -2244,3 +2244,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Due chat, una scelta:** verso l'01:40 Nicola ha dato lo stesso via alla sessione delle nove voci riservate («Rinnova e unisci»). Quel rinnovo, fino al 10/12, è entrato con la #1172 alle 01:44. Il rinnovo dell'AD, fino al 9/12, è stato lasciato cadere per non avere due date.
 - **Perché:** togliere il programma senza la cura di AR-969 fa nascere falsi allarmi «difesa-rimossa». La cura aspetta ancora la scelta di Nicola sul terzo tentativo («R-F»).
 - **Colore:** 🟡 modifica alla macchina, firmata da Nicola. Se il 10/12 la cura non c'è, si rinnova solo con un perché nuovo.
+
+## 2026-12-03 08:15 — Il link del preventivo perde il riquadro «I prodotti del tuo negozio»
+- **Cosa:** alle 08:08 Nicola ha mandato la foto del link del preventivo e ha scritto «"I prodotti del tuo negozio" toglielo». Alla domanda su cosa togliere ha scelto tutto il riquadro, non solo il titolo. Chi entra «Solo MyCity» non risponde più a quanti prodotti, che giorni e che momento, e non viene più fermato. L'avviso a Nicola ora gli dice di chiederlo e scriverlo in Admin → Prodotti da inserire. La pagina di Admin resta.
+- **Perché:** decisione di Nicola. Il riquadro era nato poche ore prima (mycity#413, unita).
+- **Colore:** 🟡 codice del sito in un ramo. Richiesta di unione mycity#416, la firma sul merge è di Nicola.
