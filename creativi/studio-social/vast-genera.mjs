@@ -203,7 +203,14 @@ async function distruggi(motivo) {
 process.on('SIGINT', async () => { await distruggi('interrotto a mano'); process.exit(130); });
 process.on('SIGTERM', async () => { await distruggi('fermato'); process.exit(143); });
 
+// Trappola pagata il 3/12: con quattro schede insieme il ponte n8n a volte risponde vuoto anche se la scheda è viva.
+// Ogni chiamata si riprova fino a 3 volte prima di arrendersi (caricare due volte lo stesso file non fa danni).
 async function ponte(percorso, dati = null, binario = false) {
+  for (let k = 1; ; k++) {
+    try { return await ponteUna(percorso, dati, binario); } catch (e) { if (k >= 3) throw e; await dorme(k * 8000); }
+  }
+}
+async function ponteUna(percorso, dati = null, binario = false) {
   const r = await fetch(PONTE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: `${base}/${S}/${percorso}`, dati }) });
   if (!r.ok) throw new Error(`ponte ${percorso}: ${r.status} ${(await r.text()).slice(0, 200)}`);
   const buf = Buffer.from(await r.arrayBuffer());
