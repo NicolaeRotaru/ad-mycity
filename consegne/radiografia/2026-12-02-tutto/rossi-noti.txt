@@ -11,3 +11,4 @@ ramo S05 radiografia-tutto-2026-12-02-s05
 ramo S06b radiografia-tutto-2026-12-02-s06b
 ramo S07 radiografia-tutto-2026-12-02-s07
 finita S06b
+finita S07
