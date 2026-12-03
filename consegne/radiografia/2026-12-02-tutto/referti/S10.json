@@ -1,13 +1,13 @@
 {
   "sessione": "S10",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:46",
+  "aggiornato": "2026-12-03 18:49",
   "finita": false,
   "lotti": [
     {
       "id": "L01",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L02",
@@ -90,7 +90,15 @@
       "app/seller/error.tsx",
       "app/seller/ordini-sdg/page.tsx",
       "app/seller/page.tsx",
-      "app/seller/partita-iva/page.tsx"
+      "app/seller/partita-iva/page.tsx",
+      "app/accetta-condizioni/page.tsx",
+      "app/about/page.tsx",
+      "app/admin/layout.tsx",
+      "app/admin/ordini-sdg/page.tsx",
+      "app/admin/cod-remittance/page.tsx",
+      "app/admin/bonifici-rimborso/page.tsx",
+      "app/admin/credito-del-rimborso/page.tsx",
+      "app/admin/error.tsx"
     ],
     "file_letti_in_parte": [
       {
@@ -480,6 +488,110 @@
       {
         "file": "app/seller/help/page.tsx",
         "righe": "1-30"
+      },
+      {
+        "file": "app/accessibility/page.tsx",
+        "righe": "28-175"
+      },
+      {
+        "file": "app/admin/disputes/page.tsx",
+        "righe": "160-200"
+      },
+      {
+        "file": "app/admin/disputes/page.tsx",
+        "righe": "370-478"
+      },
+      {
+        "file": "app/admin/orders/page.tsx",
+        "righe": "225-326"
+      },
+      {
+        "file": "app/admin/orders/[id]/page.tsx",
+        "righe": "186-300"
+      },
+      {
+        "file": "app/admin/delivery/page.tsx",
+        "righe": "70-168"
+      },
+      {
+        "file": "app/admin/home/page.tsx",
+        "righe": "101-102"
+      },
+      {
+        "file": "app/admin/coupons/page.tsx",
+        "righe": "129-153"
+      },
+      {
+        "file": "app/admin/daily-drops/page.tsx",
+        "righe": "129-185"
+      },
+      {
+        "file": "app/admin/archivio/page.tsx",
+        "righe": "9-113"
+      },
+      {
+        "file": "app/admin/events/page.tsx",
+        "righe": "39-318"
+      },
+      {
+        "file": "app/admin/categories/page.tsx",
+        "righe": "119-191"
+      },
+      {
+        "file": "app/admin/funnel/page.tsx",
+        "righe": "44-292"
+      },
+      {
+        "file": "app/admin/agenti/page.tsx",
+        "righe": "54-54"
+      },
+      {
+        "file": "app/admin/lavoro-consegnato/page.tsx",
+        "righe": "45-45"
+      },
+      {
+        "file": "app/admin/bozze-sito/page.tsx",
+        "righe": "44-44"
+      },
+      {
+        "file": "lib/legal/versione.ts",
+        "righe": "15-46"
+      },
+      {
+        "file": "lib/rimborsi/bonifici-da-fare.ts",
+        "righe": "68-139"
+      },
+      {
+        "file": "lib/rimborsi/bonifici-da-fare.ts",
+        "righe": "237-249"
+      },
+      {
+        "file": "lib/cassa/quadratura.ts",
+        "righe": "80-106"
+      },
+      {
+        "file": "lib/cassa/registra-incasso.ts",
+        "righe": "98-150"
+      },
+      {
+        "file": "app/api/admin/orders/[id]/cancel/route.ts",
+        "righe": "20-40"
+      },
+      {
+        "file": "app/api/admin/orders/[id]/cancel/route.ts",
+        "righe": "92-200"
+      },
+      {
+        "file": "components/admin/AdminSidebar.tsx",
+        "righe": "252-312"
+      },
+      {
+        "file": "components/sdg/OrdiniSdg.tsx",
+        "righe": "102-287"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "325-360"
       }
     ],
     "file_eseguiti": [
@@ -642,11 +754,36 @@
         "file": "app/seller/promotions/page.tsx",
         "comando": "foto.mjs seller --solo-tel su /seller, ai-batch, import, promozioni, promuovi, recensioni, partita IVA, ordini SDG, modifica prodotto",
         "esito": "200, 390/390, nessuno sbordo; /seller rimanda a /seller/dashboard"
+      },
+      {
+        "file": "app/about/page.tsx",
+        "comando": "foto.mjs anon /about; curl -s http://localhost:3010/about",
+        "esito": "200, nessuno sbordo; «5 km», «10% solo su quello che vendono tramite MyCity», «alla consegna, anche in contanti»: coerenti col registro"
+      },
+      {
+        "file": "app/accetta-condizioni/page.tsx",
+        "comando": "foto.mjs cliente e anon /accetta-condizioni",
+        "esito": "200, nessuno sbordo; «Continua» resta premibile e dice cosa manca; versione 3.0 dal 1/11 coerente col registro"
+      },
+      {
+        "file": "app/admin/layout.tsx",
+        "comando": "foto.mjs admin --solo-tel su home, rimesse, bonifici di rimborso, credito, reclami, ordini, ordini SDG, dettaglio ordine, consegne",
+        "esito": "tutte 200; nessuna pagina scorre di lato"
+      },
+      {
+        "file": "components/admin/AdminSidebar.tsx",
+        "comando": "prove/L01/cassetto.mjs",
+        "esito": "il menu del telefono si apre da «Apri menu», 32 voci, l'ultima raggiungibile (y=719 su 844): verde"
+      },
+      {
+        "file": "app/admin/disputes/page.tsx",
+        "comando": "prove/L01/virgola.mjs e prove/L01/virgola-lang-it.mjs",
+        "esito": "pista scartata: «12,50» nel campo Rimborso dipende dalla lingua del browser (1250 senza italiano, 12.50 con it-IT) e il server ha il tetto del rimborsabile"
       }
     ],
     "non_guardato": [
       {
-        "cosa": "i lotti L01, L02, L06",
+        "cosa": "i lotti L02, L06",
         "perche": "vedi il perché di ogni lotto"
       },
       {
@@ -748,6 +885,18 @@
       {
         "cosa": "L08: «Negozio attivo · I tuoi prodotti sono visibili nel marketplace» nel profilo (profile/page.tsx:156-158)",
         "perche": "stessa classe di S10-002, non scritto come difetto nuovo"
+      },
+      {
+        "cosa": "L01: app/admin/activity/page.tsx, app/admin/audit/page.tsx, app/admin/branding/page.tsx",
+        "perche": "budget del lotto: pagine di sola consultazione e marchio, nessuna porta a una decisione sui soldi"
+      },
+      {
+        "cosa": "L01: imbuto, eventi e categorie dell'admin in profondità",
+        "perche": "già setacciate da molte voci del registro; qui solo ricerche mirate"
+      },
+      {
+        "cosa": "L01: pagine admin piene di dati (reclami, rimesse, bonifici con righe vere)",
+        "perche": "il finto database risponde vuoto: i conti controllati leggendo il codice"
       }
     ]
   },
@@ -932,7 +1081,8 @@
     }
   ],
   "domande_per_nicola": [
-    "Il negozio che si iscrive da solo dal sito (non dall'agente) deve vedersi sul marketplace anche senza abbonamento, come dice il registro dei fatti dal 2/12? Oggi il cruscotto gli dice di scegliere un abbonamento per andare online."
+    "Il negozio che si iscrive da solo dal sito (non dall'agente) deve vedersi sul marketplace anche senza abbonamento, come dice il registro dei fatti dal 2/12? Oggi il cruscotto gli dice di scegliere un abbonamento per andare online.",
+    "Nel registro dei fatti due voci sulla consegna non tornano: logistica.compenso-fattorino (29/10) dice che la consegna veloce e il supplemento della spesa sotto i 10 euro restano a MyCity, mentre pricing.mycity_gratuita (aggiornata il 3/12) dice che quello che paga il cliente per la consegna va tutto ai corrieri. Quale vale? La pagina delle tariffe nel pannello (app/admin/delivery/page.tsx:127-130) segue la prima."
   ],
   "conto": {
     "agenti": 8,
