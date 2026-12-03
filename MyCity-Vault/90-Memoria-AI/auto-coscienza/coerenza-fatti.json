@@ -1,11 +1,11 @@
 {
-  "data": "2026-12-03 02:15",
+  "data": "2026-12-03 03:01",
   "esito": "ok",
   "copertura": 2585,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 100,
-  "cacce_aperte": 129,
+  "cacce_aperte": 131,
   "file_scansionati": 2585,
   "incoerenze": [],
   "cacce": [
@@ -451,6 +451,18 @@
       "fatto": "prodotto.paletti",
       "pattern": "Otto regole che nessuna funzione può rompere (CONTESTO_BUSINESS.md paragrafo 4): 1) zero commissioni sullo scontrino che il negozio faceva già — canone fisso, eventuali fee solo sul denaro nuovo (welfare, gift card); 2) i clienti sono del negozio: contatti sempre visibili ed esportabili, mai disintermediazione stile Glovo o TheFork; 3) attrito zero e anteprima-poi-approva su WhatsApp, nessuna app nuova da imparare; 4) primo risultato in 2-4 settimane, misurato in cassa e comunicato; 5) onboarding fatto dalla piattaforma, non dal negoziante: il self-service resta inutilizzato; 6) report in linguaggio di cassa (incassi, clienti, ordini), mai like o impression o follower; 7) soldi in sola lettura dentro il perimetro Stripe Connect e Issuing, niente moneta alternativa, gift card multi-negozio da validare con un legale prima di scalare; 8) su WhatsApp mai spam: solo messaggi agganciati a un motivo vero, e le disiscrizioni sono un indicatore di salute critico. Se una richiesta ne rompe uno: fermarsi e dirlo a Nicola PRIMA di costruire.",
       "dal": "2026-11-01 12:18",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "prodotto.spente-al-lancio",
+      "pattern": "Traduci, prezzo barrato scritto a mano, caricamento da file",
+      "dal": "2026-12-03 01:46",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "prodotto.spente-al-lancio",
+      "pattern": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, prezzo barrato scritto a mano, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26.",
+      "dal": "2026-12-03 01:46",
       "copie_trovate": 0
     },
     {
