@@ -63,6 +63,8 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - Domanda di S09: in produzione la verifica d'identità dei venditori passa da Onfido?
 - S10 segnala che lo strumento SendMessage dei subagenti non ha una guardia nella macchina.
   - Anche la regia quinta l'ha usato una volta, alle 18:51, per una lettura dei costi. Poi più. Il freno o l'esenzione li decide Nicola.
+- La falla riservata S12b-001 (minore) ha i dettagli solo nella chat di S12b, session_015BmpnWhXxkCiQWjgAvFsLE.
+- S12b-003, 004 e 005 sono scartati come minori perché stanno dietro interruttori spenti. Tornano gravi all'accensione.
 - Se una sessione nuova non riesce a verificare un grave vecchio, lo verifica il CF (LEGGIMI-verificatore parte A, punto 4b).
 - Nessuna figlia si archivia prima del CF: le prove stanno nei loro contenitori.
 
