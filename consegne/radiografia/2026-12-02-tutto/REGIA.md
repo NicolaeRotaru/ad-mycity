@@ -77,4 +77,5 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - 20:45: `gravi-sul-main.txt`, fatto da un programma: 14 gravi toccano file cambiati sul main del sito (7560b76). Il CF li riprova lì.
   - Gli altri 40 hanno i file fermi. Un grave riparato sul main si segna «già riparato dopo la base», non sparisce (AD, 20:20).
 - Il CF ha un budget di 30 $ (gli ultimi due: 12,46 e 10,30 $). Con la regia sesta si resta sotto i 330 $.
-- Prossimo: il CF scrive `controllo-finale.json`; poi `misura`, `applica`, il registro, il referto, la memoria, `cancello-lotto`.
+- 20:33: CF finito, 9,44 $, conti verdi. Tolto S10b-001 (= S10-007): 61 difetti, 53 gravi. S07-004 = S06b-003 resta: il programma non lo toglie a mano.
+  - Sul main: S10-003 già riparato (#416), S10b-014 in parte, 12 ancora veri. Due voci da riservare all'AD alle 20:35. `applica` rosso su due voci chiuse da altri: A o B, all'AD alle 21:00.

@@ -3,11 +3,16 @@
   "tipo": "radiografia-marketplace",
   "fonte": "radiografia in sessioni (tutto), 18 sessioni",
   "codice_analizzato": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "totale": 62,
+  "totale": 61,
   "bloccanti": 0,
-  "gravi": 54,
+  "gravi": 53,
   "minori": 8,
-  "tolti": [],
+  "tolti": [
+    {
+      "id": "S10b-001",
+      "simile_a": "S10-007"
+    }
+  ],
   "dimensioni": [
     {
       "dimensione": "ai-endpoints",
@@ -405,26 +410,6 @@
           "giro": 1,
           "fonte_radiografia": "radiografia 2026-12-03 · S10",
           "id_sessione": "S10-009"
-        },
-        {
-          "dimensione": "microcopy",
-          "titolo": "I Termini dicono ai negozi che un canone parte dopo il primo incasso, ma stare su MyCity ora è gratis",
-          "severita": "grave",
-          "file": "app/terms/page.tsx:336-340 · app/seller/earnings/commissione.ts:111-117 · app/seller/earnings/commissione.ts:125 · components/home-sections/HomeSectionRenderer.tsx:392 · components/SellerApplicationForm.tsx:193 · app/sell/layout.tsx:5-10",
-          "descrizione": "Al paragrafo della commissione i Termini stampano CANONE_NEGOZI, cioè «Nessun canone finché non incassi con MyCity.» (commissione.ts:116, il ramo usato quando l'abbonamento è spento). La frase lascia intendere che un canone parte dopo il primo incasso. Il registro dei fatti dice altro: pricing.mycity_gratuita (agg. 2026-12-03 01:08) «entrare e stare su MyCity non costa niente», si pagano solo i servizi; pricing.abbonamento «il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi». La stessa frase esce anche su /come-funziona (riga 109, tramite FRASE_PREZZO_NEGOZI). I Termini sono il testo che il negozio accetta alla registrazione (spunta in app/sign-up). Il lotto L03 la ritrova anche nella fascia per i venditori della home (HomeSectionRenderer.tsx:392). La stessa frase (FRASE_PREZZO_NEGOZI) esce anche in grassetto nel modulo «Diventa venditore» (SellerApplicationForm.tsx:193), nella descrizione di /sell per Google e WhatsApp (sell/layout.tsx:5-10) e in /come-funziona (visto dal lotto L07 e dal verificatore della seconda apertura).",
-          "impatto": "Un fornaio di Piacenza si iscrive oggi come venditore e spunta i Termini. Dentro legge che, dopo la prima vendita, gli arriverà un canone mensile; nel codice quel canone vale ancora 50 € (commissione.ts:95). Può rinunciare a iscriversi, oppure firmare un obbligo che MyCity non applica più. In tutti e due i casi il contratto contraddice il listino firmato da Nicola: niente costo per stare su MyCity, si pagano solo Base 100, Business 200 e Premium 300 €.",
-          "fix": "Riscrivere la frase da pricing.mycity_gratuita e pricing.abbonamento, per esempio: «Stare su MyCity è gratuito: paghi solo il 10% su quello che vendi tramite MyCity. Gli abbonamenti ai servizi (Base, Business, Premium) sono una scelta a parte.» Poi alzare la versione dei Termini. Togliere il ramo «sospeso» da fraseCanone, oppure tenerlo solo per Pane Quotidiano.",
-          "causa_radice": "Il 1-2/12 il prezzo è cambiato (MyCity gratuita, tre abbonamenti ai servizi), ma la frase unica dei prezzi in commissione.ts è rimasta quella del 26/10 (50 € sospesi fino al primo incasso). Termini e pagine la leggono tutti da lì. Vicino a S03-001 ma diverso: S03-001 riguarda l'addebito acceso dalle sponsorizzate, questo il testo del contratto.",
-          "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-001.cjs",
-          "prova_tipo": "comando",
-          "prova_eseguita": true,
-          "esito_prova": "exit 1: registro nuovo confermato, /terms e /come-funziona (200) contengono ancora la frase del canone",
-          "perche_umano": null,
-          "verificato": true,
-          "verificato_da": "qa nuovo (seconda apertura): il registro (pricing.mycity_gratuita e pricing.abbonamento, 03/12 01:08) dice MyCity gratuita, si pagano solo i servizi; /terms e /come-funziona dicono ancora «Nessun canone finché non incassi», exit 1; grave regge al limite (è il contratto che il negozio spunta); ancora presente su main 7560b76",
-          "giro": 1,
-          "fonte_radiografia": "radiografia 2026-12-03 · S10b",
-          "id_sessione": "S10b-001"
         },
         {
           "dimensione": "microcopy",
