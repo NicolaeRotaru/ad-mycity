@@ -36,6 +36,9 @@ radiografia: consegne/radiografia/2026-12-02-tutto
   - S10 secondo 75 $ · S10b secondo 55 $ · S12 72 $ · S12b 72 $ · S12c 36 $. Fanno 310 $; restano 20 $ per la regia.
   - Un esempio: S12c ha 36 $. Se è a 20 $ con un lotto in corso, il conto è 20 + 9 + 9 = 38 $. Supera 36: il lotto nuovo non parte.
 - Schede rifatte col mio id alle 18:22: `segnaposti` verde.
+- 18:37: S10 secondo ha chiesto di passare il tetto di 12 subagenti. Concesso fino a 20, dentro il suo budget in dollari.
+  - Lo stesso permesso è andato a S10b secondo, S12 e S12b alle 18:38. S12c ha 4 lotti e non ne ha bisogno.
+  - Le sessioni non vedono il loro costo con get_session: glielo dice la regia.
 
 ## Le scelte dell'AD, che restano
 - Profilo `tutto` e ultracode spento.
