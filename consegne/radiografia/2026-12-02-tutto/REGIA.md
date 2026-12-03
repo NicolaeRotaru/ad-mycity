@@ -5,8 +5,8 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 ---
 # Regia della ricerca completa del 2/12: l'onda 2 sta finendo
 
-> **In due righe.** Dell'onda 2 hanno finito quattro sessioni su sei. La spesa è a 220,63 $ su un tetto di 265 $.
-> Restano S04 e S06. Alla fine la regia porta i referti e la fermata 2 alla sessione che segue la radiografia.
+> **In due righe.** Dell'onda 2 hanno finito cinque sessioni su sei. La spesa è a 220,63 $ su un tetto di 265 $.
+> Resta S04. Alla fine la regia porta i referti e la fermata 2 alla sessione che segue la radiografia.
 
 **In parole semplici.** Nicola ha chiesto di cercare i difetti nuovi del sito, su 12 temi in 18 sessioni. L'onda 1 era la prova.
 **Cosa cambia per te.** Ogni sessione finita ha il referto verde sul ramo. Per esempio S05 ha 7 difetti, e 5 sono riservati.
@@ -69,11 +69,11 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 ## La regia terza, dalle 01:10 del 3/12
 - session_01R8112LSTZ2vYww6Joo2B4H. La quota alle 01:12: `allowed_warning` (seven_day), senza extra. Il sito a 81ae0ca.
 - S04b ha finito, verde: 2 gravi riservati, 15,41 $. Anche S05: 8 lotti su 8, 7 difetti, 5 riservati, 54,32 $.
+- 01:23, S06 ha finito, verde: 8 lotti su 8, 1 grave pubblico, 39,18 $. Le prove stanno nel suo contenitore.
 - S04 è stata ferma dalle 01:00 alle 01:13: il freno «difesa-cancellata» ha preso per cancellazione un comando innocuo.
-  Alle 01:13 il suo processo è ripartito e il permesso in sospeso è sparito: il clic di Nicola non serve più.
+  Poi il suo processo è ripartito da solo, e il clic di Nicola non è più servito.
   Fermarla dalla regia è stato negato, e anche spiegarle come evitare il freno: i freni li tocca solo Nicola.
-- 01:20, la spesa delle figlie: 220,63 $ su 265. S04 scrive il referto, S06 fa il collaudo finale.
-- Restano: niente oltre 12 subagenti senza Nicola; il permesso dato a S07 alle 00:58 è ritirato.
+- 01:25, la spesa delle figlie: 220,63 $ su 265. Lavora solo S04, sul referto. Il limite resta 12 subagenti a sessione.
 
 ## Il prossimo passo
 1. Sorveglianza muta, battito di 10 minuti (`--battito 600`): a ogni risveglio i costi. Oltre 265 $ mi fermo.
