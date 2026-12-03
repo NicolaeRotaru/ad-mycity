@@ -373,28 +373,6 @@
   },
   "difetti": [
     {
-      "id": "S12-001",
-      "trovato_da": "L02",
-      "dimensione": "architettura",
-      "titolo": "Se archivi un negozio che ha l'abbonamento venditore con la carta, Stripe continua a prendergli 50 € al mese e lui non può più entrare per disdirlo",
-      "severita": "grave",
-      "file": "lib/account/archiviazione.ts:74-87 · lib/account/archiviazione.ts:127 · lib/abbonamento-portale.ts:14 · lib/stripe/webhook/abbonamenti.ts:186-190 · app/seller/earnings/commissione.ts:95 · app/api/admin/users/[id]/archivia/route.ts:73",
-      "descrizione": "La stessa regola è scritta in due posti diversi, e le due versioni non controllano la stessa cosa. La regola è: c'è un abbonamento pagato con la carta ancora in corso? archiviaAttivita (righe 74-87) promette nel commento «un abbonamento pagato con la carta non si lascia correre», ma cerca solo in `abbonamenti_servizi` con origine 'stripe', cioè gli abbonamenti ai servizi SDG. L'abbonamento venditore da 50 €/mese non sta lì. Il webhook lo scrive su `profiles.stripe_subscription_id` e `profiles.subscription_status` (abbonamenti.ts:186-190), e il portale lo legge da lì con STATI_ABBONAMENTO_IN_CORSO (abbonamento-portale.ts:14). L'archiviazione quindi va avanti e risponde 200. Poi chiude l'accesso con un blocco di 100 anni (riga 127). Nessuno chiama Stripe: nel codice non c'è nessun subscriptions.cancel. Il negozio, bloccato, non può più aprire «Gestisci abbonamento» per disdire.",
-      "impatto": "Il 10 dicembre una panetteria abbonata (subscription_status 'active') dice «non mi interessa più» e Nicola la archivia. Il pannello risponde «fatto». Stripe però continua ad addebitare 50 € ogni mese a una bottega che non si vede più e non può entrare. Il cliente su Stripe lo cancella solo la cancellazione per legge o il giro dei 6 mesi (propagaLaCancellazioneAStripe, archiviazione.ts:346). Quindi gli addebiti possono essere fino a circa 6, cioè 300 €, da rimborsare a mano, più la contestazione del negozio. Oggi l'abbonamento è spento al lancio (ABBONAMENTO_NEGOZI_ACCESO=false): il caso riguarda gli abbonamenti già in corso, per cui la rotta del portale resta aperta apposta. Dal giorno in cui l'abbonamento si riaccende, riguarda ogni negozio abbonato che si archivia.",
-      "fix": "In archiviaAttivita leggere anche `profiles.subscription_status` e usare la regola unica abbonamentoInCorso() di lib/abbonamento-portale.ts. Se il negozio è in corso, rispondere `abbonamento_con_carta` (409, come per i servizi SDG). In alternativa disdire l'abbonamento su Stripe prima di chiudere l'accesso. Poi togliere il controllo scritto due volte e tenere un solo 'abbonamento con la carta in corso?' per portale, archivio e cancellazione.",
-      "causa_radice": "Ci sono due tipi di abbonamento Stripe in due tabelle: venditore su profiles, servizi SDG su abbonamenti_servizi. Il controllo dell'archivio (collaudo del 29/11) è nato pensando solo al secondo e non riusa la regola già esistente in lib/abbonamento-portale.ts. La prova esistente (l-attivita-si-archivia-e-non-si-cancella.test.ts:339) semina solo l'abbonamento dei servizi.",
-      "prova": "cd /tmp/claude-0/s/642152247148/scratchpad/wt-L02 && npx vitest run tests/unit/s12/L02-archiviare-un-negozio-abbonato-non-lascia-correre-la-carta.test.ts",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "ROSSO: «archiviato con la carta che continua a pagare: {\"status\":200,\"accessoChiuso\":true,\"chiamateStripe\":[],\"subscription_status\":\"active\"}». Controprova: con una correzione candidata (lettura di profiles.subscription_status → abbonamento_con_carta) la prova diventa verde, e la suite esistente dell'archivio resta verde (2 file, 23/23). La correzione poi è stata tolta e il file ripristinato.",
-      "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
-      "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false
-    },
-    {
       "id": "S12-002",
       "trovato_da": "L03",
       "dimensione": "architettura",
@@ -410,8 +388,8 @@
       "prova_eseguita": true,
       "esito_prova": "ROSSA: 1 failed. AssertionError: expected { canone: 60000, primoMese: 30000 } to deeply equal { canone: 20000, primoMese: 10000 }. Il flusso è quello vero: leggiPreventivoColCodice, accettaPreventivoColCodice, sbloccaInContanti vero e creaOrdineSdg, con DB finto. Le prove esistenti dello stesso percorso restano verdi: 60 passed.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: prova rilanciata, rossa come scritta (60000/30000 invece di 20000/10000). Il caso è possibile: il listino è cambiato il 27/11 e il 2/12, e nessun trigger riallinea il canone. Il 2/12 Nicola ha superato la regola «i già attivi tengono il canone». Il difetto c'è ancora nell'ultimo main 7560b76. Grave regge, non bloccante.",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -439,11 +417,18 @@
       "riservato": false
     }
   ],
-  "scartati": [],
+  "scartati": [
+    {
+      "id": "S12-001",
+      "perche": "vero, ma minore: regola ⑳. Latente: dal 31/10 l'abbonamento negozi da 50 € non può nascere (spento al lancio); torna grave se ne resta uno in corso (domanda a Nicola)."
+    }
+  ],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
-  "domande_per_nicola": [],
+  "domande_per_nicola": [
+    "Su Stripe c'è ancora qualche negozio con l'abbonamento venditore da 50 € al mese attivo, nato prima del 31/10? Se sì, archiviare quel negozio lascia correre la carta: fino a circa 6 addebiti, circa 300 €, prima che la cancellazione dei 6 mesi chiuda il cliente su Stripe. Da qui non si può contare: il database e Stripe sono chiusi a chiave per la radiografia."
+  ],
   "conto": {
     "agenti": 9,
     "permesso_regista": null,
