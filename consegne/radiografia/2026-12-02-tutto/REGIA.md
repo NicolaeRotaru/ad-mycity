@@ -72,6 +72,9 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - Se una sessione nuova non riesce a verificare un grave vecchio, lo verifica il CF (LEGGIMI-verificatore parte A, punto 4b).
 - Nessuna figlia si archivia prima del CF: le prove stanno nei loro contenitori.
 
-## Il prossimo passo
-- 20:12: la strada B è finita, 31 lotti su 33, a circa 257 $ su 330. I referti sono nella cartella, `doppioni` verde.
-- Da qui lavora una regia nuova, aperta dall'AD: tutto quello che serve è in `PASSAGGIO-4.md`.
+## La regia sesta (session_015BmpnZJTEGfb4phArr8QJ3, dalle 20:40): il CF e la chiusura
+- 20:42: quota «allowed», niente extra. `grezzo` verde: 62 difetti, 54 gravi, 8 minori, 0 bloccanti. `conti` verde.
+- 20:45: `gravi-sul-main.txt`, fatto da un programma: 14 gravi toccano file cambiati sul main del sito (7560b76). Il CF li riprova lì.
+  - Gli altri 40 hanno i file fermi. Un grave riparato sul main si segna «già riparato dopo la base», non sparisce (AD, 20:20).
+- Il CF ha un budget di 30 $ (gli ultimi due: 12,46 e 10,30 $). Con la regia sesta si resta sotto i 330 $.
+- Prossimo: il CF scrive `controllo-finale.json`; poi `misura`, `applica`, il registro, il referto, la memoria, `cancello-lotto`.
