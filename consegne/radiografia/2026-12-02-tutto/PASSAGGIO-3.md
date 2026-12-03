@@ -31,7 +31,7 @@ La apre l'AD (session_015BmpnYcMyL3jWJEzFdfqMv). `create_session` con `source_ur
   tutti gli 8 di S10, e L03 L04 L05 L07 L08 di S10b. Sono 13 lotti da un'onda a parte.
 
 ## Il rosso noto
-- Otto gravi non hanno un verificatore. Per questo `valida-referto` è rosso su S10 (2 righe) e su S10b (6 righe).
+- Otto gravi non hanno un verificatore. Per questo `valida-referto` è rosso su S10 e su S10b: 2 righe e 6 righe.
 - Il motivo: a referto finito ogni grave vuole un verificatore.
 - Un esempio: S10b-002 dice che chi sceglie il ritiro in negozio legge «paga alla consegna». Nessun agente nuovo l'ha ancora riprovato.
 - Alle 18:00 ho chiesto un verificatore a S10. Il permesso di S10 l'ha rifiutato, perché l'ordine veniva da un'altra
