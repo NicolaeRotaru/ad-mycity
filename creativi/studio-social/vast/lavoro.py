@@ -14,8 +14,27 @@ t0 = time.time()
 
 def salva():
     stato["secondi"] = round(time.time() - t0)
-    json.dump(stato, open(OUT + "/stato.json.tmp", "w"), indent=1)
-    os.replace(OUT + "/stato.json.tmp", OUT + "/stato.json")
+    # un file provvisorio per filo: il misuratore del disco scrive anche lui, e due fili sullo stesso .tmp si pestano
+    import threading
+    tmp = f"{OUT}/stato.json.{threading.get_ident()}.tmp"
+    json.dump(stato, open(tmp, "w"), indent=1)
+    os.replace(tmp, OUT + "/stato.json")
+
+def misura_disco():
+    # quanti GB di modelli sono già scaricati: dice se il download avanza o è fermo
+    import shutil, subprocess, threading
+    def giro():
+        while not stato["finito"]:
+            try:
+                stato["modelli_gb"] = round(int(subprocess.run(["du", "-sb", os.environ.get("HF_HOME", "/work/hf")], capture_output=True, text=True).stdout.split()[0]) / 1e9, 1)
+                stato["disco_libero_gb"] = round(shutil.disk_usage("/work").free / 1e9, 1)
+                salva()
+            except Exception:
+                pass
+            time.sleep(30)
+    threading.Thread(target=giro, daemon=True).start()
+
+misura_disco()
 
 def tempo(chiave, s):
     stato["tempi"].setdefault(chiave, []).append(round(s, 1))

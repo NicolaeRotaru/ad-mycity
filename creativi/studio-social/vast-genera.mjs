@@ -213,7 +213,7 @@ try {
     const f = st.fatti || { foto: [], voci: [], clip: [] };
     const nuovaFirma = JSON.stringify([st.fase, f.foto.length, f.voci.length, f.clip.length]);
     if (nuovaFirma !== firma) { firma = nuovaFirma; ultimoAvanzamento = Date.now(); ultimoRegistro = Date.now(); log(`fase: ${st.fase || '(prepara)'} · foto ${f.foto.length} · voci ${f.voci.length} · clip ${f.clip.length}`); }
-    else if (Date.now() - ultimoRegistro > 5 * 60e3) { ultimoRegistro = Date.now(); log('ancora qui; ultime righe del registro:\n' + (risposta.registro || '').trim().split('\n').slice(-3).join('\n')); }
+    else if (Date.now() - ultimoRegistro > 5 * 60e3) { ultimoRegistro = Date.now(); log(`ancora qui (modelli scaricati: ${st.modelli_gb ?? '?'} GB, disco libero ${st.disco_libero_gb ?? '?'} GB); ultime righe del registro:\n` +(risposta.registro || '').trim().split('\n').slice(-3).join('\n')); }
     // scarico subito quello che è pronto: se la macchina cade, il fatto resta
     for (const fid of f.foto.filter((x) => !presi.foto.has(x))) {
       const fo = foto.find((x) => x.id === fid);
