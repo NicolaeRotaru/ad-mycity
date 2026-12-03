@@ -19,7 +19,7 @@
 //
 // Uscite (uguali a genera-foto.mjs e genera-voce.mjs, così rendi.mjs non cambia):
 //   foto-ai/<id>.jpg + foto-ai/registro.json · voci/<reel>/<n>.mp3 + durate.json · video-ai/<id>/f0001.jpg… (30 fps) + clip.mp4
-import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, renameSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -50,6 +50,10 @@ const VIA = ha('via');
 // Serve quando il programma che l'ha noleggiata va fermato (es. per cambiare il freno) senza distruggere la macchina
 // e senza ripagare il download dei modelli. --prima = credito all'inizio del noleggio, --gb-scaricati = GB già scaricati.
 const RIPRENDI = arg('riprendi', null);
+// Più schede in parallelo (Nicola, 3/12 ~21:35: «più veloce»): --inverti fa le foto dalla fine dell'elenco, così due schede
+// si incontrano a metà; --parte k/n prende solo una parte delle clip (la k-esima di n), così n schede si dividono le clip.
+const INVERTI = ha('inverti');
+const [PARTE_K, PARTE_N] = (arg('parte', '1/1')).split('/').map(Number);
 const IMMAGINE = 'pytorch/pytorch:2.7.1-cuda12.8-cudnn9-runtime';
 const PONTE = 'https://n8n-shdy.sliplane.app/webhook/vast-ponte-335bdc829bd5d8d43ed6cde9';
 const VAST = 'https://console.vast.ai/api/v0';
@@ -74,7 +78,7 @@ if (SOLO.includes('clip')) for (const v of voci) for (const c of v.video_ai || [
   if (!scelte.includes(k)) continue;
   clip.push({ id: c.id, prompt: c.prompt.replace(/,?\s*5 seconds/i, ''), voce: v.id, marchio: v.marchio });
 }
-clip = clip.slice(0, MAXC);
+clip = clip.filter((_, i) => i % PARTE_N === PARTE_K - 1).slice(0, MAXC);
 const servonoPerClip = new Set(clip.map((c) => c.id));
 let foto = [];
 if (SOLO.includes('foto') || clip.length) for (const v of voci) for (const f of v.foto_ai || []) {
@@ -88,6 +92,7 @@ if (SOLO.includes('foto') || clip.length) for (const v of voci) for (const f of 
 // prima le foto che servono alle clip (una clip parte dalla sua foto)
 foto.sort((a, b) => servonoPerClip.has(b.id) - servonoPerClip.has(a.id));
 foto = foto.slice(0, Math.max(MAXF, [...servonoPerClip].filter((id) => foto.some((f) => f.id === id)).length));
+if (INVERTI) foto.reverse();
 let reel = [];
 if (SOLO.includes('voci')) for (const v of voci) {
   if (v.formato !== 'reel' || !(v.scene || []).some((s) => s.voce) || existsSync(join(DIR, 'voci', v.id, 'durate.json'))) continue;
@@ -123,6 +128,14 @@ function segnaScartata(o, motivo) {
   const x = leggiScartate();
   x[o.machine_id] = { gpu: o.gpu_name, luogo: o.geolocation, motivo: String(motivo).slice(0, 200), quando: ora() };
   writeFileSync(FILE_SCARTATE, JSON.stringify(x, null, 1));
+}
+// più programmi possono scaricare insieme: il registro si rilegge prima di ogni scrittura e si scrive per sostituzione
+function aggiornaRegistro(file, chiave, voce) {
+  let r = {};
+  try { r = JSON.parse(readFileSync(file, 'utf8')); } catch { /* nuovo */ }
+  r[chiave] = voce;
+  writeFileSync(file + '.tmp' + process.pid, JSON.stringify(r, null, 1));
+  renameSync(file + '.tmp' + process.pid, file);
 }
 const credito = async () => (await vast('GET', '/users/current/')).credit;
 async function offerte() {
@@ -266,6 +279,9 @@ try {
     if (spesoOre > MAX_ORE) throw new Error(`superato il tetto di ${MAX_ORE} ore`);
     const speso = spesoOre * sc.dph_total + banda(sc);
     if (speso > TETTO - 0.2) throw new Error('vicino al tetto di spesa');
+    // il credito VERO vede anche le altre schede accese in parallelo (vast.ai lo scala a scatti, quindi si tiene un margine)
+    const vero = await credito().catch(() => null);
+    if (CREDITO_MIN && vero !== null && vero < CREDITO_MIN + 0.15) throw new Error(`credito vero ${vero.toFixed(2)} $: vicino al minimo (${CREDITO_MIN} $)`);
     if (CREDITO_MIN && prima - speso < CREDITO_MIN + 0.2) throw new Error(`vicino al credito minimo (${CREDITO_MIN} $)`);
     let risposta;
     try { risposta = await ponte('stato'); } catch (e) {
@@ -287,15 +303,14 @@ try {
     // scarico subito quello che è pronto: se la macchina cade, il fatto resta
     for (const fid of f.foto.filter((x) => !presi.foto.has(x))) {
       const fo = foto.find((x) => x.id === fid);
-      if (!fo) { presi.foto.add(fid); continue; } // in ripresa: già scaricata prima
+      if (!fo || existsSync(join(DIR, 'foto-ai', `${fid}.jpg`))) { presi.foto.add(fid); continue; } // già scaricata (in ripresa, o da un'altra scheda)
       const [W, H] = fo.formato === '4:5' ? [1080, 1350] : fo.formato === '1:1' ? [1080, 1080] : [1080, 1920];
       mkdirSync(join(DIR, 'foto-ai'), { recursive: true });
       const grezza = join(DIR, 'foto-ai', `_${fid}.jpg`);
       writeFileSync(grezza, await ponte(`file/foto/${fid}.jpg`, null, true));
       execFileSync('ffmpeg', ['-nostdin', '-y', '-loglevel', 'error', '-i', grezza, '-vf', `scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H}`, '-q:v', '2', join(DIR, 'foto-ai', `${fid}.jpg`)]);
       rmSync(grezza);
-      reg[fid] = { modello: st.foto_veloce ? 'Qwen/Qwen-Image + lightx2v/Qwen-Image-Lightning 8 passi (vast.ai)' : 'Qwen/Qwen-Image (vast.ai)', formato: fo.formato, voce: fo.voce, marchio: fo.marchio, prompt: fo.prompt, creata: new Date().toISOString() };
-      writeFileSync(join(DIR, 'foto-ai', 'registro.json'), JSON.stringify(reg, null, 1));
+      aggiornaRegistro(join(DIR, 'foto-ai', 'registro.json'), fid, { modello: st.foto_veloce ? 'Qwen/Qwen-Image + lightx2v/Qwen-Image-Lightning 8 passi (vast.ai)' : 'Qwen/Qwen-Image (vast.ai)', formato: fo.formato, voce: fo.voce, marchio: fo.marchio, prompt: fo.prompt, creata: new Date().toISOString() });
       presi.foto.add(fid);
     }
     for (const rid of f.voci.filter((x) => !presi.voci.has(x))) {
@@ -325,8 +340,7 @@ try {
       mkdirSync(cart, { recursive: true });
       writeFileSync(join(cart, 'clip.mp4'), await ponte(`file/clip/${cid}.mp4`, null, true));
       execFileSync('ffmpeg', ['-nostdin', '-y', '-loglevel', 'error', '-i', join(cart, 'clip.mp4'), '-vf', 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30', '-q:v', '3', join(cart, 'f%04d.jpg')]);
-      regV[cid] = { modello: 'Wan-AI/Wan2.2-TI2V-5B (vast.ai)', prompt: c.prompt, voce: c.voce, marchio: c.marchio, passi: PASSI, creata: new Date().toISOString() };
-      writeFileSync(join(DIR, 'video-ai', 'registro.json'), JSON.stringify(regV, null, 1));
+      aggiornaRegistro(join(DIR, 'video-ai', 'registro.json'), cid, { modello: 'Wan-AI/Wan2.2-TI2V-5B (vast.ai)', prompt: c.prompt, voce: c.voce, marchio: c.marchio, passi: PASSI, fotogrammi: FOTOGRAMMI, creata: new Date().toISOString() });
       presi.clip.add(cid);
       log(`✓ clip ${cid}`);
     }
