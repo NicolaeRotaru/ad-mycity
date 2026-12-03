@@ -476,6 +476,38 @@ test("applica: un ricontrollo su una voce chiusa da altri diventa una nota, e la
   assert.deepEqual([aperta.conti.riverificati, aperta.conti.note_su_chiuse], [1, 0]);
   assert.equal(aperta.problemi[0].riverifica_3_12?.voce_gia_chiusa, undefined);
 });
+test("applica: nel referto vero aperte e chiuse da altri sono mescolate; ogni chiusa resta intera (collaudo 2 del 3/12)", () => {
+  const opz = { data: "2026-12-03", base: "b", ora: "2026-12-03 21:00" };
+  // Le voci chiuse come stanno nel registro vero: quasi tutte minori, spesso senza chiuso_da, con la loro prova.
+  const voce = (titolo, extra) => ({ dimensione: "qa-flussi", titolo, severita: "minore", ...extra });
+  const voci = [
+    voce("Prima aperta", { stato: "aperto" }),
+    voce("Chiusa dalla riparazione della notte", { stato: "riparato", severita: "grave", chiuso_da: "PR #411", chiuso_il: "2026-12-03 02:41", prova: "npx vitest run rimborso", prova_tipo: "comando", verificato: true, nota_riparazione: "riparata con #411" }),
+    voce("Seconda aperta", { stato: "aperto" }),
+    voce("Già riparata prima senza chi l'ha chiusa", { stato: "gia_riparato_prima", nota_riparazione: "Già riparato nel codice unito", prova: "grep -n y z", prova_tipo: "comando", verificato: true }),
+    voce("Chiusa da un lotto", { stato: "chiuso", chiuso_il: "2026-12-02 22:00" }),
+  ];
+  const ric = (v, esito) => ({ chiave: `qa-flussi|${v.titolo.toLowerCase()}`, esito, prova: "grep -n vecchio lib/x.ts", prova_tipo: "comando", prova_eseguita: true, esito_prova: "riga 3", verificato: false, verificato_da: null, nota: null, falla: false });
+  const esiti = ["cambiato", "ancora_vero", "ancora_vero", "cambiato", "non_verificabile"];
+  const e = applicaAlRegistro(voci, [{ nome: "S01b", r: { ricontrolli: voci.map((v, i) => ric(v, esiti[i])) } }], opz);
+  assert.deepEqual(e.rossi, []);
+  assert.deepEqual({ riverificati: e.conti.riverificati, note: e.conti.note_su_chiuse, chiusi: e.conti.chiusi, riaperti: e.conti.riaperti }, { riverificati: 2, note: 3, chiusi: 0, riaperti: 0 });
+  for (const i of [0, 2]) {
+    assert.equal(e.problemi[i].riverifica_3_12?.esito, esiti[i], `aperta ${i}: il ricontrollo che viene dopo una chiusa non si perde`);
+    assert.equal(e.problemi[i].riverifica_3_12?.voce_gia_chiusa, undefined);
+  }
+  for (const i of [1, 3, 4]) {
+    const { riverifica_3_12: nota, ...resto } = e.problemi[i];
+    assert.deepEqual(resto, voci[i], `chiusa ${i}: ogni campo di chi l'ha chiusa resta com'era, prova compresa`);
+    assert.equal(nota?.voce_gia_chiusa, voci[i].stato, `chiusa ${i}: il ricontrollo resta come nota`);
+    assert.equal(nota?.esito, esiti[i]);
+  }
+  // gli stati chiusi scritti per esteso, non presi dal modulo che si prova
+  for (const stato of ["riparato", "chiuso", "gia_riparato_prima"]) {
+    const x = applicaAlRegistro([voce("S", { stato })], [{ nome: "S01", r: { ricontrolli: [ric(voce("S"), "ancora_vero")] } }], opz);
+    assert.deepEqual([x.rossi, x.problemi[0].stato, x.conti.note_su_chiuse], [[], stato, 1], stato);
+  }
+});
 test("preventivo: oltre 2 milioni di token serve la firma", () => {
   const T = JSON.parse(readFileSync(TEMI, "utf8"));
   const piano = { onde: [["S02"]], sessioni: { S02: { lotti: [{}, {}, {}] } } };
@@ -763,9 +795,20 @@ test("ⓜ applica --scrivi senza misura.json è rosso; misura scrive la riga una
     const m2 = b.lancia("misura", "--usd-regia", "3", "--usd-cf", "2", "--scrivi", "--misure", fm);
     assert.equal(m2.codice, 1);
     assert.match(m2.out, /le righe non si riscrivono/);
+    // il caso del 2/12: una voce del lotto di S01 chiusa da una riparazione mentre la sessione la ricontrollava
+    const chiusaNelFrattempo = lottiDi("S01")[0];
+    const reg = JSON.parse(readFileSync(b.registro, "utf8"));
+    const iv = reg.problemi.findIndex((p) => `${p.dimensione}|${p.titolo}`.trim().toLowerCase().replace(/\s+/g, " ") === chiusaNelFrattempo);
+    assert.ok(iv >= 0, chiusaNelFrattempo);
+    reg.problemi[iv] = { ...reg.problemi[iv], stato: "riparato", chiuso_da: "PR #411" };
+    writeFileSync(b.registro, JSON.stringify(reg, null, 2));
     const ok = b.lancia("applica", "--data", "2026-11-20", "--scrivi", "--misure", fm);
     assert.equal(ok.codice, 0, ok.out);
     assert.match(ok.out, /falle scoperte da rendere riservate: 1/);
+    assert.match(ok.out, /ricontrolli su voci già chiuse da altri, scritti come nota: 1 /);
+    const dopo = JSON.parse(readFileSync(b.registro, "utf8")).problemi[iv];
+    assert.equal(dopo.stato, "riparato", "il registro scritto tiene chiusa la voce");
+    assert.equal(dopo.riverifica_20_11?.voce_gia_chiusa, "riparato");
   } finally { b.pulisci(); }
 });
 test("chiudeRicontrollo: un grave si chiude solo con prova a comando e verificatore", () => {
