@@ -1,27 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-03 02:42",
+  "aggiornato": "2026-12-03 12:52",
   "scansioni": [
-    {
-      "quando": "2026-09-03 21:01",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "Il guardiano della chat della migrazione 154 non scatta mai in produzione: si autorizza da solo",
-        "security_barrier su sette viste della vetrina: scelta giusta per la sicurezza — effetto sulla velocita non misurato"
-      ],
-      "nota": "",
-      "file": {
-        "migrations/151_revoca_esecuzione_agli_anonimi.sql": "f266fae3df18",
-        "migrations/152_le_viste_usano_i_permessi_di_chi_legge.sql": "1716b3610885",
-        "migrations/153_il_reso_lo_apre_il_server_non_il_cliente.sql": "efd5bf865cdd",
-        "migrations/154_la_chat_non_si_intesta_a_un_altro.sql": "bca129e0b19c"
-      }
-    },
     {
       "quando": "2026-09-03 21:01",
       "casa": "marketplace",
@@ -8392,6 +8372,20 @@
       "nota": "",
       "file": {
         "scripts/backup-db.sh": "221d332a1044"
+      }
+    },
+    {
+      "quando": "2026-12-03 12:52",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/contenuti-premium/SKILL.md": "e908e9ae310d"
       }
     }
   ]

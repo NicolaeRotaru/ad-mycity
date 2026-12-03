@@ -45,7 +45,16 @@ Cosa cambia: chi sceglie solo i servizi non compare sul marketplace, e chi è su
 Se va bene: controllo in sola lettura che la colonna nuova ci sia e che i negozi di oggi siano ancora tutti in vetrina come prima.
 
 Dettagli: https://github.com/NicolaeRotaru/mycity/pull/410. La migrazione è `migrations/999zm_su_mycity_e_i_servizi_non_si_escludono.sql`: aggiunge `profiles.su_mycity` e riscrive `negozio_in_vetrina`. Il controllo sta in `lib/agenzia/scelte-del-venditore.ts` e `lib/agenzia/solo-mycity.ts`. Prove del sito: 16.970 su 16.970.
-### 🔴 #289 — Carica 25 dollari sull'AI Gateway per fare i video veri dei reel · ⏳ accodata 2026-12-02 21:45 · @ai-video
+### 🔴 #289 — Carica 10 dollari su vast.ai per i video dei reel e 5 sull'AI Gateway per le foto · ⏳ accodata 2026-12-02 21:45 · @ai-video
+
+**Cambiata il 2026-12-03 12:50, su decisione di Nicola:** «ora creeremo contenuti video solo con vast, gli altri generatori non servono più». I video non passano più dall'AI Gateway: si noleggia una scheda video su vast.ai e la si spegne appena le clip sono pronte. Una RTX 5090 costava da 0,39 $ l'ora il 3/12. La stima è 3-4 minuti a clip, più circa un quarto d'ora per preparare la macchina: 9 clip costano meno di mezzo dollaro. Oggi l'account vast.ai ha 0 $ e nessun pagamento collegato. L'AI Gateway resta per le foto, le voci e la musica: le settimane 3 e 4 costano circa 5 $, secondo i costi misurati il 2/12 (due settimane complete 4,86 $).
+
+**Cosa devi fare tu, adesso.** Su vast.ai, pagina «Billing», carica 10 dollari. Su vercel.com, scheda AI Gateway, carica 5 dollari. Poi scrivimi «ok 289». Ogni noleggio te lo mostro prima, con il prezzo all'ora e il tetto di spesa.
+
+Cosa cambia: i reel eroe di MyCity e SDG diventano video veri, fatti su una scheda noleggiata per pochi minuti invece che coi crediti dell'AI Gateway.
+Se va bene: costruisco il programma che noleggia, genera le clip e spegne la macchina, faccio una clip di prova e te la mando prima delle altre.
+
+**Storia della card, prima del 3/12** (non vale più per i video):
 
 **Aggiornamento 2026-12-02 22:50:** Nicola carica i 25 € verso martedì 8/12. Nel frattempo c'è la strada gratuita a mano: il kit con le 9 foto dei reel eroe e la frase da incollare in un'app video AI dal telefono (https://claude.ai/artifact/GX5SHk2Wijr3NksGRmRbpx). Le clip tornano in una cartella Drive, con il nome scritto nel kit.
 
@@ -58,8 +67,7 @@ Esempio: con 25 dollari caricati se ne possono spendere 15 in video (circa 60-90
 
 **Cosa non ho verificato.** La qualità delle clip non l'ho vista: ne faccio una di prova prima delle altre. La voce narrante non l'ho ascoltata, da qui non sento l'audio.
 
-Cosa cambia: i reel eroe di MyCity e SDG diventano video veri da 9-22 secondi, il formato che l'algoritmo spinge di più verso chi non ci segue.
-Se va bene: faccio una clip di prova, la guardo, poi genero le clip dei reel eroe della prima e della seconda settimana e le rimonto.
+(Prima del 3/12 — cosa cambiava: i reel eroe diventavano video veri da 9-22 secondi. Se andava bene: clip di prova, poi le clip delle prime due settimane.)
 
 Dettagli: modelli provati il 2/12, tutti fermi su «Video generation requires a minimum balance of $10»: Seedance 1.0 Pro Fast (0,02 $/s a 720p), Veo 3.1 Lite (0,03-0,05 $/s), Kling 2.5 Turbo (0,042 $/s), Wan 2.6 Flash, Grok Imagine, MiniMax H3.
 
