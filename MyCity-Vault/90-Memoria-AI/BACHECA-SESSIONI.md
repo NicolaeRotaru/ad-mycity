@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-03 01:48
+aggiornato: 2026-12-03 22:20
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-03 22:20 | AD (chat dell'AD, `…R8112LdmCd4X3XGs6PCLVc`) | **«Crea un'intera squadra di senior ed esperti che mi aiutano a convincere i negozi/botteghe ad entrare».** Nati otto senior con capofila vendite; comandi «convinci [negozio]», «allenami per [negozio]», «com'è andata da [negozio]», «chi mi presenta qualcuno?». Dettaglio: `MyCity-Vault/07-Agenti/SQUADRA-CONQUISTA-NEGOZI.md`. Da ora i senior sono 128. |
 | 2026-12-03 17:00 | AD, la stessa chat di vast.ai della riga sotto | Per le settimane 3 e 4 dei social ha scelto **«Tutto su vast.ai»**: anche foto e voci su una scheda noleggiata, niente ricarica dell'AI Gateway. 10 $ su vast.ai, tetto 5 $ per questo lavoro. Lo fa la sessione `…L59PteEZubbB8TbAL`. In `DECISIONI.md` alle 17:00 |
 | 2026-12-03 12:50 | AD, chat «Vast.ai access» (`…R8112L3E4QNXxmKVKuh8qB`) | **«Ora creeremo contenuti video solo con vast, gli altri generatori non servono più».** Le clip dei reel si fanno su una scheda noleggiata su vast.ai. Fermi i video dell'AI Gateway, il kit gratuito a mano, Kaggle e Modal; niente cancellato. Ogni noleggio è rosso, con la firma di Nicola. Passata alle sessioni «Social media content strategy» e «Generatore clip video MyCity». In `DECISIONI.md` alle 12:50 |
 | 2026-12-03 11:53 | AD (sessione «Vetrina azienda marketplace», `…NJtSvrXoPqmYPAVGF`) | **Frolla Couture entra «Solo MyCity»**: vende sul marketplace e non prende i servizi. La partita IVA arriva dopo. I prodotti li inserisce Nicola stasera. E **la vetrina che si compila da sola diventa il processo standard**: è il «sì» alla A1 della carta #281. Quaderno: `consegne/sessioni/2026-12-03-vetrina-si-compila-da-sola.md` |

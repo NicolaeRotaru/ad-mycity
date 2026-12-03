@@ -83,5 +83,5 @@ test("la sonda vera sul disco entra in questo verdetto", () => {
   const vero = JSON.parse(readFileSync(join(REPO, "MyCity-Vault/90-Memoria-AI/auto-coscienza/chiusura-loop.json"), "utf8"));
   const v = M.verdettoSquadra({ totale: vero.totale, vuoti: vero.vuoti, fermi: vero.fermi });
   assert.equal(typeof v.utilizzo, "number", "i campi del file vero devono restare quelli che questo verdetto legge");
-  assert.ok(v.totale >= 100, "il roster è di 120 senior: se il file smette di dirlo, questo test lo scopre");
+  assert.ok(v.totale >= 100, "il roster è di 128 senior: se il file smette di dirlo, questo test lo scopre");
 });

@@ -4,7 +4,7 @@
 // PERCHÉ ESISTE (lotto corsia G — AR-187, AR-620, AR-126).
 //
 // ① Il motore che ogni giorno produce le mosse da firmare chiamava SEI nomi scritti a mano dentro
-//    .claude/workflows/giro-operativo.js. L'organigramma è passato da 42 a 120 senior e quella riga
+//    .claude/workflows/giro-operativo.js. L'organigramma è passato da quarantadue a centoventi senior e quella riga
 //    non è mai stata riaperta: 114 senior su 120 non sono mai entrati in turno. Creare un agente e
 //    metterlo al lavoro erano due atti separati, e solo il primo aveva una procedura.
 //

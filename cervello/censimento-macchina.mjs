@@ -46,7 +46,7 @@ export const TITOLO_BACHECA = "🗺️ Com'è fatta la macchina";
  * Ognuna vuole la sua riga. Un nome misurato che non è qui = 🔴 (una cosa nuova non spiegata);
  * un nome qui che non esiste più = 🔴 (la mappa promette un pezzo che non c'è).
  *
- * NON sono sorvegliati per nome i 120 senior (hanno già il loro registro in `agent-registry-check`)
+ * NON sono sorvegliati per nome i 128 senior (hanno già il loro registro in `agent-registry-check`)
  * né i 141 script del cervello (li descrive uno per uno il censimento dei guardiani): lì basta il
  * numero, e il numero si conta da solo.
  */

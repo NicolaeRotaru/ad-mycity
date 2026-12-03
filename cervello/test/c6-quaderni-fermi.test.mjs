@@ -3,7 +3,7 @@
 //
 // La sonda della chiusura del loop, aggiornata ogni sera, dice: 120 quaderni attesi, 105 fermi oltre
 // la soglia dei 7 giorni, 72 vuoti da sempre, solo 15 vivi. Il meccanismo «dopo ogni lavoro lascia
-// una riga atteso→reale» — la forcing-function dichiarata dell'apprendimento dei 120 senior — è
+// una riga atteso→reale» — la forcing-function dichiarata dell'apprendimento dei 128 senior — è
 // decorativo per l'87% del roster.
 //
 // LA FRASE CHE SPIEGA TUTTO: «il segnale esiste, ma il suo consumatore è il giro, che è fermo». Il

@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-03 12:35
+aggiornato: 2026-12-03 22:20
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -334,6 +334,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ## 3 · La macchina
 
+- **La squadra che ti aiuta a convincere i negozi è nata, il collaudo è in corso** (aperto 2026-12-03 22:20, su tua richiesta). Otto senior nuovi con capofila vendite: prepara la visita in una pagina, ti allena in chat, fa il debrief dopo. Si usa con «convinci [negozio]». Da chiudere: il collaudo indipendente, i quaderni dei senior, la richiesta di unione. Dettaglio: `MyCity-Vault/07-Agenti/SQUADRA-CONQUISTA-NEGOZI.md`.
 - **Registrare un fatto nuovo non rimescola più il registro: FATTO, unito il 2026-12-02 alle 14:28.** Il programma dei fatti metteva in ordine alfabetico tutto l'elenco a ogni fatto nuovo. Il registro su main non è in ordine: una riga nuova diventava 269 righe cambiate, e il guardiano della forma dei JSON bocciava. Nicola ha firmato la cura alle 23:30 circa. Adesso il fatto nuovo va in coda e il resto non si muove. La prova nuova è rossa sul codice vecchio e verde sul nuovo (aggiornato 2026-12-01 23:36).
 - **Un fatto si può registrare due volte cambiando le maiuscole (trovato 2026-12-01 23:40, difetto vecchio, minore).** L'ha trovato il collaudo della cura qui sopra. Con l'opzione per i fatti nuovi, «AD.USO-E-CREDITI» nasce accanto a «ad.uso-e-crediti». Così lo stesso fatto avrebbe due valori. Senza quell'opzione l'id sbagliato è già rifiutato. La cura: rifiutare un id nuovo che differisce da uno esistente solo per le maiuscole. È per il senior tech, con la tua firma.
 - **Il metodo dell'anello mancante** (27/11 01:46). L'hai chiesto tu, per usarlo su tutto MyCity. Si parte da chi paga, si guarda la catena fino all'incasso e si cerca il passo che non fa nessuno. Si chiede con «anello mancante su [cosa]». Per ora è solo testo: nessun programma lo fa rispettare. `cervello/metodo-anello-mancante.md`.

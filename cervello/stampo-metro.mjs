@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // AR-129 · AR-287 · AR-289 — il metro che non poteva dire di no.
 //
-// `stampo-check` dichiara «120/120 senior completi». Misurato il 28/7, dietro quel 120/120 c'è:
+// `stampo-check` dichiara «centoventi su centoventi senior completi». Misurato il 28/7, dietro quel 120/120 c'è:
 //
 //   · **72 quaderni su 120 non hanno MAI una riga ESITO.** Il guardiano contava `existsSync`, e un
 //     foglio bianco esiste. (AR-287)

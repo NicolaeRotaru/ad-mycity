@@ -9,7 +9,7 @@
 // sbagliato, deve essere trovato. Se quella torna verde per sbaglio, il perimetro è di nuovo un
 // elenco e il difetto è tornato senza che nessuno lo veda.
 //
-// La seconda che conta davvero è quella sui sottoinsiemi: «73 senior su 120» è una frase giusta, e
+// La seconda che conta davvero è quella sui sottoinsiemi: «73 senior su 128» è una frase giusta, e
 // una guardia che la chiama errore si impara a scorrere in due giorni. Un freno rumoroso è un freno
 // spento — con l'aggravante che sembra acceso.
 
@@ -55,31 +55,31 @@ test("il perimetro si deriva da un elenco di file, in ordine e senza doppioni", 
 });
 
 test("un conteggio vecchio viene trovato, uno giusto no", () => {
-  assert.equal(conteggiDi("COMANDI.md", "la propria architettura: 42 agenti, prompt", 120).length, 1);
-  assert.equal(conteggiDi("COMANDI.md", "i 120 senior della squadra", 120).length, 0);
+  assert.equal(conteggiDi("COMANDI.md", "la propria architettura: 42 agenti, prompt", 128).length, 1);
+  assert.equal(conteggiDi("COMANDI.md", "i 128 senior della squadra", 128).length, 0);
 });
 
 test("il reale+1 è ammesso: l'AD a volte si conta e a volte no", () => {
-  assert.equal(conteggiDi("x.md", "121 agenti", 120).length, 0);
-  assert.equal(conteggiDi("x.md", "122 agenti", 120).length, 1);
+  assert.equal(conteggiDi("x.md", "129 agenti", 128).length, 0);
+  assert.equal(conteggiDi("x.md", "130 agenti", 128).length, 1);
 });
 
-test("LA SECONDA CHE CONTA: «73 senior su 120» è una frase giusta, non un errore", () => {
-  assert.equal(conteggiDi("cervello/eta-referto.mjs", "73 senior su 120 non hanno mai consegnato", 120).length, 0);
-  assert.equal(eParziale("73 senior su 120", "73 senior".length), true);
+test("LA SECONDA CHE CONTA: «73 senior su 128» è una frase giusta, non un errore", () => {
+  assert.equal(conteggiDi("cervello/eta-referto.mjs", "73 senior su 128 non hanno mai consegnato", 128).length, 0);
+  assert.equal(eParziale("73 senior su 128", "73 senior".length), true);
 });
 
 test("anche una scomposizione è un conto di un gruppo, non del roster", () => {
-  assert.equal(conteggiDi("x.md", "26 agenti: 13 revisori + 13 verificatori", 120).length, 0);
+  assert.equal(conteggiDi("x.md", "26 agenti: 13 revisori + 13 verificatori", 128).length, 0);
 });
 
 test("ma un numero secco resta un errore: la tolleranza non diventa un buco", () => {
-  assert.equal(conteggiDi("x.md", "40 agenti al lavoro", 120).length, 1);
+  assert.equal(conteggiDi("x.md", "40 agenti al lavoro", 128).length, 1);
   assert.equal(eParziale("40 agenti al lavoro", "40 agenti".length), false);
 });
 
 test("su più file il conto non perde pezzi", () => {
-  const fuori = conteggiSbagliati({ "a.md": "42 agenti", "b.md": "40 senior", "c.md": "120 agenti" }, 120);
+  const fuori = conteggiSbagliati({ "a.md": "42 agenti", "b.md": "40 senior", "c.md": "128 agenti" }, 128);
   assert.equal(fuori.length, 2);
   assert.deepEqual(fuori.map((f) => f.file).sort(), ["a.md", "b.md"]);
 });

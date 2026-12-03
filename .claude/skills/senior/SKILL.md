@@ -1,7 +1,7 @@
 ---
 name: senior
 description: >-
-  Aprila per guardare A FONDO la squadra dei 120 senior in `.claude/agents/` — non l'elenco, ma se
+  Aprila per guardare A FONDO la squadra dei 128 senior in `.claude/agents/` — non l'elenco, ma se
   funzionano davvero. Vale quando un agente risponde male, non si accende quando dovrebbe, si
   sovrappone a un altro, non consegna nel formato dovuto, quando serve sapere quali sono vivi e quali
   dormono, quando manca un mandato scoperto, o quando `salute` ha trovato rosso su quell'organo.
