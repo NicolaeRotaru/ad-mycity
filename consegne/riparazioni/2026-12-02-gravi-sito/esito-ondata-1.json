@@ -1,0 +1,307 @@
+{
+  "ondata": 1,
+  "base": "07d6c336ab88f09d79f5ae451b377def1b6582f2",
+  "tetto": 12,
+  "agenti_usati": 10,
+  "saltati_per_tetto": [
+    "correggi:migrations-126-radiografia-22-agosto-sql"
+  ],
+  "pacchetti": [
+    {
+      "chiave": "app/api/cron/operational-alerts/route.ts",
+      "ramo": "fix/ondata-1-app-api-cron-operational-alerts-route-ts",
+      "worktree": "/home/user/mycity-ondate/o1-app-api-cron-operational-alerts-route-ts",
+      "commit": "",
+      "esito": "non_regge",
+      "motivo": "nessun commit sul ramo",
+      "chiusi": [],
+      "parziali": [
+        {
+          "chiave": "qa-flussi|un ordine fermo su «accettato» o «ritirato dal fattorino» non fa suonare nessun allarme e non scade mai",
+          "perche": "Gli allarmi ci sono già sulla base (route.ts 5d, 6b). Manca la scadenza automatica dell'accettato: annullo con rimborso o passaggio all'amministrazione. Decide Nicola, nessuna traccia in DECISIONI."
+        }
+      ]
+    },
+    {
+      "chiave": "lib/email/client.ts",
+      "ramo": "fix/ondata-1-lib-email-client-ts",
+      "worktree": "/home/user/mycity-ondate/o1-lib-email-client-ts",
+      "commit": "ce8547a",
+      "esito": "regge",
+      "motivo": "",
+      "chiusi": [
+        "api-backend|se l'email «nuovo ordine» al negozio non parte, nessuno se ne accorge e nessuno la rimanda"
+      ],
+      "parziali": []
+    },
+    {
+      "chiave": "app/orders/[id]/return/page.tsx",
+      "ramo": "fix/ondata-1-app-orders-id-return-page-tsx",
+      "worktree": "/home/user/mycity-ondate/o1-app-orders-id-return-page-tsx",
+      "commit": "29a87451f2504902b91c6084ff48854f29a3b548",
+      "esito": "regge",
+      "motivo": "",
+      "chiusi": [
+        "privacy-legale|le foto dei resi restano pubbliche su internet per sempre, anche dopo che il cliente cancella l'account"
+      ],
+      "parziali": [
+        {
+          "chiave": "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+          "perche": "Già chiuso sulla base (R07-002, R04-001): la pagina chiede a GET /api/returns/create e spegne il motivo, la rotta usa recesso-per-categoria. Nessuna prova può cadere, niente da correggere."
+        }
+      ]
+    },
+    {
+      "chiave": "migrations/126_radiografia_22_agosto.sql",
+      "ramo": "fix/ondata-1-migrations-126-radiografia-22-agosto-sql",
+      "worktree": "/home/user/mycity-ondate/o1-migrations-126-radiografia-22-agosto-sql",
+      "commit": "bf93e54",
+      "esito": "non_regge",
+      "motivo": "correzione: la squadra non ha consegnato · motivi: sito: 126+195 in ordine: la 195 toglie il trigger della 126. Focaccia legacy senza allergeni spostata in Pane o col peso cambiato: 23514, e l'app la ammette. Prova: npx vitest run /tmp/claude-0/-home-user/cd01b3cb-b01a-5086-8a9b-87a97497bc8b/scratchpad/zz-collaudo-catena-195.test.ts | sito: node --experimental-strip-types /tmp/claude-0/-home-user/cd01b3cb-b01a-5086-8a9b-87a97497bc8b/scratchpad/p126/con195.mts /home/user/mycity-ondate/o1-migrations-126-radiografia-22-agosto-sql esce 1: con la 195 dopo la 126 resta solo zz_; spostamento in Pane e cambio di peso danno  | grave nato: La correzione sta dentro la 126 gia' applicata: lo script la salta per numero e la produzione tiene il trigger vecchio (prova: Diventa rosso se f: psql \"$SUPABASE_DB_URL\" -Atc \"select prosrc like '%v_radice_prima%' from pg_proc where proname='alimentare_senza_allergeni_non_si_pubblica'\")",
+      "chiusi": [
+        "api-backend|un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta"
+      ],
+      "parziali": []
+    },
+    {
+      "chiave": "components/Segnala.tsx",
+      "ramo": "fix/ondata-1-components-segnala-tsx",
+      "worktree": "/home/user/mycity-ondate/o1-components-segnala-tsx",
+      "commit": "c7e175c0274f56a0e98f57b249761489ac0a2a98",
+      "esito": "non_regge",
+      "motivo": "nessun difetto chiuso",
+      "chiusi": [],
+      "parziali": [
+        {
+          "chiave": "privacy-legale|le recensioni dei clienti non si possono segnalare, mentre i termini promettono di togliere quelle non genuine",
+          "perche": "Segnalare si poteva già alla base e i Termini ora lo dicono. Manca il togliere, fuori territorio (admin/segnalazioni:140, accogli). Senza colonna 'nascosta' vuol dire cancellare: rosso."
+        }
+      ]
+    }
+  ],
+  "registro": [
+    {
+      "titolo": "L'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+      "gravita": "minore",
+      "dove": "app/api/cron/operational-alerts/route.ts:445-451 (ASSIGNED filtrato con .lt('ready_at', 30 min fa), limit 10 senza ordine)",
+      "nato_dal_lotto": false,
+      "pacchetto": "app/api/cron/operational-alerts/route.ts",
+      "prova": "Letto nel codice, non provato con una prova. Esempio: un ordine pronto da 2 ore e preso dal fattorino un minuto fa fa scattare subito DELIVERY_STALLED («non ritirato da >30min»).",
+      "fonte": "squadra"
+    },
+    {
+      "titolo": "Se la lettura dell'indirizzo del negozio fallisce, il «Nuovo ordine» salta in silenzio: niente avviso, niente coda",
+      "gravita": "grave",
+      "dove": "lib/stripe/webhook/ordini.ts:430-432 · app/api/orders/cod/route.ts:2136-2138",
+      "nato_dal_lotto": false,
+      "pacchetto": "lib/email/client.ts",
+      "prova": "getUserById non lancia: risponde {data:{user:null}, error}; l'errore non si legge e `if (!sellerEmail) return;` rende undefined, che avvisaSeLaPostaNonParte ignora (vuole ok===false).",
+      "fonte": "squadra"
+    },
+    {
+      "titolo": "L'avviso agli amministratori dice «Avvisa tu il destinatario» anche quando l'email è già in coda",
+      "gravita": "minore",
+      "dove": "lib/stripe/webhook/posta-non-partita.ts:48-56",
+      "nato_dal_lotto": false,
+      "pacchetto": "lib/email/client.ts",
+      "prova": "Su ok:false il testo non distingue tra «rimessa in coda» e «persa»: rischio di doppio avviso manuale al negozio.",
+      "fonte": "squadra"
+    },
+    {
+      "titolo": "Le foto dei resi stanno ancora nel secchio pubblico products finché il conto del cliente è attivo",
+      "gravita": "grave",
+      "dove": "lib/storage/foto-del-reso.ts:37 (secchioDelleFotoDelReso) · lib/storage/regole-secchi.ts (manca la riga 'returns') · scripts/backup-db.sh:413",
+      "nato_dal_lotto": false,
+      "pacchetto": "app/orders/[id]/return/page.tsx",
+      "prova": "Il passaggio richiede la migrazione 500 applicata (DB, rosso), poi la riga 'returns' in regole-secchi e 'returns' in SECCHI_CON_FILE_PERSONALI e SECCHI_SVUOTATI_DALL_APP: tutto fuori territorio. Il guardiano in onda3-r04-002 riga 241 lo impone già.",
+      "fonte": "squadra"
+    },
+    {
+      "titolo": "Rimettere la 126 dopo la 195 riaccende il vecchio trigger accanto al nuovo",
+      "gravita": "minore",
+      "dove": "migrations/126 (DROP/CREATE TRIGGER prodotti_alimentari_allergeni) contro il commento della 195, che dice che la 126 non tocca il guardiano della 195",
+      "nato_dal_lotto": false,
+      "pacchetto": "migrations/126_radiografia_22_agosto.sql",
+      "prova": "Se la 126 gira dopo la 195, crea di nuovo prodotti_alimentari_allergeni, che scatta insieme a zz_prodotti_alimentari_dichiarazioni. Con questo fix il vecchio trigger non blocca più i salvataggi che non peggiorano niente.",
+      "fonte": "squadra"
+    },
+    {
+      "titolo": "Il trigger 126 scatta prima di trg_auto_republish: una bozza rimessa in vendita dallo stock passa senza controllo",
+      "gravita": "minore",
+      "dove": "migrations/126: il trigger guarda solo UPDATE OF status, attributes, category_id e il suo nome viene prima in ordine alfabetico; corretto nella 195, che va ancora firmata",
+      "nato_dal_lotto": false,
+      "pacchetto": "migrations/126_radiografia_22_agosto.sql",
+      "fonte": "squadra"
+    },
+    {
+      "titolo": "Un messaggio segnalato non si può accogliere né togliere dal pannello",
+      "gravita": "minore",
+      "dove": "app/admin/segnalazioni/page.tsx:137-140 (puoTogliere esclude 'messaggio'); app/api/segnalazioni/route.ts:390",
+      "nato_dal_lotto": false,
+      "pacchetto": "components/Segnala.tsx",
+      "prova": "Su una scheda con tipo 'messaggio' e decisione 'accolta', decidi lancia 'Per questo tipo di contenuto non c'è ancora un modo di toglierlo da qui'. La PATCH risponde 'non si toglie da qui'.",
+      "fonte": "squadra"
+    },
+    {
+      "titolo": "Le recensioni non hanno un modo di essere nascoste: si possono solo cancellare",
+      "gravita": "grave",
+      "dove": "lib/database.types.ts reviews/store_reviews Row (nessuna colonna di visibilità); app/api/segnalazioni/route.ts:382-388 controlla solo che la riga esista",
+      "nato_dal_lotto": false,
+      "pacchetto": "components/Segnala.tsx",
+      "prova": "Le Row di reviews e store_reviews non hanno is_public, nascosta o archiviata. contenutoAncoraOnline considera tolta una recensione solo se la riga non esiste più. Va in contrasto con la regola «non si cancella, si archivia».",
+      "fonte": "squadra"
+    },
+    {
+      "titolo": "Con la 195 decide un altro guardiano: un alimento in vendita senza allergeni, spostato o modificato, non si salva",
+      "gravita": "grave",
+      "dove": "migrations/195 (e 363), alimento_senza_dichiarazioni_non_si_pubblica: v_cambia su attributes/category_id, contro controlloDellaModifica (prontoPerLaVendita.ts:122)",
+      "nato_dal_lotto": false,
+      "pacchetto": "migrations/126_radiografia_22_agosto.sql",
+      "prova": "Prova della squadra con dentro il blocco 126 più il file 195, su Postgres usa e getta: i casi «sottocategoria» e «altro campo» danno 23514 invece di ok. Copia in /tmp/claude-0/-home-user/cd01b3cb-b01a-5086-8a9b-87a97497bc8b/scratchpad/zz-collaudo-catena-195.test.ts",
+      "fonte": "collaudo A"
+    },
+    {
+      "titolo": "La correzione sta in una migrazione già applicata: nel database vero non cambia nulla finché qualcuno non riesegue il blocco",
+      "gravita": "minore",
+      "dove": "migrations/126_radiografia_22_agosto.sql: CREATE OR REPLACE della funzione dentro la 126 (22/8), nessuna migrazione nuova nel delta",
+      "nato_dal_lotto": true,
+      "pacchetto": "migrations/126_radiografia_22_agosto.sql",
+      "prova": "git diff --stat 07d6c33 bf93e54 -- migrations/ elenca solo la 126. Una 126 già passata non si riesegue da sola. Con la 195 applicata il trigger della 126 non esiste più (DROP TRIGGER prodotti_alimentari_allergeni).",
+      "fonte": "collaudo A"
+    },
+    {
+      "titolo": "Con la 195 il trigger della 126 sparisce: un alimento vecchio senza allergeni, spostato o ritoccato, resta rifiutato",
+      "gravita": "grave",
+      "dove": "migrations/195_un_alimento_senza_ingredienti_non_si_pubblica.sql: DROP TRIGGER prodotti_alimentari_allergeni, poi zz_prodotti_alimentari_dichiarazioni con v_cambia su attributes/category_id",
+      "nato_dal_lotto": false,
+      "pacchetto": "migrations/126_radiografia_22_agosto.sql",
+      "prova": "Script con195.mts nello scratchpad p126, sul worktree 126: exit 1. Spostamento Alimentari->Pane e cambio di peso danno 23514; controlloDellaModifica li ammette (null). Con la sola 126: tutti ok. Il cambio di prezzo a scheda identica passa gia' con la 195.",
+      "fonte": "collaudo B"
+    },
+    {
+      "titolo": "Con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email",
+      "gravita": "minore",
+      "dove": "lib/email/client.ts rimettiInCoda (metadata senza idempotencyKey) chiamata ora anche da rimandaQuandoLaPostaTorna; esempio: ripresa del rimborso, lib/stripe/payout.ts:2715",
+      "nato_dal_lotto": true,
+      "pacchetto": "lib/email/client.ts",
+      "prova": "Rimborso emesso, poi ripreso, con RESEND_API_KEY assente in production: due righe posta_rimandata con chiavi email-queue/<id> diverse, quindi Resend non le riconosce come doppione",
+      "fonte": "collaudo B"
+    },
+    {
+      "titolo": "La campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni dopo",
+      "gravita": "minore",
+      "dove": "app/api/orders/cod/route.ts:206-222 e lib/stripe/webhook/posta-non-partita.ts:70-90; la scadenza a 3 giorni (scade_at) e' nel giro send-emails, e vale anche per ordini gia' annullati",
+      "nato_dal_lotto": true,
+      "pacchetto": "lib/email/client.ts",
+      "fonte": "collaudo B"
+    }
+  ],
+  "copertura": [
+    {
+      "dimensione": "prova della macchina rilanciata in worktree pulito",
+      "file": [
+        "lib/email/client.ts",
+        "app/orders/[id]/return/page.tsx",
+        "migrations/126_radiografia_22_agosto.sql"
+      ],
+      "trovati": 0,
+      "lente": "A"
+    },
+    {
+      "dimensione": "variante scomoda sul codice di oggi senza mutarlo",
+      "file": [
+        "app/api/cron/send-emails/route.ts",
+        "app/api/orders/cod/route.ts",
+        "lib/storage/carica-immagine.ts",
+        "migrations/195_un_alimento_senza_ingredienti_non_si_pubblica.sql",
+        "migrations/363_l_obbligo_degli_allergeni_e_una_proprieta_della_categoria.sql",
+        "lib/products/prontoPerLaVendita.ts"
+      ],
+      "trovati": 2,
+      "lente": "A"
+    },
+    {
+      "dimensione": "architettura",
+      "file": [
+        "lib/email/client.ts",
+        "lib/storage/carica-immagine.ts",
+        "lib/storage/percorso-caricamento.ts",
+        "lib/account/cancellazione.ts",
+        "lib/storage/foto-del-reso.ts"
+      ],
+      "trovati": 1,
+      "lente": "B"
+    },
+    {
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "lib/stripe/webhook/comune.ts",
+        "lib/stripe/webhook/ordini.ts",
+        "lib/stripe/payout.ts",
+        "lib/stripe/webhook/rimborsi.ts",
+        "lib/stripe/webhook/fascia-al-pagamento.ts",
+        "lib/stripe/webhook/giftcard.ts",
+        "lib/stripe/webhook/posta-non-partita.ts"
+      ],
+      "trovati": 0,
+      "lente": "B"
+    },
+    {
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/orders/cod/route.ts",
+        "tests/unit/ondata1-posta-spenta-rimanda-nuovo-ordine.test.ts",
+        "app/api/returns/create/route.ts",
+        "tests/unit/un-alimento-gia-in-vendita-senza-allergeni-si-salva-dal-modulo.test.ts",
+        "app/api/cron/send-emails/route.ts",
+        "lib/products/prontoPerLaVendita.ts"
+      ],
+      "trovati": 1,
+      "lente": "B"
+    },
+    {
+      "dimensione": "qa-flussi",
+      "file": [
+        "app/orders/[id]/return/page.tsx"
+      ],
+      "trovati": 0,
+      "lente": "B"
+    },
+    {
+      "dimensione": "rls-database",
+      "file": [
+        "migrations/002_categories_and_extras.sql",
+        "migrations/126_radiografia_22_agosto.sql",
+        "migrations/195_un_alimento_senza_ingredienti_non_si_pubblica.sql",
+        "scripts/applica-migrazioni-mancanti.sh"
+      ],
+      "trovati": 2,
+      "lente": "B"
+    },
+    {
+      "dimensione": "frontend-ux",
+      "file": [
+        "components/seller/ReturnRequestCard.tsx",
+        "next.config.js"
+      ],
+      "trovati": 0,
+      "lente": "B"
+    },
+    {
+      "dimensione": "privacy-legale",
+      "file": [
+        "tests/unit/ondata1-la-foto-del-reso-non-resta-in-cache-un-anno.test.tsx"
+      ],
+      "trovati": 0,
+      "lente": "B"
+    }
+  ],
+  "chiedi_a_nicola": true,
+  "motivo": "3 pacchetti su 5 non reggono dopo un giro di correzione: decide Nicola (regola ①: al massimo due ondate per funzione)",
+  "prossimi_passi": [
+    "ricuci i rami che reggono sopra 07d6c336ab88f09d79f5ae451b377def1b6582f2 e lancia npm run verify UNA volta",
+    "registra la copertura: node cervello/radiografia-in-corsa.mjs registra --repo /home/user/mycity --dimensione <dimensione> --toccati --trovati <n>, per ogni riga di copertura",
+    "scrivi il registro nel registro del sito (vecchi e minori nati: diventano schede delle ondate dopo)",
+    "il conto: node cervello/conto-token.mjs --workflow <runId> (va nel referto)"
+  ]
+}

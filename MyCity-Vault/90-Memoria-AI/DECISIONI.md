@@ -2093,6 +2093,32 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Collegato:** due prove dipendevano dall'ora. La `16-i-filtri-tagliano-nel-database` era rossa alle 23:59, perché il negozio di prova chiudeva alle 23:59. La `contanti-lo-stesso-carrello-giorni-dopo-e-un-ordine-nuovo` era rossa fra mezzanotte e l'una, perché «domani» cambiava giorno. Corrette tutte e due nella mycity#400.
 - **Non fatto:** la prova di velocità `riparazione-r21-prezzo-pagato-veloce`, rossa sulle macchine lente (2,78 volte contro le 3 richieste). È proposta a Nicola come lavoro a parte: cambiarle la soglia è una scelta.
 
+## 2026-12-02 16:40 — Riparazione dei gravi del sito, ondata 1 (🟡, «via» di Nicola alle 15:20 circa)
+- **Cosa ha chiesto Nicola:** «chiudi i gravi del sito», poi «Via» sul piano con preventivo (atteso 65 $, tetto 85 $).
+- **Perimetro:** 44 seri nel registro; 24 riservate e 5 non codice fuori; tolte prima di partire 3 voci già a posto in produzione (grilletto delle email pronto/consegnato, chiavi Resend, «Bonifico fatto»). Il codice sconto resta fuori: spento al lancio.
+- **Correzione di un mio errore:** avevo detto a Nicola che i lavori a orario erano rotti dal 30/7. Sono fermi apposta dal 31/10 (`lib/cron/fermo-dei-lavori.ts`), finché non si fa il primo giro a mano e lui mette `LAVORI_A_ORARIO=accesi`. Corretto nel messaggio dopo, prima di lavorare.
+- **Ondata 1** (workflow `ondata-snella`, wf_f88b0a14-a8e, 10 agenti, 0,88 milioni di token senza cache): 5 pacchetti, 2 reggono (email «nuovo ordine» che va in coda con la posta spenta; foto del reso non più in cache per un anno). Non reggono 3: ordine accettato fermo (manca una scelta di Nicola), allergeni contro la 126 (la 195 toglie quel trigger), recensioni (segnalare c'era già, manca nascondere).
+- **Registro:** 11 voci nuove (4 gravi, 7 minori; 2 minori nate dal lotto), note sulle 6 voci lavorate. Chiusure solo dopo che Nicola unisce.
+- **Fermo:** il workflow chiede Nicola (3 pacchetti su 5 non reggono). L'ondata 2 (payout, posizione del negozio, voto nel rapporto) parte solo con un suo sì.
+
+## 2026-12-03 00:40 — Riparazione dei gravi del sito: le quattro scelte di Nicola e l'ondata 2 (🟡)
+- **Cosa ha risposto Nicola** (circa 00:30): «1 a te, 2 sì, 3 sì, 4 via».
+  1. Ordine accettato e mai «Pronto»: passa a lui, il sito non annulla e non rimborsa da solo. L'allarme agli amministratori c'è già; si aggiunge la prova che la scelta tenga.
+  2. Recensioni: sì alla casella «nascosta». Serve una migrazione: la scrivo, si applica solo dopo «ok migrazioni».
+  3. Allergeni: il blocco resta, il modulo dice «aggiungi gli allergeni per salvare». Letto in produzione: il guardiano vivo è quello della 195, non della 126.
+  4. Ondata 2: via.
+- **Unita da Nicola:** mycity#405 (cbe7964). Scritte 2 chiusure nel registro con la prova (`chiudi-sito.mjs`, frammenti in `consegne/riparazioni/2026-12-02-gravi-sito/chiusure-405/`). Le due prove girano verdi su main.
+- **Ondata 2** (workflow `ondata-snella`, wf_7b780cf6-35c, base main 81ae0ca): 5 pacchetti, nessuna migrazione tranne una possibile nel pacchetto dei rimborsi (`999zl`, codice che regge anche prima che sia applicata). Pacchetti: rimborso dopo il bonifico, «Nuovo ordine» che salta se l'indirizzo del negozio non si legge, allergeni, ordine accettato mai «Pronto», posizione del negozio.
+- **Ondata 3, dopo:** recensioni nascoste (migrazione `999zm`), foto dei resi in un secchio privato (migrazione), voto nel rapporto. Spostata la minore sulla chiave di idempotenza della coda: tocca anche il file dei rimborsi.
+- **Costo:** l'ondata 2 ha 5 voci invece di 4, perché le scelte 1 e 2 aggiungono lavoro. Stima 15-20 $ per l'ondata 2 e 8-10 $ per la 3.
+
+## 2026-12-03 02:00 — Riparazione dei gravi del sito: esito dell'ondata 2 e partenza dell'ondata 3 (🟡)
+- **Ondata 2** (wf_7b780cf6-35c, 12 agenti su 12): reggono 3 pacchetti su 5. Il rimborso dopo il bonifico diventa un debito del negozio (migrazione `999zl`, da applicare dopo «ok migrazioni»; senza, il rimborso passa e Nicola è avvisato). L'ordine accettato e mai «Pronto» passa a Nicola, con la prova della scelta. La posizione del negozio non viene più confermata da una risposta in ritardo.
+- **Unite** sul ramo del sito `ccr-6472e7d5-oketeb` (ripartito da main `81ae0ca`): `npm run verify` con 16.955 prove passate e 2 rosse, cioè il file dei tipi da rigenerare. Rigenerato in `8407fa1`: 17 prove su 17 verdi, `tsc` pulito. Richiesta di unione: mycity#411.
+- **Non reggono dopo la correzione**, per la regola «al massimo due ondate per funzione» decide Nicola. ① «Nuovo ordine» quando l'indirizzo del negozio non si legge: il grave è riparato sul ramo, resta la frase «avvisa tu» quando Resend rifiuta (si corregge in `lib/email/client.ts`, fuori territorio). ② Allergeni: resta il caso di una categoria con l'obbligo fuori da «alimentari». Letto in produzione: oggi non ce n'è nessuna. Il ramo ripara anche «Esaurito», grave vero per 4 prodotti su 5 di Pane Quotidiano.
+- **Registro:** 9 voci nuove (3655-3663: 1 grave, «Esaurito»; 8 minori, una declassata dall'AD con la prova dei dati). Note sulle voci lavorate.
+- **Ondata 3** lanciata alle 01:58 (wf_5a66b57d-5c9, base `8407fa1`): recensioni nascoste (migrazione `999zm`), foto dei resi nel magazzino chiuso `returns`, voto nel rapporto. Il magazzino chiuso esiste già in produzione con le sue regole (letto alle 01:55): serve solo accenderlo nel codice, senza migrazione.
+- **Quota:** `get_session` dice avviso sul limite settimanale fino al 9/12 alle 02:00, nessun uso extra. La sessione è a 48,68 $ (20,72 $ alla fermata 2).
 
 ## 2026-12-02 20:15 — I social di MyCity e SDG: strategia, calendari di 30 giorni e motore dei contenuti (🟢 creare · 🔴 pubblicare)
 - **Chi l'ha chiesto:** Nicola, 2/12/2026 nel pomeriggio: «è giunta l'ora di creare i social dei miei siti». Ogni giorno 2-3 storie e un post, reel o carosello, ovunque (Instagram, Facebook, TikTok), niente campagne a pagamento, il massimo della gente raggiunta a Piacenza, foto e video fatti con l'AI. Poi: «buona parte dei contenuti devono avere la foto realistica di sfondo».
@@ -2244,3 +2270,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Due chat, una scelta:** verso l'01:40 Nicola ha dato lo stesso via alla sessione delle nove voci riservate («Rinnova e unisci»). Quel rinnovo, fino al 10/12, è entrato con la #1172 alle 01:44. Il rinnovo dell'AD, fino al 9/12, è stato lasciato cadere per non avere due date.
 - **Perché:** togliere il programma senza la cura di AR-969 fa nascere falsi allarmi «difesa-rimossa». La cura aspetta ancora la scelta di Nicola sul terzo tentativo («R-F»).
 - **Colore:** 🟡 modifica alla macchina, firmata da Nicola. Se il 10/12 la cura non c'è, si rinnova solo con un perché nuovo.
+
+## 2026-12-03 08:15 — Il link del preventivo perde il riquadro «I prodotti del tuo negozio»
+- **Cosa:** alle 08:08 Nicola ha mandato la foto del link del preventivo e ha scritto «"I prodotti del tuo negozio" toglielo». Alla domanda su cosa togliere ha scelto tutto il riquadro, non solo il titolo. Chi entra «Solo MyCity» non risponde più a quanti prodotti, che giorni e che momento, e non viene più fermato. L'avviso a Nicola ora gli dice di chiederlo e scriverlo in Admin → Prodotti da inserire. La pagina di Admin resta.
+- **Perché:** decisione di Nicola. Il riquadro era nato poche ore prima (mycity#413, unita).
+- **Colore:** 🟡 codice del sito in un ramo. Richiesta di unione mycity#416, la firma sul merge è di Nicola.
+
+## 2026-12-03 08:50 — Il «Solo MyCity» del venditore non si cambia più dal link del preventivo
+- **Cosa:** verso le 08:30 Nicola ha scritto «il cliente non può cambiare ciò che aveva selezionato il venditore». L'AD ha spiegato cosa aveva capito e Nicola ha risposto «Hai capito bene». Il buco: il «Solo MyCity» del venditore si salvava come abbonamento vuoto, e dal link il titolare poteva scegliere un abbonamento e i servizi. Ora vede solo il negozio su MyCity, fermo, e il server rifiuta un abbonamento mandato a mano.
+- **Cosa resta uguale:** senza venditore l'abbonamento lo sceglie il titolare. Con un abbonamento del venditore e i servizi lasciati vuoti, i servizi li sceglie il titolare: è la regola del 2/12, che Nicola non ha cambiato.
+- **Colore:** 🟡 codice del sito in un ramo, nella stessa richiesta di unione della mycity#416. La firma sul merge è di Nicola.

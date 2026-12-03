@@ -2391,6 +2391,20 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 <!-- SUPERVISIONE-NEGOZI:FINE -->
 
+## Scegli cosa fare di quattro riparazioni del sito rimaste in sospeso (aggiunta 2026-12-03 09:05)
+- **Reparto:** l'AD, campagna «chiudi i gravi del sito» del 2-3/12.
+- **Colore:** 🔴. Ogni riparazione unita va subito online sul sito vero. Per le recensioni serve anche «ok migrazioni».
+- **Il perché:** quattro riparazioni non hanno superato il collaudo dopo un giro di correzione. La regola dice che a quel punto decide Nicola.
+- **Contenuto:** per ognuna basta una parola fra «unisci», «riprova» e «lascia».
+  - Email «nuovo ordine» quando il sito non legge l'indirizzo del negozio. Il consiglio è «unisci»: il difetto grave è riparato, resta una frase sbagliata nell'avviso.
+  - Alimenti senza allergeni. Il consiglio è «unisci»: il modulo dice cosa manca, e il caso che resta oggi non ha dati.
+  - Recensioni nascoste. Il consiglio è «unisci»: una recensione segnalata si nasconde senza cancellarla. Resta la pagella del negozio, che la conta ancora nel voto.
+  - Voto senza «Google» nel rapporto. Il consiglio è «lascia»: la riparazione scarta per errore gli alberghi.
+- **Cosa cambia:** con «unisci» apro una richiesta per ogni riparazione, e la unisci tu. Esempio: le recensioni nascoste vanno online, e la casella si accende dopo il tuo «ok migrazioni».
+- **Se va bene:** le voci gravi si chiudono nel registro, con la loro prova. Il quaderno è consegne/riparazioni/2026-12-02-gravi-sito/PIANO.md.
+
+---
+
 ## Rispondi alle domande che sbloccano 68 difetti, anche poche alla volta (aggiunta 2026-11-29 03:25)
 - **Reparto:** l'AD, con @segreteria-ea che ha diviso le schede.
 - **Colore:** 🟢. Sono domande: rispondere non cambia niente da solo, ogni risposta la scrivo io nelle schede.
@@ -2421,18 +2435,6 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
   2. **A mano:** vercel.com/new → importa il repository `SDG` → Deploy; poi Settings → Git → ramo di produzione `ccr-3e25a9cc-8rdzdt`. Per il Caffè: importa `ad-mycity` con cartella principale `consegne/clienti/caffe-di-piacenza/sito`, dopo aver unito la PR della memoria.
 - **Cosa cambia:** il sito del Caffè di Piacenza diventa visibile a un indirizzo suo e compare, dal vivo, nella voce «Sito web» del suo pannello MyCity. Il sito SDG va online coi prezzi nuovi.
 - **Se va bene:** il titolare del Caffè vede il suo sito in anteprima e conferma orari e menu; poi tolgo la scritta «Anteprima» e lo apro a Google.
-
----
-
-## Unisci la pagina nuova del link del preventivo, coi tre abbonamenti e il codice dell'email (aggiunta 2026-11-27 17:40)
-
-> ✅ 2026-11-27 17:55 — Fatto: Nicola ha detto sì, la sessione delle PR ha unito la mycity#349.
-
-- **Reparto:** @tech, con @security per il collaudo.
-- **Colore:** 🔴. L'unione manda il sito online.
-- **Contenuto:** NicolaeRotaru/mycity#349. Il link apre la pagina coi tre abbonamenti, la scelta del venditore già segnata. Il titolare conferma col codice dell'email ed entra nella sua pagina. Nessun aggiornamento del database e nessuna chiave obbligatoria: il segreto `CODICE_PREVENTIVO_SECRET` su Vercel è facoltativo.
-- **Cosa cambia:** il prossimo titolare che apre il link, per esempio quello di Grida Caffè, vede subito il Business segnato. Conferma, scrive il codice ed entra con l'abbonamento sbloccato, senza passare dalla demo.
-- **Se va bene:** al primo titolare vero si guarda che il codice arrivi e che l'ingresso funzioni. Poi si chiudono i tre minori del registro, a partire dall'avviso quando un link si ferma per troppi tentativi.
 
 ---
 
