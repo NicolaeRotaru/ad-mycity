@@ -10,6 +10,11 @@
  "tetto_da_cablare": 3,
  "_tetto_perche": "Quattro strumenti trovati costruiti e mai messi di guardia dalla corsia A del lotto 34, oltre ai due che il lotto ha cablato davvero (permessi-check, non-vacuita) e ai tre che sono una scelta scritta (libreria/decisione). Non sono stati riparati qui di proposito: allargare un lotto oltre la sua malattia è il modo in cui i lotti non finiscono. Il tetto esiste perché da qui in avanti il numero possa solo scendere — chi ne cabla uno abbassa questo numero nello stesso lavoro. Sceso da 4 a 3 il 22/8/2026 (AR-703): `salute-onesta.mjs` adesso lo esegue la visita, e la sua voce qui non serve più.",
  "motivi": {
+  "kit-visita-check.mjs": {
+   "motivo": "cablato",
+   "dove": "cervello/test/kit-visita-check.test.mjs",
+   "perche": "Nato il 2026-12-03 dal collaudo della squadra conquista negozi. Il suo verdetto sul repo vero è una prova della suite: ogni foglio della visita in consegne/vendite/ nato dopo l'ultimo cambio dei fatti che usa deve tornare col registro, quindi un foglio con un prezzo, un bando, una garanzia o una consegna vecchi non passa la CI. I fogli più vecchi sono storia e non si giudicano; con zero fogli la prova si dichiara saltata invece di passare muta. Prima di consegnare un foglio, vendite lo lancia anche a mano sul file (COMANDI, «convinci [negozio]»)."
+  },
   "collaudo.mjs": {
    "motivo": "libreria",
    "dove": "cervello/cancello-stop.mjs",

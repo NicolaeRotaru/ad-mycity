@@ -2047,7 +2047,7 @@ Solo con questo, i 2 pallini della Cabina diventano verdi (o rossi veri, se un g
 
 **⚠️ Aggiornato il 25/10: l'elenco qui sotto era indietro di 19 programmi** (il 23/8 lo era di 51). Dieci erano entrati nel documento ma non in questa card. Nove non li vedeva lo strumento che rifà l'elenco. Adesso una prova diventa rossa se questa card resta indietro rispetto a chi lancia.
 
-Al posto di `"Bash(node cervello/*.mjs:*)"` — 144 righe:
+Al posto di `"Bash(node cervello/*.mjs:*)"` — 146 righe:
 
 ```json
       "Bash(node cervello/adozione-medicine.mjs:*)",
@@ -2113,6 +2113,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 144 righe:
       "Bash(node cervello/intelligence-agenda.mjs:*)",
       "Bash(node cervello/istante-cancello.mjs:*)",
       "Bash(node cervello/keyword-owner-check.mjs:*)",
+      "Bash(node cervello/kit-visita-check.mjs:*)",
       "Bash(node cervello/letargo.mjs:*)",
       "Bash(node cervello/lezione-nuova.mjs:*)",
       "Bash(node cervello/macchina-del-tempo.mjs:*)",
@@ -2390,6 +2391,25 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 ---
 
 <!-- SUPERVISIONE-NEGOZI:FINE -->
+
+## Scegli cosa fare del controllo sui fogli della visita, bocciato tre volte (aggiunta 2026-12-03 23:25)
+- **Reparto:** @vendite, con l'AD.
+- **Colore:** 🟡. Non tocca soldi, negozi o clienti.
+- **Il perché:** su 33 frasi false scritte in modo nuovo il controllo ne ha prese 2. Al terzo rosso scegli tu.
+- **Contenuto:** le tre strade sono in consegne/vendite/2026-12-03-due-scelte-squadra-conquista.md. Consiglio «restringi»: resta da lanciare a mano.
+- **Cosa cambia:** con «restringi» il foglio si rilegge a occhio. Con «semplifica» un prezzo sbagliato non entra più.
+- **Se va bene:** rispondi «restringi», «semplifica» o «continua».
+
+---
+
+## Fai sistemare quattro righe vecchie del registro e del contesto, che dicono il contrario di oggi (aggiunta 2026-12-03 23:25)
+- **Reparto:** l'AD, con @vendite.
+- **Colore:** 🟡. Sono righe che i senior leggono prima di proporre qualcosa ai negozi.
+- **Contenuto:** le quattro righe sono nello stesso documento. Una dice che senza abbonamento la vetrina non si vede, ma il 1/12 hai detto «Sì, entra e vende».
+- **Cosa cambia:** i senior trovano una risposta sola, invece di fermarsi a chiederti.
+- **Se va bene:** rispondi «sì righe vecchie». I due file tuoi li tocco solo dopo il tuo sì al testo.
+
+---
 
 ## Decidi se nascondere anche fuori dal registro le due falle rese riservate stasera (aggiunta 2026-12-03 22:55)
 - **Reparto:** la regia sesta della radiografia completa, per l'AD.

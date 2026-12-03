@@ -244,7 +244,7 @@ Il secondo collo di bottiglia l'ha mostrato la prima ondata del sito, dal 14 al 
 | un senior con gli strumenti ristretti, come `tech`, primo turno | 53.210 | stessa sonda |
 | un agente `Explore`, primo turno | 45.394 | stessa sonda |
 | gli analisti di quel giorno, primo turno | 94.086 | stessa misura |
-| il ciclo principale, l'AD, a ogni turno | 162.343 | 25/10, prima del taglio del CLAUDE.md; l'elenco dei 120 senior pesava 107 KB. Dopo il taglio non rimisurato |
+| il ciclo principale, l'AD, a ogni turno | 162.343 | 25/10, prima del taglio del CLAUDE.md; l'elenco dei centoventi senior pesava 107 KB. Dopo il taglio non rimisurato |
 | un analista da 29 turni, entrata | 3.632.127 | 102.191 scritti in cache, 3.529.878 letti dalla cache |
 | lo stesso analista, uscita | 10.156 | meno dell'1% del suo conto |
 

@@ -8,7 +8,7 @@
 // guardiani anti-doppione restavano verdi. Un controllo verde per cecità è indistinguibile da un sistema sano.
 //
 // Qui vive la logica che DECIDE, in funzioni pure senza I/O: i guardiani fanno solo da mani (leggono i
-// file e stampano), così la prova può eseguire l'estrazione sui 120 mansionari veri invece di cercare
+// file e stampano), così la prova può eseguire l'estrazione su tutti i mansionari veri invece di cercare
 // parole dentro il codice.
 //
 // COME RICONOSCE DUE MANDATI CHE SI SOVRAPPONGONO
@@ -116,7 +116,7 @@ export function frasiDelMandato(desc) {
  * Nomi di senior verso cui questa description rimanda (i deferral). Si cercano solo DENTRO i blocchi di
  * rimando: un nome citato nel mandato è una rivendicazione, non un rimando.
  * @param {string} desc
- * @param {string[]} nomiNoti i 120 nomi reali dei mansionari
+ * @param {string[]} nomiNoti i nomi reali dei mansionari
  */
 export function agentiRichiamati(desc, nomiNoti = []) {
   const { rimandi } = separaDescription(desc);

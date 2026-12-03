@@ -16,6 +16,14 @@ aggiornato: 2026-09-01 06:55
 | 🧠 AD | North Star: ordini pagati/consegnati | 1° ordine reale — **gate: sbloccare `#154`/`#155` (dominio+chiavi Vercel) poi `#182` (pagamenti Pane Quotidiano)** è la precondizione; nessuna data fissa | — |
 | 🧠 AD (su sé stessa) | **Tasso di chiusura**: difetti chiusi ÷ difetti aperti nel mese | **Guardrail permanente ≥ 1** (non una scadenza — sotto soglia il giro chiude invece di cercare). Misura viva: `node cervello/tasso-chiusura.mjs`. Storia: giu 0 · lug 0,54 · ago **1,29** al 2026-08-31 22:28 (487 chiusi ÷ 378 aperti) — sopra soglia: il giro può ancora aprire lavoro nuovo quando il North-Star gate lo consente | — |
 | 🤝 vendite | Negozi LIVE nel cluster | +2 negozi LIVE | tempo · offerte 🔴 |
+| 🧠 psicologo-negoziante | Profili che hanno previsto giusto la paura del titolare | 7 su 10 visite con profilo confermato | — |
+| 🥖 esperto-mestieri | Visite fatte nell'ora morta giusta, con il dolore confermato dal titolare | schede di tutti i mestieri del fresco | — |
+| 🧮 business-case-negozio | Fogli dei conti senza numeri orfani, prudente avverato a 30 giorni | 0 numeri senza fonte | — · garanzie 🔴 |
+| 🛡️ gestione-obiezioni | Obiezioni del mese coperte dal catalogo, con tasso «la trattativa va avanti» | 80% delle obiezioni sentite coperte | — |
+| 🏅 prova-sociale | Prove vere e con consenso per mestiere e per via | 1 testimonianza vera dopo il primo risultato | — |
+| 🎽 allenatore-vendita | Visite precedute da una prova; obiezioni sentite che erano state allenate | metà delle visite con una prova prima | — |
+| 🤝 negoziatore | «Ci penso» diventati sì entro 14 giorni, senza leve fuori listino | 0 concessioni senza firma | — · leve 🔴 |
+| 🗣️ passaparola-negozianti | Presentazioni ricevute per negozio attivo, e quante diventano iscrizioni | 1 presentazione dal primo negozio con un risultato | — · premi 🔴 |
 | 📣 marketing | Iscritti lista d'attesa | 20 iscritti | €0 · ads 🔴 |
 | 🚀 growth-monetizzazione | € extra per esperimento | 1 esperimento partito | €0 · spesa 🔴 |
 | 🔁 crm-lifecycle | Clienti riattivati / % recupero carrelli | flussi pronti + 1° invio (ok) | €0 · incentivi 🔴 |

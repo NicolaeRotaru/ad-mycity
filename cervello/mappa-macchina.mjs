@@ -6,7 +6,7 @@
 //
 // «Aggiornata» qui vuol dire due cose diverse, e servono tutte e due:
 //   ① **i numeri si rifanno da soli** a ogni giro (li conta `censimento-macchina.mjs` leggendo il
-//      repo): 120 senior che diventano 121 si aggiornano senza che nessuno se lo ricordi;
+//      repo): un senior in più si aggiorna da solo, senza che nessuno se lo ricordi;
 //   ② **i pezzi nuovi pretendono una spiegazione**. Un conteggio che sale non dice cosa sa fare in
 //      più la macchina. Se nasce una skill, un sensore, una mano, un servizio o un'area del
 //      Pannello e nessuno ha scritto cosa fa, questo guardiano esce 1 e il giro porta il vincolo:

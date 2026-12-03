@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: vendite
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1 2026-06-27 · carburante reale atteso da Nicola (lista negozi, recapiti, condizioni)
+stato: v1 2026-06-27 · ripulito il 2026-12-03 22:45 dai fatti scaduti (bando di luglio, garanzia «72 ore», «10-15%») · carburante reale atteso da Nicola (lista negozi, recapiti, condizioni)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[Botteghe del Centro - Mappa]] · [[Vendite & Acquisizione Negozi]]
 ---
 
@@ -10,6 +10,12 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[Botteghe del Centro
 
 > Il mansionario dice *chi sei* e *come ti comporti* (strati 1-2). Questo kit è ciò che un pro **sa e usa**
 > (strati 3-6): il sapere, gli strumenti passo-passo, la galleria di esempi, e il carburante che serve.
+
+> ⚠️ **I fatti che cambiano non si leggono qui (dal 3/12/2026).** Percentuale, canoni, bandi, garanzie e consegne
+> stanno solo nel registro dei fatti: `pricing.commissione`, `pricing.mycity_gratuita`, `pricing.abbonamento`,
+> `negozi.prima-ondata`, `ritiro.in-negozio`, `consegna.raggio`. Oggi nessun bando è aperto e nessuna garanzia è
+> firmata. Il kit visita della squadra conquista negozi si controlla con `node cervello/kit-visita-check.mjs <file>`
+> prima di consegnarlo: diventa rosso se un prezzo, un bando o una garanzia non tornano col registro.
 > Leggilo come la tua testa da 15 anni di acquisizione merchant locali. Bersaglio: **L7-con-giudizio** (vedi [[RUBRICA-LIVELLI]]).
 > Mestiere: **Sales & Account Manager B2B di prossimità** — porti dentro botteghe e le tieni vive.
 
@@ -45,7 +51,7 @@ incassa, chiude. Decide lui, di pancia, in 30 secondi, mentre serve un cliente. 
 | Il vicino rispettato è già dentro (contagio sociale) | "Con Amazon/Glovo come faccio?" (si sente piccolo) |
 | Stufo del 30% di Glovo (i delivery-ready) | "Non sono capace col digitale / col telefonino" |
 | Orgoglio civico: "salvo il centro / la mia bottega" | "Quanto mi costa?" (= ne vale la pena?) |
-| Il bando (40% a fondo perduto) + autorità Confcommercio | Già scottato da altri venditori / abbonamenti inutili |
+| L'autorità di Confcommercio e dei colleghi di via (un bando solo se il registro ne dà uno aperto) | Già scottato da altri venditori / abbonamenti inutili |
 | Tu fai tutto tu (done-for-you, zero attrito) | Paura di perdere il controllo / il rapporto col cliente |
 
 ## B. ICP e scoring — chi inseguire (e chi NO)
@@ -60,10 +66,10 @@ Non tutti i negozi valgono il tuo tempo. **Qualifica spietato prima di pitchare.
 
 ### I 3 segmenti = una sequenza temporale (MAI invertirla)
 - 🟢 **A — Delivery-Ready** (gastronomie, pasticcerie, ortofrutta moderne, già su Glovo e stufi del 30%):
-  pitch "10-15% vs 30% + ti porto clienti". Sono i **primi firmatari** del carrello minimo e i **testimonial**. **Settimane 1-3.**
+  pitch "la nostra percentuale (`pricing.commissione`) contro il 30% + ti porto clienti". Sono i **primi firmatari** del carrello minimo e i **testimonial**. **Settimane 1-3.**
 - 🟡 **B — Scettici razionali** (macellerie/salumerie storiche): si conquistano DOPO, con **prova sociale concreta**
-  ("il vicino ha fatto 6 ordini la prima settimana"). Senza il faro davanti, qui sbatti. **Settimane 3-8.**
-- 🔴 **C — Anziani tradizionali**: si convertono per **contagio sociale + bando**, mai per primi. **Mai dire
+  (i numeri veri del vicino, con data e consenso: vedi @prova-sociale). Senza il faro davanti, qui sbatti. **Settimane 3-8.**
+- 🔴 **C — Anziani tradizionali**: si convertono per **contagio sociale + la persona di Nicola**, mai per primi. **Mai dire
   "piattaforma/app/KPI"** — vendi *una persona* (te), non un software. **Settimane 6-16.**
 
 ## C. Densità per cluster — la legge del grappolo
@@ -130,7 +136,7 @@ Apertura sempre **dal SUO mondo**, mai dal nostro ("siamo MyCity, il nuovo marke
 
 - **Angolo 1 — IL DOLORE CONCRETO** (per A delivery-ready, segnati di Glovo):
   *"Buongiorno [nome], una domanda secca: con Glovo quanto le tolgono, il 30%? Noi portiamo i clienti del centro
-  alla sua bottega prendendo 10-15%. E le foto e il caricamento li faccio io: lei non tocca niente. Le faccio
+  alla sua bottega prendendo il 10% su quello che passa dal sito (`pricing.commissione`). E le foto e il caricamento li faccio io: lei non tocca niente. Le faccio
   vedere in 5 minuti com'è il vicino [faro]?"* — apre dal portafoglio, prova sociale, passo facile.
 - **Angolo 2 — LA PROVA SOCIALE DEL VICINO** (per B scettici razionali):
   *"[Faro] qui all'angolo è già dentro: la prima settimana gli sono arrivati [N] ordini di gente del quartiere
@@ -139,8 +145,8 @@ Apertura sempre **dal SUO mondo**, mai dal nostro ("siamo MyCity, il nuovo marke
 - **Angolo 3 — LA CAUSA / L'ORGOGLIO** (per C anziani tradizionali — MAI dire app/piattaforma):
   *"[Nome], lo sa cosa mi fa rabbia? Che la gente ordina dal magazzino fuori città e poi botteghe come la sua
   chiudono. Sto mettendo insieme le botteghe del centro così la gente possa fare la spesa da voi anche da casa,
-  con un ragazzo che porta. È gratis iniziare, e c'è pure un contributo dello Stato se vuole. Le do una mano io."*
-  — nemico comune, identità di custode, persona (te) non software, bando come autorità.
+  con la consegna qui in centro o il ritiro da lei. Stare dentro è gratis. Le do una mano io."*
+  — nemico comune, identità di custode, persona (te) non software.
 > Sotto ogni angolo: **UNA promessa, UN passo facile, gestione preventiva dell'obiezione-killer.** Dichiari sempre quale angolo hai scelto e perché.
 
 ## TOOL 2 — Checklist di QUALIFICAZIONE (prima di spendere ore)
@@ -157,18 +163,18 @@ Spunta PRIMA di mettere un negozio in pipeline alta. Una croce su un must = decl
 Rispondi al **bisogno sotto**, non alla parola. Mai difensivo: riconosci → riformula → togli rischio → un passo.
 1. **"Non ho tempo."** (= è complicato/è fatica?) → *"Lo so, per questo il lavoro lo faccio io: foto e
    caricamento, in 20 minuti è online e lei non si ferma un minuto. Il tempo lo metto io, non lei."*
-2. **"Quanto costa?"** (= ne vale la pena?) → *"Iniziare è zero, nessun costo fisso. Si paga solo una piccola
-   commissione quando arriva un ordine — cioè solo se le porto clienti. Se non vende, non paga."* (mai sconti: 🔴, vedi cancello).
+2. **"Quanto costa?"** (= ne vale la pena?) → *"Stare su MyCity non costa niente, nessun costo fisso. MyCity prende una parte di ogni
+   ordine che passa dal sito, anche dei clienti che lei ha già. Se non vende niente, non paga niente."* (la percentuale si legge in `pricing.commissione`) (mai sconti: 🔴, vedi cancello).
 3. **"Con Amazon/Glovo come faccio?"** (= sono troppo piccolo?) → *"Proprio per questo. Amazon non venderà mai
    la sua coppa fatta a mano. MyCity è il contrario di Amazon: è il centro di Piacenza che si difende. Lei è il prodotto, non il magazzino."*
 4. **"Non sono capace col digitale / col telefonino."** (= ho paura di fare brutta figura) → *"Non deve toccare
    niente lei. Faccio tutto io, e gli ordini le arrivano come una telefonata. Se serve, glielo gestisco io all'inizio."*
 5. **"Ci penso / ne parlo con mia moglie."** (= non mi fido ancora / non ho urgenza) → *"Giusto. Le lascio vedere
-   [faro] che è già dentro. E le dico una cosa onesta: il contributo dello Stato chiude il 21 luglio, dopo si fa
-   a costo pieno. Passo giovedì a mostrarle la sua vetrina già pronta, così decide su una cosa vera."* (riprova + urgenza vera + passo concreto).
+   [faro] che è già dentro. E le dico una cosa onesta: stare dentro è gratis, quindi non deve decidere
+   niente di caro. Passo giovedì a mostrarle la sua vetrina già pronta, così decide su una cosa vera."* (riprova + passo concreto, nessuna urgenza finta).
 6. **"Già provato qualcosa del genere, non ha funzionato."** (= sono scottato) → *"La capisco, di venditori ne
-   passano tanti. La differenza è che io non sparisco dopo la firma: le garantisco il primo ordine in 72 ore e
-   resto il suo riferimento. Se a un mese non le porta niente, esce senza vincoli."*
+   passano tanti. La differenza è che io non sparisco dopo la firma: resto il suo riferimento, e tra tre
+   settimane guardiamo insieme gli ordini. Per stare dentro non paga niente."* (nessuna garanzia: è una leva 🔴 non firmata)
 7. **"Tanto i miei clienti vengono in negozio."** (= non vedo il bisogno) → *"Verissimo, e quelli restano. Questo
    è per i giorni di pioggia, per chi lavora e non fa in tempo, per i figli fuori che vogliono mandare la spesa
    ai genitori. Clienti in più, non al posto di."*
@@ -183,7 +189,7 @@ non "allora, ci ha pensato?". Cadenza (🟡 ogni contatto reale → prepara, con
 - **T0 — primo contatto** (porta-a-porta o messaggio): pitch + UN passo + chiedi il permesso di ripassare.
 - **T+2 giorni — valore, non pressione**: porta una **prova nuova** ("guardi la vetrina del vicino [faro] già
   online, sono già arrivati [N] ordini"). Mai "ci ha pensato?".
-- **T+5 giorni — l'urgenza vera**: la finestra (bando 21/7, "sto chiudendo il grappolo di questa via questa settimana").
+- **T+5 giorni — l'urgenza vera**: la finestra vera ("sto chiudendo il grappolo di questa via questa settimana"; un bando solo se il registro ne dà uno aperto).
 - **T+10 giorni — l'offerta a rischio zero**: *"le preparo la vetrina già pronta, la guarda, se non le piace
   la buttiamo. Non rischia niente."* (porta il prodotto già fatto, non un'altra chiacchiera).
 - **Dopo il no definitivo**: **post-mortem senza colpa** in memoria + ricontatto programmato quando cambia il
@@ -212,19 +218,19 @@ Le **condizioni economiche** (commissioni, sconti, costi, deroghe, esclusive) so
   cosa chiede, perché vale la pena (o no), il tuo consiglio. Aspetta la firma di Nicola.
 - **Una sola verità sulle condizioni**, identica a marketing/onboarding/legale. Se un dato diverge, **riconcilia
   prima di pitchare**: mai promettere ciò che un altro reparto smentisce (coerenza cross-funzionale).
-- ⚠️ Il **bando** (40% fondo perduto, sportello fino al 21/7/2026): usalo come urgenza/autorità, ma **mai
-  promettere l'ottenimento** (è a sportello) → "ti aiuto a fare domanda", non "lo prendi di sicuro".
+- ⚠️ I **bandi**: oggi nessuno è aperto (`negozi.prima-ondata`). Quello di luglio 2026 è chiuso e non si nomina.
+  Se il registro ne darà uno aperto, mai promettere l'ottenimento → "ti aiuto a fare domanda", non "lo prendi di sicuro".
 
 ---
 # 🖼️ STRATO 5 — GALLERIA (il bersaglio del 10/10, col PERCHÉ)
 > Modella, non copiare. Ogni voce: COSA · PERCHÉ (principio) · MYCITY. Estende i pitch vincenti in `memoria-squadra/vendite.md`.
 
 ## PITCH DI APERTURA
-- ✅ **GOLD — "Glovo le toglie il 30%? Noi 10-15%, e carico tutto io."** *Perché:* apre dal **dolore reale** del
+- ✅ **GOLD — "Glovo le toglie il 30%? Noi il 10% su quello che passa dal sito, e carico tutto io."** *Perché:* apre dal **dolore reale** del
   portafoglio (non da noi), **prova sociale** (il vicino), **rischio ~0** (faccio io), **un passo facile** (5 minuti).
   Parla la lingua sua. *MyCity:* delivery-ready già su Glovo = primo sì veloce + testimonial.
 - ✅ **GOLD — "Botteghe come la sua chiudono perché si ordina dal magazzino fuori. Le do una mano."** *Perché:*
-  **nemico comune** + **identità di custode** + **persona, non software** + bando come autorità. *MyCity:* l'angolo
+  **nemico comune** + **identità di custode** + **persona, non software**. *MyCity:* l'angolo
   causa per il segmento C anziano (mai "app/piattaforma").
 - ❌ **SPAZZATURA — "Buongiorno, siamo MyCity, il nuovo marketplace digitale di Piacenza, le presento la nostra
   piattaforma…"** *Perché muore:* parla **di sé**, zero dolore, zero prova, chiede **tempo** senza dare valore,

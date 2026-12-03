@@ -425,8 +425,9 @@ prova("se l'organigramma non c'è il guardiano è CIECO, non verde", () => {
 prova("sul repo vero: 120 nel roster, 120 mansionari, e nessuna divergenza non dichiarata", () => {
   const r = spawnSync("node", [GUARDIANO, "--json"], { cwd: REPO, encoding: "utf8" });
   const j = JSON.parse(r.stdout);
-  assert.equal(j.roster, 120, `roster ${j.roster}: se scende, una riga ha cambiato forma e il metro non la vede più`);
-  assert.equal(j.schede, 120);
+  const sulDisco = readdirSync(join(REPO, ".claude/agents")).filter((f) => f.endsWith(".md")).length;
+  assert.equal(j.roster, sulDisco, `roster ${j.roster} su ${sulDisco} schede: se scende, una riga ha cambiato forma e il metro non la vede più`);
+  assert.equal(j.schede, sulDisco);
   assert.deepEqual(j.nuovi_rispetto_al_debito, [], "disallineamenti nuovi, non dichiarati");
   assert.equal(r.status, 0, `atteso verde:\n${r.stdout}${r.stderr}`);
 });

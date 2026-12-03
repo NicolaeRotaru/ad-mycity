@@ -71,7 +71,7 @@ prova("la regola vale per ogni argomento, non solo per la macchina", () => {
 
 // ── Il quarto blocco spariva perché il MANDATO insegnava tre blocchi mentre il metro (si-capisce)
 // ne misura quattro: l'11/8 «Cosa non ho verificato» mancava nel 100% dei 26 messaggi del VPS,
-// mentre gli altri tre c'erano quasi sempre. I 120 senior la regola ce l'avevano (le prove qui
+// mentre gli altri tre c'erano quasi sempre. I centoventi senior la regola ce l'avevano (le prove qui
 // sopra); a non averla erano CLAUDE.md (il mansionario dell'AD) e i prompt del worker — cioè
 // esattamente chi scrive i messaggi che il contatore misura. ──────────────────────────────────
 

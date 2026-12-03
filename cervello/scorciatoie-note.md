@@ -119,7 +119,7 @@
 
 *(Misurati il 5/11/2026 sullo smistamento dei 1.294 difetti minori del sito: run `wf_ed63893e-be8` e `wf_9fae883b-f96`.)*
 
-- **Il compito semplice sul modello grande.** Nessuno dei 120 senior aveva `model:`: giravano tutti sul più grande, e
+- **Il compito semplice sul modello grande.** Nessuno dei centoventi senior aveva `model:`: giravano tutti sul più grande, e
   un workflow senza `agentType` pure. *Cura: il modello sta nella scheda e il guardiano lo pretende; nei workflow chi
   smista passa `model: 'sonnet'`.*
 - **La lettura a fette che si legge due volte.** L'agente stampava il file a pezzi; l'uscita troppo lunga veniva
@@ -237,3 +237,15 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     sovrascrivere una nota già scritta quel giorno, tenerla, o fondere le due. Succede da solo se applica si
     rilancia con la stessa data, o se due radiografie dello stesso giorno scrivono lo stesso campo. *Cura: metti
     in scena anche la voce che ha già il campo del giorno, e di' cosa deve succedere.*
+39. **Lo spareggio per data che sceglie la riga sbagliata.** Il 3/12 la squadra conquista negozi aveva
+    una regola: «se due righe del registro si contraddicono, vale la più recente». Il terzo collaudo l'ha
+    seguita per una frutta e verdura. Ha vinto `strategia.segmenti-onboarding` (aggiornata il 23/11 per
+    un altro motivo), che dice «anti-spreco e richiami». Ha perso `negozi.prima-ondata` (1/11), che li
+    mette fuori. Il foglio proponeva al banco due funzioni che non ci sono. *Cura: la data di una riga dice
+    quando qualcuno l'ha toccata, non che è quella giusta. Un contrasto nel registro non si risolve con una
+    regola: si scrive e si chiede a Nicola, salvo i casi già chiusi da una sua frase, che si nominano.*
+40. **La prova che passa perché il programma va in crash.** La prova «zero fogli non è un verde» lanciava
+    il controllo su un file che non esiste e si aspettava un'uscita diversa da 0. Usciva 1 perché il
+    programma andava in crash leggendo il file, non perché sapeva dire «non ho guardato niente». Rimettendo
+    «esce 0 senza fogli», la prova restava verde. *Cura: la prova ricrea il caso vero (una cartella vuota
+    vera, in una copia) e si aspetta il codice preciso, non «qualunque cosa tranne 0».*

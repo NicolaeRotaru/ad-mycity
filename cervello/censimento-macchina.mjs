@@ -46,7 +46,7 @@ export const TITOLO_BACHECA = "🗺️ Com'è fatta la macchina";
  * Ognuna vuole la sua riga. Un nome misurato che non è qui = 🔴 (una cosa nuova non spiegata);
  * un nome qui che non esiste più = 🔴 (la mappa promette un pezzo che non c'è).
  *
- * NON sono sorvegliati per nome i 120 senior (hanno già il loro registro in `agent-registry-check`)
+ * NON sono sorvegliati per nome i 128 senior (hanno già il loro registro in `agent-registry-check`)
  * né i 141 script del cervello (li descrive uno per uno il censimento dei guardiani): lì basta il
  * numero, e il numero si conta da solo.
  */
@@ -119,7 +119,7 @@ export const DESCRIZIONI = {
   skill: {
     salute: "La visita: controlla i cinque organi vivi e distingue ✅ provato, ❌ rotto e ⚪ non l'ho potuto vedere da qui.",
     worker: "Il worker e il VPS a fondo: code, servizi, lock, orfani, riavvii — quando qualcosa è fermo e serve la causa vera.",
-    senior: "La squadra dei 120 a fondo: chi è vivo, chi dorme, chi si sovrappone, chi non consegna nel formato giusto.",
+    senior: "La squadra dei senior a fondo: chi è vivo, chi dorme, chi si sovrappone, chi non consegna nel formato giusto.",
     cantiere: "La riparazione dei difetti che le radiografie hanno trovato: si sceglie per malattia, non per conteggio.",
     verify: "La prova sul campo: guida il Pannello vero con un browser e i test del worker, per dimostrare che un fix funziona.",
     collaudo: "Il collaudo di ciò che deve reggere: chi ha costruito non collauda, e chi collauda ha il mandato di distruggere.",
