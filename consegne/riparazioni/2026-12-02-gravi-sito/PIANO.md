@@ -12,7 +12,7 @@ stato: ONDATA 3 in corso; ondata 2 in mycity#411; 2 pacchetti aspettano Nicola (
   posizione negozio. Unite sul ramo del sito + tipi rigenerati (`8407fa1`), verify verde, PR mycity#411.
 - Non reggono (decide Nicola, regola «due ondate per funzione»): «Nuovo ordine» senza indirizzo (resta «avvisa tu» su
   rifiuto Resend, fix in `lib/email/client.ts`) · allergeni (resta la 363 fuori da «alimentari»: in produzione nessuna).
-- Registro: voci 3655-3663. Esito intero: `esito-ondata-2.json`.
+- Registro: 9 voci con trovato_il 2026-12-03 01:45 (dopo l'unione con main del 3/12: 3660-3668). Esito intero: `esito-ondata-2.json`.
 - Ondata 3 lanciata 01:58 (`wf_5a66b57d-5c9`, base `8407fa1`): recensioni nascoste (`999zm`), foto resi in `returns`
   (già in produzione, senza migrazione), voto nel rapporto. Quota: avviso settimanale fino al 9/12 02:00.
 
@@ -27,7 +27,7 @@ stato: ONDATA 3 in corso; ondata 2 in mycity#411; 2 pacchetti aspettano Nicola (
 
 ## Fermata 2 (2026-12-02 16:55)
 - Ondata 1: 2 pacchetti su 5 reggono (email «nuovo ordine» in coda; foto del reso fuori dalla cache), PR mycity#405.
-  Esito intero: `esito-ondata-1.json`. Registro: 11 voci nuove (3644-3654). Costo ≈ 18 $, ≈ 9 $ per voce chiusa.
+  Esito intero: `esito-ondata-1.json`. Registro: 11 voci con trovato_il 2026-12-02 16:35 (dopo l'unione con main: 3649-3659). Costo ≈ 18 $, ≈ 9 $ per voce chiusa.
 
 ## Stato dopo il via (2026-12-02 15:50)
 - «Via» di Nicola. Ondata 1 lanciata: workflow `ondata-snella`, run `wf_f88b0a14-a8e`, 5 pacchetti, base `07d6c336`.

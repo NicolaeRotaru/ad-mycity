@@ -1152,21 +1152,21 @@
       "righe": [
         {
           "fascia": "Base",
-          "canone": "300 €",
-          "serve": "7 cene per due in più al mese, meno di due a settimana",
-          "primo_mese": "150 €: 4 cene per due"
+          "canone": "100 €",
+          "serve": "3 cene per due in più al mese, meno di una a settimana",
+          "primo_mese": "50 €: 2 cene per due"
         },
         {
           "fascia": "Business",
-          "canone": "600 €",
-          "serve": "14 cene per due in più al mese, poco più di tre a settimana",
-          "primo_mese": "300 €: 7 cene per due"
+          "canone": "200 €",
+          "serve": "5 cene per due in più al mese, poco più di una a settimana",
+          "primo_mese": "100 €: 3 cene per due"
         },
         {
           "fascia": "Premium",
-          "canone": "900 €",
-          "serve": "20 cene per due, meno di una a sera; oppure una cena aziendale da 20 persone a menu pieno (32,50 € a testa) e 6 cene per due",
-          "primo_mese": "450 €: 10 cene per due"
+          "canone": "300 €",
+          "serve": "7 cene per due in più al mese, meno di due a settimana; oppure una sola cena aziendale da 20 persone a menu pieno (32,50 € a testa)",
+          "primo_mese": "150 €: 4 cene per due"
         }
       ],
       "nostro_lato": [
