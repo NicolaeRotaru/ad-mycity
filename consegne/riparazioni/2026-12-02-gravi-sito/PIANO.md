@@ -2,30 +2,32 @@
 tipo: quaderno-di-bordo
 data: 2026-12-02 15:05
 fonte: AD digitale, su «chiudi i gravi del sito» di Nicola (2026-12-02 ~14:50)
-stato: Nicola ha scelto alle 21:45 del 3/12. Le tre riparazioni sono nella richiesta mycity#418, da unire.
+stato: campagna chiusa il 3/12 alle 22:20. Restano due migrazioni da applicare, dopo «ok migrazioni».
 ---
 
 # Riparazione dei gravi del sito — 2/12/2026
 
-> **In due righe.** Questo quaderno racconta la campagna che ripara i difetti gravi del sito prima del lancio. Il 3/12 alle 21:45 Nicola ha scelto di unire altre tre riparazioni e di lasciare il voto senza Google.
+> **In due righe.** Questo quaderno racconta la campagna che ripara i difetti gravi del sito prima del lancio. Il 3/12 Nicola ha fatto unire altre tre riparazioni, e ha lasciato fuori il voto senza Google.
 
 ## In parole semplici
 Questo è il quaderno di bordo della campagna «chiudi i gravi del sito». Il 2 dicembre Nicola ha chiesto di riparare i difetti gravi del sito prima del lancio. Le riparazioni sono andate in tre ondate. In ogni ondata una squadra lavorava su un gruppo di file, e un collaudo separato provava a romperne il lavoro.
 
 ## Cosa cambia per te
-Sono unite sul sito vero tre richieste, con sei riparazioni gravi:
+Sono unite sul sito vero quattro richieste, con nove riparazioni gravi:
 - L'email «nuovo ordine» va in coda se la posta è spenta, invece di perdersi.
 - La foto del reso non resta salvata nel telefono del cliente per un anno.
 - Il rimborso che arriva dopo il bonifico del lunedì diventa un debito del negozio, e Nicola riceve un avviso.
 - L'ordine accettato e mai segnato «Pronto» passa a Nicola. Il sito non lo annulla da solo.
 - La posizione del negozio non viene confermata da una ricerca arrivata in ritardo.
 - Le foto nuove dei resi vanno nel deposito privato.
+- L'email «nuovo ordine» va in coda anche se il sito non legge l'indirizzo del negozio.
+- Il modulo del prodotto dice cosa manca per salvare un alimento, e «Esaurito» si salva.
+- Una recensione segnalata si nasconde senza cancellarla, dopo «ok migrazioni».
 
 Esempio: un cliente spende 23 euro, e il lunedì il negozio riceve i suoi 18. Il martedì il cliente riceve indietro 11,50 euro. I 9 euro del negozio finiscono fra i suoi debiti.
 
 ## Cosa devi fare
 - Dire «ok migrazioni» per la tabella dei debiti dei negozi. Senza, il rimborso passa lo stesso, ma il debito non viene scritto.
-- Unire la richiesta 418 con le tre riparazioni scelte: email «nuovo ordine», alimenti senza allergeni, recensioni nascoste.
 - Dire «ok migrazioni» anche per la casella «nascosta» delle recensioni.
 
 ## Cosa non ho verificato
@@ -64,5 +66,5 @@ Esempio: un cliente spende 23 euro, e il lunedì il negozio riceve i suoi 18. Il
 - mycity#418: ramo `ccr-6472e7d5-oketeb`, 10 cherry-pick puliti sopra main `7560b76`.
 - In più `2ff3aec`, che rinumera la migrazione in 999zo.
 - In più `1574621`, che aggiorna la prova del lotto.
-- Dopo l'unione: chiudere nel registro le gravi dei tre pacchetti, con le prove e `chiudi-sito.mjs --pr 418`.
+- mycity#418 unita come `aa6954b`. Chiusure in `chiusure-418/`: 6 voci gravi.
 - Memoria: ad-mycity#1174 unita (`3d0316a`).

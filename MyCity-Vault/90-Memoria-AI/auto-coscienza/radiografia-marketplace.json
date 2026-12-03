@@ -111,7 +111,8 @@
     "bloccanti": 37,
     "gravi": 692,
     "minori": 2954,
-    "agenti": null
+    "agenti": null,
+    "aggiornato": "2026-12-03 22:23"
   },
   "confronto_precedente": {
     "data": "2026-11-06",
@@ -12872,7 +12873,7 @@
       "impatto": "Una recensione diffamatoria contro un forno, o con la foto di una persona, si può segnalare solo «segnalando il prodotto» con un motivo che non c'entra, senza indicare la singola recensione (art. 16.2 lettera b).",
       "fix": "Aggiungere «Segnala» su ogni recensione (tipo recensione) e un modo per l'admin di toglierla e avvisarne l'autore.",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "prova": "grep -rn 'tipo=\"recensione\"' app components ; grep -n Segnala components/store-sections/ReviewsSection.tsx",
       "prova_tipo": "lettura-codice",
       "prova_eseguita": true,
@@ -12947,7 +12948,10 @@
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Ora le recensioni si segnalano, ma l'amministratore non ha strumenti per toglierle: puoTogliere esclude la recensione (app/admin/segnalazioni/page.tsx:140), accogli risponde 409 (accogli/route.ts:41-43). I Termini (app/terms/page.tsx:534-537) promettono ancora la rimozione."
       },
-      "riparazione_02_12": "Ondata 2/12: segnalare una recensione si può già sulla base, e i Termini lo dicono. Manca il togliere dal pannello: senza una colonna per nascondere vorrebbe dire cancellare, contro la regola «non si cancella, si archivia». Vedi la scheda nuova «Le recensioni non hanno un modo di essere nascoste». Il pacchetto non è stato unito. — 2026-12-03 00:40 scelta di Nicola: «sì» alla casella «nascosta». Ondata 3, con migrazione da applicare dopo «ok migrazioni». — 2026-12-03 03:05 ondata 3: ramo fix/ondata-3-app-api-admin-segnalazioni-accogli-route (10ea201), NON unito: per il collaudo non regge dopo la correzione, decide Nicola. Sulla base segnalare una recensione si può già; il ramo aggiunge la prova che ogni recensione ha il suo «Segnala» e il nascondere dal pannello. Vedi la voce «Le recensioni non hanno un modo di essere nascoste»."
+      "riparazione_02_12": "Ondata 2/12: segnalare una recensione si può già sulla base, e i Termini lo dicono. Manca il togliere dal pannello: senza una colonna per nascondere vorrebbe dire cancellare, contro la regola «non si cancella, si archivia». Vedi la scheda nuova «Le recensioni non hanno un modo di essere nascoste». Il pacchetto non è stato unito. — 2026-12-03 00:40 scelta di Nicola: «sì» alla casella «nascosta». Ondata 3, con migrazione da applicare dopo «ok migrazioni». — 2026-12-03 03:05 ondata 3: ramo fix/ondata-3-app-api-admin-segnalazioni-accogli-route (10ea201), NON unito: per il collaudo non regge dopo la correzione, decide Nicola. Sulla base segnalare una recensione si può già; il ramo aggiunge la prova che ogni recensione ha il suo «Segnala» e il nascondere dal pannello. Vedi la voce «Le recensioni non hanno un modo di essere nascoste».",
+      "chiuso_il": "2026-12-03 22:23",
+      "chiuso_da": "PR #418 · aa6954b",
+      "nota_riparazione": "ogni recensione, nel prodotto e nella vetrina, ha il suo «Segnala»; dal pannello lo staff la nasconde e ne avvisa l autore. Unita con mycity#418 (aa6954b) dopo il «unisci» di Nicola del 2026-12-03 21:45. — prova: npx vitest run tests/unit/ondata3-recensioni-nascoste-migrazione-e-segnala.test.ts tests/unit/ondata3-recensione-nascosta-dal-pannello.test.tsx — mutazione: collaudo qa lente A, workflow wf_5a66b57d-5c9 (2026-12-03): difetti rimessi a mano, le prove cadono ogni volta; con la correzione tornano verdi"
     },
     {
       "dimensione": "privacy-legale",
@@ -68628,13 +68632,13 @@
       "titolo": "Un alimento gia' in vendita senza allergeni non si salva dal modulo: l'app lo ammette, il trigger 126 lo rifiuta",
       "severita": "grave",
       "file": "migrations/126 (trigger BEFORE UPDATE OF status, attributes, category_id) contro controlloDellaModifica (stessa categoria = nessun controllo)",
-      "stato": "aperto",
+      "stato": "riparato",
       "dimensione": "api-backend",
       "fonte": "preesistente, trovato dal collaudo del primo giro della fase 2 del lotto #262",
       "descrizione": "Il modulo manda sempre status, attributes e category_id. Su un alimento legacy 'available' senza allergeni anche un cambio di prezzo va in 23514. Il delta ora mostra il motivo invece di 'Riprova': e' un miglioramento",
       "fuori_dal_referto": true,
       "verificato": "2026-11-05 17:40",
-      "nota_riparazione": "2026-11-05 17:40 — dieci sessioni del 5/11, S04 (ramo claude/youthful-gates-blkxmk-m04, unito in claude/youthful-gates-blkxmk): già a posto sul codice di main.  Prova: migrations/195_un_alimento_senza_ingredienti_non_si_pubblica.sql: alimento_senza_dichiarazioni_non_si_pubblica su UPDATE controlla solo se il prodotto DIVENTA available o cambiano attributes/category_id (IS DISTINCT FROM); un cambio di prezzo con gli stessi attributi passa. Prova esistente tests/sql/rls/47 › cambio prezzo ok (verde sul database ricostruito).",
+      "nota_riparazione": "controlloDellaModifica segue la regola della 195 (ingredienti compresi, cambio di attributi o categoria); il modulo dice cosa aggiungere e non manda un salvataggio che il database rifiuterebbe. Unita con mycity#418 (aa6954b) dopo il «unisci» di Nicola del 2026-12-03 21:45. — prova: npx vitest run tests/unit/un-alimento-gia-in-vendita-si-salva-come-dice-il-database.test.tsx — mutazione: collaudo qa lente A, workflow wf_7b780cf6-35c (2026-12-03): difetto rimesso nel codice, la prova cade; con la correzione torna verde",
       "riverifica_7_11": {
         "data": "2026-11-07 12:55",
         "esito": "confermato_in_palestra",
@@ -68667,7 +68671,9 @@
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Dal modulo ora l'alimento senza allergeni si ferma prima di essere scritto. In due casi le regole dell'app e quelle del database non sono ancora d'accordo."
       },
-      "riparazione_02_12": "Ondata 2/12: correzione bocciata al collaudo. La 195 toglie il trigger della 126, quindi correggere la 126 non basta; e la 126 è già applicata in produzione, lo script la salta per numero. Vedi la scheda nuova «Con la 195 il trigger della 126 sparisce». Il pacchetto non è stato unito. — 2026-12-03 00:40 letto in produzione (pg_trigger): c'è solo zz_prodotti_alimentari_dichiarazioni della 195, il trigger della 126 non esiste più. Scelta di Nicola: il blocco resta, il modulo dice cosa aggiungere. In ondata 2 sul lato app, senza migrazioni. — 2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-products-prontoperlavendita-ts (ff47e0f), NON unito: non regge dopo la correzione. La pagina di modifica legge le categorie senza la colonna della 363: un sugo in una categoria segnata fuori da «alimentari» passa dal modulo e il database lo rifiuta. Oggi quel caso non ha dati (una sola radice con l'obbligo). Il ramo ripara anche «Esaurito». Nata sul ramo: la scheda della chat spegne Applica se la proposta nomina una sottocategoria ignorata."
+      "riparazione_02_12": "Ondata 2/12: correzione bocciata al collaudo. La 195 toglie il trigger della 126, quindi correggere la 126 non basta; e la 126 è già applicata in produzione, lo script la salta per numero. Vedi la scheda nuova «Con la 195 il trigger della 126 sparisce». Il pacchetto non è stato unito. — 2026-12-03 00:40 letto in produzione (pg_trigger): c'è solo zz_prodotti_alimentari_dichiarazioni della 195, il trigger della 126 non esiste più. Scelta di Nicola: il blocco resta, il modulo dice cosa aggiungere. In ondata 2 sul lato app, senza migrazioni. — 2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-products-prontoperlavendita-ts (ff47e0f), NON unito: non regge dopo la correzione. La pagina di modifica legge le categorie senza la colonna della 363: un sugo in una categoria segnata fuori da «alimentari» passa dal modulo e il database lo rifiuta. Oggi quel caso non ha dati (una sola radice con l'obbligo). Il ramo ripara anche «Esaurito». Nata sul ramo: la scheda della chat spegne Applica se la proposta nomina una sottocategoria ignorata.",
+      "chiuso_il": "2026-12-03 22:23",
+      "chiuso_da": "PR #418 · aa6954b"
     },
     {
       "titolo": "La regola 'mai in vetrina incompleto' vale solo all'ingresso: un prodotto gia' in vendita puo' perdere le foto o la descrizione",
@@ -107030,13 +107036,16 @@
       "file": "lib/stripe/webhook/ordini.ts:430-432 · app/api/orders/cod/route.ts:2136-2138",
       "descrizione": "Prova della squadra: getUserById non lancia: risponde {data:{user:null}, error}; l'errore non si legge e `if (!sellerEmail) return;` rende undefined, che avvisaSeLaPostaNonParte ignora (vuole ok===false).",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "trovato_il": "2026-12-02 16:35",
       "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
       "nato_dal_lotto": false,
       "pacchetto_ondata": "lib/email/client.ts",
       "verificato": false,
-      "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-stripe-webhook-ordini-ts (6b693f4), NON unito: non regge dopo la correzione. La lettura dell'indirizzo che fallisce ora va in coda e avvisa; resta rosso il testo «avvisa tu» quando Resend rifiuta, che si corregge in lib/email/client.ts (fuori territorio). Nati sul ramo, da sistemare se si riprende: «È in coda» anche se la scrittura in email_queue fallisce; «l'email «email «Nuovo ordine»»» doppia."
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-stripe-webhook-ordini-ts (6b693f4), NON unito: non regge dopo la correzione. La lettura dell'indirizzo che fallisce ora va in coda e avvisa; resta rosso il testo «avvisa tu» quando Resend rifiuta, che si corregge in lib/email/client.ts (fuori territorio). Nati sul ramo, da sistemare se si riprende: «È in coda» anche se la scrittura in email_queue fallisce; «l'email «email «Nuovo ordine»»» doppia.",
+      "chiuso_il": "2026-12-03 22:23",
+      "chiuso_da": "PR #418 · aa6954b",
+      "nota_riparazione": "se la lettura dell indirizzo del negozio fallisce, il «Nuovo ordine» va in coda e gli amministratori sono avvisati. Resta aperta la frase «avvisa tu» quando Resend rifiuta (voci a parte). Unita con mycity#418 (aa6954b) dopo il «unisci» di Nicola del 2026-12-03 21:45. — prova: npx vitest run tests/unit/il-nuovo-ordine-dalla-carta-non-salta-se-l-indirizzo-del-negozio-non-si-legge.test.ts tests/unit/il-nuovo-ordine-in-contanti-non-salta-se-l-indirizzo-del-negozio-non-si-legge.test.ts — mutazione: collaudo qa lente A, workflow wf_7b780cf6-35c (2026-12-03): difetto rimesso nel codice, la prova cade; con la correzione torna verde"
     },
     {
       "dimensione": "api-backend",
@@ -107127,13 +107136,16 @@
       "file": "lib/database.types.ts reviews/store_reviews Row (nessuna colonna di visibilità); app/api/segnalazioni/route.ts:382-388 controlla solo che la riga esista",
       "descrizione": "Prova della squadra: Le Row di reviews e store_reviews non hanno is_public, nascosta o archiviata. contenutoAncoraOnline considera tolta una recensione solo se la riga non esiste più. Va in contrasto con la regola «non si cancella, si archivia».",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "trovato_il": "2026-12-02 16:35",
       "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
       "nato_dal_lotto": false,
       "pacchetto_ondata": "components/Segnala.tsx",
       "verificato": false,
-      "riparazione_02_12": "2026-12-03 00:40 scelta di Nicola: «sì» alla casella «nascosta» (la recensione sparisce dal sito, resta nel database). Ondata 3. — 2026-12-03 03:05 ondata 3: ramo fix/ondata-3-app-api-admin-segnalazioni-accogli-route (10ea201), NON unito: per il collaudo non regge dopo la correzione, decide Nicola. Riparato sul ramo con la migrazione 999zm (nascosta_il, nascosta_da, motivo_nascosta su reviews e store_reviews, RLS e medie senza le nascoste; da applicare dopo «ok migrazioni»); prima della migrazione le pagine mostrano le recensioni come oggi. Nati sul ramo (minori, da scrivere come voci se si unisce): la pagella del negozio legge store_reviews col client di servizio senza filtro su nascosta_il e conta le nascoste nel voto (app/api/seller/pagella/route.ts:47) · l'amministratore collegato vede le nascoste nella pagina del prodotto e nella media · «Accolta» due volte manda due avvisi e riscrive la data · il riassunto prende le ultime N righe prima di togliere le nascoste · chi ha la recensione nascosta rivede il modulo e poi riceve «hai già recensito»."
+      "riparazione_02_12": "2026-12-03 00:40 scelta di Nicola: «sì» alla casella «nascosta» (la recensione sparisce dal sito, resta nel database). Ondata 3. — 2026-12-03 03:05 ondata 3: ramo fix/ondata-3-app-api-admin-segnalazioni-accogli-route (10ea201), NON unito: per il collaudo non regge dopo la correzione, decide Nicola. Riparato sul ramo con la migrazione 999zm (nascosta_il, nascosta_da, motivo_nascosta su reviews e store_reviews, RLS e medie senza le nascoste; da applicare dopo «ok migrazioni»); prima della migrazione le pagine mostrano le recensioni come oggi. Nati sul ramo (minori, da scrivere come voci se si unisce): la pagella del negozio legge store_reviews col client di servizio senza filtro su nascosta_il e conta le nascoste nel voto (app/api/seller/pagella/route.ts:47) · l'amministratore collegato vede le nascoste nella pagina del prodotto e nella media · «Accolta» due volte manda due avvisi e riscrive la data · il riassunto prende le ultime N righe prima di togliere le nascoste · chi ha la recensione nascosta rivede il modulo e poi riceve «hai già recensito».",
+      "chiuso_il": "2026-12-03 22:23",
+      "chiuso_da": "PR #418 · aa6954b",
+      "nota_riparazione": "«Accogli» nasconde la recensione (nascosta_il, nascosta_da, motivo) senza cancellarla e si può rimettere visibile. La colonna arriva con la migrazione 999zo, da applicare dopo «ok migrazioni»: prima le pagine mostrano le recensioni come oggi. Unita con mycity#418 (aa6954b) dopo il «unisci» di Nicola del 2026-12-03 21:45. — prova: npx vitest run tests/unit/ondata3-le-recensioni-si-nascondono.test.ts tests/unit/ondata3-recensioni-nascoste-migrazione-e-segnala.test.ts — mutazione: collaudo qa lente A, workflow wf_5a66b57d-5c9 (2026-12-03): difetti rimessi a mano, le prove cadono ogni volta; con la correzione tornano verdi"
     },
     {
       "dimensione": "rls-database",
@@ -107143,13 +107155,16 @@
       "file": "migrations/195_un_alimento_senza_ingredienti_non_si_pubblica.sql: DROP TRIGGER prodotti_alimentari_allergeni, poi zz_prodotti_alimentari_dichiarazioni con v_cambia su attributes/category_id",
       "descrizione": "Prova della squadra: Script con195.mts nello scratchpad p126, sul worktree 126: exit 1. Spostamento Alimentari->Pane e cambio di peso danno 23514; controlloDellaModifica li ammette (null). Con la sola 126: tutti ok. Il cambio di prezzo a scheda identica passa gia' con la 195.",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "trovato_il": "2026-12-02 16:35",
       "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
       "nato_dal_lotto": false,
       "pacchetto_ondata": "migrations/126_radiografia_22_agosto.sql",
       "verificato": false,
-      "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-products-prontoperlavendita-ts (ff47e0f), NON unito: non regge dopo la correzione. Vedi la nota sulla voce dell'alimento che non si salva."
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-products-prontoperlavendita-ts (ff47e0f), NON unito: non regge dopo la correzione. Vedi la nota sulla voce dell'alimento che non si salva.",
+      "chiuso_il": "2026-12-03 22:23",
+      "chiuso_da": "PR #418 · aa6954b",
+      "nota_riparazione": "il modulo e la chat seguono la 195: un alimento vecchio spostato o ritoccato chiede allergeni e ingredienti, un cambio solo di prezzo passa. Unita con mycity#418 (aa6954b) dopo il «unisci» di Nicola del 2026-12-03 21:45. — prova: npx vitest run tests/unit/un-alimento-spostato-in-gastronomia-chiede-allergeni-e-ingredienti.test.ts — mutazione: collaudo qa lente A, workflow wf_7b780cf6-35c (2026-12-03): difetto rimesso nel codice, la prova cade; con la correzione torna verde"
     },
     {
       "dimensione": "api-backend",
@@ -107283,13 +107298,16 @@
       "file": "components/seller/ProductForm.tsx ~1008-1020, ramo `else if (finalStatus !== 'draft')`: controllo dei campi obbligatori anche per status 'sold'",
       "descrizione": "Prova (collaudo B): Nel worktree: npx vitest run --config /tmp/claude-0/-home-user/cd01b3cb-b01a-5086-8a9b-87a97497bc8b/scratchpad/esaurito/vitest.config.mts è rosso. La 195 e controlloDellaModifica (statoDopo≠available) accettano sold. Il blocco c'era già; il delta aggiunge «Per salvare aggiungi gli allergeni».",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "trovato_il": "2026-12-03 01:45",
       "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
       "nato_dal_lotto": false,
       "pacchetto_ondata": "lib/products/prontoPerLaVendita.ts",
       "verificato": false,
-      "riparazione_02_12": "Sulla base (81ae0ca) ProductForm chiede i campi obbligatori per ogni stato tranne la bozza, «Esaurito» compreso. Il ramo fix/ondata-2-lib-products-prontoperlavendita-ts (ff47e0f) lo ripara con la prova tests/unit/un-alimento-vecchio-segnato-esaurito-si-salva.test.tsx, ma il ramo non è unito (non regge per un altro caso). Tocca 4 prodotti su 5 in vendita di Pane Quotidiano, quelli senza dichiarazioni."
+      "riparazione_02_12": "Sulla base (81ae0ca) ProductForm chiede i campi obbligatori per ogni stato tranne la bozza, «Esaurito» compreso. Il ramo fix/ondata-2-lib-products-prontoperlavendita-ts (ff47e0f) lo ripara con la prova tests/unit/un-alimento-vecchio-segnato-esaurito-si-salva.test.tsx, ma il ramo non è unito (non regge per un altro caso). Tocca 4 prodotti su 5 in vendita di Pane Quotidiano, quelli senza dichiarazioni.",
+      "chiuso_il": "2026-12-03 22:23",
+      "chiuso_da": "PR #418 · aa6954b",
+      "nota_riparazione": "«Esaurito» non chiede più allergeni che il database non pretende. Unita con mycity#418 (aa6954b) dopo il «unisci» di Nicola del 2026-12-03 21:45. — prova: npx vitest run tests/unit/un-alimento-vecchio-segnato-esaurito-si-salva.test.tsx — mutazione: collaudo qa lente B, workflow wf_7b780cf6-35c: sulla base la prova cade, col ramo passa"
     },
     {
       "dimensione": "qa-flussi",
@@ -107474,16 +107492,16 @@
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-03 21:55",
+    "aggiornato": "2026-12-03 22:23",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 316,
-    "findings_chiusi": 3367,
+    "findings_aperti": 310,
+    "findings_chiusi": 3373,
     "findings_tot": 3683,
     "aperti_per_severita": {
       "bloccante": 4,
-      "grave": 38,
+      "grave": 32,
       "minore": 274,
       "altre": 0
     },
