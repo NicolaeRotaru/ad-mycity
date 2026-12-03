@@ -1,7 +1,7 @@
 {
   "sessione": "S10",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:39",
+  "aggiornato": "2026-12-03 18:46",
   "finita": false,
   "lotti": [
     {
@@ -21,8 +21,8 @@
     },
     {
       "id": "L04",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte; la pista della regista sulle notifiche iPhone è stata guardata: minore, non scritta (regola 20)"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L05",
@@ -41,8 +41,8 @@
     },
     {
       "id": "L08",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+      "esito": "fatto",
+      "perche": null
     }
   ],
   "copertura": {
@@ -72,7 +72,25 @@
       "app/sell/layout.tsx",
       "app/seller/abbonamento/page.tsx",
       "app/rider/layout.tsx",
-      "app/search/layout.tsx"
+      "app/search/layout.tsx",
+      "app/layout.tsx",
+      "app/error.tsx",
+      "app/global-error.tsx",
+      "app/not-found.tsx",
+      "app/loading.tsx",
+      "app/orders/[id]/error.tsx",
+      "app/orders/[id]/loading.tsx",
+      "app/orders/[id]/dispute/page.tsx",
+      "app/newsletter/page.tsx",
+      "app/favorites/page.tsx",
+      "app/favorites/layout.tsx",
+      "app/messages/layout.tsx",
+      "app/notifications/layout.tsx",
+      "app/invito-agente/page.tsx",
+      "app/seller/error.tsx",
+      "app/seller/ordini-sdg/page.tsx",
+      "app/seller/page.tsx",
+      "app/seller/partita-iva/page.tsx"
     ],
     "file_letti_in_parte": [
       {
@@ -314,6 +332,154 @@
       {
         "file": "components/ProductGrid.tsx",
         "righe": "286-300"
+      },
+      {
+        "file": "app/messages/[id]/page.tsx",
+        "righe": "84-488"
+      },
+      {
+        "file": "app/notifications/page.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/notifications/page.tsx",
+        "righe": "272-370"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "106-200"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "288-295"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "342-354"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "405-413"
+      },
+      {
+        "file": "app/faq/page.tsx",
+        "righe": "110-135"
+      },
+      {
+        "file": "app/events/page.tsx",
+        "righe": "280-343"
+      },
+      {
+        "file": "app/novita/page.tsx",
+        "righe": "1-40"
+      },
+      {
+        "file": "app/invito-agente/InvitoAgente.tsx",
+        "righe": "60-139"
+      },
+      {
+        "file": "app/near/page.tsx",
+        "righe": "14-352"
+      },
+      {
+        "file": "app/lists/[id]/page.tsx",
+        "righe": "314-463"
+      },
+      {
+        "file": "app/lists/page.tsx",
+        "righe": "215-297"
+      },
+      {
+        "file": "app/opengraph-image.tsx",
+        "righe": "6-37"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "16-140"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "296-302"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "322-346"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "440-480"
+      },
+      {
+        "file": "app/seller/earnings/commissione.ts",
+        "righe": "100-189"
+      },
+      {
+        "file": "app/seller/orders/[id]/page.tsx",
+        "righe": "120-200"
+      },
+      {
+        "file": "app/seller/orders/[id]/page.tsx",
+        "righe": "462-786"
+      },
+      {
+        "file": "app/seller/orders/page.tsx",
+        "righe": "100-300"
+      },
+      {
+        "file": "app/seller/products/new/page.tsx",
+        "righe": "300-458"
+      },
+      {
+        "file": "app/seller/products/[id]/edit/page.tsx",
+        "righe": "290-420"
+      },
+      {
+        "file": "app/seller/products/[id]/edit/page.tsx",
+        "righe": "510-549"
+      },
+      {
+        "file": "app/seller/products/page.tsx",
+        "righe": "360-660"
+      },
+      {
+        "file": "app/seller/products/ai-batch/page.tsx",
+        "righe": "620-658"
+      },
+      {
+        "file": "app/seller/products/import/page.tsx",
+        "righe": "346-368"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "righe": "130-320"
+      },
+      {
+        "file": "app/seller/promote/page.tsx",
+        "righe": "125-175"
+      },
+      {
+        "file": "app/seller/promotions/page.tsx",
+        "righe": "20-365"
+      },
+      {
+        "file": "app/seller/reviews/page.tsx",
+        "righe": "36-60"
+      },
+      {
+        "file": "app/seller/reviews/page.tsx",
+        "righe": "100-265"
+      },
+      {
+        "file": "app/seller/layout.tsx",
+        "righe": "19-120"
+      },
+      {
+        "file": "app/seller/layout.tsx",
+        "righe": "255-345"
+      },
+      {
+        "file": "app/seller/help/page.tsx",
+        "righe": "1-30"
       }
     ],
     "file_eseguiti": [
@@ -431,11 +597,56 @@
         "file": "app/sell/page.tsx",
         "comando": "foto.mjs anon e cliente /sell, seller /seller/abbonamento, anon /search e /search?q=pane, rider /rider, /rider/orders/<id>, /rider/onboarding, seller /seller/customers e /seller/analytics",
         "esito": "tutte 200; su telefono e computer nessuna pagina scappa di lato; /seller/abbonamento nel finto ambiente mostra «Auth non configurato» con Riprova (artefatto)"
+      },
+      {
+        "file": "app/messages/[id]/page.tsx",
+        "comando": "prove/L04/chat-campo.mjs 0 e 3; prove/L04/chat-campo-pc.mjs 3",
+        "esito": "telefono rosso (campo fuori schermo), computer verde"
+      },
+      {
+        "file": "app/layout.tsx",
+        "comando": "prove/L04/tastiera-guscio.mjs /help pc|tel",
+        "esito": "primo Tab = «Vai al contenuto principale» visibile, Invio+Tab entra in <main>, contorno del fuoco presente"
+      },
+      {
+        "file": "app/globals.css",
+        "comando": "prove/L04/notte-contrasto.mjs <ruolo> <percorso> scuro 3 tel, su 17 pagine del lotto",
+        "esito": "0 testi sotto contrasto 3 in modalità notturna"
+      },
+      {
+        "file": "app/favorites/page.tsx",
+        "comando": "foto.mjs anon e cliente su tutte le pagine del lotto",
+        "esito": "larghezza della pagina uguale alla finestra a 390 e a 1440"
+      },
+      {
+        "file": "app/fattorini/page.tsx",
+        "comando": "prove/L04/testo-main.mjs su messaggi, notifiche, preferiti, liste, fattorini, lavora con noi",
+        "esito": "testi coerenti col registro dei fatti"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "comando": "bash prove/L08/prova-bonifico.sh",
+        "esito": "exit 1: due tempi diversi per il bonifico sulla stessa pagina"
+      },
+      {
+        "file": "app/seller/help/page.tsx",
+        "comando": "prove/L08/testo.mjs seller /seller/help --apri-details",
+        "esito": "frasi sui soldi coerenti col registro (lunedì, 10%, rimborso); la frase del canone è già in S10-007"
+      },
+      {
+        "file": "app/seller/orders/page.tsx",
+        "comando": "foto.mjs seller su ordini, dettaglio ordine, nuovo prodotto, guadagni, aiuto, profilo, prodotti",
+        "esito": "200, larghezza della pagina uguale alla finestra a 390 e 1440"
+      },
+      {
+        "file": "app/seller/promotions/page.tsx",
+        "comando": "foto.mjs seller --solo-tel su /seller, ai-batch, import, promozioni, promuovi, recensioni, partita IVA, ordini SDG, modifica prodotto",
+        "esito": "200, 390/390, nessuno sbordo; /seller rimanda a /seller/dashboard"
       }
     ],
     "non_guardato": [
       {
-        "cosa": "i lotti L01, L02, L04, L06, L08",
+        "cosa": "i lotti L01, L02, L06",
         "perche": "vedi il perché di ogni lotto"
       },
       {
@@ -497,6 +708,46 @@
       {
         "cosa": "L07: app/search/page.tsx righe 200-470 (filtri e ordinamento su telefono)",
         "perche": "budget del lotto: guardati solo i comandi e le etichette per screen reader"
+      },
+      {
+        "cosa": "L04: pagine piene di dati (notifiche, liste, elenco conversazioni, eventi con iscrizione)",
+        "perche": "il finto database risponde vuoto; dati finti solo per la chat e il reclamo"
+      },
+      {
+        "cosa": "L04: app/global-error.tsx nel browser",
+        "perche": "non si può far cadere il layout radice senza toccare il sito; guardato solo dal codice"
+      },
+      {
+        "cosa": "L04: liste, elenco messaggi, cookie, aiuto, disiscrizione, lavora con noi, fattorini riga per riga",
+        "perche": "budget del lotto: coperti con foto, testo a video, scanner di contrasto e ricerche"
+      },
+      {
+        "cosa": "L04: l'immagine social generata",
+        "perche": "letta solo nei testi"
+      },
+      {
+        "cosa": "L04: la velocità percepita misurata",
+        "perche": "fuori dal budget del lotto: guardati solo gli stati di caricamento nel codice"
+      },
+      {
+        "cosa": "L08: dettaglio e lista ordini con un ordine vero (Accetta, Pronto, codice ritiro, cifre) visti nel browser",
+        "perche": "il finto database è vuoto: si vede solo «Ordine non trovato»; controllato solo il codice"
+      },
+      {
+        "cosa": "L08: il modulo prodotto (components/ProductForm) e i componenti del profilo",
+        "perche": "fuori dal lotto: la pagina li richiama soltanto"
+      },
+      {
+        "cosa": "L08: le cifre calcolate di Guadagni (lib/guadagni/negozio.ts)",
+        "perche": "fuori dal lotto, e col database vuoto escono a 0,00 €"
+      },
+      {
+        "cosa": "L08: ai-batch, import e promuovi accesi",
+        "perche": "sono spenti al lancio come dice il registro: le pagine mostrano solo l'avviso"
+      },
+      {
+        "cosa": "L08: «Negozio attivo · I tuoi prodotti sono visibili nel marketplace» nel profilo (profile/page.tsx:156-158)",
+        "perche": "stessa classe di S10-002, non scritto come difetto nuovo"
       }
     ]
   },
@@ -607,6 +858,50 @@
       "perche_umano": null,
       "verificato": true,
       "verificato_da": "qa nuovo: prova rilanciata, rossa per il motivo detto; grave perché la frase è anche nei Termini (app/terms/page.tsx:339) e su ogni pagina che porta i negozi a firmare; nessun addebito sbagliato, l'abbonamento è spento",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-008",
+      "trovato_da": "L04",
+      "dimensione": "layout-responsive",
+      "titolo": "Sul telefono, quando apri la chat con un negozio, il campo per scrivere e il tasto Invia restano sotto il bordo dello schermo",
+      "severita": "grave",
+      "file": "app/messages/[id]/page.tsx:377 · app/messages/[id]/page.tsx:462-484 · app/messages/layout.tsx:1-5 · components/MobileTabBar.tsx:73",
+      "descrizione": "Sul telefono il riquadro della chat è alto h-[calc(100dvh-160px)] (riga 377): il conto presume 160 px sopra, ma sopra ce ne sono 306 (la barra in alto finisce a y=189, poi l'intestazione dell'area account «Il tuo account · Messaggi · Menu», messa da AccountShell in app/messages/layout.tsx). Il modulo in fondo (righe 462-484: campo «Scrivi un messaggio» e «Invia») finisce fuori dallo schermo: su un iPhone 390×844 sta a y=936-978, su un iPhone SE 375×667 a y=759-801. All'apertura la pagina non scorre da sola (scrollY 0, con 0 e con 3 messaggi). Su questo percorso la barra a schede è nascosta (MobileTabBar.tsx:73), quindi niente fa capire che sotto c'è altro. Sul computer va bene (1366×768: campo a 700-742).",
+      "impatto": "Martedì Maria, da un iPhone SE, tocca «Contatta il negozio» sulla scheda di un prodotto del forno per chiedere se l'ordine da 24,50 € arriva entro le 13. Si trova davanti «Scrivi il primo messaggio…» senza nessun campo dove scrivere e, se non le viene in mente di scorrere, rinuncia. La pagina del reclamo (app/orders/[id]/dispute/page.tsx:350) manda proprio qui il cliente a «scrivere al venditore»: chi non trova il campo apre un reclamo che si poteva evitare.",
+      "fix": "Sul telefono il modulo deve stare sempre dentro lo schermo: minimo, al <form> della riga 462 sticky bottom-0 z-10 e il margine per la barra dell'iPhone (pb-[calc(0.75rem+env(safe-area-inset-bottom))]); più pulito, togliere l'altezza fissa calcolata a mano e far scorrere la pagina col campo fisso in fondo. Poi la prova qui sotto fra i test end-to-end.",
+      "causa_radice": "Un numero scritto a mano (160 px) per l'altezza di quello che sta sopra la chat, che non segue la barra in alto del telefono né l'intestazione dell'area account che oggi avvolge /messages; nessuna prova misura se il campo per scrivere è dentro lo schermo.",
+      "prova": "flock /tmp/claude-0/s/845556479041/scratchpad/s10/browser.lock node /tmp/claude-0/s/845556479041/scratchpad/s10/prove/L04/chat-campo.mjs 3 (controprova computer: prove/L04/chat-campo-pc.mjs 3; conversazione e messaggi finti intercettati nel browser con page.route su localhost:54321, sito locale)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1, rosso: a 390×844 campo 936-978 su una finestra alta 844, contenitore della chat 306-990, scrollY 0; a 375×667 campo 759-801 su 667; lo stesso con 0 messaggi. Controprova computer exit 0 (1366×768: campo 700-742). Foto: prove/L04/chat-3msg-390x844.png",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: prova rilanciata, exit 1 con gli stessi numeri; dati finti realistici e misura sugli elementi veri; lo scrollIntoView di page.tsx:232 agisce sul filo e non sulla pagina, nessun autofocus; non provata la tastiera aperta",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-009",
+      "trovato_da": "L08",
+      "dimensione": "microcopy",
+      "titolo": "La pagina Guadagni dice due giorni diversi per il bonifico dei contanti: «quando la cassa del fattorino viene controllata» e, subito sotto, «ogni lunedì»",
+      "severita": "grave",
+      "file": "app/seller/earnings/page.tsx:336-338 · app/seller/earnings/page.tsx:114 · app/seller/earnings/page.tsx:376 · app/seller/earnings/commissione.ts:149-157",
+      "descrizione": "Il riquadro «Contanti alla consegna» (page.tsx:336-338), sempre visibile, dice: «Il bonifico parte dopo la verifica della sua cassa: non è a fine giornata, è quando la cassa torna e viene controllata». Subito sotto il riquadro «Bonifici» (page.tsx:114 e 376, «in attesa del bonifico del lunedì») e il paragrafo di commissione.ts:149-157, ripetuto in «Come funziona la commissione?», dicono «il bonifico sul tuo IBAN te lo facciamo ogni lunedì, per le consegne della settimana prima». Sul telefono le due frasi stanno una sopra l'altra. La prima contraddice il fatto firmato pagamenti.bonifico-contanti-al-negozio: i contanti li incassa Nicola, che fa il bonifico ogni lunedì per la settimana prima.",
+      "impatto": "Martedì 9 dicembre il fornaio consegna due ordini in contanti da 25 €. Legge «il bonifico parte quando la cassa torna e viene controllata» e si aspetta i soldi in un giorno o due; arrivano lunedì 15 dicembre. Telefona «dove sono i miei 45 €?» e si fida meno proprio nella fase di lancio, quando ogni ordine è in contanti.",
+      "fix": "Nel riquadro «Contanti alla consegna» togliere la frase sui tempi e mostrare il paragrafo «bonifico» di spiegazioneCommissione(), come fa già tempiBonifico a page.tsx:105, oppure scrivere «Il fattorino raccoglie i contanti; il bonifico sul tuo IBAN arriva il lunedì, per le consegne della settimana prima»; un test che confronta le frasi sui tempi del bonifico con la regola.",
+      "causa_radice": "Il 31/10 i tempi del bonifico sono stati spostati in un'unica fonte (paragrafoBonifico in commissione.ts), ma la frase del riquadro contanti è rimasta scritta a mano nella pagina; nessun test confronta le frasi della pagina con la regola del lunedì.",
+      "prova": "bash /tmp/claude-0/s/845556479041/scratchpad/s10/prove/L08/prova-bonifico.sh (apre /seller/earnings sul telefono 390×844 come negoziante sul sito locale, legge il testo coi pannelli aperti, rosso se ci sono tutte e due le frasi)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: «frase 'bonifico quando la cassa torna': 1 volte · frase 'bonifico ogni lunedì': 2 volte», poi «ROSSO: la stessa pagina dà due tempi diversi per il bonifico dei contanti»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
