@@ -1,4 +1,5 @@
-# Il lavoro vero sulla scheda vast.ai: foto (FLUX.1 schnell), voci (Kokoro), clip video (Wan 2.2 TI2V-5B).
+# Il lavoro vero sulla scheda vast.ai: foto (Qwen-Image + Lightning 8 passi), voci (Kokoro), clip video (Wan 2.2 TI2V-5B).
+# FLUX.1 schnell è stato scartato il 3/12: licenza Apache 2.0 ma «gated» su Hugging Face (chiede login e token).
 # Legge /work/lavoro.json (lo prepara vast-genera.mjs dal calendario) e scrive in /work/out/:
 #   foto/<id>.jpg · voci/<reel>/<n>.wav · clip/<id>.mp4 · licenze.json · stato.json (avanzamento, tempi, errori)
 # Modelli scelti perché gratuiti e con licenza per uso commerciale; la licenza si rilegge qui dall'API di Hugging Face
@@ -40,7 +41,8 @@ def tempo(chiave, s):
     stato["tempi"].setdefault(chiave, []).append(round(s, 1))
 
 MODELLI = {
-    "foto": ("black-forest-labs/FLUX.1-schnell", "apache-2.0"),
+    "foto": ("Qwen/Qwen-Image", "apache-2.0"),
+    "acceleratore": ("lightx2v/Qwen-Image-Lightning", "apache-2.0"),
     "voci": ("hexgrad/Kokoro-82M", "apache-2.0"),
     "clip": ("Wan-AI/Wan2.2-TI2V-5B-Diffusers", "apache-2.0"),
 }
@@ -65,23 +67,46 @@ def libera():
 # ---------- FOTO ----------
 if L.get("foto") and licenze["foto"]["ok"]:
     stato["fase"] = "foto: scarico il modello"; salva()
-    from diffusers import FluxPipeline
+    import math
+    from diffusers import DiffusionPipeline, FlowMatchEulerDiscreteScheduler
     s = time.time()
-    pipe = FluxPipeline.from_pretrained(MODELLI["foto"][0], torch_dtype=torch.bfloat16)
+    veloce = licenze["acceleratore"]["ok"]
+    if veloce:
+        # impostazioni del sampler indicate da lightx2v per l'acceleratore a 8 passi
+        sched = FlowMatchEulerDiscreteScheduler.from_config({
+            "base_image_seq_len": 256, "base_shift": math.log(3), "invert_sigmas": False, "max_image_seq_len": 8192,
+            "max_shift": math.log(3), "num_train_timesteps": 1000, "shift": 1.0, "shift_terminal": None,
+            "stochastic_sampling": False, "time_shift_type": "exponential", "use_beta_sigmas": False,
+            "use_dynamic_shifting": True, "use_exponential_sigmas": False, "use_karras_sigmas": False})
+        pipe = DiffusionPipeline.from_pretrained(MODELLI["foto"][0], scheduler=sched, torch_dtype=torch.bfloat16)
+        from huggingface_hub import list_repo_files
+        # il file dell'acceleratore a 8 passi più recente (V1.0, V1.1, V2.0…), mai le versioni fp8 o per l'editing
+        import re as _re
+        cand = sorted([f for f in list_repo_files(MODELLI["acceleratore"][0]) if f.endswith(".safetensors") and "8steps" in f
+                       and "Edit" not in f and "fp8" not in f.lower()], key=lambda f: [int(x) for x in _re.findall(r"V(\d+)\.(\d+)", f)[0]] if _re.findall(r"V(\d+)\.(\d+)", f) else [0, 0])
+        stato["acceleratore_file"] = cand[-1] if cand else None
+        if cand:
+            pipe.load_lora_weights(MODELLI["acceleratore"][0], weight_name=cand[-1])
+        else:
+            veloce = False
+    else:
+        pipe = DiffusionPipeline.from_pretrained(MODELLI["foto"][0], torch_dtype=torch.bfloat16)
     pipe.enable_model_cpu_offload()
+    stato["foto_veloce"] = veloce
     tempo("carica_foto", time.time() - s)
     os.makedirs(OUT + "/foto", exist_ok=True)
+    NEGF = "text, letters, words, watermark, logo, signage, readable sign, face, portrait, deformed hands, extra fingers, cartoon, illustration, CGI, plastic skin, oversaturated"
     for f in L["foto"]:
         stato["fase"] = f"foto {f['id']}"; salva()
         try:
             s = time.time()
-            img = pipe(f["prompt"], width=f["w"], height=f["h"], guidance_scale=0.0, num_inference_steps=4,
-                       max_sequence_length=256, generator=torch.Generator("cpu").manual_seed(f.get("seme", 7))).images[0]
+            extra = dict(num_inference_steps=8, true_cfg_scale=1.0, negative_prompt=" ") if veloce else dict(num_inference_steps=40, true_cfg_scale=4.0, negative_prompt=NEGF)
+            img = pipe(prompt=f["prompt"], width=f["w"], height=f["h"], generator=torch.Generator("cpu").manual_seed(f.get("seme", 7)), **extra).images[0]
             img.save(f"{OUT}/foto/{f['id']}.jpg", quality=95)
             tempo("foto", time.time() - s)
             stato["fatti"]["foto"].append(f["id"])
         except Exception as e:
-            stato["errori"].append({"pezzo": f["id"], "errore": str(e)[:300]})
+            stato["errori"].append({"pezzo": f["id"], "errore": str(e)[:300], "dove": traceback.format_exc()[-600:]})
         salva()
     del pipe; libera()
 

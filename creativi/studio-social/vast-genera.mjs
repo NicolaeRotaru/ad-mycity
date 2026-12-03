@@ -5,7 +5,7 @@
 //   node vast-genera.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json \
 //                        --calendario ../../consegne/social/sdg/calendario-30-giorni.json --da 2026-12-17 --a 2026-12-30 \
 //                        [--solo foto,voci,clip] [--max-foto N] [--max-voci N] [--max-clip N] [--passi 40]
-//                        [--gpu "RTX 4090,RTX 5090"] [--max-prezzo 1] [--max-ore 3] [--tetto 5] [--via]
+//                        [--clip-per-reel 2] [--min-vram 46] [--max-prezzo 1] [--max-ore 3] [--tetto 5] [--credito-minimo 6] [--via]
 //   Senza --via fa solo il preventivo: cosa farebbe, quale scheda, quanto costa all'ora. Con --via noleggia davvero (🔴, spesa).
 //   --prova = 3 foto, 1 voce e 1 clip (la foto della clip fra le tre).
 //
@@ -14,7 +14,7 @@
 // Il flusso n8n «AD · Ponte vast.ai» (Oyo8uRqRuJg2hdXB) riceve da qui {url, dati}, lo inoltra alla scheda e rimanda la risposta.
 // Sulla scheda non c'è nessuna chiave: solo il segreto del percorso, che non apre nessun servizio.
 //
-// Sicurezza dei soldi: legge il credito prima e dopo; scheda ≤ --max-prezzo $/h e reliability2 ≥ 0,98; distrugge la macchina
+// Sicurezza dei soldi: legge il credito prima e dopo; scheda da ≥ 48 GB ≤ --max-prezzo $/h e reliability2 ≥ 0,98; distrugge la macchina
 // alla fine, anche in caso di errore o di Ctrl-C; si ferma da solo dopo --max-ore; ricontrolla che non resti nessuna macchina.
 //
 // Uscite (uguali a genera-foto.mjs e genera-voce.mjs, così rendi.mjs non cambia):
@@ -37,7 +37,9 @@ const DA = arg('da', '0000'), A = arg('a', '9999');
 const SOLO = (arg('solo', 'foto,voci,clip')).split(',');
 const MAXF = Number(arg('max-foto', PROVA ? 3 : 1e9)), MAXV = Number(arg('max-voci', PROVA ? 1 : 1e9)), MAXC = Number(arg('max-clip', PROVA ? 1 : 1e9));
 const PASSI = Number(arg('passi', 40));
-const GPU = arg('gpu', 'RTX 4090,RTX 5090').split(',');
+const MIN_VRAM = Number(arg('min-vram', 46)); // GB: Qwen-Image (20 miliardi di parametri) vuole una scheda da 48 GB
+const CLIP_PER_REEL = Number(arg('clip-per-reel', 2)); // Nicola, 3/12 verso le 18:40: «16 clip», cioè gancio e finale di ogni reel virale
+const CREDITO_MIN = Number(arg('credito-minimo', 0)); // il credito sotto cui non si scende (10 $ iniziali − 4 $ = 6)
 const MAX_PREZZO = Number(arg('max-prezzo', 1));
 const MAX_ORE = Number(arg('max-ore', 3));
 const TETTO = Number(arg('tetto', 5)); // spesa massima di questo lavoro (Nicola, 3/12: 5 $)
@@ -60,6 +62,10 @@ const voci = CAL.flatMap((c) => JSON.parse(readFileSync(c, 'utf8'))).filter((v) 
 let clip = [];
 if (SOLO.includes('clip')) for (const v of voci) for (const c of v.video_ai || []) {
   if (existsSync(join(DIR, 'video-ai', c.id, 'f0001.jpg'))) continue;
+  // solo alcune clip per reel, distribuite dal gancio al finale (con 2: la prima e l'ultima)
+  const tutte = v.video_ai, k = tutte.indexOf(c);
+  const scelte = CLIP_PER_REEL >= tutte.length ? tutte.map((_, i) => i) : CLIP_PER_REEL <= 1 ? [0] : Array.from({ length: CLIP_PER_REEL }, (_, i) => Math.round((i * (tutte.length - 1)) / (CLIP_PER_REEL - 1)));
+  if (!scelte.includes(k)) continue;
   clip.push({ id: c.id, prompt: c.prompt.replace(/,?\s*5 seconds/i, ''), voce: v.id, marchio: v.marchio });
 }
 clip = clip.slice(0, MAXC);
@@ -69,7 +75,8 @@ if (SOLO.includes('foto') || clip.length) for (const v of voci) for (const f of 
   if (existsSync(join(DIR, 'foto-ai', `${f.id}.jpg`))) continue;
   if (!SOLO.includes('foto') && !servonoPerClip.has(f.id)) continue;
   const formato = f.formato === '4:5' ? '4:5' : f.formato === '1:1' ? '1:1' : '9:16';
-  const [w, h] = formato === '9:16' ? [1088, 1920] : formato === '4:5' ? [1088, 1360] : [1088, 1088];
+  // misure vicine a quelle su cui Qwen-Image è allenato (multipli di 16); poi si porta a 1080 di larghezza
+  const [w, h] = formato === '9:16' ? [1024, 1824] : formato === '4:5' ? [1088, 1360] : [1328, 1328];
   foto.push({ id: f.id, w, h, formato, voce: v.id, marchio: v.marchio, prompt: `${f.prompt.replace(/No text[^.]*\./gi, '').trim()} ${STILE[v.marchio] || STILE.mycity} ${VIETATO}` });
 }
 // prima le foto che servono alle clip (una clip parte dalla sua foto)
@@ -106,13 +113,14 @@ async function vast(metodo, percorso, corpo) {
 const credito = async () => (await vast('GET', '/users/current/')).credit;
 async function offerte() {
   const q = {
-    gpu_name: { in: GPU }, num_gpus: { eq: 1 }, rentable: { eq: true }, rented: { eq: false }, reliability2: { gte: 0.98 },
-    direct_port_count: { gte: 1 }, inet_down: { gte: 400 }, disk_space: { gte: 150 }, cpu_ram: { gte: 48000 },
+    gpu_ram: { gte: MIN_VRAM * 1000 }, num_gpus: { eq: 1 }, rentable: { eq: true }, rented: { eq: false }, reliability2: { gte: 0.98 },
+    direct_port_count: { gte: 1 }, inet_down: { gte: 400 }, disk_space: { gte: 200 }, cpu_ram: { gte: 90000 },
     cuda_max_good: { gte: 12.8 }, dph_total: { lte: MAX_PREZZO }, type: 'on-demand', order: [['dph_total', 'asc']],
   };
   const j = await vast('GET', `/bundles/?q=${encodeURIComponent(JSON.stringify(q))}`);
   // niente host in Cina, Hong Kong e Russia: lì Hugging Face è lento o bloccato
-  return (j.offers || []).filter((o) => !/\b(CN|HK|RU)\b/.test(o.geolocation || ''));
+  // GB10 (DGX Spark) ha un processore ARM: l'immagine pytorch x86 non ci gira
+  return (j.offers || []).filter((o) => !/\b(CN|HK|RU)\b/.test(o.geolocation || '') && !/GB10|GH200|GB200/.test(o.gpu_name || ''));
 }
 
 const prima = await credito();
@@ -120,11 +128,12 @@ log(`Credito vast.ai prima: ${prima.toFixed(2)} $ (tetto di questo lavoro: ${TET
 const lista = await offerte();
 if (!lista.length) { log('Nessuna scheda adatta sotto il prezzo massimo.'); process.exit(1); }
 let sc = lista[0];
-const stimaOre = (foto.length * 20 + reel.length * 60 + clip.length * PASSI * 7 + 20 * 60) / 3600; // stima grezza, da misurare
+const stimaOre = (foto.length * 30 + reel.length * 60 + clip.length * PASSI * 9 + 25 * 60) / 3600; // stima grezza, da misurare
 log(`Scheda: ${sc.gpu_name}, ${sc.dph_total.toFixed(3)} $/h, affidabilità ${sc.reliability2.toFixed(3)}, ${sc.geolocation}, offerta ${sc.id}`);
 log(`Durata stimata: ${stimaOre.toFixed(1)} h, circa ${(stimaOre * sc.dph_total).toFixed(2)} $ (tetto ore: ${MAX_ORE}).`);
 if (!VIA) { log('Solo preventivo: aggiungi --via per noleggiare (spesa vera, serve la firma di Nicola).'); process.exit(0); }
 if (stimaOre * sc.dph_total > TETTO) { log('La stima supera il tetto: non noleggio.'); process.exit(1); }
+if (CREDITO_MIN && prima - stimaOre * sc.dph_total < CREDITO_MIN) { log(`La stima porterebbe il credito sotto ${CREDITO_MIN} $: non noleggio.`); process.exit(1); }
 
 const S = randomBytes(16).toString('hex');
 const PORTA = 8080;
@@ -164,7 +173,7 @@ try {
   for (const o of lista.slice(0, 5)) {
     try {
       const r = await vast('PUT', `/asks/${o.id}/`, {
-        client_id: 'me', image: IMMAGINE, disk: 150, label: 'mycity-social', runtype: 'ssh_direc ssh_proxy',
+        client_id: 'me', image: IMMAGINE, disk: 200, label: 'mycity-social', runtype: 'ssh_direc ssh_proxy',
         env: { [`-p ${PORTA}:${PORTA}`]: '1' }, onstart,
       });
       if (r.new_contract) { id = r.new_contract; sc = o; break; }
@@ -207,6 +216,7 @@ try {
     const spesoOre = (Date.now() - t0) / 3600e3;
     if (spesoOre > MAX_ORE) throw new Error(`superato il tetto di ${MAX_ORE} ore`);
     if (spesoOre * sc.dph_total > TETTO - 0.2) throw new Error('vicino al tetto di spesa');
+    if (CREDITO_MIN && prima - spesoOre * sc.dph_total < CREDITO_MIN + 0.2) throw new Error(`vicino al credito minimo (${CREDITO_MIN} $)`);
     let risposta;
     try { risposta = await ponte('stato'); } catch (e) { log('stato non letto:', e.message); continue; }
     st = risposta.stato || {};
@@ -223,7 +233,7 @@ try {
       writeFileSync(grezza, await ponte(`file/foto/${fid}.jpg`, null, true));
       execFileSync('ffmpeg', ['-nostdin', '-y', '-loglevel', 'error', '-i', grezza, '-vf', `scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H}`, '-q:v', '2', join(DIR, 'foto-ai', `${fid}.jpg`)]);
       rmSync(grezza);
-      reg[fid] = { modello: 'black-forest-labs/FLUX.1-schnell (vast.ai)', formato: fo.formato, voce: fo.voce, marchio: fo.marchio, prompt: fo.prompt, creata: new Date().toISOString() };
+      reg[fid] = { modello: st.foto_veloce ? 'Qwen/Qwen-Image + lightx2v/Qwen-Image-Lightning 8 passi (vast.ai)' : 'Qwen/Qwen-Image (vast.ai)', formato: fo.formato, voce: fo.voce, marchio: fo.marchio, prompt: fo.prompt, creata: new Date().toISOString() };
       writeFileSync(join(DIR, 'foto-ai', 'registro.json'), JSON.stringify(reg, null, 1));
       presi.foto.add(fid);
     }
