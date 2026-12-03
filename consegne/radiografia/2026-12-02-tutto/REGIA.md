@@ -39,6 +39,9 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - 18:37: S10 secondo ha chiesto di passare il tetto di 12 subagenti. Concesso fino a 20, dentro il suo budget in dollari.
   - Lo stesso permesso è andato a S10b secondo, S12 e S12b alle 18:38. S12c ha 4 lotti e non ne ha bisogno.
   - Le sessioni non vedono il loro costo con get_session: glielo dice la regia.
+- 18:43: la regia è a 259 mila token, sopra i 250 mila. Costa 5 $ in tutto. Resta fino alla fine dell'onda, verso le 19:30.
+  - Le letture dei costi le fa un aiutante. Prima del controllore finale si passa la mano. Detto all'AD.
+- 18:42: S12 era a 34 $ su 72 dopo 22 minuti, sopra la stima. Niente lotti nuovi finché non ne chiude uno.
 
 ## Le scelte dell'AD, che restano
 - Profilo `tutto` e ultracode spento.
