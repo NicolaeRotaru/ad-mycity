@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-03 00:36** — Automatico: **98 aperte · 133 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-03 17:08** — Automatico: **98 aperte · 135 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -45,33 +45,6 @@ Cosa cambia: chi sceglie solo i servizi non compare sul marketplace, e chi è su
 Se va bene: controllo in sola lettura che la colonna nuova ci sia e che i negozi di oggi siano ancora tutti in vetrina come prima.
 
 Dettagli: https://github.com/NicolaeRotaru/mycity/pull/410. La migrazione è `migrations/999zm_su_mycity_e_i_servizi_non_si_escludono.sql`: aggiunge `profiles.su_mycity` e riscrive `negozio_in_vetrina`. Il controllo sta in `lib/agenzia/scelte-del-venditore.ts` e `lib/agenzia/solo-mycity.ts`. Prove del sito: 16.970 su 16.970.
-### 🔴 #289 — Carica 10 dollari su vast.ai per i video dei reel e 5 sull'AI Gateway per le foto · ⏳ accodata 2026-12-02 21:45 · @ai-video
-
-Stato: ✅ FATTO 2026-12-03 17:00. Su vast.ai Nicola ha caricato 10 $. I 5 $ sull'AI Gateway non servono: alle 17:00 ha scelto «Tutto su vast.ai» anche per foto e voci delle settimane 3 e 4.
-
-**Cambiata il 2026-12-03 12:50, su decisione di Nicola:** «ora creeremo contenuti video solo con vast, gli altri generatori non servono più». I video non passano più dall'AI Gateway: si noleggia una scheda video su vast.ai e la si spegne appena le clip sono pronte. Una RTX 5090 costava da 0,39 $ l'ora il 3/12. La stima è 3-4 minuti a clip, più circa un quarto d'ora per preparare la macchina: 9 clip costano meno di mezzo dollaro. Oggi l'account vast.ai ha 0 $ e nessun pagamento collegato. L'AI Gateway resta per le foto, le voci e la musica: le settimane 3 e 4 costano circa 5 $, secondo i costi misurati il 2/12 (due settimane complete 4,86 $).
-
-**Cosa devi fare tu, adesso.** Su vast.ai, pagina «Billing», carica 10 dollari. Su vercel.com, scheda AI Gateway, carica 5 dollari. Poi scrivimi «ok 289». Ogni noleggio te lo mostro prima, con il prezzo all'ora e il tetto di spesa.
-
-Cosa cambia: i reel eroe di MyCity e SDG diventano video veri, fatti su una scheda noleggiata per pochi minuti invece che coi crediti dell'AI Gateway.
-Se va bene: costruisco il programma che noleggia, genera le clip e spegne la macchina, faccio una clip di prova e te la mando prima delle altre.
-
-**Storia della card, prima del 3/12** (non vale più per i video):
-
-**Aggiornamento 2026-12-02 22:50:** Nicola carica i 25 € verso martedì 8/12. Nel frattempo c'è la strada gratuita a mano: il kit con le 9 foto dei reel eroe e la frase da incollare in un'app video AI dal telefono (https://claude.ai/artifact/GX5SHk2Wijr3NksGRmRbpx). Le clip tornano in una cartella Drive, con il nome scritto nel kit.
-
-**In parole semplici.** Hai chiesto video veri, perché sono quelli che diventano virali. Vercel fa partire i video AI solo con almeno 10 dollari caricati: col credito gratuito rifiuta. Una clip di 5 secondi costa da 10 a 25 centesimi, secondo il modello e la risoluzione. Esempi di clip: mani che chiudono i tortelli, il pane che esce dal forno, la saracinesca che si alza nella nebbia.
-Esempio: con 25 dollari caricati se ne possono spendere 15 in video (circa 60-90 clip, cioè 2 reel eroe a settimana per marchio per tutto il mese). Gli altri 10 restano come fondo minimo che Vercel chiede, e poi servono per le foto.
-
-**Cosa cambia per te.** I reel eroe passano da foto in movimento a video veri, con voce narrante e musica vera. Le clip partono dalle nostre foto, così lo stile resta lo stesso.
-
-**Cosa devi fare tu.** Su vercel.com, team «nicolaerotaru's projects», scheda AI Gateway, pulsante per comprare crediti («Buy credits» o «Top up»): 25 dollari. Poi scrivimi «ok 289». Se preferisci partire più piccolo, con 12 dollari se ne spendono solo 2 in video, circa 10 clip.
-
-**Cosa non ho verificato.** La qualità delle clip non l'ho vista: ne faccio una di prova prima delle altre. La voce narrante non l'ho ascoltata, da qui non sento l'audio.
-
-(Prima del 3/12 — cosa cambiava: i reel eroe diventavano video veri da 9-22 secondi. Se andava bene: clip di prova, poi le clip delle prime due settimane.)
-
-Dettagli: modelli provati il 2/12, tutti fermi su «Video generation requires a minimum balance of $10»: Seedance 1.0 Pro Fast (0,02 $/s a 720p), Veo 3.1 Lite (0,03-0,05 $/s), Kling 2.5 Turbo (0,042 $/s), Wan 2.6 Flash, Grok Imagine, MiniMax H3.
 
 ---
 
@@ -2475,5 +2448,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 133.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 135.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
