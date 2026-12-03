@@ -1,8 +1,8 @@
 {
   "sessione": "S12b",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:43",
-  "finita": false,
+  "aggiornato": "2026-12-03 19:28",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -31,6 +31,16 @@
     },
     {
       "id": "L06",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L07",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L08",
       "esito": "fatto",
       "perche": null
     }
@@ -173,7 +183,43 @@
       "lib/queries/scheda-con-venduto-da.ts",
       "lib/queries/venduto-da.ts",
       "lib/queries/vetrina-con-memoria.ts",
-      "lib/queries/vetrina-del-sito.ts"
+      "lib/queries/vetrina-del-sito.ts",
+      "lib/rimborsi/divisione-del-rimborso.ts",
+      "lib/rimborsi/regole-del-rimborso.ts",
+      "lib/rimborsi/bonifici-da-fare.ts",
+      "lib/rimborsi/credito-da-controllare.ts",
+      "lib/rimborsi/email-dei-resi.ts",
+      "lib/rimborsi/email-del-reso-approvato.ts",
+      "lib/rimborsi/email-del-reso-chiuso.ts",
+      "lib/rider/incasso-alla-consegna.ts",
+      "lib/rider/leggi-incassi-da-dichiarare.ts",
+      "lib/rider/consegne-del-fattorino.ts",
+      "lib/rider/giri-della-bacheca.ts",
+      "lib/rider/prova-del-fattorino.ts",
+      "lib/shipping.ts",
+      "lib/shipping-coordinate.ts",
+      "lib/shipping-etichetta/label.ts",
+      "lib/shipping-etichetta/testo-winansi.ts",
+      "lib/ritiro-in-negozio.ts",
+      "lib/sconto-mostrato.ts",
+      "lib/store-hours.ts",
+      "lib/riordino.ts",
+      "lib/shopping-access.ts",
+      "lib/stato-interruttore.ts",
+      "lib/salute-marketplace.ts",
+      "lib/seller/andamento-negozio.ts",
+      "lib/seller/cosa-manca-alla-vetrina.ts",
+      "lib/ricerca/riquadro-suggerimenti.ts",
+      "lib/storage/foto-del-reso.ts",
+      "lib/storage/percorso-caricamento.ts",
+      "lib/stripe/conto-di-prova.ts",
+      "lib/stripe/pausa-della-divisione.ts",
+      "lib/store-trust.ts",
+      "lib/stripe/carta-del-negozio.ts",
+      "lib/stripe/elenco-dei-rimborsi.ts",
+      "lib/stripe/recupero-pagamento-buoni.ts",
+      "lib/stripe/rimborsi-da-dividere.ts",
+      "lib/stripe/rimborso-respinto.ts"
     ],
     "file_letti_in_parte": [
       {
@@ -403,6 +449,166 @@
       {
         "file": "lib/queries/griglia-prodotti.ts",
         "righe": "196-276"
+      },
+      {
+        "file": "lib/store-customization.ts",
+        "righe": "250-380"
+      },
+      {
+        "file": "lib/site-branding.ts",
+        "righe": "105-180"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2800-2960"
+      },
+      {
+        "file": "app/api/admin/disputes/[id]/resolve/route.ts",
+        "righe": "125-300"
+      },
+      {
+        "file": "app/admin/cod-remittance/page.tsx",
+        "righe": "120-205"
+      },
+      {
+        "file": "lib/cassa/quadratura.ts",
+        "righe": "60-108"
+      },
+      {
+        "file": "lib/quando-arriva.ts",
+        "righe": "95-200"
+      },
+      {
+        "file": "app/api/seller/orders/[id]/label/route.ts",
+        "righe": "15-70"
+      },
+      {
+        "file": "migrations/032_auto_achievements_cross_device_cart_republish.sql",
+        "righe": "204-236"
+      },
+      {
+        "file": "migrations/360_l_amministratore_chiude_la_consegna.sql",
+        "righe": "61-88"
+      },
+      {
+        "file": "migrations/124_radiografia_21_agosto.sql",
+        "righe": "29-76"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "38-135"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "140-514"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "636-775"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "780-1085"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1085-1212"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1695-1840"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2459-2540"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2612-2700"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2806-2875"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2950-2960"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3180-3320"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3385-3425"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "30-110"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "111-334"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "360-440"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "490-560"
+      },
+      {
+        "file": "lib/store-site.ts",
+        "righe": "270-335"
+      },
+      {
+        "file": "lib/store-site.ts",
+        "righe": "366-380"
+      },
+      {
+        "file": "lib/store-site.ts",
+        "righe": "414-440"
+      },
+      {
+        "file": "app/api/cron/release-payouts/route.ts",
+        "righe": "1-82"
+      },
+      {
+        "file": "app/api/cron/release-payouts/route.ts",
+        "righe": "200-222"
+      },
+      {
+        "file": "app/api/cron/release-payouts/route.ts",
+        "righe": "300-360"
+      },
+      {
+        "file": "app/api/cron/release-payouts/route.ts",
+        "righe": "380-470"
+      },
+      {
+        "file": "lib/stripe/webhook/rimborsi-da-fuori.ts",
+        "righe": "100-130"
+      },
+      {
+        "file": "lib/stripe/webhook/rimborsi-da-fuori.ts",
+        "righe": "205-240"
+      },
+      {
+        "file": "lib/stripe/webhook/rimborsi-da-fuori.ts",
+        "righe": "320-365"
+      },
+      {
+        "file": "lib/stripe/webhook/rimborsi-da-fuori.ts",
+        "righe": "530-584"
+      },
+      {
+        "file": "lib/stripe/webhook/rimborso-respinto-dalla-banca.ts",
+        "righe": "60-200"
+      },
+      {
+        "file": "lib/stripe/webhook/quanto-restituire.ts",
+        "righe": "1-94"
       }
     ],
     "file_eseguiti": [
@@ -495,6 +701,16 @@
         "file": "lib/quando-arriva.ts",
         "comando": "mutazione lib/quando-arriva.ts (motivoFasciaRifiutata non trova mai il negozio chiuso) :: cd /tmp/claude-0/s/714140648328/scratchpad/wt-L06 && npx vitest run $(grep -rl 'quando-arriva\\|motivoFasciaRifiutata\\|motivoRitiroRifiutato' tests/unit)",
         "esito": "rosso: 13 fallite su 921 — la rete esiste"
+      },
+      {
+        "file": "lib/rimborsi/regole-del-rimborso.ts",
+        "comando": "tests/unit (7 file che importano rimborsi/regole-del-rimborso) :: W=/tmp/claude-0/s/714140648328/scratchpad/wt-L07; git -C /home/user/ad-mycity/marketplace worktree add --detach $W HEAD && ln -s /home/user/ad-mycity/marketplace/node_modules $W/node_modules; node /tmp/claude-0/s/714140648328/scratchpad/prove/L07-muta.mjs $W lib/rimborsi/regole-del-rimborso.ts '<riga>' '<riga rotta>' rimborsi/regole-del-rimborso",
+        "esito": "9 mutazioni: 8 rosse (protette), 1 verde (Math.min(lordo, walletSpeso): minore, il caso non nasce dal codice)"
+      },
+      {
+        "file": "lib/shipping.ts",
+        "comando": "tests/unit (53 file che importano lib/shipping) :: stesso script, modulo lib/shipping'",
+        "esito": "4 mutazioni (trattenuto, ritiro, negozio in più, rimessa), tutte rosse"
       }
     ],
     "non_guardato": [
@@ -583,6 +799,38 @@
         "perche": "non servite: nessun sospetto da provare sul database"
       },
       {
+        "cosa": "lib/rate-limit.ts, lib/safe-redirect.ts, lib/sanitize-html.ts, lib/sicurezza/segnalazioni-csp.ts come sicurezza",
+        "perche": "perimetro S04 da mandato; nessun doppione che diverge trovato"
+      },
+      {
+        "cosa": "lib/storage/casella-di-caricamento.ts, lib/storage/foto-di-casa.ts, lib/storage/foto-del-sito.ts, lib/stato-vista.ts",
+        "perche": "solo elenco degli usi: nessun soldo, nessun ordine; tempo speso sui file dei soldi"
+      },
+      {
+        "cosa": "lib/store-customization.ts righe 1-250 e 380-570, lib/site-branding.ts righe 1-105",
+        "perche": "testi e colori della vetrina: nessun effetto su soldi o ordini"
+      },
+      {
+        "cosa": "foto dei resi nel secchio pubblico (regole-secchi senza 'returns')",
+        "perche": "già nel registro, aperto grave (privacy-legale): non riscritto"
+      },
+      {
+        "cosa": "lib/stripe/payout.ts righe 1213-1695 (storni su più bonifici, compenso del fattorino all'annullo), 1840-2460 (riprese del rimborso, libro dei rimborsi), 2700-2806, 2875-2950, 2960-3180, 3320-3385, 3425-3523",
+        "perche": "file enorme e già passato da molti riesami; la lente architettura e l'angolo prove li ho coperti con le mutazioni sulle righe dei soldi, non con la lettura riga per riga"
+      },
+      {
+        "cosa": "lib/store-site.ts nel dettaglio dei componenti delle sezioni",
+        "perche": "non tocca soldi; c'è già S10c-001 grave aperto sullo stesso file, e i link del menu spento non si mostrano (resolveMenu esce vuoto)"
+      },
+      {
+        "cosa": "esecuzione della suite intera (2746 file) con le mutazioni sopravvissute",
+        "perche": "una prova pesante alla volta e macchina condivisa: ho usato il superinsieme di 639 file che nominano soldi, rimborsi, bonifici, webhook, resi e reclami"
+      },
+      {
+        "cosa": "il comportamento vero di Stripe senza source_transaction (saldo disponibile e saldo in arrivo)",
+        "perche": "il divieto vieta ogni chiamata a Stripe, anche in lettura"
+      },
+      {
         "cosa": "lib/db-rows.ts: letto solo in parte, a ricerche mirate (solo export)",
         "perche": "lettura mirata per risparmiare: non riga per riga"
       },
@@ -649,6 +897,26 @@
       {
         "cosa": "lib/queries/vetrina-negozi.ts: letto solo in parte, a ricerche mirate (solo grep su prezzo e funzioni)",
         "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/storage/carica-immagine.ts: letto solo in parte, a ricerche mirate (grep upload/upsert/throw)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/storage/regole-secchi.ts: letto solo in parte, a ricerche mirate (elenco dei secchi con regola)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/rate-limit.ts: letto solo in parte, a ricerche mirate (grep ripiego/Upstash (perimetro S04, solo per doppioni))",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "lib/stripe/rimborsi-da-dividere.ts: letto solo in parte, a ricerche mirate (grep lordoCents / controllaLaDivisione)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
+      },
+      {
+        "cosa": "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql: letto solo in parte, a ricerche mirate (active_promo_products, product_active_discounts)",
+        "perche": "lettura mirata per risparmiare: non riga per riga"
       }
     ]
   },
@@ -697,21 +965,43 @@
     {
       "id": "S12b-004",
       "perche": "vero, ma minore: regola ⑳. Verificatore: prova rossa, ma AI_NEGOZI_ACCESA=false (lib/funzioni-al-lancio.ts:75) e la rotta risponde 503; torna grave se l'AI si riaccende"
+    },
+    {
+      "id": "S12b-005",
+      "perche": "vero, ma minore: regola ⑳. Verificatore: prova rossa, ma con PAGAMENTI_CONTANTI_DA_STRIPE_DAL spenta (al lancio) il giro non cerca i contanti; nessuna data fissata per accenderla"
     }
   ],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [
-    "Due difetti veri sono stati scartati come minori perché l'assistente AI dei negozi è spento al lancio. Primo: dalla chat dell'assistente un alimento può andare in vendita senza sottocategoria, e il cliente lo potrebbe restituire come un prodotto da dispensa. Secondo: correggendo la disponibilità dalla chat si rimettono in vendita pezzi già venduti online. Tutti e due tornano gravi il giorno in cui l'AI si riaccende. Vuoi che vadano nella lista delle cose da riparare prima di riaccenderla? Le prove sono pronte (S12b-003 e S12b-004 negli scartati)."
+    "Tre difetti veri sono stati scartati come minori perché stanno dietro un interruttore spento al lancio. Due riguardano l'assistente AI dei negozi (S12b-003 e S12b-004 negli scartati). Primo: dalla chat dell'assistente un alimento può andare in vendita senza sottocategoria, e il cliente lo potrebbe restituire come un prodotto da dispensa. Secondo: correggendo la disponibilità dalla chat si rimettono in vendita pezzi già venduti online. Il terzo (S12b-005) riguarda i contanti pagati con Stripe: un contrassegno consegnato prima che il negozio finisca la verifica Stripe non viene più pagato né dal giro né dal pannello. Tornano gravi il giorno in cui si accende l'interruttore. Vuoi che entrino nella lista delle cose da riparare prima di accenderlo? Le prove sono pronte."
   ],
   "conto": {
-    "agenti": 12,
-    "permesso_regista": null,
-    "usd": null,
-    "usd_perche": "da misurare a fine sessione",
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "agenti": 13,
+    "permesso_regista": "regista quinta session_015BmpnVbGtzW4tuu7h8Wf56, 3/12 18:38: fino a 20 subagenti, dentro il budget di 72 $",
+    "usd": 50.25,
+    "usd_perche": null,
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 68,
+      "input": 138,
+      "scritti_cache": 237736,
+      "letti_cache": 14942086,
+      "uscita": 58042,
+      "entrata_totale": 15179960
+    },
+    "token_subagenti": {
+      "agenti": 13,
+      "agenti_misurati": 13,
+      "turni": 823,
+      "input": 1646,
+      "scritti_cache": 2838061,
+      "letti_cache": 112395085,
+      "uscita": 431918,
+      "entrata_totale": 115234792
+    },
+    "nota": "13 subagenti: 8 cercatori qa (uno per lotto, al massimo 4 insieme) e 5 verificatori (4 qa, 1 security), uno per ogni grave e per la voce riservata. usd = cost_usd di get_session letto alle 19:25, subagenti compresi; non conta l'ultima verifica (circa 60 mila token) e la chiusura, stimate in 1-2 $ in più."
   }
 }
