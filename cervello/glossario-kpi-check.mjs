@@ -55,9 +55,23 @@
 // un errore; il codice delle vetrine parla solo col fetch finto, che risponde a tre indirizzi finti.
 // Nessun effetto all'import: parte solo dalla riga di comando.
 //
+// ─────────────────────────────────────────────────────────────────────────────
+// IL RITORNO DEI CONTENUTI (AR-193, 29/11/2026)
+// ─────────────────────────────────────────────────────────────────────────────
+// Un numero può avere la sua definizione ed essere comunque vuoto, perché nessuno lo alimenta. Il
+// caso misurato: cinque canali di pubblicazione (cervello/publishers/) e nessun risultato letto. Il
+// KPI del reparto contenuti («post pubblicati / reach») ha la riga nel glossario, ma un post uscito
+// non tornava mai indietro come dato. Per questo il guardiano legge anche il calendario editoriale:
+// ogni voce «pubblicato» deve portare il riferimento del contenuto uscito (`riferimento`, l'id che il
+// canale ha dato al post) e, passate 24 ore, almeno una lettura del risultato (`risultati`, righe
+// con `letto_il`), e passati 7 giorni una lettura fatta dopo i 7 giorni. Se no, è rosso.
+// Oggi nessuna voce è uscita davvero, quindi non c'è niente da leggere e il controllo tace: diventa
+// rosso al primo contenuto che esce senza ritorno, non prima.
+//
 // Uso:  node cervello/glossario-kpi-check.mjs          · rapporto leggibile
 //       node cervello/glossario-kpi-check.mjs --json   · lo stesso, in JSON
-// Per le prove: KPI_REGISTRO_FILE, GLOSSARIO_KPI_FILE, KPI_PANNELLO_SRC (una copia di pannello/src).
+// Per le prove: KPI_REGISTRO_FILE, GLOSSARIO_KPI_FILE, KPI_PANNELLO_SRC (una copia di pannello/src),
+// CALENDARIO_EDITORIALE_FILE (un calendario finto).
 
 import fs, { existsSync, readFileSync, realpathSync } from "node:fs";
 import childProcess from "node:child_process";
@@ -304,6 +318,64 @@ const ESECUTORI = {
 
 const rel = (p) => relative(REPO, p).split(sep).join("/");
 
+// ═════════════════════════════════════════════════════════════════════════════
+// IL RITORNO DEI CONTENUTI (AR-193) — la regola, pura: chi chiama legge il calendario e passa le voci.
+// ═════════════════════════════════════════════════════════════════════════════
+
+/** Entro quante ore dall'uscita va letto il primo risultato, e dopo quante il secondo (7 giorni). */
+export const ORE_PRIMA_LETTURA = 24;
+export const ORE_SECONDA_LETTURA = 24 * 7;
+const ORA_MS = 3_600_000;
+
+/**
+ * Le voci del calendario uscite davvero senza un ritorno. PURA.
+ *
+ * Per ogni voce con `stato: "pubblicato"`:
+ *   · senza `riferimento` (l'id del contenuto uscito) il risultato non si potrà mai leggere → rosso;
+ *   · passate le prime ore senza nessuna lettura in `risultati` → rosso;
+ *   · passati i 7 giorni senza una lettura fatta dopo i 7 giorni → rosso.
+ * Una data d'uscita che non si legge vale come «vecchia»: il dubbio non spegne il controllo.
+ *
+ * @returns {{pubblicate: number, problemi: Array<{tipo: string, id: string, canale: string, messaggio: string}>}}
+ */
+export function pubblicazioniSenzaRitorno({ voci = [], adessoMs = Date.now(), orePrima = ORE_PRIMA_LETTURA, oreSeconda = ORE_SECONDA_LETTURA } = {}) {
+  const problemi = [];
+  let pubblicate = 0;
+  for (const v of Array.isArray(voci) ? voci : []) {
+    if (!v || typeof v !== "object" || v.stato !== "pubblicato") continue;
+    pubblicate++;
+    const id = String(v.id ?? "").trim() || "(senza id)";
+    const canale = String(v.canale ?? "").trim() || "(canale non scritto)";
+    const no = (tipo, perche) => problemi.push({ tipo, id, canale, messaggio: `«${id}» è uscito su ${canale} ${perche}` });
+
+    if (!String(v.riferimento ?? "").trim()) {
+      no("senza-riferimento", "senza il riferimento del contenuto uscito: il suo risultato non si potrà mai leggere");
+    }
+    const uscitoMs = Date.parse(String(v.pubblicatoIl ?? ""));
+    const oreDaUscita = Number.isFinite(uscitoMs) ? (adessoMs - uscitoMs) / ORA_MS : Infinity;
+    const quando = Number.isFinite(uscitoMs) ? `${Math.floor(oreDaUscita)} ore fa` : "in una data che non si legge";
+    const letture = (Array.isArray(v.risultati) ? v.risultati : []).map((r) => Date.parse(String(r?.letto_il ?? ""))).filter(Number.isFinite);
+    if (oreDaUscita >= orePrima && letture.length === 0) {
+      no("mai-letto", `${quando}, e il suo risultato non è mai stato letto: la prima lettura va fatta entro ${orePrima} ore`);
+    } else if (oreDaUscita >= oreSeconda && !letture.some((l) => l - uscitoMs >= oreSeconda * ORA_MS)) {
+      no("mai-letto", `${quando}, e manca la lettura del risultato dopo ${oreSeconda / 24} giorni`);
+    }
+  }
+  return { pubblicate, problemi };
+}
+
+/** Il calendario editoriale letto dal disco, giudicato con la regola qui sopra. Un calendario che non si legge è cieco. */
+function misuraRitorno(fileCalendario, adessoMs) {
+  let dati;
+  try {
+    dati = JSON.parse(readFileSync(fileCalendario, "utf8"));
+  } catch (e) {
+    return { ok: false, perche: `il calendario editoriale non si legge (${rel(fileCalendario)}): ${e?.message || e}` };
+  }
+  if (!dati || !Array.isArray(dati.voci)) return { ok: false, perche: `il calendario editoriale (${rel(fileCalendario)}) non ha l'elenco «voci»: non so cosa è uscito` };
+  return { ok: true, ...pubblicazioniSenzaRitorno({ voci: dati.voci, adessoMs }) };
+}
+
 /** Il percorso di un modulo del registro: quelli del Pannello seguono la copia, se c'è. */
 function percorsoModulo(file, src) {
   const f = String(file).replace(/^\.\//, "");
@@ -372,11 +444,12 @@ async function misura({ registro, src }) {
 
 function stampa(r, file) {
   const testa =
-    r.esito === 0 ? "✅ GLOSSARIO DEI KPI: ogni KPI del registro ha la sua riga, e nessun numero esce fuori registro"
+    r.esito === 0 ? "✅ GLOSSARIO DEI KPI: ogni KPI del registro ha la sua riga, nessun numero esce fuori registro, e nessun contenuto è uscito senza ritorno"
     : r.esito === 1 ? `🔴 GLOSSARIO DEI KPI: ${r.problemi.length} problem${r.problemi.length === 1 ? "a" : "i"}`
     : "⚪ GLOSSARIO DEI KPI: cieco — non ho potuto misurare tutto, e questo NON è un verde";
   console.log(testa);
-  console.log(`   registro ${file.registro} · glossario ${file.glossario} · ${r.conti.kpi} KPI · ${r.conti.vetrine_misurate} vetrine su ${r.conti.vetrine} · ${r.conti.campi_esposti} campi consegnati · ${r.conti.termini_glossario} righe nel glossario`);
+  const uscite = r.conti.pubblicazioni == null ? "" : ` · ${r.conti.pubblicazioni} contenuti usciti dal calendario`;
+  console.log(`   registro ${file.registro} · glossario ${file.glossario} · ${r.conti.kpi} KPI · ${r.conti.vetrine_misurate} vetrine su ${r.conti.vetrine} · ${r.conti.campi_esposti} campi consegnati · ${r.conti.termini_glossario} righe nel glossario${uscite}`);
   for (const p of r.problemi) console.log(`   🔴 [${p.tipo}] ${p.messaggio}`);
   // Lo stesso perché in più punti si dice una volta. Da cieco, col Pannello che non si monta, erano 43
   // righe e 40 dicevano la stessa cosa: nel log del giro le ultime coprivano il verdetto.
@@ -386,9 +459,12 @@ function stampa(r, file) {
     const dove3 = dove.length === 1 ? dove[0] : `${dove.length} punti (${dove.slice(0, 3).join(", ")}${dove.length > 3 ? ` e altri ${dove.length - 3}` : ""})`;
     console.log(`   ⚪ ${dove3}: ${perche}`);
   }
-  if (r.esito === 1) {
+  if (r.esito === 1 && r.problemi.some((p) => p.tipo !== "senza-ritorno")) {
     console.log("   Cosa fare: ogni numero che esce va nel registro (cervello/kpi-registro.json) con la sua riga nel glossario;");
     console.log("   la riga nuova del glossario la conferma Nicola. Un campo che non è un numero va fra i non_kpi, col perché.");
+  }
+  if (r.problemi.some((p) => p.tipo === "senza-ritorno")) {
+    console.log("   Cosa fare per i contenuti usciti: la voce del calendario vuole il suo `riferimento` e le letture del risultato in `risultati` (AR-193).");
   }
 }
 
@@ -398,7 +474,8 @@ async function main() {
   const voce = DOCUMENTI.find((d) => d.id === "glossario-kpi");
   const fileGlossario = process.env.GLOSSARIO_KPI_FILE || join(REPO, voce?.documento || "MyCity-Vault/07-Agenti/GLOSSARIO-KPI.md");
   const src = process.env.KPI_PANNELLO_SRC || join(REPO, "pannello/src");
-  const file = { registro: rel(fileRegistro), glossario: rel(fileGlossario), pannello: rel(src) };
+  const fileCalendario = process.env.CALENDARIO_EDITORIALE_FILE || join(QUI, "calendario-editoriale.json");
+  const file = { registro: rel(fileRegistro), glossario: rel(fileGlossario), pannello: rel(src), calendario: rel(fileCalendario) };
   // Lette le tre porte delle prove, l'ambiente si svuota e le uscite si chiudono: da qui in poi gira
   // anche codice che non è di questo file.
   chiudiLeUscite();
@@ -425,6 +502,17 @@ async function main() {
 
   const { esposti, puntatori } = await misura({ registro, src });
   const r = verificaGlossarioKpi({ registro, termini: terminiDelGlossario(testoGlossario), esposti, puntatori, vetrineNote: Object.keys(ESECUTORI) });
+
+  // AR-193: un contenuto uscito senza ritorno è un KPI che nessuno alimenta.
+  const ritorno = misuraRitorno(fileCalendario, Date.now());
+  if (ritorno.ok) {
+    for (const p of ritorno.problemi) r.problemi.push({ tipo: "senza-ritorno", messaggio: p.messaggio, voce: p.id, canale: p.canale, motivo: p.tipo });
+    r.conti.pubblicazioni = ritorno.pubblicate;
+  } else {
+    r.ciechi.push({ dove: "calendario editoriale", perche: ritorno.perche });
+    r.conti.pubblicazioni = null;
+  }
+  r.esito = r.problemi.length ? 1 : r.ciechi.length ? 2 : 0;
 
   if (JSON_MODE) {
     const campi = Object.fromEntries(Object.entries(esposti).map(([id, m]) => [id, m.ok ? Object.keys(m.campi) : null]));

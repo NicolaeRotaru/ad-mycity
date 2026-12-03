@@ -1,0 +1,12 @@
+ramo R05 claude/great-dijkstra-2yfhmx-riparazione-m05
+ramo R06 claude/great-dijkstra-2yfhmx-riparazione-m06
+ramo R04 claude/great-dijkstra-2yfhmx-riparazione-m04
+finita R05
+finita R04
+finita R06
+ramo K01 claude/great-dijkstra-2yfhmx-riparazione-k01
+finita K01
+ramo K02 claude/great-dijkstra-2yfhmx-riparazione-k02
+finita K02
+ferma K02 8057d53
+finita R06 secondo a3dd01b

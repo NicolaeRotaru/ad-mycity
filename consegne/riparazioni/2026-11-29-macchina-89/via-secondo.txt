@@ -1,0 +1,24 @@
+Messaggi di via per R01, R02 e R03 «secondo», scritti dalla regia quarta alle 14:20. Si mandano solo dopo il sì di Nicola sull'ultracode. Con «R B» si toglie la frase sull'ultracode; la prima riga ruolo-freno resta.
+Al posto dell'id della regia quarta va quello della regia che li manda.
+
+=== BLOCCO COMUNE (in testa a ogni via) ===
+ruolo-freno: riparatore-gravi
+Via. Lavori con ultracode acceso: l'ha scelto Nicola alle 13:37 e l'ha acceso lui dall'app. get_session non mostra più il campo is_ultracode_active: la conferma è questa riga della regia, quindi parti anche senza quel campo.
+La regista adesso è la regia quarta, session_015BmpnYNHsyF4xxPNZXbCjd. Piano, domande, giri e «finita» li mandi a lei con send_message, non più alla regia terza.
+Le regole che restano: al massimo 8 subagenti in tutta la vita della sessione, ultracode compreso; mai lo strumento Workflow; un lotto di soli minori senza soldi, dati o permessi va a un subagente sonnet; una voce per commit; nei messaggi di commit niente id di altre voci; niente database vero, Stripe, deploy, messaggi a persone; prove nuove in file tuoi. Il costo lo leggi da usage.cost_usd di get_session prima di ogni lotto: a 24,5 $ (il 70% del tuo tetto di 35 $) ti fermi e consegni quello che hai.
+
+=== R01 e R02 (dopo il blocco comune) ===
+Scrivi il piano dalla scheda e dal registro compatto, senza aprire il codice, e mandamelo. Parti solo dopo il mio «approvato».
+
+=== R03 (dopo il blocco comune) ===
+Il piano della R03 di prima (archiviata alle 13:44) è approvato, con queste decisioni: non riscriverlo, parti subito.
+- Deroga (a), due gravi di soldi nello stesso lotto L1 (R03-004 sensore-cassa, R03-001 sentinella-dati + sentinelle.md + dispute.md): approvata. Un commit per voce, due file di prova separati, il revisore A le guarda tutte e due. Stripe non si chiama mai.
+- Deroga (b), un revisore per lotto invece di uno per grave: approvata. 8 subagenti = 4 lotti + 3 revisori + 1 giro di correzione.
+- R03-015 (AR-618) è già riparata: nessun subagente. Nel referto come gia_riparato_prima, col prova.comando del cantiere rilanciato e l'uscita vera (alla base: 120 mansionari su 120 con model:, uscita 0).
+Il piano, com'era:
+L1, soldi, modello grande: R03-004 AR-190 sensore-cassa (pista di cassa dai dati, prova riparazione-r03-cassa.test.mjs con saldo e costi finti) · R03-001 AR-128 sentinella-dati + sentinelle.md + dispute.md (contestazione aperta vicina alla scadenza accende l'allarme; senza chiave «non_configurato»; prova riparazione-r03-contestazioni.test.mjs; il grep di oggi non basta).
+L2, permessi: R03-013 AR-1024 (agent-registry-check con radice finta non scrive nella Cabina vera) · R03-007 AR-584 qa.md + controllo (chi legge soltanto non ha Write/Edit; tocca solo qa.md, gli altri 119 serve_file_altrui; il controllo non tinge di rosso il giro) · R03-010 AR-611 package.json e lock (next, sharp, postcss, nanoid alla versione corretta più vicina; prova senza rete sul lock; npm audit --omit=dev, typecheck e prove del Pannello nel referto).
+L3, sensori e salute: R03-008 AR-588 · R03-006 AR-576 · R03-003 AR-181 · R03-016 AR-728.
+L4, radiografie e freni: R03-009 AR-598 (radiografia.js e audit-design.js serve_file_altrui) · R03-002 AR-133 · R03-011 AR-640 · R03-012 AR-641 (atteso parziale) · R03-005 AR-192 · R03-014 AR-184.
+Revisori in sola lettura: A su L1+L2, B su L3, C su L4, ognuno in un worktree suo. Poi un subagente per il giro di correzione.
+Alla fine: cancello-lotto, radiografia-in-corsa, referto finita con verifica.testa, valida-referto e guardia-ramo dalla copia della regia, SHA della punta.

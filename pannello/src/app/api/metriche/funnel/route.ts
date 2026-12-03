@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { marketplaceDbConnected, leggiCarrelli, selectRowsEsito } from "@/lib/marketplace-db";
 import { getPostHog } from "@/lib/posthog";
+import { setteGiorniPrima } from "@/lib/metriche-cabina";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,7 +18,8 @@ export async function GET() {
   const ph = await getPostHog().catch(() => ({ connected: false }) as any);
   if (!marketplaceDbConnected() && !ph?.connected) return NextResponse.json({ collegato: false, steps: [] });
 
-  const since = new Date(Date.now() - 7 * 86400000).toISOString();
+  const sinceMs = setteGiorniPrima(Date.now());
+  const since = new Date(sinceMs).toISOString();
   // 3/9/2026 — QUI STAVA LO STESSO ZERO BUGIARDO CHE ABBIAMO TOLTO DALL'ALTRA SCHERMATA.
   //
   // Questa riga chiedeva `abandoned_carts.created_at`, colonna che nel sito non esiste (la tabella
@@ -30,7 +32,11 @@ export async function GET() {
     marketplaceDbConnected()
       ? selectRowsEsito("orders", `select=payment_status,created_at&created_at=gte.${since}&limit=10000`)
       : Promise.resolve({ rows: [], ok: false }),
-    marketplaceDbConnected() ? leggiCarrelli() : Promise.resolve({ rows: [], ok: false, conRecupero: false }),
+    // La finestra dei sette giorni e i recuperati si tolgono NEL database (last_activity >= since):
+    // niente lettura di tutti i carrelli per filtrarli in memoria.
+    marketplaceDbConnected()
+      ? leggiCarrelli({ daMs: sinceMs, soloAbbandonati: true })
+      : Promise.resolve({ rows: [], ok: false, troncato: false, conRecupero: false }),
   ]);
   const orders = ordersR.rows;
 
@@ -40,11 +46,13 @@ export async function GET() {
   const ordiniAvviati = ordersR.ok ? orders.filter((o) => o.payment_status !== "FAILED").length : null;
   const ordiniPagati = ordersR.ok ? orders.filter((o) => o.payment_status === "PAID").length : null;
   const visitatori = ph?.connected ? Number(ph.visitatori_7g) || 0 : null;
-  // La finestra dei sette giorni si applica qui, sul campo che esiste davvero.
-  const dalSecondo = Date.parse(since);
+  // Un conto tagliato dal tetto di 10.000 righe non e' un conto: `null`, e `carrelli_misurati:false`.
+  const carrelliMisurati = cartsR.ok && !cartsR.troncato;
+  const dalSecondo = sinceMs;
   // Un carrello recuperato non e' un carrello abbandonato: l'altra schermata lo scarta gia',
   // e due schermate che contano la stessa cosa in due modi diversi sono peggio di una sola.
-  const carrelliAbbandonati = cartsR.ok
+  // (Il database ha gia' filtrato; la cintura in memoria resta per una risposta imprevista.)
+  const carrelliAbbandonati = carrelliMisurati
     ? cartsR.rows.filter((c: any) => {
         if (c.recovered === true) return false;
         const quando = Date.parse(c.last_activity ?? "");
@@ -66,7 +74,8 @@ export async function GET() {
     collegato: true,
     steps,
     carrelli_abbandonati_7g: carrelliAbbandonati,
-    carrelli_misurati: cartsR.ok,
+    carrelli_misurati: carrelliMisurati,
+    carrelli_troncato: cartsR.ok && cartsR.troncato,
     ordini_misurati: ordersR.ok,
     traffico_collegato: Boolean(ph?.connected),
     nota: visitatori == null ? "Collega PostHog per il passo Visitatori e il tasso di conversione dal traffico." : null,

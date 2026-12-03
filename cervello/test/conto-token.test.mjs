@@ -8,10 +8,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { misuraTesto, riassumi, contatori, etichettaDa, trovaWorkflow } from "../conto-token.mjs";
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "..", "conto-token.mjs");
@@ -283,4 +283,35 @@ test("--sessione su un transcript di subagente esce 2 e dice perché: le righe c
   } finally {
     rmSync(radice, { recursive: true, force: true });
   }
+});
+
+test("lanciato per davvero da un percorso con uno spazio o da un collegamento, il programma parla: non esce muto con 0", () => {
+  // Prima la guardia di avvio confrontava stringhe: con «%20» nell'URL o con un collegamento non partiva il main,
+  // e il comando usciva 0 senza stampare niente, come se avesse misurato.
+  const radice = mkdtempSync(join(tmpdir(), "conto token "));
+  try {
+    const conSpazio = join(radice, "cartella con spazio");
+    mkdirSync(conSpazio);
+    const copia = join(conSpazio, "conto-token.mjs");
+    writeFileSync(copia, readFileSync(SCRIPT));
+    const collegamento = join(radice, "collegamento.mjs");
+    symlinkSync(SCRIPT, collegamento);
+    for (const [nome, file] of [["spazio", copia], ["collegamento", collegamento]]) {
+      const r = spawnSync(process.execPath, [file], { encoding: "utf8" }); // niente opzioni: il programma deve dirlo
+      assert.equal(r.status, 2, `${nome}: senza opzioni esce 2 (cieco), non 0 muto. stderr=${r.stderr}`);
+      assert.match(r.stderr, /serve esattamente uno/, `${nome}: deve spiegare cosa manca`);
+    }
+  } finally {
+    rmSync(radice, { recursive: true, force: true });
+  }
+});
+
+test("importato con un argv[1] che non esiste il modulo non esplode e non fa partire il main", () => {
+  // Un argv[1] finto non e' un lancio diretto: il main (che senza opzioni esce 2 e scrive su stderr) non deve partire.
+  const url = pathToFileURL(SCRIPT).href;
+  const codice = `process.argv[1] = ${JSON.stringify(join(tmpdir(), "non-esiste-conto-token.mjs"))}; await import(${JSON.stringify(url)}); console.log("importato");`;
+  const r = spawnSync(process.execPath, ["--input-type=module", "-e", codice], { encoding: "utf8" });
+  assert.equal(r.status, 0, `l'import deve riuscire. stderr=${r.stderr}`);
+  assert.equal(r.stdout.trim(), "importato", "il main non deve aver stampato niente");
+  assert.equal(r.stderr, "", "nessuna eccezione, nessun messaggio del main");
 });
