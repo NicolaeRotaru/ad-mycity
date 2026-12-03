@@ -61,6 +61,7 @@ primo commento, adesivo da mettere a mano, cose da confermare).
 | `genera-foto.mjs` | foto realistiche dalle descrizioni `foto_ai` (AI Gateway, credenziale sull'host `ai-gateway.vercel.sh` messa dal proxy); le scrive alla misura giusta in `foto-ai/` con `registro.json` |
 | `genera-voce.mjs` | voce narrante in italiano (ElevenLabs v3) per i reel con `voce` nelle scene: una frase per scena in `voci/<reel>/`; col credito gratuito 5 frasi al minuto, quindi una ogni 13 secondi |
 | `genera-musica.mjs` | musica vera e originale (ElevenLabs Music) in `musica-vera/<umore>.mp3`: un brano da 75 s (circa 0,19 $) serve molti reel, ognuno ne prende un tratto |
+| `vast-genera.mjs` | **dal 3/12/2026 la strada per foto, voci e clip** («Tutto su vast.ai», Nicola). Legge i calendari, noleggia una scheda su vast.ai, ci fa girare `vast/lavoro.py` (FLUX.1 schnell, Kokoro, Wan 2.2 TI2V-5B: tutti Apache 2.0, licenza riletta da Hugging Face a ogni giro), scarica man mano e distrugge la macchina. Scrive le stesse uscite di `genera-foto.mjs` e `genera-voce.mjs`, più `video-ai/<id>/`. Vedi «Su vast.ai» qui sotto |
 | `genera-video.mjs` | video veri: ogni foto di un reel eroe diventa una clip da 5 s col movimento di `video_ai`, scomposta in fotogrammi in `video-ai/<id>/`; Vercel li fa partire solo con almeno 10 $ caricati |
 | **fermo dal 3/12/2026: i video si fanno solo su vast.ai (decisione di Nicola).** `controlla-premium.mjs` | il controllo dello standard Premium: dato calendario, date e uscite, diventa rosso se mancano foto, reel eroe con voce, storie, file, volume giusto, etichetta AI o collaudo; c'è anche un segnaposto rimasto o «AI» nei testi di SDG. Prova: `node --test test/controlla-premium.test.mjs` |
 | `pacchetto.sh` | prima fa girare `controlla-premium.mjs` (se è rosso si ferma), poi il pacchetto leggero da pubblicare (1080×1920, H.264 CRF 24, slide in JPEG) in `output/pacchetto/` |
@@ -74,3 +75,16 @@ della scena la decide la voce. Se esiste `video-ai/<id>/f0001.jpg`, la clip vinc
 **Regole del disegno.** Testo fra 260 e 1580 px dall'alto (sopra e sotto lo coprono i pulsanti). Una idea per scena.
 Le parole chiave si colorano da sole (al massimo due per scena). Prima di consegnare: `CHECKLIST-BRAND.md` e `ONESTA-RULES.md`.
 Una foto AI vera prende il posto del disegno senza toccare il calendario: basta che esista `foto-ai/<id>.jpg`.
+
+**Su vast.ai (dal 3/12/2026).** Foto, voci e clip video si fanno su una scheda noleggiata, con modelli gratuiti a licenza commerciale.
+```bash
+export NODE_USE_ENV_PROXY=1
+C="--calendario ../../consegne/social/mycity/calendario-30-giorni.json --calendario ../../consegne/social/sdg/calendario-30-giorni.json"
+node vast-genera.mjs $C --da 2026-12-17 --a 2026-12-30            # preventivo: cosa fa, quale scheda, quanto all'ora
+node vast-genera.mjs $C --da 2026-12-17 --a 2026-12-30 --prova --via   # 3 foto, 1 voce, 1 clip (spesa vera)
+node vast-genera.mjs $C --da 2026-12-17 --a 2026-12-30 --via --max-ore 4 [--solo foto,voci,clip] [--passi 40]
+```
+- **Perché un ponte.** Il contenitore dell'AD non raggiunge gli IP delle schede: il proxy li rifiuta (403). n8n sì. Sulla scheda gira `vast/ponte.py`, un server minuscolo con un percorso segreto nuovo a ogni noleggio. Il flusso n8n «AD · Ponte vast.ai» (`Oyo8uRqRuJg2hdXB`) riceve `{url, dati}` da qui, lo inoltra alla scheda (solo IP pubblici, solo percorsi col segreto) e rimanda la risposta. Sulla scheda non va nessuna chiave.
+- **I soldi.** Legge il credito prima e dopo. Sceglie la scheda più economica fra RTX 4090 e 5090 sotto 1 $/h, con affidabilità ≥ 0,98, escludendo Cina, Hong Kong e Russia, dove Hugging Face è lento. La macchina si distrugge alla fine, anche dopo un errore o un Ctrl-C, e poi controlla che non ne resti nessuna. Si ferma da solo oltre `--max-ore` o vicino al `--tetto` (5 $). Se nessuno la chiama per 40 minuti, la scheda spegne il suo contenitore.
+- **La voce è diversa da quella delle settimane 1 e 2** (ElevenLabs): Kokoro, voce «Sara» per MyCity e «Nicola» per SDG. Va detto nel referto.
+- I tempi misurati dell'ultimo giro stanno in `vast/ultima-misura.json`.

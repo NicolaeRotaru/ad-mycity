@@ -1,0 +1,267 @@
+// Foto, voci e clip video dei contenuti social, fatte su una scheda noleggiata su vast.ai con modelli gratuiti.
+// Decisione di Nicola del 3/12/2026: «Tutto su vast.ai». L'AI Gateway non si usa più per i contenuti.
+//
+// Uso (da questa cartella, nei contenitori cloud con NODE_USE_ENV_PROXY=1):
+//   node vast-genera.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json \
+//                        --calendario ../../consegne/social/sdg/calendario-30-giorni.json --da 2026-12-17 --a 2026-12-30 \
+//                        [--solo foto,voci,clip] [--max-foto N] [--max-voci N] [--max-clip N] [--passi 40]
+//                        [--gpu "RTX 4090,RTX 5090"] [--max-prezzo 1] [--max-ore 3] [--tetto 5] [--via]
+//   Senza --via fa solo il preventivo: cosa farebbe, quale scheda, quanto costa all'ora. Con --via noleggia davvero (🔴, spesa).
+//   --prova = 3 foto, 1 voce e 1 clip (la foto della clip fra le tre).
+//
+// Come escono i file. Il contenitore dell'AD non raggiunge gli IP delle schede (il proxy li rifiuta), n8n sì.
+// Sulla scheda gira vast/ponte.py, un server minuscolo con un percorso segreto nuovo a ogni noleggio.
+// Il flusso n8n «AD · Ponte vast.ai» (Oyo8uRqRuJg2hdXB) riceve da qui {url, dati}, lo inoltra alla scheda e rimanda la risposta.
+// Sulla scheda non c'è nessuna chiave: solo il segreto del percorso, che non apre nessun servizio.
+//
+// Sicurezza dei soldi: legge il credito prima e dopo; scheda ≤ --max-prezzo $/h e reliability2 ≥ 0,98; distrugge la macchina
+// alla fine, anche in caso di errore o di Ctrl-C; si ferma da solo dopo --max-ore; ricontrolla che non resti nessuna macchina.
+//
+// Uscite (uguali a genera-foto.mjs e genera-voce.mjs, così rendi.mjs non cambia):
+//   foto-ai/<id>.jpg + foto-ai/registro.json · voci/<reel>/<n>.mp3 + durate.json · video-ai/<id>/f0001.jpg… (30 fps) + clip.mp4
+import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
+
+const DIR = dirname(fileURLToPath(import.meta.url));
+const argv = process.argv.slice(2);
+const arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
+const args = (k) => argv.flatMap((a, i) => (a === '--' + k ? [argv[i + 1]] : []));
+const ha = (k) => argv.includes('--' + k);
+const PROVA = ha('prova');
+const CAL = args('calendario').map((c) => resolve(c));
+const DA = arg('da', '0000'), A = arg('a', '9999');
+const SOLO = (arg('solo', 'foto,voci,clip')).split(',');
+const MAXF = Number(arg('max-foto', PROVA ? 3 : 1e9)), MAXV = Number(arg('max-voci', PROVA ? 1 : 1e9)), MAXC = Number(arg('max-clip', PROVA ? 1 : 1e9));
+const PASSI = Number(arg('passi', 40));
+const GPU = arg('gpu', 'RTX 4090,RTX 5090').split(',');
+const MAX_PREZZO = Number(arg('max-prezzo', 1));
+const MAX_ORE = Number(arg('max-ore', 3));
+const TETTO = Number(arg('tetto', 5)); // spesa massima di questo lavoro (Nicola, 3/12: 5 $)
+const VIA = ha('via');
+const IMMAGINE = 'pytorch/pytorch:2.7.1-cuda12.8-cudnn9-runtime';
+const PONTE = 'https://n8n-shdy.sliplane.app/webhook/vast-ponte-335bdc829bd5d8d43ed6cde9';
+const VAST = 'https://console.vast.ai/api/v0';
+const VOCE = { mycity: 'if_sara', sdg: 'im_nicola' }; // Kokoro: voce femminile per MyCity, maschile per SDG
+const STILE = {
+  mycity: 'Editorial documentary photograph, natural warm light, terracotta, ochre and olive tones, gentle film grain, true-to-life textures, shot on full-frame camera. Emilia-Romagna small historic town mood, winter.',
+  sdg: 'Cinematic editorial photograph, modern creative-agency mood, deep blacks, soft practical lights with subtle violet and lime accents, true-to-life textures, shot on full-frame camera.',
+};
+const VIETATO = 'No text, no letters, no logos, no watermark, no readable signs, no recognizable real landmark, no identifiable faces.';
+const ora = () => new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome' });
+const log = (...m) => console.log(`[${ora()}]`, ...m);
+const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---------- 1. il lavoro, dal calendario ----------
+const voci = CAL.flatMap((c) => JSON.parse(readFileSync(c, 'utf8'))).filter((v) => v.giorno >= DA && v.giorno <= A);
+let clip = [];
+if (SOLO.includes('clip')) for (const v of voci) for (const c of v.video_ai || []) {
+  if (existsSync(join(DIR, 'video-ai', c.id, 'f0001.jpg'))) continue;
+  clip.push({ id: c.id, prompt: c.prompt.replace(/,?\s*5 seconds/i, ''), voce: v.id, marchio: v.marchio });
+}
+clip = clip.slice(0, MAXC);
+const servonoPerClip = new Set(clip.map((c) => c.id));
+let foto = [];
+if (SOLO.includes('foto') || clip.length) for (const v of voci) for (const f of v.foto_ai || []) {
+  if (existsSync(join(DIR, 'foto-ai', `${f.id}.jpg`))) continue;
+  if (!SOLO.includes('foto') && !servonoPerClip.has(f.id)) continue;
+  const formato = f.formato === '4:5' ? '4:5' : f.formato === '1:1' ? '1:1' : '9:16';
+  const [w, h] = formato === '9:16' ? [1088, 1920] : formato === '4:5' ? [1088, 1360] : [1088, 1088];
+  foto.push({ id: f.id, w, h, formato, voce: v.id, marchio: v.marchio, prompt: `${f.prompt.replace(/No text[^.]*\./gi, '').trim()} ${STILE[v.marchio] || STILE.mycity} ${VIETATO}` });
+}
+// prima le foto che servono alle clip (una clip parte dalla sua foto)
+foto.sort((a, b) => servonoPerClip.has(b.id) - servonoPerClip.has(a.id));
+foto = foto.slice(0, Math.max(MAXF, [...servonoPerClip].filter((id) => foto.some((f) => f.id === id)).length));
+let reel = [];
+if (SOLO.includes('voci')) for (const v of voci) {
+  if (v.formato !== 'reel' || !(v.scene || []).some((s) => s.voce) || existsSync(join(DIR, 'voci', v.id, 'durate.json'))) continue;
+  reel.push({ id: v.id, frasi: v.scene.map((s) => s.voce || ''), voce: VOCE[v.marchio] || 'if_sara' });
+}
+reel = reel.slice(0, MAXV);
+// foto già fatte che servono alle clip: si caricano sulla scheda
+const daCaricare = clip.filter((c) => !foto.some((f) => f.id === c.id) && existsSync(join(DIR, 'foto-ai', `${c.id}.jpg`))).map((c) => c.id);
+const lavoro = {
+  foto: foto.map(({ id, w, h, prompt }) => ({ id, w, h, prompt })),
+  voci: reel,
+  clip: clip.map(({ id, prompt }) => ({ id, prompt })),
+  opzioni_clip: { w: 704, h: 1280, fotogrammi: 121, passi: PASSI, guida: 5.0 },
+};
+log(`Lavoro: ${foto.length} foto, ${reel.length} reel con voce (${reel.reduce((a, r) => a + r.frasi.filter(Boolean).length, 0)} frasi), ${clip.length} clip.`);
+if (!foto.length && !reel.length && !clip.length) { log('Niente da fare.'); process.exit(0); }
+
+// ---------- 2. vast.ai ----------
+async function vast(metodo, percorso, corpo) {
+  const r = await fetch(percorso.startsWith('http') ? percorso : VAST + percorso, {
+    method: metodo, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer il-proxy-mette-quella-vera' },
+    body: corpo ? JSON.stringify(corpo) : undefined,
+  });
+  const t = await r.text();
+  let j; try { j = JSON.parse(t); } catch { j = { testo: t.slice(0, 300) }; }
+  if (!r.ok) throw new Error(`vast ${metodo} ${percorso}: ${r.status} ${t.slice(0, 300)}`);
+  return j;
+}
+const credito = async () => (await vast('GET', '/users/current/')).credit;
+async function offerte() {
+  const q = {
+    gpu_name: { in: GPU }, num_gpus: { eq: 1 }, rentable: { eq: true }, rented: { eq: false }, reliability2: { gte: 0.98 },
+    direct_port_count: { gte: 1 }, inet_down: { gte: 400 }, disk_space: { gte: 150 }, cpu_ram: { gte: 48000 },
+    cuda_max_good: { gte: 12.8 }, dph_total: { lte: MAX_PREZZO }, type: 'on-demand', order: [['dph_total', 'asc']],
+  };
+  const j = await vast('GET', `/bundles/?q=${encodeURIComponent(JSON.stringify(q))}`);
+  // niente host in Cina, Hong Kong e Russia: lì Hugging Face è lento o bloccato
+  return (j.offers || []).filter((o) => !/\b(CN|HK|RU)\b/.test(o.geolocation || ''));
+}
+
+const prima = await credito();
+log(`Credito vast.ai prima: ${prima.toFixed(2)} $ (tetto di questo lavoro: ${TETTO} $)`);
+const lista = await offerte();
+if (!lista.length) { log('Nessuna scheda adatta sotto il prezzo massimo.'); process.exit(1); }
+const sc = lista[0];
+const stimaOre = (foto.length * 20 + reel.length * 60 + clip.length * PASSI * 7 + 20 * 60) / 3600; // stima grezza, da misurare
+log(`Scheda: ${sc.gpu_name}, ${sc.dph_total.toFixed(3)} $/h, affidabilità ${sc.reliability2.toFixed(3)}, ${sc.geolocation}, offerta ${sc.id}`);
+log(`Durata stimata: ${stimaOre.toFixed(1)} h, circa ${(stimaOre * sc.dph_total).toFixed(2)} $ (tetto ore: ${MAX_ORE}).`);
+if (!VIA) { log('Solo preventivo: aggiungi --via per noleggiare (spesa vera, serve la firma di Nicola).'); process.exit(0); }
+if (stimaOre * sc.dph_total > TETTO) { log('La stima supera il tetto: non noleggio.'); process.exit(1); }
+
+const S = randomBytes(16).toString('hex');
+const PORTA = 8080;
+const pontePy = gzipSync(readFileSync(join(DIR, 'vast', 'ponte.py'))).toString('base64');
+const onstart = `mkdir -p /work && echo '${pontePy}' | base64 -d | gunzip > /work/ponte.py && cd /work && PONTE_SEGRETO=${S} nohup python3 ponte.py ${PORTA} > /work/ponte.log 2>&1 &`;
+
+let id = null;
+let finito = false;
+async function distruggi(motivo) {
+  if (!id || finito) return;
+  finito = true;
+  log(`Distruggo la macchina ${id} (${motivo})…`);
+  for (let k = 1; k <= 5; k++) {
+    try { await vast('DELETE', `/instances/${id}/`); log('Distrutta.'); break; } catch (e) { log(`tentativo ${k} fallito: ${e.message}`); await dorme(5000); }
+  }
+}
+process.on('SIGINT', async () => { await distruggi('interrotto a mano'); process.exit(130); });
+process.on('SIGTERM', async () => { await distruggi('fermato'); process.exit(143); });
+
+async function ponte(percorso, dati = null, binario = false) {
+  const r = await fetch(PONTE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: `${base}/${S}/${percorso}`, dati }) });
+  if (!r.ok) throw new Error(`ponte ${percorso}: ${r.status} ${(await r.text()).slice(0, 200)}`);
+  const buf = Buffer.from(await r.arrayBuffer());
+  return binario ? buf : JSON.parse(buf.toString('utf8') || '{}');
+}
+
+let base = '';
+const t0 = Date.now();
+const misure = { avvio_s: null, modelli_e_lavoro_s: null };
+try {
+  const r = await vast('PUT', `/asks/${sc.id}/`, {
+    client_id: 'me', image: IMMAGINE, disk: 150, label: 'mycity-social', runtype: 'ssh_direc ssh_proxy',
+    env: { [`-p ${PORTA}:${PORTA}`]: '1' }, onstart,
+  });
+  id = r.new_contract;
+  if (!id) throw new Error('noleggio senza numero: ' + JSON.stringify(r).slice(0, 300));
+  log(`Noleggiata: macchina ${id}. Aspetto che si accenda…`);
+  // ---------- 3. accensione ----------
+  for (;;) {
+    if (Date.now() - t0 > 25 * 60e3) throw new Error('non si è accesa in 25 minuti');
+    await dorme(15000);
+    const i = (await vast('GET', `/instances/${id}/`)).instances || {};
+    const p = i.ports?.[`${PORTA}/tcp`]?.[0]?.HostPort;
+    if (i.actual_status === 'running' && i.public_ipaddr && p) {
+      base = `http://${i.public_ipaddr.trim()}:${p}`;
+      try { await ponte('stato'); break; } catch { /* il server non risponde ancora */ }
+    }
+    if (/error|exited/.test(i.actual_status || '') || /error/i.test(i.status_msg || '')) throw new Error(`stato ${i.actual_status}: ${i.status_msg}`);
+  }
+  misure.avvio_s = Math.round((Date.now() - t0) / 1000);
+  log(`Accesa in ${misure.avvio_s} s. Carico il lavoro.`);
+  for (const nome of ['avvia.sh', 'lavoro.py']) await ponte(`carica/${nome}`, readFileSync(join(DIR, 'vast', nome)).toString('base64'));
+  await ponte('carica/lavoro.json', Buffer.from(JSON.stringify(lavoro)).toString('base64'));
+  for (const fid of daCaricare) await ponte(`carica/img-${fid}.jpg`, readFileSync(join(DIR, 'foto-ai', `${fid}.jpg`)).toString('base64'));
+  await ponte('esegui');
+  const t1 = Date.now();
+
+  // ---------- 4. avanzamento e scarico a mano a mano ----------
+  const presi = { foto: new Set(), voci: new Set(), clip: new Set() };
+  const reg = existsSync(join(DIR, 'foto-ai', 'registro.json')) ? JSON.parse(readFileSync(join(DIR, 'foto-ai', 'registro.json'), 'utf8')) : {};
+  const regV = existsSync(join(DIR, 'video-ai', 'registro.json')) ? JSON.parse(readFileSync(join(DIR, 'video-ai', 'registro.json'), 'utf8')) : {};
+  let ultimoAvanzamento = Date.now(), ultimoRegistro = Date.now(), firma = '';
+  let st = {};
+  for (;;) {
+    await dorme(30000);
+    const spesoOre = (Date.now() - t0) / 3600e3;
+    if (spesoOre > MAX_ORE) throw new Error(`superato il tetto di ${MAX_ORE} ore`);
+    if (spesoOre * sc.dph_total > TETTO - 0.2) throw new Error('vicino al tetto di spesa');
+    let risposta;
+    try { risposta = await ponte('stato'); } catch (e) { log('stato non letto:', e.message); continue; }
+    st = risposta.stato || {};
+    const f = st.fatti || { foto: [], voci: [], clip: [] };
+    const nuovaFirma = JSON.stringify([st.fase, f.foto.length, f.voci.length, f.clip.length]);
+    if (nuovaFirma !== firma) { firma = nuovaFirma; ultimoAvanzamento = Date.now(); ultimoRegistro = Date.now(); log(`fase: ${st.fase || '(prepara)'} · foto ${f.foto.length} · voci ${f.voci.length} · clip ${f.clip.length}`); }
+    else if (Date.now() - ultimoRegistro > 5 * 60e3) { ultimoRegistro = Date.now(); log('ancora qui; ultime righe del registro:\n' + (risposta.registro || '').trim().split('\n').slice(-3).join('\n')); }
+    // scarico subito quello che è pronto: se la macchina cade, il fatto resta
+    for (const fid of f.foto.filter((x) => !presi.foto.has(x))) {
+      const fo = foto.find((x) => x.id === fid);
+      const [W, H] = fo.formato === '4:5' ? [1080, 1350] : fo.formato === '1:1' ? [1080, 1080] : [1080, 1920];
+      mkdirSync(join(DIR, 'foto-ai'), { recursive: true });
+      const grezza = join(DIR, 'foto-ai', `_${fid}.jpg`);
+      writeFileSync(grezza, await ponte(`file/foto/${fid}.jpg`, null, true));
+      execFileSync('ffmpeg', ['-nostdin', '-y', '-loglevel', 'error', '-i', grezza, '-vf', `scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H}`, '-q:v', '2', join(DIR, 'foto-ai', `${fid}.jpg`)]);
+      rmSync(grezza);
+      reg[fid] = { modello: 'black-forest-labs/FLUX.1-schnell (vast.ai)', formato: fo.formato, voce: fo.voce, marchio: fo.marchio, prompt: fo.prompt, creata: new Date().toISOString() };
+      writeFileSync(join(DIR, 'foto-ai', 'registro.json'), JSON.stringify(reg, null, 1));
+      presi.foto.add(fid);
+    }
+    for (const rid of f.voci.filter((x) => !presi.voci.has(x))) {
+      const r = reel.find((x) => x.id === rid);
+      const cart = join(DIR, 'voci', rid);
+      mkdirSync(cart, { recursive: true });
+      const durate = [];
+      for (const [k, frase] of r.frasi.entries()) {
+        if (!frase) { durate.push(0); continue; }
+        const wav = join(cart, `_${k}.wav`);
+        writeFileSync(wav, await ponte(`file/voci/${rid}/${k}.wav`, null, true));
+        execFileSync('ffmpeg', ['-nostdin', '-y', '-loglevel', 'error', '-i', wav, '-ar', '44100', '-b:a', '128k', join(cart, `${k}.mp3`)]);
+        rmSync(wav);
+        const d = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', join(cart, `${k}.mp3`)]).toString());
+        if (!(d > 0.3)) throw new Error(`voce ${rid}/${k} vuota o rotta (durata ${d})`);
+        durate.push(Number(d.toFixed(3)));
+      }
+      writeFileSync(join(cart, 'durate.json'), JSON.stringify({ modello: `hexgrad/Kokoro-82M (vast.ai), voce ${r.voce}`, durate, testi: r.frasi }, null, 1));
+      presi.voci.add(rid);
+      log(`✓ voce ${rid}: ${durate.reduce((a, b) => a + b, 0).toFixed(1)} s`);
+    }
+    for (const cid of f.clip.filter((x) => !presi.clip.has(x))) {
+      const cart = join(DIR, 'video-ai', cid);
+      mkdirSync(cart, { recursive: true });
+      writeFileSync(join(cart, 'clip.mp4'), await ponte(`file/clip/${cid}.mp4`, null, true));
+      execFileSync('ffmpeg', ['-nostdin', '-y', '-loglevel', 'error', '-i', join(cart, 'clip.mp4'), '-vf', 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30', '-q:v', '3', join(cart, 'f%04d.jpg')]);
+      const c = clip.find((x) => x.id === cid);
+      regV[cid] = { modello: 'Wan-AI/Wan2.2-TI2V-5B (vast.ai)', prompt: c.prompt, voce: c.voce, marchio: c.marchio, passi: PASSI, creata: new Date().toISOString() };
+      writeFileSync(join(DIR, 'video-ai', 'registro.json'), JSON.stringify(regV, null, 1));
+      presi.clip.add(cid);
+      log(`✓ clip ${cid}`);
+    }
+    if (st.finito) break;
+    // lavoro.py cattura gli errori dei singoli pezzi; un Traceback nel registro vuol dire che si è fermato tutto
+    if (/Traceback|ERROR: /.test(risposta.registro || '')) throw new Error('il lavoro sulla scheda si è fermato:\n' + risposta.registro.slice(-1500));
+    if (Date.now() - ultimoAvanzamento > 30 * 60e3) throw new Error('nessun avanzamento da 30 minuti:\n' + (risposta.registro || '').slice(-1500));
+  }
+  misure.modelli_e_lavoro_s = Math.round((Date.now() - t1) / 1000);
+  try { writeFileSync(join(DIR, 'vast', 'ultima-misura.json'), JSON.stringify({ data: ora(), scheda: { gpu: sc.gpu_name, dph: sc.dph_total, luogo: sc.geolocation }, misure, tempi_sulla_scheda: st.tempi, licenze: st.licenze, errori: st.errori, fatti: { foto: presi.foto.size, voci: presi.voci.size, clip: presi.clip.size } }, null, 1)); } catch { /* la misura è un di più */ }
+  if (st.errori?.length) log('Errori sulla scheda:', JSON.stringify(st.errori).slice(0, 1500));
+  log(`Fatto: ${presi.foto.size} foto, ${presi.voci.size} voci, ${presi.clip.size} clip. Licenze: ${JSON.stringify(st.licenze)}`);
+} catch (e) {
+  log('FERMO:', e.message);
+  process.exitCode = 1;
+} finally {
+  await distruggi('lotto finito');
+  await dorme(10000);
+  try {
+    const rimaste = (await vast('GET', 'https://console.vast.ai/api/v1/instances/')).instances || [];
+    log(rimaste.length ? `ATTENZIONE: restano ${rimaste.length} macchine: ${rimaste.map((i) => i.id).join(', ')}` : 'Nessuna macchina rimasta accesa.');
+  } catch (e) { log('Elenco macchine non letto:', e.message); }
+  const dopo = await credito().catch(() => NaN);
+  log(`Credito dopo: ${dopo.toFixed(2)} $ (prima ${prima.toFixed(2)} $, spesi ${(prima - dopo).toFixed(2)} $; vast.ai addebita a scatti, ricontrolla fra qualche minuto). Tempo totale ${Math.round((Date.now() - t0) / 60000)} min.`);
+}
