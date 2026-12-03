@@ -111,7 +111,8 @@
     "bloccanti": 37,
     "gravi": 687,
     "minori": 2925,
-    "agenti": null
+    "agenti": null,
+    "aggiornato": "2026-12-03 02:41"
   },
   "confronto_precedente": {
     "data": "2026-11-06",
@@ -19213,7 +19214,7 @@
       "impatto": "È il caso normale dei contanti: il recesso dura 14 giorni e il bonifico è settimanale. Un cliente reclama mercoledì per un ordine già pagato al negozio lunedì. MyCity gli restituisce tutto col bonifico e il negozio tiene il suo netto. Su una spesa da 23 € (20 di merce più 3 di consegna) MyCity perde 23 € invece di 5 €, e il negozio tiene 18 € che non gli spettano.",
       "fix": "Si appoggia sullo stato del bonifico a mano. Se l'ordine risulta già pagato a mano, la quota (sellerShare) si scrive come debito del negozio, cioè una riga in un registro dei movimenti del negozio, e il «Da versare lunedì» la sottrae. Non va scritta sullo stesso ordine. Nello stesso passaggio parte un avviso agli admin con negozio, cifra e ordine, per esempio «togli 18,00 € dal prossimo bonifico a Pane Quotidiano». Prova da aggiungere: un rimborso pieno su un ordine pagato a mano riduce di 18 € il da versare del lunedì dopo.",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "prova": "Comando in sola lettura (la prova sta fuori dal repo e usa il finto database delle prove del repo): cd /home/user/mycity && node_modules/.bin/vitest run --config /tmp/claude-0/-home-user/d986906a-4c5d-52c8-b691-e857422e00f9/scratchpad/tmp-verifica-X-soldi/vitest.config.mjs rimborso-dopo-bonifico. La prova chiama la rotta vera di chiusura dei reclami e la refundOrder vera. L'ordine è di Pane Quotidiano, in contanti, da 23 € (lordo 2300, netto 1800), HELD con la rimessa confermata, cioè già versato a mano. Il reclamo si chiude con un rimborso pieno di 2300. Risultato: la rotta risponde 200, payout_status diventa REFUNDED, seller_payout_reversed_cents vale 1800 sullo stesso ordine. Le tabelle toccate sono solo orders, disputes, profiles e notifications, e non nasce nessuna riga di debito. L'unico avviso agli admin è «Bonifico di 23,00 € da fare al cliente». La prova esce rossa: nessun avviso né debito per i 18 € già versati al negozio.",
       "prova_tipo": "comando",
       "prova_eseguita": true,
@@ -19288,7 +19289,10 @@
         "nota": "(nel referto privato)",
         "falla": true
       },
-      "riparazione_02_12": "2026-12-03 01:45 ondata 2: riparato (690cafa): il debito si scrive in debiti_dei_negozi (migrazione 999zl, da applicare dopo «ok migrazioni») e Nicola è avvisato; prima della migrazione il rimborso passa lo stesso. La trattenuta sul bonifico dopo resta a mano: nessun meccanismo nel codice. Unito sul ramo del sito, chiusura dopo l'unione di Nicola."
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: riparato (690cafa): il debito si scrive in debiti_dei_negozi (migrazione 999zl, da applicare dopo «ok migrazioni») e Nicola è avvisato; prima della migrazione il rimborso passa lo stesso. La trattenuta sul bonifico dopo resta a mano: nessun meccanismo nel codice. Unito sul ramo del sito, chiusura dopo l'unione di Nicola.",
+      "chiuso_il": "2026-12-03 02:41",
+      "chiuso_da": "PR #411 · 832c321",
+      "nota_riparazione": "il rimborso dopo il bonifico scrive il debito del negozio in debiti_dei_negozi e avvisa Nicola; senza la migrazione 999zl (non ancora applicata) il rimborso passa e Nicola è avvisato che il debito non è scritto. Trattenuta sul bonifico dopo: a mano. Unita con mycity#411 (832c321) — prova: npx vitest run tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts — mutazione: collaudo qa lente A, workflow wf_7b780cf6-35c (2026-12-03): difetto rimesso nel codice, la prova cade; con la correzione torna verde"
     },
     {
       "dimensione": "pagamenti-stripe",
@@ -22666,7 +22670,7 @@
         "sul_sito_vero": "Chiuso nel codice alla base bcd636b. La guardia del database vale sul sito vero solo con la migrazione 999q applicata (la applica Nicola): il controllore finale del 2/12 lo ha riprovato rosso col difetto rimesso."
       },
       "nota_riparazione": "Già riparato nel codice unito (ricontrollo della radiografia del 2/12, S01, confermato dal verificatore). psql -X -d mycity_s01_l01 -f prove/L01/12-posizione.sql ; npx vitest run --config prove/L01/vitest.l01.config.mts 12-picker ; npx vitest run tests/unit/il-modulo-del-negozio-non-salva-una-posizione-mai-data.test.tsx tests/unit/riparazione-onda2-r06-002-posizione-in-area-nel-database.test.ts",
-      "riparazione_02_12": "2026-12-03 01:45 ondata 2: riparato (9ea3f2a): una risposta di «Cerca» arrivata tardi non conferma più la posizione di un indirizzo vecchio. Piacenza era già sulla base. Unito sul ramo del sito, chiusura dopo l'unione."
+      "riparazione_02_12": "2026-12-03 01:45 ondata 2: riparato (9ea3f2a): una risposta di «Cerca» arrivata tardi non conferma più la posizione di un indirizzo vecchio. Piacenza era già sulla base. Unito sul ramo del sito, chiusura dopo l'unione. — 2026-12-03 02:45: unita con mycity#411 (832c321). La voce era già gia_riparato_prima dal ricontrollo del 2/12 22:59; la 411 aggiunge la guardia sulla risposta di «Cerca» arrivata tardi, con la prova tests/unit/la-ricerca-arrivata-tardi-non-conferma-la-posizione-vecchia.test.tsx (verde su main)."
     },
     {
       "dimensione": "qa-flussi",
@@ -23082,7 +23086,7 @@
       "impatto": "Un ordine si perde in silenzio. Con la carta il cliente resta addebitato e aspetta senza limite, e non può annullare da solo (nota 391). Caso realistico: il fornaio accetta di corsa e si dimentica «Pronto».",
       "fix": "Due allarmi nuovi: ACCEPTED oltre la fine della fascia (o 2 ore senza fascia), e PICKED_UP da più di 30 minuti. Dopo la fascia, un ACCEPTED va all'amministrazione o si annulla con rimborso come il NEW. Una regola generale: ogni stato non finale ha un tempo massimo, con una prova che fallisce se ne nasce uno senza.",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "prova": "Prova eseguita sul codice vero del sorvegliante, con una prova unitaria in scratchpad che finge il database e applica davvero i filtri su delivery_status. Comando: `cd /home/user/mycity && node_modules/.bin/vitest run --config /tmp/claude-0/-home-user/d986906a-4c5d-52c8-b691-e857422e00f9/scratchpad/tmp-verifica-Y-attaccante-negozio-rider/vt/vitest.config.mjs`. Dati: un ordine NEW fermo da 10 ore (controllo positivo), un ACCEPTED da 10 ore, un PICKED_UP da 3 ore. Esito: il NEW suona (ORDER_STUCK_NEW), mentre la prova diventa rossa con «ordine ACCEPTED da 10 ore senza allarme». Stati chiesti alla tabella ordini, registrati: NEW, OUT_FOR_DELIVERY, DELIVERED, READY, ASSIGNED; mai ACCEPTED né PICKED_UP.",
       "prova_tipo": "comando",
       "prova_eseguita": true,
@@ -23171,7 +23175,10 @@
         "nota": "L'allarme ora suona: ACCETTATO_MAI_PRONTO (route.ts:382-447) e RITIRATO_MAI_IN_CONSEGNA (:465-487). Un ordine accettato e mai pronto continua a non scadere mai (con la carta il cliente resta addebitato)."
       },
       "riparazione_02_12": "Ondata 2/12: gli allarmi su ACCEPTED e PICKED_UP ci sono già sulla base (operational-alerts, controlli 5d e 6b). Resta la scadenza automatica dell'accettato oltre la fascia: annullo con rimborso o passaggio all'amministrazione. Nessuna decisione in DECISIONI. — 2026-12-03 00:40 risposta di Nicola: «a te». L'accettato mai «Pronto» passa a lui, il sito non annulla e non rimborsa da solo. In ondata 2 la squadra mette la prova della scelta e della regola generale. — 2026-12-03 01:45 ondata 2: riparato (d2f0d9b): prova della scelta (expire-stale-orders non tocca ACCEPTED né PICKED_UP) e della regola «ogni stato non finale ha un allarme»; l'allarme dice a Nicola cosa fare. Unito sul ramo del sito, chiusura dopo l'unione.",
-      "domanda_per_nicola": "Un ordine accettato dal negozio e mai segnato «Pronto» oltre la fine della fascia: lo annulliamo da soli con rimborso, o lo passiamo all'amministrazione (a te) senza annullarlo?"
+      "domanda_per_nicola": "Un ordine accettato dal negozio e mai segnato «Pronto» oltre la fine della fascia: lo annulliamo da soli con rimborso, o lo passiamo all'amministrazione (a te) senza annullarlo?",
+      "chiuso_il": "2026-12-03 02:41",
+      "chiuso_da": "PR #411 · 832c321",
+      "nota_riparazione": "scelta di Nicola: l'ordine accettato e mai «Pronto» passa a lui, il sito non annulla; prova che expire-stale-orders non tocca ACCEPTED né PICKED_UP e che ogni stato non finale ha un allarme; il testo dell'allarme dice cosa fare. Unita con mycity#411 (832c321) — prova: npx vitest run tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts — mutazione: collaudo qa lente A, workflow wf_7b780cf6-35c (2026-12-03): difetto rimesso nel codice, la prova cade; con la correzione torna verde"
     },
     {
       "dimensione": "qa-flussi",
@@ -107182,12 +107189,15 @@
       "file": "lib/stripe/payout.ts avvisaDellaQuotaDaTrattenere, testo con debito scritto",
       "descrizione": "Prova (collaudo A): grep -rn debiti_dei_negozi app components lib → solo l'insert in lib/stripe/payout.ts, nessuna lettura in pagine venditore o admin",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "trovato_il": "2026-12-03 01:45",
       "trovato_da": "ondata snella 2 del 3/12 (workflow wf_7b780cf6-35c), riparazione dei gravi del sito",
       "nato_dal_lotto": true,
       "pacchetto_ondata": "lib/stripe/payout.ts",
-      "verificato": false
+      "verificato": false,
+      "chiuso_il": "2026-12-03 02:41",
+      "chiuso_da": "PR #411 · 832c321",
+      "nota_riparazione": "l'avviso non dice più che il negozio vede il debito: nessuna pagina del negozio mostra i debiti. Unita con mycity#411 (832c321) — prova: npx vitest run tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts — mutazione: prova aggiunta dall'altra sessione AD in 0dcf38b: col testo vecchio («il negozio la vede») la prova cade"
     },
     {
       "dimensione": "qa-flussi",
