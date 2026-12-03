@@ -1,6 +1,6 @@
 ---
 tipo: quaderno di bordo della regia
-data: 2026-12-03 02:07
+data: 2026-12-03 08:56
 radiografia: consegne/radiografia/2026-12-02-tutto
 ---
 # Regia della ricerca completa del 2/12: l'onda 2 sta finendo
@@ -44,7 +44,6 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - La soglia del pilota, scritta prima del via: al massimo 76 $ per S02 e S03, e almeno un grave verificato.
   È passata: 62,96 $ e 4 gravi verificati.
 - Nessuna figlia, dell'onda 1 o della 2, si archivia prima del controllore finale: le prove stanno nei loro contenitori.
-- La PR in bozza è la #1181, aperta alle 00:27. La base è ccr-318f2b74-kzl42w, il ramo del ricontrollo della PR #1172.
 
 ## La regia seconda dell'onda 2 (00:37-01:08 del 3/12)
 - session_01R8112KfuR38fZ6EFqPi4Ve. Il 2/12 alle 23:59 Nicola ha detto «ok tutto»: riservate R319-R327 (commit f651952e5dd5).
@@ -77,4 +76,5 @@ radiografia: consegne/radiografia/2026-12-02-tutto
   S05-001: rilanciare le semine cancellerebbe l'unica quadratura del fattorino demo, che nel database vero esiste.
 
 ## Il prossimo passo
-1. La fermata 2 è fatta (01:31). L'onda 3 aspetta il via di Nicola; poi il controllore finale.
+1. La fermata 2 è fatta (01:31). La PR #1181 è unita a main il 3/12 alle 08:52 (c81cd309): il seguito parte da main, in una PR nuova.
+2. L'onda 3 aspetta il via di Nicola; poi il controllore finale.
