@@ -3883,3 +3883,18 @@ Esempio: con 25 dollari caricati se ne possono spendere 15 in video (circa 60-90
 (Prima del 3/12 — cosa cambiava: i reel eroe diventavano video veri da 9-22 secondi. Se andava bene: clip di prova, poi le clip delle prime due settimane.)
 
 Dettagli: modelli provati il 2/12, tutti fermi su «Video generation requires a minimum balance of $10»: Seedance 1.0 Pro Fast (0,02 $/s a 720p), Veo 3.1 Lite (0,03-0,05 $/s), Kling 2.5 Turbo (0,042 $/s), Wan 2.6 Flash, Grok Imagine, MiniMax H3.
+
+## Scegli cosa fare di quattro riparazioni del sito rimaste in sospeso (aggiunta 2026-12-03 09:05) — ✅ FATTO 2026-12-03 21:45
+- **Reparto:** l'AD, campagna «chiudi i gravi del sito» del 2-3/12.
+- **Colore:** 🔴. Ogni riparazione unita va subito online sul sito vero. Per le recensioni serve anche «ok migrazioni».
+- **Il perché:** quattro riparazioni non hanno superato il collaudo dopo un giro di correzione. La regola dice che a quel punto decide Nicola.
+- **Contenuto:** per ognuna basta una parola fra «unisci», «riprova» e «lascia».
+  - Email «nuovo ordine» quando il sito non legge l'indirizzo del negozio. Il consiglio è «unisci»: il difetto grave è riparato, resta una frase sbagliata nell'avviso.
+  - Alimenti senza allergeni. Il consiglio è «unisci»: il modulo dice cosa manca, e il caso che resta oggi non ha dati.
+  - Recensioni nascoste. Il consiglio è «unisci»: una recensione segnalata si nasconde senza cancellarla. Resta la pagella del negozio, che la conta ancora nel voto.
+  - Voto senza «Google» nel rapporto. Il consiglio è «lascia»: la riparazione scarta per errore gli alberghi.
+- **Cosa cambia:** con «unisci» apro una richiesta per ogni riparazione, e la unisci tu. Esempio: le recensioni nascoste vanno online, e la casella si accende dopo il tuo «ok migrazioni».
+- **Se va bene:** le voci gravi si chiudono nel registro, con la loro prova. Il quaderno è consegne/riparazioni/2026-12-02-gravi-sito/PIANO.md.
+
+---
+- **Esito:** Nicola, 21:45: «unisci, unisci, unisci, lascia». Unite email, allergeni e recensioni in una richiesta sola. Il voto resta fuori.
