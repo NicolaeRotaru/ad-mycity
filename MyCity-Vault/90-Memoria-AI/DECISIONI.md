@@ -2313,3 +2313,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** sito, mycity#417 unita alle 17:07, tutta verde. Memoria, #1195 unita alle 17:14, #1194 e #1196 dopo il loro CI verde. La #1149, la campagna dei difetti della macchina, unita a metà: entrano R04 e R05.
 - **Le riparazioni:** sulle tre PR della memoria il controllo di leggibilità era rosso per frasi lunghe: spezzate, nessun fatto cambiato. Sulla #1196 la coda delle azioni superava i 200.000 caratteri che il controllo legge: la card 289, già fatta alle 17:00, ora sta nell'archivio. Sulla #1149 tre prove rosse: il segnale dei carrelli tagliati al tetto è registrato come interruttore, e sono applicate due modifiche alle prove già collaudate dalla campagna.
 - **Colore:** 🔴 l'unione del sito va in produzione; la firma è la frase di Nicola qui sopra.
+
+## 2026-12-03 21:45 — Gravi del sito: unire tre riparazioni ferme, lasciare il voto senza Google (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, chat «chiudi i gravi del sito», 3/12 verso le 21:45: «unisci, unisci, unisci, lascia».
+- **Cosa:** si uniscono l'email «nuovo ordine» quando l'indirizzo del negozio non si legge, gli alimenti senza allergeni e le recensioni nascoste. Il voto senza Google nel rapporto resta fuori: il ramo non si unisce e non si cancella.
+- **Perché:** le tre unite riparano il loro difetto grave e lasciano solo difetti minori, scritti nel registro. Il voto senza Google scartava per errore gli alberghi.
+- **Cosa non è firmato:** «ok migrazioni». La migrazione delle recensioni prende il numero 999zo e non si applica. Il codice funziona anche senza.
+- **Colore:** 🔴, l'unione del sito va in produzione. La firma è la frase di Nicola qui sopra.
