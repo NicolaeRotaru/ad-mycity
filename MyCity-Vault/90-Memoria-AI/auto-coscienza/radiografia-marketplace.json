@@ -106925,6 +106925,25 @@
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": null
       }
+    },
+    {
+      "dimensione": "architettura",
+      "reparto": "Agenzia",
+      "titolo": "Un negozio entrato con «Solo MyCity» che poi prende un abbonamento resta segnato «gratis»: alla disdetta la vetrina resta visibile",
+      "severita": "minore",
+      "file": "lib/agenzia/preventivo-col-codice.ts:220 · lib/agenzia/solo-mycity.ts:48",
+      "descrizione": "Il segno profiles.visibile_senza_abbonamento lo scrive solo segnaSoloMyCity. Se dal link il titolare sceglie un abbonamento al posto di «Solo MyCity», la conferma scrive la fascia ma non spegne il segno: il negozio resta visibile senza abbonamento anche dopo la disdetta, mentre un negozio entrato pagando torna nascosto.",
+      "impatto": "Due negozi con la stessa storia di abbonamento si comportano in modo diverso alla disdetta. Forse è voluto (MyCity è gratis dal 1/12): va deciso con Nicola.",
+      "fix": "Decidere con Nicola. Se non è voluto, alla conferma con un abbonamento spegnere il segno, o scrivere in Admin da dove viene.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "prova": "lettura del codice, collaudo del resoconto per il venditore del 3/12",
+      "prova_tipo": "lettura",
+      "prova_eseguita": false,
+      "causa_radice": "Il segno del gratis e l abbonamento sono due cose separate che nessuno riallinea quando il titolare cambia idea nel link.",
+      "giro": 1,
+      "verificato": false,
+      "fonte_radiografia": "resoconto-venditore-2026-12-03"
     }
   ],
   "sync_scan": {

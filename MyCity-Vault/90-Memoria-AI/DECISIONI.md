@@ -2202,3 +2202,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **La prima onda:** 4 gravi nuovi verificati, nessun bloccante, 77,90 $ contro 63 attesi e 120 di tetto. Bozza ad-mycity#1181.
 - **Aperto:** tre domande a Nicola (rimborso in contanti, documento fiscale delle spese di consegna, canone da 50 euro della sola vetrina).
 - **Colore:** 🟡 spesa sotto firma di Nicola, nessuna scrittura sul sito o sul mondo vero.
+
+## 2026-12-03 02:23 — L'agente vede il resoconto quando il titolare si iscrive dal link (NicolaeRotaru/mycity#414, aperta) 🟡
+- **Cosa:** Nicola, 3/12: «una volta che il cliente si è iscritto tramite il link, il venditore vede il resoconto: inscritto, i servizi selezionati ed il giorno e ora dell'appuntamento». Il «venditore» è l'agente MyCity (pagine `/agente`). Quattro righe: iscritto con giorno e ora, abbonamento, servizi confermati dal titolare, giorno e ora dell'appuntamento. Con un abbonamento in cima a «Adesso tocca a SDG»; con «Solo MyCity» nel riquadro dove l'agente ha creato il link (prima diceva solo «il titolare è entrato», senza appuntamento).
+- **Scelte dell'AD:** i servizi si leggono prima dall'ordine di SDG, poi dal preventivo; gratis o abbonamento lo decide il server (dal link il titolare può cambiare); con «Solo MyCity» la conferma si rilegge dopo 3 secondi; senza abbonamento leggibile i servizi «non si leggono», mai «tutti e quattro». Nessun dato del titolare nel riquadro.
+- **Prove:** 15 nuove, rosse con ognuna di 10 mutazioni; `npm run verify` 16.995 verdi su 16.996 (la rossa è caduta per il carico, da sola passa 6 su 6); collaudo indipendente: nessun bloccante né grave, 3 minori corretti; un quarto trovato rileggendo (la classe `.nota` che spegneva le note della pagina), corretto e coperto da una prova sul foglio compilato. Foto del riquadro: `consegne/resoconto-iscrizione-telefono.png`.
+- **Fuori da questo lavoro:** il segno «gratis» resta acceso se il titolare passa a un abbonamento; nel registro del sito come minore, da decidere con Nicola.
+- **Non verificato:** un'iscrizione vera dal link; la pagina dell'agente nel browser vero; il sito pubblicato.
