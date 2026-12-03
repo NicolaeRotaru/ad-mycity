@@ -1,8 +1,8 @@
 {
   "sessione": "S10",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:53",
-  "finita": false,
+  "aggiornato": "2026-12-03 18:54",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -973,14 +973,6 @@
     ],
     "non_guardato": [
       {
-        "cosa": "i lotti L02",
-        "perche": "vedi il perché di ogni lotto"
-      },
-      {
-        "cosa": "i lotti L02, L06",
-        "perche": "vedi il perché di ogni lotto"
-      },
-      {
         "cosa": "le pagine piene di dati veri (negozi, ordini, prodotti)",
         "perche": "il sito locale gira con un finto database che risponde vuoto: si sono viste solo con lo stato vuoto"
       },
@@ -1276,28 +1268,6 @@
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
-    },
-    {
-      "id": "S10-010",
-      "trovato_da": "L02",
-      "dimensione": "flussi-conversione",
-      "titolo": "In cima ai pagamenti ai negozi la cifra grande «Contanti da versare» somma anche le consegne di questa settimana, mentre il lunedì si versa solo la settimana prima",
-      "severita": "grave",
-      "file": "app/admin/payouts/page.tsx:645 · app/admin/payouts/page.tsx:664-668 · app/admin/payouts/page.tsx:763-767 · app/admin/payouts/page.tsx:819-834",
-      "descrizione": "Riga 645: dueCents = lunediCents + settimanaCents. Righe 666-668: il riquadro in cima somma dueCents, e l'etichetta (riga 764) è «Contanti da versare», senza dire «di cui lunedì». Più giù, nella scheda del negozio (819-834), c'è «Da versare lunedì» con la cifra giusta e sotto, in piccolo, «+ X € di questa settimana»; il tasto «Bonifico fatto · X €» (332-404) segna solo la parte del lunedì. Sul telefono il primo numero che si vede è quello del riquadro: la scheda del negozio arriva dopo tre riquadri e una nota. Il registro dei fatti (pagamenti.bonifico-contanti-al-negozio) dice che il lunedì si versano solo le consegne della settimana prima.",
-      "impatto": "Giovedì 3/12 un negozio ha due contanti confermati: 50 € consegnati il 27/11 e 24 € consegnati l'1/12. Sul telefono Nicola legge in cima «CONTANTI DA VERSARE 74,00 €» e fa un bonifico da 74 €, ma il tasto segna solo «Bonifico fatto · 50,00 €»: il lunedì dopo i 24 € tornano in «Da versare lunedì» e si pagano due volte, e intanto erano ancora esposti a un reso o a un rimborso.",
-      "fix": "Il riquadro in cima mostri la somma di lunediCents con l'etichetta «Da versare lunedì», e i soldi di questa settimana vadano nella `nota` di AdminStatCard (es. «+ 24,00 € il lunedì dopo»), oppure due riquadri separati con nomi diversi.",
-      "causa_radice": "Il totale in cima nasce come «tutto il dovuto» (commenti a :139 e :664); la regola del lunedì è stata aggiunta solo nelle schede dei negozi e nel tasto, e il riquadro è rimasto quello di prima.",
-      "prova": "cd /tmp/claude-0/s/845556479041/scratchpad/s10 && flock browser.lock node prove/L02/payouts-dati.mjs tel payouts; echo exit=$? (sul sito locale; lo script risponde al posto del finto database solo per orders, returns, disputes, rpc e /api/admin/contanti-da-stripe)",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "rosso, exit 1: in cima «Contanti da versare» 74,00 €, ma «Da versare lunedì» e il tasto «Bonifico fatto» fanno 50,00 €. Foto: prove/L02/payouts-tel.png",
-      "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
-      "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false
     }
   ],
   "scartati": [
@@ -1308,6 +1278,10 @@
     {
       "id": "S10-006",
       "perche": "confermato ma minore dal verificatore: nel carrello le cifre per negozio scivolano dopo un negozio esaurito (app/cart/page.tsx:629), ma addebito e riepilogo sono giusti"
+    },
+    {
+      "id": "S10-010",
+      "perche": "confermato ma minore dal verificatore: in cima ai pagamenti ai negozi il totale conta anche questa settimana (app/admin/payouts/page.tsx:645), ma nota, scheda e tasto danno la cifra del lunedì"
     }
   ],
   "regressioni": [],
@@ -1329,25 +1303,25 @@
     "Nel registro dei fatti due voci sulla consegna non tornano: logistica.compenso-fattorino (29/10) dice che la consegna veloce e il supplemento della spesa sotto i 10 euro restano a MyCity, mentre pricing.mycity_gratuita (aggiornata il 3/12) dice che quello che paga il cliente per la consegna va tutto ai corrieri. Quale vale? La pagina delle tariffe nel pannello (app/admin/delivery/page.tsx:127-130) segue la prima."
   ],
   "conto": {
-    "agenti": 8,
-    "permesso_regista": "seconda apertura: la regista chiede di rifare gli 8 lotti e di verificare i 2 gravi (10 subagenti in questa apertura, oltre agli 8 della prima)",
-    "usd": 35.16,
+    "agenti": 26,
+    "permesso_regista": "regista quinta session_015BmpnVbGtzW4tuu7h8Wf56, 3/12 18:37: fino a 20 subagenti, dentro il budget di 75 $",
+    "usd": 64.15,
     "usd_perche": null,
     "token_sessione": {
-      "turni": 60,
-      "entrata_totale": 11182850,
-      "uscita": 40368,
-      "letti_cache": 10992888,
-      "scritti_cache": 189840
+      "turni": 159,
+      "entrata_totale": 37057735,
+      "uscita": 136311,
+      "letti_cache": 36564030,
+      "scritti_cache": 493373
     },
     "token_subagenti": {
-      "agenti": 8,
-      "turni": 614,
-      "entrata_totale": 81650626,
-      "uscita": 250322,
-      "letti_cache": 79560272,
-      "scritti_cache": 2089108
+      "agenti": 26,
+      "turni": 1120,
+      "entrata_totale": 128068225,
+      "uscita": 536789,
+      "letti_cache": 124519908,
+      "scritti_cache": 3546031
     },
-    "nota": "Seconda apertura partita alle 18:20 (la prima fermata alle 17:52 per il tetto di spesa): si rifanno gli 8 lotti e si verificano S10-001 e S10-002. Fermata dalla regista alle 17:52 per il tetto di spesa dell'onda 3: otto cercatori fermati a metà, nessun verificatore lanciato. I due gravi restano verificato=false per il controllore finale. Sito acceso in locale (next build + next start) con un finto Supabase nello scratchpad che risponde vuoto e riconosce il ruolo dal cookie: nessun dato vero toccato. Lo strumento SendMessage (usato una volta per passare la pista della regista al lotto L04) non ha una guardia nella macchina: lo dice il cancello dello stop."
+    "nota": "Due aperture. La prima (fino alle 17:52) è stata fermata dalla regista per il tetto di spesa dell'onda 3: 8 cercatori a metà, 35,16 $. La seconda (18:19-18:55) ha rifatto gli 8 lotti con 8 cercatori nuovi e 10 verificatori (uno per grave, i due vecchi compresi): 18 subagenti, 28,99 $ letti con get_session prima delle ultime chiamate, quindi il dato finale è di poco più alto. usd = 35,16 + 28,99 = 64,15 $, dentro il budget di 75 $. Token e agenti sono la somma delle due aperture (seconda: sessione 99 turni, 25,9 milioni in entrata; subagenti 18, 506 turni, 46,4 milioni in entrata). Sito acceso in locale (next build + next start del commit) con un finto Supabase nello scratchpad che risponde vuoto, riconosce il ruolo dal cookie e segna i testi legali come accettati; il browser di prova aggira la CSP per parlare col finto database. Nessun dato vero toccato. Tre gravi dei cercatori il verificatore li ha confermati come minori: sono in scartati col file nel perché (S10-006 carrello, S10-010 pagamenti) o assorbiti in un grave (S10-004 dentro S10-007). Nella prima ora della seconda apertura due orari scritti a stima (18:52 nel referto, 19:00 alla regista) erano avanti: corretti, ora vengono dall'orologio di Piacenza."
   }
 }
