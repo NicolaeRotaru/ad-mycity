@@ -3796,7 +3796,7 @@
    {
     "durata": 3,
     "testo": "Dai, fateci imparare.",
-    "sotto": "[DA VALIDARE] da un madrelingua",
+    "sotto": "le più belle, controllate da un piacentino",
     "foto": null,
     "stile": "cta"
    }
@@ -3887,7 +3887,7 @@
   "titolo": "Storia 20:30: Le risposte più belle le rilanciamo, previa verifica con ...",
   "gancio": "Le risposte più belle le rilanciamo, previa verifica",
   "storia": {
-   "testo": "Le risposte più belle le rilanciamo, previa verifica con un madrelingua. [DA VALIDARE]",
+   "testo": "Le risposte più belle le rilanciamo, dopo averle fatte controllare a un piacentino.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4824,7 +4824,7 @@
     "durata": 2.5,
     "voce": "Primo round: anolini o tortelli?",
     "testo": "Anolini o tortelli?",
-    "sotto": "«anvein», direbbe la nonna [DA VALIDARE]",
+    "sotto": null,
     "foto": "mc1225v-b",
     "stile": "domanda"
    },
