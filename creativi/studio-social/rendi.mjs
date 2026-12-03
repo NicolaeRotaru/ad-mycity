@@ -43,13 +43,15 @@ function fotoDelGiorno(voce, n) {
   return ids.length ? { id: ids[(n - 1) % ids.length], src: `foto-ai/${ids[(n - 1) % ids.length]}.jpg` } : null;
 }
 
-function testi(v) {
+// usaAi: il pezzo mostra davvero una foto o un video AI. Conta anche la foto presa in prestito dal feed del giorno:
+// 133 storie su 180 non hanno una foto loro e prima finivano con «non serve» pur mostrando una foto AI.
+function testi(v, usaAi = Object.keys(fotoAi(v)).length > 0) {
   const st = v.storia || {};
   const righe = [
     `# ${v.titolo}`, '',
     `- **Quando:** ${v.giorno} alle ${v.ora} · **Formato:** ${v.formato} · **Dove:** ${(v.canali || []).join(', ')}`,
     `- **Pilastro:** ${v.pilastro} · **Obiettivo:** ${v.obiettivo}`,
-    `- **Etichetta AI:** ${existsSync(join(DIR, 'voci', v.id, 'durate.json')) ? 'SÌ: foto e voce fatte con l\'AI. Accendi «Info AI» / «Contenuto generato dall\'AI» e lascia «voce AI» nel testo' : Object.keys(fotoAi(v)).length ? 'SÌ, accendi «Info AI» / «Contenuto generato dall\'AI»' : 'non serve: illustrazioni disegnate, nessuna foto realistica'}`,
+    `- **Etichetta AI:** ${existsSync(join(DIR, 'voci', v.id, 'durate.json')) ? 'SÌ: foto e voce fatte con l\'AI. Accendi «Info AI» / «Contenuto generato dall\'AI» e lascia «voce AI» nel testo' : usaAi ? 'SÌ, accendi «Info AI» / «Contenuto generato dall\'AI»' : 'non serve: illustrazioni disegnate, nessuna foto realistica'}`,
   ];
   if (v.formato === 'storia') {
     righe.push('', '## Storia', `Testo: ${st.testo || ''}`);
@@ -180,7 +182,7 @@ async function lavora(page, voce) {
       writeFileSync(join(cartella, nome), await scatta(page, 1350, 'png'));
     }
   }
-  writeFileSync(join(cartella, 'testi.md'), testi(voce));
+  writeFileSync(join(cartella, 'testi.md'), testi(voce, Object.keys(opts.foto).length > 0 || Object.keys(opts.video).length > 0));
   console.log(`✓ ${voce.id} (${voce.formato}) in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 

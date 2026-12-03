@@ -12,6 +12,7 @@ Ogni contenuto è una pagina disegnata nei colori del marchio. Un programma la f
 Esempio: il reel di MyCity del 3 dicembre si apre con una saracinesca che si alza. Ogni cambio di scena è una saracinesca che sale, l'idea del «Turno». I reel di SDG cambiano scena con una barra lime.
 
 > **Lo standard Premium.** Il 2/12/2026 Nicola ha detto: «l'impegno che hai messo adesso dovrai tenerlo come standard, che sarà la versione premium». Il livello delle prime due settimane di MyCity e SDG è il minimo per il Premium (fatto `social.standard-premium`).
+> La ricetta passo per passo è la skill `contenuti-premium`. Il controllo `controlla-premium.mjs` diventa rosso se una settimana non è Premium, e `pacchetto.sh` non fa il pacchetto finché non è verde.
 
 ## Cosa cambia per te
 - Un comando fa una settimana intera di contenuti. Per esempio la prima settimana dei due marchi (56 pezzi) si fa in circa 20 minuti.
@@ -37,6 +38,7 @@ npm install                                   # caratteri dei marchi e AI SDK, u
 node schermate.mjs                            # pagine vere di MyCity → assets/schermate/
 NODE_USE_ENV_PROXY=1 AI_GATEWAY_API_KEY=proxy-injected node genera-foto.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json --da 2026-12-03 --a 2026-12-09 --max 40
 node rendi.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json --da 2026-12-03 --a 2026-12-09 --paralleli 3
+node controlla-premium.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json --da 2026-12-03 --a 2026-12-09   # verde o rosso
 node rendi.mjs ... --prova                    # 3 fotogrammi per voce, per guardare l'impaginazione in pochi secondi
 python3 provino.py provino.jpg output/mycity/*/*/prova-1.jpg --col 6   # tutte le prove in un'immagine
 ```
@@ -60,7 +62,8 @@ primo commento, adesivo da mettere a mano, cose da confermare).
 | `genera-voce.mjs` | voce narrante in italiano (ElevenLabs v3) per i reel con `voce` nelle scene: una frase per scena in `voci/<reel>/`; col credito gratuito 5 frasi al minuto, quindi una ogni 13 secondi |
 | `genera-musica.mjs` | musica vera e originale (ElevenLabs Music) in `musica-vera/<umore>.mp3`: un brano da 75 s (circa 0,19 $) serve molti reel, ognuno ne prende un tratto |
 | `genera-video.mjs` | video veri: ogni foto di un reel eroe diventa una clip da 5 s col movimento di `video_ai`, scomposta in fotogrammi in `video-ai/<id>/`; Vercel li fa partire solo con almeno 10 $ caricati |
-| `pacchetto.sh` | il pacchetto leggero da pubblicare (1080×1920, H.264 CRF 24, slide in JPEG) in `output/pacchetto/` |
+| `controlla-premium.mjs` | il controllo dello standard Premium: dato calendario, date e uscite, diventa rosso se mancano foto, reel eroe con voce, storie, file, volume giusto, etichetta AI o collaudo; c'è anche un segnaposto rimasto o «AI» nei testi di SDG. Prova: `node --test test/` |
+| `pacchetto.sh` | prima fa girare `controlla-premium.mjs` (se è rosso si ferma), poi il pacchetto leggero da pubblicare (1080×1920, H.264 CRF 24, slide in JPEG) in `output/pacchetto/` |
 | `galleria.mjs` | la pagina per guardare e approvare la settimana, un giorno per riga |
 | `provino.py` | affianca le immagini in un provino unico |
 

@@ -5,6 +5,12 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 DA=$1; A=$2
+# Prima del pacchetto, il controllo dello standard Premium: se è rosso il pacchetto non si fa.
+CALENDARI=${CALENDARI:-"../../consegne/social/mycity/calendario-30-giorni.json ../../consegne/social/sdg/calendario-30-giorni.json"}
+args=(); for c in $CALENDARI; do args+=(--calendario "$c"); done
+if ! node controlla-premium.mjs "${args[@]}" --da "$DA" --a "$A"; then
+  echo "Pacchetto fermo: lo standard Premium non c'è. Correggi i punti qui sopra e rilancia." >&2; exit 1
+fi
 for d in output/mycity/*/*/ output/sdg/*/*/; do
   g=$(basename "$(dirname "$d")"); [[ "$g" < "$DA" || "$g" > "$A" ]] && continue
   rel=${d#output/}; dst="output/pacchetto/$rel"; mkdir -p "$dst"
