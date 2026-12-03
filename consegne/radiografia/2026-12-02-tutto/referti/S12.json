@@ -1,9 +1,14 @@
 {
   "sessione": "S12",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:52",
+  "aggiornato": "2026-12-03 19:01",
   "finita": false,
   "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
     {
       "id": "L02",
       "esito": "fatto",
@@ -27,6 +32,26 @@
   ],
   "copertura": {
     "file_letti_interi": [
+      "app/api/ai/answer-qa/route.ts",
+      "app/api/ai/barcode-lookup/route.ts",
+      "app/api/ai/catalog-apply-bulk/route.ts",
+      "app/api/ai/catalog-apply/route.ts",
+      "app/api/ai/catalog-batch/apply/route.ts",
+      "app/api/ai/catalog-batch/cancel/route.ts",
+      "app/api/ai/catalog-batch/start/route.ts",
+      "app/api/ai/catalog-batch/status/route.ts",
+      "app/api/ai/catalog-chat/route.ts",
+      "app/api/ai/copilot/route.ts",
+      "app/api/ai/catalog-create/route.ts",
+      ".claude/settings.json",
+      ".eslintrc.json",
+      ".gitignore",
+      ".npmrc",
+      ".nvmrc",
+      ".storybook/main.ts",
+      ".storybook/preview.ts",
+      "lib/ai/client.ts",
+      "lib/ai/regole-copilot.ts",
       "app/api/vision/extract-product/route.ts",
       "app/api/vision/extract-products/route.ts",
       "app/api/vision/photo-order/route.ts",
@@ -43,7 +68,6 @@
       "lib/admin/esporta-csv.ts",
       "lib/admin/esporta-utenti.ts",
       "lib/admin/etichette.ts",
-      "lib/ai/client.ts",
       "lib/products/visionShared.ts",
       "lib/admin/regole-approvazione.ts",
       "lib/admin/ricerca-prodotti.ts",
@@ -121,7 +145,6 @@
       "lib/ai/moderation.ts",
       "lib/ai/tetti-testo.ts",
       "lib/ai/tetti-bozza.ts",
-      "lib/ai/regole-copilot.ts",
       "lib/ai/regolaCopilot.ts",
       "lib/ai/schedaSicura.ts",
       "lib/ai/statoLavoroCatalogo.ts",
@@ -144,6 +167,82 @@
       "vitest.config.ts"
     ],
     "file_letti_in_parte": [
+      {
+        "file": "app/api/ai/catalog-create-bulk/route.ts",
+        "righe": "60-256"
+      },
+      {
+        "file": "app/api/ai/description/route.ts",
+        "righe": "44-157"
+      },
+      {
+        "file": "app/api/ai/diagnose/route.ts",
+        "righe": "60-165"
+      },
+      {
+        "file": "app/api/ai/improve-product/route.ts",
+        "righe": "180-407"
+      },
+      {
+        "file": "app/api/ai/product-chat/route.ts",
+        "righe": "150-359"
+      },
+      {
+        "file": "app/api/ai/reviews-summary/route.ts",
+        "righe": "60-144"
+      },
+      {
+        "file": "app/api/ai/seo/route.ts",
+        "righe": "40-123"
+      },
+      {
+        "file": "app/api/ai/translate/route.ts",
+        "righe": "50-161"
+      },
+      {
+        "file": "app/api/ai/variants/route.ts",
+        "righe": "60-176"
+      },
+      {
+        "file": "app/api/ai/voice-product/route.ts",
+        "righe": "60-172"
+      },
+      {
+        "file": ".env.example",
+        "righe": "34-34"
+      },
+      {
+        "file": ".env.example",
+        "righe": "200-201"
+      },
+      {
+        "file": ".env.example",
+        "righe": "246-246"
+      },
+      {
+        "file": "lib/products/economics.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "app/seller/earnings/commissione.ts",
+        "righe": "100-130"
+      },
+      {
+        "file": "app/seller/products/ai-batch/page.tsx",
+        "righe": "340-400"
+      },
+      {
+        "file": "lib/funzioni-al-lancio.ts",
+        "righe": "50-141"
+      },
+      {
+        "file": "tests/unit/il-freno-sul-prezzo-si-accende-davvero.test.ts",
+        "righe": "1-117"
+      },
+      {
+        "file": "vercel.json",
+        "righe": "12-18"
+      },
       {
         "file": "lib/account/archiviazione.ts",
         "righe": "54-434"
@@ -461,18 +560,6 @@
         "righe": "1-60"
       },
       {
-        "file": "app/api/ai/catalog-batch/start/route.ts",
-        "righe": "95-300"
-      },
-      {
-        "file": "app/api/ai/catalog-batch/status/route.ts",
-        "righe": "170-230"
-      },
-      {
-        "file": "app/api/ai/catalog-batch/apply/route.ts",
-        "righe": "195-235"
-      },
-      {
         "file": "app/api/ai/description/route.ts",
         "righe": "141-157"
       },
@@ -502,6 +589,11 @@
       }
     ],
     "file_eseguiti": [
+      {
+        "file": "app/api/ai/catalog-apply/route.ts",
+        "comando": "npx vitest run sui 129 file di prova che citano le rotte AI, poi 31 mutazioni su app/api/ai/**",
+        "esito": "base verde 127 file, 764 prove. Mutazioni non viste: proprietà in catalog-apply e in catalog-batch/status (il grave), riconciliazione della spesa in catalog-batch/status, filtro e foto in catalog-apply/catalog-create (minori). Viste (rosse): 19 mutazioni su tetto, parse, catalog-chat, copilot, batch, recensioni"
+      },
       {
         "file": "tests/unit/api-vision-extract.test.ts",
         "comando": "npx vitest run (14 file sulle rotte vision)",
@@ -549,6 +641,26 @@
       }
     ],
     "non_guardato": [
+      {
+        "cosa": "L01: .env.example per intero",
+        "perche": "una regola di accesso della sessione blocca la lettura dei file .env*: viste solo le righe delle variabili AI"
+      },
+      {
+        "cosa": "L01: data di ritiro del modello veloce claude-haiku-4-5-20251001 (scritto nel codice senza variabile d'ambiente)",
+        "perche": "la documentazione del fornitore non è raggiungibile dalla rete di questa sessione"
+      },
+      {
+        "cosa": "L01: comportamento vero del fornitore su pause_turn/refusal con risposta vuota (catalog-chat e product-chat rispondono «Fatto.») e chiamate scadute a 60 s",
+        "perche": "senza una chiamata vera al fornitore (vietata) non si prova; dalla lettura del codice sono minori"
+      },
+      {
+        "cosa": "L01: suite unitaria intera (~1600 file)",
+        "perche": "prova pesante: girati i 129 file che citano le rotte AI"
+      },
+      {
+        "cosa": "L01: prompt injection, abuso e chiavi; cosa fanno gli strumenti per il negozio",
+        "perche": "perimetro S04 e S07"
+      },
       {
         "cosa": "L02: components/providers/ToastProvider.tsx, components/SupportChatButton.tsx",
         "perche": "interfaccia senza soldi né AI, con prove dedicate; fuori dalle lenti"
@@ -664,6 +776,28 @@
       "perche_umano": null,
       "verificato": true,
       "verificato_da": "qa nuovo: prova rilanciata, 5 rossi come scritto; con frasi sue passano Premium «40 post e 10 reel al mese» e Base «5 post a settimana». Confermati i buchi Premium e «a settimana», tolto il terzo (mai promesso). Grave regge, al limite basso: nessuna risposta vera dell'AD così osservata.",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-004",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "Se la rotta che applica le modifiche della chat smette di controllare di chi è il prodotto, nessuna prova se ne accorge, e lì il database non fa da rete",
+      "severita": "grave",
+      "file": "app/api/ai/catalog-apply/route.ts:65-75 · app/api/ai/catalog-apply/route.ts:164-170 · app/api/ai/catalog-batch/status/route.ts:62-71",
+      "descrizione": "catalog-apply scrive sul prodotto con getAdminSupabase(), il client di servizio, quindi le regole del database (RLS) non valgono. Due sole righe separano un negozio dal prodotto di un altro: il confronto seller_id !== user.id (riga 73) e il filtro .eq('seller_id', user.id) sulla scrittura (riga 168). Il productId arriva dal corpo della richiesta, e gli id sono pubblici (/product/<id>). Prove a mutazione nel worktree sui 129 file di prova che citano le rotte AI (127 eseguiti, 764 prove): togliendo tutte e due le righe, le 764 prove restano verdi. Il motivo: i finti database delle prove (es. tests/unit/il-freno-sul-prezzo-si-accende-davvero.test.ts:52-75) ignorano i filtri .eq, e nessuna prova manda l'id di un prodotto di un altro negozio. Nessuna prova e2e, di integrazione o SQL tocca questa rotta. Nella stessa classe c'è catalog-batch/status: togliendo «Non è un tuo job» (riga 70), un negozio legge i risultati del lavoro AI di un altro e la suite resta verde. Le rotte sorelle sono coperte: apply-bulk, cancel, catalog-chat, copilot e reviews-summary diventano rosse con la stessa mutazione.",
+      "impatto": "Oggi il codice è giusto e AI_NEGOZI_ACCESA è false (lib/funzioni-al-lancio.ts:75), quindi la rotta risponde 503. Il danno nasce il giorno in cui si accende l'interruttore: un rifacimento sposta la scrittura in una funzione comune e perde le due righe, e la CI passa verde. Da quel momento un negozio qualunque prende dall'indirizzo /product/<id> l'id della forma di grana da 20 € di un altro negozio e la toglie dalla vendita, o ne abbassa il prezzo un 30% per chiamata. Nessuna regola del database lo ferma.",
+      "fix": "Portare in tests/unit una prova col finto database che applica davvero i filtri .eq: un negozio A che chiama catalog-apply sul prodotto del negozio B deve ricevere 403/404 e non toccare nessuna riga. La stessa prova per catalog-batch/status e catalog-batch/apply con il lavoro di un altro negozio. In prospettiva, una prova unica che chiama ogni rotta di app/api/ai che usa getAdminSupabase con un id di un altro negozio.",
+      "causa_radice": "Le prove delle rotte AI sono nate per il comportamento del modello (freno del prezzo, filtro, campi dichiarativi). I loro finti database rispondono sempre col prodotto del venditore che chiama e trattano .eq come un passo vuoto: la proprietà non è mai stata un caso di prova. Su catalog-apply le guardie sono due e ridondanti, quindi togliendone una alla volta la mutazione non rompe niente, e il buco è rimasto invisibile.",
+      "prova": "cd /tmp/claude-0/s/642152247148/scratchpad/wt-L01 && node tests/s12/L01-buco-proprieta.mjs; echo EXIT=$?",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO, EXIT=1. Con le due guardie tolte da catalog-apply, le prove esistenti (129 file) danno exit=0: «Test Files 127 passed (127) · Tests 764 passed (764)», nessuna se ne accorge. La prova nuova tests/s12/L01-catalog-apply-proprieta.test.ts invece dà exit=1. Con «Non è un tuo job» tolto da catalog-batch/status le prove esistenti danno ancora 764 passed. Lo script rimette i file com'erano.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
