@@ -1,5 +1,5 @@
 {
-  "regista": "session_015BmpnVdkyKx7Mnm8H5x47H",
+  "regista": "session_015BmpnVbGtzW4tuu7h8Wf56",
   "regista_onda_2_terza": "session_01R8112LSTZ2vYww6Joo2B4H",
   "regista_onda_1": "session_01R8112LAjG5haaZNvdizDgE",
   "regista_onda_2_seconda": "session_01R8112KfuR38fZ6EFqPi4Ve",
@@ -82,18 +82,24 @@
       "aperta": "2026-12-03 17:17"
     },
     "S10": {
-      "id": "session_015BmpnXmBWxHkX1hjiU8t2d",
+      "id": "session_015BmpnY2n7phUKQhs2BPSCa",
       "ramo": "radiografia-tutto-2026-12-02-s10",
       "onda": 3,
-      "partenza": "1ea01085aafdfd7352442881125b008f8a513154",
-      "aperta": "2026-12-03 17:17"
+      "partenza": "4d87290d9bcd9a2c06d004073b2eb645e19492ba",
+      "aperta": "2026-12-03 18:19",
+      "id_prima": "session_015BmpnXmBWxHkX1hjiU8t2d",
+      "partenza_prima": "1ea01085aafdfd7352442881125b008f8a513154",
+      "ripresa": "onda 4 (strada B, 3/12 18:20): seconda apertura dalla punta del ramo"
     },
     "S10b": {
-      "id": "session_015BmpnUvaV6pS624P9zx3Ys",
+      "id": "session_015BmpnZEJCp2DWrUpV1SEeA",
       "ramo": "radiografia-tutto-2026-12-02-s10b",
       "onda": 3,
-      "partenza": "1ea01085aafdfd7352442881125b008f8a513154",
-      "aperta": "2026-12-03 17:17"
+      "partenza": "bbd0a871777fd1b0d98277510aec62dd344b379b",
+      "aperta": "2026-12-03 18:19",
+      "id_prima": "session_015BmpnUvaV6pS624P9zx3Ys",
+      "partenza_prima": "1ea01085aafdfd7352442881125b008f8a513154",
+      "ripresa": "onda 4 (strada B, 3/12 18:20): seconda apertura dalla punta del ramo"
     },
     "S10c": {
       "id": "session_015BmpnXRFTBGuNrGKhYHWRp",
@@ -108,6 +114,28 @@
       "onda": 3,
       "partenza": "1ea01085aafdfd7352442881125b008f8a513154",
       "aperta": "2026-12-03 17:17"
+    },
+    "S12": {
+      "id": "session_015BmpnXo66vSBWZfEqV5qnG",
+      "ramo": "radiografia-tutto-2026-12-02-s12",
+      "onda": 4,
+      "partenza": "93682113b62a94eea9c4e29ab4c3a1ea2a869d8f",
+      "aperta": "2026-12-03 18:19"
+    },
+    "S12b": {
+      "id": "session_015BmpnWhXxkCiQWjgAvFsLE",
+      "ramo": "radiografia-tutto-2026-12-02-s12b",
+      "onda": 4,
+      "partenza": "93682113b62a94eea9c4e29ab4c3a1ea2a869d8f",
+      "aperta": "2026-12-03 18:19"
+    },
+    "S12c": {
+      "id": "session_015BmpnYQijKiCG3xPgBwe6p",
+      "ramo": "radiografia-tutto-2026-12-02-s12c",
+      "onda": 4,
+      "partenza": "93682113b62a94eea9c4e29ab4c3a1ea2a869d8f",
+      "aperta": "2026-12-03 18:19"
     }
-  }
+  },
+  "regista_quarta": "session_015BmpnVdkyKx7Mnm8H5x47H"
 }
