@@ -2,12 +2,16 @@
 tipo: quaderno-di-bordo
 data: 2026-12-02 15:05
 fonte: AD digitale, su «chiudi i gravi del sito» di Nicola (2026-12-02 ~14:50)
-stato: ONDATA 3 finita; #411 unita e chiusa; foto in mycity#415; 4 rami aspettano Nicola (2026-12-03 02:50)
+stato: 3 ondate fatte; #405 #411 #415 unite e chiuse; 4 rami e 2 migrazioni aspettano Nicola (2026-12-03 03:00)
 ---
 
 # Riparazione dei gravi del sito — 2/12/2026
 
-## Stato adesso (2026-12-03 02:50)
+## Stato adesso (2026-12-03 03:00)
+- 02:59 mycity#415 unita (1a535c1): voce delle foto dei resi chiusa nel registro (`chiusure-415/`), prova verde su main.
+  Prima è entrata la #410 con `999zm`: per le recensioni il primo numero libero è `999zn`. Rilascio dopo CI spento:
+  Vercel pubblica a ogni unione.
+
 - Ondata 3 (`wf_5a66b57d-5c9`) finita: regge solo foto dei resi (`ab9d099`, chiude la grave «foto dei resi nel secchio
   pubblico» dopo l'unione). Non reggono: recensioni nascoste (`10ea201`, residuo minore: la pagella del negozio conta
   le nascoste → consiglio «unisci») · voto senza Google (`0fd5f3a`, scarta gli alberghi e fa cadere la bozza intera

@@ -112,7 +112,7 @@
     "gravi": 687,
     "minori": 2925,
     "agenti": null,
-    "aggiornato": "2026-12-03 02:41"
+    "aggiornato": "2026-12-03 02:59"
   },
   "confronto_precedente": {
     "data": "2026-11-06",
@@ -107004,13 +107004,16 @@
       "file": "lib/storage/foto-del-reso.ts:37 (secchioDelleFotoDelReso) · lib/storage/regole-secchi.ts (manca la riga 'returns') · scripts/backup-db.sh:413",
       "descrizione": "Prova della squadra: Il passaggio richiede la migrazione 500 applicata (DB, rosso), poi la riga 'returns' in regole-secchi e 'returns' in SECCHI_CON_FILE_PERSONALI e SECCHI_SVUOTATI_DALL_APP: tutto fuori territorio. Il guardiano in onda3-r04-002 riga 241 lo impone già.",
       "fonte": "marketplace",
-      "stato": "aperto",
+      "stato": "riparato",
       "trovato_il": "2026-12-02 16:35",
       "trovato_da": "ondata snella del 2/12 (workflow wf_f88b0a14-a8e), riparazione dei gravi del sito",
       "nato_dal_lotto": false,
       "pacchetto_ondata": "app/orders/[id]/return/page.tsx",
       "verificato": false,
-      "riparazione_02_12": "2026-12-03 03:05 ondata 3: riparato (ab9d099): il secchio «returns» (migrazione 500, già in produzione) ha la sua riga in regole-secchi, entra in SECCHI_CON_FILE_PERSONALI e SECCHI_SVUOTATI_DALL_APP e nel backup; la scheda del reso apre le foto nuove con un link a scadenza. Le foto vecchie restano in products: spostarle è un lavoro sui dati, da proporre a Nicola. Chiusura dopo l'unione di Nicola."
+      "riparazione_02_12": "2026-12-03 03:05 ondata 3: riparato (ab9d099): il secchio «returns» (migrazione 500, già in produzione) ha la sua riga in regole-secchi, entra in SECCHI_CON_FILE_PERSONALI e SECCHI_SVUOTATI_DALL_APP e nel backup; la scheda del reso apre le foto nuove con un link a scadenza. Le foto vecchie restano in products: spostarle è un lavoro sui dati, da proporre a Nicola. Chiusura dopo l'unione di Nicola.",
+      "chiuso_il": "2026-12-03 02:59",
+      "chiuso_da": "PR #415 · 1a535c1",
+      "nota_riparazione": "le foto nuove dei resi vanno nel secchio privato returns (migrazione 500, già in produzione), entrano nella cancellazione dell account e nel backup; le vecchie restano in products, spostarle è un lavoro sui dati da proporre a Nicola. Unita con mycity#415 (1a535c1) — prova: npx vitest run tests/unit/onda3-le-foto-dei-resi-nel-magazzino-chiuso-davvero.test.ts — mutazione: collaudo qa lente A, workflow wf_5a66b57d-5c9 (2026-12-03): difetto rimesso nel codice, la prova cade; con la correzione torna verde"
     },
     {
       "dimensione": "rls-database",
