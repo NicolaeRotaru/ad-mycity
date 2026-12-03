@@ -1,7 +1,7 @@
 {
   "sessione": "S12c",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 19:55",
+  "aggiornato": "2026-12-03 19:50",
   "finita": false,
   "lotti": [
     {
@@ -529,12 +529,30 @@
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 0,
-    "permesso_regista": null,
-    "usd": null,
+    "agenti": 9,
+    "permesso_regista": "regista quinta 19:49: budget 48 $ e 6 verificatori in più",
+    "usd": 32.2,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 52,
+      "input": 109,
+      "scritti_cache": 196291,
+      "letti_cache": 10244475,
+      "uscita": 51839,
+      "entrata_totale": 10440875
+    },
+    "token_subagenti": {
+      "agenti": 6,
+      "agenti_misurati": 6,
+      "turni": 387,
+      "input": 776,
+      "scritti_cache": 2807782,
+      "letti_cache": 44671736,
+      "uscita": 259189,
+      "entrata_totale": 47480294
+    },
+    "nota": "PROVVISORIO, referto non finito: usd = 32,20 $ letto dalla regista alle 19:47 (get_session da qui non lo mostra). Alle 19:49 la regista ha alzato il budget a 48 $ per sei verificatori, uno per ogni grave di L01: tre sono in corso."
   }
 }
