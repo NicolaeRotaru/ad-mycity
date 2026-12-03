@@ -1,0 +1,307 @@
+{
+  "aggiornato": "2026-12-03 20:30",
+  "cartella": "consegne/radiografia/2026-12-02-tutto",
+  "commit_ad": "566f3cb0f08141ffc82a2fba989a550c8f85c4d1",
+  "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "main_sito": "7560b763c336667a790fa53571fc96e4689ce4ea",
+  "conti": "verde",
+  "rossi_conti": [],
+  "conti_dettaglio": "referti 18 di 18 · difetti trovati 62 (bloccanti 0, gravi 54, minori 8) · scartati dai verificatori 37 · nel grezzo 62 · fuori dal grezzo 0",
+  "copertura_dopo": "in attesa: 271 file di codice su 1535 non li ha coperti nessuno (vedi buchi)",
+  "riservatezza": [
+    {
+      "dove": "da-ricontrollare.txt",
+      "campo": "riga 7, la voce del registro sulle foto dei resi",
+      "cosa": "una voce che S01 segna come falla è scritta in chiaro, con file e righe, senza la forma riservata (la voce r319, alla riga 12, invece ce l'ha)",
+      "giudizio": "da riservare. La stessa riga però è pubblica dal 26/11 in almeno dieci file del deposito (consegne/riparazioni/…), e in registro-compatto.txt e prepasso.json di questa cartella. Il main del sito la ripara (#415, 1a535c1, le foto nel deposito privato). Riscriverla anche nella storia lo decide Nicola, come R319."
+    },
+    {
+      "dove": "referti/S01.json",
+      "campo": "ricontrolli[8].nota, la voce pubblica del buono regalo (falla false)",
+      "cosa": "il come di una voce pubblica: nomina la catena delle funzioni del database e il segnale che lascia passare la guardia dei profili",
+      "giudizio": "segno debole: qui la guardia blocca, non si scavalca. Riservato per prudenza: basta ridurre la nota a titolo ed esito."
+    },
+    {
+      "dove": "referti/S06b.json",
+      "campo": "difetti S06b-002, descrizione",
+      "cosa": "segno debole: nomina una rotta dell'amministratore che cancella senza controllo",
+      "giudizio": "non riservare: è un difetto di logica che colpisce il cliente stesso, e la rotta la usa solo l'amministratore"
+    },
+    {
+      "dove": "referti/S04.json",
+      "campo": "scartati, S04-008, perche",
+      "cosa": "segno debole: dice quale regola del database smentisce il difetto",
+      "giudizio": "non riservare: niente rotta né tabella, e il difetto è smentito"
+    },
+    {
+      "dove": "referti/S04.json",
+      "campo": "copertura.non_guardato[20] e [31]",
+      "cosa": "segno debole: il file della falla S12b-001 dentro un elenco di cinque file, e la rete interna non guardata",
+      "giudizio": "non riservare: scritto prima della falla, e senza legame a un difetto"
+    },
+    {
+      "dove": "tutti i file pubblici della cartella (grezzo, referti, trovati, diario, REGIA, PASSAGGIO, da-ricontrollare, gravi-sul-main, stato-sessioni)",
+      "campo": "S12b-001",
+      "cosa": "nessun segno: zero sequenze di otto parole in comune coi dettagli, nessuna rotta, funzione o indirizzo della falla fuori dagli elenchi di copertura",
+      "giudizio": "pulito"
+    },
+    {
+      "dove": "grezzo.json e referti",
+      "campo": "le 15 voci riservate (S04-001…007, S04b-001…002, S05-002…006, S12b-001) e le due voci falla di S01",
+      "cosa": "nessun segno: solo i campi ammessi, gli id compaiono altrove solo in elenchi senza contenuto",
+      "giudizio": "pulito per la forma; i dettagli di S01, S04, S04b e S05 da qui non si leggono (vedi non_verificato)"
+    }
+  ],
+  "sorpresa": [
+    {
+      "id": "S10-009",
+      "comando": "bash <scratchpad CF>/cf-p7/run.sh wt-base",
+      "esito": "rossa come scritto (anche main)",
+      "uscita": "render vitest/jsdom della pagina vera app/seller/earnings/page.tsx con due ordini COD consegnati: «cassa torna e viene controllata» 1 volta, «lunedì» 4 volte; rosso; non è il browser a 390×844 della voce"
+    },
+    {
+      "id": "S09-002",
+      "comando": "bash <scratchpad CF>/cf-p7/run.sh wt-base",
+      "esito": "rossa come scritto (anche main)",
+      "uscita": "comunicaEsito vera: {ok:true, segnalanteEmail:inviata, segnalanteNotifica:inviata, venditore:non_previsto}, nessuna notifica all'autore"
+    },
+    {
+      "id": "S06b-003",
+      "comando": "bash <scratchpad CF>/cf-p7/run.sh wt-base",
+      "esito": "rossa come scritto (anche main)",
+      "uscita": "deriveQualityMarks: «Gutturnio DOC»→[DOC], «(non DOP)»→[DOP], «alternativa al Parmigiano Reggiano DOP»→[DOP], 3 su 3"
+    }
+  ],
+  "togli": [
+    {
+      "id": "S10b-001",
+      "uguale_a": "S10-007",
+      "perche": "stessa frase «Nessun canone finché non incassi» di fraseCanone/CANONE_NEGOZI (commissione.ts:111-128), stesse pagine (Termini, Come funziona, /sell, home), stessa correzione; S10-007 è la più larga"
+    },
+    {
+      "id": "S07-004",
+      "uguale_a": "S06b-003",
+      "perche": "stessa funzione deriveQualityMarks (qualityMarks.ts:83-90), stesse righe della scheda (page.tsx:645 e 1050), stessa correzione (la denominazione solo da un dato del negoziante). Da S07-004 vale la pena portare nell'altra voce il rischio di sanzione per il negozio"
+    }
+  ],
+  "simili_tenuti": [
+    {
+      "a": "S12b-001",
+      "b": "le voci riservate minori di S04",
+      "perche": "S12b la segnala come possibile doppione, ma i dettagli delle falle di S04 da qui non si leggono: nel dubbio restano tutte e due"
+    }
+  ],
+  "decisioni": [
+    {
+      "cosa": "S02-001 (ritiro pagato in contanti e poi rimborsato) resta pubblico, come la voce gemella del registro sul rimborso dopo il bonifico del lunedì",
+      "perche": "è un buco di contabilità nelle strade normali del rimborso, non un accesso scavalcato. L'abuso possibile (un negozio d'accordo con un finto cliente) passa dal bonifico che fa Nicola a mano, dove si può fermare. La gemella è già pubblica nel registro. Il testo sta sui rami pubblici dal 2/12: riservarlo adesso non lo toglierebbe. Finché non è riparato, prima di un bonifico di rimborso su un ritiro pagato al banco conviene chiedere al negozio di restituire la sua parte."
+    }
+  ],
+  "verifiche": [],
+  "verifiche_nota": "Nessuna verifica rimasta. In S01 non ci sono chiusure (nessun non_piu_vero): 7 cambiato, 4 non_verificabile, 2 ancora_vero. Le 4 non_verificabile non sono chiusure ma voci aperte che si decidono solo guardando la produzione (vedi buchi). I 62 difetti del grezzo hanno tutti verificato true, compresi gli 8 gravi dell'onda 3 rifatti da S10 secondo e S10b secondo.",
+  "sul_main": [
+    {
+      "id": "S12-003",
+      "esito": "ancora vero",
+      "prova": "cd <scratchpad CF>/wt-main && cp <scratchpad CF>/cf-p5/zz-cf-S12-003.test.ts tests/unit/ && npx vitest run tests/unit/zz-cf-S12-003.test.ts → 4 rossi su base e main (rilanciata anche dal CF): scheda.ts senza commit dopo la base; #414 cambia attivita.ts ma non il filtro"
+    },
+    {
+      "id": "S08-002",
+      "esito": "ancora vero",
+      "prova": "cd <scratchpad CF>/wt-main && cp <scratchpad CF>/cf-p3/zz-cf-S08-002.test.ts tests/unit/ && npx vitest run tests/unit/zz-cf-S08-002.test.ts → base e main uguali: 200 ok, accesso chiuso, ordine carta PAID ancora ACCEPTED"
+    },
+    {
+      "id": "S08-003",
+      "esito": "ancora vero",
+      "prova": "cd <scratchpad CF>/wt-main && cp <scratchpad CF>/cf-p3/zz-cf-S08-003.test.ts tests/unit/ && npx vitest run tests/unit/zz-cf-S08-003.test.ts → base e main uguali: 200 alerts 0 «No anomalies detected» con un ordine carta annullato PAID non rimborsato"
+    },
+    {
+      "id": "S12-002",
+      "esito": "ancora vero",
+      "prova": "cd <scratchpad CF>/wt-main && cp <scratchpad CF>/cf-p4/zz-cf-S12-002.test.ts tests/unit/ && npx vitest run tests/unit/zz-cf-S12-002.test.ts → base e main: {canone:60000, primoMese:30000} invece di {20000, 10000} col flusso vero; abbonamento-contanti.ts:131 invariato (#410-#417 aggiungono 2 righe)"
+    },
+    {
+      "id": "S10-001",
+      "esito": "ancora vero",
+      "prova": "cd <scratchpad CF>/wt-main && cp <scratchpad CF>/cf-p4/zz-cf-S10-001.test.tsx tests/unit/ && npx vitest run tests/unit/zz-cf-S10-001.test.tsx → base 3 rossi su 3; main: disdetta e 30 giorni di preavviso ancora assenti dal testo reso (il 10% ora c'è: è il punto di S10b-014); aggancio adattato alle nuove props venditore/consigliata"
+    },
+    {
+      "id": "S10-002",
+      "esito": "ancora vero",
+      "prova": "cd <scratchpad CF>/wt-main && cp <scratchpad CF>/cf-p5/zz-cf-S10-002.test.ts tests/unit/ && npx vitest run tests/unit/zz-cf-S10-002.test.ts → statoRiquadro(null,false) = 'nascosta' su base e main; #410 rinomina segnaSoloMyCity in segnaSuMyCity ma l'approvazione da /sell non scrive il segno"
+    },
+    {
+      "id": "S10-003",
+      "esito": "già riparato dopo la base",
+      "prova": "cd <scratchpad CF>/wt-main && cp <scratchpad CF>/cf-p4/zz-cf-S10-003.test.tsx tests/unit/ && npx vitest run tests/unit/zz-cf-S10-003.test.tsx → base 1 rosso, main 1 verde (rilanciata anche dal CF), stessa prova senza adattamenti: e86d72f (#416), (demo)/abbonamento/page.tsx righe 93-97, il riquadro dei contanti ora esce solo con fasciaScelta e chi è senza fascia legge «Sei su MyCity gratis, senza abbonamento»"
+    },
+    {
+      "id": "S10b-014",
+      "esito": "ancora vero",
+      "prova": "stessa prova di S10-001 (test «resta il 10%») + grep di FRASE_CONDIZIONI in lib/agenzia/preventivo.ts, components/seller/AbbonamentiInBreve.tsx, app/seller/abbonamento/page.tsx → main: il link ora dice «Paghi solo il 10% su quello che vendi tramite MyCity» (ConfermaAbbonamento.tsx 309 e 320, 2f72470 #410); FRASE_CONDIZIONI, AbbonamentiInBreve e /seller/abbonamento ancora senza il 10%",
+      "nota": "ancora vero in parte"
+    },
+    {
+      "id": "S03-004",
+      "esito": "ancora vero",
+      "prova": "cd <scratchpad CF>/wt-main && cp <scratchpad CF>/cf-p1/zz-cf-p1.test.ts tests/unit/ && npx vitest run tests/unit/zz-cf-p1.test.ts -t S03-004 → base e main: 3 rossi su 3 con refundOrder vero e un guasto sulla scrittura della quota; la main aggiunge registraIlDebitoDelNegozio (999zl) solo sul ramo PAID_MANUALLY, non sul caso HELD"
+    },
+    {
+      "id": "S12c-001",
+      "esito": "ancora vero",
+      "prova": "bash <scratchpad CF>/cf-p2/run.sh base A (poi B e K; lo stesso con main) → prova a mutanti: base 289 file collegati, main 291: la guardia dello storno parziale spenta (A) e lo storno del fattorino non registrato (B) restano verdi; il controllo K (>= in >) è rosso su tutte e due; nessuno dei 9 commit tocca trasferimenti.ts o le sue prove"
+    },
+    {
+      "id": "S02-001",
+      "esito": "ancora vero",
+      "prova": "cd <scratchpad CF>/wt-main && cp <scratchpad CF>/cf-p1/zz-cf-p1.test.ts tests/unit/ && npx vitest run tests/unit/zz-cf-p1.test.ts -t S02-001 → base e main: 2 rossi + 1 verde di controllo; ritiro CASH_IN_STORE rimborsato (pieno 1800, parziale 900) senza avviso «riprendi»; #411 (832c321) cambia refundOrder solo per PAID_MANUALLY; la 916 e contanti_da_recuperare non sono toccate (parte SQL non rilanciata)"
+    },
+    {
+      "id": "S06b-002",
+      "esito": "ancora vero",
+      "prova": "cd <scratchpad CF>/wt-main && cp <scratchpad CF>/cf-p6/zz-cf-S06b-002.test.ts tests/unit/ && npx vitest run tests/unit/zz-cf-S06b-002.test.ts ; bash <scratchpad CF>/cf-p6/controprova-572.sh mycity_cf_p6_main → base e main 2 rossi su 2: indirizzo dell'ordine aperto null, cancellaAccount ok:true; #415 cambia cancellazione.ts solo per il secchio dei resi; Postgres locale: process_expired_deletions restituisce la cliente con 2 ordini aperti"
+    },
+    {
+      "id": "S12c-003",
+      "esito": "ancora vero",
+      "prova": "bash <scratchpad CF>/cf-p2/run.sh base C (poi D; lo stesso con main) → prova a mutanti: fattorinoGiaStornato=false (dispute.ts:246) e la riga 436 senza la sottrazione restano verdi su base (288 file) e main (290 file); controprova K rossa su tutte e due; dispute.ts invariato sulla main"
+    },
+    {
+      "id": "S05-001",
+      "esito": "ancora vero",
+      "prova": "flock <scratchpad CF>/pesante.lock bash <scratchpad CF>/cf-p6/prova-S05-001.sh <scratchpad CF>/wt-main mycity_cf_p6_main → base e main uscita 1: prodotti/ordini negozio/ordini fattorino/quadrature 2/1/1/1 prima, 0/0/0/0 dopo; seeds e chiavi esterne invariati sulla main"
+    }
+  ],
+  "sul_main_nota": "Le prove originali stanno nei contenitori delle sessioni e da qui non si leggono: ogni prova è stata ricostruita dal testo della voce, rilanciata rossa sulla base e poi uguale sulla main. Un grave riparato sul main resta nel grezzo: non va in togli.",
+  "da_riservare": [
+    "privacy-legale|le foto dei resi restano pubbliche su internet per sempre, anche dopo che il cliente cancella l'account",
+    "rls-database|un buono regalo valido non si riesce a riscattare: il sito risponde che non hai i permessi"
+  ],
+  "buchi": [
+    "271 file di codice su 1535 non li ha coperti nessuno (copertura-dopo): 166 migrazioni, lib/agenzia 20, stories 19, components/seller 14, components/store-sections 7, lib/armonia 7, components/agenti 5, components 5, components/admin 4, components/ui 4, lib 4, gli altri 16 sparsi. L'elenco dei file non migrazioni è in buchi_file_scoperti.",
+    "S12, due lotti non fatti: L05 (22 file di lib/agenzia: il cercatore è stato fermato dai controlli di sicurezza del modello, senza esito, e un secondo giro non stava nel budget) e L08 (31 file: lib/auth, lib/cassa, lib/bg-removal, lib/csv-sicuro.ts, lib/cron-health.ts, lib/cron-cancellazioni.ts…; tolto per budget alle 19:00).",
+    "La produzione, per il divieto: database vero, variabili di Vercel, impostazioni di Supabase Auth e di GitHub, Stripe vero, il sito vero dal vivo (/api/health). Quattro voci di S01 restano aperte e si decidono solo lì: la regola «Main» su GitHub accesa o spenta, la chiave della posta su Vercel, i 7 alimenti su 9 senza allergeni, il grilletto delle email «pronto» e «consegnato» in produzione.",
+    "Le pagine piene di dati veri: vetrine dei negozi con prodotti (app/store/[id] e [slug], opengraph-image), la categoria piena, seller/servizi con un preventivo vero (S10, S10b).",
+    "Pezzi di file grandi letti solo in parte: app/api/orders/cod/route.ts righe 515-1035 e 2010-2327 (S02); la logica dei soldi nelle rotte admin delle contestazioni e dell'annullo, e il resto di app/admin/users/page.tsx (S04); app/api/cron/process-deletions/route.ts righe 520-735 e 830-1063 (S09); lib/email/templates.ts in più tratti (S09, S12b).",
+    "Il contenuto delle 21 rotte app/api/ai/* (S07): l'assistente AI dei negozi è spento al lancio, e tre difetti veri dietro quell'interruttore stanno fra gli scartati di S12b come minori: tornano gravi all'accensione.",
+    "public/sw.js nel dettaglio, il testo inglese di en.json, le barre in fondo fotografate su un telefono vero (S10c); lo storico delle automazioni GitHub del sito (S11)."
+  ],
+  "buchi_file_scoperti": [
+    "app/admin/branding/page.tsx",
+    "app/admin/pages/[slug]/page.tsx",
+    "app/store/[id]/loading.tsx",
+    "app/store/loading.tsx",
+    "components/CollectionHeader.tsx",
+    "components/NearbyStoresMapLazy.tsx",
+    "components/SkeletonCard.tsx",
+    "components/StoreAvatar.tsx",
+    "components/StoreMediaCarousel.tsx",
+    "components/admin/AdminUI.tsx",
+    "components/admin/ExternalDataPanel.tsx",
+    "components/admin/LoadError.tsx",
+    "components/admin/home/HomeSectionConfigForm.tsx",
+    "components/agenti/GoogleInDiretta.tsx",
+    "components/agenti/IconaCategoria.tsx",
+    "components/agenti/aggiungi.module.css",
+    "components/agenti/scheda.module.css",
+    "components/agenti/tocca-a-sdg.module.css",
+    "components/checkout/ScheletroCassa.tsx",
+    "components/checkout/StepCard.tsx",
+    "components/home-sections/carattere-del-titolo.ts",
+    "components/home/ExperimentExposure.tsx",
+    "components/home/HomeCtaLink.tsx",
+    "components/home/MaybeSection.tsx",
+    "components/hooks/useBottomSheetA11y.ts",
+    "components/providers/ToastProvider.tsx",
+    "components/seller/AnalisiAziendale.tsx",
+    "components/seller/BackgroundRemovalPreview.tsx",
+    "components/seller/BadgePicker.tsx",
+    "components/seller/CanaliAnalizzati.tsx",
+    "components/seller/CatalogCopilot.tsx",
+    "components/seller/CosaCeNellAnalisi.tsx",
+    "components/seller/CoverPicker.tsx",
+    "components/seller/ProductChatAssistant.tsx",
+    "components/seller/QuickAiTools.tsx",
+    "components/seller/SellerPageTitle.tsx",
+    "components/seller/lavoro-consegnato/AnalisiConsegnata.tsx",
+    "components/seller/lavoro-consegnato/PianoEditorialeConsegnato.tsx",
+    "components/seller/lavoro-consegnato/SitoConsegnato.tsx",
+    "components/seller/site/classi-fascia-banner.ts",
+    "components/store-sections/FaqSection.tsx",
+    "components/store-sections/GallerySection.tsx",
+    "components/store-sections/ScheletroNegozio.tsx",
+    "components/store-sections/SectionHeading.tsx",
+    "components/store-sections/StoreNav.tsx",
+    "components/store-sections/VideoAlClic.tsx",
+    "components/store-sections/misure-vetrina.ts",
+    "components/ui/Breadcrumb.tsx",
+    "components/ui/Card.tsx",
+    "components/ui/LoadingState.tsx",
+    "components/ui/QualityMarks.tsx",
+    "lib/agenzia/lavoro-consegnato/caffe-di-piacenza/sito.json",
+    "lib/agenzia/lavoro-consegnato/sdg/analisi.json",
+    "lib/agenzia/lavoro-consegnato/sdg/sito.json",
+    "lib/agenzia/lavoro-consegnato/sdg/social.json",
+    "lib/agenzia/pagella.ts",
+    "lib/agenzia/password-dal-link.ts",
+    "lib/agenzia/piano-completo-ad.ts",
+    "lib/agenzia/piano-del-primo-mese.ts",
+    "lib/agenzia/preventivo-corto.ts",
+    "lib/agenzia/prodotti-sdg.ts",
+    "lib/agenzia/raccogli-i-pezzi.ts",
+    "lib/agenzia/scheda-del-negozio.ts",
+    "lib/agenzia/senza-prezzo.ts",
+    "lib/agenzia/servizi-scelti.ts",
+    "lib/agenzia/sito-dell-ordine-ad.ts",
+    "lib/agenzia/sito-finito/contenuto.ts",
+    "lib/agenzia/sito-finito/disegni.ts",
+    "lib/agenzia/sito-finito/non-trovato.ts",
+    "lib/agenzia/sito-finito/standard.ts",
+    "lib/agenzia/social-standard.ts",
+    "lib/armonia/cielo.ts",
+    "lib/armonia/firma.ts",
+    "lib/armonia/forme.ts",
+    "lib/armonia/index.ts",
+    "lib/armonia/numeri.ts",
+    "lib/armonia/quadrati.ts",
+    "lib/armonia/simboli.ts",
+    "lib/bg-removal/types.ts",
+    "lib/blocca-scorrimento.ts",
+    "lib/carrello-sul-server.ts",
+    "lib/cn.ts",
+    "lib/constants.ts",
+    "lib/design/cuore-preferito.ts",
+    "lib/sicurezza/segnalazioni-csp.ts",
+    "stories/AccentPicker.stories.tsx",
+    "stories/AdessoToccaASdg.stories.tsx",
+    "stories/AnnouncementEditor.stories.tsx",
+    "stories/BadgePicker.stories.tsx",
+    "stories/Breadcrumb.stories.tsx",
+    "stories/Button.stories.tsx",
+    "stories/Card.stories.tsx",
+    "stories/CoverPicker.stories.tsx",
+    "stories/CustomizationSection.stories.tsx",
+    "stories/EmptyState.stories.tsx",
+    "stories/ErrorState.stories.tsx",
+    "stories/LoadingState.stories.tsx",
+    "stories/Modal.stories.tsx",
+    "stories/OrderStatusBadge.stories.tsx",
+    "stories/OrdiniSdg.stories.tsx",
+    "stories/SocialLinksFields.stories.tsx",
+    "stories/StoreAvatar.stories.tsx",
+    "stories/StoreHoursEditor.stories.tsx",
+    "stories/VerifiedBadge.stories.tsx",
+    "tailwind.config.ts"
+  ],
+  "buchi_migrazioni_scoperte": 166,
+  "non_verificato": [
+    "I dettagli delle falle di S01, S04, S04b e S05: le loro sessioni da qui non si raggiungono (get_event e get_session rispondono «non trovato», anche per gli eventi di S01 indicati dalla regista). La riservatezza di quelle voci è controllata solo nella forma. Ho letto solo i dettagli di S12b-001.",
+    "Il corpo della PR: non c'è ancora. Va letto prima di aprirla.",
+    "Il controllo a sorpresa è fatto su gravi pubblici: per una riservata la prova sta solo in chat.",
+    "S10-009 è stata rifatta come render della pagina vera in vitest, non col browser a 390×844 della voce.",
+    "S02-001 sulla main: rifatta la parte vitest; la parte SQL no, perché la 916 e contanti_da_recuperare sulla main non cambiano.",
+    "S10-001 sulla main: l'aggancio del componente è stato adattato alle nuove proprietà (venditore, consigliata); la sostanza della prova è la stessa."
+  ],
+  "agenti": 9,
+  "usd": 9.5
+}
