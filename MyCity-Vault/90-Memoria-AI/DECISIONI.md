@@ -2320,3 +2320,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché:** le tre unite riparano il loro difetto grave e lasciano solo difetti minori, scritti nel registro. Il voto senza Google scartava per errore gli alberghi.
 - **Cosa non è firmato:** «ok migrazioni». La migrazione delle recensioni prende il numero 999zo e non si applica. Il codice funziona anche senza.
 - **Colore:** 🔴, l'unione del sito va in produzione. La firma è la frase di Nicola qui sopra.
+
+## 2026-12-03 22:20 — Gravi del sito: unite mycity#418 e ad-mycity#1198 (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, chat «chiudi i gravi del sito», 3/12 verso le 21:55: «ripara la pr e fai il marge».
+- **La riparazione:** sulla 418 erano rossi due controlli: le prove col database, che non partivano, e il via libera per main, che dipende da loro. La causa era il server di GitHub, con la porta già occupata e troppe richieste al registro. Rilanciati solo quei controlli: verdi. Nessuna riga di codice cambiata.
+- **Cosa:** mycity#418 unita come aa6954b, con tutti i controlli verdi. ad-mycity#1198 unita come d997c86. Le migrazioni 999zl e 999zo restano da applicare: «ok migrazioni» non è arrivato.
+- **Dopo:** 6 voci gravi chiuse nel registro, con le prove rifatte sul main unito: 45 su 45.
+- **Colore:** 🔴, l'unione del sito va in produzione. La firma è la frase di Nicola qui sopra.
