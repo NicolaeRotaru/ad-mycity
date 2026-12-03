@@ -1,41 +1,26 @@
 {
- "data": "03/12/2026, 19:22:53",
+ "data": "03/12/2026, 22:01:12",
  "scheda": {
-  "gpu": "RTX 6000Ada",
-  "dph": 0.5392592592592592,
-  "luogo": "California, US"
+  "gpu": "RTX PRO 5000",
+  "dph": 0.7345185185185186,
+  "luogo": "Czechia, CZ"
  },
  "misure": {
   "avvio_s": 32,
-  "modelli_e_lavoro_s": 840
+  "modelli_e_lavoro_s": 1509
  },
  "tempi_sulla_scheda": {
-  "carica_foto": [
-   68.3
-  ],
-  "foto": [
-   69.5,
-   58.3,
-   60.9
-  ],
-  "carica_voci": [
-   2.8
-  ],
-  "frase": [
-   1.4,
-   0.1,
-   0.1,
-   0.1,
-   0.1,
-   0.1,
-   0.1,
-   0.1
-  ],
   "carica_clip": [
-   48.5
+   145.8
   ],
   "clip": [
-   469.9
+   186.7,
+   186.9,
+   186.6,
+   187,
+   186.6,
+   186.7,
+   186.8
   ]
  },
  "licenze": {
@@ -66,8 +51,8 @@
  },
  "errori": [],
  "fatti": {
-  "foto": 3,
-  "voci": 1,
-  "clip": 1
+  "foto": 0,
+  "voci": 0,
+  "clip": 7
  }
 }
