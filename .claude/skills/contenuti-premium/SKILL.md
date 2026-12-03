@@ -1,0 +1,132 @@
+---
+name: contenuti-premium
+description: >-
+  La ricetta per fare una settimana di contenuti social al livello Premium. Nicola l'ha firmato il 2/12/2026:
+  «l'impegno che hai messo adesso dovrai tenerlo come standard». Vuol dire foto realistiche, 2 reel eroe con voce
+  a settimana, storie con la foto, collaudo indipendente e una pagina per approvare. Aprila quando si parla di
+  «contenuti premium», «settimana di contenuti», «reel virali», «i social di MyCity», «i social di SDG», «la
+  prossima settimana dei social», «contenuti di un cliente Premium», «fai video che diventano virali». Dentro ci
+  sono comandi in ordine, costi per pezzo, tempi, trappole già pagate e quando fermarsi. Spesa e pubblicazione sono
+  rosse. NON è la procedura per un cliente qualsiasi: quella è `contenuti-cliente`, che rimanda qui per il Premium.
+  NON pubblica niente e NON spende senza la firma di Nicola.
+---
+
+# Contenuti Premium: una settimana, dal calendario alla pagina da approvare
+
+## In parole semplici
+Questa è la ricetta che il 2/12/2026 ha fatto le prime due settimane dei social di MyCity e di SDG.
+Nicola l'ha firmata come standard del Premium. Chi la segue non deve rileggere la storia: qui ci sono i comandi in ordine, i costi, i tempi e gli errori già pagati.
+Esempio: la prima settimana dei due marchi conta 56 pezzi, cioè 14 del feed e 42 storie. Le 65 foto sono costate circa 1,60 $ in tutto. Il montaggio dei 56 pezzi ha preso circa 20 minuti.
+Alla fine un programma dice sì o no: `controlla-premium.mjs` diventa rosso se lo standard non c'è, e senza il verde il pacchetto non si fa.
+
+## Cosa cambia per te
+Ogni settimana nuova si fa con gli stessi passi, senza spiegarli di nuovo. Il livello non dipende più dalla memoria della sessione: lo misura un programma.
+
+## Cosa devi fare
+Niente per avviarla. Le firme tue restano due: la spesa oltre il credito gratuito e il via alla pubblicazione.
+
+## Cosa non ho verificato
+La ricetta l'ho scritta sui file del 2/12 e sul racconto della sessione che l'ha fatta. Non l'ho rifatta da capo: costerebbe credito, e ne restano 0,14 $.
+Dei tempi, il 2/12 ne sono stati misurati solo due. Il montaggio: 56 pezzi su 56 in circa 20 minuti. Le voci: una frase ogni 13 secondi. Gli altri passi nella tabella dicono «non misurato»: si misurano alla prossima settimana.
+
+---
+
+## Dettagli tecnici
+
+### Lo standard, in numeri (lo controlla `controlla-premium.mjs`)
+Per ogni marchio e ogni settimana:
+- **ogni giorno** un pezzo del feed (reel, carosello o post) e **almeno 2 storie** (il calendario ne ha 3);
+- **almeno metà dei pezzi con foto realistica o video** (foto vere del cliente se ci sono, altrimenti AI con la scritta «Foto creata con l'AI»);
+- **2 reel eroe** con voce narrante: gancio sotto 1,5 s, sottotitoli parola per parola, musica vera, finale che torna all'inizio;
+- **reel fra 9 e 30 s**, con copertina, audio a **−14 LUFS**;
+- **etichetta AI** chiesta in `testi.md` quando il pezzo usa foto, video o voce AI;
+- **zero segnaposti** (`[DA VALIDARE]`, `{{`) nei testi a schermo;
+- **un collaudo indipendente** della settimana, scritto in un file (vedi il passo 7).
+Le regole d'onestà stanno più sotto. Quanto Premium prendono Base e Business lo decide Nicola: finché non lo dice, non si promette.
+
+### Prima di cominciare (5 minuti)
+1. Leggi `creativi/studio-social/LEGGIMI.md` (i file del motore) e `consegne/social/BRIEF-SOCIAL.md` (il contratto JSON delle voci del calendario).
+2. Controlla il credito: `get_ai_gateway_usage` (strumento Vercel) o la pagina del gateway. **Se la settimana costa più del credito rimasto, fermati e chiedi** (vedi «Quando fermarsi»).
+3. Lavora su un ramo tuo. Nei contenitori cloud: `export NODE_USE_ENV_PROXY=1 PLAYWRIGHT_PATH=/opt/node22/lib/node_modules/playwright`, poi `cd creativi/studio-social && npm install` (una volta).
+
+### Il processo (l'ordine che ha funzionato il 2/12)
+| # | Passo | Chi | Comando o consegna | Tempo (misurato solo dove c'è un numero) |
+|---|---|---|---|---|
+| 1 | **Brief** | AD | `consegne/social/BRIEF-SOCIAL.md`: marchio, pilastri, regole, contratto JSON | non misurato |
+| 2 | **Ricerca e calendario, in parallelo** | `intelligence` + `content-social` | ricerca locale (`ricerca-piacenza-organico.md`) e calendario `consegne/social/<marchio>/calendario-30-giorni.json`, reel eroe dentro (`reel-virali.json`) | non misurato |
+| 3 | **Prova d'impaginazione** | AD | `node rendi.mjs --calendario <cal> --da <D> --a <A> --prova` poi `python3 provino.py provino.jpg output/<marchio>/*/*/prova-1.jpg --col 6` | pochi secondi a voce (LEGGIMI) |
+| 4 | **Foto** | AD | `AI_GATEWAY_API_KEY=proxy-injected node genera-foto.mjs --calendario <cal> --da <D> --a <A> --max 40` | non misurato |
+| 5 | **Voci dei reel eroe** | AD | `node genera-voce.mjs --calendario <cal> --da <D> --a <A>` → `voci/<id>/durate.json` | una frase ogni 13 s (limite 5 al minuto) |
+| 6 | **Musica** (solo se manca l'umore) | AD | `node genera-musica.mjs <umore> "descrizione in inglese"` → `musica-vera/<umore>.mp3`; un brano da 75 s serve molti reel | non misurato |
+| 7 | **Montaggio** | AD | `node rendi.mjs --calendario <cal> --da <D> --a <A> --paralleli 3` | 56 pezzi in ~20 min |
+| 8 | **Collaudo indipendente** | `qa-designer` con la lente del `direttore-creativo` | provini con `bash revisione.sh <marchio> <D> <A>`; referto in `consegne/social/collaudo-settimana-N.md` col frontmatter `tipo: collaudo`, `da:`, `a:`, `marchi:`, `esito:` | non misurato |
+| 9 | **Correzioni** | AD | nei testi del calendario e, se serve, nel motore; poi rimonta solo i pezzi toccati (`--id <id>`); a lavoro fatto l'esito del collaudo diventa «corretto» | variabile |
+| 10 | **Reel eroe** | `direttore-creativo` | giudica i ganci e uccide il debole prima delle voci, non dopo | non misurato |
+| 11 | **Pacchetto** | AD | `bash pacchetto.sh <D> <A>` → `output/pacchetto/`. **Fa girare `controlla-premium.mjs` e si ferma se è rosso** | il controllo: ~1 s a pezzo |
+| 12 | **Galleria** | AD | `node galleria.mjs --da <D> --a <A>` e pubblicazione Artifact a lotti: **≤ 64 MB a pubblicazione, ≤ 256 MB a versione** | non misurato |
+| 13 | **Card, memoria, PR** | AD | card in `AZIONI-IN-ATTESA.md` (via alla settimana, profili, spese), riga in `DECISIONI.md`, voce in `LAVORO-APERTO.md`, PR | non misurato |
+
+Il controllo da solo, quando vuoi: `node controlla-premium.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json --calendario ../../consegne/social/sdg/calendario-30-giorni.json --da <D> --a <A>` (esce 0 verde, 1 rosso; `--json` per il referto). La sua prova: `node --test creativi/studio-social/test/`.
+
+### I costi (AI Gateway di Vercel, misurati il 2/12)
+| Cosa | Modello | Costo |
+|---|---|---|
+| foto verticale normale | `bfl/flux-2-klein-9b` | ~0,017 $ |
+| prima foto dei reel e copertine dei caroselli | `bfl/flux-2-pro` | ~0,045 $ |
+| voce italiana | `elevenlabs/eleven-v3` | pochi centesimi a reel; limite 5 frasi al minuto |
+| musica 75 s | `elevenlabs/music-v2.5` con `musicLengthMs` | ~0,19 $ |
+| **settimana dei due marchi, solo foto** (65 foto) | | **~1,60 $** |
+| **due settimane complete** (191 foto + 3 brani + 8 voci) | | **~4,86 $** |
+- Col credito gratuito (5 $) funzionano solo: `bfl/flux-2-klein-9b`, `bfl/flux-2-pro`, `microsoft/mai-image-2.7-flash`, `recraft/recraft-v4.1-flash`. Seedream, FLUX 3, GPT Image e Muse rispondono «free tier».
+- **FLUX vuole `providerOptions.blackForestLabs.{width,height}`** per la piena risoluzione: senza, esce piccola.
+- **Il video AI parte solo con almeno 10 $ caricati** (provati tutti e 7 i modelli). Senza, la strada è gratuita e a mano: `consegne/social/kit-video/` (Google Flow 50 crediti al giorno, Dreamina, Kling, TikTok AI Alive), oppure Kaggle (T4 gratis) + ComfyUI + Wan 2.2 TI2V-5B, che prova la sessione locale «Generatore clip video MyCity» sul PC di Nicola. Le clip pronte vanno in `video-ai/<id>/f0001.jpg…` e il motore le preferisce alla foto.
+- Lo strumento MCP di Vercel per le immagini risponde 401: si usa `genera-foto.mjs`.
+- Nei contenitori serve `NODE_USE_ENV_PROXY=1`, se no le chiamate non escono.
+
+### Le trappole già pagate (che non tornino)
+Tutte corrette nel motore il 2/12. Se ne rivedi una, è una regressione: correggila e aggiungi la prova.
+- nomi interni SVG uguali fra le scene → il cielo diventava nero (ogni scena ha i suoi id);
+- `-shortest` di ffmpeg chiudeva il video prima del tempo (EPIPE) → `apad` e `-t`;
+- `adatta()` misurava male la larghezza del testo;
+- virgolette dentro `style` rompevano l'HTML;
+- il quiz stampava la risposta a schermo;
+- le liste «2. Testo» si spezzavano;
+- le schermate a pagina intera mettevano la barra del sito a metà pagina;
+- il telefono mostrava il profilo di sistema di SDG come se fosse un negozio;
+- «Ore 22» in una storia faceva comparire l'orologio delle fasce di consegna;
+- il calendario disegnato era il dicembre 2027 (Natale di sabato) → si controlla l'anno;
+- le sfocature erano lente → gradienti;
+- le grafiche di SDG coprivano quasi tutte le foto;
+- la parola accesa dei sottotitoli si mangiava lo spazio;
+- **(3/12) le storie senza foto loro prendono la foto del feed del giorno, ma `testi.md` diceva «etichetta AI: non serve»**: 133 storie su 180. Corretto in `rendi.mjs`; il controllo lo ferma.
+
+### Le regole delle piattaforme
+- Instagram premia gli **invii in DM** e il **tempo di visione**; penalizza filigrane e contenuti non originali (aggiornamento del 30/4/2026). Il reel senza musica (`reel-senza-musica.mp4`) serve per mettere un audio di tendenza dall'app.
+- **3-5 hashtag**, non di più.
+- TikTok: la scheda «Nelle vicinanze» c'è in Italia: il luogo (Piacenza) va messo.
+- **Etichetta AI** accesa su ogni pezzo con foto, video o voce AI («Info AI» / «Contenuto generato dall'AI»).
+
+### L'onestà (non si tratta)
+- **Pane Quotidiano è l'unico negozio nominabile.** Altri nomi solo quando sono confermati in `MyCity-Vault/90-Memoria-AI/auto-coscienza/registro-realta.json`.
+- Niente prezzi di prodotti e niente carta. I prezzi del servizio (consegna 3 €, abbonamenti SDG) si leggono da `registro-fatti.json`, mai a memoria.
+- Per SDG si dice «la tua attività» e **mai «AI»** (il controllo lo ferma).
+- Persone solo di spalle o lontane, nessun volto riconoscibile.
+- Su ogni foto AI la scritta «Foto creata con l'AI» (la mette il motore).
+- Prima di consegnare: `CHECKLIST-BRAND.md` e `ONESTA-RULES.md` (nella radice del deposito).
+
+### Quando fermarsi e chiedere
+- 🔴 **Spesa**: oltre il credito gratuito rimasto, o una ricarica, si accoda una card con l'importo e si aspetta la firma. Il preventivo si fa coi costi qui sopra (una settimana dei due marchi: ~1,60 $ di foto, ~2,40 $ con voci e musica).
+- 🔴 **Pubblicazione**: mai. Esce solo quello che Nicola approva. Le pagine Artifact sono private.
+- 🟡 **Calendario con un fatto che manca** (un orario, cosa include un abbonamento): si scrive nel `da_confermare` della voce e nella card, non si inventa.
+- Un fatto che cambia (prezzi, date) si registra con `node cervello/coerenza-fatti.mjs registra …` e si riscrivono i calendari nello stesso lavoro.
+- Lavoro snello: al massimo 3 subagenti (ricerca, calendario, collaudo). Le foto, le voci e il montaggio li fa l'AD coi comandi.
+
+### Come si consegna
+1. `bash pacchetto.sh <D> <A>` verde (cioè `controlla-premium.mjs` verde).
+2. Una pagina sola per guardare e approvare (galleria), il link nel messaggio.
+3. Le card in `AZIONI-IN-ATTESA.md`: il via alla settimana, le spese, i fatti da confermare.
+4. Memoria: `DECISIONI.md`, `LAVORO-APERTO.md`; PR.
+5. Le uscite pesanti (`output/`, `foto-ai/`, `video-ai/`, schermate) non vanno nel deposito: restano nel contenitore e nella galleria. Nel deposito vanno calendari, voci (`voci/`), musica e motore.
+
+### Per un cliente Premium
+Stessa ricetta, con tre differenze: i colori e i caratteri si leggono dal sito del cliente come in `contenuti-cliente` (passo 1, `marchio.mjs`); le foto vere del cliente vincono sulle AI; la consegna passa dal Calendario di n8n «da approvare» con l'anteprima su Telegram (passo 5 di `contenuti-cliente`). Il motore oggi conosce due marchi (`mycity`, `sdg`): un cliente nuovo vuol dire un marchio nuovo in `motore.js` e in `pacchetto.sh` (variabile `CALENDARI`).
