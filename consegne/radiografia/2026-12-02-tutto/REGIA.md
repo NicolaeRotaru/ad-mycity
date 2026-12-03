@@ -68,10 +68,10 @@ Se una delle due manca, ci si ferma e si porta a Nicola il conto vero. Il tetto 
 ## La regia terza, dalle 01:10 del 3/12
 - session_01R8112LSTZ2vYww6Joo2B4H. La quota alle 01:12: `allowed_warning` (seven_day), senza extra. Il sito a 81ae0ca.
 - Finite e verdi: S04b con 2 gravi riservati (15,41 $); S05 con 8 lotti su 8, 5 gravi e 2 minori, 5 riservati (54,32 $).
-- S04 è ferma dalle 01:00: il freno «difesa-cancellata» ha preso per una cancellazione un comando che non cancella.
-  Serve «Consenti» di Nicola nella sessione S04: detto alle 01:12 alla sessione che segue la radiografia.
+- S04 è stata ferma dalle 01:00 alle 01:13: il freno «difesa-cancellata» ha preso per cancellazione un comando innocuo.
+  Alle 01:13 il suo processo è ripartito e il permesso in sospeso è sparito: il clic di Nicola non serve più.
   Fermarla dalla regia è stato negato, e anche spiegarle come evitare il freno: i freni li tocca solo Nicola.
-- 01:16, la spesa delle figlie: 217,41 $ su 265. Al lavoro restano S04 (il referto) e S06 (il collaudo finale).
+- 01:20, la spesa delle figlie: 220,63 $ su 265. Al lavoro restano S04 (il referto) e S06 (il collaudo finale).
 - Restano: niente oltre 12 subagenti senza Nicola; il permesso dato a S07 alle 00:58 è ritirato.
 
 ## Il prossimo passo

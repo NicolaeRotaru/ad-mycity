@@ -13,6 +13,5 @@ ramo S07 radiografia-tutto-2026-12-02-s07
 finita S06b
 finita S07
 finita S04b
-attesa S04
 quota allowed_warning
 finita S05
