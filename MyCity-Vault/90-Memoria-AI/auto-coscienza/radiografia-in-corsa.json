@@ -3,39 +3,6 @@
   "aggiornato": "2026-12-03 02:27",
   "scansioni": [
     {
-      "quando": "2026-08-28 23:33",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/cristallizza-apprendimento.mjs": "b6a3c3a61457",
-        "cervello/forma-prova.mjs": "55a1729d94d3",
-        "cervello/lezione-viva.mjs": "bcf2ca1d6bf4",
-        "cervello/test-cervello.mjs": "1f3e26ef4d4d"
-      }
-    },
-    {
-      "quando": "2026-08-29 01:10",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-864"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/pacchetti-lotto.mjs": "ee274eac9f9e"
-      }
-    },
-    {
       "quando": "2026-09-03 09:42",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
@@ -8476,6 +8443,37 @@
       "nota": "",
       "file": {
         "app/api/preventivo/[codice]/accetta/route.ts": "6700f50d3a1b"
+      }
+    },
+    {
+      "quando": "2026-12-03 02:21",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/agente/tocca-a-sdg/page.tsx": "0ee927abd0c3",
+        "components/agenti/AggiungiAttivita.tsx": "136fd7b2549d",
+        "components/agenti/Resoconto.tsx": "027afe930d3b",
+        "components/agenti/tocca-a-sdg.module.css": "72c49e6912f0"
+      }
+    },
+    {
+      "quando": "2026-12-03 02:21",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenti/attivita.ts": "7c6803a6435e"
       }
     },
     {

@@ -107,10 +107,10 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 3652,
+    "findings": 3653,
     "bloccanti": 37,
     "gravi": 687,
-    "minori": 2928,
+    "minori": 2929,
     "agenti": null
   },
   "confronto_precedente": {
@@ -269,10 +269,10 @@
       "chiave": "architettura",
       "nome": "Architettura",
       "fonte": "marketplace",
-      "totale": 291,
+      "totale": 292,
       "bloccanti": 0,
       "gravi": 47,
-      "minori": 244
+      "minori": 245
     },
     {
       "chiave": "dati-analytics",
@@ -106964,23 +106964,43 @@
       "impatto": "Nessuna perdita nuova rispetto all’1/12: è lo stato di un negozio entrato gratis. Il rapporto per fascia torna all’assaggio.",
       "fix": "Decidere con Nicola se con un abbonamento visibile_senza_abbonamento torna falso (la vetrina resta per su_mycity).",
       "fuori_dal_referto": true
+    },
+    {
+      "dimensione": "architettura",
+      "reparto": "Agenzia",
+      "titolo": "Un negozio entrato con «Solo MyCity» che poi prende un abbonamento resta segnato «gratis»: alla disdetta la vetrina resta visibile",
+      "severita": "minore",
+      "file": "lib/agenzia/preventivo-col-codice.ts:220 · lib/agenzia/solo-mycity.ts:48",
+      "descrizione": "Il segno profiles.visibile_senza_abbonamento lo scrive solo segnaSoloMyCity. Se dal link il titolare sceglie un abbonamento al posto di «Solo MyCity», la conferma scrive la fascia ma non spegne il segno: il negozio resta visibile senza abbonamento anche dopo la disdetta, mentre un negozio entrato pagando torna nascosto.",
+      "impatto": "Due negozi con la stessa storia di abbonamento si comportano in modo diverso alla disdetta. Forse è voluto (MyCity è gratis dal 1/12): va deciso con Nicola.",
+      "fix": "Decidere con Nicola. Se non è voluto, alla conferma con un abbonamento spegnere il segno, o scrivere in Admin da dove viene.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "prova": "lettura del codice, collaudo del resoconto per il venditore del 3/12",
+      "prova_tipo": "lettura",
+      "prova_eseguita": false,
+      "causa_radice": "Il segno del gratis e l abbonamento sono due cose separate che nessuno riallinea quando il titolare cambia idea nel link.",
+      "giro": 1,
+      "verificato": false,
+      "fonte_radiografia": "resoconto-venditore-2026-12-03",
+      "fuori_dal_referto": true
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-03 02:13",
+    "aggiornato": "2026-12-03 03:56",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 290,
+    "findings_aperti": 291,
     "findings_chiusi": 3362,
-    "findings_tot": 3652,
+    "findings_tot": 3653,
     "aperti_per_severita": {
       "bloccante": 4,
       "grave": 37,
-      "minore": 249,
+      "minore": 250,
       "altre": 0
     },
-    "dichiarati_dal_referto": 3652,
+    "dichiarati_dal_referto": 3653,
     "divergenza_dal_dichiarato": 0,
     "data_scan": "2026-12-02",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."
