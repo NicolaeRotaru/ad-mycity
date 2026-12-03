@@ -14476,7 +14476,7 @@
       "causa_radice": "L'elenco dei secchi è scritto a mano e nessun controllo lo confronta con le regole dello storage che danno una cartella a persona.",
       "giro": 1,
       "verificato": true,
-      "gia_noto": "privacy-legale|falla di sicurezza r343 da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gia_noto": "(una voce riservata)",
       "fonte_radiografia": "radiografia 2026-11-06 · S09",
       "riverifica_7_11": {
         "data": "2026-11-08 08:28",
@@ -21501,13 +21501,13 @@
       },
       "riparazione_onda3": {
         "esito": "scelta_di_nicola",
-        "sessione": "R04-002 · R04 + cucitura-A (PR #385)",
+        "sessione": "(nel referto privato)",
         "cosa_resta": "(nel referto privato)",
         "domanda": "(nel referto privato)",
         "il": "(nel referto privato)"
       },
       "chiuso_il": "2026-12-03 00:36",
-      "chiuso_da": "PR #405 · cbe7964",
+      "chiuso_da": "(nel referto privato)",
       "nota_riparazione": "(nel referto privato)",
       "riverifica_3_12": {
         "data": "2026-12-03 22:45",

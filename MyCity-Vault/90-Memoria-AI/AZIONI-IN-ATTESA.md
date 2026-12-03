@@ -2394,7 +2394,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 ## Decidi se nascondere anche fuori dal registro le due falle rese riservate stasera (aggiunta 2026-12-03 22:55)
 - **Reparto:** la regia sesta della radiografia completa, per l'AD.
 - **Colore:** 🟡. Riscrivere file della memoria è reversibile, ma Nicola ha detto che la storia non si riscrive: si chiede prima.
-- **Il perché:** alle 20:42 Nicola ha reso riservate due voci nel registro, solo lì: le foto dei resi e il buono regalo. Oggi si chiamano R343 e R344.
+- **Il perché:** alle 20:42 Nicola ha reso riservate due voci nel registro, solo lì. Oggi sono R343 e R344.
 - **Contenuto:** il testo vecchio dei due titoli resta in file vivi che non sono storia. Sono una riga della bacheca delle sessioni del 3/12 20:42 e sette file della cartella consegne/radiografia/2026-12-02-tutto. L'elenco è nel referto consegne/audit/2026-12-03-radiografia.md, in fondo.
 - **Cosa cambia:** con un sì riscrivo quei titoli con la forma «Falla di sicurezza R343» e «R344», senza toccare la storia né i rami vecchi. Con un no restano come sono.
 - **Se va bene:** la regia controlla con una ricerca che i due titoli vecchi non compaiano più nei file vivi.
