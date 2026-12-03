@@ -1,12 +1,12 @@
 ---
 tipo: quaderno di bordo della regia
-data: 2026-12-03 17:25
+data: 2026-12-03 18:10
 radiografia: consegne/radiografia/2026-12-02-tutto
 ---
 # Regia della ricerca completa del 2/12: partono le onde 3 e 4
 
-> **In due righe.** Le onde 1 e 2 sono finite e unite a main con la PR #1181. Alle 17:12 del 3/12 Nicola ha dato il
-> via alle onde 3 e 4. L'onda 4 parte da sola se l'onda 3 resta sotto il suo tetto di 225 $.
+> **In due righe.** L'onda 3 è finita alle 18:05 con 17 gravi nuovi, a circa 210 $ su 225, ma con 13 lotti a metà.
+> L'onda 4 non è partita da sola: aspetta la scelta di Nicola, e la regia passa la mano (`PASSAGGIO-3.md`).
 
 **In parole semplici.** Nicola ha chiesto di cercare i difetti nuovi del sito, su 12 temi in 18 sessioni, divise in quattro onde.
 **Cosa cambia per te.** Restano nove sessioni: sei nell'onda 3 e tre nell'onda 4. Poi il controllore finale e la chiusura.
@@ -57,10 +57,16 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 - `copertura-prima` rosso noto: la lista del ricontrollo di S01 (5 voci mancanti, 6 in più), perché il registro è
   cambiato dopo l'onda 1. S01 è finita nell'onda 1: il rosso è in `rossi-noti.txt`.
 
+## L'onda 3, finita alle 18:05
+- Sei sessioni da 1ea0108, aperte alle 17:17. Referti in `referti/`, `doppioni` verde: 43 difetti tenuti in tutto.
+- Gravi nuovi: 17. S08 4, S09 4, S10 2, S10b 6, S10c 1, S11 0. Nessun bloccante, nessuna falla riservata.
+- Spesa misurata: 199,94 $ di sessioni più circa 10 $ di regia, su 225. Per sessione in `stato-sessioni.json`.
+- 17:52: S10 e S10b fermate per il tetto. 13 lotti restano non fatti, per un'onda a parte.
+- Rosso noto: gli 8 gravi di S10 e S10b non sono verificati. Il verificatore ordinato da qui è stato rifiutato
+  dal permesso di S10. Li verifica il CF (parte A, punto 4b), e la regia copia l'esito nei referti prima di `grezzo`.
+
 ## Il prossimo passo
-1. Fatto alle 17:17: partenza dell'onda 3 al commit 1ea01085aafdfd7352442881125b008f8a513154.
-   La PR in bozza è la #1197, aperta dall'AD alle 17:22. A lavoro finito la toglie dalla bozza l'AD: qui gh api è negato.
-2. Fatto alle 17:17: S08 S09 S10 S10b S10c S11 aperte senza ultracode. Id e ore in `sessioni.json`.
-3. Sorveglianza muta: `node cervello/radiografia-sessioni.mjs sorveglia --cartella consegne/radiografia/2026-12-02-tutto --onda 3 --attendi --battito 7000`.
-4. A ogni risveglio, `get_session` delle figlie: la somma va in `stato-sessioni.json`. Oltre 225 $ ci si ferma.
-5. Fine onda 3: referti, `doppioni`, commit; se sotto 225 $ e quota pulita, l'onda 4 dal nuovo commit.
+1. Il motivo della fermata: l'onda 3 è rimasta sotto il tetto solo perché è stata tagliata.
+   Nicola sceglie fra onda 4, i 13 lotti rimasti, tutte e due, o subito il CF. I conti sono in `PASSAGGIO-3.md`.
+2. La regia quarta è a 300 mila token: passa la mano. La regia quinta la apre l'AD, da `PASSAGGIO-3.md`.
+3. La PR in bozza è la #1197. La toglie dalla bozza l'AD: da qui gh api è negato.

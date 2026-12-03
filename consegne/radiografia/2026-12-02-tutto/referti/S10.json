@@ -1,0 +1,237 @@
+{
+  "sessione": "S10",
+  "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "aggiornato": "2026-12-03 17:51",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "non_fatto",
+      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+    },
+    {
+      "id": "L02",
+      "esito": "non_fatto",
+      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+    },
+    {
+      "id": "L03",
+      "esito": "non_fatto",
+      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+    },
+    {
+      "id": "L04",
+      "esito": "non_fatto",
+      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte; la pista della regista sulle notifiche iPhone è stata guardata: minore, non scritta (regola 20)"
+    },
+    {
+      "id": "L05",
+      "esito": "non_fatto",
+      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte; prima dello stop ha trovato un grave (S10-001, con prova eseguita)"
+    },
+    {
+      "id": "L06",
+      "esito": "non_fatto",
+      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+    },
+    {
+      "id": "L07",
+      "esito": "non_fatto",
+      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte; prima dello stop ha trovato un grave (S10-002, prova a occhio sulla foto)"
+    },
+    {
+      "id": "L08",
+      "esito": "non_fatto",
+      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "app/seller/layout.tsx",
+      "app/preventivo/[codice]/ConfermaAbbonamento.tsx"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/seller/orders/page.tsx",
+        "righe": "100-316"
+      },
+      {
+        "file": "app/seller/orders/[id]/page.tsx",
+        "righe": "100-240"
+      },
+      {
+        "file": "app/seller/orders/[id]/page.tsx",
+        "righe": "380-786"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "240-480"
+      },
+      {
+        "file": "app/seller/products/new/page.tsx",
+        "righe": "180-458"
+      },
+      {
+        "file": "app/seller/products/[id]/edit/page.tsx",
+        "righe": "330-549"
+      },
+      {
+        "file": "app/seller/products/page.tsx",
+        "righe": "355-433"
+      },
+      {
+        "file": "app/seller/products/page.tsx",
+        "righe": "520-781"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "righe": "60-320"
+      },
+      {
+        "file": "app/seller/promotions/page.tsx",
+        "righe": "150-369"
+      },
+      {
+        "file": "app/seller/reviews/page.tsx",
+        "righe": "20-288"
+      },
+      {
+        "file": "app/seller/promote/page.tsx",
+        "righe": "1-140"
+      },
+      {
+        "file": "lib/agenzia/riquadro-abbonamento.ts",
+        "righe": "30-45"
+      },
+      {
+        "file": "app/seller/dashboard/page.tsx",
+        "righe": "330-345"
+      },
+      {
+        "file": "app/layout.tsx",
+        "righe": "130-140"
+      },
+      {
+        "file": "app/layout.tsx",
+        "righe": "255-270"
+      },
+      {
+        "file": "components/PushNotificationOptIn.tsx",
+        "righe": "200-216"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+        "comando": "node prove/L05-conferma/uscita.mjs (render del componente vero, nello scratchpad)",
+        "esito": "rosso: disdetta=false, 10%=false, condizioni -> /terms (exit 1), rilanciato dal capo alle 17:53"
+      },
+      {
+        "file": "app/seller/dashboard/page.tsx",
+        "comando": "node foto.mjs seller /seller/dashboard (build locale del commit, finto database vuoto)",
+        "esito": "foto a 390 e 1440: riquadro «La tua vetrina non è ancora visibile» sopra il badge «Negozio attivo»"
+      },
+      {
+        "file": "app/layout.tsx",
+        "comando": "prove/L04-iphone-home.sh (curl della home locale con agente iPhone)",
+        "esito": "manifest e apple-mobile-web-app-capable assenti: spento apposta, giudicato minore"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "i lotti L01, L02, L03, L06 quasi per intero, e il resto di L04, L05, L07, L08",
+        "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+      },
+      {
+        "cosa": "le pagine piene di dati veri (negozi, ordini, prodotti)",
+        "perche": "il sito locale gira con un finto database che risponde vuoto: si sono viste solo con lo stato vuoto"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S10-001",
+      "trovato_da": "L05",
+      "dimensione": "flussi-conversione",
+      "titolo": "Nel link del preventivo il titolare conferma l'abbonamento senza leggere come si disdice né che resta il 10% sul venduto",
+      "severita": "grave",
+      "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx:456",
+      "descrizione": "La pagina di conferma del link mostra i prezzi giusti (100/200/300 € al mese, primo mese 50/100/150) ma nessuna riga su durata, vincolo o disdetta di 30 giorni, e nessuna riga sul 10% che resta sui prodotti venduti con MyCity. La spunta «Accetto le condizioni» (riga 456) porta a /terms, che non parla di abbonamenti. Dal 27/11 il link apre solo questa pagina: è l'unico punto prima del sì.",
+      "impatto": "Un fornaio di via Roma accetta Business a 200 € al mese (100 il primo): non sa che per disdire servono 30 giorni di preavviso e che sui 1.000 € venduti con MyCity ne restano 100 alla piattaforma. Lo scopre dopo, e la fiducia si rompe sul primo contratto firmato.",
+      "fix": "Mostrare accanto ai prezzi la frase delle condizioni già usata altrove (FRASE_CONDIZIONI di AbbonamentiInBreve e /seller/abbonamento: nessun vincolo, disdetta 30 giorni) e la riga del 10% sul venduto, e far puntare «condizioni» a un testo che parli dell'abbonamento.",
+      "causa_radice": "La pagina di conferma è nata separata dalla demo che mostrava le condizioni; quando il 27/11 il link ha smesso di aprire la demo, le condizioni sono rimaste solo lì.",
+      "prova": "node /tmp/claude-0/s/346987956227/scratchpad/s10/prove/L05-conferma/uscita.mjs (render del componente vero al commit della scheda; esce 1 se mancano disdetta o 10%)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1 — «dice come si disdice: false», «dice che resta il 10% sul venduto: false», «le condizioni della spunta portano a: /terms»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-002",
+      "trovato_da": "L07",
+      "dimensione": "microcopy",
+      "titolo": "Al negozio approvato diciamo «Negozio attivo» e insieme che la vetrina non si vede finché non sceglie un abbonamento, contro la regola che MyCity è gratis",
+      "severita": "grave",
+      "file": "lib/agenzia/riquadro-abbonamento.ts:36-37 · app/seller/dashboard/page.tsx:337-340",
+      "descrizione": "Il cruscotto del negozio apre con il riquadro «La tua vetrina non è ancora visibile sul marketplace — Scegli un abbonamento: appena è attivo, la tua vetrina va online» (riquadro-abbonamento.ts:36-37), e sotto il badge fisso «Negozio attivo» (dashboard/page.tsx:337-340). Il registro dei fatti dice che entrare e stare su MyCity non costa niente e che il negozio approvato si vede anche senza abbonamento, vendendo col 10%. Secondo il cercatore il segno «visibile senza abbonamento» lo scrive solo il percorso dell'agente, quindi chi si iscrive da /sell resta nascosto finché non paga: non verificato oltre la foto.",
+      "impatto": "Una fioraia si iscrive da sola dal sito il 4/12, viene approvata, e legge che per farsi vedere deve pagare almeno 100 € al mese: o paga per una cosa che doveva essere gratis, o lascia perdere pensando che MyCity costi.",
+      "fix": "Allineare la regola alla promessa firmata: il negozio approvato si vede anche senza abbonamento (il segno va scritto anche dal percorso /sell), il riquadro invita all'abbonamento come servizio in più e non come pedaggio, e il badge «Negozio attivo» dice il vero.",
+      "causa_radice": "Il passaggio al nuovo listino (2/12) ha cambiato la regola nel registro dei fatti, ma il riquadro e la modalità «demo» dei negozi nuovi sono rimasti quelli del vecchio canone della vetrina.",
+      "prova": "flock …/browser.lock node /tmp/claude-0/s/346987956227/scratchpad/s10/foto.mjs seller /seller/dashboard, poi guardare foto/seller/seller_dashboard-tel.png",
+      "prova_tipo": "umano",
+      "prova_eseguita": true,
+      "esito_prova": "foto a 390 px: in cima il riquadro «La tua vetrina non è ancora visibile sul marketplace… Scegli l'abbonamento», sotto il badge verde «Negozio attivo»",
+      "perche_umano": "Il contrasto fra la frase e la regola firmata si giudica leggendo la foto accanto a pricing.mycity_gratuita e pricing.abbonamento del registro dei fatti; se la vetrina resti davvero nascosta lo può dire solo un database con un negozio iscritto da /sell, che qui è finto.",
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "scartati": [],
+  "regressioni": [],
+  "ricontrolli": [],
+  "prove_per_la_palestra": [
+    {
+      "id": "S10-P001",
+      "funzione": "vetrina del negozio iscritto da solo",
+      "chi": "negozio",
+      "file": "app/sell/page.tsx",
+      "dati_di_prova": "un negozio nuovo iscritto da /sell e approvato, senza abbonamento",
+      "passi": "iscriversi da /sell, farsi approvare, aprire il cruscotto, poi cercare il negozio sul marketplace da un altro telefono",
+      "atteso": "il negozio si vede sul marketplace e vende col 10%, senza abbonamento",
+      "limite": "serve un database vero con l'approvazione: qui il database era finto"
+    }
+  ],
+  "domande_per_nicola": [
+    "Il negozio che si iscrive da solo dal sito (non dall'agente) deve vedersi sul marketplace anche senza abbonamento, come dice il registro dei fatti dal 2/12? Oggi il cruscotto gli dice di scegliere un abbonamento per andare online."
+  ],
+  "conto": {
+    "agenti": 8,
+    "permesso_regista": null,
+    "usd": 35.16,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 60,
+      "entrata_totale": 11182850,
+      "uscita": 40368,
+      "letti_cache": 10992888,
+      "scritti_cache": 189840
+    },
+    "token_subagenti": {
+      "agenti": 8,
+      "turni": 614,
+      "entrata_totale": 81650626,
+      "uscita": 250322,
+      "letti_cache": 79560272,
+      "scritti_cache": 2089108
+    },
+    "nota": "Fermata dalla regista alle 17:52 per il tetto di spesa dell'onda 3: otto cercatori fermati a metà, nessun verificatore lanciato. I due gravi restano verificato=false per il controllore finale. Sito acceso in locale (next build + next start) con un finto Supabase nello scratchpad che risponde vuoto e riconosce il ruolo dal cookie: nessun dato vero toccato. Lo strumento SendMessage (usato una volta per passare la pista della regista al lotto L04) non ha una guardia nella macchina: lo dice il cancello dello stop."
+  }
+}
