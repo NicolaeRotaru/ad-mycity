@@ -1,15 +1,1056 @@
 {
   "sessione": "S07",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 00:40",
-  "finita": false,
-  "lotti": [],
-  "copertura": { "file_letti_interi": [], "file_letti_in_parte": [], "file_eseguiti": [], "non_guardato": [] },
-  "difetti": [],
-  "scartati": [],
+  "aggiornato": "2026-12-03 01:04",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L07",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L08",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "app/api/catalogo/categorie/route.ts",
+      "app/api/catalogo/vetrina/route.ts",
+      "app/api/chat/conversations/route.ts",
+      "app/api/chat/messages/route.ts",
+      "app/api/chat/mark-read/route.ts",
+      "app/api/kyc/documenti-rider/[id]/route.ts",
+      "app/api/kyc/start-check/route.ts",
+      "app/api/seller/orders/[id]/reject/route.ts",
+      "app/api/seller/orders/[id]/merce-rientrata/route.ts",
+      "app/api/rider/orders/[id]/cliente-assente/route.ts",
+      "app/api/rider/cash-confirm/route.ts",
+      "app/api/rider/incassi-da-dichiarare/route.ts",
+      "app/api/rider/anagrafica/route.ts",
+      "app/api/rider/sos/avvisa/route.ts",
+      "app/api/seller/reviews/[id]/reply/route.ts",
+      "app/api/seller/apply/route.ts",
+      "app/api/seller/partita-iva/route.ts",
+      "app/api/seller/titolare/route.ts",
+      "app/api/seller/preventivo/route.ts",
+      "app/api/seller/preventivo/paga/route.ts",
+      "app/api/seller/canali/route.ts",
+      "app/api/seller/lavoro-consegnato/route.ts",
+      "app/api/seller/scheda-cliente/route.ts",
+      "app/api/seller/visita-sdg/route.ts",
+      "app/api/seller/orders/[id]/label/route.ts",
+      "app/api/seller/pagella/route.ts",
+      "app/api/seller/site/route.ts",
+      "app/api/seller/analisi-sito/route.ts",
+      "app/api/seller/products/[id]/route.ts",
+      "app/api/kyc/upload-document/route.ts",
+      "app/api/products/rehost-images/route.ts",
+      "app/api/seller/subscription/portal/route.ts",
+      "app/messages/layout.tsx",
+      "app/rider/error.tsx",
+      "app/rider/history/page.tsx",
+      "app/rider/layout.tsx",
+      "app/rider/onboarding/page.tsx",
+      "app/sell/iban.ts",
+      "app/sell/layout.tsx",
+      "app/sell/page.tsx",
+      "app/seller/customers/clienti.ts",
+      "app/seller/customers/page.tsx",
+      "app/seller/dashboard/esito-stripe.ts",
+      "app/seller/analytics/letture-dell-andamento.ts",
+      "app/seller/error.tsx",
+      "app/seller/help/domande.ts",
+      "app/seller/help/page.tsx",
+      "app/seller/layout.tsx",
+      "app/seller/ordini-sdg/page.tsx",
+      "app/seller/page.tsx",
+      "app/seller/partita-iva/page.tsx",
+      "app/seller/site/page.tsx",
+      "app/seller/promote/data-campagna.ts",
+      "app/seller/promotions/stato-promo.ts",
+      "components/ContactSellerButton.tsx",
+      "components/rider/CashConfirmDialog.tsx",
+      "components/rider/RiderConnectButton.tsx",
+      "components/rider/RiderShell.tsx",
+      "components/seller/AbbonamentiInBreve.tsx",
+      "components/seller/PianoNelProfilo.tsx",
+      "components/seller/GestisciAbbonamento.tsx",
+      "components/seller/DatiPerIBonifici.tsx",
+      "components/seller/PartitaIvaDelNegozio.tsx",
+      "components/seller/dilloDopoIlPatch.ts",
+      "components/seller/orari-validi.ts",
+      "components/seller/MenuAccount.tsx",
+      "components/seller/OffertaSuMisura.tsx",
+      "components/seller/preventivo-agenzia.ts",
+      "components/seller/BarcodeScanner.tsx",
+      "components/seller/AttributesFields.tsx",
+      "components/seller/AnnouncementEditor.tsx",
+      "components/seller/CustomizationSection.tsx",
+      "components/seller/lavoro-consegnato/SitoPronto.tsx",
+      "components/seller/lavoro-consegnato/comuni.tsx",
+      "components/seller/pronto-a-incassare.ts",
+      "components/seller/servizi-nel-menu.ts",
+      "components/seller/SellerOnboardingChecklist.tsx",
+      "components/seller/RiquadroAbbonamento.tsx",
+      "components/seller/SchedaGoogleUfficiale.tsx",
+      "components/seller/ProductImagesField.tsx",
+      "components/seller/site/SiteEditor.tsx",
+      "components/seller/site/PageListEditor.tsx",
+      "components/seller/site/PageEditor.tsx",
+      "components/seller/site/ImageUpload.tsx",
+      "components/seller/site/CollectionFields.tsx",
+      "components/seller/site/CategorySelect.tsx",
+      "components/seller/site/dove-e-l-errore.ts",
+      "lib/maggiore-eta.ts",
+      "lib/kyc/esame-rider.ts",
+      "lib/kyc/esame-del-documento.ts",
+      "lib/kyc/types.ts",
+      "lib/kyc/providers.ts",
+      "lib/metriche-venditore.ts",
+      "lib/products/nascondi.ts",
+      "lib/products/express.ts",
+      "lib/products/mycitySeller.ts",
+      "lib/products/persistVariants.ts",
+      "lib/csv-sicuro.ts",
+      "lib/contatto-whatsapp.ts",
+      "components/SellerApplicationForm.tsx",
+      "components/StoreLocationPicker.tsx",
+      "components/StoreLocationPickerLazy.tsx",
+      "components/VendorForm.tsx",
+      "components/seller/StoreHoursEditor.tsx",
+      "components/seller/StripeConnectButton.tsx",
+      "components/seller/StripeDashboardButton.tsx",
+      "components/seller/SubscriptionBanner.tsx",
+      "components/seller/VisitaSdg.tsx",
+      "components/seller/site/StoreDetailsEditor.tsx",
+      "components/SellerShoppingBanner.tsx",
+      "components/seller/SocialLinksFields.tsx",
+      "lib/rider/giri-della-bacheca.ts",
+      "lib/rider/consegne-del-fattorino.ts",
+      "lib/rider/errore-gps.ts",
+      "lib/rider/prova-del-fattorino.ts",
+      "lib/rider/incasso-alla-consegna.ts",
+      "lib/rider/leggi-incassi-da-dichiarare.ts",
+      "lib/seller/andamento-negozio.ts",
+      "lib/seller/cosa-manca-alla-vetrina.ts",
+      "lib/products/schema.ts",
+      "lib/products/salvataggio-tracciato.ts",
+      "lib/products/salva-dal-browser.ts",
+      "lib/products/persistVariantsServer.ts",
+      "lib/products/variants.ts",
+      "lib/products/quantita-netta.ts",
+      "lib/products/sdgSeller.ts",
+      "lib/products/uploadImages.ts",
+      "lib/products/servizio.ts",
+      "lib/products/righe-dal-file.ts",
+      "lib/products/qualityMarks.ts",
+      "lib/queries/controparte-della-chat.ts",
+      "lib/store-customization.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/api/ai/answer-qa/route.ts",
+        "righe": "1-12"
+      },
+      {
+        "file": "app/api/ai/answer-qa/route.ts",
+        "righe": "49-51"
+      },
+      {
+        "file": "app/api/ai/barcode-lookup/route.ts",
+        "righe": "1-12"
+      },
+      {
+        "file": "app/api/ai/barcode-lookup/route.ts",
+        "righe": "67-69"
+      },
+      {
+        "file": "app/api/ai/catalog-apply-bulk/route.ts",
+        "righe": "1-12"
+      },
+      {
+        "file": "app/api/ai/catalog-apply-bulk/route.ts",
+        "righe": "103-105"
+      },
+      {
+        "file": "app/api/ai/catalog-apply/route.ts",
+        "righe": "1-12"
+      },
+      {
+        "file": "app/api/ai/catalog-apply/route.ts",
+        "righe": "45-46"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/apply/route.ts",
+        "righe": "1-17"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/apply/route.ts",
+        "righe": "79-84"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/apply/route.ts",
+        "righe": "104-424"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/cancel/route.ts",
+        "righe": "1-9"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/cancel/route.ts",
+        "righe": "46-48"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/start/route.ts",
+        "righe": "1-22"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/start/route.ts",
+        "righe": "67-69"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/status/route.ts",
+        "righe": "1-11"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/status/route.ts",
+        "righe": "35-37"
+      },
+      {
+        "file": "app/api/ai/catalog-chat/route.ts",
+        "righe": "1-29"
+      },
+      {
+        "file": "app/api/ai/catalog-chat/route.ts",
+        "righe": "246-246"
+      },
+      {
+        "file": "app/api/ai/catalog-chat/route.ts",
+        "righe": "334-366"
+      },
+      {
+        "file": "app/api/ai/catalog-chat/route.ts",
+        "righe": "494-494"
+      },
+      {
+        "file": "app/api/ai/catalog-create-bulk/route.ts",
+        "righe": "1-12"
+      },
+      {
+        "file": "app/api/ai/catalog-create-bulk/route.ts",
+        "righe": "90-94"
+      },
+      {
+        "file": "app/api/ai/catalog-create/route.ts",
+        "righe": "1-8"
+      },
+      {
+        "file": "app/api/ai/catalog-create/route.ts",
+        "righe": "73-76"
+      },
+      {
+        "file": "app/api/ai/copilot/route.ts",
+        "righe": "1-18"
+      },
+      {
+        "file": "app/api/ai/copilot/route.ts",
+        "righe": "152-152"
+      },
+      {
+        "file": "app/api/ai/copilot/route.ts",
+        "righe": "205-222"
+      },
+      {
+        "file": "app/api/ai/copilot/route.ts",
+        "righe": "291-291"
+      },
+      {
+        "file": "app/api/ai/description/route.ts",
+        "righe": "1-6"
+      },
+      {
+        "file": "app/api/ai/description/route.ts",
+        "righe": "48-50"
+      },
+      {
+        "file": "app/api/ai/diagnose/route.ts",
+        "righe": "1-16"
+      },
+      {
+        "file": "app/api/ai/diagnose/route.ts",
+        "righe": "96-98"
+      },
+      {
+        "file": "app/api/ai/improve-product/route.ts",
+        "righe": "1-8"
+      },
+      {
+        "file": "app/api/ai/improve-product/route.ts",
+        "righe": "218-220"
+      },
+      {
+        "file": "app/api/ai/product-chat/route.ts",
+        "righe": "1-12"
+      },
+      {
+        "file": "app/api/ai/product-chat/route.ts",
+        "righe": "165-167"
+      },
+      {
+        "file": "app/api/ai/product-chat/route.ts",
+        "righe": "320-320"
+      },
+      {
+        "file": "app/api/ai/reviews-summary/route.ts",
+        "righe": "1-12"
+      },
+      {
+        "file": "app/api/ai/reviews-summary/route.ts",
+        "righe": "59-61"
+      },
+      {
+        "file": "app/api/ai/seo/route.ts",
+        "righe": "1-6"
+      },
+      {
+        "file": "app/api/ai/seo/route.ts",
+        "righe": "60-62"
+      },
+      {
+        "file": "app/api/ai/translate/route.ts",
+        "righe": "1-17"
+      },
+      {
+        "file": "app/api/ai/translate/route.ts",
+        "righe": "65-68"
+      },
+      {
+        "file": "app/api/ai/variants/route.ts",
+        "righe": "1-6"
+      },
+      {
+        "file": "app/api/ai/variants/route.ts",
+        "righe": "71-73"
+      },
+      {
+        "file": "app/api/ai/voice-product/route.ts",
+        "righe": "1-7"
+      },
+      {
+        "file": "app/api/ai/voice-product/route.ts",
+        "righe": "61-63"
+      },
+      {
+        "file": "app/messages/page.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "app/messages/[id]/page.tsx",
+        "righe": "120-470"
+      },
+      {
+        "file": "app/rider/availability/page.tsx",
+        "righe": "1-260"
+      },
+      {
+        "file": "app/rider/earnings/page.tsx",
+        "righe": "1-95"
+      },
+      {
+        "file": "app/rider/help/page.tsx",
+        "righe": "1-100"
+      },
+      {
+        "file": "app/api/seller/products/import/route.ts",
+        "righe": "37-37"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "92-863"
+      },
+      {
+        "file": "app/rider/page.tsx",
+        "righe": "138-830"
+      },
+      {
+        "file": "app/rider/profile/page.tsx",
+        "righe": "28-40"
+      },
+      {
+        "file": "app/rider/profile/page.tsx",
+        "righe": "87-300"
+      },
+      {
+        "file": "app/rider/reviews/page.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "app/seller/abbonamento/page.tsx",
+        "righe": "56-340"
+      },
+      {
+        "file": "app/seller/analytics/page.tsx",
+        "righe": "37-330"
+      },
+      {
+        "file": "app/seller/dashboard/page.tsx",
+        "righe": "48-545"
+      },
+      {
+        "file": "app/seller/earnings/commissione.ts",
+        "righe": "72-128"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "155-170"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "244-262"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "370-400"
+      },
+      {
+        "file": "app/seller/orders/[id]/page.tsx",
+        "righe": "100-786"
+      },
+      {
+        "file": "app/seller/orders/page.tsx",
+        "righe": "82-316"
+      },
+      {
+        "file": "app/seller/products/new/page.tsx",
+        "righe": "60-440"
+      },
+      {
+        "file": "app/seller/products/[id]/edit/page.tsx",
+        "righe": "22-60"
+      },
+      {
+        "file": "app/seller/products/[id]/edit/page.tsx",
+        "righe": "125-186"
+      },
+      {
+        "file": "app/seller/products/[id]/edit/page.tsx",
+        "righe": "236-330"
+      },
+      {
+        "file": "app/seller/products/page.tsx",
+        "righe": "95-300"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "righe": "40-300"
+      },
+      {
+        "file": "app/seller/reviews/page.tsx",
+        "righe": "30-100"
+      },
+      {
+        "file": "app/seller/reviews/page.tsx",
+        "righe": "170-240"
+      },
+      {
+        "file": "app/seller/promotions/page.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "app/seller/promote/page.tsx",
+        "righe": "22-22"
+      },
+      {
+        "file": "app/seller/promote/page.tsx",
+        "righe": "115-115"
+      },
+      {
+        "file": "app/seller/promote/page.tsx",
+        "righe": "131-149"
+      },
+      {
+        "file": "app/seller/servizi/[servizio]/page.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/seller/products/import/page.tsx",
+        "righe": "14-14"
+      },
+      {
+        "file": "app/seller/products/import/page.tsx",
+        "righe": "43-45"
+      },
+      {
+        "file": "app/seller/products/import/page.tsx",
+        "righe": "346-346"
+      },
+      {
+        "file": "app/seller/products/ai-batch/page.tsx",
+        "righe": "21-21"
+      },
+      {
+        "file": "app/seller/products/ai-batch/page.tsx",
+        "righe": "109-111"
+      },
+      {
+        "file": "app/seller/products/ai-batch/page.tsx",
+        "righe": "626-626"
+      },
+      {
+        "file": "components/rider/SOSButton.tsx",
+        "righe": "1-215"
+      },
+      {
+        "file": "components/rider/SOSButton.tsx",
+        "righe": "283-305"
+      },
+      {
+        "file": "components/seller/CameraCapture.tsx",
+        "righe": "25-201"
+      },
+      {
+        "file": "app/seller/stories/page.tsx",
+        "righe": "60-200"
+      },
+      {
+        "file": "components/seller/DatiDelTitolare.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "components/seller/CanaliDelNegozio.tsx",
+        "righe": "1-56"
+      },
+      {
+        "file": "components/seller/FeaturedProductsPicker.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx",
+        "righe": "1-40"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "righe": "40-120"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "righe": "150-275"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "100-260"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "28-140"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "262-300"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "375-420"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "100-135"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "255-300"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "800-850"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1330-1470"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "1-510"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "636-700"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "760-812"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "890-1110"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "1140-1649"
+      },
+      {
+        "file": "components/seller/ReturnRequestCard.tsx",
+        "righe": "1-420"
+      },
+      {
+        "file": "components/seller/SellerHealthScore.tsx",
+        "righe": "1-140"
+      },
+      {
+        "file": "components/seller/SellerShell.tsx",
+        "righe": "60-200"
+      },
+      {
+        "file": "components/seller/RapportoImprenditore.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "components/seller/site/GalleryFields.tsx",
+        "righe": "1-140"
+      },
+      {
+        "file": "components/seller/site/MenuEditor.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "components/seller/site/PageSectionsEditor.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "components/seller/site/BannerFields.tsx",
+        "righe": "36-62"
+      },
+      {
+        "file": "components/StoreMediaManager.tsx",
+        "righe": "1-175"
+      },
+      {
+        "file": "components/seller/site/ThemePicker.tsx",
+        "righe": "15-100"
+      },
+      {
+        "file": "components/seller/VoiceProductButton.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/bg-removal/index.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/products/draftFromVision.ts",
+        "righe": "90-132"
+      },
+      {
+        "file": "lib/products/aiPatch.ts",
+        "righe": "570-580"
+      },
+      {
+        "file": "lib/products/prontoPerLaVendita.ts",
+        "righe": "1-242"
+      },
+      {
+        "file": "lib/products/rehostImages.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/products/visionShared.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": "app/rider/page.tsx",
+        "righe": "150-200"
+      },
+      {
+        "file": "app/rider/page.tsx",
+        "righe": "286-303"
+      },
+      {
+        "file": "app/rider/page.tsx",
+        "righe": "355-470"
+      },
+      {
+        "file": "app/rider/page.tsx",
+        "righe": "723-780"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "262-300"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "415-430"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "722-830"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "righe": "50-182"
+      },
+      {
+        "file": "migrations/999r_lo_stesso_carrello_va_a_un_fattorino_solo.sql",
+        "righe": "40-100"
+      },
+      {
+        "file": "migrations/999y_freno_avviso_scadenza_e_carrello.sql",
+        "righe": "163-219"
+      },
+      {
+        "file": "migrations/540_il_fattorino_sospeso_non_tocca_piu_le_consegne.sql",
+        "righe": "102-175"
+      },
+      {
+        "file": "migrations/363_l_obbligo_degli_allergeni_e_una_proprieta_della_categoria.sql",
+        "righe": "38-150"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "components/ContactSellerButton.tsx",
+        "comando": "cd marketplace && npx vitest run tests/unit/radiografia-s07/L01-1.test.ts  (prova nello scratchpad della sessione S07: prove/L01-1.test.ts)",
+        "esito": "2 rossi"
+      },
+      {
+        "file": "app/messages/[id]/page.tsx",
+        "comando": "cd marketplace && npx vitest run tests/unit/radiografia-s07/L02-1.test.ts  (prova nello scratchpad della sessione S07: prove/L02-1.test.ts)",
+        "esito": "1 rosso"
+      },
+      {
+        "file": "components/ContactSellerButton.tsx",
+        "comando": "cd marketplace && npx vitest run tests/unit/radiografia-s07/L02-2.test.ts  (prova nello scratchpad della sessione S07: prove/L02-2.test.ts)",
+        "esito": "2 rossi"
+      },
+      {
+        "file": "app/seller/earnings/commissione.ts",
+        "comando": "cd marketplace && npx vitest run tests/unit/radiografia-s07/L03-1.test.ts  (prova nello scratchpad della sessione S07: prove/L03-1.test.ts)",
+        "esito": "2 rossi"
+      },
+      {
+        "file": "app/seller/customers/page.tsx",
+        "comando": "cd marketplace && npx vitest run tests/unit/radiografia-s07/L03-2.test.ts  (prova nello scratchpad della sessione S07: prove/L03-2.test.ts)",
+        "esito": "1 rosso (2 asserzioni)"
+      },
+      {
+        "file": "app/seller/orders/[id]/page.tsx",
+        "comando": "cd marketplace && npx vitest run tests/unit/radiografia-s07/L04-1.test.ts  (prova nello scratchpad della sessione S07: prove/L04-1.test.ts)",
+        "esito": "1 rosso (riprodotto 2 volte)"
+      },
+      {
+        "file": "components/ContactSellerButton.tsx",
+        "comando": "cd marketplace && npx vitest run tests/unit/radiografia-s07/L05-1.test.ts  (prova nello scratchpad della sessione S07: prove/L05-1.test.ts)",
+        "esito": "2 rossi"
+      },
+      {
+        "file": "app/seller/products/new/page.tsx",
+        "comando": "cd marketplace && npx vitest run tests/unit/radiografia-s07/L06-1.test.tsx  (prova nello scratchpad della sessione S07: prove/L06-1.test.tsx)",
+        "esito": "1 rosso, 1 verde (controprova)"
+      },
+      {
+        "file": "lib/maggiore-eta.ts",
+        "comando": "cd marketplace && npx vitest run tests/unit/radiografia-s07/L07-1.test.ts  (prova nello scratchpad della sessione S07: prove/L07-1.test.ts)",
+        "esito": "8 verdi: maggiore età giusta ai bordi (compleanno oggi, 29/2, fuso di Piacenza, data mancante/illeggibile/futura); esame del fattorino coerente con la rotta di approvazione"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "comando": "cd marketplace && npx vitest run tests/unit/radiografia-s07/L07-2.test.tsx  (prova nello scratchpad della sessione S07: prove/L07-2.test.tsx)",
+        "esito": "1 rosso"
+      },
+      {
+        "file": "lib/products/qualityMarks.ts",
+        "comando": "cd marketplace && npx vitest run tests/unit/radiografia-s07/L08-1.test.ts  (prova nello scratchpad della sessione S07: prove/L08-1.test.ts)",
+        "esito": "3 rossi"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "[L01] il contenuto delle 21 rotte app/api/ai/*",
+        "perche": "spente al lancio: verificato solo che non si raggiungono oggi (AI_NEGOZI_ACCESA o TRADUCI_ACCESO come prima istruzione; catalog-chat e copilot non scrivono e passano da getAnthropic, che a interruttore spento lancia AiConfigError)"
+      },
+      {
+        "cosa": "[L01] il permesso del fattorino di cambiare da solo la scadenza di patente e polizza (rider_insurance_expires_on fra i campi scrivibili, migrazione 400)",
+        "perche": "fuori lotto e di confine con S04: non approfondito"
+      },
+      {
+        "cosa": "[L01] la cancellazione dopo 30 giorni dei documenti di un'iscrizione lasciata a metà",
+        "perche": "la fa un lavoro programmato fuori dal lotto"
+      },
+      {
+        "cosa": "[L02] app/api/vision/* (foto→prodotti, foto→ordine)",
+        "perche": "spenta al lancio: ogni chiamata passa da getAnthropic, che rifiuta con AI_NEGOZI_ACCESA=false"
+      },
+      {
+        "cosa": "[L02] app/api/seller/products/import",
+        "perche": "spenta al lancio: CARICAMENTO_DA_FILE_ACCESO=false è la prima riga dell'handler"
+      },
+      {
+        "cosa": "[L02] app/api/products/[id]/external-refresh",
+        "perche": "solo amministratore, e IA spenta al lancio"
+      },
+      {
+        "cosa": "[L02] app/api/seller/subscription/checkout",
+        "perche": "ABBONAMENTO_NEGOZI_ACCESO=false; la rotta è già nel difetto S03-001"
+      },
+      {
+        "cosa": "[L02] le cifre di app/rider/earnings",
+        "perche": "perimetro S02"
+      },
+      {
+        "cosa": "[L02] rehostImageUrls (scarico di indirizzi esterni)",
+        "perche": "possibile tema di sicurezza, perimetro S04: non approfondito"
+      },
+      {
+        "cosa": "[L03] le cifre di Guadagni del negozio, il compenso del giro con più negozi, il rimborso del cliente assente in un carrello con più negozi",
+        "perche": "perimetro S02"
+      },
+      {
+        "cosa": "[L03] gli ordini ancora in preparazione dello stesso carrello lasciati liberi sulla bacheca",
+        "perche": "scritto come «DA DECIDERE (Nicola)» nella migrazione 999r: scelta aperta, non difetto"
+      },
+      {
+        "cosa": "[L03] la pagina Guadagni del fattorino, il layout del negozio, il codice di consegna per carrello",
+        "perche": "fuori dal lotto: letti solo per capire il flusso"
+      },
+      {
+        "cosa": "[L03] il consiglio «Sponsorizza» nella pagina Analisi",
+        "perche": "spento al lancio (ABBONAMENTO_NEGOZI_ACCESO=false)"
+      },
+      {
+        "cosa": "[L04] importazione da file CSV e IA a lotti (pagine e anteprime)",
+        "perche": "spente al lancio: la rotta di import risponde «non attivo» (route.ts:37), l'IA è frenata in lib/ai/client.ts:217"
+      },
+      {
+        "cosa": "[L04] la pagina «Promuovi» (sponsorizzate)",
+        "perche": "spenta al lancio con ABBONAMENTO_NEGOZI_ACCESO=false"
+      },
+      {
+        "cosa": "[L04] il costruttore della vetrina chiuso ai negozi in verifica",
+        "perche": "regola ambigua fra negozi.modalita-demo («preparano vetrina e prodotti») e la decisione del 24/11 (solo i prodotti): da chiarire con Nicola"
+      },
+      {
+        "cosa": "[L04] le cifre del riepilogo dell'ordine, del bonifico e del rimborso nell'aiuto",
+        "perche": "perimetro S02"
+      },
+      {
+        "cosa": "[L05] AIDescriptionButton, BulkPhotoCreate, CatalogCopilot, ImproveAllPanel, PhotoFillButton, BackgroundRemovalPreview",
+        "perche": "IA per i negozi spenta al lancio: montati solo con AI_NEGOZI_ACCESA, oggi falso; le rotte /api/ai/copilot e /api/ai/catalog-apply-bulk non leggono l'interruttore ma nessuna schermata le raggiunge (S12/S04)"
+      },
+      {
+        "cosa": "[L05] AnalisiDelBusiness, AnalisiAziendale, AnteprimaServizio, CanaliAnalizzati, CosaCeNellAnalisi, AnalisiConsegnata, PianoEditorialeConsegnato, SitoConsegnato, AccentPicker, BadgePicker, CoverPicker",
+        "perche": "riquadri di sola lettura o scelta di colori: cercati solo prezzi, 10% e mutazioni, nessuna contraddizione col registro"
+      },
+      {
+        "cosa": "[L05] le cifre del compenso del fattorino diviso fra due negozi nel pannello dei contanti",
+        "perche": "cifre dei guadagni: perimetro S02"
+      },
+      {
+        "cosa": "[L06] components/seller/QuickAiTools.tsx e components/seller/ProductChatAssistant.tsx",
+        "perche": "spenti al lancio (AI_NEGOZI_ACCESA=false)"
+      },
+      {
+        "cosa": "[L06] components/seller/site/SectionConfigForm.tsx, SitePreview.tsx, classi-fascia-banner.ts, components/seller/SellerPageTitle.tsx",
+        "perche": "solo presentazione o già molto coperti nel registro (19 voci su SectionConfigForm): precedenza a modulo prodotto, resi, lista di avvio e salvataggio della vetrina"
+      },
+      {
+        "cosa": "[L06] quanti prodotti reali sono a scorta illimitata",
+        "perche": "il database vero è vietato: la frequenza è una stima"
+      },
+      {
+        "cosa": "[L07] lib/products/aiPatch.ts, aiSnapshot.ts, draftFromVision.ts, economics.ts, avvisoDellaDettatura.ts, components/seller/VoiceProductButton.tsx, lib/bg-removal/*",
+        "perche": "IA per i negozi spenta al lancio; quattro rotte IA che non leggono l'interruttore non scrivono dati (rischio di costo: perimetro S12)"
+      },
+      {
+        "cosa": "[L07] lib/products/externalSync.ts, externalSyncShared.ts, externalAlert.ts",
+        "perche": "solo staff e frenati da AI_NEGOZI_ACCESA: spenti al lancio"
+      },
+      {
+        "cosa": "[L07] le cifre di metriche-venditore",
+        "perche": "perimetro S02"
+      },
+      {
+        "cosa": "[L07] il fattorino che cambia da solo tipo di mezzo e scadenze di patente e polizza (colonne consentite in migrations/861)",
+        "perche": "fuori lotto, tema di permessi (S04)"
+      },
+      {
+        "cosa": "[L08] prontoPerLaVendita.ts righe 243-819, visionShared.ts, rehostImages.ts dopo la riga 60",
+        "perche": "IA per i negozi spenta al lancio (AI_NEGOZI_ACCESA=false, letto da lib/ai/client.ts:217); lo scarico delle immagini esterne è perimetro S04"
+      },
+      {
+        "cosa": "[L08] righe-dal-file.ts nel flusso reale del caricamento da file",
+        "perche": "spento al lancio (CARICAMENTO_DA_FILE_ACCESO=false)"
+      },
+      {
+        "cosa": "[L08] le cifre del compenso del giro e dei contanti",
+        "perche": "perimetro S02; il flusso dei giri e della conferma dei contanti è stato guardato e regge"
+      },
+      {
+        "cosa": "[L08] regole per riga di product_variants, cod-proof e della vista ordini_disponibili_rider",
+        "perche": "perimetro S04 (permessi del database)"
+      },
+      {
+        "cosa": "[capo] l'app minima del negozio (Android) che mostra gli ordini",
+        "perche": "non è in questo deposito: chi verifica la variante non l'ha potuta guardare"
+      },
+      {
+        "cosa": "[capo] quanti prodotti, conversazioni e varianti reali toccano i difetti",
+        "perche": "il database vero è vietato: le frequenze negli impatti sono stime"
+      },
+      {
+        "cosa": "app/api/vision/extract-product/route.ts",
+        "perche": "letto solo a cerca-parole su import, guardie e scritture: funzione spenta al lancio o fuori lotto"
+      },
+      {
+        "cosa": "app/api/vision/extract-products/route.ts",
+        "perche": "letto solo a cerca-parole su import, guardie e scritture: funzione spenta al lancio o fuori lotto"
+      },
+      {
+        "cosa": "app/api/vision/photo-order/route.ts",
+        "perche": "letto solo a cerca-parole su import, guardie e scritture: funzione spenta al lancio o fuori lotto"
+      },
+      {
+        "cosa": "app/api/products/[id]/external-refresh/route.ts",
+        "perche": "letto solo a cerca-parole su import, guardie e scritture: funzione spenta al lancio o fuori lotto"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S07-004",
+      "trovato_da": "L08",
+      "dimensione": "privacy-legale",
+      "titolo": "La scheda di un prodotto che nomina soltanto un ingrediente DOP o un vino DOC prende il bollino «DOP» o «DOC»: il cliente crede di comprare un prodotto a denominazione protetta, e il negozio rischia una sanzione per un marchio che non ha mai dichiarato",
+      "severita": "grave",
+      "file": "lib/products/qualityMarks.ts:33-43 · lib/products/qualityMarks.ts:83-90 · app/product/[id]/page.tsx:645 · app/product/[id]/page.tsx:1050",
+      "descrizione": "deriveQualityMarks unisce nome, descrizione e tag del prodotto in un unico testo (riga 85) e accende il bollino di origine appena trova la sigla in maiuscolo come parola a sé (righe 86-90), senza guardare la negazione («non DOP»), il ruolo della parola (ingrediente, abbinamento) né la categoria. La scheda prodotto passa il prodotto intero (page.tsx:645) e mostra il bollino accanto al titolo (page.tsx:1050) col tooltip «Denominazione di Origine Protetta». Il negoziante non ha nessuna casella per dire se il prodotto è davvero DOP. Per Bio, Vegano, Senza glutine e Senza lattosio il sito ha già scelto il contrario: valgono solo con la casella spuntata del negoziante (lib/queries/catalogo.ts:125-139).",
+      "impatto": "Un sabato un forno di Piacenza mette in vendita «Focaccia farcita» con la descrizione «farcita con Coppa Piacentina DOP e Grana Padano DOP»: sulla focaccia compare il bollino «DOP». Una salumeria scrive «Salame nostrano, non DOP» e prende lo stesso il bollino DOP; un caseificio scrive «ottimo con un Gutturnio DOC» e il formaggio diventa «DOC». A Piacenza (tre salumi DOP, Grana Padano, Gutturnio) è una frase frequente nelle descrizioni: il cliente è ingannato sulla qualità, e l'uso indebito di una denominazione protetta nella pubblicità è sanzionato (D.Lgs. 297/2004).",
+      "fix": "Il bollino di origine si accende solo da un dato strutturato, come per Bio e Vegano: un campo «Denominazione (DOP/IGP/DOC…)» negli attributi della categoria Alimentari, scelto dal negoziante; il testo libero non accende più niente. In attesa, togliere la parte 1) di deriveQualityMarks (righe 83-90) o limitarla al solo nome del prodotto, sotto Alimentari e senza negazione davanti.",
+      "causa_radice": "La regola dei marchi è stata riparata per Bio, Vegano e le altre voci spostandole sulle caselle del negoziante; le denominazioni protette sono rimaste su una ricerca di parole nel testo libero, che non distingue «il prodotto è DOP» da «la parola DOP compare».",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run tests/unit/radiografia-s07/L08-1.test.ts  (il file di prova sta nello scratchpad della sessione S07: prove/L08-1.test.ts; va copiato in marketplace/tests/unit/radiografia-s07/)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "3 rossi su 3: focaccia «con Coppa Piacentina DOP», atteso nessun DOP, ricevuto ['DOP']; «Salame nostrano, non DOP», atteso nessun DOP, ricevuto ['DOP']; formaggio «in abbinamento a un Gutturnio DOC», atteso nessun DOC, ricevuto ['DOC'].",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (V4): rilanciata la prova, 3 rossi come scritto, funzione vera senza mock; la scheda carica nome e descrizione (catalogo.ts:77-78) e mostra il bollino a page.tsx:1050 senza filtro; non riparato su main; grave regge",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-008",
+      "trovato_da": "L04",
+      "dimensione": "qa-flussi",
+      "titolo": "Il negozio non vede quale taglia o formato ha scelto il cliente: nella scheda ordine due magliette S e L sembrano la stessa cosa, e prepara quella sbagliata",
+      "severita": "grave",
+      "file": "app/seller/orders/[id]/page.tsx:219 · app/seller/orders/[id]/page.tsx:554 · app/seller/orders/[id]/page.tsx:730-748 · lib/ordini/riga-ordine.ts:31-39 · app/api/orders/cod/route.ts:1947-1954 · app/orders/[id]/page.tsx:863",
+      "descrizione": "Il cliente sceglie la variante (taglia, formato, colore) e la cassa la salva in order_items.variant_label (cod/route.ts:1953); il nome salvato sulla riga resta solo il nome del prodotto (trigger della migrazione 140). La scheda ordine del negozio legge variant_label (page.tsx:219) ma la passa solo al riquadro del reso (:554); il riquadro «Da preparare» (:730-748) mostra solo nomeDellaRigaOrdine(it) (:743), cioè il nome senza variante, più prezzo e quantità. Nell'email «Nuovo ordine» al negozio non c'è nessuna riga d'articolo. Il cliente invece la variante la vede nella sua pagina (app/orders/[id]/page.tsx:863).",
+      "impatto": "Martedì 8 dicembre un negozio vende la focaccia in due formati, 500 g a 4 euro e 1 kg a 7 euro: il cliente ordina 1 kg in contanti, il negozio legge «Focaccia ×1» e prepara quella da 500 g. Il cliente paga 7 euro alla porta per la cosa sbagliata, oppure la rifiuta e il fattorino fa un giro a vuoto. Con due taglie dello stesso capo il negozio vede due righe identiche «Maglietta ×1».",
+      "fix": "Nel riquadro «Da preparare» mostrare it.variant_label sotto il nome, come fanno già la pagina del cliente (app/orders/[id]/page.tsx:863) e il riquadro del reso (components/seller/ReturnRequestCard.tsx:282); meglio una funzione unica in lib/ordini/riga-ordine.ts (nome più variante) usata da tutte le viste del negozio, e le righe con la variante anche nell'email «Nuovo ordine» (lib/email/templates.ts:227).",
+      "causa_radice": "Le varianti sono arrivate dopo, in una colonna a parte (migrazione 080); la copia del nome sulla riga (migrazione 140) prende solo products.name; la scheda del negozio ha cominciato a leggere variant_label solo per il reso (26/11), mai per la preparazione, e nessuna prova disegna una riga con variante dal lato negozio.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run tests/unit/radiografia-s07/L04-1.test.ts  (il file di prova sta nello scratchpad della sessione S07: prove/L04-1.test.ts; va copiato in marketplace/tests/unit/radiografia-s07/)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1 rosso, riprodotto due volte: la pagina vera disegnata con due righe «Maglietta MyCity», Taglia S e Taglia L; atteso che «Da preparare» contenga «Taglia S», ricevute due righe uguali «Maglietta MyCity 20,00 € × 1» senza taglia",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (V2): rilanciata la prova, 1 rosso come scritto, pagina vera con i dati nella forma della lettura vera; nessun'altra strada porta la variante al negozio (elenco ordini, etichetta ed email «Nuovo ordine» senza articoli, nemmeno la scheda dell'admin); non riparato su main; grave regge",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "scartati": [
+    {
+      "id": "S07-001",
+      "perche": "vero ma minore (regola ⑳): il pulsante apre la chat, ma il negozio riceve email e campanella e la scheda mostra già il telefono; trovato anche da L02 e L05"
+    },
+    {
+      "id": "S07-002",
+      "perche": "smentito: pricing.mycity_gratuita (1/12) dice che stare su MyCity non costa niente e si pagano solo i servizi; il residuo «finché non incassi» è minore"
+    },
+    {
+      "id": "S07-003",
+      "perche": "vero ma minore (regola ⑳): il dettaglio di ogni ordine mostra nome, telefono e indirizzo del cliente; manca solo l'esportazione, già aperta come minore nel registro"
+    },
+    {
+      "id": "S07-005",
+      "perche": "vero ma minore (regola ⑳): prima di pubblicare il negoziante vede pezzi = 1 e la spunta «illimitata» tolta; la copia smette di vendere, nessun soldo perso"
+    },
+    {
+      "id": "S07-006",
+      "perche": "vero ma minore (regola ⑳): servono più di 500 messaggi in una sola conversazione cliente-negozio, circa 125 giorni a 4 al giorno: caso raro oggi"
+    },
+    {
+      "id": "S07-007",
+      "perche": "smentito: dal 28/11 la carta si accende negozio per negozio (lib/stripe/carta-del-negozio.ts) e l'onboarding Stripe non guarda l'interruttore: nessuna attesa reciproca"
+    }
+  ],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
-  "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "domande_per_nicola": [
+    "Chi si iscrive da solo su /sell, dopo l'approvazione resta nascosto e la dashboard gli dice di scegliere un abbonamento; solo «Solo MyCity» scelto da un agente lo rende visibile. «MyCity è gratuita» (1/12) vale anche per chi si iscrive da solo?",
+    "La tua regola del 31/10 («Contatta il negozio» dalla scheda prodotto = WhatsApp o telefono, niente chat) non è mai arrivata nel sito. Vale ancora? E il pulsante «Prenota» dei servizi segue la stessa regola?",
+    "La frase del prezzo ai negozi dice «Nessun canone finché non incassi», che fa pensare a un canone futuro. Con «MyCity è gratuita, si pagano solo i servizi» la riscriviamo così?",
+    "Il registro dice ancora che il prezzo barrato scritto a mano è spento al lancio, ma il 29/11 hai deciso di tenerlo (risposte di Nicola, voce 38). Aggiorniamo il registro?",
+    "La vetrina è chiusa ai negozi in verifica, mentre la regola della modalità demo dice che «preparano vetrina e prodotti». La tua decisione del 24/11 valeva solo per i prodotti o anche per la vetrina?",
+    "Lo strumento con cui questa sessione ha mandato un secondo difetto ai verificatori già partiti non è sorvegliato da nessun freno: lo agganciamo nelle impostazioni o lo mettiamo fra le esenzioni?"
+  ],
+  "conto": {
+    "agenti": 12,
+    "permesso_regista": "nessun permesso oltre 12 (ritirato 3/12 01:01)",
+    "usd": 43.01,
+    "usd_perche": "usage.cost_usd di get_session letto alla fine (aggiornato dal servizio alle 01:00); i pochi passi dopo non sono contati",
+    "token_sessione": {
+      "turni": 58,
+      "input": 117,
+      "scritti_cache": 278067,
+      "letti_cache": 13203010,
+      "uscita": 75118,
+      "entrata_totale": 13481194
+    },
+    "token_subagenti": {
+      "agenti": 12,
+      "turni": 959,
+      "input": 1920,
+      "scritti_cache": 2152748,
+      "letti_cache": 142075686,
+      "uscita": 470167,
+      "entrata_totale": 144230354
+    },
+    "nota": "8 cercatori (uno per lotto) e 4 verificatori; per stare nel tetto di 12 ogni verificatore ha controllato 2 gravi (regista, 3/12 01:01). Lotti da 202-299 KB: 188-306 mila token per cercatore."
+  }
 }
