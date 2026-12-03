@@ -9,7 +9,7 @@ stato: 3 ondate fatte; #405 #411 #415 unite e chiuse; 4 rami e 2 migrazioni aspe
 
 ## Stato adesso (2026-12-03 03:00)
 - 02:59 mycity#415 unita (1a535c1): voce delle foto dei resi chiusa nel registro (`chiusure-415/`), prova verde su main.
-  Prima è entrata la #410 con `999zm`: per le recensioni il primo numero libero è `999zn`. Rilascio dopo CI spento:
+  Prima è entrata la #410 con `999zm`: per le recensioni il primo numero libero è `999zo`. Rilascio dopo CI spento:
   Vercel pubblica a ogni unione.
 
 - Ondata 3 (`wf_5a66b57d-5c9`) finita: regge solo foto dei resi (`ab9d099`, chiude la grave «foto dei resi nel secchio
@@ -21,7 +21,7 @@ stato: 3 ondate fatte; #405 #411 #415 unite e chiuse; 4 rami e 2 migrazioni aspe
   ordine fermo (`chiusure-411/`); la posizione era già gia_riparato_prima (nota). Foto ricucite su main `15a941d`
   → `73e5542`, copertura registrata, PR mycity#415.
 - ATTENZIONE (altra sessione, 02:52): il numero 999zm è già della mycity#410. Se le recensioni si uniscono, la loro
-  migrazione va rinumerata al primo libero (`ls migrations | grep 999z` su main, probabile 999zn) + `npm run db:types`.
+  migrazione va rinumerata al primo libero (`ls migrations | grep 999z` su main, oggi 999zo) + `npm run db:types`.
 - Aspettano Nicola: «ok migrazioni» (999zl, poi quella delle recensioni) · rami ondata 2 (email, allergeni) · rami ondata 3 (recensioni,
   voto).
 
