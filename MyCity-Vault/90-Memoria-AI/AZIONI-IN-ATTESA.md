@@ -2393,22 +2393,31 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 <!-- SUPERVISIONE-NEGOZI:FINE -->
 
 ## Scegli cosa fare del controllo sui fogli della visita, bocciato tre volte (aggiunta 2026-12-03 23:25)
-- **Reparto:** @vendite e la squadra conquista negozi, con l'AD.
+- **Reparto:** @vendite, con l'AD.
 - **Colore:** 🟡. Non tocca soldi, negozi o clienti.
-- **Il perché:** il controllo rilegge il foglio della visita e diventa rosso sulle frasi false: prezzi vecchi, bandi chiusi, garanzie mai firmate. Al terzo collaudo, su 33 frasi false scritte in modo nuovo, ne ha prese 2. Al terzo rosso non si fa un quarto giro: scegli tu.
-- **Contenuto, le tre strade:** 1. **Restringi (la consiglio):** resta da lanciare a mano, con la promessa stretta già scritta nella pagina della squadra. Costo zero. 2. **Semplifica:** un comando scrive in cima al foglio «I fatti di oggi» presi dal registro, e il controllo rifiuta ogni euro o percentuale fuori da lì. Un giro di costruzione e uno di collaudo. 3. **Continua:** un quarto giro con le 31 frasi passate. Lo sconsiglio.
-- **Cosa cambia:** con la prima il foglio si rilegge a occhio. Con la seconda un prezzo sbagliato non entra più nel foglio.
+- **Il perché:** su 33 frasi false scritte in modo nuovo il controllo ne ha prese 2. Al terzo rosso scegli tu.
+- **Contenuto:** le tre strade sono in consegne/vendite/2026-12-03-due-scelte-squadra-conquista.md. Consiglio «restringi»: resta da lanciare a mano.
+- **Cosa cambia:** con «restringi» il foglio si rilegge a occhio. Con «semplifica» un prezzo sbagliato non entra più.
 - **Se va bene:** rispondi «restringi», «semplifica» o «continua».
 
 ---
 
 ## Fai sistemare quattro righe vecchie del registro e del contesto, che dicono il contrario di oggi (aggiunta 2026-12-03 23:25)
 - **Reparto:** l'AD, con @vendite.
-- **Colore:** 🟡. Si riscrivono righe che i senior leggono prima di proporre qualcosa ai negozi.
-- **Il perché:** il terzo collaudo ha seguito una riga vecchia e ha proposto a una frutta e verdura due funzioni che non ci sono.
-- **Contenuto:** 1. `strategia.segmenti-onboarding` (23/11: anti-spreco, richiami, pre-ordini) contro `negozi.prima-ondata` (1/11: tutto fuori). 2. `negozi.modalita-demo` (27/11: senza abbonamento non si vede) contro `pricing.mycity_gratuita` (Nicola, 1/12: «Sì, entra e vende»). 3. `strategia.linee-ricavo` (11/8) dice ancora 50 € al mese. 4. `CONTESTO_BUSINESS.md` §4-§5 e il riassunto dei paletti in `CLAUDE.md` dicono ancora «zero commissioni sullo scontrino»: il paletto è cambiato il 1/11 (`prodotto.paletti`).
-- **Cosa cambia:** i senior trovano una risposta sola alla stessa domanda, invece di fermarsi a chiederti.
-- **Se va bene:** rispondi «sì righe vecchie». Ti mostro i due file tuoi prima di toccarli.
+- **Colore:** 🟡. Sono righe che i senior leggono prima di proporre qualcosa ai negozi.
+- **Contenuto:** le quattro righe sono nello stesso documento. Una dice che senza abbonamento la vetrina non si vede, ma il 1/12 hai detto «Sì, entra e vende».
+- **Cosa cambia:** i senior trovano una risposta sola, invece di fermarsi a chiederti.
+- **Se va bene:** rispondi «sì righe vecchie». I due file tuoi li tocco solo dopo il tuo sì al testo.
+
+---
+
+## Decidi se nascondere anche fuori dal registro le due falle rese riservate stasera (aggiunta 2026-12-03 22:55)
+- **Reparto:** la regia sesta della radiografia completa, per l'AD.
+- **Colore:** 🟡. Riscrivere file della memoria è reversibile, ma Nicola ha detto che la storia non si riscrive: si chiede prima.
+- **Il perché:** alle 20:42 Nicola ha reso riservate due voci nel registro, solo lì. Oggi sono R343 e R344.
+- **Contenuto:** il testo vecchio dei due titoli resta in file vivi che non sono storia. Sono una riga della bacheca delle sessioni del 3/12 20:42 e sette file della cartella consegne/radiografia/2026-12-02-tutto. L'elenco è nel referto consegne/audit/2026-12-03-radiografia.md, in fondo.
+- **Cosa cambia:** con un sì riscrivo quei titoli con la forma «Falla di sicurezza R343» e «R344», senza toccare la storia né i rami vecchi. Con un no restano come sono.
+- **Se va bene:** la regia controlla con una ricerca che i due titoli vecchi non compaiano più nei file vivi.
 
 ---
 

@@ -1,13 +1,13 @@
 {
   "_cosa_e": "🔁 CHIUSURA-LOOP (AR-009): stato di copertura e freschezza dei quaderni memoria-squadra (roster da .claude/agents/). La sonda flagga mancanti/fermi/vuoti così il loop di apprendimento non resta decorativo. Scritto da cervello/chiusura-loop.mjs.",
   "_cosa_NON_prova": "Non prova che un ESITO sia VERO. Conta righe e date: se un reparto scrive «atteso 10 → reale 12» senza aver misurato niente, qui risulta vivo e puntuale. La verità del numero la giudica la calibrazione (che pretende una fonte esterna al quaderno), non questo conteggio.",
-  "aggiornato": "2026-12-03 23:29",
+  "aggiornato": "2026-12-03 22:54",
   "soglia_giorni": 7,
-  "totale": 130,
+  "totale": 122,
   "mancanti": 0,
   "vuoti": 67,
   "fermi": 107,
-  "vivi": 23,
+  "vivi": 15,
   "reparti_fermi": [
     "accessibility",
     "account-negozi",
@@ -139,29 +139,21 @@
     "quota_voce_dominante": null,
     "reparti_muti": [
       "ai-video",
-      "allenatore-vendita",
       "builder-automazioni",
-      "business-case-negozio",
       "chief-of-staff",
       "content-social",
       "corporate-strategy",
       "devops-sre",
       "direttore-creativo",
-      "esperto-mestieri",
       "frontend-dev",
-      "gestione-obiezioni",
-      "negoziatore",
-      "passaparola-negozianti",
       "people-talent",
       "product-manager",
-      "prova-sociale",
-      "psicologo-negoziante",
       "qa",
       "security",
       "tech",
       "vendite"
     ],
-    "reparti_muti_conteggio": 22,
+    "reparti_muti_conteggio": 14,
     "peer_review": {
       "richieste": 1,
       "con_risposta": 0,
@@ -213,7 +205,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 156,
+      "giorni_fa": 155,
       "vuoto": false,
       "fermo": true
     },
@@ -224,7 +216,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 156,
+      "giorni_fa": 155,
       "vuoto": false,
       "fermo": true
     },
@@ -246,17 +238,6 @@
       "mancante": false,
       "righe_esito": 2,
       "ultimo_esito": "2026-12-03 12:57",
-      "giorni_fa": 0,
-      "vuoto": false,
-      "fermo": false
-    },
-    {
-      "reparto": "allenatore-vendita",
-      "deroga": false,
-      "esiste": true,
-      "mancante": false,
-      "righe_esito": 1,
-      "ultimo_esito": "2026-12-03 22:39",
       "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
@@ -383,17 +364,6 @@
       "fermo": false
     },
     {
-      "reparto": "business-case-negozio",
-      "deroga": false,
-      "esiste": true,
-      "mancante": false,
-      "righe_esito": 1,
-      "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 0,
-      "vuoto": false,
-      "fermo": false
-    },
-    {
       "reparto": "business-plan-bancabile",
       "deroga": false,
       "esiste": true,
@@ -510,7 +480,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 156,
+      "giorni_fa": 155,
       "vuoto": false,
       "fermo": true
     },
@@ -576,7 +546,7 @@
       "mancante": false,
       "righe_esito": 3,
       "ultimo_esito": "2026-08-21",
-      "giorni_fa": 105,
+      "giorni_fa": 104,
       "vuoto": false,
       "fermo": true
     },
@@ -587,7 +557,7 @@
       "mancante": false,
       "righe_esito": 22,
       "ultimo_esito": "2026-09-01 12:13",
-      "giorni_fa": 94,
+      "giorni_fa": 93,
       "vuoto": false,
       "fermo": true
     },
@@ -664,7 +634,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 156,
+      "giorni_fa": 155,
       "vuoto": false,
       "fermo": true
     },
@@ -675,7 +645,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 156,
+      "giorni_fa": 155,
       "vuoto": false,
       "fermo": true
     },
@@ -702,24 +672,13 @@
       "fermo": true
     },
     {
-      "reparto": "esperto-mestieri",
-      "deroga": false,
-      "esiste": true,
-      "mancante": false,
-      "righe_esito": 1,
-      "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 0,
-      "vuoto": false,
-      "fermo": false
-    },
-    {
       "reparto": "finanza",
       "deroga": false,
       "esiste": true,
       "mancante": false,
       "righe_esito": 24,
       "ultimo_esito": "2026-07-23 12:24",
-      "giorni_fa": 134,
+      "giorni_fa": 133,
       "vuoto": false,
       "fermo": true
     },
@@ -812,17 +771,6 @@
       "fermo": true
     },
     {
-      "reparto": "gestione-obiezioni",
-      "deroga": false,
-      "esiste": true,
-      "mancante": false,
-      "righe_esito": 1,
-      "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 0,
-      "vuoto": false,
-      "fermo": false
-    },
-    {
       "reparto": "grant-writer",
       "deroga": false,
       "esiste": true,
@@ -851,7 +799,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 156,
+      "giorni_fa": 155,
       "vuoto": false,
       "fermo": true
     },
@@ -1054,17 +1002,6 @@
       "fermo": true
     },
     {
-      "reparto": "negoziatore",
-      "deroga": false,
-      "esiste": true,
-      "mancante": false,
-      "righe_esito": 1,
-      "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 0,
-      "vuoto": false,
-      "fermo": false
-    },
-    {
       "reparto": "new-verticals",
       "deroga": false,
       "esiste": true,
@@ -1129,17 +1066,6 @@
       "giorni_fa": 137,
       "vuoto": false,
       "fermo": true
-    },
-    {
-      "reparto": "passaparola-negozianti",
-      "deroga": false,
-      "esiste": true,
-      "mancante": false,
-      "righe_esito": 1,
-      "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 0,
-      "vuoto": false,
-      "fermo": false
     },
     {
       "reparto": "people-talent",
@@ -1241,28 +1167,6 @@
       "fermo": true
     },
     {
-      "reparto": "prova-sociale",
-      "deroga": false,
-      "esiste": true,
-      "mancante": false,
-      "righe_esito": 1,
-      "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 0,
-      "vuoto": false,
-      "fermo": false
-    },
-    {
-      "reparto": "psicologo-negoziante",
-      "deroga": false,
-      "esiste": true,
-      "mancante": false,
-      "righe_esito": 1,
-      "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 0,
-      "vuoto": false,
-      "fermo": false
-    },
-    {
       "reparto": "public-policy",
       "deroga": false,
       "esiste": true,
@@ -1289,9 +1193,9 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 54,
-      "ultimo_esito": "2026-12-03 02:39",
-      "giorni_fa": 1,
+      "righe_esito": 55,
+      "ultimo_esito": "2026-12-03 22:48",
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -1390,7 +1294,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 156,
+      "giorni_fa": 155,
       "vuoto": false,
       "fermo": true
     },
@@ -1522,7 +1426,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 156,
+      "giorni_fa": 155,
       "vuoto": false,
       "fermo": true
     },
@@ -1566,7 +1470,7 @@
       "mancante": false,
       "righe_esito": 11,
       "ultimo_esito": "2026-08-21",
-      "giorni_fa": 105,
+      "giorni_fa": 104,
       "vuoto": false,
       "fermo": true
     },
@@ -1575,9 +1479,9 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 31,
-      "ultimo_esito": "2026-12-03 23:29",
-      "giorni_fa": 0,
+      "righe_esito": 29,
+      "ultimo_esito": "2026-12-01 23:08",
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },

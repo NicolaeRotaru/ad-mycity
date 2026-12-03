@@ -1,6 +1,6 @@
 {
  "data": "2026-07-03 06:28",
- "aggiornato": "2026-12-03 23:29",
+ "aggiornato": "2026-12-03 22:48",
  "lezioni": [
   {
    "id": "L-2026-0814-002",
@@ -10361,9 +10361,9 @@
      "ref": "freno rosso nel cancello: sorvegliante del delta"
     },
     {
-     "quando": "2026-12-03 22:27",
+     "quando": "2026-10-11 05:57",
      "ref": "freno rosso nel cancello: sorvegliante del delta",
-     "volte": 20
+     "volte": 19
     }
    ]
   },
@@ -10465,9 +10465,9 @@
      "ref": "freno rosso nel cancello: sorvegliante del delta"
     },
     {
-     "quando": "2026-12-03 22:27",
+     "quando": "2026-10-11 05:57",
      "ref": "freno rosso nel cancello: sorvegliante del delta",
-     "volte": 20
+     "volte": 19
     }
    ]
   },
@@ -10577,9 +10577,9 @@
      "ref": "freno rosso nel cancello: sorvegliante del delta"
     },
     {
-     "quando": "2026-12-03 22:27",
+     "quando": "2026-10-11 05:57",
      "ref": "freno rosso nel cancello: sorvegliante del delta",
-     "volte": 20
+     "volte": 19
     }
    ]
   },
@@ -10614,9 +10614,9 @@
      "ref": "freno rosso nel cancello: sorvegliante del delta"
     },
     {
-     "quando": "2026-12-03 22:27",
+     "quando": "2026-10-11 05:57",
      "ref": "freno rosso nel cancello: sorvegliante del delta",
-     "volte": 20
+     "volte": 19
     }
    ]
   },
@@ -10651,9 +10651,9 @@
      "ref": "freno rosso nel cancello: verdetti senza lettore"
     },
     {
-     "quando": "2026-12-03 23:29",
+     "quando": "2026-12-03 22:48",
      "ref": "freno rosso nel cancello: verdetti senza lettore",
-     "volte": 57
+     "volte": 56
     }
    ]
   },
@@ -10778,9 +10778,9 @@
      "ref": "freno rosso nel cancello: sorvegliante del delta"
     },
     {
-     "quando": "2026-12-03 22:27",
+     "quando": "2026-10-11 05:57",
      "ref": "freno rosso nel cancello: sorvegliante del delta",
-     "volte": 20
+     "volte": 19
     }
    ]
   },
@@ -10842,9 +10842,9 @@
      "ref": "freno rosso nel cancello: sorvegliante del delta"
     },
     {
-     "quando": "2026-12-03 22:27",
+     "quando": "2026-10-11 05:57",
      "ref": "freno rosso nel cancello: sorvegliante del delta",
-     "volte": 20
+     "volte": 19
     }
    ]
   },
@@ -10879,9 +10879,9 @@
      "ref": "freno rosso nel cancello: verdetti senza lettore"
     },
     {
-     "quando": "2026-12-03 23:29",
+     "quando": "2026-12-03 22:48",
      "ref": "freno rosso nel cancello: verdetti senza lettore",
-     "volte": 57
+     "volte": 56
     }
    ]
   },
@@ -10913,9 +10913,9 @@
      "ref": "freno rosso nel cancello: verdetti senza lettore"
     },
     {
-     "quando": "2026-12-03 23:29",
+     "quando": "2026-12-03 22:48",
      "ref": "freno rosso nel cancello: verdetti senza lettore",
-     "volte": 57
+     "volte": 56
     }
    ]
   },
@@ -10947,9 +10947,9 @@
      "ref": "freno rosso nel cancello: sorvegliante del delta"
     },
     {
-     "quando": "2026-12-03 22:27",
+     "quando": "2026-10-11 05:57",
      "ref": "freno rosso nel cancello: sorvegliante del delta",
-     "volte": 20
+     "volte": 19
     }
    ]
   },
@@ -10981,9 +10981,9 @@
      "ref": "freno rosso nel cancello: sorvegliante del delta"
     },
     {
-     "quando": "2026-12-03 22:27",
+     "quando": "2026-10-11 05:57",
      "ref": "freno rosso nel cancello: sorvegliante del delta",
-     "volte": 20
+     "volte": 19
     }
    ]
   },
@@ -11138,9 +11138,9 @@
      "ref": "freno rosso nel cancello: sorvegliante del delta"
     },
     {
-     "quando": "2026-12-03 22:27",
+     "quando": "2026-10-11 05:57",
      "ref": "freno rosso nel cancello: sorvegliante del delta",
-     "volte": 20
+     "volte": 19
     }
    ]
   },
@@ -11389,9 +11389,9 @@
      "ref": "freno rosso nel cancello: verdetti senza lettore"
     },
     {
-     "quando": "2026-12-03 23:29",
+     "quando": "2026-12-03 22:48",
      "ref": "freno rosso nel cancello: verdetti senza lettore",
-     "volte": 45
+     "volte": 44
     }
    ]
   },
@@ -11613,9 +11613,9 @@
      "ref": "freno rosso nel cancello: sorvegliante del delta"
     },
     {
-     "quando": "2026-12-03 22:27",
+     "quando": "2026-10-11 05:57",
      "ref": "freno rosso nel cancello: sorvegliante del delta",
-     "volte": 5
+     "volte": 4
     }
    ],
    "gate": "node cervello/test/sorvegliante.test.mjs",
