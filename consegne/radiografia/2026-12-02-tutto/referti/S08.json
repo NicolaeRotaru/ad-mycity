@@ -1,7 +1,7 @@
 {
   "sessione": "S08",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 17:37",
+  "aggiornato": "2026-12-03 17:41",
   "finita": false,
   "lotti": [
     {
@@ -655,8 +655,8 @@
       "prova_eseguita": true,
       "esito_prova": "Il test monta la pagina vera con React Query vero, la rotta admin vera per contanti-da-stripe e un Supabase finto che applica i filtri (copia dell'attrezzatura di riparazione-r05-bonifici-del-lunedi.test.tsx). Il finto fa fallire la sola tabella `returns`. Risultato: 1 superato, 1 fallito. Controllo (resi letti): «Da versare lunedì 25,00 €» e riga «Da versare». Difetto (resi non letti): DA VERSARE LUNEDI = «0,00 €», RIGA = «#CONTAN18 novContanti25,00 €Fermo: reclamo o contestazione», AVVISO RESI = false. AssertionError: «nessun reclamo esiste, ma la riga dice Fermo: reclamo o contestazione».",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova, rossa come scritto (0,00 € e «Fermo: reclamo» senza avviso con la sola lettura dei resi caduta); grave al limite; identico su main 7560b76",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -677,8 +677,8 @@
       "prova_eseguita": true,
       "esito_prova": "ROSSO (1 failed). Riga stampata: ESITO 200 {ok:true, archiviata:{id:…, n8n:spento}} accesso chiuso: true ordine: ACCEPTED. AssertionError: archiviato con un ordine pagato aperto, accesso del negozio chiuso, nessun avviso.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova, rossa (200 ok, accesso chiuso, ordine pagato ACCEPTED); nessun blocco nel database né nella pagina; grave al limite; identico su main 7560b76",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -699,74 +699,8 @@
       "prova_eseguita": true,
       "esito_prova": "ROSSO (1 failed). Il finto database applica davvero i filtri (attrezzo esistente tests/unit/_onda3-r16-finto-sorvegliante.ts) e contiene due ordini: uno CANCELED, carta, PAID, refunded_amount_cents 0, annullato 3 ore fa; uno con payout_status REVERSAL_FAILED. Uscita: ESITO 200 {alerts:0, message:No anomalies detected, chiavi:[]} · STORNO_FALLITO_SORVEGLIATO false · AssertionError: nessun allarme per l'ordine annullato con i soldi ancora trattenuti.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
-      "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false
-    },
-    {
-      "id": "S08-004",
-      "trovato_da": "L04",
-      "dimensione": "api-backend",
-      "titolo": "Se il servizio push rifiuta tutte le notifiche, il telefono del negozio non suona e nessun allarme lo segnala: il giro risponde «tutto a posto»",
-      "severita": "grave",
-      "file": "lib/push/send.ts:150-171 · app/api/cron/send-push/route.ts:241-253 · app/api/cron/send-push/route.ts:59 · app/api/cron/send-push/route.ts:281 · lib/api/middleware.ts:776-805 · lib/logger.ts:523-527 · lib/health/checks.ts:207-215",
-      "descrizione": "In sendPushToUser, solo 404 e 410 sono trattati come errori definitivi (lib/push/send.ts:153). Ogni altro rifiuto (401 o 403 per chiavi VAPID che non corrispondono all'iscrizione del telefono, 400, 413, 429, 5xx, timeout) finisce in un logger.warn (:164-167). Sul server logger.warn scrive solo nella console di Vercel (lib/logger.ts:523-527): niente Sentry e niente conto ERRORI_DEL_SITO. Il giro send-push conta questi casi come «retried» (route.ts:241-253), ridà la notifica al giro dopo e risponde 200 {ok:true} (:281). Così withCronAuth scrive sia il battito sia la riga «send-push:riuscito» (middleware.ts:804), e CRON_IN_ERRORE non può scattare. La notifica viene riletta solo per 60 minuti (route.ts:59), poi esce dalla finestra e non parte mai. Nessuna riga resta da nessuna parte. Anche /status mostra «Notifiche push: Operativo» solo perché le due chiavi sono presenti (checks.ts:207-215), e /api/health guarda solo la loro presenza.",
-      "impatto": "Esempio: sabato 5/12 alle 8:10 arriva a Pane Quotidiano un ordine in contanti da 12,50 €. La campanella «Nuovo ordine!» (category 'order', app/api/orders/cod/route.ts:2033-2038) viene tentata 12 volte in un'ora, rifiutata con 403 tutte le volte, e poi abbandonata. Il telefono del fornaio non suona. Basta una rotazione delle chiavi VAPID senza un nuovo deploy perché il sito non faccia più suonare nessun telefono, né quello del negozio né quello di Nicola per i suoi avvisi. Restano verdi /api/health, /status, il semaforo dei lavori e Sentry, quindi il primo livello di «controllo.tre-livelli» si spegne senza che nessuno lo veda.",
-      "fix": "Trattare 400, 401, 403 e 413 come rifiuti definitivi, scritti con logger.error e un notifyAdmins una volta al giorno per servizio («le notifiche push vengono rifiutate: chiavi VAPID?»). In send-push, se nel giro risultano sent===0 e retried>0, scrivere logger.error e rispondere 500, così scatta CRON_IN_ERRORE. Aggiungere in operational-alerts un sensore sullo stato: notifiche 'order' più vecchie di 15 minuti con pushed_at nullo → allarme PUSH_NON_PARTITE. In checkPush, mostrare «Operativo» solo se nell'ultima ora c'è stata almeno una consegna riuscita.",
-      "causa_radice": "Il contratto «delivered/total» distingue solo «niente da consegnare» da «fallimento passeggero». Ogni rifiuto che non è 404/410 è considerato passeggero per definizione. In più il livello warn lato server non arriva a nessun sorvegliante, e la risposta del giro dice ok qualunque cosa sia successa alle consegne.",
-      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L04/_s08_l04_push_muta.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l04_push_muta.test.ts -t 'dodici giri' ; rm tests/unit/_s08_l04_push_muta.test.ts",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "ROSSO. Gira il vero send-push con il vero withCronAuth e il vero sendPushToUser; il push service è finto e rifiuta con 403. Dopo 12 giri: status 200, corpo {ok:true, sent:0, processed:1, retried:1}, invii 12, errori 0, avvisi 12, battiti [send-push, send-push:riuscito], segnate []. AssertionError: la push del nuovo ordine non parte da un'ora e nessun allarme lo vede.",
-      "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
-      "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false
-    },
-    {
-      "id": "S08-005",
-      "trovato_da": "L04",
-      "dimensione": "api-backend",
-      "titolo": "Quando il telefono del negozio non è più iscritto alle notifiche, il «Nuovo ordine!» risulta consegnato e nessuno avvisa il negozio né Nicola",
-      "severita": "grave",
-      "file": "lib/push/send.ts:134 · lib/push/send.ts:153-154 · app/api/cron/send-push/route.ts:248-251 · components/Navbar.tsx:201-206",
-      "descrizione": "Quando il servizio push risponde 404 o 410, l'iscrizione viene cancellata in silenzio (lib/push/send.ts:153-154): non c'è nessun log e l'esito della cancellazione non viene letto. Lo stesso succede quando il negoziante esce dall'account sul telefono (Navbar.tsx:203-205) o cancella i dati di Chrome. Dal giro successivo la persona ha zero iscrizioni: sendPushToUser restituisce {delivered:0,total:0} (:134) e send-push segna la notifica come gestita, perché «non c'era niente da consegnare» (route.ts:248-251). La risposta resta 200 ok. Nel codice non esiste nessun sensore su push_subscriptions: compare solo nell'export dell'account, nella Navbar e nel pulsante di attivazione. Quindi un negozio attivo senza nessun telefono iscritto non risulta da nessuna parte.",
-      "impatto": "Esempio: martedì 8/12 il fornaio di Pane Quotidiano svuota i dati del browser, oppure esce dall'account sul telefono. Il primo ordine successivo (per esempio 18 € in contanti alle 7:45) produce la campanella «Nuovo ordine!», che viene segnata come mandata senza raggiungere nessun telefono. Succede lo stesso a tutti gli ordini seguenti, per settimane: zero errori, zero avvisi, giro verde. Rimane solo l'email: la promessa «il sito fa suonare i telefoni in pochi secondi» è falsa per quel negozio e nessuno lo sa, nemmeno Nicola, che riceve i suoi avvisi sullo stesso canale.",
-      "fix": "Quando si cancella l'ultima iscrizione di un negozio o di un amministratore (404/410), oppure quando una notifica 'order' destinata a un negozio trova total===0: scrivere logger.error e mandare un notifyAdmins una volta al giorno per persona («il telefono di Pane Quotidiano non riceve più gli avvisi: va riattivato»). Mostrare nel pannello, per ogni negozio attivo, se ha almeno un telefono iscritto. Aggiungere in operational-alerts un allarme sullo stato: negozi con ordini negli ultimi 7 giorni e zero push_subscriptions. Leggere l'esito della delete.",
-      "causa_radice": "«Nessuna iscrizione» viene trattata come una scelta di chi riceve («non c'era niente da consegnare»), anche per gli avvisi d'ordine destinati a un negozio. Nessuno ha previsto un sensore sul canale che deve far suonare il telefono.",
-      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L04/_s08_l04_push_muta.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l04_push_muta.test.ts -t '410' ; rm tests/unit/_s08_l04_push_muta.test.ts",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "ROSSO. Il push service finto risponde 410 e si fanno due giri: status [200,200], corpo {ok:true, sent:0, processed:1, retried:0}, invii 1, errori 0, avvisi 0, iscrizioni rimaste 0, segnate [n1]. AssertionError: il «Nuovo ordine» del negozio è segnato come mandato senza essere arrivato a nessun telefono, e nessun allarme lo dice.",
-      "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
-      "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false
-    },
-    {
-      "id": "S08-006",
-      "trovato_da": "L06",
-      "dimensione": "api-backend",
-      "titolo": "Se il sito non riesce a leggere l'indirizzo del negozio, l'email «Nuovo ordine» non parte e nessuno lo sa: niente riga d'errore, niente avviso a Nicola, niente coda",
-      "severita": "grave",
-      "file": "lib/stripe/webhook/ordini.ts:430-458 · app/api/orders/cod/route.ts:2127-2152 · lib/stripe/webhook/posta-non-partita.ts:37-43 · lib/stripe/webhook/comune.ts:260-274",
-      "descrizione": "Tutte e due le strade del nuovo ordine leggono l'indirizzo del negozio con admin.auth.admin.getUserById e buttano via `error`: carta lib/stripe/webhook/ordini.ts:431-433, contanti app/api/orders/cod/route.ts:2129-2131 (`const { data: sellerAuth } = await ...; if (!sellerEmail) return;`). Se Supabase Auth risponde con un errore (429, 5xx, rete) supabase-js non lancia: torna data.user=null e la funzione esce con `return` senza scrivere niente. Sulla carta il callback di provaAMandare restituisce undefined e avvisaSeLaPostaNonParte (posta-non-partita.ts:43) esce zitto perché l'esito non è {ok:false}; sui contanti si esce prima ancora di sendEmail. Risultato: nessuna sendEmail, quindi niente `rimandaA` e niente riga in email_queue, nessun notifyAdmins «Email non partita», nessun logger.error (quindi nemmeno il conto ERRORI_DEL_SITO). Sui contanti, se invece qualcosa lancia dentro alVenditore, il catch scrive solo logger.warn (cod/route.ts:2151), che sul server non va né a Sentry né al conto. Lo stesso caso per l'email di annullo al negozio è già gestito bene (lib/ordini/annulla.ts:920-926: logger.error e avviso agli amministratori): la strada più importante, il nuovo ordine, è rimasta indietro.",
-      "impatto": "Sabato 5/12 alle 9:40 una cliente ordina da Pane Quotidiano 8,50 € in contanti (o paga con la carta: Stripe ha già incassato). In quel secondo Supabase Auth risponde 429 alla lettura dell'indirizzo del negozio. Il fornaio non riceve l'email, che per il fatto avvisi.negozio è il canale del lancio; ha solo la campanella dentro il sito, e la push arriva solo dal giro a orario. Nicola non riceve l'avviso «Email non partita», nel registro non c'è una riga, la coda non la rimanda: se nessuno guarda la campanella l'ordine scade non accettato e la cliente aspetta per niente.",
-      "fix": "Nelle due strade leggere `error` di getUserById come fa lib/ordini/annulla.ts:920-926: se c'è errore o manca l'indirizzo, logger.error e notifyAdmins con unaVoltaPer (posta-non-partita:<ordine>) e, per l'errore passeggero, mettere comunque il messaggio in email_queue come posta rimandata (il giro legge l'indirizzo al momento di spedire). In alternativa far restituire al callback un esito {ok:false,error:'indirizzo del negozio non letto'} così avvisaSeLaPostaNonParte lo vede. Il catch di alVenditore nei contanti passi da logger.warn a logger.error.",
-      "causa_radice": "Le riparazioni R03-002 e R03-003 hanno messo la rete (coda e avviso) attorno a sendEmail, ma la rete scatta solo se sendEmail viene chiamata e risponde {ok:false}: la lettura dell'indirizzo prima di sendEmail è rimasta fuori, con l'errore ignorato e un `return` muto.",
-      "prova": "cd /home/user/ad-mycity/marketplace && cp /tmp/claude-0/s/980333123894/scratchpad/L06/_s08_l06_indirizzo_negozio_carta.test.ts /tmp/claude-0/s/980333123894/scratchpad/L06/_s08_l06_indirizzo_negozio_contanti.test.ts tests/unit/ && npx vitest run tests/unit/_s08_l06_indirizzo_negozio_carta.test.ts --silent=false; npx vitest run tests/unit/_s08_l06_indirizzo_negozio_contanti.test.ts --silent=false; rm tests/unit/_s08_l06_indirizzo_negozio_*.test.ts",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "ROSSO tutte e due. Carta (webhook vero handleCheckoutCompleted, getUserById finto che risponde 429): email al negozio false, errori nel registro [], avvisi agli admin 0, righe in coda 0, tabelle scritte [orders, order_items, notifications]: AssertionError «email Nuovo ordine persa e nessuno lo sa». Contanti (POST /api/orders/cod vero): email al negozio false, email al cliente true, errori [], avvisi agli admin 0, righe in coda 0: stesso AssertionError.",
-      "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova, rossa (200 «No anomalies detected» con un ordine carta annullato da 3 ore, pagato e non rimborsato, e uno storno fallito); nessun altro giro li riprende; grave regge; identico su main 7560b76",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -816,7 +750,20 @@
       "riservato": false
     }
   ],
-  "scartati": [],
+  "scartati": [
+    {
+      "id": "S08-004",
+      "perche": "vero, ma minore (regola ⑳): l'email «Nuovo ordine» e l'allarme ORDINE_DA_ACCETTARE a Nicola dopo 5 minuti coprono il danno; serve un cambio delle chiavi VAPID"
+    },
+    {
+      "id": "S08-005",
+      "perche": "vero, ma minore (regola ⑳): al lancio il canale è l'email più la telefonata di Nicola (avvisi.negozio), e l'allarme ORDINE_DA_ACCETTARE arriva a Nicola dopo 5 minuti"
+    },
+    {
+      "id": "S08-006",
+      "perche": "vero, ma minore (regola ⑳): l'allarme ORDINE_DA_ACCETTARE ogni 5 minuti, la campanella e la telefonata di Nicola coprono l'ordine; un 429 sulla lettura è improbabile"
+    }
+  ],
   "regressioni": [
     {
       "chiave": "deploy-sre|nessuna pagina admin mostra la configurazione mancante (chiave di servizio, dati del titolare)",
