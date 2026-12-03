@@ -1,7 +1,7 @@
 {
   "sessione": "S10b",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 18:19",
+  "aggiornato": "2026-12-03 18:31",
   "finita": false,
   "lotti": [
     {
@@ -551,16 +551,16 @@
       "impatto": "Un fornaio di Piacenza si iscrive oggi come venditore e spunta i Termini. Dentro legge che, dopo la prima vendita, gli arriverà un canone mensile; nel codice quel canone vale ancora 50 € (commissione.ts:95). Può rinunciare a iscriversi, oppure firmare un obbligo che MyCity non applica più. In tutti e due i casi il contratto contraddice il listino firmato da Nicola: niente costo per stare su MyCity, si pagano solo Base 100, Business 200 e Premium 300 €.",
       "fix": "Riscrivere la frase da pricing.mycity_gratuita e pricing.abbonamento, per esempio: «Stare su MyCity è gratuito: paghi solo il 10% su quello che vendi tramite MyCity. Gli abbonamenti ai servizi (Base, Business, Premium) sono una scelta a parte.» Poi alzare la versione dei Termini. Togliere il ramo «sospeso» da fraseCanone, oppure tenerlo solo per Pane Quotidiano.",
       "causa_radice": "Il 1-2/12 il prezzo è cambiato (MyCity gratuita, tre abbonamenti ai servizi), ma la frase unica dei prezzi in commissione.ts è rimasta quella del 26/10 (50 € sospesi fino al primo incasso). Termini e pagine la leggono tutti da lì. Vicino a S03-001 ma diverso: S03-001 riguarda l'addebito acceso dalle sponsorizzate, questo il testo del contratto.",
-      "prova": "node /tmp/claude-0/s/104566319849/scratchpad/prove/L01-canone.cjs; echo exit=$?",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-001.cjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "Il registro stampa «MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente» e «il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi». Le pagine: DIFETTO /terms (HTTP 200) «Nessun canone finché non incassi con MyCity.»; DIFETTO /come-funziona (HTTP 200), stessa frase; /faq e /sell senza la frase nell'HTML. exit=1",
+      "esito_prova": "exit 1: registro nuovo confermato, /terms e /come-funziona (200) contengono ancora la frase del canone",
       "perche_umano": null,
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): il registro (pricing.mycity_gratuita e pricing.abbonamento, 03/12 01:08) dice MyCity gratuita, si pagano solo i servizi; /terms e /come-funziona dicono ancora «Nessun canone finché non incassi», exit 1; grave regge al limite (è il contratto che il negozio spunta); ancora presente su main 7560b76"
     },
     {
       "id": "S10b-002",
@@ -573,16 +573,16 @@
       "impatto": "Giovedì alle 17:30 una cliente ordina 3 pani da 4,20 € al Forno e spunta il ritiro. All'ultimo tocco legge che pagherà 12,60 € al fattorino quando arriva. Resta a casa ad aspettare un fattorino che non esiste e il pane resta sul banco. Oppure toglie il ritiro credendo che non sia stato preso, e paga 3 € di consegna.",
       "fix": "Passare pickupInStore a OrderSummary e alla barra del telefono. A ritiro scelto: pulsante «Ordina e paga al ritiro · X €» e riga «Paghi in negozio quando ritiri la spesa». Aggiungere una prova che a ritiro acceso la cassa non contenga «alla consegna» né «fattorino».",
       "causa_radice": "Il ritiro è stato riacceso (R12-009) dopo che pulsante e rassicurazione erano stati scritti per due soli casi, carta e contanti. Solo la scheda del metodo di pagamento è stata adattata, il riepilogo no.",
-      "prova": "flock /tmp/claude-0/s/104566319849/scratchpad/foto.lock node /tmp/claude-0/s/104566319849/scratchpad/prove/L02-ritiro-pulsante-fattorino.cjs",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-002.cjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "exit 1. Su telefono e computer: ritiro_scelto true, scheda_contanti «Paghi in negozio quando ritiri la spesa.», pulsante_finale «Ordina e paga alla consegna · 12,60 €», riga_sotto «Non paghi adesso. Paghi in contanti al fattorino quando arriva.»",
+      "esito_prova": "exit 1: «Ordina e paga alla consegna · 12,60 €» e «Paghi in contanti al fattorino quando arriva» col ritiro scelto",
       "perche_umano": null,
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): render isolato di OrderSummary con ritiro e contanti, exit 1 (pulsante «paga alla consegna», riga «paghi al fattorino»); grave regge; ancora presente su main 7560b76"
     },
     {
       "id": "S10b-003",
@@ -595,16 +595,16 @@
       "impatto": "Un nuovo cliente del Forno mette in carrello 35 € di focaccia e panettone. Spunta «Ritira tu in negozio», scrive nome, via e telefono, preme Ordina, si registra e torna. Trova tutto compilato e preme: paga 38 € invece di 35. Al lancio il fattorino è Nicola, che parte per una consegna non chiesta mentre il cliente va al negozio.",
       "fix": "Aggiungere ritiroInNegozio a Bozza, bozzaDaSalvare e bozzaLetta. Rimetterlo nel ripristino insieme al metodo di pagamento. Aggiungere una prova come quella del codice sconto: bozza con ritiro → al ritorno il ritiro è scelto e il totale non sale.",
       "causa_radice": "È la stessa classe del difetto chiuso «Al muro dell'accesso si perdono codice sconto, metodo di pagamento e fascia: al ritorno il totale è più alto». Quella riparazione elencava i campi a mano. Il ritiro è stato riacceso dopo e nessuno l'ha aggiunto all'elenco: ogni nuova scelta di cassa che non entra nella bozza si perde in silenzio.",
-      "prova": "flock /tmp/claude-0/s/104566319849/scratchpad/foto.lock node /tmp/claude-0/s/104566319849/scratchpad/prove/L02-ritiro-perso-dopo-accesso.cjs",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-003.cjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "exit 1. Prima: ritiro true, pulsante «Ordina e paga alla consegna · 35,00 €». Dopo il clic: /sign-in?returnTo=/checkout. Al ritorno da accesso fatto: ritiro false, nome «Giulia Rossi» rimesso, pulsante «Ordina e paga alla consegna · 38,00 €»",
+      "esito_prova": "exit 1: ritiro da true a false dopo il ritorno dall'accesso, totale da 35 € a 38 €",
       "perche_umano": null,
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): funzioni vere di lib/bozza-checkout.ts con localStorage finto, exit 1 (la bozza non porta il ritiro, il ripristino non chiama setPickupInStore, totale da 35 a 38 €); grave regge; ancora presente su main 7560b76"
     },
     {
       "id": "S10b-004",
@@ -617,16 +617,16 @@
       "impatto": "Il forno mette in home «Scopri i nostri dolci» con pulsante Categoria → Dolci. Chi tocca quel pulsante finisce sulla pagina Dolci di tutta Piacenza, con i prodotti delle altre pasticcerie. La sua stessa vetrina gli porta via la vendita. È contro il paletto 2 del registro (prodotto.paletti: «i clienti sono del negozio … mai disintermediazione»).",
       "fix": "Con «Categoria» il pulsante deve aprire i prodotti del negozio filtrati per categoria (per esempio /store/<id>?categoria=<slug> sulla griglia «Tutti i prodotti»). L'elenco deve mostrare solo le categorie in cui il negozio vende. Finché non c'è, togliere l'opzione.",
       "causa_radice": "ctaHref riusa il percorso pubblico della categoria del marketplace. Il banner della vetrina è nato copiando quello della home del sito, dove /category ha senso.",
-      "prova": "node /tmp/claude-0/s/104566319849/scratchpad/prove/L06-banner-categoria.cjs",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-004.cjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "exit 1 — href_pulsante_categoria: \"/category/pane-e-dolci\", resta_nella_vetrina: false, pagina_categoria_filtra_per_negozio: false, opzioni del pulsante: none, external, category=Categoria, product",
+      "esito_prova": "exit 1: href_pulsante_categoria=/category/pane-e-dolci, resta_nella_vetrina=false",
       "perche_umano": null,
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): rifatta la prova V-S10b-004.cjs sulla vera ctaHref di lib/store-site.ts, exit 1 (porta a /category/<slug>, fuori dalla vetrina); grave regge (paletto: i clienti restano del negozio); ancora presente su main 7560b76"
     },
     {
       "id": "S10b-005",
@@ -639,16 +639,16 @@
       "impatto": "Un fornaio dal telefono, lunedì, scrive «Saldi di Natale -20%» col pulsante «Scopri». Non riesce a caricare la foto o la lascia per dopo. Vede il banner nell'anteprima, preme Salva sito e legge «Sito salvato!». I clienti non vedono nessuna promozione e lui non lo sa.",
       "fix": "Una delle due: rendere la foto obbligatoria nel modulo (errore sotto il campo e salvataggio bloccato), oppure disegnare il banner anche senza foto, su fondo pieno col colore del negozio, come fa già l'anteprima. In ogni caso l'anteprima deve mostrare la foto vera.",
       "causa_radice": "L'anteprima è un disegno a parte e non usa il componente vero, così le due regole si sono separate. Lo schema tratta «foto vuota» come blocco non ancora compilato, mentre il negoziante lo considera finito.",
-      "prova": "node /tmp/claude-0/s/104566319849/scratchpad/prove/L06-banner-senza-foto.cjs ; flock /tmp/claude-0/s/104566319849/scratchpad/foto.lock node /tmp/claude-0/s/104566319849/scratchpad/prove/L06-anteprima-banner.cjs",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-005.cjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "Prima prova: exit 1 — banner_senza_foto_si_salva: true, html_della_vetrina_vera: \"\" (lunghezza 0). Controllo con foto (CON_FOTO=1): VERDE, 1540 caratteri di html. Seconda prova: anteprima_mostra_il_banner: true, il_modulo_dice_che_la_foto_serve: false",
+      "esito_prova": "exit 1: banner senza foto accettato dallo schema; vetrina vera 0 caratteri, con foto 2005; l'anteprima mostra titolo e «Scopri»",
       "perche_umano": null,
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): lo schema accetta il banner senza foto (editor e PUT), render isolato di BannerSection senza foto 0 caratteri, con foto 2005, exit 1; grave regge (fiducia 70%); ancora presente su main 7560b76"
     },
     {
       "id": "S10b-006",
@@ -661,16 +661,16 @@
       "impatto": "Un negozio che si è iscritto da solo dopo il 24/11 e che Nicola ha approvato, senza abbonamento, legge nel Profilo che i prodotti sono in vendita. Aspetta ordini che non possono arrivare: i clienti non lo vedono. Due schermate dello stesso pannello si smentiscono.",
       "fix": "Pillola e riga del Profilo devono leggere la stessa regola del riquadro (rpc negozio_in_vetrina). Se è falsa: «Approvato, non ancora visibile sul marketplace» con il motivo.",
       "causa_radice": "La modalità demo (709) ha aggiunto una seconda condizione alla visibilità. Le frasi scritte prima sono rimaste legate alla sola approvazione.",
-      "prova": "flock /tmp/claude-0/s/104566319849/scratchpad/foto.lock node /tmp/claude-0/s/104566319849/scratchpad/prove/L06-vetrina-contraddizione.cjs",
+      "prova": "cd /tmp/claude-0/s/984777067106/scratchpad && flock banco/slot1.lock node prove/V-S10b-006.cjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "exit 1 — risposta_rpc_negozio_in_vetrina: \"false\" (forzata nella prova come risponde il database vero), dashboard_dice_non_visibile: true, dashboard_pillola_negozio_attivo: true, profilo_dice_prodotti_visibili: true",
+      "esito_prova": "exit 1: dashboard_dice_non_visibile=true, profilo_dice_prodotti_visibili=true con negozio_in_vetrina falso",
       "perche_umano": null,
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): negozio approvato in demo sul server locale, exit 1 (dashboard dice non visibile, profilo dice prodotti visibili); grave regge al limite (la frase del profilo è falsa per ogni negozio in demo); ancora presente su main 7560b76"
     }
   ],
   "scartati": [],
