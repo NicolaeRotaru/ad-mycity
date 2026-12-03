@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-03 00:31
+aggiornato: 2026-12-03 01:48
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-03 01:40 | Sessione «Radiografia completa e deleghe» (`…KPe7SV`) | **Risposte alle undici domande della radiografia**: ① «il 90% di cosa?» (spiegato: la quota del negozio sulla merce rimborsata) ② il documento fiscale delle spese di consegna lo emette MyCity ③ il canone da 50 euro della sola vetrina non c'è più ④ l'ordine SDG era una prova ⑤ chi si iscrive da solo è visibile solo se sceglie «MyCity», ma l'abbonamento non è obbligatorio ⑥ la frase «Nessun canone finché non incassi» va riscritta ⑦ il secondo reso come vuole la regola dei 14 giorni ⑧ «Contatta il negozio» = WhatsApp o telefono, e «Prenota» uguale ⑨ il prezzo barrato resta acceso: fatto aggiornato ⑩ la vetrina aperta anche ai negozi in verifica: «penso di sì, non lo so», da confermare ⑪ lo strumento senza freno va messo sotto controllo. «Fai le altre 10»: i controlli sul database vero, in sola lettura, partiti alle 01:45 |
 | 2026-12-03 00:28 | Sessione «Radiografia completa e deleghe» (`…KPe7SV`) | **«si»** alla seconda onda della ricerca dei difetti nuovi del sito: sei sessioni, stimata 229 $ dal programma e circa 265 $ con le misure della prima onda. Alle 00:30 aperta la «Regia ricerca completa seconda» (`session_01R8112KfuR38fZ6EFqPi4Ve`) dal foglio PASSAGGIO-1.md. Le sei sessioni partono solo dopo la percentuale della quota letta da Nicola in app (regola ㉗). Nicola deve ancora rispondere su tre punti: il rimborso in contanti, il documento fiscale delle spese di consegna e il canone da 50 euro della sola vetrina |
 | 2026-12-03 00:19 | Sessione «Radiografia completa e deleghe» (`session_01R8112KPe7SVAxXo41DnPTp`) | Ha scritto: **«Collegati alla sessione radiografia completa e tutte le altre sotto di lei e digli che sarai tu ad occuparti della radiografia»**. Da adesso la radiografia la segue questa sessione, al posto dell'AD «AD: regola per spiegare + radiografia» (`…L31fJm`), che tiene la regola per spiegare. La «Regia ricerca completa 2/12» (`…LAjG5h`) e le sessioni S01, S02 e S03 riferiscono qui. Avvisate alle 00:19 tutte le sessioni vive sotto «Radiografia completa» (`…LaYEem`): la radice, l'AD, la regia e le tre cercatrici. Le sessioni archiviate dello stesso albero non sono state avvisate |
 | 2026-12-02 21:06 | AD (la stessa chat del 29/11 sera) | **«Continua a fare il tuo lavoro»**, nella sessione dove il 29/11 aveva chiesto di unire le PR giuste. Unite mycity#405, #406 e #408. Le cinque richieste della memoria sono riunite in una sola. Le bozze restano aperte |

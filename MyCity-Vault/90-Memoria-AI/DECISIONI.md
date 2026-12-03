@@ -2202,3 +2202,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **La prima onda:** 4 gravi nuovi verificati, nessun bloccante, 77,90 $ contro 63 attesi e 120 di tetto. Bozza ad-mycity#1181.
 - **Aperto:** tre domande a Nicola (rimborso in contanti, documento fiscale delle spese di consegna, canone da 50 euro della sola vetrina).
 - **Colore:** 🟡 spesa sotto firma di Nicola, nessuna scrittura sul sito o sul mondo vero.
+## 2026-12-03 01:40 — Nicola risponde alle domande della radiografia del 2/12 e chiede i controlli sul database
+- **La seconda onda:** finita alle 01:30, 22 difetti nuovi (15 gravi, 7 minori, 14 falle riservate), 237,35 $ contro 229 attesi e 265 di tetto. Regia terza `session_01R8112LSTZ2vYww6Joo2B4H`.
+- **Le risposte:** documento fiscale delle spese di consegna a carico di MyCity · il canone da 50 euro della sola vetrina non esiste più (la vecchia vetrina a pagamento va tolta prima delle sponsorizzate) · l'ordine SDG da 300 euro era una prova · chi si iscrive da solo diventa visibile scegliendo «MyCity», senza abbonamento obbligatorio · la frase «Nessun canone finché non incassi» si riscrive («MyCity è gratuita, si pagano solo i servizi») · il secondo reso si permette entro i 14 giorni · «Contatta il negozio» e «Prenota» = WhatsApp o telefono, niente chat · prezzo barrato scritto a mano acceso (fatto `prodotto.spente-al-lancio` aggiornato) · lo strumento senza freno va messo sotto controllo (modifica della macchina firmata) · vetrina dei negozi in verifica: «penso di sì, non lo so», da confermare.
+- **Aperto:** il rimborso in contanti, Nicola ha chiesto «il 90% di cosa?»: spiegato, aspetta la scelta fra la regola firmata e il codice.
+- **Controlli:** i 10 controlli di S05 sul database vero, in sola lettura, affidati a un agente alle 01:45.
+- **Colore:** 🟢 lettura dei dati e memoria; le correzioni al sito passano dalla riparazione (🟡).
