@@ -1,7 +1,7 @@
 {
   "sessione": "S12",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 19:03",
+  "aggiornato": "2026-12-03 19:04",
   "finita": false,
   "lotti": [
     {
@@ -925,34 +925,16 @@
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
-    },
-    {
-      "id": "S12-004",
-      "trovato_da": "L01",
-      "dimensione": "qa-flussi",
-      "titolo": "Se la rotta che applica le modifiche della chat smette di controllare di chi è il prodotto, nessuna prova se ne accorge, e lì il database non fa da rete",
-      "severita": "grave",
-      "file": "app/api/ai/catalog-apply/route.ts:65-75 · app/api/ai/catalog-apply/route.ts:164-170 · app/api/ai/catalog-batch/status/route.ts:62-71",
-      "descrizione": "catalog-apply scrive sul prodotto con getAdminSupabase(), il client di servizio, quindi le regole del database (RLS) non valgono. Due sole righe separano un negozio dal prodotto di un altro: il confronto seller_id !== user.id (riga 73) e il filtro .eq('seller_id', user.id) sulla scrittura (riga 168). Il productId arriva dal corpo della richiesta, e gli id sono pubblici (/product/<id>). Prove a mutazione nel worktree sui 129 file di prova che citano le rotte AI (127 eseguiti, 764 prove): togliendo tutte e due le righe, le 764 prove restano verdi. Il motivo: i finti database delle prove (es. tests/unit/il-freno-sul-prezzo-si-accende-davvero.test.ts:52-75) ignorano i filtri .eq, e nessuna prova manda l'id di un prodotto di un altro negozio. Nessuna prova e2e, di integrazione o SQL tocca questa rotta. Nella stessa classe c'è catalog-batch/status: togliendo «Non è un tuo job» (riga 70), un negozio legge i risultati del lavoro AI di un altro e la suite resta verde. Le rotte sorelle sono coperte: apply-bulk, cancel, catalog-chat, copilot e reviews-summary diventano rosse con la stessa mutazione.",
-      "impatto": "Oggi il codice è giusto e AI_NEGOZI_ACCESA è false (lib/funzioni-al-lancio.ts:75), quindi la rotta risponde 503. Il danno nasce il giorno in cui si accende l'interruttore: un rifacimento sposta la scrittura in una funzione comune e perde le due righe, e la CI passa verde. Da quel momento un negozio qualunque prende dall'indirizzo /product/<id> l'id della forma di grana da 20 € di un altro negozio e la toglie dalla vendita, o ne abbassa il prezzo un 30% per chiamata. Nessuna regola del database lo ferma.",
-      "fix": "Portare in tests/unit una prova col finto database che applica davvero i filtri .eq: un negozio A che chiama catalog-apply sul prodotto del negozio B deve ricevere 403/404 e non toccare nessuna riga. La stessa prova per catalog-batch/status e catalog-batch/apply con il lavoro di un altro negozio. In prospettiva, una prova unica che chiama ogni rotta di app/api/ai che usa getAdminSupabase con un id di un altro negozio.",
-      "causa_radice": "Le prove delle rotte AI sono nate per il comportamento del modello (freno del prezzo, filtro, campi dichiarativi). I loro finti database rispondono sempre col prodotto del venditore che chiama e trattano .eq come un passo vuoto: la proprietà non è mai stata un caso di prova. Su catalog-apply le guardie sono due e ridondanti, quindi togliendone una alla volta la mutazione non rompe niente, e il buco è rimasto invisibile.",
-      "prova": "cd /tmp/claude-0/s/642152247148/scratchpad/wt-L01 && node tests/s12/L01-buco-proprieta.mjs; echo EXIT=$?",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "esito_prova": "ROSSO, EXIT=1. Con le due guardie tolte da catalog-apply, le prove esistenti (129 file) danno exit=0: «Test Files 127 passed (127) · Tests 764 passed (764)», nessuna se ne accorge. La prova nuova tests/s12/L01-catalog-apply-proprieta.test.ts invece dà exit=1. Con «Non è un tuo job» tolto da catalog-batch/status le prove esistenti danno ancora 764 passed. Lo script rimette i file com'erano.",
-      "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
-      "gia_noto": null,
-      "perimetro_altrui": null,
-      "riservato": false
     }
   ],
   "scartati": [
     {
       "id": "S12-001",
       "perche": "vero, ma minore: regola ⑳. Latente: dal 31/10 l'abbonamento negozi da 50 € non può nascere (spento al lancio); torna grave se ne resta uno in corso (domanda a Nicola)."
+    },
+    {
+      "id": "S12-004",
+      "perche": "vero, ma minore: regola ⑳. Il controllo di oggi è giusto e la rotta è spenta (503): serve una prova prima di accendere l'AI per i negozi (domanda a Nicola)."
     }
   ],
   "regressioni": [],
@@ -960,7 +942,8 @@
   "prove_per_la_palestra": [],
   "domande_per_nicola": [
     "Su Stripe c'è ancora qualche negozio con l'abbonamento venditore da 50 € al mese attivo, nato prima del 31/10? Se sì, archiviare quel negozio lascia correre la carta: fino a circa 6 addebiti, circa 300 €, prima che la cancellazione dei 6 mesi chiuda il cliente su Stripe. Da qui non si può contare: il database e Stripe sono chiusi a chiave per la radiografia.",
-    "Nel database vero, le impostazioni dell'agenzia (site_settings, voce agenzia.abbonamenti) hanno già i prezzi nuovi 100/200/300? Se ci sono ancora 300/600/900, il codice dà la precedenza a quelli e ogni pagina mostra i prezzi vecchi. La migrazione 999zj li porta a 100/200/300, ma da qui non si vede se è stata applicata."
+    "Nel database vero, le impostazioni dell'agenzia (site_settings, voce agenzia.abbonamenti) hanno già i prezzi nuovi 100/200/300? Se ci sono ancora 300/600/900, il codice dà la precedenza a quelli e ogni pagina mostra i prezzi vecchi. La migrazione 999zj li porta a 100/200/300, ma da qui non si vede se è stata applicata.",
+    "Prima di accendere l'intelligenza artificiale per i negozi (oggi spenta al lancio), vuoi che si aggiunga la prova che manca? Oggi nessuna prova automatica si accorgerebbe se la rotta che applica le modifiche della chat smettesse di controllare di chi è il prodotto: il controllo c'è ed è giusto, ma un rifacimento potrebbe perderlo senza che nessuno lo veda."
   ],
   "conto": {
     "agenti": 9,
