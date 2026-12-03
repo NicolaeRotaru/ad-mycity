@@ -31,12 +31,9 @@ Leggila prima di cominciare: è scritta dal Tropico del 26-27/11, la prima volta
 - Una domanda a Nicola solo se manca un fatto: un orario, un giorno di chiusura, un nome.
 
 ## Lo standard Premium (Nicola, 2/12/2026 verso le 22:10)
-«L'impegno che hai messo adesso dovrai tenerlo come standard, che sarà la versione premium.» Il riferimento sono i social di
-MyCity e SDG del 2/12 (fatto `social.standard-premium` nel registro). Per un cliente Premium, e per MyCity e SDG, ogni settimana:
-- **foto realistica di sfondo nella maggior parte dei pezzi**: foto vere del cliente se ci sono, altrimenti AI con la scritta «Foto creata con l'AI»;
-- **2 reel eroe** pensati per diventare virali: gancio sotto 1,5 s, voce narrante in italiano, musica vera, sottotitoli parola per parola,
-  finale che torna all'inizio; video AI veri quando c'è il credito;
-- **storie con la foto**, scene che spiegano disegnate (pagine vere del sito, prezzi, calendario);
-- **un collaudo indipendente** prima della consegna (marchio, onestà, zona sicura, voto ai ganci), poi **una pagina** per guardare e approvare.
-Lo strumento è `creativi/studio-social/` (leggi il suo `LEGGIMI.md`): calendario JSON → `genera-foto` → `genera-voce` → `rendi` → `pacchetto` → `galleria`.
+«L'impegno che hai messo adesso dovrai tenerlo come standard, che sarà la versione premium.» Per un cliente Premium, e per
+MyCity e SDG, la ricetta intera sta nella skill **`contenuti-premium`**: comandi in ordine, costi per pezzo, trappole già pagate,
+quando fermarsi. Qui resta solo il confine: questa skill porta i colori del cliente e la consegna nel Calendario di n8n;
+il livello Premium (foto realistiche in almeno metà dei pezzi, 2 reel eroe con voce a settimana, collaudo indipendente) lo
+misura `creativi/studio-social/controlla-premium.mjs`, che diventa rosso se lo standard non c'è.
 Quanto ne prendono Base e Business lo decide Nicola: finché non lo dice, non si promette ai clienti Base e Business.
