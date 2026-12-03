@@ -2,20 +2,20 @@
   "_cosa_e": "📅 LO SCADENZARIO — le scadenze esterne come DATI, non come racconto dentro i Report. Lo legge cervello/scadenzario-check.mjs a ogni giro, che CALCOLA quanto manca invece di leggere una frase. Nasce da AR-147 (l'agente `scadenzario` esisteva da sempre e non aveva mai prodotto un artefatto-dati) e da AR-214 (due schede della stessa pagina davano due countdown diversi).",
   "_perche_esiste": "Misurato il 28/7 alle 05:59: due file dicevano «mancano 3 giorni» per PI26, mentre ne mancavano 2,4. E non divergevano fra loro — concordavano, e sbagliavano tutti e due, il che è peggio perché sembra una conferma. Il numero era stato TRASCRITTO invece che calcolato: vero il giorno in cui è stato scritto, poi invecchiato in silenzio sembrando aggiornato. Nel vault la deriva si legge riga per riga: «mancano 4 giorni», «~2,5 residui», «~2,3», «~2,2», «mancano 3 giorni».",
   "_come_si_usa": "Ogni scadenza esterna con una conseguenza reale va qui, con la data come DATO (ISO col fuso) e la FONTE di quella data. Chi la mostra la calcola: nessuno la trascrive. Quando è passata si sposta in `chiuse` — la storia non si cancella. Una voce che annuncia una data capace di far rosso un passo del cancello (un'esenzione del registro delle porte, un'attesa della lista dei documenti di governo) porta il campo `cancello: { registro, chiave }`: la prova c9 la confronta con la data vera, nei due versi. Le altre voci non lo hanno, e il loro id è libero.",
-  "aggiornato": "2026-11-16 01:36",
+  "aggiornato": "2026-12-03 01:09",
   "scadenze": [
     {
       "id": "esenzione-round2-applica",
       "titolo": "Vecchio programma del 25 luglio da togliere, o la CI torna rossa per tutti",
-      "scade": "2026-12-03T01:00:00+01:00",
+      "scade": "2026-12-10T01:00:00+01:00",
       "cancello": {
         "registro": "porte",
         "chiave": "cervello/round2-applica.mjs"
       },
       "colore": "🟡",
       "chi": "una sessione di lavoro sulla macchina: riparare il sorvegliante (scheda AR-969) e togliere il programma, oppure rinnovare l'esenzione con un perché nuovo",
-      "conseguenza": "Dal 3/12 all'01:00 scade l'esenzione che il registro delle porte dà al programma usa-e-getta cervello/round2-applica.mjs: porte-gemelle diventa rosso, e con lui il cancello del lotto di ogni richiesta di unione. È la trappola trovata dal sesto collaudo dell'11/10, che scattava il 16/10: rinnovata invece che tolta, perché togliere il programma fa scattare falsi allarmi del sorvegliante (AR-969).",
-      "fonte": "cervello/atti-con-porte.json → esenzione di cervello/round2-applica.mjs, fino_al «2026-12-02» (rinnovata il 25/11 su scelta di Nicola). porte-gemelle la confronta con la data di Greenwich (toISOString): vale per tutto il 2/12 e muore alla mezzanotte di Greenwich del 3/12, cioè l'01:00 a Piacenza. La prova c9-governo-senza-sveglia controlla che le due date restino uguali, nei due versi.",
+      "conseguenza": "Dal 10/12 all'01:00 scade l'esenzione che il registro delle porte dà al programma usa-e-getta cervello/round2-applica.mjs: porte-gemelle diventa rosso, e con lui il cancello del lotto di ogni richiesta di unione. È la trappola trovata dal sesto collaudo dell'11/10, che scattava il 16/10: rinnovata invece che tolta, perché togliere il programma fa scattare falsi allarmi del sorvegliante (AR-969).",
+      "fonte": "cervello/atti-con-porte.json → esenzione di cervello/round2-applica.mjs, fino_al «2026-12-09» (rinnovata il 25/11 e di nuovo il 3/12, tutte e due le volte su scelta di Nicola). porte-gemelle la confronta con la data di Greenwich (toISOString): vale per tutto il 9/12 e muore alla mezzanotte di Greenwich del 10/12, cioè l'01:00 a Piacenza. La prova c9-governo-senza-sveglia controlla che le due date restino uguali, nei due versi.",
       "chi_la_chiude": "Chi toglie il programma, o rinnova l'esenzione, sposta questa voce in `chiuse` (intera, con la sua fonte) o ne aggiorna la data nello stesso lavoro: la prova c9 lo pretende. Chi lo toglie toglie anche, dal registro delle mutazioni, le due di AR-966 che rompono la data dell'esenzione, se nel registro delle porte non resta un'altra esenzione a scadenza: senza una data da rompere il banco le dà per cieche, e il cancello si ferma."
     }
   ],

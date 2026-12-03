@@ -2194,3 +2194,7 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **La prima onda:** 4 gravi nuovi verificati, nessun bloccante, 77,90 $ contro 63 attesi e 120 di tetto. Bozza ad-mycity#1181.
 - **Aperto:** tre domande a Nicola (rimborso in contanti, documento fiscale delle spese di consegna, canone da 50 euro della sola vetrina).
 - **Colore:** 🟡 spesa sotto firma di Nicola, nessuna scrittura sul sito o sul mondo vero.
+## 2026-12-03 01:09 — Il permesso del vecchio programma del 25 luglio rinnovato di una settimana, su scelta di Nicola
+- **Cosa:** all'01:00 era scaduto il permesso che il registro delle porte dà a `cervello/round2-applica.mjs`. Da quel momento ogni richiesta di unione della memoria era rossa, anche quelle già riparate. Il sistema non ha lasciato rinnovare all'AD da solo: l'AD l'ha chiesto a Nicola, che ha risposto «Rinnova una settimana». La data nuova è il 9/12, scritta in `cervello/atti-con-porte.json` e nello scadenzario.
+- **Perché:** alle 00:20 Nicola aveva chiesto di riparare e unire tutte le PR. Togliere il programma senza la cura di AR-969 fa nascere falsi allarmi «difesa-rimossa». La cura aspetta ancora la sua scelta sul terzo tentativo («R-F»), del 15/11.
+- **Colore:** 🟡 modifica alla macchina, firmata da Nicola. Se il 9/12 la cura non c'è, si rinnova solo con un perché nuovo.
