@@ -244,6 +244,8 @@ const marchiDi = (k) => (k.marchi ? k.marchi.toLowerCase().replace(/[[\]"']/g, '
 // («non regge», «respinto», «da rivedere»), quelle buone sono poche. Se più collaudi coprono lo stesso giorno,
 // decide il più recente (campo data:, a parità il nome del file).
 const BUONO = /^\s*(corrett|via libera|regge|approvat|pronto)/i;
+// …e senza riserve: «regge con riserva», «approvato solo in parte», «pronto? no», «via libera (fermo restando…)» non bastano
+const RISERVA = /riserv|in parte|\?|\bse\b|\bnon\b|\bno\b|rifar|restando|tranne|salvo|\bma\b|\bperò\b|eccett/i;
 const recente = (a, b) => String(b.data || '').localeCompare(String(a.data || '')) || b.file.localeCompare(a.file);
 for (const m of marchi) {
   const scoperti = [], negativi = new Map();
@@ -251,10 +253,10 @@ for (const m of marchi) {
     if (!voci.some((v) => v.marchio === m && v.giorno === g)) continue;
     const copre = collaudi.filter((k) => k.da <= g && k.a >= g && (!marchiDi(k) || marchiDi(k).includes(m))).sort(recente);
     if (!copre.length) scoperti.push(g);
-    else if (!BUONO.test(copre[0].esito || '')) negativi.set(copre[0].file, copre[0].esito || '(nessun esito)');
+    else if (!BUONO.test(copre[0].esito || '') || RISERVA.test(copre[0].esito || '')) negativi.set(copre[0].file, copre[0].esito || '(nessun esito)');
   }
   if (scoperti.length) rosso('collaudo', m, `${scoperti.length} giorni senza collaudo indipendente (${scoperti[0]}…${scoperti.at(-1)}): serve un file collaudo*.md in ${COLLAUDI} con frontmatter tipo: collaudo, data:, da:, a:, marchi:, esito:`);
-  for (const [f, e] of negativi) rosso('collaudo', m, `il collaudo più recente, ${f.split('/').pop()}, dice «${e}»: l'esito deve cominciare con «corretto», «via libera», «regge», «approvato» o «pronto»`);
+  for (const [f, e] of negativi) rosso('collaudo', m, `il collaudo più recente, ${f.split('/').pop()}, dice «${e}»: l'esito deve cominciare con «corretto», «via libera», «regge», «approvato» o «pronto», senza riserve`);
 }
 
 // ── il referto ─────────────────────────────────────────────────────────────────────────────────

@@ -62,7 +62,7 @@ primo commento, adesivo da mettere a mano, cose da confermare).
 | `genera-voce.mjs` | voce narrante in italiano (ElevenLabs v3) per i reel con `voce` nelle scene: una frase per scena in `voci/<reel>/`; col credito gratuito 5 frasi al minuto, quindi una ogni 13 secondi |
 | `genera-musica.mjs` | musica vera e originale (ElevenLabs Music) in `musica-vera/<umore>.mp3`: un brano da 75 s (circa 0,19 $) serve molti reel, ognuno ne prende un tratto |
 | `genera-video.mjs` | video veri: ogni foto di un reel eroe diventa una clip da 5 s col movimento di `video_ai`, scomposta in fotogrammi in `video-ai/<id>/`; Vercel li fa partire solo con almeno 10 $ caricati |
-| `controlla-premium.mjs` | il controllo dello standard Premium: dato calendario, date e uscite, diventa rosso se mancano foto, reel eroe con voce, storie, file, volume giusto, etichetta AI o collaudo; c'è anche un segnaposto rimasto o «AI» nei testi di SDG. Prova: `node --test test/` |
+| `controlla-premium.mjs` | il controllo dello standard Premium: dato calendario, date e uscite, diventa rosso se mancano foto, reel eroe con voce, storie, file, volume giusto, etichetta AI o collaudo; c'è anche un segnaposto rimasto o «AI» nei testi di SDG. Prova: `node --test test/controlla-premium.test.mjs` |
 | `pacchetto.sh` | prima fa girare `controlla-premium.mjs` (se è rosso si ferma), poi il pacchetto leggero da pubblicare (1080×1920, H.264 CRF 24, slide in JPEG) in `output/pacchetto/` |
 | `galleria.mjs` | la pagina per guardare e approvare la settimana, un giorno per riga |
 | `provino.py` | affianca le immagini in un provino unico |

@@ -67,7 +67,7 @@ Le regole d'onestà stanno più sotto. Quanto Premium prendono Base e Business l
 | 12 | **Galleria** | AD | `node galleria.mjs --da <D> --a <A>` e pubblicazione Artifact a lotti: **≤ 64 MB a pubblicazione, ≤ 256 MB a versione** | non misurato |
 | 13 | **Card, memoria, PR** | AD | card in `AZIONI-IN-ATTESA.md` (via alla settimana, profili, spese), riga in `DECISIONI.md`, voce in `LAVORO-APERTO.md`, PR | non misurato |
 
-Il controllo da solo, quando vuoi: `node controlla-premium.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json --calendario ../../consegne/social/sdg/calendario-30-giorni.json --da <D> --a <A>` (esce 0 verde, 1 rosso; `--json` per il referto). La sua prova: `node --test creativi/studio-social/test/`.
+Il controllo da solo, quando vuoi: `node controlla-premium.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json --calendario ../../consegne/social/sdg/calendario-30-giorni.json --da <D> --a <A>` (esce 0 verde, 1 rosso; `--json` per il referto). La sua prova: `node --test creativi/studio-social/test/controlla-premium.test.mjs`.
 
 ### I costi (AI Gateway di Vercel, misurati il 2/12)
 | Cosa | Modello | Costo |

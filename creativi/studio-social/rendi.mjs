@@ -10,7 +10,7 @@
 // --prova rende solo 3 fotogrammi per voce (per guardare l'impaginazione in pochi secondi).
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, readdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, readdirSync, renameSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const require = createRequire(import.meta.url);
@@ -159,8 +159,7 @@ async function lavora(page, voce) {
   if (voce.formato === 'reel' && existsSync(dv)) {
     const d = JSON.parse(readFileSync(dv, 'utf8'));
     opts.voce = d.durate; opts.voceFile = d.durate.map((x, k) => (x ? join(DIR, 'voci', voce.id, `${k}.mp3`) : null));
-    // l'impronta della voce usata: controlla-premium.mjs la confronta con voci/<id>/durate.json (l'ora dei file non basta)
-    writeFileSync(join(cartella, 'voce-usata.json'), JSON.stringify({ durate: d.durate, testi: d.testi || [] }));
+    opts.voceImpronta = JSON.stringify({ durate: d.durate, testi: d.testi || [] });
   }
   if (voce.formato === 'storia' && !voce.storia?.foto) {
     const n = Number(String(voce.id).match(/storia-(\d)/)?.[1] || 1), r = fotoDelGiorno(voce, n + 1);
@@ -168,7 +167,12 @@ async function lavora(page, voce) {
   }
   const t0 = Date.now();
   if (voce.formato === 'reel') {
+    // L'impronta della voce usata (controlla-premium.mjs la confronta con voci/<id>/durate.json) si scrive solo DOPO un
+    // montaggio vero e riuscito: mai in --prova, mai se il montaggio si rompe. Quella vecchia si archivia prima di montare.
+    const impronta = join(cartella, 'voce-usata.json');
+    if (!PROVA && existsSync(impronta)) renameSync(impronta, join(cartella, 'voce-usata-precedente.json'));
     const r = await video(page, voce, { ...opts, formato: 'reel' }, cartella, 'reel', true);
+    if (r && !PROVA && opts.voceImpronta && existsSync(r.file) && statSync(r.file).mtimeMs >= t0) writeFileSync(impronta, opts.voceImpronta);
     if (r) {
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', r.file, '-an', '-c:v', 'copy', join(cartella, 'reel-senza-musica.mp4')]);
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '1.0', '-i', r.file, '-frames:v', '1', '-q:v', '2', join(cartella, 'copertina.jpg')]);

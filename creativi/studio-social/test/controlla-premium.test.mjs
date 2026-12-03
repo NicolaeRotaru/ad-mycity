@@ -1,6 +1,6 @@
 // La prova del controllo Premium: verde su una settimana giusta, rossa (con la regola giusta) su ogni difetto.
 // Le uscite vere non stanno nel deposito: qui si costruisce una settimana finta, piccola, in una cartella temporanea.
-// Uso: node --test creativi/studio-social/test/   (servono ffmpeg e ffprobe, per i due reel finti)
+// Uso: node --test creativi/studio-social/test/controlla-premium.test.mjs   (servono ffmpeg e ffprobe, per i due reel finti)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, copyFileSync, readFileSync, existsSync, utimesSync } from 'node:fs';
@@ -201,7 +201,7 @@ test('verde se il collaudo, a correzioni fatte, dice «corretto» (anche con fin
   assert.equal(r.codice, 0, JSON.stringify(r.referto?.rossi));
 });
 
-for (const esito of ['non regge', 'respinto, rifare i reel', 'da rivedere', '']) {
+for (const esito of ['non regge', 'respinto, rifare i reel', 'da rivedere', '', 'Regge con riserva: rifare 2 reel', 'pronto? no', 'Approvato solo in parte', 'Via libera (fermo restando i reel)']) {
   test(`rosso se l'esito del collaudo è «${esito}»`, () => rossoSu(settimana('mycity', {
     file: (_, __, coll) => writeFileSync(join(coll, 'collaudo-settimana-1.md'), `---\ntipo: collaudo\nda: 2026-12-03\na: 2026-12-09\nesito: ${esito}\n---\n`),
   }), 'collaudo'));
