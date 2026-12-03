@@ -1,12 +1,12 @@
 {
-  "data": "2026-12-03 01:58",
+  "data": "2026-12-03 03:29",
   "esito": "ok",
-  "copertura": 2591,
+  "copertura": 2585,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 100,
-  "cacce_aperte": 129,
-  "file_scansionati": 2591,
+  "cacce_aperte": 135,
+  "file_scansionati": 2585,
   "incoerenze": [],
   "cacce": [
     {
@@ -394,6 +394,18 @@
       "copie_trovate": 0
     },
     {
+      "fatto": "pricing.abbonamento",
+      "pattern": "Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia",
+      "dal": "2026-12-03 01:08",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pricing.abbonamento",
+      "pattern": "Il listino di MyCity sono tre abbonamenti mensili: Base 100 euro, Business 200 euro, Premium 300 euro (Nicola, 02/12/2026; dal 27/11/2026 erano 300, 600 e 900). Comprendono la vetrina su MyCity e i servizi realizzati col partner SDG Agenzia (foto e video, social, sito web, scheda Google, analisi), in misura crescente: vedi sdg.abbonamenti. Primo mese a metà prezzo (50, 100 e 150 euro), nessun vincolo, disdetta con 30 giorni di preavviso. Resta il 10% sui prodotti venduti tramite MyCity (pricing.commissione). Chiude la domanda aperta dal 24/11 sul nuovo prezzo di MyCity: il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi. Pane Quotidiano resta com'è finché Nicola non dice altro.",
+      "dal": "2026-12-03 01:08",
+      "copie_trovate": 0
+    },
+    {
       "fatto": "pricing.commissione",
       "pattern": "10% sul venduto tramite la piattaforma, scritto «IVA inclusa» (scelta 13 della carta #209, firmata il 2026-10-26; l'IVA la conferma il commercialista), e serve a pagare la consegna: non è un margine sullo scontrino che il negozio faceva già. Nicola, 11/8/2026. Regge insieme al paletto «zero commissioni» proprio per questo — la percentuale sta solo sugli ordini portati da MyCity, cioè su denaro nuovo, e copre il costo di portarli. In un pitch va detta così, mai la sola frase «zero commissioni».",
       "dal": "2026-11-01 12:18",
@@ -451,6 +463,18 @@
       "fatto": "prodotto.paletti",
       "pattern": "Otto regole che nessuna funzione può rompere (CONTESTO_BUSINESS.md paragrafo 4): 1) zero commissioni sullo scontrino che il negozio faceva già — canone fisso, eventuali fee solo sul denaro nuovo (welfare, gift card); 2) i clienti sono del negozio: contatti sempre visibili ed esportabili, mai disintermediazione stile Glovo o TheFork; 3) attrito zero e anteprima-poi-approva su WhatsApp, nessuna app nuova da imparare; 4) primo risultato in 2-4 settimane, misurato in cassa e comunicato; 5) onboarding fatto dalla piattaforma, non dal negoziante: il self-service resta inutilizzato; 6) report in linguaggio di cassa (incassi, clienti, ordini), mai like o impression o follower; 7) soldi in sola lettura dentro il perimetro Stripe Connect e Issuing, niente moneta alternativa, gift card multi-negozio da validare con un legale prima di scalare; 8) su WhatsApp mai spam: solo messaggi agganciati a un motivo vero, e le disiscrizioni sono un indicatore di salute critico. Se una richiesta ne rompe uno: fermarsi e dirlo a Nicola PRIMA di costruire.",
       "dal": "2026-11-01 12:18",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "prodotto.spente-al-lancio",
+      "pattern": "Traduci, prezzo barrato scritto a mano, caricamento da file",
+      "dal": "2026-12-03 01:46",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "prodotto.spente-al-lancio",
+      "pattern": "Spente al lancio, finché Nicola non le riaccende con una modifica piccola: IA per i negozi, buoni regalo, classifica inviti, newsletter, Drop del giorno, app installabile, PostHog, Traduci, prezzo barrato scritto a mano, caricamento da file, codici sconto, inviti e punti fedeltà; nessun regalo in euro (via i 5 € di benvenuto e della newsletter). I 100 punti già regalati si convertono ai clienti veri e si azzerano agli altri. Scelte 1 e 7 della carta #209, firmate il 2026-10-26.",
+      "dal": "2026-12-03 01:46",
       "copie_trovate": 0
     },
     {
@@ -781,6 +805,18 @@
       "fatto": "agenzia.analisi-standard",
       "pattern": "L'Analisi di mercato di SDG è lo standard per ogni cliente, come la Gestione social (Nicola, 28/11/2026 verso le 15:50: «è molto molto bella e vorrei che venisse usato come standard questo per tutti; poi va personalizzato in base all'abbonamento e in base al cliente»). La forma è quella dell'analisi che SDG ha fatto per sé: sintesi, numeri chiave con la fonte, il mercato, i concorrenti coi punti forti e deboli, forze-debolezze-opportunità-minacce, i clienti tipo, la presenza online, cosa fare in ordine con la settimana, le fonti. Dall'abbonamento: le parti del rapporto (agenzia.rapporto-imprenditore), quanti concorrenti (3 nel Base, 5 nel Business, 8 nel Premium) e cosa comprende la fascia. Dal cliente: l'analisi all'avvio scritta dall'AD e i profili trovati. Le regole legali del 26/11 restano: niente prezzi, voti, recensioni o nomi di persona; per questo la parte «i prezzi a confronto» di SDG ai clienti non c'è. L'analisi del cliente serve anche a personalizzare gli altri servizi (Nicola: «questa analisi che si fa sul cliente la si usa per personalizzare il servizio»): il piano social mostra «Da dove partiamo» con quello che l'analisi ha visto sui suoi social e sui concorrenti.",
       "dal": "2026-11-28 15:48",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pricing.mycity_gratuita",
+      "pattern": "l'agente sceglie «Solo MyCity» al posto di un abbonamento",
+      "dal": "2026-12-03 01:08",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pricing.mycity_gratuita",
+      "pattern": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): l'agente sceglie «Solo MyCity» al posto di un abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%.",
+      "dal": "2026-12-03 01:08",
       "copie_trovate": 0
     }
   ],

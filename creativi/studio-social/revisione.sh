@@ -21,3 +21,8 @@ for d in output/$M/*/; do
   python3 provino.py "output/revisione/$M-$g.jpg" "${imgs[@]}" --col 9 --w 150 >/dev/null
   echo "output/revisione/$M-$g.jpg (${#imgs[@]} immagini)"
 done
+# In coda ai provini, lo standard Premium del marchio: i provini restano fatti, ma se è rosso la revisione esce con 1
+# (il blocco vero è in pacchetto.sh, che non fa il pacchetto).
+if ! node controlla-premium.mjs --calendario "../../consegne/social/$M/calendario-30-giorni.json" --da "$DA" --a "$A"; then
+  echo "Standard Premium ROSSO per $M dal $DA al $A: vedi le righe ✗ qui sopra." >&2; exit 1
+fi
