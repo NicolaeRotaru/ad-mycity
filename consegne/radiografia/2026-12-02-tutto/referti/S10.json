@@ -1,54 +1,116 @@
 {
   "sessione": "S10",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 17:51",
+  "aggiornato": "2026-12-03 18:54",
   "finita": true,
   "lotti": [
     {
       "id": "L01",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L02",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L03",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L04",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte; la pista della regista sulle notifiche iPhone è stata guardata: minore, non scritta (regola 20)"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L05",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte; prima dello stop ha trovato un grave (S10-001, con prova eseguita)"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L06",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L07",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte; prima dello stop ha trovato un grave (S10-002, prova a occhio sulla foto)"
+      "esito": "fatto",
+      "perche": null
     },
     {
       "id": "L08",
-      "esito": "non_fatto",
-      "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
+      "esito": "fatto",
+      "perche": null
     }
   ],
   "copertura": {
     "file_letti_interi": [
       "app/seller/layout.tsx",
-      "app/preventivo/[codice]/ConfermaAbbonamento.tsx"
+      "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+      "app/agente/layout.tsx",
+      "app/agente/tocca-a-sdg/page.tsx",
+      "app/api/locale/route.ts",
+      "app/auth/verify-email/page.tsx",
+      "app/come-funziona/page.tsx",
+      "app/cart/layout.tsx",
+      "app/checkout/layout.tsx",
+      "app/checkout/error.tsx",
+      "app/category/error.tsx",
+      "app/cookies/layout.tsx",
+      "app/preventivo/[codice]/page.tsx",
+      "app/preventivo/[codice]/layout.tsx",
+      "app/preventivo/[codice]/(demo)/layout.tsx",
+      "app/preventivo/[codice]/(demo)/abbonamento/page.tsx",
+      "app/preventivo/[codice]/(demo)/abbonamento/AccettaDalLink.tsx",
+      "app/preventivo/[codice]/(demo)/abbonamento/PagaDalLink.tsx",
+      "app/page.tsx",
+      "app/piccoli-prezzi/page.tsx",
+      "app/product/[id]/error.tsx",
+      "app/sell/page.tsx",
+      "app/sell/layout.tsx",
+      "app/seller/abbonamento/page.tsx",
+      "app/rider/layout.tsx",
+      "app/search/layout.tsx",
+      "app/layout.tsx",
+      "app/error.tsx",
+      "app/global-error.tsx",
+      "app/not-found.tsx",
+      "app/loading.tsx",
+      "app/orders/[id]/error.tsx",
+      "app/orders/[id]/loading.tsx",
+      "app/orders/[id]/dispute/page.tsx",
+      "app/newsletter/page.tsx",
+      "app/favorites/page.tsx",
+      "app/favorites/layout.tsx",
+      "app/messages/layout.tsx",
+      "app/notifications/layout.tsx",
+      "app/invito-agente/page.tsx",
+      "app/seller/error.tsx",
+      "app/seller/ordini-sdg/page.tsx",
+      "app/seller/page.tsx",
+      "app/seller/partita-iva/page.tsx",
+      "app/accetta-condizioni/page.tsx",
+      "app/about/page.tsx",
+      "app/admin/layout.tsx",
+      "app/admin/ordini-sdg/page.tsx",
+      "app/admin/cod-remittance/page.tsx",
+      "app/admin/bonifici-rimborso/page.tsx",
+      "app/admin/credito-del-rimborso/page.tsx",
+      "app/admin/error.tsx",
+      "app/product/error.tsx",
+      "app/rider/error.tsx",
+      "app/returns/page.tsx",
+      "app/profile/returns/page.tsx",
+      "app/regali/page.tsx",
+      "app/regali/RegaliClient.tsx",
+      "app/promozioni/page.tsx",
+      "app/promozioni/layout.tsx",
+      "app/admin/payouts/page.tsx",
+      "app/admin/preventivi/page.tsx",
+      "app/admin/today/page.tsx",
+      "app/admin/page.tsx"
     ],
     "file_letti_in_parte": [
       {
@@ -118,6 +180,578 @@
       {
         "file": "components/PushNotificationOptIn.tsx",
         "righe": "200-216"
+      },
+      {
+        "file": "app/cart/page.tsx",
+        "righe": "316-395"
+      },
+      {
+        "file": "app/cart/page.tsx",
+        "righe": "470-989"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "170-200"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1040-1269"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1384-1443"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1900-1966"
+      },
+      {
+        "file": "app/agente/page.tsx",
+        "righe": "1-215"
+      },
+      {
+        "file": "app/agente/clienti/page.tsx",
+        "righe": "30-104"
+      },
+      {
+        "file": "app/category/[slug]/page.tsx",
+        "righe": "562-629"
+      },
+      {
+        "file": "app/contact/page.tsx",
+        "righe": "56-95"
+      },
+      {
+        "file": "app/api/image/remove-bg/route.ts",
+        "righe": "28-62"
+      },
+      {
+        "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+        "righe": "130-145"
+      },
+      {
+        "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+        "righe": "205-232"
+      },
+      {
+        "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+        "righe": "280-499"
+      },
+      {
+        "file": "app/preventivo/[codice]/(demo)/servizi/[servizio]/page.tsx",
+        "righe": "20-123"
+      },
+      {
+        "file": "app/piu-venduti/page.tsx",
+        "righe": "20-79"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "righe": "225-245"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "righe": "855-900"
+      },
+      {
+        "file": "app/orders/[id]/return/page.tsx",
+        "righe": "90-135"
+      },
+      {
+        "file": "app/orders/[id]/return/page.tsx",
+        "righe": "315-350"
+      },
+      {
+        "file": "app/orders/[id]/review/page.tsx",
+        "righe": "60-104"
+      },
+      {
+        "file": "app/orders/page.tsx",
+        "righe": "61-101"
+      },
+      {
+        "file": "app/orders/page.tsx",
+        "righe": "201-303"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "100-141"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "203-212"
+      },
+      {
+        "file": "app/product/[id]/opengraph-image.tsx",
+        "righe": "22-50"
+      },
+      {
+        "file": "app/product/[id]/opengraph-image.tsx",
+        "righe": "115-137"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "37-44"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "168-264"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "286-360"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "389-470"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "690-863"
+      },
+      {
+        "file": "app/search/page.tsx",
+        "righe": "49-200"
+      },
+      {
+        "file": "app/search/page.tsx",
+        "righe": "470-640"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "180-215"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "310-335"
+      },
+      {
+        "file": "app/seller/earnings/commissione.ts",
+        "righe": "85-135"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "225-240"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "476-500"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "558-566"
+      },
+      {
+        "file": "app/api/seller/preventivo/route.ts",
+        "righe": "54-113"
+      },
+      {
+        "file": "components/seller/preventivo-agenzia.ts",
+        "righe": "32-57"
+      },
+      {
+        "file": "components/ProductGrid.tsx",
+        "righe": "286-300"
+      },
+      {
+        "file": "app/messages/[id]/page.tsx",
+        "righe": "84-488"
+      },
+      {
+        "file": "app/notifications/page.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/notifications/page.tsx",
+        "righe": "272-370"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "106-200"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "288-295"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "342-354"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "405-413"
+      },
+      {
+        "file": "app/faq/page.tsx",
+        "righe": "110-135"
+      },
+      {
+        "file": "app/events/page.tsx",
+        "righe": "280-343"
+      },
+      {
+        "file": "app/novita/page.tsx",
+        "righe": "1-40"
+      },
+      {
+        "file": "app/invito-agente/InvitoAgente.tsx",
+        "righe": "60-139"
+      },
+      {
+        "file": "app/near/page.tsx",
+        "righe": "14-352"
+      },
+      {
+        "file": "app/lists/[id]/page.tsx",
+        "righe": "314-463"
+      },
+      {
+        "file": "app/lists/page.tsx",
+        "righe": "215-297"
+      },
+      {
+        "file": "app/opengraph-image.tsx",
+        "righe": "6-37"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "16-140"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "296-302"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "322-346"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "440-480"
+      },
+      {
+        "file": "app/seller/earnings/commissione.ts",
+        "righe": "100-189"
+      },
+      {
+        "file": "app/seller/orders/[id]/page.tsx",
+        "righe": "120-200"
+      },
+      {
+        "file": "app/seller/orders/[id]/page.tsx",
+        "righe": "462-786"
+      },
+      {
+        "file": "app/seller/orders/page.tsx",
+        "righe": "100-300"
+      },
+      {
+        "file": "app/seller/products/new/page.tsx",
+        "righe": "300-458"
+      },
+      {
+        "file": "app/seller/products/[id]/edit/page.tsx",
+        "righe": "290-420"
+      },
+      {
+        "file": "app/seller/products/[id]/edit/page.tsx",
+        "righe": "510-549"
+      },
+      {
+        "file": "app/seller/products/page.tsx",
+        "righe": "360-660"
+      },
+      {
+        "file": "app/seller/products/ai-batch/page.tsx",
+        "righe": "620-658"
+      },
+      {
+        "file": "app/seller/products/import/page.tsx",
+        "righe": "346-368"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "righe": "130-320"
+      },
+      {
+        "file": "app/seller/promote/page.tsx",
+        "righe": "125-175"
+      },
+      {
+        "file": "app/seller/promotions/page.tsx",
+        "righe": "20-365"
+      },
+      {
+        "file": "app/seller/reviews/page.tsx",
+        "righe": "36-60"
+      },
+      {
+        "file": "app/seller/reviews/page.tsx",
+        "righe": "100-265"
+      },
+      {
+        "file": "app/seller/layout.tsx",
+        "righe": "19-120"
+      },
+      {
+        "file": "app/seller/layout.tsx",
+        "righe": "255-345"
+      },
+      {
+        "file": "app/seller/help/page.tsx",
+        "righe": "1-30"
+      },
+      {
+        "file": "app/accessibility/page.tsx",
+        "righe": "28-175"
+      },
+      {
+        "file": "app/admin/disputes/page.tsx",
+        "righe": "160-200"
+      },
+      {
+        "file": "app/admin/disputes/page.tsx",
+        "righe": "370-478"
+      },
+      {
+        "file": "app/admin/orders/page.tsx",
+        "righe": "225-326"
+      },
+      {
+        "file": "app/admin/orders/[id]/page.tsx",
+        "righe": "186-300"
+      },
+      {
+        "file": "app/admin/delivery/page.tsx",
+        "righe": "70-168"
+      },
+      {
+        "file": "app/admin/home/page.tsx",
+        "righe": "101-102"
+      },
+      {
+        "file": "app/admin/coupons/page.tsx",
+        "righe": "129-153"
+      },
+      {
+        "file": "app/admin/daily-drops/page.tsx",
+        "righe": "129-185"
+      },
+      {
+        "file": "app/admin/archivio/page.tsx",
+        "righe": "9-113"
+      },
+      {
+        "file": "app/admin/events/page.tsx",
+        "righe": "39-318"
+      },
+      {
+        "file": "app/admin/categories/page.tsx",
+        "righe": "119-191"
+      },
+      {
+        "file": "app/admin/funnel/page.tsx",
+        "righe": "44-292"
+      },
+      {
+        "file": "app/admin/agenti/page.tsx",
+        "righe": "54-54"
+      },
+      {
+        "file": "app/admin/lavoro-consegnato/page.tsx",
+        "righe": "45-45"
+      },
+      {
+        "file": "app/admin/bozze-sito/page.tsx",
+        "righe": "44-44"
+      },
+      {
+        "file": "lib/legal/versione.ts",
+        "righe": "15-46"
+      },
+      {
+        "file": "lib/rimborsi/bonifici-da-fare.ts",
+        "righe": "68-139"
+      },
+      {
+        "file": "lib/rimborsi/bonifici-da-fare.ts",
+        "righe": "237-249"
+      },
+      {
+        "file": "lib/cassa/quadratura.ts",
+        "righe": "80-106"
+      },
+      {
+        "file": "lib/cassa/registra-incasso.ts",
+        "righe": "98-150"
+      },
+      {
+        "file": "app/api/admin/orders/[id]/cancel/route.ts",
+        "righe": "20-40"
+      },
+      {
+        "file": "app/api/admin/orders/[id]/cancel/route.ts",
+        "righe": "92-200"
+      },
+      {
+        "file": "components/admin/AdminSidebar.tsx",
+        "righe": "252-312"
+      },
+      {
+        "file": "components/sdg/OrdiniSdg.tsx",
+        "righe": "102-287"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "325-360"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "60-91"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "172-222"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "483-577"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "594-603"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "633-829"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1088-1174"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1336-1495"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1780-1832"
+      },
+      {
+        "file": "app/reset-password/page.tsx",
+        "righe": "104-489"
+      },
+      {
+        "file": "app/profile/gift-cards/page.tsx",
+        "righe": "196-258"
+      },
+      {
+        "file": "app/profile/loyalty/page.tsx",
+        "righe": "26-250"
+      },
+      {
+        "file": "app/profile/achievements/page.tsx",
+        "righe": "11-149"
+      },
+      {
+        "file": "app/profile/settings/page.tsx",
+        "righe": "700-745"
+      },
+      {
+        "file": "app/profile/settings/page.tsx",
+        "righe": "830-949"
+      },
+      {
+        "file": "app/profile/addresses/page.tsx",
+        "righe": "32-241"
+      },
+      {
+        "file": "app/profile/referral/page.tsx",
+        "righe": "1-14"
+      },
+      {
+        "file": "app/profile/referral/page.tsx",
+        "righe": "59-59"
+      },
+      {
+        "file": "app/profile/referral/leaderboard/page.tsx",
+        "righe": "1-8"
+      },
+      {
+        "file": "app/profile/referral/leaderboard/page.tsx",
+        "righe": "104-108"
+      },
+      {
+        "file": "app/rider/availability/page.tsx",
+        "righe": "14-324"
+      },
+      {
+        "file": "app/rider/earnings/page.tsx",
+        "righe": "3-236"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "righe": "185-230"
+      },
+      {
+        "file": "components/StickyAddToCart.tsx",
+        "righe": "18-217"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "238-252"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "955-1233"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "1462-1506"
+      },
+      {
+        "file": "app/admin/products/page.tsx",
+        "righe": "84-98"
+      },
+      {
+        "file": "app/admin/products/page.tsx",
+        "righe": "180-311"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "1-30"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "134-322"
+      },
+      {
+        "file": "app/admin/support/page.tsx",
+        "righe": "120-228"
+      },
+      {
+        "file": "app/admin/sponsored/page.tsx",
+        "righe": "1-40"
+      },
+      {
+        "file": "app/admin/sponsored/page.tsx",
+        "righe": "224-240"
+      },
+      {
+        "file": "lib/queries/cruscotto-oggi.ts",
+        "righe": "56-62"
+      },
+      {
+        "file": "lib/queries/cruscotto-oggi.ts",
+        "righe": "120-200"
+      },
+      {
+        "file": "lib/guadagni/negozio.ts",
+        "righe": "246-302"
       }
     ],
     "file_eseguiti": [
@@ -135,16 +769,348 @@
         "file": "app/layout.tsx",
         "comando": "prove/L04-iphone-home.sh (curl della home locale con agente iPhone)",
         "esito": "manifest e apple-mobile-web-app-capable assenti: spento apposta, giudicato minore"
+      },
+      {
+        "file": "app/cart/page.tsx",
+        "comando": "foto.mjs anon /cart; prove/L03/con-dati.mjs cliente /cart tel (1 e 3 negozi)",
+        "esito": "vuoto pulito, niente scorrimento di lato; con 3 negozi e il primo esaurito le cifre per negozio scivolano"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "comando": "prove/L03/con-dati.mjs cliente e anon /checkout tel (1 negozio da 15 €, 2 negozi da 15 e 6 €) + tocco sulla barra col modulo vuoto",
+        "esito": "consegna 3,00 e 5,00 €, totali 18,00 e 26,00 €, giusti; col modulo vuoto il fuoco va sul nome e ci sono 3 errori in role=alert"
+      },
+      {
+        "file": "app/come-funziona/page.tsx",
+        "comando": "npx vitest run tests/unit/zz-s10-L03-come-funziona-canone.test.tsx (temporaneo, poi cancellato)",
+        "esito": "rosso: «Nessun canone finché non incassi»"
+      },
+      {
+        "file": "app/auth/verify-email/page.tsx",
+        "comando": "foto.mjs anon /auth/verify-email",
+        "esito": "stato pulito"
+      },
+      {
+        "file": "app/categorie/page.tsx",
+        "comando": "foto.mjs anon /categorie",
+        "esito": "stato vuoto con uscita"
+      },
+      {
+        "file": "app/contact/page.tsx",
+        "comando": "foto.mjs anon /contact",
+        "esito": "niente scorrimento di lato"
+      },
+      {
+        "file": "app/category/[slug]/page.tsx",
+        "comando": "foto.mjs anon /category/alimentari",
+        "esito": "«Categoria non trovata» (finto database)"
+      },
+      {
+        "file": "app/agente/page.tsx",
+        "comando": "foto.mjs admin /agente, /agente/clienti, /agente/tocca-a-sdg --solo-tel",
+        "esito": "niente scorrimento di lato, nessun grave"
+      },
+      {
+        "file": "app/page.tsx",
+        "comando": "foto.mjs anon /",
+        "esito": "200, tel 390/390 e pc 1440/1440, nessun errore"
+      },
+      {
+        "file": "app/piccoli-prezzi/page.tsx",
+        "comando": "foto.mjs anon /piccoli-prezzi",
+        "esito": "200, nessuno sbordo"
+      },
+      {
+        "file": "app/piu-venduti/page.tsx",
+        "comando": "foto.mjs anon /piu-venduti",
+        "esito": "200, nessuno sbordo"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "comando": "foto.mjs anon /privacy",
+        "esito": "200, nessuno sbordo"
+      },
+      {
+        "file": "app/orders/page.tsx",
+        "comando": "foto.mjs cliente /orders --solo-tel",
+        "esito": "200, 390/390; stato vuoto coperto dal banner dei cookie (componente fuori lotto)"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "comando": "foto.mjs cliente /orders/<id finto> --solo-tel",
+        "esito": "200, 390/390"
+      },
+      {
+        "file": "app/orders/[id]/return/page.tsx",
+        "comando": "foto.mjs cliente /orders/<id finto>/return --solo-tel",
+        "esito": "200, 390/390"
+      },
+      {
+        "file": "app/orders/[id]/review/page.tsx",
+        "comando": "foto.mjs cliente /orders/<id finto>/review --solo-tel",
+        "esito": "200, 390/390"
+      },
+      {
+        "file": "app/product/[id]/layout.tsx",
+        "comando": "foto.mjs cliente /product/<id finto> --solo-tel",
+        "esito": "200, «Prodotto non trovato · MyCity»"
+      },
+      {
+        "file": "app/preventivo/[codice]/(demo)/abbonamento/page.tsx",
+        "comando": "npx vitest run tests/unit/zz-s10-L05-gratis-paga.test.tsx",
+        "esito": "rosso: il difetto c'è"
+      },
+      {
+        "file": "app/seller/abbonamento/page.tsx",
+        "comando": "npx vitest run tests/unit/zz-s10-L07-prezzi-ai-negozi.test.tsx (temporaneo, copia in scratchpad/s10/prove/L07)",
+        "esito": "2 test su 2 rossi (frase prezzo di /sell; 10% assente su /seller/abbonamento)"
+      },
+      {
+        "file": "app/sell/page.tsx",
+        "comando": "foto.mjs anon e cliente /sell, seller /seller/abbonamento, anon /search e /search?q=pane, rider /rider, /rider/orders/<id>, /rider/onboarding, seller /seller/customers e /seller/analytics",
+        "esito": "tutte 200; su telefono e computer nessuna pagina scappa di lato; /seller/abbonamento nel finto ambiente mostra «Auth non configurato» con Riprova (artefatto)"
+      },
+      {
+        "file": "app/messages/[id]/page.tsx",
+        "comando": "prove/L04/chat-campo.mjs 0 e 3; prove/L04/chat-campo-pc.mjs 3",
+        "esito": "telefono rosso (campo fuori schermo), computer verde"
+      },
+      {
+        "file": "app/layout.tsx",
+        "comando": "prove/L04/tastiera-guscio.mjs /help pc|tel",
+        "esito": "primo Tab = «Vai al contenuto principale» visibile, Invio+Tab entra in <main>, contorno del fuoco presente"
+      },
+      {
+        "file": "app/globals.css",
+        "comando": "prove/L04/notte-contrasto.mjs <ruolo> <percorso> scuro 3 tel, su 17 pagine del lotto",
+        "esito": "0 testi sotto contrasto 3 in modalità notturna"
+      },
+      {
+        "file": "app/favorites/page.tsx",
+        "comando": "foto.mjs anon e cliente su tutte le pagine del lotto",
+        "esito": "larghezza della pagina uguale alla finestra a 390 e a 1440"
+      },
+      {
+        "file": "app/fattorini/page.tsx",
+        "comando": "prove/L04/testo-main.mjs su messaggi, notifiche, preferiti, liste, fattorini, lavora con noi",
+        "esito": "testi coerenti col registro dei fatti"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "comando": "bash prove/L08/prova-bonifico.sh",
+        "esito": "exit 1: due tempi diversi per il bonifico sulla stessa pagina"
+      },
+      {
+        "file": "app/seller/help/page.tsx",
+        "comando": "prove/L08/testo.mjs seller /seller/help --apri-details",
+        "esito": "frasi sui soldi coerenti col registro (lunedì, 10%, rimborso); la frase del canone è già in S10-007"
+      },
+      {
+        "file": "app/seller/orders/page.tsx",
+        "comando": "foto.mjs seller su ordini, dettaglio ordine, nuovo prodotto, guadagni, aiuto, profilo, prodotti",
+        "esito": "200, larghezza della pagina uguale alla finestra a 390 e 1440"
+      },
+      {
+        "file": "app/seller/promotions/page.tsx",
+        "comando": "foto.mjs seller --solo-tel su /seller, ai-batch, import, promozioni, promuovi, recensioni, partita IVA, ordini SDG, modifica prodotto",
+        "esito": "200, 390/390, nessuno sbordo; /seller rimanda a /seller/dashboard"
+      },
+      {
+        "file": "app/about/page.tsx",
+        "comando": "foto.mjs anon /about; curl -s http://localhost:3010/about",
+        "esito": "200, nessuno sbordo; «5 km», «10% solo su quello che vendono tramite MyCity», «alla consegna, anche in contanti»: coerenti col registro"
+      },
+      {
+        "file": "app/accetta-condizioni/page.tsx",
+        "comando": "foto.mjs cliente e anon /accetta-condizioni",
+        "esito": "200, nessuno sbordo; «Continua» resta premibile e dice cosa manca; versione 3.0 dal 1/11 coerente col registro"
+      },
+      {
+        "file": "app/admin/layout.tsx",
+        "comando": "foto.mjs admin --solo-tel su home, rimesse, bonifici di rimborso, credito, reclami, ordini, ordini SDG, dettaglio ordine, consegne",
+        "esito": "tutte 200; nessuna pagina scorre di lato"
+      },
+      {
+        "file": "components/admin/AdminSidebar.tsx",
+        "comando": "prove/L01/cassetto.mjs",
+        "esito": "il menu del telefono si apre da «Apri menu», 32 voci, l'ultima raggiungibile (y=719 su 844): verde"
+      },
+      {
+        "file": "app/admin/disputes/page.tsx",
+        "comando": "prove/L01/virgola.mjs e prove/L01/virgola-lang-it.mjs",
+        "esito": "pista scartata: «12,50» nel campo Rimborso dipende dalla lingua del browser (1250 senza italiano, 12.50 con it-IT) e il server ha il tetto del rimborsabile"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "comando": "prove/L06/scheda.mjs tel base e pc base (dati finti iniettati nel browser)",
+        "esito": "telefono 390: nessuno sbordo, la barra fissa «Aggiungi» resta visibile in fondo; computer 1440: «Aggiungi al carrello» e «Compra ora» sopra la piega; consegna «da 3,00 € per tutto il carrello» come il registro"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "comando": "prove/L06/contrasto.mjs",
+        "esito": "contrasti sopra soglia: Aggiungi al carrello 8,52:1, Compra ora 17,35:1, prezzo 16,25:1, IVA inclusa 4,6:1"
+      },
+      {
+        "file": "app/reset-password/page.tsx",
+        "comando": "prove/L06/foto2.mjs anon /reset-password con link scaduto e con codice aperto altrove --solo-tel",
+        "esito": "in entrambi i casi un messaggio chiaro col modulo per chiedere un link nuovo"
+      },
+      {
+        "file": "app/regali/page.tsx",
+        "comando": "foto.mjs e prove/L06/foto2.mjs su profilo, disponibilità e guadagni del fattorino, resi, regali, promozioni, reimposta password, scheda prodotto",
+        "esito": "nessuna pagina più larga della finestra a 390 e 1440; con buoni, inviti, classifica e punti spenti le pagine lo dicono in modo onesto"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "comando": "prove/L02/payouts-dati.mjs tel payouts",
+        "esito": "rosso exit 1: in cima 74,00 € contro 50,00 € del lunedì"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "comando": "foto.mjs admin --solo-tel su payouts, preventivi, today, admin, users, products, nuovo e modifica prodotto, segnalazioni, negozio del mese, sos, sponsorizzate, assistenza, chat, pagine",
+        "esito": "tutte 200, nessuna pagina scappa di lato"
       }
     ],
     "non_guardato": [
       {
-        "cosa": "i lotti L01, L02, L03, L06 quasi per intero, e il resto di L04, L05, L07, L08",
-        "perche": "fermato dalla regista alle 17:52 per il tetto di spesa dell'onda 3 (202 $ su 225): il lotto non è finito e va rifatto in un'onda a parte"
-      },
-      {
         "cosa": "le pagine piene di dati veri (negozi, ordini, prodotti)",
         "perche": "il sito locale gira con un finto database che risponde vuoto: si sono viste solo con lo stato vuoto"
+      },
+      {
+        "cosa": "L03: app/category/[slug]/page.tsx pieno di prodotti (griglia, ordinamento, filtri attivi)",
+        "perche": "il finto database risponde «Categoria non trovata»; guardato solo il foglio filtri del telefono"
+      },
+      {
+        "cosa": "L03: app/carattere-del-marchio.ts, app/categorie/layout.tsx, app/contact/layout.tsx, app/category/[slug]/layout.tsx",
+        "perche": "metadati e costanti senza flusso, solo ricerche: budget speso su carrello e cassa"
+      },
+      {
+        "cosa": "L03: ritorno dalla carta annullata e ramo carta della cassa",
+        "perche": "la carta è spenta al lancio (pagamenti.al-lancio)"
+      },
+      {
+        "cosa": "L03: cassa con zona fuori raggio, consegna veloce, credito e coupon",
+        "perche": "servono dati che il finto database non dà"
+      },
+      {
+        "cosa": "L05: preventivo aperto e ordini con dati veri (fasce, prezzi, righe dell'ordine sul telefono)",
+        "perche": "il finto database risponde vuoto: il link del preventivo dà 404 e gli ordini mostrano solo gli stati vuoti"
+      },
+      {
+        "cosa": "L05: i prezzi delle fasce nella conferma confrontati col registro",
+        "perche": "arrivano dalle impostazioni nel database (lib/agenzia/preventivo.ts:235, 596): senza dati non si confrontano"
+      },
+      {
+        "cosa": "L05: app/orders/[id]/page.tsx, return e privacy per intero",
+        "perche": "budget del lotto: letti a pezzi, pagine già passate da molte radiografie"
+      },
+      {
+        "cosa": "L05: app/orders/layout.tsx, app/product/[id]/loading.tsx",
+        "perche": "5 e 32 righe senza testo per l'utente: non aperti"
+      },
+      {
+        "cosa": "L05: privacy: SDG Agenzia fra i destinatari dei dati",
+        "perche": "tema privacy-legale, non aspetto: pista da passare a chi guarda la privacy"
+      },
+      {
+        "cosa": "L07: app/seller/analytics/page.tsx, app/seller/customers/page.tsx",
+        "perche": "solo ricerche sui testi di soldi e foto degli stati vuoti: mostrano dati che il finto database non ha"
+      },
+      {
+        "cosa": "L07: app/seller/dashboard/page.tsx oltre S10-002",
+        "perche": "solo ricerche su prezzi e Stripe, lettura completa non fatta"
+      },
+      {
+        "cosa": "L07: app/rider/page.tsx, history, help, profile, reviews, onboarding",
+        "perche": "solo ricerche su compenso, bonus, INAIL e mancia (coerenti col registro) e foto degli stati vuoti; nessun render della consegna con dati"
+      },
+      {
+        "cosa": "L07: la ricerca dei negozi per nome in /search",
+        "perche": "la pertinenza la calcola la funzione del database search_products_smart, non verificabile col finto database"
+      },
+      {
+        "cosa": "L07: app/search/page.tsx righe 200-470 (filtri e ordinamento su telefono)",
+        "perche": "budget del lotto: guardati solo i comandi e le etichette per screen reader"
+      },
+      {
+        "cosa": "L04: pagine piene di dati (notifiche, liste, elenco conversazioni, eventi con iscrizione)",
+        "perche": "il finto database risponde vuoto; dati finti solo per la chat e il reclamo"
+      },
+      {
+        "cosa": "L04: app/global-error.tsx nel browser",
+        "perche": "non si può far cadere il layout radice senza toccare il sito; guardato solo dal codice"
+      },
+      {
+        "cosa": "L04: liste, elenco messaggi, cookie, aiuto, disiscrizione, lavora con noi, fattorini riga per riga",
+        "perche": "budget del lotto: coperti con foto, testo a video, scanner di contrasto e ricerche"
+      },
+      {
+        "cosa": "L04: l'immagine social generata",
+        "perche": "letta solo nei testi"
+      },
+      {
+        "cosa": "L04: la velocità percepita misurata",
+        "perche": "fuori dal budget del lotto: guardati solo gli stati di caricamento nel codice"
+      },
+      {
+        "cosa": "L08: dettaglio e lista ordini con un ordine vero (Accetta, Pronto, codice ritiro, cifre) visti nel browser",
+        "perche": "il finto database è vuoto: si vede solo «Ordine non trovato»; controllato solo il codice"
+      },
+      {
+        "cosa": "L08: il modulo prodotto (components/ProductForm) e i componenti del profilo",
+        "perche": "fuori dal lotto: la pagina li richiama soltanto"
+      },
+      {
+        "cosa": "L08: le cifre calcolate di Guadagni (lib/guadagni/negozio.ts)",
+        "perche": "fuori dal lotto, e col database vuoto escono a 0,00 €"
+      },
+      {
+        "cosa": "L08: ai-batch, import e promuovi accesi",
+        "perche": "sono spenti al lancio come dice il registro: le pagine mostrano solo l'avviso"
+      },
+      {
+        "cosa": "L08: «Negozio attivo · I tuoi prodotti sono visibili nel marketplace» nel profilo (profile/page.tsx:156-158)",
+        "perche": "stessa classe di S10-002, non scritto come difetto nuovo"
+      },
+      {
+        "cosa": "L01: app/admin/activity/page.tsx, app/admin/audit/page.tsx, app/admin/branding/page.tsx",
+        "perche": "budget del lotto: pagine di sola consultazione e marchio, nessuna porta a una decisione sui soldi"
+      },
+      {
+        "cosa": "L01: imbuto, eventi e categorie dell'admin in profondità",
+        "perche": "già setacciate da molte voci del registro; qui solo ricerche mirate"
+      },
+      {
+        "cosa": "L01: pagine admin piene di dati (reclami, rimesse, bonifici con righe vere)",
+        "perche": "il finto database risponde vuoto: i conti controllati leggendo il codice"
+      },
+      {
+        "cosa": "L06: scheda prodotto con varianti, promo attiva o prodotto escluso dal recesso per categoria",
+        "perche": "servono altre risposte finte; la barra «Esaurito» sulle taglie è già nota (S06b-001)"
+      },
+      {
+        "cosa": "L06: app/profile/settings/page.tsx righe 1-699 e 950-1003 (cambio password ed email, esportazione dei dati)",
+        "perche": "budget del lotto: priorità a scheda, reset, resi e regali"
+      },
+      {
+        "cosa": "L06: il cambio password con una sessione di recupero attiva",
+        "perche": "il finto database non emette PASSWORD_RECOVERY: il modulo letto solo nel codice"
+      },
+      {
+        "cosa": "L06: app/profile/page.tsx e app/profile/layout.tsx nel dettaglio",
+        "perche": "guardati solo dal testo estratto sul telefono"
+      },
+      {
+        "cosa": "L02: app/admin/users/page.tsx righe 1-954 e 1234-1712 (filtri, ricerca, modale di modifica, pannello fattorino)",
+        "perche": "1712 righe, budget del lotto: guardate solo le azioni sul telefono e il modale di approvazione"
+      },
+      {
+        "cosa": "L02: preventivi, «oggi», utenti, segnalazioni e sponsorizzate con dati a schermo",
+        "perche": "il finto database è vuoto: riempiti solo i pagamenti, il resto letto dal codice"
+      },
+      {
+        "cosa": "L02: app/admin/products/new, products/[id]/edit, sos, negozio del mese, chat, pagine del sito",
+        "perche": "solo ricerche sulla struttura e foto sul telefono: usano componenti fuori dal lotto"
       }
     ]
   },
@@ -155,18 +1121,18 @@
       "dimensione": "flussi-conversione",
       "titolo": "Nel link del preventivo il titolare conferma l'abbonamento senza leggere come si disdice né che resta il 10% sul venduto",
       "severita": "grave",
-      "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx:456",
+      "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx:456-459",
       "descrizione": "La pagina di conferma del link mostra i prezzi giusti (100/200/300 € al mese, primo mese 50/100/150) ma nessuna riga su durata, vincolo o disdetta di 30 giorni, e nessuna riga sul 10% che resta sui prodotti venduti con MyCity. La spunta «Accetto le condizioni» (riga 456) porta a /terms, che non parla di abbonamenti. Dal 27/11 il link apre solo questa pagina: è l'unico punto prima del sì.",
       "impatto": "Un fornaio di via Roma accetta Business a 200 € al mese (100 il primo): non sa che per disdire servono 30 giorni di preavviso e che sui 1.000 € venduti con MyCity ne restano 100 alla piattaforma. Lo scopre dopo, e la fiducia si rompe sul primo contratto firmato.",
       "fix": "Mostrare accanto ai prezzi la frase delle condizioni già usata altrove (FRASE_CONDIZIONI di AbbonamentiInBreve e /seller/abbonamento: nessun vincolo, disdetta 30 giorni) e la riga del 10% sul venduto, e far puntare «condizioni» a un testo che parli dell'abbonamento.",
       "causa_radice": "La pagina di conferma è nata separata dalla demo che mostrava le condizioni; quando il 27/11 il link ha smesso di aprire la demo, le condizioni sono rimaste solo lì.",
-      "prova": "node /tmp/claude-0/s/346987956227/scratchpad/s10/prove/L05-conferma/uscita.mjs (render del componente vero al commit della scheda; esce 1 se mancano disdetta o 10%)",
+      "prova": "cp /tmp/claude-0/s/845556479041/scratchpad/s10/prove/V001/zz-s10-verifica-001.test.tsx marketplace/tests/unit/ && cd marketplace && npx vitest run tests/unit/zz-s10-verifica-001.test.tsx; rm tests/unit/zz-s10-verifica-001.test.tsx (render del componente vero al commit della scheda)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "exit 1 — «dice come si disdice: false», «dice che resta il 10% sul venduto: false», «le condizioni della spunta portano a: /terms»",
+      "esito_prova": "rosso, 1 test fallito su 1: «disdetta: expected 'MyCityPreventivo n. P-20261127-…' to match /disdett/i»; il testo reso finisce con «Accetto le condizioni… Cosa succede dopo… si paga in contanti», senza 30 giorni, vincolo né 10%",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): prova rifatta col render del componente, rossa; il registro dei fatti (pricing.abbonamento, pricing.commissione) conferma disdetta 30 giorni e 10%; né layout né page aggiungono le condizioni, e /terms parla di 30 giorni solo per le modifiche dei testi",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -174,27 +1140,150 @@
     {
       "id": "S10-002",
       "trovato_da": "L07",
-      "dimensione": "microcopy",
-      "titolo": "Al negozio approvato diciamo «Negozio attivo» e insieme che la vetrina non si vede finché non sceglie un abbonamento, contro la regola che MyCity è gratis",
+      "dimensione": "flussi-conversione",
+      "titolo": "Il negozio che si iscrive da solo dal sito ed è approvato resta nascosto ai clienti finché non paga un abbonamento, contro la regola che MyCity è gratis, e il cruscotto lo chiama «Negozio attivo»",
       "severita": "grave",
-      "file": "lib/agenzia/riquadro-abbonamento.ts:36-37 · app/seller/dashboard/page.tsx:337-340",
-      "descrizione": "Il cruscotto del negozio apre con il riquadro «La tua vetrina non è ancora visibile sul marketplace — Scegli un abbonamento: appena è attivo, la tua vetrina va online» (riquadro-abbonamento.ts:36-37), e sotto il badge fisso «Negozio attivo» (dashboard/page.tsx:337-340). Il registro dei fatti dice che entrare e stare su MyCity non costa niente e che il negozio approvato si vede anche senza abbonamento, vendendo col 10%. Secondo il cercatore il segno «visibile senza abbonamento» lo scrive solo il percorso dell'agente, quindi chi si iscrive da /sell resta nascosto finché non paga: non verificato oltre la foto.",
+      "file": "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql:56 · lib/agenzia/solo-mycity.ts:48 · migrations/999zi_l_attivita_si_archivia_e_non_si_cancella.sql:168-189 · lib/agenzia/riquadro-abbonamento.ts:36-37 · app/seller/dashboard/page.tsx:337-340",
+      "descrizione": "Il segno profiles.visibile_senza_abbonamento nasce false (709:56) e l'unico punto che lo mette a true è segnaSoloMyCity (solo-mycity.ts:48), usato solo dal percorso dell'agente; fanno eccezione i negozi approvati prima del 24/11 (709:59-61). La funzione negozio_in_vetrina (999zi:168-189) tiene quindi fuori dalla vetrina il negozio approvato da /sell finché non ha un abbonamento attivo o in ritardo. Il riquadro del cruscotto lo dice onestamente («La tua vetrina non è ancora visibile… scegli un abbonamento», riquadro-abbonamento.ts:36-37), ma il badge fisso «Negozio attivo» (dashboard:337-340) lo contraddice nello stesso schermo. Il registro dei fatti dice che entrare e stare su MyCity è gratis e che il negozio approvato vende col 10% anche senza abbonamento.",
       "impatto": "Una fioraia si iscrive da sola dal sito il 4/12, viene approvata, e legge che per farsi vedere deve pagare almeno 100 € al mese: o paga per una cosa che doveva essere gratis, o lascia perdere pensando che MyCity costi.",
-      "fix": "Allineare la regola alla promessa firmata: il negozio approvato si vede anche senza abbonamento (il segno va scritto anche dal percorso /sell), il riquadro invita all'abbonamento come servizio in più e non come pedaggio, e il badge «Negozio attivo» dice il vero.",
-      "causa_radice": "Il passaggio al nuovo listino (2/12) ha cambiato la regola nel registro dei fatti, ma il riquadro e la modalità «demo» dei negozi nuovi sono rimasti quelli del vecchio canone della vetrina.",
-      "prova": "flock …/browser.lock node /tmp/claude-0/s/346987956227/scratchpad/s10/foto.mjs seller /seller/dashboard, poi guardare foto/seller/seller_dashboard-tel.png",
-      "prova_tipo": "umano",
+      "fix": "Allineare la regola alla promessa firmata: il negozio approvato si vede anche senza abbonamento (il segno si scrive anche all'approvazione da /sell, oppure negozio_in_vetrina smette di chiedere l'abbonamento), il riquadro invita all'abbonamento come servizio in più e non come pedaggio, e il badge dice il vero. Prima, la domanda a Nicola in domande_per_nicola.",
+      "causa_radice": "Il passaggio al nuovo listino (1-2/12) ha cambiato la regola nel registro dei fatti, ma la modalità «demo» dei negozi nuovi (migrazione 709, 24/11) è rimasta: il segno di visibilità lo scrive solo l'agente.",
+      "prova": "cp /tmp/claude-0/s/845556479041/scratchpad/s10/prove/V002/zz-s10-verifica-002.test.ts marketplace/tests/unit/ && cd marketplace && npx vitest run tests/unit/zz-s10-verifica-002.test.ts; rm tests/unit/zz-s10-verifica-002.test.ts",
+      "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "foto a 390 px: in cima il riquadro «La tua vetrina non è ancora visibile sul marketplace… Scegli l'abbonamento», sotto il badge verde «Negozio attivo»",
-      "perche_umano": "Il contrasto fra la frase e la regola firmata si giudica leggendo la foto accanto a pricing.mycity_gratuita e pricing.abbonamento del registro dei fatti; se la vetrina resti davvero nascosta lo può dire solo un database con un negozio iscritto da /sell, che qui è finto.",
-      "verificato": false,
-      "verificato_da": null,
+      "esito_prova": "2 verdi e 1 rosso: statoRiquadro(null,false) dà vetrina 'nascosta' (false è lo stato con cui nasce il negozio da /sell, 709:56), e la regola «un negozio approvato senza abbonamento non è nascosto» fallisce",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): confermato con la causa corretta, non il testo (onesto) ma la regola di visibilità; prova rifatta con un test della funzione del riquadro, rossa; non provato con un database vero",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-003",
+      "trovato_da": "L05",
+      "dimensione": "microcopy",
+      "titolo": "Il negoziante entrato gratis riapre il link e legge che l'abbonamento si paga in contanti",
+      "severita": "grave",
+      "file": "app/preventivo/[codice]/(demo)/abbonamento/page.tsx:61-99 · app/preventivo/[codice]/page.tsx:58",
+      "descrizione": "Un titolare sceglie «Solo MyCity», cioè l'ingresso gratis. L'accettazione scrive fascia_scelta = null e stato «accettato» (lib/agenzia/preventivo-col-codice.ts:220). Non nasce nessuna riga in abbonamenti_servizi. Quando riapre il link, page.tsx:58 lo manda alla pagina dell'abbonamento della demo. Lì, nel ramo «accettato» (righe 61-99), attivo vale false e PAGAMENTO_ONLINE_SERVIZI vale false. Quindi compare il riquadro delle righe 91-98: «L’abbonamento  si paga in contanti, di persona: ti contattiamo noi per fissare l’inizio.» Il nome della fascia è vuoto, per questo c'è il doppio spazio. Il ramo «accettato» non guarda mai pc.soloMyCity. Il testo contraddice la conferma appena fatta (ConfermaAbbonamento.tsx:457-465: «Controlliamo la tua vetrina e la mettiamo online su MyCity») e il registro dei fatti.",
+      "impatto": "Il 4/12 un fioraio di Piacenza entra gratis dal link del venditore. Il giorno dopo riapre lo stesso link da WhatsApp per rientrare. Legge che deve pagare un abbonamento in contanti e che lo chiameremo per l'inizio. Pensa che il «gratis» fosse un'esca e chiama per disdire, oppure aspetta una richiesta di 100 € che non arriverà. In entrambi i casi perdiamo fiducia sul primo negozio che entra con il modello gratis + 10%.",
+      "fix": "Nel ramo accettato di (demo)/abbonamento/page.tsx, quando pc.soloMyCity è vero e pc.fasciaScelta è null: niente riquadro dei contanti. Al suo posto un testo del tipo «Sei entrato su MyCity gratis: paghi solo il 10% su quello che vendi tramite MyCity» (PERCENTO_SUL_VENDUTO da lib/agenzia/solo-mycity.ts). E, in generale, non scrivere mai «L’abbonamento … si paga» se fasciaScelta è null.",
+      "causa_radice": "«Solo MyCity» (1/12) è stato aggiunto alla conferma e all'accettazione, ma la pagina dove finisce chi ha già accettato è del 24-27/11. Lì «accettato senza abbonamento attivo» vuol dire sempre «abbonamento da pagare»: manca il terzo caso, entrato gratis.",
+      "prova": "cp /tmp/claude-0/s/845556479041/scratchpad/s10/prove/L05/zz-s10-L05-gratis-paga.test.tsx /home/user/ad-mycity/marketplace/tests/unit/ && cd /home/user/ad-mycity/marketplace && npx vitest run tests/unit/zz-s10-L05-gratis-paga.test.tsx; rm tests/unit/zz-s10-L05-gratis-paga.test.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO (1 failed). Il test simula un preventivo accettato con fasciaScelta null e soloMyCity true, senza abbonamenti. Testo reso: «Hai accettato il preventivo … Entra nella tua pagina L’abbonamento si paga in contanti, di persona: ti contattiamo noi per fissare l’inizio.» L'attesa not.toMatch(/si paga in contanti/i) fallisce.",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: prova rilanciata, rossa per il motivo detto; soloMyCity nasce a lib/agenzia/preventivo-col-codice.ts:111 e fascia_scelta null a :220, e non c'è nessun rimando prima del testo dei contanti",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-005",
+      "trovato_da": "L07",
+      "dimensione": "flussi-conversione",
+      "titolo": "Nella pagina dove il negozio sceglie l'abbonamento da 100, 200 o 300 euro non c'è scritto che resta il 10% sul venduto, anzi sembra tutto compreso",
+      "severita": "grave",
+      "file": "app/seller/abbonamento/page.tsx:208-213 · app/seller/abbonamento/page.tsx:278 · app/seller/abbonamento/page.tsx:291-300 · app/seller/abbonamento/page.tsx:323-330 · lib/agenzia/preventivo.ts:149 · lib/agenzia/preventivo.ts:484-485",
+      "descrizione": "In /seller/abbonamento il negozio sceglie Base, Business o Premium e preme «Voglio il Business: contattatemi»: il clic manda agli admin l'avviso «Preventivo accettato» (app/api/seller/preventivo/route.ts:93-94). Le condizioni scritte prima del sì sono canone, primo mese a metà, «Nessun vincolo… 30 giorni di preavviso» (FRASE_CONDIZIONI) e il resoconto mensile; il 10% sui prodotti venduti tramite MyCity non compare mai. Il testo spinge anzi verso il «tutto compreso»: «Tutti e tre comprendono tutti i servizi e la vetrina su MyCity» (riga 210) e in ogni fascia «Vetrina su MyCity con ordini, consegna e ritiro in negozio» (riga 278, preventivo.ts:149). Il registro sdg.abbonamenti dice: «Oltre al canone resta il 10% sui prodotti venduti tramite MyCity». Il commento in preventivo.ts:120-121 riporta ancora la regola superata «solo canone, niente 10%». È la pagina dentro l'area negozio, non la conferma dal link (S10-001).",
+      "impatto": "Il 3/12 il primo cliente vero degli abbonamenti sceglie il Business da 200 € al mese (100 € il primo mese) convinto che ordini e consegna siano compresi. A gennaio vende 300 € tramite MyCity e si vede trattenere 30 € che nessuno gli aveva scritto, proprio sul cliente che deve fare da esempio agli altri.",
+      "fix": "Sotto le tre fasce una riga di condizioni letta da COMMISSIONE_PERCENTO (commissione.ts), per esempio «Oltre al canone resta il 10% su quello che vendi tramite MyCity: copre la consegna e la cassa», vicino al bottone «Voglio il …: contattatemi» e anche nella FRASE_CONDIZIONI usata dalla conferma col link (si chiude insieme a S10-001). «Comprendono… la vetrina» diventa «la vetrina su MyCity resta gratis, col 10% sul venduto». Aggiornare il commento di preventivo.ts:120.",
+      "causa_radice": "Le condizioni dell'abbonamento (FRASE_CONDIZIONI in lib/agenzia/preventivo.ts) sono nate il 24/11, quando la regola era «abbonati senza percentuale». Il 26/11 Nicola ha rimesso il 10%, ma nessun testo che chiede il sì è stato aggiornato, e nessuna prova confronta le condizioni mostrate con sdg.abbonamenti.",
+      "prova": "cp /tmp/claude-0/s/845556479041/scratchpad/s10/prove/L07/zz-s10-L07-prezzi-ai-negozi.test.tsx marketplace/tests/unit/ && cd marketplace && npx vitest run tests/unit/zz-s10-L07-prezzi-ai-negozi.test.tsx -t 'abbonamento'; rm tests/unit/zz-s10-L07-prezzi-ai-negozi.test.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO: expected 'Preventivo · Business Il preventivo di … col Business…' to match /10\\s?%/; la pagina disegnata coi finti dati del test ogni-fascia-apre-il-suo-preventivo mostra «100,00 € al mese», «Il primo mese 50,00 €» e il bottone «Voglio il Business: contattatemi». L'asserzione sul registro sdg.abbonamenti «Oltre al canone resta il 10%» è verde.",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: prova rilanciata, rossa per il motivo detto (manca il 10%); il 10% non c'è né nella pagina né in lib/agenzia/preventivo.ts, solo il commento superato a 120-121; il clic è una richiesta di contatto, ma è l'unica schermata di condizioni prima dell'accordo",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-007",
+      "trovato_da": "L03",
+      "dimensione": "microcopy",
+      "titolo": "Su sette pagine, Termini compresi, diciamo ai negozi «nessun canone finché non incassi», come se un canone arrivasse dopo il primo incasso, ma dal 2 dicembre stare su MyCity è gratis",
+      "severita": "grave",
+      "file": "app/seller/earnings/commissione.ts:111-128 · app/come-funziona/page.tsx:109 · app/terms/page.tsx:339 · app/sell/layout.tsx:5-10 · components/SellerApplicationForm.tsx:189-193",
+      "descrizione": "fraseCanone() (commissione.ts:117, ramo con l'abbonamento spento, quello di oggi) produce FRASE_PREZZO_NEGOZI: «Nessun canone finché non incassi con MyCity. Paghi il 10% solo su quello che vendi tramite MyCity…», che fa intendere un canone dopo il primo incasso. La frase (o CANONE_NEGOZI) la stampano «Come funziona» (:109), i Termini (:339, il testo che il negozio accetta), /sell (testata del modulo e descrizione per Google e WhatsApp), home, FAQ, aiuto e guadagni del venditore. Il registro dice il contrario: pricing.mycity_gratuita «entrare e stare su MyCity non costa niente» e pricing.abbonamento (2/12) «il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi». Il ramo acceso (50 €/mese dopo il primo incasso) oggi non si raggiunge.",
+      "impatto": "L'agente sta convincendo un'estetista di via Roma a entrare gratis, come vuole la decisione del 2/12. Lei apre «Come funziona» o i Termini e legge che il canone parte appena incassa: pensa che «gratis» sia un'esca e non firma. Per chi entra senza servizi la gratuità è il motivo stesso per entrare, e il testo (anche quello legale) la smentisce.",
+      "fix": "In commissione.ts riscrivere fraseCanone col fatto firmato, per esempio «Stare su MyCity è gratis: paghi il 10% solo su quello che vendi tramite MyCity. I servizi (Base, Business, Premium) sono a parte e facoltativi»; togliere il ramo «50 €/mese dopo il primo incasso» e la spunta «addebito mensile di 50 €» del modulo; alzare la versione dei Termini; una prova che confronti la frase con pricing.mycity_gratuita.",
+      "causa_radice": "Il fatto sul prezzo ai negozi è cambiato il 2/12, ma il sito ha ancora la regola del canone sospeso fino al primo incasso, scritta in un solo punto e ripetuta su sette pagine, e nessuna prova la confronta col registro.",
+      "prova": "cp /tmp/claude-0/s/845556479041/scratchpad/s10/prove/L03/zz-s10-L03-come-funziona-canone.test.tsx marketplace/tests/unit/ && cd marketplace && npx vitest run tests/unit/zz-s10-L03-come-funziona-canone.test.tsx; rm tests/unit/zz-s10-L03-come-funziona-canone.test.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1 rosso su 2: il test sul registro passa (gratis, canone superato); il render di ComeFunzionaPage fallisce perché contiene «Nessun canone finché non incassi con MyCity. Paghi il 10% solo su quello che vendi tramite MyCity…»",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: prova rilanciata, rossa per il motivo detto; grave perché la frase è anche nei Termini (app/terms/page.tsx:339) e su ogni pagina che porta i negozi a firmare; nessun addebito sbagliato, l'abbonamento è spento",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-008",
+      "trovato_da": "L04",
+      "dimensione": "layout-responsive",
+      "titolo": "Sul telefono, quando apri la chat con un negozio, il campo per scrivere e il tasto Invia restano sotto il bordo dello schermo",
+      "severita": "grave",
+      "file": "app/messages/[id]/page.tsx:377 · app/messages/[id]/page.tsx:462-484 · app/messages/layout.tsx:1-5 · components/MobileTabBar.tsx:73",
+      "descrizione": "Sul telefono il riquadro della chat è alto h-[calc(100dvh-160px)] (riga 377): il conto presume 160 px sopra, ma sopra ce ne sono 306 (la barra in alto finisce a y=189, poi l'intestazione dell'area account «Il tuo account · Messaggi · Menu», messa da AccountShell in app/messages/layout.tsx). Il modulo in fondo (righe 462-484: campo «Scrivi un messaggio» e «Invia») finisce fuori dallo schermo: su un iPhone 390×844 sta a y=936-978, su un iPhone SE 375×667 a y=759-801. All'apertura la pagina non scorre da sola (scrollY 0, con 0 e con 3 messaggi). Su questo percorso la barra a schede è nascosta (MobileTabBar.tsx:73), quindi niente fa capire che sotto c'è altro. Sul computer va bene (1366×768: campo a 700-742).",
+      "impatto": "Martedì Maria, da un iPhone SE, tocca «Contatta il negozio» sulla scheda di un prodotto del forno per chiedere se l'ordine da 24,50 € arriva entro le 13. Si trova davanti «Scrivi il primo messaggio…» senza nessun campo dove scrivere e, se non le viene in mente di scorrere, rinuncia. La pagina del reclamo (app/orders/[id]/dispute/page.tsx:350) manda proprio qui il cliente a «scrivere al venditore»: chi non trova il campo apre un reclamo che si poteva evitare.",
+      "fix": "Sul telefono il modulo deve stare sempre dentro lo schermo: minimo, al <form> della riga 462 sticky bottom-0 z-10 e il margine per la barra dell'iPhone (pb-[calc(0.75rem+env(safe-area-inset-bottom))]); più pulito, togliere l'altezza fissa calcolata a mano e far scorrere la pagina col campo fisso in fondo. Poi la prova qui sotto fra i test end-to-end.",
+      "causa_radice": "Un numero scritto a mano (160 px) per l'altezza di quello che sta sopra la chat, che non segue la barra in alto del telefono né l'intestazione dell'area account che oggi avvolge /messages; nessuna prova misura se il campo per scrivere è dentro lo schermo.",
+      "prova": "flock /tmp/claude-0/s/845556479041/scratchpad/s10/browser.lock node /tmp/claude-0/s/845556479041/scratchpad/s10/prove/L04/chat-campo.mjs 3 (controprova computer: prove/L04/chat-campo-pc.mjs 3; conversazione e messaggi finti intercettati nel browser con page.route su localhost:54321, sito locale)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1, rosso: a 390×844 campo 936-978 su una finestra alta 844, contenitore della chat 306-990, scrollY 0; a 375×667 campo 759-801 su 667; lo stesso con 0 messaggi. Controprova computer exit 0 (1366×768: campo 700-742). Foto: prove/L04/chat-3msg-390x844.png",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: prova rilanciata, exit 1 con gli stessi numeri; dati finti realistici e misura sugli elementi veri; lo scrollIntoView di page.tsx:232 agisce sul filo e non sulla pagina, nessun autofocus; non provata la tastiera aperta",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-009",
+      "trovato_da": "L08",
+      "dimensione": "microcopy",
+      "titolo": "La pagina Guadagni dice due giorni diversi per il bonifico dei contanti: «quando la cassa del fattorino viene controllata» e, subito sotto, «ogni lunedì»",
+      "severita": "grave",
+      "file": "app/seller/earnings/page.tsx:336-338 · app/seller/earnings/page.tsx:114 · app/seller/earnings/page.tsx:376 · app/seller/earnings/commissione.ts:149-157",
+      "descrizione": "Il riquadro «Contanti alla consegna» (page.tsx:336-338), sempre visibile, dice: «Il bonifico parte dopo la verifica della sua cassa: non è a fine giornata, è quando la cassa torna e viene controllata». Subito sotto il riquadro «Bonifici» (page.tsx:114 e 376, «in attesa del bonifico del lunedì») e il paragrafo di commissione.ts:149-157, ripetuto in «Come funziona la commissione?», dicono «il bonifico sul tuo IBAN te lo facciamo ogni lunedì, per le consegne della settimana prima». Sul telefono le due frasi stanno una sopra l'altra. La prima contraddice il fatto firmato pagamenti.bonifico-contanti-al-negozio: i contanti li incassa Nicola, che fa il bonifico ogni lunedì per la settimana prima.",
+      "impatto": "Martedì 9 dicembre il fornaio consegna due ordini in contanti da 25 €. Legge «il bonifico parte quando la cassa torna e viene controllata» e si aspetta i soldi in un giorno o due; arrivano lunedì 15 dicembre. Telefona «dove sono i miei 45 €?» e si fida meno proprio nella fase di lancio, quando ogni ordine è in contanti.",
+      "fix": "Nel riquadro «Contanti alla consegna» togliere la frase sui tempi e mostrare il paragrafo «bonifico» di spiegazioneCommissione(), come fa già tempiBonifico a page.tsx:105, oppure scrivere «Il fattorino raccoglie i contanti; il bonifico sul tuo IBAN arriva il lunedì, per le consegne della settimana prima»; un test che confronta le frasi sui tempi del bonifico con la regola.",
+      "causa_radice": "Il 31/10 i tempi del bonifico sono stati spostati in un'unica fonte (paragrafoBonifico in commissione.ts), ma la frase del riquadro contanti è rimasta scritta a mano nella pagina; nessun test confronta le frasi della pagina con la regola del lunedì.",
+      "prova": "bash /tmp/claude-0/s/845556479041/scratchpad/s10/prove/L08/prova-bonifico.sh (apre /seller/earnings sul telefono 390×844 come negoziante sul sito locale, legge il testo coi pannelli aperti, rosso se ci sono tutte e due le frasi)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: «frase 'bonifico quando la cassa torna': 1 volte · frase 'bonifico ogni lunedì': 2 volte», poi «ROSSO: la stessa pagina dà due tempi diversi per il bonifico dei contanti»",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: prova rilanciata, exit 1 dal testo della pagina; il fatto firmato dice solo «ogni lunedì», la frase sbagliata è quella del riquadro contanti (336-338); stessa classe della voce chiusa sui tempi del bonifico ma un tempo nuovo, non la stessa ricomparsa",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
     }
   ],
-  "scartati": [],
+  "scartati": [
+    {
+      "id": "S10-004",
+      "perche": "doppione di S10-007: è la stessa frase sul canone di app/seller/earnings/commissione.ts:117; il verificatore di S10-007 la giudica grave perché è anche nei Termini"
+    },
+    {
+      "id": "S10-006",
+      "perche": "confermato ma minore dal verificatore: nel carrello le cifre per negozio scivolano dopo un negozio esaurito (app/cart/page.tsx:629), ma addebito e riepilogo sono giusti"
+    },
+    {
+      "id": "S10-010",
+      "perche": "confermato ma minore dal verificatore: in cima ai pagamenti ai negozi il totale conta anche questa settimana (app/admin/payouts/page.tsx:645), ma nota, scheda e tasto danno la cifra del lunedì"
+    }
+  ],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [
@@ -210,28 +1299,29 @@
     }
   ],
   "domande_per_nicola": [
-    "Il negozio che si iscrive da solo dal sito (non dall'agente) deve vedersi sul marketplace anche senza abbonamento, come dice il registro dei fatti dal 2/12? Oggi il cruscotto gli dice di scegliere un abbonamento per andare online."
+    "Il negozio che si iscrive da solo dal sito (non dall'agente) deve vedersi sul marketplace anche senza abbonamento, come dice il registro dei fatti dal 2/12? Oggi il cruscotto gli dice di scegliere un abbonamento per andare online.",
+    "Nel registro dei fatti due voci sulla consegna non tornano: logistica.compenso-fattorino (29/10) dice che la consegna veloce e il supplemento della spesa sotto i 10 euro restano a MyCity, mentre pricing.mycity_gratuita (aggiornata il 3/12) dice che quello che paga il cliente per la consegna va tutto ai corrieri. Quale vale? La pagina delle tariffe nel pannello (app/admin/delivery/page.tsx:127-130) segue la prima."
   ],
   "conto": {
-    "agenti": 8,
-    "permesso_regista": null,
-    "usd": 35.16,
+    "agenti": 26,
+    "permesso_regista": "regista quinta session_015BmpnVbGtzW4tuu7h8Wf56, 3/12 18:37: fino a 20 subagenti, dentro il budget di 75 $",
+    "usd": 64.15,
     "usd_perche": null,
     "token_sessione": {
-      "turni": 60,
-      "entrata_totale": 11182850,
-      "uscita": 40368,
-      "letti_cache": 10992888,
-      "scritti_cache": 189840
+      "turni": 159,
+      "entrata_totale": 37057735,
+      "uscita": 136311,
+      "letti_cache": 36564030,
+      "scritti_cache": 493373
     },
     "token_subagenti": {
-      "agenti": 8,
-      "turni": 614,
-      "entrata_totale": 81650626,
-      "uscita": 250322,
-      "letti_cache": 79560272,
-      "scritti_cache": 2089108
+      "agenti": 26,
+      "turni": 1120,
+      "entrata_totale": 128068225,
+      "uscita": 536789,
+      "letti_cache": 124519908,
+      "scritti_cache": 3546031
     },
-    "nota": "Fermata dalla regista alle 17:52 per il tetto di spesa dell'onda 3: otto cercatori fermati a metà, nessun verificatore lanciato. I due gravi restano verificato=false per il controllore finale. Sito acceso in locale (next build + next start) con un finto Supabase nello scratchpad che risponde vuoto e riconosce il ruolo dal cookie: nessun dato vero toccato. Lo strumento SendMessage (usato una volta per passare la pista della regista al lotto L04) non ha una guardia nella macchina: lo dice il cancello dello stop."
+    "nota": "Due aperture. La prima (fino alle 17:52) è stata fermata dalla regista per il tetto di spesa dell'onda 3: 8 cercatori a metà, 35,16 $. La seconda (18:19-18:55) ha rifatto gli 8 lotti con 8 cercatori nuovi e 10 verificatori (uno per grave, i due vecchi compresi): 18 subagenti, 28,99 $ letti con get_session prima delle ultime chiamate, quindi il dato finale è di poco più alto. usd = 35,16 + 28,99 = 64,15 $, dentro il budget di 75 $. Token e agenti sono la somma delle due aperture (seconda: sessione 99 turni, 25,9 milioni in entrata; subagenti 18, 506 turni, 46,4 milioni in entrata). Sito acceso in locale (next build + next start del commit) con un finto Supabase nello scratchpad che risponde vuoto, riconosce il ruolo dal cookie e segna i testi legali come accettati; il browser di prova aggira la CSP per parlare col finto database. Nessun dato vero toccato. Tre gravi dei cercatori il verificatore li ha confermati come minori: sono in scartati col file nel perché (S10-006 carrello, S10-010 pagamenti) o assorbiti in un grave (S10-004 dentro S10-007). Nella prima ora della seconda apertura due orari scritti a stima (18:52 nel referto, 19:00 alla regista) erano avanti: corretti, ora vengono dall'orologio di Piacenza."
   }
 }
