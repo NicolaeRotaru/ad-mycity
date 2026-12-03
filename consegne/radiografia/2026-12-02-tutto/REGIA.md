@@ -48,7 +48,7 @@ radiografia: consegne/radiografia/2026-12-02-tutto
 
 ## La regia seconda dell'onda 2 (00:37-01:08 del 3/12)
 - session_01R8112KfuR38fZ6EFqPi4Ve. Il 2/12 alle 23:59 Nicola ha detto «ok tutto»: riservate R319-R327 (commit f651952e5dd5).
-- Rosso noto: `copertura-prima` vede R319 nella lista già fatta dell'onda 1. Il suo testo vecchio lo riscrive solo Nicola.
+- Rosso noto: `copertura-prima` vede R319 nella lista già fatta dell'onda 1. Nel ramo di S01 e nella storia R319 ha ancora il testo vecchio: riscriverlo lo decide Nicola.
 - 00:40 il via, con la quota al 16% in app e il tetto a 265 $. Sei sessioni da c3d8580274698bfb410a8e4d6822d2f1a7c6b108, senza ultracode.
 
 ## La regia terza, dalle 01:10 del 3/12
