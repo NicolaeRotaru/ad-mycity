@@ -17,3 +17,4 @@ quota allowed_warning
 finita S05
 finita S06
 finita S04
+copertura-prima S01: 5 voci mancanti e 6 in più nella lista del ricontrollo (registro cambiato dopo l'onda 1; S01 finita nell'onda 1, visto dall'AD alle 17:10 del 3/12)

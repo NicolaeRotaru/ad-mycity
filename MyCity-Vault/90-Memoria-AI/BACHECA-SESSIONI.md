@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-03 01:48
+aggiornato: 2026-12-03 17:25
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-03 17:12 | AD (chat dell'AD, `…YcMyL3jW`), passato alla regia della radiografia | **Via all'onda 3 e all'onda 4 della ricerca completa del 2/12.** Quota letta in app: sotto il 40% del limite settimanale. Tetto dell'onda 3: 225 $ (S08 S09 S10 S10b S10c S11). L'onda 4 (S12 S12b S12c) parte da sola, senza nuova fermata, se l'onda 3 resta sotto 225 $ e non ci sono extra a pagamento né blocchi; il suo tetto è 135 $. Poi il controllore finale e la chiusura. Oltre un tetto ci si ferma e lo si dice all'AD. Regia: `…VdkyKx7Mnm8H5x47H`, quaderno `consegne/radiografia/2026-12-02-tutto/REGIA.md` |
 | 2026-12-03 08:30 circa | AD, chat del link del preventivo | **«Il cliente non può cambiare ciò che aveva selezionato il venditore»**, e alla spiegazione ha risposto «Hai capito bene». Vale anche per il «Solo MyCity» del venditore: il titolare non aggiunge un abbonamento dal link. I servizi lasciati vuoti dal venditore li sceglie ancora il titolare. Commit nel ramo della mycity#416 |
 | 2026-12-03 08:08 | AD (chat dell'AD, `…R8112PVibCAPqUf2MGCJCS`) | **«I prodotti del tuo negozio, toglielo»**, guardando sul telefono il link del preventivo. Alla domanda «cosa tolgo?» ha scelto **tutto il riquadro**: spariscono le tre domande a chi entra «Solo MyCity» (quanti prodotti, che giorni, che momento). Quanti prodotti e quando passare li chiede Nicola al telefono e li scrive in Admin → Prodotti da inserire. Fatto con mycity#416 alle 08:15, da unire |
 | 2026-12-03 01:40 | La stessa sessione della radiografia (`…KPe7SV`) | **Risposte alle undici domande della radiografia**. ① «il 90% di cosa?»: spiegato, è la quota del negozio sulla merce rimborsata. ② Il documento fiscale delle spese di consegna lo emette MyCity; ③ il canone da 50 euro della sola vetrina non c'è più. ④ L'ordine SDG era una prova. ⑤ Chi si iscrive da solo è visibile solo se sceglie «MyCity», ma l'abbonamento non è obbligatorio. ⑥ La frase «Nessun canone finché non incassi» va riscritta. ⑦ Il secondo reso: come vuole la regola dei 14 giorni. ⑧ «Contatta il negozio» = WhatsApp o telefono, e «Prenota» uguale. ⑨ Il prezzo barrato resta acceso: fatto aggiornato. ⑩ La vetrina aperta anche ai negozi in verifica: «penso di sì, non lo so», da confermare. ⑪ Lo strumento senza freno va messo sotto controllo. «Fai le altre 10»: i controlli sul database vero, in sola lettura, partiti alle 01:45 |
@@ -330,6 +331,7 @@ un elenco che da qui non si vede: il loro stato non è verificato.
 ## La quota
 | Quando | Chi l'ha vista | Stato |
 |---|---|---|
+| 03/12 17:15 | Regia della radiografia (`…VdkyKx7Mnm8H5x47H`) | limite settimanale `allowed`, niente uso extra, nessun blocco. Nicola in app: sotto il 40%. Prima del via all'onda 3 |
 | 03/12 02:00 | AD (sessione «chiudi i gravi del sito», `…m6CRB`) | avviso sul limite settimanale fino al 09/12 alle 02:00, niente uso extra, nessun blocco. La sessione è a 48,68 $. Detto a Nicola nel messaggio dopo l'ondata 2 |
 | 26/11 23:50 | Goku (`…V6RomU`) | avviso sul limite settimanale fino al 03/12 alle 10, niente uso extra, nessun blocco; uguale nella settima regia, in R21 secondo e in KS02. Detto a Nicola alle 23:50 |
 | 14/11 08:40 | la settima regista | uguale alla riga delle 07:54, senza cambiamenti. La sessione non mostra la sua spesa. Detto all'AD con la fermata 3 |
