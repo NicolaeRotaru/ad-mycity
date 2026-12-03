@@ -1,0 +1,23 @@
+{
+ "modello": "elevenlabs/eleven-v3",
+ "durate": [
+  3.396,
+  2.926,
+  4.441,
+  3.239,
+  2.429,
+  2.926,
+  3.631,
+  2.586
+ ],
+ "testi": [
+  "A Piacenza, questa domanda divide le famiglie.",
+  "Siamo Emilia… o Lombardia?",
+  "Emilia: qui comincia, o finisce, la Via Emilia.",
+  "Lombardia: attraversi il Po e sei già di là.",
+  "Emilia: i tortelli con la coda.",
+  "Lombardia: la nebbia è la stessa di Lodi.",
+  "Risposta giusta? Piacenza. E basta.",
+  "E tu? Una parola, qui sotto."
+ ]
+}

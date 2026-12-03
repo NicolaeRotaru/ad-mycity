@@ -1,0 +1,283 @@
+{
+  "versione": 1,
+  "creato": "2026-12-02 14:27",
+  "profilo": "ricontrollo",
+  "base": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
+  "diff": null,
+  "temi_scelti": [
+    "S01"
+  ],
+  "minori_aperti": 255,
+  "soglia_minori": 100,
+  "minori_ammessi": false,
+  "gravita_cercate": [
+    "bloccante",
+    "grave"
+  ],
+  "ricontrollo": [
+    "bloccante",
+    "grave",
+    "minore"
+  ],
+  "palestra_prima": false,
+  "onda_pilota": null,
+  "voci_da_ricontrollare": 175,
+  "prepasso": {
+    "voci": 223,
+    "guardate": 175,
+    "tenute_dal_programma": 48,
+    "per_classe": {
+      "righe_toccate": 147,
+      "righe_ferme": 31,
+      "senza_file": 21,
+      "fermo": 17,
+      "file_ambigui": 3,
+      "senza_data": 2,
+      "file_spariti": 2
+    },
+    "storia_corta": false
+  },
+  "ultracode_modo": "dove-serve",
+  "cerca_nuovi": false,
+  "file_perimetro": 4779,
+  "codice_fuori_profilo": 1525,
+  "lenti_fuori": [
+    "architettura",
+    "sicurezza-auth",
+    "rls-database",
+    "pagamenti-stripe",
+    "privacy-legale",
+    "performance",
+    "frontend-ux",
+    "accessibilita",
+    "qa-flussi",
+    "api-backend",
+    "ai-endpoints",
+    "dati-analytics",
+    "deploy-sre",
+    "layout-responsive",
+    "coerenza-brand",
+    "tipografia",
+    "accessibilita-visiva",
+    "stati-ui",
+    "immagini-media",
+    "mobile-pwa",
+    "flussi-conversione",
+    "microcopy",
+    "navigazione-gerarchia",
+    "performance-percepita"
+  ],
+  "angoli_fuori": [
+    "X-soldi",
+    "X-permessi-db-live",
+    "X-produzione-dal-vivo",
+    "X-sito-dal-vero",
+    "X-regole-business",
+    "X-prove-automatiche",
+    "X-flussi-utente",
+    "X-concorrenza",
+    "X-privacy-ciclo",
+    "Y-attaccante-anonimo",
+    "Y-attaccante-cliente",
+    "Y-attaccante-negozio-rider",
+    "Y-errori-silenziosi",
+    "Y-tempo-e-date",
+    "Y-promesse-vs-codice",
+    "Y-avvisi-e-notifiche",
+    "Y-dati-veri-incoerenti",
+    "Z-account-di-prova",
+    "Z-database-a-163",
+    "Z-rimborso-contanti",
+    "Z-documenti-fiscali"
+  ],
+  "sessioni": {
+    "S01": {
+      "tema": "S01",
+      "nome": "Ricontrollo dei difetti aperti",
+      "rischio": "alto",
+      "lenti": [],
+      "angoli": [],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "voci_gravi": true,
+      "lotti": [
+        {
+          "id": "L01",
+          "voci": 15
+        },
+        {
+          "id": "L02",
+          "voci": 7
+        }
+      ],
+      "onda": 1,
+      "ultracode_previsto": true,
+      "ultracode_nota": "previsto, ma non si è acceso: create_session rifiuta un prompt con «/» (REGIA.md, 14:38). Corretto dalla regia seconda il 2026-12-02 22:59, prima della riga delle misure, perché la misura dica la configurazione vera"
+    },
+    "S01b": {
+      "tema": "S01",
+      "nome": "Ricontrollo dei difetti aperti",
+      "rischio": "alto",
+      "lenti": [],
+      "angoli": [],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "voci_gravi": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "voci": 15
+        },
+        {
+          "id": "L02",
+          "voci": 15
+        },
+        {
+          "id": "L03",
+          "voci": 15
+        },
+        {
+          "id": "L04",
+          "voci": 15
+        },
+        {
+          "id": "L05",
+          "voci": 15
+        },
+        {
+          "id": "L06",
+          "voci": 15
+        },
+        {
+          "id": "L07",
+          "voci": 15
+        },
+        {
+          "id": "L08",
+          "voci": 15
+        }
+      ],
+      "onda": 1
+    },
+    "S01c": {
+      "tema": "S01",
+      "nome": "Ricontrollo dei difetti aperti",
+      "rischio": "alto",
+      "lenti": [],
+      "angoli": [],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "voci_gravi": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "voci": 15
+        },
+        {
+          "id": "L02",
+          "voci": 15
+        },
+        {
+          "id": "L03",
+          "voci": 3
+        }
+      ],
+      "onda": 1
+    }
+  },
+  "onde": [
+    [
+      "S01",
+      "S01b",
+      "S01c"
+    ]
+  ],
+  "preventivo": {
+    "sessioni": 3,
+    "onde": 1,
+    "lotti": 13,
+    "verificatori_attesi": 6,
+    "agenti": 19,
+    "subagenti_max_per_sessione": 10,
+    "usd": 42.64,
+    "token": 4200000,
+    "serve_firma": true,
+    "dollari": {
+      "sessioni": [
+        {
+          "sessione": "S01",
+          "tipo": "ricontrollo",
+          "ultracode": true,
+          "unita": 22,
+          "misurata": true,
+          "atteso": 5.02,
+          "minimo": 4.02,
+          "massimo": 6.53,
+          "fonte": "ricontrollo del 21/11 (settimana dei 700), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 6
+        },
+        {
+          "sessione": "S01b",
+          "tipo": "ricontrollo",
+          "ultracode": false,
+          "unita": 120,
+          "misurata": true,
+          "atteso": 18.32,
+          "minimo": 14.65,
+          "massimo": 23.81,
+          "fonte": "radiografia del 26/11 (ricontrollo), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 20
+        },
+        {
+          "sessione": "S01c",
+          "tipo": "ricontrollo",
+          "ultracode": false,
+          "unita": 33,
+          "misurata": true,
+          "atteso": 5.04,
+          "minimo": 4.03,
+          "massimo": 6.55,
+          "fonte": "radiografia del 26/11 (ricontrollo), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 5
+        }
+      ],
+      "quota_regia_e_cf": 0.56,
+      "fonte_quota": "dalla misura usata",
+      "usd_sessioni": {
+        "minimo": 22.7,
+        "atteso": 28.37,
+        "massimo": 36.89
+      },
+      "usd": {
+        "minimo": 34.11,
+        "atteso": 42.64,
+        "massimo": 55.43
+      },
+      "chiusi_attesi": 31,
+      "usd_per_chiusa_attesa": 1.38,
+      "percento_settimana": 1.4,
+      "per_onda": [
+        {
+          "onda": 1,
+          "sessioni": [
+            "S01",
+            "S01b",
+            "S01c"
+          ],
+          "atteso": 42.64
+        }
+      ],
+      "mai_misurate": [],
+      "avvisi": []
+    },
+    "calcolato": "2026-12-02 14:28"
+  },
+  "schede": {
+    "cartella": "consegne/radiografia/2026-12-02-ricontrollo",
+    "ramo": "ccr-318f2b74-kzl42w",
+    "regista": "session_01R8112MBg5o1roa5xFCJhwg"
+  }
+}

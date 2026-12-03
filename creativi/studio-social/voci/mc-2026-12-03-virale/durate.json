@@ -1,0 +1,21 @@
+{
+ "modello": "elevenlabs/eleven-v3",
+ "durate": [
+  2.116,
+  3.396,
+  3.161,
+  3.239,
+  1.802,
+  3.239,
+  3.004
+ ],
+ "testi": [
+  "C'era un negozio che oggi non c'è più.",
+  "Lì ti chiamavano per nome. Sapevano cosa volevi.",
+  "Poi, un lunedì, la saracinesca non si è alzata.",
+  "Le città si spengono così. Una vetrina alla volta.",
+  "Ma si possono anche riaccendere.",
+  "A turno. Ogni volta che compri sotto casa.",
+  "Qual è il negozio che ti manca? Scrivilo sotto."
+ ]
+}

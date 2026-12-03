@@ -1,0 +1,783 @@
+{
+  "sessione": "S01c",
+  "base_sito": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
+  "aggiornato": "2026-12-02 14:52",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "lib/queries/negozio-dell-ordine.ts",
+      "lib/stripe/webhook/contestazione-buoni.ts",
+      "vercel.json"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/analytics/posthog.tsx",
+        "righe": "110-160"
+      },
+      {
+        "file": "lib/analytics/posthog.tsx",
+        "righe": "196-312"
+      },
+      {
+        "file": "components/ProductQA.tsx",
+        "righe": "120-145"
+      },
+      {
+        "file": "components/ProductQA.tsx",
+        "righe": "300-318"
+      },
+      {
+        "file": "migrations/364_una_domanda_si_segnala_e_si_nasconde.sql",
+        "righe": "1-56"
+      },
+      {
+        "file": "migrations/970_chi_ha_fatto_la_domanda_la_toglie.sql",
+        "righe": "1-30"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "139-199"
+      },
+      {
+        "file": "lib/queries/venduto-da.ts",
+        "righe": "48-75"
+      },
+      {
+        "file": "components/products/VendutoDa.tsx",
+        "righe": "50-75"
+      },
+      {
+        "file": "components/seller/SellerShell.tsx",
+        "righe": "21-120"
+      },
+      {
+        "file": "components/seller/servizi-nel-menu.ts",
+        "righe": "1-44"
+      },
+      {
+        "file": "components/ui/Card.tsx",
+        "righe": "1-50"
+      },
+      {
+        "file": "components/ui/Card.tsx",
+        "righe": "66-75"
+      },
+      {
+        "file": "lib/agenzia/archivio-n8n.ts",
+        "righe": "1-40"
+      },
+      {
+        "file": "lib/agenti/n8n.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "214-232"
+      },
+      {
+        "file": "lib/auth/decisione-portiere.ts",
+        "righe": "270-309"
+      },
+      {
+        "file": "app/lavora-con-noi/page.tsx",
+        "righe": "36-46"
+      },
+      {
+        "file": "app/sign-up/page.tsx",
+        "righe": "30-45"
+      },
+      {
+        "file": "app/sign-up/page.tsx",
+        "righe": "90-100"
+      },
+      {
+        "file": "app/api/auth/signup/route.ts",
+        "righe": "20-40"
+      },
+      {
+        "file": "lib/email/unsubscribe.ts",
+        "righe": "56-80"
+      },
+      {
+        "file": "lib/email/unsubscribe.ts",
+        "righe": "100-167"
+      },
+      {
+        "file": "lib/legal/promessa-cliente-assente.ts",
+        "righe": "186-232"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "righe": "44-62"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "righe": "450-525"
+      },
+      {
+        "file": "lib/logger.ts",
+        "righe": "293-316"
+      },
+      {
+        "file": "app/api/health/route.ts",
+        "righe": "376-410"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "868-910"
+      },
+      {
+        "file": "lib/ordini/zona-di-consegna.ts",
+        "righe": "1-13"
+      },
+      {
+        "file": "lib/privacy/avvisi-a-chi-aspetta.ts",
+        "righe": "215-240"
+      },
+      {
+        "file": "lib/privacy/avvisi-a-chi-aspetta.ts",
+        "righe": "384-530"
+      },
+      {
+        "file": "app/api/cron/process-deletions/route.ts",
+        "righe": "445-460"
+      },
+      {
+        "file": "app/api/cron/process-deletions/route.ts",
+        "righe": "640-660"
+      },
+      {
+        "file": "app/api/cron/process-deletions/route.ts",
+        "righe": "838-900"
+      },
+      {
+        "file": "lib/quando-arriva.ts",
+        "righe": "118-165"
+      },
+      {
+        "file": "lib/ordini/giri-della-fascia.ts",
+        "righe": "72-135"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1175-1188"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "540-560"
+      },
+      {
+        "file": "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql",
+        "righe": "126-165"
+      },
+      {
+        "file": "lib/queries/seller-public-profiles.ts",
+        "righe": "338-383"
+      },
+      {
+        "file": "lib/store-customization.ts",
+        "righe": "160-171"
+      },
+      {
+        "file": "lib/store-customization.ts",
+        "righe": "412-460"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "1-15"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "250-420"
+      },
+      {
+        "file": "lib/stripe/webhook/dispute.ts",
+        "righe": "82-140"
+      },
+      {
+        "file": "lib/stripe/webhook/dispute.ts",
+        "righe": "305-330"
+      },
+      {
+        "file": "lib/stripe/webhook/rimborsi.ts",
+        "righe": "36-105"
+      },
+      {
+        "file": "lib/stripe/webhook/rimborso-respinto-dalla-banca.ts",
+        "righe": "14-70"
+      },
+      {
+        "file": "lib/stripe/rimborso-respinto.ts",
+        "righe": "125-230"
+      },
+      {
+        "file": "app/api/cron/release-payouts/route.ts",
+        "righe": "200-250"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "264-290"
+      },
+      {
+        "file": "lib/stripe/webhook/sponsorizzati.ts",
+        "righe": "39-69"
+      },
+      {
+        "file": "migrations/037_rider_sos_admin_dashboard.sql",
+        "righe": "27-38"
+      },
+      {
+        "file": "package.json",
+        "righe": "25-62"
+      },
+      {
+        "file": "vitest.config.ts",
+        "righe": "24-37"
+      },
+      {
+        "file": "tests/unit/piu-account-e-cambio-senza-uscire.test.tsx",
+        "righe": "330-342"
+      },
+      {
+        "file": "tests/unit/piu-account-e-cambio-senza-uscire.test.tsx",
+        "righe": "455-560"
+      },
+      {
+        "file": "components/account/CambiaAccount.tsx",
+        "righe": "33-43"
+      },
+      {
+        "file": "components/account/CambiaAccount.tsx",
+        "righe": "125-140"
+      },
+      {
+        "file": "tests/unit/riparazione-r11-viste-nei-tipi.test.ts",
+        "righe": "1-57"
+      },
+      {
+        "file": "tests/unit/riparazione-r11-tipi-che-possono-restare-vuoti.test.ts",
+        "righe": "1-58"
+      },
+      {
+        "file": "scripts/prova-di-fumo.mjs",
+        "righe": "240-345"
+      },
+      {
+        "file": ".github/workflows/deploy-dopo-ci.yml",
+        "righe": "685-745"
+      },
+      {
+        "file": ".github/workflows/ci.yml",
+        "righe": "375-377"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "lib/store-hours.ts",
+        "comando": "copia nello scratchpad con fasce-orarie, ritiro-in-negozio, delivery; TZ=Europe/Rome node --experimental-strip-types prova.ts",
+        "esito": "ferie: true; orariImpostati({sat:[],sun:[]}): null; Natale senza chiusura: true, con chiusura: false"
+      },
+      {
+        "file": "lib/store-customization.ts",
+        "comando": "node -e: regex RISERVATI_FACEBOOK su people, news, insights, weather, page, gaming",
+        "esito": "news, insights, weather, page non riservati"
+      },
+      {
+        "file": "package-lock.json",
+        "comando": "copia nello scratchpad; npm audit --package-lock-only --omit=dev --json",
+        "esito": "12 avvisi: 1 critico, 2 alti, 9 moderati"
+      },
+      {
+        "file": "package-lock.json",
+        "comando": "node -e: versioni di react, react-dom, next, zod, ws, cross-spawn",
+        "esito": "react 18.3.1, next 15.5.29, zod 3.25.76"
+      },
+      {
+        "file": "tests/unit/piu-account-e-cambio-senza-uscire.test.tsx",
+        "comando": "npx vitest run tests/unit/piu-account-e-cambio-senza-uscire.test.tsx (in una copia del sito, costante originale 377)",
+        "esito": "42 su 42 verdi"
+      },
+      {
+        "file": "tests/unit/piu-account-e-cambio-senza-uscire.test.tsx",
+        "comando": "npx vitest run tests/unit/piu-account-e-cambio-senza-uscire.test.tsx (in una copia, ATTESA_DOPO_APERTURA_MS = 100)",
+        "esito": "42 su 42 verdi: il mutante sopravvive"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "Quali migrazioni (364, 970, 999b, 999s) sono applicate nel database vero",
+        "perche": "Il database vero non si usa: dal deposito si vede solo il testo delle migrazioni"
+      },
+      {
+        "cosa": "Le chiavi di produzione su Vercel (SENTRY_DSN, Upstash, chiave di servizio, SUPPORT_EMAIL)",
+        "perche": "Vercel non si guarda; la voce del registratore degli errori dipende solo da lì"
+      },
+      {
+        "cosa": "Il flusso n8n delle schede del venditore",
+        "perche": "Sta fuori dal deposito del sito: si è visto solo che il sito non chiama n8n nella cancellazione"
+      },
+      {
+        "cosa": "Quali migrazioni sono applicate nel database vero, per le voci che ne dipendono",
+        "perche": "Il database vero non si usa: dal codice non si può sapere"
+      },
+      {
+        "cosa": "Il React dentro Next (node_modules/next)",
+        "perche": "node_modules non installato in questo lotto"
+      },
+      {
+        "cosa": "Nella voce sul rimborso respinto, il ramo del reclamo interno chiuso a favore del cliente",
+        "perche": "Controllato solo il ramo del reso, che basta a tenere vera la voce"
+      },
+      {
+        "cosa": "I tempi reali di Vercel (quando il dominio passa al rilascio nuovo)",
+        "perche": "Vercel non si chiama: dal codice si vede solo la configurazione e la logica"
+      },
+      {
+        "cosa": "Le schede di assegnazione dei file nelle sessioni di riparazione",
+        "perche": "Non fanno parte del codice del sito"
+      }
+    ]
+  },
+  "difetti": [],
+  "scartati": [],
+  "regressioni": [],
+  "ricontrolli": [
+    {
+      "chiave": "dati-analytics|la pulizia delle proprietà degli eventi posthog, in eccezione, lascia passare le proprietà originali",
+      "esito": "ancora_vero",
+      "prova": "sed -n '301,310p' lib/analytics/posthog.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "eventoSenzaDatiPersonali: try { pulisce properties, $set, $set_once } catch { /* meglio l'evento com'era */ } return evento. In eccezione l'evento parte senza pulizia.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il file si è spostato da components/posthog.tsx a lib/analytics/posthog.tsx; il comportamento è lo stesso.",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|le domande sotto i prodotti si pubblicano subito, non si possono segnalare una per una e nessuno può toglierle",
+      "esito": "cambiato",
+      "prova": "grep -n 'tipo=\"domanda\"' components/ProductQA.tsx; grep -n \"'domanda'\" app/api/segnalazioni/route.ts; sed -n '181,199p' app/admin/segnalazioni/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ProductQA:313 <Segnala tipo=\"domanda\">; API:38 elenco con 'domanda'; admin 181-199: accogliere la segnalazione nasconde la domanda (is_public=false). Il valore di partenza is_public=true non è cambiato.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Ora la domanda si segnala una per una e l'amministratore la nasconde; resta che si pubblica subito senza moderazione. Se la migrazione 364 sia applicata nel database vero non si vede dal codice.",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|nel riquadro «venduto da» il cliente non trova l'email del negozio",
+      "esito": "ancora_vero",
+      "prova": "sed -n '48,58p' lib/queries/venduto-da.ts; awk '/VIEW public.seller_public_profiles/,/;/' migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql | grep -i 'email\\|pec'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "DatiVendutoDa ha nome, ragione sociale, forma, P.IVA, sede, indirizzo e telefono: nessuna email. Nella vista pubblica più recente (migrazione 709) nessuna colonna email o pec.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "navigazione-gerarchia|il menu del negoziante ha quattordici voci, fra cui sponsorizzate a pagamento e storie, per un fornaio solo",
+      "esito": "ancora_vero",
+      "prova": "sed -n '39,68p' components/seller/SellerShell.tsx; grep -n '4,99' app/seller/promote/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Il menu ha 14 voci fisse più il gruppo Servizi con 4 voci, quindi 18. Sponsorizza (4,99 € a settimana, promote:165) e Storie ci sono ancora.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Le voci ora sono 18 in 5 gruppi invece di 14: il menu è cresciuto, il difetto resta.",
+      "falla": false
+    },
+    {
+      "chiave": "coerenza-brand|la primitiva card è usata in 10 file, mentre 141 card sono ridisegnate a mano con quattro raggi diversi",
+      "esito": "cambiato",
+      "prova": "grep -rlE \"from ['\\\"]@/components/ui/Card['\\\"]\" app components lib | wc -l; grep -n 'radius' components/ui/Card.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "25 file importano Card. Card ha la prop radius (lg/xl/2xl, base xl) con la regola per contesto alle righe 16-25. Card a mano bianche col bordo: 72 rounded-2xl, 54 rounded-xl, 14 rounded-lg.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La primitiva ora ha la regola dei raggi e la usano 25 file; restano circa 140 card scritte a mano con tre raggi diversi.",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|le schede degli agenti restano in n8n dopo la cancellazione dell'account",
+      "esito": "ancora_vero",
+      "prova": "grep -c n8n lib/account/cancellazione.ts lib/account/turno-della-cancellazione.ts; grep -rn 'agenti/n8n' app/api/account lib/account",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 e 0 occorrenze di n8n; nessun uso di lib/agenti/n8n nella cancellazione né nello scarico dati. L'avviso a n8n esiste solo quando si archivia un'attività, non per le schede dell'agente.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "rls-database|senza la migrazione 999b la stessa ora della visita si dà a due attività",
+      "esito": "ancora_vero",
+      "prova": "sed -n '222,227p' lib/agenzia/preventivo-col-codice.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Se manca la colonna visita_il scrive un avviso nel registro e riprova senza la visita: nessun indice unico protegge l'ora.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il difetto vale finché la 999b non è applicata; se lo sia si vede solo dal database vero.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|il fattorino nuovo non può finire l'iscrizione: la pagina dei documenti lo tiene fuori finché non è approvato",
+      "esito": "cambiato",
+      "prova": "sed -n '30,38p' app/sign-up/page.tsx; sed -n '36,39p' app/lavora-con-noi/page.tsx; grep -n RUOLI_DELL_ISCRIZIONE app/api/auth/signup/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "La mattonella Rider è tolta dalla registrazione, il link di Lavora con noi porta a /fattorini e chi non è approvato finisce su /fattorini. La rotta di iscrizione accetta ancora il ruolo 'rider' (route:29).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Dal sito non si crea più un account fattorino; resta che un'iscrizione mandata alla rotta col ruolo rider crea un account che non può finire.",
+      "falla": false
+    },
+    {
+      "chiave": "api-backend|la chiave di cifratura del link di disiscrizione si ricava con lo stesso calcolo usato per firmare i link vecchi",
+      "esito": "cambiato",
+      "prova": "sed -n '69,77p;158,161p' lib/email/unsubscribe.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "I link nuovi (v3) usano una chiave ricavata a parte (riga 71). La chiave v2 resta per aprire i link v2 già spediti, ancora accettati (righe 160-161).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La chiave dei link nuovi è separata; il calcolo vecchio sopravvive solo per aprire i link v2 già spediti.",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|con più negozi, l'ordine rimasto costa di più dopo l'accettazione (frutta da 13 a 15 euro) e il cliente non può tirarsi indietro",
+      "esito": "ancora_vero",
+      "prova": "sed -n '199,224p' lib/legal/promessa-cliente-assente.ts; grep -n 'Bozza legale' lib/legal/promessa-cliente-assente.ts; sed -n '55,56p' 'app/api/orders/[id]/cancel/route.ts'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "L'esempio dice ancora che la frutta passa da 13 € a 15 €; riga 156: «Bozza legale: va riletta». Il cliente annulla solo in stato NEW (cancel:55), quindi non dopo l'accettazione.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+      "esito": "non_verificabile",
+      "prova": "sed -n '383,408p' app/api/health/route.ts; grep -n ERRORI_DEL_SITO app/api/cron/operational-alerts/route.ts; sed -n '300,301p' lib/logger.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Il codice ora segnala nel controllo di salute quando Sentry è spento e ha un allarme ERRORI_DEL_SITO (conta gli errori in Upstash). logger.ts:300-301 esce ancora senza inviare se manca il DSN.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Se SENTRY_DSN, Upstash, la chiave di servizio e SUPPORT_EMAIL ci siano in produzione si vede solo su Vercel, che non si guarda.",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|il conto della cassa riceve ancora le coordinate di negozio e consegna, che non entrano più in nessun conto",
+      "esito": "ancora_vero",
+      "prova": "sed -n '48,58p' lib/ordini/prezzi.ts; grep -rln 'coordinateNegozio' app lib",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "IngressiPrezzo ha ancora coordinateNegozio, consegnaLat e consegnaLng; il commento dice che il conto non li legge più. Li passano ancora cod/route, stripe/checkout, cart/page e riepilogo-cassa.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "flussi-conversione|il confine dei 10 km è in linea d'aria, ma la bici va per strada: 10 km in linea d'aria possono essere 12-14 km da pedalare",
+      "esito": "ancora_vero",
+      "prova": "grep -n 'haversineKm' lib/ordini/zona-di-consegna.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Riga 59: return haversineKm(...) > RAGGIO_CONSEGNA_KM. Il confine è ancora misurato in linea d'aria.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Resta una decisione di Nicola: 10 km di strada o in linea d'aria.",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|email partita ma non segnata: la notte dopo riparte, e se fallisce l'allarme dice «non partita» per un'email già arrivata",
+      "esito": "non_piu_vero",
+      "prova": "sed -n '448,453p;484,487p' lib/privacy/avvisi-a-chi-aspetta.ts; sed -n '885,889p' app/api/cron/process-deletions/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Un tentativo senza segno «partita» né «fallita» dà forse-partita (righe 453 e 486). Con forsePartita l'allarme dice «non risulta partita… può essere arrivata» (887-888).",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il nuovo invio la notte dopo resta, per scelta (meglio due volte che nessuna); l'allarme sbagliato non c'è più."
+    },
+    {
+      "chiave": "qa-flussi|la cassa accetta ordini senza limite nella stessa fascia oraria, mentre il tetto deciso è 5",
+      "esito": "non_piu_vero",
+      "prova": "grep -n 'export const ORDINI_PER_FASCIA' lib/quando-arriva.ts; grep -n 'rifiutoPerFasciaPiena(' app/api/orders/cod/route.ts app/api/stripe/checkout/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ORDINI_PER_FASCIA = 5 (quando-arriva:157). rifiutoPerFasciaPiena è chiamata in cod/route:1181 e in stripe/checkout:73, che al sesto ordine rispondono 409 «fascia piena».",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Manca ancora l'impostazione dal pannello, e se il conteggio fallisce l'ordine passa (lo scrive nel registro): non è il difetto del titolo."
+    },
+    {
+      "chiave": "qa-flussi|un negozio sospeso con il profilo pubblico acceso: cliente e fattorino non ne vedono più nome e indirizzo",
+      "esito": "ancora_vero",
+      "prova": "grep -n \"WHERE is_approved\" migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql; grep -n \"approval_status: 'suspended'\" app/api/admin/users/[id]/moderate/route.ts; sed -n 540,560p app/rider/orders/[id]/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "709:153 la vista mostra solo is_approved = true; moderate:112 la sospensione scrive is_approved false; la pagina del fattorino (riga 550) mostra «Non so dove ritirare questo ordine» se il negozio manca.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Stesso comportamento: il negozio dell'ordine arriva dalla vista, che nasconde i sospesi. Resta da decidere con Nicola se va bene così.",
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|il cliente legge «il tuo rider» e il negozio legge «cliente» al posto dei nomi, perché le due strade nuove per i nomi non esistono nel database vero",
+      "esito": "non_verificabile",
+      "prova": "sed -n 356,383p lib/queries/seller-public-profiles.ts; ls migrations | grep -E '^(164|181)_'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Il ripiego su profiles quando manca la vista dei nomi pubblici c'è ancora; le migrazioni 164 e 181 sono nel deposito.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Dipende da quali migrazioni (164, 181) sono applicate nel database vero, che da qui non si guarda.",
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|altri percorsi di facebook non elencati possono essere salvati come nome del profilo",
+      "esito": "ancora_vero",
+      "prova": "node -e: estrae la regex RISERVATI_FACEBOOK da lib/store-customization.ts e prova people, gaming, news, insights, page, weather",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "people e gaming sono riservati; news, insights, page e weather no: si salverebbero come nome del profilo.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il codice stesso (righe 435-441) dichiara il limite: una parola di 3 o più lettere fuori dall'elenco e senza coda sembra un nome vero.",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|ferie salvate con l'editor di prima su 3 giorni o meno: il negozio resta aperto a qualunque ora",
+      "esito": "ancora_vero",
+      "prova": "copia di lib/store-hours.ts (con fasce-orarie, ritiro-in-negozio, delivery) nello scratchpad; node --experimental-strip-types: negozioPuoServire({fri:[],sat:[],sun:[]},'Domani · 9:00–11:00',3/11 10:00)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "true: il negozio risulta in grado di servire. Soglia GIORNI_PER_UNA_SETTIMANA_SCRITTA = 4 alla riga 266.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|gli orari dei negozi non conoscono i festivi: a natale e al patrono la cassa vende consegne come in un giorno qualunque",
+      "esito": "cambiato",
+      "prova": "stessa copia: negozioPuoServire(forno ven 8-13,'Domani · 9:00–11:00',24/12/2026 20:00) senza chiusure e con chiusure:['2026-12-25']",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Senza chiusura: true (vende la consegna di Natale). Con la chiusura segnata: false.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Ora il negozio può segnare giorni chiusi per data, e l'editor e la cassa li leggono. Ma i festivi non chiudono da soli: chi non segna Natale lo vende come un giorno qualunque.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|un negozio che chiude solo uno o due giorni resta «sempre aperto» negli altri",
+      "esito": "ancora_vero",
+      "prova": "stessa copia di lib/store-hours.ts: node --experimental-strip-types, orariImpostati({sat:[],sun:[]})",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "null: il negozio è trattato come se non avesse orari, cioè senza nessun blocco.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|un solo metodo di pagamento elettronico: la carta, per scelta scritta nel codice",
+      "esito": "ancora_vero",
+      "prova": "grep -rn \"payment_method_types\\|automatic_payment_methods\" lib app --include=*.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "lib/stripe/client.ts:294 ['card']; uguale in abbonamento, sponsorizzazione, buoni regalo e cassa dei servizi; automatic_payment_methods assente.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|falla di sicurezza r327 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "chiave": "pagamenti-stripe|se la banca rifiuta un rimborso, il negozio viene pagato di nuovo anche se la merce gli è già tornata",
+      "esito": "ancora_vero",
+      "prova": "sed -n 176,200p lib/stripe/rimborso-respinto.ts; sed -n '84p;207,217p' app/api/cron/release-payouts/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Il bonifico chiuso dal rimborso torna HELD senza guardare reso o reclamo. Il giro paga HELD+carta+DELIVERED senza guardare il pagamento. REFUNDED non è fra i resi aperti.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessuno può provocarlo quando vuole: è un conto sbagliato che scatta quando la banca rifiuta il rimborso.",
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|falla di sicurezza r326 da chiudere (pagamenti): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "chiave": "privacy-legale|la posizione del fattorino quando preme sos resta salvata per sempre, e l'informativa non ne parla",
+      "esito": "ancora_vero",
+      "prova": "grep -rn rider_sos lib/privacy lib/account app/api/cron | wc -l; grep -ciw 'sos\\|emergenza\\|emergenze' app/privacy/page.tsx; grep -rl rider_sos migrations",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 potature; 0 menzioni nell'informativa; dopo la 037 nessuna migrazione accorcia la tenuta della posizione.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La posizione la vedono solo l'amministratore e il fattorino stesso: è tenuta dei dati e trasparenza, non accesso.",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|la nuova regola del database sulla posizione va applicata insieme al rilascio: senza, un fattorino con la pagina vecchia aperta può ancora scrivere la posizione su un ordine annullato",
+      "esito": "non_verificabile",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "chiave": "rls-database|falla di sicurezza r323 da chiudere (regole del database): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "chiave": "architettura|zod, resend, @sentry/nextjs, minimatch e glob, librerie che vanno nel sito, hanno 10 avvisi pubblici di npm audit (zod alto) che si chiudono solo con aggiornamenti che rompono",
+      "esito": "cambiato",
+      "prova": "copia del sito nello scratchpad; npm audit --package-lock-only --omit=dev --json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "12 avvisi: 1 critico (cross-spawn), 2 alti (zod, ws), 9 moderati. zod chiede la 4.x, resend/minimatch/glob chiedono resend 6 (salto maggiore); @sentry/nextjs, ws e cross-spawn si chiudono senza salto.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Da 10 a 12 avvisi. zod e la catena di resend chiedono ancora un salto di versione, @sentry/nextjs no. Nuovi: cross-spawn (critico, solo Windows) e ws (alto). L'elenco cambia anche a codice fermo.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|le prove unitarie montano i componenti con react 18.3.1, ma il sito gira con il react 19.2 di next",
+      "esito": "ancora_vero",
+      "prova": "node -e: legge package-lock.json (react, react-dom, next); sed -n 51,52p package.json; grep -n alias -A3 vitest.config.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "react 18.3.1, react-dom 18.3.1 (package.json ^18.2.0), next 15.5.29. vitest ha solo l'alias '@', nessun aggancio al React di Next.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il React dentro Next non si vede senza node_modules: si deduce dalla versione 15.5.29 nel lock.",
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|le prove non si accorgono se l'attesa dopo l'apertura della finestra scende a 100 ms",
+      "esito": "ancora_vero",
+      "prova": "in una copia del sito: sed -i 's/ATTESA_DOPO_APERTURA_MS = 377/ATTESA_DOPO_APERTURA_MS = 100/' components/account/CambiaAccount.tsx && npx vitest run tests/unit/piu-account-e-cambio-senza-uscire.test.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Prima del cambio 42 prove su 42 verdi; con l'attesa a 100 ms ancora 42 su 42 verdi: la mutazione non viene vista.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La prova fa il secondo tocco a circa 0 ms e poi salta a costante+1: usa il valore della costante senza controllarlo. Manca un tocco a «attesa meno 50 ms» che debba essere ignorato.",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|una migrazione che aggiunge una colonna non si può consegnare da sola: i tipi generati vanno rigenerati nello stesso commit",
+      "esito": "ancora_vero",
+      "prova": "sed -n 54,58p tests/unit/riparazione-r11-tipi-che-possono-restare-vuoti.test.ts; sed -n 53,56p tests/unit/riparazione-r11-viste-nei-tipi.test.ts; grep -n 'db:types' .github/workflows/ci.yml",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "Le due prove vogliono ancora lib/database.types.ts identico a quello del generatore (toBe(tipi)), e la CI (ci.yml:375-377) blocca se il file non è aggiornato.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il vincolo è ancora nel codice; se le schede di riparazione assegnano il file dei tipi a chi fa la migrazione è una questione di processo, non si vede dal codice.",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|con il rilascio automatico acceso il ritorno indietro automatico non scatta quasi mai",
+      "esito": "ancora_vero",
+      "prova": "grep -n -A2 deploymentEnabled vercel.json; sed -n 306,338p scripts/prova-di-fumo.mjs; sed -n 740,743p .github/workflows/deploy-dopo-ci.yml",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "vercel.json ha ancora deploymentEnabled.main = true; rilascioDaTornare dà un indirizzo solo se il dominio dice un altro commit, altrimenti null; il dominio si legge dopo la CI.",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Stesso comportamento, anzi più netto: sapendo il commit che esce, risponde «nessuno» anche con un solo commit nell'elenco. Quanto spesso Vercel sposti il dominio prima del lavoro non si vede dal codice.",
+      "falla": false
+    }
+  ],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 3,
+    "permesso_regista": null,
+    "usd": 7.77,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 30,
+      "input": 62,
+      "scritti_cache": 161972,
+      "letti_cache": 5224994,
+      "uscita": 34453,
+      "entrata_totale": 5387028
+    },
+    "token_subagenti": {
+      "agenti": 3,
+      "turni": 150,
+      "input": 300,
+      "scritti_cache": 296958,
+      "letti_cache": 11430279,
+      "uscita": 83261,
+      "entrata_totale": 11727537
+    },
+    "nota": "usd da get_session (usage.cost_usd 7,77 alle ore del referto), comprende i tre subagenti qa dei lotti; nessun verificatore: tutte le voci sono minori e nessun grave visto per strada"
+  }
+}
