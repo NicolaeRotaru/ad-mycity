@@ -52,3 +52,9 @@
 2026-12-03 17:33 · onda 3 · S10b · guardia ✅ · referto ⚪ 0 difetti
 2026-12-03 17:33 · onda 3 · S10c · guardia ✅ · referto ✅ 1 difetti · finita
 2026-12-03 17:33 · onda 3 · S11 · guardia ✅ · referto ✅ 0 difetti · finita
+2026-12-03 17:39 · onda 3 · S08 · guardia ✅ · referto ✅ 8 difetti
+2026-12-03 17:39 · onda 3 · S09 · guardia ✅ · referto ✅ 4 difetti · finita
+2026-12-03 17:39 · onda 3 · S10 · guardia ✅ · referto ⚪ 0 difetti
+2026-12-03 17:39 · onda 3 · S10b · guardia ✅ · referto ⚪ 0 difetti
+2026-12-03 17:39 · onda 3 · S10c · guardia ✅ · referto ✅ 1 difetti · finita
+2026-12-03 17:39 · onda 3 · S11 · guardia ✅ · referto ✅ 0 difetti · finita
