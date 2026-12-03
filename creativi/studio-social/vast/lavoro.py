@@ -194,7 +194,8 @@ if L.get("clip") and licenze["clip"]["ok"]:
     os.makedirs(OUT + "/clip", exist_ok=True)
     NEG = ("bright colors, overexposed, static, blurred details, subtitles, text, watermark, logo, style, artwork, painting, "
            "worst quality, low quality, JPEG artifacts, ugly, deformed, extra fingers, poorly drawn hands, poorly drawn face, "
-           "disfigured, malformed limbs, fused fingers, still picture, messy background, many people in the background, walking backwards")
+           "disfigured, malformed limbs, fused fingers, still picture, messy background, many people in the background, walking backwards, "
+           "face, faces, human face, person looking at camera, portrait, profile of a face, head turning, smiling people, text, letters, writing")
     opz = L.get("opzioni_clip", {})
     for c in L["clip"]:
         stato["fase"] = f"clip {c['id']}"; salva()

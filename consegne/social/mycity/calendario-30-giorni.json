@@ -3373,7 +3373,7 @@
    {
     "id": "mc1218-c",
     "formato": "4:5",
-    "prompt": "Photorealistic kitchen counter at dusk with vegetables being chopped, warm lamp, hands only, 50mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+    "prompt": "Top-down close-up of a kitchen counter at dusk, vegetables being chopped on a wooden board, two hands cropped at the wrists, warm lamp light."
    }
   ],
   "musica": null,
@@ -3578,7 +3578,7 @@
    {
     "id": "mc1219v-f",
     "formato": "9:16",
-    "prompt": "Interior of a small traditional food shop in a generic Italian town, wooden counter, shelves of jars and bread, warm light, shopkeeper seen only from behind, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "Interior of a small traditional food shop in a generic Italian town, empty wooden counter in the foreground, shelves of jars and bread loaves, warm light, nobody in the shop."
    },
    {
     "id": "mc1219v-g",
@@ -3609,7 +3609,7 @@
    },
    {
     "id": "mc1219v-f",
-    "prompt": "Slow dolly along a wooden counter of a small food shop, shopkeeper seen from behind arranging goods, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Slow dolly along an empty wooden counter of a small food shop, shelves of bread and jars, warm light, nobody in frame"
    },
    {
     "id": "mc1219v-g",
@@ -3814,7 +3814,7 @@
    {
     "id": "mc1220-c",
     "formato": "9:16",
-    "prompt": "Photorealistic family dinner table with a steaming pot and plates, grandmother's hands serving, no faces, warm tungsten light, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+    "prompt": "Close-up from above of a family dinner table, a steaming pot and full plates, two hands serving soup with a ladle, cropped at the wrists, warm tungsten light."
    }
   ],
   "musica": {
@@ -4048,7 +4048,7 @@
    {
     "id": "mc1221-c",
     "formato": "9:16",
-    "prompt": "Photorealistic shopkeeper's hands tying a ribbon on a brown paper bag on a wooden counter, Christmas lights, no face, 85mm f/1.8. No text, no logos, no readable signs, no recognizable real landmark."
+    "prompt": "Extreme close-up of two hands tying a red ribbon on a brown paper bag on a wooden counter, cropped at the wrists, Christmas lights bokeh behind."
    }
   ],
   "musica": {
@@ -4244,7 +4244,7 @@
    {
     "id": "mc1222-a",
     "formato": "9:16",
-    "prompt": "Photorealistic panicked-looking hands holding a list on a kitchen table, scattered ribbons and brown paper, Christmas tree glow, humorous mood, no face, 35mm f/2. No text, no logos, no readable signs, no recognizable real landmark."
+    "prompt": "Top-down view of a kitchen table covered with scattered ribbons, brown wrapping paper and a crumpled paper list held by two hands cropped at the wrists, Christmas tree glow, playful mood."
    },
    {
     "id": "mc1222-b",
@@ -4510,7 +4510,7 @@
    {
     "id": "mc1223v-f",
     "formato": "9:16",
-    "prompt": "Hands arranging goods on a wooden shop counter at dawn, warm light, Christmas garland, shopkeeper seen only from behind, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "Close-up of hands arranging bread and jars on a wooden shop counter at dawn, cropped at the wrists, warm light, Christmas garland."
    }
   ],
   "video_ai": [
@@ -4540,7 +4540,7 @@
    },
    {
     "id": "mc1223v-f",
-    "prompt": "Hands arranging a shop counter at dawn, warm light, calm movements, seen from behind, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Hands arranging bread on a wooden counter, slow push-in, warm dawn light, garland twinkling"
    }
   ],
   "musica": {
@@ -4900,12 +4900,12 @@
    {
     "id": "mc1225v-e",
     "formato": "9:16",
-    "prompt": "Close-up of an elderly man's hands holding a ladle over a soup tureen, festive tablecloth, warm light, 50mm f/1.8, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "Close-up of a ladle pouring broth with small stuffed pasta into a soup bowl on a festive tablecloth, one hand holding the ladle cropped at the wrist, steam, warm light."
    },
    {
     "id": "mc1225v-f",
     "formato": "9:16",
-    "prompt": "Hands passing an empty bowl across a festive table asking for seconds, crumbs and wine glasses around, warm light, 35mm, only hands, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "Close-up of two hands passing an empty soup bowl across a festive table, cropped at the wrists, crumbs, wine glasses and candles around, warm light."
    },
    {
     "id": "mc1225v-g",
@@ -4932,11 +4932,11 @@
    },
    {
     "id": "mc1225v-e",
-    "prompt": "Old hands firmly serving broth with a ladle into a bowl, steam, warm festive light, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "A ladle slowly pours steaming broth into a bowl, steam rising, warm light"
    },
    {
     "id": "mc1225v-f",
-    "prompt": "Hands sliding an empty bowl across a table for a second serving, cheerful movement, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Two hands slide an empty bowl across a festive table, candles flickering, slow motion"
    },
    {
     "id": "mc1225v-g",

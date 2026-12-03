@@ -53,6 +53,8 @@ const RIPRENDI = arg('riprendi', null);
 // Più schede in parallelo (Nicola, 3/12 ~21:35: «più veloce»): --inverti fa le foto dalla fine dell'elenco, così due schede
 // si incontrano a metà; --parte k/n prende solo una parte delle clip (la k-esima di n), così n schede si dividono le clip.
 const INVERTI = ha('inverti');
+// filtri sulle clip (espressioni regolari sull'id): servono a dare a una scheda le clip che dipendono dalle foto che rifà lei
+const CLIP_FILTRO = arg('clip-filtro', null), CLIP_ESCLUDI = arg('clip-escludi', null);
 const [PARTE_K, PARTE_N] = (arg('parte', '1/1')).split('/').map(Number);
 const IMMAGINE = 'pytorch/pytorch:2.7.1-cuda12.8-cudnn9-runtime';
 const PONTE = 'https://n8n-shdy.sliplane.app/webhook/vast-ponte-335bdc829bd5d8d43ed6cde9';
@@ -63,6 +65,10 @@ const STILE = {
   sdg: 'Cinematic editorial photograph, modern creative-agency mood, deep blacks, soft practical lights with subtle violet and lime accents, true-to-life textures, shot on full-frame camera.',
 };
 const VIETATO = 'No text, no letters, no logos, no watermark, no readable signs, no recognizable real landmark, no identifiable faces.';
+// Trappola del 3/12 sera: Qwen-Image sa scrivere, e scriveva DENTRO le foto i pezzi del prompt («No readable», «50mm f/8»).
+// Per lui il prompt si ripulisce dalle negazioni e dall'obiettivo, e si descrive in positivo quello che si vuole.
+const POSITIVO = 'Unbranded objects, blank labels and plain surfaces; people only as hands cropped at the wrists or tiny distant figures seen from behind.';
+const pulisci = (t) => t.replace(/\b\d{2,3}\s?mm\b/gi, '').replace(/f\/\d+(\.\d+)?/gi, '').replace(/(^|[,.]\s*)(no|without)\b[^,.]*/gi, '$1').replace(/\s*,\s*(,\s*)+/g, ', ').replace(/\s*\.\s*(\.\s*)+/g, '. ').replace(/[,\s]+\./g, '.').trim();
 const ora = () => new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome' });
 const log = (...m) => console.log(`[${ora()}]`, ...m);
 const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -76,6 +82,8 @@ if (SOLO.includes('clip')) for (const v of voci) for (const c of v.video_ai || [
   const tutte = v.video_ai, k = tutte.indexOf(c);
   const scelte = CLIP_PER_REEL >= tutte.length ? tutte.map((_, i) => i) : CLIP_PER_REEL <= 1 ? [0] : Array.from({ length: CLIP_PER_REEL }, (_, i) => Math.round((i * (tutte.length - 1)) / (CLIP_PER_REEL - 1)));
   if (!scelte.includes(k)) continue;
+  if (CLIP_FILTRO && !new RegExp(CLIP_FILTRO).test(c.id)) continue;
+  if (CLIP_ESCLUDI && new RegExp(CLIP_ESCLUDI).test(c.id)) continue;
   clip.push({ id: c.id, prompt: c.prompt.replace(/,?\s*5 seconds/i, ''), voce: v.id, marchio: v.marchio });
 }
 clip = clip.filter((_, i) => i % PARTE_N === PARTE_K - 1).slice(0, MAXC);
@@ -87,7 +95,7 @@ if (SOLO.includes('foto') || clip.length) for (const v of voci) for (const f of 
   const formato = f.formato === '4:5' ? '4:5' : f.formato === '1:1' ? '1:1' : '9:16';
   // misure vicine a quelle su cui Qwen-Image è allenato (multipli di 16); poi si porta a 1080 di larghezza
   const [w, h] = formato === '9:16' ? [1024, 1824] : formato === '4:5' ? [1088, 1360] : [1328, 1328];
-  foto.push({ id: f.id, w, h, formato, voce: v.id, marchio: v.marchio, prompt: `${f.prompt.replace(/No text[^.]*\./gi, '').trim()} ${STILE[v.marchio] || STILE.mycity} ${VIETATO}` });
+  foto.push({ id: f.id, w, h, formato, voce: v.id, marchio: v.marchio, prompt: `${pulisci(f.prompt)} ${STILE[v.marchio] || STILE.mycity} ${POSITIVO}` });
 }
 // prima le foto che servono alle clip (una clip parte dalla sua foto)
 foto.sort((a, b) => servonoPerClip.has(b.id) - servonoPerClip.has(a.id));
