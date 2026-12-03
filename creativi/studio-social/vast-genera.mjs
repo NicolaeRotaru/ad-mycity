@@ -311,7 +311,8 @@ try {
     const spesoOre = (Date.now() - t0) / 3600e3;
     if (spesoOre > MAX_ORE) throw new Error(`superato il tetto di ${MAX_ORE} ore`);
     const speso = spesoOre * sc.dph_total + banda(sc);
-    if (speso > TETTO - 0.2) throw new Error('vicino al tetto di spesa');
+    // il margine è 0,2 $ sui lavori grandi, un quarto del tetto sui piccoli (con --tetto 0.2 si fermava subito: 4/12)
+    if (speso > TETTO - Math.min(0.2, TETTO * 0.25)) throw new Error('vicino al tetto di spesa');
     // il credito VERO vede anche le altre schede accese in parallelo (vast.ai lo scala a scatti, quindi si tiene un margine)
     const vero = await credito().catch(() => null);
     if (CREDITO_MIN && vero !== null && vero < CREDITO_MIN + 0.15) throw new Error(`credito vero ${vero.toFixed(2)} $: vicino al minimo (${CREDITO_MIN} $)`);
