@@ -1,8 +1,8 @@
 {
   "sessione": "S06b",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 00:56",
-  "finita": false,
+  "aggiornato": "2026-12-03 01:00",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -11,6 +11,11 @@
     },
     {
       "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
       "esito": "fatto",
       "perche": null
     },
@@ -80,6 +85,38 @@
       "components/WelcomeCreditBanner.tsx",
       "components/Turnstile.tsx",
       "components/VerifyCodeDialog.tsx",
+      "lib/hooks/index.ts",
+      "lib/hooks/useFormAutosave.ts",
+      "lib/liste/chiave-di-riga.ts",
+      "lib/order-status.ts",
+      "lib/ordini-recenti.ts",
+      "lib/ordini/annulla.ts",
+      "lib/ordini/annullo-del-cliente.ts",
+      "lib/ordini/campanella.ts",
+      "lib/ordini/che-fine-ha-fatto-la-pagina-di-pagamento.ts",
+      "lib/ordini/chiave-del-carrello.ts",
+      "lib/ordini/chiave-dopo-l-errore.ts",
+      "lib/ordini/consegna-veloce.ts",
+      "lib/ordini/coordinate-della-consegna.ts",
+      "lib/ordini/esporta-ordini.ts",
+      "lib/ordini/fascia-consegna.ts",
+      "lib/ordini/fascia-leggibile.ts",
+      "lib/ordini/giri-della-fascia.ts",
+      "lib/ordini/merce-che-tengo-io.ts",
+      "lib/ordini/ordine-in-contanti-puo-nascere.ts",
+      "lib/ordini/partenza.ts",
+      "lib/ordini/posizione-rider.ts",
+      "lib/ordini/prezzi.ts",
+      "lib/ordini/prezzo-cambiato.ts",
+      "lib/ordini/recesso-per-categoria.ts",
+      "lib/ordini/recesso.ts",
+      "lib/ordini/reclamo-aperto-dal-sito.ts",
+      "lib/ordini/reclamo-dei-contanti.ts",
+      "lib/ordini/riepilogo-cassa.ts",
+      "lib/ordini/riepilogo-ordine.ts",
+      "lib/ordini/riga-ordine.ts",
+      "lib/ordini/rimessa-a-scaffale.ts",
+      "migrations/999s_la_fascia_piena_ferma_i_contanti_anche_insieme.sql",
       "lib/ordini/riserve-abbandonate.ts",
       "lib/ordini/risposta-ordini-cod.ts",
       "lib/ordini/riuso-della-cassa-aperta.ts",
@@ -237,6 +274,86 @@
         "righe": "1-60"
       },
       {
+        "file": "lib/home-site.ts",
+        "righe": "100-125"
+      },
+      {
+        "file": "lib/home-site.ts",
+        "righe": "365-420"
+      },
+      {
+        "file": "lib/home-site.ts",
+        "righe": "505-527"
+      },
+      {
+        "file": "app/api/orders/[id]/cancel/route.ts",
+        "righe": "25-150"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "470-500"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "535-575"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1040-1075"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1175-1265"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1626-1633"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1660-1690"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1728-1800"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "85-110"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "205-240"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "665-700"
+      },
+      {
+        "file": "lib/fasce-orarie.ts",
+        "righe": "1-148"
+      },
+      {
+        "file": "lib/quando-arriva.ts",
+        "righe": "1-110"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "85-115"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "380-404"
+      },
+      {
+        "file": "lib/rimborsi/regole-del-rimborso.ts",
+        "righe": "126-200"
+      },
+      {
+        "file": "lib/promotions.ts",
+        "righe": "60-80"
+      },
+      {
         "file": "lib/ordini/veloce-non-confermata.ts",
         "righe": "1-206"
       },
@@ -318,8 +435,28 @@
       },
       {
         "file": "lib/account/cancellazione.ts",
-        "comando": "npx vitest run --root . --dir <scratchpad>/L02 l02-cancellazione-ordine-aperto",
+        "comando": "npx vitest run --root . --dir /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/L02 l02-cancellazione-ordine-aperto",
         "esito": "ROSSO, 2 su 2 (difetto presente)"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "comando": "bash /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/L03/run.sh /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/L03/giro-proprieta.test.ts (copia temporanea in tests/unit, cancellata subito)",
+        "esito": "verde: su 392 carrelli da due negozi (con e senza veloce, spedizione gratuita, sconto) il ricalcolo della consegna dopo un annullo riconosce sempre il conto della cassa"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "comando": "bash /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/L03/run.sh /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/L03/giro-proprieta3.test.ts",
+        "esito": "verde: tre negozi, due annulli in fila (1000 combinazioni): mai un conto non riconosciuto, mai una consegna negativa"
+      },
+      {
+        "file": "lib/ordini/fascia-leggibile.ts",
+        "comando": "bash /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/L03/run.sh /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/L03/fasce-ora-legale.test.ts (orologio finto)",
+        "esito": "verde, 5 su 5 (29/3/2026, 25/10/2026, 31/12 verso 1/1): la fascia «Domani» arrivata dopo mezzanotte diventa «Oggi», quella di ieri viene rifiutata, giorno mostrato e giorno dei giri giusti"
+      },
+      {
+        "file": "lib/ordini/fascia-consegna.ts",
+        "comando": "npx vitest run sui 152 file di tests/unit che importano i moduli del lotto (elenco in /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/L03/lista-test.txt)",
+        "esito": "152 file e 1008 test verdi"
       },
       {
         "file": "lib/ordini/scadenza-accettazione.ts",
@@ -338,12 +475,12 @@
       },
       {
         "file": "lib/promessa-consegna.ts",
-        "comando": "npx vitest run --config <scratchpad>/l05/vitest.l05.config.mjs esplora (con TZ=UTC e TZ=Europe/Rome, orologio finto)",
+        "comando": "npx vitest run --config /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/l05/vitest.l05.config.mjs esplora (con TZ=UTC e TZ=Europe/Rome, orologio finto)",
         "esito": "verde: riga della scheda, vetrina, fasce di oggi e di domani coerenti a mezzanotte, 29/3/2026 01:30 e 03:30, 25/10/2026 02:30, sabato 23:59, vigilia di Natale 20:00, sabato 12:59 col forno che chiude alle 13"
       },
       {
         "file": "lib/products/qualityMarks.ts",
-        "comando": "npx vitest run --config <scratchpad>/l05/vitest.l05.config.mjs l05-marchio",
+        "comando": "npx vitest run --config /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/l05/vitest.l05.config.mjs l05-marchio",
         "esito": "ROSSO 3 su 3 (difetto presente)"
       },
       {
@@ -381,6 +518,22 @@
       {
         "cosa": "lib/account/archiviazione.ts 160-434",
         "perche": "giro a orario e cabina (S08)"
+      },
+      {
+        "cosa": "resto di lib/home-site.ts (schema delle sezioni)",
+        "perche": "configurazione della home fatta dall'amministratore, fuori dal viaggio del cliente"
+      },
+      {
+        "cosa": "ramo carta dell'annullo con rimborso Stripe",
+        "perche": "perimetro S03, e la carta è spenta al lancio"
+      },
+      {
+        "cosa": "funzioni del database sposta_la_consegna_nel_carrello, restore_stock_for_order, release_coupon",
+        "perche": "perimetro S05"
+      },
+      {
+        "cosa": "lavori a orario (scadenze, ordini scaduti, freno della veloce)",
+        "perche": "li guarda S08"
       },
       {
         "cosa": "aiPatch, draftFromVision, externalSync, externalAlert, aiSnapshot, avvisoDellaDettatura, economics oltre l'intestazione",
@@ -432,7 +585,7 @@
       "impatto": "Martedì sera Giulia apre dal telefono una maglia con le taglie S, M e L, 4 pezzi ciascuna, da 25 €. In fondo allo schermo legge «Esaurito» e chiude la pagina: il negozio perde la vendita di un prodotto che aveva. Vale anche per una torta in formato piccolo o grande o un prodotto a peso. Chi usa un lettore di schermo sente «Non disponibile».",
       "fix": "Dare alla barra un terzo stato: una prop daScegliere che fa scrivere «Scegli le opzioni» e porta ai selettori; la scheda passa daScegliere={needsVariantChoice} e «Esaurito» resta solo per isOutOfStock. Aggiungere la prova alle prove della scheda.",
       "causa_radice": "La barra nasce con un booleano solo, available; quando la scheda le ha passato canAdd, che somma cinque motivi diversi per non poter aggiungere, «non si può aggiungere adesso» è diventato «esaurito».",
-      "prova": "cd marketplace && cp <scratchpad>/L01/tests/unit/l01-barra-esaurito-varianti.test.tsx tests/unit/zz-s06b-l01-tmp.test.tsx && npx vitest run tests/unit/zz-s06b-l01-tmp.test.tsx; rm -f tests/unit/zz-s06b-l01-tmp.test.tsx (rende la scheda vera e la barra vera, pulsante principale sotto la piega)",
+      "prova": "cd marketplace && cp /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/L01/tests/unit/l01-barra-esaurito-varianti.test.tsx tests/unit/zz-s06b-l01-tmp.test.tsx && npx vitest run tests/unit/zz-s06b-l01-tmp.test.tsx; rm -f tests/unit/zz-s06b-l01-tmp.test.tsx (rende la scheda vera e la barra vera, pulsante principale sotto la piega)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "esito_prova": "ROSSO, 1 fallito su 1: barra in fondo {testoTelefono:'Esaurito', nomeAccessibile:'Non disponibile'}; la controprova passa: il pulsante principale dice «Scegli le opzioni»",
@@ -452,15 +605,15 @@
       "file": "lib/account/cancellazione.ts:327-340 · lib/account/cancellazione.ts:1292-1345 · lib/account/cancellazione.ts:1444 · migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql:33-53 · app/api/admin/users/[id]/delete/route.ts:86",
       "descrizione": "Nell'elenco TABELLE_CON_DATI_PERSONALI la voce orders (righe 327-340) azzera nome, telefono, indirizzo, CAP, note e coordinate su tutti gli ordini del cliente (.eq('user_id', id)), senza guardare lo stato. cancellaAccount (1292 e seguenti) li ripulisce (1345) e poi cancella l'utente (1444), senza controllare se il cliente ha un ordine pagato o in contanti non ancora consegnato. Le due strade d'ingresso non lo fermano: il giro notturno prende chi restituisce process_expired_deletions, che dalla migrazione 572 esclude chi ha ordini aperti solo se è il negozio (o.seller_id = p.id, riga 40), mai il cliente (o.user_id); la rotta dell'amministratore chiama cancellaAccount subito, senza controllo. In più le rotte d'ordine non bloccano chi ha deletion_requested_at: si può ordinare durante i 7 giorni di attesa.",
       "impatto": "Maria chiede di cancellare l'account martedì 24/11 alle 20:00. Martedì 1/12 alle 21:00 ordina con la carta da Pane Quotidiano: 15 € più 3 di consegna, per «Domani · 9:00–11:00». Mercoledì 2/12 alle 05:00 gira il giro notturno e la richiesta ha più di 7 giorni: l'ordine accettato e pagato perde via, telefono, citofono e coordinate, e l'account sparisce. Alle 9 il fattorino ha il pane ma non sa dove portarlo né chi chiamare. Maria ha pagato 18 € e non riceve niente, e non ha più l'email per sapere cosa è successo.",
-      "fix": "Una guardia sola per tutte e due le strade: cancellaAccount rinvia (motivo nuovo, per esempio ordini_aperti_cliente, contato fra i rinvii e non fra i guasti) se esiste un ordine con user_id = id, consegna diversa da DELIVERED e CANCELED, e pagamento in contanti oppure pagato; poi si estende process_expired_deletions con lo stesso NOT EXISTS su o.user_id.",
+      "fix": "Una guardia sola per tutte e due le strade: cancellaAccount rinvia (motivo nuovo, per esempio ordini_aperti_cliente, contato fra i rinvii e non fra i guasti) se esiste un ordine con user_id = id, consegna diversa da DELIVERED e CANCELED, e pagamento in contanti oppure pagato; poi si estende process_expired_deletions con lo stesso NOT EXISTS su o.user_id. Attenzione: il test SQL esistente riparazione-r33-cancellazione-con-ordini.test.sql pretende che la cliente con ordini aperti venga presa dal giro: va cambiato insieme alla correzione.",
       "causa_radice": "Il caso «ordini aperti» è stato chiuso solo per il negozio (migrazione 572); la pulizia degli ordini è stata scritta pensando a ordini già consegnati, senza filtrare lo stato.",
-      "prova": "cd marketplace && npx vitest run --root . --dir <scratchpad>/L02 l02-cancellazione-ordine-aperto (file: <scratchpad>/L02/tests/unit/l02-cancellazione-ordine-aperto.test.ts)",
+      "prova": "cd marketplace && npx vitest run --root . --dir /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/L02 l02-cancellazione-ordine-aperto (file: /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/L02/tests/unit/l02-cancellazione-ordine-aperto.test.ts)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "esito_prova": "ROSSO, 2 falliti su 2: (1) per l'ordine aperto «Domani · 9:00–11:00» attesi indirizzo 'Via Roma 10', telefono e coordinate, ricevuti tutti null; (2) cancellaAccount atteso {ok:false, accountCancellato:false}, ricevuto {ok:true, accountCancellato:true, indirizzoDellOrdineAperto:null}",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova al commit, rossa 2 su 2; riprodotto anche su Postgres locale: process_expired_deletions (ultima versione nella 572) restituisce la cliente con due ordini aperti e l’aggiornamento passa su 2 righe su 2; nessuna guardia nel giro, nella rotta admin, in cassa o nei trigger; grave regge (raro, danno alto); non riparato su main",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -476,7 +629,7 @@
       "impatto": "Un sabato di dicembre una salumeria di Piacenza mette in vendita un «Salame nostrano stagionato» a 14 € con la descrizione «Ottimo con un bicchiere di Gutturnio DOC»: sulla scheda il salame porta il bollino DOC. Lo stesso con «Coppa stagionata (non DOP)», che riceve il bollino DOP, e con un grattugiato da 2,50 € descritto come «alternativa al Parmigiano Reggiano DOP». Il cliente compra credendo che il prodotto sia certificato, e MyCity si espone per un'indicazione d'origine falsa generata dal sito, non dal negozio.",
       "fix": "Accendere le denominazioni solo da una casella esplicita del negoziante (un attributo, come Bio e Senza glutine), oppure solo dal nome del prodotto e mai dalla descrizione; in più ignorare la sigla preceduta da una negazione («non», «senza») o da un paragone («tipo», «alternativa a», «con», «abbinato a»). Aggiungere i tre casi in tests/unit/qualityMarks.test.ts.",
       "causa_radice": "La regola delle denominazioni è nata per riconoscere «Coppa Piacentina DOP» nel nome, poi è stata allargata a tutto il testo libero senza la cautela già adottata per i tag scritti dall'AI e per la negazione e il paragone in schema.ts.",
-      "prova": "cd marketplace && npx vitest run --config <scratchpad>/l05/vitest.l05.config.mjs l05-marchio (file: <scratchpad>/l05/l05-marchio-dop-dalla-descrizione.test.ts)",
+      "prova": "cd marketplace && npx vitest run --config /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/l05/vitest.l05.config.mjs l05-marchio (file: /tmp/claude-0/-home-user-ad-mycity/ea2df606-0152-57df-ab7e-ccfe4cdab2d7/scratchpad/l05/l05-marchio-dop-dalla-descrizione.test.ts)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "esito_prova": "ROSSO, 3 falliti su 3: salame con «Gutturnio DOC» → ['DOC']; «Coppa stagionata (non DOP)» → ['DOP']; grattugiato «alternativa al Parmigiano Reggiano DOP» → ['DOP']",
@@ -524,6 +677,36 @@
     },
     {
       "id": "S06b-P004",
+      "funzione": "annullo di un ordine in un carrello di due negozi pagato in contanti",
+      "chi": "cliente",
+      "file": "lib/ordini/annulla.ts",
+      "dati_di_prova": "carrello con pane 15 € (negozio A) e frutta 12 € (negozio B), contanti, fascia «Domani · 9:00–11:00»: consegna 4 €, totale 31 €",
+      "passi": "1) ordinare; 2) con tutti e due gli ordini ancora nuovi, annullare quello del pane da «I miei ordini»; 3) aprire l'ordine della frutta; 4) leggere email e campanella",
+      "atteso": "ordine del pane annullato; l'ordine della frutta passa a 15 € (12 € più 3 € di consegna) e pagina, email e campanella dicono la stessa cifra da pagare alla porta",
+      "limite": "serve un ambiente di prova con due negozi approvati e un cliente di prova; mai il sito vero"
+    },
+    {
+      "id": "S06b-P005",
+      "funzione": "fascia «Domani» scelta prima di mezzanotte e confermata dopo",
+      "chi": "cliente",
+      "file": "lib/ordini/fascia-leggibile.ts",
+      "dati_di_prova": "un negozio aperto il giorno dopo dalle 8; la cassa aperta alle 23:55",
+      "passi": "1) alle 23:55 scegliere «Domani · 9:00–11:00»; 2) lasciare la pagina ferma; 3) premere «Conferma» dopo le 00:01; 4) aprire l'ordine come cliente e come negozio",
+      "atteso": "la cassa chiede di ripremere, oppure l'ordine nasce per il giorno visto alle 23:55, e cliente e negozio leggono la stessa data",
+      "limite": "serve essere svegli a mezzanotte o un ambiente con l'orologio spostato"
+    },
+    {
+      "id": "S06b-P006",
+      "funzione": "consegna veloce con un solo fattorino",
+      "chi": "cliente",
+      "file": "lib/ordini/consegna-veloce.ts",
+      "dati_di_prova": "un fattorino di prova approvato e acceso, due clienti di prova, negozio aperto fra le 8 e le 21",
+      "passi": "1) il cliente 1 ordina con «Adesso»; 2) subito dopo il cliente 2 apre la cassa con lo stesso negozio; 3) il cliente 2 prova a scegliere «Adesso» e a confermare",
+      "atteso": "al cliente 2 la cassa non offre «Adesso», e se arriva al clic finale riceve «non c'è un fattorino libero»; dopo la consegna del cliente 1 la veloce torna disponibile",
+      "limite": "servono due account di prova e un fattorino di prova acceso"
+    },
+    {
+      "id": "S06b-P007",
       "funzione": "ordine sull'ultima finestra di una fascia",
       "chi": "cliente",
       "file": "lib/ordini/scadenza-accettazione.ts",
@@ -533,7 +716,7 @@
       "limite": "misurato dal codice: la cassa vende la fascia con 1-10 minuti di margine (343 casi nella prova a tappeto); il danno per una persona vera va visto dal vivo"
     },
     {
-      "id": "S06b-P005",
+      "id": "S06b-P008",
       "funzione": "freno della veloce che sposta su una fascia quasi chiusa",
       "chi": "cliente",
       "file": "lib/ordini/veloce-non-confermata.ts",
@@ -543,7 +726,7 @@
       "limite": "il freno sceglie la prima fascia che la cassa offrirebbe in quel momento: scelta di progetto, effetto da vedere dal vivo"
     },
     {
-      "id": "S06b-P006",
+      "id": "S06b-P009",
       "funzione": "bollino della denominazione protetta sulla scheda prodotto",
       "chi": "cliente",
       "file": "app/product/[id]/page.tsx",
@@ -553,7 +736,7 @@
       "limite": "solo su un database di prova, mai su un negozio vero"
     },
     {
-      "id": "S06b-P007",
+      "id": "S06b-P010",
       "funzione": "giorno chiuso per data mostrato al cliente",
       "chi": "cliente",
       "file": "components/store-sections/HeroSection.tsx",
@@ -567,12 +750,30 @@
     "Il secondo reso: oggi un reso ancora aperto blocca la richiesta di reso di un altro articolo dello stesso ordine (lib/ordini/un-altro-reso.ts e l'indice 119 nel database). Se il primo reso si chiude dopo il quattordicesimo giorno, il cliente non riesce più a comunicare il recesso sul secondo articolo. È una scelta voluta o va permesso il secondo reso entro i 14 giorni? (da guardare anche con S09, la sessione delle leggi)"
   ],
   "conto": {
-    "agenti": 0,
+    "agenti": 9,
     "permesso_regista": null,
-    "usd": null,
+    "usd": 30.73,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 40,
+      "input": 81,
+      "scritti_cache": 201979,
+      "letti_cache": 7931910,
+      "uscita": 49572,
+      "entrata_totale": 8133970
+    },
+    "token_subagenti": {
+      "agenti": 9,
+      "agenti_misurati": 9,
+      "turni": 477,
+      "input": 954,
+      "scritti_cache": 1518782,
+      "letti_cache": 66793109,
+      "uscita": 299402,
+      "entrata_totale": 68312845
+    },
+    "nota": "9 subagenti su un tetto di 12: 6 cercatori (uno per lotto, tipo qa) e 3 verificatori (uno per grave, tipo qa). usd = usage.cost_usd di get_session letto alle 01:00 di Piacenza, prima del push finale: comprende i subagenti."
   }
 }
