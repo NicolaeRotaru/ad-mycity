@@ -27631,6 +27631,60 @@
       "verifica": {
         "tipo": "umano"
       }
+    },
+    {
+      "id": "AR-1197",
+      "nato_come": "scoperta",
+      "severita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-03 02:30",
+      "origine": "terzo collaudo della Regola 3-quater (ramo regola-spiegarsi-a-nicola, commit f7df7fe8a), verdetto «regge» con tre minori da scrivere nel registro",
+      "dimensione": "processi",
+      "impatto_crescita": "basso",
+      "verifica": {
+        "tipo": "umano"
+      },
+      "titolo": "Il controllo dei messaggi a Nicola legge come una scelta la cortesia «se vuoi» scritta dopo «niente.»",
+      "dove": "cervello/si-capisce.mjs, eUnaScelta: dopo NIENTE si guardano le parole di scelta del resto",
+      "descrizione": "«- **Tocca a te:** niente. Se vuoi rivederla prima, la richiesta è la #1180, col tasto verde in fondo.» esce rosso come scelta senza domanda. Nei 18 messaggi veri col punto la forma compare 0 volte; quella opposta, una scelta vera dopo «niente», una volta.",
+      "causa_radice": "«se vuoi» è insieme una cortesia e una scelta: le parole da sole non le distinguono.",
+      "fix_proposto": "Lasciarlo dichiarato in COPERTURA finché non compare in un messaggio vero; se compare, distinguere «se vuoi» seguito da un verbo di revisione («rivederla», «guardarla»)."
+    },
+    {
+      "id": "AR-1198",
+      "nato_come": "scoperta",
+      "severita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-03 02:30",
+      "origine": "terzo collaudo della Regola 3-quater (ramo regola-spiegarsi-a-nicola, commit f7df7fe8a), verdetto «regge» con tre minori da scrivere nel registro",
+      "dimensione": "processi",
+      "impatto_crescita": "basso",
+      "verifica": {
+        "tipo": "umano"
+      },
+      "titolo": "Lo sforamento detto del «secondo pezzo» passa, perché quelle parole valgono come lavoro futuro anche al passato",
+      "dove": "cervello/si-capisce.mjs, FUTURO e primoImporto con saltaIlFuturo",
+      "descrizione": "«- **Fatto:** il secondo pezzo era stimato 55 $ ed è costato 81 $.» esce verde. La correzione del ricollaudo (la stima del pezzo dopo non è il metro) tratta «secondo pezzo» come futuro anche quando il verbo è al passato. Nei messaggi veri compare 0 volte.",
+      "causa_radice": "Il futuro si riconosce dalle parole vicine alla stima, non dal tempo del verbo.",
+      "fix_proposto": "Guardare il tempo del verbo vicino alla stima («era stimato» al passato annulla la parola di futuro)."
+    },
+    {
+      "id": "AR-1199",
+      "nato_come": "scoperta",
+      "severita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-03 02:30",
+      "origine": "terzo collaudo della Regola 3-quater (ramo regola-spiegarsi-a-nicola, commit f7df7fe8a), verdetto «regge» con tre minori da scrivere nel registro",
+      "dimensione": "processi",
+      "impatto_crescita": "basso",
+      "verifica": {
+        "tipo": "umano"
+      },
+      "titolo": "Lo sforamento passa se la stima vecchia viene presentata come «il prossimo pezzo» detto ieri",
+      "dove": "cervello/si-capisce.mjs, sbagliNonDetti",
+      "descrizione": "«- **Fatto:** la rilettura è costata 81 $. Ieri te l'avevo data come il prossimo pezzo, stimato 55 $.» esce verde. Il buco è già dichiarato in COPERTURA («una stima del passato con una parola del futuro»).",
+      "causa_radice": "Stessa di AR-1198: il futuro si riconosce dalle parole, non dal riferimento temporale («ieri», «ti avevo»).",
+      "fix_proposto": "Insieme ad AR-1198: «ieri», «ti avevo» o un verbo al passato vicino alla stima la riportano al lavoro già fatto."
     }
   ],
   "meta": {

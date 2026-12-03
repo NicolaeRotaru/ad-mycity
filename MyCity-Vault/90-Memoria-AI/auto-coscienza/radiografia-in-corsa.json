@@ -1,28 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-03 00:38",
+  "aggiornato": "2026-12-03 02:23",
   "scansioni": [
-    {
-      "quando": "2026-08-27 16:50",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-375"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/giro.sh": "b8c7d17dc5c1",
-        "cervello/motore-ai.sh": "330091f350fe",
-        "cervello/worker-bottega.sh": "377908d206a6",
-        "cervello/worker-coda.sh": "3a9caa4b54a9",
-        "cervello/worker-router.sh": "96ee06ba9005",
-        "cervello/worker.sh": "1695b73c09ec"
-      }
-    },
     {
       "quando": "2026-08-27 17:59",
       "casa": "macchina",
@@ -8742,6 +8721,24 @@
       "nota": "",
       "file": {
         "cervello/allocazione-check.mjs": "2ebbd358c7c6"
+      }
+    },
+    {
+      "quando": "2026-12-03 02:23",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "AR-1197",
+        "AR-1198",
+        "AR-1199"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/si-capisce.mjs": "3e408b3014b1"
       }
     }
   ]
