@@ -44,6 +44,9 @@ La apre session_01R8112KPe7SVAxXo41DnPTp, che segue la radiografia. `create_sess
 6. Fine onda: i sei referti in cartella, `doppioni`, commit e push, poi la fermata alla sessione che segue la radiografia.
 
 ## Le cose aperte che passano di mano
+- 01:08: S04b ha finito, verde, 14,18 $. Porta 2 falle riservate: i dettagli stanno solo nella chat di S04b.
+  Per il controllore finale: le falle riservate sugli accessi R7, R15, R263, R296 e R309 non hanno file nel registro.
+  Potrebbero toccare lo stesso tema delle due di S04b.
 - Probabile doppione: il bollino DOP di S06b-003 e di S07-004 sembra lo stesso difetto. Lo dice `doppioni`.
 - Domande per Nicola, oltre alle tre dell'onda 1 scritte in `PASSAGGIO-1.md`:
   - S06b: un reso aperto blocca un secondo reso sullo stesso ordine, anche vicino al quattordicesimo giorno.
