@@ -14,6 +14,12 @@ CODA = (', 9:16 vertical, photorealistic, cinematic natural light, Emilian winte
 CODA45 = CODA.replace('9:16 vertical', '4:5 portrait')
 HASH = ['#piacenza', '#PiacenzaRestaAccesa', '#botteghepiacenza', '#negozipiacenza']
 LUCI = 'data dello spegnimento delle luci: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune'
+# Le vetrine accese nel disegno della via sono SOLO botteghe vere che hanno detto sì (collaudo del 3/12/2026, R1-R3).
+# N è il valore della prova: Pane Quotidiano accesa dal 9/1, nessun'altra ancora. Prima di pubblicare si rimette il numero vero.
+N = 1
+CONTA = ('via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, '
+         'dalla settima scrive «+N» sull\'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di '
+         'adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare')
 CONSENSO_PQ = 'il sì del titolare di Pane Quotidiano a nome, pagina del sito e post insieme (stessa richiesta della card del messaggio a Pane Quotidiano)'
 
 
@@ -77,15 +83,17 @@ V.append(reel(
     [sc('Guardale bene.', 'Guardale bene. Mercoledì si spengono.', 3, 'mc0104v-a', 'gancio'),
      sc('Ancora tre sere.', 'Ancora tre sere, poi le luci tornano in cantina.', 3, 'mc0104v-b'),
      sc('Poi la via torna più buia.', 'Poi la via torna com\'era. Un po\' più buia.', 3, via={'accese': 0, 'spegni': True}),
-     sc('Ma qualcosa resta acceso.', 'Ma qualcosa, in ogni via, resta acceso anche a gennaio.', 3.5, via={'accese': 2}),
-     sc('Indovina cosa.', 'Indovina cosa. Scrivilo qui sotto.', 2.5, 'mc0104v-c', 'domanda'),
+     sc('Ma qualcosa resta acceso.', 'Ma qualcosa, in ogni via, resta acceso anche a gennaio.', 3.5, 'mc0104v-c'),
+     sc('Indovina cosa.', 'Indovina cosa. Scrivilo qui sotto.', 2.5, 'mc0104v-d', 'domanda'),
      sc('Giovedì te lo chiediamo.', 'Giovedì ti chiediamo una cosa sola.', 3, 'mc0104v-a', 'cta', sotto='Fai il tuo turno.')],
     [foto('mc0104v-a', 'Strings of warm Christmas lights hanging across a narrow arcaded street at dusk, light fog, old brick facades with green shutters, wet cobblestones reflecting the bulbs, 35mm f/1.8, no people'),
      foto('mc0104v-b', 'Close-up of a single warm Christmas light bulb on a string against a dark winter sky, soft bokeh of other bulbs behind, 85mm f/1.4, no people'),
-     foto('mc0104v-c', 'A single warm-lit small shop window glowing in the fog under a brick arcade at night, seen from across the empty street, 35mm, no people')],
+     foto('mc0104v-c', 'A single warm-lit small shop window glowing in the fog under a brick arcade at night, seen from across the empty street, 35mm, no people'),
+     foto('mc0104v-d', 'Warm light spilling from a small shop doorway onto wet cobblestones at night under a brick arcade, fog, seen from the street, 35mm, no people')],
     [video('mc0104v-a', 'Slow dolly forward under strings of Christmas lights across an arcaded street at dusk, light fog drifting'),
      video('mc0104v-b', 'A Christmas light bulb gently swinging in the wind, bokeh behind, very slow'),
-     video('mc0104v-c', 'Fog slowly drifting past a lit shop window under an arcade at night, static camera')],
+     video('mc0104v-c', 'Fog slowly drifting past a lit shop window under an arcade at night, static camera'),
+     video('mc0104v-d', 'Fog drifting through the warm light of a shop doorway at night, static camera')],
     'Mercoledì 6 gennaio a Piacenza finisce il Natale in città e le luci si spengono. Restano tre sere per guardarle bene.\n\n'
     'Ma qualcosa, in ogni via, resta acceso anche a gennaio. Secondo te cosa? Scrivilo nei commenti.\n\n'
     'Giovedì ti chiediamo una cosa sola.',
@@ -101,18 +109,22 @@ V.append(reel(
     '2027-01-07', '18:30', 'Il lancio: stanotte hanno spento le luci di Natale', 'Stanotte hanno spento le luci di Natale.',
     [sc('Stanotte hanno spento le luci di Natale.', 'Stanotte hanno spento le luci di Natale.', 3, 'gancio', via={'accese': 0, 'spegni': True}),
      sc('Il centro sembra più buio.', 'Il centro sembra più buio. Più vuoto.', 2.5, 'mc0107v-a'),
-     sc('Ma alle sei e mezza si accende una luce.', 'Ma alle sei e mezza, in fondo alla via, si accende una luce.', 3.5, via={'accese': 1}),
-     sc('Poi un\'altra.', 'Poi un\'altra. E un\'altra ancora.', 2.5, via={'accese': 3, 'da': 1}),
+     sc('Ma alle sei e mezza del mattino si accende una luce.', 'Ma alle sei e mezza del mattino, in fondo alla via, si accende una luce.', 3.5, 'mc0107v-d'),
+     sc('Poi un\'altra.', 'Poi un\'altra. E un\'altra ancora.', 2.5, 'mc0107v-e'),
      sc('Sono le botteghe.', 'Sono le botteghe. Tengono accesa la via anche a gennaio.', 3.5, 'mc0107v-b'),
      sc('Qual è quella che tiene accesa la tua via?', 'Qual è quella che tiene accesa la tua via? Scrivila qui sotto.', 3.5, 'mc0107v-c', 'domanda'),
-     sc('Ogni settimana ne accendiamo fino a tre.', 'Ogni settimana ne accendiamo fino a tre.', 3, via={'accese': 6, 'da': 3}),
-     sc('Le luci di Natale si spengono. Le botteghe no.', 'Le luci di Natale si spengono. Le botteghe restano accese.', 3.5, 'cta', sotto='Fai il tuo turno.', via={'accese': 6, 'da': 5})],
+     sc('Ogni settimana ne accendiamo fino a tre.', 'Ogni settimana, in questa via, ne accendiamo fino a tre.', 3, sotto='La via è ancora buia. Per poco.', via={'accese': 0}),
+     sc('Le luci di Natale si spengono. Le botteghe no.', 'Le luci di Natale si spengono. Le botteghe restano accese.', 3.5, 'cta', sotto='Fai il tuo turno.')],
     [foto('mc0107v-a', 'An empty arcaded street in an old Emilian town at night just after the holidays, bare hooks where Christmas lights used to hang, light fog, wet cobblestones, 35mm f/2, no people'),
      foto('mc0107v-b', 'Hands raising a metal roller shutter of a small shop at dawn, warm light spilling out from inside, breath visible in the cold air, seen from behind, 35mm, no faces'),
-     foto('mc0107v-c', 'A person in a winter coat seen from behind looking into a warm-lit small shop window under a brick arcade at night, fog, 50mm f/1.8, no identifiable faces')],
+     foto('mc0107v-c', 'A person in a winter coat seen from behind looking into a warm-lit small shop window under a brick arcade at night, fog, 50mm f/1.8, no identifiable faces'),
+     foto('mc0107v-d', 'A single small shop window lighting up at dawn at the far end of an empty brick arcade, blue hour, light fog, the rest of the street still dark, 35mm, no people'),
+     foto('mc0107v-e', 'Two or three small shop windows lit along a brick arcade at dawn, light fog, the other windows still dark, wet cobblestones, 35mm, no people')],
     [video('mc0107v-a', 'Slow pan along an empty arcaded street at night, fog drifting, wet cobblestones'),
      video('mc0107v-b', 'Hands slowly raising a roller shutter at dawn, warm light growing from inside'),
-     video('mc0107v-c', 'Static shot from behind of a person looking into a lit shop window, fog moving slowly')],
+     video('mc0107v-c', 'Static shot from behind of a person looking into a lit shop window, fog moving slowly'),
+     video('mc0107v-d', 'A shop window at the end of a dark arcade slowly lighting up at dawn, static camera'),
+     video('mc0107v-e', 'Shop windows along an arcade lighting up one after the other at dawn, static camera')],
     'Stanotte a Piacenza hanno spento le luci di Natale.\n'
     'Ma in ogni via c\'è una bottega che alza la saracinesca anche a gennaio. Anche con la nebbia, anche quando entra poca gente.\n\n'
     'Qual è quella che tiene accesa la tua? Scrivi il suo nome qui sotto.\n'
@@ -121,22 +133,23 @@ V.append(reel(
     'Le luci di Natale si spengono. Le botteghe restano accese.',
     'A Piacenza hanno spento le luci di Natale. Qual è la bottega che tiene accesa la tua via? Scrivila nei commenti. #piacenza #botteghepiacenza',
     'Scrivi il nome della bottega che tiene accesa la tua via.',
-    'La settima scena è la stessa via della prima, tutta accesa; poi la firma e si ricomincia dalla via spenta.',
+    'La settima scena è la stessa via della prima, ancora buia: le vetrine le accenderanno le botteghe che diranno sì. Poi la firma, e si ricomincia dalla via spenta.',
     'Il manifesto: la via che si spegne e si riaccende, e la domanda a cui si risponde con un nome',
     'Chiede una cosa sola e facile: un nome. Fa sentire chi commenta dalla parte della sua città, e chi viene nominato lo riceve dal suo cliente: è il messaggio che il titolare ripubblica.',
     pilastro='Piacenza che ami', umore='caldo', bpm=78,
     primo_commento='Una bottega per commento, così le leggiamo tutte. Se sei tu il titolare, scrivici ENTRO in privato.',
-    da_confermare=[LUCI, 'il tetto «fino a tre a settimana» va bene a Nicola, che contatta i titolari']))
+    da_confermare=[LUCI, 'il tetto «fino a tre a settimana» va bene a Nicola, che contatta i titolari',
+                   'la scena 7 mostra la via con 0 vetrine accese: il 7 gennaio nessuna bottega ha ancora detto sì (anche se Pane Quotidiano ha già detto sì, la sua vetrina si accende sabato 9)']))
 
 # ── venerdì 8 gennaio: le regole ───────────────────────────────────────────────────────────────────────
 V.append(slide_pezzo(
     '2027-01-08', '18:30', 'carosello', 'Come si accende una bottega: le regole, in sette slide', 'Come si accende una bottega',
     [{'titolo': 'Come si accende una bottega', 'testo': 'Le regole, in sette slide. Salvale e mandale a chi ha una bottega del cuore.', 'foto': 'mc0108-a'},
      {'titolo': 'Primo: scrivi il suo nome', 'testo': 'Nei commenti dei nostri post, oppure rispondendo alla domanda nelle storie. Anche la via, se vuoi.', 'foto': None, 'via': {'accese': 0}},
-     {'titolo': 'Secondo: leggiamo tutto', 'testo': 'Ogni settimana scegliamo fino a tre botteghe fra quelle che ci avete scritto.', 'foto': None, 'via': {'accese': 1}},
+     {'titolo': 'Secondo: leggiamo tutto', 'testo': 'Ogni settimana scegliamo fino a tre botteghe fra quelle che ci avete scritto.', 'foto': None, 'via': {'accese': 1, 'esempio': True}},
      {'titolo': 'Terzo: lo diciamo al titolare', 'testo': 'Gli raccontiamo che i suoi clienti l\'hanno nominato. Se dice sì, si va avanti. Se dice no, niente.', 'foto': 'mc0108-b'},
      {'titolo': 'Quarto: gli regaliamo un video', 'testo': 'Un reel fatto per la sua bottega, con le sue foto, pubblicato insieme sul suo profilo e sul nostro.', 'foto': 'mc0108-c'},
-     {'titolo': 'Quinto: la sua vetrina si accende', 'testo': 'Nella nostra via disegnata. Ogni mercoledì vedi quante botteghe si sono accese.', 'foto': None, 'via': {'accese': 3}},
+     {'titolo': 'Quinto: la sua vetrina si accende', 'testo': 'Nella nostra via disegnata. Ogni mercoledì vedi quante botteghe si sono accese.', 'foto': None, 'via': {'accese': 3, 'esempio': True}},
      {'titolo': 'Non è un concorso', 'testo': 'Non si vince niente e non si compra niente. È un grazie a chi tiene accesa la città. Fai il tuo turno.', 'foto': None}],
     [foto('mc0108-a', 'A warm-lit small shop window under a brick arcade at night in winter, fog, a hand-written chalkboard blurred and unreadable, 35mm, no people', '4:5'),
      foto('mc0108-b', 'Two people talking across a small shop counter, seen from behind one of them, warm light, shelves out of focus, 50mm f/1.8, no identifiable faces', '4:5'),
@@ -181,19 +194,23 @@ V.append(reel(
 V.append(reel(
     '2027-01-10', '11:30', 'Il gioco della via: tu scrivi la via, gli altri rispondono con la bottega', 'Dimmi la via dove passi ogni mattina.',
     [sc('Dimmi la via dove passi ogni mattina.', 'Dimmi la via dove passi ogni mattina.', 3, 'mc0110v-a', 'gancio'),
-     sc('Ti diciamo che bottega ci trovi.', 'Qualcuno ti dirà che bottega ci trovi.', 2.5, 'mc0110v-b'),
-     sc('Il gioco è semplice.', 'Il gioco è semplice.', 2, via={'accese': 1}),
-     sc('Tu scrivi la via nei commenti.', 'Tu scrivi la via nei commenti.', 2.5, via={'accese': 2, 'da': 1}),
-     sc('Chi ci passa risponde con la sua bottega.', 'Chi ci passa ogni giorno risponde con la sua bottega.', 3.5, via={'accese': 4, 'da': 2}),
+     sc('Gli altri ti dicono che bottega ci trovi.', 'Gli altri ti dicono che bottega ci trovi.', 2.5, 'mc0110v-b'),
+     sc('Il gioco è semplice.', 'Il gioco è semplice.', 2, via={'accese': N, 'da': N}),
+     sc('Tu scrivi la via nei commenti.', 'Tu scrivi la via nei commenti.', 2.5, 'mc0110v-d'),
+     sc('Chi ci passa risponde con la sua bottega.', 'Chi ci passa ogni giorno risponde con la sua bottega.', 3.5, via={'accese': N}),
      sc('Il fornaio. La merceria. Il bar dove ti conoscono.', 'Il fornaio. La merceria. Il bar dove ti conoscono.', 3.5, 'mc0110v-c'),
-     sc('Le leggiamo tutte.', 'Le leggiamo tutte, e ogni settimana ne accendiamo fino a tre.', 3.5, via={'accese': 5, 'da': 4}),
+     sc('Le leggiamo tutte.', 'Le leggiamo tutte, e ogni settimana ne accendiamo fino a tre.', 3.5, 'mc0110v-e'),
      sc('Allora: la tua via?', 'Allora: che via fai ogni mattina? Comincia tu.', 3, 'mc0110v-a', 'domanda')],
     [foto('mc0110v-a', 'Morning view along a long brick arcade in an old Emilian town, soft winter fog, warm shop lights on the ground floor, a cyclist far away seen from behind, 35mm f/2'),
      foto('mc0110v-b', 'A corner of two old narrow streets with brick arcades and green shutters in pale winter morning light, no people, 28mm'),
-     foto('mc0110v-c', 'Close-up of a small café counter early in the morning, two espresso cups and a sugar bowl, warm light, blurred shelves behind, hands of a barista only, 50mm f/1.8')],
+     foto('mc0110v-c', 'Close-up of a small café counter early in the morning, two espresso cups and a sugar bowl, warm light, blurred shelves behind, hands of a barista only, 50mm f/1.8'),
+     foto('mc0110v-d', 'Hands typing on a smartphone under a brick arcade in the morning, screen glowing but unreadable, winter gloves on the other hand, 50mm f/1.8, no faces'),
+     foto('mc0110v-e', 'A smartphone on a café table showing a long blurred list of comments, unreadable, espresso cup beside it, warm morning light, 50mm, no faces')],
     [video('mc0110v-a', 'Slow walk-forward shot along a brick arcade in morning fog, warm shop lights'),
      video('mc0110v-b', 'Static shot of a street corner with fog slowly lifting'),
-     video('mc0110v-c', 'Hands placing an espresso cup on a café counter, steam rising, close-up')],
+     video('mc0110v-c', 'Hands placing an espresso cup on a café counter, steam rising, close-up'),
+     video('mc0110v-d', 'Thumbs typing slowly on a phone under an arcade, close-up'),
+     video('mc0110v-e', 'A phone screen slowly scrolling a blurred list next to an espresso cup, static')],
     'Facciamo un gioco. Scrivi qui sotto la via dove passi ogni mattina, solo il nome della via.\n'
     'Chi ci passa anche lui risponde con la bottega che la tiene accesa: il fornaio, la merceria, il bar dove ti chiamano per nome.\n\n'
     'Le leggiamo tutte. Ogni settimana ne accendiamo fino a tre. Comincia tu.',
@@ -207,56 +224,64 @@ V.append(reel(
     da_confermare=['nei commenti si chiede solo la via di passaggio, mai l\'indirizzo di casa: se qualcuno scrive un indirizzo completo, si nasconde il commento']))
 
 # ── mercoledì 13, 20, 27 gennaio: la via accesa, settimana per settimana ──────────────────────────────
-for giorno, n, accese in [('2027-01-13', 1, 2), ('2027-01-20', 2, 4), ('2027-01-27', 3, 6)]:
+PIU = ('Ogni vetrina accesa è una bottega che ha detto sì. La prima l\'abbiamo scelta noi, le altre le avete nominate voi. '
+       'La prossima la scegli tu.')
+UNA = 'La prima luce è accesa: l\'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.'
+for giorno, n in [('2027-01-13', 1), ('2027-01-20', 2), ('2027-01-27', 3)]:
     V.append(slide_pezzo(
         giorno, '18:30', 'post', f'La via accesa, settimana {n}', f'La via accesa: settimana {n}',
-        [{'titolo': f'La via accesa: settimana {n}', 'testo': 'Ogni vetrina accesa è una bottega che avete nominato voi e che ha detto sì. La prossima la scegli tu.', 'foto': None, 'via': {'accese': accese}}],
+        [{'titolo': f'La via accesa: settimana {n}', 'testo': (UNA if N <= 1 else PIU), 'foto': None, 'via': {'accese': N}}],
         [],
         f'La nostra via, alla settimana {n} di «Piacenza resta accesa».\n'
-        'Ogni vetrina accesa è una bottega che avete nominato voi e che ha detto sì. I loro nomi sono sulle tende.\n\n'
-        'Manca la tua? Scrivila nei commenti: la prossima la scegli tu.',
-        f'Settimana {n} di «Piacenza resta accesa»: queste sono le botteghe accese. Manca la tua? #piacenza',
+        + ('Per ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\n' if N <= 1 else
+           'Ogni vetrina accesa è una bottega che ha detto sì: la prima l\'abbiamo scelta noi, le altre le avete nominate voi. I loro nomi sono sulle tende.\n\n')
+        + 'Manca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.',
+        f'Settimana {n} di «Piacenza resta accesa»: la nostra via, con le botteghe accese finora. Manca la tua? #piacenza',
         'Scrivi la prossima bottega nei commenti', 'Piacenza che ami', 'commenti',
-        da_confermare=[f'prima di montarlo: via.accese = il numero vero di botteghe che hanno detto sì fino a quel giorno (massimo 6 nel disegno), via.nomi = i loro nomi, solo con il consenso scritto; il valore di adesso ({accese}) è il disegno di prova',
-                       'si rimonta il mercoledì mattina con i numeri veri, prima della pubblicazione']))
+        da_confermare=[f'testo della slide se le vetrine accese sono più di una: «{PIU}»; con una sola: «{UNA}»',
+                       'se non se n\'è accesa nessuna, il post non esce: al suo posto una storia «La via è ancora buia: scrivi il nome della tua bottega»']))
 
-# ── giovedì 14 gennaio: un cliente ha scritto il tuo nome ──────────────────────────────────────────────
+# ── giovedì 14 gennaio: una bottega chiude (riscritto dal collaudo del 3/12: il pezzo «Immagina» è fermato) ──
 V.append(reel(
-    '2027-01-14', '18:30', 'Immagina: un cliente scrive il nome della tua bottega', 'Immagina: un cliente scrive il tuo nome.',
-    [sc('Immagina: un cliente scrive il tuo nome.', 'Immagina. Stasera un tuo cliente scrive il nome della tua bottega.', 4, 'mc0114v-a', 'gancio'),
-     sc('Tu stai chiudendo.', 'Tu stai abbassando la saracinesca. Non lo sai.', 3, 'mc0114v-b'),
-     sc('Scrive che tieni accesa la sua via.', 'Scrive che sei tu a tenere accesa la sua via.', 3, via={'accese': 1}),
-     sc('Domani te lo diciamo noi.', 'Domani te lo diciamo noi.', 2, 'mc0114v-c'),
-     sc('Se ti va, ti regaliamo un video.', 'Se ti va, ti regaliamo un video fatto per te.', 3, 'mc0114v-d'),
-     sc('E la tua vetrina si accende.', 'E la tua vetrina si accende nella via di Piacenza.', 3, via={'accese': 2, 'da': 1}),
-     sc('Sei un cliente? Scrivi il suo nome.', 'Sei un cliente? Scrivi qui sotto il nome della tua bottega.', 3.5, 'mc0114v-a', 'domanda'),
-     sc('Hai una bottega? Scrivici ENTRO.', 'Hai una bottega? Scrivici ENTRO in privato.', 3, 'cta', sotto='Entrare su MyCity è gratis.', via={'accese': 3, 'da': 2})],
-    [foto('mc0114v-a', 'A shopkeeper seen from behind lowering a metal roller shutter at dusk, warm light from the half-closed shop, cold blue evening, 35mm, no identifiable faces'),
-     foto('mc0114v-b', 'Close-up of a hand holding a key turning in the lock of a shop shutter at night, warm street lamp light, 85mm, no faces'),
-     foto('mc0114v-c', 'A bicycle leaning against a brick pillar of an arcade next to a shop door in the early morning, fog, 35mm, no people'),
-     foto('mc0114v-d', 'Hands holding a smartphone vertically showing a blurred warm video of a shop interior, inside a cozy small shop, 50mm, screen unreadable, no faces')],
-    [video('mc0114v-a', 'A person seen from behind slowly lowering a roller shutter at dusk'),
-     video('mc0114v-b', 'A key turning slowly in a shutter lock at night, close-up'),
-     video('mc0114v-c', 'Fog drifting past a bicycle leaning on an arcade pillar, static camera'),
-     video('mc0114v-d', 'Thumb scrolling slowly on a phone showing a blurred warm video, close-up')],
-    'Immagina: stasera un tuo cliente scrive il nome della tua bottega sotto un nostro post. Dice che sei tu a tenere accesa la sua via.\n'
-    'Tu non lo sai: stai chiudendo. Domani te lo diciamo noi.\n\n'
-    'Se sei un cliente: scrivi qui sotto la bottega che tiene accesa la tua via.\n'
-    'Se hai una bottega a Piacenza: scrivici ENTRO in privato. Entrare su MyCity è gratis; si paga il 10% solo su quello che vendi tramite MyCity.',
-    'Titolari di Piacenza: i vostri clienti vi stanno nominando. Clienti: scrivete la vostra bottega nei commenti. #piacenza #negozipiacenza',
-    'Scrivi il nome della tua bottega, oppure ENTRO se sei il titolare.',
-    'L\'ultima scena torna sul titolare della prima: chi guarda ricomincia dall\'immagine di chi non sa ancora di essere stato nominato.',
-    'POV del titolare: il messaggio che non sa di avere ricevuto',
-    'Parla a due persone insieme: il cliente vuole far arrivare il suo grazie, il titolare si vede nella scena. Il cliente lo manda alla sua bottega: è un invio in privato, il segnale più forte.',
-    pilastro='Hai un\'attività? Entra gratis', obiettivo='messaggi', umore='caldo', bpm=80,
-    primo_commento='Titolari: ENTRO in privato. Clienti: il nome della bottega qui sotto.'))
+    '2027-01-14', '18:30', 'Una bottega chiude. Te ne accorgi dopo.', 'Una bottega chiude. Te ne accorgi dopo.',
+    [sc('Una bottega chiude. Te ne accorgi dopo.', 'Una bottega chiude. E te ne accorgi solo dopo.', 2.5, 'mc0114v-a', 'gancio'),
+     sc('Quando passi e la vetrina è buia.', 'Quando passi, e la vetrina è buia.', 3, 'mc0114v-b'),
+     sc('Quando la cerchi e non c\'è più.', 'Quando il pane, il filo, le chiavi, li vai a cercare altrove.', 3, 'mc0114v-c'),
+     sc('Prima c\'era una luce. E un nome.', 'Prima, ogni sera, lì c\'era una luce accesa. E un nome.', 3, 'mc0114v-d'),
+     sc('Scrivi qui sotto la bottega e la via.', 'Quel nome lo sai tu. Scrivilo qui sotto, con la via.', 3.5, 'mc0114v-e', 'domanda', sotto='Solo la via: niente numero civico.'),
+     sc('Ne scegliamo fino a tre a settimana.', 'Ogni settimana ne scegliamo fino a tre, e lo diciamo al titolare.', 3, 'mc0114v-f'),
+     sc('Scrivilo adesso. Non dopo.', 'Scrivilo adesso. Non dopo.', 2.5, 'cta', sotto='Fai il tuo turno.')],
+    [foto('mc0114v-a', 'A metal roller shutter pulled down in the evening on a small shop under a brick arcade, cold blue light, empty street, 35mm, no people, no readable signs'),
+     foto('mc0114v-b', 'A dark empty shop window seen from the street at dusk under a brick arcade, reflections of street lamps on the glass, 35mm, no people'),
+     foto('mc0114v-c', 'A hand holding a small paper bag walking along a winter street, seen from behind at hip height, brick arcade, 50mm, no faces'),
+     foto('mc0114v-d', 'A warm-lit small shop window at night seen from across an empty arcaded street, light fog, 35mm, no people'),
+     foto('mc0114v-e', 'Close-up of the same kind of warm-lit small shop window at night, glass reflections, shelves blurred inside, 50mm f/1.8, no people, no readable text'),
+     foto('mc0114v-f', 'A shop awning under a brick arcade at night with warm light spilling below it, light fog, 35mm, no people, no readable text')],
+    [video('mc0114v-a', 'Static shot of a closed roller shutter at dusk, a passer-by blurred far away'),
+     video('mc0114v-b', 'Slow pan past a dark empty shop window at dusk, reflections moving'),
+     video('mc0114v-c', 'A hand with a paper bag walking away along an arcade, from behind'),
+     video('mc0114v-d', 'Fog drifting slowly in front of a warm shop window at night, static camera'),
+     video('mc0114v-e', 'Slow push-in on a warm shop window at night'),
+     video('mc0114v-f', 'Warm light under a shop awning at night, fog moving slowly, static camera')],
+    'Una bottega chiude e te ne accorgi solo dopo: quando passi e la vetrina è buia.\n'
+    'Prima di allora, ogni sera, c\'era una luce accesa. Quella luce ha un nome, e lo sai tu.\n\n'
+    'Scrivi qui sotto la bottega e la via (solo la via, niente numero civico). Ogni settimana ne scegliamo fino a tre e lo diciamo al titolare.\n\n'
+    'Non è un concorso: non si vince niente. Si tiene accesa la via.',
+    'Una bottega chiude e te ne accorgi solo dopo. Qual è quella che non vuoi veder chiudere a Piacenza? Scrivila nei commenti. #piacenza #botteghepiacenza',
+    'Scrivi qui sotto la bottega che tiene accesa la tua via.',
+    '«Non dopo» risponde a «te ne accorgi dopo» della prima scena: chi riguarda riparte dalla saracinesca abbassata.',
+    'La perdita che non si vede finché non c\'è più',
+    'Fa sentire la mancanza prima che succeda: chi guarda pensa a una bottega precisa e scrive il suo nome. Parla solo ai cittadini: il messaggio ai titolari resta nel reel del 18.',
+    pilastro='Piacenza che ami', umore='calmo', bpm=72,
+    primo_commento='Solo il nome della bottega e la via, niente numero civico. Le leggiamo tutte.',
+    da_confermare=['foto create con l\'AI: etichetta AI accesa']))
 
 # ── domenica 17 gennaio: nebbia ────────────────────────────────────────────────────────────────────────
 V.append(reel(
     '2027-01-17', '11:30', 'Nebbia: le vetrine accese si vedono da lontano. La ami o la odi?', 'A gennaio Piacenza si riconosce dalla nebbia.',
     [sc('A gennaio Piacenza si riconosce dalla nebbia.', 'A gennaio Piacenza si riconosce dalla nebbia.', 3, 'mc0117v-a', 'gancio'),
      sc('Non vedi la fine della via.', 'Non vedi la fine della via. A volte nemmeno il portico di fronte.', 4, 'mc0117v-b'),
-     sc('Però le vetrine sì.', 'Però le vetrine accese si vedono da lontano.', 3, via={'accese': 3}),
+     sc('Però le vetrine sì.', 'Però le vetrine accese si vedono da lontano.', 3, via={'accese': N}),
      sc('Sono i fari della città.', 'Sono i fari della città. Ti dicono: siamo aperti.', 3, 'mc0117v-c'),
      sc('C\'è chi la odia.', 'C\'è chi la odia. E chi, senza nebbia, non si sente a casa.', 3.5, 'mc0117v-d'),
      sc('Nebbia: la ami o la odi?', 'E tu? La nebbia, la ami o la odi? Una parola sola.', 3, 'mc0117v-a', 'domanda'),
@@ -287,19 +312,21 @@ V.append(reel(
     [sc('Dietro ogni vetrina accesa c\'è una sveglia.', 'Dietro ogni vetrina accesa c\'è una sveglia.', 3, 'mc0121v-a', 'gancio'),
      sc('Suona quando fuori è ancora notte.', 'Suona quando fuori è ancora notte, e fa freddo.', 3, 'mc0121v-b'),
      sc('Il forno si accende prima della città.', 'Il forno si accende prima della città.', 2.5, 'mc0121v-c'),
-     sc('La saracinesca sale prima del tuo caffè.', 'La saracinesca sale prima del tuo caffè.', 2.5, via={'accese': 1}),
+     sc('La saracinesca sale prima del tuo caffè.', 'La saracinesca sale prima del tuo caffè.', 2.5, via={'accese': N}),
      sc('Si abbassa quando sei già a casa.', 'E si abbassa la sera, quando tu sei già a casa.', 3, 'mc0121v-d'),
-     sc('Ogni giorno. Anche a gennaio.', 'Ogni giorno. Anche a gennaio, anche con la nebbia.', 3, via={'accese': 4, 'da': 1}),
+     sc('Ogni giorno. Anche a gennaio.', 'Ogni giorno. Anche a gennaio, anche con la nebbia.', 3, 'mc0121v-e'),
      sc('A che ora suona la tua sveglia?', 'A che ora suona la tua sveglia? Scrivilo qui sotto.', 3, 'mc0121v-a', 'domanda'),
      sc('E chi si alza prima di te?', 'E scrivi la bottega che si alza prima di te.', 3, 'cta', sotto='Fai il tuo turno.', via={'accese': 5, 'da': 4})],
     [foto('mc0121v-a', 'An old mechanical alarm clock on a wooden nightstand in a dark bedroom before dawn, the clock face softly lit and unreadable, cold blue light from the window, 50mm f/1.8, no people'),
      foto('mc0121v-b', 'Hands buttoning a heavy winter coat by a front door in the dark, a bunch of keys on a hook, warm small lamp, 50mm, no faces'),
      foto('mc0121v-c', 'The warm orange glow of a bakery oven in the dark early morning, hands of a baker shaping dough on a floured wooden table, 35mm, no faces'),
-     foto('mc0121v-d', 'A metal roller shutter half-lowered at night with a strip of warm light underneath, empty wet street, 35mm, no people')],
+     foto('mc0121v-d', 'A metal roller shutter half-lowered at night with a strip of warm light underneath, empty wet street, 35mm, no people'),
+     foto('mc0121v-e', 'A small shop window lit in thick morning fog under a brick arcade, a bicycle leaning outside, 35mm, no people')],
     [video('mc0121v-a', 'Static shot of an alarm clock on a nightstand before dawn, curtains moving slightly'),
      video('mc0121v-b', 'Hands buttoning a coat in the dark by a door, slow'),
      video('mc0121v-c', 'Hands kneading dough by the glow of an oven, slow motion'),
-     video('mc0121v-d', 'A roller shutter slowly closing with warm light underneath, night')],
+     video('mc0121v-d', 'A roller shutter slowly closing with warm light underneath, night'),
+     video('mc0121v-e', 'Fog drifting past a lit shop window and a parked bicycle, static camera')],
     'Dietro ogni vetrina accesa c\'è una sveglia che suona quando fuori è ancora notte.\n'
     'La saracinesca sale prima del tuo caffè e si abbassa quando sei già a casa. Ogni giorno, anche a gennaio.\n\n'
     'A che ora suona la tua sveglia? E qual è la bottega che si alza prima di te? Scrivila nei commenti.',
@@ -317,9 +344,9 @@ V.append(reel(
      sc('Sa come ti chiami.', 'Sa come ti chiami. Sa cosa prendi.', 2.5, 'mc0124v-b'),
      sc('Ti ha visto con lo zaino di scuola.', 'Ti ha visto passare con lo zaino di scuola.', 3, 'mc0124v-c'),
      sc('Poi tornare. Poi coi tuoi figli.', 'Poi ti ha visto tornare. Poi passare coi tuoi figli.', 3.5, 'mc0124v-d'),
-     sc('È ancora lì. Con la luce accesa.', 'È ancora lì. Con la luce accesa.', 2.5, via={'accese': 1}),
+     sc('È ancora lì. Con la luce accesa.', 'È ancora lì. Con la luce accesa.', 2.5, via={'accese': N}),
      sc('Qual è il tuo?', 'Qual è il tuo? Scrivi il suo nome qui sotto.', 3, 'mc0124v-a', 'domanda', sotto='Scrivi il suo nome.'),
-     sc('Glielo diciamo noi.', 'Glielo diciamo noi. Ogni settimana ne accendiamo fino a tre.', 3.5, 'cta', sotto='Fai il tuo turno.', via={'accese': 3, 'da': 1})],
+     sc('Se lo scegliamo, glielo diciamo noi.', 'Ogni settimana ne scegliamo fino a tre. E glielo diciamo noi.', 3.5, 'cta', sotto='Fai il tuo turno.')],
     [foto('mc0124v-a', 'A small child\'s hand holding an adult\'s hand in front of a wooden shop counter, seen from low behind, warm light, jars on the counter blurred, 35mm, no faces'),
      foto('mc0124v-b', 'Hands handing a paper bag across a wooden shop counter, warm light, shelves blurred behind, 50mm f/1.8, no faces'),
      foto('mc0124v-c', 'A child\'s school backpack and a small scarf by the glass door of an old shop in winter light, 35mm, no people'),
@@ -330,7 +357,7 @@ V.append(reel(
      video('mc0124v-d', 'Static shot of a stroller under an arcade, passers-by blurred far away')],
     'C\'è un negozio che ti conosce da quando eri bambino. Sa come ti chiami e cosa prendi.\n'
     'Ti ha visto passare con lo zaino di scuola, poi tornare, poi passare coi tuoi figli. È ancora lì, con la luce accesa.\n\n'
-    'Qual è il tuo? Scrivi il suo nome qui sotto: glielo diciamo noi. Mandalo a chi ci veniva con te.',
+    'Qual è il tuo? Scrivi il suo nome qui sotto: ogni settimana ne scegliamo fino a tre, e glielo diciamo noi. Mandalo a chi ci veniva con te.',
     'Il negozio di Piacenza che ti conosce da quando eri bambino: qual è il tuo? Scrivilo nei commenti. #piacenza',
     'Qual è il negozio che ti conosce da quando eri bambino?',
     'La domanda della sesta scena torna sulla mano del bambino della prima.',
@@ -340,38 +367,42 @@ V.append(reel(
 
 # ── giovedì 28 gennaio: la via che avete acceso ────────────────────────────────────────────────────────
 V.append(reel(
-    '2027-01-28', '18:30', 'La via che avete acceso: il finale di gennaio', 'Il 7 gennaio questa via era buia.',
+    '2027-01-28', '18:30', 'La via che abbiamo acceso insieme: il finale di gennaio', 'Il 7 gennaio questa via era buia.',
     [sc('Il 7 gennaio questa via era buia.', 'Il sette gennaio questa via era buia.', 3, 'gancio', via={'accese': 0, 'spegni': True}),
-     sc('Poi avete cominciato a scrivere.', 'Poi avete cominciato a scrivere dei nomi.', 3, via={'accese': 1}),
-     sc('Una bottega per ogni via.', 'Una bottega per ogni via. Un nome per ogni ricordo.', 3, via={'accese': 3, 'da': 1}),
-     sc('Noi siamo andati a dirglielo.', 'Noi siamo andati a dirglielo, uno per uno.', 3, 'mc0128v-a'),
-     sc('Questa è la via che avete acceso.', 'Questa è la via che avete acceso voi.', 3.5, via={'accese': 6, 'da': 3}),
+     sc('Poi avete cominciato a scrivere.', 'Poi avete cominciato a scrivere dei nomi.', 3, 'mc0128v-c'),
+     sc('Una bottega per ogni via.', 'Una bottega per ogni via. Un nome per ogni ricordo.', 3, 'mc0128v-d'),
+     sc('Siamo andati a dirlo ai titolari.', 'E noi siamo andati a dirlo ai titolari.', 3, 'mc0128v-a'),
+     sc('La via che abbiamo acceso insieme.', 'Questa è la via che abbiamo acceso insieme.', 3.5, via={'accese': N}),
      sc('Gennaio finisce. Il turno no.', 'Gennaio finisce. Il turno no.', 2.5, 'mc0128v-b'),
-     sc('Manca la tua bottega?', 'Manca la tua bottega? Scrivila qui sotto.', 3, 'cta', sotto='Fai il tuo turno.', via={'accese': 6, 'da': 6})],
-    [foto('mc0128v-a', 'A hand knocking gently on the glass door of a small warm-lit shop in the morning, seen from behind, fog outside, 50mm, no faces'),
-     foto('mc0128v-b', 'A winter morning street with brick arcades and many warm-lit shop windows, a few people far away seen from behind, light fog, 35mm, no identifiable faces')],
-    [video('mc0128v-a', 'A hand knocking on a shop glass door, slow, from behind'),
+     sc('Manca la tua bottega?', 'Manca la tua bottega? Scrivila qui sotto.', 3, 'cta', sotto='Fai il tuo turno.')],
+    [foto('mc0128v-c', 'Hands typing on a smartphone at night in a cozy kitchen, the screen glowing but unreadable, a cup of tea beside it, warm lamp, 50mm, no faces'),
+     foto('mc0128v-d', 'A row of different small shop doors under a brick arcade in the morning, each slightly different, warm light, no readable signs, 35mm, no people'),
+     foto('mc0128v-a', 'A hand knocking gently on the glass door of a small warm-lit shop in the morning, seen from behind, fog outside, 50mm, no faces'),
+     foto('mc0128v-b', 'A winter morning street under brick arcades with a few warm-lit shop windows, a few people far away seen from behind, light fog, 35mm, no identifiable faces')],
+    [video('mc0128v-c', 'Thumbs typing slowly on a phone at night, close-up'),
+     video('mc0128v-d', 'Slow pan along a row of shop doors under an arcade in the morning'),
+     video('mc0128v-a', 'A hand knocking on a shop glass door, slow, from behind'),
      video('mc0128v-b', 'Slow pan along an arcade street with lit shop windows in the morning fog')],
-    'Il 7 gennaio questa via era buia. Poi avete cominciato a scrivere dei nomi, e noi siamo andati a dirglielo.\n'
-    'Questa è la via che avete acceso voi: ogni vetrina è una bottega di Piacenza che ha detto sì.\n\n'
+    'Il 7 gennaio questa via era buia. Poi avete cominciato a scrivere dei nomi, e noi siamo andati a dirlo ai titolari.\n'
+    'Questa è la via che abbiamo acceso insieme: ogni vetrina è una bottega di Piacenza che ha detto sì.\n\n'
     'Gennaio finisce, il turno no. Manca la tua bottega? Scrivila qui sotto.',
-    'La via delle botteghe che avete acceso a Piacenza a gennaio. Manca la tua? #piacenza #botteghepiacenza',
+    'La via delle botteghe che abbiamo acceso insieme a Piacenza a gennaio. Manca la tua? #piacenza #botteghepiacenza',
     'Manca la tua bottega? Scrivila qui sotto.',
     'L\'ultima scena è la via accesa che risponde alla via buia della prima, come il reel del 7 gennaio.',
-    'Il finale: la stessa via del lancio, accesa dai nomi',
+    'Il finale: la stessa via del lancio, con le botteghe che hanno detto sì',
     'Chi ha nominato una bottega cerca la sua vetrina e lo manda a chi l\'ha nominata con lui; le botteghe accese lo ripubblicano.',
     pilastro='Stagione e comunità', umore='caldo', bpm=80,
-    da_confermare=['prima di montarlo: nella scena 5 via.accese = le botteghe che hanno detto sì (massimo 6 nel disegno) e via.nomi = i loro nomi col consenso; il 6 di adesso è il disegno di prova',
-                   '«Noi siamo andati a dirglielo» è vero solo se Nicola le ha contattate tutte: se no, la frase diventa «Glielo abbiamo detto»']))
+    da_confermare=['«Siamo andati a dirlo ai titolari» è vero solo se Nicola ha contattato quelli scelti: se no, la frase diventa «L\'abbiamo detto ai titolari»',
+                   'la campagna continua a febbraio? Se no, la scena 6 diventa «Gennaio finisce. Le botteghe restano.» (lo decide Nicola, card della campagna)']))
 
 # ── sabato 30 gennaio: l'album delle botteghe accese ───────────────────────────────────────────────────
 V.append(slide_pezzo(
     '2027-01-30', '11:30', 'carosello', 'Le botteghe accese di gennaio: grazie', 'Grazie, Piacenza',
-    [{'titolo': 'Grazie, Piacenza', 'testo': 'A gennaio avete tenuto accesa la città, un nome alla volta.', 'foto': None, 'via': {'accese': 6}},
+    [{'titolo': 'Grazie, Piacenza', 'testo': 'A gennaio avete tenuto accesa la città, un nome alla volta.', 'foto': None, 'via': {'accese': N}},
      {'titolo': 'Grazie a chi ha scritto un nome', 'testo': 'Una bottega, una via, un ricordo: li abbiamo letti tutti.', 'foto': 'mc0130-a'},
-     {'titolo': 'Grazie a chi ha detto sì', 'testo': 'Ai titolari che ci hanno aperto la porta e hanno acceso la loro vetrina con noi.', 'foto': 'mc0130-b'},
+     {'titolo': 'Grazie a chi ha detto sì', 'testo': ('A chi ci ha aperto la porta per primo, e ha acceso la sua vetrina con noi.' if N <= 1 else 'Ai titolari che ci hanno aperto la porta e hanno acceso la loro vetrina con noi.'), 'foto': 'mc0130-b'},
      {'titolo': 'Grazie a chi alza la saracinesca', 'testo': 'Anche a gennaio, anche con la nebbia, anche quando entra poca gente.', 'foto': 'mc0130-c'},
-     {'titolo': 'E adesso?', 'testo': 'Passa a trovarle. Saluta per nome. È così che si fa il turno.', 'foto': None, 'via': {'accese': 6}},
+     {'titolo': 'E adesso?', 'testo': 'Passa a trovarle. Saluta per nome. È così che si fa il turno.', 'foto': None, 'via': {'accese': N}},
      {'titolo': 'Le luci di Natale si spengono', 'testo': 'Le botteghe restano accese. Salva il post e mandalo a chi ha nominato con te.', 'foto': None}],
     [foto('mc0130-a', 'Hands writing on a smartphone in a cozy kitchen at night, warm lamp, the screen unreadable, a cup of tea, 50mm, no faces', '4:5'),
      foto('mc0130-b', 'An open glass shop door with a small bell, warm light inside, seen from the street in the morning, 35mm, no people', '4:5'),
@@ -382,26 +413,28 @@ V.append(slide_pezzo(
     'Grazie Piacenza: le botteghe che avete acceso a gennaio. Passa a trovarle. #piacenza #botteghepiacenza',
     'Salva il post e mandalo a chi ha nominato con te', 'Stagione e comunità', 'condivisioni',
     da_confermare=['se almeno due botteghe hanno detto sì, questo carosello diventa l\'album: una slide per bottega con le sue foto vere e il suo nome, pubblicato insieme a fino a cinque botteghe (collaboratori del post); i nomi solo con il consenso scritto',
-                   'la slide 1 e la 5 si rimontano col numero vero di vetrine accese (via.accese) e i nomi (via.nomi)']))
+                   'con più di una bottega accesa, la slide 3 dice «Ai titolari che ci hanno aperto la porta e hanno acceso la loro vetrina con noi.»']))
 
 # ── domenica 31 gennaio: gennaio è finito ──────────────────────────────────────────────────────────────
 V.append(reel(
     '2027-01-31', '11:30', 'Gennaio è finito. Le vetrine no.', 'Gennaio è finito.',
     [sc('Gennaio è finito.', 'Gennaio è finito.', 2, 'mc0131v-a', 'gancio'),
      sc('Le luci di Natale sono in cantina.', 'Le luci di Natale sono in cantina da tre settimane.', 3, 'mc0131v-b'),
-     sc('Le vetrine invece sono ancora lì.', 'Le vetrine invece sono ancora lì. Accese.', 3, via={'accese': 4}),
-     sc('Domattina, alle sei e mezza…', 'Domattina, alle sei e mezza, ne vedrai accendere una.', 3.5, via={'accese': 5, 'da': 4}),
+     sc('Le vetrine invece sono ancora lì.', 'Le vetrine invece sono ancora lì. Accese.', 3, via={'accese': N}),
+     sc('Domattina, alle sei e mezza…', 'Domattina, alle sei e mezza, ne vedrai accendere una.', 3.5, 'mc0131v-e'),
      sc('Entra. Saluta per nome.', 'Entra. Saluta per nome. È così che si fa il turno.', 3, 'mc0131v-c'),
      sc('La spesa che tiene viva la città.', 'La spesa che tiene viva la città.', 2.5, 'mc0131v-d'),
      sc('Stanotte non si spegne niente.', 'Stanotte non si spegne niente. Ci vediamo domattina.', 3.5, 'cta', sotto='Fai il tuo turno.', via={'accese': 6, 'da': 5})],
     [foto('mc0131v-a', 'Early morning in an old Emilian town, fog slowly lifting over a brick arcade, warm shop windows glowing, 35mm, no people'),
      foto('mc0131v-b', 'Cardboard boxes with coiled Christmas string lights stored on a shelf in a cellar, a single warm bulb, 50mm, no people'),
      foto('mc0131v-c', 'A hand pushing open the glass door of a small warm-lit shop, a little bell above the door, seen from behind, 35mm, no faces'),
-     foto('mc0131v-d', 'A paper bag with fresh bread and vegetables in the front basket of a bicycle parked under an arcade in soft morning light, 35mm, no people')],
+     foto('mc0131v-d', 'A paper bag with fresh bread and vegetables in the front basket of a bicycle parked under an arcade in soft morning light, 35mm, no people'),
+     foto('mc0131v-e', 'A single small shop window lighting up at dawn under a brick arcade, blue hour, light fog, the street still empty, 35mm, no people')],
     [video('mc0131v-a', 'Fog slowly lifting over an arcade street at dawn, static camera'),
      video('mc0131v-b', 'Slow push-in on boxes of Christmas lights in a cellar'),
      video('mc0131v-c', 'A hand pushing a shop door open, bell moving, from behind'),
-     video('mc0131v-d', 'A bicycle basket with a paper bag, light shifting slowly, static')],
+     video('mc0131v-d', 'A bicycle basket with a paper bag, light shifting slowly, static'),
+     video('mc0131v-e', 'A shop window slowly lighting up at dawn under an arcade, static camera')],
     'Gennaio è finito. Le luci di Natale sono in cantina da tre settimane, le vetrine invece sono ancora lì, accese.\n'
     'Domattina, alle sei e mezza, ne vedrai accendere una. Entra e saluta per nome: è così che si fa il turno.\n\n'
     'Le botteghe di Piacenza le trovi anche su MyCity: ritiro gratis in bottega, oppure consegna a casa da 3 €.',
@@ -423,6 +456,9 @@ for v in V:
     if 'video_ai' in v:
         v['video_ai'] = [x for x in v['video_ai'] if x['id'] in usate]
     v['etichetta_ai'] = bool(v['foto_ai']) or any(s.get('voce') for s in v.get('scene', []))
+    vie = [x['via'] for x in v.get('scene', []) + v.get('slide', []) if x.get('via')]
+    if any(w.get('accese', 0) > 0 and not w.get('esempio') for w in vie) and CONTA not in v['da_confermare']:
+        v['da_confermare'].append(CONTA)
 
 with open(OUT, 'w', encoding='utf-8') as f:
     json.dump(V, f, ensure_ascii=False, indent=1)

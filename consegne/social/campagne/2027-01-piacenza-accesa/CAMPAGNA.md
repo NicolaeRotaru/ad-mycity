@@ -1,5 +1,5 @@
 ---
-data: 2026-12-03 23:00
+data: 2026-12-03 23:50
 tipo: campagna
 marchi: [mycity, sdg]
 periodo: 2027-01-02 → 2027-01-31
@@ -18,7 +18,7 @@ Il 6 gennaio finisce il Natale in città. Il 7 chiediamo a chi ci segue una cosa
 Ogni settimana ne scegliamo fino a tre. Se il titolare dice sì, gli regaliamo un video fatto per lui e lo pubblichiamo insieme.
 La sua vetrina si accende anche in una via disegnata che ogni mercoledì mostra quante botteghe hanno detto sì.
 Per SDG la campagna si chiama «Il piano di gennaio». È per i titolari: quattro settimane, un compito da cinque minuti al giorno per farsi trovare meglio sul telefono.
-In numeri: 30 giorni, 240 pezzi in tutto, cioè 120 per marchio. Ogni giorno escono un pezzo nel feed e tre storie. Ci sono 18 reel principali con la voce, 9 per marchio.
+In numeri: 30 giorni, 240 pezzi in tutto, cioè 120 per marchio. Ogni giorno escono un pezzo nel feed e tre storie. I reel con la voce sono 24: 15 di MyCity e 9 di SDG.
 
 ## Cosa cambia per te
 Gennaio smette di essere un buco: ogni giorno ha il suo pezzo, già scritto e già controllato da un programma.
@@ -31,12 +31,14 @@ La tua fatica: fino a tre botteghe a settimana da contattare, venti minuti al gi
 - **Firmare la spesa per le foto e le clip** (vast.ai). La stima: al massimo 10 $, calcolata sul costo delle settimane 3 e 4. È una card in «Da approvare». Le voci invece sono già fatte, gratis.
 - **Chiedere a Pane Quotidiano** se il 9 gennaio possiamo accendere la sua vetrina per prima, col nome. Il messaggio è pronto più sotto. Se non risponde, esce un pezzo di riserva sul mestiere del fornaio, senza nomi.
 - **Far guardare le regole a un esperto** prima del 7 gennaio: la campagna non dà premi a chi partecipa, quindi non dovrebbe contare come concorso. Lo dico io: conferma un esperto.
+- **Dirmi se la campagna continua a febbraio.** Per ora i pezzi di fine gennaio non lo promettono: il finale dice «Gennaio finisce. Le botteghe restano.»
 
 ## Cosa non ho verificato
 - **Le date esterne.** Lo spegnimento delle luci il 6 gennaio viene dal programma del Comune (21/11/2026-6/1/2027): da confermare. I saldi del 5 gennaio hanno una fonte sola.
 - **Quanta gente scriverà.** I profili partono quasi da zero: la campagna può prendere pochi nomi. Per questo c'è un piano B con una data precisa (più sotto).
 - **Le foto e le voci.** Le foto non sono ancora fatte, perché costano: nei video della galleria al loro posto ci sono disegni. Le voci le ha lette gratis Kokoro, un modello con licenza libera, ma non le ho ascoltate: da qui non sento l'audio.
 - **La regola sui concorsi.** È una mia lettura, non un parere legale.
+- **Il collaudo.** Un controllore indipendente ha trovato 8 errori gravi e 21 minori. Li ho corretti tutti nei calendari. Il suo secondo controllo è scritto nel referto del collaudo.
 
 ---
 
@@ -65,7 +67,8 @@ La campagna dà alle persone un modo semplice per dirlo, e porta il messaggio al
 
 ## Come funziona, passo per passo
 1. Chi ci segue scrive nei commenti il nome di una bottega, oppure risponde alla domanda nelle storie della sera. Basta la via, mai l'indirizzo di casa.
-2. Il lunedì leggiamo i nomi e scegliamo le botteghe della settimana. Contano i nomi che tornano più volte, ma anche la varietà dei mestieri e dei quartieri.
+2. Leggiamo i nomi e scegliamo fino a tre botteghe a settimana. Contano i nomi che tornano più volte, ma anche la varietà dei mestieri e dei quartieri.
+   La scelta si fa almeno tre giorni prima dell'uscita: il venerdì per il martedì, il mercoledì per il sabato. Se il titolare non risponde entro due giorni, esce la riserva e il contatore resta com'era.
 3. Tu le contatti, a voce o su WhatsApp.
 4. Se il titolare dice sì, scatti quattro o sei foto della bottega. Noi facciamo il suo video e lo pubblichiamo insieme a lui, con l'invito «collabora» di Instagram.
 5. La sua vetrina si accende nella via disegnata, col suo nome sulla tenda, solo se ci dà il permesso scritto.
@@ -78,23 +81,23 @@ La campagna dà alle persone un modo semplice per dirlo, e porta il messaggio al
 |---|---|---|
 | 2-6 gennaio | Le ultime sere delle luci | Conto alla rovescia nelle storie. Il 4: «Guardale bene: mercoledì si spengono». Nel feed escono anche saldi e Befana. |
 | 7-13 gennaio | Il lancio | Il 7 esce il reel manifesto: la via si spegne e si riaccende. L'8 le regole, il 9 la prima vetrina (Pane Quotidiano), il 10 il gioco della via, il 13 la prima via del mercoledì. |
-| 14-27 gennaio | La via si accende | Una bottega accesa il lunedì, una il venerdì, se hanno detto sì. In mezzo, quattro reel che chiedono un nome in modi diversi. |
-| 28-31 gennaio | Il finale | Il 28 «Questa è la via che avete acceso», il 30 l'album delle botteghe pubblicato insieme a loro, il 31 «Gennaio è finito. Le vetrine no.» |
+| 12-26 gennaio | La via si accende | Una bottega accesa il martedì, una il sabato, se hanno detto sì. In mezzo, quattro reel che chiedono un nome in modi diversi. |
+| 28-31 gennaio | Il finale | Il 28 «La via che abbiamo acceso insieme», il 30 l'album delle botteghe pubblicato insieme a loro, il 31 «Gennaio è finito. Le vetrine no.» |
 
 ## I reel principali di MyCity
-Sono nove, tutti con la voce. Li ho scritti io; gli altri pezzi del feed e le storie li ha scritti il senior dei contenuti.
+Sono dieci, tutti con la voce. Li ho scritti io; gli altri pezzi del feed e le storie li ha scritti il senior dei contenuti.
 
 | Giorno | Il gancio | A cosa serve |
 |---|---|---|
 | lun 4 | Guardale bene. Mercoledì si spengono. | La nostalgia di fine feste, e una domanda lasciata aperta fino a giovedì. |
-| gio 7 | Stanotte hanno spento le luci di Natale. | Il lancio. La via si spegne, poi si accendono le vetrine una alla volta. |
+| gio 7 | Stanotte hanno spento le luci di Natale. | Il lancio. La via si spegne e resta buia: «Ogni settimana, in questa via, ne accendiamo fino a tre». |
 | sab 9 | La prima vetrina la accendiamo noi. | Pane Quotidiano, con le pagine vere del sito. Se non dice sì, esce la riserva sul fornaio. |
 | dom 10 | Dimmi la via dove passi ogni mattina. | Il gioco dei commenti: tu scrivi la via, gli altri rispondono con la bottega. |
-| gio 14 | Immagina: un cliente scrive il tuo nome. | Parla insieme al cliente e al titolare. Al titolare dice: scrivici ENTRO. |
+| gio 14 | Una bottega chiude. Te ne accorgi dopo. | Solo per i cittadini, senza la via: la saracinesca che non si alza più, e il nome da scrivere finché c'è. |
 | dom 17 | A gennaio Piacenza si riconosce dalla nebbia. | La domanda che divide («la ami o la odi?») e la vetrina vista da lontano. |
 | gio 21 | Dietro ogni vetrina accesa c'è una sveglia. | La giornata di chi alza la saracinesca. Chi ha una bottega si riconosce. |
 | dom 24 | C'è un negozio che ti conosce da bambino. | Una vita in sette scene. Si manda a chi c'era, e il nome nei commenti è già una segnalazione. |
-| gio 28 | Il 7 gennaio questa via era buia. | Il finale: la stessa via del lancio, accesa dai nomi veri. |
+| gio 28 | Il 7 gennaio questa via era buia. | Il finale: la stessa via del lancio, con le botteghe vere che hanno detto sì. |
 | dom 31 | Gennaio è finito. | La chiusura che torna alla prima frase del 7. |
 
 Le altre voci del feed di MyCity:
@@ -106,8 +109,11 @@ Le altre voci del feed di MyCity:
 ## La via disegnata: il contatore onesto
 Nei reel e nei post compare sempre la stessa via di notte: un portico con sei archi e una vetrina in fondo a ogni arco. Ogni bottega che dice sì accende una vetrina.
 L'ho aggiunta io al motore che monta i video: il 7 gennaio si vede il filo delle luci di Natale che si spegne, poi le vetrine che si accendono una alla volta.
-**La regola d'onestà:** il numero di vetrine accese è sempre il numero vero di botteghe che hanno detto sì. Nei calendari ho messo un numero di prova: 2, 4 e 6 nei tre mercoledì, 6 nel finale.
-Ognuno di quei pezzi ha una nota da confermare: si rimonta il mercoledì mattina con il numero vero e i nomi, prima di uscire. Se il 13 gennaio le botteghe accese sono una, la via ne mostra una.
+**La regola d'onestà:** ogni vetrina accesa è una bottega vera che ha detto sì. Prima del 9 gennaio la via è buia. Dal 9 ne è accesa una, Pane Quotidiano, se ci dà il permesso.
+Nei calendari il numero di prova è 1, cioè la sola Pane Quotidiano. Ogni pezzo con una vetrina accesa ha una nota da confermare: si rimonta il mercoledì mattina col numero vero e i nomi, prima di uscire.
+Se nessuna bottega ha detto sì, il post della via non esce e al suo posto esce un pezzo «Mestieri accesi». Le scene d'atmosfera usano le foto, non il disegno.
+Due casi a parte. Nel carosello delle regole (8 gennaio) il disegno porta la scritta «ESEMPIO». Dalla settima bottega in poi, l'ultima tenda dice «+N».
+Il controllo dei calendari diventa rosso se un pezzo accende una vetrina senza quella nota.
 
 ## Il regalo per una bottega accesa
 - Un reel di 20 secondi fatto con le foto della sua bottega, pubblicato insieme sul suo profilo e sul nostro.
@@ -131,15 +137,16 @@ Per chi ha un'attività, gennaio è il mese col tempo libero. Il piano usa quel 
 
 | Settimana | Tema | Il reel principale |
 |---|---|---|
-| sab 2 | L'annuncio | «A gennaio hai più tempo»: il piano comincia lunedì. |
+| sab 2 | L'annuncio | «Gennaio è più calmo? Usalo»: il piano comincia lunedì. |
 | 4-10 | La scheda Google | gio 7: «Sulla tua scheda è ancora dicembre?» (l'orario delle feste rimasto lì). dom 10: «Frasi che un titolare dice a gennaio». |
 | 11-17 | Le foto | gio 14: «I tuoi clienti parlano di te: chi ti cerca, cosa trova?». dom 17: «Di che anno è la tua foto?» |
 | 18-24 | Le recensioni | gio 21: «Le recensioni di Natale si chiedono adesso». dom 24: «Una recensione da una stella. Cosa rispondi?» |
-| 25-31 | Il profilo e il sito | gio 28: «Febbraio arriva lunedì: il piano l'hai fatto?». dom 31: «Quattro domande: la tua attività è a posto?» |
+| 25-31 | Il profilo e il sito | gio 28: «San Valentino cade di domenica: la tua scheda cosa dice?». dom 31: «Quattro domande: la tua attività è a posto?» |
 
-Ogni lunedì esce un carosello «Settimana N di 4» da salvare. Ogni mattina nelle storie c'è «Il compito di oggi: 5 minuti».
+Ogni lunedì esce un carosello «Settimana N di 4» da salvare. Ogni mattina nelle storie c'è «Compito di oggi, 5 minuti», in una frase di 15 parole al massimo.
 Ogni pezzo porta a una sola azione: scrivere DIAGNOSI in privato. La diagnosi è gratis.
-SDG parla della campagna di MyCity come di un fatto della città, senza nomi, e solo dall'8 gennaio.
+SDG parla della campagna di MyCity come di un fatto della città, senza nomi, e solo dall'8 gennaio: «Sui social di MyCity si nominano le botteghe della propria via».
+Sulle recensioni SDG dà un consiglio solo: chiederle a voce a ogni cliente, non solo a chi è contento, come vuole la regola di Google.
 
 ## Come misuriamo, e quando cambiamo strada
 Ogni mercoledì mattina guardo cinque numeri e te li scrivo in una riga:
@@ -163,7 +170,7 @@ I follower non sono un obiettivo: contano i nomi, i sì e i messaggi.
 | Qualcuno scrive un nome per prendere in giro un negozio | I nomi si leggono prima di scegliere. Nessun nome esce senza il sì scritto del titolare. |
 | Qualcuno scrive il suo indirizzo di casa | Si nasconde il commento. Chiediamo sempre e solo la via di passaggio. |
 | Sembra un concorso | Nessun premio a chi partecipa, scritto nel carosello delle regole. Un esperto lo controlla prima del 7. |
-| La via mostra più botteghe di quelle vere | Ogni pezzo con la via ha la nota «rimontare col numero vero». È nel controllo del mercoledì. |
+| La via mostra più botteghe di quelle vere | Ogni pezzo con una vetrina accesa ha la nota «rimontare col numero vero», e il controllo dei calendari si ferma se manca. |
 
 ## Privacy e regole
 - Citiamo un cittadino solo se ci dà il permesso, e mai con nome e cognome senza un sì scritto.
@@ -189,11 +196,11 @@ Partono solo col tuo via: scrivere a persone vere è una tua firma.
 **Nei gruppi Facebook.**
 
 > Le luci di Natale a Piacenza si sono spente, ma in ogni via c'è una bottega che alza la saracinesca anche a gennaio. Qual è quella della vostra via?
-> Le stiamo raccogliendo sulla pagina di MyCity: ogni settimana ne ringraziamo fino a tre con un video fatto per loro. Non è un concorso, è un grazie.
+> Le stiamo raccogliendo sulla pagina di MyCity: ogni settimana ne scegliamo fino a tre e, se dicono sì, le ringraziamo con un video fatto per loro. Non è un concorso, è un grazie.
 
 **Risposta a un commento con un nome.**
 
-> Grazie! L'abbiamo segnata. Se la bottega dice sì, la sua vetrina si accende nella nostra via 🌟
+> Grazie! Ogni settimana ne scegliamo fino a tre: se la scegliamo e dice sì, la sua vetrina si accende nella nostra via.
 
 **Risposta a un messaggio ENTRO.**
 
@@ -204,7 +211,7 @@ Partono solo col tuo via: scrivere a persone vere è una tua firma.
 |---|---|---|
 | prima del 2 gennaio | Via alla campagna, firma della spesa, messaggio a Pane Quotidiano | 15 minuti |
 | ogni giorno | Rispondere a commenti e messaggi, con le risposte pronte | 20 minuti |
-| ogni lunedì | Scegliere con me fino a tre botteghe fra i nomi scritti | 10 minuti |
+| ogni mercoledì e venerdì | Scegliere con me le botteghe delle uscite successive (fino a tre a settimana) | 10 minuti |
 | durante la settimana | Contattare le botteghe scelte e scattare quattro foto da chi dice sì | 20 minuti a bottega |
 | ogni mercoledì mattina | Confermare il numero e i nomi della via: il post si rimonta | 5 minuti |
 
@@ -224,6 +231,7 @@ Partono solo col tuo via: scrivere a persone vere è una tua firma.
 - `mycity/gennaio-riserve.json`: la riserva `mc-2027-01-09-feed` («Mestieri accesi: il fornaio delle 6»), se Pane Quotidiano non dà il consenso.
 - `mycity/gennaio-parte-ad.json`, `sdg/gennaio-parte-ad.json`: i pezzi dell'AD (15 di MyCity, 9 di SDG).
 - `mycity/gennaio-parte-content.json`, `sdg/gennaio-parte-content.json`: i pezzi del senior `content-social` (105 e 111 voci).
+- `consegne/social/collaudo-gennaio-2027.md`: il referto del collaudo indipendente, con le correzioni.
 - `campagne/2027-01-piacenza-accesa/`: questo documento, `PIANO-PEZZI.md`, e i generatori `pezzi-ad-mycity.py`, `pezzi-ad-sdg.py`, `pezzi-content-mycity.py`, `pezzi-content-sdg/build.py`.
 
 **Rifare un calendario dopo una modifica**
@@ -239,15 +247,16 @@ cd creativi/studio-social && node controlla-calendario.mjs ../../consegne/social
 Per SDG usa gli stessi comandi con `sdg` e `--campagna sdg-2027-01`. `unisci-calendario.mjs` si ferma se due parti hanno lo stesso id.
 
 **Il disegno della via** (`creativi/studio-social/illustrazioni-mycity.js`, `SCENE.viaAccesa`)
-- In una scena, slide o storia: `"via": {"accese": 0-6, "da": n, "spegni": true|false, "nomi": ["…"]}` e `"foto": null`.
+- In una scena, slide o storia: `"via": {"accese": n, "da": n, "spegni": true|false, "nomi": ["…"], "esempio": true|false}` e `"foto": null`.
+- Il disegno ha sei vetrine: da `accese` 7 in su, l'ultima tenda scrive «+N». `esempio` mette la scritta «ESEMPIO» sopra il portico.
 - `da` sono le vetrine già accese all'inizio della scena. `spegni` fa spegnere il filo delle luci di Natale. `nomi` vanno sulle tende, nell'ordine di accensione (centro, poi lati).
 - Il motore (`motore.js`) lo usa solo se il campo `via` c'è. I calendari di dicembre non cambiano.
 - Nelle slide e nei post l'inquadratura si centra sul portico. Nell'ultima scena dei reel, quella con la firma di MyCity, il disegno non c'è.
-- Il controllo `controlla-calendario.mjs` vuole `accese` intero da 0 a 6 e niente foto insieme al disegno.
+- Il controllo `controlla-calendario.mjs` vuole `accese` intero e niente foto insieme al disegno. Da `accese` > 0, se non c'è `esempio`, vuole in `da_confermare` una nota che citi `via.accese` (regola aggiunta dopo il collaudo del 3/12; la prova: togliere la nota a `mc-2027-01-10-feed` lo fa diventare rosso).
 
 **Il rimontaggio del mercoledì**
-1. In `pezzi-ad-mycity.py`, nel blocco dei post della via, cambia `accese` col numero vero e aggiungi `nomi`.
-2. Rilancia il generatore e l'unione.
+1. In cima a `pezzi-ad-mycity.py` e `pezzi-content-mycity.py` cambia `N` col numero vero (i testi del 13, 20 e 27 cambiano da soli fra «una» e «più»); nei pezzi della via aggiungi `nomi`.
+2. Rilancia i due generatori e l'unione.
 3. Rimonta solo quel pezzo con `node rendi.mjs --calendario … --id mc-2027-01-13-feed`.
 Lo stesso vale per il finale (`mc-2027-01-28-feed`, scena 5) e per l'album (`mc-2027-01-30-feed`, slide 1 e 5).
 

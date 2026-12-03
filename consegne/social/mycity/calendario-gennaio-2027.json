@@ -141,7 +141,9 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": true,
-  "da_confermare": [],
+  "da_confermare": [
+   "Data vera dello spegnimento delle luminarie a Piacenza (Comune): se è dopo il 7 gennaio, riscrivere le frasi sullo spegnimento"
+  ],
   "stato": "da_approvare"
  },
  {
@@ -342,7 +344,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "Data dei saldi in Emilia-Romagna da confermare (5 gennaio trovato in una fonte sola)"
+   "Data dei saldi in Emilia-Romagna da confermare (5 gennaio trovato in una fonte sola)",
+   "Data vera dello spegnimento delle luminarie a Piacenza (Comune): se è dopo il 7 gennaio, riscrivere le frasi sullo spegnimento"
   ],
   "stato": "da_approvare"
  },
@@ -544,18 +547,15 @@
     "voce": "Ma qualcosa, in ogni via, resta acceso anche a gennaio.",
     "testo": "Ma qualcosa resta acceso.",
     "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "via": {
-     "accese": 2
-    }
+    "foto": "mc0104v-c",
+    "stile": "frase"
    },
    {
     "durata": 2.5,
     "voce": "Indovina cosa. Scrivilo qui sotto.",
     "testo": "Indovina cosa.",
     "sotto": null,
-    "foto": "mc0104v-c",
+    "foto": "mc0104v-d",
     "stile": "domanda"
    },
    {
@@ -582,6 +582,11 @@
     "id": "mc0104v-c",
     "formato": "9:16",
     "prompt": "A single warm-lit small shop window glowing in the fog under a brick arcade at night, seen from across the empty street, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0104v-d",
+    "formato": "9:16",
+    "prompt": "Warm light spilling from a small shop doorway onto wet cobblestones at night under a brick arcade, fog, seen from the street, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "video_ai": [
@@ -596,6 +601,10 @@
    {
     "id": "mc0104v-c",
     "prompt": "Fog slowly drifting past a lit shop window under an arcade at night, static camera, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0104v-d",
+    "prompt": "Fog drifting through the warm light of a shop doorway at night, static camera, 5 seconds, photorealistic, no text, no faces"
    }
   ],
   "musica": {
@@ -957,7 +966,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "Befana in centro il 6 gennaio 2027 da confermare prima di pubblicare"
+   "Befana in centro il 6 gennaio 2027 da confermare prima di pubblicare",
+   "Data vera dello spegnimento delle luminarie a Piacenza (Comune): se è dopo il 7 gennaio, riscrivere le frasi sullo spegnimento"
   ],
   "stato": "da_approvare"
  },
@@ -1119,7 +1129,7 @@
   "campagna": "piacenza-resta-accesa",
   "formato_virale": "Il manifesto: la via che si spegne e si riaccende, e la domanda a cui si risponde con un nome",
   "perche_virale": "Chiede una cosa sola e facile: un nome. Fa sentire chi commenta dalla parte della sua città, e chi viene nominato lo riceve dal suo cliente: è il messaggio che il titolare ripubblica.",
-  "loop": "La settima scena è la stessa via della prima, tutta accesa; poi la firma e si ricomincia dalla via spenta.",
+  "loop": "La settima scena è la stessa via della prima, ancora buia: le vetrine le accenderanno le botteghe che diranno sì. Poi la firma, e si ricomincia dalla via spenta.",
   "commento": "Scrivi il nome della bottega che tiene accesa la tua via.",
   "pilastro": "Piacenza che ami",
   "obiettivo": "commenti",
@@ -1148,26 +1158,19 @@
    },
    {
     "durata": 3.5,
-    "voce": "Ma alle sei e mezza, in fondo alla via, si accende una luce.",
-    "testo": "Ma alle sei e mezza si accende una luce.",
+    "voce": "Ma alle sei e mezza del mattino, in fondo alla via, si accende una luce.",
+    "testo": "Ma alle sei e mezza del mattino si accende una luce.",
     "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "via": {
-     "accese": 1
-    }
+    "foto": "mc0107v-d",
+    "stile": "frase"
    },
    {
     "durata": 2.5,
     "voce": "Poi un'altra. E un'altra ancora.",
     "testo": "Poi un'altra.",
     "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "via": {
-     "accese": 3,
-     "da": 1
-    }
+    "foto": "mc0107v-e",
+    "stile": "frase"
    },
    {
     "durata": 3.5,
@@ -1187,14 +1190,13 @@
    },
    {
     "durata": 3,
-    "voce": "Ogni settimana ne accendiamo fino a tre.",
+    "voce": "Ogni settimana, in questa via, ne accendiamo fino a tre.",
     "testo": "Ogni settimana ne accendiamo fino a tre.",
-    "sotto": null,
+    "sotto": "La via è ancora buia. Per poco.",
     "foto": null,
     "stile": "frase",
     "via": {
-     "accese": 6,
-     "da": 3
+     "accese": 0
     }
    },
    {
@@ -1221,6 +1223,16 @@
     "id": "mc0107v-c",
     "formato": "9:16",
     "prompt": "A person in a winter coat seen from behind looking into a warm-lit small shop window under a brick arcade at night, fog, 50mm f/1.8, no identifiable faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0107v-d",
+    "formato": "9:16",
+    "prompt": "A single small shop window lighting up at dawn at the far end of an empty brick arcade, blue hour, light fog, the rest of the street still dark, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0107v-e",
+    "formato": "9:16",
+    "prompt": "Two or three small shop windows lit along a brick arcade at dawn, light fog, the other windows still dark, wet cobblestones, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "video_ai": [
@@ -1235,6 +1247,14 @@
    {
     "id": "mc0107v-c",
     "prompt": "Static shot from behind of a person looking into a lit shop window, fog moving slowly, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0107v-d",
+    "prompt": "A shop window at the end of a dark arcade slowly lighting up at dawn, static camera, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0107v-e",
+    "prompt": "Shop windows along an arcade lighting up one after the other at dawn, static camera, 5 seconds, photorealistic, no text, no faces"
    }
   ],
   "musica": {
@@ -1256,6 +1276,7 @@
   "da_confermare": [
    "data dello spegnimento delle luci: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "il tetto «fino a tre a settimana» va bene a Nicola, che contatta i titolari",
+   "la scena 7 mostra la via con 0 vetrine accese: il 7 gennaio nessuna bottega ha ancora detto sì (anche se Pane Quotidiano ha già detto sì, la sua vetrina si accende sabato 9)",
    "voce narrante creata con l'AI: etichetta AI accesa"
   ],
   "stato": "da_approvare"
@@ -1306,9 +1327,9 @@
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "visite al sito",
   "titolo": "Storia 08:00: Come si accende una bottega",
-  "gancio": "Come si accende una bottega? Oggi nel feed, in cinque slide.",
+  "gancio": "Come si accende una bottega? Oggi nel feed, in sette slide.",
   "storia": {
-   "testo": "Come si accende una bottega? Oggi nel feed, in cinque slide.",
+   "testo": "Come si accende una bottega? Oggi nel feed, in sette slide.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -1403,7 +1424,8 @@
     "testo": "Ogni settimana scegliamo fino a tre botteghe fra quelle che ci avete scritto.",
     "foto": null,
     "via": {
-     "accese": 1
+     "accese": 1,
+     "esempio": true
     }
    },
    {
@@ -1421,7 +1443,8 @@
     "testo": "Nella nostra via disegnata. Ogni mercoledì vedi quante botteghe si sono accese.",
     "foto": null,
     "via": {
-     "accese": 3
+     "accese": 3,
+     "esempio": true
     }
    },
    {
@@ -1671,7 +1694,8 @@
    "se il titolare non dice sì entro il 7/1, esce la riserva «Mestieri accesi: il fornaio» (gennaio-riserve.json)",
    "meglio 4-6 foto vere della bottega scattate da Nicola: sostituiscono le foto AI senza toccare i testi",
    "consegna «da 3 €»: 3 € per una bottega con almeno 10 € di spesa; più botteghe o spese più piccole costano 1 € in più ciascuna (registro dei fatti, consegna.promessa)",
-   "voce narrante creata con l'AI: etichetta AI accesa"
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -1814,8 +1838,8 @@
    },
    {
     "durata": 2.5,
-    "voce": "Qualcuno ti dirà che bottega ci trovi.",
-    "testo": "Ti diciamo che bottega ci trovi.",
+    "voce": "Gli altri ti dicono che bottega ci trovi.",
+    "testo": "Gli altri ti dicono che bottega ci trovi.",
     "sotto": null,
     "foto": "mc0110v-b",
     "stile": "frase"
@@ -1828,7 +1852,8 @@
     "foto": null,
     "stile": "frase",
     "via": {
-     "accese": 1
+     "accese": 1,
+     "da": 1
     }
    },
    {
@@ -1836,12 +1861,8 @@
     "voce": "Tu scrivi la via nei commenti.",
     "testo": "Tu scrivi la via nei commenti.",
     "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "via": {
-     "accese": 2,
-     "da": 1
-    }
+    "foto": "mc0110v-d",
+    "stile": "frase"
    },
    {
     "durata": 3.5,
@@ -1851,8 +1872,7 @@
     "foto": null,
     "stile": "frase",
     "via": {
-     "accese": 4,
-     "da": 2
+     "accese": 1
     }
    },
    {
@@ -1868,12 +1888,8 @@
     "voce": "Le leggiamo tutte, e ogni settimana ne accendiamo fino a tre.",
     "testo": "Le leggiamo tutte.",
     "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "via": {
-     "accese": 5,
-     "da": 4
-    }
+    "foto": "mc0110v-e",
+    "stile": "frase"
    },
    {
     "durata": 3,
@@ -1899,6 +1915,16 @@
     "id": "mc0110v-c",
     "formato": "9:16",
     "prompt": "Close-up of a small café counter early in the morning, two espresso cups and a sugar bowl, warm light, blurred shelves behind, hands of a barista only, 50mm f/1.8, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0110v-d",
+    "formato": "9:16",
+    "prompt": "Hands typing on a smartphone under a brick arcade in the morning, screen glowing but unreadable, winter gloves on the other hand, 50mm f/1.8, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0110v-e",
+    "formato": "9:16",
+    "prompt": "A smartphone on a café table showing a long blurred list of comments, unreadable, espresso cup beside it, warm morning light, 50mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "video_ai": [
@@ -1913,6 +1939,14 @@
    {
     "id": "mc0110v-c",
     "prompt": "Hands placing an espresso cup on a café counter, steam rising, close-up, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0110v-d",
+    "prompt": "Thumbs typing slowly on a phone under an arcade, close-up, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0110v-e",
+    "prompt": "A phone screen slowly scrolling a blurred list next to an espresso cup, static, 5 seconds, photorealistic, no text, no faces"
    }
   ],
   "musica": {
@@ -1933,7 +1967,8 @@
   "etichetta_ai": true,
   "da_confermare": [
    "nei commenti si chiede solo la via di passaggio, mai l'indirizzo di casa: se qualcuno scrive un indirizzo completo, si nasconde il commento",
-   "voce narrante creata con l'AI: etichetta AI accesa"
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -2058,7 +2093,7 @@
    "adesivo": "quiz",
    "adesivo_testo": "Quanto costa portare a casa la spesa di una bottega?",
    "opzioni": [
-    "3 € per tutto il carrello",
+    "Da 3 €",
     "Dipende dal peso",
     "Gratis sempre"
    ],
@@ -2073,7 +2108,10 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": true,
-  "da_confermare": [],
+  "da_confermare": [
+   "Risposta giusta del quiz: «Da 3 €»",
+   "consegna «da 3 €»: 3 € per una bottega con almeno 10 € di spesa; ogni bottega in più, o sotto i 10 €, costa 1 € in più (registro dei fatti, consegna.promessa)"
+  ],
   "stato": "da_approvare"
  },
  {
@@ -2101,8 +2139,8 @@
    },
    {
     "durata": 4,
-    "testo": "Scegli dalle botteghe di Piacenza.",
-    "sotto": "pane, miele e non solo",
+    "testo": "Scegli la tua bottega di Piacenza.",
+    "sotto": "e riempi il carrello",
     "foto": "mc0111-b",
     "stile": "frase"
    },
@@ -2122,8 +2160,8 @@
    },
    {
     "durata": 3.5,
-    "testo": "3 € per tutto il carrello.",
-    "sotto": "+1 € per ogni negozio in più",
+    "testo": "Consegna a casa da 3 €.",
+    "sotto": "+1 € per ogni bottega in più o sotto i 10 €",
     "foto": "mc0111-d",
     "stile": "numero"
    },
@@ -2180,8 +2218,8 @@
    "umore": "energico",
    "bpm": 108
   },
-  "didascalia": "MyCity, per chi arriva adesso.\n\nScegli dalle botteghe di Piacenza, scegli la fascia oraria che ti va e ricevi a casa, fino a 5 km dal negozio. Consegna: 3 € per tutto il carrello, +1 € per ogni negozio in più. Il ritiro in bottega è gratis. Si paga in contanti alla consegna.\n\nIl link è nel primo commento.",
-  "testo_tiktok": "Spesa a domicilio a Piacenza: botteghe Piacenza su MyCity, consegna 3 € per tutto il carrello, ritiro gratis. Link nel commento.",
+  "didascalia": "MyCity, per chi arriva adesso.\n\nScegli la tua bottega di Piacenza, scegli la fascia oraria che ti va e ricevi a casa, fino a 5 km dal negozio. Consegna a casa da 3 €: +1 € per ogni bottega in più o sotto i 10 € di spesa. Il ritiro in bottega è gratis. Si paga in contanti alla consegna.\n\nIl link è nel primo commento.",
+  "testo_tiktok": "Spesa a domicilio a Piacenza: botteghe Piacenza su MyCity, consegna da 3 €, ritiro gratis. Link nel commento.",
   "hashtag": [
    "#piacenza",
    "#PiacenzaRestaAccesa",
@@ -2192,7 +2230,13 @@
   "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-11-feed",
   "primo_commento": "Il sito, per chi vuole guardare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-11-feed",
   "etichetta_ai": true,
-  "da_confermare": [],
+  "da_confermare": [
+   "Quante botteghe sono davvero sul sito l'11 gennaio: se sono più di una, la scena 2 torna «Scegli dalle botteghe di Piacenza.»",
+   "Fasce orarie (dalle 7:30 alle 21) e raggio di 5 km: si leggono sul sito alla data",
+   "Pagamento alla data: oggi contanti alla consegna",
+   "Il sito deve prendere ordini l'11 gennaio",
+   "consegna «da 3 €»: 3 € per una bottega con almeno 10 € di spesa; ogni bottega in più, o sotto i 10 €, costa 1 € in più (registro dei fatti, consegna.promessa)"
+  ],
   "stato": "da_approvare"
  },
  {
@@ -2277,7 +2321,7 @@
   "gancio": "Una merceria serve per...",
   "storia": {
    "testo": "Una merceria serve per...",
-   "adesivo": "quiz",
+   "adesivo": "sondaggio",
    "adesivo_testo": "Una merceria serve per...",
    "opzioni": [
     "Un bottone",
@@ -2370,8 +2414,7 @@
     "foto": null,
     "stile": "domanda",
     "via": {
-     "accese": 1,
-     "spegni": false
+     "accese": 1
     }
    }
   ],
@@ -2419,9 +2462,10 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
-  "stato": "da_approvare"
+  "stato": "da_approvare",
+  "loop": "L'ultima domanda torna al suono della prima scena («Il rumore delle forbici sul nastro.»): chi riguarda riparte dallo stesso rumore."
  },
  {
   "id": "mc-2027-01-12-storia-3",
@@ -2550,10 +2594,10 @@
   "slide": [
    {
     "titolo": "La via accesa: settimana 1",
-    "testo": "Ogni vetrina accesa è una bottega che avete nominato voi e che ha detto sì. La prossima la scegli tu.",
+    "testo": "La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.",
     "foto": null,
     "via": {
-     "accese": 2
+     "accese": 1
     }
    }
   ],
@@ -2562,8 +2606,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "La nostra via, alla settimana 1 di «Piacenza resta accesa».\nOgni vetrina accesa è una bottega che avete nominato voi e che ha detto sì. I loro nomi sono sulle tende.\n\nManca la tua? Scrivila nei commenti: la prossima la scegli tu.",
-  "testo_tiktok": "Settimana 1 di «Piacenza resta accesa»: queste sono le botteghe accese. Manca la tua? #piacenza",
+  "didascalia": "La nostra via, alla settimana 1 di «Piacenza resta accesa».\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
+  "testo_tiktok": "Settimana 1 di «Piacenza resta accesa»: la nostra via, con le botteghe accese finora. Manca la tua? #piacenza",
   "hashtag": [
    "#piacenza",
    "#PiacenzaRestaAccesa",
@@ -2575,8 +2619,9 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "prima di montarlo: via.accese = il numero vero di botteghe che hanno detto sì fino a quel giorno (massimo 6 nel disegno), via.nomi = i loro nomi, solo con il consenso scritto; il valore di adesso (2) è il disegno di prova",
-   "si rimonta il mercoledì mattina con i numeri veri, prima della pubblicazione"
+   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è una bottega che ha detto sì. La prima l'abbiamo scelta noi, le altre le avete nominate voi. La prossima la scegli tu.»; con una sola: «La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.»",
+   "se non se n'è accesa nessuna, il post non esce: al suo posto una storia «La via è ancora buia: scrivi il nome della tua bottega»",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -2593,9 +2638,9 @@
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "commenti",
   "titolo": "Storia 20:30: invito a nominare",
-  "gancio": "Ogni vetrina accesa nasce da un nome scritto da voi.",
+  "gancio": "Dopo la prima, ogni vetrina nasce da un nome scritto da voi.",
   "storia": {
-   "testo": "Ogni vetrina accesa nasce da un nome scritto da voi.",
+   "testo": "Dopo la prima, ogni vetrina nasce da un nome scritto da voi.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi il nome della bottega: lo leggiamo noi.",
    "opzioni": null,
@@ -2625,10 +2670,10 @@
   ],
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "visite al sito",
-  "titolo": "Storia 08:00: Un cliente ha scritto il tuo nome",
-  "gancio": "Se un cliente scrive il nome di una bottega, il titolare non lo sa. Finché non glielo diciamo noi.",
+  "titolo": "Storia 08:00: Una bottega chiude",
+  "gancio": "Una bottega chiude e te ne accorgi dopo. Il reel di oggi.",
   "storia": {
-   "testo": "Se un cliente scrive il nome di una bottega, il titolare non lo sa. Finché non glielo diciamo noi.",
+   "testo": "Una bottega chiude e te ne accorgi dopo. Il reel di oggi.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2664,15 +2709,15 @@
   ],
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "commenti",
-  "titolo": "Storia 13:00: un gioco della città: Ti hanno mai ringraziato per un consiglio?",
-  "gancio": "Ti hanno mai ringraziato per un consiglio?",
+  "titolo": "Storia 13:00: un gioco della città: La bottega sotto casa: ci entri ogni settimana?",
+  "gancio": "La bottega sotto casa: ci entri ogni settimana?",
   "storia": {
-   "testo": "Ti hanno mai ringraziato per un consiglio?",
+   "testo": "La bottega sotto casa: ci entri ogni settimana?",
    "adesivo": "sondaggio",
-   "adesivo_testo": "Ti hanno mai ringraziato per un consiglio?",
+   "adesivo_testo": "La bottega sotto casa: ci entri ogni settimana?",
    "opzioni": [
     "Sì",
-    "Non ancora"
+    "Quasi mai"
    ],
    "foto": null
   },
@@ -2700,83 +2745,68 @@
    "tiktok"
   ],
   "campagna": "piacenza-resta-accesa",
-  "formato_virale": "POV del titolare: il messaggio che non sa di avere ricevuto",
-  "perche_virale": "Parla a due persone insieme: il cliente vuole far arrivare il suo grazie, il titolare si vede nella scena. Il cliente lo manda alla sua bottega: è un invio in privato, il segnale più forte.",
-  "loop": "L'ultima scena torna sul titolare della prima: chi guarda ricomincia dall'immagine di chi non sa ancora di essere stato nominato.",
-  "commento": "Scrivi il nome della tua bottega, oppure ENTRO se sei il titolare.",
-  "pilastro": "Hai un'attività? Entra gratis",
-  "obiettivo": "messaggi",
-  "titolo": "Immagina: un cliente scrive il nome della tua bottega",
-  "gancio": "Immagina: un cliente scrive il tuo nome.",
+  "formato_virale": "La perdita che non si vede finché non c'è più",
+  "perche_virale": "Fa sentire la mancanza prima che succeda: chi guarda pensa a una bottega precisa e scrive il suo nome. Parla solo ai cittadini: il messaggio ai titolari resta nel reel del 18.",
+  "loop": "«Non dopo» risponde a «te ne accorgi dopo» della prima scena: chi riguarda riparte dalla saracinesca abbassata.",
+  "commento": "Scrivi qui sotto la bottega che tiene accesa la tua via.",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "Una bottega chiude. Te ne accorgi dopo.",
+  "gancio": "Una bottega chiude. Te ne accorgi dopo.",
   "scene": [
    {
-    "durata": 4,
-    "voce": "Immagina. Stasera un tuo cliente scrive il nome della tua bottega.",
-    "testo": "Immagina: un cliente scrive il tuo nome.",
+    "durata": 2.5,
+    "voce": "Una bottega chiude. E te ne accorgi solo dopo.",
+    "testo": "Una bottega chiude. Te ne accorgi dopo.",
     "sotto": null,
     "foto": "mc0114v-a",
     "stile": "gancio"
    },
    {
     "durata": 3,
-    "voce": "Tu stai abbassando la saracinesca. Non lo sai.",
-    "testo": "Tu stai chiudendo.",
+    "voce": "Quando passi, e la vetrina è buia.",
+    "testo": "Quando passi e la vetrina è buia.",
     "sotto": null,
     "foto": "mc0114v-b",
     "stile": "frase"
    },
    {
     "durata": 3,
-    "voce": "Scrive che sei tu a tenere accesa la sua via.",
-    "testo": "Scrive che tieni accesa la sua via.",
-    "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "via": {
-     "accese": 1
-    }
-   },
-   {
-    "durata": 2,
-    "voce": "Domani te lo diciamo noi.",
-    "testo": "Domani te lo diciamo noi.",
+    "voce": "Quando il pane, il filo, le chiavi, li vai a cercare altrove.",
+    "testo": "Quando la cerchi e non c'è più.",
     "sotto": null,
     "foto": "mc0114v-c",
     "stile": "frase"
    },
    {
     "durata": 3,
-    "voce": "Se ti va, ti regaliamo un video fatto per te.",
-    "testo": "Se ti va, ti regaliamo un video.",
+    "voce": "Prima, ogni sera, lì c'era una luce accesa. E un nome.",
+    "testo": "Prima c'era una luce. E un nome.",
     "sotto": null,
     "foto": "mc0114v-d",
     "stile": "frase"
    },
    {
-    "durata": 3,
-    "voce": "E la tua vetrina si accende nella via di Piacenza.",
-    "testo": "E la tua vetrina si accende.",
-    "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "via": {
-     "accese": 2,
-     "da": 1
-    }
-   },
-   {
     "durata": 3.5,
-    "voce": "Sei un cliente? Scrivi qui sotto il nome della tua bottega.",
-    "testo": "Sei un cliente? Scrivi il suo nome.",
-    "sotto": null,
-    "foto": "mc0114v-a",
+    "voce": "Quel nome lo sai tu. Scrivilo qui sotto, con la via.",
+    "testo": "Scrivi qui sotto la bottega e la via.",
+    "sotto": "Solo la via: niente numero civico.",
+    "foto": "mc0114v-e",
     "stile": "domanda"
    },
    {
     "durata": 3,
-    "voce": "Hai una bottega? Scrivici ENTRO in privato.",
-    "testo": "Hai una bottega? Scrivici ENTRO.",
-    "sotto": "Entrare su MyCity è gratis.",
+    "voce": "Ogni settimana ne scegliamo fino a tre, e lo diciamo al titolare.",
+    "testo": "Ne scegliamo fino a tre a settimana.",
+    "sotto": null,
+    "foto": "mc0114v-f",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Scrivilo adesso. Non dopo.",
+    "testo": "Scrivilo adesso. Non dopo.",
+    "sotto": "Fai il tuo turno.",
     "foto": null,
     "stile": "cta"
    }
@@ -2785,59 +2815,78 @@
    {
     "id": "mc0114v-a",
     "formato": "9:16",
-    "prompt": "A shopkeeper seen from behind lowering a metal roller shutter at dusk, warm light from the half-closed shop, cold blue evening, 35mm, no identifiable faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A metal roller shutter pulled down in the evening on a small shop under a brick arcade, cold blue light, empty street, 35mm, no people, no readable signs, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0114v-b",
     "formato": "9:16",
-    "prompt": "Close-up of a hand holding a key turning in the lock of a shop shutter at night, warm street lamp light, 85mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A dark empty shop window seen from the street at dusk under a brick arcade, reflections of street lamps on the glass, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0114v-c",
     "formato": "9:16",
-    "prompt": "A bicycle leaning against a brick pillar of an arcade next to a shop door in the early morning, fog, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A hand holding a small paper bag walking along a winter street, seen from behind at hip height, brick arcade, 50mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0114v-d",
     "formato": "9:16",
-    "prompt": "Hands holding a smartphone vertically showing a blurred warm video of a shop interior, inside a cozy small shop, 50mm, screen unreadable, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A warm-lit small shop window at night seen from across an empty arcaded street, light fog, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0114v-e",
+    "formato": "9:16",
+    "prompt": "Close-up of the same kind of warm-lit small shop window at night, glass reflections, shelves blurred inside, 50mm f/1.8, no people, no readable text, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0114v-f",
+    "formato": "9:16",
+    "prompt": "A shop awning under a brick arcade at night with warm light spilling below it, light fog, 35mm, no people, no readable text, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "video_ai": [
    {
     "id": "mc0114v-a",
-    "prompt": "A person seen from behind slowly lowering a roller shutter at dusk, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Static shot of a closed roller shutter at dusk, a passer-by blurred far away, 5 seconds, photorealistic, no text, no faces"
    },
    {
     "id": "mc0114v-b",
-    "prompt": "A key turning slowly in a shutter lock at night, close-up, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Slow pan past a dark empty shop window at dusk, reflections moving, 5 seconds, photorealistic, no text, no faces"
    },
    {
     "id": "mc0114v-c",
-    "prompt": "Fog drifting past a bicycle leaning on an arcade pillar, static camera, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "A hand with a paper bag walking away along an arcade, from behind, 5 seconds, photorealistic, no text, no faces"
    },
    {
     "id": "mc0114v-d",
-    "prompt": "Thumb scrolling slowly on a phone showing a blurred warm video, close-up, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Fog drifting slowly in front of a warm shop window at night, static camera, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0114v-e",
+    "prompt": "Slow push-in on a warm shop window at night, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0114v-f",
+    "prompt": "Warm light under a shop awning at night, fog moving slowly, static camera, 5 seconds, photorealistic, no text, no faces"
    }
   ],
   "musica": {
-   "umore": "caldo",
-   "bpm": 80
+   "umore": "calmo",
+   "bpm": 72
   },
-  "didascalia": "Immagina: stasera un tuo cliente scrive il nome della tua bottega sotto un nostro post. Dice che sei tu a tenere accesa la sua via.\nTu non lo sai: stai chiudendo. Domani te lo diciamo noi.\n\nSe sei un cliente: scrivi qui sotto la bottega che tiene accesa la tua via.\nSe hai una bottega a Piacenza: scrivici ENTRO in privato. Entrare su MyCity è gratis; si paga il 10% solo su quello che vendi tramite MyCity.",
-  "testo_tiktok": "Titolari di Piacenza: i vostri clienti vi stanno nominando. Clienti: scrivete la vostra bottega nei commenti. #piacenza #negozipiacenza",
+  "didascalia": "Una bottega chiude e te ne accorgi solo dopo: quando passi e la vetrina è buia.\nPrima di allora, ogni sera, c'era una luce accesa. Quella luce ha un nome, e lo sai tu.\n\nScrivi qui sotto la bottega e la via (solo la via, niente numero civico). Ogni settimana ne scegliamo fino a tre e lo diciamo al titolare.\n\nNon è un concorso: non si vince niente. Si tiene accesa la via.",
+  "testo_tiktok": "Una bottega chiude e te ne accorgi solo dopo. Qual è quella che non vuoi veder chiudere a Piacenza? Scrivila nei commenti. #piacenza #botteghepiacenza",
   "hashtag": [
    "#piacenza",
    "#PiacenzaRestaAccesa",
    "#botteghepiacenza",
    "#negozipiacenza"
   ],
-  "cta": "Scrivi il nome della tua bottega, oppure ENTRO se sei il titolare.",
+  "cta": "Scrivi qui sotto la bottega che tiene accesa la tua via.",
   "link": null,
-  "primo_commento": "Titolari: ENTRO in privato. Clienti: il nome della bottega qui sotto.",
+  "primo_commento": "Solo il nome della bottega e la via, niente numero civico. Le leggiamo tutte.",
   "etichetta_ai": true,
   "da_confermare": [
+   "foto create con l'AI: etichetta AI accesa",
    "voce narrante creata con l'AI: etichetta AI accesa"
   ],
   "stato": "da_approvare"
@@ -2855,11 +2904,11 @@
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "commenti",
   "titolo": "Storia 20:30: invito a nominare",
-  "gancio": "Un nome scritto qui è un grazie che arriva alla bottega.",
+  "gancio": "Qual è la bottega che non vuoi veder chiudere?",
   "storia": {
-   "testo": "Un nome scritto qui è un grazie che arriva alla bottega.",
+   "testo": "Qual è la bottega che non vuoi veder chiudere?",
    "adesivo": "domanda",
-   "adesivo_testo": "Chi dovrebbe sapere che qualcuno lo ha nominato?",
+   "adesivo_testo": "Scrivi bottega e via",
    "opzioni": null,
    "foto": null
   },
@@ -2962,7 +3011,7 @@
   "slide": [
    {
     "titolo": "Perché una bottega tiene accesa una via",
-    "testo": "Cinque motivi. Mandalo a chi ne ha una sotto casa.",
+    "testo": "Cinque motivi. Mandalo a chi ne ha una nella sua via.",
     "foto": "mc0115-a"
    },
    {
@@ -2971,7 +3020,7 @@
     "foto": "mc0115-b"
    },
    {
-    "titolo": "2. Sa come ti chiami",
+    "titolo": "2. Ti tiene da parte l'ultima pagnotta",
     "testo": "E sa cosa ti serve, spesso prima di te.",
     "foto": null
    },
@@ -2986,7 +3035,7 @@
     "foto": null
    },
    {
-    "titolo": "5. Non ha un orario di pietà",
+    "titolo": "5. Resta aperta anche col freddo",
     "testo": "Resta lì anche quando fa freddo e le strade sono vuote.",
     "foto": "mc0115-d"
    },
@@ -3022,7 +3071,7 @@
    "umore": "calmo",
    "bpm": 80
   },
-  "didascalia": "Perché una bottega tiene accesa una via? Cinque motivi.\n\nLa luce della vetrina fa strada. Sa come ti chiami. Alza la saracinesca per prima. Fa girare la via. Resta lì quando fa freddo.\n\nA Piacenza ce n'è una sotto casa tua. Scrivi nei commenti quale.",
+  "didascalia": "Perché una bottega tiene accesa una via? Cinque motivi.\n\nLa luce della vetrina fa strada. Ti tiene da parte l'ultima pagnotta. Alza la saracinesca per prima. Fa girare la via. Resta lì quando fa freddo.\n\nA Piacenza ce n'è una nella tua via. Scrivi nei commenti quale (solo la via, niente numero civico).",
   "testo_tiktok": "Perché una bottega tiene accesa la via? Cinque motivi. Quale bottega tiene accesa la tua via, a Piacenza? Scrivila nei commenti.",
   "hashtag": [
    "#piacenza",
@@ -3169,14 +3218,13 @@
    },
    {
     "durata": 4.5,
-    "voce": "Conosci un fruttivendolo che tiene accesa la tua via? Scrivila nei commenti.",
+    "voce": "Conosci un fruttivendolo che tiene accesa la tua via? Scrivilo nei commenti.",
     "testo": "Conosci un fruttivendolo che tiene accesa la tua via?",
-    "sotto": "scrivila nei commenti",
+    "sotto": "scrivilo nei commenti",
     "foto": null,
     "stile": "domanda",
     "via": {
-     "accese": 1,
-     "spegni": false
+     "accese": 1
     }
    }
   ],
@@ -3224,9 +3272,10 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
-  "stato": "da_approvare"
+  "stato": "da_approvare",
+  "loop": "L'ultima domanda torna al suono della prima scena («Il profumo delle arance aperte.»): chi riguarda riparte dallo stesso rumore."
  },
  {
   "id": "mc-2027-01-16-storia-2",
@@ -3244,7 +3293,7 @@
   "gancio": "Frutta e verdura di gennaio: cosa non manca mai?",
   "storia": {
    "testo": "Frutta e verdura di gennaio: cosa non manca mai?",
-   "adesivo": "quiz",
+   "adesivo": "sondaggio",
    "adesivo_testo": "Frutta e verdura di gennaio: cosa non manca mai?",
    "opzioni": [
     "Arance",
@@ -3382,7 +3431,7 @@
     "foto": null,
     "stile": "frase",
     "via": {
-     "accese": 3
+     "accese": 1
     }
    },
    {
@@ -3475,7 +3524,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "voce narrante creata con l'AI: etichetta AI accesa"
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -3561,9 +3611,9 @@
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "visite al sito",
   "titolo": "Storia 08:00: Titolare: ti hanno nominato?",
-  "gancio": "Titolare, se ci leggi: se un cliente scrive il nome della tua bottega, ti scriviamo noi.",
+  "gancio": "Titolare: se ti nominano e ti scegliamo, ti scriviamo noi.",
   "storia": {
-   "testo": "Titolare, se ci leggi: se un cliente scrive il nome della tua bottega, ti scriviamo noi.",
+   "testo": "Titolare: se ti nominano e ti scegliamo, ti scriviamo noi.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -3597,7 +3647,7 @@
   "gancio": "Sai chi sono i clienti che ti nominano?",
   "storia": {
    "testo": "Sai chi sono i clienti che ti nominano?",
-   "adesivo": "quiz",
+   "adesivo": "sondaggio",
    "adesivo_testo": "Sai chi sono i clienti che ti nominano?",
    "opzioni": [
     "Quasi tutti",
@@ -3650,8 +3700,8 @@
    },
    {
     "durata": 3,
-    "testo": "...ti scriviamo noi, in privato.",
-    "sotto": null,
+    "testo": "...e la scegliamo, ti scriviamo noi.",
+    "sotto": "fino a tre a settimana, in privato",
     "foto": "mc0118-c",
     "stile": "frase"
    },
@@ -3722,8 +3772,8 @@
    "umore": "caldo",
    "bpm": 96
   },
-  "didascalia": "Hai una bottega a Piacenza e un cliente ha scritto il tuo nome sotto un nostro post?\n\nAllora ti scriviamo noi, in privato. Se ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme: sul tuo profilo e sul nostro. La tua vetrina si accende nel disegno della via.\n\nSe dici no, non succede niente.\n\nEntrare e stare su MyCity è gratis; si paga il 10% solo su quello che vendi tramite MyCity.\n\nVuoi sapere di più? Scrivici ENTRO in messaggio privato.",
-  "testo_tiktok": "Titolari di Piacenza: un cliente ha scritto il nome della tua bottega? Ti scriviamo noi. Entrare su MyCity è gratis. Scrivi ENTRO in DM.",
+  "didascalia": "Hai una bottega a Piacenza e un cliente ha scritto il tuo nome sotto un nostro post?\n\nOgni settimana ne scegliamo fino a tre: a quei titolari scriviamo noi, in privato. Se ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme: sul tuo profilo e sul nostro. La tua vetrina si accende nel disegno della via.\n\nSe dici no, non succede niente.\n\nEntrare e stare su MyCity è gratis; si paga il 10% solo su quello che vendi tramite MyCity.\n\nVuoi sapere di più? Scrivici ENTRO in messaggio privato.",
+  "testo_tiktok": "Titolari di Piacenza: ogni settimana scegliamo fino a tre botteghe nominate dai clienti, e a loro scriviamo noi. Entrare su MyCity è gratis, paghi il 10% solo su quello che vendi. Scrivi ENTRO in DM.",
   "hashtag": [
    "#piacenza",
    "#PiacenzaRestaAccesa",
@@ -3907,14 +3957,13 @@
    },
    {
     "durata": 4.5,
-    "voce": "Conosci un calzolaio che tiene accesa la tua via? Scrivila nei commenti.",
+    "voce": "Conosci un calzolaio che tiene accesa la tua via? Scrivilo nei commenti.",
     "testo": "Conosci un calzolaio che tiene accesa la tua via?",
-    "sotto": "scrivila nei commenti",
+    "sotto": "scrivilo nei commenti",
     "foto": null,
     "stile": "domanda",
     "via": {
-     "accese": 1,
-     "spegni": false
+     "accese": 1
     }
    }
   ],
@@ -3962,9 +4011,10 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
-  "stato": "da_approvare"
+  "stato": "da_approvare",
+  "loop": "L'ultima domanda torna al suono della prima scena («Il colpo secco sulla suola.»): chi riguarda riparte dallo stesso rumore."
  },
  {
   "id": "mc-2027-01-19-storia-3",
@@ -4093,10 +4143,10 @@
   "slide": [
    {
     "titolo": "La via accesa: settimana 2",
-    "testo": "Ogni vetrina accesa è una bottega che avete nominato voi e che ha detto sì. La prossima la scegli tu.",
+    "testo": "La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.",
     "foto": null,
     "via": {
-     "accese": 4
+     "accese": 1
     }
    }
   ],
@@ -4105,8 +4155,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "La nostra via, alla settimana 2 di «Piacenza resta accesa».\nOgni vetrina accesa è una bottega che avete nominato voi e che ha detto sì. I loro nomi sono sulle tende.\n\nManca la tua? Scrivila nei commenti: la prossima la scegli tu.",
-  "testo_tiktok": "Settimana 2 di «Piacenza resta accesa»: queste sono le botteghe accese. Manca la tua? #piacenza",
+  "didascalia": "La nostra via, alla settimana 2 di «Piacenza resta accesa».\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
+  "testo_tiktok": "Settimana 2 di «Piacenza resta accesa»: la nostra via, con le botteghe accese finora. Manca la tua? #piacenza",
   "hashtag": [
    "#piacenza",
    "#PiacenzaRestaAccesa",
@@ -4118,8 +4168,9 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "prima di montarlo: via.accese = il numero vero di botteghe che hanno detto sì fino a quel giorno (massimo 6 nel disegno), via.nomi = i loro nomi, solo con il consenso scritto; il valore di adesso (4) è il disegno di prova",
-   "si rimonta il mercoledì mattina con i numeri veri, prima della pubblicazione"
+   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è una bottega che ha detto sì. La prima l'abbiamo scelta noi, le altre le avete nominate voi. La prossima la scegli tu.»; con una sola: «La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.»",
+   "se non se n'è accesa nessuna, il post non esce: al suo posto una storia «La via è ancora buia: scrivi il nome della tua bottega»",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -4136,9 +4187,9 @@
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "commenti",
   "titolo": "Storia 20:30: invito a nominare",
-  "gancio": "Un nome scritto da voi, una vetrina accesa.",
+  "gancio": "Un nome scritto da voi, la prossima vetrina accesa.",
   "storia": {
-   "testo": "Un nome scritto da voi, una vetrina accesa.",
+   "testo": "Un nome scritto da voi, la prossima vetrina accesa.",
    "adesivo": "domanda",
    "adesivo_testo": "Quale bottega non vorresti mai vedere spenta?",
    "opzioni": null,
@@ -4211,7 +4262,7 @@
   "gancio": "A che ora si sveglia chi apre la bottega?",
   "storia": {
    "testo": "A che ora si sveglia chi apre la bottega?",
-   "adesivo": "quiz",
+   "adesivo": "sondaggio",
    "adesivo_testo": "A che ora si sveglia chi apre la bottega?",
    "opzioni": [
     "Alle 5",
@@ -4301,12 +4352,8 @@
     "voce": "Ogni giorno. Anche a gennaio, anche con la nebbia.",
     "testo": "Ogni giorno. Anche a gennaio.",
     "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "via": {
-     "accese": 4,
-     "da": 1
-    }
+    "foto": "mc0121v-e",
+    "stile": "frase"
    },
    {
     "durata": 3,
@@ -4345,6 +4392,11 @@
     "id": "mc0121v-d",
     "formato": "9:16",
     "prompt": "A metal roller shutter half-lowered at night with a strip of warm light underneath, empty wet street, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0121v-e",
+    "formato": "9:16",
+    "prompt": "A small shop window lit in thick morning fog under a brick arcade, a bicycle leaning outside, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "video_ai": [
@@ -4363,6 +4415,10 @@
    {
     "id": "mc0121v-d",
     "prompt": "A roller shutter slowly closing with warm light underneath, night, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0121v-e",
+    "prompt": "Fog drifting past a lit shop window and a parked bicycle, static camera, 5 seconds, photorealistic, no text, no faces"
    }
   ],
   "musica": {
@@ -4382,7 +4438,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "voce narrante creata con l'AI: etichetta AI accesa"
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -4521,7 +4578,7 @@
    },
    {
     "titolo": "3. Niente spese di consegna",
-    "testo": "Il ritiro è gratis. La consegna a casa invece costa 3 € per tutto il carrello, +1 € per ogni negozio in più.",
+    "testo": "Il ritiro è gratis. La consegna a casa parte da 3 €: +1 € per ogni bottega in più o sotto i 10 € di spesa.",
     "foto": null
    },
    {
@@ -4566,7 +4623,7 @@
    "umore": "caldo",
    "bpm": 92
   },
-  "didascalia": "Il ritiro in bottega, su MyCity, è gratis.\n\nScegli i prodotti sul sito, al posto della consegna scegli il ritiro, poi passa in bottega: entri, saluti, ritiri. La consegna a casa invece costa 3 € per tutto il carrello, +1 € per ogni negozio in più.\n\nA Piacenza una passeggiata sotto i portici fa bene a te e alla via. Dove ritiri tu? Scrivilo nei commenti.",
+  "didascalia": "Il ritiro in bottega, su MyCity, è gratis.\n\nScegli i prodotti sul sito, al posto della consegna scegli il ritiro, poi passa in bottega: entri, saluti, ritiri. La consegna a casa invece parte da 3 €: +1 € per ogni bottega in più o sotto i 10 € di spesa.\n\nA Piacenza una passeggiata sotto i portici fa bene a te e alla via. Dove ritiri tu? Scrivilo nei commenti.",
   "testo_tiktok": "Ritiro in bottega gratis a Piacenza: scegli su MyCity, passa e ritiri. Botteghe Piacenza, spesa a domicilio o ritiro. Link nel commento.",
   "hashtag": [
    "#piacenza",
@@ -4579,7 +4636,8 @@
   "primo_commento": "Il sito, per chi vuole guardare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-22-feed",
   "etichetta_ai": true,
   "da_confermare": [
-   "Verificare sul sito come si chiama l'opzione del ritiro e come si paga al ritiro: il post non dice niente sul pagamento al ritiro"
+   "Verificare sul sito come si chiama l'opzione del ritiro e come si paga al ritiro: il post non dice niente sul pagamento al ritiro",
+   "consegna «da 3 €»: 3 € per una bottega con almeno 10 € di spesa; ogni bottega in più, o sotto i 10 €, costa 1 € in più (registro dei fatti, consegna.promessa)"
   ],
   "stato": "da_approvare"
  },
@@ -4721,8 +4779,7 @@
     "foto": null,
     "stile": "domanda",
     "via": {
-     "accese": 1,
-     "spegni": false
+     "accese": 1
     }
    }
   ],
@@ -4770,9 +4827,10 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
-  "stato": "da_approvare"
+  "stato": "da_approvare",
+  "loop": "L'ultima domanda torna al suono della prima scena («Il fruscio della carta sul mazzo.»): chi riguarda riparte dallo stesso rumore."
  },
  {
   "id": "mc-2027-01-23-storia-2",
@@ -4790,7 +4848,7 @@
   "gancio": "A gennaio, un mazzo di fiori per...",
   "storia": {
    "testo": "A gennaio, un mazzo di fiori per...",
-   "adesivo": "quiz",
+   "adesivo": "sondaggio",
    "adesivo_testo": "A gennaio, un mazzo di fiori per...",
    "opzioni": [
     "Me",
@@ -4957,8 +5015,8 @@
    },
    {
     "durata": 3.5,
-    "voce": "Glielo diciamo noi. Ogni settimana ne accendiamo fino a tre.",
-    "testo": "Glielo diciamo noi.",
+    "voce": "Ogni settimana ne scegliamo fino a tre. E glielo diciamo noi.",
+    "testo": "Se lo scegliamo, glielo diciamo noi.",
     "sotto": "Fai il tuo turno.",
     "foto": null,
     "stile": "cta"
@@ -5008,7 +5066,7 @@
    "umore": "caldo",
    "bpm": 80
   },
-  "didascalia": "C'è un negozio che ti conosce da quando eri bambino. Sa come ti chiami e cosa prendi.\nTi ha visto passare con lo zaino di scuola, poi tornare, poi passare coi tuoi figli. È ancora lì, con la luce accesa.\n\nQual è il tuo? Scrivi il suo nome qui sotto: glielo diciamo noi. Mandalo a chi ci veniva con te.",
+  "didascalia": "C'è un negozio che ti conosce da quando eri bambino. Sa come ti chiami e cosa prendi.\nTi ha visto passare con lo zaino di scuola, poi tornare, poi passare coi tuoi figli. È ancora lì, con la luce accesa.\n\nQual è il tuo? Scrivi il suo nome qui sotto: ogni settimana ne scegliamo fino a tre, e glielo diciamo noi. Mandalo a chi ci veniva con te.",
   "testo_tiktok": "Il negozio di Piacenza che ti conosce da quando eri bambino: qual è il tuo? Scrivilo nei commenti. #piacenza",
   "hashtag": [
    "#piacenza",
@@ -5021,7 +5079,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "voce narrante creata con l'AI: etichetta AI accesa"
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -5074,9 +5133,9 @@
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "commenti",
   "titolo": "Storia 20:30: invito a nominare",
-  "gancio": "Scrivi il suo nome. Se c'è ancora, gli arriva.",
+  "gancio": "Scrivi il suo nome: li leggiamo uno per uno.",
   "storia": {
-   "testo": "Scrivi il suo nome. Se c'è ancora, gli arriva.",
+   "testo": "Scrivi il suo nome: li leggiamo uno per uno.",
    "adesivo": "domanda",
    "adesivo_testo": "Quale negozio ti conosce da quando eri bambino?",
    "opzioni": null,
@@ -5143,7 +5202,7 @@
   "gancio": "Una vetrina in più, per una bottega, vale...",
   "storia": {
    "testo": "Una vetrina in più, per una bottega, vale...",
-   "adesivo": "quiz",
+   "adesivo": "sondaggio",
    "adesivo_testo": "Una vetrina in più, per una bottega, vale...",
    "opzioni": [
     "Qualche cliente",
@@ -5183,7 +5242,7 @@
    {
     "durata": 2.5,
     "testo": "Una vetrina in più. Gratis.",
-    "sotto": null,
+    "sotto": "Entri gratis, paghi il 10% solo su quello che vendi.",
     "foto": "mc0125-a",
     "stile": "gancio"
    },
@@ -5450,8 +5509,7 @@
     "foto": null,
     "stile": "domanda",
     "via": {
-     "accese": 1,
-     "spegni": false
+     "accese": 1
     }
    }
   ],
@@ -5499,9 +5557,10 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
-  "stato": "da_approvare"
+  "stato": "da_approvare",
+  "loop": "L'ultima domanda torna al suono della prima scena («Il sibilo dell'affettatrice.»): chi riguarda riparte dallo stesso rumore."
  },
  {
   "id": "mc-2027-01-26-storia-3",
@@ -5630,10 +5689,10 @@
   "slide": [
    {
     "titolo": "La via accesa: settimana 3",
-    "testo": "Ogni vetrina accesa è una bottega che avete nominato voi e che ha detto sì. La prossima la scegli tu.",
+    "testo": "La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.",
     "foto": null,
     "via": {
-     "accese": 6
+     "accese": 1
     }
    }
   ],
@@ -5642,8 +5701,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "La nostra via, alla settimana 3 di «Piacenza resta accesa».\nOgni vetrina accesa è una bottega che avete nominato voi e che ha detto sì. I loro nomi sono sulle tende.\n\nManca la tua? Scrivila nei commenti: la prossima la scegli tu.",
-  "testo_tiktok": "Settimana 3 di «Piacenza resta accesa»: queste sono le botteghe accese. Manca la tua? #piacenza",
+  "didascalia": "La nostra via, alla settimana 3 di «Piacenza resta accesa».\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
+  "testo_tiktok": "Settimana 3 di «Piacenza resta accesa»: la nostra via, con le botteghe accese finora. Manca la tua? #piacenza",
   "hashtag": [
    "#piacenza",
    "#PiacenzaRestaAccesa",
@@ -5655,8 +5714,9 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "prima di montarlo: via.accese = il numero vero di botteghe che hanno detto sì fino a quel giorno (massimo 6 nel disegno), via.nomi = i loro nomi, solo con il consenso scritto; il valore di adesso (6) è il disegno di prova",
-   "si rimonta il mercoledì mattina con i numeri veri, prima della pubblicazione"
+   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è una bottega che ha detto sì. La prima l'abbiamo scelta noi, le altre le avete nominate voi. La prossima la scegli tu.»; con una sola: «La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.»",
+   "se non se n'è accesa nessuna, il post non esce: al suo posto una storia «La via è ancora buia: scrivi il nome della tua bottega»",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -5673,9 +5733,9 @@
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "commenti",
   "titolo": "Storia 20:30: invito a nominare",
-  "gancio": "Ogni vetrina accesa è un nome che avete scritto voi.",
+  "gancio": "Dopo la prima, ogni vetrina è un nome che avete scritto voi.",
   "storia": {
-   "testo": "Ogni vetrina accesa è un nome che avete scritto voi.",
+   "testo": "Dopo la prima, ogni vetrina è un nome che avete scritto voi.",
    "adesivo": "domanda",
    "adesivo_testo": "Quale bottega merita una vetrina in più?",
    "opzioni": null,
@@ -5705,22 +5765,19 @@
   ],
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "visite al sito",
-  "titolo": "Storia 08:00: Questa è la via che avete acceso",
-  "gancio": "Questa è la via che avete acceso.",
+  "titolo": "Storia 08:00: La via che abbiamo acceso insieme",
+  "gancio": "Questa è la via che abbiamo acceso insieme.",
   "storia": {
-   "testo": "Questa è la via che avete acceso.",
+   "testo": "Questa è la via che abbiamo acceso insieme.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
-   "foto": "mc0128-st1"
-  },
-  "foto_ai": [
-   {
-    "id": "mc0128-st1",
-    "formato": "9:16",
-    "prompt": "Long foggy brick arcade at blue hour with many warm shop windows glowing in a row, no people, 24mm f/2.8, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   "foto": null,
+   "via": {
+    "accese": 1
    }
-  ],
+  },
+  "foto_ai": [],
   "musica": null,
   "didascalia": null,
   "testo_tiktok": null,
@@ -5730,7 +5787,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "La storia non dice quante vetrine sono accese: prima di pubblicare controllare che il disegno della via sia quello vero"
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -5746,12 +5803,12 @@
   ],
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "commenti",
-  "titolo": "Storia 13:00: un gioco della città: Ti ricordi una bottega che avete nominato?",
-  "gancio": "Ti ricordi una bottega che avete nominato?",
+  "titolo": "Storia 13:00: un gioco della città: Ti ricordi una bottega che hai nominato?",
+  "gancio": "Ti ricordi una bottega che hai nominato?",
   "storia": {
-   "testo": "Ti ricordi una bottega che avete nominato?",
+   "testo": "Ti ricordi una bottega che hai nominato?",
    "adesivo": "sondaggio",
-   "adesivo_testo": "Ti ricordi una bottega che avete nominato?",
+   "adesivo_testo": "Ti ricordi una bottega che hai nominato?",
    "opzioni": [
     "Sì",
     "Non ancora"
@@ -5782,13 +5839,13 @@
    "tiktok"
   ],
   "campagna": "piacenza-resta-accesa",
-  "formato_virale": "Il finale: la stessa via del lancio, accesa dai nomi",
+  "formato_virale": "Il finale: la stessa via del lancio, con le botteghe che hanno detto sì",
   "perche_virale": "Chi ha nominato una bottega cerca la sua vetrina e lo manda a chi l'ha nominata con lui; le botteghe accese lo ripubblicano.",
   "loop": "L'ultima scena è la via accesa che risponde alla via buia della prima, come il reel del 7 gennaio.",
   "commento": "Manca la tua bottega? Scrivila qui sotto.",
   "pilastro": "Stagione e comunità",
   "obiettivo": "commenti",
-  "titolo": "La via che avete acceso: il finale di gennaio",
+  "titolo": "La via che abbiamo acceso insieme: il finale di gennaio",
   "gancio": "Il 7 gennaio questa via era buia.",
   "scene": [
    {
@@ -5808,42 +5865,34 @@
     "voce": "Poi avete cominciato a scrivere dei nomi.",
     "testo": "Poi avete cominciato a scrivere.",
     "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "via": {
-     "accese": 1
-    }
+    "foto": "mc0128v-c",
+    "stile": "frase"
    },
    {
     "durata": 3,
     "voce": "Una bottega per ogni via. Un nome per ogni ricordo.",
     "testo": "Una bottega per ogni via.",
     "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "via": {
-     "accese": 3,
-     "da": 1
-    }
+    "foto": "mc0128v-d",
+    "stile": "frase"
    },
    {
     "durata": 3,
-    "voce": "Noi siamo andati a dirglielo, uno per uno.",
-    "testo": "Noi siamo andati a dirglielo.",
+    "voce": "E noi siamo andati a dirlo ai titolari.",
+    "testo": "Siamo andati a dirlo ai titolari.",
     "sotto": null,
     "foto": "mc0128v-a",
     "stile": "frase"
    },
    {
     "durata": 3.5,
-    "voce": "Questa è la via che avete acceso voi.",
-    "testo": "Questa è la via che avete acceso.",
+    "voce": "Questa è la via che abbiamo acceso insieme.",
+    "testo": "La via che abbiamo acceso insieme.",
     "sotto": null,
     "foto": null,
     "stile": "frase",
     "via": {
-     "accese": 6,
-     "da": 3
+     "accese": 1
     }
    },
    {
@@ -5865,6 +5914,16 @@
   ],
   "foto_ai": [
    {
+    "id": "mc0128v-c",
+    "formato": "9:16",
+    "prompt": "Hands typing on a smartphone at night in a cozy kitchen, the screen glowing but unreadable, a cup of tea beside it, warm lamp, 50mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0128v-d",
+    "formato": "9:16",
+    "prompt": "A row of different small shop doors under a brick arcade in the morning, each slightly different, warm light, no readable signs, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
     "id": "mc0128v-a",
     "formato": "9:16",
     "prompt": "A hand knocking gently on the glass door of a small warm-lit shop in the morning, seen from behind, fog outside, 50mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
@@ -5872,10 +5931,18 @@
    {
     "id": "mc0128v-b",
     "formato": "9:16",
-    "prompt": "A winter morning street with brick arcades and many warm-lit shop windows, a few people far away seen from behind, light fog, 35mm, no identifiable faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A winter morning street under brick arcades with a few warm-lit shop windows, a few people far away seen from behind, light fog, 35mm, no identifiable faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "video_ai": [
+   {
+    "id": "mc0128v-c",
+    "prompt": "Thumbs typing slowly on a phone at night, close-up, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0128v-d",
+    "prompt": "Slow pan along a row of shop doors under an arcade in the morning, 5 seconds, photorealistic, no text, no faces"
+   },
    {
     "id": "mc0128v-a",
     "prompt": "A hand knocking on a shop glass door, slow, from behind, 5 seconds, photorealistic, no text, no faces"
@@ -5889,8 +5956,8 @@
    "umore": "caldo",
    "bpm": 80
   },
-  "didascalia": "Il 7 gennaio questa via era buia. Poi avete cominciato a scrivere dei nomi, e noi siamo andati a dirglielo.\nQuesta è la via che avete acceso voi: ogni vetrina è una bottega di Piacenza che ha detto sì.\n\nGennaio finisce, il turno no. Manca la tua bottega? Scrivila qui sotto.",
-  "testo_tiktok": "La via delle botteghe che avete acceso a Piacenza a gennaio. Manca la tua? #piacenza #botteghepiacenza",
+  "didascalia": "Il 7 gennaio questa via era buia. Poi avete cominciato a scrivere dei nomi, e noi siamo andati a dirlo ai titolari.\nQuesta è la via che abbiamo acceso insieme: ogni vetrina è una bottega di Piacenza che ha detto sì.\n\nGennaio finisce, il turno no. Manca la tua bottega? Scrivila qui sotto.",
+  "testo_tiktok": "La via delle botteghe che abbiamo acceso insieme a Piacenza a gennaio. Manca la tua? #piacenza #botteghepiacenza",
   "hashtag": [
    "#piacenza",
    "#PiacenzaRestaAccesa",
@@ -5902,9 +5969,10 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "prima di montarlo: nella scena 5 via.accese = le botteghe che hanno detto sì (massimo 6 nel disegno) e via.nomi = i loro nomi col consenso; il 6 di adesso è il disegno di prova",
-   "«Noi siamo andati a dirglielo» è vero solo se Nicola le ha contattate tutte: se no, la frase diventa «Glielo abbiamo detto»",
-   "voce narrante creata con l'AI: etichetta AI accesa"
+   "«Siamo andati a dirlo ai titolari» è vero solo se Nicola ha contattato quelli scelti: se no, la frase diventa «L'abbiamo detto ai titolari»",
+   "la campagna continua a febbraio? Se no, la scena 6 diventa «Gennaio finisce. Le botteghe restano.» (lo decide Nicola, card della campagna)",
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -5921,9 +5989,9 @@
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "commenti",
   "titolo": "Storia 20:30: invito a nominare",
-  "gancio": "Ogni vetrina accesa è un nome scritto da voi.",
+  "gancio": "Dopo la prima, ogni vetrina è un nome scritto da voi.",
   "storia": {
-   "testo": "Ogni vetrina accesa è un nome scritto da voi.",
+   "testo": "Dopo la prima, ogni vetrina è un nome scritto da voi.",
    "adesivo": "domanda",
    "adesivo_testo": "Manca una vetrina nella via? Scrivi quale.",
    "opzioni": null,
@@ -5953,10 +6021,10 @@
   ],
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "visite al sito",
-  "titolo": "Storia 08:00: Titolare: a febbraio la tua vetrina",
-  "gancio": "Titolari: a febbraio la tua vetrina, accesa.",
+  "titolo": "Storia 08:00: Titolare: a febbraio, la tua vetrina su MyCity",
+  "gancio": "Titolari: a febbraio, la tua vetrina su MyCity.",
   "storia": {
-   "testo": "Titolari: a febbraio la tua vetrina, accesa.",
+   "testo": "Titolari: a febbraio, la tua vetrina su MyCity.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5986,12 +6054,12 @@
   ],
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "commenti",
-  "titolo": "Storia 13:00: un gioco della città: Febbraio: una bottega nuova, quale vorresti?",
-  "gancio": "Febbraio: una bottega nuova, quale vorresti?",
+  "titolo": "Storia 13:00: un gioco della città: Una bottega nuova su MyCity: quale vorresti?",
+  "gancio": "Una bottega nuova su MyCity: quale vorresti?",
   "storia": {
-   "testo": "Febbraio: una bottega nuova, quale vorresti?",
-   "adesivo": "quiz",
-   "adesivo_testo": "Febbraio: una bottega nuova, quale vorresti?",
+   "testo": "Una bottega nuova su MyCity: quale vorresti?",
+   "adesivo": "sondaggio",
+   "adesivo_testo": "Una bottega nuova su MyCity: quale vorresti?",
    "opzioni": [
     "Un panificio",
     "Una libreria",
@@ -6024,11 +6092,11 @@
   ],
   "pilastro": "Per i titolari",
   "obiettivo": "iscrizioni negozi",
-  "titolo": "Titolare: a febbraio la tua vetrina, accesa",
-  "gancio": "A febbraio la tua vetrina, accesa.",
+  "titolo": "Titolare: a febbraio, la tua vetrina su MyCity",
+  "gancio": "A febbraio, la tua vetrina su MyCity.",
   "slide": [
    {
-    "titolo": "A febbraio la tua vetrina, accesa",
+    "titolo": "A febbraio, la tua vetrina su MyCity",
     "testo": "Per i titolari di Piacenza. Cinque cose da sapere.",
     "foto": "mc0129-a"
    },
@@ -6048,13 +6116,13 @@
     "foto": null
    },
    {
-    "titolo": "4. Ogni settimana accendiamo le botteghe nominate",
-    "testo": "Se un cliente ti nomina e dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme a te.",
+    "titolo": "4. Fino a tre botteghe a settimana",
+    "testo": "Se ti scegliamo e dici sì, ti facciamo un reel gratis e lo pubblichiamo con te.",
     "foto": "mc0129-c"
    },
    {
     "titolo": "5. La tua vetrina nel disegno della via",
-    "testo": "Ogni bottega accesa ha il suo posto nella via che i piacentini stanno accendendo.",
+    "testo": "Ogni bottega che dice sì ha il suo posto nella nostra via disegnata.",
     "foto": "mc0129-d"
    },
    {
@@ -6089,7 +6157,7 @@
    "umore": "calmo",
    "bpm": 88
   },
-  "didascalia": "Titolari di Piacenza: a febbraio la tua vetrina, accesa.\n\nEntrare e stare su MyCity è gratis. Si paga il 10% solo su quello che vendi tramite MyCity. I tuoi clienti restano tuoi.\n\nSe un cliente ti nomina e ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme a te.\n\nVuoi sapere come funziona? Scrivici ENTRO in messaggio privato, senza impegno.",
+  "didascalia": "Titolari di Piacenza: a febbraio, la tua vetrina su MyCity.\n\nEntrare e stare su MyCity è gratis. Si paga il 10% solo su quello che vendi tramite MyCity. I tuoi clienti restano tuoi.\n\nOgni settimana scegliamo fino a tre botteghe fra quelle nominate dai clienti: se ti scegliamo e ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme a te.\n\nVuoi sapere come funziona? Scrivici ENTRO in messaggio privato, senza impegno.",
   "testo_tiktok": "Titolari di Piacenza: a febbraio la tua vetrina su MyCity. Gratis entrare, 10% solo su quello che vendi. Scrivi ENTRO in DM.",
   "hashtag": [
    "#piacenza",
@@ -6121,7 +6189,7 @@
   "storia": {
    "testo": "Conosci un titolare? Mandagli il carosello.",
    "adesivo": "domanda",
-   "adesivo_testo": "Febbraio si avvicina: quale bottega vuoi vedere accesa?",
+   "adesivo_testo": "Quale bottega vorresti trovare su MyCity?",
    "opzioni": null,
    "foto": null
   },
@@ -6156,15 +6224,12 @@
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
-   "foto": "mc0130-st1"
-  },
-  "foto_ai": [
-   {
-    "id": "mc0130-st1",
-    "formato": "9:16",
-    "prompt": "Many small warm shop windows glowing in a row along a brick arcade at night, light fog, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   "foto": null,
+   "via": {
+    "accese": 1
    }
-  ],
+  },
+  "foto_ai": [],
   "musica": null,
   "didascalia": null,
   "testo_tiktok": null,
@@ -6174,7 +6239,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "La storia non dice quante vetrine sono accese: prima di pubblicare controllare che il disegno della via sia quello vero"
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -6200,7 +6265,7 @@
     "testo": "A gennaio avete tenuto accesa la città, un nome alla volta.",
     "foto": null,
     "via": {
-     "accese": 6
+     "accese": 1
     }
    },
    {
@@ -6210,7 +6275,7 @@
    },
    {
     "titolo": "Grazie a chi ha detto sì",
-    "testo": "Ai titolari che ci hanno aperto la porta e hanno acceso la loro vetrina con noi.",
+    "testo": "A chi ci ha aperto la porta per primo, e ha acceso la sua vetrina con noi.",
     "foto": "mc0130-b"
    },
    {
@@ -6223,7 +6288,7 @@
     "testo": "Passa a trovarle. Saluta per nome. È così che si fa il turno.",
     "foto": null,
     "via": {
-     "accese": 6
+     "accese": 1
     }
    },
    {
@@ -6267,7 +6332,8 @@
   "etichetta_ai": true,
   "da_confermare": [
    "se almeno due botteghe hanno detto sì, questo carosello diventa l'album: una slide per bottega con le sue foto vere e il suo nome, pubblicato insieme a fino a cinque botteghe (collaboratori del post); i nomi solo con il consenso scritto",
-   "la slide 1 e la 5 si rimontano col numero vero di vetrine accese (via.accese) e i nomi (via.nomi)"
+   "con più di una bottega accesa, la slide 3 dice «Ai titolari che ci hanno aperto la porta e hanno acceso la loro vetrina con noi.»",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -6287,7 +6353,7 @@
   "gancio": "Quante botteghe visiti in una settimana?",
   "storia": {
    "testo": "Quante botteghe visiti in una settimana?",
-   "adesivo": "quiz",
+   "adesivo": "sondaggio",
    "adesivo_testo": "Quante botteghe visiti in una settimana?",
    "opzioni": [
     "Una",
@@ -6321,11 +6387,11 @@
   "pilastro": "Piacenza resta accesa",
   "obiettivo": "commenti",
   "titolo": "Storia 20:30: invito a nominare",
-  "gancio": "Le avete scritte voi. Aggiungine una.",
+  "gancio": "Le prossime vetrine le scrivete voi. Aggiungine una.",
   "storia": {
-   "testo": "Le avete scritte voi. Aggiungine una.",
+   "testo": "Le prossime vetrine le scrivete voi. Aggiungine una.",
    "adesivo": "domanda",
-   "adesivo_testo": "Le botteghe di gennaio le avete scritte voi. Aggiungi la tua.",
+   "adesivo_testo": "Quale bottega aggiungi alla via?",
    "opzioni": null,
    "foto": null
   },
@@ -6425,7 +6491,7 @@
     "foto": null,
     "stile": "frase",
     "via": {
-     "accese": 4
+     "accese": 1
     }
    },
    {
@@ -6433,12 +6499,8 @@
     "voce": "Domattina, alle sei e mezza, ne vedrai accendere una.",
     "testo": "Domattina, alle sei e mezza…",
     "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "via": {
-     "accese": 5,
-     "da": 4
-    }
+    "foto": "mc0131v-e",
+    "stile": "frase"
    },
    {
     "durata": 3,
@@ -6485,6 +6547,11 @@
     "id": "mc0131v-d",
     "formato": "9:16",
     "prompt": "A paper bag with fresh bread and vegetables in the front basket of a bicycle parked under an arcade in soft morning light, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0131v-e",
+    "formato": "9:16",
+    "prompt": "A single small shop window lighting up at dawn under a brick arcade, blue hour, light fog, the street still empty, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "video_ai": [
@@ -6503,6 +6570,10 @@
    {
     "id": "mc0131v-d",
     "prompt": "A bicycle basket with a paper bag, light shifting slowly, static, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0131v-e",
+    "prompt": "A shop window slowly lighting up at dawn under an arcade, static camera, 5 seconds, photorealistic, no text, no faces"
    }
   ],
   "musica": {
@@ -6522,7 +6593,8 @@
   "primo_commento": "Le botteghe su MyCity: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-31-feed",
   "etichetta_ai": true,
   "da_confermare": [
-   "voce narrante creata con l'AI: etichetta AI accesa"
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
   ],
   "stato": "da_approvare"
  },
@@ -6542,7 +6614,7 @@
   "gancio": "Il tuo gennaio, in una parola?",
   "storia": {
    "testo": "Il tuo gennaio, in una parola?",
-   "adesivo": "quiz",
+   "adesivo": "sondaggio",
    "adesivo_testo": "Il tuo gennaio, in una parola?",
    "opzioni": [
     "Freddo",

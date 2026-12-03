@@ -400,6 +400,10 @@
       s += `<path d="M${ax} ${P} h${aw} v300 h-${aw * 0.12} v-170 a${aw * 0.38} ${aw * 0.38} 0 0 0 -${aw * 0.76} 0 v170 h-${aw * 0.12} z" fill="${['#5A3328', '#6A3A2B', '#4E2C23'][Math.min(2, Math.floor((ax + aw / 2) / 370))]}"/>`;
     }
     s += tende;
+    // più di sei botteghe accese: il disegno ne ha sei, l'ultima tenda dice quante sono in più (collaudo 3/12, N7)
+    if (Math.round(Number(cfg.accese) || 0) > 6) s += `<text x="${ORDINE_VIA[5] * aw + aw / 2}" y="${P + 46}" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="34" fill="${C.panna}">+${Math.round(Number(cfg.accese)) - 5}</text>`;
+    // una via d'esempio (le regole del gioco) lo dice grande: non è un conteggio di botteghe vere (collaudo 3/12, R2)
+    if (cfg.esempio) s += `<g><rect x="380" y="${P - 128}" width="320" height="84" rx="42" fill="${C.panna}"/><text x="540" y="${P - 72}" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="44" letter-spacing="4" fill="${C.terraScuro}">ESEMPIO</text></g>`;
     // il selciato col riflesso delle vetrine
     s += selciato(P + 300, true) + alone;
     // il filo delle luci di Natale che si spegne

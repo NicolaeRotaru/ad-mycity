@@ -141,7 +141,9 @@
     "link": null,
     "primo_commento": null,
     "etichetta_ai": true,
-    "da_confermare": [],
+    "da_confermare": [
+      "Data vera dello spegnimento delle luminarie a Piacenza (Comune): se è dopo il 7 gennaio, riscrivere le frasi sullo spegnimento"
+    ],
     "stato": "da_approvare"
   },
   {
@@ -342,7 +344,8 @@
     "primo_commento": null,
     "etichetta_ai": true,
     "da_confermare": [
-      "Data dei saldi in Emilia-Romagna da confermare (5 gennaio trovato in una fonte sola)"
+      "Data dei saldi in Emilia-Romagna da confermare (5 gennaio trovato in una fonte sola)",
+      "Data vera dello spegnimento delle luminarie a Piacenza (Comune): se è dopo il 7 gennaio, riscrivere le frasi sullo spegnimento"
     ],
     "stato": "da_approvare"
   },
@@ -827,7 +830,8 @@
     "primo_commento": null,
     "etichetta_ai": true,
     "da_confermare": [
-      "Befana in centro il 6 gennaio 2027 da confermare prima di pubblicare"
+      "Befana in centro il 6 gennaio 2027 da confermare prima di pubblicare",
+      "Data vera dello spegnimento delle luminarie a Piacenza (Comune): se è dopo il 7 gennaio, riscrivere le frasi sullo spegnimento"
     ],
     "stato": "da_approvare"
   },
@@ -1021,9 +1025,9 @@
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "visite al sito",
     "titolo": "Storia 08:00: Come si accende una bottega",
-    "gancio": "Come si accende una bottega? Oggi nel feed, in cinque slide.",
+    "gancio": "Come si accende una bottega? Oggi nel feed, in sette slide.",
     "storia": {
-      "testo": "Come si accende una bottega? Oggi nel feed, in cinque slide.",
+      "testo": "Come si accende una bottega? Oggi nel feed, in sette slide.",
       "adesivo": "nessuno",
       "adesivo_testo": null,
       "opzioni": null,
@@ -1386,7 +1390,7 @@
       "adesivo": "quiz",
       "adesivo_testo": "Quanto costa portare a casa la spesa di una bottega?",
       "opzioni": [
-        "3 € per tutto il carrello",
+        "Da 3 €",
         "Dipende dal peso",
         "Gratis sempre"
       ],
@@ -1401,7 +1405,10 @@
     "link": null,
     "primo_commento": null,
     "etichetta_ai": true,
-    "da_confermare": [],
+    "da_confermare": [
+      "Risposta giusta del quiz: «Da 3 €»",
+      "consegna «da 3 €»: 3 € per una bottega con almeno 10 € di spesa; ogni bottega in più, o sotto i 10 €, costa 1 € in più (registro dei fatti, consegna.promessa)"
+    ],
     "stato": "da_approvare"
   },
   {
@@ -1429,8 +1436,8 @@
       },
       {
         "durata": 4.0,
-        "testo": "Scegli dalle botteghe di Piacenza.",
-        "sotto": "pane, miele e non solo",
+        "testo": "Scegli la tua bottega di Piacenza.",
+        "sotto": "e riempi il carrello",
         "foto": "mc0111-b",
         "stile": "frase"
       },
@@ -1450,8 +1457,8 @@
       },
       {
         "durata": 3.5,
-        "testo": "3 € per tutto il carrello.",
-        "sotto": "+1 € per ogni negozio in più",
+        "testo": "Consegna a casa da 3 €.",
+        "sotto": "+1 € per ogni bottega in più o sotto i 10 €",
         "foto": "mc0111-d",
         "stile": "numero"
       },
@@ -1508,8 +1515,8 @@
       "umore": "energico",
       "bpm": 108
     },
-    "didascalia": "MyCity, per chi arriva adesso.\n\nScegli dalle botteghe di Piacenza, scegli la fascia oraria che ti va e ricevi a casa, fino a 5 km dal negozio. Consegna: 3 € per tutto il carrello, +1 € per ogni negozio in più. Il ritiro in bottega è gratis. Si paga in contanti alla consegna.\n\nIl link è nel primo commento.",
-    "testo_tiktok": "Spesa a domicilio a Piacenza: botteghe Piacenza su MyCity, consegna 3 € per tutto il carrello, ritiro gratis. Link nel commento.",
+    "didascalia": "MyCity, per chi arriva adesso.\n\nScegli la tua bottega di Piacenza, scegli la fascia oraria che ti va e ricevi a casa, fino a 5 km dal negozio. Consegna a casa da 3 €: +1 € per ogni bottega in più o sotto i 10 € di spesa. Il ritiro in bottega è gratis. Si paga in contanti alla consegna.\n\nIl link è nel primo commento.",
+    "testo_tiktok": "Spesa a domicilio a Piacenza: botteghe Piacenza su MyCity, consegna da 3 €, ritiro gratis. Link nel commento.",
     "hashtag": [
       "#piacenza",
       "#PiacenzaRestaAccesa",
@@ -1520,7 +1527,13 @@
     "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-11-feed",
     "primo_commento": "Il sito, per chi vuole guardare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-11-feed",
     "etichetta_ai": true,
-    "da_confermare": [],
+    "da_confermare": [
+      "Quante botteghe sono davvero sul sito l'11 gennaio: se sono più di una, la scena 2 torna «Scegli dalle botteghe di Piacenza.»",
+      "Fasce orarie (dalle 7:30 alle 21) e raggio di 5 km: si leggono sul sito alla data",
+      "Pagamento alla data: oggi contanti alla consegna",
+      "Il sito deve prendere ordini l'11 gennaio",
+      "consegna «da 3 €»: 3 € per una bottega con almeno 10 € di spesa; ogni bottega in più, o sotto i 10 €, costa 1 € in più (registro dei fatti, consegna.promessa)"
+    ],
     "stato": "da_approvare"
   },
   {
@@ -1605,7 +1618,7 @@
     "gancio": "Una merceria serve per...",
     "storia": {
       "testo": "Una merceria serve per...",
-      "adesivo": "quiz",
+      "adesivo": "sondaggio",
       "adesivo_testo": "Una merceria serve per...",
       "opzioni": [
         "Un bottone",
@@ -1698,8 +1711,7 @@
         "foto": null,
         "stile": "domanda",
         "via": {
-          "accese": 1,
-          "spegni": false
+          "accese": 1
         }
       }
     ],
@@ -1747,9 +1759,10 @@
     "primo_commento": null,
     "etichetta_ai": true,
     "da_confermare": [
-      "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+      "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
     ],
-    "stato": "da_approvare"
+    "stato": "da_approvare",
+    "loop": "L'ultima domanda torna al suono della prima scena («Il rumore delle forbici sul nastro.»): chi riguarda riparte dallo stesso rumore."
   },
   {
     "id": "mc-2027-01-12-storia-3",
@@ -1872,9 +1885,9 @@
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "commenti",
     "titolo": "Storia 20:30: invito a nominare",
-    "gancio": "Ogni vetrina accesa nasce da un nome scritto da voi.",
+    "gancio": "Dopo la prima, ogni vetrina nasce da un nome scritto da voi.",
     "storia": {
-      "testo": "Ogni vetrina accesa nasce da un nome scritto da voi.",
+      "testo": "Dopo la prima, ogni vetrina nasce da un nome scritto da voi.",
       "adesivo": "domanda",
       "adesivo_testo": "Scrivi il nome della bottega: lo leggiamo noi.",
       "opzioni": null,
@@ -1904,10 +1917,10 @@
     ],
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "visite al sito",
-    "titolo": "Storia 08:00: Un cliente ha scritto il tuo nome",
-    "gancio": "Se un cliente scrive il nome di una bottega, il titolare non lo sa. Finché non glielo diciamo noi.",
+    "titolo": "Storia 08:00: Una bottega chiude",
+    "gancio": "Una bottega chiude e te ne accorgi dopo. Il reel di oggi.",
     "storia": {
-      "testo": "Se un cliente scrive il nome di una bottega, il titolare non lo sa. Finché non glielo diciamo noi.",
+      "testo": "Una bottega chiude e te ne accorgi dopo. Il reel di oggi.",
       "adesivo": "nessuno",
       "adesivo_testo": null,
       "opzioni": null,
@@ -1943,15 +1956,15 @@
     ],
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "commenti",
-    "titolo": "Storia 13:00: un gioco della città: Ti hanno mai ringraziato per un consiglio?",
-    "gancio": "Ti hanno mai ringraziato per un consiglio?",
+    "titolo": "Storia 13:00: un gioco della città: La bottega sotto casa: ci entri ogni settimana?",
+    "gancio": "La bottega sotto casa: ci entri ogni settimana?",
     "storia": {
-      "testo": "Ti hanno mai ringraziato per un consiglio?",
+      "testo": "La bottega sotto casa: ci entri ogni settimana?",
       "adesivo": "sondaggio",
-      "adesivo_testo": "Ti hanno mai ringraziato per un consiglio?",
+      "adesivo_testo": "La bottega sotto casa: ci entri ogni settimana?",
       "opzioni": [
         "Sì",
-        "Non ancora"
+        "Quasi mai"
       ],
       "foto": null
     },
@@ -1980,11 +1993,11 @@
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "commenti",
     "titolo": "Storia 20:30: invito a nominare",
-    "gancio": "Un nome scritto qui è un grazie che arriva alla bottega.",
+    "gancio": "Qual è la bottega che non vuoi veder chiudere?",
     "storia": {
-      "testo": "Un nome scritto qui è un grazie che arriva alla bottega.",
+      "testo": "Qual è la bottega che non vuoi veder chiudere?",
       "adesivo": "domanda",
-      "adesivo_testo": "Chi dovrebbe sapere che qualcuno lo ha nominato?",
+      "adesivo_testo": "Scrivi bottega e via",
       "opzioni": null,
       "foto": null
     },
@@ -2087,7 +2100,7 @@
     "slide": [
       {
         "titolo": "Perché una bottega tiene accesa una via",
-        "testo": "Cinque motivi. Mandalo a chi ne ha una sotto casa.",
+        "testo": "Cinque motivi. Mandalo a chi ne ha una nella sua via.",
         "foto": "mc0115-a"
       },
       {
@@ -2096,7 +2109,7 @@
         "foto": "mc0115-b"
       },
       {
-        "titolo": "2. Sa come ti chiami",
+        "titolo": "2. Ti tiene da parte l'ultima pagnotta",
         "testo": "E sa cosa ti serve, spesso prima di te.",
         "foto": null
       },
@@ -2111,7 +2124,7 @@
         "foto": null
       },
       {
-        "titolo": "5. Non ha un orario di pietà",
+        "titolo": "5. Resta aperta anche col freddo",
         "testo": "Resta lì anche quando fa freddo e le strade sono vuote.",
         "foto": "mc0115-d"
       },
@@ -2147,7 +2160,7 @@
       "umore": "calmo",
       "bpm": 80
     },
-    "didascalia": "Perché una bottega tiene accesa una via? Cinque motivi.\n\nLa luce della vetrina fa strada. Sa come ti chiami. Alza la saracinesca per prima. Fa girare la via. Resta lì quando fa freddo.\n\nA Piacenza ce n'è una sotto casa tua. Scrivi nei commenti quale.",
+    "didascalia": "Perché una bottega tiene accesa una via? Cinque motivi.\n\nLa luce della vetrina fa strada. Ti tiene da parte l'ultima pagnotta. Alza la saracinesca per prima. Fa girare la via. Resta lì quando fa freddo.\n\nA Piacenza ce n'è una nella tua via. Scrivi nei commenti quale (solo la via, niente numero civico).",
     "testo_tiktok": "Perché una bottega tiene accesa la via? Cinque motivi. Quale bottega tiene accesa la tua via, a Piacenza? Scrivila nei commenti.",
     "hashtag": [
       "#piacenza",
@@ -2294,14 +2307,13 @@
       },
       {
         "durata": 4.5,
-        "voce": "Conosci un fruttivendolo che tiene accesa la tua via? Scrivila nei commenti.",
+        "voce": "Conosci un fruttivendolo che tiene accesa la tua via? Scrivilo nei commenti.",
         "testo": "Conosci un fruttivendolo che tiene accesa la tua via?",
-        "sotto": "scrivila nei commenti",
+        "sotto": "scrivilo nei commenti",
         "foto": null,
         "stile": "domanda",
         "via": {
-          "accese": 1,
-          "spegni": false
+          "accese": 1
         }
       }
     ],
@@ -2349,9 +2361,10 @@
     "primo_commento": null,
     "etichetta_ai": true,
     "da_confermare": [
-      "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+      "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
     ],
-    "stato": "da_approvare"
+    "stato": "da_approvare",
+    "loop": "L'ultima domanda torna al suono della prima scena («Il profumo delle arance aperte.»): chi riguarda riparte dallo stesso rumore."
   },
   {
     "id": "mc-2027-01-16-storia-2",
@@ -2369,7 +2382,7 @@
     "gancio": "Frutta e verdura di gennaio: cosa non manca mai?",
     "storia": {
       "testo": "Frutta e verdura di gennaio: cosa non manca mai?",
-      "adesivo": "quiz",
+      "adesivo": "sondaggio",
       "adesivo_testo": "Frutta e verdura di gennaio: cosa non manca mai?",
       "opzioni": [
         "Arance",
@@ -2544,9 +2557,9 @@
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "visite al sito",
     "titolo": "Storia 08:00: Titolare: ti hanno nominato?",
-    "gancio": "Titolare, se ci leggi: se un cliente scrive il nome della tua bottega, ti scriviamo noi.",
+    "gancio": "Titolare: se ti nominano e ti scegliamo, ti scriviamo noi.",
     "storia": {
-      "testo": "Titolare, se ci leggi: se un cliente scrive il nome della tua bottega, ti scriviamo noi.",
+      "testo": "Titolare: se ti nominano e ti scegliamo, ti scriviamo noi.",
       "adesivo": "nessuno",
       "adesivo_testo": null,
       "opzioni": null,
@@ -2580,7 +2593,7 @@
     "gancio": "Sai chi sono i clienti che ti nominano?",
     "storia": {
       "testo": "Sai chi sono i clienti che ti nominano?",
-      "adesivo": "quiz",
+      "adesivo": "sondaggio",
       "adesivo_testo": "Sai chi sono i clienti che ti nominano?",
       "opzioni": [
         "Quasi tutti",
@@ -2633,8 +2646,8 @@
       },
       {
         "durata": 3,
-        "testo": "...ti scriviamo noi, in privato.",
-        "sotto": null,
+        "testo": "...e la scegliamo, ti scriviamo noi.",
+        "sotto": "fino a tre a settimana, in privato",
         "foto": "mc0118-c",
         "stile": "frase"
       },
@@ -2705,8 +2718,8 @@
       "umore": "caldo",
       "bpm": 96
     },
-    "didascalia": "Hai una bottega a Piacenza e un cliente ha scritto il tuo nome sotto un nostro post?\n\nAllora ti scriviamo noi, in privato. Se ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme: sul tuo profilo e sul nostro. La tua vetrina si accende nel disegno della via.\n\nSe dici no, non succede niente.\n\nEntrare e stare su MyCity è gratis; si paga il 10% solo su quello che vendi tramite MyCity.\n\nVuoi sapere di più? Scrivici ENTRO in messaggio privato.",
-    "testo_tiktok": "Titolari di Piacenza: un cliente ha scritto il nome della tua bottega? Ti scriviamo noi. Entrare su MyCity è gratis. Scrivi ENTRO in DM.",
+    "didascalia": "Hai una bottega a Piacenza e un cliente ha scritto il tuo nome sotto un nostro post?\n\nOgni settimana ne scegliamo fino a tre: a quei titolari scriviamo noi, in privato. Se ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme: sul tuo profilo e sul nostro. La tua vetrina si accende nel disegno della via.\n\nSe dici no, non succede niente.\n\nEntrare e stare su MyCity è gratis; si paga il 10% solo su quello che vendi tramite MyCity.\n\nVuoi sapere di più? Scrivici ENTRO in messaggio privato.",
+    "testo_tiktok": "Titolari di Piacenza: ogni settimana scegliamo fino a tre botteghe nominate dai clienti, e a loro scriviamo noi. Entrare su MyCity è gratis, paghi il 10% solo su quello che vendi. Scrivi ENTRO in DM.",
     "hashtag": [
       "#piacenza",
       "#PiacenzaRestaAccesa",
@@ -2890,14 +2903,13 @@
       },
       {
         "durata": 4.5,
-        "voce": "Conosci un calzolaio che tiene accesa la tua via? Scrivila nei commenti.",
+        "voce": "Conosci un calzolaio che tiene accesa la tua via? Scrivilo nei commenti.",
         "testo": "Conosci un calzolaio che tiene accesa la tua via?",
-        "sotto": "scrivila nei commenti",
+        "sotto": "scrivilo nei commenti",
         "foto": null,
         "stile": "domanda",
         "via": {
-          "accese": 1,
-          "spegni": false
+          "accese": 1
         }
       }
     ],
@@ -2945,9 +2957,10 @@
     "primo_commento": null,
     "etichetta_ai": true,
     "da_confermare": [
-      "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+      "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
     ],
-    "stato": "da_approvare"
+    "stato": "da_approvare",
+    "loop": "L'ultima domanda torna al suono della prima scena («Il colpo secco sulla suola.»): chi riguarda riparte dallo stesso rumore."
   },
   {
     "id": "mc-2027-01-19-storia-3",
@@ -3070,9 +3083,9 @@
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "commenti",
     "titolo": "Storia 20:30: invito a nominare",
-    "gancio": "Un nome scritto da voi, una vetrina accesa.",
+    "gancio": "Un nome scritto da voi, la prossima vetrina accesa.",
     "storia": {
-      "testo": "Un nome scritto da voi, una vetrina accesa.",
+      "testo": "Un nome scritto da voi, la prossima vetrina accesa.",
       "adesivo": "domanda",
       "adesivo_testo": "Quale bottega non vorresti mai vedere spenta?",
       "opzioni": null,
@@ -3145,7 +3158,7 @@
     "gancio": "A che ora si sveglia chi apre la bottega?",
     "storia": {
       "testo": "A che ora si sveglia chi apre la bottega?",
-      "adesivo": "quiz",
+      "adesivo": "sondaggio",
       "adesivo_testo": "A che ora si sveglia chi apre la bottega?",
       "opzioni": [
         "Alle 5",
@@ -3301,7 +3314,7 @@
       },
       {
         "titolo": "3. Niente spese di consegna",
-        "testo": "Il ritiro è gratis. La consegna a casa invece costa 3 € per tutto il carrello, +1 € per ogni negozio in più.",
+        "testo": "Il ritiro è gratis. La consegna a casa parte da 3 €: +1 € per ogni bottega in più o sotto i 10 € di spesa.",
         "foto": null
       },
       {
@@ -3346,7 +3359,7 @@
       "umore": "caldo",
       "bpm": 92
     },
-    "didascalia": "Il ritiro in bottega, su MyCity, è gratis.\n\nScegli i prodotti sul sito, al posto della consegna scegli il ritiro, poi passa in bottega: entri, saluti, ritiri. La consegna a casa invece costa 3 € per tutto il carrello, +1 € per ogni negozio in più.\n\nA Piacenza una passeggiata sotto i portici fa bene a te e alla via. Dove ritiri tu? Scrivilo nei commenti.",
+    "didascalia": "Il ritiro in bottega, su MyCity, è gratis.\n\nScegli i prodotti sul sito, al posto della consegna scegli il ritiro, poi passa in bottega: entri, saluti, ritiri. La consegna a casa invece parte da 3 €: +1 € per ogni bottega in più o sotto i 10 € di spesa.\n\nA Piacenza una passeggiata sotto i portici fa bene a te e alla via. Dove ritiri tu? Scrivilo nei commenti.",
     "testo_tiktok": "Ritiro in bottega gratis a Piacenza: scegli su MyCity, passa e ritiri. Botteghe Piacenza, spesa a domicilio o ritiro. Link nel commento.",
     "hashtag": [
       "#piacenza",
@@ -3359,7 +3372,8 @@
     "primo_commento": "Il sito, per chi vuole guardare: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-22-feed",
     "etichetta_ai": true,
     "da_confermare": [
-      "Verificare sul sito come si chiama l'opzione del ritiro e come si paga al ritiro: il post non dice niente sul pagamento al ritiro"
+      "Verificare sul sito come si chiama l'opzione del ritiro e come si paga al ritiro: il post non dice niente sul pagamento al ritiro",
+      "consegna «da 3 €»: 3 € per una bottega con almeno 10 € di spesa; ogni bottega in più, o sotto i 10 €, costa 1 € in più (registro dei fatti, consegna.promessa)"
     ],
     "stato": "da_approvare"
   },
@@ -3501,8 +3515,7 @@
         "foto": null,
         "stile": "domanda",
         "via": {
-          "accese": 1,
-          "spegni": false
+          "accese": 1
         }
       }
     ],
@@ -3550,9 +3563,10 @@
     "primo_commento": null,
     "etichetta_ai": true,
     "da_confermare": [
-      "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+      "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
     ],
-    "stato": "da_approvare"
+    "stato": "da_approvare",
+    "loop": "L'ultima domanda torna al suono della prima scena («Il fruscio della carta sul mazzo.»): chi riguarda riparte dallo stesso rumore."
   },
   {
     "id": "mc-2027-01-23-storia-2",
@@ -3570,7 +3584,7 @@
     "gancio": "A gennaio, un mazzo di fiori per...",
     "storia": {
       "testo": "A gennaio, un mazzo di fiori per...",
-      "adesivo": "quiz",
+      "adesivo": "sondaggio",
       "adesivo_testo": "A gennaio, un mazzo di fiori per...",
       "opzioni": [
         "Me",
@@ -3712,9 +3726,9 @@
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "commenti",
     "titolo": "Storia 20:30: invito a nominare",
-    "gancio": "Scrivi il suo nome. Se c'è ancora, gli arriva.",
+    "gancio": "Scrivi il suo nome: li leggiamo uno per uno.",
     "storia": {
-      "testo": "Scrivi il suo nome. Se c'è ancora, gli arriva.",
+      "testo": "Scrivi il suo nome: li leggiamo uno per uno.",
       "adesivo": "domanda",
       "adesivo_testo": "Quale negozio ti conosce da quando eri bambino?",
       "opzioni": null,
@@ -3781,7 +3795,7 @@
     "gancio": "Una vetrina in più, per una bottega, vale...",
     "storia": {
       "testo": "Una vetrina in più, per una bottega, vale...",
-      "adesivo": "quiz",
+      "adesivo": "sondaggio",
       "adesivo_testo": "Una vetrina in più, per una bottega, vale...",
       "opzioni": [
         "Qualche cliente",
@@ -3821,7 +3835,7 @@
       {
         "durata": 2.5,
         "testo": "Una vetrina in più. Gratis.",
-        "sotto": null,
+        "sotto": "Entri gratis, paghi il 10% solo su quello che vendi.",
         "foto": "mc0125-a",
         "stile": "gancio"
       },
@@ -4088,8 +4102,7 @@
         "foto": null,
         "stile": "domanda",
         "via": {
-          "accese": 1,
-          "spegni": false
+          "accese": 1
         }
       }
     ],
@@ -4137,9 +4150,10 @@
     "primo_commento": null,
     "etichetta_ai": true,
     "da_confermare": [
-      "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+      "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
     ],
-    "stato": "da_approvare"
+    "stato": "da_approvare",
+    "loop": "L'ultima domanda torna al suono della prima scena («Il sibilo dell'affettatrice.»): chi riguarda riparte dallo stesso rumore."
   },
   {
     "id": "mc-2027-01-26-storia-3",
@@ -4262,9 +4276,9 @@
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "commenti",
     "titolo": "Storia 20:30: invito a nominare",
-    "gancio": "Ogni vetrina accesa è un nome che avete scritto voi.",
+    "gancio": "Dopo la prima, ogni vetrina è un nome che avete scritto voi.",
     "storia": {
-      "testo": "Ogni vetrina accesa è un nome che avete scritto voi.",
+      "testo": "Dopo la prima, ogni vetrina è un nome che avete scritto voi.",
       "adesivo": "domanda",
       "adesivo_testo": "Quale bottega merita una vetrina in più?",
       "opzioni": null,
@@ -4294,22 +4308,19 @@
     ],
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "visite al sito",
-    "titolo": "Storia 08:00: Questa è la via che avete acceso",
-    "gancio": "Questa è la via che avete acceso.",
+    "titolo": "Storia 08:00: La via che abbiamo acceso insieme",
+    "gancio": "Questa è la via che abbiamo acceso insieme.",
     "storia": {
-      "testo": "Questa è la via che avete acceso.",
+      "testo": "Questa è la via che abbiamo acceso insieme.",
       "adesivo": "nessuno",
       "adesivo_testo": null,
       "opzioni": null,
-      "foto": "mc0128-st1"
-    },
-    "foto_ai": [
-      {
-        "id": "mc0128-st1",
-        "formato": "9:16",
-        "prompt": "Long foggy brick arcade at blue hour with many warm shop windows glowing in a row, no people, 24mm f/2.8, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      "foto": null,
+      "via": {
+        "accese": 1
       }
-    ],
+    },
+    "foto_ai": [],
     "musica": null,
     "didascalia": null,
     "testo_tiktok": null,
@@ -4319,7 +4330,7 @@
     "primo_commento": null,
     "etichetta_ai": true,
     "da_confermare": [
-      "La storia non dice quante vetrine sono accese: prima di pubblicare controllare che il disegno della via sia quello vero"
+      "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
     ],
     "stato": "da_approvare"
   },
@@ -4335,12 +4346,12 @@
     ],
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "commenti",
-    "titolo": "Storia 13:00: un gioco della città: Ti ricordi una bottega che avete nominato?",
-    "gancio": "Ti ricordi una bottega che avete nominato?",
+    "titolo": "Storia 13:00: un gioco della città: Ti ricordi una bottega che hai nominato?",
+    "gancio": "Ti ricordi una bottega che hai nominato?",
     "storia": {
-      "testo": "Ti ricordi una bottega che avete nominato?",
+      "testo": "Ti ricordi una bottega che hai nominato?",
       "adesivo": "sondaggio",
-      "adesivo_testo": "Ti ricordi una bottega che avete nominato?",
+      "adesivo_testo": "Ti ricordi una bottega che hai nominato?",
       "opzioni": [
         "Sì",
         "Non ancora"
@@ -4372,9 +4383,9 @@
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "commenti",
     "titolo": "Storia 20:30: invito a nominare",
-    "gancio": "Ogni vetrina accesa è un nome scritto da voi.",
+    "gancio": "Dopo la prima, ogni vetrina è un nome scritto da voi.",
     "storia": {
-      "testo": "Ogni vetrina accesa è un nome scritto da voi.",
+      "testo": "Dopo la prima, ogni vetrina è un nome scritto da voi.",
       "adesivo": "domanda",
       "adesivo_testo": "Manca una vetrina nella via? Scrivi quale.",
       "opzioni": null,
@@ -4404,10 +4415,10 @@
     ],
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "visite al sito",
-    "titolo": "Storia 08:00: Titolare: a febbraio la tua vetrina",
-    "gancio": "Titolari: a febbraio la tua vetrina, accesa.",
+    "titolo": "Storia 08:00: Titolare: a febbraio, la tua vetrina su MyCity",
+    "gancio": "Titolari: a febbraio, la tua vetrina su MyCity.",
     "storia": {
-      "testo": "Titolari: a febbraio la tua vetrina, accesa.",
+      "testo": "Titolari: a febbraio, la tua vetrina su MyCity.",
       "adesivo": "nessuno",
       "adesivo_testo": null,
       "opzioni": null,
@@ -4437,12 +4448,12 @@
     ],
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "commenti",
-    "titolo": "Storia 13:00: un gioco della città: Febbraio: una bottega nuova, quale vorresti?",
-    "gancio": "Febbraio: una bottega nuova, quale vorresti?",
+    "titolo": "Storia 13:00: un gioco della città: Una bottega nuova su MyCity: quale vorresti?",
+    "gancio": "Una bottega nuova su MyCity: quale vorresti?",
     "storia": {
-      "testo": "Febbraio: una bottega nuova, quale vorresti?",
-      "adesivo": "quiz",
-      "adesivo_testo": "Febbraio: una bottega nuova, quale vorresti?",
+      "testo": "Una bottega nuova su MyCity: quale vorresti?",
+      "adesivo": "sondaggio",
+      "adesivo_testo": "Una bottega nuova su MyCity: quale vorresti?",
       "opzioni": [
         "Un panificio",
         "Una libreria",
@@ -4475,11 +4486,11 @@
     ],
     "pilastro": "Per i titolari",
     "obiettivo": "iscrizioni negozi",
-    "titolo": "Titolare: a febbraio la tua vetrina, accesa",
-    "gancio": "A febbraio la tua vetrina, accesa.",
+    "titolo": "Titolare: a febbraio, la tua vetrina su MyCity",
+    "gancio": "A febbraio, la tua vetrina su MyCity.",
     "slide": [
       {
-        "titolo": "A febbraio la tua vetrina, accesa",
+        "titolo": "A febbraio, la tua vetrina su MyCity",
         "testo": "Per i titolari di Piacenza. Cinque cose da sapere.",
         "foto": "mc0129-a"
       },
@@ -4499,13 +4510,13 @@
         "foto": null
       },
       {
-        "titolo": "4. Ogni settimana accendiamo le botteghe nominate",
-        "testo": "Se un cliente ti nomina e dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme a te.",
+        "titolo": "4. Fino a tre botteghe a settimana",
+        "testo": "Se ti scegliamo e dici sì, ti facciamo un reel gratis e lo pubblichiamo con te.",
         "foto": "mc0129-c"
       },
       {
         "titolo": "5. La tua vetrina nel disegno della via",
-        "testo": "Ogni bottega accesa ha il suo posto nella via che i piacentini stanno accendendo.",
+        "testo": "Ogni bottega che dice sì ha il suo posto nella nostra via disegnata.",
         "foto": "mc0129-d"
       },
       {
@@ -4540,7 +4551,7 @@
       "umore": "calmo",
       "bpm": 88
     },
-    "didascalia": "Titolari di Piacenza: a febbraio la tua vetrina, accesa.\n\nEntrare e stare su MyCity è gratis. Si paga il 10% solo su quello che vendi tramite MyCity. I tuoi clienti restano tuoi.\n\nSe un cliente ti nomina e ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme a te.\n\nVuoi sapere come funziona? Scrivici ENTRO in messaggio privato, senza impegno.",
+    "didascalia": "Titolari di Piacenza: a febbraio, la tua vetrina su MyCity.\n\nEntrare e stare su MyCity è gratis. Si paga il 10% solo su quello che vendi tramite MyCity. I tuoi clienti restano tuoi.\n\nOgni settimana scegliamo fino a tre botteghe fra quelle nominate dai clienti: se ti scegliamo e ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme a te.\n\nVuoi sapere come funziona? Scrivici ENTRO in messaggio privato, senza impegno.",
     "testo_tiktok": "Titolari di Piacenza: a febbraio la tua vetrina su MyCity. Gratis entrare, 10% solo su quello che vendi. Scrivi ENTRO in DM.",
     "hashtag": [
       "#piacenza",
@@ -4572,7 +4583,7 @@
     "storia": {
       "testo": "Conosci un titolare? Mandagli il carosello.",
       "adesivo": "domanda",
-      "adesivo_testo": "Febbraio si avvicina: quale bottega vuoi vedere accesa?",
+      "adesivo_testo": "Quale bottega vorresti trovare su MyCity?",
       "opzioni": null,
       "foto": null
     },
@@ -4607,15 +4618,12 @@
       "adesivo": "nessuno",
       "adesivo_testo": null,
       "opzioni": null,
-      "foto": "mc0130-st1"
-    },
-    "foto_ai": [
-      {
-        "id": "mc0130-st1",
-        "formato": "9:16",
-        "prompt": "Many small warm shop windows glowing in a row along a brick arcade at night, light fog, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+      "foto": null,
+      "via": {
+        "accese": 1
       }
-    ],
+    },
+    "foto_ai": [],
     "musica": null,
     "didascalia": null,
     "testo_tiktok": null,
@@ -4625,7 +4633,7 @@
     "primo_commento": null,
     "etichetta_ai": true,
     "da_confermare": [
-      "La storia non dice quante vetrine sono accese: prima di pubblicare controllare che il disegno della via sia quello vero"
+      "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
     ],
     "stato": "da_approvare"
   },
@@ -4645,7 +4653,7 @@
     "gancio": "Quante botteghe visiti in una settimana?",
     "storia": {
       "testo": "Quante botteghe visiti in una settimana?",
-      "adesivo": "quiz",
+      "adesivo": "sondaggio",
       "adesivo_testo": "Quante botteghe visiti in una settimana?",
       "opzioni": [
         "Una",
@@ -4679,11 +4687,11 @@
     "pilastro": "Piacenza resta accesa",
     "obiettivo": "commenti",
     "titolo": "Storia 20:30: invito a nominare",
-    "gancio": "Le avete scritte voi. Aggiungine una.",
+    "gancio": "Le prossime vetrine le scrivete voi. Aggiungine una.",
     "storia": {
-      "testo": "Le avete scritte voi. Aggiungine una.",
+      "testo": "Le prossime vetrine le scrivete voi. Aggiungine una.",
       "adesivo": "domanda",
-      "adesivo_testo": "Le botteghe di gennaio le avete scritte voi. Aggiungi la tua.",
+      "adesivo_testo": "Quale bottega aggiungi alla via?",
       "opzioni": null,
       "foto": null
     },
@@ -4754,7 +4762,7 @@
     "gancio": "Il tuo gennaio, in una parola?",
     "storia": {
       "testo": "Il tuo gennaio, in una parola?",
-      "adesivo": "quiz",
+      "adesivo": "sondaggio",
       "adesivo_testo": "Il tuo gennaio, in una parola?",
       "opzioni": [
         "Freddo",

@@ -1,23 +1,21 @@
 {
  "modello": "kokoro-82m-v1.0 (Apache 2.0) · im_nicola",
  "durate": [
-  3.344,
-  3.265,
-  2.664,
-  2.456,
-  2.978,
-  3.657,
-  2.795,
-  3.187
+  2.743,
+  4.415,
+  2.56,
+  4.101,
+  3.814,
+  4.754,
+  3.396
  ],
  "testi": [
-  "Febbraio arriva lunedì. Con San Valentino e Carnevale.",
-  "Un mese fa ti abbiamo dato un piano in quattro settimane.",
-  "La scheda, le foto, le recensioni, il profilo.",
-  "Quante ne hai fatte davvero? Sii sincero.",
-  "Tutte e quattro? Complimenti, sei pronto per febbraio.",
-  "Nessuna? Succede: il tempo per farlo è sempre quello che manca.",
-  "Le possiamo fare noi, al posto tuo, ogni mese.",
-  "Scrivici DIAGNOSI: guardiamo insieme da dove partire."
+  "Quest'anno San Valentino cade di domenica.",
+  "Chi ti cerca quel giorno non telefona: guarda la scheda Google.",
+  "E se la scheda dice «chiuso», va da un altro.",
+  "Se apri, segna adesso l'orario di domenica 14 sulla scheda.",
+  "Se resti chiuso, segnalo lo stesso: chi ti cerca lo sa prima.",
+  "Vuoi che guardiamo insieme la tua scheda prima di febbraio? Scrivici DIAGNOSI.",
+  "Allora: domenica 14, la tua scheda cosa dice?"
  ]
 }

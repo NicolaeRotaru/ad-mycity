@@ -42,30 +42,30 @@ def reel(giorno, ora, titolo, gancio, scene, foto, didascalia, tiktok, pilastro,
 
 V = []
 
-# sabato 2 gennaio: il lancio del piano
+# sabato 2 gennaio: il lancio del piano (riscritto dal collaudo del 3/12: una domanda, una sola azione)
 V.append(reel(
-    '2027-01-02', '11:00', 'A gennaio hai tempo: i tuoi clienti ti cercano lo stesso', 'A gennaio hai più tempo.',
-    [sc('A gennaio hai più tempo.', 'A gennaio entra meno gente. Hai più tempo.', 2.5, 'F', 'gancio'),
-     sc('I tuoi clienti ti cercano lo stesso.', 'Ma i tuoi clienti ti cercano lo stesso. Sul telefono.', 3.5, 'F'),
-     sc('Cosa trovano? Orari, foto, recensioni.', 'E cosa trovano? Gli orari, le foto, le recensioni.', 3.5, 'F'),
-     sc('Ti diamo un piano: quattro settimane.', 'Ti diamo un piano: quattro settimane, una cosa alla volta.', 3.5, None),
-     sc('Scheda Google, foto, recensioni, profilo.', 'La scheda Google. Le foto. Le recensioni. Il profilo e il sito.', 4, 'F'),
-     sc('Cinque minuti al giorno.', 'Cinque minuti al giorno. Ogni mattina, nelle storie, il compito.', 4, 'F'),
-     sc('Il piano di gennaio comincia lunedì.', 'Il piano di gennaio comincia lunedì. Seguici per non perderlo.', 3.5, None, 'cta', sotto='Salva il video.')],
-    ['a quiet small shop interior on a winter morning, the owner seen from behind arranging shelves, soft window light',
-     'hands of a shop owner holding a smartphone behind a wooden counter, the screen glowing but unreadable',
-     'a person seen from behind on a city sidewalk in winter looking at a phone, blurred shop windows, cold light',
-     'a paper notebook with a hand-drawn four-column weekly plan, pencil, coffee cup on a wooden counter, the handwriting blurred and unreadable',
-     'a ceramic mug of coffee and a phone on a counter at opening time, a kitchen timer next to them, warm early light'],
-    'A gennaio entra meno gente e hai più tempo. Ma i tuoi clienti ti cercano lo stesso, sul telefono: orari, foto, recensioni.\n\n'
-    'Per questo abbiamo fatto «Il piano di gennaio»: quattro settimane, una cosa alla volta, cinque minuti al giorno.\n'
+    '2027-01-02', '11:00', 'Gennaio è più calmo? Usalo per farti trovare', 'Gennaio è più calmo? Usalo.',
+    [sc('Gennaio è più calmo? Usalo.', 'Gennaio è più calmo? Usalo.', 2, 'F', 'gancio'),
+     sc('Sul telefono ti cercano lo stesso.', 'Entra meno gente. Ma sul telefono ti cercano lo stesso.', 3.5, 'F'),
+     sc('Orari giusti? Foto recenti? Risposte?', 'E cosa trovano? Gli orari giusti? Foto recenti? Le risposte alle recensioni?', 3.5, 'F'),
+     sc('Da lunedì 4: un compito al giorno.', 'Da lunedì 4, ogni mattina nelle storie, un compito da cinque minuti.', 3.5, 'F', sotto='Cinque minuti, nelle storie.'),
+     sc('Scheda, foto, recensioni, profilo e sito.', 'Quattro settimane: la scheda Google, le foto, le recensioni, il profilo e il sito.', 3.5, 'F'),
+     sc('Scrivici DIAGNOSI in DM.', 'Vuoi sapere da dove partire? Scrivici DIAGNOSI in privato.', 3.5, None, sotto='La diagnosi è gratis.'),
+     sc('Calmo, sì. Ma non sul telefono.', 'Calmo, sì. Ma non sul telefono.', 2, None, 'cta', sotto='Scrivici DIAGNOSI in DM.')],
+    ['an empty counter of a small local business on a quiet winter morning, hands of the owner tidying small items, soft window light',
+     'a hand holding a smartphone on a city sidewalk in winter, the screen blurred and unreadable, blurred shop windows behind, cold light',
+     'a smartphone lying on a wooden counter showing a blurred business listing with photos, nothing readable, warm light',
+     'a small cup of espresso and a phone on a counter at opening time, warm early light',
+     'a paper notebook with a hand-drawn four-column plan and a pencil on a wooden counter, the handwriting blurred and unreadable'],
+    'Gennaio è più calmo? Usalo. Entra meno gente, ma sul telefono i clienti ti cercano lo stesso: orari, foto, recensioni.\n\n'
+    'Da lunedì 4 parte «Il piano di gennaio»: quattro settimane, una cosa alla volta, un compito da cinque minuti ogni mattina nelle storie. '
     'Prima la scheda Google, poi le foto, poi le recensioni, poi il profilo e il sito.\n\n'
-    'Comincia lunedì 4. Salva il video e seguici: ogni mattina nelle storie c\'è il compito del giorno.',
-    'Titolari di Piacenza: a gennaio hai più tempo, usalo per farti trovare. Il piano di gennaio comincia lunedì. #piacenza',
-    'Il tempo del titolare', 'salvataggi',
-    'Promette una cosa piccola e concreta (cinque minuti al giorno) nel mese in cui il titolare ha davvero tempo: si salva per seguirla.',
-    'L\'annuncio di una serie, con la data di partenza', 'Tu da cosa cominceresti?',
-    'L\'ultima scena torna sul titolare della prima, che ora ha un piano.', umore='calmo', bpm=88,
+    'Vuoi sapere da dove partire? Scrivici DIAGNOSI in privato. La diagnosi è gratis.',
+    'Titolari di Piacenza: gennaio è più calmo? Usalo. Da lunedì 4 il piano di gennaio, un compito al giorno nelle storie. Scrivi DIAGNOSI. #piacenza',
+    'Il tempo del titolare', 'messaggi',
+    'Una domanda che il titolare si fa davvero a gennaio e una sola azione, DIAGNOSI: chi guarda sa cosa fare, e da lunedì ha un compito al giorno.',
+    'La domanda del mese calmo, con un piano e una sola azione', 'Scrivici DIAGNOSI in DM',
+    '«Calmo, sì» risponde alla domanda della prima scena: si riparte da «Gennaio è più calmo?».', umore='calmo', bpm=88,
     primo_commento='Il piano, settimana per settimana: scheda Google (4-10), foto (11-17), recensioni (18-24), profilo e sito (25-31).'))
 
 # giovedì 7 gennaio: l'orario di dicembre ancora sulla scheda
@@ -232,32 +232,32 @@ V.append(reel(
     'L\'ultima scena torna sulla recensione della prima, adesso con una risposta.', umore='calmo', bpm=84,
     hashtag=['#piacenza', '#attivitàpiacenza', '#recensionigoogle', '#pianodigennaio']))
 
-# giovedì 28 gennaio: febbraio arriva lunedì
+# giovedì 28 gennaio: San Valentino cade di domenica (riscritto dal collaudo del 3/12: era il terzo bilancio del mese)
 V.append(reel(
-    '2027-01-28', '14:30', 'Febbraio arriva lunedì: il piano l\'hai fatto?', 'Febbraio arriva lunedì.',
-    [sc('Febbraio arriva lunedì.', 'Febbraio arriva lunedì. Con San Valentino e Carnevale.', 3.5, 'F', 'gancio'),
-     sc('Un mese fa ti abbiamo dato un piano.', 'Un mese fa ti abbiamo dato un piano in quattro settimane.', 3.5, None),
-     sc('Scheda. Foto. Recensioni. Profilo.', 'La scheda, le foto, le recensioni, il profilo.', 3, 'F'),
-     sc('Quante ne hai fatte davvero?', 'Quante ne hai fatte davvero? Sii sincero.', 2.5, None),
-     sc('Tutte e quattro? Complimenti.', 'Tutte e quattro? Complimenti, sei pronto per febbraio.', 3.5, 'F'),
-     sc('Nessuna? Succede.', 'Nessuna? Succede: il tempo per farlo è sempre quello che manca.', 4, 'F'),
-     sc('Le possiamo fare noi, ogni mese.', 'Le possiamo fare noi, al posto tuo, ogni mese.', 3, 'F'),
-     sc('Scrivici DIAGNOSI: partiamo da lì.', 'Scrivici DIAGNOSI: guardiamo insieme da dove partire.', 3.5, None, 'cta', sotto='La diagnosi è gratis.')],
-    ['a wall calendar page turning from January to February in a small shop back room, blurred and unreadable dates, soft light',
-     'a shop owner seen from behind checking a phone at the counter, a paper checklist next to it, morning light',
-     'a shop owner seen from behind relaxed, leaning on the counter with a coffee, warm afternoon light',
-     'a busy shop owner seen from behind carrying boxes in a back room, slightly blurred motion',
-     'two people seen from behind at a shop counter looking at a laptop together, the screen unreadable, warm light'],
-    'Febbraio arriva lunedì, con San Valentino e Carnevale. Un mese fa ti abbiamo dato un piano in quattro settimane: scheda Google, foto, recensioni, profilo.\n\n'
-    'Quante ne hai fatte davvero? Tutte e quattro: complimenti, sei pronto. Nessuna: succede, il tempo è sempre quello che manca.\n'
-    'Le possiamo fare noi, al posto tuo, ogni mese.\n\n'
-    'Scrivici DIAGNOSI in privato: guardiamo insieme da dove partire. La diagnosi è gratis.',
-    'Titolari di Piacenza: febbraio arriva lunedì. Il piano di gennaio, quante cose hai fatto? #piacenza #attivitàpiacenza',
+    '2027-01-28', '14:30', 'San Valentino cade di domenica: la tua scheda cosa dice?', 'San Valentino cade di domenica.',
+    [sc('San Valentino cade di domenica.', 'Quest\'anno San Valentino cade di domenica.', 3, 'F', 'gancio'),
+     sc('Quel giorno ti cercano sulla scheda Google.', 'Chi ti cerca quel giorno non telefona: guarda la scheda Google.', 3, 'F'),
+     sc('Se dice «chiuso», va da un altro.', 'E se la scheda dice «chiuso», va da un altro.', 3, 'F'),
+     sc('Apri? Segna adesso l\'orario del 14.', 'Se apri, segna adesso l\'orario di domenica 14 sulla scheda.', 3.5, 'F'),
+     sc('Chiuso? Segnalo lo stesso.', 'Se resti chiuso, segnalo lo stesso: chi ti cerca lo sa prima.', 3, 'F'),
+     sc('Scrivici DIAGNOSI in DM.', 'Vuoi che guardiamo insieme la tua scheda prima di febbraio? Scrivici DIAGNOSI.', 3.5, None, sotto='La diagnosi è gratis.'),
+     sc('Domenica 14: la tua scheda cosa dice?', 'Allora: domenica 14, la tua scheda cosa dice?', 2.5, None, 'cta')],
+    ['a small shop window with a little paper heart in the corner, nothing readable, winter afternoon light, no people',
+     'a hand holding a smartphone, the screen blurred and unreadable, a winter street blurred behind',
+     'a metal roller shutter pulled down on a Sunday morning, empty street, cold light, no people',
+     'a wall calendar on a wooden board in a small back room, the dates blurred and unreadable, a pencil hanging on a string',
+     'a hand turning a blank sign on a glass door, warm light inside, nothing readable'],
+    'Quest\'anno San Valentino cade di domenica, il 14 febbraio. Chi ti cerca quel giorno non telefona: guarda la scheda Google. Se dice «chiuso», va da un altro.\n\n'
+    'Se apri, segna adesso l\'orario di quella domenica. Se resti chiuso, segnalo lo stesso: chi ti cerca lo sa prima.\n\n'
+    'Vuoi che guardiamo insieme la tua scheda prima di febbraio? Scrivici DIAGNOSI in privato. La diagnosi è gratis.',
+    'Titolari di Piacenza: San Valentino cade di domenica. La tua scheda Google cosa dice il 14? Scrivi DIAGNOSI. #piacenza #attivitàpiacenza',
     'Diagnosi in un minuto', 'messaggi',
-    'Fa il bilancio onesto del mese e offre l\'aiuto proprio a chi non ce l\'ha fatta, senza farlo sentire in colpa.',
-    'Il bilancio del mese con una domanda sincera', 'Quante ne hai fatte, su quattro?',
-    'L\'ultima scena torna al calendario della prima: febbraio, con un piano.', umore='calmo', bpm=90,
-    da_confermare=['San Valentino (14/2) e Carnevale (martedì grasso il 9/2/2027) cadono a febbraio: le date del Carnevale di Piacenza sono da confermare']))
+    'Un fatto utile e preciso con due settimane d\'anticipo: chi lo vede lo manda al collega che apre la domenica.',
+    'Il giorno speciale, guardato in anticipo', 'Scrivici DIAGNOSI in DM',
+    'L\'ultima domanda torna sulla domenica della prima scena.', umore='calmo', bpm=90,
+    da_confermare=['nome attuale della funzione di Google per gli orari di un giorno solo (oggi «orari speciali»): da verificare prima di pubblicare',
+                   'il 14 febbraio 2027 è domenica: verificato col calendario']))
+V[-1]['calendario'] = {'mese': '2027-02', 'segna': [14], 'etichetta': 'SAN VALENTINO'}
 
 # domenica 31 gennaio: le quattro domande
 V.append(reel(

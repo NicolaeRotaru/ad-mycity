@@ -12,9 +12,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · A gennaio hai tempo",
-  "gancio": "Il compito di oggi: 5 minuti. Apri Google",
+  "gancio": "Compito di oggi, 5 minuti: cerca la tua",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Apri Google e cerca la tua attività come farebbe un cliente nuovo. Solo guardare, non toccare niente.",
+   "testo": "Compito di oggi, 5 minuti: cerca la tua attività su Google, come un cliente nuovo.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -43,68 +43,68 @@
    "tiktok"
   ],
   "campagna": "il-piano-di-gennaio",
-  "formato_virale": "L'annuncio di una serie, con la data di partenza",
-  "perche_virale": "Promette una cosa piccola e concreta (cinque minuti al giorno) nel mese in cui il titolare ha davvero tempo: si salva per seguirla.",
-  "loop": "L'ultima scena torna sul titolare della prima, che ora ha un piano.",
-  "commento": "Tu da cosa cominceresti?",
+  "formato_virale": "La domanda del mese calmo, con un piano e una sola azione",
+  "perche_virale": "Una domanda che il titolare si fa davvero a gennaio e una sola azione, DIAGNOSI: chi guarda sa cosa fare, e da lunedì ha un compito al giorno.",
+  "loop": "«Calmo, sì» risponde alla domanda della prima scena: si riparte da «Gennaio è più calmo?».",
+  "commento": "Scrivici DIAGNOSI in DM",
   "pilastro": "Il tempo del titolare",
-  "obiettivo": "salvataggi",
-  "titolo": "A gennaio hai tempo: i tuoi clienti ti cercano lo stesso",
-  "gancio": "A gennaio hai più tempo.",
+  "obiettivo": "messaggi",
+  "titolo": "Gennaio è più calmo? Usalo per farti trovare",
+  "gancio": "Gennaio è più calmo? Usalo.",
   "scene": [
    {
-    "durata": 2.5,
-    "voce": "A gennaio entra meno gente. Hai più tempo.",
-    "testo": "A gennaio hai più tempo.",
+    "durata": 2,
+    "voce": "Gennaio è più calmo? Usalo.",
+    "testo": "Gennaio è più calmo? Usalo.",
     "sotto": null,
     "foto": "sdg-2027-01-02-feed-f1",
     "stile": "gancio"
    },
    {
     "durata": 3.5,
-    "voce": "Ma i tuoi clienti ti cercano lo stesso. Sul telefono.",
-    "testo": "I tuoi clienti ti cercano lo stesso.",
+    "voce": "Entra meno gente. Ma sul telefono ti cercano lo stesso.",
+    "testo": "Sul telefono ti cercano lo stesso.",
     "sotto": null,
     "foto": "sdg-2027-01-02-feed-f2",
     "stile": "frase"
    },
    {
     "durata": 3.5,
-    "voce": "E cosa trovano? Gli orari, le foto, le recensioni.",
-    "testo": "Cosa trovano? Orari, foto, recensioni.",
+    "voce": "E cosa trovano? Gli orari giusti? Foto recenti? Le risposte alle recensioni?",
+    "testo": "Orari giusti? Foto recenti? Risposte?",
     "sotto": null,
     "foto": "sdg-2027-01-02-feed-f3",
     "stile": "frase"
    },
    {
     "durata": 3.5,
-    "voce": "Ti diamo un piano: quattro settimane, una cosa alla volta.",
-    "testo": "Ti diamo un piano: quattro settimane.",
-    "sotto": null,
-    "foto": null,
-    "stile": "frase"
-   },
-   {
-    "durata": 4,
-    "voce": "La scheda Google. Le foto. Le recensioni. Il profilo e il sito.",
-    "testo": "Scheda Google, foto, recensioni, profilo.",
-    "sotto": null,
+    "voce": "Da lunedì 4, ogni mattina nelle storie, un compito da cinque minuti.",
+    "testo": "Da lunedì 4: un compito al giorno.",
+    "sotto": "Cinque minuti, nelle storie.",
     "foto": "sdg-2027-01-02-feed-f4",
     "stile": "frase"
    },
    {
-    "durata": 4,
-    "voce": "Cinque minuti al giorno. Ogni mattina, nelle storie, il compito.",
-    "testo": "Cinque minuti al giorno.",
+    "durata": 3.5,
+    "voce": "Quattro settimane: la scheda Google, le foto, le recensioni, il profilo e il sito.",
+    "testo": "Scheda, foto, recensioni, profilo e sito.",
     "sotto": null,
     "foto": "sdg-2027-01-02-feed-f5",
     "stile": "frase"
    },
    {
     "durata": 3.5,
-    "voce": "Il piano di gennaio comincia lunedì. Seguici per non perderlo.",
-    "testo": "Il piano di gennaio comincia lunedì.",
-    "sotto": "Salva il video.",
+    "voce": "Vuoi sapere da dove partire? Scrivici DIAGNOSI in privato.",
+    "testo": "Scrivici DIAGNOSI in DM.",
+    "sotto": "La diagnosi è gratis.",
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 2,
+    "voce": "Calmo, sì. Ma non sul telefono.",
+    "testo": "Calmo, sì. Ma non sul telefono.",
+    "sotto": "Scrivici DIAGNOSI in DM.",
     "foto": null,
     "stile": "cta"
    }
@@ -113,35 +113,35 @@
    {
     "id": "sdg-2027-01-02-feed-f1",
     "formato": "9:16",
-    "prompt": "a quiet small shop interior on a winter morning, the owner seen from behind arranging shelves, soft window light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+    "prompt": "an empty counter of a small local business on a quiet winter morning, hands of the owner tidying small items, soft window light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
    },
    {
     "id": "sdg-2027-01-02-feed-f2",
     "formato": "9:16",
-    "prompt": "hands of a shop owner holding a smartphone behind a wooden counter, the screen glowing but unreadable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+    "prompt": "a hand holding a smartphone on a city sidewalk in winter, the screen blurred and unreadable, blurred shop windows behind, cold light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
    },
    {
     "id": "sdg-2027-01-02-feed-f3",
     "formato": "9:16",
-    "prompt": "a person seen from behind on a city sidewalk in winter looking at a phone, blurred shop windows, cold light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+    "prompt": "a smartphone lying on a wooden counter showing a blurred business listing with photos, nothing readable, warm light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
    },
    {
     "id": "sdg-2027-01-02-feed-f4",
     "formato": "9:16",
-    "prompt": "a paper notebook with a hand-drawn four-column weekly plan, pencil, coffee cup on a wooden counter, the handwriting blurred and unreadable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+    "prompt": "a small cup of espresso and a phone on a counter at opening time, warm early light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
    },
    {
     "id": "sdg-2027-01-02-feed-f5",
     "formato": "9:16",
-    "prompt": "a ceramic mug of coffee and a phone on a counter at opening time, a kitchen timer next to them, warm early light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+    "prompt": "a paper notebook with a hand-drawn four-column plan and a pencil on a wooden counter, the handwriting blurred and unreadable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
    }
   ],
   "musica": {
    "umore": "calmo",
    "bpm": 88
   },
-  "didascalia": "A gennaio entra meno gente e hai più tempo. Ma i tuoi clienti ti cercano lo stesso, sul telefono: orari, foto, recensioni.\n\nPer questo abbiamo fatto «Il piano di gennaio»: quattro settimane, una cosa alla volta, cinque minuti al giorno.\nPrima la scheda Google, poi le foto, poi le recensioni, poi il profilo e il sito.\n\nComincia lunedì 4. Salva il video e seguici: ogni mattina nelle storie c'è il compito del giorno.",
-  "testo_tiktok": "Titolari di Piacenza: a gennaio hai più tempo, usalo per farti trovare. Il piano di gennaio comincia lunedì. #piacenza",
+  "didascalia": "Gennaio è più calmo? Usalo. Entra meno gente, ma sul telefono i clienti ti cercano lo stesso: orari, foto, recensioni.\n\nDa lunedì 4 parte «Il piano di gennaio»: quattro settimane, una cosa alla volta, un compito da cinque minuti ogni mattina nelle storie. Prima la scheda Google, poi le foto, poi le recensioni, poi il profilo e il sito.\n\nVuoi sapere da dove partire? Scrivici DIAGNOSI in privato. La diagnosi è gratis.",
+  "testo_tiktok": "Titolari di Piacenza: gennaio è più calmo? Usalo. Da lunedì 4 il piano di gennaio, un compito al giorno nelle storie. Scrivi DIAGNOSI. #piacenza",
   "hashtag": [
    "#piacenza",
    "#attivitàpiacenza",
@@ -205,9 +205,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · A gennaio hai tempo",
-  "gancio": "Lunedì parte il piano di gennaio: quattro settimane,",
+  "gancio": "Lunedì parte il piano di gennaio: quattro settimane.",
   "storia": {
-   "testo": "Lunedì parte il piano di gennaio: quattro settimane, un pezzo alla volta. Se il tempo non c'è, scrivici DIAGNOSI in messaggio privato.",
+   "testo": "Lunedì parte il piano di gennaio: quattro settimane. Non hai tempo? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -237,9 +237,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Aperto oggi",
-  "gancio": "Il compito di oggi: 5 minuti. Scrivi su",
+  "gancio": "Compito di oggi, 5 minuti: scrivi su un",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Scrivi su un foglio gli orari che farai davvero questa settimana. Solo quelli veri.",
+   "testo": "Compito di oggi, 5 minuti: scrivi su un foglio gli orari veri della settimana.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -411,9 +411,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Aperto oggi",
-  "gancio": "Domani esce la lista della settimana 1: la",
+  "gancio": "Domani esce la settimana 1: la scheda Google.",
   "storia": {
-   "testo": "Domani esce la lista della settimana 1: la scheda Google. Salvala e falla a piccoli pezzi, uno al giorno.",
+   "testo": "Domani esce la settimana 1: la scheda Google. Salvala e fanne un pezzo al giorno.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -443,9 +443,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Settimana 1: la scheda Google",
-  "gancio": "Il compito di oggi: 5 minuti. Apri la",
+  "gancio": "Compito di oggi, 5 minuti: sulla scheda Google",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Apri la scheda Google e controlla gli orari: sono quelli di dopo le feste?",
+   "testo": "Compito di oggi, 5 minuti: sulla scheda Google ci sono gli orari di gennaio?",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -598,9 +598,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Settimana 1: la scheda Google",
-  "gancio": "Settimana 1 di 4 è nel feed: cinque",
+  "gancio": "Settimana 1 nel feed: cinque controlli da salvare.",
   "storia": {
-   "testo": "Settimana 1 di 4 è nel feed: cinque controlli sulla scheda Google, da salvare. Preferisci che la guardiamo noi? Scrivi DIAGNOSI in privato.",
+   "testo": "Settimana 1 nel feed: cinque controlli da salvare. La guardiamo noi? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -630,9 +630,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Saldi: gli orari di oggi",
-  "gancio": "Il compito di oggi: 5 minuti. Giorno di",
+  "gancio": "Compito di oggi, 5 minuti: orari diversi per",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Giorno di saldi? Se gli orari di oggi sono diversi dal solito, scrivili sulla scheda.",
+   "testo": "Compito di oggi, 5 minuti: orari diversi per i saldi? Scrivili sulla scheda.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -803,9 +803,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Saldi: gli orari di oggi",
-  "gancio": "Dietro le quinte: una diagnosi comincia sempre da",
+  "gancio": "Dietro le quinte: ogni diagnosi comincia cercando l'attività",
   "storia": {
-   "testo": "Dietro le quinte: una diagnosi comincia sempre da qui, cercando l'attività dal telefono come un cliente. Vuoi la tua? Un messaggio con DIAGNOSI e partiamo.",
+   "testo": "Dietro le quinte: ogni diagnosi comincia cercando l'attività dal telefono. Vuoi la tua? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -837,9 +837,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Befana: aperto o chiuso?",
-  "gancio": "Il compito di oggi: 5 minuti. Il 6",
+  "gancio": "Compito di oggi, 5 minuti: aperto o chiuso",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Il 6 gennaio sei aperto o chiuso? Scrivilo sulla scheda e nelle storie in evidenza.",
+   "testo": "Compito di oggi, 5 minuti: aperto o chiuso oggi? Scrivilo sulla scheda e nelle storie.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -871,12 +871,12 @@
   ],
   "pilastro": "Errori che ti costano clienti",
   "obiettivo": "commenti",
-  "titolo": "Befana: aperto o chiuso? Scrivilo prima",
-  "gancio": "Befana: aperto o chiuso? Scrivilo prima",
+  "titolo": "Befana: aperto o chiuso? Scrivilo subito",
+  "gancio": "Befana: aperto o chiuso? Scrivilo subito",
   "slide": [
    {
     "titolo": "Befana: aperto o chiuso?",
-    "testo": "Il 6 gennaio chi ti cerca vuole una risposta sola.\nScrivila prima: sulla scheda Google, nelle storie in evidenza, in vetrina.\nTre posti, cinque minuti.",
+    "testo": "Il 6 gennaio chi ti cerca vuole una risposta sola.\nScrivila subito: sulla scheda Google, nelle storie in evidenza, in vetrina.\nTre posti, cinque minuti.",
     "foto": "sdg-2027-01-06-feed-f1"
    }
   ],
@@ -887,8 +887,8 @@
     "prompt": "a small shop shutter on a bright winter day, a hand pinning a blank card to the door, seen from the side, 4:5 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
    }
   ],
-  "didascalia": "Il 6 gennaio, a Piacenza, chi ti cerca vuole una risposta sola: aperto o chiuso?\n\nScrivila prima, in tre posti: sulla scheda Google, nelle storie in evidenza e in vetrina. Sono cinque minuti.\n\nE tu domani sei aperto? Rispondi nei commenti con la parola APERTO o CHIUSO. Vuoi che guardiamo la tua scheda? Scrivici DIAGNOSI in messaggio privato.",
-  "testo_tiktok": "Befana a Piacenza: aperto o chiuso? Scrivilo prima. Scrivi DIAGNOSI in DM.",
+  "didascalia": "Il 6 gennaio, a Piacenza, chi ti cerca vuole una risposta sola: aperto o chiuso?\n\nScrivila subito, in tre posti: sulla scheda Google, nelle storie in evidenza e in vetrina. Sono cinque minuti.\n\nE tu oggi sei aperto? Rispondi nei commenti con la parola APERTO o CHIUSO. Vuoi che guardiamo la tua scheda? Scrivici DIAGNOSI in messaggio privato.",
+  "testo_tiktok": "Befana a Piacenza: oggi aperto o chiuso? Scrivilo subito sulla scheda. Scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
    "#attivitàpiacenza",
@@ -955,9 +955,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Befana: aperto o chiuso?",
-  "gancio": "Dietro le quinte, sugli orari: la domanda tipica",
+  "gancio": "Dietro le quinte: un titolare chiede «Google lo",
   "storia": {
-   "testo": "Dietro le quinte, sugli orari: la domanda tipica di un titolare è «Ma Google lo sa che oggi sono chiuso?». Se non sei sicuro, mandaci la parola DIAGNOSI.",
+   "testo": "Dietro le quinte: un titolare chiede «Google lo sa che oggi sono chiuso?». Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -989,9 +989,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · La scheda ferma a dicembre",
-  "gancio": "Il compito di oggi: 5 minuti. Apri la",
+  "gancio": "Compito di oggi, 5 minuti: la scheda mostra",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Apri la scheda Google e guarda gli orari: sono quelli di gennaio o quelli di dicembre?",
+   "testo": "Compito di oggi, 5 minuti: la scheda mostra gli orari di gennaio o di dicembre?",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -1191,9 +1191,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · La scheda ferma a dicembre",
-  "gancio": "Hai guardato la scheda e non sai se",
+  "gancio": "Non sai se la scheda è a posto?",
   "storia": {
-   "testo": "Hai guardato la scheda e non sai se è a posto? Mandaci un messaggio privato con DIAGNOSI: la guardiamo noi, è gratis.",
+   "testo": "Non sai se la scheda è a posto? Scrivi DIAGNOSI: la guardiamo noi, gratis.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -1223,9 +1223,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Il controllo del venerdì",
-  "gancio": "Il compito di oggi: 5 minuti. Chiama dal",
+  "gancio": "Compito di oggi, 5 minuti: chiama il numero",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Chiama dal tuo cellulare il numero scritto sulla scheda. Risponde chi deve rispondere?",
+   "testo": "Compito di oggi, 5 minuti: chiama il numero della scheda dal tuo cellulare. Chi risponde?",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -1303,35 +1303,35 @@
    },
    {
     "durata": 3,
-    "testo": "1. Orari: sono quelli di adesso?",
+    "testo": "1. Orari: sono quelli di questa settimana?",
     "sotto": null,
     "foto": "sdg-2027-01-08-feed-f2",
     "stile": "lista"
    },
    {
     "durata": 3,
-    "testo": "2. Telefono: risponde davvero?",
+    "testo": "2. Il segnaposto: è sulla tua porta?",
     "sotto": null,
     "foto": "sdg-2027-01-08-feed-f2",
     "stile": "lista"
    },
    {
     "durata": 3,
-    "testo": "3. Foto di copertina: è recente?",
+    "testo": "3. Il nome: uguale all'insegna, senza aggiunte.",
     "sotto": null,
     "foto": "sdg-2027-01-08-feed-f3",
     "stile": "lista"
    },
    {
     "durata": 3,
-    "testo": "4. Descrizione: cosa fai, dove.",
+    "testo": "4. Servizi: ritiro, consegna, prenotazione.",
     "sotto": null,
     "foto": "sdg-2027-01-08-feed-f3",
     "stile": "lista"
    },
    {
     "durata": 3,
-    "testo": "5. Categoria e link per prenotare.",
+    "testo": "5. Un aggiornamento: una foto, una riga.",
     "sotto": null,
     "foto": "sdg-2027-01-08-feed-f4",
     "stile": "lista"
@@ -1370,8 +1370,8 @@
    "umore": "calmo",
    "bpm": 92
   },
-  "didascalia": "Il controllo del venerdì: cinque minuti sulla scheda Google della tua attività a Piacenza.\n\n1. Orari: sono quelli di adesso? 2. Telefono: risponde davvero? 3. Foto di copertina: recente? 4. Descrizione: cosa fai e dove. 5. Categoria e link per prenotare.\n\nSalvalo per venerdì prossimo. E se non hai tempo, scrivici DIAGNOSI in messaggio privato.",
-  "testo_tiktok": "Scheda Google: 5 controlli in 5 minuti, ogni venerdì. Attività di Piacenza, scrivi DIAGNOSI in DM.",
+  "didascalia": "Il controllo del venerdì: cinque minuti sulla scheda Google della tua attività a Piacenza.\n\n1. Orari: sono quelli di questa settimana? 2. Il segnaposto sulla mappa: è sulla tua porta? 3. Il nome: uguale all'insegna, senza parole in più. 4. Servizi: ritiro, consegna, prenotazione. 5. Un aggiornamento: una foto e una riga sulla settimana.\n\nGli altri controlli sono nel carosello di lunedì. Salva questo per venerdì prossimo. E se non hai tempo, scrivici DIAGNOSI in messaggio privato.",
+  "testo_tiktok": "Scheda Google: il controllo del venerdì, 5 minuti. Orari, mappa, nome, servizi, un aggiornamento. Scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
    "#attivitàpiacenza",
@@ -1382,7 +1382,9 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": true,
-  "da_confermare": [],
+  "da_confermare": [
+   "Verificare che nel profilo Google di gennaio 2027 ci siano ancora le voci «aggiornamenti» e «servizi» (ritiro, consegna, prenotazione). La regola del nome uguale all'insegna è nelle linee guida di Google per le schede."
+  ],
   "stato": "da_approvare"
  },
  {
@@ -1398,9 +1400,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Il controllo del venerdì",
-  "gancio": "Su MyCity i piacentini stanno nominando le botteghe",
+  "gancio": "Il controllo del venerdì è nel feed: cinque",
   "storia": {
-   "testo": "Su MyCity i piacentini stanno nominando le botteghe che tengono accesa la loro via. E chi cerca la tua attività, cosa trova? Chiedilo con un messaggio: DIAGNOSI.",
+   "testo": "Il controllo del venerdì è nel feed: cinque minuti. Non hai tempo? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -1414,9 +1416,7 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [
-   "Cita la campagna MyCity «Piacenza resta accesa» come fatto della città, senza nomi: confermare che a quella data sia già partita"
-  ],
+  "da_confermare": [],
   "stato": "da_approvare"
  },
  {
@@ -1432,9 +1432,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · ESEMPIO: scheda prima e dopo",
-  "gancio": "Il compito di oggi: 5 minuti. Scrivi la",
+  "gancio": "Compito di oggi, 5 minuti: la descrizione della",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Scrivi la descrizione della scheda in due righe: cosa fai e dove. Niente slogan.",
+   "testo": "Compito di oggi, 5 minuti: la descrizione della scheda in due righe. Cosa fai, dove.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -1545,9 +1545,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · ESEMPIO: scheda prima e dopo",
-  "gancio": "Oggi nel feed c'è un ESEMPIO: la scheda",
+  "gancio": "Oggi nel feed c'è un ESEMPIO, non un",
   "storia": {
-   "testo": "Oggi nel feed c'è un ESEMPIO: la scheda non è di un cliente vero. Il tuo prima e dopo? Chiedilo con DIAGNOSI in privato.",
+   "testo": "Oggi nel feed c'è un ESEMPIO, non un cliente vero. Il tuo? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -1577,9 +1577,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Frasi che un titolare dice a gennaio",
-  "gancio": "Il compito di oggi: 5 minuti. Controlla la",
+  "gancio": "Compito di oggi, 5 minuti: la categoria della",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Controlla la categoria della scheda: descrive bene quello che fai davvero?",
+   "testo": "Compito di oggi, 5 minuti: la categoria della scheda dice davvero cosa fai?",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -1781,7 +1781,7 @@
   "titolo": "Storia 3 · Frasi che un titolare dice a gennaio",
   "gancio": "«Ci penso dopo le feste.» Le feste sono",
   "storia": {
-   "testo": "«Ci penso dopo le feste.» Le feste sono finite: la settimana 1 si chiude stasera. DIAGNOSI in privato e partiamo da qui.",
+   "testo": "«Ci penso dopo le feste.» Le feste sono finite. Partiamo? Scrivi DIAGNOSI in privato.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -1811,9 +1811,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Settimana 2: le foto",
-  "gancio": "Il compito di oggi: 5 minuti. Vai vicino",
+  "gancio": "Compito di oggi, 5 minuti: trova dove cade",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Vai vicino alla vetrina e guarda dove cade la luce naturale. È lì che si fanno le foto.",
+   "testo": "Compito di oggi, 5 minuti: trova dove cade la luce naturale. Lì si fotografa.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -1964,9 +1964,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Settimana 2: le foto",
-  "gancio": "Settimana 2 di 4: le foto. Trovi i",
+  "gancio": "Settimana 2: le foto. I controlli sono nel",
   "storia": {
-   "testo": "Settimana 2 di 4: le foto. Trovi i cinque controlli nel feed, da salvare. Non hai tempo di rifarle? Scrivici DIAGNOSI in privato.",
+   "testo": "Settimana 2: le foto. I controlli sono nel feed. Non hai tempo? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -1996,9 +1996,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Foto col telefono: tre errori",
-  "gancio": "Il compito di oggi: 5 minuti. Pulisci la",
+  "gancio": "Compito di oggi, 5 minuti: pulisci la lente",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Pulisci la lente del telefono con un panno. Sì, davvero: un'impronta basta a sfocare tutto.",
+   "testo": "Compito di oggi, 5 minuti: pulisci la lente del telefono. Un'impronta sfoca tutto.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2170,9 +2170,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Foto col telefono: tre errori",
-  "gancio": "Dietro le quinte, per le foto: prima di",
+  "gancio": "Dietro le quinte: un angolo in ordine vale",
   "storia": {
-   "testo": "Dietro le quinte, per le foto: prima di una foto sistemiamo quello che c'è dietro. Un angolo in ordine vale più di un filtro.",
+   "testo": "Dietro le quinte: un angolo in ordine vale più di un filtro.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2202,9 +2202,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Come scegliamo le cinque foto",
-  "gancio": "Il compito di oggi: 5 minuti. Scorri la",
+  "gancio": "Compito di oggi, 5 minuti: scegli nella galleria",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Scorri la galleria e scegli la foto più bella della tua attività. Una sola.",
+   "testo": "Compito di oggi, 5 minuti: scegli nella galleria la foto più bella della tua attività.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2317,7 +2317,7 @@
    },
    {
     "durata": 3.5,
-    "testo": "Su MyCity i piacentini stanno nominando le loro botteghe.",
+    "testo": "Sui social di MyCity si nominano le botteghe della propria via.",
     "sotto": "E chi arriva guarda prima le foto",
     "foto": null,
     "stile": "frase"
@@ -2361,7 +2361,7 @@
    "umore": "caldo",
    "bpm": 96
   },
-  "didascalia": "Come scegliamo le cinque foto di un'attività: l'ingresso da fuori, il prodotto più chiesto, le mani al lavoro, l'interno con luce naturale, un dettaglio solo tuo.\n\nSu MyCity i piacentini stanno nominando le loro botteghe, e chi arriva guarda prima le foto. Le tue come stanno? Scrivici DIAGNOSI in messaggio privato: a Piacenza la guardiamo gratis.",
+  "didascalia": "Come scegliamo le cinque foto di un'attività: l'ingresso da fuori, il prodotto più chiesto, le mani al lavoro, l'interno con luce naturale, un dettaglio solo tuo.\n\nSui social di MyCity si nominano le botteghe della propria via, e chi arriva guarda prima le foto. Le tue come stanno? Scrivici DIAGNOSI in messaggio privato: a Piacenza la guardiamo gratis.",
   "testo_tiktok": "Le 5 foto giuste per un'attività di Piacenza. Scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
@@ -2391,9 +2391,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Come scegliamo le cinque foto",
-  "gancio": "Su MyCity i piacentini stanno nominando le loro",
+  "gancio": "Chi arriva sulla tua scheda guarda prima le",
   "storia": {
-   "testo": "Su MyCity i piacentini stanno nominando le loro botteghe, e chi arriva guarda prima le foto. Le tue come stanno? Manda DIAGNOSI in privato.",
+   "testo": "Chi arriva sulla tua scheda guarda prima le foto. Le tue come stanno? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2407,9 +2407,7 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [
-   "Cita la campagna MyCity «Piacenza resta accesa» come fatto della città, senza nomi: confermare che a quella data sia già partita"
-  ],
+  "da_confermare": [],
   "stato": "da_approvare"
  },
  {
@@ -2425,9 +2423,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Chi ti cerca, cosa trova?",
-  "gancio": "Il compito di oggi: 5 minuti. Cerca la",
+  "gancio": "Compito di oggi, 5 minuti: cercati su Google",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Cerca la tua attività su Google e apri la sezione foto: quali vedi per prime?",
+   "testo": "Compito di oggi, 5 minuti: cercati su Google e apri le foto. Quali escono prima?",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2626,9 +2624,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Chi ti cerca, cosa trova?",
-  "gancio": "Chi ti cerca, cosa trova davvero? Scrivi DIAGNOSI",
+  "gancio": "Chi ti cerca, cosa trova? Scrivi DIAGNOSI e",
   "storia": {
-   "testo": "Chi ti cerca, cosa trova davvero? Scrivi DIAGNOSI in messaggio privato e te lo mostriamo con gli occhi di un cliente.",
+   "testo": "Chi ti cerca, cosa trova? Scrivi DIAGNOSI e te lo mostriamo.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2658,9 +2656,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Cinque foto da rifare nel weekend",
-  "gancio": "Il compito di oggi: 5 minuti. Mettiti sul",
+  "gancio": "Compito di oggi, 5 minuti: fotografa l'ingresso dal",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Mettiti sul marciapiede di fronte e fotografa l'ingresso da fuori. Serve a farti riconoscere.",
+   "testo": "Compito di oggi, 5 minuti: fotografa l'ingresso dal marciapiede di fronte. Così ti riconoscono.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2810,9 +2808,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Cinque foto da rifare nel weekend",
-  "gancio": "La lista di oggi, cinque foto da rifare",
+  "gancio": "La lista nel feed: cinque foto da rifare",
   "storia": {
-   "testo": "La lista di oggi, cinque foto da rifare nel weekend, è nel feed. Il telefono basta. Salvala per sabato.",
+   "testo": "La lista nel feed: cinque foto da rifare nel weekend. Salvala per sabato.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2842,9 +2840,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · ESEMPIO: la copertina",
-  "gancio": "Il compito di oggi: 5 minuti. Guarda la",
+  "gancio": "Compito di oggi, 5 minuti: la copertina è",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Guarda la foto di copertina: se è sfocata, zoomata o vecchia, sostituiscila oggi.",
+   "testo": "Compito di oggi, 5 minuti: la copertina è sfocata, zoomata o vecchia? Cambiala oggi.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2957,7 +2955,7 @@
   "titolo": "Storia 3 · ESEMPIO: la copertina",
   "gancio": "Anche oggi nel feed c'è un ESEMPIO, non",
   "storia": {
-   "testo": "Anche oggi nel feed c'è un ESEMPIO, non un cliente vero: serve a vedere la differenza. Le tue foto come le cambieresti? DIAGNOSI in messaggio.",
+   "testo": "Anche oggi nel feed c'è un ESEMPIO, non un cliente vero. Le tue? DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2987,9 +2985,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · La foto sulla tua scheda, di che anno è?",
-  "gancio": "Il compito di oggi: 5 minuti. Scegli tre",
+  "gancio": "Compito di oggi, 5 minuti: togli tre foto",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Scegli tre foto da togliere dalla scheda: la più sfocata, la più zoomata, la più vecchia.",
+   "testo": "Compito di oggi, 5 minuti: togli tre foto dalla scheda. Sfocata, zoomata, vecchia.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -3190,7 +3188,7 @@
   "titolo": "Storia 3 · La foto sulla tua scheda, di che anno è?",
   "gancio": "Non ricordi di che anno è la foto",
   "storia": {
-   "testo": "Non ricordi di che anno è la foto sulla tua scheda? Allora è il momento: scrivi DIAGNOSI in privato e la guardiamo insieme.",
+   "testo": "Non ricordi di che anno è la foto sulla scheda? Scrivi DIAGNOSI e la guardiamo.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -3220,9 +3218,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Settimana 3: le recensioni",
-  "gancio": "Il compito di oggi: 5 minuti. Scrivi su",
+  "gancio": "Compito di oggi, 5 minuti: scrivi tre clienti",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Scrivi su un foglio tre clienti di Natale che ti hanno fatto i complimenti. A loro chiederai una recensione.",
+   "testo": "Compito di oggi, 5 minuti: scrivi tre clienti di Natale. A loro chiederai una recensione.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -3373,9 +3371,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Settimana 3: le recensioni",
-  "gancio": "Settimana 3 di 4: le recensioni. I controlli",
+  "gancio": "Settimana 3: le recensioni. I controlli sono nel",
   "storia": {
-   "testo": "Settimana 3 di 4: le recensioni. I controlli sono nel feed, salvali. Se vuoi una mano, scrivici DIAGNOSI.",
+   "testo": "Settimana 3: le recensioni. I controlli sono nel feed. Una mano? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -3405,9 +3403,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Chiedere una recensione senza imbarazzo",
-  "gancio": "Il compito di oggi: 5 minuti. Prepara la",
+  "gancio": "Compito di oggi, 5 minuti: prepara la frase",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Prepara la frase: «Ti è piaciuto? Una recensione mi aiuta tanto.» Dilla ad alta voce una volta.",
+   "testo": "Compito di oggi, 5 minuti: prepara la frase «Mi lasci una recensione? Mi aiuta tanto.»",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -3491,21 +3489,21 @@
    },
    {
     "durata": 3,
-    "testo": "Alla cassa: «Ti è piaciuto? Una recensione mi aiuta».",
+    "testo": "Alla cassa, a tutti: «Mi lasci una recensione? Mi aiuta».",
     "sotto": null,
     "foto": "sdg-2027-01-19-feed-f2",
     "stile": "frase"
    },
    {
     "durata": 3,
-    "testo": "Subito, quando il cliente è contento.",
+    "testo": "A ogni cliente, non solo a chi è contento.",
     "sotto": null,
     "foto": "sdg-2027-01-19-feed-f3",
     "stile": "frase"
    },
    {
     "durata": 3,
-    "testo": "Dopo Natale: scrivi a chi ti ha fatto i complimenti.",
+    "testo": "Dopo Natale: scrivi ai clienti che conosci.",
     "sotto": null,
     "foto": "sdg-2027-01-19-feed-f4",
     "stile": "frase"
@@ -3534,7 +3532,7 @@
    {
     "id": "sdg-2027-01-19-feed-f2",
     "formato": "9:16",
-    "prompt": "a customer's hand paying at a small shop counter, shallow depth of field, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+    "prompt": "a customer's hand handing cash at a small shop counter, no card terminal, shallow depth of field, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
    },
    {
     "id": "sdg-2027-01-19-feed-f3",
@@ -3551,7 +3549,7 @@
    "umore": "caldo",
    "bpm": 94
   },
-  "didascalia": "Chiedere una recensione senza imbarazzo: non serve un discorso, serve una frase. Alla cassa, quando il cliente è contento: «Ti è piaciuto? Una recensione mi aiuta».\n\nDopo Natale, scrivi anche a chi ti ha fatto i complimenti. Un biglietto col QR sul bancone fa il resto. Hai un'attività a Piacenza e vuoi un parere sulle tue recensioni? Scrivici DIAGNOSI in messaggio privato.",
+  "didascalia": "Chiedere una recensione senza imbarazzo: non serve un discorso, serve una frase. Alla cassa, a ogni cliente: «Mi lasci una recensione su Google? Mi aiuta». A tutti, non solo a chi è contento: è anche la regola di Google.\n\nDopo Natale, scrivi anche ai clienti abituali. Un biglietto col QR sul bancone fa il resto. Hai un'attività a Piacenza e vuoi un parere sulle tue recensioni? Scrivici DIAGNOSI in messaggio privato.",
   "testo_tiktok": "Come chiedere una recensione senza imbarazzo. Attività di Piacenza, scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
@@ -3579,9 +3577,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Chiedere una recensione senza imbarazzo",
-  "gancio": "Dietro le quinte, per chiedere: la frase giusta",
+  "gancio": "La frase giusta è breve, detta a voce",
   "storia": {
-   "testo": "Dietro le quinte, per chiedere: la frase giusta è breve, detta a voce al momento giusto, alla cassa e col sorriso. Il resto lo fa il biglietto.",
+   "testo": "La frase giusta è breve, detta a voce alla cassa, a ogni cliente.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -3611,9 +3609,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Il biglietto sul bancone",
-  "gancio": "Il compito di oggi: 5 minuti. Prepara il",
+  "gancio": "Compito di oggi, 5 minuti: prepara il biglietto,",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Prepara il biglietto: una riga e un codice QR che porta alla pagina delle recensioni.",
+   "testo": "Compito di oggi, 5 minuti: prepara il biglietto, una riga e un QR alle recensioni.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -3691,7 +3689,7 @@
    },
    {
     "durata": 3,
-    "testo": "Una riga: «Ti è piaciuto? Lascia una recensione».",
+    "testo": "Una riga: «Lasciaci una recensione».",
     "sotto": null,
     "foto": "sdg-2027-01-20-feed-f1",
     "stile": "frase"
@@ -3719,8 +3717,8 @@
    },
    {
     "durata": 3.5,
-    "testo": "Su MyCity i piacentini stanno nominando le loro botteghe.",
-    "sotto": "Su Google lo fanno con le recensioni",
+    "testo": "Sui social di MyCity si nominano le botteghe della propria via.",
+    "sotto": "Su Google si sceglie anche dalle recensioni",
     "foto": null,
     "stile": "frase"
    },
@@ -3753,7 +3751,7 @@
    "umore": "calmo",
    "bpm": 88
   },
-  "didascalia": "Il biglietto sul bancone: una riga, un codice QR, e il cliente contento lascia la recensione senza cercare niente.\n\nSu MyCity i piacentini stanno nominando le loro botteghe; su Google si nomina con una recensione. Se hai un'attività a Piacenza e vuoi sapere cosa vede chi ti cerca, scrivici DIAGNOSI in messaggio privato.",
+  "didascalia": "Il biglietto sul bancone: una riga, un codice QR, e il cliente lascia la recensione senza cercare niente.\n\nSui social di MyCity si nominano le botteghe della propria via; su Google si sceglie anche dalle recensioni. Se hai un'attività a Piacenza e vuoi sapere cosa vede chi ti cerca, scrivici DIAGNOSI in messaggio privato.",
   "testo_tiktok": "Il biglietto col QR che porta le recensioni. Attività di Piacenza, scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
@@ -3783,9 +3781,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Il biglietto sul bancone",
-  "gancio": "Intanto, su MyCity, i piacentini nominano le botteghe",
+  "gancio": "Chi ti sceglie su Google guarda anche le",
   "storia": {
-   "testo": "Intanto, su MyCity, i piacentini nominano le botteghe che tengono accesa la loro via. Su Google si nomina con una recensione: com'è la tua? Chiedi DIAGNOSI.",
+   "testo": "Chi ti sceglie su Google guarda anche le recensioni. Le tue come stanno? DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -3799,9 +3797,7 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [
-   "Cita la campagna MyCity «Piacenza resta accesa» come fatto della città, senza nomi: confermare che a quella data sia già partita"
-  ],
+  "da_confermare": [],
   "stato": "da_approvare"
  },
  {
@@ -3817,9 +3813,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Le recensioni di Natale",
-  "gancio": "Il compito di oggi: 5 minuti. Scrivi a",
+  "gancio": "Compito di oggi, 5 minuti: scrivi a un",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Scrivi a un cliente di Natale: un grazie e, se ti va, una recensione. Uno solo, oggi.",
+   "testo": "Compito di oggi, 5 minuti: scrivi a un cliente di Natale per chiedere una recensione.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4021,7 +4017,7 @@
   "titolo": "Storia 3 · Le recensioni di Natale",
   "gancio": "Non sai da dove cominciare con le recensioni?",
   "storia": {
-   "testo": "Non sai da dove cominciare con le recensioni? Basta una parola in privato, DIAGNOSI: guardiamo cosa vede chi ti cerca.",
+   "testo": "Non sai da dove cominciare con le recensioni? Scrivi DIAGNOSI in privato.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4051,9 +4047,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Rispondere alle recensioni: frasi pronte",
-  "gancio": "Il compito di oggi: 5 minuti. Rispondi alla",
+  "gancio": "Compito di oggi, 5 minuti: rispondi alla prima",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Rispondi alla prima recensione senza risposta. Comincia con un grazie.",
+   "testo": "Compito di oggi, 5 minuti: rispondi alla prima recensione senza risposta. Comincia con un grazie.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4203,9 +4199,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Rispondere alle recensioni: frasi pronte",
-  "gancio": "Dietro le quinte, sulle risposte: le frasi del",
+  "gancio": "Dietro le quinte: le frasi del carosello sono",
   "storia": {
-   "testo": "Dietro le quinte, sulle risposte: le frasi del carosello di oggi sono aperture da adattare, mai da copiare uguali. Salva il post per quando hai un quarto d'ora.",
+   "testo": "Dietro le quinte: le frasi del carosello sono aperture da adattare, mai da copiare.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4235,9 +4231,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · ESEMPIO: la stessa risposta",
-  "gancio": "Il compito di oggi: 5 minuti. Rispondi a",
+  "gancio": "Compito di oggi, 5 minuti: rispondi a una",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Rispondi a una recensione che aspetta da più di due giorni.",
+   "testo": "Compito di oggi, 5 minuti: rispondi a una recensione che aspetta da giorni.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4348,9 +4344,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · ESEMPIO: la stessa risposta",
-  "gancio": "Il post di oggi è un ESEMPIO, non",
+  "gancio": "Oggi un ESEMPIO, non una recensione vera. Rivediamo",
   "storia": {
-   "testo": "Il post di oggi è un ESEMPIO, non una recensione vera. Alla brutta: grazie, cosa è successo, cosa fai. Rivediamo le tue? DIAGNOSI in privato.",
+   "testo": "Oggi un ESEMPIO, non una recensione vera. Rivediamo le tue? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4380,9 +4376,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · La recensione da una stella",
-  "gancio": "Il compito di oggi: 5 minuti. Guarda l'ultima",
+  "gancio": "Compito di oggi, 5 minuti: l'ultima recensione che",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Guarda l'ultima recensione che hai ricevuto: ha una risposta?",
+   "testo": "Compito di oggi, 5 minuti: l'ultima recensione che hai ricevuto ha una risposta?",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4583,7 +4579,7 @@
   "titolo": "Storia 3 · La recensione da una stella",
   "gancio": "Una recensione negativa senza risposta pesa più della",
   "storia": {
-   "testo": "Una recensione negativa senza risposta pesa più della recensione stessa. Ne hai una? Scrivici DIAGNOSI: la risposta la scriviamo insieme.",
+   "testo": "Una recensione negativa senza risposta pesa più della recensione stessa. Ne hai una? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4613,9 +4609,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Settimana 4: profilo e sito",
-  "gancio": "Il compito di oggi: 5 minuti. Apri il",
+  "gancio": "Compito di oggi, 5 minuti: la tua bio",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Apri il tuo profilo Instagram e leggi la bio: si capisce cosa fai, dove e come si prenota?",
+   "testo": "Compito di oggi, 5 minuti: la tua bio dice cosa fai, dove, come prenotare?",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4766,9 +4762,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Settimana 4: profilo e sito",
-  "gancio": "Settimana 4 di 4: profilo e sito dal",
+  "gancio": "Settimana 4: profilo e sito dal telefono. I",
   "storia": {
-   "testo": "Settimana 4 di 4: profilo e sito dal telefono. Cinque controlli nel feed, da salvare. Se vuoi aiuto, scrivi DIAGNOSI.",
+   "testo": "Settimana 4: profilo e sito dal telefono. I controlli sono nel feed. Aiuto? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4798,9 +4794,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · La bio in tre righe",
-  "gancio": "Il compito di oggi: 5 minuti. Riscrivi la",
+  "gancio": "Compito di oggi, 5 minuti: la bio in",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Riscrivi la bio in tre righe: cosa fai, dove, come si prenota. Poi tagliala di un terzo.",
+   "testo": "Compito di oggi, 5 minuti: la bio in tre righe. Poi tagliala di un terzo.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -4972,9 +4968,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · La bio in tre righe",
-  "gancio": "Dietro le quinte, sul profilo: una bio buona",
+  "gancio": "Dietro le quinte: una bio buona si legge",
   "storia": {
-   "testo": "Dietro le quinte, sul profilo: una bio buona si legge in tre secondi. Se ci vuole di più, è troppo lunga.",
+   "testo": "Dietro le quinte: una bio buona si legge in tre secondi. Di più è troppo.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5004,9 +5000,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Il sito dal telefono: tre tocchi",
-  "gancio": "Il compito di oggi: 5 minuti. Apri il",
+  "gancio": "Compito di oggi, 5 minuti: apri il sito",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Apri il tuo sito dal telefono, con una mano sola. In tre tocchi riesci a chiamare o ad arrivare?",
+   "testo": "Compito di oggi, 5 minuti: apri il sito dal telefono. In tre tocchi chiami?",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5179,9 +5175,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Il sito dal telefono: tre tocchi",
-  "gancio": "Il sito non l'hai mai guardato dal telefono?",
+  "gancio": "Il sito non l'hai mai provato dal telefono?",
   "storia": {
-   "testo": "Il sito non l'hai mai guardato dal telefono? Scrivi DIAGNOSI in privato: lo proviamo noi e ti diciamo dove ci si ferma.",
+   "testo": "Il sito non l'hai mai provato dal telefono? Scrivi DIAGNOSI: lo proviamo noi.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5210,10 +5206,10 @@
   ],
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
-  "titolo": "Storia 1 · Febbraio arriva lunedì",
-  "gancio": "Il compito di oggi: 5 minuti. Guarda le",
+  "titolo": "Storia 1 · San Valentino cade di domenica",
+  "gancio": "Compito di oggi, 5 minuti: il 14 febbraio",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Guarda le storie in evidenza: ci sono orari, dove siamo, come si prenota? Se ne manca una, creala oggi.",
+   "testo": "Compito di oggi, 5 minuti: il 14 febbraio è domenica. Apri o resti chiuso?",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5227,6 +5223,13 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
+  "calendario": {
+   "mese": "2027-02",
+   "segna": [
+    14
+   ],
+   "etichetta": "SAN VALENTINO"
+  },
   "da_confermare": [],
   "stato": "da_approvare"
  },
@@ -5242,15 +5245,15 @@
   ],
   "pilastro": "Errori che ti costano clienti",
   "obiettivo": "commenti",
-  "titolo": "Storia 2 · Febbraio arriva lunedì",
-  "gancio": "Il piano di gennaio: a che punto sei?",
+  "titolo": "Storia 2 · San Valentino cade di domenica",
+  "gancio": "San Valentino è domenica: tu apri?",
   "storia": {
-   "testo": "Il piano di gennaio: a che punto sei?",
+   "testo": "San Valentino è domenica: tu apri?",
    "adesivo": "sondaggio",
-   "adesivo_testo": "A che punto sei?",
+   "adesivo_testo": "Tu apri?",
    "opzioni": [
-    "Qualcosa l'ho fatto",
-    "Devo ancora iniziare"
+    "Apro",
+    "Resto chiuso"
    ],
    "foto": null
   },
@@ -5262,6 +5265,13 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
+  "calendario": {
+   "mese": "2027-02",
+   "segna": [
+    14
+   ],
+   "etichetta": "SAN VALENTINO"
+  },
   "da_confermare": [],
   "stato": "da_approvare"
  },
@@ -5277,76 +5287,68 @@
    "tiktok"
   ],
   "campagna": "il-piano-di-gennaio",
-  "formato_virale": "Il bilancio del mese con una domanda sincera",
-  "perche_virale": "Fa il bilancio onesto del mese e offre l'aiuto proprio a chi non ce l'ha fatta, senza farlo sentire in colpa.",
-  "loop": "L'ultima scena torna al calendario della prima: febbraio, con un piano.",
-  "commento": "Quante ne hai fatte, su quattro?",
+  "formato_virale": "Il giorno speciale, guardato in anticipo",
+  "perche_virale": "Un fatto utile e preciso con due settimane d'anticipo: chi lo vede lo manda al collega che apre la domenica.",
+  "loop": "L'ultima domanda torna sulla domenica della prima scena.",
+  "commento": "Scrivici DIAGNOSI in DM",
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
-  "titolo": "Febbraio arriva lunedì: il piano l'hai fatto?",
-  "gancio": "Febbraio arriva lunedì.",
+  "titolo": "San Valentino cade di domenica: la tua scheda cosa dice?",
+  "gancio": "San Valentino cade di domenica.",
   "scene": [
    {
-    "durata": 3.5,
-    "voce": "Febbraio arriva lunedì. Con San Valentino e Carnevale.",
-    "testo": "Febbraio arriva lunedì.",
+    "durata": 3,
+    "voce": "Quest'anno San Valentino cade di domenica.",
+    "testo": "San Valentino cade di domenica.",
     "sotto": null,
     "foto": "sdg-2027-01-28-feed-f1",
     "stile": "gancio"
    },
    {
-    "durata": 3.5,
-    "voce": "Un mese fa ti abbiamo dato un piano in quattro settimane.",
-    "testo": "Un mese fa ti abbiamo dato un piano.",
-    "sotto": null,
-    "foto": null,
-    "stile": "frase"
-   },
-   {
     "durata": 3,
-    "voce": "La scheda, le foto, le recensioni, il profilo.",
-    "testo": "Scheda. Foto. Recensioni. Profilo.",
+    "voce": "Chi ti cerca quel giorno non telefona: guarda la scheda Google.",
+    "testo": "Quel giorno ti cercano sulla scheda Google.",
     "sotto": null,
     "foto": "sdg-2027-01-28-feed-f2",
     "stile": "frase"
    },
    {
-    "durata": 2.5,
-    "voce": "Quante ne hai fatte davvero? Sii sincero.",
-    "testo": "Quante ne hai fatte davvero?",
-    "sotto": null,
-    "foto": null,
-    "stile": "frase"
-   },
-   {
-    "durata": 3.5,
-    "voce": "Tutte e quattro? Complimenti, sei pronto per febbraio.",
-    "testo": "Tutte e quattro? Complimenti.",
+    "durata": 3,
+    "voce": "E se la scheda dice «chiuso», va da un altro.",
+    "testo": "Se dice «chiuso», va da un altro.",
     "sotto": null,
     "foto": "sdg-2027-01-28-feed-f3",
     "stile": "frase"
    },
    {
-    "durata": 4,
-    "voce": "Nessuna? Succede: il tempo per farlo è sempre quello che manca.",
-    "testo": "Nessuna? Succede.",
+    "durata": 3.5,
+    "voce": "Se apri, segna adesso l'orario di domenica 14 sulla scheda.",
+    "testo": "Apri? Segna adesso l'orario del 14.",
     "sotto": null,
     "foto": "sdg-2027-01-28-feed-f4",
     "stile": "frase"
    },
    {
     "durata": 3,
-    "voce": "Le possiamo fare noi, al posto tuo, ogni mese.",
-    "testo": "Le possiamo fare noi, ogni mese.",
+    "voce": "Se resti chiuso, segnalo lo stesso: chi ti cerca lo sa prima.",
+    "testo": "Chiuso? Segnalo lo stesso.",
     "sotto": null,
     "foto": "sdg-2027-01-28-feed-f5",
     "stile": "frase"
    },
    {
     "durata": 3.5,
-    "voce": "Scrivici DIAGNOSI: guardiamo insieme da dove partire.",
-    "testo": "Scrivici DIAGNOSI: partiamo da lì.",
+    "voce": "Vuoi che guardiamo insieme la tua scheda prima di febbraio? Scrivici DIAGNOSI.",
+    "testo": "Scrivici DIAGNOSI in DM.",
     "sotto": "La diagnosi è gratis.",
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Allora: domenica 14, la tua scheda cosa dice?",
+    "testo": "Domenica 14: la tua scheda cosa dice?",
+    "sotto": null,
     "foto": null,
     "stile": "cta"
    }
@@ -5355,35 +5357,35 @@
    {
     "id": "sdg-2027-01-28-feed-f1",
     "formato": "9:16",
-    "prompt": "a wall calendar page turning from January to February in a small shop back room, blurred and unreadable dates, soft light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+    "prompt": "a small shop window with a little paper heart in the corner, nothing readable, winter afternoon light, no people, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
    },
    {
     "id": "sdg-2027-01-28-feed-f2",
     "formato": "9:16",
-    "prompt": "a shop owner seen from behind checking a phone at the counter, a paper checklist next to it, morning light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+    "prompt": "a hand holding a smartphone, the screen blurred and unreadable, a winter street blurred behind, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
    },
    {
     "id": "sdg-2027-01-28-feed-f3",
     "formato": "9:16",
-    "prompt": "a shop owner seen from behind relaxed, leaning on the counter with a coffee, warm afternoon light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+    "prompt": "a metal roller shutter pulled down on a Sunday morning, empty street, cold light, no people, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
    },
    {
     "id": "sdg-2027-01-28-feed-f4",
     "formato": "9:16",
-    "prompt": "a busy shop owner seen from behind carrying boxes in a back room, slightly blurred motion, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+    "prompt": "a wall calendar on a wooden board in a small back room, the dates blurred and unreadable, a pencil hanging on a string, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
    },
    {
     "id": "sdg-2027-01-28-feed-f5",
     "formato": "9:16",
-    "prompt": "two people seen from behind at a shop counter looking at a laptop together, the screen unreadable, warm light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+    "prompt": "a hand turning a blank sign on a glass door, warm light inside, nothing readable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
    }
   ],
   "musica": {
    "umore": "calmo",
    "bpm": 90
   },
-  "didascalia": "Febbraio arriva lunedì, con San Valentino e Carnevale. Un mese fa ti abbiamo dato un piano in quattro settimane: scheda Google, foto, recensioni, profilo.\n\nQuante ne hai fatte davvero? Tutte e quattro: complimenti, sei pronto. Nessuna: succede, il tempo è sempre quello che manca.\nLe possiamo fare noi, al posto tuo, ogni mese.\n\nScrivici DIAGNOSI in privato: guardiamo insieme da dove partire. La diagnosi è gratis.",
-  "testo_tiktok": "Titolari di Piacenza: febbraio arriva lunedì. Il piano di gennaio, quante cose hai fatto? #piacenza #attivitàpiacenza",
+  "didascalia": "Quest'anno San Valentino cade di domenica, il 14 febbraio. Chi ti cerca quel giorno non telefona: guarda la scheda Google. Se dice «chiuso», va da un altro.\n\nSe apri, segna adesso l'orario di quella domenica. Se resti chiuso, segnalo lo stesso: chi ti cerca lo sa prima.\n\nVuoi che guardiamo insieme la tua scheda prima di febbraio? Scrivici DIAGNOSI in privato. La diagnosi è gratis.",
+  "testo_tiktok": "Titolari di Piacenza: San Valentino cade di domenica. La tua scheda Google cosa dice il 14? Scrivi DIAGNOSI. #piacenza #attivitàpiacenza",
   "hashtag": [
    "#piacenza",
    "#attivitàpiacenza",
@@ -5395,10 +5397,18 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "San Valentino (14/2) e Carnevale (martedì grasso il 9/2/2027) cadono a febbraio: le date del Carnevale di Piacenza sono da confermare",
+   "nome attuale della funzione di Google per gli orari di un giorno solo (oggi «orari speciali»): da verificare prima di pubblicare",
+   "il 14 febbraio 2027 è domenica: verificato col calendario",
    "voce narrante creata con l'AI: etichetta AI accesa sulle piattaforme"
   ],
-  "stato": "da_approvare"
+  "stato": "da_approvare",
+  "calendario": {
+   "mese": "2027-02",
+   "segna": [
+    14
+   ],
+   "etichetta": "SAN VALENTINO"
+  }
  },
  {
   "id": "sdg-2027-01-28-storia-3",
@@ -5412,10 +5422,10 @@
   ],
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
-  "titolo": "Storia 3 · Febbraio arriva lunedì",
-  "gancio": "Febbraio arriva lunedì. Se del piano ti è",
+  "titolo": "Storia 3 · San Valentino cade di domenica",
+  "gancio": "Se apri il 14, scrivilo sulla scheda come",
   "storia": {
-   "testo": "Febbraio arriva lunedì. Se del piano ti è rimasto indietro un pezzo, un messaggio con DIAGNOSI e lo guardiamo insieme.",
+   "testo": "Se apri il 14, scrivilo sulla scheda come orario speciale. Dubbi? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5429,6 +5439,13 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
+  "calendario": {
+   "mese": "2027-02",
+   "segna": [
+    14
+   ],
+   "etichetta": "SAN VALENTINO"
+  },
   "da_confermare": [],
   "stato": "da_approvare"
  },
@@ -5445,9 +5462,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Il piano di gennaio in una pagina",
-  "gancio": "Il compito di oggi: 5 minuti. Guarda la",
+  "gancio": "Compito di oggi, 5 minuti: l'ultimo post ha",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Guarda la data dell'ultimo post: è più vecchio di una settimana? Pubblicane uno oggi, anche semplice.",
+   "testo": "Compito di oggi, 5 minuti: l'ultimo post ha più di una settimana? Pubblicane uno oggi.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5594,7 +5611,7 @@
   "titolo": "Storia 3 · Il piano di gennaio in una pagina",
   "gancio": "Il piano di gennaio in una pagina è",
   "storia": {
-   "testo": "Il piano di gennaio in una pagina è nel feed: salvalo e spunta le caselle. Per quelle che restano vuote, scrivi DIAGNOSI in privato.",
+   "testo": "Il piano di gennaio in una pagina è nel feed. Le caselle vuote? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5624,9 +5641,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Da febbraio ci pensiamo noi",
-  "gancio": "Il compito di oggi: 5 minuti. Rileggi la",
+  "gancio": "Compito di oggi, 5 minuti: rileggi le quattro",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Rileggi la lista delle quattro settimane e segna cosa manca. Anche una riga sola è un passo.",
+   "testo": "Compito di oggi, 5 minuti: rileggi le quattro settimane e segna cosa manca.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5661,7 +5678,7 @@
   "slide": [
    {
     "titolo": "Da febbraio ci pensiamo noi",
-    "testo": "Tre abbonamenti, nessun vincolo, il primo mese costa la metà.",
+    "testo": "Tre formule, nessun vincolo, il primo mese costa la metà.",
     "foto": "sdg-2027-01-30-feed-f1"
    },
    {
@@ -5719,6 +5736,7 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": true,
+  "numeri": false,
   "da_confermare": [
    "contenuto di ogni abbonamento da confermare con Nicola"
   ],
@@ -5773,9 +5791,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Da febbraio ci pensiamo noi",
-  "gancio": "Da febbraio ci pensiamo noi, se vuoi: tre",
+  "gancio": "Da febbraio ci pensiamo noi. Primo mese a",
   "storia": {
-   "testo": "Da febbraio ci pensiamo noi, se vuoi: tre abbonamenti, primo mese a metà prezzo, nessun vincolo e disdetta con 30 giorni. Partiamo da una DIAGNOSI in privato.",
+   "testo": "Da febbraio ci pensiamo noi. Primo mese a metà, nessun vincolo. Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5805,9 +5823,9 @@
   "pilastro": "Il tempo del titolare",
   "obiettivo": "salvataggi",
   "titolo": "Storia 1 · Quattro domande: sei a posto?",
-  "gancio": "Il compito di oggi: 5 minuti. Quattro domande:",
+  "gancio": "Compito di oggi, 5 minuti: scheda, foto, recensioni,",
   "storia": {
-   "testo": "Il compito di oggi: 5 minuti. Quattro domande: scheda, foto, recensioni, profilo e sito. A quale rispondi no? Parti da lì domani.",
+   "testo": "Compito di oggi, 5 minuti: scheda, foto, recensioni, profilo e sito. Quale ti manca?",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -6006,9 +6024,9 @@
   "pilastro": "Diagnosi in un minuto",
   "obiettivo": "messaggi",
   "titolo": "Storia 3 · Quattro domande: sei a posto?",
-  "gancio": "Gennaio finisce, la lista resta. Vuoi che ci",
+  "gancio": "Gennaio finisce, la lista resta. A febbraio ci",
   "storia": {
-   "testo": "Gennaio finisce, la lista resta. Vuoi che ci pensiamo noi a febbraio? Scrivi DIAGNOSI in messaggio privato: la diagnosi è gratis.",
+   "testo": "Gennaio finisce, la lista resta. A febbraio ci pensiamo noi? Scrivi DIAGNOSI.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,

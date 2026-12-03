@@ -40,7 +40,14 @@ def carosello(id_, giorno, ora, pil, obj, titolo, gancio, slide, fotos, mus, did
             'etichetta_ai': True, 'da_confermare': dc or [], 'stato': 'da_approvare'}
 SALDI = 'Data dei saldi in Emilia-Romagna da confermare (5 gennaio trovato in una fonte sola)'
 BEFANA = 'Befana in centro il 6 gennaio 2027 da confermare prima di pubblicare'
-NOTE_VIA = 'Il motore disegna la via con una vetrina accesa nell\'ultima scena (campo via): provare il disegno prima di approvare'
+LUCI = 'Data vera dello spegnimento delle luminarie a Piacenza (Comune): se è dopo il 7 gennaio, riscrivere le frasi sullo spegnimento'
+# Le vetrine accese nel disegno della via sono SOLO botteghe vere che hanno detto sì (collaudo del 3/12/2026, R2).
+# N è la prova: Pane Quotidiano accesa dal 9/1, nessun'altra ancora. Stesso testo di pezzi-ad-mycity.py.
+N = 1
+CONTA = ('via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, '
+         'dalla settima scrive «+N» sull\'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di '
+         'adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare')
+CONSEGNA = 'consegna «da 3 €»: 3 € per una bottega con almeno 10 € di spesa; ogni bottega in più, o sotto i 10 €, costa 1 € in più (registro dei fatti, consegna.promessa)'
 
 feed = []
 # ---------------------------------------------------------------- 2 gennaio
@@ -61,7 +68,7 @@ feed.append(reel('mc-2027-01-02-feed', '2027-01-02', '11:30', 'Piacenza resta ac
   {'umore': 'caldo', 'bpm': 92},
   'Il primo sabato dell\'anno, a Piacenza, comincia con una saracinesca che si alza.\n\nLe luci di Natale sono ancora accese in centro, ma mercoledì si spengono. Le botteghe restano.\n\nDove fai il tuo primo sabato dell\'anno? Raccontacelo nei commenti.',
   'Primo sabato dell\'anno a Piacenza: la bottega apre, il pane è caldo. Dove vai tu? Botteghe Piacenza, scrivilo nei commenti.',
-  ['#botteghepiacenza', '#vivipiacenza'], 'Dove fai il primo sabato dell\'anno? Scrivilo nei commenti.'))
+  ['#botteghepiacenza', '#vivipiacenza'], 'Dove fai il primo sabato dell\'anno? Scrivilo nei commenti.', dc=[LUCI]))
 # ---------------------------------------------------------------- 3 gennaio
 feed.append(carosello('mc-2027-01-03-feed', '2027-01-03', '11:30', 'Piacenza resta accesa', 'salvataggi',
   'Gennaio a Piacenza: cinque cose che si fanno solo adesso', 'Cinque cose da fare solo a gennaio.',
@@ -80,7 +87,7 @@ feed.append(carosello('mc-2027-01-03-feed', '2027-01-03', '11:30', 'Piacenza res
   {'umore': 'caldo', 'bpm': 88},
   'Gennaio a Piacenza ha le sue cose.\n\nLa nebbia sotto i portici, qualcosa di caldo nel piatto, le ultime luci di Natale (mercoledì si spengono), i saldi, e un saluto a chi ha lavorato tutto dicembre.\n\nSalva il post per quando non sai cosa fare. E scrivici nei commenti la tua sesta cosa.',
   'Cinque cose da fare a Piacenza solo a gennaio: nebbia, qualcosa di caldo, ultime luci, saldi, un saluto alle botteghe. Quale aggiungi?',
-  ['#vivipiacenza', '#botteghepiacenza'], 'Salva il post e scrivi la tua sesta cosa nei commenti.', dc=[SALDI]))
+  ['#vivipiacenza', '#botteghepiacenza'], 'Salva il post e scrivi la tua sesta cosa nei commenti.', dc=[SALDI, LUCI]))
 # ---------------------------------------------------------------- 5 gennaio
 feed.append(reel('mc-2027-01-05-feed', '2027-01-05', '18:30', 'Piacenza resta accesa', 'commenti',
   'Saldi: stessa città, due modi di farli', 'Saldi: due modi di farli.',
@@ -109,15 +116,15 @@ feed.append(carosello('mc-2027-01-06-feed', '2027-01-06', '11:30', 'Piacenza res
   {'umore': 'natalizio', 'bpm': 84},
   'Oggi è la Befana. Stasera, a Piacenza, è l\'ultima sera delle luci di Natale.\n\nDomani le luci sono spente. Le botteghe no.\n\nGiovedì ti chiediamo una cosa. Intanto: stasera esci un momento e guardale bene.',
   'Befana a Piacenza: stasera l\'ultima sera delle luci di Natale. Giovedì ti chiediamo una cosa sulle botteghe di Piacenza.',
-  ['#befana', '#vivipiacenza'], 'Guarda le luci stasera. Giovedì ti chiediamo una cosa.', dc=[BEFANA]))
+  ['#befana', '#vivipiacenza'], 'Guarda le luci stasera. Giovedì ti chiediamo una cosa.', dc=[BEFANA, LUCI]))
 # ---------------------------------------------------------------- 11 gennaio
 feed.append(reel('mc-2027-01-11-feed', '2027-01-11', '18:30', 'Come funziona', 'visite al sito',
   'Come funziona MyCity, per chi arriva adesso', 'Sei arrivato adesso? Ecco MyCity.',
   [sc('Sei arrivato adesso? Ecco MyCity.', None, 'a', 'gancio', 3),
-   sc('Scegli dalle botteghe di Piacenza.', 'pane, miele e non solo', 'b', 'frase'),
+   sc('Scegli la tua bottega di Piacenza.', 'e riempi il carrello', 'b', 'frase'),
    sc('Scegli la fascia che ti va.', 'dalle 7:30 alle 21', 'c', 'frase'),
    sc('Ti arriva a casa.', 'fino a 5 km dal negozio', 'c', 'frase'),
-   sc('3 € per tutto il carrello.', '+1 € per ogni negozio in più', 'd', 'numero', 3.5),
+   sc('Consegna a casa da 3 €.', '+1 € per ogni bottega in più o sotto i 10 €', 'd', 'numero', 3.5),
    sc('Oppure passi tu: il ritiro è gratis.', None, 'e', 'frase'),
    sc('Si paga in contanti alla consegna.', None, 'c', 'frase'),
    sc('Provalo: il link è nel commento.', 'MyCity: la spesa che tiene viva la città', 'a', 'cta', 3.5)],
@@ -127,25 +134,29 @@ feed.append(reel('mc-2027-01-11-feed', '2027-01-11', '18:30', 'Come funziona', '
    foto('mc0111-d', '9:16', 'Close-up of coins and a small paper shopping bag on a wooden counter, warm tungsten light, 85mm f/1.8, no text'),
    foto('mc0111-e', '9:16', 'Customer seen from behind at a shop counter receiving a wrapped package, brick arcade visible through the window, 35mm f/2')],
   {'umore': 'energico', 'bpm': 108},
-  'MyCity, per chi arriva adesso.\n\nScegli dalle botteghe di Piacenza, scegli la fascia oraria che ti va e ricevi a casa, fino a 5 km dal negozio. Consegna: 3 € per tutto il carrello, +1 € per ogni negozio in più. Il ritiro in bottega è gratis. Si paga in contanti alla consegna.\n\nIl link è nel primo commento.',
-  'Spesa a domicilio a Piacenza: botteghe Piacenza su MyCity, consegna 3 € per tutto il carrello, ritiro gratis. Link nel commento.',
-  ['#spesaadomicilio', '#botteghepiacenza'], 'Guarda il sito: il link è nel primo commento.', link=True))
+  'MyCity, per chi arriva adesso.\n\nScegli la tua bottega di Piacenza, scegli la fascia oraria che ti va e ricevi a casa, fino a 5 km dal negozio. Consegna a casa da 3 €: +1 € per ogni bottega in più o sotto i 10 € di spesa. Il ritiro in bottega è gratis. Si paga in contanti alla consegna.\n\nIl link è nel primo commento.',
+  'Spesa a domicilio a Piacenza: botteghe Piacenza su MyCity, consegna da 3 €, ritiro gratis. Link nel commento.',
+  ['#spesaadomicilio', '#botteghepiacenza'], 'Guarda il sito: il link è nel primo commento.', link=True,
+  dc=['Quante botteghe sono davvero sul sito l\'11 gennaio: se sono più di una, la scena 2 torna «Scegli dalle botteghe di Piacenza.»',
+      'Fasce orarie (dalle 7:30 alle 21) e raggio di 5 km: si leggono sul sito alla data',
+      'Pagamento alla data: oggi contanti alla consegna',
+      'Il sito deve prendere ordini l\'11 gennaio', CONSEGNA]))
 # ---------------------------------------------------------------- 15 gennaio
 feed.append(carosello('mc-2027-01-15-feed', '2027-01-15', '18:30', 'Piacenza resta accesa', 'condivisioni',
   'Perché una bottega tiene accesa una via: cinque motivi', 'Perché una bottega tiene accesa la via.',
-  [('Perché una bottega tiene accesa una via', 'Cinque motivi. Mandalo a chi ne ha una sotto casa.', 'a'),
+  [('Perché una bottega tiene accesa una via', 'Cinque motivi. Mandalo a chi ne ha una nella sua via.', 'a'),
    ('1. La luce della vetrina fa strada', 'Di sera, in una via buia, la prima luce che vedi è la sua.', 'b'),
-   ('2. Sa come ti chiami', 'E sa cosa ti serve, spesso prima di te.', None),
+   ('2. Ti tiene da parte l\'ultima pagnotta', 'E sa cosa ti serve, spesso prima di te.', None),
    ('3. Alza la saracinesca per prima', 'La mattina la via si sveglia perché qualcuno ha già aperto.', 'c'),
    ('4. Fa girare la via', 'Una vetrina accesa invita a guardare anche la seconda.', None),
-   ('5. Non ha un orario di pietà', 'Resta lì anche quando fa freddo e le strade sono vuote.', 'd'),
+   ('5. Resta aperta anche col freddo', 'Resta lì anche quando fa freddo e le strade sono vuote.', 'd'),
    ('Qual è la tua?', 'Scrivi nei commenti la bottega che tiene accesa la tua via.', None)],
   [foto('mc0115-a', '4:5', 'Single glowing shop window on a dark brick arcade street at blue hour, light fog on cobblestones, 35mm f/1.8, no people'),
    foto('mc0115-b', '4:5', 'Warm light from a shop window falling on wet cobblestones at night, brick arcade, 50mm f/1.8, no people'),
    foto('mc0115-c', '4:5', 'Shopkeeper\'s hands lifting a metal roller shutter at dawn, mist, warm interior light, 35mm f/2, only hands'),
    foto('mc0115-d', '4:5', 'Empty foggy winter street with one shop window glowing and a bicycle leaning on a brick wall, 35mm f/2, no people')],
   {'umore': 'calmo', 'bpm': 80},
-  'Perché una bottega tiene accesa una via? Cinque motivi.\n\nLa luce della vetrina fa strada. Sa come ti chiami. Alza la saracinesca per prima. Fa girare la via. Resta lì quando fa freddo.\n\nA Piacenza ce n\'è una sotto casa tua. Scrivi nei commenti quale.',
+  'Perché una bottega tiene accesa una via? Cinque motivi.\n\nLa luce della vetrina fa strada. Ti tiene da parte l\'ultima pagnotta. Alza la saracinesca per prima. Fa girare la via. Resta lì quando fa freddo.\n\nA Piacenza ce n\'è una nella tua via. Scrivi nei commenti quale (solo la via, niente numero civico).',
   'Perché una bottega tiene accesa la via? Cinque motivi. Quale bottega tiene accesa la tua via, a Piacenza? Scrivila nei commenti.',
   ['#botteghepiacenza', '#vivipiacenza'], 'Scrivi nei commenti la bottega che tiene accesa la tua via.'))
 # ---------------------------------------------------------------- 18 gennaio ENTRO
@@ -153,7 +164,7 @@ feed.append(reel('mc-2027-01-18-feed', '2027-01-18', '18:30', 'Per i titolari', 
   'Titolare: ti hanno nominato? Ecco cosa succede adesso', 'Titolare: ti hanno nominato?',
   [sc('Titolare: ti hanno nominato?', None, 'a', 'gancio', 2.5),
    sc('Se un cliente scrive il nome della tua bottega...', None, 'b', 'frase', 3.5),
-   sc('...ti scriviamo noi, in privato.', None, 'c', 'frase', 3),
+   sc('...e la scegliamo, ti scriviamo noi.', 'fino a tre a settimana, in privato', 'c', 'frase', 3),
    sc('Se ci dici sì, ti facciamo un reel.', 'fatto per te, gratis', 'd', 'frase', 3.5),
    sc('Lo pubblichiamo insieme, sul tuo profilo e sul nostro.', None, 'd', 'frase', 3.5),
    sc('La tua vetrina si accende nel disegno della via.', None, 'e', 'frase', 3.5),
@@ -165,8 +176,8 @@ feed.append(reel('mc-2027-01-18-feed', '2027-01-18', '18:30', 'Per i titolari', 
    foto('mc0118-d', '9:16', 'Hands arranging goods in a small shop window, warm light, brick wall behind, 50mm f/1.8, hands only'),
    foto('mc0118-e', '9:16', 'Row of glowing shop windows along a foggy brick arcade at blue hour, no people, 35mm f/2')],
   {'umore': 'caldo', 'bpm': 96},
-  'Hai una bottega a Piacenza e un cliente ha scritto il tuo nome sotto un nostro post?\n\nAllora ti scriviamo noi, in privato. Se ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme: sul tuo profilo e sul nostro. La tua vetrina si accende nel disegno della via.\n\nSe dici no, non succede niente.\n\nEntrare e stare su MyCity è gratis; si paga il 10% solo su quello che vendi tramite MyCity.\n\nVuoi sapere di più? Scrivici ENTRO in messaggio privato.',
-  'Titolari di Piacenza: un cliente ha scritto il nome della tua bottega? Ti scriviamo noi. Entrare su MyCity è gratis. Scrivi ENTRO in DM.',
+  'Hai una bottega a Piacenza e un cliente ha scritto il tuo nome sotto un nostro post?\n\nOgni settimana ne scegliamo fino a tre: a quei titolari scriviamo noi, in privato. Se ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme: sul tuo profilo e sul nostro. La tua vetrina si accende nel disegno della via.\n\nSe dici no, non succede niente.\n\nEntrare e stare su MyCity è gratis; si paga il 10% solo su quello che vendi tramite MyCity.\n\nVuoi sapere di più? Scrivici ENTRO in messaggio privato.',
+  'Titolari di Piacenza: ogni settimana scegliamo fino a tre botteghe nominate dai clienti, e a loro scriviamo noi. Entrare su MyCity è gratis, paghi il 10% solo su quello che vendi. Scrivi ENTRO in DM.',
   ['#commerciolocale', '#negoziopiacenza'], 'Scrivici «ENTRO» in messaggio privato.', dc=['Verificare con l\'AD che il reel regalato al titolare sia davvero gratis e senza condizioni, come da campagna']))
 # ---------------------------------------------------------------- 22 gennaio
 feed.append(carosello('mc-2027-01-22-feed', '2027-01-22', '18:30', 'Come funziona', 'visite al sito',
@@ -174,7 +185,7 @@ feed.append(carosello('mc-2027-01-22-feed', '2027-01-22', '18:30', 'Come funzion
   [('Il ritiro in bottega è gratis', 'Come si fa, in cinque passi. Salvalo.', 'a'),
    ('1. Scegli sul sito', 'Apri MyCity e riempi il carrello con i prodotti delle botteghe di Piacenza.', None),
    ('2. Scegli il ritiro', 'Quando ordini, scegli «ritiro in bottega» al posto della consegna.', 'b'),
-   ('3. Niente spese di consegna', 'Il ritiro è gratis. La consegna a casa invece costa 3 € per tutto il carrello, +1 € per ogni negozio in più.', None),
+   ('3. Niente spese di consegna', 'Il ritiro è gratis. La consegna a casa parte da 3 €: +1 € per ogni bottega in più o sotto i 10 € di spesa.', None),
    ('4. Passa in bottega', 'Entra, saluta, ritira. Due chiacchiere e un\'occhiata alla vetrina.', 'c'),
    ('5. Torna quando vuoi', 'Il ritiro tiene viva la bottega e la via. A te costa una passeggiata.', 'd'),
    ('Dove ritiri tu?', 'Scrivi nei commenti la bottega dove passi più volentieri.', None)],
@@ -183,14 +194,14 @@ feed.append(carosello('mc-2027-01-22-feed', '2027-01-22', '18:30', 'Come funzion
    foto('mc0122-c', '4:5', 'Shopkeeper\'s hands handing over a wrapped paper package across a worn wooden counter, customer\'s hand receiving, warm tungsten light, 50mm f/1.8'),
    foto('mc0122-d', '4:5', 'Person seen from behind walking away under a brick arcade with a paper bag, winter fog, 35mm f/2')],
   {'umore': 'caldo', 'bpm': 92},
-  'Il ritiro in bottega, su MyCity, è gratis.\n\nScegli i prodotti sul sito, al posto della consegna scegli il ritiro, poi passa in bottega: entri, saluti, ritiri. La consegna a casa invece costa 3 € per tutto il carrello, +1 € per ogni negozio in più.\n\nA Piacenza una passeggiata sotto i portici fa bene a te e alla via. Dove ritiri tu? Scrivilo nei commenti.',
+  'Il ritiro in bottega, su MyCity, è gratis.\n\nScegli i prodotti sul sito, al posto della consegna scegli il ritiro, poi passa in bottega: entri, saluti, ritiri. La consegna a casa invece parte da 3 €: +1 € per ogni bottega in più o sotto i 10 € di spesa.\n\nA Piacenza una passeggiata sotto i portici fa bene a te e alla via. Dove ritiri tu? Scrivilo nei commenti.',
   'Ritiro in bottega gratis a Piacenza: scegli su MyCity, passa e ritiri. Botteghe Piacenza, spesa a domicilio o ritiro. Link nel commento.',
   ['#botteghepiacenza', '#spesaadomicilio'], 'Salva il post e scrivi la bottega dove ritiri.', link=True,
-  dc=['Verificare sul sito come si chiama l\'opzione del ritiro e come si paga al ritiro: il post non dice niente sul pagamento al ritiro']))
+  dc=['Verificare sul sito come si chiama l\'opzione del ritiro e come si paga al ritiro: il post non dice niente sul pagamento al ritiro', CONSEGNA]))
 # ---------------------------------------------------------------- 25 gennaio ENTRO
 feed.append(reel('mc-2027-01-25-feed', '2027-01-25', '18:30', 'Per i titolari', 'iscrizioni negozi',
   'Titolare: una vetrina in più, gratis. Quanto ci vuole', 'Una vetrina in più. Gratis.',
-  [sc('Una vetrina in più. Gratis.', None, 'a', 'gancio', 2.5),
+  [sc('Una vetrina in più. Gratis.', 'Entri gratis, paghi il 10% solo su quello che vendi.', 'a', 'gancio', 2.5),
    sc('Entrare su MyCity non costa niente.', None, 'b', 'frase', 3),
    sc('Non c\'è un canone. Non c\'è un\'iscrizione da pagare.', None, 'b', 'frase', 3.5),
    sc('Paghi il 10% solo su quello che vendi tramite MyCity.', None, 'c', 'numero', 4),
@@ -208,38 +219,40 @@ feed.append(reel('mc-2027-01-25-feed', '2027-01-25', '18:30', 'Per i titolari', 
   ['#commerciolocale', '#negoziopiacenza'], 'Scrivici «ENTRO» in messaggio privato.'))
 # ---------------------------------------------------------------- 29 gennaio ENTRO
 feed.append(carosello('mc-2027-01-29-feed', '2027-01-29', '18:30', 'Per i titolari', 'iscrizioni negozi',
-  'Titolare: a febbraio la tua vetrina, accesa', 'A febbraio la tua vetrina, accesa.',
-  [('A febbraio la tua vetrina, accesa', 'Per i titolari di Piacenza. Cinque cose da sapere.', 'a'),
+  'Titolare: a febbraio, la tua vetrina su MyCity', 'A febbraio, la tua vetrina su MyCity.',
+  [('A febbraio, la tua vetrina su MyCity', 'Per i titolari di Piacenza. Cinque cose da sapere.', 'a'),
    ('1. Entrare è gratis', 'Non c\'è un costo d\'ingresso e non c\'è un canone per stare su MyCity.', None),
    ('2. Paghi solo se vendi', 'Il 10% solo su quello che vendi tramite MyCity. Se non vendi, non paghi.', 'b'),
    ('3. I clienti restano tuoi', 'Chi compra da te è un cliente tuo. Non lo affittiamo a nessuno.', None),
-   ('4. Ogni settimana accendiamo le botteghe nominate', 'Se un cliente ti nomina e dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme a te.', 'c'),
-   ('5. La tua vetrina nel disegno della via', 'Ogni bottega accesa ha il suo posto nella via che i piacentini stanno accendendo.', 'd'),
+   ('4. Fino a tre botteghe a settimana', 'Se ti scegliamo e dici sì, ti facciamo un reel gratis e lo pubblichiamo con te.', 'c'),
+   ('5. La tua vetrina nel disegno della via', 'Ogni bottega che dice sì ha il suo posto nella nostra via disegnata.', 'd'),
    ('Scrivici ENTRO', 'In messaggio privato, senza impegno. Ti spieghiamo i prossimi passi.', None)],
   [foto('mc0129-a', '4:5', 'Shopkeeper\'s hands opening a roller shutter on the first morning of a new month, mist, warm light spilling out, brick arcade, 35mm f/2, only hands'),
    foto('mc0129-b', '4:5', 'Close-up of a shopkeeper\'s hands counting coins at a wooden counter, warm tungsten light, 85mm f/1.8, only hands, no readable text'),
    foto('mc0129-c', '4:5', 'Hands holding a smartphone filming a shop window at dusk, screen unreadable, warm glow, 50mm f/1.8, only hands'),
    foto('mc0129-d', '4:5', 'Row of glowing shop windows along a foggy brick arcade at blue hour, no people, 35mm f/2')],
   {'umore': 'calmo', 'bpm': 88},
-  'Titolari di Piacenza: a febbraio la tua vetrina, accesa.\n\nEntrare e stare su MyCity è gratis. Si paga il 10% solo su quello che vendi tramite MyCity. I tuoi clienti restano tuoi.\n\nSe un cliente ti nomina e ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme a te.\n\nVuoi sapere come funziona? Scrivici ENTRO in messaggio privato, senza impegno.',
+  'Titolari di Piacenza: a febbraio, la tua vetrina su MyCity.\n\nEntrare e stare su MyCity è gratis. Si paga il 10% solo su quello che vendi tramite MyCity. I tuoi clienti restano tuoi.\n\nOgni settimana scegliamo fino a tre botteghe fra quelle nominate dai clienti: se ti scegliamo e ci dici sì, ti facciamo un reel, gratis, e lo pubblichiamo insieme a te.\n\nVuoi sapere come funziona? Scrivici ENTRO in messaggio privato, senza impegno.',
   'Titolari di Piacenza: a febbraio la tua vetrina su MyCity. Gratis entrare, 10% solo su quello che vendi. Scrivi ENTRO in DM.',
   ['#commerciolocale', '#negoziopiacenza'], 'Scrivici «ENTRO» in messaggio privato.'))
 
 # ---------------------------------------------------------------- Mestieri accesi
-def mestiere(id_, giorno, ora, nome, art, titolo, mestiere_hook, gesti, perche, fotos, mus, did, tt, hl, dc=None):
-    voci = [mestiere_hook] + gesti + [perche, (f'Conosci {art} che tiene accesa la tua via? Scrivila nei commenti.', f'Conosci {art} che tiene accesa la tua via?')]
+def mestiere(id_, giorno, ora, nome, art, titolo, mestiere_hook, gesti, perche, fotos, mus, did, tt, hl, dc=None, accese=N):
+    lo = 'Scrivilo' if art.startswith('un ') else 'Scrivila'
+    voci = [mestiere_hook] + gesti + [perche, (f'Conosci {art} che tiene accesa la tua via? {lo} nei commenti.', f'Conosci {art} che tiene accesa la tua via?')]
     foto_seq = ['a', 'b', 'c', 'd', 'e', 'b', None]
     scene = []
     for k, (voce, testo) in enumerate(voci):
         d = max(2.0, math.ceil(len(voce) / 16.9 * 2) / 2)
         stile = 'gancio' if k == 0 else ('domanda' if k == len(voci) - 1 else 'frase')
-        sotto = 'scrivila nei commenti' if k == len(voci) - 1 else None
-        scene.append(sc(testo, sotto, foto_seq[k], stile, d, voce=voce, via={'accese': 1, 'spegni': False} if k == len(voci) - 1 else None))
+        sotto = f'{lo.lower()} nei commenti' if k == len(voci) - 1 else None
+        scene.append(sc(testo, sotto, foto_seq[k], stile, d, voce=voce, via={'accese': accese} if k == len(voci) - 1 else None))
     tot = sum(s['durata'] for s in scene)
     assert 15 <= tot <= 22 and len(scene) == 7, (id_, tot, len(scene))
     for s in scene: assert len(s['voce'].split()) <= 14 and len(s['voce']) / s['durata'] <= 17, (id_, s['voce'], len(s['voce']) / s['durata'])
     return reel(id_, giorno, ora, 'Mestieri accesi', 'commenti', titolo, scene[0]['testo'], scene, fotos, mus, did, tt, hl,
-                f'Scrivi nei commenti {art} che tiene accesa la tua via.', dc=(dc or []) + [NOTE_VIA])
+                f'Scrivi nei commenti {art} che tiene accesa la tua via.', dc=(dc or []) + ([CONTA] if accese else []),
+                extra={'loop': f'L\'ultima domanda torna al suono della prima scena («{mestiere_hook[1]}»): chi riguarda riparte dallo stesso rumore.'})
 
 feed.append(mestiere('mc-2027-01-12-feed', '2027-01-12', '18:30', 'merceria', 'una merceria', 'Mestieri accesi: la merceria',
   ('Il rumore delle forbici sul nastro.', 'Il rumore delle forbici sul nastro.'),
@@ -338,7 +351,7 @@ riserva = mestiere('mc-2027-01-09-feed', '2027-01-09', '11:30', 'fornaio', 'un f
   'Il profumo del pane alle sei del mattino. L\'impasto che riposa tutta la notte, il forno aperto, la crosta che canta appena esce.\n\nA Piacenza un fornaio sveglia la via con il profumo.\n\nConosci un fornaio che tiene accesa la tua via? Scrivilo nei commenti.',
   'Fornaio a Piacenza: pane caldo alle sei del mattino. Botteghe Piacenza: scrivi il tuo nei commenti.',
   ['#botteghepiacenza', '#pane'],
-  dc=['Riserva: esce solo se il titolare di Pane Quotidiano non dice sì al reel del 9 gennaio'])
+  dc=['Riserva: esce solo se il titolare di Pane Quotidiano non dice sì al reel del 9 gennaio: allora la via resta buia (0 vetrine accese)'], accese=0)
 
 # ================================================================ STORIE
 # per giorno: (tema, s1 testo, s1 sondaggio/None, s2 tipo, s2 testo, s2 domanda/None, s2 opzioni, s3 testo, s3 adesivo_testo)
@@ -356,32 +369,32 @@ STORIE = {
      'Domani ti chiediamo una cosa.', 'Domani, giovedì 7 gennaio'),
  7: ('Il lancio: scrivi la bottega', 'Stanotte hanno spento le luci di Natale.', 'nessuno', 'Le botteghe restano accese: a che ora aprono nella tua via?', ['Presto', 'Un po\' più tardi'],
      'Le luci di Natale si spengono. Le botteghe restano accese.', 'Quale bottega tiene accesa la tua via?'),
- 8: ('Come si accende una bottega', 'Come si accende una bottega? Oggi nel feed, in cinque slide.', 'nessuno', 'Quanto è lunga la tua via?', ['Una manciata di porte', 'Una lunga fila'],
+ 8: ('Come si accende una bottega', 'Come si accende una bottega? Oggi nel feed, in sette slide.', 'nessuno', 'Quanto è lunga la tua via?', ['Una manciata di porte', 'Una lunga fila'],
      'Basta il nome di una bottega. Niente di più.', 'Il nome di una bottega. Basta quello.'),
  9: ('Sabato: una vetrina del mattino', 'Sabato mattina: il profumo del pane. Guarda il reel.', 'nessuno', 'Il sabato mattina, il pane lo prendi...', ['Presto', 'Mai prima di colazione'],
      'La prossima vetrina parte da un nome scritto da voi.', 'Chi accenderesti tu, la prossima?'),
  10: ('Dimmi la tua via', 'Dimmi la tua via. Il reel di oggi te lo chiede.', 'nessuno', 'Quante botteghe ci sono nella tua via?', ['Meno di cinque', 'Più di cinque'],
      'Dillo con una parola: la tua via, la tua bottega.', 'Dimmi la tua via. E la bottega che la illumina.'),
- 11: ('Come funziona MyCity', 'Hai mai ordinato dalla tua bottega di fiducia?', 'sondaggio', 'Quanto costa portare a casa la spesa di una bottega?', ['3 € per tutto il carrello', 'Dipende dal peso', 'Gratis sempre'],
+ 11: ('Come funziona MyCity', 'Hai mai ordinato dalla tua bottega di fiducia?', 'sondaggio', 'Quanto costa portare a casa la spesa di una bottega?', ['Da 3 €', 'Dipende dal peso', 'Gratis sempre'],
      'Sul sito scegli tu l\'ora della consegna.', 'Quale vetrina ti aspetta quando torni a casa?'),
  12: ('Mestieri accesi: la merceria', 'Il rumore delle forbici sul nastro. Guarda il reel.', 'nessuno', 'Una merceria serve per...', ['Un bottone', 'Un orlo', 'Un consiglio'],
      'Ogni settimana ne accendiamo fino a tre.', 'Ogni settimana ne accendiamo fino a tre. Chi?'),
  13: ('La via accesa, settimana 1', 'La via accesa: oggi la guardi nel feed.', 'nessuno', 'Quando guardi una via di sera, cosa vedi prima?', ['Le vetrine', 'I lampioni'],
-     'Ogni vetrina accesa nasce da un nome scritto da voi.', 'Scrivi il nome della bottega: lo leggiamo noi.'),
- 14: ('Un cliente ha scritto il tuo nome', 'Se un cliente scrive il nome di una bottega, il titolare non lo sa. Finché non glielo diciamo noi.', 'nessuno', 'Ti hanno mai ringraziato per un consiglio?', ['Sì', 'Non ancora'],
-     'Un nome scritto qui è un grazie che arriva alla bottega.', 'Chi dovrebbe sapere che qualcuno lo ha nominato?'),
+     'Dopo la prima, ogni vetrina nasce da un nome scritto da voi.', 'Scrivi il nome della bottega: lo leggiamo noi.'),
+ 14: ('Una bottega chiude', 'Una bottega chiude e te ne accorgi dopo. Il reel di oggi.', 'nessuno', 'La bottega sotto casa: ci entri ogni settimana?', ['Sì', 'Quasi mai'],
+     'Qual è la bottega che non vuoi veder chiudere?', 'Scrivi bottega e via'),
  15: ('Perché una bottega tiene accesa una via', 'Perché una bottega tiene accesa una via? Il feed ti dà cinque motivi.', 'nessuno', 'Il motivo più bello per entrare in una bottega?', ['Mi conoscono', 'Trovo cose vere'],
      'Il sesto motivo lo scrivi tu.', 'Quale bottega fa luce nella tua via?'),
  16: ('Mestieri accesi: il fruttivendolo', 'Il profumo delle arance appena aperte. Guarda il reel.', 'nessuno', 'Frutta e verdura di gennaio: cosa non manca mai?', ['Arance', 'Finocchi', 'Radicchio'],
      'Ogni settimana ne accendiamo fino a tre.', 'Una bottega, una via. Scrivile qui.'),
  17: ('Nebbia: la ami o la odi?', 'A gennaio Piacenza la riconosci dalla nebbia.', 'sondaggio', 'La nebbia: la ami o la odi?', ['La amo', 'La odio'],
      'Nella nebbia, la prima luce che vedi è una vetrina.', 'Nella nebbia, quale vetrina si vede ancora?'),
- 18: ('Titolare: ti hanno nominato?', 'Titolare, se ci leggi: se un cliente scrive il nome della tua bottega, ti scriviamo noi.', 'nessuno', 'Sai chi sono i clienti che ti nominano?', ['Quasi tutti', 'Pochi', 'Nessuno'],
+ 18: ('Titolare: ti hanno nominato?', 'Titolare: se ti nominano e ti scegliamo, ti scriviamo noi.', 'nessuno', 'Sai chi sono i clienti che ti nominano?', ['Quasi tutti', 'Pochi', 'Nessuno'],
      'Conosci un titolare? Fagli vedere il reel di oggi.', 'Quale bottega vorresti vedere accesa?'),
  19: ('Mestieri accesi: il calzolaio', 'Il colpo secco del martello sulla suola. Guarda il reel.', 'nessuno', 'Le scarpe rotte: le aggiusti o le butti?', ['Le aggiusto', 'Le butto'],
      'Ogni settimana ne accendiamo fino a tre.', 'Chi tiene accesa la tua via, anche d\'inverno?'),
  20: ('La via accesa, settimana 2', 'La via accesa, settimana 2: guarda il feed.', 'nessuno', 'Una vetrina in più nella via: quanto cambia?', ['Cambia molto', 'Poco'],
-     'Un nome scritto da voi, una vetrina accesa.', 'Quale bottega non vorresti mai vedere spenta?'),
+     'Un nome scritto da voi, la prossima vetrina accesa.', 'Quale bottega non vorresti mai vedere spenta?'),
  21: ('Dietro ogni vetrina accesa c\'è una sveglia', 'Dietro ogni vetrina accesa c\'è una sveglia.', 'nessuno', 'A che ora si sveglia chi apre la bottega?', ['Alle 5', 'Alle 6', 'Alle 7'],
      'Le saracinesche si alzano presto. Qualcuno le conosce.', 'Chi alza la saracinesca per primo nella tua via?'),
  22: ('Il ritiro in bottega è gratis', 'Il ritiro in bottega è gratis. Il post di oggi spiega come.', 'nessuno', 'Ritiro o consegna a casa?', ['Ritiro', 'Consegna'],
@@ -389,19 +402,19 @@ STORIE = {
  23: ('Mestieri accesi: la fioraia', 'Il fruscio della carta attorno al mazzo. Guarda il reel.', 'nessuno', 'A gennaio, un mazzo di fiori per...', ['Me', 'Qualcuno', 'La tavola'],
      'Ogni settimana ne accendiamo fino a tre.', 'Tre vetrine a settimana: chi accenderesti?'),
  24: ('Un negozio che ti conosce da bambino', 'C\'è un negozio che ti conosce da quando eri bambino.', 'nessuno', 'Il negozio dell\'infanzia c\'è ancora?', ['Sì, ancora lì', 'No, chiuso'],
-     'Scrivi il suo nome. Se c\'è ancora, gli arriva.', 'Quale negozio ti conosce da quando eri bambino?'),
+     'Scrivi il suo nome: li leggiamo uno per uno.', 'Quale negozio ti conosce da quando eri bambino?'),
  25: ('Titolare: una vetrina in più', 'Titolare: una vetrina in più, gratis. Guarda il reel.', 'nessuno', 'Una vetrina in più, per una bottega, vale...', ['Qualche cliente', 'Molti clienti', 'Dipende'],
      'Conosci un titolare? Mandagli il reel.', 'Dove ti chiamano per nome? Scrivi la bottega.'),
  26: ('Mestieri accesi: la gastronomia', 'Il sibilo dell\'affettatrice. Guarda il reel.', 'nessuno', 'Cena veloce: cosa scegli?', ['Il piatto pronto', 'Cucino io'],
      'Ogni settimana ne accendiamo fino a tre.', 'Un nome di bottega, un tocco: scrivilo qui.'),
  27: ('La via accesa, settimana 3', 'La via accesa, settimana 3: guarda il feed.', 'nessuno', 'La via più bella di Piacenza di sera?', ['Quella sotto casa', 'Quella dei portici'],
-     'Ogni vetrina accesa è un nome che avete scritto voi.', 'Quale bottega merita una vetrina in più?'),
- 28: ('Questa è la via che avete acceso', 'Questa è la via che avete acceso.', 'nessuno', 'Ti ricordi una bottega che avete nominato?', ['Sì', 'Non ancora'],
-     'Ogni vetrina accesa è un nome scritto da voi.', 'Manca una vetrina nella via? Scrivi quale.'),
- 29: ('Titolare: a febbraio la tua vetrina', 'Titolari: a febbraio la tua vetrina, accesa.', 'nessuno', 'Febbraio: una bottega nuova, quale vorresti?', ['Un panificio', 'Una libreria', 'Una merceria'],
-     'Conosci un titolare? Mandagli il carosello.', 'Febbraio si avvicina: quale bottega vuoi vedere accesa?'),
+     'Dopo la prima, ogni vetrina è un nome che avete scritto voi.', 'Quale bottega merita una vetrina in più?'),
+ 28: ('La via che abbiamo acceso insieme', 'Questa è la via che abbiamo acceso insieme.', 'nessuno', 'Ti ricordi una bottega che hai nominato?', ['Sì', 'Non ancora'],
+     'Dopo la prima, ogni vetrina è un nome scritto da voi.', 'Manca una vetrina nella via? Scrivi quale.'),
+ 29: ('Titolare: a febbraio, la tua vetrina su MyCity', 'Titolari: a febbraio, la tua vetrina su MyCity.', 'nessuno', 'Una bottega nuova su MyCity: quale vorresti?', ['Un panificio', 'Una libreria', 'Una merceria'],
+     'Conosci un titolare? Mandagli il carosello.', 'Quale bottega vorresti trovare su MyCity?'),
  30: ('Le botteghe accese di gennaio', 'Le botteghe accese di gennaio, tutte insieme nel feed.', 'nessuno', 'Quante botteghe visiti in una settimana?', ['Una', 'Due o tre', 'Di più'],
-     'Le avete scritte voi. Aggiungine una.', 'Le botteghe di gennaio le avete scritte voi. Aggiungi la tua.'),
+     'Le prossime vetrine le scrivete voi. Aggiungine una.', 'Quale bottega aggiungi alla via?'),
  31: ('Gennaio è finito. Le vetrine no.', 'Gennaio è finito. Le vetrine no.', 'nessuno', 'Il tuo gennaio, in una parola?', ['Freddo', 'Lento', 'Caldo'],
      'Ultima sera di gennaio. La via resta accesa.', 'Ultima sera di gennaio. Quale bottega tiene accesa la tua via?'),
 }
@@ -419,15 +432,13 @@ AD_DAYS = {4: 'Row of warm Christmas lights over a brick arcade at blue hour, la
  21: 'Alarm clock showing early morning light on a bedside table next to a window with a street lamp outside, 50mm f/1.8, no people',
  24: 'Child\'s hand holding the hand of an older person at a shop doorway, seen from behind, warm shop light, 50mm f/1.8',
  27: 'Row of glowing shop windows along a foggy brick arcade at blue hour, no people, 35mm f/2',
- 28: 'Long foggy brick arcade at blue hour with many warm shop windows glowing in a row, no people, 24mm f/2.8',
- 30: 'Many small warm shop windows glowing in a row along a brick arcade at night, light fog, 35mm f/2, no people',
  31: 'Foggy brick arcade at dawn with shop windows still lit, the first light of morning, 35mm f/2, no people'}
 ORE = {1: '08:00', 2: '13:00', 3: '20:30'}
-def storia(g, n, testo, adesivo, adesivo_testo, opzioni, titolo_tema, obj, foto_id=None, fdesc=None, cta='Rispondi', dc=None):
+def storia(g, n, testo, adesivo, adesivo_testo, opzioni, titolo_tema, obj, foto_id=None, fdesc=None, cta='Rispondi', dc=None, via=None):
     d = f'2027-01-{g:02d}'
     v = {'id': f'mc-2027-01-{g:02d}-storia-{n}', 'marchio': 'mycity', 'giorno': d, 'ora': ORE[n], 'formato': 'storia', 'canali': ['instagram', 'facebook'],
          'pilastro': 'Piacenza resta accesa', 'obiettivo': obj, 'titolo': f'Storia {ORE[n]}: {titolo_tema}', 'gancio': testo,
-         'storia': {'testo': testo, 'adesivo': adesivo, 'adesivo_testo': adesivo_testo, 'opzioni': opzioni, 'foto': foto_id},
+         'storia': {'testo': testo, 'adesivo': adesivo, 'adesivo_testo': adesivo_testo, 'opzioni': opzioni, 'foto': foto_id, **({'via': via} if via else {})},
          'foto_ai': [foto(foto_id, '9:16', fdesc)] if foto_id else [], 'musica': None, 'didascalia': None, 'testo_tiktok': None,
          'hashtag': [], 'cta': cta, 'link': None, 'primo_commento': None, 'etichetta_ai': True, 'da_confermare': dc or [], 'stato': 'da_approvare'}
     return v
@@ -435,8 +446,9 @@ storie = []
 for g in range(2, 32):
     tema, t1, _x, t2, o2, t3, a3 = STORIE[g]
     f1 = (f'mc01{g:02d}-st1', AD_DAYS[g]) if g in AD_DAYS else (None, None)
-    storie.append(storia(g, 1, t1, 'nessuno', None, None, tema, 'visite al sito', *f1, cta='Guarda il feed'))
-    storie.append(storia(g, 2, t2, 'sondaggio' if len(o2) == 2 else 'quiz', t2, o2, 'un gioco della città: ' + t2, 'commenti', cta='Rispondi'))
+    storie.append(storia(g, 1, t1, 'nessuno', None, None, tema, 'visite al sito', *f1, cta='Guarda il feed', via={'accese': N} if g in (28, 30) else None))
+    # il quiz vuole una risposta giusta: c'è solo l'11 (il costo della consegna); le domande d'opinione sono sondaggi (N2)
+    storie.append(storia(g, 2, t2, 'quiz' if g == 11 else 'sondaggio', t2, o2, 'un gioco della città: ' + t2, 'commenti', cta='Rispondi'))
     if g <= 6:
         storie.append(storia(g, 3, t3, 'conto-alla-rovescia', a3, None, 'conto alla rovescia verso giovedì 7', 'visite al sito', cta='Attiva il promemoria'))
     else:
@@ -448,7 +460,8 @@ for v in storie:
         v['da_confermare'].append('Neutra di proposito: vale sia per il reel di Pane Quotidiano (AD) sia per la riserva del fornaio')
     if g == 5 and v['id'].endswith('storia-1'): v['da_confermare'].append(SALDI)
     if g == 6 and v['id'].endswith('storia-1'): v['da_confermare'].append(BEFANA)
-    if g in (28, 30) and v['id'].endswith('storia-1'): v['da_confermare'].append('La storia non dice quante vetrine sono accese: prima di pubblicare controllare che il disegno della via sia quello vero')
+    if g in (28, 30) and v['id'].endswith('storia-1'): v['da_confermare'].append(CONTA)
+    if g == 11 and v['id'].endswith('storia-2'): v['da_confermare'] += ['Risposta giusta del quiz: «Da 3 €»', CONSEGNA]
     # 7/1/2027 è giovedì: verificato dall'AD il 3/12/2026 col calendario, la nota non serve più
 
 content = feed + storie

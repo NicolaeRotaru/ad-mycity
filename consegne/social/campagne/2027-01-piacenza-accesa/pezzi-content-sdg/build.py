@@ -28,6 +28,7 @@ for d in range(2,32):
             u,b=f['musica'].split(','); v['musica']=dict(umore=u,bpm=int(b))
         v.update(didascalia=f['did'],testo_tiktok=f['tt'],hashtag=f['hs'],cta=f['cta'],link=None,primo_commento=None,etichetta_ai=True)
         alltxt=json.dumps(v,ensure_ascii=False)
+        if 'numeri' in f: v['numeri']=f['numeri']
         v['da_confermare']=auto_dc(alltxt,f['dc']); v['stato']="da_approvare"
         out.append(v)
     tema,st=STORIE[d]
@@ -38,6 +39,7 @@ for d in range(2,32):
           storia=dict(testo=t,adesivo=ad,adesivo_testo=at,opzioni=op,foto=None),foto_ai=[],didascalia=None,testo_tiktok=None,hashtag=[],
           cta={1:"Nessuna: compito del giorno",2:"Rispondi al sondaggio o al quiz",3:"Scrivi DIAGNOSI in messaggio privato"}[n],
           link=None,primo_commento=None,etichetta_ai=False)
+        if d in CALENDARIO: v['calendario']=CALENDARIO[d]
         v['da_confermare']=auto_dc(json.dumps(v,ensure_ascii=False),[]); v['stato']="da_approvare"
         out.append(v)
 json.dump(out,open(os.path.join(QUI, '..', '..', '..', 'sdg', 'gennaio-parte-content.json'),'w'),ensure_ascii=False,indent=2)

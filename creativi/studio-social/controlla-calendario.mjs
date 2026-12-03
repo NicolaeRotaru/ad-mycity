@@ -105,6 +105,11 @@ for (const v of voci) {
   }
   const usate = [...(v.scene || []).map((x) => x.foto), ...(v.slide || []).map((x) => x.foto), v.storia && v.storia.foto].filter(Boolean);
   for (const u of usate) if (!idFoto.has(u)) err(id, `usa la foto ${u} ma non c'è in foto_ai`);
+  // Collaudo del 3/12/2026 (R1-R3): ogni vetrina accesa nel disegno della via è una bottega vera che ha detto sì.
+  // Un numero > 0 che non sia un «esempio» dichiarato deve portare la nota che obbliga a rimettere il numero vero.
+  const vie = [...(v.scene || []), ...(v.slide || []), v.storia || {}].map((x) => x && x.via).filter(Boolean);
+  const accese = vie.filter((w) => (w.accese || 0) > 0 && !w.esempio);
+  if (accese.length && !(v.da_confermare || []).some((d) => /via\.accese/.test(String(d)))) err(id, `il disegno della via accende ${accese.map((w) => w.accese).join(', ')} vetrine senza la nota «via.accese» in da_confermare (numero vero alla data, o esempio dichiarato)`);
   if (idFoto.size && v.etichetta_ai !== true) err(id, 'ha foto AI: etichetta_ai deve essere true');
   // link
   if (v.link) {

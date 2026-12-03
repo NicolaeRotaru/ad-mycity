@@ -55,27 +55,27 @@ feed(5,"14:30","reel",E,"messaggi","Saldi: chi ti cerca trova i tuoi orari di og
  "Saldi a Piacenza: chi ti cerca trova i tuoi orari di oggi? Scrivi DIAGNOSI in DM.",
  H+["#saldi"],"Scrivici DIAGNOSI in DM","energico,110")
 # ---------- 6/1 post befana
-feed(6,"11:00","post",E,"commenti","Befana: aperto o chiuso? Scrivilo prima","Befana: aperto o chiuso? Scrivilo prima",
- [("Befana: aperto o chiuso?","Il 6 gennaio chi ti cerca vuole una risposta sola.\nScrivila prima: sulla scheda Google, nelle storie in evidenza, in vetrina.\nTre posti, cinque minuti.",1)],
+feed(6,"11:00","post",E,"commenti","Befana: aperto o chiuso? Scrivilo subito","Befana: aperto o chiuso? Scrivilo subito",
+ [("Befana: aperto o chiuso?","Il 6 gennaio chi ti cerca vuole una risposta sola.\nScrivila subito: sulla scheda Google, nelle storie in evidenza, in vetrina.\nTre posti, cinque minuti.",1)],
  [("a small shop shutter on a bright winter day, a hand pinning a blank card to the door, seen from the side, 4:5","4:5")],
- "Il 6 gennaio, a Piacenza, chi ti cerca vuole una risposta sola: aperto o chiuso?\n\nScrivila prima, in tre posti: sulla scheda Google, nelle storie in evidenza e in vetrina. Sono cinque minuti.\n\nE tu domani sei aperto? Rispondi nei commenti con la parola APERTO o CHIUSO. Vuoi che guardiamo la tua scheda? Scrivici DIAGNOSI in messaggio privato.",
- "Befana a Piacenza: aperto o chiuso? Scrivilo prima. Scrivi DIAGNOSI in DM.",
+ "Il 6 gennaio, a Piacenza, chi ti cerca vuole una risposta sola: aperto o chiuso?\n\nScrivila subito, in tre posti: sulla scheda Google, nelle storie in evidenza e in vetrina. Sono cinque minuti.\n\nE tu oggi sei aperto? Rispondi nei commenti con la parola APERTO o CHIUSO. Vuoi che guardiamo la tua scheda? Scrivici DIAGNOSI in messaggio privato.",
+ "Befana a Piacenza: oggi aperto o chiuso? Scrivilo subito sulla scheda. Scrivi DIAGNOSI in DM.",
  H+["#befana"],"Rispondi APERTO o CHIUSO nei commenti",None)
 # ---------- 8/1 reel controllo venerdì
 feed(8,"14:30","reel",D,"salvataggi","Il controllo del venerdì: cinque minuti sulla scheda","Venerdì: cinque minuti sulla scheda Google",
  [(2.5,"Venerdì: cinque minuti sulla scheda Google.",N,1,"gancio"),
-  (3,"1. Orari: sono quelli di adesso?",N,2,"lista"),
-  (3,"2. Telefono: risponde davvero?",N,2,"lista"),
-  (3,"3. Foto di copertina: è recente?",N,3,"lista"),
-  (3,"4. Descrizione: cosa fai, dove.",N,3,"lista"),
-  (3,"5. Categoria e link per prenotare.",N,4,"lista"),
+  (3,"1. Orari: sono quelli di questa settimana?",N,2,"lista"),
+  (3,"2. Il segnaposto: è sulla tua porta?",N,2,"lista"),
+  (3,"3. Il nome: uguale all'insegna, senza aggiunte.",N,3,"lista"),
+  (3,"4. Servizi: ritiro, consegna, prenotazione.",N,3,"lista"),
+  (3,"5. Un aggiornamento: una foto, una riga.",N,4,"lista"),
   (3.5,CTA,"Non hai tempo? La guardiamo noi",N,"cta")],
  [("a shop owner's hands holding a phone at the counter on a Friday afternoon, a coffee cup beside it, warm light, 9:16","9:16"),
   ("close up of a phone screen blurred, a thumb tapping, wooden counter, 9:16","9:16"),
   ("a small shop interior seen from the door, soft natural window light, 9:16","9:16"),
   ("a hand ticking off a handwritten checklist on a notebook with no readable text, next to a phone, 9:16","9:16")],
- "Il controllo del venerdì: cinque minuti sulla scheda Google della tua attività a Piacenza.\n\n1. Orari: sono quelli di adesso? 2. Telefono: risponde davvero? 3. Foto di copertina: recente? 4. Descrizione: cosa fai e dove. 5. Categoria e link per prenotare.\n\nSalvalo per venerdì prossimo. E se non hai tempo, scrivici DIAGNOSI in messaggio privato.",
- "Scheda Google: 5 controlli in 5 minuti, ogni venerdì. Attività di Piacenza, scrivi DIAGNOSI in DM.",
+ "Il controllo del venerdì: cinque minuti sulla scheda Google della tua attività a Piacenza.\n\n1. Orari: sono quelli di questa settimana? 2. Il segnaposto sulla mappa: è sulla tua porta? 3. Il nome: uguale all'insegna, senza parole in più. 4. Servizi: ritiro, consegna, prenotazione. 5. Un aggiornamento: una foto e una riga sulla settimana.\n\nGli altri controlli sono nel carosello di lunedì. Salva questo per venerdì prossimo. E se non hai tempo, scrivici DIAGNOSI in messaggio privato.",
+ "Scheda Google: il controllo del venerdì, 5 minuti. Orari, mappa, nome, servizi, un aggiornamento. Scrivi DIAGNOSI in DM.",
  H+["#schedagoogle"],"Scrivici DIAGNOSI in DM","calmo,92")
 # ---------- 9/1 post esempio
 feed(9,"11:00","post",PD,"commenti","ESEMPIO: la stessa scheda, prima e dopo la settimana 1","Esempio: la stessa scheda, un'altra impressione",
@@ -124,14 +124,14 @@ feed(13,"14:30","reel",D,"salvataggi","Dietro le quinte: come scegliamo le cinqu
   (3,"3. Le mani al lavoro, di spalle.",N,4,"lista"),
   (3,"4. L'interno, con luce naturale.",N,5,"lista"),
   (3,"5. Un dettaglio che solo tu hai.",N,3,"lista"),
-  (3.5,"Su MyCity i piacentini stanno nominando le loro botteghe.","E chi arriva guarda prima le foto",N,"frase"),
+  (3.5,"Sui social di MyCity si nominano le botteghe della propria via.","E chi arriva guarda prima le foto",N,"frase"),
   (3,CTA,"Le tue come stanno? La diagnosi è gratis",N,"cta")],
  [("a small local shop entrance from the sidewalk, soft morning light, 9:16","9:16"),
   ("a hand holding a freshly made product on a wooden counter, shallow depth of field, warm light, 9:16","9:16"),
   ("hands of a craftsperson at work, a person seen from behind, natural window light, 9:16","9:16"),
   ("interior of a tidy small shop in natural light, shelves in soft focus, 9:16","9:16"),
   ("a hand arranging a detail on a shop shelf, shallow depth of field, 9:16","9:16")],
- "Come scegliamo le cinque foto di un'attività: l'ingresso da fuori, il prodotto più chiesto, le mani al lavoro, l'interno con luce naturale, un dettaglio solo tuo.\n\nSu MyCity i piacentini stanno nominando le loro botteghe, e chi arriva guarda prima le foto. Le tue come stanno? Scrivici DIAGNOSI in messaggio privato: a Piacenza la guardiamo gratis.",
+ "Come scegliamo le cinque foto di un'attività: l'ingresso da fuori, il prodotto più chiesto, le mani al lavoro, l'interno con luce naturale, un dettaglio solo tuo.\n\nSui social di MyCity si nominano le botteghe della propria via, e chi arriva guarda prima le foto. Le tue come stanno? Scrivici DIAGNOSI in messaggio privato: a Piacenza la guardiamo gratis.",
  "Le 5 foto giuste per un'attività di Piacenza. Scrivi DIAGNOSI in DM.",
  H+["#fotografia"],"Scrivici DIAGNOSI in DM","caldo,96",["Cita la campagna MyCity «Piacenza resta accesa» come fatto della città, senza nomi: confermare che a quella data sia già partita."])
 # ---------- 15/1 carosello cinque foto weekend
@@ -176,31 +176,31 @@ feed(18,"14:30","carosello",E,"salvataggi","Settimana 3 di 4: le recensioni, cin
 feed(19,"14:30","reel",T,"condivisioni","Come chiedere una recensione senza imbarazzo","Chiedere una recensione senza imbarazzo",
  [(2.5,"Chiedere una recensione senza imbarazzo.",N,1,"gancio"),
   (3,"Non serve un discorso. Serve una frase.",N,2,"frase"),
-  (3,"Alla cassa: «Ti è piaciuto? Una recensione mi aiuta».",N,2,"frase"),
-  (3,"Subito, quando il cliente è contento.",N,3,"frase"),
-  (3,"Dopo Natale: scrivi a chi ti ha fatto i complimenti.",N,4,"frase"),
+  (3,"Alla cassa, a tutti: «Mi lasci una recensione? Mi aiuta».",N,2,"frase"),
+  (3,"A ogni cliente, non solo a chi è contento.",N,3,"frase"),
+  (3,"Dopo Natale: scrivi ai clienti che conosci.",N,4,"frase"),
   (3,"Un biglietto col QR fa il resto.",N,3,"frase"),
   (3.5,CTA,"Ti diciamo cosa vede chi ti cerca",N,"cta")],
  [("a shop owner's hands handing a paper bag across a counter to a customer seen from behind, warm light, 9:16","9:16"),
-  ("a customer's hand paying at a small shop counter, shallow depth of field, 9:16","9:16"),
+  ("a customer's hand handing cash at a small shop counter, no card terminal, shallow depth of field, 9:16","9:16"),
   ("a happy customer seen from behind leaving a shop with a bag, soft winter daylight, 9:16","9:16"),
   ("hands writing a message on a phone at a quiet counter, 9:16","9:16")],
- "Chiedere una recensione senza imbarazzo: non serve un discorso, serve una frase. Alla cassa, quando il cliente è contento: «Ti è piaciuto? Una recensione mi aiuta».\n\nDopo Natale, scrivi anche a chi ti ha fatto i complimenti. Un biglietto col QR sul bancone fa il resto. Hai un'attività a Piacenza e vuoi un parere sulle tue recensioni? Scrivici DIAGNOSI in messaggio privato.",
+ "Chiedere una recensione senza imbarazzo: non serve un discorso, serve una frase. Alla cassa, a ogni cliente: «Mi lasci una recensione su Google? Mi aiuta». A tutti, non solo a chi è contento: è anche la regola di Google.\n\nDopo Natale, scrivi anche ai clienti abituali. Un biglietto col QR sul bancone fa il resto. Hai un'attività a Piacenza e vuoi un parere sulle tue recensioni? Scrivici DIAGNOSI in messaggio privato.",
  "Come chiedere una recensione senza imbarazzo. Attività di Piacenza, scrivi DIAGNOSI in DM.",
  H+["#recensioni"],"Scrivici DIAGNOSI in DM","caldo,94")
 # ---------- 20/1 reel biglietto
 feed(20,"14:30","reel",D,"salvataggi","Il biglietto sul bancone che porta le recensioni","Il biglietto che porta le recensioni",
  [(2.5,"Il biglietto che porta le recensioni.",N,1,"gancio"),
-  (3,"Una riga: «Ti è piaciuto? Lascia una recensione».",N,1,"frase"),
+  (3,"Una riga: «Lasciaci una recensione».",N,1,"frase"),
   (3,"Un codice QR che porta alla pagina giusta.",N,2,"frase"),
   (3,"Sul bancone, vicino alla cassa.",N,3,"frase"),
   (3,"Il cliente inquadra e scrive. Niente da cercare.",N,3,"frase"),
-  (3.5,"Su MyCity i piacentini stanno nominando le loro botteghe.","Su Google lo fanno con le recensioni",N,"frase"),
+  (3.5,"Sui social di MyCity si nominano le botteghe della propria via.","Su Google si sceglie anche dalle recensioni",N,"frase"),
   (3,CTA,"La diagnosi è gratis",N,"cta")],
  [("a small plain card standing on a wooden shop counter next to a cash register, no readable text, shallow depth of field, 9:16","9:16"),
   ("a hand holding a phone pointed at a small card on a counter, blurred background, 9:16","9:16"),
   ("a cosy shop counter at closing time with warm light and a small card near the till, 9:16","9:16")],
- "Il biglietto sul bancone: una riga, un codice QR, e il cliente contento lascia la recensione senza cercare niente.\n\nSu MyCity i piacentini stanno nominando le loro botteghe; su Google si nomina con una recensione. Se hai un'attività a Piacenza e vuoi sapere cosa vede chi ti cerca, scrivici DIAGNOSI in messaggio privato.",
+ "Il biglietto sul bancone: una riga, un codice QR, e il cliente lascia la recensione senza cercare niente.\n\nSui social di MyCity si nominano le botteghe della propria via; su Google si sceglie anche dalle recensioni. Se hai un'attività a Piacenza e vuoi sapere cosa vede chi ti cerca, scrivici DIAGNOSI in messaggio privato.",
  "Il biglietto col QR che porta le recensioni. Attività di Piacenza, scrivi DIAGNOSI in DM.",
  H+["#recensioni"],"Scrivici DIAGNOSI in DM","calmo,88",["Cita la campagna MyCity «Piacenza resta accesa» come fatto della città, senza nomi: confermare che a quella data sia già partita."])
 # ---------- 22/1 carosello frasi pronte
@@ -289,7 +289,7 @@ feed(29,"14:30","carosello",E,"salvataggi","Il piano di gennaio in una pagina: s
  H+["#pianodigennaio"],"Salva e scrivi DIAGNOSI",None)
 # ---------- 30/1 carosello abbonamenti
 feed(30,"11:00","carosello",AB,"messaggi","Da febbraio ci pensiamo noi: i tre abbonamenti, primo mese a metà","Da febbraio ci pensiamo noi",
- [("Da febbraio ci pensiamo noi","Tre abbonamenti, nessun vincolo, il primo mese costa la metà.",1),
+ [("Da febbraio ci pensiamo noi","Tre formule, nessun vincolo, il primo mese costa la metà.",1),
   ("Base · 100 € al mese","Foto e video, social, scheda Google e sito, nella misura più leggera. Per partire.",N),
   ("Business · 200 € al mese","Le stesse cose, in misura maggiore. Per chi vuole farsi vedere di più.",2),
   ("Premium · 300 € al mese","Le stesse cose, nella misura più ampia. Per chi vuole il massimo.",N),
@@ -302,3 +302,7 @@ feed(30,"11:00","carosello",AB,"messaggi","Da febbraio ci pensiamo noi: i tre ab
  "Base 100, Business 200, Premium 300 € al mese. Primo mese a metà, nessun vincolo. Piacenza, scrivi DIAGNOSI in DM.",
  H+["#abbonamento"],"Scrivici DIAGNOSI in DM",None,
  ["contenuto di ogni abbonamento da confermare con Nicola"])
+# il carosello dei prezzi non è una lista di passi: niente numeri grandi sulle slide (collaudo 3/12, G20)
+FEED[30]['numeri'] = False
+# 8/1 non ripete le verifiche del carosello del 4/1 (collaudo 3/12, G16)
+FEED[8]['dc'] = FEED[8]['dc'] + ["Verificare che nel profilo Google di gennaio 2027 ci siano ancora le voci «aggiornamenti» e «servizi» (ritiro, consegna, prenotazione). La regola del nome uguale all'insegna è nelle linee guida di Google per le schede."]

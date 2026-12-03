@@ -65,14 +65,13 @@
       },
       {
         "durata": 4.5,
-        "voce": "Conosci un fornaio che tiene accesa la tua via? Scrivila nei commenti.",
+        "voce": "Conosci un fornaio che tiene accesa la tua via? Scrivilo nei commenti.",
         "testo": "Conosci un fornaio che tiene accesa la tua via?",
-        "sotto": "scrivila nei commenti",
+        "sotto": "scrivilo nei commenti",
         "foto": null,
         "stile": "domanda",
         "via": {
-          "accese": 1,
-          "spegni": false
+          "accese": 0
         }
       }
     ],
@@ -120,9 +119,9 @@
     "primo_commento": null,
     "etichetta_ai": true,
     "da_confermare": [
-      "Riserva: esce solo se il titolare di Pane Quotidiano non dice sì al reel del 9 gennaio",
-      "Il motore disegna la via con una vetrina accesa nell'ultima scena (campo via): provare il disegno prima di approvare"
+      "Riserva: esce solo se il titolare di Pane Quotidiano non dice sì al reel del 9 gennaio: allora la via resta buia (0 vetrine accese)"
     ],
-    "stato": "da_approvare"
+    "stato": "da_approvare",
+    "loop": "L'ultima domanda torna al suono della prima scena («Il profumo del pane, alle sei.»): chi riguarda riparte dallo stesso rumore."
   }
 ]
