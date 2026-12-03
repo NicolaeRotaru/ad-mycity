@@ -1,8 +1,8 @@
 {
   "sessione": "S04",
   "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
-  "aggiornato": "2026-12-03 01:11",
-  "finita": false,
+  "aggiornato": "2026-12-03 01:18",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -1246,7 +1246,7 @@
       "dimensione": "sicurezza-auth",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -1259,7 +1259,7 @@
       "dimensione": "sicurezza-auth",
       "prova_tipo": "umano",
       "prova_eseguita": false,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -1272,7 +1272,7 @@
       "dimensione": "sicurezza-auth",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -1285,7 +1285,7 @@
       "dimensione": "sicurezza-auth",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -1298,7 +1298,7 @@
       "dimensione": "sicurezza-auth",
       "prova_tipo": "umano",
       "prova_eseguita": false,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -1311,7 +1311,7 @@
       "dimensione": "sicurezza-auth",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -1324,35 +1324,42 @@
       "dimensione": "sicurezza-auth",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
-      "verificato_da": "(nel referto privato)"
-    },
-    {
-      "id": "S04-008",
-      "trovato_da": "L04",
-      "riservato": true,
-      "titolo": "Falla di sicurezza da chiudere (permessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
-      "file": "(nel referto privato)",
-      "severita": "minore",
-      "dimensione": "sicurezza-auth",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     }
   ],
-  "scartati": [],
+  "scartati": [
+    {
+      "id": "S04-008",
+      "perche": "il verificatore l’ha smentito: una regola del database già rimette in revisione chi cambia quei dati, e la prova guardava solo che la scrittura passasse"
+    }
+  ],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 0,
-    "permesso_regista": null,
-    "usd": null,
+    "agenti": 12,
+    "permesso_regista": "nessun permesso oltre 12 (regista, 3/12 01:13)",
+    "usd": 40.16,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "token_sessione": {
+      "turni": 60,
+      "input": 136,
+      "scritti_cache": 249279,
+      "letti_cache": 13754112,
+      "uscita": 56654,
+      "entrata_totale": 14003527
+    },
+    "token_subagenti": {
+      "agenti": 12,
+      "turni": 701,
+      "input": 1402,
+      "scritti_cache": 1821619,
+      "letti_cache": 89930896,
+      "uscita": 398705,
+      "entrata_totale": 91753917
+    },
+    "nota": "8 cercatori (uno per lotto) e 4 verificatori, due falle ciascuno, come ha detto la regista. usd = usage.cost_usd di get_session, letto alle 2026-12-03 01:18."
   }
 }
