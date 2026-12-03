@@ -3,20 +3,6 @@
   "aggiornato": "2026-12-03 21:52",
   "scansioni": [
     {
-      "quando": "2026-09-04 11:47",
-      "casa": "pannello",
-      "dimensione": "coerenza-azioni",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "pannello/src/app/api/azioni-pronte/route.ts": "01d54eb5a592"
-      }
-    },
-    {
       "quando": "2026-09-04 17:53",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
@@ -8163,6 +8149,20 @@
       "nota": "",
       "file": {
         "pannello/src/app/api/metriche/funnel/route.ts": "19139b44a84f"
+      }
+    },
+    {
+      "quando": "2026-12-03 21:50",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/radiografia-sessioni.mjs": "a28cd0f72670"
       }
     },
     {

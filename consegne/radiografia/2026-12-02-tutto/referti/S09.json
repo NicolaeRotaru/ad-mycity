@@ -1,0 +1,476 @@
+{
+  "sessione": "S09",
+  "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "aggiornato": "2026-12-03 17:37",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "lib/privacy/cancellazioni-in-sospeso.ts",
+      "lib/privacy/colonne-personali.ts",
+      "lib/privacy/iban-per-email.ts",
+      "lib/privacy/orfani-kyc.ts",
+      "lib/privacy/porta-dei-diritti.ts",
+      "lib/privacy/potature-ritenzione.ts",
+      "lib/promessa-consegna.ts",
+      "lib/promesse-pubbliche.ts",
+      "lib/quando-arriva.ts",
+      "app/api/track/route.ts",
+      "app/api/consent/route.ts",
+      "app/api/account/delete/route.ts",
+      "app/api/account/export/route.ts",
+      "app/api/account/accetta-condizioni/route.ts",
+      "app/api/account/cambia-password/route.ts",
+      "app/api/contact/route.ts",
+      "app/api/kyc/documenti-rider/[id]/route.ts",
+      "app/api/kyc/start-check/route.ts",
+      "app/api/kyc/upload-document/route.ts",
+      "app/api/newsletter/route.ts",
+      "app/api/newsletter/confirm/route.ts",
+      "app/api/segnalazioni/route.ts",
+      "app/api/segnalazioni/esito/comunica.ts",
+      "app/api/unsubscribe/route.ts",
+      "app/accessibility/page.tsx",
+      "app/come-funziona/page.tsx",
+      "app/contact/layout.tsx",
+      "app/cookies/layout.tsx",
+      "lib/email/unsubscribe.ts",
+      "migrations/171_i_documenti_d_identita_scadono.sql",
+      "lib/account/cancellazione.ts",
+      "lib/account/piu-account.ts",
+      "lib/account/turno-della-cancellazione.ts",
+      "lib/consent.ts",
+      "lib/contatti-pubblici.ts",
+      "lib/cron-cancellazioni.ts",
+      "lib/legal/promessa-cliente-assente.ts",
+      "lib/legal/titolare.ts",
+      "lib/legal/versione.ts",
+      "lib/maggiore-eta.ts",
+      "lib/privacy/avvisi-a-chi-aspetta.ts",
+      "migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql",
+      "components/CookieBanner.tsx",
+      "components/GoogleAnalytics.tsx",
+      "app/cookies/page.tsx",
+      "app/faq/page.tsx",
+      "app/faq/layout.tsx",
+      "app/returns/page.tsx",
+      "app/shipping/page.tsx",
+      "app/help/page.tsx",
+      "app/seller/help/domande.ts",
+      "app/seller/help/page.tsx",
+      "app/rider/help/page.tsx",
+      "app/lavora-con-noi/page.tsx",
+      "app/disiscrizione/page.tsx",
+      "app/terms/page.tsx",
+      "lib/account/archiviazione.ts",
+      "lib/account/archiviazione-motivi.ts",
+      "lib/account/cambio-password.ts",
+      "app/api/returns/ripensamento/route.ts",
+      "lib/ordini/termine-del-recesso.ts",
+      "lib/fattorini-di-persona.ts",
+      "instrumentation-client.ts",
+      "lib/analytics/gtag-avvio.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/api/cron/process-deletions/route.ts",
+        "righe": "1-520"
+      },
+      {
+        "file": "app/api/cron/process-deletions/route.ts",
+        "righe": "735-830"
+      },
+      {
+        "file": "app/api/cron/process-deletions/route.ts",
+        "righe": "1063-1103"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "1-230"
+      },
+      {
+        "file": "app/about/page.tsx",
+        "righe": "25-75"
+      },
+      {
+        "file": "app/about/page.tsx",
+        "righe": "140-232"
+      },
+      {
+        "file": "app/contact/page.tsx",
+        "righe": "95-140"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "100-170"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "183-511"
+      },
+      {
+        "file": "app/rider/onboarding/page.tsx",
+        "righe": "11-11"
+      },
+      {
+        "file": "app/rider/onboarding/page.tsx",
+        "righe": "70-120"
+      },
+      {
+        "file": "app/rider/onboarding/page.tsx",
+        "righe": "157-260"
+      },
+      {
+        "file": "app/rider/onboarding/page.tsx",
+        "righe": "302-398"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "1-443"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "555-1189"
+      },
+      {
+        "file": "lib/fasce-orarie.ts",
+        "righe": "1-148"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "20-100"
+      },
+      {
+        "file": "lib/store-hours.ts",
+        "righe": "255-470"
+      },
+      {
+        "file": "app/api/disputes/route.ts",
+        "righe": "21-137"
+      },
+      {
+        "file": "app/api/returns/create/route.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/api/returns/create/route.ts",
+        "righe": "140-374"
+      },
+      {
+        "file": "lib/kyc/providers.ts",
+        "righe": "28-95"
+      },
+      {
+        "file": "lib/kyc/providers.ts",
+        "righe": "180-260"
+      },
+      {
+        "file": "lib/kyc/providers.ts",
+        "righe": "300-330"
+      },
+      {
+        "file": "lib/analytics/posthog.tsx",
+        "righe": "380-470"
+      },
+      {
+        "file": "lib/analytics/sentry-config.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "455-510"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "righe": "580-610"
+      },
+      {
+        "file": "app/orders/[id]/return/page.tsx",
+        "righe": "280-340"
+      },
+      {
+        "file": "app/orders/[id]/return/page.tsx",
+        "righe": "680-691"
+      },
+      {
+        "file": "app/api/admin/users/[id]/delete/route.ts",
+        "righe": "20-86"
+      },
+      {
+        "file": "app/api/admin/users/[id]/moderate/route.ts",
+        "righe": "270-320"
+      },
+      {
+        "file": "lib/storage/regole-secchi.ts",
+        "righe": "62-160"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "640-680"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1425-1445"
+      },
+      {
+        "file": "tests/unit/aiuti/finto-giro-notturno.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "tests/unit/aiuti/finto-giro-notturno.ts",
+        "righe": "228-298"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "tests/sql/harness/apply.sh mycity_s09_l01 (e _l03, _l04)",
+        "esito": "293 migrazioni applicate, 0 fallite, tre volte"
+      },
+      {
+        "file": "migrations/999zd_il_turno_della_cancellazione_e_la_quarta_prova.sql",
+        "comando": "psql: foto_consegna_da_cancellare(90) con reclamo aperto e con cassa MISMATCH, in transazione annullata",
+        "esito": "rosso: foto azzerate in tutti e due i casi"
+      },
+      {
+        "file": "migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql",
+        "comando": "psql: process_expired_deletions() con negozio e payout FAILED o PENDING_SELLER_ONBOARDING",
+        "esito": "0 righe per il negozio (escluso dalla lista)"
+      },
+      {
+        "file": "app/api/cron/process-deletions/route.ts",
+        "comando": "npx vitest run di una prova temporanea sul POST vero col finto database",
+        "esito": "rosso: il negozio rinviato non riceve nessun avviso, il fattorino sì"
+      },
+      {
+        "file": "app/api/segnalazioni/esito/comunica.ts",
+        "comando": "npx vitest run di una prova temporanea su comunicaEsito",
+        "esito": "rosso: l'autore della domanda nascosta non riceve niente"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "comando": "npx vitest run di una prova temporanea su cancellaAccount con deleteUser che fallisce",
+        "esito": "rosso: file della vetrina tolti prima del passo che fallisce"
+      },
+      {
+        "file": "app/api/returns/create/route.ts",
+        "comando": "npx vitest run di una prova temporanea sulla rotta vera",
+        "esito": "rosso: email e campanella solo al negozio"
+      },
+      {
+        "file": "lib/kyc/providers.ts",
+        "comando": "npx vitest run di una prova temporanea su startCheck con KYC_PROVIDER=onfido e la pagina /privacy disegnata",
+        "esito": "rosso: documenti e selfie a Onfido, informativa ferma"
+      },
+      {
+        "file": "tests/unit/scarica-i-miei-dati-non-salta-nessuna-tabella.test.ts",
+        "comando": "npx vitest run tests/unit/scarica-i-miei-dati-non-salta-nessuna-tabella.test.ts",
+        "esito": "verde, 5 su 5"
+      },
+      {
+        "file": "lib/promessa-consegna.ts",
+        "comando": "npx vitest run di una prova temporanea: i 7 esempi di consegna.promessa del registro dei fatti contro vociDellaConsegna",
+        "esito": "verde: coincidono"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "Il database e le variabili di produzione (KYC_PROVIDER, interruttore CANCELLAZIONI_A_ORARIO, migrazioni applicate davvero)",
+        "perche": "vietato dal mandato: il difetto su Onfido è latente finché la variabile non vale «onfido», e va controllato a mano"
+      },
+      {
+        "cosa": "app/api/cron/process-deletions/route.ts righe 520-735 e 830-1063 (allarmi e tetti di tempo agli amministratori)",
+        "perche": "meccanismo degli allarmi, non contenuto dei dati; orario e lancio sono di S08"
+      },
+      {
+        "cosa": "lib/email/templates.ts righe 443-555 (template dell'annullo)",
+        "perche": "solo ricerca mirata, area già passata molte volte nel registro"
+      },
+      {
+        "cosa": "Testo integrale dell'art. 54-bis del Codice del Consumo (d.lgs. 209/2025)",
+        "perche": "le fonti sono bloccate dalla rete della sessione; il difetto del recesso poggia sull'art. 54 comma 2, già in vigore"
+      },
+      {
+        "cosa": "Conservazione impostata nelle console di GA4 e PostHog",
+        "perche": "non raggiungibili da qui"
+      },
+      {
+        "cosa": "Esistenza reale delle caselle info@, privacy@ e lavora@ e della casella dell'accessibilità",
+        "perche": "servirebbe una verifica esterna della posta"
+      },
+      {
+        "cosa": "Ora legale nei confini di romeNow e festivi nazionali nella promessa di consegna",
+        "perche": "oggi i festivi sono una scelta per negozio: non trattati come difetto"
+      },
+      {
+        "cosa": "lib/ordini/consegna-veloce.ts e la scadenza dei documenti d'identità (migrazione 171, colonne *_expires_on)",
+        "perche": "fuori dal tempo del lotto"
+      },
+      {
+        "cosa": "Privacy del flusso agenzia (n8n, schede degli agenti)",
+        "perche": "fuori lotto, visto solo in superficie"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S09-001",
+      "trovato_da": "L04",
+      "dimensione": "privacy-legale",
+      "titolo": "La pulizia notturna cancella le foto della consegna e dei contanti dopo 90 giorni anche se c'è un reclamo ancora aperto, mentre l'informativa promette di tenerle fino alla chiusura della contestazione",
+      "severita": "grave",
+      "file": "lib/privacy/potature-ritenzione.ts:484-496 · migrations/999zd_il_turno_della_cancellazione_e_la_quarta_prova.sql:72-102 · app/privacy/page.tsx:236 · app/api/disputes/route.ts:55-75",
+      "descrizione": "La notte il passo 'foto-consegna' (potature-ritenzione.ts:493-495) chiama foto_consegna_da_cancellare(90). La funzione SQL (999zd:72-102) prende ogni ordine con coalesce(delivered_at, cash_confirmed_at) più vecchio di 90 giorni. Il filtro WHERE guarda solo la data. Non guarda disputes.status, orders.dispute_status, orders.internal_dispute_status né cod_reconciliations.status. Quindi azzera cash_photo_url, delivery_photo_url, cash_signature_url e delivery_signature_url, e potaFileScaduti toglie i file da cod-proof. Però l'informativa (page.tsx:236) dice «90 giorni dalla consegna, o fino alla chiusura della contestazione». In più la rotta dei reclami (disputes/route.ts) non ha un limite di tempo: si può aprire un reclamo al giorno 85, e al giorno 90 la prova sparisce mentre il reclamo è ancora aperto. Lo stesso vale per una giornata di cassa MISMATCH non ancora chiarita.",
+      "impatto": "Esempio. Ordine in contanti da Pane Quotidiano da 25 €, consegnato il 3 settembre. Il 20 novembre il cliente apre un reclamo «non mi è mai arrivato». La notte del 2 dicembre la potatura cancella la foto del pacco davanti alla porta e quella dei contanti. Quando lo staff decide il reclamo, la prova non c'è più: MyCity rimborsa 25 € senza poter difendere il fattorino. Stesso caso per un ammanco di cassa: la foto dei contanti incassati sparisce prima che l'ammanco sia chiarito. Con la carta accesa vale anche per i chargeback, che i circuiti ammettono fino a 120 giorni.",
+      "fix": "Nella foto_consegna_da_cancellare escludere gli ordini con un reclamo in disputes con stato open o under_review, quelli con dispute_status o internal_dispute_status aperti, e quelli la cui giornata in cod_reconciliations del fattorino è MISMATCH o non rimessa. La scadenza dei 90 giorni deve partire dalla chiusura della contestazione, se più tardi. Va valutato col legale se portare la finestra base a 120 giorni, quando la carta sarà accesa. Aggiungere una prova SQL nel harness con reclamo aperto e cassa MISMATCH.",
+      "causa_radice": "La regola «o fino alla chiusura della contestazione» è stata scritta nell'informativa e mai tradotta nel filtro SQL. La funzione conosce solo la data di consegna. Nessuna prova esegue la potatura con una contestazione aperta.",
+      "prova": "cd marketplace && tests/sql/harness/apply.sh mycity_s09_l04 && psql -d mycity_s09_l04 -At -f <scratchpad>/sql/foto_contestazione.sql && psql -d mycity_s09_l04 -At -f <scratchpad>/sql/foto_contestazione2.sql (in transazione con ROLLBACK, con request.jwt.claims a service_role come la chiamata notturna)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO. Caso 1, ordine consegnato da 100 giorni con un reclamo aperto: la potatura restituisce le due foto (contanti e porta) e dopo cash_photo_url=NULL, delivery_photo_url=NULL. Caso 2, giornata di cassa MISMATCH non rimessa: la potatura restituisce la foto dei contanti e dopo cash_photo_url=NULL, mentre la cassa resta MISMATCH con remitted_at=NULL.",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciati i due file SQL su una copia del database, rossi come scritto (reclamo aperto e cassa MISMATCH, foto azzerate); la 999zd è l'ultima definizione della funzione; la promessa sta davvero nell'informativa; grave regge; non riparato sull'ultimo main",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S09-002",
+      "trovato_da": "L01",
+      "dimensione": "privacy-legale",
+      "titolo": "Chi ha scritto una domanda sotto un prodotto se la vede togliere dopo una segnalazione senza ricevere né il motivo né come contestare",
+      "severita": "grave",
+      "file": "app/api/segnalazioni/esito/comunica.ts:195-208 · app/api/segnalazioni/esito/comunica.ts:67-77 · app/admin/segnalazioni/page.tsx:181-201 · app/api/segnalazioni/route.ts:369-377",
+      "descrizione": "Quando lo staff accoglie una segnalazione di tipo «domanda», la pagina admin nasconde la domanda (is_public=false, page.tsx:181-201) e poi chiama PATCH /api/segnalazioni. comunicaEsito avvisa chi ha segnalato. Il terzo canale però esiste solo per «prodotto» e «negozio» (comunica.ts:195-196; venditoreDi restituisce null per gli altri tipi). Per la domanda vale 'non_previsto': all'autore (product_questions.author_id, un account con recapito noto) non arriva nessuna motivazione. Non esiste nemmeno un trigger su product_questions che lo avvisi. L'art. 17 DSA vale per ogni servizio di hosting, anche per le micro-imprese: chi subisce una rimozione deve ricevere la motivazione e i mezzi di ricorso.",
+      "impatto": "Il 5/12 una cliente registrata chiede sotto un salame «è senza lattosio? l'ultima volta era rancido». Il negozio la segnala per «odio o molestie», lo staff accoglie e la domanda sparisce. La stessa sera chi ha segnalato riceve «accolta: il contenuto è stato rimosso». La cliente invece non riceve niente: non sa che è stata tolta, né perché, né che può contestare entro sei mesi.",
+      "fix": "In comunicaEsito aggiungere il canale «autore» per i contenuti scritti dagli utenti. Per 'domanda': leggere product_questions.author_id e, se stato='accolta', mandargli una notifica (meglio anche un'email) con la decisione, la motivazione e COME_CONTESTARE, con la stessa memoria unaVolta/impronta. Stessa cosa per 'recensione' e 'messaggio' il giorno in cui si potranno accogliere. Aggiungere il canale a EsitoComunicato, al controllo `fallito` della PATCH e a NOME_CANALE della pagina admin.",
+      "causa_radice": "comunica.ts è nato quando si potevano accogliere solo prodotto e negozio, e chi subisce la decisione era sempre «il venditore». Quando la domanda è diventata accoglibile, la rimozione è stata aggiunta alla pagina admin, ma comunicaEsito non ha avuto il destinatario nuovo.",
+      "prova": "npx vitest run tests/unit/_s09_L01_domanda_autore.test.ts (file temporaneo, poi cancellato): importa la funzione vera comunicaEsito da app/api/segnalazioni/esito/comunica.ts con un finto client in memoria; segnalazione tipo 'domanda', stato 'accolta', motivazione di 64 caratteri, email_contatto e segnalante_id valorizzati; product_questions con author_id=AUTORE e is_public=false; il test chiede che esista una notifica per AUTORE.",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO. ESITO {ok:true, segnalanteEmail:inviata, segnalanteNotifica:inviata, venditore:non_previsto}. Una sola notifica, a chi ha segnalato («Esito della tua segnalazione»); email solo a chi ha segnalato. AssertionError: l'autore della domanda nascosta non riceve nessuna motivazione (expected false to be true).",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: ricreata la prova con comunicaEsito vera, rossa (avvisato solo chi segnala, l'autore niente); nessun trigger né altra strada avvisa l'autore; grave regge (art. 17 DSA); non riparato sull'ultimo main",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S09-003",
+      "trovato_da": "L03",
+      "dimensione": "privacy-legale",
+      "titolo": "Il negozio che chiede di cancellare l'account mentre ha ancora un ordine o un bonifico aperto resta in attesa senza ricevere mai una spiegazione",
+      "severita": "grave",
+      "file": "app/api/cron/process-deletions/route.ts:242-256 · app/api/cron/process-deletions/route.ts:756-820 · app/api/cron/process-deletions/route.ts:360 · lib/cron-cancellazioni.ts:108-157 · migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql:30-53 · app/api/account/delete/route.ts:250-272",
+      "descrizione": "Dalla migrazione 572, process_expired_deletions non restituisce più il negozio che ha un ordine aperto o soldi da incassare (payout HELD, PENDING_SELLER_ONBOARDING, PROCESSING, FAILED, AWAITING_REMITTANCE). Il giro di notte lo ritrova solo in segnalaLeCancellazioniRinviate (route.ts:245 e 756-820). Quella funzione scrive un solo avviso agli amministratori, con una chiave fissa per negozio, e nient'altro. Il negozio non entra mai in `tentativi`, quindi verdettoDelGiro (lib/cron-cancellazioni.ts:119) non gli prepara né l'avviso «rinviata» né, passato il mese, il «termine-scaduto». Per lo stesso motivo `scadute` resta a 0, la notte risulta verde e nessuno viene svegliato. La pagina dell'account (GET /api/account/delete, route.ts:266) risponde rinviata:false con daysRemaining 0, mentre l'email della richiesta aveva promesso «definitiva dal …». Con un payout FAILED o PENDING_SELLER_ONBOARDING che nessuno chiude, l'attesa non finisce mai. Il fattorino nella stessa situazione (cassa aperta) riceve invece tutti e due gli avvisi. È la stessa classe della voce riparata «una cancellazione rinviata la sa solo l'amministratore», rinata sulla strada nuova della 572.",
+      "impatto": "Il 1/12 il fornaio chiede di cancellare l'account. Ha un ordine del 2/10 consegnato, con il bonifico in FAILED perché il conto Stripe non è mai stato finito. Dal 9/12 la richiesta viene saltata ogni notte. L'8/1 è passato il mese dell'art. 12.3 GDPR: lui non ha ricevuto niente, la sua pagina dice «tra 0 giorni» e nessuno viene svegliato. L'unica traccia è un avviso agli amministratori del 9/12. L'art. 12.4 impone di dire il motivo e la strada del reclamo al Garante entro un mese.",
+      "fix": "In segnalaLeCancellazioniRinviate creare anche un TentativoCancellazione con un motivo nuovo (es. 'ordini_aperti_del_negozio', aggiunto a MOTIVI_DI_RINVIO), con una frase per la persona che nomini l'ordine o il bonifico e dica cosa deve succedere. Così verdettoDelGiro manda subito «rinviata», dopo un mese manda «termine-scaduto» e sveglia qualcuno, e la GET dell'account mostra il motivo. Nella POST di /api/account/delete, se il negozio ha ordini o bonifici aperti, dirlo subito invece di promettere la data a 7 giorni. Per FAILED e PENDING_SELLER_ONBOARDING serve una via d'uscita (l'amministratore chiude la pratica o il negozio rinuncia alla somma). Aggiungere una prova sulla rotta con il finto database.",
+      "causa_radice": "La riparazione 572 ha messo il rinvio dentro la funzione SQL, prima della pipeline JS, quindi il negozio non diventa mai un «tentativo». L'obbligo di avvisare la persona vive solo sul ramo dei tentativi, e il ramo nuovo è stato collegato soltanto all'allarme per gli amministratori.",
+      "prova": "cd marketplace && cp <scratchpad>/prove-L03/_s09_L03_negozio_rinviato.test.ts tests/unit/ && npx vitest run tests/unit/_s09_L03_negozio_rinviato.test.ts (chiama il POST vero della rotta process-deletions con CRON_SECRET, LAVORI_A_ORARIO=accesi e CANCELLAZIONI_A_ORARIO=accese; finto database con la RPC vuota per il negozio e il suo profilo con la richiesta di 45 giorni fa; controllo positivo: il fattorino con 120 € da versare) + psql sul database locale ricostruito con tests/sql/harness/apply.sh: in una transazione con ROLLBACK, un negozio con deletion_requested_at = now()-45 giorni e un ordine DELIVERED di 60 giorni fa con payout_status='FAILED', poi SELECT count(*) FROM process_expired_deletions()",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "vitest: controllo sul fattorino verde («La tua richiesta di cancellazione è in attesa», «La tua cancellazione è in ritardo»); caso del negozio ROSSO: avvisi al negozio [] · avvisi agli admin [«Cancellazione rinviata: ordini o soldi ancora aperti»] · risposta 200 {processed:0, retentionFallite:0, rinviatePerOrdiniAperti:1} · AssertionError: expected 0 to be greater than 0. psql: restituiti dalla RPC 0, richieste scadute da più di 7 giorni 1.",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova sulla rotta vera e su una copia del database, rossa (negozio zero avvisi, fattorino avvisato, la funzione notturna lo esclude con payout FAILED); nessun'altra strada lo avvisa; grave regge; non riparato sull'ultimo main",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S09-005",
+      "trovato_da": "L02",
+      "dimensione": "privacy-legale",
+      "titolo": "Chi esercita il recesso dal sito non riceve nessuna conferma: l'email parte solo al negozio",
+      "severita": "grave",
+      "file": "app/api/returns/create/route.ts:322-373 · app/returns/page.tsx:99 · app/orders/[id]/page.tsx:596-603 · app/orders/[id]/return/page.tsx:685-691 · app/terms/page.tsx:251",
+      "descrizione": "Il recesso si esercita dal sito: il pulsante «Richiedi reso» (orders/[id]/page.tsx:601) porta al modulo, che finisce con «Invia richiesta di reso» (return/page.tsx:690). I Termini (terms:251) indicano questa come strada principale. Quando arriva la richiesta, returns/create scrive la riga REQUESTED e poi avvisa solo il negozio, con la campanella (route.ts:322-346) e con l'email resoRichiestoAlNegozioTemplate (route.ts:350-361), e gli amministratori (362-370); risponde 201 (373). Al cliente non va nessuna email e nessuna campanella: gli resta solo il messaggio a schermo «Richiesta di reso inviata», che non è un supporto durevole. L'art. 54 comma 2 del Codice del Consumo chiede, quando il recesso si invia dal sito, una conferma di ricevimento su supporto durevole senza indugio. La pagina /returns promette «Verrai notificato a ogni stato (richiesta inviata, …)» (returns/page.tsx:99), ma il primo stato non arriva al cliente. Inoltre il pulsante finale resta spento finché il cliente non sceglie un motivo (return/page.tsx:687), mentre il recesso non va motivato (art. 52).",
+      "impatto": "Una cliente riceve venerdì 11 dicembre 2026 un vasetto di miele da 12 €. Giovedì 24 dicembre, ultimo giorno utile, preme «Invia richiesta di reso» e vede per due secondi un messaggio a schermo. Non le arriva nessuna email. Se il negozio sostiene che la richiesta è arrivata tardi, lei non ha nessuna prova di aver esercitato il diritto in tempo. Per MyCity è un obbligo di legge non rispettato, sanzionabile dall'AGCM.",
+      "fix": "In returns/create, dopo l'inserimento, mandare al cliente un'email transazionale «Abbiamo ricevuto il tuo recesso», con chiave di idempotenza recesso-ricevuto:<id del reso>, con ordine, negozio, prodotti, motivo se c'è, data e ora di Piacenza dell'invio e i passi successivi; aggiungere la campanella al cliente. Per gli ordini consegnati e dentro i 14 giorni valutare la dicitura «Recedi dal contratto qui» con il passaggio «Conferma recesso» (art. 54-bis, da far confermare al legale) e il motivo facoltativo per il recesso. Prova permanente: il test della prova, girato in verde.",
+      "causa_radice": "Il flusso dei resi è nato come lavoro del negozio (REQUESTED, poi il negozio decide). Gli avvisi vanno a chi deve agire, cioè negozio e amministratori; il cliente viene avvisato solo dalle decisioni in poi. Il recesso non è mai stato trattato come un diritto che, quando lo si esercita, deve produrre una ricevuta.",
+      "prova": "cd marketplace && cp <scratchpad>/prove-L02/_s09_L02_recesso_senza_ricevuta.test.ts tests/unit/ && npx vitest run tests/unit/_s09_L02_recesso_senza_ricevuta.test.ts ; rm tests/unit/_s09_L02_recesso_senza_ricevuta.test.ts (la rotta vera returns/create con banca dati, email e campanella finte)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO, 1 fallito su 1, eseguito due volte. La rotta risponde 201. Email partite: una sola, al negozio («Nuova richiesta di reso per l'ordine …»). Campanelle: una sola, al negozio. AssertionError: nessuna email di conferma del recesso al cliente (expected 0 to be greater than 0).",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova sulla rotta vera, rossa (email e campanella solo al negozio); nessun trigger né email al cliente; grave regge (art. 54 c.2 e promessa di /returns); non riparato sull'ultimo main",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "scartati": [
+    {
+      "id": "S09-004",
+      "perche": "doppione di S09-003: lo stesso negozio escluso dalla cancellazione notturna senza avviso, trovato anche dal lotto L01 (la prova di L03 è quella conservata)"
+    },
+    {
+      "id": "S09-006",
+      "perche": "vero, ma minore: regola ⑳. Onfido parte solo con contratto e chiave, che al lancio non ci sono; diventa grave il giorno in cui si accende senza cambiare l'informativa"
+    }
+  ],
+  "regressioni": [
+    {
+      "chiave": "qa-flussi|chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo",
+      "prova": "npx vitest run di una prova su cancellaAccount vera (lib/account/cancellazione.ts) con un finto client: cassa libera, cartella products/<negozio>/ con logo e foto di un prodotto, deleteUser che risponde 500. Al passo ② (righe 1338-1367) cancellaFilePersonali svuota le cartelle della persona nei secchi pubblici products e stories (logo, copertina, foto dei prodotti) e azzera testi e indirizzi, prima di Stripe (②ter) e di deleteUser (③); dopo un esito non riuscito la rotta notturna lascia il turno (process-deletions/route.ts:318-321) e la persona può annullare. Il commento a riga 1440 promette «se va male, il suo account resta intero». Tornata il 28/11, quando le cartelle intere di products e stories sono entrate nel passo ②.",
+      "esito_prova": "ROSSO: esito ok:false («L'account non è stato cancellato: Database error deleting user») e i file logo.png e pane-casereccio.jpg già tolti da products. Rilanciata da un verificatore nuovo: stesso esito, nessun ripristino; stessa voce chiusa: sì. Il passo ②ter si ferma ogni notte se il negozio ha un cliente Stripe e Stripe non è configurato. Non riparato sull'ultimo main."
+    }
+  ],
+  "ricontrolli": [],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [
+    "In produzione la variabile KYC_PROVIDER vale «onfido»? Il codice manda documento e selfie a Onfido appena c'è, mentre l'informativa dice che la verifica la facciamo noi: oggi è un minore solo se la variabile non c'è (S09-006 negli scartati)."
+  ],
+  "conto": {
+    "agenti": 10,
+    "permesso_regista": null,
+    "usd": 35.53,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 47,
+      "input": 94,
+      "scritti_cache": 230133,
+      "letti_cache": 10025764,
+      "uscita": 60647,
+      "entrata_totale": 10255991
+    },
+    "token_subagenti": {
+      "agenti": 10,
+      "turni": 515,
+      "input": 1030,
+      "scritti_cache": 1407274,
+      "letti_cache": 86763287,
+      "uscita": 314794,
+      "entrata_totale": 88171591
+    },
+    "nota": "4 cercatori (uno per lotto) e 6 verificatori; usd da get_session (usage.cost_usd 35.53018202) alle 17:37 di Piacenza, prima del push finale"
+  }
+}

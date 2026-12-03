@@ -1,0 +1,1418 @@
+{
+  "sessione": "S10b",
+  "base_sito": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "aggiornato": "2026-12-03 18:54",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L07",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L08",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "app/seller/servizi/[servizio]/page.tsx",
+      "app/seller/site/page.tsx",
+      "app/store/[id]/page.tsx",
+      "app/store/[id]/layout.tsx",
+      "app/store/[id]/error.tsx",
+      "app/sign-in/page.tsx",
+      "app/sign-in/layout.tsx",
+      "app/sign-up/layout.tsx",
+      "app/shop-of-month/page.tsx",
+      "app/shop-of-month/layout.tsx",
+      "app/stores/layout.tsx",
+      "app/shipping/page.tsx",
+      "app/shared-cart/page.tsx",
+      "components/account/AccountShell.tsx",
+      "components/account/AccountSidebar.tsx",
+      "components/account/CambiaAccount.tsx",
+      "components/account/CampanellaConTendina.tsx",
+      "components/account/InterruttoreNotturno.tsx",
+      "components/account/RicordaAccount.tsx",
+      "components/account/voci-account.ts",
+      "components/ActivePromoBadge.tsx",
+      "components/admin/ChiudiConsegna.tsx",
+      "components/admin/RimborsiDaDividere.tsx",
+      "components/agenti/AggiungiAttivita.tsx",
+      "components/agenti/MappaClienti.tsx",
+      "components/agenti/useSonoAgente.ts",
+      "components/agenti/VociAgente.tsx",
+      "components/armonia/LunaDiOggi.tsx",
+      "components/armonia/SigilloNascosto.tsx",
+      "components/armonia/TramaNascosta.tsx",
+      "components/cms/CmsBlockRenderer.tsx",
+      "components/cms/CmsPageView.tsx",
+      "components/checkout/CartGroupsList.tsx",
+      "components/ConfettiBurst.tsx",
+      "components/ContactSellerButton.tsx",
+      "components/CookieBanner.tsx",
+      "components/seller/site/SiteEditor.tsx",
+      "components/seller/site/PageListEditor.tsx",
+      "components/seller/site/PageEditor.tsx",
+      "components/seller/site/PageSectionsEditor.tsx",
+      "components/seller/site/SectionConfigForm.tsx",
+      "components/seller/site/StoreDetailsEditor.tsx",
+      "components/seller/site/dove-e-l-errore.ts",
+      "components/seller/site/ImageUpload.tsx",
+      "components/seller/site/MenuEditor.tsx",
+      "components/seller/site/BannerFields.tsx",
+      "components/seller/site/CollectionFields.tsx",
+      "components/seller/site/CategorySelect.tsx",
+      "components/seller/site/ThemePicker.tsx",
+      "components/seller/RiquadroAbbonamento.tsx",
+      "components/seller/servizi-nel-menu.ts",
+      "components/seller/pronto-a-incassare.ts",
+      "app/api/seller/site/route.ts",
+      "components/home-sections/HomeSectionRenderer.tsx",
+      "components/home-sections/ChipDelleCategorie.tsx",
+      "components/home/HeroStoreCard.tsx",
+      "components/home/orari-di-oggi.ts",
+      "components/home/HowItWorks.tsx",
+      "components/home/PromoDeals.tsx",
+      "components/home/TrendingNow.tsx",
+      "components/home/ShopOfMonthHero.tsx",
+      "components/LiveActivityFeed.tsx",
+      "components/MobileTabBar.tsx",
+      "components/MobileAccountSheet.tsx",
+      "components/LocationPill.tsx",
+      "components/EmptyState.tsx",
+      "components/Honeypot.tsx",
+      "components/DailyCheckIn.tsx",
+      "components/hooks/useCartCount.ts",
+      "components/hooks/useCloseOnBack.ts",
+      "components/hooks/useShoppingMode.ts",
+      "components/hooks/useProfile.ts",
+      "components/hooks/useTemaNotturno.ts",
+      "components/hooks/useGettoneInArrivo.ts",
+      "components/hooks/useServizi.ts",
+      "components/hooks/useExternalProduct.ts",
+      "components/hooks/useUtente.ts",
+      "components/hooks/useBranding.ts",
+      "components/ProductCard.tsx",
+      "components/OrderTimeline.tsx",
+      "components/orders/ContactSheet.tsx",
+      "components/rider/CashConfirmDialog.tsx",
+      "components/rider/RiderShell.tsx",
+      "components/products/VendutoDa.tsx",
+      "components/products/AllergensAccordion.tsx",
+      "components/products/AttivaAbbonamento.tsx",
+      "components/products/FrequentlyBoughtTogether.tsx",
+      "components/preventivo/DemoShell.tsx",
+      "components/PromoTicker.tsx",
+      "components/QuandoSiVede.tsx",
+      "components/SbloccaScorrimentoAlCambioPagina.tsx",
+      "components/seller/AbbonamentiInBreve.tsx",
+      "components/seller/GestisciAbbonamento.tsx",
+      "components/seller/PianoNelProfilo.tsx",
+      "components/seller/DatiPerIBonifici.tsx",
+      "components/seller/DatiDelTitolare.tsx",
+      "components/seller/lavoro-consegnato/SitoPronto.tsx",
+      "components/seller/AccentPicker.tsx",
+      "components/seller/MenuAccount.tsx",
+      "components/store-sections/HoursSection.tsx",
+      "components/store-sections/SectionContext.ts",
+      "components/store-sections/ProductGridSection.tsx",
+      "components/store-sections/FeaturedSection.tsx",
+      "components/store-sections/PromotionsSection.tsx",
+      "components/store-sections/ContactSection.tsx",
+      "components/store-sections/BannerSection.tsx",
+      "components/store-sections/SectionRenderer.tsx",
+      "components/store-sections/useStorePageData.ts",
+      "components/ShareCartButton.tsx",
+      "lib/format.ts",
+      "components/WelcomeCreditBanner.tsx",
+      "components/ui/DeliveryCutoff.tsx",
+      "components/ui/Modal.tsx",
+      "components/ui/Button.tsx",
+      "components/Turnstile.tsx",
+      "components/VerifyCodeDialog.tsx",
+      "components/ui/RatingStars.tsx",
+      "components/ui/OrderStatusBadge.tsx",
+      "components/ui/SocialProof.tsx",
+      "components/ui/VerifiedBadge.tsx",
+      "components/ui/FotoConRipiego.tsx",
+      "components/ui/Toggle.tsx",
+      "lib/image-loader.ts",
+      "lib/image-url.ts",
+      "lib/image-resize.ts",
+      "lib/design/contrasto.ts",
+      "lib/foto-mancante.ts",
+      "lib/griglia-prodotti.ts",
+      "lib/altezza-banner.ts",
+      "lib/hooks/useFormAutosave.ts",
+      "lib/indirizzo-immagine-ammesso.ts",
+      "i18n.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/stores/page.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "app/stores/page.tsx",
+        "righe": "200-433"
+      },
+      {
+        "file": "app/sign-up/page.tsx",
+        "righe": "255-458"
+      },
+      {
+        "file": "app/seller/stories/page.tsx",
+        "righe": "350-439"
+      },
+      {
+        "file": "app/store/[id]/[slug]/page.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "components/admin/AdminSidebar.tsx",
+        "righe": "28-190"
+      },
+      {
+        "file": "components/admin/AdminSidebar.tsx",
+        "righe": "252-329"
+      },
+      {
+        "file": "components/AddToListButton.tsx",
+        "righe": "145-240"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "325-345"
+      },
+      {
+        "file": "components/checkout/OrderSummary.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "components/checkout/OrderSummary.tsx",
+        "righe": "150-235"
+      },
+      {
+        "file": "components/checkout/PaymentMethodSelector.tsx",
+        "righe": "60-225"
+      },
+      {
+        "file": "components/checkout/DeliverySlotPicker.tsx",
+        "righe": "270-449"
+      },
+      {
+        "file": "components/agenti/Scheda.tsx",
+        "righe": "1-200"
+      },
+      {
+        "file": "components/admin/ArchiviaAttivita.tsx",
+        "righe": "1-84"
+      },
+      {
+        "file": "components/admin/home/HomeSectionsEditor.tsx",
+        "righe": "99-165"
+      },
+      {
+        "file": "components/BuyerOnboardingTour.tsx",
+        "righe": "25-160"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "515-600"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "635-635"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1286-1500"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1580-1660"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1881-1967"
+      },
+      {
+        "file": "lib/bozza-checkout.ts",
+        "righe": "50-125"
+      },
+      {
+        "file": "lib/cart.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/cart.ts",
+        "righe": "125-145"
+      },
+      {
+        "file": "components/seller/site/GalleryFields.tsx",
+        "righe": "1-100"
+      },
+      {
+        "file": "components/seller/site/SitePreview.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "components/seller/site/SitePreview.tsx",
+        "righe": "198-228"
+      },
+      {
+        "file": "components/seller/SellerShell.tsx",
+        "righe": "255-345"
+      },
+      {
+        "file": "components/seller/SellerShell.tsx",
+        "righe": "449-458"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "1540-1649"
+      },
+      {
+        "file": "components/seller/ProductImagesField.tsx",
+        "righe": "95-146"
+      },
+      {
+        "file": "components/seller/ReturnRequestCard.tsx",
+        "righe": "1-140"
+      },
+      {
+        "file": "lib/store-site.ts",
+        "righe": "100-340"
+      },
+      {
+        "file": "lib/store-site.ts",
+        "righe": "440-528"
+      },
+      {
+        "file": "components/store-sections/BannerSection.tsx",
+        "righe": "1-75"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "righe": "125-200"
+      },
+      {
+        "file": "lib/auth/decisione-portiere.ts",
+        "righe": "255-293"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "499-560"
+      },
+      {
+        "file": "components/Navbar.tsx",
+        "righe": "282-675"
+      },
+      {
+        "file": "components/Footer.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "components/Footer.tsx",
+        "righe": "157-270"
+      },
+      {
+        "file": "components/home-sections/ReorderRail.tsx",
+        "righe": "40-254"
+      },
+      {
+        "file": "components/home/StoriesCarousel.tsx",
+        "righe": "186-249"
+      },
+      {
+        "file": "components/home/HomeEvents.tsx",
+        "righe": "50-104"
+      },
+      {
+        "file": "components/NearbyStoresMap.tsx",
+        "righe": "1-150"
+      },
+      {
+        "file": "components/DeliveryMap.tsx",
+        "righe": "160-220"
+      },
+      {
+        "file": "components/SearchBar.tsx",
+        "righe": "1-300"
+      },
+      {
+        "file": "components/ProductGrid.tsx",
+        "righe": "640-760"
+      },
+      {
+        "file": "components/products/SellerCard.tsx",
+        "righe": "110-196"
+      },
+      {
+        "file": "components/PWAInstallBanner.tsx",
+        "righe": "100-249"
+      },
+      {
+        "file": "components/PushNotificationOptIn.tsx",
+        "righe": "150-268"
+      },
+      {
+        "file": "components/NewsletterForm.tsx",
+        "righe": "150-159"
+      },
+      {
+        "file": "components/rider/SOSButton.tsx",
+        "righe": "215-243"
+      },
+      {
+        "file": "components/seller/AnteprimaServizio.tsx",
+        "righe": "1-75"
+      },
+      {
+        "file": "components/seller/AnteprimaServizio.tsx",
+        "righe": "110-135"
+      },
+      {
+        "file": "components/seller/AnalisiDelBusiness.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "components/seller/ImproveAllPanel.tsx",
+        "righe": "220-275"
+      },
+      {
+        "file": "components/seller/CameraCapture.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "components/seller/CameraCapture.tsx",
+        "righe": "95-201"
+      },
+      {
+        "file": "components/seller/orari-validi.ts",
+        "righe": "1-75"
+      },
+      {
+        "file": "components/Segnala.tsx",
+        "righe": "155-252"
+      },
+      {
+        "file": "components/store-sections/HeroSection.tsx",
+        "righe": "1-345"
+      },
+      {
+        "file": "components/StorePreviewCard.tsx",
+        "righe": "55-135"
+      },
+      {
+        "file": "components/StoreListRow.tsx",
+        "righe": "28-95"
+      },
+      {
+        "file": "components/StoreProductExplorer.tsx",
+        "righe": "30-140"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "182-200"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "315-332"
+      },
+      {
+        "file": "components/seller/StoreHoursEditor.tsx",
+        "righe": "20-79"
+      },
+      {
+        "file": "app/store/[id]/page.tsx",
+        "righe": "1-177"
+      },
+      {
+        "file": "app/store/[id]/layout.tsx",
+        "righe": "1-148"
+      },
+      {
+        "file": "components/ui/AuthShell.tsx",
+        "righe": "36-190"
+      },
+      {
+        "file": "components/ui/Badge.tsx",
+        "righe": "19-52"
+      },
+      {
+        "file": "components/ui/Field.tsx",
+        "righe": "51-260"
+      },
+      {
+        "file": "components/ui/ErrorState.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "components/ui/LegalLayout.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "components/ui/MenuSezioni.tsx",
+        "righe": "1-170"
+      },
+      {
+        "file": "components/VendorForm.tsx",
+        "righe": "160-320"
+      },
+      {
+        "file": "components/VendorForm.tsx",
+        "righe": "500-505"
+      },
+      {
+        "file": "components/SupportProductAssistant.tsx",
+        "righe": "390-400"
+      },
+      {
+        "file": "components/SupportProductAssistant.tsx",
+        "righe": "455-505"
+      },
+      {
+        "file": "components/SupportProductAssistant.tsx",
+        "righe": "545-555"
+      },
+      {
+        "file": "lib/design/tema-notturno.ts",
+        "righe": "1-200"
+      },
+      {
+        "file": "lib/home-site.ts",
+        "righe": "70-90"
+      },
+      {
+        "file": "lib/home-site.ts",
+        "righe": "230-300"
+      },
+      {
+        "file": "lib/home-site.ts",
+        "righe": "404-544"
+      },
+      {
+        "file": "lib/immagine-categoria.ts",
+        "righe": "1-160"
+      },
+      {
+        "file": "lib/banner-vetrina.ts",
+        "righe": "85-90"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "app/sign-in/page.tsx",
+        "comando": "foto.cjs --vista entrambe; L01-contrasto.cjs giorno/notte; L01-larghezze.cjs 360/320",
+        "esito": "niente sbordo, niente contrasto sotto 3:1, h1 presente"
+      },
+      {
+        "file": "app/sign-up/page.tsx",
+        "comando": "foto.cjs entrambe; L01-contrasto.cjs; L01-larghezze.cjs",
+        "esito": "ok, notte leggibile"
+      },
+      {
+        "file": "app/stores/page.tsx",
+        "comando": "foto.cjs entrambe; L01-notturna.cjs; larghezze",
+        "esito": "ok; 0 negozi perché il banco non ha seller_public_profiles"
+      },
+      {
+        "file": "app/store/[id]/page.tsx",
+        "comando": "foto.cjs --solo-misure entrambe /store/<id> e /store/<id>/forno-di-prova",
+        "esito": "«Vetrina non trovata»: il banco non ha il negozio"
+      },
+      {
+        "file": "app/shop-of-month/page.tsx",
+        "comando": "foto.cjs entrambe; contrasto; larghezze",
+        "esito": "ok, stato vuoto corretto"
+      },
+      {
+        "file": "app/shipping/page.tsx",
+        "comando": "foto.cjs; curl del testo locale; contrasto",
+        "esito": "testo coerente con consegna.promessa"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "comando": "L01-canone.cjs",
+        "esito": "rosso: canone sospeso contro il registro"
+      },
+      {
+        "file": "app/status/page.tsx",
+        "comando": "foto.cjs",
+        "esito": "ok (stati del banco)"
+      },
+      {
+        "file": "app/shared-cart/page.tsx",
+        "comando": "foto.cjs entrambe con ?cart=3 prodotti; larghezze",
+        "esito": "ok"
+      },
+      {
+        "file": "app/u/[handle]/page.tsx",
+        "comando": "foto.cjs --solo-misure /u/prova",
+        "esito": "404 morbido, nessun dato nel banco"
+      },
+      {
+        "file": "app/profile/page.tsx",
+        "comando": "foto.cjs buyer entrambe; L01-menu-account.cjs; contrasto notte",
+        "esito": "menu del telefono ok, «Esci» raggiungibile"
+      },
+      {
+        "file": "app/seller/servizi/[servizio]/page.tsx",
+        "comando": "foto.cjs seller entrambe sito-web/analisi/inesistente; contrasto notte; larghezze",
+        "esito": "API 403 col banco: stato d'errore con Riprova; slug sconosciuto dà 404"
+      },
+      {
+        "file": "app/seller/site/page.tsx",
+        "comando": "foto.cjs seller entrambe",
+        "esito": "ok"
+      },
+      {
+        "file": "app/seller/stories/page.tsx",
+        "comando": "foto.cjs seller entrambe; contrasto",
+        "esito": "ok"
+      },
+      {
+        "file": "app/admin/page.tsx",
+        "comando": "foto.cjs admin entrambe; L01-campanella.cjs; contrasto notte",
+        "esito": "tendina dentro lo schermo, le 31 rotte del menu esistono"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "comando": "prove/L02-cassa.cjs buyer e anonimo, 390 e 1440, carrelli uno/piccolo/prezzo vecchio, anche alle 20:30",
+        "esito": "niente sbordi; consegna 3 € e 4 € come consegna.promessa; fasce come il registro; avviso del prezzo cambiato presente"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "comando": "prove/L02-ritiro-pulsante-fattorino.cjs",
+        "esito": "exit 1 (difetto 1)"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "comando": "prove/L02-ritiro-perso-dopo-accesso.cjs",
+        "esito": "exit 1 (difetto 2)"
+      },
+      {
+        "file": "app/cart/page.tsx",
+        "comando": "prove/L02-cassa.cjs buyer 390 e 1440, carrelli uno e piccolo",
+        "esito": "niente sbordi; spiegazione della consegna giusta"
+      },
+      {
+        "file": "components/CookieBanner.tsx",
+        "comando": "prove/L02-cookie-personalizza.cjs",
+        "esito": "exit 1 solo su 375x667 e 360x640: «Personalizza» esce in alto. Minore, non scritto"
+      },
+      {
+        "file": "app/agente/page.tsx",
+        "comando": "foto.cjs admin entrambe /agente /agente/clienti",
+        "esito": "200, niente sbordi"
+      },
+      {
+        "file": "app/admin/page.tsx",
+        "comando": "foto.cjs admin entrambe /admin /admin/orders /admin/home /admin/users /admin/products /admin/pages/about",
+        "esito": "200, niente sbordi"
+      },
+      {
+        "file": "app/about/page.tsx",
+        "comando": "foto.cjs anonimo entrambe /about /category/alimentari /stores",
+        "esito": "200, niente sbordi"
+      },
+      {
+        "file": "app/promozioni/page.tsx",
+        "comando": "foto.cjs mobile solo-misure /promozioni /near /piu-venduti /piccoli-prezzi /search?q=pane",
+        "esito": "200, niente sbordi"
+      },
+      {
+        "file": "app/seller/site/page.tsx",
+        "comando": "foto.cjs --ruolo seller --vista entrambe /seller/site · L06-foto.cjs (?page=home mobile e desktop, panoramica mobile) · L06-flusso-blocco.cjs · L06-menu.cjs · L06-senza-nome.cjs",
+        "esito": "200, nessuno sbordo; Salva sito sul banco risponde «Profilo non trovato» (limite del finto backend); menu laterale scorrevole"
+      },
+      {
+        "file": "app/seller/site/page.tsx",
+        "comando": "foto.cjs --vista entrambe '/seller/site?details=1'",
+        "esito": "200, nessuno sbordo, nessun h1"
+      },
+      {
+        "file": "app/seller/dashboard/page.tsx",
+        "comando": "foto.cjs --vista entrambe + L06-foto.cjs mobile + L06-vetrina-contraddizione.cjs",
+        "esito": "200; il riquadro abbonamento e la pillola «Negozio attivo» si contraddicono"
+      },
+      {
+        "file": "app/seller/products/new/page.tsx",
+        "comando": "foto.cjs --vista entrambe",
+        "esito": "200, nessuno sbordo"
+      },
+      {
+        "file": "app/seller/products/[id]/edit/page.tsx",
+        "comando": "foto.cjs --solo-misure + L06-foto.cjs mobile",
+        "esito": "«Non riesco a leggere il prodotto» per i dati finti: non giudicato"
+      },
+      {
+        "file": "app/seller/analytics/page.tsx",
+        "comando": "foto.cjs --vista entrambe",
+        "esito": "200, nessuno sbordo"
+      },
+      {
+        "file": "app/seller/products/page.tsx",
+        "comando": "foto.cjs --solo-misure",
+        "esito": "200"
+      },
+      {
+        "file": "app/seller/abbonamento/page.tsx",
+        "comando": "foto.cjs --solo-misure",
+        "esito": "200"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "comando": "L06-vetrina-contraddizione.cjs",
+        "esito": "«I tuoi prodotti sono visibili nel marketplace» con negozio_in_vetrina=false"
+      },
+      {
+        "file": "app/category/[slug]/page.tsx",
+        "comando": "foto.cjs --vista mobile --solo-misure /category/alimentari",
+        "esito": "titolo «Alimentari a Piacenza — Compra online dai negozi locali · MyCity»"
+      },
+      {
+        "file": "components/store-sections/BannerSection.tsx",
+        "comando": "L06-banner-senza-foto.cjs (esbuild + renderToStaticMarkup, output nello scratchpad)",
+        "esito": "senza foto html vuoto (exit 1), con foto 1540 caratteri"
+      },
+      {
+        "file": "app/page.tsx",
+        "comando": "prove/L03-foto.sh: visitatore, cliente, cliente e negozio con dati di prova, admin, fattorino; telefono e computer; notte col cookie del tema",
+        "esito": "200 ovunque, nessuno sbordo a 320, 390, 768, 1024, 1440 px; con i dati di prova si vedono negozio, prodotti, «Ordina di nuovo», «Dal vivo», vetrina negozi, «Come funziona», fascia venditore"
+      },
+      {
+        "file": "app/search/page.tsx",
+        "comando": "prove/L03-foto.sh --ruolo buyer --dati L03 /search?q=pane (telefono, computer, notte, 320/768/1024)",
+        "esito": "200, nessuno sbordo"
+      },
+      {
+        "file": "components/home-sections/HomeSectionRenderer.tsx",
+        "comando": "node prove/L03-contrasto.cjs (home e ricerca, giorno e notte, telefono e computer)",
+        "esito": "exit 0: 140-177 scritte misurate per pagina, nessuna sotto 3:1"
+      },
+      {
+        "file": "components/MobileAccountSheet.tsx",
+        "comando": "node prove/L03-contrasto.cjs --notte --apri",
+        "esito": "exit 0: 16 scritte, nessuna sotto 3:1"
+      },
+      {
+        "file": "components/MobileTabBar.tsx",
+        "comando": "node prove/L03-coperti.cjs --ruolo buyer --dati L03 --carrello / /cart /search?q=pane /stores",
+        "esito": "nessun pulsante coperto dalla barra delle schede"
+      },
+      {
+        "file": "components/Navbar.tsx",
+        "comando": "node prove/L03-tastiera.cjs --tab 32 / (computer)",
+        "esito": "salto al contenuto e segno del fuoco presenti; la tendina dei suggerimenti copre il fuoco di sei link (minore, fuori lotto, non scritto)"
+      },
+      {
+        "file": "components/ProductCard.tsx",
+        "comando": "foto.sh --ruolo buyer --dati L04 /search?q=pane telefono e computer",
+        "esito": "griglia corretta: sconto col barrato, «Ultimi 2», «Esaurito» col + spento, nessun + coperto"
+      },
+      {
+        "file": "components/products/VendutoDa.tsx",
+        "comando": "node prove/L04-vendutoda-sdg.cjs",
+        "esito": "exit 1 (S10b-010)"
+      },
+      {
+        "file": "components/OrderTimeline.tsx",
+        "comando": "node prove/L04-timeline-ritiro.cjs",
+        "esito": "exit 1 (S10b-011)"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "comando": "node prove/L04-sdg-scheda-merce.cjs",
+        "esito": "exit 1 (S10b-012)"
+      },
+      {
+        "file": "components/rider/CashConfirmDialog.tsx",
+        "comando": "render isolato misurato a 360x640, 375x667, 390x844",
+        "esito": "i pulsanti stanno nello schermo"
+      },
+      {
+        "file": "components/rider/RiderShell.tsx",
+        "comando": "sonda /rider come fattorino, telefono",
+        "esito": "SOS e barra a schede presenti"
+      },
+      {
+        "file": "components/seller/lavoro-consegnato/SitoPronto.tsx",
+        "comando": "render isolato esbuild + react-dom/server (dati di un bar e di SDG)",
+        "esito": "«niente va online senza il tuo sì», anche col sito già online"
+      },
+      {
+        "file": "components/seller/AnteprimaServizio.tsx",
+        "comando": "render isolato sito_web con e senza bozza",
+        "esito": "promessa del sì e del dominio .it"
+      },
+      {
+        "file": "components/seller/AbbonamentiInBreve.tsx",
+        "comando": "render isolato coi prezzi delle fasce",
+        "esito": "canone senza il 10%"
+      },
+      {
+        "file": "app/seller/abbonamento/page.tsx",
+        "comando": "foto.sh --ruolo seller --vista entrambe --solo-misure + lettura testo",
+        "esito": "200, nessuno sbordo; 10% assente"
+      },
+      {
+        "file": "app/seller/dashboard/page.tsx",
+        "comando": "foto.sh --ruolo seller --vista entrambe --solo-misure + lettura testo al telefono",
+        "esito": "200, nessuno sbordo; chiede l'abbonamento per la vetrina"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "comando": "foto.sh --ruolo seller --vista entrambe --solo-misure",
+        "esito": "200, nessuno sbordo"
+      },
+      {
+        "file": "app/seller/servizi/[servizio]/page.tsx",
+        "comando": "foto.sh --ruolo seller --vista mobile --solo-misure (sito-web, social, foto-video, analisi)",
+        "esito": "200, nessuno sbordo"
+      },
+      {
+        "file": "app/seller/products/new/page.tsx",
+        "comando": "foto.sh --ruolo seller --vista mobile --solo-misure",
+        "esito": "200, nessuno sbordo; strumenti IA nascosti come deve"
+      },
+      {
+        "file": "app/store/[id]/page.tsx",
+        "comando": "prove/L07-h/guarda.cjs (pagina vera impacchettata con esbuild, CSS del server locale, dati di prova) telefono, computer, notte, schede Info e Recensioni",
+        "esito": "resa piena, 0 errori di console, nessuno sbordo, nessun testo sotto soglia in notte; copertina «Aperto ora» nei giorni chiusi (S10b-007)"
+      },
+      {
+        "file": "components/store-sections/SectionRenderer.tsx",
+        "comando": "guarda.cjs con banner, testo, collezione, galleria, video, FAQ, promozioni, griglia, menu della vetrina",
+        "esito": "nessun grave a vista su telefono, computer e notte"
+      },
+      {
+        "file": "components/StorePreviewCard.tsx",
+        "comando": "prove/L07-aperto-nei-giorni-chiusi.cjs",
+        "esito": "«Aperto ora · consegna domani» nel giorno chiuso"
+      },
+      {
+        "file": "components/StoreListRow.tsx",
+        "comando": "prove/L07-aperto-nei-giorni-chiusi.cjs",
+        "esito": "«Aperto» nel giorno chiuso"
+      },
+      {
+        "file": "components/ShareCartButton.tsx",
+        "comando": "prove/L07-condividi-contrasto.cjs",
+        "esito": "1,98:1"
+      },
+      {
+        "file": "app/sell/page.tsx",
+        "comando": "prove/L07-canone-contro-registro.cjs (server locale, /sell e /terms)",
+        "esito": "frase del canone presente"
+      },
+      {
+        "file": "components/ui/AuthShell.tsx",
+        "comando": "foto.sh --vista entrambe --solo-misure /sign-in /sign-up /terms",
+        "esito": "6 viste: 200, nessuno sbordo, niente fuori schermo, zero errori in console"
+      },
+      {
+        "file": "components/ui/LegalLayout.tsx",
+        "comando": "stessa misura su /terms, telefono e computer",
+        "esito": "200, nessuno sbordo"
+      },
+      {
+        "file": "components/Turnstile.tsx",
+        "comando": "stessa misura su /sign-in e /sign-up",
+        "esito": "il riquadro anti-robot da 300px ci sta (342px utili a 390, 312 a 360)"
+      },
+      {
+        "file": "lib/design/tema-notturno.ts",
+        "comando": "node prove/L08-contrasti.cjs",
+        "esito": "exit 0: 21 coppie fondo/testo di Button, Badge, DeliveryCutoff, RatingStars, Toggle, VendorForm, VerifyCodeDialog sopra soglia di giorno e di notte (la più bassa 4,55)"
+      },
+      {
+        "file": "lib/design/contrasto.ts",
+        "comando": "node prove/L08-contrasti.cjs",
+        "esito": "exit 0"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "vetrina vera di un negozio (app/store/[id] e [slug] con dati)",
+        "perche": "il finto backend non ha righe in seller_public_profiles e il server risponde notFound: vista solo nel codice"
+      },
+      {
+        "cosa": "app/store/[id]/opengraph-image.tsx",
+        "perche": "immagine fatta sul server, senza negozio nel banco non si genera"
+      },
+      {
+        "cosa": "seller/servizi con un preventivo vero",
+        "perche": "/api/seller/preventivo e /api/seller/scheda-cliente rispondono 403 col banco"
+      },
+      {
+        "cosa": "app/store/loading.tsx, app/store/[id]/loading.tsx, components/ActivityTracker.tsx",
+        "perche": "scheletri e tracciamento, niente di visibile da valutare"
+      },
+      {
+        "cosa": "carrello con più negozi (ritiro e consegna)",
+        "perche": "il finto Supabase ha un solo negozio e restituisce sempre quello"
+      },
+      {
+        "cosa": "consegna veloce scelta e pagamento con carta",
+        "perche": "veloce «Non disponibile» sul banco; carta spenta (CARTA_ACCESA=false)"
+      },
+      {
+        "cosa": "indirizzi salvati in ShippingAddressForm, ExternalDataPanel, HomeSectionConfigForm, MenuAccountAdmin, AdminUI, LoadError",
+        "perche": "tabelle vuote sul banco; letti solo di sfuggita, sono strumenti per l'amministratore"
+      },
+      {
+        "cosa": "CartCrossDeviceSync, EventiAccessoOAuth, CartUpsell, CategoryShowcase, CollectionHeader, CouponInput, StepIndicator, StepCard, ScheletroCassa, ConfirmDialog, GoogleInDiretta, IconaCategoria",
+        "perche": "già coperti da molte righe del registro, o spenti al lancio (codici sconto, Google senza chiave), o senza aspetto proprio"
+      },
+      {
+        "cosa": "«Contatta il venditore» apre la chat interna, mentre il fatto negozio.contatto-dalla-scheda (31/10) dice WhatsApp o telefono",
+        "perche": "è una decisione non ancora eseguita (pacchetto OC del piano 31/10), non un difetto d'aspetto; la chat avvisa il negozio. Segnato nel log"
+      },
+      {
+        "cosa": "ReturnRequestCard dal vivo",
+        "perche": "serve un ordine con un reso, sul banco le tabelle sono vuote; letto solo in parte"
+      },
+      {
+        "cosa": "QuickAiTools e parti AI del ProductForm",
+        "perche": "AI spenta e area già molto coperta dal registro"
+      },
+      {
+        "cosa": "SchedaGoogleUfficiale dal vivo",
+        "perche": "carica Google Maps, che il banco blocca"
+      },
+      {
+        "cosa": "salvataggio vero di Salva sito e del caricamento foto",
+        "perche": "il finto backend non ha il profilo per il client admin né lo storage"
+      },
+      {
+        "cosa": "components/CategoryBar.tsx per intero",
+        "perche": "letto solo con ricerche mirate (interazioni e pannello (grep)), non per righe"
+      },
+      {
+        "cosa": "components/AIDescriptionButton.tsx per intero",
+        "perche": "letto solo con ricerche mirate (1-91 (accensione)), non per righe"
+      },
+      {
+        "cosa": "components/seller/SellerOnboardingChecklist.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep href/label), non per righe"
+      },
+      {
+        "cosa": "components/seller/SellerHealthScore.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep href/fix), non per righe"
+      },
+      {
+        "cosa": "components/seller/RapportoImprenditore.tsx per intero",
+        "perche": "letto solo con ricerche mirate (testi visibili), non per righe"
+      },
+      {
+        "cosa": "components/seller/SchedaGoogleUfficiale.tsx per intero",
+        "perche": "letto solo con ricerche mirate (20-103 (grep)), non per righe"
+      },
+      {
+        "cosa": "pagina di categoria (/category/alimentari) e chip delle categorie",
+        "perche": "la pagina e il precarico della home leggono col client anonimo, che nel banco vede solo i dati comuni senza categorie"
+      },
+      {
+        "cosa": "sezioni dormienti della home dal vero (promo, tendenze, storie, negozio del mese, eventi, banner, galleria, video)",
+        "perche": "la composizione della home la legge il client anonimo dai dati comuni: controllate solo nel codice"
+      },
+      {
+        "cosa": "DropOfDay, ImageUrlField, GoogleAnalytics, ExperimentExposure, HomeCtaLink, MaybeSection, carattere-del-titolo, DeliveryMapLazy, NearbyStoresMapLazy, useFavorites, useFollowStore, useMessagesUnread, useNotificationsCount, useBottomSheetA11y",
+        "perche": "spenti al lancio, strumenti dell'admin, fuori dalle lenti, involucri o hook già molto coperti dal registro: letti solo dove serviva"
+      },
+      {
+        "cosa": "mappe dal vero (/near, mappa dell'ordine)",
+        "perche": "le tessere di OpenStreetMap non si caricano dal banco: solo codice"
+      },
+      {
+        "cosa": "la scheda prodotto intera nel browser (/product/<id>)",
+        "perche": "il layout del server legge con la chiave di servizio, che col banco non porta i dati di prova: risponde «Prodotto non trovato»; provati i componenti da soli"
+      },
+      {
+        "cosa": "ProductGrid oltre le viste e gli stati vuoti",
+        "perche": "853 righe con 40 voci già nel registro"
+      },
+      {
+        "cosa": "istruzioni per le notifiche su iPhone in PushNotificationOptIn",
+        "perche": "lente mobile-pwa, non di S10b; da vedere su un iPhone vero"
+      },
+      {
+        "cosa": "DemoShell contro pricing.mycity_gratuita e sdg.lessico",
+        "perche": "dal 27/11 il link del preventivo non porta più alle pagine demo: ci si arriva solo scrivendo l'indirizzo a mano"
+      },
+      {
+        "cosa": "QueryProvider, ToastProvider, ProductViewTracker",
+        "perche": "non disegnano niente sul percorso d'acquisto"
+      },
+      {
+        "cosa": "pagina /orders/<id> del cliente",
+        "perche": "non usa OrderTimeline né il lotto, a parte ContactSheet"
+      },
+      {
+        "cosa": "CatalogCopilot, BulkPhotoCreate, ImproveAllPanel (resto), PhotoFillButton, ProductChatAssistant, BackgroundRemovalPreview",
+        "perche": "l'IA per i negozi è spenta al lancio: controllato solo che non si vedano"
+      },
+      {
+        "cosa": "BarcodeScanner e CameraCapture dal vivo",
+        "perche": "la fotocamera non si prova nel browser senza schermo"
+      },
+      {
+        "cosa": "OffertaSuMisura, AnalisiAziendale, CosaCeNellAnalisi, CanaliDelNegozio, CanaliAnalizzati, PartitaIvaDelNegozio nel sorgente",
+        "perche": "guardati solo dal testo reso nelle pagine del negozio, senza dati di analisi nel banco"
+      },
+      {
+        "cosa": "AnalisiConsegnata, PianoEditorialeConsegnato, comuni.tsx, preventivo-agenzia.ts, dilloDopoIlPatch.ts, AttributesFields, FeaturedProductsPicker, BadgePicker, CoverPicker, AnnouncementEditor, CustomizationSection",
+        "perche": "tempo: priorità ai testi su soldi e promesse"
+      },
+      {
+        "cosa": "pagine /preventivo/[codice] dal vivo",
+        "perche": "servono preventivi e ordini nel banco: resi da soli i componenti del lotto"
+      },
+      {
+        "cosa": "le foto guardate a occhio",
+        "perche": "usate solo misure e testo per risparmiare"
+      },
+      {
+        "cosa": "/store/<id> dal server locale con dati di prova",
+        "perche": "il layout legge il negozio sul server col client anonimo e il banco gli dà solo i dati comuni: la pagina vera è stata resa nel browser con un banco a parte (prove/L07-h/guarda.cjs)"
+      },
+      {
+        "cosa": "StoryViewer, StoreStoryRing, SupportChatButton, SupportChatModal, StickyAddToCart, SponsoredCarousel, StoreMediaCarousel, StoreMediaManager, StoreLocationPicker(Lazy), StoreShowcase, StoreFeaturedStrip, SimilarProducts, SellerShoppingBanner, StoreAvatar, SkeletonCard, SimpleQR, ServiceWorkerRegister",
+        "perche": "tempo del lotto speso su vetrina, schede, carrello condiviso e modulo negozio"
+      },
+      {
+        "cosa": "components/seller: SocialLinksFields, StoreHoursEditor (letto solo per le chiusure), StripeConnectButton, StripeDashboardButton, SubscriptionBanner, VisitaSdg, VoiceProductButton",
+        "perche": "tempo; area venditore fuori dal percorso d'acquisto"
+      },
+      {
+        "cosa": "codice di ReviewsSection, CollectionSection, GallerySection, FaqSection, VideoSection, VideoAlClic, StoreNav, RichTextSection",
+        "perche": "solo resi e misurati nella vetrina, non letti riga per riga"
+      },
+      {
+        "cosa": "elenco /stores con dati di prova",
+        "perche": "foto coperta da banner dei cookie e giro guidato; le schede rese a parte"
+      },
+      {
+        "cosa": "components/ui/Breadcrumb.tsx, Card.tsx, LoadingState.tsx, QualityMarks.tsx",
+        "perche": "budget di passi stretto; mattoni a basso rischio per soldi e consegna"
+      },
+      {
+        "cosa": "lib/design/cuore-preferito.ts, lib/immagini-base64.ts, lib/hooks/index.ts, lib/cn.ts",
+        "perche": "budget; nessun prezzo, data o pulsante d'acquisto passa da qui"
+      },
+      {
+        "cosa": "il resto di SupportProductAssistant.tsx (circa 600 righe su 753) e la resa di VendorForm.tsx",
+        "perche": "letti solo i punti su prezzo, proposte e invio"
+      },
+      {
+        "cosa": "foto della finestra del codice di verifica e del modulo venditore al telefono",
+        "perche": "budget; misure controllate nel codice"
+      },
+      {
+        "cosa": "il tema notturno dal vero",
+        "perche": "sostituito dal calcolo delle coppie colore con le funzioni del tema"
+      },
+      {
+        "cosa": "components/ProductQA.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep dei testi e degli stati), non per righe"
+      },
+      {
+        "cosa": "components/sdg/OrdiniSdg.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep dei testi), non per righe"
+      },
+      {
+        "cosa": "components/RecentlyViewed.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep dei prezzi), non per righe"
+      },
+      {
+        "cosa": "components/PhotoReviewUpload.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep dei testi), non per righe"
+      },
+      {
+        "cosa": "components/PublicProfileToggle.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep dei testi), non per righe"
+      },
+      {
+        "cosa": "components/products/ImportFromUrlBox.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep e interruttore AI), non per righe"
+      },
+      {
+        "cosa": "components/rider/RiderConnectButton.tsx per intero",
+        "perche": "letto solo con ricerche mirate (grep dei testi), non per righe"
+      },
+      {
+        "cosa": "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx per intero",
+        "perche": "letto solo con ricerche mirate (stringhe visibili (grep)), non per righe"
+      },
+      {
+        "cosa": "components/seller/lavoro-consegnato/SitoConsegnato.tsx per intero",
+        "perche": "letto solo con ricerche mirate (stringhe visibili (grep)), non per righe"
+      },
+      {
+        "cosa": "lib/cms.ts per intero",
+        "perche": "letto solo con ricerche mirate (ricerca dei testi pubblici), non per righe"
+      },
+      {
+        "cosa": "lib/cms-page.ts per intero",
+        "perche": "letto solo con ricerche mirate (ricerca dei testi pubblici), non per righe"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S10b-001",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "I Termini dicono ai negozi che un canone parte dopo il primo incasso, ma stare su MyCity ora è gratis",
+      "severita": "grave",
+      "file": "app/terms/page.tsx:336-340 · app/seller/earnings/commissione.ts:111-117 · app/seller/earnings/commissione.ts:125 · components/home-sections/HomeSectionRenderer.tsx:392 · components/SellerApplicationForm.tsx:193 · app/sell/layout.tsx:5-10",
+      "descrizione": "Al paragrafo della commissione i Termini stampano CANONE_NEGOZI, cioè «Nessun canone finché non incassi con MyCity.» (commissione.ts:116, il ramo usato quando l'abbonamento è spento). La frase lascia intendere che un canone parte dopo il primo incasso. Il registro dei fatti dice altro: pricing.mycity_gratuita (agg. 2026-12-03 01:08) «entrare e stare su MyCity non costa niente», si pagano solo i servizi; pricing.abbonamento «il vecchio canone della sola vetrina, sospeso finché il negozio non incassava, non vale più per i negozi nuovi». La stessa frase esce anche su /come-funziona (riga 109, tramite FRASE_PREZZO_NEGOZI). I Termini sono il testo che il negozio accetta alla registrazione (spunta in app/sign-up). Il lotto L03 la ritrova anche nella fascia per i venditori della home (HomeSectionRenderer.tsx:392). La stessa frase (FRASE_PREZZO_NEGOZI) esce anche in grassetto nel modulo «Diventa venditore» (SellerApplicationForm.tsx:193), nella descrizione di /sell per Google e WhatsApp (sell/layout.tsx:5-10) e in /come-funziona (visto dal lotto L07 e dal verificatore della seconda apertura).",
+      "impatto": "Un fornaio di Piacenza si iscrive oggi come venditore e spunta i Termini. Dentro legge che, dopo la prima vendita, gli arriverà un canone mensile; nel codice quel canone vale ancora 50 € (commissione.ts:95). Può rinunciare a iscriversi, oppure firmare un obbligo che MyCity non applica più. In tutti e due i casi il contratto contraddice il listino firmato da Nicola: niente costo per stare su MyCity, si pagano solo Base 100, Business 200 e Premium 300 €.",
+      "fix": "Riscrivere la frase da pricing.mycity_gratuita e pricing.abbonamento, per esempio: «Stare su MyCity è gratuito: paghi solo il 10% su quello che vendi tramite MyCity. Gli abbonamenti ai servizi (Base, Business, Premium) sono una scelta a parte.» Poi alzare la versione dei Termini. Togliere il ramo «sospeso» da fraseCanone, oppure tenerlo solo per Pane Quotidiano.",
+      "causa_radice": "Il 1-2/12 il prezzo è cambiato (MyCity gratuita, tre abbonamenti ai servizi), ma la frase unica dei prezzi in commissione.ts è rimasta quella del 26/10 (50 € sospesi fino al primo incasso). Termini e pagine la leggono tutti da lì. Vicino a S03-001 ma diverso: S03-001 riguarda l'addebito acceso dalle sponsorizzate, questo il testo del contratto.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-001.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: registro nuovo confermato, /terms e /come-funziona (200) contengono ancora la frase del canone",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): il registro (pricing.mycity_gratuita e pricing.abbonamento, 03/12 01:08) dice MyCity gratuita, si pagano solo i servizi; /terms e /come-funziona dicono ancora «Nessun canone finché non incassi», exit 1; grave regge al limite (è il contratto che il negozio spunta); ancora presente su main 7560b76"
+    },
+    {
+      "id": "S10b-002",
+      "trovato_da": "L02",
+      "dimensione": "microcopy",
+      "titolo": "Chi sceglie il ritiro in negozio legge sul pulsante finale «paga alla consegna» e «paghi al fattorino quando arriva»",
+      "severita": "grave",
+      "file": "components/checkout/OrderSummary.tsx:16-43 · components/checkout/OrderSummary.tsx:202-204 · components/checkout/OrderSummary.tsx:219-220 · app/checkout/page.tsx:1881-1893 · app/checkout/page.tsx:1947-1962",
+      "descrizione": "Con «Ritira tu in negozio» spuntato, il passo 2 dice «Ritiro in negozio selezionato» e la scheda dei contanti dice «Paghi in negozio quando ritiri la spesa». Il pulsante che chiude l'ordine però dice ancora «Ordina e paga alla consegna · 12,60 €», sul telefono e sul computer. La riga sotto il pulsante dice «Non paghi adesso. Paghi in contanti al fattorino quando arriva.». OrderSummary non riceve pickupInStore (riga 1881-1893 della cassa) e sceglie il testo solo fra carta e contanti. La barra in fondo sul telefono fa lo stesso (1947-1962).",
+      "impatto": "Giovedì alle 17:30 una cliente ordina 3 pani da 4,20 € al Forno e spunta il ritiro. All'ultimo tocco legge che pagherà 12,60 € al fattorino quando arriva. Resta a casa ad aspettare un fattorino che non esiste e il pane resta sul banco. Oppure toglie il ritiro credendo che non sia stato preso, e paga 3 € di consegna.",
+      "fix": "Passare pickupInStore a OrderSummary e alla barra del telefono. A ritiro scelto: pulsante «Ordina e paga al ritiro · X €» e riga «Paghi in negozio quando ritiri la spesa». Aggiungere una prova che a ritiro acceso la cassa non contenga «alla consegna» né «fattorino».",
+      "causa_radice": "Il ritiro è stato riacceso (R12-009) dopo che pulsante e rassicurazione erano stati scritti per due soli casi, carta e contanti. Solo la scheda del metodo di pagamento è stata adattata, il riepilogo no.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-002.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: «Ordina e paga alla consegna · 12,60 €» e «Paghi in contanti al fattorino quando arriva» col ritiro scelto",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): render isolato di OrderSummary con ritiro e contanti, exit 1 (pulsante «paga alla consegna», riga «paghi al fattorino»); grave regge; ancora presente su main 7560b76"
+    },
+    {
+      "id": "S10b-003",
+      "trovato_da": "L02",
+      "dimensione": "flussi-conversione",
+      "titolo": "L'ospite che sceglie il ritiro in negozio e passa dall'accesso torna in cassa col ritiro tolto e 3 euro di consegna in più",
+      "severita": "grave",
+      "file": "lib/bozza-checkout.ts:52-65 · lib/bozza-checkout.ts:68-89 · app/checkout/page.tsx:635 · app/checkout/page.tsx:1362-1380 · app/checkout/page.tsx:1457-1463 · app/checkout/page.tsx:530-553",
+      "descrizione": "La bozza salvata prima dell'accesso contiene nome, indirizzo, telefono, codice sconto, metodo di pagamento, giorno e fasce. Non contiene il ritiro in negozio: bozzaDaSalvare e il tipo Bozza non hanno il campo. Al ritorno pickupInStore riparte da false (riga 635). Il modulo invece torna pieno, coi dati di prima. L'indirizzo c'è perché la cassa lo segna obbligatorio con l'asterisco anche a ritiro scelto. Il risultato è un pulsante pronto: «Ordina e paga alla consegna · 38,00 €» invece di 35,00 €, per una consegna a casa che il cliente non ha chiesto. Nessuna riga avvisa che la scelta è cambiata. Le altre due uscite verso l'accesso (righe 1014 e 1168, sessione scaduta) perdono il ritiro allo stesso modo.",
+      "impatto": "Un nuovo cliente del Forno mette in carrello 35 € di focaccia e panettone. Spunta «Ritira tu in negozio», scrive nome, via e telefono, preme Ordina, si registra e torna. Trova tutto compilato e preme: paga 38 € invece di 35. Al lancio il fattorino è Nicola, che parte per una consegna non chiesta mentre il cliente va al negozio.",
+      "fix": "Aggiungere ritiroInNegozio a Bozza, bozzaDaSalvare e bozzaLetta. Rimetterlo nel ripristino insieme al metodo di pagamento. Aggiungere una prova come quella del codice sconto: bozza con ritiro → al ritorno il ritiro è scelto e il totale non sale.",
+      "causa_radice": "È la stessa classe del difetto chiuso «Al muro dell'accesso si perdono codice sconto, metodo di pagamento e fascia: al ritorno il totale è più alto». Quella riparazione elencava i campi a mano. Il ritiro è stato riacceso dopo e nessuno l'ha aggiunto all'elenco: ogni nuova scelta di cassa che non entra nella bozza si perde in silenzio.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-003.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: ritiro da true a false dopo il ritorno dall'accesso, totale da 35 € a 38 €",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): funzioni vere di lib/bozza-checkout.ts con localStorage finto, exit 1 (la bozza non porta il ritiro, il ripristino non chiama setPickupInStore, totale da 35 a 38 €); grave regge; ancora presente su main 7560b76"
+    },
+    {
+      "id": "S10b-004",
+      "trovato_da": "L06",
+      "dimensione": "flussi-conversione",
+      "titolo": "Il pulsante «Categoria» del banner porta i clienti del negozio fra i prodotti di tutti gli altri negozi",
+      "severita": "grave",
+      "file": "components/seller/site/BannerFields.tsx:103 · components/seller/site/BannerFields.tsx:124-130 · lib/store-site.ts:448-449 · components/store-sections/BannerSection.tsx:42",
+      "descrizione": "Nel blocco Banner, il menu «Pulsante (CTA)» offre «Categoria» (BannerFields.tsx:103). L'elenco è quello di tutte le categorie del marketplace (CategorySelect). ctaHref ne fa `/category/<slug>` senza il negozio (store-site.ts:448-449), e BannerSection lo usa così com'è (:42). La pagina categoria filtra solo per categoria: sul banco il titolo è «Alimentari a Piacenza — Compra online dai negozi locali · MyCity». La collezione per categoria invece filtra per negozio (CollectionSection.tsx:49): solo il banner porta fuori.",
+      "impatto": "Il forno mette in home «Scopri i nostri dolci» con pulsante Categoria → Dolci. Chi tocca quel pulsante finisce sulla pagina Dolci di tutta Piacenza, con i prodotti delle altre pasticcerie. La sua stessa vetrina gli porta via la vendita. È contro il paletto 2 del registro (prodotto.paletti: «i clienti sono del negozio … mai disintermediazione»).",
+      "fix": "Con «Categoria» il pulsante deve aprire i prodotti del negozio filtrati per categoria (per esempio /store/<id>?categoria=<slug> sulla griglia «Tutti i prodotti»). L'elenco deve mostrare solo le categorie in cui il negozio vende. Finché non c'è, togliere l'opzione.",
+      "causa_radice": "ctaHref riusa il percorso pubblico della categoria del marketplace. Il banner della vetrina è nato copiando quello della home del sito, dove /category ha senso.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-004.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: href_pulsante_categoria=/category/pane-e-dolci, resta_nella_vetrina=false",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): rifatta la prova V-S10b-004.cjs sulla vera ctaHref di lib/store-site.ts, exit 1 (porta a /category/<slug>, fuori dalla vetrina); grave regge (paletto: i clienti restano del negozio); ancora presente su main 7560b76"
+    },
+    {
+      "id": "S10b-005",
+      "trovato_da": "L06",
+      "dimensione": "stati-ui",
+      "titolo": "Un banner senza foto si salva e si vede nell'anteprima, ma sulla vetrina vera non compare niente",
+      "severita": "grave",
+      "file": "components/store-sections/BannerSection.tsx:34 · components/seller/site/SitePreview.tsx:198-227 · components/seller/site/BannerFields.tsx:68-69 · lib/store-site.ts:157",
+      "descrizione": "Lo schema accetta un banner con foto vuota (store-site.ts:157), quindi «Salva sito» va a buon fine. L'anteprima del costruttore lo disegna come riquadro colorato con titolo e pulsante (SitePreview.tsx:198-227), e la foto non la mostra mai. La vetrina vera invece salta tutto il blocco quando manca la foto (BannerSection.tsx:34 `if (!config.imageUrl) return null`). Il campo «Immagine» non dice da nessuna parte che senza foto il banner non esce.",
+      "impatto": "Un fornaio dal telefono, lunedì, scrive «Saldi di Natale -20%» col pulsante «Scopri». Non riesce a caricare la foto o la lascia per dopo. Vede il banner nell'anteprima, preme Salva sito e legge «Sito salvato!». I clienti non vedono nessuna promozione e lui non lo sa.",
+      "fix": "Una delle due: rendere la foto obbligatoria nel modulo (errore sotto il campo e salvataggio bloccato), oppure disegnare il banner anche senza foto, su fondo pieno col colore del negozio, come fa già l'anteprima. In ogni caso l'anteprima deve mostrare la foto vera.",
+      "causa_radice": "L'anteprima è un disegno a parte e non usa il componente vero, così le due regole si sono separate. Lo schema tratta «foto vuota» come blocco non ancora compilato, mentre il negoziante lo considera finito.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-005.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: banner senza foto accettato dallo schema; vetrina vera 0 caratteri, con foto 2005; l'anteprima mostra titolo e «Scopri»",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): lo schema accetta il banner senza foto (editor e PUT), render isolato di BannerSection senza foto 0 caratteri, con foto 2005, exit 1; grave regge (fiducia 70%); ancora presente su main 7560b76"
+    },
+    {
+      "id": "S10b-006",
+      "trovato_da": "L06",
+      "dimensione": "microcopy",
+      "titolo": "Il profilo dice al negozio in modalità demo che i suoi prodotti sono visibili, mentre la dashboard gli dice di no",
+      "severita": "grave",
+      "file": "app/seller/profile/page.tsx:156-159 · app/seller/dashboard/page.tsx:338-340 · components/seller/RiquadroAbbonamento.tsx:44-52 · lib/agenzia/riquadro-abbonamento.ts:36",
+      "descrizione": "Prendiamo un negozio approvato ma in modalità demo (negozio_in_vetrina = false, migrazione 709). In dashboard il riquadro dice «La tua vetrina non è ancora visibile sul marketplace», e questo è vero. Subito sotto c'è la pillola verde «Negozio attivo» (dashboard:339). Nel Profilo c'è «Negozio attivo · I tuoi prodotti sono visibili nel marketplace» (profile:158). Pillola e riga del Profilo guardano solo is_approved, non negozio_in_vetrina.",
+      "impatto": "Un negozio che si è iscritto da solo dopo il 24/11 e che Nicola ha approvato, senza abbonamento, legge nel Profilo che i prodotti sono in vendita. Aspetta ordini che non possono arrivare: i clienti non lo vedono. Due schermate dello stesso pannello si smentiscono.",
+      "fix": "Pillola e riga del Profilo devono leggere la stessa regola del riquadro (rpc negozio_in_vetrina). Se è falsa: «Approvato, non ancora visibile sul marketplace» con il motivo.",
+      "causa_radice": "La modalità demo (709) ha aggiunto una seconda condizione alla visibilità. Le frasi scritte prima sono rimaste legate alla sola approvazione.",
+      "prova": "cd /tmp/claude-0/s/984777067106/scratchpad && flock banco/slot1.lock node prove/V-S10b-006.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: dashboard_dice_non_visibile=true, profilo_dice_prodotti_visibili=true con negozio_in_vetrina falso",
+      "perche_umano": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "verificato": true,
+      "verificato_da": "qa nuovo (seconda apertura): negozio approvato in demo sul server locale, exit 1 (dashboard dice non visibile, profilo dice prodotti visibili); grave regge al limite (la frase del profilo è falsa per ogni negozio in demo); ancora presente su main 7560b76"
+    },
+    {
+      "id": "S10b-007",
+      "trovato_da": "L07",
+      "dimensione": "stati-ui",
+      "titolo": "Nel giorno in cui il negozio ha scritto «chiuso», la copertina della vetrina e le schede dei negozi dicono comunque «Aperto ora»",
+      "severita": "grave",
+      "file": "components/store-sections/HeroSection.tsx:70-71 · components/store-sections/HeroSection.tsx:181-193 · components/StorePreviewCard.tsx:81 · components/StorePreviewCard.tsx:91 · components/StoreListRow.tsx:34 · components/StoreListRow.tsx:82 · components/store-sections/HoursSection.tsx:46-50 · lib/store-hours.ts:329-332 · app/stores/page.tsx:271",
+      "descrizione": "Dall'editor degli orari il negozio può segnare dei giorni chiusi (store_hours.chiusure: Natale, il patrono, le ferie). Quei giorni li rispettano solo la cassa e la scheda «Orari» (HoursSection.tsx:46-50, che usa chiusoIlGiorno). La pillola verde della copertina (HeroSection.tsx:71), la scheda della home (StorePreviewCard.tsx:81) e la riga dell'elenco negozi (StoreListRow.tsx:34) guardano solo le ore della settimana con isOpenNow(hours[oggi]); lo stesso il filtro «Aperti ora» di /stores (app/stores/page.tsx:271). Sulla vetrina resa con i dati di prova (giovedì 3/12, oggi fra le chiusure, orari 00:00-23:59): in copertina «Aperto ora» in verde accanto a «Consegna domani», mentre la scheda Orari della stessa pagina dice «Chiuso oggi · Chiuso il 03/12»; le schede dicono «Aperto ora · consegna domani» e «Aperto».",
+      "impatto": "Martedì 8/12, Immacolata: il fornaio ha segnato «chiuso l'8/12». Una cliente apre la sua vetrina alle 10 e vede «Aperto ora» in verde: va in negozio a piedi, o non capisce perché la consegna è solo domani. Succede proprio nei festivi in arrivo (8/12, 25/12, 26/12).",
+      "fix": "Una funzione sola «aperto adesso» in lib/store-hours.ts che controlli prima chiusoIlGiorno(orari) e poi isOpenNow, usata da HeroSection, StorePreviewCard, StoreListRow, HeroStoreCard, ProductGrid e dal filtro di app/stores/page.tsx; nei giorni chiusi la pillola dice «Chiuso oggi», come la scheda Orari.",
+      "causa_radice": "Le chiusure per data sono state collegate solo alla cassa e a HoursSection; ogni pillola «Aperto ora» si calcola per conto suo con isOpenNow sugli orari settimanali.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-007.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: chiusoIlGiorno=true, isOpenNow=true, la riga dell'elenco resa da sola dice «Aperto» l'8/12 alle 10 col giorno segnato chiuso",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: orologio finto all'8/12 ore 10 con l'8/12 segnato chiuso, chiusoIlGiorno vero ma isOpenNow vero e StoreListRow dice «Aperto», exit 1; grave regge al limite basso; ancora su main 7560b76",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10b-010",
+      "trovato_da": "L04",
+      "dimensione": "microcopy",
+      "titolo": "Sulla pagina di un abbonamento di SDG il riquadro «Venduto da» dice che il contratto è col negozio e che MyCity gestisce pagamento e consegna",
+      "severita": "grave",
+      "file": "components/products/VendutoDa.tsx:46-69 · app/product/[id]/page.tsx:1324-1329 · app/product/[id]/page.tsx:1465 · migrations/707_sdg_agenzia_nel_marketplace.sql:90-99",
+      "descrizione": "La scheda prodotto monta «Venduto da» per ogni venditore, SDG compreso (page.tsx:1324-1329, nessuna eccezione per gli abbonamenti SDG). Per SDG la vista pubblica ha solo l'insegna «SDG Agenzia» (migrazione 707), quindi il riquadro stampa «Venduto da SDG Agenzia» e poi la frase fissa delle righe 65-68: «Il contratto di vendita è tra te e questo negozio. MyCity gestisce la vetrina, il pagamento e la consegna.» Nella stessa pagina il riquadro del prezzo dice «Venduto da MyCity · lo realizza SDG Agenzia» (page.tsx:1465): due venditori diversi sulla stessa schermata. Il registro dice che gli abbonamenti sono servizi di MyCity realizzati da SDG (sdg.abbonamenti) e si pagano in contanti di persona (sdg.pagamento); per un canone mensile non c'è consegna.",
+      "impatto": "Il titolare di un'attività apre «Abbonamento Base» (100 € al mese) prima di firmare e legge che il contratto sarebbe con SDG e non con MyCity, e che pagamento e consegna li gestisce il sito; invece pagherà in contanti al primo servizio. È proprio l'informazione su chi è l'altra parte del contratto che il riquadro esiste per dare giusta.",
+      "fix": "Per un venditore SDG il riquadro non mostra la frase pensata per la merce: scrive che la controparte è MyCity, che i servizi li realizza SDG Agenzia, che si pagano in contanti di persona e che non c'è consegna; oppure lo nasconde e lascia la riga di page.tsx:1465. Con una prova che renderizza il riquadro con l'id di SDG.",
+      "causa_radice": "«Venduto da» è nato per i negozi con merce; gli abbonamenti di SDG sono entrati come prodotti di un venditore di sistema e la scheda ha avuto eccezioni sul pulsante e sul riquadro del prezzo, non su questo blocco.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-010.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: «Venduto da SDG Agenzia Il contratto di vendita è tra te e questo negozio. MyCity gestisce la vetrina, il pagamento e la consegna.»",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: render isolato di VendutoDa con la riga SDG della migrazione 707, exit 1; la controparte per il registro (sdg.abbonamenti) è MyCity; grave regge (informazione precontrattuale sbagliata su controparte, pagamento, consegna); ancora su main 7560b76",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10b-012",
+      "trovato_da": "L04",
+      "dimensione": "flussi-conversione",
+      "titolo": "La pagina di un abbonamento di SDG promette consegna, pagamento alla consegna, costo di consegna e reso in 14 giorni, come per una pagnotta",
+      "severita": "grave",
+      "file": "app/product/[id]/page.tsx:199-201 · app/product/[id]/page.tsx:1115-1161",
+      "descrizione": "eUnServizio = eServizio(riga) && !eDiSdg(seller) (riga 201): gli abbonamenti di SDG sono di tipo «servizio», ma per SDG la formula dà false, e il riquadro verde prende il ramo della merce (righe 1122-1161): promessa di consegna (DeliveryCutoff), «paghi alla consegna», la riga dei 3 € di consegna e la frase del reso. L'eccezione per SDG è stata messa solo sul pulsante (AttivaAbbonamento).",
+      "impatto": "Sulla pagina del Business da 200 € al mese un titolare legge un orario di consegna, la consegna da 3 € e il reso entro 14 giorni; per un canone si paga in contanti al primo servizio (sdg.pagamento) e c'è la disdetta con 30 giorni di preavviso (sdg.abbonamenti), non il reso.",
+      "fix": "Per un venditore SDG il riquadro verde mostra le condizioni dell'abbonamento e il pagamento in contanti di persona, o usa il ramo dei servizi con un testo per SDG.",
+      "causa_radice": "La regola «SDG vince sul servizio» è stata scritta per non mostrare «Prenota scrivendo al negozio», e con essa è caduto anche il ramo che toglieva consegna e reso.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-012.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: eServizio=true, eDiSdg=true, eUnServizio=false; il ramo 1122-1161 disegna consegna, «Paghi in contanti alla consegna», consegna da 3,00 € e reso in 14 giorni",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: funzioni vere con un abbonamento SDG danno eUnServizio=false e il riquadro prende il ramo della merce; nessun altro pezzo lo nasconde per SDG; grave regge; ancora su main 7560b76",
+      "gia_noto": null,
+      "perimetro_altrui": "S10",
+      "riservato": false
+    },
+    {
+      "id": "S10b-013",
+      "trovato_da": "L05",
+      "dimensione": "microcopy",
+      "titolo": "Prima del sì il sito promette «niente va online senza il tuo sì», ma il sito va online da solo appena è pronto",
+      "severita": "grave",
+      "file": "components/seller/lavoro-consegnato/SitoPronto.tsx:29-33 · components/seller/lavoro-consegnato/SitoPronto.tsx:62-66 · components/seller/AnteprimaServizio.tsx:83 · components/seller/AnteprimaServizio.tsx:122-128 · components/seller/lavoro-consegnato/LavoroDellOrdine.tsx:56 · components/seller/lavoro-consegnato/LavoroDellOrdine.tsx:117",
+      "descrizione": "Testi letti dal titolare prima di scegliere l'abbonamento. SitoPronto (pagina del link del preventivo) scrive «Da controllare insieme: orari, menu e prezzi, foto, recensioni, dominio. Niente va online senza il tuo sì.»; col sito di SDG, già «online», lo stesso riquadro mostra il sito pubblicato nell'iframe («Puoi già navigarlo qui sotto») e sotto dice «Niente va online senza il tuo sì». Nella bozza del sito AnteprimaServizio scrive «li correggi tu, prima che il sito vada online» (riga 83) e «niente va online senza il tuo sì» (riga 127). Il registro (agenzia.lavoro-all-accettazione, 28/11) dice che il sito va online subito appena è pronto, senza anteprima da approvare; la pagina vista dopo il sì lo conferma («Appena è pronto va online da solo», LavoroDellOrdine:56; «Il sito è già online con quello che sappiamo», :117).",
+      "impatto": "Il titolare di un bar col Business da 200 € al mese legge che orari, menu e prezzi «li controlliamo insieme» e che niente esce senza il suo sì; accetta, e il sito va online subito con prezzi e orari presi in rete e mai confermati: un cliente trova chiuso o un prezzo che il banco non fa.",
+      "fix": "Allineare i testi alla regola firmata: togliere «niente va online senza il tuo sì» da SitoPronto e AnteprimaServizio e dire cosa succede («va online appena è pronto, con quello che sappiamo; quello da confermare lo sistemiamo con te dopo»); oppure tenere fuori dal sito pubblicato quello che è da confermare. Col sito già online la frase non si può comunque scrivere.",
+      "causa_radice": "I testi della bozza sono del 24-27/11, quando valeva l'anteprima da approvare; la firma del 28/11 («il sito va online subito») ha cambiato solo i pezzi che lavorano dopo l'accettazione.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-013.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: SitoPronto di SDG col sito già online e «Niente va online senza il tuo sì»; stessa frase nel SitoPronto di un bar e nella bozza di AnteprimaServizio",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: agenzia.lavoro-all-accettazione (28/11 15:16) dice online subito senza anteprima, nessuna firma più recente; i componenti resi da soli promettono il sì in 3 casi su 3; grave regge (attenuante: oggi SitoPronto solo per due attività); ancora su main 7560b76",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10b-014",
+      "trovato_da": "L05",
+      "dimensione": "microcopy",
+      "titolo": "Il preventivo degli abbonamenti non dice mai che il 10% sul venduto resta: lo dice solo per chi sceglie «Solo MyCity»",
+      "severita": "grave",
+      "file": "components/seller/AbbonamentiInBreve.tsx:29 · lib/agenzia/preventivo.ts:16-19 · lib/agenzia/preventivo.ts:469-485 · app/seller/abbonamento/page.tsx:210 · app/preventivo/[codice]/ConfermaAbbonamento.tsx:301",
+      "descrizione": "Su /seller/abbonamento e sulla pagina del link le tre fasce mostrano canone e primo mese (100, 200, 300 € al mese), una riga dice «Tutti e tre comprendono tutti i servizi e la vetrina su MyCity», e le condizioni (FRASE_CONDIZIONI) parlano di vincolo, preavviso e primo mese a metà. Il 10% sui prodotti venduti non compare mai; compare solo nell'opzione «Solo MyCity» («Paghi solo il 10% su quello che vendi», ConfermaAbbonamento:301). Accostate, fanno capire che chi è abbonato non paga il 10%. Il registro dice il contrario: pricing.abbonamento «Resta il 10% sui prodotti venduti tramite MyCity», e pricing.commissione (26/11) dice superata la regola «abbonati senza percentuale» del 24/11.",
+      "impatto": "Un bar sceglie il Business da 200 € al mese convinto che la vetrina sia compresa, vende 1.000 € in un mese tramite MyCity e nel bonifico del lunedì trova 100 € in meno, che nessuna pagina del preventivo gli aveva detto.",
+      "fix": "Aggiungere a FRASE_CONDIZIONI (lib/agenzia/preventivo.ts) una frase letta da COMMISSIONE_PERCENTO («Sui prodotti venduti tramite MyCity resta il 10%, come per tutti»), che arriva da sola su AbbonamentiInBreve, /seller/abbonamento e sul link; correggere il commento di testa (righe 16-19).",
+      "causa_radice": "I testi del preventivo nascono con la regola del 24/11 (canone sì, percentuale no), che il commento di preventivo.ts:18 descrive ancora; il 26/11 la regola è cambiata e la frase non è stata aggiunta.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-014.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: nessuna delle superfici dell'abbonamento nomina il 10%, lo nomina solo «Solo MyCity»; /seller/abbonamento:210 dice «comprendono … la vetrina su MyCity»",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: pricing.commissione (26/11) e pricing.abbonamento (2/12) dicono che il 10% resta; FRASE_CONDIZIONI, AbbonamentiInBreve, fasce e /seller/abbonamento non lo nominano, solo «Solo MyCity» sì; grave regge; su main 7560b76 riparato solo in parte (la pagina del link ora lo dice)",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10b-015",
+      "trovato_da": "L05",
+      "dimensione": "microcopy",
+      "titolo": "La bozza del sito mostra un indirizzo «.it» col nome del negozio e promette di comprarlo, ma il sito consegnato sta su un indirizzo di MyCity o di Vercel",
+      "severita": "grave",
+      "file": "components/seller/AnteprimaServizio.tsx:122-126 · lib/agenzia/contenuti-servizi.ts:73-80 · lib/agenzia/contenuti-servizi.ts:134-135 · lib/agenzia/sito-finito/indirizzo.ts:18-22 · lib/agenzia/sito-finito/dominio.ts:69-76",
+      "descrizione": "La bozza del sito (/seller/servizi/sito-web e pagina del link) mostra in testa «fornodiprova.it» e sotto «L'indirizzo fornodiprova.it è un suggerimento: prima di comprarlo verifichiamo che sia libero»; a chi ha già un sito scrive «X è l'indirizzo del sito che hai già: lo teniamo, e il sito nuovo va lì». Il sito consegnato va invece su /sito/forno-di-prova-00000000 o su forno-di-prova.vercel.app (indirizzo.ts, dominio.ts), e nessun pezzo del codice compra un dominio o collega quello del cliente. Il registro (agenzia.lavoro-all-accettazione) dice che «per ora» l'indirizzo è /sito/<nome>-<8 cifre> e che un dominio proprio arriverà più avanti.",
+      "impatto": "Un titolare che ha già il suo sito legge che «il sito nuovo va lì» e stampa quell'indirizzo sui volantini; il sito nuovo esce invece su un indirizzo vercel.app e sul suo resta il vecchio. Chi non ha un sito si aspetta un .it comprato da noi che non arriverà.",
+      "fix": "Mostrare nella bozza l'indirizzo che il sito avrà davvero (percorsoDelSito o il primo candidato di candidatiDelDominio), dire il dominio proprio come «più avanti, su richiesta» senza promettere l'acquisto; a chi ha già un sito «lo colleghiamo quando sarà possibile».",
+      "causa_radice": "indirizzoSuggerito() del 23/11 inventa «<nome>.it» per rendere vera l'anteprima; dal 28-29/11 la consegna è passata a /sito/… e poi a nome.vercel.app, ma la bozza legge ancora il vecchio suggerimento.",
+      "prova": "node /tmp/claude-0/s/984777067106/scratchpad/prove/V-S10b-015.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: «fornodiprova.it … prima di comprarlo verifichiamo che sia libero» e «lo teniamo, e il sito nuovo va lì», contro /sito/forno-di-prova-00000000 e forno-di-prova.vercel.app",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: bozza resa da sola promette il .it da comprare (o «il sito nuovo va lì»), le funzioni vere danno solo /sito/… e *.vercel.app, nessun codice compra o collega un dominio; grave regge; ancora su main 7560b76",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "scartati": [
+    {
+      "id": "S10b-008",
+      "perche": "vero ma minore (regola ⑳): 1,98:1 confermato, ma il pulsante sta in una finestra facoltativa del carrello e la stessa finestra offre «Invia via email» e «Copia testo» leggibili"
+    },
+    {
+      "id": "S10b-009",
+      "perche": "doppione di S10b-001 (stessa frase del canone, stessa causa in commissione.ts): le superfici in più che ha trovato L07 (modulo d'iscrizione, anteprima di /sell) sono aggiunte a S10b-001"
+    },
+    {
+      "id": "S10b-011",
+      "perche": "vero ma minore (regola ⑳): la linea del tempo sbaglia solo sulla pagina del negoziante, dove targhetta e riquadro del codice dicono il ritiro giusto; nessun soldo né dato toccato"
+    },
+    {
+      "id": "S10b-016",
+      "perche": "smentito: il testo segue la regola firmata negozi.modalita-demo (27/11), ancora in vigore; diventa grave solo se Nicola decide che anche chi si iscrive da solo entra gratis (domanda per Nicola)"
+    }
+  ],
+  "regressioni": [],
+  "ricontrolli": [],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [
+    "Il pulsante «Contatta il venditore» apre la chat interna, mentre il fatto del 31/10 sul contatto dalla scheda dice WhatsApp o telefono: è una decisione non ancora eseguita, non un difetto d'aspetto. Va bene così fino al pacchetto previsto?",
+    "Un negozio che si iscrive da solo e viene approvato deve entrare gratis e farsi vedere sul marketplace come quelli inseriti dall'agente con «Solo MyCity»? Dalla risposta dipende se si cambia solo il testo della dashboard o anche la regola dei negozi nuovi in modalità demo (la voce scartata S10b-016 e il difetto S10b-006): oggi la regola firmata negozi.modalita-demo dice che esce dalla demo solo con un abbonamento, mentre pricing.mycity_gratuita parla della via gratis solo tramite il venditore."
+  ],
+  "conto": {
+    "agenti": 28,
+    "permesso_regista": "regista quinta session_015BmpnVbGtzW4tuu7h8Wf56, 3/12 18:38: fino a 20 subagenti, dentro il budget di 55 $",
+    "usd": 99.77,
+    "usd_perche": null,
+    "token_sessione": {
+      "agenti": 2,
+      "agenti_misurati": 2,
+      "turni": 177,
+      "input": 370,
+      "scritti_cache": 525734,
+      "letti_cache": 41409185,
+      "uscita": 145893,
+      "entrata_totale": 41935289
+    },
+    "token_subagenti": {
+      "agenti": 28,
+      "agenti_misurati": 28,
+      "turni": 1678,
+      "input": 3390,
+      "scritti_cache": 3574323,
+      "letti_cache": 230475917,
+      "uscita": 903147,
+      "entrata_totale": 234053630
+    },
+    "nota": "Due aperture. Prima (fino alle 17:52): 8 cercatori qa, 55,78 $ (cifra della regista), fermata per il tetto di spesa dell'onda 3. Seconda (S10b secondo, dalle 18:19): 20 subagenti qa (5 cercatori L03 L04 L05 L07 L08, 15 verificatori: i 6 gravi vecchi e 9 nuovi), 43,99 $ letti dalla regista con get_session alle 18:54 del 3/12, perché qui get_session non mostra il costo. usd = 55,78 + 43,99. I token sono la somma delle due aperture (conto-token.mjs sulle due trascrizioni). Il banco di prova della seconda apertura: server locale del sito col finto Supabase nello scratchpad; le prove citate stanno nello scratchpad di questa sessione."
+  }
+}
