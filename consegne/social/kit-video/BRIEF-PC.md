@@ -1,5 +1,8 @@
 # Fabbrica di clip video gratis sul PC di Nicola (MyCity)
 
+> **ARCHIVIATO il 2026-12-03 12:50.** Nicola: «ora creeremo contenuti video solo con vast, gli altri generatori non servono più».
+> Le clip si fanno su vast.ai: la strada nuova è nella skill `contenuti-premium`. Questo foglio resta come storia.
+
 > **In due righe.** Nove foto dei reel diventano nove clip video da 5 secondi, fatte gratis dalla scheda grafica del tuo PC. Tu prepari le foto e lanci Claude Code, lui fa il resto.
 
 ## In parole semplici
