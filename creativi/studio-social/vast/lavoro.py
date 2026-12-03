@@ -280,19 +280,28 @@ if L.get("voci") and L.get("voce_motore") == "qwen3" and licenze["voce_disegno"]
         w = np.asarray(wavs[0], dtype=np.float32)
         sf.write(f"{OUT}/voci/_riferimento-{nome}.wav", w, sr)
         riferimenti[nome] = (w, sr, p["frase"])
-    del disegno; libera()
     tempo("disegno_voce", time.time() - s)
-    stato["fase"] = "voci: carico la voce e Whisper"; salva()
-    clona = carica_tts(MODELLI["voce_clona"][0])
-    prompt_di = {n: clona.create_voice_clone_prompt(ref_audio=(w, sr), ref_text=t) for n, (w, sr, t) in riferimenti.items()}
+    # voce_stile «disegno»: ogni reel lo legge direttamente il modello che disegna, con la persona più il TONO di
+    # quel reel (ironico, intimo…). La copia dalla voce di prova (Base) tiene un tono solo per tutto.
+    DISEGNO = L.get("voce_stile") == "disegno"
+    if DISEGNO:
+        clona, prompt_di = None, {n: None for n in riferimenti}
+    else:
+        del disegno; libera()
+        stato["fase"] = "voci: carico la voce e Whisper"; salva()
+        clona = carica_tts(MODELLI["voce_clona"][0])
+        prompt_di = {n: clona.create_voice_clone_prompt(ref_audio=(w, sr), ref_text=t) for n, (w, sr, t) in riferimenti.items()}
     asr = None
     if licenze["trascrivi"]["ok"]:
         from transformers import pipeline
         asr = pipeline("automatic-speech-recognition", model=MODELLI["trascrivi"][0], torch_dtype=torch.float16,
                        device="cuda:0", chunk_length_s=30)
 
-    def leggi(testo, pr):
-        wavs, sr = clona.generate_voice_clone(text=testo, language="Italian", voice_clone_prompt=pr)
+    def leggi(testo, pr, istruzione=None):
+        if DISEGNO:
+            wavs, sr = disegno.generate_voice_design(text=testo, language="Italian", instruct=istruzione)
+        else:
+            wavs, sr = clona.generate_voice_clone(text=testo, language="Italian", voice_clone_prompt=pr)
         return np.asarray(wavs[0], dtype=np.float32), sr
 
     for r in L["voci"]:
@@ -301,12 +310,14 @@ if L.get("voci") and L.get("voce_motore") == "qwen3" and licenze["voce_disegno"]
         stato["fase"] = f"voce {r['id']}"; salva()
         try:
             pr = prompt_di.get(r.get("persona")) or next(iter(prompt_di.values()))
+            pers = (L.get("persone") or {}).get(r.get("persona")) or next(iter((L.get("persone") or {}).values()), {})
+            istr = (pers.get("istruzione", "") + (" In this video: " + r["tono"] if r.get("tono") else "")).strip()
             idx = [k for k, f in enumerate(r["frasi"]) if f]
             frasi = [r["frasi"][k].strip() for k in idx]
             migliore, prese = None, []
             for presa in range(int(L.get("prese_voce", 3))):
                 s = time.time()
-                wav, sr = leggi(" ".join(frasi), pr)
+                wav, sr = leggi(" ".join(frasi), pr, istr)
                 sf.write(f"{cart}/_presa-{presa}.wav", wav, sr)
                 pezzi, simil, trascritto = taglia(wav, sr, frasi) if asr else (None, 0.0, "")
                 prese.append({"presa": presa, "somiglianza": round(simil, 3), "secondi": round(len(wav) / sr, 2), "tagliata": pezzi is not None})
@@ -321,7 +332,7 @@ if L.get("voci") and L.get("voce_motore") == "qwen3" and licenze["voce_disegno"]
                           "somiglianza_al_testo": round(simil, 3), "trascritto": trascritto, "prese": prese}
             else:
                 for k, f in zip(idx, frasi):
-                    wav, sr = leggi(f, pr)
+                    wav, sr = leggi(f, pr, istr)
                     sf.write(f"{cart}/{k}.wav", wav, sr)
                 metodo = {"metodo": "frase per frase (il taglio della lettura di fila non è riuscito)", "prese": prese}
             json.dump(metodo, open(f"{cart}/metodo.json", "w"), ensure_ascii=False, indent=1)
@@ -329,7 +340,11 @@ if L.get("voci") and L.get("voce_motore") == "qwen3" and licenze["voce_disegno"]
         except Exception as e:
             stato["errori"].append({"pezzo": r["id"], "errore": str(e)[:300], "dove": traceback.format_exc()[-600:]})
         salva()
-    del clona; libera()
+    if clona is not None:
+        del clona
+    if DISEGNO:
+        del disegno
+    libera()
 
 # ---------- CLIP ----------
 if L.get("clip") and licenze["clip"]["ok"]:

@@ -109,6 +109,11 @@ Tutte corrette nel motore il 2/12. Se ne rivedi una, è una regressione: corregg
 - **(3/12 sera) i post e i caroselli della prova d'impaginazione (`--prova`) sono già file finiti**: montati prima che le foto ci siano, sembrano pronti e restano coi disegni. Dopo le foto si rimontano sempre `--formati carosello,post` (pochi secondi); il controllo li ferma dall'etichetta AI mancante.
 - **(3/12 sera) le foto AI si inventano calendari da muro e quaderni con date e parole**: un calendario sbagliato era già stato bloccante il 2/12. Al collaudo si guardano le scritte dentro le foto, non solo i testi del motore.
 
+- **(4/12) la voce Kokoro letta frase per frase suona come un elenco**: Gemini l'ha giudicata 3-4 su 10 sui reel virali, «nessun respiro, intonazione piatta». Ora la voce dei reel si fa con `--voce-motore qwen3` (vedi sotto); le voci vecchie vanno in `voci-archiviate/`.
+- **(4/12) un reel senza rumori d'ambiente «sembra un montaggio sterile»** (Gemini, su tutti e tre i reel guardati): ogni scena parlata può avere il suo `suono` nel calendario (nomi in `suoni.py`), e va messo dove la voce nomina una cosa che fa rumore. Messi insieme alla voce e bassi, Gemini non li sentiva proprio: partono sul taglio, la frase 0,3 s dopo.
+- **(4/12) nei reel con la voce una schermata o un disegno in mezzo ai video «rompe l'illusione»**: il motore ora fa vincere sempre clip e foto (`preferisciFoto`) e toglie neve e vapore disegnati sopra. Le grafiche che spiegano restano nei caroselli e nei reel senza voce.
+- **(4/12) per giudicare la voce non basta Gemini Lite**: sullo stesso confronto ha dato due verdetti opposti. Si usa il modello più forte disponibile (3.6 Flash o superiore) e si scambia l'ordine delle due voci.
+
 ### Su vast.ai: tempi e costi misurati il 3/12/2026
 | Cosa | Scheda | Misura |
 |---|---|---|
@@ -117,6 +122,7 @@ Tutte corrette nel motore il 2/12. Se ne rivedi una, è una regressione: corregg
 | voce Kokoro, una frase | qualsiasi | sotto 1 s |
 | download dei modelli (Qwen 58 GB + Wan 35 GB) | dipende dal proprietario | da 0 a 0,012 $ al GB: fino a 1,1 $ a scheda. **Si sceglie la scheda sul costo totale** (`vast-genera.mjs` lo fa) |
 | settimane 3-4 (130 foto, 8 voci, 16 clip, 4 schede in parallelo) | | ~2,9 $ di lotto + ~1,8 $ di prove: 4,69 $ in tutto, ~2 ore di schede |
+| voce Qwen3-TTS (disegnata a parole, letta di fila, 3 prese per reel, Whisper per i tagli) | RTX PRO 4000 / RTX 3090, 0,27 $/h | 4 reel in 8 minuti, ~4 centesimi di scheda, 11 GB di modelli |
 Più veloce: più schede insieme (`--inverti` per le foto dalla fine, `--parte k/n` per dividere le clip, `--riprendi <id>` per agganciarsi a una macchina accesa senza ripagare il download). Ogni scheda paga il suo download: con poche foto conviene una scheda sola. Le foto per le storie si possono togliere (prendono quella del feed del giorno): circa 0,4 $ in meno a settimana doppia.
 
 ### Le regole delle piattaforme

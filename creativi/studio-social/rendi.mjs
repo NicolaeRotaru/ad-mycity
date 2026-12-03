@@ -142,7 +142,8 @@ async function video(page, voce, opts, cartella, nome, conMusica) {
       if (aria) ing.push('-stream_loop', '-1', '-i', aria);
       const g = [], dentro = [], ms = (t) => Math.round(t * 1000);
       if (frasi.length) {
-        g.push(...frasi.map((x, k) => `[${k + 1}:a]aresample=48000,adelay=${ms(x.t)}|${ms(x.t)},volume=1.0[v${k}]`));
+        const tempo = opts.velocitaVoce ? `atempo=${opts.velocitaVoce},` : '';
+        g.push(...frasi.map((x, k) => `[${k + 1}:a]aresample=48000,${tempo}adelay=${ms(x.t)}|${ms(x.t)},volume=1.0[v${k}]`));
         g.push(`${frasi.map((_, k) => `[v${k}]`).join('')}amix=inputs=${frasi.length}:normalize=0:duration=longest[voce]`, '[voce]asplit=2[voce1][voce2]');
         g.push(`[0:a]volume=${conLaMusica ? 0.55 : 0}[mus]`, '[mus][voce1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350[duck]');
         dentro.push('[duck]', '[voce2]');
@@ -206,6 +207,13 @@ async function lavora(page, voce) {
     // sopra (Gemini, 3/12: «schermate e disegni in mezzo ai video rompono l'illusione»; «la neve finta si vede»)
     opts.preferisciFoto = true; opts.senzaVelo = true;
     opts.voceDiFila = /di fila/.test(d.metodo?.metodo || '');
+    // Il reel sta fra 9 e 30 s (controlla-premium). Con i suoni prima delle frasi il 19/12 arrivava a 31,6 s:
+    // se serve, la voce accelera un poco (al massimo 1,08×, il tono non cambia) e le scene si accorciano con lei.
+    const sc = voce.scene || [], gap = opts.voceDiFila ? 0.12 : 0.3;
+    const parlato = d.durate.reduce((a, x) => a + (x || 0), 0);
+    const resto = sc.reduce((a, s, k) => a + (d.durate[k] ? gap + (s.suono ? 0.3 : 0) : Math.max(1.6, Number(s.durata) || 2.5)), 0) + 0.25;
+    const vel = Math.min(1.08, Math.max(1, parlato / Math.max(1, 29.6 - resto)));
+    if (vel > 1.001) { opts.velocitaVoce = Number(vel.toFixed(3)); opts.voce = d.durate.map((x) => (x ? x / opts.velocitaVoce : x)); }
   }
   if (voce.formato === 'storia' && !voce.storia?.foto) {
     const n = Number(String(voce.id).match(/storia-(\d)/)?.[1] || 1), r = fotoDelGiorno(voce, n + 1);

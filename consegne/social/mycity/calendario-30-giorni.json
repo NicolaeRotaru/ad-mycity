@@ -3643,7 +3643,8 @@
    "Nessuna via vera di Piacenza nelle immagini: sono atmosfere generiche",
    "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
   ],
-  "stato": "da_approvare"
+  "stato": "da_approvare",
+  "voce_tono": "she tells a funny little everyday scene about two people: amused and ironic, light teasing on 'Lui', complicity on 'Lei', a real smile on 'Il bello?'"
  },
  {
   "id": "mc-2026-12-19-storia-2",
@@ -4472,7 +4473,7 @@
     "voce": "Uno: la saracinesca che si alza alla Vigilia.",
     "testo": "Numero 1: la saracinesca alla Vigilia.",
     "sotto": null,
-    "foto": "mc1223v-e",
+    "foto": "mc1223v-g",
     "stile": "numero",
     "suono": "saracinesca",
     "suono_vol": 1.0
@@ -4582,7 +4583,8 @@
    "Nel testo a schermo «Numero 5:» invece di «5.»: il motore spezza le liste sul punto seguito da spazio (difetto segnato dal collaudo)",
    "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
   ],
-  "stato": "da_approvare"
+  "stato": "da_approvare",
+  "voce_tono": "intimate and warm, almost whispered, like sharing a secret; she slows down and savours each sound in the countdown, a little moved at the end"
  },
  {
   "id": "mc-2026-12-23-storia-3",
@@ -4834,7 +4836,7 @@
     "voce": "POV: è Natale, e a tavola si litiga.",
     "testo": "POV: Natale. A tavola si litiga.",
     "sotto": null,
-    "foto": "mc1225v-a",
+    "foto": "mc1225v-e",
     "stile": "gancio",
     "suono": "posate"
    },
@@ -4878,7 +4880,7 @@
     "voce": "Su una cosa, però, si è tutti d'accordo: il bis.",
     "testo": "Tutti d'accordo solo sul bis.",
     "sotto": null,
-    "foto": "mc1225v-a",
+    "foto": "mc1225v-c",
     "stile": "frase",
     "suono": "posate"
    },
@@ -4896,7 +4898,7 @@
     "voce": "E tu da che parte stai? Rispondi con tre parole.",
     "testo": "Anolini o tortelli? Cappone o manzo?",
     "sotto": "rispondi con tre parole",
-    "foto": "mc1225v-a",
+    "foto": "mc1225v-e",
     "stile": "domanda"
    }
   ],
@@ -4988,7 +4990,8 @@
    "Il nonno: solo mani, nessuna faccia",
    "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
   ],
-  "stato": "da_approvare"
+  "stato": "da_approvare",
+  "voce_tono": "amused and lively, like at a noisy family Christmas table: playful rivalry in the questions, tender on 'Buon Natale, Piacenza'"
  },
  {
   "id": "mc-2026-12-25-storia-2",
@@ -5911,7 +5914,8 @@
    "Provare sul sito che un ordine fatto alle 21 si ritira o si riceve il mattino dopo",
    "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
   ],
-  "stato": "da_approvare"
+  "stato": "da_approvare",
+  "voce_tono": "direct and friendly, talking to a shop owner like a colleague: a bit of suspense on the questions, confident and encouraging at the end"
  },
  {
   "id": "mc-2026-12-29-storia-3",

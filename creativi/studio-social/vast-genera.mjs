@@ -118,7 +118,7 @@ if (INVERTI) foto.reverse();
 let reel = [];
 if (SOLO.includes('voci')) for (const v of voci) {
   if (v.formato !== 'reel' || !(v.scene || []).some((s) => s.voce) || (!RIFAI_VOCI && existsSync(join(DIR, 'voci', v.id, 'durate.json')))) continue;
-  reel.push({ id: v.id, frasi: v.scene.map((s) => s.voce || ''), voce: VOCE[v.marchio] || 'if_sara', persona: PERSONA[v.marchio] ? v.marchio : 'mycity' });
+  reel.push({ id: v.id, frasi: v.scene.map((s) => s.voce || ''), voce: VOCE[v.marchio] || 'if_sara', persona: PERSONA[v.marchio] ? v.marchio : 'mycity', tono: v.voce_tono || '' });
 }
 reel = reel.slice(0, MAXV);
 // foto già fatte che servono alle clip: si caricano sulla scheda
@@ -127,6 +127,7 @@ const lavoro = {
   foto: foto.map(({ id, w, h, prompt }) => ({ id, w, h, prompt })),
   voci: reel,
   voce_motore: VOCE_MOTORE,
+  voce_stile: arg('voce-stile', 'copia'), // copia (una voce di prova, poi copiata) | disegno (ogni reel col suo tono)
   persone: VOCE_MOTORE === 'qwen3' ? Object.fromEntries([...new Set(reel.map((r) => r.persona))].map((n) => [n, PERSONA[n]])) : undefined,
   prese_voce: Number(arg('prese-voce', 3)),
   clip: clip.map(({ id, prompt }) => ({ id, prompt })),
@@ -377,7 +378,7 @@ try {
         if (!(d > 0.3)) throw new Error(`voce ${rid}/${k} vuota o rotta (durata ${d})`);
         durate.push(Number(d.toFixed(3)));
       }
-      const modello = VOCE_MOTORE === 'qwen3' ? `Qwen/Qwen3-TTS-12Hz-1.7B (VoiceDesign + Base, vast.ai), voce disegnata «${r.persona}»` : `hexgrad/Kokoro-82M (vast.ai), voce ${r.voce}`;
+      const modello = VOCE_MOTORE === 'qwen3' ? (arg('voce-stile', 'copia') === 'disegno' ? `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign (vast.ai), voce disegnata «${r.persona}» col tono del reel` : `Qwen/Qwen3-TTS-12Hz-1.7B (VoiceDesign + Base, vast.ai), voce disegnata «${r.persona}»`) : `hexgrad/Kokoro-82M (vast.ai), voce ${r.voce}`;
       writeFileSync(join(cart, 'durate.json'), JSON.stringify({ modello, durate, testi: r.frasi, ...(metodo ? { metodo } : {}) }, null, 1));
       presi.voci.add(rid);
       log(`✓ voce ${rid}: ${durate.reduce((a, b) => a + b, 0).toFixed(1)} s`);
