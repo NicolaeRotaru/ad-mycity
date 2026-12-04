@@ -324,9 +324,9 @@
    "adesivo": "quiz",
    "adesivo_testo": "Quanto costa la consegna per tutto il carrello?",
    "opzioni": [
-    "3 €",
-    "7 €",
-    "12 €"
+    "Da 3 €",
+    "Da 6 €",
+    "Da 10 €"
    ],
    "foto": null
   },
@@ -340,7 +340,7 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "La risposta giusta (3 €) si segna dentro l'adesivo quiz di Instagram"
+   "La risposta giusta («Da 3 €») si segna dentro l'adesivo quiz di Instagram"
   ],
   "stato": "da_approvare"
  },
@@ -384,7 +384,7 @@
    {
     "durata": 3,
     "testo": "3. Ritiri gratis",
-    "sotto": "oppure consegna a 3 €",
+    "sotto": "oppure consegna da 3 €",
     "foto": "mc1204-c",
     "stile": "lista"
    },
@@ -436,8 +436,8 @@
    "umore": "energico",
    "bpm": 104
   },
-  "didascalia": "La spesa dal negozio vicino a casa, in 4 passi.\n\n1. Scegli il negozio e riempi il carrello.\n2. Scegli la fascia oraria che ti sta bene, dalle 7:30 alle 21.\n3. Ritiri in negozio gratis, oppure te la portano: 3 € per tutto il carrello, +1 € per ogni negozio in più (fino a 5 km dal negozio).\n4. Paghi in contanti alla consegna.\n\nSalvalo: ti servirà la prossima volta che hai finito il latte.\n\nIl link per iniziare è in bio.",
-  "testo_tiktok": "Come ordinare dal negozio vicino a Piacenza in 4 passi: scegli, scegli la fascia, ritiro gratis o consegna 3 €, paghi in contanti. Salvalo.",
+  "didascalia": "La spesa dal negozio vicino a casa, in 4 passi.\n\n1. Scegli il negozio e riempi il carrello.\n2. Scegli la fascia oraria che ti sta bene, dalle 7:30 alle 21.\n3. Ritiri in negozio gratis, oppure te la portano: da 3 € per tutto il carrello, +1 € per ogni negozio in più e +1 € per ogni negozio dove spendi meno di 10 € (fino a 5 km dal negozio).\n4. Paghi in contanti alla consegna.\n\nSalvalo: ti servirà la prossima volta che hai finito il latte.\n\nIl link per iniziare è in bio.",
+  "testo_tiktok": "Come ordinare dal negozio vicino a Piacenza in 4 passi: scegli, scegli la fascia, ritiro gratis o consegna da 3 €, paghi in contanti. Salvalo.",
   "hashtag": [
    "#piacenza",
    "#piacentini",
@@ -1463,8 +1463,8 @@
    "umore": "ironico",
    "bpm": 100
   },
-  "didascalia": "POV: è sera e scopri che domattina non c'è pane.\n\nCon MyCity lo ordini adesso dal negozio vicino a casa e scegli la fascia (la prima è 7:30-9): te lo portano a 3 € per tutto il carrello, oppure passi tu a ritirarlo gratis.\n\nMandalo a chi resta sempre senza pane.",
-  "testo_tiktok": "POV: domattina niente pane. A Piacenza lo ordini stasera su MyCity dal negozio vicino a casa: fascia 7:30-9, consegna 3 € o ritiro gratis. Mandalo a chi resta sempre senza pane.",
+  "didascalia": "POV: è sera e scopri che domattina non c'è pane.\n\nCon MyCity lo ordini adesso dal negozio vicino a casa e scegli la fascia (la prima è 7:30-9): te lo portano da 3 € per tutto il carrello, oppure passi tu a ritirarlo gratis.\n\nMandalo a chi resta sempre senza pane.",
+  "testo_tiktok": "POV: domattina niente pane. A Piacenza lo ordini stasera su MyCity dal negozio vicino a casa: fascia 7:30-9, consegna da 3 € o ritiro gratis. Mandalo a chi resta sempre senza pane.",
   "hashtag": [
    "#piacenza",
    "#piacentini",
@@ -1522,10 +1522,10 @@
   ],
   "pilastro": "Dietro la saracinesca",
   "obiettivo": "visite al sito",
-  "titolo": "Storia 08:00: Oggi diamo il benvenuto a Pane Quotidiano, Via Calzolai 25.",
-  "gancio": "Oggi diamo il benvenuto a Pane Quotidiano, Via",
+  "titolo": "Storia 08:00: Ti presentiamo Pane Quotidiano, Via Calzolai 25.",
+  "gancio": "Ti presentiamo Pane Quotidiano, Via Calzolai 25.",
   "storia": {
-   "testo": "Oggi diamo il benvenuto a Pane Quotidiano, Via Calzolai 25.",
+   "testo": "Ti presentiamo Pane Quotidiano, Via Calzolai 25.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -1598,7 +1598,7 @@
   "commento": "Kefir di capra: lo proveresti? Sì o no.",
   "pilastro": "Dietro la saracinesca",
   "obiettivo": "visite al sito",
-  "titolo": "Benvenuto su MyCity, Pane Quotidiano: indovina cosa c'è nel vasetto",
+  "titolo": "Ti presentiamo Pane Quotidiano: indovina cosa c'è nel vasetto",
   "gancio": "Indovina cos'è. Hai 3 secondi.",
   "scene": [
    {
@@ -1652,8 +1652,8 @@
    {
     "durata": 3,
     "voce": "Bio dal 1976. E adesso lo ordini da casa.",
-    "testo": "Bio dal 1976. Ora su MyCity.",
-    "sotto": "ritiro gratis o consegna 3 €",
+    "testo": "Bio dal 1976. Lo trovi su MyCity.",
+    "sotto": "ritiro gratis o consegna da 3 €",
     "foto": "mc1210v-g",
     "stile": "frase"
    },
@@ -1737,8 +1737,8 @@
    "umore": "caldo",
    "bpm": 92
   },
-  "didascalia": "Indovina cos'è, prima della risposta.\n\nHummus di ceci biologico senza aglio, kefir di latte di capra biologico, Pesto Genovese Bio e un budino: li trovi da Pane Quotidiano, in Via Calzolai 25 a Piacenza, alimenti bio e dietetici dal 1976.\n\nOra li ordini su MyCity: ritiro in negozio gratis, oppure te li portano con 3 € per tutto il carrello, nella fascia che scegli tu. Paghi in contanti alla consegna.\n\nE tu, il kefir di capra lo proveresti? Sì o no, qui sotto. Il link è in bio.",
-  "testo_tiktok": "Indovina cos'è: hummus, kefir di capra, pesto bio. Pane Quotidiano, Via Calzolai 25 a Piacenza, bio dal 1976. Ora su MyCity: spesa a domicilio a Piacenza o ritiro gratis.",
+  "didascalia": "Indovina cos'è, prima della risposta.\n\nHummus di ceci biologico senza aglio, kefir di latte di capra biologico, Pesto Genovese Bio e un budino: li trovi da Pane Quotidiano, in Via Calzolai 25 a Piacenza, alimenti bio e dietetici dal 1976.\n\nSu MyCity li ordini da casa: ritiro in negozio gratis, oppure te li portano da 3 € per tutto il carrello, nella fascia che scegli tu. Paghi in contanti alla consegna.\n\nE tu, il kefir di capra lo proveresti? Sì o no, qui sotto. Il link è in bio.",
+  "testo_tiktok": "Indovina cos'è: hummus, kefir di capra, pesto bio. Pane Quotidiano, Via Calzolai 25 a Piacenza, bio dal 1976. Lo trovi su MyCity: spesa a domicilio a Piacenza o ritiro gratis.",
   "hashtag": [
    "#piacenza",
    "#bio",
@@ -1773,7 +1773,7 @@
   "titolo": "Storia 20:30: La vetrina di Pane Quotidiano su MyCity: ritiro gratis o ...",
   "gancio": "La vetrina di Pane Quotidiano su MyCity: ritiro",
   "storia": {
-   "testo": "La vetrina di Pane Quotidiano su MyCity: ritiro gratis o consegna a 3 €.",
+   "testo": "La vetrina di Pane Quotidiano su MyCity: ritiro gratis o consegna da 3 €.",
    "adesivo": "link",
    "adesivo_testo": "Vedi la vetrina",
    "opzioni": null,
@@ -2526,7 +2526,7 @@
   "storia": {
    "testo": "Con due negozi nel carrello, quanto paghi di consegna?",
    "adesivo": "quiz",
-   "adesivo_testo": "Con due negozi quanto paghi di consegna? Risposta giusta: 4 €",
+   "adesivo_testo": "Due negozi, almeno 10 € in ognuno: quanto paghi di consegna? Risposta giusta: 4 €",
    "opzioni": [
     "3 €",
     "4 €",
@@ -2585,7 +2585,7 @@
    },
    {
     "durata": 3,
-    "testo": "Consegna: 3 € per tutto il carrello.",
+    "testo": "Consegna: da 3 € per tutto il carrello.",
     "sotto": null,
     "foto": null,
     "stile": "numero"
@@ -2599,8 +2599,15 @@
    },
    {
     "durata": 3,
+    "testo": "+1 € per ogni negozio dove spendi meno di 10 €.",
+    "sotto": null,
+    "foto": null,
+    "stile": "numero"
+   },
+   {
+    "durata": 3,
     "testo": "Due negozi: 3 € + 1 € = 4 €.",
-    "sotto": "per esempio",
+    "sotto": "per esempio, con almeno 10 € in ognuno",
     "foto": "mc1214-c",
     "stile": "lista"
    },
@@ -2638,8 +2645,8 @@
    "umore": "energico",
    "bpm": 100
   },
-  "didascalia": "Il pane da un negozio, il miele da un altro. Quanto spendi di consegna?\n\n3 € per tutto il carrello, +1 € per ogni negozio in più. Quindi, per esempio, con due negozi: 4 €. Se ritiri tu in negozio, gratis.\n\nSalvalo: è il conto che ti serve a metà settimana.",
-  "testo_tiktok": "Consegna MyCity a Piacenza: 3 € per tutto il carrello, +1 € per ogni negozio in più. Ritiro in negozio gratis. Salvalo.",
+  "didascalia": "Il pane da un negozio, il miele da un altro. Quanto spendi di consegna?\n\nSi parte da 3 € per tutto il carrello. Poi +1 € per ogni negozio in più, e +1 € per ogni negozio dove spendi meno di 10 €. Quindi, per esempio, con due negozi e almeno 10 € in ognuno: 4 €. La consegna veloce, in 30-60 minuti, è 1 € in più; se paghi già l'euro della spesa sotto i 10 €, la veloce è compresa. Se ritiri tu in negozio, gratis.\n\nSalvalo: è il conto che ti serve a metà settimana.",
+  "testo_tiktok": "Consegna MyCity a Piacenza: da 3 € per tutto il carrello, +1 € per ogni negozio in più e +1 € per ogni negozio sotto i 10 € di spesa. Ritiro in negozio gratis. Salvalo.",
   "hashtag": [
    "#piacenza",
    "#piacentini",
@@ -2994,7 +3001,7 @@
    {
     "durata": 2.5,
     "testo": "Il «ciau» a chi non conosci.",
-    "sotto": "[DA VALIDARE]",
+    "sotto": null,
     "foto": null,
     "stile": "frase"
    },
@@ -3180,7 +3187,7 @@
    }
   ],
   "musica": null,
-  "didascalia": "Il prodotto della settimana: kefir di latte di capra biologico, 200 g, in vetro.\n\nLo trovi da Pane Quotidiano, Via Calzolai 25, a Piacenza: alimenti bio e dietetici dal 1976. Su MyCity lo ordini da casa, ritiri gratis o consegna a 3 €.\n\nIl link è in bio.",
+  "didascalia": "Il prodotto della settimana: kefir di latte di capra biologico, 200 g, in vetro.\n\nLo trovi da Pane Quotidiano, Via Calzolai 25, a Piacenza: alimenti bio e dietetici dal 1976. Su MyCity lo ordini da casa, ritiri gratis o consegna da 3 €.\n\nIl link è in bio.",
   "testo_tiktok": "Prodotto della settimana: kefir di latte di capra biologico di Pane Quotidiano, Piacenza. Ordina da casa su MyCity.",
   "hashtag": [
    "#piacenza",
@@ -3540,7 +3547,7 @@
    {
     "durata": 2.5,
     "voce": "Consegna tre euro. O ritiri gratis.",
-    "testo": "Consegna 3 €. Ritiro gratis.",
+    "testo": "Consegna da 3 €. Ritiro gratis.",
     "sotto": "per tutto il carrello",
     "foto": "mc1219v-g",
     "stile": "frase",
@@ -3626,8 +3633,8 @@
    "umore": "ironico",
    "bpm": 112
   },
-  "didascalia": "Stesso sabato prima di Natale, stessa città.\n\nLui gira per parcheggiare, si perde nella folla e torna con la borsa rotta. Lei ha ordinato la sera prima dal divano su MyCity, e la spesa arriva nella fascia che ha scelto.\n\nIl bello è che il negozio è lo stesso: quello di Piacenza, di sempre. Consegna 3 € per tutto il carrello, oppure ritiro in negozio gratis.\n\nTu sei lui o lei? Mandalo a chi gira ancora per parcheggiare.",
-  "testo_tiktok": "Sabato prima di Natale a Piacenza: tu giri per parcheggiare o hai già ordinato dal divano? Spesa a domicilio a Piacenza con MyCity: consegna 3 € o ritiro gratis.",
+  "didascalia": "Stesso sabato prima di Natale, stessa città.\n\nLui gira per parcheggiare, si perde nella folla e torna con la borsa rotta. Lei ha ordinato la sera prima dal divano su MyCity, e la spesa arriva nella fascia che ha scelto.\n\nIl bello è che il negozio è lo stesso: quello di Piacenza, di sempre. Consegna da 3 € per tutto il carrello, oppure ritiro in negozio gratis.\n\nTu sei lui o lei? Mandalo a chi gira ancora per parcheggiare.",
+  "testo_tiktok": "Sabato prima di Natale a Piacenza: tu giri per parcheggiare o hai già ordinato dal divano? Spesa a domicilio a Piacenza con MyCity: consegna da 3 € o ritiro gratis.",
   "hashtag": [
    "#piacenza",
    "#natalepiacenza",
@@ -4273,8 +4280,8 @@
    "umore": "energico",
    "bpm": 108
   },
-  "didascalia": "Il regalo dell'ultimo minuto esiste.\n\nScegli dal negozio sotto casa, scegli la fascia, ritiri tu gratis oppure te lo portano a 3 €. Ordina presto, che i giorni sono pochi.\n\nSalvalo per il 23.",
-  "testo_tiktok": "Regalo di Natale dell'ultimo minuto a Piacenza: ordina dal negozio sotto casa, ritiro gratis o consegna 3 €. Salvalo.",
+  "didascalia": "Il regalo dell'ultimo minuto esiste.\n\nScegli dal negozio sotto casa, scegli la fascia, ritiri tu gratis oppure te lo portano da 3 €. Ordina presto, che i giorni sono pochi.\n\nSalvalo per il 23.",
+  "testo_tiktok": "Regalo di Natale dell'ultimo minuto a Piacenza: ordina dal negozio sotto casa, ritiro gratis o consegna da 3 €. Salvalo.",
   "hashtag": [
    "#piacenza",
    "#natale",
@@ -5139,7 +5146,7 @@
    {
     "durata": 3,
     "testo": "Ritiri in pigiama? Gratis.",
-    "sotto": "o consegna a 3 €",
+    "sotto": "o consegna da 3 €",
     "foto": "mc1226-c",
     "stile": "frase"
    },
@@ -5581,7 +5588,7 @@
    {
     "durata": 3,
     "testo": "Lo ordini su MyCity.",
-    "sotto": "ritiro gratis o consegna 3 €",
+    "sotto": "ritiro gratis o consegna da 3 €",
     "foto": null,
     "stile": "frase"
    },
@@ -5614,8 +5621,8 @@
    "umore": "caldo",
    "bpm": 98
   },
-  "didascalia": "Il prodotto della settimana: Pesto Genovese Bio, 120 g.\n\nLo trovi da Pane Quotidiano, Via Calzolai 25, a Piacenza: alimenti bio e dietetici dal 1976. Su MyCity lo ordini da casa, ritiro gratis o consegna a 3 €.\n\nIl link è in bio.",
-  "testo_tiktok": "Prodotto della settimana: Pesto Genovese Bio di Pane Quotidiano a Piacenza. Ordina su MyCity, ritiro gratis, consegna 3 €.",
+  "didascalia": "Il prodotto della settimana: Pesto Genovese Bio, 120 g.\n\nLo trovi da Pane Quotidiano, Via Calzolai 25, a Piacenza: alimenti bio e dietetici dal 1976. Su MyCity lo ordini da casa, ritiro gratis o consegna da 3 €.\n\nIl link è in bio.",
+  "testo_tiktok": "Prodotto della settimana: Pesto Genovese Bio di Pane Quotidiano a Piacenza. Ordina su MyCity, ritiro gratis, consegna da 3 €.",
   "hashtag": [
    "#piacenza",
    "#bio",
