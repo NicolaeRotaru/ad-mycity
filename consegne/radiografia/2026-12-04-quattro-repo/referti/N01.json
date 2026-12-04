@@ -2,7 +2,7 @@
   "sessione": "N01",
   "repo": "N8N",
   "commit": "827a9b63ec3dfe48d113dda45a0015b39fbb5628",
-  "aggiornato": "2026-12-04 12:46",
+  "aggiornato": "2026-12-04 12:51",
   "finita": false,
   "lotti": [
     {
@@ -37,12 +37,12 @@
     },
     {
       "id": "L07",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     },
     {
       "id": "L08",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     }
   ],
@@ -153,6 +153,7 @@
       "flussi/test/32-archivia-cliente.test.mjs",
       "flussi/test/esegui-codice.mjs",
       "flussi/test/copia-di-sicurezza.test.mjs",
+      "flussi/test/fixture/ad-ricerca-ora-del-gusto.json",
       "flussi/test/fixture/prepara-lavoro-prima-degli-allegati.js",
       "flussi/test/leggi-pagine.test.mjs",
       "flussi/test/mutazioni-16.mjs",
@@ -227,7 +228,36 @@
       "officina/package.json",
       "officina/src/analisi.js",
       "officina/src/autoprova.js",
-      "officina/src/battiti.js"
+      "officina/src/battiti.js",
+      "officina/src/server.js",
+      "officina/src/config.js",
+      "officina/src/errori.js",
+      "officina/src/processi.js",
+      "officina/src/coda.js",
+      "officina/src/lavori.js",
+      "officina/src/upload.js",
+      "officina/src/progetti.js",
+      "officina/src/telegram.js",
+      "officina/src/font.js",
+      "officina/src/lut.js",
+      "officina/src/srt.js",
+      "officina/src/video.js",
+      "officina/src/regia-render.js",
+      "officina/src/montaggio.js",
+      "officina/src/rallenty.js",
+      "officina/src/soggetto.js",
+      "officina/Dockerfile",
+      "officina/.dockerignore",
+      "officina/strumenti/prepara-whisper-locale.sh",
+      "officina/strumenti/voce_it.py",
+      "officina/test/01-base.test.js",
+      "officina/test/07-coda-pulizia.test.js",
+      "officina/test/09-telegram.test.js",
+      "officina/test/aiuti.js",
+      "officina/test/finto-vad.mjs",
+      "officina/test/finto-whisper.mjs",
+      "officina/test/suono-wav.mjs",
+      "officina/test/mutazioni.mjs"
     ],
     "file_letti_in_parte": [
       {
@@ -489,6 +519,136 @@
         "lotto": "L06",
         "file": "officina/Dockerfile",
         "righe": "1-74 (fuori lotto, per avvio.sh e npm ci)"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/regia.js",
+        "righe": "40-72, 100-131, 626-704 più grep su posizione/testo/volume"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/trascrizione.js",
+        "righe": "20-40, 246-404"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/immagini.js",
+        "righe": "1-40, 130-200, 285-300, 340-379"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/grafiche.js",
+        "righe": "1-60 più grep su svg/throw/template"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/catalogo.js",
+        "righe": "1-15, 125-169"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/piano.js",
+        "righe": "1-40, 250-255"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/sceneggiatura.js",
+        "righe": "1-60"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/riferimento.js",
+        "righe": "17-72"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/ritocco-clip.js",
+        "righe": "17-106"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/analisi.js (fuori lotto)",
+        "righe": "368-382"
+      },
+      {
+        "lotto": "L07",
+        "file": "flussi/97-argomento-attivita/costruisci.mjs (fuori lotto, solo contesto)",
+        "righe": "79-83"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/LEGGIMI.md (solo grep)",
+        "righe": "36, 44, 57-69, 89, 117-141, 313, 353, 469, 520"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/02-foto.test.js",
+        "righe": "solo nomi delle prove e ricerche mirate"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/03-grafica.test.js",
+        "righe": "57, 100-136, 153 + nomi delle prove"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/04-font.test.js",
+        "righe": "1-80"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/05-video.test.js",
+        "righe": "1-80, 141-157"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/06-trascrivi.test.js",
+        "righe": "13-36, 80-90, 131-142, 204-226, 296-330, 373-381"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/08-unita.test.js",
+        "righe": "1-15, 54-61 + nomi delle prove"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/09-montatore.test.js",
+        "righe": "15-30, 105-118, 158-162, 280-429"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/10-regia.test.js",
+        "righe": "296-372, 517-531 + nomi delle prove e ricerche mirate"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/11-moodboard.test.js",
+        "righe": "49-62, 194-240, 320-336, 505-538"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/12-montaggio-pro.test.js",
+        "righe": "10-40, 62-70, 143-176, 401-416 + import"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/src/server.js",
+        "righe": "47-240, 255-300, 400-458"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/src/grafiche.js",
+        "righe": "199-232"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/src/progetti.js",
+        "righe": "33-62"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/LEGGIMI.md",
+        "righe": "530-560 + ricerche"
       }
     ],
     "file_eseguiti": [
@@ -773,6 +933,84 @@
         "file": "montatore/nodi/*.js (vari)",
         "comando": "node p1…p7 in /tmp/claude-0/s/708899524228/scratchpad/copie/L06/prove/",
         "esito": "7 prove rosse, una per ciascuno dei difetti a-g"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina (suite completa)",
+        "comando": "node --test --test-concurrency=1 test/*.test.js (copia L07, ffmpeg 6.1.1 locale)",
+        "esito": "143 prove: 137 verdi, 0 rosse, 6 saltate (whisper.cpp vero e materiale del ricontrollo non presenti), ~19 min"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/package-lock.json",
+        "comando": "npm audit --omit=dev",
+        "esito": "2 moderate: fflate 0.7.3 via satori 0.63.2 (GHSA-px8p-9vwx-vf98), non raggiungibile: satori usa solo inflateSync"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/server.js",
+        "comando": "node prove/prova-chiave.mjs",
+        "esito": "senza chiave o con chiave corta il servizio esce con 1; 401 su /lut, //lut, /LUT, /salute/../lut, /file/..., HEAD /file, GET http://x/lut, POST /telegram/argomento, POST /progetto, chiave sbagliata; 200 {ok:true} solo su /, /salute, /?..., /salute?...: nessun difetto"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/server.js",
+        "comando": "node prove/prova-disco.mjs",
+        "esito": "507 con 20 MB sopra la soglia (L07-b)"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/telegram.js",
+        "comando": "node prove/prova-telegram-tardi.mjs",
+        "esito": "2 argomenti aperti su 2 tentativi (L07-c)"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/regia-render.js + immagini.js",
+        "comando": "node prove/prova-prototipo.mjs",
+        "esito": "SyntaxError su constructor, {} su __proto__ (L07-d)"
+      },
+      {
+        "lotto": "L07",
+        "file": "officina/src/progetti.js",
+        "comando": "node prove/prova-72-ore.mjs",
+        "esito": "pulizia a 14 giorni funziona, il messaggio dice 72 ore (L07-e)"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina (npm test, 13 file)",
+        "comando": "npm ci && npm test (prove 1-108) + node --test sulle restanti 35",
+        "esito": "143 prove: 137 verdi, 6 saltate dichiarate (whisper.cpp vero x4, clip del ricontrollo x2), 0 rosse; circa 26 min su macchina condivisa. FFmpeg 6.1.1 completo: nessuna prova FFmpeg saltata, nessun verde falso"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/mutazioni.mjs",
+        "comando": "node test/mutazioni.mjs 1 2 3 4 33 ; --controllo 1 2 3 4 33 ; node test/mutazioni.mjs 25",
+        "esito": "5 su 5 uccise; 5 su 5 verdi sulla copia intatta; la 25 dà ERRORE (pezzo trovato 0 volte), exit 1, copia lasciata"
+      },
+      {
+        "lotto": "L08",
+        "file": "prove L08 (copie/L08/officina/prove-L08/)",
+        "comando": "node --test chiave-ogni-rotta / nomi-testi-ostili / whisper-appeso / post-ha-scritte ; node ferma-dopo-segnale.mjs",
+        "esito": "70/70, 2/2, 1/1, 1/1 verdi sul codice intatto; ferma() appesa dopo SIGKILL"
+      },
+      {
+        "lotto": "L08",
+        "file": "copie mutate mut-chiave, mut-post, mut-ass",
+        "comando": "prove del repo filtrate sulle copie mutate",
+        "esito": "tutte verdi: le tre mutazioni sopravvivono"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/09-telegram.test.js",
+        "comando": "TELEGRAM_BOT_TOKEN=... node --test",
+        "esito": "1 rossa su 5"
+      },
+      {
+        "lotto": "L08",
+        "file": "officina/test/11-moodboard.test.js",
+        "comando": "prova del registro da sola; prova del codice da un'altra cartella",
+        "esito": "rossa; ENOENT"
       }
     ],
     "non_guardato": [
@@ -930,6 +1168,41 @@
         "lotto": "L06",
         "cosa": "se il flusso 31 · Montatore è acceso oggi",
         "perche": "non si vede dal repository; il LEGGIMI del 26/11 lo dava spento (per questo L06-a è minore)"
+      },
+      {
+        "lotto": "L07",
+        "cosa": "logica interna di piano.js, regia.js (timeline), sceneggiatura.js e grafiche.js oltre i punti di ingresso",
+        "perche": "nessuna superficie verso file, processi o rete: i valori arrivano già ripuliti (testo(), posizioneValida, colori validati); tempo dato agli angoli di sicurezza"
+      },
+      {
+        "lotto": "L07",
+        "cosa": "test/mutazioni.mjs e le 6 prove con whisper vero",
+        "perche": "fuori lotto o senza whisper.cpp e modello in locale"
+      },
+      {
+        "lotto": "L07",
+        "cosa": "officina pubblicata su Sliplane, n8n vero, Telegram vero",
+        "perche": "divieto del mandato: tutto provato su 127.0.0.1 con chiave finta e servizi finti"
+      },
+      {
+        "lotto": "L08",
+        "cosa": "Le altre 33 mutazioni di mutazioni.mjs",
+        "perche": "ognuna rifà una prova video: decine di minuti su una macchina condivisa con altri lotti; ho controllato staticamente che 38 su 39 trovino ancora il loro pezzo"
+      },
+      {
+        "lotto": "L08",
+        "cosa": "Le 6 prove con whisper.cpp vero",
+        "perche": "manca .locale/ (whisper.cpp compilato, modelli, voce espeak); prepararlo scarica dalla rete. Si saltano dichiarandolo con «# SKIP non provato qui», non sono verdi finti"
+      },
+      {
+        "lotto": "L08",
+        "cosa": "Prove dentro l'immagine Docker (FFmpeg 5.1 di Debian 12)",
+        "perche": "fuori mandato, niente Docker qui; il LEGGIMI stesso dice che lì non sono state viste girare"
+      },
+      {
+        "lotto": "L08",
+        "cosa": "02-foto e 08-unita riga per riga",
+        "perche": "lette per nomi e ricerche mirate; sono prove di unità e misure, verdi"
       }
     ]
   },
@@ -1618,16 +1891,25 @@
     {
       "id": "N01-058",
       "trovato_da": "L04",
-      "riservato": true,
       "repo": "N8N",
-      "titolo": "Falla di sicurezza da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
-      "file": "(nel referto privato)",
-      "severita": "minore",
       "dimensione": "privacy",
+      "titolo": "Le prove pubbliche dei flussi usano la risposta vera dell'AD su un'attività reale, mentre la guida promette dati finti",
+      "severita": "minore",
+      "file": "flussi/test/fixture/ad-ricerca-ora-del-gusto.json:2-5 · flussi/test/leggi-pagine.test.mjs:16-27 · flussi/LEGGIMI.md:457",
+      "descrizione": "La fixture non è inventata: il suo campo _nota dice che è la risposta vera di «Chiedi all'AD» del 25/11/2026 su un locale di Piacenza che MyCity stava contattando. Dentro ci sono il telefono fisso e l'indirizzo del locale, i suoi due siti, una seconda attività vera descritta come chiusa e una nota interna («va chiesto a Nicola»). Il file di prova leggi-pagine ripete il telefono 13 volte e aggiunge un'email inventata su un dominio che potrebbe essere di qualcun altro. Il LEGGIMI dei flussi dice invece che le prove girano su dati finti. Non ci sono nomi di titolari.",
+      "impatto": "Chi legge la repo pubblica vede quale locale MyCity stava corteggiando e le note interne. Il danno nuovo è piccolo: gli stessi dati del locale stanno già in file pubblici di ad-mycity, e sono dati d'impresa presi da elenchi pubblici.",
+      "fix": "Rendere anonime fixture e prove (nome «Bar Esempio», telefono 0523 000000, «Via Finta 1», domini .example) e togliere la nota con il numero dell'esecuzione. Scrivere nel LEGGIMI che le fixture si anonimizzano prima di entrare.",
+      "causa_radice": "Per avere un caso realistico è stata congelata una risposta vera di produzione, senza un passo che la rendesse anonima.",
+      "prova": "node -e che legge la fixture, stampa la nota e conta telefono e indirizzo; grep -c del telefono nel file di prova (comando completo nel log del lotto L04)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
-      "verificato_da": null
+      "esito_prova": "la nota dice «Risposta vera di «Chiedi all'AD» … 25/11/2026 20:30 (esecuzione …)»; telefono e indirizzo del locale escono 2 volte ciascuno; nel file di prova il telefono compare 13 volte",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "security nuovo (gruppo E2): i fatti reggono, ma non è una falla: sono dati d'impresa già pubblici, anche in ad-mycity; resta un difetto di pulizia, minore",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
     },
     {
       "id": "N01-060",
@@ -1838,8 +2120,8 @@
       "dimensione": "privacy",
       "prova_tipo": "lettura-codice",
       "prova_eseguita": true,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
     },
     {
       "id": "N01-081",
@@ -1903,6 +2185,296 @@
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "esito_prova": "MO-el-tropico-20261220-1830-aaaa3 2026-12-20 18:30 approvato / MO-el-tropico-20261220-1830-bbbb3 2026-12-20 18:30 approvato · exit 1",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "N01-093",
+      "trovato_da": "L07",
+      "riservato": true,
+      "repo": "N8N",
+      "titolo": "Falla di sicurezza da chiudere (dati): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "sicurezza",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": false,
+      "verificato_da": null
+    },
+    {
+      "id": "N01-094",
+      "trovato_da": "L07",
+      "repo": "N8N",
+      "dimensione": "affidabilita",
+      "titolo": "Il controllo dello spazio su disco conta due volte il file appena caricato e rifiuta clip che ci starebbero",
+      "severita": "minore",
+      "file": "officina/src/server.js:284-287 · officina/src/server.js:167",
+      "descrizione": "Sulla rotta del materiale il file è già scritto sul volume (riceviUpload, server.js:167) quando l'officina misura lo spazio libero (server.js:284). Poi toglie di nuovo la grandezza del file: «libero - f.byte < minDiscoLiberoByte». Dopo, lo spostamento nel progetto è un rename sullo stesso volume e non occupa spazio in più. Risultato: la soglia vera diventa soglia + grandezza del file. Una clip viene rifiutata con 507 disco_pieno anche quando, dopo averla tenuta, resterebbe più spazio della soglia.",
+      "impatto": "Con le soglie di serie (3000 MB): una clip da 2 GB viene rifiutata se prima del caricamento ci sono fra 5 e 7 GB liberi, anche se dopo ne resterebbero fra 3 e 5. Il flusso riceve «chiudi i progetti finiti o aspetta che scadano»: si chiudono progetti che servivano ancora per le correzioni dei 14 giorni.",
+      "fix": "Togliere la seconda sottrazione: «if (libero !== null && libero < cfg.minDiscoLiberoByte)», perché il file è già sul disco quando si misura.",
+      "causa_radice": "Il controllo è stato scritto come se si misurasse prima del caricamento, ma il caricamento avviene prima della funzione del lavoro.",
+      "prova": "cd /tmp/claude-0/s/708899524228/scratchpad/copie/L07/prove && node prova-disco.mjs   (DATI_DIR su /dev/shm, MIN_DISCO_LIBERO_MB = libero - 60)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "libero prima 16087 MB, soglia 16027 MB, file 40 MB (dopo il caricamento restano ~16047 MB, 20 sopra la soglia) -> 507 disco_pieno; file 1 MB -> 415 formato_file_non_supportato (cioè passa il controllo del disco)",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "N01-095",
+      "trovato_da": "L07",
+      "repo": "N8N",
+      "dimensione": "affidabilita",
+      "titolo": "Se Telegram risponde lento l'officina dice di riprovare, ma l'argomento è già aperto: si rischiano due argomenti per lo stesso negozio",
+      "severita": "minore",
+      "file": "officina/src/telegram.js:13 · officina/src/telegram.js:35-45",
+      "descrizione": "apriArgomento chiama createForumTopic con un tempo massimo di 15 s (telegram.js:13, :40). Se Telegram crea l'argomento ma risponde dopo 15 s, l'officina risponde 502 telegram_non_raggiungibile «Telegram non ha risposto. Riprova fra poco.» (:42-44). La chiamata però non è idempotente: ogni nuovo tentativo apre un altro argomento. Il flusso 97, fuori dal lotto, la chiama con retryOnFail (2 tentativi), timeout 20 s e neverError: il 502 non fa ripartire n8n da solo, ma chi rilancia il flusso seguendo il messaggio sì.",
+      "impatto": "Un lunedì alle 10 Telegram è lento per 20 secondi mentre si apre l'argomento del forno pilota: l'officina dice «riprova», si rilancia, e nel gruppo compaiono due argomenti con lo stesso nome. I messaggi del negozio si dividono fra i due.",
+      "fix": "Sul tempo scaduto rispondere con un codice diverso (es. 504 esito_incerto, «controlla nel gruppo se l'argomento c'è prima di riprovare») invece di «riprova». Portare l'attesa a 30-60 s. Nel flusso, salvare il message_thread_id appena arriva e controllarlo prima di chiedere un nuovo argomento.",
+      "causa_radice": "Il tempo scaduto viene trattato come «non fatto», ma per una chiamata che crea qualcosa vuol dire «non so se è fatto».",
+      "prova": "cd /tmp/claude-0/s/708899524228/scratchpad/copie/L07/prove && node prova-telegram-tardi.mjs   (fetch finto: registra l'argomento subito e risponde dopo 16 s)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "tentativo 1 -> 502 telegram_non_raggiungibile «Telegram non ha risposto. Riprova fra poco.» / tentativo 2 -> 502 ... / argomenti aperti su Telegram per lo stesso negozio: 2",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "N01-096",
+      "trovato_da": "L07",
+      "repo": "N8N",
+      "dimensione": "codice",
+      "titolo": "Alcuni nomi speciali di stile o di formato fanno cadere il lavoro con un errore generico invece di un messaggio chiaro",
+      "severita": "minore",
+      "file": "officina/src/regia-render.js:182-186 · officina/src/server.js:375 · officina/src/immagini.js:291",
+      "descrizione": "Stili e formati si cercano negli oggetti con oggetto[nome], quindi le chiavi del prototipo passano il controllo. stileDa('constructor') prende la funzione Object e va in SyntaxError su JSON.parse (regia-render.js:183-184). stileDa('__proto__') restituisce uno stile vuoto {}. In /regia/monta «formati»:[\"constructor\"] supera il controllo di server.js:375, e lo stesso vale per i formati foto in immagini.js:291. In tutti i casi l'errore arriva più avanti come 500 errore_interno «guarda i log», non come 400 con il nome del campo sbagliato.",
+      "impatto": "Un refuso nel Config o un valore scritto da Claude («stile»: «constructor») fa fallire il montaggio con «Qualcosa è andato storto nell'officina». Nicola deve aprire i log di Sliplane per capire che era un nome di stile.",
+      "fix": "Cercare con Object.hasOwn(STILI, chiave) / Object.hasOwn(FORMATI, chiave), oppure usare una Map. Un piccolo aiuto comune, scegli(oggetto, chiave), basta per tutti e tre i punti.",
+      "causa_radice": "Lookup su oggetti letterali usato come elenco dei valori ammessi.",
+      "prova": "cd /tmp/claude-0/s/708899524228/scratchpad/copie/L07/prove && node prova-prototipo.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "stileDa('constructor') -> ECCEZIONE SyntaxError: \"undefined\" is not valid JSON / stileDa('__proto__') -> {} / formati regia: \"constructor\" accettato? true / formati foto: \"constructor\" accettato? true",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "N01-097",
+      "trovato_da": "L07",
+      "repo": "N8N",
+      "dimensione": "codice",
+      "titolo": "Il messaggio di progetto scaduto dice 72 ore, ma i progetti restano 14 giorni",
+      "severita": "minore",
+      "file": "officina/src/progetti.js:2 · officina/src/progetti.js:32 · officina/src/config.js:52-53",
+      "descrizione": "La durata di serie è 336 ore, cioè 14 giorni (config.js:53, e così anche il LEGGIMI). L'errore 404 progetto_non_trovato però dice «i progetti restano 72 ore dall'ultimo uso» (progetti.js:32), e anche il commento in testa al file dice 72 ore (:2). La pulizia vera funziona: un progetto fermo da 15 giorni viene tolto.",
+      "impatto": "Quando un progetto scade dopo 14 giorni, il flusso (e Nicola, se il messaggio arriva su Telegram) legge «72 ore» e pensa che i progetti durino 3 giorni. Così può pianificare le correzioni del mese sulla durata sbagliata.",
+      "fix": "Costruire il messaggio dalla durata vera (cfg.progettoDurataMs in giorni o ore) e correggere il commento.",
+      "causa_radice": "Il testo è della versione 1.2.0 (72 ore). La 1.4.0 ha cambiato solo il valore in config.js.",
+      "prova": "cd /tmp/claude-0/s/708899524228/scratchpad/copie/L07/prove && node prova-72-ore.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "durata di serie (ore): 336 | cancellati: 1 | esiste ancora? false / messaggio al workflow: Il progetto non c'è: i progetti restano 72 ore dall'ultimo uso e poi si cancellano...",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "N01-103",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "dimensione": "sicurezza",
+      "titolo": "Le prove controllano la chiave dell'officina solo su 5 rotte su 22: se una rotta restasse aperta, nessuna prova se ne accorgerebbe",
+      "severita": "minore",
+      "file": "officina/test/01-base.test.js:49-59 · officina/test/09-montatore.test.js:384-392 · officina/test/09-telegram.test.js:61-68 · officina/test/mutazioni.mjs:15 · officina/src/server.js:96-105",
+      "descrizione": "Oggi il codice è giusto. server.js:96-105 controlla la chiave con un controllo unico per tutte le rotte (sha256 + confronto a tempo costante), e la mia prova lo conferma su tutte le 22 rotte protette. Le prove del repo però chiedono il 401 solo su /confronto, /foto/provino (chiave sbagliata), /file, POST /progetto e /telegram/argomento, più POST / e un indirizzo inesistente. La mutazione 1 di mutazioni.mjs spegne il controllo per tutte le rotte insieme, quindi un'eccezione parziale sopravvive. Ho aggiunto dopo server.js:100 la riga «se l'indirizzo comincia con /video/, /lut o /sceneggiatura lascia passare»: 01-base e 09-telegram restano verdi 13 su 13, e 09-montatore «chiave mancante» 1 su 1. Restano senza prova del 401 17 rotte, fra cui /video/reel, /video/trascrivi, POST /lut (scrive file nel volume), /progetto/:pid/monta e /progetto/:pid/regia/monta.",
+      "impatto": "Un giorno si aggiunge un'eccezione per far scaricare un video a Telegram senza chiave, o un controllo di salute su /lut. npm test resta verde. Chiunque conosca l'indirizzo dell'officina pubblicata può allora farle montare reel o caricare LUT, e occupa l'unico posto di lavoro pesante: gli altri ricevono 429.",
+      "fix": "Una prova che prende l'elenco delle rotte dal server (app.printRoutes() o, come la mia, dal codice) e su ognuna chiede 401 in tre casi: senza chiave, con chiave sbagliata, con chiave quasi giusta. È già scritta e verde in copie/L08/officina/prove-L08/chiave-ogni-rotta.test.js (70 casi, circa 2 s). In mutazioni.mjs va aggiunta una mutazione «eccezione parziale nel controllo».",
+      "causa_radice": "Le righe del 401 sono state scritte a mano per le prime rotte del contratto v1; montatore, regia e LUT sono arrivati dopo senza la loro riga.",
+      "prova": "cd /tmp/claude-0/s/708899524228/scratchpad/copie/L08/mut-chiave (copia con, dopo server.js:100: if (req.url.startsWith('/video/') || req.url.startsWith('/lut') || req.url.startsWith('/sceneggiatura')) return;) && node --test --test-concurrency=1 test/01-base.test.js test/09-telegram.test.js && node --test --test-name-pattern='chiave mancante' test/09-montatore.test.js && node --test prove-L08/chiave-ogni-rotta.test.js ; poi la stessa prova L08 sulla copia intatta copie/L08/officina",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Con la mutazione: prove del repo verdi 13 su 13 e 1 su 1. Prova L08: 70 su 70 verdi sul codice intatto; sulla copia mutata 18 rosse su 70 (POST /video/trascrivi, /video/reel, /video/storia, /sceneggiatura/leggi, POST /lut, GET /lut, tre chiavi ciascuna).",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "N01-104",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "dimensione": "codice",
+      "titolo": "Nessuna prova si accorge se i post escono senza scritte",
+      "severita": "minore",
+      "file": "officina/test/03-grafica.test.js:112-123 · officina/test/03-grafica.test.js:153 · officina/test/09-montatore.test.js:296-300 · officina/src/grafiche.js:224",
+      "descrizione": "Per le storie le prove contano i pixel del colore del testo. Per i post guardano solo che il file sia un JPEG da 1080×1350. Vale per tre prove: quella dei post (03-grafica:112-123), quella del marchio del Tropico (03:153) e il montatore dall'inizio alla fine. Quest'ultimo a 09-montatore:296 scrive «post 1080×1350 con le scritte», ma a 300 controlla solo le misure. Ho mutato grafiche.js:224 in «if (modello === 'pulita' || !storia)», cioè tutti i post senza scritte: le 3 prove restano verdi.",
+      "impatto": "Una modifica alla grafica fa uscire senza titolo né righe il post «Menu di Natale, dal 1 al 24 dicembre» del cliente. npm test resta verde. Se ne accorge Nicola nell'anteprima su Telegram o, se gli sfugge, il cliente.",
+      "fix": "Per i post la stessa verifica delle storie: pixel del colore del testo presenti nella fascia del testo e assenti nei margini. La prova è pronta in copie/L08/officina/prove-L08/post-ha-scritte.test.js (circa 3 s).",
+      "causa_radice": "La verifica dei pixel del testo è stata scritta per le aree sicure delle storie; ai post è stato aggiunto solo il controllo delle misure.",
+      "prova": "cd /tmp/claude-0/s/708899524228/scratchpad/copie/L08/mut-post (grafiche.js:224 mutata) && node --test --test-concurrency=1 --test-name-pattern='grafica/post|Tropico|montatore dall' test/03-grafica.test.js test/09-montatore.test.js && node --test prove-L08/post-ha-scritte.test.js ; e node --test prove-L08/post-ha-scritte.test.js nella copia intatta copie/L08/officina",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Copia mutata: prove del repo verdi 3 su 3; prova L08 rossa («fascia: 0 pixel gialli contro 0 del pulita»). Copia intatta: prova L08 verde, quindi il codice di oggi le scritte le mette.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "N01-105",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "dimensione": "codice",
+      "titolo": "La prova delle prove finisce sempre in rosso, perché una delle 39 mutazioni cerca una riga che non esiste più",
+      "severita": "minore",
+      "file": "officina/test/mutazioni.mjs:40 · officina/test/mutazioni.mjs:73-76 · officina/test/mutazioni.mjs:92 · officina/src/trascrizione.js:222",
+      "descrizione": "La mutazione 25 («tempi di whisper non stretti sul parlato») cerca la riga «if (!Array.isArray(zone)) return segmenti;». Oggi trascrizione.js:222 dice invece «if (!Array.isArray(zone)) return conParole ? segmenti : …». mutazioni.mjs:73-76 la registra come ERRORE e la conta fra le mutazioni sopravvissute. Così npm run mutazioni esce sempre con 1 anche con il codice sano, e quel ramo non è più controllato. Il continue a 76 salta anche la pulizia di 92. Resta la cartella .locale/mutazioni/mutazione-25/, con dentro un collegamento .locale che punta alla propria cartella madre: chi segue i collegamenti gira in tondo. Il resto del meccanismo funziona: lavora su copie e non tocca i sorgenti veri. Ho fatto girare le mutazioni 1, 2, 3, 4 e 33: tutte e 5 uccise, e tutte e 5 verdi con --controllo.",
+      "impatto": "Il LEGGIMI chiede di lanciare npm run mutazioni prima di un rilascio, e chi lo fa vede rosso con il codice sano. O perde mezz'ora a cercare un guasto che non c'è, o si abitua a ignorare il rosso e non vede la prossima mutazione sopravvissuta vera.",
+      "fix": "Aggiornare il pezzo della mutazione 25 alla riga di oggi. Prima di partire, controllare che tutti i 39 pezzi compaiano una volta sola e fermarsi subito con l'elenco: il controllo statico è in copie/L08/controlla-mutazioni.mjs e dura meno di 1 s. Spostare la cancellazione della copia in un finally.",
+      "causa_radice": "Ogni mutazione è una stringa copiata dal codice: quando il codice cambia nessuno la aggiorna, e niente controlla l'elenco finché non si lancia il giro lungo.",
+      "prova": "cd /tmp/claude-0/s/708899524228/scratchpad/copie/L08/officina && node test/mutazioni.mjs 25; echo exit=$?; ls -la .locale/mutazioni/mutazione-25",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«25. tempi di whisper non stretti sul parlato: ERRORE: il pezzo da mutare compare 0 volte» · «0 su 1 uccise.» · exit=1 · resta mutazione-25/ con .locale -> …/officina/.locale",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "N01-106",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "dimensione": "affidabilita",
+      "titolo": "Se il servizio muore di colpo durante una prova, le prove restano ferme per sempre invece di diventare rosse",
+      "severita": "minore",
+      "file": "officina/test/aiuti.js:55-65 · officina/package.json:13",
+      "descrizione": "ferma() chiude subito solo se figlio.exitCode !== null (aiuti.js:61). Un processo ucciso da un segnale ha exitCode null e signalCode pieno. Succede con SIGKILL, e con SIGABRT quando Node finisce la memoria sotto --max-old-space-size=512, proprio il limite che le prove di memoria spingono. In quel caso ferma() aspetta un «exit» che è già passato. Il comando di prova (package.json:13) non ha --test-timeout, e node --test di serie non ha un tempo massimo. Così l'after() non finisce mai e non dice quale prova si è fermata.",
+      "impatto": "Su una macchina più piccola il reel da 30 s fa finire la memoria al servizio. npm test non diventa rosso: resta fermo finché qualcuno lo uccide a mano.",
+      "fix": "In aiuti.js:61 «if (figlio.exitCode !== null || figlio.signalCode !== null) return fine();», e nel comando di prova --test-timeout (per esempio 600000).",
+      "causa_radice": "Il caso «servizio morto per un segnale» non è stato pensato: le prove fermano sempre il servizio da sé con SIGTERM.",
+      "prova": "cd /tmp/claude-0/s/708899524228/scratchpad/copie/L08/officina && OFFICINA_TMP=../tmp-mie node prove-L08/ferma-dopo-segnale.mjs; echo exit=$?   (avvia il servizio con avviaServer, lo uccide con SIGKILL, poi mette ferma() in gara con 5 s)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«ferma() APPESA dopo 5 s», exit=1",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "N01-107",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "dimensione": "codice",
+      "titolo": "Le prove si portano dietro le variabili della shell: con la chiave del bot impostata, una prova di Telegram diventa rossa",
+      "severita": "minore",
+      "file": "officina/test/aiuti.js:21-33 · officina/test/09-telegram.test.js:36 · officina/test/09-telegram.test.js:70-78",
+      "descrizione": "avviaServer parte da tutto process.env e sovrascrive solo 8 variabili. TELEGRAM_BOT_TOKEN, TELEGRAM_API_URL, FONT_CSS_URL, FFMPEG_BIN, WHISPER_MODELLO e i limiti MAX_* arrivano dalla shell di chi lancia le prove. Il servizio «senza token» di 09-telegram:36 eredita il token della shell e risponde 200 invece di 503. Il token della shell arriva solo al Telegram finto locale, non esce dalla macchina.",
+      "impatto": "Sul server dove gira l'officina TELEGRAM_BOT_TOKEN è impostato, quindi lì npm test dà un rosso falso. In più tutte le altre prove girano con il token vero e l'indirizzo vero di Telegram nella configurazione. Oggi nessuna prova li usa, ma basta una prova nuova che chiami /telegram/argomento senza il finto.",
+      "fix": "In avviaServer un ambiente pulito al posto di ...process.env: PATH, HOME, LANG, i valori di prova e envExtra. Di serie TELEGRAM_BOT_TOKEN vuoto.",
+      "causa_radice": "Comodità: ereditare l'ambiente fa trovare ffmpeg e node senza pensarci.",
+      "prova": "cd /tmp/claude-0/s/708899524228/scratchpad/copie/L08/officina && OFFICINA_TMP=../tmp-mie TELEGRAM_BOT_TOKEN='999:token-della-shell' node --test test/09-telegram.test.js",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "not ok 3 - senza la chiave del bot la porta dice che è spenta (expected 503, actual 200) · 4 su 5 verdi",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "N01-108",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "dimensione": "codice",
+      "titolo": "Nessuna prova protegge la pulizia dei testi dei sottotitoli e dei cartelli nei montaggi della regia",
+      "severita": "minore",
+      "file": "officina/src/regia-render.js:218 · officina/test/10-regia.test.js:281-291 · officina/test/08-unita.test.js:54-61",
+      "descrizione": "assTesto (regia-render.js:218) toglie graffe e barre rovesciate dai testi che finiscono nel file dei sottotitoli della regia: nomi, ruoli, scritte di Claude, parole di whisper. Le prove controllano solo la pulizia gemella dei sottotitoli semplici (08-unita:54-61). Ho spento la pulizia con assTesto = (s) => String(s): le 12 prove su testi ASS, regia e sceneggiatura restano verdi.",
+      "impatto": "Una scritta «Pizza {margherita}», o una graffa sentita da whisper, diventa un comando di formato nel reel del cliente: il testo sparisce o cambia grandezza, e nessuna prova lo segnala.",
+      "fix": "Una riga in 10-regia: un cartello con graffe e barra rovesciata nel nome, e la verifica che nel file ASS non ci siano comandi messi da altri.",
+      "causa_radice": "La pulizia è stata scritta due volte (srt.js e regia-render.js) e provata una sola.",
+      "prova": "cd /tmp/claude-0/s/708899524228/scratchpad/copie/L08/mut-ass (regia-render.js:218 sostituita con const assTesto = (s) => String(s);) && node --test --test-name-pattern='ASS|sceneggiatura|controllaRegia' test/10-regia.test.js test/08-unita.test.js",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "# tests 12 · # pass 12 · # fail 0 con la pulizia spenta",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "N01-109",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "dimensione": "codice",
+      "titolo": "Due prove dei filtri video funzionano solo dentro il giro completo e solo lanciate dalla cartella dell'officina",
+      "severita": "minore",
+      "file": "officina/test/11-moodboard.test.js:325-334 · officina/test/11-moodboard.test.js:515-538",
+      "descrizione": "La prova a 515 legge il registro delle chiamate a FFmpeg, che si riempie con le prove precedenti dello stesso file. Lanciata da sola, come fa mutazioni.mjs con --test-name-pattern, è rossa. La prova a 325 usa path.resolve('src') alla riga 327, e quel percorso dipende dalla cartella da cui si lancia: dalla radice del repo dà ENOENT.",
+      "impatto": "Chi rilancia da sola la prova rossa per capirla vede un errore diverso. Una mutazione futura che usasse quel filtro risulterebbe «uccisa» per sbaglio.",
+      "fix": "path.join(RADICE, 'src') a 327. Per 515, un before() che fa da sé un montaggio, oppure registro e verifica nella stessa prova.",
+      "causa_radice": "La prova del registro è stata messa in coda al file per riusare i montaggi già fatti.",
+      "prova": "cd /tmp/claude-0/s/708899524228/scratchpad/copie/L08/officina && node --test --test-name-pattern='che il server ha chiesto' test/11-moodboard.test.js ; cd .. && node --test --test-name-pattern='ogni filtro scritto nel codice' officina/test/11-moodboard.test.js",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«il registro è troppo povero: 6 chiamate, 36 filtri» · «ENOENT: no such file or directory, scandir '/tmp/claude-0/s/708899524228/scratchpad/copie/L08/src'»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "N01-110",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "dimensione": "codice",
+      "titolo": "Il manuale dell'officina promette 97 prove in circa 8 minuti: sono 143, e rimanda a un registro degli esiti che non esiste",
+      "severita": "minore",
+      "file": "officina/LEGGIMI.md:536 · officina/LEGGIMI.md:541",
+      "descrizione": "LEGGIMI:536 dice «97 prove (12 del montatore, 18 della regia), circa 8 minuti». Il giro vero ne conta 143: 137 verdi e 6 saltate. La regia ne ha 24, e 11-moodboard (16) e 12-montaggio-pro (18) non sono nominati. Qui, su una macchina condivisa con altri giri, ci sono voluti circa 26 minuti. LEGGIMI:541 rimanda a ../CHANGELOG-officina.md per l'esito dell'ultimo giro, ma nel repo quel file non c'è.",
+      "impatto": "Chi lancia npm test per la prima volta lo crede bloccato dopo 8 minuti e lo interrompe; chi cerca l'esito dell'ultimo giro non lo trova.",
+      "fix": "Togliere i numeri fissi dal LEGGIMI, o farli stampare dal giro. Aggiungere il CHANGELOG o togliere il rimando.",
+      "causa_radice": "Numeri scritti a mano il 15/11 e mai aggiornati dopo i lavori sulla regia e sul moodboard.",
+      "prova": "cd /tmp/claude-0/s/708899524228/scratchpad/copie/L08/officina && npm test (fermato alla prova 109, ripreso con node --test sulle prove rimaste: 10-regia «regia vera in stile», 11-moodboard, 12-montaggio-pro); ls ../../../n8n/CHANGELOG-officina.md",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "108 + 1 + 34 = 143 prove: 137 verdi, 6 saltate dichiarate, 0 rosse. Circa 16 minuti fino alla prova 108, più 9 minuti e mezzo per le ultime 35. CHANGELOG-officina.md: assente al commit 827a9b6.",
       "perche_umano": null,
       "verificato": false,
       "verificato_da": null,
@@ -2622,22 +3194,236 @@
       "ordine": 8
     },
     {
-      "id": "N01-092",
-      "trovato_da": "L06",
+      "id": "N01-098",
+      "trovato_da": "L07",
       "repo": "N8N",
-      "lente": "dipendenze",
-      "titolo": "Una dipendenza delle grafiche porta un avviso di sicurezza, anche se non raggiungibile, e il lockfile ha pacchetti orfani",
-      "file": "officina/package.json:17-23 · officina/package-lock.json",
+      "lente": "prove",
+      "titolo": "Manca una prova che rifiuti i file caricati con un tipo fuori dall'elenco dei formati ammessi",
+      "file": "officina/src/upload.js:14-17 · officina/test/",
       "righe_oggi": 0,
-      "righe_dopo_stima": 0,
-      "come": "npm audit segnala 2 avvisi moderati: fflate 0.7.3 (GHSA-px8p-9vwx-vf98) arriva con satori 0.63.2. satori usa solo inflateSync, non unzipSync, quindi oggi non è sfruttabile. Portare satori a 0.64.3 per azzerare l'avviso, dopo le prove delle grafiche. Rigenerare il lockfile: npm ls segnala come estranei @emnapi/runtime, @img/sharp-wasm32 e tslib.",
+      "righe_dopo_stima": 25,
+      "come": "Una prova in test/ che carica una clip con un'estensione fuori elenco su /video/trascrivi e sulla rotta del materiale, e si aspetta 415. Va insieme alla correzione di una falla riservata di questa sessione, ed è la prova che la tiene chiusa.",
       "guadagno": [
         "sicurezza",
-        "peso"
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "npm test sulla copia: la prova nuova è rossa sul codice di oggi e verde dopo l'elenco chiuso delle estensioni",
+      "ordine": 1
+    },
+    {
+      "id": "N01-099",
+      "trovato_da": "L07",
+      "repo": "N8N",
+      "lente": "duplicati",
+      "titolo": "Le stesse piccole funzioni di arrotondamento, testo e sottotitoli sono copiate in tanti file, con due regole diverse per i sottotitoli",
+      "file": "officina/src/piano.js:22-25 · officina/src/regia.js:41-43 · officina/src/rallenty.js:18-25 · officina/src/riferimento.js:17 · officina/src/ritocco-clip.js:22 · officina/src/trascrizione.js:40 · officina/src/video.js:19-32 · officina/src/regia-render.js:104 · officina/src/regia-render.js:204-218 · officina/src/srt.js:147-167 · officina/src/immagini.js:155 · officina/src/catalogo.js:12-13",
+      "righe_oggi": 66,
+      "righe_dopo_stima": 38,
+      "come": "Un src/comune.js con r2, r3, f3, virgola, testo, xml, fpsDa, coloreAss, tempoAss e UNA funzione di pulizia del testo ASS. Oggi srt.js trasforma \\ in ⧵ e { in \\{, mentre regia-render.js trasforma \\ in ／ e toglie le graffe. Il coloreAss di srt.js non controlla l'esadecimale, quello di regia-render.js sì. Ci sono r2 ×4, r3 ×4, virgola ×4, fpsDa ×2, xml ×2 (più battiti.js e analisi.js, fuori lotto).",
+      "guadagno": [
+        "leggibilità",
+        "sicurezza",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "npm test (143 prove, oggi 137 verdi e 6 saltate) e npm run mutazioni sulla copia",
+      "ordine": 2
+    },
+    {
+      "id": "N01-100",
+      "trovato_da": "L07",
+      "repo": "N8N",
+      "lente": "dipendenze",
+      "titolo": "Le versioni delle immagini Docker, di whisper e di satori non sono bloccate, e npm audit segnala satori",
+      "file": "officina/Dockerfile:6 · officina/Dockerfile:18 · officina/Dockerfile:34 · officina/Dockerfile:39 · officina/package.json:19-25",
+      "righe_oggi": 5,
+      "righe_dopo_stima": 7,
+      "come": "Tre passi. Uno: FROM debian:bookworm-slim e node:22-bookworm-slim con @sha256. Due: whisper.cpp scaricato per commit (git fetch --depth 1 origin f049fff95a…, che oggi sta solo nel commento) invece che per tag. Tre: satori ^0.64.3. npm audit --omit=dev dà 2 avvisi moderati: fflate 0.7.3 tramite satori 0.63.2, GHSA-px8p-9vwx-vf98 su unzipSync. Non è raggiungibile, perché satori usa solo inflateSync. npm dice che l'aggiornamento è «breaking»: va provato con la suite. In più npm ls segnala tre pacchetti estranei nel lockfile (@emnapi/runtime, @img/sharp-wasm32, tslib): rigenerarlo.",
+      "guadagno": [
+        "sicurezza",
+        "affidabilità"
       ],
       "rischio": "medio",
-      "prova_che_regge": "npm audit --omit=dev a 0, poi npm test nell'officina (le prove delle grafiche contano i pixel nelle aree vietate)",
-      "ordine": 9
+      "prova_che_regge": "docker build ripetuto dà la stessa immagine; npm audit --omit=dev pulito; npm test verde dopo l'aggiornamento di satori",
+      "ordine": 3
+    },
+    {
+      "id": "N01-101",
+      "trovato_da": "L07",
+      "repo": "N8N",
+      "lente": "lunghezza",
+      "titolo": "Il file del server fa troppe cose insieme e ha gli import sparsi",
+      "file": "officina/src/server.js:1-458",
+      "righe_oggi": 458,
+      "righe_dopo_stima": 160,
+      "come": "Lasciare in server.js avvio, chiave, coda, rotta() e pulizia. Spostare le rotte in rotte/foto-video.js, rotte/progetto.js, rotte/regia.js e rotte/lut-telegram.js. Riunire gli import: l'import da telegram.js sta alla riga 43, dopo una funzione, e errori.js è importato due volte (righe 10 e 20).",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "npm test (le prove avviano il server vero come processo separato)",
+      "ordine": 4
+    },
+    {
+      "id": "N01-102",
+      "trovato_da": "L07",
+      "repo": "N8N",
+      "lente": "altro",
+      "titolo": "A ogni avvio l'officina ricambia il proprietario di tutto il volume dati",
+      "file": "officina/avvio.sh:6-10",
+      "righe_oggi": 1,
+      "righe_dopo_stima": 1,
+      "come": "Oggi «chown -R node:node $DATI» attraversa a ogni pubblicazione tutti i progetti, fino a 14 giorni di girato e miniature. Basta cambiare solo i file che non sono già di node: «find \"$DATI\" ! -user node -exec chown node:node {} +».",
+      "guadagno": [
+        "prestazioni",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "avvio del container con un volume già di node: nessun file toccato (find senza risultati), servizio sano entro lo start-period di 30 s",
+      "ordine": 5
+    },
+    {
+      "id": "N01-111",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "lente": "duplicati",
+      "titolo": "Gli stessi aiuti delle prove sono ricopiati in quattro file",
+      "file": "officina/test/06-trascrivi.test.js:15-19 · officina/test/09-montatore.test.js:16-26 · officina/test/10-regia.test.js:519-523 · officina/test/10-regia.test.js:531 · officina/test/11-moodboard.test.js:21 · officina/test/11-moodboard.test.js:220-226 · officina/test/12-montaggio-pro.test.js:13-18 · officina/test/12-montaggio-pro.test.js:27-28",
+      "righe_oggi": 37,
+      "righe_dopo_stima": 18,
+      "come": "Vanno una volta sola in aiuti.js e si importano: modelloFinto (3 copie uguali), l'intestazione con la chiave (4 copie), progettoNuovo, carica e clip (2 copie ciascuno) e il json() del montatore.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Ho letto le copie: sono uguali riga per riga. Il giro completo di oggi dà 137 verdi e 6 saltate, e dopo lo spostamento deve dare lo stesso.",
+      "ordine": 4
+    },
+    {
+      "id": "N01-112",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "lente": "prove",
+      "titolo": "Le prove non girano mai da sole: nessun controllo automatico a ogni modifica",
+      "file": "officina/package.json:13",
+      "righe_oggi": 0,
+      "righe_dopo_stima": 25,
+      "come": "Il repo non ha .github/workflows: le 143 prove girano solo se qualcuno le lancia a mano. Serve un workflow che, a ogni richiesta di modifica, installa ffmpeg e lancia le prove veloci (unità e rotte leggere, pochi minuti), più il giro completo una volta al giorno.",
+      "guadagno": [
+        "affidabilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Il giro completo di oggi, con ffmpeg 6.1 di Ubuntu e senza rete vera, dà 137 verdi, 6 saltate dichiarate e 0 rosse: il workflow partirebbe verde.",
+      "ordine": 2
+    },
+    {
+      "id": "N01-113",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "lente": "prove",
+      "titolo": "Mancano due prove che il codice già passa: nomi e testi ostili, e un whisper che si blocca davvero",
+      "file": "officina/test/09-montatore.test.js:333-353 · officina/test/01-base.test.js:110-116",
+      "righe_oggi": 0,
+      "righe_dopo_stima": 60,
+      "come": "La prova «whisper che si pianta» usa un whisper che esce subito con 139: è un crash, non un blocco. Va aggiunta una prova con un whisper che non esce mai e TIMEOUT_PROCESSO_MIN=0.1 (pronta: prove-L08/whisper-appeso.test.js, 9 s), e quella esistente va rinominata «whisper che si rompe». Va aggiunta anche una prova da capo a fondo con nomi e testi ostili (pronta: prove-L08/nomi-testi-ostili.test.js, 17 s). Carica un file di nome «../../l08-evaso'x:y.mp4», manda intro, outro e sottotitoli con apici, due punti, graffe e «[0:v];», e materiale e LUT con nomi «../».",
+      "guadagno": [
+        "sicurezza",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Entrambe verdi sul codice di oggi. nomi-testi-ostili: 2 su 2, niente esce dalla cartella dati e FFmpeg non si rompe. whisper-appeso: 1 su 1, la clip entra con l'avviso trascrizione_fallita in 8,8 s e la coda torna a 0.",
+      "ordine": 5
+    },
+    {
+      "id": "N01-114",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "lente": "prove",
+      "titolo": "La prova delle prove va resa più robusta e allargata ai buchi trovati",
+      "file": "officina/test/mutazioni.mjs:14-56 · officina/test/mutazioni.mjs:60-93",
+      "righe_oggi": 98,
+      "righe_dopo_stima": 110,
+      "come": "Quattro cambi: un controllo preliminare di tutti i pezzi prima del giro lungo; la cancellazione della copia in un finally; un tempo scaduto contato come «non deciso» invece che «sopravvissuta». E tre mutazioni nuove: eccezione parziale nel controllo della chiave, post senza scritte, pulizia dei testi della regia spenta.",
+      "guadagno": [
+        "prove",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Le tre mutazioni nuove le ho già provate a mano e oggi sopravvivono: 13+1 verdi, 3 su 3 verdi, 12 su 12 verdi. Quindi entrano rosse finché non arrivano le prove dei difetti L08-a, L08-b e L08-f.",
+      "ordine": 3
+    },
+    {
+      "id": "N01-115",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "lente": "prove",
+      "titolo": "Attese fisse al posto di attese su una condizione",
+      "file": "officina/test/09-montatore.test.js:374 · officina/test/09-montatore.test.js:407 · officina/test/07-coda-pulizia.test.js:102-104",
+      "righe_oggi": 4,
+      "righe_dopo_stima": 8,
+      "come": "09-montatore:374 aspetta 400 ms e spera che il montaggio sia partito prima di chiudere il progetto. Se la macchina è carica, il progetto si chiude prima e la prova fallisce per caso: meglio aspettare finché /salute non segna il lavoro in coda. La riga 407 aspetta 4,5 s fissi: meglio un ciclo che controlla se la cartella esiste ancora, con un tetto di tempo, come fa già 07-coda:163-164.",
+      "guadagno": [
+        "affidabilità",
+        "prestazioni"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Oggi sono verdi anche con la macchina carica (carico medio 6-7): il cambio toglie solo la dipendenza dai tempi.",
+      "ordine": 6
+    },
+    {
+      "id": "N01-116",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "lente": "prove",
+      "titolo": "Dividere le prove veloci da quelle che montano video veri, e dare un tempo massimo al giro",
+      "file": "officina/package.json:13",
+      "righe_oggi": 1,
+      "righe_dopo_stima": 3,
+      "come": "Otto prove da sole fanno quasi 12 minuti: stabilizzazione e colori 136 s, regia vera 135 s, taglio a tempo e LUT 115 s, storia 75 s 88 s, coperture cortissime 78 s, montatore completo 65 s, LUT vera 52 s, reel 30 s 50 s. Proposta: npm run test:veloci (unità e rotte leggere) a ogni modifica, npm test completo prima del rilascio, e --test-timeout su entrambi.",
+      "guadagno": [
+        "prestazioni",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Durate misurate qui nel giro completo (log L08-test-run1.txt e run2.txt); la somma delle durate delle prove 1-108 è 587 s.",
+      "ordine": 1
+    },
+    {
+      "id": "N01-117",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "lente": "altro",
+      "titolo": "La cartella temporanea delle prove cresce fino a 1,4 GB e non si svuota mai",
+      "file": "officina/test/aiuti.js:11-18 · officina/test/05-video.test.js:18-22 · officina/test/12-montaggio-pro.test.js:407-409",
+      "righe_oggi": 8,
+      "righe_dopo_stima": 14,
+      "come": "Dopo un giro test/.tmp pesa 1,4 GB. 490 MB sono il materiale in cache, ed è voluto. Il resto sono video, fotogrammi e cartelle dati lasciati dalle prove: salva(), fg-*.png, c26-dati-*, autoprova-*. Ogni prova dovrebbe scrivere le sue uscite in una cartellaNuova() e cancellarla nell'after, così resta solo materiale/.",
+      "guadagno": [
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Misura con du -sh test/.tmp: 798 MB a metà giro, 1,4 GB alla fine, di cui materiale/ 490 MB.",
+      "ordine": 7
+    },
+    {
+      "id": "N01-118",
+      "trovato_da": "L08",
+      "repo": "N8N",
+      "lente": "altro",
+      "titolo": "Ordine dei file di prova: import sparsi a metà file e due file con lo stesso numero",
+      "file": "officina/test/12-montaggio-pro.test.js:83-84 · officina/test/12-montaggio-pro.test.js:174-175 · officina/test/12-montaggio-pro.test.js:261 · officina/test/12-montaggio-pro.test.js:349-359 · officina/test/09-telegram.test.js:1",
+      "righe_oggi": 9,
+      "righe_dopo_stima": 6,
+      "come": "12-montaggio-pro ha 9 import sparsi fra la riga 83 e la 359. In più, dentro una prova, importa child_process al volo, anche se lo stesso modulo è già importato a 359. Vanno tutti in testa al file. 09-montatore e 09-telegram hanno lo stesso numero: rinominare 09-telegram in 13-telegram.",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Gli import dei moduli ES valgono per tutto il file ovunque siano scritti: spostarli non cambia il comportamento; il giro di 12-montaggio-pro oggi è 18 su 18 verdi.",
+      "ordine": 8
     }
   ],
   "scartati": [
@@ -2668,6 +3454,10 @@
     {
       "id": "N01-084",
       "perche": "doppione di N01-062: lo stesso comando di prova che non parte con Node 22, in un altro file; il file è aggiunto lì"
+    },
+    {
+      "id": "N01-092",
+      "perche": "doppione in parte di N01-100: l'avviso di npm audit su satori è lo stesso; i tre pacchetti estranei del lockfile sono aggiunti lì"
     }
   ],
   "regressioni": [],
