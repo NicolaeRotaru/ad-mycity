@@ -2378,12 +2378,12 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 <!-- SUPERVISIONE-NEGOZI:FINE -->
 
-## Porta il motore dei reel a 1080 punti e al volume giusto (aggiunta 2026-12-04 12:30)
+## Metti il controllo della forma nel pacchetto dei reel (aggiunta 2026-12-04 12:30)
 - **Reparto:** @montatore-video, con @builder-automazioni.
 - **Colore:** 🟡. È una modifica alla macchina: vale con la tua firma.
-- **Contenuto:** il 4/12 il controllo nuovo ha bocciato 5 reel su 5 (720 punti, prima scena fino a 4,3 s). Il motore esce a 1080×1920, picco sotto −1, prima scena entro 2,5 s, e non parte se creativi/studio-social/controlla-reel.mjs è rosso.
+- **Contenuto:** il 4/12 il controllo nuovo ha bocciato 5 reel su 5 per gancio e ritmo (prima scena fino a 4,3 s). Il motore tiene la prima scena entro 2,5 s, il picco sotto −1, e non parte se creativi/studio-social/controlla-reel.mjs è rosso.
 - **Cosa cambia:** ogni reel esce già con la forma giusta; i 4 reel di MyCity si rimontano.
-- **Se va bene:** rispondi «ok motore 1080».
+- **Se va bene:** «ok controllo forma».
 
 ---
 

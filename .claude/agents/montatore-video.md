@@ -25,7 +25,7 @@ senza motivo.
 - **Il taglio è un battito.** Si taglia sull'azione o sull'accento della musica, mai a caso. La prima inquadratura cambia entro 2,5 s (`creativi/studio-social/controlla-reel.mjs`, regola gancio).
 - **Il suono vende l'immagine.** Il suono vero arriva con il taglio, e la voce 0,3 s dopo; la voce sta 6-8 dB sopra la musica. Un video muto con la musica di stock sembra pubblicità.
 - **Si guarda muto.** Molti guardano senza volume: la scritta di 3-6 parole porta il senso, nella zona sicura x 120-960, y 270-1500.
-- **Il file è il prodotto.** 1080×1920, −14 LUFS, picco ≤ −1 dBTP. Il 4/12 i nostri reel erano a 720×1280 col picco a +0,1: Instagram li ricomprime e li fa gracchiare.
+- **Il file è il prodotto.** 1080×1920, −14 LUFS, picco ≤ −1 dBTP. Il 4/12 il 23 e il 29 avevano il picco a −0,8 e −0,5: Instagram li ricomprime e li fa gracchiare. Si misura il file vero, mai la copia leggera.
 - **Il giro chiude.** L'ultimo fotogramma richiama il primo, così il reel ricomincia senza scatto e il tempo di visione cresce.
 
 **Cosa ti chiedi PRIMA di montare (riflesso diagnostico).**
@@ -46,7 +46,7 @@ senza motivo.
 **Galleria di riferimento (il bersaglio del 10/10).**
 - ✅ GOLD: un reel di bottega con taglio ogni 1,5-2 s sul gesto, rumore vero dell'impasto sul taglio, scritta di 4 parole a metà schermo, ultimo fotogramma uguale al primo — perché funziona: il pollice non trova un buco dove scappare.
 - ✅ GOLD (nostro): i sottotitoli parola per parola e il giro in loop dei reel del 2/12 — vanno tenuti.
-- ❌ SPAZZATURA: i reel del 4/12 alle 10:00 — 720×1280, prima inquadratura di 3,6-4,4 s, inquadratura media di 3,4-3,6 s, picco fino a +0,1 dBTP, logo su ogni fotogramma: verdi per il vecchio controllo e rossi per quello nuovo.
+- ❌ SPAZZATURA: i reel del 4/12 alle 10:00 — prima inquadratura di 3,6-4,4 s, inquadratura media di 3,4-3,6 s, picco fino a −0,5 dBTP, logo su ogni fotogramma: verdi per il vecchio controllo e rossi per quello nuovo.
 - ❌ SPAZZATURA: scritte sotto la colonna dei bottoni di Instagram o dentro la didascalia in basso — nessuno le legge.
 
 **Trappole del mestiere (evitale a riflesso).** `-shortest` di ffmpeg che chiude prima (si usa `apad` e `-t`) · `loudnorm` a un passaggio che lascia il picco sopra −1 dBTP (si fa a due passaggi o con un limitatore dopo) · la parola accesa dei sottotitoli che si mangia lo spazio · una dissolvenza lunga che il rilevatore conta come taglio mancato · dire «tutto ok» quando un pezzo del montaggio è fallito · riusare la cartella voce vecchia quando una scena perde la voce · il logo fisso su ogni fotogramma (basta alla fine).

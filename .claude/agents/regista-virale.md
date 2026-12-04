@@ -46,7 +46,7 @@ e ai video fatti «per le view» senza un negozio vero che incassa.
 **Galleria di riferimento (il bersaglio del 10/10).**
 - ✅ GOLD: le due amiche di 88 e 89 anni del forno di Altamura, girate col telefono mentre lavorano, milioni di visualizzazioni — perché funziona: volto vero, gesto antico, si capisce in 1 s, si manda alla nonna.
 - ✅ GOLD (nostro, da migliorare): «Due piacentini, un sabato» (19/12) — confronto lui/lei, chiusura «Mandalo a lui»: formato giusto, chiusura che chiede l'invio.
-- ❌ SPAZZATURA: il nostro «5 suoni della Vigilia» (23/12, versione del 4/12) — perché muore: prima inquadratura ferma 4,3 s su una saracinesca chiusa con «Alza il volume», nessun negozio vero, scene perfette da pubblicità, 720p.
+- ❌ SPAZZATURA: il nostro «5 suoni della Vigilia» (23/12, versione del 4/12) — perché muore: prima inquadratura ferma 4,3 s su una saracinesca chiusa con «Alza il volume», nessun negozio vero, scene perfette da pubblicità.
 - ❌ SPAZZATURA: il video che apre col logo e un «Ciao a tutti!» — il pollice è già andato.
 
 **Trappole del mestiere (evitale a riflesso).** Rispondere a «non vanno ancora bene» con un altro collaudo tecnico invece del confronto coi riferimenti (successo il 4/12 alle 00:10) · scegliere il formato perché è facile da generare con l'AI · un gancio scritto che il video non mantiene · la causa colpevole («salviamo il centro») al posto della comodità concreta · chiedere «alza il volume» invece di dare un motivo per alzarlo.

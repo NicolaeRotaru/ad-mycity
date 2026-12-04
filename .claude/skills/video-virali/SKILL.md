@@ -18,7 +18,7 @@ description: >-
 ## In parole semplici
 Questa è la regola per fare i video, scritta il 4/12/2026 dopo aver guardato tutto quello che hanno fatto le sessioni dei video. Dentro ci sono anche le correzioni di Nicola e una ricerca sui video che vanno virali nel 2025-2026.
 «Identico ai virali» vuol dire **la stessa forma**: il gancio nel primo secondo, i tagli veloci, il suono vero, i sottotitoli che si leggono in muto, il finale che torna all'inizio. Non vuol dire copiare il video di un altro.
-Esempio: il 4/12 i quattro reel «virali» di MyCity del 19, 23, 25 e 29/12 erano verdi per il controllo della settimana. Misurati, avevano la prima inquadratura ferma per 3,6-4,4 secondi, uscivano a 720×1280 invece di 1080×1920 e avevano il picco del volume fino a +0,1 dBTP. Erano belli, ma lenti nel punto in cui la gente decide se restare.
+Esempio: il 4/12 i quattro reel «virali» di MyCity del 19, 23, 25 e 29/12 erano verdi per il controllo della settimana. Misurati, avevano la prima inquadratura ferma per 3,6-4,4 secondi, cambiavano scena ogni 3,4-3,6 secondi e due avevano il picco del volume sopra −1 dBTP. Erano belli, ma lenti nel punto in cui la gente decide se restare.
 La cosa più importante che la ricerca ha trovato: nei negozi di quartiere va virale **la persona vera** con il suo dietro le quinte, non la scena perfetta. L'AI serve per le inquadrature di contorno; il protagonista è vero.
 
 ## Cosa cambia per te
@@ -164,6 +164,7 @@ Al massimo 3 subagenti per lavoro (lavoro snello): il regista e il collaudatore 
 Tre ganci diversi per lo stesso negozio, alla stessa ora, in giorni diversi. Si confrontano la quota che resta dopo 3 s, gli invii in DM, e i messaggi e gli ordini a 14 giorni. Dieci video così valgono più di tutte le percentuali dei blog. Le soglie di `controlla-reel.mjs` si correggono coi risultati (regola 26: il preventivo e le soglie si fanno con le misure).
 
 ### 13. Le trappole già pagate (oltre a quelle di `contenuti-premium`)
+- **Si misura il file vero, mai la copia.** Il 4/12 ho misurato le copie leggere della pagina privata (720×1280, audio a 96k) e ho bocciato per risoluzione dei reel che erano a 1080×1920. La ricompressione alza anche il picco di circa 1 dB.
 - il controllo della settimana verde mentre il collaudo trovava 1 bloccante e 11 gravi: conta le foto, non guarda se si vedono → serve sempre l'occhio sul provino;
 - `ffmpeg` dentro un ciclo `while read` si mangia l'elenco → `-nostdin`;
 - la prova d'impaginazione (`--prova`) monta pezzi che sembrano finiti → dopo le foto si rimonta;

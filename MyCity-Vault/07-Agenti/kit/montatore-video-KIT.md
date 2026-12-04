@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: montatore-video
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti) · motore studio-social · Montatore n8n · misure del 4/12/2026
-stato: v1 2026-12-04 12:30 · il motore produce ancora 720×1280 col picco sopra −1 dBTP: il passaggio a 1080 aspetta la firma
+stato: v1 2026-12-04 12:30 · il motore esce già a 1080×1920; gancio entro 2,5 s, picco sotto −1 e controllo nel pacchetto aspettano la firma
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[SQUADRA-VIDEO]] · skill `video-virali` · skill `contenuti-premium`
 ---
 
@@ -19,12 +19,12 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[SQUADRA-VIDEO]] · 
 ## A. Le misure del file (le controlla il programma)
 | Misura | Soglia | Perché |
 |---|---|---|
-| Risoluzione | 1080×1920, 9:16 | sotto, la piattaforma ricomprime e sgrana; il 4/12 i nostri reel erano 720×1280 |
+| Risoluzione | 1080×1920, 9:16 | sotto, la piattaforma ricomprime e sgrana; i reel veri del 4/12 erano a norma |
 | Durata | 9-30 s (`--min-durata`, `--max-durata`) | sotto non c'è storia, sopra il giro non chiude |
 | Prima inquadratura | ≤ 2,5 s | il gancio è dichiarato nei primi 3 s; il 4/12 la nostra durava 3,6-4,4 s |
 | Inquadratura mediana | ≤ 3,0 s (ipotesi) | nessuno studio serio: la si corregge coi numeri |
 | Audio subito | niente muto oltre 0,5 s in apertura | chi tiene il volume deve sentire qualcosa subito |
-| Volume | −14 LUFS ±1,5, picco vero ≤ −1 dBTP | il picco oltre −1 gracchia dopo la ricompressione; il 4/12 arrivava a +0,1 |
+| Volume | −14 LUFS ±1,5, picco vero ≤ −1 dBTP | il picco oltre −1 gracchia dopo la ricompressione; il 4/12 il 23 e il 29 erano a −0,8 e −0,5 |
 | Nero iniziale | niente nero oltre 0,2 s | un fotogramma nero è una copertina vuota |
 | Giro | avviso se il primo e l'ultimo fotogramma non si somigliano | il reel che ricomincia senza scatto allunga la visione |
 
@@ -102,7 +102,7 @@ per un reel che deve girare serve una variante, e cambiarla è una modifica alla
 - **I sottotitoli parola per parola del 2/12.** → oro perché portano il senso anche a chi guarda muto, e la parola accesa guida l'occhio senza fermarlo.
 
 ## ❌ SPAZZATURA
-- **I reel del 4/12 alle 10:00.** 720×1280, prima inquadratura 3,6-4,4 s, inquadratura media 3,4-3,6 s, picco fino a +0,1 dBTP, logo su ogni fotogramma. → spazzatura perché erano verdi per il vecchio controllo ma lenti all'occhio, sgranati dopo la ricompressione e marchiati come una pubblicità.
+- **I reel del 4/12 alle 10:00.** Prima inquadratura 3,6-4,4 s, inquadratura media 3,4-3,6 s, picco fino a −0,5 dBTP, logo su ogni fotogramma. → spazzatura perché erano verdi per il vecchio controllo ma lenti all'occhio, sgranati dopo la ricompressione e marchiati come una pubblicità.
 - **La scritta sotto i bottoni.** Testo a y 1700 su 1920. → spazzatura perché la coprono la didascalia e la colonna dei «mi piace»: nessuno la legge.
 - **«Tutto ok» con un pezzo fallito.** Il montaggio che lo dice anche quando una scena ha perso la voce. → spazzatura perché il difetto arriva fino a Nicola, che è l'ultimo a doverlo trovare.
 
