@@ -1,20 +1,761 @@
 {
   "sessione": "S10",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 12:45",
+  "aggiornato": "2026-12-04 13:03",
   "finita": false,
   "lotti": [],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "app/admin/prodotti-da-inserire/page.tsx",
+      "components/admin/PartitaIvaDalloStaff.tsx",
+      "app/admin/products/new/page.tsx",
+      "app/api/admin/prodotti-da-inserire/route.ts",
+      "lib/auth/uscita.ts",
+      "app/preventivo/[codice]/page.tsx",
+      "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+      "app/preventivo/[codice]/(demo)/abbonamento/page.tsx",
+      "components/agenti/Resoconto.tsx",
+      "components/agenti/tocca-a-sdg.module.css",
+      "components/agenti/aggiungi.module.css",
+      "lib/agenzia/scelte-del-venditore.ts",
+      "lib/agenzia/introduzione-del-link.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/sell/page.tsx",
+        "righe": "1-270"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "83-345"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "402-430"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "680-712"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "1419-1540"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "1709-1716"
+      },
+      {
+        "file": "app/admin/preventivi/page.tsx",
+        "righe": "1-130"
+      },
+      {
+        "file": "components/admin/AdminSidebar.tsx",
+        "righe": "25-140"
+      },
+      {
+        "file": "lib/agenzia/prodotti-da-inserire.ts",
+        "righe": "1-86"
+      },
+      {
+        "file": "app/api/admin/users/[id]/partita-iva/route.ts",
+        "righe": "30-80"
+      },
+      {
+        "file": "app/api/admin/users/[id]/kyc/route.ts",
+        "righe": "30-62"
+      },
+      {
+        "file": "app/api/admin/preventivi-col-link/route.ts",
+        "righe": "58-77"
+      },
+      {
+        "file": "lib/agenzia/abbonamento-contanti.ts",
+        "righe": "182-199"
+      },
+      {
+        "file": "app/api/admin/products/route.ts",
+        "righe": "205-300"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "260-300"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "549-550"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "1640-1700"
+      },
+      {
+        "file": "lib/admin/regole-approvazione.ts",
+        "righe": "115-150"
+      },
+      {
+        "file": "lib/errors.ts",
+        "righe": "236-420"
+      },
+      {
+        "file": "lib/errors.ts",
+        "righe": "458-471"
+      },
+      {
+        "file": "tailwind.config.ts",
+        "righe": "44-160"
+      },
+      {
+        "file": "app/admin/layout.tsx",
+        "righe": "1-68"
+      },
+      {
+        "file": "components/agenti/AggiungiAttivita.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "components/agenti/AggiungiAttivita.tsx",
+        "righe": "170-297"
+      },
+      {
+        "file": "app/agente/clienti/page.tsx",
+        "righe": "1-40"
+      },
+      {
+        "file": "app/agente/clienti/page.tsx",
+        "righe": "56-275"
+      },
+      {
+        "file": "app/agente/tocca-a-sdg/page.tsx",
+        "righe": "1-146"
+      },
+      {
+        "file": "app/agente/page.tsx",
+        "righe": "145-215"
+      },
+      {
+        "file": "components/agenti/MappaClienti.tsx",
+        "righe": "1-100"
+      },
+      {
+        "file": "components/agenti/scheda.module.css",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "95-180"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "430-500"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts",
+        "righe": "600-615"
+      },
+      {
+        "file": "lib/agenzia/preventivo-corto.ts",
+        "righe": "14-33"
+      },
+      {
+        "file": "lib/agenti/attivita.ts",
+        "righe": "30-130"
+      },
+      {
+        "file": "lib/agenti/clienti-vista.ts",
+        "righe": "10-45"
+      },
+      {
+        "file": "lib/agenti/clienti-vista.ts",
+        "righe": "125-145"
+      },
+      {
+        "file": "lib/agenti/clienti-vista.ts",
+        "righe": "186-219"
+      },
+      {
+        "file": "lib/agenti/clienti.ts",
+        "righe": "95-175"
+      },
+      {
+        "file": "app/api/preventivo/[codice]/accetta/route.ts",
+        "righe": "60-193"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "components/admin/PartitaIvaDalloStaff.tsx",
+        "comando": "npx vitest run --config /tmp/claude-0/s/109010105974/scratchpad/L01a/vitest.l01a.config.ts piva-staff (prova nello scratchpad, jsdom)",
+        "esito": "2 rossi (fuoco sul body; nessun form)"
+      },
+      {
+        "file": "app/admin/prodotti-da-inserire/page.tsx",
+        "comando": "npx vitest run --config /tmp/claude-0/s/109010105974/scratchpad/L01a/vitest.l01a.config.ts prodotti-da-inserire",
+        "esito": "2 rossi (pagina muta senza rete; aria-expanded assente)"
+      },
+      {
+        "file": "app/sell/page.tsx",
+        "comando": "npx vitest run --config /tmp/claude-0/s/109010105974/scratchpad/L01a/vitest.l01a.config.ts sell-altro-ruolo",
+        "esito": "1 rosso (vai a /sign-up, 0 avvisi d'errore)"
+      },
+      {
+        "file": "tailwind.config.ts",
+        "comando": "node /tmp/claude-0/s/109010105974/scratchpad/L01a/contrasto.mjs",
+        "esito": "exit 1, bordo 1.09:1"
+      },
+      {
+        "file": "components/agenti/AggiungiAttivita.tsx",
+        "comando": "vitest run --config /tmp/claude-0/s/109010105974/scratchpad/L01b/vitest.config.mts prove/aggiungi.test.tsx (componente vero in jsdom)",
+        "esito": "2 rossi: voce «nessuno» già segnata, pulsante acceso senza abbonamento; con «No» la voce dice ancora «solo MyCity»"
+      },
+      {
+        "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+        "comando": "vitest run --config /tmp/claude-0/s/109010105974/scratchpad/L01b/vitest.config.mts prove/conferma.test.tsx",
+        "esito": "2 rossi (testi di solo i servizi, riepilogo del secondo passo), 1 verde"
+      },
+      {
+        "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+        "comando": "node /tmp/claude-0/s/109010105974/scratchpad/L01b/misura-conferma.mjs niente-segnato solo-mycity business-bloccato solo-servizi (Chromium, Tailwind compilato dalla config del sito, 390 e 1366 px)",
+        "esito": "exit 1 a 1366 px (992 contro 576 px, casella a 673 px); a 390 px nessuna uscita di lato"
+      },
+      {
+        "file": "components/agenti/AggiungiAttivita.tsx",
+        "comando": "node /tmp/claude-0/s/109010105974/scratchpad/L01b/misura-aggiungi.mjs (CSS veri di scheda e aggiungi, 390 e 360 px)",
+        "esito": "exit 0: nessuna uscita di lato, sospetto scartato"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "il resto di app/admin/users/page.tsx (circa 1700 righe) fuori dalla scheda Azienda",
+        "perche": "fuori dal cambiamento della funzione"
+      },
+      {
+        "cosa": "cosa riceve chi ha segnalato dopo «Rimetti visibile»",
+        "perche": "privacy e legale, perimetro di altre sessioni (traccia già in S04-001)"
+      },
+      {
+        "cosa": "i permessi delle rotte nuove (partita IVA, prodotti da inserire, rimetti visibile)",
+        "perche": "sicurezza e permessi, fuori profilo"
+      },
+      {
+        "cosa": "i caratteri veri Fraunces e Inter nelle misure del preventivo",
+        "perche": "fuori da Next i caratteri non si caricano: le larghezze del testo sono approssimate"
+      },
+      {
+        "cosa": "le rotte che creano il link dell'agente e il codice dell'email, nel dettaglio",
+        "perche": "fuori dai file del lotto: lette solo dove serviva"
+      },
+      {
+        "cosa": "la disdetta e il 10% non detti sul link; «si paga in contanti» mostrato a chi entra gratis",
+        "perche": "già aperti nel registro"
+      }
+    ]
   },
-  "difetti": [],
+  "difetti": [
+    {
+      "id": "S10-001",
+      "trovato_da": "L01",
+      "dimensione": "stati-ui",
+      "titolo": "Inserendo i prodotti di un negozio, «Salva come bozza» dice «Prodotto inserito nella vetrina» e lo conta fra gli inseriti",
+      "severita": "minore",
+      "file": "app/admin/products/new/page.tsx:132-142 · app/admin/products/new/page.tsx:160-164 · components/seller/ProductForm.tsx:1666-1674 · app/api/admin/prodotti-da-inserire/route.ts:34",
+      "descrizione": "Quando la pagina si apre da Prodotti da inserire (?negozio=), onSuccess (132-142) mostra sempre il toast «Prodotto inserito nella vetrina: puoi inserire il prossimo» e fa salire «Inseriti adesso: N» (160-164). Non sa se si è premuto «Pubblica prodotto» o «Salva come bozza» (ProductForm 1666-1674): una bozza non è in vetrina. La lista conta solo status='available' (route:34), quindi tornando all'elenco i numeri non tornano.",
+      "impatto": "Nicola è dal fornaio col titolare e inserisce 10 prodotti, 3 come bozza perché manca il prezzo. Legge «Inseriti adesso: 10» e «inserito nella vetrina», ma nella lista trova «In vendita: 7». Il titolare va a cercare in vetrina i 3 prodotti che non ci sono.",
+      "fix": "Passare l'intent (publish/draft) fino a onSuccess: per la bozza scrivere «Bozza salvata: non è ancora in vetrina» e contarla a parte («Inseriti: 7 in vendita, 3 in bozza»).",
+      "causa_radice": "La pagina reagisce a «creato» senza leggere lo stato con cui il prodotto è nato.",
+      "prova": "Righe citate: page.tsx 135-141 non leggono payload.status. ProductForm.tsx:973 finalStatus='draft' per intent draft. route.ts:34 .eq('status','available').",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-002",
+      "trovato_da": "L01",
+      "dimensione": "accessibilita",
+      "titolo": "Nella scheda del negozio, aprendo «Scrivi la partita IVA» il cursore si perde, e Invio non salva",
+      "severita": "minore",
+      "file": "components/admin/PartitaIvaDalloStaff.tsx:62-77 · components/admin/PartitaIvaDalloStaff.tsx:80-104",
+      "descrizione": "Il clic su «Scrivi la partita IVA» (66-75) toglie il bottone e mostra la casella (83-94), senza spostarci il fuoco: il fuoco cade sul body. Lo stesso succede con «Annulla» e dopo il salvataggio. La casella non sta in un <form>, quindi Invio non fa niente. Esc chiude la finestra della scheda e butta via il numero scritto.",
+      "impatto": "Chi usa la tastiera o un lettore di schermo nel pannello Utenti apre la scheda del negozio e preme «Scrivi la partita IVA». Il fuoco torna in cima alla finestra e deve ripercorrerla con Tab. Scritte le 11 cifre, preme Invio e non succede niente; se poi preme Esc, perde il numero.",
+      "fix": "Avvolgere casella e bottoni in un <form onSubmit> (Salva = submit). Mettere autoFocus sulla casella all'apertura e riportare il fuoco su «Correggi» o «Scrivi la partita IVA» alla chiusura.",
+      "causa_radice": "Il componente sostituisce un pezzo di interfaccia con un altro senza gestire il fuoco, e il modulo non usa un vero <form>.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/109010105974/scratchpad/L01a/vitest.l01a.config.ts piva-staff",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "2 rossi: «FUOCO DOPO APRI: BODY (body)»; input.closest('form') = null",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-003",
+      "trovato_da": "L01",
+      "dimensione": "stati-ui",
+      "titolo": "Senza rete, la pagina Prodotti da inserire resta muta: niente caricamento, niente errore, niente «vuoto»",
+      "severita": "minore",
+      "file": "app/admin/prodotti-da-inserire/page.tsx:133-150",
+      "descrizione": "Senza rete la lettura di React Query 5 resta in pausa: isLoading=false, data=undefined, error=null. Nessuno dei tre rami (136, 144-148, 149) scatta, e sotto il sottotitolo la lista è vuota e senza testo. La pagina non dice nemmeno «Nessun negozio da riempire».",
+      "impatto": "Nicola apre Admin, Prodotti da inserire dal telefono, con poco segnale, davanti al negozio. Vede titolo e spiegazione e sotto il bianco. Non capisce se i negozi non ci sono o se la pagina non ha caricato.",
+      "fix": "Gestire anche fetchStatus==='paused' senza dati, con un avviso «Sei senza rete: riprovo appena torna» e il bottone Riprova. È lo stesso schema già usato in products/new (righe 68-75).",
+      "causa_radice": "La pagina distingue solo caricamento ed errore, non la lettura in pausa.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/109010105974/scratchpad/L01a/vitest.l01a.config.ts prodotti-da-inserire",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: «CHIAMATE: 0 | DOPO IL SOTTOTITOLO: \"\"»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-004",
+      "trovato_da": "L01",
+      "dimensione": "accessibilita",
+      "titolo": "In Prodotti da inserire il bottone che apre «quantità e orari» non dice se è aperto, e «Vedi la vetrina» apre un'altra scheda senza avvisare",
+      "severita": "minore",
+      "file": "app/admin/prodotti-da-inserire/page.tsx:184-188 · app/admin/prodotti-da-inserire/page.tsx:178-180",
+      "descrizione": "Il bottone «Scrivi/Cambia quantità e orari» apre e chiude il riquadro sotto (188), ma non ha aria-expanded né aria-controls. Il link «Vedi la vetrina» ha target=_blank senza testo o icona che lo dica.",
+      "impatto": "Con il lettore di schermo sul telefono, lo staff preme «Scrivi quantità e orari». Non sente che si è aperto qualcosa e non sa dove sono le scelte. Su «Vedi la vetrina» si ritrova in un'altra scheda senza saperlo.",
+      "fix": "Aggiungere aria-expanded={aperto===r.sellerId} e aria-controls verso l'id del riquadro. Sul link aggiungere «(si apre in un'altra scheda)» in sr-only, o un'icona con etichetta.",
+      "causa_radice": "Interruttore e link scritti a mano, senza la semantica del disclosure.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/109010105974/scratchpad/L01a/vitest.l01a.config.ts prodotti-da-inserire",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: «DOPO IL CLIC aria-expanded = null | riquadro aperto: true»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-005",
+      "trovato_da": "L01",
+      "dimensione": "accessibilita-visiva",
+      "titolo": "Le scelte non selezionate di quantità, giorni e momenti non hanno un bordo visibile: sembrano testo, non bottoni",
+      "severita": "minore",
+      "file": "app/admin/prodotti-da-inserire/page.tsx:49-50 · app/admin/prodotti-da-inserire/page.tsx:86",
+      "descrizione": "La pastiglia non scelta ha border-cream-200 (#F5EDD9) sul riquadro bg-cream-100 (#FBF7F0): 1,09:1 contro i 3:1 chiesti per i confini dei comandi (WCAG 1.4.11). Il fondo della pastiglia scelta (primary-50) contro quella non scelta fa 1,01:1. La stessa classe sta anche in app/preventivo/[codice]/ConfermaAbbonamento.tsx:421.",
+      "impatto": "Al sole, davanti al negozio, sul telefono, Nicola vede «Lunedì Martedì Mercoledì…» come una riga di parole. Non capisce che si toccano finché non ne tocca una per caso.",
+      "fix": "Bordo border-cream-400 o ink-300 per le non scelte (almeno 3:1 sul cream-100), oppure fondo bianco con bordo ink-200 più un segno di spunta su quella scelta.",
+      "causa_radice": "Il colore del bordo è preso dalla scala decorativa cream, non da quella dei comandi.",
+      "prova": "node /tmp/claude-0/s/109010105974/scratchpad/L01a/contrasto.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: «1.09:1 bordo pastiglia NON scelta (cream-200) sul riquadro (cream-100)»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-006",
+      "trovato_da": "L01",
+      "dimensione": "stati-ui",
+      "titolo": "Su «Vendi su MyCity», se l'uscita non riesce, l'amministratore finisce sulla registrazione ancora collegato e senza nessun avviso",
+      "severita": "minore",
+      "file": "app/sell/page.tsx:226-237 · lib/auth/uscita.ts:38-47",
+      "descrizione": "AltroRuoloNotice mette un try/catch attorno a esciEVaiAllAccesso, ma supabase.auth.signOut non lancia. Con la rete caduta GoTrue 2.106.1 restituisce {error} e non toglie la sessione. Il catch (234) non scatta mai, il toast «Uscita non riuscita. Riprova.» non compare e router.push manda a /sign-up?role=seller&returnTo=/sell con la sessione da amministratore ancora aperta.",
+      "impatto": "Nicola, col suo account da amministratore e il telefono con poco segnale, preme «Esci e registra il negozio». Si ritrova sul modulo di registrazione convinto di essere uscito, ma è ancora dentro come admin. Registra il negozio di prova e torna su /sell, dove legge di nuovo «Con questo account non si apre un negozio».",
+      "fix": "Leggere il risultato di signOut: se c'è error, lanciare l'errore (in lib/auth/uscita.ts, così vale per ogni «Esci») oppure non navigare e mostrare il toast.",
+      "causa_radice": "Il codice nuovo presume che l'uscita lanci un'eccezione quando fallisce; supabase-js invece restituisce l'errore.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/109010105974/scratchpad/L01a/vitest.l01a.config.ts sell-altro-ruolo",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: «PUSH: [[\"/sign-up?role=seller&returnTo=/sell\"]] | TOAST ERRORE: 0»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-007",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "Il fattorino che apre «Vendi su MyCity» legge un consiglio da collaudatore: «Per una prova… finestra in incognito»",
+      "severita": "minore",
+      "file": "app/sell/page.tsx:242-244",
+      "descrizione": "AltroRuoloNotice si mostra a ogni ruolo diverso da cliente e negozio, quindi anche ai fattorini veri. Sotto il bottone dice «Per una prova puoi anche aprire questa pagina in una finestra in incognito, senza uscire da qui.», una frase pensata per lo staff che collauda.",
+      "impatto": "Un fattorino che vuole aprire anche il suo negozio legge «Per una prova… in incognito». Non capisce di che prova si parli, e la pagina pubblica sembra lasciata a metà.",
+      "fix": "Mostrare quella riga solo se ruolo==='admin'. Per il fattorino scrivere cosa fare davvero, per esempio «serve un'altra email: il tuo account da fattorino resta com'è».",
+      "causa_radice": "Il caso è nato dal collaudo di Nicola e la frase è rimasta per tutti i ruoli.",
+      "prova": "app/sell/page.tsx:123-129 (scatta per ogni ruolo non in [buyer, seller]) e 242-244 (il testo, senza condizione)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-008",
+      "trovato_da": "L01",
+      "dimensione": "stati-ui",
+      "titolo": "Dopo «Rimetti visibile» la segnalazione resta «Accolta», e il bottone parte senza conferma pur avvisando l'autore",
+      "severita": "minore",
+      "file": "app/admin/segnalazioni/page.tsx:97-108 · app/admin/segnalazioni/page.tsx:142-154 · app/admin/segnalazioni/page.tsx:302 · app/api/admin/segnalazioni/accogli/route.ts:78-81",
+      "descrizione": "Il bottone a forma di link «Rimetti visibile» (145-153) parte al primo tocco. La rotta manda subito all'autore la notifica «La tua recensione è di nuovo visibile» (route 78-81). onSuccess (107) rilegge solo la recensione, non la lista: la scheda continua a dire «Accolta» (302) e la tendina resta su «Accolta: la recensione viene nascosta».",
+      "impatto": "Lo staff, nel filtro «decise», tocca per sbaglio «Rimetti visibile» col pollice. La recensione torna online e l'autore riceve la notifica, ma la scheda dice ancora «Accolta». Se poi registra di nuovo la decisione per rimediare, nasconde la recensione e rimanda l'esito a chi l'aveva segnalata.",
+      "fix": "Chiedere conferma («Rimetto visibile la recensione e avviso l'autore?»). In onSuccess invalidare anche CHIAVE e mostrare nella scheda «Accolta, poi rimessa visibile il …».",
+      "causa_radice": "La nuova azione cambia il contenuto senza aggiornare lo stato della segnalazione che lo riguarda.",
+      "prova": "Righe citate: page.tsx:107 refetch solo della recensione; :302 stato dalla riga della lista non riletta; :145-153 nessun confirm",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-009",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "Fermare l'abbonamento in contanti chiede di valutare un caso che la riga non mostra, e dopo non dice cosa è successo",
+      "severita": "minore",
+      "file": "app/admin/preventivi/page.tsx:65 · app/admin/preventivi/page.tsx:71 · app/api/admin/preventivi-col-link/route.ts:74-77",
+      "descrizione": "La conferma (65) dice «Se il negozio è su MyCity resta in vetrina…; sennò la sua pagina torna in demo», ma la riga non mostra se il negozio è su MyCity: il tipo Riga non ha quel campo. Il toast (71) è sempre «Abbonamento fermato: scheda e servizi chiusi»: non dice se la pagina è tornata in demo, e compare anche quando la rotta ha fermato 0 abbonamenti (fermate=0).",
+      "impatto": "Nicola ferma l'abbonamento in contanti di un negozio che non paga e non sa se la pagina del negozio è ancora online o è tornata in demo. Se lo chiede il titolare al telefono, non sa cosa rispondergli.",
+      "fix": "Far arrivare suMyCity nella riga e scrivere la conferma per quel negozio solo. La rotta dovrebbe restituire l'esito (vetrina o demo, fermate) e il toast dirlo, con «Niente da fermare» se fermate=0.",
+      "causa_radice": "La regola nuova (999zm) è entrata nel testo, ma il dato che la decide non arriva alla pagina.",
+      "prova": "page.tsx:16-29 (Riga senza su_mycity), :65, :71; route.ts:77 restituisce { fermate } e la pagina non lo legge",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-010",
+      "trovato_da": "L01",
+      "dimensione": "navigazione-gerarchia",
+      "titolo": "Inserendo i prodotti da «Prodotti da inserire», il menu laterale accende «Prodotti» invece della voce da cui si è arrivati",
+      "severita": "minore",
+      "file": "components/admin/AdminSidebar.tsx:42-48 · components/admin/AdminSidebar.tsx:94-97",
+      "descrizione": "Il modulo si apre su /admin/products/new?negozio=…, e isActive (94-97) accende la voce il cui href è un prefisso del percorso, quindi «Prodotti». La voce nuova «Prodotti da inserire» si spegne proprio mentre si fa il suo lavoro. Il link in alto dice invece «← Prodotti da inserire».",
+      "impatto": "Sul computer Nicola passa dalla lista al modulo e vede evidenziato «Prodotti», la pagina di tutti i prodotti. Il menu e il link di ritorno indicano due posti diversi.",
+      "fix": "Con ?negozio= accendere «Prodotti da inserire», per esempio passando un activeOverride dalla pagina o confrontando anche la query. In alternativa aprire il modulo su /admin/prodotti-da-inserire/[id]/nuovo.",
+      "causa_radice": "Il modulo è riusato da un'altra sezione, ma l'evidenza del menu guarda solo il percorso.",
+      "prova": "AdminSidebar.tsx:96 pathname.startsWith('/admin/products/') è vero per /admin/products/new",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-011",
+      "trovato_da": "L01",
+      "dimensione": "flussi-conversione",
+      "titolo": "La lista dei negozi da riempire dice «chiamalo» e «approvi il negozio» ma non dà né il telefono né il link per approvare",
+      "severita": "minore",
+      "file": "app/admin/prodotti-da-inserire/page.tsx:163-172 · app/admin/prodotti-da-inserire/page.tsx:181-183 · app/api/admin/prodotti-da-inserire/route.ts:50",
+      "descrizione": "Le righe dicono «non fissato, chiamalo per fissarlo», «non l'ha detto, chiediglielo» e «La vetrina si vede dopo che approvi il negozio». La rotta però legge solo store_name, store_address e is_approved (50): sulla card non c'è il telefono, e non c'è un link alla scheda in Utenti dove si approva.",
+      "impatto": "Nicola apre la lista dal telefono per chiamare il bar e fissare l'appuntamento. Deve uscire, andare in Utenti, cercare il nome, aprire la scheda e copiare il numero, e poi tornare per approvare.",
+      "fix": "Leggere anche phone nella rotta e mostrare un link tel:. Aggiungere un link «Apri la scheda per approvarlo» verso /admin/users con il dettaglio di quel negozio.",
+      "causa_radice": "La pagina indica le azioni senza dare i mezzi per farle.",
+      "prova": "route.ts:50 select senza phone; page.tsx:165, 171, 182 i tre inviti senza link",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-012",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "Se il salvataggio di quantità e orari non va, Nicola legge «manca la migrazione 999zn nel database»",
+      "severita": "minore",
+      "file": "app/api/admin/prodotti-da-inserire/route.ts:123 · app/admin/prodotti-da-inserire/page.tsx:72-78",
+      "descrizione": "La rotta risponde «Non sono riuscito a salvare. Se si ripete, manca la migrazione 999zn nel database.» e la pagina la mostra così com'è nel toast (73, 78). Un codice di migrazione non è un'azione che lo staff può fare.",
+      "impatto": "Nicola, al telefono col titolare, segna i giorni e preme Salva. Legge «migrazione 999zn» e non sa se riprovare, aspettare o chiamare qualcuno.",
+      "fix": "Scrivere «Non sono riuscito a salvare: riprova fra poco; se si ripete, avvisa chi cura il sito (le risposte del titolare sono comunque nell'avviso che ti è arrivato)». Il codice va solo nel log.",
+      "causa_radice": "Il messaggio per chi sviluppa finisce davanti a chi usa la pagina.",
+      "prova": "route.ts:123; page.tsx:73 lancia corpo.error.message, :78 lo mostra",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-013",
+      "trovato_da": "L01",
+      "dimensione": "performance-percepita",
+      "titolo": "Il modulo del prodotto aperto da «Prodotti da inserire» si disegna prima nella versione generica, poi cambia",
+      "severita": "minore",
+      "file": "app/admin/products/new/page.tsx:34-42 · app/admin/products/new/page.tsx:153-159 · app/admin/products/new/page.tsx:181-189",
+      "descrizione": "Il negozio arriva da window.location in un useEffect (36-42), dopo il primo disegno. Per un istante si vedono «← Prodotti», il testo generico «Inserisci un prodotto in un negozio qualsiasi…» e la tendina attiva su «— scegli il negozio —». Poi tutto passa alla versione col negozio fisso.",
+      "impatto": "Sul telefono lento di Nicola la testata salta: il link, la frase e la tendina cambiano sotto il dito appena aperta la pagina.",
+      "fix": "Leggere il parametro con useSearchParams dentro un Suspense, oppure non disegnare la testata e la tendina finché il parametro non è stato letto.",
+      "causa_radice": "La scelta di evitare il Suspense (commento 31-33) sposta la lettura dopo il primo disegno.",
+      "prova": "page.tsx:34 stato iniziale null, :36-42 lettura in useEffect, :153/156/186 usano daRiempire",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-014",
+      "trovato_da": "L01",
+      "dimensione": "flussi-conversione",
+      "titolo": "Nel modulo del venditore l’abbonamento parte già su «nessuno»: basta toccare «Sì, su MyCity» per mandare al titolare un link «solo MyCity» che dal link non può cambiare",
+      "severita": "minore",
+      "file": "components/agenti/AggiungiAttivita.tsx:72 · components/agenti/AggiungiAttivita.tsx:77-78 · components/agenti/AggiungiAttivita.tsx:245-251 · components/agenti/AggiungiAttivita.tsx:281-283 · components/agenti/AggiungiAttivita.tsx:19-22",
+      "descrizione": "La fascia parte da useState<IdFascia | null>(null) (r.72). La voce «nessuno» è checked={fascia === null} (r.249), quindi è segnata fin dall'apertura. Il pulsante si accende con pronto = mycity === true || … (r.78): basta toccare «Sì, su MyCity» e «Sì, aggiungi» è già attivo, senza nessuna domanda sull'abbonamento. Dal 3/12 quel «solo MyCity» è bloccato sul link: il titolare non può aggiungere l'abbonamento. Questo viola la regola scritta in testa al file (r.19-22, Nicola 27/11): «Sì, aggiunge si accende solo dopo la scelta. Nessuna fascia è scelta in partenza». La voce già segnata ha solo una nota grigia come etichetta («solo MyCity: dal link il titolare non lo aggiunge», r.250), senza nome in grassetto: sembra una spiegazione e non un'opzione. E se il venditore sceglie «No, solo i servizi», la stessa voce resta segnata e continua a dire «solo MyCity». (Dichiarato grave da chi l’ha trovato; un verificatore l’ha confermato e ha portato il peso a minore: la voce dice la sua conseguenza e il venditore può rifare il link prima che il titolare confermi.)",
+      "impatto": "Un venditore è in un bar con il telefono e il titolare ha detto sì al Business da 200 € al mese. Il venditore tocca «Sì, su MyCity» e poi «Sì, aggiungi»: il titolare riceve un link fermo su «solo MyCity» e dal link il Business non lo può scegliere. Si rimedia solo se il venditore se ne accorge e rifà «Aggiungi attività» prima che il titolare confermi, o se il titolare dopo chiede di essere contattato.",
+      "fix": "Partire con la fascia non scelta: per esempio uno stato 'da_scegliere' distinto da null, cioè nessuna voce segnata all'apertura. Accendere «Sì, aggiungi» solo quando sono state risposte tutte e due le domande, e aggiungere sotto il suggerimento «Scegli l'abbonamento (o nessuno)». Dare alla voce un nome visibile («Nessun abbonamento») e spegnerla o cambiarle il testo quando MyCity è «No».",
+      "causa_radice": "Con le tre domande separate del 2/12, null è diventato sia «non ancora scelto» sia «nessun abbonamento». Così lo stato iniziale coincide con l'opzione che ha le conseguenze più pesanti, e il blocco sul link aggiunto il 3/12 l'ha resa irreversibile per il titolare.",
+      "prova": "cd /tmp/claude-0/s/109010105974/scratchpad/L01b && ./node_modules/.bin/vitest run --config vitest.config.mts prove/aggiungi.test.tsx (monta il componente vero in jsdom, apre «Aggiungi attività», tocca solo «Sì, su MyCity»)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Rosso, exit 1: «fascia già segnata in partenza: [ 'nessuno' ]» e ««Sì, aggiungi» acceso senza aver scelto l'abbonamento: true». Con mycity=no la voce resta segnata e il testo è «solo MyCity: dal link il titolare non lo aggiunge».",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-015",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "Il titolare che ha scelto solo i servizi legge «Su MyCity entri gratis» e «vendere da subito», proprio sopra «il tuo negozio non compare sul marketplace»",
+      "severita": "minore",
+      "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx:296-299 · app/preventivo/[codice]/ConfermaAbbonamento.tsx:313-321 · app/preventivo/[codice]/ConfermaAbbonamento.tsx:349 · lib/agenzia/preventivo.ts:142 · app/preventivo/[codice]/(demo)/abbonamento/page.tsx:82-84",
+      "descrizione": "La frase sotto «Su MyCity» guarda solo puo.senzaAbbonamento (r.297-299). Quando il venditore ha segnato MyCity «no», esce comunque «Su MyCity entri gratis. L'abbonamento ai servizi è a parte: puoi avere tutti e due». Subito sotto il riquadro fermo dice «Solo i servizi, senza MyCity · Il tuo negozio non compare sul marketplace» (r.315-321). La scheda del Base mostra f.perChi (r.349), cioè «Per essere online e vendere da subito» (preventivo.ts:142), ma senza MyCity il Base non vende niente. Dopo la conferma la pagina del link dice «Controlliamo i dati del negozio e poi va online» ((demo)/abbonamento:84).",
+      "impatto": "Un'estetista di Piacenza vuole solo sito e social. Apre il link a 390 px e legge tre frasi che si contraddicono: entri gratis su MyCity, non compari sul marketplace, vendi da subito. Non capisce se il Base da 100 € al mese la mette in vendita o no.",
+      "fix": "Con venditore.mycity === false, scrivere sotto «Su MyCity» una frase come «Hai scelto solo i servizi: il negozio non va sul marketplace». Dare al Base un perChi che non prometta la vendita quando MyCity è «no». Sulla pagina dopo la conferma, dire «poi va online» solo a chi sta su MyCity.",
+      "causa_radice": "I testi sono nati quando l'abbonamento comprendeva sempre la vetrina. La scelta «solo i servizi» del 2/12 ha separato le due cose, ma i testi condivisi non guardano mycity.",
+      "prova": "cd /tmp/claude-0/s/109010105974/scratchpad/L01b && ./node_modules/.bin/vitest run --config vitest.config.mts prove/conferma.test.tsx (venditore {mycity:false, fascia:'base'}, prezzi dal registro)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Rosso: «contraddizioni trovate: [ '«Su MyCity entri gratis»', '«vendere da subito»' ]»; il riquadro contiene anche «non compare sul marketplace».",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-016",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "Al passo del codice il riepilogo dimentica MyCity, chiama «Solo MyCity» una cosa mai vista prima e offre «Cambia» su scelte che non si cambiano",
+      "severita": "minore",
+      "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx:253-256",
+      "descrizione": "La riga 254 scrive solo «Hai scelto il Business · 200,00 € al mese», anche quando il titolare ha anche MyCity. Per chi entra gratis scrive «Hai scelto Solo MyCity · gratis», ma il primo passo non usa mai quel nome: lì si legge «Il tuo negozio su MyCity». Il link «Cambia» (r.256) è accanto a scelte che il venditore ha bloccato: tornando indietro si possono cambiare solo email, password e appuntamento.",
+      "impatto": "Un titolare con Business più MyCity scrive il codice dell'email e non ritrova il negozio su MyCity nel riepilogo. Si chiede se l'ha perso. Poi tocca «Cambia» per toglierlo e trova tutto fermo.",
+      "fix": "Costruire il riepilogo da mycity e fascia insieme, per esempio «Business · 200,00 € al mese + il tuo negozio su MyCity (gratis)». Usare per il gratis lo stesso nome del primo passo. Chiamare il link «Cambia email o appuntamento» quando le scelte sono del venditore.",
+      "causa_radice": "Il riepilogo è rimasto quello di quando c'era una sola scelta. Le tre scelte separate del 2/12 non ci sono arrivate.",
+      "prova": "cd /tmp/claude-0/s/109010105974/scratchpad/L01b && ./node_modules/.bin/vitest run --config vitest.config.mts prove/conferma.test.tsx (secondo passo con fetch finto)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Rosso. Con {mycity:true, fascia:'business'} il secondo passo è «Hai scelto il Business · 200,00 € al mese Cambia», senza MyCity. Con {mycity:true, fascia:null} è «Hai scelto Solo MyCity · gratis Cambia».",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-017",
+      "trovato_da": "L01",
+      "dimensione": "layout-responsive",
+      "titolo": "Sul computer i riquadri di MyCity e dell'abbonamento fermo sono larghi quasi il doppio di quelli sotto, e la casella di MyCity finisce a 673 px dal suo titolo",
+      "severita": "minore",
+      "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx:295 · app/preventivo/[codice]/ConfermaAbbonamento.tsx:302-306 · app/preventivo/[codice]/ConfermaAbbonamento.tsx:328-333 · app/preventivo/[codice]/ConfermaAbbonamento.tsx:371 · app/preventivo/[codice]/ConfermaAbbonamento.tsx:461 · app/preventivo/[codice]/page.tsx:121",
+      "descrizione": "Il nuovo fieldset «Su MyCity» (r.295) non ha max-w-xl. Nemmeno la griglia dell'abbonamento fermo ce l'ha: senza md:grid-cols-3 (r.333) mostra una sola scheda a tutta riga. Così occupano tutta la cornice max-w-5xl (page.tsx:121), mentre servizi, visita ed email sono mx-auto max-w-xl (r.371, 395, 461). La casella di MyCity è spinta a destra con ml-auto (r.306).",
+      "impatto": "A 1366 px il titolare vede due riquadri larghi 992 px allineati a sinistra. Sotto ci sono tre riquadri da 576 px centrati. Nella pagina «niente segnato» la spunta di «Metti il tuo negozio su MyCity» sta all'estremo destro, a 673 px dalla scritta che comanda. A 390 px va bene.",
+      "fix": "Mettere mx-auto max-w-xl anche al fieldset «Su MyCity» e alla scheda singola dell'abbonamento fermo. In alternativa, tenere la casella accanto al titolo (gap-2 senza ml-auto).",
+      "causa_radice": "I riquadri nuovi hanno copiato la griglia delle tre fasce, che a tutta larghezza ha senso solo con tre colonne.",
+      "prova": "cd /tmp/claude-0/s/109010105974/scratchpad/L01b && node misura-conferma.mjs niente-segnato business-bloccato (Chromium sull'HTML vero del componente, Tailwind compilato dalla config del sito, 390 e 1366 px)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Exit 1. A 1366 px: mycity w=992, fasciaBloccata w=992, servizi ed email w=576, distanzaTitoloCasella=673. A 390 px nessuna uscita di lato.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-018",
+      "trovato_da": "L01",
+      "dimensione": "navigazione-gerarchia",
+      "titolo": "Sulla mappa dei clienti può sparire Pane Quotidiano, il punto da cui la pagina misura tutte le distanze",
+      "severita": "minore",
+      "file": "components/agenti/MappaClienti.tsx:69-72 · app/agente/clienti/page.tsx:73 · app/agente/clienti/page.tsx:196 · lib/agenti/clienti.ts:126 · lib/agenti/clienti.ts:148",
+      "descrizione": "È stato tolto il pallino fisso di Pane Quotidiano (MappaClienti r.71-72): ora resta solo il centro della vista. Pane Quotidiano dovrebbe comparire come segnaposto verde «già su MyCity», ma i verdi spariscono tutti quando i negozi non si leggono (senzaVerdi, clienti.ts:148), e spariscono anche i negozi senza posizione o fuori area (clienti.ts:126). La pagina continua a dire «entro 5 km da Pane Quotidiano» (r.196) e «350 m da Pane Quotidiano» su ogni scheda (r.73).",
+      "impatto": "Un venditore apre la mappa dal telefono nel giorno in cui compare l'avviso «Non riesco a leggere i negozi già su MyCity». Legge «a 350 m da Pane Quotidiano» ma sulla mappa non c'è niente che gli dica dov'è Pane Quotidiano.",
+      "fix": "Tenere un riferimento fisso e non cliccabile per Pane Quotidiano quando il suo segnaposto verde non c'è, oppure togliere «da Pane Quotidiano» dai testi e misurare da «dove sei».",
+      "causa_radice": "Il segno del luogo di riferimento ora dipende da una lettura del database, mentre i testi che lo nominano sono rimasti fissi.",
+      "prova": "MappaClienti.tsx:69-72 (setView su PANE_QUOTIDIANO, nessun segnaposto), clienti.ts:148 e :126, page.tsx:73 e :196",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-019",
+      "trovato_da": "L01",
+      "dimensione": "accessibilita-visiva",
+      "titolo": "Nella legenda della mappa «sì / iscritta» e «già su MyCity» hanno lo stesso pallino verde, senza la spunta che li distingue",
+      "severita": "minore",
+      "file": "app/agente/clienti/page.tsx:219-227 · lib/agenti/clienti-vista.ts:27-29",
+      "descrizione": "COLORI.si e COLORI.mycity hanno la stessa tinta #5A7C42 (clienti-vista r.27 e r.29). La legenda disegna solo un pallino colorato per ogni stato (page.tsx:220-221), e la legenda delle icone non contiene la spunta. Sulla mappa i due casi si distinguono solo per la spunta bianca e l'anello, che la legenda non spiega.",
+      "impatto": "Un venditore nuovo guarda la legenda e vede due pallini verdi identici. Non sa che il verde con la spunta vuol dire «è già dentro», e rischia di passare da un negozio già iscritto.",
+      "fix": "Nella legenda, per «già su MyCity», disegnare il pallino con la spunta (lo stesso htmlSegnapostoMyCity in piccolo), oppure aggiungere la spunta alla legenda delle icone.",
+      "causa_radice": "La scelta di usare lo stesso verde con la spunta (1/12) è stata applicata al segnaposto ma non alla legenda.",
+      "prova": "clienti-vista.ts:27 «si: { tinta: '#5A7C42' }» e :29 «mycity: { tinta: '#5A7C42' }»; page.tsx:220-221 rende solo il pallino colorato",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-020",
+      "trovato_da": "L01",
+      "dimensione": "stati-ui",
+      "titolo": "La pagina del resoconto per un negozio entrato gratis si apre col titolo «Adesso tocca a SDG», poi cambia in «Iscrizione su MyCity»",
+      "severita": "minore",
+      "file": "app/agente/tocca-a-sdg/page.tsx:77-81",
+      "descrizione": "Il titolo nuovo dipende da stato.fase === 'pronta' && stato.a.gratis (r.77). Mentre la pagina carica («Leggo l'attività…», r.80) e quando c'è un errore, il titolo resta «Adesso tocca a SDG». Questo vale anche per i negozi «Solo MyCity», dove la stessa pagina poi dice «A SDG non tocca niente».",
+      "impatto": "Un venditore tocca «Hanno confermato» per un negozio gratis, con una rete lenta. Per qualche secondo legge «Adesso tocca a SDG», poi il titolo salta su «Iscrizione su MyCity». Se la rete cade, resta con il titolo sbagliato.",
+      "fix": "Durante il caricamento e l'errore usare un titolo neutro, per esempio «L'iscrizione del cliente», e mettere il titolo definitivo solo a dati letti.",
+      "causa_radice": "Il titolo è stato reso condizionale sui dati, ma solo per lo stato «pronta».",
+      "prova": "page.tsx:77 titolo condizionato a stato.fase === 'pronta' e :80-81 (stati di lettura ed errore)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
   "scartati": [],
   "regressioni": [],
   "ricontrolli": [],
-  "prove_per_la_palestra": [],
+  "prove_per_la_palestra": [
+    {
+      "id": "S10-P001",
+      "funzione": "Inserire i prodotti di un negozio «Solo MyCity» dalla lista",
+      "chi": "admin",
+      "file": "app/admin/products/new/page.tsx",
+      "dati_di_prova": "Un negozio di prova con un preventivo accettato senza fascia, non approvato, su una copia locale col database di prova",
+      "passi": "Chi la fa: Nicola dal telefono, accanto al titolare. 1) Admin, Prodotti da inserire, «Inserisci i prodotti». 2) Inserire 2 prodotti con «Pubblica prodotto» e 1 con «Salva come bozza». 3) Leggere avviso e «Inseriti adesso». 4) Tornare all'elenco con «← Prodotti da inserire» e leggere «In vendita».",
+      "atteso": "La bozza è detta bozza; elenco e contatore tornano (2 in vendita, 1 in bozza); il menu laterale evidenzia «Prodotti da inserire».",
+      "limite": "Serve un database di prova con la 999zn; la vetrina pubblica si vede solo per un negozio approvato."
+    },
+    {
+      "id": "S10-P002",
+      "funzione": "Scrivere la partita IVA del negozio dalla scheda Utenti solo con la tastiera",
+      "chi": "admin",
+      "file": "components/admin/PartitaIvaDalloStaff.tsx",
+      "dati_di_prova": "Negozio di prova senza partita IVA; una partita IVA di prova valida e una sbagliata",
+      "passi": "Chi la fa: Staff con tastiera e lettore di schermo (NVDA o VoiceOver). 1) Aprire la scheda del negozio con Invio. 2) Tab fino a «Scrivi la partita IVA», Invio. 3) Ascoltare dove arriva il fuoco. 4) Scrivere quella sbagliata e premere Invio, poi «Salva». 5) Correggere e salvare. 6) Premere Esc a metà scrittura.",
+      "atteso": "Il fuoco va nella casella; Invio salva; l'errore viene letto; Esc non butta via il numero senza avvisare.",
+      "limite": "Il comportamento di Esc dipende dalla finestra condivisa."
+    },
+    {
+      "id": "S10-P003",
+      "funzione": "Uscire da «Vendi su MyCity» con l'account da amministratore e registrare il negozio",
+      "chi": "admin",
+      "file": "app/sell/page.tsx",
+      "dati_di_prova": "Account admin di prova su copia locale",
+      "passi": "Chi la fa: Nicola sul telefono con rete instabile. 1) Entrare come admin e aprire /sell. 2) Mettere la modalità aereo. 3) Premere «Esci e registra il negozio». 4) Guardare dove si arriva e se si è ancora dentro.",
+      "atteso": "Con la rete caduta un avviso «Uscita non riuscita. Riprova.» e nessun cambio di pagina; con la rete, l'arrivo su /sign-up da disconnesso.",
+      "limite": "Il comportamento dell'uscita senza rete dipende dalla versione di supabase-js (2.106.1 nella copia)."
+    },
+    {
+      "id": "S10-P004",
+      "funzione": "Aggiungi attività dal telefono",
+      "chi": "negozio",
+      "file": "components/agenti/AggiungiAttivita.tsx",
+      "dati_di_prova": "un'attività di prova su un server locale, telefono a 390 px",
+      "passi": "Chi la fa: un venditore vero, con un titolare che ha detto sì al Business. 1) Analizza la scheda. 2) Tocca «Aggiungi attività». 3) Tocca solo «Sì, su MyCity», come farebbe di fretta. 4) Tocca «Sì, aggiungi». 5) Apri il link come titolare e prova a scegliere il Business. 6) Prova a correggere dal lato venditore.",
+      "atteso": "Il venditore non può andare avanti senza aver detto quale abbonamento; se sbaglia, ha un modo per correggere.",
+      "limite": "Serve un database locale con il preventivo; non si fa sul sito vero."
+    },
+    {
+      "id": "S10-P005",
+      "funzione": "Link del preventivo con «solo i servizi»",
+      "chi": "estraneo",
+      "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+      "dati_di_prova": "preventivo locale con MyCity «no» e Base",
+      "passi": "Chi la fa: una titolare che non vende, per esempio un'estetista, su un telefono da 390 px. 1) Apri il link. 2) Leggi i primi due riquadri. 3) Spiega a voce cosa compri e se il negozio comparirà sul marketplace.",
+      "atteso": "Risponde senza esitare: niente marketplace, solo i servizi del Base a 100 € al mese.",
+      "limite": "La comprensione si misura solo con una persona vera."
+    }
+  ],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 0,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
