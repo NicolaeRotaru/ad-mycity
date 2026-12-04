@@ -301,9 +301,9 @@ Una sola fonte di denaro già destinato alla spesa locale, anche piccola. Per es
 
 **File letti:** STRATEGIA.md, E-sito-e-dati-oggi.md, B-casi-che-hanno-funzionato.md e CONTESTO_BUSINESS.md, nella cartella `consegne/strategia/2026-12-04-negozi-tramite-altri/` e alla radice. Per le vie ho cercato indirizzi nei file della strategia e della campagna: non ce n'è.
 
-**Rapporti di conversione.** Tutte le percentuali di resa dei canali e di attivazione sono stime mie e sono marcate. Si correggono dopo la prima settimana di dati per portatore (il link per portatore della carta #300).
+**Rapporti di conversione.** Tutte le percentuali di resa dei canali e di attivazione sono stime mie e sono marcate. Si correggono dopo la prima settimana di dati per portatore (il link per portatore della carta #318).
 
-**Carte citate.** La carta sugli agenti e sul compenso è la #299. La carta sul link per portatore è la #300. La domanda sul bando è la #297.
+**Carte citate.** La carta sugli agenti e sul compenso è la #317. La carta sul link per portatore è la #318. La domanda sul bando è la #315.
 
 **Da accodare, se dici di sì.** Il buono di benvenuto da 5 € con tetto di 1.000 € è una spesa e un cambio di condizioni verso i clienti, quindi rosso. Va in AZIONI-IN-ATTESA solo dopo il tuo parere. Non l'ho accodato.
 

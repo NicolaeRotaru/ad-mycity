@@ -31,7 +31,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #307 — Decidi come il sito dice il prezzo ai negozi · ⏳ accodata 2026-12-04 16:05 · @pricing-scientist
+### 🔴 #325 — Decidi come il sito dice il prezzo ai negozi · ⏳ accodata 2026-12-04 16:05 · @pricing-scientist
 
 **In parole semplici.** Su tutto il sito, e anche nella nuova pagina d'ingresso, la frase del prezzo dice: «Nessun canone finché non incassi con MyCity». Chi la legge capisce che dopo il primo incasso arriva un canone. Ma il 2 dicembre hai deciso che stare su MyCity non costa niente: gli abbonamenti sono i servizi, a parte.
 Esempio: la titolare di una merceria arriva dal link della sua associazione e legge «entrare è gratis». Subito sotto legge «nessun canone finché non incassi», e si chiede quanto pagherà dopo.
@@ -49,7 +49,7 @@ Dettagli: la frase viene da `fraseCanone` in `app/seller/earnings/commissione.ts
 
 ---
 
-### 🔴 #306 — Fai rileggere a un avvocato le due bozze di contratto per chi porta i negozi · ⏳ accodata 2026-12-04 15:50 · @legale-contrattualista
+### 🔴 #324 — Fai rileggere a un avvocato le due bozze di contratto per chi porta i negozi · ⏳ accodata 2026-12-04 15:50 · @legale-contrattualista
 
 **In parole semplici.** Sono pronte due bozze. La prima è il contratto per un fornitore che ci segnala dei negozi, per esempio la torrefazione. La seconda è la convenzione con un'associazione. Le ha scritte un agente, non un avvocato: prima di usarle serve una rilettura vera.
 Esempio: la torrefazione segnala un bar che prende il Base. Il bar paga 50 € a gennaio e 100 € a febbraio, e a marzo la torrefazione riceve 100 € una volta sola.
@@ -67,14 +67,14 @@ Dettagli: le bozze sono `consegne/strategia/2026-12-04-negozi-tramite-altri/cont
 
 ---
 
-### 🔴 #305 — Cerca sei agenti nuovi, dopo aver deciso il compenso · ⏳ accodata 2026-12-04 15:50 · @people-talent
+### 🔴 #323 — Cerca sei agenti nuovi, dopo aver deciso il compenso · ⏳ accodata 2026-12-04 15:50 · @people-talent
 
 **In parole semplici.** Gli agenti sono l'unico canale che produce già qualcosa. Per arrivare a 10 servono 6 persone nuove. Le cerchiamo fra i rappresentanti di commercio, i negozianti in pensione e gli studenti della Cattolica di Piacenza.
 Esempio: un rappresentante che passa già ogni mese in 40 botteghe del centro porta MyCity nello stesso giro, senza fare strada in più.
 
-**Cosa cambia per te.** Con sei agenti in più il canale può raddoppiare. Solo però se i preventivi si fanno accettare al banco (carta #303): oggi ne è stato accettato 1 su 11.
+**Cosa cambia per te.** Con sei agenti in più il canale può raddoppiare. Solo però se i preventivi si fanno accettare al banco (carta #321): oggi ne è stato accettato 1 su 11.
 
-**Cosa devi fare tu.** Prima decidere il compenso, con la carta #299. Poi scrivere «ok 305». Partono tre cose gratuite: la registrazione di MyCity sul portale stage della Cattolica, l'annuncio su Indeed e una telefonata a Confcommercio per sapere se a Piacenza c'è un gruppo di agenti di commercio.
+**Cosa devi fare tu.** Prima decidere il compenso, con la carta #317. Poi scrivere «ok 323». Partono tre cose gratuite: la registrazione di MyCity sul portale stage della Cattolica, l'annuncio su Indeed e una telefonata a Confcommercio per sapere se a Piacenza c'è un gruppo di agenti di commercio.
 
 **Cosa non ho verificato.** Il recapito attuale del servizio stage della Cattolica: quello trovato è del 2019. I listini di Subito vengono da recensioni.
 
@@ -85,14 +85,14 @@ Dettagli: piano completo in `consegne/strategia/2026-12-04-negozi-tramite-altri/
 
 ---
 
-### 🔴 #304 — Firma un buono di 5 euro sul primo ordine nei negozi nuovi · ⏳ accodata 2026-12-04 15:50 · @growth-monetizzazione
+### 🔴 #322 — Firma un buono di 5 euro sul primo ordine nei negozi nuovi · ⏳ accodata 2026-12-04 15:50 · @growth-monetizzazione
 
 **In parole semplici.** Il rischio più grande del piano è un negozio che entra e non riceve ordini. Lo racconta alla sua associazione, e l'associazione smette di aiutarci. Un buono di 5 € sul primo ordine aiuta i primi clienti a provare.
 Esempio: una cliente abituale della gastronomia riceve dal titolare il link «ordina da me». Al primo ordine ha 5 € di sconto, pagati da MyCity. La gastronomia incassa il prezzo pieno.
 
 **Cosa cambia per te.** Il costo massimo è 1.000 €, cioè 200 primi ordini. Si ferma da solo al tetto. Vale solo per il primo ordine di un cliente in un negozio nuovo.
 
-**Cosa devi fare tu.** Scrivere «ok 304», oppure cambiare la cifra o il tetto.
+**Cosa devi fare tu.** Scrivere «ok 322», oppure cambiare la cifra o il tetto.
 
 **Cosa non ho verificato.** Che il sito sappia già fare uno sconto pagato da MyCity sul primo ordine, con un tetto. Va controllato prima di prometterlo. La verifica legale dice che uno sconto sul primo ordine si può fare; un buono regalo invece sarebbe un concorso a premi.
 
@@ -103,14 +103,14 @@ Dettagli: proposta 2 della sezione 1 di `consegne/strategia/2026-12-04-negozi-tr
 
 ---
 
-### 🔴 #303 — Di' agli agenti di far accettare il preventivo al banco e di ripassare dai dieci aperti · ⏳ accodata 2026-12-04 15:50 · @sales-ops
+### 🔴 #321 — Di' agli agenti di far accettare il preventivo al banco e di ripassare dai dieci aperti · ⏳ accodata 2026-12-04 15:50 · @sales-ops
 
 **In parole semplici.** Gli agenti hanno fatto 11 preventivi a negozi veri in otto giorni. Ne è stato accettato 1, al banco, 27 minuti dopo. Gli altri 10 sono ancora aperti: nessuno li ha accettati dopo che l'agente era uscito. Quattro sono stati scritti di sera o di notte, quando il titolare non c'era.
 Esempio: l'agente fa il preventivo con il titolare davanti, e il titolare lo accetta dal suo telefono prima che l'agente esca. Se non ha tempo, si fissa il giorno in cui l'agente ripassa.
 
 **Cosa cambia per te.** I dieci negozi aperti hanno già ascoltato un agente: sono i più vicini al sì. Se ne accettano tre entro il 12 dicembre, i negozi che hanno accettato passano da 1 a 4.
 
-**Cosa devi fare tu.** Scrivere «ok 303». Il messaggio agli agenti lo mandi tu, nel vostro canale. È pronto qui sotto.
+**Cosa devi fare tu.** Scrivere «ok 321». Il messaggio agli agenti lo mandi tu, nel vostro canale. È pronto qui sotto.
 
 **Cosa non ho verificato.** Se il link del preventivo è arrivato davvero ai titolari e se l'hanno aperto: il sito non lo registra. Il conto è piccolo, 11 preventivi: è una tendenza, non una legge.
 
@@ -126,7 +126,7 @@ Dettagli: analisi in `consegne/strategia/2026-12-04-negozi-tramite-altri/I-dove-
 
 ---
 
-### 🟡 #302 — Approva il negozio che ha accettato il preventivo, prima della visita di domani alle 10 · ⏳ accodata 2026-12-04 15:50 · @onboarding-negozi
+### 🟡 #320 — Approva il negozio che ha accettato il preventivo, prima della visita di domani alle 10 · ⏳ accodata 2026-12-04 15:50 · @onboarding-negozi
 
 **In parole semplici.** Il 3 dicembre alle 12:50 un negozio ha accettato il preventivo di un agente e ha chiesto l'approvazione. È l'unico negozio vero arrivato dagli agenti fino in fondo. La sua richiesta aspetta da più di un giorno.
 Esempio: domani, sabato 5 dicembre alle 10:00, c'è la visita che il titolare ha scelto. Se arriva lì con la pagina già approvata, vede subito che MyCity mantiene quello che dice.
@@ -144,7 +144,7 @@ Dettagli: `profiles.approval_status = pending` dal 3/12 12:50, `preventivi_con_c
 
 ---
 
-### 🔴 #301 — Decidi chi va ai cinque o sei incontri con chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @ad
+### 🔴 #319 — Decidi chi va ai cinque o sei incontri con chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @ad
 
 **In parole semplici.** Con la strategia dei portatori nessuno va più nei negozi. Restano cinque o sei incontri fra dicembre e gennaio, con chi i negozi li ha già: Vita in Centro, Confesercenti, la torrefazione col preventivo aperto, poi Unione Commercianti, CNA e Libera Artigiani. Sono incontri da venti minuti, non visite di vendita.
 Esempio: il 15 dicembre, venti minuti con il presidente di Vita in Centro. Si ascolta cosa serve ai soci, si mostra la pagina di Pane Quotidiano dal telefono e si chiede una cosa sola: un messaggio ai soci col loro nome, la prima settimana di gennaio.
@@ -153,7 +153,7 @@ Esempio: il 15 dicembre, venti minuti con il presidente di Vita in Centro. Si as
 
 **Cosa devi fare tu.** Dirmi «vado io» oppure il nome dell'agente.
 
-**Cosa non ho verificato.** Che i presidenti accettino l'incontro: le richieste partono solo con la carta #298.
+**Cosa non ho verificato.** Che i presidenti accettino l'incontro: le richieste partono solo con la carta #316.
 
 Cosa cambia: cinque o sei incontri da venti minuti fra il 14 dicembre e la fine di gennaio, al posto delle visite in negozio.
 Se va bene: per ogni sì preparo il foglio dell'incontro e, se vai tu, una prova con l'allenatore il giorno prima.
@@ -162,7 +162,7 @@ Dettagli: il foglio base è la sezione 7 di `consegne/strategia/2026-12-04-negoz
 
 ---
 
-### 🟡 #300 — Fai costruire il link per ogni portatore e la pagina d'ingresso per i negozi · ⏳ accodata 2026-12-04 14:53 · @product-manager
+### 🟡 #318 — Fai costruire il link per ogni portatore e la pagina d'ingresso per i negozi · ⏳ accodata 2026-12-04 14:53 · @product-manager
 
 **Stato 2026-12-04 16:35:** costruito in un ramo e collaudato due volte. È la richiesta mycity#419, da unire, con la migrazione 999zp da applicare prima di mandare i link. Corregge anche il negozio che restava nascosto dopo l'approvazione.
 
@@ -172,7 +172,7 @@ La seconda è una pagina di tre righe per il negoziante: entri gratis, la pagina
 
 **Cosa cambia per te.** Ogni lunedì sai quanti negozi ha portato ogni portatore. Il premio va a chi l'ha meritato. E nessuno deve andare in negozio per iscrivere qualcuno.
 
-**Cosa devi fare tu.** Scrivere «ok 300». La squadra lo fa in un ramo del sito, con le prove, e ti apre la richiesta da unire.
+**Cosa devi fare tu.** Scrivere «ok 318». La squadra lo fa in un ramo del sito, con le prove, e ti apre la richiesta da unire.
 
 **Cosa non ho verificato.** Quanti passi servono oggi per iscriversi dal telefono dall'inizio alla fine: non l'ho provato.
 
@@ -183,7 +183,7 @@ Dettagli: sezione 9 di `consegne/strategia/2026-12-04-negozi-tramite-altri/STRAT
 
 ---
 
-### 🔴 #299 — Decidi cosa diamo a chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @growth-monetizzazione
+### 🔴 #317 — Decidi cosa diamo a chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @growth-monetizzazione
 
 **In parole semplici.** Chi porta i negozi deve averci un guadagno, altrimenti non lo fa. La regola è una sola: paghiamo solo quando incassiamo, e una volta sola. La verifica legale ha cambiato la mia prima idea, una percentuale per un anno: un compenso che continua, a chi porta negozi con regolarità, per la legge somiglia a un contratto da agente di commercio, con contributi e indennità.
 - Un'azienda che segnala, come una torrefazione o il tecnico della cassa, riceve 100 € una volta sola per ogni attività che prende un abbonamento e paga il secondo mese. Serve un contratto di segnalazione occasionale di una pagina.
@@ -194,18 +194,18 @@ Esempio: la torrefazione porta un bar che prende il Base. Il bar paga 50 € il 
 
 **Cosa cambia per te.** I portatori hanno un motivo per parlare di MyCity. Il costo c'è solo quando un negozio paga davvero. Sui negozi entrati gratis non paghiamo nessuno.
 
-**Cosa devi fare tu.** Scrivere «ok 299», oppure cambiare la cifra. Tocca i prezzi, quindi decidi tu. E dirmi tre cose sugli agenti che hai già: li paghi una volta per negozio o con una percentuale che continua? Quanti negozi ha portato ciascuno? MyCity è una società o una ditta individuale? Servono per inquadrarli bene.
+**Cosa devi fare tu.** Scrivere «ok 317», oppure cambiare la cifra. Tocca i prezzi, quindi decidi tu. E dirmi tre cose sugli agenti che hai già: li paghi una volta per negozio o con una percentuale che continua? Quanti negozi ha portato ciascuno? MyCity è una società o una ditta individuale? Servono per inquadrarli bene.
 
 **Cosa non ho verificato.** Il parere è di un agente, non di un avvocato, e i siti ufficiali di Garante e Normattiva da qui non si aprivano. Prima di firmare i contratti veri serve un avvocato.
 
 Cosa cambia: ogni portatore sa cosa riceve prima di cominciare. MyCity paga un'azienda solo dopo aver incassato due mesi dal negozio che ha portato.
-Se va bene: scrivo il registro dei fatti, le bozze del contratto di segnalazione e della convenzione con le associazioni per l'avvocato, e le righe dell'offerta nei messaggi della carta #298.
+Se va bene: scrivo il registro dei fatti, le bozze del contratto di segnalazione e della convenzione con le associazioni per l'avvocato, e le righe dell'offerta nei messaggi della carta #316.
 
 Dettagli: sezioni 7 e 8 di `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`. Il parere è in `D-verifica-legale.md`, leve da 3a a 3d. Le norme sono gli art. 1742 e 1751 del codice civile, Enasarco, il codice dei commercialisti dal 1/4/2024 e la ritenuta dell'art. 25-bis del DPR 600/73. Oggi il primo mese è a metà prezzo per tutti (`sdg.abbonamenti`).
 
 ---
 
-### 🔴 #298 — Fai i primi tre contatti: la torrefazione col preventivo aperto, Vita in Centro e Confesercenti · ⏳ accodata 2026-12-04 14:53 · @relazioni-istituzionali
+### 🔴 #316 — Fai i primi tre contatti: la torrefazione col preventivo aperto, Vita in Centro e Confesercenti · ⏳ accodata 2026-12-04 14:53 · @relazioni-istituzionali
 
 **In parole semplici.** Sono i primi tre portatori, scelti perché sono i più veloci a dire sì. La torrefazione ha già il preventivo di un agente, non ancora accettato, e porta il caffè a tanti bar. Vita in Centro ha oltre 200 soci, tutti nel centro. Confesercenti ha una presidente nuova che cerca progetti per i negozi di vicinato.
 Il primo contatto con le due associazioni è una telefonata all'ufficio, non un'email. La verifica legale lo dice chiaro: un'email a chi non ci conosce è già pubblicità, anche se va a un'associazione. L'email parte dopo, quando ci dicono «mandateci una mail».
@@ -213,18 +213,18 @@ Esempio: chiami la segreteria di Vita in Centro, chiedi venti minuti col preside
 
 **Cosa cambia per te.** Se dicono sì, la prima settimana di gennaio le associazioni scrivono ai loro soci col loro nome. È proprio quando le luci di Natale si spengono e il bando del Comune chiude.
 
-**Cosa devi fare tu.** Scrivere «ok 298». I numeri delle due associazioni sono quelli pubblici dei loro uffici. La torrefazione si chiama solo dopo che ha accettato il preventivo al banco (carta #303). La chiami tu o l'agente che l'ha visitata.
+**Cosa devi fare tu.** Scrivere «ok 316». I numeri delle due associazioni sono quelli pubblici dei loro uffici. La torrefazione si chiama solo dopo che ha accettato il preventivo al banco (carta #321). La chiami tu o l'agente che l'ha visitata.
 
-**Cosa non ho verificato.** I numeri delle associazioni sui loro siti ufficiali, che da qui non si aprono, e il nome del referente della torrefazione. E se l'offerta fra parentesi quadre resta: dipende dalla carta #299.
+**Cosa non ho verificato.** I numeri delle associazioni sui loro siti ufficiali, che da qui non si aprono, e il nome del referente della torrefazione. E se l'offerta fra parentesi quadre resta: dipende dalla carta #317.
 
 Cosa cambia: tre portatori sanno di MyCity entro l'11 dicembre, e possono parlarne ai loro soci e clienti a gennaio.
-Se va bene: per ogni risposta preparo l'incontro (carta #301) e lo segno nel quaderno di relazioni istituzionali.
+Se va bene: per ogni risposta preparo l'incontro (carta #319) e lo segno nel quaderno di relazioni istituzionali.
 
 Dettagli: i testi sono nelle sezioni 2, 3 e 4 di `consegne/strategia/2026-12-04-negozi-tramite-altri/KIT-PORTATORI.md`. Le schede degli enti sono in `A-moltiplicatori-piacenza.md`. La regola sui contatti è la leva 2 di `D-verifica-legale.md`, cioè l'art. 130 del Codice privacy. Nomi e recapiti completi stanno nella pagina privata di Nicola, non nel repository pubblico.
 
 ---
 
-### 🔴 #297 — Chiedi al Comune se il bando dei negozi del centro paga anche sito e social · ⏳ accodata 2026-12-04 14:53 · @relazioni-istituzionali
+### 🔴 #315 — Chiedi al Comune se il bando dei negozi del centro paga anche sito e social · ⏳ accodata 2026-12-04 14:53 · @relazioni-istituzionali
 
 **In parole semplici.** Il Comune ha aperto un bando da 400.000 € per negozi, botteghe e bar del centro. Rimborsa il 60% delle spese, da 3.000 a 20.000 € per attività, e chiude alle 18 di lunedì 11 gennaio 2027. Le associazioni stanno già telefonando ai negozi per farli aderire all'Hub urbano, che è la condizione per chiederlo.
 Otto fonti confermano il bando e citano la «digitalizzazione» fra le spese ammesse. Però il bando paga investimenti: non sappiamo se un canone mensile conta.
@@ -232,7 +232,7 @@ Esempio: se rientrano, un negozio che prende il Premium potrebbe metterlo fra le
 
 **Cosa cambia per te.** Se la risposta è sì, abbiamo il motivo più forte per cui un negozio del centro entra adesso. Se è no, lo sappiamo e non lo diciamo a nessuno. In nessun caso si promette l'esito del bando.
 
-**Cosa devi fare tu.** Scrivere «ok 297». L'email è pronta: la mandi tu, o mi dici di mandarla dall'indirizzo di MyCity.
+**Cosa devi fare tu.** Scrivere «ok 315». L'email è pronta: la mandi tu, o mi dici di mandarla dall'indirizzo di MyCity.
 
 **Cosa non ho verificato.** Il testo ufficiale del bando: il sito del Comune da questa sessione non risponde. Il recapito dell'ufficio va preso dalla pagina del bando prima di mandare. In alternativa alla mail c'è lo sportello tecnico del Comune, il giovedì in via Beverora.
 
@@ -320,7 +320,7 @@ Dettagli: le foto sono nei campi `foto_ai` dei calendari, le clip in `video_ai`.
 
 ### 🔴 #292 — Dimmi se la campagna per i negozianti parte il 7 dicembre · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:17 · @ad
 
-> **Nota dell'AD, 2026-12-04 14:53.** Nicola oggi ha chiesto di far entrare i negozi tramite altri, senza andare lui nei negozi. Quindi la riga «passare in negozio da chi dice sì» qui sotto non vale più. Chi scrive ENTRO riceve il link per iscriversi da solo, oppure lo richiama un agente. La campagna resta com'è. Strategia: `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`, carte #297-#301.
+> **Nota dell'AD, 2026-12-04 14:53.** Nicola oggi ha chiesto di far entrare i negozi tramite altri, senza andare lui nei negozi. Quindi la riga «passare in negozio da chi dice sì» qui sotto non vale più. Chi scrive ENTRO riceve il link per iscriversi da solo, oppure lo richiama un agente. La campagna resta com'è. Strategia: `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`, carte #315-#319.
 
 **In parole semplici.** «Piacenza resta accesa» ora parla solo ai titolari, come hai deciso alle 00:10: deve convincere i negozi a entrare su MyCity. Parte lunedì 7 dicembre e va fino al 31 gennaio.
 La frase è: le luci di Natale si spengono il 6 gennaio, la tua vetrina può restare accesa. Ogni pezzo risponde a una paura del negoziante con un fatto: quanto costa, chi fa il lavoro, chi consegna, di chi sono i clienti. L'invito è sempre lo stesso: scrivere ENTRO in privato.

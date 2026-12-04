@@ -18,11 +18,11 @@ Qui ci sono i testi pronti per i primi contatti: il Comune, la torrefazione col 
 
 ## Cosa cambia per te
 
-Per il Comune copi, incolli e mandi: è una richiesta di informazioni all'ufficio del bando, non pubblicità. Con la torrefazione e con le associazioni invece si comincia con una telefonata. La verifica legale lo dice chiaro: un'email o un WhatsApp a chi non ci ha mai dato il permesso è già pubblicità, anche verso un'azienda o un'associazione. Per questo i testi 3 e 4 hanno prima la traccia della telefonata, poi l'email da mandare quando ce la chiedono. Esempio: mercoledì 9 dicembre chiami la segreteria di Vita in Centro e chiedi venti minuti col presidente. Se ti dicono «mandateci una mail», in giornata parte l'email del testo 3. Ogni testo dice solo cose vere oggi. Le parti fra parentesi quadre sono da completare, o valgono solo se approvi la carta #299.
+Per il Comune copi, incolli e mandi: è una richiesta di informazioni all'ufficio del bando, non pubblicità. Con la torrefazione e con le associazioni invece si comincia con una telefonata. La verifica legale lo dice chiaro: un'email o un WhatsApp a chi non ci ha mai dato il permesso è già pubblicità, anche verso un'azienda o un'associazione. Per questo i testi 3 e 4 hanno prima la traccia della telefonata, poi l'email da mandare quando ce la chiedono. Esempio: mercoledì 9 dicembre chiami la segreteria di Vita in Centro e chiedi venti minuti col presidente. Se ti dicono «mandateci una mail», in giornata parte l'email del testo 3. Ogni testo dice solo cose vere oggi. Le parti fra parentesi quadre sono da completare, o valgono solo se approvi la carta #317.
 
 ## Cosa devi fare
 
-Scrivere «ok 297» per la domanda al Comune e «ok 298» per le tre telefonate. Se un testo non ti suona, dimmi cosa cambiare.
+Scrivere «ok 315» per la domanda al Comune e «ok 316» per le tre telefonate. Se un testo non ti suona, dimmi cosa cambiare.
 
 ## Cosa non ho verificato
 
@@ -31,7 +31,7 @@ Scrivere «ok 297» per la domanda al Comune e «ok 298» per le tre telefonate.
 
 ---
 
-## 1. Domanda al Comune sul bando dei negozi del centro (carta #297)
+## 1. Domanda al Comune sul bando dei negozi del centro (carta #315)
 
 **A:** l'ufficio indicato nella pagina del bando, sul sito del Comune. Il recapito va preso da lì.
 **Oggetto:** Bando imprese Hub urbano 2026 — spese per sito web e social
@@ -52,23 +52,23 @@ Nicola — MyCity
 [telefono e email di MyCity]
 ```
 
-## 2. Telefonata alla torrefazione col preventivo aperto (carta #298)
+## 2. Telefonata alla torrefazione col preventivo aperto (carta #316)
 
-**Canale:** telefono, dopo che ha accettato. Un nostro agente l'ha visitata il 2 dicembre e le ha fatto un preventivo, ancora aperto. Prima l'agente ripassa e lo fa accettare al banco (carta #303). Solo dopo si fa questa telefonata, da te o dall'agente. Questa è la traccia: si dice a voce, con parole proprie.
+**Canale:** telefono, dopo che ha accettato. Un nostro agente l'ha visitata il 2 dicembre e le ha fatto un preventivo, ancora aperto. Prima l'agente ripassa e lo fa accettare al banco (carta #321). Solo dopo si fa questa telefonata, da te o dall'agente. Questa è la traccia: si dice a voce, con parole proprie.
 
 ```text
 Ciao [nome]! Sono Nicola di MyCity. Grazie per essere entrati.
 
 Ti chiamo per una proposta. Voi portate il caffè a tanti bar di Piacenza: se a qualcuno dei vostri bar interessa entrare su MyCity, ci date una mano a farglielo sapere? Per il bar entrare è gratis. Paga il 10% solo su quello che vende tramite MyCity, e la pagina la prepariamo noi.
 
-In cambio, per ogni bar che entra, prende uno dei nostri servizi e paga il secondo mese, vi riconosciamo [100 € una volta sola — solo se approvi la carta #299]. Lo mettiamo per iscritto in un foglio semplice. E al bar lo dite: è giusto che lo sappia.
+In cambio, per ogni bar che entra, prende uno dei nostri servizi e paga il secondo mese, vi riconosciamo [100 € una volta sola — solo se approvi la carta #317]. Lo mettiamo per iscritto in un foglio semplice. E al bar lo dite: è giusto che lo sappia.
 
 Un'ultima cosa: possiamo dire agli altri negozi che la vostra torrefazione è su MyCity? Solo se vi fa piacere.
 
 Se ti va, ci vediamo 15 minuti quando ti è comodo.
 ```
 
-## 3. Vita in Centro (carta #298)
+## 3. Vita in Centro (carta #316)
 
 **Prima la telefonata,** al numero pubblico della segreteria, controllato nel Registro delle opposizioni:
 
@@ -89,7 +89,7 @@ come le dicevo al telefono, sono Nicola, di MyCity. MyCity è il marketplace dei
 
 Le scrivo perché Vita in Centro è la voce dei negozi del centro, e credo che MyCity possa essere un servizio utile ai vostri soci. Soprattutto a gennaio, quando le luci di Natale si spengono.
 
-Per il negozio entrare su MyCity non costa niente. Paga il 10% solo su quello che vende tramite MyCity. La pagina la prepariamo noi, e i clienti restano del negozio. [Per i soci di Vita in Centro: il primo mese dei servizi è gratis — solo se approvi la carta #299.]
+Per il negozio entrare su MyCity non costa niente. Paga il 10% solo su quello che vende tramite MyCity. La pagina la prepariamo noi, e i clienti restano del negozio. [Per i soci di Vita in Centro: il primo mese dei servizi è gratis — solo se approvi la carta #317.]
 
 Non chiediamo esclusive e non vogliamo sostituire niente di quello che fate già. Le chiedo 20 minuti, quando le è comodo, per mostrarle come funziona e capire se può servire ai vostri soci.
 
@@ -98,7 +98,7 @@ Nicola — MyCity
 [telefono e email di MyCity]
 ```
 
-## 4. Confesercenti Piacenza (carta #298)
+## 4. Confesercenti Piacenza (carta #316)
 
 **Prima la telefonata,** al centralino pubblico della sede, controllato nel Registro delle opposizioni:
 
@@ -137,7 +137,7 @@ Entrare non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity,
 anche quando chi ordina è un tuo cliente abituale.
 La pagina la preparano loro: tu la guardi e la confermi.
 I clienti restano tuoi.
-Ti iscrivi da qui: [link del portatore — carta #300]
+Ti iscrivi da qui: [link del portatore — carta #318]
 ```
 
 ## 6. Il cartoncino da lasciare al bar
@@ -191,7 +191,7 @@ Ciao, sono [nome] di [negozio].
 Per le feste puoi ordinare da noi anche dal telefono, quando il negozio è chiuso:
 [link «ordina da me»]
 Scegli, paghi e passi a ritirare, oppure te lo portiamo.
-[Solo se la carta #304 è firmata: al primo ordine hai 5 € di sconto.]
+[Solo se la carta #322 è firmata: al primo ordine hai 5 € di sconto.]
 Buone feste!
 ```
 

@@ -13,7 +13,7 @@ La richiesta non dipende più solo da quello che ricordano di averti sentito dir
 
 ## Cosa devi fare
 
-- **Decidere la carta 299.** La riga sul primo mese gratis è tra parentesi quadre. Se approvi, togli le parentesi. Se no, cancella la riga.
+- **Decidere la carta 317.** La riga sul primo mese gratis è tra parentesi quadre. Se approvi, togli le parentesi. Se no, cancella la riga.
 - **Riempire i due segnaposto** prima di stampare. Il primo è il link del portatore, uno diverso per ogni associazione, così sappiamo chi ha portato chi. Il secondo è telefono ed email di MyCity.
 - **Stampare** `foglio-associazioni.html` dal browser: A4, solo fronte. Se cambi il testo qui, cambialo anche lì.
 
