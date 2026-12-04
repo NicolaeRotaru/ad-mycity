@@ -1,11 +1,17 @@
 {
-  "regista": "session_015BmpnXhieX5vzEu923SLVn",
+  "regista": "session_015BmpnUsK2kbCA1fgiF8YMc",
   "sessioni": {
     "S01": {"id": "session_015BmpnWsdgQBuFV9XX6EHxe", "ramo": "claude/busy-cray-zr9sr5-sito-s01", "onda": 1, "partenza": "e450b0ba305e3b2e979fb212494be89c497608dc", "aperta": "2026-12-04 12:19"},
     "S01b": {"id": "session_015BmpnWMJYnPNrZGQ97mxvT", "ramo": "claude/busy-cray-zr9sr5-sito-s01b", "onda": 1, "partenza": "e450b0ba305e3b2e979fb212494be89c497608dc", "aperta": "2026-12-04 12:19"},
     "S02": {"id": "session_015BmpnXrGMtq962v61UCbfK", "ramo": "claude/busy-cray-zr9sr5-sito-s02", "onda": 1, "partenza": "e450b0ba305e3b2e979fb212494be89c497608dc", "aperta": "2026-12-04 12:19"},
     "S03": {"id": "session_015BmpnZYxs3wN4XPt8om3mf", "ramo": "claude/busy-cray-zr9sr5-sito-s03", "onda": 1, "partenza": "e450b0ba305e3b2e979fb212494be89c497608dc", "aperta": "2026-12-04 12:19"},
     "S04": {"id": "session_015BmpnXihh4h2gZMtjjsrfr", "ramo": "claude/busy-cray-zr9sr5-sito-s04", "onda": 1, "partenza": "e450b0ba305e3b2e979fb212494be89c497608dc", "aperta": "2026-12-04 12:19"},
-    "S05": {"id": "session_015BmpnVqXA2bjYtipPC7TE7", "ramo": "claude/busy-cray-zr9sr5-sito-s05", "onda": 1, "partenza": "e450b0ba305e3b2e979fb212494be89c497608dc", "aperta": "2026-12-04 12:19"}
+    "S05": {"id": "session_015BmpnVqXA2bjYtipPC7TE7", "ramo": "claude/busy-cray-zr9sr5-sito-s05", "onda": 1, "partenza": "e450b0ba305e3b2e979fb212494be89c497608dc", "aperta": "2026-12-04 12:19"},
+    "S06": {"id": "session_015BmpnXh6x6kWpDWBYoFa2N", "ramo": "claude/busy-cray-zr9sr5-sito-s06", "onda": 2, "partenza": "cb88f731b143fe31b8febdf6761cd40a797ac201", "aperta": "2026-12-04 12:45"},
+    "S07": {"id": "session_015BmpnZKhtBZ8y7ZAHL6zZK", "ramo": "claude/busy-cray-zr9sr5-sito-s07", "onda": 2, "partenza": "cb88f731b143fe31b8febdf6761cd40a797ac201", "aperta": "2026-12-04 12:45"},
+    "S08": {"id": "session_015BmpnWAQhpu6RwZpBfyBGC", "ramo": "claude/busy-cray-zr9sr5-sito-s08", "onda": 2, "partenza": "cb88f731b143fe31b8febdf6761cd40a797ac201", "aperta": "2026-12-04 12:45"},
+    "S09": {"id": "session_015BmpnYURV5XSC5x715uCFP", "ramo": "claude/busy-cray-zr9sr5-sito-s09", "onda": 2, "partenza": "cb88f731b143fe31b8febdf6761cd40a797ac201", "aperta": "2026-12-04 12:45"},
+    "S10": {"id": "session_015BmpnUz8YEFgxkAfLUqMd7", "ramo": "claude/busy-cray-zr9sr5-sito-s10", "onda": 2, "partenza": "cb88f731b143fe31b8febdf6761cd40a797ac201", "aperta": "2026-12-04 12:45"},
+    "S12": {"id": "session_015BmpnVYf98mkATADvLtgUT", "ramo": "claude/busy-cray-zr9sr5-sito-s12", "onda": 2, "partenza": "cb88f731b143fe31b8febdf6761cd40a797ac201", "aperta": "2026-12-04 12:45"}
   }
 }
