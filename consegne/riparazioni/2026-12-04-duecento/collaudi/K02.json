@@ -5,9 +5,39 @@
     "R06",
     "R11"
   ],
-  "aggiornato": "2026-12-04 23:57",
+  "aggiornato": "2026-12-05 00:04",
   "finita": false,
   "voci": [
+    {
+      "id": "R06-001",
+      "chiave": "dati-analytics|se il controllo di resi e reclami non riesce, il pannello dei bonifici scrive «fermo: reclamo o contestazione» su ogni contante e dice a nicola che lunedì non c'è niente da versare, senza avvisarlo",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R06-001 --base 047f4fae051281f626fdd406f61610052044fbfb^ --file 'app/admin/payouts/page.tsx,lib/guadagni/negozio.ts' --prove 'tests/unit/riparazione-r06-resi-e-reclami-non-letti.test.ts' --json"
+      },
+      "nota": "qa3 (chiude_tutta): fatta cadere la lettura dei reclami con 4 negozi (ritiro al banco, reclamo vero sulla riga, reso letto, solo carta): ogni riga ha l etichetta giusta, «non so» dove serve, nessun «Bonifico fatto»."
+    },
+    {
+      "id": "R06-002",
+      "chiave": "rls-database|rilanciare le semine 005 e 007, che si dicono rieseguibili, stacca dal negozio mycity i suoi prodotti e i suoi ordini e cancella le quadrature dei contanti del fattorino",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R06-002 --base a37e536fd2a84b493af338f299340f40f56e3c7c^ --file 'seeds/005_admin_and_rider.sql,seeds/007_mycity_seller.sql' --prove 'tests/sql/rls/riparazione-r06-le-semine-non-staccano-il-negozio.test.sql' --sql k02_r06_002_rimessa --json"
+      },
+      "nota": "qa3 (chiude_tutta): la prova è rossa con le semine della base e verde con quelle di R06; tutte le semine 001…007 due volte con dati attaccati: MyCity e il fattorino restano attaccati. Manca il pezzo del fix che chiede di portare il negozio MyCity in una migrazione (onda delle migrazioni). Accanto, stesso schema non coperto: seeds/006_admin_swap.sql:37-38 cancella ancora l admin demo (reclamo chiuso, registro e approvazione da 1 a 0) e seeds/001_piacenza_stores.sql:121-126 cancella i prodotti demo."
+    },
     {
       "id": "R07-001",
       "chiave": "flussi-conversione|nel link del preventivo il titolare conferma l'abbonamento senza leggere come si disdice né che resta il 10% sul venduto",
@@ -54,6 +84,21 @@
       "nota": "qa1: il 10% e la disdetta prima di «Voglio il …» reggono, anche col pagamento online acceso. Ma la voce nomina anche la riga di ogni fascia «Vetrina: Vetrina su MyCity con ordini, consegna e ritiro in negozio» (app/seller/abbonamento/page.tsx:280, lib/agenzia/preventivo.ts:153/166/179), che resta e fa sembrare vetrina e consegna comprese nel canone; la frase «la vetrina su MyCity resta gratis» chiesta dal fix non c'è."
     },
     {
+      "id": "R07-004",
+      "chiave": "flussi-conversione|il pulsante «categoria» del banner porta i clienti del negozio fra i prodotti di tutti gli altri negozi",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-004 --base 8be24934ca289d5bd392a193319e7722d2c3e376^ --file 'lib/store-site.ts,components/seller/site/BannerFields.tsx' --prove 'tests/unit/riparazione-r07-vetrina-banner-categoria.test.tsx' --json"
+      },
+      "nota": "qa2: la parte grave è chiusa: nessun link /category/ resta nelle sezioni della vetrina. Ma un banner già salvato con «Categoria» porta a /store/<id>?categoria=… che nessuno legge (lib/store-site.ts:528, app/store/[id]/page.tsx): il cliente vede la vetrina intera senza filtro, e il pulsante promette una categoria che non mostra; l opzione resta per i banner già salvati."
+    },
+    {
       "id": "R07-005",
       "chiave": "flussi-conversione|il negozio che si iscrive da solo dal sito ed è approvato resta nascosto ai clienti finché non paga un abbonamento, contro la regola che mycity è gratis, e il cruscotto lo chiama «negozio attivo»",
       "verdetto": "parziale",
@@ -67,6 +112,51 @@
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-005 --base deda376d5e2c6b84bc5e020bea5eb36cf1ba84bb^ --file 'app/seller/dashboard/page.tsx,components/seller/RiquadroAbbonamento.tsx,lib/agenzia/riquadro-abbonamento.ts' --prove 'tests/unit/riparazione-r07-demo-vetrina-gratis.test.ts' --json"
       },
       "nota": "qa1: pillola del cruscotto e riquadro reggono (hook prima dei return, una sola domanda al database). Il residuo dichiarato (migrazione, prove SQL) non è l'unico: app/seller/profile/page.tsx:158 dice ancora «Negozio attivo · I tuoi prodotti sono visibili» al negozio nascosto (correzione ritirata in b027bbc); lib/agenzia/riquadro-abbonamento.ts:39 promette «mettiamo online la tua vetrina» senza uno strumento admin; i commenti RiquadroAbbonamento.tsx:27-28 e riquadro-abbonamento.ts:72-79 sono falsi dopo il ritiro; chi ha scelto «solo i servizi» legge «non ancora visibile» (riquadro-abbonamento.ts:97-101)."
+    },
+    {
+      "id": "R07-006",
+      "chiave": "flussi-conversione|l'ospite che sceglie il ritiro in negozio e passa dall'accesso torna in cassa col ritiro tolto e 3 euro di consegna in più",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-006 --base 680b9100bd59283add311dbe10fde4e39847479f^ --file 'lib/bozza-checkout.ts,app/checkout/page.tsx' --prove 'tests/unit/riparazione-r07-cassa-ritiro-dopo-l-accesso.test.ts' --json"
+      },
+      "nota": "qa3 (chiude_tutta): con «Ordina» da ospite il ritiro torna, e al server arriva pickupInStore: true col totale invariato. Ma il link «Accedi» della barra in alto (components/Navbar.tsx:188/312/430) porta all accesso dalla cassa senza salvare la bozza: un cliente con un indirizzo salvato torna col ritiro tolto, consegna 4 € e totale 9 € invece di 5 (app/checkout/page.tsx:507-516), pulsante pronto."
+    },
+    {
+      "id": "R07-007",
+      "chiave": "frontend-ux|sulla scheda prodotto compare il bollino dop, doc o igp appena la sigla è scritta da qualche parte nel testo: anche se parla del vino da abbinare, o se dice «non dop»",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-007 --base 2d1801470f942227ec0a65677dc49988f2e64f82^ --file 'lib/products/qualityMarks.ts' --prove 'tests/unit/riparazione-r07-prodotto-bollino-origine.test.ts' --json"
+      },
+      "nota": "qa2, controllato anche da K02: descrizione e tag non accendono più il bollino, ma la parola «non» si legge senza guardare le maiuscole e spegne una DOP vera: «Mela Val di Non DOP» alla base ha il bollino, sulla testa no (lib/products/qualityMarks.ts:81); spenti anche «Prosciutto crudo con osso di Parma DOP» e «Riso per risotti Vialone Nano Veronese IGP». Il «/» scavalca la negazione: «Salame nostrano (non DOP/IGP)» prende ancora IGP (qualityMarks.ts:84)."
+    },
+    {
+      "id": "R07-009",
+      "chiave": "microcopy|chi sceglie il ritiro in negozio legge sul pulsante finale «paga alla consegna» e «paghi al fattorino quando arriva»",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-009 --base e46269ab29a137e2789c444e045632929bdc717e^ --file 'components/checkout/OrderSummary.tsx,app/checkout/page.tsx' --prove 'tests/unit/riparazione-r07-cassa-paga-al-ritiro.test.ts' --json"
+      },
+      "nota": "qa3 (tutte e due le lenti): col selettore vero e due negozi i pulsanti dicono «paga al ritiro», 75/75 prove vicine verdi: la parte fatta gira e non rompe. Ma la prova finge i componenti che contengono ancora «alla consegna» e «fattorino»; non dichiarato: app/orders/[id]/page.tsx:897-901, per un ordine in contanti col ritiro, dice «Paghi 12,60 € in contanti al fattorino alla consegna»; restano (dichiarati) PaymentMethodSelector.tsx:165, app/checkout/page.tsx:1737-1738, OrderSummary.tsx:111-113; minore page.tsx:907 «Al fattorino non devi niente» con carta più ritiro."
     },
     {
       "id": "R07-010",
@@ -97,6 +187,96 @@
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-011 --base 829ae94b0be6bcc71d73f384a07e65337fc88732^ --file 'lib/agenzia/preventivo.ts,components/seller/AbbonamentiInBreve.tsx' --prove 'tests/unit/riparazione-r07-abbonamento-condizioni.test.ts' --json"
       },
       "nota": "qa1: il residuo dichiarato è vero: sulla pagina SDG le condizioni compaiono 3 volte e il 10% mai (app/product/[id]/page.tsx:1138, components/products/AttivaAbbonamento.tsx:17, lib/agenzia/prodotti-sdg.ts:46). In più components/seller/AbbonamentiInBreve.tsx:30 promette «Il primo mese costa la metà» anche senza primo mese scontato, e la prova nuova (riparazione-r07-abbonamento-condizioni.test.ts:28) lo fissa come giusto."
+    },
+    {
+      "id": "R07-012",
+      "chiave": "privacy-legale|la scheda di un prodotto che nomina soltanto un ingrediente dop o un vino doc prende il bollino «dop» o «doc»: il cliente crede di comprare un prodotto a denominazione protetta, e il negozio rischia una sanzione per un marchio che non ha mai dichiarato",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-007 --base 2d1801470f942227ec0a65677dc49988f2e64f82^ --file 'lib/products/qualityMarks.ts' --prove 'tests/unit/riparazione-r07-prodotto-bollino-origine.test.ts' --json"
+      },
+      "nota": "qa2: «la descrizione non accende» regge, ma il residuo dichiarato non è l unico: 13 nomi composti prendono ancora il bollino (mancano «di», «col/coi», «in», «a base di», «simil»; contano solo le parole prima della sigla, così «Gorgonzola DOP e mascarpone» lo prende; «:» e «/» staccano il contesto). La prova nuova fissa come giusto il DOP su «Grana Padano DOP con tartufo» (riparazione-r07-prodotto-bollino-origine.test.ts:42). Stesso commit di R07-007: «Mela Val di Non DOP» perde un bollino vero."
+    },
+    {
+      "id": "R07-013",
+      "chiave": "qa-flussi|al telefono la barra d'acquisto in fondo scrive «esaurito» su un prodotto con le taglie tutte disponibili, finché il cliente non sceglie la taglia",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-013 --base de01d08c955ec98e2bcbfaff59a0c714134a372a^ --file 'components/StickyAddToCart.tsx,app/product/[id]/page.tsx' --prove 'tests/unit/riparazione-r07-prodotto-barra-da-scegliere.test.ts' --json"
+      },
+      "nota": "qa2: rimettendo lo stato «in lettura» che il finto useQuery della prova non restituisce mai: prodotto senza varianti mentre la scheda carica → «Esaurito»; anche per chi non può comprare e per una combinazione che non esiste (app/product/[id]/page.tsx:1840, available={canAdd}). «Scegli le opzioni» ha ancora aria-disabled (components/StickyAddToCart.tsx:218), quindi è annunciato come spento; varianti non ancora arrivate: avviso «Scegli  prima di aggiungere» con l elenco vuoto (page.tsx:779)."
+    },
+    {
+      "id": "R07-014",
+      "chiave": "stati-ui|un banner senza foto si salva e si vede nell'anteprima, ma sulla vetrina vera non compare niente",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-014 --base 550f7c254023608dd85981a4638b9e3a7cbc8623^ --file 'components/store-sections/BannerSection.tsx,components/seller/site/SitePreview.tsx,components/seller/site/BannerFields.tsx' --prove 'tests/unit/riparazione-r07-vetrina-banner-senza-foto.test.tsx' --json"
+      },
+      "nota": "qa2: senza foto, con velo scuro, chiaro o nessuno, vetrina e anteprima coincidono; il banner vuoto non esce. Restano: titolo di soli spazi, l anteprima mostra un riquadro colorato vuoto senza «Banner vuoto» e la vetrina niente (components/seller/site/SitePreview.tsx:205); banner con solo un pulsante verso un prodotto: niente finché la lettura «in vetrina» non risponde (components/store-sections/BannerSection.tsx:32,53)."
+    },
+    {
+      "id": "R07-015",
+      "chiave": "stati-ui|il negoziante legge «sito salvato!» ma il sito del suo negozio torna quello di partenza: spariscono pagine, menu e tema",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-015 --base 57be1a7e37f1f0019e4e4cb373330002d0d868b7^ --file 'lib/store-site.ts,app/api/seller/site/route.ts,components/seller/site/SiteEditor.tsx' --prove 'tests/unit/riparazione-r07-vetrina-sito-salvato.test.tsx' --json"
+      },
+      "nota": "qa2: un sito valido e ricco esce da normalizeSite identico, anche un sito vecchio senza menu né tema; la rotta accetta a-capo, accenti, emoji, «&», «<»; un testo che dopo la pulizia supera il tetto riceve 400 col nome del blocco, e il salvataggio passa solo da quella rotta. Restano i tre minori già dichiarati dal riparatore (blocco oltre il tetto già nel database che sparisce in silenzio, avviso a Sentry a ogni disegno, home scartata che diventa «Chi siamo»)."
+    },
+    {
+      "id": "R11-001",
+      "chiave": "pagamenti-stripe|in un carrello di due negozi, se uno è già stato rimborsato e il cliente contesta in banca il resto, all'altro negozio si riprende meno della metà del dovuto, e se la contestazione si perde nessuno lo sa",
+      "verdetto": "non_regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R11-001 --base eeba135208d615438cf6e142bf0a005f9bf6ad01^ --file 'lib/stripe/webhook/dispute.ts' --prove 'tests/unit/riparazione-r11-contestazione.test.ts' --json"
+      },
+      "nota": "qa3 (chiude_tutta): conti a mano su tre negozi (rimborso parziale, credito, 10,01 €), contestazione intera e parziale, evento ritrasmesso: all apertura la quota ripresa è giusta e una volta sola. Ma a contestazione parziale il fattorino di un ordine rimborsato in parte restituisce meno della sua quota (lib/stripe/webhook/dispute.ts:179-181: con 45,00 € contestati 2,00 €, con 45,01 € 3,00 €). E senza la migrazione 126 (che il codice dice mancante in produzione, lib/stripe/webhook/comune.ts:51-53) l avviso della contestazione persa dice il falso (dispute.ts:532-540): «Nessuno storno registrato, la quota va ripresa a mano» su un negozio a cui 13,50 € sono già stati tolti, con il rischio di toglierli due volte."
+    },
+    {
+      "id": "R11-004",
+      "chiave": "pagamenti-stripe|col pagamento online acceso il «sì» sblocca ancora in contanti e la cassa rifiuta",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R11-004 --base c25872917a45d18db3180ff2a07165556436e1b4^ --file 'app/api/agente/aggiungi/route.ts' --prove 'tests/unit/riparazione-r11-agente-aggiungi.test.ts' --json"
+      },
+      "nota": "qa3 (chiude_tutta), riletto da K02 sul diff: col pagamento online acceso, attività già sbloccata col Base in contanti e «Sì» col Premium: sulla base partiva l avviso «passa dal Base al Premium», sulla testa sblocco = null spegne fasciaCambiata e l avviso a Nicola non parte (app/api/agente/aggiungi/route.ts:278-291); il Base in contanti resta e la cassa rifiuta ancora, quindi il caso della voce non è chiuso per chi è già sbloccato. Latente finché l interruttore è spento. Inoltre il fix della voce è una scelta di Nicola («decidere il passaggio dai contanti alla carta») applicata senza firma."
     }
   ]
 }
