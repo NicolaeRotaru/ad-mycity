@@ -1,7 +1,7 @@
 ---
 tipo: carte pronte da accodare
 data: 2026-12-04 16:50
-per: AZIONI-IN-ATTESA.md, numeri dal 293 al 298 tenuti per queste carte
+per: AZIONI-IN-ATTESA.md, accodate il 2026-12-04 17:35 coi numeri dal 297 al 302
 radiografia: consegne/radiografia/2026-12-04-quattro-repo
 ---
 # Le domande della radiografia delle quattro repo, pronte per la coda
@@ -10,13 +10,13 @@ radiografia: consegne/radiografia/2026-12-04-quattro-repo
 Qui ci sono sei carte con le domande per Nicola nate dalla radiografia del 4 dicembre. Dovevano entrare nella coda delle azioni, ma la coda è piena: 199.825 caratteri su 200.000 che i controlli riescono a leggere. Con le sei carte arrivava a 209.785, e il cancello del lotto diventava rosso su due prove.
 
 ## Cosa cambia per te
-Le domande sono le stesse: cambia solo dove stanno finché la coda non ha posto.
+Le domande sono le stesse: cambia solo il numero. Per esempio, la carta su chi fattura gli abbonamenti di SDG era la #293 e adesso è la #297.
 
 ## Cosa devi fare
-Niente qui. L'AD le accoda quando la coda ha posto, cioè dopo l'archivio delle carte chiuse, che vuole la firma di Nicola.
+Niente qui. Alle 17:35 la coda aveva posto, e l'AD le ha accodate coi numeri dal 297 al 302. Le copie qui sotto hanno già i numeri nuovi.
 
 ## Cosa non ho verificato
-Se nel frattempo qualcun altro ha usato i numeri dal 293 al 298: prima di accodarle va riguardato il numero più alto.
+Le copie nella coda hanno qualche frase riscritta per leggerle meglio: fa fede la coda.
 
 ---
 
@@ -24,13 +24,13 @@ Se nel frattempo qualcun altro ha usato i numeri dal 293 al 298: prima di accoda
 
 Le 21 carte chiuse che la pulizia non vede sono in M05-002, doppione di AR-895. Le prove che cadevano: `cervello/test/l-archivio-dentro-il-file-che-doveva-alleggerire.test.mjs` (caso 9) e `cervello/test/un-punto-cieco-che-si-scopre-di-rimbalzo.test.mjs` (caso 18). Le carte vanno incollate in cima alla coda, prima della più nuova, nell'ordine qui sotto.
 
-### 🔴 #298 — Dai il sì per scrivere i difetti nuovi nei due registri · ⏳ accodata 2026-12-04 16:25 · @ad
+### 🔴 #302 — Dai il sì per scrivere i difetti nuovi nei due registri · ⏳ accodata 2026-12-04 16:25 · @ad
 
 **In parole semplici.** La radiografia delle quattro repo ha trovato 506 difetti. Sono 244 nella macchina, 179 nel codice del sito, 59 in N8N e 24 nel sito di SDG. Niente è ancora scritto nei registri: c'è solo il prospetto di cosa entrerebbe.
 
 **Cosa cambia per te.** Col tuo sì, il cantiere della macchina prende 244 voci nuove, chiude 36 voci non più vere e ne riapre 9 tornate vere. Il registro del sito prende 179 voci nuove. Sedici voci aperte del cantiere sono falle e diventano riservate.
 
-**Cosa devi fare tu.** Scrivere all'AD «ok 298», oppure dire quali parti no. Il registro del sito si scrive solo dopo il controllo finale della parte del sito.
+**Cosa devi fare tu.** Scrivere all'AD «ok 302», oppure dire quali parti no. Il registro del sito si scrive solo dopo il controllo finale della parte del sito.
 
 **Cosa non ho verificato.** 71 voci nuove del sito toccano lo stesso file di una voce già aperta: prima di scrivere vanno confrontate a una a una, per non fare doppioni.
 
@@ -41,7 +41,7 @@ Dettagli: `consegne/radiografia/2026-12-04-quattro-repo/registri-a-vuoto.json`, 
 
 ---
 
-### 🟡 #297 — Dimmi quali flussi di n8n sono accesi e chi vede il foglio Clienti · ⏳ accodata 2026-12-04 16:25 · @ad
+### 🟡 #301 — Dimmi quali flussi di n8n sono accesi e chi vede il foglio Clienti · ⏳ accodata 2026-12-04 16:25 · @ad
 
 **In parole semplici.** Dal codice non si vede quali flussi di n8n girano davvero. Da questo dipende quanto pesano alcuni difetti: per esempio l'avviso degli errori che sparisce quando si ricarica un flusso.
 
@@ -58,7 +58,7 @@ Dettagli: domande di N01 nel referto `consegne/radiografia/2026-12-04-quattro-re
 
 ---
 
-### 🔴 #296 — Firma i lavori del sito che toccano il database o archiviano pezzi · ⏳ accodata 2026-12-04 16:25 · @ad
+### 🔴 #300 — Firma i lavori del sito che toccano il database o archiviano pezzi · ⏳ accodata 2026-12-04 16:25 · @ad
 
 **In parole semplici.** Le sessioni che hanno letto il codice del sito «da vero senior» hanno proposto 422 semplificazioni. Quasi tutte si possono fare senza di te. Nove cose invece toccano il database vero o archiviano pezzi del sito, e una riaccende il pagamento con carta: quelle dieci le firmi tu.
 
@@ -85,7 +85,7 @@ Dettagli: domande da Q01 (1-3), Q04 (4-8), Q03b (9), Q02b (10) in `consegne/radi
 
 ---
 
-### 🟡 #295 — Decidi otto cose della macchina che può firmare solo tu · ⏳ accodata 2026-12-04 16:25 · @ad
+### 🟡 #299 — Decidi otto cose della macchina che può firmare solo tu · ⏳ accodata 2026-12-04 16:25 · @ad
 
 **In parole semplici.** Tre sessioni diverse hanno trovato lo stesso buco: lo strumento con cui una sessione scrive ai suoi aiutanti non ha nessuna guardia. Il file che lo aggancia lo puoi cambiare solo tu.
 
@@ -110,7 +110,7 @@ Dettagli: M02, M03, N01 (1); M05 (2); M01 (3-6: AR-175, AR-982, AR-518, AR-825, 
 
 ---
 
-### 🟡 #294 — Rispondi alle domande sulle regole vecchie di soldi e calendario · ⏳ accodata 2026-12-04 16:25 · @ad
+### 🟡 #298 — Rispondi alle domande sulle regole vecchie di soldi e calendario · ⏳ accodata 2026-12-04 16:25 · @ad
 
 **In parole semplici.** In più posti la macchina e il sito dicono ancora regole che hai cambiato. Per esempio, il registro dice ancora che il sito è pronto entro domenica 15 novembre.
 
@@ -137,7 +137,7 @@ Dettagli: M03 (1), M05 (2-6), Q03 (7-9, Q03-051 e Q03-075), G01 (10).
 
 ---
 
-### 🔴 #293 — Decidi chi fattura gli abbonamenti di SDG e cosa scrive il suo sito · ⏳ accodata 2026-12-04 16:25 · @ad
+### 🔴 #297 — Decidi chi fattura gli abbonamenti di SDG e cosa scrive il suo sito · ⏳ accodata 2026-12-04 16:25 · @ad
 
 **In parole semplici.** Il sito di SDG non può andare online davvero così. Non dice chi è l'azienda, non ha un'email e non ha l'informativa privacy. Sono tre dei sette bloccanti trovati oggi.
 

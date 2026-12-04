@@ -1,0 +1,352 @@
+{
+  "sessione": "S06",
+  "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+  "aggiornato": "2026-12-04 13:03",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "non_fatto",
+      "perche": "fatta solo metà del lotto: app/api/orders/cod/route.ts e lib/products/prontoPerLaVendita.ts. Il cercatore degli altri 4 file (geocodifica, posizione del negozio, cancellazione account) è stato fermato dai controlli di sicurezza del modello senza risultati, e per regola non l’ho rifatto"
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "lib/stripe/webhook/posta-non-partita.ts",
+      "tests/unit/un-alimento-spostato-in-gastronomia-chiede-allergeni-e-ingredienti.test.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "180-235"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "536-565"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1160-1275"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1985-2240"
+      },
+      {
+        "file": "lib/products/prontoPerLaVendita.ts",
+        "righe": "1-260"
+      },
+      {
+        "file": "lib/products/prontoPerLaVendita.ts",
+        "righe": "570-720"
+      },
+      {
+        "file": "lib/products/prontoPerLaVendita.ts",
+        "righe": "787-896"
+      },
+      {
+        "file": "lib/email/client.ts",
+        "righe": "95-135"
+      },
+      {
+        "file": "lib/email/client.ts",
+        "righe": "265-330"
+      },
+      {
+        "file": "migrations/363_l_obbligo_degli_allergeni_e_una_proprieta_della_categoria.sql",
+        "righe": "1-169"
+      },
+      {
+        "file": "migrations/033_buyer_public_profile_zone_codes.sql",
+        "righe": "95-115"
+      },
+      {
+        "file": "migrations/165_la_coda_email_ha_un_eta_massima.sql",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/category-attributes.ts",
+        "righe": "36-110"
+      },
+      {
+        "file": "lib/category-attributes.ts",
+        "righe": "200-206"
+      },
+      {
+        "file": "lib/category-attributes.ts",
+        "righe": "306-352"
+      },
+      {
+        "file": "lib/products/aiPatch.ts",
+        "righe": "141-181"
+      },
+      {
+        "file": "lib/products/aiPatch.ts",
+        "righe": "398-412"
+      },
+      {
+        "file": "lib/products/aiPatch.ts",
+        "righe": "505-540"
+      },
+      {
+        "file": "lib/products/aiPatch.ts",
+        "righe": "840-900"
+      },
+      {
+        "file": "lib/products/aiPatch.ts",
+        "righe": "1240-1322"
+      },
+      {
+        "file": "app/api/ai/catalog-apply/route.ts",
+        "righe": "55-200"
+      },
+      {
+        "file": "app/api/ai/catalog-apply-bulk/route.ts",
+        "righe": "141-141"
+      },
+      {
+        "file": "app/api/ai/catalog-apply-bulk/route.ts",
+        "righe": "182-182"
+      },
+      {
+        "file": "app/api/ai/catalog-apply-bulk/route.ts",
+        "righe": "200-260"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/apply/route.ts",
+        "righe": "141-144"
+      },
+      {
+        "file": "app/api/ai/catalog-batch/apply/route.ts",
+        "righe": "385-470"
+      },
+      {
+        "file": "app/api/ai/catalog-chat/route.ts",
+        "righe": "70-100"
+      },
+      {
+        "file": "app/api/ai/catalog-chat/route.ts",
+        "righe": "339-339"
+      },
+      {
+        "file": "app/api/ai/catalog-chat/route.ts",
+        "righe": "420-420"
+      },
+      {
+        "file": "app/api/ai/catalog-chat/route.ts",
+        "righe": "472-472"
+      },
+      {
+        "file": "app/api/ai/catalog-chat/route.ts",
+        "righe": "515-515"
+      },
+      {
+        "file": "lib/ai/catalogBatch.ts",
+        "righe": "60-79"
+      },
+      {
+        "file": "lib/ai/catalogBatch.ts",
+        "righe": "139-139"
+      },
+      {
+        "file": "lib/ai/catalogBatch.ts",
+        "righe": "184-212"
+      },
+      {
+        "file": "lib/products/salvataggio-tracciato.ts",
+        "righe": "366-450"
+      },
+      {
+        "file": "lib/products/aiSnapshot.ts",
+        "righe": "20-74"
+      },
+      {
+        "file": "components/SupportProductAssistant.tsx",
+        "righe": "462-530"
+      },
+      {
+        "file": "lib/ordini/recesso-per-categoria.ts",
+        "righe": "1-136"
+      },
+      {
+        "file": "tests/unit/dalla-chat-un-alimento-non-va-in-vendita-senza-i-controlli-del-modulo.test.ts",
+        "righe": "1-260"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "app/api/ai/catalog-apply/route.ts",
+        "comando": "test temporaneo tests/unit/_s06_tmp_l01a.test.ts (cancellato dopo ogni giro; copia nello scratchpad, prove-L01a/) che chiama la rotta vera, aiPatch, prontoPerLaVendita e recesso-per-categoria: npx vitest run tests/unit/_s06_tmp_l01a.test.ts --reporter=verbose",
+        "esito": "9 rossi e 1 verde su 10: i rossi sono S06-001, S06-002, S06-003, il verde è la controprova; rilanciato dal verificatore sul gruppo C: 3 rossi su 3"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "app/api/geocode/route.ts",
+        "perche": "il cercatore della parte B del lotto è stato fermato dai controlli di sicurezza del modello prima di restituire qualcosa; per regola non l’ho rifatto né ripassato"
+      },
+      {
+        "cosa": "lib/geocodifica.ts",
+        "perche": "il cercatore della parte B del lotto è stato fermato dai controlli di sicurezza del modello prima di restituire qualcosa; per regola non l’ho rifatto né ripassato"
+      },
+      {
+        "cosa": "components/StoreLocationPicker.tsx",
+        "perche": "il cercatore della parte B del lotto è stato fermato dai controlli di sicurezza del modello prima di restituire qualcosa; per regola non l’ho rifatto né ripassato"
+      },
+      {
+        "cosa": "lib/account/cancellazione.ts",
+        "perche": "il cercatore della parte B del lotto è stato fermato dai controlli di sicurezza del modello prima di restituire qualcosa; per regola non l’ho rifatto né ripassato"
+      },
+      {
+        "cosa": "il resto di app/api/orders/cod/route.ts (scorte, idempotenza, fasce orarie, annulli, credito)",
+        "perche": "il diff della funzione tocca solo le email del nuovo ordine, già tutte nel registro; le 147 voci del registro su questo file non sono state rilette riga per riga"
+      },
+      {
+        "cosa": "il guardiano della migrazione 363 eseguito su Postgres",
+        "perche": "nelle prove è rifatto in JS; S06-003 è minore e il database rifiuta comunque"
+      },
+      {
+        "cosa": "S06-001 sulle rotte catalog-apply-bulk e catalog-batch/apply eseguite davvero",
+        "perche": "usano lo stesso resolveAiPatch provato via catalog-apply; per queste due rotte solo lettura del codice"
+      },
+      {
+        "cosa": "quanto spesso il modello scrive un nome di sottocategoria sbagliato",
+        "perche": "si misura solo usando la chat vera: è nella prova per la palestra"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S06-001",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "Se il negoziante chiede alla chat di spostare il pane in una sottocategoria scritta in modo appena diverso, il prodotto finisce sulla sola radice «Alimentari», esce da «Panificio» e torna rimborsabile per ripensamento, mentre la scheda prometteva «Alimentari / Pane»",
+      "severita": "grave",
+      "file": "lib/products/aiPatch.ts:525-540 · lib/products/aiPatch.ts:1278-1284 · lib/products/prontoPerLaVendita.ts:673-704 · lib/products/prontoPerLaVendita.ts:817-819 · app/api/ai/catalog-chat/route.ts:420-421 · lib/ai/catalogBatch.ts:201-204 · app/api/ai/catalog-apply/route.ts:128-131 · lib/products/salvataggio-tracciato.ts:422-427 · lib/ordini/recesso-per-categoria.ts:132-136",
+      "descrizione": "Al modello della chat (catalog-chat:420-421) e del lotto (catalogBatch:201-204) arrivano solo le categorie di primo livello: il nome della sottocategoria lo deve indovinare. resolveCategoryId (aiPatch:530-539) cerca la sottocategoria per nome esatto; se non la trova restituisce la radice, e resolveAiPatch scrive category_id = radice (1281). La scheda della proposta mostra «Categoria → alimentari / Pane» (prontoPerLaVendita:818-819) e avvisoSullaPubblicazione non avvisa: su un alimento completo il controllo «dichiarazioni» non trova mancanze e restituisce null (698). La regola «un prodotto in vendita non si sposta sulla sola radice» c'è solo nella porta del modulo (salvataggio-tracciato:422-427), non nelle rotte catalog-apply, catalog-apply-bulk e catalog-batch/apply, che usano tutte resolveAiPatch. Uscito dalla sottocategoria «panificio», il prodotto perde l'esclusione dal recesso calcolata per categoria (segnaIDeperibili). Lo stesso succede se la proposta ripete solo la radice 'alimentari' senza sottocategoria.",
+      "impatto": "Sabato 5/12 il fornaio di Pane Quotidiano scrive alla chat «sposta la focaccia in Pane». La categoria vera si chiama «Panificio»: il modello scrive «Pane», la scheda mostra «Categoria → alimentari / Pane» e lui preme Applica. La focaccia da 3,50 € sparisce dalla pagina Panificio, scheda e carrello non dicono più «escluso dal recesso» e un cliente può chiederne il rimborso per ripensamento. Con «Applica tutte» del lotto può succedere a decine di prodotti insieme.",
+      "fix": "In resolveAiPatch: se arriva una sottocategoria che non si trova, non scrivere la categoria e metterla fra i rifiutati col motivo; se lo slug è la radice attuale, tenere la sottocategoria di adesso. Applicare la regola della sola radice anche in catalog-apply, catalog-apply-bulk e catalog-batch/apply. Mandare al modello anche i nomi delle sottocategorie. Nella scheda mostrare la categoria risolta, non il testo del modello.",
+      "causa_radice": "Il ripiego silenzioso sulla radice in resolveCategoryId, nato quando la radice non aveva conseguenze legali, più la regola della sottocategoria scritta in una sola porta invece che nella libreria condivisa. Vicino, ma diverso per effetto, alla voce aperta «la scheda della chat spegne applica su un alimento vecchio se la proposta nomina una sottocategoria che il server ignora».",
+      "prova": "cp /tmp/claude-0/s/708069439508/scratchpad/prove-L01a/_s06_tmp_l01a.test.ts tests/unit/ && npx vitest run tests/unit/_s06_tmp_l01a.test.ts -t \"C\" --reporter=verbose (chiama la rotta vera catalog-apply con un database finto che restituisce solo le colonne chieste, poi il vero segnaIDeperibili); poi rm del file",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO. [C3] scheda=null, server 200, scritto category_id='alim', escluso dal recesso prima=true dopo=false. [C2] scheda=null, server 200, category_id da 'pane' a 'alim'. [C1] alimento vecchio: scheda=null, server 400 dopo Applica.",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore V01): rilanciata la prova C, 3 rossi su 3 come scritto, nessuna regola nelle migrazioni ferma la sola radice; gravità regge, al limite basso; non riparato dopo la base",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S06-002",
+      "trovato_da": "L01",
+      "dimensione": "frontend-ux",
+      "titolo": "Su un alimento vecchio senza allergeni, la scheda della chat spegne Applica su proposte che il server accetterebbe, e tace su una che il server poi rifiuta",
+      "severita": "minore",
+      "file": "lib/products/prontoPerLaVendita.ts:612-645 · lib/products/prontoPerLaVendita.ts:686-698 · lib/products/aiPatch.ts:843-861 · components/SupportProductAssistant.tsx:510-515",
+      "descrizione": "Novità del 2/12: avvisoSullaPubblicazione passa cambianoAttributi = attributiDiversi(prodotto.attributes, dopo.attributes) (693). Ma il «dopo» viene da schedaDopoLaProposta, che a riga 623 scrive ogni chiave testuale così com'è, mentre il server (caratteristicheDaScrivere, aiPatch:843-861) tiene solo i campi della categoria e le scelte ammesse, toglie gli spazi e accetta anche numeri e booleani. Così una chiave fuori elenco, una scelta non ammessa o lo stesso peso con uno spazio fanno scattare «dichiarazioni» solo nella scheda: su un alimento in vendita senza Allergeni e Ingredienti Applica resta spento (SupportProductAssistant:510-515), mentre il server avrebbe scritto il resto. Al contrario, un peso dato come numero fa tacere la scheda e il server rifiuta dopo Applica. Diverso dalla voce aperta sulla sottocategoria ignorata: qui la causa sono gli attributi.",
+      "impatto": "Lunedì 7/12 il fornaio chiede «migliora la descrizione della focaccia» e il modello aggiunge «formato: Teglia intera». La scheda dice «manca: Allergeni, Ingredienti» e Applica resta grigio, anche se la descrizione nuova sarebbe entrata.",
+      "fix": "In schedaDopoLaProposta usare caratteristicheDaScrivere(patch.attributes, campi della categoria) al posto del ciclo di riga 623: una regola sola col server.",
+      "causa_radice": "La scheda ricostruisce gli attributi con una regola sua; prima del 2/12 la differenza non contava, il nuovo cambianoAttributi l'ha resa visibile.",
+      "prova": "cp /tmp/claude-0/s/708069439508/scratchpad/prove-L01a/_s06_tmp_l01a.test.ts tests/unit/ && npx vitest run tests/unit/_s06_tmp_l01a.test.ts -t \"B\" --reporter=verbose; poi rm del file",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO su B1, B2, B3: scheda mancanti=[Allergeni, Ingredienti], server 200 con la sola descrizione. ROSSO su B4: scheda=null, server 400 «manca: Allergeni, Ingredienti».",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S06-003",
+      "trovato_da": "L01",
+      "dimensione": "api-backend",
+      "titolo": "La regola del 3/12 per «Gastronomia» non scatta mai sulle rotte dell'assistente: leggono le categorie senza la colonna dell'obbligo, e lo spostamento arriva al database che lo rifiuta",
+      "severita": "minore",
+      "file": "app/api/ai/catalog-apply/route.ts:69 · app/api/ai/catalog-apply-bulk/route.ts:141 · app/api/ai/catalog-batch/apply/route.ts:141-144 · app/api/ai/catalog-chat/route.ts:339 · lib/products/prontoPerLaVendita.ts:212-219 · lib/products/prontoPerLaVendita.ts:235 · app/api/ai/catalog-batch/apply/route.ts:423-430",
+      "descrizione": "daCompletareDopoLaModifica legge richiede_dichiarazioni_alimentari (212-219), ma tutte le rotte dell'assistente che la chiamano selezionano solo 'id, name, slug, parent_id', quindi il flag arriva vuoto. Il test del 3/12 è verde solo perché passa il flag a mano. Sulla rotta vera un barattolo spostato in «Gastronomia / Sughi» passa il controllo, la scrittura arriva al guardiano della migrazione 363 che la rifiuta, e il negoziante legge solo il messaggio del database. Nel lotto (423-430) l'errore diventa «scrittura non riuscita» e il lavoro torna «ripetibile» per una regola che non passerà mai, perdendo anche nome e descrizione migliorati. Rafforza la voce aperta sul modulo con le rotte dell'assistente.",
+      "impatto": "Se Nicola segna «Gastronomia» come alimentare dal pannello, ogni spostamento lì fatto dalla chat o da «Applica tutte» finisce in un rifiuto dopo Applica, invece del messaggio unico con l'elenco di cosa manca.",
+      "fix": "Selezionare anche richiede_dichiarazioni_alimentari in catalog-apply, catalog-apply-bulk, catalog-batch/apply e catalog-chat; meglio una lettura condivisa delle categorie. Nel lotto distinguere il rifiuto per regola dal guasto prima di segnare ripetibile.",
+      "causa_radice": "Il flag della 363 è stato aggiunto alla libreria, ma le letture delle categorie sono copie sparse con l'elenco delle colonne scritto a mano.",
+      "prova": "cp /tmp/claude-0/s/708069439508/scratchpad/prove-L01a/_s06_tmp_l01a.test.ts tests/unit/ && npx vitest run tests/unit/_s06_tmp_l01a.test.ts -t \"A\" --reporter=verbose (il database finto restituisce solo le colonne chieste); poi rm del file",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO. [A1] colonne chieste: 'id, name, slug, parent_id'. [A2] la rotta tenta la scrittura in 'sughi' e torna 400 col solo messaggio del database. [A3] controprova verde: col flag la funzione dà [Allergeni, Ingredienti], con le colonne della rotta dà [].",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": "api-backend|sotto una radice con l'obbligo diversa da alimentari il modulo non vede l'obbligo: niente allergeni/ingredienti, la 363 rifiuta",
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S06-004",
+      "trovato_da": "L01",
+      "dimensione": "frontend-ux",
+      "titolo": "Nel lavoro massivo, su un alimento vecchio, gli attributi nuovi vengono scartati con la nota «categoria non cambiata» anche quando la categoria non si stava cambiando",
+      "severita": "minore",
+      "file": "app/api/ai/catalog-batch/apply/route.ts:405-422 · lib/products/prontoPerLaVendita.ts:133-149",
+      "descrizione": "Col nuovo esito «dichiarazioni», anche un cambio dei soli attributi su un alimento in vendita senza allergeni produce mancanti. Il ripiego del lotto toglie categoria, sottocategoria e attributi, scrive il resto e mette la nota «categoria non cambiata, mancano: Allergeni, Ingredienti» (421). La categoria però non era nella proposta, e gli attributi scartati (es. il peso) non vengono nominati.",
+      "impatto": "Dopo «Migliora tutto il catalogo» il fornaio legge su 7 alimenti «categoria non cambiata» e non capisce che il peso proposto non è entrato.",
+      "fix": "Costruire la nota secondo cosa è stato tolto davvero (categoria e/o caratteristiche), nominando i campi scartati.",
+      "causa_radice": "Il ripiego è stato scritto quando solo il cambio di categoria poteva far scattare il controllo; il 2/12 ha aggiunto gli attributi senza aggiornare la frase.",
+      "prova": "Lettura di app/api/ai/catalog-batch/apply/route.ts:405-422 insieme a controlloDellaModifica (lib/products/prontoPerLaVendita.ts:133-149)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "non eseguita (minore)",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "scartati": [],
+  "regressioni": [],
+  "ricontrolli": [],
+  "prove_per_la_palestra": [
+    {
+      "id": "S06-P001",
+      "funzione": "Chat Assistenza: spostare un prodotto in una sottocategoria",
+      "chi": "negozio",
+      "file": "app/api/ai/catalog-apply/route.ts",
+      "dati_di_prova": "negozio di prova in anteprima; focaccia completa (allergeni e ingredienti) in Alimentari / Panificio, in vendita",
+      "passi": "1) aprire la chat sulla focaccia; 2) scrivere «spostala in Pane»; 3) leggere la riga Categoria della scheda; 4) Applica; 5) aprire la scheda pubblica e la pagina Panificio",
+      "atteso": "la focaccia resta in Panificio, o la chat dice che la sottocategoria non esiste, e la scheda dice «escluso dal recesso»",
+      "limite": "dipende da cosa scrive il modello: ripetere 3 volte con frasi diverse"
+    }
+  ],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 3,
+    "permesso_regista": null,
+    "usd": 8.72,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 29,
+      "input": 59,
+      "scritti_cache": 138814,
+      "letti_cache": 4883336,
+      "uscita": 27678,
+      "entrata_totale": 5022209,
+      "con_letture_cache": 5049887,
+      "senza_letture_cache": 166551
+    },
+    "token_subagenti": {
+      "agenti": 3,
+      "turni": 163,
+      "input": 328,
+      "scritti_cache": 405040,
+      "letti_cache": 17601219,
+      "uscita": 141936,
+      "entrata_totale": 18006587,
+      "con_letture_cache": 18148523,
+      "senza_letture_cache": 547304
+    },
+    "nota": "Il lotto unico (275 KB) diviso in due cercatori: A ha finito, B fermato dai controlli di sicurezza del modello. Più un verificatore per il grave. Costo letto con get_session (usage.cost_usd) prima delle ultime scritture: 8,72 $."
+  }
+}

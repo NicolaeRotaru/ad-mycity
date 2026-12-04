@@ -18,7 +18,7 @@ Lo stesso lavoro ha trovato anche 179 difetti veri: 11 su 179 sono gravi.
 Oggi niente: il sito non è stato toccato. Il piano dice cosa fare prima e cosa dopo, perché l'ordine conta più delle singole idee. Se si spezza la cassa prima di sistemare le prove, si rompono 52 prove che leggono il codice come testo invece di provarlo.
 
 ## Cosa devi fare
-Firmare i lavori che toccano il database o che archiviano pezzi del sito: sono nella carta #296, pronta per la coda delle azioni. Il resto parte quando vuoi, una richiesta di unione alla volta.
+Firmare i lavori che toccano il database o che archiviano pezzi del sito: sono nella carta #300, nella coda delle azioni. Il resto parte quando vuoi, una richiesta di unione alla volta.
 
 ## Cosa non ho verificato
 Le righe «dopo» sono stime delle sessioni, non misure. Quando si spezza un file, molte righe si spostano in file nuovi: non spariscono. Nessuna semplificazione è stata provata davvero sul codice.
@@ -52,7 +52,7 @@ Ogni passo è una richiesta di unione sola, con la suite intera verde prima e do
 - Le cronache datate nei commenti: Q02-046 (1.978 righe in un quarto del lotto delle API), Q01-137 (1.410 righe), Q02b-045 (commenti che dicono il contrario del codice).
 - I doppioni: 53 in Q02b, 42 in Q01, 22 in Q02.
 - Il codice morto e i file orfani di Q02b e Q03b.
-- Da archiviare, mai cancellare: Q04-007 i mockup, Q04-008 i documenti di storia, Storybook. Vogliono la tua firma (#296).
+- Da archiviare, mai cancellare: Q04-007 i mockup, Q04-008 i documenti di storia, Storybook. Vogliono la tua firma (#300).
 
 **Passo 4. Una forma sola per le rotte.** Q02-074 un solo messaggio per «non riesco a leggere la richiesta» (oggi 14 frasi diverse). Poi Q02-071: accesso, freno, lettura del corpo e controllo dell'IA dichiarati in un posto solo, in sei passi. L'ultimo chiude per costruzione un difetto aperto sulla provenienza. Q02-076 sposta, rotta per rotta, l'accesso al database dal permesso che scavalca le regole al permesso dell'utente; ogni rotta spostata ha la sua prova sul database locale.
 
@@ -77,7 +77,7 @@ Ogni passo è una richiesta di unione sola, con la suite intera verde prima e do
 - Q04-042 la base unica delle prime 71 migrazioni: provato che lo schema ricostruito è identico. Serve una riga nel registro delle migrazioni della produzione.
 - Q04-019 la fotografia generata dello schema, controllata dalla CI.
 
-### 3. Le firme che servono (carta #296, in `consegne/radiografia/2026-12-04-quattro-repo/carte-da-accodare.md`)
+### 3. Le firme che servono (carta #300, in `consegne/radiografia/2026-12-04-quattro-repo/carte-da-accodare.md`)
 Le migrazioni applicate in produzione (Q01, per togliere i ripieghi) · lo sconto del ritiro, che vale sempre zero · le due funzioni nuove del database · la base unica delle migrazioni · Storybook · l'archivio di documenti e mockup · il listino dell'agenzia in una casa sola · il nome delle migrazioni dopo la 999zo · la lingua del sito · la carta che si riaccende solo dopo aver sistemato il suo percorso (Q02b, voce già aperta nel registro del sito).
 
 ### 4. Cosa non è stato guardato

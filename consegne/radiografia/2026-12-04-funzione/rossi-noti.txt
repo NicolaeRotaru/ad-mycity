@@ -1,0 +1,23 @@
+ramo S01 claude/busy-cray-zr9sr5-sito-s01
+ramo S01b claude/busy-cray-zr9sr5-sito-s01b
+ramo S02 claude/busy-cray-zr9sr5-sito-s02
+ramo S03 claude/busy-cray-zr9sr5-sito-s03
+ramo S04 claude/busy-cray-zr9sr5-sito-s04
+ramo S05 claude/busy-cray-zr9sr5-sito-s05
+finita S01
+finita S01b
+finita S03
+finita S04
+finita S02
+finita S05
+ramo S07 claude/busy-cray-zr9sr5-sito-s07
+ramo S06 claude/busy-cray-zr9sr5-sito-s06
+ramo S08 claude/busy-cray-zr9sr5-sito-s08
+ramo S09 claude/busy-cray-zr9sr5-sito-s09
+ramo S10 claude/busy-cray-zr9sr5-sito-s10
+ramo S12 claude/busy-cray-zr9sr5-sito-s12
+finita S08
+finita S09
+finita S12
+finita S06
+finita S07
