@@ -49,9 +49,9 @@ Dettagli: il piano è `consegne/social/campagne/2027-01-piacenza-accesa/PIANO-PU
 
 ---
 
-### 🔴 #295 — Fai controllare a un esperto che la campagna non sia un concorso a premi · 🗄️ superata 2026-12-04 00:24 · @legale-privacy
+### 🔴 #295 — Fai controllare a un esperto il rischio di concorso a premi · ⏳ accodata 2026-12-03 23:20, superata 2026-12-04 00:24 · @legale-privacy
 
-**Stato:** 🗄️ SUPERATA 2026-12-04 00:24, accodata 2026-12-03 23:20 per il via del 7 dicembre. La campagna ora parla solo ai titolari (Nicola, 2026-12-04 00:10): niente più nomine dei cittadini e niente video regalati alle botteghe scelte, quindi il dubbio sul concorso a premi non c'è più. La card resta qui come storia.
+**Stato:** 🗄️ SUPERATA 2026-12-04 00:24. Era per il via del 7 dicembre. La campagna ora parla solo ai titolari (Nicola, 2026-12-04 00:10): niente più nomine dei cittadini e niente video regalati alle botteghe scelte, quindi il dubbio sul concorso a premi non c'è più. La card resta qui come storia.
 
 **In parole semplici.** Nella campagna di MyCity le persone scrivono il nome di una bottega, e noi ne scegliamo fino a tre a settimana per dedicare loro un video. Chi scrive non riceve niente e non compra niente. Per questo, secondo me, non è un concorso a premi.
 C'è però un dubbio. La legge sui concorsi (DPR 430/2001) vale anche per i premi dati ai negozianti. Un video regalato a una bottega scelta perché la nominano in tanti potrebbe essere letto così.
