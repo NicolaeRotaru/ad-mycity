@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-04 00:26",
+  "aggiornato": "2026-12-04 15:45",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -2587,6 +2587,26 @@
         "consegne/social/collaudo-gennaio-2027.md",
         "creativi/studio-social/output"
       ]
+    },
+    {
+      "id": "strategia.negozi-tramite-altri",
+      "nome": "Far entrare i negozi tramite altri, senza visite di Nicola",
+      "valore": "Il lavoro di adesso ha un obiettivo solo: far entrare su MyCity più negozi possibile (Nicola, 2026-12-04 verso le 14:00: «dobbiamo concentrare tutta la nostra energia sul inserire negozi»). Ci si arriva tramite altri, cioè le persone e gli enti che i negozianti già ascoltano: associazioni di categoria, Vita in Centro, Comune e Hub urbano, fornitori che passano in negozio ogni settimana (torrefazioni, distributori di bevande, tecnici della cassa) e agenti. Nicola e la macchina non vanno fisicamente nei negozi a vendere (Nicola: «senza dover noi fisicamente [andare] nei negozi, perché non siamo abbastanza competenti»). Il traguardo è che i negozi entrino da soli, in massa. La strategia proposta è in consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md; le scelte sono nelle carte #315-#319.",
+      "fonte": "Nicola, chat con l'AD del 2026-12-04",
+      "aggiornato": "2026-12-04 14:52",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "bando.hub-urbano-2026",
+      "nome": "bando.hub-urbano-2026",
+      "valore": "Bando imprese Hub urbano del Comune di Piacenza 2026: aperto, domande entro l'11/1/2027. 400.000 euro (Comune e Regione), contributo a fondo perduto del 60%, da 3.000 a 20.000 euro per sede (non chiaro se spesa o contributo), graduatoria per merito. Paga solo investimenti: locali, attrezzature, arredi, vetrine, insegne, digitalizzazione e innovazione dell'offerta. Il canone mensile MyCity probabilmente NON conta (non è un investimento); può contare un lavoro digitale una tantum. Serve aderire all'accordo di partenariato dell'Hub (possibile fino alla scadenza). Sportello tecnico il giovedì in via Beverora. Esclusi: compro oro, banche, sanità privata, giochi e scommesse, distributori automatici, locali da ballo. Mai dire «te lo paga il Comune». Testo ufficiale non ancora aperto: confermato da otto fonti concordi.",
+      "fonte": "WebSearch estesa 2026-12-04 16:30: comune.piacenza.it/it/news/bando-imprese, liberta.it, unionecommerciantipc.it, piacenza24.eu, artigianipiacenza.it, piacenzasera.it, emiliaromagnanews24.it, quotidianopiacenza.online",
+      "aggiornato": "2026-12-04 15:45",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
     }
   ]
 }
