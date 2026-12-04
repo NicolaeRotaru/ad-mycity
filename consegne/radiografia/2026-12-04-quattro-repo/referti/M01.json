@@ -1,7 +1,7 @@
 {
   "sessione": "M01",
   "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
-  "aggiornato": "2026-12-04 12:43",
+  "aggiornato": "2026-12-04 12:44",
   "finita": false,
   "lotti": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "id": "L02",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     },
     {
@@ -212,6 +212,50 @@
       {
         "file": "cervello/ricuci-corsie.mjs",
         "righe": "186-330"
+      },
+      {
+        "file": "cervello/due-case.mjs",
+        "righe": "630-840"
+      },
+      {
+        "file": "cervello/entrate-senza-cancello.mjs",
+        "righe": "130-240"
+      },
+      {
+        "file": "cervello/tasso-regole.mjs",
+        "righe": "80-105"
+      },
+      {
+        "file": "cervello/prova-sito.mjs",
+        "righe": "60-135"
+      },
+      {
+        "file": "cervello/sentinella-dati.mjs",
+        "righe": "838-870"
+      },
+      {
+        "file": "cervello/lavori-hanno-la-corsia.mjs",
+        "righe": "40-110"
+      },
+      {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "righe": "1-30, 56-130, 214-350"
+      },
+      {
+        "file": "pannello/src/lib/metriche-cabina.ts",
+        "righe": "1-92"
+      },
+      {
+        "file": "pannello/src/lib/economia.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "pannello/src/app/api/report/route.ts",
+        "righe": "15-80"
+      },
+      {
+        "file": "pannello/src/app/page.tsx",
+        "righe": "815-865, 4012-4056"
       }
     ],
     "file_eseguiti": [
@@ -344,6 +388,26 @@
         "file": "cervello/test/il-cancello-all-ingresso-del-registro.test.mjs",
         "comando": "node --test cervello/test/il-cancello-all-ingresso-del-registro.test.mjs",
         "esito": "11 verdi; con le mutazioni 9/2 e 10/1"
+      },
+      {
+        "file": "cervello/test/due-case.test.mjs",
+        "comando": "node --test --test-name-pattern=\"AR-1168|CURA ①\" cervello/test/due-case.test.mjs",
+        "esito": "4 verdi; con la mutazione rosso"
+      },
+      {
+        "file": "cervello/tasso-regole.mjs",
+        "comando": "node cervello/tasso-regole.mjs --json",
+        "esito": "exit 0, silenzio true"
+      },
+      {
+        "file": "cervello/lavori-hanno-la-corsia.mjs",
+        "comando": "node cervello/lavori-hanno-la-corsia.mjs",
+        "esito": "exit 0"
+      },
+      {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "comando": "node <scratchpad>/guasto.mjs e staff.mjs (copie con letture finte)",
+        "esito": "7 su 7 connected:true con zeri; staff contato fra i clienti"
       }
     ],
     "non_guardato": [
@@ -366,6 +430,14 @@
       {
         "cosa": "le regole del ramo main su GitHub (AR-825, AR-833)",
         "perche": "GitHub è vietato a questa radiografia"
+      },
+      {
+        "cosa": "prova-sito sul sito (AR-1025)",
+        "perche": "la copia non ha le dipendenze del sito"
+      },
+      {
+        "cosa": "le tabelle del database vero (impostazioni, lavori)",
+        "perche": "il database vero è vietato a questa radiografia"
       }
     ]
   },
@@ -1251,6 +1323,201 @@
       "verificato": false,
       "verificato_da": null,
       "nota": "Rosso col difetto, provato: tolti i controlli del parser in vagliaMutante, 2 rossi; con main che salta vagliaMutante alla riga 277, 1 rosso (⑨). Copia rimessa a posto dopo ogni prova."
+    },
+    {
+      "id": "AR-1005",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test --test-name-pattern=\"AR-1168|CURA ①\" cervello/test/due-case.test.mjs, poi la stessa prova con uno script inesistente nel suo ciclo (mutazione, poi rimessa a posto) · cervello/conta-verdetti-muti.mjs:348 · cervello/test/due-case.test.mjs:436",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "4 verdi su 4; con la mutazione la prova diventa rossa e lascia nella cartella temporanea una copia da 235 MB",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il calendario è riparato: la casa porta i commit veri (AR-1168). Restano due difetti: l'ora si legge nel fuso del commit (:348) e la pulizia sta dopo le asserzioni, fuori dal finally (:436).",
+      "falla": false
+    },
+    {
+      "id": "AR-1007",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/finestra.mjs (inizioFinestra ed entrateSenzaVerde veri su 600 corse finte, lette le ultime 500 come fa tutte() con 5 pagine) · cervello/entrate-senza-cancello.mjs:172, 177, 237",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "{\"da\":\"2026-08-08\",\"contate\":[1590],\"vere\":[1010,1040,1070,1590],\"esce_con_tetto_3\":0}",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il codice non è cambiato e la prova :58 difende ancora la finestra mobile. Il conto vero su GitHub non l'ho rifatto (vietato).",
+      "falla": false
+    },
+    {
+      "id": "AR-1008",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-1010",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/tasso-regole.mjs --json · conteggio in MyCity-Vault/90-Memoria-AI/auto-coscienza/apprendimento.json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 0: correzioni 0, misurabile false, silenzio true; l'ultima lezione caso_studio_nicola è del 6/9; «pronto per operare» compare 0 volte",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "tasso-regole.mjs:101 e la prova :159 sono invariati: il silenzio vale senza chiedere se un raccoglitore ha girato. La tabella dei lavori del database non l'ho letta (vietato).",
+      "falla": false
+    },
+    {
+      "id": "AR-1025",
+      "gravita": "grave",
+      "esito": "non_verificabile",
+      "prova": "cervello/prova-sito.mjs:83 (il passo è ancora «vitest related»)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nessun comando lanciabile: la copia non ha le dipendenze del sito né una cartella marketplace/",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La cura sta nel sito (#262, unita il 28/10 15:15 secondo DECISIONI). Per chiudere la voce va lanciato prova-sito su una copia del sito con le dipendenze.",
+      "falla": false
+    },
+    {
+      "id": "AR-1026",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e \"passi(['app/cart/page.tsx'])\" su cervello/prova-sito.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "il passo vitest è solo «related --run --reporter=dot --passWithNoTests app/cart/page.tsx»; passi() riceve soltanto i file, non il repo",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessun passo aggiunge le prove che nominano il percorso del file. Il caso sul sito non l'ho rifatto (qui non c'è vitest).",
+      "falla": false
+    },
+    {
+      "id": "AR-1032",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e puntiCheScrivono() · node cervello/lavori-hanno-la-corsia.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "trova 3 punti che scrivono e sentinella-dati.mjs non c'è; il guardiano esce 0 con «tutti i 4 corpi portano la corsia»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "In cervello/sentinella-dati.mjs:842-845 la richiesta parte senza negozio_id; il guardiano (:60) riconosce solo la forma «-X POST». Il rifiuto del database non l'ho visto (vietato).",
+      "falla": false
+    },
+    {
+      "id": "AR-1036",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/staff.mjs (copia di pannello/src/lib/marketplace-db.ts con una lettura finta e i dati nella forma del 5/11)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "clienti 3, dormienti 1, problemi 1, carrelli in 7 giorni 3, di cui 2 dello staff (amministratore e negozio)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessun filtro per staff o account di prova: i carrelli si leggono senza user_id (metriche-cabina.ts:76) e i problemi sono tutti gli annullati (marketplace-db.ts:350). Il file è cambiato il 3/12 (#1149), ma non su questo.",
+      "falla": false
+    },
+    {
+      "id": "AR-1037",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/badge.ts (le righe di pannello/src/app/page.tsx:851-865 e la regola del badge di :4038-4040)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "gli zeri contano come caselle accese: «0», «€ 0» e «0%» danno true; solo un valore assente è spento",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "StellePolari compare solo in StatoNumeriVault.tsx:129, dentro Memoria; la pagina non dice nulla su apertura, carta o stella polare. Il 15/11 è passato: «giorni al lancio» non vale più, il resto sì.",
+      "falla": false
+    },
+    {
+      "id": "AR-1038",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e \"calcolaRunway(0,0,1.5)\" su pannello/src/lib/economia.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "{collegato:true, burn_netto:-1.5, runway_mesi:null, sostenibile:true}",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "economia.ts:34 è invariato; NumeriReport.tsx:565-566 mostra il riquadro verde e cassa/route.ts mette la spesa a 0 se manca. La tabella delle impostazioni del database non l'ho letta.",
+      "falla": false
+    },
+    {
+      "id": "AR-1039",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "pannello/src/components/NumeriReport.tsx:643 · pannello/src/app/api/report/route.ts:20-28 · registro ad.uso-e-crediti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "la frase promette il report «al prossimo giro del worker»; la rotta accoda senza guardare il worker; il registro (24/11) dice che il server resta spento per sempre",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Peggio di come è scritto: il worker non tornerà, quindi la promessa è falsa per sempre. Nel repo la coda dei lavori la svuotano solo programmi del server.",
+      "falla": false
+    },
+    {
+      "id": "AR-1040",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "pannello/src/app/api/metriche/unit/route.ts:16, 20-21 · metriche/route.ts:152 · acquisizione/route.ts:22 · NumeriReport.tsx:476, 538",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nel codice la commissione di riserva è 12 e la consegna 0; il registro pricing.commissione dice 10% (26/11), consegna e fattorino valgono 3 euro l'una",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La tabella delle impostazioni non l'ho letta: se lì c'è 10, la casella mostra 10. Ma la riserva al 12% e i 3 euro di consegna e fattorino messi a zero restano nel codice.",
+      "falla": false
+    },
+    {
+      "id": "AR-1041",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/guasto.mjs (una lettura finta che risponde 500 a ogni richiesta)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "7 funzioni su 7 dicono connected:true con gli zeri (repeat_rate 0, clienti_totali 0…); solo getMetriche segnala dati_affidabili:false",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "selectRows (pannello/src/lib/marketplace-db.ts:128-130) butta via l'esito della lettura. La usano retention, ritmi, negozi, catalogo, margine, payout e acquisizione.",
+      "falla": false
+    },
+    {
+      "id": "AR-1042",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "pannello/src/components/NumeriReport.tsx:109-119 · marketplace-db.ts:369 · git grep -i \"conto.*sera\\|lunedì\\|bonific\" -- pannello/src",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "le schede sono le stesse 11; le coorti sono per mese, senza la finestra a 8 settimane e senza le soglie 40% e 25%; nessun conto della sera né bonifico del lunedì",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il registro dice che il conto della sera «gira nel Pannello», ma nel codice del Pannello non esiste.",
+      "falla": false
+    },
+    {
+      "id": "AR-1043",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/staff.mjs · git grep \"charges_enabled\\|payouts_enabled\\|details_submitted\" -- pannello/src",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "conta 1 negozio per un venditore senza nessun dato Stripe; git grep trova 0 righe (exit 1)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "«Attivi» conta ogni venditore (marketplace-db.ts:338); l'elenco mostra solo nome e data (lista/route.ts:59-60). Lo stato Stripe vero del negozio non l'ho letto.",
+      "falla": false
     }
   ],
   "numeri": [
@@ -1282,7 +1549,7 @@
   ],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 9,
+    "agenti": 11,
     "permesso_regista": "Regista B, 4/12 12:44: fino a 15 subagenti (i rilanci dei lotti fermi sul permesso, un verificatore per L03, uno o due per le chiusure di L02/L06/L07 raggruppate per argomento) e fino a 55 $ (presi dal risparmio di Q01); a 55 $ ci si ferma e le chiusure non verificate vanno al controllore finale con verificato false. Speso alle 12:40: 32,48 $.",
     "usd": null,
     "usd_perche": null,
