@@ -38,3 +38,31 @@ node monta.mjs apertura1           # circa 2 minuti
 node monta.mjs apertura1 --prova   # un fotogramma per inquadratura in _tmp-apertura1/
 cd /home/user/ad-mycity && node creativi/studio-social/controlla-reel.mjs consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/lancio-A-apertura1.mp4
 ```
+
+## Versione con le clip vere (pronta, in attesa delle clip)
+
+**In parole semplici.** Nicola voleva immagini vere che si muovono, non disegni. Il montaggio per questo è pronto. Le scritte, la voce, la musica e i tempi sono quelli di oggi. Sotto le scritte vanno le 8 clip del generatore. Le clip vere non sono ancora arrivate: ho provato tutto con 8 clip finte, fatte con colori che si muovono.
+
+**Cosa cambia per te.** Quando le clip arrivano dalla scheda, basta un comando e esce `lancio-A-vero.mp4`. Esempio: al secondo 2 il portico è una clip vera e le tre luci si spengono una dopo l'altra, con i «clac». Le liste dei clienti e il messaggio «ENTRO» restano disegnati, ma sopra la clip del telefono. Dietro ogni scritta c'è una fascia scura morbida, così si legge anche su una clip chiara. Tutte le scritte stanno dentro la zona sicura.
+
+**Cosa devi fare.** Niente adesso. Quando le clip sono pronte, il comando sotto le monta. Poi guarda il video: le tre luci vanno tarate sulla clip vera.
+
+**Cosa non ho verificato.** Non ho visto il montaggio con clip vere. Le tre zone che si spengono sono posizioni a caso: sulla clip vera del portico vanno spostate. Non so se i tagli sulle clip vere cadono su un gesto. Il file di prova non è stato guardato su un telefono, e l'audio non l'ha ascoltato nessuno.
+
+### Dettagli tecnici
+
+- Comando (da questa cartella; le clip stanno in `<cartella uscite>/<scena>/vincitrice.mp4`):
+
+```
+export PLAYWRIGHT_PATH=/opt/node22/lib/node_modules/playwright
+node monta.mjs vero --clip /home/user/ad-mycity/creativi/generatore/uscite    # esce lancio-A-vero.mp4, circa 1,5 minuti
+node monta.mjs vero --clip <cartella> --prova                                  # un fotogramma delle scritte per inquadratura
+node monta.mjs vero --clip _segnaposto                                         # prova con le clip finte: esce lancio-A-vero-segnaposto.mp4
+cd /home/user/ad-mycity && node creativi/studio-social/controlla-reel.mjs consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/lancio-A-vero.mp4
+```
+- Come funziona: `montaggio.html` con `setVero(true)` disegna solo le scritte, le fasce scure e gli elementi d'interfaccia su sfondo trasparente (PNG con alfa, scritte ridotte del 10% e dentro x 120-960). `monta.mjs` taglia le clip e ffmpeg compone lo strato sopra. Se manca una clip, il comando si ferma e dice quale. Audio e tempi sono gli stessi di `apertura1`.
+- Quale clip sta sotto cosa: tabella `SOTTO` in `monta.mjs` (scena, secondo di partenza `ss`, velocità `v` fino a 0,8, ingrandimento `z`, punto di ritaglio `px`/`py`, `flip`). Per cambiare un abbinamento basta una riga.
+- Le luci: tre cerchi scuri a morbido in `LUCI_ZONE` (`montaggio.html`) più un velo che sale piano. Si accendono a 1,7 / 1,95 / 2,2 s con i «clac» di oggi. La clip `portico` nel secondo taglio è ingrandita 1,25×: tarare le zone dopo il primo montaggio vero.
+- Voci e musica: `apertura1` e le versioni in archivio restano com'erano.
+- Uscita di controlla-reel sul segnaposto: verde. 1080×1920, 25,3 s, prima inquadratura 1,1 s, mediana 1,5 s, -14 LUFS. Il primo giro era rosso (2,6 s): le due inquadrature iniziali erano la stessa clip senza taglio visibile; ora la seconda è ingrandita.
+- Foglio dei fotogrammi: `foglio-vero-segnaposto.png`.

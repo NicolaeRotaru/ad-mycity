@@ -28,7 +28,7 @@ const USCITA = resolve(oi > 0 ? process.argv[oi + 1] : join(QUI, VERO ? (SEGNAPO
 const SCENE = ['portico', 'gennaio', 'serranda', 'bottega', 'telefono', 'sacchetto', 'banco', 'vetrina'];
 const SOTTO = {
   via1:       { scena: 'portico',   ss: 0.0, v: 1.0 },
-  via2:       { scena: 'portico',   ss: 1.1, v: 0.96 },                       // le luci si spengono qui (maschere in montaggio.html)
+  via2:       { scena: 'portico',   ss: 0.9, v: 0.9, z: 1.25, px: 0.5, py: 0.3 }, // taglio con avvicinamento: le luci si spengono qui (maschere in montaggio.html)
   calendario: { scena: 'gennaio',   ss: 0.0, v: 1.0 },
   strada:     { scena: 'gennaio',   ss: 1.0, v: 0.9, z: 1.3, px: 0.7, py: 0.5 },
   serranda1:  { scena: 'serranda',  ss: 0.0, v: 1.0 },
