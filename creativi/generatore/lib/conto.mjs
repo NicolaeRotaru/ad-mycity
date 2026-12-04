@@ -9,11 +9,17 @@ export const SECONDI_STIMATI = {
   rife: 15,          // RIFE ×2 su 81 fotogrammi
   immagine: 45,      // Qwen-Image + Lightning 8 passi, misurato 44-60 s il 3/12 (download escluso)
   ingrandimento: 312, // SeedVR2 3B fino a 1080p, una clip (misura di altri su 5090, non nostra)
-  preparazione: 600, // installare ComfyUI e i nodi, caricare i modelli in memoria
+  preparazione: 600, // installare ComfyUI e i nodi, caricare i modelli in memoria (avvia.sh, fuori dall'orologio di esegui.py)
+  chiusura: 300,     // riportare a casa le uscite e spegnere la scheda
 };
+export const FOTOGRAMMI_RIFERIMENTO = 81; // i secondi qui sopra sono per una clip di 81 fotogrammi
+export const TETTO_MASSIMO = 20; // dollari per una prova: un tetto più alto non passa dal comando, va deciso a parte con Nicola
 export const SCHEDA_TIPO = { prezzoOra: 0.45, prezzoGb: 0.006, mbAlSecondo: 200 }; // RTX 5090; il traffico va da 0 a 0,012 $/GB
 
 /**
+ * Clip veloci, piene e ingrandimenti si contano in clip da 81 fotogrammi: una clip da 53 vale 53/81. Il lavoro cresce
+ * più che in proporzione coi fotogrammi, quindi per le clip più corte la stima sbaglia dalla parte prudente.
+ * (Collaudo del 4/12, G6: prima una scena da 8 s costava come una da 2.)
  * @param {{clipVeloci:number, clipPiene:number, immagini:number, ingrandimenti:number, gb:number}} lavoro
  * @param {{prezzoOra?:number, prezzoGb?:number, mbAlSecondo?:number}} [scheda]
  */
@@ -24,13 +30,14 @@ export function preventivo(lavoro, scheda = {}) {
     + lavoro.immagini * SECONDI_STIMATI.immagine
     + lavoro.ingrandimenti * SECONDI_STIMATI.ingrandimento;
   const secScarica = (lavoro.gb * 1024) / s.mbAlSecondo;
-  const secTotali = SECONDI_STIMATI.preparazione + secScarica + secGenera;
+  const secTotali = SECONDI_STIMATI.preparazione + SECONDI_STIMATI.chiusura + secScarica + secGenera;
   const costoOre = (secTotali / 3600) * s.prezzoOra;
   const costoTraffico = lavoro.gb * s.prezzoGb;
   const r = (x) => Math.round(x * 100) / 100;
   return {
     minuti: Math.round(secTotali / 60),
     minutiGenerazione: Math.round(secGenera / 60),
+    minutiEsegui: Math.round((secScarica + secGenera) / 60), // quelli che girano dentro esegui.py: scarico e generazione
     costoOre: r(costoOre),
     costoTraffico: r(costoTraffico),
     totale: r(costoOre + costoTraffico),
@@ -39,9 +46,25 @@ export function preventivo(lavoro, scheda = {}) {
   };
 }
 
+/** Il tetto scritto da chi lancia: un numero di dollari, anche con la virgola («2,5»). NaN se non è un numero. */
+export function leggiTetto(testo) {
+  if (testo === undefined || testo === null || String(testo).trim() === '') return NaN;
+  return Number(String(testo).trim().replace(',', '.'));
+}
+
+/**
+ * I minuti che la scheda può girare dentro esegui.py senza superare il tetto: il tetto meno il traffico, diviso il
+ * prezzo all'ora, meno la preparazione e la chiusura che girano fuori. È la stessa somma del preventivo letta al
+ * contrario: se il preventivo sta sotto il tetto, questi minuti bastano per il lavoro stimato.
+ */
+export function minutiConcessi(tetto, prezzoOra, costoTraffico = 0) {
+  return ((tetto - costoTraffico) / prezzoOra) * 60 - (SECONDI_STIMATI.preparazione + SECONDI_STIMATI.chiusura) / 60;
+}
+
 /** Ferma tutto se il preventivo supera il tetto firmato. */
 export function controllaTetto(prev, tetto) {
-  if (!(tetto > 0)) return 'manca il tetto in dollari: nessuna scheda si accende senza un tetto firmato da Nicola';
+  if (typeof tetto !== 'number' || Number.isNaN(tetto) || tetto <= 0) return 'manca il tetto in dollari (un numero, per esempio 2.5): nessuna scheda si accende senza un tetto firmato da Nicola';
+  if (!Number.isFinite(tetto) || tetto > TETTO_MASSIMO) return `il tetto (${tetto} $) è oltre il massimo per una prova (${TETTO_MASSIMO} $): un tetto più alto si decide a parte con Nicola`;
   if (prev.totale > tetto) return `il preventivo (${prev.totale} $) supera il tetto (${tetto} $): togli varianti o scene, o chiedi un tetto nuovo`;
   return null;
 }

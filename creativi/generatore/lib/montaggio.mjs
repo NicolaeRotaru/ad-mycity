@@ -11,29 +11,83 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
+import { aCapo } from './scritte.mjs';
+
+export { aCapo };
 
 export const FORMATO = { w: 1080, h: 1920, fps: 30 };
 export const GRADO = 'eq=contrast=1.04:saturation=1.05,noise=alls=6:allf=t,unsharp=5:5:0.35';
 export const FONT = '/usr/share/fonts/opentype/inter/Inter-Bold.otf';
 export const ZONA_SICURA = { alto: 0.14, basso: 0.30 };
 
-function ff(args, cosa) {
-  const r = spawnSync('ffmpeg', ['-nostdin', '-y', '-hide_banner', ...args], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 600_000 });
+function ff(args, cosa, cwd = undefined) {
+  const r = spawnSync('ffmpeg', ['-nostdin', '-y', '-hide_banner', ...args], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 600_000, cwd });
   if (r.error) throw new Error(`ffmpeg non parte (${cosa}): ${r.error.message}`);
   if (r.status !== 0) throw new Error(`ffmpeg fallisce (${cosa}): ${(r.stderr || '').trim().split('\n').slice(-3).join(' · ')}`);
   return r;
 }
 
-/** Va a capo da sola: righe di al massimo `max` caratteri, al massimo tre righe. */
-export function aCapo(testo, max = 18) {
-  const righe = [];
-  for (const parola of String(testo).trim().split(/\s+/)) {
-    const ultima = righe[righe.length - 1];
-    if (ultima && (ultima + ' ' + parola).length <= max) righe[righe.length - 1] = ultima + ' ' + parola;
-    else righe.push(parola);
+/** Un montaggio che non parte perché qualcosa non va nel piano o nei file: genera.mjs esce 1, non 2. */
+export class NonSiMonta extends Error {
+  constructor(errori) { super(errori.join('\n')); this.errori = errori; }
+}
+
+/** Durata e tracce di un file, con ffprobe. */
+export function sonda(file) {
+  const r = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type', '-of', 'json', file], { encoding: 'utf8', timeout: 60_000 });
+  if (r.error) throw new Error(`ffprobe non parte: ${r.error.message}`);
+  if (r.status !== 0) return { leggibile: false };
+  const j = JSON.parse(r.stdout || '{}');
+  const tipi = (j.streams || []).map((x) => x.codec_type);
+  return { leggibile: true, durata: Number(j.format?.duration) || 0, video: tipi.includes('video'), audio: tipi.includes('audio') };
+}
+
+/**
+ * Le riprese vere e i file audio del piano, guardati prima di spendere e prima di montare (collaudo del 4/12, G14):
+ * una ripresa più corta di quello che si chiede, o senza suono quando si vuole il suono della ripresa, prima si
+ * scopriva dopo minuti di codifica, con un messaggio di ffmpeg che non diceva quale scena.
+ * @param {boolean} [mancantiSonoErrori=false]  al montaggio un file che manca è un errore; prima è solo un avviso
+ */
+export function controllaFile(piano, cartellaPiano, { mancantiSonoErrori = false } = {}) {
+  const errori = [], avvisi = [];
+  const manca = (cosa) => (mancantiSonoErrori ? errori : avvisi).push(cosa);
+  for (const s of piano.scene) {
+    if (s.tipo === 'vero') {
+      const f = resolve(cartellaPiano, s.video);
+      if (!existsSync(f)) { manca(`scena ${s.id}: manca la ripresa ${s.video}`); continue; }
+      const m = sonda(f);
+      const serve = Number(s.da ?? 0) + s.secondi;
+      if (!m.leggibile || !m.video) errori.push(`scena ${s.id}: la ripresa ${s.video} non si legge come video`);
+      else if (m.durata + 0.05 < serve) errori.push(`scena ${s.id}: la ripresa dura ${m.durata.toFixed(2)} s, ma la scena ne chiede ${serve.toFixed(2)} (da ${Number(s.da ?? 0)} per ${s.secondi})`);
+      if (m.leggibile && s.suono === 'ripresa' && !m.audio) errori.push(`scena ${s.id}: vuole il suono della ripresa, ma ${s.video} non ha l'audio`);
+    }
+    if (s.suono && s.suono !== 'ripresa' && !existsSync(resolve(cartellaPiano, s.suono))) manca(`scena ${s.id}: manca il suono ${s.suono}`);
   }
-  if (righe.length > 3) throw new Error(`scritta troppo lunga per un reel («${testo}»): al massimo tre righe da ${max} caratteri`);
-  return righe.join('\n');
+  for (const campo of ['musica', 'voce']) if (piano[campo] && !existsSync(resolve(cartellaPiano, piano[campo]))) manca(`${campo}: manca il file ${piano[campo]}`);
+  return { errori, avvisi };
+}
+
+/**
+ * Il cancello del giudice (collaudo del 4/12, G1): una scena generata entra nel reel solo se la scheda l'ha data
+ * «buona». Una scena da rifare entra solo se qualcuno l'ha guardata a schermo intero e la accetta per nome.
+ * @param {object|null} esito  esito.json della scheda
+ * @param {string[]} accetta   le scene da rifare accettate a mano
+ */
+export function controllaPromosse(piano, esito, accetta = []) {
+  const errori = [];
+  const generate = piano.scene.filter((s) => s.tipo === 'genera');
+  for (const id of accetta) if (!generate.some((s) => s.id === id)) errori.push(`--accetta-da-rifare: la scena «${id}» non c'è, o non è generata`);
+  if (!generate.length) return errori;
+  if (!esito) return [...errori, 'manca esito.json della scheda: senza il voto del giudice le clip generate non entrano nel reel'];
+  for (const s of generate) {
+    const st = esito.scene?.[s.id];
+    if (!st) { errori.push(`scena ${s.id}: la scheda non l'ha giudicata`); continue; }
+    if (st.stato === 'buona' || (accetta.includes(s.id) && st.vincitrice)) continue;
+    const perche = st.motivo || (st.motivi || []).join('; ') || 'nessun motivo scritto';
+    errori.push(`scena ${s.id}: il giudice l'ha data «${st.stato}»${st.voto !== undefined ? ` (voto ${st.voto})` : ''}: ${perche}. `
+      + (st.vincitrice ? `Rifalla, oppure guardala a schermo intero e montala lo stesso con --accetta-da-rifare ${s.id}` : 'Va rifatta: non c\'è nessuna clip da montare'));
+  }
+  return errori;
 }
 
 /**
@@ -42,10 +96,13 @@ export function aCapo(testo, max = 18) {
  * @param {string} cartellaPiano  la cartella del piano (i percorsi delle riprese vere sono relativi a lei)
  * @param {string} uscite  la cartella delle uscite della scheda (uscite/<scena>/vincitrice.mp4)
  */
-export function sorgenti(piano, cartellaPiano, uscite) {
+export function sorgenti(piano, cartellaPiano, uscite, esito = null) {
   return piano.scene.map((s) => {
-    const file = s.tipo === 'vero' ? resolve(cartellaPiano, s.video) : join(uscite, s.id, 'vincitrice.mp4');
-    if (!existsSync(file)) throw new Error(`scena ${s.id}: manca ${file}${s.tipo === 'genera' ? ' (la scheda non ha consegnato la vincitrice)' : ''}`);
+    let file = s.tipo === 'vero' ? resolve(cartellaPiano, s.video) : join(uscite, s.id, 'vincitrice.mp4');
+    // una scena da rifare accettata a mano non è stata ingrandita: si monta la sua vincitrice com'è
+    const st = esito?.scene?.[s.id];
+    if (s.tipo === 'genera' && !existsSync(file) && st?.vincitrice) file = join(uscite, s.id, st.vincitrice);
+    if (!existsSync(file)) throw new NonSiMonta([`scena ${s.id}: manca ${file}${s.tipo === 'genera' ? ' (la scheda non ha consegnato la vincitrice)' : ''}`]);
     return { scena: s, file, da: Number(s.da ?? 0) };
   });
 }
@@ -58,64 +115,81 @@ export function filtroVideo(pezzi, fileScritte, fileFiligrana = null) {
     let c = `[${i}:v]trim=start=${p.da}:duration=${p.scena.secondi},setpts=PTS-STARTPTS,`
       + `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},setsar=1,fps=${fps},format=yuv420p,${GRADO}`;
     if (fileScritte[i]) {
-      // la scritta sta sopra il 30% basso: il suo fondo tocca yMax, e non sale mai oltre yMin
-      c += `,drawtext=fontfile=${FONT}:textfile=${fileScritte[i]}:fontsize=72:line_spacing=12:fontcolor=white`
+      // la scritta sta sopra il 30% basso: il suo fondo tocca yMax, e non sale mai oltre yMin.
+      // expansion=none: senza, «Sconto 20%» spariva e «%{n}» diventava il numero del fotogramma (collaudo del 4/12, G4)
+      c += `,drawtext=fontfile=${FONT}:expansion=none:textfile=${fileScritte[i]}:fontsize=72:line_spacing=12:fontcolor=white`
         + `:borderw=5:bordercolor=black@0.85:x=(w-text_w)/2:y=max(${yMin}\\,${yMax}-text_h)`;
     }
     return `${c}[v${i}]`;
   });
   // la filigrana marca i reel che non vanno pubblicati (la prova finta): in alto a sinistra, sopra tutto
-  const filigrana = fileFiligrana ? `,drawtext=fontfile=${FONT}:textfile=${fileFiligrana}:fontsize=54:fontcolor=red:borderw=4:bordercolor=white:x=40:y=${yMin + 20}` : '';
+  const filigrana = fileFiligrana ? `,drawtext=fontfile=${FONT}:expansion=none:textfile=${fileFiligrana}:fontsize=54:fontcolor=red:borderw=4:bordercolor=white:x=40:y=${yMin + 20}` : '';
   return `${catene.join(';')};${pezzi.map((_, i) => `[v${i}]`).join('')}concat=n=${pezzi.length}:v=1:a=0${filigrana}[v]`;
 }
 
 /**
- * Monta il reel.
+ * Il grafo ffmpeg dell'audio: ogni suono di scena parte sul taglio della sua scena (ritardato di quanto durano le
+ * scene prima), la voce 0,3 s dopo l'inizio, la musica sotto (più bassa se c'è la voce) e sfumata alla fine.
+ * @returns {{ ingressi: string[], rami: string[], etichette: string[] }}
+ */
+export function filtroAudio(piano, pezzi, cartellaPiano) {
+  const totale = pezzi.reduce((a, p) => a + p.scena.secondi, 0);
+  const ingressi = [], rami = [];
+  let inizio = 0;
+  for (const p of pezzi) {
+    if (p.scena.suono) {
+      // «ripresa»: il suono vero della ripresa stessa, dallo stesso punto del video (il suono migliore che c'è)
+      const dalVideo = p.scena.suono === 'ripresa';
+      const k = ingressi.push(dalVideo ? p.file : resolve(cartellaPiano, p.scena.suono)) - 1;
+      const ms = Math.round(inizio * 1000);
+      rami.push(`[${k}:a]atrim=start=${dalVideo ? p.da : 0}:duration=${p.scena.secondi},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,adelay=${ms}|${ms}[s${k}]`);
+    }
+    inizio += p.scena.secondi;
+  }
+  if (piano.voce) {
+    const k = ingressi.push(resolve(cartellaPiano, piano.voce)) - 1;
+    rami.push(`[${k}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=300|300[s${k}]`);
+  }
+  if (piano.musica) {
+    const k = ingressi.push(resolve(cartellaPiano, piano.musica)) - 1;
+    const sotto = piano.voce ? 0.22 : 0.8; // sotto una voce la musica scende di ~13 dB
+    rami.push(`[${k}:a]atrim=duration=${totale},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume=${sotto},afade=t=out:st=${Math.max(0, totale - 0.6)}:d=0.6[s${k}]`);
+  }
+  return { ingressi, rami, etichette: rami.map((r) => r.slice(r.lastIndexOf('['))) };
+}
+
+/**
+ * Monta il reel. Prima i cancelli: le scene generate promosse dal giudice, le riprese e i file audio a posto.
+ * @param {object} o
+ * @param {object|null} o.esito    esito.json della scheda (serve se ci sono scene generate)
+ * @param {string[]} [o.accetta]   scene da rifare accettate a mano, dopo averle guardate
  * @returns {{ uscita: string, secondi: number, loudnorm: object }}
  */
-export function monta(piano, { cartellaPiano, uscite, uscita, filigrana = null }) {
-  const pezzi = sorgenti(piano, cartellaPiano, uscite);
+export function monta(piano, { cartellaPiano, uscite, uscita, filigrana = null, esito = null, accetta = [] }) {
+  const errori = [...controllaPromosse(piano, esito, accetta), ...controllaFile(piano, cartellaPiano, { mancantiSonoErrori: true }).errori];
+  if (errori.length) throw new NonSiMonta(errori);
+  const pezzi = sorgenti(piano, cartellaPiano, uscite, esito);
   const totale = pezzi.reduce((a, p) => a + p.scena.secondi, 0);
+  // l'audio si prepara prima di codificare il video: un reel muto si ferma subito, non dopo due minuti (G14)
+  const { ingressi, rami, etichette } = filtroAudio(piano, pezzi, cartellaPiano);
+  if (!ingressi.length) throw new NonSiMonta(['nessun audio: serve almeno la musica, la voce o i suoni delle scene (un reel muto è rosso)']);
   const tmp = mkdtempSync(join(tmpdir(), 'monta-'));
   try {
     // 1) il video, senza audio
+    // i file delle scritte si nominano col solo nome, e ffmpeg gira dentro la cartella temporanea: un percorso con «:»
+    // o con l'apostrofo rompeva il filtro (collaudo del 4/12, G19)
     const scritte = pezzi.map((p, i) => {
       if (!p.scena.scritta) return null;
-      const f = join(tmp, `scritta${i}.txt`);
-      writeFileSync(f, aCapo(p.scena.scritta));
-      return f;
+      writeFileSync(join(tmp, `scritta${i}.txt`), aCapo(p.scena.scritta));
+      return `scritta${i}.txt`;
     });
     let fileFiligrana = null;
-    if (filigrana) { fileFiligrana = join(tmp, 'filigrana.txt'); writeFileSync(fileFiligrana, filigrana); }
+    if (filigrana) { fileFiligrana = 'filigrana.txt'; writeFileSync(join(tmp, fileFiligrana), filigrana); }
     const video = join(tmp, 'video.mp4');
     ff([...pezzi.flatMap((p) => ['-i', p.file]), '-filter_complex', filtroVideo(pezzi, scritte, fileFiligrana), '-map', '[v]',
-      '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(FORMATO.fps), video], 'video');
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(FORMATO.fps), video], 'video', tmp);
 
     // 2) l'audio: suoni sulle scene, voce 0,3 s dopo l'inizio, musica sotto
-    const ingressi = [], rami = [];
-    let inizio = 0;
-    for (const p of pezzi) {
-      if (p.scena.suono) {
-        // «ripresa»: il suono vero della ripresa stessa, dallo stesso punto del video (il suono migliore che c'è)
-        const dalVideo = p.scena.suono === 'ripresa';
-        const k = ingressi.push(dalVideo ? p.file : resolve(cartellaPiano, p.scena.suono)) - 1;
-        const ms = Math.round(inizio * 1000);
-        rami.push(`[${k}:a]atrim=start=${dalVideo ? p.da : 0}:duration=${p.scena.secondi},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,adelay=${ms}|${ms}[s${k}]`);
-      }
-      inizio += p.scena.secondi;
-    }
-    if (piano.voce) {
-      const k = ingressi.push(resolve(cartellaPiano, piano.voce)) - 1;
-      rami.push(`[${k}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=300|300[s${k}]`);
-    }
-    if (piano.musica) {
-      const k = ingressi.push(resolve(cartellaPiano, piano.musica)) - 1;
-      const sotto = piano.voce ? 0.22 : 0.8; // sotto una voce la musica scende di ~13 dB
-      rami.push(`[${k}:a]atrim=duration=${totale},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume=${sotto},afade=t=out:st=${Math.max(0, totale - 0.6)}:d=0.6[s${k}]`);
-    }
-    if (!ingressi.length) throw new Error('nessun audio: serve almeno la musica, la voce o i suoni delle scene (un reel muto è rosso)');
-    for (const f of ingressi) if (!existsSync(f)) throw new Error(`manca il file audio ${f}`);
-    const etichette = rami.map((r) => r.slice(r.lastIndexOf('[')));
     const misto = join(tmp, 'misto.wav');
     ff([...ingressi.flatMap((f) => ['-i', f]), '-filter_complex',
       `${rami.join(';')};${etichette.join('')}amix=inputs=${etichette.length}:normalize=0:duration=longest,asetpts=N/SR/TB,apad=whole_dur=${totale}[a]`,
@@ -140,10 +214,19 @@ export function monta(piano, { cartellaPiano, uscite, uscita, filigrana = null }
 
 export const CONTROLLO_REEL = resolve(dirname(new URL(import.meta.url).pathname), '..', '..', 'studio-social', 'controlla-reel.mjs');
 
-/** Il cancello: il reel montato passa dal controllo della forma. */
+/**
+ * Il cancello: il reel montato passa dal controllo della forma. È verde solo se il controllo ha guardato davvero il
+ * file e l'ha promosso: un'uscita 0 senza referto non è verde (collaudo del 4/12, G16).
+ */
 export function controllaReel(file, extra = []) {
   const r = spawnSync(process.execPath, [CONTROLLO_REEL, file, '--json', ...extra], { encoding: 'utf8', timeout: 600_000 });
   let referto = null;
   try { referto = JSON.parse(r.stdout).referti[0]; } catch { /* niente JSON: uso sbagliato o strumenti mancanti */ }
-  return { esito: r.status, referto, stderr: r.stderr };
+  return { esito: r.status, ...verdeForma(r.status, referto), referto, stderr: r.stderr };
+}
+
+/** Zero cose guardate non è mai verde: serve l'uscita 0 E un referto con le misure. */
+export function verdeForma(esito, referto) {
+  const verde = esito === 0 && Boolean(referto?.misure);
+  return { verde, motivo: verde || referto?.misure ? null : 'il controllo della forma non ha guardato niente (nessun referto)' };
 }

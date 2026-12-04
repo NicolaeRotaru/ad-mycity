@@ -13,13 +13,14 @@ Abbiamo fatto quello che fanno i generatori migliori, come Higgsfield: prendere 
 Un esempio vero: il piano di prova su Pane Quotidiano dura 12 secondi.
 Ha cinque scene: il pane appena sfornato, le mani al lavoro, la verdura, la vetrina e il tagliere.
 Le mani e la vetrina sono riprese vere del negozio; le altre tre scene le genera la scheda.
-Con una scheda vera costerebbe circa 1 dollaro e 79 minuti di noleggio. È una stima: i tempi veri si misurano alla prima prova.
+Con una scheda vera costerebbe circa 89 centesimi e 64 minuti di noleggio. È una stima: i tempi veri si misurano alla prima prova.
 
 ## Cosa cambia per te
 
 Prima un reel con le clip generate si faceva a mano, un pezzo alla volta.
 Si sceglieva la clip a occhio e i difetti si vedevano solo alla fine. Adesso la scelta fra le varianti la fa il giudice.
-Il reel non esce se la forma è sbagliata, e la scheda non si accende senza un tetto di spesa scritto.
+Il reel non esce se la forma è sbagliata, e una scena bocciata dal giudice non entra nel reel.
+La scheda non lavora senza un tetto di spesa scritto, e si ferma da sola quando i minuti pagati dal tetto finiscono.
 
 Le riprese vere restano al centro: le persone vere del negozio fanno il protagonista, l'intelligenza artificiale fa il contorno.
 
@@ -38,6 +39,8 @@ Per farla servono due cose da te:
   Ma se i modelli veri si scaricano, se i nodi di ComfyUI hanno gli stessi nomi e quanto tempo ci mettono, lo dice solo la prima prova firmata.
 - **I costi sono stime**, non misure.
 - **Il giudice non vede tutto**: non vede le scritte inventate, il numero sbagliato di oggetti, la fisica sbagliata ma fluida. La clip vincente va sempre guardata a schermo intero prima del montaggio.
+- **Le comparse lente le vede solo se sono grandi**: un oggetto che compare piano viene bocciato solo se occupa più del 3% dell'immagine in un secondo. L'ho provato su clip costruite apposta, non su clip vere di Wan.
+- **Queste prove non girano da sole** a ogni modifica: si lanciano a mano (il comando è sotto).
 - **Il programma che lancia la scheda** sta nel lavoro di un'altra sessione (quella di vast.ai) e non è ancora collegato a questo.
 
 ## Come lavora, in sette passi
@@ -47,11 +50,12 @@ Per farla servono due cose da te:
    Ferma per esempio una prima scena di 3 secondi: è troppo lenta per tenere chi scorre.
    Ferma anche una frase come «senza persone»: al modello fa comparire proprio le persone.
 2. **Tre tentativi per scena.** Per ogni scena generata la scheda fa tre clip diverse, veloci ed economiche.
-3. **Il giudice.** Un programma guarda le tre clip e dà un voto. Toglie punti se qualcosa compare dal nulla, se il muro si sposta a camera ferma, se spunta un volto dove non deve esserci.
-   Sono i difetti che Nicola ha visto il 4 dicembre.
+3. **Il giudice.** Un programma guarda le tre clip e dà un voto. Toglie punti se qualcosa compare dal nulla, di colpo o piano, se il muro si sposta a camera ferma, se spunta un volto dove non deve esserci.
+   Sono i difetti che Nicola ha visto il 4 dicembre. Guarda solo i secondi che vanno davvero nel reel: la coda che si butta non conta.
 4. **Il passaggio pieno.** Sulla scena più importante (la scena «eroe») si rifà la clip vincente con il modello lento, quello che rende di più.
-5. **L'ingrandimento.** Le clip vincenti si portano alla risoluzione piena.
+5. **L'ingrandimento.** Le clip vincenti delle scene promosse si portano alla risoluzione piena. Una scena bocciata non spende altri minuti di scheda.
 6. **Il montaggio.** Le clip generate e le riprese vere del negozio vanno in fila, con le scritte dove Instagram non le copre, il suono vero e il volume giusto.
+   Una scena bocciata dal giudice non entra, a meno che qualcuno la guardi a schermo intero e la accetti per nome.
 7. **Il controllo della forma.** Il reel finito passa dal controllo che usiamo per tutti i reel. Se è rosso, il reel non è finito.
 
 ---
@@ -76,20 +80,31 @@ node genera.mjs prepara esempi/pane-quotidiano.json --tetto 2.5
 node genera.mjs monta esempi/pane-quotidiano.json --uscite lavori/pq-pane-e-verdura/uscite --uscita reel.mp4
 ```
 
+`monta` legge `esito.json` accanto alle uscite (o `--esito`). Una scena da rifare entra solo con `--accetta-da-rifare <scena>`, dopo averla guardata.
+
 Uscite: 0 tutto bene, 1 il piano o il reel non passano, 2 uso sbagliato o un pezzo che non parte.
+
+Sulla scheda (dopo `bash scheda/avvia.sh`):
+
+```bash
+python3 scheda/esegui.py --lavoro lavoro.json --comfy /workspace/ComfyUI --prezzo-ora 0.45
+```
+
+`esegui.py` rifiuta un lavoro senza tetto o col preventivo sopra il tetto (uscita 2). I minuti di lavoro li ricava dal tetto e dal prezzo all'ora vero, tolti i 15 minuti di preparazione e chiusura, e si ferma quando finiscono. Esce 1 se una scena è da rifare, mancante o non finita, e lo scrive in `esito.json` (`incompleto`). Si può rilanciare: rifà solo quello che manca.
 
 | Pezzo | File | Cosa fa |
 |---|---|---|
-| Regia | `lib/piano.mjs` | controllo del piano: gancio ≤ 2,5 s, 9-30 s, niente negazioni né obiettivi fotografici nei prompt, una scena un'azione, camera dal menu, consenso per le persone |
+| Regia | `lib/piano.mjs` | controllo del piano: gancio ≤ 2,5 s, 9-30 s, clip generate ≤ 4 s, numeri e sì/no col tipo giusto, niente negazioni né obiettivi fotografici nei prompt, una scena un'azione, camera dal menu, consenso per le persone vere e generate, percorsi relativi, scritte che stanno nel reel, almeno un suono |
+| Scritte | `lib/scritte.mjs` | come vanno a capo (18 caratteri, 3 righe, parole fino a 22): la usano il controllo del piano e il montaggio |
 | Grafi | `lib/comfy.mjs` | grafi ComfyUI per Wan 2.2 da immagine a clip (veloce a 4 passi, pieno a 20) e per l'immagine chiave; `controllaGrafo` |
 | Modelli | `lib/modelli.mjs` | cosa scaricare, licenze, peso |
 | Lavoro | `lib/lavoro.mjs` | dal piano a `lavoro.json`: semi fissi (sha256 di piano/scena/variante), varianti, passaggi pieni solo sulle scene eroe |
-| Conto | `lib/conto.mjs` | preventivo e tetto: senza tetto non si prepara niente |
-| Scheda | `scheda/avvia.sh`, `scheda/esegui.py` | sulla scheda: scarica, genera, giudica, passaggio pieno, ingrandisce (SeedVR2, altrimenti ffmpeg) e scrive `esito.json` |
-| Giudice | `giudice/giudice.py` | voto 0-100 con flusso ottico (OpenCV): comparsa, ingressi dai bordi, sfondo mosso, volti, fermo, sfarfallio, sfocato |
-| Montaggio | `lib/montaggio.mjs` | 1080×1920 a 30 fps, colore e grana uguali per tutti, scritte nella zona sicura (14% alto, 30% basso), suono della ripresa (`"suono": "ripresa"`), musica sotto la voce, −14 LUFS in due passate; poi `controlla-reel.mjs` |
-| Prova | `prova/comfy_finto.py` | ComfyUI finto: controlla i grafi come quello vero e sbaglia apposta le clip veloci col seme divisibile per 3 |
+| Conto | `lib/conto.mjs` | preventivo (scala coi fotogrammi della clip) e tetto (numero finito, al massimo 20 $, la virgola vale): senza tetto non si prepara niente; `minutiConcessi` è il conto che fa la scheda |
+| Scheda | `scheda/avvia.sh`, `scheda/esegui.py` | sulla scheda: controlla il tetto, scarica, genera (una variante che fallisce non ferma le altre), giudica, passaggio pieno, ingrandisce le scene buone (SeedVR2, altrimenti ffmpeg), si ferma quando il tempo pagato finisce e scrive `esito.json`; si può rilanciare |
+| Giudice | `giudice/giudice.py` | voto 0-100 con flusso ottico (OpenCV), solo sui secondi che vanno nel reel: comparsa di colpo e piano (contro il fotogramma di un secondo prima, allineato a catena), ingressi dai bordi, sfondo mosso, volti, fermo, sfarfallio, sfocato |
+| Montaggio | `lib/montaggio.mjs` | prima i cancelli (scene promosse dal giudice, riprese lunghe abbastanza e col suono, file audio presenti), poi 1080×1920 a 30 fps, colore e grana uguali per tutti, scritte nella zona sicura (14% alto, 30% basso) disegnate come sono scritte (anche «%»), suono della ripresa (`"suono": "ripresa"`), musica sotto la voce, −14 LUFS in due passate; poi `controlla-reel.mjs`, verde solo con un referto vero |
+| Prova | `prova/comfy_finto.py` | ComfyUI finto: controlla i grafi come quello vero (ingressi, tipi dei collegamenti, valori ammessi) e sbaglia apposta le clip veloci col seme divisibile per 3, a turno di colpo o in dissolvenza; per le prove della scheda `--difetto-ogni`, `--errore-ogni`, `--lento` |
 
-Prove: `node --test creativi/generatore/test/generatore.test.mjs` (la prova finta da cima a fondo dura qualche minuto).
+Prove: `node --test creativi/generatore/test/generatore.test.mjs` (la prova finta da cima a fondo dura qualche minuto). Le prove segnate G1-G19 vengono dal collaudo indipendente del 4/12: ognuna diventa rossa se il difetto torna.
 
 La cartella `lavori/` (i lavori preparati) non va nel deposito.

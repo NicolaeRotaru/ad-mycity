@@ -8,7 +8,8 @@
 // Comandi:
 //   node genera.mjs controlla   <piano.json>
 //   node genera.mjs prepara     <piano.json> --tetto <dollari> [--cartella <dir>]   prepara il lavoro per la scheda (🔴 accenderla)
-//   node genera.mjs monta       <piano.json> --uscite <dir> --uscita <reel.mp4>     montaggio + controllo della forma
+//   node genera.mjs monta       <piano.json> --uscite <dir> --uscita <reel.mp4> [--esito esito.json] [--accetta-da-rifare scena,scena]
+//                                                                                   montaggio + controllo della forma
 //   node genera.mjs prova-finta <piano.json> [--cartella <dir>]                     tutta la catena senza scheda e senza spendere
 // Uscita: 0 tutto bene, 1 il piano o il reel non passano, 2 uso sbagliato o un pezzo che non parte.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, mkdtempSync } from 'node:fs';
@@ -18,9 +19,9 @@ import { spawn, spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { controllaPiano } from './lib/piano.mjs';
 import { preparaLavoro } from './lib/lavoro.mjs';
-import { controllaTetto } from './lib/conto.mjs';
+import { controllaTetto, leggiTetto } from './lib/conto.mjs';
 import { controllaGrafo } from './lib/comfy.mjs';
-import { monta, controllaReel } from './lib/montaggio.mjs';
+import { monta, controllaReel, controllaFile, NonSiMonta } from './lib/montaggio.mjs';
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 
@@ -31,12 +32,31 @@ function leggiPiano(file) {
 }
 class Uso extends Error {}
 
-function stampaControllo(piano) {
+/** Il piano e poi i suoi file (riprese vere, suoni): un file che manca è un avviso, uno sbagliato è un errore. */
+function stampaControllo(piano, cartellaPiano) {
   const { errori, avvisi } = controllaPiano(piano);
+  if (!errori.length && cartellaPiano) {
+    const f = controllaFile(piano, cartellaPiano);
+    errori.push(...f.errori); avvisi.push(...f.avvisi);
+  }
   for (const e of errori) console.log(`❌ ${e}`);
   for (const a of avvisi) console.log(`⚠️  ${a}`);
   if (!errori.length) console.log(`✅ il piano «${piano.id}» si può generare (${piano.scene.length} scene, ${piano.scene.reduce((a, s) => a + s.secondi, 0)} s)`);
   return errori.length === 0;
+}
+
+/** esito.json della scheda: accanto alla cartella delle uscite, se non si dice altro. */
+function leggiEsito(uscite, file) {
+  const percorso = resolve(file || join(dirname(resolve(uscite)), 'esito.json'));
+  return existsSync(percorso) ? JSON.parse(readFileSync(percorso, 'utf8')) : null;
+}
+
+/** Il risultato del controllo della forma, in una riga. */
+function stampaForma(c, reel) {
+  const rossi = c.referto?.rossi || [];
+  console.log(`${c.verde ? '✅ forma verde' : '❌ forma rossa'}: ${reel}${c.motivo ? ` · ${c.motivo}` : ''}`);
+  for (const x of rossi) console.log(`   ❌ ${x.regola}: ${x.testo}`);
+  return c.verde ? 0 : 1;
 }
 
 /** Scrive la cartella del lavoro: lavoro.json, gli script della scheda, il giudice e le foto di partenza. */
@@ -54,10 +74,12 @@ export function scriviLavoro(lavoro, cartella, cartellaPiano) {
   }
   writeFileSync(join(cartella, 'lavoro.json'), JSON.stringify(lavoro, null, 2));
   writeFileSync(join(cartella, 'COME-SI-LANCIA.txt'), [
-    `Lavoro ${lavoro.id} · preventivo ${lavoro.preventivo.totale} $ (stima) · tetto firmato ${lavoro.tetto ?? 'NESSUNO'} $`,
+    `Lavoro ${lavoro.id} · preventivo ${lavoro.preventivo.totale} $ (stima) · tetto firmato ${lavoro.tetto ?? 'NESSUNO: questo lavoro non gira sulla scheda'} $`,
     'Sulla scheda, dalla cartella del lavoro:',
     '  bash scheda/avvia.sh',
-    '  python3 scheda/esegui.py --lavoro lavoro.json --comfy /workspace/ComfyUI',
+    '  python3 scheda/esegui.py --lavoro lavoro.json --comfy /workspace/ComfyUI --prezzo-ora <dollari all\'ora della scheda noleggiata>',
+    'esegui.py si ferma da solo quando finiscono i minuti che il tetto concede (tolti preparazione e chiusura).',
+    'Uscita 0: tutte le scene buone. Uscita 1: qualche scena da rifare o mancante (lo dice). Uscita 2: niente tetto o tetto superato.',
     'Poi si riportano a casa uscite/ ed esito.json e si monta con: node genera.mjs monta <piano> --uscite uscite --uscita reel.mp4',
     '',
   ].join('\n'));
@@ -125,7 +147,7 @@ async function aspettaComfy(url, secondi = 20) {
 
 async function provaFinta(file, opz) {
   const { piano, cartellaPiano } = leggiPiano(file);
-  if (!stampaControllo(piano)) return 1;
+  if (!stampaControllo(piano, cartellaPiano)) return 1;
   const cartella = resolve(opz.cartella || mkdtempSync(join(tmpdir(), `prova-finta-${piano.id}-`)));
   const cf = controfigure(piano, cartellaPiano, cartella);
   if (cf.sostituite.length) console.log(`🎭 controfigure al posto dei file che mancano (il reel NON è da pubblicare):\n   ${cf.sostituite.join('\n   ')}`);
@@ -139,24 +161,31 @@ async function provaFinta(file, opz) {
   const servizio = spawn('python3', [join(QUI, 'prova', 'comfy_finto.py'), '--comfy', comfy, '--porta', String(porta)], { stdio: ['ignore', 'ignore', 'inherit'] });
   try {
     await aspettaComfy(url);
+    // --prova-finta: il lavoro della prova non ha un tetto, e la scheda vera lo rifiuterebbe (collaudo del 4/12, G5)
     const r = spawnSync('python3', [join(cartella, 'scheda', 'esegui.py'), '--lavoro', join(cartella, 'lavoro.json'), '--comfy', comfy,
-      '--url', url, '--salta-scarico', '--pausa', '0.2', '--attesa-max', '300'], { cwd: cartella, stdio: 'inherit' });
-    if (r.status !== 0) { console.log('❌ la scheda (finta) si è fermata: guarda i messaggi sopra'); return 1; }
+      '--url', url, '--salta-scarico', '--prova-finta', '--pausa', '0.2', '--attesa-max', '300'], { cwd: cartella, stdio: 'inherit' });
+    if (r.status !== 0 && r.status !== 1) { console.log('❌ la scheda (finta) si è fermata: guarda i messaggi sopra'); return 1; }
   } finally {
     servizio.kill();
   }
   const esito = JSON.parse(readFileSync(join(cartella, 'esito.json'), 'utf8'));
   for (const [scena, s] of Object.entries(esito.scene)) {
     const voti = (s.voti || []).map((v) => `${v.file} ${v.voto}`).join(' · ');
-    console.log(`🎬 ${scena}: ${s.stato} · vince ${s.vincitrice} (${s.voto}) · ingrandita con ${s.ingrandita}${voti ? ` · varianti: ${voti}` : ''}${s.piena ? ` · piena ${s.piena.voto}` : ''}`);
+    console.log(`🎬 ${scena}: ${s.stato} · vince ${s.vincitrice ?? 'nessuna'} (${s.voto ?? '—'}) · ingrandita con ${s.ingrandita ?? 'niente'}${voti ? ` · varianti: ${voti}` : ''}${s.piena ? ` · piena ${s.piena.voto ?? s.piena.errore}` : ''}`);
   }
   const reel = join(cartella, 'reel-prova-finta.mp4');
-  monta(cf.piano, { cartellaPiano, uscite: join(cartella, 'uscite'), uscita: reel, filigrana: 'PROVA FINTA' });
+  try {
+    monta(cf.piano, { cartellaPiano, uscite: join(cartella, 'uscite'), uscita: reel, filigrana: 'PROVA FINTA', esito, accetta: opz.accetta });
+  } catch (e) {
+    if (!(e instanceof NonSiMonta)) throw e;
+    for (const x of e.errori) console.log(`❌ ${x}`);
+    writeFileSync(join(cartella, 'referto-prova-finta.json'), JSON.stringify({ esito, controllo: null, montato: false, errori: e.errori, controfigure: cf.sostituite }, null, 2));
+    return 1;
+  }
   const c = controllaReel(reel);
-  const rossi = c.referto?.rossi || [];
-  console.log(`${c.esito === 0 ? '✅' : '❌'} reel montato: ${reel}${rossi.length ? ` · rosso: ${rossi.map((x) => `${x.regola} (${x.testo})`).join('; ')}` : ' · forma verde'}`);
-  writeFileSync(join(cartella, 'referto-prova-finta.json'), JSON.stringify({ esito, controllo: c.referto, controfigure: cf.sostituite }, null, 2));
-  return c.esito === 0 ? 0 : 1;
+  const codice = stampaForma(c, reel);
+  writeFileSync(join(cartella, 'referto-prova-finta.json'), JSON.stringify({ esito, controllo: c.referto, montato: true, verde: c.verde, controfigure: cf.sostituite }, null, 2));
+  return codice;
 }
 
 // --- comandi -----------------------------------------------------------------------------------------------------
@@ -170,6 +199,8 @@ function opzioni(argv) {
       o[a.slice(2)] = v; i++;
     } else o._.push(a);
   }
+  // le scene da rifare accettate a mano, separate da virgole
+  o.accetta = o['accetta-da-rifare'] ? o['accetta-da-rifare'].split(',').map((x) => x.trim()).filter(Boolean) : [];
   return o;
 }
 
@@ -178,12 +209,12 @@ async function principale(argv) {
   const o = opzioni(resto);
   const file = o._[0];
   if (!comando || !file) throw new Uso('uso: node genera.mjs controlla|prepara|monta|prova-finta <piano.json> [opzioni] (vedi LEGGIMI.md)');
-  if (comando === 'controlla') return stampaControllo(leggiPiano(file).piano) ? 0 : 1;
+  if (comando === 'controlla') { const { piano, cartellaPiano } = leggiPiano(file); return stampaControllo(piano, cartellaPiano) ? 0 : 1; }
   if (comando === 'prepara') {
     const { piano, cartellaPiano } = leggiPiano(file);
-    if (!stampaControllo(piano)) return 1;
-    const tetto = Number(o.tetto);
-    const lavoro = preparaLavoro(piano, { tetto: tetto > 0 ? tetto : null });
+    if (!stampaControllo(piano, cartellaPiano)) return 1;
+    const tetto = leggiTetto(o.tetto); // «2,5» vale come 2.5 (G17)
+    const lavoro = preparaLavoro(piano, { tetto: Number.isFinite(tetto) && tetto > 0 ? tetto : null });
     console.log(`💶 preventivo: ${preventivoLeggibile(lavoro.preventivo)}`);
     const errTetto = controllaTetto(lavoro.preventivo, tetto);
     if (errTetto) { console.log(`❌ ${errTetto}`); return 1; }
@@ -196,11 +227,17 @@ async function principale(argv) {
   if (comando === 'monta') {
     if (!o.uscite || !o.uscita) throw new Uso('monta vuole --uscite <cartella della scheda> e --uscita <reel.mp4>');
     const { piano, cartellaPiano } = leggiPiano(file);
-    const r = monta(piano, { cartellaPiano, uscite: resolve(o.uscite), uscita: resolve(o.uscita) });
-    const c = controllaReel(r.uscita);
-    console.log(`${c.esito === 0 ? '✅ forma verde' : '❌ forma rossa'}: ${r.uscita}`);
-    for (const x of c.referto?.rossi || []) console.log(`   ❌ ${x.regola}: ${x.testo}`);
-    return c.esito === 0 ? 0 : 1;
+    const { errori } = controllaPiano(piano);
+    if (errori.length) { for (const e of errori) console.log(`❌ ${e}`); return 1; }
+    let r;
+    try {
+      r = monta(piano, { cartellaPiano, uscite: resolve(o.uscite), uscita: resolve(o.uscita), esito: leggiEsito(o.uscite, o.esito), accetta: o.accetta });
+    } catch (e) {
+      if (!(e instanceof NonSiMonta)) throw e;
+      for (const x of e.errori) console.log(`❌ ${x}`);
+      return 1;
+    }
+    return stampaForma(controllaReel(r.uscita), r.uscita);
   }
   if (comando === 'prova-finta') return provaFinta(file, o);
   throw new Uso(`comando sconosciuto: ${comando}`);

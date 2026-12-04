@@ -1,6 +1,6 @@
 {
   "id": "pq-pane-e-verdura",
-  "nota": "Esempio di piano. Solo fatti del registro: Pane Quotidiano, via Calzolai, vende pane, verdura fresca, alimentari e cura della persona; su MyCity si sceglie la fascia di consegna. Le due riprese vere sono quelle chieste a Nicola nella card delle riprese (mani al lavoro, pane davanti alla vetrina): finché non ci sono, la prova finta usa delle controfigure. La musica va scelta con la licenza scritta.",
+  "nota": "Esempio di piano. Solo fatti del registro: Pane Quotidiano, via Calzolai, vende pane, verdura fresca, alimentari e cura della persona; su MyCity si sceglie la fascia di consegna. Le due riprese vere sono quelle chieste a Nicola nella card delle riprese (mani al lavoro, pane davanti alla vetrina): finché non ci sono, la prova finta usa delle controfigure. La musica va scelta con la licenza scritta. Nelle due riprese vere si vedono solo le mani e la vetrina, quindi «persone» è false: se nella ripresa compare un volto riconoscibile, diventa true e serve il consenso scritto.",
   "obiettivo": "far ordinare il pane su MyCity scegliendo la fascia di consegna",
   "chiusura": "Scegli la fascia: te lo portiamo noi",
   "varianti": 3,
@@ -21,6 +21,7 @@
       "tipo": "vero",
       "secondi": 3.0,
       "video": "riprese/mani-al-lavoro.mp4",
+      "persone": false,
       "da": 1.0,
       "suono": "ripresa",
       "scritta": "Pane Quotidiano, via Calzolai"
@@ -39,6 +40,7 @@
       "tipo": "vero",
       "secondi": 2.5,
       "video": "riprese/vetrina.mp4",
+      "persone": false,
       "suono": "ripresa"
     },
     {
