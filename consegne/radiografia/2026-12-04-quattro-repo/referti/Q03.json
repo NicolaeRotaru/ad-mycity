@@ -1,22 +1,1853 @@
 {
   "sessione": "Q03",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 13:23",
+  "aggiornato": "2026-12-04 13:35",
   "finita": false,
   "lotti": [
-    { "id": "L01", "esito": "in_corso", "perche": null },
-    { "id": "L02", "esito": "in_corso", "perche": null },
-    { "id": "L03", "esito": "in_corso", "perche": null },
-    { "id": "L04", "esito": "in_corso", "perche": null },
-    { "id": "L05", "esito": "in_corso", "perche": null }
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    }
   ],
-  "copertura": { "file_letti_interi": [], "file_letti_in_parte": [], "file_eseguiti": [], "non_guardato": [] },
-  "difetti": [],
-  "semplificazioni": [],
+  "copertura": {
+    "file_letti_interi": [
+      "app/admin/layout.tsx",
+      "app/admin/preventivi/page.tsx",
+      "app/accetta-condizioni/page.tsx",
+      "app/auth/callback/route.ts",
+      "app/auth/confirm/route.ts",
+      "app/auth/recupero/route.ts",
+      "app/lists/[id]/page.tsx (1-300 per intero, 300-476 per punti)",
+      "app/lists/page.tsx (36-160)",
+      "app/near/page.tsx (40-200)",
+      "app/events/page.tsx (60-200,320-340)",
+      "app/agente/layout.tsx",
+      "app/agente/clienti/page.tsx (120-200)",
+      "app/agente/page.tsx (28-125)",
+      "app/agente/tocca-a-sdg/page.tsx (28-75)",
+      "app/auth/verify-email/page.tsx (30-140)",
+      "app/contact/page.tsx (20-130)",
+      "app/favorites/page.tsx (15-60)",
+      "app/global-error.tsx",
+      "app/invito-agente/InvitoAgente.tsx (25-139)",
+      "app/invito-agente/page.tsx",
+      "app/disiscrizione/page.tsx (36-81)",
+      "app/orders/[id]/dispute/page.tsx (30-270)",
+      "app/category/[slug]/layout.tsx",
+      "app/messages/[id]/page.tsx (50-360)",
+      "app/messages/page.tsx (44-125)",
+      "app/notifications/page.tsx (90-300)",
+      "app/seller/earnings/commissione.ts",
+      "app/sell/iban.ts",
+      "app/robots.ts",
+      "app/seller/products/import/csv.ts",
+      "app/search/layout.tsx",
+      "app/seller/ordini-sdg/page.tsx",
+      "app/seller/page.tsx",
+      "app/seller/promote/data-campagna.ts",
+      "app/seller/customers/clienti.ts",
+      "app/sitemap.ts",
+      "app/sito/[indirizzo]/[[...pagina]]/route.ts",
+      "app/sito-del-dominio/[[...pagina]]/route.ts",
+      "app/sign-up/azioni.ts",
+      "app/store/[id]/page.tsx",
+      "app/novita/page.tsx",
+      "app/piu-venduti/page.tsx",
+      "app/piccoli-prezzi/page.tsx",
+      "app/shared-cart/page.tsx",
+      "app/u/[handle]/page.tsx",
+      "app/u/[handle]/handle.ts",
+      "app/seller/promotions/page.tsx",
+      "app/seller/promotions/stato-promo.ts",
+      "app/seller/servizi/[servizio]/page.tsx",
+      "app/seller/site/page.tsx",
+      "app/shipping/page.tsx",
+      "app/store/[id]/layout.tsx",
+      "app/store/[id]/[slug]/layout.tsx",
+      "app/store/[id]/[slug]/page.tsx"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "righe": "1-200, 236-300, 330-700"
+      },
+      {
+        "file": "app/admin/activity/page.tsx",
+        "righe": "88-275, 404-412"
+      },
+      {
+        "file": "app/admin/funnel/page.tsx",
+        "righe": "85-200"
+      },
+      {
+        "file": "app/admin/disputes/page.tsx",
+        "righe": "60-200, 415-478"
+      },
+      {
+        "file": "app/admin/cod-remittance/page.tsx",
+        "righe": "100-260"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "205-290"
+      },
+      {
+        "file": "app/admin/bonifici-rimborso/page.tsx",
+        "righe": "110-165"
+      },
+      {
+        "file": "app/admin/products/page.tsx",
+        "righe": "78-100, 142-150, 280-300"
+      },
+      {
+        "file": "app/admin/credito-del-rimborso/page.tsx",
+        "righe": "40-60"
+      },
+      {
+        "file": "app/admin/agenti/page.tsx",
+        "righe": "15-35"
+      },
+      {
+        "file": "app/admin/daily-drops/page.tsx",
+        "righe": "30-48"
+      },
+      {
+        "file": "app/admin/categories/page.tsx",
+        "righe": "50-70"
+      },
+      {
+        "file": "app/admin/bozze-sito/page.tsx",
+        "righe": "20-50"
+      },
+      {
+        "file": "app/admin/lavoro-consegnato/page.tsx",
+        "righe": "20-35"
+      },
+      {
+        "file": "app/admin/orders/[id]/page.tsx",
+        "righe": "60-235"
+      },
+      {
+        "file": "app/admin/orders/page.tsx",
+        "righe": "66-200, 278-290"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "367-435"
+      },
+      {
+        "file": "app/admin/coupons/page.tsx",
+        "righe": "53-135"
+      },
+      {
+        "file": "app/admin/sponsored/page.tsx",
+        "righe": "84-215"
+      },
+      {
+        "file": "app/admin/events/page.tsx",
+        "righe": "97-200"
+      },
+      {
+        "file": "app/admin/support/page.tsx",
+        "righe": "36-228"
+      },
+      {
+        "file": "app/admin/sos/page.tsx",
+        "righe": "30-111"
+      },
+      {
+        "file": "app/admin/sos/lettura-degli-sos.ts",
+        "righe": "1-111"
+      },
+      {
+        "file": "app/admin/today/page.tsx",
+        "righe": "28-130"
+      },
+      {
+        "file": "app/admin/page.tsx",
+        "righe": "60-200"
+      },
+      {
+        "file": "app/admin/delivery/page.tsx",
+        "righe": "20-120"
+      },
+      {
+        "file": "app/admin/shop-of-month/page.tsx",
+        "righe": "1-135"
+      },
+      {
+        "file": "app/admin/products/[id]/edit/page.tsx",
+        "righe": "40-160"
+      },
+      {
+        "file": "app/admin/support-chat/page.tsx",
+        "righe": "30-128"
+      },
+      {
+        "file": "app/admin/categories/page.tsx",
+        "righe": "202-262"
+      },
+      {
+        "file": "app/admin/daily-drops/page.tsx",
+        "righe": "30-130"
+      },
+      {
+        "file": "app/about/page.tsx",
+        "righe": "1-80 e ricerca di cifre"
+      },
+      {
+        "file": "app/accessibility/page.tsx",
+        "righe": "30-90, 160-185"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "239-300,440-470,548-580,686-830,1281-1300,1718-1724 + indice con grep"
+      },
+      {
+        "file": "app/cart/page.tsx",
+        "righe": "112-125,255-412 + indice con grep"
+      },
+      {
+        "file": "app/layout.tsx",
+        "righe": "1-60,285-300 + grep"
+      },
+      {
+        "file": "app/messages/page.tsx",
+        "righe": "75-125"
+      },
+      {
+        "file": "app/messages/[id]/page.tsx",
+        "righe": "125-235"
+      },
+      {
+        "file": "app/notifications/page.tsx",
+        "righe": "90-130,150-160"
+      },
+      {
+        "file": "app/events/page.tsx",
+        "righe": "84-132"
+      },
+      {
+        "file": "app/disiscrizione/page.tsx",
+        "righe": "36-81"
+      },
+      {
+        "file": "app/near/page.tsx",
+        "righe": "98-112"
+      },
+      {
+        "file": "app/category/[slug]/page.tsx",
+        "righe": "431-435,520-525 (solo i due dangerouslySetInnerHTML)"
+      },
+      {
+        "file": "app/seller/earnings/page.tsx",
+        "righe": "120-330"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "92-330"
+      },
+      {
+        "file": "app/seller/dashboard/page.tsx",
+        "righe": "118-215"
+      },
+      {
+        "file": "app/rider/page.tsx",
+        "righe": "255-330"
+      },
+      {
+        "file": "app/sell/page.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/seller/layout.tsx",
+        "righe": "95-150"
+      },
+      {
+        "file": "app/seller/orders/page.tsx",
+        "righe": "28-100"
+      },
+      {
+        "file": "app/seller/orders/[id]/page.tsx",
+        "righe": "35-125 (solo confronto righe)"
+      },
+      {
+        "file": "app/seller/products/ai-batch/page.tsx",
+        "righe": "105-120"
+      },
+      {
+        "file": "app/seller/products/[id]/edit/page.tsx",
+        "righe": "125-300"
+      },
+      {
+        "file": "app/seller/products/import/page.tsx",
+        "righe": "80-240"
+      },
+      {
+        "file": "app/seller/products/new/page.tsx",
+        "righe": "255-330"
+      },
+      {
+        "file": "app/seller/customers/page.tsx",
+        "righe": "25-75"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "righe": "60-112"
+      },
+      {
+        "file": "app/seller/promote/page.tsx",
+        "righe": "100-135"
+      },
+      {
+        "file": "app/rider/onboarding/page.tsx",
+        "righe": "235-275"
+      },
+      {
+        "file": "app/rider/profile/page.tsx",
+        "righe": "135-160"
+      },
+      {
+        "file": "app/seller/analytics/page.tsx",
+        "righe": "60-100"
+      },
+      {
+        "file": "app/seller/abbonamento/page.tsx",
+        "righe": "1-120 + grep cifre"
+      },
+      {
+        "file": "app/sign-in/page.tsx",
+        "righe": "60-90, 255-400, più grep su returnTo"
+      },
+      {
+        "file": "app/sign-up/page.tsx",
+        "righe": "180-260, più grep su returnTo"
+      },
+      {
+        "file": "app/category/[slug]/page.tsx",
+        "righe": "1-60, 330-470, grep struttura"
+      },
+      {
+        "file": "app/search/page.tsx",
+        "righe": "1-60, 214-330, grep struttura"
+      },
+      {
+        "file": "app/stores/page.tsx",
+        "righe": "118-135, grep select/for"
+      },
+      {
+        "file": "lib/agenzia/sito-finito/risposta.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "lib/safe-redirect.ts",
+        "righe": "1-40"
+      },
+      {
+        "file": "app/seller/stories/page.tsx",
+        "righe": "1-260 più grep"
+      },
+      {
+        "file": "app/seller/reviews/page.tsx",
+        "righe": "30-140"
+      },
+      {
+        "file": "app/shop-of-month/page.tsx",
+        "righe": "30-150"
+      },
+      {
+        "file": "app/status/page.tsx",
+        "righe": "1-135 (più lib/health/checks.ts a grep: i motivi di errore passano da motivoPerIlPubblico)"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "155-205, 230-242, 326-350 e grep sulle cifre: commissione, canone e payout vengono da costanti (MARKETPLACE_FEE_BPS 1000 = pricing.commissione 10%)"
+      },
+      {
+        "file": "app/store/[id]/opengraph-image.tsx",
+        "righe": "1-50"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "app/**",
+        "comando": "grep -rn formatRelative app components lib; grep -rln \"min fa\" lib",
+        "esito": "formatRelative esiste solo in messages/page.tsx (2 punti); lib/format ha solo giorniFa: L02-12 tolta"
+      },
+      {
+        "file": "app/sell/iban.ts",
+        "comando": "node --experimental-strip-types su copia",
+        "esito": "IBAN IT valido true, minuscolo true, cifra sbagliata false, DE/GB validi true, paese XX false: corretto"
+      },
+      {
+        "file": "app/seller/products/import/csv.ts",
+        "comando": "node --experimental-strip-types su copia",
+        "esito": "1.500=>1500 ok; 1e3=>13 (difetto L04-01)"
+      },
+      {
+        "file": "lib/agenzia/preventivo.ts (grep)",
+        "comando": "grep prezzoMese",
+        "esito": "10000/20000/30000 centesimi = 100/200/300 euro: torna con registro pricing.abbonamento"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "app/admin/branding, home, products/new, events (modulo di inserimento), categories (righe 262-327), coupons (modulo 135-333), sponsored (tabella), credito-del-rimborso (oltre 60), archivio, audit, pages/*, prodotti-da-inserire, error.tsx, ordini-sdg",
+        "perche": "solo ricerche mirate: nessun cast, select('*') o scrittura diretta nuova; non lette riga per riga"
+      },
+      {
+        "cosa": "accessibility: la frase «axe-core su quattro pagine, nessuna violazione grave»",
+        "perche": "non ho eseguito i test axe"
+      },
+      {
+        "cosa": "about: la cifra 10% contro il registro (pricing.commissione = 10% su tutti gli ordini, anche i clienti già del negozio)",
+        "perche": "coerente. La frase «solo su quello che vendono tramite MyCity» è vera ma non dice «anche i clienti che aveva già»: lo decide Nicola, non è un difetto"
+      },
+      {
+        "cosa": "prova su Postgres locale per L01-02",
+        "perche": "non eseguita: il comportamento dell'admin è dichiarato nella migrazione 140 (trigger che lascia passare is_admin)"
+      },
+      {
+        "cosa": "regole del database (RLS)",
+        "perche": "divieto: lette solo nei file delle migrazioni"
+      },
+      {
+        "cosa": "app/fonts/OFL-Fraunces.txt, app/fonts/OFL-Inter.txt",
+        "perche": "licenze dei caratteri, saltate per mandato"
+      },
+      {
+        "cosa": "Regole RLS di profiles/product_lists/messages",
+        "perche": "il database vero è vietato: i controlli d'accesso delle pagine client (admin utenti che aggiorna `profiles`, liste, chat) si reggono sulle regole del database e non li ho provati"
+      },
+      {
+        "cosa": "Nessuna prova eseguita (nessun comando di prova)",
+        "perche": "i due difetti sono minori da lettura del codice, nessun grave"
+      },
+      {
+        "cosa": "Parti a sola vista (markup) di lists/[id] 300-476, messages 360-488 e 125-255, notifications 300-379, events 200-320, dispute 270-433, agente 125-227 e 75-146, clienti 1-120 e 200-275, verify-email 140-260, contact 130-265, lavora-con-noi, categorie, come-funziona, faq, help, cookies, fattorini, newsletter, not-found, error, loading, opengraph-image, globals.css",
+        "perche": "cercati con grep su dangerouslySetInnerHTML, href non fissi, target _blank, innerHTML, key con indice, console.log: nessun risultato rischioso; non riletti riga per riga"
+      },
+      {
+        "cosa": "Chi può aprire lista, chat o reclamo di altri cambiando l'id",
+        "perche": "liste, conversazioni, messaggi e ordine si leggono dal browser con filtro solo per id (lists/[id]:82-85, messages/[id]:137-143, 195-197, dispute:156-160): il codice non aggiunge owner/buyer/participant, quindi dipende interamente dalle regole del database, che non posso provare. Le scritture della chat passano da /api/chat/*, il reclamo da /api/disputes (controllano lato server)"
+      },
+      {
+        "cosa": "Disiscrizione",
+        "perche": "la pagina non fa nulla col token: lo mette in un form POST a /api/unsubscribe?token= con encodeURIComponent, e non lo mostra né lo salva; cosa fa la rotta è di Q02"
+      },
+      {
+        "cosa": "rider/reviews, analytics/letture-dell-andamento.ts, seller/layout.tsx oltre 95-150, partita-iva, sell/layout, sell/page oltre 60, products/new 1-255, abbonamento 120-340",
+        "perche": "non letti per intero: grep mirati senza guasti"
+      },
+      {
+        "cosa": "regole di riga del database su profiles e products scritti dal browser",
+        "perche": "serve il database vero, vietato"
+      },
+      {
+        "cosa": "app/sito-del-dominio: pulizia dell'HTML in lib/agenzia/sito-finito/costruisci.ts",
+        "perche": "solo grep: `esc()` usata sui campi visti; il file non è del lotto, non letto per intero"
+      },
+      {
+        "cosa": "app/sign-in: tutta la parte Turnstile/CAPTCHA e la pagina di ritorno /auth/callback",
+        "perche": "fuori dal mandato di lettura; i redirect `returnTo` passano tutti da safeInternalPath, e percorsoRisolto lavora solo su percorso già pulito"
+      },
+      {
+        "cosa": "prova eseguita della forma unica (jscpd, snapshot)",
+        "perche": "è una proposta, non un guasto; npm non installabile nella cartella marketplace"
+      },
+      {
+        "cosa": "app/seller/stories/page.tsx 260-439, app/seller/reviews/page.tsx 140-288, app/shop-of-month/page.tsx 150-266, app/terms/page.tsx oltre le parti sopra, app/store/[id]/error.tsx, loading.tsx, stores/layout.tsx",
+        "perche": "solo grep o parte di disegno; nessuna prova eseguita. Politiche di sicurezza sul database (seller_promotions, seller_stories, shop_of_month_votes) non verificate: ho letto solo la migrazione 031 (sconto 5-70%, regola «solo le proprie righe»); nessuno strumento database usato"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "Q03-001",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "dimensione": "pagine-admin",
+      "titolo": "Nella pagina attività la ricerca guarda solo gli ultimi 300 eventi e, se non trova, dice «Nessun evento»",
+      "severita": "minore",
+      "file": "app/admin/activity/page.tsx:100-103 · app/admin/activity/page.tsx:261-271 · app/admin/activity/page.tsx:409-412",
+      "descrizione": "Il campo cerca (IP, visitatore, utente, percorso) filtra in JavaScript le 300 righe già scaricate. Un IP o un percorso più vecchio non esce e la pagina scrive «Nessun evento / compariranno in tempo reale», come se non fosse mai successo.",
+      "impatto": "Nicola cerca l'IP di una visita di ieri sera: dopo qualche ora di traffico non esce e sembra che quella persona non sia mai passata.",
+      "fix": "Quando c'è un testo da cercare, rifare la lettura nel database con ilike su più colonne (con tetto) oppure scrivere «cerco solo negli ultimi 300 eventi».",
+      "causa_radice": "Filtro lato browser su un elenco già tagliato, senza dirlo.",
+      "prova": "sed -n '100-103 · app/admin/activity/page.tsxp' app/admin/activity/page.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "letto il codice: il comportamento descritto è quello scritto",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-002",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "dimensione": "pagine-admin",
+      "titolo": "L'amministratore elimina un prodotto dal browser con una cancellazione vera: il freno del database, pensato per i negozi, per lui è aperto apposta",
+      "severita": "minore",
+      "file": "app/admin/products/page.tsx:84-98 · app/admin/products/[id]/edit/page.tsx:143-150",
+      "descrizione": "Il caso grave del registro (chiave rls-database|se il negozio cancella un prodotto spariscono le recensioni negative, chiuso) è stato chiuso con la migrazione 140: un trigger BEFORE DELETE su products rifiuta la cancellazione se il prodotto è in un ordine o ha recensioni, e order_items tiene una copia del nome. Le recensioni restano ON DELETE CASCADE (scelta scritta nella 140). Il trigger lascia passare is_admin(), service_role e il flag mycity.allow_product_delete (140:107-111), 'perché una segnalazione di contraffazione va evasa'. Quindi per i negozi non è tornata; per l'admin la pagina fa la stessa cancellazione vera (products/page.tsx:86, edit/page.tsx:145) con un solo conferma 'verrà rimosso definitivamente', senza dire che porta via anche recensioni e liste. Non l'ho eseguita sul Postgres locale: il comportamento dell'admin è dichiarato nel codice della 140, non ha bisogno di prova per esistere; resta minore perché serve un admin e un clic confermato.",
+      "impatto": "Un admin elimina un prodotto con 40 recensioni: spariscono con lui, più liste dei desideri e domande, e il conferma non lo dice. Le righe d'ordine restano col nome (140).",
+      "fix": "Nel conferma scrivere quante recensioni e liste porta via (una lettura prima), oppure far passare la cancellazione da una rotta admin che archivia (status='draft') e tiene il delete vero solo per i prodotti senza ordini né recensioni, come già fa PATCH /api/admin/products per le modifiche.",
+      "causa_radice": "Eccezione per l'admin voluta nel freno della 140, ma la pagina non avvisa di cosa si perde.",
+      "prova": "sed -n '105,111p' migrations/140_nome_prodotto_sulla_riga_ordine.sql; sed -n '84,90p' app/admin/products/page.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "Letto: il trigger esce con RETURN OLD se is_admin(); la pagina chiama supabase.from('products').delete(). gia_noto non valorizzato: la voce del registro riguarda il negozio, non l'admin; la prova su Postgres non è stata eseguita.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-003",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "dimensione": "pagine-admin",
+      "titolo": "Nei preventivi, se la lettura degli abbonamenti in contanti cade, la pagina mostra i negozi come se non avessero canone, senza dire niente",
+      "severita": "minore",
+      "file": "app/admin/preventivi/page.tsx:36-42 · app/admin/preventivi/page.tsx:96-110",
+      "descrizione": "leggiInContanti restituisce [] su qualunque errore, per scelta scritta nel commento (migrazione mancante). Ma resta anche per un guasto vero: la riga del canone e dei mesi sparisce e il tasto «Ferma l'abbonamento» appare comunque.",
+      "impatto": "Nicola vede «Pagina sbloccata col Business» senza il canone di 50 euro e può pensare che non ci sia nulla da incassare.",
+      "fix": "Distinguere «funzione non presente» (404/503 dichiarato) da errore: sull'errore mostrare «canone non letto, riprova» sotto la riga.",
+      "causa_radice": "Errore ingoiato con ritorno di elenco vuoto.",
+      "prova": "sed -n '36-42 · app/admin/preventivi/page.tsxp' app/admin/preventivi/page.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "letto il codice: il comportamento descritto è quello scritto",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-004",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "dimensione": "pagine-admin",
+      "titolo": "Nell'elenco ordini, se l'annullamento riceve una risposta che non è JSON (errore del server o della rete), il messaggio è un errore di programma e non una frase",
+      "severita": "minore",
+      "file": "app/admin/orders/page.tsx:105-120 · app/admin/orders/[id]/page.tsx:131-146",
+      "descrizione": "Nell'elenco `const data = await res.json()` non ha il catch che la scheda ordine ha (`.json().catch(() => null)`). Con una risposta 502 in HTML la promessa lancia SyntaxError e il toast mostra il testo tecnico.",
+      "impatto": "L'admin preme «Annulla ordine» durante un guasto: non capisce se l'ordine è stato annullato o no.",
+      "fix": "Usare il solito `.json().catch(() => null)` o l'hook unico (Q03-015).",
+      "causa_radice": "Stessa chiamata copiata in due pagine e corretta in una sola.",
+      "prova": "lettura del codice nei file indicati",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "letto il codice: il comportamento è quello scritto",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-005",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "dimensione": "pagine-admin",
+      "titolo": "Nei daily drops la tendina dei prodotti mostra al massimo 500 prodotti in ordine alfabetico e non dice che ce ne sono altri",
+      "severita": "minore",
+      "file": "app/admin/daily-drops/page.tsx:58-68",
+      "descrizione": "La lettura ha `.limit(500)` ordinata per nome, senza conteggio né avviso. Oltre 500 prodotti disponibili, quelli dopo le prime lettere non si possono scegliere e non c'è nessun segnale.",
+      "impatto": "Con 800 prodotti, chi vuole un drop per «Zucchine» non lo trova e pensa che il prodotto non sia disponibile.",
+      "fix": "Cerca per nome con lettura nel database (come products/page.tsx con lib/admin/ricerca-prodotti) oppure mostrare «prime 500 di N».",
+      "causa_radice": "Tetto fisso senza dirlo, già corretto in altre pagine admin.",
+      "prova": "lettura del codice nei file indicati",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "letto il codice: il comportamento è quello scritto",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-018",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "pagine-carrello",
+      "titolo": "Se una delle letture del carrello fallisce, scorte, prezzi e dati del reso non si caricano e nessuno lo vede",
+      "severita": "minore",
+      "file": "app/cart/page.tsx:258-372",
+      "descrizione": "L'effetto che legge scorte, promozioni, negozi e indirizzo lancia una funzione asincrona con `void (async () => {...})()` senza try/catch. Se `getSession`, la lettura dei prodotti per il reso o `esclusiAncheDallaCategoria` lanciano, la promessa viene rifiutata senza gestione: `setDisponibilita`, `setEsclusiDalReso` e le altre non partono e il carrello resta con i valori iniziali, senza messaggio.",
+      "impatto": "Una cliente con rete instabile vede il carrello senza i limiti di scorta e senza l'avviso sul recesso, e può salire oltre la scorta fino al blocco in cassa.",
+      "fix": "Racchiudere il corpo in try/catch con log e uno stato 'letturaNonRiuscita' che il carrello mostra (come già fa la lista messaggi).",
+      "causa_radice": "Un effetto da 115 righe con sette letture e undici setState, scritto a strati senza un punto unico di gestione errori.",
+      "prova": "sed -n 258,372p app/cart/page.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: nessun catch attorno alla funzione asincrona; try/catch solo sull'ultima lettura (profili, riga 358-367).",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-019",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "pagine-notifiche",
+      "titolo": "Nell'elenco notifiche, i gruppi spenti si tolgono dopo aver scaricato le prime 50, e le pagine possono restare quasi vuote",
+      "severita": "minore",
+      "file": "app/notifications/page.tsx:96-101 · app/notifications/page.tsx:255",
+      "descrizione": "La lettura prende le ultime `quante` righe di `notifications` con `select('*')` e solo dopo, in JavaScript, scarta quelle di newsletter, promozioni e gruppi spenti. Chi ha molte promozioni spente può vedere 3 notifiche su 50 e il pulsante 'carica altre'.",
+      "impatto": "Un cliente con 40 promozioni recenti spente vede una pagina con 10 notifiche vere e deve premere 'altre' più volte per arrivare a un ordine di ieri.",
+      "fix": "Filtrare con `.not('category','in',...)` nel database e scegliere le colonne.",
+      "causa_radice": "Il filtro per categoria è stato aggiunto sopra una lettura già paginata.",
+      "prova": "sed -n 96,101p app/notifications/page.tsx; sed -n 255p app/notifications/page.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: `.limit(quante)` a riga 101, `.filter(...categorieSpente...)` a riga 255.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-020",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "pagine-messaggi",
+      "titolo": "In una chat con più di 500 messaggi, riaprendola si vedono i primi 500 e i più recenti non compaiono",
+      "severita": "minore",
+      "file": "app/messages/[id]/page.tsx:195-200",
+      "descrizione": "La lettura chiede tutti i messaggi con select('*'), ordine crescente per data e limit(500): oltre 500 righe il database restituisce le più vecchie e taglia le nuove. Non c'è paginazione né un secondo giro. I messaggi nuovi arrivano solo finché la pagina resta aperta (realtime).",
+      "impatto": "Una cliente che scrive da mesi all'assistenza e supera 500 messaggi riapre la chat e non vede l'ultima risposta; il contatore dei non letti dice 1 ma il messaggio non c'è.",
+      "fix": "Leggere gli ultimi N in ordine decrescente e rovesciarli, con «Carica precedenti»; scegliere le colonne.",
+      "causa_radice": "Il tetto è stato messo contro le tabelle enormi senza pensare a quale estremo tagliare.",
+      "prova": "sed -n 195,200p \"app/messages/[id]/page.tsx\"",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: .order(created_at, ascending:true) seguito da .limit(500), nessun altro accesso ai messaggi. Chat reali oltre 500 messaggi: non verificato.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-021",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "pagine-agente",
+      "titolo": "La pagina dell'agente continua a chiedere lo stato dell'analisi ogni 3 secondi anche dopo che si è usciti dalla pagina",
+      "severita": "minore",
+      "file": "app/agente/page.tsx:60-96,120-124",
+      "descrizione": "`segui` rilancia setTimeout finché `giro.current` non cambia, ma `ferma()` si chiama solo da «riapri» e «analizza»: nessun effetto di pulizia allo smontaggio. Uscendo dalla pagina il giro continua fino a 10 minuti (PAZIENZA_S=600).",
+      "impatto": "Un agente che apre la mappa dei clienti durante un'analisi lascia una richiesta ogni 3 secondi verso la rotta dello stato fino a 200 chiamate, e aggiorna uno stato di una pagina che non c'è più.",
+      "fix": "Un useEffect con `return () => { giro.current++ }`.",
+      "causa_radice": "Il fermo è un contatore manuale e nessuno lo chiama alla fine della vita del componente.",
+      "prova": "sed -n 60,96p app/agente/page.tsx; grep -n \"ferma()\" app/agente/page.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: ferma() solo alle righe 96 e 130; il solo cleanup (riga 124) ferma un setInterval diverso.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-022",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "pagine-vicino",
+      "titolo": "«Vicino a te» prende 200 negozi qualsiasi prima di ordinarli per distanza, e ignora gli errori di recensioni e schede",
+      "severita": "minore",
+      "file": "app/near/page.tsx:49-57,81-100",
+      "descrizione": "La lettura dei negozi ha .limit(200) senza .order: oltre i 200 negozi il taglio è arbitrario, e solo dopo si ordina per distanza nel browser. Di `schedeRes.error` e `reviewsRes.error` nessuno guarda: se le due funzioni cadono, i negozi compaiono senza prodotti e senza stelle come se non ne avessero.",
+      "impatto": "Con 250 negozi, il più vicino a una cliente può essere fra i 50 esclusi e non comparire. Con la funzione delle recensioni in errore, tutti i negozi sembrano senza recensioni.",
+      "fix": "Ordinare per distanza nel database (funzione con lat/lng) oppure ordinare per id stabile; lanciare l'errore delle due chiamate come già fatto per i negozi.",
+      "causa_radice": "Il tetto è stato aggiunto contro il limite di PostgREST senza dichiarare quale taglio.",
+      "prova": "sed -n 49,57p app/near/page.tsx; sed -n 81,100p app/near/page.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: nessun .order sulla lettura dei negozi; `.error` di schedeRes/reviewsRes mai letto. Oggi i negozi sono pochi: caso futuro.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-023",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "pagine-liste",
+      "titolo": "Sulla lista, rinomina, cambio di visibilità ed eliminazione dicono «fatto» anche se il database non ha toccato nessuna riga",
+      "severita": "minore",
+      "file": "app/lists/[id]/page.tsx:140-170,222-228",
+      "descrizione": "Le tre scritture filtrano solo per id (`.eq('id', params.id)`), senza owner_id e senza `.select()` per contare le righe. Se la regola di accesso del database rifiuta senza errore (0 righe), la pagina mostra «Lista eliminata» o «Lista resa pubblica». I bottoni si vedono solo se `isOwner`, quindi è raro.",
+      "impatto": "Un proprietario con sessione appena scaduta preme «Elimina», vede «Lista eliminata», torna a /lists e la lista c'è ancora (privata o pubblica come prima).",
+      "fix": "`.update(...).eq('id',id).eq('owner_id',userId).select('id')` e errore se 0 righe, come già fa saveUser nella pagina utenti.",
+      "causa_radice": "Le scritture sono scritte senza conferma delle righe cambiate.",
+      "prova": "sed -n 140,170p \"app/lists/[id]/page.tsx\"",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: update/delete senza .select() né filtro sul proprietario; l'esito 0 righe del database non è provato da qui.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-024",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "pagine-notifiche",
+      "titolo": "Se la sessione manca, la pagina notifiche manda all'accesso senza ricordare da dove si veniva",
+      "severita": "minore",
+      "file": "app/notifications/page.tsx:228-231",
+      "descrizione": "L'effetto fa `router.push('/sign-in')` senza returnTo; la chat e il reclamo invece lo passano. Dopo l'accesso si finisce in home, non nelle notifiche.",
+      "impatto": "Una cliente che apre il link di una notifica dal telefono, scaduta la sessione, entra e non ritrova la pagina.",
+      "fix": "`/sign-in?returnTo=${encodeURIComponent('/notifications')}`.",
+      "causa_radice": "Gestione dell'accesso scritta pagina per pagina.",
+      "prova": "sed -n 228,231p app/notifications/page.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: push a /sign-in nudo.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-037",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "dimensione": "pagine-seller",
+      "titolo": "Nel caricamento prodotti da file un prezzo scritto «1e3» diventa 13 euro e passa i controlli",
+      "severita": "minore",
+      "file": "app/seller/products/import/csv.ts:98-103",
+      "descrizione": "leggiPrezzo toglie ogni carattere che non sia cifra, virgola, punto o meno: la 'e' sparisce e 1e3 diventa 13. Il tetto di 10.000 euro c'è (import/page.tsx:147-148), ma un prezzo sbagliato sotto il tetto passa.",
+      "impatto": "Un negozio che esporta da un foglio con la notazione scientifica mette in vendita un prodotto da 1000 euro a 13 euro, e il file risulta valido.",
+      "fix": "Rifiutare il prezzo se, tolti simbolo euro e spazi, resta un carattere fuori da cifre, virgola, punto, meno.",
+      "causa_radice": "Il filtro toglie i caratteri invece di rifiutare quelli inattesi.",
+      "prova": "node --experimental-strip-types prova (copia di csv.ts) che stampa leggiPrezzo('1e3')",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1e3=>13 (il tetto 10.000 euro esiste, righe 147-148)",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-038",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "dimensione": "pagine-seller",
+      "titolo": "Il cruscotto del negozio legge gli ordini di trenta giorni senza tetto: oltre mille ordini i totali si fermano in silenzio",
+      "severita": "minore",
+      "file": "app/seller/dashboard/page.tsx:154-157",
+      "descrizione": "La lettura degli ordini ha filtro sulla data ma niente limit né avviso; PostgREST taglia a mille righe di suo. Le righe d'ordine accanto hanno TETTO_RIGHE e avviso, gli ordini no.",
+      "impatto": "Un negozio con 1.200 ordini in 30 giorni vede oggi/7/30 giorni più bassi del vero, senza scritta.",
+      "fix": "Far calcolare i tre riquadri al database (come già fa numeri_del_negozio) o usare TETTO e avvisoDelTettoOrdini come in Guadagni.",
+      "causa_radice": "Il tetto messo alle righe d'ordine il 6/9 non è stato esteso alla query gemella.",
+      "prova": "lettura del codice (nessuna prova eseguibile senza database)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "non eseguita",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": "performance|il cruscotto del venditore scarica ogni riga mai venduta per fare i conti di oggi, e sopra le mille righe i numeri sbagliano in silenzio",
+      "perimetro_altrui": null,
+      "riservato": false,
+      "nota": "vicino a una voce chiusa del registro: la chiusura ha ristretto la lettura a trenta giorni, ma il taglio silenzioso a mille righe resta (ora solo oltre mille ordini in un mese)"
+    },
+    {
+      "id": "Q03-039",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "dimensione": "pagine-rider",
+      "titolo": "La giornata del fattorino parte dalla mezzanotte del suo telefono, non da quella di Piacenza",
+      "severita": "minore",
+      "file": "app/rider/page.tsx:313",
+      "descrizione": "start.setHours(0,0,0,0) usa il fuso del dispositivo; il lato negozio usa inizioGiornoPiacenza. Stesso 'oggi', due orologi.",
+      "impatto": "Un telefono rimasto col fuso di un viaggio mostra 'oggi' con consegne di ieri o senza quelle del mattino.",
+      "fix": "Usare inizioGiornoPiacenza(giornoPiacenza()) come in seller/dashboard.",
+      "causa_radice": "Helper del fuso adottato solo dal lato negozio.",
+      "prova": "lettura del codice",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "non eseguita",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-040",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "dimensione": "pagine-seller",
+      "titolo": "Nell'AI per il catalogo, una risposta del server che non è JSON mostra al negozio un errore di programmatore e non c'è tempo massimo",
+      "severita": "minore",
+      "file": "app/seller/products/ai-batch/page.tsx:108-118",
+      "descrizione": "authedFetch chiama res.json() prima di guardare res.ok: con una pagina di errore HTML (502 di Vercel) il toast dice 'Unexpected token <'. Nessun AbortSignal.timeout.",
+      "impatto": "Il negoziante legge una frase incomprensibile e non sa se riprovare.",
+      "fix": "Leggere res.ok per primo, res.json().catch(()=>null), messaggio fisso in italiano; aggiungere signal: AbortSignal.timeout(60000).",
+      "causa_radice": "Wrapper scritto per il caso felice.",
+      "prova": "lettura del codice",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "non eseguita",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-041",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "dimensione": "pagine-seller",
+      "titolo": "Tre pagine leggono la risposta del server senza controllare che sia JSON: con un errore 502 il negozio o il fattorino legge un messaggio da programmatore",
+      "severita": "minore",
+      "file": "app/rider/onboarding/page.tsx:260-262 · app/seller/promote/page.tsx:115-121 · app/seller/products/ai-batch/page.tsx:108-118",
+      "descrizione": "await r.json() senza catch: se la risposta è una pagina HTML d'errore, il toast mostra «Unexpected token <». Le altre chiamate del lotto usano .json().catch(()=>null).",
+      "impatto": "Il fattorino che invia i documenti per la verifica legge un errore incomprensibile e non sa se riprovare.",
+      "fix": "Una funzione unica leggiRisposta(res) in lib/errors.ts: json con catch, messaggio fisso in italiano.",
+      "causa_radice": "Ognuno ha riscritto il fetch a mano.",
+      "prova": "grep -n \"res.json()\" sui tre file",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "non eseguita",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-042",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "dimensione": "pagine-seller",
+      "titolo": "Nel caricamento da file, se l'elenco categorie non si legge, ogni riga risulta «categoria inesistente»; e a sessione scaduta la pagina resta in caricamento",
+      "severita": "minore",
+      "file": "app/seller/products/import/page.tsx:86-99,150-152",
+      "descrizione": "La lettura delle categorie ignora error: con data null la mappa resta vuota. getUser().then non ha catch.",
+      "impatto": "Rete lenta: il negozio carica 200 righe e le vede tutte rosse «Categoria non esiste», e pensa che il file sia sbagliato.",
+      "fix": "Leggere error e bloccare il file con «Non riesco a leggere le categorie, riprova»; catch sul getUser.",
+      "causa_radice": "Letture lanciate in un useEffect senza gestione dell'errore.",
+      "prova": "lettura del codice",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "non eseguita",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-043",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "dimensione": "pagine-seller",
+      "titolo": "Il nuovo prodotto si scrive dal browser dritto nel database: i controlli del server (bozza se mancano foto o descrizione) non si applicano",
+      "severita": "minore",
+      "file": "app/seller/products/new/page.tsx:292-299",
+      "descrizione": "insert({...payload, seller_id}) con status deciso dal modulo. Import e modifica passano da rotte che ricontrollano; il commento in import/page.tsx:195-197 ammette che la regola di scrittura sui prodotti è larga (R09-002). Non provato: serve il database.",
+      "impatto": "Chi chiama il database a mano può pubblicare un prodotto senza foto né descrizione, saltando la regola di vendibilità.",
+      "fix": "POST /api/seller/products come la modifica, con statoDellaRiga lato server.",
+      "causa_radice": "Creazione rimasta sulla vecchia strada.",
+      "prova": "lettura del codice (serve il database)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "non eseguita",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-044",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "dimensione": "pagine-rider",
+      "titolo": "Il fattorino scrive da solo scadenza di patente e assicurazione e il telefono, senza controlli di formato",
+      "severita": "minore",
+      "file": "app/rider/onboarding/page.tsx:247-254 · app/rider/profile/page.tsx:141-150",
+      "descrizione": "Date e telefono vanno al database con update dal browser; il telefono è solo trim. Legato alla voce aperta sulle patenti scadute.",
+      "impatto": "Un fattorino con patente scaduta scrive una data futura e continua a prendere consegne; un telefono con lettere finisce davanti al cliente.",
+      "fix": "Passare da una rotta come /api/rider/anagrafica con controllo di formato e date plausibili.",
+      "causa_radice": "Campi dichiarati «che il fattorino cambia di sé».",
+      "prova": "lettura del codice",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "non eseguita",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-055",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "dimensione": "pagine-vetrina",
+      "titolo": "I termini dicono «14 giorni dalla consegna» e non dicono che se l'ultimo giorno cade di sabato, domenica o festivo la scadenza slitta",
+      "severita": "minore",
+      "file": "app/terms/page.tsx:236-240 · lib/ordini/termine-del-recesso.ts:43-64",
+      "descrizione": "Il fatto firmato sul recesso (scadenza spostata al primo giorno lavorativo, compreso il 4 luglio, patrono di Piacenza) è applicato dal codice ma il testo dei termini non lo scrive.",
+      "impatto": "Una cliente che legge i termini crede di avere 14 giorni secchi: in pratica ne ha qualcuno di più, ma sulla carta la promessa è più stretta di quella mantenuta.",
+      "fix": "Aggiungere una frase al paragrafo 7 presa dal fatto legale.recesso-scadenza-festivi, come per i freschi.",
+      "causa_radice": "Il testo è scritto a mano mentre le cifre sulla commissione arrivano da costanti.",
+      "prova": "grep -n -i \"festiv\\|lavorativo\\|antonino\" app/terms/page.tsx (nessun risultato) ; grep -rli \"antonino\" lib/ordini",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Nessuna riga nei termini; la regola esiste nel codice.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-056",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "dimensione": "pagine-vetrina",
+      "titolo": "Il profilo pubblico di una persona, con nome e cognome, si può trovare su Google: la pagina non dice «non indicizzare»",
+      "severita": "minore",
+      "file": "app/u/[handle]/page.tsx:108-122 · components/PublicProfileToggle.tsx:151",
+      "descrizione": "generateMetadata per un profilo trovato non mette robots noindex; il titolo usa solo il nome ma il corpo mostra full_name intero, bio e foto, e la pagina si apre senza account. Il toggle promette «altri utenti possono vedere il tuo nome e cognome», non i motori di ricerca.",
+      "impatto": "Chi attiva il profilo per i badge può ritrovarsi nome e cognome nei risultati di ricerca.",
+      "fix": "Aggiungere robots: { index: false } per i profili (o dichiararlo nel toggle) e valutare di mostrare solo il nome.",
+      "causa_radice": "Il consenso è scritto per «altri utenti», la pagina è pubblica e indicizzabile.",
+      "prova": "grep -n \"robots\" app/u/[handle]/page.tsx (solo nel ramo «non trovato\")",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: solo il ramo non trovato ha robots.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-057",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "dimensione": "pagine-vetrina",
+      "titolo": "«Negozio del mese»: se la lettura del proprio voto cade, la pagina mostra come se non avessi votato",
+      "severita": "minore",
+      "file": "app/shop-of-month/page.tsx:62-72",
+      "descrizione": "La lettura di shop_of_month_votes prende solo data e butta l'errore: nessun segnale, myVoteSeller resta vuoto.",
+      "impatto": "Il cliente vede «Vota» su un negozio e se vota di nuovo cambia il voto già dato senza accorgersene.",
+      "fix": "Leggere error e mostrare Riprova, o passare da una useQuery come le altre due letture della pagina.",
+      "causa_radice": "Unica lettura della pagina fuori da useQuery.",
+      "prova": "sed -n 62,72p app/shop-of-month/page.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: `const { data: v }` senza error.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-058",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "dimensione": "pagine-vetrina",
+      "titolo": "La lista condivisa, se cade la lettura degli sconti, mostra il prezzo pieno senza avvisare",
+      "severita": "minore",
+      "file": "app/shared-cart/page.tsx:166-168",
+      "descrizione": "fetchActiveDiscounts(...).catch(() => new Map()) tace il guasto; il prezzo del carrello viene dal prezzo pieno.",
+      "impatto": "La persona vede 12,00 € e in cassa trova 10,20 €, oppure il contrario: il prezzo cambia in cassa.",
+      "fix": "Distinguere «nessuno sconto» da «non letto» e dirlo, o non mostrare il totale finché non è letto.",
+      "causa_radice": "Un catch che vale come risposta.",
+      "prova": "sed -n 165,168p app/shared-cart/page.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: catch che ritorna Map vuota.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03-059",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "dimensione": "pagine-vetrina",
+      "titolo": "Storie: se il salvataggio della storia fallisce, la foto già caricata resta nel magazzino senza storia",
+      "severita": "minore",
+      "file": "app/seller/stories/page.tsx:198-225",
+      "descrizione": "La foto si carica prima (caricaImmagine), poi si inserisce la riga; se l'insert dà errore la foto resta orfana, e a ogni riprova se ne carica un'altra.",
+      "impatto": "Spazio perso e foto di un negozio pubblica sul magazzino «stories» senza essere in nessuna storia.",
+      "fix": "Inserire prima la riga con l'immagine in attesa, oppure rimuovere la foto se l'insert fallisce (archiviare, non cancellare).",
+      "causa_radice": "Due passi senza transazione.",
+      "prova": "sed -n 198,225p app/seller/stories/page.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: upload poi insert, nessun rimedio nel ramo errore.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "semplificazioni": [
+    {
+      "id": "Q03-006",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La pagina dei pagamenti ai negozi: 914 righe in un file solo, con un componente da 500 righe e regole di soldi dentro la pagina",
+      "file": "app/admin/payouts/page.tsx:34-914",
+      "righe_oggi": 914,
+      "righe_dopo_stima": 170,
+      "come": "Spezzare in: lib/guadagni/regole-payout.ts (payoutTone, bonificoStripeAppeso, loPagaStripe, potrebbePagarloStripe, ritiroDaRegolare, conto, contoDelLunedi, contoDiQuestaSettimana, pagabile, le stringhe PAGABILI/CONTANTE_PAGABILE: circa 260 righe pure e provabili senza React) · lib/admin/leggi-payout.ts con leggiPayout() = le 4 letture parallele + il controllo resi/reclami (circa 110) · app/admin/payouts/BonificoFatto.tsx (circa 110, il tasto con window.prompt) · app/admin/payouts/usePayoutDati.ts: hook che mette insieme le 4 query e calcola groups e totals (circa 200) · app/admin/payouts/TabellaNegozi.tsx per il disegno (circa 200) · page.tsx resta il guscio (circa 170). Mettere i TETTO_* in un solo file di costanti dell'admin.",
+      "guadagno": [
+        "leggibilità",
+        "prove",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Ci sono già 10 test che toccano la pagina (tests/unit/riparazione-r05-bonifici-del-lunedi.test.tsx, riparazione-r11-pannello-bonifici.test.tsx, …): se restano verdi senza modifiche, lo spostamento non ha cambiato il comportamento. Spostare prima le funzioni pure, poi la lettura, per ultimo il disegno.",
+      "ordine": "1 regole pure → 2 lettura → 3 BonificoFatto → 4 hook → 5 disegno"
+    },
+    {
+      "id": "Q03-007",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "I soldi del lunedì si sommano nel telefono su mille ordini scaricati per volta, con quattro letture e poi un giro di resi/reclami a blocchi",
+      "file": "app/admin/payouts/page.tsx:417-500 · app/admin/payouts/page.tsx:307-380",
+      "righe_oggi": 420,
+      "righe_dopo_stima": 120,
+      "come": "Una funzione del database (admin_payout_riepilogo) che restituisce già un riga per negozio: da versare lunedì, settimana, in sospeso, già pagato, ordini da segnare. La 916 ha già le stesse regole dentro segna_bonifico_manuale: la pagina chiamerebbe la stessa fonte e il tasto manderebbe gli id che il server ha appena restituito. Il browser mostra, non conta. Si toglie il tetto di mille e tutta la logica «tagliato / almeno». Fino ad allora: nel ciclo dei resi/reclami (righe 475-486) lanciare i blocchi da 150 in Promise.all invece che uno dopo l'altro.",
+      "guadagno": [
+        "peso",
+        "affidabilità",
+        "prestazioni",
+        "sicurezza"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Confronto: per 20 negozi di prova la nuova funzione deve dare gli stessi centesimi della pagina di oggi; il test «bonifico-non-due-volte» deve restare verde. Il server già rifiuta cifre diverse (BONIFICO_CAMBIATO), quindi il rischio di soldi sbagliati è coperto.",
+      "ordine": "dopo lo spezzamento Q03-006"
+    },
+    {
+      "id": "Q03-008",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Il funnel scarica tutti i clienti degli ultimi quattro mesi e poi tutti i loro ordini a blocchi di cento uno dopo l'altro, e conta nel browser",
+      "file": "app/admin/funnel/page.tsx:98-160 · lib/supabase/blocchi.ts:114-129",
+      "righe_oggi": 513,
+      "righe_dopo_stima": 260,
+      "come": "Una funzione del database come admin_kpi (migrations/300) che restituisce già iscritti, primo ordine entro 7 giorni, più di un ordine e le coorti per mese. La pagina fa una chiamata e disegna. Oggi, con 3000 clienti, sono 30 giri in fila più le finestre da mille righe dentro ogni giro: leggiInBlocchiTutte (riga 122) usa un for con await.",
+      "guadagno": [
+        "prestazioni",
+        "peso",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Si provano le stesse coorti su un mese passato, già pubblicato dalla pagina di oggi, e i test sul conto delle spese (lib/admin/spese-del-cliente) restano la definizione unica.",
+      "ordine": "dopo Q03-006; serve prima il lavoro sul database (Q-DB)"
+    },
+    {
+      "id": "Q03-009",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Otto pagine admin riscrivono la stessa chiamata alla rotta «ok/dati/errore» senza tempo massimo",
+      "file": "app/admin/categories/page.tsx:57-70 · app/admin/daily-drops/page.tsx:34-47 · app/admin/agenti/page.tsx:20-25 · app/admin/bozze-sito/page.tsx:32-37 · app/admin/lavoro-consegnato/page.tsx:22-27 · app/admin/preventivi/page.tsx:47-52 · app/admin/prodotti-da-inserire/page.tsx:42-47 · app/admin/archivio/page.tsx:32",
+      "righe_oggi": 90,
+      "righe_dopo_stima": 25,
+      "come": "Un file lib/admin/chiama-api.ts con chiamaApiAdmin<T>(url, { metodo, corpo, tempoMassimoMs = 15000 }): fa il fetch con AbortSignal.timeout, legge il JSON, controlla !res.ok || !json.ok e lancia Error(messaggio del server). Le due varianti con token (categories, daily-drops) passano da getSession dentro la funzione. Le altre 6 diventano una riga.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Un test sul modulo (risposta ok, 500, JSON rotto, timeout) vale per tutte le pagine; nessuna delle 34 chiamate admin ha oggi un tempo massimo (grep AbortSignal dentro app/admin: zero).",
+      "ordine": "1 modulo + test → 2 pagina per pagina"
+    },
+    {
+      "id": "Q03-010",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "La forma unica delle liste admin: stato, scheletro/errore/vuoto, tetto con conteggio, filtro di stato",
+      "file": "app/admin/orders/page.tsx:66-326 · app/admin/products/page.tsx:55-311 · app/admin/cod-remittance/page.tsx:116-453 · app/admin/disputes/page.tsx:68-478 · app/admin/support/page.tsx:36-228 · app/admin/audit/page.tsx:40-165 · app/admin/sos/page.tsx:30-240 · app/admin/payouts/page.tsx:492",
+      "righe_oggi": 1800,
+      "righe_dopo_stima": 1100,
+      "come": "Tre pezzi: ① hook useListaAdmin({ chiave, leggi, tetto, aggiorna }) che restituisce { righe, totale, tagliato, vista } (vista = vistaDaQuery già esistente) e assorbe il trucco Object.assign(righe, {totale}) copiato in payouts:492, cod-remittance:165, products:78 ② componente <FiltroStato opzioni valore onChange> per le pillole (disputes, support, audit, orders, sponsored) ③ <AvvisoTagliato quanti totale> per il «mostro mille su N». Le tabelle restano di ogni pagina: sono diverse davvero (solo 9 pagine su 43 hanno una <table>).",
+      "guadagno": [
+        "leggibilità",
+        "peso",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Adottarlo prima su cod-remittance e products (stesso tetto, stesso totale): i test «elenchi-admin-oltre-mille» devono restare verdi.",
+      "ordine": "dopo Q03-009"
+    },
+    {
+      "id": "Q03-011",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "Cinque componenti pagina oltre le 400 righe: attività, funnel, reclami, rimesse contanti, e sopra a tutti i pagamenti",
+      "file": "app/admin/activity/page.tsx:88-521 · app/admin/funnel/page.tsx:75-513 · app/admin/disputes/page.tsx:68-478 · app/admin/cod-remittance/page.tsx:116-453",
+      "righe_oggi": 1750,
+      "righe_dopo_stima": 700,
+      "come": "activity → lib/admin/sintesi-visite.ts (il useMemo del riepilogo, righe 160-255, pura) + SintesiVisite.tsx + ElencoEventi.tsx. funnel → lib/admin/coorti.ts (primoDelMeseIndietroDa, il conto delle coorti) + TabellaCoorti.tsx. disputes → lib/admin/segnali-di-rischio.ts (il useMemo riskSignals, righe 175-240) + FinestraDecisione.tsx (la Modal, righe 330-475). cod-remittance → RigaRimessa.tsx con il passo dei contanti contati (righe 380-450) e lib/admin/rimesse.ts per i conti.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Si spostano prima le funzioni senza React: ogni pezzo spostato si prova con un test che chiama la funzione con gli stessi dati.",
+      "ordine": "dopo Q03-006"
+    },
+    {
+      "id": "Q03-012",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "affidabilità",
+      "titolo": "La decisione su una segnalazione fa fino a quattro passi dal browser, senza una transazione: nasconde, registra, avvisa",
+      "file": "app/admin/segnalazioni/page.tsx:190-275",
+      "righe_oggi": 95,
+      "righe_dopo_stima": 35,
+      "come": "Una rotta sola app/api/admin/segnalazioni/decidi che fa tutto in una funzione del database (nasconde il contenuto, scrive l'esito) e poi manda gli avvisi con un tentativo ripetibile. Oggi, se il nascondere riesce e la scrittura dell'esito cade, la pagina dice «decisione non registrata» e il contenuto è già sparito: chi riprova trova la segnalazione ancora «aperta» su un contenuto nascosto.",
+      "guadagno": [
+        "affidabilità",
+        "sicurezza",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Prova: far fallire il secondo passo in un test e verificare che il contenuto resti visibile (oggi non lo resta).",
+      "ordine": "dopo Q03-009; serve @backend-dev"
+    },
+    {
+      "id": "Q03-013",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "tipi",
+      "titolo": "Doppio cast e `as never` sulle chiamate che muovono soldi",
+      "file": "app/admin/payouts/page.tsx:361 · app/admin/bonifici-rimborso/page.tsx:147 · app/admin/payouts/page.tsx:154 · app/admin/payouts/page.tsx:455-467",
+      "righe_oggi": 12,
+      "righe_dopo_stima": 8,
+      "come": "Rigenerare i tipi del database (Database['public']['Functions']) e togliere `as never`: se la 916 cambia i parametri di segna_bonifico_manuale, il compilatore lo dice invece di far partire un bonifico con un campo mancante. `netto(o as unknown as OrdineNegozio)`: dichiarare PayoutOrder come estensione di OrdineNegozio.",
+      "guadagno": [
+        "tipi",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tsc deve compilare senza i cast; il test del tasto «Bonifico fatto» resta verde.",
+      "ordine": "insieme a Q03-006"
+    },
+    {
+      "id": "Q03-014",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Cinque pagine admin leggono tutte le colonne con select('*')",
+      "file": "app/admin/support/page.tsx:46 · app/admin/coupons/page.tsx:65 · app/admin/events/page.tsx:106 · app/admin/categories/page.tsx:215 · app/admin/shop-of-month/page.tsx:50",
+      "righe_oggi": 5,
+      "righe_dopo_stima": 5,
+      "come": "Elencare le colonne che la pagina usa (il tipo locale le dice già). Per categories il commento a riga 36 spiega che serve una colonna della migrazione 159: nominarla.",
+      "guadagno": [
+        "peso",
+        "sicurezza"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tsc sul tipo di riga: se manca una colonna usata, non compila.",
+      "ordine": "a piacere"
+    },
+    {
+      "id": "Q03-015",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "L'annullamento ordine dell'admin è scritto due volte, con due gestioni degli errori diverse",
+      "file": "app/admin/orders/page.tsx:105-123 · app/admin/orders/[id]/page.tsx:131-150",
+      "righe_oggi": 38,
+      "righe_dopo_stima": 14,
+      "come": "Un hook lib/admin/useAnnullaOrdine.ts: fa getSession, la POST a /api/admin/orders/{id}/cancel con il motivo fisso, legge il JSON con catch, mostra i toast e invalida queryKeys.admin.orders. Le due pagine chiamano `const annulla = useAnnullaOrdine()`. Stessa cosa per il testo del conferma window.confirm (orders/page.tsx:283, [id]:222).",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Un test sull'hook (200, 500 con corpo HTML, 401) vale per tutte e due le pagine.",
+      "ordine": "insieme a Q03-009"
+    },
+    {
+      "id": "Q03-016",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "La panoramica scarica fino a ventimila tentativi di pagamento per contare la percentuale di quelli riusciti",
+      "file": "app/admin/page.tsx:131-160 · lib/supabase/blocchi.ts:70",
+      "righe_oggi": 35,
+      "righe_dopo_stima": 10,
+      "come": "Aggiungere a admin_kpi (o a una funzione accanto) i conteggi dei tentativi degli ultimi 30 giorni per stato e per codice di rifiuto: la pagina riceve una manciata di numeri e `tassoAutorizzazione` lavora su quelli. Oggi ogni minuto e per ogni admin con la pagina aperta si rileggono a finestre da mille tutte le righe (select status, decline_code, error_code), e sopra i 20.000 il numero diventa un campione.",
+      "guadagno": [
+        "prestazioni",
+        "peso",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Stesso periodo, stesso conto: il risultato della funzione deve coincidere con tassoAutorizzazione sulle righe lette oggi (test di confronto su dati di prova).",
+      "ordine": "insieme a Q03-008 (lavoro sul database)"
+    },
+    {
+      "id": "Q03-017",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "affidabilità",
+      "titolo": "Eventi, supporto, SOS e negozio del mese scrivono dal browser senza controllare se la riga è stata davvero toccata",
+      "file": "app/admin/events/page.tsx:137-166 · app/admin/support/page.tsx:60-80 · app/admin/sos/page.tsx:58-75 · app/admin/shop-of-month/page.tsx:108-112 · app/admin/coupons/page.tsx:88-117",
+      "righe_oggi": 60,
+      "righe_dopo_stima": 40,
+      "come": "La pagina coupons usa già scrivi() di lib/esito-scrittura.ts, che trasforma «zero righe aggiornate» (la regola del database scarta in silenzio) in un errore. Le altre quattro fanno `.update(...).eq(...)` e guardano solo `error`: se la riga non c'è più o la regola la scarta, il toast dice «Stato aggiornato» / «SOS risolto». Per l'SOS è il caso peggiore: un'emergenza segnata risolta senza esserlo. Sostituire con `.select('id')` + scrivi().",
+      "guadagno": [
+        "affidabilità",
+        "sicurezza"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Test come quello dei coupon: update che torna [] deve dare errore e non toast di successo.",
+      "ordine": "dopo Q03-009; SOS per primo"
+    },
+    {
+      "id": "Q03-025",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La pagina utenti dell'admin è un unico componente da oltre mille righe: si spezza in ganci, finestre e una libreria di lettura",
+      "file": "app/admin/users/page.tsx:1-1724",
+      "righe_oggi": 1724,
+      "righe_dopo_stima": 330,
+      "come": "Pezzi nuovi: lib/admin/utenti/leggi-profili.ts (leggiProfili, leggiContattiAuthOppureNull, cercaContattiAuth, conContattiAuth, senzaEmailLette, righe 74-238); components/admin/users/useUtentiAdmin.ts (le 3 useQuery profili/totale/ricerca, righe 247-345); components/admin/users/useAzioniUtente.ts (le mutation moderate, delete, archivia/riapri, saveUser, righe 380-580); components/admin/users/useEsportaUtenti.ts (exportCSV, righe 750-820); components/admin/users/useSchedaUtente.ts (kyc + documentiRider, 686-730); components/admin/users/EditUserModal.tsx (1281-1418); DetailPanel.tsx + PannelloFattorino.tsx (1430-1695); TabellaUtenti.tsx e CardUtenti.tsx (il disegno in 830-1280). La pagina resta ~120 righe di montaggio.",
+      "guadagno": [
+        "leggibilità",
+        "prove",
+        "tipi"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Le funzioni 74-238 e il CSV (lib/admin/esporta-utenti.ts) sono già pure: si spostano senza cambiarle; tsc e le prove esistenti sull'esportazione devono restare verdi.",
+      "ordine": "1) spostare le funzioni pure in lib 2) estrarre i ganci 3) estrarre EditUserModal/DetailPanel 4) disegno tabella/card."
+    },
+    {
+      "id": "Q03-026",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La pagina carrello è un componente da quasi 880 righe con sette letture in un effetto solo",
+      "file": "app/cart/page.tsx:112-989",
+      "righe_oggi": 989,
+      "righe_dopo_stima": 380,
+      "come": "Pezzi nuovi: lib/carrello/disponibilita.ts (massimo(), chiaveDellaRiga, merceCheTengoIo — già funzioni di dominio); components/cart/useDatiDelCarrello.ts (l'effetto 258-372: scorte, prezzi di oggi, negozi, indirizzo, esclusi dal reso, con try/catch unico); components/cart/useConsegnaVeloce.ts (effetto 207-228); components/cart/RigaCarrello.tsx (la riga con quantità e rimuovi); components/cart/RiepilogoCarrello.tsx e BarraInFondo.tsx; lib/carrello/messaggi.ts (descrizioneDelCarrelloVuoto, quandoArrivaScrittoNelCarrello, righe 75-110).",
+      "guadagno": [
+        "leggibilità",
+        "prove",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Scorte, prezzi e reso hanno già prove in tests/ sul carrello; dopo lo spostamento devono passare invariate. Il percorso d'acquisto va provato a 360px.",
+      "ordine": "Prima il gancio dei dati (risolve anche Q03-018), poi la riga, poi il riepilogo. Coordinare con chi tocca la cassa (Q01)."
+    },
+    {
+      "id": "Q03-027",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Il carrello rilegge tutti i prodotti con select('*') solo per sapere chi è escluso dal reso",
+      "file": "app/cart/page.tsx:331",
+      "righe_oggi": 3,
+      "righe_dopo_stima": 3,
+      "come": "Chiedere `id, category_id, non_recedibile` e, se la colonna manca, riprovare senza di essa; oppure aggiungere `non_recedibile` alla prima select insieme a stock e price ed evitare il secondo viaggio, che oggi parte in serie dopo il Promise.all.",
+      "guadagno": [
+        "prestazioni",
+        "sicurezza"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Il motivo del '*' (colonna della migrazione 180 forse assente) si copre con un ripiego mirato; la migrazione è già nel repo, quindi il ripiego può uscire.",
+      "ordine": "Insieme a Q03-026."
+    },
+    {
+      "id": "Q03-028",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Il layout carica per ogni pagina una ventina di componenti per il browser, anche quelli che servono a pochi",
+      "file": "app/layout.tsx:3-26 · app/layout.tsx:299-340",
+      "righe_oggi": 345,
+      "righe_dopo_stima": 300,
+      "come": "BuyerOnboardingTour, PWAInstallBanner, DailyCheckIn, WelcomeCreditBanner, CartCrossDeviceSync, CookieBanner e ServiceWorkerRegister non compaiono nella prima schermata: caricarli con next/dynamic (ssr:false) dentro un piccolo componente client `components/ResiduiDelLayout.tsx`. GoogleAnalytics/PostHog/Sentry solo dopo il consenso. I messaggi tradotti passati al client sono 5 KB: non è il problema.",
+      "guadagno": [
+        "peso",
+        "prestazioni"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Si misura con `ANALYZE=true next build` (peso del JS condiviso) prima e dopo; la voce già nota sui caratteri in corsivo resta separata.",
+      "ordine": "Misurare prima il peso reale, poi spostare un componente alla volta."
+    },
+    {
+      "id": "Q03-029",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Elenco messaggi e chat leggono l'assistenza e l'insegna del negozio con lo stesso codice scritto due volte",
+      "file": "app/messages/page.tsx:79-125 · app/messages/[id]/page.tsx:134-190",
+      "righe_oggi": 90,
+      "righe_dopo_stima": 35,
+      "come": "Un gancio `lib/queries/useConversazioni.ts` con `useIdAssistenza(userId, daLeggere)` (la useQuery di leggiIdAssistenza con staleTime e failureCount, già identica nei due file) e `useConversazione(id)`. Lì dentro anche conInsegnaDelNegozio, già in lib/queries/controparte-della-chat.ts.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "`grep -n idAssistenza app/messages/page.tsx app/messages/[id]/page.tsx` mostra 16 righe quasi uguali nei due file.",
+      "ordine": "Dopo Q03-025/Q03-026, è indipendente."
+    },
+    {
+      "id": "Q03-030",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Le tre pagine dell'agente ripetono lo stesso rimando all'accesso e lo stesso aiuto per le classi",
+      "file": "app/agente/page.tsx:25-26 · app/agente/clienti/page.tsx:25 · app/agente/tocca-a-sdg/page.tsx:25-26",
+      "righe_oggi": 30,
+      "righe_dopo_stima": 8,
+      "come": "`lib/agente/client.ts` con `allAccesso(percorso)` e `chiediAgente(url, init)` che gestisce lo 401 con il rimando (oggi 6 punti con `if (r.status === 401) { location.href = ALL_ACCESSO; return }`) e l'helper `c()` condiviso.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "`grep -rn 'status === 401' app/agente` elenca le ripetizioni.",
+      "ordine": "Isolato, si può fare per primo."
+    },
+    {
+      "id": "Q03-031",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Cookie, FAQ e due altre pagine di testo fisso sono tutte `use client` solo per un pulsante",
+      "file": "app/cookies/page.tsx:1,153 · app/faq/page.tsx:1,219-250 · app/contact/page.tsx:1",
+      "righe_oggi": 800,
+      "righe_dopo_stima": 800,
+      "come": "Cookie: estrarre `<PulsantePreferenzeCookie/>` (client, 10 righe) e lasciare la pagina sul server. FAQ: usare `<details>/<summary>` nativi, senza useState. Il testo legale esce dal pacchetto del browser.",
+      "guadagno": [
+        "peso",
+        "prestazioni",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "`grep -n 'useState\\|onClick' app/cookies/page.tsx` mostra solo l'onClick a riga 153.",
+      "ordine": "Isolato."
+    },
+    {
+      "id": "Q03-032",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "leggibilità",
+      "titolo": "L'elenco vicini scarica fino a 400 prodotti e li ripartisce per negozio nel telefono",
+      "file": "app/near/page.tsx:98-120",
+      "righe_oggi": 40,
+      "righe_dopo_stima": 15,
+      "come": "Il ripiego (quando la funzione delle schede non risponde) può chiedere a una vista `products_per_negozio` i primi 3 per negozio; oggi il tetto 400 è un limite sul totale, quindi i negozi oltre la quota restano senza prodotti in silenzio.",
+      "guadagno": [
+        "prestazioni",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Percorso di ripiego, poco usato: basta un test con 30 negozi e 20 prodotti ciascuno.",
+      "ordine": "Dopo, è un ripiego."
+    },
+    {
+      "id": "Q03-033",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "tipi",
+      "titolo": "Una dozzina di cast forzati su letture Supabase invece dei tipi generati",
+      "file": "app/admin/users/page.tsx:131-144,265,322,342,785 · app/messages/page.tsx:100 · app/messages/[id]/page.tsx:151 · app/lists/page.tsx:71,90,109 · app/near/page.tsx:109 · app/orders/[id]/dispute/page.tsx:194",
+      "righe_oggi": 14,
+      "righe_dopo_stima": 0,
+      "come": "Generare `types/database.ts` (supabase gen types) e passare `Database` a `createClient`; i join con alias (buyer:profiles!…) si tipano con QueryData. Intanto raccogliere i cast in un solo `lib/supabase/lettura.ts`.",
+      "guadagno": [
+        "tipi",
+        "sicurezza"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "`grep -rn 'as unknown as' app | wc -l` scende; tsc segnala i campi cambiati nello schema.",
+      "ordine": "Pagina per pagina, dopo gli spezzettamenti."
+    },
+    {
+      "id": "Q03-034",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La pagina del reclamo ha un componente unico da oltre 300 righe, con la bozza che sopravvive al login dentro la pagina",
+      "file": "app/orders/[id]/dispute/page.tsx:60-433",
+      "righe_oggi": 433,
+      "righe_dopo_stima": 200,
+      "come": "lib/reclami/bozza.ts (prendiBozza, scriviBozza, usciteVolute: già funzioni a sé); components/orders/useBozzaReclamo.ts (i tre effetti 130-195 e la gestione del 401); components/orders/ModuloReclamo.tsx (il modulo); components/orders/EsitoReclamo.tsx (reclamo aperto / chiuso, righe 320-360).",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Le funzioni della bozza e reclamoDaMostrare sono pure e già con prove: si spostano e si lanciano le stesse prove.",
+      "ordine": "Dopo Q03-026."
+    },
+    {
+      "id": "Q03-035",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Le tre letture di product_lists ripetono lo stesso elenco di colonne e lo stesso conteggio",
+      "file": "app/lists/page.tsx:56-110 · app/lists/[id]/page.tsx:82-92",
+      "righe_oggi": 60,
+      "righe_dopo_stima": 25,
+      "come": "lib/queries/liste.ts con LISTA_SELECT e leggiListe({pubbliche|inVetrina|mie}) che chiama conAutoriPubblici in un punto.",
+      "guadagno": [
+        "leggibilità",
+        "tipi"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Tre select identiche di 4 righe a distanza di 20: `grep -n \"items_count:product_list_items\" app/lists/page.tsx`.",
+      "ordine": "Isolato."
+    },
+    {
+      "id": "Q03-036",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "leggibilità",
+      "titolo": "La pagina clienti dell'agente ha scritto nel testo «5 km da Pane Quotidiano» e il nome del negozio faro",
+      "file": "app/agente/clienti/page.tsx:73,190-195",
+      "righe_oggi": 8,
+      "righe_dopo_stima": 2,
+      "come": "Leggere il raggio e il nome dal registro dei fatti (o da una costante in lib/agenti/costanti.ts) usata anche dalla rotta che filtra: oggi due numeri 5 km possono divergere.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "`grep -rn \"5 km\\|Pane Quotidiano\" app/agente lib/agenti`.",
+      "ordine": "Isolato."
+    },
+    {
+      "id": "Q03-045",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Tre funzioni copiate fra la lista ordini e il dettaglio ordine del negozio (orari del negozio, orologio che corre, contanti sì/no)",
+      "file": "app/seller/orders/page.tsx:28-98 · app/seller/orders/[id]/page.tsx:35-122 · app/api/cron/expire-stale-orders/route.ts:106",
+      "righe_oggi": 130,
+      "righe_dopo_stima": 55,
+      "come": "Spostare orariDelNegozio in lib/ordini/orari-negozio.ts (firma (riga:object)=>unknown), useOraCheCorre in components/hooks/useOraCheCorre.ts, isCod in lib/ordini/pagamento.ts (isContanti(method)); i due file e la rotta del cron le importano. Cercare altre copie di isCod con grep -rn 'm === .cod.' app lib.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "diff dei corpi: righe identiche (grep a confronto 18-19,31-43,49-61); un test unico sull'ora che corre",
+      "ordine": "1 (prima di spezzare i due file)"
+    },
+    {
+      "id": "Q03-046",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La pagina del dettaglio ordine del fattorino è un componente solo da 770 righe",
+      "file": "app/rider/orders/[id]/page.tsx:92-863",
+      "righe_oggi": 863,
+      "righe_dopo_stima": 300,
+      "come": "Estrarre hooks: useOrdineRider(id) (query+canale in tempo reale), useTransizioniOrdine(order) (transition, release, clienteAssente), useCondivisionePosizione(id) (GPS con throttle 30 s); componenti: RiquadroRitiro, RiquadroConsegna, PannelloContanti, BarraAzioni. La pagina resta il montaggio.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "i test esistenti sul GPS e i contanti restano verdi; ogni hook ha il suo test",
+      "ordine": "3"
+    },
+    {
+      "id": "Q03-047",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La bacheca del fattorino è un componente da 726 righe con sei letture e due azioni",
+      "file": "app/rider/page.tsx:138-864",
+      "righe_oggi": 864,
+      "righe_dopo_stima": 330,
+      "come": "Hook per lettura: useOrdiniRider (miei+bacheca), useStatoOnline, useIncassiDaDichiarare, useStatisticheOggi; componenti: IntestazioneRider, BachecaOrdiniLiberi, RigaOrdineMio, RiquadroIncassi.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "le chiavi di query restano quelle di queryKeys.rider",
+      "ordine": "4"
+    },
+    {
+      "id": "Q03-048",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "Dettaglio ordine negozio (584 righe di componente) e lista prodotti (700 righe) vanno spezzati",
+      "file": "app/seller/orders/[id]/page.tsx:202-786 · app/seller/products/page.tsx:75-773",
+      "righe_oggi": 1567,
+      "righe_dopo_stima": 700,
+      "come": "Ordine: useOrdineNegozio(id), RiquadroCliente, RiquadroRighe, RiquadroReso, BarraAzioniOrdine, RejectDialog già separato in file suo. Prodotti: useProdottiNegozio (query paginata+venduti), TabellaProdotti, RigaProdotto, BarraFiltri, AzioniDiMassa.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "tsc e test pagina",
+      "ordine": "5"
+    },
+    {
+      "id": "Q03-049",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "Il cruscotto del negozio è un componente da 470 righe; l'AI sul catalogo ha un pannello da 286",
+      "file": "app/seller/dashboard/page.tsx:48-516 · app/seller/products/ai-batch/page.tsx:338-624",
+      "righe_oggi": 1300,
+      "righe_dopo_stima": 650,
+      "come": "Cruscotto: useNumeriDelNegozio (la query da 100 righe) in lib/guadagni, componenti RiquadroFatturato, RiquadroOnboarding, GriglieNavigazione. AI: CatalogTab diviso in ListaAnteprime, BarraApplica, useLottoAi.",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "nessuna logica cambia, solo posti",
+      "ordine": "6"
+    },
+    {
+      "id": "Q03-050",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Il voto medio del fattorino si calcola scaricando tutte le sue recensioni",
+      "file": "app/rider/page.tsx:263-268",
+      "righe_oggi": 8,
+      "righe_dopo_stima": 4,
+      "come": "Funzione del database come store_review_stats (una riga: media e conteggio) invece di select('rating') e reduce nel telefono. Passa a @backend-dev.",
+      "guadagno": [
+        "prestazioni"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "stesso numero della media attuale su un fattorino di prova",
+      "ordine": "2"
+    },
+    {
+      "id": "Q03-051",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "togliere",
+      "titolo": "Il canone da 50 euro al mese per i negozi è ancora nel codice, spento, mentre il registro dice che stare su MyCity è gratis",
+      "file": "app/seller/earnings/commissione.ts:117-118,156-162 · components/SellerApplicationForm.tsx:323-329",
+      "righe_oggi": 40,
+      "righe_dopo_stima": 0,
+      "come": "Commissione 10% torna col registro (MARKETPLACE_FEE_BPS=1000, una sola copia, bene). Il 50 € no: pricing.abbonamento/mycity_gratuita dicono 100/200/300 e MyCity gratis. Con ABBONAMENTO_NEGOZI_ACCESO=false resta dormiente; se Nicola conferma il superamento, togliere ABBONAMENTO_CENTESIMI_MESE, fraseCanone ramo acceso, il consenso acceptBilling e la rotta subscription. Voce già nota nel registro (canone 50 / sponsorizzate): qui solo la proposta di rimozione.",
+      "guadagno": [
+        "leggibilità",
+        "sicurezza"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "grep -rn ABBONAMENTO_NEGOZI_ACCESO app components lib: l'interruttore è false per sempre",
+      "ordine": "serve il via di Nicola"
+    },
+    {
+      "id": "Q03-052",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "togliere",
+      "titolo": "Due export di commissione.ts li leggono solo le prove; robots.ts ha righe doppie",
+      "file": "app/seller/earnings/commissione.ts:166,179 · app/robots.ts:23-39",
+      "righe_oggi": 14,
+      "righe_dopo_stima": 6,
+      "come": "testoIntero e frasePrezzoNegozi: nessun uso fuori dai test (grep -rln testoIntero app components lib) → non esportarli o spostarli nel test. robots: '/profile' e '/profile/', '/orders' e '/orders/', '/messages' e '/messages/' sono doppioni (il prefisso già copre); allow:'/' è il valore di default. Resta aperto /search?... (nessun noindex sulle ricerche libere: pagine infinite per i motori), da valutare con @seo.",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "grep -rln, snapshot di robots()",
+      "ordine": "7"
+    },
+    {
+      "id": "Q03-053",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "28 chiamate a supabase.auth.getUser() ripetute nelle pagine, ognuna col suo modo di dire «non autenticato»",
+      "file": "app/seller/earnings/page.tsx:127 · app/seller/customers/page.tsx:30 · app/seller/profile/page.tsx:79,100 · app/rider/page.tsx:260,310",
+      "righe_oggi": 90,
+      "righe_dopo_stima": 30,
+      "come": "Una funzione utenteOLancia() in lib/supabase/utente.ts che distingue errore di rete da sessione mancante (come già fa edit/page.tsx:131-135) e la usano tutte le queryFn.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "grep -n 'auth.getUser()' nel lotto: 28",
+      "ordine": "8"
+    },
+    {
+      "id": "Q03-054",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La modifica prodotto tiene letture e salvataggio «tutto o niente» dentro la pagina da 549 righe",
+      "file": "app/seller/products/[id]/edit/page.tsx:125-300",
+      "righe_oggi": 549,
+      "righe_dopo_stima": 380,
+      "come": "Estrarre useProdottoDaModificare(id) (due letture, controllo proprietario, colonne servizio) e useSalvaProdotto(id) (mutazione con ripristino) in lib/products/. Il controllo del proprietario nel browser è solo comodità: la difesa vera è la rotta PATCH (Q02).",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "i test su R16-004 restano verdi",
+      "ordine": "9"
+    },
+    {
+      "id": "Q03-060",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Le cinque pagine elenco (categoria, ricerca, novità, più recensiti, piccoli prezzi) rifanno ognuna da sé barra, filtri e ordine: si fanno con tre pezzi comuni",
+      "file": "app/category/[slug]/page.tsx:190-296 · app/category/[slug]/page.tsx:300-385 · app/category/[slug]/page.tsx:589-660 · app/search/page.tsx:82-100 · app/search/page.tsx:165-229 · app/search/page.tsx:236-405 · app/novita/page.tsx:1-71 · app/piu-venduti/page.tsx:1-79 · app/piccoli-prezzi/page.tsx:1-50 · components/CollectionHeader.tsx:1-90 · components/hooks/useBottomSheetA11y.ts",
+      "righe_oggi": 1535,
+      "righe_dopo_stima": 1300,
+      "come": "Due famiglie, tre pezzi nuovi in cartella components/elenco + lib/elenco. (A) Le tre pagine corte (novita, piu-venduti, piccoli-prezzi) sono lo stesso file con 6 valori diversi: icona, occhiello, titolo, testo, ordine di partenza, elenco degli ordini, più le proprietà passate a ProductGrid (soloNovita / soloRecensiti+limit 40 / prezzoSotto 10) e il testo del vuoto. Nasce components/elenco/PaginaElencoSemplice.tsx con firma `PaginaElencoSemplice({ icona, occhiello, titolo, testo, breadcrumb: string, ordini: SortOption[], ordinePartenza: SortOption, griglia: Omit<ProductGridProps,'sort'|'onCount'|'maxColumns'>, vuoto?: {titolo, descrizione, suggerimenti?: ReactNode} })`: tiene lo stato sort/count, la CollectionHeader, il select dell'ordine e il conteggio «N prodotti»; dentro c'è anche il blocco «Sfoglia tutti i prodotti / Vai alle categorie» oggi copiato fra novita e piu-venduti (esportato come SuggerimentiCatalogo). Ogni pagina resta un file da ~22 righe con solo i suoi valori. (B) Category e search condividono il motore dei filtri: stesso stato (maxPrice/minPrice/sort/onlyPromo/onlyInStock/onlyOpenStores/minRating, tetto 500, passo 5), stessi chip dei filtri attivi, stesso pannello (ordine, prezzo a due cursori, stelle minime 0/3/4/4.5, tre caselle), stesso foglio mobile col gancio useBottomSheetA11y. Si estraggono: 1) lib/elenco/filtri.ts con `useFiltriElenco(opzioni?: { iniziale?: Partial<StatoFiltri>; suUrl?: boolean })` che ritorna `{ stato, azioni, chip, perLaGriglia }`; `perLaGriglia` è l'oggetto gridProps già pronto (maxPrice solo se <500, minPrice solo se >0, minRating solo se >0). Il ramo `suUrl` (search: legge e scrive ?max ?min ?stelle ?aperti ?promo ?disponibili, con l'attesa di sistemazione dei cursori `maxPrezzoInCorso`) vive qui dentro, category lo lascia spento; 2) components/elenco/PannelloFiltri.tsx `PannelloFiltri({ filtri, extra?: ReactNode })` — lo slot `extra` porta il select categoria con optgroup, che è solo di search; 3) components/elenco/FoglioFiltri.tsx `FoglioFiltri({ aperto, onChiudi, titolo, triggerRef, children, pulsanteApplica })` che avvolge useBottomSheetA11y, il dialog aria-modal e la barra «Applica / Azzera»; più components/elenco/ChipFiltriAttivi.tsx `ChipFiltriAttivi({ chip })`. Cosa resta in ogni pagina: category tiene albero categorie, hub a rail, conteggi delle file, JSON-LD breadcrumb, trackCategoryViewed (~460 righe dopo, da 695); search tiene q, select categoria, «forse cercavi», sponsorizzati, foglio dell'ordinamento mobile (~410 dopo, da 640). Nota: oggi i due chip e i due pannelli sono già divergenti (search ha il select categoria dentro il pannello e prezzo «in corso» separato dal prezzo applicato; category aggiorna il prezzo a ogni trascinamento) — la forma unica prende il comportamento di search (cursori applicati dopo una pausa) e va detto, perché cambia un po' il comportamento della categoria: meno richieste mentre si trascina.",
+      "guadagno": [
+        "leggibilità",
+        "peso",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "1) Prima di toccare: prova di istantanea (snapshot) del HTML di ciascuna delle cinque pagine con filtri a riposo e con tutti i filtri accesi (React Testing Library, mock di next-intl e di ProductGrid che stampa le proprietà ricevute): deve restare identica salvo la riga del prezzo in category. 2) Prova unitaria di `useFiltriElenco` che confronta `perLaGriglia` con l'oggetto gridProps di oggi su 8 combinazioni (soglie 0/500, rating 0/3, flag) e `chip` con le etichette di oggi. 3) Prova che i tre file corti, dopo la rifattura, passano a ProductGrid le stesse proprietà di oggi (soloNovita; soloRecensiti+limit 40; prezzoSotto 10 e limit 40) — è il punto dove un valore sbagliato cambia i prodotti mostrati. 4) Le prove esistenti sul pulsante principale a una terracotta sola (tests/unit/il-pulsante-principale-ha-una-terracotta-sola.test.ts) e quelle del foglio mobile (useBottomSheetA11y) devono restare verdi. 5) Misura finale: `npx jscpd app/category app/search app/novita app/piu-venduti app/piccoli-prezzi components/elenco lib/elenco` deve scendere dai 53+14+10+10 blocchi di 10 righe a zero fra le pagine.",
+      "ordine": "1) Scrivere le prove di istantanea sulle cinque pagine come sono oggi (rete di sicurezza, nessuna modifica al codice). 2) PaginaElencoSemplice + SuggerimentiCatalogo, poi convertire novita, piu-venduti, piccoli-prezzi una alla volta (la più facile, 50 righe, per prima): modifica a rischio quasi nullo, toglie ~60 righe e 38 blocchi copiati. 3) lib/elenco/filtri.ts con prova unitaria, senza ancora usarlo. 4) ChipFiltriAttivi e PannelloFiltri, agganciarli a category (senza URL, più semplice). 5) FoglioFiltri, agganciarlo a category. 6) Passare search: ramo suUrl, select categoria nello slot extra, foglio ordinamento tenuto in pagina. 7) Controllo finale con jscpd e le istantanee; una PR per passo 2, una per 3-5, una per 6."
+    },
+    {
+      "id": "Q03-061",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "La riga del negozio si rilegge a ogni passaggio: metadati, guscio della pagina su misura e anteprima chiedono lo stesso negozio",
+      "file": "app/store/[id]/layout.tsx:41-80 · app/store/[id]/[slug]/layout.tsx:26-83 · app/store/[id]/opengraph-image.tsx:12-20 · lib/queries/metadati-vetrina.ts",
+      "righe_oggi": 231,
+      "righe_dopo_stima": 205,
+      "come": "Mettere in lib/queries/metadati-vetrina.ts una sola `leggiNegozioDellaRichiesta(id): Promise<StoreMeta|null>` avvolta in React cache(), con il tipo StoreMeta unico (oggi scritto due volte con colonne diverse). I due layout e le due generateMetadata la chiamano: nella pagina su misura passano da 3 letture di seller_public_profiles (precarico, metadati, guscio) a 1. Il ramo «il guasto non è non trovato» (catch → undefined) resta in chi chiama.",
+      "guadagno": [
+        "prestazioni",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Prova unitaria con un finto lettore che conta le chiamate: una richiesta di /store/x/chi-siamo deve farne una sola. Le prove esistenti sui 404 (negozio non approvato, slug mancante) restano verdi.",
+      "ordine": "1) cache() nel lib; 2) layout [slug]; 3) layout [id]; 4) togliere i due StoreMeta locali."
+    },
+    {
+      "id": "Q03-062",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Le due pagine del negozio rifanno lo stesso gancio per «chi guarda» e per «il giorno è cambiato»",
+      "file": "app/store/[id]/page.tsx:34-55 · app/store/[id]/[slug]/page.tsx:20-35",
+      "righe_oggi": 65,
+      "righe_dopo_stima": 45,
+      "come": "Estrarre in components/store-sections/useVisitatoreDelNegozio.ts due gancetti: `useIdDelVisitatore()` (la useQuery `store-viewer-uid`, 5 righe) e `useGiornoDiPiacenza()` (lo stato + setInterval di 60 secondi, 6 righe). Le due pagine li chiamano in una riga ciascuno.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Prova con timer finti: dopo mezzanotte di Piacenza il valore cambia e la pagina si ridisegna; lo stesso test copre entrambe le pagine.",
+      "ordine": "1) scrivere i gancetti con test; 2) sostituire nella pagina principale; 3) nella pagina su misura."
+    },
+    {
+      "id": "Q03-063",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "posto",
+      "titolo": "Il conto della fine di una promozione e quello di «attive o passate» stanno dentro la pagina del negoziante",
+      "file": "app/seller/promotions/page.tsx:33-67 · app/seller/promotions/page.tsx:208-209 · app/seller/promotions/stato-promo.ts:1-10",
+      "righe_oggi": 100,
+      "righe_dopo_stima": 55,
+      "come": "Spostare DURATE e endDateFor in app/seller/promotions/stato-promo.ts (o lib/promozioni/durata.ts) con firma `fineDellaPromo(durata: \"today\"|\"3d\"|\"7d\"|\"30d\", adesso?: Date): Date`, e far usare a «attive/storico» la stessa `statoDellaPromo` che oggi serve solo allo storico: ora la pagina ha due modi di dire «scaduta». Nota: per 3d/7d/30d il codice usa setDate sul fuso del telefono, e nei giorni del cambio d'ora la durata è di 23 o 25 ore; farle in millisecondi o col giorno di Piacenza come «oggi».",
+      "guadagno": [
+        "prove",
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Prova pura su fineDellaPromo: oggi da New York e da Tokyo, e il 29/3 e 25/10 (cambio ora) danno la stessa data di Piacenza; statoDellaPromo e il filtro attive/storico danno lo stesso verdetto su 6 righe campione.",
+      "ordine": "1) funzione + prova; 2) pagina usa la funzione; 3) attive/storico via statoDellaPromo."
+    }
+  ],
   "scartati": [],
   "regressioni": [],
-  "numeri": [],
+  "numeri": [
+    {
+      "lotto": "L01",
+      "cosa": "righe del lotto",
+      "valore": 10653,
+      "comando": "grep -P '^L01\\t' lotti/Q03.txt | cut -f2 | xargs wc -l"
+    },
+    {
+      "lotto": "L01",
+      "cosa": "pagine admin del lotto con una tabella HTML",
+      "valore": 9,
+      "comando": "grep -c \"<table\" app/admin/*/page.tsx"
+    },
+    {
+      "lotto": "L01",
+      "cosa": "chiamate admin con tempo massimo (AbortSignal/timeout)",
+      "valore": 0,
+      "comando": "grep -rn \"AbortSignal\\|timeout\" app/admin | wc -l"
+    },
+    {
+      "lotto": "L01",
+      "cosa": "componenti pagina oltre 400 righe",
+      "valore": 4,
+      "comando": "activity 433, funnel 438, disputes 410, payouts 497"
+    },
+    {
+      "lotto": "L01",
+      "cosa": "funzioni admin del database protette da is_admin e senza permesso ad anon (lette nelle migrazioni)",
+      "valore": 6,
+      "comando": "grep -n \"is_admin\\|REVOKE\" migrations/916_*.sql migrations/910_*.sql migrations/300_*.sql"
+    },
+    {
+      "lotto": "L02",
+      "cosa": "righe del lotto (file con più di 500 righe: admin/users 1724, cart 989, category/[slug] 695, globals.css 664)",
+      "valore": 4,
+      "comando": "grep -P '^L02\\t' lotti/Q03.txt | awk -F'\\t' '$3>500'"
+    },
+    {
+      "lotto": "L02",
+      "cosa": "use client sulle pagine di testo fisso (cookies, faq)",
+      "valore": 2,
+      "comando": "grep -n \"use client\" app/cookies/page.tsx app/faq/page.tsx"
+    },
+    {
+      "lotto": "L02",
+      "cosa": "file letti per intero o a grandi blocchi in questo secondo giro",
+      "valore": 20,
+      "comando": "vedi copertura"
+    },
+    {
+      "lotto": "L04",
+      "cosa": "righe del lotto",
+      "valore": 11900,
+      "comando": "grep -P '^L04\\t' Q03.txt | cut -f2-"
+    },
+    {
+      "lotto": "L04",
+      "cosa": "cast 'as unknown as' nel lotto",
+      "valore": 16,
+      "comando": "grep -n 'as unknown as' <file del lotto> | wc -l"
+    },
+    {
+      "lotto": "L04",
+      "cosa": "copie di select('*') nel lotto",
+      "valore": 6,
+      "comando": "grep -n \"select('\\*')\" <file del lotto>"
+    },
+    {
+      "lotto": "L05",
+      "cosa": "righe delle cinque pagine elenco oggi",
+      "valore": 1535,
+      "comando": "wc -l app/category/[slug]/page.tsx app/search/page.tsx app/novita/page.tsx app/piu-venduti/page.tsx app/piccoli-prezzi/page.tsx"
+    },
+    {
+      "lotto": "L05",
+      "cosa": "righe delle tre pagine corte che diventano ~22 l'una",
+      "valore": 200,
+      "comando": "wc -l app/novita/page.tsx app/piu-venduti/page.tsx app/piccoli-prezzi/page.tsx"
+    }
+  ],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 0,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
