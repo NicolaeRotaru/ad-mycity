@@ -3,7 +3,7 @@
   "riparatori": [
     "R01"
   ],
-  "aggiornato": "2026-12-04 23:55",
+  "aggiornato": "2026-12-05 00:10",
   "finita": false,
   "voci": [
     {
@@ -15,18 +15,22 @@
         "uscita": 0,
         "comando": "git -C ../wt-R01-001 checkout --detach 18fcf881ba040d2237bde056b2aaa0d67de0bcf9 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R01-001 --base 18fcf881ba040d2237bde056b2aaa0d67de0bcf9^ --file .github/workflows/ci.yml --prove tests/unit/riparazione-r01-migrazioni-nuove-sulla-richiesta.test.ts --json"
       },
-      "nota": "in corso"
+      "nota": "nata_rotta (revisore B) regge: ci.yml parte su push verso main e claude/** e su pull_request verso main; dove il lavoro nuovo è saltato, cancello-main lo conta «saltato, non blocca» (ci.yml:1261), provato vero con skipped/success → 0, failure/cancelled → 1. Script vero estratto con js-yaml, 16 casi limite (nomi con spazi, accenti, «%», «::»; vercel.json rotto o assente; before 000…0, vuoto, irraggiungibile, lontano; origin irraggiungibile): tutti uscita 0. Prova nuova e 21 file che leggono ci.yml o deploy-dopo-ci.yml: 206 su 206 verdi. Nessun secrets.*, niente psql, niente database: legge solo github.event_name, github.event.before e vars.RILASCIO_DOPO_CI. Note minori: un nome con «\"» o tab esce fra virgolette da git e la richiesta risulta senza migrazioni nuove (ci.yml:1119-1125); il controllo «tutti saltati» di Main diventa irraggiungibile su richiesta e main (oggi lo era già). chiude_tutta: in corso."
     },
     {
       "id": "R01-006",
       "chiave": "deploy-sre|il negozio di prova è ancora pubblico: su google, nella mappa del sito e nel conteggio dei negozi",
-      "verdetto": "parziale",
-      "giudizio": "nessuno",
+      "verdetto": "non_regge",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "git -C ../wt-R01-006 checkout --detach e3e6f15a117a068a076dd4e22fba1747ab620742 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R01-006 --base e3e6f15a117a068a076dd4e22fba1747ab620742^ --file app/sitemap.ts,app/about/page.tsx --prove tests/unit/riparazione-r01-negozio-di-prova.test.ts --json"
       },
-      "nota": "in corso"
+      "nota": "Un revisore qa, due lenti. chiude_tutta NON REGGE: la correzione toglie solo l'id fisso 44444444-4444-4444-4444-aaaaaaaa0001 (app/sitemap.ts:18, app/about/page.tsx:40), che in produzione non è più pubblico (curl pubblico del 4/12 verso le 23:00: /store/44444444-… risponde «Vetrina non trovata» con noindex). Il negozio di prova pubblico oggi è ffb27af9-ad17-42a5-8215-a7ad3dfe0224, «PROVA - Raquel Cafè», nella sitemap vera senza noindex (la radiografia del 2/12 lo aveva già scritto). Prova temporanea con i 3 negozi di oggi: col commit la mappa elenca ancora /store/ffb27af9 e «Chi siamo» mostra ancora 3. In pratica non cambia niente di quello che la voce nomina. Strada meno fragile già nel codice: eUnAttivitaDiProva(nome) in lib/agenzia/sito-finito/dominio.ts:52 (prefisso «PROVA»), ma la mappa legge solo id e created_at (app/sitemap.ts:89). Restano scoperti /store/<id> col JSON-LD senza noindex, /stores, /near e la vetrina in home (lib/queries/vetrina-negozi.ts). Il «cosa_resta» del referto dice che il 4444 è visibile in /stores e /store/<id>: falso oggi. nata_rotta regge: i prodotti si filtrano dopo i negozi (app/sitemap.ts:99-100); «Chi siamo» con la seconda lettura in errore sottrae 0, se lancia torna il testo senza cifra; prova nuova e prove su sitemap e about 25 file su 25 verdi, 166 su 166. Minore: lo stesso id scritto in due file e una lettura in più a ogni visita di «Chi siamo».",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ]
     },
     {
       "id": "R01-007",
