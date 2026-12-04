@@ -68,4 +68,6 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
 - 4/12 12:59: S08 finita, referto e ramo verdi per il programma. Dieci minori, nessun grave, nessuna falla. Costo misurato all'archiviazione: 10,45 $ (il referto dice 8,71 $). Archiviata.
 - 4/12 13:01: S09 finita, referto e ramo verdi per il programma. Due gravi confermati da un verificatore e tre minori.
   - S09-001 è una falla riservata: i dettagli stanno solo nella chat di `session_015BmpnYURV5XSC5x715uCFP`.
-  - **Per il CF, due coppie da decidere.** S08-007 (minore) e S09-002 (grave) dicono la stessa cosa: l'autore della recensione nascosta non riceve il motivo né il modo di contestare. S08-009 e S09-003 sono vicine: la decisione sulla segnalazione e lo stato vero della recensione non coincidono.
+  - **Per il CF, due coppie da decidere.**
+  - Prima coppia: S08-007 e S09-002 dicono la stessa cosa. L'autore della recensione nascosta non riceve il motivo né il modo di contestare. S08 la segna minore, S09 grave.
+  - Seconda coppia: S08-009 e S09-003 sono vicine. La decisione sulla segnalazione e lo stato vero della recensione possono non coincidere.
