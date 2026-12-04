@@ -95,10 +95,6 @@
         "righe": "78-105"
       },
       {
-        "file": "migrations/999v_la_rimessa_chiude_la_giornata_solo_se_non_resta_niente.sql",
-        "righe": "36-161"
-      },
-      {
         "file": "migrations/146_paletti_sui_soldi.sql",
         "righe": "1-80"
       },

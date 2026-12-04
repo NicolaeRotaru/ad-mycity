@@ -45,32 +45,12 @@
         "righe": "505-560"
       },
       {
-        "file": "migrations/039_reviews_bucket.sql",
-        "righe": "1-40"
-      },
-      {
-        "file": "migrations/070_storage_and_rls_hardening.sql",
-        "righe": "35-70"
-      },
-      {
-        "file": "lib/storage/regole-secchi.ts",
-        "righe": "88-155"
-      },
-      {
         "file": "app/product/[id]/page.tsx",
         "righe": "1726-1745"
       },
       {
         "file": "lib/admin/segnalazioni-testi.ts",
         "righe": "37-40"
-      },
-      {
-        "file": "lib/storage/carica-immagine.ts",
-        "righe": "112-112"
-      },
-      {
-        "file": "lib/storage/carica-immagine.ts",
-        "righe": "133-133"
       },
       {
         "file": "scripts/backup-db.sh",
