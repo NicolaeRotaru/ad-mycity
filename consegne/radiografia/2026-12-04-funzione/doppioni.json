@@ -1,9 +1,18 @@
 {
-  "calcolato": "2026-12-04 12:41",
+  "calcolato": "2026-12-04 13:27",
   "base": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
   "nel_registro": [],
   "regressioni_candidate": [],
   "gruppi": [],
-  "simili": [],
+  "simili": [
+    {
+      "a": "S07-009",
+      "b": "S10-028"
+    },
+    {
+      "a": "S08-003",
+      "b": "S10-001"
+    }
+  ],
   "simili_registro": []
 }
