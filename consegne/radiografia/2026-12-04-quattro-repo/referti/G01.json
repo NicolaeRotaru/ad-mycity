@@ -1,0 +1,21 @@
+{
+  "sessione": "G01",
+  "base": {
+    "SDG": "1aa728f1348fe0bed6fb3b6bbd5f8f81f90392cf",
+    "N8N": "827a9b63ec3dfe48d113dda45a0015b39fbb5628",
+    "mycity": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+    "ad-mycity": "49afe8102b28085d86efe8652da90a31f42e0dfe"
+  },
+  "aggiornato": "2026-12-04 12:14",
+  "finita": false,
+  "lotti": [{ "id": "L01", "esito": "in_corso", "perche": null }],
+  "copertura": { "file_letti_interi": [], "file_letti_in_parte": [], "file_eseguiti": [], "non_guardato": [] },
+  "difetti": [],
+  "semplificazioni": [],
+  "scartati": [],
+  "regressioni": [],
+  "numeri": {},
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [],
+  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+}
