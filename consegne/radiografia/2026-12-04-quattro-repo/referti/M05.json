@@ -1,8 +1,8 @@
 {
   "sessione": "M05",
   "base": "9338889b13932d8c22af112187508d4704e4982b",
-  "aggiornato": "2026-12-04 15:05",
-  "finita": false,
+  "aggiornato": "2026-12-04 14:50",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -71,7 +71,18 @@
       "MyCity-Vault/07-Agenti/kit/marketplace-payments-KIT.md",
       "MyCity-Vault/07-Agenti/kit/legale-contrattualista-KIT.md",
       "parte propria (senza gli 11 paragrafi comuni) di .claude/agents/business-case-negozio.md, gestione-obiezioni.md, contabilita.md, finanza.md, growth-monetizzazione.md, onboarding-negozi.md, legale-privacy.md, supporto.md, seller-financing.md, pricing-scientist.md",
-      "gli 11 paragrafi comuni ai senior (ripetuti in almeno 5 file)"
+      "gli 11 paragrafi comuni ai senior (ripetuti in almeno 5 file)",
+      "CLAUDE.md",
+      "COMANDI.md",
+      "AGENTS.md",
+      "INIZIA-QUI.md",
+      ".claude/skills/cantiere/SKILL.md",
+      ".claude/skills/riparazione/SKILL.md",
+      ".claude/skills/radiografia-sessioni/SKILL.md",
+      ".claude/skills/salute/SKILL.md",
+      ".claude/skills/collaudo/SKILL.md",
+      ".claude/skills/contenuti-cliente/SKILL.md",
+      "cervello/test/officina-minima.test.mjs"
     ],
     "file_letti_in_parte": [
       {
@@ -97,6 +108,30 @@
       {
         "file": "cervello/housekeeping-stato.mjs, cervello/freschezza-okr.mjs, cervello/coerenza-fatti.mjs, cervello/housekeeping-azioni.mjs, cervello/senior-sola-lettura.mjs, cervello/mandato-owner.mjs, cervello/agent-registry-check.mjs",
         "righe": "le righe citate nei difetti"
+      },
+      {
+        "file": "CONTESTO_BUSINESS.md",
+        "righe": "99-106, 190-275 e grep di prezzi e fatti"
+      },
+      {
+        "file": "MyCity-Vault/07-Agenti/AGENTI.md e ORGANIGRAMMA.md",
+        "righe": "testa e confronto dei 128 nomi"
+      },
+      {
+        "file": ".claude/skills/armonia, goku, senior, verify, worker, contenuti-premium, scheda-da-foto",
+        "righe": "grep di azioni rosse, Telegram, spesa, server"
+      },
+      {
+        "file": ".claude/settings.json",
+        "righe": "40-145"
+      },
+      {
+        "file": "cervello/test-cervello.mjs, non-vacuita.mjs, banco-a-corsie.mjs, lucchetto-git.mjs, chiusura-dichiarata.mjs, contratto-prova.mjs",
+        "righe": "le righe citate nei difetti delle prove"
+      },
+      {
+        "file": "cervello/test/*.test.mjs (15 a campione, i 3 rossi, le prove che scrivono)",
+        "righe": "import, letture, asserzioni"
       }
     ],
     "file_eseguiti": [
@@ -164,6 +199,26 @@
         "file": "prove-parola (programma della sessione)",
         "comando": "prove-parola.py su cervello/test",
         "esito": "507 prove: 401 eseguono codice, 62 leggono un file e cercano parole, 44 non eseguono né importano niente"
+      },
+      {
+        "file": "cervello/test/*.test.mjs (179) e intelligence-agenda.bats",
+        "comando": "una per una su una copia pulita, con git status dopo ognuna",
+        "esito": "12 prove cambiano 7 file tracciati della memoria"
+      },
+      {
+        "file": "cervello/non-vacuita.mjs",
+        "comando": "MUTANTI_FILE=<una mutazione-commento> node cervello/non-vacuita.mjs --json, due volte",
+        "esito": "ok:true su una mutazione che non cambia niente"
+      },
+      {
+        "file": "6 prove della route auto-coscienza del Pannello",
+        "comando": "node --test con la riga 152 della route tolta",
+        "esito": "tutte verdi"
+      },
+      {
+        "file": "i 3 rossi della corsa",
+        "comando": "node --test cervello/test/<file> su due copie pulite",
+        "esito": "rossi tutte e due le volte"
       }
     ],
     "non_guardato": [
@@ -190,6 +245,26 @@
       {
         "cosa": "lo stato su GitHub delle richieste di unione citate nelle carte",
         "perche": "divieto di chiamare GitHub"
+      },
+      {
+        "cosa": "circa 330 prove che non nominano i file della memoria e non stanno in fila",
+        "perche": "i 7 file cambiati dalla corsa sono già tutti spiegati; possibili scritture su file non tracciati non cercate"
+      },
+      {
+        "cosa": "le altre 29 bats una per una, e le prove che avviano un browser",
+        "perche": "tempo e budget"
+      },
+      {
+        "cosa": "le corse vere in CI",
+        "perche": "divieto di chiamare GitHub"
+      },
+      {
+        "cosa": "chi lancia oggi coerenza-fatti, allocazione-check e freschezza-okr senza il server (flussi n8n, routine cloud)",
+        "perche": "i flussi n8n stanno nella repo N8N e la rete è vietata"
+      },
+      {
+        "cosa": "se il flusso n8n dei nuovi clienti controlla davvero il suo segreto",
+        "perche": "il codice sta nella repo N8N, non nella copia"
       }
     ]
   },
@@ -199,7 +274,7 @@
       "repo": "ad-mycity",
       "dimensione": "regole-contraddette",
       "titolo": "La coda chiede ancora a Nicola di riaccendere il server che ha deciso di spegnere per sempre",
-      "severita": "grave",
+      "severita": "medio",
       "file": "MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md:1590-1640 · MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md:1766-1824 · MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md:1940-1964 · MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md:1998-2009 · MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md:2295-2323 · MyCity-Vault/90-Memoria-AI/LAVORO-APERTO.md:185-187 · MyCity-Vault/90-Memoria-AI/LAVORO-APERTO.md:214 · MyCity-Vault/90-Memoria-AI/LAVORO-APERTO.md:369",
       "descrizione": "La carta rossa #168 «Riaccendi il server che fa lavorare la macchina» porta i comandi ssh e systemctl per riavviare i worker; altre quattro carte (#150, #104, #74, #9) chiedono passi sul VPS. Il lavoro aperto dice ancora «Il server è da riaccendere, e tocca a te» (r.187), «Resta spento il server: i 16 lavori aspettano lui» (r.185), «poi il server dell'AD» (r.214) e promette la riparazione del freno della spesa del server (r.369). Il registro (ad.uso-e-crediti) dice: il server resta spento per sempre, Nicola, 24/11.",
       "impatto": "Il 4/12 Nicola apre «Da approvare» e trova in rosso la #168 con i comandi per il server Hetzner. Se la segue riaccende ciò che ha spento il 24/11; con «ok 168» l'AD cercherebbe un server che non deve esistere.",
@@ -210,8 +285,8 @@
       "prova_eseguita": true,
       "esito_prova": "AZIONI-IN-ATTESA.md:1590 «### 🔴 #168 — Riaccendi il server…»; LAVORO-APERTO.md:187 «Il server è da riaccendere, e tocca a te»; il registro dice «Il server dell'AD resta spento per sempre (Nicola, 24/11 verso le 21:00)».",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (gruppo C): carta #168 r.1590 con ssh e systemctl, carte #150, #104, #74, #9 e LAVORO-APERTO r.185, 187, 214, 369 confermate contro ad.uso-e-crediti; riaccendere richiede le mani di Nicola, il danno è rumore in «Da approvare» e un «cosa resta da fare» sbagliato; scende a medio",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
@@ -224,7 +299,7 @@
       "titolo": "La coda delle azioni pesa quasi tre volte il suo tetto e tiene dentro ventuno carte già chiuse che la pulizia automatica non vede",
       "severita": "grave",
       "file": "MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md:315-357 · MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md:589-1191 · MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md:2357-2371 · cervello/housekeeping-azioni.mjs:110",
-      "descrizione": "Il file pesa 202.854 byte contro un tetto di 74.111. Dentro ci sono 21 carte chiuse, circa 42 KB (#268, #264, #263, #257, #256, #253, #252, #247, #246, #244, #239, #238, #237, #236, #232, #231, #229, #228, #224, #223, #7): ognuna dice nel corpo «Stato: ✅ FATTO», «DECISO», «ASSORBITA», «FIRMATA» o «> ✅ FATTO», ma il titolo resta «### 🟡/🔴 #N». La pulizia riconosce come chiusa solo una carta che comincia con «### ✅» o «### ❌» (housekeeping-azioni.mjs:110), quindi risponde «nessuna card chiusa fuori archivio, skip» mentre il banner dice «98 aperte».",
+      "descrizione": "Il file pesa 202.854 byte contro un tetto di 74.111. Dentro ci sono 21 carte chiuse, circa 42 KB (#268, #264, #263, #257, #256, #253, #252, #247, #246, #244, #239, #238, #237, #236, #232, #231, #229, #228, #224, #223, #7): ognuna dice nel corpo «Stato: ✅ FATTO», «DECISO», «ASSORBITA», «FIRMATA» o «> ✅ FATTO», ma il titolo resta «### 🟡/🔴 #N». La pulizia riconosce come chiusa solo una carta che comincia con «### ✅» o «### ❌» (housekeeping-azioni.mjs:110), quindi risponde «nessuna card chiusa fuori archivio, skip» mentre il banner dice «98 aperte». Il verificatore ha rifatto a mano il filtro del Pannello (azioni-attesa.ts:211): 10 delle 21 carte chiuse restano «da approvare», 5 rosse (#7, #224, #228, #229, #232), perché «> ✅ FATTO» non è una riga «Stato:».",
       "impatto": "Il 4/12 la #263 dice «Cosa devi fare tu. Niente su questa card» ma resta fra le 99 della coda; ogni sessione che rilegge la coda spende circa 130 KB oltre il tetto.",
       "fix": "La pulizia deve considerare chiusa anche una carta con «Stato: ✅|↪️|DECISO|FIRMATA» o «> ✅ FATTO» nelle prime righe, con una prova per ogni forma che esiste oggi nella coda; poi una passata in scrittura con la firma di Nicola.",
       "causa_radice": "La stessa di AR-895, in una forma nuova: le carte si chiudono scrivendo lo stato nel corpo, e la pulizia guarda solo il titolo.",
@@ -233,8 +308,8 @@
       "prova_eseguita": true,
       "esito_prova": "peso-contesto: «⛔ AZIONI-IN-ATTESA.md: 202.854 B (tetto 74.111)», uscita 1. Pulizia: «nessuna card chiusa fuori archivio, skip (135 già archiviate)». Il programma conta 99 carte, 21 chiuse nel corpo per circa 42 KB.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (gruppo C): dry-run «chiuse da spostare 0, aperte 101», peso 202.854 B su 74.111; le 21 carte rilette una per una (42.221 B) in cinque scritture di chiusura nel corpo che la cura di AR-895 non sposterebbe; rifatto il filtro del Pannello: 10 su 21 restano da approvare, 5 rosse; grave regge, da unire ad AR-895 allargandone la cura",
       "gia_noto": "AR-895",
       "perimetro_altrui": null,
       "riservato": false,
@@ -1020,8 +1095,8 @@
       "prova_eseguita": true,
       "esito_prova": "giro.md:25 «già eseguito da giro.sh»; delta-gate 2026-09-01 12:00, sensori-cecita 2026-11-16 01:35; allocazione-check giro.md=0 giro.sh=9; tasso-chiusura giro.md=0 giro.sh=2. 0 occorrenze nel cancello della CI.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (gruppo C): giro.md:25, delta-gate fermo al 1/9, sensori-cecita al 16/11, allocazione-check 0 in giro.md e 9 in giro.sh, tasso-chiusura 0 e 2 confermati; il passo 0 obbligato viene dato per fatto e non lo esegue nessuno; grave regge",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
@@ -1043,8 +1118,8 @@
       "prova_eseguita": true,
       "esito_prova": "giro.md:12 e :15; MANUALE-AD.md:31; «Merge PR GitHub (🔴 — solo dopo Approva nel Pannello).»",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (gruppo C): giro.md:12 e :15, MANUALE-AD:31, git-merge «solo dopo Approva nel Pannello» confermati; nessun fatto del registro esenta le PR di sola memoria; unire su main pubblica il Pannello senza firma; grave regge",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
@@ -1055,7 +1130,7 @@
       "repo": "ad-mycity",
       "dimensione": "peso",
       "titolo": "L'archivista del quaderno di stato dice che va tutto bene e non sposta niente, mentre il file è sopra il tetto",
-      "severita": "grave",
+      "severita": "medio",
       "file": "cervello/housekeeping-stato.mjs:44-64 · MyCity-Vault/90-Memoria-AI/STATO.md:1142-1151 · MyCity-Vault/90-Memoria-AI/STATO.md:1801 · cervello/giro.sh:537",
       "descrizione": "L'archivista sposta solo le voci sotto «## Passaggi precedenti», che è alla riga 1801 su 1859, con una voce sola sotto. Le 102 voci nuove dal 1/9 al 3/12 sono scritte in cima, nella «testa» che per costruzione non tocca mai. Risponde ok:true con 0 voci spostate mentre il file ha 188.058 caratteri, sopra la sua soglia di 160.000. In più l'archivista lo lancia solo giro.sh, che girava sul server spento per sempre dal 24/11.",
       "impatto": "Il file cresce di circa 1.100 caratteri al giorno (183.401 il 29/11, 188.058 il 4/12): verso metà dicembre supera i 200.000 e il controllo di leggibilità smette di leggerlo intero; ogni sessione dell'AD che aggiorna lo stato carica 190 KB, di cui circa 180 sono storia.",
@@ -1066,8 +1141,8 @@
       "prova_eseguita": true,
       "esito_prova": "{ok:true, spostate:0, dimensione:188058, «sopra la soglia di 160000: sposto 0 voci»}, exit 0; sezioni alle righe 1142, 1767, 1801 su 1859; STATO.md 190.344 B contro un tetto di 122.210, exit 1.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (gruppo C): {ok:true, spostate:0, 188058} e unico chiamante giro.sh:537 confermati (sotto «Passaggi precedenti» le voci sono 2); il danno è peso e token e peso-contesto è già rosso; scende a medio",
       "gia_noto": "AR-199",
       "perimetro_altrui": null,
       "riservato": false,
@@ -1079,8 +1154,8 @@
       "dimensione": "fatti-vecchi",
       "titolo": "Il documento del perché e due righe del registro dicono ancora che i negozi pagano cinquanta euro al mese, e nessun controllo guarda dentro il registro",
       "severita": "grave",
-      "file": "MyCity-Vault/90-Memoria-AI/registro-fatti.json:1424 · MyCity-Vault/90-Memoria-AI/registro-fatti.json:1315 · MyCity-Vault/90-Memoria-AI/registro-fatti.json:2128 · consegne/vendite/2026-12-03-due-scelte-squadra-conquista.md:45-49 · cervello/coerenza-fatti.mjs:101 · .claude/agents/negoziatore.md:92 · CONTESTO_BUSINESS.md:103-106 · CONTESTO_BUSINESS.md:222-225",
-      "descrizione": "pilot.worker-negozi (11/8): «I 3 negozi di prova — I Frutti della Terra, Enoteca La Canteina, Il Pollivendolo — pagano 50 euro/mese di abbonamento come tutti gli altri». obiettivo.ricavi (11/8): «100 negozi per 100 euro/mese (50 marketplace + 50 Worker)». pricing.mycity_gratuita (3/12) dice che stare su MyCity è gratis e si pagano solo gli abbonamenti da 100, 200 e 300 €. La carta del 3/12 «quattro righe vecchie» corregge strategia.linee-ricavo, non queste due. Il guardiano dei fatti mette il registro stesso fra i file esclusi (coerenza-fatti.mjs:101), quindi nessuna caccia guarda dentro gli altri fatti. negoziatore se n'è accorto e si è scritto a mano «vale la più recente» (r.92). Lo stesso nel documento del perché, che CLAUDE.md chiede di leggere prima di decidere cosa costruire: r.103 «Decisione attuale: Worker incluso nell'abbonamento MyCity da €50/mese», r.105-106 «canone fisso, zero commissioni», la garanzia «primo risultato o non paghi il primo mese» e i voucher della Camera di Commercio; il raccordo dell'AD (r.222) aggiunge «I tre negozi di prova pagano 50 €/mese come tutti». Anche strategia.linee-ricavo dice ancora 50 euro al mese.",
+      "file": "MyCity-Vault/90-Memoria-AI/registro-fatti.json:1424 · MyCity-Vault/90-Memoria-AI/registro-fatti.json:1315 · MyCity-Vault/90-Memoria-AI/registro-fatti.json:2491 · consegne/vendite/2026-12-03-due-scelte-squadra-conquista.md:45-49 · cervello/coerenza-fatti.mjs:101 · .claude/agents/negoziatore.md:63 · CONTESTO_BUSINESS.md:103-106 · CONTESTO_BUSINESS.md:222-225",
+      "descrizione": "pilot.worker-negozi (11/8): «I 3 negozi di prova — I Frutti della Terra, Enoteca La Canteina, Il Pollivendolo — pagano 50 euro/mese di abbonamento come tutti gli altri». obiettivo.ricavi (11/8): «100 negozi per 100 euro/mese (50 marketplace + 50 Worker)». pricing.mycity_gratuita (3/12) dice che stare su MyCity è gratis e si pagano solo gli abbonamenti da 100, 200 e 300 €. La carta del 3/12 «quattro righe vecchie» corregge strategia.linee-ricavo, non queste due. Il guardiano dei fatti mette il registro stesso fra i file esclusi (coerenza-fatti.mjs:101), quindi nessuna caccia guarda dentro gli altri fatti. negoziatore se n'è accorto e si è scritto a mano «vale la più recente» (r.63). Lo stesso nel documento del perché, che CLAUDE.md chiede di leggere prima di decidere cosa costruire: r.103 «Decisione attuale: Worker incluso nell'abbonamento MyCity da €50/mese», r.105-106 «canone fisso, zero commissioni», la garanzia «primo risultato o non paghi il primo mese» e i voucher della Camera di Commercio; il raccordo dell'AD (r.222) aggiunge «I tre negozi di prova pagano 50 €/mese come tutti». Anche strategia.linee-ricavo dice ancora 50 euro al mese.",
       "impatto": "Un senior di vendite prepara la visita a I Frutti della Terra, legge nel registro «50 euro al mese» e lo dice al titolare, mentre oggi stare su MyCity è gratis col 10% sul venduto. Anche dopo il sì di Nicola alla carta delle righe vecchie, queste due resterebbero sbagliate.",
       "fix": "Aggiungere pilot.worker-negozi e obiettivo.ricavi alla carta e riscriverli con registra, cacciando «pagano 50 euro/mese» e «50 marketplace + 50 Worker»; far cercare a coerenza-fatti le cacce aperte anche dentro i valori degli altri fatti; togliere la regola fatta a mano dal negoziatore.",
       "causa_radice": "Il registro non passa dal suo stesso guardiano: quando cambia un prezzo, la caccia guarda tutti i file tranne gli altri fatti che ripetono quel prezzo.",
@@ -1089,8 +1164,8 @@
       "prova_eseguita": true,
       "esito_prova": "pilot.worker-negozi «… pagano 50 euro/mese di abbonamento come tutti gli altri»; pricing.mycity_gratuita «MyCity è gratuita per i negozi»; citazioni nella carta: pilot.worker-negozi 0, obiettivo.ricavi 0, strategia.linee-ricavo 1; la riga 101 esclude registro-fatti.json. CONTESTO_BUSINESS.md righe 103, 104 e 222.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (gruppo C): obiettivo.ricavi r.1315 e pilot.worker-negozi r.1424 contro pricing.mycity_gratuita e pricing.abbonamento del 3/12, citazioni nella carta 0, 0 e 1, coerenza-fatti.mjs:101 esclude il registro; un prezzo sbagliato detto a negozi con nome; grave regge",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
@@ -1101,7 +1176,7 @@
       "repo": "ad-mycity",
       "dimensione": "regola-solo-testo",
       "titolo": "Il controllo che obbliga a rinfrescare gli obiettivi della squadra è rosso da novantaquattro giorni, ma gira solo nel giro del server spento",
-      "severita": "grave",
+      "severita": "medio",
       "file": "MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md:4 · MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md:12 · MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md:16 · cervello/freschezza-okr.mjs:76 · cervello/giro.sh:684",
       "descrizione": "OKR-Squadra risulta aggiornato il 2026-09-01 06:55; la r.12 parla di «stallo 69 giorni» e di una pausa che «si conclude oggi stesso», e indica come blocchi il dominio, le chiavi Vercel e le 4 migrazioni, già risolti (dominio vivo dal 6/9, chiave provata il 16/11, migrazioni tutte dentro dal 28/11). Le righe dei senior nuovi sono entrate il 4/12 senza aggiornare la data. freschezza-okr.mjs esce con codice 1, ma lo chiama solo giro.sh, che girava sul server spento dal 24/11. È il difetto chiuso sull'OKR morto senza guardiano, tornato: il guardiano c'è, ma nessuno lo esegue.",
       "impatto": "Ogni senior legge la sua riga degli obiettivi all'inizio del lavoro: l'AD ci trova «sbloccare dominio e chiavi Vercel», cose fatte da mesi, e pianifica su quella base.",
@@ -1112,8 +1187,8 @@
       "prova_eseguita": true,
       "esito_prova": "exit=1 «OKR-SQUADRA NON ALLINEATO (aggiornato 94g fa (max 7g))»; unico chiamante cervello/giro.sh:684.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (gruppo C): freschezza-okr exit 1 «94g fa», chiamato solo da giro.sh:684; il danno è un piano su contesto vecchio, mitigato da STATO e LAVORO-APERTO; stessa classe dei guardiani rimasti senza giro.sh; scende a medio",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
@@ -1687,8 +1762,8 @@
       "prova_eseguita": true,
       "esito_prova": "exit 3, «2 copie VECCHIE ancora in file vivi», tutte e due in referti/; la-fotocopia 6 pass 1 fail (caso 7); rosso uguale in due corse su due copie pulite.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "security nuovo: coerenza-fatti --sola-lettura exit 3 con le 2 copie nei referti M03 e Q02b e il consiglio «Riscrivi quei file»; la-fotocopia caso 7 rosso; memoria-che-mente rosso; su main i referti della cartella sono 0, il rosso nasce sul ramo della radiografia; grave regge",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
@@ -1710,8 +1785,8 @@
       "prova_eseguita": true,
       "esito_prova": "prova: 14 pass 1 fail, «doveva uscire cieco (2), è uscito 66: flock: cannot open lock file …/.git/mycity-sync.lock: Not a directory»; banco: exit 0, ok:true, verdetto «ok» per la mutazione-commento, due volte.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "security nuovo: nella copia worktree il caso 13 esce 66 invece di 2 (flock «Not a directory»); non-vacuita su una mutazione che aggiunge solo un commento esce 0 con verdetto «ok»; verdettoCorsa dà ok a ogni uscita diversa da 0 e nessuno prova la copia intatta; 25 mutazioni su 1449 usano quella prova; grave regge",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
@@ -1723,8 +1798,8 @@
       "dimensione": "prove",
       "titolo": "Far girare le prove riscrive sette file della memoria vera, e otto delle prove che lo fanno girano in parallelo",
       "severita": "grave",
-      "file": "cervello/test-cervello.mjs:2 · cervello/test-cervello.mjs:743-746 · cervello/test/la-sola-lettura-che-scrive.test.mjs:270-290 · cervello/test/memoria-che-mente.test.mjs:69 · cervello/test/contabilita-lezioni.test.mjs:37 · cervello/test/il-tempo-non-e-una-regressione.test.mjs:214 · cervello/test/un-quaderno-una-casa.test.mjs:141 · cervello/test/referto-troncato-dalla-pipe.test.mjs:30-40 · cervello/test/c5-canale-dichiarato.test.mjs:27 · cervello/test/intelligence-agenda.bats:5 · cervello/intelligence-agenda.mjs:133",
-      "descrizione": "Su una copia pulita la corsa completa cambia 7 file tracciati (sei json in auto-coscienza e cervello/intelligence-agenda.json). Lanciate una per una 178 prove e una bats, 12 cambiano file tracciati: chiusura-loop.json (c5-canale-dichiarato), tasso-chiusura.json (contabilita-lezioni), radiografia-marketplace.json (il-freno-non-era-sulla-strada, proprio la prova che il registro cita come riparazione di metà del difetto aperto sulle prove che scrivono nella memoria), stampo-check.json (cinque prove), coerenza-fatti.json (memoria-che-mente, perimetro-applicato), cantiere-prove.json (referto-troncato-dalla-pipe), intelligence-agenda.json (intelligence-agenda.bats). Tutte lanciano i guardiani veri sul deposito, senza sola lettura e senza radice deviata. Il riconoscitore del banco (r.743-746) cerca writeFileSync nel testo della prova e non le vede: 8 delle 11 prove node girano in parallelo e 3 scrivono insieme lo stesso stampo-check.json. Il tetto che chiudeva il difetto delle tredici prove che scrivevano nella memoria conta solo chi scrive direttamente e resta verde. La testata del banco dice «Sola lettura: non tocca niente».",
+      "file": "cervello/test-cervello.mjs:2 · cervello/test-cervello.mjs:747-750 · cervello/test/la-sola-lettura-che-scrive.test.mjs:270-290 · cervello/test/memoria-che-mente.test.mjs:69 · cervello/test/contabilita-lezioni.test.mjs:37 · cervello/test/il-tempo-non-e-una-regressione.test.mjs:214 · cervello/test/un-quaderno-una-casa.test.mjs:141 · cervello/test/referto-troncato-dalla-pipe.test.mjs:30-40 · cervello/test/c5-canale-dichiarato.test.mjs:27 · cervello/test/intelligence-agenda.bats:5 · cervello/intelligence-agenda.mjs:133",
+      "descrizione": "Su una copia pulita la corsa completa cambia 7 file tracciati (sei json in auto-coscienza e cervello/intelligence-agenda.json). Lanciate una per una 178 prove e una bats, 12 cambiano file tracciati: chiusura-loop.json (c5-canale-dichiarato), tasso-chiusura.json (contabilita-lezioni), radiografia-marketplace.json (il-freno-non-era-sulla-strada, proprio la prova che il registro cita come riparazione di metà del difetto aperto sulle prove che scrivono nella memoria), stampo-check.json (cinque prove), coerenza-fatti.json (memoria-che-mente, perimetro-applicato), cantiere-prove.json (referto-troncato-dalla-pipe), intelligence-agenda.json (intelligence-agenda.bats). Tutte lanciano i guardiani veri sul deposito, senza sola lettura e senza radice deviata. Il riconoscitore del banco (r.747-750) cerca writeFileSync nel testo della prova e non le vede: 8 delle 11 prove node girano in parallelo e 3 scrivono insieme lo stesso stampo-check.json. Il tetto che chiudeva il difetto delle tredici prove che scrivevano nella memoria conta solo chi scrive direttamente e resta verde. La testata del banco dice «Sola lettura: non tocca niente».",
       "impatto": "L'AD lancia il cancello del lotto in locale prima della richiesta di unione: nel suo albero stampo-check.json diventa «aggiornato 2026-12-04 14:18» e coerenza-fatti.json porta l'esito di una prova; se entrano nel commit, la Cabina mostra una prova come l'ultima misura vera dei guardiani.",
       "fix": "Un'impronta dei file tracciati della memoria prima e dopo ogni prova e a fine corsa, rosso se cambia; ogni prova che lancia un guardiano vero gli passa la sola lettura o una radice finta.",
       "causa_radice": "Il freno guarda i writeFileSync scritti dentro la prova, ma a scrivere è il guardiano che la prova lancia.",
@@ -1733,8 +1808,8 @@
       "prova_eseguita": true,
       "esito_prova": "12 prove su 179 cambiano 7 file tracciati, gli stessi 7 della corsa completa su copia pulita.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "security nuovo: rilanciate una per una sulla copia pulita, c5-canale-dichiarato, contabilita-lezioni, referto-troncato-dalla-pipe, il-tempo-non-e-una-regressione, un-quaderno-una-casa, memoria-che-mente e intelligence-agenda.bats cambiano i file citati; il riconoscitore (r.747-750) ne mette 6 su 8 in parallelo; grave regge, stessa classe di AR-799 aperto",
       "gia_noto": "AR-799",
       "perimetro_altrui": null,
       "riservato": false,
@@ -1746,9 +1821,9 @@
       "dimensione": "prove",
       "titolo": "Sei difetti bloccanti chiusi del Pannello sono difesi da prove che cercano parole nel codice, e restano verdi se la cura si toglie",
       "severita": "grave",
-      "file": "cervello/test/pannello-cabina-viva.test.mjs:39-49 · cervello/test/pannello-cabina-viva.test.mjs:51-62 · cervello/test/chiusi-richiudibili.test.mjs:33-47 · cervello/chiusura-dichiarata.mjs:45-47 · pannello/src/app/api/memoria/auto-coscienza/route.ts:152",
+      "file": "cervello/test/pannello-cabina-viva.test.mjs:39-49 · cervello/test/pannello-cabina-viva.test.mjs:51-62 · cervello/test/chiusi-richiudibili.test.mjs:33-47 · cervello/chiusura-dichiarata.mjs:45-47 · pannello/src/app/api/memoria/auto-coscienza/route.ts:152 · pannello/src/components/AutoCoscienza.tsx:401",
       "descrizione": "Fra le 106 prove che un programma indicava come «solo parole», un campione di 15 a caso dice che 15 su 15 cadono se il comportamento si rompe (13 importano il codice con await import, 2 leggono la struttura di una configurazione); sul totale 98 su 106 importano codice. Le vere prove «solo testo» sono 2 sul codice (pannello-cabina-viva, chiusi-richiudibili) e 1 sui documenti, ma quelle 2 sono l'unica verifica di 6 bloccanti chiusi (AR-218, 219, 240, 251, 252, 253) e di un grave chiuso (AR-221). Tolta la chiamata che cura AR-252 (route.ts:152, la Cabina bianca quando le domande arrivano come frase), le 6 prove che nominano quella route restano verdi. Il metro dell'asticella conta come debole solo una verifica file+parola (chiusura-dichiarata.mjs:45-47): un grep messo dentro un .test.mjs passa per prova che gira.",
-      "impatto": "Un lotto del Pannello toglie la riga 152 e passa sia la CI sia il cancello; il giorno dopo il giro scrive le domande per Nicola come una frase e la Cabina torna bianca sul suo telefono.",
+      "impatto": "Un lotto del Pannello toglie la riga 152 e passa sia la CI sia il cancello; il giorno dopo il giro scrive le domande per Nicola come una frase, la lettura del Pannello (AutoCoscienza.tsx:401, listaSicura) la trasforma in una lista vuota e le domande per Nicola spariscono in silenzio: la Cabina dice «nessuna domanda».",
       "fix": "Per i 7 difetti una prova che esegue (chiamare la route con un auto-analisi.json finto e le domande scritte come stringa, controllare che torni un elenco); nel metro dell'asticella contare debole anche la verifica a comando che punta a una prova senza esecuzione né import.",
       "causa_radice": "Il metro guarda la forma della verifica (comando o parola), non cosa fa la prova lanciata dal comando.",
       "prova": "sed sulla riga 152 di route.ts nella copia; node --test su pannello-cabina-viva, orologi-inchiodati-allora-legale, lettore-che-dice-mai-fatto, archivi-senza-tetto, errore-ingoiato, memoria-json; poi git checkout -- .",
@@ -1756,8 +1831,8 @@
       "prova_eseguita": true,
       "esito_prova": "6 su 6 escono 0 con la cura tolta; pannello-cabina-viva 9 pass 0 fail, due volte; mutanti.json non ha mutazioni per questi 7 difetti.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "security nuovo: tolta la riga 152 della route, le 6 prove escono 0 (pannello-cabina-viva 9 pass); i 6 bloccanti chiusi hanno quella prova come unica verifica; grave regge; l'esempio dell'impatto era sbagliato ed è corretto: le domande per Nicola spariscono in silenzio, la Cabina non diventa bianca",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
@@ -1814,7 +1889,7 @@
       "repo": "ad-mycity",
       "dimensione": "regola-solo-testo",
       "titolo": "Il controllo che la regista fa sui collaudatori, per vedere se hanno toccato il database vero, cerca nomi di strumenti che qui non esistono",
-      "severita": "grave",
+      "severita": "medio",
       "file": ".claude/skills/riparazione/SKILL.md:357-367 · .claude/settings.json:58-76",
       "descrizione": "La skill riparazione dice che collaudatori e controllori non hanno un lucchetto e che al suo posto vale un controllo dopo: a ogni giro la regista legge gli eventi e cerca chiamate a mcp__Supabase__, mcp__Vercel__ e mcp__Stripe__ (r.366). In ad-mycity i server si chiamano mcp__supabase-marketplace__, mcp__supabase-memoria__ e mcp__claude_ai_Vercel__: fatta come è scritta, la ricerca non trova mai niente. Intanto settings.json concede senza chiedere mcp__supabase-marketplace__get_logs (r.60), cioè i log del database di produzione; la r.360 dice che settings.json «permette lo strumento SQL senza chiedere», e oggi non è più vero. Il LEGGIMI dei cercatori della radiografia ha già i nomi giusti, la skill della riparazione no.",
       "impatto": "Alla prossima onda di riparazione un collaudatore legge i log di produzione con get_logs e passa il controllo della regista con «nessuna chiamata trovata»: lo stesso buco del 12/11, questa volta con un verde sopra.",
@@ -1825,8 +1900,8 @@
       "prova_eseguita": true,
       "esito_prova": "la skill alla r.366 cerca mcp__Supabase__, mcp__Vercel__, mcp__Stripe__; settings.json contiene solo mcp__claude_ai_Vercel__, mcp__github__, mcp__supabase-marketplace__, mcp__supabase-memoria__; r.60 mcp__supabase-marketplace__get_logs.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (gruppo A): la skill cerca mcp__Supabase__, mcp__Vercel__, mcp__Stripe__ mentre qui i server hanno altri nomi (permessi-debito.json:36), get_logs passa senza chiedere (r.60), la r.360 è superata; il controllo scatta solo se il divieto scritto, che in LEGGIMI-collaudo e LEGGIMI-controllore copre ogni nome, è già violato, e il SQL ora chiede il permesso; scende a medio",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
@@ -1837,7 +1912,7 @@
       "repo": "ad-mycity",
       "dimensione": "fatti-vecchi",
       "titolo": "Il manuale che ogni agente rilegge riporta due delle regole intoccabili com'erano prima del primo novembre",
-      "severita": "grave",
+      "severita": "medio",
       "file": "CLAUDE.md:37-43 · MyCity-Vault/90-Memoria-AI/registro-fatti.json · CONTESTO_BUSINESS.md:236-241",
       "descrizione": "Le cinque domande su ogni funzione (CLAUDE.md:37-43) citano due paletti: «il negozio non paga una percentuale su quello che già vendeva» e «nessuna app nuova da imparare, si lavora su WhatsApp con l'anteprima da approvare». Il registro (prodotto.paletti, 1/11/2026 12:18) li segna tutti e due come cambiati: il 10% vale su tutti gli ordini della piattaforma, anche dei clienti che il negozio aveva già; il negozio ha un'app minima per gli ordini e approva le anteprime sul sito, non su WhatsApp. Lo ripete CONTESTO_BUSINESS.md §13. Il guardiano dei fatti non se ne accorge: per questo fatto cerca altre frasi. Una carta del 3/12 propone a Nicola di correggere il primo paletto, non il secondo.",
       "impatto": "L'AD delega a un senior l'app Android degli ordini (avvisi.negozio): il senior fa la domanda ③ col testo di CLAUDE.md, trova «nessuna app nuova» e si ferma a chiedere a Nicola una cosa già firmata; vendite scrive «non paghi una percentuale su quello che già vendevi», mentre il 10% vale anche sui clienti storici.",
@@ -1848,8 +1923,8 @@
       "prova_eseguita": true,
       "esito_prova": "CLAUDE.md:40 contiene le due frasi vecchie; il registro stampa «cambiata il 1/11: prima era «zero commissioni sullo scontrino che il negozio faceva già»» e «…prima era «anteprima su WhatsApp, nessuna app nuova»».",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (gruppo A): CLAUDE.md:39-41 ha le due frasi vecchie contro prodotto.paletti (1/11); la metà sui soldi è già nella carta del 3/12 (AZIONI-IN-ATTESA r.2405, ancora senza risposta), nessuna carta copre il paletto dell'app e di WhatsApp, che fa solo fermare un senior a chiedere una cosa firmata; scende a medio",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
@@ -1860,7 +1935,7 @@
       "repo": "ad-mycity",
       "dimensione": "fatti-vecchi",
       "titolo": "La visita della macchina tratta il server spento per sempre come il guasto più grave del giorno, e manda a ripararlo",
-      "severita": "grave",
+      "severita": "medio",
       "file": ".claude/skills/salute/SKILL.md:46-68 · .claude/skills/salute/SKILL.md:96 · COMANDI.md:79 · COMANDI.md:170 · cervello/salute.mjs:229-236",
       "descrizione": "La skill salute dice che il server vede «tutto», che un suo referto vecchio è «il rosso più importante della giornata» e che un rosso sul worker apre la skill worker (diagnosi di systemd e dei servizi). COMANDI.md:79 promette che la visita «gira da sola sul VPS mattina e sera». Il registro (ad.uso-e-crediti, 24/11) dice che il server resta spento per sempre. Il controllo worker.ponte di salute.mjs dà rotto dopo 26 ore: nella visita salvata è rotto da 2084 ore, segnato come cronico.",
       "impatto": "Nicola dice «checkup»: il primo rosso è «da lassù non si sta più controllando nessuno», l'AD apre la skill worker e prepara una card per riparare un server che Nicola ha deciso di non accendere più; ogni visita comincia con un falso rosso, e così si impara a ignorare i rossi.",
@@ -1871,8 +1946,8 @@
       "prova_eseguita": true,
       "esito_prova": "worker.ponte, rotto, cronico true, rosso_da 17: «l'ultima visita del VPS è di 2084 ore fa: da lassù non si sta più controllando nessuno»; il registro stampa la frase del server spento.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (gruppo B): la visita salvata del 27/11 ha worker.ponte rotto e cronico da 17 visite («2084 ore fa»), giudicaPonte guarda solo le ore e non legge il registro, skill e COMANDI confermati; falso rosso fisso che abitua a ignorare i rossi, nessuna azione su soldi o clienti; scende a medio",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false,
@@ -1992,6 +2067,29 @@
       "perimetro_altrui": null,
       "riservato": false,
       "id": "M05-094"
+    },
+    {
+      "trovato_da": "capo",
+      "repo": "ad-mycity",
+      "dimensione": "affidabilita",
+      "titolo": "Chi chiede l'aiuto al programma che pulisce la coda fa partire la pulizia vera",
+      "severita": "medio",
+      "file": "cervello/housekeeping-azioni.mjs:33 · cervello/housekeeping-azioni.mjs:202",
+      "descrizione": "housekeeping-azioni.mjs non riconosce --help: un'opzione sconosciuta non lo ferma e il programma esegue la pulizia in scrittura sulla coda delle azioni. Durante questa radiografia due aiutanti l'hanno lanciato con --help sulla copia: non ha scritto niente solo perché le carte da spostare erano zero (la pulizia non vede le carte chiuse nel corpo). Visto da un verificatore, non riprovato.",
+      "impatto": "Il giorno in cui la pulizia sarà allargata alle carte chiuse nel corpo, chi la lancia con --help per leggere come si usa sposta davvero 21 carte nell'archivio, senza la prova a secco e senza la firma che quella passata in scrittura richiede.",
+      "fix": "Rifiutare le opzioni sconosciute uscendo con un errore, e far stampare l'uso con --help senza toccare niente; una prova che lanci --help su una copia e controlli che il file non cambi.",
+      "causa_radice": "Il programma legge solo le opzioni che conosce e tratta tutto il resto come «avanti».",
+      "prova": "node cervello/housekeeping-azioni.mjs --help (sulla copia, con 0 carte da spostare)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "stampa «nessuna card chiusa fuori archivio, skip»: è l'uscita della pulizia, non un aiuto.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "id": "M05-098"
     }
   ],
   "semplificazioni": [
@@ -2394,15 +2492,36 @@
   "domande_per_nicola": [
     "Il server dell'AD spento per sempre si paga ancora? Il registro conta 20 euro al mese di server nel costo fisso, e cinque carte della coda chiedono ancora di riaccenderlo.",
     "Gli euro in più della consegna veloce e della spesa sotto i 10 euro restano a MyCity o vanno al corriere? Due fatti del registro dicono il contrario uno dell'altro.",
-    "Qual è la data nuova del lancio? Il registro dice ancora «pronto entro domenica 15/11»."
+    "Qual è la data nuova del lancio? Il registro dice ancora «pronto entro domenica 15/11».",
+    "Le richieste di unione che toccano solo la memoria (il briefing del giro) possono essere unite dall'AD senza la tua firma? Il giro dice di sì, il manuale e il programma dicono di no: oggi nessun fatto del registro le esenta.",
+    "Il paletto «nessuna app nuova, si lavora su WhatsApp» in CLAUDE.md è cambiato il 1/11 (app minima per gli ordini, anteprime sul sito), ma la carta del 3/12 corregge solo quello della percentuale: va aggiunto anche questo? CLAUDE.md è tuo, la correzione la firmi tu.",
+    "La regola «la macchina si riaccende solo quando sono risolti tutti i difetti, minori compresi» vale ancora, ora che il server resta spento per sempre? La skill della riparazione la usa ancora come traguardo."
   ],
   "conto": {
-    "agenti": 9,
-    "permesso_regista": null,
+    "agenti": 13,
+    "permesso_regista": "regista B terza, 4/12 verso le 14:40: fino a 13 agenti e 75 $ in tutto (dal risparmio di Q03b e M04), i posti in più come verificatori raggruppati per argomento, le riservate a un verificatore a parte",
     "usd": null,
-    "usd_perche": "si legge alla fine, dopo l'ultimo push",
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": "7 aiutanti al primo giro (L01, L02, L03, L04, L05, MEM1, MEM2); L03 fermato su un permesso e rilanciato; 1 aiutante per le prove (T01-T02)"
+    "usd_perche": "si scrive dopo l'ultimo push, letto da get_session",
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 89,
+      "input": 175,
+      "scritti_cache": 517272,
+      "letti_cache": 29043833,
+      "uscita": 187630,
+      "entrata_totale": 29561280
+    },
+    "token_subagenti": {
+      "agenti": 13,
+      "agenti_misurati": 13,
+      "turni": 980,
+      "input": 1966,
+      "scritti_cache": 2522367,
+      "letti_cache": 133745826,
+      "uscita": 834180,
+      "entrata_totale": 136270159
+    },
+    "nota": "13 subagenti: 8 cercatori (L01, L02, L03 fermato su un permesso dopo pochi passi e rilanciato, L04, L05, MEM1, MEM2, T01-T02; prompt-engineer e qa) e 4 verificatori nuovi (3 qa a gruppi per argomento, 1 security per le due riservate), più il primo L03 fermato. I verificatori hanno ricevuto in un secondo giro, con un messaggio, le voci gravi arrivate dopo (L03 e prove): nessun agente in più. Nessuno ha verificato una voce trovata da sé."
   }
 }
