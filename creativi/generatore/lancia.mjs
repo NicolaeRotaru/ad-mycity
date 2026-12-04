@@ -22,7 +22,7 @@
 //    con l'API che non ne resti nessuna e si stampa il credito prima e dopo.
 //
 // Per le prove (test/lancia.test.mjs): VAST_API, PONTE_URL, LANCIA_SONDA_MS, LANCIA_PAUSA_MS, LANCIA_TEMPO_X (moltiplica il tempo
-// trascorso nel conto dei soldi). In produzione non si toccano.
+// trascorso nel conto dei soldi), LANCIA_TIMEOUT_MS, LANCIA_BLOCCO, LANCIA_SCARTATE. In produzione non si toccano.
 import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync, rmSync, renameSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -137,7 +137,7 @@ async function vast(metodo, percorso, corpo) {
 }
 const credito = async () => (await vast('GET', '/users/current/')).credit;
 const elencoMacchine = async () => (await vast('GET', `${VAST_V1}/instances/`)).instances || [];
-const FILE_SCARTATE = join(DIR, 'schede-scartate.json');
+const FILE_SCARTATE = ENV.LANCIA_SCARTATE || join(DIR, 'schede-scartate.json');
 const leggiScartate = () => { try { return JSON.parse(readFileSync(FILE_SCARTATE, 'utf8')); } catch { return {}; } };
 function segnaScartata(o, motivo) {
   const x = leggiScartate();
@@ -185,7 +185,7 @@ function preparaPacco() {
   const tgz = execFileSync('tar', ['-czf', '-', '-C', cartella, '--exclude=__pycache__', '--exclude=*.pyc', '--exclude=esito.json', '--exclude=uscite', ...dentro], { maxBuffer: 1 << 30 });
   const elenco = execFileSync('tar', ['-tzvf', '-'], { input: tgz, encoding: 'utf8' }).trim().split('\n');
   // nessun segreto sulla scheda: si cerca nei file di testo del pacco e dei file che si caricano a parte
-  const sospetto = /(sk-[A-Za-z0-9_-]{16,}|sk_(live|test)_[A-Za-z0-9]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{12,}|xox[abprs]-[A-Za-z0-9-]{10,}|hf_[A-Za-z0-9]{20,}|re_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{25,}|-----BEGIN [A-Z ]*PRIVATE KEY|\bBearer\s+[A-Za-z0-9._~+\/=-]{16,}|\b[a-f0-9]{64}\b|(api[_-]?key|apikey|secret|token|passw(or)?d|authorization)["']?\s*[:=]\s*["']?[A-Za-z0-9_\-+\/=.]{12,})/i;
+  const sospetto = /(\bsk-[A-Za-z0-9_-]{16,}|\bsk_(live|test)_[A-Za-z0-9]{16,}|\bgh[pousr]_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}|\bAKIA[0-9A-Z]{12,}|\bxox[abprs]-[A-Za-z0-9-]{10,}|\bhf_[A-Za-z0-9]{20,}|\bre_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{25,}|-----BEGIN [A-Z ]*PRIVATE KEY|\bBearer\s+[A-Za-z0-9._~+\/=-]{16,}|\b[a-f0-9]{64}\b|(api[_-]?key|apikey|secret|token|passw(or)?d|authorization)["']?\s*[:=]\s*["']?[A-Za-z0-9_\-+\/=.]{12,})/i;
   const testo = execFileSync('tar', ['-xzOf', '-', '--wildcards', '--exclude=*.png', '--exclude=*.jpg', '--exclude=*.jpeg', '--exclude=*.mp4', '--exclude=*.webp'], { input: tgz, encoding: 'latin1', maxBuffer: 1 << 30 });
   const m = testo.match(sospetto);
   if (m) fermo(`il pacco da caricare sulla scheda contiene qualcosa che somiglia a una chiave («${m[0].slice(0, 12)}…»): non lo carico. Toglila e riprova.`);

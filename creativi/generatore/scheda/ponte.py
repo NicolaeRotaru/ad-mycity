@@ -12,7 +12,7 @@ import base64, json, os, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 S = os.environ["PONTE_SEGRETO"]
-W = "/work"
+W = os.environ.get("PONTE_W", "/work")
 os.makedirs(W + "/out", exist_ok=True)
 ultimo = [time.time()]
 lanciato = [False]

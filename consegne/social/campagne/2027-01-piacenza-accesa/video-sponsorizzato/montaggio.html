@@ -194,9 +194,10 @@ html,body{background:#000;overflow:hidden}
     },
   };
   let CUR = null;
-  window.versione = function (nome) {
+  // allunga: { id inquadratura: secondi } — quando una voce più lenta non sta nel suo spazio, monta.mjs allunga le sue inquadrature
+  window.versione = function (nome, allunga) {
     const v = VERSIONI[nome]; let t = 0;
-    const shots = v.seq.map((id) => { const s = { id, t0: t, d: v.durate[id] }; t += s.d; return s; });
+    const shots = v.seq.map((id) => { const s = { id, t0: t, d: (allunga && allunga[id]) || v.durate[id] }; t += s.d; return s; });
     CUR = { shots, durata: t };
     return { shots, durata: t, clac: shots.filter((x) => x.id === 'via2').flatMap((x) => [0.6, 0.85, 1.1].map((r) => x.t0 + r)), voci: Object.entries(v.voci).map(([id, [f, r]]) => ({ file: f, t: shots.find((s) => s.id === id).t0 + r })) };
   };

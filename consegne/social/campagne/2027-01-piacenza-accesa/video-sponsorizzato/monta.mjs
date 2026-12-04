@@ -1,5 +1,6 @@
 // Monta il video sponsorizzato «Piacenza resta accesa», versione A.
-// Uso (da questa cartella): node monta.mjs apertura1|apertura3 [--prova] [--out file.mp4]
+// Uso (da questa cartella): node monta.mjs apertura1|apertura3 [--voce A|C] [--prova] [--out file.mp4]
+//        --voce A|C: la voce umana scelta da Nicola il 4/12 (senza: la voce Kokoro di prima); le inquadrature si allungano quanto serve alla voce
 //        node monta.mjs vero --clip <cartella uscite> [--prova] [--out file.mp4]   (scritte trasparenti sopra le clip vere)
 // Serve: Playwright (PLAYWRIGHT_PATH se non è nel path), ffmpeg, e le voci già registrate.
 // Non modifica il motore: usa solo illustrazioni-mycity.js (le vie) e le voci/musica già nella cartella studio-social.
@@ -21,7 +22,11 @@ const ci = process.argv.indexOf('--clip');
 const CLIP = ci > 0 ? resolve(process.argv[ci + 1]) : null;
 if (VERO && !CLIP) { console.error('Manca --clip <cartella con <scena>/vincitrice.mp4>'); process.exit(2); }
 const SEGNAPOSTO = !!CLIP && /segnaposto/.test(CLIP);
-const USCITA = resolve(oi > 0 ? process.argv[oi + 1] : join(QUI, VERO ? (SEGNAPOSTO ? 'lancio-A-vero-segnaposto.mp4' : 'lancio-A-vero.mp4') : nome === 'apertura1' ? 'lancio-A-apertura1.mp4' : 'lancio-A-apertura3.mp4'));
+const vi = process.argv.indexOf('--voce');
+const VOCE = vi > 0 ? process.argv[vi + 1] : null;
+if (VOCE && !['A', 'C'].includes(VOCE)) { console.error('--voce vuole A o C'); process.exit(2); }
+const SUFFISSO = VOCE ? '-voce' + VOCE : '';
+const USCITA = resolve(oi > 0 ? process.argv[oi + 1] : join(QUI, (VERO ? (SEGNAPOSTO ? 'lancio-A-vero-segnaposto' : 'lancio-A-vero') : nome === 'apertura1' ? 'lancio-A-apertura1' : 'lancio-A-apertura3') + SUFFISSO + '.mp4'));
 
 // ——— Quale clip sta sotto ogni inquadratura (versione vera) ———
 // scena = id della clip; ss = da dove parte (s); v = velocità (1 normale, 0,8 più lenta); z = ingrandimento; px/py = dove ritagliare (0 sinistra/alto … 1 destra/basso); flip = specchio
@@ -48,7 +53,7 @@ const SOTTO = {
 
 const TMP = join(QUI, '_tmp-' + nome + (SEGNAPOSTO ? '-sp' : '')); mkdirSync(TMP, { recursive: true });
 const FPS = 30;
-const VO = join(STUDIO, 'voci/mc-2026-12-07-campagna');
+const VO = join(STUDIO, 'voci/mc-2026-12-07-campagna' + (VOCE ? '-voce' + VOCE : ''));
 const FILE = { f0: `${VO}/0.mp3`, f1: `${VO}/1.mp3`, f2: `${VO}/2.mp3`, f3: `${VO}/3.mp3`, f4: `${VO}/4.mp3`, f5: `${VO}/5.mp3`, f6: `${VO}/6.mp3`, f7: `${VO}/7.mp3`,
   n0: join(QUI, 'voci-apertura3/0.mp3'), n1: join(QUI, 'voci-apertura3/1.mp3'), f5b: join(QUI, 'voci-apertura3/5-solo-consegne.mp3') };
 const ff = (...a) => execFileSync('ffmpeg', ['-y', '-nostdin', '-loglevel', 'error', ...a], { maxBuffer: 1 << 28 });
@@ -60,7 +65,21 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, de
 await page.goto(pathToFileURL(join(QUI, 'montaggio.html')).href);
 await page.evaluate(async () => { await Promise.all(['800 50px Fraunces', '900 50px Fraunces', '800 50px Inter', '700 50px Inter'].map((x) => document.fonts.load(x))); await document.fonts.ready; });
 if (VERO) await page.evaluate(() => window.setVero(true));
-const piano = await page.evaluate((n) => window.versione(n), VERO ? 'apertura1' : nome);
+let piano = await page.evaluate((n) => window.versione(n), VERO ? 'apertura1' : nome);
+if (VOCE) {
+  // ogni voce deve finire prima che parta la successiva, con 0,25 s d'aria: se non ci sta, si allungano in proporzione
+  // le inquadrature fra il suo aggancio e quello dopo. Mai accorciare e mai accelerare la voce (Nicola: «si mangia le parole»).
+  const durataFile = (f) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
+  const voci = [...piano.voci].sort((a, b) => a.t - b.t), allunga = {};
+  voci.forEach((v, i) => {
+    const fine = i + 1 < voci.length ? voci[i + 1].t : piano.durata;
+    const aggancio = piano.shots.findLast((s) => s.t0 <= v.t + 1e-6);
+    const tratto = piano.shots.filter((s) => s.t0 >= aggancio.t0 - 1e-6 && s.t0 < fine - 1e-6);
+    const spazio = fine - v.t, serve = durataFile(FILE[v.file]) + 0.25;
+    if (serve > spazio) { const k = (serve - spazio) / tratto.reduce((a, s) => a + s.d, 0); for (const s of tratto) allunga[s.id] = +(s.d * (1 + k)).toFixed(3); }
+  });
+  if (Object.keys(allunga).length) { piano = await page.evaluate(([n, a]) => window.versione(n, a), [VERO ? 'apertura1' : nome, allunga]); console.log('voce ' + VOCE + ': inquadrature allungate', allunga); }
+}
 const D = piano.durata;
 console.log(`${nome}: ${piano.shots.length} inquadrature, ${D.toFixed(2)} s`);
 

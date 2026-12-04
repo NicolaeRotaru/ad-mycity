@@ -19,6 +19,11 @@ def coda(p, n=1500):
 
 def elenco():
     r = []
+    try:  # L5: anche esito.json torna a casa a mano a mano, come le clip (se il guardiano distrugge la scheda, resta l'ultimo)
+        s = os.stat(LAV + '/esito.json')
+        r.append({'p': 'lavoro/esito.json', 'b': s.st_size, 'm': s.st_mtime})
+    except OSError:
+        pass
     for radice, _cartelle, files in os.walk(LAV + '/uscite'):
         for f in files:
             p = os.path.join(radice, f)
