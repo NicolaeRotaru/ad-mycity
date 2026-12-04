@@ -1,7 +1,7 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:38",
+  "aggiornato": "2026-12-04 14:40",
   "finita": false,
   "lotti": [
     {
@@ -36,8 +36,8 @@
     },
     {
       "id": "T01",
-      "esito": "in_corso",
-      "perche": null
+      "esito": "fatto",
+      "perche": "campione di 10 file letto a fondo; il resto coi programmi; Playwright e integrazione non eseguiti (servono build, browser e contenitori)"
     },
     {
       "id": "T02",
@@ -117,7 +117,19 @@
       "tailwind.config.ts",
       "supabase/config.toml",
       ".storybook/main.ts",
-      "instrumentation.ts"
+      "instrumentation.ts",
+      "tests/sql/rls/riparazione-r30-rider-sospeso.test.sql",
+      "tests/sql/rls/22-i-conti-del-venditore-non-si-fermano-a-mille.test.sql",
+      "tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql",
+      "tests/sql/harness/apply.sh",
+      "tests/sql/harness/run.sh",
+      "tests/unit/chi-arriva-dal-carrello-non-deve-dire-se-e-un-negoziante.test.ts",
+      "tests/unit/chi-chiede-meno-animazioni-vede-lo-stesso-che-sta-caricando.test.ts",
+      "tests/unit/agenti/il-pulsante-aggiungi-subito.test.tsx",
+      "tests/unit/chi-cancella-l-account-non-resta-cliente-su-stripe.test.ts",
+      "tests/integration/security/esito-dei-permessi.ts",
+      "vitest.integration.config.ts",
+      "vitest.config.ts"
     ],
     "file_letti_in_parte": [
       {
@@ -431,6 +443,74 @@
       {
         "file": "node_modules/zod/v3/types.js",
         "righe": "1747-1807"
+      },
+      {
+        "file": "tests/unit/al-lancio-si-paga-solo-la-consegna.test.tsx",
+        "righe": "1-200 (+ mappa import/readFileSync 478-572)"
+      },
+      {
+        "file": "tests/unit/chi-vuole-cancellarsi-trova-una-strada-che-funziona.test.ts",
+        "righe": "1-112 (+ conteggi it/expect sul resto)"
+      },
+      {
+        "file": "tests/unit/agenti/aggiungi-attivita.test.ts",
+        "righe": "mappa di import e vi.mock 1-109, conteggi it/expect"
+      },
+      {
+        "file": "tests/e2e/12-la-cassa-dal-carrello-al-pagamento.spec.ts",
+        "righe": "mappa skip/expect 75-561"
+      },
+      {
+        "file": "tests/integration/security/function-grants.test.ts",
+        "righe": "1-100"
+      },
+      {
+        "file": "tests/integration/security/rls-anon-access.test.ts",
+        "righe": "grep skip/env"
+      },
+      {
+        "file": "tests/supabase-locale/avvia.sh",
+        "righe": "1-92"
+      },
+      {
+        "file": ".github/workflows/ci.yml",
+        "righe": "105-235, 236-300, 379-560, 704-872 (solo e2e/integration/sql)"
+      },
+      {
+        "file": "tests/sql/harness/999-l-abbonamento-in-contanti.sh",
+        "righe": "20-32, 70-94"
+      },
+      {
+        "file": "tests/unit/agenti/fasce-inviti-contratto.test.ts",
+        "righe": "30-49"
+      },
+      {
+        "file": "migrations/540_il_fattorino_sospeso_non_tocca_piu_le_consegne.sql",
+        "righe": "grep policy/funzioni"
+      },
+      {
+        "file": "migrations/999k_il_prodotto_tolto_dopo_una_segnalazione_lo_rimette_lo_staff.sql",
+        "righe": "41-71"
+      },
+      {
+        "file": "migrations/215_minori_s04_database.sql",
+        "righe": "776-790"
+      },
+      {
+        "file": "app/sign-up/page.tsx",
+        "righe": "69-97, 302"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "413-445"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "1120-1136"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "righe": "189-201"
       }
     ],
     "file_eseguiti": [
@@ -690,6 +770,81 @@
         "esito": "436 pacchetti / 76 MB solo storybook; produzione raggiunge ws (jsdom) e cross-spawn (resend), non webpack-dev-middleware"
       },
       {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "bash apply.sh mycity_q04_t01 (cronometrato)",
+        "esito": "297 applicate, 0 fallite, 27 s"
+      },
+      {
+        "file": "tests/sql/rls/*.test.sql (161)",
+        "comando": "bash run.sh mycity_q04_t01 (utente root, cronometrato)",
+        "esito": "42 s, 1 rosso (onda3-r10, rosso falso da nome del ruolo); come role=postgres 161 verdi, 956 righe ok; la prova di velocità r21 da sola 2-186 s secondo il carico"
+      },
+      {
+        "file": "tests/sql/rls/*.test.sql (160, senza la prova di velocità)",
+        "comando": "psql -e + awk: INSERT 0 0 dopo INSERT INTO esiti",
+        "esito": "99 file con esiti, 678 controlli, 0 spariti oggi"
+      },
+      {
+        "file": "tests/sql/rls/riparazione-r30-rider-sospeso.test.sql",
+        "comando": "mutazioni: verify_delivery_code senza is_rider_approvato; policy rider senza is_rider_approvato",
+        "esito": "rosso entrambe (2 e 1 controlli rossi): protegge"
+      },
+      {
+        "file": "tests/sql/rls/22-i-conti-del-venditore-non-si-fermano-a-mille.test.sql",
+        "comando": "mutazioni: filtro DELIVERED rotto; confine del negozio tolto",
+        "esito": "verde entrambe (8 e 9 controlli): non protegge"
+      },
+      {
+        "file": "tests/sql/rls/48-i-difetti-minori-del-database.test.sql",
+        "comando": "stesse due mutazioni",
+        "esito": "rosso col filtro rotto, verde senza confine"
+      },
+      {
+        "file": "tests/sql/rls/*.test.sql (160)",
+        "comando": "mutazione: il negozio può scriversi abbonamenti_servizi",
+        "esito": "158 verdi, 2 non valutabili con l'involucro (n004 usa dblink, r18-sconti), nessuno rosso"
+      },
+      {
+        "file": "tests/sql/harness/999-l-abbonamento-in-contanti.sh",
+        "comando": "con migrazione 999 mutata (copia mia)",
+        "esito": "rc=1, rosso al passo ⑤"
+      },
+      {
+        "file": "tests/sql/harness (8 script orfani)",
+        "comando": "bash <script> mycity_q04_t01_oN con role=postgres",
+        "esito": "8 su 8 verdi, ~460 s sotto carico"
+      },
+      {
+        "file": "tests/unit (158 file di prova del lotto + 57 aiuti)",
+        "comando": "npx vitest run <lotto> --reporter=json (copia mia)",
+        "esito": "1420 passate, 1 saltata (contratto n8n), 100 s sotto carico; il file più lento 4,5 s"
+      },
+      {
+        "file": "tests/unit/chi-arriva-dal-carrello-non-deve-dire-se-e-un-negoziante.test.ts + 12 file che nominano sign-up",
+        "comando": "mutazione dalCarrello=false",
+        "esito": "13 file, 88 prove verdi: non protegge"
+      },
+      {
+        "file": "tests/unit/chi-chiede-meno-animazioni-vede-lo-stesso-che-sta-caricando.test.ts",
+        "comando": "mutazione: tolto !important dalla durata",
+        "esito": "6 verdi: non protegge"
+      },
+      {
+        "file": "tests/unit/al-lancio-si-paga-solo-la-consegna.test.tsx",
+        "comando": "mutazione: tolto il supplemento spesa piccola",
+        "esito": "3 prove rosse: protegge"
+      },
+      {
+        "file": "tests/unit/chi-cancella-l-account-non-resta-cliente-su-stripe.test.ts",
+        "comando": "mutazione: errore Stripe ignorato",
+        "esito": "1 prova rossa: protegge"
+      },
+      {
+        "file": "29 file unitari su abbonamenti_servizi/permessi",
+        "comando": "mutazione abbonamento in coda alla 999",
+        "esito": "29 file, 421 prove verdi"
+      },
+      {
         "file": "migrations/*.sql (297)",
         "comando": "bash tests/sql/harness/apply.sh mycity_q04_capo",
         "esito": "297 applicate, 0 fallite, 31,7 s"
@@ -829,6 +984,26 @@
       {
         "cosa": "seeds/004 per intero, instrumentation-client.ts e lib/analytics/sentry-config.ts",
         "perche": "fuori lotto o senza segnali dal grep"
+      },
+      {
+        "cosa": "esecuzione delle 13 e2e Playwright",
+        "perche": "servono build e browser (prova pesante) e un database di prova; analizzate solo staticamente e dal ci.yml"
+      },
+      {
+        "cosa": "esecuzione delle 3 prove di integrazione",
+        "perche": "richiedono un Supabase locale avviato con supabase start (contenitori); verificata solo la catena in ci.yml e avvia.sh"
+      },
+      {
+        "cosa": "se la variabile E2E_DATI_DI_PROVA e i segreti SUPABASE_TEST_* sono impostati su GitHub",
+        "perche": "leggerli vuol dire interrogare GitHub, fuori mandato"
+      },
+      {
+        "cosa": "lettura a fondo di chi-vuole-cancellarsi (righe 113-946) e aggiungi-attivita (righe 110-632)",
+        "perche": "profilate con conteggi: entrambe eseguono le rotte vere con mock; niente mutazione su di esse"
+      },
+      {
+        "cosa": "le altre 150 prove SQL non del campione, oltre ai programmi",
+        "perche": "coperte solo dalle misure a programma (tempi, controlli spariti, mutazione abbonamento)"
       }
     ]
   },
@@ -1174,6 +1349,144 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-048",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T01",
+      "repo": "mycity",
+      "dimensione": "prove-sql",
+      "titolo": "Il divieto che impedisce a un negozio di regalarsi dal browser l'abbonamento in contanti lo controlla solo uno script che la CI non lancia mai",
+      "severita": "grave",
+      "file": "tests/sql/harness/999-l-abbonamento-in-contanti.sh:83-94 · .github/workflows/ci.yml:280-343 · migrations/706_gli_abbonamenti_dei_servizi.sql:39-41",
+      "descrizione": "Oggi la tabella abbonamenti_servizi dà a authenticated solo SELECT (706:39-41) e nessuna regola di scrittura: il negozio non può scriversi un abbonamento. L'unico controllo che lo prova è il passo ⑤ dello script 999-l-abbonamento-in-contanti.sh. Il lavoro rls-locale della CI lancia solo apply.sh, run.sh e tre script (ci.yml:281,286,297,305,343): lo script 999 non lo lancia nessuno (né CI né package.json né altre prove). Ho aggiunto in ogni prova SQL una migrazione mutante (GRANT INSERT a authenticated + una regola FOR INSERT WITH CHECK seller_id = auth.uid()): tutte le prove della CI restano verdi, lo script orfano diventa rosso.",
+      "impatto": "Una migrazione futura che apre la scrittura (per esempio per far salvare al negozio la sua scelta di fascia) lascia a Pane Quotidiano la possibilità di scriversi da solo 'premium, contanti, active' e sbloccare la vetrina senza pagare 300-999 euro al mese: la CI resta verde e il rilascio parte.",
+      "fix": "Portare i passi ②-⑤ dello script 999 (e i gemelli 999b/999c) in un file tests/sql/rls/ (transazione con ROLLBACK, come gli altri), così li esegue run.sh a ogni giro; in alternativa aggiungere i quattro script al lavoro rls-locale (oggi verdi, circa 1 minuto ciascuno perché ognuno ricostruisce il database).",
+      "causa_radice": "Gli script dell'impalcatura nascono per collaudare una migrazione il giorno in cui entra, e contengono anche controlli di permesso che restano lì senza che nessun lavoro li richiami.",
+      "prova": "per ogni f in tests/sql/rls/*.test.sql: { echo 'BEGIN;'; echo \"GRANT INSERT ON public.abbonamenti_servizi TO authenticated; CREATE POLICY mutante ON public.abbonamenti_servizi FOR INSERT TO authenticated WITH CHECK (seller_id = (select auth.uid()));\"; cat $f; } | psql -d mycity_q04_t01 -v ON_ERROR_STOP=1 ; poi la stessa regola in coda a migrations/999_l_abbonamento_in_contanti.sql (copia mia) e bash tests/sql/harness/999-l-abbonamento-in-contanti.sh; più npx vitest run sui 29 file unitari che nominano la tabella o i permessi",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Prove SQL della CI con la regola mutante: 158 file verdi (gli altri 2, onda3-n004 e riparazione-r18-sconti, non reggono l'involucro e non nominano la tabella); 29 file unitari, 421 prove verdi. Script 999 con la stessa regola: rc=1, '✗ il negozio si è scritto da solo un abbonamento in contanti'. Senza mutazione lo script è verde (rc=0, 88 s).",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-050",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T01",
+      "repo": "mycity",
+      "dimensione": "prove-sql",
+      "titolo": "La prova che dice che un negozio non legge i venduti di un altro non può mai diventare rossa: il negozio rivale non ha nessuna vendita",
+      "severita": "grave",
+      "file": "tests/sql/rls/22-i-conti-del-venditore-non-si-fermano-a-mille.test.sql:37-53 · tests/sql/rls/22-i-conti-del-venditore-non-si-fermano-a-mille.test.sql:107-111 · migrations/215_minori_s04_database.sql:776-790",
+      "descrizione": "venduti_per_prodotto è SECURITY DEFINER: salta le regole per riga e l'unico confine fra negozi è la riga 787 (p.seller_id = auth.uid()). La prova ③ chiede i venduti del prodotto a9 del rivale e si aspetta 0 righe, ma il rivale nel file ha un prodotto e nessun ordine (righe 37-53): le righe sono 0 con o senza il confine. Ho tolto la riga 787 nella mia base: il file resta verde con 9 controlli su 9, e anche 48-i-difetti-minori (l'altro file che chiama la funzione) resta verde.",
+      "impatto": "Se una riscrittura della funzione perde il filtro del negozio, la Bottega A chiama l'RPC con gli id dei prodotti della Bottega B (sono pubblici in vetrina) e legge quanti pezzi ha venduto il concorrente, prodotto per prodotto: nessuna prova se ne accorge.",
+      "fix": "Nel file 22 dare al rivale almeno un ordine consegnato e pagato sul prodotto a9 (per esempio 3 pezzi) e far chiedere al negozio A gli id [a1, a9]: il controllo diventa 'torna solo a1, 1200'. Così la prova è rossa senza il confine.",
+      "causa_radice": "Il dato di prova per il caso 'altro negozio' non contiene la cosa che dovrebbe restare nascosta: zero righe è sia la risposta giusta sia quella di una tabella vuota.",
+      "prova": "psql -d mycity_q04_t01 -f <(echo BEGIN; pg_get_functiondef di venduti_per_prodotto senza 'AND p.seller_id = (SELECT auth.uid())'; cat tests/sql/rls/22-…test.sql) e lo stesso con tests/sql/rls/48-i-difetti-minori-del-database.test.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "File 22 senza il confine: exit 0, 'tutti verdi: 9 controlli'. File 48 senza il confine: exit 0, 'un ordine rimborsato non conta tra i venduti — 2 venduti'. Controprova: con la funzione intatta e il filtro DELIVERED rotto il file 48 diventa rosso, quindi l'involucro funziona.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-051",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T01",
+      "repo": "mycity",
+      "dimensione": "prove-sql",
+      "titolo": "Nelle prove SQL un controllo sparisce in silenzio se la sua lettura non trova righe, e il file resta verde con un controllo in meno",
+      "severita": "minore",
+      "file": "tests/sql/harness/run.sh:16-26 · tests/sql/rls/22-i-conti-del-venditore-non-si-fermano-a-mille.test.sql:94-99 · tests/sql/rls/22-i-conti-del-venditore-non-si-fermano-a-mille.test.sql:166-177",
+      "descrizione": "La forma usata da 99 file è INSERT INTO esiti SELECT <nome>, <condizione> FROM <lettura> WHERE …: se la lettura torna vuota non nasce la riga del controllo, e il verdetto finale conta solo i rossi fra le righe che esistono. Né i file né run.sh confrontano quanti controlli sono stati scritti con quanti erano attesi. Ho rotto venduti_per_prodotto (DELIVERED scritto in minuscolo): il controllo '1200 venduti' è sparito e il file 22 è uscito verde con 8 controlli invece di 9. Misurato oggi su tutti i file (psql -e, 'INSERT 0 0' dopo un INSERT INTO esiti): 0 controlli spariti su 678 in 99 file, quindi il rischio è latente.",
+      "impatto": "Una funzione che smette di rispondere (permesso perso, filtro sbagliato) fa sparire proprio il controllo che la sorveglia: la colonna Venduti del negoziante mostra 0 per tutto e la CI resta verde.",
+      "fix": "In run.sh lanciare psql con -e e fallire se un INSERT INTO esiti risponde 'INSERT 0 0' (10 righe di awk, già provate su tutti i file); oppure un verdetto condiviso pg_temp.verdetto(attesi int) che confronta il numero.",
+      "causa_radice": "Il verdetto è stato copiato file per file contando solo i rossi, mai i presenti.",
+      "prova": "BEGIN; <venduti_per_prodotto con 'delivered'>; \\i tests/sql/rls/22-…test.sql  (psql -d mycity_q04_t01) · per la misura: per ogni file psql -e … | awk che conta 'INSERT 0 0' dopo 'INSERT INTO esiti'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 0, 'tutti verdi: 8 controlli' (senza mutazione: 9). Il rilevatore sullo stesso mutante segna 1 controllo vuoto; sulla suite intera oggi 0 vuoti su 678.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-052",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T01",
+      "repo": "mycity",
+      "dimensione": "prove-unitarie",
+      "titolo": "Due prove che leggono il sorgente invece di eseguirlo restano verdi col comportamento rotto: la registrazione dal carrello e la rotellina per chi riduce le animazioni",
+      "severita": "minore",
+      "file": "tests/unit/chi-arriva-dal-carrello-non-deve-dire-se-e-un-negoziante.test.ts:64-76 · app/sign-up/page.tsx:92 · tests/unit/chi-chiede-meno-animazioni-vede-lo-stesso-che-sta-caricando.test.ts:48-57 · app/globals.css:429-433",
+      "descrizione": "Le due prove 'solo testo' del campione cercano frasi nel file. Mutazione A: app/sign-up/page.tsx:92 diventa 'const dalCarrello = false && arrivaDaUnOrdine(returnTo)', cioè chi arriva dal carrello rivede la scelta Acquirente/Venditore/Rider: la prova resta verde (8 su 8) e restano verdi tutti i 13 file unitari che nominano la pagina (88 prove). Mutazione D: in globals.css:431 tolgo '!important' dalla durata della rotellina, così vince la regola generale da 0,01 ms e chi riduce le animazioni torna a vedere un cerchio fermo: la prova resta verde (6 su 6). Le tre prove del campione che eseguono il codice (prezzi della consegna, cancellazione su Stripe, fattorino sospeso) sono diventate rosse alle loro mutazioni.",
+      "impatto": "Un cliente che dal carrello va a registrarsi si ritrova la domanda 'Come vuoi usare MyCity?' a metà ordine, e nessuna prova lo segnala.",
+      "fix": "Montare la pagina con l'aiuto già esistente tests/unit/aiuti/monta-componente.ts (532 file unitari montano già componenti) e controllare cosa appare con returnTo=/checkout; per la rotellina, controllare che il blocco abbia !important anche sulla durata, o meglio calcolare lo stile con jsdom.",
+      "causa_radice": "Le prove sono state scritte quando un .tsx non si poteva importare in vitest; vitest.config.ts:13-17 oggi lo traduce, ma il commento in testa alla prova (righe 16-20) dice ancora il contrario.",
+      "prova": "cp -r copia D; sed su app/sign-up/page.tsx:92 e app/globals.css:431 in D; npx vitest run <la prova> (e i 13 file che nominano sign-up/page)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "A: Test Files 13 passed, Tests 88 passed. D: Tests 6 passed. Controprove: prezzi.ts:196 senza supplemento → 3 prove rosse in al-lancio-si-paga-solo-la-consegna; errore Stripe ignorato in cancellazione.ts:1130 → 1 prova rossa.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-053",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T01",
+      "repo": "mycity",
+      "dimensione": "prove-unitarie",
+      "titolo": "La prova del contratto fra MyCity e il flusso n8n degli inviti si salta sempre in CI, senza che nessuno lo dichiari",
+      "severita": "minore",
+      "file": "tests/unit/agenti/fasce-inviti-contratto.test.ts:46-49 · .github/workflows/ci.yml:140-141",
+      "descrizione": "La prova cerca il nodo 'Controlla il lavoro' del flusso 14 in ../N8N, una cartella accanto alla repo, e si salta con skipIf se non c'è. Il lavoro Unit tests della CI fa checkout solo di mycity: la prova non gira mai lì, e il lavoro non ha un passo 'Dichiara cosa NON ha girato' come gli altri.",
+      "impatto": "Se MyCity cambia il corpo che manda al flusso degli inviti (fasce, codici), la CI resta verde e il flusso n8n si rompe in produzione al primo invito.",
+      "fix": "In CI fare checkout del repo N8N (anche solo la cartella flussi/14) oppure copiare in tests/unit/aiuti una fotografia del nodo con la sua data, e far fallire la prova se il file non c'è quando CI=true.",
+      "causa_radice": "La prova è nata sul computer dove le due repo stanno affiancate.",
+      "prova": "npx vitest run <i 158 file unitari del lotto> --reporter=json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1420 passate, 1 saltata: 'contratto: il corpo che MyCity manda passa da «Controlla il lavoro» del flusso 14 (repo N8N accanto)'.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-054",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T01",
+      "repo": "mycity",
+      "dimensione": "prove-sql",
+      "titolo": "Le prove SQL danno un rosso falso a chi le lancia con un amministratore del database che non si chiama postgres",
+      "severita": "minore",
+      "file": "migrations/999k_il_prodotto_tolto_dopo_una_segnalazione_lo_rimette_lo_staff.sql:69-71 · tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql:91 · tests/sql/harness/apply.sh:8-10",
+      "descrizione": "Il grilletto della 999k lascia passare solo i ruoli che si chiamano service_role, postgres o supabase_admin. La prova onda3-r10 scrive il segno dello staff come proprietario del database (riga 91): con l'utente root (superutente) il grilletto la ferma e run.sh esce rosso; con role=postgres lo stesso file è verde. apply.sh dice solo che serve 'un utente che possa creare database'.",
+      "impatto": "Uno sviluppatore che prova le regole sul suo computer vede 1 file rosso su 161 che in CI è verde, e impara a ignorare i rossi.",
+      "fix": "Scrivere in apply.sh/run.sh che serve il ruolo postgres, oppure far fare a run.sh 'SET ROLE postgres' (PGOPTIONS='-c role=postgres'); nella prova, scrivere il segno con SET LOCAL ROLE service_role.",
+      "causa_radice": "Il permesso del grilletto è legato al nome del ruolo, e l'impalcatura non lo fissa.",
+      "prova": "bash tests/sql/harness/run.sh mycity_q04_t01 (utente root) e poi PGOPTIONS='-c role=postgres' psql -f tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Come root: '✗ 1 file con controlli rossi', ERROR 'Solo lo staff di MyCity toglie o rimette in vendita un prodotto dopo una segnalazione.' Come postgres: exit 0, 9 controlli ok.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-055",
       "verificato": false,
       "verificato_da": null,
       "perimetro_altrui": null,
@@ -1690,6 +2003,80 @@
       "prova_che_regge": "Le query rimaste eseguite in sola lettura sul database ricostruito dalla CI devono dare il risultato atteso scritto accanto.",
       "ordine": null,
       "id": "Q04-049"
+    },
+    {
+      "trovato_da": "T01",
+      "repo": "mycity",
+      "lente": "prove",
+      "titolo": "Le prove che cercano frasi nel sorgente si possono riscrivere montando la pagina, perché il limite che le giustificava non c'è più",
+      "file": "vitest.config.ts:13-17 · tests/unit/aiuti/monta-componente.ts · tests/unit/chi-arriva-dal-carrello-non-deve-dire-se-e-un-negoziante.test.ts:16-20",
+      "righe_oggi": 10239,
+      "righe_dopo_stima": 7000,
+      "come": "134 file (10.239 righe) leggono il sorgente senza eseguire codice; 13 file dicono ancora che 'un .tsx non si può importare' (jsx: preserve), ma vitest.config.ts:13-17 traduce il JSX e 532 file unitari montano già componenti. Partire dai file sul percorso d'acquisto (carrello, cassa, registrazione dal carrello: nel-carrello-il-pulsante-che-porta-i-soldi-si-vede-sempre, la-cassa-non-lascia-la-persona-senza-spiegazione, chi-arriva-dal-carrello…) e riscriverli con monta-componente.ts controllando cosa vede la persona; togliere il commento sul limite.",
+      "guadagno": [
+        "prove",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Per ogni file riscritto, rifare la mutazione che la vecchia prova lasciava passare (per esempio dalCarrello=false in app/sign-up/page.tsx:92): la nuova deve diventare rossa.",
+      "ordine": "dopo la voce sulle due prove che restano verdi col comportamento rotto",
+      "id": "Q04-056"
+    },
+    {
+      "trovato_da": "T01",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Le prove SQL ricopiano in ogni file la stessa tabella dei risultati, lo stesso verdetto e le stesse persone di prova: basta un preambolo comune",
+      "file": "tests/sql/harness/run.sh:16-26 · tests/sql/rls/riparazione-r30-rider-sospeso.test.sql:20-34 · tests/sql/rls/riparazione-r30-rider-sospeso.test.sql:112-123",
+      "righe_oggi": 1500,
+      "righe_dopo_stima": 300,
+      "come": "134 file su 161 creano la stessa tabella esiti, 103 copiano lo stesso blocco DO di verdetto (12 righe), solo 60 stampano quanti controlli hanno fatto; 158 INSERT INTO auth.users scritti a mano più gli UPDATE di profiles per fare 'negozio approvato', 'fattorino', 'cliente'. Un file tests/sql/harness/prova.sql incluso con \\ir: pg_temp.persona(id, ruolo, approvato), pg_temp.verdetto(attesi int) che conta presenti e rossi. Ogni file passa a una riga di verdetto con il numero atteso, e questo chiude anche il buco dei controlli che spariscono.",
+      "guadagno": [
+        "leggibilità",
+        "peso",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "bash tests/sql/harness/run.sh mycity_ci: stessi 161 file verdi e lo stesso numero di righe 'ok' (oggi 956 su 99 file con esiti).",
+      "ordine": "insieme alla correzione dei controlli che spariscono",
+      "id": "Q04-057"
+    },
+    {
+      "trovato_da": "T01",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Circa novecento prove unitarie si scrivono a mano il loro finto database invece di usare quelli già pronti nella cartella degli aiuti",
+      "file": "tests/unit/chi-cancella-l-account-non-resta-cliente-su-stripe.test.ts:48-100 · tests/unit/aiuti/finta-cancellazione-account.ts:1-40 · tests/unit/aiuti/finto-postgrest.ts",
+      "righe_oggi": 52,
+      "righe_dopo_stima": 8,
+      "come": "Conteggio a programma: 931 file unitari (fuori da aiuti/) definiscono un loro from(tabella) finto, 866 di questi parlano di supabase o rpc; solo 152 importano gli aiuti condivisi (finto-postgrest, database-*, finta-cancellazione-account…); 47 dei 931 sono nel lotto T01. Esempio: chi-cancella-l-account riscrive 52 righe di 'finto mondo' dicendo 'come quello condiviso, ma il profilo ha un cliente Stripe': basta un'opzione clienteStripe/clientiServizi in finta-cancellazione-account.ts. Procedere per famiglie (cancellazione, ordini, rimborsi) con gli aiuti esistenti, non con un aiuto nuovo.",
+      "guadagno": [
+        "leggibilità",
+        "peso",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Le stesse prove verdi prima e dopo, e le mutazioni di controllo ancora rosse (per esempio l'errore Stripe ignorato in lib/account/cancellazione.ts:1130 deve far cadere 'se Stripe non risponde, l account NON si cancella').",
+      "ordine": null,
+      "id": "Q04-058"
+    },
+    {
+      "trovato_da": "T01",
+      "repo": "mycity",
+      "lente": "prove",
+      "titolo": "Otto script di collaudo del database non li lancia nessuno: o entrano nel giro della CI o si archiviano in una cartella a parte",
+      "file": "tests/sql/harness/707-e-708-su-auth-completo.sh · tests/sql/harness/999-l-abbonamento-in-contanti.sh · tests/sql/harness/999b-il-giorno-della-visita-di-sdg.sh · tests/sql/harness/999c-l-ordine-di-servizio-arriva-a-sdg.sh · tests/sql/harness/la-158-non-lascia-la-porta-aperta.sh · tests/sql/harness/la-159-non-lascia-la-tabella-scoperta.sh · tests/sql/harness/la-160-regge-un-ordine-annullato.sh · tests/sql/harness/riparazione-r12-le-semine-girano.sh",
+      "righe_oggi": 891,
+      "righe_dopo_stima": 400,
+      "come": "Nessuno di questi 8 script è richiamato dalla CI, da package.json o da un'altra prova che li esegua (la-158/159/160 sono solo letti come testo da riparazione-r01-ordine-delle-migrazioni). Lanciati oggi uno per uno sono tutti verdi (circa 460 s sotto carico, ognuno ricostruisce il database). I controlli di comportamento (999 ②-⑤, 999b ④, 999c ④-⑤) vanno in tests/sql/rls; le parti 'si applica su un database pieno / si può rieseguire', che valevano il giorno della migrazione, si archiviano in tests/sql/harness/collaudi-una-tantum/ con una riga che lo spiega (non si cancellano).",
+      "guadagno": [
+        "prove",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "bash tests/sql/harness/run.sh mycity_ci con i controlli spostati, poi la mutazione 'il negozio si scrive l'abbonamento' deve far cadere run.sh.",
+      "ordine": "dopo la voce sull'abbonamento in contanti Comprende i due script già scritti come difetti a sé: quello delle semine (Q04-024) e quello dell abbonamento in contanti.",
+      "id": "Q04-059"
     }
   ],
   "scartati": [
