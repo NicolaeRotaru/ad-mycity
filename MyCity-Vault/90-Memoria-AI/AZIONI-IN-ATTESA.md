@@ -169,7 +169,7 @@ Dettagli: file in `creativi/studio-social/output/<marchio>/<giorno>/<id>/` (non 
 
 ### 🔴 #287 — Chiedi a Pane Quotidiano se possiamo presentarlo sui social · ⏳ accodata 2026-12-02 20:10 · @content-social
 
-**In parole semplici.** Tre contenuti di MyCity nominano Pane Quotidiano, l'unico negozio vero. Sono il benvenuto del 10 dicembre e due prodotti della settimana: il kefir di capra il 17 e il pesto bio il 28. Usano solo il nome, l'indirizzo e le pagine del negozio su MyCity, senza prezzi e senza persone. Prima di nominarlo serve il suo sì.
+**In parole semplici.** Tre contenuti di MyCity nominano Pane Quotidiano, l'unico negozio vero. Sono la presentazione del 10 dicembre e due prodotti della settimana: il kefir di capra il 17 e il pesto bio il 28. Usano solo il nome, l'indirizzo e le pagine del negozio su MyCity, senza prezzi e senza persone. Prima di nominarlo serve il suo sì.
 
 **Cosa cambia per te.** Se dice sì, il video può uscire anche sul suo profilo come post in collaborazione, e lo vedono i suoi clienti.
 
