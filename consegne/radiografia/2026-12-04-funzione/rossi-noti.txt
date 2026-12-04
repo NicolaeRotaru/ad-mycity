@@ -8,3 +8,4 @@ finita S01
 finita S01b
 finita S03
 finita S04
+finita S02

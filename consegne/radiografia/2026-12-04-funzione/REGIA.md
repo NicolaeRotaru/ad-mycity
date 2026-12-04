@@ -52,4 +52,5 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
 - 4/12 12:26: S01b finita, referto verde, 5,97 $. Su 23 voci minori: 19 ancora vere, 1 cambiata, 3 non verificabili senza il database vero o Vercel, nessuna chiusa e nessuna falla.
 - 4/12 12:32: S03 finita, referto verde, 4,96 $. Cinque minori nuovi, nessun grave. S03-003 rafforza una voce già aperta. Per il CF: S03-004 tocca i soldi (il debito del negozio non si scrive dopo un rimborso ripreso) ed è segnato minore, la gravità va riguardata.
 - 4/12 12:34: S04 finita, referto verde, 12,86 $. Quattro minori, uno riservato (accessi) confermato da un verificatore. I dettagli della riservata stanno solo nella chat di S04 (`session_015BmpnXihh4h2gZMtjjsrfr`). Per il CF: la riservata potrebbe coincidere con una falla già aperta in sicurezza-auth.
-- Onda 1 finora: 25,81 $ su quattro sessioni finite. Mancano S02 e S05.
+- Onda 1 finora: 25,81 $ su quattro sessioni finite, contro 38,38 $ di preventivo per quelle quattro.
+- 4/12 12:36: S02 finita, referto verde, 6,89 $. Due minori, con prova rossa. Onda 1 finora 32,70 $ su cinque sessioni. Manca S05.
