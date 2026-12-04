@@ -22,7 +22,7 @@ Oggi non cambia niente: è una lista di lavoro, non una riparazione. I sette blo
 Il conto della parte larga è di 656 dollari su 950 di tetto, il 69%, più l'ultima regia che chiude. Il sito è a circa 155 dollari su 200.
 
 ## Cosa devi fare
-Quattro cose, quando vuoi. Primo, rispondere alle domande raccolte in sei carte, pronte per la coda delle azioni. Secondo, dire se i difetti nuovi entrano nei due registri. Terzo, dire se parte il controllo finale del sito, che è fermo ad aspettarti. Quarto, decidere se cancellare dalla storia dei rami otto dettagli di falle scritti in chiaro: oggi nei file sono coperti, ma la storia li conserva. Te lo porta l'AD.
+Quattro cose, quando vuoi. Primo, rispondere alle domande raccolte in sei carte, pronte per la coda delle azioni. Secondo, dire se i difetti nuovi entrano nei due registri. Terzo, dire se parte il controllo finale del sito, che è fermo ad aspettarti. Quarto, decidere se cancellare dalla storia dei rami otto dettagli di falle e un rimando a una falla riservata, scritti in chiaro: oggi nei file sono coperti, ma la storia li conserva. Te lo porta l'AD.
 
 ## Cosa non ho verificato
 Il sito vero e il database vero: le sessioni hanno guardato copie. La parte del sito non ha ancora il suo controllo finale, quindi i suoi 98 difetti non sono ricontrollati.
@@ -75,7 +75,7 @@ Verde, il 4/12 alle 16:33, sulla sessione nuova del ramo `claude/busy-cray-zr9sr
 - **La riservatezza:** due lettori nuovi hanno fatto 24 segnalazioni, 5 certe e 19 dubbie. Otto voci sono state sistemate: M02-007, M04-005, Q04-021, Q04-034, M02-018, Q02b-148 e N01-009 passano nella forma riservata, N01-098 ha il testo reso generico. Anche la dimensione di Q04-015, Q04-022 e Q04-032 è ora generica. Le altre dubbie restano pubbliche: sono regole di lavoro o difese interne, senza un attacco da fuori. Chiavi vere e dati personali veri: nessuno. I dettagli delle otto voci restano nella storia dei rami: lo decide Nicola.
 - **I doppioni di B:** 31, di cui 6 uguali e 25 simili. Sono decisi uno per uno in `registri-a-vuoto.json`.
 - **La gravità vuota:** 79 voci del cantiere hanno la gravità sotto un altro nome, e `lotti.py` le ha lette vuote. Fra queste, 11 voci gravi aperte sono finite in M01b senza il secondo controllo che un grave chiede.
-- **Il ricontrollo:** La voce chiusa della riservata di M04 è da riaprire. Le 4 regressioni di M05 sono confermate (AR-349, AR-847, AR-115, AR-446), e M05-002 è un doppione di AR-895. AR-351 è confermato: la prova passa ma il difetto c'è. AR-335 e AR-747 sono peggiorati. I due bloccanti di M03 reggono, rifatti su una copia.
+- **Il ricontrollo:** la voce chiusa della riservata di M04 è da riaprire. Le 4 regressioni di M05 sono confermate (AR-349, AR-847, AR-115, AR-446), e M05-002 è un doppione di AR-895. AR-351 è confermato: la prova passa ma il difetto c'è. AR-335 e AR-747 sono peggiorati. I due bloccanti di M03 reggono, rifatti su una copia.
 - **Q02b:** le «nove domande» della sua chat sono le nove domande della scheda date agli aiutanti, non domande per Nicola. La scelta vera è una sola, nella sezione 8.
 - **Il costo:** 20,79 $.
 
@@ -110,6 +110,6 @@ Le sessioni di B costano 1,18 $ a difetto e 0,42 $ a voce, contando difetti, sem
 ### 10. Cosa resta aperto
 - Il controllo finale della parte A, col tuo sì; poi `applica` della parte A e i registri.
 - La richiesta di unione (#1204) è sul ramo dell'AD: l'AD ci porta la cartella e i resoconti copiando i file, non la storia dei commit. Mai unita da qui.
-- I dettagli delle otto voci sistemate restano nella storia dei rami delle figlie e di questo ramo: riscrivere o cancellare un ramo lo decide Nicola.
+- I dettagli delle otto voci sistemate, e il rimando alla voce chiusa della riservata di M04, restano nella storia dei rami delle figlie e di questo ramo: riscrivere o cancellare un ramo lo decide Nicola.
 - Le 14 figlie e il controllore non si archiviano: le falle stanno nelle loro chat, e l'AD decide dopo la scelta di Nicola sulla storia dei rami.
 - Da sistemare prima della prossima radiografia: in `lotti.py` la gravità vuota (17 voci con «None»), e il guardiano dei fatti che legge i referti come pagine vive (M05-079).
