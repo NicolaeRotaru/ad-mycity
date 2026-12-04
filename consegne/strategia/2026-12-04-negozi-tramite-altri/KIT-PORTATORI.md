@@ -133,7 +133,8 @@ Lo consegniamo all'associazione dopo il suo sì. Lei lo manda col suo nome, nell
 ```text
 **Per i soci: la tua vetrina online, gratis.**
 Su MyCity i clienti di Piacenza ordinano dal telefono anche quando il negozio è chiuso.
-Entrare non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.
+Entrare non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity,
+anche quando chi ordina è un tuo cliente abituale.
 La pagina la preparano loro: tu la guardi e la confermi.
 I clienti restano tuoi.
 Ti iscrivi da qui: [link del portatore — carta #300]
@@ -178,3 +179,22 @@ Va bene per l'associazione, per la torrefazione e per il Comune. Venti minuti.
 | «Il 10% è una commissione» | «Si paga solo su quello che si vende tramite MyCity, e copre la pagina, la cassa online e il lavoro che c'è dietro. Il negozio non paga niente per entrare e niente se non vende.» |
 
 **Cosa non dire mai:** «Te lo paga il bando». «Arriveranno tanti clienti». «Ci date la lista dei soci?». Il nome di un negozio che non ci ha dato il permesso.
+
+## 8. Il messaggio del negozio ai suoi clienti abituali (Natale)
+
+Serve dal 19 dicembre al 6 gennaio, per far arrivare i primi ordini ai negozi già dentro. Lo manda il negoziante dal suo telefono, solo a chi gli ha già dato il numero. Noi lo prepariamo, lui lo guarda, lo cambia se vuole e decide se mandarlo.
+
+Esempio: Pane Quotidiano lo manda alle persone che già gli ordinano il pane per telefono. Chi tocca il link vede la vetrina e ordina dal telefono.
+
+```text
+Ciao, sono [nome] di [negozio].
+Per le feste puoi ordinare da noi anche dal telefono, quando il negozio è chiuso:
+[link «ordina da me»]
+Scegli, paghi e passi a ritirare, oppure te lo portiamo.
+[Solo se la carta #304 è firmata: al primo ordine hai 5 € di sconto.]
+Buone feste!
+```
+
+**Prima di usarlo.** Due controlli, perché è un messaggio a persone vere.
+- Lo deve rileggere il senior legale-privacy. Il negozio scrive ai suoi clienti con il suo numero, ma va controllato che non diventi pubblicità a chi non l'ha chiesta.
+- Il ritiro e la consegna vanno scritti solo se il negozio li fa davvero.

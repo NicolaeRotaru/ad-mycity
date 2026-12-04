@@ -39,7 +39,7 @@ Il negozio prepara l'ordine, e la consegna o il ritiro li organizziamo con lui.
 COSA CI GUADAGNANO I SOCI
 - La vetrina online è gratis. Entrare non costa niente.
 - La pagina del negozio la prepara MyCity. Il socio la guarda e la conferma.
-- MyCity prende il 10% solo su quello che il negozio vende tramite MyCity. Se non vende, non paga.
+- MyCity prende il 10% solo su quello che il negozio vende tramite MyCity. Se non vende, non paga. Il 10% vale anche quando ordina un suo cliente abituale.
 - I clienti restano del negozio.
 - Nessuna app nuova da imparare.
 [- Per i soci, il primo mese di servizi a pagamento è gratis.]
