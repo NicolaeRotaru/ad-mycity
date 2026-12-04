@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-04 17:40
+aggiornato: 2026-12-04 21:40
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Le dodici voci europee dentro MyCity: scegli il primo pezzo (aperto 2026-12-04 21:40).** Nicola, alle 21:20: «possiamo inserire dentro MyCity tutte e 12». Undici voci delle dodici possono stare dentro MyCity; la dodicesima, la velocità della linea, è del negozio. Cinque voci ci sono già, due sono a metà (gestione dei clienti, gestionale), una è pronta ma spenta (gli strumenti con l'intelligenza artificiale). Mancano i collaboratori nel pannello. Il documento del business vieta «dodici funzioni in parallelo»: si fa un pezzo alla volta. La proposta è partire dal contatore «a che punto sei su 12» nel pannello del negozio. Trovato strada facendo: la lista dei clienti del negozio non si può scaricare, e la regola 2 dei paletti dice che deve essere esportabile. Non verificato: il bando del Comune (sito bloccato da qui). Piano: `consegne/strategia/2026-12-04-dodici-voci-europee.md`.
 
 **Gli esperti di marketing e di codice: due scelte per farli lavorare sempre (aperto 2026-12-04 13:20).** Nicola ha chiesto se sono attivi, se li usiamo e come usarli ogni volta che servono. Su 40, 9 hanno lavorato nell'ultima settimana, 18 si sono fermati e 13 non risultano mai. Il motivo è che il giro che li convocava a turno non gira da settembre. Le due scelte sono in coda: il turno settimanale nel cloud e la regola «quello che esce lo fa l'esperto del mestiere». Referto: `consegne/audit/2026-12-04-senior-marketing-codice.md`.
 

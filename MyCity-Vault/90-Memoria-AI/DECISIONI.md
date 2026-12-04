@@ -2457,3 +2457,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa ho fatto:** ho unito main nel ramo, tenendo le righe di tutte e due le parti. Ho copiato i file della ricerca sul codice nuovo del sito dal suo ramo, senza la sua storia. Ho accodato otto carte: dalla #297 alla #302 le domande della parte B, la #303 per il controllo finale della parte A, la #304 per la falla di privacy. Poi ho unito la PR ad-mycity#1204.
 - **Perché adesso:** dopo l'alleggerimento della coda fatto su main, c'era posto per le carte sotto i 200.000 caratteri.
 - **Cosa resta a Nicola:** le otto carte. La #304 ha una scadenza possibile: domenica 7 dicembre alle 12:50, se va avvisato il Garante.
+
+## 2026-12-04 21:45 — Le dodici voci europee: si parte dal contatore nel pannello del negozio (🟡, scelta di Nicola)
+- **Chi e quando:** Nicola, nella chat dell'AD, alle 21:20: «Noi possiamo inserire dentro mycity tutte e 12». Alle 21:45 ha scelto il primo pezzo fra quattro proposte.
+- **Cosa ho fatto:** ho confrontato le dodici voci col codice del sito. Cinque ci sono già, due sono a metà, una è pronta ma spenta, una manca, una è del negozio. Ho scritto il piano e costruito il contatore nel ramo del sito, con le prove.
+- **Perché così:** il documento del business mette «dodici funzioni in parallelo» fra le cose da non costruire mai. Il contatore non aggiunge niente da imparare e fa vedere al negoziante cosa gli porta un abbonamento.
+- **La regola del conto:** una voce conta solo se è vera nei dati del negozio. La vetrina su MyCity non vale come sito; sito e social contano solo se scritti in «I tuoi canali».
+- **Cosa resta a Nicola:** unire la richiesta del sito; poi scegliere il pezzo dopo (la lista dei clienti da scaricare è la proposta).
+
