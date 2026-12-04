@@ -38,7 +38,7 @@ Esempio: il 23 dicembre il reel «I 5 suoni del Natale in bottega» fa sentire d
 
 **Cosa cambia per te.** Niente è uscito: esce solo quello che approvi. Gemini (con la tua chiave) riconosce i 6 suoni del 23 su 6, prima 0 su 6. Le due voci ascoltate da sole: la nuova 8,5 su 10, la vecchia 5. Dentro il video Gemini dà 4 su 10 a tutte e due, quindi la voce va giudicata col tuo orecchio. Il ricollaudo indipendente di MyCity è in corso e il suo esito arriva in questa card.
 
-**Cosa devi fare tu.** Guardare i pezzi nella pagina privata e rispondere «ok 295», oppure dirmi la data dei pezzi da cambiare. Per il kefir del 17 e il pesto del 28 di Pane Quotidiano vale la card #287: serve il sì del titolare.
+**Cosa devi fare tu.** Guardare i pezzi nella pagina privata https://claude.ai/artifact/TqXymEzeHYBKx4jYjuvBH9 e rispondere «ok 295», oppure dirmi la data dei pezzi da cambiare. Per il kefir del 17 e il pesto del 28 di Pane Quotidiano vale la card #287: serve il sì del titolare.
 
 **Cosa non ho verificato.** Le voci non le ho ascoltate io: da qui non si sente l'audio, le ha giudicate Gemini. Tre clip non sono state fatte, per stare nel tetto di spesa: il parmigiano del 25 e due scene del 29. Lì c'è la foto con un leggero movimento. Le clip le ho guardate a fotogrammi fermi, quattro per clip: un volto che compare per meno di un secondo potrebbe sfuggire.
 

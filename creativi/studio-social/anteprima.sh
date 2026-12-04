@@ -14,7 +14,7 @@ for d in $(for m in ${MARCHI//,/ }; do echo output/$m/2026-*; done); do
   for p in "$d"/*/; do
     rel=${p#output/}; dst="$OUT/$rel"; mkdir -p "$dst"
     [ -f "$p/testi.md" ] && cp "$p/testi.md" "$dst/"
-    for f in reel.mp4 storia.mp4; do
+    for f in reel.mp4 reel-senza-musica.mp4 storia.mp4; do
       [ -f "$p/$f" ] && ffmpeg -nostdin -y -loglevel error -i "$p/$f" -vf scale=720:1280 -c:v libx264 -crf 28 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart "$dst/$f"
     done
     for f in copertina.jpg storia.jpg; do [ -f "$p/$f" ] && ffmpeg -nostdin -y -loglevel error -i "$p/$f" -vf scale=720:-2 -q:v 4 "$dst/$f"; done
