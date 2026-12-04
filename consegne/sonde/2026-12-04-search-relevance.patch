@@ -1,0 +1,57 @@
+diff --git a/migrations/999zp_la_ricerca_perdona_un_errore_di_battitura.sql b/migrations/999zp_la_ricerca_perdona_un_errore_di_battitura.sql
+new file mode 100644
+--- /dev/null
++++ b/migrations/999zp_la_ricerca_perdona_un_errore_di_battitura.sql
+@@ -0,0 +1,63 @@
++-- La ricerca perdona un errore di battitura anche nei nomi lunghi («focacia» -> «Focaccia barese con pomodorini»).
++-- Prima: `p.name % q` confronta la parola con TUTTO il nome; sopra poche parole la somiglianza scende sotto 0,3.
++-- Ora: si aggiunge `q <% p.name` (word_similarity, soglia 0,6): confronta la parola con la parola più simile del nome.
++-- Unica riga cambiata rispetto alla 709: le due condizioni `OR p.name % q_trim`. L'indice GIN trigram (027) serve anche `<%`.
++-- CREATE OR REPLACE conserva i permessi già dati (425).
++CREATE OR REPLACE FUNCTION public.search_products_smart(q text, lim integer DEFAULT 10)
++ RETURNS TABLE(id uuid, name text, price numeric, images jsonb, seller_id uuid, store_name text, rank real)
++ LANGUAGE plpgsql
++ STABLE
++ SET search_path TO 'public'
++AS $function$
++DECLARE
++    q_trim text := trim(q);
++BEGIN
++    IF q_trim = '' OR char_length(q_trim) < 1 THEN
++        RETURN;
++    END IF;
++
++    IF char_length(q_trim) < 3 THEN
++        RETURN QUERY
++            SELECT
++                p.id, p.name, p.price, p.images, p.seller_id, pr.store_name,
++                similarity(p.name, q_trim) AS rank
++            FROM public.products p
++            LEFT JOIN public.seller_public_profiles pr ON pr.id = p.seller_id
++            WHERE p.status = 'available'
++              AND public.negozio_in_vetrina(p.seller_id)
++              AND (p.name ILIKE q_trim || '%' OR p.name % q_trim)
++            ORDER BY rank DESC, p.name
++            LIMIT lim;
++    ELSE
++        RETURN QUERY
++            SELECT
++                p.id, p.name, p.price, p.images, p.seller_id, pr.store_name,
++                greatest(
++                  ts_rank(p.search_tsv, websearch_to_tsquery('italian', q_trim)),
++                  word_similarity(q_trim, p.name)::real * 0.5
++                ) AS rank
++            FROM public.products p
++            LEFT JOIN public.seller_public_profiles pr ON pr.id = p.seller_id
++            WHERE p.status = 'available'
++              AND public.negozio_in_vetrina(p.seller_id)
++              AND (
++                p.search_tsv @@ websearch_to_tsquery('italian', q_trim)
++                OR p.name % q_trim
++                OR (char_length(q_trim) >= 5 AND q_trim <% p.name)  -- solo parole da 5+ lettere: meno falsi positivi
++              )
++            ORDER BY rank DESC NULLS LAST, p.name
++            LIMIT lim;
++    END IF;
++END;
++$function$;
