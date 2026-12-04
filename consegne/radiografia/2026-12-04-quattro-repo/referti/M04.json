@@ -1,8 +1,8 @@
 {
   "sessione": "M04",
   "base": "9338889b13932d8c22af112187508d4704e4982b",
-  "aggiornato": "2026-12-04 14:45",
-  "finita": false,
+  "aggiornato": "2026-12-04 14:55",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -481,10 +481,10 @@
       "repo": "ad-mycity",
       "dimensione": "sicurezza delle API",
       "titolo": "Il report della sera, lanciato dal cron di Vercel, viene respinto dal cancello e non parte mai",
-      "severita": "grave",
+      "severita": "medio",
       "file": "pannello/vercel.json:7-9 · pannello/src/lib/serratura.ts:99-146 · pannello/src/lib/rotte-scriventi.ts:143-157 · pannello/src/app/api/report/route.ts:36-47",
       "descrizione": "La rotta del report è nell'elenco delle rotte che scrivono anche con una lettura, quindi la serratura la tratta come una scrittura; a differenza del battito non è fra le esentate. Il cron di Vercel manda una GET con «Authorization: Bearer CRON_SECRET», ma la serratura, per le chiamate di macchina, accetta solo il token del Pannello (PANNELLO_TOKEN, un'altra variabile): risponde 401 prima che la route confronti CRON_SECRET (route.ts:40-45). La difesa nella route c'è ma il cron non ci arriva mai.",
-      "impatto": "Ogni giorno alle 19:07 il cron chiama /api/report?genera=giornaliero e prende 401: il report giornaliero via Pannello non viene mai accodato, e nessuno lo vede perché il cron fallisce senza rumore. Succede a meno che PANNELLO_TOKEN valga lo stesso di CRON_SECRET, cosa che non ho potuto verificare.",
+      "impatto": "Ogni giorno alle 19:07 il cron chiama /api/report?genera=giornaliero e prende 401: il report giornaliero via Pannello non viene mai accodato, e nessuno lo vede perché il cron fallisce senza rumore. Succede a meno che PANNELLO_TOKEN valga lo stesso di CRON_SECRET, cosa che non ho potuto verificare. Riscontro del verificatore, coerente ma non una prova: l'ultimo report giornaliero nel vault è del 28/7/2026 21:15 (21 in tutto), e la serratura sul report è entrata in vigore il 29/7: da allora, più di quattro mesi, nessun report giornaliero.",
       "fix": "Mettere /api/report in ESENTI con una difesa che accetta Bearer CRON_SECRET (lo stesso schema di difesaBattito, fail-closed senza segreto), oppure far accettare alla serratura il Bearer CRON_SECRET per le rotte-cron. Aggiungere la voce al test c1-porta-aperta-per-default.",
       "causa_radice": "È nato dalla cura della serratura sulle letture che scrivono: quella cura ha esentato solo il battito, e nessuna prova ha simulato la chiamata vera del cron (GET senza intestazioni del browser, Bearer CRON_SECRET).",
       "prova": "cartella nuova prova-1a2i nello scratchpad con serratura.ts e rotte-scriventi.ts copiati; env -i node --experimental-strip-types p.mts: decidiAccesso({metodo:'GET', percorso:'/api/report', header:{authorization:'Bearer CRONSEG'}, tokenAtteso:'altro'}) e con tokenAtteso assente",
@@ -492,8 +492,8 @@
       "prova_eseguita": true,
       "esito_prova": "GET /api/report con Bearer CRON_SECRET → ammessa=false, sia con PANNELLO_TOKEN diverso sia con PANNELLO_TOKEN assente.",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "security nuovo: rilanciata la decisione della serratura, GET al report col Bearer del cron rifiutata con PANNELLO_TOKEN diverso o assente, passa solo se i due segreti sono uguali (nessun documento lo dice). Vero, ma pesa medio: automazione morta in silenzio, si aggira col pulsante del report nel Pannello, nessun dato o soldo in gioco",
       "gia_noto": null,
       "regressione_di": null,
       "perimetro_altrui": null,
@@ -505,12 +505,12 @@
       "riservato": true,
       "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "file": "(nel referto privato)",
-      "severita": "grave",
+      "severita": "bloccante",
       "dimensione": "sicurezza delle API",
       "repo": "ad-mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -1754,12 +1754,30 @@
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 5,
+    "agenti": 7,
     "permesso_regista": null,
-    "usd": null,
-    "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "usd": 9.91,
+    "usd_perche": "usage.cost_usd di get_session (comprende i sette aiutanti: letti dalla cache 24,7 milioni, la somma di sessione e aiutanti), letto prima del push finale; rileggo dopo il push e correggo se è salito",
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 55,
+      "input": 117,
+      "scritti_cache": 223831,
+      "letti_cache": 11942505,
+      "uscita": 43778,
+      "entrata_totale": 12166453
+    },
+    "token_subagenti": {
+      "agenti": 7,
+      "agenti_misurati": 7,
+      "turni": 185,
+      "input": 372,
+      "scritti_cache": 539925,
+      "letti_cache": 12577518,
+      "uscita": 139738,
+      "entrata_totale": 13117815
+    },
+    "nota": "5 cercatori frontend-dev (uno per lotto), 2 verificatori nuovi a gruppi (security: la falla e il report del cron; qa: svuota e numeri a zero) invece di uno per difetto, per stare nel tetto di 8. Medi e minori visti una volta. tsx non installato nella copia: le prove sono girate con node --experimental-strip-types e un hook per l'alias @/."
   }
 }
