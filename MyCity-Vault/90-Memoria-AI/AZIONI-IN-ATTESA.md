@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-04 12:59** — Automatico: **85 aperte · 151 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-04 21:19** — Automatico: **99 aperte · 153 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -45,40 +45,6 @@ Cosa cambia: la falla si chiude e la scadenza di legge non passa in silenzio.
 Se va bene: l'AD toglie il dato in un ramo e prepara col senior della privacy la valutazione per il Garante.
 
 Dettagli: i dettagli stanno solo nella chat dell'AD della radiografia (`session_015BmpnW4QoDwhmAxcHqAVrd`), mai nei file. Le sessioni figlie non sono archiviate per non perdere le loro chat.
-
----
-
-### ✅ #303 — Dai il via al controllo finale dei difetti del codice nuovo del sito · ⏳ accodata 2026-12-04 17:35 · fatta 2026-12-04 21:10
-
-**In parole semplici.** La ricerca dei difetti nel codice del sito cambiato dopo il 2-3/12 ha finito le sue due onde. Dodici sessioni hanno trovato 98 difetti nuovi: 3 gravi, 95 minori, nessuno che blocchi il lancio. Per esempio: se un prodotto arriva dalla chat con una sottocategoria scritta male, il pane perde l'esclusione dal diritto di recesso.
-
-**Cosa cambia per te.** La seconda onda è costata 95,15 $ invece dei 74,02 $ previsti, il 29% in più. Per questo la regista si è fermata e non ha lanciato da sola il controllo finale. Il conto di questa parte è circa 155 $ su 200 $ firmati.
-
-**Cosa devi fare tu.** Dire all'AD «ok 303» se il controllore finale può partire: costa circa 15-25 $, e porta il conto a circa 180 $. Con un no, i 98 difetti restano nella cartella e non entrano nel registro.
-
-**Cosa non ho verificato.** Il sito vero e il database vero: le sessioni guardano una copia del codice. I 98 difetti non li ha ancora riletti nessuno uno per uno: è proprio il lavoro del controllore finale.
-
-Cosa cambia: con il sì un controllore indipendente rilegge i difetti, decide le due coppie quasi uguali e guarda le quattro falle di sicurezza; poi i difetti entrano nel registro.
-Se va bene: l'AD apre la regista nuova, che riparte dal foglio di passaggio e lancia il controllore finale.
-
-Dettagli: preparata sul ramo del sito alle 13:35. Quaderno `consegne/radiografia/2026-12-04-funzione/REGIA.md`, passaggio `PASSAGGIO-2.md` nella stessa cartella, ramo `claude/busy-cray-zr9sr5-sito`.
-
----
-
-### ✅ #302 — Dai il sì per scrivere i difetti nuovi nei due registri · ⏳ preparata 2026-12-04 16:25, accodata 2026-12-04 17:35 · @ad · fatta 2026-12-04 21:10
-
-**In parole semplici.** La radiografia delle quattro repo ha trovato 506 difetti. Sono 244 nella macchina, 179 nel codice del sito, 59 in N8N e 24 nel sito di SDG. Niente è ancora scritto nei registri: c'è solo il prospetto di cosa entrerebbe.
-
-**Cosa cambia per te.** Col tuo sì, il cantiere della macchina prende 244 voci nuove, chiude 36 voci non più vere e ne riapre 9 tornate vere. Il registro del sito prende 179 voci nuove. Sedici voci aperte del cantiere sono falle e diventano riservate.
-
-**Cosa devi fare tu.** Scrivere all'AD «ok 302», oppure dire quali parti no. Il registro del sito si scrive solo dopo il controllo finale della parte del sito.
-
-**Cosa non ho verificato.** 71 voci nuove del sito toccano lo stesso file di una voce già aperta: prima di scrivere vanno confrontate a una a una, per non fare doppioni.
-
-Cosa cambia: i difetti trovati oggi diventano lavoro da riparare, con un numero ciascuno.
-Se va bene: l'AD scrive i registri con le regole del cantiere, poi lancia il controllo d'integrità e il riassunto del registro del sito una volta sola.
-
-Dettagli: `consegne/radiografia/2026-12-04-quattro-repo/registri-a-vuoto.json`, resoconto `consegne/audit/2026-12-04-radiografia-quattro-repo.md` §7. Le voci nuove partono da AR-1198. La bloccante riservata di M04 è una riapertura.
 
 ---
 
@@ -2336,6 +2302,8 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Cosa cambia:** ogni lunedì 6 esperti lavorano e ti lasciano bozze pronte da firmare. In circa 4 mesi passano tutti e 128.
 - **Se va bene:** rispondi «sì al turno del lunedì», oppure un altro giorno, oppure «3 esperti invece di 6». Creo l'attività e il primo lunedì guardo cosa consegnano.
 
+---
+
 ## Scegli se il lavoro che esce verso il mondo lo fa sempre l'esperto del mestiere (aggiunta 2026-12-04 13:15)
 - **Reparto:** l'AD.
 - **Colore:** 🟡. È una regola nuova per me, e vale solo se la firmi.
@@ -2343,6 +2311,8 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Contenuto:** una riga in `cervello/MANUALE-AD.md`: «post, email, grafiche, testi per i clienti e codice che va sul sito li fa l'esperto del mestiere, anche se piccoli; risposte, letture ed elenchi li fa l'AD». All'inizio è una regola solo scritta: nessun programma la controlla.
 - **Cosa cambia:** ogni cosa che esce porta le regole dell'esperto, cioè colori, consensi e nessun numero inventato. Costa di più: ogni chiamata legge il mansionario e il quaderno dell'esperto, da 35 a 100 mila token.
 - **Se va bene:** rispondi «sì alla regola» e la scrivo nel manuale con una richiesta di unione.
+
+---
 
 ## Scegli i volantini e il borsone da stampare, poi portali in copisteria (aggiunta 2026-12-04 01:10)
 - **Reparto:** @designer, con @marketing, @direttore-creativo e @qa-designer.
@@ -2446,5 +2416,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 151.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 153.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
