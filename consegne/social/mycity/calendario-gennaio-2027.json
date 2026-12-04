@@ -1293,7 +1293,7 @@
    "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri",
-   "se Pane Quotidiano non dice sì: accese 0 in vetrine.json, la scena 3 mostra la via con 0 vetrine accese e la voce dice «… Ogni vetrina accesa sarà un'attività entrata»: si rifà la voce intera del reel, con lo stesso strumento usato per il resto (mai solo le frasi cambiate)",
+   "se il negozio della prima vetrina non dice sì: accese 0 in vetrine.json, la scena 3 mostra la via con 0 vetrine accese e la voce dice «… Ogni vetrina accesa sarà un'attività entrata»: si rifà la voce del reel con lo stesso strumento usato per il resto: se il reel è stato fatto con un altro strumento, la voce si rifà intera",
    "pubblicità: è il pezzo da sponsorizzare ai titolari di Piacenza (piano dei 100 €)"
   ],
   "stato": "da_approvare",

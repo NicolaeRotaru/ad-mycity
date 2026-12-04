@@ -99,7 +99,7 @@ Dettagli: le foto sono nei campi `foto_ai` dei calendari, le clip in `video_ai`.
 **Cosa cambia per te.** Per un negoziante vedere un collega già dentro conta più di qualunque frase. La prima vetrina accesa è la prova che MyCity c'è davvero.
 
 **Cosa devi fare tu.** Mandargli il messaggio già scritto entro mercoledì 9 dicembre. Lo trovi nel documento della campagna, sezione «I messaggi pronti». Poi dimmi cosa ha risposto.
-Se non risponde entro mercoledì 9 alle 20:00, propongo che il silenzio valga come no: la storia del 10 dicembre esce senza il suo nome, e se poi dice sì la rimonto. Se preferisci un'altra regola, dimmelo.
+Se non risponde entro mercoledì 9 alle 20:00, propongo che il silenzio valga come no: la storia del 10 dicembre esce senza il suo nome, rifaccio le voci dei reel del 7 e del 28 gennaio, e se poi dice sì rimonto tutto. Se preferisci un'altra regola, dimmelo.
 
 **Cosa non ho verificato.** Che Pane Quotidiano voglia anche ripubblicare la storia: il messaggio glielo chiede, ma è facoltativo.
 

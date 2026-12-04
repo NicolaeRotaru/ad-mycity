@@ -302,7 +302,7 @@ reel('07', '13:00', 'Stanotte hanno spento le luci di Natale: la tua vetrina pu�
     f'{COSTI} La pagina e le consegne le facciamo noi, fino a 5 km: la consegna la paga il cliente, da 3 €. I clienti restano tuoi.\n\n{INVITO}',
     'Stanotte hanno spento le luci di Natale a Piacenza. La tua vetrina può restare accesa su MyCity. Entrare non costa niente. Scrivi ENTRO. #piacenza #negozipiacenza',
     [LUCI, F_GRATIS, F_DIECI, F_PAGINA, F_CONSEGNA, F_CLIENTI, CONSENSO_PQ, CONTA,
-     'se Pane Quotidiano non dice sì: accese 0 in vetrine.json, la scena 3 mostra la via con 0 vetrine accese e la voce dice «… Ogni vetrina accesa sarà un\'attività entrata»: si rifà la voce intera del reel, con lo stesso strumento usato per il resto (mai solo le frasi cambiate)',
+     'se il negozio della prima vetrina non dice sì: accese 0 in vetrine.json, la scena 3 mostra la via con 0 vetrine accese e la voce dice «… Ogni vetrina accesa sarà un\'attività entrata»: si rifà la voce del reel con lo stesso strumento usato per il resto: se il reel è stato fatto con un altro strumento, la voce si rifà intera',
      'pubblicità: è il pezzo da sponsorizzare ai titolari di Piacenza (piano dei 100 €)'],
     'caldo', 78, perche='È il rilancio che il titolare aspettava dal 7 dicembre: le luci sono spente davvero, e in 26 secondi trova costo, lavoro e clienti. Lo manda al collega di via.',
     commento='Hai un negozio a Piacenza? Scrivici ENTRO in privato.',

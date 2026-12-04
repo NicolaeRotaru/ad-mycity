@@ -15,6 +15,17 @@ cd "$QUI/../../../../creativi/studio-social"
 : "${NODE_USE_ENV_PROXY:=1}"; export NODE_USE_ENV_PROXY
 P="${PARALLELI:-3}"
 MC=../../consegne/social/mycity
+# l'inizio del rimontaggio, all'istante (bash confronta anche i decimi di secondo): un pezzo è montato davvero solo se il suo testi.md, l'ultimo file che scrive
+# rendi.mjs, è più nuovo di questo segno (quarto ricontrollo, U1: rendi.mjs crea la cartella prima e, se un pezzo fallisce,
+# stampa «✗» ed esce lo stesso con 0)
+INIZIO="$(mktemp)"
+freschi() {  # freschi <cartella di uscita> <righe «x id giorno»>: esce con 1 se un pezzo non è stato montato adesso
+  local out="$1" manca="" cal id giorno
+  while read -r cal id giorno; do
+    if [ -n "$id" ] && [ ! "$out/mycity/$giorno/$id/testi.md" -nt "$INIZIO" ]; then manca="$manca $id"; fi
+  done <<< "$2"
+  if [ -n "$manca" ]; then echo "ERRORE: non montati adesso:$manca"; exit 1; fi
+}
 CONF=$(python3 -c "import json,sys; print('1' if json.load(open(sys.argv[1])).get('confermato') is True else '0')" "$QUI/vetrine.json")
 # i pezzi che cambiano con le vetrine: una riga «calendario id giorno» per ognuno. Li segna il generatore con la nota
 # «DIPENDE DALLE VETRINE» in testa a da_confermare (terzo ricontrollo, T1: il campo via da solo non basta).
@@ -39,6 +50,17 @@ for cal in cals + ris:
             righe.append(v['id'])
 if conf and male:
     sys.exit('i calendari non dicono le vetrine di vetrine.json (' + ', '.join(sorted(set(male))) + '): rilancia i due generatori')
+# le voci devono dire i testi del calendario (quarto ricontrollo, U2): se no il reel uscirebbe con la voce vecchia
+vecchie = []
+for cal in cals + ris:
+    for v in json.load(open(cal)):
+        testi = [x.get('voce') for x in v.get('scene', [])]
+        if any(testi):
+            f = os.path.join('voci', v['id'], 'durate.json')
+            if not os.path.exists(f) or json.load(open(f)).get('testi') != testi:
+                vecchie.append(v['id'])
+if vecchie:
+    sys.exit('le voci non dicono i testi del calendario (' + ', '.join(vecchie) + '): rifai intere quelle voci, con lo stesso strumento del resto del reel')
 if modo == '--solo-via' and os.path.isdir('output/in-attesa-vetrine/mycity'):
     for g in sorted(os.listdir('output/in-attesa-vetrine/mycity')):
         for i in sorted(os.listdir('output/in-attesa-vetrine/mycity/' + g)):
@@ -53,17 +75,15 @@ if [ "${1:-}" = "--solo-via" ]; then
   while read -r cal id giorno; do
     [ -n "$id" ] && node rendi.mjs --calendario "$cal" --id "$id"
   done <<< "$DIP"
-  MANCA=""
-  while read -r cal id giorno; do
-    if [ -n "$id" ] && [ ! -d "output/mycity/$giorno/$id" ]; then MANCA="$MANCA $id"; fi
-  done <<< "$DIP"
-  if [ -n "$MANCA" ]; then echo "ERRORE: non montati:$MANCA"; exit 1; fi
+  freschi output "$DIP"
   echo "pezzi della via rimontati: $(grep -c . <<< "$DIP")"
 else
   node rendi.mjs --calendario $MC/calendario-campagna-dicembre-2026.json --da 2026-12-07 --a 2027-01-01 --paralleli "$P"
   for m in mycity sdg; do
     node rendi.mjs --calendario ../../consegne/social/$m/calendario-gennaio-2027.json --da 2027-01-02 --a 2027-01-31 --paralleli "$P"
   done
+  # ogni pezzo della campagna di MyCity dev'essere montato adesso (SDG lo rifà un'altra sessione)
+  freschi output "$(python3 -c "import json,sys; [print('x', v['id'], v['giorno']) for c in sys.argv[1:] for v in json.load(open(c))]" $MC/calendario-campagna-dicembre-2026.json $MC/calendario-gennaio-2027.json)"
   if [ "$CONF" != 1 ]; then
     # non si cancella niente: i pezzi coi nomi delle vetrine si spostano da parte, e un montaggio vecchio prende la data nel nome
     while read -r cal id giorno; do
@@ -86,7 +106,8 @@ SCAMBIATI=""
 rimetti() { for id in $SCAMBIATI; do rm -rf "voci/$id"; [ -d "$TMP/$id" ] && mv "$TMP/$id" "voci/$id"; done; SCAMBIATI=""; }
 trap rimetti EXIT
 for RIS in ../../consegne/social/mycity/dicembre-via-se-cresce.json ../../consegne/social/mycity/gennaio-riserve.json; do
-  IDS=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); d=d if isinstance(d,list) else d.get('voci',[]); print(' '.join(v['id'] for v in d))" "$RIS")
+  RIGHE=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); d=d if isinstance(d,list) else d.get('voci',[]); print(chr(10).join('x '+v['id']+' '+v['giorno'] for v in d))" "$RIS")
+  IDS=$(awk '{print $2}' <<< "$RIGHE" | tr '\n' ' ' | sed 's/ *$//')
   if [ -z "$IDS" ]; then echo "nessuna riserva in $RIS"; continue; fi
   for id in $IDS; do
     if [ -d "voci-riserve/$id" ]; then
@@ -96,5 +117,6 @@ for RIS in ../../consegne/social/mycity/dicembre-via-se-cresce.json ../../conseg
   done
   node rendi.mjs --calendario "$RIS" --da 2026-12-07 --a 2027-01-31 --out output/riserve
   rimetti
+  freschi output/riserve "$RIGHE"
 done
 echo "FINE: i file sono in creativi/studio-social/output/ (riserve in output/riserve/)"
