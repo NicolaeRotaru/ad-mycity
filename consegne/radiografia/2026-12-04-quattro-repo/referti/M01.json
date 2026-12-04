@@ -1,7 +1,7 @@
 {
   "sessione": "M01",
   "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
-  "aggiornato": "2026-12-04 12:20",
+  "aggiornato": "2026-12-04 12:26",
   "finita": false,
   "lotti": [
     {
@@ -41,21 +41,151 @@
     },
     {
       "id": "L08",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     }
   ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
+    "file_letti_interi": [
+      "cervello/test/hook-ts.mjs"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "pannello/src/app/api/memoria/auto-coscienza/route.ts",
+        "righe": "165-263"
+      },
+      {
+        "file": "pannello/src/components/AutoCoscienza.tsx",
+        "righe": "633-668"
+      },
+      {
+        "file": "pannello/src/lib/salute-organi.ts",
+        "righe": "40-100"
+      },
+      {
+        "file": "pannello/src/app/api/memoria/salute-organi/route.ts",
+        "righe": "20-45"
+      },
+      {
+        "file": "cervello/scadenzario-check.mjs",
+        "righe": "40-75"
+      },
+      {
+        "file": "cervello/sentinella-dati.mjs",
+        "righe": "138-153, 258-275"
+      },
+      {
+        "file": "cervello/worker.sh",
+        "righe": "1576-1596, 1996-2003"
+      },
+      {
+        "file": "cervello/lib-cadenza.sh",
+        "righe": "1-20, 81-150"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "cervello/tasso-chiusura.mjs",
+        "comando": "node cervello/tasso-chiusura.mjs --sola-lettura",
+        "esito": "exit 0, ottobre 0,09, novembre 0,18"
+      },
+      {
+        "file": "cervello/scadenzario-check.mjs",
+        "comando": "node cervello/scadenzario-check.mjs (anche con una coda finta scaduta ieri)",
+        "esito": "exit 0 tutte e due le volte: la card scaduta non la vede"
+      },
+      {
+        "file": "cervello/freschezza-checklist.mjs",
+        "comando": "node cervello/freschezza-checklist.mjs",
+        "esito": "exit 1, stantia da 18 giorni"
+      }
+    ],
     "non_guardato": []
   },
   "difetti": [],
   "semplificazioni": [],
   "scartati": [],
   "regressioni": [],
-  "ricontrolli": [],
+  "ricontrolli": [
+    {
+      "id": "AR-989",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node --experimental-strip-types --import ./cervello/test/hook-ts.mjs <scratchpad>/prova989.mjs (esegue calcolaLive e saluteValore veri della rotta auto-coscienza sul sensori-cecita.json del commit base)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: Stripe «ok» con ultimo_ok 2026-09-01 11:55 dà Pagamenti verde; «Sensori ciechi: nessuno» verde con 2 ciechi nel registro (sito_uptime, mcp_stripe)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "pannello/src/app/api/memoria/auto-coscienza/route.ts:174-205 e :233-235 invariati dal 14/8; AutoCoscienza.tsx:650 «?? 0». Oggi i ciechi sono 2 e non 3: stesso difetto. Registro sensori fermo al 2026-11-16 01:35.",
+      "falla": false
+    },
+    {
+      "id": "AR-990",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node --experimental-strip-types --import ./cervello/test/hook-ts.mjs <scratchpad>/prova990.mjs (riassumiOrgani e contaOrgani della rotta salute-organi sul salute.json del commit base)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: la rotta somma 51 organi (23 della casa cloud + 28 della casa VPS del 2026-09-01), 30 verdi, 88%; 22 id doppi",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Numeri diversi dalla scheda, stessa forma. pannello/src/lib/salute-organi.ts:52-60 e salute-organi/route.ts:30-36 invariati dal 3/8: la casa VPS vecchia di 87 giorni vota ancora come quella di oggi.",
+      "falla": false
+    },
+    {
+      "id": "AR-993",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node cervello/tasso-chiusura.mjs --sola-lettura · le righe «✅ risolto» di node cervello/auto-fix.mjs verifica",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "tasso: ottobre 76 aperte → 7 chiuse, novembre 164 → 29; oggi 6 voci verdi ancora aperte, 4 gravi (AR-1163, AR-1171, AR-1172, AR-1180)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Le chiusure verdi ora le smaltisce il cloud (.claude/skills/riparazione/SKILL.md:563 dice chi lancia --applica dopo l'unione). Resta: AR-1180 verde e aperta dal 15/11, nessun allarme «verde da più di 7 giorni» in salute.mjs.",
+      "falla": false
+    },
+    {
+      "id": "AR-995",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "SCADENZARIO_FILE_VIVI=<coda finta con una card «entro: 2026-12-03 18:00» senza esito> node cervello/scadenzario-check.mjs · node cervello/freschezza-checklist.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "scadenzario: «niente di imminente», exit 0 sulla card scaduta ieri; checklist: exit 1, stantia da 18 giorni",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "L'esito di Nicola è arrivato (DECISIONI.md:1947, 29/11 13:37) ma CHECKLIST-NICOLA.md:39 e :111 lo mostrano ancora da fare, e il Pannello legge quella (todo/route.ts:63). Le card non hanno un campo entro/esito che lo scadenzario guardi.",
+      "falla": false
+    },
+    {
+      "id": "AR-997",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/prova997.mjs (estrae negoziAttesaConcordataIds da cervello/sentinella-dati.mjs e la esegue su un registro finto con scade_il = ieri)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: Pane Quotidiano resta escluso e negozi_fermi vale 0 (atteso 1) con l'attesa scaduta ieri",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Oggi l'esclusione è giusta (regola firmata, scade_il 2027-01-01, Nicola 29/11), ma nessun codice legge scade_il (grep sul repo: 0 file): dal 2/1/2027 l'allarme sul negozio tace per sempre. sentinella-dati.mjs:146-151 e :266-270.",
+      "falla": false
+    },
+    {
+      "id": "AR-998",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "bash <scratchpad>/prova998.sh (la riga 126 di cervello/giro.sh copiata in un repo finto, col lucchetto tenuto da un'altra shell)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: stampa «ne sta già girando una da 14 minuti … esco senza fare nulla» ed esce 0; worker.sh:1592 trasforma lo 0 in «fatto» e :2001 timbra lavoro_riuscito",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Anche pannello/src/app/api/riprova/route.ts:43 e :62 scrivono «fatto»; ritmo.sh:54/84 e monitora.sh:28/36 uguali. Nessuno stato «saltato», nessun test. Non visti lo storico nel database (vietato) né il worker vivo.",
+      "falla": false
+    }
+  ],
   "numeri": [
     {
       "cosa": "voci del cantiere non chiuse, tutte le gravità",
