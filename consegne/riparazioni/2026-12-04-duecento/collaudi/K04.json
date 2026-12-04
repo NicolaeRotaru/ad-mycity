@@ -5,7 +5,7 @@
     "R09",
     "R05"
   ],
-  "aggiornato": "2026-12-05 00:45",
+  "aggiornato": "2026-12-05 00:55",
   "finita": false,
   "voci": [
     {
@@ -78,24 +78,32 @@
     {
       "id": "R09-002",
       "chiave": "api-backend|sotto una radice con l'obbligo diversa da alimentari il modulo non vede l'obbligo: niente allergeni/ingredienti, la 363 rifiuta",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "git -C ../wt-R09-002 checkout --detach 75d6a1b788702cd781a468e2d9b8ce4763f668d8 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09-002 --base 75d6a1b788702cd781a468e2d9b8ce4763f668d8^ --file 'app/seller/products/new/page.tsx,app/seller/products/[id]/edit/page.tsx,lib/products/salvataggio-tracciato.ts' --prove tests/unit/riparazione-r09-obbligo-alimentare-dalla-radice.test.ts --json"
       },
-      "nota": "in corso: giudizio dei revisori"
+      "nota": "Un revisore qa, due lenti. Per il venditore la correzione funziona: con select('*') le due pagine passano richiede_dichiarazioni_alimentari al modulo; sotto Gastronomia/Sughi compaiono Allergeni e Ingredienti, la creazione si ferma in ProductForm.tsx:1011-1023 e la porta salvataggio-tracciato.ts:421 si ferma prima del database. Restano aperti, dichiarati: app/admin/products/new/page.tsx:47 e app/admin/products/[id]/edit/page.tsx:80 con select('id, name, slug, parent_id'), e la cache condivisa queryKeys.categories.form (prova temporanea: lettura ristretta dell'admin, poi «Nuovo prodotto» entro 30 secondi → il modulo riceve [] campi per Sughi, il difetto torna). Restano aperte e NON dichiarate le rotte dell'assistente che controllano con le categorie senza la colonna: app/api/ai/catalog-apply/route.ts:69, app/api/ai/catalog-apply-bulk/route.ts:141, app/api/ai/catalog-batch/apply/route.ts:142 (un ragù sotto Gastronomia dà mancanti [] invece di [Allergeni, Ingredienti]; poi scrivono direttamente, catalog-apply:165, e la 363 rifiuta). Il caricamento da file non ha il buco (righe sempre in bozza). nata_rotta regge: tsc --noEmit 0; '*' porta solo colonne pubbliche (icon, created_at, sort_order, featured, image_url); senza la colonna vale lo slug come prima; la cache condivisa non peggiora niente rispetto alla base; 39 file su 39 verdi, 218 prove su 218.",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ]
     },
     {
       "id": "R09-006",
       "chiave": "qa-flussi|il pulsante tondo «tu» dell'amministratore copre la parte destra di «vai alla cassa» e «aggiungi al carrello»",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "regge",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "git -C ../wt-R09-006 checkout --detach 954643ffb9ec5152131ee1836645e4ebc0812b6b && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09-006 --base 954643ffb9ec5152131ee1836645e4ebc0812b6b^ --file components/MobileTabBar.tsx --prove tests/unit/riparazione-r09-pulsante-tu-sopra-la-cassa.test.ts --json"
       },
-      "nota": "in corso: giudizio dei revisori"
+      "nota": "Un revisore qa, due lenti. chiude_tutta: il bottom del cerchio «Tu» è il massimo fra due conti, e il secondo vale già il tetto della barra (safe-area + barra a schede + cookie + barra d'acquisto) più installa e 24 px: sta sopra la barra a qualunque larghezza, purché le barre dichiarino la loro altezza, e «Vai alla cassa» (app/cart/page.tsx:423) e «Aggiungi al carrello» (StickyAddToCart.tsx:115) la dichiarano; su /checkout la barra non c'è (MobileTabBar.tsx:76); da 768 px il cerchio sparisce; vale per amministratore e venditore. nata_rotta: senza barre il cerchio resta a 96 px (admin) e 176 (venditore); nessun'altra barra fissa delle pagine pubbliche resta fuori dal conto; 11 file su 11 verdi, 60 prove su 60. Nota minore: MobileTabBar.tsx:22-26 e :242 riservano al venditore il posto della cuffietta dell'assistenza, che non è più montata dal 30/11 (tests/unit/il-pulsante-tondo-dell-assistenza-non-c-e-piu.test.ts): commento falso e cerchio del venditore 80 px più su del necessario, ma alla stessa altezza della base (176), quindi non rompe niente; il secondo caso della prova nuova controlla una cuffietta che non c'è. Non verificato: cerchio con cookie e «Installa» insieme a telefono in orizzontale (jsdom non impagina).",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ]
     },
     {
       "id": "R05-002",
