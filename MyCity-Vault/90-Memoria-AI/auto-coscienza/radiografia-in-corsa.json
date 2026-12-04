@@ -1,60 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-04 22:54",
+  "aggiornato": "2026-12-04 23:47",
   "scansioni": [
-    {
-      "quando": "2026-09-06 21:44",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Chi fa un reso dall'iPhone non riesce ad allegare la foto del prodotto rotto"
-      ],
-      "nota": "",
-      "file": {
-        "app/cart/page.tsx": "8fc09398dc97",
-        "app/checkout/page.tsx": "5393f3ab0591",
-        "app/orders/[id]/loading.tsx": "98f442142032",
-        "app/orders/[id]/page.tsx": "3a221bb51f99",
-        "app/orders/[id]/return/page.tsx": "281f89509bf9",
-        "app/orders/page.tsx": "4a8256996abd"
-      }
-    },
-    {
-      "quando": "2026-09-06 21:44",
-      "casa": "marketplace",
-      "dimensione": "ai-endpoints",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/ai/catalog-create-bulk/route.ts": "047e86f22dc9",
-        "app/api/ai/catalog-create/route.ts": "500265f00dff",
-        "app/api/ai/diagnose/route.ts": "806499276a2c",
-        "app/api/vision/extract-product/route.ts": "6b46aed45800",
-        "app/api/vision/extract-products/route.ts": "5d25f3d5af68"
-      }
-    },
-    {
-      "quando": "2026-09-06 21:44",
-      "casa": "marketplace",
-      "dimensione": "privacy-legale",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/privacy/page.tsx": "627d636d28c1"
-      }
-    },
     {
       "quando": "2026-09-06 21:44",
       "casa": "marketplace",
@@ -7975,6 +7922,65 @@
       "nota": "",
       "file": {
         "cervello/allocazione-check.mjs": "940285ffa976"
+      }
+    },
+    {
+      "quando": "2026-12-04 23:46",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/ai-video.md": "bf94e3ad2a53",
+        ".claude/agents/montatore-video.md": "5e8afd959c30",
+        ".claude/agents/regista-virale.md": "90eb62408601",
+        ".claude/agents/tecnico-video-ai.md": "afd5eb493fe5"
+      }
+    },
+    {
+      "quando": "2026-12-04 23:46",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "e6267794d785",
+        "cervello/censimento-macchina.mjs": "55901dfa8f0a",
+        "cervello/chiusura-loop.mjs": "b82fb272471a",
+        "cervello/mappa-azienda.mjs": "5621c1d8b3a8",
+        "cervello/porta-senior.mjs": "0d83891405da",
+        "cervello/prompt-senior.mjs": "e35393a90a6e",
+        "cervello/quadro.mjs": "fec40232a3c0",
+        "cervello/salute.mjs": "7ff4be02b5f2",
+        "cervello/utilizzo-senior.mjs": "0dd8e5a21e03"
+      }
+    },
+    {
+      "quando": "2026-12-04 23:47",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1427"
+      ],
+      "nota": "",
+      "file": {
+        ".claude/skills/salute/SKILL.md": "b15f4bbf5c94",
+        ".claude/skills/senior/SKILL.md": "af09f1dd0bdf",
+        ".claude/skills/video-virali/SKILL.md": "3214f7ba6ece",
+        ".claude/workflows/auto-radiografia.js": "5dfd1d4b5c8a",
+        ".claude/workflows/radiografia-totale.js": "e02023aafe33"
       }
     }
   ]
