@@ -5,7 +5,7 @@
     "R09",
     "R05"
   ],
-  "aggiornato": "2026-12-05 01:15",
+  "aggiornato": "2026-12-05 01:25",
   "finita": false,
   "voci": [
     {
@@ -123,24 +123,32 @@
     {
       "id": "R05-003",
       "chiave": "api-backend|con un ordinamento diverso dalla pertinenza, un errore di battitura nella ricerca dà zero risultati",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "git -C ../wt-R05-003 checkout --detach 55b32a0ccf32c598cd858b1c96e41c347773e97c && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R05-003 --base 55b32a0ccf32c598cd858b1c96e41c347773e97c^ --file lib/queries/griglia-prodotti.ts --prove tests/unit/riparazione-r05-ricerca-con-altro-ordine.test.ts --json"
       },
-      "nota": "in corso: giudizio dei revisori"
+      "nota": "Un revisore qa, due lenti. chiude_tutta parziale: ordinando per prezzo, per novità o col voto minimo «focacia» trova le focacce solo se il nome è corto; il collo di bottiglia resta migrations/709:250 (p.name % q_trim), misurato su Postgres 16 locale: «Focaccia» 0,70 e «Focaccia genovese» 0,37 trovati, «Focaccia barese con pomodorini e olive» 0,175, «mozarella»/«Mozzarella di bufala campana DOP» 0,28, «parmigiamo»/«Parmigiano Reggiano 24 mesi» 0,30 non trovati (dichiarato). Il tetto dei 100 simili di tutto il sito filtrati dopo (lib/queries/griglia-prodotti.ts:523) riprodotto: con 129 simili di un altro negozio prima nell'ordine, nella vetrina del negozio A per prezzo il risultato è vuoto (per pertinenza, con tetto 200, trova «Focaccia»); lo stesso vuoto col voto minimo, caso NON dichiarato. Prezzo massimo giusto; paginazione coerente (40, 40, 20, 100 id unici) ma al massimo 100 simili (ne esistevano 130); il numero sopra la ricerca è quello delle schede a schermo, coerente. nata_rotta regge: se un nome contiene la parola la funzione non si chiama (0 chiamate); se search_products_smart va in errore il risultato è 0 come prima; il filtro sui recensiti agisce solo dove prima il risultato era zero. Costo: una lettura in più (limit 1) a ogni pagina di ogni ricerca non per pertinenza (griglia-prodotti.ts:521), e la funzione si richiama a ogni pagina. Prova nuova e file che leggono griglia-prodotti: 41 su 41, 195 prove su 195.",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ]
     },
     {
       "id": "R05-011",
       "chiave": "architettura|gli strumenti degli sviluppatori portano altre 19 falle note, 10 alte, ma nessuna arriva al sito",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 2,
         "comando": "nessuno: la voce cambia solo package-lock.json (commit 312242cb, terser 5.51.2 → 5.51.4) e il referto non ha un file di prova da rimettere; controllo a mano con npm audit prima e dopo (vedi nota)"
       },
-      "nota": "in corso: giudizio dei revisori"
+      "nota": "Un revisore qa, due lenti. Nessuna prova da rimettere (cambia solo il lock); controllo a mano col registro npm raggiungibile. Il lock cambia solo terser 5.51.2 → 5.51.4 (3 righe), stesse dipendenze, integrity uguale a quella del registro. npm audit: tutto 22 (5 basse, 10 medie, 6 alte, 1 critica) → 21 (una media in meno, terser GHSA-6jpm-p5cq-9q44); --omit=dev 13 → 13. chiude_tutta parziale: restano 8 falle solo negli strumenti, 3 alte (Storybook, webpack-dev-middleware) e 5 basse (elliptic), dichiarate. nata_rotta regge: terser lo usano solo strumenti (html-minifier-terser, minimizer-webpack-plugin, terser-webpack-plugin, vite), Next usa la sua copia interna; npm ci --legacy-peer-deps come ci.yml:72 sul lock nuovo in una cartella a parte: uscita 0, 1245 pacchetti, minificazione con source map e plugin funzionano. npm ci senza --legacy-peer-deps si ferma con «edgesOut» su npm 10.9.9, identico sul lock della base: preesistente.",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ]
     },
     {
       "id": "R05-013",
