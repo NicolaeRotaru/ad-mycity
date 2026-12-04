@@ -1,7 +1,7 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:31",
+  "aggiornato": "2026-12-04 14:32",
   "finita": false,
   "lotti": [
     {
@@ -16,8 +16,8 @@
     },
     {
       "id": "L03",
-      "esito": "in_corso",
-      "perche": null
+      "esito": "fatto",
+      "perche": "le migrazioni 001-071 e i documenti dall aiutante di L03, i 21 mockup dall aiutante di L01"
     },
     {
       "id": "L04",
@@ -84,6 +84,11 @@
       "playwright.config.ts",
       "vitest.config.ts",
       ".npmrc",
+      "i18n.ts",
+      "instrumentation.ts",
+      "instrumentation-client.ts",
+      "messages/it.json (via script, tutte le 135 chiavi)",
+      "messages/en.json (via script, tutte le 135 chiavi)",
       "migrations/360_l_amministratore_chiude_la_consegna.sql (codice, senza commenti)",
       "migrations/184_il_reclamo_chiuso_libera_il_bonifico.sql (codice, senza commenti)",
       "scripts/applica-migrazioni-mancanti.sh",
@@ -186,6 +191,46 @@
       {
         "file": "docs/mockup (149 file)",
         "righe": "elenco, manifesto, misura delle citazioni e dei token; contenuto dei kit non letto"
+      },
+      {
+        "file": "docs/runbook.md",
+        "righe": "1-34, 64-96, 460-468 (+ indice dei titoli)"
+      },
+      {
+        "file": "docs/security-audit.md",
+        "righe": "1-130, 257-293 (+ indice dei titoli)"
+      },
+      {
+        "file": "docs/unit-economics.md",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/database.types.ts",
+        "righe": "1-30, 3672-3690, 3800-3812 (+ confronto completo a programma con il catalogo: 1.034 colonne)"
+      },
+      {
+        "file": "migrations/001…071",
+        "righe": "tutte analizzate a programma per istruzione (65 funzioni, 165 regole, 172 DROP); lette a occhio: 012:37-85, 027:288-318, 029:11-50, 034:10-26, 051:1-20"
+      },
+      {
+        "file": "scripts/check-migration-drift.mjs",
+        "righe": "1-80, 277-360, 472-490"
+      },
+      {
+        "file": "scripts/applica-migrazioni-mancanti.sh",
+        "righe": "1-60, 130-300"
+      },
+      {
+        "file": "scripts/gen-db-types.mjs",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/db-rows.ts",
+        "righe": "1-40"
+      },
+      {
+        "file": "docs/migrazioni-baseline-produzione.md",
+        "righe": "10-40, 193-200"
       },
       {
         "file": "migrations/163_la_consegna_in_contanti_si_chiude_dopo_l_incasso.sql",
@@ -446,6 +491,66 @@
       },
       {
         "file": "tests/sql/harness/apply.sh",
+        "comando": "SALTA_MIGRAZIONI=<072…> bash tests/sql/harness/apply.sh mycity_q04_l03",
+        "esito": "applicate 71 · fallite 0 (23,8 s sotto carico 15; 8,9 s a carico basso)"
+      },
+      {
+        "file": "migrations/001…071 + 072…999zo",
+        "comando": "bash prog/l03/ricostruisci-da-baseline.sh (base = pg_dump dopo 071, poi le 226 restanti)",
+        "esito": "226 ok 0 ko; pg_dump -s identico alle 297 salvo 1 differenza di parentesi; conteggi delle 13 tabelle con dati identici"
+      },
+      {
+        "file": "migrations/001…071",
+        "comando": "bash prog/l03/rilancia-vecchie.sh (ognuna rilanciata su copia del DB finale)",
+        "esito": "35 ok con regressione (35 funzioni, 133 regole), 10 falliscono, 26 innocue"
+      },
+      {
+        "file": "migrations/001…071",
+        "comando": "bash prog/l03/doppio.sh (ognuna applicata due volte di fila)",
+        "esito": "5 errori al secondo giro (001, 002, 020, 024, 060, già noti allo script del rilascio); 050 cambia 89 regole (doppio avvolgimento, ripulito dalla 051)"
+      },
+      {
+        "file": "migrations/004, 027, 029",
+        "comando": "bash prog/l03/prova-rilancio.sh",
+        "esito": "100 punti regalati al nuovo cliente; iscrizione negozio rifiutata da chk_approvazione_coerente; uscita 1"
+      },
+      {
+        "file": "scripts/gen-db-types.mjs",
+        "comando": "node scripts/gen-db-types.mjs in copia prova-Uicr",
+        "esito": "file identico a quello del deposito; 90 tabelle, 950 colonne"
+      },
+      {
+        "file": "lib/database.types.ts",
+        "comando": "python3 prog/l03/tipi.py (contro catalogo di mycity_q04_capo)",
+        "esito": "1.034 colonne, 3 tipi diversi (colonne di vista), 0 differenze di nullabilità; 100 Relationships vuote, Functions vuoto"
+      },
+      {
+        "file": "messages/*.json",
+        "comando": "python3 prog/l03/chiavi.py",
+        "esito": "135=135 chiavi; 54 mai usate"
+      },
+      {
+        "file": "docs/runbook.md:68-94",
+        "comando": "le 5 istruzioni SQL su copia del DB finale",
+        "esito": "4 errori + 1 UPDATE 0"
+      },
+      {
+        "file": "docs/security-audit.md",
+        "comando": "query 1.3, 1.4, 2.1 in sola lettura su mycity_q04_capo",
+        "esito": "2.1: 15 segnalate (tutte search_path vuoto); 1.4: 7 su 54; 1.3: 2 tabelle inesistenti"
+      },
+      {
+        "file": "migrations/012_admin_role.sql",
+        "comando": "prog/l03/isadmin-tempo.sql su 50.000 ordini finti",
+        "esito": "461-634 ms, 150.730 blocchi → 15-17 ms, 1.033 blocchi con (select is_admin())"
+      },
+      {
+        "file": "migrations/049_fk_covering_indexes.sql",
+        "comando": "EXPLAIN su 60.000 recensioni finte, DROP in transazione",
+        "esito": "stesso piano con reviews_product_created_idx; indice tolto 600 kB"
+      },
+      {
+        "file": "tests/sql/harness/apply.sh",
         "comando": "bash tests/sql/harness/apply.sh mycity_q04_l04 (e mycity_q04_l04b)",
         "esito": "297 applicate, 0 fallite, 28 s"
       },
@@ -628,6 +733,26 @@
       {
         "cosa": "durata reale della suite unitaria contro il tempo massimo di 15 minuti del lavoro",
         "perche": "suite intera è una prova pesante; la stima del capo (~13 min su 4 core) non basta per un verdetto"
+      },
+      {
+        "cosa": "lo stato della produzione (quante migrazioni ha davvero, righe nelle tabelle morte, righe del registro)",
+        "perche": "divieto di usare il database vero: servono il controllo della deriva e un conteggio da chi ha la chiave"
+      },
+      {
+        "cosa": "il rilancio delle migrazioni 072…999zo sul database finale",
+        "perche": "fuori lotto; lo script prog/l03/rilancia-vecchie.sh vale per tutte cambiando l'elenco (circa 8 minuti)"
+      },
+      {
+        "cosa": "i mockup del lotto",
+        "perche": "assegnati a un altro aiutante"
+      },
+      {
+        "cosa": "docs/runbook.md righe 97-597 (backup, rilascio, coda email, Sentry)",
+        "perche": "già coperte da voci note del registro (deploy-sre); lette solo le intestazioni"
+      },
+      {
+        "cosa": "tempi misurati a carico 15-16 su 4 core",
+        "perche": "altri aiutanti lavoravano insieme: i rapporti valgono, i secondi assoluti no"
       },
       {
         "cosa": "lettura riga per riga di 079, 109, 114, 115, 119, 122, 124, 126, 127, 129, 151, 161, 215 (le più lunghe)",
@@ -1007,6 +1132,52 @@
       "verificato_da": null,
       "perimetro_altrui": null,
       "riservato": false
+    },
+    {
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "dimensione": "migrazioni-database",
+      "titolo": "Trentacinque migrazioni vecchie, rilanciate per sbaglio, girano senza errori e disfano decisioni prese dopo: torna il regalo da 5 euro e i negozi non si iscrivono più",
+      "severita": "grave",
+      "file": "migrations/004_no_admin_approval.sql:2 · migrations/027_growth_engagement_foundations.sql:3 · migrations/029_welcome_credit_search_fts_price_alert.sql:11-50 · migrations/070_storage_and_rls_hardening.sql:28 · migrations/168_niente_regali_in_euro_e_punti_spenti.sql:47-48",
+      "descrizione": "Ho rilanciato UNA volta ciascuna delle prime 71 migrazioni su una copia del database finale (297 applicate) e confrontato 2.591 oggetti del catalogo. 35 file su 71 girano senza nessun errore e riscrivono lo stato di oggi con quello di mesi fa: in tutto 35 funzioni e 133 regole di accesso tornano vecchie, più 13 colonne, 5 vincoli, 3 indici, 2 trigger, 2 viste e una tabella tolta (business_orders) che rinasce. Altri 10 falliscono, e 4 di questi (024, 029, 035, 036) lasciano comunque dentro le istruzioni prima dell'errore se lanciati fuori da una transazione. 25 dei 35 file dicono in testa «Idempotente» o «Sicura da ri-eseguire» (004:2 «Idempotente: ri-eseguibile senza errori»), cioè invitano proprio il rilancio a mano. Lo script del rilascio è protetto dal registro, ma il 9/9/2026 il rilancio a mano è già successo in produzione (lo racconta docs/migrazioni-baseline-produzione.md) e la 161 ha dovuto ri-togliere business_orders.",
+      "impatto": "Se qualcuno rilancia la 027 e la 029 dall'editor SQL, ogni nuovo cliente riceve 100 punti (5 euro) e la notifica «Hai €5 di sconto», contro la decisione della 168 «niente regali in euro». Se rilancia la sola 004, ogni negozio che si iscrive viene rifiutato dal database (vincolo chk_approvazione_coerente): è il guasto del 9 settembre.",
+      "fix": "Togliere le vecchie dalla cartella con la compressione in una base unica (voce sulla compressione delle migrazioni): spostate in un archivio, non cancellate, escono dal rilascio e dall'editor. La base deve fallire pulita se lanciata su un database che ha già le tabelle (CREATE TABLE senza IF NOT EXISTS, in una transazione sola). Non correggere le intestazioni dei file applicati: cambierebbe l'impronta md5 e il controllo della deriva darebbe rosso.",
+      "causa_radice": "Migrazioni scritte come «idempotenti» (CREATE OR REPLACE, DROP POLICY IF EXISTS + CREATE) e mai ritirate: idempotenti verso sé stesse, non verso le migrazioni successive che le hanno superate.",
+      "prova": "bash /tmp/claude-0/s/463162377501/scratchpad/q04/prog/l03/prova-rilancio.sh (copie dal template mycity_q04_l03t = dump del DB a 297 migrazioni) · conteggio completo: bash /tmp/claude-0/s/463162377501/scratchpad/q04/prog/l03/rilancia-vecchie.sh → prog/l03/rilancio.tsv e rilancio-oggetti.tsv",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«dopo 027+029 rilanciate: punti regalati al nuovo cliente = 100 (atteso 0)» · «004 rilanciata: uscita 0» · «iscrizione negozio: RIFIUTATA (violates check constraint chk_approvazione_coerente)» · uscita 1. Conteggio: 35 ok-con-regressione, 10 falliscono, 26 innocue su 71.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-041",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "dimensione": "documenti-operativi",
+      "titolo": "Il manuale delle emergenze dà istruzioni SQL per bloccare un utente o sospendere un negozio che oggi il database rifiuta tutte",
+      "severita": "minore",
+      "file": "docs/runbook.md:68-94 · docs/runbook.md:17 · docs/runbook.md:29 · docs/runbook.md:465 · lib/stripe/webhook/rimborsi.ts:188",
+      "descrizione": "Ho eseguito le istruzioni del paragrafo 3 così come sono scritte su una copia del database finale: il cambio di ruolo e la sospensione del negozio si fermano con «profiles: campo riservato non modificabile» (il guardiano accetta solo amministratore, service_role o l'impostazione mycity.allow_profile_write, che il manuale non cita), la riga di registro va su public.audit_log che non esiste (la tabella è audit_logs), e lo stato «disabled» dei prodotti viola products_status_check. Nello stesso manuale: dopo un rimborso dice payment_status = FAILED mentre il codice scrive REFUNDED (rimborsi.ts:188), il rimborso parziale è descritto come manuale mentre il webhook lo gestisce (PARTIALLY_REFUNDED), e il paragrafo 10 chiede di scrivere ogni lunedì una storia del giorno da /admin/daily-stories, pagina che non esiste.",
+      "impatto": "Una sera c'è un acquirente che froda: chi è di turno apre il manuale, incolla il blocco SQL nell'editor e riceve tre errori. L'utente resta attivo mentre si cerca come fare.",
+      "fix": "Sostituire i blocchi SQL con la strada dell'applicazione (app/api/admin/users/[id]/moderate/route.ts dal pannello admin) o, se serve l'SQL, con SET LOCAL mycity.allow_profile_write = '1' dentro una transazione, audit_logs, e uno stato prodotto ammesso; correggere REFUNDED e il rimborso parziale; togliere il paragrafo sulle storie del giorno.",
+      "causa_radice": "Il manuale è stato scritto sullo schema dei primi mesi e non ha una prova che lo esegua.",
+      "prova": "psql su copia di mycity_q04_l03t: le cinque istruzioni del paragrafo 3 di docs/runbook.md copiate com'erano",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ERROR: profiles: campo riservato non modificabile · UPDATE 0 · ERROR: relation \"public.audit_log\" does not exist · ERROR: profiles: campo riservato non modificabile · ERROR: new row for relation \"products\" violates check constraint \"products_status_check\"",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-048",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
     }
   ],
   "semplificazioni": [
@@ -1120,25 +1291,6 @@
     {
       "trovato_da": "L01",
       "repo": "mycity",
-      "lente": "configurazione",
-      "titolo": "Storybook non lo costruisce nessuno, ma tiene in piedi tre librerie, un'opzione d'installazione in dodici posti e avvisi di sicurezza",
-      "file": ".storybook/main.ts:1-17 · .storybook/preview.ts:1-44 · package.json:17-18 · package.json:68-69 · package.json:87 · .npmrc · .github/workflows/ci.yml:69-72",
-      "righe_oggi": 868,
-      "righe_dopo_stima": 0,
-      "come": "19 storie (807 righe in stories/), nessun lavoro della CI le costruisce (build-storybook non compare in nessun flusso), nessun documento le cita. Le tengono in vita @storybook/nextjs, @storybook/react e storybook (27 voci nel lockfile, 18 menzioni nel rapporto di npm audit). L'.npmrc mette legacy-peer-deps=true «per Storybook 8» (oggi è la 10) e i flussi ripetono --legacy-peer-deps in 12 installazioni, con un commento che parla ancora di Next 14. Due strade, una sola: o un lavoro CI che fa build-storybook (così le storie non marciscono), o archiviare .storybook/ e stories/ (restano nella storia git), togliere le tre librerie, poi provare npm ci senza legacy-peer-deps. In ogni caso togliere --legacy-peer-deps dai 12 comandi: l'.npmrc lo dice già.",
-      "guadagno": [
-        "peso",
-        "sicurezza",
-        "leggibilità"
-      ],
-      "rischio": "basso",
-      "prova_che_regge": "npm ci pulito su una macchina nuova; next build; la suite unitaria (le storie oggi sono solo controllate dai tipi)",
-      "ordine": null,
-      "id": "Q04-013"
-    },
-    {
-      "trovato_da": "L01",
-      "repo": "mycity",
       "lente": "sicurezza",
       "titolo": "Tutte le azioni dei flussi sono prese per etichetta mobile, anche nei lavori che tengono la chiave del database vero e quella di Vercel",
       "file": ".github/workflows/deploy-dopo-ci.yml:374 · .github/workflows/deploy-dopo-ci.yml:543 · .github/workflows/migrazioni-a-mano.yml:95 · .github/workflows/migrazioni-a-mano.yml:218 · .github/workflows/migrazioni-a-mano.yml:227 · .github/workflows/backup-db.yml:61 · .github/workflows/backup-db.yml:294 · .github/workflows/backup-db.yml:348 · .github/workflows/deriva-migrazioni-produzione.yml:74-77",
@@ -1158,10 +1310,10 @@
       "repo": "mycity",
       "lente": "prestazioni",
       "titolo": "Il controllo «sei amministratore?» gira una volta per riga in 35 regole di accesso: racchiuso in una sottointerrogazione gira una volta sola",
-      "file": "migrations/012_admin_role.sql:36-80 · migrations/073_activity_tracking.sql · migrations/088_sponsored_paid_and_tracking.sql · migrations/109_fix_020_rls_columns.sql · migrations/114_hardening_radiografia.sql · migrations/115_privacy_radiografia.sql · migrations/119_radiografia_18_agosto.sql · migrations/124_radiografia_21_agosto.sql · migrations/126_radiografia_22_agosto.sql · migrations/144_le_varianti_seguono_il_prodotto.sql:49",
+      "file": "migrations/012_admin_role.sql:36-80 · migrations/073_activity_tracking.sql · migrations/088_sponsored_paid_and_tracking.sql · migrations/109_fix_020_rls_columns.sql · migrations/114_hardening_radiografia.sql · migrations/115_privacy_radiografia.sql · migrations/119_radiografia_18_agosto.sql · migrations/124_radiografia_21_agosto.sql · migrations/126_radiografia_22_agosto.sql · migrations/144_le_varianti_seguono_il_prodotto.sql:49 · migrations/014_mvp_sprint.sql · migrations/015_competitive_moats.sql · migrations/016_order_security.sql · migrations/024_blockers_money_kyc_returns_cash.sql · migrations/999zo_le_recensioni_si_nascondono.sql:30-38 · migrations/364_una_domanda_si_segnala_e_si_nasconde.sql:35-44",
       "righe_oggi": 35,
       "righe_dopo_stima": 20,
-      "come": "Una migrazione nuova con un blocco DO che fa ALTER POLICY su ogni regola che contiene is_admin() fuori da (SELECT ...), sostituendolo con (SELECT is_admin()) — 35 regole, 12 nate nel lotto 072-360, le altre in 012/014/015/016/024/364/999*. Misurato su un database mio con 5.003 prodotti, 3.000 ordini, 9.000 righe (track_functions=all, pg_stat_get_xact_function_calls), mediana di 5: anonimo che apre il catalogo per prezzo (24 righe) 4.500 chiamate → 1, 56,7 → 46,8 ms; cliente stessa pagina 71,9 → 45,6 ms; cliente «i miei ordini» 2.985 chiamate → 1, 32,8 → 2,2 ms; righe dei suoi ordini 8.955 → 1, 216 → 97 ms; negozio «i suoi ordini» 937 → 1, 13,7 → 1,5 ms; righe ordini del negozio 8.550 → 1, 282 → 86 ms. Dopo, quello che resta sul catalogo è negozio_in_vetrina(seller_id) per riga (4.503 chiamate per 24 prodotti): passo successivo, fuori da questo lotto.",
+      "come": "Una migrazione nuova con un blocco DO che fa ALTER POLICY su ogni regola che contiene is_admin() fuori da (SELECT ...), sostituendolo con (SELECT is_admin()) — 35 regole, 12 nate nel lotto 072-360, le altre in 012/014/015/016/024/364/999*. Misurato su un database mio con 5.003 prodotti, 3.000 ordini, 9.000 righe (track_functions=all, pg_stat_get_xact_function_calls), mediana di 5: anonimo che apre il catalogo per prezzo (24 righe) 4.500 chiamate → 1, 56,7 → 46,8 ms; cliente stessa pagina 71,9 → 45,6 ms; cliente «i miei ordini» 2.985 chiamate → 1, 32,8 → 2,2 ms; righe dei suoi ordini 8.955 → 1, 216 → 97 ms; negozio «i suoi ordini» 937 → 1, 13,7 → 1,5 ms; righe ordini del negozio 8.550 → 1, 282 → 86 ms. Dopo, quello che resta sul catalogo è negozio_in_vetrina(seller_id) per riga (4.503 chiamate per 24 prodotti): passo successivo, fuori da questo lotto. Misura del lotto L03 sulle prime 71 migrazioni (15 delle regole nascono lì, 9 nella 012, e causano 9 dei 13 gruppi di regole permissive multiple): con 50.000 ordini finti un negozio che conta i suoi 100 ordini passa da 461-634 ms a 15-17 ms chiedendo is_admin() una volta sola. Dal lotto L05: 7 regole nascono nelle migrazioni recenti (anche la 999zo di ieri sulle recensioni nascoste), mentre la 422 dello stesso periodo usa già (SELECT public.is_admin()): serve anche una regola per le migrazioni nuove (un controllo nella CI che rifiuti is_admin() fuori da una sottointerrogazione in una policy).",
       "guadagno": [
         "prestazioni"
       ],
@@ -1229,10 +1381,10 @@
       "repo": "mycity",
       "lente": "codice-morto",
       "titolo": "Togliere storybook: nessuno lo costruisce, e porta il trenta per cento dei pacchetti, tre avvisi alti e cinque bassi",
-      "file": "stories/AccentPicker.stories.tsx:1-26 · stories/OrdiniSdg.stories.tsx:1-78 · .storybook/main.ts · package.json:17-18 · package.json:68-69 · package.json:87",
+      "file": "stories/AccentPicker.stories.tsx:1-26 · stories/OrdiniSdg.stories.tsx:1-78 · .storybook/main.ts · package.json:17-18 · package.json:68-69 · package.json:87 · .npmrc · .github/workflows/ci.yml:69-72 · .storybook/preview.ts:1-44",
       "righe_oggi": 807,
       "righe_dopo_stima": 0,
-      "come": "Le 19 storie (807 righe) non sono costruite da nessun lavoro della CI (nessun build-storybook in .github) e nessun file dell'app le nomina. Calcolato sul package-lock: 436 pacchetti su 1.438 (76 MB) esistono solo per storybook, e portano webpack-dev-middleware, @storybook/builder-webpack5 e @storybook/nextjs (alti) ed elliptic, browserify-sign, create-ecdh, crypto-browserify, node-polyfill-webpack-plugin (bassi). L'avviso di ws resta, perché ws arriva anche da isomorphic-dompurify. Togliere storybook, @storybook/nextjs, @storybook/react, gli script storybook e build-storybook, stories/ e .storybook/. Se Nicola li vuole tenere: aggiornare a 11.0.2 e aggiungere build-storybook alla CI, altrimenti continuano a rompersi in silenzio.",
+      "come": "Le 19 storie (807 righe) non sono costruite da nessun lavoro della CI (nessun build-storybook in .github) e nessun file dell'app le nomina. Calcolato sul package-lock: 436 pacchetti su 1.438 (76 MB) esistono solo per storybook, e portano webpack-dev-middleware, @storybook/builder-webpack5 e @storybook/nextjs (alti) ed elliptic, browserify-sign, create-ecdh, crypto-browserify, node-polyfill-webpack-plugin (bassi). L'avviso di ws resta, perché ws arriva anche da isomorphic-dompurify. Togliere storybook, @storybook/nextjs, @storybook/react, gli script storybook e build-storybook, stories/ e .storybook/. Se Nicola li vuole tenere: aggiornare a 11.0.2 e aggiungere build-storybook alla CI, altrimenti continuano a rompersi in silenzio. Dal lotto L01: l .npmrc mette legacy-peer-deps=true «per Storybook 8» (oggi è la 10) e i flussi ripetono --legacy-peer-deps in 12 installazioni: togliendo storybook si toglie anche quell opzione, dopo aver controllato che npm ci passi senza.",
       "guadagno": [
         "peso",
         "sicurezza",
@@ -1266,10 +1418,10 @@
       "repo": "mycity",
       "lente": "prove",
       "titolo": "Generare i tipi del database dal database che la CI già costruisce, così arrivano anche relazioni e funzioni e i client si possono tipizzare",
-      "file": "scripts/gen-db-types.mjs:1-426 · lib/db-rows.ts:14-18 · .github/workflows/ci.yml:365-377",
+      "file": "scripts/gen-db-types.mjs:1-426 · lib/db-rows.ts:14-18 · .github/workflows/ci.yml:365-377 · lib/database.types.ts:39 · lib/database.types.ts:3808",
       "righe_oggi": 426,
       "righe_dopo_stima": 80,
-      "come": "Il generatore a espressioni regolari è giusto sulle tabelle: rigenerato offline è identico al file del deposito, e confrontato col catalogo di un database da 297 migrazioni dà 0 differenze su 950 colonne (tipo e nullabilità). Ma scrive `Relationships: []` in tutte le 100 voci (le chiavi esterne vere sono 139) e Functions/Enums `never` (290 funzioni nel catalogo; il codice ne chiama 70 diverse con .rpc, in 128 punti). Per questo nessun client è tipizzato (0 `createClient<Database>`). Il commento di lib/db-rows.ts:14-18 attribuisce i 310 errori a «nullabilità imprecisa»: sulle colonne la misura dice il contrario, la causa probabile sono le relazioni mancanti. Proposta: nella CI che già crea mycity_ci da apply.sh, generare i tipi con una query sul catalogo (o `supabase gen types typescript --local` nel lavoro che già avvia Supabase) e tenere il confronto git diff che c'è oggi.",
+      "come": "Il generatore a espressioni regolari è giusto sulle tabelle: rigenerato offline è identico al file del deposito, e confrontato col catalogo di un database da 297 migrazioni dà 0 differenze su 950 colonne (tipo e nullabilità). Ma scrive `Relationships: []` in tutte le 100 voci (le chiavi esterne vere sono 139) e Functions/Enums `never` (290 funzioni nel catalogo; il codice ne chiama 70 diverse con .rpc, in 128 punti). Per questo nessun client è tipizzato (0 `createClient<Database>`). Il commento di lib/db-rows.ts:14-18 attribuisce i 310 errori a «nullabilità imprecisa»: sulle colonne la misura dice il contrario, la causa probabile sono le relazioni mancanti. Proposta: nella CI che già crea mycity_ci da apply.sh, generare i tipi con una query sul catalogo (o `supabase gen types typescript --local` nel lavoro che già avvia Supabase) e tenere il confronto git diff che c'è oggi. Il lotto L03 conferma: rigenerato esce identico; 1.031 colonne su 1.034 giuste (le 3 sbagliate sono colonne di viste scritte Json invece di string); 128 chiamate .rpc() a 70 funzioni senza tipi.",
       "guadagno": [
         "tipi",
         "affidabilità",
@@ -1410,24 +1562,6 @@
     {
       "trovato_da": "L05",
       "repo": "mycity",
-      "lente": "prestazioni",
-      "titolo": "Le migrazioni nuove continuano a chiamare il controllo dell'amministratore riga per riga, anche quella di ieri sulle recensioni",
-      "file": "migrations/999zo_le_recensioni_si_nascondono.sql:30-38 · migrations/364_una_domanda_si_segnala_e_si_nasconde.sql:35-44 · migrations/999c_l_ordine_di_servizio_arriva_a_sdg.sql:94 · migrations/999zi_l_attivita_si_archivia_e_non_si_cancella.sql:89 · migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql:47 · migrations/422_la_regola_dell_amministratore_non_ferma_la_lettura_degli_eventi.sql:58-65",
-      "righe_oggi": 7,
-      "righe_dopo_stima": 7,
-      "come": "Delle 34 regole che chiamano is_admin() per riga, 7 nascono in questo lotto (qa_admin_legge, qa_admin_nasconde, ordini_sdg_legge_admin_o_sdg, attivita_archiviate_legge_admin, debiti_dei_negozi_lettura, recensioni_nascoste_solo_staff su reviews e store_reviews), mentre la 422 dello stesso periodo usa gia' (SELECT public.is_admin()). Nessuna regola multipla permissiva nuova nel lotto. Una migrazione che riscrive le 7 con (SELECT public.is_admin()) e una prova sul catalogo (pg_policies: nessun is_admin() fuori da una SELECT) che ferma la prossima.",
-      "guadagno": [
-        "prestazioni",
-        "prove"
-      ],
-      "rischio": "basso",
-      "prova_che_regge": "bash tests/sql/harness/run.sh (le prove RLS di recensioni, domande, ordini SDG, debiti) + la nuova prova sul catalogo",
-      "ordine": null,
-      "id": "Q04-038"
-    },
-    {
-      "trovato_da": "L05",
-      "repo": "mycity",
       "lente": "configurazione",
       "titolo": "Il listino degli abbonamenti dell'agenzia vive in quattro posti e sette migrazioni riscrivono gli stessi tre prodotti; le correzioni ai clienti veri passano da migrazione",
       "file": "migrations/707_sdg_agenzia_nel_marketplace.sql:103 · migrations/710_gli_abbonamenti_di_sdg_dicono_i_servizi_a_tre.sql:22 · migrations/711_l_analisi_del_business_e_la_bozza_del_sito.sql:91 · migrations/863_gli_abbonamenti_di_sdg_dicono_il_rapporto_dell_imprenditore.sql:17 · migrations/999d_i_tre_abbonamenti_di_sdg_costano_300_600_900.sql:32 · migrations/999e_gli_abbonamenti_di_sdg_si_pagano_in_contanti.sql:26 · migrations/999zj_i_tre_abbonamenti_di_sdg_costano_100_200_300.sql:31 · migrations/999zk_i_tre_business_gia_venduti_scendono_a_200.sql:35-55 · lib/agenzia/preventivo.ts:105-136 · lib/agenzia/preventivo.ts:206-228",
@@ -1461,9 +1595,121 @@
       "prova_che_regge": "grep dei riferimenti (0) + le prove RLS dei secchi in tests/sql",
       "ordine": null,
       "id": "Q04-040"
+    },
+    {
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "Le prime settantuno migrazioni si possono comprimere in una base unica: ho provato che il database ricostruito è identico",
+      "file": "migrations/001_create_tables.sql:1-128 · migrations/071_product_creation_enhancements.sql:1-86 · tests/sql/harness/apply.sh:46-74 · scripts/applica-migrazioni-mancanti.sh:170-196 · scripts/check-migration-drift.mjs:286-306",
+      "righe_oggi": 6508,
+      "righe_dopo_stima": 3100,
+      "come": "MISURA: nelle 71 ci sono 4.417 righe di codice (più 2.091 di commento); 1.843 righe (42%) sono già superate: 51 definizioni di funzione su 65 riscritte dopo, 64 regole di accesso su 165 riscritte o tolte, 172 DROP di servizio; 18 colonne e 2 tabelle (fatturazione) aggiunte e poi tolte. PROVA FATTA: base = pg_dump del database dopo la 071, poi 072…999zo sopra: pg_dump --schema-only uguale riga per riga a quello delle 297 (20.126 righe, una sola differenza di parentesi nella regola contact_insert_public), stesso numero di righe nelle 13 tabelle con dati. Tempi sotto carico 15 su 4 core: le 71 migrazioni 23,8 s, la base 8,4 s; base completa delle 297: 12,2 s. PASSI: ① con chi ha la chiave, il controllo della deriva (MANCANTI_ESPORTA) dice fin dove arriva la produzione: il taglio non la supera; ② base 000_base_fino_a_071.sql = pg_dump -s -n public + 16 regole su storage.objects + trigger on_auth_user_created + dati seme (categories 48, achievements 13, coupons 2, zone_codes 5, 5 bucket); ③ le 71 si spostano in migrations/archivio/ (non si cancellano; apply.sh e lo script del rilascio leggono solo migrations/*.sql); ④ prima di unire, in produzione una riga nel registro con versione 000 e la sua impronta md5 (azione rossa, firma di Nicola): senza, lo script del rilascio si ferma per «database nato prima del registro»; ⑤ aggiornare le circa 18 prove che nominano un file fra 001 e 071. Quando si arriverà alla compressione completa conviene passare ai nomi a data di Supabase: dopo 999zo restano 11 nomi liberi (999zp-999zz), e una data scritta in cifre finisce prima di «999» nell'ordine alfabetico, quindi si può fare solo quando le vecchie non sono più in cartella.",
+      "guadagno": [
+        "leggibilità",
+        "peso",
+        "affidabilità",
+        "sicurezza",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Un lavoro di CI che costruisce A (tutte le migrazioni) e B (base + resto) e confronta pg_dump --schema-only normalizzato e i conteggi delle tabelle seme: script già provato in /tmp/claude-0/s/463162377501/scratchpad/q04/prog/l03/ricostruisci-da-baseline.sh; poi tests/sql/harness/run.sh su B.",
+      "ordine": "dopo aver confermato con il controllo della deriva fin dove arriva la produzione; prima di qualunque altra pulizia dello schema",
+      "id": "Q04-042"
+    },
+    {
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Otto indici del primo mese ripetono una colonna che un altro indice copre già: si possono togliere senza cambiare un solo piano",
+      "file": "migrations/014_mvp_sprint.sql:88 · migrations/014_mvp_sprint.sql:125 · migrations/027_growth_engagement_foundations.sql:295 · migrations/027_growth_engagement_foundations.sql:318 · migrations/034_shop_of_month_events_and_admin_data.sql:22 · migrations/049_fk_covering_indexes.sql:12 · migrations/049_fk_covering_indexes.sql:35 · migrations/049_fk_covering_indexes.sql:41",
+      "righe_oggi": 8,
+      "righe_dopo_stima": 0,
+      "come": "Oltre ai 3 doppioni già contati (daily_drops_date_idx, daily_stories_date_idx, shop_of_month_month_idx: stessa colonna della chiave unica), ce ne sono 5 che sono il prefisso di un indice composto: store_reviews_store_idx, rider_reviews_rider_idx, idx_reviews_product_id, idx_products_seller_id, idx_categories_parent_id. La 049 li ha creati per coprire le chiavi esterne quando gli indici composti della 020 in produzione non c'erano ancora (li ha rimessi la 109). Misura con 60.000 recensioni finte: idx_reviews_product_id pesa 600 kB; tolto in una transazione, la stessa ricerca per prodotto usa reviews_product_created_idx con lo stesso piano (30 righe, scansione bitmap). Le chiavi esterne restano coperte dal composto. Una migrazione con 8 DROP INDEX IF EXISTS.",
+      "guadagno": [
+        "prestazioni",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "La sonda del capo «chiavi esterne senza indice» deve restare a 0 e la consultazione di pg_index per prefissi deve dare 0 righe; EXPLAIN delle letture per prodotto/negozio/recensioni invariato.",
+      "ordine": "dopo la compressione, oppure come migrazione nuova se la compressione aspetta",
+      "id": "Q04-044"
+    },
+    {
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "codice-morto",
+      "titolo": "Otto tabelle di quattro funzioni mai costruite, nate nel primo mese, il sito non le scrive mai: le legge solo l'esportazione dei dati",
+      "file": "migrations/015_competitive_moats.sql:8-40 · migrations/027_growth_engagement_foundations.sql:307-320 · migrations/030_achievements_giftcards_subscriptions_sponsored.sql:112 · migrations/033_buyer_public_profile_zone_codes.sql:39-90 · migrations/035_seller_stories_cashback.sql:98-140 · app/api/account/export/route.ts:198-206 · app/api/account/export/route.ts:236-237 · migrations/029_welcome_credit_search_fts_price_alert.sql:11",
+      "righe_oggi": 260,
+      "righe_dopo_stima": 0,
+      "come": "Spesa di gruppo (group_orders, group_participants), ordini ricorrenti (subscription_orders), cashback (cashback_campaigns, cashback_redemptions), codici di zona (zone_codes, zone_code_uses), storia del giorno (daily_stories): zero scritture dal codice del sito (cercato in app, lib, components); quattro le legge solo l'esportazione privacy. Portano nello schema 17 regole di accesso, 28 indici, 2 trigger e 2 funzioni. zone_codes contiene 5 codici sconto attivi dal 10 al 15% senza scadenza (CENTRO10, VELOCISTA15…) che nessun percorso usa. In più la funzione handle_new_profile_welcome_bonus è orfana: la 168 ha tolto il trigger e lasciato la funzione. Passo 1 (verde): chi ha la chiave conta le righe in produzione. Passo 2 (rosso, firma di Nicola): spostare le tabelle in uno schema «archivio» (si archivia, non si cancella) e togliere le voci dall'esportazione dopo.",
+      "guadagno": [
+        "peso",
+        "leggibilità",
+        "sicurezza"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "npm run typecheck e le prove dell'esportazione dei dati (tests/unit con account/export) dopo aver rigenerato i tipi; grep vuoto dei nomi nel codice fuori dall'esportazione.",
+      "ordine": "dopo aver contato le righe in produzione",
+      "id": "Q04-045"
+    },
+    {
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "codice-morto",
+      "titolo": "Quaranta per cento delle frasi tradotte non è usato da nessuna pagina, e il file inglese non viene mai caricato",
+      "file": "messages/it.json:1-165 · messages/en.json:1-165 · i18n.ts:36 · i18n.ts:63-71",
+      "righe_oggi": 330,
+      "righe_dopo_stima": 210,
+      "come": "Le due lingue hanno le stesse 135 chiavi (nessuna manca da una parte). Con uno script che segue useTranslations/getTranslations, anche i namespace annidati e le chiavi dinamiche come t(`sort.${x}`): 54 chiavi su 135 non le usa nessun file. Interi gruppi morti: checkout (6 su 6), marketing (4 su 4); nav 16 su 20, errors 9 su 10. en.json non si carica mai finché RILEVAMENTO_LINGUA_ATTIVO è false (la lingua è fissa a it). Togliere le 54 chiavi da tutte e due i file e aggiungere una prova che fallisce su chiavi mancanti in una lingua o mai usate (lo script è /tmp/claude-0/s/463162377501/scratchpad/q04/prog/l03/chiavi.py, 40 righe).",
+      "guadagno": [
+        "peso",
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/i18n.test.ts e la nuova prova chiavi-usate; build senza «MISSING_MESSAGE».",
+      "ordine": null,
+      "id": "Q04-047"
+    },
+    {
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "documenti",
+      "titolo": "La lista di controllo mensile della sicurezza non è mai stata usata e le sue query oggi danno falsi allarmi e perdono le regole vere",
+      "file": "docs/security-audit.md:57 · docs/security-audit.md:75 · docs/security-audit.md:108 · docs/security-audit.md:282 · docs/security-audit.md:293 · docs/unit-economics.md:40 · docs/unit-economics.md:46",
+      "righe_oggi": 478,
+      "righe_dopo_stima": 120,
+      "come": "Eseguite in sola lettura sul database finale: il controllo 2.1 (atteso 0) segnala 15 funzioni, tutte con search_path vuoto, cioè più sicure di quanto chiede; l'1.4 trova 7 regole di amministratore su 54; l'1.3 elenca addresses e business_orders, che non esistono. Il registro in fondo è fermo a «TBD — Da eseguire», e la riga settimanale chiede di guardare gli allarmi di Sentry, che è spento per scelta. Il lavoro vero lo fanno già le prove SQL in tests/sql/rls (porte agli anonimi, funzioni potenti): il documento va ridotto a un rimando a quelle prove più i due controlli che mancano (is_admin() a ogni riga, regole permissive multiple). Lo stesso vale per docs/unit-economics.md: le sezioni «Numeri vecchi» restano, e lo scenario che è davvero acceso al lancio (solo contanti, CARTA_ACCESA = false) è proprio «COD: sempre negativo», calcolato sui numeri vecchi: va rifatto o archiviato.",
+      "guadagno": [
+        "leggibilità",
+        "sicurezza"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Le query rimaste eseguite in sola lettura sul database ricostruito dalla CI devono dare il risultato atteso scritto accanto.",
+      "ordine": null,
+      "id": "Q04-049"
     }
   ],
-  "scartati": [],
+  "scartati": [
+    {
+      "id": "Q04-043",
+      "perche": "doppione di Q04-017 (stessa proposta da un altro lotto): la sua misura e i suoi file sono passati in Q04-017"
+    },
+    {
+      "id": "Q04-038",
+      "perche": "doppione di Q04-017 (stessa proposta da un altro lotto): la sua misura e i suoi file sono passati in Q04-017"
+    },
+    {
+      "id": "Q04-046",
+      "perche": "doppione di Q04-027 (stessa proposta da un altro lotto): la sua misura e i suoi file sono passati in Q04-027"
+    },
+    {
+      "id": "Q04-013",
+      "perche": "doppione di Q04-025 (stessa proposta da un altro lotto): la sua misura e i suoi file sono passati in Q04-025"
+    }
+  ],
   "regressioni": [],
   "numeri": [
     {
