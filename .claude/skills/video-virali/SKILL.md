@@ -61,19 +61,23 @@ La scala, dal più forte al più debole:
 **La lista delle tre riprese** che chiediamo a Nicola o al titolare, una volta, per un reel eroe: ① il gesto che fa rumore (il coltello nella crosta, la saracinesca che sale) da vicino, 5 s; ② le mani al lavoro, 8 s; ③ il titolare che dice una frase sola in camera («Questo l'ho fatto stamattina alle 5»), 5 s. Con queste tre il reel ha un gancio vero.
 
 ### 4. La forma: le regole che misura il programma
-`node creativi/studio-social/controlla-reel.mjs <reel.mp4> [--json] [--piano-sequenza]`. Esce 0 verde, 1 rosso, 2 file che non si apre. Prova: `node --test creativi/studio-social/test/controlla-reel.test.mjs` (13 casi, rossa se si toglie una regola).
+`node creativi/studio-social/controlla-reel.mjs <reel.mp4> [--json] [--piano-sequenza] [--max-inquadratura 8]`. Esce 0 verde, 1 rosso, 2 file che non si apre o strumenti mancanti. Prova: `node --test creativi/studio-social/test/controlla-reel.test.mjs` (42 casi: ogni soglia da tutte e due le parti del confine, ogni opzione, e la **prova d'oro** coi tagli contati a occhio su sei reel veri, in `test/oro/`). Seconda versione del 4/12 pomeriggio, dopo il collaudo che aveva bocciato la prima: misura quello che si vede (fotogrammi decodificati, rotazione, pixel non quadrati), l'apertura su un secondo intero, e i tagli come cambi d'inquadratura (dissolvenze e scorrimenti sì, lampi e scritte che compaiono no).
 | Regola | Soglia | Perché |
 |---|---|---|
-| `risoluzione` | ≥ 1080×1920, 9:16 | lo standard delle piattaforme; a 720p la piattaforma ricomprime e sgrana |
-| `durata` | 9-30 s | un messaggio solo; i dati sulla durata non concordano, per un negozio 15-30 s è la scelta prudente |
-| `gancio` | primo cambio d'inquadratura entro 2,5 s | Instagram chiede il gancio nei primi 3 s e misura chi resta dopo 3 s |
+| `file-integro` | il video si decodifica tutto, senza errori | un file tagliato a metà passava verde |
+| `risoluzione` | ≥ 1080×1920, 9:16, come si vede | lo standard delle piattaforme; a 720p la piattaforma ricomprime e sgrana |
+| `durata` | 9-30 s di video vero | un messaggio solo; i dati sulla durata non concordano, per un negozio 15-30 s è la scelta prudente |
+| `tracce` | audio e video lunghi uguali (±1 s) | una musica più lunga del video lascia un fermo immagine in coda |
+| `gancio` | la prima inquadratura vera (sopra 0,3 s) finisce entro 2,5 s | Instagram chiede il gancio nei primi 3 s e misura chi resta dopo 3 s |
 | `ritmo` | inquadratura mediana ≤ 3,0 s | **ipotesi**: nessuno studio serio; si corregge coi nostri dati |
-| `audio-subito` | traccia audio, primo mezzo secondo non muto | il suono parte col primo fotogramma |
-| `volume` | −14 LUFS ±1,5, picco vero ≤ −1 dBTP | il picco oltre −1 sgrana quando la piattaforma ricomprime |
-| `nero` | niente nero in apertura | il primo fotogramma è già il gancio |
+| `inquadratura-lunga` | nessuna inquadratura oltre 8 s | la mediana da sola nasconde 17 s fermi |
+| `audio-subito` | traccia audio, nel primo secondo non più di 0,5 s muti | il suono parte col primo fotogramma |
+| `volume` | −14 LUFS ±1,5, picco vero ≤ −1 dBTP (il mono misurato come lo sente lo stereo) | il picco oltre −1 sgrana quando la piattaforma ricomprime |
+| `nero` | nel primo secondo non più di 0,2 s di nero | il primo fotogramma è già il gancio |
 | `giro` (avviso) | ultimo fotogramma simile al primo | il video si rivede |
 `--piano-sequenza` vale solo per una ripresa unica vera (il titolare che parla): lì il gancio lo fa la persona, e il programma lo scrive nel referto.
 **Il programma misura anche i video virali di riferimento**: `--json` dà i secondi di ogni taglio. È così che si copia una struttura (sezione 6).
+**Cosa non vede** (per non fidarsi troppo del verde): un video piccolo ingrandito a 1080×1920, un orizzontale con le bande nere dentro un verticale, una dissolvenza più lunga di un secondo (il reel sembra più lento: rosso in più, mai verde in più). Una panoramica a frusta verso un'inquadratura nuova conta come un cambio.
 
 ### 5. La forma: le regole che guarda l'occhio
 1. **Il primo fotogramma è già l'azione o il risultato** (la mollica che si strappa, il fumo, il gesto), mai un logo, un titolo o un «ciao». Il gancio scritto (2 righe al massimo) sta a schermo nei primi 3 s.

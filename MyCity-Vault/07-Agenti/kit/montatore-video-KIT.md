@@ -69,7 +69,7 @@ node creativi/studio-social/controlla-reel.mjs reel.mp4              # verde = e
 node creativi/studio-social/controlla-reel.mjs reel.mp4 --json       # misure per la scheda o il confronto
 node creativi/studio-social/controlla-reel.mjs reel.mp4 --piano-sequenza   # solo se il regista l'ha dichiarato
 ```
-Circa 3 secondi a reel. La prova del programma: `node --test creativi/studio-social/test/controlla-reel.test.mjs`.
+Circa 3 secondi a reel. La prova del programma: `node --test creativi/studio-social/test/controlla-reel.test.mjs` (con la prova d'oro sui reel veri: se qualcuno sposta una soglia, diventa rossa). Regole nuove dal 4/12 pomeriggio: `file-integro`, `tracce`, `inquadratura-lunga` (oltre 8 s, `--max-inquadratura`).
 
 ## TOOL 2 — Le correzioni più comuni con ffmpeg
 - **Portare a 1080×1920 senza deformare:** `scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920`
