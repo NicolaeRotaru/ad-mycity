@@ -1,8 +1,8 @@
 {
   "sessione": "Q03b",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:02",
-  "finita": false,
+  "aggiornato": "2026-12-04 14:12",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -1329,14 +1329,23 @@
     }
   ],
   "prove_per_la_palestra": [],
-  "domande_per_nicola": [],
+  "domande_per_nicola": [
+    "Nel piede del sito c'è un commento che spiega come riaccendere il cambio della lingua, e dietro c'è ancora tutto il necessario (la rotta della lingua e i file dei testi tradotti). Il sito resta solo in italiano o la traduzione è in programma? Se resta in italiano, quei pezzi si possono archiviare (voce Q03b-018)."
+  ],
   "conto": {
-    "agenti": 0,
+    "agenti": 5,
     "permesso_regista": null,
     "usd": null,
-    "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "usd_perche": "get_session senza id, letto alle 2026-12-04 14:12 dopo il push del referto, non porta ancora usage.cost_usd: il contatore si aggiorna a fine turno e questa sessione è ancora nel suo primo turno; il numero vero arriva alla regista con un messaggio dopo il prossimo risveglio.",
+    "token_sessione": {
+      "con_letture_cache": 5261303,
+      "senza_letture_cache": 268011,
+      "uscita": 59359
+    },
+    "token_subagenti": {
+      "con_letture_cache": 5519427,
+      "senza_letture_cache": 437135
+    },
+    "nota": "Cinque aiutanti su un tetto di sette: quattro frontend-dev nuovi, uno per lotto (L01 63 file, L02 86, L03 62, L04 68: 279 file, circa 43.900 righe), e un qa nuovo per l'unico grave (il rimborso del reso letto male col punto delle migliaia), che l'ha confermato rilanciando la prova sulle righe vere. I minori sono visti una volta, come vuole la regola del 4/12. Nessuna falla: l'HTML dei negozi, i link, i video e il JSON-LD passano tutti da una pulizia o da una validazione (controllato in L02 e L04). Le righe delle semplificazioni: circa 911 si toglierebbero davvero (duplicati, codice morto, commenti, cast), circa 5.125 si sposterebbero in file più piccoli (lunghezza, posto, prestazioni). Comandi: node cervello/conto-token.mjs --sessione <trascrizione>.jsonl --json e --dir <trascrizione>/subagents --json."
   }
 }
