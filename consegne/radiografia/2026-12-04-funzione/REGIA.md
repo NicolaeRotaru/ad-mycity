@@ -5,7 +5,7 @@ radiografia: consegne/radiografia/2026-12-04-funzione
 ---
 # Regia del sito, parte A della radiografia delle quattro repo (4/12)
 
-**In breve.** Le due onde sono chiuse: 98 difetti tenuti, 3 gravi, nessun bloccante. L'onda 2 è costata 94,19 $ contro 74,02 $ previsti. Il controllore finale aspetta il via di Nicola, poi lo lancia la regista nuova da `PASSAGGIO-2.md`.
+**In breve.** Le due onde sono chiuse: 98 difetti tenuti, 3 gravi, nessun bloccante. L'onda 2 è costata 95,15 $ contro 74,02 $ previsti. Il controllore finale aspetta il via di Nicola, poi lo lancia la regista nuova da `PASSAGGIO-2.md`.
 
 **In parole semplici.** Si guarda il codice del sito cambiato dopo la ricerca del 2-3/12, più le voci aperte che quel codice tocca. Per esempio la voce grave «il codice sconto di MyCity lo paga il negozio» non va più al ricontrollo: le sue righe sono ferme dall'ultima conferma, quindi il programma la tiene aperta da solo.
 **Cosa cambia per te.** Dodici sessioni in due onde; la regista ti scrive solo alle fermate.
@@ -59,6 +59,6 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
   - Quindi oggi non c'è un conflitto di numero: la 999zl non è ancora stata lanciata. È nel lavoro aperto di Nicola, con 999zm, 999zn e 999zo.
   - Il rischio di S05 resta un difetto di progetto dello script delle migrazioni, non un guasto in atto. La gravità la decide il CF con le regole della scheda. La prova gira su una copia, mai sul database vero.
 - 4/12 12:59-13:27: le sei sessioni dell'onda 2 finite, tutte coi referti verdi. Il dettaglio per sessione, i costi, le coppie simili e le note per il CF sono in `PASSAGGIO-2.md`.
-- 4/12 13:28: **onda 2 chiusa.** Costo misurato: 94,19 $ contro 74,02 $ di preventivo, il 27% in più. Quasi tutto lo sforamento viene da S10, costata 35,02 $.
+- 4/12 13:28: **onda 2 chiusa.** Costo misurato: 95,15 $ contro 74,02 $ di preventivo, il 29% in più. Quasi tutto lo sforamento viene da S10, costata 35,98 $. Tutte e dodici le figlie sono archiviate.
   - Su tutta la radiografia `doppioni` è verde: 98 difetti tenuti, 3 gravi e 95 minori, due coppie simili. `copertura-dopo` è verde: 66 file su 66.
   - La regista seconda è a 265 mila token: passaggio in `PASSAGGIO-2.md`. **Fermata 2 all'AD: il controllore finale parte solo col via di Nicola.**
