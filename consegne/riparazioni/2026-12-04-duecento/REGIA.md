@@ -60,3 +60,5 @@ Ti fermi solo per la lista «Quando ti fermi e chiedi a Nicola» della skill, tr
 
 ## Diario della regia
 - 2026-12-04 22:30 Preparazione dell'AD: perimetro e divisione verdi, quaderno scritto. Prossimo passo: le schede.
+- 2026-12-04 22:28 Regia: schede, `copertura-prima` e `segnaposti` verdi; SHA_REGISTA 73e78ea5. Istruzioni ai riparatori dal sito, ramo `claude/epic-cori-yoitk2-duecento-istruzioni` @ 8e70f8dc (come la settimana dei 700): prompt corti, storia leggera.
+- 2026-12-04 22:30 Onda 1 aperta: R01-R12 insieme, xhigh senza ultracode, limite 25 $ ciascuna (tutte hanno almeno un grave). Id in `sessioni.json`. Quota: `allowed_warning`, niente uso extra.

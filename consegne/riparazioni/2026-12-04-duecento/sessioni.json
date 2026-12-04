@@ -1,0 +1,26 @@
+{
+  "regista": "session_015BmpnV8SN3vTPeUEWg55Dx",
+  "ad": "session_015BmpnWREw2a8k2ZGDnLCY7",
+  "sha_regista": "73e78ea50c81ba10df27f3d09bba68b228c3104e",
+  "istruzioni": {
+    "deposito": "NicolaeRotaru/mycity",
+    "ramo": "claude/epic-cori-yoitk2-duecento-istruzioni",
+    "commit": "8e70f8dc65d409401d9c9edb5fe1eb1a15e9938e"
+  },
+  "sessioni": {
+    "R01": { "id": "session_015BmpnWCqK4ABm7RNTUeeCX", "ramo": "claude/epic-cori-yoitk2-duecento-m01", "onda": 1, "aperta": "2026-12-04 22:29", "limite_usd": 25 },
+    "R02": { "id": "session_015BmpnWio7FHr14N9WscXGH", "ramo": "claude/epic-cori-yoitk2-duecento-m02", "onda": 1, "aperta": "2026-12-04 22:29", "limite_usd": 25 },
+    "R03": { "id": "session_015BmpnX5fyvyE9b618bchVw", "ramo": "claude/epic-cori-yoitk2-duecento-m03", "onda": 1, "aperta": "2026-12-04 22:29", "limite_usd": 25 },
+    "R04": { "id": "session_015BmpnVzJjkPpYspA5uhGEA", "ramo": "claude/epic-cori-yoitk2-duecento-m04", "onda": 1, "aperta": "2026-12-04 22:29", "limite_usd": 25 },
+    "R05": { "id": "session_015BmpnXxQwzz47FzJnbUgpe", "ramo": "claude/epic-cori-yoitk2-duecento-m05", "onda": 1, "aperta": "2026-12-04 22:29", "limite_usd": 25 },
+    "R06": { "id": "session_015BmpnZPxsJZ4U8mEZvtB7s", "ramo": "claude/epic-cori-yoitk2-duecento-m06", "onda": 1, "aperta": "2026-12-04 22:29", "limite_usd": 25 },
+    "R07": { "id": "session_015BmpnVoydYEUepALALX1hr", "ramo": "claude/epic-cori-yoitk2-duecento-m07", "onda": 1, "aperta": "2026-12-04 22:29", "limite_usd": 25 },
+    "R08": { "id": "session_015BmpnX1XhEPCp5T3BDfNkn", "ramo": "claude/epic-cori-yoitk2-duecento-m08", "onda": 1, "aperta": "2026-12-04 22:29", "limite_usd": 25 },
+    "R09": { "id": "session_015BmpnXLLXfMTSiuAXnjKpQ", "ramo": "claude/epic-cori-yoitk2-duecento-m09", "onda": 1, "aperta": "2026-12-04 22:29", "limite_usd": 25 },
+    "R10": { "id": "session_015BmpnXgfedFmL2pVC2zxgq", "ramo": "claude/epic-cori-yoitk2-duecento-m10", "onda": 1, "aperta": "2026-12-04 22:29", "limite_usd": 25 },
+    "R11": { "id": "session_015BmpnYjWL5AnJttdkJAmA3", "ramo": "claude/epic-cori-yoitk2-duecento-m11", "onda": 1, "aperta": "2026-12-04 22:29", "limite_usd": 25 },
+    "R12": { "id": "session_015BmpnV12NMxrsHX3FkuXXi", "ramo": "claude/epic-cori-yoitk2-duecento-m12", "onda": 1, "aperta": "2026-12-04 22:29", "limite_usd": 25 }
+  },
+  "collaudatori": {},
+  "controllori": {}
+}
