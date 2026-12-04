@@ -4067,7 +4067,7 @@
     "agenti": 14,
     "permesso_regista": null,
     "usd": 46.8,
-    "usd_perche": "usage.cost_usd di get_session senza id, letto dopo l'ultimo push",
+    "usd_perche": "usage.cost_usd di get_session senza id, riletto dopo il push del referto finale: 46,80 $, cioè il 58% del budget di 80 $. Il contatore si aggiorna a fine turno, quindi non contiene gli ultimi passi di chiusura di questo turno (questo commit, il messaggio alla regista, il riassunto).",
     "token_sessione": {
       "agenti": 1,
       "turni": 61,
