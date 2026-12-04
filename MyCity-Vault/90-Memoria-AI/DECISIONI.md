@@ -2406,3 +2406,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** il terzo ricontrollo (2026-12-04 01:40) ha trovato che, con 0 vetrine, il rimontaggio saltava in silenzio il reel del 28 gennaio. Più quattro minori.
 - **Correzioni:** i pezzi che cambiano con le vetrine sono segnati anche a mano nei generatori; il rimontaggio li sceglie da quel segno, si ferma se i calendari non dicono le vetrine del file, e si ferma se un pezzo non si monta. Provato con un montatore finto in cinque casi.
 - **Proposta per Nicola (card #294):** se Pane Quotidiano non risponde entro mercoledì 9 dicembre alle 20:00, il silenzio vale come no, e la storia del 10 dicembre esce senza il suo nome. Decide lui.
+
+## 2026-12-04 02:07 — Campagna per i negozianti: collaudo chiuso con «corretto», e il rimontaggio non lascia nel pacchetto i pezzi col nome 🟡
+- **Cosa:** il quarto ricontrollo (01:53) e il quinto (02:04) hanno chiuso con esito «corretto». Il quinto ha trovato due minori nati dalle correzioni: se un pezzo qualsiasi falliva, i 7 pezzi col nome di Pane Quotidiano restavano nel pacchetto; una scena muta avrebbe bloccato il rimontaggio per sempre. Corretti tutti e due, e un difetto trovato rifacendo le prove: due giri nello stesso secondo infilavano la copia vecchia dentro l'altra.
+- **Prove:** otto casi sul mio banco e quattro sul banco del revisore, col suo montatore finto. I pezzi col nome restano fuori dal pacchetto in ogni caso.
+- **Perché 🟡:** cambia lo strumento che rimonta i video della campagna. Non pubblica e non spende niente.
+- **Resta aperto:** con 7 vetrine o più, lo strumento comune che controlla i calendari dà un errore sulle scene della via. Non l'ho toccato: lo usa anche l'altra sessione.

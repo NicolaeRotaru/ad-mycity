@@ -19,12 +19,12 @@ MC=../../consegne/social/mycity
 # rendi.mjs, è più nuovo di questo segno (quarto ricontrollo, U1: rendi.mjs crea la cartella prima e, se un pezzo fallisce,
 # stampa «✗» ed esce lo stesso con 0)
 INIZIO="$(mktemp)"
-freschi() {  # freschi <cartella di uscita> <righe «x id giorno»>: esce con 1 se un pezzo non è stato montato adesso
+freschi() {  # freschi <cartella di uscita> <righe «x id giorno»>: dà 1 se un pezzo non è stato montato adesso
   local out="$1" manca="" cal id giorno
   while read -r cal id giorno; do
     if [ -n "$id" ] && [ ! "$out/mycity/$giorno/$id/testi.md" -nt "$INIZIO" ]; then manca="$manca $id"; fi
   done <<< "$2"
-  if [ -n "$manca" ]; then echo "ERRORE: non montati adesso:$manca"; exit 1; fi
+  if [ -n "$manca" ]; then echo "ERRORE: non montati adesso ($out):$manca"; return 1; fi
 }
 CONF=$(python3 -c "import json,sys; print('1' if json.load(open(sys.argv[1])).get('confermato') is True else '0')" "$QUI/vetrine.json")
 # i pezzi che cambiano con le vetrine: una riga «calendario id giorno» per ognuno. Li segna il generatore con la nota
@@ -54,9 +54,10 @@ if conf and male:
 vecchie = []
 for cal in cals + ris:
     for v in json.load(open(cal)):
-        testi = [x.get('voce') for x in v.get('scene', [])]
+        testi = [x.get('voce') or '' for x in v.get('scene', [])]
         if any(testi):
-            f = os.path.join('voci', v['id'], 'durate.json')
+            base = 'voci-riserve' if cal in ris and os.path.isdir(os.path.join('voci-riserve', v['id'])) else 'voci'
+            f = os.path.join(base, v['id'], 'durate.json')
             if not os.path.exists(f) or json.load(open(f)).get('testi') != testi:
                 vecchie.append(v['id'])
 if vecchie:
@@ -75,15 +76,18 @@ if [ "${1:-}" = "--solo-via" ]; then
   while read -r cal id giorno; do
     [ -n "$id" ] && node rendi.mjs --calendario "$cal" --id "$id"
   done <<< "$DIP"
-  freschi output "$DIP"
+  freschi output "$DIP" || exit 1
   echo "pezzi della via rimontati: $(grep -c . <<< "$DIP")"
 else
   node rendi.mjs --calendario $MC/calendario-campagna-dicembre-2026.json --da 2026-12-07 --a 2027-01-01 --paralleli "$P"
   for m in mycity sdg; do
     node rendi.mjs --calendario ../../consegne/social/$m/calendario-gennaio-2027.json --da 2027-01-02 --a 2027-01-31 --paralleli "$P"
   done
-  # ogni pezzo della campagna di MyCity dev'essere montato adesso (SDG lo rifà un'altra sessione)
-  freschi output "$(python3 -c "import json,sys; [print('x', v['id'], v['giorno']) for c in sys.argv[1:] for v in json.load(open(c))]" $MC/calendario-campagna-dicembre-2026.json $MC/calendario-gennaio-2027.json)"
+  # ogni pezzo della campagna di MyCity dev'essere montato adesso (SDG lo rifà un'altra sessione).
+  # Con le vetrine non confermate, i pezzi col nome si spostano PRIMA del controllo: anche se un altro pezzo è fallito,
+  # quelli non devono restare in output/mycity, cioè nel pacchetto (ricontrollo 5, V1).
+  TUTTI=$(DIP_ID="$(awk '{print $2}' <<< "$DIP")" python3 -c "import json,os,sys; via=set(os.environ['DIP_ID'].split()) if sys.argv[1]!='1' else set(); [print('x', v['id'], v['giorno']) for c in sys.argv[2:] for v in json.load(open(c)) if v['id'] not in via]" "$CONF" $MC/calendario-campagna-dicembre-2026.json $MC/calendario-gennaio-2027.json)
+  if [ "$CONF" = 1 ]; then freschi output "$TUTTI" || exit 1; fi
   if [ "$CONF" != 1 ]; then
     # non si cancella niente: i pezzi coi nomi delle vetrine si spostano da parte, e un montaggio vecchio prende la data nel nome
     while read -r cal id giorno; do
@@ -91,10 +95,19 @@ else
       SRC="output/mycity/$giorno/$id"; DST="output/in-attesa-vetrine/mycity/$giorno/$id"
       [ -d "$SRC" ] || continue
       mkdir -p "$(dirname "$DST")"
-      [ -d "$DST" ] && mv "$DST" "$DST-$(TZ=Europe/Rome date +%Y%m%d-%H%M%S)"
-      mv "$SRC" "$DST"
+      if [ -d "$DST" ]; then
+        # il nome d'archivio dev'essere nuovo: due giri nello stesso secondo infilavano la copia vecchia dentro l'altra
+        ARC="$DST-$(TZ=Europe/Rome date +%Y%m%d-%H%M%S)"; K=2
+        while [ -e "$ARC" ]; do ARC="$DST-$(TZ=Europe/Rome date +%Y%m%d-%H%M%S)-$K"; K=$((K+1)); done
+        mv -T "$DST" "$ARC"
+      fi
+      mv -T "$SRC" "$DST"
     done <<< "$DIP"
     echo "vetrine non confermate: $(grep -c . <<< "$DIP") pezzi coi nomi della via messi da parte in output/in-attesa-vetrine/; riserve non montate"
+    OK=1
+    freschi output "$TUTTI" || OK=0
+    freschi output/in-attesa-vetrine "$DIP" || OK=0
+    [ "$OK" = 1 ] || exit 1
     echo "FINE: i file sono in creativi/studio-social/output/"
     exit 0
   fi
@@ -117,6 +130,6 @@ for RIS in ../../consegne/social/mycity/dicembre-via-se-cresce.json ../../conseg
   done
   node rendi.mjs --calendario "$RIS" --da 2026-12-07 --a 2027-01-31 --out output/riserve
   rimetti
-  freschi output/riserve "$RIGHE"
+  freschi output/riserve "$RIGHE" || exit 1
 done
 echo "FINE: i file sono in creativi/studio-social/output/ (riserve in output/riserve/)"

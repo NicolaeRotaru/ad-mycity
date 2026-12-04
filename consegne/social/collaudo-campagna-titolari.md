@@ -1,42 +1,110 @@
 ---
 tipo: collaudo
-data: 2026-12-04 01:53
+data: 2026-12-04 02:04
 da: 2026-12-07
 a: 2027-01-31
 marchi: [mycity]
 esito: corretto
-note: Quarto ricontrollo del 4/12 alle 01:53. Chiusi T1-T5 e le due osservazioni del giro prima, provati in sei scenari e undici casi del rimontaggio. Nessun grave. Aperti 3 minori, da chiudere comunque: riguardano gli attrezzi del piano B. Nessuno tocca un testo pubblico di oggi.
+note: Ricontrollo 5 del 4/12 alle 02:04, stretto su U1 e U2, che reggono in dodici casi provati. Aperti 2 minori nati qui, uno urgente. Prima osservazione: l'ora dei file inganna il controllo, con l'orologio avanti o due rimontaggi insieme. Seconda: le voci delle riserve sono cercate fuori da voci-riserve, oggi senza effetto. Terza: uno spazio in più nel testo blocca, ed è prudente.
 ---
 
 # Collaudo della campagna «Piacenza resta accesa», versione per i titolari
 
-> **In due righe.** Le correzioni del terzo ricontrollo reggono: nel ramo del no il reel del 28 gennaio si rimonta, e il rimontaggio si ferma se i calendari non sono rifatti.
-> Non resta nessun grave. Restano tre minori sulle reti di sicurezza del piano B.
+> **In due righe.** Le due correzioni reggono: un pezzo non disegnato davvero e una voce vecchia fermano il rimontaggio.
+> Ho trovato due minori nuovi, nati da queste correzioni. Nessuno cambia un testo pubblico.
 
 ## In parole semplici
-Ho ricontrollato le cinque correzioni del terzo ricontrollo. Ho rifatto girare i due programmi che scrivono i calendari in sei casi: oggi, il no, un'altra bottega, due, sette e otto vetrine.
-I file di oggi tornano identici a quelli salvati. In tutti e sei i casi gli stessi sette pezzi portano la nota «dipende dalle vetrine», e nessun altro pezzo cambia.
-Poi ho provato il programma che rimonta i video, in una copia della cartella, con un finto montatore che si comporta come quello vero. I casi provati sono undici.
-Esempio: mercoledì 9 dicembre Pane Quotidiano dice no. Si rifanno i calendari e si rimonta la via. Ora tornano tutti e sette i pezzi, compreso il reel del 28 gennaio con «La via aspetta la prima vetrina».
-E se qualcuno dimentica di rifare i calendari, il rimontaggio si ferma prima di montare, e dice quali pezzi non tornano.
+Questo giro guarda solo due reti di sicurezza del programma che rimonta i video. La prima controlla che ogni pezzo sia stato disegnato adesso, la seconda che le voci dicano i testi del calendario.
+Ho provato a romperle in una copia della cartella, con un finto montatore che fa come quello vero: crea la cartella prima, e se un pezzo fallisce va avanti senza errore.
+Su dodici casi, le reti fanno il loro lavoro in nove. Un pezzo fallito, saltato o rimasto da un giro vecchio ferma il programma. Lo stesso fa una voce mancante o vecchia.
+Due casi le ingannano: un orologio sbagliato e due rimontaggi lanciati insieme. Sono rari, e li lascio come osservazioni. Il dodicesimo caso è il secondo minore qui sotto.
+
+Le correzioni però hanno aperto due minori. Il primo tocca il montaggio di questi giorni.
+Esempio: prima del 7 dicembre si monta tutto, e una storia qualsiasi del 20 gennaio non si disegna. Il programma si ferma, ma prima di aver messo da parte i sette pezzi col nome di Pane Quotidiano.
+Così quei sette pezzi restano nel pacchetto, anche se lui non ha ancora detto sì. Ogni pezzo porta scritta la nota «dipende dalle vetrine», e questo limita il rischio.
+Il secondo: se un reel avrà una scena senza voce, il controllo delle voci lo rifiuterà per sempre. Rifare la voce non serve, perché lo strumento risponde che è già fatta. Oggi nessun reel ha una scena muta.
 
 ## Cosa cambia per te
-Il piano B adesso regge nel caso più importante, il no di Pane Quotidiano. I testi pubblici di oggi sono tutti a posto.
-I tre minori sono buchi nelle reti di sicurezza, non errori nei testi. Uno va chiuso prima di mercoledì 9 dicembre alle 20:00, se firmi la regola del silenzio.
+Le correzioni chieste funzionano. Il primo minore va chiuso presto.
+Si chiude spostando due blocchi del programma: prima si mettono da parte i pezzi col nome, poi si controlla.
 
 ## Cosa devi fare
-- Decidere la regola del silenzio: se Pane Quotidiano non risponde entro mercoledì 9 dicembre alle 20:00, vale come no. La proposta è scritta nella card.
-- Far partire il messaggio a Pane Quotidiano prima di mercoledì, per esempio lunedì 7. Oggi la scadenza per chiedere e quella per rispondere cadono nello stesso giorno.
-- Far chiudere i tre minori. La regola del silenzio va completata prima del 9, il controllo dei pezzi montati prima del primo rimontaggio della via. Il limite delle sei vetrine serve solo se ne entrano sette.
-- La prova dell'avviso su un iPhone vero resta tua, come scritto nella card della campagna.
+- Far chiudere il primo minore prima del montaggio di prima del 7 dicembre.
+- Far chiudere il secondo quando c'è tempo: oggi non scatta.
+- Restano tue le decisioni del giro prima: la regola del silenzio e il messaggio a Pane Quotidiano prima di mercoledì.
 
 ## Cosa non ho verificato
-- **Il montaggio vero.** Il finto montatore crea le cartelle e un file di testo. Non ho montato i video, quindi non ho visto il nome sulla tenda in un'immagine.
-- **La voce rifatta del 15 gennaio.** Testo e durata tornano col file, ma non l'ho ascoltata.
-- **I fatti contro il codice del sito.** In questo giro non sono cambiati, e non li ho riletti.
-- **Il controllo della coerenza dei fatti.** Non l'ho rifatto girare, perché scrive un file di stato.
+- **Il montatore vero.** Ho usato un finto che lo imita: filtri, cartella creata prima, errore senza uscita. Non ho disegnato video veri.
+- **Lo strumento delle voci del metodo nuovo**, quello col motore di voce Qwen3. Non c'è in questo deposito, quindi non so come scrive le scene mute.
+- **Un disco con orologio grossolano.** Ho provato su un disco che segna i nanosecondi. Su uno che segna i secondi interi i casi limite possono cambiare.
 
-## Quarto ricontrollo
+## Ricontrollo 5
+**Cosa regge.**
+- Un pezzo che fallisce, anche con la cartella vecchia già lì, ferma il programma con «non montati adesso». Lo stesso fa un pezzo saltato e una riserva che fallisce.
+- Una voce che manca o che dice un testo vecchio ferma il programma prima di montare. Nel ramo del no, senza voci rifatte, si ferma sui reel del 7 e del 28 gennaio. Con le voci rifatte passa, e il 28 gennaio dice «La via aspetta la prima vetrina».
+- La regola del silenzio, la card e la nota del 7 gennaio ora dicono di rifare intere le voci del 7 e del 28 gennaio. La nota non nomina più Pane Quotidiano.
+
+**I due minori.**
+- Nel montaggio intero, il controllo dei pezzi freschi viene prima dello spostamento dei pezzi col nome. Se un pezzo qualsiasi fallisce, il programma si ferma, e i sette pezzi restano nel pacchetto.
+- Gli strumenti delle voci scrivono una scena muta come testo vuoto, il controllo la aspetta come «niente». Un reel con una scena muta verrebbe rifiutato anche dopo aver rifatto la voce.
+
+**Tre osservazioni, non difetti.**
+- Un file vecchio con l'ora nel futuro, o un altro rimontaggio lanciato insieme, fanno passare un pezzo fallito.
+- Una riserva con la voce sua sarebbe confrontata con la voce sbagliata. Oggi però le riserve sono post senza voce.
+- Una voce diversa per un solo spazio ferma il programma. È prudente: rifacendo la voce si sblocca.
+
+---
+
+## Dettagli tecnici
+
+### R5. Ricontrollo 5 del 2026-12-04 02:04
+
+Commit ricontrollato: `2bcc02738` («Campagna per i negozianti: il rimontaggio controlla anche le voci e i pezzi montati davvero»), sul ramo `claude/nice-franklin-51b1jr`, confrontato con `f0a6e8746`. Stretto su U1 e U2.
+
+#### R5.1 Come ho ricontrollato
+- **Scenari rifatti** coi generatori di adesso (è cambiata la nota del 7/1): n1 ridà i 4 file del deposito identici (`cmp`); n0 e n2 per i rami del no e delle due vetrine. Controllo automatico di gennaio sul deposito: uscita 0.
+- **Copia dell'albero** con le `durate.json` vere dei reel `mc-*` e un `rendi.mjs` finto che fa come il vero: filtri `--id`, `--da`, `--a`, `--formati` (predefiniti `reel,storia,carosello,post`); cartella creata prima; `testi.md` scritto per ultimo; su un errore «✗ id» e uscita 0. `FALLISCI=<id,…>` fa fallire, `SALTA=<id>` salta. Il calendario SDG è `[]`.
+- **Filtri del montatore vero:** tutti i pezzi dei 4 file hanno un formato fra i predefiniti e un giorno dentro `--da`/`--a` del loro montaggio. Il controllo `freschi` del giro completo non dà quindi falsi allarmi per un pezzo filtrato.
+- **Strumenti delle voci:** `genera-voce-kokoro.py:39` e `genera-voce.mjs:44` scrivono `testi` con `s.voce || ''`. `vast-genera.mjs`, citato in CAMPAGNA.md:221, non è nel deposito.
+- **Scene mute oggi:** nessun reel con voce ha una scena muta, né nel deposito né negli scenari n0, n1, n2, n7, n8. Le riserve sono 6 post senza scene, e `voci-riserve/` è vuota.
+
+| Caso | Situazione | Risultato |
+|---|---|---|
+| 1 | oggi, non confermato, montaggio intero | uscita 0; 7 pezzi da parte |
+| 2 | oggi, non confermato, fallisce `mc-2027-01-20-storia-2` | uscita 1 «non montati adesso: mc-2027-01-20-storia-2»; **0 pezzi da parte**, i 7 restano in `output/mycity` (V1) |
+| 3 | `voci/mc-2027-01-15-feed` assente | uscita 1 «le voci non dicono i testi del calendario (mc-2027-01-15-feed)» |
+| 4 | la voce della scena 1 del 15/1 con uno spazio in più nel calendario | uscita 1, come sopra (osservazione) |
+| 5 | il 15/1 con la scena 6 a `voce: null` e `durate.json` scritto come dagli strumenti (`''`) | uscita 1, falso allarme; `genera-voce-kokoro.py` direbbe «voce già fatta con questi testi» (V2) |
+| 6 | no: vetrine a 0, calendari rifatti, voci non rifatte, `--solo-via` | uscita 1 «(mc-2027-01-07-feed, mc-2027-01-28-feed)» prima di montare |
+| 7 | no, voci rifatte, `--solo-via` | uscita 0; 7 rimontati; il 28/1 dice «La via aspetta la prima vetrina.» |
+| 8 | due vetrine, voci rifatte, il 28/1 fallisce con la cartella vecchia presente | uscita 1 «non montati adesso: mc-2027-01-28-feed» |
+| 9 | due vetrine, il montatore salta il 28/1 | uscita 1, come sopra |
+| 10 | due vetrine, fallisce la riserva `mc-2027-01-20-feed` | uscita 1 «non montati adesso: mc-2027-01-20-feed» |
+| 11 | come 8, ma il `testi.md` vecchio del 28/1 ha l'ora fra due ore | uscita 0 e «rimontati: 7» (osservazione) |
+| 12 | due run insieme: il secondo fallisce sul 28/1, il primo lo scrive dopo l'inizio del secondo | il secondo esce con 0 (osservazione) |
+
+#### R5.2 Lo stato di U1 e U2
+| Voce | Stato | Prova |
+|---|---|---|
+| U1 il controllo «non montati» si fidava della cartella | chiuso | `INIZIO` e `freschi()` (righe 21-28), chiamata dopo il giro completo (riga 86), dopo `--solo-via` (riga 78) e dopo ogni file di riserve (riga 120). Casi 2, 8, 9, 10: uscita 1. Lo spostamento dei pezzi viene però dopo il controllo: V1. |
+| U2 la regola del silenzio non rifaceva le voci | chiuso | Il confronto delle voci (righe 53-63) ferma prima di montare: casi 3 e 6. Il passo delle voci è in `se_non_risponde`, in `come_si_usa`, nella card #294 e nella nota del 7/1. Il confronto sbaglia sulle scene mute: V2. |
+
+#### R5.3 Difetti (2, tutti minori)
+| N | Voce | Gravità | Prova | Correzione proposta |
+|---|---|---|---|---|
+| V1 | `rimonta-tutto.sh`: `freschi` del giro completo (righe 85-86) prima dello spostamento dei pezzi che dipendono dalle vetrine (righe 87-99) | minore | Caso 2: con `confermato: false` un solo pezzo fallito fa uscire con 1 prima delle righe 87-99. I 7 pezzi col nome di Pane Quotidiano restano in `output/mycity`, nessuno in `in-attesa-vetrine`. Prima di U1 lo spostamento avveniva comunque. Se poi si rifà a mano solo il pezzo fallito (`node rendi.mjs --id …`), il pacchetto resta coi 7 pezzi non confermati. Limita il rischio la sezione «Da confermare prima di pubblicare» di `testi.md`, che apre con la nota DIPENDE. | Nel ramo `CONF != 1`: calcolare le mancanze, spostare comunque i 7 pezzi, poi uscire con 1 se mancava qualcosa. Il controllo deve cercare i 7 in `output/in-attesa-vetrine/mycity`. Riprova: il caso 2 deve uscire con 1 e lasciare 7 pezzi da parte. |
+| V2 | `rimonta-tutto.sh:57`, `testi = [x.get('voce') for x in v.get('scene', [])]` | minore, oggi non scatta | Gli strumenti scrivono una scena muta come `''`, il controllo la legge `None`, e la lista non è mai uguale. Caso 5: uscita 1 anche con la voce appena rifatta. `genera-voce-kokoro.py:40`, coi testi uguali, risponde «voce già fatta con questi testi» e non la rifà, quindi il messaggio «rifai intere quelle voci» non si può soddisfare. Le scene mute sono un formato previsto: `controlla-calendario.mjs` chiede per ogni scena «voce o null». | `testi = [x.get('voce') or '' for x in v.get('scene', [])]`, come gli strumenti. Riprova: il caso 5 deve passare, e il caso 6 deve fermarsi ancora. |
+
+#### R5.4 Osservazioni, non difetti
+- `freschi` usa l'ora del file (`-nt`). Caso 11: un `testi.md` vecchio con l'ora nel futuro passa, per esempio se l'uscita è copiata conservando le date da una macchina con l'orologio avanti. Caso 12: con due rimontaggi insieme, il secondo prende per suo il pezzo scritto dal primo. Nel caso 12 il contenuto era giusto.
+- Il confronto delle voci legge sempre `voci/<id>/durate.json`, anche per le riserve. Una riserva con voce sua starebbe in `voci-riserve/<id>`, che lo script scambia solo al montaggio (righe 112-116), e verrebbe confrontata con la voce del pezzo del calendario con lo stesso id. Oggi le riserve sono post senza voce.
+- Caso 4: una voce diversa per un solo spazio ferma il rimontaggio. Il confronto è più severo di `controlla-premium.mjs:103`, che normalizza. Rifare la voce sblocca, perché `genera-voce-kokoro.py` vede il testo diverso e la rifà.
+
+### 0000. Quarto ricontrollo del 2026-12-04 01:53
+
+Commit ricontrollato: `f0a6e8746` («Campagna per i negozianti: il rimontaggio della via si ferma se qualcosa non torna»), confrontato con `a184b4ca2`.
+
+#### 0000.0 In parole semplici, com'era alle 01:53
 **Cosa è chiuso.**
 - A zero vetrine il reel del 28 gennaio tiene l'elenco dei nomi, vuoto. I sette pezzi sono scritti anche a mano nei due programmi, e il rimontaggio li sceglie dalla nota.
 - Il rimontaggio riprende anche i pezzi già messi da parte, e si ferma se un pezzo non c'è del tutto.
@@ -56,14 +124,6 @@ I tre minori sono buchi nelle reti di sicurezza, non errori nei testi. Uno va ch
 **Due osservazioni, non difetti.**
 - La nota del reel del 7 gennaio dice ancora «se Pane Quotidiano non dice sì», anche quando il primo negozio è un altro. È solo interna.
 - Il controllo Premium si accorge delle voci vecchie, ma la campagna non lo usa dopo il rimontaggio. Oggi è rosso perché i video non sono ancora montati.
-
----
-
-## Dettagli tecnici
-
-### 0000. Quarto ricontrollo del 2026-12-04 01:53
-
-Commit ricontrollato: `f0a6e8746` («Campagna per i negozianti: il rimontaggio della via si ferma se qualcosa non torna»), confrontato con `a184b4ca2`.
 
 #### 0000.1 Come ho ricontrollato
 - **Generatori rifatti girare** su copie con l'uscita in una cartella a parte e `VETRINE=<file di prova>`. Sei scenari: n1 (il deposito), n0 (`accese 0`), bp (`['Bottega Prova']`), n2, n7 (7 vetrine, 7 nomi), n8 (`accese 8` con 6 nomi). n1 ridà i 4 file del deposito identici (`cmp`).
