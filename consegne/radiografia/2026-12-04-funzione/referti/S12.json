@@ -1,8 +1,8 @@
 {
   "sessione": "S12",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 12:59",
-  "finita": false,
+  "aggiornato": "2026-12-04 13:01",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -220,6 +220,11 @@
       }
     ],
     "file_eseguiti": [
+      {
+        "file": "package.json",
+        "comando": "npm run verify (Postgres locale acceso)",
+        "esito": "verde in 13 minuti: controllo dei tipi pulito; lint 0 errori e 57 avvisi, nessuno sui file di S12; 2800 file di prova, 17159 prove passate e 1 saltata"
+      },
       {
         "file": "package-lock.json",
         "comando": "npm audit --json",
@@ -667,12 +672,30 @@
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 0,
+    "agenti": 3,
     "permesso_regista": null,
-    "usd": null,
+    "usd": 11.48,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 36,
+      "input": 74,
+      "scritti_cache": 191484,
+      "letti_cache": 6984235,
+      "uscita": 46744,
+      "entrata_totale": 7175793
+    },
+    "token_subagenti": {
+      "agenti": 3,
+      "agenti_misurati": 3,
+      "turni": 200,
+      "input": 400,
+      "scritti_cache": 479668,
+      "letti_cache": 22484137,
+      "uscita": 171125,
+      "entrata_totale": 22964205
+    },
+    "nota": "usd = usage.cost_usd di get_session senza id (11,48 $), letto prima delle ultime scritture del referto: comprende i tre aiutanti. Nessun verificatore: tutti i 13 difetti sono minori."
   }
 }
