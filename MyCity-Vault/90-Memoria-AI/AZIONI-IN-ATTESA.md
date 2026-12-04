@@ -2168,14 +2168,15 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 ## Guarda il video per far entrare i negozi e scegli la voce (aggiunta 2026-12-04 18:12)
 - **Reparto:** @ai-video, con @regista-virale, @montatore-video, @direttore-creativo e @qa-designer.
 - **Colore:** 🔴. Il video esce in pubblico, e sopra ci vanno 21 € di pubblicità. La tua voce o la tua faccia in una pubblicità sono una tua firma.
-- **Contenuto:** è il reel del lancio di lunedì 7 dicembre alle 20:30, quello della pubblicità ai titolari. Dura 25 secondi e apre con «Hai un negozio a Piacenza?». Il file è consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/lancio-A-apertura1.mp4, e il testo dell'inserzione sta in SCALETTA.md, nella stessa cartella. Non costa niente. Il controllo automatico lo dà verde e il giudice tecnico l'ha ricontrollato. Il giudice creativo dice che con la voce sintetica sembra ancora una pubblicità. Hai tre strade:
+- **Contenuto:** è il reel del lancio di lunedì 7 dicembre alle 20:30, quello della pubblicità ai titolari. Dura 25 secondi e apre con «Hai un negozio a Piacenza?». Il file è consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/lancio-A-apertura1.mp4, e il testo dell'inserzione sta in SCALETTA.md, nella stessa cartella. Non costa niente. Il controllo automatico lo dà verde e il giudice tecnico l'ha ricontrollato. Alle 18:35 hai chiesto immagini vere al posto dei disegni, e hai firmato fino a 3 $ su vast.ai. Le scritte e la voce restano; sotto arrivano 8 scene vere di Piacenza a dicembre. Ti mando il video nuovo appena è montato e controllato. Il giudice creativo dice che con la voce sintetica sembra ancora una pubblicità. Per la voce hai tre strade:
   - **A così com'è.** Esce lunedì con la voce sintetica.
   - **A con la tua voce.** Rileggi col telefono le 8 frasi della scaletta, in 10 minuti, e me le mandi. Rimonto il video con la tua voce entro un'ora.
   - **A e B insieme.** Giri 15 minuti col telefono sotto un portico con le luci, sabato 5 o domenica 6 verso le 16:30. La scaletta B dice cosa riprendere. Poi la pubblicità mette a confronto i due video.
 - **Cosa cambia:** dal 7 dicembre i titolari di Piacenza vedono il video, e chi è interessato ti scrive ENTRO in privato.
 - **Se va bene:** rispondi «ok video A», «ok video con la mia voce» oppure «ok video A e B». Dopo due giorni di pubblicità ti dico quanti messaggi ENTRO sono arrivati e quanto è costato ognuno.
 
-## Firma la prima prova del generatore di video su vast.ai, con tetto 2,50 $ (aggiunta 2026-12-04 12:50)
+## Firma la prima prova del generatore su vast.ai, fino a 2,50 $ (aggiunta 2026-12-04 12:50, superata 18:45)
+**Stato:** 🗄️ SUPERATA 2026-12-04 18:45. Alle 18:35 hai firmato le clip vere per il video dei negozi, fino a 3 $. Quella è la prima prova del generatore sulla scheda vera, con un video che serve davvero. Questa non va più firmata: la tengo solo per memoria.
 - **Reparto:** @tecnico-video-ai.
 - **Colore:** 🔴. Spesa: restano 2,68 $ su 10.
 - **Contenuto:** creativi/generatore, piano esempi/pane-quotidiano.json: Wan 2.2, 3 varianti a scena, giudice, rifinitura. Stima: 0,89 $ in 64 minuti. Il programma smette di generare quando arriva al tetto. La scheda però oggi non si spegne da sola. L'ha trovato il secondo collaudo, alle 15:40 del 4/12, e la correzione è in corso. Non firmare prima che sia chiusa.
