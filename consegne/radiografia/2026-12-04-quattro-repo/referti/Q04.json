@@ -1,7 +1,7 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:32",
+  "aggiornato": "2026-12-04 14:34",
   "finita": false,
   "lotti": [
     {
@@ -844,8 +844,8 @@
       "repo": "mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
     },
     {
       "id": "Q04-002",
@@ -858,8 +858,8 @@
       "repo": "mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
     },
     {
       "trovato_da": "L01",
@@ -1019,13 +1019,13 @@
       "riservato": true,
       "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
       "file": "(nel referto privato)",
-      "severita": "grave",
+      "severita": "minore",
       "dimensione": "semine",
       "repo": "mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
     },
     {
       "trovato_da": "L06",
