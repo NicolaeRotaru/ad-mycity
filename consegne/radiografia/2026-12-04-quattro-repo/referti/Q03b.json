@@ -1,7 +1,7 @@
 {
   "sessione": "Q03b",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:12",
+  "aggiornato": "2026-12-04 14:16",
   "finita": true,
   "lotti": [
     {
@@ -1335,8 +1335,8 @@
   "conto": {
     "agenti": 5,
     "permesso_regista": null,
-    "usd": null,
-    "usd_perche": "get_session senza id, letto alle 2026-12-04 14:12 dopo il push del referto, non porta ancora usage.cost_usd: il contatore si aggiorna a fine turno e questa sessione è ancora nel suo primo turno; il numero vero arriva alla regista con un messaggio dopo il prossimo risveglio.",
+    "usd": 7.08,
+    "usd_perche": "usage.cost_usd di get_session senza id, letto alle 2026-12-04 14:16 dopo il push del referto finito: 7,08 $ (7,07824522), cioè il 20% del budget di 35 $. Lo stesso usage conta 12,57 milioni di token letti dalla cache, quindi comprende anche gli aiutanti. Non contiene quest'ultimo passo (questo commit e il messaggio alla regista).",
     "token_sessione": {
       "con_letture_cache": 5261303,
       "senza_letture_cache": 268011,
