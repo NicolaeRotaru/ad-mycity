@@ -1,0 +1,290 @@
+{
+  "collaudatore": "K01",
+  "riparatori": [
+    "R04",
+    "R03",
+    "R10"
+  ],
+  "aggiornato": "2026-12-04 23:58",
+  "finita": true,
+  "voci": [
+    {
+      "id": "R04-001",
+      "chiave": "api-backend|se nicola archivia un negozio che ha ordini pagati ancora aperti, il sito risponde «fatto» e nessuno prepara più quegli ordini: il negozio non può più entrare per accettarli o prepararli",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r1 --base 7e31603585aab49165cae7ff65f92042588952ad^ --file lib/account/archiviazione.ts,app/api/admin/users/[id]/archivia/route.ts --prove tests/unit/riparazione-r04-archivio-ordini-aperti.test.ts --json"
+      },
+      "nota": "Rimessa 0. chiude_tutta (revisore A): parziale. Il blocco vale per le archiviazioni nuove, con la stessa regola della 572. Restano scoperti la rotta delete su un negozio già archiviato (app/api/admin/users/[id]/delete/route.ts:70-79 e lib/account/cancellazione.ts:1301 guardano solo la cassa del fattorino) e il sorvegliante, che non segnala gli archiviati con ordini aperti. La prova non morde sul ramo «ordine aperto»: tre mutanti restano verdi (aperto solo se NEW, PAID tolto, contanti solo se NEW), perché ogni ordine aperto della prova ha anche un bonifico HELD o AWAITING_REMITTANCE (lib/account/archiviazione.ts:63,70). nata_rotta (revisore B, riletto da K01): un ordine consegnato con contestazione persa prima del bonifico resta con payout_status HELD per sempre (lib/stripe/webhook/dispute.ts:508 non lo cambia; app/api/cron/release-payouts/route.ts:94 esclude LOST). Ora quel negozio non si archivia più, e il 409 chiede «chiudili o annullali», cosa impossibile su un consegnato. Lo stesso blocco senza uscita c'è per PENDING_SELLER_ONBOARDING di un negozio che smette. Caso raro, visto leggendo il codice e non provato con un ordine."
+    },
+    {
+      "id": "R04-002",
+      "chiave": "api-backend|un ordine pagato con la carta, annullato e mai rimborsato, non fa suonare nessun allarme: il sorvegliante risponde «nessuna anomalia» mentre il cliente ha pagato per niente",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r1 --base bb25e178d6b12da7d10862798d5913cf68a22d3c^ --file app/api/cron/operational-alerts/route.ts,app/api/cron/expire-stale-orders/route.ts --prove tests/unit/riparazione-r04-sorvegliante-soldi-fermi.test.ts,tests/unit/riparazione-r04-giro-scaduti-tempo-e-errore.test.ts --json"
+      },
+      "nota": "Rimessa 0. nata_rotta regge (revisore B): contanti, ordini già rimborsati, ordini a totale 0 e ordini in attesa della divisione non entrano nell'allarme; la correzione è intera alla testa. chiude_tutta (revisore A): parziale. Il controllo copre giro degli scaduti, annullo a mano e rimborso respinto. Salta però l'annullato con la carta ancora PAID e refunded_amount_cents già pari al totale: è il rimborso prenotato e mai uscito (lib/stripe/payout.ts:2989 prenota, :3101 chiama Stripe, :3213 se lo storno della prenotazione cade scrive solo nel log). La prova pretende che lì l'allarme taccia (tests/unit/riparazione-r04-sorvegliante-soldi-fermi.test.ts:118; app/api/cron/operational-alerts/route.ts:618). In più il limite di 50 righe si applica prima del filtro in JS (operational-alerts/route.ts:612-618)."
+    },
+    {
+      "id": "R04-003",
+      "chiave": "api-backend|una pagina o una rotta che va in errore non entra nel conto degli errori: con sentry spento l'allarme degli errori del sito non suona, e la pagina di salute dice che li conta",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r1 --base 6a134a6eb20b2c8ac30a26b30527897a3e38e60d^ --file instrumentation.ts,lib/logger.ts --prove tests/unit/riparazione-r04-errori-non-catturati.test.ts --json"
+      },
+      "nota": "Rimessa 0. Il codice conta senza condizioni sia le rotte sia le pagine. La prova però usa solo routeType 'route': la variante che conta solo le rotte («if (args[2].routeType==='route')») resta verde, 3 su 3. Il caso «pagina» della voce non ha una prova che morde. Effetto accanto, minore: un errore scritto con logger.error e poi rilanciato da una pagina server si conta due volte (app/u/[handle]/page.tsx:65-66 e :75-76); gonfia solo il numero, perché l'allarme scatta già a 1."
+    },
+    {
+      "id": "R04-004",
+      "chiave": "deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r1 --base 1fd186b78fdf0a9c04f026cc8727e9068202a1fb^ --file lib/email/client.ts,app/api/health/route.ts --prove tests/unit/riparazione-r04-posta-spenta-si-dice.test.ts --json"
+      },
+      "nota": "Rimessa 0. Il codice regge: l'errore c'è solo con VERCEL_ENV=production, la riga della posta in /api/health compare solo a chi ha il segreto, la prova morde. Resta a Nicola la configurazione (RESEND_API_KEY, RESEND_FROM e SUPPORT_EMAIL su Vercel in Production, Redeploy, ordine di prova). Rischio accanto, verificato da K01: con la posta spenta ogni sendEmail scrive logger.error (lib/email/client.ts:107-110). Lo fa anche il giro send-emails, una volta per riga in coda ogni 10 minuti (app/api/cron/send-emails/route.ts:527,577). Così l'allarme ERRORI_DEL_SITO resta sempre acceso finché la posta è spenta, e un errore vero non si distingue."
+    },
+    {
+      "id": "R04-005",
+      "chiave": "pagamenti-stripe|se dopo un rimborso parziale non si riesce a scrivere la quota del negozio, il negozio viene pagato per intero e nessuno lo sa; sui contanti l'avviso a nicola dice pure che la quota è già tolta",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r1 --base 921142d09f3e87696ce99f1e8654458a816918ed^ --file lib/stripe/payout.ts --prove tests/unit/riparazione-r04-quota-non-scritta.test.ts --json"
+      },
+      "nota": "Rimessa 0. nata_rotta regge (revisore B): un solo chiamante; un ritentativo non dà doppio credito (chiave 412, 23505 nel portafoglio). chiude_tutta (revisore A): parziale. Carta e contanti ricevono l'avviso giusto e «già tolta» non parte più. Ma il bonifico non si ferma: il negozio resta pagato per intero se nessuno legge l'avviso. La prova morde solo sull'errore di scrittura: rimettendo il vecchio comportamento sulle altre due cadute (rilettura caduta, ordine che cambia a ogni tentativo) resta verde (lib/stripe/payout.ts:1805,1827). Minori visti da B: l'avviso «quota non tolta» sui contanti dice «versa in meno da Da versare» anche quando li paga Stripe (payout.ts:3366); un errore di scrittura arrivato dopo una scrittura riuscita fa partire «riprendi X» su una quota già tolta (payout.ts:1786)."
+    },
+    {
+      "id": "R04-006",
+      "chiave": "pagamenti-stripe|storno parziale di un bonifico al negozio: se il sito lo prende per totale nessuna prova se ne accorge, e il resto non si riprende più",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r1 --base 8fdca567179ac2e1e994e9fbb23cd9e32ebdc323 --file lib/stripe/webhook/trasferimenti.ts --prove tests/unit/riparazione-r04-storno-parziale-e-fattorino.test.ts --json  (worktree a e760459a; base = mutante costruito da K01 su e760459a^ con «const eTotale = true» in lib/stripe/webhook/trasferimenti.ts, cioè lo storno parziale preso per totale; uscita 0 anche col secondo mutante a8f2b742622965daac11197bb4e25581bb25f91a, «stornato > totale»)"
+      },
+      "nota": "Voce di sole prove: non c'è un file corretto da togliere. K01 ha costruito due commit mutanti sulla base della voce, in lib/stripe/webhook/trasferimenti.ts: «const eTotale = true», cioè ogni storno preso per totale, e «stornato > totale». prova-rimessa.mjs con --base sul mutante dà uscita 0 tutte e due le volte; il revisore B ha ucciso anche i tre mutanti del riparatore. Quindi sulla rotta del webhook la prova regge. chiude_tutta (revisore A): parziale. La voce nomina anche lib/stripe/payout.ts: lì, in stornoDelRimborsoConLaChiave, il parziale preso per totale lascia verdi tutte le 1011 prove di rimborso e storno (payout.ts:1390). «Il resto si riprende» non ha nessuna prova da capo a fondo (storno parziale, poi rimborso, poi storno del resto)."
+    },
+    {
+      "id": "R04-007",
+      "chiave": "qa-flussi|il negozio non vede quale taglia o formato ha scelto il cliente: nella scheda ordine due magliette s e l sembrano la stessa cosa, e prepara quella sbagliata",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r2 --base 88711fbc28c16756eac4aa8a455d38ae9cc9bde9^ --file app/seller/orders/[id]/page.tsx --prove tests/unit/riparazione-r04-variante-da-preparare.test.ts --json"
+      },
+      "nota": "Rimessa 0. La variante si vede solo nel riquadro «Da preparare» della scheda ordine del negozio. La riga dell'ordine e la pagina del cliente la mostravano già, e la rotta dei contanti la scriveva già. La pagina del fattorino non la mostra (app/rider/orders/[id]/page.tsx:745). L'email «Nuovo ordine» al negozio non elenca nessun articolo. La prova guarda solo la parola nell'HTML: con la variante messa in un attributo invisibile (sr-only, data-v) resta verde, 3 su 3."
+    },
+    {
+      "id": "R04-008",
+      "chiave": "qa-flussi|chi ritira in negozio e paga in contanti al banco legge sulla pagina dell'ordine «paghi al fattorino alla consegna», anche quando l'ordine è pronto in negozio",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r2 --base 5c819487ae16016a00a3fd3acb215ac4e902c754^ --file lib/ordini/riepilogo-ordine.ts,app/orders/[id]/page.tsx --prove tests/unit/riparazione-r04-ritiro-paghi-al-banco.test.ts --json"
+      },
+      "nota": "Rimessa 0. La frase della voce è chiusa nel codice: in NEW, ACCEPTED e READY esce «Paghi … in contanti in negozio», e la consegna a casa dice ancora «al fattorino». Ma la prova non monta la pagina in NEW: con la testata vecchia rimessa solo in NEW resta verde, 8 su 8. Sulla stessa pagina, su un ritiro, restano testi di consegna: «Ordine consegnato!» (app/orders/[id]/page.tsx:412 e :574), «Consegna confermata.» (:718), «Al fattorino non devi niente.» per il ritiro pagato con la carta (:920)."
+    },
+    {
+      "id": "R04-009",
+      "chiave": "api-backend|se lo staff accoglie due volte, l'autore riceve due avvisi e la data di quando è stata nascosta si perde",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r2 --base fe3d433e6dc63a2f4f7e978f53f22155ae224792^ --file app/api/admin/segnalazioni/accogli/route.ts --prove tests/unit/riparazione-r04-accogli-due-volte.test.ts --json"
+      },
+      "nota": "Rimessa 0. Il filtro nascosta_il IS NULL sta dentro la scrittura, quindi regge anche due clic insieme. Il revisore A ha provato il ramo delle recensioni dei negozi con una prova temporanea, poi tolta: regge. Limiti: la prova del riparatore copre solo le recensioni dei prodotti (due mutanti sul ramo dei negozi restano verdi); se la lettura di controllo cade, la risposta dice «giaAssente» invece di «giaNascosta», con lo stato giusto (app/api/admin/segnalazioni/accogli/route.ts:79). «Rimetti» cliccato due volte manda ancora due avvisi (accogli/route.ts:60-63): è il ramo opposto, fuori dalla voce."
+    },
+    {
+      "id": "R04-010",
+      "chiave": "api-backend|il riassunto ai delle recensioni ignora l'errore di lettura e risponde come se non ci fossero recensioni",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r2 --base 07863f7db86db9e241299b7094c6da07f04eb899^ --file app/api/ai/reviews-summary/route.ts --prove tests/unit/riparazione-r04-riassunto-errore.test.ts --json"
+      },
+      "nota": "Rimessa 0. L'errore di lettura risponde 500 e finisce nel log; la prova morde. Limiti: la prova non copre la seconda lettura, quella senza la colonna nascosta_il (app/api/ai/reviews-summary/route.ts:109); una lettura caduta del prodotto risponde ancora «Prodotto non trovato» 404 (route.ts:90-96)."
+    },
+    {
+      "id": "R04-012",
+      "chiave": "api-backend|il cron degli ordini scaduti ricopia la logica di annullo invece di usare annullaerimborsa",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r2 --base 76f24cf6ede63f361e35b46fe790c752bf887eb7^ --file lib/ordini/annulla.ts,app/api/cron/expire-stale-orders/route.ts --prove tests/unit/riparazione-r04-annullo-merce-un-passo-solo.test.ts --json"
+      },
+      "nota": "Rimessa 0. nata_rotta regge (revisore A): tolta la correzione solo dal giro degli scaduti, la prova diventa rossa sul comportamento (il credito non torna). annullaERimborsa si comporta come prima, e le 541 prove vicine sono verdi. chiude_tutta: parziale. Il giro ricopia ancora l'annullo: il passaggio NEW→CANCELED, la regia di rimborso e rimessa in coda, il motivo del credito. In comune c'è solo la merce, e per la merce c'era già un passo comune (rimettiLaMerceAScaffale in lib/ordini/rimessa-a-scaffale.ts): ora le strade verso la stessa chiamata sono tre (app/api/cron/expire-stale-orders/route.ts:467, lib/ordini/annulla.ts:653)."
+    },
+    {
+      "id": "R04-013",
+      "chiave": "api-backend|con la posta spenta, la campanella del contante scrive «l'email «email «nuovo ordine» al negozio»»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r3 --base 2a8531ed46bccf6d16de1571e9babd58b0932b54^ --file app/api/orders/cod/route.ts --prove tests/unit/riparazione-r04-campanella-del-contante.test.ts --json"
+      },
+      "nota": "Rimessa 0. La prova esegue la rotta vera e diventa rossa anche con un'altra variante del doppione («email Nuovo ordine»). La causa vera resta in lib/stripe/webhook/posta-non-partita.ts:116,119: lo stesso doppione c'è nella campanella dei rimborsi (lib/stripe/webhook/rimborsi.ts:445), fuori dalla voce."
+    },
+    {
+      "id": "R04-014",
+      "chiave": "api-backend|il modulo /sell accetta la partita iva «00000000000» che poi l'approvazione rifiuta",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r3 --base f69313603e7aec2e04735874eae197ab3ebe4237^ --file app/api/seller/apply/route.ts --prove tests/unit/riparazione-r04-piva-di-zeri.test.ts --json"
+      },
+      "nota": "Rimessa 0. Il modulo usa la stessa funzione partitaIvaValida dell'approvazione, con la stessa pulizia del testo; la PATCH dei bonifici usa lo stesso schema. Rimettendo il difetto (11 zeri accettati) 2 prove diventano rosse. Alla testa R04-014 e R04-015 convivono. Limite: la prova copre solo la POST."
+    },
+    {
+      "id": "R04-015",
+      "chiave": "api-backend|se la partita iva entra dal modulo dei bonifici l'avviso a nicola dice «dati fiscali cambiati» e non se il negozio si può approvare",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r3 --base 100cbb2c7971a28da7f00393f6b177173f022f00^ --file app/api/seller/apply/route.ts --prove tests/unit/riparazione-r04-piva-bonifici-avviso.test.ts --json"
+      },
+      "nota": "Rimessa 0. Il corpo dell'avviso ora dice se il negozio si può approvare, ma il titolo dice ancora «Dati fiscali del negozio cambiati». La prova non morde sulla lettura delle quattro colonne di chi firma: tolte dalla select resta verde, e il sito direbbe «manca chi firma» anche a un negozio completo (app/api/seller/apply/route.ts:502). Rompe accanto, minore: per un negozio in attesa alla prima partita IVA l'avviso non elenca più gli altri dati cambiati nello stesso salvataggio, cioè ragione sociale, indirizzo, PEC e SDI (route.ts:504-507)."
+    },
+    {
+      "id": "R03-002",
+      "chiave": "architettura|il titolare conferma dal link un prezzo, ma l'ordine a sdg e la pagina dell'agente gli fanno ritirare quello vecchio",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r3 --base da36ba7191728eb9432f880b59b52d48b3125947^ --file lib/agenzia/abbonamento-contanti.ts --prove tests/unit/riparazione-r03-prezzo-confermato.test.ts --json"
+      },
+      "nota": "Rimessa 0. nata_rotta regge (revisore B): il link e canoneDelLink leggono lo stesso listino; ordini_sdg è unico per seller_id; con l'ordine già nato, o con una lettura caduta, la riga non cambia; nessun prezzo concordato viene sovrascritto. chiude_tutta (revisore D): parziale. Senza ordine di SDG il caso è chiuso, a fascia uguale e a fascia diversa. Con l'ordine già nato no. Il link mostra 200 € (primo mese 100 €), il titolare conferma, e la pagina dell'agente dice «ritira 300 €, poi 600 €». A fascia diversa la riga passa al Business a 200 €, ma l'ordine resta Base a 600 €, perché l'upsert ha ignoreDuplicates (lib/agenzia/abbonamento-contanti.ts:106, lib/agenzia/ordine-sdg.ts:211). La prova del riparatore tiene questo buco per giusto (tests/unit/riparazione-r03-prezzo-confermato.test.ts:174)."
+    },
+    {
+      "id": "R03-001",
+      "chiave": "ai-endpoints|il filtro che toglie dalla scheda le promesse oltre l'abbonamento è spento sul premium e non capisce «a settimana»",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r3 --base f42cd092c9862219236e93a43aaf68cbbbc99851^ --file lib/agenti/scheda.ts --prove tests/unit/riparazione-r03-filtro-promesse.test.ts --json"
+      },
+      "nota": "Rimessa 0, e la prova morde: spento il moltiplicatore solo nel Premium, diventa rossa. Rompe accanto, verificato da K01 nel codice: le parole si ripuliscono togliendo il trattino (lib/agenti/scheda.ts:315), quindi «3-4 video brevi al mese» diventa 34 e «15-20 post al mese» diventa 1520. Nel Premium ora questi testi giusti vengono scartati, mentre sulla base passavano. Chiude solo in parte: su 30 frasi da scartare il revisore ne ha viste passare ancora 14. Esempi: «2 video/settimana», «post giornalieri» e «video ogni giorno» senza numero, «un post quotidiano», «un contenuto al giorno», «tre post la settimana», «un reel due volte a settimana», «venticinque/quaranta/quattordici post» (scheda.ts:281,323). lib/agenzia/ordine-sdg.ts passa dal filtro nuovo. lib/agenti/attivita.ts:114 invece legge il testo già salvato negli ordini nati prima, che nessuno rifiltra."
+    },
+    {
+      "id": "R03-003",
+      "chiave": "microcopy|il negoziante entrato gratis riapre il link e legge che l'abbonamento si paga in contanti",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Già riparato prima, guardato da K01 alla base aa6954b4. All'accettazione «gratis» fascia_scelta si scrive null (lib/agenzia/preventivo-col-codice.ts:244). La pagina dell'abbonamento mostra «Sei su MyCity gratis, senza abbonamento» con fascia vuota e nessun abbonamento attivo (app/preventivo/[codice]/(demo)/abbonamento/page.tsx:93-95). Il riquadro dei contanti compare solo con fasciaScelta valorizzata (:98-103). Riaprire il link da accettato porta lì (app/preventivo/[codice]/page.tsx:58). La prova del riparatore, rimessa contro il codice di prima di mycity#416, diventa rossa."
+    },
+    {
+      "id": "R03-004",
+      "chiave": "frontend-ux|prima della migrazione 999zm il «sì» con abbonamento del venditore non si vede fermo sul link",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r3 --base 67b05f008c31a47afd349046f915d13ffb41b91b^ --file app/preventivo/[codice]/page.tsx --prove tests/unit/riparazione-r03-si-con-abbonamento.test.ts --json"
+      },
+      "nota": "Rimessa 0. Il revisore D ha tolto la correzione una metà alla volta (prima solo l'introduzione, poi solo ConfermaAbbonamento): la prova diventa rossa tutte e due le volte. Quello che la pagina manda al server non cambia, perché la casella era già spuntata di partenza. Senza la colonna 999zm il «no» dell'agente è già rifiutato in app/api/agente/aggiungi/route.ts:173, quindi il «sì» fisso sul link è coerente. 147 file di prove di agenti e agenzia verdi, tsc 0."
+    },
+    {
+      "id": "R10-005",
+      "chiave": "rls-database|manca la colonna della scadenza del documento d'identità: si può controllare solo patente e polizza",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Già riparato prima, guardato da K01 alla base aa6954b4. migrations/999y_freno_avviso_scadenza_e_carrello.sql:155 aggiunge profiles.kyc_id_doc_expires_on date. La colonna è in lib/database.types.ts:2563 e la legge la scheda dello staff (app/api/kyc/documenti-rider/[id]/route.ts:47,70); nessuna migrazione dopo la toglie. La voce, «manca la colonna», è chiusa. Resta fuori, come dice la 999y stessa: alla base nessuna rotta scrive la data (caricamento del documento) e nessuna regola la guarda, quindi oggi vale null per tutti."
+    }
+  ],
+  "campione": {}
+}
