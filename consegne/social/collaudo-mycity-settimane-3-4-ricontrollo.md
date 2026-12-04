@@ -10,7 +10,7 @@ note: 0 bloccanti, 1 grave, 11 minori. Dei 20 difetti MyCity del primo referto 1
 
 # Ricontrollo dei social di MyCity, 17-30 dicembre
 
-**Esito: da correggere, per un solo difetto grave, nel reel del 29 dicembre.**
+**In due righe:** esito da correggere, per un solo difetto grave, nel reel del 29 dicembre.
 **Gli altri 55 pezzi su 56 possono andare in coda: hanno al massimo difetti minori.**
 
 ## In parole semplici
@@ -34,13 +34,13 @@ L'insegna è nitida, a metà schermo, e resta circa 10 secondi su 29: anche nell
 Per esempio, nell'ultima scena la voce dice «E la vetrina resta accesa», e mezzo schermo più su si legge «Rouable Reiáin f/2».
 Questa immagine l'aveva suggerita il primo collaudo, per togliere un'altra insegna inventata. Nessuno aveva guardato le scritte dentro l'immagine nuova.
 
-## Cosa cambia per Nicola
+## Cosa cambia per te
 55 pezzi su 56 possono andare in coda.
 Gli 11 difetti minori si correggono al prossimo rimontaggio, ma non fermano niente.
 Il reel del 29 dicembre invece è fermo: va rifatta l'immagine delle ultime tre scene, poi va rimontato.
 Detto in un altro modo: il lavoro di stanotte regge, tranne un'insegna.
 
-## Cosa deve fare
+## Cosa devi fare
 Una decisione. Le strade sono due, la prima è quella che raccomando.
 - **Rifare l'immagine della vetrina su vast.ai.** Una scheda noleggiata rifà la foto e la clip senza insegna. Con lo stesso noleggio si rifanno anche tre immagini con difetti minori: la targhetta «50mm» del 29, le figurine sul tavolo del 25 e il cartellino «85mm» del 23. Costo stimato: fino a circa 1,5 $, quasi tutto per scaricare i modelli sulla scheda. È una spesa vera, quindi serve la tua firma.
 - **Strada gratis: ritagliare la clip che c'è già.** Si stringe l'inquadratura sulla vetrina, così l'insegna resta fuori. Non costa niente, ma l'immagine diventa più morbida, perché va ingrandita di circa 1,7 volte. Va guardata dopo il rimontaggio.

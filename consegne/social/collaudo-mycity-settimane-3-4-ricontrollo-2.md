@@ -35,14 +35,14 @@ Il suo colore cambia fra un fotogramma e l'altro quanto il muro lì accanto, che
 Il resto del reel è uguale a stanotte: 29,146 secondi, stessa voce, stesso volume, nessun volto.
 Detto in breve: il reel del 29 dicembre adesso può andare in coda, come gli altri 55 pezzi su 56.
 
-## Cosa cambia per Nicola
+## Cosa cambia per te
 
 - I pezzi di MyCity dal 17 al 30 dicembre possono andare in coda tutti, 56 su 56. Restano 12 difetti minori, che non fermano niente.
 - Il noleggio di una scheda grafica su vast.ai, un sito che affitta computer a ore, per rifare la vetrina non serve più. Era la strada a pagamento del referto di stanotte, fino a circa 1,5 $.
 - Il noleggio resta utile solo per rifare tre immagini con difetti minori: la targhetta «50mm» del 29, le figurine del 25, il cartellino «85mm» del 23.
 - Il controllo automatico dei pezzi premium era rosso solo per il collaudo. Con questo referto è verde: l'ho rifatto girare dopo averlo scritto.
 
-## Cosa deve fare
+## Cosa devi fare
 
 - Niente di urgente: il reel del 29 dicembre non aspetta più una tua firma di spesa.
 - Quando vuoi: decidere se fare il noleggio per i minori. È una spesa vera, quindi serve la tua firma.
