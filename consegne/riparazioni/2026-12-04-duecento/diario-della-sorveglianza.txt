@@ -13,9 +13,9 @@
 2026-12-04 22:57 · R11 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-04 22:57 · R12 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-04 22:57 · onda 1 · prova-unione ⏳
-2026-12-04 22:58 · R07 · guardia 🔴 prova comune riparazione-r16-residenza-dal-profilo.test.tsx · referto ⏳ · unione ✅ · rimessa alla base, voce in serve_file_altrui
-2026-12-04 22:58 · R08 · guardia 🔴 prova comune piu-account-e-cambio-senza-uscire.test.tsx · referto ⏳ · unione ✅ · rimessa alla base, R08-016 in serve_file_altrui
-2026-12-04 22:58 · R09 · guardia ✅ · referto ⏳ · unione ✅ · nessuna
+2026-12-04 22:58 · R07 · guardia 🔴 prova comune riparazione-r16-residenza-dal-profilo.test.tsx · referto ⏳ · unione ⏳ (non misurata: rami non tutti spinti) · rimessa alla base, voce in serve_file_altrui
+2026-12-04 22:58 · R08 · guardia 🔴 prova comune piu-account-e-cambio-senza-uscire.test.tsx · referto ⏳ · unione ⏳ (non misurata: rami non tutti spinti) · rimessa alla base, R08-016 in serve_file_altrui
+2026-12-04 22:58 · R09 · guardia ✅ · referto ⏳ · unione ⏳ (non misurata: rami non tutti spinti) · nessuna
 2026-12-04 22:58 · R10 · R10-001 fa cadere la prova comune ogni-servizio-ha-la-sua-voce-nel-menu.test.tsx:172 · referto ⏳ · unione ⏳ · fuori dal ramo, serve_file_altrui (verify deve essere verde)
 2026-12-04 22:58 · R01 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-04 22:58 · R02 · in lavoro · guardia 🔴 · referto ⏳ 16 voci · unione (sotto) · nessuna
@@ -30,6 +30,6 @@
 2026-12-04 22:58 · R11 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-04 22:58 · R12 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-04 22:58 · onda 1 · prova-unione ⏳
-2026-12-04 22:59 · R02 · guardia 🔴 due prove comuni (ai-negozi-diciamo-un-prezzo-solo, onda3-r17-009) · referto ⏳ · unione ✅ · rimesse alla base, voci in serve_file_altrui se cadono
-2026-12-04 22:59 · R08 · guardia ✅ dopo la correzione · referto ⏳ · unione ✅ · nessuna
-2026-12-04 22:59 · R07 · guardia 🔴 ancora (messaggio mandato alle 22:57) · referto ⏳ · unione ✅ · si riguarda al giro dopo
+2026-12-04 22:59 · R02 · guardia 🔴 due prove comuni (ai-negozi-diciamo-un-prezzo-solo, onda3-r17-009) · referto ⏳ · unione ⏳ (non misurata: rami non tutti spinti) · rimesse alla base, voci in serve_file_altrui se cadono
+2026-12-04 22:59 · R08 · guardia ✅ dopo la correzione · referto ⏳ · unione ⏳ (non misurata: rami non tutti spinti) · nessuna
+2026-12-04 22:59 · R07 · guardia 🔴 ancora (messaggio mandato alle 22:57) · referto ⏳ · unione ⏳ (non misurata: rami non tutti spinti) · si riguarda al giro dopo
