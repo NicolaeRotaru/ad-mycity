@@ -1,0 +1,496 @@
+{
+ "scritto": "2026-12-04 21:38",
+ "da": "regista B sesta",
+ "voci": 177,
+ "riaperte": 3,
+ "non_entrate": {
+  "Q02b-128": "doppione di Q03-067 (controllo finale)",
+  "Q02-005": "doppione di S04-001 della parte A"
+ },
+ "aree_ricondotte_al_vocabolario": {
+  "G01-029": {
+   "da": "fatti-coerenza",
+   "a": "microcopy"
+  },
+  "G01-030": {
+   "da": "fatti-coerenza",
+   "a": "microcopy"
+  },
+  "G01-031": {
+   "da": "fatti-coerenza",
+   "a": "microcopy"
+  },
+  "G01-043": {
+   "da": "dati-personali",
+   "a": "privacy-legale"
+  },
+  "Q01-064": {
+   "da": "affidabilita",
+   "a": "api-backend"
+  },
+  "Q01-065": {
+   "da": "affidabilita",
+   "a": "api-backend"
+  },
+  "Q01-067": {
+   "da": "affidabilita",
+   "a": "api-backend"
+  },
+  "Q01-068": {
+   "da": "affidabilita",
+   "a": "api-backend"
+  },
+  "Q02b-001": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-002": {
+   "da": "dati",
+   "a": "api-backend"
+  },
+  "Q02b-003": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-004": {
+   "da": "tipi",
+   "a": "architettura"
+  },
+  "Q02b-005": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-006": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-013": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-014": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-015": {
+   "da": "dati",
+   "a": "api-backend"
+  },
+  "Q02b-016": {
+   "da": "leggibilità",
+   "a": "architettura"
+  },
+  "Q02b-017": {
+   "da": "sicurezza",
+   "a": "sicurezza-auth"
+  },
+  "Q02b-031": {
+   "da": "logica-business",
+   "a": "api-backend"
+  },
+  "Q02b-032": {
+   "da": "logica-business",
+   "a": "api-backend"
+  },
+  "Q02b-047": {
+   "da": "privacy",
+   "a": "privacy-legale"
+  },
+  "Q02b-048": {
+   "da": "privacy",
+   "a": "privacy-legale"
+  },
+  "Q02b-063": {
+   "da": "duplicati",
+   "a": "architettura"
+  },
+  "Q02b-064": {
+   "da": "posto",
+   "a": "architettura"
+  },
+  "Q02b-077": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-092": {
+   "da": "sicurezza",
+   "a": "api-backend"
+  },
+  "Q02b-093": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-094": {
+   "da": "privacy",
+   "a": "privacy-legale"
+  },
+  "Q02b-095": {
+   "da": "soldi",
+   "a": "pagamenti-stripe"
+  },
+  "Q02b-111": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-112": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-113": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-127": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-129": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-130": {
+   "da": "leggibilità",
+   "a": "architettura"
+  },
+  "Q02b-131": {
+   "da": "dati",
+   "a": "api-backend"
+  },
+  "Q02b-132": {
+   "da": "dati",
+   "a": "api-backend"
+  },
+  "Q02b-147": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q02b-148": {
+   "da": "riservata",
+   "a": "rls-database"
+  },
+  "Q02b-149": {
+   "da": "affidabilità",
+   "a": "api-backend"
+  },
+  "Q03-001": {
+   "da": "pagine-admin",
+   "a": "stati-ui"
+  },
+  "Q03-002": {
+   "da": "pagine-admin",
+   "a": "stati-ui"
+  },
+  "Q03-003": {
+   "da": "pagine-admin",
+   "a": "stati-ui"
+  },
+  "Q03-004": {
+   "da": "pagine-admin",
+   "a": "stati-ui"
+  },
+  "Q03-005": {
+   "da": "pagine-admin",
+   "a": "stati-ui"
+  },
+  "Q03-018": {
+   "da": "pagine-carrello",
+   "a": "stati-ui"
+  },
+  "Q03-019": {
+   "da": "pagine-notifiche",
+   "a": "stati-ui"
+  },
+  "Q03-020": {
+   "da": "pagine-messaggi",
+   "a": "stati-ui"
+  },
+  "Q03-021": {
+   "da": "pagine-agente",
+   "a": "stati-ui"
+  },
+  "Q03-022": {
+   "da": "pagine-vicino",
+   "a": "stati-ui"
+  },
+  "Q03-023": {
+   "da": "pagine-liste",
+   "a": "stati-ui"
+  },
+  "Q03-024": {
+   "da": "pagine-notifiche",
+   "a": "stati-ui"
+  },
+  "Q03-037": {
+   "da": "pagine-seller",
+   "a": "stati-ui"
+  },
+  "Q03-038": {
+   "da": "pagine-seller",
+   "a": "stati-ui"
+  },
+  "Q03-039": {
+   "da": "pagine-rider",
+   "a": "stati-ui"
+  },
+  "Q03-040": {
+   "da": "pagine-seller",
+   "a": "stati-ui"
+  },
+  "Q03-041": {
+   "da": "pagine-seller",
+   "a": "stati-ui"
+  },
+  "Q03-042": {
+   "da": "pagine-seller",
+   "a": "stati-ui"
+  },
+  "Q03-043": {
+   "da": "pagine-seller",
+   "a": "stati-ui"
+  },
+  "Q03-044": {
+   "da": "pagine-rider",
+   "a": "stati-ui"
+  },
+  "Q03-055": {
+   "da": "pagine-vetrina",
+   "a": "api-backend"
+  },
+  "Q03-056": {
+   "da": "pagine-vetrina",
+   "a": "stati-ui"
+  },
+  "Q03-057": {
+   "da": "pagine-vetrina",
+   "a": "stati-ui"
+  },
+  "Q03-058": {
+   "da": "pagine-vetrina",
+   "a": "stati-ui"
+  },
+  "Q03-059": {
+   "da": "pagine-vetrina",
+   "a": "stati-ui"
+  },
+  "Q03-064": {
+   "da": "sicurezza-accessi",
+   "a": "sicurezza-auth"
+  },
+  "Q03-065": {
+   "da": "pagine-prodotto",
+   "a": "stati-ui"
+  },
+  "Q03-066": {
+   "da": "pagine-ordini",
+   "a": "stati-ui"
+  },
+  "Q03-067": {
+   "da": "pagine-rider",
+   "a": "api-backend"
+  },
+  "Q03-068": {
+   "da": "pagine-account",
+   "a": "stati-ui"
+  },
+  "Q03-069": {
+   "da": "pagine-prodotto",
+   "a": "stati-ui"
+  },
+  "Q03-070": {
+   "da": "pagine-prodotto",
+   "a": "stati-ui"
+  },
+  "Q03-071": {
+   "da": "pagine-profilo",
+   "a": "stati-ui"
+  },
+  "Q03-072": {
+   "da": "pagine-profilo",
+   "a": "stati-ui"
+  },
+  "Q03-073": {
+   "da": "pagine-profilo",
+   "a": "stati-ui"
+  },
+  "Q03-074": {
+   "da": "pagine-profilo",
+   "a": "stati-ui"
+  },
+  "Q03-075": {
+   "da": "pagine-rider",
+   "a": "stati-ui"
+  },
+  "Q03b-001": {
+   "da": "componenti-soldi",
+   "a": "pagamenti-stripe"
+  },
+  "Q03b-002": {
+   "da": "componenti-affidabilità",
+   "a": "stati-ui"
+  },
+  "Q03b-003": {
+   "da": "componenti-sicurezza",
+   "a": "sicurezza-auth"
+  },
+  "Q03b-004": {
+   "da": "componenti-affidabilità",
+   "a": "stati-ui"
+  },
+  "Q03b-005": {
+   "da": "componenti-affidabilità",
+   "a": "stati-ui"
+  },
+  "Q03b-006": {
+   "da": "componenti-affidabilità",
+   "a": "stati-ui"
+  },
+  "Q03b-007": {
+   "da": "componenti-prestazioni",
+   "a": "performance"
+  },
+  "Q04-001": {
+   "da": "rilascio",
+   "a": "deploy-sre"
+  },
+  "Q04-002": {
+   "da": "dati",
+   "a": "rls-database"
+  },
+  "Q04-003": {
+   "da": "rilascio",
+   "a": "deploy-sre"
+  },
+  "Q04-004": {
+   "da": "rilascio",
+   "a": "deploy-sre"
+  },
+  "Q04-005": {
+   "da": "documenti",
+   "a": "deploy-sre"
+  },
+  "Q04-006": {
+   "da": "configurazione",
+   "a": "deploy-sre"
+  },
+  "Q04-015": {
+   "da": "riservata",
+   "a": "rls-database"
+  },
+  "Q04-016": {
+   "da": "ordini-consegna",
+   "a": "rls-database"
+  },
+  "Q04-021": {
+   "da": "riservata",
+   "a": "api-backend"
+  },
+  "Q04-022": {
+   "da": "riservata",
+   "a": "sicurezza-auth"
+  },
+  "Q04-023": {
+   "da": "configurazione-css",
+   "a": "coerenza-brand"
+  },
+  "Q04-024": {
+   "da": "prove",
+   "a": "qa-flussi"
+  },
+  "Q04-032": {
+   "da": "riservata",
+   "a": "rls-database"
+  },
+  "Q04-033": {
+   "da": "rilascio-migrazioni",
+   "a": "deploy-sre"
+  },
+  "Q04-034": {
+   "da": "riservata",
+   "a": "api-backend"
+  },
+  "Q04-041": {
+   "da": "migrazioni-database",
+   "a": "deploy-sre"
+  },
+  "Q04-048": {
+   "da": "documenti-operativi",
+   "a": "deploy-sre"
+  },
+  "Q04-050": {
+   "da": "prove-sql",
+   "a": "qa-flussi"
+  },
+  "Q04-051": {
+   "da": "prove-sql",
+   "a": "qa-flussi"
+  },
+  "Q04-052": {
+   "da": "prove-sql",
+   "a": "qa-flussi"
+  },
+  "Q04-053": {
+   "da": "prove-unitarie",
+   "a": "qa-flussi"
+  },
+  "Q04-054": {
+   "da": "prove-unitarie",
+   "a": "qa-flussi"
+  },
+  "Q04-055": {
+   "da": "prove-sql",
+   "a": "qa-flussi"
+  },
+  "Q04-060": {
+   "da": "prove-cassa",
+   "a": "qa-flussi"
+  },
+  "Q04-061": {
+   "da": "prove-avvisi",
+   "a": "qa-flussi"
+  },
+  "Q04-062": {
+   "da": "prove-acquisto",
+   "a": "qa-flussi"
+  },
+  "Q04-063": {
+   "da": "prove-fragili",
+   "a": "qa-flussi"
+  },
+  "Q04-064": {
+   "da": "prove-fragili",
+   "a": "qa-flussi"
+  },
+  "Q04-070": {
+   "da": "prove dei pagamenti",
+   "a": "qa-flussi"
+  },
+  "Q04-071": {
+   "da": "prove dei bonifici",
+   "a": "qa-flussi"
+  },
+  "Q04-072": {
+   "da": "prove della cassa",
+   "a": "qa-flussi"
+  },
+  "Q04-073": {
+   "da": "prove dei pagamenti",
+   "a": "qa-flussi"
+  },
+  "Q04-074": {
+   "da": "prove instabili",
+   "a": "qa-flussi"
+  },
+  "Q04-081": {
+   "da": "prove-cassa",
+   "a": "qa-flussi"
+  },
+  "Q04-082": {
+   "da": "prove-contrassegno",
+   "a": "qa-flussi"
+  },
+  "Q04-084": {
+   "da": "prove-fragili",
+   "a": "qa-flussi"
+  }
+ }
+}
