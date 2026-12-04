@@ -1,7 +1,7 @@
 {
   "sessione": "M01",
   "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
-  "aggiornato": "2026-12-04 12:52",
+  "aggiornato": "2026-12-04 12:54",
   "finita": false,
   "lotti": [
     {
@@ -584,7 +584,7 @@
       "repo": "ad-mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     }
   ],
