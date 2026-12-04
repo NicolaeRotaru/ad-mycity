@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-04 12:59** — Automatico: **85 aperte · 151 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-04 15:55** — Automatico: **98 aperte · 156 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -810,23 +810,6 @@ Se va bene: la regista divide le voci, apre le quattro sessioni e le sorveglia o
 
 ---
 
-### 🟡 #244 — Scegli cosa fare col controllo della macchina bocciato due volte · ⏳ accodata 2026-11-15 06:23
-
-**✅ Fatto il 15/11 alle 07:24.** Nicola ha scritto «ok 244 b». Il taglio della #956 lo fa una sessione corta aperta dall'AD.
-
-**In parole semplici.** Stanotte la regista dell'onda 2 ha costruito due controlli per la macchina. Uno, quello del glossario dei numeri, ha retto al secondo collaudo. L'altro, il sorvegliante che distingue i programmi morti dai freni staccati, è stato bocciato due volte. Ha ancora un difetto grave: dei programmi morti nelle sottocartelle danno allarmi gravi falsi.
-
-**Cosa cambia per te.** Esempio: finché non scegli, la richiesta della macchina #956 non si può unire. E con lei resta fuori anche il controllo del glossario, che invece funziona.
-
-**Cosa devi fare tu.** Al terzo rosso la scelta è tua. «a» semplifica: si tiene solo la parte che regge e si toglie quella delle sottocartelle. «b» restringi: il sorvegliante esce dalla #956, e il glossario entra da solo. «c» un terzo giro. La correzione interrotta è già scritta, ma non è collaudata.
-
-**Cosa non ho verificato.** Quanto costa la «c»: il secondo giro si è fermato a metà per il tetto dell'onda 2.
-
-Cosa cambia: con la «b» il controllo del glossario entra subito, e il sorvegliante torna nel cantiere.
-Se va bene: la regista della fase 1 o l'AD preparano la versione scelta, e la #956 diventa unibile.
-
----
-
 ### 🟡 #243 — Leggi nell'app quanto del limite settimanale è già usato · ⏳ accodata 2026-11-15 06:23
 
 **In parole semplici.** Tutto il piano per chiudere più difetti si appoggia a un numero: quanto del limite di questa settimana è già speso. Oggi lo stimo da una tua frase del 12/11, che vale solo come tetto.
@@ -956,29 +939,6 @@ Il piano completo, con le variabili per nome, i costi e cosa non si può provare
 
 ---
 
-### 🟡 #231 — Decidi se fare un quarto giro per i difetti rimasti senza verifica · ⏳ accodata 2026-11-06 19:17
-
-> ✅ FATTO 2026-11-07 00:34 — Il quarto giro ha rifatto gli 8 difetti, e sono veri tutti e 8. Entrano nel registro come una falla riservata grave (R310) e 7 minori. Le voci aperte passano da 688 a 696.
-
-**In parole semplici.** Nella radiografia ogni difetto va rifatto da un verificatore che non l'ha trovato. Per due gruppi non è stato possibile. Il prompt vieta un quarto giro senza di te.
-
-**Cosa cambia per te.** Esempio: un difetto trovato alla fine dice che un negozio con Stripe a metà legge «pagamenti pronti». Il server però non gli manda i soldi. Oggi non è nel registro, perché nessuno l'ha rifatto.
-
-**Cosa devi fare tu.** Scegliere una di tre strade. Un quarto giro piccolo per gli 8 difetti in chiaro. Una sessione nuova per le falle riservate. Oppure niente, e restano scritti come «non verificati».
-
-**Cosa non ho verificato.** Proprio questi difetti: per questo esiste la carta.
-
-Cosa cambia: col quarto giro, 8 difetti in chiaro entrano nel registro o vengono scartati; con la sessione nuova, le falle riservate hanno una seconda verifica.
-Se va bene: lancio i verificatori, al massimo 4 agenti per il quarto giro, e aggiorno registro e referto.
-
-**I due gruppi.**
-- Il terzo giro ha lasciato 8 difetti senza verificatore: 2 gravi e 6 minori. Uno dei gravi tocca la privacy dei clienti, e lo descrivo solo in chat. Ci sono anche 2 sospetti di sicurezza, solo contati.
-- Le 16 falle riservate nuove e i 37 ricontrolli delle vecchie. Il filtro di sicurezza del modello ha fermato l'agente che doveva passarle ai verificatori.
-
-Fonti: `consegne/audit/2026-11-06-radiografia.md` e il diario della radiografia.
-
----
-
 ### 🟡 #230 — Rispondi alle domande delle dodici sessioni della radiografia · ⏳ accodata 2026-11-06 19:17
 
 **In parole semplici.** Le dodici sessioni hanno lasciato 33 domande per te, tolti i doppioni. Sono raccolte in un file solo, con la sessione che le ha fatte.
@@ -993,32 +953,6 @@ Cosa cambia: ogni risposta chiude un dubbio del referto, e alcune decidono se un
 Se va bene: scrivo le risposte nel registro dei fatti e aggiorno i difetti che dipendono da loro.
 
 Fonte: `consegne/audit/2026-11-06-radiografia-12-sessioni/domande-per-nicola.md`.
-
----
-
-### 🔴 #229 — Revoca i token vecchi su GitHub, poi lancia la radiografia in 12 sessioni · ⏳ accodata 2026-11-06 02:30
-
-> ✅ FATTO 2026-11-07 00:37 — Il token pubblicato l'11/7 non c'è più. Resta solo quello del Pannello, nato il 23/7. Fra i token classic non c'è niente. La protezione dei salvataggi è accesa sull'account di Nicola.
-
-> **Aggiornamento del 06/11 alle 19:17.** La radiografia in 12 sessioni è finita: referto `consegne/audit/2026-11-06-radiografia.md`, carte #230, #231 e #232.
-
-> **Aggiornamento del 06/11 alle 09:51.** La seconda metà della carta è partita. Col tuo «via la prima ondata» ho aperto 5 sessioni su 12: il ricontrollo dei difetti aperti, la carta, il viaggio del cliente, l'aspetto e il sito dal vivo. Aspettano la tua approvazione dei piani. Resta aperta la prima metà: revocare i token vecchi su GitHub (carta #7). La radiografia è nella bozza NicolaeRotaru/ad-mycity#936.
-
-**In parole semplici.** La radiografia del sito in 12 sessioni è pronta: un prompt controllato tre volte e quattro parti corte da incollare, una per fase. Prima però c'è una cosa urgente: un token GitHub è rimasto scritto nella storia pubblica della memoria, l'11/7.
-
-**Cosa cambia per te.** Esempio: se quel token è ancora valido e può scrivere, uno sconosciuto può cambiare il codice del sito. La pagina della cassa potrebbe arrivare sul sito vero col rilascio automatico. Revocarlo costa dieci minuti.
-
-**Cosa devi fare tu.**
-- Fai la carta #7, aperta dal 17/7 e mai chiusa: revocare i token vecchi. Oggi c'è un motivo in più, perché uno di quei token sta anche nella storia pubblica. Dopo, accendi «Secret scanning» nei due repository.
-- Leggere i dodici controlli prima dell'apertura: quasi tutti tuoi, quasi tutti sotto la mezz'ora.
-- Quando vuoi lanciare la radiografia: scegli D0, D7, D8 e D10 nella parte 1, e incollala in una sessione nuova nell'ambiente «mycity».
-
-**Cosa non ho verificato.** Se quel token è ancora valido: per saperlo bisognerebbe usarlo, e non l'ho fatto. Il prompt non l'ha ancora eseguito nessuno.
-
-Cosa cambia: chiudi l'accesso al codice del sito rimasto nella storia pubblica, e hai pronto il lancio della radiografia più completa fatta finora, con la palestra dentro.
-Se va bene: incolli la parte 1, la sessione prepara il lavoro e si ferma a mostrarti il collaudo dei controlli.
-
-Il token: commit `1f0c01267` e `bfd749929` dell'11/7, tolto dai file con `f54dd5068` il 16/7. I controlli: `consegne/ad/2026-11-06-controlli-prima-dell-apertura.md`. Le parti: `consegne/audit/PROMPT-radiografia-12-sessioni-PARTI.md`. Il prompt: `consegne/audit/PROMPT-radiografia-12-sessioni.md`. Richiesta: NicolaeRotaru/ad-mycity#935.
 
 ---
 
@@ -1128,29 +1062,6 @@ Cosa cambia: il cliente sceglie fra sette fasce che seguono gli orari veri dei n
 Se va bene: il sito pubblicato propone le fasce nuove, e il prossimo giro sono le email di annullo.
 
 Referto: `consegne/audit/2026-10-31-ondate-21-24-fasce-nuove.md` · richiesta del sito: https://github.com/NicolaeRotaru/mycity/pull/266
-
----
-
-<!-- metodo-snello-ondate -->
-
-### 🟡 #223 — Firma il metodo snello delle ondate del sito · ⏳ accodata 2026-10-30 19:56 · aggiornata 2026-10-30 20:27
-
-> ✅ FATTO 2026-10-30 22:46 — hai unito la #904: il motore snello è online, e i giri 21-24 l'hanno usato.
-
-> ✏️ **2026-10-30 20:27 — Hai unito la #903 alle 20:12 e hai detto «vai».** Il motore snello è nella richiesta di unione di stasera. Quando la unisci, questa carta è fatta. L'agente leggero per le squadre non nasce: il perché è nel referto `consegne/audit/2026-10-30-motore-snello.md`.
-
-**In parole semplici.** Un'ondata del sito costa soprattutto in controlli. Quella del 28/10 ha acceso 54 subagenti e riletto 118 milioni di token, e 27 subagenti su 36 controllavano. Le otto regole spostano il primo controllo su una prova automatica, fanno un solo collaudo per ondata e fermano una funzione dopo due ondate.
-
-**Cosa cambia per te.** Stima: un'ondata da circa 12 subagenti, fra un quinto e un ottavo del costo di oggi. Le scelte che toccano a te arrivano prima del codice.
-
-**Cosa devi fare tu.** Unire la richiesta #903 della memoria, se le regole ti vanno bene. Poi scrivere «vai» per il motore snello, che costa circa un decimo di un'ondata di oggi. Se puoi, spegni «ultracode» nella sessione.
-
-**Cosa non ho verificato.** La stima non è misurata: la misuro sulla prima ondata snella, la cassa che legge gli orari del negozio. Il costo delle ondate dalla 13 alla 20 non c'è più.
-
-Cosa cambia: le ondate del sito seguono otto regole nuove, e le 11 ondate dei gravi scendono da circa 1,3 miliardi a 165-275 milioni di token riletti (stima).
-Se va bene: costruisco il motore snello e lo provo sulla cassa che legge gli orari di Pane Quotidiano.
-
-Referto: `consegne/audit/2026-10-30-metodo-snello.md` · richiesta: https://github.com/NicolaeRotaru/ad-mycity/pull/903
 
 ---
 
@@ -2316,26 +2227,6 @@ _(302 = Claude 200 + Vercel 30 + Supabase 50 + VPS 20 + dominio ~2 — fonte uni
 
 ---
 
-### 🔴 #7 — Ruota i token GitHub trovati in chiaro nel config git del VPS · ⏳ accodata 2026-07-17 03:30
-
-> ✅ FATTO 2026-11-07 00:37 — Chiusa con la carta #229: i token vecchi non ci sono più.
-
-> **Aggiornamento del 6/11 alle 02:35.** Questa carta è ancora aperta, e ora è più urgente. Uno dei token è scritto anche nella storia pubblica del repository della macchina, dall'11/7. Vedi la #229.
-
-**Cosa fare:** vai su GitHub → Settings → Developer settings → Personal access tokens → revoca i PAT attuali e crea uno nuovo se necessario.
-
-L'AD ha trovato due PAT in chiaro nel file di configurazione git locale del VPS durante il fix dell'email. Non li ha scritti nella risposta, ma sono visibili a chiunque abbia accesso shell al server.
-
-**Cosa cambia:** i vecchi token non potranno essere usati da terzi anche se il VPS fosse compromesso.
-**Se va bene:** sicurezza ripristinata; se il PAT è lo stesso usato nei remote git, aggiornare il remote URL con il nuovo token.
-
-- **Colore:** 🔴 (azione su account GitHub reale — Nicola)
-- **Reparto:** security / devops-sre
-
-<!-- fix-git-email -->
-
----
-
 ## 🛡️ Supervisione negozi & prodotti — proposte di riempimento
 
 > *Nota AD 14/8 08:41: questo banner era ripetuto 6 volte identiche (13/8 20:21, 21:29, 22:21 · 14/8 01:51, 06:21, 08:22), residuo di più giri consecutivi che non hanno trovato nulla di nuovo da proporre. Stesso pattern già visto e corretto una volta l'11/8. Unificato di nuovo in uno solo, tenuta la versione più recente.*
@@ -2362,6 +2253,8 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Cosa cambia:** ogni lunedì 6 esperti lavorano e ti lasciano bozze pronte da firmare. In circa 4 mesi passano tutti e 128.
 - **Se va bene:** rispondi «sì al turno del lunedì», oppure un altro giorno, oppure «3 esperti invece di 6». Creo l'attività e il primo lunedì guardo cosa consegnano.
 
+---
+
 ## Scegli se il lavoro che esce verso il mondo lo fa sempre l'esperto del mestiere (aggiunta 2026-12-04 13:15)
 - **Reparto:** l'AD.
 - **Colore:** 🟡. È una regola nuova per me, e vale solo se la firmi.
@@ -2369,6 +2262,8 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Contenuto:** una riga in `cervello/MANUALE-AD.md`: «post, email, grafiche, testi per i clienti e codice che va sul sito li fa l'esperto del mestiere, anche se piccoli; risposte, letture ed elenchi li fa l'AD». All'inizio è una regola solo scritta: nessun programma la controlla.
 - **Cosa cambia:** ogni cosa che esce porta le regole dell'esperto, cioè colori, consensi e nessun numero inventato. Costa di più: ogni chiamata legge il mansionario e il quaderno dell'esperto, da 35 a 100 mila token.
 - **Se va bene:** rispondi «sì alla regola» e la scrivo nel manuale con una richiesta di unione.
+
+---
 
 ## Scegli i volantini e il borsone da stampare, poi portali in copisteria (aggiunta 2026-12-04 01:10)
 - **Reparto:** @designer, con @marketing, @direttore-creativo e @qa-designer.
@@ -2472,5 +2367,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 151.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 156.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
