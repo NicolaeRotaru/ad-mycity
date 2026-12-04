@@ -61,7 +61,7 @@ La seconda è una pagina di tre righe per il negoziante: entri gratis, la pagina
 
 **Cosa non ho verificato.** Quanti passi servono oggi per iscriversi dal telefono dall'inizio alla fine: non l'ho provato.
 
-Cosa cambia: chi porta un negozio ha il suo link, e il negozio si iscrive in tre minuti senza visita.
+Cosa cambia: chi porta un negozio ha il suo link, e il negozio si iscrive da solo, senza visita.
 Se va bene: la squadra parte dalla pagina «Vendi» e dalle pagine degli agenti di oggi. Consegna una richiesta da unire, con la prova che il nome del portatore resta attaccato al negozio. Va unita prima del 7 gennaio, quando le associazioni scrivono ai soci.
 
 Dettagli: sezione 9 di `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`; codice di partenza `app/sell/page.tsx`, `app/agente/`, `preventivi_con_codice.agente_email`. Il `?ref=` dei clienti resta spento (`INVITI_E_PUNTI_ACCESI`).

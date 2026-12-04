@@ -8,7 +8,7 @@ titolo: Come altri hanno fatto entrare molti negozi senza andare porta a porta
 # Come altri hanno fatto entrare molti negozi senza una forza vendita
 
 ## In parole semplici
-Ho guardato dieci casi. Il filo è uno solo: i negozi entrano in massa quando **qualcuno di cui si fidano li porta** e **c'è già un motivo concreto per entrare** (clienti che arrivano, uno sconto, un costo in meno). Un accordo firmato con un'associazione, da solo, non basta: a Desio una piattaforma comunale ha avuto 9 adesioni all'app dopo 27 commercianti ai corsi.
+Ho guardato dieci casi. Il filo è uno solo: i negozi entrano in massa quando **qualcuno di cui si fidano li porta** e **c'è già un motivo concreto per entrare** (clienti che arrivano, uno sconto, un costo in meno). Un accordo firmato con un'associazione, da solo, non basta. Un esempio: a Desio una piattaforma comunale ha avuto 9 adesioni all'app dopo 27 commercianti ai corsi.
 
 ## Cosa cambia per te
 Non serve cercare «l'ente giusto» in astratto. Serve decidere **quale vantaggio vero** dai a chi porta i negozi (soci, commercialisti, clienti) e **quale motivo** dai al negoziante. Il resto viene dopo.

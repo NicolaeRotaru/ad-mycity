@@ -136,7 +136,7 @@ Oggi un agente entra solo dal link d'invito che crei tu in Admin → Agenti. Res
 Il volano è il giro che, una volta partito, si alimenta da solo. Eccolo, passo per passo.
 
 1. **Il portatore dà un link.** L'associazione lo manda ai soci nella sua chat o nella sua newsletter, la torrefazione lo lascia al bar su un cartoncino col QR.
-2. **Il negoziante si iscrive in tre minuti dal telefono.** Scrive nome, telefono e cosa vende. Il link si ricorda chi l'ha portato.
+2. **Il negoziante si iscrive da solo, dal telefono.** Il link si ricorda chi l'ha portato.
 3. **La macchina prepara la pagina da sola.** Con l'analisi che fa già per gli agenti, da Google Maps. Il titolare la riceve, la guarda e la conferma. È la regola dell'anteprima prima di agire.
 4. **Il primo risultato in due-quattro settimane, detto in euro e clienti.** Ogni lunedì il negozio riceve i suoi numeri.
 5. **Il negozio diventa la prova per il vicino.** Vetrofania sulla porta, vetrina accesa nella via disegnata della campagna. E un premio se porta un collega.
@@ -188,6 +188,8 @@ Oggi un negozio può già iscriversi da solo, dalla pagina «Vendi». Ma c'è un
 
 1. **Un link per ogni portatore.** Per esempio `.../entra?da=vita-in-centro`. Il negozio che entra da lì porta con sé il nome di chi l'ha portato. Serve a due cose: sapere quale strada funziona, e pagare il premio giusto.
 2. **Una pagina d'ingresso per il negoziante.** Tre righe: entri gratis, ti mettiamo online noi, paghi il 10% solo su quello che vendi tramite MyCity. Sotto, un modulo con nome, telefono e cosa vendi. Poi parte da sola l'analisi che oggi fanno gli agenti, e il titolare riceve la sua pagina da confermare.
+
+Il primo pezzo è in costruzione dal 4 dicembre, in un ramo del sito: il link e la pagina d'ingresso, che porta alla richiesta «Vendi» di oggi. Il modulo breve con l'analisi automatica viene dopo. Finché non c'è, nei messaggi ai negozi non lo promettiamo.
 
 Non serve altro. Il codice d'invito `?ref=` che c'è già è per i clienti ed è spento al lancio: non lo tocchiamo.
 

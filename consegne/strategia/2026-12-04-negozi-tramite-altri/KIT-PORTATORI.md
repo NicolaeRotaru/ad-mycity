@@ -134,9 +134,9 @@ Lo consegniamo all'associazione dopo il suo sì. Lei lo manda col suo nome, nell
 **Per i soci: la tua vetrina online, gratis.**
 Su MyCity i clienti di Piacenza ordinano dal telefono anche quando il negozio è chiuso.
 Entrare non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.
-La pagina la preparano loro: tu scrivi tre righe e poi guardi e confermi.
+La pagina la preparano loro: tu la guardi e la confermi.
 I clienti restano tuoi.
-Ti iscrivi qui in tre minuti: [link del portatore — carta #300]
+Ti iscrivi da qui: [link del portatore — carta #300]
 ```
 
 ## 6. Il cartoncino da lasciare al bar

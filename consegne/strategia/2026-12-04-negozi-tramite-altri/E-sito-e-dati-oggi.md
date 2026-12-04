@@ -6,9 +6,25 @@ fonte: database del marketplace letto dal vivo (Supabase, progetto Mycity) e cod
 
 # Cosa c'è già sul sito per far entrare un negozio tramite altri
 
+**In breve:** oggi i negozi entrano solo con gli agenti o da soli, e il sito non registra chi li ha consigliati. Per farli portare da altri servono un link per ogni partner e una pagina d'ingresso.
+
 ## In parole semplici
 
 Ho guardato il database vero del sito e il suo codice. Volevo sapere da dove entrano oggi i negozi. Volevo anche sapere cosa manca perché un ente o un fornitore li porti dentro da solo. Oggi c'è un canale solo che funziona: gli agenti, persone con un link d'invito. Un negozio può anche iscriversi da solo. Ma non c'è nessun modo di sapere chi gliel'ha consigliato.
+
+## Cosa cambia per te
+
+Se un'associazione, una torrefazione o uno studio ci portano negozi, oggi il sito non sa dire chi ha portato chi. Un esempio: la torrefazione iscritta il 2/12 rifornisce tanti bar. Se ce ne portasse uno, oggi non risulterebbe da nessuna parte. Per il piano «tramite altri» mancano quattro pezzi, elencati in fondo.
+
+## Cosa devi fare
+
+Decidere sulla modifica al sito, che è una delle cinque scelte della strategia: un link per ogni partner e una pagina d'ingresso di tre righe. Gli altri due pezzi che mancano sono in fondo.
+
+## Cosa non ho verificato
+
+- Non ho provato l'iscrizione da telefono dall'inizio alla fine. So che le pagine ci sono, non quanti passi servono.
+- Non so chi ha portato ciascuno degli 11 iscritti. Il database lo dice solo per chi ha un preventivo.
+- I tre abbonamenti pagati di cui parla lo STATO non stanno nella tabella degli ordini dei servizi, che ha 1 riga. Non ho cercato dove sono.
 
 ## I numeri veri (letti il 2026-12-04 verso le 14:20)
 
@@ -38,9 +54,3 @@ Fra gli iscritti c'è **una torrefazione** (2/12). Una torrefazione rifornisce d
 2. **Una pagina d'ingresso per il negoziante.** Oggi la pagina «Vendi» chiede l'account prima e spiega dopo. Manca una pagina che dica in tre righe: entri gratis, ti mettiamo online noi, paghi il 10% solo quando vendi.
 3. **Un modo per i clienti di dire «voglio questo negozio».** Oggi «Segnala» serve solo a denunciare un abuso.
 4. **La lista delle 407 attività non la usa il sito.** La usa solo il flusso n8n delle visite.
-
-## Cosa non ho verificato
-
-- Non ho provato l'iscrizione da telefono dall'inizio alla fine. So che le pagine ci sono, non quanti passi servono.
-- Non so chi ha portato ciascuno degli 11 iscritti. Il database lo dice solo per chi ha un preventivo.
-- I tre abbonamenti pagati di cui parla lo STATO non stanno nella tabella degli ordini dei servizi, che ha 1 riga. Non ho cercato dove sono.
