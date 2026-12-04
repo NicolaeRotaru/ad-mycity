@@ -2542,3 +2542,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Lasciate aperte:** la #1205, il generatore di video. La sua sessione finisce un collaudo, poi rifà il merge di main e scrive. La #1215 e la #1216 sono bozze della riparazione.
 - **Dodici voci, il seguito:** la sessione aprirà due richieste nuove, con la migrazione 999zq. I vecchi rami `claude/mycity-insert-12-elements-iftinu` non vanno uniti: hanno ancora una migrazione col numero 999zp, che è già di un'altra.
 - **Migrazioni:** nessuna nuova stanotte. L'ultima in produzione resta la 999zp, delle 22:02.
+
+## 2026-12-05 00:55 — Riparazione dei difetti del sito del 4/12: onda 1 chiusa, il resto aspetta Nicola
+- **Esito:** su 132 voci se ne chiudono 23, cioè 19 riparate adesso e 4 già a posto. Spesa 465,66 $, quindi 20,2 $ per voce chiusa contro un preventivo di 9-12 $. Il controllore C01 non toglie nessuna chiusura. Ha trovato 12 difetti nuovi minori e 0 gravi.
+- **🟡 fatto dall'AD:** il ramo del sito dell'onda (mycity#421) ha ricevuto main @ e3b4e39, cioè la #419 e la #422, senza conflitti. Il titolo e il corpo della PR ora dicono che è pronta per l'unione di Nicola. Resta in bozza finché le prove sul nuovo commit non sono verdi.
+- **Fermi:** il giro di correzione e l'onda 2. Sopra 12 $ a chiusa decide Nicola: A (ci si ferma), B (giro mirato, circa 150 $, consigliato) o C (onda 2 più le voci mai toccate, circa 350-450 $).
+- **Nomi delle migrazioni:** main ha preso `999zp` e `999zq`. Un'onda delle migrazioni di questa campagna parte da `999zr`.
+- **Promemoria:** quello della regia per sorvegliare C01 è disattivato, non cancellato.
