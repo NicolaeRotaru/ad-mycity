@@ -1,6 +1,7 @@
 ---
 tipo: strategia
 data: 2026-12-04 14:45
+rivista: 2026-12-04 15:50 (dati dei preventivi, bando confermato, revisione da esperti)
 autore: AD digitale, con relazioni-istituzionali, intelligence, esperto-mestieri e legale-privacy
 richiesta: Nicola, 2026-12-04 — «concentrare tutte le energie sull'inserire più negozi possibile, arrivarci tramite altri, senza andare noi fisicamente nei negozi, finché entrano da soli, in massa»
 stato: da_approvare
@@ -17,7 +18,7 @@ Un negoziante non entra perché lo convinciamo noi. Entra quando succedono tre c
 
 C'è anche una quarta cosa, il prezzo, e quella l'abbiamo già tolta: entrare su MyCity non costa niente. Mancano le altre tre. Questa strategia le mette insieme nello stesso posto e nello stesso mese: **il centro storico di Piacenza, a gennaio 2027.**
 
-Un esempio di come va, se il piano funziona. Il 7 gennaio la titolare di una merceria del centro riceve un messaggio da Vita in Centro, l'associazione dei negozi del centro: «Per i soci la vetrina su MyCity è gratis. C'è già anche la torrefazione che porta il caffè a mezza città. Ti iscrivi da qui in tre minuti.» (La torrefazione si nomina solo se ci dà il permesso.) Lei tocca il link e scrive nome, telefono e cosa vende. Due giorni dopo riceve la sua pagina già pronta, da guardare e confermare. Nessuno di noi è entrato nel suo negozio.
+Un esempio di come va, se il piano funziona. Il 7 gennaio la titolare di una merceria del centro riceve un messaggio da Vita in Centro, l'associazione dei negozi del centro: «Per i soci la vetrina su MyCity è gratis. C'è già anche la torrefazione che porta il caffè a mezza città. Ti iscrivi da qui.» (La torrefazione si nomina solo se ci dà il permesso.) Lei tocca il link e scrive nome, telefono e cosa vende. Due giorni dopo riceve la sua pagina già pronta, da guardare e confermare. Nessuno di noi è entrato nel suo negozio.
 
 ## Cosa cambia per te
 
@@ -27,17 +28,21 @@ Un esempio di come va, se il piano funziona. Il 7 gennaio la titolare di una mer
 
 ## Cosa devi fare
 
-Cinque scelte, una per carta in AZIONI-IN-ATTESA. Le più urgenti sono le prime due, perché il bando del Comune scade l'11 gennaio.
+Le scelte sono carte in AZIONI-IN-ATTESA. Le prime due sono nuove di stasera e sono le più urgenti.
 
+- **Approva il negozio che ha accettato il preventivo il 3 dicembre** (carta #302). Domani, sabato 5, alle 10:00 c'è la visita, e la sua richiesta aspetta dal 3.
+- **Di' agli agenti di far accettare il preventivo al banco** e di ripassare dai 10 aperti (carta #303). Il messaggio è pronto.
 - **Il via a una domanda al Comune** sul bando dei negozi del centro (carta #297). Dobbiamo sapere se un sito o i social pagati a MyCity rientrano fra le spese rimborsate.
 - **Il via ai primi tre contatti** (carta #298): la torrefazione già iscritta, Vita in Centro, Confesercenti. Si comincia con una telefonata, e le tracce sono già scritte.
 - **Cosa diamo a chi porta i negozi** (carta #299). Propongo 100 € una volta sola per ogni attività che prende un abbonamento e paga il secondo mese.
 - **La modifica al sito** (carta #300): un link per ogni portatore e una pagina d'ingresso di tre righe.
 - **Chi va agli incontri** (carta #301): tu, oppure un agente. Per ognuno preparo io il foglio con cosa dire.
+- **Un buono di 5 € sul primo ordine nei negozi nuovi** (carta #304), con un tetto di 1.000 €. Serve a far arrivare i primi ordini.
+- **La ricerca di sei agenti nuovi e la rilettura dell'avvocato** (carte #305 e #306). Partono dopo che hai deciso il compenso.
 
 ## Cosa non ho verificato
 
-- **Il bando.** Non so se i servizi digitali rientrano fra le spese ammesse. Una sola fonte parla di «digitalizzazione». Il testo ufficiale da qui non si apre: il sito del Comune risponde ad altri, non a questa sessione.
+- **Il bando.** C'è: otto fonti concordi, fra cui la pagina del Comune. Fra le spese ammesse c'è la «digitalizzazione». Ma paga investimenti, e non so se un canone mensile conta. Il testo ufficiale da qui non si apre.
 - **I numeri delle associazioni.** Quasi nessuna pubblica quanti soci ha. Dove scrivo un numero senza fonte, è una stima e lo dico.
 - **I recapiti.** Ho i nomi dei presidenti dai giornali del 2026, non i loro recapiti. I numeri degli uffici vanno presi dai siti ufficiali e controllati nel Registro delle opposizioni prima di chiamare. Nomi e recapiti stanno nella tua pagina privata, non qui: questo repository è pubblico.
 - **Le previsioni per canale.** Quanti negozi porterà ognuno è un'ipotesi. La misuriamo dalla prima settimana.
@@ -45,13 +50,22 @@ Cinque scelte, una per carta in AZIONI-IN-ATTESA. Le più urgenti sono le prime 
 
 ---
 
+## 0. Cosa ho corretto il pomeriggio del 4 dicembre
+
+Dopo la prima stesura ho riletto i dati e fatto rivedere il piano da tre esperti. Quattro cose cambiano.
+
+1. **Gli «11 iscritti» sono 11 preventivi, e ne è stato accettato 1.** Ogni profilo nasce nello stesso minuto del preventivo dell'agente: è un segnaposto. L'unico accettato lo è stato al banco, 27 minuti dopo. Dettagli in `I-dove-si-fermano-i-preventivi.md`.
+2. **Il bando del Comune c'è.** Otto fonti lo confermano: 400.000 euro, 60% a fondo perduto, scadenza 11 gennaio. Paga investimenti, digitalizzazione compresa. Il canone mensile probabilmente no. Dettagli in `F-soldi-pubblici-per-i-negozi.md`.
+3. **Il rischio più grande è dall'altro lato: chi compra.** Un negozio che entra e non riceve ordini in quattro settimane lo racconta alla sua associazione. Quindi a Natale si fanno incassare i primi negozi, e le associazioni si spingono a gennaio solo con dei negozi che vendono. Dettagli in `G-revisione-da-esperti.md`.
+4. **Il numero da guardare è il negozio vivo:** approvato, con la vetrina accesa e almeno un ordine vero in 14 giorni. Non più le iscrizioni.
+
 ## 1. Da dove partiamo
 
 Questi numeri li ho letti dal database vero del sito oggi, 4 dicembre, verso le 14:20.
 
 - **1 negozio vero approvato e attivo:** Pane Quotidiano, sul sito da giugno.
-- **11 attività vere iscritte e non ancora approvate.** Sono entrate tutte negli ultimi otto giorni, dal 27/11 al 3/12. Nello stesso periodo gli agenti hanno fatto 12 preventivi: quasi certamente le hanno portate loro.
-- **4 agenti attivi.** In otto giorni hanno fatto 12 preventivi, e 2 sono stati accettati.
+- **11 preventivi degli agenti a negozi veri,** dal 27/11 al 3/12. Ognuno ha creato un profilo segnaposto. Ne è stato accettato 1, il 3/12, e aspetta l'approvazione. Gli altri 10 sono aperti.
+- **4 agenti attivi.** Uno solo ha fatto 6 preventivi su 11. Il dodicesimo preventivo era una prova interna.
 - **407 attività di Piacenza in lista**, prese da OpenStreetMap. Nessuna contattata.
 - **6 ordini** in tutto sul marketplace.
 
@@ -121,7 +135,7 @@ Li ho messi in fila per quanti negozi toccano, quanto il negoziante si fida, qua
 
 ## 5. Gli agenti: il canale che funziona già, da allargare
 
-Gli agenti sono persone che entrano nei negozi al posto nostro. Oggi sono 4, e quasi certamente le 11 iscritte degli ultimi otto giorni le hanno portate loro. È il canale più forte che abbiamo, e serve anche nel piano dei portatori: quando un negozio vuole parlare con qualcuno prima di decidere, lo chiama un agente.
+Gli agenti sono persone che entrano nei negozi al posto nostro. Oggi sono 4: in otto giorni hanno fatto 11 preventivi a negozi veri, e 1 è stato accettato. È poco, ma è l'unico canale che produce già qualcosa. La prima correzione costa zero: far accettare il preventivo al banco, con il titolare davanti. È il canale più forte che abbiamo, e serve anche nel piano dei portatori: quando un negozio vuole parlare con qualcuno prima di decidere, lo chiama un agente.
 
 Gli agenti migliori sono **persone che nei negozi ci entrano già per lavoro.** Tre esempi:
 
@@ -199,28 +213,29 @@ Non serve altro. Il codice d'invito `?ref=` che c'è già è per i clienti ed è
 |---|---|---|
 | **Lun 7 – ven 11 dicembre** (l'8 è festa) | Domanda al Comune sul bando. Telefonate alla torrefazione, a Vita in Centro e a Confesercenti; le email partono quando le chiedono. Parte la campagna | Tu chiami, io preparo |
 | **Lun 14 – ven 18 dicembre** | Primi incontri con chi ha detto sì. Si costruiscono il link per portatore e la pagina d'ingresso, in un ramo | Tu o un agente agli incontri; il sito lo fa la squadra |
-| **Sab 19 dicembre – mer 6 gennaio** | Natale: i negozi sono pieni, non è il momento di chiedere. Le associazioni preparano il messaggio ai soci per la prima settimana di gennaio | Nessuna visita |
+| **Sab 19 dicembre – mer 6 gennaio** | Natale: non si chiede niente ai negozi nuovi. Si fanno incassare quelli già dentro: ognuno manda il suo link «ordina da me» ai suoi clienti, e il buono di 5 € aiuta il primo ordine. Le associazioni preparano il messaggio ai soci | Nessuna visita |
 | **Gio 7 – lun 11 gennaio** | Le luci si spengono, il bando chiude, le associazioni scrivono ai soci, la campagna spinge | Associazioni e campagna |
 | **Mar 12 – dom 31 gennaio** | Unione Commercianti, CNA e Libera Artigiani, con i primi numeri. Comunicato ai giornali con un'associazione, a fine mese | Tu agli incontri, io preparo |
 | **Febbraio** | Partono i bar, come detto nel volano. Poi il tecnico della cassa e Piacenza Pay | Segnalatori e agenti |
 
 ## 11. Gli obiettivi e come li misuriamo
 
-**Obiettivi** (proposte, da confermare con te):
+**Obiettivi.** Sono proposte da confermare con te. Li ho rivisti il pomeriggio del 4/12 con i dati dei preventivi.
 
-- **31 gennaio 2027:** 60 attività iscritte, di cui 20 con la vetrina accesa, cioè approvate e con almeno cinque prodotti o un servizio.
-- **31 marzo 2027:** 100 attività iscritte. È il numero del tuo obiettivo di ricavo: 100 negozi per 100 euro al mese.
+- **Prima del 7 gennaio, il cancello:** almeno 10 ordini veri in almeno 5 negozi. Se non ci siamo, le associazioni si spingono lo stesso, ma con meno negozi e più vicini.
+- **31 gennaio 2027:** da 15 a 35 negozi con il preventivo accettato o l'iscrizione completa. Di questi, 10 vivi, nel senso detto nella sezione 0.
+- **31 marzo 2027:** 100 negozi. È il numero del tuo obiettivo di ricavo: 100 negozi per 100 euro al mese. Con i ritmi di oggi è lontano: lo ricalcoliamo a fine gennaio.
 
-**Da dove possono arrivare le prime 50 in più.** Questa è un'ipotesi, non una previsione, e serve solo a vedere se il conto sta in piedi.
+**Da dove possono arrivare.** Questa è un'ipotesi, non una previsione, e serve solo a vedere se il conto sta in piedi.
 
 | Canale | Ipotesi fino al 31/1 | Come l'ho stimata |
 |---|---|---|
-| Agenti, da 4 a 10 | 20-30 | Oggi quasi uno e mezzo al giorno, con 4 agenti. Ho tenuto basso, perché a Natale si rallenta |
-| Vita in Centro e Confesercenti | 10-20 | Dal 5 al 10% di chi riceve il messaggio. A Desio si è iscritto uno su tre di chi aveva partecipato |
-| La torrefazione già iscritta | 5-10 | Una piccola parte dei suoi bar |
-| Campagna ENTRO e passaparola | 5-10 | Non ho un dato di partenza |
+| Agenti, da 4 a 10 | 5-15 | Circa 40 preventivi nei giorni lavorativi fino al 31/1, al ritmo di oggi. Accettati: 1 su 11 oggi, 1 su 3 se la regola del banco funziona. Più 2-4 dei 10 aperti |
+| Vita in Centro e Confesercenti | 4-12 | Rivista al ribasso dalla revisione da esperti. A Desio si è iscritto uno su tre di chi aveva partecipato, ma su un gruppo piccolo |
+| La torrefazione già iscritta | 2-6 | Una piccola parte dei suoi bar |
+| Campagna ENTRO e passaparola | 2-5 | Non ho un dato di partenza |
 
-**La misura, ogni lunedì:** negozi iscritti per portatore, vetrine accese per portatore, abbonamenti per portatore. Con il link per portatore il conto lo fa un programma. Senza, lo dobbiamo chiedere a ogni negozio.
+**La misura, ogni lunedì:** preventivi fatti e accettati per agente, negozi iscritti per portatore, negozi vivi per portatore, ordini per negozio. Con il link per portatore il conto lo fa un programma. Senza, lo dobbiamo chiedere a ogni negozio.
 
 ## 12. Il rischio più grande
 

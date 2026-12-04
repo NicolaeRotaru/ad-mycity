@@ -31,6 +31,101 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #306 — Fai rileggere a un avvocato le due bozze di contratto per chi porta i negozi · ⏳ accodata 2026-12-04 15:50 · @legale-contrattualista
+
+**In parole semplici.** Sono pronte due bozze. La prima è il contratto per un fornitore che ci segnala dei negozi, per esempio la torrefazione. La seconda è la convenzione con un'associazione. Le ha scritte un agente, non un avvocato: prima di usarle serve una rilettura vera.
+Esempio: la torrefazione segnala un bar che prende il Base. Il bar paga 50 € a gennaio e 100 € a febbraio, e a marzo la torrefazione riceve 100 € una volta sola.
+
+**Cosa cambia per te.** Con la rilettura puoi firmare con la torrefazione e con le associazioni senza il rischio che il rapporto diventi un contratto d'agenzia, con contributi e indennità.
+
+**Cosa devi fare tu.** Tre risposte e un avvocato. Le risposte: il compenso di 100 € è più IVA o IVA compresa? Il tetto di 10 negozi pagati per contratto va bene? Il mese gratis per i soci delle associazioni si somma ad altre promozioni? Poi scegli l'avvocato a cui mandare le bozze.
+
+**Cosa non ho verificato.** Gli articoli del codice civile citati e il trattamento fiscale: da qui Normattiva non si apre. Non so se MyCity è una società o una ditta individuale, e cambia ritenuta e IVA.
+
+Cosa cambia: la torrefazione e le associazioni possono firmare un accordo scritto e controllato, invece di una stretta di mano.
+Se va bene: con le tue tre risposte aggiorno le bozze, scrivo la lettera di accompagnamento per l'avvocato e segno l'esito nel quaderno legale.
+
+Dettagli: le bozze sono `consegne/strategia/2026-12-04-negozi-tramite-altri/contratti/segnalazione-occasionale.md` e `contratti/convenzione-associazione.md`. In cima a ciascun file ci sono i punti da guardare per primi. Il primo è il tetto contro il rischio agenzia, all'art. 5 della segnalazione. Seguono l'indennità all'art. 9.5, ritenuta e IVA all'art. 4.6, la privacy all'art. 7.3 e la contitolarità all'art. 4.3 della convenzione.
+
+---
+
+### 🔴 #305 — Cerca sei agenti nuovi, dopo aver deciso il compenso · ⏳ accodata 2026-12-04 15:50 · @people-talent
+
+**In parole semplici.** Gli agenti sono l'unico canale che produce già qualcosa. Per arrivare a 10 servono 6 persone nuove. Le cerchiamo fra i rappresentanti di commercio, i negozianti in pensione e gli studenti della Cattolica di Piacenza.
+Esempio: un rappresentante che passa già ogni mese in 40 botteghe del centro porta MyCity nello stesso giro, senza fare strada in più.
+
+**Cosa cambia per te.** Con sei agenti in più il canale può raddoppiare. Solo però se i preventivi si fanno accettare al banco (carta #303): oggi ne è stato accettato 1 su 11.
+
+**Cosa devi fare tu.** Prima decidere il compenso, con la carta #299. Poi scrivere «ok 305». Partono tre cose gratuite: la registrazione di MyCity sul portale stage della Cattolica, l'annuncio su Indeed e una telefonata a Confcommercio per sapere se a Piacenza c'è un gruppo di agenti di commercio.
+
+**Cosa non ho verificato.** Il recapito attuale del servizio stage della Cattolica: quello trovato è del 2019. I listini di Subito vengono da recensioni.
+
+Cosa cambia: entro fine gennaio la squadra degli agenti può passare da 4 a 10 persone.
+Se va bene: preparo il testo finale dell'annuncio col compenso deciso e la traccia della telefonata di selezione, da dieci minuti.
+
+Dettagli: piano completo in `consegne/strategia/2026-12-04-negozi-tramite-altri/H-agenti-da-4-a-10.md`. Prima di cercarne di nuovi conviene capire cosa fa l'agente che ha fatto 6 preventivi su 11 (file `I-dove-si-fermano-i-preventivi.md`).
+
+---
+
+### 🔴 #304 — Firma un buono di 5 euro sul primo ordine nei negozi nuovi · ⏳ accodata 2026-12-04 15:50 · @growth-monetizzazione
+
+**In parole semplici.** Il rischio più grande del piano è un negozio che entra e non riceve ordini. Lo racconta alla sua associazione, e l'associazione smette di aiutarci. Un buono di 5 € sul primo ordine aiuta i primi clienti a provare.
+Esempio: una cliente abituale della gastronomia riceve dal titolare il link «ordina da me». Al primo ordine ha 5 € di sconto, pagati da MyCity. La gastronomia incassa il prezzo pieno.
+
+**Cosa cambia per te.** Il costo massimo è 1.000 €, cioè 200 primi ordini. Si ferma da solo al tetto. Vale solo per il primo ordine di un cliente in un negozio nuovo.
+
+**Cosa devi fare tu.** Scrivere «ok 304», oppure cambiare la cifra o il tetto.
+
+**Cosa non ho verificato.** Che il sito sappia già fare uno sconto pagato da MyCity sul primo ordine, con un tetto. Va controllato prima di prometterlo. La verifica legale dice che uno sconto sul primo ordine si può fare; un buono regalo invece sarebbe un concorso a premi.
+
+Cosa cambia: nel periodo di Natale i primi negozi ricevono i primi ordini, e a gennaio le associazioni vedono negozi che vendono.
+Se va bene: il reparto tecnico controlla come attivarlo nel sito; se serve codice, lo fa in un ramo e te lo porta da unire.
+
+Dettagli: proposta 2 della sezione 1 di `consegne/strategia/2026-12-04-negozi-tramite-altri/G-revisione-da-esperti.md`. Il tetto di 1.000 € è una stima dell'esperto, non un calcolo sui dati.
+
+---
+
+### 🔴 #303 — Di' agli agenti di far accettare il preventivo al banco e di ripassare dai dieci aperti · ⏳ accodata 2026-12-04 15:50 · @sales-ops
+
+**In parole semplici.** Gli agenti hanno fatto 11 preventivi a negozi veri in otto giorni. Ne è stato accettato 1, al banco, 27 minuti dopo. Gli altri 10 sono ancora aperti: nessuno li ha accettati dopo che l'agente era uscito. Quattro sono stati scritti di sera o di notte, quando il titolare non c'era.
+Esempio: l'agente fa il preventivo con il titolare davanti, e il titolare lo accetta dal suo telefono prima che l'agente esca. Se non ha tempo, si fissa il giorno in cui l'agente ripassa.
+
+**Cosa cambia per te.** I dieci negozi aperti hanno già ascoltato un agente: sono i più vicini al sì. Se ne accettano tre entro il 12 dicembre, i negozi che hanno accettato passano da 1 a 4.
+
+**Cosa devi fare tu.** Scrivere «ok 303». Il messaggio agli agenti lo mandi tu, nel vostro canale. È pronto qui sotto.
+
+**Cosa non ho verificato.** Se il link del preventivo è arrivato davvero ai titolari e se l'hanno aperto: il sito non lo registra. Il conto è piccolo, 11 preventivi: è una tendenza, non una legge.
+
+Cosa cambia: entro sabato 12 dicembre ognuno dei 10 negozi col preventivo aperto riceve una seconda visita, e chi dice no viene segnato.
+Se va bene: lunedì 14 dicembre conto quanti preventivi sono stati accettati e per quale agente, e lo scrivo nel quaderno di vendite.
+
+Contenuto (messaggio agli agenti):
+> Ciao, una cosa che abbiamo visto nei numeri di questa settimana. L'unico preventivo accettato è stato accettato al banco, con te davanti. Quelli lasciati da accettare dopo sono ancora tutti aperti.
+> Da oggi due regole. 1. Il preventivo si fa e si accetta lì, con il titolare e il suo telefono; se non ha tempo, fissi il giorno in cui ripassi. 2. Entro sabato 12 dicembre ripassi dai tuoi preventivi aperti e li fai accettare al banco, oppure mi dici perché no.
+> Grazie, il lavoro di questi giorni conta.
+
+Dettagli: analisi in `consegne/strategia/2026-12-04-negozi-tramite-altri/I-dove-si-fermano-i-preventivi.md`. Fonte: tabelle `profiles` e `preventivi_con_codice`, lette il 4/12 verso le 15:35. Preventivi per agente: 6, 2, 2, 1.
+
+---
+
+### 🟡 #302 — Approva il negozio che ha accettato il preventivo, prima della visita di domani alle 10 · ⏳ accodata 2026-12-04 15:50 · @onboarding-negozi
+
+**In parole semplici.** Il 3 dicembre alle 12:50 un negozio ha accettato il preventivo di un agente e ha chiesto l'approvazione. È l'unico negozio vero arrivato dagli agenti fino in fondo. La sua richiesta aspetta da più di un giorno.
+Esempio: domani, sabato 5 dicembre alle 10:00, c'è la visita che il titolare ha scelto. Se arriva lì con la pagina già approvata, vede subito che MyCity mantiene quello che dice.
+
+**Cosa cambia per te.** Il negozio diventa visibile e può cominciare a vendere. È il secondo negozio vero sul sito, dopo Pane Quotidiano.
+
+**Cosa devi fare tu.** Aprire la pagina admin degli utenti, controllare i dati e approvarlo. Il nome è nella chat e nella pagina privata.
+
+**Cosa non ho verificato.** Se i dati del negozio sono completi: partita IVA e IBAN risultano vuoti, come per tutti gli altri. Non so se per l'approvazione servono.
+
+Cosa cambia: il negozio che ha accettato il 3 dicembre è online prima della visita di sabato 5 alle 10:00.
+Se va bene: dopo la visita il negozio aggiunge i prodotti, e lo seguo fino al primo ordine.
+
+Dettagli: `profiles.approval_status = pending` dal 3/12 12:50, `preventivi_con_codice.visita_il` 5/12 10:00. Approvare un venditore non lo può fare la macchina: il database è in sola lettura.
+
+---
+
 ### 🔴 #301 — Decidi chi va ai cinque o sei incontri con chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @ad
 
 **In parole semplici.** Con la strategia dei portatori nessuno va più nei negozi. Restano cinque o sei incontri fra dicembre e gennaio, con chi i negozi li ha già: Vita in Centro, Confesercenti, la torrefazione già iscritta, poi Unione Commercianti, CNA e Libera Artigiani. Sono incontri da venti minuti, non visite di vendita.
@@ -112,14 +207,14 @@ Dettagli: i testi sono nelle sezioni 2, 3 e 4 di `consegne/strategia/2026-12-04-
 ### 🔴 #297 — Chiedi al Comune se il bando dei negozi del centro paga anche sito e social · ⏳ accodata 2026-12-04 14:53 · @relazioni-istituzionali
 
 **In parole semplici.** Il Comune ha aperto un bando da 400.000 € per negozi, botteghe e bar del centro. Rimborsa il 60% delle spese, da 3.000 a 20.000 € per attività, e chiude alle 18 di lunedì 11 gennaio 2027. Le associazioni stanno già telefonando ai negozi per farli aderire all'Hub urbano, che è la condizione per chiederlo.
-Non sappiamo se un sito, i social o la scheda Google pagati a MyCity rientrano fra le spese ammesse. Una sola fonte parla di «digitalizzazione».
+Otto fonti confermano il bando e citano la «digitalizzazione» fra le spese ammesse. Però il bando paga investimenti: non sappiamo se un canone mensile conta.
 Esempio: se rientrano, un negozio che prende il Premium potrebbe metterlo fra le spese del suo progetto, accanto alla vetrina o agli arredi.
 
 **Cosa cambia per te.** Se la risposta è sì, abbiamo il motivo più forte per cui un negozio del centro entra adesso. Se è no, lo sappiamo e non lo diciamo a nessuno. In nessun caso si promette l'esito del bando.
 
 **Cosa devi fare tu.** Scrivere «ok 297». L'email è pronta: la mandi tu, o mi dici di mandarla dall'indirizzo di MyCity.
 
-**Cosa non ho verificato.** Il testo ufficiale del bando: il sito del Comune da questa sessione non risponde. Il recapito dell'ufficio va preso dalla pagina del bando prima di mandare.
+**Cosa non ho verificato.** Il testo ufficiale del bando: il sito del Comune da questa sessione non risponde. Il recapito dell'ufficio va preso dalla pagina del bando prima di mandare. In alternativa alla mail c'è lo sportello tecnico del Comune, il giovedì in via Beverora.
 
 Cosa cambia: sappiamo se possiamo dire ai negozi del centro che il bando del Comune copre anche i servizi digitali.
 Se va bene: con il sì scrivo la frase giusta nei messaggi ai soci. Preparo anche il preventivo della parte digitale per chi fa domanda. Con il no tolgo il bando da tutti i testi.

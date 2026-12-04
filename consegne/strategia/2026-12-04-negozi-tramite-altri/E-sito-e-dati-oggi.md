@@ -6,6 +6,8 @@ fonte: database del marketplace letto dal vivo (Supabase, progetto Mycity) e cod
 
 # Cosa c'è già sul sito per far entrare un negozio tramite altri
 
+> **Correzione dell'AD, 4/12 15:40.** Le «11 attività iscritte» sono 11 preventivi degli agenti: ogni profilo nasce insieme al preventivo, come segnaposto. Ne è stato accettato 1. Vedi `I-dove-si-fermano-i-preventivi.md`.
+
 **In breve:** oggi i negozi entrano solo con gli agenti o da soli, e il sito non registra chi li ha consigliati. Per farli portare da altri servono un link per ogni partner e una pagina d'ingresso.
 
 ## In parole semplici
