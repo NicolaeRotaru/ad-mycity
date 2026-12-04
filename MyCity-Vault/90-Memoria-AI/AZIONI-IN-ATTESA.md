@@ -2157,9 +2157,10 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 ## Firma la prima prova del generatore di video su vast.ai, con tetto 2,50 $ (aggiunta 2026-12-04 12:50)
 - **Reparto:** @tecnico-video-ai.
 - **Colore:** 🔴. Spesa: restano 2,68 $ su 10.
-- **Contenuto:** creativi/generatore, piano esempi/pane-quotidiano.json: Wan 2.2, 3 varianti a scena, giudice, rifinitura. Stima 0,89 $ in 64 minuti; la scheda si ferma da sola al tetto (esegui.py --prezzo-ora).
+- **Contenuto:** creativi/generatore, piano esempi/pane-quotidiano.json: Wan 2.2, 3 varianti a scena, giudice, rifinitura. Stima: 0,89 $ in 64 minuti. Il programma smette di generare quando arriva al tetto. La scheda però oggi non si spegne da sola. L'ha trovato il secondo collaudo, alle 15:40 del 4/12, e la correzione è in corso. Non firmare prima che sia chiusa.
 - **Cosa cambia:** vediamo se il generatore regge sulla scheda vera e quanto costa davvero un reel.
 - **Se va bene:** «ok prova grande».
+
 ---
 
 ## Scegli se rimettere al lavoro gli esperti una volta alla settimana, con una sessione nel cloud (aggiunta 2026-12-04 13:15)
