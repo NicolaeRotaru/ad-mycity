@@ -27678,12 +27678,10 @@
       "dove": "cervello/chiusura-loop.mjs:161-166 (analizzaQuaderno conta solo le righe che iniziano con «- »); 28 righe in 11 quaderni: qa-designer 10, ai-video 3, content-social 3, accessibility 2, builder-automazioni 2, crm-lifecycle 2, marketing 2, account-negozi 1, designer 1, devops-sre 1, operations 1",
       "descrizione": "Sotto «## Esiti» alcune righe iniziano con la data e non con «- ». Il contatore le salta: qa-designer e accessibility risultano «mai un esito» in chiusura-loop.json e in utilizzo-senior.mjs, anche se hanno lavorato il 21/8. Il numero dei senior vivi e dormienti che arriva a Nicola è quindi un po' più basso del vero.",
       "causa_radice": "Il formato della riga-esito vive in due posti, il README dei quaderni e il contatore, e chi scrive a mano (senza chiusura-loop.mjs registra) non sa che il trattino conta.",
-      "fix_proposto": "Far contare al contatore ogni riga sotto «## Esiti» che inizia con una data, con o senza trattino, e aggiungere il caso alla prova del contatore. Le righe vecchie non si riscrivono.",
+      "fix_proposto": "Far contare al contatore ogni riga sotto «## Esiti» che inizia con una data, con o senza trattino, e aggiungere il caso alla prova del contatore. Le righe vecchie non si riscrivono. Prova da scrivere col fix: un quaderno finto con righe-esito con e senza trattino deve dare lo stesso conto; rossa sul contatore di oggi.",
       "dimensione": "chiusura-volano",
       "verifica": {
-        "file": "cervello/chiusura-loop.mjs",
-        "pattern": "if \\(!t\\.startsWith\\(\"- \"\\)\\) continue;",
-        "presente": false
+        "tipo": "umano"
       },
       "owner": "builder-automazioni"
     }

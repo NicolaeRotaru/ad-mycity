@@ -1,45 +1,76 @@
-# Referto search-relevance — «focacia» dà zero risultati?
+---
+tipo: sonda
+data: 2026-12-04 13:00
+senior: search-relevance
+nota: compito vero, solo lettura del codice del sito. Nessuna modifica al sito, nessun accesso al database.
+---
+
+# Sonda: se scrivo «focacia» la ricerca non trova niente?
+
+**In due righe:** la ricerca perdona già qualche errore di battitura, ma non sempre.
+Un nome corto si trova, un nome lungo probabilmente no, e cambiando l'ordine dei risultati l'errore dà sempre zero.
 
 ## In parole semplici
-Nicola dice che scrivendo «focacia» (una c sola) il sito non trova niente. Dal codice **non posso né confermarlo né smentirlo del tutto**: la ricerca ha già una rete per gli errori di battitura, ma la rete ha buchi. Con un prodotto che si chiama solo «Focaccia» dovrebbe trovarlo; con nomi lunghi o con certi ordinamenti può dare zero.
+Nicola dice che scrivendo «focacia», con una c sola, il sito non trova niente. Dal codice non si può né confermare né smentire del tutto.
+La ricerca ha già una rete per gli errori di battitura. Quella rete però ha due buchi.
 
 ## Cosa cambia per te
-Il cliente che sbaglia una lettera su un nome lungo («Focaccia barese con pomodorini») o che ha scelto un ordinamento diverso da «pertinenza» oggi rischia la pagina vuota. Con la correzione proposta il primo caso si chiude; il secondo no (vedi sotto).
+Per esempio un cliente cerca «focacia» e il prodotto si chiama «Focaccia barese con pomodorini e olive». Oggi rischia la pagina vuota.
+Lo stesso succede a chi ha messo in ordine i risultati per prezzo, novità, voto o sconto.
+La correzione proposta chiude il primo buco. Il secondo resta aperto.
 
 ## Cosa devi fare
-Dare il via alla migrazione (card sotto) e, prima, farmi leggere dal database i nomi veri dei prodotti «focaccia» (non l'ho fatto: sonda senza database).
+In un caso vero dovresti dare il via alla migrazione della card qui sotto.
+Prima andrebbero letti dal database i nomi veri dei prodotti con «focaccia».
 
 ## Cosa non ho verificato
-- Non ho eseguito nessuna ricerca: nessun accesso al database. I calcoli di somiglianza sono a mano, sui trigrammi (gruppi di 3 lettere), e vanno confermati con `SELECT similarity(...)`.
-- Non so quali prodotti «focaccia» esistano davvero, né se la soglia trigram del database sia quella di default (0,3).
-- Non ho visto i log delle ricerche: non so quante persone scrivono così. Confidenza sulla diagnosi: media (~65%).
+- Non ho fatto nessuna ricerca vera, perché la sonda non aveva accesso al database.
+- Le somiglianze sono calcoli a mano sui gruppi di 3 lettere. Vanno confermate sul database.
+- Non so quali prodotti «focaccia» esistano davvero.
+- Non so se la soglia del database è quella di default, cioè 0,3.
+- Non ho visto i registri delle ricerche, quindi non so quante persone sbagliano così.
+- La fiducia sulla diagnosi è media, circa 65 su 100.
 
-## Come funziona oggi (prove)
-1. La pagina risultati parte con ordinamento «pertinenza» di default: `app/search/page.tsx:103`. La griglia chiama `leggiProdottiDellaGriglia` (`components/ProductGrid.tsx:291`).
-2. Con pertinenza, `lib/queries/griglia-prodotti.ts:433-438` chiede al database la funzione `search_products_smart`; l'elenco vuoto vale «non lo so» e si ripiega sul nome (`:243-245`).
-3. La funzione (ultima versione: `migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql:202-256`) per parole da 3+ lettere cerca: ricerca testuale italiana (`:249`) **oppure** somiglianza trigram sul nome intero `p.name % q_trim` (`:250`). Indice trigram su `products.name` in `migrations/027_growth_engagement_foundations.sql:376`.
-4. Il ripiego sul nome è `ilike '%focacia%'` (`griglia-prodotti.ts:499` e `:563`): un refuso non lo prende mai. Stesso nel suggeritore sotto la barra (`lib/queries/suggerimenti-ricerca.ts:41`, `:64`, `:86`).
+---
 
-## Verdetto, con numeri
-- **Nome di una sola parola, «Focaccia»**: trigrammi di «focacia» 8, di «focaccia» 9, in comune 7 → somiglianza 7/10 = 0,70, sopra la soglia di default 0,3. Dovrebbe **trovarlo**. Quindi «con l'errore non trova niente» è **smentito in questo caso** (calcolo a mano).
-- **Nome lungo, «Focaccia genovese»**: in comune 7, unione 19 → 0,37, appena sopra. **«Focaccia barese con pomodorini e olive»**: l'unione supera 30 → circa 0,2, **sotto soglia → zero**. Confermato come rischio, non come fatto osservato.
-- La ricerca testuale italiana non aiuta: «focacia» e «focaccia» hanno radici diverse.
-- **Buco due, l'ordinamento**: se il cliente cambia l'ordine (prezzo, novità, voto, sconto), la funzione non viene chiamata (`griglia-prodotti.ts:433` richiede `sort === 'relevance'`) e resta solo `ilike` (`:499`): **un refuso dà sempre zero**. Il conteggio sopra la griglia usa solo `ilike` (`:640`) e dice 0 anche quando la lista ha risultati.
-- Il filtro categoria o negozio non causa zero: si applica dopo la pertinenza (`:510-540`).
+## Il verdetto, caso per caso
+- **Un nome di una parola sola, «Focaccia»:** dovrebbe trovarlo. La somiglianza calcolata a mano è 0,70 e la soglia è 0,3.
+- **Un nome di due parole, «Focaccia genovese»:** la somiglianza è 0,37, appena sopra la soglia. Dovrebbe trovarlo.
+- **Un nome lungo, «Focaccia barese con pomodorini e olive»:** la somiglianza scende a circa 0,2, sotto la soglia. Probabilmente zero risultati.
+- **Un ordinamento diverso da «pertinenza»:** zero risultati sempre. In questo caso la rete per gli errori non viene usata.
+- **Il numero sopra la griglia:** conta solo con la ricerca a lettera esatta. Può dire 0 anche quando sotto ci sono risultati.
+- **I filtri per categoria o per negozio:** non causano lo zero.
+- La ricerca per parole italiane non aiuta, perché «focacia» e «focaccia» hanno radici diverse.
 
-È la punta di una famiglia: ogni refuso su doppie consonanti italiane (mozzarela, pomodori/pomodoro ok, cappucino, zucchine) con nome lungo, o con ordine diverso da pertinenza.
+Lo stesso vale per altri errori sulle doppie, come «mozzarela» o «cappucino», con nomi lunghi o con un altro ordinamento.
 
-## Correzione più piccola
-File: `/home/user/ad-mycity/consegne/sonde/2026-12-04-search-relevance.patch` (una migrazione nuova sul sito, nessun codice TypeScript toccato).
-Aggiunge `q <% p.name` (word_similarity, soglia 0,6 di default): confronta la parola con la parola più simile del nome. «focacia» contro «focaccia»: 0,70, passa anche in «Focaccia barese con pomodorini». Usa lo stesso indice trigram (027).
-- **Falsi positivi** (attaccata da me): solo parole da 5+ lettere; 0,6 è severa. Calcolo a mano: «riso» (4 lettere) non entra; «pasta» vs «pesto» ~0,3, non entra. Da provare su 20 query reali prima del via.
-- **Non risolve** il buco dell'ordinamento e il conteggio: richiede un secondo passo in `griglia-prodotti.ts` (usare gli id pertinenti come filtro anche per gli altri ordini). L'ho lasciato fuori per tenere la correzione piccola; è la leva 10x: chiude refusi per tutti gli ordinamenti insieme.
-- Rischio operativo: sostituisce la funzione usata dalla barra e dalla pagina; la rendo `greatest(...)` sul rank, quindi l'ordine dei risultati esistenti può cambiare di poco (confine con @search-reco-scientist).
-- Prova che manca: nessun test scritto (sonda). Servirebbe un test SQL col nome «Focaccia barese con pomodorini» e la query «focacia» che oggi è rosso.
+## La correzione più piccola
+È una migrazione nuova, in `consegne/sonde/2026-12-04-search-relevance.patch`. Non tocca il codice TypeScript.
+Confronta la parola cercata con la parola più simile del nome, invece che con il nome intero.
+«focacia» contro «focaccia» dà 0,70, quindi passa anche nei nomi lunghi. Usa lo stesso indice che esiste già.
 
-## Card che accoderei
-- 🟡 **Applica la migrazione che fa perdonare i refusi nella ricerca** (patch sopra, come file `migrations/999zp_...sql`). Cosa cambia: «focacia» trova «Focaccia…» anche nei nomi lunghi, per tutti i clienti. Se va bene: secondo passo sull'ordinamento. Prima: branch e QA con @backend-dev/@qa, poi Nicola applica la migrazione.
-- 🟢 **Chiedere a @data-engineer** il log delle ricerche a zero risultati degli ultimi 14 giorni (oggi quasi non strumentato) e a @category-manager se esistono prodotti «focaccia» in catalogo: serve a distinguere il refuso dal catalogo vuoto.
+I limiti:
+- Vale solo per parole da 5 lettere in su, con una soglia severa di 0,6.
+- A mano, «riso» non entra perché ha 4 lettere. «pasta» contro «pesto» fa circa 0,3 e non entra.
+- Prima del via va provata su 20 ricerche vere.
+- Non chiude il buco dell'ordinamento. Per quello serve un secondo passo nel codice della griglia.
+- Può spostare di poco l'ordine dei risultati che si vedono oggi.
+- Manca una prova scritta: servirebbe un test con «Focaccia barese con pomodorini» e la ricerca «focacia».
 
-## Dettagli tecnici
-Soglie: `pg_trgm.similarity_threshold` 0,3, `word_similarity_threshold` 0,6 (default PostgreSQL, non verificati sul progetto). Letture/ricerche usate: 14 su 25.
+## Le card che accoderei
+- 🟡 **Applica la migrazione che fa perdonare gli errori di battitura nella ricerca.** Prima la si prova in un ramo con @backend-dev e @qa. Poi Nicola applica la migrazione. Se va bene, si fa il secondo passo sull'ordinamento.
+- 🟢 **Chiedi a @data-engineer le ricerche senza risultati degli ultimi 14 giorni.** Chiedi anche a @category-manager se ci sono prodotti «focaccia» in catalogo. Serve a distinguere l'errore di battitura dal catalogo vuoto.
+
+---
+
+**Dettagli tecnici**
+- La pagina dei risultati parte con l'ordinamento per pertinenza: `app/search/page.tsx:103`. La griglia chiama `leggiProdottiDellaGriglia`: `components/ProductGrid.tsx:291`.
+- Con la pertinenza, `lib/queries/griglia-prodotti.ts:433-438` chiama la funzione del database `search_products_smart`.
+- L'ultima versione della funzione è in `migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql:202-256`.
+- La funzione usa la ricerca testuale italiana alla riga 249 oppure `p.name % q_trim` alla riga 250.
+- L'indice trigram su `products.name` è in `migrations/027_growth_engagement_foundations.sql:376`.
+- Il ripiego è `ilike '%termine%'`: `griglia-prodotti.ts:499` e `:563`. Il conteggio è alla riga 640. Il suggeritore sotto la barra fa lo stesso: `lib/queries/suggerimenti-ricerca.ts:41`, `:64`, `:86`.
+- La patch aggiunge la condizione `q <% p.name`, cioè word_similarity.
+- Come punteggio prende il più alto dei due con `greatest(...)`.
+- Soglie di default di PostgreSQL, non verificate sul progetto: `pg_trgm.similarity_threshold` 0,3 e `word_similarity_threshold` 0,6.
+- Letture e ricerche usate dalla sonda: 14 su 25.
