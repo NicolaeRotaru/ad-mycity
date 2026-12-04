@@ -1,7 +1,7 @@
 {
  "radiografia": "consegne/radiografia/2026-12-04-quattro-repo",
  "parte": "B",
- "aggiornato": "2026-12-04 16:20 (provvisorio)",
+ "aggiornato": "2026-12-04 16:40",
  "fonte": "cost_usd di get_session dopo il push finale di ogni sessione (letto fra le 14:53 e le 16:25); comprende i subagenti",
  "sessioni": {
   "G01": {
@@ -85,7 +85,7 @@
     "medio": 15,
     "minore": 13
    },
-   "riservate": 4,
+   "riservate": 6,
    "semplificazioni": 0,
    "ricontrolli": 0,
    "usd_a_difetto": 0.96,
@@ -129,7 +129,7 @@
     "medio": 24,
     "minore": 9
    },
-   "riservate": 1,
+   "riservate": 2,
    "semplificazioni": 22,
    "ricontrolli": 0,
    "usd_a_difetto": 0.31,
@@ -173,7 +173,7 @@
     "medio": 0,
     "minore": 49
    },
-   "riservate": 3,
+   "riservate": 4,
    "semplificazioni": 53,
    "ricontrolli": 0,
    "usd_a_difetto": 1.19,
@@ -239,7 +239,7 @@
     "medio": 0,
     "minore": 37
    },
-   "riservate": 2,
+   "riservate": 3,
    "semplificazioni": 127,
    "ricontrolli": 0,
    "usd_a_difetto": 1.3,
@@ -305,7 +305,7 @@
     "medio": 0,
     "minore": 29
    },
-   "riservate": 5,
+   "riservate": 7,
    "semplificazioni": 43,
    "ricontrolli": 0,
    "usd_a_difetto": 2.18,
@@ -334,23 +334,23 @@
   "prima": 13.02,
   "seconda": 9.29,
   "terza": 8.95,
-  "quarta": 15.0
+  "quarta": 6.67
  },
- "controllore_finale_usd": 35.0,
+ "controllore_finale_usd": 20.79,
  "totale": {
-  "usd": 678.55,
+  "usd": 656.01,
   "tetto_usd": 950,
-  "percento_tetto": 71,
+  "percento_tetto": 69,
   "sessioni_usd": 597.29,
   "budget_sessioni_usd": 725,
-  "regia_e_cf_usd": 81.26,
+  "regia_e_cf_usd": 58.72,
   "budget_regia_e_cf_usd": 60,
   "difetti": 506,
   "bloccanti_e_gravi": 70,
   "voci_totali": 1435,
-  "usd_a_difetto": 1.34,
-  "usd_a_bloccante_o_grave": 9.69,
-  "usd_a_voce": 0.47
+  "usd_a_difetto": 1.3,
+  "usd_a_bloccante_o_grave": 9.37,
+  "usd_a_voce": 0.46
  },
  "nota": "Il programma delle misure (cervello/radiografia/misure.json) conosce solo il sito: questa riga resta qui, in testo, per il prossimo preventivo delle quattro repo."
 }

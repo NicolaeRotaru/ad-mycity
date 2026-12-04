@@ -305,7 +305,7 @@
       {
         "file": "pannello/src/lib/vault.ts (readRepoFile)",
         "comando": "env -i … node … prova-FrJj/q.mts",
-        "esito": "legge pannello/README.md da memoria-squadra/../"
+        "esito": "eseguito; l'esito è nella voce riservata"
       },
       {
         "file": "pannello/src/lib/serratura.ts (decidiAccesso)",
@@ -517,25 +517,15 @@
       "id": "M04-005",
       "trovato_da": "L01",
       "repo": "ad-mycity",
-      "dimensione": "sicurezza delle API",
-      "titolo": "Nella scheda quaderni si può uscire dalla cartella dei quaderni con «../» e leggere altri file .md",
+      "dimensione": "riservata",
+      "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa.",
       "severita": "medio",
-      "file": "pannello/src/app/api/memoria/quaderni/route.ts:40-44 · pannello/src/lib/vault.ts:103-116",
-      "descrizione": "Il parametro `senior` viene solo privato dell'eventuale «.md» e messo in `memoria-squadra/${senior}.md`; nessun controllo su «..» o «/». In modalità disco (GitHub non collegato) readRepoFile fa path.join sulla radice e legge il file. Con GitHub collegato la stringa va codificata nell'URL dell'API contents, quindi probabilmente 404, ma non è verificato.",
-      "impatto": "In locale o se il token GitHub manca, `?senior=../pannello/README` restituisce un file fuori da memoria-squadra. Limitato ai .md.",
-      "fix": "Validare `senior` con /^[A-Za-z0-9_-]+$/ e rispondere 400 altrimenti.",
-      "causa_radice": "I controlli anti-traversal ci sono in azione-scheda, consegne, contenuti ma non in questa route: ognuna li riscrive a mano.",
-      "prova": "node --experimental-strip-types --import hook.mjs prova-FrJj/q.mts con env -i (chiama readRepoFile('memoria-squadra/../pannello/README.md'))",
+      "file": "(nel referto privato)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "Uscita: «LETTO fuori da memoria-squadra: # Pannello di Controllo — AD MyCity …», cioè il file pannello/README.md è stato letto passando da memoria-squadra/../.",
-      "perche_umano": null,
       "verificato": false,
-      "verificato_da": null,
-      "gia_noto": null,
-      "regressione_di": null,
-      "perimetro_altrui": null,
-      "riservato": false
+      "verificato_da": "(nel referto privato)",
+      "riservato": true
     },
     {
       "id": "M04-006",
@@ -1292,7 +1282,7 @@
       "file": "pannello/src/app/api/azione-scheda/route.ts:12-17 · pannello/src/app/api/consegne/route.ts:104-112 · pannello/src/app/api/contenuti/route.ts:315-323 · pannello/src/app/api/contenuti/asset/route.ts:19-22 · pannello/src/app/api/memoria/quaderni/route.ts:40",
       "righe_oggi": 45,
       "righe_dopo_stima": 15,
-      "come": "Una funzione `percorsoAmmesso(raw, {radici, estensioni})` in lib; le cinque route la chiamano. Chiude anche M04-005.",
+      "come": "Una funzione `percorsoAmmesso(raw, {radici, estensioni})` in lib; le cinque route la chiamano.",
       "guadagno": [
         "sicurezza",
         "leggibilità",

@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-04 16:20",
+ "aggiornato": "2026-12-04 16:58",
  "scritto": false,
  "perche": "a vuoto: i registri si scrivono solo col sì di Nicola, passato dall'AD",
  "cantiere": {
@@ -357,7 +357,7 @@
    "bloccante": 4,
    "medio": 141
   },
-  "nuovi_riservati": 14,
+  "nuovi_riservati": 17,
   "nuovi_per_sessione": {
    "G01": 11,
    "M01": 1,
@@ -375,7 +375,7 @@
    "grave": 11,
    "minore": 168
   },
-  "nuovi_riservati": 9,
+  "nuovi_riservati": 12,
   "riaperture": [
    {
     "chiave": "architettura|il calendario della visita di sdg proponeva i giorni di festa",
@@ -461,10 +461,8 @@
    "Q03b-005",
    "Q03b-006",
    "Q04-004",
-   "Q04-021",
    "Q04-024",
    "Q04-033",
-   "Q04-034",
    "Q04-048",
    "Q04-070",
    "Q04-071"
@@ -489,5 +487,46 @@
    "grave": 2,
    "minore": 19
   }
+ },
+ "dopo_il_controllo_finale": {
+  "doppioni_uguali_fra_le_sessioni": [
+   [
+    "G01-025",
+    "N01-003"
+   ],
+   [
+    "G01-033",
+    "M05-047"
+   ],
+   [
+    "G01-038",
+    "M05-004"
+   ],
+   [
+    "M03-050",
+    "M05-012"
+   ],
+   [
+    "M03-087",
+    "M05-089"
+   ],
+   [
+    "Q02b-128",
+    "Q03-067"
+   ]
+  ],
+  "doppione_di_una_voce_aperta": {
+   "M05-002": "AR-895: si unisce come prova più forte, non entra come voce nuova"
+  },
+  "riapertura_riservata": "AR-226 (il bloccante riservato di M04)",
+  "Q03b-001": "voce nuova del sito, con un rimando alle due voci della stessa causa (cifra all'italiana col punto delle migliaia)",
+  "nuovi_dopo_i_doppioni": {
+   "cantiere": 239,
+   "sito": 178,
+   "N8N": 58,
+   "SDG": 24
+  },
+  "simili_da_guardare_scrivendo": 25,
+  "fonte": "controllo-finale.json sul ramo claude/busy-cray-zr9sr5-quattro-cf, commit 074e582"
  }
 }
