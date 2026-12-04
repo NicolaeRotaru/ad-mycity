@@ -457,6 +457,18 @@ describe('L2/L5 · la scheda si difende da sola, e il guardiano scatta dopo di n
     } finally { if (pid) { try { process.kill(pid, 'SIGKILL'); } catch { /* già morto */ } } }
   });
 
+  test('sonda.py (sulla scheda) mette esito.json nell\'elenco dei file da riportare a casa, come le clip: se il guardiano distrugge la scheda resta l\'ultimo', async () => {
+    const W = join(BASE, 'sonda-w'); mkdirSync(join(W, 'out', 'lavoro', 'uscite'), { recursive: true });
+    writeFileSync(join(W, 'out', 'lavoro', 'esito.json'), '{"stato":"in_corso"}');
+    writeFileSync(join(W, 'sonda.py'), readFileSync(join(QUI, '..', 'scheda', 'sonda.py'), 'utf8').replace(/\/work/g, W));
+    const p = spawn('python3', ['-I', join(W, 'sonda.py')]);
+    try {
+      for (let k = 0; k < 200 && !existsSync(join(W, 'out', 'stato.json')); k++) await attendi(50);
+      const st = JSON.parse(readFileSync(join(W, 'out', 'stato.json'), 'utf8'));
+      assert.ok(st.elenco.some((f) => f.p === 'lavoro/esito.json'), JSON.stringify(st.elenco));
+    } finally { p.kill('SIGKILL'); }
+  });
+
   test('guardiano scaduto: la scheda sparita NON si segna fra le scartate, e si dice perché', async () => {
     S.modalita = 'mai';
     S.guardiano = { scade_alle: 1 }; // già passato

@@ -58,6 +58,7 @@ const M = [
   ['L8 il ponte senza tempo massimo', 'lancia.mjs', 'signal: AbortSignal.timeout(ms) });', 'signal: undefined });'],
   ['L8 vast.ai senza tempo massimo', 'lancia.mjs', 'signal: AbortSignal.timeout(TO(60000)),', ''],
   ['L8 lo scarico di emergenza senza scadenza', 'lancia.mjs', "if (Date.now() > scadenzaMs) { log('tempo per lo scarico finito: mi fermo qui'); return; }", ''],
+  ['L8 scarico di emergenza: né scadenza fra i file né nella chiamata', 'lancia.mjs', ["if (Date.now() > scadenzaMs) { log('tempo per lo scarico finito: mi fermo qui'); return; }", 'Math.max(1, Math.min(TO(massimo), scadenzaMs - Date.now()))'], ['', 'TO(massimo)']],
   ['L9 un 429 non si riprova', 'lancia.mjs', '(r.status === 429 && k < 6) || ', ''],
   ['L9 nessun controllo «niente notizie da 30 minuti»', 'lancia.mjs', 'if (Date.now() - ultimaNotizia > 30 * 60e3 * PAUSA_X)', 'if (false)'],
   ['L9 la scheda che non si accende non va fra le scartate', 'lancia.mjs', "segnaScartata(sc, 'non si è accesa in 25 minuti'); ", ''],
