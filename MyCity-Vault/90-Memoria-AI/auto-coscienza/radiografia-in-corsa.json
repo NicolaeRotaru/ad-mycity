@@ -1,28 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-04 16:32",
+  "aggiornato": "2026-12-04 22:35",
   "scansioni": [
-    {
-      "quando": "2026-09-06 21:44",
-      "casa": "marketplace",
-      "dimensione": "deploy-sre",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "L'avviso sul COMMIT esce da una porta che il riepilogo del rilascio non legge",
-        "Un link copiato dall'app installata fa risultare installato anche chi lo riceve"
-      ],
-      "nota": "",
-      "file": {
-        ".github/workflows/deploy-dopo-ci.yml": "7d5e752e68f6",
-        "scripts/applica-migrazioni-mancanti.sh": "52af73a43309",
-        "scripts/backup-db.sh": "06c9fbc4957f",
-        "scripts/check-migration-drift.mjs": "82b806b77620",
-        "scripts/prova-di-fumo.mjs": "5d6c778f8af4"
-      }
-    },
     {
       "quando": "2026-09-06 21:44",
       "casa": "marketplace",
@@ -8146,6 +8125,20 @@
       "nota": "",
       "file": {
         "app/api/seller/apply/route.ts": "a7f1456e9607"
+      }
+    },
+    {
+      "quando": "2026-12-04 22:35",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "940285ffa976"
       }
     }
   ]
