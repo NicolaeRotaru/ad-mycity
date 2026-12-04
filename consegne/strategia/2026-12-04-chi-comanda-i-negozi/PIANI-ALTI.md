@@ -322,7 +322,7 @@ Oggi il cuore di MyCity resta il sito con le consegne: questo non si costruisce 
 ## Dettagli tecnici
 
 - **Carte nuove in coda** (`MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`): #311 telefonate di ascolto (allarga la #316 della richiesta 1210), #313 «il conto del commercio», #314 regola di neutralità. La proposta alla Cattolica diventa una carta a gennaio: la coda era al limite di grandezza (`node cervello/campo-visivo-memoria.mjs`).
-- **Le ricerche di stasera**, nella cartella `ricerche/` qui accanto: `1-comune-regione.md`, `2-associazioni.md`, `3-camera-fondazione-banche.md`, `4-livelli-alti-e-casi.md`. Nel repository i nomi delle persone sono tolti: restano i ruoli. La versione con i nomi è nella pagina privata di Nicola.
+- **Le ricerche di stasera**, come materiale grezzo in `docs/ricerca/2026-12-04-chi-comanda-i-negozi/`: `1-comune-regione.md`, `2-associazioni.md`, `3-camera-fondazione-banche.md`, `4-livelli-alti-e-casi.md`. Nel repository i nomi delle persone sono tolti: restano i ruoli. La versione con i nomi è nella pagina privata di Nicola.
 - **Fonti principali** (lette come riassunti di ricerca, non per intero):
   - Censimento dei piani terra del Politecnico: [PiacenzaSera, dicembre 2026](https://www.piacenzasera.it/2026/12/commercio-in-centro-storico-364-locali-sfitti-e-31-negozi-in-meno-in-tre-anni/673581).
   - Hub urbano e 560.000 euro: [IlPiacenza](https://www.ilpiacenza.it/attualita/finanziamento-regionale-di-560-mila-euro-per-l-hub-urbano-di-piacenza.html), [CNA Piacenza](https://www.cnapc.it/commercianti-in-rete-per-attrarre-contributi-nasce-lhub-urbano-della-citta-di-piacenza/).

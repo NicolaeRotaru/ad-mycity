@@ -226,33 +226,33 @@ Dettagli: testo nella sezione 1 di `consegne/strategia/2026-12-04-negozi-tramite
 
 **In parole semplici.** Fra metà aprile e metà giugno 2027 si vota per il Comune. La regola ha quattro righe. Stessi dati a maggioranza e opposizione. Niente eventi o foto col Comune da fine febbraio al voto. Nessun candidato usa il nome di MyCity. Gli accordi si fanno con le associazioni. Esempio: un candidato chiede i numeri dei negozi per un comizio, e li riceve come chiunque altro.
 
-**Cosa cambia per te.** Nessuno può dire che MyCity sta con qualcuno, e il lavoro regge anche se cambia la giunta.
+**Cosa cambia per te.** Nessuno può dire che MyCity sta con qualcuno, e il lavoro regge a un cambio di giunta.
 
 **Cosa devi fare tu.** Scrivere «ok 314».
 
-**Cosa non ho verificato.** Il giorno del voto non è fissato. Fine febbraio è una data prudente scelta da me.
+**Cosa non ho verificato.** Il giorno del voto non è fissato: fine febbraio è una data prudente.
 
 Cosa cambia: MyCity resta fuori dalla campagna elettorale.
-Se va bene: scrivo la regola nel registro dei fatti, come `istituzioni.neutralita-elezioni-2027`.
+Se va bene: la regola entra nel registro dei fatti (`istituzioni.neutralita-elezioni-2027`).
 
 Dettagli: sezioni 5 e 10 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`.
 
 ---
 
-### 🟡 #313 — Fai preparare «il conto del commercio di Piacenza», senza pubblicarlo · ⏳ accodata 2026-12-04 17:00 · @bi-lead
+### 🟡 #313 — Fai preparare «il conto del commercio», senza pubblicarlo · ⏳ accodata 2026-12-04 17:00 · @bi-lead
 
 **In parole semplici.** È un resoconto ogni tre mesi dei negozi di Piacenza su MyCity: quanti sono, quanti ordini, quanti euro spesi in città, via per via. Solo numeri sommati, e una via solo se ha almeno cinque negozi. Esempio: a maggio dice quanti negozi del centro vendono anche online.
 
 **Cosa cambia per te.** Ai piani alti porti una cosa da dare, uguale per tutti.
 
-**Cosa devi fare tu.** Scrivere «ok 313». Preparo il modello sui dati veri, tenuto privato, e faccio controllare il contratto coi negozi. Pubblicarlo è un'altra carta, quando i negozi vivi saranno almeno dieci.
+**Cosa devi fare tu.** Scrivere «ok 313». Preparo il modello sui dati veri, privato, e faccio controllare il contratto coi negozi. Pubblicarlo è un'altra carta, con almeno dieci negozi vivi.
 
 **Cosa non ho verificato.** Se il contratto coi negozi permette già di usare i numeri sommati.
 
 Cosa cambia: il numero che manca agli enti è pronto.
 Se va bene: ti porto una prova privata del primo resoconto.
 
-Dettagli: sezione 7 del documento dei piani alti. Parere sul contratto: @legale-privacy. Dati: tabelle `orders` e `profiles`, in sola lettura.
+Dettagli: sezione 7 del documento dei piani alti. Parere sul contratto: @legale-privacy. Dati in sola lettura da `orders` e `profiles`.
 
 ---
 
@@ -260,16 +260,16 @@ Dettagli: sezione 7 del documento dei piani alti. Parere sul contratto: @legale-
 
 **In parole semplici.** Prima di proporre qualcosa, chiediamo cosa devono dimostrare quest'anno. Sono cinque telefonate nella stessa settimana: i direttori di Unione Commercianti, Confesercenti, CNA e Libera Artigiani, e il Punto Impresa Digitale della Camera. Nelle associazioni decide il direttore. Esempio: chiedi venti minuti al direttore e fai le cinque domande, sempre le stesse.
 
-**Cosa cambia per te.** Sapremo cosa vuole davvero ogni ente, e nessuna associazione si sentirà trattata da seconda.
+**Cosa cambia per te.** Sapremo cosa vuole ogni ente, e nessuna associazione si sentirà seconda.
 
 **Cosa devi fare tu.** Scrivere «ok 311». Allarga la carta #316: quelle telefonate restano, con le sue condizioni.
 
 **Cosa non ho verificato.** I nomi dei direttori vengono da fonti fino a luglio 2026: possono essere cambiati.
 
-Cosa cambia: entro l'11 dicembre sappiamo cosa devono dimostrare le quattro associazioni e la Camera.
+Cosa cambia: entro l'11 dicembre sappiamo cosa deve dimostrare ogni ente.
 Se va bene: scrivo le risposte nel quaderno del reparto.
 
-Dettagli: sezioni 4 e 8 del documento dei piani alti. Nomi e recapiti nella pagina privata. Prima la telefonata, l'email solo se la chiedono.
+Dettagli: sezioni 4 e 8 del documento dei piani alti; i nomi solo sulla pagina di Nicola. Prima la telefonata, l'email solo se la chiedono.
 
 ---
 
@@ -1286,7 +1286,12 @@ Contenuto: `consegne/audit/2026-10-25-consumo-token.md`.
 - **Due modelli email.** Oggi chi chiede la nuova password dal computer e apre l'email dal telefono non riesce a cambiarla. Con i modelli nuovi ci riesce.
 - **Un file da lanciare nel database.** Il controllo della pagina del fattorino entra anche nel database: un ordine in contanti non si chiude come consegnato senza l'incasso confermato.
 
-**Cosa devi fare tu, solo dopo che la #206 è online.** I passi esatti sono nel referto `consegne/audit/2026-10-16-prima-ondata-sito.md`, alla sezione «I passi dopo l'unione»: i due collegamenti da incollare e il nome del file. Il file si può lanciare due volte senza danni, ma non prima della pubblicazione.
+**Cosa devi fare tu, solo dopo che la #206 è online.** Su Supabase controlla che «Site URL» sia l'indirizzo vero, col «www». Poi in Authentication → Emails → Templates metti il primo collegamento in «Reset Password» e il secondo in «Confirm signup»:
+
+```
+{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery
+{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup&next={{ .RedirectTo }}
+```
 
 **Se va bene:** chiudo i due difetti dopo la prova vera, la password chiesta dal computer e cambiata dal telefono.
 
