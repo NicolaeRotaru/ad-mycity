@@ -1,8 +1,8 @@
 {
   "sessione": "M01",
   "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
-  "aggiornato": "2026-12-04 12:54",
-  "finita": false,
+  "aggiornato": "2026-12-04 13:17",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -569,6 +569,10 @@
       {
         "cosa": "se Stripe e la chiave del cervello sono configurati in produzione (AR-128, AR-119)",
         "perche": "Stripe e il database vero sono vietati a questa radiografia"
+      },
+      {
+        "cosa": "la verifica indipendente delle chiusure proposte AR-1163 e AR-1172",
+        "perche": "il verificatore si è fermato sul freno difesa-cancellata; la rifà il controllore finale"
       }
     ]
   },
@@ -1913,14 +1917,15 @@
     {
       "id": "AR-1163",
       "gravita": "grave",
-      "esito": "non_piu_vero",
+      "esito": "non_verificabile",
       "prova": "node --test cervello/test/riparazione-sessioni.test.mjs cervello/test/la-correzione-tolta-deve-far-cadere-la-prova.test.mjs cervello/test/riparazione-collaudo-12-11-guardia.test.mjs cervello/test/riparazione-collaudo-12-11-rimessa.test.mjs cervello/test/i-nati-della-riparazione-alzano-il-totale.test.mjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "esito_prova": "oggi 132 verdi su 132",
       "verificato": false,
       "verificato_da": null,
-      "nota": "Rosso col difetto, provato: rimesse una per volta le 17 mutazioni registrate di AR-1163, tutte rosse coi 5 file. Ma il comando della scheda (solo riparazione-sessioni) ne prende 13 su 17: la verifica della scheda va allargata ai 5 file prima di chiudere."
+      "nota": "Rosso col difetto, provato: rimesse una per volta le 17 mutazioni registrate di AR-1163, tutte rosse coi 5 file. Ma il comando della scheda (solo riparazione-sessioni) ne prende 13 su 17: la verifica della scheda va allargata ai 5 file prima di chiudere. Verifica fermata sul freno difesa-cancellata (il verificatore V5 faceva un git rm in un deposito finto), la rifà il controllore finale: chiusura proposta, non confermata.",
+      "falla": false
     },
     {
       "id": "AR-1171",
@@ -1938,14 +1943,15 @@
     {
       "id": "AR-1172",
       "gravita": "grave",
-      "esito": "non_piu_vero",
+      "esito": "non_verificabile",
       "prova": "lo stesso comando dei 5 file di AR-1163 (node --test cervello/test/riparazione-sessioni.test.mjs … i-nati-della-riparazione-alzano-il-totale.test.mjs)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "esito_prova": "oggi 132 verdi su 132",
       "verificato": false,
       "verificato_da": null,
-      "nota": "Rosso col difetto, provato: rimesse le 28 mutazioni registrate di AR-1172, tutte rosse coi 5 file. Il comando della scheda ne prende 22 su 28 (resta verde anche con «--sql su qualunque server»): va allargato ai 5 file prima di chiudere."
+      "nota": "Rosso col difetto, provato: rimesse le 28 mutazioni registrate di AR-1172, tutte rosse coi 5 file. Il comando della scheda ne prende 22 su 28 (resta verde anche con «--sql su qualunque server»): va allargato ai 5 file prima di chiudere. Verifica fermata sul freno difesa-cancellata (il verificatore V5 faceva un git rm in un deposito finto), la rifà il controllore finale: chiusura proposta, non confermata.",
+      "falla": false
     },
     {
       "id": "AR-1173",
@@ -2066,14 +2072,34 @@
       "comando": "node cervello/cantiere-prove.mjs"
     }
   ],
-  "domande_per_nicola": [],
+  "domande_per_nicola": [
+    "Quale metro risponde a «come sto?» nella Cabina: voto_salute della pagella o voto_pieno, che non è mai stato misurato (AR-175)?",
+    "I 3.032 commit del server rimasti in 57 rami non uniti (e quelli mai pubblicati sul disco del server spento) si archiviano o si recuperano (AR-982, AR-518)?",
+    "Le regole del ramo main su GitHub rendono obbligatorio il cancello delle PR? Da qui non si può guardare (AR-825, AR-346).",
+    "Per chiudere AR-801 basta una lettura delle colonne del database vero: la fa una sessione con il permesso di leggerlo?"
+  ],
   "conto": {
     "agenti": 15,
     "permesso_regista": "Regista B, 4/12 12:44: fino a 15 subagenti (i rilanci dei lotti fermi sul permesso, un verificatore per L03, uno o due per le chiusure di L02/L06/L07 raggruppate per argomento) e fino a 55 $ (presi dal risparmio di Q01); a 55 $ ci si ferma e le chiusure non verificate vanno al controllore finale con verificato false. Speso alle 12:40: 32,48 $.",
-    "usd": null,
+    "usd": 43.64,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "token_sessione": {
+      "turni": 93,
+      "input": 198,
+      "scritti_cache": 322351,
+      "letti_cache": 24629997,
+      "uscita": 96383,
+      "entrata_totale": 24952546
+    },
+    "token_subagenti": {
+      "agenti_misurati": 13,
+      "turni": 805,
+      "input": 1614,
+      "scritti_cache": 1886705,
+      "letti_cache": 72592767,
+      "uscita": 511231,
+      "entrata_totale": 74481086
+    },
+    "nota": "usd da get_session (usage.cost_usd) alle 13:13, prima della chiusura del referto. 15 subagenti lanciati: 8 lotti (qa) e 7 verificatori (6 qa, 1 security); il conto-token ne misura 13 (i due fermati presto non hanno trascrizione completa). Il verificatore V5 è stato fermato con TaskStop su indicazione della regista."
   }
 }
