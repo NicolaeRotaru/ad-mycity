@@ -1,7 +1,7 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:34",
+  "aggiornato": "2026-12-04 14:36",
   "finita": false,
   "lotti": [
     {
@@ -964,8 +964,8 @@
       "repo": "mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
     },
     {
       "trovato_da": "L04",
@@ -995,7 +995,7 @@
       "repo": "mycity",
       "dimensione": "dipendenze-sicurezza",
       "titolo": "Una lista lunga dentro un ordine da un mega blocca il server quattro secondi e seicento mega; con le foto da dodici mega lo fa cadere",
-      "severita": "grave",
+      "severita": "minore",
       "file": "app/api/orders/cod/route.ts:74-132 · app/api/orders/cod/route.ts:530-535 · app/api/preventivo/[codice]/accetta/route.ts:63-89 · app/api/preventivo/[codice]/accetta/route.ts:115-123 · app/api/vision/extract-products/route.ts:145-151 · app/api/vision/extract-products/route.ts:198-207 · lib/api/corpo.ts:48-56 · lib/api/corpo.ts:92-94 · lib/api/responses.ts:32-47 · package.json:62",
       "descrizione": "zod 3.25.76 (avviso alto GHSA-mrhx-c7xc-m3w5, corretto solo da 4.6.6). In zod 3 `.max(N)` non è un cancello: node_modules/zod/v3/types.js:1788-1807 segna «troppo lunga» e poi convalida comunque ogni elemento, con un errore per elemento. Il tetto sul corpo (1 MB, corpo.ts:92; 12 MB per le rotte con foto, :94) misura i byte, e un `{}` ne costa 3. Nell'ordine in contanti `Body.parse` (route.ts:532) lancia, la rotta passa `e.message` (l'elenco intero degli errori in JSON indentato) a `dettagliLeggibili` (responses.ts:32-47), che lo riparsa tutto per prenderne il primo: tre copie degli errori in memoria. Misurato con lo schema vero e il traduttore italiano acceso: corpo normale 2 ms/62 MB; 1 MB di `items:[{},…]` 699.027 errori, 4.001 ms, 607 MB di picco; preventivo pubblico (senza login) 1 MB di `servizi:[0,…]` 524.287 errori, 887 ms, 199 MB; lettura foto (venditore approvato) 12 MB di `images:[{},…]` → heap out of memory con 1,8 GB (exit 134).",
       "impatto": "Basta iscriversi e confermare l'email: 30 richieste in 10 minuti (il limite della rotta), ognuna da circa 4 secondi di CPU e 600 MB. Con Fluid compute più richieste dividono la stessa istanza (2 GB è la taglia standard di Vercel, non verificata sul progetto): tre o quattro insieme la fanno cadere, e con lei gli ordini veri in corso. Un venditore approvato la fa cadere con una richiesta sola da 12 MB.",
@@ -1008,8 +1008,8 @@
       "perche_umano": null,
       "gia_noto": "architettura|zod, resend, @sentry/nextjs, minimatch e glob, librerie che vanno nel sito, hanno 10 avvisi pubblici di npm audit (zod alto) che si chiudono solo con aggiornamenti che rompono",
       "id": "Q04-021",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "security nuovo (verificatore V2): ricompilato lo schema copiato (uguale alle righe della rotta), corpi da 1.048.575 byte sotto il tetto di 1 MB: contrassegno 4,5-5,3 s e 560-608 MB, preventivo 1,1 s e 202 MB, ordine normale 2 ms. Confermato nei numeri, ma il peso scende: il contrassegno vuole un account con email confermata e ha 30 richieste ogni 10 minuti, il preventivo 10 ogni 15 minuti per IP, la lettura delle foto vuole un account negozio e su Vercel un corpo oltre 4,5 MB non arriva alla funzione. Il danno resta sull istanza che ospita la richiesta. Lo pesa «medio»: sulla scala del sito, minore.",
       "perimetro_altrui": null,
       "riservato": false
     },
