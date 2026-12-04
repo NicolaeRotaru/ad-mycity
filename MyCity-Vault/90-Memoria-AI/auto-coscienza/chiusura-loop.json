@@ -1,7 +1,7 @@
 {
   "_cosa_e": "🔁 CHIUSURA-LOOP (AR-009): stato di copertura e freschezza dei quaderni memoria-squadra (roster da .claude/agents/). La sonda flagga mancanti/fermi/vuoti così il loop di apprendimento non resta decorativo. Scritto da cervello/chiusura-loop.mjs.",
   "_cosa_NON_prova": "Non prova che un ESITO sia VERO. Conta righe e date: se un reparto scrive «atteso 10 → reale 12» senza aver misurato niente, qui risulta vivo e puntuale. La verità del numero la giudica la calibrazione (che pretende una fonte esterna al quaderno), non questo conteggio.",
-  "aggiornato": "2026-12-04 12:51",
+  "aggiornato": "2026-12-04 21:50",
   "soglia_giorni": 7,
   "totale": 130,
   "mancanti": 0,
@@ -42,7 +42,6 @@
     "customer-success",
     "data-engineer",
     "demand-forecasting",
-    "designer",
     "developer-platform",
     "dispatch",
     "dispute",
@@ -107,6 +106,7 @@
     "sdet",
     "search-reco-scientist",
     "search-relevance",
+    "security",
     "segreteria-ea",
     "seller-financing",
     "seller-standards",
@@ -145,6 +145,7 @@
       "chief-of-staff",
       "content-social",
       "corporate-strategy",
+      "designer",
       "devops-sre",
       "direttore-creativo",
       "esperto-mestieri",
@@ -157,7 +158,6 @@
       "prova-sociale",
       "psicologo-negoziante",
       "qa",
-      "security",
       "tech",
       "vendite"
     ],
@@ -268,7 +268,7 @@
       "mancante": false,
       "righe_esito": 21,
       "ultimo_esito": "2026-11-16 01:45",
-      "giorni_fa": 18,
+      "giorni_fa": 19,
       "vuoto": false,
       "fermo": true
     },
@@ -334,7 +334,7 @@
       "mancante": false,
       "righe_esito": 12,
       "ultimo_esito": "2026-11-13 03:19",
-      "giorni_fa": 21,
+      "giorni_fa": 22,
       "vuoto": false,
       "fermo": true
     },
@@ -519,9 +519,9 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 38,
-      "ultimo_esito": "2026-12-03 02:16",
-      "giorni_fa": 1,
+      "righe_esito": 43,
+      "ultimo_esito": "2026-12-04 11:54",
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -618,11 +618,11 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 5,
-      "ultimo_esito": "2026-11-26 14:22",
-      "giorni_fa": 8,
+      "righe_esito": 6,
+      "ultimo_esito": "2026-12-04 01:02",
+      "giorni_fa": 1,
       "vuoto": false,
-      "fermo": true
+      "fermo": false
     },
     {
       "reparto": "developer-platform",
@@ -651,9 +651,9 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 1,
-      "ultimo_esito": "2026-12-02 21:40",
-      "giorni_fa": 2,
+      "righe_esito": 2,
+      "ultimo_esito": "2026-12-04 01:02",
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -796,7 +796,7 @@
       "mancante": false,
       "righe_esito": 195,
       "ultimo_esito": "2026-12-03 08:15",
-      "giorni_fa": 1,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -983,7 +983,7 @@
       "mancante": false,
       "righe_esito": 7,
       "ultimo_esito": "2026-07-20 04:05",
-      "giorni_fa": 137,
+      "giorni_fa": 138,
       "vuoto": false,
       "fermo": true
     },
@@ -1115,7 +1115,7 @@
       "mancante": false,
       "righe_esito": 14,
       "ultimo_esito": "2026-11-16 01:45",
-      "giorni_fa": 18,
+      "giorni_fa": 19,
       "vuoto": false,
       "fermo": true
     },
@@ -1126,7 +1126,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-20 03:26",
-      "giorni_fa": 137,
+      "giorni_fa": 138,
       "vuoto": false,
       "fermo": true
     },
@@ -1170,7 +1170,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-11-13 01:35",
-      "giorni_fa": 21,
+      "giorni_fa": 22,
       "vuoto": false,
       "fermo": true
     },
@@ -1423,7 +1423,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-11-16 01:45",
-      "giorni_fa": 18,
+      "giorni_fa": 19,
       "vuoto": false,
       "fermo": true
     },
@@ -1469,7 +1469,7 @@
       "ultimo_esito": "2026-11-27 18:15",
       "giorni_fa": 7,
       "vuoto": false,
-      "fermo": false
+      "fermo": true
     },
     {
       "reparto": "segreteria-ea",
@@ -1586,9 +1586,9 @@
       "deroga": true,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 174,
-      "ultimo_esito": "2026-12-02 16:44",
-      "giorni_fa": 2,
+      "righe_esito": 179,
+      "ultimo_esito": "2026-12-04 21:42",
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },

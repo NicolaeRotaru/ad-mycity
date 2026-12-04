@@ -2463,3 +2463,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa faccio:** apro due registe nuove. La A terza lancia il controllo finale della parte A e scrive le sue voci nel registro del sito. La B sesta scrive il cantiere della macchina subito, poi le voci del sito della parte B, e lancia il riassunto del registro una volta sola.
 - **Perché due registe nuove:** la regista B quinta è a 270 mila token, sopra la soglia di 250 mila del passaggio di mano. La A seconda aveva già passato la mano.
 - **La quota:** la settimana è in avviso, non bloccata e senza extra. Il lavoro costa meno di 100 $: con la parte A stimata a 25 $ e la B a 40 $ al massimo, il conto sale a circa 900 $ sul tetto di 1.150 $.
+
+## 2026-12-04 21:40 — Radiografia del sito, parte A: controllo finale e registro
+- **Chi e quando:** la regista A terza, con il sì di Nicola delle 21:10 (carte #302 e #303).
+- **Cosa ho fatto:** ho lanciato il controllore finale. Ha confermato i tre gravi con una prova a sorpresa. Ho tolto i due doppioni che ha indicato, S10-028 e S10-001: restano 96 difetti. Ho scritto la riga dei costi e il registro del sito: 24 ricontrolli, 2 voci riaperte.
+- **Il costo:** 163,30 $ su 200. Le sessioni sono misurate all'archiviazione: 143,03 $. La riga delle misure porta 140,82 $, perché legge i costi scritti nei referti, e lo dice in nota.
+- **Cosa non ho fatto, e perché:** non ho tolto dai referti le righe lette che indicano dove stanno tre falle. Sono già in main dalla PR #1204, e la skill dice che cancellare o riscrivere lo decide Nicola. Ho provato su una copia che toglierle lascia verdi i controlli. Non ho aperto la richiesta di unione: il permesso è stato negato, la apre l'AD.

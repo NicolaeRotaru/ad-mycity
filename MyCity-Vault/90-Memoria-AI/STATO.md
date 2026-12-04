@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-04 17:40
+aggiornato: 2026-12-04 21:40
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🩻 **2026-12-04 21:40 — La ricerca sul codice nuovo del sito è chiusa: 96 difetti, 3 gravi.**
+>
+> Il controllo finale è verde: i tre gravi reggono alla prova a sorpresa, e due doppioni sono tolti. Nel registro del sito sono scritti 24 ricontrolli e 2 voci tornate aperte. I 96 difetti nuovi aspettano il riassunto della regista B. Costo 163,30 $ su 200. Sulla riservatezza decide Nicola: una voce del registro e tre referti già pubblici. Quaderno: `consegne/radiografia/2026-12-04-funzione/REGIA.md`.
 
 > 🩻 **2026-12-04 16:55 — La radiografia larga del 4/12 è chiusa, con 506 difetti trovati.**
 >
