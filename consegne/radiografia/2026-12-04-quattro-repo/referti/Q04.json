@@ -1,7 +1,7 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:24",
+  "aggiornato": "2026-12-04 14:26",
   "finita": false,
   "lotti": [
     {
@@ -21,7 +21,7 @@
     },
     {
       "id": "L04",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     },
     {
@@ -83,7 +83,11 @@
       "vercel.json",
       "playwright.config.ts",
       "vitest.config.ts",
-      ".npmrc"
+      ".npmrc",
+      "migrations/360_l_amministratore_chiude_la_consegna.sql (codice, senza commenti)",
+      "migrations/184_il_reclamo_chiuso_libera_il_bonifico.sql (codice, senza commenti)",
+      "scripts/applica-migrazioni-mancanti.sh",
+      "tests/sql/harness/apply.sh"
     ],
     "file_letti_in_parte": [
       {
@@ -157,6 +161,70 @@
       {
         "file": "docs/mockup (149 file)",
         "righe": "elenco, manifesto, misura delle citazioni e dei token; contenuto dei kit non letto"
+      },
+      {
+        "file": "migrations/163_la_consegna_in_contanti_si_chiude_dopo_l_incasso.sql",
+        "righe": "42-125"
+      },
+      {
+        "file": "migrations/215_minori_s04_database.sql",
+        "righe": "800-914"
+      },
+      {
+        "file": "migrations/143_wallet_credit_idempotente.sql",
+        "righe": "1-140"
+      },
+      {
+        "file": "migrations/151_revoca_esecuzione_agli_anonimi.sql",
+        "righe": "25-45"
+      },
+      {
+        "file": "migrations/160_la_merce_torna_a_scaffale_una_volta_sola.sql",
+        "righe": "97-163"
+      },
+      {
+        "file": "migrations/146_paletti_sui_soldi.sql",
+        "righe": "19-56"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "60-131, 938-963, 1205-1250, 1670-1730, 1925-1965"
+      },
+      {
+        "file": "lib/cart.ts",
+        "righe": "18-24, 211-316 (righe uguali fuse)"
+      },
+      {
+        "file": "lib/stripe/webhook/carrello-scaduto.ts",
+        "righe": "30-80"
+      },
+      {
+        "file": "app/api/cron/expire-checkouts/route.ts",
+        "righe": "240-290"
+      },
+      {
+        "file": "lib/ordini/rivendica-il-codice-sconto.ts",
+        "righe": "160-180"
+      },
+      {
+        "file": "app/rider/orders/[id]/page.tsx",
+        "righe": "290-330"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "grep su stati e annullo"
+      },
+      {
+        "file": "lib/privacy/potature-ritenzione.ts",
+        "righe": "grep activity_events"
+      },
+      {
+        "file": "scripts/check-migration-drift.mjs",
+        "righe": "grep md5"
+      },
+      {
+        "file": "tutte le 118 migrazioni del lotto",
+        "righe": "lette coi programmi: estrazione di ogni CREATE FUNCTION (359 in tutto il deposito), confronto delle difese fra versioni e con la definizione viva del catalogo, grep di trigger/count(*)/cicli/COMMIT/DDL pesanti"
       }
     ],
     "file_eseguiti": [
@@ -216,6 +284,51 @@
         "esito": "7 citati + 11 del manifesto = 18 vivi; 131 mai citati, 2,47 MB su 2,64"
       },
       {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "bash tests/sql/harness/apply.sh mycity_q04_l04 (e mycity_q04_l04b)",
+        "esito": "297 applicate, 0 fallite, 28 s"
+      },
+      {
+        "file": "/tmp/claude-0/s/463162377501/scratchpad/q04/l04/prove/semina.sql",
+        "comando": "psql -d mycity_q04_l04 -f semina.sql",
+        "esito": "5.003 prodotti, 3.000 ordini, 9.000 righe, 223 profili"
+      },
+      {
+        "file": "/tmp/claude-0/s/463162377501/scratchpad/q04/l04/prove/misura.sh",
+        "comando": "bash misura.sh mycity_q04_l04 PRIMA; psql -f racchiudi.sql; bash misura.sh mycity_q04_l04 DOPO",
+        "esito": "is_admin: 4.500/2.985/8.955/937/8.550/4.750 chiamate → 1; tempi mediani nel jsonl; 35 regole riscritte"
+      },
+      {
+        "file": "(nel referto privato)",
+        "comando": "(nel referto privato)",
+        "esito": "(nel referto privato)"
+      },
+      {
+        "file": "/tmp/claude-0/s/463162377501/scratchpad/q04/l04/prove/ritiro-sopra-annullo.sh",
+        "comando": "bash ritiro-sopra-annullo.sh mycity_q04_l04",
+        "esito": "ritiro: ok true e ordine annullato torna PICKED_UP; consegna (controllo): WRONG_STATUS, resta CANCELED"
+      },
+      {
+        "file": "/tmp/claude-0/s/463162377501/scratchpad/q04/l04/prove/gps-nel-registro.sql",
+        "comando": "psql -d mycity_q04_l04 -f gps-nel-registro.sql",
+        "esito": "40 posizioni = 40 righe in activity_events con lat/lng ***"
+      },
+      {
+        "file": "/tmp/claude-0/s/463162377501/scratchpad/q04/l04/prove/tempi-registro.sh",
+        "comando": "bash tempi-registro.sh mycity_q04_l04",
+        "esito": "UPDATE 5.003 prodotti: 1,74 s col registro, 0,74 s senza; la versione a insiemi e quella senza EXCEPTION NON sono più veloci (2,2-3,1 s): il ciclo non è il costo, non proposto"
+      },
+      {
+        "file": "migrations (lotto L04)",
+        "comando": "riapplicazione di ognuno dei 118 file con --single-transaction su mycity_q04_l04b già completo",
+        "esito": "6 falliscono: 085, 097, 104, 114, 115 (riga 99, dentro la prima metà già confermata), 127; il rilascio non riapplica i file registrati, quindi nessuna voce"
+      },
+      {
+        "file": "catalogo mycity_q04_capo",
+        "comando": "pg_proc/pg_policies/pg_trigger/pg_constraint in sola lettura; pg_dump -s",
+        "esito": "35 regole con is_admin() per riga; 37 funzioni eseguibili da anon (tutte volute o funzioni di trigger); 6 nomi con due firme; schema 19.804 righe, ripristino 12,6 s"
+      },
+      {
         "file": "migrations/*.sql (297)",
         "comando": "bash tests/sql/harness/apply.sh mycity_q04_capo",
         "esito": "297 applicate, 0 fallite, 31,7 s"
@@ -259,6 +372,30 @@
       {
         "cosa": "durata reale della suite unitaria contro il tempo massimo di 15 minuti del lavoro",
         "perche": "suite intera è una prova pesante; la stima del capo (~13 min su 4 core) non basta per un verdetto"
+      },
+      {
+        "cosa": "lettura riga per riga di 079, 109, 114, 115, 119, 122, 124, 126, 127, 129, 151, 161, 215 (le più lunghe)",
+        "perche": "coperte coi programmi (definizioni di funzione, regole, trigger, grant) e non riga per riga: commenti e semine dati non controllati"
+      },
+      {
+        "cosa": "cosa succede ai bonifici e alla consegna di un ordine annullato e rimborsato che torna PICKED_UP",
+        "perche": "servirebbe il giro dei bonifici (codice TypeScript fuori dal lotto)"
+      },
+      {
+        "cosa": "una richiesta vera a una rotta del sito",
+        "perche": "divieto di chiamare il sito; il resto nel referto privato"
+      },
+      {
+        "cosa": "blocco reciproco (deadlock) di reserve_stock con due carrelli in ordine inverso",
+        "perche": "finestra di microsecondi, non riproducibile in modo deterministico; a questi volumi non vale una voce"
+      },
+      {
+        "cosa": "negozio_in_vetrina per riga nel catalogo (4.503 chiamate per 24 prodotti)",
+        "perche": "nasce nelle 709/999z, fuori dal lotto: misurata e citata come passo successivo"
+      },
+      {
+        "cosa": "le 13 coppie di regole permissive una per una",
+        "perche": "dopo il racchiudere di is_admin il loro costo è una chiamata: non misurate separatamente"
       }
     ]
   },
@@ -378,6 +515,43 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-006",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q04-015",
+      "trovato_da": "L04",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (dati): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "ordini-magazzino",
+      "repo": "mycity",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": false,
+      "verificato_da": null
+    },
+    {
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "dimensione": "ordini-consegna",
+      "titolo": "Il fattorino che conferma il ritiro nello stesso istante di un annullo riporta in vita l'ordine annullato",
+      "severita": "minore",
+      "file": "migrations/999z_minori_r10_database.sql:124-188 · migrations/999z_minori_r10_database.sql:141 · migrations/999z_minori_r10_database.sql:177 · migrations/127_minori_22_agosto.sql:499-561 · migrations/215_minori_s04_database.sql:828-914",
+      "descrizione": "verify_pickup_code legge l'ordine senza lucchetto (riga 141, niente FOR UPDATE) e poi scrive delivery_status='PICKED_UP' con il solo id (riga 177, nessuna condizione sullo stato, nessun conteggio delle righe scritte). Con mycity.allow_order_write='1' il guardiano enforce_order_update_rules la lascia passare senza controllare la transizione. La gemella verify_delivery_code ha avuto la riparazione nella 215 (FOR UPDATE + UPDATE ... AND delivery_status IN (...) + ROW_COUNT, punto «la consegna non passa sopra un annullo»); il ritiro no, in nessuna delle 8 versioni. Il registro segna il difetto della consegna come riparato e cita il ritiro come «stessa forma»: la riparazione è rimasta a metà.",
+      "impatto": "L'amministratore annulla un ordine con carta già assegnato (il negozio è chiuso) mentre il fattorino al banco digita il codice di ritiro: l'annullo va a buon fine (rimborso, merce a scaffale), poi la scrittura del fattorino lo rimette in PICKED_UP con canceled_at ancora pieno. L'ordine riparte verso la consegna; cosa fanno dopo il giro dei bonifici e la consegna su un ordine rimborsato non l'ho verificato.",
+      "fix": "Copiare in verify_pickup_code la forma della 215: SELECT ... FROM public.orders WHERE id = p_order_id FOR UPDATE; UPDATE ... WHERE id = p_order_id AND delivery_status = 'ASSIGNED'; GET DIAGNOSTICS n = ROW_COUNT; se 0 rispondere NOT_ASSIGNED_OR_WRONG_STATUS. In una migrazione nuova, con la prova a due sessioni qui accanto tra le prove SQL.",
+      "causa_radice": "Le due funzioni gemelle sono state ridefinite in file diversi (8 e 9 volte); la riparazione è entrata in una sola delle due e nessuna prova confronta le gemelle.",
+      "prova": "bash /tmp/claude-0/s/463162377501/scratchpad/q04/l04/prove/ritiro-sopra-annullo.sh mycity_q04_l04  (database mio ricostruito dalle 297 migrazioni: la sessione B annulla e tiene il lucchetto 3 s, la sessione A è il fattorino; controllo sulla gemella della consegna)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "verify_pickup_code: risposta al fattorino {\"ok\": true} · stato finale dell'ordine annullato = PICKED_UP (canceled_at pieno). Controllo verify_delivery_code nella stessa corsa: {\"ok\": false, \"reason\": \"WRONG_STATUS\", \"status\": \"CANCELED\"}, l'ordine resta CANCELED.",
+      "perche_umano": null,
+      "gia_noto": "rls-database|il fattorino può chiudere come consegnato un ordine che nello stesso istante viene annullato (segnato riparato: la riparazione copre solo la consegna, non il ritiro)",
+      "id": "Q04-016",
       "verificato": false,
       "verificato_da": null,
       "perimetro_altrui": null,
@@ -527,6 +701,77 @@
       "prova_che_regge": "actionlint o un giro della CI sul ramo: stessi passi, stessi esiti",
       "ordine": null,
       "id": "Q04-014"
+    },
+    {
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Il controllo «sei amministratore?» gira una volta per riga in 35 regole di accesso: racchiuso in una sottointerrogazione gira una volta sola",
+      "file": "migrations/012_admin_role.sql:36-80 · migrations/073_activity_tracking.sql · migrations/088_sponsored_paid_and_tracking.sql · migrations/109_fix_020_rls_columns.sql · migrations/114_hardening_radiografia.sql · migrations/115_privacy_radiografia.sql · migrations/119_radiografia_18_agosto.sql · migrations/124_radiografia_21_agosto.sql · migrations/126_radiografia_22_agosto.sql · migrations/144_le_varianti_seguono_il_prodotto.sql:49",
+      "righe_oggi": 35,
+      "righe_dopo_stima": 20,
+      "come": "Una migrazione nuova con un blocco DO che fa ALTER POLICY su ogni regola che contiene is_admin() fuori da (SELECT ...), sostituendolo con (SELECT is_admin()) — 35 regole, 12 nate nel lotto 072-360, le altre in 012/014/015/016/024/364/999*. Misurato su un database mio con 5.003 prodotti, 3.000 ordini, 9.000 righe (track_functions=all, pg_stat_get_xact_function_calls), mediana di 5: anonimo che apre il catalogo per prezzo (24 righe) 4.500 chiamate → 1, 56,7 → 46,8 ms; cliente stessa pagina 71,9 → 45,6 ms; cliente «i miei ordini» 2.985 chiamate → 1, 32,8 → 2,2 ms; righe dei suoi ordini 8.955 → 1, 216 → 97 ms; negozio «i suoi ordini» 937 → 1, 13,7 → 1,5 ms; righe ordini del negozio 8.550 → 1, 282 → 86 ms. Dopo, quello che resta sul catalogo è negozio_in_vetrina(seller_id) per riga (4.503 chiamate per 24 prodotti): passo successivo, fuori da questo lotto.",
+      "guadagno": [
+        "prestazioni"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Stesso risultato visibile prima e dopo sul database mio: amministratore vede 3.000 ordini, 9.000 righe, 5.003 prodotti; cliente 15 ordini, 45 righe; is_admin() è STABLE senza argomenti, quindi il valore è identico per tutta l'interrogazione. Poi la suite delle regole in tests/sql.",
+      "ordine": "prima di fondere le 13 coppie di regole permissive: dopo il racchiudere le regole «Admins can …» costano una chiamata e la fusione non serve più per le prestazioni",
+      "id": "Q04-017"
+    },
+    {
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Ogni posizione del fattorino, una ogni trenta secondi, scrive nel registro attività una riga con le coordinate oscurate che nessuno può leggere",
+      "file": "migrations/073_activity_tracking.sql:70-175 · migrations/161_quello_che_il_ripasso_del_9_settembre_aveva_riportato_indietro.sql:157-233 · app/rider/orders/[id]/page.tsx:319-330",
+      "righe_oggi": 77,
+      "righe_dopo_stima": 80,
+      "come": "In log_activity_change, sul ramo UPDATE, uscire senza scrivere quando le sole colonne cambiate sono rider_lat, rider_lng, rider_position_updated_at, updated_at (oppure una clausola WHEN sul trigger di orders). Provato sul database mio: 40 scritture di posizione (una consegna di 20 minuti) = 40 righe nuove in activity_events, contenuto {rider_lat: ***, rider_lng: ***, rider_position_updated_at: <ora>}. La potatura della privacy (lib/privacy/potature-ritenzione.ts) svuota i campi dopo 12-14 mesi ma non toglie le righe: restano per sempre. Il trigger costa anche in blocco: UPDATE di 5.003 prodotti 0,44-0,74 s senza, 1,7-2,0 s con (una riga di registro per riga toccata).",
+      "guadagno": [
+        "prestazioni",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "psql -d <db> -f /tmp/claude-0/s/463162377501/scratchpad/q04/l04/prove/gps-nel-registro.sql deve dare 0 righe nuove; una modifica di stato sullo stesso ordine deve dare ancora 1 riga.",
+      "ordine": null,
+      "id": "Q04-018"
+    },
+    {
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "documenti",
+      "titolo": "Per leggere la versione viva di una funzione bisogna trovare l'ultima di nove migrazioni: una fotografia generata dello schema la mette in un posto solo",
+      "file": "migrations/016_order_security.sql:114-223 · migrations/125_radiografia_21_agosto_bloccanti.sql:87-180 · migrations/127_minori_22_agosto.sql:426-561 · migrations/163_la_consegna_in_contanti_si_chiude_dopo_l_incasso.sql:42-120 · migrations/215_minori_s04_database.sql:832-914 · scripts/check-migration-drift.mjs:276-285",
+      "righe_oggi": 12301,
+      "righe_dopo_stima": 6118,
+      "come": "Misurato: 359 definizioni di 189 funzioni occupano 12.301 righe; 6.183 sono versioni superate (19% delle 33.058 righe di migrazioni; 3.418 righe in 92 definizioni stanno nel lotto 072-360: verify_delivery_code 318, enforce_order_update_rules 242, notify_buyer_on_order_status 223, check_coupon 197). Le vecchie migrazioni non si possono accorciare: l'impronta md5 di ciascuna è nel registro e il controllo della deriva diventa rosso se cambiano. Si comprime la LETTURA: un file generato (pg_dump -s del database ricostruito in CI, ~19.800 righe) messo nel deposito e ricontrollato dalla CI a ogni PR; ogni modifica a una funzione si vede come differenza di righe. Il costo di non averlo si è visto qui: la riparazione della 215 è entrata in verify_delivery_code e non nella gemella verify_pickup_code. Lo stesso file serve a ricostruire un database di prova: ripristino in 12,6 s contro 28 s delle 297 migrazioni.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "La CI ricostruisce il database dalle migrazioni, rigenera la fotografia e diventa rossa se differisce da quella nel deposito; le migrazioni restano la sola cosa che si applica.",
+      "ordine": null,
+      "id": "Q04-019"
+    },
+    {
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "codice-morto",
+      "titolo": "La vecchia funzione che prenota il codice sconto è ancora lì accanto alla nuova e salta il controllo del benvenuto una volta per cliente",
+      "file": "migrations/108_atomic_coupon_claim.sql:7-27 · migrations/361_il_benvenuto_si_rivendica_una_volta_per_cliente.sql:65-121 · lib/ordini/rivendica-il-codice-sconto.ts:160-176",
+      "righe_oggi": 30,
+      "righe_dopo_stima": 4,
+      "come": "Nel catalogo convivono claim_coupon(text) (108) e claim_coupon(text, uuid) (361). La vecchia non guarda né coupon_redemptions né gli ordini del cliente: il codice «solo primo ordine» passa ogni volta. Il codice la chiama solo come ripiego se PostgREST risponde PGRST202 (la 361 non ancora applicata). Quando il controllo della deriva conferma la 361 in produzione: DROP FUNCTION public.claim_coupon(text) e togliere il ripiego in rivendica-il-codice-sconto.ts. Le altre firme doppie (release_coupon, reserve_stock, restore_stock, confirm_cod_remittance, admin_list_user_emails) sono usate davvero: restano.",
+      "guadagno": [
+        "sicurezza",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Le prove esistenti su rivendica-il-codice-sconto e sul benvenuto una volta per cliente; un errore della funzione nuova deve diventare un rifiuto, non un ripiego silenzioso.",
+      "ordine": "dopo la conferma che la 361 è in produzione",
+      "id": "Q04-020"
     }
   ],
   "scartati": [],
