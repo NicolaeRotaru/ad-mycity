@@ -14,7 +14,7 @@ Il tuo tempo: una decisione sul compenso, tre risposte per l'inquadramento e cir
 
 ## Cosa devi fare
 
-- **Decidi il compenso** (carta #299, rossa). Va deciso prima di pubblicare qualsiasi annuncio. Nel testo c'è il segnaposto.
+- **Decidi il compenso** (carta #317, rossa). Va deciso prima di pubblicare qualsiasi annuncio. Nel testo c'è il segnaposto.
 - **Rispondi alle tre domande sugli agenti.** Li paghi una volta per negozio o con una percentuale che continua? Quanti negozi ha portato ciascuno? MyCity è una società o una ditta individuale? Senza queste risposte l'avvocato non può scrivere il contratto.
 - **Dimmi chi fa le telefonate di selezione.** Io propongo te per le prime tre, poi un agente esperto.
 - **Dai il via a due cose gratuite:** registrare MyCity sul portale di placement della Cattolica e pubblicare l'annuncio su Indeed. Le preparo io, ma sono azioni verso l'esterno e partono con la tua firma.
@@ -209,7 +209,7 @@ Con 10 agenti e visite ogni settimana, la zona per via che propongo qui sopra sp
 
 ## Cosa serve da Nicola, in ordine
 
-1. Il compenso, in euro e con la regola di quando si paga (carta #299, rossa).
+1. Il compenso, in euro e con la regola di quando si paga (carta #317, rossa).
 2. Le tre risposte sull'inquadramento.
 3. Il via alla registrazione su Cattolica e all'annuncio su Indeed.
 4. Chi fa le prime telefonate.

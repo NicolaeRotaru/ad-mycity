@@ -30,15 +30,15 @@ Un esempio di come va, se il piano funziona. Il 7 gennaio la titolare di una mer
 
 Le scelte sono carte in AZIONI-IN-ATTESA. Le prime due sono nuove di stasera e sono le più urgenti.
 
-- **Approva il negozio che ha accettato il preventivo il 3 dicembre** (carta #302). Domani, sabato 5, alle 10:00 c'è la visita, e la sua richiesta aspetta dal 3.
-- **Di' agli agenti di far accettare il preventivo al banco** e di ripassare dai 10 aperti (carta #303). Il messaggio è pronto.
-- **Il via a una domanda al Comune** sul bando dei negozi del centro (carta #297). Dobbiamo sapere se un sito o i social pagati a MyCity rientrano fra le spese rimborsate.
-- **Il via ai primi tre contatti** (carta #298): la torrefazione visitata dall'agente il 2/12, Vita in Centro, Confesercenti. Si comincia con una telefonata, e le tracce sono già scritte.
-- **Cosa diamo a chi porta i negozi** (carta #299). Propongo 100 € una volta sola per ogni attività che prende un abbonamento e paga il secondo mese.
-- **La modifica al sito** (carta #300): un link per ogni portatore e una pagina d'ingresso di tre righe.
-- **Chi va agli incontri** (carta #301): tu, oppure un agente. Per ognuno preparo io il foglio con cosa dire.
-- **Un buono di 5 € sul primo ordine nei negozi nuovi** (carta #304), con un tetto di 1.000 €. Serve a far arrivare i primi ordini.
-- **La ricerca di sei agenti nuovi e la rilettura dell'avvocato** (carte #305 e #306). Partono dopo che hai deciso il compenso.
+- **Approva il negozio che ha accettato il preventivo il 3 dicembre** (carta #320). Domani, sabato 5, alle 10:00 c'è la visita, e la sua richiesta aspetta dal 3.
+- **Di' agli agenti di far accettare il preventivo al banco** e di ripassare dai 10 aperti (carta #321). Il messaggio è pronto.
+- **Il via a una domanda al Comune** sul bando dei negozi del centro (carta #315). Dobbiamo sapere se un sito o i social pagati a MyCity rientrano fra le spese rimborsate.
+- **Il via ai primi tre contatti** (carta #316): la torrefazione visitata dall'agente il 2/12, Vita in Centro, Confesercenti. Si comincia con una telefonata, e le tracce sono già scritte.
+- **Cosa diamo a chi porta i negozi** (carta #317). Propongo 100 € una volta sola per ogni attività che prende un abbonamento e paga il secondo mese.
+- **La modifica al sito** (carta #318): un link per ogni portatore e una pagina d'ingresso di tre righe.
+- **Chi va agli incontri** (carta #319): tu, oppure un agente. Per ognuno preparo io il foglio con cosa dire.
+- **Un buono di 5 € sul primo ordine nei negozi nuovi** (carta #322), con un tetto di 1.000 €. Serve a far arrivare i primi ordini.
+- **La ricerca di sei agenti nuovi e la rilettura dell'avvocato** (carte #323 e #324). Partono dopo che hai deciso il compenso.
 
 ## Cosa non ho verificato
 
@@ -101,7 +101,7 @@ E un'avvertenza dagli stessi casi: **una vetrina gratis da sola non porta nessun
 
 **Perché adesso.** Il Comune ha aperto un bando da 400.000 € per negozi, botteghe e bar del centro. Rimborsa il 60% delle spese, da 3.000 a 20.000 € per attività. Si chiede online entro le 18 di lunedì 11 gennaio 2027. Per chiederlo bisogna aderire all'Hub, e l'adesione passa dalle associazioni. Vuol dire che **in queste settimane le associazioni stanno già telefonando ai negozi del centro.** È il momento in cui una proposta utile per i loro soci viene ascoltata. Passato l'11 gennaio, quel giro di telefonate finisce.
 
-Due avvertenze sul bando, scritte anche nella carta #297:
+Due avvertenze sul bando, scritte anche nella carta #315:
 
 - **Non sappiamo se i servizi di MyCity rientrano.** Le spese ammesse sicure sono apertura, ristrutturazione, attrezzature, arredi, vetrine e insegne. Una sola fonte aggiunge «digitalizzazione». Va chiesto all'ufficio del Comune prima di dirlo a chiunque.
 - **Anche se non rientrassero, il momento resta buono.** Le associazioni sono comunque al telefono coi negozi del centro.
@@ -115,10 +115,10 @@ Li ho messi in fila per quanti negozi toccano, quanto il negoziante si fida, qua
 
 | # | Chi | Quanti negozi tocca | Perché lui | Primo passo |
 |---|---|---|---|---|
-| 1 | **La torrefazione visitata il 2/12** | Stima dal mestiere: una torrefazione di città rifornisce da 60 a 150 bar | Un nostro agente l'ha già visitata il 2/12. Il suo agente vede i bar ogni settimana o due | Prima accetta il preventivo, poi la telefonata: carte #303 e #298 |
-| 2 | **Vita in Centro** | Oltre 200 soci, tutti nel centro (giornali locali 2026) | È la più veloce e non fa politica. È già nell'Hub | Telefonata alla segreteria per 20 minuti col presidente (carta #298) |
-| 3 | **Confesercenti Piacenza** | Stima: alcune centinaia di soci in provincia | Presidenza nuova, da giugno 2026, che cerca progetti per i negozi di vicinato | Telefonata alla sede per 20 minuti (carta #298) |
-| 4 | **Comune e Hub urbano** (assessore Simone Fornasari) | Tutto il perimetro dell'Hub: 1.149 spazi | Non per un timbro: per sedersi al tavolo con tutte le associazioni insieme | Prima la domanda sul bando (carta #297) |
+| 1 | **La torrefazione visitata il 2/12** | Stima dal mestiere: una torrefazione di città rifornisce da 60 a 150 bar | Un nostro agente l'ha già visitata il 2/12. Il suo agente vede i bar ogni settimana o due | Prima accetta il preventivo, poi la telefonata: carte #321 e #316 |
+| 2 | **Vita in Centro** | Oltre 200 soci, tutti nel centro (giornali locali 2026) | È la più veloce e non fa politica. È già nell'Hub | Telefonata alla segreteria per 20 minuti col presidente (carta #316) |
+| 3 | **Confesercenti Piacenza** | Stima: alcune centinaia di soci in provincia | Presidenza nuova, da giugno 2026, che cerca progetti per i negozi di vicinato | Telefonata alla sede per 20 minuti (carta #316) |
+| 4 | **Comune e Hub urbano** (assessore Simone Fornasari) | Tutto il perimetro dell'Hub: 1.149 spazi | Non per un timbro: per sedersi al tavolo con tutte le associazioni insieme | Prima la domanda sul bando (carta #315) |
 | 5 | **Unione Commercianti, cioè Confcommercio** | La più grande. Ha FIPE per bar e ristoranti | Ha già un'app sua per i soci. Va da lei dopo, con dei negozi già entrati da citare | A gennaio |
 | 6 | **CNA e Libera Artigiani** | Libera Artigiani dichiara circa 700 associati | Artigiani e servizi alla persona. Si va da tutte e due insieme, per non fare gelosie | A gennaio |
 | 7 | **Il distributore di bevande per bar e ristoranti** (Meazza Beverage) e le altre torrefazioni | Stima: da 80 a 200 locali per un distributore | Lo stesso interesse della torrefazione, spiegato qui sotto | A febbraio, col primo esempio |
@@ -162,7 +162,7 @@ Il volano è il giro che, una volta partito, si alimenta da solo. Eccolo, passo 
 
 ## 7. Cosa diamo a chi porta i negozi
 
-Questa parte cambia prezzi e soldi, quindi è rossa: decidi tu (carta #299). La verifica legale ha cambiato la mia prima idea. Pensavo a una percentuale dell'abbonamento per un anno, come fa Shopify. Ma un compenso che continua nel tempo, a chi porta negozi con regolarità, per la legge italiana somiglia a un contratto da agente di commercio. E l'agente vuol dire contributi Enasarco e un'indennità quando il rapporto finisce. Quindi la proposta è una cifra sola, una volta, e solo quando incassiamo.
+Questa parte cambia prezzi e soldi, quindi è rossa: decidi tu (carta #317). La verifica legale ha cambiato la mia prima idea. Pensavo a una percentuale dell'abbonamento per un anno, come fa Shopify. Ma un compenso che continua nel tempo, a chi porta negozi con regolarità, per la legge italiana somiglia a un contratto da agente di commercio. E l'agente vuol dire contributi Enasarco e un'indennità quando il rapporto finisce. Quindi la proposta è una cifra sola, una volta, e solo quando incassiamo.
 
 | Chi porta | Cosa riceve | Esempio in euro |
 |---|---|---|
@@ -170,7 +170,7 @@ Questa parte cambia prezzi e soldi, quindi è rossa: decidi tu (carta #299). La 
 | **Associazione** | Per i suoi soci, il primo mese di servizi gratis invece che a metà. E un resoconto ogni tre mesi: quanti soci sono entrati, quanto hanno venduto | Il socio che prende il Base non paga il primo mese, che oggi costa 50 €. All'associazione niente soldi: così resta neutrale. La legge permetterebbe anche una quota, con un contratto scritto e detta ai soci |
 | **Negozio che porta un collega** | Un mese di Base gratis per ogni collega che entra e accende la vetrina | Chi porta tre colleghi ha tre mesi di Base gratis, cioè 300 € di servizi. È uno sconto sul suo abbonamento: da far confermare all'avvocato insieme al resto |
 | **Commercialista** | Niente soldi: il suo codice di comportamento glielo vieta, pena la sospensione fino a tre mesi | Può consigliarci gratis ai suoi clienti. E ai clienti dello studio si può dare uno sconto: il vantaggio va a loro, non a lui |
-| **Agente** | Resta com'è oggi. Ma va inquadrato bene: servono tre fatti da te (carta #299) | — |
+| **Agente** | Resta com'è oggi. Ma va inquadrato bene: servono tre fatti da te (carta #317) | — |
 
 Per un negozio che entra gratis, senza abbonamento, non paghiamo nessuno. Su quei negozi MyCity incassa solo il 10% di quello che vendono, e all'inizio è poco. Il premio per chi li porta è il riconoscimento, e il numero che l'associazione può mostrare.
 
@@ -184,7 +184,7 @@ Il parere intero è in `D-verifica-legale.md`. È il lavoro di un agente, non di
 - **Una lettera di carta o una telefonata** al numero di un elenco pubblico, dopo aver controllato il Registro delle opposizioni.
 
 **Non si fa.**
-- **Email, PEC, SMS o WhatsApp a chi non ci conosce**, nemmeno a un'azienda, nemmeno a un indirizzo pubblico. Anche la prima email «per chiedere il permesso» conta già come pubblicità. Per questo il primo contatto con le associazioni è una telefonata all'ufficio. L'email parte dopo, quando ci dicono «mandateci una mail» (carta #298).
+- **Email, PEC, SMS o WhatsApp a chi non ci conosce**, nemmeno a un'azienda, nemmeno a un indirizzo pubblico. Anche la prima email «per chiedere il permesso» conta già come pubblicità. Per questo il primo contatto con le associazioni è una telefonata all'ufficio. L'email parte dopo, quando ci dicono «mandateci una mail» (carta #316).
 - **Pagine dei negozi pubblicate prima del loro sì.** Il rischio più grande non è la multa: è il negoziante che si arrabbia e lo dice alla sua associazione, cioè al partner che vogliamo.
 - **Soldi ai commercialisti per ogni cliente portato.**
 - **Pagare chi recluta altri agenti.** Si paga solo per i negozi che entrano.
@@ -199,7 +199,7 @@ Il parere intero è in `D-verifica-legale.md`. È il lavoro di un agente, non di
 
 ## 9. Cosa serve al sito: due modifiche piccole
 
-Oggi un negozio può già iscriversi da solo, dalla pagina «Vendi». Ma c'è un problema. Non c'è nessun modo di sapere chi gliel'ha consigliato, e la pagina chiede l'account prima di spiegare qualcosa. Servono due cose (carta #300, gialla: si fanno in un ramo e le unisci tu).
+Oggi un negozio può già iscriversi da solo, dalla pagina «Vendi». Ma c'è un problema. Non c'è nessun modo di sapere chi gliel'ha consigliato, e la pagina chiede l'account prima di spiegare qualcosa. Servono due cose (carta #318, gialla: si fanno in un ramo e le unisci tu).
 
 1. **Un link per ogni portatore.** Per esempio `.../entra?da=vita-in-centro`. Il negozio che entra da lì porta con sé il nome di chi l'ha portato. Serve a due cose: sapere quale strada funziona, e pagare il premio giusto.
 2. **Una pagina d'ingresso per il negoziante.** Tre righe: entri gratis, ti mettiamo online noi, paghi il 10% solo su quello che vendi tramite MyCity. Sotto, un modulo con nome, telefono e cosa vendi. Poi parte da sola l'analisi che oggi fanno gli agenti, e il titolare riceve la sua pagina da confermare.
