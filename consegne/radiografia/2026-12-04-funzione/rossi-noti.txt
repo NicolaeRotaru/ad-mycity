@@ -17,3 +17,4 @@ ramo S09 claude/busy-cray-zr9sr5-sito-s09
 ramo S10 claude/busy-cray-zr9sr5-sito-s10
 ramo S12 claude/busy-cray-zr9sr5-sito-s12
 finita S08
+finita S09
