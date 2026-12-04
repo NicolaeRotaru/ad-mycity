@@ -163,10 +163,10 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 3744,
+    "findings": 3745,
     "bloccanti": 37,
     "gravi": 745,
-    "minori": 2962,
+    "minori": 2963,
     "agenti": null
   },
   "confronto_precedente": {
@@ -108897,23 +108897,37 @@
       "pacchetto_ondata": "app/api/admin/segnalazioni/accogli/route.ts",
       "verificato": false,
       "fuori_dal_referto": true
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API",
+      "titolo": "Con un ordinamento diverso dalla pertinenza, un errore di battitura nella ricerca dà zero risultati",
+      "severita": "minore",
+      "file": "lib/queries/griglia-prodotti.ts:433 (la funzione fuzzy del database si chiama solo con sort === 'relevance') e :499 (altrimenti resta ilike '%termine%'); migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql:250 (p.name % q_trim confronta la parola con tutto il nome)",
+      "descrizione": "Prova (lettura del codice, ricontrollata dall'AD): se il cliente ordina per prezzo, novità, voto o sconto, la ricerca usa solo ilike e «focacia» non trova «Focaccia». Con l'ordinamento per pertinenza un nome corto si trova, uno lungo («Focaccia barese con pomodorini e olive») probabilmente no: somiglianza calcolata a mano circa 0,2 contro la soglia 0,3, non eseguita sul database. Correzione proposta dalla sonda: consegne/sonde/2026-12-04-search-relevance.patch (word_similarity, migrazione nuova, non applicata).",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-04 13:10",
+      "trovato_da": "sonda del senior search-relevance (radiografia dei senior, sessione AD del 4/12)",
+      "verificato": false,
+      "fuori_dal_referto": true
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-03 22:55",
+    "aggiornato": "2026-12-04 13:08",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 374,
+    "findings_aperti": 375,
     "findings_chiusi": 3370,
-    "findings_tot": 3744,
+    "findings_tot": 3745,
     "aperti_per_severita": {
       "bloccante": 4,
       "grave": 86,
-      "minore": 284,
+      "minore": 285,
       "altre": 0
     },
-    "dichiarati_dal_referto": 3744,
+    "dichiarati_dal_referto": 3745,
     "divergenza_dal_dichiarato": 0,
     "data_scan": "2026-12-03",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."

@@ -1,0 +1,1203 @@
+[
+ {
+  "id": "sdg-2027-01-02-feed",
+  "marchio": "sdg",
+  "giorno": "2027-01-02",
+  "ora": "11:00",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "il-piano-di-gennaio",
+  "formato_virale": "La domanda del mese calmo, con un piano e una sola azione",
+  "perche_virale": "Una domanda che il titolare si fa davvero a gennaio e una sola azione, DIAGNOSI: chi guarda sa cosa fare, e da lunedì ha un compito al giorno.",
+  "loop": "«Calmo, sì» risponde alla domanda della prima scena: si riparte da «Gennaio è più calmo?».",
+  "commento": "Scrivici DIAGNOSI in DM",
+  "pilastro": "Il tempo del titolare",
+  "obiettivo": "messaggi",
+  "titolo": "Gennaio è più calmo? Usalo per farti trovare",
+  "gancio": "Gennaio è più calmo? Usalo.",
+  "scene": [
+   {
+    "durata": 2,
+    "voce": "Gennaio è più calmo? Usalo.",
+    "testo": "Gennaio è più calmo? Usalo.",
+    "sotto": null,
+    "foto": "sdg-2027-01-02-feed-f1",
+    "stile": "gancio"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Entra meno gente. Ma sul telefono ti cercano lo stesso.",
+    "testo": "Sul telefono ti cercano lo stesso.",
+    "sotto": null,
+    "foto": "sdg-2027-01-02-feed-f2",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "E cosa trovano? Gli orari giusti? Foto recenti? Le risposte alle recensioni?",
+    "testo": "Orari giusti? Foto recenti? Risposte?",
+    "sotto": null,
+    "foto": "sdg-2027-01-02-feed-f3",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Da lunedì 4, ogni mattina nelle storie, un compito da cinque minuti.",
+    "testo": "Da lunedì 4: un compito al giorno.",
+    "sotto": "Cinque minuti, nelle storie.",
+    "foto": "sdg-2027-01-02-feed-f4",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Quattro settimane: la scheda Google, le foto, le recensioni, il profilo e il sito.",
+    "testo": "Scheda, foto, recensioni, profilo e sito.",
+    "sotto": null,
+    "foto": "sdg-2027-01-02-feed-f5",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Vuoi sapere da dove partire? Scrivici DIAGNOSI in privato.",
+    "testo": "Scrivici DIAGNOSI in DM.",
+    "sotto": "La diagnosi è gratis.",
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 2,
+    "voce": "Calmo, sì. Ma non sul telefono.",
+    "testo": "Calmo, sì. Ma non sul telefono.",
+    "sotto": "Scrivici DIAGNOSI in DM.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "sdg-2027-01-02-feed-f1",
+    "formato": "9:16",
+    "prompt": "an empty counter of a small local business on a quiet winter morning, hands of the owner tidying small items, soft window light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-02-feed-f2",
+    "formato": "9:16",
+    "prompt": "a hand holding a smartphone on a city sidewalk in winter, the screen blurred and unreadable, blurred shop windows behind, cold light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-02-feed-f3",
+    "formato": "9:16",
+    "prompt": "a smartphone lying on a wooden counter showing a blurred business listing with photos, nothing readable, warm light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-02-feed-f4",
+    "formato": "9:16",
+    "prompt": "a small cup of espresso and a phone on a counter at opening time, warm early light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-02-feed-f5",
+    "formato": "9:16",
+    "prompt": "a paper notebook with a hand-drawn four-column plan and a pencil on a wooden counter, the handwriting blurred and unreadable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   }
+  ],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 88
+  },
+  "didascalia": "Gennaio è più calmo? Usalo. Entra meno gente, ma sul telefono i clienti ti cercano lo stesso: orari, foto, recensioni.\n\nDa lunedì 4 parte «Il piano di gennaio»: quattro settimane, una cosa alla volta, un compito da cinque minuti ogni mattina nelle storie. Prima la scheda Google, poi le foto, poi le recensioni, poi il profilo e il sito.\n\nVuoi sapere da dove partire? Scrivici DIAGNOSI in privato. La diagnosi è gratis.",
+  "testo_tiktok": "Titolari di Piacenza: gennaio è più calmo? Usalo. Da lunedì 4 il piano di gennaio, un compito al giorno nelle storie. Scrivi DIAGNOSI. #piacenza",
+  "hashtag": [
+   "#piacenza",
+   "#attivitàpiacenza",
+   "#commerciopiacenza",
+   "#pianodigennaio"
+  ],
+  "cta": "Scrivici DIAGNOSI in DM",
+  "link": null,
+  "primo_commento": "Il piano, settimana per settimana: scheda Google (4-10), foto (11-17), recensioni (18-24), profilo e sito (25-31).",
+  "etichetta_ai": true,
+  "da_confermare": [
+   "voce narrante creata con l'AI: etichetta AI accesa sulle piattaforme"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "sdg-2027-01-07-feed",
+  "marchio": "sdg",
+  "giorno": "2027-01-07",
+  "ora": "14:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "il-piano-di-gennaio",
+  "formato_virale": "Il controllo da fare oggi, con un cliente che trova chiuso",
+  "perche_virale": "È un controllo da fare adesso, in due minuti, sul proprio telefono: si commenta «fatto» e si manda al collega che apriva la domenica.",
+  "loop": "L'ultima scena torna sul telefono della prima.",
+  "commento": "Fatto? Scrivilo nei commenti.",
+  "pilastro": "Errori che ti costano clienti",
+  "obiettivo": "commenti",
+  "titolo": "Sulla tua scheda Google è ancora dicembre?",
+  "gancio": "Sulla tua scheda è ancora dicembre?",
+  "scene": [
+   {
+    "durata": 3.5,
+    "voce": "Sette gennaio. Sulla tua scheda Google è ancora dicembre?",
+    "testo": "Sulla tua scheda è ancora dicembre?",
+    "sotto": null,
+    "foto": "sdg-2027-01-07-feed-f1",
+    "stile": "gancio"
+   },
+   {
+    "durata": 3.5,
+    "voce": "A dicembre aprivi anche la domenica, magari fino a tardi.",
+    "testo": "A dicembre aprivi anche la domenica.",
+    "sotto": null,
+    "foto": "sdg-2027-01-07-feed-f2",
+    "stile": "frase"
+   },
+   {
+    "durata": 4,
+    "voce": "Se hai cambiato l'orario normale, la scheda lo mostra ancora.",
+    "testo": "Hai cambiato l'orario normale? È ancora lì.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 4,
+    "voce": "Domenica un cliente arriva davanti alla porta. E trova chiuso.",
+    "testo": "Domenica un cliente arriva. Trova chiuso.",
+    "sotto": null,
+    "foto": "sdg-2027-01-07-feed-f3",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Non te lo dice. Semplicemente, non torna.",
+    "testo": "Non te lo dice. Non torna.",
+    "sotto": null,
+    "foto": "sdg-2027-01-07-feed-f4",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Ci vogliono due minuti: rimetti l'orario di gennaio.",
+    "testo": "Due minuti: rimetti l'orario di gennaio.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "La prossima volta, per le feste, usa gli orari speciali.",
+    "testo": "Per le feste: gli orari speciali.",
+    "sotto": null,
+    "foto": "sdg-2027-01-07-feed-f5",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Fatto? Scrivilo nei commenti. Dubbi? Scrivici DIAGNOSI.",
+    "testo": "Fatto? Scrivilo nei commenti.",
+    "sotto": "Scrivici DIAGNOSI in DM.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "sdg-2027-01-07-feed-f1",
+    "formato": "9:16",
+    "prompt": "a person seen from behind on a sofa in the evening scrolling a phone, a warm lamp, the screen unreadable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-07-feed-f2",
+    "formato": "9:16",
+    "prompt": "a small shop with warm lights open on a winter evening in December, seen from across a narrow street, no people, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-07-feed-f3",
+    "formato": "9:16",
+    "prompt": "a person in a winter coat seen from behind standing in front of a closed shop door with the metal shutter down, Sunday morning, empty street, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-07-feed-f4",
+    "formato": "9:16",
+    "prompt": "the same closed shop door, the person walking away down the street, seen from behind, cold morning light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-07-feed-f5",
+    "formato": "9:16",
+    "prompt": "hands holding a smartphone over a shop counter, the screen showing a blurred unreadable calendar view, warm light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   }
+  ],
+  "musica": {
+   "umore": "ironico",
+   "bpm": 96
+  },
+  "didascalia": "Oggi è il 7 gennaio. Le feste sono finite: la tua scheda Google lo sa?\n\nSe a dicembre hai cambiato l'orario normale (domeniche aperte, chiusura più tardi), la scheda lo mostra ancora. Domenica un cliente arriva, trova chiuso, e non torna a dirtelo.\n\nCi vogliono due minuti: apri la scheda, vai sugli orari, rimetti quelli di gennaio. Per le prossime feste usa gli orari speciali: valgono solo per quei giorni.\nFatto? Scrivilo nei commenti. Dubbi? Scrivici DIAGNOSI in privato: la guardiamo noi, gratis.",
+  "testo_tiktok": "Titolari di Piacenza: sulla vostra scheda Google è ancora dicembre? Due minuti per sistemarla. #piacenza #schedagoogle",
+  "hashtag": [
+   "#piacenza",
+   "#attivitàpiacenza",
+   "#schedagoogle",
+   "#pianodigennaio"
+  ],
+  "cta": "Scrivici DIAGNOSI in DM",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "nome della funzione «orari speciali» nella scheda Google in italiano: da verificare sull'app prima della pubblicazione",
+   "voce narrante creata con l'AI: etichetta AI accesa sulle piattaforme"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "sdg-2027-01-10-feed",
+  "marchio": "sdg",
+  "giorno": "2027-01-10",
+  "ora": "11:00",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "il-piano-di-gennaio",
+  "formato_virale": "Frasi che... (il formato del riconoscersi)",
+  "perche_virale": "Ci si riconosce e si ride di sé: si commenta con la propria frase e si gira al collega che la dice sempre.",
+  "loop": "L'ultima frase rimanda alla prima: chi riguarda cerca la sua.",
+  "commento": "Quale hai detto anche tu?",
+  "pilastro": "Il tempo del titolare",
+  "obiettivo": "commenti",
+  "titolo": "Frasi che un titolare dice a gennaio",
+  "gancio": "Frasi che un titolare dice a gennaio.",
+  "scene": [
+   {
+    "durata": 2.5,
+    "voce": "Frasi che un titolare dice a gennaio.",
+    "testo": "Frasi che un titolare dice a gennaio.",
+    "sotto": null,
+    "foto": "sdg-2027-01-10-feed-f1",
+    "stile": "gancio"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Tanto a gennaio non entra nessuno.",
+    "testo": "«Tanto a gennaio non entra nessuno.»",
+    "sotto": null,
+    "foto": "sdg-2027-01-10-feed-f2",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "La scheda Google? La sistemo a febbraio.",
+    "testo": "«La scheda Google? La sistemo a febbraio.»",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Le recensioni arrivano da sole.",
+    "testo": "«Le recensioni arrivano da sole.»",
+    "sotto": null,
+    "foto": "sdg-2027-01-10-feed-f3",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Le foto ci sono. Sono del duemiladiciannove.",
+    "testo": "«Le foto ci sono. Sono del 2019.»",
+    "sotto": null,
+    "foto": "sdg-2027-01-10-feed-f4",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Ho anche il profilo. L'ultimo post è di marzo.",
+    "testo": "«Ho il profilo. L'ultimo post è di marzo.»",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Quale hai detto anche tu? Scrivilo nei commenti.",
+    "testo": "Quale hai detto anche tu?",
+    "sotto": null,
+    "foto": "sdg-2027-01-10-feed-f5",
+    "stile": "domanda"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Per ognuna c'è un compito da cinque minuti. Seguici.",
+    "testo": "Per ognuna c'è un compito da cinque minuti.",
+    "sotto": "Scrivici DIAGNOSI in DM.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "sdg-2027-01-10-feed-f1",
+    "formato": "9:16",
+    "prompt": "a shop owner seen from behind leaning on a counter in an empty shop on a grey January day, arms crossed, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-10-feed-f2",
+    "formato": "9:16",
+    "prompt": "an empty shop entrance with a glass door on a foggy January morning, seen from inside, no people, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-10-feed-f3",
+    "formato": "9:16",
+    "prompt": "an old faded printed photo of a shop window pinned to a cork board, slightly curled, blurred and unreadable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-10-feed-f4",
+    "formato": "9:16",
+    "prompt": "hands holding a phone above a wooden counter, thumb hovering, warm light, screen unreadable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-10-feed-f5",
+    "formato": "9:16",
+    "prompt": "a shop owner seen from behind smiling posture, writing on a notepad at the counter, morning light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   }
+  ],
+  "musica": {
+   "umore": "ironico",
+   "bpm": 104
+  },
+  "didascalia": "Frasi che un titolare dice a gennaio. Le abbiamo sentite tutte, alcune le abbiamo dette anche noi.\n\nQuale hai detto anche tu? Scrivilo nei commenti, senza vergogna.\nPer ognuna c'è un compito da cinque minuti nel nostro «Piano di gennaio»: lo trovi ogni mattina nelle storie.",
+  "testo_tiktok": "Frasi che un titolare di Piacenza dice a gennaio. Quale hai detto anche tu? #piacenza #attivitàpiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#attivitàpiacenza",
+   "#commerciopiacenza",
+   "#pianodigennaio"
+  ],
+  "cta": "Scrivici DIAGNOSI in DM",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "voce narrante creata con l'AI: etichetta AI accesa sulle piattaforme"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "sdg-2027-01-14-feed",
+  "marchio": "sdg",
+  "giorno": "2027-01-14",
+  "ora": "14:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "il-piano-di-gennaio",
+  "formato_virale": "La prova da fare subito",
+  "perche_virale": "Chiede di fare una prova subito sul proprio telefono: chi la fa e non è contento scrive DIAGNOSI.",
+  "loop": "L'ultima scena chiede di cercare il proprio nome: si torna al passaparola della prima.",
+  "commento": "Hai fatto la prova? Com'è andata?",
+  "pilastro": "Errori che ti costano clienti",
+  "obiettivo": "messaggi",
+  "titolo": "I tuoi clienti parlano di te: chi ti cerca, cosa trova?",
+  "gancio": "I tuoi clienti parlano di te.",
+  "scene": [
+   {
+    "durata": 3,
+    "voce": "I tuoi clienti parlano di te. Più di quanto pensi.",
+    "testo": "I tuoi clienti parlano di te.",
+    "sotto": null,
+    "foto": "sdg-2027-01-14-feed-f1",
+    "stile": "gancio"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Al bar, nelle chat di famiglia, nei commenti sui social.",
+    "testo": "Al bar. Nelle chat. Sui social.",
+    "sotto": null,
+    "foto": "sdg-2027-01-14-feed-f2",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Qualcuno dice: vai lì, ti trovi bene.",
+    "testo": "«Vai lì, ti trovi bene.»",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 4,
+    "voce": "E quella persona, la prima cosa che fa, ti cerca sul telefono.",
+    "testo": "Quella persona ti cerca sul telefono.",
+    "sotto": null,
+    "foto": "sdg-2027-01-14-feed-f3",
+    "stile": "frase"
+   },
+   {
+    "durata": 2,
+    "voce": "Cosa trova?",
+    "testo": "Cosa trova?",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Foto scure, orari vecchi, recensioni senza risposta?",
+    "testo": "Foto scure. Orari vecchi. Nessuna risposta.",
+    "sotto": null,
+    "foto": "sdg-2027-01-14-feed-f4",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Il passaparola si ferma lì. Sul telefono.",
+    "testo": "Il passaparola si ferma lì.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Fai la prova: cerca adesso il nome della tua attività.",
+    "testo": "Cerca adesso il nome della tua attività.",
+    "sotto": "Poi scrivici DIAGNOSI in DM.",
+    "foto": "sdg-2027-01-14-feed-f5",
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "sdg-2027-01-14-feed-f1",
+    "formato": "9:16",
+    "prompt": "two people seen from behind chatting at a café counter in the morning, espresso cups, warm light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-14-feed-f2",
+    "formato": "9:16",
+    "prompt": "hands holding a phone with a family group chat open, the messages blurred and unreadable, kitchen table, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-14-feed-f3",
+    "formato": "9:16",
+    "prompt": "a person seen from behind walking under a winter arcade while typing on a phone, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-14-feed-f4",
+    "formato": "9:16",
+    "prompt": "a dark blurry photo of a shop interior shown on a phone screen held in hand, the rest of the screen unreadable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-14-feed-f5",
+    "formato": "9:16",
+    "prompt": "hands of a shop owner holding a phone at the counter, about to type, morning light, screen unreadable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   }
+  ],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 86
+  },
+  "didascalia": "I tuoi clienti parlano di te: al bar, nelle chat di famiglia, nei commenti. Qualcuno dice «vai lì, ti trovi bene».\nE chi lo sente, la prima cosa che fa, ti cerca sul telefono. Cosa trova?\n\nSe trova foto scure, orari vecchi e recensioni senza risposta, il passaparola si ferma lì.\nFai la prova adesso: cerca il nome della tua attività. Poi scrivici DIAGNOSI in privato: ti diciamo cosa vede un cliente, gratis.",
+  "testo_tiktok": "Titolari di Piacenza: i clienti parlano di voi. Chi vi cerca sul telefono, cosa trova? #piacenza #attivitàpiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#attivitàpiacenza",
+   "#commerciopiacenza",
+   "#pianodigennaio"
+  ],
+  "cta": "Scrivici DIAGNOSI in DM",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "voce narrante creata con l'AI: etichetta AI accesa sulle piattaforme"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "sdg-2027-01-17-feed",
+  "marchio": "sdg",
+  "giorno": "2027-01-17",
+  "ora": "11:00",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "il-piano-di-gennaio",
+  "formato_virale": "Il prima e dopo spiegato a parole",
+  "perche_virale": "Si controlla in dieci secondi e quasi tutti scoprono una foto vecchia: è il momento in cui si scrive.",
+  "loop": "L'ultima scena chiede la foto: si torna alla domanda della prima.",
+  "commento": "Di che anno è la tua?",
+  "pilastro": "Errori che ti costano clienti",
+  "obiettivo": "messaggi",
+  "titolo": "La prima foto della tua scheda Google: di che anno è?",
+  "gancio": "Di che anno è la tua foto?",
+  "scene": [
+   {
+    "durata": 3.5,
+    "voce": "La prima foto della tua scheda Google: di che anno è?",
+    "testo": "Di che anno è la tua foto?",
+    "sotto": null,
+    "foto": "sdg-2027-01-17-feed-f1",
+    "stile": "gancio"
+   },
+   {
+    "durata": 3.5,
+    "voce": "È la prima cosa che vede chi ti cerca sul telefono.",
+    "testo": "È la prima cosa che vede chi ti cerca.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Magari è la vetrina di tre anni fa.",
+    "testo": "La vetrina di tre anni fa?",
+    "sotto": null,
+    "foto": "sdg-2027-01-17-feed-f2",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Scattata di sera, col flash, un po' storta.",
+    "testo": "Di sera, col flash, un po' storta.",
+    "sotto": null,
+    "foto": "sdg-2027-01-17-feed-f3",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Oggi bastano il telefono e la luce del mattino.",
+    "testo": "Oggi basta il telefono.",
+    "sotto": null,
+    "foto": "sdg-2027-01-17-feed-f4",
+    "stile": "frase"
+   },
+   {
+    "durata": 4,
+    "voce": "Tre foto: l'ingresso da fuori, il banco, le tue mani al lavoro.",
+    "testo": "Tre foto: l'ingresso, il banco, le mani al lavoro.",
+    "sotto": null,
+    "foto": "sdg-2027-01-17-feed-f5",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Luce del mattino. Niente flash. Pulisci l'obiettivo.",
+    "testo": "Luce del mattino. Niente flash.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Mandaci la foto in privato: ti diciamo cosa va e cosa no.",
+    "testo": "Mandacela: ti diciamo cosa va.",
+    "sotto": "Scrivici DIAGNOSI in DM.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "sdg-2027-01-17-feed-f1",
+    "formato": "9:16",
+    "prompt": "hands of a shop owner holding a phone at the counter, looking at an old-looking photo of a shop front on the screen, the screen blurred and unreadable, morning light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-17-feed-f2",
+    "formato": "9:16",
+    "prompt": "an old dim photo of a small shop window at night with harsh flash glare, slightly tilted, shown as a printed photo on a counter, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-17-feed-f3",
+    "formato": "9:16",
+    "prompt": "a dark, tilted, flash-lit photo of a shop interior with harsh shadows, amateur style, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-17-feed-f4",
+    "formato": "9:16",
+    "prompt": "hands holding a smartphone horizontally to photograph a shop entrance from the sidewalk in soft morning light, screen unreadable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-17-feed-f5",
+    "formato": "9:16",
+    "prompt": "a bright, well-composed photo of a small shop counter with neatly arranged products in soft morning light, no people, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   }
+  ],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 90
+  },
+  "didascalia": "La prima foto della tua scheda Google è la prima cosa che vede chi ti cerca. Di che anno è?\n\nSe è la vetrina di tre anni fa, scattata di sera col flash, oggi bastano il telefono e la luce del mattino.\nTre foto: l'ingresso da fuori, il banco, le tue mani al lavoro. Niente flash, obiettivo pulito.\n\nMandaci la foto in privato con DIAGNOSI: ti diciamo cosa va e cosa no.",
+  "testo_tiktok": "Titolari di Piacenza: la prima foto della vostra scheda Google, di che anno è? #piacenza #schedagoogle",
+  "hashtag": [
+   "#piacenza",
+   "#attivitàpiacenza",
+   "#schedagoogle",
+   "#pianodigennaio"
+  ],
+  "cta": "Scrivici DIAGNOSI in DM",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "voce narrante creata con l'AI: etichetta AI accesa sulle piattaforme"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "sdg-2027-01-21-feed",
+  "marchio": "sdg",
+  "giorno": "2027-01-21",
+  "ora": "14:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "il-piano-di-gennaio",
+  "formato_virale": "La frase pronta da copiare",
+  "perche_virale": "Dà la frase esatta da usare domani mattina: si salva per averla e si manda al collega.",
+  "loop": "L'ultima scena rimanda alla frase della settima: chi riguarda la ricopia.",
+  "commento": "Tu come le chiedi, di solito?",
+  "pilastro": "Errori che ti costano clienti",
+  "obiettivo": "salvataggi",
+  "titolo": "Le recensioni di Natale si chiedono adesso",
+  "gancio": "Le recensioni di Natale si chiedono adesso.",
+  "scene": [
+   {
+    "durata": 3,
+    "voce": "Le recensioni di Natale si chiedono adesso.",
+    "testo": "Le recensioni di Natale si chiedono adesso.",
+    "sotto": null,
+    "foto": "sdg-2027-01-21-feed-f1",
+    "stile": "gancio"
+   },
+   {
+    "durata": 3,
+    "voce": "A dicembre hai servito più persone del solito.",
+    "testo": "A dicembre hai servito più persone del solito.",
+    "sotto": null,
+    "foto": "sdg-2027-01-21-feed-f2",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Regali, pacchetti, clienti che non avevi mai visto.",
+    "testo": "Regali, pacchetti, clienti nuovi.",
+    "sotto": null,
+    "foto": "sdg-2027-01-21-feed-f3",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Erano contenti. Ma quasi nessuno l'ha scritto.",
+    "testo": "Erano contenti. Quasi nessuno l'ha scritto.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 4,
+    "voce": "Non per cattiveria. Semplicemente nessuno gliel'ha chiesto.",
+    "testo": "Nessuno gliel'ha chiesto.",
+    "sotto": null,
+    "foto": "sdg-2027-01-21-feed-f4",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Chiedilo adesso, finché si ricordano di te.",
+    "testo": "Chiedilo adesso, finché si ricordano.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 4,
+    "voce": "Basta una frase: mi lasci una recensione su Google? Mi aiuta tanto.",
+    "testo": "«Mi lasci una recensione? Mi aiuta.»",
+    "sotto": null,
+    "foto": "sdg-2027-01-21-feed-f5",
+    "stile": "frase"
+   },
+   {
+    "durata": 4,
+    "voce": "Salva il video, così la frase ce l'hai. Dubbi? Scrivici DIAGNOSI.",
+    "testo": "Salva il video: la frase è qui.",
+    "sotto": "Scrivici DIAGNOSI in DM.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "sdg-2027-01-21-feed-f1",
+    "formato": "9:16",
+    "prompt": "hands wrapping a small gift in kraft paper with twine on a shop counter, December warm light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-21-feed-f2",
+    "formato": "9:16",
+    "prompt": "a busy shop counter in December seen from behind the owner, blurred customers far away with their backs turned, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-21-feed-f3",
+    "formato": "9:16",
+    "prompt": "a stack of small wrapped gifts in paper bags waiting on a counter, warm light, no people, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-21-feed-f4",
+    "formato": "9:16",
+    "prompt": "hands typing a short message on a phone at a counter, the screen unreadable, morning light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-21-feed-f5",
+    "formato": "9:16",
+    "prompt": "a phone lying on a wooden counter next to a cup of coffee, screen glowing but unreadable, cosy light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   }
+  ],
+  "musica": {
+   "umore": "caldo",
+   "bpm": 88
+  },
+  "didascalia": "Le recensioni di Natale si chiedono adesso, finché i clienti si ricordano di te.\n\nA dicembre hai servito più persone del solito: regali, pacchetti, clienti nuovi. Erano contenti, ma quasi nessuno l'ha scritto. Nessuno gliel'ha chiesto.\n\nBasta una frase, a voce o in un messaggio: «Mi lasci una recensione su Google? Mi aiuta tanto.»\nChiedila a tutti, non solo a chi pensi sia contento: è la regola di Google ed è anche il modo giusto.\nSalva il video. Dubbi? Scrivici DIAGNOSI in privato.",
+  "testo_tiktok": "Titolari di Piacenza: le recensioni di Natale si chiedono adesso. La frase giusta è nel video. #piacenza #recensionigoogle",
+  "hashtag": [
+   "#piacenza",
+   "#attivitàpiacenza",
+   "#recensionigoogle",
+   "#pianodigennaio"
+  ],
+  "cta": "Scrivici DIAGNOSI in DM",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "la regola di Google sulle recensioni: non si chiedono solo ai clienti contenti e non si danno sconti o regali in cambio; da riverificare sulle norme di Google prima della pubblicazione",
+   "voce narrante creata con l'AI: etichetta AI accesa sulle piattaforme"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "sdg-2027-01-24-feed",
+  "marchio": "sdg",
+  "giorno": "2027-01-24",
+  "ora": "11:00",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "il-piano-di-gennaio",
+  "formato_virale": "Il metodo in quattro passi",
+  "perche_virale": "È la paura di ogni titolare, con quattro passi chiari: si salva e si gira a chi ne ha appena ricevuta una.",
+  "loop": "L'ultima scena torna sulla recensione della prima, adesso con una risposta.",
+  "commento": "Ti è mai capitata? Come hai risposto?",
+  "pilastro": "Errori che ti costano clienti",
+  "obiettivo": "salvataggi",
+  "titolo": "Una recensione da una stella: cosa rispondi?",
+  "gancio": "Una recensione da una stella. Cosa rispondi?",
+  "scene": [
+   {
+    "durata": 3,
+    "voce": "Una recensione da una stella. Cosa rispondi?",
+    "testo": "Una recensione da una stella. Cosa rispondi?",
+    "sotto": null,
+    "foto": "sdg-2027-01-24-feed-f1",
+    "stile": "gancio"
+   },
+   {
+    "durata": 4,
+    "voce": "Prima cosa: non rispondere subito. Aspetta che passi la rabbia.",
+    "testo": "Prima cosa: non rispondere subito.",
+    "sotto": null,
+    "foto": "sdg-2027-01-24-feed-f2",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "La risposta la leggono tutti quelli che ti cercheranno dopo.",
+    "testo": "La risposta la leggono tutti.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Ringrazia per averlo scritto. Anche se brucia.",
+    "testo": "Ringrazia. Anche se brucia.",
+    "sotto": null,
+    "foto": "sdg-2027-01-24-feed-f3",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Una frase sul problema, senza giustificarti.",
+    "testo": "Una frase sul problema. Niente scuse lunghe.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Poi invita a parlarne: di persona o al telefono.",
+    "testo": "Invita a parlarne di persona.",
+    "sotto": null,
+    "foto": "sdg-2027-01-24-feed-f4",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Chi legge pensa: qui, se qualcosa va storto, ti ascoltano.",
+    "testo": "Chi legge pensa: qui ti ascoltano.",
+    "sotto": null,
+    "foto": "sdg-2027-01-24-feed-f5",
+    "stile": "frase"
+   },
+   {
+    "durata": 4,
+    "voce": "Ne hai una senza risposta? Scrivici DIAGNOSI: la scriviamo insieme.",
+    "testo": "Ne hai una senza risposta?",
+    "sotto": "Scrivici DIAGNOSI in DM.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "sdg-2027-01-24-feed-f1",
+    "formato": "9:16",
+    "prompt": "a shop owner seen from behind at the counter after closing, looking down at a phone, tense posture, warm dim light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-24-feed-f2",
+    "formato": "9:16",
+    "prompt": "a hand putting a phone face down on a wooden counter next to a cup of tea, evening light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-24-feed-f3",
+    "formato": "9:16",
+    "prompt": "hands writing a few lines on a notepad next to a phone at a counter, the writing blurred and unreadable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-24-feed-f4",
+    "formato": "9:16",
+    "prompt": "a shop owner seen from behind on the phone near the shop window, calm posture, soft light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-24-feed-f5",
+    "formato": "9:16",
+    "prompt": "a person seen from behind reading a phone while walking past a warm-lit shop window, evening, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   }
+  ],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "Una recensione da una stella. Cosa rispondi?\n\nPrima cosa: non rispondere subito. La risposta la leggono tutti quelli che ti cercheranno dopo, non solo chi l'ha scritta.\nRingrazia, scrivi una frase sul problema senza giustificarti per dieci righe, e invita a parlarne di persona o al telefono.\nChi legge pensa: qui, se qualcosa va storto, ti ascoltano.\n\nNe hai una senza risposta? Scrivici DIAGNOSI in privato: la scriviamo insieme.",
+  "testo_tiktok": "Titolari di Piacenza: una recensione da una stella, cosa rispondere. Salva il video. #piacenza #recensionigoogle",
+  "hashtag": [
+   "#piacenza",
+   "#attivitàpiacenza",
+   "#recensionigoogle",
+   "#pianodigennaio"
+  ],
+  "cta": "Scrivici DIAGNOSI in DM",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "voce narrante creata con l'AI: etichetta AI accesa sulle piattaforme"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "sdg-2027-01-28-feed",
+  "marchio": "sdg",
+  "giorno": "2027-01-28",
+  "ora": "14:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "il-piano-di-gennaio",
+  "formato_virale": "Il giorno speciale, guardato in anticipo",
+  "perche_virale": "Un fatto utile e preciso con due settimane d'anticipo: chi lo vede lo manda al collega che apre la domenica.",
+  "loop": "L'ultima domanda torna sulla domenica della prima scena.",
+  "commento": "Scrivici DIAGNOSI in DM",
+  "pilastro": "Diagnosi in un minuto",
+  "obiettivo": "messaggi",
+  "titolo": "San Valentino cade di domenica: la tua scheda cosa dice?",
+  "gancio": "San Valentino cade di domenica.",
+  "scene": [
+   {
+    "durata": 3,
+    "voce": "Quest'anno San Valentino cade di domenica.",
+    "testo": "San Valentino cade di domenica.",
+    "sotto": null,
+    "foto": "sdg-2027-01-28-feed-f1",
+    "stile": "gancio"
+   },
+   {
+    "durata": 3,
+    "voce": "Chi ti cerca quel giorno non telefona: guarda la scheda Google.",
+    "testo": "Quel giorno ti cercano sulla scheda Google.",
+    "sotto": null,
+    "foto": "sdg-2027-01-28-feed-f2",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "E se la scheda dice «chiuso», va da un altro.",
+    "testo": "Se dice «chiuso», va da un altro.",
+    "sotto": null,
+    "foto": "sdg-2027-01-28-feed-f3",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Se apri, segna adesso l'orario di domenica 14 sulla scheda.",
+    "testo": "Apri? Segna adesso l'orario del 14.",
+    "sotto": null,
+    "foto": "sdg-2027-01-28-feed-f4",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Se resti chiuso, segnalo lo stesso: chi ti cerca lo sa prima.",
+    "testo": "Chiuso? Segnalo lo stesso.",
+    "sotto": null,
+    "foto": "sdg-2027-01-28-feed-f5",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Vuoi che guardiamo insieme la tua scheda prima di febbraio? Scrivici DIAGNOSI.",
+    "testo": "Scrivici DIAGNOSI in DM.",
+    "sotto": "La diagnosi è gratis.",
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Allora: domenica 14, la tua scheda cosa dice?",
+    "testo": "Domenica 14: la tua scheda cosa dice?",
+    "sotto": null,
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "sdg-2027-01-28-feed-f1",
+    "formato": "9:16",
+    "prompt": "a small shop window with a little paper heart in the corner, nothing readable, winter afternoon light, no people, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-28-feed-f2",
+    "formato": "9:16",
+    "prompt": "a hand holding a smartphone, the screen blurred and unreadable, a winter street blurred behind, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-28-feed-f3",
+    "formato": "9:16",
+    "prompt": "a metal roller shutter pulled down on a Sunday morning, empty street, cold light, no people, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-28-feed-f4",
+    "formato": "9:16",
+    "prompt": "a wall calendar on a wooden board in a small back room, the dates blurred and unreadable, a pencil hanging on a string, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-28-feed-f5",
+    "formato": "9:16",
+    "prompt": "a hand turning a blank sign on a glass door, warm light inside, nothing readable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   }
+  ],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 90
+  },
+  "didascalia": "Quest'anno San Valentino cade di domenica, il 14 febbraio. Chi ti cerca quel giorno non telefona: guarda la scheda Google. Se dice «chiuso», va da un altro.\n\nSe apri, segna adesso l'orario di quella domenica. Se resti chiuso, segnalo lo stesso: chi ti cerca lo sa prima.\n\nVuoi che guardiamo insieme la tua scheda prima di febbraio? Scrivici DIAGNOSI in privato. La diagnosi è gratis.",
+  "testo_tiktok": "Titolari di Piacenza: San Valentino cade di domenica. La tua scheda Google cosa dice il 14? Scrivi DIAGNOSI. #piacenza #attivitàpiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#attivitàpiacenza",
+   "#commerciopiacenza",
+   "#pianodigennaio"
+  ],
+  "cta": "Scrivici DIAGNOSI in DM",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "nome attuale della funzione di Google per gli orari di un giorno solo (oggi «orari speciali»): da verificare prima di pubblicare",
+   "il 14 febbraio 2027 è domenica: verificato col calendario",
+   "voce narrante creata con l'AI: etichetta AI accesa sulle piattaforme"
+  ],
+  "stato": "da_approvare",
+  "calendario": {
+   "mese": "2027-02",
+   "segna": [
+    14
+   ],
+   "etichetta": "SAN VALENTINO"
+  }
+ },
+ {
+  "id": "sdg-2027-01-31-feed",
+  "marchio": "sdg",
+  "giorno": "2027-01-31",
+  "ora": "11:00",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "il-piano-di-gennaio",
+  "formato_virale": "Il test in quattro domande",
+  "perche_virale": "Quattro domande a cui si risponde da soli in un minuto: chi dice anche un solo no ha già il motivo per scrivere.",
+  "loop": "L'ultima scena rimanda alla prima domanda: si rifà il test.",
+  "commento": "Quanti sì hai fatto?",
+  "pilastro": "Diagnosi in un minuto",
+  "obiettivo": "messaggi",
+  "titolo": "Quattro domande: la tua attività è a posto?",
+  "gancio": "Quattro domande: la tua attività è a posto?",
+  "scene": [
+   {
+    "durata": 3.5,
+    "voce": "Trentun gennaio. Quattro domande: rispondi sì o no.",
+    "testo": "Quattro domande: la tua attività è a posto?",
+    "sotto": null,
+    "foto": "sdg-2027-01-31-feed-f1",
+    "stile": "gancio"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Gli orari sulla tua scheda Google sono quelli veri?",
+    "testo": "Gli orari sulla scheda sono quelli veri?",
+    "sotto": null,
+    "foto": "sdg-2027-01-31-feed-f2",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "La prima foto è di quest'anno?",
+    "testo": "La prima foto è di quest'anno?",
+    "sotto": null,
+    "foto": "sdg-2027-01-31-feed-f3",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Hai risposto all'ultima recensione?",
+    "testo": "Hai risposto all'ultima recensione?",
+    "sotto": null,
+    "foto": "sdg-2027-01-31-feed-f4",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "L'ultimo post sul tuo profilo è di questo mese?",
+    "testo": "L'ultimo post è di questo mese?",
+    "sotto": null,
+    "foto": "sdg-2027-01-31-feed-f5",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Quattro sì: sei a posto. Ci vediamo a febbraio.",
+    "testo": "Quattro sì: sei a posto.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Anche un solo no? Ne parliamo, senza impegno.",
+    "testo": "Anche un solo no?",
+    "sotto": null,
+    "foto": null,
+    "stile": "domanda"
+   },
+   {
+    "durata": 3,
+    "voce": "Scrivici DIAGNOSI in privato: ti rispondiamo noi.",
+    "testo": "Scrivici DIAGNOSI in DM.",
+    "sotto": "La diagnosi è gratis.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "sdg-2027-01-31-feed-f1",
+    "formato": "9:16",
+    "prompt": "a shop owner seen from behind standing at the door of a small shop on a bright winter morning, hands on hips, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-31-feed-f2",
+    "formato": "9:16",
+    "prompt": "a hand holding a phone in front of a shop door, the screen glowing but unreadable, morning light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-31-feed-f3",
+    "formato": "9:16",
+    "prompt": "a bright fresh photo of a shop counter being taken with a phone, seen from behind the hands, soft light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-31-feed-f4",
+    "formato": "9:16",
+    "prompt": "hands typing a reply on a phone at a counter, the screen unreadable, warm light, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   },
+   {
+    "id": "sdg-2027-01-31-feed-f5",
+    "formato": "9:16",
+    "prompt": "a phone on a stand at a shop counter recording a short video of hands arranging products, screen unreadable, 9:16 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
+   }
+  ],
+  "musica": {
+   "umore": "energico",
+   "bpm": 100
+  },
+  "didascalia": "Ultimo giorno di gennaio. Quattro domande, rispondi sì o no:\ngli orari sulla tua scheda Google sono quelli veri? La prima foto è di quest'anno? Hai risposto all'ultima recensione? L'ultimo post sul profilo è di questo mese?\n\nQuattro sì: sei a posto, ci vediamo a febbraio. Anche un solo no: scrivici DIAGNOSI in privato e ne parliamo, senza impegno. La diagnosi è gratis.",
+  "testo_tiktok": "Quattro domande per i titolari di Piacenza: la tua attività è a posto per febbraio? #piacenza #attivitàpiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#attivitàpiacenza",
+   "#commerciopiacenza",
+   "#pianodigennaio"
+  ],
+  "cta": "Scrivici DIAGNOSI in DM",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "voce narrante creata con l'AI: etichetta AI accesa sulle piattaforme"
+  ],
+  "stato": "da_approvare"
+ }
+]

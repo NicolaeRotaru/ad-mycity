@@ -1,0 +1,23 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · im_nicola",
+ "durate": [
+  2.691,
+  3.866,
+  3.448,
+  2.926,
+  2.847,
+  2.743,
+  3.239,
+  3.892
+ ],
+ "testi": [
+  "Una recensione da una stella. Cosa rispondi?",
+  "Prima cosa: non rispondere subito. Aspetta che passi la rabbia.",
+  "La risposta la leggono tutti quelli che ti cercheranno dopo.",
+  "Ringrazia per averlo scritto. Anche se brucia.",
+  "Una frase sul problema, senza giustificarti.",
+  "Poi invita a parlarne: di persona o al telefono.",
+  "Chi legge pensa: qui, se qualcosa va storto, ti ascoltano.",
+  "Ne hai una senza risposta? Scrivici DIAGNOSI: la scriviamo insieme."
+ ]
+}

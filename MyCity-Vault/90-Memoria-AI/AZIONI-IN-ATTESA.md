@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-04 12:30** — Automatico: **102 aperte · 136 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-04 12:59** — Automatico: **85 aperte · 151 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -31,20 +31,102 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #290 — Unisci MyCity e servizi separati, poi lancia la migrazione del segno «su MyCity» · ⏳ accodata 2026-12-03 01:35 · @ad
+### 🔴 #296 — Approva i 100 € di pubblicità per i negozianti · ⏳ accodata 2026-12-04 00:10, riscritta 2026-12-04 01:02 · @ads-performance
 
-**In parole semplici.** Alle 00:31 hai scritto che MyCity e i servizi non si escludono. Adesso il venditore sceglie a parte tre cose: se il negozio va su MyCity, l'abbonamento (anche nessuno) e i servizi. Sul link il titolare vede fermo quello che ha scelto il venditore, e sceglie solo il resto. Per sapere chi ha detto «solo i servizi» serve un segno nuovo nel database: lo aggiunge la migrazione 999zm.
+**In parole semplici.** Hai deciso 100 € di pubblicità per «Piacenza resta accesa», tutti in sponsorizzazioni. La campagna parla solo ai titolari, quindi la pubblicità va solo a chi ha un'attività a Piacenza o entro 10 km.
+Esempio: il reel del lancio, lunedì 7 dicembre, va in pubblicità per sette giorni a 3 € al giorno, cioè 21 €. Chi lo guarda trova un pulsante per scriverci ENTRO in privato.
 
-**Cosa cambia per te.** Un'estetista può prendere il Base per sito e social senza comparire sul marketplace. Un bar col Business resta su MyCity anche se smette di pagare i servizi, perché MyCity è gratis; la scheda e la pagella invece si chiudono, come oggi.
+**Cosa cambia per te.** Il lancio arriva a negozianti che non ci conoscono ancora. Contiamo i messaggi ENTRO e i negozi entrati, non i mi piace.
 
-**Cosa devi fare tu.** Primo, unire la richiesta del sito numero 410. Secondo, lanciare «Migrazioni a mano» con la 999zm, oppure scrivermi «ok 290» e la lancio io. L'ordine conta poco: senza la migrazione il sito va come prima, e rifiuta solo «No, solo i servizi».
+**Cosa devi fare tu.** Leggere il piano e scrivere «ok 296». Prima del 7 dicembre servono i profili aperti (card #285), un account Meta Business e un tuo metodo di pagamento. Ogni sponsorizzazione la fai partire tu da Gestione inserzioni: io ti dico quando e con quali impostazioni.
 
-**Cosa non ho verificato.** Non ho aperto le pagine in un browser vero, né sul telefono. La migrazione non è mai girata su un database vero: il collaudatore l'ha letta riga per riga, non l'ha eseguita. Nei preventivi già aperti con una fascia del venditore, il titolare non può più cambiarla dal link.
+**Cosa non ho verificato.** Il numero di titolari raggiunti e il prezzo di ogni messaggio: Meta li mostra solo con l'inserzione pronta. E i nomi dei gruppi di titolari su Meta, che cambiano spesso.
 
-Cosa cambia: chi sceglie solo i servizi non compare sul marketplace, e chi è su MyCity ci resta anche senza abbonamento.
-Se va bene: controllo in sola lettura che la colonna nuova ci sia e che i negozi di oggi siano ancora tutti in vetrina come prima.
+Cosa cambia: 100 € in tutto, al massimo 3 € al giorno, solo ai titolari di Piacenza. Una sponsorizzazione si ferma se un messaggio costa più del doppio che nel lancio. Il finale del 28 gennaio si sponsorizza solo se le vetrine accese sono più di una: se no, i suoi 4 € tornano nella riserva.
+Se va bene: lunedì 7 dicembre alle 20:30, appena esce il lancio, ti mando le impostazioni della prima sponsorizzazione.
 
-Dettagli: https://github.com/NicolaeRotaru/mycity/pull/410. La migrazione è `migrations/999zm_su_mycity_e_i_servizi_non_si_escludono.sql`: aggiunge `profiles.su_mycity` e riscrive `negozio_in_vetrina`. Il controllo sta in `lib/agenzia/scelte-del-venditore.ts` e `lib/agenzia/solo-mycity.ts`. Prove del sito: 16.970 su 16.970.
+Dettagli: il piano è `consegne/social/campagne/2027-01-piacenza-accesa/PIANO-PUBBLICITA.md`. Il budget è nel registro dei fatti, `social.ritmo`.
+
+---
+
+### 🔴 #295 — Fai controllare a un esperto il rischio di concorso a premi · ⏳ accodata 2026-12-03 23:20, superata 2026-12-04 00:24 · @legale-privacy
+
+**Stato:** 🗄️ SUPERATA 2026-12-04 00:24. Era per il via del 7 dicembre. La campagna ora parla solo ai titolari (Nicola, 2026-12-04 00:10): niente più nomine dei cittadini e niente video regalati alle botteghe scelte, quindi il dubbio sul concorso a premi non c'è più. La card resta qui come storia.
+
+**In parole semplici.** Nella campagna di MyCity le persone scrivono il nome di una bottega, e noi ne scegliamo fino a tre a settimana per dedicare loro un video. Chi scrive non riceve niente e non compra niente. Per questo, secondo me, non è un concorso a premi.
+C'è però un dubbio. La legge sui concorsi (DPR 430/2001) vale anche per i premi dati ai negozianti. Un video regalato a una bottega scelta perché la nominano in tanti potrebbe essere letto così.
+
+**Cosa cambia per te.** Se un esperto conferma, la campagna parte com'è lunedì 7 dicembre. Se ha dubbi, la soluzione è semplice. Chiamiamo il video «un racconto che dedichiamo alla bottega», non «un regalo». E scegliamo le botteghe con un criterio nostro, non contando i voti. Cambiano poche righe.
+
+**Cosa devi fare tu.** Far leggere il carosello delle regole dell'8 dicembre e il documento della campagna a un consulente, o al commercialista, entro sabato 5 dicembre. Poi dirmi la risposta.
+
+**Cosa non ho verificato.** Questo non è un parere legale: è la mia lettura delle regole.
+
+Cosa cambia: la campagna parte senza il rischio di essere scambiata per un concorso a premi non dichiarato.
+Se va bene: segno il parere in memoria e lascio i testi come sono, oppure li cambio come dice l'esperto.
+
+Dettagli: le regole sono nel pezzo `mc-2026-12-08-campagna`. Le stesse sono in `mc-2027-01-08-feed`. Il resto è nella sezione «Privacy e regole» di `CAMPAGNA.md`.
+
+---
+
+### 🔴 #294 — Chiedi a Pane Quotidiano il sì per la prima vetrina accesa · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:43 · @content-social
+
+**In parole semplici.** Nella campagna c'è una via disegnata: ogni vetrina accesa è un negozio entrato su MyCity. Giovedì 10 dicembre esce il benvenuto a Pane Quotidiano (card #287). La stessa sera la sua vetrina può diventare la prima accesa, col nome sulla tenda. Serve il suo sì, e conviene chiederlo nello stesso messaggio della #287.
+
+**Cosa cambia per te.** Per un negoziante vedere un collega già dentro conta più di qualunque frase. La prima vetrina accesa è la prova che MyCity c'è davvero.
+
+**Cosa devi fare tu.** Mandargli il messaggio già scritto entro mercoledì 9 dicembre. Lo trovi nel documento della campagna, sezione «I messaggi pronti». Poi dimmi cosa ha risposto.
+Se non risponde entro mercoledì 9 alle 20:00, propongo che il silenzio valga come no: la storia del 10 dicembre esce senza il suo nome, rifaccio le voci dei reel del 7 e del 28 gennaio, e se poi dice sì rimonto tutto. Se preferisci un'altra regola, dimmelo.
+
+**Cosa non ho verificato.** Che Pane Quotidiano voglia anche ripubblicare la storia: il messaggio glielo chiede, ma è facoltativo.
+
+Cosa cambia: la prima vetrina accesa nella via di MyCity è un negozio vero, già dal 10 dicembre.
+Se va bene: segno il sì con data e ora, e si montano i sette pezzi col suo nome, che fino ad allora restano da parte. Se dice no, cambio il file delle vetrine e i testi della via cambiano da soli: la via resta buia e lo dice, finché un altro negozio non entra. Rifaccio intere le voci dei reel del 7 e del 28 gennaio, con lo stesso strumento del resto. Se entra un altro negozio e dice sì, il suo nome va in tutti i testi della via al posto di Pane Quotidiano.
+
+Dettagli: il numero e i nomi stanno in `consegne/social/campagne/2027-01-piacenza-accesa/vetrine.json` (`confermato: false` finché non risponde); poi `bash rimonta-tutto.sh --solo-via`. Con `N = 0` cambiano `mc-2026-12-10-storia-4`, `mc-2027-01-06-feed` (scena 3), `mc-2027-01-07-feed` (voce della scena 3), `mc-2027-01-28-feed` e `mc-2027-01-28-storia-2`; i post della via (`dicembre-via-se-cresce.json`, `gennaio-riserve.json`) non escono.
+
+---
+
+### 🔴 #293 — Ricarica vast.ai di 10 $ per le foto e le clip della campagna · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:02 · @ad
+
+**In parole semplici.** Per la campagna servono foto realistiche e clip video da 5 secondi: 102 foto e 41 clip in tutto. Dicembre ne chiede 9 di foto e 5 di clip, gennaio 93 di foto e 36 di clip. Si fanno su vast.ai, come le settimane 3 e 4 di dicembre.
+La stima resta al massimo 10 $: le settimane 3 e 4 sono costate circa 4,69 $ per 112 pezzi. Il credito su vast.ai era 5,18 $ il 3 dicembre alle 23:20.
+Questa spesa è a parte dai 100 € di pubblicità, che hai detto sono solo per le sponsorizzazioni.
+
+**Cosa cambia per te.** Con la ricarica la campagna esce con le foto realistiche, come chiede lo standard Premium. Per il lancio del 7 dicembre le foto servono entro domenica 6.
+
+**Cosa devi fare tu.** Ricaricare vast.ai di 10 $ e scrivere «ok 293». Le foto e le clip le fa la sessione nuova che rifà i video col metodo nuovo.
+
+**Cosa non ho verificato.** Il costo vero delle clip: la stima di 3-4 minuti a clip non è ancora provata.
+
+Cosa cambia: le foto realistiche e le clip della campagna, per al massimo 10 $.
+Se va bene: la sessione nuova parte dalle foto del 7 e dell'8 dicembre, poi fa gennaio.
+
+Dettagli: le foto sono nei campi `foto_ai` dei calendari, le clip in `video_ai`.
+
+---
+
+### 🔴 #292 — Dimmi se la campagna per i negozianti parte il 7 dicembre · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:17 · @ad
+
+**In parole semplici.** «Piacenza resta accesa» ora parla solo ai titolari, come hai deciso alle 00:10: deve convincere i negozi a entrare su MyCity. Parte lunedì 7 dicembre e va fino al 31 gennaio.
+La frase è: le luci di Natale si spengono il 6 gennaio, la tua vetrina può restare accesa. Ogni pezzo risponde a una paura del negoziante con un fatto: quanto costa, chi fa il lavoro, chi consegna, di chi sono i clienti. L'invito è sempre lo stesso: scrivere ENTRO in privato.
+Esempio: lunedì 7 dicembre alle 20:30, a negozio chiuso, esce il reel del lancio. Si apre con «Il 6 gennaio queste luci si spengono», per chi ha un negozio a Piacenza. Dice che i clienti possono ordinare anche a negozio chiuso, che entrare non costa niente e che pagina e consegne le facciamo noi.
+La versione per i cittadini è archiviata. SDG resta com'è: lo rifai tu in una sessione nuova.
+
+**Cosa cambia per te.** Ogni messaggio ENTRO è un titolare che vuole sapere di più. Il tuo lavoro è rispondere coi messaggi pronti e passare in negozio da chi dice sì. A dicembre molti diranno «a gennaio»: la campagna lo prevede.
+Il ritmo resta quello che hai deciso. La campagna prende il posto dei pezzi del 7 e dell'8 dicembre, e di una delle tre storie di ogni sera. La via di MyCity esce solo quando si accende una vetrina nuova.
+
+**Cosa devi fare tu.** Leggere il documento della campagna e scrivere «ok 292» entro domenica 6 dicembre, oppure dirmi cosa cambiare. Poi, quando vuoi, tre decisioni.
+- L'app da installare e lo scarico dei contatti dei clienti: oggi sul sito non ci sono, e i pezzi non li dicono più. Se li fai costruire, li rimetto.
+- L'avviso sul telefono a ogni ordine: su Android funziona, su iPhone non è provato. Oggi i pezzi dicono solo che l'email si legge anche dal telefono. Se lo provi su un iPhone vero e arriva, lo rimetto.
+- Il paragone con le piattaforme di consegna, che chiedono dal 15 al 30%: è pubblicità che confronta, e l'ho tolto. Con il tuo ok lo rimetto in cinque pezzi.
+
+**Cosa non ho verificato.** Il collaudo indipendente ha trovato 7 errori gravi e 18 minori. Il ricontrollo ne ha trovati altri 11, nati dalle correzioni. Sono corretti tutti, e un secondo ricontrollo è in corso. Il sito l'ho letto com'era il 3 dicembre alle 22:22. Le voci rifatte non le ho ascoltate. Foto e video non li ho visti: sono quelli della card 293, qui sopra.
+
+Cosa cambia: dal 7 dicembre MyCity ha una campagna di otto settimane che chiede ai negozi di Piacenza di entrare, e ti porta i messaggi di chi è interessato.
+Se va bene: la sessione nuova monta i video col metodo nuovo prima del 7.
+
+Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMPAGNA.md`. Dicembre: `consegne/social/mycity/calendario-campagna-dicembre-2026.json`, 28 pezzi tutti con `sostituisce`. I 3 post della via: `dicembre-via-se-cresce.json`. Collaudo: `consegne/social/collaudo-campagna-titolari.md`. Interruttore del paragone: `CONFRONTO` nei due generatori. Gennaio: `consegne/social/mycity/calendario-gennaio-2027.json`. L'archivio dei cittadini: `campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/`.
 
 ---
 
@@ -70,7 +152,7 @@ Dettagli: file in `creativi/studio-social/output/<marchio>/<giorno>/<id>/` (non 
 
 ### 🔴 #287 — Chiedi a Pane Quotidiano se possiamo presentarlo sui social · ⏳ accodata 2026-12-02 20:10 · @content-social
 
-**In parole semplici.** Tre contenuti di MyCity nominano Pane Quotidiano, l'unico negozio vero. Sono il benvenuto del 10 dicembre e due prodotti della settimana: il kefir di capra il 17 e il pesto bio il 28. Usano solo il nome, l'indirizzo e le pagine del negozio su MyCity, senza prezzi e senza persone. Prima di nominarlo serve il suo sì.
+**In parole semplici.** Tre contenuti di MyCity nominano Pane Quotidiano, l'unico negozio vero. Sono la presentazione del 10 dicembre e due prodotti della settimana: il kefir di capra il 17 e il pesto bio il 28. Usano solo il nome, l'indirizzo e le pagine del negozio su MyCity, senza prezzi e senza persone. Prima di nominarlo serve il suo sì.
 
 **Cosa cambia per te.** Se dice sì, il video può uscire anche sul suo profilo come post in collaborazione, e lo vedono i suoi clienti.
 
@@ -80,7 +162,6 @@ Dettagli: file in `creativi/studio-social/output/<marchio>/<giorno>/<id>/` (non 
 
 Cosa cambia: il primo negozio di MyCity diventa il volto dei social, e il suo pubblico scopre MyCity.
 Se va bene: segno il sì con data e ora; se dice no o non risponde entro il 9 dicembre, cambio i tre pezzi con pezzi senza nome.
-
 
 **Aggiunta 2026-12-04 12:30 (@regista-virale).** Chiedi anche tre riprese in verticale col telefono: mani al lavoro 10 s, pane davanti alla vetrina 5 s, una frase del titolare (col suo consenso scritto). Primo reel con una persona vera. Vedi consegne/social/video-virali/analisi-2026-12-04.md.
 
@@ -298,52 +379,6 @@ Se va bene: metto i dati, rifaccio il collaudo e il sito si pubblica dal ramo, p
 
 ---
 
-### 🔴 #268 — Dai a SDG una chiave per entrare nella sua pagina venditore · ⏳ accodata 2026-11-27 16:35 · @ad
-
-**Stato:** ✅ FATTO 2026-11-27 22:54. Nicola ha chiesto «perché non incolli tu questo comando» e l'AD l'ha lanciato su Supabase (progetto «Mycity»), sulla sua firma. Subito dopo l'ha ricontrollato in sola lettura. L'utente di SDG Agenzia ha l'email sdg.agenzia@gmail.com, anche nell'identità. Non è più bloccato. È venditore approvato «SDG Agenzia». La conferma dell'email è rimasta quella del 24/11, quindi non è partita l'email di benvenuto. C'è un solo account con quell'indirizzo. La password non c'è ancora: Nicola la sceglie con «Password dimenticata?» su MyCity. Prima, alle 20:31, Nicola aveva deciso di usare l'email vera di SDG e non la sua Gmail col «+negozio».
-
-**In parole semplici.** SDG Agenzia è un negozio su MyCity, ma il 24/11 l'abbiamo creato con un utente che non può entrare: niente password e bloccato per 100 anni. Serviva solo a mostrare i tre abbonamenti in vetrina.
-Adesso vuoi entrare come SDG e vedere, dentro «Servizi», il sito, il piano dei social e l'analisi. Per farlo l'utente di SDG deve avere un indirizzo email vero e una password.
-
-**Cosa cambia per te.** Entri su MyCity come SDG, con un indirizzo diverso dal tuo da amministratore, e vedi la tua area venditore come la vede un cliente Premium. Il tuo accesso da amministratore resta com'è.
-
-**Cosa devi fare tu.** Tre passi, cinque minuti.
-1. L'indirizzo è deciso: sdg.agenzia@gmail.com. È libero su MyCity (controllato il 27/11 alle 20:28).
-2. Il comando dei dettagli tecnici si lancia nell'editor SQL di Supabase. L'AD l'ha già lanciato alle 22:54.
-3. Su MyCity apri «Accedi», scrivi sdg.agenzia@gmail.com, premi «Password dimenticata?» e scegli la password dal link che arriva in quella casella.
-
-**Cosa non ho verificato.** Non ho provato l'accesso: da qui non posso scrivere sul database, ed è giusto così. Può darsi che al primo ingresso il sito ti chieda di accettare le condizioni del venditore: è normale.
-
-Cosa cambia: SDG Agenzia smette di essere un negozio che non entra mai e diventa un negozio con cui entri tu, come cliente Premium di se stesso.
-Se va bene: entri, apri Servizi e guardi Sito web, Gestione social e Analisi del business; quello che non ti torna lo scrivi all'AD.
-
-- **Colore:** 🔴. È una scrittura a mano sul database vero. Tocca l'accesso di un utente.
-- **Reparto:** ad
-- **Dettagli tecnici:** utente `11111111-1111-1111-1111-5d9000000001` creato dalla migrazione 707 (`sdg.servizi@mycity-system.local`, `encrypted_password` vuota, `banned_until` = +100 anni). Comando:
-  ```sql
-  begin;
-  update auth.users
-     set email = 'sdg.agenzia@gmail.com', banned_until = null, updated_at = now()
-   where id = '11111111-1111-1111-1111-5d9000000001'
-     and email = 'sdg.servizi@mycity-system.local';
-  update auth.identities
-     set identity_data = identity_data || jsonb_build_object('email', 'sdg.agenzia@gmail.com'), updated_at = now()
-   where user_id = '11111111-1111-1111-1111-5d9000000001' and provider = 'email';
-  commit;
-  select email, banned_until from auth.users where id = '11111111-1111-1111-1111-5d9000000001';
-  ```
-  L'ultima riga deve mostrare `sdg.agenzia@gmail.com` e `banned_until` vuoto. `email_confirmed_at` non si tocca: è già
-  pieno dal 24/11, così non parte l'email di benvenuto (trigger `trg_email_confermata_accoda_benvenuto`, che scatta solo
-  da vuoto a pieno). La condizione sull'email vecchia impedisce di rilanciarlo per sbaglio su un utente già cambiato.
-  Il comando va nel progetto «Mycity», codice `clmpyfvpvfjgeviworth`.
-  Per tornare indietro, si blocca di nuovo l'utente:
-  ```sql
-  update auth.users set banned_until = now() + interval '100 years' where id = '11111111-1111-1111-1111-5d9000000001';
-  ```
-  Le pagine col lavoro consegnato arrivano con la richiesta di unione di mycity, ramo `ccr-3e25a9cc-8rdzdt`. Finché non è unita, entrando vedi ancora i preventivi.
-
----
-
 ### 🟡 #267 — Carica su n8n i controlli sui contenuti già usciti o cambiati · ⏳ accodata 2026-11-27 15:21 · @builder-automazioni
 
 **Stato:** ⏳ in attesa di Nicola
@@ -405,50 +440,6 @@ Per esempio: per La Ragazzetta il riquadro ufficiale di Google mostrerebbe la su
 
 Cosa cambia: il rapporto di ogni attività nuova mostra la scheda Google in diretta e i temi di tutte le recensioni, invece del solo sito.
 Se va bene: l'AD rifà l'analisi di La Ragazzetta e di Ora del Gusto e ti mostra la differenza.
-
----
-
-### 🔴 #264 — Unisci la correzione che impedisce di crearsi una scheda da amministratore, poi applicala al database · ⏳ accodata 2026-11-25 16:19 · @security
-
-**Stato:** ✅ FATTO 2026-11-25 18:06. Nicola ha unito la correzione dentro la PR unica del sito e ha scritto «fai tu le migrazioni 861 e 862». L'AD ha applicato la 862 insieme alla 861 col pulsante «Migrazioni a mano», alle 18:06. Le due prove qui sotto, rilanciate in sola lettura alle 18:12, danno 0 e false.
-
-**In parole semplici.** Ogni utente ha nel database una scheda che dice se è cliente, negozio, fattorino o amministratore. Chi aveva un account senza scheda poteva crearsela dal browser e scriverci «amministratore, approvato». La correzione toglie quella possibilità: la scheda la crea solo la registrazione, o il server.
-Per esempio: un cliente la cui scheda viene cancellata per sbaglio, prima poteva rientrare e diventare amministratore; adesso il database gli dice «non hai il permesso».
-
-**Cosa cambia per te.** Oggi nessuno poteva usare la porta: in produzione 0 utenti senza scheda su 12. La correzione la chiude prima che serva.
-
-**Cosa devi fare.**
-- Guardare la richiesta di unione del sito e unirla, se ti va bene.
-- Poi applicare la migrazione 862 con il pulsante «Migrazioni a mano» (oppure dire all'AD «fai tu la migrazione 862»).
-
-**Cosa non ho verificato.** In produzione non l'ho applicata. L'ho provata su un database ricostruito qui con tutte le migrazioni; due collaudatori diversi da me dicono che regge.
-
-**Cosa cambia:** nessun utente collegato può più crearsi da solo una scheda da amministratore approvato, nemmeno se la sua scheda sparisce.
-**Se va bene:** dopo la migrazione, l'AD ricontrolla in sola lettura che in produzione non ci siano più né la regola né il permesso di inserire.
-
-- **Colore:** 🔴 (migrazione sul database di produzione)
-- **Reparto:** security
-- **Dettagli tecnici:** https://github.com/NicolaeRotaru/mycity/pull/328, ramo `claude/il-profilo-lo-crea-solo-la-registrazione`. Migrazione `migrations/862_il_profilo_lo_crea_solo_la_registrazione.sql`: `DROP POLICY "Profile is created on signup"` + `REVOKE INSERT ON public.profiles FROM anon, authenticated`. Prova `tests/sql/rls/il-profilo-lo-crea-solo-la-registrazione.test.sql` (senza 862: 4 rossi su 8; con 862: 8 verdi). Controllo in produzione del 25/11 16:10: `profiles` e `handle_new_user()` di `postgres`, INSERT diretto del proprietario, `service_role` con INSERT: la registrazione non si ferma.
-- **Verifica dopo, prima prova:** `select count(*) from pg_policies where schemaname='public' and tablename='profiles' and cmd='INSERT'` deve dare 0.
-- **Verifica dopo, seconda prova:** `has_table_privilege('authenticated','public.profiles','INSERT')` deve dare false.
-
----
-
-### 🟡 #263 — Genera la chiave della routine «Chiedi all'AD» e scegli il modello · ⏳ accodata 2026-11-25 13:35 · @builder-automazioni
-
-**Stato:** ✅ FATTO 2026-11-25 17:11
-
-**In parole semplici.** Questa card serviva a far lavorare l'AD per n8n col piano Max, senza pagare l'API di Claude. Servivano due cose da Nicola: la chiave della routine e la scelta del modello. Sono fatte tutte e due.
-Esempio vero: oggi alle 17:10 il flusso dei testi ha chiesto all'AD la didascalia di un post di prova per El Tropico Latino. La risposta è tornata a n8n in 17 secondi.
-
-**Cosa cambia per te.** I testi dei post, il controllo prima di pubblicare e la scelta delle foto passano dall'AD. Non si spende niente a consumo: si usa la quota del piano Max.
-
-**Cosa devi fare tu.** Niente su questa card. La chiave è in n8n dalle 13:58. Il pezzo di n8n è acceso dalle 14:08. Il modello è Sonnet dalle 17:07.
-
-**Cosa non ho verificato.** Quanta quota consuma in un giorno normale: finora ho misurato poche corse.
-
-Cosa cambia: i lavori di n8n con l'IA usano il piano Max invece dell'API a pagamento.
-Se va bene: si guarda la quota dopo una settimana di lavoro vero.
 
 ---
 
@@ -572,91 +563,6 @@ Dettagli: fermata della regia O3 quattro del 16/11 alle 08:40, in `consegne/ripa
 
 ---
 
-### 🟡 #257 — Fai entrare nel sito le 6 riparazioni di R27, bloccate da un falso allarme · ⏳ accodata 2026-11-16 02:00
-
-**Stato:** ↪️ ASSORBITA 2026-11-16 08:50 nella carta 258, domanda 1. Il collaudo di R27 ha cambiato i numeri: delle sue riparazioni ne reggono 3, e solo 2 sono chiusure nuove.
-
-**In parole semplici.** Prima che il lavoro di un riparatore entri nel sito, un programma lo controlla: si chiama guardia. Uno dei suoi controlli guarda i messaggi dei salvataggi. Se un messaggio nomina una voce che non è di quel riparatore, la guardia diventa rossa e il lavoro non entra.
-Esempio vero: R27 ha riparato 6 voci e ne ha portate a metà 4. Il suo revisore dice che reggono, anche quelle sui soldi. Ma in due salvataggi R27 ha citato il codice che la stessa voce aveva nell'onda 2. La guardia non lo riconosce, diventa rossa, e il lavoro resta fuori.
-
-**Cosa cambia per te.** Oggi quel controllo non ammette eccezioni. Altri controlli della guardia, invece, accettano un'eccezione firmata da te su un salvataggio preciso. La modifica fa lo stesso qui: il controllo resta acceso, e su quei due salvataggi vale la tua firma, scritta e visibile.
-
-**Cosa devi fare tu.** Rispondi all'AD della chat 5 con una lettera:
-- a: sì alla modifica piccola della guardia e alla tua eccezione sui due salvataggi di R27. Lo consiglio. Costa circa 6 $ per costruirla e 5 $ per il collaudo, dentro i 215 $ del pezzo.
-- b: R27 riscrive i due messaggi e risalva il ramo da capo. Costa poco, ma cambia i salvataggi che il collaudatore K13 sta giudicando proprio adesso: il suo giudizio andrebbe rifatto.
-- c: R27 resta fuori da questo pezzo e va nel resto dell'onda dopo giovedì.
-
-**Cosa non ho verificato.** Il falso allarme me l'ha descritto la regista. Io ho letto la riga della guardia che lo fa scattare, ma non ho visto i due messaggi di R27.
-
-Cosa cambia: con la «a», le 6 riparazioni di R27 possono entrare nel sito in questo pezzo, invece di aspettare dopo giovedì.
-Se va bene: una sessione corta costruisce la modifica, una collaudatrice prova a romperla, tu la unisci, e la regista scrive la tua eccezione nel piano prima di unire R27.
-
-Dettagli: il controllo è alla riga 1187 di `cervello/riparazione-sessioni.mjs`. La modifica lo fa passare da `ctx.deroga(...)`. Poi aggiunge la regola alla lista `REGOLE_PER_COMMIT`, alla riga 858. È lo stesso schema di `id_nel_commit`, righe 1181-1185. Lo stato della regia è in `consegne/riparazioni/2026-11-12-sito-tutto/REGIA-ONDA-3.md`, blocco «Stato al passaggio (16/11 alle 01:55)».
-
----
-
-### 🟡 #256 — Scegli quanta onda 3 del sito partire prima di giovedì · ⏳ accodata 2026-11-15 11:35
-
-**Stato:** ✅ RISPOSTA 2026-11-15 23:35: «1 = 12%, 2 fatto, 3a, 4a, 5a». Parte il primo pezzo. Ultracode resta spento su tutti i riparatori. La regola del collaudo va nel piano. Il freno però alle 23:37 non c'era in nessuno dei due depositi: l'AD l'ha chiesto di nuovo.
-
-**In parole semplici.** Hai detto «Parti con l'ondata 3». L'onda intera conta 261 voci da riparare e, coi costi veri dell'onda 2, vale circa 2.030 $. Fino a giovedì 19/11 alle 10:00 restano circa 215 $ su 350 $, il tetto firmato stamattina. Quindi propongo un primo pezzo misurato.
-
-**Cosa cambia per te.** Esempio: tre riparatori da 22 voci l'uno e un collaudo delle riparazioni mai giudicate, circa 195 $ in tutto, cioè circa il 6% della settimana. Si chiudono circa 30-45 difetti entro giovedì, e le altre circa 195 voci partono dopo le 10:00 di giovedì col limite nuovo.
-
-**Cosa devi fare tu.** Rispondi all'AD della chat «Ondata 3» con cinque risposte, per esempio «1 = 12%, 2 fatto, 3a, 4a, 5a»:
-- 1: la percentuale del limite settimanale che vedi nell'app;
-- 2: il freno sugli agenti incollato in due posti, nelle impostazioni della macchina e in quelle del sito;
-- 3, ultracode sui due riparatori che hanno un grave. a: spento, lo consiglio. b: acceso.
-- 4, quanta onda. a: il primo pezzo fino a giovedì, lo consiglio. b: solo il collaudo delle riparate. c: l'onda intera, alzando il tetto.
-- 5, la regola del collaudo senza campione. a: scritta nel piano, così la leggono tutti e tre i programmi, lo consiglio. b: la regola resta in un programma solo, e il manuale lo dice.
-
-**Cosa non ho verificato.** Il margine di 215 $ somma le spese dette dalle sessioni, non quello che vedi nell'app. La divisione l'ho provata solo su una copia. Il freno non l'ho provato su una sessione vera: quasi certamente non vede le sessioni aperte con ultracode.
-
-Cosa cambia: entro giovedì si chiudono circa 30-45 difetti del sito, con una spesa che ha un tetto per ogni sessione.
-Se va bene: giovedì dopo le 10:00 parte il resto dell'onda 3, col preventivo fatto sui costi misurati in questo pezzo.
-
-Dettagli: `consegne/riparazioni/2026-11-12-sito-tutto/FERMATA-1-ONDA-3.md` (richiesta di unione ad-mycity#968).
-
----
-
-### 🟡 #253 — Firma l'eccezione per il pulsante di emergenza del fattorino · ⏳ accodata 2026-11-14 17:16
-
-**Numero cambiato il 15/11:** fino a stamattina era la #245. La tua risposta «245 sì», del 15/11 alle 00:32, vale per questa carta. Il numero 245 è rimasto alla carta dell'AD nata alle 06:23: le due carte erano nate su due rami diversi con lo stesso numero, e unendo i rami il numero sarebbe valso due carte.
-
-**Stato:** ✅ FATTO 2026-11-15 00:32. Hai scritto «245 sì»: l'eccezione è firmata. La riparazione rientra con le voci gravi.
-
-**In parole semplici.** Il pulsante di emergenza del fattorino promette «stiamo chiamando il 112», poi apre solo il tastierino. La riparazione è pronta e provata. È stata tolta solo perché una prova comune a tutti controlla ancora la frase sbagliata.
-
-**Cosa cambia per te.** Esempio: un fattorino in difficoltà oggi legge che il 112 è chiamato, e non è vero. Con l'eccezione, il testo dice la verità, e una delle 20 voci gravi dell'onda 2 si può chiudere.
-
-**Cosa devi fare tu.** Scrivi alla regista «sì all'eccezione del pulsante di emergenza».
-
-**Cosa non ho verificato.** La riparazione non l'ho riprovata io oggi: si riprova nel controllo dopo la riunione dei rami.
-
-Cosa cambia: la prova comune si aggiorna alla frase giusta e la riparazione rientra.
-Se va bene: la voce entra nel giro allargato o nel controllo, e si chiude se regge.
-
----
-
-### 🟡 #252 — Scegli quanto fare del giro allargato dell'onda 2, perché intero sfora il tetto · ⏳ accodata 2026-11-14 17:16
-
-**Numero cambiato il 15/11:** fino a stamattina era la #244. La tua risposta «244 a», del 15/11 alle 00:32, vale per questa carta. Il perché del cambio è scritto nella carta 253.
-
-**Stato:** ✅ FATTO 2026-11-15 00:58. Hai scelto la «a». Il preventivo è la carta 248.
-
-**In parole semplici.** Il giro allargato riprende 84 voci rimaste a metà o ferme per il file di un'altra sessione. Al ritmo vero dell'onda 2, circa 5,66 $ a voce, costerebbe circa 475 $. Prima di arrivare al tetto di 1.650 $ ne restano circa 185.
-
-**Cosa cambia per te.** Fra le 84 ci sono 6 voci gravi, fra cui il bonifico del lunedì e il pulsante di emergenza del fattorino. Esempio: fare solo quelle 6 costa una frazione del totale e tocca i difetti che pesano di più.
-
-**Cosa devi fare tu.** Scrivi alla regista una lettera. «a»: solo le 6 gravi, con un preventivo vero prima di partire (la regista consiglia questa). «b»: tutte le 84, alzando il tetto. «c»: niente adesso, tutto all'onda 3.
-
-**Cosa non ho verificato.** I 475 $ sono una stima sul costo medio per voce dell'onda 2, non un preventivo voce per voce. Il resoconto intero dell'onda 2 sta in `consegne/riparazioni/2026-11-12-sito-tutto/RESOCONTO-ONDA-2.md`.
-
-Cosa cambia: con la «a» le gravi possono chiudersi in questa onda; con la «c» aspettano l'onda 3.
-Se va bene: la regista prepara il preventivo delle 6 gravi e te lo porta prima di aprire le sessioni.
-
----
-
 ### 🟡 #250 — Rivedi con l'AD le decisioni ancora aperte dell'onda 2 del sito · ⏳ accodata 2026-11-15 07:10
 
 **In parole semplici.** La regista che ha guidato l'onda 2 del sito ha lasciato un resoconto con 18 decisioni per te. Alcune le hai già prese. Le altre aspettano ancora.
@@ -692,55 +598,6 @@ Se va bene: l'AD aggiorna la lista e accoda solo quello che serve davvero, prima
 
 Cosa cambia: con il via, le 6 voci gravi possono chiudersi in questa onda; senza, vanno all'onda 3.
 Se va bene: la regista divide le voci, apre le quattro sessioni e le sorveglia ogni 30 minuti.
-
----
-
-### 🟡 #247 — Fai finire il controllo dei 90 file di codice che nessuno ha guardato · ⏳ accodata 2026-11-14 17:16
-
-**Stato:** ✅ FATTO 2026-11-15 01:34. Il controllore ha guardato i 90 file e le modifiche nuove: nessuna voce rossa, nessun file rimasto senza controllo, 12,78 $.
-
-**In parole semplici.** Il controllore finale dell'onda 2 si è fermato al suo tetto. Ha guardato 80 file di codice su 170: gli altri 90 non li ha visti nessuno.
-
-**Cosa cambia per te.** Fra i 90 ci sono proprio i file del pulsante di emergenza e della pagina «non trovata», due voci aperte. Un errore lì entrerebbe nel sito senza che nessuno l'abbia visto.
-
-**Cosa devi fare tu.** Scrivi alla regista «sì, controlla i 90 file» (tetto 20 $), oppure «dopo»: li guarda il controllore di fine campagna.
-
-**Cosa non ho verificato.** I 20 $ sono una stima sul costo del primo controllore.
-
-Cosa cambia: con il sì, ogni file dell'onda 2 avrà avuto almeno un controllo prima dell'unione.
-Se va bene: una sessione nuova parte col tuo clic su «Create Session».
-
----
-
-### 🔴 #246 — Rispondi su cosa fare quando un reso respinto arriva dopo il bonifico del lunedì · ⏳ accodata 2026-11-14 17:16
-
-**Stato:** ✅ FATTO 2026-11-15 00:32. Hai scelto la «a»: l'ordine fermo si segna come già pagato.
-
-**In parole semplici.** Il lunedì il negozio riceve un bonifico. Se su un ordine si apre un reso dopo il bonifico, e poi il reso viene respinto, quell'ordine chiede di essere pagato una seconda volta.
-
-**Cosa cambia per te.** Esempio: versi 36 €, su un ordine si apre un reso, segni 18 €. Il reso viene respinto: il lunedì dopo, quell'ordine chiede di nuovo 18 €. Sono soldi pagati due volte.
-
-**Cosa devi fare tu.** Rispondi con «a» se l'ordine fermo va segnato come già pagato, e non si paga due volte (la regista consiglia questa). Oppure «b»: si lascia com'è e la voce resta a metà.
-
-**Cosa non ho verificato.** Se sia già successo davvero: il database vero non lo guardo.
-
-Cosa cambia: con la «a» il bonifico del lunedì non paga mai due volte lo stesso ordine.
-Se va bene: la riparazione entra nel giro allargato delle voci gravi.
-
----
-
-### 🔴 #245 — Unisci la richiesta della macchina col piano per chiudere più difetti · ⏳ accodata 2026-11-15 06:23
-
-**In parole semplici.** La richiesta contiene il piano delle onde, le 5 lezioni e le regole nuove che hai firmato stamattina. Tocca solo testi, dati e due date di scadenza: nessun programma nuovo.
-
-**Cosa cambia per te.** Esempio: dopo l'unione, ogni sessione nuova che parte dal ramo principale trova già le regole nuove. Il tetto di 6 agenti per riparatore e ultracode solo sui difetti gravi valgono anche per lei.
-
-**Cosa devi fare tu.** Quando i controlli automatici sono verdi, unisci la richiesta ad-mycity#958 con «Create a merge commit». Non tocca il Pannello, quindi non pubblica niente.
-
-**Cosa non ho verificato.** La richiesta della macchina #956 tocca le stesse due righe sulla scadenza del glossario dei numeri. Se entra prima quella, va tenuta la sua versione.
-
-Cosa cambia: le regole firmate stamattina diventano quelle di tutte le sessioni, non solo di questa.
-Se va bene: la regista della fase 1 e l'officina lavorano già con queste regole, senza leggerle da un ramo a parte.
 
 ---
 
@@ -820,96 +677,6 @@ Cosa cambia: le quattro librerie del sito passano alle versioni senza le falle n
 Se va bene: il senior tech apre la richiesta di unione sul sito con le prove verdi, e tu la unisci.
 
 Per chi esegue: next almeno 15.5.28, @sentry/nextjs almeno 10.75.2, dompurify almeno 3.4.17, sharp almeno 0.35.5. Il perché sta nel referto `consegne/audit/2026-11-13-giudizio-codice-sito.md`, alla voce «Avvisi delle librerie».
-
----
-
-### 🟡 #239 — Scegli come trattare le prove comuni toccate nella prima onda · ⏳ accodata 2026-11-13 01:10
-
-**In parole semplici.** Una regola del risolutore dice che una prova usata da più riparatori la cambia solo la regista. Nella prima onda 9 riparatori su 12 l'hanno toccata lo stesso: 57 prove comuni. Per questo il programma che chiude i difetti oggi dà 63 errori sulla campagna.
-
-**Cosa cambia per te.** Esempio: finché non scegli, i 115 difetti riparati della prima onda non si possono segnare come chiusi nel registro.
-
-**Cosa devi fare tu.** Rispondi con una lettera. «a»: la regola resta stretta, e per la sola prima onda firmi un'eccezione, perché quelle modifiche le hanno già guardate i collaudatori. «b»: la regola si allenta, se il numero di controlli dentro la prova non cala. «c»: diventa solo un avviso. Io consiglio «a»: niente codice nuovo, e dalla seconda onda vale la regola stretta.
-
-**Cosa non ho verificato.** Non ho riletto io le 57 prove: il numero viene dalla regista.
-
-Cosa cambia: i difetti chiusi della prima onda entrano nel registro, e la regola per le onde dopo resta decisa.
-Se va bene: la regista lancia la chiusura dei difetti della prima onda dopo che hai unito le due richieste.
-
-**Stato:** ✅ DECISO 2026-11-13 03:27. Hai scelto «a» dopo la spiegazione: la regola resta severa, e per la sola prima onda vale un'eccezione firmata. La mette in pratica la regista nuova, prima di chiudere i difetti della prima onda. Il programma oggi non ha un interruttore per onda su questa regola. La strada più corta è un'impostazione nel piano, come quella che c'è già per la verifica legata al commit: poche righe, con la loro prova. Messa in pratica il 13/11 alle 05:40 dalla regista dell'onda 2. Con «Allarga la a» copre anche i 6 errori che non erano prove comuni. La chiusura a vuoto della prima onda adesso è verde: 115 difetti si chiudono.
-
----
-
-### 🔴 #238 — Riprova le tre migrazioni del sito rimaste, ma non la 350 · ⏳ accodata 2026-11-12 23:55
-
-**In parole semplici.** Le migrazioni cambiano il database vero del sito. Delle 15 nate nella prima onda del risolutore, 12 sono già applicate col tuo ok. Ne restano tre: la 361, la 363 e la 364. La conferma del database è scaduta due volte prima della tua risposta.
-
-**Cosa cambia per te.** Esempio: la 361 crea la tabella dei codici sconto usati, che oggi non esiste. Senza, il sito usa ancora la strada vecchia.
-
-**Cosa devi fare tu.** Scrivi «riprova» qui all'AD. Le tre migrazioni le riprova la regista nuova dell'onda 2, perché quella di prima si è fermata. Quando nella sua chat compare la conferma del database, ti dico io dove cliccare. La 350, quella del bonifico del lunedì, non va applicata: in un caso fa pagare due volte lo stesso ordine.
-
-**Cosa non ho verificato.** Le tre migrazioni contengono comandi che cancellano: la conferma del database lo dice, e va letta.
-
-Cosa cambia: sul database vero arrivano le ultime tre migrazioni della prima onda; la 350 resta fuori finché non è riparata.
-Se va bene: la regista controlla le tabelle sul database e scrive l'esito nella richiesta del sito.
-
-**Stato:** ✅ FATTO 2026-11-13 03:17. Su tuo «riprova 361, 363 e 364» delle 03:15, le ha applicate l'AD, una alla volta. Il controllo sul database dice che tutto è al suo posto: la tabella dei codici usati, la colonna dell'obbligo degli allergeni (vera solo su «alimentari»), la guardia sulle categorie, il tipo «domanda» nelle segnalazioni e le tre regole sulle domande. La 350 resta fuori.
-
----
-
-### 🔴 #237 — Di' alla regista se parte la seconda onda del risolutore · ⏳ accodata 2026-11-12 23:55
-
-**In parole semplici.** La prima onda ha lavorato 300 difetti del sito e ne ha chiusi davvero 115, per circa 610 $ di consumo. La seconda onda parte solo col tuo «via la seconda». Ora i riparatori lavorano a lotti piccoli, e la stima scende a circa 435 $ per onda.
-
-**Cosa cambia per te.** Esempio: dentro ci sono anche i 25 difetti di R05, il riparatore che non è mai partito.
-
-**Cosa devi fare tu.** Il via lo dai tu, in una sessione nuova che non c'entra con le chat dell'AD (tua scelta del 13/11 alle 03:36). I passi sono tre. Primo, fatto: hai unito la richiesta del sito mycity#288 alle 04:33, con «Create a merge commit». La migrazione del bonifico l'AD l'aveva tolta prima (tua scelta «a»). Secondo: apri una sessione nuova sul deposito ad-mycity, ramo `main`, e accendi ultracode dall'app. Terzo: incolla il testo che trovi in `consegne/riparazioni/2026-11-12-sito-tutto/AVVIO-ONDA-2.md`.
-
-**Cosa non ho verificato.** Il risparmio dei lotti piccoli è una stima: lo misuriamo alla fine della seconda onda.
-
-Cosa cambia: si lavora il prossimo blocco di difetti del sito, a lotti piccoli e con un controllore alla fine.
-Se va bene: alla fine della seconda onda la regista ti porta i numeri veri e il costo misurato.
-
-**Stato:** ✅ FATTO 2026-11-13 05:15. Hai dato il via nella sessione «Ondata 2», con «parti con l'ondata 2». La regista ha diviso l'onda: 12 riparatori per 259 difetti. Alle 05:49 hai passato la sessione in modalità Auto, e i riparatori partono da lì.
-
----
-
-### 🟡 #236 — Scegli se togliere alla macchina il permesso di usare il database vero senza chiedere · ⏳ accodata 2026-11-12 23:55
-
-**In parole semplici.** Nel foglio dei permessi della macchina c'è una riga che lascia usare lo strumento del database vero senza chiedere. Nella prima onda un aiutante l'ha usato per leggere il database di produzione.
-
-**Cosa cambia per te.** Collaudatori e controllori lavorano nella copia della macchina. Il divieto che dovevano mettersi da soli all'inizio **non si può mettere**: lo stesso foglio dei permessi vieta di scrivere il file del divieto. Lo ha provato la radiografia della notte del 12/11, con Claude Code vero. Quindi oggi il buco della prima onda è ancora aperto. Le strade sono due (aggiornato 2026-11-13 01:00 dalla regista della riparazione):
-1. **Togliere la riga dal foglio dei permessi della macchina.** Si fa con una riga sola, e chiude il buco per tutti. Il prezzo: anche le sessioni dell'AD chiedono prima di leggere il database da lì; i numeri si leggono già prima dal canale ufficiale.
-2. **Un freno automatico.** Blocca gli strumenti del database vero, della messa online e di Stripe solo quando nella copia c'è un file segnale. Collaudatori e controllori lo mettono come primo passo, e la regista controlla che il blocco scatti. Le sessioni dell'AD restano come sono. Il prezzo: è un pezzo nuovo da costruire e collaudare.
-La regista consiglia la 1. Finché non scegli vale un controllo dopo. A ogni giro la regista guarda se quelle sessioni hanno chiamato quegli strumenti, e alla prima chiamata le ferma. Vede la chiamata quando è già partita.
-
-> **Aggiornamento dell'AD, 13/11 alle 03:18.** Hai risposto «ok 236» alle 03:15. La riga però non la posso togliere io: la macchina non può scrivere il proprio foglio dei permessi, e il blocco è scattato due volte. Resta un passo a mano su GitHub, di un minuto. Apri `.claude/settings.json` sul ramo `main` e premi la matita. Cancella la riga `"mcp__Supabase__execute_sql",` (riga 62) e salva con «Commit changes».
-
-**Cosa devi fare tu.** Rispondi «ok 236» per la strada 1, «freno 236» per la strada 2, oppure «no 236» per lasciare solo il controllo dopo.
-
-**Cosa non ho verificato.** Non ho contato quante volte le sessioni dell'AD usano quello strumento per leggere i numeri.
-
-Cosa cambia: collaudatori e controllori non possono più leggere il database vero senza chiedere. Con la strada 1 il divieto vale per tutte le sessioni della macchina, con la 2 solo per chi ha messo il segnale.
-Se va bene: il buco della prima onda è chiuso prima della seconda, e il controllo dopo non serve più.
-
-**Stato:** ✅ FATTO 2026-11-13 03:24. Hai tolto tu la riga dal foglio dei permessi, direttamente su `main` (commit 3a5778e). L'AD ha controllato: su `main` lo strumento del database vero non è più fra quelli che si usano senza chiedere.
-
----
-
-### 🟡 #235 — Unisci le due richieste del risolutore quando ti va · ⏳ accodata 2026-11-12 23:55
-
-**In parole semplici.** Il lavoro di oggi sta in due richieste di unione. Quella della macchina porta il risolutore migliorato e la radiografia in sessioni. Quella del sito porta le riparazioni della prima onda.
-
-**Cosa cambia per te.** Esempio: unita la richiesta del sito, l'allarme d'emergenza dei fattorini arriva agli amministratori una sola volta.
-
-**Cosa devi fare tu.** Unisci le due richieste quando vuoi. La pubblicazione del sito resta un passo a parte.
-
-> **Aggiornamento dell'AD, 13/11 alle 02:58.** Quella della macchina, ad-mycity#944, l'hai unita tu alle 02:55, con i due controlli verdi. Resta solo quella del sito. Quella del sito, mycity#288, resta in bozza: la skill `riparazione` la fa uscire di bozza solo dopo il controllore finale della campagna. Inoltre il controllore dell'onda 1 ha trovato 14 voci rosse, e mancano tre migrazioni.
-
-**Cosa non ho verificato.** La richiesta del sito resta in bozza fino al controllore finale della campagna.
-
-Cosa cambia: le regole nuove del risolutore e le riparazioni della prima onda entrano nei rami principali.
-Se va bene: chi ripara dopo lavora sul codice già unito, senza ricucire niente a mano.
 
 ---
 
@@ -2395,6 +2162,35 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Se va bene:** «ok prova grande».
 ---
 
+## Scegli se rimettere al lavoro gli esperti una volta alla settimana, con una sessione nel cloud (aggiunta 2026-12-04 13:15)
+- **Reparto:** l'AD, con @builder-automazioni.
+- **Colore:** 🟡. Consuma ogni settimana una parte del piano Max. Gli esperti preparano bozze, e niente esce senza la tua firma.
+- **Il perché:** il giro che metteva al lavoro 6 esperti ogni giorno ha fatto 26 briefing a luglio e 1 a novembre. Il server è spento per tua scelta dal 24/11. Gli esperti di marketing sono fermi da 102 giorni.
+- **Contenuto:** un'attività programmata nel cloud, ogni lunedì mattina, lancia `cervello/turno-senior.mjs` e mette al lavoro i 6 di turno coi loro mansionari. Il lavoro giallo e rosso finisce in coda come sempre. Prima si toglie dalla rotazione chi oggi non può fare niente, per esempio retail-media con un negozio solo. Preventivo: 6 agenti, 0,5-0,9 milioni di token a settimana. Referto: `consegne/audit/2026-12-04-senior-marketing-codice.md`.
+- **Cosa cambia:** ogni lunedì 6 esperti lavorano e ti lasciano bozze pronte da firmare. In circa 4 mesi passano tutti e 128.
+- **Se va bene:** rispondi «sì al turno del lunedì», oppure un altro giorno, oppure «3 esperti invece di 6». Creo l'attività e il primo lunedì guardo cosa consegnano.
+
+## Scegli se il lavoro che esce verso il mondo lo fa sempre l'esperto del mestiere (aggiunta 2026-12-04 13:15)
+- **Reparto:** l'AD.
+- **Colore:** 🟡. È una regola nuova per me, e vale solo se la firmi.
+- **Il perché:** quando qualcuno chiama un esperto, la scelta è giusta 48 volte su 48. Ma le istruzioni generali di Claude dicono di fare da sé le cose piccole. Così un post o una email corta li scrive l'AD, senza le regole del mestiere.
+- **Contenuto:** una riga in `cervello/MANUALE-AD.md`: «post, email, grafiche, testi per i clienti e codice che va sul sito li fa l'esperto del mestiere, anche se piccoli; risposte, letture ed elenchi li fa l'AD». All'inizio è una regola solo scritta: nessun programma la controlla.
+- **Cosa cambia:** ogni cosa che esce porta le regole dell'esperto, cioè colori, consensi e nessun numero inventato. Costa di più: ogni chiamata legge il mansionario e il quaderno dell'esperto, da 35 a 100 mila token.
+- **Se va bene:** rispondi «sì alla regola» e la scrivo nel manuale con una richiesta di unione.
+
+## Scegli i volantini e il borsone da stampare, poi portali in copisteria (aggiunta 2026-12-04 01:10)
+- **Reparto:** @designer, con @marketing, @direttore-creativo e @qa-designer.
+- **Colore:** 🔴. Si spendono soldi veri per la stampa, e il materiale va in giro per la città.
+- **Contenuto:** i file sono in `creativi/stampa-2026-12/pdf-per-tipografia/` e le anteprime in `creativi/stampa-2026-12/anteprime/`. Il riepilogo è in `consegne/marketing/2026-12-03-volantini-borsone/04-consegna.md`.
+  - Volantino da banco A6, 300 copie. Bacheca A4 con 5 strisce da strappare, 40 fogli. Passanti A6, 500 copie. Sono le tirature proposte da @marketing: i prezzi li dà la copisteria.
+  - Si stampa la serie «oggi», senza consegna né contanti, finché il sito non prende ordini. La serie «a sito aperto» si stampa all’apertura.
+  - Borsone: consigliata la versione a un colore, terracotta su tela naturale. Prima servono le misure vere dal fornitore, soprattutto dove cade la piega del lato.
+  - Prima della tiratura: stampa una prova al 100% e leggi i QR con due telefoni a 20, 30 e 50 cm.
+- **Cosa cambia:** a Piacenza girano i primi materiali di MyCity, con un QR diverso per ogni pezzo. Così sapremo quale porta più visite al sito.
+- **Se va bene:** dopo 14 giorni guardo quante visite ha portato ogni pezzo, ogni 100 copie distribuite. Poi ti dico cosa ristampare e cosa togliere.
+
+---
+
 ## Scegli cosa fare del controllo sui fogli della visita, bocciato tre volte (aggiunta 2026-12-03 23:25)
 - **Reparto:** @vendite, con l'AD.
 - **Colore:** 🟡. Non tocca soldi, negozi o clienti.
@@ -2484,5 +2280,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 136.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 152.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.

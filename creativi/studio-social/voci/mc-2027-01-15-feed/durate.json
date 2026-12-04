@@ -1,0 +1,19 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
+ "durate": [
+  2.717,
+  3.736,
+  2.9,
+  3.344,
+  3.318,
+  2.795
+ ],
+ "testi": [
+  "Un ordine su MyCity, passo per passo.",
+  "Uno: il cliente può ordinare dal telefono, anche a negozio chiuso.",
+  "Due: ti arriva una email, e la vedi anche sul telefono.",
+  "Tre: accetti l'ordine dal sito, e prepari quello che ha chiesto.",
+  "Quattro: consegniamo noi, nella fascia che il cliente ha scelto.",
+  "Scrivi ENTRO in privato. Passiamo noi in negozio."
+ ]
+}

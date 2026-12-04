@@ -1,0 +1,21 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · im_nicola",
+ "durate": [
+  1.933,
+  3.553,
+  4.754,
+  4.336,
+  5.146,
+  3.814,
+  1.933
+ ],
+ "testi": [
+  "Gennaio è più calmo? Usalo.",
+  "Entra meno gente. Ma sul telefono ti cercano lo stesso.",
+  "E cosa trovano? Gli orari giusti? Foto recenti? Le risposte alle recensioni?",
+  "Da lunedì 4, ogni mattina nelle storie, un compito da cinque minuti.",
+  "Quattro settimane: la scheda Google, le foto, le recensioni, il profilo e il sito.",
+  "Vuoi sapere da dove partire? Scrivici DIAGNOSI in privato.",
+  "Calmo, sì. Ma non sul telefono."
+ ]
+}

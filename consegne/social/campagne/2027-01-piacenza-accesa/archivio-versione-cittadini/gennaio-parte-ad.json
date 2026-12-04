@@ -1,0 +1,1722 @@
+[
+ {
+  "id": "mc-2027-01-04-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-04",
+  "ora": "18:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "formato_virale": "Il conto alla rovescia dell'addio alle luci, con una domanda lasciata aperta fino a giovedì",
+  "perche_virale": "La nostalgia della fine delle feste, il giorno in cui tutti la sentono, e una domanda che chiede una parola sola: apre la serie del 7 gennaio.",
+  "loop": "Si chiude sulla stessa via con le luci della prima scena: «giovedì te lo chiediamo» rimanda al reel del 7.",
+  "commento": "Secondo te cosa resta acceso anche a gennaio?",
+  "pilastro": "Stagione e comunità",
+  "obiettivo": "commenti",
+  "titolo": "Le luci di Natale: guardale bene, mercoledì si spengono",
+  "gancio": "Guardale bene.",
+  "scene": [
+   {
+    "durata": 3,
+    "voce": "Guardale bene. Mercoledì si spengono.",
+    "testo": "Guardale bene.",
+    "sotto": null,
+    "foto": "mc0104v-a",
+    "stile": "gancio"
+   },
+   {
+    "durata": 3,
+    "voce": "Ancora tre sere, poi le luci tornano in cantina.",
+    "testo": "Ancora tre sere.",
+    "sotto": null,
+    "foto": "mc0104v-b",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Poi la via torna com'era. Un po' più buia.",
+    "testo": "Poi la via torna più buia.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase",
+    "via": {
+     "accese": 0,
+     "spegni": true
+    }
+   },
+   {
+    "durata": 3.5,
+    "voce": "Ma qualcosa, in ogni via, resta acceso anche a gennaio.",
+    "testo": "Ma qualcosa resta acceso.",
+    "sotto": null,
+    "foto": "mc0104v-c",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Indovina cosa. Scrivilo qui sotto.",
+    "testo": "Indovina cosa.",
+    "sotto": null,
+    "foto": "mc0104v-d",
+    "stile": "domanda"
+   },
+   {
+    "durata": 3,
+    "voce": "Giovedì ti chiediamo una cosa sola.",
+    "testo": "Giovedì te lo chiediamo.",
+    "sotto": "Fai il tuo turno.",
+    "foto": "mc0104v-a",
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc0104v-a",
+    "formato": "9:16",
+    "prompt": "Strings of warm Christmas lights hanging across a narrow arcaded street at dusk, light fog, old brick facades with green shutters, wet cobblestones reflecting the bulbs, 35mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0104v-b",
+    "formato": "9:16",
+    "prompt": "Close-up of a single warm Christmas light bulb on a string against a dark winter sky, soft bokeh of other bulbs behind, 85mm f/1.4, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0104v-c",
+    "formato": "9:16",
+    "prompt": "A single warm-lit small shop window glowing in the fog under a brick arcade at night, seen from across the empty street, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0104v-d",
+    "formato": "9:16",
+    "prompt": "Warm light spilling from a small shop doorway onto wet cobblestones at night under a brick arcade, fog, seen from the street, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mc0104v-a",
+    "prompt": "Slow dolly forward under strings of Christmas lights across an arcaded street at dusk, light fog drifting, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0104v-b",
+    "prompt": "A Christmas light bulb gently swinging in the wind, bokeh behind, very slow, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0104v-c",
+    "prompt": "Fog slowly drifting past a lit shop window under an arcade at night, static camera, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0104v-d",
+    "prompt": "Fog drifting through the warm light of a shop doorway at night, static camera, 5 seconds, photorealistic, no text, no faces"
+   }
+  ],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "Mercoledì 6 gennaio a Piacenza finisce il Natale in città e le luci si spengono. Restano tre sere per guardarle bene.\n\nMa qualcosa, in ogni via, resta acceso anche a gennaio. Secondo te cosa? Scrivilo nei commenti.\n\nGiovedì ti chiediamo una cosa sola.",
+  "testo_tiktok": "Piacenza, mercoledì si spengono le luci di Natale. Cosa resta acceso nella tua via? Scrivilo. #piacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Secondo te cosa resta acceso anche a gennaio?",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "data dello spegnimento delle luci: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
+   "voce narrante creata con l'AI: etichetta AI accesa"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-07-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-07",
+  "ora": "18:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "formato_virale": "Il manifesto: la via che si spegne e si riaccende, e la domanda a cui si risponde con un nome",
+  "perche_virale": "Chiede una cosa sola e facile: un nome. Fa sentire chi commenta dalla parte della sua città, e chi viene nominato lo riceve dal suo cliente: è il messaggio che il titolare ripubblica.",
+  "loop": "La settima scena è la stessa via della prima, senza le luci di Natale ma con le vetrine accese a dicembre. Poi la firma, e si ricomincia dalle luci che si spengono.",
+  "commento": "Scrivi il nome della bottega che tiene accesa la tua via.",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "Stanotte hanno spento le luci di Natale. Le botteghe no.",
+  "gancio": "Stanotte hanno spento le luci di Natale.",
+  "scene": [
+   {
+    "durata": 3,
+    "voce": "Stanotte hanno spento le luci di Natale.",
+    "testo": "Stanotte hanno spento le luci di Natale.",
+    "sotto": null,
+    "foto": null,
+    "stile": "gancio",
+    "via": {
+     "accese": 0,
+     "spegni": true
+    }
+   },
+   {
+    "durata": 2.5,
+    "voce": "Il centro sembra più buio. Più vuoto.",
+    "testo": "Il centro sembra più buio.",
+    "sotto": null,
+    "foto": "mc0107v-a",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Ma alle sei e mezza del mattino, in fondo alla via, si accende una luce.",
+    "testo": "Ma alle sei e mezza del mattino si accende una luce.",
+    "sotto": null,
+    "foto": "mc0107v-d",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Poi un'altra. E un'altra ancora.",
+    "testo": "Poi un'altra.",
+    "sotto": null,
+    "foto": "mc0107v-e",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Sono le botteghe. Tengono accesa la via anche a gennaio.",
+    "testo": "Sono le botteghe.",
+    "sotto": null,
+    "foto": "mc0107v-b",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Qual è quella che tiene accesa la tua via? Scrivila qui sotto.",
+    "testo": "Qual è quella che tiene accesa la tua via?",
+    "sotto": null,
+    "foto": "mc0107v-c",
+    "stile": "domanda"
+   },
+   {
+    "durata": 4,
+    "voce": "Queste hanno detto sì a dicembre. E ogni settimana ne scegliamo fino a tre.",
+    "testo": "Queste hanno detto sì a dicembre.",
+    "sotto": "Ogni settimana ne scegliamo fino a tre.",
+    "foto": null,
+    "stile": "frase",
+    "via": {
+     "accese": 1,
+     "da": 1
+    }
+   },
+   {
+    "durata": 3.5,
+    "voce": "Le luci di Natale si spengono. Le botteghe restano accese.",
+    "testo": "Le luci di Natale si spengono. Le botteghe no.",
+    "sotto": "Fai il tuo turno.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc0107v-a",
+    "formato": "9:16",
+    "prompt": "An empty arcaded street in an old Emilian town at night just after the holidays, bare hooks where Christmas lights used to hang, light fog, wet cobblestones, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0107v-b",
+    "formato": "9:16",
+    "prompt": "Hands raising a metal roller shutter of a small shop at dawn, warm light spilling out from inside, breath visible in the cold air, seen from behind, 35mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0107v-c",
+    "formato": "9:16",
+    "prompt": "A person in a winter coat seen from behind looking into a warm-lit small shop window under a brick arcade at night, fog, 50mm f/1.8, no identifiable faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0107v-d",
+    "formato": "9:16",
+    "prompt": "A single small shop window lighting up at dawn at the far end of an empty brick arcade, blue hour, light fog, the rest of the street still dark, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0107v-e",
+    "formato": "9:16",
+    "prompt": "Two or three small shop windows lit along a brick arcade at dawn, light fog, the other windows still dark, wet cobblestones, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mc0107v-a",
+    "prompt": "Slow pan along an empty arcaded street at night, fog drifting, wet cobblestones, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0107v-b",
+    "prompt": "Hands slowly raising a roller shutter at dawn, warm light growing from inside, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0107v-c",
+    "prompt": "Static shot from behind of a person looking into a lit shop window, fog moving slowly, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0107v-d",
+    "prompt": "A shop window at the end of a dark arcade slowly lighting up at dawn, static camera, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0107v-e",
+    "prompt": "Shop windows along an arcade lighting up one after the other at dawn, static camera, 5 seconds, photorealistic, no text, no faces"
+   }
+  ],
+  "musica": {
+   "umore": "caldo",
+   "bpm": 78
+  },
+  "didascalia": "Stanotte a Piacenza hanno spento le luci di Natale.\nMa in ogni via c'è una bottega che alza la saracinesca anche a gennaio. Anche con la nebbia, anche quando entra poca gente.\n\nQual è quella che tiene accesa la tua? Scrivi il suo nome qui sotto.\nLe vetrine che hanno detto sì a dicembre restano accese nella nostra via. Ogni settimana ne scegliamo fino a tre: se il titolare dice sì, gli regaliamo un video fatto per lui, lo pubblichiamo insieme e la sua vetrina si accende.\n\nNon è un concorso e non si vince niente: è un grazie.\nLe luci di Natale si spengono. Le botteghe restano accese.",
+  "testo_tiktok": "A Piacenza hanno spento le luci di Natale. Qual è la bottega che tiene accesa la tua via? Scrivila nei commenti. #piacenza #botteghepiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Scrivi il nome della bottega che tiene accesa la tua via.",
+  "link": null,
+  "primo_commento": "Una bottega per commento, così le leggiamo tutte. Se sei tu il titolare, scrivici ENTRO in privato.",
+  "etichetta_ai": true,
+  "da_confermare": [
+   "data dello spegnimento delle luci: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
+   "il tetto «fino a tre a settimana» va bene a Nicola, che contatta i titolari",
+   "la scena 7 mostra le vetrine accese a dicembre: la fase di dicembre parte il 7/12/2026 (calendario-campagna-dicembre-2026.json)",
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-08-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-08",
+  "ora": "18:30",
+  "formato": "carosello",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "salvataggi",
+  "titolo": "Per chi arriva adesso: come si accende una bottega, in sette slide",
+  "gancio": "Come si accende una bottega",
+  "slide": [
+   {
+    "titolo": "Come si accende una bottega",
+    "testo": "Le regole, in sette slide. Salvale e mandale a chi ha una bottega del cuore.",
+    "foto": "mc0108-a"
+   },
+   {
+    "titolo": "Primo: scrivi il suo nome",
+    "testo": "Nei commenti dei nostri post, oppure rispondendo alla domanda nelle storie. Anche la via, se vuoi.",
+    "foto": null,
+    "via": {
+     "accese": 0
+    }
+   },
+   {
+    "titolo": "Secondo: leggiamo tutto",
+    "testo": "Ogni settimana scegliamo fino a tre botteghe fra quelle che ci avete scritto.",
+    "foto": null,
+    "via": {
+     "accese": 1,
+     "esempio": true
+    }
+   },
+   {
+    "titolo": "Terzo: lo diciamo al titolare",
+    "testo": "Gli raccontiamo che i suoi clienti l'hanno nominato. Se dice sì, si va avanti. Se dice no, niente.",
+    "foto": "mc0108-b"
+   },
+   {
+    "titolo": "Quarto: gli regaliamo un video",
+    "testo": "Un reel fatto per la sua bottega, con le sue foto, pubblicato insieme sul suo profilo e sul nostro.",
+    "foto": "mc0108-c"
+   },
+   {
+    "titolo": "Quinto: la sua vetrina si accende",
+    "testo": "Nella nostra via disegnata. Ogni mercoledì vedi quante botteghe si sono accese.",
+    "foto": null,
+    "via": {
+     "accese": 3,
+     "esempio": true
+    }
+   },
+   {
+    "titolo": "Non è un concorso",
+    "testo": "Non si vince niente e non si compra niente. È un grazie a chi tiene accesa la città. Fai il tuo turno.",
+    "foto": null
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc0108-a",
+    "formato": "4:5",
+    "prompt": "A warm-lit small shop window under a brick arcade at night in winter, fog, a hand-written chalkboard blurred and unreadable, 35mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0108-b",
+    "formato": "4:5",
+    "prompt": "Two people talking across a small shop counter, seen from behind one of them, warm light, shelves out of focus, 50mm f/1.8, no identifiable faces, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0108-c",
+    "formato": "4:5",
+    "prompt": "Hands holding a smartphone vertically inside a cozy small shop, the screen glowing but unreadable, shelves blurred behind, 50mm, no faces, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "Per chi arriva adesso: come si accende una bottega, in sette passi. Salva il post.\n\nScrivi il nome della bottega che tiene accesa la tua via. Ogni settimana ne scegliamo fino a tre, lo diciamo al titolare e, se dice sì, gli regaliamo un video fatto per lui.\n\nNon è un concorso: non si vince niente. È il nostro modo di dire grazie a chi tiene viva Piacenza anche a gennaio.",
+  "testo_tiktok": "Come funziona «Piacenza resta accesa»: scrivi la tua bottega nei commenti, ogni settimana ne accendiamo fino a tre. #piacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Salva il post e scrivi la tua bottega nei commenti",
+  "link": null,
+  "primo_commento": "Le regole complete sono qui sopra. Domande? Scrivile qui.",
+  "etichetta_ai": true,
+  "da_confermare": [
+   "legale: che il regalo del video a una bottega scelta fra le segnalate resti fuori dalle regole dei concorsi a premio (chi nomina non riceve niente)"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-10-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-10",
+  "ora": "11:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "formato_virale": "Il gioco dei commenti: una parola tua, una risposta degli altri",
+  "perche_virale": "Si risponde con una parola sola e poi si risponde agli altri: i commenti fanno i commenti, e ogni risposta è un nome di bottega.",
+  "loop": "L'ultima scena torna sulla stessa via della prima, con la stessa domanda: il gioco ricomincia nei commenti.",
+  "commento": "Scrivi la via dove passi ogni mattina.",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "Il gioco della via: tu scrivi la via, gli altri rispondono con la bottega",
+  "gancio": "Dimmi la via dove passi ogni mattina.",
+  "scene": [
+   {
+    "durata": 3,
+    "voce": "Dimmi la via dove passi ogni mattina.",
+    "testo": "Dimmi la via dove passi ogni mattina.",
+    "sotto": null,
+    "foto": "mc0110v-a",
+    "stile": "gancio"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Gli altri ti dicono che bottega ci trovi.",
+    "testo": "Gli altri ti dicono che bottega ci trovi.",
+    "sotto": null,
+    "foto": "mc0110v-b",
+    "stile": "frase"
+   },
+   {
+    "durata": 2,
+    "voce": "Il gioco è semplice.",
+    "testo": "Il gioco è semplice.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase",
+    "via": {
+     "accese": 1,
+     "da": 1
+    }
+   },
+   {
+    "durata": 2.5,
+    "voce": "Tu scrivi la via nei commenti.",
+    "testo": "Tu scrivi la via nei commenti.",
+    "sotto": null,
+    "foto": "mc0110v-d",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Chi ci passa ogni giorno risponde con la sua bottega.",
+    "testo": "Chi ci passa risponde con la sua bottega.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase",
+    "via": {
+     "accese": 1
+    }
+   },
+   {
+    "durata": 3.5,
+    "voce": "Il fornaio. La merceria. Il bar dove ti conoscono.",
+    "testo": "Il fornaio. La merceria. Il bar dove ti conoscono.",
+    "sotto": null,
+    "foto": "mc0110v-c",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Le leggiamo tutte, e ogni settimana ne accendiamo fino a tre.",
+    "testo": "Le leggiamo tutte.",
+    "sotto": null,
+    "foto": "mc0110v-e",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Allora: che via fai ogni mattina? Comincia tu.",
+    "testo": "Allora: la tua via?",
+    "sotto": null,
+    "foto": "mc0110v-a",
+    "stile": "domanda"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc0110v-a",
+    "formato": "9:16",
+    "prompt": "Morning view along a long brick arcade in an old Emilian town, soft winter fog, warm shop lights on the ground floor, a cyclist far away seen from behind, 35mm f/2, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0110v-b",
+    "formato": "9:16",
+    "prompt": "A corner of two old narrow streets with brick arcades and green shutters in pale winter morning light, no people, 28mm, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0110v-c",
+    "formato": "9:16",
+    "prompt": "Close-up of a small café counter early in the morning, two espresso cups and a sugar bowl, warm light, blurred shelves behind, hands of a barista only, 50mm f/1.8, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0110v-d",
+    "formato": "9:16",
+    "prompt": "Hands typing on a smartphone under a brick arcade in the morning, screen glowing but unreadable, winter gloves on the other hand, 50mm f/1.8, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0110v-e",
+    "formato": "9:16",
+    "prompt": "A smartphone on a café table showing a long blurred list of comments, unreadable, espresso cup beside it, warm morning light, 50mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mc0110v-a",
+    "prompt": "Slow walk-forward shot along a brick arcade in morning fog, warm shop lights, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0110v-b",
+    "prompt": "Static shot of a street corner with fog slowly lifting, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0110v-c",
+    "prompt": "Hands placing an espresso cup on a café counter, steam rising, close-up, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0110v-d",
+    "prompt": "Thumbs typing slowly on a phone under an arcade, close-up, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0110v-e",
+    "prompt": "A phone screen slowly scrolling a blurred list next to an espresso cup, static, 5 seconds, photorealistic, no text, no faces"
+   }
+  ],
+  "musica": {
+   "umore": "energico",
+   "bpm": 104
+  },
+  "didascalia": "Facciamo un gioco. Scrivi qui sotto la via dove passi ogni mattina, solo il nome della via.\nChi ci passa anche lui risponde con la bottega che la tiene accesa: il fornaio, la merceria, il bar dove ti chiamano per nome.\n\nLe leggiamo tutte. Ogni settimana ne accendiamo fino a tre. Comincia tu.",
+  "testo_tiktok": "Gioco per chi vive a Piacenza: scrivi la via dove passi ogni mattina, gli altri rispondono con la bottega. #piacenza #botteghepiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Scrivi la via dove passi ogni mattina.",
+  "link": null,
+  "primo_commento": "Solo la via, niente numero civico. Poi rispondi a chi ha scritto la tua: che bottega ci trovi?",
+  "etichetta_ai": true,
+  "da_confermare": [
+   "nei commenti si chiede solo la via di passaggio, mai l'indirizzo di casa: se qualcuno scrive un indirizzo completo, si nasconde il commento",
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-13-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-13",
+  "ora": "18:30",
+  "formato": "post",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "La via accesa: 13 gennaio",
+  "gancio": "La via accesa: 13 gennaio",
+  "slide": [
+   {
+    "titolo": "La via accesa: 13 gennaio",
+    "testo": "La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.",
+    "foto": null,
+    "via": {
+     "accese": 1
+    }
+   }
+  ],
+  "foto_ai": [],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "La nostra via, al 13 gennaio.\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
+  "testo_tiktok": "La via di «Piacenza resta accesa» al 13 gennaio: le botteghe accese finora. Manca la tua? #piacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Scrivi la prossima bottega nei commenti",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è una bottega che ha detto sì. La prima l'abbiamo scelta noi, le altre le avete nominate voi. La prossima la scegli tu.»; con una sola: «La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.»",
+   "se non se n'è accesa nessuna, il post non esce: al suo posto una storia «La via è ancora buia: scrivi il nome della tua bottega»",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-20-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-20",
+  "ora": "18:30",
+  "formato": "post",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "La via accesa: 20 gennaio",
+  "gancio": "La via accesa: 20 gennaio",
+  "slide": [
+   {
+    "titolo": "La via accesa: 20 gennaio",
+    "testo": "La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.",
+    "foto": null,
+    "via": {
+     "accese": 1
+    }
+   }
+  ],
+  "foto_ai": [],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "La nostra via, al 20 gennaio.\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
+  "testo_tiktok": "La via di «Piacenza resta accesa» al 20 gennaio: le botteghe accese finora. Manca la tua? #piacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Scrivi la prossima bottega nei commenti",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è una bottega che ha detto sì. La prima l'abbiamo scelta noi, le altre le avete nominate voi. La prossima la scegli tu.»; con una sola: «La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.»",
+   "se non se n'è accesa nessuna, il post non esce: al suo posto una storia «La via è ancora buia: scrivi il nome della tua bottega»",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-27-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-27",
+  "ora": "18:30",
+  "formato": "post",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "La via accesa: 27 gennaio",
+  "gancio": "La via accesa: 27 gennaio",
+  "slide": [
+   {
+    "titolo": "La via accesa: 27 gennaio",
+    "testo": "La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.",
+    "foto": null,
+    "via": {
+     "accese": 1
+    }
+   }
+  ],
+  "foto_ai": [],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "La nostra via, al 27 gennaio.\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
+  "testo_tiktok": "La via di «Piacenza resta accesa» al 27 gennaio: le botteghe accese finora. Manca la tua? #piacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Scrivi la prossima bottega nei commenti",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è una bottega che ha detto sì. La prima l'abbiamo scelta noi, le altre le avete nominate voi. La prossima la scegli tu.»; con una sola: «La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.»",
+   "se non se n'è accesa nessuna, il post non esce: al suo posto una storia «La via è ancora buia: scrivi il nome della tua bottega»",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-14-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-14",
+  "ora": "18:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "formato_virale": "La perdita che non si vede finché non c'è più",
+  "perche_virale": "Fa sentire la mancanza prima che succeda: chi guarda pensa a una bottega precisa e scrive il suo nome. Parla solo ai cittadini: il messaggio ai titolari resta nel reel del 18.",
+  "loop": "«Non dopo» risponde a «te ne accorgi dopo» della prima scena: chi riguarda riparte dalla saracinesca abbassata.",
+  "commento": "Scrivi qui sotto la bottega che tiene accesa la tua via.",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "Una bottega chiude. Te ne accorgi dopo.",
+  "gancio": "Una bottega chiude. Te ne accorgi dopo.",
+  "scene": [
+   {
+    "durata": 2.5,
+    "voce": "Una bottega chiude. E te ne accorgi solo dopo.",
+    "testo": "Una bottega chiude. Te ne accorgi dopo.",
+    "sotto": null,
+    "foto": "mc0114v-a",
+    "stile": "gancio"
+   },
+   {
+    "durata": 3,
+    "voce": "Quando passi, e la vetrina è buia.",
+    "testo": "Quando passi e la vetrina è buia.",
+    "sotto": null,
+    "foto": "mc0114v-b",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Quando il pane, il filo, le chiavi, li vai a cercare altrove.",
+    "testo": "Quando la cerchi e non c'è più.",
+    "sotto": null,
+    "foto": "mc0114v-c",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Prima, ogni sera, lì c'era una luce accesa. E un nome.",
+    "testo": "Prima c'era una luce. E un nome.",
+    "sotto": null,
+    "foto": "mc0114v-d",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Quel nome lo sai tu. Scrivilo qui sotto, con la via.",
+    "testo": "Scrivi qui sotto la bottega e la via.",
+    "sotto": "Solo la via: niente numero civico.",
+    "foto": "mc0114v-e",
+    "stile": "domanda"
+   },
+   {
+    "durata": 3,
+    "voce": "Ogni settimana ne scegliamo fino a tre, e lo diciamo al titolare.",
+    "testo": "Ne scegliamo fino a tre a settimana.",
+    "sotto": null,
+    "foto": "mc0114v-f",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Scrivilo adesso. Non dopo.",
+    "testo": "Scrivilo adesso. Non dopo.",
+    "sotto": "Fai il tuo turno.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc0114v-a",
+    "formato": "9:16",
+    "prompt": "A metal roller shutter pulled down in the evening on a small shop under a brick arcade, cold blue light, empty street, 35mm, no people, no readable signs, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0114v-b",
+    "formato": "9:16",
+    "prompt": "A dark empty shop window seen from the street at dusk under a brick arcade, reflections of street lamps on the glass, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0114v-c",
+    "formato": "9:16",
+    "prompt": "A hand holding a small paper bag walking along a winter street, seen from behind at hip height, brick arcade, 50mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0114v-d",
+    "formato": "9:16",
+    "prompt": "A warm-lit small shop window at night seen from across an empty arcaded street, light fog, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0114v-e",
+    "formato": "9:16",
+    "prompt": "Close-up of the same kind of warm-lit small shop window at night, glass reflections, shelves blurred inside, 50mm f/1.8, no people, no readable text, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0114v-f",
+    "formato": "9:16",
+    "prompt": "A shop awning under a brick arcade at night with warm light spilling below it, light fog, 35mm, no people, no readable text, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mc0114v-a",
+    "prompt": "Static shot of a closed roller shutter at dusk, a passer-by blurred far away, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0114v-b",
+    "prompt": "Slow pan past a dark empty shop window at dusk, reflections moving, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0114v-c",
+    "prompt": "A hand with a paper bag walking away along an arcade, from behind, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0114v-d",
+    "prompt": "Fog drifting slowly in front of a warm shop window at night, static camera, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0114v-e",
+    "prompt": "Slow push-in on a warm shop window at night, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0114v-f",
+    "prompt": "Warm light under a shop awning at night, fog moving slowly, static camera, 5 seconds, photorealistic, no text, no faces"
+   }
+  ],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 72
+  },
+  "didascalia": "Una bottega chiude e te ne accorgi solo dopo: quando passi e la vetrina è buia.\nPrima di allora, ogni sera, c'era una luce accesa. Quella luce ha un nome, e lo sai tu.\n\nScrivi qui sotto la bottega e la via (solo la via, niente numero civico). Ogni settimana ne scegliamo fino a tre e lo diciamo al titolare.\n\nNon è un concorso: non si vince niente. Si tiene accesa la via.",
+  "testo_tiktok": "Una bottega chiude e te ne accorgi solo dopo. Qual è quella che non vuoi veder chiudere a Piacenza? Scrivila nei commenti. #piacenza #botteghepiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Scrivi qui sotto la bottega che tiene accesa la tua via.",
+  "link": null,
+  "primo_commento": "Solo il nome della bottega e la via, niente numero civico. Le leggiamo tutte.",
+  "etichetta_ai": true,
+  "da_confermare": [
+   "foto create con l'AI: etichetta AI accesa",
+   "voce narrante creata con l'AI: etichetta AI accesa"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-17-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-17",
+  "ora": "11:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "formato_virale": "La domanda che divide, con la città come protagonista",
+  "perche_virale": "Si risponde con una parola, «amo» o «odio», e si gira a chi la pensa al contrario. Poi la seconda domanda porta i nomi delle botteghe.",
+  "loop": "La domanda della sesta scena riporta alla nebbia della prima: si guarda di nuovo per vedere le vetrine accendersi.",
+  "commento": "La nebbia: la ami o la odi? E qual è la vetrina che vedi da lontano?",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "Nebbia: le vetrine accese si vedono da lontano. La ami o la odi?",
+  "gancio": "A gennaio Piacenza si riconosce dalla nebbia.",
+  "scene": [
+   {
+    "durata": 3,
+    "voce": "A gennaio Piacenza si riconosce dalla nebbia.",
+    "testo": "A gennaio Piacenza si riconosce dalla nebbia.",
+    "sotto": null,
+    "foto": "mc0117v-a",
+    "stile": "gancio"
+   },
+   {
+    "durata": 4,
+    "voce": "Non vedi la fine della via. A volte nemmeno il portico di fronte.",
+    "testo": "Non vedi la fine della via.",
+    "sotto": null,
+    "foto": "mc0117v-b",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Però le vetrine accese si vedono da lontano.",
+    "testo": "Però le vetrine sì.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase",
+    "via": {
+     "accese": 1
+    }
+   },
+   {
+    "durata": 3,
+    "voce": "Sono i fari della città. Ti dicono: siamo aperti.",
+    "testo": "Sono i fari della città.",
+    "sotto": null,
+    "foto": "mc0117v-c",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "C'è chi la odia. E chi, senza nebbia, non si sente a casa.",
+    "testo": "C'è chi la odia.",
+    "sotto": null,
+    "foto": "mc0117v-d",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "E tu? La nebbia, la ami o la odi? Una parola sola.",
+    "testo": "Nebbia: la ami o la odi?",
+    "sotto": null,
+    "foto": "mc0117v-a",
+    "stile": "domanda"
+   },
+   {
+    "durata": 3.5,
+    "voce": "E la vetrina che vedi accesa nella nebbia, qual è? Scrivila.",
+    "testo": "E la vetrina che vedi da lontano?",
+    "sotto": "Fai il tuo turno.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc0117v-a",
+    "formato": "9:16",
+    "prompt": "Very thick fog in a long brick arcade of an old Emilian town in the morning, street lamps glowing as soft halos, nothing visible at the end of the street, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0117v-b",
+    "formato": "9:16",
+    "prompt": "Dense fog over an empty street with old facades barely visible, a single lamp halo, cold grey light, 28mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0117v-c",
+    "formato": "9:16",
+    "prompt": "A warm-lit shop window glowing through thick fog, a cyclist passing far away seen from behind as a silhouette, 50mm f/1.8, no identifiable faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0117v-d",
+    "formato": "9:16",
+    "prompt": "A person in a scarf seen from behind walking into thick fog under a brick arcade, warm windows on the side, 35mm, no identifiable faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mc0117v-a",
+    "prompt": "Slow forward drift into thick fog under a brick arcade, lamp halos, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0117v-b",
+    "prompt": "Fog rolling slowly across an empty street, static camera, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0117v-c",
+    "prompt": "A cyclist silhouette crossing slowly in front of a lit shop window in fog, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0117v-d",
+    "prompt": "A person from behind walking slowly away into the fog under an arcade, 5 seconds, photorealistic, no text, no faces"
+   }
+  ],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 72
+  },
+  "didascalia": "A gennaio Piacenza si riconosce dalla nebbia. Non vedi la fine della via, a volte nemmeno il portico di fronte.\nPerò le vetrine accese si vedono da lontano: sono i fari della città.\n\nLa nebbia, la ami o la odi? Una parola sola nei commenti.\nE la vetrina che vedi accesa nella nebbia, qual è? Scrivila: ogni settimana ne accendiamo fino a tre.",
+  "testo_tiktok": "Nebbia a Piacenza: la ami o la odi? E la vetrina che vedi da lontano, qual è? #piacenza #nebbia",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#nebbia",
+   "#botteghepiacenza"
+  ],
+  "cta": "La nebbia: la ami o la odi? E qual è la vetrina che vedi da lontano?",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-21-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-21",
+  "ora": "18:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "formato_virale": "La giornata di chi alza la saracinesca, raccontata dalla sveglia",
+  "perche_virale": "Ognuno risponde con la sua ora e confronta: un commento facile. Il titolare si riconosce e lo ripubblica.",
+  "loop": "L'ultima domanda riporta alla sveglia della prima scena.",
+  "commento": "A che ora suona la tua sveglia? E qual è la bottega che si alza prima di te?",
+  "pilastro": "Dietro la saracinesca",
+  "obiettivo": "commenti",
+  "titolo": "Dietro ogni vetrina accesa c'è una sveglia",
+  "gancio": "Dietro ogni vetrina accesa c'è una sveglia.",
+  "scene": [
+   {
+    "durata": 3,
+    "voce": "Dietro ogni vetrina accesa c'è una sveglia.",
+    "testo": "Dietro ogni vetrina accesa c'è una sveglia.",
+    "sotto": null,
+    "foto": "mc0121v-a",
+    "stile": "gancio"
+   },
+   {
+    "durata": 3,
+    "voce": "Suona quando fuori è ancora notte, e fa freddo.",
+    "testo": "Suona quando fuori è ancora notte.",
+    "sotto": null,
+    "foto": "mc0121v-b",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Il forno si accende prima della città.",
+    "testo": "Il forno si accende prima della città.",
+    "sotto": null,
+    "foto": "mc0121v-c",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "La saracinesca sale prima del tuo caffè.",
+    "testo": "La saracinesca sale prima del tuo caffè.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase",
+    "via": {
+     "accese": 1
+    }
+   },
+   {
+    "durata": 3,
+    "voce": "E si abbassa la sera, quando tu sei già a casa.",
+    "testo": "Si abbassa quando sei già a casa.",
+    "sotto": null,
+    "foto": "mc0121v-d",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Ogni giorno. Anche a gennaio, anche con la nebbia.",
+    "testo": "Ogni giorno. Anche a gennaio.",
+    "sotto": null,
+    "foto": "mc0121v-e",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "A che ora suona la tua sveglia? Scrivilo qui sotto.",
+    "testo": "A che ora suona la tua sveglia?",
+    "sotto": null,
+    "foto": "mc0121v-a",
+    "stile": "domanda"
+   },
+   {
+    "durata": 3,
+    "voce": "E scrivi la bottega che si alza prima di te.",
+    "testo": "E chi si alza prima di te?",
+    "sotto": "Fai il tuo turno.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc0121v-a",
+    "formato": "9:16",
+    "prompt": "An old mechanical alarm clock on a wooden nightstand in a dark bedroom before dawn, the clock face softly lit and unreadable, cold blue light from the window, 50mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0121v-b",
+    "formato": "9:16",
+    "prompt": "Hands buttoning a heavy winter coat by a front door in the dark, a bunch of keys on a hook, warm small lamp, 50mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0121v-c",
+    "formato": "9:16",
+    "prompt": "The warm orange glow of a bakery oven in the dark early morning, hands of a baker shaping dough on a floured wooden table, 35mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0121v-d",
+    "formato": "9:16",
+    "prompt": "A metal roller shutter half-lowered at night with a strip of warm light underneath, empty wet street, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0121v-e",
+    "formato": "9:16",
+    "prompt": "A small shop window lit in thick morning fog under a brick arcade, a bicycle leaning outside, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mc0121v-a",
+    "prompt": "Static shot of an alarm clock on a nightstand before dawn, curtains moving slightly, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0121v-b",
+    "prompt": "Hands buttoning a coat in the dark by a door, slow, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0121v-c",
+    "prompt": "Hands kneading dough by the glow of an oven, slow motion, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0121v-d",
+    "prompt": "A roller shutter slowly closing with warm light underneath, night, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0121v-e",
+    "prompt": "Fog drifting past a lit shop window and a parked bicycle, static camera, 5 seconds, photorealistic, no text, no faces"
+   }
+  ],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 76
+  },
+  "didascalia": "Dietro ogni vetrina accesa c'è una sveglia che suona quando fuori è ancora notte.\nLa saracinesca sale prima del tuo caffè e si abbassa quando sei già a casa. Ogni giorno, anche a gennaio.\n\nA che ora suona la tua sveglia? E qual è la bottega che si alza prima di te? Scrivila nei commenti.",
+  "testo_tiktok": "A che ora suona la sveglia di chi apre bottega a Piacenza? E la tua? #piacenza #botteghepiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "A che ora suona la tua sveglia? E qual è la bottega che si alza prima di te?",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-24-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-24",
+  "ora": "11:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "formato_virale": "La storia di una vita in sette scene, che finisce con un nome",
+  "perche_virale": "Si manda a chi c'era (fratelli, genitori, amici di scuola): un invio in privato. E il nome nei commenti è proprio la nomination.",
+  "loop": "La domanda della sesta scena torna sulla mano del bambino della prima.",
+  "commento": "Qual è il negozio che ti conosce da quando eri bambino?",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "C'è un negozio che ti conosce da quando eri bambino",
+  "gancio": "C'è un negozio che ti conosce da bambino.",
+  "scene": [
+   {
+    "durata": 3.5,
+    "voce": "C'è un negozio che ti conosce da quando eri bambino.",
+    "testo": "C'è un negozio che ti conosce da bambino.",
+    "sotto": null,
+    "foto": "mc0124v-a",
+    "stile": "gancio"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Sa come ti chiami. Sa cosa prendi.",
+    "testo": "Sa come ti chiami.",
+    "sotto": null,
+    "foto": "mc0124v-b",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Ti ha visto passare con lo zaino di scuola.",
+    "testo": "Ti ha visto con lo zaino di scuola.",
+    "sotto": null,
+    "foto": "mc0124v-c",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Poi ti ha visto tornare. Poi passare coi tuoi figli.",
+    "testo": "Poi tornare. Poi coi tuoi figli.",
+    "sotto": null,
+    "foto": "mc0124v-d",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "È ancora lì. Con la luce accesa.",
+    "testo": "È ancora lì. Con la luce accesa.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase",
+    "via": {
+     "accese": 1
+    }
+   },
+   {
+    "durata": 3,
+    "voce": "Qual è il tuo? Scrivi il suo nome qui sotto.",
+    "testo": "Qual è il tuo?",
+    "sotto": "Scrivi il suo nome.",
+    "foto": "mc0124v-a",
+    "stile": "domanda"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Ogni settimana ne scegliamo fino a tre. E glielo diciamo noi.",
+    "testo": "Se lo scegliamo, glielo diciamo noi.",
+    "sotto": "Fai il tuo turno.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc0124v-a",
+    "formato": "9:16",
+    "prompt": "A small child's hand holding an adult's hand in front of a wooden shop counter, seen from low behind, warm light, jars on the counter blurred, 35mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0124v-b",
+    "formato": "9:16",
+    "prompt": "Hands handing a paper bag across a wooden shop counter, warm light, shelves blurred behind, 50mm f/1.8, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0124v-c",
+    "formato": "9:16",
+    "prompt": "A child's school backpack and a small scarf by the glass door of an old shop in winter light, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0124v-d",
+    "formato": "9:16",
+    "prompt": "An empty baby stroller parked under a brick arcade in front of a warm shop window, morning light, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mc0124v-a",
+    "prompt": "Slow push-in on a child's hand holding an adult hand at a shop counter, from behind, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0124v-b",
+    "prompt": "Hands passing a paper bag across a counter, slow motion, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0124v-c",
+    "prompt": "Light changing slowly on a backpack by a shop door, static, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0124v-d",
+    "prompt": "Static shot of a stroller under an arcade, passers-by blurred far away, 5 seconds, photorealistic, no text, no faces"
+   }
+  ],
+  "musica": {
+   "umore": "caldo",
+   "bpm": 80
+  },
+  "didascalia": "C'è un negozio che ti conosce da quando eri bambino. Sa come ti chiami e cosa prendi.\nTi ha visto passare con lo zaino di scuola, poi tornare, poi passare coi tuoi figli. È ancora lì, con la luce accesa.\n\nQual è il tuo? Scrivi il suo nome qui sotto: ogni settimana ne scegliamo fino a tre, e glielo diciamo noi. Mandalo a chi ci veniva con te.",
+  "testo_tiktok": "Il negozio di Piacenza che ti conosce da quando eri bambino: qual è il tuo? Scrivilo nei commenti. #piacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Qual è il negozio che ti conosce da quando eri bambino?",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-28-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-28",
+  "ora": "18:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "formato_virale": "Il finale: la stessa via del lancio, con le botteghe che hanno detto sì",
+  "perche_virale": "Chi ha nominato una bottega cerca la sua vetrina e lo manda a chi l'ha nominata con lui; le botteghe accese lo ripubblicano.",
+  "loop": "L'ultima scena è la via accesa che risponde alla via buia della prima, quella del lancio del 7 dicembre.",
+  "commento": "Manca la tua bottega? Scrivila qui sotto.",
+  "pilastro": "Stagione e comunità",
+  "obiettivo": "commenti",
+  "titolo": "La via che abbiamo acceso insieme: il finale",
+  "gancio": "Il 7 dicembre questa via era buia.",
+  "scene": [
+   {
+    "durata": 3,
+    "voce": "Il sette dicembre questa via era buia.",
+    "testo": "Il 7 dicembre questa via era buia.",
+    "sotto": null,
+    "foto": null,
+    "stile": "gancio",
+    "via": {
+     "accese": 0,
+     "natale": true
+    }
+   },
+   {
+    "durata": 3,
+    "voce": "Poi avete cominciato a scrivere dei nomi.",
+    "testo": "Poi avete cominciato a scrivere.",
+    "sotto": null,
+    "foto": "mc0128v-c",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Una bottega per ogni via. Un nome per ogni ricordo.",
+    "testo": "Una bottega per ogni via.",
+    "sotto": null,
+    "foto": "mc0128v-d",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "E noi siamo andati a dirlo ai titolari.",
+    "testo": "Siamo andati a dirlo ai titolari.",
+    "sotto": null,
+    "foto": "mc0128v-a",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Questa è la via che abbiamo acceso insieme.",
+    "testo": "La via che abbiamo acceso insieme.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase",
+    "via": {
+     "accese": 1
+    }
+   },
+   {
+    "durata": 2.5,
+    "voce": "Gennaio finisce. Il turno no.",
+    "testo": "Gennaio finisce. Il turno no.",
+    "sotto": null,
+    "foto": "mc0128v-b",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Manca la tua bottega? Scrivila qui sotto.",
+    "testo": "Manca la tua bottega?",
+    "sotto": "Fai il tuo turno.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc0128v-c",
+    "formato": "9:16",
+    "prompt": "Hands typing on a smartphone at night in a cozy kitchen, the screen glowing but unreadable, a cup of tea beside it, warm lamp, 50mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0128v-d",
+    "formato": "9:16",
+    "prompt": "A row of different small shop doors under a brick arcade in the morning, each slightly different, warm light, no readable signs, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0128v-a",
+    "formato": "9:16",
+    "prompt": "A hand knocking gently on the glass door of a small warm-lit shop in the morning, seen from behind, fog outside, 50mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0128v-b",
+    "formato": "9:16",
+    "prompt": "A winter morning street under brick arcades with a few warm-lit shop windows, a few people far away seen from behind, light fog, 35mm, no identifiable faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mc0128v-c",
+    "prompt": "Thumbs typing slowly on a phone at night, close-up, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0128v-d",
+    "prompt": "Slow pan along a row of shop doors under an arcade in the morning, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0128v-a",
+    "prompt": "A hand knocking on a shop glass door, slow, from behind, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0128v-b",
+    "prompt": "Slow pan along an arcade street with lit shop windows in the morning fog, 5 seconds, photorealistic, no text, no faces"
+   }
+  ],
+  "musica": {
+   "umore": "caldo",
+   "bpm": 80
+  },
+  "didascalia": "Il 7 dicembre questa via era buia. Poi avete cominciato a scrivere dei nomi, e noi siamo andati a dirlo ai titolari.\nQuesta è la via che abbiamo acceso insieme: ogni vetrina è una bottega di Piacenza che ha detto sì.\n\nGennaio finisce, il turno no. Manca la tua bottega? Scrivila qui sotto.",
+  "testo_tiktok": "La via delle botteghe che abbiamo acceso insieme a Piacenza, da dicembre a gennaio. Manca la tua? #piacenza #botteghepiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Manca la tua bottega? Scrivila qui sotto.",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "«Siamo andati a dirlo ai titolari» è vero solo se Nicola ha contattato quelli scelti: se no, la frase diventa «L'abbiamo detto ai titolari»",
+   "la campagna continua a febbraio? Se no, la scena 6 diventa «Gennaio finisce. Le botteghe restano.» (lo decide Nicola, card della campagna)",
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-30-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-30",
+  "ora": "11:30",
+  "formato": "carosello",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Stagione e comunità",
+  "obiettivo": "condivisioni",
+  "titolo": "Le botteghe accese di gennaio: grazie",
+  "gancio": "Grazie, Piacenza",
+  "slide": [
+   {
+    "titolo": "Grazie, Piacenza",
+    "testo": "A gennaio avete tenuto accesa la città, un nome alla volta.",
+    "foto": null,
+    "via": {
+     "accese": 1
+    }
+   },
+   {
+    "titolo": "Grazie a chi ha scritto un nome",
+    "testo": "Una bottega, una via, un ricordo: li abbiamo letti tutti.",
+    "foto": "mc0130-a"
+   },
+   {
+    "titolo": "Grazie a chi ha detto sì",
+    "testo": "A chi ci ha aperto la porta per primo, e ha acceso la sua vetrina con noi.",
+    "foto": "mc0130-b"
+   },
+   {
+    "titolo": "Grazie a chi alza la saracinesca",
+    "testo": "Anche a gennaio, anche con la nebbia, anche quando entra poca gente.",
+    "foto": "mc0130-c"
+   },
+   {
+    "titolo": "E adesso?",
+    "testo": "Passa a trovarle. Saluta per nome. È così che si fa il turno.",
+    "foto": null,
+    "via": {
+     "accese": 1
+    }
+   },
+   {
+    "titolo": "Le luci di Natale si spengono",
+    "testo": "Le botteghe restano accese. Salva il post e mandalo a chi ha nominato con te.",
+    "foto": null
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc0130-a",
+    "formato": "4:5",
+    "prompt": "Hands writing on a smartphone in a cozy kitchen at night, warm lamp, the screen unreadable, a cup of tea, 50mm, no faces, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0130-b",
+    "formato": "4:5",
+    "prompt": "An open glass shop door with a small bell, warm light inside, seen from the street in the morning, 35mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0130-c",
+    "formato": "4:5",
+    "prompt": "A metal roller shutter half raised at dawn in fog, warm light from inside, under a brick arcade, 35mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "Grazie, Piacenza. A gennaio avete tenuto accesa la città, un nome alla volta.\n\nGrazie a chi ha scritto, a chi ha detto sì e a chi alza la saracinesca anche quando entra poca gente.\nAdesso passa a trovarle e saluta per nome: è così che si fa il turno.",
+  "testo_tiktok": "Grazie Piacenza: le botteghe che avete acceso a gennaio. Passa a trovarle. #piacenza #botteghepiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Salva il post e mandalo a chi ha nominato con te",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "se almeno due botteghe hanno detto sì, questo carosello diventa l'album: una slide per bottega con le sue foto vere e il suo nome, pubblicato insieme a fino a cinque botteghe (collaboratori del post); i nomi solo con il consenso scritto",
+   "con più di una bottega accesa, la slide 3 dice «Ai titolari che ci hanno aperto la porta e hanno acceso la loro vetrina con noi.»",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-31-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-31",
+  "ora": "11:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "formato_virale": "La chiusura che torna all'inizio della campagna",
+  "perche_virale": "Chiude il racconto di un mese con una frase da ripetere; chi ha seguito la campagna lo riconosce e lo gira.",
+  "loop": "L'ultima frase risponde alla prima del 7 gennaio («stanotte hanno spento le luci»): la campagna si chiude dove era cominciata.",
+  "commento": "Entra in una bottega e saluta per nome.",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "visite al sito",
+  "titolo": "Gennaio è finito. Le vetrine no.",
+  "gancio": "Gennaio è finito.",
+  "scene": [
+   {
+    "durata": 2,
+    "voce": "Gennaio è finito.",
+    "testo": "Gennaio è finito.",
+    "sotto": null,
+    "foto": "mc0131v-a",
+    "stile": "gancio"
+   },
+   {
+    "durata": 3,
+    "voce": "Le luci di Natale sono in cantina da tre settimane.",
+    "testo": "Le luci di Natale sono in cantina.",
+    "sotto": null,
+    "foto": "mc0131v-b",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Le vetrine invece sono ancora lì. Accese.",
+    "testo": "Le vetrine invece sono ancora lì.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase",
+    "via": {
+     "accese": 1
+    }
+   },
+   {
+    "durata": 3.5,
+    "voce": "Domattina, alle sei e mezza, ne vedrai accendere una.",
+    "testo": "Domattina, alle sei e mezza…",
+    "sotto": null,
+    "foto": "mc0131v-e",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Entra. Saluta per nome. È così che si fa il turno.",
+    "testo": "Entra. Saluta per nome.",
+    "sotto": null,
+    "foto": "mc0131v-c",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "La spesa che tiene viva la città.",
+    "testo": "La spesa che tiene viva la città.",
+    "sotto": null,
+    "foto": "mc0131v-d",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Stanotte non si spegne niente. Ci vediamo domattina.",
+    "testo": "Stanotte non si spegne niente.",
+    "sotto": "Fai il tuo turno.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc0131v-a",
+    "formato": "9:16",
+    "prompt": "Early morning in an old Emilian town, fog slowly lifting over a brick arcade, warm shop windows glowing, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0131v-b",
+    "formato": "9:16",
+    "prompt": "Cardboard boxes with coiled Christmas string lights stored on a shelf in a cellar, a single warm bulb, 50mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0131v-c",
+    "formato": "9:16",
+    "prompt": "A hand pushing open the glass door of a small warm-lit shop, a little bell above the door, seen from behind, 35mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0131v-d",
+    "formato": "9:16",
+    "prompt": "A paper bag with fresh bread and vegetables in the front basket of a bicycle parked under an arcade in soft morning light, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0131v-e",
+    "formato": "9:16",
+    "prompt": "A single small shop window lighting up at dawn under a brick arcade, blue hour, light fog, the street still empty, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mc0131v-a",
+    "prompt": "Fog slowly lifting over an arcade street at dawn, static camera, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0131v-b",
+    "prompt": "Slow push-in on boxes of Christmas lights in a cellar, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0131v-c",
+    "prompt": "A hand pushing a shop door open, bell moving, from behind, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0131v-d",
+    "prompt": "A bicycle basket with a paper bag, light shifting slowly, static, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0131v-e",
+    "prompt": "A shop window slowly lighting up at dawn under an arcade, static camera, 5 seconds, photorealistic, no text, no faces"
+   }
+  ],
+  "musica": {
+   "umore": "caldo",
+   "bpm": 80
+  },
+  "didascalia": "Gennaio è finito. Le luci di Natale sono in cantina da tre settimane, le vetrine invece sono ancora lì, accese.\nDomattina, alle sei e mezza, ne vedrai accendere una. Entra e saluta per nome: è così che si fa il turno.\n\nLe botteghe di Piacenza le trovi anche su MyCity: ritiro gratis in bottega, oppure consegna a casa da 3 €.",
+  "testo_tiktok": "Gennaio è finito, le botteghe di Piacenza restano accese. Le trovi anche su MyCity. #piacenza #spesaadomiciliopiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Entra in una bottega e saluta per nome.",
+  "link": "https://www.mycity-marketplace.com/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-31-feed",
+  "primo_commento": "Le botteghe su MyCity: https://www.mycity-marketplace.com/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-31-feed",
+  "etichetta_ai": true,
+  "da_confermare": [
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ }
+]

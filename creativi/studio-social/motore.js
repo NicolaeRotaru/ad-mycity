@@ -134,10 +134,15 @@
   // si rubano le sfumature, e quello nascosto le spegne all'altro (il cielo diventava nero dalla seconda scena).
   let NUMERO_DISEGNO = 0;
   const unici = (html, suf) => html.replace(/\bid="([^"]+)"/g, `id="$1-${suf}"`).replace(/url\(#([^)]+)\)/g, `url(#$1-${suf})`);
-  function fondoAnimato(voce, idFoto, testoScena, opts, M, marchio) {
+  function fondoAnimato(voce, idFoto, testoScena, opts, M, marchio, via) {
     const suf = 'd' + (++NUMERO_DISEGNO);
     const box = document.createElement('div');
     box.className = 'fondo';
+    // La via accesa (campagna di gennaio 2027): se la scena o la slide ha il campo `via`, si disegna la via coi portici
+    // e le sue vetrine. Vince sul disegno, non su una foto vera. È un disegno: niente scritta AI.
+    if (marchio === 'mycity' && via && MC.SCENE.viaAccesa && !(idFoto && ((opts.video && opts.video[idFoto]) || (opts.foto && opts.foto[idFoto])))) {
+      return { el: box, id: 'viaAccesa', update: (tl) => { box.innerHTML = unici(MC.SCENE.viaAccesa(tl, testoScena, via), suf); } };
+    }
     // La grafica che spiega (le pagine vere del sito, l'orologio delle fasce, la chat di DIAGNOSI, i prezzi, il calendario)
     // vince sulla foto: la foto realistica va alle scene d'atmosfera, che sono la maggior parte.
     const spiega = marchio === 'mycity'
@@ -184,7 +189,7 @@
       return { el: box, id, update: (tl) => { box.innerHTML = unici(fn(tl, testoScena), suf); box.firstChild.style.transform = `scale(${(1.02 + tl * 0.01).toFixed(4)})`; box.firstChild.style.transformOrigin = '50% 40%'; } };
     }
     const id = SG.scegli(testoScena, prompt), fn = SG.SCENE[id] || SG.SCENE.neon;
-    return { el: box, id, update: (tl) => { box.innerHTML = unici(fn(tl), suf); } };
+    return { el: box, id, update: (tl) => { box.innerHTML = unici(fn(tl, voce), suf); } };
   }
 
   // ——— Le scene del reel ———
@@ -240,7 +245,7 @@
   function scenaIllustrata(sc, i, voce, M, marchio, opts) {
     const el = document.createElement('div');
     el.className = 'scena';
-    const f = fondoAnimato(voce, sc.foto, sc.testo, opts, M, marchio);
+    const f = fondoAnimato(voce, sc.foto, sc.testo, opts, M, marchio, sc.via);
     el.appendChild(f.el);
     const box = document.createElement('div');
     if (marchio === 'mycity') {
@@ -326,7 +331,7 @@
   function scenaParlata(sc, i, voce, M, marchio, opts, durVoce) {
     const el = document.createElement('div');
     el.className = 'scena';
-    const f = fondoAnimato(voce, sc.foto, sc.testo, opts, M, marchio);
+    const f = fondoAnimato(voce, sc.foto, sc.testo, opts, M, marchio, sc.via);
     el.appendChild(f.el);
     const acc = marchio === 'sdg' ? '#d2ff3a' : '#F4BC53';
     el.insertAdjacentHTML('beforeend', `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.35) 100%)"></div>
@@ -370,7 +375,7 @@
       const dv = opts.voce && opts.voce[i] ? opts.voce[i] : 0;
       if (sc.stile === 'cta' || (ultima && !sc.foto)) s = scenaCta(sc, voce, M, marchio);
       else if (dv) s = scenaParlata(sc, i, voce, M, marchio, opts, dv);
-      else if (sc.foto || (marchio === 'mycity' && /pane quotidiano|kefir|pesto|hummus|pudding/i.test(sc.testo || ''))) s = scenaIllustrata(sc, i, voce, M, marchio, opts);
+      else if (sc.foto || (marchio === 'mycity' && (sc.via || /pane quotidiano|kefir|pesto|hummus|pudding/i.test(sc.testo || '')))) s = scenaIllustrata(sc, i, voce, M, marchio, opts);
       else { const pal = M.fondi[paletta++ % M.fondi.length]; s = scenaTesto(sc, i, voce, M, marchio, opts, pal, false); }
       const d = dv ? Math.max(1.4, dv + 0.3) : Math.max(1.6, Number(sc.durata) || 2.5);
       const r = { ...s, inizio: t0, durata: d };
@@ -424,9 +429,10 @@
     const el = document.createElement('div');
     el.className = 'scena';
     let f = null;
-    const idFotoStoria = st.foto || opts.fotoRiserva || null;
-    if (idFotoStoria) {
-      f = fondoAnimato(voce, idFotoStoria, st.testo, { ...opts, preferisciFoto: true }, M, marchio);
+    // con la via accesa la storia mostra il disegno e non prende in prestito la foto del feed
+    const idFotoStoria = st.foto || (st.via ? null : opts.fotoRiserva) || null;
+    if (idFotoStoria || (st.via && marchio === 'mycity')) {
+      f = fondoAnimato(voce, idFotoStoria, st.testo, { ...opts, preferisciFoto: true }, M, marchio, st.via);
       el.appendChild(f.el);
     }
     const pal = M.fondi[(n - 1) % M.fondi.length];
@@ -464,10 +470,11 @@
   }
 
   // ——— Le slide del carosello e il post (1080×1350, fermi) ———
-  function pannello(voce, idFoto, testo, opts, M, marchio, h, t) {
-    const f = fondoAnimato(voce, idFoto, testo, opts, M, marchio);
+  function pannello(voce, idFoto, testo, opts, M, marchio, h, t, via) {
+    const f = fondoAnimato(voce, idFoto, testo, opts, M, marchio, via);
     f.update(t);
-    const y0 = Math.max(0, Math.min(1920 - h, 700 - h / 2));
+    // col disegno della via accesa si inquadra il portico (comincia a y 730 in viaAccesa), non il centro della scena
+    const y0 = Math.max(0, Math.min(1920 - h, via ? 730 - 0.18 * h : 700 - h / 2));
     const wrap = document.createElement('div');
     wrap.style.cssText = `position:absolute;left:0;top:0;width:1080px;height:${h}px;overflow:hidden`;
     f.el.style.cssText = `position:absolute;left:0;top:${-y0}px;width:1080px;height:1920px`;
@@ -485,14 +492,19 @@
     el.style.height = '1350px';
     const copertina = k === 0, ultima = n > 1 && k === n - 1;
     const pal = ultima ? M.fondi[0] : M.fondi[(k + (marchio === 'sdg' ? 0 : 3)) % M.fondi.length];
-    const conFoto = !!sl.foto && !ultima;
+    const conFoto = (!!sl.foto || !!sl.via) && !ultima;
+    // Il numero grande delle slide interne: conta tutte le slide (con o senza foto), sparisce se il titolo è già
+    // numerato («2. …») o se il carosello non è una lista (voce.numeri === false). Collaudo del 3/12/2026, G20.
+    const numero = !copertina && !ultima && voce.numeri !== false && !/^\s*\d/.test(sl.titolo || '') ? String(k).padStart(2, '0') : '';
     const titoloMax = copertina ? 124 : 92;
     const pagina = n > 1 ? `<div style="position:absolute;top:56px;right:60px;font:700 28px ${M.mono === 'Inter' ? 'Inter' : "'JetBrains Mono'"};padding:12px 22px;border-radius:999px;background:rgba(0,0,0,.28);color:#fff">${k + 1}/${n}</div>` : '';
-    const piede = `<div style="position:absolute;left:70px;right:70px;bottom:52px;display:flex;justify-content:space-between;align-items:center">${M.firma(40, conFoto ? (marchio === 'mycity' ? '#C0492C' : '#f3f0ea') : pal.fg, conFoto ? (marchio === 'mycity' ? '#E8A33D' : '#d2ff3a') : pal.acc)}
+    // sulla copertina con la foto il piede sta su una pillola, se no il marchio e «Scorri →» si perdono nella foto (collaudo 3/12, G7)
+    const pillola = copertina && conFoto ? `left:50px;right:50px;padding:14px 28px;border-radius:999px;background:${marchio === 'mycity' ? 'rgba(251,247,240,.85)' : 'rgba(11,11,13,.8)'};` : 'left:70px;right:70px;';
+    const piede = `<div style="position:absolute;${pillola}bottom:52px;display:flex;justify-content:space-between;align-items:center">${M.firma(40, conFoto ? (marchio === 'mycity' ? '#C0492C' : '#f3f0ea') : pal.fg, conFoto ? (marchio === 'mycity' ? '#E8A33D' : '#d2ff3a') : pal.acc)}
       <div style="font:600 26px Inter;color:${conFoto ? (marchio === 'mycity' ? '#7a6f66' : '#9a978f') : pal.fg};opacity:.85">${copertina && n > 1 ? 'Scorri →' : esc(M.piede)}</div></div>`;
     if (conFoto) {
       const h = copertina ? 1350 : 760;
-      el.appendChild(pannello(voce, sl.foto, sl.titolo + ' ' + sl.testo, opts, M, marchio, h, 1.6));
+      el.appendChild(pannello(voce, sl.foto, sl.titolo + ' ' + sl.testo, opts, M, marchio, h, 1.6, sl.via ? { ...sl.via, statico: true } : null));
       const S = marchio === 'mycity' ? M.scheda : { bg: '#0b0b0d', fg: '#f3f0ea', acc: '#d2ff3a', muto: '#9a978f' };
       el.style.background = S.bg === 'transparent' ? '#0b0b0d' : S.bg;
       el.insertAdjacentHTML('beforeend', copertina
@@ -501,13 +513,14 @@
             ${sl.testo ? `<div class="testo" style="font:600 38px Inter;line-height:1.3;color:${S.muto};margin-top:22px">${esc(sl.testo)}</div>` : ''}</div>`
         : `<div style="position:absolute;left:0;right:0;top:760px;bottom:0;background:${marchio === 'mycity' ? '#FBF7F0' : '#0b0b0d'}"></div>
            <div class="carta" style="position:absolute;left:70px;right:70px;top:810px">
+            ${numero ? `<div style="font:700 30px ${M.mono === 'Inter' ? 'Inter' : "'JetBrains Mono'"};color:${S.acc};letter-spacing:.08em;margin-bottom:10px">${numero}</div>` : ''}
             <div class="titolo" style="font-family:'${M.display}';font-weight:${M.peso};letter-spacing:${M.track};line-height:1.04;color:${S.fg}">${parole(sl.titolo, M, S.acc)}</div>
             ${sl.testo ? `<div class="testo" style="font:500 38px Inter;line-height:1.32;color:${S.muto};margin-top:18px">${esc(sl.testo)}</div>` : ''}</div>`);
       el.insertAdjacentHTML('beforeend', pagina + piede);
     } else {
       el.style.background = pal.bg;
       el.insertAdjacentHTML('beforeend', M.motivo(pal.fg) + `<div class="carta" style="position:absolute;left:80px;right:80px;top:150px;bottom:190px;display:flex;flex-direction:column;justify-content:center">
-        ${!copertina && !ultima ? `<div style="font:${M.peso} 150px '${M.display}';color:${pal.acc};line-height:.9;letter-spacing:-0.04em;margin-bottom:30px">${String(k).padStart(2, '0')}</div>` : ''}
+        ${numero ? `<div style="font:${M.peso} 150px '${M.display}';color:${pal.acc};line-height:.9;letter-spacing:-0.04em;margin-bottom:30px">${numero}</div>` : ''}
         <div class="titolo" style="font-family:'${M.display}';font-weight:${M.peso};letter-spacing:${M.track};line-height:1.02;color:${pal.fg}">${parole(sl.titolo, M, pal.acc)}</div>
         ${sl.testo ? `<div class="testo" style="font:500 42px Inter;line-height:1.32;color:${pal.fg};opacity:.88;margin-top:30px">${esc(sl.testo)}</div>` : ''}</div>` + pagina + piede);
     }

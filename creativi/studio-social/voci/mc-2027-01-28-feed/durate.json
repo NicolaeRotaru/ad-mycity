@@ -1,0 +1,17 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
+ "durate": [
+  3.161,
+  1.881,
+  5.329,
+  3.709,
+  2.795
+ ],
+ "testi": [
+  "Nella via di MyCity la prima vetrina è accesa.",
+  "La seconda può essere la tua.",
+  "Entrare non costa niente. Paghi il dieci per cento solo su quello che vendi con MyCity.",
+  "La pagina e le consegne le facciamo noi. I clienti restano tuoi.",
+  "Scrivi ENTRO in privato. Passiamo noi in negozio."
+ ]
+}

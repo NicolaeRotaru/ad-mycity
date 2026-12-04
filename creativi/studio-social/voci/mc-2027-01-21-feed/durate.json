@@ -1,0 +1,19 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
+ "durate": [
+  2.142,
+  4.389,
+  3.631,
+  3.318,
+  5.642,
+  2.795
+ ],
+ "testi": [
+  "Chi può entrare su MyCity?",
+  "Negozi, bar, ristoranti, artigiani: tutte le attività che vendono qualcosa.",
+  "Le catene e i franchising no. Qui entrano le attività di Piacenza.",
+  "Anche se è un'impresa di famiglia, con due persone al banco.",
+  "Entrare non costa niente. Paghi il dieci per cento solo su quello che vendi tramite MyCity.",
+  "Scrivi ENTRO in privato. Passiamo noi in negozio."
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · im_nicola",
+ "durate": [
+  3.762,
+  3.239,
+  3.213,
+  3.709,
+  2.586,
+  3.004,
+  3.161,
+  3.161
+ ],
+ "testi": [
+  "Sette gennaio. Sulla tua scheda Google è ancora dicembre?",
+  "A dicembre aprivi anche la domenica, magari fino a tardi.",
+  "Se hai cambiato l'orario normale, la scheda lo mostra ancora.",
+  "Domenica un cliente arriva davanti alla porta. E trova chiuso.",
+  "Non te lo dice. Semplicemente, non torna.",
+  "Ci vogliono due minuti: rimetti l'orario di gennaio.",
+  "La prossima volta, per le feste, usa gli orari speciali.",
+  "Fatto? Scrivilo nei commenti. Dubbi? Scrivici DIAGNOSI."
+ ]
+}

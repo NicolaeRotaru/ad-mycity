@@ -1,0 +1,23 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
+ "durate": [
+  2.56,
+  2.456,
+  2.038,
+  4.545,
+  4.31,
+  3.448,
+  1.724,
+  3.109
+ ],
+ "testi": [
+  "Il sei gennaio queste luci si spengono.",
+  "E arriva gennaio. La gente esce meno.",
+  "Ma la serranda la alzi lo stesso.",
+  "La via di MyCity: qui i clienti possono ordinare anche a negozio chiuso.",
+  "Entrare non costa niente. Paghi il dieci per cento su quello che vendi con noi.",
+  "La pagina la prepariamo noi. Le consegne le facciamo noi.",
+  "E i clienti restano tuoi.",
+  "La tua vetrina può restare accesa. Scrivici ENTRO."
+ ]
+}

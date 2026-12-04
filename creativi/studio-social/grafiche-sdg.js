@@ -60,18 +60,26 @@
         <div style="align-self:flex-start;margin-top:-80px;opacity:${b2};transform:translateY(${(1 - b2) * 30}px);background:${C.ink3};color:${C.paper};font:500 34px Inter;line-height:1.35;padding:28px 34px;border-radius:44px 44px 44px 10px;max-width:440px">Ciao! Mandaci il nome della tua attività: ti diciamo cosa le manca online.</div></div>`;
       return fondo(t) + telefono(inner, 250, 240);
     },
-    calendario(t) { // le feste: orari da sistemare
-      // dicembre 2026: il 1° è un martedì (colonna 2 col lunedì in testa); feste: Immacolata, vigilia, Natale, Santo Stefano, San Silvestro
-      const primo = (new Date(2026, 11, 1).getDay() + 6) % 7;
-      const giorni = Array.from({ length: 35 }, (_, i) => i - primo + 1);
-      const rossi = [8, 24, 25, 26, 31];
+    calendario(t, voce) { // gli orari da sistemare, nel mese del pezzo
+      // Il mese è quello del giorno di pubblicazione (voce.giorno); voce.calendario = {mese:'AAAA-MM', segna:[14], etichetta}
+      // lo cambia per un pezzo solo (il 28/1 parla di San Valentino). Senza giorno resta il dicembre 2026 di prima.
+      // Collaudo del 3/12/2026 (G21): il calendario era fisso su «Dicembre, orari delle feste» anche a gennaio.
+      const cal = (voce && voce.calendario) || {};
+      const rif = cal.mese || (voce && voce.giorno ? voce.giorno.slice(0, 7) : '2026-12');
+      const anno = +rif.slice(0, 4), mese = +rif.slice(5, 7) - 1;
+      const NOMI = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
+      const FESTE = { 0: [1, 6], 3: [25], 4: [1], 5: [2], 7: [15], 10: [1], 11: [8, 24, 25, 26, 31] }; // a dicembre anche vigilia e San Silvestro
+      const rossi = cal.segna || FESTE[mese] || [];
+      const etichetta = cal.etichetta || (mese === 11 ? 'ORARI DELLE FESTE' : `ORARI DI ${NOMI[mese].toUpperCase()}`);
+      const primo = (new Date(anno, mese, 1).getDay() + 6) % 7, ultimo = new Date(anno, mese + 1, 0).getDate();
+      const giorni = Array.from({ length: Math.ceil((primo + ultimo) / 7) * 7 }, (_, i) => i - primo + 1);
       const celle = giorni.map((g, i) => {
-        const vis = g >= 1 && g <= 31, r = rossi.includes(g), on = r && t > 0.6 + rossi.indexOf(g) * 0.25;
+        const vis = g >= 1 && g <= ultimo, r = rossi.includes(g), on = r && t > 0.6 + rossi.indexOf(g) * 0.25;
         return `<div style="height:96px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 38px 'Bricolage Grotesque';
           color:${vis ? (on ? C.ink : C.paper) : 'transparent'};background:${on ? C.coral : (vis ? C.ink3 : 'transparent')};transform:scale(${on ? 1 + 0.08 * Math.sin(t * 6) : 1})">${vis ? g : ''}</div>`;
       }).join('');
       return fondo(t, C.coral) + `<div style="position:absolute;left:110px;right:110px;top:300px;padding:44px;border-radius:52px;background:rgba(19,19,23,.92);border:2px solid ${C.line}">
-        <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font:800 64px 'Bricolage Grotesque';color:${C.paper}">Dicembre</div><div style="font:500 26px 'JetBrains Mono';color:${C.lime}">ORARI DELLE FESTE</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font:800 64px 'Bricolage Grotesque';color:${C.paper}">${NOMI[mese]}</div><div style="font:500 26px 'JetBrains Mono';color:${C.lime}">${etichetta}</div></div>
         <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:34px">${['L', 'M', 'M', 'G', 'V', 'S', 'D'].map((d) => `<div style="text-align:center;font:600 24px Inter;color:${C.muted}">${d}</div>`).join('')}${celle}</div></div>`;
     },
     foto(t) { // inquadratura: dal mosso al nitido
@@ -117,7 +125,8 @@
         <line x1="350" y1="350" x2="350" y2="90" stroke="${C.lime}" stroke-width="10" stroke-linecap="round" transform="rotate(${a} 350 350)"/><circle cx="350" cy="350" r="18" fill="${C.lime}"/></svg>`;
     },
     prezzi(t) {
-      const piani = [['Base', '300', '150'], ['Business', '600', '300'], ['Premium', '900', '450']];
+      // il listino vive nel registro dei fatti (sdg.abbonamenti): Nicola, 2/12/2026. Primo mese a metà.
+      const piani = [['Base', '100', '50'], ['Business', '200', '100'], ['Premium', '300', '150']];
       const html = piani.map(([n, p, m], i) => {
         const v = back((t - 0.2 - i * 0.25) / 0.6), top = i === 2;
         return `<div style="opacity:${Math.min(1, v)};transform:translateY(${(1 - v) * 80}px);margin-top:26px;padding:34px 40px;border-radius:36px;background:${top ? C.lime : C.ink2};border:2px solid ${top ? C.lime : C.line};display:flex;justify-content:space-between;align-items:center">
