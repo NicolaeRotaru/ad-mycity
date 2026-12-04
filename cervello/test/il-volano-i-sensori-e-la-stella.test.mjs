@@ -156,7 +156,10 @@ test("AR-053 · le previsioni scadute vengono spazzate da un comando, a ogni gir
 
 test("AR-054 · gli esperimenti hanno uno schema e un ciclo di vita dichiarato", () => {
   const doc = leggi("cervello/auto-coscienza.md");
-  assert.match(doc, /data_misura/, "un esperimento che non dice QUANDO è stato misurato non si chiude mai");
+  // Il campo si cerca DENTRO lo schema degli esperimenti, non in tutto il file: la parola compare anche
+  // nella spiegazione sotto, e togliere il campo dallo schema lasciava la prova verde (mutazione del
+  // lotto del 3/12/2026).
+  assert.match(doc, /"esperimenti":\[\{[^\n]*"data_misura":"AAAA-MM-GG"/, "un esperimento che non dice QUANDO è stato misurato non si chiude mai");
   assert.match(doc, /aperto\|misurato\|chiuso/, "gli stati ammessi devono essere un elenco, non testo libero");
 });
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Guardiano dello stampo senior (dimensione vettori-installati / «Come pensa l'AD»).
 //
-// AR-129 · AR-287 · AR-289 — fino al 28/7 questo guardiano diceva «120/120 senior completi» e non
+// AR-129 · AR-287 · AR-289 — fino al 28/7 questo guardiano diceva «centoventi su centoventi senior completi» e non
 // poteva dire altro. Contava `existsSync` sul quaderno (e un foglio bianco esiste: 72 su 120 non
 // avevano MAI una riga ESITO) e misurava i kit con un pavimento a 5.200 byte scelto 82 byte sotto il
 // file più piccolo del parco — una soglia tarata sul risultato voluto, non sulla profondità.

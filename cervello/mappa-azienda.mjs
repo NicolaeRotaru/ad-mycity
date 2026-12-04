@@ -322,7 +322,7 @@ function pagina({ n8n, negozi, codice, peso }) {
   L.push('| **MyCity** | il marketplace dei negozi di Piacenza: catalogo, ordini, consegna | registro-fatti, `strategia.cliente-core` |');
   L.push("| **SDG Agenzia** | l'agenzia di Nicola: web, marketing, foto e video. Vende gli abbonamenti Base, Business e Premium | registro-fatti, `sdg.abbonamenti` |");
   L.push("| **scattiDG** | azienda partner: solo foto e video | registro-fatti, `agenzia.nome` |");
-  L.push("| **L'organizzazione dell'AD** | l'AD, i 120 senior, la memoria e n8n come mani: fa girare MyCity e SDG. Il nome nuovo è da scegliere | DECISIONI 24/11 21:23 |");
+  L.push("| **L'organizzazione dell'AD** | l'AD, i 128 senior, la memoria e n8n come mani: fa girare MyCity e SDG. Il nome nuovo è da scegliere | DECISIONI 24/11 21:23 |");
   L.push('', "Com'è fatta dentro la macchina dell'AD (le sue 9 parti): `MAPPA-MACCHINA.md`.", '');
 
   L.push('## Dove gira ogni cosa', '');

@@ -7,7 +7,7 @@
 ```
   ASSE ① — AUTO-ANALISI DEL LAVORO            ASSE ② — AUTO-RADIOGRAFIA DI SÉ
   (ogni giro)                                 (settimanale/su comando + sonda ogni giro)
-  cancello a 3 livelli sul PRODOTTO del giro   audit della PROPRIA architettura: 120 agenti, prompt,
+  cancello a 3 livelli sul PRODOTTO del giro   audit della PROPRIA architettura: agenti, prompt,
   «è giusto? ed è al livello dei MIGLIORI?»    processi, sensori, memoria, capacità — causa-radice,
                                                pre-mortem, cantiere→0, propone pezzi nuovi di sé
                  \                            /

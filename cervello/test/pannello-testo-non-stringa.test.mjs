@@ -36,7 +36,7 @@ const MEMORIA = [
 
 test("il caso che ha rotto: causa_radice come elenco non fa più esplodere il Pannello", () => {
   const cinquePerche = [
-    "Perché stampo-check dice 120/120? Perché tutti i 120 agenti passano i 5 marker.",
+    "Perché stampo-check dice 128/128? Perché tutti i 128 agenti passano i 5 marker.",
     "Perché li passano tutti? Perché i marker sono di PRESENZA, non di qualità.",
   ];
   // Prima del fix questa riga sollevava «(s || "").replace is not a function».
@@ -44,7 +44,7 @@ test("il caso che ha rotto: causa_radice come elenco non fa più esplodere il Pa
   assert.equal(typeof out, "string");
   // Una voce per riga: l'elenco resta leggibile, non diventa "a,b" né "[object Object]".
   assert.equal(out.split("\n").length, 2);
-  assert.match(out, /120 agenti/);
+  assert.match(out, /128 agenti/);
 });
 
 test("comeTesto regge ogni forma che un agente può scrivere", () => {

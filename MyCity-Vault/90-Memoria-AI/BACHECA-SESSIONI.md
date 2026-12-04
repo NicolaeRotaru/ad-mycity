@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-03 17:25
+aggiornato: 2026-12-03 22:20
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-03 22:20 | AD (chat dell'AD, `…R8112LdmCd4X3XGs6PCLVc`) | **«Crea un'intera squadra di senior ed esperti che mi aiutano a convincere i negozi/botteghe ad entrare».** Sono nati otto senior, con vendite come capofila. I comandi sono «convinci [negozio]», «allenami per [negozio]», «com'è andata da [negozio]» e «chi mi presenta qualcuno?». Dettaglio: `MyCity-Vault/07-Agenti/SQUADRA-CONQUISTA-NEGOZI.md`. Da ora i senior sono 128. |
 | 2026-12-03 21:45 | La chat dell'AD sui gravi del sito (`…m6CRB`), sera | **«unisci, unisci, unisci, lascia».** Si uniscono email «nuovo ordine» senza indirizzo, alimenti senza allergeni e recensioni nascoste. Il voto senza Google resta fuori. La migrazione delle recensioni prende il numero 999zo e non si applica: «ok migrazioni» non è ancora arrivato. |
 | 2026-12-03 20:42 | all'AD in `…YcMyL3jW`. La mette in pratica la regia sesta, `…ZJTEGfb4phArr8QJ3` | **Tre risposte sulla chiusura della ricerca completa del 2/12.** ① Strada A: il programma che scrive il registro cambia. Un ricontrollo su una voce già chiusa da una riparazione diventa una nota, e la voce resta chiusa. Serve una prova che diventa rossa se la regola si rompe. Chi la costruisce non la collauda. ② La voce «Le foto dei resi restano pubbliche…» diventa riservata nel registro. ③ Anche la voce «Un buono regalo valido non si riesce a riscattare…». Per tutte e due vale solo il registro: la storia e i rami non si riscrivono, perché non si cancella niente. Se il testo vecchio resta in un file vivo che non è storia, prima si avvisa l'AD. |
 | 2026-12-03 18:20 | all'AD in `…YcMyL3jW`; la mette in pratica la regia quinta | **Strada B per la ricerca completa del 2/12.** Si finiscono i 13 lotti lasciati a metà da S10 e S10b. Sono tutti gli 8 di S10, più L03 L04 L05 L07 L08 di S10b. Si fa anche l'onda 4: S12 S12b S12c, con 20 lotti. Alla fine un controllore nuovo ricontrolla tutto, e la ricerca si chiude. Quota letta in app: 10% del limite settimanale. È un'onda nuova col suo preventivo, circa 300 $. **Il tetto è 330 $ per i 33 lotti insieme, regia compresa.** Oltre il tetto ci si ferma e lo si dice all'AD. E a lavoro iniziato non si cambia. A ogni battito la regia scrive lo stato e il costo di ogni figlia. Dice subito all'AD se una sessione si ferma, non parte o si blocca. Lo dice anche se la spesa passa 231 $, il 70% del tetto. Regia: `…VbGtzW4tuu7h8Wf56`, quaderno `consegne/radiografia/2026-12-02-tutto/REGIA.md` |

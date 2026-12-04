@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // AR-340 — il guardiano che misura se stiamo lavorando sulla macchina o sul business non
-// riconosceva 202 file su 2041, e due terzi di quella zona cieca erano i quaderni dei 120 senior.
+// riconosceva 202 file su 2041, e due terzi di quella zona cieca erano i quaderni dei centoventi senior.
 //
 // Due cause, e nessuna delle due era il calcolo (quello era corretto: i non classificati sono
 // esclusi apposta dalla quota, per non abbassarla per finta):

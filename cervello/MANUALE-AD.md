@@ -44,7 +44,7 @@ fonte: le parti di CLAUDE.md che servono solo all'AD, spostate parola per parola
 > ondata col motore snello · ⑦ **l'AD per primo**: comandi raggruppati, file letti a pezzi, niente workflow per una
 > domanda · ⑧ il conto misurato (`node cervello/conto-token.mjs`) **nel referto di ogni ondata**. Il motore snello
 > è `.claude/workflows/ondata-snella.js` con `cervello/prova-rimessa.mjs`, coi senior `tech`/`qa`, mai `general-purpose`;
-> il tipo leggero `squadra-sito` non nasce: 37 posti contano i 120 senior, e costerebbe più di quanto risparmia. Analisi:
+> il tipo leggero `squadra-sito` non nasce: 37 posti contavano i centoventi senior, e costerebbe più di quanto risparmia. Analisi:
 > `consegne/audit/2026-10-30-metodo-snello.md`. *Auto-modifica 🟡: vale con la firma di Nicola.*
 >
 > 🧮 **I modelli e le letture (5/11/2026, firma di Nicola: «consumare il meno possibile, fare il lavoro migliore»).**
