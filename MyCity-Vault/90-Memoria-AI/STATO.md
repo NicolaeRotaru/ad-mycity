@@ -1,8 +1,16 @@
 ---
 tipo: stato
-aggiornato: 2026-12-04 12:58
+aggiornato: 2026-12-04 14:01
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🎥 **2026-12-04 14:01 — È nato il generatore di video di MyCity, provato da cima a fondo senza scheda.**
+>
+> Nicola: «l'obbiettivo di questa sessione è creare il generatore di video ai più avanzato che ci sia». Non si addestra un modello nuovo: si fanno lavorare in fila i modelli aperti migliori, come fa Higgsfield.
+> - **Come lavora.** Scaletta controllata, tre tentativi per scena, un giudice che dà il voto, passaggio pieno sulla scena più importante, ingrandimento, montaggio coi suoni veri, controllo della forma.
+> - **La prova senza scheda.** Un finto programma di generazione sbaglia apposta una clip su tre: il giudice le ha scartate tutte e tre, il reel di prova su Pane Quotidiano è uscito verde.
+> - **Il controllo dei reel riparato.** Il collaudo ha trovato 13 difetti: chiusi tutti, più uno trovato dalla prova finta (il movimento lento contato come taglio). Cinque reel veri coi tagli contati a occhio fanno da prova d'oro.
+> - **Cosa manca.** La parte sulla scheda vera non è provata: lo dice la prima prova firmata (tetto 2,50 $). Le stime di costo, circa 1 $ a reel, non sono misure. Database non letto: nessun numero nuovo.
 
 > 🎬 **2026-12-04 12:28 — È nata la squadra video, con lo standard dei video che girano.**
 >

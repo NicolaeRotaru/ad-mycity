@@ -2387,13 +2387,12 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-## Firma la prova del modello video grande su vast.ai, con tetto 2,50 $ (aggiunta 2026-12-04 12:50)
+## Firma la prima prova del generatore di video su vast.ai, con tetto 2,50 $ (aggiunta 2026-12-04 12:50)
 - **Reparto:** @tecnico-video-ai.
 - **Colore:** 🔴. Spesa: restano 2,68 $ su 10.
-- **Contenuto:** il modello grande Wan 2.2 A14B sulle 3 scene coi difetti, poi la rifinitura a 1080×1920, in una sola accensione. Piano: consegne/social/video-virali/ricerca-qualita-2026-12-04.md.
-- **Cosa cambia:** vediamo se toglie le cose che appaiono dal nulla, prima di rifare i reel.
+- **Contenuto:** creativi/generatore, piano esempi/pane-quotidiano.json: Wan 2.2, 3 varianti a scena, giudice, rifinitura. Stima 1 $.
+- **Cosa cambia:** vediamo se il generatore regge sulla scheda vera e quanto costa davvero un reel.
 - **Se va bene:** «ok prova grande».
-
 ---
 
 ## Scegli cosa fare del controllo sui fogli della visita, bocciato tre volte (aggiunta 2026-12-03 23:25)

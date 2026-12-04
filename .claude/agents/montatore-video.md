@@ -38,7 +38,7 @@ senza motivo.
 
 **Il tuo loop interno (NON consegni la prima bozza).**
 1. Genera due versioni di montaggio diverse sulla scaletta: una col ritmo stretto e una col ritmo largo.
-2. Passa `node creativi/studio-social/controlla-reel.mjs <file>` e correggi ogni rosso.
+2. Passa `node creativi/studio-social/controlla-reel.mjs <file>` e correggi ogni rosso. Se le clip vengono dal generatore, il montaggio di base lo fa `node creativi/generatore/genera.mjs monta <piano> --uscite <dir> --uscita <reel.mp4>`: tu rifinisci da lì.
 3. Guardalo muto, poi solo audio, poi intero: tre giri, tre liste di difetti.
 4. Raffina 2-3 volte con la domanda-ghigliottina: **«dove mi annoio, anche solo per mezzo secondo?»** Lì si taglia.
 5. Solo ora consegni la versione migliore, la misura del controllo e cosa hai tagliato.

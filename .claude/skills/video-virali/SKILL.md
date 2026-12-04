@@ -37,6 +37,9 @@ Non ho potuto guardare i video virali su TikTok e Instagram: da qui non si apron
 > Dove stanno i pezzi (4/12/2026): `controlla-reel.mjs` è su questo ramo. `vast-genera.mjs`, `vast/lavoro.py`,
 > `controlla-clip.py`, `suoni.py` e `google-ai.mjs` sono sul ramo delle settimane 3-4 (`ccr-bf9b3bc6-dbtg0t`) e arrivano su
 > `main` quando Nicola unisce quella richiesta. Le fonti della ricerca: `consegne/social/video-virali/ricerca-2026-12-04.md`.
+> **Il generatore (4/12 pomeriggio):** la catena della sezione 7-bis messa in fila da un programma solo, `creativi/generatore/`
+> (leggi `LEGGIMI.md`). `node genera.mjs controlla <piano>` ferma la scaletta sbagliata prima di spendere; `prepara --tetto` scrive
+> il lavoro per la scheda (🔴 accenderla); `monta` fa il reel e lo passa da `controlla-reel.mjs`; `prova-finta` prova tutto senza scheda.
 
 ### 1. Prima di tutto: a cosa serve il video (gli obiettivi di MyCity)
 Un video buono è un video che **sposta euro verso un negozio vero**: la stella polare di MyCity sono gli «euro spostati verificati» (`registro-fatti.json`, `metriche.stella-polare`). Le visualizzazioni sono un mezzo. Il negoziante non compra like: compra «più incassi con meno fatica» (`CONTESTO_BUSINESS.md` §2.1, §4.6).
