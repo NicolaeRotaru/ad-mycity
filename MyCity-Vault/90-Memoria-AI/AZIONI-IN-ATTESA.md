@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-04 12:59** — Automatico: **85 aperte · 151 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-04 22:11** — Automatico: **101 aperte · 162 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -30,6 +30,197 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 <!-- radiografia-totale-sito-3-9 -->
 
 <!-- fasce-nuove-della-cassa -->
+
+### 🔴 #325 — Decidi come il sito dice il prezzo ai negozi · ⏳ accodata 2026-12-04 16:05 · @pricing-scientist
+
+**In parole semplici.** Su tutto il sito, e anche nella nuova pagina d'ingresso, la frase del prezzo dice: «Nessun canone finché non incassi con MyCity». Chi la legge capisce che dopo il primo incasso arriva un canone. Ma il 2 dicembre hai deciso che stare su MyCity non costa niente: gli abbonamenti sono i servizi, a parte.
+Esempio: la titolare di una merceria arriva dal link della sua associazione e legge «entrare è gratis». Subito sotto legge «nessun canone finché non incassi», e si chiede quanto pagherà dopo.
+
+**Cosa cambia per te.** Con la frase giusta il messaggio delle associazioni e la pagina dicono la stessa cosa. Il negozio non scopre un dubbio sul prezzo proprio quando decide se entrare.
+
+**Cosa devi fare tu.** Scegliere la frase. Propongo: «Entrare su MyCity è gratis, senza canone. Paghi il 10% solo su quello che vendi tramite MyCity.» Poi decidere se cambiarla anche nei Termini del sito, che usano la stessa frase.
+
+**Cosa non ho verificato.** Se nei Termini la frase ha un peso legale diverso. Va chiesto al legale prima di cambiarla lì.
+
+Cosa cambia: la frase del prezzo dice «gratis, senza canone» su tutte le pagine dei negozi, invece di lasciar intendere un canone dopo il primo incasso.
+Se va bene: il reparto tecnico cambia la frase in un ramo del sito; i Termini li cambia solo dopo il parere del legale.
+
+Dettagli: la frase viene da `fraseCanone` in `app/seller/earnings/commissione.ts`, nel ramo con l'abbonamento spento. La usano `FRASE_PREZZO_NEGOZI` e `CANONE_NEGOZI`. Compare su home, `/sell`, FAQ, aiuto, area venditori, Termini e `/entra`. Il fatto è `pricing.mycity_gratuita` nel registro. L'ha trovata il collaudo del 4/12 sulla pagina `/entra`.
+
+---
+
+### 🔴 #324 — Fai rileggere a un avvocato le due bozze di contratto per chi porta i negozi · ⏳ accodata 2026-12-04 15:50 · @legale-contrattualista
+
+**In parole semplici.** Sono pronte due bozze. La prima è il contratto per un fornitore che ci segnala dei negozi, per esempio la torrefazione. La seconda è la convenzione con un'associazione. Le ha scritte un agente, non un avvocato: prima di usarle serve una rilettura vera.
+Esempio: la torrefazione segnala un bar che prende il Base. Il bar paga 50 € a gennaio e 100 € a febbraio, e a marzo la torrefazione riceve 100 € una volta sola.
+
+**Cosa cambia per te.** Con la rilettura puoi firmare con la torrefazione e con le associazioni senza il rischio che il rapporto diventi un contratto d'agenzia, con contributi e indennità.
+
+**Cosa devi fare tu.** Tre risposte e un avvocato. Le risposte: il compenso di 100 € è più IVA o IVA compresa? Il tetto di 10 negozi pagati per contratto va bene? Il mese gratis per i soci delle associazioni si somma ad altre promozioni? Poi scegli l'avvocato a cui mandare le bozze.
+
+**Cosa non ho verificato.** Gli articoli del codice civile citati e il trattamento fiscale: da qui Normattiva non si apre. Non so se MyCity è una società o una ditta individuale, e cambia ritenuta e IVA.
+
+Cosa cambia: la torrefazione e le associazioni possono firmare un accordo scritto e controllato, invece di una stretta di mano.
+Se va bene: con le tue tre risposte aggiorno le bozze, scrivo la lettera di accompagnamento per l'avvocato e segno l'esito nel quaderno legale.
+
+Dettagli: le bozze sono `consegne/strategia/2026-12-04-negozi-tramite-altri/contratti/segnalazione-occasionale.md` e `contratti/convenzione-associazione.md`. In cima a ciascun file ci sono i punti da guardare per primi. Il primo è il tetto contro il rischio agenzia, all'art. 5 della segnalazione. Seguono l'indennità all'art. 9.5, ritenuta e IVA all'art. 4.6, la privacy all'art. 7.3 e la contitolarità all'art. 4.3 della convenzione.
+
+---
+
+### 🔴 #323 — Cerca sei agenti nuovi, dopo aver deciso il compenso · ⏳ accodata 2026-12-04 15:50 · @people-talent
+
+**In parole semplici.** Gli agenti sono l'unico canale che produce già qualcosa. Per arrivare a 10 servono 6 persone nuove. Le cerchiamo fra i rappresentanti di commercio, i negozianti in pensione e gli studenti della Cattolica di Piacenza.
+Esempio: un rappresentante che passa già ogni mese in 40 botteghe del centro porta MyCity nello stesso giro, senza fare strada in più.
+
+**Cosa cambia per te.** Con sei agenti in più il canale può raddoppiare. Solo però se i preventivi si fanno accettare al banco (carta #321): oggi ne è stato accettato 1 su 11.
+
+**Cosa devi fare tu.** Prima decidere il compenso, con la carta #317. Poi scrivere «ok 323». Partono tre cose gratuite: la registrazione di MyCity sul portale stage della Cattolica, l'annuncio su Indeed e una telefonata a Confcommercio per sapere se a Piacenza c'è un gruppo di agenti di commercio.
+
+**Cosa non ho verificato.** Il recapito attuale del servizio stage della Cattolica: quello trovato è del 2019. I listini di Subito vengono da recensioni.
+
+Cosa cambia: entro fine gennaio la squadra degli agenti può passare da 4 a 10 persone.
+Se va bene: preparo il testo finale dell'annuncio col compenso deciso e la traccia della telefonata di selezione, da dieci minuti.
+
+Dettagli: piano completo in `consegne/strategia/2026-12-04-negozi-tramite-altri/H-agenti-da-4-a-10.md`. Prima di cercarne di nuovi conviene capire cosa fa l'agente che ha fatto 6 preventivi su 11 (file `I-dove-si-fermano-i-preventivi.md`).
+
+---
+
+### 🔴 #322 — Firma un buono di 5 euro sul primo ordine nei negozi nuovi · ⏳ accodata 2026-12-04 15:50 · @growth-monetizzazione
+
+**In parole semplici.** Il rischio più grande del piano è un negozio che entra e non riceve ordini. Lo racconta alla sua associazione, e l'associazione smette di aiutarci. Un buono di 5 € sul primo ordine aiuta i primi clienti a provare.
+Esempio: una cliente abituale della gastronomia riceve dal titolare il link «ordina da me». Al primo ordine ha 5 € di sconto, pagati da MyCity. La gastronomia incassa il prezzo pieno.
+
+**Cosa cambia per te.** Il costo massimo è 1.000 €, cioè 200 primi ordini. Si ferma da solo al tetto. Vale solo per il primo ordine di un cliente in un negozio nuovo.
+
+**Cosa devi fare tu.** Scrivere «ok 322», oppure cambiare la cifra o il tetto.
+
+**Cosa non ho verificato.** Che il sito sappia già fare uno sconto pagato da MyCity sul primo ordine, con un tetto. Va controllato prima di prometterlo. La verifica legale dice che uno sconto sul primo ordine si può fare; un buono regalo invece sarebbe un concorso a premi.
+
+Cosa cambia: nel periodo di Natale i primi negozi ricevono i primi ordini, e a gennaio le associazioni vedono negozi che vendono.
+Se va bene: il reparto tecnico controlla come attivarlo nel sito; se serve codice, lo fa in un ramo e te lo porta da unire.
+
+Dettagli: proposta 2 della sezione 1 di `consegne/strategia/2026-12-04-negozi-tramite-altri/G-revisione-da-esperti.md`. Il tetto di 1.000 € è una stima dell'esperto, non un calcolo sui dati.
+
+---
+
+### 🔴 #321 — Di' agli agenti di far accettare il preventivo al banco e di ripassare dai dieci aperti · ⏳ accodata 2026-12-04 15:50 · @sales-ops
+
+**In parole semplici.** Gli agenti hanno fatto 11 preventivi a negozi veri in otto giorni. Ne è stato accettato 1, al banco, 27 minuti dopo. Gli altri 10 sono ancora aperti: nessuno li ha accettati dopo che l'agente era uscito. Quattro sono stati scritti di sera o di notte, quando il titolare non c'era.
+Esempio: l'agente fa il preventivo con il titolare davanti, e il titolare lo accetta dal suo telefono prima che l'agente esca. Se non ha tempo, si fissa il giorno in cui l'agente ripassa.
+
+**Cosa cambia per te.** I dieci negozi aperti hanno già ascoltato un agente: sono i più vicini al sì. Se ne accettano tre entro il 12 dicembre, i negozi che hanno accettato passano da 1 a 4.
+
+**Cosa devi fare tu.** Scrivere «ok 321». Il messaggio agli agenti lo mandi tu, nel vostro canale. È pronto qui sotto.
+
+**Cosa non ho verificato.** Se il link del preventivo è arrivato davvero ai titolari e se l'hanno aperto: il sito non lo registra. Il conto è piccolo, 11 preventivi: è una tendenza, non una legge.
+
+Cosa cambia: entro sabato 12 dicembre ognuno dei 10 negozi col preventivo aperto riceve una seconda visita, e chi dice no viene segnato.
+Se va bene: lunedì 14 dicembre conto quanti preventivi sono stati accettati e per quale agente, e lo scrivo nel quaderno di vendite.
+
+Contenuto (messaggio agli agenti):
+> Ciao, una cosa che abbiamo visto nei numeri di questa settimana. L'unico preventivo accettato è stato accettato al banco, con te davanti. Quelli lasciati da accettare dopo sono ancora tutti aperti.
+> Da oggi due regole. 1. Il preventivo si fa e si accetta lì, con il titolare e il suo telefono; se non ha tempo, fissi il giorno in cui ripassi. 2. Entro sabato 12 dicembre ripassi dai tuoi preventivi aperti e li fai accettare al banco, oppure mi dici perché no.
+> Grazie, il lavoro di questi giorni conta.
+
+Dettagli: analisi in `consegne/strategia/2026-12-04-negozi-tramite-altri/I-dove-si-fermano-i-preventivi.md`. Fonte: tabelle `profiles` e `preventivi_con_codice`, lette il 4/12 verso le 15:35. Preventivi per agente: 6, 2, 2, 1.
+
+---
+
+### 🟡 #320 — Approva il negozio che ha accettato il preventivo, prima della visita di domani alle 10 · ⏳ accodata 2026-12-04 15:50 · @onboarding-negozi
+
+**In parole semplici.** Il 3 dicembre alle 12:50 un negozio ha accettato il preventivo di un agente e ha chiesto l'approvazione. È l'unico negozio vero arrivato dagli agenti fino in fondo. La sua richiesta aspetta da più di un giorno.
+Esempio: domani, sabato 5 dicembre alle 10:00, c'è la visita che il titolare ha scelto. Se arriva lì con la pagina già approvata, vede subito che MyCity mantiene quello che dice.
+
+**Cosa cambia per te.** Il negozio diventa visibile e può cominciare a vendere. È il secondo negozio vero sul sito, dopo Pane Quotidiano.
+
+**Cosa devi fare tu.** Aprire la pagina admin degli utenti, controllare i dati e approvarlo. Il nome è nella chat e nella pagina privata.
+
+**Cosa non ho verificato.** Se i dati del negozio sono completi: partita IVA e IBAN risultano vuoti, come per tutti gli altri. Non so se per l'approvazione servono.
+
+Cosa cambia: il negozio che ha accettato il 3 dicembre è online prima della visita di sabato 5 alle 10:00.
+Se va bene: dopo la visita il negozio aggiunge i prodotti, e lo seguo fino al primo ordine.
+
+Dettagli: `profiles.approval_status = pending` dal 3/12 12:50, `preventivi_con_codice.visita_il` 5/12 10:00. Approvare un venditore non lo può fare la macchina: il database è in sola lettura.
+
+---
+
+### 🔴 #319 — Decidi chi va ai cinque o sei incontri con chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @ad
+
+**In parole semplici.** Con la strategia dei portatori nessuno va più nei negozi. Restano cinque o sei incontri fra dicembre e gennaio, con chi i negozi li ha già: Vita in Centro, Confesercenti, la torrefazione col preventivo aperto, poi Unione Commercianti, CNA e Libera Artigiani. Sono incontri da venti minuti, non visite di vendita.
+Esempio: il 15 dicembre, venti minuti con il presidente di Vita in Centro. Si ascolta cosa serve ai soci, si mostra la pagina di Pane Quotidiano dal telefono e si chiede una cosa sola: un messaggio ai soci col loro nome, la prima settimana di gennaio.
+
+**Cosa cambia per te.** Se vai tu, preparo per ogni incontro il foglio con le tre domande, le obiezioni e le risposte, e l'allenatore delle visite ti fa provare prima. Se mandi un agente, lo stesso foglio va a lui.
+
+**Cosa devi fare tu.** Dirmi «vado io» oppure il nome dell'agente.
+
+**Cosa non ho verificato.** Che i presidenti accettino l'incontro: le richieste partono solo con la carta #316.
+
+Cosa cambia: cinque o sei incontri da venti minuti fra il 14 dicembre e la fine di gennaio, al posto delle visite in negozio.
+Se va bene: per ogni sì preparo il foglio dell'incontro e, se vai tu, una prova con l'allenatore il giorno prima.
+
+Dettagli: il foglio base è la sezione 7 di `consegne/strategia/2026-12-04-negozi-tramite-altri/KIT-PORTATORI.md`; l'allenatore è il senior `allenatore-vendita`.
+
+---
+
+### 🔴 #317 — Decidi cosa diamo a chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @growth-monetizzazione
+
+**In parole semplici.** Chi porta i negozi deve averci un guadagno, altrimenti non lo fa. La regola è una sola: paghiamo solo quando incassiamo, e una volta sola. La verifica legale ha cambiato la mia prima idea, una percentuale per un anno: un compenso che continua, a chi porta negozi con regolarità, per la legge somiglia a un contratto da agente di commercio, con contributi e indennità.
+- Un'azienda che segnala, come una torrefazione o il tecnico della cassa, riceve 100 € una volta sola per ogni attività che prende un abbonamento e paga il secondo mese. Serve un contratto di segnalazione occasionale di una pagina.
+- Un'associazione non riceve soldi, così resta neutrale. Ai suoi soci diamo il primo mese di servizi gratis invece che a metà, e a lei un resoconto ogni tre mesi.
+- Un negozio che porta un collega riceve un mese di Base gratis per ogni collega che entra e accende la vetrina.
+- Un commercialista non riceve soldi: il suo codice glielo vieta. Può consigliarci gratis, e lo sconto va ai suoi clienti.
+Esempio: la torrefazione porta un bar che prende il Base. Il bar paga 50 € il primo mese e 100 € il secondo. Dopo il secondo pagamento la torrefazione riceve 100 €. Nel primo anno quel bar porta a MyCity 1.150 €.
+
+**Cosa cambia per te.** I portatori hanno un motivo per parlare di MyCity. Il costo c'è solo quando un negozio paga davvero. Sui negozi entrati gratis non paghiamo nessuno.
+
+**Cosa devi fare tu.** Scrivere «ok 317», oppure cambiare la cifra. Tocca i prezzi, quindi decidi tu. E dirmi tre cose sugli agenti che hai già: li paghi una volta per negozio o con una percentuale che continua? Quanti negozi ha portato ciascuno? MyCity è una società o una ditta individuale? Servono per inquadrarli bene.
+
+**Cosa non ho verificato.** Il parere è di un agente, non di un avvocato, e i siti ufficiali di Garante e Normattiva da qui non si aprivano. Prima di firmare i contratti veri serve un avvocato.
+
+Cosa cambia: ogni portatore sa cosa riceve prima di cominciare. MyCity paga un'azienda solo dopo aver incassato due mesi dal negozio che ha portato.
+Se va bene: scrivo il registro dei fatti, le bozze del contratto di segnalazione e della convenzione con le associazioni per l'avvocato, e le righe dell'offerta nei messaggi della carta #316.
+
+Dettagli: sezioni 7 e 8 di `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`. Il parere è in `D-verifica-legale.md`, leve da 3a a 3d. Le norme sono gli art. 1742 e 1751 del codice civile, Enasarco, il codice dei commercialisti dal 1/4/2024 e la ritenuta dell'art. 25-bis del DPR 600/73. Oggi il primo mese è a metà prezzo per tutti (`sdg.abbonamenti`).
+
+---
+
+### 🔴 #316 — Fai i primi tre contatti: la torrefazione col preventivo aperto, Vita in Centro e Confesercenti · ⏳ accodata 2026-12-04 14:53 · @relazioni-istituzionali
+
+**In parole semplici.** Sono i primi tre portatori, scelti perché sono i più veloci a dire sì. La torrefazione ha già il preventivo di un agente, non ancora accettato, e porta il caffè a tanti bar. Vita in Centro ha oltre 200 soci, tutti nel centro. Confesercenti ha una presidente nuova che cerca progetti per i negozi di vicinato.
+Il primo contatto con le due associazioni è una telefonata all'ufficio, non un'email. La verifica legale lo dice chiaro: un'email a chi non ci conosce è già pubblicità, anche se va a un'associazione. L'email parte dopo, quando ci dicono «mandateci una mail».
+Esempio: chiami la segreteria di Vita in Centro, chiedi venti minuti col presidente e poi mandi l'email che ti chiedono, già pronta.
+
+**Cosa cambia per te.** Se dicono sì, la prima settimana di gennaio le associazioni scrivono ai loro soci col loro nome. È proprio quando le luci di Natale si spengono e il bando del Comune chiude.
+
+**Cosa devi fare tu.** Scrivere «ok 316». I numeri delle due associazioni sono quelli pubblici dei loro uffici. La torrefazione si chiama solo dopo che ha accettato il preventivo al banco (carta #321). La chiami tu o l'agente che l'ha visitata.
+
+**Cosa non ho verificato.** I numeri delle associazioni sui loro siti ufficiali, che da qui non si aprono, e il nome del referente della torrefazione. E se l'offerta fra parentesi quadre resta: dipende dalla carta #317.
+
+Cosa cambia: tre portatori sanno di MyCity entro l'11 dicembre, e possono parlarne ai loro soci e clienti a gennaio.
+Se va bene: per ogni risposta preparo l'incontro (carta #319) e lo segno nel quaderno di relazioni istituzionali.
+
+Dettagli: i testi sono nelle sezioni 2, 3 e 4 di `consegne/strategia/2026-12-04-negozi-tramite-altri/KIT-PORTATORI.md`. Le schede degli enti sono in `A-moltiplicatori-piacenza.md`. La regola sui contatti è la leva 2 di `D-verifica-legale.md`, cioè l'art. 130 del Codice privacy. Nomi e recapiti completi stanno nella pagina privata di Nicola, non nel repository pubblico.
+
+---
+
+### 🔴 #315 — Chiedi al Comune se il bando dei negozi del centro paga anche sito e social · ⏳ accodata 2026-12-04 14:53 · @relazioni-istituzionali
+
+**In parole semplici.** Il Comune ha aperto un bando da 400.000 € per negozi, botteghe e bar del centro. Rimborsa il 60% delle spese, da 3.000 a 20.000 € per attività, e chiude alle 18 di lunedì 11 gennaio 2027. Le associazioni stanno già telefonando ai negozi per farli aderire all'Hub urbano, che è la condizione per chiederlo.
+Otto fonti confermano il bando e citano la «digitalizzazione» fra le spese ammesse. Però il bando paga investimenti: non sappiamo se un canone mensile conta.
+Esempio: se rientrano, un negozio che prende il Premium potrebbe metterlo fra le spese del suo progetto, accanto alla vetrina o agli arredi.
+
+**Cosa cambia per te.** Se la risposta è sì, abbiamo il motivo più forte per cui un negozio del centro entra adesso. Se è no, lo sappiamo e non lo diciamo a nessuno. In nessun caso si promette l'esito del bando.
+
+**Cosa devi fare tu.** Scrivere «ok 315». L'email è pronta: la mandi tu, o mi dici di mandarla dall'indirizzo di MyCity.
+
+**Cosa non ho verificato.** Il testo ufficiale del bando: il sito del Comune da questa sessione non risponde. Il recapito dell'ufficio va preso dalla pagina del bando prima di mandare. In alternativa alla mail c'è lo sportello tecnico del Comune, il giovedì in via Beverora.
+
+Cosa cambia: sappiamo se possiamo dire ai negozi del centro che il bando del Comune copre anche i servizi digitali.
+Se va bene: con il sì scrivo la frase giusta nei messaggi ai soci. Preparo anche il preventivo della parte digitale per chi fa domanda. Con il no tolgo il bando da tutti i testi.
+
+Dettagli: testo nella sezione 1 di `consegne/strategia/2026-12-04-negozi-tramite-altri/KIT-PORTATORI.md`. Fonti: comune.piacenza.it/it/news/bando-imprese, piacenzasera.it (ottobre 2026), unionecommerciantipc.it. Il recapito dell'ufficio è quello indicato nella pagina del bando. Domande su digital-desk.it/piacenza.
+
+---
 
 ### 🔴 #304 — Decidi come chiudere la falla di privacy trovata dalla radiografia · ⏳ accodata 2026-12-04 17:35 · @ad
 
@@ -217,26 +408,6 @@ Dettagli: il piano è `consegne/social/campagne/2027-01-piacenza-accesa/PIANO-PU
 
 ---
 
-### 🔴 #295 — Fai controllare a un esperto il rischio di concorso a premi · ⏳ accodata 2026-12-03 23:20, superata 2026-12-04 00:24 · @legale-privacy
-
-**Stato:** 🗄️ SUPERATA 2026-12-04 00:24. Era per il via del 7 dicembre. La campagna ora parla solo ai titolari (Nicola, 2026-12-04 00:10): niente più nomine dei cittadini e niente video regalati alle botteghe scelte, quindi il dubbio sul concorso a premi non c'è più. La card resta qui come storia.
-
-**In parole semplici.** Nella campagna di MyCity le persone scrivono il nome di una bottega, e noi ne scegliamo fino a tre a settimana per dedicare loro un video. Chi scrive non riceve niente e non compra niente. Per questo, secondo me, non è un concorso a premi.
-C'è però un dubbio. La legge sui concorsi (DPR 430/2001) vale anche per i premi dati ai negozianti. Un video regalato a una bottega scelta perché la nominano in tanti potrebbe essere letto così.
-
-**Cosa cambia per te.** Se un esperto conferma, la campagna parte com'è lunedì 7 dicembre. Se ha dubbi, la soluzione è semplice. Chiamiamo il video «un racconto che dedichiamo alla bottega», non «un regalo». E scegliamo le botteghe con un criterio nostro, non contando i voti. Cambiano poche righe.
-
-**Cosa devi fare tu.** Far leggere il carosello delle regole dell'8 dicembre e il documento della campagna a un consulente, o al commercialista, entro sabato 5 dicembre. Poi dirmi la risposta.
-
-**Cosa non ho verificato.** Questo non è un parere legale: è la mia lettura delle regole.
-
-Cosa cambia: la campagna parte senza il rischio di essere scambiata per un concorso a premi non dichiarato.
-Se va bene: segno il parere in memoria e lascio i testi come sono, oppure li cambio come dice l'esperto.
-
-Dettagli: le regole sono nel pezzo `mc-2026-12-08-campagna`. Le stesse sono in `mc-2027-01-08-feed`. Il resto è nella sezione «Privacy e regole» di `CAMPAGNA.md`.
-
----
-
 ### 🔴 #294 — Chiedi a Pane Quotidiano il sì per la prima vetrina accesa · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:43 · @content-social
 
 **In parole semplici.** Nella campagna c'è una via disegnata: ogni vetrina accesa è un negozio entrato su MyCity. Giovedì 10 dicembre esce il benvenuto a Pane Quotidiano (card #287). La stessa sera la sua vetrina può diventare la prima accesa, col nome sulla tenda. Serve il suo sì, e conviene chiederlo nello stesso messaggio della #287.
@@ -276,6 +447,8 @@ Dettagli: le foto sono nei campi `foto_ai` dei calendari, le clip in `video_ai`.
 
 ### 🔴 #292 — Dimmi se la campagna per i negozianti parte il 7 dicembre · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:17 · @ad
 
+> **Nota dell'AD, 2026-12-04 14:53.** Nicola oggi ha chiesto di far entrare i negozi tramite altri, senza andare lui nei negozi. Quindi la riga «passare in negozio da chi dice sì» qui sotto non vale più. Chi scrive ENTRO riceve il link per iscriversi da solo, oppure lo richiama un agente. La campagna resta com'è. Strategia: `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`, carte #315-#319.
+
 **In parole semplici.** «Piacenza resta accesa» ora parla solo ai titolari, come hai deciso alle 00:10: deve convincere i negozi a entrare su MyCity. Parte lunedì 7 dicembre e va fino al 31 gennaio.
 La frase è: le luci di Natale si spengono il 6 gennaio, la tua vetrina può restare accesa. Ogni pezzo risponde a una paura del negoziante con un fatto: quanto costa, chi fa il lavoro, chi consegna, di chi sono i clienti. L'invito è sempre lo stesso: scrivere ENTRO in privato.
 Esempio: lunedì 7 dicembre alle 20:30, a negozio chiuso, esce il reel del lancio. Si apre con «Il 6 gennaio queste luci si spengono», per chi ha un negozio a Piacenza. Dice che i clienti possono ordinare anche a negozio chiuso, che entrare non costa niente e che pagina e consegne le facciamo noi.
@@ -295,23 +468,6 @@ Cosa cambia: dal 7 dicembre MyCity ha una campagna di otto settimane che chiede 
 Se va bene: la sessione nuova monta i video col metodo nuovo prima del 7.
 
 Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMPAGNA.md`. Dicembre: `consegne/social/mycity/calendario-campagna-dicembre-2026.json`, 28 pezzi tutti con `sostituisce`. I 3 post della via: `dicembre-via-se-cresce.json`. Collaudo: `consegne/social/collaudo-campagna-titolari.md`. Interruttore del paragone: `CONFRONTO` nei due generatori. Gennaio: `consegne/social/mycity/calendario-gennaio-2027.json`. L'archivio dei cittadini: `campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/`.
-
----
-
-### 🟡 #291 — Scegli come continuare la ricerca dei difetti del sito dopo l'onda 3 · ⏳ accodata 2026-12-03 18:16 · @ad
-
-**In parole semplici.** L'onda 3 della ricerca dei difetti è finita alle 18:05 con 17 gravi nuovi. Ha speso circa 210 $ su 225. Per restare sotto il tetto ho fermato due sessioni a metà, e 13 lotti di ricerca sono rimasti da fare.
-
-**Cosa cambia per te.** L'onda 4 non è partita da sola. La tua regola la permetteva, ma l'onda 3 è rimasta sotto il tetto solo grazie al taglio. Oggi un lotto costa circa 9 $, non 2,5 come stimato. Con 135 $ l'onda 4 fa circa 15 lotti su 20.
-
-**Cosa devi fare tu.** Scegliere una strada e dirla all'AD. Prima strada: l'onda 4, circa 180 $ per finirla. Seconda: i 13 lotti rimasti, circa 120 $. Terza: tutte e due, circa 300 $. Quarta: subito il controllore finale.
-
-**Cosa non ho verificato.** Otto dei 17 gravi non hanno ancora un verificatore: li controlla il controllore finale. Per esempio, chi sceglie il ritiro in negozio legge ancora «paga alla consegna».
-
-Cosa cambia: con l'onda 4 o i lotti rimasti si trovano altri difetti, e si spende di più; col controllore finale si chiude prima.
-Se va bene: l'AD apre la regia nuova dal foglio di passaggio e parte con la strada scelta.
-
-Dettagli: quaderno `consegne/radiografia/2026-12-02-tutto/REGIA.md`, passaggio `PASSAGGIO-3.md` nella stessa cartella, PR ad-mycity#1197 in bozza.
 
 ---
 
@@ -586,28 +742,6 @@ Se va bene: l'AD prova il flusso su una riga di prova già pubblicata, ti mostra
 
 ---
 
-### 🟡 #266 — Guarda il ricontrollo del sito e unisci la richiesta, se ti va bene · ⏳ accodata 2026-11-26 15:30 · @ad
-
-**Stato:** ⏳ in attesa di Nicola, senza fretta
-
-**In parole semplici.** Oggi quattro sessioni hanno riletto 272 difetti aperti del sito: 45 su 272 non ci sono più. Le voci aperte passano da 598 a 553.
-Per esempio: l'avviso per un ordine non accettato ora parte dopo 5 minuti, non dopo un'ora, e la voce si chiude.
-
-**Cosa cambia per te.** Il registro dei difetti del sito dice il vero su 272 voci in più. È costato 64,73 $, contro 77,04 $ del preventivo.
-
-**Cosa devi fare tu.** Primo: guardare e unire la richiesta ad-mycity#1030. Secondo, solo se vuoi: dirmi se nascondere nel registro i titoli delle 9 falle trovate fra le voci aperte. Io non l'ho fatto, perché sono pubblici da settimane e la riparazione deve vederli. Terzo: firmare la riscrittura del passo della guida che accende lo sforzo massimo delle sessioni, che oggi non funziona più.
-
-**Cosa non ho verificato.** I 40 minori chiusi vengono dalla lettura del codice, senza un secondo agente. Diciassette voci non si potevano verificare da qui, perché serve il sito vero.
-
-Cosa cambia: il registro del sito scende a 553 voci aperte, con 62 gravi e 5 bloccanti.
-Se va bene: la riparazione in corso lavora su una lista più corta e più vera.
-
-- **Colore:** 🟡
-- **Reparto:** ad
-- **Dettagli tecnici:** referto `consegne/audit/2026-11-26-radiografia.md`, quaderno `consegne/radiografia/2026-11-26-ricontrollo/REGIA.md`, ramo `ccr-aa566c13-nvkbaw`.
-
----
-
 ### 🔴 #265 — Apri Google Cloud e DataForSEO per il rapporto dell'imprenditore, e di' se accetti il rischio sulle recensioni · ⏳ accodata 2026-11-26 14:55 · @builder-automazioni
 
 **Stato:** ⏳ in attesa di Nicola (corretta alle 14:58 col parere legale)
@@ -784,23 +918,6 @@ Se va bene: la regista divide le voci, apre le quattro sessioni e le sorveglia o
 
 ---
 
-### 🟡 #244 — Scegli cosa fare col controllo della macchina bocciato due volte · ⏳ accodata 2026-11-15 06:23
-
-**✅ Fatto il 15/11 alle 07:24.** Nicola ha scritto «ok 244 b». Il taglio della #956 lo fa una sessione corta aperta dall'AD.
-
-**In parole semplici.** Stanotte la regista dell'onda 2 ha costruito due controlli per la macchina. Uno, quello del glossario dei numeri, ha retto al secondo collaudo. L'altro, il sorvegliante che distingue i programmi morti dai freni staccati, è stato bocciato due volte. Ha ancora un difetto grave: dei programmi morti nelle sottocartelle danno allarmi gravi falsi.
-
-**Cosa cambia per te.** Esempio: finché non scegli, la richiesta della macchina #956 non si può unire. E con lei resta fuori anche il controllo del glossario, che invece funziona.
-
-**Cosa devi fare tu.** Al terzo rosso la scelta è tua. «a» semplifica: si tiene solo la parte che regge e si toglie quella delle sottocartelle. «b» restringi: il sorvegliante esce dalla #956, e il glossario entra da solo. «c» un terzo giro. La correzione interrotta è già scritta, ma non è collaudata.
-
-**Cosa non ho verificato.** Quanto costa la «c»: il secondo giro si è fermato a metà per il tetto dell'onda 2.
-
-Cosa cambia: con la «b» il controllo del glossario entra subito, e il sorvegliante torna nel cantiere.
-Se va bene: la regista della fase 1 o l'AD preparano la versione scelta, e la #956 diventa unibile.
-
----
-
 ### 🟡 #243 — Leggi nell'app quanto del limite settimanale è già usato · ⏳ accodata 2026-11-15 06:23
 
 **In parole semplici.** Tutto il piano per chiudere più difetti si appoggia a un numero: quanto del limite di questa settimana è già speso. Oggi lo stimo da una tua frase del 12/11, che vale solo come tetto.
@@ -930,29 +1047,6 @@ Il piano completo, con le variabili per nome, i costi e cosa non si può provare
 
 ---
 
-### 🟡 #231 — Decidi se fare un quarto giro per i difetti rimasti senza verifica · ⏳ accodata 2026-11-06 19:17
-
-> ✅ FATTO 2026-11-07 00:34 — Il quarto giro ha rifatto gli 8 difetti, e sono veri tutti e 8. Entrano nel registro come una falla riservata grave (R310) e 7 minori. Le voci aperte passano da 688 a 696.
-
-**In parole semplici.** Nella radiografia ogni difetto va rifatto da un verificatore che non l'ha trovato. Per due gruppi non è stato possibile. Il prompt vieta un quarto giro senza di te.
-
-**Cosa cambia per te.** Esempio: un difetto trovato alla fine dice che un negozio con Stripe a metà legge «pagamenti pronti». Il server però non gli manda i soldi. Oggi non è nel registro, perché nessuno l'ha rifatto.
-
-**Cosa devi fare tu.** Scegliere una di tre strade. Un quarto giro piccolo per gli 8 difetti in chiaro. Una sessione nuova per le falle riservate. Oppure niente, e restano scritti come «non verificati».
-
-**Cosa non ho verificato.** Proprio questi difetti: per questo esiste la carta.
-
-Cosa cambia: col quarto giro, 8 difetti in chiaro entrano nel registro o vengono scartati; con la sessione nuova, le falle riservate hanno una seconda verifica.
-Se va bene: lancio i verificatori, al massimo 4 agenti per il quarto giro, e aggiorno registro e referto.
-
-**I due gruppi.**
-- Il terzo giro ha lasciato 8 difetti senza verificatore: 2 gravi e 6 minori. Uno dei gravi tocca la privacy dei clienti, e lo descrivo solo in chat. Ci sono anche 2 sospetti di sicurezza, solo contati.
-- Le 16 falle riservate nuove e i 37 ricontrolli delle vecchie. Il filtro di sicurezza del modello ha fermato l'agente che doveva passarle ai verificatori.
-
-Fonti: `consegne/audit/2026-11-06-radiografia.md` e il diario della radiografia.
-
----
-
 ### 🟡 #230 — Rispondi alle domande delle dodici sessioni della radiografia · ⏳ accodata 2026-11-06 19:17
 
 **In parole semplici.** Le dodici sessioni hanno lasciato 33 domande per te, tolti i doppioni. Sono raccolte in un file solo, con la sessione che le ha fatte.
@@ -967,57 +1061,6 @@ Cosa cambia: ogni risposta chiude un dubbio del referto, e alcune decidono se un
 Se va bene: scrivo le risposte nel registro dei fatti e aggiorno i difetti che dipendono da loro.
 
 Fonte: `consegne/audit/2026-11-06-radiografia-12-sessioni/domande-per-nicola.md`.
-
----
-
-### 🔴 #229 — Revoca i token vecchi su GitHub, poi lancia la radiografia in 12 sessioni · ⏳ accodata 2026-11-06 02:30
-
-> ✅ FATTO 2026-11-07 00:37 — Il token pubblicato l'11/7 non c'è più. Resta solo quello del Pannello, nato il 23/7. Fra i token classic non c'è niente. La protezione dei salvataggi è accesa sull'account di Nicola.
-
-> **Aggiornamento del 06/11 alle 19:17.** La radiografia in 12 sessioni è finita: referto `consegne/audit/2026-11-06-radiografia.md`, carte #230, #231 e #232.
-
-> **Aggiornamento del 06/11 alle 09:51.** La seconda metà della carta è partita. Col tuo «via la prima ondata» ho aperto 5 sessioni su 12: il ricontrollo dei difetti aperti, la carta, il viaggio del cliente, l'aspetto e il sito dal vivo. Aspettano la tua approvazione dei piani. Resta aperta la prima metà: revocare i token vecchi su GitHub (carta #7). La radiografia è nella bozza NicolaeRotaru/ad-mycity#936.
-
-**In parole semplici.** La radiografia del sito in 12 sessioni è pronta: un prompt controllato tre volte e quattro parti corte da incollare, una per fase. Prima però c'è una cosa urgente: un token GitHub è rimasto scritto nella storia pubblica della memoria, l'11/7.
-
-**Cosa cambia per te.** Esempio: se quel token è ancora valido e può scrivere, uno sconosciuto può cambiare il codice del sito. La pagina della cassa potrebbe arrivare sul sito vero col rilascio automatico. Revocarlo costa dieci minuti.
-
-**Cosa devi fare tu.**
-- Fai la carta #7, aperta dal 17/7 e mai chiusa: revocare i token vecchi. Oggi c'è un motivo in più, perché uno di quei token sta anche nella storia pubblica. Dopo, accendi «Secret scanning» nei due repository.
-- Leggere i dodici controlli prima dell'apertura: quasi tutti tuoi, quasi tutti sotto la mezz'ora.
-- Quando vuoi lanciare la radiografia: scegli D0, D7, D8 e D10 nella parte 1, e incollala in una sessione nuova nell'ambiente «mycity».
-
-**Cosa non ho verificato.** Se quel token è ancora valido: per saperlo bisognerebbe usarlo, e non l'ho fatto. Il prompt non l'ha ancora eseguito nessuno.
-
-Cosa cambia: chiudi l'accesso al codice del sito rimasto nella storia pubblica, e hai pronto il lancio della radiografia più completa fatta finora, con la palestra dentro.
-Se va bene: incolli la parte 1, la sessione prepara il lavoro e si ferma a mostrarti il collaudo dei controlli.
-
-Il token: commit `1f0c01267` e `bfd749929` dell'11/7, tolto dai file con `f54dd5068` il 16/7. I controlli: `consegne/ad/2026-11-06-controlli-prima-dell-apertura.md`. Le parti: `consegne/audit/PROMPT-radiografia-12-sessioni-PARTI.md`. Il prompt: `consegne/audit/PROMPT-radiografia-12-sessioni.md`. Richiesta: NicolaeRotaru/ad-mycity#935.
-
----
-
-### 🔴 #228 — Rileggi i testi legali e unisci il lavoro delle dieci sessioni sui difetti piccoli · ⏳ accodata 2026-11-05 18:30
-
-> ✅ FATTO 2026-11-06 00:16 — col tuo «ok migrazioni» ho fatto partire io il pulsante delle migrazioni. Ne mancavano 21, non 6: c'erano anche le 15 delle settimane scorse. Sono entrate tutte, e il catalogo si vede come prima. Resta da guardare il primo rilascio.
-
-**In parole semplici.** Dieci sessioni hanno riparato i difetti piccoli del sito. Nel registro ne risultano riparati 844, e un collaudo a campione dice che circa 8 su 10 reggono fino in fondo. Tutto il codice sta in una richiesta sola, che aspetta te.
-
-**Cosa cambia per te.** Esempio: chi ritira il pane in negozio vede il suo codice di ritiro appena il forno accetta l'ordine. Prezzi, commissione del 10% e compensi del fattorino restano identici. I minori aperti scendono da 1.294 a 459.
-
-**Cosa devi fare tu.**
-- Rileggere le tre pagine legali: termini, privacy e cookie. È sparito il riquadro «Avviso legale», e la versione della privacy resta la 2.0.
-- Firmare la richiesta col codice delle dieci sessioni: è il passo che manda il sito online.
-- Dopo l'unione, applicare a mano sei aggiornamenti del database: 200, 205, 215, 230, 231 e 245, in quest'ordine.
-- Per seconda, la richiesta con la memoria dell'AD.
-
-**Aggiornamento del 5/11 alle 23:50.** Hai unito tutte e due le richieste alle 23:45. Della carta resta solo un passo: applicare a mano le sei migrazioni, in quest'ordine: 200, 205, 215, 230, 231 e 245.
-
-**Cosa non ho verificato.** Il collaudo ha guardato 80 riparazioni su 858 dichiarate. Niente è andato online, e non ho provato Stripe né la posta vera.
-
-Cosa cambia: 844 difetti piccoli del sito escono dalla lista, il ritiro in negozio mostra il codice giusto al cliente, e i controlli automatici del sito tornano verdi.
-Se va bene: applichi i sei aggiornamenti del database, io guardo il primo rilascio e segno «chiuso» le schede nel registro.
-
-Richiesta del sito: NicolaeRotaru/mycity#287. Richiesta della memoria: NicolaeRotaru/ad-mycity#932. Referto: `consegne/audit/2026-11-05-dieci-sessioni-minori/REFERTO.md`. Domande: `consegne/audit/2026-11-05-dieci-sessioni-minori/domande-per-nicola.md`.
 
 ---
 
@@ -1079,52 +1122,6 @@ Cosa cambia: il sito arriva all'apertura con zero bloccanti e zero gravi raggiun
 Se va bene: lunedì unisci l'ondata 1, premi il pulsante delle migrazioni nuove e metti la chiave di servizio con il fermo dei lavori a orario.
 
 Piano: `consegne/audit/2026-10-31-piano-difetti-sito.md` · memoria: https://github.com/NicolaeRotaru/ad-mycity/pull/906
-
----
-
-<!-- piano-difetti-sito -->
-
-### 🔴 #224 — Unisci le fasce nuove della cassa: sette fasce e il ritiro quando il negozio è aperto · ⏳ accodata 2026-10-31 01:30 · aggiornata 2026-10-31 01:45
-
-> ✅ FATTO 2026-10-31 01:55 — hai unito anche la memoria, la #905. Resta la scelta su fino a quando le rotte accettano le fasce vecchie.
-
-> ✏️ Aggiornata il 2026-10-31 01:45. Hai unito la richiesta del sito alle 01:36. Resta da unire quella della memoria.
-
-**In parole semplici.** La cassa propone sette fasce dalle 7:30 alle 21, e ogni negozio vede solo quelle che può servire. La merce si ritira quando il negozio è aperto e la teniamo fino alla fascia scelta.
-
-**Cosa cambia per te.** Lunedì alle 12:00 un cliente ordina il pane per le 13-16:30. Il forno legge «accettalo entro le 12:45», tu ritiri prima delle 13 e consegni dopo pranzo.
-
-**Cosa devi fare tu.** Unire la richiesta del sito e quella della memoria. Poi dirmi fino a quando le rotte accettano le fasce vecchie: il mio consiglio è una settimana.
-
-**Cosa non ho verificato.** Il sito pubblicato non l'ho aperto. Il controllo completo del sito è verde, 6.560 prove su 6.560.
-
-Cosa cambia: il cliente sceglie fra sette fasce che seguono gli orari veri dei negozi, e il negozio legge l'ora giusta entro cui accettare.
-Se va bene: il sito pubblicato propone le fasce nuove, e il prossimo giro sono le email di annullo.
-
-Referto: `consegne/audit/2026-10-31-ondate-21-24-fasce-nuove.md` · richiesta del sito: https://github.com/NicolaeRotaru/mycity/pull/266
-
----
-
-<!-- metodo-snello-ondate -->
-
-### 🟡 #223 — Firma il metodo snello delle ondate del sito · ⏳ accodata 2026-10-30 19:56 · aggiornata 2026-10-30 20:27
-
-> ✅ FATTO 2026-10-30 22:46 — hai unito la #904: il motore snello è online, e i giri 21-24 l'hanno usato.
-
-> ✏️ **2026-10-30 20:27 — Hai unito la #903 alle 20:12 e hai detto «vai».** Il motore snello è nella richiesta di unione di stasera. Quando la unisci, questa carta è fatta. L'agente leggero per le squadre non nasce: il perché è nel referto `consegne/audit/2026-10-30-motore-snello.md`.
-
-**In parole semplici.** Un'ondata del sito costa soprattutto in controlli. Quella del 28/10 ha acceso 54 subagenti e riletto 118 milioni di token, e 27 subagenti su 36 controllavano. Le otto regole spostano il primo controllo su una prova automatica, fanno un solo collaudo per ondata e fermano una funzione dopo due ondate.
-
-**Cosa cambia per te.** Stima: un'ondata da circa 12 subagenti, fra un quinto e un ottavo del costo di oggi. Le scelte che toccano a te arrivano prima del codice.
-
-**Cosa devi fare tu.** Unire la richiesta #903 della memoria, se le regole ti vanno bene. Poi scrivere «vai» per il motore snello, che costa circa un decimo di un'ondata di oggi. Se puoi, spegni «ultracode» nella sessione.
-
-**Cosa non ho verificato.** La stima non è misurata: la misuro sulla prima ondata snella, la cassa che legge gli orari del negozio. Il costo delle ondate dalla 13 alla 20 non c'è più.
-
-Cosa cambia: le ondate del sito seguono otto regole nuove, e le 11 ondate dei gravi scendono da circa 1,3 miliardi a 165-275 milioni di token riletti (stima).
-Se va bene: costruisco il motore snello e lo provo sulla cassa che legge gli orari di Pane Quotidiano.
-
-Referto: `consegne/audit/2026-10-30-metodo-snello.md` · richiesta: https://github.com/NicolaeRotaru/ad-mycity/pull/903
 
 ---
 
@@ -2290,26 +2287,6 @@ _(302 = Claude 200 + Vercel 30 + Supabase 50 + VPS 20 + dominio ~2 — fonte uni
 
 ---
 
-### 🔴 #7 — Ruota i token GitHub trovati in chiaro nel config git del VPS · ⏳ accodata 2026-07-17 03:30
-
-> ✅ FATTO 2026-11-07 00:37 — Chiusa con la carta #229: i token vecchi non ci sono più.
-
-> **Aggiornamento del 6/11 alle 02:35.** Questa carta è ancora aperta, e ora è più urgente. Uno dei token è scritto anche nella storia pubblica del repository della macchina, dall'11/7. Vedi la #229.
-
-**Cosa fare:** vai su GitHub → Settings → Developer settings → Personal access tokens → revoca i PAT attuali e crea uno nuovo se necessario.
-
-L'AD ha trovato due PAT in chiaro nel file di configurazione git locale del VPS durante il fix dell'email. Non li ha scritti nella risposta, ma sono visibili a chiunque abbia accesso shell al server.
-
-**Cosa cambia:** i vecchi token non potranno essere usati da terzi anche se il VPS fosse compromesso.
-**Se va bene:** sicurezza ripristinata; se il PAT è lo stesso usato nei remote git, aggiornare il remote URL con il nuovo token.
-
-- **Colore:** 🔴 (azione su account GitHub reale — Nicola)
-- **Reparto:** security / devops-sre
-
-<!-- fix-git-email -->
-
----
-
 ## 🛡️ Supervisione negozi & prodotti — proposte di riempimento
 
 > *Nota AD 14/8 08:41: questo banner era ripetuto 6 volte identiche (13/8 20:21, 21:29, 22:21 · 14/8 01:51, 06:21, 08:22), residuo di più giri consecutivi che non hanno trovato nulla di nuovo da proporre. Stesso pattern già visto e corretto una volta l'11/8. Unificato di nuovo in uno solo, tenuta la versione più recente.*
@@ -2336,6 +2313,8 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Cosa cambia:** ogni lunedì 6 esperti lavorano e ti lasciano bozze pronte da firmare. In circa 4 mesi passano tutti e 128.
 - **Se va bene:** rispondi «sì al turno del lunedì», oppure un altro giorno, oppure «3 esperti invece di 6». Creo l'attività e il primo lunedì guardo cosa consegnano.
 
+---
+
 ## Scegli se il lavoro che esce verso il mondo lo fa sempre l'esperto del mestiere (aggiunta 2026-12-04 13:15)
 - **Reparto:** l'AD.
 - **Colore:** 🟡. È una regola nuova per me, e vale solo se la firmi.
@@ -2343,6 +2322,8 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Contenuto:** una riga in `cervello/MANUALE-AD.md`: «post, email, grafiche, testi per i clienti e codice che va sul sito li fa l'esperto del mestiere, anche se piccoli; risposte, letture ed elenchi li fa l'AD». All'inizio è una regola solo scritta: nessun programma la controlla.
 - **Cosa cambia:** ogni cosa che esce porta le regole dell'esperto, cioè colori, consensi e nessun numero inventato. Costa di più: ogni chiamata legge il mansionario e il quaderno dell'esperto, da 35 a 100 mila token.
 - **Se va bene:** rispondi «sì alla regola» e la scrivo nel manuale con una richiesta di unione.
+
+---
 
 ## Scegli i volantini e il borsone da stampare, poi portali in copisteria (aggiunta 2026-12-04 01:10)
 - **Reparto:** @designer, con @marketing, @direttore-creativo e @qa-designer.
@@ -2446,5 +2427,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 151.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 162.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
