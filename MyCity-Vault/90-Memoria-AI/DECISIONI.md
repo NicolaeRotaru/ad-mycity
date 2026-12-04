@@ -2457,3 +2457,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa ho fatto:** ho unito main nel ramo, tenendo le righe di tutte e due le parti. Ho copiato i file della ricerca sul codice nuovo del sito dal suo ramo, senza la sua storia. Ho accodato otto carte: dalla #297 alla #302 le domande della parte B, la #303 per il controllo finale della parte A, la #304 per la falla di privacy. Poi ho unito la PR ad-mycity#1204.
 - **Perché adesso:** dopo l'alleggerimento della coda fatto su main, c'era posto per le carte sotto i 200.000 caratteri.
 - **Cosa resta a Nicola:** le otto carte. La #304 ha una scadenza possibile: domenica 7 dicembre alle 12:50, se va avvisato il Garante.
+
+## 2026-12-04 21:15 — Radiografia delle quattro repo: Nicola dice sì ai registri e via al controllo finale
+- **Chi e quando:** Nicola, nella chat dell'AD, il 4/12 alle 21:10: «sì per scrivere i difetti trovati, via al controllo finale». Sono le carte #302 e #303.
+- **Cosa faccio:** apro due registe nuove. La A terza lancia il controllo finale della parte A e scrive le sue voci nel registro del sito. La B sesta scrive il cantiere della macchina subito, poi le voci del sito della parte B, e lancia il riassunto del registro una volta sola.
+- **Perché due registe nuove:** la regista B quinta è a 270 mila token, sopra la soglia di 250 mila del passaggio di mano. La A seconda aveva già passato la mano.
+- **La quota:** la settimana è in avviso, non bloccata e senza extra. Il lavoro costa meno di 100 $: con la parte A stimata a 25 $ e la B a 40 $ al massimo, il conto sale a circa 900 $ sul tetto di 1.150 $.

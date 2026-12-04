@@ -48,7 +48,7 @@ Dettagli: i dettagli stanno solo nella chat dell'AD della radiografia (`session_
 
 ---
 
-### 🟡 #303 — Dai il via al controllo finale della ricerca dei difetti nel codice nuovo del sito · ⏳ accodata 2026-12-04 17:35 · @ad
+### ✅ #303 — Dai il via al controllo finale della ricerca dei difetti nel codice nuovo del sito · ⏳ accodata 2026-12-04 17:35 · @ad · fatta 2026-12-04 21:10
 
 **In parole semplici.** La ricerca dei difetti nel codice del sito cambiato dopo il 2-3/12 ha finito le sue due onde. Dodici sessioni hanno trovato 98 difetti nuovi: 3 gravi, 95 minori, nessuno che blocchi il lancio. Per esempio: se un prodotto arriva dalla chat con una sottocategoria scritta male, il pane perde l'esclusione dal diritto di recesso.
 
@@ -65,7 +65,7 @@ Dettagli: preparata sul ramo del sito alle 13:35. Quaderno `consegne/radiografia
 
 ---
 
-### 🔴 #302 — Dai il sì per scrivere i difetti nuovi nei due registri · ⏳ preparata 2026-12-04 16:25, accodata 2026-12-04 17:35 · @ad
+### ✅ #302 — Dai il sì per scrivere i difetti nuovi nei due registri · ⏳ preparata 2026-12-04 16:25, accodata 2026-12-04 17:35 · @ad · fatta 2026-12-04 21:10
 
 **In parole semplici.** La radiografia delle quattro repo ha trovato 506 difetti. Sono 244 nella macchina, 179 nel codice del sito, 59 in N8N e 24 nel sito di SDG. Niente è ancora scritto nei registri: c'è solo il prospetto di cosa entrerebbe.
 
