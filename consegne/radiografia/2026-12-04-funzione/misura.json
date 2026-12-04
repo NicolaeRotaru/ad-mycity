@@ -1,0 +1,53 @@
+{
+  "fase": "radiografia del 4/12 (funzione)",
+  "cartella": "consegne/radiografia/2026-12-04-funzione",
+  "data": "2026-12-04 21:26",
+  "profilo": "funzione",
+  "base": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+  "gruppi": [
+    {
+      "tipo": "ricontrollo",
+      "metodo": "lotti",
+      "ultracode": false,
+      "sessioni": 2,
+      "voci": 24,
+      "lotti": 3,
+      "subagenti": 4,
+      "usd": 7.99,
+      "chiusi": 0,
+      "esiti": {
+        "cambiato": 2,
+        "ancora_vero": 19,
+        "non_verificabile": 3
+      },
+      "difetti": {
+        "bloccante": 0,
+        "grave": 0,
+        "minore": 0
+      }
+    },
+    {
+      "tipo": "cerca",
+      "metodo": "lotti",
+      "ultracode": false,
+      "sessioni": 10,
+      "voci": null,
+      "lotti": 14,
+      "subagenti": 29,
+      "usd": 112.56,
+      "difetti": {
+        "bloccante": 0,
+        "grave": 3,
+        "minore": 95
+      }
+    }
+  ],
+  "usd_sessioni": 120.55,
+  "usd_regia": 14.42,
+  "usd_cf": 5.85,
+  "usd_regia_e_cf": 20.27,
+  "usd": 140.82,
+  "preventivo_atteso": 133.39,
+  "nota": "Sessioni misurate con get_session all'archiviazione: 143,03 $ (onda 1 47,88, onda 2 95,15); i referti ne dicono 120,55. Regia: 6,11 + 5,74 + 2,57 della regista terza, misurata prima di applica.",
+  "scritta_in": "cervello/radiografia/misure.json"
+}

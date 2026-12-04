@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-04 22:11** — Automatico: **101 aperte · 162 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-04 22:20** — Automatico: **99 aperte · 164 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -30,6 +30,23 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 <!-- radiografia-totale-sito-3-9 -->
 
 <!-- fasce-nuove-della-cassa -->
+
+### 🟡 #326 — Decidi se rendere riservata una voce del registro del sito che si è rivelata una falla · ⏳ accodata 2026-12-04 22:05 · @ad
+
+**In parole semplici.** Il controllo finale della ricerca sul codice nuovo del sito ha trovato una voce del registro del sito scritta in chiaro da tempo. Adesso si sa che è una falla. Le falle si scrivono solo in forma riservata, senza dettagli: questa no, perché quando è nata non lo si sapeva.
+
+**Cosa cambia per te.** Con il sì, la voce prende un titolo generico e i dettagli restano solo in chat. Per esempio, si leggerà «Falla di sicurezza da chiudere: i dettagli restano fuori dal deposito pubblico».
+
+**Cosa devi fare tu.** Dire all'AD «ok 326», oppure no. Se vuoi sapere prima di quale voce si tratta, chiedilo all'AD nella chat della radiografia.
+
+**Cosa non ho verificato.** Se la falla è ancora aperta sul sito vero: la ricerca ha guardato una copia del codice.
+
+Cosa cambia: chi legge il deposito pubblico non trova più scritto come funziona quella falla.
+Se va bene: l'AD rende riservata la voce nel registro e copre il suo titolo anche nei file della radiografia.
+
+Dettagli: l'elenco è `consegne/radiografia/2026-12-04-funzione/da-riservare.txt`, una voce sola, trovata da S01. La storia della repo resta com'è: riscriverla è nella carta #274.
+
+---
 
 ### 🔴 #325 — Decidi come il sito dice il prezzo ai negozi · ⏳ accodata 2026-12-04 16:05 · @pricing-scientist
 
@@ -236,40 +253,6 @@ Cosa cambia: la falla si chiude e la scadenza di legge non passa in silenzio.
 Se va bene: l'AD toglie il dato in un ramo e prepara col senior della privacy la valutazione per il Garante.
 
 Dettagli: i dettagli stanno solo nella chat dell'AD della radiografia (`session_015BmpnW4QoDwhmAxcHqAVrd`), mai nei file. Le sessioni figlie non sono archiviate per non perdere le loro chat.
-
----
-
-### 🟡 #303 — Dai il via al controllo finale della ricerca dei difetti nel codice nuovo del sito · ⏳ accodata 2026-12-04 17:35 · @ad
-
-**In parole semplici.** La ricerca dei difetti nel codice del sito cambiato dopo il 2-3/12 ha finito le sue due onde. Dodici sessioni hanno trovato 98 difetti nuovi: 3 gravi, 95 minori, nessuno che blocchi il lancio. Per esempio: se un prodotto arriva dalla chat con una sottocategoria scritta male, il pane perde l'esclusione dal diritto di recesso.
-
-**Cosa cambia per te.** La seconda onda è costata 95,15 $ invece dei 74,02 $ previsti, il 29% in più. Per questo la regista si è fermata e non ha lanciato da sola il controllo finale. Il conto di questa parte è circa 155 $ su 200 $ firmati.
-
-**Cosa devi fare tu.** Dire all'AD «ok 303» se il controllore finale può partire: costa circa 15-25 $, e porta il conto a circa 180 $. Con un no, i 98 difetti restano nella cartella e non entrano nel registro.
-
-**Cosa non ho verificato.** Il sito vero e il database vero: le sessioni guardano una copia del codice. I 98 difetti non li ha ancora riletti nessuno uno per uno: è proprio il lavoro del controllore finale.
-
-Cosa cambia: con il sì un controllore indipendente rilegge i difetti, decide le due coppie quasi uguali e guarda le quattro falle di sicurezza; poi i difetti entrano nel registro.
-Se va bene: l'AD apre la regista nuova, che riparte dal foglio di passaggio e lancia il controllore finale.
-
-Dettagli: preparata sul ramo del sito alle 13:35. Quaderno `consegne/radiografia/2026-12-04-funzione/REGIA.md`, passaggio `PASSAGGIO-2.md` nella stessa cartella, ramo `claude/busy-cray-zr9sr5-sito`.
-
----
-
-### 🔴 #302 — Dai il sì per scrivere i difetti nuovi nei due registri · ⏳ preparata 2026-12-04 16:25, accodata 2026-12-04 17:35 · @ad
-
-**In parole semplici.** La radiografia delle quattro repo ha trovato 506 difetti. Sono 244 nella macchina, 179 nel codice del sito, 59 in N8N e 24 nel sito di SDG. Niente è ancora scritto nei registri: c'è solo il prospetto di cosa entrerebbe.
-
-**Cosa cambia per te.** Col tuo sì, il cantiere della macchina prende 244 voci nuove, chiude 36 voci non più vere e ne riapre 9 tornate vere. Il registro del sito prende 179 voci nuove. Sedici voci aperte del cantiere sono falle e diventano riservate.
-
-**Cosa devi fare tu.** Scrivere all'AD «ok 302», oppure dire quali parti no. Il registro del sito si scrive solo dopo il controllo finale della parte del sito.
-
-**Cosa non ho verificato.** 71 voci nuove del sito toccano lo stesso file di una voce già aperta: prima di scrivere vanno confrontate a una a una, per non fare doppioni.
-
-Cosa cambia: i difetti trovati oggi diventano lavoro da riparare, con un numero ciascuno.
-Se va bene: l'AD scrive i registri con le regole del cantiere, poi lancia il controllo d'integrità e il riassunto del registro del sito una volta sola.
-
-Dettagli: `consegne/radiografia/2026-12-04-quattro-repo/registri-a-vuoto.json`, resoconto `consegne/audit/2026-12-04-radiografia-quattro-repo.md` §7. Le voci nuove partono da AR-1198. La bloccante riservata di M04 è una riapertura.
 
 ---
 
@@ -2427,5 +2410,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 162.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 164.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
