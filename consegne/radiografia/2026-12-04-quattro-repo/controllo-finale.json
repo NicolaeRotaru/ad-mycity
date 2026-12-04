@@ -1,8 +1,8 @@
 {
  "sessione": "CF",
  "commit_controllato": "bf95ec76eb1b711f3fb4f30ae777d7d300703ca8",
- "aggiornato": "2026-12-04 16:30",
- "finita": false,
+ "aggiornato": "2026-12-04 16:33",
+ "finita": true,
  "valida": {
   "G01": "verde",
   "M01": "verde",
@@ -379,7 +379,7 @@
    "AR-349": "chiusa il 14/8 e di nuovo vera: 8 righe in 5 mansionari e 3 kit mandano ancora a MyCity-Vault/03-Funzionalità, che non esiste; la sua prova di chiusura (mansionario-percorsi-e-canali.test.mjs) e agent-registry-check restano verdi",
    "AR-847": "chiusa il 27/8 e di nuovo vera: STATO.md 190.344 byte contro un tetto di 122.210, peso-contesto esce 1, housekeeping-stato sposta 0 voci; la prova di chiusura (stato-che-cresce-in-silenzio) resta verde",
    "AR-115": "chiusa il 20/7 e di nuovo vera nella sostanza: freschezza-okr esce 1 («aggiornato 94g fa»), ma il guardiano lo chiama solo giro.sh, che girava sul server spento per sempre",
-   "AR-446": "in corso",
+   "AR-446": "chiusa il 16/8 e di nuovo vera: lanciate una alla volta su una copia (507 file, tetto 120 secondi ciascuna), 11 prove cambiano 6 file tracciati della memoria in auto-coscienza (stampo-check.json 5 volte, coerenza-fatti.json 2, cantiere-prove, chiusura-loop, radiografia-marketplace, tasso-chiusura); nessuna tocca il registro dei fatti. La prova di chiusura (la-sola-lettura-che-scrive) esce verde. M05 ne contava 12 su 179 e 7 file: il conto cambia, la sostanza regge",
    "AR-895": "M05-002 è un doppione di AR-895 (aperta, grave): stessa causa, la pulizia della coda non vede le carte chiuse, stesso programma housekeeping-azioni.mjs. M05-002 porta la misura nuova (coda 202.854 byte contro 74.111, 21 carte chiuse) e va unita ad AR-895 come prova più forte, non come voce nuova"
   },
   "AR-351": "confermato: la verifica automatica cerca solo la parola «rivedere_entro» in stampo-baseline.json e passa; i 7 gruppi hanno owner e rivedere_entro «da assegnare» (14 valori) e stampo-check.mjs non li legge",
@@ -564,7 +564,7 @@
   "Il verificatore di Q04-051 ha aperto per un momento il permesso di attraversamento sulle cartelle sopra lo scratchpad per avviare Postgres, poi l’ha rimesso a 700; nessuna scrittura sulle repo vere"
  ],
  "conto": {
-  "usd": null,
+  "usd": 19.86,
   "usd_perche": "cost_usd di get_session senza id, dopo il push finale",
   "subagenti": 3
  }
