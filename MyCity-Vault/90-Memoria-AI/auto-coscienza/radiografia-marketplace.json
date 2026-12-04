@@ -114576,17 +114576,17 @@
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-04 13:08",
+    "aggiornato": "2026-12-04 22:03",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 375,
-    "findings_chiusi": 3370,
+    "findings_aperti": 377,
+    "findings_chiusi": 3368,
     "findings_tot": 3745,
     "aperti_per_severita": {
       "bloccante": 4,
       "grave": 86,
-      "minore": 285,
+      "minore": 287,
       "altre": 0
     },
     "dichiarati_dal_referto": 3745,

@@ -70,3 +70,6 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
   - La quota della settimana è in avviso (`allowed_warning`): pochi aiutanti, nessun giro a vuoto. Oltre 25 $ per il CF, ci si ferma e si avvisa l'AD.
 - 4/12 21:16: la regista A terza è al lavoro, sessione `session_015BmpnXRkTqgBGT25Lnp2gP`, ramo `claude/registri-radiografia-17964153298535-a`. Quota in avviso, senza extra.
 - 4/12 21:17: `grezzo` verde, 98 difetti (3 gravi, 95 minori), commit `9f99a2c`. Aperto il CF: sessione `session_015BmpnZGf5zp4PhwgJG5x5L`, ramo `…-a-cf`, tetto 25 $.
+- 4/12 21:25: CF finito, 5,85 $. Conti verdi, tre gravi rossi come scritto, tolti S10-028 e S10-001: 96 difetti. Segni di riservatezza nei campi di copertura di S01, S09 e S04, già in main da #1204: la scelta è di Nicola, mandata all'AD.
+- 4/12 21:35: `misura --scrivi` (regia 14,42 $, CF 5,85 $) e `applica --scrivi`: 24 ricontrolli, 2 riaperte, 1 da riservare. Grezzo in `consegne/audit/2026-12-04-radiografia-marketplace-raw.json`. Avvisata la B sesta. CF archiviato.
+- **Chiusa.** Il riassunto del registro lo lancia la B sesta. La PR la apre l'AD: a me il permesso è stato negato.
