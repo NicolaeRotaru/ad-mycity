@@ -1,9 +1,20 @@
 {
   "sessione": "S10",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 13:05",
+  "aggiornato": "2026-12-04 13:23",
   "finita": false,
-  "lotti": [],
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
     "file_letti_interi": [
       "app/admin/prodotti-da-inserire/page.tsx",
@@ -234,6 +245,50 @@
       {
         "file": "tests/unit/la-ricerca-arrivata-tardi-non-conferma-la-posizione-vecchia.test.tsx",
         "righe": "1-150"
+      },
+      {
+        "file": "middleware.ts",
+        "righe": "1-760"
+      },
+      {
+        "file": "lib/supabase/server.ts",
+        "righe": "1-80"
+      },
+      {
+        "file": "app/preventivo/[codice]/(demo)/abbonamento/AccettaDalLink.tsx",
+        "righe": "15-57"
+      },
+      {
+        "file": "components/preventivo/DemoShell.tsx",
+        "righe": "55-120"
+      },
+      {
+        "file": "lib/agenzia/demo-dal-link.ts",
+        "righe": "1-54"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "1-160"
+      },
+      {
+        "file": "lib/agenzia/leggi-preventivo.ts",
+        "righe": "55-140"
+      },
+      {
+        "file": "app/agente/layout.tsx",
+        "righe": "10-36"
+      },
+      {
+        "file": "lib/agenti/clienti.ts",
+        "righe": "238-282"
+      },
+      {
+        "file": "lib/agenti/n8n.ts",
+        "righe": "1-87"
+      },
+      {
+        "file": "app/api/agente/clienti/route.ts",
+        "righe": "1-21"
       }
     ],
     "file_eseguiti": [
@@ -286,6 +341,41 @@
         "file": "components/StoreLocationPicker.tsx",
         "comando": "cp /tmp/claude-0/s/109010105974/scratchpad/L02/zz-l02-cerca-doppio.test.tsx tests/unit/ && npx vitest run tests/unit/zz-l02-cerca-doppio.test.tsx; poi tolta (git status pulito)",
         "esito": "2 rossi su 2"
+      },
+      {
+        "file": "app/preventivo/[codice]/page.tsx",
+        "comando": "next dev -p 3110 nella copia con le variabili in linea puntate a un Supabase finto in node (/tmp/claude-0/s/109010105974/scratchpad/FOTO/finto-supabase.mjs), poi node /tmp/claude-0/s/109010105974/scratchpad/FOTO/misura.mjs <rotta> 390|1366: /preventivo/<codice> (anche errore e vuoto), /preventivo/<codice>/abbonamento, /sell (admin, cliente), /agente, /agente/tocca-a-sdg (business, gratis, errore), /agente/clienti (normale, scheda aperta, vuoto, errore), /admin/prodotti-da-inserire, /admin/preventivi, /admin/segnalazioni, /admin/products/new?negozio=…, /admin/users (scheda Esamina), più una pagina temporanea per AggiungiAttivita (tolta)",
+        "esito": "nessuno scorrimento laterale a 390 e 1366; axe serious solo su parti già esistenti (barra admin, attribuzione della mappa, zona foto del modulo prodotto); server e finto spenti, copia pulita"
+      },
+      {
+        "file": "app/preventivo/[codice]/(demo)/abbonamento/page.tsx",
+        "comando": "node /tmp/claude-0/s/109010105974/scratchpad/FOTO/prova-fascia-demo.mjs 390 ; 1366",
+        "esito": "rosso a entrambe"
+      },
+      {
+        "file": "app/agente/clienti/page.tsx",
+        "comando": "node /tmp/claude-0/s/109010105974/scratchpad/FOTO/prova-mappa-vuota.mjs 390",
+        "esito": "rosso"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "comando": "node /tmp/claude-0/s/109010105974/scratchpad/FOTO/prova-allergeni.mjs 390",
+        "esito": "rosso (stesso difetto del lotto L02)"
+      },
+      {
+        "file": "components/admin/PartitaIvaDalloStaff.tsx",
+        "comando": "node /tmp/claude-0/s/109010105974/scratchpad/FOTO/prova-piva.mjs 390",
+        "esito": "messaggio d'errore e aria-invalid giusti; «Scrivi la partita IVA» alto 20 px, nell'eccezione di spaziatura"
+      },
+      {
+        "file": "components/StoreLocationPicker.tsx",
+        "comando": "node /tmp/claude-0/s/109010105974/scratchpad/FOTO/prova-civico.mjs 390 (ricerca indirizzi finta nel browser)",
+        "esito": "verde: «Ho trovato la via…» con role=status, sparisce al tocco sulla mappa"
+      },
+      {
+        "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+        "comando": "node /tmp/claude-0/s/109010105974/scratchpad/FOTO/prova-tastiera.mjs 1366",
+        "esito": "verde: casella «su MyCity» raggiunta al terzo Tab, con l'anello del fuoco"
       }
     ],
     "non_guardato": [
@@ -320,6 +410,22 @@
       {
         "cosa": "il resto di components/seller/ProductForm.tsx fuori dalle zone cambiate (circa 1100 righe)",
         "perche": "profilo funzione: si guardano le righe cambiate e quello che toccano"
+      },
+      {
+        "cosa": "le pagine prodotto del negozio (/seller/products/new e modifica)",
+        "perche": "il modulo prodotto è stato visto dalla pagina admin (stesso componente); la versione del negozio chiede un negozio approvato, non allestito nel finto"
+      },
+      {
+        "cosa": "/agente con una scheda vera e la risposta vera della rotta di aggiunta",
+        "perche": "la scheda arriva da n8n, servizio esterno: il componente è stato montato su una pagina temporanea con risposte finte nel browser"
+      },
+      {
+        "cosa": "la modalità notturna e Safari/WebKit",
+        "perche": "provato solo Chromium in modalità chiara"
+      },
+      {
+        "cosa": "le foto del sito pubblicato",
+        "perche": "perimetro di S11"
       }
     ]
   },
@@ -485,9 +591,9 @@
       "titolo": "Dopo «Rimetti visibile» la segnalazione resta «Accolta», e il bottone parte senza conferma pur avvisando l'autore",
       "severita": "minore",
       "file": "app/admin/segnalazioni/page.tsx:97-108 · app/admin/segnalazioni/page.tsx:142-154 · app/admin/segnalazioni/page.tsx:302 · app/api/admin/segnalazioni/accogli/route.ts:78-81",
-      "descrizione": "Il bottone a forma di link «Rimetti visibile» (145-153) parte al primo tocco. La rotta manda subito all'autore la notifica «La tua recensione è di nuovo visibile» (route 78-81). onSuccess (107) rilegge solo la recensione, non la lista: la scheda continua a dire «Accolta» (302) e la tendina resta su «Accolta: la recensione viene nascosta».",
+      "descrizione": "Il bottone a forma di link «Rimetti visibile» (145-153) parte al primo tocco. La rotta manda subito all'autore la notifica «La tua recensione è di nuovo visibile» (route 78-81). onSuccess (107) rilegge solo la recensione, non la lista: la scheda continua a dire «Accolta» (302) e la tendina resta su «Accolta: la recensione viene nascosta». Misurato dal vero a 390 px sul server locale: il bottone è 84x16 px (unico bersaglio piccolo della pagina), a pochi pixel dal link «apri il prodotto».",
       "impatto": "Lo staff, nel filtro «decise», tocca per sbaglio «Rimetti visibile» col pollice. La recensione torna online e l'autore riceve la notifica, ma la scheda dice ancora «Accolta». Se poi registra di nuovo la decisione per rimediare, nasconde la recensione e rimanda l'esito a chi l'aveva segnalata.",
-      "fix": "Chiedere conferma («Rimetto visibile la recensione e avviso l'autore?»). In onSuccess invalidare anche CHIAVE e mostrare nella scheda «Accolta, poi rimessa visibile il …».",
+      "fix": "Chiedere conferma («Rimetto visibile la recensione e avviso l'autore?»). In onSuccess invalidare anche CHIAVE e mostrare nella scheda «Accolta, poi rimessa visibile il …». Farne un bottone vero, alto almeno 24 px e staccato dal link.",
       "causa_radice": "La nuova azione cambia il contenuto senza aggiornare lo stato della segnalazione che lo riguarda.",
       "prova": "Righe citate: page.tsx:107 refetch solo della recensione; :302 stato dalla riga della lista non riletta; :145-153 nessun confirm",
       "prova_tipo": "lettura-codice",
@@ -731,7 +837,7 @@
       "impatto": "Un venditore nuovo guarda la legenda e vede due pallini verdi identici. Non sa che il verde con la spunta vuol dire «è già dentro», e rischia di passare da un negozio già iscritto.",
       "fix": "Nella legenda, per «già su MyCity», disegnare il pallino con la spunta (lo stesso htmlSegnapostoMyCity in piccolo), oppure aggiungere la spunta alla legenda delle icone.",
       "causa_radice": "La scelta di usare lo stesso verde con la spunta (1/12) è stata applicata al segnaposto ma non alla legenda.",
-      "prova": "clienti-vista.ts:27 «si: { tinta: '#5A7C42' }» e :29 «mycity: { tinta: '#5A7C42' }»; page.tsx:220-221 rende solo il pallino colorato",
+      "prova": "clienti-vista.ts:27 «si: { tinta: '#5A7C42' }» e :29 «mycity: { tinta: '#5A7C42' }»; page.tsx:220-221 rende solo il pallino colorato; visto anche dal vero sul server locale a 390 px: i due pallini sono identici",
       "prova_tipo": "lettura-codice",
       "prova_eseguita": false,
       "esito_prova": null,
@@ -800,7 +906,7 @@
       "prova": "stessa prova vitest temporanea, caso B: spia su Element.prototype.scrollIntoView e lettura di aria-invalid su #attr-allergeni dopo il rifiuto",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "esito_prova": "rosso: dopo il rifiuto gli scorrimenti sono [] e aria-invalid su #attr-allergeni è null",
+      "esito_prova": "rosso: dopo il rifiuto gli scorrimenti sono [] e aria-invalid su #attr-allergeni è null; rifatto dal vero in Chromium sul server locale (pagina admin di modifica, stesso modulo): avviso visibile, campo fuori schermo, nessun fuoco, aria-invalid null, 1857 px fra avviso e campo",
       "perche_umano": null,
       "verificato": false,
       "verificato_da": null,
@@ -939,6 +1045,116 @@
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
+    },
+    {
+      "id": "S10-029",
+      "trovato_da": "L01",
+      "dimensione": "flussi-conversione",
+      "titolo": "Nella demo del preventivo il titolare può scegliere un altro abbonamento anche se il venditore l'ha già fissato, e poi se lo vede cambiare",
+      "severita": "grave",
+      "file": "app/preventivo/[codice]/(demo)/abbonamento/page.tsx:126 · app/preventivo/[codice]/(demo)/abbonamento/page.tsx:165-168 · app/preventivo/[codice]/(demo)/abbonamento/AccettaDalLink.tsx:43-57 · components/preventivo/DemoShell.tsx:71 · app/preventivo/[codice]/ConfermaAbbonamento.tsx:102",
+      "descrizione": "La pagina di conferma /preventivo/<codice> adesso blocca la fascia scelta dal venditore: ConfermaAbbonamento.tsx:102 ignora ?fascia= quando la fascia non si cambia. La pagina demo /preventivo/<codice>/abbonamento è stata aggiornata solo per «Solo MyCity» (page.tsx:123) e resta indietro in tre punti: page.tsx:126 fa valere ?fascia= prima della fascia del venditore; il banner «Scegli l'abbonamento» del guscio demo (DemoShell.tsx:71) porta a ?fascia=<consigliata>; AccettaDalLink offre Base, Business e Premium con «Conferma il <fascia>». Misurato con un preventivo dove il venditore ha fissato Base: il banner porta a ?fascia=business, il titolo diventa «Il preventivo di Ottica Duomo col Business», le scelte sono base / business (segnata) / premium; toccando Premium esce «Conferma il Premium», che porta a /preventivo/<codice>?fascia=premium, dove si vede solo «Base (ferma)» col bottone «Confermo il Base e la visita».",
+      "impatto": "Il titolare di un negozio ha concordato col venditore il Base a 100 € al mese. Apre la demo dal telefono (390 px) e legge «col Business, 200,00 € al mese», già segnato. Può toccare il Premium a 300 € e premere «Conferma il Premium». Arriva su una pagina che mostra il Base con la scritta «non si cambia»: nello stesso passo in cui dice sì vede due prezzi diversi e una contraddizione.",
+      "fix": "Nella pagina demo dell'abbonamento, quando c'è la fascia del venditore, la scelta è quella e ?fascia= non conta. AccettaDalLink mostra solo quella fascia con «Scelto col venditore», oppure un solo link alla conferma; niente link alle altre fasce. Il banner di DemoShell usa la fascia del venditore (passata da (demo)/layout.tsx:50) e non la consigliata, anche nell'etichetta «Demo · consigliato …».",
+      "causa_radice": "La regola «quello che segna il venditore non si cambia» (lib/agenzia/scelte-del-venditore.ts) è stata portata nella pagina di conferma e nel server, ma non nella vecchia pagina demo dell'abbonamento né nel suo banner, che trattano ancora la fascia come una scelta libera.",
+      "prova": "node /tmp/claude-0/s/109010105974/scratchpad/FOTO/prova-fascia-demo.mjs 390 (e 1366), con accesi il Supabase finto (node /tmp/claude-0/s/109010105974/scratchpad/FOTO/finto-supabase.mjs 54399 /tmp/claude-0/s/109010105974/scratchpad/FOTO/dati-finti.mjs) e il server locale next dev -p 3110 puntato al finto, con le variabili date in linea",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1, rosso a 390 e a 1366: banner verso /preventivo/<codice>/abbonamento?fascia=business; titolo «Il preventivo di Ottica Duomo col Business»; scelte [base, business*, premium]; «Conferma il Premium»; dopo il clic si vede solo «base (ferma)» e il bottone «Confermo il Base e la visita»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-030",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "Dopo «No, solo i servizi» il modulo dell'agente scrive «Bar Sport Duomo è aggiunta», al femminile qualunque sia il nome",
+      "severita": "minore",
+      "file": "components/agenti/AggiungiAttivita.tsx:185",
+      "descrizione": "Il titolo nuovo per il ramo mycity === false usa «${nome} è aggiunta, solo coi servizi» e «${nome} era già aggiunta: solo i servizi»: sottintende «attività», ma davanti c'è il nome del negozio.",
+      "impatto": "L'agente legge «Bar Sport Duomo è aggiunta, solo coi servizi». Suona sbagliato con quasi tutti i nomi: bar, forno, panificio.",
+      "fix": "«Aggiunta: {nome}, solo coi servizi» oppure «L'attività {nome} è aggiunta, solo coi servizi».",
+      "causa_radice": "Il soggetto sottinteso («l'attività») non c'è nella frase.",
+      "prova": "components/agenti/AggiungiAttivita.tsx:185, visto dal vero su una pagina temporanea che monta il componente (foto nello scratchpad della sessione)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-031",
+      "trovato_da": "L01",
+      "dimensione": "stati-ui",
+      "titolo": "Con la fila dei clienti vuota la mappa dell'agente non lo dice più: conta i negozi già su MyCity come attività da visitare",
+      "severita": "minore",
+      "file": "lib/agenti/clienti.ts:271-272 · app/agente/clienti/page.tsx:158 · app/agente/clienti/page.tsx:164 · app/agente/clienti/page.tsx:199 · app/agente/clienti/page.tsx:213",
+      "descrizione": "leggiMappa aggiunge alla fila tutti i negozi già su MyCity (clienti.ts:271-272) e visibili li comprende (page.tsx:158). Il messaggio «La mappa è ancora vuota: si riempie al prossimo giro del flusso, il lunedì alle 7:10» (213) esce solo con !visibili.length, quindi non esce mai se c'è almeno un negozio iscritto. La riga dei conti (199) dice «9 attività · 0 libere · 0 tue · 9 già su MyCity», e «8 attività non hanno la posizione» (164) conta anche i negozi iscritti senza coordinate.",
+      "impatto": "Lunedì presto, prima delle 7:10, un agente apre la mappa dei clienti dal telefono. Vede «9 attività», una mappa di soli segni verdi e nessuna spiegazione: pensa di non avere niente da fare, o che la fila sia sbagliata.",
+      "fix": "Calcolare i conti, l'avviso di fila vuota e «senza posizione» solo sulle voci della fila (senza i negozi su MyCity). Scrivere «N da visitare» e, a parte, «M già su MyCity».",
+      "causa_radice": "I negozi iscritti sono entrati nella stessa lista della fila, ma i messaggi della pagina contano ancora la lista intera.",
+      "prova": "node /tmp/claude-0/s/109010105974/scratchpad/FOTO/prova-mappa-vuota.mjs 390 (Supabase finto e server locale accesi; il finto risponde lista vuota sulla fila dei clienti)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: conti «9 attività · 0 libere · 0 tue · 9 già su MyCity», messaggio di fila vuota assente; uguale a 1366",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-032",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "Sul link del preventivo il riquadro chiede «Di quali servizi hai bisogno?» anche quando i servizi sono fermi e non si possono scegliere",
+      "severita": "minore",
+      "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx:372-376",
+      "descrizione": "Quando il venditore ha segnato i servizi (puo.servizi falso), il titolo resta la domanda «Di quali servizi hai bisogno?», mentre il testo sotto dice «Li hai scelti col nostro venditore: qui li vedi, e non si cambiano» e mostra solo spunte, senza caselle.",
+      "impatto": "Il titolare di un bar, sul telefono, legge una domanda a cui non può rispondere. Cerca dove toccare, e i servizi sembrano meno di quelli del Business mostrato sopra.",
+      "fix": "Con puo.servizi falso, un titolo affermativo: «I servizi che prepariamo».",
+      "causa_radice": "Il titolo non segue lo stato bloccato.",
+      "prova": "app/preventivo/[codice]/ConfermaAbbonamento.tsx:372-376, visto dal vero sul server locale a 390 e 1366 px",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-033",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "Sul link senza scelte del venditore si legge che l'abbonamento «è a parte», ma per entrare bisogna sceglierne uno per forza",
+      "severita": "minore",
+      "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx:296-299 · lib/agenzia/scelte-del-venditore.ts:69-77",
+      "descrizione": "Se il venditore non ha segnato niente, il riquadro «Su MyCity» dice: «Su MyCity entri gratis. L'abbonamento ai servizi è a parte: puoi avere tutti e due.» Però senzaAbbonamento vale solo per «Solo MyCity» del venditore (scelte-del-venditore.ts:76): le scelte delle fasce non hanno un'opzione «nessuno», e il server rifiuta con SENZA_ABBONAMENTO_NON_PREVISTO.",
+      "impatto": "Una gelateria che vuole solo la vetrina gratis legge «a parte», cerca come togliere l'abbonamento e non trova il modo. Si sente spinta verso 100-300 € al mese senza che glielo si dica chiaro.",
+      "fix": "In questo caso dirlo: «Da questo link si entra con un abbonamento; MyCity è compreso gratis. Se vuoi solo MyCity, scrivici». Oppure offrire l'opzione «solo MyCity» se la regola lo consente.",
+      "causa_radice": "Il testo del riquadro è unico per i casi «sceglie il titolare» e «MyCity separato», ma la regola dell'1/12 non permette di entrare senza abbonamento dal link.",
+      "prova": "ConfermaAbbonamento.tsx:296-299 e scelte-del-venditore.ts:76, visto dal vero sul server locale: tre scelte con una fascia segnata e nessuna opzione per uscirne, a 390 e 1366 px",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
     }
   ],
   "scartati": [],
@@ -1020,6 +1236,16 @@
       "passi": "Chi la fa: un negoziante con VoiceOver o solo tastiera, e uno al telefono. 1) Scrivi «Via Roma 10, Piacenza». 2) Premi Cerca. 3) Ascolta o leggi l'avviso «Ho trovato la via...». 4) Prova a spostare il segnaposto col dito, poi solo con Tab, Invio e frecce. 5) Senti come il lettore nomina mappa e segnaposto.",
       "atteso": "Col dito si sposta; da tastiera c'è un'alternativa detta nell'avviso, e mappa e segnaposto hanno nomi in italiano",
       "limite": "Mai con il servizio di mappe vero né col sito pubblicato: solo una ricerca finta in locale"
+    },
+    {
+      "id": "S10-P008",
+      "funzione": "Il titolare conferma dal link il preventivo con l'abbonamento fissato dal venditore",
+      "chi": "estraneo",
+      "file": "app/preventivo/[codice]/(demo)/abbonamento/page.tsx",
+      "dati_di_prova": "un preventivo di prova con fascia Base e servizi segnati dal venditore, su un ambiente di prova",
+      "passi": "Chi la fa: un titolare vero, con un telefono Android e un iPhone. Apre il link dell'email; tocca «Scegli l'abbonamento» nel banner della demo; guarda prezzo e titolo; prova a toccare Premium e «Conferma»; legge la pagina di conferma.",
+      "atteso": "vede sempre e solo il Base a 100 € al mese, con «Scelto col venditore»",
+      "limite": "da qui solo un browser automatico con dati finti"
     }
   ],
   "domande_per_nicola": [],
