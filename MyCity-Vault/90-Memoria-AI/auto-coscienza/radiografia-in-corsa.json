@@ -1,54 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-04 16:22",
+  "aggiornato": "2026-12-04 16:32",
   "scansioni": [
-    {
-      "quando": "2026-09-06 21:44",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "Il giorno lo dice un orologio e l'ora un altro: «aperto adesso» puo' sbagliare negozio",
-        "Il conto della spedizione adesso dipende da una cartella che gli sta sopra: un solo import e si chiude il cerchio"
-      ],
-      "nota": "",
-      "file": {
-        "app/globals.css": "0965665a2fc4",
-        "lib/account/cancellazione.ts": "b9ec4090ec8d",
-        "lib/ai/run.ts": "af76486938f7",
-        "lib/api/middleware.ts": "d89752ec9e77",
-        "lib/carrelli-abbandonati.ts": "274407daf5ba",
-        "lib/cart.ts": "62b6566911a3",
-        "lib/constants.ts": "6c40b8352cbe",
-        "lib/email/client.ts": "dec393c64863",
-        "lib/email/templates.ts": "83eaa21da515",
-        "lib/env.ts": "5d98b8bd0115",
-        "lib/errors.ts": "d0cc9a68c3ee",
-        "lib/format.ts": "cdb7f4c7b7bb",
-        "lib/foto-mancante.ts": "a15e29f5993d",
-        "lib/home-site.ts": "d73013250912",
-        "lib/installabile.ts": "bdecbecd7265",
-        "lib/order-status.ts": "3dfaa301406b",
-        "lib/ordini/annulla.ts": "4d82870adece",
-        "lib/ordini/valida-carrello.ts": "078e31137d87",
-        "lib/ordini/zona-di-consegna.ts": "a50e7347e240",
-        "lib/products/draftFromVision.ts": "060abd67eba5",
-        "lib/products/externalSync.ts": "f9eb88dd0a60",
-        "lib/products/rehostImages.ts": "f9663f990e23",
-        "lib/products/uploadImages.ts": "4900758122f0",
-        "lib/promesse-pubbliche.ts": "039d2a16f18a",
-        "lib/push/send.ts": "a094696f1964",
-        "lib/queries/consegna-veloce-del-negozio.ts": "004843801b15",
-        "lib/shipping-etichetta/label.ts": "5b25f753f3db",
-        "lib/shipping.ts": "7d469b215cbb",
-        "lib/shopping-access.ts": "96e8e79c0eae",
-        "lib/storage/carica-immagine.ts": "5082f16b81ab",
-        "lib/store-hours.ts": "330d2df0621d"
-      }
-    },
     {
       "quando": "2026-09-06 21:44",
       "casa": "marketplace",
@@ -8179,6 +8132,20 @@
       "nota": "",
       "file": {
         "app/api/seller/apply/route.ts": "aca4af21e6df"
+      }
+    },
+    {
+      "quando": "2026-12-04 16:32",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/seller/apply/route.ts": "a7f1456e9607"
       }
     }
   ]

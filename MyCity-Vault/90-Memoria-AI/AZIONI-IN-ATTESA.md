@@ -164,6 +164,8 @@ Dettagli: il foglio base è la sezione 7 di `consegne/strategia/2026-12-04-negoz
 
 ### 🟡 #300 — Fai costruire il link per ogni portatore e la pagina d'ingresso per i negozi · ⏳ accodata 2026-12-04 14:53 · @product-manager
 
+**Stato 2026-12-04 16:35:** costruito in un ramo e collaudato due volte. È la richiesta mycity#419, da unire, con la migrazione 999zp da applicare prima di mandare i link. Corregge anche il negozio che restava nascosto dopo l'approvazione.
+
 **In parole semplici.** Oggi un negozio può iscriversi da solo dalla pagina «Vendi», ma nessuno sa chi gliel'ha consigliato. E la pagina chiede l'account prima di spiegare. Servono due cose piccole.
 La prima è un link per ogni portatore. Per esempio, chi entra dal link di Vita in Centro si porta dietro quel nome.
 La seconda è una pagina di tre righe per il negoziante: entri gratis, la pagina la facciamo noi, paghi il 10% solo su quello che vendi tramite MyCity. Sotto c'è un modulo con nome, telefono e cosa vendi. Poi parte da sola l'analisi che oggi fanno gli agenti, e il titolare riceve la sua pagina da confermare.
