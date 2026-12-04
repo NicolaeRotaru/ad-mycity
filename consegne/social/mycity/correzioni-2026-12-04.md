@@ -41,7 +41,7 @@ Su Drive non ho guardato: che lì ci siano solo i pezzi montati lo dice la sessi
 - **Lunedì 14/12, 13:00, storia col quiz:** cambia la domanda che scrivi tu nell'adesivo.
 - **Lunedì 14/12, 18:30, reel del conto:** una scena in più con la regola dei 10 €. Va rimontato.
 - **Mercoledì 16/12, 18:30, reel del «ciau»:** tolta la scritta «[DA VALIDARE]». Se nel video si vedeva, va rimontato.
-- **Dal 17 al 28 dicembre:** li sistema e li rimonta la sessione «Settimane 3 e 4 dei social su vast.ai».
+- **Dal 17 al 28 dicembre:** la sessione «Settimane 3 e 4 dei social su vast.ai» li ha sistemati e rimontati il 4/12 alle 12:15. Manca solo la voce del 19, che dice ancora «Consegna tre euro»: per rifarla serve la tua firma sulla spesa.
 
 I testi esatti da incollare sono qui sotto, nei dettagli.
 
@@ -122,7 +122,7 @@ TikTok:
 Nel calendario la scena 6 portava il segnaposto «[DA VALIDARE]». Se nel video si vede, va rimontato: adesso la riga è vuota. Resta da far controllare il dialetto a un piacentino.
 
 #### Dal 17 al 28 dicembre
-Li rifà la sessione «Settimane 3 e 4 dei social su vast.ai»: rimonta i reel del 19, 22, 26 e 28 dicembre e rifà la voce del 19 come «Consegna da tre euro».
+La sessione «Settimane 3 e 4 dei social su vast.ai» ha rimontato i reel del 19, 22, 26 e 28 dicembre, più i testi del 17. La voce del 19 non l'ha rifatta: il computer noleggiato su vast.ai si è fermato vicino al tetto di spesa. Nel video si sente ancora «Consegna tre euro», e diventerà «Consegna da tre euro» quando firmi la spesa.
 
 ### Per chi rimonta
 - Calendario: `consegne/social/mycity/calendario-30-giorni.json`, ramo `claude/jolly-knuth-kig5vq`. Il prezzo si rilegge dal fatto `consegna.promessa` di `MyCity-Vault/90-Memoria-AI/registro-fatti.json`.
@@ -131,5 +131,5 @@ Li rifà la sessione «Settimane 3 e 4 dei social su vast.ai»: rimonta i reel d
 - Le foto originali non ci sono più, verificato il 2026-12-04 alle 12:12. `foto-ai/` è escluso dal deposito, e nessun ramo le ha mai salvate. La sessione che le ha fatte, «MyCity e SDG contenuti», è archiviata. La sessione delle settimane 3 e 4 non le ha, e dice che su Drive ci sono solo i pezzi montati: l'ha scritto alle 11:58.
 - Per rimontare vanno rifatte 10 foto: `mc1204-a…d` e `mc1214-a…d` per i due reel, più le due di `mc1210v` che le storie del 10 prendono in prestito (`fotoDelGiorno` in `rendi.mjs`). Il credito dell'AI Gateway è finito e le foto si fanno su vast.ai: è una spesa, serve la firma di Nicola. Le foto nuove saranno diverse da quelle approvate, quindi i pezzi vanno riapprovati.
 - Solo `testi.md` (lo schermo non cambia): `mc-2026-12-04-storia-2`, `mc-2026-12-09-feed`, `mc-2026-12-10-virale`, `mc-2026-12-14-storia-2`.
-- Settimane 3 e 4, nel ramo `ccr-bf9b3bc6-dbtg0t` dell'altra sessione: `mc-2026-12-22-feed` scena 5, didascalia e TikTok di `mc-2026-12-26-feed`, voce di `mc-2026-12-19-virale` scena 7.
+- Settimane 3 e 4, nel ramo `ccr-bf9b3bc6-dbtg0t` (in cima `3a9f19e`, verificato il 2026-12-04 alle 12:22): `mc-2026-12-22-feed` scena 5 e didascalia e TikTok di `mc-2026-12-26-feed` sono corretti. Resta la voce di `mc-2026-12-19-virale` scena 7, ferma sul tetto di spesa di vast.ai.
 - Controllo: `node controlla-calendario.mjs ../../consegne/social/mycity/calendario-30-giorni.json` → VERDE (lo script sta nella richiesta NicolaeRotaru/ad-mycity#1203).
