@@ -1,0 +1,356 @@
+{
+ "radiografia": "consegne/radiografia/2026-12-04-quattro-repo",
+ "parte": "B",
+ "aggiornato": "2026-12-04 16:40",
+ "fonte": "cost_usd di get_session dopo il push finale di ogni sessione (letto fra le 14:53 e le 16:25); comprende i subagenti",
+ "sessioni": {
+  "G01": {
+   "onda": "B1",
+   "usd": 30.91,
+   "budget_usd": 35,
+   "percento_budget": 88,
+   "agenti": 8,
+   "lotti_fatti": 1,
+   "usd_a_lotto": 30.91,
+   "difetti": 42,
+   "per_gravita": {
+    "bloccante": 4,
+    "grave": 7,
+    "medio": 0,
+    "minore": 31
+   },
+   "riservate": 6,
+   "semplificazioni": 10,
+   "ricontrolli": 0,
+   "usd_a_difetto": 0.74,
+   "usd_a_bloccante_o_grave": 2.81,
+   "usd_a_voce": 0.59
+  },
+  "M01": {
+   "onda": "B1",
+   "usd": 45.05,
+   "budget_usd": 50,
+   "percento_budget": 90,
+   "agenti": 15,
+   "lotti_fatti": 8,
+   "usd_a_lotto": 5.63,
+   "difetti": 1,
+   "per_gravita": {
+    "bloccante": 0,
+    "grave": 1,
+    "medio": 0,
+    "minore": 0
+   },
+   "riservate": 1,
+   "semplificazioni": 0,
+   "ricontrolli": 111,
+   "usd_a_difetto": 45.05,
+   "usd_a_bloccante_o_grave": 45.05,
+   "usd_a_voce": 0.4
+  },
+  "M01b": {
+   "onda": "B2",
+   "usd": 16.66,
+   "budget_usd": 40,
+   "percento_budget": 42,
+   "agenti": 10,
+   "lotti_fatti": 9,
+   "usd_a_lotto": 1.85,
+   "difetti": 0,
+   "per_gravita": {
+    "bloccante": 0,
+    "grave": 0,
+    "medio": 0,
+    "minore": 0
+   },
+   "riservate": 0,
+   "semplificazioni": 0,
+   "ricontrolli": 263,
+   "usd_a_difetto": null,
+   "usd_a_bloccante_o_grave": null,
+   "usd_a_voce": 0.06
+  },
+  "M02": {
+   "onda": "B1",
+   "usd": 33.51,
+   "budget_usd": 35,
+   "percento_budget": 96,
+   "agenti": 6,
+   "lotti_fatti": 3,
+   "usd_a_lotto": 11.17,
+   "difetti": 35,
+   "per_gravita": {
+    "bloccante": 0,
+    "grave": 7,
+    "medio": 15,
+    "minore": 13
+   },
+   "riservate": 6,
+   "semplificazioni": 0,
+   "ricontrolli": 0,
+   "usd_a_difetto": 0.96,
+   "usd_a_bloccante_o_grave": 4.79,
+   "usd_a_voce": 0.96
+  },
+  "M03": {
+   "onda": "B2",
+   "usd": 74.6,
+   "budget_usd": 70,
+   "percento_budget": 107,
+   "agenti": 12,
+   "lotti_fatti": 9,
+   "usd_a_lotto": 8.29,
+   "difetti": 81,
+   "per_gravita": {
+    "bloccante": 2,
+    "grave": 18,
+    "medio": 47,
+    "minore": 14
+   },
+   "riservate": 2,
+   "semplificazioni": 30,
+   "ricontrolli": 0,
+   "usd_a_difetto": 0.92,
+   "usd_a_bloccante_o_grave": 3.73,
+   "usd_a_voce": 0.67
+  },
+  "M04": {
+   "onda": "B3",
+   "usd": 11.17,
+   "budget_usd": 45,
+   "percento_budget": 25,
+   "agenti": 7,
+   "lotti_fatti": 5,
+   "usd_a_lotto": 2.23,
+   "difetti": 36,
+   "per_gravita": {
+    "bloccante": 1,
+    "grave": 2,
+    "medio": 24,
+    "minore": 9
+   },
+   "riservate": 2,
+   "semplificazioni": 22,
+   "ricontrolli": 0,
+   "usd_a_difetto": 0.31,
+   "usd_a_bloccante_o_grave": 3.72,
+   "usd_a_voce": 0.19
+  },
+  "M05": {
+   "onda": "B3",
+   "usd": 71.37,
+   "budget_usd": 50,
+   "percento_budget": 143,
+   "agenti": 13,
+   "lotti_fatti": 9,
+   "usd_a_lotto": 7.93,
+   "difetti": 80,
+   "per_gravita": {
+    "bloccante": 0,
+    "grave": 11,
+    "medio": 55,
+    "minore": 14
+   },
+   "riservate": 2,
+   "semplificazioni": 18,
+   "ricontrolli": 0,
+   "usd_a_difetto": 0.89,
+   "usd_a_bloccante_o_grave": 6.49,
+   "usd_a_voce": 0.73
+  },
+  "N01": {
+   "onda": "B1",
+   "usd": 66.4,
+   "budget_usd": 75,
+   "percento_budget": 89,
+   "agenti": 14,
+   "lotti_fatti": 8,
+   "usd_a_lotto": 8.3,
+   "difetti": 56,
+   "per_gravita": {
+    "bloccante": 0,
+    "grave": 7,
+    "medio": 0,
+    "minore": 49
+   },
+   "riservate": 4,
+   "semplificazioni": 53,
+   "ricontrolli": 0,
+   "usd_a_difetto": 1.19,
+   "usd_a_bloccante_o_grave": 9.49,
+   "usd_a_voce": 0.61
+  },
+  "Q01": {
+   "onda": "B1",
+   "usd": 63.93,
+   "budget_usd": 70,
+   "percento_budget": 91,
+   "agenti": 12,
+   "lotti_fatti": 7,
+   "usd_a_lotto": 9.13,
+   "difetti": 33,
+   "per_gravita": {
+    "bloccante": 0,
+    "grave": 2,
+    "medio": 0,
+    "minore": 31
+   },
+   "riservate": 0,
+   "semplificazioni": 111,
+   "ricontrolli": 0,
+   "usd_a_difetto": 1.94,
+   "usd_a_bloccante_o_grave": 31.96,
+   "usd_a_voce": 0.44
+  },
+  "Q02": {
+   "onda": "B2",
+   "usd": 35.73,
+   "budget_usd": 35,
+   "percento_budget": 102,
+   "agenti": 4,
+   "lotti_fatti": 4,
+   "usd_a_lotto": 8.93,
+   "difetti": 25,
+   "per_gravita": {
+    "bloccante": 0,
+    "grave": 0,
+    "medio": 0,
+    "minore": 25
+   },
+   "riservate": 0,
+   "semplificazioni": 51,
+   "ricontrolli": 0,
+   "usd_a_difetto": 1.43,
+   "usd_a_bloccante_o_grave": null,
+   "usd_a_voce": 0.47
+  },
+  "Q02b": {
+   "onda": "B2",
+   "usd": 48.16,
+   "budget_usd": 80,
+   "percento_budget": 60,
+   "agenti": 14,
+   "lotti_fatti": 10,
+   "usd_a_lotto": 4.82,
+   "difetti": 37,
+   "per_gravita": {
+    "bloccante": 0,
+    "grave": 0,
+    "medio": 0,
+    "minore": 37
+   },
+   "riservate": 3,
+   "semplificazioni": 127,
+   "ricontrolli": 0,
+   "usd_a_difetto": 1.3,
+   "usd_a_bloccante_o_grave": null,
+   "usd_a_voce": 0.29
+  },
+  "Q03": {
+   "onda": "B2",
+   "usd": 13.75,
+   "budget_usd": 40,
+   "percento_budget": 34,
+   "agenti": 6,
+   "lotti_fatti": 5,
+   "usd_a_lotto": 2.75,
+   "difetti": 37,
+   "per_gravita": {
+    "bloccante": 0,
+    "grave": 0,
+    "medio": 0,
+    "minore": 37
+   },
+   "riservate": 1,
+   "semplificazioni": 50,
+   "ricontrolli": 0,
+   "usd_a_difetto": 0.37,
+   "usd_a_bloccante_o_grave": null,
+   "usd_a_voce": 0.16
+  },
+  "Q03b": {
+   "onda": "B3",
+   "usd": 7.65,
+   "budget_usd": 35,
+   "percento_budget": 22,
+   "agenti": 5,
+   "lotti_fatti": 4,
+   "usd_a_lotto": 1.91,
+   "difetti": 7,
+   "per_gravita": {
+    "bloccante": 0,
+    "grave": 1,
+    "medio": 0,
+    "minore": 6
+   },
+   "riservate": 0,
+   "semplificazioni": 40,
+   "ricontrolli": 0,
+   "usd_a_difetto": 1.09,
+   "usd_a_bloccante_o_grave": 7.65,
+   "usd_a_voce": 0.16
+  },
+  "Q04": {
+   "onda": "B3",
+   "usd": 78.4,
+   "budget_usd": 65,
+   "percento_budget": 121,
+   "agenti": 16,
+   "lotti_fatti": 13,
+   "usd_a_lotto": 6.03,
+   "difetti": 36,
+   "per_gravita": {
+    "bloccante": 0,
+    "grave": 7,
+    "medio": 0,
+    "minore": 29
+   },
+   "riservate": 7,
+   "semplificazioni": 43,
+   "ricontrolli": 0,
+   "usd_a_difetto": 2.18,
+   "usd_a_bloccante_o_grave": 11.2,
+   "usd_a_voce": 0.99
+  }
+ },
+ "onde": {
+  "B1": {
+   "usd": 239.8,
+   "budget_usd": 265,
+   "percento": 90
+  },
+  "B2": {
+   "usd": 188.9,
+   "budget_usd": 265,
+   "percento": 71
+  },
+  "B3": {
+   "usd": 168.59,
+   "budget_usd": 195,
+   "percento": 86
+  }
+ },
+ "regie_usd": {
+  "prima": 13.02,
+  "seconda": 9.29,
+  "terza": 8.95,
+  "quarta": 6.67
+ },
+ "controllore_finale_usd": 20.79,
+ "totale": {
+  "usd": 656.01,
+  "tetto_usd": 950,
+  "percento_tetto": 69,
+  "sessioni_usd": 597.29,
+  "budget_sessioni_usd": 725,
+  "regia_e_cf_usd": 58.72,
+  "budget_regia_e_cf_usd": 60,
+  "difetti": 506,
+  "bloccanti_e_gravi": 70,
+  "voci_totali": 1435,
+  "usd_a_difetto": 1.3,
+  "usd_a_bloccante_o_grave": 9.37,
+  "usd_a_voce": 0.46
+ },
+ "nota": "Il programma delle misure (cervello/radiografia/misure.json) conosce solo il sito: questa riga resta qui, in testo, per il prossimo preventivo delle quattro repo."
+}

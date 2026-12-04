@@ -1,0 +1,655 @@
+{
+  "base": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+  "sintesi": {
+    "voci": 51,
+    "guardate": 24,
+    "tenute_dal_programma": 27,
+    "per_classe": {
+      "fermo": 18,
+      "righe_toccate": 22,
+      "righe_ferme": 9,
+      "senza_data": 2
+    },
+    "storia_corta": true
+  },
+  "esiti": [
+    {
+      "chiave": "ai-endpoints|il filtro che toglie dalla scheda le promesse oltre l'abbonamento è spento sul premium e non capisce «a settimana»",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|se nicola archivia un negozio che ha ordini pagati ancora aperti, il sito risponde «fatto» e nessuno prepara più quegli ordini: il negozio non può più entrare per accettarli o prepararli",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|un ordine pagato con la carta, annullato e mai rimborsato, non fa suonare nessun allarme: il sorvegliante risponde «nessuna anomalia» mentre il cliente ha pagato per niente",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|il titolare conferma dal link un prezzo, ma l'ordine a sdg e la pagina dell'agente gli fanno ritirare quello vecchio",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "flussi-conversione|nel link del preventivo il titolare conferma l'abbonamento senza leggere come si disdice né che resta il 10% sul venduto",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "flussi-conversione|il negozio che si iscrive da solo dal sito ed è approvato resta nascosto ai clienti finché non paga un abbonamento, contro la regola che mycity è gratis, e il cruscotto lo chiama «negozio attivo»",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "microcopy|il negoziante entrato gratis riapre il link e legge che l'abbonamento si paga in contanti",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "microcopy|il preventivo degli abbonamenti non dice mai che il 10% sul venduto resta: lo dice solo per chi sceglie «solo mycity»",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|se dopo un rimborso parziale non si riesce a scrivere la quota del negozio, il negozio viene pagato per intero e nessuno lo sa; sui contanti l'avviso a nicola dice pure che la quota è già tolta",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|storno parziale di un bonifico al negozio: se il sito lo prende per totale nessuna prova se ne accorge, e il resto non si riprende più",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|chi ha scritto una domanda sotto un prodotto se la vede togliere dopo una segnalazione senza ricevere né il motivo né come contestare",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|se il cliente ha chiesto di cancellare l'account e ha ancora un ordine da consegnare, la cancellazione toglie indirizzo e telefono anche da quell'ordine, e il fattorino non sa più dove andare",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|il negozio non vede quale taglia o formato ha scelto il cliente: nella scheda ordine due magliette s e l sembrano la stessa cosa, e prepara quella sbagliata",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|nelle contestazioni carta i conti del fattorino non hanno prove: si toglie il controllo contro il doppio storno e 578 file restano verdi",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "rls-database|rilanciare le semine 005 e 007, che si dicono rieseguibili, stacca dal negozio mycity i suoi prodotti e i suoi ordini e cancella le quadrature dei contanti del fattorino",
+      "gravita": "grave",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "flussi-conversione|«vendi su mycity» è solo un muro di accesso: niente prezzo, niente vantaggi, nessuna persona da contattare",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "app/sell/page.tsx"
+      ],
+      "righe_fuori": [
+        "components/SellerApplicationForm.tsx:403"
+      ],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|il modulo /sell accetta la partita iva «00000000000» che poi l'approvazione rifiuta",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 (nascita)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [
+        "app/api/seller/apply/route.ts",
+        "lib/admin/regole-approvazione.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|se la partita iva entra dal modulo dei bonifici l'avviso a nicola dice «dati fiscali cambiati» e non se il negozio si può approvare",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-12-02 (nascita)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [
+        "app/api/seller/apply/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "app/api/orders/cod/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|confermata una rimessa, la giornata del fattorino risulta versata anche per i contanti che incassa dopo, e la guardia della cancellazione lo lascia andare",
+      "gravita": "grave",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-03 22:45 (riverifica_3_12)",
+      "commit": "81ae0ca93700",
+      "spariti": [],
+      "toccati": [
+        "lib/account/cancellazione.ts",
+        "app/api/cron/operational-alerts/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": true
+    },
+    {
+      "chiave": "deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-24 12:54 (riverifica_24_11)",
+      "commit": "e67ed29d86a2",
+      "spariti": [],
+      "toccati": [
+        "app/api/orders/cod/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|le segnalazioni anonime non hanno il controllo anti-robot e accettano qualunque codice, anche di prodotti o negozi che non esistono",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/api/segnalazioni/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|con la carta il fattorino viene pagato o no su un ordine rimborsato a seconda dell'orario del rimborso",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/payout.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|su un rimborso parziale al negozio si toglie una quota sbagliata, anche quando si rimborsa solo la consegna",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/payout.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|le copie notturne del database passano da github, che l'informativa non nomina, e non si dice quanto restano",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "scripts/backup-db.sh"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|il negozio continua a leggere telefono, indirizzo e note di casa dei clienti di tutti gli ordini passati, per dieci anni",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "app/privacy/page.tsx",
+        "lib/account/cancellazione.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|la copia di sicurezza delle foto tiene per sempre anche quelle che la persona ha fatto cancellare",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-11-06 19:13 (riverifica_6_11)",
+      "commit": "db5164c52e85",
+      "spariti": [],
+      "toccati": [
+        "scripts/backup-db.sh",
+        "lib/account/cancellazione.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/logger.ts",
+        "app/api/health/route.ts",
+        "app/api/cron/operational-alerts/route.ts",
+        "docs/runbook.md"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "ai-endpoints|due funzioni ai sono pubblicate ma nessuna pagina le usa: la bozza di risposta ai clienti e il riassunto delle recensioni",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "app/api/ai/reviews-summary/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+      "gravita": "grave",
+      "classe": "righe_ferme",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "lib/stripe/webhook/ordini.ts",
+        "app/api/orders/cod/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "app/api/orders/cod/route.ts",
+        "lib/stripe/webhook/ordini.ts",
+        "app/orders/[id]/page.tsx"
+      ],
+      "righe_fuori": [
+        "lib/stripe/webhook/ordini.ts:515"
+      ],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|la coda delle email non si svuota mai",
+      "gravita": "minore",
+      "classe": "righe_ferme",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "app/api/cron/operational-alerts/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|con una fascia oraria l ordine passa anche senza nessun fattorino approvato: il controllo del fattorino vale solo per la veloce",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "app/api/orders/cod/route.ts",
+        "lib/stripe/payout.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|un negozio storico sospeso senza partita iva non si può più riattivare, se nel profilo non è scritto chi l'aveva approvato",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-11-26 15:11 (riverifica_26_11)",
+      "commit": "ed12ed8ec819",
+      "spariti": [],
+      "toccati": [
+        "lib/admin/regole-approvazione.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "app/api/orders/cod/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|indirizzo, cap e città del profilo non si correggono più",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "app/sell/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "privacy-legale|una recensione segnalata come falsa non si può accogliere né togliere",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "app/api/segnalazioni/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "deploy-sre|l'avviso «registratore degli errori acceso solo sul server» resta finché non si rifà il deploy",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "app/api/cron/operational-alerts/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|una migrazione che aggiunge una colonna non si può consegnare da sola: i tipi generati vanno rigenerati nello stesso commit",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "lib/database.types.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "app/api/orders/cod/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|le schede degli agenti restano in n8n dopo la cancellazione dell'account",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "lib/account/cancellazione.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "pagamenti-stripe|col pagamento online acceso il «sì» sblocca ancora in contanti e la cassa rifiuta",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "app/api/agente/aggiungi/route.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|in admin «contanti da ritirare» resta per sempre: manca «incassato» e il promemoria del mese",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "app/admin/preventivi/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "rls-database|senza la migrazione 999b la stessa ora della visita si dà a due attività",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-02 22:59 (riverifica_2_12)",
+      "commit": "bcd636be860d",
+      "spariti": [],
+      "toccati": [
+        "lib/agenzia/preventivo-col-codice.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "frontend-ux|prima della migrazione 999zm il «sì» con abbonamento del venditore non si vede fermo sul link",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-03 01:50 (nascita)",
+      "commit": "15a941de68cf",
+      "spariti": [],
+      "toccati": [
+        "app/preventivo/[codice]/page.tsx"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|un negozio entrato gratis che poi prende un abbonamento tiene scheda e pagella aperte senza pagare",
+      "gravita": "minore",
+      "classe": "righe_toccate",
+      "conferma": "2026-12-03 01:50 (nascita)",
+      "commit": "15a941de68cf",
+      "spariti": [],
+      "toccati": [
+        "lib/agenzia/solo-mycity.ts"
+      ],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "architettura|un negozio entrato con «solo mycity» che poi prende un abbonamento resta segnato «gratis»: alla disdetta la vetrina resta visibile",
+      "gravita": "minore",
+      "classe": "fermo",
+      "conferma": "2026-12-03 (nascita)",
+      "commit": "aa6954b43ffa",
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|l'avviso agli amministratori dice «avvisa tu il destinatario» anche quando l'email è già in coda",
+      "gravita": "minore",
+      "classe": "senza_data",
+      "conferma": null,
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    },
+    {
+      "chiave": "api-backend|con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email",
+      "gravita": "minore",
+      "classe": "senza_data",
+      "conferma": null,
+      "commit": null,
+      "spariti": [],
+      "toccati": [],
+      "righe_fuori": [],
+      "dichiarata_riparata": false
+    }
+  ]
+}

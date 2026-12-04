@@ -1,0 +1,7 @@
+# lotto<TAB>file  (si legge con grep '^L01\t', mai per intero)
+L01	app/api/ai/reviews-summary/route.ts
+L01	app/api/seller/apply/route.ts
+L01	app/sell/page.tsx
+L01	components/seller/ProductForm.tsx
+L01	components/StoreLocationPicker.tsx
+L01	lib/products/prontoPerLaVendita.ts

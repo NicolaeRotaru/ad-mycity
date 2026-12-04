@@ -1,0 +1,27 @@
+# lotto<TAB>file  (si legge con grep '^L01\t', mai per intero)
+L01	app/api/ai/reviews-summary/route.ts
+L01	lib/account/cancellazione.ts
+L01	lib/admin/regole-approvazione.ts
+L01	lib/agenti/aggiungi.ts
+L01	lib/agenti/attivita.ts
+L01	lib/agenti/clienti-vista.ts
+L01	lib/agenti/clienti.ts
+L01	lib/agenzia/abbonamento-contanti.ts
+L01	lib/agenzia/indirizzo-certo.ts
+L01	lib/agenzia/introduzione-del-link.ts
+L01	lib/agenzia/nuova-attivita.ts
+L01	lib/agenzia/preventivo-col-codice.ts
+L01	lib/agenzia/prodotti-da-inserire.ts
+L01	lib/agenzia/scelte-del-venditore.ts
+L01	lib/agenzia/servizi-scelti.ts
+L01	lib/agenzia/sito-finito/leggi.ts
+L01	lib/agenzia/solo-mycity.ts
+L01	lib/audit-azioni.ts
+L02	lib/database.types.ts
+L02	lib/geocodifica.ts
+L02	lib/products/prontoPerLaVendita.ts
+L02	lib/storage/foto-del-reso.ts
+L02	lib/storage/regole-secchi.ts
+L03	lib/stripe/payout.ts
+L03	lib/stripe/webhook/ordini.ts
+L03	lib/stripe/webhook/posta-non-partita.ts

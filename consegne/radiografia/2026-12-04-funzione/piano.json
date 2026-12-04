@@ -1,0 +1,598 @@
+{
+  "versione": 1,
+  "creato": "2026-12-04 12:13",
+  "profilo": "funzione",
+  "base": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+  "diff": "81ae0ca93700328c5b55df471ea677f696b240ab..aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+  "temi_scelti": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S12"
+  ],
+  "minori_aperti": 284,
+  "soglia_minori": 100,
+  "minori_ammessi": true,
+  "gravita_cercate": [
+    "bloccante",
+    "grave",
+    "minore"
+  ],
+  "ricontrollo": [
+    "bloccante",
+    "grave",
+    "minore"
+  ],
+  "palestra_prima": false,
+  "onda_pilota": null,
+  "voci_da_ricontrollare": 24,
+  "prepasso": {
+    "voci": 51,
+    "guardate": 24,
+    "tenute_dal_programma": 27,
+    "per_classe": {
+      "fermo": 18,
+      "righe_toccate": 22,
+      "righe_ferme": 9,
+      "senza_data": 2
+    },
+    "storia_corta": true
+  },
+  "ultracode_modo": "no",
+  "cerca_nuovi": true,
+  "file_perimetro": 116,
+  "codice_fuori_profilo": 0,
+  "lenti_fuori": [
+    "performance",
+    "deploy-sre"
+  ],
+  "angoli_fuori": [
+    "X-produzione-dal-vivo"
+  ],
+  "sessioni": {
+    "S01": {
+      "tema": "S01",
+      "nome": "Ricontrollo dei difetti aperti",
+      "rischio": "alto",
+      "lenti": [],
+      "angoli": [],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "voci_gravi": true,
+      "lotti": [
+        {
+          "id": "L01",
+          "voci": 1
+        }
+      ],
+      "onda": 1
+    },
+    "S01b": {
+      "tema": "S01",
+      "nome": "Ricontrollo dei difetti aperti",
+      "rischio": "alto",
+      "lenti": [],
+      "angoli": [],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "voci_gravi": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "voci": 15
+        },
+        {
+          "id": "L02",
+          "voci": 8
+        }
+      ],
+      "onda": 1
+    },
+    "S02": {
+      "tema": "S02",
+      "nome": "I soldi senza carta",
+      "rischio": "alto",
+      "lenti": [
+        "pagamenti-stripe",
+        "qa-flussi"
+      ],
+      "angoli": [
+        "X-soldi",
+        "X-regole-business",
+        "Z-rimborso-contanti",
+        "X-concorrenza"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 1,
+          "kb": 124
+        }
+      ],
+      "onda": 1
+    },
+    "S03": {
+      "tema": "S03",
+      "nome": "La carta e Stripe",
+      "rischio": "alto",
+      "lenti": [
+        "pagamenti-stripe"
+      ],
+      "angoli": [],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 3,
+          "kb": 232
+        }
+      ],
+      "onda": 1
+    },
+    "S04": {
+      "tema": "S04",
+      "nome": "L'attaccante",
+      "rischio": "alto",
+      "lenti": [
+        "sicurezza-auth",
+        "ai-endpoints"
+      ],
+      "angoli": [
+        "Y-attaccante-anonimo",
+        "Y-attaccante-cliente",
+        "Y-attaccante-negozio-rider",
+        "Z-account-di-prova"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 11,
+          "kb": 218
+        },
+        {
+          "id": "L02",
+          "file": 8,
+          "kb": 220
+        }
+      ],
+      "onda": 1
+    },
+    "S05": {
+      "tema": "S05",
+      "nome": "Il database",
+      "rischio": "alto",
+      "lenti": [
+        "rls-database"
+      ],
+      "angoli": [
+        "X-permessi-db-live",
+        "Y-dati-veri-incoerenti",
+        "Z-database-a-163",
+        "Z-account-di-prova"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 8,
+          "kb": 185
+        }
+      ],
+      "onda": 1
+    },
+    "S06": {
+      "tema": "S06",
+      "nome": "Il viaggio del cliente",
+      "rischio": "alto",
+      "lenti": [
+        "qa-flussi",
+        "api-backend",
+        "frontend-ux"
+      ],
+      "angoli": [
+        "X-flussi-utente",
+        "Y-tempo-e-date",
+        "X-concorrenza"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 6,
+          "kb": 275
+        }
+      ],
+      "onda": 2
+    },
+    "S07": {
+      "tema": "S07",
+      "nome": "Chi lavora: negozio e fattorino",
+      "rischio": "alto",
+      "lenti": [
+        "frontend-ux",
+        "qa-flussi"
+      ],
+      "angoli": [
+        "X-regole-business"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 6,
+          "kb": 193
+        }
+      ],
+      "onda": 2
+    },
+    "S08": {
+      "tema": "S08",
+      "nome": "La cabina di Nicola, gli avvisi, gli errori silenziosi",
+      "rischio": "alto",
+      "lenti": [
+        "api-backend",
+        "dati-analytics"
+      ],
+      "angoli": [
+        "Y-errori-silenziosi",
+        "Y-avvisi-e-notifiche"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 14,
+          "kb": 261
+        }
+      ],
+      "onda": 2
+    },
+    "S09": {
+      "tema": "S09",
+      "nome": "Privacy, leggi e promesse",
+      "rischio": "medio",
+      "lenti": [
+        "privacy-legale"
+      ],
+      "angoli": [
+        "X-privacy-ciclo",
+        "Y-promesse-vs-codice",
+        "Z-documenti-fiscali"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 3,
+          "kb": 115
+        }
+      ],
+      "onda": 2
+    },
+    "S10": {
+      "tema": "S10",
+      "nome": "L'aspetto",
+      "rischio": "medio",
+      "lenti": [
+        "layout-responsive",
+        "coerenza-brand",
+        "tipografia",
+        "accessibilita-visiva",
+        "stati-ui",
+        "immagini-media",
+        "mobile-pwa",
+        "flussi-conversione",
+        "microcopy",
+        "navigazione-gerarchia",
+        "performance-percepita",
+        "accessibilita"
+      ],
+      "angoli": [
+        "X-sito-dal-vero"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 19,
+          "kb": 293
+        },
+        {
+          "id": "L02",
+          "file": 2,
+          "kb": 102
+        }
+      ],
+      "onda": 2
+    },
+    "S12": {
+      "tema": "S12",
+      "nome": "Il codice dentro",
+      "rischio": "medio",
+      "lenti": [
+        "architettura",
+        "ai-endpoints"
+      ],
+      "angoli": [
+        "X-prove-automatiche"
+      ],
+      "prefissi": [],
+      "tetto": 12,
+      "ultracode": false,
+      "lotti": [
+        {
+          "id": "L01",
+          "file": 18,
+          "kb": 265
+        },
+        {
+          "id": "L02",
+          "file": 5,
+          "kb": 182
+        },
+        {
+          "id": "L03",
+          "file": 3,
+          "kb": 232
+        }
+      ],
+      "onda": 2
+    }
+  },
+  "onde": [
+    [
+      "S01",
+      "S01b",
+      "S02",
+      "S03",
+      "S04",
+      "S05"
+    ],
+    [
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S12"
+    ]
+  ],
+  "firma_minori": "Nicola, 2026-12-04 12:05, in chat all'AD (session_015BmpnW4QoDwhmAxcHqAVrd): «Dappertutto, anche sito e macchina» — la regola ⑳ è sospesa solo per questa radiografia",
+  "preventivo": {
+    "sessioni": 12,
+    "onde": 2,
+    "lotti": 17,
+    "verificatori_attesi": 24,
+    "agenti": 41,
+    "subagenti_max_per_sessione": 5,
+    "usd": 133.39,
+    "token": 8850000,
+    "serve_firma": true,
+    "dollari": {
+      "sessioni": [
+        {
+          "sessione": "S01",
+          "tipo": "ricontrollo",
+          "ultracode": false,
+          "unita": 1,
+          "misurata": true,
+          "atteso": 0.68,
+          "minimo": 0.15,
+          "massimo": 0.68,
+          "fonte": "radiografia del 3/12 (tutto)",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S01b",
+          "tipo": "ricontrollo",
+          "ultracode": false,
+          "unita": 23,
+          "misurata": true,
+          "atteso": 15.64,
+          "minimo": 3.51,
+          "massimo": 15.64,
+          "fonte": "radiografia del 3/12 (tutto)",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S02",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 1,
+          "misurata": true,
+          "atteso": 7.35,
+          "minimo": 5.88,
+          "massimo": 9.56,
+          "fonte": "radiografia del 3/12 (tutto), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S03",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 1,
+          "misurata": true,
+          "atteso": 7.35,
+          "minimo": 5.88,
+          "massimo": 9.56,
+          "fonte": "radiografia del 3/12 (tutto), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S04",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 2,
+          "misurata": true,
+          "atteso": 14.71,
+          "minimo": 11.76,
+          "massimo": 19.12,
+          "fonte": "radiografia del 3/12 (tutto), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S05",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 1,
+          "misurata": true,
+          "atteso": 7.35,
+          "minimo": 5.88,
+          "massimo": 9.56,
+          "fonte": "radiografia del 3/12 (tutto), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S06",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 1,
+          "misurata": true,
+          "atteso": 7.35,
+          "minimo": 5.88,
+          "massimo": 9.56,
+          "fonte": "radiografia del 3/12 (tutto), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S07",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 1,
+          "misurata": true,
+          "atteso": 7.35,
+          "minimo": 5.88,
+          "massimo": 9.56,
+          "fonte": "radiografia del 3/12 (tutto), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S08",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 1,
+          "misurata": true,
+          "atteso": 7.35,
+          "minimo": 5.88,
+          "massimo": 9.56,
+          "fonte": "radiografia del 3/12 (tutto), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S09",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 1,
+          "misurata": true,
+          "atteso": 7.35,
+          "minimo": 5.88,
+          "massimo": 9.56,
+          "fonte": "radiografia del 3/12 (tutto), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S10",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 2,
+          "misurata": true,
+          "atteso": 14.71,
+          "minimo": 11.76,
+          "massimo": 19.12,
+          "fonte": "radiografia del 3/12 (tutto), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 0
+        },
+        {
+          "sessione": "S12",
+          "tipo": "cerca",
+          "ultracode": false,
+          "unita": 3,
+          "misurata": true,
+          "atteso": 22.06,
+          "minimo": 17.65,
+          "massimo": 28.68,
+          "fonte": "radiografia del 3/12 (tutto), una misura sola (forchetta -20% +30%)",
+          "chiusi_attesi": 0
+        }
+      ],
+      "quota_regia_e_cf": 0.12,
+      "fonte_quota": "dalla misura usata",
+      "usd_sessioni": {
+        "minimo": 86.02,
+        "atteso": 119.26,
+        "massimo": 150.14
+      },
+      "usd": {
+        "minimo": 96.21,
+        "atteso": 133.39,
+        "massimo": 167.93
+      },
+      "chiusi_attesi": 0,
+      "usd_per_chiusa_attesa": null,
+      "percento_settimana": 4.4,
+      "per_onda": [
+        {
+          "onda": 1,
+          "sessioni": [
+            "S01",
+            "S01b",
+            "S02",
+            "S03",
+            "S04",
+            "S05"
+          ],
+          "atteso": 59.38
+        },
+        {
+          "onda": 2,
+          "sessioni": [
+            "S06",
+            "S07",
+            "S08",
+            "S09",
+            "S10",
+            "S12"
+          ],
+          "atteso": 74.02
+        }
+      ],
+      "mai_misurate": [],
+      "avvisi": []
+    },
+    "calcolato": "2026-12-04 12:14"
+  },
+  "schede": {
+    "cartella": "consegne/radiografia/2026-12-04-funzione",
+    "ramo": "claude/busy-cray-zr9sr5-sito",
+    "regista": "session_015BmpnUsK2kbCA1fgiF8YMc"
+  }
+}

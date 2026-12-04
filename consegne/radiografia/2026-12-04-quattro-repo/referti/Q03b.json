@@ -1,0 +1,1351 @@
+{
+  "sessione": "Q03b",
+  "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+  "aggiornato": "2026-12-04 14:16",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "components/cms/CmsBlockRenderer.tsx",
+      "components/hooks/useExternalProduct.ts",
+      "components/agenti/useSonoAgente.ts",
+      "components/seller/StripeConnectButton.tsx",
+      "components/store-sections/RichTextSection.tsx",
+      "components/store-sections/BannerSection.tsx",
+      "components/store-sections/StoreNav.tsx",
+      "components/store-sections/VideoSection.tsx",
+      "components/store-sections/SectionRenderer.tsx",
+      "components/seller/lavoro-consegnato/SitoPronto.tsx"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "components/CartCrossDeviceSync.tsx",
+        "righe": "100-299"
+      },
+      {
+        "file": "components/ImageUrlField.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "components/ProductGrid.tsx",
+        "righe": "330-470 + indice degli import e delle funzioni"
+      },
+      {
+        "file": "components/StoreLocationPicker.tsx",
+        "righe": "195-225"
+      },
+      {
+        "file": "components/DeliveryMap.tsx",
+        "righe": "60-80"
+      },
+      {
+        "file": "components/SearchBar.tsx",
+        "righe": "38-140"
+      },
+      {
+        "file": "components/Segnala.tsx",
+        "righe": "95-125"
+      },
+      {
+        "file": "components/AIDescriptionButton.tsx",
+        "righe": "55-80"
+      },
+      {
+        "file": "components/ShareCartButton.tsx",
+        "righe": "25-75"
+      },
+      {
+        "file": "components/Footer.tsx",
+        "righe": "109-147, 436-458"
+      },
+      {
+        "file": "components/StoreListRow.tsx",
+        "righe": "86-108"
+      },
+      {
+        "file": "components/StorePreviewCard.tsx",
+        "righe": "158-185"
+      },
+      {
+        "file": "components/LiveActivityFeed.tsx",
+        "righe": "95-110"
+      },
+      {
+        "file": "components/checkout/DeliverySlotPicker.tsx",
+        "righe": "157-300"
+      },
+      {
+        "file": "components/checkout/ShippingAddressForm.tsx",
+        "righe": "1-120"
+      },
+      {
+        "file": "components/SupportProductAssistant.tsx",
+        "righe": "160-375"
+      },
+      {
+        "file": "components/SupportChatModal.tsx",
+        "righe": "90-150"
+      },
+      {
+        "file": "components/home-sections/HomeSectionRenderer.tsx",
+        "righe": "95-110, 400-520"
+      },
+      {
+        "file": "components/admin/ChiudiConsegna.tsx",
+        "righe": "40-100"
+      },
+      {
+        "file": "components/hooks/useBottomSheetA11y.ts",
+        "righe": "100-170"
+      },
+      {
+        "file": "components/StoryViewer.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "components/VendorForm.tsx",
+        "righe": "46-58 più ricerche mirate"
+      },
+      {
+        "file": "components/checkout/OrderSummary.tsx",
+        "righe": "40-100"
+      },
+      {
+        "file": "lib/sanitize-html.ts (fuori lotto, per controllare la pulizia)",
+        "righe": "1-46"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "1-295, 554-580, 805-1160 (1150-1734 solo la struttura)"
+      },
+      {
+        "file": "components/seller/ReturnRequestCard.tsx",
+        "righe": "170-397"
+      },
+      {
+        "file": "components/seller/CatalogCopilot.tsx",
+        "righe": "60-110"
+      },
+      {
+        "file": "components/seller/BulkPhotoCreate.tsx",
+        "righe": "95-210"
+      },
+      {
+        "file": "components/rider/CashConfirmDialog.tsx",
+        "righe": "1-260"
+      },
+      {
+        "file": "components/rider/SOSButton.tsx",
+        "righe": "100-200"
+      },
+      {
+        "file": "components/seller/StripeDashboardButton.tsx",
+        "righe": "40-70"
+      },
+      {
+        "file": "app/api/returns/[id]/decide/route.ts e app/api/returns/[id]/avanza/route.ts (fuori lotto, letti dal verificatore per il rimborso)",
+        "righe": "mirate"
+      },
+      {
+        "file": "components/store-sections/ReviewsSection.tsx",
+        "righe": "92-150, 240-351"
+      },
+      {
+        "file": "components/seller/site/SiteEditor.tsx",
+        "righe": "40-200"
+      },
+      {
+        "file": "components/seller/site/SitePreview.tsx",
+        "righe": "ricerche mirate"
+      },
+      {
+        "file": "components/ui/Breadcrumb.tsx",
+        "righe": "60-90"
+      },
+      {
+        "file": "components/ui/Modal.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx",
+        "righe": "80-92"
+      },
+      {
+        "file": "components/seller/lavoro-consegnato/comuni.tsx",
+        "righe": "36-45"
+      },
+      {
+        "file": "components/seller/preventivo-agenzia.ts",
+        "righe": "75-102"
+      },
+      {
+        "file": "lib/sanitize-html.ts, lib/store-site.ts, lib/store-customization.ts (fuori lotto, per controllare la pulizia degli input)",
+        "righe": "mirate"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "components/seller/ReturnRequestCard.tsx (righe 198 e 229 estratte ed eseguite con node)",
+        "comando": "node /tmp/claude-0/s/912556364027/scratchpad/p/rimborso.mjs",
+        "esito": "«1.234,50» diventa 123 centesimi; «1.250,00» diventa 125"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "L01: Navbar, CategoryBar, ProductCard, ProductQA, SellerApplicationForm, PushNotificationOptIn, CookieBanner, PWAInstallBanner, StoreMediaManager, PhotoReviewUpload, StickyAddToCart e gli altri file piccoli: solo grep e indici delle funzioni, non letti dentro",
+        "perche": "l'aiutante ha scelto grep trasversali su tutti i 63 file (HTML non ripulito, cast, catch vuoti, fetch, redirect, segreti nel bundle) e la lettura dei punti che toccano carrello, ricerca e invii al server"
+      },
+      {
+        "cosa": "L01: i circa 30 catch vuoti (quasi tutti su localStorage, con commento) e le key={i} su scheletri ed elenchi fissi",
+        "perche": "visti e ritenuti non difetti: memoria del browser chiusa o elenchi statici"
+      },
+      {
+        "cosa": "L01: gli effetti di PushNotificationOptIn e le corse di CartCrossDeviceSync oltre quelle già gestite",
+        "perche": "non approfonditi: syncUp non ricontrolla «stopped» dopo la pulizia, impatto giudicato trascurabile"
+      },
+      {
+        "cosa": "L02: components/account/*, components/admin/* (tranne ChiudiConsegna), AggiungiAttivita, HeroStoreCard, StoriesCarousel, DropOfDay, PaymentMethodSelector, Turnstile, VerifyCodeDialog, gli hook tranne useExternalProduct",
+        "perche": "solo ricerche trasversali (catch vuoti, chiavi per posizione, richieste, eslint-disable, esportazioni senza importatori), nessuna lettura riga per riga"
+      },
+      {
+        "cosa": "L02: se il controllo del telefono del negozio (6-11 cifre, in VendorForm) coincide con quello del server",
+        "perche": "serve la lettura della rotta di salvataggio, fuori dal lotto"
+      },
+      {
+        "cosa": "L02: se le rotte catalog-create e catalog-apply si difendono da sole dal doppio invio",
+        "perche": "rotte fuori dal lotto componenti"
+      },
+      {
+        "cosa": "L03: SellerShell, ImproveAllPanel, OrdiniSdg, AttributesFields, QuickAiTools, SellerHealthScore, AnalisiDelBusiness, ProductChatAssistant, AnteprimaServizio, VoiceProductButton, StoreHoursEditor, CameraCapture, DemoShell, QueryProvider, SellerCard, MenuAccount e i file piccoli",
+        "perche": "solo grep mirati (catch vuoti, dangerouslySetInnerHTML, segreti, getSession, fetch, export senza importatori): nessun HTML non ripulito né segreto nel pacchetto del browser; i controlli d'accesso fatti solo nel browser non sono stati guardati a fondo"
+      },
+      {
+        "cosa": "L03: ProductForm.tsx righe 586-800 (handleExtracted, applyPatch) e la parte grafica 1160-1734",
+        "perche": "vista solo la struttura, non riga per riga"
+      },
+      {
+        "cosa": "L03: il rimborso letto male provato montando il componente, e la tastiera decimale di iPhone",
+        "perche": "nella copia di mycity manca node_modules; la prova gira sulle righe vere estratte dal sorgente"
+      },
+      {
+        "cosa": "L04: il corpo di HeroSection, CollectionSection, ContactSection, HoursSection, GallerySection, FaqSection, ProductGridSection, FeaturedSection, PromotionsSection, useStorePageData",
+        "perche": "guardati solo con grep: nessun segnale di rischio nei punti cercati"
+      },
+      {
+        "cosa": "L04: Field, AuthShell, DeliveryCutoff, MenuSezioni, ErrorState, ThemePicker, GalleryFields, ImageUpload e gli altri file di components/seller del lotto",
+        "perche": "non aperti: priorità ai file che toccano l'HTML dei negozi, i dati e gli accessi"
+      },
+      {
+        "cosa": "L04: HTML dei negozi, link, video, JSON-LD e iframe: controllati e nessuna falla (DOMPurify con lista bianca, link solo https validati da zod, video costruito dal server da provider e id validati, JSON-LD che scappa < e >, iframe su indirizzi https validati e frame-src)",
+        "perche": "controllato: nessuna voce da scrivere"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "Q03b-001",
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "dimensione": "componenti-soldi",
+      "titolo": "Il negozio che scrive «1.234,50» nel rimborso immediato di un reso rimborsa 1,23 euro, non 1.234,50",
+      "severita": "grave",
+      "file": "components/seller/ReturnRequestCard.tsx:197-200 · components/seller/ReturnRequestCard.tsx:228-231 · components/seller/ReturnRequestCard.tsx:320-327 · components/seller/ReturnRequestCard.tsx:390-397 · components/seller/ReturnRequestCard.tsx:184",
+      "descrizione": "Il campo «Importo rimborso» (righe 320-327 e 390-397) è un campo di testo con inputMode decimal, senza pattern e senza filtro. La cifra si converte con Math.round(parseFloat(amount.replace(',', '.')) * 100) (righe 197-200 nell'approvazione con «Rimborsa subito», 228-231 nel passaggio «Rimborsato»). Il replace cambia solo la prima virgola e lascia i punti delle migliaia: «1.234,50» diventa «1.234.50», parseFloat legge 1,234 e partono 123 centesimi. Il valore precompilato (toFixed(2) alla riga 184, «1234.50») si legge bene: il difetto scatta quando il negozio riscrive la cifra a mano all'italiana, cioè nei rimborsi parziali da 1.000 euro in su. Il server accetta qualunque intero positivo sotto il residuo (decide/route.ts:36 e :144, avanza/route.ts:77 e :380-404); l'unico freno sul basso è la nota di almeno 10 caratteri nel recesso per ripensamento (regole-del-rimborso.ts:482-494), che il negozio scrive proprio quando rimborsa meno. Non c'è una conferma in euro prima del clic: la cifra sbagliata compare solo dopo, alla riga 379. Il resto del sito usa leggiPrezzo (app/seller/products/import/csv.ts:99-105) e il modulo prodotto lo usa già.",
+      "impatto": "Un negozio approva un reso parziale su un ordine grande, spunta «Rimborsa subito» e corregge la cifra in «1.250,00»: al cliente parte un rimborso Stripe da 1,25 euro, che non si annulla, e il recesso risulta chiuso con 1,25 euro invece di 1.250. Sotto i mille euro non succede.",
+      "fix": "Una funzione centiDaImporto(testo): number | null in lib/rimborsi che usa leggiPrezzo e rifiuta NaN, zero, negativi e più di due decimali; se «Rimborsa subito» è spuntato (o si passa a «Rimborsato») e l'importo non è valido, bloccare l'invio con un errore sotto il campo. Mostrare la cifra letta in euro accanto al bottone prima del clic. Usarla in decide e in avanza.",
+      "causa_radice": "La lettura dell'importo è scritta a mano nel componente invece di usare l'unica funzione di lettura degli importi; lo stesso errore era già stato corretto nel modulo prodotto ma non qui.",
+      "prova": "node /tmp/claude-0/s/912556364027/scratchpad/p/rimborso.mjs (copia identica della riga di conversione) + prova del verificatore che estrae le righe 198 e 229 dal sorgente vero e le confronta con leggiPrezzo",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«41,40»→4140 e «1234,50»→123450 corretti; «1.234,50»→123 (leggiPrezzo: 123450); «1.250,00»→125 (leggiPrezzo: 125000); «1 234,50»→100. Il valore precompilato «1234.50»→123450, corretto. Stessi numeri sulle righe vere 198 e 229.",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova ed estratte le righe vere; campo di testo senza filtro, server che accetta l'importo, nessuna conferma prima del clic — confermato grave (non montato il componente: manca node_modules nella copia)",
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03b-002",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "componenti-affidabilità",
+      "titolo": "Nella chat dell'assistente prodotti un doppio tocco veloce può mandare due volte lo stesso messaggio, o applicare o creare due volte la stessa modifica",
+      "severita": "minore",
+      "file": "components/SupportProductAssistant.tsx:174-177 · components/SupportProductAssistant.tsx:231-233 · components/SupportProductAssistant.tsx:328-330",
+      "descrizione": "I controlli contro il doppio invio (loading, applyingIndex, creatingIndex) leggono lo stato React, che si aggiorna al render dopo e non subito. Due tocchi nello stesso istante passano entrambi. Lo stesso schema in SupportChatModal è invece protetto da una chiave di idempotenza e da un ref. Qui le chiamate a catalog-apply e catalog-create non portano nessuna chiave.",
+      "impatto": "Il negoziante tocca due volte «Crea bozza»: partono due richieste e possono nascere due bozze dello stesso prodotto. Non è stato misurato se le rotte del server si difendono da sole.",
+      "fix": "Un useRef<boolean> impostato in modo sincrono all'inizio di send, applyProposal e confirmCreate, come fa SupportChatModal. In più, una chiave di idempotenza per catalog-create.",
+      "causa_radice": "La guardia è nello stato e non in un ref; la chiave di idempotenza è stata aggiunta alla chat di assistenza ma non a questo componente.",
+      "prova": "sed -n 174,177p components/SupportProductAssistant.tsx; grep -n 'idempotency' components/SupportProductAssistant.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "le guardie sono «if (...|| loading) return» e «if (applyingIndex !== null) return», tutte sullo stato; il grep della chiave di idempotenza in questo file non trova niente",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03b-003",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "componenti-sicurezza",
+      "titolo": "Nella scheda dell'agente i link delle fonti in fondo non controllano che l'indirizzo sia https",
+      "severita": "minore",
+      "file": "components/agenti/Scheda.tsx:258 · components/agenti/Scheda.tsx:35-38",
+      "descrizione": "La riga 258 scrive href={x.url} per le fonti. Il componente Fonte della riga 36 invece controlla ^https?://. Il filtro vero sta a monte, in lib/agenti/scheda.ts:265 (apertaDalProgramma), quindi oggi i dati passano ripuliti. Il componente però non si difende da solo.",
+      "impatto": "Se un giorno la scheda arriva da un percorso senza quel filtro, un indirizzo javascript: diventa un link cliccabile nella pagina dell'agente.",
+      "fix": "Usare <Fonte url={x.url} /> anche nella lista delle fonti, o riusare lo stesso controllo.",
+      "causa_radice": "Due modi diversi di scrivere un link esterno nello stesso file.",
+      "prova": "sed -n 258p components/agenti/Scheda.tsx; sed -n 36p components/agenti/Scheda.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "la riga 258 usa l'indirizzo grezzo, la riga 36 filtra https; il filtro a monte esiste, quindi oggi non si sfrutta",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03b-004",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "componenti-affidabilità",
+      "titolo": "Le chiamate della chat prodotti non hanno tempo massimo e si rompono se il server risponde con una pagina d'errore invece di dati",
+      "severita": "minore",
+      "file": "components/SupportProductAssistant.tsx:192-210 · components/SupportProductAssistant.tsx:240-252 · components/SupportProductAssistant.tsx:296 · components/SupportProductAssistant.tsx:336-352",
+      "descrizione": "Quattro richieste senza AbortController né tempo massimo. Dopo ognuna c'è await res.json() senza difesa: con un 502 in HTML lancia un errore di lettura invece del messaggio dell'API. Se il componente si smonta, le risposte arrivano comunque e aggiornano lo stato.",
+      "impatto": "Con la rete lenta il negoziante resta con «sta scrivendo» senza fine. Con un 502 vede un errore tecnico al posto di una frase chiara.",
+      "fix": "Una funzione unica chiamaAi(url, body) in lib/ con tempo massimo di 60 secondi, res.json().catch(() => null) e apiErrorMessage. Usarla nei quattro punti.",
+      "causa_radice": "Il blocco con token, intestazioni e json è copiato quattro volte.",
+      "prova": "grep -n 'fetch(\\|res.json()\\|AbortController' components/SupportProductAssistant.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "4 richieste, nessun AbortController, await res.json() nudo alle righe 207, 249, 349 e dopo la riga 296",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03b-005",
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "dimensione": "componenti-affidabilità",
+      "titolo": "Cercando il prodotto dal codice a barre, se la rete cade il negoziante non vede nessun avviso",
+      "severita": "minore",
+      "file": "components/seller/ProductForm.tsx:810-851",
+      "descrizione": "In handleBarcodeDetected il catch finale (riga 845) fa solo toast.dismiss(tid), senza messaggio. Anche senza sessione (riga 817) il caricamento sparisce muto. La richiesta non ha tempo massimo né AbortController: con la rete lenta «Cerco il prodotto…» può restare per sempre. Oggi è dietro l'interruttore dell'AI spenta.",
+      "impatto": "Quando l'AI si riaccende: il negoziante scansiona un codice a barre, la rete cade, la rotellina sparisce e non sa se il prodotto è stato trovato.",
+      "fix": "Nel catch: toast.error(friendlyError(err)) con l'id del caricamento; il tempo massimo arriva con la funzione unica per le chiamate autenticate.",
+      "causa_radice": "È il resto della voce già riparata «tre pulsanti AI del modulo prodotto, quando l'AI non risponde, dicono una cosa falsa o non dicono niente»: la riparazione ha coperto la risposta d'errore del server (riga 828), non la rete che cade o la sessione che manca (righe 817 e 845). Gli altri due gestori AI hanno il catch con messaggio, questo no.",
+      "prova": "sed -n 843,847p components/seller/ProductForm.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "catch { toast.dismiss(tid); } senza messaggio",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03b-006",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "dimensione": "componenti-affidabilità",
+      "titolo": "Se il negoziante continua a scrivere mentre il sito si salva, quello che ha aggiunto sparisce senza avviso",
+      "severita": "minore",
+      "file": "components/seller/site/SiteEditor.tsx:83-117 · components/seller/site/SiteEditor.tsx:100-106",
+      "descrizione": "Il bottone Salva si disabilita, ma i campi restano modificabili. Alla risposta, onSuccess fa setDraft(saved) e setDirty(false): la bozza viene sostituita da quello che il server ha restituito, cioè dal sito inviato all'inizio. Le modifiche fatte nel frattempo si perdono e l'avviso «Modifiche non salvate» sparisce. Inoltre la richiesta di salvataggio non ha tempo massimo. È una voce diversa da quella aperta «il negoziante legge \"sito salvato!\" ma il sito torna quello di partenza», che nasce nella lettura del server (lib/store-site.ts): qui il server salva bene, ma il componente butta la bozza scritta durante l'attesa.",
+      "impatto": "Il negoziante cambia il titolo, preme Salva, con la rete lenta cambia l'orario nei 3 secondi di attesa. Il messaggio dice «Sito salvato!», l'orario nuovo è sparito e non c'è nessun avviso.",
+      "fix": "In onSuccess confrontare la bozza corrente con l'oggetto inviato (la variabile next di mutate): se sono diversi tenere la bozza e lasciare dirty=true. In alternativa bloccare i campi con fieldset disabled durante save.isPending. Aggiungere AbortSignal.timeout(20000) alla richiesta.",
+      "causa_radice": "Lo stato della mutazione e lo stato della bozza non sono collegati.",
+      "prova": "sed -n 83,117p components/seller/site/SiteEditor.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "letto il codice: onSuccess sostituisce la bozza con la risposta senza confrontarla con quella corrente; servirebbe un test del componente con la rete simulata per vederlo a schermo",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q03b-007",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "dimensione": "componenti-prestazioni",
+      "titolo": "Il testo ricco della vetrina non c'è nell'HTML che leggono Google e chi non ha JavaScript",
+      "severita": "minore",
+      "file": "components/store-sections/SectionRenderer.tsx:32 · components/store-sections/RichTextSection.tsx:1-20",
+      "descrizione": "RichTextSection è caricata con dynamic(..., {ssr:false}) per non portare isomorphic-dompurify nel pacchetto di ogni vetrina. Il testo scritto dal negozio compare solo dopo il caricamento del JavaScript. La pulizia è comunque corretta: DOMPurify con lista bianca stretta, solo https nei link.",
+      "impatto": "Le descrizioni scritte dal negoziante non entrano nell'indicizzazione e la pagina scatta quando il blocco compare.",
+      "fix": "Pulire sul server (componente senza 'use client' che chiama sanitizeRichText) e passare al client solo l'HTML già pulito. Il pacchetto resta leggero e il testo è nell'HTML iniziale.",
+      "causa_radice": "Il dubbio «nel database potrebbe esserci testo scritto prima della pulizia in scrittura» si è risolto col caricamento tardivo sul client invece che con la pulizia sul server. È l'effetto collaterale della riparazione della voce chiusa «ogni vetrina si porta la libreria di pulizia html per ripulire testo già pulito».",
+      "prova": "grep -n \"ssr: false\" components/store-sections/SectionRenderer.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "la riga 32 conferma ssr:false",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "semplificazioni": [
+    {
+      "id": "Q03b-008",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "La stessa tabella categoria-icona è copiata in tre posti",
+      "file": "components/CategoryBar.tsx:32-39 · components/CategoryShowcase.tsx:23-37 · components/Footer.tsx:109-114",
+      "righe_oggi": 38,
+      "righe_dopo_stima": 14,
+      "come": "Mettere ICONE_CATEGORIA e iconaDiCategoria(slug) in lib/categorie/icone.ts (con Tag come ripiego) e importarla nei tre componenti. Oggi una categoria nuova va aggiunta in tre elenchi o compare con l'icona sbagliata in uno solo.",
+      "guadagno": [
+        "leggibilità",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "test unitario che ogni slug noto dà la stessa icona di prima; build verde",
+      "ordine": null,
+      "prova_comando": "grep -n \"casa-cucina': HomeIcon\" components/CategoryBar.tsx components/CategoryShowcase.tsx components/Footer.tsx"
+    },
+    {
+      "id": "Q03b-009",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "La correzione delle icone dei segnaposto Leaflet è copiata in tre mappe",
+      "file": "components/StoreLocationPicker.tsx:106-125 · components/DeliveryMap.tsx:68-80 · components/NearbyStoresMap.tsx:52-65",
+      "righe_oggi": 60,
+      "righe_dopo_stima": 15,
+      "come": "Creare lib/mappa/leaflet-icone.ts con async caricaLeaflet(): importa leaflet, toglie _getIconUrl, imposta le tre URL locali /mappa/marker-*.png e restituisce L. Le tre mappe chiamano solo quella. Oggi il commento sul CDN unpkg e le URL sono scritti tre volte: cambiare le icone vuol dire toccare tre file.",
+      "guadagno": [
+        "leggibilità",
+        "tipi"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "i test esistenti sulle mappe (tests/unit/il-modulo-del-negozio-non-salva-una-posizione-mai-data.test.tsx) più uno nuovo che controlla che iconUrl punti a /mappa/",
+      "ordine": null,
+      "prova_comando": "grep -n \"_getIconUrl\" components/StoreLocationPicker.tsx components/DeliveryMap.tsx components/NearbyStoresMap.tsx"
+    },
+    {
+      "id": "Q03b-010",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La griglia prodotti è un solo componente di quasi 670 righe",
+      "file": "components/ProductGrid.tsx:182-853",
+      "righe_oggi": 853,
+      "righe_dopo_stima": 330,
+      "come": "Spezzare in: hooks/useProdottiDellaGriglia (le query domandaAperti/Voto/Totale, l'infinita), hooks/useScontiEVoti (ratings, promoIds, scontiPromo, discountFor/effectiveDiscount), lib/queries/filtri-griglia.ts con funzione pura filtraEOrdina(prods, opzioni) che oggi sta nel useMemo `filtered`, e GrigliaVuota/GrigliaInErrore come componenti. Il componente resta lo scheletro che disegna.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "test unitari sulla funzione pura filtraEOrdina (prezzoSotto, onlyPromo, onlyOpenStores, ordinamenti) prima di spostarla; test esistenti su ProductGrid verdi",
+      "ordine": null,
+      "prova_comando": "awk 'NR>=182 && NR<=853' components/ProductGrid.tsx | wc -l"
+    },
+    {
+      "id": "Q03b-011",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La barra in alto è un componente di oltre 330 righe con la memoria delle notifiche dentro",
+      "file": "components/Navbar.tsx:49-165 · components/Navbar.tsx:165-498",
+      "righe_oggi": 675,
+      "righe_dopo_stima": 380,
+      "come": "Portare le funzioni di localStorage per le notifiche spente (righe 49-163) in lib/notifiche/notifiche-spente-all-uscita.ts, estrarre UserMenu (519-667) e CartButton in components/navbar/UserMenu.tsx e CartButton.tsx, e un hook useUtenteDellaBarra per i dati del profilo. Navbar resta il disegno.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "test unitari sulle funzioni di lib (si possono provare senza React) e test di rendering esistenti sulla barra",
+      "ordine": null,
+      "prova_comando": "grep -nE \"^(export default )?function |^const (CartButton|UserMenu)\" components/Navbar.tsx"
+    },
+    {
+      "id": "Q03b-012",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "Il selettore della posizione del negozio è un componente di 360 righe che fa mappa, ricerca indirizzo e stato insieme",
+      "file": "components/StoreLocationPicker.tsx:44-406",
+      "righe_oggi": 406,
+      "righe_dopo_stima": 220,
+      "come": "Estrarre lib/geocode/interpreta-indirizzo.ts con la funzione pura che decide se la coda è una città (righe ~190-200: regex haCitta/codaECivico) e costruisce la richiesta, un hook useRicercaIndirizzo (fetch /api/geocode con gestione 429/5xx) e un componente MappaDelNegozio per l'init Leaflet.",
+      "guadagno": [
+        "leggibilità",
+        "prove",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "test sulla funzione pura con 'Via Roma 12/B', 'Via Roma, 12 bis', 'Via Roma 12, int. 3' (casi già descritti nel commento)",
+      "ordine": null,
+      "prova_comando": "grep -n \"codaECivico\\|haCitta\" components/StoreLocationPicker.tsx"
+    },
+    {
+      "id": "Q03b-013",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "L'anteprima dei prodotti del negozio (miniatura o icona pacco) è scritta due volte",
+      "file": "components/StoreListRow.tsx:86-108 · components/StorePreviewCard.tsx:160-180",
+      "righe_oggi": 46,
+      "righe_dopo_stima": 26,
+      "come": "Un componente MiniaturaProdotto({prodotto, dimensione, className}) in components/MiniaturaProdotto.tsx con sizedImage 'thumb', loading lazy e ripiego Package. Le due schede passano solo dimensioni e classi.",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "test di rendering: con images vuote compare l'icona, con images[0] compare l'img con alt = nome",
+      "ordine": null,
+      "prova_comando": "grep -n \"sizedImage(p.images\\[0\\], 'thumb')\" components/StoreListRow.tsx components/StorePreviewCard.tsx"
+    },
+    {
+      "id": "Q03b-014",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Le categorie principali si leggono con una domanda propria nella ricerca, mentre menu e piede ne hanno una condivisa",
+      "file": "components/SearchBar.tsx:63-75 · components/CategoryBar.tsx:55-72",
+      "righe_oggi": 13,
+      "righe_dopo_stima": 5,
+      "come": "La SearchBar usa domandaAlberoCategorie (già esportata da CategoryBar, stessa chiave di cache di menu e piede) e filtra parent_id null, invece della domanda con chiave ['search','zero-categories']. Si toglie una lettura al database a ogni apertura della ricerca e il tipo scritto a mano. Spostare domandaAlberoCategorie in lib/queries/categorie.ts.",
+      "guadagno": [
+        "prestazioni",
+        "tipi"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "test che la tendina a campo vuoto mostra le stesse madri del menu; nessuna seconda chiamata in rete",
+      "ordine": null,
+      "prova_comando": "grep -n \"from('categories')\" components/SearchBar.tsx components/CategoryBar.tsx"
+    },
+    {
+      "id": "Q03b-015",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "tipi",
+      "titolo": "Le risposte del database sono forzate con un doppio cast in sei componenti",
+      "file": "components/ProductGrid.tsx:368 · components/ProductQA.tsx:78 · components/StoreFeaturedStrip.tsx:52 · components/StoreProductExplorer.tsx:60 · components/LiveActivityFeed.tsx:104 · components/CartCrossDeviceSync.tsx:212",
+      "righe_oggi": 6,
+      "righe_dopo_stima": 6,
+      "come": "Usare i tipi generati del database (Database['public']['Tables'][..]['Row']) o un tipo Riga esportato dalla funzione di lettura in lib/queries, e togliere i cast. In ProductGrid il tipo Prod dichiarato in linea (364-368) va spostato in lib/queries/griglia-prodotti.ts ed esportato dalla lettura stessa.",
+      "guadagno": [
+        "tipi"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tsc senza i cast; se la forma cambia, la compilazione diventa rossa invece di rompersi a video",
+      "ordine": null,
+      "prova_comando": "grep -n \"as unknown as\" components/ProductGrid.tsx components/ProductQA.tsx components/StoreFeaturedStrip.tsx components/StoreProductExplorer.tsx components/LiveActivityFeed.tsx components/CartCrossDeviceSync.tsx"
+    },
+    {
+      "id": "Q03b-016",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "affidabilità",
+      "titolo": "Tre invii al server partono senza tempo massimo né possibilità di annullare",
+      "file": "components/Segnala.tsx:105 · components/StoreLocationPicker.tsx:201 · components/AIDescriptionButton.tsx:60",
+      "righe_oggi": 3,
+      "righe_dopo_stima": 9,
+      "come": "Un helper lib/rete/fetch-con-tempo.ts: fetchConTempo(url, init, ms=15000) con AbortController, che lancia un errore chiaro. Su rete lenta il bottone resta in «Invio…» finché la richiesta non risponde. In StoreLocationPicker c'è già il controllo superata() ma la richiesta vecchia non viene annullata.",
+      "guadagno": [
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "test con fetch finto che non risponde mai: dopo il tempo il bottone si sblocca e compare il messaggio d'errore",
+      "ordine": "con Q03b-030",
+      "prova_comando": "grep -c \"AbortController\\|signal\" components/Segnala.tsx components/StoreLocationPicker.tsx components/AIDescriptionButton.tsx"
+    },
+    {
+      "id": "Q03b-017",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "posto",
+      "titolo": "Un componente importa costanti di prezzo da dentro una cartella delle pagine",
+      "file": "components/SellerApplicationForm.tsx:14",
+      "righe_oggi": 1,
+      "righe_dopo_stima": 1,
+      "come": "Spostare FRASE_PREZZO_NEGOZI e PREZZO_ABBONAMENTO_MESE da app/seller/earnings/commissione.ts a lib/prezzi/commissione.ts (lasciando un re-export), così i componenti dipendono solo da lib/ e il prezzo vive in un posto solo.",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "build verde, i test su commissione esistenti passano dal nuovo percorso",
+      "ordine": null,
+      "prova_comando": "grep -rn \"seller/earnings/commissione\" app components lib --include=*.ts --include=*.tsx"
+    },
+    {
+      "id": "Q03b-018",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "morto",
+      "titolo": "Nel piede c'è un blocco di commento che descrive un interruttore delle lingue che non c'è",
+      "file": "components/Footer.tsx:447-455",
+      "righe_oggi": 9,
+      "righe_dopo_stima": 0,
+      "come": "Spostare la nota (come riattivare LocaleSwitcher) nel documento di i18n e togliere il commento dal JSX; oppure, se la migrazione i18n non è prevista, valutare se togliere anche l'infrastruttura non usata (/api/locale, messages/).",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "nessuna: solo commento, build verde",
+      "ordine": null,
+      "prova_comando": "grep -rn \"LocaleSwitcher\" app components --include=*.tsx | head"
+    },
+    {
+      "id": "Q03b-019",
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "leggibilità",
+      "titolo": "Commenti-racconto lunghissimi dentro la logica coprono il codice",
+      "file": "components/ProductGrid.tsx:335-357 · components/StoreLocationPicker.tsx:106-125 · components/CartCrossDeviceSync.tsx:100-299",
+      "righe_oggi": 120,
+      "righe_dopo_stima": 50,
+      "come": "Lasciare nel codice una riga di perché e spostare la storia (data, cosa si rompeva) nel messaggio di commit o in docs/. Nel selettore posizione c'è un commento con l'indentazione sbagliata (riga 113) che si legge male.",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "nessun cambio di comportamento: stessi test verdi",
+      "ordine": null,
+      "prova_comando": "awk 'NR>=335 && NR<=357' components/ProductGrid.tsx | wc -l"
+    },
+    {
+      "id": "Q03b-020",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "I blocchi testo, banner, galleria e video sono scritti due volte: nella pagina CMS e nella home",
+      "file": "components/cms/CmsBlockRenderer.tsx:17-103 · components/home-sections/HomeSectionRenderer.tsx:426-520",
+      "righe_oggi": 190,
+      "righe_dopo_stima": 105,
+      "come": "Creare components/contenuti/BloccoTesto.tsx, BloccoBanner.tsx, BloccoGalleria.tsx e BloccoVideo.tsx, che portano il contenuto senza il contenitore. La home li avvolge nel suo contenitore, la pagina CMS li usa nudi. Un solo punto per sanitizeRichText e per le regole sui link e sui video incorporati. Il CMS dice già nel commento di avere «stesse regole di sicurezza»: oggi si tiene allineato a mano.",
+      "guadagno": [
+        "leggibilità",
+        "sicurezza",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "i test esistenti dei due renderer; confronto dell'HTML generato prima e dopo per testo, banner, galleria e video (file e incorporato)",
+      "ordine": "prima di Q03b-021, insieme a Q03b-040",
+      "prova_comando": "grep -n \"case 'richText'\\|case 'banner'\\|case 'gallery'\\|case 'video'\" components/cms/CmsBlockRenderer.tsx components/home-sections/HomeSectionRenderer.tsx"
+    },
+    {
+      "id": "Q03b-021",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La funzione che disegna le sezioni della home è lunga 480 righe, con un caso per ogni tipo di sezione",
+      "file": "components/home-sections/HomeSectionRenderer.tsx:98-578",
+      "righe_oggi": 480,
+      "righe_dopo_stima": 150,
+      "come": "Un file per sezione: SezioneHero.tsx, SezioneCategorie.tsx, SezioneProdottiPopolari.tsx, SezioneAttivitaInDiretta.tsx, SezioneNewsletter.tsx, SezioneDiventaVenditore.tsx. HomeBlock resta un elenco di case da una riga. Il contenitore con SPAZIO_SEZIONE è ripetuto 13 volte: diventa un componente ContenitoreSezione.",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "test di confronto per ogni tipo di sezione prima e dopo lo spostamento",
+      "ordine": "dopo Q03b-020",
+      "prova_comando": "grep -c 'SPAZIO_SEZIONE' components/home-sections/HomeSectionRenderer.tsx"
+    },
+    {
+      "id": "Q03b-022",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "L'assistente prodotti è un solo componente da 620 righe con 15 pezzi di stato",
+      "file": "components/SupportProductAssistant.tsx:130-753",
+      "righe_oggi": 753,
+      "righe_dopo_stima": 300,
+      "come": "useAssistenteProdotti.ts (invio, applica, crea, foto), chiamaAi.ts (token, intestazioni, json, errore, tempo massimo), MessaggioAssistente.tsx (bolla con proposta e bozza), BarraFotoAssistente.tsx. Dentro l'hook va anche la guardia sincrona contro il doppio tocco.",
+      "guadagno": [
+        "leggibilità",
+        "prove",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "test dell'hook con fetch simulato: invio, applicazione, creazione, errore, doppio tocco",
+      "ordine": "insieme alla riparazione di Q03b-002, Q03b-004",
+      "prova_comando": "awk 'NR>=130' components/SupportProductAssistant.tsx | wc -l"
+    },
+    {
+      "id": "Q03b-023",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "Il modulo del negozio è un componente da 490 righe, con telefono e orari scritti dentro",
+      "file": "components/VendorForm.tsx:95-588",
+      "righe_oggi": 588,
+      "righe_dopo_stima": 330,
+      "come": "lib/negozio/telefono.ts con normalizzaTelefonoNegozio e telefonoNegozioValido. Poi SezioneLogoMedia.tsx, SezioneOrari.tsx, SezioneSocial.tsx, SezionePosizione.tsx, ognuna con il proprio stato. Il controllo del telefono oggi vive solo qui e va condiviso con la rotta che salva, perché non possano più divergere.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "i test esistenti di telefonoNegozioValido, spostati insieme alla funzione",
+      "ordine": null,
+      "prova_comando": "grep -rn 'telefonoNegozioValido\\|normalizzaTelefonoNegozio' app lib components"
+    },
+    {
+      "id": "Q03b-024",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "posto",
+      "titolo": "Le regole delle fasce di consegna (avvisi, mezzanotte, consegna veloce che cade) stanno nel file del componente grafico",
+      "file": "components/checkout/DeliverySlotPicker.tsx:77-156 · components/checkout/DeliverySlotPicker.tsx:157-398 · components/checkout/DeliverySlotPicker.tsx:399-402",
+      "righe_oggi": 449,
+      "righe_dopo_stima": 240,
+      "come": "Spostare avvisoVeloceCaduta, avvisoFasciaScaduta, avvisoMezzanotte, quandoLaVeloceCade e dataBreve in lib/ordini/fasce-avvisi.ts: funzioni pure, già provate. Poi useRiallineaFascia.ts per i quattro effetti con eslint-disable. Una funzione da 240 righe diventa un disegno da 100 righe più un hook.",
+      "guadagno": [
+        "leggibilità",
+        "prove",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "i test attuali delle funzioni pure continuano a importare dal nuovo percorso; test dell'hook con orologio finto che attraversa la mezzanotte",
+      "ordine": null,
+      "prova_comando": "grep -n 'export function\\|eslint-disable' components/checkout/DeliverySlotPicker.tsx"
+    },
+    {
+      "id": "Q03b-025",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "leggibilità",
+      "titolo": "I sei punti che spengono il controllo delle dipendenze negli effetti della cassa e dei pannelli sono voluti, ma non dicono perché sulla riga",
+      "file": "components/checkout/DeliverySlotPicker.tsx:215 · components/checkout/DeliverySlotPicker.tsx:253 · components/checkout/DeliverySlotPicker.tsx:290 · components/hooks/useBottomSheetA11y.ts:112 · components/hooks/useBottomSheetA11y.ts:149 · components/hooks/useBottomSheetA11y.ts:166",
+      "righe_oggi": 6,
+      "righe_dopo_stima": 6,
+      "come": "Sono giustificati: gli effetti reagiscono solo ad alcune variabili e non alle funzioni passate, e ogni punto ha un commento lungo sopra. Manca il motivo sulla riga stessa dopo «--», come fa CartGroupsList.tsx:30. Aggiungere «-- <motivo in una frase>» a tutti e sei. Nessun any, @ts-ignore o as any nei file del lotto.",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "npx eslint sui due file senza nuovi avvisi",
+      "ordine": null,
+      "prova_comando": "grep -rn 'eslint-disable\\|@ts-ignore\\|as any\\|: any' components/checkout/DeliverySlotPicker.tsx components/hooks/useBottomSheetA11y.ts"
+    },
+    {
+      "id": "Q03b-026",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La carta del negozio in home è un componente da 220 righe che mescola dati, immagini e disposizione",
+      "file": "components/home/HeroStoreCard.tsx:70-292",
+      "righe_oggi": 352,
+      "righe_dopo_stima": 220,
+      "come": "useNegozioInVetrina.ts per la lettura e la scelta del negozio, RigaProdottiNegozio.tsx per le miniature con prezzo scontato; il componente resta solo la carta.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "i test della home esistenti",
+      "ordine": null,
+      "prova_comando": "awk 'NR>=70 && NR<=292' components/home/HeroStoreCard.tsx | wc -l"
+    },
+    {
+      "id": "Q03b-027",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "morto",
+      "titolo": "Quasi nessun codice morto, ma due funzioni sono esportate senza che nessuno le usi fuori dal loro file",
+      "file": "components/account/CampanellaConTendina.tsx:42 · components/checkout/DeliverySlotPicker.tsx:77 · components/checkout/ShippingAddressForm.tsx:55-129 · components/agenti/AggiungiAttivita.tsx:60",
+      "righe_oggi": 25,
+      "righe_dopo_stima": 25,
+      "come": "Nessuna cancellazione: 25 esportazioni senza altri importatori sono usate dai test (verificato su htmlSegnaposto, unaBollaPerNegozio, domandaPerGoogle, useCoordinateDellaZona, schermoDelRiquadro). useNotifUnread e paginaDiSdg sono esportate ma usate solo nel proprio file e non nei test: togliere «export». Le funzioni di dominio provate dai test vanno poi in lib/, insieme alle regole delle fasce di consegna.",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "typecheck dopo aver tolto export",
+      "ordine": "con Q03b-024",
+      "prova_comando": "grep -rnw 'useNotifUnread\\|paginaDiSdg' . --include=*.ts --include=*.tsx --exclude-dir=node_modules --exclude-dir=.next"
+    },
+    {
+      "id": "Q03b-028",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "affidabilità",
+      "titolo": "Le richieste dei pannelli admin e dell'agente non si annullano quando la pagina cambia",
+      "file": "components/admin/RimborsiDaDividere.tsx:27 · components/admin/ExternalDataPanel.tsx:57 · components/hooks/useExternalProduct.ts:22 · components/SupportChatModal.tsx:104",
+      "righe_oggi": 4,
+      "righe_dopo_stima": 8,
+      "come": "In useExternalProduct passare al fetch il signal che React Query già dà: costa una riga. Negli altri tre aggiungere un tempo massimo con AbortSignal.timeout(30000). useSonoAgente e ShippingAddressForm sono già a posto.",
+      "guadagno": [
+        "affidabilità",
+        "prestazioni"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "test che simula una risposta che non arriva mai e controlla che il pulsante si sblocchi",
+      "ordine": "con Q03b-030",
+      "prova_comando": "grep -n 'fetch(' components/admin/RimborsiDaDividere.tsx components/admin/ExternalDataPanel.tsx components/hooks/useExternalProduct.ts components/SupportChatModal.tsx"
+    },
+    {
+      "id": "Q03b-029",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "leggibilità",
+      "titolo": "Nelle liste della scheda dell'agente la chiave è la posizione",
+      "file": "components/agenti/Scheda.tsx:50 · components/agenti/Scheda.tsx:161 · components/agenti/Scheda.tsx:177 · components/agenti/Scheda.tsx:192 · components/agenti/Scheda.tsx:218-258",
+      "righe_oggi": 10,
+      "righe_dopo_stima": 10,
+      "come": "Sono liste che non si riordinano, quindi nessun guasto. Usare key={v} o key={x.url} dove il testo è unico, per evitare avvisi se la lista cambia. Le chiavi per posizione nei segnaposto di caricamento (StoryViewer:178, ScheletroCassa:28, ShippingAddressForm:231) vanno bene.",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "rendering di una scheda con voci ripetute senza avvisi di chiave",
+      "ordine": null,
+      "prova_comando": "grep -n 'key={i}' components/agenti/Scheda.tsx"
+    },
+    {
+      "id": "Q03b-030",
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Ogni componente rifà da sé «prendi il token, chiama l'API, leggi l'errore»: 34 volte",
+      "file": "components/seller/ProductForm.tsx:810-925 · components/seller/ReturnRequestCard.tsx:194-215 · components/seller/ReturnRequestCard.tsx:225-246 · components/seller/BulkPhotoCreate.tsx:110-120 · components/seller/BulkPhotoCreate.tsx:186-196 · components/seller/StripeConnectButton.tsx:53-62 · components/seller/StripeConnectButton.tsx:76-84 · components/seller/StripeDashboardButton.tsx:53-62 · components/seller/ImproveAllPanel.tsx:111-125 · components/seller/ProductChatAssistant.tsx:111 · components/seller/VoiceProductButton.tsx:76 · components/seller/QuickAiTools.tsx:78",
+      "righe_oggi": 340,
+      "righe_dopo_stima": 90,
+      "come": "Una sola funzione lib/api/fetch-autenticato.ts: apiPost(path, body, {timeoutMs=20000, signal}) che prende la sessione, mette authorization e content-type, AbortController col tempo massimo, legge il JSON con catch, lancia Error(apiErrorMessage(json, fallback)) e un errore tipizzato per il 429. Esiste già una versione locale (authedFetch in CatalogCopilot.tsx:69-82): spostarla lì. I due bottoni Stripe diventano useStripeRedirect(path, trackEvent) con un solo componente BottoneStripe. È anche la casa unica del tempo massimo che manca nei componenti di tutti e quattro i lotti.",
+      "guadagno": [
+        "peso",
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "test unitari della funzione (token assente, 429, risposta non JSON, tempo scaduto) e i test esistenti dei componenti restano verdi",
+      "ordine": "per prima: Q03b-016, Q03b-028, Q03b-035, Q03b-036 ci si appoggiano",
+      "prova_comando": "grep -rn 'auth.getSession()' components | wc -l"
+    },
+    {
+      "id": "Q03b-031",
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "Il modulo prodotto è un file solo da 1.734 righe: si spezza in un hook per lo stato, uno per l'invio e nove sezioni",
+      "file": "components/seller/ProductForm.tsx:1-1734",
+      "righe_oggi": 1734,
+      "righe_dopo_stima": 350,
+      "come": "ProductForm.tsx resta il regista (circa 350 righe). Pezzi nuovi in components/seller/product-form/: (1) lib/products/modulo-prodotto.ts con le funzioni pure oggi in testa (assiOltreITetti, prezzoDelCampo, voceVuota, attributiDaScrivere, frasePerSalvare, campoVuoto, pianoDallaFoto, righe 94-203) e i tipi ProductInitialValues/ProductPayload (206-230). (2) useProductFormState.ts: gli useState/useRef delle righe 336-410 e 419-426 più setAttribute, addTag, scegliTempoDiConsegna. (3) useVariantAxes.ts: righe 491-543 (tipiDegliAssi, applyAxes, toggleVariantAxis, setAxisValues, setVariantStock). (4) useAiFill.ts: handleExtracted (586-709), applyPatch (710-798), usaProposta, handleBarcodeDetected, handleSuggestVariants, handleOrderPhotos (810-925), tutti dietro l'interruttore dell'AI. (5) useProductSubmit.ts: makeSubmit (946-1137), con i controlli prima dell'invio estratti in lib/products/controlli-prima-di-salvare.ts (validaPrimaDiSalvare → {ok:false, messaggio, scrollA} | {ok:true}) e la composizione del payload in lib/products/componi-payload-modifica.ts. (6) Sezioni: SezioneStrumentiAi (1153-1189), SezioneTipoAnnuncio (1233-1254), SezioneNomeDescrizione (1256-1320), SezionePrezzo (1322-1361), SezioneDisponibilita (1363-1418), SezioneCategoria (1420-1450), SezioneAttributi (1452-1515), SezioneConsegna (1543-1600), BarraAzioni (1661-1714).",
+      "guadagno": [
+        "leggibilità",
+        "prove",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "i test unitari già presenti sul modulo (scorta, consegna veloce, allergeni, doppio clic, recesso) restano verdi senza modifiche; un test nuovo per validaPrimaDiSalvare",
+      "ordine": "dopo Q03b-030",
+      "prova_comando": "wc -l components/seller/ProductForm.tsx; grep -c 'useState' components/seller/ProductForm.tsx"
+    },
+    {
+      "id": "Q03b-032",
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "posto",
+      "titolo": "Le regole dei resi (importo proposto, nota «esclusi dal recesso», lettura dell'importo) stanno dentro il componente della scheda reso",
+      "file": "components/seller/ReturnRequestCard.tsx:97-137 · components/seller/ReturnRequestCard.tsx:168-176 · components/seller/ReturnRequestCard.tsx:196-232",
+      "righe_oggi": 120,
+      "righe_dopo_stima": 10,
+      "come": "Spostare in lib/rimborsi/scheda-reso.ts: importoPropostoDelReso, separaNotaDelReso, INIZIO_NOTA_ESCLUSI, RigaDelReso e la nuova centiDaImporto(testo). Il componente le importa. Oggi sono esportate dal componente e usate solo dai test (tests/unit/minori-s06-reso-misto.test.tsx, riparazione-r28-reso-di-una-riga.test.tsx). Anche i corpi di decide e avanza diventano costruisciCorpoDecisione/costruisciCorpoAvanza.",
+      "guadagno": [
+        "prove",
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "i due test esistenti cambiano solo l'import; test nuovo su centiDaImporto con «1.234,50», «41,40», «», «abc»",
+      "ordine": "insieme alla riparazione di Q03b-001",
+      "prova_comando": "grep -rln 'importoPropostoDelReso\\|separaNotaDelReso' app lib components tests"
+    },
+    {
+      "id": "Q03b-033",
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Con l'AI spenta al lancio, circa 2.250 righe di componenti AI finiscono comunque nel pacchetto del modulo prodotto",
+      "file": "components/seller/ProductForm.tsx:1153-1189 · components/seller/ProductForm.tsx:1727 · components/seller/PhotoFillButton.tsx · components/seller/VoiceProductButton.tsx · components/seller/ImproveAllPanel.tsx · components/seller/QuickAiTools.tsx · components/seller/ProductChatAssistant.tsx · components/seller/BackgroundRemovalPreview.tsx · components/seller/BulkPhotoCreate.tsx",
+      "righe_oggi": 2247,
+      "righe_dopo_stima": 2247,
+      "come": "AI_NEGOZI_ACCESA è false (lib/funzioni-al-lancio.ts:75) e gli strumenti vivono dietro un if. Estrarre SezioneStrumentiAi e caricarla con next/dynamic({ssr:false}) solo se l'AI è accesa; lo stesso per BulkPhotoCreate/ImportFromUrlBox in app/seller/products/new/page.tsx:350 e per BarcodeScanner (la libreria che legge i codici a barre) e CameraCapture, aperti solo al clic. Il codice resta (si riaccende con l'interruttore), esce dal primo caricamento.",
+      "guadagno": [
+        "prestazioni",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "next build: confronto della dimensione del pezzo di JavaScript della pagina /seller/products/new prima e dopo; i test con l'AI accesa continuano a montare gli strumenti",
+      "ordine": "dopo Q03b-031",
+      "prova_comando": "grep -n 'AI_NEGOZI_ACCESA' lib/funzioni-al-lancio.ts; grep -n 'dynamic(' components/seller/ProductForm.tsx"
+    },
+    {
+      "id": "Q03b-034",
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "tipi",
+      "titolo": "Il modulo prodotto aggira i tipi con 9 doppi cast, anche per scrivere prezzo, sconto e scorta",
+      "file": "components/seller/ProductForm.tsx:617 · components/seller/ProductForm.tsx:746 · components/seller/ProductForm.tsx:755-758 · components/seller/ProductForm.tsx:774 · components/seller/ProductForm.tsx:1001 · components/seller/ProductForm.tsx:1097-1098",
+      "righe_oggi": 9,
+      "righe_dopo_stima": 0,
+      "come": "I campi price/compareAtPrice/stock sono numeri nello schema ma il modulo li riempie con stringhe: usare z.input/z.output separati (FormInput con stringhe, ProductPayload con numeri) così setValue('price', '12.50') è tipato. stock_visto e stock_confermato entrano in ProductPayload come campi opzionali (la chiave è SCORTA_VISTA di lib/products/salvataggio-tracciato). Per categories usare lo stesso tipo Category di lib invece del cast a Parameters<...>.",
+      "guadagno": [
+        "tipi",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "tsc --noEmit senza i cast; test su salvataggio-tracciato che verifica la chiave",
+      "ordine": "durante Q03b-031",
+      "prova_comando": "grep -c 'as unknown as' components/seller/ProductForm.tsx"
+    },
+    {
+      "id": "Q03b-035",
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "affidabilità",
+      "titolo": "Le chiamate dai componenti venditore non hanno un tempo massimo: con la rete lenta il bottone gira all'infinito",
+      "file": "components/seller/StripeConnectButton.tsx:55-60 · components/seller/StripeDashboardButton.tsx:55-60 · components/seller/ReturnRequestCard.tsx:200-215 · components/seller/BulkPhotoCreate.tsx:111-119 · components/rider/CashConfirmDialog.tsx:187-193",
+      "righe_oggi": 50,
+      "righe_dopo_stima": 0,
+      "come": "Nessuna delle 50 richieste sotto components/seller, products, rider, sdg, preventivo usa AbortController (solo preventivo-agenzia.ts). Con la funzione unica il tempo massimo diventa uno solo. Dove la chiamata sposta soldi (rimborso del reso, conferma dell'incasso in contanti) il tempo scaduto non deve annullare l'effetto: dopo il tempo mostrare «non so se è partito, ricontrolla lo stato» e rileggere il reso, non ripetere.",
+      "guadagno": [
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "test con fetch finto che non risponde: dopo il tempo il bottone si riabilita e compare il messaggio; sulle chiamate di soldi nessun secondo invio",
+      "ordine": "con Q03b-030",
+      "prova_comando": "grep -rn 'fetch(' components/seller components/products components/rider components/sdg components/preventivo | wc -l; grep -rln 'AbortController' components/seller components/products components/rider components/sdg components/preventivo"
+    },
+    {
+      "id": "Q03b-036",
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "sicurezza",
+      "titolo": "I bottoni Stripe mandano il browser su qualunque indirizzo risponda la rotta, senza controllare che sia di Stripe",
+      "file": "components/seller/StripeConnectButton.tsx:62-66 · components/seller/StripeDashboardButton.tsx:60-64",
+      "righe_oggi": 8,
+      "righe_dopo_stima": 12,
+      "come": "Prima di window.location.assign(data.url) controllare new URL(url): protocollo https e host che finisce in stripe.com; altrimenti errore. Rotta e componente oggi sono entrambi nostri, quindi è una cintura in più contro una risposta alterata, non sfruttabile da sola.",
+      "guadagno": [
+        "sicurezza"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "test unitario: «javascript:alert(1)» e «https://evil.example» rifiutati, «https://connect.stripe.com/x» passa",
+      "ordine": "dentro Q03b-030",
+      "prova_comando": "grep -n 'location.assign' components/seller/StripeConnectButton.tsx components/seller/StripeDashboardButton.tsx"
+    },
+    {
+      "id": "Q03b-037",
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "Altri sette file dei venditori e dei rider sono oltre il tetto, da 355 a 507 righe",
+      "file": "components/seller/SellerShell.tsx:1-507 · components/seller/ReturnRequestCard.tsx:1-437 · components/seller/BulkPhotoCreate.tsx:1-426 · components/rider/CashConfirmDialog.tsx:1-358",
+      "righe_oggi": 2800,
+      "righe_dopo_stima": 1900,
+      "come": "SellerShell 507, ReturnRequestCard 437, BulkPhotoCreate 426, CatalogCopilot 395, ImproveAllPanel 361, CashConfirmDialog 358, OrdiniSdg 355. ReturnRequestCard: FotoDelReso → FotoDelReso.tsx, STATUS_META/TAPPE/REASON_LABEL → lib/rimborsi/etichette-reso.ts, blocco approvazione (300-375) → DecisioneReso.tsx, blocco avanzamento → AvanzamentoReso.tsx. BulkPhotoCreate: hook useCreazioneDaFoto (analyzeFiles, createAll) + RigaProdottoRilevata. CashConfirmDialog: caricamento e invio → useConfermaIncasso.ts, le due foto → CampoFotoIncasso (oggi ripetuto per contanti e consegna). SellerShell: MenuDelGuscio e la barra di ricerca (257, 433) in file propri.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "i test esistenti dei componenti restano verdi; i nuovi file sotto le 200 righe",
+      "ordine": null,
+      "prova_comando": "wc -l components/seller/SellerShell.tsx components/seller/ReturnRequestCard.tsx components/seller/BulkPhotoCreate.tsx components/seller/CatalogCopilot.tsx components/seller/ImproveAllPanel.tsx components/rider/CashConfirmDialog.tsx components/sdg/OrdiniSdg.tsx"
+    },
+    {
+      "id": "Q03b-038",
+      "trovato_da": "L03",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "I tre gestori AI del modulo prodotto (codice a barre, varianti, ordine delle foto) sono lo stesso corpo copiato tre volte",
+      "file": "components/seller/ProductForm.tsx:810-851 · components/seller/ProductForm.tsx:854-893 · components/seller/ProductForm.tsx:896-925",
+      "righe_oggi": 115,
+      "righe_dopo_stima": 55,
+      "come": "Una funzione chiamaAiConAvviso({avviso, rotta, corpo, errore, quandoOk, setBusy}) dentro useAiFill.ts: avviso di caricamento, apiPost, errore del server, catch con friendlyError, finally. Ognuno dei tre passa solo rotta, corpo e cosa fare con la risposta. Chiude anche il catch muto della ricerca col codice a barre.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "i test dei tre pulsanti AI già presenti, con l'AI accesa",
+      "ordine": "durante Q03b-031; chiude anche Q03b-005",
+      "prova_comando": "grep -n \"auth.getSession\\|toast.loading\" components/seller/ProductForm.tsx"
+    },
+    {
+      "id": "Q03b-039",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Le pagine pubbliche del negozio sono tutte JavaScript del browser, anche i blocchi che sono solo testo",
+      "file": "components/store-sections/SectionRenderer.tsx:1-270",
+      "righe_oggi": 270,
+      "righe_dopo_stima": 150,
+      "come": "19 file su 23 di components/store-sections hanno 'use client'. Togliere 'use client' da SectionRenderer e tenerlo solo dove c'è stato o effetti: SectionTabs (nuovo file SectionTabs.tsx, con useState/useId), ReviewsSection, HeroSection, BannerSection, CollectionSection. Contact, Hours, Faq, Gallery, Video e RichText diventano componenti server. Dopo, ssr:false su RichText non serve più.",
+      "guadagno": [
+        "prestazioni",
+        "peso"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "build di Next: confronto delle dimensioni della prima pagina /store/[id] prima e dopo; test unitari delle sezioni già presenti",
+      "ordine": "insieme alla riparazione di Q03b-007",
+      "prova_comando": "grep -L \"use client\" components/store-sections/*.tsx"
+    },
+    {
+      "id": "Q03b-040",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "L'indirizzo del video incorporato è costruito da zero in tre posti",
+      "file": "components/store-sections/VideoSection.tsx:19-27 · components/cms/CmsBlockRenderer.tsx:85-98 · components/home-sections/HomeSectionRenderer.tsx:426-520",
+      "righe_oggi": 45,
+      "righe_dopo_stima": 15,
+      "come": "Funzione unica urlIncorporato(provider, videoId) in lib/video-embed.ts, con una sola regola per youtube-nocookie e vimeo?dnt=1; i tre componenti la chiamano.",
+      "guadagno": [
+        "leggibilità",
+        "sicurezza"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "test unitario della funzione con id validi e ostili",
+      "ordine": "insieme a Q03b-020",
+      "prova_comando": "grep -rln \"youtube-nocookie\" components lib app --include=*.ts --include=*.tsx"
+    },
+    {
+      "id": "Q03b-041",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Le finestre fatte a mano ripetono quello che la finestra comune già sa fare",
+      "file": "components/ConfirmDialog.tsx · components/orders/ContactSheet.tsx · components/rider/CashConfirmDialog.tsx · components/AddToListButton.tsx · components/ui/Modal.tsx:1-214",
+      "righe_oggi": 214,
+      "righe_dopo_stima": 214,
+      "come": "ui/Modal ha il blocco del fuoco, Esc a pila e lo scorrimento bloccato. ConfirmDialog, ContactSheet, CashConfirmDialog e altri 3-4 con role=dialog non lo importano. Farli appoggiare a ui/Modal; ConfirmDialog diventa un piccolo involucro con il piede dei bottoni.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "test esistenti sulle finestre più prova da tastiera: Tab non esce, Esc chiude solo quella in cima",
+      "ordine": null,
+      "prova_comando": "grep -rln 'aria-modal' components --include=*.tsx | xargs grep -L 'ui/Modal'"
+    },
+    {
+      "id": "Q03b-042",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La testata del negozio è un unico componente da quasi 300 righe",
+      "file": "components/store-sections/HeroSection.tsx:62-345",
+      "righe_oggi": 345,
+      "righe_dopo_stima": 120,
+      "come": "Spezzare in HeroCover (copertina, logo), HeroStatus (aperto/chiuso, consegna veloce, usa useOraDiPiacenza e useVeloceDelNegozio), HeroSocials (le icone, righe 319-345) e HeroBadges (etichette). HeroSection resta il montaggio.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "test esistenti sulla testata più un test per ogni pezzo",
+      "ordine": null,
+      "prova_comando": "awk 'END{print NR}' components/store-sections/HeroSection.tsx"
+    },
+    {
+      "id": "Q03b-043",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "L'anteprima del sito rifà a mano ogni sezione invece di riusare quelle vere",
+      "file": "components/seller/site/SitePreview.tsx:131-383",
+      "righe_oggi": 383,
+      "righe_dopo_stima": 200,
+      "come": "L'anteprima ridisegna in BlockBody (circa 200 righe) una versione ridotta di testata, banner, galleria, testo ricco. Meglio una modalità «anteprima» del SectionRenderer vero, con dati finti. Il costo: i test di coerenza fra anteprima e vetrina già scritti non servirebbero più.",
+      "guadagno": [
+        "leggibilità",
+        "peso"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "confronto a vista anteprima e vetrina con lo stesso sito; test dei dati finti",
+      "ordine": "dopo Q03b-039",
+      "prova_comando": "grep -n 'case ' components/seller/site/SitePreview.tsx"
+    },
+    {
+      "id": "Q03b-044",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "morto",
+      "titolo": "Cose esportate che nessuno importa, nemmeno i test",
+      "file": "components/seller/preventivo-agenzia.ts:52 · components/seller/preventivo-agenzia.ts:79-93 · components/seller/servizi-nel-menu.ts:44 · components/seller/lavoro-consegnato/comuni.tsx:6",
+      "righe_oggi": 40,
+      "righe_dopo_stima": 0,
+      "come": "Togliere dataLeggibile, CHIAVE_SCHEDA e leggiSchedaDelNegozio (la lettura è sostituita da leggiSchedaEAperta), titoloServizio; a aggiornatoIl (usata solo dentro il suo file) basta togliere l'export. Cercati in app, components, lib, tests: nessun altro uso.",
+      "guadagno": [
+        "peso",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "npx tsc --noEmit dopo la rimozione",
+      "ordine": null,
+      "prova_comando": "grep -rlw 'leggiSchedaDelNegozio\\|titoloServizio\\|dataLeggibile' . --include=*.ts --include=*.tsx --exclude-dir=node_modules"
+    },
+    {
+      "id": "Q03b-045",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "sicurezza",
+      "titolo": "Il costruttore del sito legge tutta la riga del profilo invece delle colonne che servono",
+      "file": "components/seller/site/SiteEditor.tsx:44-57",
+      "righe_oggi": 14,
+      "righe_dopo_stima": 14,
+      "come": "Elencare le colonne necessarie (store_site, store_name, store_customization, logo, contatti, orari) in una costante condivisa con /seller/profile, che usa la stessa queryKey. Oggi il venditore riceve nel browser anche colonne che il suo schermo non usa; sono comunque sue (filtro per id utente).",
+      "guadagno": [
+        "sicurezza",
+        "tipi"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tsc: il tipo restituito smette di essere la riga intera",
+      "ordine": null,
+      "prova_comando": "grep -n \"select('\\*')\" components/seller/site/SiteEditor.tsx"
+    },
+    {
+      "id": "Q03b-046",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "leggibilità",
+      "titolo": "Nei commenti le stesse regole sono ripetute con date diverse",
+      "file": "components/store-sections/SectionRenderer.tsx:12-31 · components/store-sections/ReviewsSection.tsx:99-110",
+      "righe_oggi": 40,
+      "righe_dopo_stima": 12,
+      "come": "Il commento lungo sulla libreria di pulizia in SectionRenderer (20 righe) si riduce a 3. Nello stesso file l'import dinamico è in mezzo agli altri import: spostarlo in cima.",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "lint verde, nessun cambio di comportamento",
+      "ordine": null,
+      "prova_comando": "sed -n 12,32p components/store-sections/SectionRenderer.tsx"
+    },
+    {
+      "id": "Q03b-047",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "affidabilità",
+      "titolo": "Aggiungendo altre recensioni, per un istante i voti «utile» già dati tornano non votati",
+      "file": "components/store-sections/ReviewsSection.tsx:101-110 · components/store-sections/ReviewsSection.tsx:273-287",
+      "righe_oggi": 20,
+      "righe_dopo_stima": 20,
+      "come": "La lettura dei voti usa nella chiave l'elenco degli id mostrati. Quando se ne aggiungono, data torna undefined e giaVotata=false rimette hasVoted a false per tutte finché la nuova lettura non arriva. Usare placeholderData: keepPreviousData e unire i risultati in un insieme di id, oppure una chiave per utente + negozio.",
+      "guadagno": [
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "test del componente: votare, premere «Mostra altre», il pollice resta attivo",
+      "ordine": null,
+      "prova_comando": "sed -n 273,287p components/store-sections/ReviewsSection.tsx"
+    }
+  ],
+  "scartati": [],
+  "regressioni": [],
+  "numeri": [
+    {
+      "lotto": "L01",
+      "cosa": "file del lotto L01 senza nessun importatore",
+      "valore": 0,
+      "comando": "per ogni file: grep -rlE \"(components/|\\./)<Nome>['\\\"]\" app components lib --include=*.ts --include=*.tsx escludendo se stesso"
+    },
+    {
+      "lotto": "L01",
+      "cosa": "dangerouslySetInnerHTML nei 63 file del lotto L01",
+      "valore": 0,
+      "comando": "grep -n dangerouslySetInnerHTML <i 63 file>"
+    },
+    {
+      "lotto": "L01",
+      "cosa": "any / @ts-ignore nei 63 file del lotto L01",
+      "valore": 0,
+      "comando": "grep -n \"@ts-ignore\\|: any\\|as any\" <i 63 file>"
+    },
+    {
+      "lotto": "L01",
+      "cosa": "doppi cast 'as unknown as' nei 63 file del lotto L01 (6 sulle risposte del DB, 3 sul prototipo Leaflet, 1 in un commento)",
+      "valore": 10,
+      "comando": "grep -n \"as unknown as\" <i 63 file>"
+    },
+    {
+      "lotto": "L01",
+      "cosa": "componenti del lotto L01 oltre 80 righe in un solo componente (ProductGrid 670, StoreLocationPicker 362, Navbar 333, CategoryBar 280, ProductCard 263, Footer 263, SellerApplicationForm 231, CategoryShowcase 175)",
+      "valore": 8,
+      "comando": "grep -nE \"^const [A-Z]|^export default function|^function [A-Z]\" sui file grandi"
+    },
+    {
+      "lotto": "L01",
+      "cosa": "mappe Leaflet caricate con import dinamico (corretto)",
+      "valore": 3,
+      "comando": "grep -n \"await import('leaflet')\" components/*.tsx"
+    },
+    {
+      "lotto": "L02",
+      "cosa": "file del lotto L02 senza nessun importatore",
+      "valore": 0,
+      "comando": "ciclo grep -rlw sul nome base di ogni file di L02 in app, components, lib"
+    },
+    {
+      "lotto": "L02",
+      "cosa": "esportazioni del lotto L02 senza importatori fuori dal proprio file (quasi tutte usate dai test)",
+      "valore": 25,
+      "comando": "ciclo grep -rwl sui nomi export di ogni file di L02, fuori da tests/"
+    },
+    {
+      "lotto": "L02",
+      "cosa": "righe della funzione HomeBlock",
+      "valore": 480,
+      "comando": "sed -n 98,578p components/home-sections/HomeSectionRenderer.tsx | wc -l"
+    },
+    {
+      "lotto": "L02",
+      "cosa": "righe del componente SupportProductAssistant",
+      "valore": 624,
+      "comando": "awk 'NR>=130' components/SupportProductAssistant.tsx | wc -l"
+    },
+    {
+      "lotto": "L02",
+      "cosa": "righe del componente VendorForm",
+      "valore": 494,
+      "comando": "awk 'NR>=95' components/VendorForm.tsx | wc -l"
+    },
+    {
+      "lotto": "L02",
+      "cosa": "righe della funzione DeliverySlotPicker",
+      "valore": 242,
+      "comando": "sed -n 157,398p components/checkout/DeliverySlotPicker.tsx | wc -l"
+    },
+    {
+      "lotto": "L02",
+      "cosa": "dangerouslySetInnerHTML nel lotto L02 (entrambi con sanitizeRichText, lista bianca di tag, solo link https)",
+      "valore": 2,
+      "comando": "grep -rn dangerouslySetInnerHTML components/cms components/home-sections"
+    },
+    {
+      "lotto": "L02",
+      "cosa": "any, ts-ignore, as any nei file del lotto L02",
+      "valore": 0,
+      "comando": "grep -rn '@ts-ignore\\|as any\\|: any' sui file di L02"
+    },
+    {
+      "lotto": "L02",
+      "cosa": "ripetizioni del contenitore container mx-auto in HomeSectionRenderer",
+      "valore": 13,
+      "comando": "grep -c 'container mx-auto px-4 sm:px-6' components/home-sections/HomeSectionRenderer.tsx"
+    },
+    {
+      "lotto": "L03",
+      "cosa": "righe di ProductForm.tsx",
+      "valore": 1734,
+      "comando": "wc -l components/seller/ProductForm.tsx"
+    },
+    {
+      "lotto": "L03",
+      "cosa": "punti in components che chiamano supabase.auth.getSession() per fare richieste autenticate",
+      "valore": 34,
+      "comando": "grep -rn 'auth.getSession()' components | wc -l"
+    },
+    {
+      "lotto": "L03",
+      "cosa": "richieste fetch( nei componenti del lotto L03, nessuna con AbortController (solo preventivo-agenzia.ts)",
+      "valore": 50,
+      "comando": "grep -rn 'fetch(' components/seller components/products components/rider components/sdg components/preventivo | wc -l"
+    },
+    {
+      "lotto": "L03",
+      "cosa": "doppi cast 'as unknown as' in ProductForm",
+      "valore": 9,
+      "comando": "grep -c 'as unknown as' components/seller/ProductForm.tsx"
+    },
+    {
+      "lotto": "L03",
+      "cosa": "componenti del lotto L03 senza nessun importatore",
+      "valore": 0,
+      "comando": "per ogni file: grep -rlw <nome> app components lib, escluso se stesso"
+    },
+    {
+      "lotto": "L03",
+      "cosa": "export dei componenti del lotto L03 usati solo dai test",
+      "valore": 10,
+      "comando": "grep -rlw su ImportedExternal, motivoDellErrore, DURATA_AVVISI_MS, DatiTitolare, DatiBonifici, RigaDelReso, importoPropostoDelReso, INIZIO_NOTA_ESCLUSI, separaNotaDelReso, MenuDelGuscio"
+    },
+    {
+      "lotto": "L04",
+      "cosa": "file di components/store-sections con 'use client' (su 23)",
+      "valore": 19,
+      "comando": "grep -l \"use client\" components/store-sections/*.tsx | wc -l"
+    },
+    {
+      "lotto": "L04",
+      "cosa": "export del lotto L04 senza nessun uso fuori dal loro file (test compresi)",
+      "valore": 5,
+      "comando": "grep -rlw sui nomi esportati di preventivo-agenzia.ts, servizi-nel-menu.ts, lavoro-consegnato/comuni.tsx"
+    },
+    {
+      "lotto": "L04",
+      "cosa": "dangerouslySetInnerHTML nei 68 file del lotto L04 (RichTextSection con sanitizeRichText, Breadcrumb con JSON-LD che scappa < e >)",
+      "valore": 2,
+      "comando": "grep -rn dangerouslySetInnerHTML components/seller components/store-sections components/ui"
+    }
+  ],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [
+    "Nel piede del sito c'è un commento che spiega come riaccendere il cambio della lingua, e dietro c'è ancora tutto il necessario (la rotta della lingua e i file dei testi tradotti). Il sito resta solo in italiano o la traduzione è in programma? Se resta in italiano, quei pezzi si possono archiviare (voce Q03b-018)."
+  ],
+  "conto": {
+    "agenti": 5,
+    "permesso_regista": null,
+    "usd": 7.08,
+    "usd_perche": "usage.cost_usd di get_session senza id, letto alle 2026-12-04 14:16 dopo il push del referto finito: 7,08 $ (7,07824522), cioè il 20% del budget di 35 $. Lo stesso usage conta 12,57 milioni di token letti dalla cache, quindi comprende anche gli aiutanti. Non contiene quest'ultimo passo (questo commit e il messaggio alla regista).",
+    "token_sessione": {
+      "con_letture_cache": 5261303,
+      "senza_letture_cache": 268011,
+      "uscita": 59359
+    },
+    "token_subagenti": {
+      "con_letture_cache": 5519427,
+      "senza_letture_cache": 437135
+    },
+    "nota": "Cinque aiutanti su un tetto di sette: quattro frontend-dev nuovi, uno per lotto (L01 63 file, L02 86, L03 62, L04 68: 279 file, circa 43.900 righe), e un qa nuovo per l'unico grave (il rimborso del reso letto male col punto delle migliaia), che l'ha confermato rilanciando la prova sulle righe vere. I minori sono visti una volta, come vuole la regola del 4/12. Nessuna falla: l'HTML dei negozi, i link, i video e il JSON-LD passano tutti da una pulizia o da una validazione (controllato in L02 e L04). Le righe delle semplificazioni: circa 911 si toglierebbero davvero (duplicati, codice morto, commenti, cast), circa 5.125 si sposterebbero in file più piccoli (lunghezza, posto, prestazioni). Comandi: node cervello/conto-token.mjs --sessione <trascrizione>.jsonl --json e --dir <trascrizione>/subagents --json."
+  }
+}

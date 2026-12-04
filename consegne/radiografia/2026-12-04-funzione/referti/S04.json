@@ -1,0 +1,433 @@
+{
+  "sessione": "S04",
+  "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+  "aggiornato": "2026-12-04 12:34",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "app/api/admin/prodotti-da-inserire/route.ts",
+      "app/api/admin/users/[id]/partita-iva/route.ts",
+      "app/api/geocode/route.ts",
+      "lib/agenti/rotta.ts",
+      "lib/agenzia/prodotti-da-inserire.ts",
+      "app/api/preventivo/[codice]/accetta/route.ts",
+      "app/api/preventivo/[codice]/codice/route.ts",
+      "app/api/segnalazioni/route.ts",
+      "app/api/seller/apply/route.ts",
+      "lib/storage/foto-del-reso.ts",
+      "lib/storage/regole-secchi.ts",
+      "lib/agenzia/scelte-del-venditore.ts",
+      "migrations/500_le_foto_dei_resi_in_un_secchio_privato.sql"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "18-21"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "1524-1538"
+      },
+      {
+        "file": "app/api/admin/preventivi-col-link/route.ts",
+        "righe": "60-77"
+      },
+      {
+        "file": "app/api/admin/segnalazioni/accogli/route.ts",
+        "righe": "19-114"
+      },
+      {
+        "file": "app/api/admin/segnalazioni/accogli/route.ts",
+        "righe": "145-153"
+      },
+      {
+        "file": "app/api/agente/aggiungi/route.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": "app/api/agente/aggiungi/route.ts",
+        "righe": "85-326"
+      },
+      {
+        "file": "app/api/agente/clienti/route.ts",
+        "righe": "11-70"
+      },
+      {
+        "file": "app/api/agenzia/nuova-attivita/route.ts",
+        "righe": "1-90"
+      },
+      {
+        "file": "app/api/ai/reviews-summary/route.ts",
+        "righe": "9-151"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "108-118"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "435-450"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "1295-1295"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1-50"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "200-225"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "520-600"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1040-1110"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1225-1240"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1345-1370"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1521-1530"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1990-2012"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "2080-2200"
+      },
+      {
+        "file": "lib/admin/regole-approvazione.ts",
+        "righe": "1-40"
+      },
+      {
+        "file": "lib/admin/regole-approvazione.ts",
+        "righe": "110-125"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "160-330"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "495-838"
+      },
+      {
+        "file": "lib/agenti/clienti.ts",
+        "righe": "1-280"
+      },
+      {
+        "file": "lib/agenti/aggiungi.ts",
+        "righe": "43-123"
+      },
+      {
+        "file": "lib/agenzia/nuova-attivita.ts",
+        "righe": "283-400"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "74-128"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "195-421"
+      },
+      {
+        "file": "lib/agenzia/solo-mycity.ts",
+        "righe": "62-140"
+      },
+      {
+        "file": "lib/geocodifica.ts",
+        "righe": "160-270"
+      },
+      {
+        "file": "lib/rate-limit.ts",
+        "righe": "357-390"
+      },
+      {
+        "file": "lib/api/provenienza.ts",
+        "righe": "60-81"
+      },
+      {
+        "file": "lib/api/segreti.ts",
+        "righe": "20-31"
+      },
+      {
+        "file": "lib/audit.ts",
+        "righe": "73-103"
+      },
+      {
+        "file": "lib/funzioni-al-lancio.ts",
+        "righe": "50-141"
+      },
+      {
+        "file": "components/agenti/MappaClienti.tsx",
+        "righe": "19-35"
+      },
+      {
+        "file": "components/agenti/MappaClienti.tsx",
+        "righe": "94-99"
+      },
+      {
+        "file": "components/admin/PartitaIvaDalloStaff.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "86-143"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "170-250"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "306-306"
+      },
+      {
+        "file": "app/orders/[id]/return/page.tsx",
+        "righe": "220-330"
+      },
+      {
+        "file": "migrations/999zo_le_recensioni_si_nascondono.sql",
+        "righe": "1-199"
+      },
+      {
+        "file": "migrations/126_radiografia_22_agosto.sql",
+        "righe": "454-475"
+      },
+      {
+        "file": "migrations/708_ora_del_gusto_e_il_preventivo_con_il_codice.sql",
+        "righe": "61-68"
+      },
+      {
+        "file": "lib/stripe/webhook/posta-non-partita.ts",
+        "righe": "80-214"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "97-137"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "394-405"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "lib/api/middleware.ts",
+        "comando": "npx vitest run tests/unit/zz-s04-L01-gate.test.ts (prova scritta per la sessione con il middleware vero e Supabase finto, tolta dal deposito dopo il giro)",
+        "esito": "6 verdi su 6: cliente, negozio e fattorino ricevono 403 sulle rotte admin del lotto; un negozio che non è agente riceve 403 sulle rotte dell agente; il lavoro a orario e la nuova attività rifiutano un segreto sbagliato; il riassunto delle recensioni risponde 503 con l interruttore spento"
+      },
+      {
+        "file": "app/api/admin/segnalazioni/accogli/route.ts",
+        "comando": "npx vitest run tests/unit/zz-s04-L01-audit-recensione.test.ts (prova scritta per la sessione, tolta dal deposito dopo il giro)",
+        "esito": "2 rossi su 2: il difetto S04-001 c è"
+      },
+      {
+        "file": "tests/unit/l-admin-vede-i-negozi-da-riempire.test.ts",
+        "comando": "npx vitest run tests/unit/l-admin-vede-i-negozi-da-riempire.test.ts tests/unit/ondata3-le-recensioni-si-nascondono.test.ts",
+        "esito": "15 verdi su 15"
+      },
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "tests/sql/harness/apply.sh mycity_s04_l02",
+        "esito": "297 migrazioni applicate, 0 fallite"
+      },
+      {
+        "file": "tests/sql/rls/riparazione-r26-foto-dei-resi.test.sql",
+        "comando": "psql -X -q -d mycity_s04_l02 -v ON_ERROR_STOP=1 -f tests/sql/rls/riparazione-r26-foto-dei-resi.test.sql",
+        "esito": "13 controlli verdi: un altro cliente, un altro negozio e chi non ha account non leggono né scrivono le foto dei resi"
+      },
+      {
+        "file": "migrations/126_radiografia_22_agosto.sql",
+        "comando": "psql -X -q -d mycity_s04_l02 -v ON_ERROR_STOP=1 -f segnalazioni-dirette.sql (prova nello scratchpad della sessione, sul database ricostruito)",
+        "esito": "ROSSO, exit 3: il ruolo anonimo scrive 50 segnalazioni su codici inventati"
+      },
+      {
+        "file": "tests/unit/il-titolare-entra-col-codice-dell-email.test.ts",
+        "comando": "npx vitest run (7 file del lotto L02: titolare col codice, scelte del venditore, regola dei magazzini, recensioni nascoste, richiesta di vendere, esito della segnalazione, solo MyCity dal link)",
+        "esito": "7 file, 122 verdi"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "le righe di app/admin/users/page.tsx e app/api/cron/operational-alerts/route.ts fuori dal diff e dall autenticazione del lavoro a orario",
+        "perche": "profilo funzione: lì il diff cambia solo un componente admin e un testo"
+      },
+      {
+        "cosa": "le righe di app/api/orders/cod/route.ts fuori dal diff e dai punti di autorizzazione",
+        "perche": "profilo funzione; la carta è di S03"
+      },
+      {
+        "cosa": "le regole del database (RLS) sulle colonne nascosta_* di reviews e store_reviews",
+        "perche": "policy e permessi delle tabelle sono di S05"
+      },
+      {
+        "cosa": "se in produzione il secchio returns e i permessi della tabella segnalazioni sono come nelle migrazioni",
+        "perche": "il database vero non si tocca: verificato solo sul database ricostruito dalle 297 migrazioni"
+      },
+      {
+        "cosa": "il flusso n8n che riceve la nuova attività (prompt injection su nome e descrizione) e chi scrive il campo venditore della scheda",
+        "perche": "gira fuori dal codice del sito"
+      },
+      {
+        "cosa": "il freno sui tentativi del codice del preventivo senza contatore condiviso",
+        "perche": "già nel registro come aperto (sicurezza-auth, lib/rate-limit.ts)"
+      },
+      {
+        "cosa": "app/api/returns/create e components/seller/ReturnRequestCard.tsx",
+        "perche": "fuori dai lotti: guardato solo come leggono le foto private"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S04-001",
+      "trovato_da": "L01",
+      "dimensione": "sicurezza-auth",
+      "titolo": "Quando lo staff nasconde o rimette visibile una recensione non resta traccia nel registro delle azioni, e rimettendola si cancella anche chi l'aveva nascosta e perché",
+      "severita": "minore",
+      "file": "app/api/admin/segnalazioni/accogli/route.ts:43-93 · app/api/admin/segnalazioni/accogli/route.ts:112-114 · app/api/admin/segnalazioni/accogli/route.ts:147-153",
+      "descrizione": "Il ramo nuovo «recensione» di Accogli (righe 112-114) esce con nascondiORimetti (43-93) prima della chiamata a writeAudit, che c'è solo nel ramo del prodotto (147-153). Del gesto resta solo un logger.info (riga 71). Con l'azione «rimetti» l'aggiornamento (50-52) mette a null nascosta_il, nascosta_da e motivo_nascosta: sparisce l'unica traccia di chi l'aveva nascosta e perché. La segnalazione resta «accolta» anche se la recensione torna pubblica.",
+      "impatto": "Il 3/12 un admin nasconde una recensione di insulti a un negozio e chi l'aveva segnalata riceve «rimosso». Il giorno dopo un altro account dello staff preme «Rimetti visibile». Nel registro delle azioni non c'è né l'una né l'altra, e sulla riga non resta chi l'aveva nascosta: se l'autore o il negozio contestano, o un account admin viene usato male, non si ricostruisce chi ha deciso cosa. Per un prodotto tolto la riga nel registro invece c'è.",
+      "fix": "In nascondiORimetti chiamare writeAudit (azione review.hide / review.unhide, tabella reviews o store_reviews, id, e nei metadata segnalazione, motivo e i valori di prima di nascosta_il, nascosta_da, motivo_nascosta), come fa il ramo del prodotto.",
+      "causa_radice": "Il ramo recensione (ondata 3, 3/12) è una funzione a parte che risponde da sola, prima del punto in cui il ramo prodotto scrive il registro; il test esistente controlla che i campi diventino null, non che resti una traccia.",
+      "prova": "cd marketplace && cp <scratchpad>/zz-s04-L01-audit-recensione.test.ts tests/unit/ && npx vitest run tests/unit/zz-s04-L01-audit-recensione.test.ts; rm tests/unit/zz-s04-L01-audit-recensione.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "2 rossi su 2: «togli» nessuna chiamata a writeAudit (expected 0 to be greater than 0); «rimetti» nascosta_da azzerato e nessuna riga nel registro (expected false to be true)",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S04-002",
+      "trovato_da": "L02",
+      "dimensione": "sicurezza-auth",
+      "titolo": "Chiunque, anche senza account, può scrivere segnalazioni direttamente nel database, saltando il freno e il controllo che la rotta fa",
+      "severita": "minore",
+      "file": "migrations/126_radiografia_22_agosto.sql:454-475 · app/api/segnalazioni/route.ts:178-185 · app/api/segnalazioni/route.ts:213-239 · components/Segnala.tsx:105",
+      "descrizione": "La rotta POST /api/segnalazioni frena a 10 segnalazioni l'ora per indirizzo (178-185), controlla che l'oggetto segnalato esista (213-239) e scrive con il client di servizio. La tabella segnalazioni però ha ancora GRANT INSERT ad anon e authenticated e la policy «chiunque puo segnalare» (126:454-475): con la chiave pubblica del sito si scrive direttamente nella tabella, senza freno e con codici inventati. Il trigger azzera stato ed esito, quindi una decisione non si falsa. Il browser usa solo la rotta (Segnala.tsx:105): la porta diretta non serve a nessuno.",
+      "impatto": "Un estraneo prende la chiave pubblica dal codice del browser e in un minuto scrive migliaia di segnalazioni da 2.000 caratteri su prodotti che non esistono. La coda di /admin/segnalazioni si riempie, ognuna va chiusa con un esito motivato (obbligo del regolamento sui servizi digitali), e le segnalazioni vere ci affogano dentro.",
+      "fix": "Una migrazione con REVOKE INSERT ON public.segnalazioni FROM anon, authenticated e DROP POLICY \"chiunque puo segnalare\": la rotta scrive già con la chiave di servizio, per chi segnala dal sito non cambia niente.",
+      "causa_radice": "La 126 apriva la scrittura diretta quando la rotta non c era ancora; i controlli sono passati nella rotta, ma la porta del database è rimasta aperta.",
+      "prova": "cd marketplace && tests/sql/harness/apply.sh mycity_s04_l02 && psql -X -q -d mycity_s04_l02 -v ON_ERROR_STOP=1 -f <scratchpad>/l02/segnalazioni-dirette.sql (come anon prova a inserire 50 righe su uuid inventati, RAISE EXCEPTION ROSSO se entrano; tutto in una transazione annullata)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ERROR: ROSSO: anon ha scritto 50 segnalazioni su oggetti inventati senza passare dalla rotta (exit 3)",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": "api-backend|le segnalazioni anonime non hanno il controllo anti-robot e accettano qualunque codice, anche di prodotti o negozi che non esistono",
+      "perimetro_altrui": "S05",
+      "riservato": false
+    },
+    {
+      "id": "S04-003",
+      "trovato_da": "L02",
+      "dimensione": "sicurezza-auth",
+      "titolo": "Se il magazzino chiuso dei resi manca, la foto del pacco con nome e indirizzo finisce in quello pubblico e nessuno lo sa",
+      "severita": "minore",
+      "file": "app/orders/[id]/return/page.tsx:254-261 · lib/storage/foto-del-reso.ts:14-20 · lib/storage/foto-del-reso.ts:79-84 · lib/storage/regole-secchi.ts:145-155 · migrations/500_le_foto_dei_resi_in_un_secchio_privato.sql:5",
+      "descrizione": "Con la riga returns accesa (regole-secchi.ts:145-155) la pagina del reso carica la foto nel secchio privato; se lo storage risponde «Bucket not found» (secchioMancante, foto-del-reso.ts:79-84) ripiega sul secchio products, che è pubblico (page.tsx:254-261), senza log, senza avviso agli amministratori e senza dirlo al cliente. Intanto l'intestazione della migrazione 500 dice ancora «NON APPLICATA», mentre regole-secchi.ts:145 e foto-del-reso.ts:16 dicono «applicata, letta in produzione il 3/12 01:55».",
+      "impatto": "Un cliente fotografa il pacco rotto con l'etichetta (nome, via, telefono). Se il secchio returns sparisse o venisse ricreato male, la foto va in products con un indirizzo pubblico che non scade, e chi riceve quel link la vede senza account: il difetto che la riga returns doveva chiudere torna in silenzio.",
+      "fix": "Dare un segnale al ripiego (un avviso agli amministratori quando scatta) oppure togliere il ripiego ora che la 500 risulta applicata e dire al cliente «foto non caricata, riprova»; in tutti e due i casi riallineare l'intestazione della migrazione 500.",
+      "causa_radice": "Il ripiego era pensato per il periodo prima della 500; quando la riga returns è stata accesa è rimasto, e nessun sensore guarda quando scatta.",
+      "prova": "lettura del codice: app/orders/[id]/return/page.tsx:254-261 (catch, secchio = SECCHIO_PUBBLICO, senza log né avviso) e lib/storage/foto-del-reso.ts:79-84",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S04-004",
+      "trovato_da": "L02",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "sicurezza-auth",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    }
+  ],
+  "scartati": [],
+  "regressioni": [],
+  "ricontrolli": [],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 3,
+    "permesso_regista": null,
+    "usd": 12.86,
+    "usd_perche": null,
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 31,
+      "input": 66,
+      "scritti_cache": 156584,
+      "letti_cache": 5486496,
+      "uscita": 30853,
+      "entrata_totale": 5643146,
+      "contatori": {
+        "con_letture_cache": 5673999,
+        "senza_letture_cache": 187503
+      }
+    },
+    "token_subagenti": {
+      "agenti": 3,
+      "agenti_misurati": 3,
+      "turni": 176,
+      "input": 352,
+      "scritti_cache": 491403,
+      "letti_cache": 25116581,
+      "uscita": 125915,
+      "entrata_totale": 25608336,
+      "contatori": {
+        "con_letture_cache": 25734251,
+        "senza_letture_cache": 617670
+      }
+    },
+    "nota": "Tre subagenti security: due cercatori (L01, L02) e un verificatore per la sola riservata; i tre minori pubblici entrano visti una volta. usd letto da get_session (usage.cost_usd) alle 2026-12-04 12:34, prima del push finale: qualche centesimo in più per la chiusura. Dipendenze del sito installate una volta (npm ci, 25 s) prima dei lotti."
+  }
+}

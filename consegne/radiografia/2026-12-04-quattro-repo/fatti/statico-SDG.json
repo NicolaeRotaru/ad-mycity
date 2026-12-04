@@ -1,0 +1,151 @@
+{
+ "file": 39,
+ "righe_totali": 2490,
+ "file_oltre_500": 0,
+ "file_oltre_1000": 0,
+ "piu_grandi": [
+  [
+   257,
+   "src/app/page.tsx"
+  ],
+  [
+   240,
+   "src/lib/presenza-online.ts"
+  ],
+  [
+   202,
+   "src/components/ContactForm.tsx"
+  ],
+  [
+   152,
+   "tests/presenza-online.test.ts"
+  ],
+  [
+   121,
+   "src/app/servizi/[slug]/page.tsx"
+  ],
+  [
+   114,
+   "src/content/servizi.ts"
+  ],
+  [
+   109,
+   "src/components/Header.tsx"
+  ],
+  [
+   93,
+   "src/components/Footer.tsx"
+  ],
+  [
+   87,
+   "src/app/come-lavoriamo/page.tsx"
+  ],
+  [
+   82,
+   "src/content/abbonamenti.ts"
+  ],
+  [
+   82,
+   "src/app/contatti/page.tsx"
+  ],
+  [
+   70,
+   "src/app/chi-siamo/page.tsx"
+  ],
+  [
+   69,
+   "src/app/servizi/page.tsx"
+  ],
+  [
+   68,
+   "src/app/layout.tsx"
+  ],
+  [
+   64,
+   "src/app/abbonamenti/page.tsx"
+  ],
+  [
+   54,
+   "src/lib/site.ts"
+  ],
+  [
+   53,
+   "src/components/JsonLd.tsx"
+  ],
+  [
+   52,
+   "src/components/PlanCard.tsx"
+  ],
+  [
+   43,
+   "src/components/Cursor.tsx"
+  ],
+  [
+   39,
+   "src/components/Reveal.tsx"
+  ],
+  [
+   38,
+   "src/components/Button.tsx"
+  ],
+  [
+   38,
+   "src/app/opengraph-image.tsx"
+  ],
+  [
+   37,
+   "src/content/faq.ts"
+  ],
+  [
+   36,
+   "src/components/PageHero.tsx"
+  ],
+  [
+   34,
+   "src/components/CtaBand.tsx"
+  ]
+ ],
+ "conteggi": {
+  "use_client": 5,
+  "dangerouslySetInnerHTML": 1,
+  "todo": 4
+ },
+ "dove": {
+  "use_client": [
+   [
+    1,
+    "src/components/RotatingWord.tsx"
+   ],
+   [
+    1,
+    "src/components/Reveal.tsx"
+   ],
+   [
+    1,
+    "src/components/Header.tsx"
+   ],
+   [
+    1,
+    "src/components/Cursor.tsx"
+   ],
+   [
+    1,
+    "src/components/ContactForm.tsx"
+   ]
+  ],
+  "dangerouslySetInnerHTML": [
+   [
+    1,
+    "src/components/JsonLd.tsx"
+   ]
+  ],
+  "todo": [
+   [
+    4,
+    "src/lib/site.ts"
+   ]
+  ]
+ },
+ "blocchi_10righe_duplicati_fra_file": 0,
+ "coppie_piu_duplicate": []
+}

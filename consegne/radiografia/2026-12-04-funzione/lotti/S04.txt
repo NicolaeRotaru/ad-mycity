@@ -1,0 +1,20 @@
+# lotto<TAB>file  (si legge con grep '^L01\t', mai per intero)
+L01	app/admin/users/page.tsx
+L01	app/api/admin/preventivi-col-link/route.ts
+L01	app/api/admin/prodotti-da-inserire/route.ts
+L01	app/api/admin/segnalazioni/accogli/route.ts
+L01	app/api/admin/users/[id]/partita-iva/route.ts
+L01	app/api/agente/aggiungi/route.ts
+L01	app/api/agente/clienti/route.ts
+L01	app/api/agenzia/nuova-attivita/route.ts
+L01	app/api/ai/reviews-summary/route.ts
+L01	app/api/cron/operational-alerts/route.ts
+L01	app/api/geocode/route.ts
+L02	app/api/orders/cod/route.ts
+L02	app/api/preventivo/[codice]/accetta/route.ts
+L02	app/api/preventivo/[codice]/codice/route.ts
+L02	app/api/segnalazioni/route.ts
+L02	app/api/seller/apply/route.ts
+L02	lib/admin/regole-approvazione.ts
+L02	lib/storage/foto-del-reso.ts
+L02	lib/storage/regole-secchi.ts

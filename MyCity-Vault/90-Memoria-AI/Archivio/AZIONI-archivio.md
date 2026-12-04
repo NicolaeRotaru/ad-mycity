@@ -1,8 +1,15 @@
 ---
 tipo: archivio-azioni
-aggiornato: 2026-12-04 12:59
+aggiornato: 2026-12-04 18:46
 fonte: cervello/housekeeping-azioni.mjs
 ---
+
+# 🗄️ Archivio — le card già chiuse
+
+> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
+> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
+> Ultima pulizia: 2026-12-04 18:46 · 154 card totali.
+> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
 
 # 🗄️ Archivio — le card già chiuse
 
@@ -4256,3 +4263,33 @@ Se va bene: il buco della prima onda è chiuso prima della seconda, e il control
 
 Cosa cambia: le regole nuove del risolutore e le riparazioni della prima onda entrano nei rami principali.
 Se va bene: chi ripara dopo lavora sul codice già unito, senza ricucire niente a mano.
+
+---
+
+### ❌ #295 — Fai controllare a un esperto il rischio di concorso a premi · ⏳ accodata 2026-12-03 23:20, superata 2026-12-04 00:24 · @legale-privacy
+
+**Stato:** 🗄️ SUPERATA 2026-12-04 00:24. Era per il via del 7 dicembre. La campagna ora parla solo ai titolari (Nicola, 2026-12-04 00:10): niente più nomine dei cittadini e niente video regalati alle botteghe scelte, quindi il dubbio sul concorso a premi non c'è più. La card resta qui come storia.
+
+**In parole semplici.** Nella campagna di MyCity le persone scrivono il nome di una bottega, e noi ne scegliamo fino a tre a settimana per dedicare loro un video. Chi scrive non riceve niente e non compra niente. Per questo, secondo me, non è un concorso a premi.
+C'è però un dubbio. La legge sui concorsi (DPR 430/2001) vale anche per i premi dati ai negozianti. Un video regalato a una bottega scelta perché la nominano in tanti potrebbe essere letto così.
+
+**Cosa cambia per te.** Se un esperto conferma, la campagna parte com'è lunedì 7 dicembre. Se ha dubbi, la soluzione è semplice. Chiamiamo il video «un racconto che dedichiamo alla bottega», non «un regalo». E scegliamo le botteghe con un criterio nostro, non contando i voti. Cambiano poche righe.
+
+**Cosa devi fare tu.** Far leggere il carosello delle regole dell'8 dicembre e il documento della campagna a un consulente, o al commercialista, entro sabato 5 dicembre. Poi dirmi la risposta.
+
+**Cosa non ho verificato.** Questo non è un parere legale: è la mia lettura delle regole.
+
+Cosa cambia: la campagna parte senza il rischio di essere scambiata per un concorso a premi non dichiarato.
+Se va bene: segno il parere in memoria e lascio i testi come sono, oppure li cambio come dice l'esperto.
+
+Dettagli: le regole sono nel pezzo `mc-2026-12-08-campagna`. Le stesse sono in `mc-2027-01-08-feed`. Il resto è nella sezione «Privacy e regole» di `CAMPAGNA.md`.
+
+---
+
+### ❌ Firma la prima prova del generatore su vast.ai, fino a 2,50 $ · aggiunta 2026-12-04 12:50, superata 2026-12-04 18:45
+**Stato:** 🗄️ SUPERATA 2026-12-04 18:45. Alle 18:35 hai firmato le clip vere per il video dei negozi, fino a 3 $. Quella è la prima prova del generatore sulla scheda vera, con un video che serve davvero. Questa non va più firmata: la tengo solo per memoria.
+- **Reparto:** @tecnico-video-ai.
+- **Colore:** 🔴. Spesa: restano 2,68 $ su 10.
+- **Contenuto:** creativi/generatore, piano esempi/pane-quotidiano.json: Wan 2.2, 3 varianti a scena, giudice, rifinitura. Stima: 0,89 $ in 64 minuti. Il programma smette di generare quando arriva al tetto. La scheda però oggi non si spegne da sola. L'ha trovato il secondo collaudo, alle 15:40 del 4/12, e la correzione è in corso. Non firmare prima che sia chiusa.
+- **Cosa cambia:** vediamo se il generatore regge sulla scheda vera e quanto costa davvero un reel.
+- **Se va bene:** «ok prova grande».
