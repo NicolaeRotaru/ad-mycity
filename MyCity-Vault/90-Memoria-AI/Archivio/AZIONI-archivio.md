@@ -1,8 +1,15 @@
 ---
 tipo: archivio-azioni
-aggiornato: 2026-12-04 22:11
+aggiornato: 2026-12-04 22:20
 fonte: cervello/housekeeping-azioni.mjs
 ---
+
+# 🗄️ Archivio — le card già chiuse
+
+> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
+> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
+> Ultima pulizia: 2026-12-04 22:20 · 164 card totali.
+> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
 
 # 🗄️ Archivio — le card già chiuse
 
@@ -4500,3 +4507,37 @@ Cosa cambia: il cliente sceglie fra sette fasce che seguono gli orari veri dei n
 Se va bene: il sito pubblicato propone le fasce nuove, e il prossimo giro sono le email di annullo.
 
 Referto: `consegne/audit/2026-10-31-ondate-21-24-fasce-nuove.md` · richiesta del sito: https://github.com/NicolaeRotaru/mycity/pull/266
+
+---
+
+### ✅ #303 — Dai il via al controllo finale dei difetti del codice nuovo del sito · ⏳ accodata 2026-12-04 17:35 · fatta 2026-12-04 21:10
+
+**In parole semplici.** La ricerca dei difetti nel codice del sito cambiato dopo il 2-3/12 ha finito le sue due onde. Dodici sessioni hanno trovato 98 difetti nuovi: 3 gravi, 95 minori, nessuno che blocchi il lancio. Per esempio: se un prodotto arriva dalla chat con una sottocategoria scritta male, il pane perde l'esclusione dal diritto di recesso.
+
+**Cosa cambia per te.** La seconda onda è costata 95,15 $ invece dei 74,02 $ previsti, il 29% in più. Per questo la regista si è fermata e non ha lanciato da sola il controllo finale. Il conto di questa parte è circa 155 $ su 200 $ firmati.
+
+**Cosa devi fare tu.** Dire all'AD «ok 303» se il controllore finale può partire: costa circa 15-25 $, e porta il conto a circa 180 $. Con un no, i 98 difetti restano nella cartella e non entrano nel registro.
+
+**Cosa non ho verificato.** Il sito vero e il database vero: le sessioni guardano una copia del codice. I 98 difetti non li ha ancora riletti nessuno uno per uno: è proprio il lavoro del controllore finale.
+
+Cosa cambia: con il sì un controllore indipendente rilegge i difetti, decide le due coppie quasi uguali e guarda le quattro falle di sicurezza; poi i difetti entrano nel registro.
+Se va bene: l'AD apre la regista nuova, che riparte dal foglio di passaggio e lancia il controllore finale.
+
+Dettagli: preparata sul ramo del sito alle 13:35. Quaderno `consegne/radiografia/2026-12-04-funzione/REGIA.md`, passaggio `PASSAGGIO-2.md` nella stessa cartella, ramo `claude/busy-cray-zr9sr5-sito`.
+
+---
+
+### ✅ #302 — Dai il sì per scrivere i difetti nuovi nei due registri · ⏳ preparata 2026-12-04 16:25, accodata 2026-12-04 17:35 · @ad · fatta 2026-12-04 21:10
+
+**In parole semplici.** La radiografia delle quattro repo ha trovato 506 difetti. Sono 244 nella macchina, 179 nel codice del sito, 59 in N8N e 24 nel sito di SDG. Niente è ancora scritto nei registri: c'è solo il prospetto di cosa entrerebbe.
+
+**Cosa cambia per te.** Col tuo sì, il cantiere della macchina prende 244 voci nuove, chiude 36 voci non più vere e ne riapre 9 tornate vere. Il registro del sito prende 179 voci nuove. Sedici voci aperte del cantiere sono falle e diventano riservate.
+
+**Cosa devi fare tu.** Scrivere all'AD «ok 302», oppure dire quali parti no. Il registro del sito si scrive solo dopo il controllo finale della parte del sito.
+
+**Cosa non ho verificato.** 71 voci nuove del sito toccano lo stesso file di una voce già aperta: prima di scrivere vanno confrontate a una a una, per non fare doppioni.
+
+Cosa cambia: i difetti trovati oggi diventano lavoro da riparare, con un numero ciascuno.
+Se va bene: l'AD scrive i registri con le regole del cantiere, poi lancia il controllo d'integrità e il riassunto del registro del sito una volta sola.
+
+Dettagli: `consegne/radiografia/2026-12-04-quattro-repo/registri-a-vuoto.json`, resoconto `consegne/audit/2026-12-04-radiografia-quattro-repo.md` §7. Le voci nuove partono da AR-1198. La bloccante riservata di M04 è una riapertura.

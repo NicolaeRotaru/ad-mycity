@@ -20,7 +20,6 @@
       "app/api/admin/prodotti-da-inserire/route.ts",
       "app/api/admin/users/[id]/partita-iva/route.ts",
       "app/api/geocode/route.ts",
-      "lib/agenti/rotta.ts",
       "lib/agenzia/prodotti-da-inserire.ts",
       "app/api/preventivo/[codice]/accetta/route.ts",
       "app/api/preventivo/[codice]/codice/route.ts",
@@ -288,7 +287,7 @@
         "perche": "profilo funzione; la carta è di S03"
       },
       {
-        "cosa": "le regole del database (RLS) sulle colonne nascosta_* di reviews e store_reviews",
+        "cosa": "(nel referto privato)",
         "perche": "policy e permessi delle tabelle sono di S05"
       },
       {
