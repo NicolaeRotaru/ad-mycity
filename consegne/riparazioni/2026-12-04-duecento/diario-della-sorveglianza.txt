@@ -1,1 +1,2 @@
 2026-12-04 22:41 · R01-R12 · tutte WORKING, nessuna BLOCKED, 12 piani su 12 arrivati e approvati · guardia ⏳ · referto 0 · unione ⏳ · nessuna azione
+2026-12-04 22:46 · R10 · prova comune il-sito-pronto-nel-link-del-preventivo.test.tsx fissa la frase falsa di R10-002 · guardia ⏳ · referto 0 · unione ⏳ · R10-002 fuori dal ramo, serve_file_altrui con la diff, al giro di correzione
