@@ -1,42 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-04 15:42",
+  "aggiornato": "2026-12-04 16:22",
   "scansioni": [
-    {
-      "quando": "2026-09-06 21:44",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Il giro notturno delle pulizie privacy puo' saltarne sei su otto e rispondere lo stesso «tutto a posto»",
-        "La protezione contro il doppio pagamento della sponsorizzazione si regge su una chiave che il browser non manda mai",
-        "Scarica i miei dati legge trentatre tabelle intere senza nessun tetto: su un cliente storico la richiesta puo' non finire"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/account/export/route.ts": "e76425fe1287",
-        "app/api/cron/abandoned-carts/route.ts": "c9aefa47020f",
-        "app/api/cron/expire-checkouts/route.ts": "abdd2f2c6798",
-        "app/api/cron/expire-stale-orders/route.ts": "557c0a4d9f68",
-        "app/api/cron/operational-alerts/route.ts": "1fae1afb90af",
-        "app/api/cron/process-deletions/route.ts": "bf0c701368a8",
-        "app/api/cron/send-emails/route.ts": "d1865c83e43f",
-        "app/api/cron/send-push/route.ts": "c9bfb1036d5f",
-        "app/api/health/route.ts": "99f145677e6c",
-        "app/api/locale/route.ts": "d32f1ce8856f",
-        "app/api/marketplace/import-fetch/route.ts": "81364209dd3b",
-        "app/api/orders/[id]/cancel/route.ts": "548a6c481682",
-        "app/api/orders/cod/route.ts": "109ebe3d5a74",
-        "app/api/returns/[id]/avanza/route.ts": "9b03fd6f3ef2",
-        "app/api/returns/[id]/decide/route.ts": "823376d047bf",
-        "app/api/returns/create/route.ts": "647539a6a042",
-        "app/api/rider/cash-confirm/route.ts": "af16e23a1e80",
-        "app/api/sponsored/checkout/route.ts": "f2db1d600445"
-      }
-    },
     {
       "quando": "2026-09-06 21:44",
       "casa": "marketplace",
@@ -8200,6 +8165,20 @@
       "nota": "",
       "file": {
         "app/api/seller/apply/route.ts": "41987cdaa83b"
+      }
+    },
+    {
+      "quando": "2026-12-04 16:22",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/seller/apply/route.ts": "aca4af21e6df"
       }
     }
   ]
