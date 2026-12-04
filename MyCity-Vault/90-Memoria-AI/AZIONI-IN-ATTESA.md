@@ -224,77 +224,52 @@ Dettagli: testo nella sezione 1 di `consegne/strategia/2026-12-04-negozi-tramite
 
 ### 🔴 #314 — Firma la regola di neutralità per l'anno delle elezioni comunali · ⏳ accodata 2026-12-04 17:00 · @ad
 
-**In parole semplici.** Fra metà aprile e metà giugno 2027 si vota per il Comune di Piacenza. Dalla convocazione delle elezioni il Comune non può più fare annunci con nessuno. E chi lavora col Comune in quei mesi rischia di sembrare dalla parte della giunta.
-La regola che propongo ha quattro righe. Stessi dati a maggioranza e opposizione. Niente eventi, foto o annunci col Comune da fine febbraio al voto. Nessun candidato usa il nome di MyCity. Gli accordi si fanno con le associazioni, che restano anche se cambia la giunta.
-Esempio: a maggio un candidato chiede i numeri dei negozi del centro per un comizio. Li riceve, come li riceve chiunque altro li chieda, e il nome di MyCity non compare sul suo palco.
+**In parole semplici.** Fra metà aprile e metà giugno 2027 si vota per il Comune. La regola ha quattro righe. Stessi dati a maggioranza e opposizione. Niente eventi o foto col Comune da fine febbraio al voto. Nessun candidato usa il nome di MyCity. Gli accordi si fanno con le associazioni. Esempio: un candidato chiede i numeri dei negozi per un comizio, e li riceve come chiunque altro.
 
-**Cosa cambia per te.** Nessuno potrà dire che MyCity sta con qualcuno. E se a giugno cambia la giunta, il lavoro fatto non si perde.
+**Cosa cambia per te.** Nessuno può dire che MyCity sta con qualcuno, e il lavoro regge anche se cambia la giunta.
 
-**Cosa devi fare tu.** Scrivere «ok 314». La regola entra nel registro dei fatti e vale per tutte le sessioni.
+**Cosa devi fare tu.** Scrivere «ok 314».
 
-**Cosa non ho verificato.** Il giorno del voto non è fissato, quindi neanche l'inizio esatto del divieto. Fine febbraio è una data prudente scelta da me. La legge è la 28/2000, articolo 9: l'ho citata a memoria, il testo da qui non si apre.
+**Cosa non ho verificato.** Il giorno del voto non è fissato. Fine febbraio è una data prudente scelta da me.
 
-Cosa cambia: MyCity resta fuori dalla campagna elettorale e il lavoro coi piani alti sopravvive a qualunque risultato.
-Se va bene: scrivo la regola nel registro dei fatti e la aggiungo ai fogli di ogni incontro istituzionale.
+Cosa cambia: MyCity resta fuori dalla campagna elettorale.
+Se va bene: scrivo la regola nel registro dei fatti, come `istituzioni.neutralita-elezioni-2027`.
 
-Dettagli: sezioni 5 e 10 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Le fonti sulla finestra elettorale sono in `ricerche/1-comune-regione.md`, domanda 1. Fatto da registrare: `istituzioni.neutralita-elezioni-2027`.
+Dettagli: sezioni 5 e 10 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`.
 
 ---
 
 ### 🟡 #313 — Fai preparare «il conto del commercio di Piacenza», senza pubblicarlo · ⏳ accodata 2026-12-04 17:00 · @bi-lead
 
-**In parole semplici.** È un resoconto ogni tre mesi con i numeri dei negozi di Piacenza su MyCity: quanti sono, quanti ordini, quanti euro spesi in città, in quali vie. Solo numeri sommati, mai il singolo negozio senza il suo permesso. Una via si mostra solo se dentro ci sono almeno cinque negozi.
-Serve a tutti gli enti insieme. Al Comune dà un numero positivo accanto a quello degli sfitti. Alle associazioni dà l'osservatorio che chiede il loro progetto nazionale. Alla Camera dà casi da rendicontare.
-Esempio: a maggio il resoconto dice quanti negozi del centro vendono anche online e quanti ordini hanno ricevuto in tre mesi, via per via.
+**In parole semplici.** È un resoconto ogni tre mesi dei negozi di Piacenza su MyCity: quanti sono, quanti ordini, quanti euro spesi in città, via per via. Solo numeri sommati, e una via solo se ha almeno cinque negozi. Esempio: a maggio dice quanti negozi del centro vendono anche online.
 
-**Cosa cambia per te.** Agli incontri coi piani alti arrivi con una cosa da dare, non solo da chiedere. E lo stesso numero va a tutti, quindi nessuno può dire che MyCity sta con qualcuno.
+**Cosa cambia per te.** Ai piani alti porti una cosa da dare, uguale per tutti.
 
-**Cosa devi fare tu.** Scrivere «ok 313». Io faccio due cose: il modello del resoconto, calcolato sui dati veri ma tenuto privato, e il controllo del contratto coi negozi, per sapere se i numeri sommati si possono usare. Pubblicarlo è un'altra carta, quando i negozi vivi saranno almeno dieci.
+**Cosa devi fare tu.** Scrivere «ok 313». Preparo il modello sui dati veri, tenuto privato, e faccio controllare il contratto coi negozi. Pubblicarlo è un'altra carta, quando i negozi vivi saranno almeno dieci.
 
-**Cosa non ho verificato.** Se il contratto coi negozi permette già di usare i numeri sommati. Oggi i numeri sono troppo piccoli per mostrarli: un negozio vivo e sei ordini.
+**Cosa non ho verificato.** Se il contratto coi negozi permette già di usare i numeri sommati.
 
-Cosa cambia: MyCity ha pronto il numero che manca agli enti, e lo può mostrare appena i negozi vivi sono abbastanza.
-Se va bene: preparo il modello e il parere sul contratto, e ti porto una prova privata del primo resoconto.
+Cosa cambia: il numero che manca agli enti è pronto.
+Se va bene: ti porto una prova privata del primo resoconto.
 
-Dettagli: sezione 7 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Il parere sul contratto lo fa @legale-privacy. I dati vengono dalle tabelle `orders` e `profiles` del marketplace, in sola lettura.
+Dettagli: sezione 7 del documento dei piani alti. Parere sul contratto: @legale-privacy. Dati: tabelle `orders` e `profiles`, in sola lettura.
 
 ---
 
-### 🔴 #312 — Proponi all'Università Cattolica di misurare con noi l'effetto di MyCity sui negozi · ⏳ accodata 2026-12-04 17:00 · @relazioni-istituzionali
+### 🔴 #311 — Telefona in una settimana alle quattro associazioni e alla Camera, per ascoltarle · ⏳ accodata 2026-12-04 17:00 · @relazioni-istituzionali
 
-**In parole semplici.** Ogni maggio la Banca di Piacenza, la Cattolica e la Camera di Commercio presentano insieme la Giornata dell'economia piacentina. Il rapporto lo scrive il laboratorio di economia locale della Cattolica. È il posto dove nasce il numero ufficiale sull'economia della città.
-Proponiamo al laboratorio i nostri dati, sommati e gratis, per una ricerca sull'effetto della vendita online sui negozi della città.
-Esempio: a maggio 2027 il rapporto ha una pagina sui negozi che vendono anche online, misurata dall'università. Lo leggono la banca, la Camera, il Comune e i giornali.
+**In parole semplici.** Prima di proporre qualcosa, chiediamo cosa devono dimostrare quest'anno. Sono cinque telefonate nella stessa settimana: i direttori di Unione Commercianti, Confesercenti, CNA e Libera Artigiani, e il Punto Impresa Digitale della Camera. Nelle associazioni decide il direttore. Esempio: chiedi venti minuti al direttore e fai le cinque domande, sempre le stesse.
 
-**Cosa cambia per te.** Il numero lo misura un ente neutrale, quindi vale per tutti. E MyCity entra nella stanza dove si siedono insieme tre dei piani alti della città.
+**Cosa cambia per te.** Sapremo cosa vuole davvero ogni ente, e nessuna associazione si sentirà trattata da seconda.
 
-**Cosa devi fare tu.** Scrivere «ok 312» a gennaio, quando avremo i primi negozi vivi. Il primo contatto è una lettera o una telefonata al laboratorio: la preparo io.
+**Cosa devi fare tu.** Scrivere «ok 311». Allarga la carta #316: quelle telefonate restano, con le sue condizioni.
 
-**Cosa non ho verificato.** Se il laboratorio fa ricerche con aziende private, e quando chiude il rapporto 2027. Il recapito va preso dal sito dell'università.
+**Cosa non ho verificato.** I nomi dei direttori vengono da fonti fino a luglio 2026: possono essere cambiati.
 
-Cosa cambia: il risultato di MyCity entra nel rapporto ufficiale sull'economia piacentina, firmato dall'università.
-Se va bene: preparo la lettera e una proposta di una pagina su quali dati diamo e con quali regole.
+Cosa cambia: entro l'11 dicembre sappiamo cosa devono dimostrare le quattro associazioni e la Camera.
+Se va bene: scrivo le risposte nel quaderno del reparto.
 
-Dettagli: sezioni 3 e 8 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Fonte sulla Giornata dell'economia: `ricerche/3-camera-fondazione-banche.md`, sezione 1. Dipende dalla carta #313.
-
----
-
-### 🔴 #311 — Telefona nella stessa settimana ai direttori delle quattro associazioni e alla Camera, per ascoltarli · ⏳ accodata 2026-12-04 17:00 · @relazioni-istituzionali
-
-**In parole semplici.** Prima di proporre qualcosa ai piani alti, chiediamo cosa devono dimostrare quest'anno. Le telefonate sono cinque, tutte nella stessa settimana: i direttori di Unione Commercianti, Confesercenti, CNA e Libera Artigiani, e il Punto Impresa Digitale della Camera.
-Nelle associazioni il presidente rappresenta, il direttore decide. I tre direttori più grandi lavorano già insieme dal 2024: se uno lo sa dopo l'altro, si sente scavalcato.
-Esempio: chiami la segreteria di Unione Commercianti e chiedi venti minuti col direttore. Le domande sono cinque, sempre le stesse: cosa dovete dimostrare nel 2027, con quale numero vi giudicano, cosa vi chiedono i negozi, che fine ha fatto CompraPiacenza, come possiamo esservi utili senza toccare i vostri servizi.
-
-**Cosa cambia per te.** Sapremo cosa vuole davvero ogni ente, non solo cosa immagino io. E nessuna associazione potrà dire di essere stata trattata da seconda.
-
-**Cosa devi fare tu.** Scrivere «ok 311». Allarga la carta #316 di oggi pomeriggio, che nominava solo Vita in Centro, Confesercenti e la torrefazione: quelle telefonate restano, con le condizioni della #316, e nella stessa settimana si aggiungono le altre. I numeri sono quelli pubblici degli uffici.
-
-**Cosa non ho verificato.** I nomi dei direttori li ho dai giornali e da atti pubblici fino a luglio 2026: possono essere cambiati. I numeri degli uffici vanno presi dai siti ufficiali, che da qui non si aprono.
-
-Cosa cambia: entro l'11 dicembre sappiamo cosa devono dimostrare le quattro associazioni e la Camera, e le trattiamo tutte alla pari.
-Se va bene: per ogni telefonata scrivo le risposte nel quaderno delle relazioni istituzionali e preparo il foglio dell'incontro.
-
-Dettagli: le domande sono nella sezione 8 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`, le schede nella sezione 4. Ricerche: `ricerche/2-associazioni.md` e `ricerche/3-camera-fondazione-banche.md`. Nomi e recapiti nella pagina privata di Nicola, non nel repository pubblico. La regola sui contatti è la stessa della #316: prima la telefonata, l'email solo se la chiedono.
+Dettagli: sezioni 4 e 8 del documento dei piani alti. Nomi e recapiti nella pagina privata. Prima la telefonata, l'email solo se la chiedono.
 
 ---
 

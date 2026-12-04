@@ -31,7 +31,7 @@ MyCity, per come è fatta, sa quanti negozi del centro vendono online, quanto in
 
 ## Cosa devi fare
 
-Quattro decisioni, in coda fra le cose da approvare. Le spiego nella sezione 8.
+Quattro decisioni. Tre sono già in coda fra le cose da approvare, quella sull'università arriva come carta a gennaio. Le spiego nella sezione 8.
 
 - **Le telefonate di ascolto, nella stessa settimana**, ai direttori delle quattro associazioni e al Punto Impresa Digitale della Camera. Le domande sono già scritte. Allarga i primi contatti già proposti oggi pomeriggio.
 - **La proposta all'Università Cattolica** di misurare con noi l'effetto di MyCity sui negozi. Il risultato può entrare nel rapporto sull'economia piacentina di maggio 2027.
@@ -321,7 +321,7 @@ Oggi il cuore di MyCity resta il sito con le consegne: questo non si costruisce 
 
 ## Dettagli tecnici
 
-- **Carte nuove in coda** (`MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`): #311 telefonate di ascolto (allarga la #316 della richiesta 1210), #312 proposta alla Cattolica, #313 «il conto del commercio», #314 regola di neutralità. I numeri da #308 a #310 restano alla sessione della strategia di oggi pomeriggio.
+- **Carte nuove in coda** (`MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`): #311 telefonate di ascolto (allarga la #316 della richiesta 1210), #313 «il conto del commercio», #314 regola di neutralità. La proposta alla Cattolica diventa una carta a gennaio: la coda era al limite di grandezza (`node cervello/campo-visivo-memoria.mjs`).
 - **Le ricerche di stasera**, nella cartella `ricerche/` qui accanto: `1-comune-regione.md`, `2-associazioni.md`, `3-camera-fondazione-banche.md`, `4-livelli-alti-e-casi.md`. Nel repository i nomi delle persone sono tolti: restano i ruoli. La versione con i nomi è nella pagina privata di Nicola.
 - **Fonti principali** (lette come riassunti di ricerca, non per intero):
   - Censimento dei piani terra del Politecnico: [PiacenzaSera, dicembre 2026](https://www.piacenzasera.it/2026/12/commercio-in-centro-storico-364-locali-sfitti-e-31-negozi-in-meno-in-tre-anni/673581).
