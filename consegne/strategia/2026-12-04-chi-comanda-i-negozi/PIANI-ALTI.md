@@ -315,7 +315,7 @@ Oggi il cuore di MyCity resta il sito con le consegne: questo non si costruisce 
 - **Mai parlare male di quello che hanno già:** l'app di Confcommercio, CompraPiacenza, il circuito dei buoni.
 - **Solo numeri veri.** Ai piani alti un numero gonfiato si scopre, e chiude la porta per anni.
 - **Mai un'email a freddo.** Prima la telefonata all'ufficio, poi l'email se la chiedono. È già la regola di oggi pomeriggio.
-- **Mai promettere un bando.**
+- **Mai promettere un bando.** Quello dell'Hub paga investimenti, non spese di ogni mese: con ogni probabilità non copre l'abbonamento di un negozio.
 
 ---
 

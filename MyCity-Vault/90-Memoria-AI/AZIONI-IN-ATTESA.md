@@ -96,7 +96,7 @@ Esempio: chiami la segreteria di Unione Commercianti e chiedi venti minuti col d
 
 **Cosa cambia per te.** Sapremo cosa vuole davvero ogni ente, non solo cosa immagino io. E nessuna associazione potrà dire di essere stata trattata da seconda.
 
-**Cosa devi fare tu.** Scrivere «ok 311». Allarga la carta #298 di oggi pomeriggio, che nominava solo Vita in Centro, Confesercenti e la torrefazione: quelle telefonate restano, e nella stessa settimana si aggiungono le altre. I numeri sono quelli pubblici degli uffici.
+**Cosa devi fare tu.** Scrivere «ok 311». Allarga la carta #298 di oggi pomeriggio, che nominava solo Vita in Centro, Confesercenti e la torrefazione: quelle telefonate restano, con le condizioni della #298, e nella stessa settimana si aggiungono le altre. I numeri sono quelli pubblici degli uffici.
 
 **Cosa non ho verificato.** I nomi dei direttori li ho dai giornali e da atti pubblici fino a luglio 2026: possono essere cambiati. I numeri degli uffici vanno presi dai siti ufficiali, che da qui non si aprono.
 
