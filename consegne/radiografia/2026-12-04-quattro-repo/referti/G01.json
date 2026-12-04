@@ -6,7 +6,7 @@
     "mycity": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
     "ad-mycity": "49afe8102b28085d86efe8652da90a31f42e0dfe"
   },
-  "aggiornato": "2026-12-04 12:47",
+  "aggiornato": "2026-12-04 12:48",
   "finita": false,
   "lotti": [
     {
@@ -922,7 +922,7 @@
       "repo": "ad-mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -936,7 +936,7 @@
       "repo": "mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -950,7 +950,7 @@
       "repo": "N8N",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -964,7 +964,7 @@
       "repo": "ad-mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -978,7 +978,7 @@
       "repo": "ad-mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -992,7 +992,7 @@
       "repo": "ad-mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     }
   ],
