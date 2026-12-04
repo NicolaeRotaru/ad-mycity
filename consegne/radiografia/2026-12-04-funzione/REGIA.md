@@ -71,3 +71,6 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
   - **Per il CF, due coppie da decidere.**
   - Prima coppia: S08-007 e S09-002 dicono la stessa cosa. L'autore della recensione nascosta non riceve il motivo né il modo di contestare. S08 la segna minore, S09 grave.
   - Seconda coppia: S08-009 e S09-003 sono vicine. La decisione sulla segnalazione e lo stato vero della recensione possono non coincidere.
+- 4/12 13:02: S09 archiviata. Costo misurato: 8,35 $.
+- 4/12 13:02: S12 finita, referto e ramo verdi per il programma. Tredici minori, nessun grave, nessuna falla. Due rafforzano voci già aperte. La prova completa del sito è verde. Costo letto finora: 11,48 $; la archivio quando chiude il turno.
+- Onda 2 finora: tre sessioni finite su sei, circa 30,28 $ contro 74,02 $ di preventivo per tutta l'onda.
