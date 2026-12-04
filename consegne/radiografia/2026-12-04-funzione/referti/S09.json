@@ -2,7 +2,7 @@
   "sessione": "S09",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
   "aggiornato": "2026-12-04 13:00",
-  "finita": false,
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -138,7 +138,7 @@
       "dimensione": "privacy-legale",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -157,8 +157,8 @@
       "prova_eseguita": true,
       "esito_prova": "ROSSO: «expected 'Abbiamo ricevuto una segnalazione e l…' to contain 'La foto ritrae il commesso con un insulto scritto sopra: molestia.'»; testo arrivato: «Abbiamo ricevuto una segnalazione e l'abbiamo controllata. La tua recensione ora non si vede più. Se pensi che sia un errore, scrivici.»",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata L01-D2, rossa (1 fallito); motivo_nascosta si scrive e non si legge mai, nessun canale per l'autore; grave regge (DSA art. 17)",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -168,9 +168,9 @@
       "trovato_da": "L01",
       "dimensione": "privacy-legale",
       "titolo": "Dopo «Rimetti visibile» o una decisione cambiata in «respinta», chi ha segnalato una recensione legge il contrario di quello che è online",
-      "severita": "grave",
+      "severita": "minore",
       "file": "app/admin/segnalazioni/page.tsx:97-109 · app/admin/segnalazioni/page.tsx:142-154 · app/admin/segnalazioni/page.tsx:171-245 · app/api/admin/segnalazioni/accogli/route.ts:112-114 · app/api/segnalazioni/route.ts:352-355 · app/api/segnalazioni/esito/comunica.ts:51-54",
-      "descrizione": "Due strade, stessa rottura. (1) «Rimetti visibile» (page.tsx:97-109 e 142-154) chiama accogli con azione 'rimetti'. La rotta (accogli/route.ts:112-114) rimette online la recensione senza leggere né cambiare lo stato della segnalazione e senza scrivere al segnalante: la segnalazione resta «accolta» e l'ultima email del segnalante dice «il contenuto è stato rimosso» (comunica.ts:52). Il bottone compare su ogni segnalazione di quella recensione, anche su una seconda ancora «ricevuta». (2) Se lo staff cambia una decisione da «accolta» a «respinta», per esempio dopo il riesame, decidi gestisce solo 'accolta' (page.tsx:176-245) e non rimette visibile la recensione; la PATCH non controlla niente per 'respinta' (route.ts:355: if (!s || s.stato !== 'accolta') return null). Parte quindi «respinta: il contenuto resta online» con la recensione ancora nascosta.",
+      "descrizione": "Due strade, stessa rottura. (1) «Rimetti visibile» (page.tsx:97-109 e 142-154) chiama accogli con azione 'rimetti'. La rotta (accogli/route.ts:112-114) rimette online la recensione senza leggere né cambiare lo stato della segnalazione e senza scrivere al segnalante: la segnalazione resta «accolta» e l'ultima email del segnalante dice «il contenuto è stato rimosso» (comunica.ts:52). Il bottone compare su ogni segnalazione di quella recensione, anche su una seconda ancora «ricevuta». (2) Se lo staff cambia una decisione da «accolta» a «respinta», per esempio dopo il riesame, decidi gestisce solo 'accolta' (page.tsx:176-245) e non rimette visibile la recensione; la PATCH non controlla niente per 'respinta' (route.ts:355: if (!s || s.stato !== 'accolta') return null). Parte quindi «respinta: il contenuto resta online» con la recensione ancora nascosta. Peso: il cercatore l'aveva scritto grave; un verificatore (qa nuovo) ha rilanciato la prova, rossa 2 su 2, ha visto che lo stato si raggiunge dalla pagina (menu «Respinta», page.tsx:342) e l'ha declassato a minore perché lo innesca solo lo staff al riesame, cosa rara.",
       "impatto": "Il 12/12 una cliente segnala una recensione che insulta il commesso: è accolta e lei riceve «il contenuto è stato rimosso». Il 15/12 l'autore protesta e l'admin preme «Rimetti visibile»: la recensione torna online, la segnalante non lo sa, e il registro delle segnalazioni (la base della trasparenza DSA) dice ancora «accolta». Se l'admin registra invece «respinta», la segnalante legge «resta online» mentre la recensione è nascosta, e l'autore non lo sa.",
       "fix": "Rendere «rimetti» una decisione vera: la rotta legge la segnalazione, accetta il rimetti solo con una motivazione, cambia lo stato e fa ripartire comunicaEsito. Nella pagina, passare da 'accolta' a 'respinta' su una recensione chiama prima 'rimetti', come 'accolta' chiama 'togli'. Nella PATCH, per 'respinta' fermarsi con 409 se il contenuto è ancora nascosto o tolto. «Rimetti visibile» con una conferma, e solo sulla segnalazione che l'ha nascosta.",
       "causa_radice": "Lo stato della segnalazione e la visibilità della recensione sono due interruttori separati, e nessuno li tiene allineati. Il controllo «prima di dire, verifica» (contenutoAncoraOnline) esiste solo per 'accolta'.",
@@ -257,12 +257,27 @@
   ],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 1,
+    "agenti": 4,
     "permesso_regista": null,
-    "usd": null,
+    "usd": 4.83,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "token_sessione": {
+      "turni": 26,
+      "input": 53,
+      "scritti_cache": 144374,
+      "letti_cache": 4316724,
+      "uscita": 27040,
+      "entrata_totale": 4461151
+    },
+    "token_subagenti": {
+      "agenti": 4,
+      "turni": 86,
+      "input": 172,
+      "scritti_cache": 355231,
+      "letti_cache": 9195315,
+      "uscita": 79438,
+      "entrata_totale": 9550718
+    },
+    "nota": "1 cercatore (qa) per l'unico lotto + 3 verificatori (1 security per la riservata, 2 qa). usd = usage.cost_usd di get_session alle 13:00: copre la sessione con i subagenti fino a quel momento, prima della chiusura del referto."
   }
 }
