@@ -147,7 +147,17 @@
       ]
     }
   },
-  "controllori": {},
+  "controllori": {
+    "C01": {
+      "id": "session_015BmpnXhEPgeFX5yWJ9VEYB",
+      "ramo": "claude/epic-cori-yoitk2-duecento-c01",
+      "partenza": "7afca19ea7929e655532cd65a5c74d7dbc5ad754",
+      "onda": 1,
+      "aperta": "2026-12-05 00:27",
+      "limite_usd": 20,
+      "integrazione": "claude/epic-cori-yoitk2@e4b318e1014bfbdcdeb67d0328778a958b96e152"
+    }
+  },
   "regista_prima": "session_015BmpnV8SN3vTPeUEWg55Dx",
   "regista_seconda": "session_015BmpnXirNQVgP6NUGb6EMw",
   "integrazione": {
