@@ -1,15 +1,132 @@
 {
   "sessione": "M03",
   "base": "5dcbed3ee1886678bc1dc20724dee81468251f43",
-  "aggiornato": "2026-12-04 13:23",
+  "aggiornato": "2026-12-04 13:40",
   "finita": false,
-  "lotti": [],
-  "copertura": { "file_letti_interi": [], "file_letti_in_parte": [], "file_eseguiti": [], "non_guardato": [] },
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L07",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L08",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L09",
+      "esito": "in_corso",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [],
+    "file_letti_in_parte": [],
+    "file_eseguiti": [
+      {
+        "file": "tutti i 349 programmi dei lotti",
+        "comando": "node orfani.mjs · raggiungibili.mjs · mancanti.mjs · lenti.mjs (nello scratchpad, sola lettura)",
+        "esito": "misure in numeri"
+      }
+    ],
+    "non_guardato": []
+  },
   "difetti": [],
   "semplificazioni": [],
   "scartati": [],
   "regressioni": [],
-  "numeri": [],
+  "numeri": [
+    {
+      "misura": "programmi nei lotti",
+      "valore": 349,
+      "righe": 96364,
+      "comando": "wc -l lotti/M03.txt; awk -F\\t {s+=$3} lotti/M03.txt"
+    },
+    {
+      "misura": "programmi che nessun file di codice nomina (solo test, solo storia o nessuno)",
+      "valore": 9,
+      "dettaglio": {
+        "chiamato": 340,
+        "solo-storia": 6,
+        "solo-test": 3
+      },
+      "comando": "node scratchpad/m03/orfani.mjs (grep del nome in tutti i file tracciati, esclusi node_modules)"
+    },
+    {
+      "misura": "programmi non raggiungibili da una radice viva (workflow, hook, githooks, Pannello, skill, agenti, CLAUDE/COMANDI/MANUALE-AD), seguendo i nomi .mjs citati",
+      "valore": 71,
+      "dettaglio": {
+        "solo_vps_spento": 1,
+        "solo_test": 14,
+        "nessuna_radice": 56,
+        "di_cui_scaffold_capacita": 45
+      },
+      "comando": "node scratchpad/m03/raggiungibili.mjs"
+    },
+    {
+      "misura": "import relativi verso file che non esistono",
+      "valore": 2,
+      "nota": "tutti e due falsi positivi: stanno dentro una stringa-stampo e un commento",
+      "comando": "node scratchpad/m03/mancanti.mjs"
+    },
+    {
+      "misura": "percorsi letti con join(RADICE, \"letterale\") che non esistono e che nessun programma scrive",
+      "valore": 0,
+      "nota": "28 percorsi mancanti, tutti scritti da qualche programma, ignorati da git o voluti (cartella alternativa sorvegliata apposta)",
+      "comando": "node scratchpad/m03/mancanti.mjs"
+    },
+    {
+      "misura": "catch vuoti (catch {} · catch(e){} · .catch(()=>{}))",
+      "valore": 116,
+      "file": 55,
+      "comando": "node scratchpad/m03/lenti.mjs"
+    },
+    {
+      "misura": "gruppi di funzioni di primo livello identiche (corpo normalizzato, oltre 120 caratteri) in più file",
+      "valore": 20,
+      "righe_evitabili": 825,
+      "comando": "node scratchpad/m03/lenti.mjs"
+    }
+  ],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 0,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
