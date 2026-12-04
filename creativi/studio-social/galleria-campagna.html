@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piacenza resta accesa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: la sera di una via del centro; calda, concreta, senza fronzoli.
+   IDEA: la via del portico, una vetrina per bottega: la pagina si legge come una via di sera.
+   PICTURE: il reel del lancio (7 gennaio) che si spegne e si riaccende, grande, in alto.
+   COLOUR and TYPE: notte bruna, luce di vetrina senape, terra di MyCity; Fraunces per i titoli, Inter per il testo.
+   LAYOUT: lancio e cosa fare in testa; poi i 30 giorni, un giorno per riga, i due marchi a scelta. */
+:root{color-scheme:dark;--bg:#1d1310;--bg2:#2a1c17;--ink:#fbf3e6;--muted:#cdb9a3;--luce:#f4bc53;--terra:#d4593a;--riga:#45302a;--sdg:#d2ff3a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,58px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:20px;font-weight:600}
+a{color:var(--luce)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.testa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center;background:radial-gradient(120% 80% at 80% 40%,#3a2418 0%,var(--bg) 70%)}
+.testa p{font-size:17px;max-width:60ch;color:var(--muted)}
+.testa p strong{color:var(--ink)}
+.cifre{display:flex;flex-wrap:wrap;gap:12px 28px;margin:22px 0}
+.cifre div{font:600 15px Inter}.cifre b{display:block;font:800 clamp(28px,4vw,40px) Fraunces;color:var(--luce)}
+.video{justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px #000a,0 0 0 1px #ffffff14;background:#000}
+.video video{width:100%;height:100%;object-fit:cover;display:block}
+.nota{font-size:14px;color:var(--muted);border-left:3px solid var(--luce);padding:6px 12px;margin-top:18px;max-width:62ch}
+.fare{background:var(--bg2)}
+.carte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:22px}
+.carta{background:#ffffff08;border:1px solid var(--riga);border-radius:16px;padding:18px}
+.carta .n{font:700 13px Inter;color:var(--luce)}
+.carta h3{margin:6px 0 8px}
+.carta p{margin:0;color:var(--muted);font-size:15px}
+.barra{position:sticky;top:0;z-index:5;background:#1d1310ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--riga)}
+.barra .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px max(5vw,16px)}
+button{font:600 15px Inter;color:var(--ink);background:#ffffff0d;border:1px solid var(--riga);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--luce);color:#1d1310;border-color:var(--luce)}
+button:focus-visible{outline:3px solid var(--luce);outline-offset:2px}
+.solo{margin-left:auto;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.solo input{width:20px;height:20px;accent-color:var(--luce)}
+.giorno{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:26px 0;border-bottom:1px solid var(--riga)}
+.data{font:800 34px/1 Fraunces;color:var(--luce)}.data small{display:block;font:600 13px Inter;color:var(--muted);margin-top:6px}
+.corpo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 24px}
+.tag{display:inline-block;font:700 12px Inter;padding:3px 10px;border-radius:999px;background:#ffffff12;color:var(--muted);margin-right:6px}
+.tag.voce{background:var(--terra);color:#fff}.tag.conf{background:#f4bc5326;color:var(--luce)}
+.gancio{font:600 22px/1.2 Fraunces;margin:8px 0 6px}
+.titolo{color:var(--muted);font-size:15px}
+.storie{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.storie li{font-size:14px;color:var(--muted)}.storie b{color:var(--ink);font-weight:600;margin-right:6px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--luce);font-size:14px;min-height:32px}
+details p{white-space:pre-line;font-size:14px;color:var(--muted);max-width:68ch}
+.media{display:flex;gap:12px;align-items:flex-start}
+.media video{width:170px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fit:cover}
+.prov{grid-column:1/-1}
+.prov img{width:100%;border-radius:10px;display:block;cursor:zoom-in;border:1px solid var(--riga)}
+.zoom{position:fixed;inset:0;background:#000e;z-index:9;display:none;align-items:center;justify-content:center;padding:16px}
+.zoom.on{display:flex}.zoom img{max-width:100%;max-height:100%}
+.zoom button{position:absolute;top:12px;right:12px}
+.fine{background:var(--bg2);color:var(--muted)}
+.fine li{margin-bottom:6px}
+.sdg .data{color:var(--sdg)}
+@media(max-width:760px){.testa{grid-template-columns:1fr}.video{width:min(100%,320px)}.giorno{grid-template-columns:1fr;gap:8px}.corpo{grid-template-columns:1fr}.media video{width:150px}.solo{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.video video{display:none}}
+</style>
+</head>
+<body>
+<header class="band testa"><div class="wrap" style="display:contents">
+  <div>
+    <h1>Piacenza resta accesa</h1>
+    <p style="font:600 20px Fraunces;color:var(--luce);margin:12px 0 0">Le luci di Natale si spengono. Le botteghe restano accese.</p>
+    <p>La campagna social di gennaio 2027. <strong>MyCity</strong> chiede ai piacentini il nome della bottega che tiene accesa la loro via: ogni settimana ne ringraziamo fino a tre con un video fatto per loro. <strong>SDG</strong> porta ai titolari «Il piano di gennaio»: quattro settimane, cinque minuti al giorno.</p>
+    <div class="cifre"><div><b>30</b>giorni, dal 2 al 31</div><div><b>240</b>pezzi, 120 a marchio</div><div><b>24</b>reel con la voce</div><div><b>0</b>premi: non è un concorso</div></div>
+    <p class="nota">Questa è una bozza da guardare, non i pezzi finali. Al posto delle foto ci sono disegni: le foto arrivano con la firma della spesa (card 293). Le voci invece ci sono già, lette gratis dal modello Kokoro.</p>
+  </div>
+  <div class="video"><video src="reel/mc-2027-01-07-feed.mp4" autoplay muted loop playsinline controls aria-label="Il reel del lancio, 7 gennaio"></video></div>
+</div></header>
+
+<section class="band fare"><div class="wrap">
+  <h2>Cosa tocca a te</h2>
+  <div class="carte">
+    <div class="carta"><div class="n">Card 292</div><h3>Il via alla campagna</h3><p>Guarda i giorni qui sotto e il documento della campagna. Rispondi «ok 292», oppure dimmi cosa cambiare.</p></div>
+    <div class="carta"><div class="n">Card 293</div><h3>La ricarica di vast.ai</h3><p>Al massimo 10 $ per 237 foto e 33 clip. Il credito stasera è 5,18 $. Le voci sono già fatte, gratis.</p></div>
+    <div class="carta"><div class="n">Card 294</div><h3>Il sì di Pane Quotidiano</h3><p>Il 9 gennaio accendiamo per prima la sua vetrina. Se non risponde entro il 7, esce la riserva senza nomi.</p></div>
+    <div class="carta"><div class="n">Card 295</div><h3>Il parere sui concorsi</h3><p>Chi partecipa non riceve niente. Un esperto conferma, entro il 5 gennaio, che non serve dichiarare un concorso.</p></div>
+  </div>
+</div></section>
+
+<nav class="barra" aria-label="Scegli il marchio"><div class="wrap">
+  <button id="b-mycity" aria-pressed="true">MyCity</button>
+  <button id="b-sdg" aria-pressed="false">SDG</button>
+  <label class="solo"><input type="checkbox" id="soloVoce"> solo i giorni coi reel con la voce</label>
+</div></nav>
+
+<main class="band" style="padding-top:8px"><div class="wrap" id="lista"><p id="carico">Carico i 30 giorni…</p></div></main>
+
+<footer class="band fine"><div class="wrap">
+  <h2 style="color:var(--ink)">Cosa non ho verificato</h2>
+  <ul>
+    <li>Le foto non sono fatte: servono la ricarica e la firma. Le voci ci sono, ma non le ho ascoltate: da qui non sento l'audio.</li>
+    <li>La data delle luci (6 gennaio, dal programma «Natale a Piacenza» su visitpiacenza.it) e quella dei saldi (5 gennaio, una fonte sola) sono da confermare.</li>
+    <li>I post della via del 13, 20 e 27 gennaio, il finale del 28 e l'album del 30 mostrano un numero di prova: si rimontano col numero vero di botteghe che hanno detto sì.</li>
+    <li>La regola sui concorsi è una mia lettura, non un parere legale.</li>
+  </ul>
+  <p>Il documento completo: <code>consegne/social/campagne/2027-01-piacenza-accesa/CAMPAGNA.md</code>. Esempio di riserva: il reel del fornaio per il 9 gennaio, se Pane Quotidiano non dice sì.</p>
+  <div class="media"><video src="reel/riserva-mc-2027-01-09.mp4" controls playsinline preload="none" aria-label="Il reel di riserva del 9 gennaio"></video></div>
+</div></footer>
+
+<div class="zoom" id="zoom" role="dialog" aria-label="Provino ingrandito"><button id="chiudi">Chiudi</button><img id="zoomImg" alt=""></div>
+
+<script>
+{
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const FORMATO = { reel: 'reel', carosello: 'carosello', post: 'post' };
+  const ADESIVO = { sondaggio: 'sondaggio', domanda: 'domanda', quiz: 'quiz', link: 'link', 'conto-alla-rovescia': 'conto alla rovescia' };
+  let giorni = [], marchio = 'mycity', soloVoce = false;
+  try { const h = location.hash.replace('#', ''); if (h === 'sdg' || h === 'mycity') marchio = h; } catch (e) {}
+  const lista = document.getElementById('lista');
+  function riga(g) {
+    const x = g[marchio] || {};
+    if (soloVoce && !x.voce) return '';
+    const storie = (x.storie || []).map((s) => `<li><b>${esc(s.ora)}</b>${esc(s.testo)}${s.adesivo && ADESIVO[s.adesivo] ? ` <span class="tag">${esc(ADESIVO[s.adesivo])}${s.adesivo_testo ? ': ' + esc(s.adesivo_testo) : ''}</span>` : ''}</li>`).join('');
+    const tags = `<span class="tag">${esc(x.ora)} · ${esc(FORMATO[x.formato] || x.formato)}</span>${x.voce ? '<span class="tag voce">con la voce</span>' : ''}${x.conferme ? `<span class="tag conf">${x.conferme} da confermare</span>` : ''}`;
+    return `<article class="giorno${marchio === 'sdg' ? ' sdg' : ''}">
+      <div class="data">${esc(g.etichetta)}<small>gennaio 2027</small></div>
+      <div class="corpo">
+        <div>${tags}<div class="gancio">${esc(x.gancio)}</div><div class="titolo">${esc(x.titolo)}</div>
+          <ul class="storie">${storie}</ul>
+          <details><summary>La didascalia</summary><p>${esc(x.didascalia)}</p></details></div>
+        <div class="media">${x.video ? `<video src="${esc(x.video)}" controls playsinline preload="none" aria-label="Reel del ${esc(g.etichetta)}"></video>` : ''}</div>
+        ${x.provino ? `<div class="prov"><img loading="lazy" src="${esc(x.provino)}" alt="Provino del ${esc(g.etichetta)}: il pezzo del feed e le tre storie"></div>` : ''}
+      </div></article>`;
+  }
+  function disegna() {
+    document.getElementById('b-mycity').setAttribute('aria-pressed', marchio === 'mycity');
+    document.getElementById('b-sdg').setAttribute('aria-pressed', marchio === 'sdg');
+    const html = giorni.map(riga).join('');
+    lista.innerHTML = html || '<p>Nessun giorno con questo filtro.</p>';
+  }
+  document.getElementById('b-mycity').addEventListener('click', () => { marchio = 'mycity'; try { location.hash = 'mycity'; } catch (e) {} disegna(); });
+  document.getElementById('b-sdg').addEventListener('click', () => { marchio = 'sdg'; try { location.hash = 'sdg'; } catch (e) {} disegna(); });
+  document.getElementById('soloVoce').addEventListener('change', (e) => { soloVoce = e.target.checked; disegna(); });
+  const zoom = document.getElementById('zoom'), zi = document.getElementById('zoomImg');
+  lista.addEventListener('click', (e) => { const im = e.target.closest('.prov img'); if (!im) return; zi.src = im.src; zi.alt = im.alt; zoom.classList.add('on'); });
+  const chiudi = () => zoom.classList.remove('on');
+  document.getElementById('chiudi').addEventListener('click', chiudi);
+  zoom.addEventListener('click', (e) => { if (e.target === zoom) chiudi(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') chiudi(); });
+  window.addEventListener('hashchange', () => { const h = location.hash.replace('#', ''); if (h === 'sdg' || h === 'mycity') { marchio = h; disegna(); } });
+  fetch('giorni.json').then((r) => r.json()).then((d) => { giorni = d; disegna(); }).catch(() => { lista.innerHTML = '<p>Non riesco a caricare i giorni.</p>'; });
+}
+</script>
+</body>
+</html>

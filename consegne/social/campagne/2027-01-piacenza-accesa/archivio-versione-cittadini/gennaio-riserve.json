@@ -1,0 +1,137 @@
+[
+ {
+  "id": "mc-2027-01-09-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-09",
+  "ora": "11:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "formato_virale": "Benvenuto in bottega: la prima vetrina accesa, con le pagine vere del sito",
+  "perche_virale": "È la prova che la promessa del 7 gennaio è vera: una vetrina si accende davvero. Se il titolare lo ripubblica, lo vedono i suoi clienti.",
+  "loop": "Si chiude sulla stessa vetrina accesa della prima scena: la via ha una luce, la prossima la decide chi guarda.",
+  "commento": "Scrivi la prossima bottega da accendere.",
+  "pilastro": "Dietro la saracinesca",
+  "obiettivo": "visite al sito",
+  "titolo": "ACCESA n. 1: la prima la accendiamo noi, Pane Quotidiano",
+  "gancio": "La prima vetrina la accendiamo noi.",
+  "scene": [
+   {
+    "durata": 3,
+    "voce": "La prima vetrina di gennaio la accendiamo noi.",
+    "testo": "La prima vetrina la accendiamo noi.",
+    "sotto": null,
+    "foto": null,
+    "stile": "gancio",
+    "via": {
+     "accese": 1
+    }
+   },
+   {
+    "durata": 3.5,
+    "voce": "Pane Quotidiano. La prima bottega entrata su MyCity.",
+    "testo": "Pane Quotidiano.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 2.5,
+    "voce": "Biologico dal millenovecentosettantasei.",
+    "testo": "Biologico dal 1976.",
+    "sotto": null,
+    "foto": "mc0109v-a",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Sul sito trovi il kefir di capra, l'hummus, il pesto.",
+    "testo": "Sul sito: kefir di capra, hummus, pesto.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Perché ci ha creduto per prima, quando la via era ancora buia.",
+    "testo": "Perché la accendiamo?",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase",
+    "via": {
+     "accese": 1,
+     "da": 1
+    }
+   },
+   {
+    "durata": 4,
+    "voce": "Ordini su MyCity. Ritiro gratis in bottega, o consegna da tre euro.",
+    "testo": "Ritiro gratis, o consegna da 3 €.",
+    "sotto": null,
+    "foto": "mc0109v-b",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "La prossima la scegli tu. Scrivi il nome della tua bottega.",
+    "testo": "La prossima la scegli tu.",
+    "sotto": "Fai il tuo turno.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc0109v-a",
+    "formato": "9:16",
+    "prompt": "Rustic wooden shelves with glass jars of honey and organic preserves in warm morning light, linen cloth, a loaf of bread, 50mm f/2, atmosphere only, not a real shop, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc0109v-b",
+    "formato": "9:16",
+    "prompt": "A paper shopping bag with a fresh loaf of bread placed on a doorstep of an old Emilian building in soft winter morning light, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mc0109v-a",
+    "prompt": "Slow push-in on wooden shelves with honey jars in warm morning light, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc0109v-b",
+    "prompt": "A paper bag with bread on a doorstep, soft light changing slowly, static camera, 5 seconds, photorealistic, no text, no faces"
+   }
+  ],
+  "musica": {
+   "umore": "caldo",
+   "bpm": 88
+  },
+  "didascalia": "La prima vetrina di gennaio la accendiamo noi: Pane Quotidiano, la prima bottega entrata su MyCity.\n\nBiologico dal 1976. Sul sito trovi kefir di capra, hummus e pesto: ritiro in bottega gratis, oppure consegna a casa da 3 €, nella fascia oraria che scegli tu.\n\nLa prossima la scegli tu: scrivi nei commenti la bottega che tiene accesa la tua via.",
+  "testo_tiktok": "La prima bottega accesa di Piacenza: Pane Quotidiano, biologico dal 1976. La prossima la scegli tu. #piacenza #spesaadomiciliopiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Scrivi la prossima bottega da accendere.",
+  "link": "https://www.mycity-marketplace.com/store/c0b240c0-2a86-4218-9d0f-5154f08ff929/?utm_source=instagram&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-09-feed",
+  "primo_commento": "La bottega su MyCity: https://www.mycity-marketplace.com/store/c0b240c0-2a86-4218-9d0f-5154f08ff929/?utm_source=facebook&utm_medium=social&utm_campaign=mycity-2027-01&utm_content=mc-2027-01-09-feed",
+  "etichetta_ai": true,
+  "da_confermare": [
+   "In riserva dal 3/12/2026: la campagna parte il 7 dicembre e Pane Quotidiano si accende il 10 dicembre, quindi «la prima vetrina di gennaio» non è più vera. Si usa solo se la fase di dicembre salta",
+   "il sì del titolare di Pane Quotidiano a nome, pagina del sito e post insieme (stessa richiesta della card del messaggio a Pane Quotidiano)",
+   "«biologico dal 1976»: il dato viene dal calendario di dicembre, da confermare col titolare",
+   "se il titolare non dice sì entro il 7/1, esce la riserva «Mestieri accesi: il fornaio» (gennaio-riserve.json)",
+   "meglio 4-6 foto vere della bottega scattate da Nicola: sostituiscono le foto AI senza toccare i testi",
+   "consegna «da 3 €»: 3 € per una bottega con almeno 10 € di spesa; più botteghe o spese più piccole costano 1 € in più ciascuna (registro dei fatti, consegna.promessa)",
+   "voce narrante creata con l'AI: etichetta AI accesa",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ }
+]

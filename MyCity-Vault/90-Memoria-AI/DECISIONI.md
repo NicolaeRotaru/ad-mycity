@@ -2347,12 +2347,71 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Dopo:** 6 voci gravi chiuse nel registro, con le prove rifatte sul main unito: 45 su 45.
 - **Colore:** 🔴, l'unione del sito va in produzione. La firma è la frase di Nicola qui sopra.
 
+## 2026-12-03 23:20 — La campagna social di gennaio 2027: «Piacenza resta accesa» e «Il piano di gennaio» (🟡 fatto, uscita 🔴 da firmare)
+- **Chi e quando:** Nicola, chat dell'AD, 3/12 sera: «guarda cosa sta facendo "Settimane 3 e 4 dei social su vast.ai" adesso concentrati e dai il massimo di te nel creare la migliore campagna sui social che riesci a fare».
+- **Cosa ho deciso:** non toccare il lavoro della sessione delle settimane 3 e 4 (17-30/12), e fare la campagna del mese scoperto, gennaio 2027, in file nuovi. Due idee: per MyCity le botteghe nominate dai clienti, per SDG un piano di quattro settimane per i titolari.
+- **Perché:** con un solo negozio e profili da zero, una campagna che chiede un nome non chiede assortimento, porta botteghe nuove a Nicola già segnalate dai loro clienti, e fa girare i post sui profili delle botteghe con i post in collaborazione. Passa le cinque domande di CONTESTO_BUSINESS (tabella nel documento).
+- **Cosa ho cambiato nel motore:** un disegno nuovo, la via accesa (`SCENE.viaAccesa`), che si usa solo se una scena ha il campo `via`; i calendari di dicembre non cambiano. Due programmi nuovi: `controlla-calendario.mjs` (il contratto del brief, verifica meccanica) e `unisci-calendario.mjs`.
+- **Onestà:** il numero di vetrine accese è sempre il numero vero di sì; nessun premio a chi partecipa; Pane Quotidiano solo col suo sì, con una riserva senza nomi.
+- **Cosa non è firmato:** l'uscita (#292), la spesa su vast.ai (#293), il messaggio a Pane Quotidiano (#294), il parere sui concorsi (#295).
+- **Colore:** 🟡 il lavoro (file e motore su un ramo, con la PR); 🔴 tutto quello che esce o spende, in attesa delle firme.
+
+## 2026-12-04 00:09 — La campagna di MyCity parte il 7 dicembre, con 100 € di pubblicità (🔴 deciso da Nicola, 🟡 lavoro fatto)
+- **Cosa:** «Piacenza resta accesa» parte lunedì 7 dicembre 2026 invece del 7 gennaio. Dicembre diventa la prima fase (luci di Natale accese, si chiedono i nomi delle botteghe), gennaio la seconda (luci spente, le vetrine restano). SDG resta a gennaio.
+- **Soldi:** 100 € di pubblicità, tutti in sponsorizzazioni Meta, solo per chi vive a Piacenza o entro 10 km. Il piano è in `consegne/social/campagne/2027-01-piacenza-accesa/PIANO-PUBBLICITA.md`, card #296. Ogni spesa parte con la firma di Nicola. La ricarica di vast.ai (#293) è a parte.
+- **Perché così:** il calendario di dicembre dell'altra sessione non si tocca. La campagna ci aggiunge un calendario suo (`consegne/social/mycity/calendario-campagna-dicembre-2026.json`), e sostituisce solo i pezzi del 7 e dell'8 dicembre, che restano archiviati. Pane Quotidiano si accende il 10/12, quindi il suo reel del 9/1 va in riserva ed esce il fornaio senza nomi.
+- **I video:** Nicola, 2026-12-04 00:09: li rifà una sessione nuova col metodo che l'altra sessione sta rivedendo. Il comando unico è `rimonta-tutto.sh`, accanto al documento della campagna.
+- **Colore:** 🟡 i file e il motore, su un ramo con la PR; 🔴 l'uscita, le spese e i messaggi a persone vere, in attesa delle card #285, #292-#296.
+
+## 2026-12-04 00:26 — La campagna di MyCity parla solo ai titolari: deve convincere i negozi a entrare (🔴 deciso da Nicola, 🟡 lavoro fatto)
+- **Cosa:** Nicola, 2026-12-04 00:10: «le campagne devono essere studiate per convincere i negozi ad aderire». Alla domanda dell'AD ha scelto «Solo ai titolari» per MyCity; per SDG: «adesso ci occupiamo solo di mycity, SDG lo farò in una nuova sessione».
+- **Fatto:** la versione per i cittadini è archiviata (`consegne/social/campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/`, copie identiche, niente cancellato). La fase di dicembre è riscritta per i titolari (`pezzi-dicembre-mycity.py`, 31 voci, controllo verde, voce del lancio rifatta con Kokoro). Documento, piano della pubblicità (ai titolari, obiettivo messaggi) e card #292-#296 riscritti; #295 superata. Gennaio affidato al senior content-social.
+- **Perché così:** il titolare (CONTESTO_BUSINESS §2.1) compra solo più incassi con meno fatica e si fida dei fatti e dei colleghi. Ogni pezzo risponde a una paura con un fatto del registro (gratis, 10% su quello che passa da MyCity, pagina e consegne fatte da noi, clienti suoi). La via disegnata conta i negozi entrati: è il passaparola dei colleghi reso visibile.
+- **Da verificare prima del 7/12:** che il sito permetta davvero lo scarico dei contatti e che l'app degli ordini sia pronta: i pezzi lo dicono (note `F_CLIENTI`, `F_APP`).
+- **Colore:** 🟡 file e generatori su un ramo con la PR; 🔴 l'uscita, la pubblicità, la spesa su vast.ai e i messaggi a Pane Quotidiano.
+
+
+## 2026-12-04 01:00 — Campagna per i negozianti: corretti i 7 errori gravi del collaudo indipendente 🟡
+- **Cosa:** il collaudo indipendente della campagna «Piacenza resta accesa» (consegne/social/collaudo-campagna-titolari.md, 2026-12-04 00:37) ha trovato 7 gravi e 18 minori. Corretti tutti nei due generatori, con le voci rifatte.
+- **Le scelte che ho preso io, tutte reversibili:**
+  - Tolte dai pezzi l'app che «suona» e lo scarico dei contatti. Sul codice del sito al 3/12 22:22 l'app installabile è spenta (APP_INSTALLABILE_ACCESA = false), e la pagina clienti non ha email, telefono né scarico. Ora i pezzi dicono che l'ordine arriva per email, con un avviso sul telefono per chi lo attiva. Se Nicola li fa costruire, si rimettono.
+  - Il paragone col 15-30% delle piattaforme di consegna è pubblicità comparativa: tolto con l'interruttore CONFRONTO = False. Torna con l'ok di Nicola (card #292).
+  - La via di MyCity del mercoledì esce solo se le vetrine sono cresciute: la stessa vetrina per sei settimane dice «non entra nessuno». Il finale del 28/1 cambia col numero vero, e si sponsorizza solo con più di una vetrina.
+  - Le 26 storie di dicembre prendono il posto della terza storia del calendario base, invece di aggiungersi: il ritmo resta quello deciso (social.ritmo).
+  - Tutti i testi dicono cosa il cliente «può» fare, perché gli ordini consegnati sono 0.
+- **Perché:** una campagna che promette al titolare una cosa che il sito non fa rompe la fiducia al primo ordine, e la fiducia è l'unica cosa che il titolare compra.
+- **Colore:** 🟡 file su un ramo con la PR; 🔴 restano l'uscita, la pubblicità, la spesa su vast.ai e i messaggi a Pane Quotidiano.
 ## 2026-12-03 22:50 — Chiusa la ricerca completa del 2/12: il registro è scritto (🟡, eseguito dalla regia sesta)
 - **Cosa:** la riga delle misure, poi il registro. Entrano 61 difetti nuovi: 53 gravi, 8 minori, nessun bloccante. Tre voci riaperte e tre note su voci chiuse nel frattempo. Le due voci firmate da Nicola alle 20:42 sono ora R343 e R344.
 - **Numeri:** voci aperte da 310 a 374; gravi aperti da 32 a 86. Costo 799,41 $ contro un preventivo atteso di 599,7 $.
 - **Da sapere:** la NicolaeRotaru/ad-mycity#1197 è stata unita alle 22:43 dall'account di Nicola, con dentro il cambio del programma, prima del verdetto del terzo collaudo. La chiusura continua sullo stesso ramo, e l'AD apre la richiesta nuova.
 - **Colore:** 🟡 memoria e registro, firmati da Nicola con la strada B e le risposte delle 20:42.
 
+## 2026-12-04 01:18 — Campagna per i negozianti: corretti gli 11 errori del ricontrollo 🟡
+- **Cosa:** il ricontrollo del collaudo (2026-12-04 01:10) ha trovato 1 errore grave e 10 minori nati dalle correzioni. Corretti tutti nei due generatori; rifatte le voci dei reel del 15 e del 19 gennaio.
+- **Il grave:** il nome di Pane Quotidiano era scritto a mano in 14 testi. Ora viene sempre dalla lista delle vetrine accese, e un controllo ferma i generatori se nei testi compare un negozio che non ha detto sì. Provato con un nome finto: si ferma.
+- **Le scelte che ho preso io, reversibili:**
+  - «Un avviso sul telefono se lo attivi» è tolto: su iPhone non è provato. I pezzi dicono che l'email si legge anche dal telefono. Torna se Nicola lo prova su un iPhone vero (card #292).
+  - I pezzi dicono che l'ordine va accettato dal sito, non solo preparato: il sito annulla l'ordine che nessuno accetta.
+  - Tolti i «clienti nuovi» dentro il 10%: è una promessa di risultato, con 0 ordini consegnati.
+  - Il post della via del 23 dicembre prende il posto del reel delle 18:30, che è il pezzo vero di quel giorno nel calendario base.
+- **Perché:** un nome sbagliato pubblicato è un torto a un negozio vero, e un passaggio di lavoro taciuto diventa una lamentela al primo ordine.
+
+## 2026-12-04 01:28 — Campagna per i negozianti: il piano B se Pane Quotidiano dice no copre anche i video 🟡
+- **Cosa:** il secondo ricontrollo (2026-12-04 01:24) ha trovato che il piano B cambiava i testi ma non i video già montati, e che il numero delle vetrine stava in due programmi.
+- **Scelta:** il numero e i nomi delle vetrine stanno in un file solo, vetrine.json, letto da tutti e due i generatori. Finché Pane Quotidiano non risponde, i 7 pezzi che disegnano la via col suo nome si montano ma restano da parte, fuori dal pacchetto. Dopo la risposta si rimontano solo quelli, e le voci dei reel cambiati si rifanno intere con lo stesso strumento del resto.
+- **Perché:** il 10 dicembre una storia col nome di un negozio che ha detto no sarebbe un torto a un negozio vero. Provato con un montatore finto: i 7 pezzi vanno da parte, e senza conferma il rimontaggio rifiuta di partire.
+
+## 2026-12-04 01:44 — Campagna per i negozianti: il rimontaggio dei pezzi della via si ferma se qualcosa non torna 🟡
+- **Cosa:** il terzo ricontrollo (2026-12-04 01:40) ha trovato che, con 0 vetrine, il rimontaggio saltava in silenzio il reel del 28 gennaio. Più quattro minori.
+- **Correzioni:** i pezzi che cambiano con le vetrine sono segnati anche a mano nei generatori; il rimontaggio li sceglie da quel segno, si ferma se i calendari non dicono le vetrine del file, e si ferma se un pezzo non si monta. Provato con un montatore finto in cinque casi.
+- **Proposta per Nicola (card #294):** se Pane Quotidiano non risponde entro mercoledì 9 dicembre alle 20:00, il silenzio vale come no, e la storia del 10 dicembre esce senza il suo nome. Decide lui.
+
+## 2026-12-04 02:07 — Campagna per i negozianti: collaudo chiuso con «corretto», e il rimontaggio non lascia nel pacchetto i pezzi col nome 🟡
+- **Cosa:** il quarto ricontrollo (01:53) e il quinto (02:04) hanno chiuso con esito «corretto». Il quinto ha trovato due minori nati dalle correzioni: se un pezzo qualsiasi falliva, i 7 pezzi col nome di Pane Quotidiano restavano nel pacchetto; una scena muta avrebbe bloccato il rimontaggio per sempre. Corretti tutti e due, e un difetto trovato rifacendo le prove: due giri nello stesso secondo infilavano la copia vecchia dentro l'altra.
+- **Prove:** otto casi sul mio banco e quattro sul banco del revisore, col suo montatore finto. I pezzi col nome restano fuori dal pacchetto in ogni caso.
+- **Perché 🟡:** cambia lo strumento che rimonta i video della campagna. Non pubblica e non spende niente.
+- **Resta aperto:** con 7 vetrine o più, lo strumento comune che controlla i calendari dà un errore sulle scene della via. Non l'ho toccato: lo usa anche l'altra sessione.
 ## 2026-12-04 01:10 — Volantini e borsone della spesa: file pronti, la stampa resta a Nicola (🟢 file, 🔴 stampa in coda)
 - **Cosa:** su richiesta di Nicola del 3/12 la squadra ha fatto tre volantini (banco, bacheca, passanti) e la grafica del borsone. Lavoro di @marketing (testi), @designer (file), @direttore-creativo e @qa-designer (i due controlli). File in `creativi/stampa-2026-12/`, carte in `consegne/marketing/2026-12-03-volantini-borsone/`.
 - **Scelte dell'AD:** ① il claim di Nicola «La tua città in un click» va su tutti e quattro i pezzi, per coerenza (la tagline di `brand.mjs` resta finché Nicola non decide). ② Si stampa la serie «oggi», senza consegna né contanti, perché il sito non prende ancora ordini. ③ «da 3 €» al posto di «3 €», perché la consegna sale di 1 € per ogni negozio in più (`consegna.promessa`). ④ Un QR diverso per ogni pezzo, sempre verso la home, per sapere quale porta visite.

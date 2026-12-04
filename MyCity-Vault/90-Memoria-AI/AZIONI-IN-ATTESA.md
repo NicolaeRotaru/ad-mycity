@@ -31,6 +31,105 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #296 — Approva i 100 € di pubblicità per i negozianti · ⏳ accodata 2026-12-04 00:10, riscritta 2026-12-04 01:02 · @ads-performance
+
+**In parole semplici.** Hai deciso 100 € di pubblicità per «Piacenza resta accesa», tutti in sponsorizzazioni. La campagna parla solo ai titolari, quindi la pubblicità va solo a chi ha un'attività a Piacenza o entro 10 km.
+Esempio: il reel del lancio, lunedì 7 dicembre, va in pubblicità per sette giorni a 3 € al giorno, cioè 21 €. Chi lo guarda trova un pulsante per scriverci ENTRO in privato.
+
+**Cosa cambia per te.** Il lancio arriva a negozianti che non ci conoscono ancora. Contiamo i messaggi ENTRO e i negozi entrati, non i mi piace.
+
+**Cosa devi fare tu.** Leggere il piano e scrivere «ok 296». Prima del 7 dicembre servono i profili aperti (card #285), un account Meta Business e un tuo metodo di pagamento. Ogni sponsorizzazione la fai partire tu da Gestione inserzioni: io ti dico quando e con quali impostazioni.
+
+**Cosa non ho verificato.** Il numero di titolari raggiunti e il prezzo di ogni messaggio: Meta li mostra solo con l'inserzione pronta. E i nomi dei gruppi di titolari su Meta, che cambiano spesso.
+
+Cosa cambia: 100 € in tutto, al massimo 3 € al giorno, solo ai titolari di Piacenza. Una sponsorizzazione si ferma se un messaggio costa più del doppio che nel lancio. Il finale del 28 gennaio si sponsorizza solo se le vetrine accese sono più di una: se no, i suoi 4 € tornano nella riserva.
+Se va bene: lunedì 7 dicembre alle 20:30, appena esce il lancio, ti mando le impostazioni della prima sponsorizzazione.
+
+Dettagli: il piano è `consegne/social/campagne/2027-01-piacenza-accesa/PIANO-PUBBLICITA.md`. Il budget è nel registro dei fatti, `social.ritmo`.
+
+---
+
+### 🔴 #295 — Fai controllare a un esperto il rischio di concorso a premi · ⏳ accodata 2026-12-03 23:20, superata 2026-12-04 00:24 · @legale-privacy
+
+**Stato:** 🗄️ SUPERATA 2026-12-04 00:24. Era per il via del 7 dicembre. La campagna ora parla solo ai titolari (Nicola, 2026-12-04 00:10): niente più nomine dei cittadini e niente video regalati alle botteghe scelte, quindi il dubbio sul concorso a premi non c'è più. La card resta qui come storia.
+
+**In parole semplici.** Nella campagna di MyCity le persone scrivono il nome di una bottega, e noi ne scegliamo fino a tre a settimana per dedicare loro un video. Chi scrive non riceve niente e non compra niente. Per questo, secondo me, non è un concorso a premi.
+C'è però un dubbio. La legge sui concorsi (DPR 430/2001) vale anche per i premi dati ai negozianti. Un video regalato a una bottega scelta perché la nominano in tanti potrebbe essere letto così.
+
+**Cosa cambia per te.** Se un esperto conferma, la campagna parte com'è lunedì 7 dicembre. Se ha dubbi, la soluzione è semplice. Chiamiamo il video «un racconto che dedichiamo alla bottega», non «un regalo». E scegliamo le botteghe con un criterio nostro, non contando i voti. Cambiano poche righe.
+
+**Cosa devi fare tu.** Far leggere il carosello delle regole dell'8 dicembre e il documento della campagna a un consulente, o al commercialista, entro sabato 5 dicembre. Poi dirmi la risposta.
+
+**Cosa non ho verificato.** Questo non è un parere legale: è la mia lettura delle regole.
+
+Cosa cambia: la campagna parte senza il rischio di essere scambiata per un concorso a premi non dichiarato.
+Se va bene: segno il parere in memoria e lascio i testi come sono, oppure li cambio come dice l'esperto.
+
+Dettagli: le regole sono nel pezzo `mc-2026-12-08-campagna`. Le stesse sono in `mc-2027-01-08-feed`. Il resto è nella sezione «Privacy e regole» di `CAMPAGNA.md`.
+
+---
+
+### 🔴 #294 — Chiedi a Pane Quotidiano il sì per la prima vetrina accesa · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:43 · @content-social
+
+**In parole semplici.** Nella campagna c'è una via disegnata: ogni vetrina accesa è un negozio entrato su MyCity. Giovedì 10 dicembre esce il benvenuto a Pane Quotidiano (card #287). La stessa sera la sua vetrina può diventare la prima accesa, col nome sulla tenda. Serve il suo sì, e conviene chiederlo nello stesso messaggio della #287.
+
+**Cosa cambia per te.** Per un negoziante vedere un collega già dentro conta più di qualunque frase. La prima vetrina accesa è la prova che MyCity c'è davvero.
+
+**Cosa devi fare tu.** Mandargli il messaggio già scritto entro mercoledì 9 dicembre. Lo trovi nel documento della campagna, sezione «I messaggi pronti». Poi dimmi cosa ha risposto.
+Se non risponde entro mercoledì 9 alle 20:00, propongo che il silenzio valga come no: la storia del 10 dicembre esce senza il suo nome, rifaccio le voci dei reel del 7 e del 28 gennaio, e se poi dice sì rimonto tutto. Se preferisci un'altra regola, dimmelo.
+
+**Cosa non ho verificato.** Che Pane Quotidiano voglia anche ripubblicare la storia: il messaggio glielo chiede, ma è facoltativo.
+
+Cosa cambia: la prima vetrina accesa nella via di MyCity è un negozio vero, già dal 10 dicembre.
+Se va bene: segno il sì con data e ora, e si montano i sette pezzi col suo nome, che fino ad allora restano da parte. Se dice no, cambio il file delle vetrine e i testi della via cambiano da soli: la via resta buia e lo dice, finché un altro negozio non entra. Rifaccio intere le voci dei reel del 7 e del 28 gennaio, con lo stesso strumento del resto. Se entra un altro negozio e dice sì, il suo nome va in tutti i testi della via al posto di Pane Quotidiano.
+
+Dettagli: il numero e i nomi stanno in `consegne/social/campagne/2027-01-piacenza-accesa/vetrine.json` (`confermato: false` finché non risponde); poi `bash rimonta-tutto.sh --solo-via`. Con `N = 0` cambiano `mc-2026-12-10-storia-4`, `mc-2027-01-06-feed` (scena 3), `mc-2027-01-07-feed` (voce della scena 3), `mc-2027-01-28-feed` e `mc-2027-01-28-storia-2`; i post della via (`dicembre-via-se-cresce.json`, `gennaio-riserve.json`) non escono.
+
+---
+
+### 🔴 #293 — Ricarica vast.ai di 10 $ per le foto e le clip della campagna · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:02 · @ad
+
+**In parole semplici.** Per la campagna servono foto realistiche e clip video da 5 secondi: 102 foto e 41 clip in tutto. Dicembre ne chiede 9 di foto e 5 di clip, gennaio 93 di foto e 36 di clip. Si fanno su vast.ai, come le settimane 3 e 4 di dicembre.
+La stima resta al massimo 10 $: le settimane 3 e 4 sono costate circa 4,69 $ per 112 pezzi. Il credito su vast.ai era 5,18 $ il 3 dicembre alle 23:20.
+Questa spesa è a parte dai 100 € di pubblicità, che hai detto sono solo per le sponsorizzazioni.
+
+**Cosa cambia per te.** Con la ricarica la campagna esce con le foto realistiche, come chiede lo standard Premium. Per il lancio del 7 dicembre le foto servono entro domenica 6.
+
+**Cosa devi fare tu.** Ricaricare vast.ai di 10 $ e scrivere «ok 293». Le foto e le clip le fa la sessione nuova che rifà i video col metodo nuovo.
+
+**Cosa non ho verificato.** Il costo vero delle clip: la stima di 3-4 minuti a clip non è ancora provata.
+
+Cosa cambia: le foto realistiche e le clip della campagna, per al massimo 10 $.
+Se va bene: la sessione nuova parte dalle foto del 7 e dell'8 dicembre, poi fa gennaio.
+
+Dettagli: le foto sono nei campi `foto_ai` dei calendari, le clip in `video_ai`.
+
+---
+
+### 🔴 #292 — Dimmi se la campagna per i negozianti parte il 7 dicembre · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:17 · @ad
+
+**In parole semplici.** «Piacenza resta accesa» ora parla solo ai titolari, come hai deciso alle 00:10: deve convincere i negozi a entrare su MyCity. Parte lunedì 7 dicembre e va fino al 31 gennaio.
+La frase è: le luci di Natale si spengono il 6 gennaio, la tua vetrina può restare accesa. Ogni pezzo risponde a una paura del negoziante con un fatto: quanto costa, chi fa il lavoro, chi consegna, di chi sono i clienti. L'invito è sempre lo stesso: scrivere ENTRO in privato.
+Esempio: lunedì 7 dicembre alle 20:30, a negozio chiuso, esce il reel del lancio. Si apre con «Il 6 gennaio queste luci si spengono», per chi ha un negozio a Piacenza. Dice che i clienti possono ordinare anche a negozio chiuso, che entrare non costa niente e che pagina e consegne le facciamo noi.
+La versione per i cittadini è archiviata. SDG resta com'è: lo rifai tu in una sessione nuova.
+
+**Cosa cambia per te.** Ogni messaggio ENTRO è un titolare che vuole sapere di più. Il tuo lavoro è rispondere coi messaggi pronti e passare in negozio da chi dice sì. A dicembre molti diranno «a gennaio»: la campagna lo prevede.
+Il ritmo resta quello che hai deciso. La campagna prende il posto dei pezzi del 7 e dell'8 dicembre, e di una delle tre storie di ogni sera. La via di MyCity esce solo quando si accende una vetrina nuova.
+
+**Cosa devi fare tu.** Leggere il documento della campagna e scrivere «ok 292» entro domenica 6 dicembre, oppure dirmi cosa cambiare. Poi, quando vuoi, tre decisioni.
+- L'app da installare e lo scarico dei contatti dei clienti: oggi sul sito non ci sono, e i pezzi non li dicono più. Se li fai costruire, li rimetto.
+- L'avviso sul telefono a ogni ordine: su Android funziona, su iPhone non è provato. Oggi i pezzi dicono solo che l'email si legge anche dal telefono. Se lo provi su un iPhone vero e arriva, lo rimetto.
+- Il paragone con le piattaforme di consegna, che chiedono dal 15 al 30%: è pubblicità che confronta, e l'ho tolto. Con il tuo ok lo rimetto in cinque pezzi.
+
+**Cosa non ho verificato.** Il collaudo indipendente ha trovato 7 errori gravi e 18 minori. Il ricontrollo ne ha trovati altri 11, nati dalle correzioni. Sono corretti tutti, e un secondo ricontrollo è in corso. Il sito l'ho letto com'era il 3 dicembre alle 22:22. Le voci rifatte non le ho ascoltate. Foto e video non li ho visti: sono quelli della card 293, qui sopra.
+
+Cosa cambia: dal 7 dicembre MyCity ha una campagna di otto settimane che chiede ai negozi di Piacenza di entrare, e ti porta i messaggi di chi è interessato.
+Se va bene: la sessione nuova monta i video col metodo nuovo prima del 7.
+
+Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMPAGNA.md`. Dicembre: `consegne/social/mycity/calendario-campagna-dicembre-2026.json`, 28 pezzi tutti con `sostituisce`. I 3 post della via: `dicembre-via-se-cresce.json`. Collaudo: `consegne/social/collaudo-campagna-titolari.md`. Interruttore del paragone: `CONFRONTO` nei due generatori. Gennaio: `consegne/social/mycity/calendario-gennaio-2027.json`. L'archivio dei cittadini: `campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/`.
+
+---
+
 ### 🟡 #291 — Scegli come continuare la ricerca dei difetti del sito dopo l'onda 3 · ⏳ accodata 2026-12-03 18:16 · @ad
 
 **In parole semplici.** L'onda 3 della ricerca dei difetti è finita alle 18:05 con 17 gravi nuovi. Ha speso circa 210 $ su 225. Per restare sotto il tetto ho fermato due sessioni a metà, e 13 lotti di ricerca sono rimasti da fare.
