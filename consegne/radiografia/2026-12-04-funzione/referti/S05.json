@@ -1,20 +1,322 @@
 {
   "sessione": "S05",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 12:19",
-  "finita": false,
-  "lotti": [],
+  "aggiornato": "2026-12-04 12:38",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql",
+      "migrations/999zm_su_mycity_e_i_servizi_non_si_escludono.sql",
+      "migrations/999zn_i_prodotti_da_inserire_e_quando_passare.sql",
+      "migrations/999zo_le_recensioni_si_nascondono.sql",
+      "lib/storage/foto-del-reso.ts",
+      "tests/sql/harness/apply.sh",
+      "tests/sql/harness/run.sh"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/storage/regole-secchi.ts",
+        "righe": "40-60"
+      },
+      {
+        "file": "lib/storage/regole-secchi.ts",
+        "righe": "88-200"
+      },
+      {
+        "file": "scripts/backup-db.sh",
+        "righe": "255-300"
+      },
+      {
+        "file": "scripts/backup-db.sh",
+        "righe": "395-520"
+      },
+      {
+        "file": "lib/database.types.ts",
+        "righe": "968-1000"
+      },
+      {
+        "file": "lib/database.types.ts",
+        "righe": "2167-3415"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1718-1800"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2430-2500"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2540-2570"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3300-3365"
+      },
+      {
+        "file": "migrations/999zi_l_attivita_si_archivia_e_non_si_cancella.sql",
+        "righe": "168-189"
+      },
+      {
+        "file": "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql",
+        "righe": "182-199"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "36-46"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "371-409"
+      },
+      {
+        "file": "scripts/copia-foto.mjs",
+        "righe": "30-80"
+      },
+      {
+        "file": "scripts/copia-foto.mjs",
+        "righe": "202-215"
+      },
+      {
+        "file": "scripts/applica-migrazioni-mancanti.sh",
+        "righe": "225-322"
+      },
+      {
+        "file": ".github/workflows/backup-db.yml",
+        "righe": "240-262"
+      },
+      {
+        "file": ".github/workflows/backup-db.yml",
+        "righe": "325-345"
+      },
+      {
+        "file": ".github/workflows/migrazioni-a-mano.yml",
+        "righe": "1-60"
+      },
+      {
+        "file": "lib/agenzia/prodotti-da-inserire.ts",
+        "righe": "40-86"
+      },
+      {
+        "file": "lib/agenzia/scheda-del-negozio.ts",
+        "righe": "20-54"
+      },
+      {
+        "file": "lib/queries/negozio-dell-ordine.ts",
+        "righe": "1-45"
+      },
+      {
+        "file": "app/orders/[id]/return/page.tsx",
+        "righe": "236-290"
+      },
+      {
+        "file": "app/api/seller/pagella/route.ts",
+        "righe": "40-75"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "104-137"
+      },
+      {
+        "file": "docs/backup-restore.md",
+        "righe": "148-152"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "tests/sql/harness/apply.sh mycity_s05_l01",
+        "esito": "297 migrazioni applicate, 0 fallite (rifatto dal verificatore su mycity_s05_v1: stesso esito)"
+      },
+      {
+        "file": "tests/sql/harness/run.sh",
+        "comando": "tests/sql/harness/run.sh mycity_s05_l01",
+        "esito": "161 file, 1 rosso: tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql, fermato dal trigger della 999k. Non nasce da questa funzione: né la 999k né tests/sql cambiano fra 81ae0ca e aa6954b"
+      },
+      {
+        "file": "migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql",
+        "comando": "psql sul Postgres locale: un negozio legge i debiti di un altro, l'anonimo legge, il negozio scrive saldato_il",
+        "esito": "giusto: 0 debiti altrui, il suo sì, scrittura e anonimo rifiutati"
+      },
+      {
+        "file": "migrations/999zm_su_mycity_e_i_servizi_non_si_escludono.sql",
+        "comando": "psql sul Postgres locale: tavola su_mycity per visibile_senza_abbonamento, 6 casi",
+        "esito": "6 casi su 6 come atteso"
+      },
+      {
+        "file": "migrations/999zo_le_recensioni_si_nascondono.sql",
+        "comando": "psql sul Postgres locale: recensione nascosta, poi letture da anonimo, negozio, amministratore, utente collegato sulla vista nomi_pubblici",
+        "esito": "anonimo e negozio 0, amministratore 1, ma la vista nomi_pubblici elenca ancora l'autore (S05-002)"
+      },
+      {
+        "file": "lib/storage/regole-secchi.ts",
+        "comando": "psql sul Postgres locale: politiche di storage.objects del secchio returns",
+        "esito": "giusto: negozio e cliente estranei 0, negozio dell'ordine e cliente 1, anonimo 0, il cliente non aggiorna né cancella"
+      },
+      {
+        "file": "lib/database.types.ts",
+        "comando": "node scripts/gen-db-types.mjs su una copia nello scratchpad",
+        "esito": "identico al file del deposito: i tipi tornano con le migrazioni"
+      },
+      {
+        "file": "scripts/copia-foto.mjs",
+        "comando": "node --input-type=module -e import secchiDaCopiare",
+        "esito": "il secchio returns viene saltato (già aperto nel registro, vedi scartati)"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "le rotte API che leggono recensioni e debiti col client di servizio",
+        "perche": "sono del perimetro di S04"
+      },
+      {
+        "cosa": "la logica dei bonifici in lib/stripe/payout.ts oltre il punto che scrive il debito",
+        "perche": "è di un altro lotto; l'appunto è nel log della sessione"
+      },
+      {
+        "cosa": "lo storage vero di Supabase (link firmati, sovrascritture)",
+        "perche": "provate solo le politiche di storage.objects nel guscio locale"
+      },
+      {
+        "cosa": "le prove vitest",
+        "perche": "scriverebbero la cache dentro la copia del sito"
+      },
+      {
+        "cosa": "le quattro migrazioni nuove su un database già pieno di dati",
+        "perche": "non rifatto: aggiungono solo colonne che possono restare vuote e una tabella nuova"
+      },
+      {
+        "cosa": "lo stato del database vero (migrazioni applicate, recensioni già nascoste)",
+        "perche": "il database vero è chiuso a chiave per le sessioni: le domande sono in domande_per_nicola"
+      }
+    ]
   },
-  "difetti": [],
-  "scartati": [],
+  "difetti": [
+    {
+      "id": "S05-001",
+      "trovato_da": "L01",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (permessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "rls-database",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S05-002",
+      "trovato_da": "L01",
+      "dimensione": "rls-database",
+      "titolo": "Chi ha scritto una recensione poi nascosta resta nell'elenco dei nomi pubblici",
+      "severita": "minore",
+      "file": "migrations/999zo_le_recensioni_si_nascondono.sql:73-84 · migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql:182-199",
+      "descrizione": "La 999zo, alle righe 73-84, elenca le letture che scavalcano la regola nuova e mette il filtro sulle recensioni nascoste solo in quelle. Ne manca una: la vista nomi_pubblici (709, righe 182-199) gira senza security_invoker, quindi legge store_reviews senza la regola nuova. La vista elenca chi ha recensito un negozio, e continua a elencare anche chi ha solo una recensione nascosta.",
+      "impatto": "Il 10/12 lo staff nasconde perché non genuina la recensione da 1 stella di un cliente a Pane Quotidiano. Il testo sparisce, ma il nome di battesimo e l'identificativo di quel cliente restano leggibili da chiunque abbia fatto l'accesso. Il danno è piccolo: esce il nome, non il testo.",
+      "fix": "Riscrivere la vista con CREATE OR REPLACE VIEW, stesse colonne e stesse opzioni, aggiungendo la condizione nascosta_il IS NULL nel ramo su store_reviews. Poi aggiungere una prova in tests/sql/rls.",
+      "causa_radice": "L'elenco delle letture che scavalcano la regola restrittiva è stato fatto sulle funzioni con permessi alti, non sulle viste senza security_invoker.",
+      "prova": "psql sul Postgres locale mycity_s05_l01: si nasconde una recensione come fa il server, poi si legge coi vari ruoli e si interroga nomi_pubblici da utente collegato",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "anonimo vede nascoste = 0 · negozio = 0 · amministratore = 1 · ma nomi_pubblici da utente collegato elenca ancora l'autore della recensione nascosta = 1",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S05-003",
+      "trovato_da": "L01",
+      "dimensione": "rls-database",
+      "titolo": "Il debito del negozio si apre ma non si chiude mai, e la stessa cifra sta già in un altro registro",
+      "severita": "minore",
+      "file": "migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql:16 · migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql:28-38 · lib/stripe/payout.ts:3353-3356 · migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql:371",
+      "descrizione": "La tabella dei debiti promette che un debito saldato si chiude con saldato_il (riga 16), ma niente nel deposito scrive saldato_il: né codice, né funzione, né pagina. L'unica scrittura nella tabella è l'inserimento di payout.ts (righe 3353-3356). Manca anche un modo di chiudere un debito scritto per sbaglio, per esempio dopo un reso di prova: l'unica chiusura possibile direbbe «pagato», e la regola vieta di cancellare. Intanto la stessa cifra la calcola già la funzione contanti_da_recuperare della 916, per la riga «Da recuperare dal negozio». Sono due registri dello stesso soldo, e uno resta aperto per sempre.",
+      "impatto": "Lunedì 8/12 Nicola versa 27 € a Pane Quotidiano. Martedì 9/12 rimborsa 10 € a un cliente, e si scrive un debito di 9 €. Il lunedì dopo Nicola trattiene i 9 € a mano, ma il debito resta aperto. Dopo qualche mese la somma dei debiti aperti non dice più quanto il negozio deve davvero, e una pagina o un calcolo del bonifico che la usasse toglierebbe la stessa cifra due volte.",
+      "fix": "Scegliere una sola fonte. Se restano i debiti, servono tre cose: una funzione solo per amministratori che segna il saldo col riferimento del bonifico che lo salda; le colonne annullato_il, annullato_da e nota, per archiviare senza cancellare; il legame col bonifico manuale.",
+      "causa_radice": "La tabella è nata come registro senza ciclo di vita (apertura, saldo, annullo) e senza legame col bonifico. È diverso dalla voce già riparata sull'avviso del debito, che ha cambiato solo il testo dell'avviso.",
+      "prova": "grep -rn 'saldato_il' app lib scripts migrations nella copia del sito, poi confronto col corpo di contanti_da_recuperare letto dal Postgres locale",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "saldato_il compare solo nella 999zl (righe 16, 36, 58); nessun UPDATE in tutto il deposito",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S05-004",
+      "trovato_da": "L01",
+      "dimensione": "rls-database",
+      "titolo": "Le due regole nuove sui debiti e sulla vetrina non hanno una prova che gira su un database vero",
+      "severita": "minore",
+      "file": "migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql:44-55 · migrations/999zm_su_mycity_e_i_servizi_non_si_escludono.sql:44-67",
+      "descrizione": "La regola «ogni negozio legge solo i suoi debiti» (999zl, righe 44-55) e la regola nuova della vetrina col sì o no di su_mycity (999zm, righe 44-67) non compaiono in nessun file di tests/sql. Le prove di questa funzione girano su un database finto in memoria, oppure leggono il testo dell'SQL. La funzione negozio_in_vetrina è già stata riscritta tre volte (709, 999zi, 999zm), e il «come si torna indietro» della 999zm dice proprio di ricopiarla dalla 999zi.",
+      "impatto": "Una prossima migrazione ricopia negozio_in_vetrina dalla 999zi e perde le due righe su su_mycity. L'estetista che ha detto «solo i servizi» torna in vetrina coi suoi prodotti ordinabili, e nessuna prova diventa rossa.",
+      "fix": "Aggiungere un file in tests/sql/rls con due blocchi: il negozio 2 non legge i debiti del negozio 1, l'anonimo viene rifiutato e il negozio non scrive saldato_il; la tavola su_mycity per visibile_senza_abbonamento, sei casi. Sul Postgres locale passano oggi, e diventerebbero rossi se una migrazione perdesse le righe.",
+      "causa_radice": "Per queste due migrazioni le prove sono state scritte solo come test unitari TypeScript.",
+      "prova": "grep -rln 'su_mycity\\|debiti_dei_negozi\\|999zl\\|999zm' tests/sql nella copia del sito; poi le due regole provate sul Postgres locale",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "nessun file in tests/sql. Sul Postgres locale le regole oggi sono giuste: debiti altrui 0, scrittura e anonimo rifiutati, vetrina 6 casi su 6",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "scartati": [
+    {
+      "id": "S05-005",
+      "perche": "già aperto nel registro: deploy-sre|le foto nuove dei resi escono dalla copia delle foto che gira sempre; e la lente deploy-sre è fuori da questo profilo"
+    }
+  ],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
-  "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "domande_per_nicola": [
+    "Nel registro delle migrazioni del database vero c'è già una versione 999zl, e con quale nome? Lo script che applica le migrazioni mancanti salta per numero: se ci fosse una 999zl con un altro nome, la tabella dei debiti dei negozi non verrebbe mai creata, e nessuno se ne accorgerebbe."
+  ],
+  "conto": {
+    "agenti": 2,
+    "permesso_regista": null,
+    "usd": 7.07,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 23,
+      "entrata_totale": 3881718,
+      "letti_cache": 3740675,
+      "scritti_cache": 140997,
+      "uscita": 19243
+    },
+    "token_subagenti": {
+      "agenti": 2,
+      "cercatore_L01_qa": {
+        "turni": 99,
+        "entrata_totale": 14284514,
+        "uscita": 90706
+      },
+      "verificatore_security": {
+        "turni": 13,
+        "entrata_totale": 581494,
+        "uscita": 9253
+      }
+    },
+    "nota": "usd da get_session (usage.cost_usd 7.0697) a metà chiusura: il conto vero finale è di poco più alto. Fra i file letti mancano quelli della falla riservata, che stanno nel referto privato. Il test SQL rosso onda3-r10-salva-prodotto-colonne-nuove non è nel registro ma non nasce da questa funzione: segnalato alla regista, non scritto come difetto."
+  }
 }
