@@ -2471,6 +2471,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché adesso:** dopo l'alleggerimento della coda fatto su main, c'era posto per le carte sotto i 200.000 caratteri.
 - **Cosa resta a Nicola:** le otto carte. La #304 ha una scadenza possibile: domenica 7 dicembre alle 12:50, se va avvisato il Garante.
 
+## 2026-12-04 21:45 — Le dodici voci europee: si parte dal contatore nel pannello del negozio (🟡, scelta di Nicola)
+- **Chi e quando:** Nicola, nella chat dell'AD, alle 21:20: «Noi possiamo inserire dentro mycity tutte e 12». Alle 21:45 ha scelto il primo pezzo fra quattro proposte.
+- **Cosa ho fatto:** ho confrontato le dodici voci col codice del sito. Cinque ci sono già, due sono a metà, una è pronta ma spenta, una manca, una è del negozio. Ho scritto il piano e costruito il contatore nel ramo del sito, con le prove.
+- **Perché così:** il documento del business mette «dodici funzioni in parallelo» fra le cose da non costruire mai. Il contatore non aggiunge niente da imparare e fa vedere al negoziante cosa gli porta un abbonamento.
+- **La regola del conto:** una voce conta solo se è vera nei dati del negozio. La vetrina su MyCity non vale come sito; sito e social contano solo se scritti in «I tuoi canali».
+- **Cosa resta a Nicola:** unire la richiesta del sito; poi scegliere il pezzo dopo (la lista dei clienti da scaricare è la proposta).
+- **Aggiunta delle 22:05:** il collaudo ha bocciato il primo giro su tre punti, corretti. Dopo la correzione le vendite ai privati contano solo sopra l'1% dell'incasso, e i dati delle vendite solo dal primo ordine: un negozio che ha venduto senza abbonamento vede 1 su 12, col Base e i canali scritti 4. Richiesta di unione: mycity#420.
 ## 2026-12-04 21:15 — Radiografia delle quattro repo: Nicola dice sì ai registri e via al controllo finale
 - **Chi e quando:** Nicola, nella chat dell'AD, il 4/12 alle 21:10: «sì per scrivere i difetti trovati, via al controllo finale». Sono le carte #302 e #303.
 - **Cosa faccio:** apro due registe nuove. La A terza lancia il controllo finale della parte A e scrive le sue voci nel registro del sito. La B sesta scrive il cantiere della macchina subito, poi le voci del sito della parte B, e lancia il riassunto del registro una volta sola.
