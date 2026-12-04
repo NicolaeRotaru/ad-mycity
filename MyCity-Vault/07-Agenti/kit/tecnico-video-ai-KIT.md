@@ -20,7 +20,7 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[SQUADRA-VIDEO]] · 
 | Modello | Per cosa | Licenza | Stato |
 |---|---|---|---|
 | Wan 2.2 TI2V-5B | clip da immagine o testo | Apache 2.0 | in uso |
-| Wan 2.2 14B | clip più ricche | Apache 2.0 | chiesto in prova (circa 2,5 $), aspetta la firma |
+| Wan 2.2 A14B (14 miliardi attivi per passo, 27 in tutto) | clip più ricche e stabili | Apache 2.0 | prova in coda, tetto 2,50 $, aspetta la firma |
 | Qwen-Image + Lightning 8 passaggi | foto realistiche | Apache 2.0 | in uso (11-12 foto su 130 con volti o scritte inventate al primo lotto) |
 | Qwen3-TTS | voci lette | Apache 2.0 | in uso per i reel |
 | Kokoro-82M | voci di prova | Apache 2.0 | solo prove: «robotica» per Nicola, 3-4 su 10 per Gemini |
@@ -33,6 +33,14 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[SQUADRA-VIDEO]] · 
 | Ovi, MOVA | audio e video insieme | Apache 2.0 secondo fonti secondarie | da verificare sulla scheda del modello |
 | MMAudio, ControlFoley | suoni dalla clip | CC-BY-NC, non commerciale | **non si usa** |
 | HunyuanVideo-Foley | suoni dalla clip | esclude l'Unione Europea | **non si usa** |
+| HunyuanVideo 1.5, MiniMax H3 e derivati | clip | escludono l'Unione Europea | **non si usano** |
+| CausVid, ThinkSound, Woosh | acceleratore, suoni | non commerciali | **non si usano** |
+| lightx2v (Wan2.2-Lightning) | da 40 a 4 passi | Apache 2.0 | per le bozze |
+| SeedVR2 3B o 7B | ingrandire a 1080×1920 | Apache 2.0 | rifinitura |
+| RIFE | da 16 a 32 fotogrammi al secondo | MIT da confermare | rifinitura |
+| Foley LoRA di LTX-2.3 | suoni su clip muta | LTX Community, gratis sotto 10 M$ di ricavi | da provare |
+| InfiniteTalk | labiale | pagina «solo uso accademico» | **non si usa** |
+| Cosmos3-Super-Image2Video (64 miliardi) | clip | OpenMDW, pulita | solo se A14B non basta: vuole una B200 |
 | XTTS, F5-TTS | voci | — | **vietati da Nicola** |
 
 ## B. I costi misurati (non stimati)
@@ -88,6 +96,27 @@ Le regole del brief di vast.ai, pagate il 3-4/12:
 - Nei confronti fra due versioni si scambia l'ordine e si tiene solo il verdetto che regge tutte e due le volte.
 - Voce di Gemini, Veo e Lyria chiedono l'ingresso nativo e una chiave che non c'è ancora; nel piano gratuito il limite è zero.
 
+## H. La qualità alta, come i generatori migliori (ricerca del 4/12/2026)
+Higgsfield in gran parte rivende i modelli grandi degli altri e aggiunge camera pronta, modello per scena e rifinitura.
+La distanza dai nostri reel ha tre cause: il modello (5 miliardi contro 14-64), la rifinitura e il suono vero.
+La catena aperta che la riduce, tutta in una sola accensione:
+1. immagine chiave con Qwen-Image + Lightning; l'ultima immagine solo se lo stato finale conta;
+2. Wan 2.2 A14B da immagine a video (modello di flusso «First-Last Frame»), shift 5-8, 720×1280, 81 fotogrammi;
+3. bozze a 4 passi con lightx2v e CFG 1, tre varianti per scena; passi pieni con CFG circa 3,5 solo per le scene eroe;
+4. SeedVR2 fino a 1080×1920, poi RIFE moltiplicatore 2, poi colore e grana uguali con ffmpeg;
+5. sotto, il rumore vero del negozio; Foley di LTX-2.3 solo dove serve; labiale con Wan 2.2 S2V solo per scene parlate.
+
+| Difetto visto | Rimedio |
+|---|---|
+| il muro che si sposta | una sola frase di camera ferma, stesso sfondo nella prima e nell'ultima immagine |
+| arance che si moltiplicano | meno oggetti, mucchio fuori fuoco, frase-àncora sul numero, ultima immagine che lo fissa |
+| regalo che cambia carta | prima e ultima immagine con lo stesso pacco |
+| mani che si sciolgono, braccia dai bordi | mani fuori campo o ferme, «person, hands, arms» nel negativo |
+| volti e scritte che tornano | la parola sta solo nel negativo; inquadrature dall'alto o macro |
+
+I tempi per clip del A14B su 5090 non sono misurati da noi: la prova in coda li misura. Nomi dei file e dei nodi ComfyUI
+si controllano al download. Dettagli, fonti e licenze da rileggere: `consegne/social/video-virali/ricerca-qualita-2026-12-04.md`.
+
 ---
 # 🛠️ STRATO 4 — TOOLKIT (gli strumenti passo-passo)
 
@@ -96,7 +125,7 @@ Le regole del brief di vast.ai, pagate il 3-4/12:
 |---|---|---|---|---|---|---|
 | Minima | RTX 5090 | Wan 2.2 5B | 8 clip | ~1,1 $ | ~0,2 $ | ~1,3 $ |
 | Media | RTX 5090 | Wan 2.2 5B + foto | 8 clip + 20 foto | ~1,1 $ | ~0,5 $ | ~1,6 $ |
-| Ricca | RTX 5090 | Wan 2.2 14B | 8 clip | da misurare | da misurare | tetto 2,5 $ |
+| Ricca | RTX 5090 | Wan 2.2 A14B + rifinitura | un reel da 15 s | ~1,35 $ | ~1,1 $ | ~2,40-2,55 $ (stima; ~1,40-1,55 $ a reel se 4 nella stessa accensione) |
 I numeri vengono dalla sezione B: si aggiornano a ogni consuntivo. Il preventivo va nella card con il tetto.
 
 ## TOOL 2 — Il giro della scheda

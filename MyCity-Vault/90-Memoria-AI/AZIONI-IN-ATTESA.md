@@ -2387,12 +2387,12 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-## Scegli se dare al Montatore dei clienti uno stile «da far girare» (aggiunta 2026-12-04 12:30)
-- **Reparto:** @montatore-video, con @builder-automazioni.
-- **Colore:** 🟡. Cambia i video dei clienti SDG.
-- **Contenuto:** accanto a «ritmo lento», una variante con un taglio ogni 2 secondi e il suono vero sul taglio. Deposito N8N, flusso 31, in un ramo.
-- **Cosa cambia:** i reel dei clienti possono uscire nella forma che gira; lo stile da vetrina resta.
-- **Se va bene:** rispondi «ok variante montatore».
+## Firma la prova del modello video grande su vast.ai, con tetto 2,50 $ (aggiunta 2026-12-04 12:50)
+- **Reparto:** @tecnico-video-ai.
+- **Colore:** 🔴. Spesa: restano 2,68 $ su 10.
+- **Contenuto:** il modello grande Wan 2.2 A14B sulle 3 scene coi difetti, poi la rifinitura a 1080×1920, in una sola accensione. Piano: consegne/social/video-virali/ricerca-qualita-2026-12-04.md.
+- **Cosa cambia:** vediamo se toglie le cose che appaiono dal nulla, prima di rifare i reel.
+- **Se va bene:** «ok prova grande».
 
 ---
 

@@ -1,74 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-04 12:34",
+  "aggiornato": "2026-12-04 12:42",
   "scansioni": [
-    {
-      "quando": "2026-09-06 09:41",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-945"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/banco-a-corsie.mjs": "15b399214794",
-        "cervello/cancello-lotto.mjs": "7009a3d4e35e",
-        "cervello/chiusura-loop.mjs": "65dd8beb6440",
-        "cervello/due-case.mjs": "eb9db3d0d086",
-        "cervello/esecuzione-prova.mjs": "89e0d6447233",
-        "cervello/freno-scattato.mjs": "32b11687fab1",
-        "cervello/mappa-copertura.mjs": "563535bd038a",
-        "cervello/mutazioni-senza-esecutore.mjs": "9e1a3eecc266",
-        "cervello/non-vacuita.mjs": "8cb2590dbb95",
-        "cervello/onesta-check.mjs": "fa9184fd7581",
-        "cervello/posto-o-contenuto.mjs": "dde8c2b51088",
-        "cervello/puntatori-scollegati.mjs": "b8145a150c3a",
-        "cervello/ricuci-corsie.mjs": "73c27658bb52",
-        "cervello/round6-applica.mjs": "312087a90f1a",
-        "cervello/test-cervello.mjs": "91e9eb7886e4",
-        "cervello/tetto-guardiano.mjs": "86a5595a73f5",
-        "cervello/valida-contratti.mjs": "b5e2810d2112"
-      }
-    },
-    {
-      "quando": "2026-09-06 21:44",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Il giro notturno delle pulizie privacy puo' saltarne sei su otto e rispondere lo stesso «tutto a posto»",
-        "La protezione contro il doppio pagamento della sponsorizzazione si regge su una chiave che il browser non manda mai",
-        "Scarica i miei dati legge trentatre tabelle intere senza nessun tetto: su un cliente storico la richiesta puo' non finire"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/account/export/route.ts": "e76425fe1287",
-        "app/api/cron/abandoned-carts/route.ts": "c9aefa47020f",
-        "app/api/cron/expire-checkouts/route.ts": "abdd2f2c6798",
-        "app/api/cron/expire-stale-orders/route.ts": "557c0a4d9f68",
-        "app/api/cron/operational-alerts/route.ts": "1fae1afb90af",
-        "app/api/cron/process-deletions/route.ts": "bf0c701368a8",
-        "app/api/cron/send-emails/route.ts": "d1865c83e43f",
-        "app/api/cron/send-push/route.ts": "c9bfb1036d5f",
-        "app/api/health/route.ts": "99f145677e6c",
-        "app/api/locale/route.ts": "d32f1ce8856f",
-        "app/api/marketplace/import-fetch/route.ts": "81364209dd3b",
-        "app/api/orders/[id]/cancel/route.ts": "548a6c481682",
-        "app/api/orders/cod/route.ts": "109ebe3d5a74",
-        "app/api/returns/[id]/avanza/route.ts": "9b03fd6f3ef2",
-        "app/api/returns/[id]/decide/route.ts": "823376d047bf",
-        "app/api/returns/create/route.ts": "647539a6a042",
-        "app/api/rider/cash-confirm/route.ts": "af16e23a1e80",
-        "app/api/sponsored/checkout/route.ts": "f2db1d600445"
-      }
-    },
     {
       "quando": "2026-09-06 21:44",
       "casa": "marketplace",
@@ -8223,6 +8156,46 @@
       "file": {
         "cervello/censimento-guardiani.mjs": "e6267794d785",
         "cervello/censimento-macchina.mjs": "b56a61eeadf5",
+        "cervello/chiusura-loop.mjs": "b82fb272471a",
+        "cervello/mappa-azienda.mjs": "5621c1d8b3a8",
+        "cervello/porta-senior.mjs": "0d83891405da",
+        "cervello/prompt-senior.mjs": "e35393a90a6e",
+        "cervello/quadro.mjs": "fec40232a3c0",
+        "cervello/salute.mjs": "7ff4be02b5f2",
+        "cervello/utilizzo-senior.mjs": "0dd8e5a21e03"
+      }
+    },
+    {
+      "quando": "2026-12-04 12:42",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/salute/SKILL.md": "b15f4bbf5c94",
+        ".claude/skills/senior/SKILL.md": "af09f1dd0bdf",
+        ".claude/skills/video-virali/SKILL.md": "f9f0e800b008",
+        ".claude/workflows/auto-radiografia.js": "5dfd1d4b5c8a",
+        ".claude/workflows/radiografia-totale.js": "e02023aafe33"
+      }
+    },
+    {
+      "quando": "2026-12-04 12:42",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "e6267794d785",
+        "cervello/censimento-macchina.mjs": "55901dfa8f0a",
         "cervello/chiusura-loop.mjs": "b82fb272471a",
         "cervello/mappa-azienda.mjs": "5621c1d8b3a8",
         "cervello/porta-senior.mjs": "0d83891405da",

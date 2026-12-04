@@ -102,8 +102,30 @@ Nicola, 4/12 00:11: «Guarda i video virali generati da ai». Quella notte la ri
 - **Un solo movimento semplice per clip**, lento, 2-4 s; niente azioni complicate, niente mani da vicino, niente oggetti che si toccano. Wan 2.2 TI2V-5B inventa: arance che si moltiplicano (19), regalo che cambia carta e mano che si scioglie (23), vetro della porta che diventa vetrina (23). Nicola, 4/12 10:45: «il muro che si sposta o cose che appaiono dal nulla».
 - **Dopo ogni lotto**: `python3 creativi/studio-social/controlla-clip.py video-ai/<id> … --macchie <cartella>` (OpenCV, gratis: segna il movimento che non si spiega) e il provino di 4 fotogrammi per clip. Si guardano anche le scritte dentro le foto, non solo i testi del motore.
 - **Le scartate si archiviano**, mai cancellate: `foto-ai-scartate/`, `video-ai-scartate/`, col motivo nel LEGGIMI. Una correzione si guarda come un'immagine nuova: il 3/12 la foto proposta per togliere un'insegna ne aveva un'altra.
-- **Licenze**: Wan 2.2 e Qwen-Image sono Apache 2.0, quindi vanno bene. HunyuanVideo 1.5 esclude l'Unione Europea secondo una fonte: non si usa senza avvocato. La licenza di LTX-2 è incerta: prima si verifica. Si rilegge la licenza su Hugging Face a ogni giro.
-- **Per i reel eroe**: il Wan 2.2 grande (14B) è la prova chiesta il 4/12 (circa 2,5 $), non ancora misurata.
+- **Licenze**: Wan 2.2 e Qwen-Image sono Apache 2.0, quindi vanno bene. HunyuanVideo 1.5, HunyuanVideo-Foley e MiniMax H3 coi suoi derivati escludono l'Unione Europea: non si usano. CausVid, MMAudio, ThinkSound e Woosh sono non commerciali. La licenza di LTX-2 è da verificare. Si rilegge la licenza su Hugging Face a ogni giro.
+- **Per i reel eroe**: il Wan 2.2 grande (A14B) è la prova in coda per Nicola (tetto 2,50 $), non ancora misurata.
+
+### 7-bis. La qualità alta, come i generatori migliori (ricerca del 4/12)
+Higgsfield non ha un modello segreto. In gran parte rivende i modelli grandi degli altri (Kling, Veo, Seedance, MAGI-2) e ci aggiunge tre cose: movimenti di camera pronti, il modello giusto per ogni scena e una rifinitura finale. I loro video battono i nostri per tre motivi: **un modello più grande, una rifinitura e un suono vero**. Si arriva vicino restando su vast, con modelli aperti a licenza buona in Europa.
+- **La catena aperta consigliata**:
+  1. immagine chiave verticale con Qwen-Image + Lightning;
+  2. se lo stato finale conta (un pacco, una cassetta), anche l'ultima immagine;
+  3. da immagine a video con **Wan 2.2 A14B**, con prima e ultima immagine; bozze a 4 passi con l'acceleratore lightx2v (Apache 2.0), tre varianti per scena, passi pieni solo per le 1-2 scene eroe;
+  4. ingrandimento a 1080×1920 con SeedVR2 (Apache 2.0);
+  5. da 16 a 32 fotogrammi al secondo con RIFE (licenza da confermare);
+  6. stesso colore e grana leggera su tutte le clip con ffmpeg;
+  7. sotto tutto, il rumore vero del negozio.
+- **Le regole che tolgono le assurdità**:
+  - sempre da immagine a video per le scene con prodotti veri;
+  - una scena, un'azione, un movimento di camera;
+  - si generano 81 fotogrammi ma se ne usano 2-3 secondi;
+  - oggetti contabili, mani ferme o fuori campo;
+  - «faces», «text» e «people» stanno solo nel negativo, mai nel positivo;
+  - con l'acceleratore il CFG sta a 1, mai sopra 3.
+- **Il conto stimato** (non ancora misurato): un reel da 15 s costa circa 2,40-2,55 $ da solo, oppure 1,40-1,55 $ a reel se se ne fanno quattro nella stessa accensione, perché il download pesa più della metà. Coi servizi chiusi lo stesso reel va da circa 3 $ (Veo 3.1 Lite) a 38 $ (Veo 3.1 1080p con audio).
+- **Fuori dai giochi**: Sora 2 via API ha chiuso il 24/9/2026. Il modello aperto più forte con licenza pulita, Cosmos3-Super, vuole una B200: si prova solo se il A14B non basta.
+- **Higgsfield e le foto dei clienti**: i suoi termini gli permetterebbero di addestrarsi sulle foto caricate, salvo i piani Team ed Enterprise. Le foto dei clienti SDG non ci vanno.
+- Dettagli, fonti e le tre prove con il loro tetto: `consegne/social/video-virali/ricerca-qualita-2026-12-04.md`.
 
 ### 8. Il suono
 - **Suoni veri**, registrazioni a licenza libera (CC0) col nome e la licenza in un registro. I suoni scritti da programma (`suoni.py`) si riconoscono nel montaggio (6 su 6 nel reel del 23, prima 0), ma Nicola il 4/12 ha detto che non vanno bene: nel 19 la borsa che si rompe «sembra uno sparo».
