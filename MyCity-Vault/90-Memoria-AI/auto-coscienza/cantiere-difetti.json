@@ -28825,16 +28825,16 @@
       "origine": "radiografia delle quattro repo del 4/12, sessione M03 (M03-003); referto consegne/radiografia/2026-12-04-quattro-repo/referti/M03.json",
       "dove": "cervello/cancello-stop.mjs:788-794 · cervello/cancello-stop.mjs:1335-1337 · cervello/cancello-senior.mjs:149-170",
       "descrizione": "daDisco (r.788-794) torna null su qualunque errore. main fa daDisco(CANTIERE)?.difetti || [] (r.1335), e lo stesso per le lezioni (r.1337). Con il registro illeggibile, il controllo «difetto chiuso senza prova» confronta con una lista vuota, non trova niente e non dichiara nessun ⚪: la cecità sparisce. Stessa forma nel cancello dei senior, ma qui solo letta nel codice: se git non risponde, fileDa torna null. Il chiamante lo legge come «nessun file» e stampa «✅ il senior non ha lasciato niente per terra».",
-      "impatto": "Una sessione chiude AR-119 togliendogli la prova, e il freno la ferma (exit 1). Ora mettiamo che nello stesso turno il registro abbia preso un marcatore di conflitto. Lo stesso freno risponde exit 0 senza una parola sul registro, e nell'hook Stop il turno si chiude.",
+      "impatto": "Una sessione chiude una voce chiusa togliendogli la prova, e il freno la ferma (exit 1). Ora mettiamo che nello stesso turno il registro abbia preso un marcatore di conflitto. Lo stesso freno risponde exit 0 senza una parola sul registro, e nell'hook Stop il turno si chiude.",
       "causa_radice": "Il file è scritto con grande cura sui casi in cui git non risponde (ciechiPerDiffNonCalcolabile). La lettura dal disco però è rimasta col ripiego muto: il contratto «cieco non è verde» copre la storia e non il presente.",
       "fix_proposto": "daDisco a tre stati. File presente ma non leggibile → dentro ciechi va la riga ⚪ «il registro dei difetti (o delle lezioni) non si legge: i controlli ① e ③ non hanno misurato». Nel cancello dei senior, toccati === null → riga ⚪ invece del verde.",
       "dimensione": "guardiani",
-      "prova": "[comando, eseguita] D=$(mktemp -d /tmp/claude-0/s/383615744343/scratchpad/m03/cl-XXXX) && git clone -q /home/user/ad-mycity \"$D/ad\" && cd \"$D/ad\" && ln -s /home/user/ad-mycity/node_modules node_modules && git branch -q main HEAD && echo '{\"viste\":{},\"scatto\":0}' > cervello/_tmp_sorvegliante-battito.json && C=MyCity-Vault/90-Memoria-AI/auto-coscienza/cantiere-difetti.json && node -e 'const fs=require(\"fs\");const c=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\"));const d=c.difetti.find(x=>x.stato===\"aperto\");d.stato=\"chiuso\";delete d.verifica;fs.writeFileSync(process.argv[1],JSON.stringify(c,null,1)+\"\\n\")' $C && node cervello/cancello-stop.mjs; echo A=$?; printf '<<<<<<< HEAD\\n' >> $C && node cervello/cancello-stop.mjs; echo B=$? → A) «❌ AR-119 l'ho chiuso senza una prova che possa fallire», exit=1. B) Stesso lavoro più il marcatore in fondo al registro: resta solo la riga ℹ️ sul perimetro, nessuna riga sul registro, exit=0.",
+      "prova": "[comando, eseguita] D=$(mktemp -d /tmp/claude-0/s/383615744343/scratchpad/m03/cl-XXXX) && git clone -q /home/user/ad-mycity \"$D/ad\" && cd \"$D/ad\" && ln -s /home/user/ad-mycity/node_modules node_modules && git branch -q main HEAD && echo '{\"viste\":{},\"scatto\":0}' > cervello/_tmp_sorvegliante-battito.json && C=MyCity-Vault/90-Memoria-AI/auto-coscienza/cantiere-difetti.json && node -e 'const fs=require(\"fs\");const c=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\"));const d=c.difetti.find(x=>x.stato===\"aperto\");d.stato=\"chiuso\";delete d.verifica;fs.writeFileSync(process.argv[1],JSON.stringify(c,null,1)+\"\\n\")' $C && node cervello/cancello-stop.mjs; echo A=$?; printf '<<<<<<< HEAD\\n' >> $C && node cervello/cancello-stop.mjs; echo B=$? → A) «❌ una voce chiusa l'ho chiuso senza una prova che possa fallire», exit=1. B) Stesso lavoro più il marcatore in fondo al registro: resta solo la riga ℹ️ sul perimetro, nessuna riga sul registro, exit=0.",
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica B): clone isolato, AR-119 chiuso senza prova: exit 1; stesso lavoro col registro illeggibile: exit 0 senza una riga sul registro. Il grave regge"
+      "corroborata": "qa nuovo (verifica B): clone isolato, una voce chiusa chiuso senza prova: exit 1; stesso lavoro col registro illeggibile: exit 0 senza una riga sul registro. Il grave regge"
     },
     {
       "id": "AR-1248",
@@ -32326,10 +32326,7 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      },
-      "collegato_a": [
-        "AR-1216"
-      ]
+      }
     },
     {
       "id": "AR-1419",
@@ -32350,10 +32347,7 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo A): la skill cerca mcp__Supabase__, mcp__Vercel__, mcp__Stripe__ mentre qui i server hanno altri nomi (permessi-debito.json:36), get_logs passa senza chiedere (r.60), la r.360 è superata; il controllo scatta solo se il divieto scritto, che in LEGGIMI-collaudo e LEGGIMI-controllore copre ogni nome, è già violato, e il SQL ora chiede il permesso; scende a medio",
-      "collegato_a": [
-        "AR-1216"
-      ]
+      "corroborata": "qa nuovo (gruppo A): la skill cerca mcp__Supabase__, mcp__Vercel__, mcp__Stripe__ mentre qui i server hanno altri nomi (permessi-debito.json:36), get_logs passa senza chiedere (r.60), la r.360 è superata; il controllo scatta solo se il divieto scritto, che in LEGGIMI-collaudo e LEGGIMI-controllore copre ogni nome, è già violato, e il SQL ora chiede il permesso; scende a medio"
     },
     {
       "id": "AR-1420",
