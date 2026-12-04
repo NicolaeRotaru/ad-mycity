@@ -1098,8 +1098,8 @@
     }
   ],
   "conto": {
-    "agenti": 3,
-    "permesso_regista": null,
+    "agenti": 6,
+    "permesso_regista": "Regista B, 4/12 12:54 e 12:59: fino a 8 subagenti e 45 $ dal risparmio dell'onda; sì ai 3 verificatori a gruppi (due security per le quattro falle, un qa per i cinque gravi); per la regressione basta la prova rilanciata dal capo",
     "usd": null,
     "usd_perche": null,
     "token_sessione": {},
