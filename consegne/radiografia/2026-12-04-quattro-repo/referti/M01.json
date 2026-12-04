@@ -1,12 +1,12 @@
 {
   "sessione": "M01",
   "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
-  "aggiornato": "2026-12-04 12:28",
+  "aggiornato": "2026-12-04 12:29",
   "finita": false,
   "lotti": [
     {
       "id": "L01",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     },
     {
@@ -150,6 +150,38 @@
       {
         "file": "cervello/cantiere-owner-check.mjs",
         "righe": "1-40"
+      },
+      {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "righe": "660-730"
+      },
+      {
+        "file": "cervello/costo-ai.mjs",
+        "righe": "1-30, 160-200, 240-271"
+      },
+      {
+        "file": "cervello/gate-pubblicazione.sh",
+        "righe": "294-356"
+      },
+      {
+        "file": "cervello/conflitti-memoria.mjs",
+        "righe": "50-75"
+      },
+      {
+        "file": "cervello/salute.mjs",
+        "righe": "477-498, 847, 863"
+      },
+      {
+        "file": "cervello/letargo.mjs",
+        "righe": "125-170"
+      },
+      {
+        "file": "pannello/src/lib/sentinelle.ts",
+        "righe": "80-100"
+      },
+      {
+        "file": "MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md",
+        "righe": "874-960"
       }
     ],
     "file_eseguiti": [
@@ -232,6 +264,21 @@
         "file": "cervello/cantiere-owner-check.mjs",
         "comando": "node cervello/cantiere-owner-check.mjs",
         "esito": "exit 1"
+      },
+      {
+        "file": "cervello/test/la-penna-che-si-poteva-scegliere.test.mjs",
+        "comando": "node --test cervello/test/la-penna-che-si-poteva-scegliere.test.mjs",
+        "esito": "10 verdi"
+      },
+      {
+        "file": "cervello/gate-pubblicazione.sh",
+        "comando": "bash <scratchpad>/ar980/prova.sh (remoto finto, due cloni)",
+        "esito": "RC_PUBBLICA=1, una card persa"
+      },
+      {
+        "file": "cervello/letargo.mjs",
+        "comando": "node cervello/letargo.mjs --json",
+        "esito": "RISPARMIO su un voto di agosto"
       }
     ],
     "non_guardato": [
@@ -242,6 +289,14 @@
       {
         "cosa": "la prova c1-atto-una-volta-sola",
         "perche": "nella copia manca il modulo next del Pannello (node_modules non installati)"
+      },
+      {
+        "cosa": "le colonne e le policy del database vero (AR-801, AR-802)",
+        "perche": "il database vero è vietato a questa radiografia"
+      },
+      {
+        "cosa": "verifica-sensori.mjs, sensori-non-calpestati.test.mjs, costo-ai.mjs lanciati",
+        "perche": "chiamano la rete"
       }
     ]
   },
@@ -713,6 +768,201 @@
       "verificato": false,
       "verificato_da": null,
       "nota": "Metà riparata e protetta: il debito di main non si addebita più a chi apre la PR. La potatura no: STATO.md è a 31.905 parole (21.125 alla nascita), RITMO 22.289, la coda 30.668.",
+      "falla": false
+    },
+    {
+      "id": "AR-1035",
+      "gravita": "bloccante",
+      "esito": "ancora_vero",
+      "prova": "node -e che prende le regole isOk/isFail vive da pannello/src/lib/marketplace-db.ts:681-682 e le prova sugli stati veri dei trasferimenti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "AWAITING_REMITTANCE → completato · TRANSFERRED → completato · REFUNDED → in attesa · CASH_IN_STORE → in attesa · FAILED/REVERSED → fallito",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il codice è quello della scheda (:676-693, gli annullati restano dentro conIncasso). Lo leggono api/metriche/route.ts:104 e page.tsx:636 («Payout ai negozi», fonte «Stripe»). Numero sbagliato, non un accesso.",
+      "falla": false
+    },
+    {
+      "id": "AR-142",
+      "gravita": "bloccante",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-206",
+      "gravita": "bloccante",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-518",
+      "gravita": "bloccante",
+      "esito": "cambiato",
+      "prova": "node -e su registro-fatti.json (ad.uso-e-crediti) · git log --author=\"AD MyCity VPS\"",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "registro: «Il server dell'AD resta spento per sempre» (Nicola, 24/11 21:22); ultimo commit del server su main: 2026-09-01 12:14",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il server non lavora più per decisione firmata, quindi «lavora e non pubblica» non vale più. Resta da decidere che fine fanno i commit mai pubblicati sul disco del server spento: da qui non si vede, è una decisione di Nicola.",
+      "falla": false
+    },
+    {
+      "id": "AR-568",
+      "gravita": "bloccante",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/la-penna-che-si-poteva-scegliere.test.mjs · cervello/costo-ai.mjs:20, 210, 262-263, 271",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "10 verdi su 10: la porta dei sensori timbra l'origine e il cieco non sovrascrive chi vede; costo-ai.mjs scrive ancora diretto anche con --json",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Riparato per verifica-sensori. Restano costo-ai.json, uno dei tre file del caso, che si riscrive senza freno (JSON_MODE è letto solo dopo writeFileSync), e la clausola (d) sul cancello. sensori-non-calpestati.test.mjs non lanciato: chiama un host Supabase finto in rete.",
+      "falla": false
+    },
+    {
+      "id": "AR-801",
+      "gravita": "bloccante",
+      "esito": "non_verificabile",
+      "prova": "MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md:874-889 (card #174)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "la card dice «FATTA 2026-08-26 17:41»: negozio_id aggiunto su 3.281 righe e reso obbligatorio, con la prova nei due versi",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La colonna vive nel database vero, vietato da qui. La scheda è ferma a «in-corso» ma la memoria la dà fatta: per chiuderla basta una lettura di information_schema.columns.",
+      "falla": false
+    },
+    {
+      "id": "AR-802",
+      "gravita": "bloccante",
+      "esito": "non_verificabile",
+      "prova": "grep -lir \"create policy\" pannello/sql/ | xargs grep -li negozio · cervello/bottega/testo-lavoro.mjs:134",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nel repo nessun SQL di policy per negozio; il filtro resta a valle e il commento dice che le righe degli altri negozi «sono arrivate fin qui e sono state scartate»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Le policy vivono nel database vero (vietato). Nel repo niente dice che siano state scritte, quindi è probabilmente ancora vero. Diventa una falla quando entra il secondo negozio-bottega.",
+      "falla": false
+    },
+    {
+      "id": "AR-978",
+      "gravita": "bloccante",
+      "esito": "cambiato",
+      "prova": "node -e su registro-fatti.json (ad.uso-e-crediti) · git log --author=\"AD MyCity VPS\"",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "server spento per sempre per decisione di Nicola (24/11); i lavori con l'IA li fa l'AD nel cloud chiamato da n8n; ultimo commit del server 2026-09-01 12:14",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il silenzio del server ora è una regola firmata, e il fix proposto (riaccenderlo) la contraddice. Che le cadenze partano da sole via n8n non si prova da qui (n8n e il database sono vietati).",
+      "falla": false
+    },
+    {
+      "id": "AR-980",
+      "gravita": "bloccante",
+      "esito": "ancora_vero",
+      "prova": "bash <scratchpad>/ar980/prova.sh (un remoto finto, un clone «cloud» che scrive la card #10-A e uno «server» che scrive la #10-B, poi pubblica_memoria della copia)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "RC_PUBBLICA=1, la card B non arriva al remoto: il rebase va in conflitto, l'abort è pulito e la spinta fallisce",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Aperto secondo il criterio della scheda stessa: gate-pubblicazione.sh non chiama conflitti-memoria.mjs. Latente: chi lo chiama (giro.sh, lib-cadenza.sh, monitora.sh) gira solo sul server, spento per decisione.",
+      "falla": false
+    },
+    {
+      "id": "AR-983",
+      "gravita": "bloccante",
+      "esito": "cambiato",
+      "prova": "cervello/worker.sh:1500 · cervello/costo-ai.mjs:25, 139-143, 173-178 · registro ad.uso-e-crediti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "il messaggio promette ancora «aspetta il giorno nuovo (il contatore si azzera)»; la soglia di 2.000.000 vale per il giorno e per le 6 ore; non esiste la regola «freno chiuso = guasto»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il codice del freno è intatto, ma il worker non si riaccende per decisione firmata: la riaccensione che scatta di nuovo non avverrà. Le regole di consumo nuove (tetto mensile per negozio) stanno nel registro.",
+      "falla": false
+    },
+    {
+      "id": "AR-070",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "cervello/sentinella-dati.mjs:725 · pannello/src/lib/sentinelle.ts:84 · pannello/src/app/api/alert/route.ts:81 · registro prodotto.spente-al-lancio",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nessuna soglia sul calo della conversione, solo «calo ordini»; il Pannello avvisa da 3 carrelli abbandonati e mostra l'imbuto avviati→pagati dal database",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "PostHog è spento per regola firmata (3/12 01:46), quindi quella strada è chiusa. L'abbandono ora si vede a conteggio; manca un sensore sul tasso di conversione, possibile anche dal database.",
+      "falla": false
+    },
+    {
+      "id": "AR-090",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-1000",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e: giudicaCoda (cervello/salute.mjs:477-488) su 72 lavori in attesa del 26/9 e 1 in corso del 7/10, con le colonne vere created_at e updated_at",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "{\"esito\":\"ok\",\"detto\":\"nessun lavoro appeso in coda\"}; coi nomi inventati creato_il e aggiornato_il esce «rotto»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "salute.mjs:847 chiede ancora creato_il e aggiornato_il, quindi la domanda al database fallisce. Corretta la domanda, il giudice darebbe comunque ok sui valori vuoti. Il difetto è intero.",
+      "falla": false
+    },
+    {
+      "id": "AR-1001",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e: giudicaBattito (cervello/salute.mjs:491-498) con le sole 3 righe della Cabina fresche di 10 ore e worker:ultimo vecchio di 9 giorni",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "{\"esito\":\"ok\",\"detto\":\"ultima scrittura 10 ore fa (cuore:eseguite)\"}",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Logica invariata; pannello/src/app/api/heartbeat/route.ts:95-96 scrive ancora cuore:*. Latente col server spento, ma chiunque lanci salute.mjs con le chiavi riceve un verde falso.",
+      "falla": false
+    },
+    {
+      "id": "AR-1003",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/letargo.mjs --json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "livello RISPARMIO per «salute macchina 4 (<40)» letto da sentinella-dati del 2026-08-21 20:41; cautela «cassa €0» senza data; quota del giorno 36,25% presa dal 2026-09-01",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Peggiorato: il voto ha 105 giorni (la scheda diceva 56) e nessuna cautela dice che è vecchio. Solo la quota della sessione è segnata «non valutata».",
       "falla": false
     }
   ],
