@@ -19,7 +19,7 @@ Non devi scrivere niente: i testi sono già pronti. Il feed ha una regola sempli
 ## Cosa devi fare
 - **Dire sì o no al calendario.** Se vuoi cambiare un pezzo, dimmi la data. Niente esce senza il tuo via (pubblicare è 🔴).
 - **Confermare i profili.** Il nome `@mycity.piacenza` è «da aprire»: non so se esistono già su Instagram, Facebook e TikTok.
-- **Chiedere il via al titolare di Pane Quotidiano** per i 3 pezzi che lo nominano (10, 17 e 28 dicembre: benvenuto e due prodotti della settimana). Ci serve il suo ok a nome, indirizzo e post collaborativo. Se non lo dà, si sostituiscono con pezzi generici.
+- **Chiedere il via al titolare di Pane Quotidiano** per i 3 pezzi che lo nominano (10, 17 e 28 dicembre: la presentazione e due prodotti della settimana). Ci serve il suo ok a nome, indirizzo e post collaborativo. Se non lo dà, si sostituiscono con pezzi generici.
 - **Far leggere a un piacentino** i pezzi con modi di dire, piatti e curiosità (16, 20, 11, 25, 27 dicembre): sono segnati [DA VALIDARE].
 - **Guardare le prime foto AI** prima di fidarti dei prompt (vedi sotto, «Cosa non ho verificato»).
 
@@ -43,7 +43,7 @@ Pilastri del feed: Piacenza che ami 9 · Come funziona 6 · Dietro la saracinesc
 
 Le **storie** hanno sempre lo stesso ritmo: 8:00 buongiorno o gancio, 13:00 interazione (sondaggio, quiz, domanda), 20:30 invito o dietro le quinte. Gli adesivi si mettono a mano nell'app: nel JSON c'è scritto quale e con che testo. Su TikTok le storie sono facoltative.
 
-I **due formati ricorrenti** vivono sul sito. «Benvenuto su MyCity» esce il 10/12, «Il prodotto della settimana» il 17 e il 28/12. Per ora si usano solo con Pane Quotidiano e senza prezzi in grafica.
+I **due formati ricorrenti** vivono sul sito. «Ti presentiamo» esce il 10/12 (Pane Quotidiano è su MyCity da agosto: «Benvenuto su MyCity» resta per i negozi che entrano davvero), «Il prodotto della settimana» il 17 e il 28/12. Per ora si usano solo con Pane Quotidiano e senza prezzi in grafica.
 
 **Il link** ha sempre i parametri di tracciamento: `utm_campaign=mycity-2026-12`. Su Facebook va nel primo commento. I pezzi per i titolari non hanno link: l'invito è scrivere «ENTRO» in messaggio privato.
 
@@ -64,7 +64,7 @@ I **due formati ricorrenti** vivono sul sito. «Benvenuto su MyCity» esce il 10
 
 | Giorno | Ora | Formato | Titolo | Pilastro | Per chi | Storie 8:00 · 13:00 · 20:30 |
 |---|---|---|---|---|---|---|
-| gio 10/12 | 18:30 | reel | Benvenuto su MyCity: Pane Quotidiano, bio dal 1976 | Dietro la saracinesca | piacentini | gancio · quiz · link |
+| gio 10/12 | 18:30 | reel | Ti presentiamo Pane Quotidiano, bio dal 1976 | Dietro la saracinesca | piacentini | gancio · quiz · link |
 | ven 11/12 | 18:30 | carosello | 5 cose da mangiare per sentirsi piacentini | Piacenza che ami | piacentini | sondaggio · quiz · invito |
 | sab 12/12 | 18:30 | reel | Stanotte arriva Santa Lucia | Stagione e comunità | piacentini | gancio · sondaggio · domanda |
 | dom 13/12 | 11:30 | reel | Quanto costa entrare su MyCity? Niente | Hai un'attività? Entra gratis | titolari | gancio · quiz · domanda |

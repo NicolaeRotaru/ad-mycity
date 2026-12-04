@@ -14,7 +14,7 @@ colore: verde per il piano e le bozze; rosso per ogni pubblicazione, per scriver
 Apriamo i social dei tuoi due siti, MyCity e SDG, su Instagram, Facebook e TikTok.
 Ogni giorno, per ogni marchio, escono **un contenuto nel feed e tre storie**. Il feed è fatto soprattutto di reel.
 Non si spende in pubblicità. La gente si raggiunge con i contenuti che le persone si mandano fra loro, con i momenti della città e con i negozi che ripubblicano.
-Esempio: il 10 dicembre MyCity pubblica il reel «Benvenuto su MyCity: Pane Quotidiano», con la pagina vera del negozio sul sito. Se il titolare lo ripubblica, lo vedono i suoi clienti, cioè proprio la gente del centro.
+Esempio: il 10 dicembre MyCity pubblica il reel «Ti presentiamo Pane Quotidiano», con la pagina vera del negozio sul sito. Se il titolare lo ripubblica, lo vedono i suoi clienti, cioè proprio la gente del centro.
 
 ## Cosa cambia per te
 - I testi dei primi 30 giorni sono scritti: 120 pezzi per marchio, cioè 30 nel feed e 90 storie.

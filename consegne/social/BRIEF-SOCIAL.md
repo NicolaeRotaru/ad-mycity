@@ -39,7 +39,10 @@ Gli altri numeri NON si inventano.
 - Cosa fa: digitalizza le attività locali di Piacenza e promuove i loro prodotti e servizi attraverso il marketplace.
 - Per i negozi è **gratis** entrare e stare su MyCity. Si paga il 10% solo su quello che si vende tramite la piattaforma.
   I servizi (sito, social, Google, foto e video) sono a parte, negli abbonamenti realizzati da SDG.
-- Consegna: 3 € per tutto il carrello, +1 € per ogni negozio in più. Fasce orarie scelte dal cliente
+- Consegna: nei testi si scrive sempre **«da 3 €»**, mai «3 €» da solo. La regola vive nel fatto `consegna.promessa` di
+  `MyCity-Vault/90-Memoria-AI/registro-fatti.json` e si rilegge da lì: 3 € di base per tutto il carrello, +1 € per ogni
+  negozio in più, +1 € per ogni negozio dove la spesa sta sotto i 10 €, +1 € per la consegna veloce in 30-60 minuti
+  (compresa se c'è già l'euro della spesa piccola). Fasce orarie scelte dal cliente
   (7:30-9 · 9-11 · 11-13 · 13-16:30 · 16:30-18 · 18-19:30 · 19:30-21). Fino a 5 km dal negozio. **Ritiro in negozio gratis.**
 - Pagamento: contanti alla consegna. **La carta non va promessa** (è ancora spenta finché Nicola non la accende).
 - Negozi veri oggi: **uno solo, Pane Quotidiano** (pane, miele biologico di acacia, tiglio, castagno, propoli…).

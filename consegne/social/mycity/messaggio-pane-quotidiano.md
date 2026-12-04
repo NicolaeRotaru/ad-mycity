@@ -11,10 +11,10 @@ colore: rosso (si scrive a una persona vera: lo manda Nicola)
 
 ## In parole semplici
 Questo è il messaggio da mandare al titolare di Pane Quotidiano. Gli chiede il permesso di nominare il suo negozio nei social di MyCity.
-Esempio: il 10 dicembre il video di benvenuto dice «Pane Quotidiano, Via Calzolai 25».
+Esempio: il 10 dicembre il video che lo presenta dice «Pane Quotidiano, Via Calzolai 25».
 
 ## Cosa cambia per te
-Se dice sì, tre contenuti di dicembre mostrano un negozio vero: il benvenuto del 10, il kefir di capra del 17 e il pesto bio del 28.
+Se dice sì, tre contenuti di dicembre mostrano un negozio vero: la presentazione del 10, il kefir di capra del 17 e il pesto bio del 28.
 
 ## Cosa devi fare
 Mandarlo tu, a voce, al telefono o su WhatsApp. Poi dimmi cosa ha risposto.
@@ -25,7 +25,7 @@ Non so se Pane Quotidiano ha un profilo Instagram o Facebook suo. Senza un profi
 ## Il messaggio da mandare
 
 Ciao, sono Nicola di MyCity. Il 3 dicembre apriamo i profili di MyCity su Instagram, Facebook e TikTok.
-Vorremmo presentare Pane Quotidiano come il primo negozio di MyCity: un video di benvenuto il 10 dicembre e due «prodotto della settimana», il kefir di capra il 17 e il pesto bio il 28.
+Vorremmo presentare Pane Quotidiano come il primo negozio di MyCity: un video di presentazione il 10 dicembre e due «prodotto della settimana», il kefir di capra il 17 e il pesto bio il 28.
 Useremmo solo il nome del negozio, l'indirizzo di Via Calzolai e le pagine del vostro negozio su MyCity, con le foto dei prodotti che ci sono già. Niente prezzi e niente foto di persone.
 Se vi va, il video esce anche sul vostro profilo come post in collaborazione: così lo vedono i vostri clienti.
 Vi va bene? Se volete prima vedere i video, ve li mando.

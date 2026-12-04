@@ -343,7 +343,7 @@
     "commento": "Kefir di capra: lo proveresti? Sì o no.",
     "pilastro": "Dietro la saracinesca",
     "obiettivo": "visite al sito",
-    "titolo": "Benvenuto su MyCity, Pane Quotidiano: indovina cosa c'è nel vasetto",
+    "titolo": "Ti presentiamo Pane Quotidiano: indovina cosa c'è nel vasetto",
     "gancio": "Indovina cos'è. Hai 3 secondi.",
     "scene": [
       {
@@ -397,8 +397,8 @@
       {
         "durata": 3,
         "voce": "Bio dal 1976. E adesso lo ordini da casa.",
-        "testo": "Bio dal 1976. Ora su MyCity.",
-        "sotto": "ritiro gratis o consegna 3 €",
+        "testo": "Bio dal 1976. Lo trovi su MyCity.",
+        "sotto": "ritiro gratis o consegna da 3 €",
         "foto": "mc1210v-g",
         "stile": "frase"
       },
@@ -482,8 +482,8 @@
       "umore": "caldo",
       "bpm": 92
     },
-    "didascalia": "Indovina cos'è, prima della risposta.\n\nHummus di ceci biologico senza aglio, kefir di latte di capra biologico, Pesto Genovese Bio e un budino: li trovi da Pane Quotidiano, in Via Calzolai 25 a Piacenza, alimenti bio e dietetici dal 1976.\n\nOra li ordini su MyCity: ritiro in negozio gratis, oppure te li portano con 3 € per tutto il carrello, nella fascia che scegli tu. Paghi in contanti alla consegna.\n\nE tu, il kefir di capra lo proveresti? Sì o no, qui sotto. Il link è in bio.",
-    "testo_tiktok": "Indovina cos'è: hummus, kefir di capra, pesto bio. Pane Quotidiano, Via Calzolai 25 a Piacenza, bio dal 1976. Ora su MyCity: spesa a domicilio a Piacenza o ritiro gratis.",
+    "didascalia": "Indovina cos'è, prima della risposta.\n\nHummus di ceci biologico senza aglio, kefir di latte di capra biologico, Pesto Genovese Bio e un budino: li trovi da Pane Quotidiano, in Via Calzolai 25 a Piacenza, alimenti bio e dietetici dal 1976.\n\nSu MyCity li ordini da casa: ritiro in negozio gratis, oppure te li portano da 3 € per tutto il carrello, nella fascia che scegli tu. Paghi in contanti alla consegna.\n\nE tu, il kefir di capra lo proveresti? Sì o no, qui sotto. Il link è in bio.",
+    "testo_tiktok": "Indovina cos'è: hummus, kefir di capra, pesto bio. Pane Quotidiano, Via Calzolai 25 a Piacenza, bio dal 1976. Lo trovi su MyCity: spesa a domicilio a Piacenza o ritiro gratis.",
     "hashtag": [
       "#piacenza",
       "#bio",
@@ -735,7 +735,7 @@
       {
         "durata": 2.5,
         "voce": "Consegna tre euro. O ritiri gratis.",
-        "testo": "Consegna 3 €. Ritiro gratis.",
+        "testo": "Consegna da 3 €. Ritiro gratis.",
         "sotto": "per tutto il carrello",
         "foto": "mc1219v-g",
         "stile": "frase"
@@ -820,8 +820,8 @@
       "umore": "ironico",
       "bpm": 112
     },
-    "didascalia": "Stesso sabato prima di Natale, stessa città.\n\nLui gira per parcheggiare, si perde nella folla e torna con la borsa rotta. Lei ha ordinato la sera prima dal divano su MyCity, e la spesa arriva nella fascia che ha scelto.\n\nIl bello è che il negozio è lo stesso: quello di Piacenza, di sempre. Consegna 3 € per tutto il carrello, oppure ritiro in negozio gratis.\n\nTu sei lui o lei? Mandalo a chi gira ancora per parcheggiare.",
-    "testo_tiktok": "Sabato prima di Natale a Piacenza: tu giri per parcheggiare o hai già ordinato dal divano? Spesa a domicilio a Piacenza con MyCity: consegna 3 € o ritiro gratis.",
+    "didascalia": "Stesso sabato prima di Natale, stessa città.\n\nLui gira per parcheggiare, si perde nella folla e torna con la borsa rotta. Lei ha ordinato la sera prima dal divano su MyCity, e la spesa arriva nella fascia che ha scelto.\n\nIl bello è che il negozio è lo stesso: quello di Piacenza, di sempre. Consegna da 3 € per tutto il carrello, oppure ritiro in negozio gratis.\n\nTu sei lui o lei? Mandalo a chi gira ancora per parcheggiare.",
+    "testo_tiktok": "Sabato prima di Natale a Piacenza: tu giri per parcheggiare o hai già ordinato dal divano? Spesa a domicilio a Piacenza con MyCity: consegna da 3 € o ritiro gratis.",
     "hashtag": [
       "#piacenza",
       "#natalepiacenza",
