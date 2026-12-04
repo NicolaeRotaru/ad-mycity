@@ -1,0 +1,25 @@
+{
+  "sessione": "N01",
+  "repo": "N8N",
+  "commit": "827a9b63ec3dfe48d113dda45a0015b39fbb5628",
+  "aggiornato": "2026-12-04 12:13",
+  "finita": false,
+  "lotti": [
+    { "id": "L01", "esito": "in_corso", "perche": null },
+    { "id": "L02", "esito": "in_corso", "perche": null },
+    { "id": "L03", "esito": "in_corso", "perche": null },
+    { "id": "L04", "esito": "in_corso", "perche": null },
+    { "id": "L05", "esito": "in_corso", "perche": null },
+    { "id": "L06", "esito": "in_corso", "perche": null },
+    { "id": "L07", "esito": "in_corso", "perche": null },
+    { "id": "L08", "esito": "in_corso", "perche": null }
+  ],
+  "copertura": { "file_letti_interi": [], "file_letti_in_parte": [], "file_eseguiti": [], "non_guardato": [] },
+  "difetti": [],
+  "semplificazioni": [],
+  "scartati": [],
+  "regressioni": [],
+  "numeri": [],
+  "domande_per_nicola": [],
+  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+}
