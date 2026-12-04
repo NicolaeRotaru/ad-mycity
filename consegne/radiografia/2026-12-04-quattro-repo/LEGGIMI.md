@@ -11,8 +11,8 @@ per: le sessioni Q01-Q04 (qualità del codice di mycity), N01 (N8N), G01 (SDG, c
 
 ## In parole semplici
 Nicola ha chiesto il 4/12 di guardare tutte e quattro le repo, ogni codice e ogni parola. Il sito ha già la sua
-radiografia (cartella `2026-12-04-funzione`); queste sessioni guardano il resto: com'è scritto il codice di mycity,
-N8N, SDG, la macchina. Un esempio: la sessione Q01 dà ogni lotto di file dei pagamenti a un aiutante nuovo, che torna
+radiografia, in un'altra cartella. Queste sessioni guardano il resto. Sono quattro cose: com'è scritto il codice di
+mycity, N8N, SDG e la macchina. Un esempio: la sessione Q01 dà ogni lotto di file dei pagamenti a un aiutante nuovo, che torna
 con poche righe: cosa si può togliere, cosa è scritto due volte, cosa è lento o insicuro.
 
 ## Cosa cambia per te

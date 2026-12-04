@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-03 22:20
+aggiornato: 2026-12-04 12:15
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-04 12:05 | AD (`session_015BmpnW4QoDwhmAxcHqAVrd`) | **«Fai partire la radiografia più grande, completa e profonda… nelle 4 repo»**, più la qualità del codice di mycity, solo analisi. Tutto il piano, tetto 1.150 $, minori dappertutto. Due registe: **A, il sito** (`…XhieX5vzEu923SLVn`, ramo `claude/busy-cray-zr9sr5-sito`) e **B, il resto** (`…W3DcqnzLUCVrMvQ9q`, ramo `claude/busy-cray-zr9sr5-quattro`). Riferiscono all'AD. PR in bozza NicolaeRotaru/ad-mycity#1204 |
 | 2026-12-03 22:20 | AD (chat dell'AD, `…R8112LdmCd4X3XGs6PCLVc`) | **«Crea un'intera squadra di senior ed esperti che mi aiutano a convincere i negozi/botteghe ad entrare».** Sono nati otto senior, con vendite come capofila. I comandi sono «convinci [negozio]», «allenami per [negozio]», «com'è andata da [negozio]» e «chi mi presenta qualcuno?». Dettaglio: `MyCity-Vault/07-Agenti/SQUADRA-CONQUISTA-NEGOZI.md`. Da ora i senior sono 128. |
 | 2026-12-03 21:45 | La chat dell'AD sui gravi del sito (`…m6CRB`), sera | **«unisci, unisci, unisci, lascia».** Si uniscono email «nuovo ordine» senza indirizzo, alimenti senza allergeni e recensioni nascoste. Il voto senza Google resta fuori. La migrazione delle recensioni prende il numero 999zo e non si applica: «ok migrazioni» non è ancora arrivato. |
 | 2026-12-03 20:42 | all'AD in `…YcMyL3jW`. La mette in pratica la regia sesta, `…ZJTEGfb4phArr8QJ3` | **Tre risposte sulla chiusura della ricerca completa del 2/12.** ① Strada A: il programma che scrive il registro cambia. Un ricontrollo su una voce già chiusa da una riparazione diventa una nota, e la voce resta chiusa. Serve una prova che diventa rossa se la regola si rompe. Chi la costruisce non la collauda. ② La voce «Le foto dei resi restano pubbliche…» diventa riservata nel registro. ③ Anche la voce «Un buono regalo valido non si riesce a riscattare…». Per tutte e due vale solo il registro: la storia e i rami non si riscrivono, perché non si cancella niente. Se il testo vecchio resta in un file vivo che non è storia, prima si avvisa l'AD. |

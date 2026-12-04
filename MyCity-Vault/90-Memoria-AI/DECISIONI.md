@@ -2352,3 +2352,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Numeri:** voci aperte da 310 a 374; gravi aperti da 32 a 86. Costo 799,41 $ contro un preventivo atteso di 599,7 $.
 - **Da sapere:** la NicolaeRotaru/ad-mycity#1197 è stata unita alle 22:43 dall'account di Nicola, con dentro il cambio del programma, prima del verdetto del terzo collaudo. La chiusura continua sullo stesso ramo, e l'AD apre la richiesta nuova.
 - **Colore:** 🟡 memoria e registro, firmati da Nicola con la strada B e le risposte delle 20:42.
+
+## 2026-12-04 12:05 — Radiografia delle quattro repo: tutto il piano, tetto 1.150 $ (🟡, firmato da Nicola)
+- **Chi e quando:** Nicola, chat all'AD (`session_015BmpnW4QoDwhmAxcHqAVrd`), 4/12 verso le 11:56: «fai partire la radiografia più grande, completa e profonda che riesci a fare… nelle 4 repo». Poi: anche la qualità del codice di mycity, «da vero senior», più leggero, leggibile, sicuro e veloce, «adesso lo analizzi e basta».
+- **Le risposte alla fermata 1 (12:05):** tutto il piano, tetto 1.150 $ per tutto; quota letta in app sotto il 30%; minori cercati dappertutto, anche sito e macchina. La regola ⑳ è sospesa solo per questa radiografia.
+- **Cosa:** parte A, il sito: profilo `funzione` sui 10 commit dopo la ricerca del 2-3/12, tetto 200 $. Parte B, 14 sessioni, tetto 950 $: la qualità del codice di mycity, N8N e SDG (mai radiografati), i fatti uguali fra le repo, i segreti e i dati personali, la macchina (ultima radiografia totale l'11/8). Prima onda di ogni parte come pilota.
+- **Perché così:** il sito è stato guardato da cima a fondo il 2-3/12 (799 $), quindi qui solo il codice nuovo. Il resto non l'aveva mai guardato nessuno, o non da agosto.
+- **Il freno del ritmo:** sulla macchina si chiude un difetto ogni 5 aperti (novembre 0,18). Nicola ha scelto lo stesso la ricerca nuova; il ricontrollo dei 374 aperti viene nella prima onda.
+- **Colore:** 🟡, spesa sotto il tetto firmato. Le correzioni restano fuori: solo analisi. PR in bozza NicolaeRotaru/ad-mycity#1204; regista A `session_015BmpnXhieX5vzEu923SLVn`, regista B `session_015BmpnW3DcqnzLUCVrMvQ9q`.
+

@@ -1,14 +1,26 @@
 ---
 tipo: quaderno di bordo della regia
 data: 2026-12-04 12:55
-radiografia: consegne/radiografia/2026-12-04-quattro-repo (parte B) e consegne/radiografia/2026-12-04-funzione (parte A)
+radiografia: consegne/radiografia/2026-12-04-quattro-repo
+parte_a: consegne/radiografia/2026-12-04-funzione
 ---
 # Regia della radiografia delle quattro repo (4/12)
 
-**In parole semplici.** Si guardano tutte e quattro le repo: il codice nuovo del sito, com'è scritto il codice di mycity, N8N, SDG e la macchina.
-**Cosa cambia per te.** Due registe lavorano insieme: una per il sito, una per il resto. Ti scrivono solo alle fermate.
-**Cosa devi fare.** Niente fino alla fine, salvo un tetto passato, un pilota bocciato o un clic che solo tu puoi dare.
-**Cosa non ho verificato.** Le regole nuove (LEGGIMI, valida.mjs, sorveglia.sh) non hanno ancora girato su sessioni vere.
+## In parole semplici
+Questo è il quaderno della regista che guarda tutto tranne il sito. Si guardano quattro cose: com'è scritto il codice di mycity, N8N, SDG e la macchina. Un esempio: la prima onda apre cinque sessioni insieme. Una di queste guarda il codice dei pagamenti di mycity.
+
+## Cosa cambia per te
+Due registe lavorano insieme: una per il sito, una per il resto. Ti scrivono solo alle fermate.
+
+## Cosa devi fare
+Niente fino alla fine. Ti scrivono solo se si passa un tetto, se la prova della prima onda va male, o se serve un tuo clic.
+
+## Cosa non ho verificato
+Le regole nuove di questa cartella non hanno ancora guidato sessioni vere.
+
+---
+
+## Dettagli tecnici
 
 ## Le scelte di Nicola (4/12/2026 12:05, all'AD in session_015BmpnW4QoDwhmAxcHqAVrd)
 - «Fai partire la radiografia più grande, completa e profonda che riesci a fare»; poi (12:20): anche la qualità del codice di mycity, «da vero senior, più leggero e più facile da leggere, sicuro, performante», **solo analisi, niente modifiche**.
@@ -59,3 +71,4 @@ manca, ci si ferma e lo si dice all'AD con i numeri.
 ## Stato
 - 4/12 12:55: preparato dall'AD. Lotti: `python3 -I <Q>/lotti.py <ad> <mycity> <N8N> <SDG>`, nessun file fuori. Prossimo passo: l'AD apre la regista A e la regista B.
 - 4/12 12:13: regista B aperta (session_015BmpnW3DcqnzLUCVrMvQ9q). `SHA_B` = 49afe81 (schede col suo id). Onda B1 aperta: Q01, N01, G01, M01, M02, ultracode spento, ids in `sessioni.json`. Quota: consentita, niente extra. Prossimo passo: sorveglianza muta, primo push atteso entro le 12:25.
+- 4/12 12:22: le cinque di B1 hanno spinto il primo referto, tutti verdi. Unito il ramo dell'AD (6eb9e1c: schede, LEGGIMI e REGIA coi quattro blocchi per la CI); nelle schede resta l'id della regista. Le figlie di B1 non cambiano. Le onde B2 e B3 partono dalla punta di questo ramo.
