@@ -1,7 +1,7 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:36",
+  "aggiornato": "2026-12-04 14:38",
   "finita": false,
   "lotti": [
     {
@@ -1084,8 +1084,8 @@
       "repo": "mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
     },
     {
       "trovato_da": "L05",
@@ -1137,8 +1137,8 @@
       "trovato_da": "L03",
       "repo": "mycity",
       "dimensione": "migrazioni-database",
-      "titolo": "Trentacinque migrazioni vecchie, rilanciate per sbaglio, girano senza errori e disfano decisioni prese dopo: torna il regalo da 5 euro e i negozi non si iscrivono più",
-      "severita": "grave",
+      "titolo": "Molte delle prime migrazioni, rilanciate a mano per sbaglio, disfano decisioni prese dopo, eppure si dicono «ripetibili senza paura» in testa",
+      "severita": "minore",
       "file": "migrations/004_no_admin_approval.sql:2 · migrations/027_growth_engagement_foundations.sql:3 · migrations/029_welcome_credit_search_fts_price_alert.sql:11-50 · migrations/070_storage_and_rls_hardening.sql:28 · migrations/168_niente_regali_in_euro_e_punti_spenti.sql:47-48",
       "descrizione": "Ho rilanciato UNA volta ciascuna delle prime 71 migrazioni su una copia del database finale (297 applicate) e confrontato 2.591 oggetti del catalogo. 35 file su 71 girano senza nessun errore e riscrivono lo stato di oggi con quello di mesi fa: in tutto 35 funzioni e 133 regole di accesso tornano vecchie, più 13 colonne, 5 vincoli, 3 indici, 2 trigger, 2 viste e una tabella tolta (business_orders) che rinasce. Altri 10 falliscono, e 4 di questi (024, 029, 035, 036) lasciano comunque dentro le istruzioni prima dell'errore se lanciati fuori da una transazione. 25 dei 35 file dicono in testa «Idempotente» o «Sicura da ri-eseguire» (004:2 «Idempotente: ri-eseguibile senza errori»), cioè invitano proprio il rilancio a mano. Lo script del rilascio è protetto dal registro, ma il 9/9/2026 il rilancio a mano è già successo in produzione (lo racconta docs/migrazioni-baseline-produzione.md) e la 161 ha dovuto ri-togliere business_orders.",
       "impatto": "Se qualcuno rilancia la 027 e la 029 dall'editor SQL, ogni nuovo cliente riceve 100 punti (5 euro) e la notifica «Hai €5 di sconto», contro la decisione della 168 «niente regali in euro». Se rilancia la sola 004, ogni negozio che si iscrive viene rifiutato dal database (vincolo chk_approvazione_coerente): è il guasto del 9 settembre.",
@@ -1151,8 +1151,8 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-041",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "security nuovo (verificatore V3): prova adattata ai suoi database, uscita 1. Rilanciata la 004, l iscrizione di un negozio è rifiutata dal vincolo chk_approvazione_coerente, in ogni modo di lancio. Rilanciate 027 e 029 con psql semplice, il nuovo cliente riceve 100 punti. Con ON_ERROR_STOP e --single-transaction, come lo script del rilascio, la 029 esce con 3 («cannot change return type», riga 222) e torna indietro: 0 punti. Quindi «girano senza errori» non vale per tutte; il conteggio 35/133 non l ha rifatto. Peso da grave a minore: applica-migrazioni-mancanti.sh salta ogni file registrato, e migrazioni-a-mano.yml e deploy-dopo-ci.yml chiamano solo quello. Resta l errore umano dall editor SQL (già successo il 9/9, oggi vietato da una regola scritta), e la scritta «Idempotente» falsa che invita a farlo.",
       "perimetro_altrui": null,
       "riservato": false
     },
