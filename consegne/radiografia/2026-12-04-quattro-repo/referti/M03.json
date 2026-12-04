@@ -1,7 +1,7 @@
 {
   "sessione": "M03",
   "base": "5dcbed3ee1886678bc1dc20724dee81468251f43",
-  "aggiornato": "2026-12-04 14:12",
+  "aggiornato": "2026-12-04 14:14",
   "finita": true,
   "lotti": [
     {
@@ -3898,8 +3898,8 @@
   "conto": {
     "agenti": 12,
     "permesso_regista": "regista B, 13:41: spesa fino a 90 $ in tutto (dal risparmio dell'onda), agenti dentro il tetto di 12, verificatori a gruppi",
-    "usd": null,
-    "usd_perche": "da scrivere dopo il push: get_session letto dopo l ultimo push (LEGGIMI §4-bis)",
+    "usd": 73.41,
+    "usd_perche": "usage.cost_usd di get_session letto dopo il push del referto finito (c449a56), alle 13:53 UTC; questo ultimo commit aggiunge pochi centesimi",
     "token_sessione": {
       "agenti": 1,
       "agenti_misurati": 1,
