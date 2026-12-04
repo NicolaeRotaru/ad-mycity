@@ -40,7 +40,7 @@ Esempio: il reel del lancio, lunedì 7 dicembre, va in pubblicità per sette gio
 
 **Cosa devi fare tu.** Leggere il piano e scrivere «ok 296». Prima del 7 dicembre servono i profili aperti (card #285), un account Meta Business e un tuo metodo di pagamento. Ogni sponsorizzazione la fai partire tu da Gestione inserzioni: io ti dico quando e con quali impostazioni.
 
-**Cosa non ho verificato.** Quanti titolari si raggiungono e quanto costa un messaggio: Meta lo dice solo con l'inserzione pronta. E i nomi dei gruppi di titolari su Meta, che cambiano spesso.
+**Cosa non ho verificato.** Il numero di titolari raggiunti e il prezzo di ogni messaggio: Meta li mostra solo con l'inserzione pronta. E i nomi dei gruppi di titolari su Meta, che cambiano spesso.
 
 Cosa cambia: 100 € in tutto, al massimo 3 € al giorno, solo ai titolari di Piacenza. Una sponsorizzazione si ferma se un messaggio costa più del doppio che nel lancio. Il finale del 28 gennaio si sponsorizza solo se le vetrine accese sono più di una: se no, i suoi 4 € tornano nella riserva.
 Se va bene: lunedì 7 dicembre alle 20:30, appena esce il lancio, ti mando le impostazioni della prima sponsorizzazione.
@@ -49,9 +49,9 @@ Dettagli: il piano è `consegne/social/campagne/2027-01-piacenza-accesa/PIANO-PU
 
 ---
 
-### 🔴 #295 — Fai controllare a un esperto che la campagna non sia un concorso a premi, prima del 7 dicembre · 🗄️ superata 2026-12-04 00:24 (accodata 2026-12-03 23:20) · @legale-privacy
+### 🔴 #295 — Fai controllare a un esperto che la campagna non sia un concorso a premi · 🗄️ superata 2026-12-04 00:24 · @legale-privacy
 
-**Stato:** 🗄️ SUPERATA 2026-12-04 00:24. La campagna ora parla solo ai titolari (Nicola, 2026-12-04 00:10): niente più nomine dei cittadini e niente video regalati alle botteghe scelte, quindi il dubbio sul concorso a premi non c'è più. La card resta qui come storia.
+**Stato:** 🗄️ SUPERATA 2026-12-04 00:24, accodata 2026-12-03 23:20 per il via del 7 dicembre. La campagna ora parla solo ai titolari (Nicola, 2026-12-04 00:10): niente più nomine dei cittadini e niente video regalati alle botteghe scelte, quindi il dubbio sul concorso a premi non c'è più. La card resta qui come storia.
 
 **In parole semplici.** Nella campagna di MyCity le persone scrivono il nome di una bottega, e noi ne scegliamo fino a tre a settimana per dedicare loro un video. Chi scrive non riceve niente e non compra niente. Per questo, secondo me, non è un concorso a premi.
 C'è però un dubbio. La legge sui concorsi (DPR 430/2001) vale anche per i premi dati ai negozianti. Un video regalato a una bottega scelta perché la nominano in tanti potrebbe essere letto così.
@@ -121,7 +121,7 @@ Il ritmo resta quello che hai deciso. La campagna prende il posto dei pezzi del 
 - L'avviso sul telefono a ogni ordine: su Android funziona, su iPhone non è provato. Oggi i pezzi dicono solo che l'email si legge anche dal telefono. Se lo provi su un iPhone vero e arriva, lo rimetto.
 - Il paragone con le piattaforme di consegna, che chiedono dal 15 al 30%: è pubblicità che confronta, e l'ho tolto. Con il tuo ok lo rimetto in cinque pezzi.
 
-**Cosa non ho verificato.** Il collaudo indipendente ha trovato 7 errori gravi e 18 minori. Il ricontrollo ne ha trovati altri 11, nati dalle correzioni. Sono corretti tutti, e un secondo ricontrollo è in corso. Il sito l'ho letto com'era il 3 dicembre alle 22:22. Le voci rifatte non le ho ascoltate. Le foto e i video li rifà una sessione nuova.
+**Cosa non ho verificato.** Il collaudo indipendente ha trovato 7 errori gravi e 18 minori. Il ricontrollo ne ha trovati altri 11, nati dalle correzioni. Sono corretti tutti, e un secondo ricontrollo è in corso. Il sito l'ho letto com'era il 3 dicembre alle 22:22. Le voci rifatte non le ho ascoltate. Foto e video non li ho visti: sono quelli della card 293, qui sopra.
 
 Cosa cambia: dal 7 dicembre MyCity ha una campagna di otto settimane che chiede ai negozi di Piacenza di entrare, e ti porta i messaggi di chi è interessato.
 Se va bene: la sessione nuova monta i video col metodo nuovo prima del 7.
