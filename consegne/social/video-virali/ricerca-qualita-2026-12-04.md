@@ -7,6 +7,8 @@ stato: bozza da leggere, nulla speso, nulla pubblicato
 
 # Video di qualità altissima spendendo pochissimo: cosa fanno i migliori e come ci arriviamo noi
 
+**In breve.** I generatori più famosi, come Higgsfield, non hanno un modello segreto: usano i modelli grandi degli altri e rifiniscono bene. Possiamo fare lo stesso coi modelli aperti su una scheda a noleggio, fra 1,40 e 2,55 dollari a reel secondo i conti di questa ricerca, che sono stime.
+
 ## In parole semplici
 
 Prima il quadro: abbiamo guardato perché i video dei generatori più famosi sembrano veri e i nostri no.
@@ -73,7 +75,7 @@ Le classifiche cambiano ogni settimana. Le fotografie che ho trovato non coincid
 
 ---
 
-**Dettagli tecnici**
+## Dettagli tecnici
 
 ## Come leggere le etichette
 

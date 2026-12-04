@@ -4,22 +4,22 @@ aggiornato: 2026-12-04 14:01
 fonte: AD digitale (giro, cervello/giro.md)
 ---
 
-> 🎥 **2026-12-04 14:01 — È nato il generatore di video di MyCity, provato da cima a fondo senza scheda.**
+> 🎥 **2026-12-04 14:01 — È nato il generatore di video di MyCity, provato da cima a fondo senza scheda**.
 >
 > Nicola: «l'obbiettivo di questa sessione è creare il generatore di video ai più avanzato che ci sia». Non si addestra un modello nuovo: si fanno lavorare in fila i modelli aperti migliori, come fa Higgsfield.
 > - **Come lavora.** Scaletta controllata, tre tentativi per scena, un giudice che dà il voto, passaggio pieno sulla scena più importante, ingrandimento, montaggio coi suoni veri, controllo della forma.
 > - **La prova senza scheda.** Un finto programma di generazione sbaglia apposta una clip su tre: il giudice le ha scartate tutte e tre, il reel di prova su Pane Quotidiano è uscito verde.
 > - **Il controllo dei reel riparato.** Il collaudo ha trovato 13 difetti: chiusi tutti, più uno trovato dalla prova finta (il movimento lento contato come taglio). Cinque reel veri coi tagli contati a occhio fanno da prova d'oro.
-> - **Cosa manca.** La parte sulla scheda vera non è provata: lo dice la prima prova firmata (tetto 2,50 $). Le stime di costo, circa 1 $ a reel, non sono misure. Database non letto: nessun numero nuovo.
+> - **Cosa manca.** La parte sulla scheda vera non è provata: lo dice la prima prova firmata (tetto 2,50 $). Le stime di costo, circa 1 $ a reel, non sono misure.
 
-> 🎬 **2026-12-04 12:28 — È nata la squadra video, con lo standard dei video che girano.**
+> 🎬 **2026-12-04 12:28 — È nata la squadra video, con lo standard dei video che girano**.
 >
 > Nicola ha chiesto video con la forma di quelli virali, senza perdere di vista gli obiettivi di MyCity. Ora c'è un programma che misura la forma di un reel, e una squadra di tre senior guidata da ai-video.
 > - **La misura.** Il programma ha bocciato 5 reel su 5 delle settimane 3 e 4: prima scena da 3,6 a 4,3 secondi e ritmo lento. I file veri sono già a 1080 punti; il picco sfora di poco su due reel.
 > - **Il difetto vero.** I reel sono perfetti e sembrano pubblicità. Quelli di bottega che girano hanno una persona vera: servono tre riprese da Pane Quotidiano.
-> - **Le carte per Nicola.** Le riprese, dentro la carta già aperta su Pane Quotidiano (rossa); il controllo della forma nel pacchetto (gialla); la prova del modello video grande, tetto 2,50 $ (rossa).
+> - **Le carte per Nicola.** Sono tre. Le riprese stanno dentro la carta già aperta su Pane Quotidiano, ed è rossa. Il controllo della forma nel pacchetto è giallo. La prova del modello video grande, con tetto 2,50 $, è rossa: alle 14:01 è diventata la prima prova del generatore.
 > - **La qualità, 12:58.** Higgsfield rivende i modelli grandi degli altri. La distanza dai nostri reel sta in modello, rifinitura e suono vero. La catena aperta su vast costa circa 1,40-2,55 $ a reel, ed è una stima.
-> - I senior adesso sono 131. Il database qui non l'ho letto, quindi nessun numero nuovo.
+> - I senior adesso sono 131. Le cifre del marketplace restano quelle sotto: in questo lavoro non le ho rilette.
 
 > ✅ **2026-12-03 23:37 — È nata la squadra che aiuta Nicola con i negozi.**
 >
