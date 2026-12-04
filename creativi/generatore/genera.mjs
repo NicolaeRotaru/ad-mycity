@@ -12,7 +12,7 @@
 //                                                                                   montaggio + controllo della forma
 //   node genera.mjs prova-finta <piano.json> [--cartella <dir>]                     tutta la catena senza scheda e senza spendere
 // Uscita: 0 tutto bene, 1 il piano o il reel non passano, 2 uso sbagliato o un pezzo che non parte.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, mkdtempSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, mkdtempSync, renameSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawn, spawnSync, execFileSync } from 'node:child_process';
@@ -59,8 +59,30 @@ function stampaForma(c, reel) {
   return c.verde ? 0 : 1;
 }
 
+/**
+ * Una cartella che ha già l'esito di un giro NON si sovrascrive in silenzio con un lavoro diverso (collaudo del 4/12, N6):
+ * la scheda troverebbe le clip già fatte e non le rifarebbe, con un prompt cambiato nel frattempo. Se il lavoro nuovo
+ * non è lo stesso (clip e giudizio diversi) il vecchio esito, le uscite e il vecchio lavoro.json vanno in
+ * archivio-<data>/ nella stessa cartella: si archivia, non si cancella.
+ */
+function archiviaSeDiverso(lavoro, cartella) {
+  const esito = join(cartella, 'esito.json'), uscite = join(cartella, 'uscite'), vecchio = join(cartella, 'lavoro.json');
+  if (!existsSync(esito) && !existsSync(uscite)) return;
+  const firma = (l) => JSON.stringify([l?.clip, l?.clip_piene, l?.immagini, l?.ingressi,
+    Object.fromEntries(Object.entries(l?.giudizio?.scene || {}).map(([id, g]) => [id, { ...g }]))]);
+  let stesso = false;
+  try { stesso = existsSync(vecchio) && firma(JSON.parse(readFileSync(vecchio, 'utf8'))) === firma(lavoro); } catch { stesso = false; }
+  if (stesso) return;
+  const ora = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-');
+  const arch = join(cartella, `archivio-${ora}`);
+  mkdirSync(arch, { recursive: true });
+  for (const f of ['esito.json', 'uscite', 'lavoro.json', 'referto-prova-finta.json']) if (existsSync(join(cartella, f))) renameSync(join(cartella, f), join(arch, f));
+  console.log(`🗄️  la cartella aveva già l'esito di un lavoro diverso: spostato in ${arch} (non si cancella niente)`);
+}
+
 /** Scrive la cartella del lavoro: lavoro.json, gli script della scheda, il giudice e le foto di partenza. */
 export function scriviLavoro(lavoro, cartella, cartellaPiano) {
+  archiviaSeDiverso(lavoro, cartella);
   for (const d of ['', 'ingressi', 'scheda', 'giudice']) mkdirSync(join(cartella, d), { recursive: true });
   for (const f of ['scheda/avvia.sh', 'scheda/esegui.py', 'giudice/giudice.py']) copyFileSync(join(QUI, f), join(cartella, f));
   for (const i of lavoro.ingressi) {
@@ -231,12 +253,18 @@ async function principale(argv) {
     if (errori.length) { for (const e of errori) console.log(`❌ ${e}`); return 1; }
     let r;
     try {
-      r = monta(piano, { cartellaPiano, uscite: resolve(o.uscite), uscita: resolve(o.uscita), esito: leggiEsito(o.uscite, o.esito), accetta: o.accetta });
+      // lavoro.json sta accanto a esito.json: l'esito deve essere di QUESTO lavoro (N6). Se non c'è, il montaggio lo dice.
+      const fEsito = resolve(o.esito || join(dirname(resolve(o.uscite)), 'esito.json'));
+      const fLavoro = join(dirname(fEsito), 'lavoro.json');
+      r = monta(piano, { cartellaPiano, uscite: resolve(o.uscite), uscita: resolve(o.uscita), esito: leggiEsito(o.uscite, o.esito),
+        lavoro: existsSync(fLavoro) ? JSON.parse(readFileSync(fLavoro, 'utf8')) : null, accetta: o.accetta,
+        accettaNonIngrandite: (o['accetta-non-ingrandite'] || '').split(',').map((x) => x.trim()).filter(Boolean) });
     } catch (e) {
       if (!(e instanceof NonSiMonta)) throw e;
       for (const x of e.errori) console.log(`❌ ${x}`);
       return 1;
     }
+    for (const a of r.avvisi || []) console.log(`⚠️  ${a}`);
     return stampaForma(controllaReel(r.uscita), r.uscita);
   }
   if (comando === 'prova-finta') return provaFinta(file, o);

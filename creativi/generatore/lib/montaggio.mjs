@@ -8,8 +8,9 @@
 //   - il volume in due passate: si misura, poi si porta a −14 LUFS con picco vero −1,5 dBTP.
 // Il reel montato passa sempre da creativi/studio-social/controlla-reel.mjs: se è rosso, non è finito.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { aCapo } from './scritte.mjs';
 
@@ -61,33 +62,64 @@ export function controllaFile(piano, cartellaPiano, { mancantiSonoErrori = false
       else if (m.durata + 0.05 < serve) errori.push(`scena ${s.id}: la ripresa dura ${m.durata.toFixed(2)} s, ma la scena ne chiede ${serve.toFixed(2)} (da ${Number(s.da ?? 0)} per ${s.secondi})`);
       if (m.leggibile && s.suono === 'ripresa' && !m.audio) errori.push(`scena ${s.id}: vuole il suono della ripresa, ma ${s.video} non ha l'audio`);
     }
-    if (s.suono && s.suono !== 'ripresa' && !existsSync(resolve(cartellaPiano, s.suono))) manca(`scena ${s.id}: manca il suono ${s.suono}`);
+    if (s.suono && s.suono !== 'ripresa') audio(resolve(cartellaPiano, s.suono), s.suono, `scena ${s.id}: il suono`, `scena ${s.id}: manca il suono ${s.suono}`);
   }
-  for (const campo of ['musica', 'voce']) if (piano[campo] && !existsSync(resolve(cartellaPiano, piano[campo]))) manca(`${campo}: manca il file ${piano[campo]}`);
+  for (const campo of ['musica', 'voce']) if (piano[campo]) audio(resolve(cartellaPiano, piano[campo]), piano[campo], `${campo}: il file`, `${campo}: manca il file ${piano[campo]}`);
   return { errori, avvisi };
+  // un file audio che c'è deve anche leggersi e avere una traccia audio: prima un mp3 rotto si scopriva dopo la codifica del video (N11)
+  function audio(f, nome, chi, mancaMsg) {
+    if (!existsSync(f)) { manca(mancaMsg); return; }
+    const m = sonda(f);
+    if (!m.leggibile || !m.audio) errori.push(`${chi} ${nome} non si legge come audio (rotto, o è un altro tipo di file)`);
+  }
 }
 
 /**
  * Il cancello del giudice (collaudo del 4/12, G1): una scena generata entra nel reel solo se la scheda l'ha data
  * «buona». Una scena da rifare entra solo se qualcuno l'ha guardata a schermo intero e la accetta per nome.
+ * In più (N6) l'esito deve essere DI QUESTO lavoro e aver guardato il pezzo che il reel usa: l'impronta della scena
+ * nell'esito è quella scritta in lavoro.json, e la finestra giudicata copre da..da+secondi. Se allunghi una scena dopo
+ * il giro, o riporti un esito vecchio, il reel non si monta: la coda mai guardata non entra in silenzio.
  * @param {object|null} esito  esito.json della scheda
  * @param {string[]} accetta   le scene da rifare accettate a mano
+ * @param {object|null} [lavoro]  lavoro.json della stessa cartella. null: manca, errore. undefined: il legame non si controlla
+ *                                (solo per le prove sullo stato; monta() lo passa sempre)
  */
-export function controllaPromosse(piano, esito, accetta = []) {
+export function controllaPromosse(piano, esito, accetta = [], lavoro = undefined) {
   const errori = [];
   const generate = piano.scene.filter((s) => s.tipo === 'genera');
   for (const id of accetta) if (!generate.some((s) => s.id === id)) errori.push(`--accetta-da-rifare: la scena «${id}» non c'è, o non è generata`);
   if (!generate.length) return errori;
   if (!esito) return [...errori, 'manca esito.json della scheda: senza il voto del giudice le clip generate non entrano nel reel'];
+  if (lavoro === null) errori.push('manca lavoro.json accanto a esito.json: senza, non so se l\'esito è di questo lavoro');
   for (const s of generate) {
     const st = esito.scene?.[s.id];
     if (!st) { errori.push(`scena ${s.id}: la scheda non l'ha giudicata`); continue; }
-    if (st.stato === 'buona' || (accetta.includes(s.id) && st.vincitrice)) continue;
+    if (st.stato === 'buona' || (accetta.includes(s.id) && st.vincitrice)) {
+      if (lavoro !== undefined && lavoro !== null) errori.push(...controllaLegame(s, st, lavoro));
+      continue;
+    }
     const perche = st.motivo || (st.motivi || []).join('; ') || 'nessun motivo scritto';
     errori.push(`scena ${s.id}: il giudice l'ha data «${st.stato}»${st.voto !== undefined ? ` (voto ${st.voto})` : ''}: ${perche}. `
       + (st.vincitrice ? `Rifalla, oppure guardala a schermo intero e montala lo stesso con --accetta-da-rifare ${s.id}` : 'Va rifatta: non c\'è nessuna clip da montare'));
   }
   return errori;
+}
+
+/** L'esito di una scena appartiene al lavoro e ha guardato il pezzo che il reel usa (N6). */
+function controllaLegame(s, st, lavoro) {
+  const rifai = 'Rifai il giro della scheda per questa scena (o rigiudicala) prima di montare';
+  const attesa = lavoro.giudizio?.scene?.[s.id]?.impronta;
+  if (!attesa) return [`scena ${s.id}: lavoro.json non ha l'impronta della scena (è un lavoro vecchio): non posso sapere se l'esito è suo. ${rifai}`];
+  if (!st.impronta) return [`scena ${s.id}: l'esito non porta l'impronta del lavoro (è di un giro vecchio, o di un altro lavoro). ${rifai}`];
+  if (st.impronta !== attesa) return [`scena ${s.id}: l'esito è di un lavoro diverso da questo lavoro.json (impronta ${st.impronta}, attesa ${attesa}): prompt, camera, immagine o durata sono cambiati dopo il giudizio. ${rifai}`];
+  const g = st.giudicato;
+  if (!g || !Number.isFinite(g.inizio) || !Number.isFinite(g.secondi)) return [`scena ${s.id}: l'esito non dice quale pezzo il giudice ha guardato. ${rifai}`];
+  const da = Number(s.da ?? 0), fino = da + s.secondi, eps = 1e-6;
+  if (g.inizio > da + eps || g.inizio + g.secondi < fino - eps) {
+    return [`scena ${s.id}: il reel usa i secondi da ${da} a ${fino}, ma il giudice ha guardato da ${g.inizio} a ${g.inizio + g.secondi}: il pezzo in più non l'ha visto nessuno. ${rifai}`];
+  }
+  return [];
 }
 
 /**
@@ -96,12 +128,20 @@ export function controllaPromosse(piano, esito, accetta = []) {
  * @param {string} cartellaPiano  la cartella del piano (i percorsi delle riprese vere sono relativi a lei)
  * @param {string} uscite  la cartella delle uscite della scheda (uscite/<scena>/vincitrice.mp4)
  */
-export function sorgenti(piano, cartellaPiano, uscite, esito = null) {
+export function sorgenti(piano, cartellaPiano, uscite, esito = null, { accettaNonIngrandite = [], avvisi = [] } = {}) {
   return piano.scene.map((s) => {
     let file = s.tipo === 'vero' ? resolve(cartellaPiano, s.video) : join(uscite, s.id, 'vincitrice.mp4');
-    // una scena da rifare accettata a mano non è stata ingrandita: si monta la sua vincitrice com'è
     const st = esito?.scene?.[s.id];
-    if (s.tipo === 'genera' && !existsSync(file) && st?.vincitrice) file = join(uscite, s.id, st.vincitrice);
+    if (s.tipo === 'genera' && !existsSync(file) && st?.vincitrice) {
+      // La vincitrice ingrandita manca. Una scena da rifare accettata a mano non è mai stata ingrandita: si monta la sua
+      // variante piccola com'è, ma lo si dice. Una scena «buona» NON ingrandita è un giro rimasto a metà: non entra a
+      // 720×1280 in silenzio in un reel da 1080×1920 (N13), salvo --accetta-non-ingrandite.
+      if (st.stato === 'buona' && !accettaNonIngrandite.includes(s.id)) {
+        throw new NonSiMonta([`scena ${s.id}: il giudice l'ha data buona ma la scheda non l'ha ingrandita (manca vincitrice.mp4): si monterebbe la variante piccola, a 720×1280. Rifai il giro, oppure montala così con --accetta-non-ingrandite ${s.id}`]);
+      }
+      file = join(uscite, s.id, st.vincitrice);
+      avvisi.push(`scena ${s.id}: non ingrandita, si monta la variante a risoluzione piccola (${st.vincitrice})`);
+    }
     if (!existsSync(file)) throw new NonSiMonta([`scena ${s.id}: manca ${file}${s.tipo === 'genera' ? ' (la scheda non ha consegnato la vincitrice)' : ''}`]);
     return { scena: s, file, da: Number(s.da ?? 0) };
   });
@@ -165,10 +205,16 @@ export function filtroAudio(piano, pezzi, cartellaPiano) {
  * @param {string[]} [o.accetta]   scene da rifare accettate a mano, dopo averle guardate
  * @returns {{ uscita: string, secondi: number, loudnorm: object }}
  */
-export function monta(piano, { cartellaPiano, uscite, uscita, filigrana = null, esito = null, accetta = [] }) {
-  const errori = [...controllaPromosse(piano, esito, accetta), ...controllaFile(piano, cartellaPiano, { mancantiSonoErrori: true }).errori];
+export function monta(piano, { cartellaPiano, uscite, uscita, filigrana = null, esito = null, accetta = [], lavoro = undefined, accettaNonIngrandite = [] }) {
+  // lavoro.json sta accanto a esito.json, cioè accanto alla cartella delle uscite, se non lo si passa
+  if (lavoro === undefined) {
+    const f = join(dirname(resolve(uscite)), 'lavoro.json');
+    lavoro = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
+  }
+  const errori = [...controllaPromosse(piano, esito, accetta, lavoro), ...controllaFile(piano, cartellaPiano, { mancantiSonoErrori: true }).errori];
   if (errori.length) throw new NonSiMonta(errori);
-  const pezzi = sorgenti(piano, cartellaPiano, uscite, esito);
+  const avvisi = [];
+  const pezzi = sorgenti(piano, cartellaPiano, uscite, esito, { accettaNonIngrandite, avvisi });
   const totale = pezzi.reduce((a, p) => a + p.scena.secondi, 0);
   // l'audio si prepara prima di codificare il video: un reel muto si ferma subito, non dopo due minuti (G14)
   const { ingressi, rami, etichette } = filtroAudio(piano, pezzi, cartellaPiano);
@@ -206,13 +252,14 @@ export function monta(piano, { cartellaPiano, uscite, uscita, filigrana = null, 
     const fine = resolve(uscita);
     ff(['-i', video, '-i', misto, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', `${ln},aresample=48000`,
       '-c:a', 'aac', '-b:a', '192k', '-t', String(totale), '-movflags', '+faststart', fine], 'unione');
-    return { uscita: fine, secondi: totale, loudnorm: m };
+    return { uscita: fine, secondi: totale, loudnorm: m, avvisi };
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
 }
 
-export const CONTROLLO_REEL = resolve(dirname(new URL(import.meta.url).pathname), '..', '..', 'studio-social', 'controlla-reel.mjs');
+// fileURLToPath e non .pathname: con una cartella con lo spazio nel nome .pathname lascia «%20» e il controllo non si trova (N10)
+export const CONTROLLO_REEL = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', 'studio-social', 'controlla-reel.mjs');
 
 /**
  * Il cancello: il reel montato passa dal controllo della forma. È verde solo se il controllo ha guardato davvero il
