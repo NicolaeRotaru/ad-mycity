@@ -5,7 +5,7 @@
     "R09",
     "R05"
   ],
-  "aggiornato": "2026-12-05 00:55",
+  "aggiornato": "2026-12-05 01:05",
   "finita": false,
   "voci": [
     {
@@ -141,13 +141,17 @@
     {
       "id": "R05-013",
       "chiave": "privacy-legale|i nomi di sedici account cancellati restano nel registro delle azioni",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 2,
         "comando": "nessuno: la voce non ha commit (la parte di codice era già chiusa alla base, il riparatore propone un SQL di soli dati per l'onda delle migrazioni), quindi non c'è una correzione da togliere"
       },
-      "nota": "in corso: giudizio dei revisori"
+      "nota": "Un revisore qa, due lenti; nessun commit, come dichiarato. nata_rotta regge, chiude_tutta parziale. Alla base nessuna strada scrive il nome nel registro: le 11 scritture con target «profiles» sono senza nome (moderate/route.ts:399 scrive solo ruolo e motivo), il grilletto delle attività oscura full_name e store_name (155:61-71), prove esistenti 12 su 12 verdi. L'SQL di soli dati proposto per l'onda delle migrazioni è giusto e rieseguibile, provato su righe finte nel database completo locale: primo giro UPDATE 3 + 1, secondo 0 + 0; toglie name e reason solo dalle righe di profili il cui account non esiste più, lascia l'account vivo, le righe di prodotto, il target vuoto, i metadata non oggetto (array, stringa, vuoto) senza errori. Da guardare, fuori dal proposto: la cancellazione toglie solo name e reason (lib/account/cancellazione.ts:663), ma restano due testi liberi che possono contenere un nome, «motivo» dell'archiviazione (app/api/admin/users/[id]/archivia/route.ts:87) e «nota» della conferma dei contanti (app/api/admin/cod-remittance/route.ts:97): né il codice né l'SQL li tolgono. Resta aperta la parte dei dati: le righe già scritte in produzione.",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ]
     }
   ],
   "campione": {},
