@@ -2527,3 +2527,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Chi e quando:** Nicola, nella chat dell'AD, il 4/12 verso le 22:38: «Se è tutto fatto bene apri la pr e fai il marge».
 - **Cosa:** l'AD unisce la PR ad-mycity#1212, con i due registri scritti, il controllo finale della parte A, gli indizi coperti nei referti e la carta #326.
 - **Prima di unire:** i controlli su GitHub erano verdi, 14 su 14, senza conflitti con main. Il cancello del lotto qui diceva «si può consegnare», con un buco dichiarato: il controllo dei tipi del Pannello.
+
+## 2026-12-04 23:10 — Notte: il contatore delle dodici voci nel sito, e altre tre richieste della memoria unite (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, alla sessione «Review PR e migration», ha scritto «continua» alle 21:40. Vale la sua frase del mattino: «controlla le pr … se sono pronte fai il marge».
+- **Sito:** unita la mycity#420 alle 22:33. È il riquadro «La tua attività su 12 voci» nel pannello del negozio, che Nicola aveva scelto alle 21:45. Prima l'AD ha controllato tre cose: la CI era verde, non c'erano migrazioni, e il conto torna. Pane Quotidiano, che ha venduto senza abbonamento, vede 1 su 12. Il rilascio su Vercel è finito bene. Nei 15 minuti dopo, il sito non ha registrato errori.
+- **Memoria delle dodici voci:** unita la #1213 alle 22:50. Era in conflitto con main due volte: dopo la #1214, poi dopo la #1212. L'AD ha fatto due merge di main sul ramo della sessione, che era avvisata e non ha risposto in venti minuti. In LAVORO-APERTO una frase aveva due incisi: ora sono quattro frasi corte.
+- **Piani alti:** unita la #1211 alle 23:05. La sua sessione ha accorciato le card e spostato le ricerche grezze in docs/ricerca/. Poi ha rifatto il merge di main da sola.
+- **Da firmare (🟡):** la #1211 cambia tre righe di un guardiano della macchina, `cervello/allocazione-check.mjs`. Le ricerche grezze in docs/ricerca/ ora contano come lavoro sul business, non sulla macchina.
+- **Lasciate aperte:** la #1205, il generatore di video. La sua sessione finisce un collaudo, poi rifà il merge di main e scrive. La #1215 e la #1216 sono bozze della riparazione.
+- **Dodici voci, il seguito:** la sessione aprirà due richieste nuove, con la migrazione 999zq. I vecchi rami `claude/mycity-insert-12-elements-iftinu` non vanno uniti: hanno ancora una migrazione col numero 999zp, che è già di un'altra.
+- **Migrazioni:** nessuna nuova stanotte. L'ultima in produzione resta la 999zp, delle 22:02.
