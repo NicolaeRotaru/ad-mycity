@@ -2352,3 +2352,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Numeri:** voci aperte da 310 a 374; gravi aperti da 32 a 86. Costo 799,41 $ contro un preventivo atteso di 599,7 $.
 - **Da sapere:** la NicolaeRotaru/ad-mycity#1197 è stata unita alle 22:43 dall'account di Nicola, con dentro il cambio del programma, prima del verdetto del terzo collaudo. La chiusura continua sullo stesso ramo, e l'AD apre la richiesta nuova.
 - **Colore:** 🟡 memoria e registro, firmati da Nicola con la strada B e le risposte delle 20:42.
+
+## 2026-12-04 13:05 — Migrazioni del sito applicate e coda delle card alleggerita (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, alla sessione AD «Review PR e migration», il 4/12 verso le 12:40: «controlla le pr, parla con le sessioni delle pr, sistemale e se sono pronte fai il marge. in più fai anche le migration».
+- **Le migrazioni:** in produzione mancavano la 999zl (i debiti dei negozi dopo il bonifico), la 999zm (MyCity e i servizi non si escludono), la 999zn (i prodotti da inserire) e la 999zo (le recensioni nascoste). L'AD le ha lette prima: aggiungono soltanto, nessuna cancella dati. Le ha lanciate col pulsante «Migrazioni a mano» (4 attese, l'ultima 999zo), finito alle 13:00 coi controlli finali verdi. Ricontrollo in sola lettura: le 4 sono nel registro, ci sono la tabella dei debiti, le colonne nuove e le due regole sulle recensioni nascoste.
+- **La coda:** `AZIONI-IN-ATTESA.md` era a 199.825 caratteri su 200.000, e ogni card nuova faceva diventare rossa la verifica delle PR. Sedici card erano già fatte: dodici lo dicevano nel corpo ma non nel titolo, una era assorbita nella 258, tre chiedevano di unire richieste già unite (controllato su GitHub). Ora sono chiuse e in archivio: la coda scende a 169.928 caratteri, con 85 card aperte.
+- **Colore:** 🔴 per le migrazioni, firmate dalla frase di Nicola qui sopra; 🟢 per la pulizia della coda, che non cancella niente.
