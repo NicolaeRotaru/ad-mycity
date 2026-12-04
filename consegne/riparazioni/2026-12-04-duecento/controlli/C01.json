@@ -9,7 +9,7 @@
   "verify": {
     "comando": "npm run verify && tests/sql/harness/apply.sh && tests/sql/harness/run.sh",
     "esito": "verde",
-    "nota": "typecheck verde; lint 0 errori e 57 avvisi; vitest 2852 file passati e 1 saltato su 2853, 17385 prove passate e 2 saltate; apply.sh 297 migrazioni su 297 sul Postgres 16 locale; run.sh 162 file RLS verdi su 162. Log del verify: 585 secondi, uscita 0."
+    "nota": "verde, con 1 rosso SQL preesistente sulla base: tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql («Solo lo staff di MyCity toglie o rimette in vendita…»), che la regia vede rosso. Da me è verde perché le prove girano con l'utente postgres, che il grilletto di migrations/999k_il_prodotto_tolto_dopo_una_segnalazione_lo_rimette_lo_staff.sql:68 lascia passare: con un altro utente il file cade. Né il file né la migrazione sono toccati dall'onda, ed R06 l'ha già fra i suoi nuovi_difetti_visti. Il resto: typecheck verde; lint 0 errori e 57 avvisi; vitest 2852 file passati e 1 saltato su 2853, 17385 prove passate e 2 saltate, 585 secondi; apply.sh 297 migrazioni su 297 sul Postgres 16 locale; run.sh 162 file su 162 verdi con l'utente postgres."
   },
   "voci_rosse": [
     {
