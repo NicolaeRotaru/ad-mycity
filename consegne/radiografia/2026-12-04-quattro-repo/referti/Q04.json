@@ -1,7 +1,7 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:40",
+  "aggiornato": "2026-12-04 14:42",
   "finita": false,
   "lotti": [
     {
@@ -61,13 +61,13 @@
     },
     {
       "id": "T06",
-      "esito": "in_corso",
-      "perche": null
+      "esito": "fatto",
+      "perche": "campione di 10 file letto a fondo; il resto coi programmi"
     },
     {
       "id": "T07",
-      "esito": "in_corso",
-      "perche": null
+      "esito": "fatto",
+      "perche": "campione di 10 file letto a fondo dall aiutante di T06; il resto coi programmi"
     }
   ],
   "copertura": {
@@ -136,7 +136,20 @@
       "tests/unit/l-app-sulla-home-si-apre-del-colore-della-pagina.test.ts",
       "tests/unit/il-titolo-che-nessuno-ha-misurato-non-grida.test.ts",
       "tests/unit/le-pagine-di-catalogo-non-dicono-vuoto-su-una-lettura-rotta.test.ts",
-      "lib/cn.ts"
+      "lib/cn.ts",
+      "tests/unit/riparazione-r05-schede-negozio-badge-a-capo.test.ts",
+      "tests/unit/riparazione-r05-tipi-colonne-array.test.ts",
+      "tests/unit/riparazione-r07-documento-secchio-vuoto.test.ts",
+      "tests/unit/riparazione-r24-scala-del-testo.test.ts",
+      "tests/unit/riparazione-r26-col-testo-grande-la-scheda-contanti-resta-nello-schermo.test.ts",
+      "tests/unit/riparazione-r28-chi-siamo-fascia.test.ts",
+      "tests/unit/riparazione-r12-stripe-connect-rotte.test.ts",
+      "tests/unit/riparazione-r22-commissione-ritiri.test.tsx",
+      "tests/unit/riparazione-r19-cassa-non-legge-il-carrello.test.ts",
+      "tests/unit/senza-la-chiave-anti-robot-il-semaforo-lo-dice.test.ts",
+      "tests/unit/minori-s01-sponsorizzazione.test.ts",
+      "tests/unit/un-invito-scritto-a-mano-non-paga.test.ts",
+      "lib/captcha.ts"
     ],
     "file_letti_in_parte": [
       {
@@ -630,6 +643,82 @@
       {
         "file": "tests/unit/_setup.ts",
         "righe": "1-40"
+      },
+      {
+        "file": "tests/unit/se-il-database-sbaglia-stripe-riprova.test.ts",
+        "righe": "1-210"
+      },
+      {
+        "file": "tests/unit/riparazione-r16-storie-doppio-clic.test.tsx",
+        "righe": "50-114"
+      },
+      {
+        "file": "tests/unit/riparazione-r19-fuori-zona-vicino-all-indirizzo.test.ts",
+        "righe": "120-145"
+      },
+      {
+        "file": "tests/unit/riparazione-r21-prezzo-minimo.test.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "tests/unit/riparazione-r21-prezzo-massimo.test.ts",
+        "righe": "1-60 (diff)"
+      },
+      {
+        "file": "tests/unit/aiuti/monta-componente.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "tests/unit/aiuti/finto-postgrest.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1474-1500, 1612-1622, 1836-1850"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx",
+        "righe": "160-215"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "150-262"
+      },
+      {
+        "file": "lib/stripe/webhook/dispute.ts",
+        "righe": "185-240"
+      },
+      {
+        "file": "lib/stripe/webhook/comune.ts",
+        "righe": "58-80"
+      },
+      {
+        "file": "app/seller/promote/page.tsx",
+        "righe": "104-135"
+      },
+      {
+        "file": "app/api/sponsored/checkout/route.ts",
+        "righe": "66-90"
+      },
+      {
+        "file": "app/about/page.tsx",
+        "righe": "222-240"
+      },
+      {
+        "file": "components/StorePreviewCard.tsx",
+        "righe": "145-156"
+      },
+      {
+        "file": "tests/sql/harness/run.sh",
+        "righe": "1-40"
+      },
+      {
+        "file": ".github/workflows/ci.yml",
+        "righe": "110-141, 270-292"
+      },
+      {
+        "file": "campione T06/T07 (r06-accettato-ritirato-fermi, r15-fascia-piena, r06-negozio-senza-citta, r09-carrello-spostato-a-meta, r08-il-service-worker-conserva-le-foto, r29-allarme-ordine, un-avviso-ripetuto-non-rifa-il-lavoro, su-ogni-pagina-il-negozio-legge-la-commissione-che-tratteniamo, r25-campanello-gruppi-ordini, sui-freschi-il-cambio-idea-non-diventa-un-reso, sdg-nel-marketplace)",
+        "righe": "import, vi.mock e titoli di describe/it: tutti provano il comportamento (rotte vere, finti database coi filtri, componenti montati)"
       }
     ],
     "file_eseguiti": [
@@ -1024,6 +1113,56 @@
         "esito": "solo order, promo, group, newsletter, system"
       },
       {
+        "file": "825 file dei lotti T06+T07",
+        "comando": "npx vitest run <825 file> --reporter=json (copia prova-T06-bGNG, 4 core)",
+        "esito": "823 file di prova (2 sono aiuti), 4.362 casi: 4.361 verdi, 1 rosso instabile (riparazione-r16-storie-doppio-clic), ~10 min; somma durate 575 s, mediana 0,12 s, i più lenti un-invito-scritto-a-mano-non-paga 49,2 s e se-una-colonna-sparisce 37,9 s"
+      },
+      {
+        "file": "lib/captcha.ts (mutante)",
+        "comando": "condizione di produzione resa sempre falsa + vitest su 3 prove anti-robot",
+        "esito": "la prova a parola resta verde; il-controllo-anti-robot-non-si-spegne-da-solo rossa con 4 casi su 7"
+      },
+      {
+        "file": "app/checkout/page.tsx:1619 (mutante)",
+        "comando": "vitest sulle 76 prove che nominano la cassa",
+        "esito": "76/76 verdi, 557 casi (anche senza mutante)"
+      },
+      {
+        "file": "app/admin/payouts/page.tsx:199 (mutante)",
+        "comando": "vitest sulle 16 prove del pannello bonifici",
+        "esito": "16/16 verdi, 107 casi"
+      },
+      {
+        "file": "lib/stripe/webhook/dispute.ts:196 (mutante di controllo)",
+        "comando": "vitest sulle 36 prove del webhook",
+        "esito": "7 rossi in 3 file: le prove tengono"
+      },
+      {
+        "file": "lib/stripe/webhook/dispute.ts:200 (mutante)",
+        "comando": "vitest sulle 36 prove del webhook",
+        "esito": "36/36 verdi, 274 casi"
+      },
+      {
+        "file": "app/seller/promote/page.tsx:113 (mutante)",
+        "comando": "vitest sulle 5 prove della sponsorizzazione",
+        "esito": "5/5 verdi, 28 casi"
+      },
+      {
+        "file": "components/StorePreviewCard.tsx:152 + app/about/page.tsx:235 (mutanti)",
+        "comando": "vitest sulle 16 prove di StorePreviewCard e sulle 32 di StorePreviewCard + about",
+        "esito": "16/16 verdi (91 casi); 32/32 verdi (193 casi)"
+      },
+      {
+        "file": "tests/unit/riparazione-r16-storie-doppio-clic.test.tsx",
+        "comando": "npx vitest run <file> tre volte, da solo",
+        "esito": "3/3 verdi: rossa solo sotto carico"
+      },
+      {
+        "file": "135 prove solo-testo",
+        "comando": "programmi t06/sorgenti.py, classifica.py, finale.py (letture dei sorgenti e delle tecniche, poi revisione a mano dei titoli)",
+        "esito": "35 eseguono codice; delle 100 a sola parola: 9 soldi, 2 permessi, 73 testi e interfaccia, 16 altro; tabella in log/T06-solo-testo-aree.tsv"
+      },
+      {
         "file": "migrations/*.sql (297)",
         "comando": "bash tests/sql/harness/apply.sh mycity_q04_capo",
         "esito": "297 applicate, 0 fallite, 31,7 s"
@@ -1199,6 +1338,22 @@
       {
         "cosa": "Gli e2e Playwright",
         "perche": "richiedono un backend Supabase: vietato dal mandato"
+      },
+      {
+        "cosa": "8 delle 11 prove a sola parola su soldi e permessi (minori-s02-riordino, minori-s07-cassa-invio, minori-s07-cassa-veloce, onda3-r19-005, le due sulla bozza della cassa, le-pagine-legali, ogni-cookie-e-dichiarato)",
+        "perche": "5 su 8 stanno nel lotto T04, una (riparazione-r09-la-bozza-della-cassa-non-scade) è di T06; il tempo è andato alle mutazioni sui campioni: classificate ma non mutate"
+      },
+      {
+        "cosa": "I 780 file dei lotti fuori dal campione",
+        "perche": "Guardati solo coi programmi (giro completo, pause, finti copiati, coppie simili): non letti"
+      },
+      {
+        "cosa": "La revisione a mano dell'area delle 100 prove a sola parola",
+        "perche": "Fatta sui titoli di describe/it e sui sorgenti letti, non leggendo ogni file: l'incertezza è di qualche unità fra 'testi' e 'altro', non su soldi e permessi, che ho letto tutti"
+      },
+      {
+        "cosa": "La stabilità dell'intera suite oltre i lotti T06-T07",
+        "perche": "Un giro solo dei 825 file; per misurare il tasso di instabilità servirebbero più giri"
       }
     ]
   },
@@ -1801,6 +1956,121 @@
       "verificato_da": null,
       "perimetro_altrui": null,
       "riservato": false
+    },
+    {
+      "trovato_da": "T07",
+      "repo": "mycity",
+      "dimensione": "prove dei pagamenti",
+      "titolo": "Una contestazione in banca su un carrello di due negozi può fermare solo il primo ordine, e nessuna prova se ne accorge",
+      "severita": "grave",
+      "file": "lib/stripe/webhook/dispute.ts:194-202 · tests/unit/se-il-database-sbaglia-stripe-riprova.test.ts:122-207 · tests/unit/un-avviso-ripetuto-non-rifa-il-lavoro.test.ts:179-300 · app/api/cron/release-payouts/route.ts:87-94",
+      "descrizione": "Alla contestazione aperta il gestore scrive dispute_status='OPEN' su TUTTI gli ordini dello stesso pagamento (dispute.ts:196-202, .in('id', orders.map(o => o.id))); il giro dei bonifici paga solo ordini con dispute_status vuoto o WON (release-payouts/route.ts:94). Le 36 prove che toccano il webhook o le contestazioni (274 casi) aprono la contestazione sempre su UN ordine solo: gli unici casi con due negozi riguardano la chiusura vinta, non l'apertura. Mutante: .in('id', orders.slice(0, 1).map(o => o.id)) — si ferma solo il primo ordine — e le 36 prove restano verdi.",
+      "impatto": "Carrello di due negozi pagato con un solo pagamento da 40 €, il cliente contesta in banca: il forno resta fermo, la bottega no. Al giro dopo la bottega riceve il suo bonifico su soldi che la banca si è già ripresa, e MyCity li perde.",
+      "fix": "Aggiungere alla prova un caso con due ordini dello stesso pagamento, entrambi HELD: dopo charge.dispute.created tutti e due devono avere dispute_status='OPEN' e il giro dei bonifici non deve pagarne nessuno.",
+      "causa_radice": "Il dato di prova (un ordine solo) è più semplice del caso vero del carrello con più negozi, che nasce da un solo pagamento.",
+      "prova": "D=$(mktemp -d /tmp/claude-0/s/463162377501/scratchpad/q04/prova-XXXX) && cp -r /tmp/claude-0/s/463162377501/scratchpad/q04/copia-EwZB/. $D && cd $D && sed -i \"200s/.in('id', orders.map((o) => o.id)),/.in('id', orders.slice(0, 1).map((o) => o.id)),/\" lib/stripe/webhook/dispute.ts && npx vitest run $(grep -lE 'stripe/webhook/route|stripe/webhook/dispute' tests/unit/*.ts tests/unit/*.tsx)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Col mutante: Test Files 36 passed (36), Tests 274 passed (274). Controprova: togliendo invece il controllo d'errore sulla stessa scrittura (scritturaObbligatoria) 7 casi in 3 file diventano rossi, quindi le prove girano davvero e il buco è solo sul caso dei più negozi.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-070",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T06",
+      "repo": "mycity",
+      "dimensione": "prove dei bonifici",
+      "titolo": "Il pannello dei bonifici del lunedì può mostrare una cifra sbagliata sui ritiri pagati col credito, e le sedici prove del pannello restano verdi",
+      "severita": "grave",
+      "file": "app/admin/payouts/page.tsx:195-210 · migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql:254-262 · tests/unit/riparazione-r22-commissione-ritiri.test.tsx:274-285",
+      "descrizione": "La cifra «Da versare lunedì» toglie la commissione dei ritiri fino al tetto contanti + credito (page.tsx:199, Math.min(contantiCents + creditoCents, commissioneCents)), come fa il database (916:254). Nessuna prova copre il caso in cui la commissione supera i contanti ma non contanti + credito: il caso col credito (r22:274) ha contanti 10 €, credito 5 €, commissione 2 €, dove i due conti coincidono. Mutante: Math.min(contantiCents, commissioneCents) — le 16 prove che aprono il pannello (107 casi) restano verdi.",
+      "impatto": "Contanti 1 €, credito usato al banco 5 €, commissione 3 €. Il database dice di versare 3 €, il pannello col mutante dice 5 € e 2 € in fattura. Nicola fa il bonifico da 5 € in banca, poi preme il tasto e il database lo rifiuta (BONIFICO_CAMBIATO): i soldi sono già partiti, 2 € in più al negozio.",
+      "fix": "Aggiungere a riparazione-r22-commissione-ritiri un caso con contanti < commissione < contanti + credito, che controlli la cifra del lunedì, la frase della fattura e p_importo_cents uguali al conto della 916.",
+      "causa_radice": "Il credito sui ritiri è arrivato in un giro di correzione e la prova ha aggiunto un caso solo, dove il tetto non conta.",
+      "prova": "D=$(mktemp -d /tmp/claude-0/s/463162377501/scratchpad/q04/prova-XXXX) && cp -r /tmp/claude-0/s/463162377501/scratchpad/q04/copia-EwZB/. $D && cd $D && sed -i '199s/Math.min(contantiCents + creditoCents, commissioneCents)/Math.min(contantiCents, commissioneCents)/' app/admin/payouts/page.tsx && npx vitest run $(grep -lE 'admin/payouts/page' tests/unit/*.ts tests/unit/*.tsx)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Senza mutante: 16 file, 107 casi verdi. Col mutante: Test Files 16 passed (16), Tests 107 passed (107).",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-071",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T06",
+      "repo": "mycity",
+      "dimensione": "prove della cassa",
+      "titolo": "La prova che vieta di scrivere consegna gratis col carrello non letto cerca solo una frase, e resta verde anche se la cassa scrive gratis",
+      "severita": "grave",
+      "file": "tests/unit/riparazione-r19-cassa-non-legge-il-carrello.test.ts:13-15 · app/checkout/page.tsx:1619 · app/checkout/page.tsx:1841-1846",
+      "descrizione": "La prova legge app/checkout/page.tsx come testo e cerca la frase groups.length === 0 ? '—' : consegnaDaPagare === 0. Mutante che lascia la frase intatta: {false && groups.length === 0 ? '—' : …} a riga 1619. Con il carrello non letto la riga «Consegna a domicilio» scrive «Gratis», proprio sopra l'avviso «Nessuna cifra finché non lo leggo» (1841-1846). Restano verdi la prova e tutte le altre 75 prove che nominano la pagina della cassa (557 casi), comprese le 16 che la montano davvero.",
+      "impatto": "Rete lenta in cassa: il carrello non si legge, la pagina dice «Consegna a domicilio: Gratis» e intanto chiede di riprovare. La consegna costa sempre 3 €. Il pulsante d'ordine è spento in quello stato, quindi non si incassa la cifra sbagliata, ma la cassa promette una cosa falsa sul prezzo.",
+      "fix": "Sostituire la ricerca della frase con la pagina montata (aiuti/monta-componente, come fa già onda3-r18-017-adesso-col-carrello-non-letto) col carrello che non si legge, e controllare che la riga della consegna dica «—» e non «Gratis».",
+      "causa_radice": "La prova è nata quando le pagine non si potevano montare; l'aiuto per montarle è arrivato dopo e questa prova non è stata rifatta.",
+      "prova": "D=$(mktemp -d /tmp/claude-0/s/463162377501/scratchpad/q04/prova-XXXX) && cp -r /tmp/claude-0/s/463162377501/scratchpad/q04/copia-EwZB/. $D && cd $D && sed -i \"1619s/{groups.length === 0 ? '—' :/{false \\&\\& groups.length === 0 ? '—' :/\" app/checkout/page.tsx && npx vitest run $(grep -lE 'app/checkout/page|@/app/checkout/page' tests/unit/*.ts tests/unit/*.tsx)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Senza mutante: 76 file, 557 casi verdi. Col mutante: Test Files 76 passed (76), Tests 557 passed (557), 92 s.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-072",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T06",
+      "repo": "mycity",
+      "dimensione": "prove dei pagamenti",
+      "titolo": "La protezione dal doppio pagamento delle sponsorizzazioni è sorvegliata da una ricerca di parole, che resta verde anche se ogni clic crea una chiave nuova",
+      "severita": "grave",
+      "file": "tests/unit/minori-s01-sponsorizzazione.test.ts:15-18 · app/seller/promote/page.tsx:109-126 · app/api/sponsored/checkout/route.ts:76-79 · lib/funzioni-al-lancio.ts:110",
+      "descrizione": "La prova dice «la chiave nasce una per modulo e si rifà dopo un esito», ma cerca solo due frasi nel sorgente. Mutante che le lascia tutte: una riga chiaveTentativo.current = crypto.randomUUID(); subito dopo setPaying(true) (riga 113), così ogni clic su «Paga» porta una chiave nuova. La rotta usa quella chiave per Stripe (route.ts:77-79), quindi due clic diventano due pagamenti. Restano verdi la prova e le altre 4 prove che nominano la pagina o la rotta (28 casi). Il file è del lotto T04: è emerso dalla classificazione delle 135 prove a sola parola.",
+      "impatto": "Un negozio tocca due volte «Paga 4,99 €» con la rete lenta: due sessioni Stripe, 9,98 € e due campagne sullo stesso prodotto, il caso che il commento della rotta vuole evitare. Oggi le sponsorizzazioni sono spente al lancio (ABBONAMENTO_NEGOZI_ACCESO=false): il rischio diventa vero il giorno che si accendono.",
+      "fix": "Montare la pagina con fetch finto, premere due volte «Paga» e pretendere la stessa Idempotency-Key in tutte e due le richieste, e una chiave diversa solo dopo un errore.",
+      "causa_radice": "Prova scritta come controllo di stile su un comportamento che riguarda soldi.",
+      "prova": "D=$(mktemp -d /tmp/claude-0/s/463162377501/scratchpad/q04/prova-XXXX) && cp -r /tmp/claude-0/s/463162377501/scratchpad/q04/copia-EwZB/. $D && cd $D && sed -i '113s/    setPaying(true);/    setPaying(true);\\n    chiaveTentativo.current = crypto.randomUUID();/' app/seller/promote/page.tsx && npx vitest run $(grep -lE 'seller/promote/page|sponsored/checkout' tests/unit/*.ts tests/unit/*.tsx)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Col mutante: Test Files 5 passed (5), Tests 28 passed (28).",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-073",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T06",
+      "repo": "mycity",
+      "dimensione": "prove instabili",
+      "titolo": "La prova del doppio clic sulle storie diventa rossa quando la macchina è carica, perché aspetta trenta millesimi di secondo invece di aspettare la pagina",
+      "severita": "minore",
+      "file": "tests/unit/riparazione-r16-storie-doppio-clic.test.tsx:51 · tests/unit/riparazione-r16-storie-doppio-clic.test.tsx:64-79 · tests/unit/riparazione-r16-storie-doppio-clic.test.tsx:103-113",
+      "descrizione": "apriConUnaFoto disegna la pagina delle storie, aspetta 30 ms fissi (aspetta(30), riga 72) e cerca subito il bottone «Nuova storia» con getByRole. Se in 30 ms la lettura finta dell'utente (5 ms) e le query non sono finite, la pagina mostra ancora lo stato di caricamento e la ricerca fallisce. Nel giro dei 825 file dei lotti T06-T07 su 4 core, «se la pubblicazione non riesce, si può riprovare» è stata l'unica rossa su 4.362 casi: «Unable to find an accessible element with the role button and name /Nuova storia/». Lanciata da sola, 3 volte su 3 è verde.",
+      "impatto": "In CI, con i processi in parallelo, il lavoro delle prove può diventare rosso senza nessun difetto nel sito. Il rilascio si ferma, o peggio ci si abitua a rilanciarlo finché passa, e allora un rosso vero viene preso per un capriccio.",
+      "fix": "Al posto di await aspetta(30) usare await screen.findByRole('button', { name: /Nuova storia/ }), che aspetta lo stato vero. Fare lo stesso per i due aspetta(50) dopo il clic, con vi.waitFor sull'avviso di errore.",
+      "causa_radice": "Una pausa fissa al posto di un'attesa sullo stato della pagina.",
+      "prova": "D=$(mktemp -d /tmp/claude-0/s/463162377501/scratchpad/q04/prova-XXXX) && cp -r /tmp/claude-0/s/463162377501/scratchpad/q04/copia-EwZB/. $D && cd $D && npx vitest run $(grep -P '^T0[67]\\t' /home/user/ad-mycity/consegne/radiografia/2026-12-04-quattro-repo/lotti/Q04t.txt | cut -f2) --reporter=json --outputFile=esito.json ; for i in 1 2 3; do npx vitest run tests/unit/riparazione-r16-storie-doppio-clic.test.tsx; done",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Giro dei lotti: 4.361 verdi, 1 rossa (questa), uscita 1. Da sola: 3 casi verdi, tre volte su tre.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-074",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
     }
   ],
   "semplificazioni": [
@@ -2319,10 +2589,10 @@
       "repo": "mycity",
       "lente": "prove",
       "titolo": "Le prove che cercano frasi nel sorgente si possono riscrivere montando la pagina, perché il limite che le giustificava non c'è più",
-      "file": "vitest.config.ts:13-17 · tests/unit/aiuti/monta-componente.ts · tests/unit/chi-arriva-dal-carrello-non-deve-dire-se-e-un-negoziante.test.ts:16-20 · tests/unit/la-cassa-non-lascia-la-persona-senza-spiegazione.test.ts:17-22 · tests/unit/le-pagine-di-catalogo-non-dicono-vuoto-su-una-lettura-rotta.test.ts:13-18 · tests/unit/la-ricerca-rotta-non-dice-che-il-prodotto-non-esiste.test.ts · tests/unit/la-foto-della-recensione-non-parla-da-programmatore.test.ts · tests/unit/la-scheda-in-vetrina-non-scarica-la-copertina-a-tutta-pagina.test.ts · tests/unit/il-cruscotto-del-venditore-non-chiede-chi-sei-a-ogni-giro.test.ts",
+      "file": "vitest.config.ts:13-17 · tests/unit/aiuti/monta-componente.ts · tests/unit/chi-arriva-dal-carrello-non-deve-dire-se-e-un-negoziante.test.ts:16-20 · tests/unit/la-cassa-non-lascia-la-persona-senza-spiegazione.test.ts:17-22 · tests/unit/le-pagine-di-catalogo-non-dicono-vuoto-su-una-lettura-rotta.test.ts:13-18 · tests/unit/la-ricerca-rotta-non-dice-che-il-prodotto-non-esiste.test.ts · tests/unit/la-foto-della-recensione-non-parla-da-programmatore.test.ts · tests/unit/la-scheda-in-vetrina-non-scarica-la-copertina-a-tutta-pagina.test.ts · tests/unit/il-cruscotto-del-venditore-non-chiede-chi-sei-a-ogni-giro.test.ts · tests/unit/riparazione-r05-schede-negozio-badge-a-capo.test.ts:15-33 · components/StorePreviewCard.tsx:150-152 · tests/unit/riparazione-r28-chi-siamo-fascia.test.ts:11-39 · app/about/page.tsx:235 · tests/unit/riparazione-r26-col-testo-grande-la-scheda-contanti-resta-nello-schermo.test.ts:35-92",
       "righe_oggi": 10239,
       "righe_dopo_stima": 7000,
-      "come": "134 file (10.239 righe) leggono il sorgente senza eseguire codice; 13 file dicono ancora che 'un .tsx non si può importare' (jsx: preserve), ma vitest.config.ts:13-17 traduce il JSX e 532 file unitari montano già componenti. Partire dai file sul percorso d'acquisto (carrello, cassa, registrazione dal carrello: nel-carrello-il-pulsante-che-porta-i-soldi-si-vede-sempre, la-cassa-non-lascia-la-persona-senza-spiegazione, chi-arriva-dal-carrello…) e riscriverli con monta-componente.ts controllando cosa vede la persona; togliere il commento sul limite. Dal lotto T03: sei prove dicono in testa che il componente non si può montare, ma l aiuto monta-componente c è e lo usano già cento file.",
+      "come": "134 file (10.239 righe) leggono il sorgente senza eseguire codice; 13 file dicono ancora che 'un .tsx non si può importare' (jsx: preserve), ma vitest.config.ts:13-17 traduce il JSX e 532 file unitari montano già componenti. Partire dai file sul percorso d'acquisto (carrello, cassa, registrazione dal carrello: nel-carrello-il-pulsante-che-porta-i-soldi-si-vede-sempre, la-cassa-non-lascia-la-persona-senza-spiegazione, chi-arriva-dal-carrello…) e riscriverli con monta-componente.ts controllando cosa vede la persona; togliere il commento sul limite. Dal lotto T03: sei prove dicono in testa che il componente non si può montare, ma l aiuto monta-componente c è e lo usano già cento file. Dal lotto T06: mutate due prove di stile del campione, l impaginazione rotta lascia verdi 16 e 32 prove.",
       "guadagno": [
         "prove",
         "affidabilità"
@@ -2411,10 +2681,10 @@
       "repo": "mycity",
       "lente": "duplicati",
       "titolo": "Gli stessi finti di registro, autenticazione, Stripe e posta sono riscritti a mano in centinaia di file di prova",
-      "file": "tests/unit/aiuti/ · tests/unit/_setup.ts:25 · tests/unit/il-rimborso-parziale-dal-cruscotto-scende-dal-bonifico.test.ts:48-51 · tests/unit/collaudo-dopo-gia-arrivato-niente-doppione.test.ts:44-73 · tests/unit/chi-cancella-l-account-non-resta-cliente-su-stripe.test.ts:48-100 · tests/unit/aiuti/finta-cancellazione-account.ts:1-40 · tests/unit/aiuti/finto-postgrest.ts",
+      "file": "tests/unit/aiuti/ · tests/unit/_setup.ts:25 · tests/unit/il-rimborso-parziale-dal-cruscotto-scende-dal-bonifico.test.ts:48-51 · tests/unit/collaudo-dopo-gia-arrivato-niente-doppione.test.ts:44-73 · tests/unit/chi-cancella-l-account-non-resta-cliente-su-stripe.test.ts:48-100 · tests/unit/aiuti/finta-cancellazione-account.ts:1-40 · tests/unit/aiuti/finto-postgrest.ts · tests/unit/riparazione-r06-accettato-ritirato-fermi.test.ts:1-200 · tests/unit/riparazione-r22-commissione-ritiri.test.tsx:27-104 · tests/unit/riparazione-r29-allarme-ordine.test.ts:1-200 · tests/unit/riparazione-r21-prezzo-minimo.test.ts:21-90 · tests/unit/aiuti/finto-postgrest.ts:1-182",
       "righe_oggi": 4310,
       "righe_dopo_stima": 1300,
-      "come": "Contati nei 699 file dei due lotti: vi.mock del registro in 217 file (318 righe, 117 identiche parola per parola), dell'autenticazione in 138 (908 righe, almeno 6 varianti), di Stripe in 95 (666), della posta in 100 (207), del database in 221 (2.211 righe; 75 file si scrivono a mano una catena select/eq/maybeSingle anche se tests/unit/aiuti ne ha già 10). Creare tests/unit/aiuti/finti-comuni.ts con loggerFinto(), autenticazioneFinta({utente, ruolo}), stripeFinto(), postaFinta(), da usare come vi.mock('@/lib/logger', async () => (await import('./aiuti/finti-comuni')).loggerFinto()); il registro può andare direttamente in _setup.ts. Per il database: unire i 10 finti di aiuti (circa 2.500 righe: finto-postgrest, finto-database-dei-pagamenti, -dei-rimborsi, database-coi-permessi, …) in uno solo con le opzioni (permessi, colonne, tetto, errori), e portarci i 75 file. Dal lotto T01: circa 930 finti database scritti a mano contro 152 file che usano già gli aiuti condivisi di tests/unit/aiuti/.",
+      "come": "Contati nei 699 file dei due lotti: vi.mock del registro in 217 file (318 righe, 117 identiche parola per parola), dell'autenticazione in 138 (908 righe, almeno 6 varianti), di Stripe in 95 (666), della posta in 100 (207), del database in 221 (2.211 righe; 75 file si scrivono a mano una catena select/eq/maybeSingle anche se tests/unit/aiuti ne ha già 10). Creare tests/unit/aiuti/finti-comuni.ts con loggerFinto(), autenticazioneFinta({utente, ruolo}), stripeFinto(), postaFinta(), da usare come vi.mock('@/lib/logger', async () => (await import('./aiuti/finti-comuni')).loggerFinto()); il registro può andare direttamente in _setup.ts. Per il database: unire i 10 finti di aiuti (circa 2.500 righe: finto-postgrest, finto-database-dei-pagamenti, -dei-rimborsi, database-coi-permessi, …) in uno solo con le opzioni (permessi, colonne, tetto, errori), e portarci i 75 file. Dal lotto T01: circa 930 finti database scritti a mano contro 152 file che usano già gli aiuti condivisi di tests/unit/aiuti/. Dal lotto T06: 23 prove si riscrivono lo stesso finto database che capisce i filtri, 1.751 righe.",
       "guadagno": [
         "leggibilità",
         "peso",
@@ -2442,6 +2712,79 @@
       "prova_che_regge": "Le 7 prove del describe «184» restano verdi con lo stato iniziale scritto a mano; la prova SQL nuova diventa rossa se si rimette la versione della migrazione 063 che scriveva 'OPEN' sulla colonna della banca.",
       "ordine": null,
       "id": "Q04-068"
+    },
+    {
+      "trovato_da": "T07",
+      "repo": "mycity",
+      "lente": "prove",
+      "titolo": "La prova sul controllo anti-robot che rifiuta senza chiave cerca solo una frase, e il comportamento lo prova già un'altra prova vera",
+      "file": "tests/unit/senza-la-chiave-anti-robot-il-semaforo-lo-dice.test.ts:30-36 · tests/unit/il-controllo-anti-robot-non-si-spegne-da-solo.test.ts:1-116 · lib/captcha.ts:32-41",
+      "righe_oggi": 53,
+      "righe_dopo_stima": 30,
+      "come": "Togliere il secondo caso (righe 30-36), che cerca NODE_ENV === 'production' seguito da ok: false nel sorgente. Mutazione eseguita: con la condizione resa sempre falsa (il controllo lascia passare tutti in produzione) quel caso resta verde, mentre il-controllo-anti-robot-non-si-spegne-da-solo diventa rosso con 4 casi su 7. Il primo caso (la chiave fra le variabili del semaforo) si può tenere, o meglio chiamare la rotta /api/health con la variabile tolta.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/il-controllo-anti-robot-non-si-spegne-da-solo.test.ts: con lib/captcha.ts:34 reso sempre falso dà 4 casi rossi su 7 (eseguito).",
+      "ordine": null,
+      "id": "Q04-077"
+    },
+    {
+      "trovato_da": "T06",
+      "repo": "mycity",
+      "lente": "prove",
+      "titolo": "Cinque prove sul filtro del prezzo della griglia hanno ognuna il suo finto database e si possono unire in un file solo",
+      "file": "tests/unit/riparazione-r21-prezzo-minimo.test.ts:1-145 · tests/unit/riparazione-r21-prezzo-massimo.test.ts:1-176 · tests/unit/riparazione-r21-prezzo-ordine.test.ts:1-181 · tests/unit/riparazione-r21-prezzo-pagato-tempo-scaduto.test.ts:1-152 · tests/unit/riparazione-r21-griglia-una-strada.test.ts:1-210",
+      "righe_oggi": 864,
+      "righe_dopo_stima": 380,
+      "come": "Le cinque provano tutte lib/queries/griglia-prodotti (leggiProdottiDellaGriglia, contaProdottiDellaGriglia) sulla colonna prezzo_pagato della migrazione 911, e ognuna ridefinisce lo stesso PostgREST finto con il ripiego 42703. Il programma delle coppie quasi uguali le dà simili fra il 62% e il 70%. Un file solo con un finto, un catalogo di prova e un describe per regola (minimo, massimo, ordine, prezzo scaduto, una sola strada di lettura).",
+      "guadagno": [
+        "leggibilità",
+        "peso",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Lo stesso numero di casi verdi (i 5 file oggi) nel file unico, più una mutazione sul confronto del prezzo minimo con prezzo_pagato che deve diventare rossa.",
+      "ordine": null,
+      "id": "Q04-078"
+    },
+    {
+      "trovato_da": "T07",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Una prova unitaria ricostruisce tutto il database per rifare un controllo che il lavoro del database fa già, e costa cinquanta secondi",
+      "file": "tests/unit/un-invito-scritto-a-mano-non-paga.test.ts:13-45 · tests/sql/harness/run.sh:16 · .github/workflows/ci.yml:281-286",
+      "righe_oggi": 45,
+      "righe_dopo_stima": 0,
+      "come": "La prova lancia apply.sh, cioè le 297 migrazioni su un database nuovo, poi tests/sql/rls/45-…test.sql, poi cancella il database. Nel giro dei lotti T06-T07 è stata la prova più lenta: 49,2 s su 823 file, contro una mediana di 0,12 s. Lo stesso file SQL lo esegue già il lavoro «Controlli di permessi e privacy» della CI: run.sh gira su tutti i tests/sql/rls/*.test.sql. Si può togliere la prova, oppure tenerla solo con una variabile esplicita. Il nome fisso del database (mycity_invito_vitest) fa anche pestare i piedi a due esecuzioni sulla stessa macchina: la seconda cancella quello della prima con DROP … WITH (FORCE).",
+      "guadagno": [
+        "prestazioni",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "bash tests/sql/harness/apply.sh <db> && bash tests/sql/harness/run.sh <db>: deve continuare a eseguire 45-un-invito-scritto-a-mano-non-paga-alla-riaccensione.test.sql, e diventare rosso senza la migrazione 186.",
+      "ordine": null,
+      "id": "Q04-079"
+    },
+    {
+      "trovato_da": "T06",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Una prova della cassa aspetta tre secondi veri con due pause fisse, invece di far avanzare l'orologio finto",
+      "file": "tests/unit/riparazione-r19-fuori-zona-vicino-all-indirizzo.test.ts:120-143",
+      "righe_oggi": 24,
+      "righe_dopo_stima": 24,
+      "come": "Le righe 131 e 141 fanno await new Promise(r => setTimeout(r, 1500)) per lasciar scadere l'attesa della ricerca dell'indirizzo: tre secondi fermi per ogni giro, e un verde che dipende da quanto è carica la macchina. Con vi.useFakeTimers({ toFake: ['setTimeout'] }) e vi.advanceTimersByTimeAsync(1500) la prova non aspetta e non dipende dal carico. Nei lotti T06-T07 ci sono 207 pause fisse in 165 file; quasi tutte da 0-20 ms (servono a far finire React), e questa è la sola da secondi.",
+      "guadagno": [
+        "prestazioni",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "La prova stessa: deve restare verde e, togliendo l'avviso fuori zona dalla cassa, diventare rossa come oggi.",
+      "ordine": null,
+      "id": "Q04-080"
     }
   ],
   "scartati": [
@@ -2467,6 +2810,14 @@
     },
     {
       "id": "Q04-069",
+      "perche": "doppione di Q04-056 (stessa proposta da un altro lotto): la sua misura e i suoi file sono passati in Q04-056"
+    },
+    {
+      "id": "Q04-075",
+      "perche": "doppione di Q04-067 (stessa proposta da un altro lotto): la sua misura e i suoi file sono passati in Q04-067"
+    },
+    {
+      "id": "Q04-076",
       "perche": "doppione di Q04-056 (stessa proposta da un altro lotto): la sua misura e i suoi file sono passati in Q04-056"
     }
   ],
@@ -2566,6 +2917,16 @@
       "cosa": "cartella dei mockup",
       "valore": "149 file, 28.589 righe, 3 MB; esclusa da tsconfig; citata in commenti da 8 file del codice e da 4 prove",
       "comando": "find docs/mockup; grep -rl docs/mockup app lib components tests"
+    },
+    {
+      "cosa": "le prove «a sola parola» riclassificate a mano (lotti T02 e T06)",
+      "valore": "delle 135 contate dal programma, 35 non lo sono (montano il componente, lanciano uno script o leggono l albero TypeScript); delle 100 vere, 11 sorvegliano soldi (9) o permessi (2), 73 testi e interfaccia, 16 altro. Il programma ne perde almeno 5 (un import scritto dentro un expect lo inganna)",
+      "comando": "lettura dei file e tabella log/T06-solo-testo-aree.tsv; mutazioni: 7 in T06 e T07, 5 restano verdi su un comportamento rotto"
+    },
+    {
+      "cosa": "mutazioni fatte sulle prove (lotti T)",
+      "valore": "T01: 4 comportamenti rotti restano verdi (abbonamento in contanti dal browser, venduti di un altro negozio, registrazione dal carrello, rotellina per chi riduce le animazioni), 3 prove che eseguono il codice diventano rosse. T02-T03: 3 restano verdi (metodo «paghi alla consegna», categoria degli avvisi di reso, riquadro d acquisto nascosto; anche il pulsante «Applica» a 28 pixel), 2 diventano rosse (quota del rimborso, carta fuori zona). T06-T07: 7 mutazioni, 5 restano verdi (contestazione su carrello di due negozi, cifra dei bonifici, «Gratis» col carrello non letto, chiave del doppio pagamento delle sponsorizzazioni, impaginazione), 2 diventano rosse. Le prove a sola parola non hanno mai fermato una mutazione; quelle che eseguono il codice sì, tranne quando il caso di prova non c era",
+      "comando": "sed sulla copia + npx vitest run / psql sui file indicati in ogni voce"
     }
   ],
   "prove_per_la_palestra": [],
