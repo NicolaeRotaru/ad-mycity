@@ -73,7 +73,7 @@ function testi(v, usaAi = Object.keys(fotoAi(v)).length > 0) {
 if (!existsSync(join(DIR, 'suoni', 'aria.wav'))) execFileSync('python3', [join(DIR, 'suoni.py')], { stdio: 'ignore' });
 // volume di partenza di ogni effetto sotto la voce (0-1): i suoni lunghi o fitti stanno più bassi
 // Prima misura (4/12): a 0,35-0,55 e insieme alla voce Gemini non li sentiva proprio. Ora partono sul taglio, prima della frase.
-const VOLUME_SUONO = { aria: 0.12, fruscio: 0.35, pop: 0.6, brodo: 0.8, carta: 0.9, pane: 1.0, saracinesca: 0.85, 'saracinesca-giu': 0.9, campanella: 0.8, campanello: 0.85, notifica: 0.8, clacson: 0.9, strappo: 0.9, posate: 0.8, brindisi: 0.85, grattugia: 0.8, 'passi-neve': 0.8 };
+const VOLUME_SUONO = { aria: 0.1, fruscio: 0.35, pop: 0.6, brodo: 0.8, carta: 0.9, pane: 1.0, saracinesca: 0.85, 'saracinesca-giu': 0.9, campanella: 0.8, campanello: 0.85, notifica: 0.8, clacson: 0.9, strappo: 0.9, posate: 0.8, brindisi: 0.85, grattugia: 0.8, 'passi-neve': 0.8 };
 
 async function apri(browser) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
@@ -153,14 +153,14 @@ async function video(page, voce, opts, cartella, nome, conMusica) {
         g.push(`${sfx.map((_, j) => `[s${j}]`).join('')}amix=inputs=${sfx.length}:normalize=0:duration=longest[sfx]`);
         dentro.push('[sfx]');
       }
-      if (aria) { g.push(`[${1 + frasi.length + sfx.length}:a]aresample=48000,atrim=0:${durata.toFixed(2)},volume=0.10[aria]`); dentro.push('[aria]'); }
+      if (aria) { g.push(`[${1 + frasi.length + sfx.length}:a]aresample=48000,atrim=0:${durata.toFixed(2)},volume=${VOLUME_SUONO.aria}[aria]`); dentro.push('[aria]'); }
       g.push(`${dentro.join('')}amix=inputs=${dentro.length}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[out]`);
       execFileSync('ffmpeg', [...ing, '-filter_complex', g.join(';'), '-map', '[out]', '-ar', '48000', uscita]);
     };
     if (frasi.length || sfx.length) {
       mixa(wav, true);
       // per l'audio di tendenza nell'app: voce e suoni restano, la nostra musica no
-      if (frasi.length) { opts.audioSenzaMusica = join(cartella, '_audio-senza-musica.wav'); mixa(opts.audioSenzaMusica, false); }
+      if (frasi.length) mixa(join(cartella, '_audio-senza-musica.wav'), false);
     } else {
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', base, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', wav]);
     }

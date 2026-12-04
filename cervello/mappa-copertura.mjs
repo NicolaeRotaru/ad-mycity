@@ -108,6 +108,12 @@ export const ESENZIONI = {
   // WebSearch è il gemello di WebFetch senza URL fissato: lancia una ricerca e legge i risultati. Non
   // scrive nel repo e non tocca il mondo — la stessa esenzione di WebFetch vale parola per parola.
   WebSearch: "lancia una ricerca sul web e legge i risultati: non scrive nel repo e non tocca il mondo. Quello che torna è testo di altri: vale come voce da verificare, mai come fatto, e le mosse che ne seguono le guardano le guardie di sempre",
+  // Trovato dal cancello dello Stop il 4/12, sessione delle settimane 3 e 4 dei social: ho mandato a
+  // Nicola i quattro reel rifatti perché li ascoltasse. Il file va solo nella chat di Nicola, cioè al
+  // proprietario: non si pubblica, non arriva a estranei e non scrive nel repo. Non è Artifact, che dà
+  // un indirizzo alla pagina (quello resta in IN_ATTESA). Il file che si manda va guardato prima come
+  // ogni consegna: l'esenzione copre il gesto di mostrarlo a Nicola, non il contenuto.
+  SendUserFile: "mostra un file a Nicola nella sua chat: non si pubblica, non arriva a estranei e non scrive nel repo. Il contenuto si controlla prima, come ogni consegna",
   // Trovato dal cancello dello Stop il 21/8, poco dopo aver aperto la PR del plugin: la posta in
   // arrivo di GitHub. Leggerla non scrive nel repo e non tocca il mondo, e svuotare la coda non
   // cambia niente fuori dalla sessione. Ma vale la stessa cautela di WebFetch, anzi di più: chi

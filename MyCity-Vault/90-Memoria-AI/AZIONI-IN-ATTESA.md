@@ -31,21 +31,21 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #295 — Guarda le settimane 3 e 4 dei social e dimmi cosa può uscire · ⏳ accodata 2026-12-03 23:20 · @content-social
+### 🔴 #295 — Guarda le settimane 3 e 4 dei social di MyCity e dimmi cosa può uscire · ⏳ accodata 2026-12-03 23:20 · @content-social
 
-**In parole semplici.** Le settimane 3 e 4 dei social di MyCity e di SDG sono montate. Vanno dal 17 al 30 dicembre e sono 112 pezzi: 28 nel feed e 84 storie. Foto, voci e clip sono fatte su vast.ai, con modelli gratuiti a licenza commerciale (Qwen-Image, Kokoro, Wan 2.2), come hai scelto alle 17:00.
-Esempio: sabato 19 dicembre MyCity esce col reel «Due piacentini, un sabato», con voce narrante, sottotitoli e due clip video.
+**In parole semplici.** Le settimane 3 e 4 dei social di MyCity sono montate: dal 17 al 30 dicembre, 56 pezzi (14 nel feed e 42 storie). Foto, voci e clip sono fatte su vast.ai con modelli gratuiti a licenza commerciale, come hai scelto il 3/12 alle 17:00. Il 4/12 notte i quattro reel con la voce (19, 23, 25 e 29 dicembre) sono stati rifatti più «umani». Hanno una voce nuova che legge di fila, i suoni delle cose che si vedono e solo video veri. SDG lo fai tu in una sessione nuova.
+Esempio: il 23 dicembre il reel «I 5 suoni del Natale in bottega» fa sentire davvero la carta, la campanella, il pane, il brodo e la saracinesca.
 
-**Cosa cambia per te.** Niente è uscito: esce solo quello che approvi. Il collaudo indipendente ha trovato 1 errore bloccante, 11 gravi e 19 minori, tutti corretti la sera del 3/12. Il ricontrollo del collaudo e la pagina per guardare i pezzi arrivano in questa card.
+**Cosa cambia per te.** Niente è uscito: esce solo quello che approvi. Gemini (con la tua chiave) riconosce i 6 suoni del 23 su 6, prima 0 su 6. Le due voci ascoltate da sole: la nuova 8,5 su 10, la vecchia 5. Dentro il video Gemini dà 4 su 10 a tutte e due, quindi la voce va giudicata col tuo orecchio. Il ricollaudo indipendente di MyCity è in corso e il suo esito arriva in questa card.
 
-**Cosa devi fare tu.** Guardare i pezzi e rispondere «ok 295», oppure dirmi la data dei pezzi da cambiare. Per i due prodotti della settimana di Pane Quotidiano (il kefir del 17 e il pesto del 28) vale la card #287: serve il sì del titolare.
+**Cosa devi fare tu.** Guardare i pezzi nella pagina privata e rispondere «ok 295», oppure dirmi la data dei pezzi da cambiare. Per il kefir del 17 e il pesto del 28 di Pane Quotidiano vale la card #287: serve il sì del titolare.
 
-**Cosa non ho verificato.** Le voci e la musica non le ho ascoltate: da qui non sento l'audio. La voce è diversa da quella delle settimane 1 e 2 (era ElevenLabs, ora Kokoro: Sara per MyCity, Nicola per SDG). Le clip le ho guardate a fotogrammi fermi: un volto che compare per meno di un secondo potrebbe sfuggire. 11 foto e 4 clip con volti riconoscibili sono state scartate e archiviate: in quelle scene c'è un'altra foto o il disegno.
+**Cosa non ho verificato.** Le voci non le ho ascoltate io: da qui non si sente l'audio, le ha giudicate Gemini. Tre clip non sono state fatte, per stare nel tetto di spesa: il parmigiano del 25 e due scene del 29. Lì c'è la foto con un leggero movimento. Le clip le ho guardate a fotogrammi fermi, quattro per clip: un volto che compare per meno di un secondo potrebbe sfuggire.
 
-Cosa cambia: dal 17 dicembre MyCity e SDG continuano a pubblicare ogni giorno un pezzo nel feed e tre storie, fino al 30.
-Se va bene: preparo il 31/12 e l'1/1, e le foto rifatte senza volti se vuoi (circa 0,3 $).
+Cosa cambia: dal 17 dicembre MyCity continua a pubblicare ogni giorno un pezzo nel feed e tre storie, fino al 30.
+Se va bene: preparo il 31/12 e l'1/1, e se vuoi le tre clip mancanti (circa 0,3 $ in più del tetto di 7,5 $).
 
-Dettagli: spesa su vast.ai 4,84 $ su 10 (tetto 5 $), letta il 3/12 alle 23:10. Referto `consegne/social/collaudo-settimane-3-4.md`. Pezzi in `creativi/studio-social/output/<marchio>/2026-12-{17..30}/` (non nel deposito). Programma `creativi/studio-social/vast-genera.mjs`, ponte n8n «AD · Ponte vast.ai» (`Oyo8uRqRuJg2hdXB`). Sessione `session_01R8112L59PteEZubbB8TbAL`.
+Dettagli: card aggiornata il 2026-12-04 01:10. Spesa su vast.ai 7,32 $ su 10 caricati (tetto 7,5 $), credito 2,68 $ letto il 4/12 alle 00:50, nessuna macchina accesa. Primo referto `consegne/social/collaudo-settimane-3-4.md`; ricontrollo `consegne/social/collaudo-mycity-settimane-3-4-ricontrollo.md`. Pezzi in `creativi/studio-social/output/mycity/2026-12-{17..30}/` (non nel deposito). Voce Qwen3-TTS (`vast-genera.mjs --voce-motore qwen3`), suoni `suoni.py`, funzioni di Google `google-ai.mjs`. Sessione `session_01R8112L59PteEZubbB8TbAL`.
 
 ---
 
