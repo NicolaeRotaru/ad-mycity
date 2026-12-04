@@ -2,8 +2,8 @@
   "sessione": "N01",
   "repo": "N8N",
   "commit": "827a9b63ec3dfe48d113dda45a0015b39fbb5628",
-  "aggiornato": "2026-12-04 12:51",
-  "finita": false,
+  "aggiornato": "2026-12-04 12:55",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -1632,8 +1632,8 @@
       "dimensione": "sicurezza",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
     },
     {
       "id": "N01-031",
@@ -1910,20 +1910,6 @@
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
-    },
-    {
-      "id": "N01-060",
-      "trovato_da": "L04",
-      "riservato": true,
-      "repo": "N8N",
-      "titolo": "Falla di sicurezza da chiudere (API): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
-      "file": "(nel referto privato)",
-      "severita": "minore",
-      "dimensione": "sicurezza",
-      "prova_tipo": "comando",
-      "prova_eseguita": true,
-      "verificato": false,
-      "verificato_da": null
     },
     {
       "id": "N01-061",
@@ -2203,8 +2189,8 @@
       "dimensione": "sicurezza",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
-      "verificato_da": null
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
     },
     {
       "id": "N01-094",
@@ -3436,6 +3422,10 @@
       "perche": "doppione di N01-045: la prova della copia di sicurezza che torna verde senza controllare è già dentro quella voce"
     },
     {
+      "id": "N01-060",
+      "perche": "smentito dal verificatore (security nuovo, gruppo E1): il filtro degli indirizzi forza https sulla porta 443, i lettori non seguono i rinvii e i certificati si controllano, quindi i nomi in più non aggiungono capacità a chi attacca; resta solo un esempio di prova scelto male"
+    },
+    {
       "id": "N01-069",
       "perche": "doppione di N01-070: le quantità di serie 10/8/16, stessa causa e stessa prova"
     },
@@ -3496,18 +3486,51 @@
       "cosa": "dimensioni della repo",
       "comando": "fatti/statico-N8N.json",
       "valore": "225 file, 31.802 righe, 12 file oltre 500 righe"
+    },
+    {
+      "cosa": "prove dell'officina",
+      "comando": "npm ci && npm test (copia, ffmpeg 6.1.1 locale)",
+      "valore": "143 prove: 137 verdi, 0 rosse, 6 saltate dichiarate (whisper.cpp vero e materiale del ricontrollo), circa 19-26 minuti"
+    },
+    {
+      "cosa": "mutazioni dell'officina",
+      "comando": "node test/mutazioni.mjs 1 2 3 4 33 ; node test/mutazioni.mjs 25",
+      "valore": "5 su 5 uccise; la 25 non trova più il suo pezzo (38 su 39 lo trovano)"
+    },
+    {
+      "cosa": "righe che si toglierebbero con le semplificazioni",
+      "comando": "somma di righe_oggi - righe_dopo_stima sulle semplificazioni con stima",
+      "valore": "circa 5.220 righe su 32 semplificazioni con stima (le voci più grandi: il codice morto nel flusso del montatore, circa 1.530, e la guida dei flussi divisa per flusso, circa 410)"
     }
   ],
   "domande_per_nicola": [
-    "Lo strumento SendMessage (con cui la sessione parla ai suoi aiutanti) non ha un freno nelle impostazioni: il cancello dello stop lo segnala a ogni turno. Va aggiunto un freno in .claude/settings.json o dichiarata un'esenzione: lo puoi fare solo tu."
+    "Lo strumento SendMessage (con cui la sessione parla ai suoi aiutanti) non ha un freno nelle impostazioni: il cancello dello stop lo segnala a ogni turno. Va aggiunto un freno in .claude/settings.json o dichiarata un'esenzione: lo puoi fare solo tu.",
+    "Quali flussi sono accesi oggi su n8n? Dal repository non si vede, e il peso di alcune voci dipende da questo: l'avviso degli errori che si perde quando si ricarica un flusso, il flusso dell'argomento attività, il guardiano del montatore, gli strumenti dello studio dell'AD.",
+    "Le bozze dei 3 abbonamenti dicono al titolare «100 € al mese, solo canone» e mettono la vetrina su MyCity dentro il canone. Il registro dice che stare su MyCity è una scelta a parte, col 10% sul venduto. La frase della vetrina viene dal sito, quindi va corretta prima lì: quale testo vuoi?",
+    "Il foglio Clienti è condiviso con «chiunque abbia il link»? Da qui non si può controllare, e conviene che non lo sia."
   ],
   "conto": {
-    "agenti": 0,
-    "permesso_regista": null,
-    "usd": null,
+    "agenti": 14,
+    "permesso_regista": "Regista B, 4/12 12:44: fino a 15 subagenti in tutto e fino a 80 $ (presi dal risparmio di Q01 dentro l'onda); verificatori raggruppati per argomento, 2-3 voci ciascuno, sonnet per i gravi e security col modello normale per le riservate",
+    "usd": 65.09,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "token_sessione": {
+      "turni": 83,
+      "input": 187,
+      "scritti_cache": 348139,
+      "letti_cache": 22895291,
+      "uscita": 65200,
+      "entrata_totale": 23243617
+    },
+    "token_subagenti": {
+      "agenti": 14,
+      "turni": 788,
+      "input": 1598,
+      "scritti_cache": 2846376,
+      "letti_cache": 121478917,
+      "uscita": 903313,
+      "entrata_totale": 124326891
+    },
+    "nota": "usd da get_session (usage.cost_usd) alle 12:51 di Piacenza, prima del push finale: il costo vero è un po' più alto. 8 cercatori builder-automazioni, 4 verificatori qa sonnet per i gravi, 2 verificatori security per le riservate."
   }
 }
