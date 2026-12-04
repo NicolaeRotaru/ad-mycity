@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-03 23:37
+aggiornato: 2026-12-04 13:20
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Gli esperti di marketing e di codice: due scelte per farli lavorare sempre (aperto 2026-12-04 13:20).** Nicola ha chiesto se sono attivi, se li usiamo e come usarli ogni volta che servono. Su 40, 9 hanno lavorato nell'ultima settimana, 18 si sono fermati e 13 non risultano mai. Il motivo è che il giro che li convocava a turno non gira da settembre. Le due scelte sono in coda: il turno settimanale nel cloud e la regola «quello che esce lo fa l'esperto del mestiere». Referto: `consegne/audit/2026-12-04-senior-marketing-codice.md`.
 
 **Volantini e borsone della spesa: i file sono pronti, la stampa aspetta te (aperto 2026-12-04 01:10).** Nicola il 3/12 ha chiesto tre volantini e la grafica del borsone. Sono fatti: banco, bacheca con le strisce da strappare, passanti, e il borsone con il logo sui lati e dietro «La tua città in un click» col QR. Hanno passato due controlli. Restano quattro scelte: la scritta «PIACENZA» sul davanti del borsone, la versione del borsone, le misure vere dal fornitore e la prova dei QR su carta con due telefoni. Card «Scegli i volantini e il borsone da stampare» in AZIONI-IN-ATTESA; file in `creativi/stampa-2026-12/`.
 
@@ -336,6 +338,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ## 3 · La macchina
 
+- **Due difetti trovati guardando gli esperti (2026-12-04 13:10).** I quaderni grandi non si potano mai: quello di tech pesa 136 mila byte e si legge a ogni chiamata (AR-1198, medio). Il contatore degli esiti salta le righe senza trattino, e qa-designer risulta mai usato pur avendo lavorato 10 volte (AR-1199, minore). Nel registro del sito è entrato anche un minore della ricerca: con un ordinamento diverso dalla pertinenza, un errore di battitura dà zero risultati.
 - **La squadra per convincere i negozi è nata. Il controllo dei fogli aspetta la tua scelta.** Aperto il 2026-12-03 22:20 su tua richiesta, aggiornato alle 23:37. Otto senior nuovi lavorano con vendite, che fa da capofila. Ti preparano la visita in una pagina, ti allenano in chat e fanno il punto dopo. Si chiamano con «convinci [negozio]». Il controllo che rilegge il foglio è stato bocciato tre volte. Tocca a te scegliere fra restringi, semplifica o continua, con la carta in coda. Una seconda carta chiede il sì per sistemare quattro righe vecchie del registro. Dettaglio: `MyCity-Vault/07-Agenti/SQUADRA-CONQUISTA-NEGOZI.md`.
 - **Registrare un fatto nuovo non rimescola più il registro: FATTO, unito il 2026-12-02 alle 14:28.** Il programma dei fatti metteva in ordine alfabetico tutto l'elenco a ogni fatto nuovo. Il registro su main non è in ordine: una riga nuova diventava 269 righe cambiate, e il guardiano della forma dei JSON bocciava. Nicola ha firmato la cura alle 23:30 circa. Adesso il fatto nuovo va in coda e il resto non si muove. La prova nuova è rossa sul codice vecchio e verde sul nuovo (aggiornato 2026-12-01 23:36).
 - **Un fatto si può registrare due volte cambiando le maiuscole (trovato 2026-12-01 23:40, difetto vecchio, minore).** L'ha trovato il collaudo della cura qui sopra. Con l'opzione per i fatti nuovi, «AD.USO-E-CREDITI» nasce accanto a «ad.uso-e-crediti». Così lo stesso fatto avrebbe due valori. Senza quell'opzione l'id sbagliato è già rifiutato. La cura: rifiutare un id nuovo che differisce da uno esistente solo per le maiuscole. È per il senior tech, con la tua firma.
