@@ -2465,6 +2465,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 **Perché.** Senza sapere chi porta chi non si può misurare quale strada funziona, né pagare il premio giusto. È la carta #318, che resta da firmare: il lavoro nel ramo si butta se Nicola dice no.
 **Correzione al piano.** Rileggendo il database, gli «11 iscritti» sono 11 preventivi degli agenti con profilo segnaposto, e uno solo è stato accettato. Il bando del Comune è confermato da otto fonti, ma paga investimenti. Obiettivi e stime della strategia sono rivisti al ribasso. Nuove carte #320-#324.
 **Dove.** `consegne/strategia/2026-12-04-negozi-tramite-altri/` (STRATEGIA sezione 0, F, G, H, I, contratti/).
+
+## 2026-12-04 17:00 — 🔴 Nicola: salire ai piani alti, capire cosa vogliono gli enti che comandano i negozi
+
+**Cosa.** Nicola alle 16:44: «l'obiettivo è di capire gli obiettivi di quelli che comandano i nostri clienti… voglio che arriviamo a quelli che comandano davvero e lavorare con loro». Allarga la decisione delle 14:55: non solo passare dalle associazioni per arrivare ai negozi, ma capire cosa vogliono associazioni, Comune, Regione, Camera, Fondazione e banche, e aiutarle a ottenerlo.
+**Perché.** Quattro ricerche dicono che ogni ente sopra i negozi deve portare un numero a chi sta sopra di lui, e oggi gli manca o è brutto. Il Comune si misura sugli sfitti del Politecnico (364 su circa 1.500 a dicembre 2026), la Camera deve rendicontare il 20% in più di diritto annuale 2026-2028, Confesercenti ha chiesto alla Camera dei deputati «piattaforme digitali locali» per i negozi fisici (5/2/2025). MyCity quel numero lo produce.
+**Cosa propone l'AD (non ancora firmato).** Prima ascoltare, poi proporre: telefonate ai direttori di quattro associazioni e al Punto Impresa Digitale nella stessa settimana (#311). La Cattolica come misuratore neutrale (#312). «Il conto del commercio di Piacenza», pubblico e uguale per tutti, da accendere con almeno dieci negozi vivi (#313). Una regola di neutralità per le elezioni comunali della primavera 2027 (#314).
+**Dove.** `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`; le ricerche in `docs/ricerca/2026-12-04-chi-comanda-i-negozi/`. Ramo `ccr-9dadead8-gx5pn7`, richiesta 1211.
 ## 2026-12-04 17:40 — Radiografia delle quattro repo: salvata, accodata e unita su richiesta di Nicola
 - **Chi e quando:** Nicola, nella chat dell'AD della radiografia, nel pomeriggio del 4/12: «Controlla tutto quello che hai fatto, se hai fatto tutto bene, salva tutto, e se è tutto pronto apri la pr e fai la marge, adesso non risponde a niente, lo farò con le riparazioni».
 - **Cosa ho fatto:** ho unito main nel ramo, tenendo le righe di tutte e due le parti. Ho copiato i file della ricerca sul codice nuovo del sito dal suo ramo, senza la sua storia. Ho accodato otto carte: dalla #297 alla #302 le domande della parte B, la #303 per il controllo finale della parte A, la #304 per la falla di privacy. Poi ho unito la PR ad-mycity#1204.
@@ -2476,6 +2483,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** campagna in sessioni (skill `riparazione`) sulle 177 voci del sito che si lavorano senza risposte di Nicola: 3 bloccanti, 54 gravi, 120 minori. Onda 1 con 12 riparatori e 132 voci, onda 2 con 45. Regia in una sessione sua, figlie senza ultracode.
 - **Perché così:** il perimetro lavorabile è 177, non 200. Alle ultime misure regge una voce lavorata su tre: i chiusi attesi sono 55-75, a circa 650 $ (fra 400 e 850). L'AD l'ha detto a Nicola. Per avvicinarsi a 200 servono altri gruppi: macchina 89, riservate 116, i nuovi della radiografia del 4/12.
 - **Colore:** 🔴 per la spesa (firmata), 🟡 per il codice del sito (le unioni le firma Nicola). Quaderno: `consegne/riparazioni/2026-12-04-duecento/REGIA.md`.
+## 2026-12-04 21:45 — Le dodici voci europee: si parte dal contatore nel pannello del negozio (🟡, scelta di Nicola)
+- **Chi e quando:** Nicola, nella chat dell'AD, alle 21:20: «Noi possiamo inserire dentro mycity tutte e 12». Alle 21:45 ha scelto il primo pezzo fra quattro proposte.
+- **Cosa ho fatto:** ho confrontato le dodici voci col codice del sito. Cinque ci sono già, due sono a metà, una è pronta ma spenta, una manca, una è del negozio. Ho scritto il piano e costruito il contatore nel ramo del sito, con le prove.
+- **Perché così:** il documento del business mette «dodici funzioni in parallelo» fra le cose da non costruire mai. Il contatore non aggiunge niente da imparare e fa vedere al negoziante cosa gli porta un abbonamento.
+- **La regola del conto:** una voce conta solo se è vera nei dati del negozio. La vetrina su MyCity non vale come sito; sito e social contano solo se scritti in «I tuoi canali».
+- **Cosa resta a Nicola:** unire la richiesta del sito; poi scegliere il pezzo dopo (la lista dei clienti da scaricare è la proposta).
+- **Aggiunta delle 22:05:** il collaudo ha bocciato il primo giro su tre punti, corretti. Dopo la correzione le vendite ai privati contano solo sopra l'1% dell'incasso, e i dati delle vendite solo dal primo ordine: un negozio che ha venduto senza abbonamento vede 1 su 12, col Base e i canali scritti 4. Richiesta di unione: mycity#420.
 ## 2026-12-04 21:15 — Radiografia delle quattro repo: Nicola dice sì ai registri e via al controllo finale
 - **Chi e quando:** Nicola, nella chat dell'AD, il 4/12 alle 21:10: «sì per scrivere i difetti trovati, via al controllo finale». Sono le carte #302 e #303.
 - **Cosa faccio:** apro due registe nuove. La A terza lancia il controllo finale della parte A e scrive le sue voci nel registro del sito. La B sesta scrive il cantiere della macchina subito, poi le voci del sito della parte B, e lancia il riassunto del registro una volta sola.
@@ -2518,3 +2532,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Chi e quando:** Nicola, nella chat dell'AD, il 4/12 verso le 22:38: «Se è tutto fatto bene apri la pr e fai il marge».
 - **Cosa:** l'AD unisce la PR ad-mycity#1212, con i due registri scritti, il controllo finale della parte A, gli indizi coperti nei referti e la carta #326.
 - **Prima di unire:** i controlli su GitHub erano verdi, 14 su 14, senza conflitti con main. Il cancello del lotto qui diceva «si può consegnare», con un buco dichiarato: il controllo dei tipi del Pannello.
+
+## 2026-12-04 23:10 — Notte: il contatore delle dodici voci nel sito, e altre tre richieste della memoria unite (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, alla sessione «Review PR e migration», ha scritto «continua» alle 21:40. Vale la sua frase del mattino: «controlla le pr … se sono pronte fai il marge».
+- **Sito:** unita la mycity#420 alle 22:33. È il riquadro «La tua attività su 12 voci» nel pannello del negozio, che Nicola aveva scelto alle 21:45. Prima l'AD ha controllato tre cose: la CI era verde, non c'erano migrazioni, e il conto torna. Pane Quotidiano, che ha venduto senza abbonamento, vede 1 su 12. Il rilascio su Vercel è finito bene. Nei 15 minuti dopo, il sito non ha registrato errori.
+- **Memoria delle dodici voci:** unita la #1213 alle 22:50. Era in conflitto con main due volte: dopo la #1214, poi dopo la #1212. L'AD ha fatto due merge di main sul ramo della sessione, che era avvisata e non ha risposto in venti minuti. In LAVORO-APERTO una frase aveva due incisi: ora sono quattro frasi corte.
+- **Piani alti:** unita la #1211 alle 23:05. La sua sessione ha accorciato le card e spostato le ricerche grezze in docs/ricerca/. Poi ha rifatto il merge di main da sola.
+- **Da firmare (🟡):** la #1211 cambia tre righe di un guardiano della macchina, `cervello/allocazione-check.mjs`. Le ricerche grezze in docs/ricerca/ ora contano come lavoro sul business, non sulla macchina.
+- **Lasciate aperte:** la #1205, il generatore di video. La sua sessione finisce un collaudo, poi rifà il merge di main e scrive. La #1215 e la #1216 sono bozze della riparazione.
+- **Dodici voci, il seguito:** la sessione aprirà due richieste nuove, con la migrazione 999zq. I vecchi rami `claude/mycity-insert-12-elements-iftinu` non vanno uniti: hanno ancora una migrazione col numero 999zp, che è già di un'altra.
+- **Migrazioni:** nessuna nuova stanotte. L'ultima in produzione resta la 999zp, delle 22:02.
