@@ -38,7 +38,7 @@ I dettagli delle otto voci restano nella storia pubblica: nei rami delle figlie 
 ### 3. Cosa resta, in ordine
 1. Leggere il verdetto del cancello: `node cervello/cancello-lotto.mjs` (dura più di due minuti, in sottofondo). Il cancello riscrive i file di `MyCity-Vault/90-Memoria-AI/auto-coscienza/`: non vanno committati, si rimettono con `git checkout --`. Il typecheck del Pannello esce 2 senza `npm ci --prefix pannello`.
 2. Il resoconto `consegne/audit/2026-12-04-radiografia-quattro-repo.md`:
-   - §6, il segnaposto `<!-- CF -->`: verde, 3 prove su 3, 24 segnalazioni della riservatezza (8 voci portate nella forma riservata), 6 doppioni uguali e 25 simili, gravità vuota su 79 voci (11 gravi senza secondo controllo, in M01b), AR-226 da riaprire, le 4 regressioni di M05 confermate, AR-351 confermato, AR-335 e AR-747 peggiorati.
+   - §6, il segnaposto `<!-- CF -->`: verde, 3 prove su 3, 24 segnalazioni della riservatezza (8 voci portate nella forma riservata), 6 doppioni uguali e 25 simili, gravità vuota su 79 voci (11 gravi senza secondo controllo, in M01b), la voce chiusa di M04-004 da riaprire, le 4 regressioni di M05 confermate, AR-351 confermato, AR-335 e AR-747 peggiorati.
    - §9, i segnaposti `<!-- REGIA_CF -->` (58,72 $) e `<!-- TOT_B -->` (656,01 $, più la regia quinta).
    - §1 e §5, le riservate: macchina 17, mycity 12, N8N e SDG 5, totale 34.
    - §8, le domande di Q02b: non sono 9. È una scelta sola: riaccendere la carta solo dopo aver sistemato la rotta della carta (voce già aperta nel registro del sito). Va anche nella carta #296, punto 10, di `carte-da-accodare.md`.

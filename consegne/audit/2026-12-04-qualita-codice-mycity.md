@@ -78,7 +78,7 @@ Ogni passo è una richiesta di unione sola, con la suite intera verde prima e do
 - Q04-019 la fotografia generata dello schema, controllata dalla CI.
 
 ### 3. Le firme che servono (carta #296, in `consegne/radiografia/2026-12-04-quattro-repo/carte-da-accodare.md`)
-Le migrazioni applicate in produzione (Q01, per togliere i ripieghi) · lo sconto del ritiro, che vale sempre zero · le due funzioni nuove del database · la base unica delle migrazioni · Storybook · l'archivio di documenti e mockup · il listino dell'agenzia in una casa sola · il nome delle migrazioni dopo la 999zo · la lingua del sito · le domande di Q02b.
+Le migrazioni applicate in produzione (Q01, per togliere i ripieghi) · lo sconto del ritiro, che vale sempre zero · le due funzioni nuove del database · la base unica delle migrazioni · Storybook · l'archivio di documenti e mockup · il listino dell'agenzia in una casa sola · il nome delle migrazioni dopo la 999zo · la lingua del sito · la carta che si riaccende solo dopo aver sistemato il suo percorso (Q02b, voce già aperta nel registro del sito).
 
 ### 4. Cosa non è stato guardato
 Il sito vero e il database vero: le sessioni hanno letto la copia del codice e ricostruito il database da zero su un Postgres locale. Le prestazioni sono lette dal codice, non misurate col traffico vero.

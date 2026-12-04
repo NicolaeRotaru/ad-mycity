@@ -74,7 +74,7 @@ Dettagli: domande di N01 nel referto `consegne/radiografia/2026-12-04-quattro-re
 7. Il listino degli abbonamenti dell'agenzia vive in quattro posti: lo spostiamo in una casa sola che cambi dal pannello?
 8. Dopo la 999zo restano 11 nomi di migrazione: come proseguiamo (per esempio con la data davanti)?
 9. Il sito resta solo in italiano? Se sì, i pezzi della traduzione si archiviano.
-10. Le domande della sessione delle librerie: le porta il controllo finale.
+10. Il pagamento con carta si riaccende solo dopo aver sistemato il suo percorso? Oggi, con la carta, un indirizzo vecchio della rubrica risulta fuori zona. La voce è già aperta nel registro del sito.
 
 **Cosa non ho verificato.** Il database vero: le sessioni hanno ricostruito il database da zero su una copia.
 

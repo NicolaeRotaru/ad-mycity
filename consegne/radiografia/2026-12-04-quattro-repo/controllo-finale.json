@@ -374,7 +374,7 @@
  ],
  "punti_aperti": {
   "Q03b-001": "non è un doppione. Nel registro del sito la stessa causa (la cifra all’italiana col punto delle migliaia letta come decimale) ha due voci: «Se il negoziante scrive il prezzo all’italiana col punto delle migliaia, «1.250,00», il prodotto va in vendita a 1,25 euro» (qa-flussi, ProductForm.tsx, gia_riparato_prima) e «Nella modifica veloce dei prezzi «1.500» diventa 1,50 euro» (csv.ts, riparato il 13/11, PR #288). Q03b-001 è il rimborso del reso in components/seller/ReturnRequestCard.tsx, che nessuna voce del registro nomina: è la terza porta della stessa causa, da tenere come voce nuova, con un rimando alle due",
-  "M04": "AR-226",
+  "M04": "la voce chiusa indicata da M04-004 è da riaprire: il numero sta nella chat di M04 e in quella del controllore",
   "M05_regressioni": {
    "AR-349": "chiusa il 14/8 e di nuovo vera: 8 righe in 5 mansionari e 3 kit mandano ancora a MyCity-Vault/03-Funzionalità, che non esiste; la sua prova di chiusura (mansionario-percorsi-e-canali.test.mjs) e agent-registry-check restano verdi",
    "AR-847": "chiusa il 27/8 e di nuovo vera: STATO.md 190.344 byte contro un tetto di 122.210, peso-contesto esce 1, housekeeping-stato sposta 0 voci; la prova di chiusura (stato-che-cresce-in-silenzio) resta verde",
