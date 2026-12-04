@@ -443,7 +443,7 @@ describe('L2/L5 · la scheda si difende da sola, e il guardiano scatta dopo di n
   });
 
   test('R5 · ponte.py: un 200 con success falso NON è una distruzione (riprova); il filo di guardia sopravvive a una traccia che non si scrive', async () => {
-    const chiamate = [];
+    const chiamate = [], pingFalliti = [];
     const vastFinto = http.createServer((q, r) => { chiamate.push(`${q.method} ${q.url}`); const n = chiamate.length; r.writeHead(200); r.end(JSON.stringify({ success: n >= 3 })); });
     await new Promise((ok) => vastFinto.listen(0, '127.0.0.1', ok));
     const W = join(BASE, 'ponte-r5');
@@ -451,7 +451,13 @@ describe('L2/L5 · la scheda si difende da sola, e il guardiano scatta dopo di n
     mkdirSync(join(W, 'out', 'spento-per-silenzio.txt')); // una CARTELLA al posto del file di traccia: scriverlo fallisce, come con il disco pieno
     const p = spawn('python3', ['-I', join(QUI, '..', 'scheda', 'ponte.py'), '18934'], { env: { PATH: process.env.PATH, PONTE_SEGRETO: 'x', PONTE_W: W, SILENZIO_S: '0.5', CONTAINER_ID: '7', CONTAINER_API_KEY: 'k', VAST_API: `http://127.0.0.1:${vastFinto.address().port}/api/v0` } });
     try {
-      for (let k = 0; k < 150 && chiamate.length < 3; k++) await attendi(100);
+      // appena parte la prima distruzione, il programma «torna a chiamare» ogni 0,1 s: azzera il conto del silenzio, quindi i tentativi 2 e 3 possono venire
+      // solo dal ripetersi DENTRO la distruzione (success falso = non riuscita), non da un nuovo silenzio
+      for (let k = 0; k < 150 && chiamate.length < 3; k++) {
+        if (chiamate.length) await fetch('http://127.0.0.1:18934/x/stato', { method: 'POST', body: '{}' }).catch((e) => { pingFalliti.push(e.message); });
+        await attendi(100);
+      }
+      assert.deepEqual(pingFalliti, [], 'i richiami al ponte devono arrivare');
       assert.ok(chiamate.length >= 3, `con success falso doveva riprovare: ${chiamate.length} chiamate`);
       const prima = chiamate.length;
       for (let k = 0; k < 150 && chiamate.length === prima; k++) await attendi(100); // dopo un altro silenzio il filo di guardia è ancora vivo e distrugge di nuovo
