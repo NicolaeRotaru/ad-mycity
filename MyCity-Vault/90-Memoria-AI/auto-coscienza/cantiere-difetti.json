@@ -1145,7 +1145,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "alto"
     },
     {
       "id": "AR-120",
@@ -1617,7 +1618,10 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "medio",
+      "malattia": "non-pattern-izzabile",
+      "malattia_perche": "La forma e' «un difetto CHIUSO torna e nessuno se ne accorge, perche' nessun processo riesegue le prove dei chiusi». Non e' cercabile con un pattern nel testo: non c'e' una riga sbagliata da trovare: il codice del difetto e' tornato altrove, e cio' che manca e' un CONTROLLO RIPETUTO nel tempo. La copre AR-336, aperto e nominato apposta («un difetto chiuso non viene mai piu' riguardato, e settantaquattro hanno una prova che si potrebbe rieseguire»), piu' il comando `rivedi-chiusi` che la corsia H ha costruito in questo lotto: e' stato lui a trovarli."
     },
     {
       "id": "AR-143",
@@ -3031,7 +3035,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "alto"
     },
     {
       "id": "AR-207",
@@ -3488,7 +3493,8 @@
       "riservata_perche": "Riaperta il 4/12 dalla radiografia delle quattro repo come falla.",
       "dettagli_dove": "Nella chat della sessione che l'ha trovata. Il testo di prima è uscito dal file vivo.",
       "riaperto_il": "2026-12-04 21:23",
-      "riaperto_da": "radiografia delle quattro repo del 4/12 (i dettagli nella chat della sessione)"
+      "riaperto_da": "radiografia delle quattro repo del 4/12 (i dettagli nella chat della sessione)",
+      "impatto_crescita": "alto"
     },
     {
       "id": "AR-227",
@@ -4485,7 +4491,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "medio"
     },
     {
       "id": "AR-275",
@@ -10866,7 +10873,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "alto"
     },
     {
       "id": "AR-091",
@@ -16077,7 +16085,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-741",
@@ -18136,7 +18145,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "medio"
     },
     {
       "id": "AR-834",
@@ -18883,7 +18893,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "basso"
     },
     {
       "id": "AR-893",
@@ -22342,7 +22353,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "medio"
     },
     {
       "id": "AR-1009",
@@ -22696,7 +22708,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "basso"
     },
     {
       "id": "AR-1023",
@@ -24177,7 +24190,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "medio"
     },
     {
       "id": "AR-1072",
@@ -24731,7 +24745,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "medio"
     },
     {
       "id": "AR-1089",
@@ -25015,7 +25030,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "medio"
     },
     {
       "id": "AR-1098",
@@ -25862,7 +25878,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "basso"
     },
     {
       "id": "AR-1124",
@@ -26313,7 +26330,8 @@
       "riservato": true,
       "riservata_il": "2026-12-04 21:23",
       "riservata_perche": "Il ricontrollo del 4/12 l'ha riconosciuta come falla; Nicola ha detto sì alla forma riservata il 4/12 (carta #302).",
-      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo."
+      "dettagli_dove": "Nelle chat delle sessioni di ricontrollo della radiografia del 4/12. Il testo di prima è uscito dal file vivo.",
+      "impatto_crescita": "basso"
     },
     {
       "id": "AR-1138",
@@ -27926,7 +27944,8 @@
       "corroborata": "qa nuovo: python esce 1 (frase nel valore aggiornato il 2/12 00:27); DECISIONI 2/12 14:40 «I nuovi prezzi valgono per tutti», risposta alla carta sugli abbonamenti già attivi. Grave regge.",
       "collegato_a": [
         "AR-1404"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1201",
@@ -27946,7 +27965,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1202",
@@ -27966,7 +27986,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1203",
@@ -27989,7 +28010,8 @@
       },
       "collegato_a": [
         "AR-1414"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1204",
@@ -28009,7 +28031,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1205",
@@ -28024,7 +28047,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1206",
@@ -28039,7 +28063,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1207",
@@ -28054,7 +28079,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1208",
@@ -28069,7 +28095,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1209",
@@ -28084,7 +28111,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1210",
@@ -28099,7 +28127,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1211",
@@ -28114,7 +28143,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1212",
@@ -28129,7 +28159,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1213",
@@ -28144,7 +28175,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1214",
@@ -28165,7 +28197,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo: rilanciata prova-tentativi.sh sui file veri, EXIT=1 (letto 0, nel database 3); con tentativi,riprova_dopo nella select la stessa prova esce 0; nessuno riassegna la riga fra worker.sh:1374 e 1957; grave regge"
+      "corroborata": "qa nuovo: rilanciata prova-tentativi.sh sui file veri, EXIT=1 (letto 0, nel database 3); con tentativi,riprova_dopo nella select la stessa prova esce 0; nessuno riassegna la riga fra worker.sh:1374 e 1957; grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1215",
@@ -28187,7 +28220,8 @@
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
       "corroborata": "qa nuovo: copia vera di watch-main.sh con .env, git e curl finti, token e chiave finti negli argomenti, idem pausa_stato; peso secondo lui minore (gli argomenti li legge solo chi ha già un processo sul server); tenuto medio per il guardiano reso cieco dal motivo falso",
-      "nota": "Non è una falla (verificatore security del 4/12): sul server girano solo root e l'utente del servizio, e tutti e due hanno già le stesse chiavi nell'ambiente e nel .env; nessun altro utente o servizio legge quegli argomenti. Resta un debito, e il danno vero è l'esenzione col motivo falso che rende cieco il guardiano."
+      "nota": "Non è una falla (verificatore security del 4/12): sul server girano solo root e l'utente del servizio, e tutti e due hanno già le stesse chiavi nell'ambiente e nel .env; nessun altro utente o servizio legge quegli argomenti. Resta un debito, e il danno vero è l'esenzione col motivo falso che rende cieco il guardiano.",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1216",
@@ -28202,7 +28236,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1217",
@@ -28223,7 +28258,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo: prova rilanciata sui pubblicatori veri, telegram e facebook «inviato» senza firma, rc=1; ma l'unico che li importa è autopilot.mjs, che alla riga 126 passa dal consenso: oggi nessun percorso salta la firma, è una difesa in profondità che manca; minore"
+      "corroborata": "qa nuovo: prova rilanciata sui pubblicatori veri, telegram e facebook «inviato» senza firma, rc=1; ma l'unico che li importa è autopilot.mjs, che alla riga 126 passa dal consenso: oggi nessun percorso salta la firma, è una difesa in profondità che manca; minore",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1218",
@@ -28244,7 +28280,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo: lib-cadenza.sh vera, ritmo poi giro, tutti e due prendono il lucchetto, il ritmo finisce e cancella il marcatore unico, cadenza_scrittura_in_corso dice «nessuno scrive» col giro vivo: rc=1; controprova col solo giro rc=0; grave regge (la memoria finisce in stash, non si perde)"
+      "corroborata": "qa nuovo: lib-cadenza.sh vera, ritmo poi giro, tutti e due prendono il lucchetto, il ritmo finisce e cancella il marcatore unico, cadenza_scrittura_in_corso dice «nessuno scrive» col giro vivo: rc=1; controprova col solo giro rc=0; grave regge (la memoria finisce in stash, non si perde)",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1219",
@@ -28267,7 +28304,8 @@
       },
       "collegato_a": [
         "AR-1275"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1220",
@@ -28287,7 +28325,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1221",
@@ -28307,7 +28346,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1222",
@@ -28327,7 +28367,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1223",
@@ -28350,7 +28391,8 @@
       },
       "collegato_a": [
         "AR-1310"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1224",
@@ -28373,7 +28415,8 @@
       },
       "collegato_a": [
         "AR-1275"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1225",
@@ -28393,7 +28436,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1226",
@@ -28413,7 +28457,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1227",
@@ -28428,7 +28473,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1228",
@@ -28448,7 +28494,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1229",
@@ -28468,7 +28515,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1230",
@@ -28488,7 +28536,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1231",
@@ -28508,7 +28557,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1232",
@@ -28528,7 +28578,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1233",
@@ -28548,7 +28599,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1234",
@@ -28568,7 +28620,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1235",
@@ -28588,7 +28641,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1236",
@@ -28608,7 +28662,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1237",
@@ -28628,7 +28683,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1238",
@@ -28648,7 +28704,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1239",
@@ -28668,7 +28725,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1240",
@@ -28688,7 +28746,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1241",
@@ -28708,7 +28767,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1242",
@@ -28731,7 +28791,8 @@
       },
       "collegato_a": [
         "AR-1275"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1243",
@@ -28751,7 +28812,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1244",
@@ -28771,7 +28833,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1245",
@@ -28792,7 +28855,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica B): copia con un segno di conflitto in fondo al registro, auto-fix verifica --applica esce 0 «Chiusi 0» e il registro passa da 1187 difetti (3,6 MB) a 0 (419 byte). Il bloccante regge"
+      "corroborata": "qa nuovo (verifica B): copia con un segno di conflitto in fondo al registro, auto-fix verifica --applica esce 0 «Chiusi 0» e il registro passa da 1187 difetti (3,6 MB) a 0 (419 byte). Il bloccante regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1246",
@@ -28813,7 +28877,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica B): segno di conflitto in calibrazione.json, «calibrazione report» esce 0 e riscrive il file: previsioni 45→0, reparti 14→0. Il bloccante regge"
+      "corroborata": "qa nuovo (verifica B): segno di conflitto in calibrazione.json, «calibrazione report» esce 0 e riscrive il file: previsioni 45→0, reparti 14→0. Il bloccante regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1247",
@@ -28834,7 +28899,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica B): clone isolato, una voce chiusa chiuso senza prova: exit 1; stesso lavoro col registro illeggibile: exit 0 senza una riga sul registro. Il grave regge"
+      "corroborata": "qa nuovo (verifica B): clone isolato, una voce chiusa chiuso senza prova: exit 1; stesso lavoro col registro illeggibile: exit 0 senza una riga sul registro. Il grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1248",
@@ -28856,7 +28922,8 @@
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
       "corroborata": "qa nuovo (verifica B): con difetti=[] il cancello --solo-prove dice «SI PUÒ CONSEGNARE» exit 0, cantiere-integrita exit 1; abbassato a medio: il cancello intero in CI ferma il registro svuotato, restano la frase fuorviante e il consiglio di abbassare i tetti",
-      "nota_gravita": "il cercatore l'aveva scritto grave; il verificatore: medio"
+      "nota_gravita": "il cercatore l'aveva scritto grave; il verificatore: medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1249",
@@ -28876,7 +28943,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1250",
@@ -28896,7 +28964,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1251",
@@ -28916,7 +28985,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1252",
@@ -28936,7 +29006,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1253",
@@ -28956,7 +29027,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1254",
@@ -28977,7 +29049,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica B): puoMergiare(verdetto([],null)) = ok:true; con la base letta = ok:false; git-merge è vivo da esegui-azione. Il grave regge (servono due guasti insieme)"
+      "corroborata": "qa nuovo (verifica B): puoMergiare(verdetto([],null)) = ok:true; con la base letta = ok:false; git-merge è vivo da esegui-azione. Il grave regge (servono due guasti insieme)",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1255",
@@ -28997,7 +29070,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1256",
@@ -29017,7 +29091,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1257",
@@ -29037,7 +29112,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1258",
@@ -29057,7 +29133,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1259",
@@ -29077,7 +29154,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1260",
@@ -29097,7 +29175,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1261",
@@ -29112,7 +29191,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1262",
@@ -29127,7 +29207,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1263",
@@ -29147,7 +29228,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1264",
@@ -29167,7 +29249,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1265",
@@ -29187,7 +29270,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1266",
@@ -29207,7 +29291,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1267",
@@ -29227,7 +29312,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1268",
@@ -29247,7 +29333,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1269",
@@ -29267,7 +29354,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1270",
@@ -29288,7 +29376,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica A): copia nuova 92/115 exit 0; svuotati solo i 9 copioni del server, 47/115 exit 1 con 45 guardiani mai messi di guardia. Il grave regge"
+      "corroborata": "qa nuovo (verifica A): copia nuova 92/115 exit 0; svuotati solo i 9 copioni del server, 47/115 exit 1 con 45 guardiani mai messi di guardia. Il grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1271",
@@ -29308,7 +29397,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1272",
@@ -29328,7 +29418,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1273",
@@ -29348,7 +29439,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1274",
@@ -29368,7 +29460,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1275",
@@ -29395,7 +29488,8 @@
         "AR-1224",
         "AR-1242",
         "AR-1407"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1276",
@@ -29416,7 +29510,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica B): registro pricing.abbonamento e sdg.abbonamenti 100/200/300 dal 02/12; piano-editoriale «Tutti i controlli passano» exit 0 con la pagina a 300/600/900; coerenza-fatti «Coerente». Il grave regge"
+      "corroborata": "qa nuovo (verifica B): registro pricing.abbonamento e sdg.abbonamenti 100/200/300 dal 02/12; piano-editoriale «Tutti i controlli passano» exit 0 con la pagina a 300/600/900; coerenza-fatti «Coerente». Il grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1277",
@@ -29440,7 +29535,8 @@
       "corroborata": "qa nuovo (verifica B): esenzioni nel file 1, lette dal guardiano 0 (la regex si ferma sulla freccia del tipo); porte-pannello exit 0; nessun lanciatore, dichiarato da-cablare. Il grave regge",
       "collegato_a": [
         "AR-1323"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1278",
@@ -29460,7 +29556,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1279",
@@ -29480,7 +29577,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1280",
@@ -29500,7 +29598,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1281",
@@ -29520,7 +29619,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1282",
@@ -29540,7 +29640,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1283",
@@ -29560,7 +29661,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1284",
@@ -29582,7 +29684,8 @@
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
       "corroborata": "qa nuovo (verifica A): archivio con segno di conflitto, il riassunto esce 0 e passa da 3744 a 133 voci tutte aperte; abbassato a medio: innesco raro, file tracciato in git, programma lanciato a mano",
-      "nota_gravita": "il cercatore l'aveva scritto grave; il verificatore: medio"
+      "nota_gravita": "il cercatore l'aveva scritto grave; il verificatore: medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1285",
@@ -29604,7 +29707,8 @@
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
       "corroborata": "qa nuovo (verifica A): ar-737 da 1 a 0 con «|| :», ar-730 a 0 con un alias; abbassato a medio: le prove possono fallire e si aggirano solo con un sinonimo scritto apposta",
-      "nota_gravita": "il cercatore l'aveva scritto grave; il verificatore: medio"
+      "nota_gravita": "il cercatore l'aveva scritto grave; il verificatore: medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1286",
@@ -29624,7 +29728,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1287",
@@ -29644,7 +29749,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1288",
@@ -29667,7 +29773,8 @@
       },
       "collegato_a": [
         "AR-103"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1289",
@@ -29687,7 +29794,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1290",
@@ -29707,7 +29815,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1291",
@@ -29727,7 +29836,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1292",
@@ -29747,7 +29857,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1293",
@@ -29767,7 +29878,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1294",
@@ -29787,7 +29899,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1295",
@@ -29807,7 +29920,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1296",
@@ -29827,7 +29941,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1297",
@@ -29847,7 +29962,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1298",
@@ -29870,7 +29986,8 @@
       },
       "collegato_a": [
         "AR-584"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1299",
@@ -29890,7 +30007,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1300",
@@ -29910,7 +30028,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1301",
@@ -29931,7 +30050,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica B): radiografia ridotta a «{», sonda-volano passa da exit 1 a 0 e scrive voto 72 «misurato» (prima 4) nello storico. Il grave regge"
+      "corroborata": "qa nuovo (verifica B): radiografia ridotta a «{», sonda-volano passa da exit 1 a 0 e scrive voto 72 «misurato» (prima 4) nello storico. Il grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1302",
@@ -29952,7 +30072,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica B): registro vero exit 1 (374 aperti, 10 bloccanti), registro col segno di conflitto exit 0 «0 (nessuno)». Il grave regge"
+      "corroborata": "qa nuovo (verifica B): registro vero exit 1 (374 aperti, 10 bloccanti), registro col segno di conflitto exit 0 «0 (nessuno)». Il grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1303",
@@ -29973,7 +30094,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica B): REST finto locale con profiles 500, supervisione-negozi esce 0 con esito ok e 0 negozi. Il grave regge"
+      "corroborata": "qa nuovo (verifica B): REST finto locale con profiles 500, supervisione-negozi esce 0 con esito ok e 0 negozi. Il grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1304",
@@ -29994,7 +30116,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica B): storia-git esce 1 con 9 violazioni; nessun lancio da CI, hook o script. Il grave regge"
+      "corroborata": "qa nuovo (verifica B): storia-git esce 1 con 9 violazioni; nessun lancio da CI, hook o script. Il grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1305",
@@ -30015,7 +30138,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica B): tolta l unica chiamata alla porta in sensore-cassa, stato-sensori --check resta «4/4» exit 0. Il grave regge"
+      "corroborata": "qa nuovo (verifica B): tolta l unica chiamata alla porta in sensore-cassa, stato-sensori --check resta «4/4» exit 0. Il grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1306",
@@ -30036,7 +30160,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica B): SIGTERM dopo 3 s, il lanciatore è ancora vivo 2 s dopo e chiude con «TMPDIR sparita». Il grave regge al limite (rosso falso, non verde falso)"
+      "corroborata": "qa nuovo (verifica B): SIGTERM dopo 3 s, il lanciatore è ancora vivo 2 s dopo e chiude con «TMPDIR sparita». Il grave regge al limite (rosso falso, non verde falso)",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1307",
@@ -30056,7 +30181,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1308",
@@ -30076,7 +30202,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1309",
@@ -30096,7 +30223,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1310",
@@ -30119,7 +30247,8 @@
       },
       "collegato_a": [
         "AR-1223"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1311",
@@ -30139,7 +30268,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1312",
@@ -30159,7 +30289,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1313",
@@ -30180,7 +30311,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (verifica A): Supabase finto 401 e sito finto 200, verifica-sensori esce 0 «ok» con datiOrdiniCiechi true; leggiEsito(0) di salute = verde. Il grave regge"
+      "corroborata": "qa nuovo (verifica A): Supabase finto 401 e sito finto 200, verifica-sensori esce 0 «ok» con datiOrdiniCiechi true; leggiEsito(0) di salute = verde. Il grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1314",
@@ -30202,7 +30334,8 @@
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
       "corroborata": "qa nuovo (verifica A): consenso aggirato in una riga, uscite-check esce 0 e il test 12/12; abbassato a medio: il guardiano è rosso se l'import manca, l'aggiramento va scritto apposta e il merge oggi parte solo dal server spento",
-      "nota_gravita": "il cercatore l'aveva scritto grave; il verificatore: medio"
+      "nota_gravita": "il cercatore l'aveva scritto grave; il verificatore: medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1315",
@@ -30222,7 +30355,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1316",
@@ -30242,7 +30376,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1317",
@@ -30262,7 +30397,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1318",
@@ -30282,7 +30418,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1319",
@@ -30302,7 +30439,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1320",
@@ -30322,7 +30460,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1321",
@@ -30343,7 +30482,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo: rilanciata la prova e la rotta DELETE vera con fetch finto (500, 403, senza chiavi): un solo DELETE su tutte le righe e risposta 200 ok:true; nessun trigger o filtro lo ferma; il tasto «Svuota tutto» sta nel menu Lavori senza conferma. Il grave regge"
+      "corroborata": "qa nuovo: rilanciata la prova e la rotta DELETE vera con fetch finto (500, 403, senza chiavi): un solo DELETE su tutte le righe e risposta 200 ok:true; nessun trigger o filtro lo ferma; il tasto «Svuota tutto» sta nel menu Lavori senza conferma. Il grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1322",
@@ -30364,7 +30504,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo: rilanciata la prova e le sei rotte vere (retention, ritmi, negozi, catalogo, payout, acquisizione) con 503, 400 e porta chiusa: tutte rispondono collegato:true con zeri; nessun controllo a valle in NumeriReport. Il grave regge"
+      "corroborata": "qa nuovo: rilanciata la prova e le sei rotte vere (retention, ritmi, negozi, catalogo, payout, acquisizione) con 503, 400 e porta chiusa: tutte rispondono collegato:true con zeri; nessun controllo a valle in NumeriReport. Il grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1323",
@@ -30388,7 +30529,8 @@
       "corroborata": "security nuovo: rilanciata la decisione della serratura, GET al report col Bearer del cron rifiutata con PANNELLO_TOKEN diverso o assente, passa solo se i due segreti sono uguali (nessun documento lo dice). Vero, ma pesa medio: automazione morta in silenzio, si aggira col pulsante del report nel Pannello, nessun dato o soldo in gioco",
       "collegato_a": [
         "AR-1277"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1324",
@@ -30403,7 +30545,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1325",
@@ -30423,7 +30566,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1326",
@@ -30443,7 +30587,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1327",
@@ -30463,7 +30608,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1328",
@@ -30483,7 +30629,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1329",
@@ -30503,7 +30650,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1330",
@@ -30523,7 +30671,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1331",
@@ -30543,7 +30692,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1332",
@@ -30563,7 +30713,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1333",
@@ -30583,7 +30734,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1334",
@@ -30603,7 +30755,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1335",
@@ -30623,7 +30776,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1336",
@@ -30643,7 +30797,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1337",
@@ -30663,7 +30818,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1338",
@@ -30683,7 +30839,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1339",
@@ -30703,7 +30860,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1340",
@@ -30723,7 +30881,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1341",
@@ -30743,7 +30902,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1342",
@@ -30763,7 +30923,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1343",
@@ -30783,7 +30944,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1344",
@@ -30803,7 +30965,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1345",
@@ -30823,7 +30986,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1346",
@@ -30843,7 +31007,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1347",
@@ -30863,7 +31028,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1348",
@@ -30883,7 +31049,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1349",
@@ -30903,7 +31070,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Misurare l'effettiva area di tocco e l'annuncio dello screen reader richiede un telefono vero o un browser con strumenti di accessibilità."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1350",
@@ -30923,7 +31091,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1351",
@@ -30943,7 +31112,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1352",
@@ -30963,7 +31133,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1353",
@@ -30983,7 +31154,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1354",
@@ -31003,7 +31175,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1355",
@@ -31023,7 +31196,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1356",
@@ -31044,7 +31218,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo C): carta #168 r.1590 con ssh e systemctl, carte #150, #104, #74, #9 e LAVORO-APERTO r.185, 187, 214, 369 confermate contro ad.uso-e-crediti; riaccendere richiede le mani di Nicola, il danno è rumore in «Da approvare» e un «cosa resta da fare» sbagliato; scende a medio"
+      "corroborata": "qa nuovo (gruppo C): carta #168 r.1590 con ssh e systemctl, carte #150, #104, #74, #9 e LAVORO-APERTO r.185, 187, 214, 369 confermate contro ad.uso-e-crediti; riaccendere richiede le mani di Nicola, il danno è rumore in «Da approvare» e un «cosa resta da fare» sbagliato; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1357",
@@ -31067,7 +31242,8 @@
       },
       "collegato_a": [
         "AR-1358"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1358",
@@ -31091,7 +31267,8 @@
       "collegato_a": [
         "AR-1357",
         "AR-1364"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1359",
@@ -31114,7 +31291,8 @@
       },
       "collegato_a": [
         "AR-1366"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1360",
@@ -31134,7 +31312,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1361",
@@ -31157,7 +31336,8 @@
       },
       "collegato_a": [
         "AR-1366"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1362",
@@ -31177,7 +31357,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1363",
@@ -31197,7 +31378,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1364",
@@ -31221,7 +31403,8 @@
       "collegato_a": [
         "AR-1358",
         "AR-1366"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1365",
@@ -31241,7 +31424,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1366",
@@ -31266,7 +31450,8 @@
         "AR-1359",
         "AR-1361",
         "AR-1364"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1367",
@@ -31281,7 +31466,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1368",
@@ -31296,7 +31482,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "Falla riservata: la prova sta nella chat della sessione che l'ha trovata. Chi ripara scrive una prova che diventi rossa con la falla."
-      }
+      },
+      "impatto_crescita": "indiretto"
     },
     {
       "id": "AR-1369",
@@ -31317,7 +31504,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo B): 0 righe su abbonamenti, contanti e registro nei 10 mansionari e nei kit; finanza-KIT segna «payout assente» rosso; onboarding-KIT live solo col KYC; grave regge"
+      "corroborata": "qa nuovo (gruppo B): 0 righe su abbonamenti, contanti e registro nei 10 mansionari e nei kit; finanza-KIT segna «payout assente» rosso; onboarding-KIT live solo col KYC; grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1370",
@@ -31338,7 +31526,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo B): 42.768 è dieci volte il conto vero e al 12%; l'esempio di fp-and-a è un trimestre, quindi 2.400 è alto del 5-18%, non tre volte; esempi di forma; scende a medio"
+      "corroborata": "qa nuovo (gruppo B): 42.768 è dieci volte il conto vero e al 12%; l'esempio di fp-and-a è un trimestre, quindi 2.400 è alto del 5-18%, non tre volte; esempi di forma; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1371",
@@ -31359,7 +31548,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo A): confermato in parte, il giallo c'è ma nello stesso file il deploy in produzione è rosso e «Come AGISCI» chiede la firma; growth non è un rosso del manuale; resta il buco di un flusso n8n acceso con la chiave di n8n; scende a medio"
+      "corroborata": "qa nuovo (gruppo A): confermato in parte, il giallo c'è ma nello stesso file il deploy in produzione è rosso e «Come AGISCI» chiede la firma; growth non è un rosso del manuale; resta il buco di un flusso n8n acceso con la chiave di n8n; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1372",
@@ -31380,7 +31570,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo A): confermato giallo contro rosso e zero rimandi; infosec distingue blocco temporaneo e ban definitivo, nessuno dei tre ha strumenti di scrittura e «Come AGISCI» chiede la firma; scende a medio"
+      "corroborata": "qa nuovo (gruppo A): confermato giallo contro rosso e zero rimandi; infosec distingue blocco temporaneo e ban definitivo, nessuno dei tre ha strumenti di scrittura e «Come AGISCI» chiede la firma; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1373",
@@ -31401,7 +31592,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo A): 5 righe gialle confermate, ma customer-success, crm-lifecycle e dispute chiedono già conferma e contabilita dice solo «prepara e avvisa»; solo dpo lascia inviare; consenso-azione.mjs blocca gli invii veri senza firma; scende a medio"
+      "corroborata": "qa nuovo (gruppo A): 5 righe gialle confermate, ma customer-success, crm-lifecycle e dispute chiedono già conferma e contabilita dice solo «prepara e avvisa»; solo dpo lascia inviare; consenso-azione.mjs blocca gli invii veri senza firma; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1374",
@@ -31422,7 +31614,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo A): dpo giallo e zero righe sull'archiviare confermati, ma il fatto clienti.archiviazione (Nicola, 29/11) concilia già l'archiviare col diritto di cancellazione; resta che il DPO non lo cita; scende a minore"
+      "corroborata": "qa nuovo (gruppo A): dpo giallo e zero righe sull'archiviare confermati, ma il fatto clienti.archiviazione (Nicola, 29/11) concilia già l'archiviare col diritto di cancellazione; resta che il DPO non lo cita; scende a minore",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1375",
@@ -31443,7 +31636,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo B): 44 nel lotto L01 confermati, nel lotto L02 16 e non 18; CLAUDE.md r.192 indica il REST e la ripiego sulla baseline, e i senior hanno Bash; scende a medio"
+      "corroborata": "qa nuovo (gruppo B): 44 nel lotto L01 confermati, nel lotto L02 16 e non 18; CLAUDE.md r.192 indica il REST e la ripiego sulla baseline, e i senior hanno Bash; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1376",
@@ -31464,7 +31658,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo B): forfettario 0 nel kit e nel mansionario, «22%» in 3 righe, il registro dice che col forfettario non c'è IVA; il kit fa marcare ogni bozza da validare e il prezzo al negozio lo danno vendite e business-case; scende a medio"
+      "corroborata": "qa nuovo (gruppo B): forfettario 0 nel kit e nel mansionario, «22%» in 3 righe, il registro dice che col forfettario non c'è IVA; il kit fa marcare ogni bozza da validare e il prezzo al negozio lo danno vendite e business-case; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1377",
@@ -31485,7 +31680,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo B): kit r.40-50, 198-207, 217, growth-KIT r.50, mansionario r.10, 31, 100, 134, 182 e il 12% alle r.28 e 52 confermati contro consegna.promessa e CONTESTO_BUSINESS r.136; la description manda qui le domande sulla tariffa; grave regge"
+      "corroborata": "qa nuovo (gruppo B): kit r.40-50, 198-207, 217, growth-KIT r.50, mansionario r.10, 31, 100, 134, 182 e il 12% alle r.28 e 52 confermati contro consegna.promessa e CONTESTO_BUSINESS r.136; la description manda qui le domande sulla tariffa; grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1378",
@@ -31505,7 +31701,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1379",
@@ -31525,7 +31722,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1380",
@@ -31545,7 +31743,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1381",
@@ -31565,7 +31764,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1382",
@@ -31585,7 +31785,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1383",
@@ -31605,7 +31806,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1384",
@@ -31625,7 +31827,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1385",
@@ -31645,7 +31848,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1386",
@@ -31665,7 +31869,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1387",
@@ -31685,7 +31890,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1388",
@@ -31705,7 +31911,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1389",
@@ -31726,7 +31933,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo C): giro.md:25, delta-gate fermo al 1/9, sensori-cecita al 16/11, allocazione-check 0 in giro.md e 9 in giro.sh, tasso-chiusura 0 e 2 confermati; il passo 0 obbligato viene dato per fatto e non lo esegue nessuno; grave regge"
+      "corroborata": "qa nuovo (gruppo C): giro.md:25, delta-gate fermo al 1/9, sensori-cecita al 16/11, allocazione-check 0 in giro.md e 9 in giro.sh, tasso-chiusura 0 e 2 confermati; il passo 0 obbligato viene dato per fatto e non lo esegue nessuno; grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1390",
@@ -31747,7 +31955,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo C): giro.md:12 e :15, MANUALE-AD:31, git-merge «solo dopo Approva nel Pannello» confermati; nessun fatto del registro esenta le PR di sola memoria; unire su main pubblica il Pannello senza firma; grave regge"
+      "corroborata": "qa nuovo (gruppo C): giro.md:12 e :15, MANUALE-AD:31, git-merge «solo dopo Approva nel Pannello» confermati; nessun fatto del registro esenta le PR di sola memoria; unire su main pubblica il Pannello senza firma; grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1391",
@@ -31768,7 +31977,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo C): obiettivo.ricavi r.1315 e pilot.worker-negozi r.1424 contro pricing.mycity_gratuita e pricing.abbonamento del 3/12, citazioni nella carta 0, 0 e 1, coerenza-fatti.mjs:101 esclude il registro; un prezzo sbagliato detto a negozi con nome; grave regge"
+      "corroborata": "qa nuovo (gruppo C): obiettivo.ricavi r.1315 e pilot.worker-negozi r.1424 contro pricing.mycity_gratuita e pricing.abbonamento del 3/12, citazioni nella carta 0, 0 e 1, coerenza-fatti.mjs:101 esclude il registro; un prezzo sbagliato detto a negozi con nome; grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1392",
@@ -31789,7 +31999,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo B): nessun obiettivo sugli abbonamenti, r.66 «non è prioritaria» confermati; orienta priorità e rendiconto, non fa compiere un'azione sbagliata; scende a medio"
+      "corroborata": "qa nuovo (gruppo B): nessun obiettivo sugli abbonamenti, r.66 «non è prioritaria» confermati; orienta priorità e rendiconto, non fa compiere un'azione sbagliata; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1393",
@@ -31810,7 +32021,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo A): righe 33, 47, 52, 57, 107-109, 113 confermate contro pagamenti.al-lancio e pricing.mycity_gratuita; l'ordine di prova da 2 euro in produzione e la soglia live col KYC Stripe sono passi obbligati di ogni apertura e sbagliano anche passando dalla firma; grave regge"
+      "corroborata": "qa nuovo (gruppo A): righe 33, 47, 52, 57, 107-109, 113 confermate contro pagamenti.al-lancio e pricing.mycity_gratuita; l'ordine di prova da 2 euro in produzione e la soglia live col KYC Stripe sono passi obbligati di ogni apertura e sbagliano anche passando dalla firma; grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1394",
@@ -31831,7 +32043,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo A): le etichette gialle ci sono in tutti e 12, ma in 10 la riga stessa aspetta (bozza poi conferma, accoda) o il rosso sotto vince; solo legale-contrattualista descrive un invio fatto e detto dopo; scende a medio"
+      "corroborata": "qa nuovo (gruppo A): le etichette gialle ci sono in tutti e 12, ma in 10 la riga stessa aspetta (bozza poi conferma, accoda) o il rosso sotto vince; solo legale-contrattualista descrive un invio fatto e detto dopo; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1395",
@@ -31852,7 +32065,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo B): i tre nomi non compaiono nei 128 mansionari, ma business-case-negozio cita pricing.abbonamento; manca chi segue vendita, rinnovo e disdetta; errore di smistamento; scende a medio"
+      "corroborata": "qa nuovo (gruppo B): i tre nomi non compaiono nei 128 mansionari, ma business-case-negozio cita pricing.abbonamento; manca chi segue vendita, rinnovo e disdetta; errore di smistamento; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1396",
@@ -31873,7 +32087,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo B): r.71 e 91-92 confermate contro il bando chiuso il 23/6; la data scritta è passata da oltre 4 mesi e lo stesso mansionario impone di riverificare alla fonte ogni scadenza; scende a medio"
+      "corroborata": "qa nuovo (gruppo B): r.71 e 91-92 confermate contro il bando chiuso il 23/6; la data scritta è passata da oltre 4 mesi e lo stesso mansionario impone di riverificare alla fonte ogni scadenza; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1397",
@@ -31894,7 +32109,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo A): esempio r.49 contro regola r.105 e prodotto.spente-al-lancio confermati; la bozza esce solo con conferma e cancello delle firme; scende a medio"
+      "corroborata": "qa nuovo (gruppo A): esempio r.49 contro regola r.105 e prodotto.spente-al-lancio confermati; la bozza esce solo con conferma e cancello delle firme; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1398",
@@ -31914,7 +32130,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1399",
@@ -31934,7 +32151,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1400",
@@ -31954,7 +32172,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1401",
@@ -31974,7 +32193,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1402",
@@ -31994,7 +32214,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1403",
@@ -32014,7 +32235,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1404",
@@ -32037,7 +32259,8 @@
       },
       "collegato_a": [
         "AR-1200"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1405",
@@ -32057,7 +32280,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1406",
@@ -32077,7 +32301,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1407",
@@ -32100,7 +32325,8 @@
       },
       "collegato_a": [
         "AR-1275"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1408",
@@ -32120,7 +32346,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1409",
@@ -32140,7 +32367,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1410",
@@ -32160,7 +32388,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1411",
@@ -32180,7 +32409,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1412",
@@ -32200,7 +32430,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1413",
@@ -32220,7 +32451,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1414",
@@ -32244,7 +32476,8 @@
       "corroborata": "security nuovo: coerenza-fatti --sola-lettura exit 3 con le 2 copie nei referti M03 e Q02b e il consiglio «Riscrivi quei file»; la-fotocopia caso 7 rosso; memoria-che-mente rosso; su main i referti della cartella sono 0, il rosso nasce sul ramo della radiografia; grave regge",
       "collegato_a": [
         "AR-1203"
-      ]
+      ],
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1415",
@@ -32265,7 +32498,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "security nuovo: nella copia worktree il caso 13 esce 66 invece di 2 (flock «Not a directory»); non-vacuita su una mutazione che aggiunge solo un commento esce 0 con verdetto «ok»; verdettoCorsa dà ok a ogni uscita diversa da 0 e nessuno prova la copia intatta; 25 mutazioni su 1449 usano quella prova; grave regge"
+      "corroborata": "security nuovo: nella copia worktree il caso 13 esce 66 invece di 2 (flock «Not a directory»); non-vacuita su una mutazione che aggiunge solo un commento esce 0 con verdetto «ok»; verdettoCorsa dà ok a ogni uscita diversa da 0 e nessuno prova la copia intatta; 25 mutazioni su 1449 usano quella prova; grave regge",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1416",
@@ -32286,7 +32520,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "security nuovo: tolta la riga 152 della route, le 6 prove escono 0 (pannello-cabina-viva 9 pass); i 6 bloccanti chiusi hanno quella prova come unica verifica; grave regge; l'esempio dell'impatto era sbagliato ed è corretto: le domande per Nicola spariscono in silenzio, la Cabina non diventa bianca"
+      "corroborata": "security nuovo: tolta la riga 152 della route, le 6 prove escono 0 (pannello-cabina-viva 9 pass); i 6 bloccanti chiusi hanno quella prova come unica verifica; grave regge; l'esempio dell'impatto era sbagliato ed è corretto: le domande per Nicola spariscono in silenzio, la Cabina non diventa bianca",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1417",
@@ -32306,7 +32541,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1418",
@@ -32326,7 +32562,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1419",
@@ -32347,7 +32584,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo A): la skill cerca mcp__Supabase__, mcp__Vercel__, mcp__Stripe__ mentre qui i server hanno altri nomi (permessi-debito.json:36), get_logs passa senza chiedere (r.60), la r.360 è superata; il controllo scatta solo se il divieto scritto, che in LEGGIMI-collaudo e LEGGIMI-controllore copre ogni nome, è già violato, e il SQL ora chiede il permesso; scende a medio"
+      "corroborata": "qa nuovo (gruppo A): la skill cerca mcp__Supabase__, mcp__Vercel__, mcp__Stripe__ mentre qui i server hanno altri nomi (permessi-debito.json:36), get_logs passa senza chiedere (r.60), la r.360 è superata; il controllo scatta solo se il divieto scritto, che in LEGGIMI-collaudo e LEGGIMI-controllore copre ogni nome, è già violato, e il SQL ora chiede il permesso; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1420",
@@ -32368,7 +32606,8 @@
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
       },
-      "corroborata": "qa nuovo (gruppo A): CLAUDE.md:39-41 ha le due frasi vecchie contro prodotto.paletti (1/11); la metà sui soldi è già nella carta del 3/12 (AZIONI-IN-ATTESA r.2405, ancora senza risposta), nessuna carta copre il paletto dell'app e di WhatsApp, che fa solo fermare un senior a chiedere una cosa firmata; scende a medio"
+      "corroborata": "qa nuovo (gruppo A): CLAUDE.md:39-41 ha le due frasi vecchie contro prodotto.paletti (1/11); la metà sui soldi è già nella carta del 3/12 (AZIONI-IN-ATTESA r.2405, ancora senza risposta), nessuna carta copre il paletto dell'app e di WhatsApp, che fa solo fermare un senior a chiedere una cosa firmata; scende a medio",
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1421",
@@ -32388,7 +32627,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1422",
@@ -32408,7 +32648,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1423",
@@ -32428,7 +32669,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1424",
@@ -32448,7 +32690,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1425",
@@ -32468,7 +32711,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     },
     {
       "id": "AR-1426",
@@ -32488,7 +32732,8 @@
       "verifica": {
         "tipo": "umano",
         "nota": "La prova del referto (campo prova) è stata eseguita sulla copia del 4/12 ma non è ancora un comando del cantiere: chi ripara la trasforma in un comando che diventa rosso col difetto, con la sua mutazione."
-      }
+      },
+      "impatto_crescita": "indiretto: è un difetto della macchina dell’AD, quindi pesa sugli incassi solo attraverso il lavoro che sbaglia, rallenta o racconta male a Nicola. Categoria data alla scrittura del 4/12: chi la ripara la alza se tocca soldi o clienti in modo diretto."
     }
   ],
   "meta": {
