@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-04 15:55** — Automatico: **98 aperte · 156 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-04 22:11** — Automatico: **101 aperte · 162 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -30,82 +30,6 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 <!-- radiografia-totale-sito-3-9 -->
 
 <!-- fasce-nuove-della-cassa -->
-
-### 🔴 #314 — Firma la regola di neutralità per l'anno delle elezioni comunali · ⏳ accodata 2026-12-04 17:00 · @ad
-
-**In parole semplici.** Fra metà aprile e metà giugno 2027 si vota per il Comune di Piacenza. Dalla convocazione delle elezioni il Comune non può più fare annunci con nessuno. E chi lavora col Comune in quei mesi rischia di sembrare dalla parte della giunta.
-La regola che propongo ha quattro righe. Stessi dati a maggioranza e opposizione. Niente eventi, foto o annunci col Comune da fine febbraio al voto. Nessun candidato usa il nome di MyCity. Gli accordi si fanno con le associazioni, che restano anche se cambia la giunta.
-Esempio: a maggio un candidato chiede i numeri dei negozi del centro per un comizio. Li riceve, come li riceve chiunque altro li chieda, e il nome di MyCity non compare sul suo palco.
-
-**Cosa cambia per te.** Nessuno potrà dire che MyCity sta con qualcuno. E se a giugno cambia la giunta, il lavoro fatto non si perde.
-
-**Cosa devi fare tu.** Scrivere «ok 314». La regola entra nel registro dei fatti e vale per tutte le sessioni.
-
-**Cosa non ho verificato.** Il giorno del voto non è fissato, quindi neanche l'inizio esatto del divieto. Fine febbraio è una data prudente scelta da me. La legge è la 28/2000, articolo 9: l'ho citata a memoria, il testo da qui non si apre.
-
-Cosa cambia: MyCity resta fuori dalla campagna elettorale e il lavoro coi piani alti sopravvive a qualunque risultato.
-Se va bene: scrivo la regola nel registro dei fatti e la aggiungo ai fogli di ogni incontro istituzionale.
-
-Dettagli: sezioni 5 e 10 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Le fonti sulla finestra elettorale sono in `ricerche/1-comune-regione.md`, domanda 1. Fatto da registrare: `istituzioni.neutralita-elezioni-2027`.
-
----
-
-### 🟡 #313 — Fai preparare «il conto del commercio di Piacenza», senza pubblicarlo · ⏳ accodata 2026-12-04 17:00 · @bi-lead
-
-**In parole semplici.** È un resoconto ogni tre mesi con i numeri dei negozi di Piacenza su MyCity: quanti sono, quanti ordini, quanti euro spesi in città, in quali vie. Solo numeri sommati, mai il singolo negozio senza il suo permesso. Una via si mostra solo se dentro ci sono almeno cinque negozi.
-Serve a tutti gli enti insieme. Al Comune dà un numero positivo accanto a quello degli sfitti. Alle associazioni dà l'osservatorio che chiede il loro progetto nazionale. Alla Camera dà casi da rendicontare.
-Esempio: a maggio il resoconto dice quanti negozi del centro vendono anche online e quanti ordini hanno ricevuto in tre mesi, via per via.
-
-**Cosa cambia per te.** Agli incontri coi piani alti arrivi con una cosa da dare, non solo da chiedere. E lo stesso numero va a tutti, quindi nessuno può dire che MyCity sta con qualcuno.
-
-**Cosa devi fare tu.** Scrivere «ok 313». Io faccio due cose: il modello del resoconto, calcolato sui dati veri ma tenuto privato, e il controllo del contratto coi negozi, per sapere se i numeri sommati si possono usare. Pubblicarlo è un'altra carta, quando i negozi vivi saranno almeno dieci.
-
-**Cosa non ho verificato.** Se il contratto coi negozi permette già di usare i numeri sommati. Oggi i numeri sono troppo piccoli per mostrarli: un negozio vivo e sei ordini.
-
-Cosa cambia: MyCity ha pronto il numero che manca agli enti, e lo può mostrare appena i negozi vivi sono abbastanza.
-Se va bene: preparo il modello e il parere sul contratto, e ti porto una prova privata del primo resoconto.
-
-Dettagli: sezione 7 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Il parere sul contratto lo fa @legale-privacy. I dati vengono dalle tabelle `orders` e `profiles` del marketplace, in sola lettura.
-
----
-
-### 🔴 #312 — Proponi all'Università Cattolica di misurare con noi l'effetto di MyCity sui negozi · ⏳ accodata 2026-12-04 17:00 · @relazioni-istituzionali
-
-**In parole semplici.** Ogni maggio la Banca di Piacenza, la Cattolica e la Camera di Commercio presentano insieme la Giornata dell'economia piacentina. Il rapporto lo scrive il laboratorio di economia locale della Cattolica. È il posto dove nasce il numero ufficiale sull'economia della città.
-Proponiamo al laboratorio i nostri dati, sommati e gratis, per una ricerca sull'effetto della vendita online sui negozi della città.
-Esempio: a maggio 2027 il rapporto ha una pagina sui negozi che vendono anche online, misurata dall'università. Lo leggono la banca, la Camera, il Comune e i giornali.
-
-**Cosa cambia per te.** Il numero lo misura un ente neutrale, quindi vale per tutti. E MyCity entra nella stanza dove si siedono insieme tre dei piani alti della città.
-
-**Cosa devi fare tu.** Scrivere «ok 312» a gennaio, quando avremo i primi negozi vivi. Il primo contatto è una lettera o una telefonata al laboratorio: la preparo io.
-
-**Cosa non ho verificato.** Se il laboratorio fa ricerche con aziende private, e quando chiude il rapporto 2027. Il recapito va preso dal sito dell'università.
-
-Cosa cambia: il risultato di MyCity entra nel rapporto ufficiale sull'economia piacentina, firmato dall'università.
-Se va bene: preparo la lettera e una proposta di una pagina su quali dati diamo e con quali regole.
-
-Dettagli: sezioni 3 e 8 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Fonte sulla Giornata dell'economia: `ricerche/3-camera-fondazione-banche.md`, sezione 1. Dipende dalla carta #313.
-
----
-
-### 🔴 #311 — Telefona nella stessa settimana ai direttori delle quattro associazioni e alla Camera, per ascoltarli · ⏳ accodata 2026-12-04 17:00 · @relazioni-istituzionali
-
-**In parole semplici.** Prima di proporre qualcosa ai piani alti, chiediamo cosa devono dimostrare quest'anno. Le telefonate sono cinque, tutte nella stessa settimana: i direttori di Unione Commercianti, Confesercenti, CNA e Libera Artigiani, e il Punto Impresa Digitale della Camera.
-Nelle associazioni il presidente rappresenta, il direttore decide. I tre direttori più grandi lavorano già insieme dal 2024: se uno lo sa dopo l'altro, si sente scavalcato.
-Esempio: chiami la segreteria di Unione Commercianti e chiedi venti minuti col direttore. Le domande sono cinque, sempre le stesse: cosa dovete dimostrare nel 2027, con quale numero vi giudicano, cosa vi chiedono i negozi, che fine ha fatto CompraPiacenza, come possiamo esservi utili senza toccare i vostri servizi.
-
-**Cosa cambia per te.** Sapremo cosa vuole davvero ogni ente, non solo cosa immagino io. E nessuna associazione potrà dire di essere stata trattata da seconda.
-
-**Cosa devi fare tu.** Scrivere «ok 311». Allarga la carta #316 di oggi pomeriggio, che nominava solo Vita in Centro, Confesercenti e la torrefazione: quelle telefonate restano, con le condizioni della #316, e nella stessa settimana si aggiungono le altre. I numeri sono quelli pubblici degli uffici.
-
-**Cosa non ho verificato.** I nomi dei direttori li ho dai giornali e da atti pubblici fino a luglio 2026: possono essere cambiati. I numeri degli uffici vanno presi dai siti ufficiali, che da qui non si aprono.
-
-Cosa cambia: entro l'11 dicembre sappiamo cosa devono dimostrare le quattro associazioni e la Camera, e le trattiamo tutte alla pari.
-Se va bene: per ogni telefonata scrivo le risposte nel quaderno delle relazioni istituzionali e preparo il foglio dell'incontro.
-
-Dettagli: le domande sono nella sezione 8 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`, le schede nella sezione 4. Ricerche: `ricerche/2-associazioni.md` e `ricerche/3-camera-fondazione-banche.md`. Nomi e recapiti nella pagina privata di Nicola, non nel repository pubblico. La regola sui contatti è la stessa della #316: prima la telefonata, l'email solo se la chiedono.
-
----
 
 ### 🔴 #325 — Decidi come il sito dice il prezzo ai negozi · ⏳ accodata 2026-12-04 16:05 · @pricing-scientist
 
@@ -238,27 +162,6 @@ Dettagli: il foglio base è la sezione 7 di `consegne/strategia/2026-12-04-negoz
 
 ---
 
-### 🟡 #318 — Fai costruire il link per ogni portatore e la pagina d'ingresso per i negozi · ⏳ accodata 2026-12-04 14:53 · @product-manager
-
-**Stato 2026-12-04 16:35:** costruito in un ramo e collaudato due volte. È la richiesta mycity#419, da unire, con la migrazione 999zp da applicare prima di mandare i link. Corregge anche il negozio che restava nascosto dopo l'approvazione.
-
-**In parole semplici.** Oggi un negozio può iscriversi da solo dalla pagina «Vendi», ma nessuno sa chi gliel'ha consigliato. E la pagina chiede l'account prima di spiegare. Servono due cose piccole.
-La prima è un link per ogni portatore. Per esempio, chi entra dal link di Vita in Centro si porta dietro quel nome.
-La seconda è una pagina di tre righe per il negoziante: entri gratis, la pagina la facciamo noi, paghi il 10% solo su quello che vendi tramite MyCity. Sotto c'è un modulo con nome, telefono e cosa vendi. Poi parte da sola l'analisi che oggi fanno gli agenti, e il titolare riceve la sua pagina da confermare.
-
-**Cosa cambia per te.** Ogni lunedì sai quanti negozi ha portato ogni portatore. Il premio va a chi l'ha meritato. E nessuno deve andare in negozio per iscrivere qualcuno.
-
-**Cosa devi fare tu.** Scrivere «ok 318». La squadra lo fa in un ramo del sito, con le prove, e ti apre la richiesta da unire.
-
-**Cosa non ho verificato.** Quanti passi servono oggi per iscriversi dal telefono dall'inizio alla fine: non l'ho provato.
-
-Cosa cambia: chi porta un negozio ha il suo link, e il negozio si iscrive da solo, senza visita.
-Se va bene: la squadra parte dalla pagina «Vendi» e dalle pagine degli agenti di oggi. Consegna una richiesta da unire, con la prova che il nome del portatore resta attaccato al negozio. Va unita prima del 7 gennaio, quando le associazioni scrivono ai soci.
-
-Dettagli: sezione 9 di `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`; codice di partenza `app/sell/page.tsx`, `app/agente/`, `preventivi_con_codice.agente_email`. Il `?ref=` dei clienti resta spento (`INVITI_E_PUNTI_ACCESI`).
-
----
-
 ### 🔴 #317 — Decidi cosa diamo a chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @growth-monetizzazione
 
 **In parole semplici.** Chi porta i negozi deve averci un guadagno, altrimenti non lo fa. La regola è una sola: paghiamo solo quando incassiamo, e una volta sola. La verifica legale ha cambiato la mia prima idea, una percentuale per un anno: un compenso che continua, a chi porta negozi con regolarità, per la legge somiglia a un contratto da agente di commercio, con contributi e indennità.
@@ -319,6 +222,250 @@ Dettagli: testo nella sezione 1 di `consegne/strategia/2026-12-04-negozi-tramite
 
 ---
 
+### 🔴 #314 — Firma la regola di neutralità per l'anno delle elezioni comunali · ⏳ accodata 2026-12-04 17:00 · @ad
+
+**In parole semplici.** Fra metà aprile e metà giugno 2027 si vota per il Comune di Piacenza. Dalla convocazione delle elezioni il Comune non può più fare annunci con nessuno. E chi lavora col Comune in quei mesi rischia di sembrare dalla parte della giunta.
+La regola che propongo ha quattro righe. Stessi dati a maggioranza e opposizione. Niente eventi, foto o annunci col Comune da fine febbraio al voto. Nessun candidato usa il nome di MyCity. Gli accordi si fanno con le associazioni, che restano anche se cambia la giunta.
+Esempio: a maggio un candidato chiede i numeri dei negozi del centro per un comizio. Li riceve, come li riceve chiunque altro li chieda, e il nome di MyCity non compare sul suo palco.
+
+**Cosa cambia per te.** Nessuno potrà dire che MyCity sta con qualcuno. E se a giugno cambia la giunta, il lavoro fatto non si perde.
+
+**Cosa devi fare tu.** Scrivere «ok 314». La regola entra nel registro dei fatti e vale per tutte le sessioni.
+
+**Cosa non ho verificato.** Il giorno del voto non è fissato, quindi neanche l'inizio esatto del divieto. Fine febbraio è una data prudente scelta da me. La legge è la 28/2000, articolo 9: l'ho citata a memoria, il testo da qui non si apre.
+
+Cosa cambia: MyCity resta fuori dalla campagna elettorale e il lavoro coi piani alti sopravvive a qualunque risultato.
+Se va bene: scrivo la regola nel registro dei fatti e la aggiungo ai fogli di ogni incontro istituzionale.
+
+Dettagli: sezioni 5 e 10 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Le fonti sulla finestra elettorale sono in `ricerche/1-comune-regione.md`, domanda 1. Fatto da registrare: `istituzioni.neutralita-elezioni-2027`.
+
+---
+
+### 🟡 #313 — Fai preparare «il conto del commercio di Piacenza», senza pubblicarlo · ⏳ accodata 2026-12-04 17:00 · @bi-lead
+
+**In parole semplici.** È un resoconto ogni tre mesi con i numeri dei negozi di Piacenza su MyCity: quanti sono, quanti ordini, quanti euro spesi in città, in quali vie. Solo numeri sommati, mai il singolo negozio senza il suo permesso. Una via si mostra solo se dentro ci sono almeno cinque negozi.
+Serve a tutti gli enti insieme. Al Comune dà un numero positivo accanto a quello degli sfitti. Alle associazioni dà l'osservatorio che chiede il loro progetto nazionale. Alla Camera dà casi da rendicontare.
+Esempio: a maggio il resoconto dice quanti negozi del centro vendono anche online e quanti ordini hanno ricevuto in tre mesi, via per via.
+
+**Cosa cambia per te.** Agli incontri coi piani alti arrivi con una cosa da dare, non solo da chiedere. E lo stesso numero va a tutti, quindi nessuno può dire che MyCity sta con qualcuno.
+
+**Cosa devi fare tu.** Scrivere «ok 313». Io faccio due cose: il modello del resoconto, calcolato sui dati veri ma tenuto privato, e il controllo del contratto coi negozi, per sapere se i numeri sommati si possono usare. Pubblicarlo è un'altra carta, quando i negozi vivi saranno almeno dieci.
+
+**Cosa non ho verificato.** Se il contratto coi negozi permette già di usare i numeri sommati. Oggi i numeri sono troppo piccoli per mostrarli: un negozio vivo e sei ordini.
+
+Cosa cambia: MyCity ha pronto il numero che manca agli enti, e lo può mostrare appena i negozi vivi sono abbastanza.
+Se va bene: preparo il modello e il parere sul contratto, e ti porto una prova privata del primo resoconto.
+
+Dettagli: sezione 7 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Il parere sul contratto lo fa @legale-privacy. I dati vengono dalle tabelle `orders` e `profiles` del marketplace, in sola lettura.
+
+---
+
+### 🔴 #312 — Proponi all'Università Cattolica di misurare con noi l'effetto di MyCity sui negozi · ⏳ accodata 2026-12-04 17:00 · @relazioni-istituzionali
+
+**In parole semplici.** Ogni maggio la Banca di Piacenza, la Cattolica e la Camera di Commercio presentano insieme la Giornata dell'economia piacentina. Il rapporto lo scrive il laboratorio di economia locale della Cattolica. È il posto dove nasce il numero ufficiale sull'economia della città.
+Proponiamo al laboratorio i nostri dati, sommati e gratis, per una ricerca sull'effetto della vendita online sui negozi della città.
+Esempio: a maggio 2027 il rapporto ha una pagina sui negozi che vendono anche online, misurata dall'università. Lo leggono la banca, la Camera, il Comune e i giornali.
+
+**Cosa cambia per te.** Il numero lo misura un ente neutrale, quindi vale per tutti. E MyCity entra nella stanza dove si siedono insieme tre dei piani alti della città.
+
+**Cosa devi fare tu.** Scrivere «ok 312» a gennaio, quando avremo i primi negozi vivi. Il primo contatto è una lettera o una telefonata al laboratorio: la preparo io.
+
+**Cosa non ho verificato.** Se il laboratorio fa ricerche con aziende private, e quando chiude il rapporto 2027. Il recapito va preso dal sito dell'università.
+
+Cosa cambia: il risultato di MyCity entra nel rapporto ufficiale sull'economia piacentina, firmato dall'università.
+Se va bene: preparo la lettera e una proposta di una pagina su quali dati diamo e con quali regole.
+
+Dettagli: sezioni 3 e 8 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Fonte sulla Giornata dell'economia: `ricerche/3-camera-fondazione-banche.md`, sezione 1. Dipende dalla carta #313.
+
+---
+
+### 🔴 #311 — Telefona nella stessa settimana ai direttori delle quattro associazioni e alla Camera, per ascoltarli · ⏳ accodata 2026-12-04 17:00 · @relazioni-istituzionali
+
+**In parole semplici.** Prima di proporre qualcosa ai piani alti, chiediamo cosa devono dimostrare quest'anno. Le telefonate sono cinque, tutte nella stessa settimana: i direttori di Unione Commercianti, Confesercenti, CNA e Libera Artigiani, e il Punto Impresa Digitale della Camera.
+Nelle associazioni il presidente rappresenta, il direttore decide. I tre direttori più grandi lavorano già insieme dal 2024: se uno lo sa dopo l'altro, si sente scavalcato.
+Esempio: chiami la segreteria di Unione Commercianti e chiedi venti minuti col direttore. Le domande sono cinque, sempre le stesse: cosa dovete dimostrare nel 2027, con quale numero vi giudicano, cosa vi chiedono i negozi, che fine ha fatto CompraPiacenza, come possiamo esservi utili senza toccare i vostri servizi.
+
+**Cosa cambia per te.** Sapremo cosa vuole davvero ogni ente, non solo cosa immagino io. E nessuna associazione potrà dire di essere stata trattata da seconda.
+
+**Cosa devi fare tu.** Scrivere «ok 311». Allarga la carta #316 di oggi pomeriggio, che nominava solo Vita in Centro, Confesercenti e la torrefazione: quelle telefonate restano, con le condizioni della #316, e nella stessa settimana si aggiungono le altre. I numeri sono quelli pubblici degli uffici.
+
+**Cosa non ho verificato.** I nomi dei direttori li ho dai giornali e da atti pubblici fino a luglio 2026: possono essere cambiati. I numeri degli uffici vanno presi dai siti ufficiali, che da qui non si aprono.
+
+Cosa cambia: entro l'11 dicembre sappiamo cosa devono dimostrare le quattro associazioni e la Camera, e le trattiamo tutte alla pari.
+Se va bene: per ogni telefonata scrivo le risposte nel quaderno delle relazioni istituzionali e preparo il foglio dell'incontro.
+
+Dettagli: le domande sono nella sezione 8 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`, le schede nella sezione 4. Ricerche: `ricerche/2-associazioni.md` e `ricerche/3-camera-fondazione-banche.md`. Nomi e recapiti nella pagina privata di Nicola, non nel repository pubblico. La regola sui contatti è la stessa della #316: prima la telefonata, l'email solo se la chiedono.
+
+---
+
+### 🔴 #304 — Decidi come chiudere la falla di privacy trovata dalla radiografia · ⏳ accodata 2026-12-04 17:35 · @ad
+
+**In parole semplici.** La radiografia del 4 dicembre ha trovato una falla che riguarda i dati di una persona. I dettagli non li scrivo qui, perché questo deposito è pubblico. Te li dice l'AD in chat, quando li chiedi.
+
+**Cosa cambia per te.** Se è una violazione di dati personali, la legge dà 72 ore per avvisare il Garante. Le 72 ore partono dalla scoperta, il 4 dicembre verso le 12:50. Scadono quindi domenica 7 dicembre verso le 12:50.
+
+**Cosa devi fare tu.** Prendere tre decisioni, anche in giorni diversi. La prima è rendere privato il deposito della memoria: è già la carta #274, e copre anche i dettagli di otto falle rimasti nella storia di alcuni rami pubblici. La seconda è dare il via a togliere quel dato dai file e dal Pannello, con un lavoro in un ramo che poi firmi. La terza è decidere col senior della privacy se avvisare il Garante, entro domenica 7 dicembre alle 12:50.
+
+**Cosa non ho verificato.** Chi ha già visto quei file: da qui non si vedono le visite al deposito.
+
+Cosa cambia: la falla si chiude e la scadenza di legge non passa in silenzio.
+Se va bene: l'AD toglie il dato in un ramo e prepara col senior della privacy la valutazione per il Garante.
+
+Dettagli: i dettagli stanno solo nella chat dell'AD della radiografia (`session_015BmpnW4QoDwhmAxcHqAVrd`), mai nei file. Le sessioni figlie non sono archiviate per non perdere le loro chat.
+
+---
+
+### 🟡 #303 — Dai il via al controllo finale della ricerca dei difetti nel codice nuovo del sito · ⏳ accodata 2026-12-04 17:35 · @ad
+
+**In parole semplici.** La ricerca dei difetti nel codice del sito cambiato dopo il 2-3/12 ha finito le sue due onde. Dodici sessioni hanno trovato 98 difetti nuovi: 3 gravi, 95 minori, nessuno che blocchi il lancio. Per esempio: se un prodotto arriva dalla chat con una sottocategoria scritta male, il pane perde l'esclusione dal diritto di recesso.
+
+**Cosa cambia per te.** La seconda onda è costata 95,15 $ invece dei 74,02 $ previsti, il 29% in più. Per questo la regista si è fermata e non ha lanciato da sola il controllo finale. Il conto di questa parte è circa 155 $ su 200 $ firmati.
+
+**Cosa devi fare tu.** Dire all'AD «ok 303» se il controllore finale può partire: costa circa 15-25 $, e porta il conto a circa 180 $. Con un no, i 98 difetti restano nella cartella e non entrano nel registro.
+
+**Cosa non ho verificato.** Il sito vero e il database vero: le sessioni guardano una copia del codice. I 98 difetti non li ha ancora riletti nessuno uno per uno: è proprio il lavoro del controllore finale.
+
+Cosa cambia: con il sì un controllore indipendente rilegge i difetti, decide le due coppie quasi uguali e guarda le quattro falle di sicurezza; poi i difetti entrano nel registro.
+Se va bene: l'AD apre la regista nuova, che riparte dal foglio di passaggio e lancia il controllore finale.
+
+Dettagli: preparata sul ramo del sito alle 13:35. Quaderno `consegne/radiografia/2026-12-04-funzione/REGIA.md`, passaggio `PASSAGGIO-2.md` nella stessa cartella, ramo `claude/busy-cray-zr9sr5-sito`.
+
+---
+
+### 🔴 #302 — Dai il sì per scrivere i difetti nuovi nei due registri · ⏳ preparata 2026-12-04 16:25, accodata 2026-12-04 17:35 · @ad
+
+**In parole semplici.** La radiografia delle quattro repo ha trovato 506 difetti. Sono 244 nella macchina, 179 nel codice del sito, 59 in N8N e 24 nel sito di SDG. Niente è ancora scritto nei registri: c'è solo il prospetto di cosa entrerebbe.
+
+**Cosa cambia per te.** Col tuo sì, il cantiere della macchina prende 244 voci nuove, chiude 36 voci non più vere e ne riapre 9 tornate vere. Il registro del sito prende 179 voci nuove. Sedici voci aperte del cantiere sono falle e diventano riservate.
+
+**Cosa devi fare tu.** Scrivere all'AD «ok 302», oppure dire quali parti no. Il registro del sito si scrive solo dopo il controllo finale della parte del sito.
+
+**Cosa non ho verificato.** 71 voci nuove del sito toccano lo stesso file di una voce già aperta: prima di scrivere vanno confrontate a una a una, per non fare doppioni.
+
+Cosa cambia: i difetti trovati oggi diventano lavoro da riparare, con un numero ciascuno.
+Se va bene: l'AD scrive i registri con le regole del cantiere, poi lancia il controllo d'integrità e il riassunto del registro del sito una volta sola.
+
+Dettagli: `consegne/radiografia/2026-12-04-quattro-repo/registri-a-vuoto.json`, resoconto `consegne/audit/2026-12-04-radiografia-quattro-repo.md` §7. Le voci nuove partono da AR-1198. La bloccante riservata di M04 è una riapertura.
+
+---
+
+### 🟡 #301 — Dimmi quali flussi di n8n sono accesi e chi vede il foglio Clienti · ⏳ preparata 2026-12-04 16:25, accodata 2026-12-04 17:35 · @ad
+
+**In parole semplici.** Dal codice non si vede quali flussi di n8n girano davvero. Da questo dipende quanto pesano alcuni difetti: per esempio l'avviso degli errori che sparisce quando si ricarica un flusso.
+
+**Cosa cambia per te.** Con la risposta, i 9 gravi di N8N si mettono in ordine giusto.
+
+**Cosa devi fare tu.** Due risposte: quali flussi sono accesi oggi su n8n, e se il foglio Clienti è condiviso con «chiunque abbia il link». Conviene che non lo sia.
+
+**Cosa non ho verificato.** n8n vero e Google Drive: da qui non si vedono.
+
+Cosa cambia: si riparano prima i flussi accesi.
+Se va bene: l'AD mette i difetti dei flussi accesi in `LAVORO-APERTO.md`, in cima.
+
+Dettagli: domande di N01 nel referto `consegne/radiografia/2026-12-04-quattro-repo/referti/N01.json`.
+
+---
+
+### 🔴 #300 — Firma i lavori del sito che toccano il database o archiviano pezzi · ⏳ preparata 2026-12-04 16:25, accodata 2026-12-04 17:35 · @ad
+
+**In parole semplici.** Le sessioni che hanno letto il codice del sito «da vero senior» hanno proposto 422 semplificazioni. Quasi tutte si possono fare senza di te. Nove cose invece toccano il database vero o archiviano pezzi del sito, e una riaccende il pagamento con carta: quelle dieci le firmi tu.
+
+**Cosa cambia per te.** Per esempio: le prime 71 migrazioni si possono unire in una base sola. Le sessioni hanno provato che il database ricostruito esce identico.
+
+**Cosa devi fare tu.** Dieci risposte, che puoi dare a gruppi:
+1. Le migrazioni 124, 126, 412 e 620 (e la 180, la 363 e la 999zb) sono tutte applicate in produzione? Se sì, si tolgono centinaia di righe di ripieghi fra bonifici, carrello e resi.
+2. Lo sconto del ritiro in negozio vale sempre zero: lo togliamo o resta pronto?
+3. Due funzioni nuove del database. La prima registra in una volta sola tutti gli ordini di un carrello pagato in contanti. La seconda gestisce gli avvisi di Stripe in un viaggio solo. Sono migrazioni: partono solo con la tua firma.
+4. Comprimere le prime 71 migrazioni in una base unica, scrivendo una riga nel registro delle migrazioni della produzione prima del rilascio?
+5. Storybook non lo costruisce nessuno, pesa il 30% dei pacchetti e porta 8 avvisi di sicurezza: lo archiviamo con le sue 19 storie?
+6. Dodici documenti alla radice, cinque in docs, 131 mockup su 149 e 16 MB di foto delle consegne sono storia: li archiviamo fuori dal sito?
+7. Il listino degli abbonamenti dell'agenzia vive in quattro posti: lo spostiamo in una casa sola che cambi dal pannello?
+8. Dopo la 999zo restano 11 nomi di migrazione: come proseguiamo (per esempio con la data davanti)?
+9. Il sito resta solo in italiano? Se sì, i pezzi della traduzione si archiviano.
+10. Il pagamento con carta si riaccende solo dopo aver sistemato il suo percorso? Oggi, con la carta, un indirizzo vecchio della rubrica risulta fuori zona. La voce è già aperta nel registro del sito.
+
+**Cosa non ho verificato.** Le sessioni hanno ricostruito il database da zero su una copia: quello in produzione nessuno l'ha aperto.
+
+Cosa cambia: il codice del sito si accorcia di migliaia di righe, e le pulizie del database partono.
+Se va bene: l'AD mette i lavori firmati nel piano in `consegne/audit/2026-12-04-qualita-codice-mycity.md` e li fa riparare una richiesta alla volta.
+
+Dettagli: le domande 1-3 vengono da Q01, le 4-8 da Q04, la 9 da Q03b, la 10 da Q02b. I referti sono in `consegne/radiografia/2026-12-04-quattro-repo/referti/`.
+
+---
+
+### 🟡 #299 — Decidi otto cose della macchina che può firmare solo tu · ⏳ preparata 2026-12-04 16:25, accodata 2026-12-04 17:35 · @ad
+
+**In parole semplici.** Tre sessioni diverse hanno trovato lo stesso buco: lo strumento con cui una sessione scrive ai suoi aiutanti non ha nessuna guardia. Il file che lo aggancia lo puoi cambiare solo tu.
+
+**Cosa cambia per te.** Sono decisioni sulla macchina, non sul sito che vende.
+
+**Cosa devi fare tu.** Rispondere:
+1. Lo strumento SendMessage: lo agganciamo a un freno in `.claude/settings.json` o lo dichiariamo esente col motivo?
+2. Le richieste di unione che toccano solo la memoria (il briefing del giro) le può unire l'AD senza la tua firma? Il giro dice di sì, il manuale e il programma dicono di no.
+3. Quale metro risponde a «come sto?» nella Cabina: il voto della salute o il voto pieno, mai misurato?
+4. I 3.032 commit del server rimasti in 57 rami non uniti si archiviano o si recuperano?
+5. Le regole del ramo principale su GitHub rendono obbligatorio il cancello delle richieste di unione? Da qui non si vede.
+6. Per chiudere una voce basta leggere le colonne del database vero: la fa una sessione col permesso di leggerlo?
+7. Una voce ha la prova automatica verde ma il difetto c'è ancora: chi assegna i proprietari, e si alza la prova prima del prossimo giro che chiude da solo?
+8. Vuoi un inventario «chi girava dove», prima di riparare i guardiani che giravano solo dal server spento?
+
+**Cosa non ho verificato.** Da qui non vedo né le regole di GitHub né la produzione.
+
+Cosa cambia: la macchina smette di dire verde su controlli che non gira più nessuno.
+Se va bene: l'AD apre il lavoro scelto nel cantiere.
+
+Dettagli: la domanda 1 viene da M02, M03 e N01. La 2 viene da M05. Le 3-6 vengono da M01, sulle voci AR-175, AR-982, AR-518, AR-825, AR-346 e AR-801. La 7 viene da M01b, sulla voce AR-351. La 8 viene da M03.
+
+---
+
+### 🟡 #298 — Rispondi alle domande sulle regole vecchie di soldi e calendario · ⏳ preparata 2026-12-04 16:25, accodata 2026-12-04 17:35 · @ad
+
+**In parole semplici.** In più posti la macchina e il sito dicono ancora regole che hai cambiato. Per esempio, il registro dice ancora che il sito è pronto entro domenica 15 novembre.
+
+**Cosa cambia per te.** Finché non rispondi, i senior lavorano sulla regola vecchia.
+
+**Cosa devi fare tu.** Ci sono dieci domande: va bene anche qualche risposta per volta.
+1. Nel registro dei fatti la linea di ricavo dice ancora il canone mensile del venditore di prima. Vale quella o i tre abbonamenti di oggi?
+2. Gli euro in più della consegna veloce e della spesa sotto i 10 euro restano a MyCity o vanno al corriere? Due fatti del registro si contraddicono.
+3. Il server dell'AD spento per sempre si paga ancora? Il registro conta 20 euro al mese, e cinque carte chiedono ancora di riaccenderlo.
+4. Qual è la data nuova del lancio?
+5. Il paletto «nessuna app nuova, si lavora su WhatsApp» in CLAUDE.md è cambiato il 1/11: va corretto anche lui?
+6. La regola «la macchina si riaccende quando sono risolti tutti i difetti» vale ancora, col server spento per sempre?
+7. Il canone vecchio per i negozi è ancora nel codice, spento: lo togliamo?
+8. La pagina «chi siamo» non dice cosa succede quando su MyCity compra un cliente che il negozio aveva già: va precisato?
+9. L'aiuto del fattorino promette un WhatsApp dalle 7 alle 23 tutti i giorni: c'è qualcuno che risponde?
+10. «Contatta il negozio» dalla scheda prodotto resta la chat del sito o va su WhatsApp, come deciso il 31/10?
+
+**Cosa non ho verificato.** Se qualcuna di queste è già nella card «Fai sistemare quattro righe vecchie del registro» del 3/12: in quel caso basta una risposta sola.
+
+Cosa cambia: il registro dei fatti torna a dire una cosa sola, e i senior la seguono.
+Se va bene: l'AD registra le risposte col guardiano dei fatti e riscrive i file vivi che citano la regola vecchia.
+
+Dettagli: la domanda 1 viene da M03, le 2-6 da M05, le 7-9 da Q03 (voci Q03-051 e Q03-075), la 10 da G01.
+
+---
+
+### 🔴 #297 — Decidi chi fattura gli abbonamenti di SDG e cosa scrive il suo sito · ⏳ preparata 2026-12-04 16:25, accodata 2026-12-04 17:35 · @ad
+
+**In parole semplici.** Il sito di SDG non può andare online davvero così. Non dice chi è l'azienda, non ha un'email e non ha l'informativa privacy. Sono tre dei sette bloccanti trovati oggi.
+
+**Cosa cambia per te.** Diventano veri il giorno che si accende l'email del modulo. Oggi il sito è solo su un indirizzo di prova, col modulo spento.
+
+**Cosa devi fare tu.** Rispondere a quattro domande:
+1. Chi vende gli abbonamenti e fa la fattura: MyCity con la tua partita IVA, o una SDG con una partita IVA sua? Servono nome legale, sede e numero.
+2. Il commercialista ha confermato il regime IVA? I 100 euro del Base sono il prezzo finale o più IVA?
+3. Le righe delle fasce (visita nel locale ogni mese, referente, risposta in 4 ore) sono confermate? Chi le fa?
+4. Le bozze dei tre abbonamenti dicono al titolare «solo canone» e mettono la vetrina su MyCity dentro il canone. Il registro dice che MyCity è una scelta a parte, col 10% sul venduto. La frase viene dal sito: quale testo vuoi?
+
+**Cosa non ho verificato.** Niente di legale: le risposte sono tue e del commercialista.
+
+Cosa cambia: il sito di SDG potrà dire chi vende, a quale prezzo e cosa fa coi dati.
+Se va bene: l'AD prepara i testi del sito e delle bozze, e li porta in anteprima prima di accendere l'email.
+
+Dettagli: G01-001, G01-002, G01-003, G01-004, N01-003, G01-025 nei referti G01 e N01; card #269.
+
+---
+
 ### 🔴 #296 — Approva i 100 € di pubblicità per i negozianti · ⏳ accodata 2026-12-04 00:10, riscritta 2026-12-04 01:02 · @ads-performance
 
 **In parole semplici.** Hai deciso 100 € di pubblicità per «Piacenza resta accesa», tutti in sponsorizzazioni. La campagna parla solo ai titolari, quindi la pubblicità va solo a chi ha un'attività a Piacenza o entro 10 km.
@@ -334,26 +481,6 @@ Cosa cambia: 100 € in tutto, al massimo 3 € al giorno, solo ai titolari di P
 Se va bene: lunedì 7 dicembre alle 20:30, appena esce il lancio, ti mando le impostazioni della prima sponsorizzazione.
 
 Dettagli: il piano è `consegne/social/campagne/2027-01-piacenza-accesa/PIANO-PUBBLICITA.md`. Il budget è nel registro dei fatti, `social.ritmo`.
-
----
-
-### 🔴 #295 — Fai controllare a un esperto il rischio di concorso a premi · ⏳ accodata 2026-12-03 23:20, superata 2026-12-04 00:24 · @legale-privacy
-
-**Stato:** 🗄️ SUPERATA 2026-12-04 00:24. Era per il via del 7 dicembre. La campagna ora parla solo ai titolari (Nicola, 2026-12-04 00:10): niente più nomine dei cittadini e niente video regalati alle botteghe scelte, quindi il dubbio sul concorso a premi non c'è più. La card resta qui come storia.
-
-**In parole semplici.** Nella campagna di MyCity le persone scrivono il nome di una bottega, e noi ne scegliamo fino a tre a settimana per dedicare loro un video. Chi scrive non riceve niente e non compra niente. Per questo, secondo me, non è un concorso a premi.
-C'è però un dubbio. La legge sui concorsi (DPR 430/2001) vale anche per i premi dati ai negozianti. Un video regalato a una bottega scelta perché la nominano in tanti potrebbe essere letto così.
-
-**Cosa cambia per te.** Se un esperto conferma, la campagna parte com'è lunedì 7 dicembre. Se ha dubbi, la soluzione è semplice. Chiamiamo il video «un racconto che dedichiamo alla bottega», non «un regalo». E scegliamo le botteghe con un criterio nostro, non contando i voti. Cambiano poche righe.
-
-**Cosa devi fare tu.** Far leggere il carosello delle regole dell'8 dicembre e il documento della campagna a un consulente, o al commercialista, entro sabato 5 dicembre. Poi dirmi la risposta.
-
-**Cosa non ho verificato.** Questo non è un parere legale: è la mia lettura delle regole.
-
-Cosa cambia: la campagna parte senza il rischio di essere scambiata per un concorso a premi non dichiarato.
-Se va bene: segno il parere in memoria e lascio i testi come sono, oppure li cambio come dice l'esperto.
-
-Dettagli: le regole sono nel pezzo `mc-2026-12-08-campagna`. Le stesse sono in `mc-2027-01-08-feed`. Il resto è nella sezione «Privacy e regole» di `CAMPAGNA.md`.
 
 ---
 
@@ -417,23 +544,6 @@ Cosa cambia: dal 7 dicembre MyCity ha una campagna di otto settimane che chiede 
 Se va bene: la sessione nuova monta i video col metodo nuovo prima del 7.
 
 Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMPAGNA.md`. Dicembre: `consegne/social/mycity/calendario-campagna-dicembre-2026.json`, 28 pezzi tutti con `sostituisce`. I 3 post della via: `dicembre-via-se-cresce.json`. Collaudo: `consegne/social/collaudo-campagna-titolari.md`. Interruttore del paragone: `CONFRONTO` nei due generatori. Gennaio: `consegne/social/mycity/calendario-gennaio-2027.json`. L'archivio dei cittadini: `campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/`.
-
----
-
-### 🟡 #291 — Scegli come continuare la ricerca dei difetti del sito dopo l'onda 3 · ⏳ accodata 2026-12-03 18:16 · @ad
-
-**In parole semplici.** L'onda 3 della ricerca dei difetti è finita alle 18:05 con 17 gravi nuovi. Ha speso circa 210 $ su 225. Per restare sotto il tetto ho fermato due sessioni a metà, e 13 lotti di ricerca sono rimasti da fare.
-
-**Cosa cambia per te.** L'onda 4 non è partita da sola. La tua regola la permetteva, ma l'onda 3 è rimasta sotto il tetto solo grazie al taglio. Oggi un lotto costa circa 9 $, non 2,5 come stimato. Con 135 $ l'onda 4 fa circa 15 lotti su 20.
-
-**Cosa devi fare tu.** Scegliere una strada e dirla all'AD. Prima strada: l'onda 4, circa 180 $ per finirla. Seconda: i 13 lotti rimasti, circa 120 $. Terza: tutte e due, circa 300 $. Quarta: subito il controllore finale.
-
-**Cosa non ho verificato.** Otto dei 17 gravi non hanno ancora un verificatore: li controlla il controllore finale. Per esempio, chi sceglie il ritiro in negozio legge ancora «paga alla consegna».
-
-Cosa cambia: con l'onda 4 o i lotti rimasti si trovano altri difetti, e si spende di più; col controllore finale si chiude prima.
-Se va bene: l'AD apre la regia nuova dal foglio di passaggio e parte con la strada scelta.
-
-Dettagli: quaderno `consegne/radiografia/2026-12-02-tutto/REGIA.md`, passaggio `PASSAGGIO-3.md` nella stessa cartella, PR ad-mycity#1197 in bozza.
 
 ---
 
@@ -705,28 +815,6 @@ Se va bene: l'AD prova il flusso su una riga di prova già pubblicata, ti mostra
 - **Colore:** 🟡
 - **Reparto:** builder-automazioni
 - **Dettagli tecnici:** flusso n8n `q940FBnc4sfqdneZ` (resta spento, si avvia a mano). Al via, quattro passi. ① Si leggono foglio e chat dal flusso vivo. ② Si genera il flusso con `node flussi/ad-studio/consegna.mjs proponi --json --foglio … --chat …`, dal main del deposito N8N: contiene il commit `a05bbb7`, unito con la N8N#34. ③ Si aggiorna il flusso su n8n. ④ Si confrontano i 17 nodi con quelli generati. Con la N8N#37 cambia anche «AD · Tasti su Telegram» (`zSRD1vaX2SDyDgBm`, acceso). I due flussi si generano dallo stesso commit e si caricano insieme. Se ne entra uno solo, ogni tasto Approva risponde «non è più uguale».
-
----
-
-### 🟡 #266 — Guarda il ricontrollo del sito e unisci la richiesta, se ti va bene · ⏳ accodata 2026-11-26 15:30 · @ad
-
-**Stato:** ⏳ in attesa di Nicola, senza fretta
-
-**In parole semplici.** Oggi quattro sessioni hanno riletto 272 difetti aperti del sito: 45 su 272 non ci sono più. Le voci aperte passano da 598 a 553.
-Per esempio: l'avviso per un ordine non accettato ora parte dopo 5 minuti, non dopo un'ora, e la voce si chiude.
-
-**Cosa cambia per te.** Il registro dei difetti del sito dice il vero su 272 voci in più. È costato 64,73 $, contro 77,04 $ del preventivo.
-
-**Cosa devi fare tu.** Primo: guardare e unire la richiesta ad-mycity#1030. Secondo, solo se vuoi: dirmi se nascondere nel registro i titoli delle 9 falle trovate fra le voci aperte. Io non l'ho fatto, perché sono pubblici da settimane e la riparazione deve vederli. Terzo: firmare la riscrittura del passo della guida che accende lo sforzo massimo delle sessioni, che oggi non funziona più.
-
-**Cosa non ho verificato.** I 40 minori chiusi vengono dalla lettura del codice, senza un secondo agente. Diciassette voci non si potevano verificare da qui, perché serve il sito vero.
-
-Cosa cambia: il registro del sito scende a 553 voci aperte, con 62 gravi e 5 bloccanti.
-Se va bene: la riparazione in corso lavora su una lista più corta e più vera.
-
-- **Colore:** 🟡
-- **Reparto:** ad
-- **Dettagli tecnici:** referto `consegne/audit/2026-11-26-radiografia.md`, quaderno `consegne/radiografia/2026-11-26-ricontrollo/REGIA.md`, ramo `ccr-aa566c13-nvkbaw`.
 
 ---
 
@@ -1052,31 +1140,6 @@ Fonte: `consegne/audit/2026-11-06-radiografia-12-sessioni/domande-per-nicola.md`
 
 ---
 
-### 🔴 #228 — Rileggi i testi legali e unisci il lavoro delle dieci sessioni sui difetti piccoli · ⏳ accodata 2026-11-05 18:30
-
-> ✅ FATTO 2026-11-06 00:16 — col tuo «ok migrazioni» ho fatto partire io il pulsante delle migrazioni. Ne mancavano 21, non 6: c'erano anche le 15 delle settimane scorse. Sono entrate tutte, e il catalogo si vede come prima. Resta da guardare il primo rilascio.
-
-**In parole semplici.** Dieci sessioni hanno riparato i difetti piccoli del sito. Nel registro ne risultano riparati 844, e un collaudo a campione dice che circa 8 su 10 reggono fino in fondo. Tutto il codice sta in una richiesta sola, che aspetta te.
-
-**Cosa cambia per te.** Esempio: chi ritira il pane in negozio vede il suo codice di ritiro appena il forno accetta l'ordine. Prezzi, commissione del 10% e compensi del fattorino restano identici. I minori aperti scendono da 1.294 a 459.
-
-**Cosa devi fare tu.**
-- Rileggere le tre pagine legali: termini, privacy e cookie. È sparito il riquadro «Avviso legale», e la versione della privacy resta la 2.0.
-- Firmare la richiesta col codice delle dieci sessioni: è il passo che manda il sito online.
-- Dopo l'unione, applicare a mano sei aggiornamenti del database: 200, 205, 215, 230, 231 e 245, in quest'ordine.
-- Per seconda, la richiesta con la memoria dell'AD.
-
-**Aggiornamento del 5/11 alle 23:50.** Hai unito tutte e due le richieste alle 23:45. Della carta resta solo un passo: applicare a mano le sei migrazioni, in quest'ordine: 200, 205, 215, 230, 231 e 245.
-
-**Cosa non ho verificato.** Il collaudo ha guardato 80 riparazioni su 858 dichiarate. Niente è andato online, e non ho provato Stripe né la posta vera.
-
-Cosa cambia: 844 difetti piccoli del sito escono dalla lista, il ritiro in negozio mostra il codice giusto al cliente, e i controlli automatici del sito tornano verdi.
-Se va bene: applichi i sei aggiornamenti del database, io guardo il primo rilascio e segno «chiuso» le schede nel registro.
-
-Richiesta del sito: NicolaeRotaru/mycity#287. Richiesta della memoria: NicolaeRotaru/ad-mycity#932. Referto: `consegne/audit/2026-11-05-dieci-sessioni-minori/REFERTO.md`. Domande: `consegne/audit/2026-11-05-dieci-sessioni-minori/domande-per-nicola.md`.
-
----
-
 ### 🟡 #227 — Scegli se riparare prima del lancio il conto dei soldi da dare al negozio · ⏳ accodata 2026-11-05 14:42
 
 **In parole semplici.** Hai rimandato a dopo il marketplace i 123 difetti delle sei pagine «Approfondisci» del Pannello. Uno solo è bloccante, e conta già dal lancio. La scheda dei soldi al negozio legge «già pagato» i contanti che il fattorino deve ancora portare.
@@ -1135,29 +1198,6 @@ Cosa cambia: il sito arriva all'apertura con zero bloccanti e zero gravi raggiun
 Se va bene: lunedì unisci l'ondata 1, premi il pulsante delle migrazioni nuove e metti la chiave di servizio con il fermo dei lavori a orario.
 
 Piano: `consegne/audit/2026-10-31-piano-difetti-sito.md` · memoria: https://github.com/NicolaeRotaru/ad-mycity/pull/906
-
----
-
-<!-- piano-difetti-sito -->
-
-### 🔴 #224 — Unisci le fasce nuove della cassa: sette fasce e il ritiro quando il negozio è aperto · ⏳ accodata 2026-10-31 01:30 · aggiornata 2026-10-31 01:45
-
-> ✅ FATTO 2026-10-31 01:55 — hai unito anche la memoria, la #905. Resta la scelta su fino a quando le rotte accettano le fasce vecchie.
-
-> ✏️ Aggiornata il 2026-10-31 01:45. Hai unito la richiesta del sito alle 01:36. Resta da unire quella della memoria.
-
-**In parole semplici.** La cassa propone sette fasce dalle 7:30 alle 21, e ogni negozio vede solo quelle che può servire. La merce si ritira quando il negozio è aperto e la teniamo fino alla fascia scelta.
-
-**Cosa cambia per te.** Lunedì alle 12:00 un cliente ordina il pane per le 13-16:30. Il forno legge «accettalo entro le 12:45», tu ritiri prima delle 13 e consegni dopo pranzo.
-
-**Cosa devi fare tu.** Unire la richiesta del sito e quella della memoria. Poi dirmi fino a quando le rotte accettano le fasce vecchie: il mio consiglio è una settimana.
-
-**Cosa non ho verificato.** Il sito pubblicato non l'ho aperto. Il controllo completo del sito è verde, 6.560 prove su 6.560.
-
-Cosa cambia: il cliente sceglie fra sette fasce che seguono gli orari veri dei negozi, e il negozio legge l'ora giusta entro cui accettare.
-Se va bene: il sito pubblicato propone le fasce nuove, e il prossimo giro sono le email di annullo.
-
-Referto: `consegne/audit/2026-10-31-ondate-21-24-fasce-nuove.md` · richiesta del sito: https://github.com/NicolaeRotaru/mycity/pull/266
 
 ---
 
@@ -2463,5 +2503,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 156.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 162.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.

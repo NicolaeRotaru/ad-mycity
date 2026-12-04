@@ -1,0 +1,9 @@
+# lotto<TAB>file  (si legge con grep '^L01\t', mai per intero)
+L01	lib/database.types.ts
+L01	lib/storage/foto-del-reso.ts
+L01	lib/storage/regole-secchi.ts
+L01	migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql
+L01	migrations/999zm_su_mycity_e_i_servizi_non_si_escludono.sql
+L01	migrations/999zn_i_prodotti_da_inserire_e_quando_passare.sql
+L01	migrations/999zo_le_recensioni_si_nascondono.sql
+L01	scripts/backup-db.sh

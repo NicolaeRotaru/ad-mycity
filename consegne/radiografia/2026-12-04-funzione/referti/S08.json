@@ -1,0 +1,438 @@
+{
+  "sessione": "S08",
+  "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+  "aggiornato": "2026-12-04 12:58",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "app/api/admin/prodotti-da-inserire/route.ts",
+      "app/admin/prodotti-da-inserire/page.tsx",
+      "app/admin/products/new/page.tsx",
+      "app/api/admin/preventivi-col-link/route.ts",
+      "lib/agenzia/prodotti-da-inserire.ts",
+      "lib/audit.ts",
+      "lib/audit-azioni.ts",
+      "migrations/999zn_i_prodotti_da_inserire_e_quando_passare.sql",
+      "app/api/admin/segnalazioni/accogli/route.ts",
+      "app/admin/segnalazioni/page.tsx",
+      "app/api/admin/users/[id]/partita-iva/route.ts",
+      "components/admin/PartitaIvaDalloStaff.tsx",
+      "app/api/admin/users/[id]/kyc/route.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "app/admin/preventivi/page.tsx",
+        "righe": "1-136"
+      },
+      {
+        "file": "components/admin/AdminSidebar.tsx",
+        "righe": "25-120"
+      },
+      {
+        "file": "lib/admin/regole-approvazione.ts",
+        "righe": "110-150"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "50-60"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "132-146"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "248-248"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "555-560"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "675-720"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "952-995"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "1103-1136"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "1240-1330"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "1419-1540"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "1-200"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "360-452"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "975-1370"
+      },
+      {
+        "file": "vercel.json",
+        "righe": "29-29"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "169-169"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "289-313"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "610-641"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "707-745"
+      },
+      {
+        "file": "lib/logger.ts",
+        "righe": "505-560"
+      },
+      {
+        "file": "lib/agenzia/abbonamento-contanti.ts",
+        "righe": "170-209"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "255-300"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "1110-1140"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "1655-1680"
+      },
+      {
+        "file": "app/api/segnalazioni/esito/comunica.ts",
+        "righe": "60-80"
+      },
+      {
+        "file": "app/api/segnalazioni/esito/comunica.ts",
+        "righe": "190-210"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "tests/unit/l-admin-vede-i-negozi-da-riempire.test.ts",
+        "comando": "npx vitest run tests/unit/l-admin-vede-i-negozi-da-riempire.test.ts tests/unit/l-admin-vede-la-visita-di-sdg.test.ts",
+        "esito": "8 verdi"
+      },
+      {
+        "file": "tests/unit/ondata3-le-recensioni-si-nascondono.test.ts",
+        "comando": "npx vitest run su 5 test esistenti (recensioni nascoste, pannello, partita IVA dallo staff, accettato mai pronto, segnalazione accolta)",
+        "esito": "28 verdi"
+      },
+      {
+        "file": "app/api/admin/prodotti-da-inserire/route.ts",
+        "comando": "npx vitest run --config <scratchpad>/prove-L01A/vitest.config.mts <scratchpad>/prove-L01A/*.test.ts* (sette prove nello scratchpad della sessione)",
+        "esito": "10 rosse su 11, il caso di controllo verde; rilanciate dal capo: stesse rosse"
+      },
+      {
+        "file": "app/api/admin/segnalazioni/accogli/route.ts",
+        "comando": "npx vitest run --config vitest.config.mts in <scratchpad>/probe-l01b (due prove nello scratchpad della sessione)",
+        "esito": "4 rosse su 5 (P2 verde documenta la risposta 200 con autoreAvvisato:false); rilanciate dal capo: stesse rosse"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "le righe 452-975 di operational-alerts (gli altri controlli)",
+        "perche": "non cambiate nel diff del profilo funzione; la parte cambiata è solo il testo per l ordine accettato mai pronto"
+      },
+      {
+        "cosa": "gli altri 12 lavori a orario",
+        "perche": "non toccati dal diff 81ae0ca..aa6954b, quindi fuori dal perimetro di questa radiografia"
+      },
+      {
+        "cosa": "il database locale",
+        "perche": "nessuna SQL nuova nei file del lotto: le prove giuste stavano nel codice TypeScript con Supabase finto"
+      },
+      {
+        "cosa": "le pagine pubbliche della vetrina e il router di Next.js con avanti e indietro",
+        "perche": "solo ragionati sul codice, nessun browser"
+      },
+      {
+        "cosa": "il typecheck di tutto il progetto",
+        "perche": "non lanciato: fuori dal mandato dei lotti"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S08-001",
+      "trovato_da": "L01",
+      "dimensione": "api-backend",
+      "titolo": "Se la lettura degli appuntamenti cade, «Prodotti da inserire» dice «non fissato, chiamalo» e rimette in lista i negozi archiviati, senza avvisare nessuno",
+      "severita": "minore",
+      "file": "app/api/admin/prodotti-da-inserire/route.ts:61-65 · app/api/admin/prodotti-da-inserire/route.ts:70-78 · app/admin/prodotti-da-inserire/page.tsx:163-171 · lib/logger.ts:523-527",
+      "descrizione": "La rotta tratta una lettura caduta come un dato vuoto. Se cade la lettura delle visite (visite.error), tutte le righe escono con visitaIl null e non resta nessun log: la pagina scrive «Appuntamento: non fissato, chiamalo per fissarlo». Se cade la lettura dell'archivio, le attività archiviate tornano in lista, con solo un logger.warn che sul server finisce nella console e non arriva a Sentry. Se cadono le risposte, la pagina dice «non l'ha detto, chiediglielo». Il conteggio dei prodotti invece fa la cosa giusta («non contati»).",
+      "impatto": "Lunedì 7/12 Fiori di Ada ha l'appuntamento alle 10:00 e la lettura va in timeout. Nicola legge «non fissato, chiamalo per fissarlo» e telefona per fissare un appuntamento che c'è già. Nella stessa lista ricompare «Chiusa», un'attività archiviata, con il tasto «Inserisci i prodotti».",
+      "fix": "Fare come per prodottiInseriti: un campo che dice «non letto» (visitaLetta:false, archivioLetto:false, risposteLette:false); la pagina mostra «appuntamento non letto, riprova» invece di «non fissato». Annotare le cadute con logger.error, salvo quando manca la colonna della migrazione (colonnaNonTrovata).",
+      "causa_radice": "Lo schema `x.error ? [] : x.data` era nato per tollerare una migrazione non ancora applicata; così rende uguali «la colonna non c'è», «il dato non c'è» e «la lettura è caduta».",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/vitest.config.mts /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/d1-letture-cadute-prodotti-da-inserire.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO 2/2. Visite in timeout: visitaIl null con 0 chiamate a warn/error. Archivio caduto: la lista è ['Fiori di Ada','Chiusa'] e la risposta non lo segnala.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-002",
+      "trovato_da": "L01",
+      "dimensione": "api-backend",
+      "titolo": "Fermare l'abbonamento in contanti e correggere quantità e orari di un negozio non lasciano traccia di chi l'ha fatto",
+      "severita": "minore",
+      "file": "app/api/admin/preventivi-col-link/route.ts:74-76 · app/api/admin/prodotti-da-inserire/route.ts:122-124 · lib/logger.ts:506-510 · lib/audit-azioni.ts:17-63",
+      "descrizione": "Due azioni dello staff non scrivono una riga nel registro delle azioni (audit_logs, via writeAudit): «Ferma l'abbonamento» in contanti, che spegne il servizio pagato di un negozio, e la scrittura di quantità e orari dalla pagina Prodotti da inserire, nuova del 3/12. L'unica traccia è logger.info, che in produzione è spento quando manca LOG_LEVEL=info. Nel catalogo delle azioni non esiste una voce per «abbonamento fermato». La riga in abbonamenti_servizi cambia solo stato e aggiornato_il, senza dire chi.",
+      "impatto": "Il 10/12 Grida Caffè contesta: «mi avete spento la pagina, io avevo pagato». In /admin/audit non c'è nessuna riga che dica chi ha premuto «Ferma», né quando; nei log di produzione non c'è niente.",
+      "fix": "Aggiungere ad AZIONI_AUDIT 'abbonamento.fermato_contanti' e 'negozio.disponibilita_scritta' con le etichette, e chiamare writeAudit({actorId:user.id, …}) nelle due rotte dopo che la scrittura è riuscita.",
+      "causa_radice": "Le rotte nuove dell'admin usano logger.info come traccia invece di writeAudit, e in produzione logger.info non scrive niente.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/vitest.config.mts /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/d2-azioni-staff-senza-traccia.test.ts /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/d2b-logger-info-spento-in-produzione.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO 3/3. FERMA e RISPOSTE rispondono 200, nessun insert in audit_logs, logger.info chiamato 1 volta; con NODE_ENV=production logger.info fa 0 chiamate a console.log.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-003",
+      "trovato_da": "L01",
+      "dimensione": "dati-analytics",
+      "titolo": "Da «Prodotti da inserire», «Salva come bozza» dice «Prodotto inserito nella vetrina» e lo conta fra gli inseriti",
+      "severita": "minore",
+      "file": "app/admin/products/new/page.tsx:132-142 · app/admin/products/new/page.tsx:160-164 · components/seller/ProductForm.tsx:973 · components/seller/ProductForm.tsx:1667-1674",
+      "descrizione": "Con ?negozio=… la conferma (onSuccess) dice sempre «Prodotto inserito nella vetrina: puoi inserire il prossimo» e aggiunge uno al contatore «Inseriti adesso», senza guardare lo stato del prodotto. Il modulo ha però «Salva come bozza», che salva con status 'draft': il prodotto non va in vetrina, e nella lista «In vendita» (che conta status='available') il numero non cresce. Lo stesso vale per un negozio non ancora approvato, la cui vetrina non si vede.",
+      "impatto": "In negozio, col titolare accanto, Nicola salva 12 prodotti come bozza per finirli dopo. Il pannello dice «Inseriti adesso: 12» e «nella vetrina»; il titolare apre la sua pagina e non ne trova nessuno, e nella lista c'è ancora «In vendita: 0».",
+      "fix": "In onSuccess guardare lo stato inviato (e se il negozio è approvato): per una bozza scrivere «Bozza salvata: non è ancora in vetrina» e non contarla fra gli inseriti, oppure contarla a parte.",
+      "causa_radice": "La conferma è stata scritta pensando solo al tasto «Pubblica», e l'esito della mutazione non porta lo stato con cui il prodotto è stato creato.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/vitest.config.mts /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/d3-bozza-detta-in-vetrina.test.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO. Inviato status=draft per il negozio giusto, conferma «Prodotto inserito nella vetrina: puoi inserire il prossimo», contatore «Inseriti adesso: 1».",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-004",
+      "trovato_da": "L01",
+      "dimensione": "api-backend",
+      "titolo": "Nei Preventivi col link, se cade la lettura dei contanti sparisce il tasto «Ferma l'abbonamento» e nessuno sa che la lettura è caduta",
+      "severita": "minore",
+      "file": "app/api/admin/preventivi-col-link/route.ts:26-41 · app/admin/preventivi/page.tsx:100-118 · lib/agenzia/abbonamento-contanti.ts:197",
+      "descrizione": "La GET lancia quattro letture insieme ma controlla solo quella dei link. Se cade abbonamenti_servizi, ogni negozio esce con sbloccatoInContanti null: la pagina toglie «contanti da ritirare al primo servizio» e il tasto «Ferma l'abbonamento». Se cade schede_clienti (il suo errore non viene letto), la pagina dice «Scheda del locale da n8n: non ancora arrivata». Nessuna delle due cadute scrive un log. In più fermaInContanti restituisce null su qualunque errore senza annotarlo, e la rotta risponde 503 senza log.",
+      "impatto": "Il 15/12 Nicola apre la pagina per fermare Grida Caffè, che non ha pagato i contanti del Business. La lettura va in timeout e la riga sembra un negozio senza abbonamento in contanti, senza tasto «Ferma»: Nicola crede che sia già fermato e la pagina del negozio resta sbloccata.",
+      "fix": "Controllare contanti.error e schede.error; su errore diverso da «colonna mancante» annotare con logger.error e mettere nella risposta contantiLetti:false / schedeLette:false, così la pagina mostra «non riesco a leggere i contanti, riprova» invece di nascondere il tasto. In fermaInContanti fare logger.error prima di return null.",
+      "causa_radice": "Il ripiego «senza la 999 si va avanti» è stato esteso a ogni errore, così una caduta passeggera sembra «nessun abbonamento in contanti».",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/vitest.config.mts /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/d4-preventivi-letture-inghiottite.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO 2/3, col caso di controllo verde. Contanti in timeout: sbloccatoInContanti null, nessun log. Schede in timeout: schedaRicevutaIl null, nessun log.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-005",
+      "trovato_da": "L01",
+      "dimensione": "api-backend",
+      "titolo": "Se il salvataggio di quantità e orari non riesce, il messaggio dà sempre la colpa a una modifica del database mancante, e l'errore resta solo nella console",
+      "severita": "minore",
+      "file": "app/api/admin/prodotti-da-inserire/route.ts:122-123 · lib/agenzia/prodotti-da-inserire.ts:70-85 · lib/logger.ts:523-527",
+      "descrizione": "salvaDisponibilita restituisce false in tre casi: errore del database, eccezione, oppure zero righe aggiornate (negozio senza preventivo). La rotta risponde sempre 503 «Se si ripete, manca la migrazione 999zn nel database». L'errore va solo in logger.warn, che sul server scrive nella console e non arriva a Sentry; nel caso «zero righe» non resta nessun log. Chi fa la guardia ogni 5 minuti leggendo Sentry non lo vede.",
+      "impatto": "Il 9/12 una scrittura va in timeout mentre Nicola corregge gli orari di Fiori di Ada al telefono. Legge «manca la migrazione 999zn», ma la 999zn è applicata: pensa a un problema del database, scrive al tecnico e lascia gli orari vecchi.",
+      "fix": "Far restituire a salvaDisponibilita un esito col motivo ('migrazione' | 'nessun-preventivo' | 'guasto'): il messaggio cita la 999zn solo con colonnaNonTrovata, «nessun-preventivo» risponde 404, «guasto» va annotato con logger.error.",
+      "causa_radice": "Un booleano unico per tre motivi diversi, e un messaggio scritto pensando solo alla migrazione non ancora applicata.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/vitest.config.mts /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/d5-salvataggio-risposte-errore.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO. Timeout (57014): status 503 «Non sono riuscito a salvare. Se si ripete, manca la migrazione 999zn nel database.», logger.error 0 volte, warn 1 volta.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-006",
+      "trovato_da": "L01",
+      "dimensione": "api-backend",
+      "titolo": "Durante l'appuntamento, il negozio dove si trova Nicola scende in fondo alla lista, sotto quelli senza appuntamento",
+      "severita": "minore",
+      "file": "app/api/admin/prodotti-da-inserire/route.ts:79-81 · app/api/admin/prodotti-da-inserire/route.ts:99-107",
+      "descrizione": "Il gruppo si decide sull'istante di inizio della visita: un appuntamento iniziato anche da un minuto conta come «passato» (gruppo 2) e va dopo tutti i negozi senza appuntamento (gruppo 1). Proprio nel caso per cui la pagina è nata («andrò io da lui in negozio»), il negozio dove Nicola si trova finisce ultimo.",
+      "impatto": "Lunedì 7/12 alle 10:30 Nicola è dal Forno con l'appuntamento delle 10:00. Apre la pagina dal telefono e trova prima tutti i negozi senza appuntamento; il Forno è in fondo e deve scorrere per trovare «Inserisci i prodotti».",
+      "fix": "Considerare «in corso» un appuntamento di oggi, o iniziato da meno di 2-3 ore, e metterlo in cima; in alternativa ordinare per distanza da adesso gli appuntamenti di oggi.",
+      "causa_radice": "La regola «futuro / nessuno / passato» non prevede l'appuntamento in corso.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/vitest.config.mts /tmp/claude-0/s/496408130813/scratchpad/prove-L01A/d6-appuntamento-in-corso-in-fondo.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO. Con una visita iniziata 30 minuti fa l'ordine è ['Bar Senza 1','Bar Senza 2','Forno dove sono adesso'].",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-007",
+      "trovato_da": "L01",
+      "dimensione": "api-backend",
+      "titolo": "Quando lo staff nasconde una recensione, l'autore riceve un avviso senza il motivo e senza come contestarlo",
+      "severita": "minore",
+      "file": "app/api/admin/segnalazioni/accogli/route.ts:50-52 · app/api/admin/segnalazioni/accogli/route.ts:75-83 · app/admin/segnalazioni/page.tsx:233-237",
+      "descrizione": "La pagina passa alla rotta la motivazione dello staff, e la rotta la salva in motivo_nascosta (riga 51). L'avviso all'autore però ha un testo fisso: «Abbiamo ricevuto una segnalazione… Se pensi che sia un errore, scrivici». Mancano il motivo e le vie di ricorso, che l'esito mandato a negozi e segnalanti invece contiene (COME_CONTESTARE in esito/comunica.ts). Il regolamento europeo DSA, art. 17, chiede entrambe le cose a chi si vede togliere un contenuto. Il caso gemello della «domanda» è già nel registro come grave privacy-legale; questo è nuovo, nato con la rotta di ondata 3.",
+      "impatto": "4/12: un cliente di Piacenza lascia 1 stella a una pasticceria e la recensione viene nascosta perché «scritta da un concorrente». Lui legge solo «la tua recensione non si vede più, scrivici»: non sa perché né come fare ricorso.",
+      "fix": "Nel corpo della notifica mettere il motivo (motivo || testo di ripiego) e lo stesso testo COME_CONTESTARE di esito/comunica.ts. Con «rimetti», dire che la decisione è stata rivista.",
+      "causa_radice": "L'avviso all'autore è scritto a parte nella rotta accogli e non riusa il modello di esito motivato già usato per negozi e segnalanti.",
+      "prova": "cd /tmp/claude-0/s/496408130813/scratchpad/probe-l01b && npx vitest run --config vitest.config.mts accogli-recensione.test.ts -t P1",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSA: expected 'Abbiamo ricevuto una segnalazione e l'abbiamo controllata. La tua recensione ora non si vede più. Se pensi che sia un errore, scrivici.' to contain 'Recensione scritta dal titolare di un negozio concorrente…'. Nella stessa prova motivo_nascosta è salvato giusto.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-008",
+      "trovato_da": "L01",
+      "dimensione": "api-backend",
+      "titolo": "Se l'avviso all'autore della recensione nascosta non parte, lo staff legge solo «Decisione registrata»",
+      "severita": "minore",
+      "file": "app/api/admin/segnalazioni/accogli/route.ts:84-88 · app/admin/segnalazioni/page.tsx:230-242 · app/admin/segnalazioni/page.tsx:279-285",
+      "descrizione": "Quando la notifica all'autore fallisce, la rotta scrive solo nel logger e risponde 200 ok:true con autoreAvvisato:false. La pagina guarda solo r.ok e ignora autoreAvvisato: mostra «Decisione registrata» e nessun errore. Nessun file in app/ e components/ legge autoreAvvisato. L'esito ai segnalanti invece nomina il canale caduto (canaliFalliti); qui no. Rimandare l'avviso è possibile solo ri-accogliendo, che riscrive la data e rinotifica (difetto già noto).",
+      "impatto": "Con il database lento per un momento, una recensione viene nascosta, ma l'autore non riceve niente e nessuno nello staff lo sa. Se ne accorge solo quando l'autore scrive per chiedere dov'è finita.",
+      "fix": "Nella pagina leggere autoreAvvisato e, se è false, mostrare un toast.error «la recensione è nascosta ma l'autore non è stato avvisato», come già si fa con canaliFalliti.",
+      "causa_radice": "Il campo di esito parziale esiste nella risposta della rotta, ma il chiamante non lo consuma.",
+      "prova": "cd /tmp/claude-0/s/496408130813/scratchpad/probe-l01b && npx vitest run --config vitest.config.mts pannello-recensione.test.tsx -t P5 && npx vitest run --config vitest.config.mts accogli-recensione.test.ts -t P2",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "P5 ROSSA: la rotta risponde autoreAvvisato:false e i toast sono ok=[\"Decisione registrata\"], errore=[]. P2 verde: la rotta risponde 200 ok:true con autoreAvvisato:false quando l'inserimento nella tabella notifications fallisce.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-009",
+      "trovato_da": "L01",
+      "dimensione": "api-backend",
+      "titolo": "La decisione sulla segnalazione e lo stato vero della recensione possono dire due cose diverse",
+      "severita": "minore",
+      "file": "app/admin/segnalazioni/page.tsx:171-260 · app/admin/segnalazioni/page.tsx:97-109 · app/api/admin/segnalazioni/accogli/route.ts:112-114",
+      "descrizione": "Nascondere o rimettere la recensione e registrare la decisione sono due scritture separate, che nessuno tiene allineate. Caso a: una segnalazione «accolta» (recensione nascosta) passa a «Respinta»: la pagina registra respinta e manda l'esito «respinta» a chi ha segnalato, ma non chiama «rimetti», e la recensione resta nascosta. Caso b: «Rimetti visibile» rende di nuovo pubblica la recensione, ma la segnalazione resta «accolta» e chi ha segnalato ha già ricevuto «rimosso». Caso c: la recensione viene nascosta e l'autore avvisato, poi l'aggiornamento della segnalazione fallisce, e la pagina dice solo «decisione non registrata».",
+      "impatto": "5/12: Nicola nasconde la recensione di Maria sul forno, poi verifica che lei aveva comprato davvero e mette «Respinta». La pagina dice «Decisione registrata», ma la recensione resta invisibile e fuori dalla media del forno, e Maria non sa niente.",
+      "fix": "Nella pagina: con 'respinta' o 'in_esame' su una recensione nascosta, chiamare prima accogli con azione 'rimetti'. Nella rotta: con 'rimetti', riportare la segnalazione a 'in_esame', oppure rifiutare se è 'accolta'. Meglio una sola funzione del database che scriva le due cose insieme.",
+      "causa_radice": "Lo stato della recensione (nascosta_il) e la decisione (segnalazioni.stato) vivono in due scritture indipendenti, senza transazione e senza regola che le riconcili.",
+      "prova": "cd /tmp/claude-0/s/496408130813/scratchpad/probe-l01b && npx vitest run --config vitest.config.mts pannello-recensione.test.tsx -t P4 && npx vitest run --config vitest.config.mts accogli-recensione.test.ts -t P3",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "P4 ROSSA: «decisione respinta registrata = true · recensione rimessa visibile = false · toast ok = [\"Decisione registrata\"]». P3 ROSSA: dopo «rimetti» nascosta_il torna null ma la segnalazione resta 'accolta'.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S08-010",
+      "trovato_da": "L01",
+      "dimensione": "api-backend",
+      "titolo": "La partita IVA dallo staff si scrive solo per i negozi in attesa: per un negozio già approvato o sospeso il pannello non la fa correggere",
+      "severita": "minore",
+      "file": "app/admin/users/page.tsx:953 · app/admin/users/page.tsx:988-990 · app/admin/users/page.tsx:1104 · app/admin/users/page.tsx:1132-1136 · app/admin/users/page.tsx:1527-1537 · app/api/admin/users/[id]/partita-iva/route.ts:22-24",
+      "descrizione": "La rotta nuova dice di scrivere o correggere la partita IVA «in qualunque stato (anche già approvato: cambiarla si chiede all'assistenza, e l'assistenza è questa)». Il negozio legge davvero «per cambiarla scrivi all'assistenza», e la sua rotta risponde 409 se la partita IVA c'è già. Nel pannello, però, il componente PartitaIvaDalloStaff vive solo nella scheda «Richiesta venditore», che si apre solo dal tasto «Esamina», presente solo con approval_status === 'pending'. Anche la finestra «Modifica utente» non ha la partita IVA. Per un negozio approvato, sospeso o respinto lo staff non ha nessuna via.",
+      "impatto": "Un negozio approvato ha una cifra sbagliata nella partita IVA che compare in «Venduto da» davanti ai clienti, e scrive all'assistenza come gli dice il sito. Nicola apre Utenti e non trova dove correggerla: deve chiamare la rotta a mano o entrare nell'account del titolare.",
+      "fix": "Mostrare PartitaIvaDalloStaff anche fuori dalla scheda di approvazione: un tasto «Partita IVA» su ogni riga con ruolo seller, oppure un'azione nella finestra «Modifica utente» che passi dalla rotta nuova.",
+      "causa_radice": "Il componente è stato agganciato al pannello di approvazione, che per costruzione si apre solo per i negozi in attesa, mentre la rotta è stata pensata per tutti gli stati.",
+      "prova": "Lettura: users/page.tsx:953 (isPending = approval_status === 'pending'), :988-990 e :1132-1136 (Esamina solo se isPending), :1527-1537 (unico posto del componente), :1280-1330 (Modifica utente senza partita IVA).",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Non eseguita: minore, basta la lettura. La rotta funziona per ogni stato (test esistente lo-staff-scrive-la-partita-iva-del-negozio, verde).",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "scartati": [],
+  "regressioni": [],
+  "ricontrolli": [],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 2,
+    "permesso_regista": null,
+    "usd": 8.71,
+    "usd_perche": null,
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 26,
+      "input": 53,
+      "scritti_cache": 147262,
+      "letti_cache": 4457672,
+      "uscita": 27562,
+      "entrata_totale": 4604987
+    },
+    "token_subagenti": {
+      "agenti": 2,
+      "agenti_misurati": 2,
+      "turni": 144,
+      "input": 288,
+      "scritti_cache": 359350,
+      "letti_cache": 17167629,
+      "uscita": 117400,
+      "entrata_totale": 17527267
+    },
+    "nota": "Lotto L01 diviso dal capo in due metà per peso (261 KB); le prove rosse dei minori vivono nello scratchpad della sessione."
+  }
+}
