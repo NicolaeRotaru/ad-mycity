@@ -149,7 +149,7 @@ Un passaggio da firmare: la tua faccia pubblica in una pubblicità è un atto tu
 
 **Testo principale** (le prime due righe sono quelle che si leggono prima del «altro»):
 > Hai un negozio a Piacenza? Il 6 gennaio le luci di Natale si spengono e la gente esce meno.
-> Su MyCity entrare non costa niente: paghi il 10% solo su quello che vendi con noi. La pagina e le consegne le facciamo noi, e i clienti restano tuoi.
+> Su MyCity entrare non costa niente: paghi il 10% solo su quello che vendi con noi. La tua pagina su MyCity e le consegne le facciamo noi, e i clienti restano tuoi.
 > Scrivi ENTRO in privato e ti racconto come funziona.
 
 **Titolo** (33 caratteri): La tua vetrina può restare accesa

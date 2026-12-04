@@ -50,11 +50,18 @@ const voce = join(TMP, 'voce.wav'), mus = join(TMP, 'musica.wav'), fru = join(TM
   const ing2 = []; const fl2 = [];
   tagli.forEach((t, i) => { ing2.push('-f', 'lavfi', '-t', '0.16', '-i', 'anoisesrc=color=pink:amplitude=0.9:sample_rate=48000:seed=' + (i + 3)); fl2.push(`[${i}:a]highpass=f=700,lowpass=f=7500,aformat=channel_layouts=stereo,afade=t=in:d=0.1,afade=t=out:st=0.1:d=0.06,adelay=${Math.max(0, Math.round((t - 0.12) * 1000))}:all=1[w${i}]`); });
   ff(...ing2, '-filter_complex', `${fl2.join(';')};${tagli.map((_, i) => `[w${i}]`).join('')}amix=inputs=${tagli.length}:normalize=0:duration=longest,apad=whole_dur=${D}[o]`, '-map', '[o]', '-t', D.toFixed(3), fru);
+  // «clac» di ogni vetrina che si spegne: un colpo secco (toc grave + scatto), breve
+  const cl = piano.clac || [];
+  if (cl.length) {
+    const i3 = [], f3 = [];
+    cl.forEach((t, i) => { i3.push('-f', 'lavfi', '-t', '0.12', '-i', `aevalsrc=sin(2*PI*170*t)*exp(-55*t)*0.9+(random(0)-0.5)*exp(-120*t)*1.2:s=48000:d=0.12`); f3.push(`[${i}:a]aformat=channel_layouts=stereo,adelay=${Math.round(t * 1000)}:all=1[c${i}]`); });
+    ff(...i3, '-filter_complex', `${f3.join(';')};${cl.map((_, i) => `[c${i}]`).join('')}amix=inputs=${cl.length}:normalize=0:duration=longest,apad=whole_dur=${D}[o]`, '-map', '[o]', '-t', D.toFixed(3), join(TMP, 'clac.wav'));
+  } else ff('-f', 'lavfi', '-t', D.toFixed(3), '-i', 'anullsrc=r=48000:cl=stereo', join(TMP, 'clac.wav'));
   const lv = lufs(voce), lm = lufs(mus), lf = lufs(fru);
   // musica = voce − 7 dB ; fruscii = voce − 13 dB (restano un accento, non un rumore)
   const gm = (lv - 7) - lm, gf = (lv - 13) - lf;
   console.log(`LUFS voce ${lv} musica ${lm} fruscii ${lf} → guadagni ${gm.toFixed(1)} / ${gf.toFixed(1)} dB`);
-  ff('-i', voce, '-i', mus, '-i', fru, '-filter_complex', `[1:a]volume=${gm.toFixed(2)}dB[m];[2:a]volume=${gf.toFixed(2)}dB[f];[0:a][m][f]amix=inputs=3:normalize=0:duration=first[o]`, '-map', '[o]', mix);
+  ff('-i', voce, '-i', mus, '-i', fru, '-i', join(TMP, 'clac.wav'), '-filter_complex', `[1:a]volume=${gm.toFixed(2)}dB[m];[2:a]volume=${gf.toFixed(2)}dB[f];[3:a]volume=-9dB[c];[0:a][m][f][c]amix=inputs=4:normalize=0:duration=first[o]`, '-map', '[o]', mix);
 }
 // loudnorm a due passaggi (−14 LUFS, picco ≤ −1,5 dBTP) e un limitatore di sicurezza
 const norm = (() => {
