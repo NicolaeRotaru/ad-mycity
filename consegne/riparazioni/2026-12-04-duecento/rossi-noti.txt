@@ -2,3 +2,5 @@ ramo R07 claude/epic-cori-yoitk2-duecento-m07
 ramo R09 claude/epic-cori-yoitk2-duecento-m09
 ramo R08 claude/epic-cori-yoitk2-duecento-m08
 ramo R02 claude/epic-cori-yoitk2-duecento-m02
+ramo R04 claude/epic-cori-yoitk2-duecento-m04
+ramo R12 claude/epic-cori-yoitk2-duecento-m12
