@@ -2,13 +2,13 @@
 tipo: piano
 data: 2026-12-04 21:30
 fonte: la chat di Nicola del 2026-12-04 21:20, confrontata col codice del sito
-stato: primo pezzo scelto da Nicola (il contatore), pronto da unire il 2026-12-04 22:00
+stato: contatore pronto il 2026-12-04 22:00; fondamenta delle undici voci nella stessa richiesta il 2026-12-04 23:00
 ---
 
 # Le dodici voci europee dentro MyCity
 
 > **In due righe:** undici delle dodici voci con cui l'Unione europea misura un'attività digitale possono stare dentro MyCity, e cinque ci sono già.
-> Propongo di partire da un pezzo solo, che fa vedere al negoziante quante voci ha, e di aggiungere poi quelle mancanti una alla volta.
+> Alle 22:20 Nicola ha chiesto «le fondamenta di tutte e undici»: la base dati e il conto ci sono tutti, ma il negoziante vede accendersi una cosa alla volta.
 
 Di cosa parla questo piano: della frase di Nicola «possiamo inserire dentro MyCity tutte e 12». Serve a decidere cosa costruire e in che ordine.
 
@@ -20,7 +20,7 @@ La voce che resta fuori è la velocità della linea internet: è del negozio, e 
 
 Non vanno costruite dodici cose. Delle undici nostre, cinque ci sono già, due sono a metà e una è pronta ma spenta. Mancano davvero due pezzi piccoli e uno grande.
 
-Un esempio: un forno con due dipendenti si iscrive gratis e vende il pane dal marketplace. Ha l'analisi dei dati delle sue vendite: 1 voce su 12. Col Base da 100 euro al mese, se scrive sito e social nei suoi canali, arriva a 4 su 12: il livello base.
+Un esempio: un forno con due dipendenti si iscrive gratis e vende il pane dal marketplace. Ha l'analisi dei dati delle sue vendite e la lista dei clienti, che adesso si scarica: 2 voci su 12. Col Base da 100 euro al mese, se scrive sito e social nei suoi canali, arriva a 5 su 12: sopra il livello base. Se poi scrive i suoi numeri (incasso, linea, persone) ne può guadagnare altre tre, ma solo se sono veri.
 
 ## Cosa cambia per te
 
@@ -59,6 +59,23 @@ Il confronto è col codice del sito di oggi. «Gratis» vuol dire che basta star
 | 10. Servizi online a pagamento, livello avanzato | Conta quando dentro l'abbonamento ci sono gestione clienti e gestionale veri | arriva con la 7 e la 8 | niente di suo |
 | 11. Internet per più di metà di chi lavora | Oggi entra nel pannello solo il titolare | manca | invitare i collaboratori nel pannello: con uno o due dipendenti ne basta uno |
 | 12. Linea internet da almeno 30 megabit al secondo | Non è nostra | non dipende da noi | si misura e basta. Un accordo con un operatore telefonico sarebbe una fonte di entrata, ma è un contratto: firma tua |
+
+## Le fondamenta, voce per voce (4/12, sera)
+
+Nicola alle 22:20: «di tutte e undici (le basi)… le fondamenta in verità». Ho letto «fondamenta» così: per ogni voce, il posto dove scrivere i dati e la regola che la conta. Le pagine nuove per il negoziante arrivano una alla volta.
+
+| Voce | La fondamenta | Il negoziante la vede? |
+|---|---|---|
+| Sito | il sito fatto da noi, già online, conta anche se non l'ha scritto nei canali | sì, nel contatore |
+| Vendite online (due voci) | il conto vero: vendite dell'anno su MyCity contro l'incasso che scrive lui, contato per difetto | sì, dopo la migrazione: un modulo con tre numeri dentro il contatore |
+| Gestione dei clienti | la lista si scarica per Excel, e ogni cliente può avere una nota | la lista subito; le note dopo la migrazione |
+| Gestionale | la tabella delle vendite al banco, che domani porterà la cassa telematica | no: nessuna pagina ancora (fase 2) |
+| Scheda dalla foto | ogni scheda scritta da una foto viene contata | conta quando si usa; gli strumenti restano spenti finché non decidi tu |
+| Servizio pagato completo | la regola: abbonamento pagato più clienti più gestionale | sì, nel contatore |
+| Più di metà di chi lavora su internet | la tabella degli inviti nel pannello, con le regole di accesso; e la regola: da solo conta già | no: la pagina degli inviti non c'è ancora |
+| Linea | la velocità che scrive lui; conta da 30 megabit | sì, nel modulo dei numeri |
+
+Analisi, social e servizio pagato c'erano già. Non ho creato interruttori nuovi: un interruttore che non accende niente direbbe il falso. Collaboratori e gestionale avranno il loro quando ci sarà la pagina da aprire.
 
 ## Il paletto da tenere in mente
 
