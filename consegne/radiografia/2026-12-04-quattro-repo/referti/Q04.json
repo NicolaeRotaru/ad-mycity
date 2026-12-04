@@ -1,7 +1,7 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:28",
+  "aggiornato": "2026-12-04 14:31",
   "finita": false,
   "lotti": [
     {
@@ -26,7 +26,7 @@
     },
     {
       "id": "L05",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     },
     {
@@ -88,6 +88,17 @@
       "migrations/184_il_reclamo_chiuso_libera_il_bonifico.sql (codice, senza commenti)",
       "scripts/applica-migrazioni-mancanti.sh",
       "tests/sql/harness/apply.sh",
+      "scripts/applica-migrazioni-mancanti.sh",
+      "scripts/conta-migrazioni-mancanti.sh",
+      "next.config.js",
+      "package.json",
+      "playwright.config.ts",
+      "postcss.config.js",
+      "public/manifest.json",
+      "public/offline.html",
+      "scripts/SETUP_STORAGE.md",
+      "migrations/810_s02_controllo_03.sql",
+      "migrations/999zk_i_tre_business_gia_venduti_scendono_a_200.sql",
       "vercel.json",
       "tsconfig.json",
       "types/globals.d.ts",
@@ -239,6 +250,50 @@
       {
         "file": "tutte le 118 migrazioni del lotto",
         "righe": "lette coi programmi: estrazione di ogni CREATE FUNCTION (359 in tutto il deposito), confronto delle difese fra versioni e con la definizione viva del catalogo, grep di trigger/count(*)/cicli/COMMIT/DDL pesanti"
+      },
+      {
+        "file": "scripts/check-migration-drift.mjs",
+        "righe": "1-200, 250-613 (solo codice)"
+      },
+      {
+        "file": "scripts/backup-db.sh",
+        "righe": "in parte"
+      },
+      {
+        "file": "public/sw.js",
+        "righe": "1-338 (solo righe di codice)"
+      },
+      {
+        "file": "scripts/armonia-adozione.mjs",
+        "righe": "1-40"
+      },
+      {
+        "file": "scripts/controlla-regola-main.mjs",
+        "righe": "1-40"
+      },
+      {
+        "file": "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql",
+        "righe": "schema delle istruzioni 45-591"
+      },
+      {
+        "file": "migrations/365_iban_e_dati_fiscali_si_cambiano_solo_dal_server.sql",
+        "righe": "codice senza commenti"
+      },
+      {
+        "file": "migrations/422_la_regola_dell_amministratore_non_ferma_la_lettura_degli_eventi.sql",
+        "righe": "codice senza commenti"
+      },
+      {
+        "file": "migrations/999zj_i_tre_abbonamenti_di_sdg_costano_100_200_300.sql",
+        "righe": "codice senza commenti"
+      },
+      {
+        "file": "public/siti/caratteri/OFL-Inter.txt",
+        "righe": "1-3"
+      },
+      {
+        "file": "migrations/* (108 del lotto)",
+        "righe": "analisi a comando: nomi, funzioni ridefinite, policy, UUID fissi, istruzioni non transazionali, riapplicazione"
       },
       {
         "file": "seeds/001_piacenza_stores.sql",
@@ -435,6 +490,66 @@
         "esito": "35 regole con is_admin() per riga; 37 funzioni eseguibili da anon (tutte volute o funzioni di trigger); 6 nomi con due firme; schema 19.804 righe, ripristino 12,6 s"
       },
       {
+        "file": "scripts/applica-migrazioni-mancanti.sh",
+        "comando": "su database nuovo con sola impalcatura (mycity_q04_l05)",
+        "esito": "297 applicate su 297 in 41 s, 98 avvisi sul COMMIT (2 forti: 115, 117), uscita 0"
+      },
+      {
+        "file": "scripts/applica-migrazioni-mancanti.sh",
+        "comando": "secondo giro sullo stesso database",
+        "esito": "applicate 0 · gia' presenti 297, 14 s in locale (300 connessioni)"
+      },
+      {
+        "file": "scripts/applica-migrazioni-mancanti.sh",
+        "comando": "registrazione che cade dopo il COMMIT del file (trigger sul registro) + rilancio",
+        "esito": "tabella creata e non registrata; rilancio uscita 3 relation already exists"
+      },
+      {
+        "file": "scripts/applica-migrazioni-mancanti.sh",
+        "comando": "due lanci insieme con migrazione saldo+100",
+        "esito": "saldo 200, una riga di registro, due uscite 0"
+      },
+      {
+        "file": "scripts/applica-migrazioni-mancanti.sh (copia corretta, INSERT prima del file)",
+        "comando": "database nuovo, secondo giro, deriva, registrazione che cade, corsa doppia",
+        "esito": "297/297, 0 al secondo giro, deriva verde; tabella non creata; saldo 100"
+      },
+      {
+        "file": "scripts/conta-migrazioni-mancanti.sh",
+        "comando": "QUANTE=2 ULTIMA=999zo / 999zn / 999zza su clone senza 999zn e 999zo",
+        "esito": "uscita 0 / 1 (ultima sbagliata) / 1 (formato); registro intatto 295"
+      },
+      {
+        "file": "scripts/check-migration-drift.mjs",
+        "comando": "su mycity_q04_l05 (il resto nel referto privato)",
+        "esito": "(nel referto privato)"
+      },
+      {
+        "file": "scripts/backup-db.sh",
+        "comando": "SUPABASE_DB_URL locale, BACKUP_PASSPHRASE di prova, BACKUP_DIR temporanea",
+        "esito": "uscita 0, tre file .gpg; foto non configurate"
+      },
+      {
+        "file": "scripts/backup-db.sh (un ripristino di prova)",
+        "comando": "(nel referto privato)",
+        "esito": "(nel referto privato)"
+      },
+      {
+        "file": "migrations (98 con COMMIT proprio)",
+        "comando": "riapplicazione singola su clone pieno",
+        "esito": "93 ok, 5 falliscono (020, 114, 115, 709, 910)"
+      },
+      {
+        "file": "migrations (108 del lotto)",
+        "comando": "riapplicazione in ordine su clone pieno",
+        "esito": "107 ok, fallisce solo 910 (cannot change return type)"
+      },
+      {
+        "file": "next.config.js",
+        "comando": "hasRemoteMatch di next sulle remotePatterns",
+        "esito": "true per un progetto Supabase estraneo e per Pexels"
+      },
+      {
         "file": "app/api/orders/cod/route.ts:74-132 + app/api/preventivo/[codice]/accetta/route.ts:63-89 (schemi veri)",
         "comando": "esbuild entry.ts → node --expose-gc out.cjs <caso> (prova-L06zod-lkIr)",
         "esito": "1 MB → fino a 699.027 errori, 4.001 ms, 607 MB; preventivo 887 ms, 199 MB; normale 2 ms"
@@ -537,6 +652,34 @@
       {
         "cosa": "le 13 coppie di regole permissive una per una",
         "perche": "dopo il racchiudere di is_admin il loro costo è una chiamata: non misurate separatamente"
+      },
+      {
+        "cosa": "lettura riga per riga delle 108 migrazioni del lotto",
+        "perche": "analizzate a comando (catalogo, riapplicazione, ridefinizioni, policy); lette per intero solo 810 e 999zk"
+      },
+      {
+        "cosa": "scripts/controlla-regola-main.mjs e scripts/armonia-adozione.mjs oltre la testata",
+        "perche": "leggono GitHub o il codice e non toccano database ne' rilascio; fuori dalle domande del lotto"
+      },
+      {
+        "cosa": "la parte foto di backup-db.sh (rclone)",
+        "perche": "richiede chiavi e secchi veri: non eseguita"
+      },
+      {
+        "cosa": "il conto Vercel delle trasformazioni immagini e il piano attivo",
+        "perche": "strumenti Vercel vietati: il danno sul conto e' stimato, non misurato"
+      },
+      {
+        "cosa": "il registro vero della produzione e i suoi permessi",
+        "perche": "database vero vietato: le prove girano su mycity_q04_l05 e i suoi cloni"
+      },
+      {
+        "cosa": "tempo reale dello script del rilascio verso il Session pooler",
+        "perche": "servirebbe la rete e il database veri; misurato solo in locale (14 s su socket)"
+      },
+      {
+        "cosa": "public/siti/caratteri/OFL-*.txt oltre l'intestazione",
+        "perche": "testi di licenza dei caratteri, niente da eseguire"
       },
       {
         "cosa": "build di storybook",
@@ -800,6 +943,66 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-024",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q04-032",
+      "trovato_da": "L05",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (permessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "backup-ripristino",
+      "repo": "mycity",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": false,
+      "verificato_da": null
+    },
+    {
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "dimensione": "rilascio-migrazioni",
+      "titolo": "Lo script del rilascio registra la migrazione per ultima: un intoppo la lascia fatta ma non segnata, e due lanci insieme la applicano due volte",
+      "severita": "minore",
+      "file": "scripts/applica-migrazioni-mancanti.sh:356-362 · scripts/applica-migrazioni-mancanti.sh:305-315 · scripts/applica-migrazioni-mancanti.sh:344-354",
+      "descrizione": "Righe 359-362: psql --single-transaction -f FILE -c INSERT registro ... ON CONFLICT DO NOTHING. Il commento R02-004 (356-358) promette che se la registrazione cade torna indietro anche l'applicazione. Non vale per i 98 file su 297 che hanno un loro COMMIT (contati applicando tutto su un database nuovo: 96 avvisi leggeri + 2 forti): il loro COMMIT chiude la transazione dell'involucro e l'INSERT nel registro gira dopo, da solo. Secondo difetto, stessa causa: nessun lucchetto; il ricontrollo file per file (305-315) e' fuori dalla transazione, e ON CONFLICT DO NOTHING nasconde il doppione. Il rilascio automatico e il pulsante a mano condividono il gruppo rilascio-produzione su GitHub, quindi la corsa doppia oggi arriva solo da un lancio a mano o da un'altra strada.",
+      "impatto": "Esempio provato: migrazione con BEGIN; CREATE TABLE; COMMIT; NOTIFY e registrazione che cade (rete del pooler che si chiude in quel momento). La tabella resta creata, il registro non la conosce, e il rilascio seguente si ferma con «relation already exists» (uscita 3) finche' qualcuno non registra a mano. Con due lanci insieme di una migrazione che fa saldo = saldo + 100: saldo finale 200, una sola riga nel registro, tutti e due verdi.",
+      "fix": "Registrare PRIMA del file e senza ON CONFLICT: psql --single-transaction -c \"INSERT INTO supabase_migrations.schema_migrations ...\" -f \"$f\". Cosi' l'INSERT sta nella stessa transazione che il COMMIT del file conferma, e un secondo lancio si blocca sulla chiave e poi fallisce invece di riapplicare. Provato: 297 migrazioni su database nuovo verdi, secondo giro 0 applicate, controllo della deriva verde con impronta confrontata per tutte; registrazione che cade = tabella NON creata; due lanci insieme = saldo 100 e il secondo esce 1 con duplicate key.",
+      "causa_radice": "La garanzia R02-004 e' stata pensata per file senza COMMIT proprio; l'avviso sul COMMIT (R01-023) guarda solo il lavoro dopo il COMMIT, non la registrazione. La CI prova l'idempotenza solo su un database gia' costruito da un altro programma (0 file applicati), mai l'applicazione vera.",
+      "prova": "DB clone di mycity_q04_l05 + cartella con 999zp (BEGIN;CREATE TABLE public.l05_con_commit;COMMIT;NOTIFY) + trigger che fa fallire l'INSERT di 999zp nel registro; CARTELLA_MIGRAZIONI=<cartella> SUPABASE_DB_URL=postgresql://root@/mycity_q04_l05_mig2?host=/var/run/postgresql bash scripts/applica-migrazioni-mancanti.sh; poi to_regclass('public.l05_con_commit'); tolto il trigger, rilancio. Corsa doppia: 999zp = SELECT pg_sleep(3); UPDATE public.l05_conto SET saldo=saldo+100; due lanci a 0,5 s di distanza.",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Giro 1: uscita 1, tabella creata = t, righe registro 999zp = 0. Giro 2: uscita 3, «relation \"l05_con_commit\" already exists». Controllo senza COMMIT proprio: tabella creata = f. Corsa doppia: A uscita 0, B uscita 0, saldo finale 200 (atteso 100), righe registro 1. Con la correzione: tabella creata = f al giro 1, giro 2 applicate 1 e registrata; corsa doppia saldo 100.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-033",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "dimensione": "configurazione-immagini",
+      "titolo": "L'ottimizzatore di immagini del sito accetta le foto di qualunque progetto Supabase del mondo e qualunque foto di Pexels, a spese nostre",
+      "severita": "minore",
+      "file": "next.config.js:37-54",
+      "descrizione": "remotePatterns ammette hostname '*.supabase.co' (righe 38-50) invece del solo progetto MyCity, piu' images.pexels.com e api.iconify.design senza percorso. Il punto /_next/image resta acceso (nessun unoptimized, nessun loader globale): chiunque puo' chiedere al nostro sito di ridimensionare immagini sue, caricate nel suo progetto Supabase gratuito.",
+      "impatto": "Un estraneo crea un progetto Supabase gratuito, ci carica 10.000 foto diverse e chiama /_next/image?url=https://<suo-progetto>.supabase.co/storage/v1/object/public/...&w=640: ogni immagine nuova e' una trasformazione che Vercel conta sul nostro conto (o sulla quota del piano: finita quella, le immagini ottimizzate del sito smettono di uscire). Il segnale e' la voce Image Optimization del conto Vercel.",
+      "fix": "Ricavare l'host dal progetto (new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname) invece di '*.supabase.co'; per pexels e iconify limitare pathname ai percorsi davvero usati da lib/immagine-categoria.ts e lib/indirizzo-immagine-ammesso.ts, o toglierli se quelle foto passano dal caricatore proprio.",
+      "causa_radice": "Il jolly e' nato quando l'URL del progetto non era nella configurazione; l'elenco si allarga a ogni fonte nuova e non si restringe mai (placehold.co e' gia' segnalato a parte).",
+      "prova": "cd <copia> && node -e 'const cfg=require(\"./next.config.js\");const {hasRemoteMatch}=require(\"next/dist/shared/lib/match-remote-pattern\");for(const u of [\"https://progetto-di-un-estraneo.supabase.co/storage/v1/object/public/qualsiasi/foto.jpg\",\"https://images.pexels.com/photos/123/x.jpeg\"]) console.log(hasRemoteMatch([],cfg.images.remotePatterns,new URL(u)),u)'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "true per il progetto Supabase di un estraneo, true per una foto Pexels qualsiasi, true per api.iconify.design; images.unoptimized e images.loader = undefined (ottimizzatore acceso). Non provato il conto Vercel vero (vietato).",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-034",
       "verificato": false,
       "verificato_da": null,
       "perimetro_altrui": null,
@@ -1148,6 +1351,116 @@
       "prova_che_regge": "tsc -p tsconfig.soldi.json --noEmit verde in CI; npm run typecheck e npm test invariati.",
       "ordine": "dopo il tetto sulle liste; prima di aggiornare next",
       "id": "Q04-031"
+    },
+    {
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "configurazione",
+      "titolo": "Ai nomi delle migrazioni restano undici posti: dopo la 999zz il controllo dei nomi blocca ogni migrazione nuova, conviene scegliere adesso come proseguire",
+      "file": "tests/unit/migrations-integrity.test.ts:18-22 · scripts/check-migration-drift.mjs:50-51 · scripts/conta-migrazioni-mancanti.sh:38-44 · scripts/applica-migrazioni-mancanti.sh:228-230",
+      "righe_oggi": 12,
+      "righe_dopo_stima": 12,
+      "come": "Misurato: ultimo prefisso 999zo, prefissi validi che vengono dopo nell'ordine dei byte = 11 (999zp…999zz). Un 1000_ finirebbe fra 100_ e 101_, un timestamp 20261205_ prima di 999_. Proposta: dalla prossima, prefisso «a» + tre cifre (a001_, a002_…), che nell'ordine dei byte viene dopo ogni 999…; allargare insieme le tre regole dei nomi (test, controllo della deriva, conta) e aggiungere al test una riga che pretende che ogni file nuovo venga dopo l'ultimo.",
+      "guadagno": [
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/migrations-integrity.test.ts (nomi e ordine) + lo step CI «Il rilascio riapplicato due volte» + bash scripts/conta-migrazioni-mancanti.sh con ULTIMA=a001 su un database a cui manca solo quella",
+      "ordine": "prima della migrazione 999zz",
+      "id": "Q04-035"
+    },
+    {
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "prove",
+      "titolo": "La prova della CI costruisce il database con un programma diverso da quello del rilascio: basta usarne uno solo",
+      "file": "tests/sql/harness/apply.sh:48-75 · scripts/applica-migrazioni-mancanti.sh:300-364 · .github/workflows/ci.yml:279-326",
+      "righe_oggi": 75,
+      "righe_dopo_stima": 20,
+      "come": "La CI ricostruisce mycity_ci con apply.sh (psql -f senza --single-transaction, va avanti dopo un errore, registra senza impronta), poi lancia lo script del rilascio che trova tutto gia' registrato e applica 0 file: il percorso vero della produzione (--single-transaction + registro con md5) sulle 297 migrazioni non gira mai. Misurato qui: lanciato su un database nuovo con la sola impalcatura, lo script del rilascio applica 297 su 297 in 41 s, con 98 avvisi sul COMMIT. Far fare ad apply.sh solo impalcatura + chiamata allo script del rilascio (SALTA_MIGRAZIONI spostata li'), cosi' una migrazione che regge solo fuori transazione diventa rossa in CI e non al rilascio.",
+      "guadagno": [
+        "affidabilità",
+        "prove",
+        "peso"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Job «Controlli database» della CI intero (run.sh, database pieno, progetto nuovo, nato-prima-del-registro) + il secondo giro che deve dire «applicate 0»",
+      "ordine": "dopo la correzione della registrazione (voce sul registro scritto per ultimo)",
+      "id": "Q04-036"
+    },
+    {
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Per sapere cosa manca, lo script del rilascio apre trecento connessioni al database: ne basta una",
+      "file": "scripts/applica-migrazioni-mancanti.sh:226-244 · scripts/applica-migrazioni-mancanti.sh:305-315",
+      "righe_oggi": 30,
+      "righe_dopo_stima": 15,
+      "come": "Oggi 3 psql di servizio + 1 psql per ognuno dei 297 file, anche quando non manca niente: 14 s misurati in locale su socket, senza rete. Dalla CI verso il Session pooler ogni connessione paga rete, TLS e password: stima (non misurata) da 1 a 2 minuti per rilascio e 300 sessioni sul pooler. Leggere il registro una volta (SELECT version, name FROM supabase_migrations.schema_migrations) in due array associativi bash e decidere in memoria con la stessa regola R01-024; il ricontrollo dentro il ciclo diventa inutile con la registrazione fatta prima del file.",
+      "guadagno": [
+        "prestazioni",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/sql/harness/lo-script-non-si-schianta-sul-database-nato-prima-del-registro.sh + step CI dei due giri + le prove unitarie sull'omonimo (R01-024)",
+      "ordine": "insieme alla correzione della registrazione",
+      "id": "Q04-037"
+    },
+    {
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Le migrazioni nuove continuano a chiamare il controllo dell'amministratore riga per riga, anche quella di ieri sulle recensioni",
+      "file": "migrations/999zo_le_recensioni_si_nascondono.sql:30-38 · migrations/364_una_domanda_si_segnala_e_si_nasconde.sql:35-44 · migrations/999c_l_ordine_di_servizio_arriva_a_sdg.sql:94 · migrations/999zi_l_attivita_si_archivia_e_non_si_cancella.sql:89 · migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql:47 · migrations/422_la_regola_dell_amministratore_non_ferma_la_lettura_degli_eventi.sql:58-65",
+      "righe_oggi": 7,
+      "righe_dopo_stima": 7,
+      "come": "Delle 34 regole che chiamano is_admin() per riga, 7 nascono in questo lotto (qa_admin_legge, qa_admin_nasconde, ordini_sdg_legge_admin_o_sdg, attivita_archiviate_legge_admin, debiti_dei_negozi_lettura, recensioni_nascoste_solo_staff su reviews e store_reviews), mentre la 422 dello stesso periodo usa gia' (SELECT public.is_admin()). Nessuna regola multipla permissiva nuova nel lotto. Una migrazione che riscrive le 7 con (SELECT public.is_admin()) e una prova sul catalogo (pg_policies: nessun is_admin() fuori da una SELECT) che ferma la prossima.",
+      "guadagno": [
+        "prestazioni",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "bash tests/sql/harness/run.sh (le prove RLS di recensioni, domande, ordini SDG, debiti) + la nuova prova sul catalogo",
+      "ordine": null,
+      "id": "Q04-038"
+    },
+    {
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "configurazione",
+      "titolo": "Il listino degli abbonamenti dell'agenzia vive in quattro posti e sette migrazioni riscrivono gli stessi tre prodotti; le correzioni ai clienti veri passano da migrazione",
+      "file": "migrations/707_sdg_agenzia_nel_marketplace.sql:103 · migrations/710_gli_abbonamenti_di_sdg_dicono_i_servizi_a_tre.sql:22 · migrations/711_l_analisi_del_business_e_la_bozza_del_sito.sql:91 · migrations/863_gli_abbonamenti_di_sdg_dicono_il_rapporto_dell_imprenditore.sql:17 · migrations/999d_i_tre_abbonamenti_di_sdg_costano_300_600_900.sql:32 · migrations/999e_gli_abbonamenti_di_sdg_si_pagano_in_contanti.sql:26 · migrations/999zj_i_tre_abbonamenti_di_sdg_costano_100_200_300.sql:31 · migrations/999zk_i_tre_business_gia_venduti_scendono_a_200.sql:35-55 · lib/agenzia/preventivo.ts:105-136 · lib/agenzia/preventivo.ts:206-228",
+      "righe_oggi": 620,
+      "righe_dopo_stima": 120,
+      "come": "Il prezzo sta in: costante di lib/agenzia/preventivo.ts, site_settings.agenzia.abbonamenti, products.price dei tre prodotti SDG (UUID fissi riscritti da 7 migrazioni del lotto, 14 occorrenze dell'UUID), abbonamenti_servizi.canone_centesimi per cliente. Ogni cambio di prezzo deciso da Nicola = una migrazione + un rilascio, e la migrazione sovrascrive anche una modifica fatta a mano dal pannello. La 999zk porta in una migrazione permanente gli ID di tre abbonamenti e di un ordine di clienti veri: su ogni database ricostruito (CI, prove di ripristino) gira a vuoto per sempre. Proposta: una casa sola (site_settings) letta da codice e prodotti, cambio prezzo dal pannello admin; le correzioni di dati una tantum in una cartella di operazioni a mano col loro registro, fuori da migrations/.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità",
+        "peso"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "prove unitarie di lib/agenzia (preventivo, ordine-sdg, leggi-preventivo) + confronto dei prezzi letti dal link e dall'ordine sullo stesso database",
+      "ordine": null,
+      "id": "Q04-039"
+    },
+    {
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "documenti",
+      "titolo": "La guida ai secchi delle foto è vecchia: dice di crearne tre a mano e di mettere resi e contanti nel secchio pubblico, mentre le migrazioni ne creano sette",
+      "file": "scripts/SETUP_STORAGE.md:1-67 · migrations/500_le_foto_dei_resi_in_un_secchio_privato.sql:46",
+      "righe_oggi": 67,
+      "righe_dopo_stima": 0,
+      "come": "Nessun file la nomina (0 riferimenti). Dice «3 bucket» da creare dal SQL editor e che products contiene «foto reso buyer, foto consegna del rider, foto contanti COD»; oggi i secchi nascono dalle migrazioni 002, 035, 039, 041, 114, 500 (resi e prove dei contanti in secchi privati) e la guida suggerisce una regola scritta a mano su storage.objects. Archiviarla (non cancellarla) o ridurla a un rimando alle migrazioni e a docs/backup-restore.md.",
+      "guadagno": [
+        "leggibilità",
+        "sicurezza"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "grep dei riferimenti (0) + le prove RLS dei secchi in tests/sql",
+      "ordine": null,
+      "id": "Q04-040"
     }
   ],
   "scartati": [],
