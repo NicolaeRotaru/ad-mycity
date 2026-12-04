@@ -1,2 +1,19 @@
 2026-12-04 22:41 · R01-R12 · tutte WORKING, nessuna BLOCKED, 12 piani su 12 arrivati e approvati · guardia ⏳ · referto 0 · unione ⏳ · nessuna azione
 2026-12-04 22:46 · R10 · prova comune il-sito-pronto-nel-link-del-preventivo.test.tsx fissa la frase falsa di R10-002 · guardia ⏳ · referto 0 · unione ⏳ · R10-002 fuori dal ramo, serve_file_altrui con la diff, al giro di correzione
+2026-12-04 22:57 · R01 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 22:57 · R02 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 22:57 · R03 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 22:57 · R04 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 22:57 · R05 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 22:57 · R06 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 22:57 · R07 · in lavoro · guardia 🔴 · referto – · unione (sotto) · nessuna
+2026-12-04 22:57 · R08 · in lavoro · guardia 🔴 · referto ⏳ 16 voci · unione (sotto) · nessuna
+2026-12-04 22:57 · R09 · in lavoro · guardia ✅ · referto ⏳ 6 voci · unione (sotto) · nessuna
+2026-12-04 22:57 · R10 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 22:57 · R11 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 22:57 · R12 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 22:57 · onda 1 · prova-unione ⏳
+2026-12-04 22:58 · R07 · guardia 🔴 prova comune riparazione-r16-residenza-dal-profilo.test.tsx · referto ⏳ · unione ✅ · rimessa alla base, voce in serve_file_altrui
+2026-12-04 22:58 · R08 · guardia 🔴 prova comune piu-account-e-cambio-senza-uscire.test.tsx · referto ⏳ · unione ✅ · rimessa alla base, R08-016 in serve_file_altrui
+2026-12-04 22:58 · R09 · guardia ✅ · referto ⏳ · unione ✅ · nessuna
+2026-12-04 22:58 · R10 · R10-001 fa cadere la prova comune ogni-servizio-ha-la-sua-voce-nel-menu.test.tsx:172 · referto ⏳ · unione ⏳ · fuori dal ramo, serve_file_altrui (verify deve essere verde)
