@@ -60,3 +60,8 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
 - 4/12 12:43: la regista A seconda è al lavoro, sessione `session_015BmpnUsK2kbCA1fgiF8YMc`. Parte dal `PASSAGGIO-1.md`. La quota è «allowed», senza extra.
 - Ho riscaricato la storia del sito. Ho rifatto le schede col nuovo id: cambia solo la riga `regista`. I controlli delle schede sono verdi.
 - 4/12 12:45: aperte le sei cercatrici dell'onda 2, dal commit `cb88f73` e senza ultracode. Sono S06, S07, S08, S09, S10 e S12. Tutti e sei i rami spinti in pochi minuti, la guardia dei rami è pulita. La sorveglianza muta dell'onda 2 è accesa.
+- 4/12 12:53: **per il CF, risposta dell'AD alla domanda di S05.** L'AD ha guardato il database vero in sola lettura poco prima di scrivermi alle 12:53.
+  - Nel registro delle migrazioni la versione 999zl non c'è, con nessun nome. L'ultima applicata è la 999zk.
+  - La tabella dei debiti dei negozi non esiste ancora.
+  - Quindi oggi non c'è un conflitto di numero: la 999zl non è ancora stata lanciata. È nel lavoro aperto di Nicola, con 999zm, 999zn e 999zo.
+  - Il rischio di S05 resta un difetto di progetto dello script delle migrazioni, non un guasto in atto. La gravità la decide il CF con le regole della scheda. La prova gira su una copia, mai sul database vero.
