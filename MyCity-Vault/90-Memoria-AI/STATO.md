@@ -4,9 +4,9 @@ aggiornato: 2026-12-04 17:00
 fonte: AD digitale (giro, cervello/giro.md)
 ---
 
-> 🩻 **2026-12-04 16:55 — La radiografia larga del 4/12 è chiusa: 506 difetti su N8N, SDG, macchina e codice del sito, sette bloccanti.**
+> 🩻 **2026-12-04 16:55 — La radiografia larga del 4/12 è chiusa, con 506 difetti trovati.**
 >
-> Quattordici sessioni in tre onde hanno guardato quello che non era mai stato radiografato, più il ricontrollo della macchina. I bloccanti sono tre sul sito di SDG, due nella memoria della macchina e due falle riservate. I gravi sono 63. Il controllo finale è verde: tre prove a sorpresa su tre reggono. Costo 656 $ su 950, il 69%, più l'ultima regia. Niente è scritto nei registri: aspettano il sì di Nicola. Resoconto: `consegne/audit/2026-12-04-radiografia-quattro-repo.md`.
+> Ci hanno lavorato quattordici sessioni in tre onde. Hanno guardato N8N, SDG, la macchina e il codice del sito. Quasi tutto non era mai stato radiografato. I bloccanti sono tre sul sito di SDG, due nella memoria della macchina e due falle riservate. I gravi sono 63. Il controllo finale è verde: tre prove a sorpresa su tre reggono. Costo 656 $ su 950, il 69%, più l'ultima regia. Niente è scritto nei registri: aspettano il sì di Nicola. Resoconto: `consegne/audit/2026-12-04-radiografia-quattro-repo.md`.
 
 > ✅ **2026-12-03 23:37 — È nata la squadra che aiuta Nicola con i negozi.**
 >
