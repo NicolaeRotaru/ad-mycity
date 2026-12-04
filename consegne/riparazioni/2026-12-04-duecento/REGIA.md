@@ -7,14 +7,16 @@ campagna: i 177 difetti lavorabili del sito, chiesti come «200 difetti esatti»
 # Regia · i difetti del sito del 4/12
 
 ## In parole semplici
+Questo quaderno serve alla regia: dice da dove parte la riparazione dei difetti del sito e cosa resta da fare.
 Il 4/12 alle 21:40 Nicola ha scritto «ripara 200 difetti esatti», poi «nel minor tempo possibile e nel modo giusto».
-Sul sito sono aperte 375 voci, ma senza le sue risposte se ne possono lavorare 177. Nicola ha scelto di lavorare solo quelle.
+Sul sito sono aperte 375 voci su 3.745 del registro. Senza le sue risposte se ne lavorano 177, e Nicola ha scelto quelle.
 Alle ultime misure regge circa una voce lavorata su tre: con 177 voci i chiusi attesi sono circa 55-75, non 200.
-L'AD gliel'ha scritto, e gli propone di aggiungere altri gruppi se a metà campagna resta tetto.
+Per esempio: il riparatore R07 prende 16 difetti dei flussi d'acquisto, 15 gravi; se ne reggono 5 o 6, è nella media.
+L'AD l'ha scritto a Nicola, e gli propone di aggiungere altri gruppi se a metà campagna resta tetto.
 
 ## Cosa cambia per te
 Guidi la campagna dall'inizio: schede, riparatori, collaudi, unione, controllore, registro.
-Le unioni sul sito le firma Nicola. Le figlie nascono senza ultracode, con effort xhigh.
+Le unioni sul sito le firma Nicola. Le figlie nascono senza ultracode, con lo sforzo alto (`effort` xhigh).
 
 ## Cosa devi fare
 Segui «Il piano». Il via di Nicola copre tutte le onde dentro il tetto: alle fermate scrivi all'AD e vai avanti.
@@ -64,3 +66,4 @@ Ti fermi solo per la lista «Quando ti fermi e chiedi a Nicola» della skill, tr
 - 2026-12-04 22:30 Onda 1 aperta: R01-R12 insieme, xhigh senza ultracode, limite 25 $ ciascuna (tutte hanno almeno un grave). Id in `sessioni.json`. Quota: `allowed_warning`, niente uso extra.
 - 2026-12-04 22:32 Dall'AD: alle 22:25 su main del sito è entrata mycity#419, e main è passato a 2eb8ba7b. Le figlie erano già aperte: si tiene la base aa6954b, e la differenza si ricuce all'unione. #419 tocca file di R04 (`app/api/seller/apply/route.ts`) e di R12 (`app/sell/page.tsx`, `lib/database.types.ts`): avvisati di tenere piccole le loro modifiche. **Migrazioni: 999zp è presa da #419, la prima libera è 999zq**, ma prima di dare il nome si guarda main.
 - 2026-12-04 22:33 Piani approvati: R01, R03, R04, R05, R06, R09, R10, R11. Correzioni: cherry-pick e non merge (R01, R11); in R01 lo spegnimento del rilascio automatico va a Nicola, salvo un percorso già completo; in R04 L2 parte dopo L1 (lib/stripe/payout.ts). `cost_usd` si vede solo a turno chiuso: lo legge la regia.
+- 2026-12-04 22:35 Approvati anche R02, R07, R08, R12: tutti e 12 i piani sono approvati. Deroghe accettate: in R07 il grave sensibile va primo nel suo lotto; in R12 le voci 002 e 004 stanno insieme. A R12 detto di #419 sui suoi due file. La bozza ad-mycity#1216 l'ha aperta l'AD; main unito nel ramo e la sezione «In parole semplici» presa dal commit 99d16b9 dell'AD.
