@@ -41,13 +41,13 @@
     },
     {
       "id": "T02",
-      "esito": "in_corso",
-      "perche": null
+      "esito": "fatto",
+      "perche": "campione di 10 file letto a fondo; il resto coi programmi"
     },
     {
       "id": "T03",
-      "esito": "in_corso",
-      "perche": null
+      "esito": "fatto",
+      "perche": "campione di 10 file letto a fondo dall aiutante di T02; il resto coi programmi"
     },
     {
       "id": "T04",
@@ -129,7 +129,14 @@
       "tests/unit/chi-cancella-l-account-non-resta-cliente-su-stripe.test.ts",
       "tests/integration/security/esito-dei-permessi.ts",
       "vitest.integration.config.ts",
-      "vitest.config.ts"
+      "vitest.config.ts",
+      "tests/unit/i-bersagli-del-percorso-d-acquisto-si-toccano.test.ts",
+      "tests/unit/gli-avvisi-nascono-con-una-categoria-che-il-database-accetta.test.ts",
+      "tests/unit/da-ogni-larghezza-si-riesce-a-comprare.test.ts",
+      "tests/unit/l-app-sulla-home-si-apre-del-colore-della-pagina.test.ts",
+      "tests/unit/il-titolo-che-nessuno-ha-misurato-non-grida.test.ts",
+      "tests/unit/le-pagine-di-catalogo-non-dicono-vuoto-su-una-lettura-rotta.test.ts",
+      "lib/cn.ts"
     ],
     "file_letti_in_parte": [
       {
@@ -511,6 +518,118 @@
       {
         "file": "lib/ordini/prezzi.ts",
         "righe": "189-201"
+      },
+      {
+        "file": "tests/unit/la-cassa-non-lascia-la-persona-senza-spiegazione.test.ts",
+        "righe": "1-113"
+      },
+      {
+        "file": "tests/unit/il-titolo-sul-fondo-scuro-si-legge.test.ts",
+        "righe": "1-53, 100-198"
+      },
+      {
+        "file": "tests/unit/il-rimborso-parziale-dal-cruscotto-scende-dal-bonifico.test.ts",
+        "righe": "100-111, 209-224, 489-528 (+ indice dei casi)"
+      },
+      {
+        "file": "tests/unit/la-carta-rifiuta-l-indirizzo-fuori-zona-come-i-contanti.test.ts",
+        "righe": "1-65 (+ indice dei casi)"
+      },
+      {
+        "file": "tests/unit/il-giro-dei-bonifici-non-lascia-indietro-nessuno.test.ts",
+        "righe": "1-30, 497-630 (+ indice dei casi)"
+      },
+      {
+        "file": "tests/unit/collaudo-dopo-gia-arrivato-niente-doppione.test.ts",
+        "righe": "1-30 (+ indice)"
+      },
+      {
+        "file": "tests/unit/l-avviso-del-bonifico-non-scritto-non-lascia-un-rimborso-registrato.test.ts",
+        "righe": "1-25 (+ indice)"
+      },
+      {
+        "file": "tests/unit/le-migrazioni-a-mano-partono-solo-con-la-conferma.test.ts",
+        "righe": "indice dei casi"
+      },
+      {
+        "file": "tests/unit/il-titolare-entra-col-codice-dell-email.test.ts",
+        "righe": "440-470"
+      },
+      {
+        "file": "tests/unit/il-rilascio-non-riallinea-da-solo-un-database-rimasto-indietro.test.ts",
+        "righe": "140-160"
+      },
+      {
+        "file": "tests/unit/il-copilot-dice-cosa-non-e-entrato.test.ts",
+        "righe": "315-332"
+      },
+      {
+        "file": "tests/unit/i-nomi-si-leggono-anche-coi-profili-chiusi.test.ts",
+        "righe": "275-300"
+      },
+      {
+        "file": "tests/unit/l-email-della-carta-legge-gli-orari-del-negozio.test.ts",
+        "righe": "diff con la gemella"
+      },
+      {
+        "file": "tests/unit/la-veloce-non-confermata-pagata-in-parte-col-credito.test.ts",
+        "righe": "diff con la gemella (388-408)"
+      },
+      {
+        "file": "tests/unit/il-caricamento-da-file-legge-l-excel-italiano.test.tsx",
+        "righe": "diff con la gemella"
+      },
+      {
+        "file": "components/checkout/PaymentMethodSelector.tsx",
+        "righe": "45-62"
+      },
+      {
+        "file": "components/checkout/CouponInput.tsx",
+        "righe": "36-80"
+      },
+      {
+        "file": "components/ui/Button.tsx",
+        "righe": "33-37, 77-80"
+      },
+      {
+        "file": "lib/ordini/campanella.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "app/api/returns/[id]/avanza/route.ts",
+        "righe": "552-612"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "724-760"
+      },
+      {
+        "file": "lib/ordini/zona-di-consegna.ts",
+        "righe": "40-60"
+      },
+      {
+        "file": "lib/stripe/webhook/rimborsi-da-fuori.ts",
+        "righe": "150-180"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1338-1362"
+      },
+      {
+        "file": "lib/agenzia/visita-sdg.ts",
+        "righe": "134-171"
+      },
+      {
+        "file": "tests/unit/aiuti/finto-postgrest.ts",
+        "righe": "1-40"
+      },
+      {
+        "file": "tests/unit/aiuti/monta-componente.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "tests/unit/_setup.ts",
+        "righe": "1-40"
       }
     ],
     "file_eseguiti": [
@@ -845,6 +964,66 @@
         "esito": "29 file, 421 prove verdi"
       },
       {
+        "file": "20 file del campione T02+T03",
+        "comando": "npx vitest run <20 file> --reporter=json (copia)",
+        "esito": "387/387 verdi; più lento le-migrazioni-a-mano 13,1 s"
+      },
+      {
+        "file": "699 file dei lotti T02+T03",
+        "comando": "npx vitest run $(cat log/T02-files.txt) --reporter=json (copia)",
+        "esito": "6.043/6.045 verdi, 2 rosse per tempo scaduto sotto carico; 11 min 13 s; 25 file >5 s, i primi 15 = 41% del tempo"
+      },
+      {
+        "file": "le-chiavi-della-cache + il-rilascio-non-riallinea",
+        "comando": "npx vitest run <file> (da soli)",
+        "esito": "6/6 in 6,4 s; 17/17 in 83,5 s"
+      },
+      {
+        "file": "M1: PaymentMethodSelector chiave rotta",
+        "comando": "27 file che nominano le funzioni + prova nuova (copia prova-T02-ZnNO)",
+        "esito": "126/127 verdi, rossa solo la prova di comportamento nuova; la-cassa-non-lascia resta verde"
+      },
+      {
+        "file": "M2: categoria 'refund' in returns avanza",
+        "comando": "guardia + 29 file che eseguono la rotta",
+        "esito": "220/220 verdi"
+      },
+      {
+        "file": "M3: Math.round→Math.floor nella quota del rimborso (prova normale)",
+        "comando": "npx vitest run il-rimborso-parziale-dal-cruscotto-scende-dal-bonifico",
+        "esito": "11 rosse: la prova uccide la mutazione"
+      },
+      {
+        "file": "M4: fuori zona non ferma più la carta (prova normale)",
+        "comando": "npx vitest run la-carta-rifiuta-l-indirizzo-fuori-zona-come-i-contanti",
+        "esito": "36 rosse: la prova uccide la mutazione"
+      },
+      {
+        "file": "M5: lg:hidden sul riquadro d'acquisto",
+        "comando": "54 file che nominano app/product/[id]/page",
+        "esito": "493/493 verdi"
+      },
+      {
+        "file": "M6: pulsante Applica a 28 px",
+        "comando": "da-ogni-larghezza + i-bersagli",
+        "esito": "15/15 verdi"
+      },
+      {
+        "file": "96 file con orologio vero",
+        "comando": "TZ=Pacific/Kiritimati npx vitest run ...",
+        "esito": "888/888 verdi: nessuna dipendenza dal fuso"
+      },
+      {
+        "file": "699 file dei lotti, ordine mescolato",
+        "comando": "npx vitest run ... --sequence.shuffle --sequence.seed=4242",
+        "esito": "6.038/6.045; 6 rosse per ordine in 3 file (confermate da sole), 1 per tempo"
+      },
+      {
+        "file": "catalogo mycity_q04_capo",
+        "comando": "select pg_get_constraintdef(...) notifications_category_check",
+        "esito": "solo order, promo, group, newsletter, system"
+      },
+      {
         "file": "migrations/*.sql (297)",
         "comando": "bash tests/sql/harness/apply.sh mycity_q04_capo",
         "esito": "297 applicate, 0 fallite, 31,7 s"
@@ -1004,6 +1183,22 @@
       {
         "cosa": "le altre 150 prove SQL non del campione, oltre ai programmi",
         "perche": "coperte solo dalle misure a programma (tempi, controlli spariti, mutazione abbonamento)"
+      },
+      {
+        "cosa": "Lettura a fondo di il-rimborso-da-dividere (1.048 righe), dalla-chat-un-alimento (720), il-titolare-entra (825), il-rilascio-che-non-ha-provato, la-newsletter",
+        "perche": "solo indice e righe mirate; i file usano finti condivisi e asserzioni sui valori, nessun segnale debole dai programmi"
+      },
+      {
+        "cosa": "Bombe a orologio (date scritte che diventano passate)",
+        "perche": "niente faketime sulla macchina; oggi tutte verdi, solo il fuso è stato variato"
+      },
+      {
+        "cosa": "Mutazioni sulle altre 20 prove solo-testo del lotto",
+        "perche": "tempo: fatte 4 mutazioni su prove solo-testo (tutte sopravvissute) e 2 su prove normali (tutte uccise)"
+      },
+      {
+        "cosa": "Gli e2e Playwright",
+        "perche": "richiedono un backend Supabase: vietato dal mandato"
       }
     ]
   },
@@ -1487,6 +1682,121 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-055",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T03",
+      "repo": "mycity",
+      "dimensione": "prove-cassa",
+      "titolo": "La prova della cassa controlla i nomi delle funzioni, non che la scelta «paghi alla consegna» arrivi davvero alla cassa",
+      "severita": "grave",
+      "file": "tests/unit/la-cassa-non-lascia-la-persona-senza-spiegazione.test.ts:40-74 · components/checkout/PaymentMethodSelector.tsx:45-62 · app/checkout/page.tsx:770-775 · app/product/[id]/page.tsx:774-800",
+      "descrizione": "Il «Compra ora · paghi alla consegna» della scheda prodotto scrive l'intenzione con ricordaMetodoScelto('cod') (PaymentMethodSelector.tsx:45-51) e la cassa la rilegge con raccogliMetodoScelto() (54-62, chiamata in checkout/page.tsx:771). L'unica prova su questo passaggio legge i tre sorgenti e cerca parole: «ricordaMetodoScelto('cod')», «raccogliMetodoScelto()», i due «export function», «removeItem» (righe 40-74). Il commento della prova (righe 57-58) dice di sorvegliare proprio il caso «qualcuno cambia il nome della memoria da una parte sola», ma non confronta mai la chiave. Le altre 26 prove che nominano queste funzioni le sostituiscono tutte con un finto (es. riparazione-r28-cassa-orari.test.tsx:75 «raccogliMetodoScelto: () => null»): nessuna esegue la coppia vera. Il programma del capo non l'ha messa fra le «solo-testo» perché la stringa «import { ricordaMetodoScelto } from '@/…'» dentro un expect inganna il suo filtro.",
+      "impatto": "Mutazione fatta: in ricordaMetodoScelto la chiave diventa 'metodo-scelto-v2' (una riga). Il cliente che preme «Compra ora · paghi alla consegna» arriva alla cassa con la carta già scelta, il contrario di quello che il pulsante gli ha promesso: chi va di fretta paga con la carta senza volerlo, chi se ne accorge si insospettisce. Tutte le 27 prove che toccano queste funzioni restano verdi.",
+      "fix": "Sostituire i quattro it «di parole» del primo describe con una prova eseguita: monta('components/checkout/PaymentMethodSelector.tsx') con l'aiuto che esiste già, poi ricordaMetodoScelto('cod') → raccogliMetodoScelto() === 'cod' → seconda lettura === null (11 righe, scritta e provata: verde sull'originale, rossa con la chiave rotta). Meglio ancora: spostare le due funzioni in un modulo .ts (lib/checkout/metodo-scelto.ts) importabile senza compilare JSX.",
+      "causa_radice": "La prova è nata quando un componente .tsx non si poteva montare (lo dice il suo commento, righe 17-22); l'aiuto monta-componente è arrivato dopo e la prova non è stata riscritta.",
+      "prova": "D=$(mktemp -d /tmp/claude-0/s/463162377501/scratchpad/q04/prova-XXXX) && cp -r /tmp/claude-0/s/463162377501/scratchpad/q04/copia-EwZB/. $D && cd $D && sed -i \"s/setItem(MEMORIA_METODO_SCELTO, metodo)/setItem('metodo-scelto-v2', metodo)/\" components/checkout/PaymentMethodSelector.tsx && npx vitest run $(grep -rln 'ricordaMetodoScelto\\|raccogliMetodoScelto' tests/unit) tests/unit/zz-t02-memoria-del-metodo-eseguita.test.ts   (la prova di comportamento è in /tmp/claude-0/s/463162377501/scratchpad/q04/prova-T02-ZnNO/tests/unit/zz-t02-memoria-del-metodo-eseguita.test.ts)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Con la chiave rotta: 28 file, 127 prove, 126 verdi; l'unica rossa è la prova di comportamento nuova («expected null to be 'cod'»). la-cassa-non-lascia-la-persona-senza-spiegazione resta verde. Sul file originale la prova nuova e quella vecchia sono verdi (12 su 12).",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-060",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T02",
+      "repo": "mycity",
+      "dimensione": "prove-avvisi",
+      "titolo": "La guardia sulle categorie degli avvisi non guarda gli avvisi di resi, annulli e reclami: una categoria sbagliata lì resta verde ovunque",
+      "severita": "grave",
+      "file": "tests/unit/gli-avvisi-nascono-con-una-categoria-che-il-database-accetta.test.ts:67-82 · lib/ordini/campanella.ts:19-45 · app/api/returns/[id]/avanza/route.ts:557-573 · app/api/admin/disputes/[id]/resolve/route.ts:453 · app/api/orders/[id]/cancel/route.ts:103 · lib/ordini/reclamo-dei-contanti.ts:109 · migrations/115_privacy_radiografia.sql:211",
+      "descrizione": "La prova dichiara di chiudere «la classe, non il singolo caso», ma guarda solo i file che contengono la scritta from('notifications') e solo la forma category: '…' sulla stessa riga (righe 74-77). Gli avvisi di annullo, reso, reclamo e contrassegno passano da scriviCampanella (lib/ordini/campanella.ts), quindi i file che scelgono la categoria non contengono quella scritta: 15 categorie in 9 file restano fuori (resi avanza e create, annullo cliente e amministratore, reclami, scadenza ordini, reclamo dei contanti), più due file che usano una costante (abbonamenti.ts:36, avvisi-a-chi-aspetta.ts:132). Nessun finto database delle prove applica il vincolo del database sulla categoria.",
+      "impatto": "Mutazione fatta: nel reso rimborsato (returns/[id]/avanza/route.ts:560) 'order' diventa 'refund'. Il database vero rifiuta la riga (vincolo notifications_category_check, letto da mycity_q04_capo: solo order, promo, group, newsletter, system); scriviCampanella registra l'errore e non ha ripiego su quel ramo, quindi il cliente non riceve l'avviso «Reso rimborsato: X €». La guardia e le 29 prove che eseguono quella rotta restano verdi.",
+      "fix": "Una fonte sola: const CATEGORIE_AVVISI = ['order','promo','group','newsletter','system'] as const in lib/, tipo CategoriaAvviso usato in RigaCampanella.category e in notifyAdmins, così il compilatore ferma la categoria inventata; la guardia confronta quella costante con la migrazione (una riga). In più far rifiutare ai finti database (finto-database-dei-rimborsi, finto-database-dei-pagamenti) l'insert su notifications con categoria fuori elenco, come fa Postgres.",
+      "causa_radice": "La guardia è nata sul caso della segnalazione (scrittura diretta sulla tabella); la scrittura centralizzata in scriviCampanella è arrivata dopo e ha spostato la categoria in file che la guardia non apre.",
+      "prova": "cd $D (copia propria) && sed -i \"560s/category: 'order'/category: 'refund'/\" 'app/api/returns/[id]/avanza/route.ts' && npx vitest run tests/unit/gli-avvisi-nascono-con-una-categoria-che-il-database-accetta.test.ts $(grep -rlF 'returns/[id]/avanza/route' tests/unit) ; psql -d mycity_q04_capo -Atc \"select pg_get_constraintdef(oid) from pg_constraint where conname='notifications_category_check'\"",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Con 'refund': 30 file, 220 prove, 220 verdi (exit 0). Il vincolo nel database ricostruito: CHECK ((category = ANY (ARRAY['order','promo','group','newsletter','system']))): 'refund' viene rifiutato.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-061",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T02",
+      "repo": "mycity",
+      "dimensione": "prove-acquisto",
+      "titolo": "Si può nascondere il riquadro d'acquisto sul computer e tutte le 54 prove della scheda prodotto restano verdi",
+      "severita": "grave",
+      "file": "tests/unit/da-ogni-larghezza-si-riesce-a-comprare.test.ts:41-94 · app/product/[id]/page.tsx:1347 · components/StickyAddToCart.tsx:134 · tests/unit/i-bersagli-del-percorso-d-acquisto-si-toccano.test.ts:39-46 · components/checkout/CouponInput.tsx:73",
+      "descrizione": "La prova «da ogni larghezza si riesce a comprare» legge le classi del riquadro d'acquisto e controlla che ci siano lg:sticky, md:col-span-2 e lg:col-span-1: verifica che certe parole ci siano, mai che il riquadro sia visibile. I due pulsanti per comprare (righe 1433 e 1450) stanno solo dentro quel riquadro, e la barra in fondo sparisce da 1024 pixel (lg:hidden). Le 53 prove che montano la pagina girano in jsdom, che non applica i CSS: nessuna vede «nascosto». Stesso schema nella prova dei bersagli della cassa: guarda size=\"md\" del pulsante «Applica», non la classe che lo rimpicciolisce.",
+      "impatto": "Mutazione fatta: aggiunto lg:hidden al riquadro (una parola, riga 1347). Su ogni schermo da 1024 pixel in su non resta nessun pulsante per comprare: né il riquadro né la barra. 54 file, 493 prove verdi. Seconda mutazione: className=\"!min-h-[28px] !py-1\" sul pulsante «Applica» del codice sconto, che torna sotto i 44 pixel: la prova dei bersagli resta verde.",
+      "fix": "Una prova Playwright in tests/e2e/04-product-detail.spec.ts (i progetti Desktop Chrome e iPhone 14 ci sono già): a 1440, 900 e 360 pixel getByRole('button',{name:/Aggiungi al carrello|Compra ora/}) toBeVisible. Finché gli e2e restano spenti in CI per mancanza del Supabase di prova, almeno: la prova statica rifiuta qualunque (\\w+:)?hidden sul riquadro e un className sul pulsante «Applica».",
+      "causa_radice": "Nessuna prova del progetto misura la visibilità reale: jsdom ignora il CSS e gli e2e sono saltati in CI (ci.yml:398-420, servono i segreti del Supabase di prova). Le prove di layout ripiegano su nomi di classi.",
+      "prova": "cd $D && sed -i 's/md:col-span-2 lg:col-span-1 lg:sticky/md:col-span-2 lg:col-span-1 lg:hidden lg:sticky/' 'app/product/[id]/page.tsx' && npx vitest run $(grep -rlF 'product/[id]/page' tests/unit)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Con lg:hidden sul riquadro: 54 file, 493 prove, tutte verdi (exit 0). Con il pulsante «Applica» rimpicciolito: da-ogni-larghezza e i-bersagli 15 su 15 verdi.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-062",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T02",
+      "repo": "mycity",
+      "dimensione": "prove-fragili",
+      "titolo": "Due prove diventano rosse quando il computer è carico, perché sforano il tempo massimo, e da sole passano",
+      "severita": "minore",
+      "file": "tests/unit/il-rilascio-non-riallinea-da-solo-un-database-rimasto-indietro.test.ts:148-153 · tests/unit/le-chiavi-della-cache-si-usano-tutte.test.ts:62 · vitest.config.ts:27",
+      "descrizione": "Nella corsa dei due lotti insieme (699 file, 4 processori, carico 17) sono cadute 2 prove su 6.045, tutte e due per tempo scaduto. La prova sul tetto delle migrazioni lancia lo script vero con un psql finto chiamato «un paio di centinaia di volte» (lo dice il commento, righe 148-150): da sola impiega 7-21 secondi per caso e 84 secondi per il file, sotto carico un caso ha impiegato 33 secondi contro un tetto di 30. La prova delle chiavi della cache legge tutto il progetto: da sola 5,3 secondi, sotto carico 16,1 contro i 15 di vitest.config.ts.",
+      "impatto": "In CI, quando la macchina è carica, una richiesta di unione può diventare rossa senza nessun difetto: chi la guarda impara a rilanciare invece di leggere, e i rossi veri si perdono.",
+      "fix": "Togliere il lavoro, non alzare il tetto: la prova del tetto può simulare 25 migrazioni invece dell'elenco intero; la scansione delle chiavi legge solo lib/ e app/ una volta per file (beforeAll). Le 28 prove del lotto che lanciano processi (bash, git, psql: 31% del tempo del lotto) vanno in un progetto vitest separato con il suo tempo massimo.",
+      "causa_radice": "Il tempo massimo è calibrato su una macchina scarica; le prove che lanciano processi crescono con il numero di migrazioni (297) e di file.",
+      "prova": "cd /tmp/claude-0/s/463162377501/scratchpad/q04/copia-EwZB && npx vitest run $(cat /tmp/claude-0/s/463162377501/scratchpad/q04/log/T02-files.txt) --reporter=json   (poi da sole: npx vitest run tests/unit/le-chiavi-della-cache-si-usano-tutte.test.ts tests/unit/il-rilascio-non-riallinea-da-solo-un-database-rimasto-indietro.test.ts)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Lotto intero: 6.043 verdi, 2 rosse per tempo scaduto (33,3 s su 30; 16,1 s su 15), 11 min 13 s. Da sole: 6 su 6 verdi in 6,4 s; 17 su 17 verdi in 83,5 s.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-063",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "T02",
+      "repo": "mycity",
+      "dimensione": "prove-fragili",
+      "titolo": "Tre file di prove passano solo se i casi girano nell'ordine in cui sono scritti",
+      "severita": "minore",
+      "file": "tests/unit/i-documenti-dell-iscrizione-a-meta-scadono.test.ts:96-126 · tests/unit/il-copilot-dice-cosa-non-e-entrato.test.ts:320-346 · tests/unit/i-nomi-si-leggono-anche-coi-profili-chiusi.test.ts:276-299",
+      "descrizione": "Con l'ordine dei casi mescolato (vitest --sequence.shuffle, seme 4242) cadono 6 prove in 3 file, che nell'ordine scritto passano. I documenti dell'iscrizione: tre casi sono passi di una sola storia sullo stesso Postgres usa-e-getta (conta, cancella, rigira) e ognuno dipende dal precedente. Il Copilot: dopo il clic aspetta 12 giri fissi di attendi() (righe 324 e 330) invece di aspettare che compaia il pulsante; se il componente non è già caldo i giri non bastano («la prova non è arrivata alla rotta»). I nomi: il finto del client e il modulo montato restano in memoria fra un caso e l'altro, e se il caso anonimo gira prima Maria legge [null, null]. Nei due lotti 7 file usano attese a giri fissi.",
+      "impatto": "Oggi vitest esegue i casi nell'ordine del file, quindi in CI sono verdi; il giorno che si aggiunge un caso in mezzo, o si accende l'ordine casuale per scovare dipendenze, diventano rossi senza nessun difetto nel sito, e chi li guarda impara a rilanciare.",
+      "fix": "Documenti: un caso solo con i tre passi, oppure describe.sequential con un commento. Copilot: sostituire i 12 giri con un'attesa sullo stato (finché il pulsante «Applica tutte» non c'è, con un tetto di tempo). Nomi: azzerare __CLIENT_SUPABASE__, __DATI_QUERY__ e il modulo montato in un beforeEach. Poi aggiungere un giro notturno con --sequence.shuffle.",
+      "causa_radice": "Stato condiviso fra i casi dello stesso file e attese a numero di giri invece che su una condizione; nessuna corsa mescola mai l'ordine.",
+      "prova": "cd $D && for f in tests/unit/i-nomi-si-leggono-anche-coi-profili-chiusi.test.ts tests/unit/il-copilot-dice-cosa-non-e-entrato.test.ts tests/unit/i-documenti-dell-iscrizione-a-meta-scadono.test.ts; do npx vitest run $f; npx vitest run $f --sequence.shuffle --sequence.seed=4242; done",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Nell'ordine scritto: 9/9, 11/11, 5/5 verdi. Mescolati col seme 4242: 1, 2 e 3 rosse (expected [null,null] to deeply equal ['Beppe','Anna']; «la prova non e arrivata alla rotta»; expected '0' to be '2'). Corsa mescolata dei due lotti: 6.038 verdi su 6.045.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-064",
       "verificato": false,
       "verificato_da": null,
       "perimetro_altrui": null,
@@ -2009,10 +2319,10 @@
       "repo": "mycity",
       "lente": "prove",
       "titolo": "Le prove che cercano frasi nel sorgente si possono riscrivere montando la pagina, perché il limite che le giustificava non c'è più",
-      "file": "vitest.config.ts:13-17 · tests/unit/aiuti/monta-componente.ts · tests/unit/chi-arriva-dal-carrello-non-deve-dire-se-e-un-negoziante.test.ts:16-20",
+      "file": "vitest.config.ts:13-17 · tests/unit/aiuti/monta-componente.ts · tests/unit/chi-arriva-dal-carrello-non-deve-dire-se-e-un-negoziante.test.ts:16-20 · tests/unit/la-cassa-non-lascia-la-persona-senza-spiegazione.test.ts:17-22 · tests/unit/le-pagine-di-catalogo-non-dicono-vuoto-su-una-lettura-rotta.test.ts:13-18 · tests/unit/la-ricerca-rotta-non-dice-che-il-prodotto-non-esiste.test.ts · tests/unit/la-foto-della-recensione-non-parla-da-programmatore.test.ts · tests/unit/la-scheda-in-vetrina-non-scarica-la-copertina-a-tutta-pagina.test.ts · tests/unit/il-cruscotto-del-venditore-non-chiede-chi-sei-a-ogni-giro.test.ts",
       "righe_oggi": 10239,
       "righe_dopo_stima": 7000,
-      "come": "134 file (10.239 righe) leggono il sorgente senza eseguire codice; 13 file dicono ancora che 'un .tsx non si può importare' (jsx: preserve), ma vitest.config.ts:13-17 traduce il JSX e 532 file unitari montano già componenti. Partire dai file sul percorso d'acquisto (carrello, cassa, registrazione dal carrello: nel-carrello-il-pulsante-che-porta-i-soldi-si-vede-sempre, la-cassa-non-lascia-la-persona-senza-spiegazione, chi-arriva-dal-carrello…) e riscriverli con monta-componente.ts controllando cosa vede la persona; togliere il commento sul limite.",
+      "come": "134 file (10.239 righe) leggono il sorgente senza eseguire codice; 13 file dicono ancora che 'un .tsx non si può importare' (jsx: preserve), ma vitest.config.ts:13-17 traduce il JSX e 532 file unitari montano già componenti. Partire dai file sul percorso d'acquisto (carrello, cassa, registrazione dal carrello: nel-carrello-il-pulsante-che-porta-i-soldi-si-vede-sempre, la-cassa-non-lascia-la-persona-senza-spiegazione, chi-arriva-dal-carrello…) e riscriverli con monta-componente.ts controllando cosa vede la persona; togliere il commento sul limite. Dal lotto T03: sei prove dicono in testa che il componente non si può montare, ma l aiuto monta-componente c è e lo usano già cento file.",
       "guadagno": [
         "prove",
         "affidabilità"
@@ -2044,25 +2354,6 @@
     {
       "trovato_da": "T01",
       "repo": "mycity",
-      "lente": "duplicati",
-      "titolo": "Circa novecento prove unitarie si scrivono a mano il loro finto database invece di usare quelli già pronti nella cartella degli aiuti",
-      "file": "tests/unit/chi-cancella-l-account-non-resta-cliente-su-stripe.test.ts:48-100 · tests/unit/aiuti/finta-cancellazione-account.ts:1-40 · tests/unit/aiuti/finto-postgrest.ts",
-      "righe_oggi": 52,
-      "righe_dopo_stima": 8,
-      "come": "Conteggio a programma: 931 file unitari (fuori da aiuti/) definiscono un loro from(tabella) finto, 866 di questi parlano di supabase o rpc; solo 152 importano gli aiuti condivisi (finto-postgrest, database-*, finta-cancellazione-account…); 47 dei 931 sono nel lotto T01. Esempio: chi-cancella-l-account riscrive 52 righe di 'finto mondo' dicendo 'come quello condiviso, ma il profilo ha un cliente Stripe': basta un'opzione clienteStripe/clientiServizi in finta-cancellazione-account.ts. Procedere per famiglie (cancellazione, ordini, rimborsi) con gli aiuti esistenti, non con un aiuto nuovo.",
-      "guadagno": [
-        "leggibilità",
-        "peso",
-        "affidabilità"
-      ],
-      "rischio": "medio",
-      "prova_che_regge": "Le stesse prove verdi prima e dopo, e le mutazioni di controllo ancora rosse (per esempio l'errore Stripe ignorato in lib/account/cancellazione.ts:1130 deve far cadere 'se Stripe non risponde, l account NON si cancella').",
-      "ordine": null,
-      "id": "Q04-058"
-    },
-    {
-      "trovato_da": "T01",
-      "repo": "mycity",
       "lente": "prove",
       "titolo": "Otto script di collaudo del database non li lancia nessuno: o entrano nel giro della CI o si archiviano in una cartella a parte",
       "file": "tests/sql/harness/707-e-708-su-auth-completo.sh · tests/sql/harness/999-l-abbonamento-in-contanti.sh · tests/sql/harness/999b-il-giorno-della-visita-di-sdg.sh · tests/sql/harness/999c-l-ordine-di-servizio-arriva-a-sdg.sh · tests/sql/harness/la-158-non-lascia-la-porta-aperta.sh · tests/sql/harness/la-159-non-lascia-la-tabella-scoperta.sh · tests/sql/harness/la-160-regge-un-ordine-annullato.sh · tests/sql/harness/riparazione-r12-le-semine-girano.sh",
@@ -2077,6 +2368,80 @@
       "prova_che_regge": "bash tests/sql/harness/run.sh mycity_ci con i controlli spostati, poi la mutazione 'il negozio si scrive l'abbonamento' deve far cadere run.sh.",
       "ordine": "dopo la voce sull'abbonamento in contanti Comprende i due script già scritti come difetti a sé: quello delle semine (Q04-024) e quello dell abbonamento in contanti.",
       "id": "Q04-059"
+    },
+    {
+      "trovato_da": "T03",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Una prova della consegna veloce è la copia intera di un'altra con un caso in più: le sue 22 prove girano due volte",
+      "file": "tests/unit/la-veloce-non-confermata-pagata-in-parte-col-credito.test.ts:1-408 · tests/unit/la-veloce-non-confermata-in-10-minuti-passa-a-una-fascia.test.ts:1-387",
+      "righe_oggi": 795,
+      "righe_dopo_stima": 408,
+      "come": "Le prime 387 righe del secondo file sono identiche al primo (diff: zero righe tolte, 21 aggiunte in fondo, righe 388-408). Spostare il describe «collaudo A: l'euro della veloce pagato in parte col credito» in fondo al primo file e archiviare il secondo.",
+      "guadagno": [
+        "peso",
+        "prestazioni",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Il primo file con il caso aggiunto deve dare 23 prove verdi, le stesse 22+1 che oggi danno i due file insieme.",
+      "ordine": null,
+      "id": "Q04-065"
+    },
+    {
+      "trovato_da": "T02",
+      "repo": "mycity",
+      "lente": "prove",
+      "titolo": "Cinque coppie di prove quasi uguali si possono unire con un elenco di casi o con un aiuto condiviso",
+      "file": "tests/unit/l-email-della-carta-legge-gli-orari-del-negozio.test.ts · tests/unit/l-email-nuovo-ordine-dalla-carta-dice-la-scadenza-vera.test.ts · tests/unit/il-caricamento-da-file-legge-l-excel-italiano.test.tsx · tests/unit/il-caricamento-da-file-non-perde-righe-per-una-virgoletta-sola.test.tsx · tests/unit/minori-s06-caricamento-da-file.test.tsx · tests/unit/il-link-di-recupero-passato-dalla-conferma-porta-al-modulo.test.ts · tests/unit/la-password-si-cambia-solo-col-link-di-recupero.test.ts · tests/unit/il-prodotto-tolto-dal-catalogo-non-toglie-il-recesso.test.ts · tests/unit/sui-freschi-il-cambio-idea-non-diventa-un-reso.test.ts · tests/unit/collaudo-dopo-gia-arrivato-niente-doppione.test.ts · tests/unit/variante-503-dopo-chiave-abbandonata.test.ts",
+      "righe_oggi": 1725,
+      "righe_dopo_stima": 1010,
+      "come": "Righe identiche misurate con diff: email della carta 84 su 107/104 → un file con test.each su (istante, fascia, orari, frase attesa); caricamento da file 78 su 119/88 (+ il terzo minori-s06, 98) → un file con test.each su (byte del file, controlli); link di recupero 117 su 158/164; recesso sui prodotti tolti/freschi 155 su 202/164; contanti dopo «già arrivato»/503 216 su 296/225 → per queste tre il mondo finto e la funzione che lancia la rotta vanno in tests/unit/aiuti/, i casi restano nei loro file.",
+      "guadagno": [
+        "leggibilità",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Lo stesso numero di prove verdi prima e dopo per ciascun gruppo, contato con npx vitest run <file> --reporter=json; poi una mutazione per gruppo (es. togliere la fascia passata a newOrderSellerTemplate) deve far diventare rosso il file unito.",
+      "ordine": "dopo l'aiuto condiviso dei finti comuni",
+      "id": "Q04-066"
+    },
+    {
+      "trovato_da": "T02",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Gli stessi finti di registro, autenticazione, Stripe e posta sono riscritti a mano in centinaia di file di prova",
+      "file": "tests/unit/aiuti/ · tests/unit/_setup.ts:25 · tests/unit/il-rimborso-parziale-dal-cruscotto-scende-dal-bonifico.test.ts:48-51 · tests/unit/collaudo-dopo-gia-arrivato-niente-doppione.test.ts:44-73 · tests/unit/chi-cancella-l-account-non-resta-cliente-su-stripe.test.ts:48-100 · tests/unit/aiuti/finta-cancellazione-account.ts:1-40 · tests/unit/aiuti/finto-postgrest.ts",
+      "righe_oggi": 4310,
+      "righe_dopo_stima": 1300,
+      "come": "Contati nei 699 file dei due lotti: vi.mock del registro in 217 file (318 righe, 117 identiche parola per parola), dell'autenticazione in 138 (908 righe, almeno 6 varianti), di Stripe in 95 (666), della posta in 100 (207), del database in 221 (2.211 righe; 75 file si scrivono a mano una catena select/eq/maybeSingle anche se tests/unit/aiuti ne ha già 10). Creare tests/unit/aiuti/finti-comuni.ts con loggerFinto(), autenticazioneFinta({utente, ruolo}), stripeFinto(), postaFinta(), da usare come vi.mock('@/lib/logger', async () => (await import('./aiuti/finti-comuni')).loggerFinto()); il registro può andare direttamente in _setup.ts. Per il database: unire i 10 finti di aiuti (circa 2.500 righe: finto-postgrest, finto-database-dei-pagamenti, -dei-rimborsi, database-coi-permessi, …) in uno solo con le opzioni (permessi, colonne, tetto, errori), e portarci i 75 file. Dal lotto T01: circa 930 finti database scritti a mano contro 152 file che usano già gli aiuti condivisi di tests/unit/aiuti/.",
+      "guadagno": [
+        "leggibilità",
+        "peso",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "La suite intera con lo stesso numero di prove verdi (oggi 6.043 su 6.045 nei due lotti); a ogni file migrato, una mutazione già usata dalla sua prova deve restare rossa.",
+      "ordine": "prima dell'unione delle coppie quasi uguali",
+      "id": "Q04-067"
+    },
+    {
+      "trovato_da": "T02",
+      "repo": "mycity",
+      "lente": "prove",
+      "titolo": "La prova dei bonifici rifà a mano un pezzo di Postgres per leggere il trigger del reclamo: va provato sul Postgres locale che c'è già",
+      "file": "tests/unit/il-giro-dei-bonifici-non-lascia-indietro-nessuno.test.ts:531-629 · tests/sql/rls",
+      "righe_oggi": 100,
+      "righe_dopo_stima": 40,
+      "come": "Le righe 542-622 cercano con espressioni regolari l'ultima dispute_block_payout() fra le migrazioni e ne interpretano WHERE e SET con un piccolo analizzatore di SQL (AND, OR, IS NULL, =, <>). Un trigger che usa CASE, COALESCE o una funzione fa lanciare la prova invece di provarlo. In tests/sql/rls ci sono già 161 prove su Postgres vero e nessuna su questo trigger: scrivere lì «il reclamo aperto ferma il bonifico, quello chiuso a favore del negozio lo libera» (insert su disputes, select su orders) e lasciare nella prova TS solo il giro, con lo stato dell'ordine già scritto.",
+      "guadagno": [
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Le 7 prove del describe «184» restano verdi con lo stato iniziale scritto a mano; la prova SQL nuova diventa rossa se si rimette la versione della migrazione 063 che scriveva 'OPEN' sulla colonna della banca.",
+      "ordine": null,
+      "id": "Q04-068"
     }
   ],
   "scartati": [
@@ -2095,6 +2460,14 @@
     {
       "id": "Q04-013",
       "perche": "doppione di Q04-025 (stessa proposta da un altro lotto): la sua misura e i suoi file sono passati in Q04-025"
+    },
+    {
+      "id": "Q04-058",
+      "perche": "doppione di Q04-067 (stessa proposta da un altro lotto): la sua misura e i suoi file sono passati in Q04-067"
+    },
+    {
+      "id": "Q04-069",
+      "perche": "doppione di Q04-056 (stessa proposta da un altro lotto): la sua misura e i suoi file sono passati in Q04-056"
     }
   ],
   "regressioni": [],
