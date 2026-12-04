@@ -4,19 +4,23 @@
     "R01",
     "R09"
   ],
-  "aggiornato": "2026-12-05 00:20",
+  "aggiornato": "2026-12-05 00:30",
   "finita": false,
   "voci": [
     {
       "id": "R01-001",
       "chiave": "deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
-      "verdetto": "parziale",
-      "giudizio": "nessuno",
+      "verdetto": "non_regge",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "git -C ../wt-R01-001 checkout --detach 18fcf881ba040d2237bde056b2aaa0d67de0bcf9 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R01-001 --base 18fcf881ba040d2237bde056b2aaa0d67de0bcf9^ --file .github/workflows/ci.yml --prove tests/unit/riparazione-r01-migrazioni-nuove-sulla-richiesta.test.ts --json"
       },
-      "nota": "nata_rotta (revisore B) regge: ci.yml parte su push verso main e claude/** e su pull_request verso main; dove il lavoro nuovo è saltato, cancello-main lo conta «saltato, non blocca» (ci.yml:1261), provato vero con skipped/success → 0, failure/cancelled → 1. Script vero estratto con js-yaml, 16 casi limite (nomi con spazi, accenti, «%», «::»; vercel.json rotto o assente; before 000…0, vuoto, irraggiungibile, lontano; origin irraggiungibile): tutti uscita 0. Prova nuova e 21 file che leggono ci.yml o deploy-dopo-ci.yml: 206 su 206 verdi. Nessun secrets.*, niente psql, niente database: legge solo github.event_name, github.event.before e vars.RILASCIO_DOPO_CI. Note minori: un nome con «\"» o tab esce fra virgolette da git e la richiesta risulta senza migrazioni nuove (ci.yml:1119-1125); il controllo «tutti saltati» di Main diventa irraggiungibile su richiesta e main (oggi lo era già). chiude_tutta: in corso."
+      "nota": "Due revisori qa diversi, uno per lente. Chiesto dalla regia: il lavoro nuovo «migrazioni-nuove» (ci.yml:1084-1180) NON applica niente e NON chiede segreti: legge solo github.event_name, github.event.before e vars.RILASCIO_DOPO_CI (ci.yml:1098-1100), niente secrets.*, niente psql o supabase, permesso globale contents: read (ci.yml:24-25). nata_rotta REGGE: dove il lavoro è saltato (push su claude/**) cancello-main lo conta «saltato, non blocca» (ci.yml:1261), provato vero con skipped, success, failure, cancelled; script vero estratto con js-yaml su 16 casi limite (nomi con spazi, accenti, «%», «::»; vercel.json rotto o assente; before 000…0, vuoto, irraggiungibile, lontano) sempre uscita 0; prova nuova più 21 file che leggono ci.yml o deploy-dopo-ci.yml: 206 su 206 verdi. chiude_tutta NON REGGE: il flusso «Migrazioni a mano (produzione)» c'è con conferma, quante, ultima (migrazioni-a-mano.yml:33-44), gira solo da main (:60, :205), ULTIMA nel formato giusto anche con 999zo (conta-migrazioni-mancanti.sh:39), e il rilascio dopo la CI applica davvero prima di pubblicare (deploy-dopo-ci.yml:569-665 e :689). Ma un'affermazione è falsa: ci.yml:1116-1118 dice che applica-migrazioni-mancanti.sh riconosce dal numero una migrazione rinominata e la applica come nuova; lo script la salta per nome (scripts/applica-migrazioni-mancanti.sh:237-238, verificato da me e dal revisore sullo script vero: 001_profili rinominata 005_profili e ritoccata → «applicate 0 · gia' presenti 1»). Con i valori che l'avviso suggerisce (quante=1, ultima=005) il conto risponde «Ne mancano 0, ma ne aspettavi 1» ed esce 1: l'avviso chiede a Nicola un passo in produzione con numeri sbagliati, e un ritocco a una migrazione già applicata non arriverebbe mai in produzione (il conto lo ferma, il danno è confusione). Il caso della rinomina nella prova (test:178) guarda solo il testo della CI, non cosa fa lo script che applica. Nel caso normale (migrazione nuova con numero nuovo) l'avviso è giusto. Cura stretta: togliere --no-renames o escludere le rinomine dal conto e dirle a parte («una migrazione rinominata non si applica: rinominarla non serve»), e correggere il commento. Resta aperto comunque: Vercel pubblica da solo («main»: true) e la produzione non applica le migrazioni da sola.",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ]
     },
     {
       "id": "R01-006",
@@ -37,19 +41,27 @@
       "id": "R01-007",
       "chiave": "deploy-sre|nessuna pagina admin mostra la configurazione mancante (chiave di servizio, dati del titolare)",
       "verdetto": "non_regge",
-      "giudizio": "nessuno",
-      "nota": "in corso"
+      "giudizio": "pieno",
+      "nota": "«Già riparato prima» falso. File identici fra base aa6954b e testa (git diff vuoto). Prova vitest temporanea del revisore, poi cancellata: GET /api/admin/configurazione senza SUPABASE_SERVICE_ROLE_KEY risponde 503 «Auth non configurato» e non contiene chiaveDiServizio; con chiave e profilo admin 200. Righe: app/api/admin/configurazione/route.ts:18 usa withAdminAuth; lib/api/middleware.ts:610-612 chiama authenticate senza seMancaLaChiave, :280 rilancia, :317 risponde 503; app/admin/page.tsx:171 fa `if (!res.ok) return null`, quindi il riquadro «Chiave di servizio non configurata» (:247) non compare mai proprio quando la chiave manca. È lo stesso difetto che la radiografia del 2/12 (S08) aveva trovato di nuovo vero. La parte dei dati del titolare funziona.",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ]
     },
     {
       "id": "R01-008",
       "chiave": "deploy-sre|il pulsante delle migrazioni si ferma a metà se nel database c'è anche un solo ordine chiuso con la posizione del fattorino rimasta e senza fattorino",
       "verdetto": "parziale",
-      "giudizio": "nessuno",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 2,
         "comando": "nessuno: la voce non ha commit (il riparatore non ha cambiato codice, propone l'SQL per la 191 nel referto), quindi non c'è una correzione da togliere"
       },
-      "nota": "in corso"
+      "nota": "Nessun commit, come dichiarato: la voce resta aperta. Il difetto c'è, riprodotto dal revisore sul database locale mycity_k04_r01_008 con lo script vero: migrazioni fino alla 186 (170 file), un ordine DELIVERED con rider_id NULL e rider_lat 45.05, poi la 191 si ferma alla riga 48 con 42501 «la posizione la scrive solo il fattorino assegnato», lo script esce 3 e le 126 migrazioni dopo non entrano. L'SQL proposto nel referto è giusto: con lui la 191 passa (uscita 0, 127 applicate, 297 in tutto, posizione azzerata), anche senza --single-transaction; la spia torna '' nella stessa sessione, e il pulsante apre un psql per ogni file (applica-migrazioni-mancanti.sh:359). Con set_config(…, true) passerebbe solo in transazione unica e cadrebbe in autocommit (apply.sh, prova sul database pieno): false con l'azzeramento finale è la scelta giusta. Rischio per l'onda delle migrazioni: modificare la 191 fa diventare rosso check-migration-drift.mjs:329-332 («Una migrazione applicata non si cambia», DERIVA) dove la 191 è registrata con la sua impronta md5. La prova sul database pieno guarda solo l'ultima migrazione: confermato.",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ]
     },
     {
       "id": "R09-001",
