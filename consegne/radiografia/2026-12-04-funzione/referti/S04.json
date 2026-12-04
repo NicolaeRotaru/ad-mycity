@@ -1,8 +1,8 @@
 {
   "sessione": "S04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 12:33",
-  "finita": false,
+  "aggiornato": "2026-12-04 12:34",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -384,9 +384,9 @@
       "file": "(nel referto privato)",
       "severita": "minore",
       "dimensione": "sicurezza-auth",
-      "prova_tipo": "lettura-codice",
-      "prova_eseguita": false,
-      "verificato": false,
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     }
   ],
@@ -398,10 +398,36 @@
   "conto": {
     "agenti": 3,
     "permesso_regista": null,
-    "usd": null,
+    "usd": 12.86,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 31,
+      "input": 66,
+      "scritti_cache": 156584,
+      "letti_cache": 5486496,
+      "uscita": 30853,
+      "entrata_totale": 5643146,
+      "contatori": {
+        "con_letture_cache": 5673999,
+        "senza_letture_cache": 187503
+      }
+    },
+    "token_subagenti": {
+      "agenti": 3,
+      "agenti_misurati": 3,
+      "turni": 176,
+      "input": 352,
+      "scritti_cache": 491403,
+      "letti_cache": 25116581,
+      "uscita": 125915,
+      "entrata_totale": 25608336,
+      "contatori": {
+        "con_letture_cache": 25734251,
+        "senza_letture_cache": 617670
+      }
+    },
+    "nota": "Tre subagenti security: due cercatori (L01, L02) e un verificatore per la sola riservata; i tre minori pubblici entrano visti una volta. usd letto da get_session (usage.cost_usd) alle 2026-12-04 12:34, prima del push finale: qualche centesimo in più per la chiusura. Dipendenze del sito installate una volta (npm ci, 25 s) prima dei lotti."
   }
 }
