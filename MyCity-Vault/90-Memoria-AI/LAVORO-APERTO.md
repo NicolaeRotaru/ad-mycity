@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-04 13:20
+aggiornato: 2026-12-04 14:55
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Far entrare i negozi tramite altri, senza visite di Nicola: la strategia è pronta, aspetta cinque scelte (aperto 2026-12-04 14:55).** Nicola ha chiesto di concentrare tutto sull'inserire negozi, arrivandoci tramite chi i negozianti già ascoltano. La conclusione: un negozio entra da solo quando glielo dice uno di cui si fida, ha un motivo per farlo adesso e vede un collega già dentro. Il prezzo è già zero. Si parte dal centro storico a gennaio. C'è il bando del Comune da 400.000 € che chiude l'11 gennaio, e le associazioni stanno già chiamando i negozi. I primi portatori sono la torrefazione già iscritta, Vita in Centro e Confesercenti: con loro si comincia al telefono, perché un'email a chi non ci conosce è già pubblicità. A chi porta negozi una cifra una tantum, non una percentuale che dura: lo dice la verifica legale. **Tocca a Nicola:** cinque carte. La #297 è la domanda al Comune sul bando. La #298 sono i primi tre contatti. La #299 è il premio a chi porta. La #300 è il link per ogni portatore, con la pagina d'ingresso. La #301 è chi va agli incontri. Documento: `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`; messaggi in `KIT-PORTATORI.md`. Fatto nel registro: `strategia.negozi-tramite-altri`.
 
 **Gli esperti di marketing e di codice: due scelte per farli lavorare sempre (aperto 2026-12-04 13:20).** Nicola ha chiesto se sono attivi, se li usiamo e come usarli ogni volta che servono. Su 40, 9 hanno lavorato nell'ultima settimana, 18 si sono fermati e 13 non risultano mai. Il motivo è che il giro che li convocava a turno non gira da settembre. Le due scelte sono in coda: il turno settimanale nel cloud e la regola «quello che esce lo fa l'esperto del mestiere». Referto: `consegne/audit/2026-12-04-senior-marketing-codice.md`.
 

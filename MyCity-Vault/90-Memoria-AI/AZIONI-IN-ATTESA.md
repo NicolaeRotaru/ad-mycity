@@ -31,6 +31,103 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #301 — Decidi chi va ai cinque o sei incontri con chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @ad
+
+**In parole semplici.** Con la strategia dei portatori nessuno va più nei negozi. Restano cinque o sei incontri fra dicembre e gennaio, con chi i negozi li ha già: Vita in Centro, Confesercenti, la torrefazione già iscritta, poi Unione Commercianti, CNA e Libera Artigiani. Sono incontri da venti minuti, non visite di vendita.
+Esempio: il 15 dicembre, venti minuti con il presidente di Vita in Centro. Si ascolta cosa serve ai soci, si mostra la pagina di Pane Quotidiano dal telefono e si chiede una cosa sola: un messaggio ai soci col loro nome, la prima settimana di gennaio.
+
+**Cosa cambia per te.** Se vai tu, preparo per ogni incontro il foglio con le tre domande, le obiezioni e le risposte, e l'allenatore delle visite ti fa provare prima. Se mandi un agente, lo stesso foglio va a lui.
+
+**Cosa devi fare tu.** Dirmi «vado io» oppure il nome dell'agente.
+
+**Cosa non ho verificato.** Che i presidenti accettino l'incontro: le richieste partono solo con la carta #298.
+
+Cosa cambia: cinque o sei incontri da venti minuti fra il 14 dicembre e la fine di gennaio, al posto delle visite in negozio.
+Se va bene: per ogni sì preparo il foglio dell'incontro e, se vai tu, una prova con l'allenatore il giorno prima.
+
+Dettagli: il foglio base è la sezione 7 di `consegne/strategia/2026-12-04-negozi-tramite-altri/KIT-PORTATORI.md`; l'allenatore è il senior `allenatore-vendita`.
+
+---
+
+### 🟡 #300 — Fai costruire il link per ogni portatore e la pagina d'ingresso per i negozi · ⏳ accodata 2026-12-04 14:53 · @product-manager
+
+**In parole semplici.** Oggi un negozio può iscriversi da solo dalla pagina «Vendi», ma nessuno sa chi gliel'ha consigliato. E la pagina chiede l'account prima di spiegare. Servono due cose piccole.
+La prima è un link per ogni portatore. Per esempio, chi entra dal link di Vita in Centro si porta dietro quel nome.
+La seconda è una pagina di tre righe per il negoziante: entri gratis, la pagina la facciamo noi, paghi il 10% solo su quello che vendi tramite MyCity. Sotto c'è un modulo con nome, telefono e cosa vendi. Poi parte da sola l'analisi che oggi fanno gli agenti, e il titolare riceve la sua pagina da confermare.
+
+**Cosa cambia per te.** Ogni lunedì sai quanti negozi ha portato ogni portatore. Il premio va a chi l'ha meritato. E nessuno deve andare in negozio per iscrivere qualcuno.
+
+**Cosa devi fare tu.** Scrivere «ok 300». La squadra lo fa in un ramo del sito, con le prove, e ti apre la richiesta da unire.
+
+**Cosa non ho verificato.** Quanti passi servono oggi per iscriversi dal telefono dall'inizio alla fine: non l'ho provato.
+
+Cosa cambia: chi porta un negozio ha il suo link, e il negozio si iscrive in tre minuti senza visita.
+Se va bene: la squadra parte dalla pagina «Vendi» e dalle pagine degli agenti di oggi. Consegna una richiesta da unire, con la prova che il nome del portatore resta attaccato al negozio. Va unita prima del 7 gennaio, quando le associazioni scrivono ai soci.
+
+Dettagli: sezione 9 di `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`; codice di partenza `app/sell/page.tsx`, `app/agente/`, `preventivi_con_codice.agente_email`. Il `?ref=` dei clienti resta spento (`INVITI_E_PUNTI_ACCESI`).
+
+---
+
+### 🔴 #299 — Decidi cosa diamo a chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @growth-monetizzazione
+
+**In parole semplici.** Chi porta i negozi deve averci un guadagno, altrimenti non lo fa. La regola è una sola: paghiamo solo quando incassiamo, e una volta sola. La verifica legale ha cambiato la mia prima idea, una percentuale per un anno: un compenso che continua, a chi porta negozi con regolarità, per la legge somiglia a un contratto da agente di commercio, con contributi e indennità.
+- Un'azienda che segnala, come una torrefazione o il tecnico della cassa, riceve 100 € una volta sola per ogni attività che prende un abbonamento e paga il secondo mese. Serve un contratto di segnalazione occasionale di una pagina.
+- Un'associazione non riceve soldi, così resta neutrale. Ai suoi soci diamo il primo mese di servizi gratis invece che a metà, e a lei un resoconto ogni tre mesi.
+- Un negozio che porta un collega riceve un mese di Base gratis per ogni collega che entra e accende la vetrina.
+- Un commercialista non riceve soldi: il suo codice glielo vieta. Può consigliarci gratis, e lo sconto va ai suoi clienti.
+Esempio: la torrefazione porta un bar che prende il Base. Il bar paga 50 € il primo mese e 100 € il secondo. Dopo il secondo pagamento la torrefazione riceve 100 €. Nel primo anno quel bar porta a MyCity 1.150 €.
+
+**Cosa cambia per te.** I portatori hanno un motivo per parlare di MyCity. Il costo c'è solo quando un negozio paga davvero. Sui negozi entrati gratis non paghiamo nessuno.
+
+**Cosa devi fare tu.** Scrivere «ok 299», oppure cambiare la cifra. Tocca i prezzi, quindi decidi tu. E dirmi tre cose sugli agenti che hai già: li paghi una volta per negozio o con una percentuale che continua? Quanti negozi ha portato ciascuno? MyCity è una società o una ditta individuale? Servono per inquadrarli bene.
+
+**Cosa non ho verificato.** Il parere è di un agente, non di un avvocato, e i siti ufficiali di Garante e Normattiva da qui non si aprivano. Prima di firmare i contratti veri serve un avvocato.
+
+Cosa cambia: ogni portatore sa cosa riceve prima di cominciare. MyCity paga un'azienda solo dopo aver incassato due mesi dal negozio che ha portato.
+Se va bene: scrivo il registro dei fatti, le bozze del contratto di segnalazione e della convenzione con le associazioni per l'avvocato, e le righe dell'offerta nei messaggi della carta #298.
+
+Dettagli: sezioni 7 e 8 di `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`. Il parere è in `D-verifica-legale.md`, leve da 3a a 3d. Le norme sono gli art. 1742 e 1751 del codice civile, Enasarco, il codice dei commercialisti dal 1/4/2024 e la ritenuta dell'art. 25-bis del DPR 600/73. Oggi il primo mese è a metà prezzo per tutti (`sdg.abbonamenti`).
+
+---
+
+### 🔴 #298 — Fai i primi tre contatti: la torrefazione già iscritta, Vita in Centro e Confesercenti · ⏳ accodata 2026-12-04 14:53 · @relazioni-istituzionali
+
+**In parole semplici.** Sono i primi tre portatori, scelti perché sono i più veloci a dire sì. La torrefazione è già iscritta e porta il caffè a tanti bar. Vita in Centro ha oltre 200 soci, tutti nel centro. Confesercenti ha una presidente nuova che cerca progetti per i negozi di vicinato.
+Il primo contatto con le due associazioni è una telefonata all'ufficio, non un'email. La verifica legale lo dice chiaro: un'email a chi non ci conosce è già pubblicità, anche se va a un'associazione. L'email parte dopo, quando ci dicono «mandateci una mail».
+Esempio: chiami la segreteria di Vita in Centro, chiedi venti minuti col presidente e poi mandi l'email che ti chiedono, già pronta.
+
+**Cosa cambia per te.** Se dicono sì, la prima settimana di gennaio le associazioni scrivono ai loro soci col loro nome. È proprio quando le luci di Natale si spengono e il bando del Comune chiude.
+
+**Cosa devi fare tu.** Scrivere «ok 298». I numeri delle due associazioni sono quelli pubblici dei loro uffici. La torrefazione la chiami tu, o l'agente che l'ha portata: è già iscritta, quindi la conosciamo.
+
+**Cosa non ho verificato.** I numeri delle associazioni sui loro siti ufficiali, che da qui non si aprono, e il nome del referente della torrefazione. E se l'offerta fra parentesi quadre resta: dipende dalla carta #299.
+
+Cosa cambia: tre portatori sanno di MyCity entro l'11 dicembre, e possono parlarne ai loro soci e clienti a gennaio.
+Se va bene: per ogni risposta preparo l'incontro (carta #301) e lo segno nel quaderno di relazioni istituzionali.
+
+Dettagli: i testi sono nelle sezioni 2, 3 e 4 di `consegne/strategia/2026-12-04-negozi-tramite-altri/KIT-PORTATORI.md`. Le schede degli enti sono in `A-moltiplicatori-piacenza.md`. La regola sui contatti è la leva 2 di `D-verifica-legale.md`, cioè l'art. 130 del Codice privacy. Nomi e recapiti completi stanno nella pagina privata di Nicola, non nel repository pubblico.
+
+---
+
+### 🔴 #297 — Chiedi al Comune se il bando dei negozi del centro paga anche sito e social · ⏳ accodata 2026-12-04 14:53 · @relazioni-istituzionali
+
+**In parole semplici.** Il Comune ha aperto un bando da 400.000 € per negozi, botteghe e bar del centro. Rimborsa il 60% delle spese, da 3.000 a 20.000 € per attività, e chiude alle 18 di lunedì 11 gennaio 2027. Le associazioni stanno già telefonando ai negozi per farli aderire all'Hub urbano, che è la condizione per chiederlo.
+Non sappiamo se un sito, i social o la scheda Google pagati a MyCity rientrano fra le spese ammesse. Una sola fonte parla di «digitalizzazione».
+Esempio: se rientrano, un negozio che prende il Premium potrebbe metterlo fra le spese del suo progetto, accanto alla vetrina o agli arredi.
+
+**Cosa cambia per te.** Se la risposta è sì, abbiamo il motivo più forte per cui un negozio del centro entra adesso. Se è no, lo sappiamo e non lo diciamo a nessuno. In nessun caso si promette l'esito del bando.
+
+**Cosa devi fare tu.** Scrivere «ok 297». L'email è pronta: la mandi tu, o mi dici di mandarla dall'indirizzo di MyCity.
+
+**Cosa non ho verificato.** Il testo ufficiale del bando: il sito del Comune da questa sessione non risponde. Il recapito dell'ufficio va preso dalla pagina del bando prima di mandare.
+
+Cosa cambia: sappiamo se possiamo dire ai negozi del centro che il bando del Comune copre anche i servizi digitali.
+Se va bene: con il sì scrivo la frase giusta nei messaggi ai soci. Preparo anche il preventivo della parte digitale per chi fa domanda. Con il no tolgo il bando da tutti i testi.
+
+Dettagli: testo nella sezione 1 di `consegne/strategia/2026-12-04-negozi-tramite-altri/KIT-PORTATORI.md`. Fonti: comune.piacenza.it/it/news/bando-imprese, piacenzasera.it (ottobre 2026), unionecommerciantipc.it. Il recapito dell'ufficio è quello indicato nella pagina del bando. Domande su digital-desk.it/piacenza.
+
+---
+
 ### 🔴 #296 — Approva i 100 € di pubblicità per i negozianti · ⏳ accodata 2026-12-04 00:10, riscritta 2026-12-04 01:02 · @ads-performance
 
 **In parole semplici.** Hai deciso 100 € di pubblicità per «Piacenza resta accesa», tutti in sponsorizzazioni. La campagna parla solo ai titolari, quindi la pubblicità va solo a chi ha un'attività a Piacenza o entro 10 km.
@@ -107,6 +204,8 @@ Dettagli: le foto sono nei campi `foto_ai` dei calendari, le clip in `video_ai`.
 ---
 
 ### 🔴 #292 — Dimmi se la campagna per i negozianti parte il 7 dicembre · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:17 · @ad
+
+> **Nota dell'AD, 2026-12-04 14:53.** Nicola oggi ha chiesto di far entrare i negozi tramite altri, senza andare lui nei negozi. Quindi la riga «passare in negozio da chi dice sì» qui sotto non vale più. Chi scrive ENTRO riceve il link per iscriversi da solo, oppure lo richiama un agente. La campagna resta com'è. Strategia: `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`, carte #297-#301.
 
 **In parole semplici.** «Piacenza resta accesa» ora parla solo ai titolari, come hai deciso alle 00:10: deve convincere i negozi a entrare su MyCity. Parte lunedì 7 dicembre e va fino al 31 gennaio.
 La frase è: le luci di Natale si spengono il 6 gennaio, la tua vetrina può restare accesa. Ogni pezzo risponde a una paura del negoziante con un fatto: quanto costa, chi fa il lavoro, chi consegna, di chi sono i clienti. L'invito è sempre lo stesso: scrivere ENTRO in privato.
