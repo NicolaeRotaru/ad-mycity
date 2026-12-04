@@ -2,7 +2,7 @@
 tipo: piano
 data: 2026-12-04 21:30
 fonte: la chat di Nicola del 2026-12-04 21:20, confrontata col codice del sito
-stato: contatore unito il 2026-12-04 22:30; fondamenta e quattro pagine del pannello pronte da unire il 2026-12-05 00:30
+stato: contatore unito il 2026-12-04 22:30; fondamenta e quattro pagine del pannello pronte da unire il 2026-12-05 00:45
 ---
 
 # Le dodici voci europee dentro MyCity
@@ -30,7 +30,7 @@ Lo stesso numero serve quando un'attività chiede un contributo pubblico per dig
 
 ## Cosa devi fare
 
-Il primo pezzo l'hai scelto alle 21:45: il contatore. È pronto nella richiesta di unione del sito, con le prove verdi e il collaudo fatto. Tocca a te unirla. Poi si sceglie il pezzo successivo: la proposta è la lista dei clienti da scaricare.
+Il contatore è già nel sito. Le fondamenta e le quattro pagine sono pronte nella richiesta di unione del sito, con le prove verdi e quattro giri di collaudo. Tocca a te unirla, poi scrivere «ok migrazioni» per accendere la parte nuova.
 
 ## Cosa non ho verificato
 
@@ -120,6 +120,7 @@ La voce 12 non si costruisce: il contatore la chiede al negoziante con una prova
 
 ## Dettagli tecnici
 
+- Le fondamenta e le quattro pagine: https://github.com/NicolaeRotaru/mycity/pull/422 (ramo `claude/fondamenta-undici-voci-179642128417413`, ultimo commit `bbe30a9`). Migrazione `999zq`, provata su un Postgres vero coi permessi di Supabase: 38 prove, 8 mutazioni rosse. Collaudo indipendente in quattro giri sulle correzioni: 3 gravi e 12 minori al giro 2, 2 gravi e 4 minori al giro 3, 1 grave e 2 minori al giro 4. Tutti chiusi tranne due minori, scritti nel registro dei difetti del sito; 11 mutazioni rosse sulle correzioni gravi. Suite completa verde su `a63579b`: 2811 file su 2812.
 - Il contatore: https://github.com/NicolaeRotaru/mycity/pull/420 (ramo `claude/mycity-insert-12-elements-iftinu`). Collaudo con agente separato: bocciato al primo giro su tre punti (dati delle vendite regalati a chi non ha venduto, vendite ai privati senza la soglia dell'1%, invito a pagare a chi paga in ritardo), corretti nel secondo commit; 5 mutazioni su 5 diventano rosse.
 - Codice letto (repo `NicolaeRotaru/mycity`, main `aa6954b`): `app/seller/customers/page.tsx` e `clienti.ts` (nessuna esportazione CSV: `grep -iE "esport|csv"` vuoto), `app/seller/analytics/page.tsx` (tre sezioni: netto 7 giorni, prodotti più visti, ore di punta), `lib/funzioni-al-lancio.ts:75` `AI_NEGOZI_ACCESA = false`, `lib/ai/*` (strumenti scritti), scorte/magazzino in `app/seller/products/*` e `lib/riordino.ts`, nessuna tabella di collaboratori del negozio.
 - Fatti citati dal registro: `pricing.abbonamento` (Base 100, Business 200, Premium 300 euro dal 02/12/2026), `pricing.mycity_gratuita`, `prodotto.paletti` (regola 2: clienti esportabili), `strategia.concetto`.

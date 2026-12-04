@@ -114573,6 +114573,34 @@
       "trovato_da": "sonda del senior search-relevance (radiografia dei senior, sessione AD del 4/12)",
       "verificato": false,
       "fuori_dal_referto": true
+    },
+    {
+      "dimensione": "architettura",
+      "reparto": "Prodotto",
+      "titolo": "Il sito fatto da noi vale come sito solo perché è scritto nell’ordine: nessuno controlla che sia davvero online",
+      "severita": "minore",
+      "file": "components/seller/usa-dodici-voci.ts (sitoFattoDaNoi: lavoro.data.ordine.sito.indirizzo); lib/digitalizzazione/dodici-voci.ts (sitoNostro)",
+      "descrizione": "Prova (lettura del codice, primo collaudo QA delle 12 voci, 4/12 sera): la voce «Un sito tuo» conta il sito fatto da MyCity se l’indirizzo è scritto nell’ordine consegnato. Se il sito viene spento o il dominio scade, la voce resta «sì». Correzione proposta: un controllo periodico che il sito risponda, e la voce che lo legge. Non fatto nel lavoro delle 12 voci (ramo claude/fondamenta-undici-voci-179642128417413).",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-05 00:30",
+      "trovato_da": "collaudo indipendente delle 12 voci (sessione AD session_01R8112NhZCpJ5DMoVT9B2g5)",
+      "verificato": false,
+      "fuori_dal_referto": true
+    },
+    {
+      "dimensione": "frontend-ux",
+      "reparto": "Frontend",
+      "titolo": "Se le note sui clienti non si leggono, il file per Excel esce senza note e non lo dice",
+      "severita": "minore",
+      "file": "app/seller/customers/page.tsx:87-88 (note = {} se la lettura cade) e :162 (csvDeiClienti(filtered, note))",
+      "descrizione": "Prova (lettura del codice, primo collaudo QA delle 12 voci, 4/12 sera): con la lettura delle note caduta, il bottone scarica il file con la colonna delle note vuota, senza avviso. Il negoziante può credere di aver perso le note. Correzione proposta: con la lettura caduta, avviso accanto al bottone oppure bottone che aspetta. Non fatto nel lavoro delle 12 voci.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-05 00:30",
+      "trovato_da": "collaudo indipendente delle 12 voci (sessione AD session_01R8112NhZCpJ5DMoVT9B2g5)",
+      "verificato": false,
+      "fuori_dal_referto": true
     }
   ],
   "sync_scan": {
