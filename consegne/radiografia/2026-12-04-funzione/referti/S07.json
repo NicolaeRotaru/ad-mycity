@@ -1,20 +1,674 @@
 {
   "sessione": "S07",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 12:45",
-  "finita": false,
-  "lotti": [{ "id": "L01", "esito": "non_fatto", "perche": "in corso" }],
+  "aggiornato": "2026-12-04 13:03",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "app/api/seller/apply/route.ts",
+      "app/sell/page.tsx",
+      "components/StoreLocationPicker.tsx",
+      "app/api/ai/reviews-summary/route.ts",
+      "components/seller/ProductForm.tsx",
+      "lib/products/prontoPerLaVendita.ts",
+      "components/SellerApplicationForm.tsx",
+      "lib/category-attributes.ts",
+      "tests/unit/chi-si-iscrive-come-negozio-vede-il-modulo-non-l-attesa.test.tsx",
+      "app/api/seller/products/[id]/route.ts",
+      "migrations/999k_il_prodotto_tolto_dopo_una_segnalazione_lo_rimette_lo_staff.sql",
+      "lib/modalita-demo.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/ordini/zona-di-consegna.ts",
+        "righe": "1-102"
+      },
+      {
+        "file": "lib/admin/regole-approvazione.ts",
+        "righe": "1-200"
+      },
+      {
+        "file": "app/seller/layout.tsx",
+        "righe": "20-358"
+      },
+      {
+        "file": "app/seller/earnings/commissione.ts",
+        "righe": "80-135"
+      },
+      {
+        "file": "lib/funzioni-al-lancio.ts",
+        "righe": "1-141"
+      },
+      {
+        "file": "app/seller/profile/page.tsx",
+        "righe": "70-100"
+      },
+      {
+        "file": "app/api/seller/titolare/route.ts",
+        "righe": "115-154"
+      },
+      {
+        "file": "lib/agenzia/nuovo-cliente-n8n.ts",
+        "righe": "78-105"
+      },
+      {
+        "file": "lib/auth/decisione-portiere.ts",
+        "righe": "263-272"
+      },
+      {
+        "file": "lib/agenzia/tipi-attivita.ts",
+        "righe": "23-41"
+      },
+      {
+        "file": "migrations/021_seller_kyc_and_approval.sql",
+        "righe": "50-101"
+      },
+      {
+        "file": "tests/unit/la-richiesta-di-vendere-la-scrive-il-server.test.ts",
+        "righe": "1-120"
+      },
+      {
+        "file": "lib/products/schema.ts",
+        "righe": "100-315"
+      },
+      {
+        "file": "app/seller/products/new/page.tsx",
+        "righe": "40-458"
+      },
+      {
+        "file": "app/seller/products/[id]/edit/page.tsx",
+        "righe": "120-450"
+      },
+      {
+        "file": "lib/products/salvataggio-tracciato.ts",
+        "righe": "360-605"
+      },
+      {
+        "file": "app/seller/products/page.tsx",
+        "righe": "520-640"
+      },
+      {
+        "file": "app/seller/products/import/csv.ts",
+        "righe": "99-105"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "tests/sql/harness/apply.sh mycity_s07_l01a (e _l01b, _v01)",
+        "esito": "297 migrazioni applicate, 0 fallite, tre volte"
+      },
+      {
+        "file": "app/sell/page.tsx",
+        "comando": "[prova telefono-modifica.test.tsx] vitest run --config <scratchpad>/s07/L01a/vitest.config.mts telefono-modifica",
+        "esito": "rosso: telefono del negozio riscritto; 0 pulsanti per tornare indietro"
+      },
+      {
+        "file": "app/api/seller/apply/route.ts",
+        "comando": "[prova flusso-telefono.sql] psql -X -d mycity_s07_l01a -f flusso-telefono.sql",
+        "esito": "rosso: store_phone torna al numero vecchio (transazione con ROLLBACK)"
+      },
+      {
+        "file": "app/sell/page.tsx",
+        "comando": "[prova attesa-e-errore.test.tsx] vitest run … attesa-e-errore",
+        "esito": "2 rossi (48 ore sopra «ci manca» senza collegamenti per preparare la vetrina; modulo vuoto a profilo illeggibile)"
+      },
+      {
+        "file": "app/api/seller/apply/route.ts",
+        "comando": "[prova avviso-nuovo-negozio.test.ts] vitest run … avviso-nuovo",
+        "esito": "rosso: «approva da Utenti» senza dati di chi firma; città null al flusso n8n"
+      },
+      {
+        "file": "components/StoreLocationPicker.tsx",
+        "comando": "[prova picker-fuori-area.test.tsx] vitest run … picker-fuori-area",
+        "esito": "rosso: confermata:true fuori area senza avviso; segnaposto «Milano»"
+      },
+      {
+        "file": "lib/ordini/zona-di-consegna.ts",
+        "comando": "[prova fuori-area-provincia.test.ts] vitest run … fuori-area-provincia",
+        "esito": "rosso: Fiorenzuola, Castel San Giovanni e Bobbio fuori area con la frase «cerca di nuovo»"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "comando": "[prova p2-abbigliamento.sql] psql -X -q -d mycity_s07_l01b -f p2-abbigliamento.sql",
+        "esito": "exit 3, rosso: un capo d'abbigliamento va in vendita e anon lo vede"
+      },
+      {
+        "file": "lib/products/schema.ts",
+        "comando": "[prova p3-prezzo-sotto-il-centesimo.test.ts] vitest run … p3 ; psql … p3-prezzo-db.sql",
+        "esito": "3 rossi; anon legge il prodotto a 0.00 available"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "comando": "[prova p4-sottocategoria-in-modifica.test.tsx] vitest run … p4",
+        "esito": "1 rosso"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "comando": "[prova p5-scorta-vuota.test.tsx] vitest run … p5",
+        "esito": "1 rosso"
+      },
+      {
+        "file": "app/seller/products/new/page.tsx",
+        "comando": "[prova p1-copia-del-tolto.sql] psql -X -q -d mycity_s07_l01b (e _v01) -f p1-copia-del-tolto.sql",
+        "esito": "exit 3 due volte: l'originale resta bloccato, la copia entra available e anon la vede"
+      },
+      {
+        "file": "lib/products/prontoPerLaVendita.ts",
+        "comando": "[prova tests (5 file vitest esistenti su allergeni e prodotto pronto per la vendita)] vitest run dei 5 file",
+        "esito": "66 verdi: la riparazione degli allergeni (#418) regge anche nel modulo"
+      },
+      {
+        "file": "tests/sql/rls/collaudo-onda2-r01-010-il-rifornimento-non-rimette-in-vendita.test.sql",
+        "comando": "[prova sql (12, 46, 47 e collaudo r01-010)] tests/sql/harness/run.sh mycity_s07_l01b …",
+        "esito": "tutti exit 0"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "lib/geocodifica.ts e app/api/geocode",
+        "perche": "fuori dal lotto: guardato solo come il selettore usa la risposta"
+      },
+      {
+        "cosa": "components/seller/DatiDelTitolare, DatiPerIBonifici e corpo completo di app/api/seller/titolare",
+        "perche": "componenti chiamati da /sell ma fuori dai file del lotto"
+      },
+      {
+        "cosa": "withAuthRateLimit e withSellerAuth (lib/api/middleware)",
+        "perche": "nessuna prova su sessioni bloccate o archiviate: comportamento preso come dichiarato"
+      },
+      {
+        "cosa": "riassunto IA delle recensioni: tetti di spesa, modelli, prompt injection, chiavi",
+        "perche": "per mandato sono di S12 e S04"
+      },
+      {
+        "cosa": "ProductImagesField, AttributesFields, i componenti IA del modulo e la chat Assistenza",
+        "perche": "fuori lotto; l'IA per i negozi è spenta al lancio e già coperta nel registro"
+      },
+      {
+        "cosa": "il modulo prodotto dell'amministratore",
+        "perche": "fuori lotto"
+      },
+      {
+        "cosa": "l'albero delle categorie al lancio: «parafarmacia», «cura della persona» e «regali» non esistono come categorie nei semi",
+        "perche": "è un problema dei dati e delle migrazioni, non dei file del lotto; non approfondito"
+      },
+      {
+        "cosa": "messaggi fra cliente e negozio, tutto il fattorino (candidatura, età, disponibilità, storico, più consegne), ordini lato negozio, aiuto, risposta alle recensioni",
+        "perche": "la scheda assegna a S07 un solo lotto di 6 file (iscrizione del negozio, mappa, modulo prodotto, prodotto pronto per la vendita, riassunto recensioni): le altre domande guida non hanno file nel lotto"
+      },
+      {
+        "cosa": "dati di produzione (categorie attive, profili con coordinate vecchie fuori area, telefoni divergenti)",
+        "perche": "il database vero è vietato: non so quanti negozi siano già in questi casi"
+      },
+      {
+        "cosa": "comportamento di Leaflet sul telefono (scorrimento, tocco accidentale)",
+        "perche": "serve una persona: vedi prove per la palestra"
+      }
+    ]
   },
-  "difetti": [],
+  "difetti": [
+    {
+      "id": "S07-001",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "«Modifica la richiesta» rimette sul negozio il telefono vecchio: quello cambiato in «Dati del negozio» viene sovrascritto senza avviso",
+      "severita": "minore",
+      "file": "app/sell/page.tsx:199 · app/api/seller/apply/route.ts:245-246 · app/seller/profile/page.tsx:82-83 · lib/auth/decisione-portiere.ts:263",
+      "descrizione": "/sell precompila il Telefono con profile.phone (riga 199). La rotta scrive lo stesso numero in phone e in store_phone (righe 245-246). Il negozio in attesa può aprire /seller/profile, che è tra i PERCORSI_IN_REVISIONE, e cambiare solo store_phone (riga 83). Se poi usa «Modifica la richiesta», che la pagina d'attesa gli indica proprio per correggere la partita IVA, il modulo riparte dal numero vecchio e la rotta lo riscrive in store_phone. store_phone è il numero pubblico: lo usano la vetrina (app/store/[id]/page.tsx:99), gli ordini e il fattorino. Al primo invio, poi, un cliente che diventa negozio si vede sovrascrivere il telefono personale col numero del negozio.",
+      "impatto": "Il 4/12 la Salumeria del Borgo, in attesa, mette in «Dati del negozio» il fisso 0523 999999 al posto del cellulare del titolare. Il 5/12 corregge la partita IVA con «Modifica la richiesta». La vetrina torna a mostrare il cellulare personale, e da lì passano i clienti di «Contatta il negozio» (WhatsApp o telefono).",
+      "fix": "Precompilare contactPhone con profile.store_phone ?? profile.phone. Nella rotta, quando la richiesta è già in attesa, non riscrivere phone e store_phone se il numero non è cambiato rispetto a store_phone. In alternativa, scrivere phone solo se era vuoto.",
+      "causa_radice": "Il modulo corto tratta il telefono personale e quello del negozio come un dato solo, mentre il profilo li tiene separati.",
+      "prova": "cd marketplace && ./node_modules/.bin/vitest run --config <scratchpad>/s07/L01a/vitest.config.mts telefono-modifica ; psql -X -d mycity_s07_l01a -f <scratchpad>/s07/L01a/flusso-telefono.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "vitest rosso: «contactPhone nel modulo = 3330000001 | store_phone salvato = 0523999999». SQL sul Postgres locale: dopo «Dati del negozio» phone=3330000001 e store_phone=0523999999; dopo la Modifica store_phone=3330000001. La guardia del database lascia passare tutti e quattro i passi.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-002",
+      "trovato_da": "L01",
+      "dimensione": "frontend-ux",
+      "titolo": "Dopo l'invio, /sell dice al negozio di «continuare a comprare» e non che può già preparare vetrina e prodotti (modalità demo)",
+      "severita": "minore",
+      "file": "app/sell/page.tsx:282-285 · app/sell/page.tsx:296-305 · components/SellerApplicationForm.tsx:346-349",
+      "descrizione": "Angolo X-regole-business. La pagina d'attesa di /sell dice «Nel frattempo puoi continuare a comprare normalmente». I pulsanti sono solo Continua a comprare, Modifica e Contatta il supporto: nessun collegamento a /seller/products, /seller/profile o all'abbonamento. Il piè del modulo dice «Logo, foto, IBAN e dati per la fattura li aggiungi dal tuo pannello, a negozio approvato». Il registro dei fatti (negozi.modalita-demo) dice invece che il negozio prepara vetrina e prodotti subito, anche prima dell'approvazione; il layout /seller lo permette già (righe 274-301).",
+      "impatto": "Il 4/12 un bar di via Roma manda la richiesta e legge di aspettare 48 ore e intanto fare la spesa. Non carica nessun prodotto. Quando Nicola lo approva, la vetrina è vuota e il primo incasso slitta di giorni.",
+      "fix": "Nella pagina d'attesa di /sell mettere i pulsanti «Prepara i tuoi prodotti», «Dati del negozio» e «Scegli l'abbonamento», come nel layout. Togliere «a negozio approvato» dal piè del modulo.",
+      "causa_radice": "La modalità demo (24-27/11) è entrata nel layout /seller ma non nelle pagine di /sell scritte prima.",
+      "prova": "cd marketplace && ./node_modules/.bin/vitest run --config <scratchpad>/s07/L01a/vitest.config.mts attesa-e-errore",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: {\"promette48ore\":true,\"diceCheManca\":true,\"linkAPreparareProdotti\":false,\"diceContinuaAComprare\":true}",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-003",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "/sell promette «ti contatteremo entro 48 ore lavorative» proprio sopra «per approvare ci manca…», che dopo il modulo corto vale sempre",
+      "severita": "minore",
+      "file": "app/sell/page.tsx:39 · app/sell/page.tsx:101 · app/sell/page.tsx:282-295",
+      "descrizione": "Il modulo corto non chiede i dati di chi firma. Quindi ogni negozio appena iscritto vede «Richiesta inviata! Ti contatteremo entro 48 ore lavorative» (riga 101), poi «Ti contatteremo entro 48 ore lavorative» seguito da «Per approvare il tuo negozio ci manca i dati di chi firma…» (righe 282-295). Il 2/12 il layout /seller è stato corretto proprio su questo punto («La verifica parte appena hai scritto quello che manca»), e la rotta del titolare dice «La promessa delle 48 ore conta da lì» (app/api/seller/titolare/route.ts:121). /sell no.",
+      "impatto": "Il titolare manda la richiesta venerdì 4/12 alle 18, non compila chi firma e lunedì 7/12 scrive arrabbiato che nessuno l'ha richiamato. Nicola, intanto, non poteva approvarlo.",
+      "fix": "Usare la stessa frase del layout: se manca qualcosa, «La verifica parte appena hai scritto quello che manca: da lì entro 48 ore lavorative». Lo stesso nel messaggio di conferma quando mancano i dati di chi firma.",
+      "causa_radice": "Due pagine d'attesa (/sell e /seller) con testi separati: la correzione del 2/12 ne ha presa una sola.",
+      "prova": "cd marketplace && ./node_modules/.bin/vitest run --config <scratchpad>/s07/L01a/vitest.config.mts attesa-e-errore",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: promessa delle 48 ore sopra «ci manca» (promette48ore=true, diceCheManca=true)",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-004",
+      "trovato_da": "L01",
+      "dimensione": "stati-ui",
+      "titolo": "Se /sell non riesce a leggere il profilo, mostra il modulo vuoto come a chi non ha mai chiesto niente",
+      "severita": "minore",
+      "file": "app/sell/page.tsx:41-47 · app/sell/page.tsx:54 · app/sell/page.tsx:106-108 · app/sell/page.tsx:179-209",
+      "descrizione": "useQuery(fetchProfile) non controlla isError. Se la lettura fallisce (rete, .single() senza riga), profile è undefined e saltano tutti i controlli: altro ruolo, in attesa, sospeso. La pagina disegna il modulo vuoto con «Diventa venditore business». Il layout /seller gestisce lo stesso caso con «Non riesco a leggere i dati del tuo account» (righe 120-131).",
+      "impatto": "Il 5/12 un negozio già in attesa apre /sell col telefono in una zona senza campo. Vede il modulo vuoto, pensa che la richiesta sia andata persa e la riscrive da capo, sovrascrivendo nome, indirizzo e partita IVA.",
+      "fix": "Aggiungere uno stato d'errore su isError o su profilo assente con utente autenticato (ErrorState con «Riprova»), come nel layout /seller.",
+      "causa_radice": "La pagina distingue solo «in caricamento» e «caricato», non «lettura fallita».",
+      "prova": "cd marketplace && ./node_modules/.bin/vitest run --config <scratchpad>/s07/L01a/vitest.config.mts attesa-e-errore",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: {\"moduloMostratoAProfiloIlleggibile\":true}",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-005",
+      "trovato_da": "L01",
+      "dimensione": "frontend-ux",
+      "titolo": "Aperto «Modifica la richiesta» non si torna indietro: bisogna rispuntare i tre consensi e rimandare, o ricaricare la pagina",
+      "severita": "minore",
+      "file": "app/sell/page.tsx:58 · app/sell/page.tsx:136 · app/sell/page.tsx:179-209 · components/SellerApplicationForm.tsx:135-137 · app/sell/page.tsx:101",
+      "descrizione": "setModifica(true) sostituisce la pagina d'attesa con il modulo intero: titolo «Diventa venditore business», consensi tutti a false, pulsante «Invia richiesta». Non c'è «Annulla» né «Torna alla richiesta». Per cambiare solo la partita IVA bisogna riaccettare Termini, Privacy e dati, e il messaggio finale è di nuovo «Richiesta inviata! Ti contatteremo entro 48 ore».",
+      "impatto": "Il titolare apre Modifica per curiosità il 4/12 e non sa più come tornare alla pagina d'attesa e ai dati di chi firma. Rimanda la richiesta senza volerlo.",
+      "fix": "Aggiungere «Annulla» (setModifica(false)). In modalità modifica: titolo «Correggi la richiesta», consensi già dati mostrati come accettati, messaggio «Richiesta aggiornata».",
+      "causa_radice": "Il modulo d'iscrizione è stato riusato per la correzione senza adattarlo.",
+      "prova": "cd marketplace && ./node_modules/.bin/vitest run --config <scratchpad>/s07/L01a/vitest.config.mts telefono-modifica",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "dopo il clic su «Modifica la richiesta»: pulsanti per tornare indietro = 0",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-006",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "A ogni negozio nuovo Nicola riceve «approva da Utenti», ma col modulo corto mancano sempre i dati di chi firma e l'approvazione fallisce",
+      "severita": "minore",
+      "file": "app/api/seller/apply/route.ts:350-362 · app/api/seller/titolare/route.ts:122-137",
+      "descrizione": "Il testo dell'avviso è fisso: «… ha chiesto di entrare su MyCity: approva da Utenti.» (riga 357). Il modulo corto non manda nome, cognome, codice fiscale e data di nascita, che l'approvazione pretende (lib/admin/regole-approvazione.ts). La rotta del titolare invece calcola cosaMancaAlNegozioPerLApprovazione e scrive «ora si può approvare» solo se è vero.",
+      "impatto": "Il 4/12 alle 18:05 Nicola riceve «Salumeria del Borgo: approva da Utenti». Preme Approva e legge che mancano i dati del titolare. Il tempo per decidere raddoppia a ogni negozio.",
+      "fix": "Usare la stessa regola della rotta del titolare: «Nuovo negozio in attesa: per approvarlo manca ancora X, glielo chiede la sua pagina». Scrivere «approva da Utenti» solo se l'elenco di cosa manca è vuoto.",
+      "causa_radice": "L'avviso è stato scritto prima del modulo corto (25/11) e non è stato riallineato.",
+      "prova": "cd marketplace && ./node_modules/.bin/vitest run --config <scratchpad>/s07/L01a/vitest.config.mts avviso-nuovo",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: avviso «Nuovo negozio da approvare :: Salumeria del Borgo (negozio o bottega) ha chiesto di entrare su MyCity: approva da Utenti.» col corpo identico a quello del modulo corto (nessun dato di chi firma)",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-007",
+      "trovato_da": "L01",
+      "dimensione": "api-backend",
+      "titolo": "L'indirizzo del negozio si salva com'è scritto, senza la città che «Cerca» aggiunge e trova: la scheda del nuovo cliente arriva con la città vuota",
+      "severita": "minore",
+      "file": "components/StoreLocationPicker.tsx:199-204 · components/StoreLocationPicker.tsx:248 · app/api/seller/apply/route.ts:248 · app/api/seller/apply/route.ts:377",
+      "descrizione": "Se il negoziante scrive «Via Roma 10», il selettore cerca «Via Roma 10, Piacenza, Italia» e mostra «Trovato: …», ma al modulo passa il testo grezzo (riga 248), che finisce in store_address. Con l'indirizzo senza virgole cittaDallIndirizzo restituisce null, e il flusso n8n «Nuovo cliente da MyCity» riceve citta=null. Vetrina, fattorino ed email mostrano l'indirizzo senza comune, in un'area che comprende anche altri comuni (riquadro 44.93-45.15 / 9.55-9.85).",
+      "impatto": "Il 4/12 «Forno Rossi, Via Roma 10» entra nel foglio Clienti senza città. Il fattorino legge «Via Roma 10» senza sapere se è Piacenza o un altro comune del riquadro.",
+      "fix": "Quando «Cerca» conferma, passare al modulo anche la città trovata e salvarla con l'indirizzo (o aggiungere «, Piacenza» quando la città manca). Nella rotta, città di ripiego = città trovata.",
+      "causa_radice": "Il selettore usa la città solo per cercare e non la restituisce.",
+      "prova": "cd marketplace && ./node_modules/.bin/vitest run --config <scratchpad>/s07/L01a/vitest.config.mts avviso-nuovo",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "store_address scritto = «Via Roma 10» | citta al flusso n8n = null",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-008",
+      "trovato_da": "L01",
+      "dimensione": "frontend-ux",
+      "titolo": "Una posizione salvata fuori da Piacenza si riapre come «confermata» e senza avviso: il negozio lo scopre solo al momento dell'invio",
+      "severita": "minore",
+      "file": "components/StoreLocationPicker.tsx:49-52 · components/StoreLocationPicker.tsx:72 · components/StoreLocationPicker.tsx:95-98 · app/api/seller/apply/route.ts:193",
+      "descrizione": "posizioneSalvataVera controlla solo che le coordinate siano valide e diverse dal vecchio punto di Roma, non usa dentroLAreaServita. Un profilo con coordinate salvate prima del 26/11 in un altro comune apre la mappa lì, manda confermata:true al modulo e non mostra avvisoArea. Il server blocca (guardia della rotta e trigger posizione_negozio_in_area), ma il negozio lo legge solo in un messaggio dopo «Invia». È un residuo lato schermo del difetto già riparato sulla posizione lontana da Piacenza.",
+      "impatto": "Un negozio respinto il 28/11 riprova il 4/12: compila tutto, preme Invia e solo allora legge «fuori da Piacenza e dintorni», mentre la mappa mostrava il segnaposto come buono.",
+      "fix": "In posizioneSalvataVera aggiungere dentroLAreaServita(lat,lng); se è fuori, confermata=false e avvisoArea subito all'apertura.",
+      "causa_radice": "Il controllo dell'area (26/11) è stato messo su Cerca, GPS e tocco, ma non sulla posizione di partenza.",
+      "prova": "cd marketplace && ./node_modules/.bin/vitest run --config <scratchpad>/s07/L01a/vitest.config.mts picker-fuori-area",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: primo onChange {\"address\":\"Via Roma 10\",\"lat\":45.4642,\"lng\":9.19,\"confermata\":true}, avvisi mostrati: []",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-009",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "Il campo indirizzo del negozio suggerisce «Es. Via Roma 1, Milano», una città dove il selettore rifiuta il negozio",
+      "severita": "minore",
+      "file": "components/StoreLocationPicker.tsx:328",
+      "descrizione": "Il segnaposto dell'indirizzo è «Es. Via Roma 1, Milano». L'area servita è solo Piacenza e dintorni (lib/ordini/zona-di-consegna.ts:94), e un indirizzo di Milano viene rifiutato con FRASE_NEGOZIO_FUORI_AREA.",
+      "impatto": "L'esempio comunica al negoziante di Piacenza che MyCity è un servizio nazionale, e chi lo copia alla lettera viene rifiutato.",
+      "fix": "«Es. Via Roma 1, Piacenza».",
+      "causa_radice": "Testo rimasto dai tempi in cui la mappa si apriva su Roma.",
+      "prova": "cd marketplace && ./node_modules/.bin/vitest run --config <scratchpad>/s07/L01a/vitest.config.mts picker-fuori-area (riga del segnaposto)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "segnaposto = «Es. Via Roma 1, Milano»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-010",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "Un negozio vero della provincia (Fiorenzuola, Castel San Giovanni) si sente dire «cerca di nuovo l'indirizzo» e gira a vuoto: nessuna strada d'uscita",
+      "severita": "minore",
+      "file": "lib/ordini/zona-di-consegna.ts:101-102 · components/StoreLocationPicker.tsx:238-241 · components/StoreLocationPicker.tsx:268-271 · app/api/seller/apply/route.ts:193",
+      "descrizione": "FRASE_NEGOZIO_FUORI_AREA tratta ogni posizione fuori dal riquadro come un errore di ricerca: «cerca di nuovo l'indirizzo con la città o tocca la mappa sul negozio». Per un negozio che sta davvero fuori area, anche in provincia di Piacenza, l'indirizzo è giusto: ricerca, GPS e tocco falliscono tutti, e il modulo non dice che lì non arriviamo ancora né offre di lasciare un contatto.",
+      "impatto": "Il 4/12 una macelleria di Fiorenzuola prova tre volte Cerca, poi il GPS, poi abbandona. Nessuno a MyCity sa che ci ha provato: un contatto commerciale perso.",
+      "fix": "Frase distinta per «trovato ma fuori area»: «Per ora MyCity serve Piacenza e dintorni: lasciaci il tuo numero e ti avvisiamo quando arriviamo», con un pulsante verso /contact o un avviso a Nicola.",
+      "causa_radice": "Una frase sola per due casi diversi: errore di ricerca e negozio davvero fuori area.",
+      "prova": "cd marketplace && ./node_modules/.bin/vitest run --config <scratchpad>/s07/L01a/vitest.config.mts fuori-area-provincia",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: {\"Fiorenzuola\":false,\"Castel San Giovanni\":false,\"Bobbio\":false,\"Piacenza\":true}, frase «… cerca di nuovo l'indirizzo con la città o tocca la mappa sul negozio.»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-011",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "Il modulo «Diventa venditore» invita anche i negozi di abbigliamento, che al lancio non sono previsti",
+      "severita": "minore",
+      "file": "lib/agenzia/tipi-attivita.ts:32 · components/SellerApplicationForm.tsx:205 · components/SellerApplicationForm.tsx:187",
+      "descrizione": "Angolo X-regole-business. Su /sell la scelta «Negozio o bottega» ha come esempi «Alimentari, abbigliamento, fiori, casa…» (attributo title), e il riquadro in testa dice «va bene ogni attività che vende qualcosa». Il registro dei fatti (catalogo.categorie, firmato il 29/10) dice «niente abbigliamento per ora».",
+      "impatto": "Una boutique di via XX Settembre si iscrive il 4/12, prepara i capi in modalità demo e poi viene respinta: tempo perso per lei e per Nicola.",
+      "fix": "Togliere «abbigliamento» dagli esempi (es. «Alimentari, fiori, casa, regali…») e, finché vale la regola, dire «tranne abbigliamento, per ora».",
+      "causa_radice": "Gli esempi dei tipi di attività (22/11) sono stati scritti senza confrontarli con le categorie al lancio.",
+      "prova": "lettura di lib/agenzia/tipi-attivita.ts:32 (esempi del tipo «negozio») usata come title in components/SellerApplicationForm.tsx:205",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "esempi: «Alimentari, abbigliamento, fiori, casa…»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-012",
+      "trovato_da": "L01",
+      "dimensione": "api-backend",
+      "titolo": "Il riassunto IA delle recensioni (oggi spento) scarta le recensioni con le sole stelle: «nessuna recensione» su un prodotto che ne ha venti",
+      "severita": "minore",
+      "file": "app/api/ai/reviews-summary/route.ts:111-121 · app/api/ai/reviews-summary/route.ts:144",
+      "descrizione": "Le righe senza commento vengono tolte (riga 113); se ne restano 0 la risposta è 400 «Nessuna recensione da analizzare» (righe 119-121). count (riga 144) conta solo quelle con testo, e il voto medio non arriva mai al modello. Il prompt promette anche le recensioni «del negozio» (riga 16), ma la rotta accetta solo productId. Oggi la funzione è spenta correttamente (riga 62) e nessuna pagina la usa (già noto): il difetto è dormiente e torna il giorno in cui si riaccende.",
+      "impatto": "Il giorno della riaccensione, un panificio con 20 voti da 5 stelle e 2 commenti legge «sintesi di 2 recensioni»; con 0 commenti, un errore.",
+      "fix": "Passare al modello anche il numero dei voti e la media; togliere «o del negozio» o aggiungere storeId; rispondere 200 con un riassunto vuoto invece di 400.",
+      "causa_radice": "Il filtro pensato contro i testi vuoti butta anche il dato delle stelle.",
+      "prova": "lettura di app/api/ai/reviews-summary/route.ts:111-121,144",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": ".filter((r) => typeof r.comment === 'string' && r.comment.trim().length > 0) prima del conteggio",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-013",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "Al lancio niente abbigliamento, ma il modulo prodotto offre «Abbigliamento» e un capo va in vendita e si vede dai clienti",
+      "severita": "minore",
+      "file": "components/seller/ProductForm.tsx:431 · components/seller/ProductForm.tsx:1422-1432 · app/seller/products/new/page.tsx:80-83 · app/seller/products/[id]/edit/page.tsx:201 · migrations/002_categories_and_extras.sql:100",
+      "descrizione": "Angolo X-regole-business. Il menu «Categoria» elenca tutte le radici lette dal database (topCategories = categories.filter(!parent_id), riga 431, disegnate a 1429-1431). Le pagine leggono la tabella senza filtro. La radice 'abbigliamento' (002:100) e le sue 8 sottocategorie (078) esistono, e la tabella categories non ha un campo per nasconderle. La regola del lancio (catalogo.categorie, Nicola 29/10: «niente abbigliamento per ora») è applicata solo ai testi di home, piè di pagina e meta, non a quello che un negozio può mettere in vendita.",
+      "impatto": "Il 5/12 una merceria approvata sceglie «Abbigliamento › Maglieria», pubblica un maglione da 59 € e i clienti lo vedono. La categoria ricompare anche nelle griglie che mostrano le categorie con prodotti, proprio dove i testi erano stati ripuliti.",
+      "fix": "Un elenco delle radici ammesse al lancio in una casa sola (es. lib/funzioni-al-lancio.ts), letto dal menu del modulo e dalla porta del server (controllaCheSiPossaVendere rifiuta 'available' sotto una radice esclusa). Oppure una colonna 'attiva' su categories letta anche dalla regola di lettura pubblica.",
+      "causa_radice": "La decisione sulle categorie è stata applicata come cambio di testi, non come regola sui dati.",
+      "prova": "psql -X -q -d mycity_s07_l01b -f <scratchpad>/s07/L01b/p2-abbigliamento.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 3, rosso: radici lette dal negozio «Abbigliamento, Alimentari, Bellezza, Casa & Cucina, Elettronica, Giardino, Giocattoli, Libri, Sport»; il negozio inserisce «Maglione di lana» in abbigliamento-maglieria con status available; letto da anon: 1 riga visibile ai clienti",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-014",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "Rimettere «in vendita» un prodotto esaurito sulla sola categoria «Alimentari»: il modulo dice «sottocategoria (opzionale)», poi il server rifiuta",
+      "severita": "minore",
+      "file": "components/seller/ProductForm.tsx:465-470 · components/seller/ProductForm.tsx:1436 · components/seller/ProductForm.tsx:1444 · lib/products/salvataggio-tracciato.ts:405-427 · lib/ordini/recesso-per-categoria.ts:131-136",
+      "descrizione": "In modifica la sottocategoria è obbligatoria solo per una bozza che si pubblica (bozzaCheSiPubblica guarda solo 'draft', riga 465). Per «Esaurito → In vendita», o per un prodotto in vendita spostato sulla radice Alimentari, il campo resta «Sottocategoria (opzionale)» con la voce «— tutta «Alimentari»» e il salvataggio parte. La porta del server (controllaCheSiPossaVendere: stato precedente diverso da available, o categoria cambiata) chiama soloSullaRadiceDegliAlimentari e rifiuta con «Scegli la sottocategoria…».",
+      "impatto": "Un fornaio con un pane creato prima del 28/11 sulla sola radice lo segna «Esaurito» alle 13. La mattina dopo lo rimette «In vendita»: il modulo l'aveva detto facoltativo, il server lo rifiuta, e deve capire da solo che va scelta «Panificio». Succede su un'operazione di tutti i giorni.",
+      "fix": "Rendere la sottocategoria obbligatoria anche quando lo stato passa ad 'available' da qualunque altro stato, e quando la categoria cambia su un prodotto in vendita: una sola funzione condivisa fra modulo e porta, con la condizione di controllaCheSiPossaVendere.",
+      "causa_radice": "La regola della sottocategoria è scritta due volte con condizioni diverse: il modulo guarda solo la bozza, il server ogni passaggio a «in vendita».",
+      "prova": "cd marketplace && node_modules/.bin/vitest run --config <scratchpad>/s07/L01b/vitest.config.mts --root <scratchpad>/s07/L01b p4",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1 rosso: etichetta «Sottocategoria (opzionale)» prima e dopo «In vendita»; salvataggio partito {\"status\":\"available\",\"category_id\":\"ali\"}; soloSullaRadiceDegliAlimentari = true (il server rifiuta)",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-015",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "Un prezzo scritto «0,004» passa il modulo e il prodotto va in vendita a 0,00 €",
+      "severita": "minore",
+      "file": "lib/products/schema.ts:183-187 · components/seller/ProductForm.tsx:1324-1330 · lib/products/prontoPerLaVendita.ts:89 · lib/products/salvataggio-tracciato.ts:529-534",
+      "descrizione": "La convalida chiede solo un numero positivo (positive()) sul prezzo letto all'italiana. La colonna è numeric(10,2) con CHECK (price >= 0): un valore sotto il mezzo centesimo diventa 0.00 e resta 'available'. Anche cosaMancaPerVendere (Number>0) e la porta del server (prezzo <= 0) lo lasciano passare, mentre il commento a salvataggio-tracciato:527 dice che il prezzo zero va fermato da ogni porta. In più un prezzo a 3 decimali si arrotonda in silenzio.",
+      "impatto": "Un negozio batte per sbaglio «0,004» su un vaso: in vetrina compare a 0,00 € e un cliente lo ordina gratis. Probabilità bassa, ma tocca soldi.",
+      "fix": "Nella convalida, in cosaMancaPerVendere e nella porta controllare il prezzo arrotondato al centesimo, che deve essere almeno 0,01; rifiutare più di 2 decimali con «al massimo due decimali».",
+      "causa_radice": "Il controllo guarda il numero scritto, non quello che il database salva.",
+      "prova": "cd marketplace && node_modules/.bin/vitest run --config <scratchpad>/s07/L01b/vitest.config.mts --root <scratchpad>/s07/L01b p3 ; psql -X -q -d mycity_s07_l01b -f <scratchpad>/s07/L01b/p3-prezzo-db.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "vitest: 3 rossi («0,004», «0.004», «0,001» passano la convalida); psql: anon legge «Vaso di ceramica | 0.00 | available»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-016",
+      "trovato_da": "L01",
+      "dimensione": "stati-ui",
+      "titolo": "Se il campo «disponibilità» resta vuoto, il prodotto si pubblica con 0 pezzi e in vetrina è «esaurito», senza nessun avviso",
+      "severita": "minore",
+      "file": "lib/products/schema.ts:194 · lib/products/schema.ts:284 · components/seller/ProductForm.tsx:1393-1401",
+      "descrizione": "stock usa z.coerce.number(): un campo vuoto diventa 0. buildPayloadBase scrive stock 0 e il prodotto parte 'available'. La vetrina lo mostra esaurito (components/ProductCard.tsx:142, app/product/[id]/page.tsx:633). Succede anche in modifica: svuotare il campo segna la scorta come toccata e salva 0.",
+      "impatto": "Un negozio cancella l'«1» proposto per scriverlo dopo e preme «Pubblica prodotto». Legge «Prodotto pubblicato!», ma il cliente vede «esaurito» e non può comprare.",
+      "fix": "Campo vuoto = errore «Scrivi quanti pezzi hai, oppure spunta Disponibilità illimitata». Lo 0 resta ammesso solo se scritto.",
+      "causa_radice": "coerce trasforma il vuoto in zero.",
+      "prova": "cd marketplace && node_modules/.bin/vitest run --config <scratchpad>/s07/L01b/vitest.config.mts --root <scratchpad>/s07/L01b p5",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1 rosso: campo scorta \"\", partito {\"stock\":0,\"status\":\"available\"}, nessun avviso e nessun toast.error",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-017",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "In modalità demo il modulo prodotto dice «Pubblica prodotto» e «come la vede il cliente», ma i clienti non vedono niente",
+      "severita": "minore",
+      "file": "components/seller/ProductForm.tsx:1664-1666 · components/seller/ProductForm.tsx:1630-1632 · components/seller/ProductForm.tsx:1716-1724 · app/seller/products/new/page.tsx:315",
+      "descrizione": "Un negozio approvato ma senza abbonamento è in demo (lib/modalita-demo.ts, migrazione 709): i suoi prodotti non sono visibili. Il modulo usa comunque «Pubblica prodotto», «Anteprima — come la vede il cliente» e «Apri l'anteprima cliente», e la pagina conferma «Prodotto pubblicato!». L'avviso della demo è solo nel riquadro della dashboard; il banner di app/seller/layout.tsx:282 vale solo per chi è ancora in verifica. È un altro posto della stessa incoerenza delle voci aperte sul profilo («il profilo dice al negozio in modalità demo che i suoi prodotti sono visibili») e sul negozio nascosto finché non paga: se Nicola rende visibile il negozio gratis, questo testo torna giusto.",
+      "impatto": "Un negozio in demo carica 20 prodotti, legge «pubblicato» e aspetta ordini che non possono arrivare.",
+      "fix": "Passare al modulo lo stato della vetrina (negozio_in_vetrina): in demo, pulsante «Salva in vetrina (visibile quando attivi l'abbonamento)» e conferma con la stessa frase.",
+      "causa_radice": "La modalità demo è stata aggiunta dopo il modulo, che non la conosce.",
+      "prova": "lettura delle righe indicate e di app/seller/layout.tsx:273-300 (nessun avviso per l'approvato in demo)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "confermato in lettura",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S07-018",
+      "trovato_da": "L01",
+      "dimensione": "microcopy",
+      "titolo": "La disponibilità si chiede sempre «in pezzi», anche quando il prezzo è al chilo, al litro o ogni 100 g",
+      "severita": "minore",
+      "file": "components/seller/ProductForm.tsx:1395 · components/seller/ProductForm.tsx:1331-1335 · lib/products/schema.ts:19-27",
+      "descrizione": "L'unità («€ / kg», «€ / 100 g», «€ / litro», «€ / metro») cambia solo il suffisso del prezzo. L'etichetta resta «Disponibilità (pezzi)» e la quantità comprata è un numero intero di unità: con «€ / 100 g», 1 vuol dire 100 g, ma il negozio scrive i pezzi.",
+      "impatto": "Un salumiere mette il crudo a 3,20 € / 100 g e scrive «Disponibilità 2» pensando a 2 prosciutti: il sito ne vende solo 200 g.",
+      "fix": "Etichetta che segue l'unità («Disponibilità (in confezioni da 100 g)», «(in kg)»), con una riga di spiegazione sotto.",
+      "causa_radice": "L'etichetta della scorta è fissa, mentre l'unità è stata aggiunta dopo.",
+      "prova": "lettura delle righe indicate",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "confermato in lettura",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
   "scartati": [],
-  "regressioni": [],
+  "regressioni": [
+    {
+      "chiave": "privacy-legale|il venditore può rimettere in vendita da solo un prodotto tolto dopo una segnalazione accolta",
+      "prova": "psql -X -q -d mycity_s07_v01 -f <scratchpad>/s07/L01b/p1-copia-del-tolto.sql (negozio come ruolo authenticated col suo uid sotto RLS; pubblico letto come anon). Righe: migrations/999k_il_prodotto_tolto_dopo_una_segnalazione_lo_rimette_lo_staff.sql · app/seller/products/page.tsx:526 · app/seller/products/page.tsx:638 · app/seller/products/new/page.tsx:131-150 · app/seller/products/new/page.tsx:297 · components/seller/ProductForm.tsx:973",
+      "esito_prova": "exit 3, rilanciata da un verificatore security nuovo: «Attiva» sull'originale è rifiutato (23514), ma «Duplica» compare sempre e la copia nuova entra «available» e anon ne vede 1 riga; la policy di INSERT e i grilletti BEFORE INSERT non guardano il segno. La riparazione 999k copre solo l'UPDATE della riga originale (lo scrive: «NON COPRE: le copie nuove»). Peso minore come la voce originale: non è un allargamento di permessi, il negozio potrebbe anche rifare il prodotto a mano; per chiuderlo serve un controllo sul contenuto (es. stesse immagini di un prodotto col segno), non solo sul pulsante. Non chiuso nemmeno sull'ultimo main."
+    }
+  ],
   "ricontrolli": [],
-  "prove_per_la_palestra": [],
+  "prove_per_la_palestra": [
+    {
+      "id": "S07-P001",
+      "funzione": "Mettere il negozio sulla mappa dal telefono (selettore della posizione in /sell)",
+      "chi": "negozio",
+      "file": "components/StoreLocationPicker.tsx",
+      "dati_di_prova": "account cliente di prova, indirizzo Via Roma 10 Piacenza, telefono vero (Android e iPhone)",
+      "passi": "1) Apri /sell dal telefono. 2) Scrivi l'indirizzo e premi Cerca. 3) Scorri il modulo passando col dito sopra la mappa. 4) Tocca per sbaglio la mappa mentre scorri. 5) Guarda le coordinate sotto il campo e invia.",
+      "atteso": "Scorrendo si muove la pagina, non la mappa; un tocco accidentale non sposta il negozio senza chiederlo.",
+      "limite": "Leaflet in jsdom non simula tocchi e trascinamenti: solo una persona col telefono vede se la mappa intrappola lo scorrimento o se un tocco sposta il segnaposto (map.on('click') lo conferma senza chiedere). Solo su ambiente di prova."
+    },
+    {
+      "id": "S07-P002",
+      "funzione": "Rimettere in vendita un pane esaurito dal modulo prodotto",
+      "chi": "negozio",
+      "file": "components/seller/ProductForm.tsx",
+      "dati_di_prova": "prodotto di prova sulla sola radice «Alimentari», con allergeni e ingredienti compilati, stato «Esaurito»",
+      "passi": "Modifica → Stato «In vendita» → Salva modifiche",
+      "atteso": "Il modulo chiede la sottocategoria prima di salvare, invece di farsi rifiutare dal server.",
+      "limite": "Solo su ambiente di prova, mai sul sito vero."
+    }
+  ],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 3,
+    "permesso_regista": null,
+    "usd": 12.02,
+    "usd_perche": null,
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 35,
+      "input": 71,
+      "scritti_cache": 182010,
+      "letti_cache": 6464993,
+      "uscita": 47154,
+      "entrata_totale": 6647074
+    },
+    "token_subagenti": {
+      "agenti": 3,
+      "agenti_misurati": 3,
+      "turni": 158,
+      "input": 318,
+      "scritti_cache": 483899,
+      "letti_cache": 24289551,
+      "uscita": 141980,
+      "entrata_totale": 24773768
+    },
+    "nota": "3 subagenti: 2 cercatori qa (il lotto L01 di 6 file, ~197 KB, diviso in due metà: iscrizione e mappa; modulo prodotto) e 1 verificatore security sul punto dei prodotti tolti dallo staff. usd = usage.cost_usd di get_session alle 13:05 (12,02 $), che comprende i subagenti."
+  }
 }
