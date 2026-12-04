@@ -1,9 +1,10 @@
 ---
-data: 2026-12-04 23:40
+data: 2026-12-04 23:45
 oggetto: quarto collaudo del lancio della scheda (lancia.mjs, scheda/ponte.py, scheda/esegui.py, scheda/lancio.sh, test/lancia.test.mjs, test/mutanti-lancia.mjs), dopo le riparazioni del terzo collaudo
 collaudatore: qa (chi ha costruito non collauda)
 codice collaudato: commit aec158e9d sul ramo claude/compassionate-noether-60njcb, lancia.mjs sha256 cd889e34a5fb…
-copia delle prove: /tmp/claude-0/s/918036872645/scratchpad/collaudo-4/ (il deposito non è stato toccato, salvo questo referto)
+ricontrollato su: commit 827b001d3, lancia.mjs sha256 a91289dba083… (solo righe di registro in più)
+copia delle prove: /tmp/claude-0/s/918036872645/scratchpad/collaudo-4/ (nel deposito solo questo referto e una riga nel quaderno qa)
 verdetto: prova da 0,20 $ sì, nella forma scritta qui; lancio vero no, finché il guardiano non distrugge davvero
 ---
 
@@ -76,7 +77,7 @@ La riparazione è piccola. Basta una parola in più nel comando del guardiano, o
 - Se la chiave che vast.ai mette sulla scheda può davvero distruggerla. Lo dicono i riassunti della documentazione, che da qui non si apre. La prova pagata serve a questo.
 - Se vast.ai fa pagare la scheda anche mentre scarica l'immagine, prima che il contenitore parta. Se sì, il guardiano conta qualche minuto di meno: fino a 0,33 $ oltre i 3 $ nel caso peggiore.
 - Il flusso n8n vero, i suoi tempi e la grandezza massima dei file. Lo scarico alla cieca dipende da quanto n8n tiene appesa una richiesta, e non l'ho misurato.
-- Delle prove del costruttore ho rifatto per intero quelle del lancio (63 su 63 verdi) e i 51 mutanti. Il conto «239 su 239» non l'ho rifatto tutto: SEGNAPOSTO-SUITE.
+- Le prove del costruttore, rifatte su una copia fuori dal deposito: 237 verdi su 239. Le 2 rosse non riguardano il lancio, e non ho cercato oltre perché fuori mandato. Una dipende dal controllo della forma del reel, che fuori dal deposito non trova il suo referto. L'altra è verde in un giro e rossa nell'altro.
 
 ---
 
@@ -94,11 +95,11 @@ Tutte le prove girano su copie in `/tmp/claude-0/s/918036872645/scratchpad/colla
 | L4 | grave | **chiuso** | P3: sei rifiuti 429, 7 DELETE, 0 istanze, uscita 0. P3b: Ctrl-C con DELETE sempre rifiutata, uscita 4 e «ATTENZIONE: restano 1 macchine accese: 999» |
 | L5 | grave | **a metà** | P13: scheda sparita dopo la scadenza del guardiano, «l'ha distrutta il guardiano sulla scheda a tetto finito (L5: niente scheda scartata)», elenco delle scartate vuoto. L'ordine fra guardiano e programma invece resta sbagliato: R2 |
 | L6 | minore | **chiuso** | prove2: prima offerta già presa, noleggiata la seconda (macchina 8), che poi si spegne: fra le scartate va la 8, la 7 no |
-| L7 | minore | **chiuso** | P4: Ctrl-C con un noleggio lento 12 s, uscita 130, 2 DELETE, 0 istanze dopo 13 s |
+| L7 | minore | **chiuso** | P4: Ctrl-C con un noleggio lento 12 s, uscita 130, «Nessuna macchina rimasta accesa» vero, 0 istanze dopo 13 s (su tutti e due i commit) |
 | L8 | minore | **a metà** | Lo scarico d'emergenza ha un tetto vero: in P11, col tempo massimo a 1 s, un tentativo e poi «tempo per lo scarico finito», distrutta. Lo scarico man mano dentro il giro no: R3 |
 | L9 | minore | **chiuso** | P7: un 429 in accensione, il lavoro parte. La regola «nessuna notizia da 30 minuti» scatta e distrugge (P7, P10, primo montaggio a tempo compresso) |
 | L10 | grave, non blocca | **chiuso** | P5: elenco con «..», nessun file fuori dalla cartella del lavoro. Collegamenti simbolici rifiutati (`O_NOFOLLOW`, prova del costruttore rifatta verde) |
-| L11 | minore | **a metà** | Rilevatore di chiavi: 10 forme prese su 13 provate (sfugge la chiave Google `AIza…`). Mutanti: SEGNAPOSTO-MUTANTI. Ma la prova L5 usa una formula diversa dal codice (R2) e le prove della scheda usano un `vastai` finto che nasconde R1 |
+| L11 | minore | **a metà** | Rilevatore di chiavi: 10 forme prese su 13 provate (sfugge la chiave Google `AIza…`). Mutanti: 41 uccisi su 51, come dice il costruttore, ma 4 dei 10 sopravvissuti sono prove deboli su controlli di soldi. E la prova L5 usa una formula diversa dal codice (R2) e le prove della scheda usano un `vastai` finto che nasconde R1 |
 
 Rifatte anche, verdi come nel terzo collaudo: Ctrl-C in accensione (uscita 130, 1 DELETE) e nello scarico finale (uscita 130, 1 DELETE).
 
@@ -187,7 +188,12 @@ Nel giro vero il rischio è minore di così, perché `esegui.py` si ferma da sol
 
 La prova del costruttore (`test/lancia.test.mjs:381`) calcola `guardianoS = ((3 - traffico) / prezzo) * 3600 + margine` con il solo traffico vero. Il codice usa il più alto dei due, come dice la prova subito sotto (riga 394). A 1,2 $/h la prova calcola 10 minuti di vuoto a favore del programma e pretende almeno 9; il codice ne dà 4,2 a favore del guardiano.
 
-Riparazione proposta: il guardiano usa il traffico **vero** passato da `lancia.mjs` (non il più alto), più un margine fisso e dichiarato. Per esempio `MARGINE_S` = il tempo che il programma impiega a scaricare e distruggere, 600 s. Il tetto si tiene lo stesso abbassando di altrettanto la fermata del programma. La prova L5 deve leggere `pagato_s` da `esegui.py --solo-controlli`, non rifare il conto a modo suo. Il mutante «traffico vero al posto del più alto» oggi è ucciso perché le prove difendono il più alto: va rovesciato.
+Riparazione proposta, due righe:
+
+- il guardiano usa il traffico **vero** passato da `lancia.mjs`, non il più alto, con `MARGINE_S=0`;
+- il guardiano conta dal noleggio, non dal processo 1: `lancia.mjs` scrive in `avvia.sh` anche `ACCESO_ALLE` = l'ora del noleggio, e `avvia.sh` tiene la più vecchia fra quella e l'avvio del processo 1.
+
+Così il guardiano scatta a 3,00 $ esatti sull'orologio del programma, e il programma, che si ferma a 2,80 $, arriva prima: ~18 minuti a 0,66 $/h, 9,6 minuti a 1,25 $/h. Sparisce anche l'eccesso del caso 6 dei soldi. La prova L5 deve leggere `pagato_s` da `esegui.py --solo-controlli`, non rifare il conto a modo suo. Il mutante «traffico vero al posto del più alto» oggi è ucciso perché le prove difendono il più alto: va rovesciato.
 
 #### R3 · grave · Lo scarico man mano non guarda i soldi
 
@@ -303,6 +309,7 @@ NODE_USE_ENV_PROXY=1 node lancia.mjs --stato
 
 - **Riuscita**: la macchina sparisce dall'elenco entro T + 35 minuti, senza che nessuno la distrugga. Il ponte parte quando il contenitore si accende (T + D), aspetta 20 minuti di silenzio, controlla ogni 60 s e distrugge.
 - **Fallita**: a T + 40 minuti la macchina c'è ancora. La si distrugge a mano dal pulsante del pannello di vast.ai, e il lancio vero resta fermo.
+- **Non vale**: se a T + 15 minuti il pannello di vast.ai non la mostra ancora accesa, il ponte partirebbe troppo tardi per il limite dei 40 minuti. Si distrugge a mano e si riprova su un'altra scheda.
 - **Il conto**: il credito, un'ora dopo, deve essere sceso di non più di 0,20 $. Atteso ~0,10 $: 0,201 $/h × ~30 minuti, più ~0,01 $ di traffico per l'immagine. Al peggio, con la distruzione a mano a 40 minuti e 0,25 $/h, 0,18 $ col traffico.
 - **Se il programma non è stato ucciso** prima che la macchina sparisse, la prova non vale: può averla distrutta lui, al limite dei 25 minuti di accensione.
 - **Dopo**: il blocco del lancio ucciso resta. Il lancio vero lo troverebbe e chiederebbe di distruggere una macchina già sparita. Con un 404 lo archivia da solo (provato nel montaggio «silenzio»); con un'altra risposta riprova 12 minuti e si ferma. Meglio archiviarlo a mano subito: `mv .lancia.blocco .lancia.blocco.morto-prova020`.
@@ -326,9 +333,26 @@ Due cose del banco di prova, non del programma:
 - con il tempo compresso (`LANCIA_PAUSA_MS=1`) la nuova regola dei 30 minuti scatta in 2 secondi veri, perché la sonda vera scrive ogni 15 secondi veri. Il montaggio va fatto a tempo vero;
 - mettere il `vastai` vero nel `PATH` con tutta la sua cartella porta dentro anche il suo `python3`, senza numpy. Serve una cartella con il solo `vastai`.
 
-Le prove del costruttore: `test/lancia.test.mjs` 63 su 63 verdi. SEGNAPOSTO-SUITE-DETTAGLIO
+Le prove del costruttore, `node --test "test/*.test.mjs"` sulla copia, due giri sul commit 827b001d3:
 
-I mutanti del costruttore (`test/mutanti-lancia.mjs`), rifatti: SEGNAPOSTO-MUTANTI-DETTAGLIO
+- primo giro: 219 verdi, 2 rosse e 18 annullate su 239, perché le prove del giudice cercano `../studio-social` accanto alla copia;
+- secondo giro, con `studio-social` collegato: **237 verdi su 239**;
+- le prove del lancio (`lancia.test.mjs`, 63) sono verdi in tutti e due i giri;
+- rossa in tutti e due: «il giudice scarta le varianti sbagliate e il reel montato esce verde», perché il controllo della forma non scrive il referto fuori dal deposito (ambiente, non lancio);
+- rossa solo nel secondo: S5 «a tempo finito la scheda ferma davvero ComfyUI (arriva /interrupt)», «ComfyUI non è stato fermato allo scadere del tempo». Verde nel primo giro: è una prova instabile, da guardare, minore.
+
+Il commit 827b001d3 del coordinatore, arrivato durante il collaudo, cambia due righe di `lancia.mjs`. `pidVivo` scrive nel registro quando non legge `/proc`; `interrompi` scrive l'errore del noleggio in volo. Il comportamento resta quello: su quel commit ho rifatto P1, P2, P4, P10 e il montaggio «silenzio», con gli stessi risultati. Non cambia niente di questo referto.
+
+I mutanti del costruttore (`test/mutanti-lancia.mjs`), rifatti sulla mia copia in 49 minuti: **41 uccisi su 51, 10 sopravvissuti**, lo stesso numero che dichiara. Come li leggo io:
+
+- **doppioni di un altro controllo**, quindi equivalenti (6): promesse respinte senza gestore (Node 22 le trasforma in eccezioni, che il gestore ce l'hanno); scarico d'emergenza senza scadenza fra i file (resta quella della chiamata); i due L10 che tolgono uno solo dei due strati; i due L7, che si coprono a vicenda (attesa del noleggio in volo e secondo giro della chiusura, 40 s dopo);
+- **prove deboli** (4): il programma è giusto ma nessuna prova lo guarda. Sono l'uscita 4 con macchine rimaste (P3b mostra che c'è), il tempo massimo delle chiamate a vast.ai, il 429 sul noleggio e il prezzo vero oltre 1,25 volte il massimo.
+
+Il costruttore ne conta 7 equivalenti e 3 deboli. Per me uscita 4 e prezzo troppo alto sono deboli: sono controlli di soldi che nessuna prova vede. Non ho verificato se il prezzo troppo alto è coperto anche da `controllaPrezzoOra`.
+
+Due cose che i mutanti non possono vedere. Il `-y` mancante (R1): il difetto è nel codice, e la prova lo difende. E il mutante «traffico vero al posto del più alto», ucciso perché le prove difendono la formula sbagliata (R2).
+
+Anche il mio giro dei mutanti ha lasciato orfani (R8): uno in tondo che in 5 minuti aveva scritto 2,6 GB, poi altri due `lancia.mjs` e un guardiano. Li ho fermati io; il registro da 2,6 GB era nella mia cartella di prova e l'ho tolto.
 
 ### 5. Il verdetto
 
@@ -353,7 +377,7 @@ Media 4,3. I due assi più bassi: Craft (lunghezza) e Cliente & impatto (n8n non
 
 Effetto atteso sul numero che conta, cioè zero difetti che bruciano soldi in produzione: senza R1 il lancio vero avrebbe avuto un solo difensore sulla scheda. Con R1 riparato e la prova pagata riuscita, il caso senza limite (5) diventa improbabile.
 
-Riga ESITO per il quaderno qa: `2026-12-04 23:40 · quarto collaudo lancia.mjs · riparazioni L1-L11 vere in 7 casi su 11, 4 a metà; la riparazione L2 porta un bloccante nuovo (vastai destroy chiede conferma, Aborted con uscita 0) nascosto da un vastai finto · 1 bloccante, 3 gravi · un finto che fa meno del programma vero nasconde proprio il difetto: le prove del CLI vanno fatte col CLI vero contro un server finto · #collaudo #vast #soldi`
+Riga ESITO, scritta anche in fondo al quaderno qa: `2026-12-04 23:44 · quarto collaudo lancia.mjs · riparazioni L1-L11 vere in 7 casi su 11, 4 a metà; la riparazione L2 porta un bloccante nuovo (vastai destroy chiede conferma, Aborted con uscita 0) nascosto da un vastai finto · 1 bloccante, 3 gravi · un finto che fa meno del programma vero nasconde proprio il difetto: le prove del CLI vanno fatte col CLI vero contro un server finto · #collaudo #vast #soldi`
 
 ### Come rifare le prove
 
