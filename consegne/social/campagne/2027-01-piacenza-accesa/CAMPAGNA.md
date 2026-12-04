@@ -26,14 +26,16 @@ La campagna lavora direttamente per le vendite: ogni messaggio ENTRO è un titol
 Il tuo lavoro: rispondere ai messaggi con le risposte pronte, e passare in negozio da chi dice sì. A dicembre molti diranno «a gennaio»: va bene, la campagna lo prevede.
 I 100 € di pubblicità vanno ai titolari di Piacenza, non a tutti i piacentini. Si paga per raggiungere poche persone giuste.
 Il collaudo indipendente del 4 dicembre ha trovato sette errori gravi e diciotto minori, e sono corretti. I due più pesanti: i pezzi dicevano cose che il sito oggi non fa.
+Il ricontrollo ha trovato un errore grave e dieci minori nati dalle correzioni, corretti anche quelli. Il grave: il nome di Pane Quotidiano era scritto fisso, anche se la prima vetrina fosse stata di un altro negozio.
 
 ## Cosa devi fare
 - **Dire sì o no entro domenica 6 dicembre.** Se va bene, il lancio esce lunedì 7 alle 20:30.
 - **Aprire i profili di MyCity e l'account Meta Business prima del 7 dicembre.** Senza profili non si parte.
 - **Firmare il piano dei 100 € di pubblicità.** Ogni sponsorizzazione la fai partire tu.
 - **Chiedere a Pane Quotidiano entro mercoledì 9 dicembre** se la sua vetrina può essere la prima accesa nella via di MyCity, il 10 dicembre. Il messaggio è pronto più sotto. Se dice no, cambio un numero e i testi della via cambiano da soli: si rifanno solo le voci dei reel del 7 e del 28 gennaio.
-- **Decidere due cose, quando vuoi.**
-  - L'app da installare e lo scarico dei contatti dei clienti. Oggi sul sito non ci sono, e i pezzi non li dicono più: dicono che l'ordine arriva per email, con un avviso sul telefono per chi lo attiva. Se li fai costruire, li rimetto.
+- **Decidere tre cose, quando vuoi.**
+  - L'app da installare e lo scarico dei contatti dei clienti. Oggi sul sito non ci sono, e i pezzi non li dicono più: dicono che l'ordine arriva per email, e che l'email si legge anche dal telefono. Se li fai costruire, li rimetto.
+  - L'avviso sul telefono a ogni ordine. Su Android funziona, su iPhone non è provato. Se lo provi su un iPhone vero e arriva, lo rimetto nei pezzi.
   - Il paragone con le piattaforme di consegna, che chiedono dal 15 al 30%. È pubblicità che confronta: l'ho tolto. Se mi dai l'ok, lo rimetto in cinque pezzi.
 
 ## Cosa non ho verificato
@@ -100,7 +102,7 @@ Gennaio ha un pezzo nel feed e tre storie al giorno, dal 2 al 31: 120 pezzi in t
 | lun 4 | Mancano due giorni al sei gennaio. | Il conto alla rovescia verso le luci spente. |
 | gio 7 | Stanotte hanno spento le luci di Natale. | Il rilancio, alle 13. La via di MyCity mostra le vetrine accese a dicembre. |
 | mar 12 | Quanto costa entrare su MyCity? Niente. | La paura del costo, col 10% detto chiaro. |
-| ven 15 | Un ordine su MyCity, passo per passo. | Arriva l'ordine, ti arriva l'avviso, prepari, consegniamo nella fascia scelta. |
+| ven 15 | Un ordine su MyCity, passo per passo. | Arriva l'ordine, ti arriva una email, lo accetti e prepari. Consegniamo noi. |
 | mar 19 | Un'altra app da imparare? No. | La paura della fatica: niente gestionali. |
 | gio 21 | Chi può entrare su MyCity? | Negozi, bar, ristoranti, artigiani. Le catene no. |
 | gio 28 | Nella via di MyCity la prima vetrina è accesa. | Il finale: la seconda vetrina può essere la tua. Cambia da solo con le vetrine accese. |
@@ -196,13 +198,13 @@ python3 consegne/social/campagne/2027-01-piacenza-accesa/pezzi-dicembre-mycity.p
 ```bash
 cd creativi/studio-social && node controlla-calendario.mjs ../../consegne/social/mycity/calendario-campagna-dicembre-2026.json --aggiunta && node controlla-calendario.mjs ../../consegne/social/mycity/calendario-gennaio-2027.json --da 2027-01-02 --a 2027-01-31
 ```
-I generatori si fermano se un testo pubblico contiene una parola vietata (funzione `pubblico`): «zero commissioni», «concorso», «nomina», « ai », «intelligenza artificiale», «scarich», «suona», «benvenut», «c'è tutto», «trova anche», «ordinano», e a gennaio anche «sito del negozio», «si respira», «nient'altro», «gennaio arriva», «saldi», «befana». Si fermano anche se una storia supera 15 parole contando gli apostrofi, o se un reel esce da 9-30 secondi.
+I generatori si fermano se un testo pubblico contiene una parola vietata (funzione `pubblico`): «zero commissioni», «concorso», «nomina», « ai », «intelligenza artificiale», «scarich», «suona», «benvenut», «c'è tutto», «trova anche», «ordinano», «cliente ordina», «avviso sul telefono», «se lo attivi», «li metti tu», «bonifico della settimana», «prepari, e basta», e a gennaio anche «sito del negozio», «si respira», «nient'altro», «gennaio arriva», «saldi», «befana», «clienti nuovi». Si fermano anche se nei testi pubblici compare il nome di un negozio che non è fra le vetrine accese (`NOMI[:N]`). Si fermano anche se una storia supera 15 parole contando gli apostrofi, o se un reel esce da 9-30 secondi.
 
 **Due interruttori in cima ai generatori**
-- `N` e `NOMI`: le vetrine accese. Con `N = 0` (Pane Quotidiano dice no) cambiano da soli: la storia del 10/12, il reel del 6/1 (scena 3), la voce del reel del 7/1, il finale del 28/1 e la sua storia 2; le riserve di gennaio diventano 0. Poi si rilancia `genera-voce-kokoro.py`, che rifà solo le voci con un testo cambiato (7/1 e 28/1).
+- `N` e `NOMI`: le vetrine accese. Il nome della prima vetrina viene sempre da `NOMI[0]`, anche nelle note sul consenso. Con `N = 0` (Pane Quotidiano dice no) i post della via di dicembre non si scrivono, e cambiano da soli: la storia del 10/12, il reel del 6/1 (scena 3), la voce del reel del 7/1, il finale del 28/1 e la sua storia 2; le riserve di gennaio diventano 0. Poi si rilancia `genera-voce-kokoro.py`, che rifà solo le voci con un testo cambiato (7/1 e 28/1).
 - `CONFRONTO = False`: il paragone col 15-30% non esce. Con l'ok di Nicola: `True` in tutti e due i generatori. Cambiano: carosello dell'8/12 (slide 3), storia del 19/12, reel del 12/1 (scena 5: voce da rifare), carosello del 14/1 (slide 6, didascalia, TikTok), storia 3 del 14/1.
 
-**I fatti nelle note** (`da_confermare` di ogni voce): `F_GRATIS` (`pricing.mycity_gratuita`), `F_DIECI` (`pricing.commissione`), `F_CONSEGNA` (`consegna.raggio`, `consegna.fasce-orarie`, `consegna.promessa`, `logistica.bici-consegna`), `F_RITIRO` (`ritiro.in-negozio`), `F_BONIFICO` (`pagamenti.bonifico-contanti-al-negozio`), `F_PAGINA` e `F_CLIENTI` (`prodotto.paletti`, regole 2 e 5; `F_CLIENTI` dice cosa mostra oggi `app/seller/customers/clienti.ts`), `F_AVVISO` (`lib/funzioni-al-lancio.ts`, `APP_INSTALLABILE_ACCESA = false`; cron `send-push` ogni 5 minuti), `F_POSSONO` (ordini consegnati: 0), `F_PREZZI` (`app/seller/products/page.tsx`), `F_INIZIO` (`pricing.mycity_gratuita`), `F_PIATTAFORME` (`CONTESTO_BUSINESS.md` §2.1, solo con `CONFRONTO`), `F_CHI` (`strategia.cliente-core`).
+**I fatti nelle note** (`da_confermare` di ogni voce): `F_GRATIS` (`pricing.mycity_gratuita`), `F_DIECI` (`pricing.commissione`), `F_CONSEGNA` (`consegna.raggio`, `consegna.fasce-orarie`, `consegna.promessa`, `logistica.bici-consegna`), `F_RITIRO` (`ritiro.in-negozio`), `F_BONIFICO` (`pagamenti.bonifico-contanti-al-negozio`), `F_PAGINA` e `F_CLIENTI` (`prodotto.paletti`, regole 2 e 5; `F_CLIENTI` dice cosa mostra oggi `app/seller/customers/clienti.ts`), `F_AVVISO` (`lib/funzioni-al-lancio.ts`, `APP_INSTALLABILE_ACCESA = false`; cron `send-push` ogni 5 minuti), `F_POSSONO` (ordini consegnati: 0), `F_ACCETTA` (il negozio accetta ogni ordine dal sito; `lib/ordini/scadenza-accettazione.ts`), `F_PREZZI` (`app/seller/products/page.tsx`), `F_INIZIO` (`pricing.mycity_gratuita`), `F_PIATTAFORME` (`CONTESTO_BUSINESS.md` §2.1, solo con `CONFRONTO`), `F_CHI` (`strategia.cliente-core`).
 
 **Le durate dei reel:** `allinea_durate()` porta ogni scena ad almeno voce + 0,3 s, leggendo `creativi/studio-social/voci/<id>/durate.json` quando i suoi `testi` sono quelli del calendario (come fa il motore). Ordine: generatore → `genera-voce-kokoro.py` → generatore.
 
@@ -211,7 +213,7 @@ I generatori si fermano se un testo pubblico contiene una parola vietata (funzio
 - Sei vetrine; da 7 in su l'ultima tenda scrive «+N». `natale` tiene acceso il filo delle luci (tutta la fase di dicembre), `spegni` lo spegne (il 7 gennaio).
 - `controlla-calendario.mjs` vuole, da `accese` > 0 e senza `esempio`, una nota in `da_confermare` che citi `via.accese` (la costante `CONTA`).
 
-**Il mercoledì della via:** se è entrata un'attività nuova che vuole comparire, cambia `N` e `NOMI` in cima al generatore del mese, rilancialo, e rimonta i post della via con `node rendi.mjs --calendario ../../consegne/social/mycity/dicembre-via-se-cresce.json --id <id>` (a gennaio `gennaio-riserve.json`). Il post esce al posto del pezzo del giorno. Se nessuno è entrato, non esce.
+**Il mercoledì della via:** se è entrata un'attività nuova che vuole comparire, cambia `N` e `NOMI` in cima al generatore del mese, rilancialo, e rimonta i post della via con `node rendi.mjs --calendario ../../consegne/social/mycity/dicembre-via-se-cresce.json --id <id>` (a gennaio `gennaio-riserve.json`). Il post esce al posto del pezzo del feed del giorno, che il generatore cerca nel calendario base (il 23 dicembre è il reel `mc-2026-12-23-virale`). Se nessuno è entrato, non esce.
 
 **Voci e video:** le voci rifatte dopo il collaudo sono quelle del lancio (7/12) e dei reel del 2, 4, 12, 15, 19 e 28/1 (Kokoro). Le frasi avanzate dalle versioni vecchie sono in `creativi/studio-social/voci-archivio/titolari-prima-del-collaudo/`. I video li rifà una sessione nuova con `bash consegne/social/campagne/2027-01-piacenza-accesa/rimonta-tutto.sh`, che monta anche i post della via di dicembre e di gennaio in `output/riserve/`.
 

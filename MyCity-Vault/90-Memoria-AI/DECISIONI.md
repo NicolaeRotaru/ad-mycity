@@ -2386,3 +2386,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Numeri:** voci aperte da 310 a 374; gravi aperti da 32 a 86. Costo 799,41 $ contro un preventivo atteso di 599,7 $.
 - **Da sapere:** la NicolaeRotaru/ad-mycity#1197 è stata unita alle 22:43 dall'account di Nicola, con dentro il cambio del programma, prima del verdetto del terzo collaudo. La chiusura continua sullo stesso ramo, e l'AD apre la richiesta nuova.
 - **Colore:** 🟡 memoria e registro, firmati da Nicola con la strada B e le risposte delle 20:42.
+
+## 2026-12-04 01:18 — Campagna per i negozianti: corretti gli 11 errori del ricontrollo 🟡
+- **Cosa:** il ricontrollo del collaudo (2026-12-04 01:10) ha trovato 1 errore grave e 10 minori nati dalle correzioni. Corretti tutti nei due generatori; rifatte le voci dei reel del 15 e del 19 gennaio.
+- **Il grave:** il nome di Pane Quotidiano era scritto a mano in 14 testi. Ora viene sempre dalla lista delle vetrine accese, e un controllo ferma i generatori se nei testi compare un negozio che non ha detto sì. Provato con un nome finto: si ferma.
+- **Le scelte che ho preso io, reversibili:**
+  - «Un avviso sul telefono se lo attivi» è tolto: su iPhone non è provato. I pezzi dicono che l'email si legge anche dal telefono. Torna se Nicola lo prova su un iPhone vero (card #292).
+  - I pezzi dicono che l'ordine va accettato dal sito, non solo preparato: il sito annulla l'ordine che nessuno accetta.
+  - Tolti i «clienti nuovi» dentro il 10%: è una promessa di risultato, con 0 ordini consegnati.
+  - Il post della via del 23 dicembre prende il posto del reel delle 18:30, che è il pezzo vero di quel giorno nel calendario base.
+- **Perché:** un nome sbagliato pubblicato è un torto a un negozio vero, e un passaggio di lavoro taciuto diventa una lamentela al primo ordine.

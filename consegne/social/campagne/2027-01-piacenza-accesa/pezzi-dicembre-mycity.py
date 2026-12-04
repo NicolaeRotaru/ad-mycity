@@ -20,6 +20,7 @@ import os
 QUI = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(QUI, '..', '..', 'mycity', 'calendario-campagna-dicembre-2026.json')
 OUT_VIA = os.path.join(QUI, '..', '..', 'mycity', 'dicembre-via-se-cresce.json')
+BASE = os.path.join(QUI, '..', '..', 'mycity', 'calendario-30-giorni.json')  # il calendario base dell'altra sessione
 VOCI = os.path.normpath(os.path.join(QUI, '..', '..', '..', '..', 'creativi', 'studio-social', 'voci'))
 # Il paragone col 15-30% delle piattaforme di consegna è pubblicità comparativa: esce solo con l'ok di Nicola (card #292).
 # Finché è False i testi non lo dicono. Con l'ok: True, e si rigenera (le voci non cambiano: a dicembre non è nei reel).
@@ -39,8 +40,12 @@ NOMI = ['Pane Quotidiano']
 CONTA = ('via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di '
          'pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull\'ultima tenda); via.nomi = i loro nomi, solo col '
          'consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri')
-CONSENSO_PQ = ('il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda '
-               '(la stessa richiesta del benvenuto del 10 dicembre, una card sola)')
+# Il nome della prima vetrina viene SEMPRE da NOMI, mai scritto a mano (collaudo del 4/12, R1).
+CONSENSO_PQ = (('il sì scritto del titolare di ' + NOMI[0] + ': la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda'
+                + (' (card #294)' if NOMI[0] == 'Pane Quotidiano' else '')) if N == 1 else
+               ('il sì scritto di ogni titolare a comparire nella via col nome sulla tenda: ' + ', '.join(NOMI[:N])) if N else
+               'nessuna vetrina accesa: nessun nome da chiedere')
+NOMI_NOTI = {'Pane Quotidiano'} | set(NOMI)  # ogni nome di negozio che può finire nei testi
 RISERVA = 'sostituisce {id} («{titolo}»), che resta archiviato: non si cancella. Su Drive si pubblica questo al suo posto'
 # I fatti che i pezzi dicono al titolare, con la loro casa nel registro dei fatti (regola AR-102).
 F_GRATIS = 'entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita'
@@ -51,8 +56,14 @@ F_CLIENTI = ('i clienti sono del negozio (registro, prodotto.paletti, regola 2).
              'numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, '
              'app/seller/customers/clienti.ts): non dirli finché non esistono')
 F_AVVISO = ('niente app da installare: l\'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, '
-            'APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche '
-            'del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l\'app suona»')
+            'APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal '
+            'telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall\'icona in '
+            'Home e, con l\'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette '
+            'finché non è provato su un iPhone vero (card #292). Mai «l\'app suona»')
+F_ACCETTA = ('il negozio accetta ogni ordine dal sito: l\'email dice «Accettalo o rifiutalo appena puoi». Se nessuno lo accetta, '
+             'il sito lo annulla quando la fascia è passata; la consegna veloce va confermata entro 10 minuti (codice del sito al '
+             '3/12/2026 22:22: lib/ordini/scadenza-accettazione.ts, MINUTI_PER_CONFERMARE_LA_VELOCE). Il lavoro del negoziante è '
+             'accettare e preparare: mai dire che è solo «preparare»')
 F_POSSONO = 'ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa'
 F_PAGINA = 'la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)'
 F_PIATTAFORME = ('le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1), '
@@ -149,7 +160,7 @@ V.append({
         {'titolo': 'Chi fa il lavoro?', 'testo': 'Noi. Passiamo in negozio e prepariamo la tua pagina coi tuoi prodotti. Prima che esca, la guardi e dici sì.', 'foto': 'mc1208-b'},
         {'titolo': 'Chi consegna?', 'testo': 'Noi, in bici, fino a 5 km. Sette fasce, dalle 7:30 alle 21. La consegna la paga il cliente, da 3 €.', 'foto': 'mc1208-c'},
         {'titolo': 'I clienti di chi sono?', 'testo': 'Tuoi. Vedi chi ti compra, quanto spende e l\'ultimo ordine.', 'foto': None},
-        {'titolo': 'Un\'altra app da imparare?', 'testo': 'No, niente da installare. Quando arriva un ordine ti arriva una email, e un avviso sul telefono se lo attivi.', 'foto': None},
+        {'titolo': 'Un\'altra app da imparare?', 'testo': 'No, niente da installare. Quando arriva un ordine ti arriva una email: la vedi anche sul telefono.', 'foto': None},
         {'titolo': 'Come si comincia?', 'testo': 'Scrivi ENTRO in privato. Passiamo noi quando ti è comodo, anche a gennaio.', 'foto': 'mc1208-d'},
     ],
     'foto_ai': [
@@ -168,25 +179,29 @@ V.append({
     'primo_commento': 'Hai una settima domanda? Scrivila qui: rispondiamo a tutti.',
     'etichetta_ai': True,
     'da_confermare': [RISERVA.format(id='mc-2026-12-08-feed', titolo='Ponte dell\'Immacolata: la città che si accende'),
-                      F_GRATIS, F_DIECI, F_PAGINA, F_CONSEGNA, F_CLIENTI, F_AVVISO] + ([F_PIATTAFORME] if CONFRONTO else []) +
+                      F_GRATIS, F_DIECI, F_PAGINA, F_CONSEGNA, F_CLIENTI, F_AVVISO, F_ACCETTA] + ([F_PIATTAFORME] if CONFRONTO else []) +
                      ['alle 20:30 e non alle 13:00: l\'8 dicembre è l\'Immacolata, a pranzo il titolare è al banco col negozio pieno'],
     'stato': 'da_approvare',
 })
 
 # ── mercoledì 16, 23 e 30 dicembre: la via di MyCity, SOLO se si è accesa una vetrina nuova (dicembre-via-se-cresce.json) ──
-UNA = 'La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.'
+UNA = f'La prima vetrina accesa è {NOMI[0]}. La prossima può essere la tua.' if N else ''
 PIU = 'Ogni vetrina accesa è un\'attività di Piacenza entrata su MyCity. La prossima può essere la tua.'
 VIA_SE_CRESCE = []
-for giorno, titolo, apertura in [
+BASE_V = json.load(open(BASE))
+BASE_ID = {v['id'] for v in BASE_V}
+for giorno, titolo, apertura in ([] if N == 0 else [  # con la via buia non si scrive niente, come a gennaio (collaudo del 4/12, R8)
         ('2026-12-16', 'La via di MyCity: 16 dicembre', 'La via di MyCity, al 16 dicembre.'),
         ('2026-12-23', 'La via di MyCity: 23 dicembre', 'La via di MyCity, a due giorni da Natale.'),
-        ('2026-12-30', 'La via di MyCity: 30 dicembre', 'La via di MyCity, l\'ultimo mercoledì del 2026.')]:
+        ('2026-12-30', 'La via di MyCity: 30 dicembre', 'La via di MyCity, l\'ultimo mercoledì del 2026.')]):
+    feed = [v['id'] for v in BASE_V if v['giorno'] == giorno and v['formato'] != 'storia']  # il 23 è «-virale» (R2)
+    assert len(feed) == 1, (giorno, feed)
     testo = UNA if N == 1 else PIU
-    corpo = ('Per ora la vetrina accesa è una: Pane Quotidiano.' if N == 1 else
+    corpo = (f'Per ora la vetrina accesa è una: {NOMI[0]}.' if N == 1 else
              'Ogni vetrina accesa è un\'attività di Piacenza entrata su MyCity, che ci ha detto sì a comparire qui. I nomi sono sulle tende.')
     VIA_SE_CRESCE.append({
         'id': f'mc-{giorno}-campagna', 'marchio': 'mycity', 'giorno': giorno, 'ora': '13:00', 'formato': 'post',
-        'canali': ['instagram', 'facebook', 'tiktok'], 'campagna': CAMPAGNA, 'sostituisce': f'mc-{giorno}-feed',
+        'canali': ['instagram', 'facebook', 'tiktok'], 'campagna': CAMPAGNA, 'sostituisce': feed[0],
         'pilastro': PILASTRO, 'obiettivo': 'messaggi ENTRO', 'titolo': titolo, 'gancio': titolo,
         'slide': [{'titolo': titolo, 'testo': testo, 'foto': None, 'via': {'accese': N, 'nomi': NOMI[:N]}}],
         'foto_ai': [], 'musica': {'umore': 'calmo', 'bpm': 84},
@@ -197,7 +212,7 @@ for giorno, titolo, apertura in [
                          f'{titolo}: le attività di Piacenza entrate su MyCity. La prossima può essere la tua. Scrivi ENTRO. #piacenza #negozipiacenza'),
         'hashtag': HASH, 'cta': 'Scrivi ENTRO in privato', 'link': None, 'primo_commento': None,
         'etichetta_ai': False,
-        'da_confermare': ['ESCE SOLO SE dal mercoledì prima si è accesa una vetrina nuova: si rigenera con N vero e prende il posto del pezzo del feed del giorno (' + f'mc-{giorno}-feed' + ', che resta archiviato). Se le vetrine sono le stesse, non esce: la stessa vetrina ogni settimana dice «non entra nessuno»',
+        'da_confermare': ['ESCE SOLO SE dal mercoledì prima si è accesa una vetrina nuova: si rigenera con N vero e prende il posto del pezzo del feed del giorno (' + feed[0] + ', che resta archiviato). Se le vetrine sono le stesse, non esce: la stessa vetrina ogni settimana dice «non entra nessuno»',
                           'testo della slide se le vetrine accese sono più di una: «' + PIU + '»; con una sola: «' + UNA + '»',
                           CONTA, CONSENSO_PQ, F_GRATIS, F_DIECI],
         'stato': 'da_approvare',
@@ -210,13 +225,13 @@ STORIE = {  # giorno: (testo ≤15 parole, adesivo, testo dell'adesivo, opzioni 
     '07': ('Hai un negozio a Piacenza? Da stasera ti raccontiamo MyCity in una domanda al giorno.', D, 'La tua domanda su MyCity', None, None, []),
     '08': ('Quanto costa entrare su MyCity? Niente. Paghi il 10% solo su quello che vendi.', D, 'Chiedici quello che vuoi', None, None, [F_GRATIS, F_DIECI]),
     '09': ('La via di MyCity è ancora buia. Ogni vetrina accesa sarà un negozio vero.', D, 'Vuoi accendere la tua?', None, {'accese': 0}, []),
-    '10': (('La prima vetrina accesa nella via di MyCity è Pane Quotidiano.', 'nessuno', None, None, VIA, [CONSENSO_PQ]) if N else
+    '10': ((f'La prima vetrina accesa nella via di MyCity è {NOMI[0]}.', D, 'Vuoi accendere la tua?', None, VIA, [CONSENSO_PQ]) if N else
            ('Chi entra per primo accende la prima vetrina della via di MyCity.', D, 'Vuoi accendere la tua?', None, VIA, [])),
     '11': ('Chi prepara la pagina? Noi, in negozio. Tu guardi l\'anteprima e dici sì.', D, 'Altre domande?', None, None, [F_PAGINA]),
     '12': ('Chi consegna? Noi, in bici, fino a 5 km dal tuo negozio.', D, 'Altre domande?', None, None, [F_CONSEGNA]),
     '13': ('Un cliente ti ha mai chiesto di portargli la spesa a casa?', 'sondaggio', 'La spesa a casa', ['Sì', 'No'], None, []),
     '14': ('I clienti restano tuoi: vedi chi ti compra, quanto spende e l\'ultimo ordine.', D, 'Altre domande?', None, None, [F_CLIENTI]),
-    '15': ('Niente app da installare: l\'ordine ti arriva per email, e sul telefono se vuoi.', D, 'Altre domande?', None, None, [F_AVVISO]),
+    '15': ('Niente da installare: l\'ordine ti arriva per email, anche sul telefono.', D, 'Altre domande?', None, None, [F_AVVISO]),
     '16': ('Il cliente può anche ritirare in negozio: per lui niente consegna da pagare.', D, 'Altre domande?', None, None, [F_RITIRO]),
     '17': ('Dicembre è pieno, lo sappiamo. Scrivi ENTRO adesso: passiamo quando ti è comodo.', D, 'Scrivi ENTRO', None, None, []),
     '18': ('Cosa c\'è nel 10%? La tua pagina su MyCity, la cassa e la consegna.', D, 'Altre domande?', None, None, [F_DIECI]),
@@ -226,11 +241,11 @@ STORIE = {  # giorno: (testo ≤15 parole, adesivo, testo dell'adesivo, opzioni 
     '20': ('Quante ore stai al banco in un giorno?', 'sondaggio', 'Le tue ore al banco', ['Fino a 8', 'Più di 8'], None, []),
     '21': ('Settimana di Natale: tu pensa al banco. La pagina su MyCity la prepariamo noi.', D, 'Scrivi ENTRO', None, None, [F_PAGINA]),
     '22': ('Chi può entrare? Negozi, bar, ristoranti, artigiani. Le catene no.', D, 'La tua attività?', None, None, [F_CHI]),
-    '23': ('Quando arrivano i soldi? Ogni lunedì, col bonifico della settimana prima.', D, 'Altre domande?', None, None, [F_BONIFICO]),
+    '23': ('Quando arrivano i soldi? Ogni lunedì, col bonifico delle consegne della settimana prima.', D, 'Altre domande?', None, None, [F_BONIFICO]),
     '24': ('Vigilia: grazie a chi tiene aperto fino a stasera.', 'nessuno', None, None, None, []),
     '25': ('Buon Natale da MyCity a tutti i negozi di Piacenza.', 'nessuno', None, None, None, []),
     '26': ('Santo Stefano: a gennaio la gente esce meno. Il telefono, invece, lo guarda sempre.', D, 'Scrivi ENTRO', None, None, []),
-    '27': ('Un cliente può ordinare la sera, tu prepari quando apri. Consegniamo noi.', D, 'Altre domande?', None, None, [F_CONSEGNA, F_POSSONO]),
+    '27': ('Un cliente può ordinare la sera: tu lo accetti e prepari quando apri.', D, 'Altre domande?', None, None, [F_CONSEGNA, F_POSSONO, F_ACCETTA]),
     '28': ('Ultima settimana dell\'anno: la prossima vetrina accesa può essere la tua.', D, 'Scrivi ENTRO', None, None, []),
     '29': ('Cosa ti frena dall\'entrare su MyCity? Scrivilo: rispondiamo a tutti.', D, 'Cosa ti frena?', None, None, []),
     '30': ('Fine anno: scrivi ENTRO, e a gennaio passiamo noi in negozio.', D, 'Scrivi ENTRO', None, None, [F_PAGINA]),
@@ -241,11 +256,12 @@ for gg, (testo, adesivo, adesivo_testo, opzioni, via, fatti) in STORIE.items():
     giorno = ('2027-01-' if gg == '01' else '2026-12-') + gg
     assert len(testo.replace("'", "' ").split()) <= 15, (gg, testo)  # gli apostrofi contano come una parola in più
     st = {'testo': testo, 'adesivo': adesivo, 'adesivo_testo': adesivo_testo, 'opzioni': opzioni, 'foto': None}
+    assert f'mc-{giorno}-storia-3' in BASE_ID, giorno  # la storia che sostituisce esiste davvero (R2)
     dc = list(fatti) + [f'prende il posto di mc-{giorno}-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno']
     if via is not None:
         st['via'] = dict(via)
     if gg == '10':
-        dc.append('se Pane Quotidiano non dice sì: N = 0 nel generatore, e il testo diventa «Chi entra per primo accende la prima vetrina della via di MyCity»')
+        dc.append('se il primo negozio non dice sì: N = 0 nel generatore, e il testo diventa «Chi entra per primo accende la prima vetrina della via di MyCity»')
     V.append({
         'id': f'mc-{giorno}-storia-4', 'marchio': 'mycity', 'giorno': giorno, 'ora': '20:30', 'formato': 'storia',
         'canali': ['instagram', 'facebook'], 'campagna': CAMPAGNA, 'sostituisce': f'mc-{giorno}-storia-3',
@@ -293,8 +309,11 @@ def pubblico(v):  # solo i testi che il pubblico vede: le note per chi pubblica 
 
 testo_tutto = ' ' + ' '.join(pubblico(v) for v in V + VIA_SE_CRESCE).lower() + ' '
 for vietata in ('zero commissioni', 'concorso', 'nomina', 'scrivi il nome della bottega', ' ai ', 'intelligenza artificiale',
-                'scarich', 'suona', 'benvenut', 'c\'è tutto', 'trova anche', 'ordinano'):
+                'scarich', 'suona', 'benvenut', 'c\'è tutto', 'trova anche', 'ordinano', 'cliente ordina',
+                'avviso sul telefono', 'se lo attivi', 'li metti tu', 'bonifico della settimana', 'prepari, e basta'):
     assert vietata not in testo_tutto, f'parola da non usare coi titolari: {vietata}'
+for nome in sorted(NOMI_NOTI - set(NOMI[:N])):  # un negozio che non ha detto sì non compare mai (collaudo del 4/12, R1)
+    assert nome.lower() not in testo_tutto, f'nome di un negozio che non è fra le vetrine accese: {nome}'
 if not CONFRONTO:
     assert '15' not in testo_tutto.replace('2015', ''), 'il paragone col 15-30% esce solo con l\'ok di Nicola'
 V.sort(key=lambda v: (v['giorno'], v['ora']))

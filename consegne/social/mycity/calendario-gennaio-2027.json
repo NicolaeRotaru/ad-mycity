@@ -899,7 +899,7 @@
   "storia": {
    "testo": "Oggi si spengono le luci di Natale. Buona Epifania a chi apre.",
    "adesivo": "domanda",
-   "adesivo_testo": "Oggi sei aperto?",
+   "adesivo_testo": "La tua domanda su MyCity",
    "opzioni": null,
    "foto": null
   },
@@ -908,13 +908,13 @@
   "didascalia": null,
   "testo_tiktok": null,
   "hashtag": [],
-  "cta": "Oggi sei aperto?",
+  "cta": "La tua domanda su MyCity",
   "link": null,
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
@@ -955,7 +955,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
@@ -1073,7 +1073,7 @@
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
    "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare",
@@ -1121,7 +1121,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
@@ -1160,7 +1160,7 @@
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
@@ -1288,7 +1288,7 @@
    "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
    "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
    "se Pane Quotidiano non dice sì: N = 0 nel generatore, la scena 3 mostra la via con 0 vetrine accese e la voce dice «… Ogni vetrina accesa sarà un'attività entrata»: si rifà la voce (genera-voce-kokoro.py la rifà da sola, perché il testo cambia)",
    "pubblicità: è il pezzo da sponsorizzare ai titolari di Piacenza (piano dei 100 €)"
@@ -1351,7 +1351,7 @@
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
@@ -1397,7 +1397,7 @@
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
@@ -1598,7 +1598,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall'icona in Home e, con l'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette finché non è provato su un iPhone vero (card #292). Mai «l'app suona»",
    "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa"
   ],
   "stato": "da_approvare"
@@ -1637,8 +1637,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Sabato, il banco è pieno. Intanto un cliente può ordinare dal telefono.\nTi arriva una email, e un avviso sul telefono se lo attivi: niente app da installare. Tu prepari, noi consegniamo nella fascia scelta dal cliente.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "Il banco è pieno e un cliente può ordinare dal telefono: su MyCity ti arriva l'avviso, tu prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Sabato, il banco è pieno. Intanto un cliente può ordinare dal telefono.\nTi arriva una email, che vedi anche sul telefono: niente app da installare. Tu lo accetti e prepari, noi consegniamo nella fascia scelta dal cliente.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Il banco è pieno e un cliente può ordinare dal telefono: su MyCity ti arriva una email, tu accetti e prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -1650,7 +1650,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall'icona in Home e, con l'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette finché non è provato su un iPhone vero (card #292). Mai «l'app suona»",
    "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
@@ -1693,7 +1693,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall'icona in Home e, con l'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette finché non è provato su un iPhone vero (card #292). Mai «l'app suona»",
    "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa"
   ],
   "stato": "da_approvare"
@@ -1730,7 +1730,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall'icona in Home e, con l'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette finché non è provato su un iPhone vero (card #292). Mai «l'app suona»",
    "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa"
   ],
   "stato": "da_approvare"
@@ -2428,7 +2428,7 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Il cliente ordina dal telefono e passa a ritirare",
+  "titolo": "Il cliente può ordinare dal telefono e passare a ritirare",
   "gancio": "Ordina dal telefono, ritira in negozio.",
   "slide": [
    {
@@ -2619,7 +2619,7 @@
     "foto": "mc0114-b"
    },
    {
-    "titolo": "I clienti nuovi.",
+    "titolo": "Farti trovare.",
     "testo": "Chi cerca a Piacenza un posto dove ordinare può trovare anche te.",
     "foto": null
    },
@@ -2655,8 +2655,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Cosa c'è dentro il 10%? Non è solo la consegna: sono la tua pagina su MyCity, la cassa, la consegna in bici fino a 5 km e i clienti nuovi.\n\nSu MyCity paghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già: te lo diciamo chiaro. Se non vendi niente, non paghi niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "Cosa c'è nel 10% di MyCity: pagina, cassa, consegna e clienti nuovi. Paghi solo quando vendi. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Cosa c'è dentro il 10%? Non è solo la consegna: sono la tua pagina su MyCity, la cassa e la consegna in bici fino a 5 km.\n\nSu MyCity paghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già: te lo diciamo chiaro. Se non vendi niente, non paghi niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Cosa c'è nel 10% di MyCity: pagina, cassa e consegna. Paghi solo quando vendi. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -2782,7 +2782,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall'icona in Home e, con l'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette finché non è provato su un iPhone vero (card #292). Mai «l'app suona»",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna"
   ],
   "stato": "da_approvare"
@@ -2822,7 +2822,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall'icona in Home e, con l'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette finché non è provato su un iPhone vero (card #292). Mai «l'app suona»",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna"
   ],
   "stato": "da_approvare"
@@ -2853,28 +2853,28 @@
     "voce": "Un ordine su MyCity, passo per passo."
    },
    {
-    "durata": 4.0,
+    "durata": 4.5,
     "testo": "1. Arriva l'ordine.",
     "sotto": null,
     "foto": "mc0115v-b",
     "stile": "numero",
-    "voce": "Uno: il cliente ordina dal telefono, anche a negozio chiuso."
+    "voce": "Uno: il cliente può ordinare dal telefono, anche a negozio chiuso."
    },
    {
     "durata": 4,
-    "testo": "2. Ti arriva l'avviso.",
+    "testo": "2. Ti arriva una email.",
     "sotto": null,
     "foto": "mc0115v-c",
     "stile": "numero",
-    "voce": "Due: ti arriva una email, e un avviso sul telefono se lo attivi."
+    "voce": "Due: ti arriva una email, e la vedi anche sul telefono."
    },
    {
-    "durata": 3,
-    "testo": "3. Prepari.",
+    "durata": 4.0,
+    "testo": "3. Accetti e prepari.",
     "sotto": null,
     "foto": "mc0115v-d",
     "stile": "numero",
-    "voce": "Tre: prepari, con calma, quello che ha chiesto."
+    "voce": "Tre: lo accetti dal sito, e prepari quello che ha chiesto."
    },
    {
     "durata": 4,
@@ -2929,8 +2929,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Come funziona un ordine su MyCity, passo per passo:\n1. Il cliente ordina dal telefono, anche a negozio chiuso.\n2. Ti arriva una email, e un avviso sul telefono se lo attivi: niente app da installare.\n3. Tu prepari.\n4. Consegniamo noi, in bici, nella fascia che il cliente ha scelto, fino a 5 km. La consegna la paga il cliente, da 3 €.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "Un ordine su MyCity: arriva, ti avvisiamo, tu prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Come funziona un ordine su MyCity, passo per passo:\n1. Il cliente può ordinare dal telefono, anche a negozio chiuso.\n2. Ti arriva una email, che vedi anche sul telefono: niente app da installare.\n3. Lo accetti dal sito, e prepari.\n4. Consegniamo noi, in bici, nella fascia che il cliente ha scelto, fino a 5 km. La consegna la paga il cliente, da 3 €.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Un ordine su MyCity: arriva per email, tu lo accetti e prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -2942,14 +2942,16 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall'icona in Home e, con l'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette finché non è provato su un iPhone vero (card #292). Mai «l'app suona»",
+   "il negozio accetta ogni ordine dal sito: l'email dice «Accettalo o rifiutalo appena puoi». Se nessuno lo accetta, il sito lo annulla quando la fascia è passata; la consegna veloce va confermata entro 10 minuti (codice del sito al 3/12/2026 22:22: lib/ordini/scadenza-accettazione.ts, MINUTI_PER_CONFERMARE_LA_VELOCE). Il lavoro del negoziante è accettare e preparare: mai dire che è solo «preparare»",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
    "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare",
   "formato_virale": "Un ordine su MyCity, passo per passo",
-  "perche_virale": "Mostra il lavoro vero del titolare in quattro passi: l'unico suo è «prepari». Per chi sta 10 ore al banco è il motivo per dire sì.",
+  "perche_virale": "Mostra il lavoro vero del titolare in quattro passi: i suoi sono accettare e preparare. Per chi sta 10 ore al banco è il motivo per dire sì.",
   "loop": "Finisce sull'invito e ricomincia dalla prima scena.",
   "commento": "Hai un negozio a Piacenza? Scrivici ENTRO in privato.",
   "video_ai": [
@@ -2984,10 +2986,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): Arriva l'ordine, ti arriva l'avviso, prepari, consegniamo nella fascia scelta.",
-  "gancio": "Arriva l'ordine, ti arriva l'avviso, prepari, consegniamo nella fascia scelta.",
+  "titolo": "Storia 20:30 (dopo la chiusura): Arriva l'ordine, ti arriva una email, lo accetti e prepari. Consegniamo noi.",
+  "gancio": "Arriva l'ordine, ti arriva una email, lo accetti e prepari. Consegniamo noi.",
   "storia": {
-   "testo": "Arriva l'ordine, ti arriva l'avviso, prepari, consegniamo nella fascia scelta.",
+   "testo": "Arriva l'ordine, ti arriva una email, lo accetti e prepari. Consegniamo noi.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -3003,7 +3005,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall'icona in Home e, con l'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette finché non è provato su un iPhone vero (card #292). Mai «l'app suona»",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna"
   ],
   "stato": "da_approvare"
@@ -3301,7 +3303,7 @@
   "slide": [
    {
     "titolo": "Chi consegna? Noi.",
-    "testo": "Sette fasce, dalle 7:30 alle 21. La consegna la paga il cliente, da 3 €. Tu prepari, e basta.",
+    "testo": "Sette fasce, dalle 7:30 alle 21. La consegna la paga il cliente, da 3 €. Tu accetti l'ordine e prepari: la consegna è nostra.",
     "foto": "mc0117-a"
    }
   ],
@@ -3316,7 +3318,7 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Chi consegna? Noi, in bici, fino a 5 km dal tuo negozio, in sette fasce dalle 7:30 alle 21.\nLa consegna la paga il cliente, da 3 €. Tu prepari, e basta.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "didascalia": "Chi consegna? Noi, in bici, fino a 5 km dal tuo negozio, in sette fasce dalle 7:30 alle 21.\nLa consegna la paga il cliente, da 3 €. Tu accetti l'ordine e prepari: la consegna è nostra.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
   "testo_tiktok": "Chi consegna per i negozi di Piacenza su MyCity? Noi, in bici, fino a 5 km. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
@@ -3601,7 +3603,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»"
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall'icona in Home e, con l'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette finché non è provato su un iPhone vero (card #292). Mai «l'app suona»"
   ],
   "stato": "da_approvare"
  },
@@ -3640,7 +3642,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»"
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall'icona in Home e, con l'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette finché non è provato su un iPhone vero (card #292). Mai «l'app suona»"
   ],
   "stato": "da_approvare"
  },
@@ -3679,11 +3681,11 @@
    },
    {
     "durata": 4,
-    "testo": "E sul telefono, se vuoi.",
+    "testo": "Niente gestionali.",
     "sotto": null,
     "foto": "mc0119v-c",
     "stile": "frase",
-    "voce": "E con un avviso sul telefono, se lo attivi. Niente gestionali."
+    "voce": "Niente gestionali: la email la leggi anche dal telefono."
    },
    {
     "durata": 5.0,
@@ -3746,7 +3748,7 @@
    "umore": "calmo",
    "bpm": 82
   },
-  "didascalia": "Un'altra app da imparare? No. Su MyCity non c'è niente da installare: quando arriva un ordine ti arriva una email, e un avviso sul telefono se lo attivi. Niente gestionali.\n\nLa pagina del negozio la prepariamo noi: tu guardi l'anteprima e dici sì. Tu continui a fare quello che sai fare, stare al banco, a Piacenza.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "didascalia": "Un'altra app da imparare? No. Su MyCity non c'è niente da installare: quando arriva un ordine ti arriva una email, che leggi anche dal telefono. Niente gestionali.\n\nLa pagina del negozio la prepariamo noi: tu guardi l'anteprima e dici sì. Tu continui a fare quello che sai fare, stare al banco, a Piacenza.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
   "testo_tiktok": "Un'altra app da imparare? No: su MyCity niente da installare, l'ordine ti arriva per email. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
@@ -3759,7 +3761,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall'icona in Home e, con l'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette finché non è provato su un iPhone vero (card #292). Mai «l'app suona»",
    "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
    "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
@@ -3820,7 +3822,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»"
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva al negozio con una email, che il negoziante legge anche dal telefono. Le notifiche del browser (cron send-push ogni 5 minuti) su Android funzionano; su iPhone passano dall'icona in Home e, con l'app spenta, non è provato che arrivino (collaudo del 4/12, R4): «un avviso sul telefono» non si promette finché non è provato su un iPhone vero (card #292). Mai «l'app suona»"
   ],
   "stato": "da_approvare"
  },
@@ -4006,10 +4008,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 08:00 (prima di aprire): Chi può entrare? Negozi, bar, ristoranti, artigiani. Le catene no.",
-  "gancio": "Chi può entrare? Negozi, bar, ristoranti, artigiani. Le catene no.",
+  "titolo": "Storia 08:00 (prima di aprire): Bar, ristoranti, artigiani: chi vende qualcosa a Piacenza può entrare. Le catene no.",
+  "gancio": "Bar, ristoranti, artigiani: chi vende qualcosa a Piacenza può entrare. Le catene no.",
   "storia": {
-   "testo": "Chi può entrare? Negozi, bar, ristoranti, artigiani. Le catene no.",
+   "testo": "Bar, ristoranti, artigiani: chi vende qualcosa a Piacenza può entrare. Le catene no.",
    "adesivo": "domanda",
    "adesivo_testo": "La tua attività?",
    "opzioni": null,
@@ -4260,10 +4262,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 08:00 (prima di aprire): Quando arrivano i soldi? Ogni lunedì, col bonifico della settimana prima.",
-  "gancio": "Quando arrivano i soldi? Ogni lunedì, col bonifico della settimana prima.",
+  "titolo": "Storia 08:00 (prima di aprire): Il cliente paga in contanti alla consegna. Il lunedì dopo ti facciamo il bonifico.",
+  "gancio": "Il cliente paga in contanti alla consegna. Il lunedì dopo ti facciamo il bonifico.",
   "storia": {
-   "testo": "Quando arrivano i soldi? Ogni lunedì, col bonifico della settimana prima.",
+   "testo": "Il cliente paga in contanti alla consegna. Il lunedì dopo ti facciamo il bonifico.",
    "adesivo": "domanda",
    "adesivo_testo": "Altre domande?",
    "opzioni": null,
@@ -4343,7 +4345,7 @@
    "bpm": 84
   },
   "didascalia": "Quando arrivano i soldi? Ogni lunedì: il lunedì ti facciamo il bonifico delle consegne della settimana prima.\n\nUn esempio: un ordine consegnato giovedì 14 gennaio viene pagato lunedì 18. Il conto è semplice: il 10% su quello che vendi tramite MyCity. Entrare non costa niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "Quando arrivano i soldi su MyCity? Ogni lunedì, col bonifico della settimana prima. Per i negozi di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "testo_tiktok": "Quando arrivano i soldi su MyCity? Ogni lunedì, col bonifico delle consegne della settimana prima. Per i negozi di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -4745,7 +4747,7 @@
    },
    {
     "durata": 3.5,
-    "testo": "Tu prepari quando apri.",
+    "testo": "Lo accetti e prepari quando apri.",
     "sotto": "Noi consegniamo nella fascia scelta.",
     "foto": "mc0124v-d",
     "stile": "frase"
@@ -4801,8 +4803,8 @@
    "umore": "calmo",
    "bpm": 78
   },
-  "didascalia": "Dopo la chiusura, la serranda è abbassata. Ma i clienti possono ordinare lo stesso, dal telefono, anche la sera.\n\nTu prepari quando apri; noi consegniamo nella fascia che il cliente ha scelto. Entrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "Dopo la chiusura i clienti possono ordinare lo stesso: tu prepari quando apri, noi consegniamo. MyCity, Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Dopo la chiusura, la serranda è abbassata. Ma i clienti possono ordinare lo stesso, dal telefono, anche la sera.\n\nTu lo accetti e prepari quando apri; noi consegniamo nella fascia che il cliente ha scelto. Entrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Dopo la chiusura i clienti possono ordinare lo stesso: tu accetti e prepari quando apri, noi consegniamo. MyCity, Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -4838,10 +4840,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): Dopo la chiusura i clienti possono ordinare. Tu prepari quando apri.",
-  "gancio": "Dopo la chiusura i clienti possono ordinare. Tu prepari quando apri.",
+  "titolo": "Storia 20:30 (dopo la chiusura): Dopo la chiusura i clienti possono ordinare. Tu accetti e prepari quando apri.",
+  "gancio": "Dopo la chiusura i clienti possono ordinare. Tu accetti e prepari quando apri.",
   "storia": {
-   "testo": "Dopo la chiusura i clienti possono ordinare. Tu prepari quando apri.",
+   "testo": "Dopo la chiusura i clienti possono ordinare. Tu accetti e prepari quando apri.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -5284,7 +5286,7 @@
   "slide": [
    {
     "titolo": "I prezzi li decidi tu.",
-    "testo": "Sulla tua pagina i prezzi li metti tu, e li cambi quando vuoi. Il 10% solo su quello che vendi.",
+    "testo": "Sulla tua pagina i prezzi li decidi tu, e li cambi quando vuoi. Il 10% solo su quello che vendi.",
     "foto": "mc0127-a"
    }
   ],
@@ -5299,7 +5301,7 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Su MyCity i prezzi li decidi tu: li metti nella tua pagina e li cambi quando vuoi, come in negozio.\n\nPaghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già: te lo diciamo chiaro. Entrare non costa niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "didascalia": "Su MyCity i prezzi li decidi tu, e li cambi quando vuoi, come in negozio.\n\nPaghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già: te lo diciamo chiaro. Entrare non costa niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
   "testo_tiktok": "Su MyCity i prezzi li decide il negozio. Entrare non costa niente. Per le attività di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
@@ -5370,10 +5372,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): I prezzi li metti tu e li cambi quando vuoi. Il 10% solo sul venduto.",
-  "gancio": "I prezzi li metti tu e li cambi quando vuoi. Il 10% solo sul venduto.",
+  "titolo": "Storia 20:30 (dopo la chiusura): I prezzi li decidi tu, e li cambi quando vuoi. Il 10% solo sul venduto.",
+  "gancio": "I prezzi li decidi tu, e li cambi quando vuoi. Il 10% solo sul venduto.",
   "storia": {
-   "testo": "I prezzi li metti tu e li cambi quando vuoi. Il 10% solo sul venduto.",
+   "testo": "I prezzi li decidi tu, e li cambi quando vuoi. Il 10% solo sul venduto.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -5426,7 +5428,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)"
   ],
   "stato": "da_approvare"
  },
@@ -5469,7 +5471,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)"
   ],
   "stato": "da_approvare"
  },
@@ -5583,7 +5585,7 @@
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
    "il finale cambia con le vetrine accese alla data: 0 «La via aspetta la prima vetrina», 1 «La prima vetrina è accesa», più di una «La via che abbiamo acceso insieme». Si rigenera con N vero e si rifà la voce",
    "pubblicità: si sponsorizza (4 €) solo se le vetrine accese sono più di una; con una sola o nessuna i 4 € tornano nella riserva",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)"
   ],
   "stato": "da_approvare",
   "formato_virale": "La prima vetrina è accesa: la seconda può essere la tua",
@@ -5642,7 +5644,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)"
   ],
   "stato": "da_approvare"
  },
