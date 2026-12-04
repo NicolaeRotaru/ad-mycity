@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-04 17:40
+aggiornato: 2026-12-04 22:05
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Le dodici voci europee dentro MyCity: il contatore è pronto da unire (aperto 2026-12-04 21:40, aggiornato 22:05).** Nicola, alle 21:20: «possiamo inserire dentro MyCity tutte e 12». Undici voci delle dodici possono stare in MyCity; la linea internet è del negozio. Si fa un pezzo alla volta, perché il documento del business vieta «dodici funzioni in parallelo». Alle 21:45 Nicola ha scelto il primo: il contatore nel pannello del negozio. È nella mycity#420, ed è severo apposta. Una voce conta solo se è vera nei dati. Un negozio che ha venduto senza abbonamento vede 1 su 12. Col Base e i canali scritti ne vede 4. **Tocca a te:** unire la #420, poi scegliere il pezzo dopo (proposta: la lista dei clienti da scaricare, che chiude anche un buco sulla regola 2 dei paletti). Non verificato: il bando del Comune (sito bloccato da qui) e il riquadro su una pagina vera col database. Piano: `consegne/strategia/2026-12-04-dodici-voci-europee.md`.
 
 **Chi comanda davvero i negozi: la mappa è pronta, aspetta tre scelte (aperto 2026-12-04 17:00).** Nicola ha chiesto di capire gli obiettivi di chi comanda i negozi, per lavorare con loro. La conclusione: ogni ente sopra i negozi deve portare un numero a chi sta sopra di lui, e oggi gli manca. Il Comune ha solo gli sfitti del centro: 364 su circa 1.500 a dicembre 2026. La Camera deve rendicontare il 20% in più di diritto annuale. Confesercenti ha chiesto a Roma «piattaforme digitali locali» per i negozi fisici. In primavera si vota per il Comune, quindi con lui si lavora entro fine febbraio. Tre scelte sono in coda. La #311 sono le telefonate di ascolto alle quattro associazioni e alla Camera. La #313 è «il conto del commercio». La #314 è la neutralità elettorale. La proposta all'Università Cattolica si fa a gennaio: la sua carta nasce allora, perché la coda era al limite di grandezza. Dove: `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Le ricerche grezze stanno in `docs/ricerca/2026-12-04-chi-comanda-i-negozi/`.
 
