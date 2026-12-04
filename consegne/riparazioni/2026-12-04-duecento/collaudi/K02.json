@@ -5,8 +5,8 @@
     "R06",
     "R11"
   ],
-  "aggiornato": "2026-12-05 00:04",
-  "finita": false,
+  "aggiornato": "2026-12-05 00:05",
+  "finita": true,
   "voci": [
     {
       "id": "R06-001",
@@ -21,7 +21,7 @@
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R06-001 --base 047f4fae051281f626fdd406f61610052044fbfb^ --file 'app/admin/payouts/page.tsx,lib/guadagni/negozio.ts' --prove 'tests/unit/riparazione-r06-resi-e-reclami-non-letti.test.ts' --json"
       },
-      "nota": "qa3 (chiude_tutta): fatta cadere la lettura dei reclami con 4 negozi (ritiro al banco, reclamo vero sulla riga, reso letto, solo carta): ogni riga ha l etichetta giusta, «non so» dove serve, nessun «Bonifico fatto»."
+      "nota": "qa3 (chiude_tutta): fatta cadere la lettura dei reclami con 4 negozi (ritiro al banco, reclamo vero sulla riga, reso letto, solo carta): ogni riga ha l etichetta giusta, «non so» dove serve, nessun «Bonifico fatto». qa4 (nata_rotta): pagina vera con 13 ordini su 2 negozi: a lettura riuscita l HTML è identico alla base byte per byte; con reclami non letti e resi letti, il reso vero resta «reclamo o contestazione»; 27 file di prove vicine verdi (171 casi)."
     },
     {
       "id": "R06-002",
@@ -36,7 +36,7 @@
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R06-002 --base a37e536fd2a84b493af338f299340f40f56e3c7c^ --file 'seeds/005_admin_and_rider.sql,seeds/007_mycity_seller.sql' --prove 'tests/sql/rls/riparazione-r06-le-semine-non-staccano-il-negozio.test.sql' --sql k02_r06_002_rimessa --json"
       },
-      "nota": "qa3 (chiude_tutta): la prova è rossa con le semine della base e verde con quelle di R06; tutte le semine 001…007 due volte con dati attaccati: MyCity e il fattorino restano attaccati. Manca il pezzo del fix che chiede di portare il negozio MyCity in una migrazione (onda delle migrazioni). Accanto, stesso schema non coperto: seeds/006_admin_swap.sql:37-38 cancella ancora l admin demo (reclamo chiuso, registro e approvazione da 1 a 0) e seeds/001_piacenza_stores.sql:121-126 cancella i prodotti demo."
+      "nota": "qa3 (chiude_tutta): la prova è rossa con le semine della base e verde con quelle di R06; tutte le semine 001…007 due volte con dati attaccati: MyCity e il fattorino restano attaccati. Manca il pezzo del fix che chiede di portare il negozio MyCity in una migrazione (onda delle migrazioni). Accanto, stesso schema non coperto: seeds/006_admin_swap.sql:37-38 cancella ancora l admin demo (reclamo chiuso, registro e approvazione da 1 a 0) e seeds/001_piacenza_stores.sql:121-126 cancella i prodotti demo. qa4 (nata_rotta) regge: le 7 semine su un database vuoto danno lo stesso risultato della base, secondo e terzo giro stabili (anche 007 prima di 005), harness r12 verde, ruolo, approvazione e nome del negozio cambiati a mano rimessi giusti."
     },
     {
       "id": "R07-001",
@@ -116,7 +116,7 @@
     {
       "id": "R07-006",
       "chiave": "flussi-conversione|l'ospite che sceglie il ritiro in negozio e passa dall'accesso torna in cassa col ritiro tolto e 3 euro di consegna in più",
-      "verdetto": "parziale",
+      "verdetto": "rompe_altro",
       "giudizio": "pieno",
       "lenti": [
         "chiude_tutta",
@@ -126,7 +126,7 @@
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-006 --base 680b9100bd59283add311dbe10fde4e39847479f^ --file 'lib/bozza-checkout.ts,app/checkout/page.tsx' --prove 'tests/unit/riparazione-r07-cassa-ritiro-dopo-l-accesso.test.ts' --json"
       },
-      "nota": "qa3 (chiude_tutta): con «Ordina» da ospite il ritiro torna, e al server arriva pickupInStore: true col totale invariato. Ma il link «Accedi» della barra in alto (components/Navbar.tsx:188/312/430) porta all accesso dalla cassa senza salvare la bozza: un cliente con un indirizzo salvato torna col ritiro tolto, consegna 4 € e totale 9 € invece di 5 (app/checkout/page.tsx:507-516), pulsante pronto."
+      "nota": "qa3 (chiude_tutta): con «Ordina» da ospite il ritiro torna, e al server arriva pickupInStore: true col totale invariato. Ma il link «Accedi» della barra in alto (components/Navbar.tsx:188/312/430) porta all accesso dalla cassa senza salvare la bozza: un cliente con un indirizzo salvato torna col ritiro tolto, consegna 4 € e totale 9 € invece di 5 (app/checkout/page.tsx:507-516), pulsante pronto. qa4 (nata_rotta): bozza vecchia senza il campo letta come alla base, prezzi e server invariati, 84 file di prove della cassa verdi. Ma con la sessione scaduta (app/checkout/page.tsx:1018 e :1174) il QueryProvider toglie la bozza all uscita (QueryProvider.tsx:179) e la cassa la riscrive subito dopo con nome, telefono e indirizzo nella scheda: provato col QueryProvider vero, alla base non resta niente, con R07 resta tutto, e chi entra dopo nella stessa scheda trova i dati (minore, privacy)."
     },
     {
       "id": "R07-007",
@@ -251,7 +251,7 @@
     {
       "id": "R11-001",
       "chiave": "pagamenti-stripe|in un carrello di due negozi, se uno è già stato rimborsato e il cliente contesta in banca il resto, all'altro negozio si riprende meno della metà del dovuto, e se la contestazione si perde nessuno lo sa",
-      "verdetto": "non_regge",
+      "verdetto": "rompe_altro",
       "giudizio": "pieno",
       "lenti": [
         "chiude_tutta",
@@ -261,7 +261,18 @@
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R11-001 --base eeba135208d615438cf6e142bf0a005f9bf6ad01^ --file 'lib/stripe/webhook/dispute.ts' --prove 'tests/unit/riparazione-r11-contestazione.test.ts' --json"
       },
-      "nota": "qa3 (chiude_tutta): conti a mano su tre negozi (rimborso parziale, credito, 10,01 €), contestazione intera e parziale, evento ritrasmesso: all apertura la quota ripresa è giusta e una volta sola. Ma a contestazione parziale il fattorino di un ordine rimborsato in parte restituisce meno della sua quota (lib/stripe/webhook/dispute.ts:179-181: con 45,00 € contestati 2,00 €, con 45,01 € 3,00 €). E senza la migrazione 126 (che il codice dice mancante in produzione, lib/stripe/webhook/comune.ts:51-53) l avviso della contestazione persa dice il falso (dispute.ts:532-540): «Nessuno storno registrato, la quota va ripresa a mano» su un negozio a cui 13,50 € sono già stati tolti, con il rischio di toglierli due volte."
+      "nota": "qa3 (chiude_tutta): conti a mano su tre negozi (rimborso parziale, credito, 10,01 €), contestazione intera e parziale, evento ritrasmesso: all apertura la quota ripresa è giusta e una volta sola. Ma a contestazione parziale il fattorino di un ordine rimborsato in parte restituisce meno della sua quota (lib/stripe/webhook/dispute.ts:179-181: con 45,00 € contestati 2,00 €, con 45,01 € 3,00 €). E senza la migrazione 126 (che il codice dice mancante in produzione, lib/stripe/webhook/comune.ts:51-53) l avviso della contestazione persa dice il falso (dispute.ts:532-540): «Nessuno storno registrato, la quota va ripresa a mano» su un negozio a cui 13,50 € sono già stati tolti, con il rischio di toglierli due volte. qa4 (nata_rotta): su 26 scenari confrontati con la base, 23 identici e 3 cambiati come voluto; 238 file di prove dei webhook verdi. Ma una contestazione aperta col codice di prima e ripassata (evento ritrasmesso o fondi prelevati dopo l apertura) senza la migrazione 126 storna due volte: +7,20 € al negozio A e +9,00 € al negozio B nella prova (lib/stripe/webhook/dispute.ts:225 con dispute-storni.ts:38). Il riparatore lo dichiara citando righe che il file non ha. Prima della messa online serve la 126 o un controllo diverso."
+    },
+    {
+      "id": "R11-002",
+      "chiave": "api-backend|la chiave di cifratura del link di disiscrizione si ricava con lo stesso calcolo usato per firmare i link vecchi",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "qa4 (tutte e due le lenti): sulla base le righe 65, 69-72, 74-77, 106 e 160-161 sono quelle citate: i gettoni nuovi sono v3 con chiave HKDF separata, prova r08 5/5 e 9 prove della disiscrizione 37/37, scambio di prefisso rifiutato. Ma la chiave HMAC calcolata come una firma resta per aprire i link v2 spediti dal 12/11 al 26/11, senza scadenza (lib/email/unsubscribe.ts:74-77): è la scelta di Nicola del 28/11, quindi «già riparato prima» vale per i link nuovi, non per tutta la voce."
     },
     {
       "id": "R11-004",
@@ -276,7 +287,7 @@
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R11-004 --base c25872917a45d18db3180ff2a07165556436e1b4^ --file 'app/api/agente/aggiungi/route.ts' --prove 'tests/unit/riparazione-r11-agente-aggiungi.test.ts' --json"
       },
-      "nota": "qa3 (chiude_tutta), riletto da K02 sul diff: col pagamento online acceso, attività già sbloccata col Base in contanti e «Sì» col Premium: sulla base partiva l avviso «passa dal Base al Premium», sulla testa sblocco = null spegne fasciaCambiata e l avviso a Nicola non parte (app/api/agente/aggiungi/route.ts:278-291); il Base in contanti resta e la cassa rifiuta ancora, quindi il caso della voce non è chiuso per chi è già sbloccato. Latente finché l interruttore è spento. Inoltre il fix della voce è una scelta di Nicola («decidere il passaggio dai contanti alla carta») applicata senza firma."
+      "nota": "qa3 (chiude_tutta), riletto da K02 sul diff: col pagamento online acceso, attività già sbloccata col Base in contanti e «Sì» col Premium: sulla base partiva l avviso «passa dal Base al Premium», sulla testa sblocco = null spegne fasciaCambiata e l avviso a Nicola non parte (app/api/agente/aggiungi/route.ts:278-291); il Base in contanti resta e la cassa rifiuta ancora, quindi il caso della voce non è chiuso per chi è già sbloccato. Latente finché l interruttore è spento. Inoltre il fix della voce è una scelta di Nicola («decidere il passaggio dai contanti alla carta») applicata senza firma. qa4 (nata_rotta): a interruttore spento 20 casi con la rotta vera identici alla base, il campo nuovo pagaOnline non rompe la pagina dell agente. A interruttore acceso, oltre all avviso perso, components/agenti/AggiungiAttivita.tsx:186-194 mostra in rosso «non si è sbloccata: dillo a Nicola»."
     }
   ]
 }
