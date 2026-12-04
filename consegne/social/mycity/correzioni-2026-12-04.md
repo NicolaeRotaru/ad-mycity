@@ -17,7 +17,7 @@ Per esempio, con due negozi da almeno 10 euro l'uno costa 4 euro, e con un negoz
 
 ## Cosa cambia per te
 Le didascalie e i testi per TikTok qui sotto sono già quelli giusti: incolli questi al posto di quelli del pacchetto su Drive.
-Alcuni pezzi hanno l'errore scritto anche dentro l'immagine o il video. Quelli vanno rimontati: li trovi pezzo per pezzo qui sotto.
+Alcuni pezzi hanno l'errore scritto anche dentro l'immagine o il video. Quelli vanno rimontati: l'elenco pezzo per pezzo è qui sotto.
 
 ## Cosa devi fare
 - **Oggi alle 13:00**, nel quiz: scrivi a mano nell'adesivo le risposte «Da 3 €» (giusta), «Da 6 €» e «Da 10 €». L'immagine resta quella.
@@ -30,13 +30,31 @@ Non ho rimontato i video: in questo contenitore mancano le foto e le clip origin
 
 ---
 
-## I testi nuovi, pezzo per pezzo
+## Pezzo per pezzo
+- **Venerdì 4/12, 13:00, storia col quiz:** cambiano solo le risposte, che scrivi tu nell'adesivo.
+- **Venerdì 4/12, 18:30, reel «4 passi»:** nuova didascalia e nuovo testo per TikTok. Il video va rimontato.
+- **Mercoledì 9/12, 18:30, reel del pane:** il video non cita il prezzo, cambiano solo i testi da incollare.
+- **Giovedì 10/12, 8:00, storia:** sull'immagine adesso c'è «Ti presentiamo Pane Quotidiano». Va rimontata.
+- **Giovedì 10/12, 18:30, reel del vasetto:** il video resta com'è, cambiano didascalia e TikTok.
+- **Giovedì 10/12, 20:30, storia:** sull'immagine adesso c'è «da 3 €». Va rimontata.
+- **Lunedì 14/12, 13:00, storia col quiz:** cambia la domanda che scrivi tu nell'adesivo.
+- **Lunedì 14/12, 18:30, reel del conto:** una scena in più con la regola dei 10 €. Va rimontato.
+- **Mercoledì 16/12, 18:30, reel del «ciau»:** tolta la scritta «[DA VALIDARE]». Se nel video si vedeva, va rimontato.
+- **Dal 17 al 28 dicembre:** li sistema e li rimonta la sessione «Settimane 3 e 4 dei social su vast.ai».
 
-### Venerdì 4/12, ore 13:00: storia col quiz
+I testi esatti da incollare sono qui sotto, nei dettagli.
+
+---
+
+## Dettagli tecnici
+
+### I testi da incollare
+
+#### Venerdì 4/12, ore 13:00: storia col quiz
 Domanda (sull'immagine, invariata): «Quanto costa la consegna per tutto il carrello?»
 Risposte da scrivere nell'adesivo: **Da 3 €** (giusta) · Da 6 € · Da 10 €
 
-### Venerdì 4/12, ore 18:30: reel «la spesa dal negozio vicino in 4 passi»
+#### Venerdì 4/12, ore 18:30: reel «la spesa dal negozio vicino in 4 passi»
 Didascalia:
 > La spesa dal negozio vicino a casa, in 4 passi.
 >
@@ -52,7 +70,7 @@ Didascalia:
 TikTok:
 > Come ordinare dal negozio vicino a Piacenza in 4 passi: scegli, scegli la fascia, ritiro gratis o consegna da 3 €, paghi in contanti. Salvalo.
 
-### Mercoledì 9/12, ore 18:30: reel «domattina niente pane»
+#### Mercoledì 9/12, ore 18:30: reel «domattina niente pane»
 Il video non cita il prezzo: cambiano solo i testi.
 Didascalia:
 > POV: è sera e scopri che domattina non c'è pane.
@@ -64,10 +82,10 @@ Didascalia:
 TikTok:
 > POV: domattina niente pane. A Piacenza lo ordini stasera su MyCity dal negozio vicino a casa: fascia 7:30-9, consegna da 3 € o ritiro gratis. Mandalo a chi resta sempre senza pane.
 
-### Giovedì 10/12, ore 8:00: storia
+#### Giovedì 10/12, ore 8:00: storia
 Sull'immagine: «Ti presentiamo Pane Quotidiano, Via Calzolai 25.» (era «Oggi diamo il benvenuto…»). Va rimontata.
 
-### Giovedì 10/12, ore 18:30: reel «indovina cosa c'è nel vasetto»
+#### Giovedì 10/12, ore 18:30: reel «indovina cosa c'è nel vasetto»
 Nel video si leggono i sottotitoli della voce, e la voce non dice né «benvenuto» né il prezzo: il video resta com'è.
 Didascalia:
 > Indovina cos'è, prima della risposta.
@@ -81,13 +99,13 @@ Didascalia:
 TikTok:
 > Indovina cos'è: hummus, kefir di capra, pesto bio. Pane Quotidiano, Via Calzolai 25 a Piacenza, bio dal 1976. Lo trovi su MyCity: spesa a domicilio a Piacenza o ritiro gratis.
 
-### Giovedì 10/12, ore 20:30: storia
+#### Giovedì 10/12, ore 20:30: storia
 Sull'immagine: «La vetrina di Pane Quotidiano su MyCity: ritiro gratis o consegna da 3 €.» Va rimontata.
 
-### Lunedì 14/12, ore 13:00: storia col quiz
+#### Lunedì 14/12, ore 13:00: storia col quiz
 Domanda da scrivere nell'adesivo: «Due negozi, almeno 10 € in ognuno: quanto paghi di consegna?» Risposta giusta: 4 €.
 
-### Lunedì 14/12, ore 18:30: reel «pane da un negozio, miele da un altro»
+#### Lunedì 14/12, ore 18:30: reel «pane da un negozio, miele da un altro»
 Adesso dice la regola intera, con una scena in più: «+1 € per ogni negozio dove spendi meno di 10 €». Va rimontato.
 Didascalia:
 > Il pane da un negozio, il miele da un altro. Quanto spendi di consegna?
@@ -99,15 +117,13 @@ Didascalia:
 TikTok:
 > Consegna MyCity a Piacenza: da 3 € per tutto il carrello, +1 € per ogni negozio in più e +1 € per ogni negozio sotto i 10 € di spesa. Ritiro in negozio gratis. Salvalo.
 
-### Mercoledì 16/12, ore 18:30: reel «il ciau»
+#### Mercoledì 16/12, ore 18:30: reel «il ciau»
 Nel calendario la scena 6 portava il segnaposto «[DA VALIDARE]». Se nel video si vede, va rimontato: adesso la riga è vuota. Resta da far controllare il dialetto a un piacentino.
 
-### Dal 17 al 28 dicembre
+#### Dal 17 al 28 dicembre
 Li rifà la sessione «Settimane 3 e 4 dei social su vast.ai»: rimonta i reel del 19, 22, 26 e 28 dicembre e rifà la voce del 19 come «Consegna da tre euro».
 
----
-
-## Dettagli tecnici
+### Per chi rimonta
 - Calendario: `consegne/social/mycity/calendario-30-giorni.json`, ramo `claude/jolly-knuth-kig5vq`. Il prezzo si rilegge dal fatto `consegna.promessa` di `MyCity-Vault/90-Memoria-AI/registro-fatti.json`.
 - Da rimontare con `node rendi.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json --id <id>`, servono `foto-ai/` e `video-ai/` originali:
   `mc-2026-12-04-feed`, `mc-2026-12-10-storia-1`, `mc-2026-12-10-storia-3`, `mc-2026-12-14-feed`, `mc-2026-12-16-feed` (se il segnaposto si vedeva).

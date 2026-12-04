@@ -2585,7 +2585,7 @@
    },
    {
     "durata": 3,
-    "testo": "Consegna: da 3 € per tutto il carrello.",
+    "testo": "La consegna parte da 3 € per tutto il carrello.",
     "sotto": null,
     "foto": null,
     "stile": "numero"
