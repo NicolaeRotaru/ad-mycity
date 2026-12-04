@@ -1,66 +1,3737 @@
 {
  "sessione": "M01b",
  "base": "5dcbed3ee1886678bc1dc20724dee81468251f43",
- "aggiornato": "2026-12-04 13:23",
+ "aggiornato": "2026-12-04 13:37",
  "finita": false,
  "lotti": [
   {
    "id": "L01",
-   "esito": "in_corso",
+   "esito": "fatto",
    "perche": null
   },
   {
    "id": "L02",
-   "esito": "in_corso",
+   "esito": "fatto",
    "perche": null
   },
   {
    "id": "L03",
-   "esito": "in_corso",
+   "esito": "fatto",
    "perche": null
   },
   {
    "id": "L04",
-   "esito": "in_corso",
+   "esito": "fatto",
    "perche": null
   },
   {
    "id": "L05",
-   "esito": "in_corso",
+   "esito": "fatto",
    "perche": null
   },
   {
    "id": "L06",
-   "esito": "in_corso",
+   "esito": "fatto",
    "perche": null
   },
   {
    "id": "L07",
-   "esito": "in_corso",
-   "perche": null
+   "esito": "fatto",
+   "perche": "22 voci senza esito: AR-1181, AR-1182, AR-1185, AR-1186, AR-1187, AR-1188, AR-1189, AR-184, AR-210, AR-326, AR-351, AR-352, AR-386, AR-398, AR-669, AR-688, AR-712, AR-720, AR-721, AR-722, AR-727, AR-728"
   },
   {
    "id": "L08",
-   "esito": "in_corso",
+   "esito": "fatto",
    "perche": null
   },
   {
    "id": "L09",
-   "esito": "in_corso",
+   "esito": "fatto",
    "perche": null
   }
  ],
  "copertura": {
-  "file_letti_interi": [],
-  "file_letti_in_parte": [],
-  "file_eseguiti": [],
-  "non_guardato": []
+  "file_letti_interi": [
+   "pannello/src/components/Aggiornato.tsx",
+   "mandato.md",
+   "lotti/L03.txt",
+   "cervello/mutazioni-orfane.mjs (intestazione)",
+   "cervello/radiografia-marketplace-digest.mjs (parti 52-232)"
+  ],
+  "file_letti_in_parte": [
+   {
+    "file": "pannello/src/app/page.tsx",
+    "righe": "538-830, 2205-2262, 3296-3306, 4036-4150"
+   },
+   {
+    "file": "pannello/src/lib/marketplace-db.ts",
+    "righe": "205-420, 455-620"
+   },
+   {
+    "file": "pannello/src/components/NumeriReport.tsx",
+    "righe": "30-135, 205-215, 484-492"
+   },
+   {
+    "file": "pannello/src/lib/moduli-operativi.ts",
+    "righe": "25-40, 225-310"
+   },
+   {
+    "file": "cervello/pre-scrittura.mjs",
+    "righe": "288-300"
+   },
+   {
+    "file": "cervello/salute.mjs",
+    "righe": "470-475"
+   },
+   {
+    "file": "pannello/src/lib/marketplace-db.ts",
+    "righe": "160-372"
+   },
+   {
+    "file": "pannello/src/lib/moduli.ts",
+    "righe": "30-210"
+   },
+   {
+    "file": "pannello/src/lib/moduli-memoria.ts",
+    "righe": "125-226, 351-624, 740-830"
+   },
+   {
+    "file": "pannello/src/lib/moduli-operativi.ts",
+    "righe": "490-560"
+   },
+   {
+    "file": "pannello/src/components/Modulo.tsx",
+    "righe": "50-140"
+   },
+   {
+    "file": "pannello/src/app/api/alert/route.ts",
+    "righe": "30-100"
+   },
+   {
+    "file": "pannello/src/lib/sentinelle.ts",
+    "righe": "60-100"
+   },
+   {
+    "file": "pannello/src/app/page.tsx",
+    "righe": "1019,2218-2232,3225-3245,3296-3304,3400-3416"
+   },
+   {
+    "file": "pannello/src/components/Aggiornato.tsx",
+    "righe": "28-70"
+   },
+   {
+    "file": "pannello/src/lib/economia.ts",
+    "righe": "15-40"
+   },
+   {
+    "file": "pannello/src/lib/marketplace-db.ts",
+    "righe": "625-665"
+   },
+   {
+    "file": "cervello/spazzata-fratelli.mjs",
+    "righe": "396-430"
+   },
+   {
+    "file": "cervello/riparazione-sessioni.mjs",
+    "righe": "1495-1530"
+   },
+   {
+    "file": "cervello/sorvegliante.mjs",
+    "righe": "1477-1530"
+   },
+   {
+    "file": "cervello/vps/aggiorna-cervello.sh",
+    "righe": "270-300,545-590"
+   },
+   {
+    "file": "cervello/esecuzione-prova.mjs",
+    "righe": "300-330,418-430"
+   },
+   {
+    "file": "cervello/misura-o-cieco.mjs",
+    "righe": "336-351"
+   },
+   {
+    "file": "cervello/guardia-viva.mjs",
+    "righe": "89-101,179"
+   },
+   {
+    "file": ".github/workflows/test-cervello.yml",
+    "righe": "1-30"
+   },
+   {
+    "file": "cervello/giro.sh",
+    "righe": "291-1880 (blocchi guardiani)"
+   },
+   {
+    "file": "cervello/giro-esito.sh",
+    "righe": "95-165"
+   },
+   {
+    "file": "cervello/round6-applica.mjs",
+    "righe": "60-215"
+   },
+   {
+    "file": "cervello/salute.mjs",
+    "righe": "116-125,600-620,1225-1330"
+   },
+   {
+    "file": "cervello/sorvegliante.mjs",
+    "righe": "1121-1177,1330,1955-1967,2265-2276"
+   },
+   {
+    "file": "cervello/scadenze-del-cancello.mjs",
+    "righe": "1-44"
+   },
+   {
+    "file": "cervello/scadenzario-check.mjs",
+    "righe": "45-75"
+   },
+   {
+    "file": "cervello/battito-esterno.mjs",
+    "righe": "60-135"
+   },
+   {
+    "file": ".github/workflows/battito-esterno.yml",
+    "righe": "85-115"
+   },
+   {
+    "file": ".claude/workflows/ondata-sito.js",
+    "righe": "136-146,570-650"
+   },
+   {
+    "file": "cervello/prova-sito.mjs",
+    "righe": "148-200"
+   },
+   {
+    "file": "cervello/conto-token.mjs",
+    "righe": "381-392"
+   },
+   {
+    "file": "cervello/collaudo.mjs",
+    "righe": "25-40,160-170"
+   },
+   {
+    "file": ".claude/settings.json",
+    "righe": "120-200"
+   },
+   {
+    "file": "pannello/src/lib/azioni-attesa.ts",
+    "righe": "137-142"
+   },
+   {
+    "file": "cervello/prova-rimessa.mjs",
+    "righe": "150-220"
+   },
+   {
+    "file": "cervello/agent-registry-check.mjs",
+    "righe": "40-90,600-780"
+   },
+   {
+    "file": ".claude/workflows/ondata-sito.js",
+    "righe": "283-412"
+   },
+   {
+    "file": "pannello/src/lib/store.ts",
+    "righe": "194-255"
+   },
+   {
+    "file": "pannello/src/lib/moduli-operativi.ts",
+    "righe": "120-325,560-615"
+   },
+   {
+    "file": "pannello/src/components/NumeriReport.tsx",
+    "righe": "50-150,370-400,640-662"
+   },
+   {
+    "file": "pannello/src/app/api/metriche/funnel/route.ts",
+    "righe": "20-80"
+   },
+   {
+    "file": "pannello/src/lib/moduli-operativi.ts",
+    "righe": "171-235, 400-570"
+   },
+   {
+    "file": "pannello/src/lib/moduli-memoria.ts",
+    "righe": "335-490, 625-705"
+   },
+   {
+    "file": "pannello/src/lib/marketplace-db.ts",
+    "righe": "84-160, 215-360, 540-615"
+   },
+   {
+    "file": "pannello/src/lib/freschezza-intelligence.ts",
+    "righe": "1-110"
+   },
+   {
+    "file": "pannello/src/components/Intelligence.tsx",
+    "righe": "60-210 (a pezzi)"
+   },
+   {
+    "file": "pannello/src/components/GrafoInfluenza.tsx",
+    "righe": "22-60"
+   },
+   {
+    "file": "pannello/src/app/api/alert/route.ts",
+    "righe": "8-70"
+   },
+   {
+    "file": "pannello/src/app/page.tsx",
+    "righe": "650-660, 744-756, 3380-3420"
+   },
+   {
+    "file": "cervello/spazzata-frase.mjs",
+    "righe": "54-230"
+   },
+   {
+    "file": "pannello/src/lib/marketplace-db.ts",
+    "righe": "100-465"
+   },
+   {
+    "file": "pannello/src/app/page.tsx",
+    "righe": "317-400, 2938-2953"
+   },
+   {
+    "file": "cervello/chiudi-sito.mjs",
+    "righe": "144-196"
+   },
+   {
+    "file": "cervello/housekeeping-azioni.mjs",
+    "righe": "55-66, 285-305"
+   },
+   {
+    "file": "cervello/conta-verdetti-muti.mjs",
+    "righe": "140-420"
+   },
+   {
+    "file": "cervello/porte-gemelle.mjs",
+    "righe": "900-1000"
+   },
+   {
+    "file": "cervello/referti-sito.mjs",
+    "righe": "537-600"
+   },
+   {
+    "file": "cervello/radiografia-marketplace-digest.mjs",
+    "righe": "155-200"
+   },
+   {
+    "file": "cervello/riparazione-sessioni.mjs",
+    "righe": "845-1440"
+   },
+   {
+    "file": "cervello/cancello-stop.mjs",
+    "righe": "92-110"
+   },
+   {
+    "file": "cervello/letargo.mjs",
+    "righe": "40-190"
+   },
+   {
+    "file": "cervello/salute-onesta.mjs",
+    "righe": "85-105"
+   },
+   {
+    "file": "cervello/sala-regole.mjs",
+    "righe": "1-25"
+   },
+   {
+    "file": "cervello/atti-veri.mjs",
+    "righe": "1-50"
+   }
+  ],
+  "file_eseguiti": [
+   {
+    "file": "cervello/intelligence-agenda.mjs",
+    "comando": "sicuro.sh node cervello/intelligence-agenda.mjs --json",
+    "esito": "exit 0, 3 fonti con giorni 999"
+   },
+   {
+    "file": "cervello/peso-file-cabina.mjs",
+    "comando": "sicuro.sh node",
+    "esito": "radiografia 12004 KB"
+   },
+   {
+    "file": "pannello/src/lib/freschezza-intelligence.ts",
+    "comando": "node --experimental-strip-types freschezza(null)",
+    "esito": "giorni null, scaduta true"
+   },
+   {
+    "file": "cervello/spazzata-fratelli.mjs",
+    "comando": "node cervello/spazzata-fratelli.mjs",
+    "esito": "exit 0"
+   },
+   {
+    "file": "cervello/mutazioni-orfane.mjs",
+    "comando": "--tutte",
+    "esito": "exit 0, 1449 mutazioni agganciate"
+   },
+   {
+    "file": "cervello/peso-contesto.mjs",
+    "comando": "--json",
+    "esito": "exit 1, 25 file senza tetto"
+   },
+   {
+    "file": "cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs",
+    "comando": "node ...",
+    "esito": "exit 0"
+   },
+   {
+    "file": "cervello/puntatori-scollegati.mjs",
+    "comando": "node ...",
+    "esito": "exit 0, 45 scollegati"
+   },
+   {
+    "file": "cervello/test/cecita-curabile.test.mjs",
+    "comando": "node --test",
+    "esito": "43 pass"
+   },
+   {
+    "file": "cervello/test/la-prova-typescript-non-dipende-dal-node.test.mjs",
+    "comando": "node --test",
+    "esito": "10 pass"
+   },
+   {
+    "file": "cervello/test/glossario-kpi.test.mjs",
+    "comando": "node (via sicuro.sh)",
+    "esito": "exit 0, 25/25"
+   },
+   {
+    "file": "cervello/glossario-kpi-check.mjs",
+    "comando": "node (via sicuro.sh)",
+    "esito": "exit 0"
+   },
+   {
+    "file": "cervello/valida-contratti.mjs",
+    "comando": "node (via sicuro.sh)",
+    "esito": "exit 0"
+   },
+   {
+    "file": "cervello/coerenza-fatti.mjs",
+    "comando": "node, pulito e con una mutazione su STATO.md",
+    "esito": "exit 0; con mutazione exit 3"
+   },
+   {
+    "file": "cervello/test/perimetro-applicato.test.mjs",
+    "comando": "node (via sicuro.sh)",
+    "esito": "exit 0, 14/14"
+   },
+   {
+    "file": "cervello/test/c7-freni-che-fermano-davvero.test.mjs",
+    "comando": "node (via sicuro.sh)",
+    "esito": "exit 0, 14/14"
+   },
+   {
+    "file": "cervello/conto-token.mjs",
+    "comando": "lancio da percorso con spazio via collegamento",
+    "esito": "exit 2 con messaggio d'uso"
+   },
+   {
+    "file": "cervello/registro-scelte-check.mjs",
+    "comando": "node cervello/registro-scelte-check.mjs",
+    "esito": "exit 0"
+   },
+   {
+    "file": "cervello/test/giro-esito.test.mjs",
+    "comando": "node --test",
+    "esito": "pass 1 fail 0"
+   },
+   {
+    "file": "cervello/prova-rimessa.mjs",
+    "comando": "nomiNuoviUsati via import",
+    "esito": "[] (difetto presente)"
+   },
+   {
+    "file": "pannello/src/lib/freschezza-intelligence.ts",
+    "comando": "freschezza con data futura in testa",
+    "esito": "fresca, giorni -1124, aggiornata oggi"
+   },
+   {
+    "file": "cervello/radiografia-marketplace-digest.mjs",
+    "comando": "scriviDigest() sulla copia L06 con meta.nota_a_mano",
+    "esito": "nota persa"
+   },
+   {
+    "file": "cervello/test/spazzata-frase.test.mjs",
+    "comando": "node --test",
+    "esito": "1 pass"
+   },
+   {
+    "file": "cervello/test/riparazione-r04-*.test.mjs (5 file)",
+    "comando": "node --test",
+    "esito": "tutti pass"
+   },
+   {
+    "file": "cervello/lezione-nuova.mjs",
+    "comando": "coniaId con id 1e3",
+    "esito": "1001"
+   },
+   {
+    "file": "tmp971.mjs",
+    "comando": "misura() con conto vuoto",
+    "esito": "tetto 33→0"
+   },
+   {
+    "file": "tmp1192.mjs",
+    "comando": "eccezioneFirmata",
+    "esito": "firma accettata senza contesto"
+   },
+   {
+    "file": "tmp1193.mjs",
+    "comando": "RE_SPENTA",
+    "esito": "false su P1-P3"
+   },
+   {
+    "file": "tmp1195.mjs",
+    "comando": "eSchedaRisolutore",
+    "esito": "false sulle cartelle d'onda"
+   },
+   {
+    "file": "cervello/cantiere-prove.mjs",
+    "comando": "--dry",
+    "esito": "79 fuori contratto"
+   },
+   {
+    "file": "cervello/salute-onesta.mjs",
+    "comando": "node",
+    "esito": "trend PIATTO"
+   },
+   {
+    "file": "cervello/sensori-spenti-check.mjs",
+    "comando": "node",
+    "esito": "sito_uptime cieco"
+   },
+   {
+    "file": "cervello/tasso-chiusura.mjs",
+    "comando": "--gate --sola-lettura",
+    "esito": "rc 0"
+   },
+   {
+    "file": "cervello/allocazione-check.mjs",
+    "comando": "node",
+    "esito": "quota macchina 70%"
+   },
+   {
+    "file": "cervello/test/kit-visita-check.test.mjs",
+    "comando": "node --test",
+    "esito": "16 pass"
+   },
+   {
+    "file": "3 test digest",
+    "comando": "node --test con mutazione riga 166",
+    "esito": "verdi (copia ripristinata)"
+   }
+  ],
+  "non_guardato": [
+   {
+    "cosa": "seed e cron del repo mycity (AR-1051, AR-1069)",
+    "perche": "repo del sito non presente nella copia"
+   },
+   {
+    "cosa": "10% commissione nel registro-fatti (AR-1066)",
+    "perche": "non cercato a fondo"
+   },
+   {
+    "cosa": "AR-1004 con rete e proxy veri",
+    "perche": "serve rete: non verificabile da qui"
+   },
+   {
+    "cosa": "FattiChiave.tsx e le sei pagine intere",
+    "perche": "tempo: solo grep"
+   },
+   {
+    "cosa": "render reale del Pannello",
+    "perche": "nessun browser né servizio"
+   },
+   {
+    "cosa": "suite intera (AR-732, AR-750)",
+    "perche": "vietata dal mandato"
+   },
+   {
+    "cosa": "c2/c4 in parallelo (AR-782)",
+    "perche": "avviano next dev, non lanciate"
+   },
+   {
+    "cosa": "scontri di numero fra rami (AR-831)",
+    "perche": "serve GitHub"
+   },
+   {
+    "cosa": "conflitti su richieste (AR-754)",
+    "perche": "servono due macchine"
+   },
+   {
+    "cosa": "Pannello vivo, issue GitHub, Vercel, Supabase (AR-986, AR-988, AR-992)",
+    "perche": "vietato dal mandato"
+   },
+   {
+    "cosa": "AR-999 worker",
+    "perche": "server spento dal 24/11"
+   },
+   {
+    "cosa": "altri generatori con copie di codice (AR-882), altre prove da stato del mondo (AR-968)",
+    "perche": "fuori dal tempo di una voce"
+   },
+   {
+    "cosa": "StatoMacchina.tsx (parte Pannello di AR-991)",
+    "perche": "non riletta"
+   },
+   {
+    "cosa": "resa a schermo del Pannello (390px, demo, dati vivi)",
+    "perche": "niente browser, niente dati vivi"
+   },
+   {
+    "cosa": "AR-1031 riprodotto con due corse",
+    "perche": "solo lettura"
+   },
+   {
+    "cosa": "Dati veri (recensioni, ordini, tetto 1000 righe del sito)",
+    "perche": "vietato il database"
+   },
+   {
+    "cosa": "Se Vercel Authentication protegge il Pannello",
+    "perche": "vietato Vercel"
+   },
+   {
+    "cosa": "Rendering reale su telefono (AR-1150) e demo (AR-1140)",
+    "perche": "nessun browser/servizio"
+   },
+   {
+    "cosa": "mutazioni dei banchi (AR-907, AR-908)",
+    "perche": "verificato solo che il caso ora esiste e il banco è verde"
+   },
+   {
+    "cosa": "AR-742 giro vero",
+    "perche": "ho solo cercato richiami nei file"
+   },
+   {
+    "cosa": "npm audit del Pannello",
+    "perche": "serve la rete"
+   },
+   {
+    "cosa": "sito mycity-marketplace.com oggi",
+    "perche": "niente rete"
+   },
+   {
+    "cosa": "ordine di applicazione migrazioni del sito",
+    "perche": "repo del sito non nella copia"
+   },
+   {
+    "cosa": "campione di 33 frasi di AR-1197",
+    "perche": "non nella copia"
+   },
+   {
+    "cosa": "forma P5 (byte NUL) di AR-1193 su un deposito finto",
+    "perche": "letto solo il codice"
+   }
+  ]
  },
  "difetti": [],
  "semplificazioni": [],
  "scartati": [],
  "regressioni": [],
- "ricontrolli": [],
+ "ricontrolli": [
+  {
+   "id": "AR-1002",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/salute.mjs:470-474, 825-827",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "leggiReferti(radice=AD_ROOT) apre i file del disco locale",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La freschezza legge ancora il disco di chi lancia la visita, non origin/main: nessun git show origin/main nel percorso.",
+   "falla": false
+  },
+  {
+   "id": "AR-1004",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/verifica-automazione.mjs:122-126; grep NODE_USE_ENV_PROXY in cervello/ e .claude/settings.json",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "nessuna occorrenza",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Errore GitHub resta sempre add(...,'fail') alla riga 125 e nessuno imposta NODE_USE_ENV_PROXY; il ramo senza token distingue già cloud/server (103-107).",
+   "falla": false
+  },
+  {
+   "id": "AR-1006",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cd wt/L01 && sicuro.sh node cervello/intelligence-agenda.mjs --json",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "exit 0: stale radar-concorrenti, eventi-picchi, buchi-mercato con ultimo null, giorni 999",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "parseIsoFromText (intelligence-agenda.mjs:29-32) legge solo aaaa-mm-gg; le intestazioni sono 'Aggiornato: 10 ottobre 2026' e '16 novembre 2026'.",
+   "falla": false
+  },
+  {
+   "id": "AR-1009",
+   "gravita": "medio",
+   "esito": "cambiato",
+   "prova": ".claude/settings.json:130; cervello/pre-scrittura.mjs:295",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "matcher ora 'Bash|Monitor|Task|Agent|Workflow|mcp__.*', ma il codice testa solo 'Task'",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il collegamento ora scatta anche per Agent, ma pre-scrittura.mjs:295 pianta l'ancora del senior solo se strumento === 'Task': con Agent non la pianta ancora.",
+   "falla": false
+  },
+  {
+   "id": "AR-1011",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cd wt/L01 && node -e (conteggio su apprendimento.json)",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "291 con caso_studio_nicola, 234 senza gate né nota; soglia fissa 20",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il numero non è sceso (era 235) e correzione-nicola-gate.mjs:35 ha ancora SOGLIA_SENZA_GATE=20 fissa, senza tetto che cala.",
+   "falla": false
+  },
+  {
+   "id": "AR-1049",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:2234-2250, 4105",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "senza connected il Pannello lascia metriche null e la cella scrive 'da collegare · fonte'",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Un errore dell'API e il caricamento restano indistinguibili da 'mai collegato'; il catch è vuoto (.catch(() => {})).",
+   "falla": false
+  },
+  {
+   "id": "AR-1050",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:700-770, 3368",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "TRUST, LEGALE, TECH, AUTOMAZIONI, MERCATO, SUPPORTO, ADS, SOCIAL, PR, RIDER senza chiavi valore/oggi",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Molte tendine hanno KPI senza alcuna chiave dati e il testo dice ancora 'le celle spente sono fonti da collegare'.",
+   "falla": false
+  },
+  {
+   "id": "AR-1051",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:552, 606; lib/marketplace-db.ts:289-299",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "'Carrelli attivi' (carrelli) e 'Carrelli abbandonati' (carrelli_*) sono lo stesso insieme recovered!==true",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Stesso conteggio con due nomi; abbandonati = ogni carrello non recuperato, anche in uso adesso.",
+   "falla": false
+  },
+  {
+   "id": "AR-1052",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/marketplace-db.ts:498-520; app/api/metriche/route.ts:80-83; app/page.tsx:659",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "negozi_rossi = riepilogo.rossi (mai un ordine o fermo da >=14g)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "'Negozi in calo' conta i negozi rossi per inattività, non un calo di vendite.",
+   "falla": false
+  },
+  {
+   "id": "AR-1053",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/aree/NumeriArea.tsx:20; app/page.tsx:3143,3302",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "NumeriArea usa <Aggiornato at={aggAt}> senza dataDato, mentre il timbro globale usa dataDato",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Sulla stessa pagina restano due timbri con significati diversi (ora di lettura vs data del dato) più quello del report in NumeriReport.",
+   "falla": false
+  },
+  {
+   "id": "AR-1054",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:598-608; lib/marketplace-db.ts:337",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "'Ordini con problemi' = problemi: tutti i CANCELED di sempre; 'Carrelli attivi' = abbandonati",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "In 'Salute adesso' compaiono come attuali conti cumulativi di tutta la storia.",
+   "falla": false
+  },
+  {
+   "id": "AR-1055",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:568-572, 574-580 (SEO_KPI, CONSEGNE_KPI); app/api/metriche/route.ts",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "Visitatori unici e Tempo medio consegna (Consegne) senza chiave; nessuna riga 'Prodotti mai venduti'",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "I dati calcolati dal server (prodotti_mai_venduti, ecc.) non sono collegati alle righe, che restano 'da collegare'.",
+   "falla": false
+  },
+  {
+   "id": "AR-1056",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:4043-4048, 4053",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "totale = kpis.length*3 e collegate conta solo oggi/sett/mese, non `valore`",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Finanza e Azienda mostrano x/24 anche con valori accesi; 'Ricavo piattaforma' (ricavo_commissione_30g) è mostrato come 'adesso'.",
+   "falla": false
+  },
+  {
+   "id": "AR-1057",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/marketplace-db.ts:300-302, 318-326, 335-339",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "ordini_* = notFailed (include non pagati e annullati); attiviIn conta ogni ordine; negozi = ogni profilo seller",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Le tre etichette contano più di quello che dicono.",
+   "falla": false
+  },
+  {
+   "id": "AR-1058",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/NumeriReport.tsx:137, 659",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "Aggiornato at={aggAt} (Date.now()) senza dataDato; 'Ultimo report · data' separato",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La targhetta mostra l'ora di lettura mentre il report mostrato può essere di mesi fa.",
+   "falla": false
+  },
+  {
+   "id": "AR-1059",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/api/metriche/acquisizione/route.ts:15-27; lib/marketplace-db.ts:420-440",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "ltv = ltv_medio (spesa dei clienti sul negozio) diviso cac (spesa MyCity/nuovi)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il rapporto confronta il venduto del negozio con la spesa di MyCity; la frase verde resta in NumeriReport.tsx:278-281.",
+   "falla": false
+  },
+  {
+   "id": "AR-1060",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/NumeriReport.tsx:166, 210, 258, 468; stati iniziali null (righe 40-52)",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "`!x?.collegato` vale anche quando lo stato è null (caricamento) o il fetch fallisce (.catch(() => null))",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Durante il caricamento e dopo un errore compare 'Servono le chiavi del marketplace per…'.",
+   "falla": false
+  },
+  {
+   "id": "AR-1061",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/chiavi-scrivibili.ts:29; components/NumeriReport.tsx:500, 538, 549",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "CHIAVI_CONTROLLO = pausa, autopilota, tetto_spesa, spesa_attuale",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Le schede dicono 'Imposta costo_fisso / cassa_attuale / burn_mensile…' ma nessuna rotta può scriverle.",
+   "falla": false
+  },
+  {
+   "id": "AR-1062",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/api/anomalie/route.ts:22-60",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "finestra di 30 giorni con zeri, soglia solo |z|>=2, senza minimo di dati né esclusione di oggi",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Con pochi ordini il primo giorno con un ordine e le ore mattutine di oggi possono risultare anomalie.",
+   "falla": false
+  },
+  {
+   "id": "AR-1063",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:3237; components/NumeriReport.tsx:136",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "voce di menu 'Analisi & report', titolo 'Numeri & report', più l'area 'Numeri'",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Tre nomi per la stessa pagina e dati duplicati (negozi rossi) con etichette diverse.",
+   "falla": false
+  },
+  {
+   "id": "AR-1064",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/NumeriReport.tsx:109-119, 215",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "etichette 'Retention & LTV', 'Repeat rate', 'Acquisizione (CAC)', 'Funnel'… e 11 bottoni scheda",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Sigle inglesi e 11 schede ancora presenti, senza raggruppamento per telefono.",
+   "falla": false
+  },
+  {
+   "id": "AR-1065",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/marketplace-db.ts:576-622; components/NumeriReport.tsx:410, 459",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "perCat costruito solo dai prodotti esistenti",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Una categoria senza prodotti non compare mai: 'categorie scoperte' non si può mostrare.",
+   "falla": false
+  },
+  {
+   "id": "AR-1066",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/api/metriche/unit/route.ts:16; acquisizione/route.ts:22; lib/economia.ts:57",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "getImpostazione('commissione') || '12'; margine = scontrino*commissione/100",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il default resta 12% applicato allo scontrino (consegna inclusa se nel totale). Non ho verificato il 10% nel registro-fatti.",
+   "falla": false
+  },
+  {
+   "id": "AR-1067",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/NumeriReport.tsx:211-216, 487-489",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "con retention.collegato mostra 0%/0/€0; pos = cm >= 0 quindi 0 è verde",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Con zero clienti paganti scrive zeri veri e il margine 0 € in verde.",
+   "falla": false
+  },
+  {
+   "id": "AR-1068",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/marketplace-db.ts:503-525; grep attesa-concordata in pannello/src",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "ultimoGiorni>=14 → rosso 'fermo da Ng'; nessun riferimento a negozi.attesa-concordata in marketplace-db",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Pane Quotidiano resta rosso; registro-fatti ora ha l'attesa fino al 1/1/2027 e il Pannello non la applica.",
+   "falla": false
+  },
+  {
+   "id": "AR-1069",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/marketplace-db.ts:315-322",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "clienti = profili role buyer, nessun filtro su account di prova o admin",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "'Clienti totali' conta anche gli account di prova e di Nicola.",
+   "falla": false
+  },
+  {
+   "id": "AR-1070",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli-operativi.ts:25-30, 264",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "fonteSito(...) usa fonte(nome, oggi, oggi) quando la lettura riesce",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "I lead (elenco caricato una volta) risultano 'dato di oggi' perché la data è quella della lettura.",
+   "falla": false
+  },
+  {
+   "id": "AR-1071",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "(nel referto privato)",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "(nel referto privato)",
+   "verificato": false,
+   "verificato_da": "(nel referto privato)",
+   "nota": "(nel referto privato)",
+   "falla": true
+  },
+  {
+   "id": "AR-1072",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli.ts:96-104; app/api/marketplace/lista/route.ts:65-71",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "lista ordini: ultimi 60 per data senza filtro su oggi/in corso; sottotitolo solo importo+data",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "'Ordini live' mostra anche ordini vecchi/annullati e non fascia, negozio o attesa.",
+   "falla": false
+  },
+  {
+   "id": "AR-1073",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli.ts:131-135",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "stato 'parziale' con solo tre frasi fisse (punti), nessuna lista né fonte dati",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La scheda 'Task & progetti' non mostra nessun lavoro.",
+   "falla": false
+  },
+  {
+   "id": "AR-1074",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura di pannello/src/lib/marketplace-db.ts:223 e 347-349",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "select=total_price,payment_status,delivery_status,created_at,delivered_at,user_id: nessun campo di fascia oraria",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il tempo medio è consegna meno creazione per ogni ordine consegnato, senza togliere la fascia scelta dal cliente: marketplace-db.ts:347-349. La query non legge nessun campo di fascia.",
+   "falla": false
+  },
+  {
+   "id": "AR-1075",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura di marketplace-db.ts:351-353",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "isOggi(o.created_at) su delivery_status CANCELED",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "annullati_oggi/7g/30g filtrano su created_at (giorno dell'ordine), non sul giorno dell'annullamento: marketplace-db.ts:351-353. La query non legge nessuna data di annullamento.",
+   "falla": false
+  },
+  {
+   "id": "AR-1076",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "grep lancio in moduli-operativi.ts e moduli.ts: nessun risultato",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "nessun uso di lancio.data nel Pannello (grep vuoto)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "rispostaCalendario mostra le scadenze del file scadenzario (oggi una sola aperta: esenzione CI dell'11/12) più eventi e meteo; non legge lancio.data del registro-fatti. moduli-operativi.ts:510-560.",
+   "falla": false
+  },
+  {
+   "id": "AR-1077",
+   "gravita": "medio",
+   "esito": "non_piu_vero",
+   "prova": "python3: elenco di cervello/scadenzario.json, scadenze aperte = 1, bando fra le chiuse",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "scadenze aperte: solo esenzione-round2-applica; il filtro stato chiude le altre (moduli-operativi.ts:516)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La scadenza del bando rifiuti per il fornaio è passata in «chiuse» (esito 16/11, card #200 archiviata il 25/10). Le scadenze aperte ora sono una sola: esenzione-round2-applica (11/12)."
+  },
+  {
+   "id": "AR-1078",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura MyCity-Vault/90-Memoria-AI/campagne.json e moduli.ts:127",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "campagne: []",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "campagne.json ha «campagne»: [] (aggiornato il 5/11) e il testo della casella dice ancora «si scrive in 90-Memoria-AI/campagne.json»; nessun processo la compila.",
+   "falla": false
+  },
+  {
+   "id": "AR-1079",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura app/api/marketplace/codice/route.ts:44-54 e components/Modulo.tsx:56",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "route.ts torna {file,totale}; Modulo.tsx cerca d.righe",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "L'elenco codice risponde con la chiave «file», ma Modulo.tsx:56 legge solo «righe»: con GitHub collegato righe=[] e il bollino scrive 0 (badge-modulo.ts:17-19).",
+   "falla": false
+  },
+  {
+   "id": "AR-1080",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura badge-modulo.ts:17-31 e Modulo.tsx:95-100",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "ramo senza righe: d.kpiTotali ? 'n/m' : d.statoLabel",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Da chiusa la casella mostra «live»/«parziale» oppure «1/2» (badge-modulo.ts:30 restituisce statoLabel o kpiAccesi/kpiTotali); aperta, il numero diventa un conteggio di cose.",
+   "falla": false
+  },
+  {
+   "id": "AR-1081",
+   "gravita": "medio",
+   "esito": "cambiato",
+   "prova": "lettura Modulo.tsx:144, moduli.ts:147, freschezza-intelligence.ts:20-21; radar-concorrenti.md riga 3",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "età mostrata, ma nessuna soglia applicata nella casella",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il radar è ora del 16/11 (18 giorni, soglia settimanale 8) e la casella mostra «Dato del … · N giorni fa» (Modulo.tsx:144), ma resta stato «live», novità in giallo e nessun avviso di vecchiaia come nella scheda Intelligence.",
+   "falla": false
+  },
+  {
+   "id": "AR-1082",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura pannello/src/lib/moduli.ts (casella Legale, punti) e cervello/scadenzario.json",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "stringa fissa; scadenze aperte = 1",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La frase «Scadenze aperte: nessuna nello scadenzario» è scritta a mano in moduli.ts nei punti di Legale, mentre lo scadenzario oggi ha una scadenza aperta.",
+   "falla": false
+  },
+  {
+   "id": "AR-1083",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura moduli-memoria.ts:788-815",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "etichetta fissa e data senza anno",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Le notizie portano solo giorno/mese (dataBreveIt(...).slice(0,5), moduli-memoria.ts:~775) e la scritta «parla di MyCity» è messa su ogni risultato della ricerca; la fonte è datata «oggi» (riga finale di rispostaRassegna).",
+   "falla": false
+  },
+  {
+   "id": "AR-1084",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura moduli-memoria.ts:604-624; moduli.ts:200-205",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "fonte: lavoro aperto sul sito",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "«Roadmap & idee» legge ancora la sezione «Lavoro sul sito → Ancora da fare» di LAVORO-APERTO.md (moduli-memoria.ts:604-624, lista/route.ts:112-113): riparazioni, non roadmap né idee.",
+   "falla": false
+  },
+  {
+   "id": "AR-1085",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "grep -n \"90-Memoria-AI\\|/api/\" pannello/src/lib/moduli.ts",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "percorsi nei punti delle caselle Campagne, Codice, Esperimenti",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "I testi delle caselle contengono ancora percorsi: «90-Memoria-AI/campagne.json», «/api/marketplace/codice?path=…», «90-Memoria-AI/esperimenti-crescita.json» in moduli.ts.",
+   "falla": false
+  },
+  {
+   "id": "AR-1086",
+   "gravita": "medio",
+   "esito": "cambiato",
+   "prova": "cd copia && node cervello/peso-file-cabina.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "radiografia-marketplace.json 12004 KB, avviso «oltre il tetto inline»; ls: 12.291.977 byte",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il tetto di lettura è stato alzato (16 MiB, obsidian.ts:19) e la seconda strada esiste; il file è ora 12,3 MB (circa il 73%) e il tetto largo è «allentato fino al 15/12». Il rischio resta, più lontano.",
+   "falla": false
+  },
+  {
+   "id": "AR-1087",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura moduli-memoria.ts:351-368 e 470-495",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "totale = bloccante + grave + minore + altre",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il numero è bloccanti+gravi+minori+altre (moduli-memoria.ts:367) più gli avvisi Supabase; la nota ora spiega la somma di due misure ma non separa urgenti e minori.",
+   "falla": false
+  },
+  {
+   "id": "AR-1088",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "(nel referto privato)",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "(nel referto privato)",
+   "verificato": false,
+   "verificato_da": "(nel referto privato)",
+   "nota": "(nel referto privato)",
+   "falla": true
+  },
+  {
+   "id": "AR-1089",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura Intelligence/leve-uscita.md:34, buchi-mercato.md:78-80; registro-fatti.json (regali novembre)",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "3 righe che contraddicono decisioni firmate",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Le analisi propongono ancora il bando rifiuti (chiuso il 23/10, deciso) alla riga 5 di leve-uscita.md:34, «Novembre: i regali» in eventi-picchi.md mentre il registro dice che si salta, e buchi-mercato.md:80.",
+   "falla": false
+  },
+  {
+   "id": "AR-1090",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "python3: radar-grafo.json['generato']; grep -c Garetti",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "generato: 2026-06-27; Garetti: 1",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "radar-grafo.json è del 2026-06-27 (campo «generato»), GrafoInfluenza.tsx non lo mostra mai e il file nomina ancora Garetti (1 occorrenza).",
+   "falla": false
+  },
+  {
+   "id": "AR-1091",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "node --experimental-strip-types … freschezza(null,2,'2026-12-04')",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "{\"stato\":\"mai-scritta\",\"giorni\":null,\"scaduta\":true,\"frase\":\"mai generata\"}",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Con GitHub giù readVaultFile torna null, freschezza(null) dà scaduta=true e giorni=null, e alert/route.ts:~55 scrive «da ${giorni} giorni». Eseguito: stato mai-scritta, giorni null.",
+   "falla": false
+  },
+  {
+   "id": "AR-1092",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura app/api/alert/route.ts:79-80",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "nessuna condizione sul periodo di lancio",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "S-noordini scatta se ordini_oggi===0 (alert/route.ts:79-80; sentinelle.ts:71-80) senza alcuna soglia legata al lancio: finché non ci sono ordini è sempre giallo.",
+   "falla": false
+  },
+  {
+   "id": "AR-1093",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "grep -rn dati_affidabili pannello/src fuori da marketplace-db.ts",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "nessun consumatore del campo (grep vuoto)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Alert e sentinelle non leggono dati_affidabili: con orders non letto ordini_oggi=0 e negozi=0 e scattano «Nessun ordine» e «Pochi negozi».",
+   "falla": false
+  },
+  {
+   "id": "AR-1094",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura app/api/intelligence/route.ts:12-24",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "prompt fissato sul delivery",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Eventi: il compito cerca «picchi di domanda per il delivery» (api/intelligence/route.ts:17-20), e nessuna casella dice cosa fare oggi.",
+   "falla": false
+  },
+  {
+   "id": "AR-1095",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura components/Modulo.tsx:48-80",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "finally esegue setAggAt anche dopo catch",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Modulo.tsx imposta setAggAt(Date.now()) nel finally (righe ~74-78), anche quando la fetch è fallita: «aggiornato adesso» resta fresco.",
+   "falla": false
+  },
+  {
+   "id": "AR-1096",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "grep -n 'in arrivo' pannello/src/lib/moduli.ts",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "tre «in arrivo» ancora presenti",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Restano i punti «in arrivo» in moduli.ts (Negozi, Clienti, Consegne) e Retention/LTV esiste già in marketplace-db.ts:374+.",
+   "falla": false
+  },
+  {
+   "id": "AR-1097",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "(nel referto privato)",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "(nel referto privato)",
+   "verificato": false,
+   "verificato_da": "(nel referto privato)",
+   "nota": "(nel referto privato)",
+   "falla": true
+  },
+  {
+   "id": "AR-1098",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura badge-modulo.ts",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "stesso codice di AR-1080",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "I bollini sono ancora statoLabel o kpiAccesi/kpiTotali da chiusi, e il conteggio delle cose da aperti (badge-modulo.ts:17-31).",
+   "falla": false
+  },
+  {
+   "id": "AR-1099",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura sentinelle.ts:84-96; registro-fatti lancio.criterio",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "codice fisso e inesistente",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "sentinelle.ts:95 scrive il codice TORNA5 a mano e il numero dei carrelli viene dal conteggio vivo; il registro elenca i codici sconto fra le funzioni spente al lancio.",
+   "falla": false
+  },
+  {
+   "id": "AR-1100",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura marketplace-db.ts:289-294",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "nessun filtro su payment_status/delivery_status",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "attiviIn conta ogni ordine con user_id, anche FAILED e CANCELED (marketplace-db.ts:292-293); l'ultimo ordine per cliente idem.",
+   "falla": false
+  },
+  {
+   "id": "AR-1101",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "grep demo in sentinelle.ts e azioni-pronte.ts: nessun controllo",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "nessuna occorrenza",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "In demo getMetriche torna metricheDemo() (marketplace-db.ts:219) e azioniDaSentinelle/alert non controllano m.demo: le sentinelle preparano azioni sui numeri finti.",
+   "falla": false
+  },
+  {
+   "id": "AR-1102",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura marketplace-db.ts:223,262,304-306",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "select senza delivery_fee_cents",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "incasso e scontrino sommano total_price (marketplace-db.ts:304-306, 262); la query non legge delivery_fee_cents, quindi la consegna non si può togliere.",
+   "falla": false
+  },
+  {
+   "id": "AR-1103",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "grep -rn 'lancio\\.data' pannello/src",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "nessun risultato fuori dal test",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Nessun file del Pannello legge lancio.data (grep vuoto) e nessuna casella risponde ai tre quesiti; non ho aperto a fondo la scheda Fatti chiave (FattiChiave.tsx).",
+   "falla": false
+  },
+  {
+   "id": "AR-1104",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:3237-3240 e 3400,3412; components/NumeriReport.tsx:136",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "voci della barra e titoli ancora diversi",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La barra dice «Analisi & report», «Negozi & clienti», «Mercato»; le pagine si intitolano «Numeri & report», «🤝 Persone», «🌍 Mondo & rischi». «Mercato» contiene ancora Codice del sito, Sicurezza, Legale (moduli.ts:174-190).",
+   "falla": false
+  },
+  {
+   "id": "AR-1105",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:681,751; pannello/src/lib/moduli.ts:46",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "caselle «da collegare» ancora presenti accanto a pagine vive",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "«Esperimenti attivi» e «Concorrenti monitorati» restano senza chiave in Numeri (page.tsx:681,751, resa «da collegare» a :4105) mentre le stesse cose sono vive in Mercato; moduli.ts:46 ha ancora «Health score…: in arrivo».",
+   "falla": false
+  },
+  {
+   "id": "AR-1106",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:2229,3143,3302; components/Aggiornato.tsx:33-52",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "chip globale con data del briefing + chip «aggiornato» nelle pagine",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "datiAl nasce dall'ultimo briefing (page.tsx:2229) e compare in tutte le viste tranne l'assistente (:3302), mentre AreaModuli/NumeriArea/NumeriReport mostrano a parte «aggiornato» con l'ora di lettura (AreaModuli.tsx:32).",
+   "falla": false
+  },
+  {
+   "id": "AR-1107",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:546,652,682,762,764; components/Intelligence.tsx:125; grep GMV|runway in MyCity-Vault/90-Memoria-AI/GLOSSARIO.md",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "a schermo ancora GMV, Runway, Burn, Uplift, Win-back e MARKETPLACE_SUPABASE_*; il glossario ha 0 occorrenze di GMV/runway",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Etichette inglesi e nome di variabile ancora a schermo, non nel glossario.",
+   "falla": false
+  },
+  {
+   "id": "AR-1175",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/kpi-registro.json:5 (_perimetro); pannello/src/app/api/metriche/ (11 sottocartelle)",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "il perimetro dichiara ancora non coperte le altre rotte di numeri",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il registro cita tre vetrine e dice «NON coperte» funnel, trend, retention, negozi, payout, cassa, unit, acquisizione, catalogo, pattern; le cartelle delle rotte esistono tutte.",
+   "falla": false
+  },
+  {
+   "id": "AR-1176",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/economia.ts:24-35; cervello/sensore-cassa.mjs:88; MyCity-Vault/07-Agenti/GLOSSARIO-KPI.md:126 (D8)",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "due formule diverse, D8 ancora senza risposta di Nicola",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Pannello: cassa / (burn − commissioni 30g); sensore: cassa disponibile / burn dichiarato. Il glossario riga 110/114 elenca ancora «due formule di runway» e D8 è una domanda aperta.",
+   "falla": false
+  },
+  {
+   "id": "AR-1177",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/api/metriche/route.ts:53 (getMargineReale()) contro api/metriche/unit/route.ts:35 (getMargineReale(costoConsegna)); lib/marketplace-db.ts:633",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "il cruscotto passa 0, la pagina dei conti passa il costo",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "getMargineReale(costoConsegna = 0): la rotta metriche lo chiama senza argomento, unit col costo delle impostazioni. Glossario-KPI riga 106 lo dichiara ancora «vale 0 (D9)».",
+   "falla": false
+  },
+  {
+   "id": "AR-1178",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/riparazione-sessioni.mjs:1495-1530; grep impronta",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "nessuna impronta dell'esito del referto, nessun confronto con quello visto dal collaudo",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il controllo del collaudo confronta verdetto/giudizio/rimessa, ma l'esito scritto nel referto (rv.esito) non è confrontato con una copia fatta al collaudo; grep «impronta» in tutto il file: 0 risultati.",
+   "falla": false
+  },
+  {
+   "id": "AR-193",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "grep insights|engagement|reach in cervello/publishers/*.mjs (430 righe)",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "0 occorrenze: nessun publisher legge i risultati",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "I cinque publisher (telegram, email, gbp, facebook, instagram) hanno solo pubblica/coloreMinimo/destinatario; nessun lettore di ritorno. glossario-kpi-check non controlla fonti dei KPI di reparto.",
+   "falla": false
+  },
+  {
+   "id": "AR-335",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "wc -l MyCity-Vault/90-Memoria-AI/STATO.md",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "1859 righe, 190.344 byte (obiettivo ≤200 righe)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Peggiorato: era 789 righe al 28/7, ora 1859.",
+   "falla": false
+  },
+  {
+   "id": "AR-695",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/spazzata-fratelli.mjs:396-403; node cervello/spazzata-fratelli.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "exit 0 oggi (nessun fratello nuovo), ma la regola non è cambiata",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Ogni tetto resta un cricchetto a margine zero: file nuovi, crescita o tetto gonfiato fanno rosso (righe 400-403) senza attribuire la riga a chi l'ha scritta. Oggi verde solo perché nessuno ha scritto righe nuove.",
+   "falla": false
+  },
+  {
+   "id": "AR-726",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/sonda-volano.mjs:381 e :214",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "riga 381: cantiere.meta?.aperti ?? apertiDifetti.length; riga 214: meta?.chiusi",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La sonda legge ancora il riassunto scritto nel registro, non contaDifetti(...).da_fare di stati-cantiere.mjs (grep contaDifetti in sonda-volano: 0).",
+   "falla": false
+  },
+  {
+   "id": "AR-732",
+   "gravita": "medio",
+   "esito": "non_verificabile",
+   "prova": "node cervello/mutazioni-orfane.mjs --tutte",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "exit 0: tutte le 1449 mutazioni trovano il loro pezzo",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Le 11 prove rosse si misurano solo con la suite intera, vietata dal mandato. Un pezzo della causa (le 5 mutazioni orfane) oggi non c'è più; il resto non misurato.",
+   "falla": false
+  },
+  {
+   "id": "AR-734",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/sorvegliante.mjs:1477-1530 (vociInsistenti, bustaPerIlModello)",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "la busta ristampa la voce con «⟲ già detto N volte» senza salire di gravità né raggruppare",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "ancora() (riga ~1511) aggiunge solo un suffisso; le prime 4 voci rosse sono stampate per intero a ogni chiamata (slice(0,4)). vociInsistenti serve solo al cancello.",
+   "falla": false
+  },
+  {
+   "id": "AR-738",
+   "gravita": "medio",
+   "esito": "cambiato",
+   "prova": "cervello/vps/aggiorna-cervello.sh:551-585",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "Push fallito stampa solo su stderr, poi «Allineamento completato» e exit 0",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il codice è come descritto (righe 561, 580-585), ma il server è spento dal 24/11: oggi il difetto non agisce.",
+   "falla": false
+  },
+  {
+   "id": "AR-740",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "(nel referto privato)",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "(nel referto privato)",
+   "verificato": false,
+   "verificato_da": "(nel referto privato)",
+   "nota": "(nel referto privato)",
+   "falla": true
+  },
+  {
+   "id": "AR-745",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "grep -o '^- 20.. · @voce' MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md; cervello/chiusura-loop.mjs:408",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "525 righe, 468 di @ad/@AD (89%); nessuna soglia sulla voce dominante",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "quota_voce_dominante è solo misurata (chiusura-loop.mjs:408) e nessuna regola ne fa un vincolo; ultime righe nel file al 16/11, finestra 7 giorni oggi a 0 righe.",
+   "falla": false
+  },
+  {
+   "id": "AR-746",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/costo-ai.mjs:63-110; cervello/metabolismo.mjs:77-121; cervello/attese-senza-fine.json",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "due contatori misurato/stimato, nessun tetto sulla quota stimata",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "metabolismo stampa «(stimati)» (riga 85) ma nessun JSON-tetto sulla quota di run stimati esiste.",
+   "falla": false
+  },
+  {
+   "id": "AR-747",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "node cervello/peso-contesto.mjs --json",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "exit 1: campo fuori con 28 voci, 25 senza tetto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Peggiorato da 20 a 25 file senza tetto (es. AUTO-ANALISI.md 40 KB, BACHECA.md 105 KB); AZIONI-IN-ATTESA.md 128.743 byte sopra il tetto.",
+   "falla": false
+  },
+  {
+   "id": "AR-750",
+   "gravita": "medio",
+   "esito": "cambiato",
+   "prova": ".github/workflows/test-cervello.yml:1-30",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "esiste un workflow che esegue la suite sui push su main",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La causa «su main non gira nessun cancello» è cambiata (test-cervello.yml, fette dal 13/11). Se le quattro prove siano oggi verdi su main non l'ho misurato (suite intera vietata). Il rosso blocca il merge solo con la protezione del ramo, impostazione di Nicola.",
+   "falla": false
+  },
+  {
+   "id": "AR-754",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "grep sola-lettura|derivat in cervello/cancello-lotto.mjs e cervello/cancelli-commit.mjs",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "0 occorrenze: nessuno dei due freni proposti esiste",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il cancello non usa --sola-lettura e nessun freno di commit rifiuta codice + misure derivate. Il conflitto non riprodotto (servono due macchine).",
+   "falla": false
+  },
+  {
+   "id": "AR-782",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/test/c2-schermo.test.mjs:36 e cervello/test/c4-schermo-coda.test.mjs:50",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "entrambe: Number(process.env.PANNELLO_PORT || 3939)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Stessa porta di default 3939 in tutte e due; in parallelo si scontrano ancora. Non eseguito in parallelo (avviano next dev).",
+   "falla": false
+  },
+  {
+   "id": "AR-786",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/guardia-viva.mjs:101,179",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "elenco di variabili scritto a mano nella regex (SCRIPT_DIR|dir|QUI|REPO|AD_REPO|CERVELLO|ROOT)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il riconoscimento resta un elenco manuale; né la risoluzione delle variabili né la traccia di esecuzione sono state fatte.",
+   "falla": false
+  },
+  {
+   "id": "AR-792",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/coerenza-fatti.mjs:280 e :364",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "timbroProvenienza({ env, scrittoDa }) senza copertura nei due chiamanti",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Gli altri tre (conta-blocco-mancante:280, stampo-check:187) la passano; nessun guardiano pretende la clausola (b).",
+   "falla": false
+  },
+  {
+   "id": "AR-798",
+   "gravita": "medio",
+   "esito": "cambiato",
+   "prova": "node cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs; node cervello/puntatori-scollegati.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "test exit 0 (6 pass); guardiano exit 0 con 45 scollegati",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il guardiano ora è agganciato al cancello (cancello-lotto.mjs:1165), quindi la nota «zero occorrenze» è superata. Resta debito: 45 puntatori scollegati, e vede con certezza solo 31 su 687 contro un'estrazione (5%).",
+   "falla": false
+  },
+  {
+   "id": "AR-809",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "ls cervello | grep -i collegat",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "nessun cancelli-collegati.mjs",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il guardiano proposto non esiste; solo puntatori-scollegati.mjs, che è un'altra cosa.",
+   "falla": false
+  },
+  {
+   "id": "AR-831",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/prossimo-ar.mjs; grep prenot",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "nessuna prenotazione del numero",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "prossimo-ar guarda i rami aperti ma non prenota: la finestra fra lettura e visibilità c'è ancora. Non misurati gli scontri recenti (servirebbe GitHub).",
+   "falla": false
+  },
+  {
+   "id": "AR-832",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "node --test cervello/test/cecita-curabile.test.mjs; cervello/due-case.mjs:504-537",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "exit 0, 43 pass; la casa spoglia resta un git init con due commit",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il tampone regge, ma la cura (storia vera nella casa) non c'è: due-case.mjs:504 lo dice ancora.",
+   "falla": false
+  },
+  {
+   "id": "AR-865",
+   "gravita": "medio",
+   "esito": "non_piu_vero",
+   "prova": "node --test cervello/test/la-prova-typescript-non-dipende-dal-node.test.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "exit 0, 10 pass",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "esecuzione-prova.mjs:302-322 sceglie l'esecutore dalla specie del file (npx --no-install tsx) e :426 trasforma ERR_UNKNOWN_FILE_EXTENSION in ⚪; pannello/package.json:31 dichiara node 22.x. tsx non è installato qui: lì le prove .mts danno ⚪, non verde."
+  },
+  {
+   "id": "AR-866",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cervello/misura-o-cieco.mjs:336-351",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "cerca solo process.exit(1) letterale",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "confondeCiecoEdErrore vede arg === \"1\" (riga ~346); non vede exit 0 né process.exit(variabile); il verdetto non dichiara cosa non copre.",
+   "falla": false
+  },
+  {
+   "id": "AR-881",
+   "gravita": "medio",
+   "esito": "non_piu_vero",
+   "prova": "lettura cervello/giro.sh:984-998",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il blocco valida-contratti usa ora vincolo_da_rc (giro.sh:994) e accumula con aggiungi_vincolo; anche coerenza-fatti (giro.sh:1795) gestisce il 2. Il 2 non racconta più il testo di dominio."
+  },
+  {
+   "id": "AR-882",
+   "gravita": "medio",
+   "esito": "non_piu_vero",
+   "prova": "lettura cervello/round6-applica.mjs:124-131 e giro.sh:488",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Lo stampo in round6-applica.mjs porta già vincolo_da_rc con il commento AR-882, identico al blocco di giro.sh:488: la cura non si disfa più. Non cercati gli altri generatori."
+  },
+  {
+   "id": "AR-884",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cd /tmp/claude-0/s/966340977124/scratchpad/wt/L04 && grep -nE 'node \"\\$SCRIPT_DIR/[a-z0-9-]+\\.mjs\"[^|]*\\|[^|].*\\|\\| true' cervello/giro.sh",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "26 righe con pipe e || true",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Restano 26 righe di giro.sh con pipe+|| true (erano 35); circa 10 lanciano script con un ramo cieco, es. guardiano-capacita (riga 427), calibrazione (555-698), peso-file-cabina (743). L'esito 2 si perde ancora.",
+   "falla": false
+  },
+  {
+   "id": "AR-956",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cd /tmp/claude-0/s/966340977124/scratchpad/wt/L04 && node -e \"fetch('http://nonesiste.invalid').catch(e=>console.log(e.message,e.cause.code))\" (via sicuro.sh)",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "stampa «fetch failed» ENOTFOUND",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "guarda() in salute.mjs:116-125 salva solo e.message = «fetch failed»; reteChiusa (salute.mjs:607-611) cerca ENOTFOUND/proxy ma non lo vede: da cloud la Cabina sana resta ❌ e non ⚪.",
+   "falla": false
+  },
+  {
+   "id": "AR-961",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cd /tmp/claude-0/s/966340977124/scratchpad/wt/L04 && find . -name scadenzario.json -not -path './node_modules/*'",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "2 file: cervello/ e MyCity-Vault/05-Soldi-Rischi/, entrambi con scadenze",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La copia nel Vault ha ancora 1 scadenza, 'aggiornato 2026-07-30 08:25' e dice «Letto da cervello/scadenzario-check.mjs»; il guardiano legge cervello/scadenzario.json. Nessun controllo contro un terzo file.",
+   "falla": false
+  },
+  {
+   "id": "AR-962",
+   "gravita": "medio",
+   "esito": "non_piu_vero",
+   "prova": "cd /tmp/claude-0/s/966340977124/scratchpad/wt/L04 && node cervello/test/glossario-kpi.test.mjs; node cervello/glossario-kpi-check.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "exit 0, 25 test su 25; check: 42 KPI, 3 vetrine su 3",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Esistono il registro cervello/kpi-registro.json, il guardiano glossario-kpi-check.mjs e il cablaggio nel giro (giro.sh:657-669 con vincolo_da_rc). Il comando del cantiere è verde."
+  },
+  {
+   "id": "AR-964",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura cervello/scadenzario-check.mjs:47-56 e grep delle card",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Nessun controllo confronta le scadenze dichiarate nelle card con scadenzario.json: scadenzario-check legge AZIONI-IN-ATTESA.md solo per cercare countdown scritti a mano (riga 56). Il campo data nella card non esiste.",
+   "falla": false
+  },
+  {
+   "id": "AR-968",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "grep malattie.json e test",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La malattia «prova che pretende uno stato del mondo» non è censita in cervello/malattie.json (23 voci, nessuna pertinente) e nessun guardiano la riconosce: ogni prova nuova può nascere così. Altre prove rosse da sole non cercate.",
+   "falla": false
+  },
+  {
+   "id": "AR-969",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura cervello/sorvegliante.mjs:1121-1177 e 1330",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Per un file cancellato il contenuto è null (riga 1177: perNome.get(file)?.contenuto ?? null) e difesaAncoraChiamata risponde no: i nomi di difese in un file morto restano voci gravi. aggiuntoOvunque conta ancora la prosa.",
+   "falla": false
+  },
+  {
+   "id": "AR-970",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura cervello/sorvegliante.mjs:2270-2273",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "L'uscita anticipata è ancora `if (!toccati.length && !esito.motivi.length)` con «nessuna modifica da guardare» e exit 0, senza guardare esito.voci: un delta di sole cancellazioni con voci gravi esce 0 in testo.",
+   "falla": false
+  },
+  {
+   "id": "AR-972",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura cervello/scadenze-del-cancello.mjs:25-44",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "REGISTRI = {porte, governo}: hook-in-attesa e le attese dei gate non sono letti da scadenzario-check; il file dice «non sono ancora qui: è AR-972». Le due copie a mano restano.",
+   "falla": false
+  },
+  {
+   "id": "AR-973",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura cervello/sorvegliante.mjs:1955-1967",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "guardianiNominati usa ancora /cervello\\/[\\w./-]+\\.(?:m?js|sh)/g senza confine dopo l'estensione e senza togliere i commenti: «mutanti.json» diventa «mutanti.js».",
+   "falla": false
+  },
+  {
+   "id": "AR-986",
+   "gravita": "medio",
+   "esito": "cambiato",
+   "prova": "grep titoli ### in AZIONI-IN-ATTESA.md; lettura pannello/src/lib/azioni-attesa.ts:137-142 e scadenze-regole.mjs",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "I titoli con tempo relativo oggi sono spariti (la #168 dice «dal 25 settembre»), ma la causa resta: id card = hash di data|reparto|titolo (azioni-attesa.ts:137) e il guardiano conosce solo «mancano N giorni». Pannello live non guardato.",
+   "falla": false
+  },
+  {
+   "id": "AR-988",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura cervello/battito-esterno.mjs:66-75,118-124 e .github/workflows/battito-esterno.yml:99-110",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il ramo «commenta» non restituisce titolo; il passo del workflow fa solo `gh issue comment`, nessun `gh issue edit --title`; titoloUmano conta solo ore. La issue vera su GitHub non vista (vietato).",
+   "falla": false
+  },
+  {
+   "id": "AR-991",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura cervello/salute.mjs:1308-1327",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "senior.loop ritorna sempre ok(...) (riga 1325) senza guardare l'età di chiusura-loop.json né i senior che hanno lavorato; la parte Pannello (StatoMacchina) non riletta.",
+   "falla": false
+  },
+  {
+   "id": "AR-992",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "lettura pannello/src/lib/posthog.ts:43-56 e pannello/src/app/api/metriche/route.ts:160",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "posthog.ts conta i $pageview degli ultimi 7 giorni senza chiedere l'ora dell'ultimo evento; la rotta mette traffico_collegato = connected e visite_7g = numero. Un zero resta un numero. Dati vivi (Vercel/Supabase) non letti.",
+   "falla": false
+  },
+  {
+   "id": "AR-996",
+   "gravita": "medio",
+   "esito": "ancora_vero",
+   "prova": "cd /tmp/claude-0/s/966340977124/scratchpad/wt/L04 && python3 (legge registro-fatti.json) e grep scade_il in cervello/",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "100 fatti, solo 1 con scade_il (negozi.attesa-concordata); nessun codice lo legge",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Nessun guardiano usa scade_il. Restano fatti con data passata nel testo (cantiere.scadenza-zero «SCADUTA — oggi è il 31/8», ripresa.lavoro-operativo) e finanza.costi_infrastruttura con «Supabase 50».",
+   "falla": false
+  },
+  {
+   "id": "AR-999",
+   "gravita": "medio",
+   "esito": "cambiato",
+   "prova": "nota del cantiere + regola del mandato",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Riguarda il worker che chiude gli allarmi: il server è spento dal 24/11, oggi il difetto non agisce. Non verificabile da qui senza un worker acceso.",
+   "falla": false
+  },
+  {
+   "id": "AR-045",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "head MyCity-Vault/90-Memoria-AI/RADIOGRAFIA-MACCHINA.md",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il file è fermo al 2026-07-30 05:09 («131 difetti»), nessun banner «voto live»; nessun codice lo rigenera (solo un commento in censimento-guardiani.mjs:7 lo cita).",
+   "falla": false
+  },
+  {
+   "id": "AR-047",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd /tmp/claude-0/s/966340977124/scratchpad/wt/L04 && find . -type d -name 'memoria-squadra*' -not -path '*/node_modules/*'",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "un solo risultato: ./memoria-squadra (133 file)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Nessuna cartella duplicata nel vault: esiste solo memoria-squadra/ alla radice. Il difetto di origine (AR-034) è un'altra cosa e non riguarda questa voce."
+  },
+  {
+   "id": "AR-048",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd /tmp/claude-0/s/966340977124/scratchpad/wt/L04 && node cervello/valida-contratti.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "exit 0 «contratti: 14/42 conformi»",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il tipo `radiografia-totale` è nell'enum (valida-contratti.mjs:105-109); voto_salute_architettura 4 = sonda.voto_salute 4 (scala separata voluta, AR-105). Riletto a mano: voto_pieno 0 è un altro campo."
+  },
+  {
+   "id": "AR-049",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "wc/head MyCity-Vault/90-Memoria-AI/AZIONI-PRONTE.md; pannello/src/lib/playbook-catalogo.ts:37",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il file esiste ancora (688 righe, 'aggiornato 24/8', 10 blocchi «IN ATTESA DI FIRMA NICOLA») con un banner che lo dice non canonico; il playbook Win-back gli chiede ancora di accodarci azioni (playbook-catalogo.ts:37).",
+   "falla": false
+  },
+  {
+   "id": "AR-100",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd /tmp/claude-0/s/966340977124/scratchpad/wt/L04 && node cervello/test/perimetro-applicato.test.mjs; node --input-type=module -e 'pausaAttiva()' (via sicuro.sh)",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "test 14/14 exit 0; senza chiavi: bloccante:true «fail-closed»",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "pausaAttiva() in consenso-azione.mjs:285-304 chiude (fail-closed) dentro l'esecutore; è chiamata da autopilot e publishers/_comune.mjs e coperta da un test che la esegue."
+  },
+  {
+   "id": "AR-1012",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura .claude/settings.json:126-165",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il freno sui numeri (mano-fermata.mjs) è agganciato solo a Edit|Write|MultiEdit; il PostToolUse su Bash lancia solo misura-cieca.mjs, nessun riconteggio dei numeri di coda.",
+   "falla": false
+  },
+  {
+   "id": "AR-1016",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "lettura .claude/workflows/ondata-sito.js:631-633",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il giro di correzione scarta i pacchetti con `e.stato !== \"regge\"` e lascia il grave aperto col perché: niente squadra né collaudi su un ramo già fermo."
+  },
+  {
+   "id": "AR-1017",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "lettura .claude/workflows/ondata-sito.js:138-143",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La riserva si conta sulle lenti attese (LENTI_ATTESE, da lenti_per_file) con tetto MAX_REVISORI, non più su min(4, pacchetti)."
+  },
+  {
+   "id": "AR-1018",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "grep terzo/tetto in cervello/collaudo.mjs; .claude/skills/cantiere/SKILL.md:316-320",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "non eseguita",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "collaudo.mjs (hook Stop, via cancello-stop.mjs:70) si ripete «finché un giro esce a mani vuote» (righe 32,162) e non ha il tetto del terzo rosso; il debito resta dichiarato nella skill.",
+   "falla": false
+  },
+  {
+   "id": "AR-102",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd /tmp/claude-0/s/966340977124/scratchpad/wt/L04 && node cervello/coerenza-fatti.mjs, poi con una frase vecchia aggiunta a STATO.md",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "pulito: exit 0; con la mutazione: exit 3 «1 copie VECCHIE» su STATO.md:1861",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il guardiano gira, è verde sul repo e diventa rosso quando una copia vecchia entra in un file vivo (mutazione sulla mia copia, poi ripristinata)."
+  },
+  {
+   "id": "AR-1022",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "(nel referto privato)",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "(nel referto privato)",
+   "verificato": false,
+   "verificato_da": "(nel referto privato)",
+   "nota": "(nel referto privato)",
+   "falla": true
+  },
+  {
+   "id": "AR-1023",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd /tmp/claude-0/s/966340977124/scratchpad/wt/L04 && collegamento simbolico del modulo in una cartella con spazio, lanciato con node (via sicuro.sh)",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "stampa il messaggio d'uso, exit 2 (prima: silenzio, exit 0)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "conto-token.mjs:384-392 confronta realpath di argv[1] e del modulo; il lancio da percorso con spazio e collegamento ora parte."
+  },
+  {
+   "id": "AR-1024",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "cervello/agent-registry-check.mjs:44,615,773",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "stampSegnale chiamato senza condizione sulla radice",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "RADICE da AGENT_REGISTRY_ROOT (riga 44) ma stampSegnale gira sempre (615, 773). Il test due-elenchi-un-solo-metro.test.mjs:356 aggira svuotando SUPABASE_URL: il difetto resta.",
+   "falla": false
+  },
+  {
+   "id": "AR-1028",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "grep K3|K7|riesame non concluso in .claude/workflows/ondata-sito.js",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "nessuna cura K3/K7 nel file (ultimo commit 74af65630)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Le uscite 'riesame non concluso' (riga 728) e 'tetto vicino' (469) esistono ancora senza la cura proposta (dubbio al verificatore, posti ricollaudo tenuti). Verifica umana sui giri futuri: non misurabile da qui.",
+   "falla": false
+  },
+  {
+   "id": "AR-1029",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "ondata-sito.js:383-391 comeDecidi",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "nessuna causa per 'prova rossa sul ramo e verde sulla base'",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "comeDecidi boccia solo per sito/difetto_rimesso; SOBRIO (305) vieta la suite intera; nessuna causa che boccia per la suite resa rossa dal delta.",
+   "falla": false
+  },
+  {
+   "id": "AR-103",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd wt/L05 && node cervello/registro-scelte-check.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "exit 0: 3 prospect attesi, 15 scelta_ragionata, tutte nel registro",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Guardiano esiste, esce 1 se manca una voce (righe 82,132) e giro.sh:513-517 passa un vincolo duro al motore. Il sync non dipende più dalla memoria di chi scrive."
+  },
+  {
+   "id": "AR-1030",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "node import di nomiNuoviUsati('export const api = { somma }', '...{ somma, doppio }', 'm.api.doppio')",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "stampa [] (dovrebbe segnalare doppio)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "nomiEsportati (prova-rimessa.mjs:162-168) legge solo export di primo livello; limite dichiarato a riga 40. Un membro nuovo in un oggetto esportato dà ancora falso 'regge'.",
+   "falla": false
+  },
+  {
+   "id": "AR-1031",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "cervello/prova-rimessa.mjs:207-219 prendiBlocco",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "lettura pid, poi unlinkSync e nuovo wx: non atomico",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Due corse su blocco stantio: la lenta può togliere il blocco appena preso dall'altra (riga 215). Oggi un lavoratore per worktree, quindi raro.",
+   "falla": false
+  },
+  {
+   "id": "AR-1033",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/store.ts:206-221; lavoro-negozio.ts:79-81",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "ripiego per il centro toglie negozio_id, colonna NOT NULL",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Su qualsiasi !res.ok per il centro il secondo POST senza negozio_id (sql/lavori-negozio-id-obbligatorio.sql:31 set not null) fallisce e sostituisce l'errore vero. Nessun controllo su PGRST204.",
+   "falla": false
+  },
+  {
+   "id": "AR-1034",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/parla.ts:112; app/page.tsx:1507; app/api/lavori/recupera/route.ts:55-62",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "il seguito chiude solo su fatto/errore; recupera non legge lo stato del PATCH",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "'annullato' non è una fine per chi segue il lavoro (parla.ts:112): attesa di 45 min. Con server spento dal 24/11 il caso è più probabile. recupera conta n++ se patch.ok senza leggere il corpo.",
+   "falla": false
+  },
+  {
+   "id": "AR-104",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd wt/L05 && node --test cervello/test/giro-esito.test.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "pass 1, fail 0",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "esito-cadenza.mjs:196-200: memoria incoerente dà codice 2 con precedenza su tutto; il test 'memoria incoerente vince su qualunque altra cosa' (giro-esito.test.mjs:73) è verde."
+  },
+  {
+   "id": "AR-1108",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/marketplace-db.ts:347-349",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "media di delivered_at - created_at",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il tempo include l'attesa della fascia scelta; alert sentinelle.ts:114 e api/alert/route.ts:85 scattano su >90 min con la stessa misura.",
+   "falla": false
+  },
+  {
+   "id": "AR-1109",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:2253-2258",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "setInterval 60000 senza controllo visibilityState",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il timer ricarica stato e metriche ogni 60s anche a scheda nascosta. La cache 45s (api/metriche/route.ts:14) attenua ma getMetriche fa ancora 7 letture di orders (marketplace-db.ts:223,374,441,479,568,637,673).",
+   "falla": false
+  },
+  {
+   "id": "AR-1110",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:851-856; lib/format.ts:251-273",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "formatta duplicata in page.tsx; perc = `${Number(v)}%`",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La pagina usa la copia locale senza guardia NaN (page.tsx importa solo vaultToIso da format); perc senza locale dà '1.5%' e euro con maximumFractionDigits:2 dà '€ 19,5' (anche in format.ts).",
+   "falla": false
+  },
+  {
+   "id": "AR-1111",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/api/metriche/unit|acquisizione|funnel|trend/route.ts; lib/marketplace-db.ts:219",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "grep demo in quelle rotte: nessun risultato",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Solo getMetriche rispetta la demo (marketplace-db.ts:219); le altre rotte ignorano il cookie demo, quindi demo e reale si mescolano senza etichetta.",
+   "falla": false
+  },
+  {
+   "id": "AR-1112",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/api/metriche/funnel/route.ts:46,57-67; components/NumeriReport.tsx:382",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "visitatori solo da PostHog; conv = prev>0 ? .. : 0",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il passo Visitatori dipende da ph?.connected; con passo prima 0 la percentuale resta 0 (route.ts:67), non '—'.",
+   "falla": false
+  },
+  {
+   "id": "AR-1113",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/marketplace-db.ts:507; components/NumeriReport.tsx:357,362",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "trend = oPrev>0 ? .. : o30>0 ? 100 : 0",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Con mese prima senza ordini esce +100% (inventato) o ▲0% in verde; resta la frase 'l'AD li passa ad account-negozi' con worker spento.",
+   "falla": false
+  },
+  {
+   "id": "AR-1114",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/NumeriReport.tsx:647-655; app/api/report/route.ts:50-52",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "le targhette sono <span> senza onClick; collegato: files.length>0",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Le otto targhette non si aprono; se listVaultDir fallisce files è vuoto e la pagina dice 'Nessun report ancora' invece di 'non riesco a leggere'.",
+   "falla": false
+  },
+  {
+   "id": "AR-1115",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/api/metriche/trend/route.ts:19-22,34; app/api/anomalie/route.ts:30",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "giorni = Date.now() - i*86400000 poi fmt Europe/Rome",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "30 blocchi da 24h formattati a Roma: dopo il cambio ora una data può mancare. last7 include oggi parziale (riga 34), proiezione bassa al mattino.",
+   "falla": false
+  },
+  {
+   "id": "AR-1116",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/NumeriReport.tsx:97; lib/panel-sync.ts:77-81; app/api/metriche/unit/route.ts:16-21; trend e anomalie",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "setInterval senza pausa a scheda nascosta; getImpostazione in fila",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il ripasso a tempo (panel-sync.ts:77) non si ferma da nascosto (solo il ritorno controlla visibilità). Trend e anomalie leggono entrambi orders; unit/acquisizione fanno await in serie (4 impostazioni + getMetriche).",
+   "falla": false
+  },
+  {
+   "id": "AR-1117",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/NumeriReport.tsx:125-128",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "eur() = '€' + round(n*100)/100 .toLocaleString('it-IT')",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "19,10 esce '€19,1' e -1,30 esce '€-1,3': nessun minimumFractionDigits, segno dopo il simbolo.",
+   "falla": false
+  },
+  {
+   "id": "AR-1118",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/NumeriReport.tsx:131-147",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "testata 'flex items-center gap-2.5' senza flex-wrap",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Titolo, Aggiornato e tasto Aggiorna in una riga sola senza wrap: a 390px il tasto esce dal riquadro. Non provato su schermo.",
+   "falla": false
+  },
+  {
+   "id": "AR-1119",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli.ts:66-80",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "casella Squadra: stato 'live', elenco fisso di ~21 reparti",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Elenco scritto a mano (non generato da .claude/agents) con 'live' e invito 'Chiamali dall'Assistente' mentre l'esecutore è spento.",
+   "falla": false
+  },
+  {
+   "id": "AR-1120",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:3238,3400",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "menu 'Negozi & clienti' vs titolo '🤝 Persone'",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il nome diverge ancora; area persone contiene ancora Squadra, Contatti (moduli.ts, 6 voci).",
+   "falla": false
+  },
+  {
+   "id": "AR-1121",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/marketplace-db.ts:289-320; MyCity-Vault/07-Agenti/GLOSSARIO-KPI.md:26-27,119-120",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "attivi 7g/30g, dormienti <30g; glossario [60?]/[90?]",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Soglie ancora diverse e non firmate (D1/D2 aperte); attiviIn conta ordini senza escludere annullati/falliti.",
+   "falla": false
+  },
+  {
+   "id": "AR-1122",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli.ts:46,58,116,164",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "4 punti 'in arrivo' senza data né responsabile",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Le quattro promesse ci sono ancora; quella su Salute/payout negozi è smentita da Analisi & report.",
+   "falla": false
+  },
+  {
+   "id": "AR-1123",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "(nel referto privato)",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "(nel referto privato)",
+   "verificato": false,
+   "verificato_da": "(nel referto privato)",
+   "nota": "(nel referto privato)",
+   "falla": true
+  },
+  {
+   "id": "AR-1124",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli-operativi.ts:144-166",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "conta = e.rows.length, nessun riconoscimento account di prova",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il badge conta ogni iscritto (anche sospeso/di prova); nessun controllo su dominio demo o id di prova. Non confrontato col dato vivo.",
+   "falla": false
+  },
+  {
+   "id": "AR-1125",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli-operativi.ts:282-308",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "dedupe solo per nome (nomeNegozio); confermati contati",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il badge è nomi.size ma la riga dice il totale dei lead; i negozi 'confermati' (già sul sito) restano nel conteggio dei da contattare. Nessun google_place_id.",
+   "falla": false
+  },
+  {
+   "id": "AR-1126",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli-operativi.ts:231,270-295",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "category non tradotta, 'fiducia N%', meta 'dal sito'",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Categorie OSM grezze, 'fiducia' invariata, nessun secondo criterio di ordinamento per i pari merito.",
+   "falla": false
+  },
+  {
+   "id": "AR-1127",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli-operativi.ts:574-598",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "conta = righe.length incluse testate 'da verificare'",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Le testate non verificate sono in giallo ma contate nel badge; la nota non dice di riconfermare i recapiti.",
+   "falla": false
+  },
+  {
+   "id": "AR-1128",
+   "gravita": "minore",
+   "esito": "cambiato",
+   "prova": "pannello/src/lib/moduli.ts:46,119-122",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "Catalogo ora 'parziale' con lista; Negozi ancora 'in arrivo'",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il Catalogo non dice più 'da collegare'. Resta 'Health score, churn e payout per negozio: in arrivo' (moduli.ts:46) mentre Analisi ha Salute e Payout.",
+   "falla": false
+  },
+  {
+   "id": "AR-1129",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "pannello/src/lib/moduli-operativi.ts:486,539-546",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il controllo eventi oggi è del 16/11 (righe di novembre) e il codice marca come vecchio ciò che supera 7 giorni, con data del controllo accanto e fuori dal numero (539-546). Le righe di ottobre non ci sono più."
+  },
+  {
+   "id": "AR-1130",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli-operativi.ts:186,217-221; lib/marketplace-db.ts:566-614",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il catalogo conta solo i prodotti «available» e conta esauriti anche sold/sold_out; la pagina Numeri conta tutti i prodotti (totale_prodotti, riga 612) e come esauriti solo stock===0 (riga 592). Numeri diversi per la stessa cosa.",
+   "falla": false
+  },
+  {
+   "id": "AR-1131",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "pannello/src/lib/moduli-memoria.ts:358-364",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La data della casella è la più recente fra sync_scan.aggiornato e data della radiografia, con commento che cita proprio il caso «01/11» su difetti del 5."
+  },
+  {
+   "id": "AR-1132",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "MyCity-Vault/90-Memoria-AI/esperimenti-crescita.json; pannello/src/lib/moduli.ts:196-199",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il registro ha «esperimenti»: [] e aggiornato 2026-11-05: nessuno lo compila. La casella resta stato «live»; ora una nota dice «nessun esperimento in corso» (moduli-memoria.ts:703), ma il numero e il «live» restano.",
+   "falla": false
+  },
+  {
+   "id": "AR-1133",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/marketplace-db.ts:226,231,355-356; app/api/marketplace/lista/route.ts:85-97",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "getMetriche non guarda reviewsR.ok: se store_reviews fallisce, recensioni_totali vale 0 e recensione_media 0 (come dato vero). La lista recensioni usa marketplaceSelect che ingoia l'errore in [].",
+   "falla": false
+  },
+  {
+   "id": "AR-1134",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/Modulo.tsx:82; app/api/moduli/lista/route.ts",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "setInterval ogni 60000 ms senza controllo di visibilità della scheda; ogni giro richiama la route (fetch Google Notizie e letture GitHub con cache no-store, obsidian.ts:122).",
+   "falla": false
+  },
+  {
+   "id": "AR-1135",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli.ts:145-206",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Le 9 caselle di «Mondo & rischi» sono mercato, news, reputazione, reclami, codice, sicurezza, legale, esperimenti, roadmap: nessuna mostra i 5 rischi di CONTESTO_BUSINESS.md §9 né le occasioni (eventi sta in Operazioni).",
+   "falla": false
+  },
+  {
+   "id": "AR-1136",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli.ts:46,58,64,116,122,140,148,164,187",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Restano 9 promesse «in arrivo/non ancora collegato/non ancora misurata» senza data né voce di lavoro aperto.",
+   "falla": false
+  },
+  {
+   "id": "AR-1137",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "(nel referto privato)",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "(nel referto privato)",
+   "verificato": false,
+   "verificato_da": "(nel referto privato)",
+   "nota": "(nel referto privato)",
+   "falla": true
+  },
+  {
+   "id": "AR-1138",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:751-753,842,3240; lib/moduli.ts:145",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Stessa cosa con nomi diversi: «Mercato & concorrenza» (Numeri), «Mercato & concorrenti» (casella), «Mercato» (scheda), «Intelligence»; in Numeri «Concorrenti monitorati» e «Quota di mercato» restano senza misura.",
+   "falla": false
+  },
+  {
+   "id": "AR-1139",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:3409-3418; components/aree/AreaModuli.tsx:26-34",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Per Mondo la pagina chiama AreaModuli senza titolo, e l'ora «Aggiornato» si disegna solo se c'è il titolo: la scheda Mercato/Mondo non mostra l'ora.",
+   "falla": false
+  },
+  {
+   "id": "AR-1140",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/demo.ts:83; app/api/marketplace/lista/route.ts:83-97",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "In demo le metriche dicono recensioni_totali 143; la lista recensioni non ha ramo demo e legge store_reviews vero, quindi vuota.",
+   "falla": false
+  },
+  {
+   "id": "AR-1141",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli-memoria.ts:427,465-466,485",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Oltre 7 giorni il controllo di Supabase esce dal numero (totSupa=0): il badge cala senza riparazioni. La nota lo spiega ma il numero grosso no; manca «+ ? da ricontrollare».",
+   "falla": false
+  },
+  {
+   "id": "AR-1142",
+   "gravita": "minore",
+   "esito": "cambiato",
+   "prova": "pannello/src/lib/moduli-memoria.ts:440-447,475-478",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Ora si contano gli oggetti distinti di Supabase (non la somma) e la nota avverte del doppio conteggio, ma la stessa falla resta sommata sia come difetto del sito sia come avviso di Supabase.",
+   "falla": false
+  },
+  {
+   "id": "AR-1143",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "cd copia && python3 legge cervello/radar-fonti.json",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "eventi-picchi, buchi-mercato, reputazione, leve-uscita hanno fonti «giornaliera»",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "sogliaPerScheda (freschezza-intelligence.ts:76-82) dà 2 giorni se c'è anche una sola fonte giornaliera; registro-fatti dice «ricerca settimanale su concorrenti ed eventi». Non applicato.",
+   "falla": false
+  },
+  {
+   "id": "AR-1144",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "cd copia && sicuro.sh node --experimental-strip-types ... freschezza('# Eventi\\nProssima scadenza: 2030-01-01\\n\\nAggiornato: 2026-10-01', 8, '2026-12-04')",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "exit 0: data 2030-01-01, giorni -1124, stato fresca, frase «aggiornata oggi»",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "dataDaIntestazione (freschezza-intelligence.ts:41-51) prende la prima data nei primi 600 caratteri, anche futura: un testo del 1/10 risulta «aggiornato oggi».",
+   "falla": false
+  },
+  {
+   "id": "AR-1145",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/Intelligence.tsx:139; app/api/alert/route.ts:55-59",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La chat dell'allarme usa idCasella `alert:${a.titolo}` e il titolo contiene i giorni («da N giorni»): cambia ogni giorno; l'id stabile S-intel-vecchia esiste ma non è usato.",
+   "falla": false
+  },
+  {
+   "id": "AR-1146",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/Intelligence.tsx:204",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "contesto={(cache[tab].testo || \"\").slice(0, 800)}: alla chat arrivano solo le prime 800 lettere.",
+   "falla": false
+  },
+  {
+   "id": "AR-1147",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/moduli.ts:157; components/Intelligence.tsx:34; components/aree/Plancia.tsx:149; components/aree/Azioni.tsx:262",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Due «Reputazione» (casella con recensioni del sito, scheda Intelligence con testo AD) e gli stessi allarmi letti da /api/alert in Home, Azioni e Intelligence.",
+   "falla": false
+  },
+  {
+   "id": "AR-1148",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/api/intelligence/route.ts:77-80",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Se creaLavoro torna null, l'errore è sempre «Memoria non collegata (tabella 'lavori')» (503) e non c'è controllo anti-doppione. La route casella invece ha già i quattro motivi (lavori/casella/route.ts:31-38).",
+   "falla": false
+  },
+  {
+   "id": "AR-1149",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/Intelligence.tsx:95-102,158",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Restano due tasti «Aggiorna» (carica il testo salvato) e «Aggiorna analisi» (accoda un lavoro); sulla scheda mappa «Aggiorna» non rilegge nulla di diverso.",
+   "falla": false
+  },
+  {
+   "id": "AR-1150",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/GrafoInfluenza.tsx:52",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il contenuto delle etichette sta solo in title={a.top.join(\" · \")}: col dito non si apre.",
+   "falla": false
+  },
+  {
+   "id": "AR-1151",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/components/Intelligence.tsx:125; components/GrafoInfluenza.tsx:34",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "A schermo restano «MARKETPLACE_SUPABASE_*» e «rigenera con cervello/genera-grafo.mjs»; anche moduli.ts:127 mostra un percorso di file.",
+   "falla": false
+  },
+  {
+   "id": "AR-1152",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/api/alert/route.ts:40-44; lib/marketplace-db.ts:223; components/Intelligence.tsx:69",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il ciclo legge le 5 schede in fila con readVaultFile (cache no-store) più il radar; /api/alert chiama getMetriche senza la cache da 45 s di /api/metriche, con orders limit=10000.",
+   "falla": false
+  },
+  {
+   "id": "AR-1153",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/api/alert/route.ts:44-52",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il titolo «nessuna scheda si aggiorna da N giorni» usa i giorni della scheda più vecchia (peggiore), non della più recente.",
+   "falla": false
+  },
+  {
+   "id": "AR-1154",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/lib/marketplace-db.ts:223,374,441,479,568,637,674",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Sette letture di orders con limit=10000 (e getMetriche l'ottava), senza paginazione; il tetto del sito resta non verificato. La cache di 45 s in metriche/route.ts:26 è più corta del ripasso a 60 s.",
+   "falla": false
+  },
+  {
+   "id": "AR-1155",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "MyCity-Vault/90-Memoria-AI/LAVORO-APERTO.md:193,323; STATO.md:285,582,1155",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "LAVORO-APERTO:193 e STATO:1155 dicono negozio di prova cancellato il 3/11; LAVORO-APERTO:323 («Restano tue: la cancellazione del negozio di prova») e STATO:285,582 lo danno ancora da fare. Confidenza media: alcune righe sono storiche.",
+   "falla": false
+  },
+  {
+   "id": "AR-1156",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "pannello/src/app/page.tsx:2216; components/Volano.tsx:14; app/api/alert/route.ts:68; lib/marketplace-db.ts:223-226,566-568",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Ogni minuto la Home richiama metriche, alert, azioni-pronte, che rileggono ordini/profili/prodotti senza cache comune (solo metriche ha 45 s).",
+   "falla": false
+  },
+  {
+   "id": "AR-1157",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "cd copia && grep -o su cervello/scadenzario.json",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "«la CI torna rossa» nel titolo di una scadenza aperta; «scheda AR-962»/«card #200» in altri campi",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La casella Calendario mostra i titoli dello scadenzario: «Vecchio programma del 25 luglio da togliere, o la CI torna rossa per tutti» è aperta e a schermo. Le altre sigle sono in campi non mostrati.",
+   "falla": false
+  },
+  {
+   "id": "AR-1159",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "cd copia && inserita meta.nota_a_mano nel JSON, poi node -e 'scriviDigest()' via sicuro.sh",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "exit 0; dopo il giro meta = {findings,bloccanti,gravi,minori,agenti}: nota_a_mano sparita (grep NOTA-DI-PROVA = 0)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "radiografia-marketplace-digest.mjs:168-174 ricostruisce meta da zero e solo sync_scan viene riportato (riga 227).",
+   "falla": false
+  },
+  {
+   "id": "AR-1160",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "sha1 del cantiere prima/dopo + node --test cervello/test/il-freno-non-era-sulla-strada.test.mjs, poi git status",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "12 test verdi; cantiere-difetti.json uguale, ma radiografia-marketplace.json risulta modificato (sync_scan.aggiornato)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il test (riga 276) redirige solo RADIOGRAFIA_FILE e CANTIERE_FILE; allinea-scan-cantiere.mjs:55 scrive sempre MKP, il registro vero del sito. Il cantiere no, il registro del sito sì.",
+   "falla": false
+  },
+  {
+   "id": "AR-1161",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "radiografia-marketplace-digest.mjs:136-138",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "correzioniDelGrezzo riceve null se il referto è nuovo (stessoReferto falso); le impronte salvate sono quelle del referto nuovo",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Con un grezzo nuovo della stessa famiglia il confronto non parte (riga 138) e le impronte vecchie vengono sostituite (riga 156): una copertura fatta solo nel grezzo vecchio non suona più.",
+   "falla": false
+  },
+  {
+   "id": "AR-1162",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "cd copia && node $S/tmp07/p1162.mjs (correzioniDelGrezzo con campo extra assente dal grezzo nuovo)",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "fuori: [{campi:[\"prova\"]}] cioè avviso acceso su campo che la porta non fa più entrare",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "referti-sito.mjs:517-528 non distingue un campo tolto da CAMPI_EXTRA_DEL_REFERTO (riga 265) da un campo svuotato nel grezzo: entrambi risultano 'tolti'. Le tre mutazioni non verificate.",
+   "falla": false
+  },
+  {
+   "id": "AR-1164",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "node -e: RE_FILE di pacchetti-lotto.mjs:113 applicata a «cervello/mutanti.json e cervello/x.mjs»",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "['cervello/mutanti.js','cervello/x.mjs']",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Nell'alternazione di pacchetti-lotto.mjs:113 «jsx?» viene prima di «json»: il nome si taglia a .js e due schede sullo stesso .json possono finire in pacchetti diversi.",
+   "falla": false
+  },
+  {
+   "id": "AR-1165",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "node -e import riparazione-sessioni.mjs; contaAsserzioni su test con e senza «return;» in testa",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "1 e 1: stesso numero di asserzioni",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "riparazione-sessioni.mjs:845 RE_SPENTA non nomina «return» e :882 conta le asserzioni nel testo: una prova spenta con un return in testa passa le due guardie (righe 1214-1219).",
+   "falla": false
+  },
+  {
+   "id": "AR-1166",
+   "gravita": "minore",
+   "esito": "non_verificabile",
+   "prova": "cervello/prova-trigger.mjs --skill riparazione",
+   "prova_tipo": "umano",
+   "prova_eseguita": false,
+   "esito_prova": "serve claude -p: sessioni vere del modello",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La misura lancia sessioni claude vere (prova-trigger.mjs:36-38), fuori dal mio perimetro. Resta aperta.",
+   "falla": false
+  },
+  {
+   "id": "AR-1167",
+   "gravita": "minore",
+   "esito": "non_verificabile",
+   "prova": ".claude/skills/riparazione/SKILL.md:247,450-466",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "la sorveglianza ora ha un comando (sorveglia.sh) e un diario",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il testo ha oggi un comando per la sorveglianza, ma la chiusura chiede la prima campagna vera senza passi improvvisati: da qui non si prova. Resta aperta.",
+   "falla": false
+  },
+  {
+   "id": "AR-1174",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "ls cervello/round*",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "round2-applica, round3-memoria, round3-verifica, round4/5/6-applica ancora presenti",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "I programmi del 25 luglio sono ancora in cervello/ e nessun file dice perché restano; il fix aspettava la cura di AR-969. Presenti anche round3-memoria e round3-verifica.",
+   "falla": false
+  },
+  {
+   "id": "AR-729",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura di .gitignore e guardiano-capacita.mjs",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: il difetto si vede, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il conto skill usa solo i file tracciati (guardiano-capacita.mjs:109-150) ma .gitignore:63 ignora .claude/skills/*; il referto (riga 57) stampa n_skill senza dire che le altre non appartengono al repo.",
+   "falla": false
+  },
+  {
+   "id": "AR-731",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "lettura di cervello/stato-sensori.mjs:76-87",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: la correzione c'è, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "stato-sensori.mjs:79-87: scritto===null torna scritto:false con 'Non scritto'; la spiegazione dice scritto solo se la penna ha scritto."
+  },
+  {
+   "id": "AR-733",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "node -e import coniaId da lezione-nuova.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "coniaId([{id:'L-2026-0101-1e3'}],'2026-01-01') -> L-2026-0101-1001",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "lezione-nuova.mjs:79-83 usa Number() sul suffisso: '1e3' vale 1000 e sposta la numerazione; il ciclo while a riga 86 resta irraggiungibile.",
+   "falla": false
+  },
+  {
+   "id": "AR-735",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura di pannello/src/app/page.tsx:317-380",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: il difetto si vede, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "page.tsx:363-380: haRispostaNonLetta non riceve 'incompleto'; con righe mute fpUltimaRisposta torna '' e la funzione ritorna false (letta).",
+   "falla": false
+  },
+  {
+   "id": "AR-736",
+   "gravita": "minore",
+   "esito": "cambiato",
+   "prova": "lettura di page.tsx:2938-2953",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: il difetto si vede, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "page.tsx:2944-2948 ora toglie il segno 'già chiesto' se non torna NIENTE; se tornano solo alcune righe quelle mancanti restano mute (nessun confronto chiesti/tornati).",
+   "falla": false
+  },
+  {
+   "id": "AR-739",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "lettura di cervello/vps/setup.sh:84-110",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: la correzione c'è, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "vps/setup.sh:84-110 ora chiama scritture-a-rischio.mjs decidi e mette da parte la memoria prima di checkout/reset. In più il server è spento dal 24/11."
+  },
+  {
+   "id": "AR-741",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura dei due file; ls tetto-budget.mjs",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: il difetto si vede, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La regola 'usato>=soglia && speso>0' è duplicata: consenso-azione.mjs:327-346 e sentinella-budget.mjs:53-68; non esiste cervello/tetto-budget.mjs.",
+   "falla": false
+  },
+  {
+   "id": "AR-742",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "grep cancelli-commit in cervello/*.sh, salute.mjs",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: il difetto si vede, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "cancelli-commit.mjs:38,243 scrive registro-cancelli.log nel git-dir; nessun giro, salute o script vps richiama 'cancelli-commit.mjs rapporto'.",
+   "falla": false
+  },
+  {
+   "id": "AR-748",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "grep giri_sconosciuto cassa-runway.json",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "grep giri_sconosciuto in cassa-runway.json: 436",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il contatore è salito da 406 a 436; la card di sentinella-dati.mjs:577 ripete lo stesso titolo con N cambiato, nessun cambio di testo.",
+   "falla": false
+  },
+  {
+   "id": "AR-767",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura di contesto-lezioni.mjs:297-318",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: il difetto si vede, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "contesto-lezioni.mjs:297-318: lezioniSuMisura confronta tutte le parole della richiesta senza pesare la coda; fix mai scelto, serve misura su fili veri.",
+   "falla": false
+  },
+  {
+   "id": "AR-852",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "grep CENTRO",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: il difetto si vede, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "CENTRO = 'centro' dichiarato due volte: pannello/src/lib/lavoro-negozio.ts:49 e cervello/bottega/scelta-worker.mjs:53 (commento riga 40 lo ammette).",
+   "falla": false
+  },
+  {
+   "id": "AR-862",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura di cervello/lezione-viva.mjs:14-27",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: il difetto si vede, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "lezione-viva.mjs:19-26: frenoVivoDi fa existsSync(join(radice,rel)) senza controllare che il percorso resti nel repo; '../' conta come freno vivo.",
+   "falla": false
+  },
+  {
+   "id": "AR-864",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura di housekeeping-azioni.mjs:33,55-66,303",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: il difetto si vede, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "housekeeping-azioni.mjs:55-66 toglie il cartello vecchio solo in coda al file (pop dall'ultima riga); se dopo c'è una card resta, e riga 303 ne scrive uno nuovo.",
+   "falla": false
+  },
+  {
+   "id": "AR-898",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd copia && node --test cervello/test/riparazione-r04-ripiego-148.test.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "node --test riparazione-r04-ripiego-148: 4 pass 0 fail",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "marketplace-db.ts:164-181 e 188-190: MEMORIA_RIPIEGO_148 salta la sonda con recovered_at per 10 minuti dopo il rifiuto 42703."
+  },
+  {
+   "id": "AR-899",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd copia && node --test cervello/test/riparazione-r04-carrelli-troncati.test.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "node --test riparazione-r04-carrelli-troncati: 5 pass 0 fail",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "marketplace-db.ts:113-116 e 191-200: il troncamento è segnalato (letturaTroncata, Content-Range) e il totale abbandonati viene dal database."
+  },
+  {
+   "id": "AR-900",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "node import posizioni da spazzata-frase.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "posizioni() su frase con parola ripetuta: ok",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "spazzata-frase.mjs:66-72 cerca solo dentro piatto.slice(fine, fine+DISTANZA_MASSIMA+len): costo lineare nel file."
+  },
+  {
+   "id": "AR-901",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "node import posizioni da spazzata-frase.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "posizioni('consegna x gratis ritiro consegna gratis ritiro') -> [0,25]",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "spazzata-frase.mjs:61-77 tiene tutte le fini possibili e torna indietro; la frase con parola di mezzo ripetuta si trova."
+  },
+  {
+   "id": "AR-902",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd copia && node --test cervello/test/spazzata-frase.test.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "node --test spazzata-frase: 1 pass 0 fail",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "spazzata-frase.mjs:134-141 conta cartelle_lette solo dopo readdir; colonnaDi (riga 108); --attese rifiutato con più frasi (190-193)."
+  },
+  {
+   "id": "AR-904",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd copia && node --test cervello/test/una-data-storta-non-spegne-la-cabina.test.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "node --test una-data-storta-non-spegne-la-cabina: 1 pass 0 fail",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "marketplace-db.ts:358-361 distingue errore di lettura da non collegato; date illeggibili filtrate (260, 405-406)."
+  },
+  {
+   "id": "AR-905",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd copia && node --test cervello/test/riparazione-r04-carrelli-troncati.test.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "node --test riparazione-r04-carrelli-troncati: 5 pass",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "funnel/route.ts:28-46: filtro 7 giorni nel database (soloAbbandonati+daMs), tronco => carrelli_misurati false e null."
+  },
+  {
+   "id": "AR-907",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "lettura + node --test spazzata-frase",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: la correzione c'è, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "spazzata-frase.mjs:132-135 salta app collegamento e lo mette in mancanti; il banco ha il caso symlinkSync(fuori, join(conLink,'app')) a test/spazzata-frase.test.mjs:238 (test verde)."
+  },
+  {
+   "id": "AR-908",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "lettura del test e esecuzione",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: la correzione c'è, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "una-data-storta-non-spegne-la-cabina.test.mjs:116-121 ora asserisce connected===true e somma per_ora===1 sulle altre due schermate (test verde)."
+  },
+  {
+   "id": "AR-909",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "lettura marketplace-db.ts:286-290",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: la correzione c'è, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "marketplace-db.ts:286-289 ultimoOrdinePerCliente salta la riga con data illeggibile prima del Math.max; il test di data storta è verde."
+  },
+  {
+   "id": "AR-910",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd copia && node --test cervello/test/riparazione-r04-retention-fantasma.test.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "node --test riparazione-r04-retention-fantasma: 3 pass 0 fail",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "marketplace-db.ts:372-380 raggruppaPerCliente controlla la data prima di aprire il cliente; n e ltv sono calcolati sui clienti con date leggibili."
+  },
+  {
+   "id": "AR-911",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd copia && node --test cervello/test/riparazione-r04-pattern-totale.test.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "node --test riparazione-r04-pattern-totale: 3 pass 0 fail",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "marketplace-db.ts:442-460: totale e barre usano lo stesso insieme 'validi' (ordiniConOraLeggibile)."
+  },
+  {
+   "id": "AR-912",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "lettura + node --test spazzata-frase verde",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: la correzione c'è, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "spazzata-frase.mjs:84-103 fileDi riceve 'saltati' e il collegamento su sottocartella va in mancanti (riga 154); con --attese ferma il conto (213)."
+  },
+  {
+   "id": "AR-928",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura di ambiente-prova.mjs:121-128",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: il difetto si vede, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "ambiente-prova.mjs:121-126: IMPRONTE_CECITA non ha la voce per EADDRINUSE (cura ritirata di proposito); porta occupata resta rosso.",
+   "falla": false
+  },
+  {
+   "id": "AR-952",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura di chiudi-sito.mjs:146-259",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: il difetto si vede, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "chiudi-sito.mjs:146-196 piano() fa chiudo.push per ogni dichiarazione senza raggruppare per chiave; riga 243 stampa chiudo.length e 259 fa Object.assign due volte.",
+   "falla": false
+  },
+  {
+   "id": "AR-963",
+   "gravita": "minore",
+   "esito": "cambiato",
+   "prova": "lettura di sentinella-lavori.mjs:142-160",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "letto al commit base: il difetto si vede, righe nella nota",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "sentinella-lavori.mjs:155 usa ancora una sua regex (quota|429|rate limit...) e sblocca anche un 429 settimanale. Il server è spento dal 24/11: oggi il difetto non agisce.",
+   "falla": false
+  },
+  {
+   "id": "AR-965",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "grep -rl in cervello/**/*.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "grep -rl pathToFileURL(process.argv[1] in cervello: 31 moduli; 0 voci realpath in malattie.json",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "31 moduli confrontano ancora i nomi dei percorsi; nessuna malattia censita.",
+   "falla": false
+  },
+  {
+   "id": "AR-971",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "cd wt/L09 && node tmp971.mjs (misura() con conto vuoto e tetto 33, aggiorna:true)",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "tetti.consegne_mute scende a 0, verdetto righe=[] rotto=false",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Con zero commit conta() torna mute 0 e misura() abbassa il tetto da 33 a 0 senza segnalare: conta-verdetti-muti.mjs:143-155,189-196 non hanno nessun ramo per 'zero consegne guardate'.",
+   "falla": false
+  },
+  {
+   "id": "AR-974",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura cervello/porte-gemelle.mjs:972-974",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "-",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La riga «ANCORA SCOPERTA/E sotto il tetto dichiarato» si stampa con la sola condizione v.tetto!=null && v.scoperte, senza controllare scoperte<=tetto: sopra il tetto compare anche questa riga insieme ai motivi rossi.",
+   "falla": false
+  },
+  {
+   "id": "AR-975",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "mutazione in copia: commentata riga 166 di radiografia-marketplace-digest.mjs, poi node --test su 3 prove (digest-casa, referto-che-nessuno-legge, conto-del-sito-che-dice-zero)",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "tutte verdi: pass 9, 8, 11, fail 0",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Tolta la chiamata a dimensioniDegliOrfani (digest:166) nessuna prova diventa rossa; i test chiamano solo la funzione isolata (il-referto-che-nessuno-legge.test.mjs:222-241).",
+   "falla": false
+  },
+  {
+   "id": "AR-976",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura referti-sito.mjs:541,570 e radiografia-marketplace-conti.mjs:295",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "-",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il caso area vuota ha ancora due nomi: «senza-nome» (referti-sito.mjs:541,570) e «(senza area)» (conti.mjs:295); dimensioniDaProblemi (537-552) conta ogni scheda senza filtrare lo stato.",
+   "falla": false
+  },
+  {
+   "id": "AR-977",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura referti-sito.mjs:274 e radiografia-marketplace-digest.mjs:180-190",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "-",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "gia_noto è solo copiato fra i campi extra (referti-sito.mjs:274), nessun codice chiude la scheda vecchia; confronto_precedente resta null se casaVecchia.data === data (digest:181), cioè al secondo digest dello stesso giorno.",
+   "falla": false
+  },
+  {
+   "id": "AR-994",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "cd wt/L09 && node cervello/cantiere-prove.mjs --dry ; node -e conta su cantiere-difetti.json",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "dry: «79 col nome di campo fuori contratto»; conti a mano: chiuse senza chiuso_il 7, non chiuse con chiuso_il 2, senza nato 17",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "I tre conti sono identici a quelli scritti nella scheda (7, 2, 17): nessuna data è stata sistemata. Il numero «fuori contratto» è oggi 79 (copre più campi).",
+   "falla": false
+  },
+  {
+   "id": "AR-1192",
+   "gravita": "grave",
+   "esito": "ancora_vero",
+   "prova": "cd wt/L09 && node tmp1192.mjs (eccezioneFirmata con eccezione {sessione:R02,file:a})",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "torna la firma anche chiedendo per un file/sessione mai firmati (R03, b.test.mjs); arity 3",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "eccezioneFirmata(piano,onda,regola,commit) (riparazione-sessioni.mjs:903-916) non legge né sessione né file: la firma su una prova sospende prove_comuni per tutta l'onda (chiamate 1087, 1179).",
+   "falla": false
+  },
+  {
+   "id": "AR-1193",
+   "gravita": "grave",
+   "esito": "ancora_vero",
+   "prova": "cd wt/L09 && node tmp1193.mjs (RE_SPENTA su P1,P2,P3) + lettura riparazione-sessioni.mjs:1206-1207",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "RE_SPENTA=false per P1 «if (false) it(..)», P2 righe separate it / .skip(, P3 it['skip'](..); il filtro scarta ogni riga che comincia per +++ (P4)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Nessuna delle cinque forme è coperta: RE_SPENTA (845) non le riconosce, e righe 1206-1207 scartano le aggiunte che iniziano con «+++». P5 (byte NUL) non ha nessun controllo (grep NUL: nulla).",
+   "falla": false
+  },
+  {
+   "id": "AR-1194",
+   "gravita": "grave",
+   "esito": "ancora_vero",
+   "prova": "lettura riparazione-sessioni.mjs:632-633 e 108",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "-",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "dividi calcola da = ceil((max+1)/10)*10: con max 998 le fasce partono da 1000, senza zeri davanti; nessuna gestione dell'ordine alfabetico. Non ho potuto leggere il repo del sito per verificare l'ordine di applicazione.",
+   "falla": false
+  },
+  {
+   "id": "AR-1195",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "cd wt/L09 && node tmp1195.mjs (eSchedaRisolutore su tre percorsi veri)",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "false per .../onda1/schede/R01.md e .../normali/schede/R01.md; true solo per .../2026-11-26-tutti-onda2/schede/R01.md",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "eSchedaRisolutore (cancello-stop.mjs:103-105) accetta solo <cartella>/schede/: le schede nelle sottocartelle d'onda non sono esenti.",
+   "falla": false
+  },
+  {
+   "id": "AR-1196",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "lettura riparazione-sessioni.mjs:1334-1340 e 1395-1420",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "-",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "regoleReferto pretende rimessa con uscita 0 e non distingue un rosso dovuto solo alle prove comuni rimesse com'erano; nessuna eccezione per quel caso in valida-referto.",
+   "falla": false
+  },
+  {
+   "id": "AR-1197",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "cd wt/L09 && node --test cervello/test/kit-visita-check.test.mjs ; git log kit-visita-check.mjs",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "pass 16 fail 0; unico commit 8f8cc6ba8 del 3/12 23:15, prima della scheda (23:25)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Lo strumento non è stato toccato dopo la bocciatura. Non ho rimisurato le 2 frasi su 33: il campione del collaudo non è nella copia. Resta in attesa della scelta di Nicola.",
+   "falla": false
+  },
+  {
+   "id": "AR-576",
+   "gravita": "grave",
+   "esito": "cambiato",
+   "prova": "cd wt/L09 && node cervello/salute-onesta.mjs ; lettura storico-salute.json",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "voto ONESTO ultimo 0, trend PIATTO; la serie (90 punti) parte dal 15/8 con voto 4 e campi voto_copertura/voto_pieno",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il salto 45→4 non è più nella serie (compattata dal 15/8) e salute-onesta dichiara il trend PIATTO, ma auto-radiografia.json (11/8) ha ancora trend '='. Il rischio di scale mischiate è ora marcato dai campi di copertura. Resta aperta.",
+   "falla": false
+  },
+  {
+   "id": "AR-584",
+   "gravita": "grave",
+   "esito": "cambiato",
+   "prova": "cd wt/L09 && contare i campi tools: in .claude/agents/*.md",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "122 su 128 file hanno tools:, tutti e 122 con Write/Edit; 6 senza campo (ai-video, content-social, direttore-creativo, pr-stampa, qa-designer, relazioni-istituzionali)",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Non sono più 'tutti gli strumenti', ma nessun mansionario è di sola lettura: qa (che promette sola lettura) ha Write, Edit, Bash (qa.md riga 4). 117 file dicono 'sola lettura' in prosa. 6 ereditano ancora tutto.",
+   "falla": false
+  },
+  {
+   "id": "AR-588",
+   "gravita": "grave",
+   "esito": "ancora_vero",
+   "prova": "cd wt/L09 && node cervello/sensori-spenti-check.mjs ; lettura letargo.mjs:150-168 e sensori-cecita.json",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "sito_uptime cieco da 219 giri (HTTP 503, ultimo ok 30/7); il check dice 'li vede la sentinella cecità'",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il letargo esclude di proposito l'uptime (letargo.mjs:150-168, 'il sito giù ha il suo allarme, AR-588') ma quell'allarme non esiste nel codice: grep AR-588 trova solo commenti. Non ho potuto controllare il sito oggi (niente rete).",
+   "falla": false
+  },
+  {
+   "id": "AR-598",
+   "gravita": "grave",
+   "esito": "ancora_vero",
+   "prova": "lettura riparazioni cervello/giro.sh:942-945, radiografia-sessioni.mjs (grep tasso-chiusura: nulla), SKILL.md radiografia-sessioni:80-81 ; node cervello/tasso-chiusura.mjs --gate --sola-lettura",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "rc=0 oggi (dicembre: 1 nato, sotto 5 è rumore); il freno è cablato solo in giro.sh",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il freno è nel solo giro (giro.sh:942); nessuna radiografia lo chiama nel codice, solo una frase di SKILL.md:80-81 che lo cita a mano. Oggi esce verde, quindi non ho potuto vedere il caso rosso.",
+   "falla": false
+  },
+  {
+   "id": "AR-601",
+   "gravita": "minore",
+   "esito": "cambiato",
+   "prova": "cd wt/L09 && node cervello/allocazione-check.mjs ; grep nel Pannello",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "«macchina 544 · business 232 file toccati in 7 giorni → quota macchina 70% (soglia 70%)»",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Un numero esiste ora (allocazione-check.mjs, conta i file toccati secondo git), ma esce solo dal guardiano: nessun file del Pannello lo mostra a Nicola (grep quota macchina in pannello/src: nulla).",
+   "falla": false
+  },
+  {
+   "id": "AR-611",
+   "gravita": "grave",
+   "esito": "ancora_vero",
+   "prova": "(nel referto privato)",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "(nel referto privato)",
+   "verificato": false,
+   "verificato_da": "(nel referto privato)",
+   "nota": "(nel referto privato)",
+   "falla": true
+  },
+  {
+   "id": "AR-618",
+   "gravita": "minore",
+   "esito": "non_piu_vero",
+   "prova": "cd wt/L09 && python3: contare model: in .claude/agents/*.md",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "128 su 128 file hanno model:, 80 sonnet e 48 opus",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il campo model: c'è in tutti i 128 mansionari e il carico non è tutto sul motore più caro (es. qa.md riga 5 ha opus, ma 80 sono sonnet)."
+  },
+  {
+   "id": "AR-622",
+   "gravita": "grave",
+   "esito": "ancora_vero",
+   "prova": "grep -c RIVEDI MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md ; lettura cervello/sala-regole.mjs:8-21",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "in Sala resta una sola richiesta RIVEDI (riga 37, 29/7 → finanza), senza risposta",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Dopo 4 mesi la revisione fra pari è ancora 1 richiesta su 691 righe di Sala; è nato un sensore (sala-regole.mjs) ma la pratica non è cambiata.",
+   "falla": false
+  },
+  {
+   "id": "AR-640",
+   "gravita": "grave",
+   "esito": "non_verificabile",
+   "prova": "grep di 'addormentato/flotta' in cervello, .claude/skills",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "nessun rilevatore trovato",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Dipende dal comportamento del contenitore cloud, non provabile da qui, e non trovo nel codice un guardiano che avvisi di un lavoro lungo morto. Resta aperta.",
+   "falla": false
+  },
+  {
+   "id": "AR-641",
+   "gravita": "grave",
+   "esito": "cambiato",
+   "prova": "lettura radiografia-sessioni.mjs:1551-1553 e foto-radiografia.mjs:1-12",
+   "prova_tipo": "lettura-codice",
+   "prova_eseguita": false,
+   "esito_prova": "-",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "La radiografia a sessioni controlla trovati contro nel_grezzo (comando 'conti', radiografia-sessioni.mjs:1553), quindi la classe è coperta per quel percorso; la vecchia foto (foto-radiografia.mjs) non confronta niente. Non ho eseguito il comando conti su un caso vero.",
+   "falla": false
+  },
+  {
+   "id": "AR-659",
+   "gravita": "minore",
+   "esito": "ancora_vero",
+   "prova": "grep TIPI_AZIONE cervello pannello/src ; grep import atti-veri",
+   "prova_tipo": "comando",
+   "prova_eseguita": true,
+   "esito_prova": "copie vive: sentinella-lavori.mjs:31, retry-policy.mjs:83, pulisci-coda.mjs:19, pannello/src/lib/recupero-lavoro.ts:23; nessun import di atti-veri.mjs",
+   "verificato": false,
+   "verificato_da": null,
+   "nota": "Il modulo unico atti-veri.mjs esiste ma nessuno lo importa: le copie restano quattro più il modulo, e due si chiamano ancora TIPI_AZIONE_REALE con contenuti diversi (retry-policy 1 elemento, recupero-lavoro 2).",
+   "falla": false
+  }
+ ],
  "numeri": [],
  "domande_per_nicola": [],
  "conto": {
