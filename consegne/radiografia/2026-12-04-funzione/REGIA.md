@@ -48,13 +48,7 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
 - La sorveglianza muta dell'onda 1 è accesa: `node cervello/radiografia-sessioni.mjs sorveglia --cartella consegne/radiografia/2026-12-04-funzione --onda 1 --attendi`.
 - A fine onda: i referti nella cartella, poi `doppioni`, commit e push. Si apre l'onda 2 da quel commit, se la soglia passa.
 - Poi F2 della skill `radiografia-sessioni`. Alla chiusura, prima di `applica`, si dice alla regista B che il registro del sito è libero. Il suo quaderno è `consegne/radiografia/2026-12-04-quattro-repo/REGIA.md`.
-- 4/12 12:24: S01 finita, referto verde, 2,02 $. La voce grave ricontrollata resta aperta ed è una falla. I dettagli stanno solo nella chat di S01 (`session_015BmpnWsdgQBuFV9XX6EHxe`): al CF e ad `applica` va fra le voci da rendere riservate.
-- 4/12 12:26: S01b finita, referto verde, 5,97 $. Su 23 voci minori: 19 ancora vere, 1 cambiata, 3 non verificabili senza il database vero o Vercel, nessuna chiusa e nessuna falla.
-- 4/12 12:32: S03 finita, referto verde, 4,96 $. Cinque minori nuovi, nessun grave. S03-003 rafforza una voce già aperta. Per il CF: S03-004 tocca i soldi (il debito del negozio non si scrive dopo un rimborso ripreso) ed è segnato minore, la gravità va riguardata.
-- 4/12 12:34: S04 finita, referto verde, 12,86 $. Quattro minori, uno riservato (accessi) confermato da un verificatore. I dettagli della riservata stanno solo nella chat di S04 (`session_015BmpnXihh4h2gZMtjjsrfr`). Per il CF: la riservata potrebbe coincidere con una falla già aperta in sicurezza-auth.
-- Onda 1 finora: 25,81 $ su quattro sessioni finite, contro 38,38 $ di preventivo per quelle quattro.
-- 4/12 12:36: S02 finita, referto verde, 6,89 $. Due minori, con prova rossa. Onda 1 finora 32,70 $ su cinque sessioni. Manca S05.
-- 4/12 12:40: S05 finita, referto verde, 7,07 $. Quattro minori, uno riservato (dettagli nella chat di `session_015BmpnVqXA2bjYtipPC7TE7`).
+- 4/12 12:24-12:40: le sei sessioni dell'onda 1 finite, tutte coi referti verdi. Il dettaglio per sessione, i costi, le tre falle e le note per il CF sono in `PASSAGGIO-1.md`.
 - 4/12 12:44: **onda 1 chiusa.** Figlie 47,88 $ misurati all'archiviazione (39,77 nei referti) su 59,38 di preventivo; `doppioni` verde, 15 difetti tenuti. Soglia dell'onda 2 passata. La regista prima è a 268 mila token: passaggio in `PASSAGGIO-1.md`, la regista nuova apre l'onda 2.
 - 4/12 12:46: le sei figlie dell'onda 1 archiviate; sorveglianza dell'onda 1 spenta.
 - 4/12 12:43: la regista A seconda è al lavoro, sessione `session_015BmpnUsK2kbCA1fgiF8YMc`. Parte dal `PASSAGGIO-1.md`. La quota è «allowed», senza extra.
