@@ -19,7 +19,7 @@ Per gli 8 reel con la voce ho estratto 18 fotogrammi ciascuno. Per gli altri 10 
 Ho aperto a grandezza vera le foto AI dubbie, le slide e i post.
 
 47 pezzi su 112 possono uscire così come sono. 29 hanno solo difetti minori. 35 non possono uscire finché non sono corretti.
-Le buone notizie sono quattro. Nei pezzi montati non c'è nessun volto riconoscibile. Nessun testo esce dalla zona sicura. Non c'è nessun segnaposto. Nei testi di SDG non compare mai la parola «AI».
+Le buone notizie sono quattro. Le persone si vedono solo di spalle, da lontano o dalle mani. Nessun testo esce dalla zona sicura. Non c'è nessun segnaposto. Nei testi di SDG non compare mai la parola «AI».
 
 Il difetto più serio è nel carosello di MyCity del 27 dicembre, «Quanto conosci Piacenza?».
 Dice che nel 1848 Piacenza chiese di unirsi al Regno d'Italia. Ma il Regno d'Italia nasce nel 1861: nel 1848 Piacenza votò l'unione al Regno di Sardegna.
@@ -64,7 +64,7 @@ Tutto il resto è rimontaggio dello studio.
 
 | Pezzo | Cosa non va | Gravità | Correzione esatta |
 |---|---|---|---|
-| MyCity, carosello del 27/12 «Quanto conosci Piacenza?» — `mc-2026-12-27-feed`, slide 2 | Il testo dice «la prima città a chiedere di unirsi al Regno d'Italia, nel 1848». Il Regno d'Italia nasce nel 1861. Nel 1848 Piacenza fu la prima città a votare, con un plebiscito, l'unione al Regno di Sardegna. Il post invita a «sfidare un amico»: un errore sulla storia della città lo correggono i piacentini nei commenti, davanti a tutti. | **bloccante** | Slide 2, `"testo"`: «Così è chiamata Piacenza: nel 1848 fu la prima città a votare, con un plebiscito, l'unione al Regno di Sardegna. Il primo passo verso l'Italia unita.» |
+| MyCity, carosello del 27/12 «Quanto conosci Piacenza?» — `mc-2026-12-27-feed`, slide 2 | Il testo dice «la prima città a chiedere di unirsi al Regno d'Italia, nel 1848». Il Regno d'Italia nasce nel 1861. Il fatto giusto è nella correzione, nell'ultima colonna. Il post invita a «sfidare un amico»: un errore sulla storia della città lo correggono i piacentini nei commenti, davanti a tutti. | **bloccante** | Slide 2, `"testo"`: «Così è chiamata Piacenza: nel 1848 fu la prima città a votare, con un plebiscito, l'unione al Regno di Sardegna. Il primo passo verso l'Italia unita.» |
 | MyCity, 24 storie con l'adesivo (sondaggio, quiz, domanda, link): l'elenco è nei Dettagli tecnici | Il riquadro della storia parte a 300 punti dall'alto, la scritta «Foto creata con l'AI» sta a 286. Il riquadro è pieno e la copre tutta. Così la foto AI esce senza la sua scritta, che la regola Premium vuole su ogni foto AI. Resta solo l'etichetta della piattaforma. | grave | Una correzione nel motore, che vale per tutte: nelle storie con l'adesivo la scritta va subito sotto il riquadro (codice nei Dettagli tecnici). Poi rimontare le 24 storie, insieme alle 14 di SDG della tabella dei minori. |
 | MyCity, reel del 19/12 «Due piacentini» — `mc-2026-12-19-virale`, scena 4 | Voce e sottotitoli dicono «il Liston pieno», il nome veneto spiegato sopra in «Cosa devi fare»: a Piacenza non risulta. Il reel parla proprio ai piacentini, che se ne accorgono subito. Il calendario lo segnava già «da confermare», col testo di riserva pronto. | grave | Scena 4, `"voce"`: «Lui: il centro pieno, e la borsa che si rompe.» Rifare la voce di quella scena e rimontare (vedi «Cosa devi fare»). Da `"da_confermare"` togliere la riga sul Liston. |
 | MyCity, reel del 19/12 — `mc-2026-12-19-virale`, scena 5 | Per la parola «fascia» al posto della foto esce l'orologio con le etichette degli orari (7:30, 9:00, 11:00…). I sottotitoli «arriva tutto nella sua fascia» cadono proprio sopra le etichette: testo sopra testo per 3 secondi, nel reel eroe. | grave | Scena 5, `"testo"`: «Lei: arriva all'ora che ha scelto.» Senza «fascia» il motore mette la foto `mc1219v-e`, la borsa consegnata alla porta. La voce resta uguale. |
@@ -143,7 +143,7 @@ Ho scelto i tre col gancio più debole che si possono rimontare senza ripensarli
 Comincia con la parola che spegne il gancio, e oggi mostra un calendario. La parola «esempio» resta, ma nel testo: così il post resta onesto.
 - Titolo della slide: «Il tuo sito si legge dal telefono?»
 - Testo della slide: «Quando sei aperto, in alto. L'indirizzo. Un tasto per chiamare. Tre foto vere. Niente di più. [a capo] È un esempio, non un cliente: è il minimo per un'attività di Piacenza.»
-- Gancio: «Il tuo sito si legge dal telefono?»
+- Gancio: lo stesso del titolo della slide.
 - Didascalia: «Il tuo sito si legge dal telefono? Ecco un esempio, non un cliente vero. In alto, quando sei aperto. Poi l'indirizzo, un tasto per chiamare e tre foto vere. Niente di più. [a capo] Cosa cerchi tu quando apri il sito di un'attività? Scrivilo qui sotto. Se vuoi che guardiamo il tuo, scrivici DIAGNOSI in DM.»
 - `"cta"`: «Scrivici DIAGNOSI in DM». Così torna uguale alla storia delle 20:30, che già dice «in DM».
 
@@ -162,7 +162,7 @@ Il gancio comincia con «ESEMPIO»: onesto, ma il pollice scorre. La parola pass
 - Slide 4: `"titolo"`: «Paghi solo se vendi»; `"testo"`: «Entrare è gratis. Il 10% solo su quello che vendi tramite MyCity.»
 - Slide 5: resta uguale.
 - I numeri grandi tornano in fila: 01, 02, 03.
-- Gancio: «Gennaio: la tua attività si fa trovare?»
+- Gancio: lo stesso titolo della slide 1.
 - Didascalia: «Gennaio: la tua attività si fa trovare? Tre cose da mettere in lista. [a capo] Fatti trovare, con una vetrina dove ordina chi abita vicino a te. Tieni i tuoi clienti: restano tuoi. Paghi solo se vendi: entrare è gratis, il 10% è solo su quello che vendi tramite MyCity. [a capo] Il primo passo è un messaggio: scrivici «ENTRO» in privato.»
 
 ## 6. Le sei domande del mandato, in breve
