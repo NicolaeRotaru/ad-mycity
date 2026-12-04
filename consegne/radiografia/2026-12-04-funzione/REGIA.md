@@ -74,3 +74,8 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
 - 4/12 13:02: S09 archiviata. Costo misurato: 8,35 $.
 - 4/12 13:02: S12 finita, referto e ramo verdi per il programma. Tredici minori, nessun grave, nessuna falla. Due rafforzano voci già aperte. La prova completa del sito è verde. Costo letto finora: 11,48 $; la archivio quando chiude il turno.
 - Onda 2 finora: tre sessioni finite su sei, circa 30,28 $ contro 74,02 $ di preventivo per tutta l'onda.
+- 4/12 13:04: S12 archiviata. Costo misurato: 14,62 $, non 11,48.
+- 4/12 13:04: S06 finita, referto e ramo verdi per il programma. Un grave confermato da un verificatore e tre minori.
+  - Il grave, S06-001: dalla chat, una sottocategoria scritta male manda il prodotto sulla sola radice «Alimentari». Così il pane perde l'esclusione dal diritto di recesso.
+  - **Un buco di copertura.** Metà del lotto L01 di S06 non è fatta: il suo aiutante è stato fermato dai controlli di sicurezza del modello. Restano scoperti quattro file: `geocode/route.ts`, `geocodifica.ts`, `StoreLocationPicker.tsx`, `cancellazione.ts`. S12 ha guardato la geocodifica solo in parte; S09 e S12 hanno lasciato fuori parti di `cancellazione.ts`.
+  - A fine onda decido con `copertura-dopo` se aprire una sessione piccola, «S06 secondo», solo su quei file.
