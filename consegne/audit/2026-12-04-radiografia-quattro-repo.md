@@ -21,7 +21,7 @@ Oggi non cambia niente: è una lista di lavoro, non una riparazione. I sette blo
 Il conto della parte larga è di circa 680 dollari su 950 di tetto, il 72%. Il sito è a circa 155 dollari su 200.
 
 ## Cosa devi fare
-Tre cose, quando vuoi. Primo, rispondere alle domande raccolte in sei carte della coda. Secondo, dire se i difetti nuovi entrano nei due registri. Terzo, dire se parte il controllo finale del sito, che è fermo ad aspettarti.
+Tre cose, quando vuoi. Primo, rispondere alle domande raccolte in sei carte, pronte per la coda delle azioni. Secondo, dire se i difetti nuovi entrano nei due registri. Terzo, dire se parte il controllo finale del sito, che è fermo ad aspettarti.
 
 ## Cosa non ho verificato
 Il sito vero e il database vero: le sessioni hanno guardato copie. La parte del sito non ha ancora il suo controllo finale, quindi i suoi 98 difetti non sono ricontrollati. Nove domande di una sessione non stanno nel suo referto: le ha cercate il controllo finale nella sua chat.
@@ -76,7 +76,7 @@ Niente è scritto: il prospetto è in `consegne/radiografia/2026-12-04-quattro-r
 - **N8N e SDG** non hanno un registro: 59 e 24 voci restano qui e in `LAVORO-APERTO.md`.
 
 ### 8. Le domande per Nicola
-Le 35 domande dei referti, più le 9 di Q02b, sono raccolte in sei carte di `AZIONI-IN-ATTESA.md`, dalla #293 alla #298:
+Le 35 domande dei referti, più quelle di Q02b, sono raccolte in sei carte, dalla #293 alla #298, in `consegne/radiografia/2026-12-04-quattro-repo/carte-da-accodare.md`. Non sono ancora in `AZIONI-IN-ATTESA.md`: la coda è a 199.825 caratteri su 200.000 leggibili, e con le sei carte il cancello del lotto cadeva su due prove. Entrano dopo l'archivio delle 21 carte chiuse (M05-002, doppione di AR-895), che vuole la tua firma:
 - **#293 SDG, chi fattura e cosa promette il sito** (G01: partita IVA e chi vende, IVA sul Base, le righe delle fasce; N01: il testo della vetrina nelle bozze degli abbonamenti).
 - **#294 le regole vecchie dei soldi e del calendario** (M03: la linea di ricavo vecchia nel registro; M05: gli euro della consegna veloce, il server spento ancora pagato, la data del lancio, il paletto dell'app in CLAUDE.md, la regola della riaccensione; Q03: il canone vecchio nel codice, il 10% sui clienti già del negozio, il WhatsApp dei fattorini dalle 7 alle 23; G01: il tasto «Contatta il negozio»).
 - **#295 la macchina** (M02, M03 e N01: la guardia su SendMessage; M05: le unioni della sola memoria; M01: il metro di «come sto?», i 3.032 commit nei rami del server, le regole del ramo main, la lettura del database per AR-801; M01b: i proprietari di AR-351; M03: l'inventario «chi girava dove»).

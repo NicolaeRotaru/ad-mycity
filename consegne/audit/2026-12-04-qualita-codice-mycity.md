@@ -18,7 +18,7 @@ Lo stesso lavoro ha trovato anche 179 difetti veri: 11 su 179 sono gravi.
 Oggi niente: il sito non è stato toccato. Il piano dice cosa fare prima e cosa dopo, perché l'ordine conta più delle singole idee. Se si spezza la cassa prima di sistemare le prove, si rompono 52 prove che leggono il codice come testo invece di provarlo.
 
 ## Cosa devi fare
-Firmare i lavori che toccano il database o che archiviano pezzi del sito: sono nella card #296 della coda. Il resto parte quando vuoi, una richiesta di unione alla volta.
+Firmare i lavori che toccano il database o che archiviano pezzi del sito: sono nella carta #296, pronta per la coda delle azioni. Il resto parte quando vuoi, una richiesta di unione alla volta.
 
 ## Cosa non ho verificato
 Le righe «dopo» sono stime delle sessioni, non misure. Quando si spezza un file, molte righe si spostano in file nuovi: non spariscono. Nessuna semplificazione è stata provata davvero sul codice.
@@ -77,7 +77,7 @@ Ogni passo è una richiesta di unione sola, con la suite intera verde prima e do
 - Q04-042 la base unica delle prime 71 migrazioni: provato che lo schema ricostruito è identico. Serve una riga nel registro delle migrazioni della produzione.
 - Q04-019 la fotografia generata dello schema, controllata dalla CI.
 
-### 3. Le firme che servono (card #296)
+### 3. Le firme che servono (carta #296, in `consegne/radiografia/2026-12-04-quattro-repo/carte-da-accodare.md`)
 Le migrazioni applicate in produzione (Q01, per togliere i ripieghi) · lo sconto del ritiro, che vale sempre zero · le due funzioni nuove del database · la base unica delle migrazioni · Storybook · l'archivio di documenti e mockup · il listino dell'agenzia in una casa sola · il nome delle migrazioni dopo la 999zo · la lingua del sito · le domande di Q02b.
 
 ### 4. Cosa non è stato guardato
