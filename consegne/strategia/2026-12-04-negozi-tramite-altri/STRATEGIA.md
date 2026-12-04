@@ -1,7 +1,7 @@
 ---
 tipo: strategia
 data: 2026-12-04 14:45
-rivista: 2026-12-04 15:50 (dati dei preventivi, bando confermato, revisione da esperti)
+rivista: 2026-12-04 17:04 (dati dei preventivi, bando confermato, revisione da esperti, torrefazione non iscritta)
 autore: AD digitale, con relazioni-istituzionali, intelligence, esperto-mestieri e legale-privacy
 richiesta: Nicola, 2026-12-04 — «concentrare tutte le energie sull'inserire più negozi possibile, arrivarci tramite altri, senza andare noi fisicamente nei negozi, finché entrano da soli, in massa»
 stato: da_approvare
