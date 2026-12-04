@@ -1,8 +1,8 @@
 {
   "sessione": "Q02",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 13:43",
-  "finita": false,
+  "aggiornato": "2026-12-04 13:44",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -2407,8 +2407,8 @@
   "conto": {
     "agenti": 4,
     "permesso_regista": null,
-    "usd": null,
-    "usd_perche": null,
+    "usd": 31.83,
+    "usd_perche": "usage.cost_usd di get_session letto alle 2026-12-04 13:44, dopo il push del referto pieno (6562a7f); manca solo il costo di quest’ultimo commit, pochi centesimi.",
     "token_sessione": {
       "input": 94,
       "scritti_cache": 219556,
@@ -2421,7 +2421,7 @@
       "letti_cache": 76497152,
       "uscita": 449114
     },
-    "nota": ""
+    "nota": "4 subagenti backend-dev, uno per lotto, tutti nello stesso messaggio. Nessun verificatore: i 25 difetti sono tutti minori, e il LEGGIMI vuole il minore visto una volta con verificato false. Due prove rilanciate dal capo per controllo (L01-c e la prova del lotto L04): rosse come scritto. Sei proposte doppie fra lotti tolte a mano, in scartati."
   },
   "forma_route": {
     "L01": "Forma comune admin: withAdminAuth (23 file) o withAdminAuthRateLimit (6) che controllano role==='admin' prima dell'handler; client di servizio creato dentro l'handler; corpo con jsonRichiesta(req, TETTO_JSON) e zod; errori con ApiErrors; successo metà con apiSuccess (14 file) e metà con NextResponse.json a mano in forme diverse (35). agente/* passa da conAgente, agenzia/* da export function + portaColSegreto, ai/* da withSellerAuth con freno a mano. Si discostano: cod-remittance e chiudi-consegna (client della sessione + funzione del database), cms PUT (r.json senza tetto), scheda-cliente (porta col segreto rifatta a mano), accetta-condizioni (sessione aperta a mano, niente withAuth), archivia, daily-drops DELETE, categories DELETE e agente/clienti POST (validazione a mano invece di zod), segnalazioni e nuova-attivita (409 costruito a mano), moderate, disputes e orders/cancel (azioni pesanti senza freno per persona, mentre delete e archivia ne hanno uno).",
