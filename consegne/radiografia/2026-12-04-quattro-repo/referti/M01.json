@@ -1,16 +1,96 @@
 {
   "sessione": "M01",
   "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
-  "aggiornato": "2026-12-04 12:13",
+  "aggiornato": "2026-12-04 12:20",
   "finita": false,
-  "lotti": [],
-  "copertura": { "file_letti_interi": [], "file_letti_in_parte": [], "file_eseguiti": [], "non_guardato": [] },
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L07",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L08",
+      "esito": "in_corso",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [],
+    "file_letti_in_parte": [],
+    "file_eseguiti": [],
+    "non_guardato": []
+  },
   "difetti": [],
   "semplificazioni": [],
   "scartati": [],
   "regressioni": [],
   "ricontrolli": [],
-  "numeri": [],
+  "numeri": [
+    {
+      "cosa": "voci del cantiere non chiuse, tutte le gravità",
+      "valore": 374,
+      "comando": "node cervello/cantiere-prove.mjs"
+    },
+    {
+      "cosa": "voci gravi e bloccanti di M01",
+      "valore": 111,
+      "comando": "wc -l lotti/M01.txt"
+    },
+    {
+      "cosa": "voci M01 che auto-fix dà per risolte oggi (prova a comando verde)",
+      "valore": 4,
+      "comando": "node cervello/auto-fix.mjs verifica"
+    },
+    {
+      "cosa": "voci M01 con verifica solo umana (nessun guardiano le chiude da sole)",
+      "valore": 86,
+      "comando": "node cervello/auto-fix.mjs verifica"
+    },
+    {
+      "cosa": "voci M01 gravi o bloccanti con una parola cercata in un file come unica prova",
+      "valore": 18,
+      "comando": "node cervello/cantiere-prove.mjs"
+    }
+  ],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 8,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
