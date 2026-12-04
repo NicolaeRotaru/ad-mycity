@@ -999,7 +999,7 @@
   "domande_per_nicola": [],
   "conto": {
     "agenti": 9,
-    "permesso_regista": null,
+    "permesso_regista": "Regista B, 4/12 12:44: fino a 15 subagenti (i rilanci dei lotti fermi sul permesso, un verificatore per L03, uno o due per le chiusure di L02/L06/L07 raggruppate per argomento) e fino a 55 $ (presi dal risparmio di Q01); a 55 $ ci si ferma e le chiusure non verificate vanno al controllore finale con verificato false. Speso alle 12:40: 32,48 $.",
     "usd": null,
     "usd_perche": null,
     "token_sessione": {},
