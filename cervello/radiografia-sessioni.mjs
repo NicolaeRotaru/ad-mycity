@@ -1566,7 +1566,7 @@ export function applicaAlRegistro(problemi, referti, { data, base, ora, regressi
   problemi.forEach((p, i) => { const k = chiaveProblema(p); if (!perChiave.has(k)) perChiave.set(k, []); perChiave.get(k).push(i); });
   const nuovi = problemi.map((p) => ({ ...p }));
   const rossi = [];
-  const conti = { chiusi: 0, riverificati: 0, riaperti: 0 };
+  const conti = { chiusi: 0, riverificati: 0, riaperti: 0, note_su_chiuse: 0 };
   const daRiservare = [];
   const trova = (k, cx) => {
     const ii = perChiave.get(k) ?? [];
@@ -1578,7 +1578,17 @@ export function applicaAlRegistro(problemi, referti, { data, base, ora, regressi
       const i = trova(k.chiave, `${nome} ricontrollo`);
       if (i === null) continue;
       const v = nuovi[i];
-      if (v.stato !== "aperto") { rossi.push(`${nome}: «${String(k.chiave).slice(0, 50)}» non è più aperta (${v.stato}): già chiusa da altri`); continue; }
+      // 3/12/2026, strada A firmata da Nicola: una voce chiusa da una riparazione MENTRE la sessione la ricontrollava
+      // (la radiografia del 2/12: due voci di S01 chiuse da mycity#405 e #411 nella notte). Il ricontrollo resta come
+      // nota sulla voce, e la voce resta chiusa: la chiusura di chi ripara, provata e più nuova, non si scavalca.
+      // Prima era rosso e il registro non si scriveva più. Uno stato che non è né aperto né chiuso resta rosso.
+      if (STATI_CHIUSI.has(v.stato)) {
+        v[campo] = { data: ora, esito: k.esito, prova: k.prova ?? null, codice: base, nota: k.nota ?? null, voce_gia_chiusa: v.stato, ...(k.falla === true ? { falla: true } : {}) };
+        if (k.falla === true && k.esito !== "non_piu_vero") daRiservare.push({ chiave: k.chiave, sessione: nome });
+        conti.note_su_chiuse++;
+        continue;
+      }
+      if (v.stato !== "aperto") { rossi.push(`${nome}: «${String(k.chiave).slice(0, 50)}» non è aperta né chiusa (${v.stato}): applica non sa dove scrivere il ricontrollo`); continue; }
       const grave = GRAVI.has(String(v.severita).toLowerCase());
       const provata = k.prova_tipo === "comando" && k.prova_eseguita === true && !vuoto(k.esito_prova);
       const chiude = k.esito === "non_piu_vero" && (!grave || (provata && k.verificato === true && !vuoto(k.verificato_da)));
@@ -1647,8 +1657,8 @@ function applica(opz) {
     if (illeggibile) rossi.push(`${rel(opz, fm)} non si legge (${illeggibile}): senza la riga delle misure il registro non si scrive`);
     else if (!scritta) rossi.push(`la riga delle misure di questa radiografia non è in ${rel(opz, fm)}: prima «misura --cartella … --usd-regia … --usd-cf … --scrivi», poi il registro (regola 7 del 21/11)`);
   }
-  console.log(`ricontrolli applicati: ${esito.conti.riverificati} · chiusi come già riparati: ${esito.conti.chiusi} · regressioni riaperte: ${esito.conti.riaperti} · falle scoperte da rendere riservate: ${esito.daRiservare.length}${opz.scrivi ? "" : " (a vuoto: aggiungi --scrivi)"}`);
-  scriviTesto(join(opz.cartella, "da-riservare.txt"), ["# chiave<TAB>sessione  (voci pubbliche che il ricontrollo ha trovato essere falle ancora aperte: la regia chiede a Nicola se renderle riservate nel registro; i dettagli sono solo nelle chat delle sessioni)", ...esito.daRiservare.map((d) => `${d.chiave}\t${d.sessione}`)].join("\n") + "\n");
+  console.log(`ricontrolli applicati: ${esito.conti.riverificati} · chiusi come già riparati: ${esito.conti.chiusi} · regressioni riaperte: ${esito.conti.riaperti} · ricontrolli su voci già chiuse da altri, scritti come nota: ${esito.conti.note_su_chiuse} · falle scoperte da rendere riservate: ${esito.daRiservare.length}${opz.scrivi ? "" : " (a vuoto: aggiungi --scrivi)"}`);
+  scriviTesto(join(opz.cartella, "da-riservare.txt"), ["# chiave<TAB>sessione  (voci pubbliche che il ricontrollo ha trovato essere falle, aperte o chiuse da altri nel frattempo: la regia chiede a Nicola se renderle riservate nel registro; i dettagli sono solo nelle chat delle sessioni)", ...esito.daRiservare.map((d) => `${d.chiave}\t${d.sessione}`)].join("\n") + "\n");
   if (opz.scrivi && !rossi.length) {
     if (scriviJsonAtomico(opz.registro, { ...reg, problemi: esito.problemi }) === null) rossi.push(`la scrittura del registro ${rel(opz, opz.registro)} è stata fermata dal freno della memoria: niente è cambiato`);
     else console.log(`registro scritto: ${rel(opz, opz.registro)}`);

@@ -17,3 +17,22 @@ quota allowed_warning
 finita S05
 finita S06
 finita S04
+copertura-prima S01: 5 voci mancanti e 6 in più nella lista del ricontrollo (registro cambiato dopo l'onda 1; S01 finita nell'onda 1, visto dall'AD alle 17:10 del 3/12)
+ramo S08 radiografia-tutto-2026-12-02-s08
+ramo S09 radiografia-tutto-2026-12-02-s09
+ramo S10 radiografia-tutto-2026-12-02-s10
+ramo S10b radiografia-tutto-2026-12-02-s10b
+ramo S10c radiografia-tutto-2026-12-02-s10c
+ramo S11 radiografia-tutto-2026-12-02-s11
+finita S10c
+finita S11
+finita S09
+finita S08
+finita S10
+finita S10b
+ramo S12b radiografia-tutto-2026-12-02-s12b
+ramo S12c radiografia-tutto-2026-12-02-s12c
+ramo S12 radiografia-tutto-2026-12-02-s12
+finita S12
+finita S12b
+finita S12c

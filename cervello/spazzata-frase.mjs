@@ -20,7 +20,7 @@
 // quelli attesi — cioe' se la scheda ne stava mancando qualcuno. 3 se non ha potuto misurare.
 // Un errore di misura non esce mai 0: un verde muto e' peggio di un rosso.
 
-import { readFileSync, readdirSync, lstatSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, lstatSync, statSync, existsSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
 
 const CARTELLE = ['app', 'components', 'lib', 'messages'];
@@ -58,21 +58,32 @@ export function posizioni(piatto, parole) {
   for (;;) {
     const inizio = piatto.indexOf(parole[0], da);
     if (inizio < 0) return trovate;
-    let fine = inizio + parole[0].length;
-    let ok = true;
-    for (let i = 1; i < parole.length; i++) {
-      const dove = piatto.indexOf(parole[i], fine);
-      if (dove < 0 || dove - fine > DISTANZA_MASSIMA) { ok = false; break; }
-      fine = dove + parole[i].length;
+    // Una parola puo' comparire piu' volte dentro la finestra: la prima non e' per forza quella
+    // giusta. Si tengono TUTTE le fini possibili dopo ogni parola e si torna indietro da sole.
+    let fini = [inizio + parole[0].length];
+    for (let i = 1; i < parole.length && fini.length; i++) {
+      const prossime = new Set();
+      for (const fine of fini) {
+        // Si guarda SOLO dentro la finestra: la ricerca si ferma dove la finestra finisce, invece di
+        // scandire fino a fine file e scartare dopo. Cosi' il costo cresce col file, non col quadrato.
+        const finestra = piatto.slice(fine, fine + DISTANZA_MASSIMA + parole[i].length);
+        for (let dove = finestra.indexOf(parole[i]); dove >= 0; dove = finestra.indexOf(parole[i], dove + 1)) {
+          prossime.add(fine + dove + parole[i].length);
+        }
+      }
+      fini = [...prossime];
     }
-    if (ok) trovate.push(inizio);
+    if (fini.length) trovate.push(inizio);
     da = inizio + 1;
   }
 }
 
-function* fileDi(radice) {
+// `saltati` e' la lista dove `fileDi` scrive tutto cio' che NON ha letto (un collegamento, una
+// sottocartella che non si apre): chi spazza lo versa fra i «non letti», cosi' un posto saltato in
+// silenzio non puo' firmare un verde sopra codice mai aperto.
+function* fileDi(radice, saltati) {
   let voci;
-  try { voci = readdirSync(radice); } catch { return; }
+  try { voci = readdirSync(radice); } catch { saltati.push([radice, 'non si apre']); return; }
   for (const v of voci) {
     if (SALTA.has(v)) continue;
     const p = join(radice, v);
@@ -80,10 +91,30 @@ function* fileDi(radice) {
     try { st = lstatSync(p); } catch { continue; }
     // I collegamenti simbolici non si seguono: uno solo dentro app/ faceva contare 41 volte lo
     // stesso posto, e faceva leggere file fuori dal repo con un percorso che sembrava interno.
-    if (st.isSymbolicLink()) continue;
-    if (st.isDirectory()) yield* fileDi(p);
+    // Ma non si saltano in silenzio: se puntano a una cartella o a un file leggibile, si dichiara.
+    if (st.isSymbolicLink()) {
+      let vero;
+      try { vero = statSync(p); } catch { continue; }
+      if (vero.isDirectory() || ESTENSIONI.has(extname(v))) saltati.push([p, 'collegamento']);
+      continue;
+    }
+    if (st.isDirectory()) yield* fileDi(p, saltati);
     else if (ESTENSIONI.has(extname(v))) yield p;
   }
+}
+
+/** La colonna (da 1) nella riga ORIGINALE di un punto della riga appiattita: due posti sulla stessa riga non sono lo stesso posto. */
+export function colonnaDi(riga, spostamento) {
+  let piatta = 0;
+  let precedenteSpazio = false;
+  for (let i = 0; i < riga.length; i++) {
+    const spazio = /\s/.test(riga[i]);
+    if (spazio && precedenteSpazio) continue;
+    if (piatta === spostamento) return i + 1;
+    piatta += 1;
+    precedenteSpazio = spazio;
+  }
+  return riga.length + 1;
 }
 
 export function spazza(repo, frase) {
@@ -104,9 +135,10 @@ export function spazza(repo, frase) {
     // «4 cartelle su 4» avendone guardate 3. Si conta dopo aver davvero potuto leggerla.
     try { readdirSync(radice); } catch { mancanti.push(cartella + ' (non si apre)'); continue; }
     cartelle_lette += 1;
-    for (const file of fileDi(radice)) {
+    const saltati = [];
+    for (const file of fileDi(radice, saltati)) {
       let grezzo;
-      try { grezzo = readFileSync(file, 'utf8'); } catch { continue; }
+      try { grezzo = readFileSync(file, 'utf8'); } catch { saltati.push([file, 'non si apre']); continue; }
       file_letti += 1;
       const righe = grezzo.split('\n');
       // Appiattisco TUTTO il file in una stringa sola, tenendo da parte dove comincia ogni riga:
@@ -126,10 +158,11 @@ export function spazza(repo, frase) {
         const n = rigaDi(dove);
         const testo = (righe[n] || '').trim();
         const commento = /^(\/\/|\*|\/\*|\{\s*\/\*)/.test(testo);
-        const voce = { file: relative(repo, file), riga: n + 1, testo: testo.slice(0, 160), commento };
+        const voce = { file: relative(repo, file), riga: n + 1, colonna: colonnaDi(righe[n] || '', dove - inizi[n]), testo: testo.slice(0, 160), commento };
         (commento ? nei_commenti : posti).push(voce);
       }
     }
+    for (const [percorso, perche] of saltati) mancanti.push(`${relative(repo, percorso)} (${perche})`);
   }
   return { frase, posti, nei_commenti, cartelle_lette, file_letti, mancanti };
 }
@@ -153,6 +186,11 @@ function main() {
     return n;
   })();
   const frasi = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--repo' && argv[i - 1] !== '--attese');
+
+  if (attese !== null && frasi.length > 1) {
+    console.error(`⛔ --attese e' uno solo e le frasi sono ${frasi.length}: il conto della scheda vale per una frase. Lancia una frase alla volta, ognuna con il suo --attese.`);
+    process.exit(3);
+  }
 
   if (!existsSync(repo)) {
     console.error(`⛔ Non trovo il repo del sito in «${repo}». Passa --repo o imposta MARKETPLACE_REPO.`);
@@ -178,10 +216,10 @@ function main() {
     }
     const dove = `letti ${esito.file_letti} file in ${esito.cartelle_lette} cartelle su ${CARTELLE.length}` + (esito.mancanti.length ? ` (non lette: ${esito.mancanti.join(', ')})` : '');
     console.log(`\n🧹 «${frase}» — posti veri: ${esito.posti.length} (piu' ${esito.nei_commenti.length} dentro commenti, che l'utente non legge) — ${dove}`);
-    for (const p of esito.posti) console.log(`   · ${p.file}:${p.riga}  ${p.testo}`);
+    for (const p of esito.posti) console.log(`   · ${p.file}:${p.riga}:${p.colonna}  ${p.testo}`);
     if (esito.nei_commenti.length && argv.includes('--commenti')) {
       console.log('   — nei commenti:');
-      for (const p of esito.nei_commenti) console.log(`     · ${p.file}:${p.riga}  ${p.testo}`);
+      for (const p of esito.nei_commenti) console.log(`     · ${p.file}:${p.riga}:${p.colonna}  ${p.testo}`);
     }
     if (attese !== null) {
       if (esito.posti.length > attese) {

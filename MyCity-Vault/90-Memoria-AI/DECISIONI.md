@@ -2324,3 +2324,47 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Soldi:** vast.ai 7,32 $ spesi su 10 caricati (tetto 7,5 $), credito 2,68 $ letto alle 00:50. Nessuna macchina accesa (controllato).
 - **Scartato:** 3 clip con volti (archiviate in `video-ai-scartate/`); la voce «disegnata col tono» (42 s sul 19, il reel non stava nei 30 s; archiviata). 3 clip non fatte per il tetto: quelle scene usano la foto.
 - **Google:** Nicola ha chiesto le altre 3 funzioni di Google. `google-ai.mjs` le ha pronte (voce Gemini TTS gratis; Veo e Lyria a pagamento, limite 0 nel piano gratuito). Serve la chiave nell'intestazione `x-goog-api-key`, che Nicola aggiunge nelle impostazioni dell'ambiente.
+## 2026-12-03 17:30 — Unite tutte le PR aperte, dopo averle riparate (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, chat dell'AD (sessione «PR review e merge»), 3/12 verso le 17:05: «Controlla, ripara e fai il merge di tutte le pr».
+- **Cosa:** sito, mycity#417 unita alle 17:07, tutta verde. Memoria, #1195 unita alle 17:14, #1194 e #1196 dopo il loro CI verde. La #1149, la campagna dei difetti della macchina, unita a metà: entrano R04 e R05.
+- **Le riparazioni:** sulle tre PR della memoria il controllo di leggibilità era rosso per frasi lunghe: spezzate, nessun fatto cambiato. Sulla #1196 la coda delle azioni superava i 200.000 caratteri che il controllo legge: la card 289, già fatta alle 17:00, ora sta nell'archivio. Sulla #1149 tre prove rosse: il segnale dei carrelli tagliati al tetto è registrato come interruttore, e sono applicate due modifiche alle prove già collaudate dalla campagna.
+- **Colore:** 🔴 l'unione del sito va in produzione; la firma è la frase di Nicola qui sopra.
+
+## 2026-12-03 22:20 — Nasce la squadra che aiuta Nicola a convincere i negozi (🟡 firmato da Nicola)
+- **Chi e quando:** Nicola, chat dell'AD, 3/12: «crea un intera squadra di senior ed esperti che mi aiutano a convincere i negozi/botteghe ad entrare».
+- **Cosa:** otto senior nuovi, capofila `vendite`: psicologo-negoziante (chi è il titolare), esperto-mestieri (la giornata del mestiere), business-case-negozio (il conto in euro), gestione-obiezioni (le obiezioni con la replica), prova-sociale (le prove vere), allenatore-vendita (la prova in chat e il debrief), negoziatore (la chiusura col prossimo passo), passaparola-negozianti (il negoziante che presenta il collega). Ognuno ha mansionario, kit e riga negli obiettivi della squadra. Come lavorano insieme: `MyCity-Vault/07-Agenti/SQUADRA-CONQUISTA-NEGOZI.md`. Quattro comandi nuovi in `COMANDI.md`: «convinci [negozio]», «allenami per [negozio]», «com'è andata da [negozio]», «chi mi presenta qualcuno?».
+- **Perché così:** il prodotto è una pagina sola, il kit visita, da leggere in cinque minuti in macchina. Nessuno della squadra contatta i negozi: prepara, Nicola parla. Prezzi e condizioni si citano dal registro dei fatti, mai copiati. Nessuna leva fuori listino (sconti, mesi gratis, garanzie) è autorizzata: resta 🔴.
+- **Effetto collaterale voluto:** il numero dei senior passa da 120 a 128 in tutti i file vivi; le frasi storiche restano vere, scritte in parole.
+- **Colore:** 🟡 modifica alla macchina; la firma è la frase di Nicola qui sopra.
+
+## 2026-12-03 23:25 — La squadra conquista negozi: il controllo dei fogli si ferma al terzo rosso, decide Nicola (🟡)
+- **Chi e quando:** l'AD, seguito della richiesta di Nicola delle 22:20 («crea un intera squadra di senior ed esperti che mi aiutano a convincere i negozi/botteghe ad entrare»).
+- **Cosa:** tre collaudi indipendenti della lente «sa diventare rosso?» su tre fogli di visita veri (una macelleria, un forno, una frutta e verdura). Tutti e tre bocciati. Il controllo `cervello/kit-visita-check.mjs` dopo il secondo giro prende le frasi già viste, ma l'ultimo collaudo gli ha fatto passare 31 frasi false su 33 scritte in modo nuovo.
+- **Perché ci si ferma:** la regola del collaudo vieta il quarto giro sullo stesso pezzo. La scelta fra restringi, semplifica o continua è di Nicola (card in AZIONI-IN-ATTESA, 23:25). Intanto la pagina della squadra e COMANDI dicono il vero: il verde del controllo non vuol dire che ogni fatto torna.
+- **Corretto nel frattempo, perché erano fatti sbagliati e non un giro nuovo:** i kit non propongono più busta di fine giornata, richiami, ordinazioni con data e prenotazioni; gli esempi di orario non cadono più a negozio chiuso; la risposta sul telefono dice come si avvisa il negozio oggi (`avvisi.negozio`). La regola «vale la riga più recente del registro» è tolta: sceglieva la riga sbagliata. Un contrasto si scrive e si chiede a Nicola.
+- **Colore:** 🟡 modifica alla macchina, dentro la firma di Nicola delle 22:20.
+## 2026-12-03 20:42 — Chiusura della ricerca completa del 2/12: il registro accetta i ricontrolli su voci già chiuse, e due voci diventano riservate (🟡, firmato da Nicola)
+- **Chi e quando:** Nicola, all'AD nella chat `…YcMyL3jW`, verso le 20:42 del 3/12. Lo mette in pratica la regia sesta.
+- **Il problema:** il passo che scrive il registro era rosso per due voci ricontrollate da S01 la sera del 2/12. Nella notte due riparazioni le avevano chiuse: mycity#405 e mycity#411.
+- **Strada A:** il programma della radiografia cambia. Un ricontrollo su una voce già chiusa diventa una nota sulla voce, e la voce resta chiusa. La regola ha una prova e due mutazioni che la fanno diventare rossa. La collaudano due agenti che non l'hanno scritta.
+- **Riservate nel registro:** «Le foto dei resi restano pubbliche…» e «Un buono regalo valido non si riesce a riscattare…». Solo nel registro: la storia e i rami non si riscrivono, come per R319.
+- **Colore:** 🟡 modifica alla macchina e alla memoria, firmata da Nicola.
+## 2026-12-03 21:45 — Gravi del sito: unire tre riparazioni ferme, lasciare il voto senza Google (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, chat «chiudi i gravi del sito», 3/12 verso le 21:45: «unisci, unisci, unisci, lascia».
+- **Cosa:** si uniscono l'email «nuovo ordine» quando l'indirizzo del negozio non si legge, gli alimenti senza allergeni e le recensioni nascoste. Il voto senza Google nel rapporto resta fuori: il ramo non si unisce e non si cancella.
+- **Perché:** le tre unite riparano il loro difetto grave e lasciano solo difetti minori, scritti nel registro. Il voto senza Google scartava per errore gli alberghi.
+- **Cosa non è firmato:** «ok migrazioni». La migrazione delle recensioni prende il numero 999zo e non si applica. Il codice funziona anche senza.
+- **Colore:** 🔴, l'unione del sito va in produzione. La firma è la frase di Nicola qui sopra.
+
+## 2026-12-03 22:20 — Gravi del sito: unite mycity#418 e ad-mycity#1198 (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, chat «chiudi i gravi del sito», 3/12 verso le 21:55: «ripara la pr e fai il marge».
+- **La riparazione:** sulla 418 erano rossi due controlli: le prove col database, che non partivano, e il via libera per main, che dipende da loro. La causa era il server di GitHub, con la porta già occupata e troppe richieste al registro. Rilanciati solo quei controlli: verdi. Nessuna riga di codice cambiata.
+- **Cosa:** mycity#418 unita come aa6954b, con tutti i controlli verdi. ad-mycity#1198 unita come d997c86. Le migrazioni 999zl e 999zo restano da applicare: «ok migrazioni» non è arrivato.
+- **Dopo:** 6 voci gravi chiuse nel registro, con le prove rifatte sul main unito: 45 su 45.
+- **Colore:** 🔴, l'unione del sito va in produzione. La firma è la frase di Nicola qui sopra.
+
+## 2026-12-03 22:50 — Chiusa la ricerca completa del 2/12: il registro è scritto (🟡, eseguito dalla regia sesta)
+- **Cosa:** la riga delle misure, poi il registro. Entrano 61 difetti nuovi: 53 gravi, 8 minori, nessun bloccante. Tre voci riaperte e tre note su voci chiuse nel frattempo. Le due voci firmate da Nicola alle 20:42 sono ora R343 e R344.
+- **Numeri:** voci aperte da 310 a 374; gravi aperti da 32 a 86. Costo 799,41 $ contro un preventivo atteso di 599,7 $.
+- **Da sapere:** la NicolaeRotaru/ad-mycity#1197 è stata unita alle 22:43 dall'account di Nicola, con dentro il cambio del programma, prima del verdetto del terzo collaudo. La chiusura continua sullo stesso ramo, e l'AD apre la richiesta nuova.
+- **Colore:** 🟡 memoria e registro, firmati da Nicola con la strada B e le risposte delle 20:42.

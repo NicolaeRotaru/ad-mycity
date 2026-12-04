@@ -2,7 +2,7 @@
 // AR-287 — il guardiano dava 120 su 120 anche quando il quaderno del senior era un foglio bianco.
 //
 // Contava `existsSync(quaderno)`, e un foglio bianco esiste. Misurato il 28/7: **72 quaderni su 120
-// non hanno mai avuto una riga ESITO**, e il guardiano diceva «120/120 senior completi». Un metro
+// non hanno mai avuto una riga ESITO**, e il guardiano diceva «centoventi su centoventi senior completi». Un metro
 // arrivato al 100% non misura più niente: va ri-tarato o dichiarato concluso.
 //
 // Due trappole trovate mentre misuravo, e ci sono cascato in entrambe — sono qui come casi:

@@ -381,10 +381,52 @@
       "loop_senza_varianti"
     ]
   },
+  "rientro": {
+    "_cosa_e": "AR-351: ogni gruppo di debito dichiarato porta un proprietario (`owner`) e una data entro cui rivederlo (`rivedere_entro`, AAAA-MM-GG HH:MM, fuso di Piacenza). Una dichiarazione senza scadenza e una rinuncia, e va chiamata cosi davanti a Nicola.",
+    "_stato": "Nessuna fonte nel registro, nelle voci o nel fix_proposto dice CHI e ENTRO QUANDO per questi gruppi: un nome o una data scritti a caso sarebbero numeri orfani. Per questo i valori sono «da assegnare» finche Nicola non li firma. Il freno vero (una data superata o un valore ancora «da assegnare» fa rosso) vive in cervello/stampo-check.mjs, non in questo file.",
+    "quaderno_vuoto": {
+      "owner": "da assegnare",
+      "rivedere_entro": "da assegnare"
+    },
+    "loop_senza_varianti": {
+      "owner": "da assegnare",
+      "rivedere_entro": "da assegnare"
+    },
+    "kit_sottile": {
+      "owner": "da assegnare",
+      "rivedere_entro": "da assegnare"
+    },
+    "kit_fotocopia": {
+      "owner": "da assegnare",
+      "rivedere_entro": "da assegnare"
+    },
+    "kit_struttura_rotta": {
+      "owner": "da assegnare",
+      "rivedere_entro": "da assegnare"
+    },
+    "galleria_senza_perche": {
+      "owner": "da assegnare",
+      "rivedere_entro": "da assegnare"
+    },
+    "modelli_mentali_poveri": {
+      "owner": "da assegnare",
+      "rivedere_entro": "da assegnare"
+    }
+  },
+  "priorita_di_rientro": "Prima i 10 kit del cluster banche-legale, perche e dove un consiglio sbagliato costa denaro. Fonte: AR-351, fix_proposto (b).",
+  "_regola_scadenza": "Nessuna baseline si dichiara senza una data di revisione (AR-351, fix_proposto (c)): ogni gruppo nuovo in `debito` entra con la sua riga in `rientro`.",
   "_come_si_distingue_una_regressione": "AR-472 — il debito qui sopra dice QUALI difetti aveva un agente; questi due blocchi dicono DA QUANTO e QUANTO PESAVA. Servono a `classificaNuovi` (cervello/stampo-metro.mjs) per separare chi e peggiorato (righe di esito sparite, kit rimpicciolito → REGRESSIONE, blocca) da chi e rimasto identico mentre si muoveva il metro attorno (il calendario dei 30 giorni, la mediana del parco → DEBITO INVECCHIATO, conta e non blocca). Senza il valore di un agente qui dentro, il suo difetto nuovo e trattato come regressione: cieco non e verde.",
   "_onesta_su_queste_due_misure": "Sono la fotografia del 2026-08-01 11:15, NON una ricostruzione al 2026-07-28 16:05 in cui il debito fu dichiarato: la storia git di questa copia e troncata e ricostruirla sarebbe stato inventarla. Servono in avanti — da qui in poi un esito che sparisce o un kit che si rimpicciolisce si vedono. Per i 13 quaderni fermi del 1/8 il valore e identico nelle due date (ultimo esito 2026-07-01, nessuno li ha toccati).",
   "ultimo_esito_misurato_il": "2026-08-01 11:15",
   "ultimo_esito": {
+    "allenatore-vendita": "2026-12-03",
+    "business-case-negozio": "2026-12-03",
+    "esperto-mestieri": "2026-12-03",
+    "gestione-obiezioni": "2026-12-03",
+    "negoziatore": "2026-12-03",
+    "passaparola-negozianti": "2026-12-03",
+    "prova-sociale": "2026-12-03",
+    "psicologo-negoziante": "2026-12-03",
     "account-negozi": "2026-07-31",
     "ads-performance": "2026-07-01",
     "ai-copywriter": "2026-07-01",

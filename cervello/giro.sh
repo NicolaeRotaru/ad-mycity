@@ -395,7 +395,7 @@ if command -v node >/dev/null 2>&1; then
     STASH_VINCOLO="$(vincolo_da_rc "stash-dimenticate" "$GUARDIANO_RC" "⛔ MESSE DA PARTE MAI RIPRESE (stash-dimenticate.mjs rc=$GUARDIANO_RC): ci sono modifiche messe da parte con git stash che nessuno ha ripreso. È il guasto che il 21/8 ha tenuto il server scollegato da GitHub per giorni, 7.849 volte: chi crea una messa da parte deve restituirla, sempre, riuscito o fallito il lavoro. NON buttarle: dentro può esserci memoria vera. Guarda cosa contengono con node cervello/stash-dimenticate.mjs --dettaglio")"
     echo "[$(ts)] ⚠️  stash dimenticate rc=$GUARDIANO_RC → vincolo hard al motore." >&2
   fi
-  # AR-186 — i due elenchi che governano i 120: la riga-roster di ORGANIGRAMMA.md (la legge Nicola) e il
+  # AR-186 — i due elenchi che governano i senior: la riga-roster di ORGANIGRAMMA.md (la legge Nicola) e il
   # campo description del mansionario (lo legge il router). Un rimando presente in uno solo dei due
   # manda il lavoro a un senior che non lo rivendica. Nasce VERDE sui tredici dichiarati il 29/7 in
   # cervello/deferral-baseline.json: blocca il quattordicesimo.
@@ -1321,7 +1321,7 @@ fi
 if [ -n "${DEFERRAL_VINCOLO:-}" ]; then
   PROMPT="$PROMPT
 
-## Vincolo rimandi fra senior (HARD — AR-186: i due elenchi che governano i 120 divergono)
+## Vincolo rimandi fra senior (HARD — AR-186: i due elenchi che governano i senior divergono)
 $DEFERRAL_VINCOLO"
 fi
 if [ -n "${PORTA_GIT_VINCOLO:-}" ]; then

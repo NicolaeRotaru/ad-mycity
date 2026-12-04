@@ -49,6 +49,23 @@ Dettagli: card aggiornata il 2026-12-04 01:10. Spesa su vast.ai 7,32 $ su 10 car
 
 ---
 
+### 🟡 #291 — Scegli come continuare la ricerca dei difetti del sito dopo l'onda 3 · ⏳ accodata 2026-12-03 18:16 · @ad
+
+**In parole semplici.** L'onda 3 della ricerca dei difetti è finita alle 18:05 con 17 gravi nuovi. Ha speso circa 210 $ su 225. Per restare sotto il tetto ho fermato due sessioni a metà, e 13 lotti di ricerca sono rimasti da fare.
+
+**Cosa cambia per te.** L'onda 4 non è partita da sola. La tua regola la permetteva, ma l'onda 3 è rimasta sotto il tetto solo grazie al taglio. Oggi un lotto costa circa 9 $, non 2,5 come stimato. Con 135 $ l'onda 4 fa circa 15 lotti su 20.
+
+**Cosa devi fare tu.** Scegliere una strada e dirla all'AD. Prima strada: l'onda 4, circa 180 $ per finirla. Seconda: i 13 lotti rimasti, circa 120 $. Terza: tutte e due, circa 300 $. Quarta: subito il controllore finale.
+
+**Cosa non ho verificato.** Otto dei 17 gravi non hanno ancora un verificatore: li controlla il controllore finale. Per esempio, chi sceglie il ritiro in negozio legge ancora «paga alla consegna».
+
+Cosa cambia: con l'onda 4 o i lotti rimasti si trovano altri difetti, e si spende di più; col controllore finale si chiude prima.
+Se va bene: l'AD apre la regia nuova dal foglio di passaggio e parte con la strada scelta.
+
+Dettagli: quaderno `consegne/radiografia/2026-12-02-tutto/REGIA.md`, passaggio `PASSAGGIO-3.md` nella stessa cartella, PR ad-mycity#1197 in bozza.
+
+---
+
 ### 🔴 #290 — Unisci MyCity e servizi separati, poi lancia la migrazione del segno «su MyCity» · ⏳ accodata 2026-12-03 01:35 · @ad
 
 **In parole semplici.** Alle 00:31 hai scritto che MyCity e i servizi non si escludono. Adesso il venditore sceglie a parte tre cose: se il negozio va su MyCity, l'abbonamento (anche nessuno) e i servizi. Sul link il titolare vede fermo quello che ha scelto il venditore, e sceglie solo il resto. Per sapere chi ha detto «solo i servizi» serve un segno nuovo nel database: lo aggiunge la migrazione 999zm.
@@ -2048,7 +2065,7 @@ Solo con questo, i 2 pallini della Cabina diventano verdi (o rossi veri, se un g
 
 **⚠️ Aggiornato il 25/10: l'elenco qui sotto era indietro di 19 programmi** (il 23/8 lo era di 51). Dieci erano entrati nel documento ma non in questa card. Nove non li vedeva lo strumento che rifà l'elenco. Adesso una prova diventa rossa se questa card resta indietro rispetto a chi lancia.
 
-Al posto di `"Bash(node cervello/*.mjs:*)"` — 144 righe:
+Al posto di `"Bash(node cervello/*.mjs:*)"` — 146 righe:
 
 ```json
       "Bash(node cervello/adozione-medicine.mjs:*)",
@@ -2114,6 +2131,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 144 righe:
       "Bash(node cervello/intelligence-agenda.mjs:*)",
       "Bash(node cervello/istante-cancello.mjs:*)",
       "Bash(node cervello/keyword-owner-check.mjs:*)",
+      "Bash(node cervello/kit-visita-check.mjs:*)",
       "Bash(node cervello/letargo.mjs:*)",
       "Bash(node cervello/lezione-nuova.mjs:*)",
       "Bash(node cervello/macchina-del-tempo.mjs:*)",
@@ -2392,17 +2410,32 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 <!-- SUPERVISIONE-NEGOZI:FINE -->
 
-## Scegli cosa fare di quattro riparazioni del sito rimaste in sospeso (aggiunta 2026-12-03 09:05)
-- **Reparto:** l'AD, campagna «chiudi i gravi del sito» del 2-3/12.
-- **Colore:** 🔴. Ogni riparazione unita va subito online sul sito vero. Per le recensioni serve anche «ok migrazioni».
-- **Il perché:** quattro riparazioni non hanno superato il collaudo dopo un giro di correzione. La regola dice che a quel punto decide Nicola.
-- **Contenuto:** per ognuna basta una parola fra «unisci», «riprova» e «lascia».
-  - Email «nuovo ordine» quando il sito non legge l'indirizzo del negozio. Il consiglio è «unisci»: il difetto grave è riparato, resta una frase sbagliata nell'avviso.
-  - Alimenti senza allergeni. Il consiglio è «unisci»: il modulo dice cosa manca, e il caso che resta oggi non ha dati.
-  - Recensioni nascoste. Il consiglio è «unisci»: una recensione segnalata si nasconde senza cancellarla. Resta la pagella del negozio, che la conta ancora nel voto.
-  - Voto senza «Google» nel rapporto. Il consiglio è «lascia»: la riparazione scarta per errore gli alberghi.
-- **Cosa cambia:** con «unisci» apro una richiesta per ogni riparazione, e la unisci tu. Esempio: le recensioni nascoste vanno online, e la casella si accende dopo il tuo «ok migrazioni».
-- **Se va bene:** le voci gravi si chiudono nel registro, con la loro prova. Il quaderno è consegne/riparazioni/2026-12-02-gravi-sito/PIANO.md.
+## Scegli cosa fare del controllo sui fogli della visita, bocciato tre volte (aggiunta 2026-12-03 23:25)
+- **Reparto:** @vendite, con l'AD.
+- **Colore:** 🟡. Non tocca soldi, negozi o clienti.
+- **Il perché:** su 33 frasi false scritte in modo nuovo il controllo ne ha prese 2. Al terzo rosso scegli tu.
+- **Contenuto:** le tre strade sono in consegne/vendite/2026-12-03-due-scelte-squadra-conquista.md. Consiglio «restringi»: resta da lanciare a mano.
+- **Cosa cambia:** con «restringi» il foglio si rilegge a occhio. Con «semplifica» un prezzo sbagliato non entra più.
+- **Se va bene:** rispondi «restringi», «semplifica» o «continua».
+
+---
+
+## Fai sistemare quattro righe vecchie del registro e del contesto, che dicono il contrario di oggi (aggiunta 2026-12-03 23:25)
+- **Reparto:** l'AD, con @vendite.
+- **Colore:** 🟡. Sono righe che i senior leggono prima di proporre qualcosa ai negozi.
+- **Contenuto:** le quattro righe sono nello stesso documento. Una dice che senza abbonamento la vetrina non si vede, ma il 1/12 hai detto «Sì, entra e vende».
+- **Cosa cambia:** i senior trovano una risposta sola, invece di fermarsi a chiederti.
+- **Se va bene:** rispondi «sì righe vecchie». I due file tuoi li tocco solo dopo il tuo sì al testo.
+
+---
+
+## Decidi se nascondere anche fuori dal registro le due falle rese riservate stasera (aggiunta 2026-12-03 22:55)
+- **Reparto:** la regia sesta della radiografia completa, per l'AD.
+- **Colore:** 🟡. Riscrivere file della memoria è reversibile, ma Nicola ha detto che la storia non si riscrive: si chiede prima.
+- **Il perché:** alle 20:42 Nicola ha reso riservate due voci nel registro, solo lì. Oggi sono R343 e R344.
+- **Contenuto:** il testo vecchio dei due titoli resta in file vivi che non sono storia. Sono una riga della bacheca delle sessioni del 3/12 20:42 e sette file della cartella consegne/radiografia/2026-12-02-tutto. L'elenco è nel referto consegne/audit/2026-12-03-radiografia.md, in fondo.
+- **Cosa cambia:** con un sì riscrivo quei titoli con la forma «Falla di sicurezza R343» e «R344», senza toccare la storia né i rami vecchi. Con un no restano come sono.
+- **Se va bene:** la regia controlla con una ricerca che i due titoli vecchi non compaiano più nei file vivi.
 
 ---
 

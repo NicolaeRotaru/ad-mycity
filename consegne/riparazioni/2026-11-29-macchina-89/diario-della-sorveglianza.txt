@@ -1,0 +1,58 @@
+2026-11-29 13:43 · R01 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 13:43 · R02 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 13:43 · R03 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 13:43 · R04 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 13:43 · R05 · in lavoro · guardia 🔴 · referto – · unione (sotto) · nessuna
+2026-11-29 13:43 · R06 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 13:43 · onda 1 · prova-unione ⏳
+2026-11-29 13:44 · R05 · in lavoro · guardia 🔴 (prova comune ondata-sito.test.mjs) · referto – · unione (sotto) · send_message a R05: rimettere la prova, test nuovi in un file suo, la modifica del test vecchio come serve_file_altrui
+2026-11-29 14:05 · R01 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 14:05 · R02 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 14:05 · R03 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 14:05 · R04 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 14:05 · R05 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-11-29 14:05 · R06 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-11-29 14:05 · onda 1 · prova-unione ⏳
+2026-11-29 14:11 · R04 · in lavoro · guardia 🔴 (t.skip condizionato in riparazione-r04-setup-riallinea.test.mjs:132) · referto lotto 1 · unione ⏳ · send_message a R04: togliere lo skip; correggere ora il rosso misura-che-non-sporca
+2026-11-29 14:18 · R01 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 14:18 · R02 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 14:18 · R03 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 14:18 · R04 · in lavoro · guardia 🔴 · referto ⏳ 5 voci · unione (sotto) · nessuna
+2026-11-29 14:18 · R05 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-11-29 14:18 · R06 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-11-29 14:18 · onda 1 · prova-unione ⏳
+2026-11-29 14:26 · R05 · finita · guardia ✅ · referto 10 voci di 10 (6 riparate, 2 parziali, 2 serve_file_altrui), verifica rosso_dichiarato · unione ⏳ · K01 aperto per R05; a R05: tenere rosso_dichiarato fino al cancello sull'albero unito
+2026-11-29 15:02 · R01 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 15:02 · R02 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 15:02 · R03 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-11-29 15:02 · R04 · in lavoro FINITA · guardia ✅ · referto 🔴 12 voci · unione (sotto) · nessuna
+2026-11-29 15:02 · R05 · in lavoro FINITA · guardia ✅ · referto 🔴 10 voci · unione (sotto) · nessuna
+2026-11-29 15:02 · R06 · in lavoro · guardia ✅ · referto ⏳ 12 voci · unione (sotto) · nessuna
+2026-11-29 15:02 · K01 · ramo non ancora spinto · guardia – · collaudo – · nessuna
+2026-11-29 15:02 · onda 1 · prova-unione ⏳
+2026-11-29 15:03 · R04 · finita · guardia ✅ · referto 12 voci di 12 (8 riparate, 3 parziali, 1 già riparata, 1 serve_file_altrui), verifica rossa fuori territorio · unione ⏳ · accettata; collaudo a K02
+2026-11-29 15:03 · R06 · BLOCKED sulla decisione della verifica · guardia ✅ · referto 12 voci, finita false · unione ⏳ · send_message: strada (a), rosso_dichiarato; collaudo a K02
+2026-11-29 15:03 · K01 · in lavoro su R05, 245 mila token, subagente qa fermo su un permesso Bash · ramo ⏳ · solo R05; R04 e R06 a K02 (aperto)
+2026-11-29 15:06 · R06 · finita · guardia ✅ · referto 12 voci di 12 (9 riparate, 1 già riparata, 1 parziale, 1 serve_file_altrui), rosso_dichiarato · unione ⏳ · a K02; 21,84 $ su 25 letti da R06 stessa
+2026-11-29 15:09 · K01 · finita · guardia ✅ (solo collaudi/K01.json) · valida-collaudo ✅ · R05: 7 reggono, 2 parziali · copiato in collaudi/, K01 archiviato
+2026-11-29 15:16 · K02 · in lavoro · guardia ✅ (solo collaudi/K02.json) · collaudo parziale spinto · nessuna
+2026-11-29 15:17 · K02 · verdetti R04: 8 reggono, 3 rompe_altro (006, 007, 011) · R04 a 342 mila token: il giro di correzione lo farà «R04 secondo»; si apre insieme a quello di R06 dopo il verdetto di K02
+2026-11-29 15:21 · R04 · giro di correzione · guardia – · referto – · unione – · aperto R04 secondo (session_015BmpnYF2pT72mT8Wm9GxQy) dalla punta 7f49ef9 per 006, 007, 011; R04 primo archiviato
+2026-11-29 15:21 · K02 · in lavoro · voci R06 nel collaudo (11 reggono finora, finita false) · nessuna
+2026-11-29 15:23 · R04 · piano del giro di correzione arrivato (3 voci, prove in file propri, 1 subagente sonnet) · approvato con due note: conto dei carrelli con gli stessi filtri della lettura normale; niente secondi tentativi
+2026-11-29 15:28 · K02 · finita · guardia ✅ (solo collaudi/K02.json) · valida-collaudo ✅ · R06: 4 reggono, 4 parziali, 3 rompe_altro (012 non compila), 008 diff applicabile · copiato in collaudi/
+2026-11-29 15:28 · R06 · giro di correzione · aperto R06 secondo (session_015BmpnXugjg8pfAdcQ4R56q) dalla punta 2a148df per 012, 006, 011 e le parziali 002, 003, 005, 007; R06 primo archiviato (22,55 $)
+2026-11-29 15:30 · R06 · piano del giro di correzione arrivato (7 voci, 2 revisori) · approvato con tre note: prova di 012 col typecheck del Pannello e niente skip, numeri di 003 nel referto, caso del crash in 007
+2026-11-29 15:30 · PR #1149 · CI su 3671dbc finita senza rossi · nessuna
+2026-11-29 15:41 · R04 secondo · finita (punta 0ea566e, testa 3d1cc21) · guardia ✅ · referto 3 voci del giro (2 riparate, 1 parziale), solo rosso il rosso_dichiarato · unione ⏳ · aperto K02 secondo (session_015BmpnVxCjajHRJmq4nqMdE) dalla punta di K02
+2026-11-29 15:42 · K02 · archiviato (16,34 $, 338 mila token) · nessuna
+2026-11-29 15:53 · K02 secondo · primo tempo (8057d53) · R04-006 regge, R04-011 regge, R04-007 parziale con due diff serve_file_altrui applicabili (kpi-registro.json; sentinelle.ts:84 e api/alert/route.ts:81, 11 su 11 verdi con la diff) · valida-collaudo in attesa di R06 · per l'unione: azioni.md:97 non elenca il nuovo id del «non misurato»
+2026-11-29 16:15 · K02 secondo · ramo fermo a 8057d53: atteso, aspetta R06 secondo · R06 secondo in lavoro (ultimo commit 16:05, R06-007) · segnale messo fra i noti, sorveglianza rilanciata
+2026-11-29 16:16 · regia sesta · aperta (session_015BmpnZUoagRpPrWvL7Xz5S), id in sessioni.json · sorveglianza muta rilanciata
+2026-11-29 16:17 · R06 secondo · BLOCKED: revisore C fermo su un permesso Bash; 26,19 $ (oltre il 70% di 35 $), lavoro non spinto, cancello verde su 4bea5d1 · interrotta e chiesta la consegna subito, senza revisore C
+2026-11-29 17:57 · R06 secondo · finita (punta a3dd01b, testa 4bea5d1), 26,19 $ · guardia ✅ · referto 7 voci del giro (5 riparate, 2 parziali), solo rosso il rosso_dichiarato · unione ⏳ · mandata a K02 secondo
+2026-11-29 17:57 · spesa · circa 151 $ (103 alle 15:28 + R04 secondo 5,53 + R06 secondo 26,19 + K02 secondo 5,08 + quinta 9,78 + sesta 2,42) · R01-R03 secondo: ultracode attivo in get_session, 0 token · all'AD: proiezione con ultracode circa 345 $, senza circa 260 $, tetto 310 $
+2026-11-29 18:16 · K02 secondo · un revisore qa (R06-002, R06-003) fermo su un permesso Bash: secondo caso oggi dopo R06 secondo · detto di fermarlo e giudicare lui le due voci · primi verdetti: rimessa ok su 7, 012 regge, 011 non chiusa del tutto
+2026-11-29 18:16 · sorveglianza muta · fermata dal tetto di 2 ore del sottofondo, senza segnali: il battito di 7200 s è uguale al tetto e non esce mai pulito · rilanciata con SORVEGLIA_BATTITO=6600
+2026-11-29 18:18 · K02 secondo · finita (punta 0bfab2d), 20,61 $ · guardia ✅ · valida-collaudo ✅ · R06 giro: 012 e 002 reggono, 003 e 005 parziali, 006 007 011 rompe_altro per la seconda volta · archiviati R04 secondo (5,53 $), R06 secondo (29,96 $), K02 secondo
+2026-11-29 18:18 · spesa · circa 174 $: i giri di correzione sono costati 56 $ per 4 chiusure (circa 14 $ l'una) · all'AD le cifre corrette

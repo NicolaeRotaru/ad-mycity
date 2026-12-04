@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// 📊 UTILIZZO-SENIOR — il roster dei 120 agenti come NUMERO, non come elenco (Mossa 7).
+// 📊 UTILIZZO-SENIOR — il roster dei 128 agenti come NUMERO, non come elenco (Mossa 7).
 //
-// IL PROBLEMA (sonda «orchestrazione», 2026-07-24): 120 agenti ma ~26% davvero usati (vivi 31,
+// IL PROBLEMA (sonda «orchestrazione», 2026-07-24): centoventi agenti ma ~26% davvero usati (vivi 31,
 // fermi 89, mai-un-esito 73); i 78 «nuovi senior» quasi tutti dormienti. Nicola non vede mai questo
 // numero: il Pannello mostra «clienti dormienti», non «agenti dormienti». Questo script rende
 // l'utilizzo un dato misurato — così l'overhead diventa una decisione (congelare/ritirare i dormienti),

@@ -706,10 +706,12 @@ test("AR-1015 — il motivo di un riesame mancato dice quale freno: budget, tett
   for (const s of b.esito.riesame_non_concluso) assert.match(s.perche, /budget/, s.lente);
   assert.doesNotMatch(b.esito.motivo, /non ha risposto|tetto/, "un budget finito non e' un revisore muto ne' un tetto");
   assert.match(b.esito.motivo, /budget del motore finito/);
-  // Tetto: un pacchetto con due file in due lenti, tetto 3, riserva del riesame 1: il secondo revisore non c'entra.
-  const due = { ondata: 7, pacchetti: [{ chiave: "components/cart/Pay.tsx", file: ["components/cart/Pay.tsx", "components/cart/Riga.tsx"], rischio: "nessuno", lente: "frontend-ux", difetti: [{ chiave: "frontend-ux|pulsante sparito", titolo: "Pulsante sparito", gravita: "grave" }] }],
+  // Tetto: il piano dichiara un file solo (una lente, riserva 1), ma la squadra tocca anche un file di un'altra
+  // lente fuori dal piano: il riesame ne vuole due, e il secondo non ha posto. (Con le lenti del piano la riserva
+  // le copre tutte: un riesame saltato dal tetto resta possibile solo per le lenti che il piano non vedeva.)
+  const due = { ondata: 7, pacchetti: [{ chiave: "components/cart/Pay.tsx", file: ["components/cart/Pay.tsx"], rischio: "nessuno", lente: "frontend-ux", difetti: [{ chiave: "frontend-ux|pulsante sparito", titolo: "Pulsante sparito", gravita: "grave" }] }],
     lenti_per_file: { "components/cart/Pay.tsx": "frontend-ux", "components/cart/Riga.tsx": "design-system" } };
-  const t = await lancia(undefined, { ...ARGS, schede: due, max_agenti: 3 });
+  const t = await lancia((l) => (l === "squadra:components-cart-pay-tsx" ? { ramo: "r", worktree: "w", commit: "c9", chiusi: ["frontend-ux|pulsante sparito"], file_toccati: ["components/cart/Pay.tsx", "components/cart/Riga.tsx"] } : undefined), { ...ARGS, schede: due, max_agenti: 4 });
   assert.equal(t.esito.riesame_non_concluso.length, 1, JSON.stringify(t.esito.riesame_non_concluso));
   assert.match(t.esito.riesame_non_concluso[0].perche, /tetto degli agenti/);
   assert.match(t.esito.motivo, /tetto degli agenti raggiunto/);

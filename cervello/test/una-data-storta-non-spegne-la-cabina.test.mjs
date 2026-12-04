@@ -113,10 +113,12 @@ await prova("anche le altre due schermate reggono una data storta", async () => 
   };
   fintoDatabase(storte);
   const r = await getRetention();
-  assert.notEqual(r.error, "Invalid time value", "la schermata del ritorno dei clienti non deve cadere per una riga storta");
+  assert.equal(r.connected, true, `la schermata del ritorno dei clienti deve rispondere, non cadere per una riga storta (${r.error})`);
+  assert.equal(r.coorti.reduce((n, c) => n + c.clienti, 0), 1, "e deve contare la riga buona: un solo cliente ha una data leggibile");
   fintoDatabase(storte);
   const po = await getPatternOrari();
-  assert.notEqual(po.error, "Invalid time value", "la schermata delle fasce orarie nemmeno");
+  assert.equal(po.connected, true, `la schermata delle fasce orarie deve rispondere (${po.error})`);
+  assert.equal(po.per_ora.reduce((a, b) => a + b, 0), 1, "e deve contare la riga buona: una sola ora ha un ordine");
 });
 
 await prova("le righe buone si contano lo stesso", async () => {

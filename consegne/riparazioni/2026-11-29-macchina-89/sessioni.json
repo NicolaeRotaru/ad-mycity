@@ -1,0 +1,295 @@
+{
+  "regista": "session_015BmpnZUoagRpPrWvL7Xz5S",
+  "regista_quinta": "session_015BmpnYsjSbbP5L66ykh6mh",
+  "regista_quarta": "session_015BmpnYNHsyF4xxPNZXbCjd",
+  "regista_terza": "session_015BmpnVy2qqpgEwrJcbggU9",
+  "regista_seconda": "session_015BmpnZ2Mr5a2nTTZ8znMDV",
+  "regista_prima": "session_015BmpnXbfHGRgmfetKM2erg",
+  "pr": 1149,
+  "sha_regista": "a536f27648b44711fa7917f874720ba856a854e9",
+  "sessioni": {
+    "R01": {
+      "id": "session_015BmpnZXATajfN6TB6MsPDh",
+      "titolo": "R01 secondo",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m01",
+      "onda": 1,
+      "ultracode": "in attesa: lo accende Nicola dall app",
+      "aperta": "2026-11-29 13:46",
+      "via": null
+    },
+    "R02": {
+      "id": "session_015BmpnXnY8Ba2oTu4aWhVQ6",
+      "titolo": "R02 secondo",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m02",
+      "onda": 1,
+      "ultracode": "in attesa: lo accende Nicola dall app",
+      "aperta": "2026-11-29 13:46",
+      "via": null
+    },
+    "R03": {
+      "id": "session_015BmpnV8mhgA9YRYqxyZHjS",
+      "titolo": "R03 secondo",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m03",
+      "onda": 1,
+      "ultracode": "in attesa: lo accende Nicola dall app",
+      "aperta": "2026-11-29 13:46",
+      "via": null
+    },
+    "R04": {
+      "id": "session_015BmpnYF2pT72mT8Wm9GxQy",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m04",
+      "onda": 1,
+      "ultracode": false,
+      "aperta": "2026-11-29 13:27",
+      "finita": {
+        "quando": "2026-11-29 14:40",
+        "punta": "7f49ef986914e18d3fafe028fde8076629b35870",
+        "testa": "3def718207544bc922f28b8b3b6207b33237457e",
+        "verifica": "rosso: kpi-registro (R04-007), .riparazione/ in allocazione-check, riga ESITO, radiografia; fuori territorio, li fa la regia all unione",
+        "costo_usd_ultimo_letto": 12.97
+      },
+      "primo": {
+        "id": "session_015BmpnXQL8i8EkQdxJ5kZ3E",
+        "archiviata": "2026-11-29 15:21",
+        "perche": "342 mila token: il giro di correzione lo fa R04 secondo",
+        "costo_usd": 18.52,
+        "nota": "all archivio get_session diceva unpushed_work: il lavoro consegnato e collaudato è alla punta 7f49ef9"
+      },
+      "titolo": "R04 secondo",
+      "giro_correzione": {
+        "aperta": "2026-11-29 15:20",
+        "partenza": "7f49ef986914e18d3fafe028fde8076629b35870",
+        "voci": [
+          "R04-006",
+          "R04-007",
+          "R04-011"
+        ],
+        "tetto_usd": 10,
+        "ultracode": false,
+        "finita": {
+          "quando": "2026-11-29 15:40",
+          "punta": "0ea566ee4603b45ae0de994cc6bf3c5089e39662",
+          "testa": "3d1cc21f0386abee5792ea2223f1637095524426",
+          "esito": "006 riparata, 011 riparata, 007 parziale (due serve_file_altrui: kpi-registro.json e una diff nuova su sentinelle.ts:84 e api/alert/route.ts:81 per il «non misurato»)",
+          "verifica": "rosso_dichiarato (radiografia, riga ESITO, kpi-registro, .riparazione/)",
+          "guardia_ramo": "verde, dalla regia quinta alle 15:41",
+          "valida_referto": "un solo rosso, la verifica rosso_dichiarato: atteso per la regola della campagna",
+          "subagenti": 1
+        },
+        "archiviata": "2026-11-29 18:18",
+        "costo_usd": 5.53
+      }
+    },
+    "R05": {
+      "id": "session_015BmpnXRf1w1rgTVVFJvKho",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m05",
+      "onda": 1,
+      "ultracode": false,
+      "aperta": "2026-11-29 13:27",
+      "finita": {
+        "quando": "2026-11-29 14:23",
+        "punta": "138c95adee6da17bfa741e332c09b5bc215dacc2",
+        "testa": "da83a0653b475fa0a36723340b53ef7784645725",
+        "verifica": "rosso_dichiarato: i tre controlli della regia (radiografia, verdetti senza lettore, caso 40); decisione della regia quarta: resta così fino al cancello sull albero unito",
+        "costo_usd": 12.61
+      }
+    },
+    "R06": {
+      "id": "session_015BmpnXugjg8pfAdcQ4R56q",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-m06",
+      "onda": 1,
+      "ultracode": false,
+      "aperta": "2026-11-29 13:27",
+      "finita": {
+        "quando": "2026-11-29 15:04",
+        "punta": "2a148df90005a047f40f0ca332c2a72a5f40cb43",
+        "testa": "9d415070d83ed7145bb81256c37d1dee0a659414",
+        "verifica": "rosso_dichiarato: radiografia, verdetti senza lettore, .riparazione/ in allocazione-check",
+        "costo_usd": 21.84,
+        "nota": "oltre il 70% senza avviso: la regia non legge più cost_usd delle figlie"
+      },
+      "primo": {
+        "id": "session_015BmpnWqxU8CwRwgVYjZyHA",
+        "archiviata": "2026-11-29 15:27",
+        "costo_usd": 22.55,
+        "perche": "386 mila token: il giro di correzione lo fa R06 secondo"
+      },
+      "titolo": "R06 secondo",
+      "giro_correzione": {
+        "aperta": "2026-11-29 15:27",
+        "partenza": "2a148df90005a047f40f0ca332c2a72a5f40cb43",
+        "voci": [
+          "R06-012",
+          "R06-006",
+          "R06-011",
+          "R06-002",
+          "R06-003",
+          "R06-005",
+          "R06-007"
+        ],
+        "perche": "tre rompe_altro (012 non compila) e quattro parziali nella parte che sta nei suoi file",
+        "ultracode": false,
+        "finita": {
+          "quando": "2026-11-29 17:56",
+          "punta": "a3dd01b89aa0e8f001d17b13daa875f615b44f1a",
+          "testa": "4bea5d115ff46db1b7df412838afd601f64668f3",
+          "esito": "012, 006, 011, 002, 003 riparate (006, 011, 003 corrette dopo il revisore interno, secondo giro non riguardato); 005 parziale (esegui-azione.mjs, uscite-reali.json, porte-pubbliche.mjs); 007 parziale (.gitignore); 008 non toccata",
+          "verifica": "rosso_dichiarato (radiografia, riga ESITO, .riparazione/ in allocazione-check)",
+          "guardia_ramo": "verde, dalla regia sesta alle 17:57",
+          "valida_referto": "un solo rosso, la verifica rosso_dichiarato: atteso",
+          "subagenti": 3,
+          "costo_usd": 29.96,
+          "nota": "interrotta dalla regia sesta alle 16:17: revisore C fermo su un permesso Bash e oltre il 70% del tetto"
+        },
+        "archiviata": "2026-11-29 18:18"
+      }
+    }
+  },
+  "collaudatori": {
+    "K01": {
+      "id": "session_015BmpnYJCp4mrMt8wRyE8R5",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-k01",
+      "partenza": "a536f27648b44711fa7917f874720ba856a854e9",
+      "riparatori": [
+        "R05"
+      ],
+      "aperta": "2026-11-29 14:25",
+      "ultracode": false,
+      "finita": {
+        "quando": "2026-11-29 15:05",
+        "punta": "e47fec7",
+        "esito": "R05: 7 reggono, 2 parziali (004, 008), 0 non reggono, 0 rompe_altro; valida-collaudo verde",
+        "per_l_unione": [
+          "R05-004: la diff di stampo-check non va applicata così, manca la stampa delle scadute: giro di correzione",
+          "R05-002 e R05-009: le diff reggono",
+          "R05-008: nella sostanza chiusa, resta parziale perché la rimessa esce 2"
+        ],
+        "archiviata": "2026-11-29 15:09"
+      }
+    },
+    "K02": {
+      "id": "session_015BmpnVxCjajHRJmq4nqMdE",
+      "ramo": "claude/great-dijkstra-2yfhmx-riparazione-k02",
+      "partenza": "a536f27648b44711fa7917f874720ba856a854e9",
+      "riparatori": [
+        "R04",
+        "R06"
+      ],
+      "aperta": "2026-11-29 15:03",
+      "ultracode": false,
+      "verdetti_R04": {
+        "quando": "2026-11-29 15:15",
+        "commit": "c83c086",
+        "esito": "8 reggono, 3 rompe_altro (006, 007, 011), 0 non reggono",
+        "cure": {
+          "R04-006": "ricordare il ripiego solo quando la sonda è partita ed è stata rifiutata per la colonna che manca (marketplace-db.ts:172)",
+          "R04-007": "carrelli undefined letto come 0 da sentinelle.ts:84 e api/alert/route.ts:70/81: il numero dal Content-Range nel suo file, o i lettori (file altrui)",
+          "R04-011": "ordiniTot = paid.length (riga 367) conta ancora le righe storte: una riga nel suo file"
+        },
+        "nuovi": [
+          "getHealthNegozi marketplace-db.ts:473-474, Math.max con NaN: verde a un negozio fermo da 70 giorni (classe AR-909, non nato da R04)",
+          "guardiano dei KPI rosso fisso al primo contenuto, e giro.sh:667 dice «KPI senza definizione»"
+        ]
+      },
+      "finita": {
+        "quando": "2026-11-29 15:25",
+        "punta": "0a5498841bdeae8fc7ad20ed69857071039e893b",
+        "esito": "R04: 8 reggono, 3 rompe_altro (006, 007, 011). R06: 4 reggono (001, 004, 009, 010), 4 parziali (002, 003, 005, 007), 3 rompe_altro (006, 011, 012), 008 serve_file_altrui con la diff che si applica pulita su 9d41507",
+        "valida_collaudo": "verde, rilanciato dalla regia quinta alle 15:28; guardia-ramo verde (solo collaudi/K02.json)",
+        "costo_usd": 16.34,
+        "token": 298590,
+        "nuovi": [
+          "RadiografiaDiSe.tsx:588 senza riserva su null (estetico)",
+          "scrivi-json.mjs:137 in sola lettura torna null senza stampare, ma il messaggio dice «vedi qui sopra»"
+        ],
+        "per_il_ricollaudo": "K02 è a 298 mila token: il ricollaudo di R04 secondo e R06 secondo lo fa «K02 secondo»"
+      },
+      "primo": {
+        "id": "session_015BmpnZ4Y5XNMtrMzzeGAL8",
+        "archiviata": "2026-11-29 15:42",
+        "costo_usd": 16.34,
+        "token": 338513
+      },
+      "titolo": "K02 secondo",
+      "ricollaudo": {
+        "aperta": "2026-11-29 15:41",
+        "partenza": "0a5498841bdeae8fc7ad20ed69857071039e893b",
+        "voci": "i giri di correzione: R04-006, 007, 011; poi le sette di R06 secondo",
+        "ultracode": false,
+        "R06_mandato": "2026-11-29 17:58",
+        "finita": {
+          "quando": "2026-11-29 18:16",
+          "punta": "0bfab2d92240891a0ebba5a2de914511b39b4d23",
+          "valida_collaudo": "verde, rilanciato dalla regia sesta alle 18:18; guardia-ramo verde",
+          "R04": "10 reggono, 1 parziale (007); campione accettato",
+          "R06": "giro: 012 e 002 reggono; 003 parziale (giro senza numero conta nella quota e non nella copertura, ritmo.sh:326); 005 parziale (le diff altrui fermano anche gli avvisi Telegram con orario o numero di PR: serve il metro di Nicola); 006, 007, 011 rompe_altro per la seconda volta. Totale R06: 6 reggono, 2 parziali, 3 rompe_altro; il campione non passa (5 minori su 8)",
+          "cure": {
+            "R06-006": "saltare la voce solo se applicaGuardie nega ancora (autopilot.mjs:213 e 568, porte fail-closed a :39)",
+            "R06-007": "nello storico della voce pubblicata usare statoPrima invece di in_invio (autopilot.mjs:597); la diff del .gitignore regge",
+            "R06-011": "tre buchi: ultima risposta letta più riga muta non toccato; testiTornati non dimentica gli id; lo sbiadito resta raggiungibile da una riga riletta"
+          },
+          "subagenti": 4,
+          "costo_usd": 20.61,
+          "archiviata": "2026-11-29 18:18",
+          "nota": "il cancello del commit ha visto due «difese rimosse» finte (vecchi comandi dentro il JSON): non forzato, verdetto del primo giro archiviato in primo_giro_K02"
+        }
+      }
+    }
+  },
+  "scelta_nicola_r01_r03": {
+    "scelta": "A, con ultracode (corregge B delle 13:35)",
+    "quando": "2026-11-29 13:37",
+    "fonte": "AD, session_015BmpnWFwbHRBXuK9B7HRYz, e regia seconda",
+    "tetto_campagna_usd": 310,
+    "precedente": {
+      "scelta": "B, senza ultracode",
+      "quando": "2026-11-29 13:35",
+      "fonte": "AD, session_015BmpnWFwbHRBXuK9B7HRYz"
+    }
+  },
+  "archiviate": {
+    "R01": {
+      "id": "session_015BmpnWhk7qVabw6hWJjUVB",
+      "aperta": "2026-11-29 13:39",
+      "archiviata": "2026-11-29 13:44",
+      "spesa_usd": 1.69,
+      "perche": "aperta senza ultracode prima che arrivasse la correzione «R A»; niente spinto"
+    },
+    "R02": {
+      "id": "session_015BmpnWFBSYcc44j2bv1cRz",
+      "aperta": "2026-11-29 13:39",
+      "archiviata": "2026-11-29 13:44",
+      "spesa_usd": 1.49,
+      "perche": "aperta senza ultracode prima che arrivasse la correzione «R A»; niente spinto"
+    },
+    "R03": {
+      "id": "session_015BmpnV6hSAXBSQTugo5S8h",
+      "aperta": "2026-11-29 13:39",
+      "archiviata": "2026-11-29 13:44",
+      "spesa_usd": 1.75,
+      "perche": "aperta senza ultracode prima che arrivasse la correzione «R A»; niente spinto"
+    }
+  },
+  "passaggio_regia_token": 350000,
+  "passaggio_regia_fonte": "Nicola «S B», 2026-11-29 verso le 13:50, riportato dall AD",
+  "passaggio_terza": {
+    "quando": "2026-11-29 14:14",
+    "token": 336196,
+    "costo_usd": 8.49
+  },
+  "costo_non_leggibile": {
+    "dal": "2026-11-29 15:03",
+    "cosa": "usage.cost_usd compare in get_session solo a turno chiuso (R04 alle 15:09: 18,52 $). Le sessioni a turno aperto non si leggono; l AD le legge e le dà a richiesta"
+  },
+  "passaggio_quarta": {
+    "quando": "2026-11-29 15:20",
+    "token": 324000,
+    "a": "session_015BmpnYsjSbbP5L66ykh6mh"
+  },
+  "passaggio_quinta": {
+    "quando": "2026-11-29 16:20",
+    "token": 318479,
+    "costo_usd": 8.03,
+    "a": "session_015BmpnZUoagRpPrWvL7Xz5S"
+  }
+}
