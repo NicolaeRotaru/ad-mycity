@@ -3648,7 +3648,8 @@
   "da_confermare": [
    "Provare sul sito che la sera prima si prenota una fascia del giorno dopo (il collaudo non l'ha verificato)",
    "Nessuna via vera di Piacenza nelle immagini: sono atmosfere generiche",
-   "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)"
+   "Voce narrante fatta con l'AI: l'etichetta AI resta accesa (copre foto e voce)",
+   "Voce della scena 7 da rifare con «Consegna da tre euro» (registro consegna.promessa): serve una scheda vast.ai per pochi centesimi, oltre il tetto di 7,5 $; poi rimontare il reel. Oggi voce e sottotitoli dicono «tre euro», il prezzo di base."
   ],
   "stato": "da_approvare",
   "voce_tono": "she tells a funny little everyday scene about two people: amused and ironic, light teasing on 'Lui', complicity on 'Lei', a real smile on 'Il bello?'"
@@ -4235,7 +4236,7 @@
    {
     "durata": 3,
     "testo": "Oppure te lo portano.",
-    "sotto": "consegna 3 € per tutto il carrello",
+    "sotto": "consegna da 3 € per tutto il carrello",
     "foto": null,
     "stile": "frase"
    },
@@ -5179,8 +5180,8 @@
    "umore": "ironico",
    "bpm": 96
   },
-  "didascalia": "Santo Stefano: il frigo è pieno di avanzi, ma manca il pane.\n\nOrdini dal negozio sotto casa, scegli la fascia, ritiri tu gratis oppure te lo portano a 3 €.\n\nIl link è in bio.",
-  "testo_tiktok": "Santo Stefano a Piacenza: frigo pieno di avanzi ma manca il pane. Ordina dal negozio sotto casa. Ritiro gratis, consegna 3 €.",
+  "didascalia": "Santo Stefano: il frigo è pieno di avanzi, ma manca il pane.\n\nOrdini dal negozio sotto casa, scegli la fascia, ritiri tu gratis oppure te lo portano da 3 €.\n\nIl link è in bio.",
+  "testo_tiktok": "Santo Stefano a Piacenza: frigo pieno di avanzi ma manca il pane. Ordina dal negozio sotto casa. Ritiro gratis, consegna da 3 €.",
   "hashtag": [
    "#piacenza",
    "#piacentini",
