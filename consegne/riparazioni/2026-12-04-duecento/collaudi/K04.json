@@ -1,0 +1,51 @@
+{
+  "collaudatore": "K04",
+  "riparatori": [
+    "R01"
+  ],
+  "aggiornato": "2026-12-04 23:55",
+  "finita": false,
+  "voci": [
+    {
+      "id": "R01-001",
+      "chiave": "deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R01-001 checkout --detach 18fcf881ba040d2237bde056b2aaa0d67de0bcf9 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R01-001 --base 18fcf881ba040d2237bde056b2aaa0d67de0bcf9^ --file .github/workflows/ci.yml --prove tests/unit/riparazione-r01-migrazioni-nuove-sulla-richiesta.test.ts --json"
+      },
+      "nota": "in corso"
+    },
+    {
+      "id": "R01-006",
+      "chiave": "deploy-sre|il negozio di prova è ancora pubblico: su google, nella mappa del sito e nel conteggio dei negozi",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R01-006 checkout --detach e3e6f15a117a068a076dd4e22fba1747ab620742 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R01-006 --base e3e6f15a117a068a076dd4e22fba1747ab620742^ --file app/sitemap.ts,app/about/page.tsx --prove tests/unit/riparazione-r01-negozio-di-prova.test.ts --json"
+      },
+      "nota": "in corso"
+    },
+    {
+      "id": "R01-007",
+      "chiave": "deploy-sre|nessuna pagina admin mostra la configurazione mancante (chiave di servizio, dati del titolare)",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "nota": "in corso"
+    },
+    {
+      "id": "R01-008",
+      "chiave": "deploy-sre|il pulsante delle migrazioni si ferma a metà se nel database c'è anche un solo ordine chiuso con la posizione del fattorino rimasta e senza fattorino",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "nessuno: la voce non ha commit (il riparatore non ha cambiato codice, propone l'SQL per la 191 nel referto), quindi non c'è una correzione da togliere"
+      },
+      "nota": "in corso"
+    }
+  ],
+  "campione": {}
+}
