@@ -41,7 +41,7 @@ Le regole nuove di questa cartella non hanno ancora guidato sessioni vere.
 
 **La soglia del pilota (scritta prima del via).** B2 parte da sola se: B1 è costata al massimo il doppio di 265 $; **e**
 il conto proiettato (costo di B1 diviso 265, per i 460 $ di B2 e B3, più B1) resta sotto 890 $; **e** B1 ha portato
-almeno un grave o bloccante verificato, oppure almeno 20 semplificazioni con la prova che regge. Se una delle tre
+almeno un difetto grave verificato, o di gravità più alta, oppure almeno 20 semplificazioni con la prova che regge. Se una delle tre
 manca, ci si ferma e lo si dice all'AD con i numeri.
 
 ## Come si apre una figlia di B (la regista B)

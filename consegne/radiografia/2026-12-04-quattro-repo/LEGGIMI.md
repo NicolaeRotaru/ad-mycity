@@ -67,8 +67,8 @@ spingere, finire) di `cervello/radiografia/LEGGIMI-cercatore.md`. Le differenze 
 
 Lo stesso del §5 del LEGGIMI-cercatore, con queste differenze:
 
-- ogni difetto ha in più `repo` (`mycity`, `N8N`, `SDG`, `ad-mycity`); `severita` è `bloccante`, `grave`, `medio`
-  (solo sulla macchina) o `minore`. Per «già noto»: sul sito il registro-compatto qui sopra, sulla macchina
+- ogni difetto ha in più `repo` (`mycity`, `N8N`, `SDG`, `ad-mycity`); `severita` è una delle
+  gravità del §5 del LEGGIMI-cercatore (le stesse che accetta `valida.mjs`), più `medio` solo sulla macchina. Per «già noto»: sul sito il registro-compatto qui sopra, sulla macchina
   `<Q>/fatti/cantiere-compatto.tsv`; in N8N e SDG non c'è un registro, quindi ogni difetto è nuovo;
 - **le semplificazioni** (sessioni Q, M03, M04, N01, G01): quello che non è un guasto ma rende il codice più pesante,
   più difficile da leggere, più lento o meno sicuro di come lo scriverebbe un senior. Vanno in `semplificazioni`, con lo
