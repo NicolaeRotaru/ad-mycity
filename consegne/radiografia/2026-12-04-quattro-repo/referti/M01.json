@@ -527,8 +527,8 @@
   "regressioni": [
     {
       "chiave": "AR-281",
-      "prova": "node --import <scratchpad>/no-net.mjs cervello/sentinella-fonti.mjs (ogni richiesta di rete fallisce)",
-      "esito_prova": "exit 0 «fonti: 4/18 vive» e fonti-salute.json riscritto: le 4 fonti saltate contano come «hanno risposto» (cervello/sentinella-fonti.mjs:134 e :140), quindi la guardia «nessuna fonte risponde → non scrivere» non scatta; dopo tre giri senza rete 14 fonti risulterebbero morte. Verificatore da lanciare."
+      "prova": "node --import <scratchpad>/senza-rete.mjs cervello/sentinella-fonti.mjs (fetch rifiutato, net, tls e dns bloccati: 14 tentativi a corsa, nessuno uscito)",
+      "esito_prova": "Confermata da V3 (qa nuovo). Exit 0 «✅ fonti: 4/18 vive», nessuna riga «NON aggiorno», cervello/fonti-salute.json riscritto con 14 fonti a falliti_consecutivi=1; alla terza corsa exit 1 con un allarme falso su 9 fonti di peso 4 o più. Controprova: togliendo «|| r.skip_check» alle righe 134 e 140 la guardia scatta («NON aggiorno … nessuna delle 18 fonti ha risposto») e il file resta com’era. Le prove di chiusura sono verdi col difetto presente (stato-sensori.mjs --check cerca una parola; la verifica della scheda guarda sensore-cassa.mjs); nessun test copre il caso. Il freno della copertura di AR-568 salva solo il caso con origini diverse."
     }
   ],
   "ricontrolli": [
@@ -1808,7 +1808,7 @@
   ],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 11,
+    "agenti": 13,
     "permesso_regista": "Regista B, 4/12 12:44: fino a 15 subagenti (i rilanci dei lotti fermi sul permesso, un verificatore per L03, uno o due per le chiusure di L02/L06/L07 raggruppate per argomento) e fino a 55 $ (presi dal risparmio di Q01); a 55 $ ci si ferma e le chiusure non verificate vanno al controllore finale con verificato false. Speso alle 12:40: 32,48 $.",
     "usd": null,
     "usd_perche": null,
