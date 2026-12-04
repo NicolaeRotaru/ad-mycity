@@ -43,8 +43,8 @@ Per farla servono due cose da te:
 - **«Quasi immobile» è un compromesso.** Una clip senza nessun cambiamento è ferma; una spinta lenta, una luce che scalda o del vapore non lo sono. Ma una clip DAVVERO ferma con molta grana o molta compressione (rumore da 12 in su, compressione da 45 in su) sembra a questo giudice un vapore leggerissimo e passa: sulle 5 clip ferme-con-tanta-grana che ho provato, 5 passano. Abbassare la soglia le prenderebbe, ma riprenderebbe anche il vapore e la luce. La soglia sta in `FERMO_CAMBIO` (`giudice/giudice.py`).
 - **Il giudice a 32 fotogrammi al secondo l'ho provato con un raddoppio finto** (la media fra due fotogrammi vicini), non col RIFE vero.
 - **Queste prove non girano da sole** a ogni modifica: si lanciano a mano (il comando è sotto).
-- **Lo spegnimento della scheda non è mai stato provato su vast.ai.** Il guardiano chiama `vastai stop instance $CONTAINER_ID --api-key $CONTAINER_API_KEY`, il comando che la documentazione di vast.ai dà per fermare un'istanza da dentro con la chiave dell'istanza. Qui l'ho provato solo con un `vastai` finto: so che parte al momento giusto e con gli argomenti giusti, non so che vast.ai lo accetti. L'«ultima difesa» (`kill -TERM 1`, dopo tre spegnimenti falliti) è una speranza, non una prova. Alla prima prova pagata: lancia con `--max-minuti` corto e guarda nel pannello di vast.ai che la scheda risulti spenta.
-- **Il programma che lancia la scheda** (il ponte della sessione di vast.ai) non è ancora collegato a questo: finché non lo è, chi accende la scheda deve lanciare `avvia.sh` con il prezzo vero. `COME-SI-LANCIA.txt` (scritto da `scriviLavoro`) non nomina ancora `PREZZO_ORA`: vale quello che c'è qui.
+- **Lo spegnimento della scheda non è mai stato provato su vast.ai.** Ci sono due difese sulla scheda, e tutte e due DISTRUGGONO (una scheda solo ferma paga ancora il disco). Il guardiano (`esegui.py --guardiano`) chiama `vastai destroy instance $CONTAINER_ID --api-key $CONTAINER_API_KEY` al tetto esatto. Il ponte (`ponte.py`, acceso dall'onstart, quindi dal primo secondo) dopo 20 minuti senza chiamate fa `DELETE https://console.vast.ai/api/v0/instances/$CONTAINER_ID/` con `Authorization: Bearer $CONTAINER_API_KEY`; solo se fallisce prova `kill -TERM 1`. Qui li ho provati solo con un vast.ai e un `vastai` finti: so che partono al momento giusto e con gli argomenti giusti, non so che vast.ai li accetti, né che `CONTAINER_API_KEY` abbia il permesso di distruggere. Alla prima prova pagata (non più di 0,20 $): noleggia, uccidi il programma con `kill -9`, e guarda nel pannello di vast.ai che la scheda sparisca da sola entro 25 minuti.
+- **Il programma che lancia la scheda** è `lancia.mjs` (sezione «Il lancio vero» sotto). Passa dal ponte n8n «AD · Ponte vast.ai», che non ho potuto provare qui: nelle prove c'è un ponte finto. Lo script `avvia.sh` e gli altri della scheda che finiscono sulla scheda sono quelli scritti da `prepara` nella cartella del lavoro: `lancia.mjs` si rifiuta di partire se sono più vecchi di quelli del generatore.
 - **Il preventivo conta il giudizio a 10 secondi per clip**, una stima: la prima prova pagata la misura (`esito.json`, `secondi.giudizio`).
 - **I byte esatti dei modelli** non li ho potuti chiedere ai server: il catalogo ha i pesi in GiB. Lo scarico controlla che il file sia lungo quanto dichiara il server, non quanto il catalogo.
 
@@ -101,7 +101,38 @@ python3 scheda/esegui.py --lavoro lavoro.json --comfy /workspace/ComfyUI --prezz
 
 Il prezzo vero all'ora è obbligatorio (finito, fra 0,05 e 10 $): senza, o con un prezzo sbagliato, uscita 2. In `prepara` lo stesso prezzo si passa con `--prezzo-ora`, così preventivo e minuti si contano al prezzo della scheda che si noleggia.
 
-**Lo spegnimento.** Il programma `esegui.py` NON spegne la scheda e quando finisce la scheda resta accesa e costa: chi la lancia riporta a casa `uscite/` ed `esito.json` e la spegne. Il tetto però non dipende da lui: `avvia.sh` lancia un processo a parte (`esegui.py --guardiano`, scrive `guardiano.json` e `guardiano.log`) che, quando i minuti pagati dal tetto sono finiti (più 60 secondi), chiama `vastai stop instance $CONTAINER_ID --api-key $CONTAINER_API_KEY` e riprova ogni 20 secondi; dopo tre tentativi falliti prova l'ultima difesa (`kill -TERM 1`, mai verificata). Se `CONTAINER_ID`, `CONTAINER_API_KEY` o il programma `vastai` mancano, `avvia.sh` non parte (uscita 3) e stampa il comando per spegnere a mano: dal tuo computer `vastai stop instance <ID dell'istanza>`, oppure il pulsante di stop nel pannello di vast.ai. Solo chi lo scrive esplicitamente (`SPEGNIMENTO_A_MANO=si`) parte senza guardiano, impegnandosi a spegnere lui. `esegui.py` non lavora se il guardiano non è vivo. `node genera.mjs prepara` stampa lo stesso avviso.
+**Lo spegnimento.** Il programma `esegui.py` NON spegne la scheda e quando finisce la scheda resta accesa e costa: chi la lancia (di norma `lancia.mjs`) riporta a casa `uscite/` ed `esito.json` e la DISTRUGGE. Il tetto però non dipende da lui: `avvia.sh` lancia un processo a parte (`esegui.py --guardiano`, scrive `guardiano.json` e `guardiano.log`) che, quando i minuti pagati dal tetto sono finiti (più `MARGINE_S` secondi, di serie 60, da `lancia.mjs` 0), chiama `vastai destroy instance $CONTAINER_ID --api-key $CONTAINER_API_KEY` e riprova ogni 20 secondi; dopo tre tentativi falliti prova l'ultima difesa (`kill -TERM 1`, mai verificata). I minuti li conta col traffico più alto fra quello del preventivo e `TRAFFICO_VERO` (il traffico della scheda scelta, in dollari, scritto da `lancia.mjs`). Se `CONTAINER_ID`, `CONTAINER_API_KEY` o il programma `vastai` mancano, `avvia.sh` non parte (uscita 3) e stampa il comando per distruggere a mano: dal tuo computer `vastai destroy instance <ID dell'istanza>`, oppure il pulsante di distruzione nel pannello di vast.ai. Solo chi lo scrive esplicitamente (`SPEGNIMENTO_A_MANO=si`) parte senza guardiano, impegnandosi a distruggere lui. `esegui.py` non lavora se il guardiano non è vivo. `node genera.mjs prepara` stampa lo stesso avviso.
+
+### Il lancio vero: `lancia.mjs` (🔴 spende soldi veri: serve la firma di Nicola e un tetto in dollari)
+
+`lancia.mjs` noleggia la scheda su vast.ai, ci carica il lavoro, lo segue, riporta a casa le clip e **distrugge** la scheda. Il lancio vero dura 2,5-3,5 ore: **va lanciato staccato dal terminale**, così chiudere la finestra, la chat o la connessione non lo uccide:
+
+```bash
+# 1. il lavoro fresco (copia nuova degli script della scheda; lavori/ non sta nel deposito):
+cd creativi/generatore
+node genera.mjs prepara piani/lancio-piacenza-accesa.json --tetto 3 --cartella lavori/lancio-accesa
+# 2. il preventivo, che non noleggia e non spende (leggere offerte e credito va bene):
+NODE_USE_ENV_PROXY=1 node lancia.mjs lavori/lancio-accesa --tetto 3 --credito-minimo 19 --max-prezzo 1
+# 3. il lancio vero, staccato (solo dopo la firma). setsid + nohup + uscita su file + stdin chiuso:
+NODE_USE_ENV_PROXY=1 setsid nohup node lancia.mjs lavori/lancio-accesa --tetto 3 --credito-minimo 19 --max-prezzo 1 --via > lancio-accesa.log 2>&1 < /dev/null &
+# 4. guardarlo da fuori (non tocca niente): a che punto è, quanto ha speso, che macchina c'è
+node lancia.mjs --stato
+tail -f lancio-accesa.log     # il registro è anche in lavori/lancio-accesa/lancia.log
+```
+
+`NODE_USE_ENV_PROXY=1` serve solo nei contenitori cloud. Alla fine guarda che il pannello di vast.ai mostri **zero macchine** e che l'uscita del programma sia 0 (4 vuol dire «una macchina è rimasta accesa»: l'id e il comando per distruggerla a mano stanno nel log e nel file `.lancia.blocco`).
+
+**Cosa lo tiene sicuro.**
+- **Terminale chiuso (SIGHUP), uscita chiusa (EPIPE), Ctrl-C, SIGTERM, eccezione imprevista:** distrugge la macchina prima di uscire (codici 129, 143, 130, 3). Il registro va anche su `lancia.log`.
+- **SIGKILL o contenitore morto:** subito dopo il noleggio `.lancia.blocco` contiene l'id della macchina e il comando per distruggerla; il lancio dopo la distrugge per prima (e, se il programma è morto mentre noleggiava, cerca la macchina con la nostra etichetta). Sulla scheda, `ponte.py` la distrugge da solo dopo 20 minuti senza chiamate.
+- **Il prezzo è col disco intero:** `dph_base + storage_cost × disco / 720`, non il `dph_total` di vast.ai (che conta 8 GB); in corsa vale il più alto fra questo e quello dell'istanza.
+- **La distruzione non si arrende:** riprova per circa 12 minuti con attese crescenti; se resta una macchina l'uscita è 4, anche dopo un Ctrl-C.
+- **Il guardiano sulla scheda** chiude al tetto esatto, dopo che `lancia.mjs` si è già fermato 0,2 $ prima (da 9,6 a oltre 15 minuti prima): mai oltre i dollari firmati. Una scheda che il guardiano ha distrutto non finisce fra le `schede-scartate.json`; una che non si accende sì.
+- **Ogni chiamata ha un tempo massimo,** lo scarico di emergenza dura al più 3 minuti, un 429 si riprova, e senza notizie nuove dalla scheda per 30 minuti si distrugge.
+- **Lo scarico non scrive fuori dalla cartella del lavoro:** nomi con `..`, percorsi assoluti, nomi strani e collegamenti (symlink) si rifiutano.
+
+Le prove (`test/lancia.test.mjs`) girano contro un vast.ai e un ponte finti e non spendono. `test/mutanti-lancia.mjs` rompe il programma apposta, un pezzo alla volta, e dice quali rotture le prove non vedono.
+
 
 `esegui.py` rifiuta un lavoro senza tetto, con un tetto oltre i 20 $, col preventivo sopra il tetto, o che al prezzo vero non ci sta nei minuti pagati (con un margine del 10%: uscita 2, e dice a che tetto ci starebbe). I minuti li ricava dal tetto e dal prezzo, tolti traffico e i 15 minuti di preparazione e chiusura, e si ferma quando finiscono: anche a metà di un grafo, di uno scarico, di un giudizio, di un ingrandimento. `--solo-controlli` stampa i conti in JSON ed esce.
 

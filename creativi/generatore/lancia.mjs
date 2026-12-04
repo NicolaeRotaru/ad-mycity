@@ -22,9 +22,9 @@
 //    con l'API che non ne resti nessuna e si stampa il credito prima e dopo.
 //
 // Per le prove (test/lancia.test.mjs): VAST_API, PONTE_URL, LANCIA_SONDA_MS, LANCIA_PAUSA_MS, LANCIA_TEMPO_X (moltiplica il tempo
-// trascorso nel conto dei soldi), LANCIA_TIMEOUT_MS, LANCIA_BLOCCO, LANCIA_SCARTATE. In produzione non si toccano.
-import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync, rmSync, renameSync, readdirSync } from 'node:fs';
-import { join, dirname, resolve, basename } from 'node:path';
+// trascorso nel conto dei soldi), LANCIA_TIMEOUT_MS, LANCIA_BLOCCO, LANCIA_SCARTATE, LANCIA_PROVA_ECCEZIONE (eccezione|promessa: lancia un errore imprevisto a lavoro avviato). In produzione non si toccano.
+import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync, rmSync, renameSync, readdirSync, lstatSync, openSync, writeSync, closeSync, constants as FS } from 'node:fs';
+import { join, dirname, resolve, basename, sep, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { randomBytes, createHash } from 'node:crypto';
@@ -57,6 +57,11 @@ const ora = () => new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome' }
 // Terzo collaudo, L1: il registro va anche su un file, e un'uscita chiusa (EPIPE) o un terminale chiuso (SIGHUP) NON fanno cadere
 // il programma: è lui che deve arrivare in fondo e distruggere la macchina.
 let FILE_LOG = null;
+// un pid scritto nel blocco è «vivo» solo se è ancora questo programma: dopo un SIGKILL il numero può toccare a un altro processo
+function pidVivo(pid) {
+  try { process.kill(pid, 0); } catch (e) { if (e.code !== 'EPERM') return false; }
+  try { return /lancia/.test(readFileSync(`/proc/${pid}/cmdline`, 'latin1')); } catch { return true; } // senza /proc non si può dire: si resta prudenti
+}
 const BLOCCO = ENV.LANCIA_BLOCCO || join(DIR, '.lancia.blocco'); // uno solo per tutto il generatore: un solo noleggio alla volta
 const testoDi = (m) => m.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ');
 const log = (...m) => {
@@ -79,8 +84,7 @@ if (ha('stato')) {
   const dl = (x) => `${Number(x).toFixed(2)} $`;
   if (!b || typeof b !== 'object') console.log('Nessun lancio in corso: non c\'è il file di blocco (' + BLOCCO + ').');
   else {
-    let viva = false;
-    try { process.kill(b.pid, 0); viva = true; } catch (e) { viva = e.code === 'EPERM'; }
+    const viva = pidVivo(b.pid);
     console.log(`Lancio ${viva ? 'IN CORSO' : 'MORTO (il programma non c\'è più)'} · pid ${b.pid} · partito ${b.inizio} · lavoro ${b.cartella}`);
     console.log(`Macchina: ${b.id ?? 'non ancora noleggiata'}${b.gpu ? ` (${b.gpu})` : ''} · fase: ${b.fase || '(prima del noleggio)'} · tetto ${b.tetto} $, credito di partenza ${dl(b.credito_prima)}`);
     if (b.t0 && b.prezzo) {
@@ -182,6 +186,13 @@ const PACCO = ['lavoro.json', 'scheda', 'giudice', 'ingressi'];
 function preparaPacco() {
   const dentro = PACCO.filter((n) => existsSync(join(cartella, n)));
   for (const n of ['scheda', 'giudice']) if (!dentro.includes(n)) fermo(`nella cartella del lavoro manca ${n}/ (la scrive «genera.mjs prepara»)`);
+  // la copia degli script che va sulla scheda è quella scritta da «prepara»: se è più vecchia di quella del deposito (per esempio ha ancora
+  // il guardiano che FERMA invece di distruggere) la scheda lavorerebbe con le regole vecchie. Terzo collaudo: lavori/ non sta nel deposito.
+  for (const f of ['scheda/avvia.sh', 'scheda/esegui.py', 'giudice/giudice.py']) {
+    const qui = join(DIR, f), li = join(cartella, f);
+    const sha = (x) => { try { return createHash('sha256').update(readFileSync(x)).digest('hex'); } catch { return null; } };
+    if (sha(qui) !== sha(li)) fermo(`${f} nella cartella del lavoro non è uguale a quello del generatore (copia vecchia): rifai «node genera.mjs prepara <piano> --tetto ${TETTO} --cartella ${cartella}» e rilancia.`);
+  }
   const tgz = execFileSync('tar', ['-czf', '-', '-C', cartella, '--exclude=__pycache__', '--exclude=*.pyc', '--exclude=esito.json', '--exclude=uscite', ...dentro], { maxBuffer: 1 << 30 });
   const elenco = execFileSync('tar', ['-tzvf', '-'], { input: tgz, encoding: 'utf8' }).trim().split('\n');
   // nessun segreto sulla scheda: si cerca nei file di testo del pacco e dei file che si caricano a parte
@@ -192,11 +203,13 @@ function preparaPacco() {
   return { tgz, elenco };
 }
 const lettura = (p) => readFileSync(join(DIR, 'scheda', p));
+// Il guardiano sulla scheda scatta al tetto ESATTO (margine 0), mai oltre i dollari firmati; lancia.mjs si ferma 0,2 $ prima (da 9,6 minuti
+// a prezzo 1,25 $/h a più di 15 a 0,77 $/h) e ha il tempo di scaricare e distruggere. Se muore, il guardiano chiude a 3 $, non a 3,13 (L5).
 function avviaSh(prezzo, trafficoVero) {
   // il prezzo è quello VERO dell'istanza noleggiata, mai una stima; controllato qui prima di scriverlo
   const errore = controllaPrezzoOra(prezzo);
   if (errore) throw new Error(errore);
-  return Buffer.from(`#!/bin/bash\nexport PREZZO_ORA=${prezzo}\nexport TRAFFICO_VERO=${Number(trafficoVero).toFixed(4)}\nexport MARGINE_S=600\nexport LAVORO_ID=${String(L.id).replace(/[^\w.-]/g, '_')}\n${lettura('lancio.sh').toString('utf8')}`);
+  return Buffer.from(`#!/bin/bash\nexport PREZZO_ORA=${prezzo}\nexport TRAFFICO_VERO=${Number(trafficoVero).toFixed(4)}\nexport MARGINE_S=0\nexport LAVORO_ID=${String(L.id).replace(/[^\w.-]/g, '_')}\n${lettura('lancio.sh').toString('utf8')}`);
 }
 const onstartDi = (S) => {
   const pontePy = gzipSync(lettura('ponte.py')).toString('base64');
@@ -211,8 +224,7 @@ async function pulisciOrfane() {
   let vecchio = null;
   try { const t = readFileSync(BLOCCO, 'utf8'); try { vecchio = JSON.parse(t); } catch { vecchio = null; } if (typeof vecchio !== 'object' || vecchio === null) vecchio = { pid: Number(t) }; } catch { /* nessun blocco */ }
   if (vecchio) {
-    let viva = false;
-    if (vecchio.pid && vecchio.pid !== process.pid) { try { process.kill(vecchio.pid, 0); viva = true; } catch (e) { viva = e.code === 'EPERM'; } }
+    const viva = !!vecchio.pid && vecchio.pid !== process.pid && pidVivo(vecchio.pid);
     if (viva) fermo(`c'è già un lancio in corso (pid ${vecchio.pid}, blocco ${BLOCCO}): un solo lancio alla volta. Guarda: node lancia.mjs --stato`, 1);
     log(`Trovato il blocco di un lancio morto (pid ${vecchio.pid}, macchina ${vecchio.id ?? 'nessuna'}): ${vecchio.id ? 'distruggo la sua macchina prima di tutto' : 'lo archivio'}.`);
     if (vecchio.id && !(await distruggiId(vecchio.id))) fermo(`non riesco a distruggere la macchina ${vecchio.id} del lancio morto: toglila a mano (vastai destroy instance ${vecchio.id}) e riprova.`, 4);
@@ -306,8 +318,9 @@ function distruggi(motivo) {
   return distruzione;
 }
 // controllo finale: nessuna istanza deve restare; se restasse una con la nostra etichetta si distrugge. L'uscita dice la verità: 4 se resta una macchina.
-async function chiusura() {
-  if (chiusa) return;
+let chiusuraP = null;
+const chiusura = () => (chiusuraP ??= chiusuraVera()); // chi arriva mentre è in corso (SIGHUP durante la chiusura) aspetta la stessa, non esce a metà
+async function chiusuraVera() {
   chiusa = true;
   await dorme(10000);
   let rimaste = [];
@@ -363,17 +376,40 @@ async function ponteUna(percorso, dati, binario, scadenzaMs) {
 
 // ---------- 5. scaricare quello che è pronto ----------
 const presi = new Map(); // percorso sulla scheda → byte presi
+// L10: la scheda è il computer di un terzo. Il nome di un file che manda NON decide dove si scrive: niente «..», niente percorsi
+// assoluti, niente nomi strani, e lungo la strada niente collegamenti (symlink) che portino fuori dalla cartella del lavoro.
 function destinazione(p) { // p è relativo a /work/out
-  if (p === 'lavoro/esito.json') return join(cartella, 'esito.json');
-  if (p.startsWith('lavoro/uscite/')) return join(cartella, p.slice('lavoro/'.length));
-  return join(cartella, 'log-scheda', basename(p));
+  const pulito = typeof p === 'string' && p.length > 0 && p.length < 400 && !/[\0\\]/.test(p) && !isAbsolute(p) && p.split('/').every((x) => x && x !== '.' && x !== '..');
+  if (!pulito) throw new Error(`nome di file rifiutato (esce dalla cartella del lavoro o è strano): ${JSON.stringify(String(p).slice(0, 80))}`);
+  let dest;
+  if (p === 'lavoro/esito.json') dest = join(cartella, 'esito.json');
+  else if (p.startsWith('lavoro/uscite/')) dest = join(cartella, p.slice('lavoro/'.length));
+  else dest = join(cartella, 'log-scheda', basename(p));
+  if (!resolve(dest).startsWith(cartella + sep)) throw new Error(`percorso rifiutato (esce dalla cartella del lavoro): ${dest}`);
+  return dest;
+}
+// crea le cartelle una alla volta, partendo dalla cartella del lavoro, e si ferma se una è un collegamento
+function creaDentro(dir) {
+  const rel = resolve(dir).slice(cartella.length + 1);
+  let cur = cartella;
+  for (const parte of rel ? rel.split(sep) : []) {
+    cur = join(cur, parte);
+    let st = null;
+    try { st = lstatSync(cur); } catch { /* non c'è ancora */ }
+    if (st) { if (st.isSymbolicLink() || !st.isDirectory()) throw new Error(`rifiuto di scrivere: ${cur} è un collegamento o non è una cartella`); } else mkdirSync(cur);
+  }
+}
+function scriviSicuro(dest, buf) {
+  try { if (lstatSync(dest).isSymbolicLink()) throw new Error(`rifiuto di scrivere: ${dest} è un collegamento`); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  const fd = openSync(dest, FS.O_WRONLY | FS.O_CREAT | FS.O_TRUNC | (FS.O_NOFOLLOW || 0), 0o644);
+  try { writeSync(fd, buf); } finally { closeSync(fd); }
 }
 async function prendi(p, byte, scadenzaMs = Infinity) {
   if (presi.get(p) === byte && byte !== undefined) return;
   const dest = destinazione(p);
   const buf = await ponte(`file/${p}`, null, true, scadenzaMs < Infinity ? { tentativi: 1, scadenzaMs } : {});
-  mkdirSync(dirname(dest), { recursive: true });
-  writeFileSync(dest, buf);
+  creaDentro(dirname(dest));
+  scriviSicuro(dest, buf);
   gbSu += buf.length / 1e9;
   presi.set(p, byte ?? buf.length);
 }
@@ -386,7 +422,7 @@ async function scarica(stato, { tutto = false, scadenzaMs = Infinity } = {}) {
   }
   if (tutto) for (const p of ['lavoro/esito.json', 'esegui.log', 'avvia.log', 'registro.txt', 'comfy.log', 'guardiano.log', 'sonda.log']) {
     if (Date.now() > scadenzaMs) return;
-    try { await prendi(p, undefined, scadenzaMs); } catch { /* non tutti i file ci sono sempre */ }
+    try { await prendi(p, undefined, scadenzaMs); } catch (e) { if (/rifiut/.test(e.message)) log(`non scarico ${p}: ${e.message}`); /* gli altri: non tutti i file ci sono sempre */ }
   }
 }
 function archiviaVecchi() {
@@ -406,6 +442,7 @@ try {
   for (const { o } of adatte.slice(0, 5)) {
     if (interrotto) break;
     try {
+      scriviBlocco({ fase: 'noleggio', offerta_in_volo: o.id }); // se muore proprio ora, il prossimo lancio cerca per etichetta
       inVolo = vast('PUT', `/asks/${o.id}/`, {
         client_id: 'me', image: IMMAGINE, disk: MIN_DISCO, label: ETICHETTA, runtype: 'ssh_direc ssh_proxy',
         env: { [`-p ${PORTA}:${PORTA}`]: '1' }, onstart: onstartDi(S),
@@ -426,7 +463,7 @@ try {
   log(`Noleggiata: macchina ${id}. Aspetto che si accenda…`);
   for (let attesa = 0; ; attesa += 15) {
     if (interrotto) throw new Error('interrotto');
-    if (attesa > 25 * 60 || Date.now() - t0 > 30 * 60e3) throw new Error('non si è accesa in 25 minuti');
+    if (attesa > 25 * 60 || Date.now() - t0 > 30 * 60e3) { segnaScartata(sc, 'non si è accesa in 25 minuti'); throw new Error('non si è accesa in 25 minuti (la segno fra le scartate)'); }
     await dorme(15000);
     try { istanza = (await vast('GET', `/instances/${id}/`)).instances || {}; } catch (e) { log('stato della macchina non letto:', e.message); continue; }
     const p = istanza.ports?.[`${PORTA}/tcp`]?.[0]?.HostPort;
@@ -434,7 +471,7 @@ try {
       base = `http://${String(istanza.public_ipaddr).trim()}:${p}`;
       try { const s0 = await ponte('stato'); if ('lanciato' in s0) break; } catch { /* il server non risponde ancora */ }
     }
-    if (/^(error|exited)/.test(istanza.actual_status || '') || /^\s*error\b/i.test(istanza.status_msg || '')) throw new Error(`stato ${istanza.actual_status}: ${istanza.status_msg}`);
+    if (/^(error|exited)/.test(istanza.actual_status || '') || /^\s*error\b/i.test(istanza.status_msg || '')) { segnaScartata(sc, `${istanza.actual_status}: ${istanza.status_msg || ''}`); throw new Error(`stato ${istanza.actual_status}: ${istanza.status_msg} (la segno fra le scartate)`); }
   }
   // il prezzo VERO: il più alto fra quello pieno dell'offerta (col disco che noleggiamo) e quello dell'istanza accesa; mai una stima
   const prezzoIstanza = Number(istanza.dph_total);
@@ -457,6 +494,7 @@ try {
   if (!(await ponte('esegui')).ok) throw new Error('la scheda non ha avviato il lavoro');
   scriviBlocco({ fase: 'lavoro' });
   log('Lavoro lanciato sulla scheda (avvia.sh col prezzo e il traffico veri, poi esegui.py).');
+  if (ENV.LANCIA_PROVA_ECCEZIONE) setTimeout(() => { if (ENV.LANCIA_PROVA_ECCEZIONE === 'promessa') Promise.reject(new Error('prova')); else throw new Error('prova'); }, 50); // solo per le prove: un errore imprevisto a lavoro avviato
 
   let firma = '', ultimoRegistro = Date.now(), ultimaNotizia = Date.now(), ultimoQuando = null;
   for (;;) {

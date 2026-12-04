@@ -18,6 +18,7 @@ ultimo = [time.time()]
 lanciato = [False]
 
 SIL = float(os.environ.get("SILENZIO_S", 20 * 60))
+json.dump({"silenzio_s": SIL}, open(W + "/out/ponte-avviato.json", "w"))  # dice con quale silenzio parte (le prove lo leggono)
 
 def distruggi():
     # DISTRUGGE l'istanza con la chiave che vast.ai mette da sola nell'istanza (CONTAINER_API_KEY: agisce solo su questa istanza).

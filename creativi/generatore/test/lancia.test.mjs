@@ -4,7 +4,7 @@
 import { test, describe, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { mkdtempSync, rmSync, readFileSync, existsSync, writeFileSync, cpSync, readdirSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync, existsSync, writeFileSync, cpSync, readdirSync, mkdirSync, symlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawn, spawnSync } from 'node:child_process';
@@ -12,9 +12,14 @@ import { fileURLToPath } from 'node:url';
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const LANCIA = join(QUI, '..', 'lancia.mjs');
-const VERO = join(QUI, '..', 'lavori', 'lancio-accesa');
 const BASE = mkdtempSync(join(tmpdir(), 'lancia-'));
+// Il lavoro di partenza lo prepara la prova stessa con «genera.mjs prepara»: lavori/ non sta nel deposito (è ignorata da git) e una copia
+// vecchia lì dentro farebbe provare script che sulla scheda non andrebbero più (terzo collaudo).
+const VERO = join(BASE, 'lavoro-base');
+const prep = spawnSync('node', [join(QUI, '..', 'genera.mjs'), 'prepara', join(QUI, '..', 'piani', 'lancio-piacenza-accesa.json'), '--tetto', '3', '--cartella', VERO], { encoding: 'utf8' });
+if (prep.status !== 0) throw new Error(`prepara non è riuscito: ${prep.stdout}${prep.stderr}`);
 
+function attendi(ms) { return new Promise((ok) => setTimeout(ok, ms)); }
 // ---- il vast.ai finto e il ponte finto, in un server solo ----
 let server, porta;
 let S; // stato del finto, azzerato a ogni prova
@@ -32,7 +37,7 @@ before(async () => {
     const p = u.pathname;
     if (p === '/api/v0/users/current/') return json(res, { credit: S.credito });
     if (p === '/api/v0/bundles/') return json(res, { offers: S.offerte || [S.offerta] });
-    if (p === '/api/v1/instances/') return json(res, { instances: S.istanze });
+    if (p === '/api/v1/instances/') { if (S.elencoLentoDopoDelete && S.tDel) await attendi(S.elencoLentoDopoDelete); return json(res, { instances: S.istanze }); }
     if (req.method === 'PUT' && p.startsWith('/api/v0/asks/')) {
       const b = JSON.parse(testo);
       const oid = Number(p.split('/')[4]);
@@ -66,9 +71,9 @@ before(async () => {
         if (S.pontMorto) return res.end();
         S.polls++; S.quandoN = (S.quandoN || 0) + 1;
         const fine = S.modalita === 'ok' && S.polls >= 3 ? { uscita: 0 } : null;
-        return json(res, { stato: { quando: S.quandoFermo ? 1 : Date.now() / 1000 + S.quandoN, esito: { stato: fine ? 'concluso' : 'in_corso', scene: { portico: S.modalita === 'varia' ? `p${S.polls}` : 'buona' } }, guardiano: S.guardiano, elenco: [{ p: 'lavoro/uscite/portico/vincitrice.mp4', b: 5, m: 1 }], fine, spegnimento: 'a-mano: finto' }, registro: '', lanciato: true });
+        return json(res, { stato: { quando: S.quandoFermo ? 1 : Date.now() / 1000 + S.quandoN, esito: { stato: fine ? 'concluso' : 'in_corso', scene: { portico: S.modalita === 'varia' ? `p${S.polls}` : 'buona' } }, guardiano: S.guardiano, elenco: S.elenco || [{ p: 'lavoro/uscite/portico/vincitrice.mp4', b: 5, m: 1 }], fine, spegnimento: 'a-mano: finto' }, registro: '', lanciato: true });
       }
-      if (resto.startsWith('file/')) { res.writeHead(200); return res.end(resto.endsWith('esito.json') ? '{"stato":"concluso"}' : 'ciao'); }
+      if (resto.startsWith('file/')) { S.fileChiesti = [...(S.fileChiesti || []), resto.slice(5)]; if (S.fileLento) await attendi(S.fileLento); res.writeHead(200); return res.end(resto.endsWith('esito.json') ? '{"stato":"concluso"}' : 'ciao'); }
     }
     json(res, { errore: 'no' }, 404);
   });
@@ -88,7 +93,7 @@ function copiaLavoro(nome, ritocca) {
 function lancia(cartella, args = [], env = {}, opzioni = {}) {
   const figlio = spawn('node', [LANCIA, cartella, ...args], { ...opzioni,
     env: { ...process.env, NODE_USE_ENV_PROXY: '', HTTP_PROXY: '', HTTPS_PROXY: '', http_proxy: '', https_proxy: '', NO_PROXY: '127.0.0.1',
-      VAST_API: `http://127.0.0.1:${porta}/api/v0`, PONTE_URL: `http://127.0.0.1:${porta}/ponte`, LANCIA_PAUSA_MS: '1', LANCIA_TIMEOUT_MS: '1500', LANCIA_BLOCCO: join(cartella, '.lancia.blocco'), LANCIA_SCARTATE: join(BASE, 'scartate.json'), ...env },
+      VAST_API: `http://127.0.0.1:${porta}/api/v0`, PONTE_URL: `http://127.0.0.1:${porta}/ponte`, LANCIA_PAUSA_MS: '1', LANCIA_TIMEOUT_MS: '1500', LANCIA_BLOCCO: join(cartella, '.lancia.blocco'), LANCIA_SCARTATE: join(cartella, 'scartate.json'), ...env },
   });
   let uscita = '';
   figlio.stdout.on('data', (d) => { uscita += d; }); figlio.stderr.on('data', (d) => { uscita += d; });
@@ -97,7 +102,6 @@ function lancia(cartella, args = [], env = {}, opzioni = {}) {
 }
 const ARGS = ['--tetto', '3', '--credito-minimo', '19', '--max-ore', '8'];
 const delete_ = () => S.chiamate.filter((c) => c === 'DELETE /api/v0/instances/999/').length;
-const attendi = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const aspettaTesto = async (l, re, tentativi = 500) => { for (let k = 0; k < tentativi && !re.test(l.uscitaOra()); k++) await attendi(10); assert.match(l.uscitaOra(), re); };
 const noleggi = () => S.chiamate.filter((c) => c.startsWith('PUT /api/v0/asks/')).length;
 
@@ -174,13 +178,24 @@ describe('lancia.mjs: i soldi', () => {
     assert.equal(noleggi(), 0);
   });
 
-  test('un secondo lancio sullo stesso lavoro si ferma sul blocco', async () => {
+  test('un secondo lancio sullo stesso lavoro si ferma sul blocco del primo, che è vivo', async () => {
+    S.modalita = 'mai';
     const dir = copiaLavoro('g');
-    writeFileSync(join(dir, '.lancia.blocco'), '1');
+    const primo = lancia(dir, [...ARGS, '--via']);
+    await aspettaTesto(primo, /Lavoro lanciato/);
     const r = await lancia(dir, [...ARGS, '--via']).finito;
     assert.equal(r.codice, 1, r.uscita);
     assert.match(r.uscita, /già un lancio/);
-    assert.equal(noleggi(), 0);
+    assert.equal(noleggi(), 1, 'solo il primo ha noleggiato');
+    primo.figlio.kill('SIGINT'); await primo.finito;
+  });
+
+  test('un blocco con un pid che ora è un altro programma (pid riusato dopo un SIGKILL) non ferma il lancio nuovo', async () => {
+    const dir = copiaLavoro('g0');
+    writeFileSync(join(dir, '.lancia.blocco'), JSON.stringify({ pid: 1, id: null }));
+    const r = await lancia(dir, [...ARGS, '--via']).finito;
+    assert.equal(r.codice, 0, r.uscita);
+    assert.match(r.uscita, /lancio morto/);
   });
 
   test('se esegui cade, la macchina si distrugge lo stesso', async () => {
@@ -296,6 +311,16 @@ describe('L1 · il programma muore per cause che non sono Ctrl-C', () => {
     assert.match(readFileSync(join(dir, 'lancia.log'), 'utf8'), /Nessuna macchina rimasta accesa/);
   });
 
+  for (const tipo of ['eccezione', 'promessa']) {
+    test(`un errore imprevisto (${tipo} non presa) a lavoro avviato: distrugge la macchina, esce con 3`, async () => {
+      S.modalita = 'mai';
+      const r = await lancia(copiaLavoro('h6' + tipo), [...ARGS, '--via'], { LANCIA_PROVA_ECCEZIONE: tipo }).finito;
+      assert.equal(r.codice, 3, r.uscita);
+      assert.equal(delete_(), 1);
+      assert.equal(S.istanze.length, 0);
+    });
+  }
+
   test('SIGKILL: nel blocco resta l\'id della macchina; il lancio dopo la distrugge PER PRIMA, poi lavora', async () => {
     S.modalita = 'mai';
     const dir = copiaLavoro('h3');
@@ -349,18 +374,33 @@ describe('L2/L5 · la scheda si difende da sola, e il guardiano scatta dopo di n
     const r = await lancia(copiaLavoro('g1'), [...ARGS, '--via']).finito;
     const avvia = S.carichi['avvia.sh'].toString();
     assert.match(avvia, /export TRAFFICO_VERO=0\.1\d{3}\n/, 'il traffico vero della scheda (0,002 $/GB × ~78 GB), non quello del preventivo (0,44)');
-    assert.match(avvia, /export MARGINE_S=600\n/, 'il guardiano scatta 10 minuti dopo lancia.mjs');
+    assert.match(avvia, /export MARGINE_S=0\n/, 'il guardiano scatta al tetto esatto, senza margine che lo porti oltre i dollari firmati');
     assert.equal(r.codice, 0, r.uscita);
   });
 
-  test('il guardiano di esegui.py usa il traffico vero (TRAFFICO_VERO) e DISTRUGGE (destroy), non stop', () => {
+  test('L5 · il guardiano scatta DOPO lancia.mjs ma MAI oltre il tetto: con la scheda più cara ammessa il vuoto fra i due è di almeno 9 minuti e la spesa del guardiano ≤ 3 $', async () => {
+    S.prezzoVero = 1.2; // il massimo che il programma accetta (1 $/h × 1,25)
+    const r = await lancia(copiaLavoro('g5'), [...ARGS, '--via']).finito;
+    assert.equal(r.codice, 0, r.uscita);
+    const avvia = S.carichi['avvia.sh'].toString();
+    const v = (n) => Number(avvia.match(new RegExp(`export ${n}=([0-9.]+)`))[1]);
+    const prezzo = v('PREZZO_ORA'), traffico = v('TRAFFICO_VERO'), margine = v('MARGINE_S');
+    const guardianoS = ((3 - traffico) / prezzo) * 3600 + margine; // dall'avvio del contenitore
+    const lanciaS = ((3 - 0.2 - traffico) / prezzo) * 3600; // dal noleggio, dove lancia.mjs si ferma (tetto meno margine 0,2 $)
+    assert.ok(guardianoS - lanciaS >= 540, `il guardiano scatta solo ${Math.round(guardianoS - lanciaS)} s dopo lancia.mjs`);
+    assert.ok((guardianoS / 3600) * prezzo + traffico <= 3.0001, `se lancia.mjs muore il guardiano chiude a ${((guardianoS / 3600) * prezzo + traffico).toFixed(2)} $, oltre i 3 firmati`);
+  });
+
+  test('il guardiano di esegui.py DISTRUGGE (destroy, non stop) e conta il più alto fra il traffico vero (TRAFFICO_VERO) e quello del preventivo', () => {
     const py = readFileSync(join(QUI, '..', 'scheda', 'esegui.py'), 'utf8');
     assert.match(py, /\['vastai', 'destroy', 'instance'/);
     assert.doesNotMatch(py, /\['vastai', 'stop'/);
     const lav = (env) => spawnSync('python3', [join(QUI, '..', 'scheda', 'esegui.py'), '--solo-controlli', '--lavoro', join(VERO, 'lavoro.json'), '--prezzo-ora', '0.7'], { encoding: 'utf8', env: { ...process.env, ...env } });
-    const base = lav({}), caro = lav({ TRAFFICO_VERO: '1.5' });
-    const m = (r) => JSON.parse(r.stdout).minuti_dal_tetto ?? JSON.parse(r.stdout).minuti_tetto;
-    assert.ok(m(caro) < m(base), `con più traffico i minuti pagati calano (${m(base)} → ${m(caro)})\n${base.stdout}${base.stderr}`);
+    const m = (r) => JSON.parse(r.stdout).minuti_tetto;
+    const base = lav({}), caro = lav({ TRAFFICO_VERO: '0.9' }), economico = lav({ TRAFFICO_VERO: '0.01' });
+    assert.ok(m(caro) < m(base) - 30, `con più traffico i minuti pagati calano (${m(base)} → ${m(caro)})\n${base.stdout}${base.stderr}`);
+    assert.equal(m(economico), m(base), 'un traffico vero più basso del preventivo NON allunga i minuti: vale il più alto dei due');
+    assert.notEqual(lav({ TRAFFICO_VERO: 'nan' }).status, 0, 'un traffico che non è un numero ferma tutto');
   });
 
   test('ponte.py: dopo il silenzio DISTRUGGE l\'istanza con la chiave dell\'istanza; finché lancia.mjs chiama, no', async () => {
@@ -369,18 +409,52 @@ describe('L2/L5 · la scheda si difende da sola, e il guardiano scatta dopo di n
     await new Promise((ok) => vastFinto.listen(0, '127.0.0.1', ok));
     const pv = vastFinto.address().port;
     const W = join(BASE, 'ponte-w');
-    const avviaPonte = (porta_) => spawn('python3', ['-I', join(QUI, '..', 'scheda', 'ponte.py'), String(porta_)], { env: { PATH: process.env.PATH, PONTE_SEGRETO: 'segreto', PONTE_W: W, SILENZIO_S: '1.5', CONTAINER_ID: '42', CONTAINER_API_KEY: 'chiave-dell-istanza', VAST_API: `http://127.0.0.1:${pv}/api/v0` } });
-    const p1 = avviaPonte(18931), p2 = avviaPonte(18932);
+    const avviaPonte = (porta_, id) => spawn('python3', ['-I', join(QUI, '..', 'scheda', 'ponte.py'), String(porta_)], { env: { PATH: process.env.PATH, PONTE_SEGRETO: 'segreto', PONTE_W: W + id, SILENZIO_S: '1.5', CONTAINER_ID: id, CONTAINER_API_KEY: 'chiave-' + id, VAST_API: `http://127.0.0.1:${pv}/api/v0` } });
+    const attivo = avviaPonte(18931, '41'), muto = avviaPonte(18932, '42');
     try {
       await attendi(500);
-      for (let k = 0; k < 8; k++) { // p1 riceve notizie ogni 0,3 s per 2,4 s: non deve distruggere
+      // «attivo» riceve notizie ogni 0,3 s finché «muto» (che non ne riceve) non ha distrutto la sua istanza: l'altro non deve aver distrutto la sua
+      for (let k = 0; k < 100 && !chiamate.some((c) => /instances\/42\//.test(c)); k++) {
         await fetch('http://127.0.0.1:18931/segreto/stato', { method: 'POST', body: '{}' }).catch(() => {});
         await attendi(300);
       }
-      assert.deepEqual(chiamate, chiamate.filter(() => false).length ? [] : chiamate); // (le chiamate di p2 possono già esserci)
-      for (let k = 0; k < 100 && !chiamate.length; k++) await attendi(100);
-      assert.ok(chiamate.some((c) => c === 'DELETE /api/v0/instances/42/ Bearer chiave-dell-istanza'), `chiamate: ${chiamate.join(' | ')}`);
-    } finally { p1.kill('SIGKILL'); p2.kill('SIGKILL'); vastFinto.close(); }
+      assert.ok(chiamate.includes('DELETE /api/v0/instances/42/ Bearer chiave-42'), `chiamate: ${chiamate.join(' | ')}`);
+      assert.ok(!chiamate.some((c) => /instances\/41\//.test(c)), `l'istanza che riceve notizie non va distrutta: ${chiamate.join(' | ')}`);
+      // poi il silenzio arriva anche per lui
+      for (let k = 0; k < 100 && !chiamate.some((c) => /instances\/41\//.test(c)); k++) await attendi(100);
+      assert.ok(chiamate.includes('DELETE /api/v0/instances/41/ Bearer chiave-41'), `chiamate: ${chiamate.join(' | ')}`);
+    } finally { attivo.kill('SIGKILL'); muto.kill('SIGKILL'); vastFinto.close(); }
+  });
+
+  test('ponte.py parte con 20 minuti di silenzio di serie (non 40, non di più)', async () => {
+    const W = join(BASE, 'ponte-serie');
+    const p = spawn('python3', ['-I', join(QUI, '..', 'scheda', 'ponte.py'), '18933'], { env: { PATH: process.env.PATH, PONTE_SEGRETO: 'x', PONTE_W: W } });
+    try {
+      for (let k = 0; k < 100 && !existsSync(join(W, 'out', 'ponte-avviato.json')); k++) await attendi(50);
+      assert.equal(JSON.parse(readFileSync(join(W, 'out', 'ponte-avviato.json'), 'utf8')).silenzio_s, 1200);
+    } finally { p.kill('SIGKILL'); }
+  });
+
+  test('lancio.sh vero, su una scheda finta: il guardiano è già VIVO quando parte apt (prima dei download), e usa il traffico vero', async () => {
+    await lancia(copiaLavoro('g6'), [...ARGS, '--via']).finito; // per avere l'avvia.sh e il pacco che lancia.mjs caricherebbe
+    const W = join(BASE, 'scheda-finta'); const BIN = join(W, 'bin');
+    mkdirSync(BIN, { recursive: true }); mkdirSync(join(W, 'work'), { recursive: true });
+    const seSlash = (t) => t.replace(/\/work(?=[\/ "')]|$)/gm, join(W, 'work'));
+    writeFileSync(join(W, 'work', 'avvia.sh'), seSlash(S.carichi['avvia.sh'].toString()));
+    writeFileSync(join(W, 'work', 'pacco.tgz'), S.carichi['pacco.tgz']);
+    const stub = (n, corpo) => { writeFileSync(join(BIN, n), `#!/bin/sh\n${corpo}\n`, { mode: 0o755 }); };
+    const LAV = join(W, 'work', 'out', 'lavoro');
+    stub('apt-get', `if [ -f "${LAV}/guardiano.json" ] && kill -0 "$(python3 -c 'import json;print(json.load(open("${LAV}/guardiano.json"))["pid"])')" 2>/dev/null; then echo VIVO > "${W}/apt.txt"; else echo ASSENTE > "${W}/apt.txt"; fi`);
+    stub('git', 'exit 1'); stub('pip', 'exit 0');
+    const r = spawnSync('bash', [join(W, 'work', 'avvia.sh')], { encoding: 'utf8', env: { PATH: `${BIN}:${process.env.PATH}`, HOME: W, CONTAINER_ID: '', CONTAINER_API_KEY: '' }, timeout: 60000 });
+    let pid = null;
+    try {
+      assert.equal(readFileSync(join(W, 'apt.txt'), 'utf8').trim(), 'VIVO', `il guardiano non c'era quando è partito apt\n${r.stdout}${r.stderr}`);
+      const g = JSON.parse(readFileSync(join(LAV, 'guardiano.json'), 'utf8')); pid = g.pid;
+      const lav = JSON.parse(readFileSync(join(LAV, 'lavoro.json'), 'utf8'));
+      const trafficoVero = Number(S.carichi['avvia.sh'].toString().match(/TRAFFICO_VERO=([0-9.]+)/)[1]);
+      assert.ok(Math.abs(g.pagato_s - ((lav.tetto - Math.max(trafficoVero, lav.preventivo.costoTraffico)) / 0.47) * 3600) < 2, `i minuti pagati dal guardiano non usano il traffico vero: ${g.pagato_s}`);
+    } finally { if (pid) { try { process.kill(pid, 'SIGKILL'); } catch { /* già morto */ } } }
   });
 
   test('guardiano scaduto: la scheda sparita NON si segna fra le scartate, e si dice perché', async () => {
@@ -392,7 +466,7 @@ describe('L2/L5 · la scheda si difende da sola, e il guardiano scatta dopo di n
     S.pontMorto = true; S.istanze[0].actual_status = 'exited'; S.istanzaMorta = true;
     const r = await l.finito;
     assert.match(r.uscita, /guardiano ha scattato a tetto finito|l'ha distrutto il guardiano/);
-    assert.equal(existsSync(join(BASE, 'scartate.json')) && /"7"/.test(readFileSync(join(BASE, 'scartate.json'), 'utf8')), false, 'la scheda sana non va fra le scartate');
+    assert.equal(existsSync(join(BASE, 'g3', 'scartate.json')) && /"7"/.test(readFileSync(join(BASE, 'g3', 'scartate.json'), 'utf8')), false, 'la scheda sana non va fra le scartate');
     assert.equal(delete_(), 1);
   });
 });
@@ -418,11 +492,11 @@ describe('L3 · il prezzo conta tutto il disco', () => {
 
 describe('L4 · la distruzione insiste, e l\'uscita dice la verità', () => {
   test('se vast.ai rifiuta le prime volte, riprova con attese crescenti e alla fine distrugge', async () => {
-    S.deleteFalliscono = 7;
+    S.deleteFalliscono = 10; // ogni chiamata a vast.ai riprova da sé 4 volte: 10 rifiuti sono tre chiamate di distruzione
     const r = await lancia(copiaLavoro('d1'), [...ARGS, '--via']).finito;
     assert.equal(r.codice, 0, r.uscita);
     assert.equal(S.istanze.length, 0);
-    assert.ok(S.chiamate.filter((c) => c.startsWith('DELETE')).length >= 8);
+    assert.ok(S.chiamate.filter((c) => c.startsWith('DELETE')).length >= 11);
     assert.match(r.uscita, /tentativo 2 di distruggere/);
   });
   test('se non ci riesce mai: uscita 4, l\'id resta nel blocco con il comando a mano, e lo dice', async () => {
@@ -455,9 +529,8 @@ describe('L6-L9 · le piccole cose che costano soldi', () => {
     S.pontMorto = true; S.istanze[0].actual_status = 'exited'; S.istanzaMorta = true;
     const r = await l.finito;
     assert.match(r.uscita, /provo la prossima/);
-    const sc = JSON.parse(readFileSync(join(BASE, 'scartate.json'), 'utf8'));
+    const sc = JSON.parse(readFileSync(join(BASE, 's6', 'scartate.json'), 'utf8'));
     assert.ok(sc['8'] && !sc['7'], `scartate: ${Object.keys(sc)}`);
-    rmSync(join(BASE, 'scartate.json'), { force: true });
   });
   test('L7: Ctrl-C mentre il noleggio è ancora in volo: aspetta la risposta e distrugge la macchina nata dopo', async () => {
     S.putLento = 700;
@@ -470,10 +543,14 @@ describe('L6-L9 · le piccole cose che costano soldi', () => {
     assert.equal(delete_(), 1);
   });
   test('L8: una chiamata al ponte che si pianta ha un tempo massimo, e il lavoro va avanti', async () => {
-    S.statoPendente = 2;
-    const r = await lancia(copiaLavoro('s8'), [...ARGS, '--via']).finito;
+    S.modalita = 'mai';
+    const l = lancia(copiaLavoro('s8'), [...ARGS, '--via'], { LANCIA_TIMEOUT_MS: '300' });
+    await aspettaTesto(l, /Lavoro lanciato/);
+    S.statoPendente = 3; // le tre prove della chiamata restano appese (4 s l'una): senza un tempo massimo il lancio aspetterebbe 12 s, col massimo di 0,3 s no
+    await aspettaTesto(l, /stato non letto: .*(aborted|timeout|terminated|fetch failed)/i, 1500);
+    S.modalita = 'ok';
+    const r = await l.finito;
     assert.equal(r.codice, 0, r.uscita);
-    assert.match(r.uscita, /stato non letto: .*(aborted|timeout|terminated|fetch failed)/i);
   });
   test('L9: un 429 di vast.ai in accensione non ferma il lancio', async () => {
     S.n429 = 2;
@@ -491,6 +568,121 @@ describe('L6-L9 · le piccole cose che costano soldi', () => {
     const r = await lancia(copiaLavoro('s10'), [...ARGS, '--via']).finito;
     assert.match(r.uscita, /non si è accesa in 25 minuti/);
     assert.equal(delete_(), 1);
+  });
+});
+
+describe('L10 · una scheda in malafede non scrive fuori dalla cartella del lavoro', () => {
+  const FUORI = (n) => join(BASE, n); // fuori dalla cartella del lavoro (BASE/<nome lavoro>)
+  test('nomi con «..», percorsi assoluti e nomi strani: rifiutati PRIMA di chiedere il file alla scheda; i file normali arrivano', async () => {
+    S.elenco = [
+      { p: 'lavoro/uscite/portico/vincitrice.mp4', b: 5, m: 1 },
+      { p: 'lavoro/uscite/../../fuori-1.txt', b: 5, m: 1 },
+      { p: 'lavoro/uscite/portico/../../../fuori-2.txt', b: 5, m: 1 },
+      { p: 'lavoro/uscite/..', b: 5, m: 1 },
+      { p: join(BASE, 'fuori-3.txt'), b: 5, m: 1 },
+      { p: 'lavoro/uscite/a\\..\\..\\fuori-4.txt', b: 5, m: 1 },
+      { p: 'lavoro/uscite//x.txt', b: 5, m: 1 },
+      { p: 'lavoro/uscite/x\0y', b: 5, m: 1 },
+    ];
+    const dir = copiaLavoro('l10a');
+    const r = await lancia(dir, [...ARGS, '--via']).finito;
+    assert.equal(r.codice, 0, r.uscita);
+    for (const n of ['fuori-1.txt', 'fuori-2.txt', 'fuori-3.txt', 'fuori-4.txt']) assert.equal(existsSync(FUORI(n)), false, `${n} è stato scritto fuori dalla cartella del lavoro`);
+    assert.equal(readFileSync(join(dir, 'uscite', 'portico', 'vincitrice.mp4'), 'utf8'), 'ciao', 'il file normale arriva');
+    assert.deepEqual((S.fileChiesti || []).filter((f) => /\.\.|fuori|\\|\0|\/\//.test(f)), [], 'i nomi cattivi non sono nemmeno stati chiesti alla scheda');
+    assert.match(r.uscita, /rifiutato/);
+  });
+  test('una cartella di destinazione che è un collegamento (symlink) verso fuori: non si scrive attraverso', async () => {
+    const dir = copiaLavoro('l10b');
+    const fuori = FUORI('l10b-fuori'); mkdirSync(fuori, { recursive: true });
+    symlinkSync(fuori, join(dir, 'log-scheda')); // lo scarico finale scrive esegui.log, avvia.log… in log-scheda/
+    const r = await lancia(dir, [...ARGS, '--via']).finito;
+    assert.equal(r.codice, 0, r.uscita);
+    assert.deepEqual(readdirSync(fuori), [], 'niente è passato attraverso il collegamento');
+    assert.match(r.uscita, /collegamento/);
+  });
+  test('un file di destinazione che è un collegamento verso un file fuori: non si sovrascrive', async () => {
+    const dir = copiaLavoro('l10c');
+    const fuori = FUORI('l10c-fuori.txt'); writeFileSync(fuori, 'originale');
+    mkdirSync(join(dir, 'log-scheda'), { recursive: true });
+    symlinkSync(fuori, join(dir, 'log-scheda', 'esegui.log'));
+    const r = await lancia(dir, [...ARGS, '--via']).finito;
+    assert.equal(r.codice, 0, r.uscita);
+    assert.equal(readFileSync(fuori, 'utf8'), 'originale');
+  });
+});
+
+describe('L9 · una scheda che non parte non si riprende, e lo scarico di emergenza ha un massimo vero', () => {
+  test('una scheda che non si accende in 25 minuti finisce fra le scartate: il lancio dopo non riprende la stessa', async () => {
+    S.nonSiAccende = true;
+    const dir = copiaLavoro('s11');
+    await lancia(dir, [...ARGS, '--via']).finito;
+    const sc = JSON.parse(readFileSync(join(dir, 'scartate.json'), 'utf8'));
+    assert.ok(sc['7'], `scartate: ${Object.keys(sc)}`);
+    S.nonSiAccende = false; S.chiamate = [];
+    const r = await lancia(dir, ARGS).finito; // preventivo: la macchina scartata non è più fra le adatte
+    assert.match(r.uscita, /Nessuna scheda adatta|adatte dentro il tetto: 0/);
+  });
+  test('L8 · fermo per il tetto con i file della scheda che si piantano: lo scarico di emergenza si ferma alla sua scadenza e la macchina si distrugge subito', async () => {
+    S.modalita = 'mai'; S.fileLento = 4000;
+    S.elenco = Array.from({ length: 6 }, (_, i) => ({ p: `lavoro/uscite/portico/clip-${i}.mp4`, b: 5, m: 1 }));
+    const r = await lancia(copiaLavoro('s12'), ['--tetto', '3', '--credito-minimo', '19', '--max-ore', '100', '--via'], { LANCIA_TEMPO_X: '1000000' }).finito;
+    assert.equal(r.codice, 3, r.uscita);
+    assert.ok(S.tDel - S.tPut < 9000, `la distruzione è arrivata dopo ${S.tDel - S.tPut} ms: lo scarico non si è fermato alla scadenza`);
+    assert.equal(S.istanze.length, 0);
+  });
+});
+
+describe('L1 · il pacco e la chiusura', () => {
+  test('un lavoro con gli script della scheda più vecchi di quelli del generatore (guardiano che FERMA) non si lancia', async () => {
+    const dir = copiaLavoro('v1');
+    writeFileSync(join(dir, 'scheda', 'esegui.py'), readFileSync(join(dir, 'scheda', 'esegui.py'), 'utf8').replace("'destroy', 'instance'", "'stop', 'instance'"));
+    const r = await lancia(dir, ARGS).finito;
+    assert.equal(r.codice, 2, r.uscita);
+    assert.match(r.uscita, /copia vecchia/);
+    assert.equal(noleggi(), 0);
+  });
+  test('un SIGHUP mentre la chiusura controlla le macchine NON fa uscire a metà: il controllo finale arriva in fondo e il blocco si toglie', async () => {
+    S.elencoLentoDopoDelete = 700;
+    const dir = copiaLavoro('v2');
+    const l = lancia(dir, [...ARGS, '--via']);
+    await aspettaTesto(l, /Distrutta \(999\)/, 1500);
+    l.figlio.kill('SIGHUP');
+    const r = await l.finito;
+    assert.match(r.uscita, /Nessuna macchina rimasta accesa/);
+    assert.match(r.uscita, /Credito dopo/);
+    assert.equal(S.istanze.length, 0);
+    assert.equal(existsSync(join(dir, '.lancia.blocco')), false, 'macchina distrutta e controllata: il blocco si toglie');
+  });
+  test('il comando scritto nella LEGGIMI (setsid nohup, uscita su file, stdin chiuso) lancia davvero e porta il giro in fondo; COME-SI-LANCIA.txt rimanda a lancia.mjs', async () => {
+    const leggimi = readFileSync(join(QUI, '..', 'LEGGIMI.md'), 'utf8');
+    const riga = leggimi.split('\n').find((r) => /^NODE_USE_ENV_PROXY=1 setsid nohup node lancia\.mjs .* --via > \S+ 2>&1 < \/dev\/null &$/.test(r));
+    assert.ok(riga, 'la LEGGIMI deve dire il comando esatto per lanciare staccato');
+    const dir = copiaLavoro('v4');
+    const logFile = join(BASE, 'v4.log');
+    const comando = riga.replace('NODE_USE_ENV_PROXY=1 ', '').replace('node lancia.mjs', `node ${LANCIA}`).replace('lavori/lancio-accesa', dir).replace(/> \S+ 2>&1/, `> ${logFile} 2>&1`);
+    const sh = spawn('bash', ['-c', comando], { cwd: join(QUI, '..'), env: { ...process.env, NODE_USE_ENV_PROXY: '', HTTP_PROXY: '', HTTPS_PROXY: '', http_proxy: '', https_proxy: '', NO_PROXY: '127.0.0.1', VAST_API: `http://127.0.0.1:${porta}/api/v0`, PONTE_URL: `http://127.0.0.1:${porta}/ponte`, LANCIA_PAUSA_MS: '1', LANCIA_BLOCCO: join(dir, '.lancia.blocco'), LANCIA_SCARTATE: join(dir, 'scartate.json') } });
+    await new Promise((ok) => sh.on('close', ok));
+    for (let k = 0; k < 1500 && !(existsSync(logFile) && /Nessuna macchina rimasta accesa/.test(readFileSync(logFile, 'utf8'))); k++) await attendi(10);
+    assert.match(readFileSync(logFile, 'utf8'), /Nessuna macchina rimasta accesa/);
+    assert.equal(S.istanze.length, 0);
+    assert.match(readFileSync(join(dir, 'COME-SI-LANCIA.txt'), 'utf8'), /lancia\.mjs/);
+  });
+  test('il blocco dice «noleggio in volo» PRIMA di chiedere la macchina, così un SIGKILL proprio lì lascia una traccia', async () => {
+    S.putLento = 1500;
+    const dir = copiaLavoro('v3');
+    const l = lancia(dir, [...ARGS, '--via']);
+    for (let k = 0; k < 500 && !S.chiamate.some((c) => c.startsWith('PUT ')); k++) await attendi(5);
+    const b = eccoBlocco('v3');
+    assert.equal(b.fase, 'noleggio');
+    l.figlio.kill('SIGKILL'); await l.finito;
+    // il lancio dopo trova la macchina nata dopo il SIGKILL, per etichetta, e la distrugge
+    await attendi(1600);
+    assert.equal(S.istanze.length, 1);
+    S.putLento = 0; S.chiamate = [];
+    const r = await lancia(dir, [...ARGS, '--via']).finito;
+    assert.equal(r.codice, 0, r.uscita);
+    assert.ok(S.chiamate.includes('DELETE /api/v0/instances/999/'));
   });
 });
 

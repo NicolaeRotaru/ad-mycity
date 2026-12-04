@@ -100,6 +100,9 @@ export function scriviLavoro(lavoro, cartella, cartellaPiano) {
     'Sulla scheda, dalla cartella del lavoro:',
     '  bash scheda/avvia.sh',
     '  python3 scheda/esegui.py --lavoro lavoro.json --comfy /workspace/ComfyUI --prezzo-ora <dollari all\'ora della scheda noleggiata>',
+    'Per il lancio vero NON si fa a mano: lo fa lancia.mjs (noleggia, carica, segue, scarica, DISTRUGGE la scheda), staccato dal terminale:',
+    `  cd creativi/generatore && NODE_USE_ENV_PROXY=1 setsid nohup node lancia.mjs lavori/${lavoro.id} --tetto ${lavoro.tetto ?? '<dollari>'} --credito-minimo <dollari> --via > lancio-${lavoro.id}.log 2>&1 < /dev/null &`,
+    '  (🔴 spesa vera: serve la firma di Nicola. Senza --via fa solo il preventivo. Guardalo con: node lancia.mjs --stato. Dettagli in LEGGIMI.md.)',
     'esegui.py si ferma da solo quando finiscono i minuti che il tetto concede (tolti preparazione e chiusura).',
     'Uscita 0: tutte le scene buone. Uscita 1: qualche scena da rifare o mancante (lo dice). Uscita 2: niente tetto o tetto superato.',
     'Poi si riportano a casa uscite/ ed esito.json e si monta con: node genera.mjs monta <piano> --uscite uscite --uscita reel.mp4',
@@ -257,10 +260,10 @@ async function principale(argv) {
       '################################################################',
       '⚠️  LA SCHEDA SI SPEGNE DA SOLA SOLO SE LA ACCENDI CON avvia.sh.',
       '   Sulla scheda:  PREZZO_ORA=<prezzo vero all\'ora> bash scheda/avvia.sh',
-      '   avvia.sh accende un guardiano che spegne la scheda quando i minuti del tetto sono finiti (vastai stop instance).',
+      '   avvia.sh accende un guardiano che DISTRUGGE la scheda quando i minuti del tetto sono finiti (vastai destroy instance: una scheda solo ferma paga ancora il disco).',
       '   Se mancano CONTAINER_ID o CONTAINER_API_KEY non parte (uscita 3): in quel caso la scheda la spegni TU,',
-      '   dal tuo computer:  vastai stop instance <ID dell\'istanza>   — o dal pannello di vast.ai, con il pulsante di stop.',
-      '   Quando esegui.py finisce la scheda resta accesa e COSTA: riporta a casa uscite/ ed esito.json e spegnila subito.',
+      '   dal tuo computer:  vastai destroy instance <ID dell\'istanza>   — o dal pannello di vast.ai, con il pulsante di distruzione.',
+      '   Quando esegui.py finisce la scheda resta accesa e COSTA: riporta a casa uscite/ ed esito.json e distruggila subito.',
       '################################################################',
     ].join('\n'));
     return 0;

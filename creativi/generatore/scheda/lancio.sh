@@ -1,5 +1,5 @@
 # CODA dello script «avvia.sh» che lancia.mjs carica sulla scheda (il ponte lo lancia alla voce «esegui»).
-# lancia.mjs scrive in testa PREZZO_ORA (prezzo VERO della scheda noleggiata, disco compreso), TRAFFICO_VERO (dollari), MARGINE_S (600) e LAVORO_ID: mai stime del preventivo.
+# lancia.mjs scrive in testa PREZZO_ORA (prezzo VERO della scheda noleggiata, disco compreso), TRAFFICO_VERO (dollari), MARGINE_S (0) e LAVORO_ID: mai stime del preventivo.
 # Qui: strumenti di base, chiavi dell'istanza (solo per il guardiano), pacco del lavoro, scheda/avvia.sh, scheda/esegui.py.
 set -u
 export DEBIAN_FRONTEND=noninteractive
@@ -18,7 +18,7 @@ for v in CONTAINER_ID CONTAINER_API_KEY; do
 done
 if [ -z "${CONTAINER_ID:-}" ] && [ -n "${VAST_CONTAINERLABEL:-}" ]; then export CONTAINER_ID="${VAST_CONTAINERLABEL#C.}"; fi
 if [ -n "${CONTAINER_ID:-}" ] && [ -n "${CONTAINER_API_KEY:-}" ]; then
-  echo "guardiano-sulla-scheda (vastai destroy instance, 10 minuti dopo lancia.mjs)" > $OUT/spegnimento.txt
+  echo "guardiano-sulla-scheda (vastai destroy instance, al tetto esatto: lancia.mjs si ferma 0,2 $ prima)" > $OUT/spegnimento.txt
 else
   # SPEGNIMENTO_A_MANO=si SOLO perché a distruggere la macchina, da fuori, è lancia.mjs (anche con errore, Ctrl-C o tempo finito)
   export SPEGNIMENTO_A_MANO=si
@@ -29,7 +29,7 @@ tar xzf /work/pacco.tgz -C "$LAV" || { echo '{"uscita":4,"motivo":"pacco non est
 (cd /work && nohup python3 sonda.py > $OUT/sonda.log 2>&1 &)
 cd "$LAV"
 # Il guardiano si accende PRIMA di apt e dei download (terzo collaudo, L2): da qui in poi, anche se tutto il resto cade o si pianta,
-# a tetto finito (+ MARGINE_S, 10 minuti dopo lancia.mjs: L5) la scheda si DISTRUGGE. Usa il traffico vero della scheda (TRAFFICO_VERO).
+# a tetto finito (+ MARGINE_S, di serie 0: lancia.mjs si ferma 0,2 $ prima, L5) la scheda si DISTRUGGE. Usa il traffico vero della scheda (TRAFFICO_VERO).
 SOLO_GUARDIANO=1 bash scheda/avvia.sh > $OUT/avvia.log 2>&1
 A=$?
 if [ $A -ne 0 ]; then

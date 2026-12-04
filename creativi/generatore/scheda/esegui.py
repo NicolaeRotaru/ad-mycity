@@ -96,7 +96,11 @@ def numeri_del_lavoro(L):
     vero = os.environ.get('TRAFFICO_VERO')  # il traffico della scheda NOLEGGIATA, in dollari, passato da lancia.mjs (terzo collaudo, L2)
     if vero not in (None, ''):
         try:
-            traffico = float(vero)
+            if not e_numero(traffico):
+                return None, f'il costo del traffico scritto nel lavoro ({traffico}) non è un numero sensato: ripreparalo'
+            if not e_numero(float(vero)):
+                return None, f'TRAFFICO_VERO ({vero!r}) non è un numero'
+            traffico = max(float(traffico), float(vero))  # il più alto dei due: il traffico della scheda scelta può costare più di quello del preventivo
         except ValueError:
             return None, f'TRAFFICO_VERO ({vero!r}) non è un numero'
     if not e_numero(traffico) or traffico < 0 or traffico >= tetto:
