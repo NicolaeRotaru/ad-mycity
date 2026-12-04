@@ -14,7 +14,7 @@ stato: bozze, nessun messaggio mandato
 
 ## In parole semplici
 
-Qui ci sono i testi pronti per i primi contatti: il Comune, la torrefazione già iscritta, Vita in Centro e Confesercenti. Ci sono anche i due testi che i portatori useranno coi negozi: il messaggio per i soci e il cartoncino da lasciare al bar. In fondo c'è il foglio per gli incontri. Non è partito niente: ogni messaggio aspetta il tuo via.
+Qui ci sono i testi pronti per i primi contatti: il Comune, la torrefazione col preventivo aperto, Vita in Centro e Confesercenti. Ci sono anche i due testi che i portatori useranno coi negozi: il messaggio per i soci e il cartoncino da lasciare al bar. In fondo c'è il foglio per gli incontri. Non è partito niente: ogni messaggio aspetta il tuo via.
 
 ## Cosa cambia per te
 
@@ -52,12 +52,12 @@ Nicola — MyCity
 [telefono e email di MyCity]
 ```
 
-## 2. Telefonata alla torrefazione già iscritta (carta #298)
+## 2. Telefonata alla torrefazione col preventivo aperto (carta #298)
 
-**Canale:** telefono, dal numero che hai già. È iscritta, quindi la conosciamo. Se l'ha portata un agente, può chiamare lui. Questa è la traccia: si dice a voce, con parole proprie.
+**Canale:** telefono, dopo che ha accettato. Un nostro agente l'ha visitata il 2 dicembre e le ha fatto un preventivo, ancora aperto. Prima l'agente ripassa e lo fa accettare al banco (carta #303). Solo dopo si fa questa telefonata, da te o dall'agente. Questa è la traccia: si dice a voce, con parole proprie.
 
 ```text
-Ciao [nome]! Sono Nicola di MyCity. Grazie ancora per esservi iscritti.
+Ciao [nome]! Sono Nicola di MyCity. Grazie per essere entrati.
 
 Ti chiamo per una proposta. Voi portate il caffè a tanti bar di Piacenza: se a qualcuno dei vostri bar interessa entrare su MyCity, ci date una mano a farglielo sapere? Per il bar entrare è gratis. Paga il 10% solo su quello che vende tramite MyCity, e la pagina la prepariamo noi.
 

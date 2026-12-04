@@ -7,7 +7,7 @@ tema: chi entra nel negozio o parla col titolare, e di chi si fida
 
 # Chi ascolta ogni mestiere: la mappa delle figure di passaggio (Piacenza)
 
-**In breve:** per arrivare a molti negozi di Piacenza conviene passare da chi il titolare ascolta già. Le prime due figure sono l'Unione Commercianti e la torrefazione già iscritta, ma prima serve il tuo via.
+**In breve:** per arrivare a molti negozi di Piacenza conviene passare da chi il titolare ascolta già. Le prime due figure sono l'Unione Commercianti e la torrefazione col preventivo aperto, ma prima serve il tuo via.
 
 ## In parole semplici
 Il titolare di un bar o di un forno non decide da solo. Ascolta poche persone che vede ogni settimana: chi gli porta il caffè, la farina, i fiori. Ascolta anche poche persone che vede ogni anno, ma di cui si fida per i conti: il commercialista, l'associazione. Questa mappa dice chi sono, quanto pesano e cosa ci guadagnerebbero a nominare MyCity.
@@ -52,7 +52,7 @@ Fonti di base. Confcommercio Piacenza è l'Unione Commercianti, in Strada Bobbie
   - **Caffè La Messicana**: c'è dal 1957. Si presenta come fornitore della maggior parte di bar e ristoranti della zona. Lo dice la brochure [Città d'Italia](https://issuu.com/24422/docs/citta__d_italia_brochure_corretta-2). Lo riporta anche [Comunicaffè](https://comunicaffe.com/60706-2). Le directory danno il dominio lamessicana.it e la sede in Via Calabria, a Rottofreno. La fonte è [CB Insights](https://www.cbinsights.com/company/caff-la-messicana-piacenza). Le fonti discordano sul numero civico e sul proprietario. Recapito da verificare.
   - **Caffè Ramenzoni** e **Il Mercato del Caffè** (dal 1962): citati come torrefazioni piacentine da directory e locali. Fonte: [Cylex](https://www.cylex-italia.it/piacenza/caffetteria/). Nessun recapito verificato.
   - **Meazza S.r.l. / Meazza Beverage**: distributore birra, vino e bevande per bar, ristoranti, hotel a Piacenza, Parma, Cremona, Lodi, Pavia, attivo dal 1948, 11-50 addetti, sito dichiarato meazzabeverage.it ([bestfoodimporters](https://bestfoodimporters.com/company/meazza-s-r-l/)). Sito non aperto.
-  - **La torrefazione già iscritta**: iscritta a MyCity (dato interno del 4/12). È la torrefazione-ponte più vicina: ha già detto sì.
+  - **La torrefazione già visitata**: un agente le ha fatto un preventivo il 2/12, non ancora accettato (correzione dell'AD del 4/12 alle 16:50: prima risultava «iscritta»). È la torrefazione-ponte più vicina, ma non ha ancora detto sì.
   - **Vendomat/VAI Italia, filiale di Piacenza**: vending e caffè. Fonte: [Beverfood](https://www.beverfood.com/gestore-vending/vendomat-s-p-a-filiale-di-piacenza).
 
 ### Forni e pasticcerie (11 forni in lista)
@@ -148,7 +148,7 @@ Fonti di base. Confcommercio Piacenza è l'Unione Commercianti, in Strada Bobbie
 Metodo: ho ordinato per un punteggio. Il punteggio è negozi toccati × fiducia ÷ difficoltà di farle dire sì. Tutto in stima dal mestiere, da confermare.
 
 1. **Unione Commercianti / Confcommercio Piacenza (e il suo CAF).** Raggiunge centinaia di soci, ha già un servizio ai soci, e MyCity entra gratis per il negozio. Rischio: tempi lunghi, decide un direttivo. *Dice:* «Hanno aperto una vetrina dei negozi di Piacenza. Per i soci non costa niente e non cambia come lavori: se non vendi, non paghi niente.»
-2. **Torrefazioni piacentine (La Messicana, Ramenzoni, Il Mercato del Caffè) partendo da quella già iscritta.** Sono presenti nei bar ogni settimana e fidati. *Dice:* «Guarda, anch'io sono dentro. Mi chiamano per il caffè anche da lì: è gratis e a te porta clienti nuovi.»
+2. **Torrefazioni piacentine (La Messicana, Ramenzoni, Il Mercato del Caffè) partendo da quella visitata il 2/12.** Sono presenti nei bar ogni settimana e fidati. *Dice, quando è dentro:* «Guarda, anch'io sono dentro. Mi chiamano per il caffè anche da lì: è gratis e a te porta clienti nuovi.»
 3. **Il commercialista del negozio (più studi, non uno solo).** Alta fiducia, vede i numeri, non ha prodotto da vendere. *Dice:* «C'è questa cosa gratis per i negozi di Piacenza: ti vendono fuori orario senza che tu spenda, e il 10% lo paghi solo su quello che arriva da lì.»
 4. **Il tecnico del registratore di cassa (Shop Automation, VDS e simili)**. Dal 2026 ha dovuto collegare POS e cassa a tutti. Quindi ha già contatti freschi con centinaia di negozi, e sa come i negozianti si fidano di lui. *Dice:* «Mentre sono qui per la cassa: sai che c'è un posto in cui i negozi di Piacenza si fanno vedere online senza pagare? Se ti interessa ti lascio il numero.»
 5. **Distributore bevande Horeca (Meazza Beverage).** Visita bar e ristoranti ogni settimana e ha il listino in mano. *Dice:* «Se riempi il locale, io consegno di più. Questa cosa ti porta gente da Piacenza e non ti chiede un euro all'inizio.»
@@ -156,7 +156,7 @@ Metodo: ho ordinato per un punteggio. Il punteggio è negozi toccati × fiducia 
 **Riserva:** il rappresentante delle farine per i forni e l'agente dei cosmetici per le estetiste: potentissimi (fiducia alta), ma non ho trovato nomi locali. Il modo più veloce è chiederlo ai due forni e ai saloni già conosciuti.
 
 ## Raccomandazione unica
-Parti dall'**Unione Commercianti** e dalla **torrefazione già iscritta come ponte verso le altre**: una già iscritta, una con centinaia di soci. Le altre figure arrivano dopo. Prima di contattare chiunque serve il via di Nicola (🟡): non è stato contattato nessuno.
+Parti dall'**Unione Commercianti** e dalla **torrefazione già visitata, come ponte verso le altre**: una già visitata da un agente, una con centinaia di soci. Le altre figure arrivano dopo. Prima di contattare chiunque serve il via di Nicola (🟡): non è stato contattato nessuno.
 
 ## Dettagli tecnici
 Ricerche web fatte: 15 (tetto 35). Scorecard (1-5): fonti 3, concretezza 4, applicabilità 4, completezza 2, rischio contatti 5, chiarezza 4. Assi più bassi: completezza (buchi su HACCP, ortofrutta, cosmetici, ottici, enoteche) e fonti (directory, non siti ufficiali).

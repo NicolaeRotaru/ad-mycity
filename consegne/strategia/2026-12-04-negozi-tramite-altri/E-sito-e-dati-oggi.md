@@ -16,7 +16,7 @@ Ho guardato il database vero del sito e il suo codice. Volevo sapere da dove ent
 
 ## Cosa cambia per te
 
-Se un'associazione, una torrefazione o uno studio ci portano negozi, oggi il sito non sa dire chi ha portato chi. Un esempio: la torrefazione iscritta il 2/12 rifornisce tanti bar. Se ce ne portasse uno, oggi non risulterebbe da nessuna parte. Per il piano «tramite altri» mancano quattro pezzi, elencati in fondo.
+Se un'associazione, una torrefazione o uno studio ci portano negozi, oggi il sito non sa dire chi ha portato chi. Un esempio: la torrefazione visitata da un agente il 2/12 rifornisce tanti bar. Se un giorno ce ne portasse uno, oggi non risulterebbe da nessuna parte. Per il piano «tramite altri» mancano quattro pezzi, elencati in fondo.
 
 ## Cosa devi fare
 
@@ -41,7 +41,7 @@ Decidere sulla modifica al sito, che è una delle cinque scelte della strategia:
 | Ordini sul marketplace | 6 | Contatore storico |
 | Prodotti in vetrina | 8 | |
 
-Fra gli iscritti c'è **una torrefazione** (2/12). Una torrefazione rifornisce di caffè tanti bar della città. È il primo «moltiplicatore» già dentro casa.
+Fra i preventivi aperti c'è **una torrefazione** (2/12): non è ancora iscritta. Una torrefazione rifornisce di caffè tanti bar della città. Se accetta, è il primo «moltiplicatore» già dentro casa.
 
 ## Cosa c'è già nel sito
 

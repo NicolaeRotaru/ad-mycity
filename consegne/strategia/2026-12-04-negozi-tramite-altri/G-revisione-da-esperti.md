@@ -179,7 +179,7 @@ Tutti i numeri sono fino al 31 gennaio, stime mie. Sono negozi nuovi, in più ri
 |---|---|---|---|---|
 | Agenti, da 4 a 10 | 20-30 | 25-45 | 30-40% | 8-18 |
 | Vita in Centro e Confesercenti | 10-20 | 4-12 | 25% | 1-3 |
-| Torrefazione già iscritta | 5-10 | 2-6 | 30-50% | 1-3 |
+| Torrefazione col preventivo aperto | 5-10 | 2-6 | 30-50% | 1-3 |
 | Campagna e passaparola | 5-10 | 3-8 | 25-35% | 1-3 |
 | **Totale** | **40-70** | **34-71** | | **11-27** |
 
@@ -285,7 +285,7 @@ Il Natale è il periodo con più acquisti dell'anno. È anche l'unico in cui puo
 ### Le cinque domande
 
 - Cosa cambia per il cliente: ordina da un negozio che conosce, ma dal telefono.
-- A chi serve: ai 12 negozi già dentro.
+- A chi serve: ai negozi già dentro. Oggi è Pane Quotidiano, più chi accetta il preventivo.
 - Paletti: nessuno rotto. Il cliente resta del negozio e il negozio approva il messaggio.
 - Fatica: bassa, il messaggio è pronto.
 - Cassa in 2-4 settimane: sì, è il punto.
