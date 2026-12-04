@@ -1,1 +1,571 @@
-{"sessione": "CF", "commit_controllato": "bf95ec76eb1b711f3fb4f30ae777d7d300703ca8", "aggiornato": "2026-12-04 15:25", "finita": false}
+{
+ "sessione": "CF",
+ "commit_controllato": "bf95ec76eb1b711f3fb4f30ae777d7d300703ca8",
+ "aggiornato": "2026-12-04 16:30",
+ "finita": false,
+ "valida": {
+  "G01": "verde",
+  "M01": "verde",
+  "M01b": "verde",
+  "M02": "verde",
+  "M03": "verde",
+  "M04": "verde",
+  "M05": "verde",
+  "N01": "verde",
+  "Q01": "verde",
+  "Q02": "verde",
+  "Q02b": "verde",
+  "Q03": "verde",
+  "Q03b": "verde",
+  "Q04": "verde"
+ },
+ "controlla_rami": "verde: 14 rami, ognuno tocca solo il suo referto, valida --finale verde; forme da guardare a mano M01b 10, M03 12, Q02b 2, Q04 27, tutte passate dai lettori (cartelle temporanee, esempi finti)",
+ "coerenza_fatti": 0,
+ "frasi_riscritte": {
+  "M03-056": "solo la frase (titolo): le cifre del listino vecchio diventano «col listino superato, tre volte più cari»; il difetto è lo stesso",
+  "Q02b-045": "solo la frase (come): «dice … a 300/500/999 €» diventa «cita i prezzi di un listino superato»; il resto del campo è uguale"
+ },
+ "riservatezza": {
+  "lettori": 2,
+  "certi": 5,
+  "dubbi": 19,
+  "righe": 44,
+  "trovati": [
+   {
+    "referto": "M02",
+    "id": "M02-007",
+    "campo": "descrizione",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "M02",
+    "id": "M02-007",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "M02",
+    "id": "M02-007",
+    "campo": "prova",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "M04",
+    "id": "M04-005",
+    "campo": "descrizione",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "M04",
+    "id": "M04-005",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "M04",
+    "id": "M04-005",
+    "campo": "esito_prova",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q04",
+    "id": "Q04-021",
+    "campo": "descrizione",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q04",
+    "id": "Q04-021",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q04",
+    "id": "Q04-021",
+    "campo": "verificato_da",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q04",
+    "id": "Q04-034",
+    "campo": "descrizione",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q04",
+    "id": "Q04-034",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "N01",
+    "id": "N01-098",
+    "campo": "come",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "N01",
+    "id": "N01-098",
+    "campo": "file",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "N01",
+    "id": "N01-098",
+    "campo": "prova_che_regge",
+    "tipo": "dettaglio di falla",
+    "dove": "finale"
+   },
+   {
+    "referto": "M02",
+    "id": "M02-016",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M02",
+    "id": "copertura",
+    "campo": "copertura.file_eseguiti[1].esito",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M02",
+    "id": "M02-015",
+    "campo": "descrizione",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M02",
+    "id": "M02-015",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M02",
+    "id": "M02-018",
+    "campo": "descrizione",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M02",
+    "id": "M02-018",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M02",
+    "id": "M02-006",
+    "campo": "descrizione",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M02",
+    "id": "M02-006",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "storia",
+    "commit": "130494a"
+   },
+   {
+    "referto": "M04",
+    "id": "copertura",
+    "campo": "copertura.file_eseguiti[1].esito",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M01",
+    "id": "AR-802",
+    "campo": "nota",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M01",
+    "id": "AR-802",
+    "campo": "esito_prova",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M01",
+    "id": "copertura",
+    "campo": "copertura.non_guardato[8].cosa",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M01",
+    "id": "copertura",
+    "campo": "copertura.non_guardato[4].cosa",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M03",
+    "id": "copertura",
+    "campo": "copertura.file_letti_in_parte[135].righe",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "M03",
+    "id": "M03-073",
+    "campo": "descrizione",
+    "tipo": "dato personale (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q02b",
+    "id": "Q02b-148",
+    "campo": "descrizione",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q02b",
+    "id": "Q02b-148",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q03",
+    "id": "Q03-044",
+    "campo": "descrizione",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q03",
+    "id": "Q03-044",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q02b",
+    "id": "Q02b-001",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q02b",
+    "id": "Q02b-001",
+    "campo": "verificato_da",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q02",
+    "id": "Q02-018",
+    "campo": "descrizione",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q02",
+    "id": "Q02-018",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q03",
+    "id": "Q03-043",
+    "campo": "descrizione",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q03",
+    "id": "Q03-043",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "N01",
+    "id": "N01-009",
+    "campo": "descrizione",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "N01",
+    "id": "N01-009",
+    "campo": "impatto",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q04",
+    "id": "Q04-015",
+    "campo": "dimensione",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q04",
+    "id": "Q04-022",
+    "campo": "dimensione",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   },
+   {
+    "referto": "Q04",
+    "id": "Q04-032",
+    "campo": "dimensione",
+    "tipo": "dettaglio di falla (dubbio)",
+    "dove": "finale"
+   }
+  ],
+  "nota": "Chiavi vere: nessuna. Dati personali veri: nessuno (M03-073 è un indirizzo commerciale già in un dossier del deposito; in Q02b esempi finti). Le 11 voci riservate delle sessioni Q e N01 sono nella forma giusta e il loro id non compare altrove; M02-007, M01 e M03 collegano invece una voce aperta con falla a un argomento o a un file. Nella storia dei 14 rami: un solo segno, dubbio (M02-006). I «certi» vanno tolti o portati nella forma riservata prima della PR; i «dubbi» li decide la regista. Semplificazioni delle sessioni Q lette per titolo e per parole chiave, non riga per riga."
+ },
+ "prove_a_sorpresa": [
+  {
+   "id": "Q04-051",
+   "esito": "confine del negozio tolto da venduti_per_prodotto: file 22 «tutti verdi: 9 controlli» exit 0, file 48 exit 0; controprova con un ordine pagato del rivale: «1 controlli su 9 sono rossi» exit 3, l’altro negozio legge 7 (Postgres 16 locale, migrazioni 297 su 297)",
+   "regge": true
+  },
+  {
+   "id": "M05-082",
+   "esito": "riga 152 della route tolta: le 6 prove citate escono 0 (pannello-cabina-viva 9 pass); una settima prova (memoria-che-mente) diventa rossa sulla riga tolta, ma cerca una parola: tolto solo il campo domande_per_nicola dalla stessa chiamata, tutte e 7 restano verdi",
+   "regge": true,
+   "nota": "l’esempio «tolta la riga 152 passa la CI» è impreciso: la riga intera la ferma una prova a parole; il difetto (nessuna prova che misuri il comportamento) regge"
+  },
+  {
+   "id": "G01-033",
+   "esito": "al commit controllato le quattro righe del registro hanno ancora «50 euro/mese» (strategia.linee-ricavo, pilot.worker-negozi), «50 marketplace» (obiettivo.ricavi) e «non sono visibili» (negozi.modalita-demo), contro pricing.mycity_gratuita",
+   "regge": true
+  }
+ ],
+ "lotti": {
+  "tutti": "14 referti su 14: ogni lotto della scheda c’è ed è «fatto»; nessun «non_fatto», nessun lotto mancante",
+  "M05": "torna: 7 lotti della scheda (L01-L05 in lotti/M05.txt, T01-T02 in lotti/M05t.txt) più MEM1 e MEM2, la lettura intera dei 5 file vivi che la scheda chiede senza dargli un numero di lotto (registro-fatti, STATO, OKR-Squadra; LAVORO-APERTO, AZIONI-IN-ATTESA). Tutti e 9 fatti",
+  "Q04": "torna: 13 su 13, L01-L06 in lotti/Q04.txt e T01-T07 in lotti/Q04t.txt, tutti fatti"
+ },
+ "gravita_vuota": [
+  "fatti/macchina-aperti-altri.tsv: 17 voci aperte con gravità «None», perché il cantiere scrive «severita» e non «gravita». Nel cantiere 11 sono gravi (AR-1192, AR-1193, AR-1194, AR-576, AR-584, AR-588, AR-598, AR-611, AR-622, AR-640, AR-641) e 6 minori. Sono finite in M01b, che le ha scritte come gravi ma tutte con verificato false: nessuna ha avuto il secondo agente che un grave chiede. AR-611 ha falla true",
+  "fatti/cantiere-compatto.tsv: 79 voci con gravità «None» (le stesse 17 aperte più 62 chiuse: 33 gravi, 28 minori, 1 bloccante secondo «severita»). In più 44 voci chiuse hanno una scala diversa (alta 28, media 9, alto 4, basso 2, critica 1). Nessuna voce aperta ha la scala diversa",
+  "fatti/macchina-aperti-gravi.tsv: gravità piena su 111 voci; 2 voci (AR-934, AR-946) hanno vuota la dimensione, non la gravità",
+  "lotti/*.txt e fatti/statico-*.json: non hanno una colonna di gravità; nessun campo vuoto"
+ ],
+ "punti_aperti": {
+  "Q03b-001": "non è un doppione. Nel registro del sito la stessa causa (la cifra all’italiana col punto delle migliaia letta come decimale) ha due voci: «Se il negoziante scrive il prezzo all’italiana col punto delle migliaia, «1.250,00», il prodotto va in vendita a 1,25 euro» (qa-flussi, ProductForm.tsx, gia_riparato_prima) e «Nella modifica veloce dei prezzi «1.500» diventa 1,50 euro» (csv.ts, riparato il 13/11, PR #288). Q03b-001 è il rimborso del reso in components/seller/ReturnRequestCard.tsx, che nessuna voce del registro nomina: è la terza porta della stessa causa, da tenere come voce nuova, con un rimando alle due",
+  "M04": "AR-226",
+  "M05_regressioni": {
+   "AR-349": "chiusa il 14/8 e di nuovo vera: 8 righe in 5 mansionari e 3 kit mandano ancora a MyCity-Vault/03-Funzionalità, che non esiste; la sua prova di chiusura (mansionario-percorsi-e-canali.test.mjs) e agent-registry-check restano verdi",
+   "AR-847": "chiusa il 27/8 e di nuovo vera: STATO.md 190.344 byte contro un tetto di 122.210, peso-contesto esce 1, housekeeping-stato sposta 0 voci; la prova di chiusura (stato-che-cresce-in-silenzio) resta verde",
+   "AR-115": "chiusa il 20/7 e di nuovo vera nella sostanza: freschezza-okr esce 1 («aggiornato 94g fa»), ma il guardiano lo chiama solo giro.sh, che girava sul server spento per sempre",
+   "AR-446": "in corso",
+   "AR-895": "M05-002 è un doppione di AR-895 (aperta, grave): stessa causa, la pulizia della coda non vede le carte chiuse, stesso programma housekeeping-azioni.mjs. M05-002 porta la misura nuova (coda 202.854 byte contro 74.111, 21 carte chiuse) e va unita ad AR-895 come prova più forte, non come voce nuova"
+  },
+  "AR-351": "confermato: la verifica automatica cerca solo la parola «rivedere_entro» in stampo-baseline.json e passa; i 7 gruppi hanno owner e rivedere_entro «da assegnare» (14 valori) e stampo-check.mjs non li legge",
+  "AR-335": "confermato peggiorato: STATO.md 1.859 righe (la voce ne contava 789)",
+  "AR-747": "confermato peggiorato: peso-contesto --json esce 1 con 28 file nel campo, 25 senza tetto (la voce ne contava 20)",
+  "M03_bloccanti": "reggono tutti e due, rifatti su una copia. M03-001: un segno di conflitto in fondo al cantiere, auto-fix verifica --applica esce 0 «Chiusi 0» e il registro passa da 1.187 difetti a 0 (419 byte). M03-002: lo stesso segno in calibrazione.json, «calibrazione report» esce 0 e lo riscrive con 45→0 previsioni e 14→0 reparti (379 byte)",
+  "M02": "il ramo ha 4 commit e cambia solo referti/M02.json rispetto alla partenza. get_session dice ancora unpushed_work true: da qui non si vede cosa sia, ma nel ramo non manca niente del referto"
+ },
+ "domande_q02b": [
+  "Le «nove domande» del messaggio di chiusura di Q02b sono le nove domande della scheda (togliere, scritto due volte, troppo lungo, al posto sbagliato, sicurezza, prestazioni, affidabilità, tipi, leggibilità), date a ogni aiutante: non sono domande per Nicola. domande_per_nicola vuoto è giusto",
+  "L’unica scelta per Nicola nella chat di Q02b («Quando vuoi»): prima di riaccendere il pagamento con carta va sistemata la rotta della carta, perché oggi un indirizzo vecchio della rubrica risulta fuori zona (voce già aperta nel registro del sito, qui con una prova che gira)"
+ ],
+ "doppioni_b": [
+  {
+   "a": "G01-025",
+   "b": "N01-003",
+   "decisione": "uguali",
+   "nota": "stessa bozza «solo canone» in prepara-bozze.js:223"
+  },
+  {
+   "a": "G01-032",
+   "b": "M05-063",
+   "decisione": "simili"
+  },
+  {
+   "a": "G01-033",
+   "b": "M05-047",
+   "decisione": "uguali",
+   "nota": "stesse righe del registro sui 50 euro; M05-047 aggiunge il documento del perché e il controllo che manca"
+  },
+  {
+   "a": "G01-038",
+   "b": "M05-003",
+   "decisione": "simili"
+  },
+  {
+   "a": "G01-038",
+   "b": "M05-004",
+   "decisione": "uguali",
+   "nota": "G01-038 è un caso di M05-004 (stesse righe 239-241)"
+  },
+  {
+   "a": "G01-038",
+   "b": "M05-010",
+   "decisione": "simili"
+  },
+  {
+   "a": "G01-040",
+   "b": "M05-079",
+   "decisione": "simili"
+  },
+  {
+   "a": "M02-007",
+   "b": "M05-084",
+   "decisione": "simili",
+   "nota": "stessa riga, difetti diversi"
+  },
+  {
+   "a": "M02-007",
+   "b": "M05-087",
+   "decisione": "simili"
+  },
+  {
+   "a": "M02-010",
+   "b": "M03-055",
+   "decisione": "simili"
+  },
+  {
+   "a": "M02-014",
+   "b": "M03-105",
+   "decisione": "simili"
+  },
+  {
+   "a": "M02-015",
+   "b": "M03-055",
+   "decisione": "simili",
+   "nota": "stesso freno, due nomi di strumento diversi e due effetti diversi"
+  },
+  {
+   "a": "M02-033",
+   "b": "M03-055",
+   "decisione": "simili"
+  },
+  {
+   "a": "M03-050",
+   "b": "M05-005",
+   "decisione": "simili"
+  },
+  {
+   "a": "M03-050",
+   "b": "M05-007",
+   "decisione": "simili"
+  },
+  {
+   "a": "M03-050",
+   "b": "M05-010",
+   "decisione": "simili"
+  },
+  {
+   "a": "M03-050",
+   "b": "M05-012",
+   "decisione": "uguali",
+   "nota": "la mappa ferma al 25/11; M05-012 aggiunge la carta #13 che rimanda a un testo mai esistito"
+  },
+  {
+   "a": "M03-055",
+   "b": "M05-066",
+   "decisione": "simili"
+  },
+  {
+   "a": "M03-057",
+   "b": "M04-003",
+   "decisione": "simili"
+  },
+  {
+   "a": "M03-087",
+   "b": "M05-089",
+   "decisione": "uguali",
+   "nota": "la visita tratta il server spento come il rosso più grave: M03-087 nel programma, M05-089 nella skill e in COMANDI.md"
+  },
+  {
+   "a": "M03-089",
+   "b": "M05-031",
+   "decisione": "simili",
+   "nota": "stesso freno, due modi diversi di sfuggirgli"
+  },
+  {
+   "a": "Q01-098",
+   "b": "Q04-021",
+   "decisione": "simili"
+  },
+  {
+   "a": "Q01-098",
+   "b": "Q04-081",
+   "decisione": "simili"
+  },
+  {
+   "a": "Q02-004",
+   "b": "Q03-021",
+   "decisione": "simili",
+   "nota": "stessa attesa della pagina agente, due guasti opposti"
+  },
+  {
+   "a": "Q02-017",
+   "b": "Q02b-112",
+   "decisione": "simili"
+  },
+  {
+   "a": "Q02-019",
+   "b": "Q02b-111",
+   "decisione": "simili"
+  },
+  {
+   "a": "Q02-020",
+   "b": "Q04-021",
+   "decisione": "simili"
+  },
+  {
+   "a": "Q02-025",
+   "b": "Q04-021",
+   "decisione": "simili"
+  },
+  {
+   "a": "Q02b-128",
+   "b": "Q03-067",
+   "decisione": "uguali",
+   "nota": "la pagina guadagni del fattorino taglia a mille consegne"
+  },
+  {
+   "a": "Q03-041",
+   "b": "Q04-073",
+   "decisione": "simili"
+  },
+  {
+   "a": "Q03-070",
+   "b": "Q04-060",
+   "decisione": "simili"
+  }
+ ],
+ "note": [
+  "Il primo lancio di coerenza-fatti nella copia principale ha riscritto MyCity-Vault/90-Memoria-AI/auto-coscienza/coerenza-fatti.json: l’ho rimesso com’era, non è nel ramo",
+  "Il verificatore di Q04-051 ha aperto per un momento il permesso di attraversamento sulle cartelle sopra lo scratchpad per avviare Postgres, poi l’ha rimesso a 700; nessuna scrittura sulle repo vere"
+ ],
+ "conto": {
+  "usd": null,
+  "usd_perche": "cost_usd di get_session senza id, dopo il push finale",
+  "subagenti": 3
+ }
+}
