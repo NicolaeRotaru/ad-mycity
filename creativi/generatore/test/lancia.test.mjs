@@ -414,10 +414,13 @@ describe('L2/L5 · la scheda si difende da sola, e il guardiano scatta dopo di n
     try {
       await attendi(500);
       // «attivo» riceve notizie ogni 0,3 s finché «muto» (che non ne riceve) non ha distrutto la sua istanza: l'altro non deve aver distrutto la sua
+      // le notizie che non arrivano si contano: se «attivo» non ne riceve nessuna, la prova non dimostra niente e diventa rossa
+      let arrivate = 0, perse = 0;
       for (let k = 0; k < 100 && !chiamate.some((c) => /instances\/42\//.test(c)); k++) {
-        await fetch('http://127.0.0.1:18931/segreto/stato', { method: 'POST', body: '{}' }).catch(() => {});
+        await fetch('http://127.0.0.1:18931/segreto/stato', { method: 'POST', body: '{}' }).then(() => arrivate++, () => perse++);
         await attendi(300);
       }
+      assert.ok(arrivate > 0, `nessuna notizia è arrivata al ponte «attivo» (${perse} perse): la prova non vede la differenza fra i due ponti`);
       assert.ok(chiamate.includes('DELETE /api/v0/instances/42/ Bearer chiave-42'), `chiamate: ${chiamate.join(' | ')}`);
       assert.ok(!chiamate.some((c) => /instances\/41\//.test(c)), `l'istanza che riceve notizie non va distrutta: ${chiamate.join(' | ')}`);
       // poi il silenzio arriva anche per lui

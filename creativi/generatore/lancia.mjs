@@ -60,7 +60,8 @@ let FILE_LOG = null;
 // un pid scritto nel blocco è «vivo» solo se è ancora questo programma: dopo un SIGKILL il numero può toccare a un altro processo
 function pidVivo(pid) {
   try { process.kill(pid, 0); } catch (e) { if (e.code !== 'EPERM') return false; }
-  try { return /lancia/.test(readFileSync(`/proc/${pid}/cmdline`, 'latin1')); } catch { return true; } // senza /proc non si può dire: si resta prudenti
+  // senza /proc non si può dire: si resta prudenti (vivo = nessun secondo noleggio), ma lo si scrive, perché è un «non so» e non un «sì»
+  try { return /lancia/.test(readFileSync(`/proc/${pid}/cmdline`, 'latin1')); } catch (e) { log(`non riesco a leggere /proc/${pid} (${e.code || e.message}): considero vivo il lancio ${pid}`); return true; }
 }
 const BLOCCO = ENV.LANCIA_BLOCCO || join(DIR, '.lancia.blocco'); // uno solo per tutto il generatore: un solo noleggio alla volta
 const testoDi = (m) => m.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ');
@@ -342,7 +343,8 @@ async function interrompi(nome, codice) {
   if (interrotto) return;
   interrotto = true;
   log(`${nome}: fermo tutto.`);
-  if (inVolo) await Promise.race([inVolo.catch(() => {}), dorme(60000)]); // L7: un noleggio in volo si aspetta, poi si distrugge
+  // L7: un noleggio in volo si aspetta, poi si distrugge. Il suo errore lo gestisce anche il ramo che l'ha lanciato; qui lo si scrive e basta.
+  if (inVolo) await Promise.race([inVolo.catch((e) => log('il noleggio in volo è finito con un errore:', e?.message || String(e))), dorme(60000)]);
   await distruggi(nome);
   await chiusura();
   process.exit(process.exitCode === 4 ? 4 : codice);

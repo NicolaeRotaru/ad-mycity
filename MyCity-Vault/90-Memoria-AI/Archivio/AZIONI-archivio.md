@@ -3933,23 +3933,6 @@ Dettagli: modelli provati il 2/12, tutti fermi su «Video generation requires a 
 
 ---
 
-### ✅ #291 — Scegli come continuare la ricerca dei difetti del sito dopo l'onda 3 · ✅ FATTO 2026-12-03 18:20, strada B scelta da Nicola (BACHECA 18:20), ricerca chiusa alle 22:50 (DECISIONI) · @ad
-
-**In parole semplici.** L'onda 3 della ricerca dei difetti è finita alle 18:05 con 17 gravi nuovi. Ha speso circa 210 $ su 225. Per restare sotto il tetto ho fermato due sessioni a metà, e 13 lotti di ricerca sono rimasti da fare.
-
-**Cosa cambia per te.** L'onda 4 non è partita da sola. La tua regola la permetteva, ma l'onda 3 è rimasta sotto il tetto solo grazie al taglio. Oggi un lotto costa circa 9 $, non 2,5 come stimato. Con 135 $ l'onda 4 fa circa 15 lotti su 20.
-
-**Cosa devi fare tu.** Scegliere una strada e dirla all'AD. Prima strada: l'onda 4, circa 180 $ per finirla. Seconda: i 13 lotti rimasti, circa 120 $. Terza: tutte e due, circa 300 $. Quarta: subito il controllore finale.
-
-**Cosa non ho verificato.** Otto dei 17 gravi non hanno ancora un verificatore: li controlla il controllore finale. Per esempio, chi sceglie il ritiro in negozio legge ancora «paga alla consegna».
-
-Cosa cambia: con l'onda 4 o i lotti rimasti si trovano altri difetti, e si spende di più; col controllore finale si chiude prima.
-Se va bene: l'AD apre la regia nuova dal foglio di passaggio e parte con la strada scelta.
-
-Dettagli: quaderno `consegne/radiografia/2026-12-02-tutto/REGIA.md`, passaggio `PASSAGGIO-3.md` nella stessa cartella, PR ad-mycity#1197 in bozza.
-
----
-
 ### ✅ #290 — Unisci MyCity e servizi separati, poi lancia la migrazione del segno «su MyCity» · ⏳ accodata 2026-12-03 01:35 · @ad · fatta 2026-12-04 13:00
 
 **Stato:** ✅ FATTO 2026-12-04 13:00. La richiesta del sito mycity#410 è unita dal 3/12 alle 02:58. La migrazione 999zm l'ha applicata l'AD oggi col pulsante «Migrazioni a mano», insieme alla 999zl, alla 999zn e alla 999zo, su richiesta di Nicola («fai anche le migration»).

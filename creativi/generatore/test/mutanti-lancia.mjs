@@ -21,7 +21,7 @@ const M = [
   ['L1 l\'id non va nel blocco', 'lancia.mjs', "scriviBlocco({ id, offerta: o.id, macchina: o.machine_id, gpu: o.gpu_name });", ''],
   ['L1 il blocco non dice «noleggio in volo»', 'lancia.mjs', "scriviBlocco({ fase: 'noleggio', offerta_in_volo: o.id });", ''],
   ['L1 la chiusura può girare due volte (SIGHUP durante la chiusura esce a metà)', 'lancia.mjs', 'chiusuraP ??= chiusuraVera()', 'chiusa ? undefined : chiusuraVera()'],
-  ['L1 pid riusato creduto vivo', 'lancia.mjs', "try { return /lancia/.test(readFileSync(`/proc/${pid}/cmdline`, 'latin1')); } catch { return true; }", 'return true;'],
+  ['L1 pid riusato creduto vivo', 'lancia.mjs', "return /lancia/.test(readFileSync(`/proc/${pid}/cmdline`, 'latin1'));", 'return true;'],
   ['L1 pacco con script vecchi accettato', 'lancia.mjs', 'if (sha(qui) !== sha(li)) fermo(', 'if (false) fermo('],
   // L2: la scheda si difende
   ['L2 guardiano: stop invece di destroy', 'scheda/esegui.py', "['vastai', 'destroy', 'instance', cid, '--api-key', chiave]", "['vastai', 'stop', 'instance', cid, '--api-key', chiave]"],
@@ -53,7 +53,7 @@ const M = [
   ['L5 esito.json non torna a casa a mano a mano', 'scheda/sonda.py', "r.append({'p': 'lavoro/esito.json', 'b': s.st_size, 'm': s.st_mtime})", 'pass'],
   // L6-L9
   ['L6 la scheda scartata è sempre la prima', 'lancia.mjs', 'id = r.new_contract; sc = o;', 'id = r.new_contract;'],
-  ['L7 Ctrl-C non aspetta il noleggio in volo', 'lancia.mjs', 'if (inVolo) await Promise.race([inVolo.catch(() => {}), dorme(60000)]);', ''],
+  ['L7 Ctrl-C non aspetta il noleggio in volo', 'lancia.mjs', 'if (inVolo) await Promise.race([inVolo.catch((e) =>', 'if (false) await Promise.race([inVolo.catch((e) =>'],
   ['L7 dopo il Ctrl-C si controlla una volta sola', 'lancia.mjs', 'giro < (interrotto ? 2 : 1)', 'giro < 1'],
   ['L8 il ponte senza tempo massimo', 'lancia.mjs', 'signal: AbortSignal.timeout(ms) });', 'signal: undefined });'],
   ['L8 vast.ai senza tempo massimo', 'lancia.mjs', 'signal: AbortSignal.timeout(TO(60000)),', ''],
