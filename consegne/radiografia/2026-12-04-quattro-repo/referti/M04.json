@@ -1,22 +1,1765 @@
 {
   "sessione": "M04",
   "base": "9338889b13932d8c22af112187508d4704e4982b",
-  "aggiornato": "2026-12-04 14:00",
+  "aggiornato": "2026-12-04 14:33",
   "finita": false,
   "lotti": [
-    { "id": "L01", "esito": "in_corso", "perche": null },
-    { "id": "L02", "esito": "in_corso", "perche": null },
-    { "id": "L03", "esito": "in_corso", "perche": null },
-    { "id": "L04", "esito": "in_corso", "perche": null },
-    { "id": "L05", "esito": "in_corso", "perche": null }
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    }
   ],
-  "copertura": { "file_letti_interi": [], "file_letti_in_parte": [], "file_eseguiti": [], "non_guardato": [] },
-  "difetti": [],
-  "semplificazioni": [],
-  "scartati": [],
+  "copertura": {
+    "file_letti_interi": [
+      "pannello/src/middleware.ts",
+      "pannello/public/sw.js",
+      "pannello/public/manifest.json",
+      "pannello/src/app/api/lavori/route.ts",
+      "pannello/src/app/api/allegato/route.ts",
+      "pannello/src/app/api/repo/esplora/route.ts",
+      "pannello/src/app/api/contenuti/asset/route.ts",
+      "pannello/src/app/api/marketplace/codice/route.ts",
+      "pannello/src/app/api/comando-vps/route.ts",
+      "pannello/src/app/api/riprova/route.ts",
+      "pannello/src/app/api/proposta/route.ts",
+      "pannello/src/app/api/memoria/risposta/route.ts",
+      "pannello/src/app/api/scelta-ab/route.ts",
+      "pannello/src/app/api/notifica/route.ts",
+      "pannello/src/app/api/azione-scheda/route.ts",
+      "pannello/src/app/api/lavori/sostituisci/route.ts",
+      "pannello/src/app/api/lavori/recupera/route.ts",
+      "pannello/src/components/Autopilota.tsx",
+      "pannello/src/components/ComandiVPS.tsx (righe 15-102)",
+      "pannello/src/components/BarraScritturaChat.tsx (60-333)",
+      "pannello/src/lib/battito.ts",
+      "pannello/src/lib/azioni-attesa.ts",
+      "pannello/src/lib/chat-input.ts",
+      "pannello/src/lib/allegati-chat.ts",
+      "pannello/src/lib/ai-budget.ts (da riga 20)",
+      "pannello/src/lib/cancello-atto.ts (60-309)",
+      "pannello/src/components/RicercaGlobale.tsx",
+      "pannello/src/components/RegisterSW.tsx",
+      "pannello/src/middleware.ts",
+      "pannello/vercel.json",
+      "pannello/tsconfig.json (strict: true, verificato)",
+      "pannello/src/lib/serratura.ts",
+      "pannello/src/lib/usa-caricato.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "pannello/src/lib/serratura.ts (contesto)",
+        "righe": "1-170"
+      },
+      {
+        "file": "pannello/src/app/api/azioni-pronte/route.ts",
+        "righe": "1-140"
+      },
+      {
+        "file": "pannello/src/app/api/consegne/route.ts",
+        "righe": "100-159"
+      },
+      {
+        "file": "pannello/src/app/api/contenuti/route.ts",
+        "righe": "310-375"
+      },
+      {
+        "file": "pannello/src/app/api/memoria/quaderni/route.ts",
+        "righe": "36-104"
+      },
+      {
+        "file": "pannello/sql/lavori-un-solo-in-attesa.sql",
+        "righe": "1-80"
+      },
+      {
+        "file": "pannello/sql/memoria-schema.sql e operatore-macchina-schema.sql",
+        "righe": "solo grep su create table / enable row level security (27 tabelle create, 27 con RLS, nessuna policy pubblica)"
+      },
+      {
+        "file": "pannello/src/app/page.tsx",
+        "righe": "1200-1290, 1900-2260, 2250-2420, 2660-2690, 2880-3070"
+      },
+      {
+        "file": "pannello/src/components/ChatCasella.tsx",
+        "righe": "20-322"
+      },
+      {
+        "file": "pannello/src/components/GovernoAD.tsx",
+        "righe": "40-170"
+      },
+      {
+        "file": "pannello/src/components/LavoriCervello.tsx",
+        "righe": "60-300"
+      },
+      {
+        "file": "pannello/src/components/DiagnosticaWorker.tsx",
+        "righe": "35-135 (più grep su disabled)"
+      },
+      {
+        "file": "pannello/src/components/Intelligence.tsx",
+        "righe": "40-98"
+      },
+      {
+        "file": "pannello/src/components/DirettaContenuti.tsx",
+        "righe": "110-220"
+      },
+      {
+        "file": "pannello/src/components/BottoneFotoChat.tsx",
+        "righe": "60-260"
+      },
+      {
+        "file": "pannello/src/components/CuoreMacchina.tsx",
+        "righe": "50-80"
+      },
+      {
+        "file": "pannello/src/components/LetteraAdCard.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "pannello/src/components/DemoBanner.tsx",
+        "righe": "14-54"
+      },
+      {
+        "file": "pannello/src/components/AutoCoscienza.tsx",
+        "righe": "80-130, 288-335"
+      },
+      {
+        "file": "pannello/src/lib/panel-sync.ts · pannello/src/lib/casella-ricarica.ts · pannello/src/lib/parla.ts",
+        "righe": "71-100 · 1-125 · 92-134"
+      },
+      {
+        "file": "pannello/src/components/ParlaCasella.tsx",
+        "righe": "30-320"
+      },
+      {
+        "file": "pannello/src/components/aree/Azioni.tsx",
+        "righe": "200-570 (più grep su tutto il file)"
+      },
+      {
+        "file": "pannello/src/lib/cantiere-snello.ts",
+        "righe": "100-362"
+      },
+      {
+        "file": "pannello/src/lib/autopilota.ts",
+        "righe": "28-149"
+      },
+      {
+        "file": "pannello/src/lib/atto-unico.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "pannello/src/components/NumeriReport.tsx",
+        "righe": "40-135, 160-176, 226-238, 333-345, 480-545"
+      },
+      {
+        "file": "pannello/src/components/QuaderniSenior.tsx",
+        "righe": "60-135, 266-282"
+      },
+      {
+        "file": "pannello/src/components/aree/Documenti.tsx",
+        "righe": "60-135, 240-262"
+      },
+      {
+        "file": "pannello/src/components/aree/Plancia.tsx",
+        "righe": "125-200"
+      },
+      {
+        "file": "pannello/src/components/aree/Lavori.tsx",
+        "righe": "1-80"
+      },
+      {
+        "file": "pannello/src/components/aree/EsploraGitHub.tsx",
+        "righe": "25-75"
+      },
+      {
+        "file": "pannello/src/components/Modulo.tsx",
+        "righe": "40-100"
+      },
+      {
+        "file": "pannello/src/components/MacchinaHomeCard.tsx",
+        "righe": "55-135"
+      },
+      {
+        "file": "pannello/src/components/StellePolari.tsx",
+        "righe": "1-135"
+      },
+      {
+        "file": "pannello/src/components/StatoNumeriVault.tsx",
+        "righe": "140-185"
+      },
+      {
+        "file": "pannello/src/components/MemoriaViva.tsx",
+        "righe": "35-70"
+      },
+      {
+        "file": "pannello/src/components/cervello/UtilizzoSenior.tsx",
+        "righe": "25-123"
+      },
+      {
+        "file": "pannello/src/components/cervello/SaluteOnesta.tsx",
+        "righe": "140-165"
+      },
+      {
+        "file": "pannello/src/components/cervello/RadiografiaDiSe.tsx",
+        "righe": "125-140"
+      },
+      {
+        "file": "pannello/src/components/aree/Storico.tsx",
+        "righe": "grep"
+      },
+      {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "righe": "1-130, 438-470, 475-500, 633-668"
+      },
+      {
+        "file": "pannello/src/lib/github-pr-merge.ts",
+        "righe": "47-96"
+      },
+      {
+        "file": "pannello/src/lib/mani.ts",
+        "righe": "50-90"
+      },
+      {
+        "file": "pannello/src/lib/posthog.ts",
+        "righe": "20-57"
+      },
+      {
+        "file": "pannello/src/lib/obsidian.ts",
+        "righe": "20-80"
+      },
+      {
+        "file": "pannello/src/lib/prenotazione-atto.ts",
+        "righe": "30-215 (senza commenti)"
+      },
+      {
+        "file": "pannello/src/lib/panel-sync.ts",
+        "righe": "100-146"
+      },
+      {
+        "file": "pannello/src/lib/lavori-gruppo.ts",
+        "righe": "30-75"
+      },
+      {
+        "file": "pannello/src/lib/memoria-ferma.ts",
+        "righe": "80-100"
+      },
+      {
+        "file": "pannello/src/lib/parla.ts",
+        "righe": "240-260"
+      },
+      {
+        "file": "pannello/src/lib/data-lezione.ts",
+        "righe": "1-41"
+      },
+      {
+        "file": "pannello/src/lib/format.ts",
+        "righe": "255-281"
+      },
+      {
+        "file": "pannello/src/lib/rotte-scriventi.ts",
+        "righe": "1-161 (quasi tutto)"
+      },
+      {
+        "file": "pannello/src/lib/store.ts",
+        "righe": "318-336, 408-430, 690-710 più grep di catch/cache/new Date"
+      },
+      {
+        "file": "pannello/src/lib/vault.ts",
+        "righe": "55-135 più grep"
+      },
+      {
+        "file": "pannello/src/app/api/report/route.ts",
+        "righe": "25-60 (fuori lotto, per il confronto col cron)"
+      },
+      {
+        "file": "pannello/src/app/api/azione-scheda/route.ts",
+        "righe": "1-20 (fuori lotto: percorso con whitelist e controllo '..', ok)"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "pannello/src/lib/store.ts (clearLavori)",
+        "comando": "env -i … SUPABASE_URL=http://fake.invalid node --experimental-strip-types --import hook.mjs prova-FrJj/d.mts",
+        "esito": "DELETE di tutte le righe, errore ingoiato"
+      },
+      {
+        "file": "pannello/src/lib/vault.ts (readRepoFile)",
+        "comando": "env -i … node … prova-FrJj/q.mts",
+        "esito": "legge pannello/README.md da memoria-squadra/../"
+      },
+      {
+        "file": "pannello/src/lib/serratura.ts (decidiAccesso)",
+        "comando": "env -i node --experimental-strip-types (scratchpad)",
+        "esito": "(nel referto privato)"
+      },
+      {
+        "file": "pannello/src/lib/azioni-attesa.ts",
+        "comando": "env -i PATH=\"$PATH\" HOME=\"$HOME\" node --experimental-strip-types /tmp/claude-0/s/895451861981/scratchpad/m04/log/L03-p1.mjs (npx tsx non disponibile: non è installato e non c'è rete)",
+        "esito": "Tabella con pipe escapato: stato spostato e inAttesa false (L03-11). pulisciTitolo toglie #1234 e #1234567 (L03-12). ordinaCoda ordina 10, 9, senza-numero come previsto."
+      },
+      {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "comando": "node --experimental-strip-types --import hook.mjs t.mjs con MARKETPLACE_SUPABASE_URL=http://127.0.0.1:1 (porta locale chiusa) e env -i. Nota: npx tsx non è installato nella copia, ho usato node 22 con un loader di alias",
+        "esito": "Le sette funzioni tornano connected:true con zeri (L04-01)."
+      },
+      {
+        "file": "pannello/src/lib/format.ts, freschezza-intelligence.ts, data-lezione.ts",
+        "comando": "node --experimental-strip-types … t2.mjs e t3.mjs (TZ=UTC)",
+        "esito": "oggiPiacenza e giornoRoma gestiscono bene cambio giorno e ora legale; giorniFra con valore illeggibile torna null; formatta('','euro') = «€ 0» (L04-04)."
+      },
+      {
+        "file": "pannello/src/lib/serratura.ts + rotte-scriventi.ts (copie con estensione .ts negli import)",
+        "comando": "env -i node --experimental-strip-types (scratchpad)",
+        "esito": "(nel referto privato)"
+      },
+      {
+        "file": "pannello (tutto)",
+        "comando": "npm ci --ignore-scripts && npx tsc --noEmit (copia nello scratchpad)",
+        "esito": "tsc verde, nessun errore"
+      },
+      {
+        "file": "pannello (tutto)",
+        "comando": "npx next lint",
+        "esito": "non gira: nessuna configurazione ESLint, chiede di crearla"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "molte route di lettura/metriche (cuore, costo, diagnosi, worker-salute, moduli/lista, intelligence, memoria/auto-coscienza ecc.), heartbeat, decisione-ordine, lavori/annulla",
+        "perche": "tempo e tetto di chiamate: guardati solo i punti caldi per percorsi, scritture e doppio invio"
+      },
+      {
+        "cosa": "sql/lavori-*.sql minori, radar-grafo.json, ARCHITETTURA/LEGGIMI/PIANO/README, globals.css, error/not-found/layout",
+        "perche": "non toccati"
+      },
+      {
+        "cosa": "il comportamento reale in produzione (GitHub collegato, protezione dell'hosting)",
+        "perche": "serve la produzione, vietata"
+      },
+      {
+        "cosa": "tsx non installato nella copia: le prove sono girate con node --experimental-strip-types e un hook che risolve «@/»",
+        "perche": "npx tsx non scarica (certificato)"
+      },
+      {
+        "cosa": "Aggiornato, AnteprimaAllegatiChat, Arsenale, Bacheca, Bussola, BottoneAllegatiChat, CasellaAnteprima, FattiChiave, FinestraComandiSkill, FraseLista, GrafoInfluenza, HomeSezione, ListaProspectHome",
+        "perche": "componenti corti, solo grep su fetch/onClick/disabled; nessun fetch o polling proprio trovato"
+      },
+      {
+        "cosa": "page.tsx fuori dalle righe elencate (circa 3.000 righe: disegno, cassetto conversazioni, persistConversazione, instradamento risposte)",
+        "perche": "file da 4.213 righe; scelti i punti caldi (invio chat, polling, history/popstate); la cura del cambio chat (AR-265/AR-260) letta ma non rieseguita"
+      },
+      {
+        "cosa": "Prove a comando sui difetti",
+        "perche": "nessun difetto è grave o bloccante; i difetti sono dentro componenti React senza funzione pura già estratta, quindi per i medi basta la lettura del codice"
+      },
+      {
+        "cosa": "pannello/src/components/aree/Azioni.tsx righe 570-1253",
+        "perche": "La parte di disegno (JSX) è lunga; ho letto solo logica e handler. I bottoni principali hanno già `disabled={giaPremuto(...)}`."
+      },
+      {
+        "cosa": "RadiografiaDiSe.tsx, NumeriReport.tsx (disegno), Plancia.tsx (disegno), AutoCoscienza",
+        "perche": "Parte JSX lunga, letta solo nei punti con fetch, Date e Number."
+      },
+      {
+        "cosa": "lib: azione-umana, auto-coscienza-umana, azioni-pronte, badge-coerenza, badge-modulo, casella-conversazione, casella-ricarica, cantiere-snello (righe 1-100 e 362-363), ai.ts, atto-unico (60-159)",
+        "perche": "Solo grep di Date e export; sono funzioni pure già coperte da molte prove in cervello/test e senza `new Date` sospetti."
+      },
+      {
+        "cosa": "Componenti piccoli: MarkdownPieno, MarkdownPigro, TestoUmano, ThemeInit, ThemeToggle, Volano, StatoMacchina, RitmoTesto, ScoperteProposte, AreaModuli, AutoCoscienzaArea, NumeriArea, SaluteSitoArea, RadiografiaMarketplace, SchedaProblema",
+        "perche": "Non letti per il limite di chiamate; da grep non mostrano fetch di scrittura né setInterval."
+      },
+      {
+        "cosa": "Quasi tutti gli altri file del lotto (chat-*, comandi*, esito-lettura, esito-scrittura, firma-azione, moduli*, nav, nome-lavoro, onesta-check, pagina-stato, quaderni-vista, radiografia-*, ecc.)",
+        "perche": "Il limite di chiamate mi ha fatto scegliere i punti con rete, segreti e conteggi; sul resto solo grep (esportazioni senza chiamanti, JSON.parse, fetch)."
+      },
+      {
+        "cosa": "Cache di modulo che resta vecchia fra richieste su Vercel",
+        "perche": "Cercati let/Map a livello di file: json-condiviso.ts:12 e format.ts:54 sono innocue, le altre variabili sono in file client. Nessuna cache di dati trovata nel lotto."
+      },
+      {
+        "cosa": "JSON.parse senza try",
+        "perche": "Nei file del lotto sono tutti dentro try/catch (lavori-gruppo, mani, memoria-ferma, parla)."
+      },
+      {
+        "cosa": "NextRequest vero nel middleware.ts",
+        "perche": "tsx non è installato nella copia (npx tenta la rete): è stata eseguita la funzione pura della serratura invece del middleware dentro Next"
+      },
+      {
+        "cosa": "Maiuscole e barra finale sul matcher vero di Next",
+        "perche": "non eseguibile senza Next; per ragionamento Next è case-sensitive sulle rotte. Nota: '/api/report/' con GET passa la serratura come rotta scrivente (corretto)"
+      },
+      {
+        "cosa": "Se PANNELLO_TOKEN e CRON_SECRET valgono lo stesso nell'ambiente Vercel",
+        "perche": "non leggo variabili d'ambiente vere; da questo dipende se L05-01 è attivo oggi"
+      },
+      {
+        "cosa": "Lenti 1, 2, 5, 7 e date/fuso nei file di lib puri",
+        "perche": "radiografia-umana, stato-card, strati, tocco-bersaglio, testi-elenco, sentinelle, spiega-azione, scelta-ab*, recupero-*, rischio-contenuto: letti solo con grep sugli import (tutti importati, tranne usa-caricato), non riga per riga"
+      },
+      {
+        "cosa": "Segreti nel bundle client",
+        "perche": "grep NEXT_PUBLIC su pannello/src: nessuna corrispondenza"
+      },
+      {
+        "cosa": "i 16 file di prova *.test.mts in pannello/src/lib e l'icona pubblica",
+        "perche": "non sono nei lotti di M04"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "M04-001",
+      "trovato_da": "L01",
+      "repo": "ad-mycity",
+      "dimensione": "doppio invio / errori ingoiati / affidabilità",
+      "titolo": "Il tasto «svuota» cancella per sempre tutti i lavori, anche quelli in corso, e dice ok anche se è fallito",
+      "severita": "grave",
+      "file": "pannello/src/app/api/lavori/route.ts:58-64 · pannello/src/lib/store.ts:569-575 · pannello/src/app/page.tsx:2113-2116",
+      "descrizione": "DELETE /api/lavori chiama clearLavori, che manda un DELETE vero su `lavori?id=not.is.null`: butta via ogni riga (in_attesa, in_corso, azioni approvate, storico). Il risultato di sbFetch non viene guardato, quindi la route risponde sempre {ok:true}. Il client (page.tsx 2115) azzera la lista a video prima e ignora l'esito con `.catch(()=>{})`. Lo stesso schema vale per DELETE /api/diario (diario/route.ts:25-33). Contraddice la regola «non si cancella mai, si archivia».",
+      "impatto": "Nicola preme «Svuota» col telefono: spariscono anche un'azione approvata in coda e quella che il worker sta eseguendo, senza storico. Se il database rifiuta, la lista a video resta vuota ma i lavori ci sono ancora e tornano al ricarico.",
+      "fix": "Sostituire il DELETE con un annullamento (stato=annullato) dei soli lavori fatti/annullati/errore, con nota; restituire ok:false se sbFetch non è ok; il client aspetta l'esito prima di svuotare la lista.",
+      "causa_radice": "Funzione di pulizia scritta prima della regola «archivia, non cancellare»; helper di scrittura che non riporta l'esito (tipo void).",
+      "prova": "env -i PATH=$PATH HOME=$HOME SUPABASE_URL=http://fake.invalid SUPABASE_SERVICE_KEY=k node --no-warnings --experimental-strip-types --import <hook di risoluzione @/> prova-FrJj/d.mts (fetch finto che risponde 500)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Uscita: `collegata: true`, `clearLavori -> undefined errore: nessuno (ingoiato)`, e l'unica chiamata partita è `DELETE http://fake.invalid/rest/v1/lavori?id=not.is.null`, cioè cancellazione di tutte le righe, e con risposta 500 nessun errore sale alla route. (script in /tmp/claude-0/s/895451861981/scratchpad/m04/prova-FrJj/d.mts)",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-002",
+      "trovato_da": "L04",
+      "repo": "ad-mycity",
+      "dimensione": "stati di caricamento/vuoto/errore",
+      "titolo": "Se il database del marketplace non risponde, sette schede mostrano «connesso, zero ordini» invece di «non riesco a leggere»",
+      "severita": "grave",
+      "file": "pannello/src/lib/marketplace-db.ts:128-130 · pannello/src/lib/marketplace-db.ts:371-436 · pannello/src/lib/marketplace-db.ts:438-466 · pannello/src/lib/marketplace-db.ts:475-560 · pannello/src/lib/marketplace-db.ts:562-620 · pannello/src/lib/marketplace-db.ts:633-660 · pannello/src/lib/marketplace-db.ts:669-745 · pannello/src/lib/marketplace-db.ts:754-776",
+      "descrizione": "selectRows (righe 128-130) butta via il campo ok e restituisce [] quando la query fallisce (rete, 401, 5xx, RLS). Sette funzioni la usano (retention, orari di punta, salute negozi, catalogo, margine reale, riconciliazione payout, acquisizione) e nessuna controlla l'esito: un guasto diventa uno «zero vero» con connected:true. Solo getMetriche e i carrelli usano selectRowsEsito.",
+      "impatto": "Supabase ha un'ora di guasto o la chiave scade: «Margine reale» dice 0 ordini pagati in 30 giorni, «Salute negozi» 0 negozi, «Catalogo» 0 prodotti, con l'indicatore di connessione acceso. Nicola legge «nessuno compra» invece di «sono cieco».",
+      "fix": "Far restituire a queste funzioni {connected:true, letto:false, errore} quando selectRowsEsito.ok è false (o un helper che lancia e finisce nel catch esistente); le schede mostrano «non riesco a leggere».",
+      "causa_radice": "Il wrapper retro-compatibile è rimasto in uso per sette funzioni quando è nato selectRowsEsito; la migrazione si è fermata a metà.",
+      "prova": "env -i … MARKETPLACE_SUPABASE_URL=http://127.0.0.1:1 MARKETPLACE_SUPABASE_KEY=x node --experimental-strip-types --import ./hook.mjs t.mjs (sette funzioni contro porta locale chiusa, nessun servizio vero)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Tutte e sette tornano connected:true con zeri: getMargineReale {ordini_paid_30g:0}, getHealthNegozi {totale:0, negozi:[]}, getCatalogo {totale_prodotti:0}, getRetention {clienti_paganti:0}, getAcquisizione {clienti_totali:0}, getPatternOrari {totale:0}, getRiconciliazionePayout {ordini_con_incasso:0}. Nessun errore riportato.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-003",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "dimensione": "sicurezza delle API",
+      "titolo": "Il report della sera, lanciato dal cron di Vercel, viene respinto dal cancello e non parte mai",
+      "severita": "grave",
+      "file": "pannello/vercel.json:7-9 · pannello/src/lib/serratura.ts:99-146 · pannello/src/lib/rotte-scriventi.ts:143-157 · pannello/src/app/api/report/route.ts:36-47",
+      "descrizione": "La rotta del report è nell'elenco delle rotte che scrivono anche con una lettura, quindi la serratura la tratta come una scrittura; a differenza del battito non è fra le esentate. Il cron di Vercel manda una GET con «Authorization: Bearer CRON_SECRET», ma la serratura, per le chiamate di macchina, accetta solo il token del Pannello (PANNELLO_TOKEN, un'altra variabile): risponde 401 prima che la route confronti CRON_SECRET (route.ts:40-45). La difesa nella route c'è ma il cron non ci arriva mai.",
+      "impatto": "Ogni giorno alle 19:07 il cron chiama /api/report?genera=giornaliero e prende 401: il report giornaliero via Pannello non viene mai accodato, e nessuno lo vede perché il cron fallisce senza rumore. Succede a meno che PANNELLO_TOKEN valga lo stesso di CRON_SECRET, cosa che non ho potuto verificare.",
+      "fix": "Mettere /api/report in ESENTI con una difesa che accetta Bearer CRON_SECRET (lo stesso schema di difesaBattito, fail-closed senza segreto), oppure far accettare alla serratura il Bearer CRON_SECRET per le rotte-cron. Aggiungere la voce al test c1-porta-aperta-per-default.",
+      "causa_radice": "È nato dalla cura della serratura sulle letture che scrivono: quella cura ha esentato solo il battito, e nessuna prova ha simulato la chiamata vera del cron (GET senza intestazioni del browser, Bearer CRON_SECRET).",
+      "prova": "cartella nuova prova-1a2i nello scratchpad con serratura.ts e rotte-scriventi.ts copiati; env -i node --experimental-strip-types p.mts: decidiAccesso({metodo:'GET', percorso:'/api/report', header:{authorization:'Bearer CRONSEG'}, tokenAtteso:'altro'}) e con tokenAtteso assente",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "GET /api/report con Bearer CRON_SECRET → ammessa=false, sia con PANNELLO_TOKEN diverso sia con PANNELLO_TOKEN assente.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-004",
+      "trovato_da": "L05",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "sicurezza delle API",
+      "repo": "ad-mycity",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": false,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "M04-005",
+      "trovato_da": "L01",
+      "repo": "ad-mycity",
+      "dimensione": "sicurezza delle API",
+      "titolo": "Nella scheda quaderni si può uscire dalla cartella dei quaderni con «../» e leggere altri file .md",
+      "severita": "medio",
+      "file": "pannello/src/app/api/memoria/quaderni/route.ts:40-44 · pannello/src/lib/vault.ts:103-116",
+      "descrizione": "Il parametro `senior` viene solo privato dell'eventuale «.md» e messo in `memoria-squadra/${senior}.md`; nessun controllo su «..» o «/». In modalità disco (GitHub non collegato) readRepoFile fa path.join sulla radice e legge il file. Con GitHub collegato la stringa va codificata nell'URL dell'API contents, quindi probabilmente 404, ma non è verificato.",
+      "impatto": "In locale o se il token GitHub manca, `?senior=../pannello/README` restituisce un file fuori da memoria-squadra. Limitato ai .md.",
+      "fix": "Validare `senior` con /^[A-Za-z0-9_-]+$/ e rispondere 400 altrimenti.",
+      "causa_radice": "I controlli anti-traversal ci sono in azione-scheda, consegne, contenuti ma non in questa route: ognuna li riscrive a mano.",
+      "prova": "node --experimental-strip-types --import hook.mjs prova-FrJj/q.mts con env -i (chiama readRepoFile('memoria-squadra/../pannello/README.md'))",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Uscita: «LETTO fuori da memoria-squadra: # Pannello di Controllo — AD MyCity …», cioè il file pannello/README.md è stato letto passando da memoria-squadra/../.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-006",
+      "trovato_da": "L01",
+      "repo": "ad-mycity",
+      "dimensione": "errori ingoiati / stati di errore",
+      "titolo": "«Recupera lavori» dice ok e «nessun lavoro da rimettere» anche quando le scritture sono fallite",
+      "severita": "medio",
+      "file": "pannello/src/app/api/lavori/recupera/route.ts:56-64 · pannello/src/app/api/lavori/recupera/route.ts:76-80",
+      "descrizione": "Se `patch.ok` è falso il contatore n non sale e non si registra nulla. A fine ciclo, con tutti i PATCH falliti, la risposta è {ok:true, recuperati:0, messaggio:'Nessun lavoro da rimettere in coda.'}. Anche una eccezione di rete nel fetch non è catturata (la route esplode con 500 senza messaggio).",
+      "impatto": "Il database rifiuta le scritture e Nicola legge «nessun lavoro da rimettere»: pensa che la coda sia pulita mentre i lavori restano bloccati in_corso.",
+      "fix": "Contare i PATCH falliti, rispondere ok:false/502 e dire «N non rimessi in coda»; try/catch sulle fetch.",
+      "causa_radice": "Il codice conta solo i successi.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice: nessun ramo else per patch.ok falso.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-007",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "dimensione": "stati di caricamento/vuoto/errore",
+      "titolo": "Se la lettura salta, Intelligence e Governo dell'AD mostrano «niente» e cancellano ciò che c'era",
+      "severita": "medio",
+      "file": "pannello/src/components/Intelligence.tsx:51-57 · pannello/src/components/GovernoAD.tsx:57-70",
+      "descrizione": "Ogni lettura finisce con .catch(() => ({presente:false,testo:\"\"})) (Intelligence) o .catch(() => ({decisioni:[]})) / ({righe:[],lavori:[]}) / ({feed:[]}) (GovernoAD). Un errore di rete o un 500 diventa un elenco vuoto, viene scritto nello stato al posto del dato buono, e GovernoAD aggiunge anche setAggAt(Date.now()), cioè «Aggiornato adesso». Il Pannello ha già la regola giusta in lib/casella-ricarica.ts (cosaMostrare, caso «non-letto»), usata solo da QuaderniSenior.",
+      "impatto": "Nicola guarda dal telefono la «Diretta agenti» con rete debole: al ripasso automatico di 8 secondi un fetch cade, la lista dei lavori degli agenti sparisce e sotto c'è scritto «aggiornato adesso». Sembra che nessun agente stia lavorando.",
+      "fix": "Usare cosaMostrare: se il fetch fallisce o r.ok è falso, tenere l'ultimo dato e mostrare «Non sono riuscito a leggere, riprova», senza toccare aggAt.",
+      "causa_radice": "La cura di AR-263 è stata applicata a una casella sola (QuaderniSenior) e non alle sorelle che hanno lo stesso schema.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice: nessun controllo di r.ok né ramo di errore visibile.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-008",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "dimensione": "stati di caricamento/vuoto/errore",
+      "titolo": "Con una sola lettura fallita la casella «Stato worker» sparisce, e con lei il tasto per riavviare il worker",
+      "severita": "medio",
+      "file": "pannello/src/components/DiagnosticaWorker.tsx:64-71 · pannello/src/components/DiagnosticaWorker.tsx:126 · pannello/src/components/CuoreMacchina.tsx:58-72",
+      "descrizione": "carica() fa .catch(() => setD(null)) e più giù c'è if (!d) return null. Se /api/worker-salute non risponde, anche solo una volta al ripasso di 30 secondi, la card sparisce, compresi «Riavvia worker» e «Sblocca coda» (righe 230-241). CuoreMacchina fa lo stesso: tre fetch con .catch(() => {}) e if (!c) return null; se la prima lettura fallisce non compare nulla e non si sa perché.",
+      "impatto": "Il worker è giù e l'app lo sente: la risposta di salute arriva con errore, la card sparisce, e Nicola dal telefono non trova più né l'allarme né il bottone che servirebbero in quel momento.",
+      "fix": "Se d è null dopo un errore, mostrare una card «Non riesco a leggere lo stato del worker · Riprova» tenendo il bottone Riavvia; in caso di errore tenere l'ultimo d invece di azzerarlo.",
+      "causa_radice": "Il valore null è usato sia per «non ancora letto» sia per «lettura fallita», e null a schermo diventa assenza.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice: catch che azzera lo stato e return null senza alternativa.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-009",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "dimensione": "stato perso cambiando chat/tab",
+      "titolo": "Nella chat della casella, l'avviso «ci sta mettendo troppo» entra nella conversazione come se l'avesse scritto l'AD",
+      "severita": "medio",
+      "file": "pannello/src/components/ChatCasella.tsx:26-55 · pannello/src/components/ChatCasella.tsx:175-183 · pannello/src/components/ChatCasella.tsx:143 · pannello/src/lib/parla.ts:92-134",
+      "descrizione": "Allo scadere del tempo attendiLavoro restituisce messaggioLavoroInCorso(tipo) e invia() lo aggiunge a msgs come messaggio normale dell'assistente (riga 182). Da lì finisce nella «storia» (riga 143, «AD: …») mandata al worker col messaggio successivo. La copia in lib/parla.ts (attendiEsitoLavoro) separa invece il caso con definitiva:false proprio per non farlo entrare nella conversazione.",
+      "impatto": "Un giro da 45 minuti: dopo la scadenza la chat mostra «ci sta ancora lavorando…» come risposta dell'AD, e il messaggio dopo porta al worker questa frase come cosa detta da lui.",
+      "fix": "Far restituire anche qui {testo, definitiva}; se non è definitiva non si aggiunge a msgs ma si mostra come avviso temporaneo. Meglio ancora, riusare attendiEsitoLavoro (vedi M04-042).",
+      "causa_radice": "Logica di attesa copiata in due posti: nel secondo non è arrivata la correzione del primo.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice: in invia() l'esito di attendiLavoro va sempre in setMsgs senza distinguere la scadenza.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-010",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "dimensione": "velocità",
+      "titolo": "Chiudendo la chat della casella mentre aspetta, il controllo ogni 1,5 secondi continua fino a 45 minuti",
+      "severita": "medio",
+      "file": "pannello/src/components/ChatCasella.tsx:26-55 · pannello/src/components/ChatCasella.tsx:175-177 · pannello/src/lib/comandi.ts:24-27",
+      "descrizione": "attendiLavoro è un while senza segnale di stop: non guarda lo smontaggio del componente né document.hidden. Dopo «chiudi» (onChiudi) o con la scheda nascosta continua a chiamare /api/lavori/dettagli ogni 1,5 s per 5 minuti (chat) o 45 minuti (giro): fino a circa 1.800 richieste da un solo invio. Alla fine scrive in setMsgs di un componente non più montato. Riaprendo la casella, la nuova istanza ha inviando=false e permette un secondo invio mentre il primo è ancora vivo.",
+      "impatto": "Nicola manda un messaggio dalla casella, la chiude e passa a un'altra scheda: il telefono continua a interrogare il database ogni secondo e mezzo per minuti, con batteria e dati mobili consumati.",
+      "fix": "Passare un AbortSignal o un ref «attivo» azzerato nel cleanup di useEffect, fermare il ciclo con la scheda nascosta (riprendere al ritorno), allungare il passo dopo i primi 30 secondi.",
+      "causa_radice": "Il ciclo di attesa vive fuori dal ciclo di vita del componente.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice: nessun cleanup, nessun controllo di visibilità nel ciclo.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-011",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "dimensione": "velocità",
+      "titolo": "Il controllo dei lavori ogni 0,8 secondi non aspetta la risposta precedente e continua con la scheda nascosta",
+      "severita": "medio",
+      "file": "pannello/src/app/page.tsx:2978-3069 · pannello/src/app/page.tsx:2668-2682 · pannello/src/app/page.tsx:2253-2259",
+      "descrizione": "Mentre arriva una risposta (loading o pendente) il setInterval chiama carica() ogni 800 ms; carica() fa in fila /api/lavori e poi /api/lavori/dettagli, senza guardia «una lettura è già in volo». In più il canale SSE lancia carica() a ogni ping (ogni 120 ms). Se il server impiega più di 0,8 s le richieste si accumulano. Nessuno di questi intervalli (800 ms, 8 s lavori, 8 s conversazioni, 60 s stato) si ferma con document.hidden: il controllo di visibilità c'è solo per riprendere (riga 2673).",
+      "impatto": "Su rete 3G, mentre l'AD risponde, partono due o tre letture sovrapposte di tutta la lista lavori; con la scheda in background la batteria viene consumata senza che Nicola veda nulla.",
+      "fix": "Aggiungere un flag «inVolo» in carica() (salta il tick se vero) e un controllo document.visibilityState === 'visible' nel tick; passare a un timeout ricorsivo invece del setInterval.",
+      "causa_radice": "Il polling è nato come setInterval semplice e ha accumulato ping, eventi e pendenti senza un punto unico che li coordini.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice: nessun flag in volo e nessun controllo di hidden nel tick.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-012",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "stati di caricamento/vuoto/errore",
+      "titolo": "Sulla home, se la radiografia non si legge, la riga «Radiografia macchina» dice «0 aperti» col pallino verde",
+      "severita": "medio",
+      "file": "pannello/src/components/MacchinaHomeCard.tsx:77 · pannello/src/components/MacchinaHomeCard.tsx:92-95",
+      "descrizione": "Riga 77: `difetti = rad?.collegato ? ...length : 0`. Se la fetch fallisce (jsonCondiviso va in catch e dà null) o se collegato è falso, difetti vale 0. Il voto è NaN, quindi alla riga 94 il semaforo diventa «verde» e la scritta «0 aperti». Un dato non letto passa per zero e per verde. Le altre due righe vicine (Salute sito) invece dicono «conto non leggibile» e restano gialle. In più «non chiuso» è riscritto a mano (`x.stato !== \"chiuso\"`) invece di usare `eChiuso` di cantiere-snello.",
+      "impatto": "Cade la rete per un minuto: Nicola apre la home e legge «Radiografia macchina · 0 aperti» in verde, mentre i difetti aperti sono centinaia.",
+      "fix": "Se rad è null o non collegato: stat «non leggibile», semaforo giallo. Per il conto usare `contoCantiere(...).da_fare` e guardare `letto`.",
+      "causa_radice": "Il caso «non letto» è stato curato per Salute sito ma non per la riga gemella.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice; non eseguito perché è dentro un componente React.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-013",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "stati di caricamento/vuoto/errore",
+      "titolo": "In Unit economics, se il margine per ordine manca, la scheda diventa rossa come se si perdesse denaro",
+      "severita": "medio",
+      "file": "pannello/src/components/NumeriReport.tsx:487-491 · pannello/src/components/NumeriReport.tsx:521-525",
+      "descrizione": "`cm = Number(unit.cm_per_ordine ?? unit.margine_per_ordine)` dà NaN se i due campi mancano. `pos = cm >= 0` con NaN vale false, quindi box rosso, importo rosso e «—». Con `null` Number dà 0 e il box è verde con «€0». Stessa logica per il margine REALE (riga 521). Il resto del file usa `eur()` proprio per non mostrare NaN, ma il colore no.",
+      "impatto": "Il dato dell'unit economics non è arrivato: Nicola vede un riquadro rosso «Margine di contribuzione / ordine —» e pensa di perdere su ogni ordine.",
+      "fix": "`const ok = Number.isFinite(cm); const pos = ok && cm >= 0;` e grigio neutro quando il dato non c'è.",
+      "causa_radice": "Il controllo NaN è stato messo nel formato del numero ma non nella scelta del colore.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice. In JS `NaN >= 0` è false.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-014",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "liste vecchie",
+      "titolo": "L'Archivio documenti sparisce e ricompare con la rotellina ogni minuto, e un errore di rete lo svuota",
+      "severita": "medio",
+      "file": "pannello/src/components/aree/Documenti.tsx:77-85 · pannello/src/components/aree/Documenti.tsx:244-248",
+      "descrizione": "`caricaElenco` fa `setCaricaLista(true)` a ogni ripasso (usePanelRefresh ogni 60 s, a ogni segnale, a ogni ritorno sulla scheda). Alla riga 244 `caricaLista` sostituisce tutta la lista con «Carico i documenti…». Chi sta scorrendo perde la posizione. Se il ripasso fallisce, `.catch(() => setGruppi([]))` svuota l'elenco già mostrato e compare «Nessun documento».",
+      "impatto": "Nicola sta cercando un report nell'Archivio sul telefono: dopo un minuto la lista scompare per un attimo e torna in cima. Se in quel momento la rete balbetta, resta «Nessun documento».",
+      "fix": "Spinner solo se `gruppi` è ancora vuoto. Nel catch tenere i gruppi precedenti e mostrare una nota «non aggiornato». Stesso schema già usato in Modulo.tsx (`prev ?? []`).",
+      "causa_radice": "Il refresh periodico riusa il caricamento iniziale senza distinguere il ripasso silenzioso.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-015",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "stato perso cambiando chat/tab",
+      "titolo": "Aprendo due quaderni di fila, può comparire il testo del primo sotto il nome del secondo",
+      "severita": "medio",
+      "file": "pannello/src/components/QuaderniSenior.tsx:100-123 · pannello/src/components/QuaderniSenior.tsx:276-298",
+      "descrizione": "`apriQuaderno` fa `setAperto(B)`, poi la fetch. Se la fetch di A (lanciata prima) torna dopo quella di B, `setDettaglio(A)` sovrascrive. Il riquadro del quaderno B mostra gli esiti di A e passa il loro contesto a ParlaCasella (riga ~297). Non c'è un identificativo di richiesta e `dettaglio` non porta il nome del senior confrontato con `aperto`. Anche `setCaricaDett(false)` della prima risposta spegne la rotella della seconda.",
+      "impatto": "Tocchi «finanza», poi subito «marketing» con rete lenta: sotto «marketing» leggi l'esito di finanza, e la chat contestuale parla del quaderno sbagliato.",
+      "fix": "Ref con contatore di richiesta (stesso schema di RicercaGlobale: `mine !== reqId.current` scarta), oppure ignorare la risposta se `aperto` è cambiato.",
+      "causa_radice": "Fetch senza guardia di sorpasso, a differenza di RicercaGlobale che ce l'ha.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-016",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "stati di caricamento/vuoto/errore",
+      "titolo": "Un singolo errore di rete svuota la card «Memoria viva» e la dichiara «non collegata», con la scritta «aggiornato adesso»",
+      "severita": "medio",
+      "file": "pannello/src/components/MemoriaViva.tsx:40-55",
+      "descrizione": "`.catch(() => ({collegato:false}))` converte l'errore in una risposta vera. Poi `setAttivita(null)`, `setCollegato(false)` e `setAggAt(Date.now())` sovrascrivono il dato buono anche nei refresh silenziosi ogni 90 s. Lo stesso schema è in StatoNumeriVault.tsx:56, 101, 205 (okr, piani, stato).",
+      "impatto": "Un blip di rete mentre il telefono cambia cella: la card che mostrava l'ultimo briefing passa a «memoria non collegata» e l'orario dice «adesso».",
+      "fix": "Nel catch non toccare lo stato e non aggiornare aggAt. Se non c'è mai stato dato, mostrare «non sono riuscito a leggere».",
+      "causa_radice": "L'errore è trasformato in un valore di dominio («non collegato») invece di essere un errore.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-017",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "navigazione e tasto indietro",
+      "titolo": "La ricerca globale mostra risultati che non si possono toccare e il pannello non si chiude",
+      "severita": "medio",
+      "file": "pannello/src/components/RicercaGlobale.tsx:47-53 · pannello/src/components/RicercaGlobale.tsx:62-73 · pannello/src/components/RicercaGlobale.tsx:16-21",
+      "descrizione": "Ogni risultato è un `<div>` con file e riga: nessun link, nessun onClick, nessun salto al documento. Il menu a tendina nell'header (`absolute z-50`, alto fino a 20rem) resta aperto finché la query non scende sotto 2 caratteri: niente chiusura con Esc, né toccando fuori. L'input ha solo il placeholder, senza `aria-label`. Se si cancella il testo mentre una richiesta è in volo, `reqId` non viene aumentato e la risposta tardiva riempie `risultati` a pannello chiuso.",
+      "impatto": "Nicola cerca «Garetti» dal telefono, vede dieci righe che non portano da nessuna parte, e il menu copre la pagina finché non cancella a mano il testo.",
+      "fix": "Rendere ogni riga un bottone che apre il documento (stesso evento vai/sub usato da Documenti), chiudere con Esc e al tocco fuori, `aria-label` sul campo, incrementare `reqId` quando la query è corta.",
+      "causa_radice": "Il componente è nato come anteprima e non ha mai ricevuto l'azione di apertura.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice: nessun onClick sui risultati.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-018",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "errori runtime",
+      "titolo": "Gli «ordini degli ultimi 7 giorni» vengono mostrati con l'etichetta «consegnati»",
+      "severita": "medio",
+      "file": "pannello/src/components/StellePolari.tsx:15-18",
+      "descrizione": "`const c = n(\"consegne_7g\") ?? n(\"ordini_7g\")` e poi `${c} consegnati · 7g`. Se manca `consegne_7g`, il numero degli ordini (anche non consegnati) esce come «consegnati». In più `n()` fa `Number(...)` senza controllo: una stringa non numerica, o `\"\"` (che diventa 0), dà «NaN consegnati» o «0% conv.».",
+      "impatto": "La Stella «ordini» dice «12 consegnati · 7g» quando 12 sono ordini fatti e 4 sono ancora per strada: il numero che guida la rotta è gonfiato.",
+      "fix": "Etichetta diversa per il ripiego («12 ordini · 7g») e `n()` che restituisce null se `!Number.isFinite`.",
+      "causa_radice": "Il ripiego tra due metriche diverse condivide la stessa etichetta.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice. Non ho verificato se la route /api/metriche manda sempre consegne_7g.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-019",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "velocità",
+      "titolo": "La corsia Azioni lancia otto richieste ogni 15 secondi quando c'è una PR da firmare, e raddoppia a ogni ritorno sulla scheda",
+      "severita": "medio",
+      "file": "pannello/src/components/aree/Azioni.tsx:249-276 · pannello/src/components/aree/Azioni.tsx:308-320",
+      "descrizione": "Il tick chiama `carica()` più `caricaContorno()`, che fa 6 fetch più `fetchBriefingVivo`. Con `haMergePrAperta` l'intervallo è 15 s. Sullo stesso evento `focus` e `visibilitychange` partono due ricariche uguali (listener su entrambi), e `usePanelSync` ne aggiunge una per ogni sync. Nessuna richiesta viene scartata se la precedente non è finita, quindi su rete lenta si accumulano.",
+      "impatto": "Sul telefono con 4G debole, tenere aperta Azioni con una PR in attesa consuma batteria e dati e può far comparire dati vecchi che arrivano dopo quelli nuovi.",
+      "fix": "Un solo ricaricatore con guardia «già in corso», un solo listener (visibilitychange), e `caricaContorno` a 60 s anche con la PR aperta (solo `carica` a 15 s).",
+      "causa_radice": "Nessun coordinamento fra i tre canali di refresh.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice. Non ho misurato il traffico reale.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-020",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "errori runtime",
+      "titolo": "Nella coda azioni, un «|» dentro una cella sposta le colonne e un'azione da firmare può sparire",
+      "severita": "medio",
+      "file": "pannello/src/lib/azioni-attesa.ts:277-313",
+      "descrizione": "`parseTabella` divide la riga con `line.split(\"|\")` e non conosce `\\|`. Se una cella (es. il contenuto) contiene un pipe escapato, tutte le celle dopo scorrono a destra: `stato` prende il valore della colonna canale e `inAttesa` diventa false.",
+      "impatto": "Un senior scrive nel contenuto «bonifico | importo da confermare»: la card 🔴 sparisce dalla lista «Da firmare» e Nicola non sa che esiste. Oggi nel file vero nessuna riga ha `\\|`, quindi è un rischio e non un danno già avvenuto.",
+      "fix": "Dividere con `(?<!\\\\)\\|` e poi sostituire `\\|` con `|` nelle celle. Aggiungere un controllo: se le colonne sono più di 10, segnalare la riga invece di leggerla storta.",
+      "causa_radice": "Parser di tabelle fatto a mano.",
+      "prova": "cd /tmp/claude-0/s/895451861981/scratchpad/m04/log && env -i PATH=\"$PATH\" HOME=\"$HOME\" node --experimental-strip-types L03-p1.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Riga `| 43 | … | a \\| b | email | non in attesa, fatto |` esce con stato \"email\" e inAttesa:false (le colonne sono sfasate di una).",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-021",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "stato perso cambiando chat/tab",
+      "titolo": "Il titolo di un'azione perde il numero d'ordine, e due rimborsi diversi sembrano la stessa card",
+      "severita": "medio",
+      "file": "pannello/src/lib/azioni-attesa.ts:86-93",
+      "descrizione": "`pulisciTitolo` toglie ogni `#<cifre>` e ogni numero di 7+ cifre dal titolo. «Rimborsa l'ordine #1234567 di 12,50 €» diventa «Rimborsa l'ordine di 12,50 €». Due rimborsi per ordini diversi con lo stesso importo mostrano lo stesso titolo (gli id interni restano diversi perché derivano dal titolo grezzo).",
+      "impatto": "Nicola vede due card 🔴 «Rimborsa l'ordine di 12,50 €» e non sa quale ordine sta approvando.",
+      "fix": "Togliere solo i `#N` che sono numeri-card di coda (inizio titolo, seguiti da «—»), non quelli nel testo. Lasciare i numeri d'ordine.",
+      "causa_radice": "La pulizia delle sigle interne è troppo larga e non distingue un numero d'ordine da un numero di PR.",
+      "prova": "cd /tmp/claude-0/s/895451861981/scratchpad/m04/log && env -i PATH=\"$PATH\" HOME=\"$HOME\" node --experimental-strip-types L03-p1.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "pulisciTitolo(\"Rimborsa ordine #1234 al cliente\") = \"Rimborsa ordine al cliente\"; il titolo con #1234567 esce come \"Rimborsa l'ordine di 12,50 €\".",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-022",
+      "trovato_da": "L04",
+      "repo": "ad-mycity",
+      "dimensione": "stati di caricamento/vuoto/errore",
+      "titolo": "Le tre rotte che leggono il marketplace mostrano liste vuote e grafici piatti quando la lettura fallisce",
+      "severita": "medio",
+      "file": "pannello/src/lib/marketplace-db.ts:83-86 · pannello/src/app/api/marketplace/lista/route.ts:59-85 · pannello/src/app/api/anomalie/route.ts:26 · pannello/src/app/api/metriche/trend/route.ts:14",
+      "descrizione": "marketplaceSelect passa per selectRows e ha lo stesso difetto di M04-002: lista negozi/clienti/ordini, anomalie e trend ricevono [] sia per «nessun dato» sia per «lettura fallita». Le rotte sono fuori dal mio lotto: ho letto solo l'import e le chiamate.",
+      "impatto": "Con il database in errore la rotta anomalie non trova ordini e conclude «nessuna anomalia»: verde mentre è cieca.",
+      "fix": "Esporre marketplaceSelectEsito con {rows, ok} e farlo usare alle rotte per rispondere 502 o {letto:false}; poi togliere marketplaceSelect.",
+      "causa_radice": "Il wrapper che butta l'esito è nell'API pubblica del modulo.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: marketplaceSelect = selectRows = .rows. Le rotte chiamanti non le ho aperte.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-023",
+      "trovato_da": "L04",
+      "repo": "ad-mycity",
+      "dimensione": "velocità",
+      "titolo": "Le chiamate al database, a PostHog e a Resend non hanno limite di tempo: una risposta appesa blocca la pagina fino al 504",
+      "severita": "medio",
+      "file": "pannello/src/lib/marketplace-db.ts:29 · pannello/src/lib/marketplace-db.ts:66 · pannello/src/lib/marketplace-db.ts:101 · pannello/src/lib/posthog.ts:27 · pannello/src/lib/mani.ts:66 · pannello/src/lib/prenotazione-atto.ts:40-47",
+      "descrizione": "obsidian.ts, github.ts, github-pr-merge.ts e mani-n8n.ts hanno il timeout (5-20 s). Queste fetch no. selectRowsEsito è chiamata in parallelo da molte schede, quindi un database lento le tiene tutte appese fino al limite di Vercel. prenotaChiave (il freno contro la doppia approvazione) usa un fetch nudo: se si appende, l'approvazione resta in attesa.",
+      "impatto": "Supabase risponde in 40 secondi: il Pannello su telefono gira a vuoto e poi dà 504, invece di «non riesco a leggere» dopo 5-8 secondi.",
+      "fix": "Un unico fetchConTimeout(url, opts, ms) con AbortSignal.timeout, usato da marketplace-db, posthog, mani e prenotazione-atto.",
+      "causa_radice": "Il timeout è stato aggiunto file per file dopo ogni incidente; non esiste un fetch comune.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "grep AbortSignal|timeout sui sei file: compare solo in github.ts, mani-n8n.ts e (AbortController) github-pr-merge.ts.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-024",
+      "trovato_da": "L04",
+      "repo": "ad-mycity",
+      "dimensione": "errori runtime",
+      "titolo": "Un valore vuoto in un contatore economico viene mostrato come «€ 0» o «0%» invece del trattino",
+      "severita": "medio",
+      "file": "pannello/src/lib/format.ts:257-281",
+      "descrizione": "Il commento dice che la guardia evita il finto importo per stringhe vuote, ma Number(''), Number('  '), Number([]) e Number(false) valgono 0, non NaN, e passano. formatta('','euro') torna «€ 0», formatta('','perc') «0%». Inoltre formatta(1234.5,'euro') dà «€ 1234,5»: niente due decimali né separatore delle migliaia. La copia in app/page.tsx:851 è già nota (AR-1110).",
+      "impatto": "Una metrica che arriva come stringa vuota compare come «€ 0» invece di «—»: Nicola legge un incasso di zero euro che non esiste.",
+      "fix": "Scartare stringhe vuote o di soli spazi prima della conversione (→ «—»); usare minimumFractionDigits:2 per l'euro.",
+      "causa_radice": "La guardia controlla isNaN, ma Number() trasforma il vuoto in 0 prima di arrivarci.",
+      "prova": "node --experimental-strip-types … formatta('', 'euro')",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "[\"€ 0\",\"€ 0\",\"0%\",\"€ 0\",\"€ 0\"] per '', '  ', ''(perc), [], false; atteso «—». formatta(1234.5,'euro') = «€ 1234,5».",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-025",
+      "trovato_da": "L04",
+      "repo": "ad-mycity",
+      "dimensione": "liste vecchie",
+      "titolo": "Retention, catalogo, salute negozi e acquisizione leggono solo 10.000 righe senza ordine e non avvisano se ce ne sono di più",
+      "severita": "medio",
+      "file": "pannello/src/lib/marketplace-db.ts:374 · pannello/src/lib/marketplace-db.ts:441 · pannello/src/lib/marketplace-db.ts:479-481 · pannello/src/lib/marketplace-db.ts:566-568 · pannello/src/lib/marketplace-db.ts:757",
+      "descrizione": "Le query hanno limit=10000 e selectRows scarta troncato e totale che selectRowsEsito calcola apposta. Oltre la soglia le righe tagliate sono scelte da PostgREST senza order, quindi arbitrarie: repeat rate, ordini per cliente e best seller diventano sbagliati senza segnale.",
+      "impatto": "A 12.000 ordini la repeat rate è calcolata su un sottoinsieme a caso e la scheda non lo dice.",
+      "fix": "Usare selectRowsEsito con contaTotale, aggiungere order=created_at.desc, mostrare «dati parziali» quando troncato è true.",
+      "causa_radice": "Lo stesso wrapper di M04-002 nasconde il flag di troncamento.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: selectRows ritorna .rows e scarta troncato; le query citate non hanno order.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-026",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "dimensione": "liste vecchie",
+      "titolo": "Due azioni eseguite quasi insieme possono cancellare una la riga dell'altra nel registro delle azioni",
+      "severita": "medio",
+      "file": "pannello/src/lib/store.ts:705-710",
+      "descrizione": "logAzione legge tutta la lista azioni_log, aggiunge una voce, e riscrive l'intero valore (massimo 200 voci) con setImpostazione. Non c'è controllo di versione. Due chiamate parallele (l'autopilota e un clic di Nicola) leggono la stessa lista e la seconda scrittura cancella la voce della prima.",
+      "impatto": "Una azione realmente eseguita non compare nel registro, quindi Nicola vede un registro incompleto e può ripetere l'azione.",
+      "fix": "Salvare una riga per azione in una tabella (insert, non riscrittura) e leggere con limit.",
+      "causa_radice": "Un registro append-only tenuto in un unico valore JSON con read-modify-write.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "letto il codice; race non eseguita",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-027",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "dimensione": "stati di caricamento/vuoto/errore",
+      "titolo": "Il registro delle azioni illeggibile appare come vuoto e il prossimo salvataggio lo cancella",
+      "severita": "medio",
+      "file": "pannello/src/lib/store.ts:696-710",
+      "descrizione": "getAzioniLog ritorna [] sia se la chiave non c'è, sia se il JSON è rotto (catch senza segnale), sia se il database non risponde (getImpostazione null). Poi logAzione scrive [voce, ...[]]. Un errore passeggero di lettura azzera fino a 200 voci di storico.",
+      "impatto": "Dopo un errore di rete al momento sbagliato il registro ricomincia da una voce sola. Si perde la storia delle azioni approvate.",
+      "fix": "Distinguere 'assente' da 'non letto' (come già fa getRigheNome con letto:true/false) e non scrivere se non letto.",
+      "causa_radice": "Il valore di errore e il valore vuoto coincidono.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "letto il codice",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-028",
+      "trovato_da": "L01",
+      "repo": "ad-mycity",
+      "dimensione": "doppio invio",
+      "titolo": "Il doppio clic su «Approva proposta» in parallelo può creare due lavori",
+      "severita": "minore",
+      "file": "pannello/src/app/api/proposta/route.ts:62-74 · pannello/src/app/api/proposta/route.ts:99-112",
+      "descrizione": "Il controllo «già approvata» legge la decisione e poi la scrive: non è atomico. Due richieste simultanee leggono entrambe «niente» e creano due lavori. A salvare c'è il trigger SQL dei doppioni (stesso testo → annulla il vecchio), quindi il danno si limita a un lavoro annullato in più.",
+      "impatto": "Raro: due tap ravvicinati sul telefono lento lasciano un lavoro «annullato [doppione]» nello storico.",
+      "fix": "Scrivere la chiave con insert-if-not-exists (on_conflict do nothing) e creare il lavoro solo se la riga è stata inserita.",
+      "causa_radice": "Leggi-poi-scrivi senza vincolo.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice; il trigger di sql/lavori-un-solo-in-attesa.sql attenua.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-029",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "dimensione": "velocità",
+      "titolo": "Cinque caselle ricaricano ogni 6-60 secondi anche con la scheda nascosta",
+      "severita": "minore",
+      "file": "pannello/src/components/ComandiVPS.tsx:38-42 · pannello/src/components/DiagnosticaWorker.tsx:73-77 · pannello/src/components/CuoreMacchina.tsx:64-68 · pannello/src/components/GovernoAD.tsx:81-85 · pannello/src/components/AutoCoscienza.tsx:321-325 · pannello/src/lib/panel-sync.ts:80-84",
+      "descrizione": "Ognuna ha il suo setInterval (6 s, 30 s, 60 s, 8 s, 30 s) e nessuna controlla document.hidden. AutoCoscienza fa quattro fetch a ogni giro, CuoreMacchina tre. Anche usePanelRefresh (panel-sync.ts:80-84) fa scattare comunque il setInterval a scheda nascosta (i browser lo rallentano, non lo spengono); il controllo di visibilità lì serve solo al ritorno.",
+      "impatto": "Il Pannello lasciato aperto in background sul telefono fa decine di richieste al minuto al database senza che nessuno le guardi.",
+      "fix": "Un solo hook (vedi M04-043) che salta il tick con la scheda nascosta e rilegge al ritorno.",
+      "causa_radice": "Il ripasso è copiato componente per componente invece di stare in un hook unico.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice: setInterval senza controllo di visibilità in tutti i punti elencati.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-030",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "dimensione": "telefono e accessibilità",
+      "titolo": "Nella chat fluttuante i bottoni sono da 40 pixel e il campo di testo non ha etichetta",
+      "severita": "minore",
+      "file": "pannello/src/components/BarraScritturaChat.tsx:160 · pannello/src/components/BarraScritturaChat.tsx:200-221 · pannello/src/components/BarraScritturaChat.tsx:253 · pannello/src/components/BarraScritturaChat.tsx:313-328 · pannello/src/components/ChatCasella.tsx:207 · pannello/src/components/ChatCasella.tsx:310-318",
+      "descrizione": "Nella variante fluttuante (la più usata da telefono) tutti i bottoni hanno min-h/min-w di 40 px, sotto i 44 px che la stessa barra usa nella variante intera. «chiudi» di ChatCasella ha solo testo da 11 px e nessun padding. Le textarea di entrambe hanno solo placeholder, senza aria-label, quindi lo screen reader non le annuncia.",
+      "impatto": "Toccare Invia o Allega col pollice in movimento sbaglia bersaglio più spesso; chi usa il lettore di schermo non sa che il riquadro è la chat.",
+      "fix": "Portare i bottoni a min 44 px (anche in fluttuante), dare a «chiudi» un'area da 44 px, aggiungere aria-label=\"Scrivi al worker\" alle due textarea.",
+      "causa_radice": "La variante fluttuante è stata compattata per risparmiare spazio, senza una soglia minima di tocco.",
+      "prova": null,
+      "prova_tipo": "umano",
+      "prova_eseguita": false,
+      "esito_prova": "non eseguita",
+      "perche_umano": "Misurare l'effettiva area di tocco e l'annuncio dello screen reader richiede un telefono vero o un browser con strumenti di accessibilità.",
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-031",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "dimensione": "stati di caricamento/vuoto/errore",
+      "titolo": "La Diretta agenti sfarfalla: ogni ripasso riaccende lo spinner e il tasto Aggiorna, anche se nessuno ha premuto niente",
+      "severita": "minore",
+      "file": "pannello/src/components/GovernoAD.tsx:53-85 · pannello/src/components/GovernoAD.tsx:162-168",
+      "descrizione": "carica() fa setLoading(true) a ogni tick di polling da 8 s. Il tasto «Aggiorna» passa a disabled con spinner ogni 8 secondi, anche quando il ripasso è silenzioso. Se si cambia scheda mentre una lettura è in volo, la risposta lenta della scheda precedente scrive nello stato comune (setLoading(false), setAggAt) senza controllare che sia ancora la scheda attiva.",
+      "impatto": "Nicola vede lo spinner lampeggiare ogni 8 secondi e può trovare «Aggiorna» disabilitato proprio quando lo preme.",
+      "fix": "Distinguere ripasso silenzioso da lettura voluta (flag), non toccare loading nel silenzioso, ignorare la risposta se la scheda è cambiata nel frattempo.",
+      "causa_radice": "Una sola funzione carica serve tre usi (apertura scheda, tasto, polling) con lo stesso indicatore.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice: setLoading(true) incondizionato in carica().",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-032",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "telefono e accessibilità",
+      "titolo": "L'interruttore delle Stelle Polari è alto 24 pixel e non ha un nome per chi usa lo screen reader",
+      "severita": "minore",
+      "file": "pannello/src/components/StellePolari.tsx:119-131",
+      "descrizione": "Il bottone ha `h-6 w-11` (24 px di altezza, sotto i 44 px consigliati) e solo `title`/`aria-pressed`, senza `aria-label` con il nome della stella. Se la fetch iniziale fallisce, `stelle` resta vuoto e il componente restituisce null (riga ~89): sparisce senza nessun messaggio di errore.",
+      "impatto": "Dal telefono è facile sbagliare tocco; con VoiceOver si sente solo «pulsante, attivato».",
+      "fix": "Area di tocco 44 px (padding o `min-h-[44px]` sul contenitore) e `aria-label={`${s.nome}: ${s.attiva ? 'accesa' : 'spenta'}`}`. Mostrare un errore se la lista non arriva.",
+      "causa_radice": "Stile del toggle copiato senza il vincolo del tap-target.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-033",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "liste vecchie",
+      "titolo": "Esplora GitHub: cambiando cartella in fretta può restare la lista della cartella precedente",
+      "severita": "minore",
+      "file": "pannello/src/components/aree/EsploraGitHub.tsx:30-60",
+      "descrizione": "`carica(p)` non scarta le risposte sorpassate: se la risposta della cartella A arriva dopo quella di B, `setDato(A)` sovrascrive mentre il breadcrumb mostra B. Il percorso sta in useState, non nell'URL, quindi il tasto indietro non risale la cartella (esce dall'area). Le risposte HTTP non vengono controllate con `r.ok`.",
+      "impatto": "Navigando nel repo da telefono con rete lenta, il percorso in alto dice una cartella e l'elenco ne mostra un'altra.",
+      "fix": "Contatore di richiesta come in RicercaGlobale; usare lo stesso hook strato (`useStrato`) di Documenti per il tasto indietro.",
+      "causa_radice": "Nessuna guardia di sorpasso nel caricamento.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-034",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "dimensione": "doppio invio",
+      "titolo": "Il conto della spesa AI del mese si legge e si riscrive senza blocco: due spese vicine ne perdono una",
+      "severita": "minore",
+      "file": "pannello/src/lib/ai-budget.ts:89-107",
+      "descrizione": "`aggiungiSpesa` legge `cur`, somma e scrive con `setImpostazione`. Due chiamate AI concluse insieme (chat e giro) leggono lo stesso valore e la seconda scrittura cancella la prima. Il difetto fa scendere il conto sotto il vero, quindi la guardia del tetto si apre più tardi del dovuto.",
+      "impatto": "Due risposte AI da 0,40 € in parallelo: il conto sale di 0,40 € invece di 0,80 €. Scarto piccolo per volta, ma sempre dalla parte comoda.",
+      "fix": "Incremento atomico lato database (funzione RPC o `UPDATE … SET valore = valore + x`) invece di leggi-e-scrivi.",
+      "causa_radice": "Impostazioni chiave/valore senza operazione di somma.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice. Non verificato se esiste un blocco a monte nei chiamanti.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-035",
+      "trovato_da": "L04",
+      "repo": "ad-mycity",
+      "dimensione": "stati di caricamento/vuoto/errore",
+      "titolo": "Se il Pannello va offline il riassunto del giro sparisce, invece di restare l'ultimo noto con l'avviso",
+      "severita": "minore",
+      "file": "pannello/src/lib/panel-sync.ts:117-146",
+      "descrizione": "fetchBriefingVivo ingoia ogni errore e ritorna {briefing:null, ultimoAt:null}; useBriefingVivo.carica fa subito setBriefing(null) e setUltimoAt(null). Un refresh fallito cancella ciò che era a schermo, senza stato di errore.",
+      "impatto": "Sul telefono con rete debole, al refresh dopo un lavoro finito il riassunto scompare e Nicola non sa se non c'è o non si è caricato.",
+      "fix": "Distinguere {ok:false} da «nessun briefing»; su errore tenere il valore precedente e mostrare «non aggiornato».",
+      "causa_radice": "Il catch vuoto vale sia per «offline» sia per «vuoto».",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto il codice.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M04-036",
+      "trovato_da": "L04",
+      "repo": "ad-mycity",
+      "dimensione": "sicurezza delle API",
+      "titolo": "Il client Azioni.tsx importa un file che legge il token GitHub: per ora non finisce nel browser, ma basta poco",
+      "severita": "minore",
+      "file": "pannello/src/components/aree/Azioni.tsx:17 · pannello/src/lib/github-pr-merge.ts:50-62",
+      "descrizione": "Il componente usa solo isCanaleGithub, che sta nello stesso file di cfgRepo, il quale legge process.env.GITHUB_TOKEN e OBSIDIAN_TOKEN. Next svuota nel bundle browser le env senza prefisso NEXT_PUBLIC_, quindi oggi nessuna chiave esce; basta rinominare una variabile o spostare il codice e il segreto passa. Non è una falla oggi.",
+      "impatto": "Nessuno oggi; rischio di manutenzione.",
+      "fix": "Spostare isCanaleGithub ed estraiMergePr in un file puro senza env; aggiungere import 'server-only' al file con il token.",
+      "causa_radice": "Funzioni pure e funzioni con segreto stanno nello stesso modulo.",
+      "prova": null,
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": "Letto: Azioni.tsx è 'use client' e importa da github-pr-merge, che usa i token via process.env.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "semplificazioni": [
+    {
+      "id": "M04-040",
+      "trovato_da": "L01",
+      "repo": "ad-mycity",
+      "lente": "duplicati",
+      "titolo": "Un solo helper per leggere un percorso dal repo con la regola «solo cartelle ammesse, niente ..»",
+      "file": "pannello/src/app/api/azione-scheda/route.ts:12-17 · pannello/src/app/api/consegne/route.ts:104-112 · pannello/src/app/api/contenuti/route.ts:315-323 · pannello/src/app/api/contenuti/asset/route.ts:19-22 · pannello/src/app/api/memoria/quaderni/route.ts:40",
+      "righe_oggi": 45,
+      "righe_dopo_stima": 15,
+      "come": "Una funzione `percorsoAmmesso(raw, {radici, estensioni})` in lib; le cinque route la chiamano. Chiude anche M04-005.",
+      "guadagno": [
+        "sicurezza",
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Un test node con ../, percorsi assoluti, %2e%2e e cartelle fuori elenco, uguale per tutte e cinque.",
+      "ordine": null
+    },
+    {
+      "id": "M04-041",
+      "trovato_da": "L01",
+      "repo": "ad-mycity",
+      "lente": "duplicati",
+      "titolo": "Client Supabase scritto a mano in quattro route invece di usare store.ts",
+      "file": "pannello/src/app/api/lavori/recupera/route.ts:9-20 · pannello/src/app/api/lavori/stream/route.ts:14-31 · pannello/src/app/api/allegato/route.ts:13-31 · pannello/src/app/api/diagnosi/route.ts",
+      "righe_oggi": 60,
+      "righe_dopo_stima": 25,
+      "come": "Esportare da lib una `sbRest(path, init)` che aggiunge chiavi, header, timeout ed esito tipizzato; le quattro route la usano (come già fanno le altre con store.ts).",
+      "guadagno": [
+        "affidabilità",
+        "leggibilità",
+        "sicurezza"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Test con fetch finto: stesse chiamate e stessi header di prima; recupera con PATCH 500 deve ora dare ok:false.",
+      "ordine": null
+    },
+    {
+      "id": "M04-042",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "lente": "duplicati",
+      "titolo": "Una sola funzione per aspettare l'esito di un lavoro",
+      "file": "pannello/src/components/ChatCasella.tsx:23-55 · pannello/src/lib/parla.ts:92-134",
+      "righe_oggi": 85,
+      "righe_dopo_stima": 55,
+      "come": "Estendere attendiEsitoLavoro di lib/parla.ts con onParziale e il passo di 1,5 s e farla usare a ChatCasella; aggiungere un segnale di stop (AbortSignal) e il controllo della scheda nascosta. Chiude anche M04-009 e M04-010.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Un test node con fetch finto: lavoro «in_corso» poi «fatto» ritorna il testo; scaduto il tempo ritorna definitiva:false; con abort il ciclo si ferma.",
+      "ordine": null
+    },
+    {
+      "id": "M04-043",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "lente": "duplicati",
+      "titolo": "Un hook unico per «leggi, ripassa, mostra l'errore»",
+      "file": "pannello/src/components/ComandiVPS.tsx:31-44 · pannello/src/components/DiagnosticaWorker.tsx:64-79 · pannello/src/components/CuoreMacchina.tsx:58-70 · pannello/src/components/GovernoAD.tsx:53-87 · pannello/src/components/Intelligence.tsx:47-69 · pannello/src/components/AutoCoscienza.tsx:294-327 · pannello/src/lib/panel-sync.ts:71-100 · pannello/src/components/MemoriaViva.tsx:54-57 · pannello/src/components/StatoNumeriVault.tsx:56-110 · pannello/src/components/QuaderniSenior.tsx:89-93 · pannello/src/components/cervello/SaluteOnesta.tsx:47-53 · pannello/src/components/cervello/UtilizzoSenior.tsx:27-36 · pannello/src/components/StellePolari.tsx:56-60 · pannello/src/components/MacchinaHomeCard.tsx:125-128",
+      "righe_oggi": 330,
+      "righe_dopo_stima": 115,
+      "come": "Un hook useLettura(url, {pollMs}) basato su usePanelRefresh che ritorna {dato, caricando, errore, ultimaLettura}: tiene l'ultimo dato buono, controlla r.ok, ferma il ripasso con la scheda nascosta e produce lo stato per cosaMostrare. Ogni casella smette di scrivere il suo fetch/catch/setInterval. Vale anche per le sette caselle col ripasso scritto a mano (MemoriaViva, StatoNumeriVault, QuaderniSenior, SaluteOnesta, UtilizzoSenior, StellePolari, MacchinaHomeCard), che oggi non si fermano a scheda nascosta e non rinfrescano al ritorno.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità",
+        "prestazioni",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Test sull'hook con fetch finto: errore dopo un dato buono lascia il dato e imposta errore; con visibilityState hidden il tick salta; dopo ogni caso le sei caselle mostrano lo stesso testo di errore.",
+      "ordine": null
+    },
+    {
+      "id": "M04-044",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "lente": "file-grandi",
+      "titolo": "La pagina principale è un file da 4.213 righe, con una funzione di invio della chat da 210",
+      "file": "pannello/src/app/page.tsx:1-4213 · pannello/src/app/page.tsx:1900-2111",
+      "righe_oggi": 4213,
+      "righe_dopo_stima": 1500,
+      "come": "Estrarre dal componente di pagina: (1) un hook useChatWorker con conversazioni, pendenti, invio e coda (righe 1639-2210), (2) un hook useLavoriPoller con il polling e l'SSE (2978-3069), (3) un hook useNavigazionePannello con popstate e history (2267-2409). mandaAlCervello va spezzata in preparaRichiesta (pura), creaLavoro e instrada.",
+      "guadagno": [
+        "leggibilità",
+        "prestazioni",
+        "prove"
+      ],
+      "rischio": "alto",
+      "prova_che_regge": "Prima di toccare nulla, test sulle funzioni pure già estratte (preparaRichiesta, deveSpostareLaVista, voceDiNavigazione); poi un giro a mano sul telefono: cambio chat durante invio, indietro con chat aperta.",
+      "ordine": null
+    },
+    {
+      "id": "M04-045",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "lente": "file-grandi",
+      "titolo": "AutoCoscienza.tsx (1.107 righe) da spezzare in sezioni",
+      "file": "pannello/src/components/AutoCoscienza.tsx:1-1107",
+      "righe_oggi": 1107,
+      "righe_dopo_stima": 500,
+      "come": "Spostare il form di risposta (righe ~86-135) e le sezioni per organo in file propri, la fusione risposte locali/server in lib; il resto resta nel contenitore con l'hook di M04-043. Non l'ho letto per intero.",
+      "guadagno": [
+        "leggibilità",
+        "peso"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "tsc verde e uno snapshot delle sezioni con dati di esempio prima e dopo.",
+      "ordine": null
+    },
+    {
+      "id": "M04-046",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "lente": "file-grandi",
+      "titolo": "LavoriCervello.tsx e DirettaContenuti.tsx mescolano lettura dati, stato e disegno",
+      "file": "pannello/src/components/LavoriCervello.tsx:69-574 · pannello/src/components/DirettaContenuti.tsx:100-371",
+      "righe_oggi": 945,
+      "righe_dopo_stima": 650,
+      "come": "Spostare in un hook i dettagli aperti, riprova e annulla (LavoriCervello 93-293) e la scheda con i dettagli (DirettaContenuti 179-197), lasciando al componente il disegno.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Test sul hook: riprova con 409 resta «fatto»; annulla con giaInCorso mostra «già in esecuzione».",
+      "ordine": null
+    },
+    {
+      "id": "M04-047",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "lente": "duplicati",
+      "titolo": "I tre bottoni-foto ripetono gli stessi className due volte ciascuno",
+      "file": "pannello/src/components/BarraScritturaChat.tsx:195-248",
+      "righe_oggi": 55,
+      "righe_dopo_stima": 25,
+      "come": "Estrarre le due stringhe di classe (fab e intera) in una costante e passarla a BottoneAllegatiChat e ai tre BottoneFotoChat; la dimensione minima a 44 px si cambia così in un punto solo (aiuta M04-030).",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tsc verde e controllo a vista delle due varianti.",
+      "ordine": null
+    },
+    {
+      "id": "M04-048",
+      "trovato_da": "L02",
+      "repo": "ad-mycity",
+      "lente": "duplicati",
+      "titolo": "Il blocco markdown della bolla assistente è scritto due volte nella chat della casella",
+      "file": "pannello/src/components/ChatCasella.tsx:222-248",
+      "righe_oggi": 28,
+      "righe_dopo_stima": 14,
+      "come": "Un piccolo componente BollaAssistente({testo, scrivendo}) con le componenti di MarkdownPigro definite una volta; allo stesso tempo le key={i} sui messaggi (riga 216) passano a un id stabile.",
+      "guadagno": [
+        "leggibilità",
+        "prestazioni"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tsc verde e confronto visivo: bolla normale e bolla con cursore ▍ identiche a prima.",
+      "ordine": null
+    },
+    {
+      "id": "M04-049",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "lente": "codice-morto",
+      "titolo": "Tre componenti di area che nessuno importa più",
+      "file": "pannello/src/components/aree/Storico.tsx:1-137 · pannello/src/components/aree/Cervello.tsx:1-15 · pannello/src/components/aree/MacchinaArea.tsx:1-102",
+      "righe_oggi": 254,
+      "righe_dopo_stima": 0,
+      "come": "app/page.tsx importa in modo dinamico solo Memoria, RadiografiaMacchinaArea, SaluteSitoArea, AutoCoscienzaArea, Lavori, NumeriArea, AreaModuli, Azioni. Un grep del nome file su tutto pannello/src non trova altri import. Storico ha anche un bottone «Svuota» che contrasta con la regola «non si cancella, si archivia». Archiviare i tre file; controllare prima se i componenti che importano solo loro (es. RadiografiaMarketplace in MacchinaArea) hanno altri usi: sì, SaluteSitoArea lo usa.",
+      "guadagno": [
+        "leggibilità",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "grep -rn \"aree/Storico\\|aree/Cervello\\|aree/MacchinaArea\" pannello/src → nessun import; `npx tsc --noEmit` e `next build` restano verdi.",
+      "ordine": null
+    },
+    {
+      "id": "M04-050",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "lente": "codice-morto",
+      "titolo": "Funzioni e costanti esportate che nessuno usa fuori dal proprio file",
+      "file": "pannello/src/lib/azioni-attesa.ts:167-169 · pannello/src/lib/chat-input.ts:4 · pannello/src/lib/ai-budget.ts:30 · pannello/src/lib/casella-conversazione.ts:58",
+      "righe_oggi": 20,
+      "righe_dopo_stima": 4,
+      "come": "`etichettaCasella` (azioni-attesa) non è usata da nessuno nemmeno in cervello/test: da togliere. Gli altri (`touchInvioVaACapo`, `chiaveContoRotto`, `chiaveLegacy`, `bloccoAllegatiDaRighe`, `estraiOrigine`, `parseQuandoMs`) sono usati solo dentro il proprio file: togliere `export`. Restano esportati quelli che usano i test in cervello/test (numeroCard, cancelloAtto, comeStaLaMacchina, idDaChiave, identitaStabile, caselleSenzaRipasso, azzeraLavoriInCorso).",
+      "guadagno": [
+        "leggibilità",
+        "tipi"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Verificato con grep su pannello/src e su cervello/ che nessun altro file li importa.",
+      "ordine": null
+    },
+    {
+      "id": "M04-051",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "lente": "duplicati",
+      "titolo": "Il conteggio «difetti aperti» è riscritto a mano dentro i componenti",
+      "file": "pannello/src/components/MacchinaHomeCard.tsx:77 · pannello/src/lib/cantiere-snello.ts:131-206",
+      "righe_oggi": 3,
+      "righe_dopo_stima": 1,
+      "come": "La home conta con `x.stato !== \"chiuso\"`. Usare `contoCantiere(...).da_fare` (che gestisce lo stato assente e gli spazi) e guardare `letto`, come fa RadiografiaDiSe.",
+      "guadagno": [
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "La prova cervello/test/un-totale-che-salta-uno-stato.test.mjs deve restare verde.",
+      "ordine": null
+    },
+    {
+      "id": "M04-052",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "lente": "errori-ingoiati",
+      "titolo": "Il modulo `leggiDato` esiste ma la maggior parte dei componenti usa ancora fetch().then(r.json()).catch(() => {})",
+      "file": "pannello/src/components/cervello/RadiografiaDiSe.tsx:98-107 · pannello/src/components/cervello/RadiografiaMarketplace.tsx:50 · pannello/src/components/MacchinaHomeCard.tsx:62-64 · pannello/src/components/aree/Azioni.tsx:250-265",
+      "righe_oggi": 30,
+      "righe_dopo_stima": 15,
+      "come": "Plancia usa `leggiDato` che dà un verdetto (letto / vuoto / cieco). Un `catch(() => {})` lascia lo schermo com'era senza dire che il dato è vecchio, e una risposta 500 con corpo passa per dato valido. Estendere `leggiDato` a questi fetch.",
+      "guadagno": [
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Con DevTools offline, ogni card deve mostrare «non aggiornato» e non il dato vecchio come fosse fresco.",
+      "ordine": null
+    },
+    {
+      "id": "M04-053",
+      "trovato_da": "L03",
+      "repo": "ad-mycity",
+      "lente": "tipi",
+      "titolo": "Tipi `any` sulle risposte di NumeriReport e RadiografiaDiSe",
+      "file": "pannello/src/components/NumeriReport.tsx:41-52 · pannello/src/components/cervello/RadiografiaDiSe.tsx · pannello/src/components/QuaderniSenior.tsx:78",
+      "righe_oggi": 40,
+      "righe_dopo_stima": 55,
+      "come": "17 `any` in NumeriReport (unit, retention, pattern, funnel, catalogo, acquisizione, payout, cassa). Sono le stesse forme che le route /api/metriche/* restituiscono; definire un tipo condiviso per route e usarlo da entrambe le parti. È così che si trovano anche i casi NaN di M04-013.",
+      "guadagno": [
+        "tipi",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "`npx tsc --noEmit` dopo la modifica.",
+      "ordine": null
+    },
+    {
+      "id": "M04-054",
+      "trovato_da": "L04",
+      "repo": "ad-mycity",
+      "lente": "codice-morto",
+      "titolo": "Togliere le funzioni esportate che nessuno usa, tra cui un percorso che scrive sul vault",
+      "file": "pannello/src/lib/obsidian.ts:284-306 · pannello/src/lib/obsidian.ts:428-460 · pannello/src/lib/marketplace-db.ts:25-82 · pannello/src/lib/github.ts:17-19 · pannello/src/lib/github.ts:151-166 · pannello/src/lib/decisione-ordine.ts:24-28",
+      "righe_oggi": 175,
+      "righe_dopo_stima": 0,
+      "come": "Nessun chiamante in pannello/src né in cervello/ per: listNotes, writeNote (scrive note nel vault), listTables, queryTable (il filtro entra nella querystring), isMarketplaceConnected, listMarketplaceFiles, readMarketplaceFile, isPropostaDecisioneOrdineAB. Le altre esportazioni senza chiamanti in src sono usate da cervello/test/*.mjs e vanno lasciate.",
+      "guadagno": [
+        "leggibilità",
+        "sicurezza",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "grep -rwn <nome> sul repo (senza node_modules) dà solo la definizione; poi tsc.",
+      "ordine": null
+    },
+    {
+      "id": "M04-055",
+      "trovato_da": "L04",
+      "repo": "ad-mycity",
+      "lente": "errori-ingoiati",
+      "titolo": "Un solo lettore del database che dice sempre com'è andata, al posto del wrapper che butta l'esito",
+      "file": "pannello/src/lib/marketplace-db.ts:83-86 · pannello/src/lib/marketplace-db.ts:128-130 · pannello/src/lib/marketplace-db.ts:371-776",
+      "righe_oggi": 410,
+      "righe_dopo_stima": 380,
+      "come": "Helper leggiTabelle([{tabella,qs}]) che esegue le query in parallelo con selectRowsEsito e restituisce {righe, ok, troncato} o lancia; le sette funzioni propagano letto:false; si eliminano selectRows e marketplaceSelect.",
+      "guadagno": [
+        "affidabilità",
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "La prova di M04-002 (porta locale chiusa) deve passare da connected:true con zeri a letto:false per tutte e sette.",
+      "ordine": null
+    },
+    {
+      "id": "M04-056",
+      "trovato_da": "L04",
+      "repo": "ad-mycity",
+      "lente": "duplicati",
+      "titolo": "Un solo fetch con timeout e una sola intestazione Supabase, al posto di più copie",
+      "file": "pannello/src/lib/obsidian.ts:79-89 · pannello/src/lib/github-pr-merge.ts:64-96 · pannello/src/lib/github.ts:36-52 · pannello/src/lib/marketplace-db.ts:17-23 · pannello/src/lib/prenotazione-atto.ts:40-62 · pannello/src/lib/posthog.ts:27",
+      "righe_oggi": 120,
+      "righe_dopo_stima": 50,
+      "come": "fetchConTimeout(url, opts, ms) e intestazioniSupabase(key) condivisi. Oggi ci sono tre AbortController scritti a mano con la stessa logica e due copie di {apikey, Authorization: Bearer}.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Test con trasporto finto che non risponde mai: il risultato arriva entro il limite; i test di prenotazione-atto (trasporto iniettabile) restano verdi.",
+      "ordine": null
+    },
+    {
+      "id": "M04-057",
+      "trovato_da": "L04",
+      "repo": "ad-mycity",
+      "lente": "file-grandi",
+      "titolo": "Spezzare i file da oltre 600 righe che mescolano molte schede",
+      "file": "pannello/src/lib/moduli-memoria.ts:1-808 · pannello/src/lib/marketplace-db.ts:1-777 · pannello/src/lib/moduli-operativi.ts:1-606",
+      "righe_oggi": 2191,
+      "righe_dopo_stima": 2191,
+      "come": "Un file per scheda in marketplace-db (retention, catalogo, payout, carrelli); un file per area in moduli-memoria (sicurezza, legale, radar, supabase). Nessun cambio di logica.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "tsc verde e i test di cervello/test che importano questi moduli.",
+      "ordine": null
+    },
+    {
+      "id": "M04-058",
+      "trovato_da": "L04",
+      "repo": "ad-mycity",
+      "lente": "tipi",
+      "titolo": "Dare un tipo preciso alle uscite di marketplace-db al posto di { connected: boolean; [k: string]: any }",
+      "file": "pannello/src/lib/marketplace-db.ts:371 · pannello/src/lib/marketplace-db.ts:438 · pannello/src/lib/marketplace-db.ts:475 · pannello/src/lib/marketplace-db.ts:562 · pannello/src/lib/marketplace-db.ts:633 · pannello/src/lib/marketplace-db.ts:669 · pannello/src/lib/marketplace-db.ts:754",
+      "righe_oggi": 7,
+      "righe_dopo_stima": 90,
+      "come": "Sette tipi di ritorno con un campo letto esplicito, come già fa Metriche: l'omissione dell'errore (M04-002) smette di compilare. Circa 25 catch (e: any) in marketplace-db, github e mani.",
+      "guadagno": [
+        "tipi",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tsc: i componenti che leggono un campo inesistente danno errore di compilazione.",
+      "ordine": null
+    },
+    {
+      "id": "M04-059",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "lente": "sicurezza",
+      "titolo": "Una sola lista delle rotte con regole speciali invece di due (ESENTI e SCRIVONO_IN_GET)",
+      "file": "pannello/src/lib/serratura.ts:99-109 · pannello/src/lib/rotte-scriventi.ts:143-157",
+      "righe_oggi": 30,
+      "righe_dopo_stima": 18,
+      "come": "Un solo elenco con per ogni rotta {path, scriveInGet, difesaCron}. Così una rotta del cron non può stare in una lista e mancare dall'altra, che è la causa di M04-003.",
+      "guadagno": [
+        "sicurezza",
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "test cervello/test/c1-porta-aperta-per-default.test.mjs più una chiamata per ogni voce con la richiesta vera del cron",
+      "ordine": null
+    },
+    {
+      "id": "M04-060",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "lente": "codice-morto",
+      "titolo": "Togliere usa-caricato.ts",
+      "file": "pannello/src/lib/usa-caricato.ts:1-17",
+      "righe_oggi": 17,
+      "righe_dopo_stima": 0,
+      "come": "Archiviare il file; nessuno lo importa.",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "npx tsc --noEmit resta verde",
+      "ordine": null
+    },
+    {
+      "id": "M04-061",
+      "trovato_da": "capo",
+      "repo": "ad-mycity",
+      "lente": "prove",
+      "titolo": "Il Pannello non ha un controllo dello stile del codice: manca la configurazione di ESLint",
+      "file": "pannello/package.json:1-40",
+      "righe_oggi": 0,
+      "righe_dopo_stima": 15,
+      "come": "Un file eslint.config.mjs con la configurazione di Next (core-web-vitals) più le regole react-hooks/exhaustive-deps e no-explicit-any come avviso, lanciato da npm run lint e dal controllo prima dell'unione. Oggi `next lint` si ferma a chiedere come configurarlo.",
+      "guadagno": [
+        "prove",
+        "affidabilità",
+        "tipi"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "npx eslint pannello/src gira e la prima volta elenca gli avvisi senza bloccare; tsc resta verde",
+      "ordine": "prima dei grandi spezzettamenti, così le dipendenze sbagliate degli useEffect si vedono da sole"
+    }
+  ],
+  "scartati": [
+    {
+      "id": "M04-037",
+      "perche": "già aperto nel registro della macchina come AR-1060 (la scheda Numeri dice «servono le chiavi del marketplace» mentre carica o se la rotta cade)"
+    },
+    {
+      "id": "M04-038",
+      "perche": "doppione di un'altra voce dello stesso lotto"
+    },
+    {
+      "id": "M04-039",
+      "perche": "è codice morto, non un guasto: entra come semplificazione (togliere il hook che nessuno usa)"
+    }
+  ],
   "regressioni": [],
-  "numeri": [],
+  "numeri": [
+    {
+      "misura": "file .ts/.tsx in pannello/src",
+      "valore": 254,
+      "comando": "find pannello/src -name '*.ts' -o -name '*.tsx' | wc -l"
+    },
+    {
+      "misura": "righe di codice in pannello/src",
+      "valore": 40659,
+      "comando": "find pannello/src -name '*.ts' -o -name '*.tsx' | xargs cat | wc -l"
+    },
+    {
+      "misura": "file più grande",
+      "valore": "src/app/page.tsx, 4213 righe; poi aree/Azioni.tsx 1253, AutoCoscienza.tsx 1107, lib/moduli-memoria.ts 808, lib/marketplace-db.ts 777",
+      "comando": "… | xargs wc -l | sort -rn"
+    },
+    {
+      "misura": "tipi any",
+      "valore": 251,
+      "comando": "grep -rE ':\\s*any\\b|as any\\b|<any>' pannello/src | wc -l"
+    },
+    {
+      "misura": "catch vuoti",
+      "valore": 33,
+      "comando": "grep -rE 'catch\\s*(\\([^)]*\\))?\\s*\\{\\s*\\}' pannello/src | wc -l"
+    },
+    {
+      "misura": "route API",
+      "valore": 78,
+      "comando": "find pannello/src/app/api -name route.ts | wc -l"
+    },
+    {
+      "misura": "file 'use client'",
+      "valore": 71,
+      "comando": "grep -rl \"^['\\\"]use client\" pannello/src | wc -l"
+    },
+    {
+      "misura": "file di prova nel Pannello",
+      "valore": 16,
+      "comando": "find pannello -path '*/node_modules' -prune -o -name '*.test.*' -print | wc -l"
+    },
+    {
+      "misura": "typecheck",
+      "valore": "verde",
+      "comando": "npx tsc --noEmit (copia con npm ci)"
+    }
+  ],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 5,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
