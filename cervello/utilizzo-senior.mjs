@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 📊 UTILIZZO-SENIOR — il roster dei 128 agenti come NUMERO, non come elenco (Mossa 7).
+// 📊 UTILIZZO-SENIOR — il roster dei 131 agenti come NUMERO, non come elenco (Mossa 7).
 //
 // IL PROBLEMA (sonda «orchestrazione», 2026-07-24): centoventi agenti ma ~26% davvero usati (vivi 31,
 // fermi 89, mai-un-esito 73); i 78 «nuovi senior» quasi tutti dormienti. Nicola non vede mai questo

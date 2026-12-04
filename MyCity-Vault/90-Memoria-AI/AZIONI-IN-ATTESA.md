@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-03 17:08** — Automatico: **98 aperte · 135 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-04 12:30** — Automatico: **102 aperte · 136 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -30,23 +30,6 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 <!-- radiografia-totale-sito-3-9 -->
 
 <!-- fasce-nuove-della-cassa -->
-
-### 🟡 #291 — Scegli come continuare la ricerca dei difetti del sito dopo l'onda 3 · ⏳ accodata 2026-12-03 18:16 · @ad
-
-**In parole semplici.** L'onda 3 della ricerca dei difetti è finita alle 18:05 con 17 gravi nuovi. Ha speso circa 210 $ su 225. Per restare sotto il tetto ho fermato due sessioni a metà, e 13 lotti di ricerca sono rimasti da fare.
-
-**Cosa cambia per te.** L'onda 4 non è partita da sola. La tua regola la permetteva, ma l'onda 3 è rimasta sotto il tetto solo grazie al taglio. Oggi un lotto costa circa 9 $, non 2,5 come stimato. Con 135 $ l'onda 4 fa circa 15 lotti su 20.
-
-**Cosa devi fare tu.** Scegliere una strada e dirla all'AD. Prima strada: l'onda 4, circa 180 $ per finirla. Seconda: i 13 lotti rimasti, circa 120 $. Terza: tutte e due, circa 300 $. Quarta: subito il controllore finale.
-
-**Cosa non ho verificato.** Otto dei 17 gravi non hanno ancora un verificatore: li controlla il controllore finale. Per esempio, chi sceglie il ritiro in negozio legge ancora «paga alla consegna».
-
-Cosa cambia: con l'onda 4 o i lotti rimasti si trovano altri difetti, e si spende di più; col controllore finale si chiude prima.
-Se va bene: l'AD apre la regia nuova dal foglio di passaggio e parte con la strada scelta.
-
-Dettagli: quaderno `consegne/radiografia/2026-12-02-tutto/REGIA.md`, passaggio `PASSAGGIO-3.md` nella stessa cartella, PR ad-mycity#1197 in bozza.
-
----
 
 ### 🔴 #290 — Unisci MyCity e servizi separati, poi lancia la migrazione del segno «su MyCity» · ⏳ accodata 2026-12-03 01:35 · @ad
 
@@ -97,6 +80,9 @@ Dettagli: file in `creativi/studio-social/output/<marchio>/<giorno>/<id>/` (non 
 
 Cosa cambia: il primo negozio di MyCity diventa il volto dei social, e il suo pubblico scopre MyCity.
 Se va bene: segno il sì con data e ora; se dice no o non risponde entro il 9 dicembre, cambio i tre pezzi con pezzi senza nome.
+
+
+**Aggiunta 2026-12-04 12:30 (@regista-virale).** Chiedi anche tre riprese in verticale col telefono: mani al lavoro 10 s, pane davanti alla vetrina 5 s, una frase del titolare (col suo consenso scritto). Primo reel con una persona vera. Vedi consegne/social/video-virali/analisi-2026-12-04.md.
 
 ---
 
@@ -2392,6 +2378,24 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 <!-- SUPERVISIONE-NEGOZI:FINE -->
 
+## Porta il motore dei reel a 1080 punti e al volume giusto (aggiunta 2026-12-04 12:30)
+- **Reparto:** @montatore-video, con @builder-automazioni.
+- **Colore:** 🟡. È una modifica alla macchina: vale con la tua firma.
+- **Contenuto:** il 4/12 il controllo nuovo ha bocciato 5 reel su 5 (720 punti, prima scena fino a 4,3 s). Il motore esce a 1080×1920, picco sotto −1, prima scena entro 2,5 s, e non parte se creativi/studio-social/controlla-reel.mjs è rosso.
+- **Cosa cambia:** ogni reel esce già con la forma giusta; i 4 reel di MyCity si rimontano.
+- **Se va bene:** rispondi «ok motore 1080».
+
+---
+
+## Scegli se dare al Montatore dei clienti uno stile «da far girare» (aggiunta 2026-12-04 12:30)
+- **Reparto:** @montatore-video, con @builder-automazioni.
+- **Colore:** 🟡. Cambia i video dei clienti SDG.
+- **Contenuto:** accanto a «ritmo lento», una variante con un taglio ogni 2 secondi e il suono vero sul taglio. Deposito N8N, flusso 31, in un ramo.
+- **Cosa cambia:** i reel dei clienti possono uscire nella forma che gira; lo stile da vetrina resta.
+- **Se va bene:** rispondi «ok variante montatore».
+
+---
+
 ## Scegli cosa fare del controllo sui fogli della visita, bocciato tre volte (aggiunta 2026-12-03 23:25)
 - **Reparto:** @vendite, con l'AD.
 - **Colore:** 🟡. Non tocca soldi, negozi o clienti.
@@ -2481,5 +2485,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 135.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 136.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.

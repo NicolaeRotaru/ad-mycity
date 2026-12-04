@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-03 23:37
+aggiornato: 2026-12-04 12:28
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Video con la forma di quelli che girano: servono le riprese vere, la firma sul motore a 1080 e i riferimenti (aperto 2026-12-04 12:28).** Nicola il 4/12 ha chiesto video «identici a quelli virali» e uno standard. È nato il programma che misura la forma: boccia 5 reel su 5 delle settimane 3 e 4. Tocca a lui: tre carte nuove (riprese da Pane Quotidiano, motore a 1080, variante del Montatore) e, se li trova, 2-3 video virali come file. Resta mio: unire il controllo della forma al pacchetto quando il ramo delle settimane 3 e 4 è unito, e la ricerca sulla qualità dei generatori migliori. Dettaglio: `consegne/social/video-virali/analisi-2026-12-04.md`.
 
 **Campagna dei difetti della macchina: unita a metà (aperto 2026-11-29 13:25, aggiornato 2026-12-03 17:30).** Il 3/12 Nicola ha scritto «controlla, ripara e fai il merge di tutte le pr». La PR #1149 porta in main il lavoro di due riparatori su sei, R04 e R05, collaudato da altre due sessioni. Le sue tre prove rosse sono tornate verdi. Per far ripartire il resto servono due tue risposte. Per R06 la scelta A o B. Per R01, R02 e R03, che non sono mai partite, il via col loro preventivo. Il quaderno è `consegne/riparazioni/2026-11-29-macchina-89/REGIA.md`.
 

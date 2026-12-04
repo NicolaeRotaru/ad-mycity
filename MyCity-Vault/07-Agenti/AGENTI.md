@@ -15,8 +15,8 @@ L'**AD** (Claude Code, guidato da `CLAUDE.md`) riceve l'obiettivo, lo spezza e
 Ogni senior ha **solo gli strumenti che gli servono** (minimo privilegio) e rispetta
 la regola d'oro 🟢🟡🔴.
 
-<!-- AR-026: 128 senior (fonte di verità: i file in .claude/agents/), inclusi i 2 gate creativi -->
-## 🗂️ Organigramma per TEAM (128 senior + AD)
+<!-- AR-026: 131 senior (fonte di verità: i file in .claude/agents/), inclusi i 2 gate creativi -->
+## 🗂️ Organigramma per TEAM (131 senior + AD)
 
 ### 🆕 Espansione — 78 nuovi senior (Amazon × eBay × Glovo)
 
@@ -127,6 +127,7 @@ la regola d'oro 🟢🟡🔴.
 - 📣 **Marketing & Growth:** marketing · growth-monetizzazione · crm-lifecycle · content-social · seo · ads-performance · influencer-partnership · cro · pr-stampa · relazioni-istituzionali
 - 🤝 **Vendite & Supply:** vendite · onboarding-negozi · account-negozi
 - 🎯 **Squadra conquista negozi** (capofila vendite, 3/12/2026): psicologo-negoziante · esperto-mestieri · business-case-negozio · gestione-obiezioni · prova-sociale · allenatore-vendita · negoziatore · passaparola-negozianti — come lavorano insieme in [[SQUADRA-CONQUISTA-NEGOZI]]
+- 🎬 **Squadra video** (capofila ai-video, 4/12/2026): regista-virale · montatore-video · tecnico-video-ai — come lavorano insieme in [[SQUADRA-VIDEO]], lo standard nella skill `video-virali`
 - 🛵 **Operations:** operations · rider-fleet · dispatch
 - 🎧 **Clienti & Fiducia:** supporto · customer-success · trust-safety · dispute
 - 💶 **Finanza:** finanza · contabilita

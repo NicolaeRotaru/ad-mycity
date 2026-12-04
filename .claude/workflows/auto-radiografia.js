@@ -78,7 +78,7 @@ const FINDINGS = {
 // lì esce il prompt. Se un nome qui non esiste come mansionario, la porta si ferma e lo dice — è il
 // modo in cui una dimensione non può più finire in mano a un revisore generico senza che si veda.
 const DIMS = [
-  { key: 'coerenza-agenti', senior: 'people-talent', focus: 'coerenza dei 128 agenti in .claude/agents/: CONTA i file reali; buchi di copertura (capacità mancanti), doppioni/sovrapposizioni di mandato, description vaghe che sballano il routing, agenti orfani mai richiamati da ORGANIGRAMMA.md/COMANDI.md, responsabilità in conflitto' },
+  { key: 'coerenza-agenti', senior: 'people-talent', focus: 'coerenza dei 131 agenti in .claude/agents/: CONTA i file reali; buchi di copertura (capacità mancanti), doppioni/sovrapposizioni di mandato, description vaghe che sballano il routing, agenti orfani mai richiamati da ORGANIGRAMMA.md/COMANDI.md, responsabilità in conflitto' },
   { key: 'vettori-installati', senior: 'prompt-engineer', focus: 'i vettori di MyCity-Vault/07-Agenti/ (VETTORI-MULTINAZIONALE, STAMPO-SENIOR-PRO, RUBRICA-LIVELLI) sono DAVVERO nei prompt degli agenti (loop interno, metro/rubrica, trappole, carburante) o solo descritti nei doc? quali senior sono a metà' },
   { key: 'salute-sensori-dati', senior: 'data-engineer', focus: 'sensori e dati: Supabase/Stripe/PostHog/Resend raggiungibili e usati? cervello/radar-fonti.json con fonti vive o morte/stale? quali sensori ciechi e da quanto? verifica davvero, non fidarti delle dichiarazioni' },
   { key: 'integrita-memoria', senior: 'bi-lead', focus: 'integrità del vault (MyCity-Vault/90-Memoria-AI e memoria-squadra): ridondanze, contraddizioni, file stale/morti, JSON divergenti dai contratti di cervello/auto-coscienza.md, KPI divergenti vs GLOSSARIO-KPI (una sola verità)' },
@@ -173,7 +173,7 @@ const domande_per_nicola = tuttiFindings.filter((f) => f.genera === 'domanda-nic
 const punti_ciechi = [
   { cosa: 'Verifiche solo-LLM senza reviewer deterministico', perche: 'Alcune dimensioni passano solo dal giudizio del modello, non da un guardiano script' },
   { cosa: 'Repo marketplace (mycity-live) fuori da questa radiografia', perche: 'Audit macchina ≠ audit sito; serve radiografia.js separata' },
-  { cosa: 'Copertura KPI dei 128 senior vs OKR-Squadra', perche: 'agent-registry-check segnala drift ma OKR va aggiornato a mano' },
+  { cosa: 'Copertura KPI dei 131 senior vs OKR-Squadra', perche: 'agent-registry-check segnala drift ma OKR va aggiornato a mano' },
 ].concat(
   dimensioni.filter((d) => d.stato === 'critico').map((d) => ({
     cosa: `Dimensione ${d.key} in stato critico`,

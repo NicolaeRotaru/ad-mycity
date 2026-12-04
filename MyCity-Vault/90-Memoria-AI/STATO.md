@@ -1,8 +1,16 @@
 ---
 tipo: stato
-aggiornato: 2026-12-03 23:37
+aggiornato: 2026-12-04 12:28
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🎬 **2026-12-04 12:28 — È nata la squadra video, con lo standard dei video che girano.**
+>
+> Nicola ha chiesto video con la forma di quelli virali, senza perdere di vista gli obiettivi di MyCity. Ora c'è un programma che misura la forma di un reel, e una squadra di tre senior guidata da ai-video.
+> - **La misura.** Il programma ha bocciato 5 reel su 5 delle settimane 3 e 4: file a 720 punti, prima scena da 3,6 a 4,3 secondi, picco del volume fino a +0,1.
+> - **Il difetto vero.** I reel sono perfetti e sembrano pubblicità. Quelli di bottega che girano hanno una persona vera: servono tre riprese da Pane Quotidiano.
+> - **Tre carte nuove.** Le riprese (rossa), il motore a 1080 punti (gialla), la variante del Montatore (gialla).
+> - I senior adesso sono 131. Il database qui non l'ho letto, quindi nessun numero nuovo.
 
 > ✅ **2026-12-03 23:37 — È nata la squadra che aiuta Nicola con i negozi.**
 >

@@ -2352,3 +2352,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Numeri:** voci aperte da 310 a 374; gravi aperti da 32 a 86. Costo 799,41 $ contro un preventivo atteso di 599,7 $.
 - **Da sapere:** la NicolaeRotaru/ad-mycity#1197 è stata unita alle 22:43 dall'account di Nicola, con dentro il cambio del programma, prima del verdetto del terzo collaudo. La chiusura continua sullo stesso ramo, e l'AD apre la richiesta nuova.
 - **Colore:** 🟡 memoria e registro, firmati da Nicola con la strada B e le risposte delle 20:42.
+
+## 2026-12-04 12:28 — Nasce lo standard dei video che girano, con la squadra video (🟡, vale con la firma di Nicola sulla PR)
+- **Chi e quando:** Nicola, chat dell'AD, 4/12 mattina: «analizza le sessioni che hanno generato video… impara, migliora, crea dei esperti e senior… trasformarli identici a quelli dei video che vanno virali». Poi: «non dimenticarti quali sono gli obiettivi di MyCity» e «salvare tutta questa conoscenza per usarla come standard». Più tardi: «analizza anche come creare video dalla qualità altissima come i migliori generatori di video ai, come higgsfield».
+- **Cosa:** il programma `creativi/studio-social/controlla-reel.mjs` con 13 prove; la skill `video-virali`; tre senior nuovi (regista-virale, montatore-video, tecnico-video-ai) coi kit e i quaderni; ai-video diventa capo reparto; la pagina SQUADRA-VIDEO; il comando «reel virale». Il referto è in `consegne/social/video-virali/analisi-2026-12-04.md`.
+- **Perché:** le sessioni del 2-4/12 hanno risposto a «non vanno ancora bene» con collaudi tecnici invece che col confronto coi video virali. Il vecchio controllo dava verdi reel che il nuovo boccia 5 su 5.
+- **Scelte fatte:** la forma si copia, il contenuto mai. Il protagonista migliore è vero, l'AI fa il contorno. Ogni reel si misura a 14 giorni coi messaggi e gli ordini al negozio, non con le visualizzazioni. Il regista gira su sonnet: non tocca soldi, permessi o sicurezza.
+- **Colore:** 🟡, modifica alla macchina (agenti, skill, programma). Niente pubblicato, niente speso.
+
