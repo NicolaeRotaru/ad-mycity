@@ -565,7 +565,7 @@
  ],
  "conto": {
   "usd": 19.86,
-  "usd_perche": "cost_usd di get_session senza id, dopo il push finale",
+  "usd_perche": "cost_usd di get_session senza id, letto dopo il push finale; il contatore era fermo alle 16:32 (updated_at), quindi il vero è qualche dollaro più alto: va riletto a sessione chiusa",
   "subagenti": 3
  }
 }
