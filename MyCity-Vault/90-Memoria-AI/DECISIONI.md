@@ -2464,4 +2464,4 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché così:** il documento del business mette «dodici funzioni in parallelo» fra le cose da non costruire mai. Il contatore non aggiunge niente da imparare e fa vedere al negoziante cosa gli porta un abbonamento.
 - **La regola del conto:** una voce conta solo se è vera nei dati del negozio. La vetrina su MyCity non vale come sito; sito e social contano solo se scritti in «I tuoi canali».
 - **Cosa resta a Nicola:** unire la richiesta del sito; poi scegliere il pezzo dopo (la lista dei clienti da scaricare è la proposta).
-
+- **Aggiunta delle 22:05:** il collaudo ha bocciato il primo giro su tre punti, corretti. Dopo la correzione le vendite ai privati contano solo sopra l'1% dell'incasso, e i dati delle vendite solo dal primo ordine: un negozio che ha venduto senza abbonamento vede 1 su 12, col Base e i canali scritti 4. Richiesta di unione: mycity#420.

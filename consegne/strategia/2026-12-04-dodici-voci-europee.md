@@ -2,7 +2,7 @@
 tipo: piano
 data: 2026-12-04 21:30
 fonte: la chat di Nicola del 2026-12-04 21:20, confrontata col codice del sito
-stato: proposta, aspetta la scelta di Nicola sul primo pezzo
+stato: primo pezzo scelto da Nicola (il contatore), pronto da unire il 2026-12-04 22:00
 ---
 
 # Le dodici voci europee dentro MyCity
@@ -20,7 +20,7 @@ La voce che resta fuori è la velocità della linea internet: è del negozio, e 
 
 Non vanno costruite dodici cose. Delle undici nostre, cinque ci sono già, due sono a metà e una è pronta ma spenta. Mancano davvero due pezzi piccoli e uno grande.
 
-Un esempio: un forno con due dipendenti si iscrive gratis e vende il pane dal marketplace. Ha vendite ai privati e analisi dei dati: 2 voci su 12. Col Base da 100 euro al mese arrivano sito, social e servizio pagato: 5 su 12, sopra il livello base.
+Un esempio: un forno con due dipendenti si iscrive gratis e vende il pane dal marketplace. Ha l'analisi dei dati delle sue vendite: 1 voce su 12. Col Base da 100 euro al mese, se scrive sito e social nei suoi canali, arriva a 4 su 12: il livello base.
 
 ## Cosa cambia per te
 
@@ -30,13 +30,14 @@ Lo stesso numero serve quando un'attività chiede un contributo pubblico per dig
 
 ## Cosa devi fare
 
-Scegliere da quale pezzo partire. La mia proposta è in fondo, nella parte «L'ordine che propongo».
+Il primo pezzo l'hai scelto alle 21:45: il contatore. È pronto nella richiesta di unione del sito, con le prove verdi e il collaudo fatto. Tocca a te unirla. Poi si sceglie il pezzo successivo: la proposta è la lista dei clienti da scaricare.
 
 ## Cosa non ho verificato
 
 - Non ho potuto leggere il bando del Comune di Piacenza: il sito del Comune è bloccato da questa sessione. La percentuale del 60% compare nelle domande e risposte della Regione sugli Hub urbani 2026-2027, con un tetto di 30.000 euro. La scadenza dell'11 gennaio 2027 e le spese ammesse a Piacenza le ho solo dalla chat, non da un documento.
 - L'elenco delle dodici voci è quello della chat. Sul sito di Eurostat ho trovato la regola dei punti: ogni voce vale un punto, e da 4 punti su 12 si è al livello base. L'elenco intero, voce per voce, non l'ho trovato.
-- Non ho guardato i dati veri dei negozi: il conteggio del forno, 2 e poi 5, è una stima dal codice, non dal database.
+- La regola delle vendite ai privati, che contano solo sopra l'1% dell'incasso, viene dalla memoria mia e del collaudatore: il sito di Eurostat è bloccato da qui. Il contatore la applica nel modo più severo.
+- Non ho guardato i dati veri dei negozi: il conteggio del forno, 1 e poi 4, è una stima dal codice, non dal database.
 
 ---
 
@@ -47,8 +48,8 @@ Il confronto è col codice del sito di oggi. «Gratis» vuol dire che basta star
 | Voce europea | Cosa c'è oggi in MyCity | Stato | Cosa serve |
 |---|---|---|---|
 | 1. Sito | Il sito vero negli abbonamenti. La vetrina su MyCity non conta: è una pagina dentro il marketplace, non il sito dell'attività | c'è, con abbonamento | niente |
-| 2. Vendite online ai privati | Il marketplace vende ai cittadini | c'è, gratis | niente |
-| 3. Analisi dei dati | Pannello «Andamento»: netto della settimana, prodotti più visti, ore di punta. Nel Business c'è anche l'analisi di mercato | c'è, gratis | niente |
+| 2. Vendite online ai privati | Il marketplace vende ai cittadini. Per l'Unione europea conta solo sopra l'1% dell'incasso dell'anno, come la voce 6 | si guadagna | il negozio lo misura |
+| 3. Analisi dei dati | Pannello «Andamento»: netto della settimana, prodotti più visti, ore di punta. Nel Business c'è anche l'analisi di mercato | c'è, gratis, dal primo ordine | niente |
 | 4. Social | La gestione social degli abbonamenti (8 post al mese nel Base) | c'è, con abbonamento | niente |
 | 5. Servizi online a pagamento, livello base | L'abbonamento stesso: è un servizio online pagato ogni mese | c'è, con abbonamento | niente |
 | 6. Vendite online pari all'1% di quello che incassa | Il canale c'è; la soglia dipende da quanto vende | si guadagna | il contatore la mostra: venduto online diviso incasso dichiarato |
@@ -89,6 +90,7 @@ La voce 12 non si costruisce: il contatore la chiede al negoziante con una prova
 
 ## Dettagli tecnici
 
+- Il contatore: https://github.com/NicolaeRotaru/mycity/pull/420 (ramo `claude/mycity-insert-12-elements-iftinu`). Collaudo con agente separato: bocciato al primo giro su tre punti (dati delle vendite regalati a chi non ha venduto, vendite ai privati senza la soglia dell'1%, invito a pagare a chi paga in ritardo), corretti nel secondo commit; 5 mutazioni su 5 diventano rosse.
 - Codice letto (repo `NicolaeRotaru/mycity`, main `aa6954b`): `app/seller/customers/page.tsx` e `clienti.ts` (nessuna esportazione CSV: `grep -iE "esport|csv"` vuoto), `app/seller/analytics/page.tsx` (tre sezioni: netto 7 giorni, prodotti più visti, ore di punta), `lib/funzioni-al-lancio.ts:75` `AI_NEGOZI_ACCESA = false`, `lib/ai/*` (strumenti scritti), scorte/magazzino in `app/seller/products/*` e `lib/riordino.ts`, nessuna tabella di collaboratori del negozio.
 - Fatti citati dal registro: `pricing.abbonamento` (Base 100, Business 200, Premium 300 euro dal 02/12/2026), `pricing.mycity_gratuita`, `prodotto.paletti` (regola 2: clienti esportabili), `strategia.concetto`.
 - Lista del «NON COSTRUIRE»: `CONTESTO_BUSINESS.md` §7. Divieto di «tecnologia» e «AI» col negoziante: §2.1, confermato nella nota ⑦ del §13.
