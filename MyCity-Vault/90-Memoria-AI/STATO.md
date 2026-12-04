@@ -1,8 +1,16 @@
 ---
 tipo: stato
-aggiornato: 2026-12-04 17:40
+aggiornato: 2026-12-04 21:40
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🩻 **2026-12-04 21:40 — La ricerca sul codice nuovo del sito è chiusa: 96 difetti, 3 gravi.**
+>
+> Il controllo finale è verde: i tre gravi reggono alla prova a sorpresa, e due doppioni sono tolti. Nel registro del sito sono scritti 24 ricontrolli e 2 voci tornate aperte. I 96 difetti nuovi li ha scritti nel registro la regista B sesta, nel riquadro qui sotto. Costo 163,30 $ su 200. Gli indizi delle falle nei referti già pubblici sono coperti con un commit nuovo, alle 22:15. Resta a Nicola una voce del registro, nella carta #326. Quaderno: `consegne/radiografia/2026-12-04-funzione/REGIA.md`.
+
+> 📒 **2026-12-04 21:30 — I difetti della radiografia del 4/12 sono scritti nei due registri.**
+>
+> Nicola ha detto sì alle 21:10. Il cantiere della macchina ha 227 voci nuove, da AR-1200 ad AR-1426. Ne chiude 23 non più vere, ognuna con una prova eseguita. Ne riapre 10 tornate vere. Sedici falle già scritte sono diventate riservate. Altre 13 voci sembrano risolte, ma lette solo nel codice: restano «da riverificare» finché una prova non lo dimostra. Il registro del sito passa da 3.745 a 4.018 voci, le aperte da 380 a 653: 96 voci della parte A e 177 della parte B. N8N e SDG non hanno un registro: restano in `LAVORO-APERTO.md`.
 
 > 🩻 **2026-12-04 16:55 — La radiografia larga del 4/12 è chiusa, con 506 difetti trovati.**
 >

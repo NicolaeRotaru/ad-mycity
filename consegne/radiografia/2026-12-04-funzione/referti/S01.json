@@ -3,31 +3,46 @@
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
   "aggiornato": "2026-12-04 12:24",
   "finita": true,
-  "lotti": [{ "id": "L01", "esito": "fatto", "perche": null }],
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [
-      "migrations/999v_la_rimessa_chiude_la_giornata_solo_se_non_resta_niente.sql",
-      "migrations/999n_la_cassa_da_versare_si_conta_dagli_ordini.sql",
-      "tests/sql/rls/onda3-r06-la-rimessa-chiude-la-giornata-solo-se-non-resta-niente.test.sql"
-    ],
-    "file_letti_in_parte": [
-      { "file": "lib/account/cancellazione.ts", "righe": "925-1047" },
-      { "file": "lib/cassa/quadratura.ts", "righe": "55-106" },
-      { "file": "lib/privacy/cancellazioni-in-sospeso.ts", "righe": "70-110" },
-      { "file": "app/api/cron/operational-alerts/route.ts", "righe": "755-840" },
-      { "file": "app/api/admin/cod-remittance/route.ts", "righe": "55-80" },
-      { "file": "app/admin/cod-remittance/page.tsx", "righe": "22-161" },
-      { "file": "tests/unit/riparazione-onda2-r08-006-cassa-dagli-ordini.test.ts", "righe": "11-112" }
-    ],
+    "file_letti_interi": [],
+    "file_letti_in_parte": [],
     "file_eseguiti": [
-      { "file": "tests/sql/harness/apply.sh", "comando": "tests/sql/harness/apply.sh mycity_s01_l01", "esito": "297 migrazioni applicate, 0 fallite" },
-      { "file": "tests/sql/rls/onda2-c2-la-cassa-da-versare-si-conta-dagli-ordini.test.sql", "comando": "psql -d mycity_s01_l01 -v ON_ERROR_STOP=1 -f tests/sql/rls/onda2-c2-la-cassa-da-versare-si-conta-dagli-ordini.test.sql", "esito": "exit 0, 8 ok, 0 rotti" },
-      { "file": "tests/sql/rls/onda3-r06-la-rimessa-chiude-la-giornata-solo-se-non-resta-niente.test.sql", "comando": "psql -d mycity_s01_l01 -v ON_ERROR_STOP=1 -f tests/sql/rls/onda3-r06-la-rimessa-chiude-la-giornata-solo-se-non-resta-niente.test.sql", "esito": "exit 0, 6 ok, 0 rotti" }
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "tests/sql/harness/apply.sh mycity_s01_l01",
+        "esito": "297 migrazioni applicate, 0 fallite"
+      },
+      {
+        "file": "tests/sql/rls/onda2-c2-la-cassa-da-versare-si-conta-dagli-ordini.test.sql",
+        "comando": "psql -d mycity_s01_l01 -v ON_ERROR_STOP=1 -f tests/sql/rls/onda2-c2-la-cassa-da-versare-si-conta-dagli-ordini.test.sql",
+        "esito": "exit 0, 8 ok, 0 rotti"
+      },
+      {
+        "file": "tests/sql/rls/onda3-r06-la-rimessa-chiude-la-giornata-solo-se-non-resta-niente.test.sql",
+        "comando": "psql -d mycity_s01_l01 -v ON_ERROR_STOP=1 -f tests/sql/rls/onda3-r06-la-rimessa-chiude-la-giornata-solo-se-non-resta-niente.test.sql",
+        "esito": "exit 0, 6 ok, 0 rotti"
+      }
     ],
     "non_guardato": [
-      { "cosa": "lo stato delle migrazioni nel database vero", "perche": "divieto assoluto di toccare il database di produzione (LEGGIMI §1)" },
-      { "cosa": "i test vitest della cassa e della cancellazione", "perche": "node_modules assente nella copia: vitest non eseguibile senza installare" },
-      { "cosa": "la chiusura della giornata con un ordine rimborsato", "perche": "fuori mandato: il ricontrollo guarda solo la voce, non provato" }
+      {
+        "cosa": "lo stato delle migrazioni nel database vero",
+        "perche": "divieto assoluto di toccare il database di produzione (LEGGIMI §1)"
+      },
+      {
+        "cosa": "i test vitest della cassa e della cancellazione",
+        "perche": "node_modules assente nella copia: vitest non eseguibile senza installare"
+      },
+      {
+        "cosa": "(nel referto privato)",
+        "perche": "fuori mandato: il ricontrollo guarda solo la voce, non provato"
+      }
     ]
   },
   "difetti": [],
@@ -54,8 +69,23 @@
     "permesso_regista": null,
     "usd": 2.02,
     "usd_perche": null,
-    "token_sessione": { "turni": 13, "input": 28, "scritti_cache": 106365, "letti_cache": 1929032, "uscita": 9810, "entrata_totale": 2035425 },
-    "token_subagenti": { "agenti": 1, "turni": 18, "input": 36, "scritti_cache": 55138, "letti_cache": 932167, "uscita": 15561, "entrata_totale": 987341 },
+    "token_sessione": {
+      "turni": 13,
+      "input": 28,
+      "scritti_cache": 106365,
+      "letti_cache": 1929032,
+      "uscita": 9810,
+      "entrata_totale": 2035425
+    },
+    "token_subagenti": {
+      "agenti": 1,
+      "turni": 18,
+      "input": 36,
+      "scritti_cache": 55138,
+      "letti_cache": 932167,
+      "uscita": 15561,
+      "entrata_totale": 987341
+    },
     "nota": "usd preso da get_session (usage.cost_usd 2,02484414) prima della scrittura finale del referto; i token sono misurati con conto-token.mjs a metà dell'ultimo turno"
   }
 }

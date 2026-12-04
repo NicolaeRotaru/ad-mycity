@@ -1,0 +1,59 @@
+{
+  "aggiornato": "2026-12-04 21:25",
+  "commit": "9f99a2c617d3f89c78f667da473aece8af6146a9",
+  "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+  "conti": "verde",
+  "rossi_conti": [],
+  "copertura_dopo": "verde: 66 file su 66",
+  "riservatezza": [
+    { "dove": "referti/S01.json", "campo": "ricontrolli[0].chiave", "cosa": "tipo c, forte: la chiave è una voce pubblica del registro e ne descrive il meccanismo, ma il ricontrollo l'ha trovata falla. Va in da_riservare (il programma la mette da solo, falla: true)" },
+    { "dove": "da-ricontrollare.txt", "campo": "riga 5, campi file e titolo (la stessa voce compare anche in registro-compatto.txt)", "cosa": "tipo c, forte: è la stessa voce di sopra; si risolve con da_riservare" },
+    { "dove": "referti/S01.json", "campo": "copertura.file_letti_interi e copertura.file_letti_in_parte", "cosa": "tipo b, forte: S01 ha guardato solo la falla, quindi file e righe lette la disegnano; un intervallo finisce proprio sulla riga della falla. Proposta: «(nel referto privato)», o solo i nomi dei file senza righe" },
+    { "dove": "referti/S01.json", "campo": "copertura.non_guardato[2].cosa", "cosa": "tipo c, medio: dice quale pezzo della falla non è stato provato" },
+    { "dove": "referti/S09.json", "campo": "copertura.file_letti_in_parte (cinque voci)", "cosa": "tipo b, debole-medio: file e righe che compaiono solo nella falla di S09. Proposta: togliere le righe o scrivere «(nel referto privato)»" },
+    { "dove": "referti/S04.json", "campo": "copertura.file_letti_interi (una voce)", "cosa": "tipo b, debole-medio: una rotta che compare solo nella falla S04-004" },
+    { "dove": "referti/S04.json", "campo": "copertura.non_guardato (una voce)", "cosa": "tipo c, debole: indica l'area della falla di S05" },
+    { "dove": "referti/S02.json", "campo": "copertura.file_letti_in_parte (una voce)", "cosa": "tipo b, debole: stesso file della falla di S01, ma letto per il lotto dei contanti; si può lasciare" }
+  ],
+  "riservatezza_controlli": "Otto parole di fila: un programma ha confrontato le quattro falle con tutti i file pubblici della cartella, 0 righe uguali (provato su una frase pubblica, che invece trova). Le quattro voci riservate (S01, S04-004, S05-001, S09-001) hanno titolo generico e «(nel referto privato)» in ogni campo. domande_per_nicola, scartati, regressioni e prove_per_la_palestra sono puliti. Il corpo della PR non c'è ancora: va guardato prima di pubblicarla.",
+  "sorpresa": [
+    { "id": "S06-001", "comando": "node --experimental-strip-types sorpresa-s06.mts (resolveCategoryId estratta da lib/products/aiPatch.ts:525-540 e segnaIDeperibili vera di lib/ordini/recesso-per-categoria.ts; categorie Alimentari › Panificio «Pane») · grep soloSullaRadiceDegliAlimentari e lettura di app/api/ai/catalog-apply/route.ts:128-166", "esito": "rosso come scritto. sotto=«Pane fresco» -> category_id=alim · escluso dal recesso prima=true dopo=false · sola radice=true; con «Pane» e «pane » resta sul panificio. catalog-apply scrive con un update diretto (route.ts:165) e la guardia della sola radice sta solo in app/api/admin/products e in lib/products/salvataggio-tracciato. Prova ridotta alle funzioni vere: la rotta intera non gira, la copia non ha node_modules. main è ancora aa6954b: non riparato dopo." },
+    { "id": "S09-002", "comando": "sed -n 74,86p app/api/admin/segnalazioni/accogli/route.ts; sed -n 195,208p app/api/segnalazioni/esito/comunica.ts", "esito": "rosso come scritto. All'autore va il testo fisso «Abbiamo ricevuto una segnalazione e l'abbiamo controllata. La tua recensione ora non si vede più. Se pensi che sia un errore, scrivici.»: niente motivo e niente COME_CONTESTARE. comunicaEsito avvisa solo per i tipi prodotto e negozio. È una prova di lettura: il vitest di S09 stava nel suo scratchpad e non c'è più. Grave regge (DSA, art. 17)." },
+    { "id": "S09-001", "comando": "(nel referto privato)", "esito": "rosso come scritto; il dettaglio è solo in chat, alla regista" }
+  ],
+  "togli": [
+    { "id": "S10-028", "uguale_a": "S07-009" },
+    { "id": "S10-001", "uguale_a": "S08-003" }
+  ],
+  "simili_guardati": [
+    { "a": "S07-009", "b": "S10-028", "decisione": "stesso difetto: lo stesso esempio «Via Roma 1, Milano» alla stessa riga 328 di StoreLocationPicker.tsx. Si toglie S10-028" },
+    { "a": "S08-003", "b": "S10-001", "decisione": "stesso difetto: «Salva come bozza» dice «inserito nella vetrina» e lo conta, stesse righe 132-142 e 160-164. Si toglie S10-001" },
+    { "a": "S08-007", "b": "S09-002", "decisione": "stesso difetto, uno minore e uno grave. Non è fra i simili di doppioni.json, e il programma non lascia togliere a mano: restano tutti e due e si riparano insieme" },
+    { "a": "S08-009", "b": "S09-003", "decisione": "stessa causa, ma non lo stesso difetto: S08-009 ha anche la scrittura caduta a metà, S09-003 l'esito sbagliato a chi ha segnalato. Restano tutti e due e si riparano insieme" },
+    { "a": "S07-011", "b": "S07-013", "decisione": "diversi: il modulo d'iscrizione invita i negozi di abbigliamento, il modulo prodotto lascia vendere i capi. Restano" },
+    { "a": "S07-017", "b": "le due voci aperte sulla demo", "decisione": "un posto nuovo della stessa incoerenza, non un doppione della voce del registro. Resta" }
+  ],
+  "verifiche": [],
+  "verifiche_nota": "Nessuna chiusura di un grave o di un bloccante è rimasta non_verificabile. Le tre voci non_verificabile di S01b sono minori.",
+  "da_riservare": [
+    "api-backend|confermata una rimessa, la giornata del fattorino risulta versata anche per i contanti che incassa dopo, e la guardia della cancellazione lo lascia andare"
+  ],
+  "note_per_la_regista": [
+    "S03-004: minore regge. I 9 € restano visibili in «Da recuperare dal negozio»; mancano la riga del debito e l'avviso «Riprendi», e solo dopo un tentativo interrotto e ripreso.",
+    "S05, la domanda sulla migrazione 999zl: l'AD ha risposto alle 12:53 (non è nel database vero). Non c'è un difetto nel grezzo da pesare: resta un rischio di progetto dello script delle migrazioni.",
+    "La prova SQL rossa al commit del sito, tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql (la ferma il trigger della 999k): l'ha vista S05 fuori perimetro, non è nel registro e nessuna sessione la possiede."
+  ],
+  "buchi": [
+    "S11, il sito pubblicato (mobile-pwa e prestazioni percepite), non è stata aperta in questa radiografia: S10 le rimanda le foto del sito pubblicato. Forse la copre la parte B (Q04): da confermare.",
+    "La lente qa-flussi su geocodifica, rotta geocode, selettore dell'indirizzo e cancellazione dell'account: il cercatore di S06 è stato fermato dai controlli di sicurezza del modello. I quattro file risultano coperti, ma da S04, S07, S10 e S12 con altre lenti.",
+    "S06-001 sulle rotte catalog-apply-bulk e catalog-batch/apply: non eseguite, solo lette.",
+    "Il database vero, Vercel e Stripe, vietati a tutti: lo stato delle migrazioni nuove, le variabili di Sentry, Upstash e Resend, lo storage vero.",
+    "Le prove vitest del sito: S01, S01b e S05 non le hanno fatte girare (manca node_modules o scriverebbero la cache nella copia).",
+    "Fuori dal profilo funzione: il resto di lib/stripe/payout.ts (circa 200 KB) e di lib/account/cancellazione.ts, gli altri 12 lavori a orario, i messaggi fra cliente e negozio, il flusso del fattorino, il typecheck di tutto il progetto.",
+    "Safari/WebKit e la modalità notturna (provato solo Chromium chiaro); Leaflet sul telefono (serve una persona).",
+    "n8n: il flusso 14c delle schede degli agenti e la prompt injection sulla nuova attività, fuori dal deposito del sito."
+  ],
+  "agenti": 2,
+  "usd": 4,
+  "usd_nota": "stima: get_session non dà ancora usage.cost_usd mentre il turno è aperto. Circa 3,5 $ la sessione più circa 0,5 $ i due controllori di sicurezza (modello sonnet). Tetto di 25 $ rispettato."
+}
