@@ -1,0 +1,2105 @@
+{
+  "sessione": "M01",
+  "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
+  "aggiornato": "2026-12-04 13:17",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L07",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L08",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "cervello/test/hook-ts.mjs",
+      "pannello/src/app/api/cerca/route.ts",
+      "cervello/prossima-card.mjs",
+      "cervello/riga-prossima-card.sh",
+      "cervello/riparazione/freno-subagenti.mjs"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "pannello/src/app/api/memoria/auto-coscienza/route.ts",
+        "righe": "165-263"
+      },
+      {
+        "file": "pannello/src/components/AutoCoscienza.tsx",
+        "righe": "633-668"
+      },
+      {
+        "file": "pannello/src/lib/salute-organi.ts",
+        "righe": "40-100"
+      },
+      {
+        "file": "pannello/src/app/api/memoria/salute-organi/route.ts",
+        "righe": "20-45"
+      },
+      {
+        "file": "cervello/scadenzario-check.mjs",
+        "righe": "40-75"
+      },
+      {
+        "file": "cervello/sentinella-dati.mjs",
+        "righe": "138-153, 258-275"
+      },
+      {
+        "file": "cervello/worker.sh",
+        "righe": "1576-1596, 1996-2003"
+      },
+      {
+        "file": "cervello/lib-cadenza.sh",
+        "righe": "1-20, 81-150"
+      },
+      {
+        "file": "cervello/verifica-avversariale.mjs",
+        "righe": "1-101"
+      },
+      {
+        "file": ".claude/workflows/auto-radiografia.js",
+        "righe": "75-97"
+      },
+      {
+        "file": "cervello/prove-difetti.mjs",
+        "righe": "140-200, 330-360"
+      },
+      {
+        "file": "cervello/giro.sh",
+        "righe": "880-895"
+      },
+      {
+        "file": "cervello/salute.mjs",
+        "righe": "262-318"
+      },
+      {
+        "file": "cervello/calibrazione.mjs",
+        "righe": "660-700, 874-975"
+      },
+      {
+        "file": "cervello/verifica-sensori.mjs",
+        "righe": "230-255, 367-381"
+      },
+      {
+        "file": "cervello/agent-registry-check.mjs",
+        "righe": "455-480, 600-625"
+      },
+      {
+        "file": "pannello/src/components/MacchinaHomeCard.tsx",
+        "righe": "60-130"
+      },
+      {
+        "file": "MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md",
+        "righe": "1-30, 55-75"
+      },
+      {
+        "file": "cervello/sentinella-fonti.mjs",
+        "righe": "24-159"
+      },
+      {
+        "file": "cervello/stampo-check.mjs",
+        "righe": "119-150"
+      },
+      {
+        "file": "cervello/chiusura-loop.mjs",
+        "righe": "536-645"
+      },
+      {
+        "file": "cervello/cancello-lotto.mjs",
+        "righe": "995-1060"
+      },
+      {
+        "file": "pannello/src/lib/azioni-attesa.ts",
+        "righe": "130-152, 221-246, 300-335"
+      },
+      {
+        "file": "cervello/cancello-stop.mjs",
+        "righe": "340-377, 451-500, 900-916, 1075-1100"
+      },
+      {
+        "file": "cervello/cantiere-owner-check.mjs",
+        "righe": "1-40"
+      },
+      {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "righe": "660-730"
+      },
+      {
+        "file": "cervello/costo-ai.mjs",
+        "righe": "1-30, 160-200, 240-271"
+      },
+      {
+        "file": "cervello/gate-pubblicazione.sh",
+        "righe": "294-356"
+      },
+      {
+        "file": "cervello/conflitti-memoria.mjs",
+        "righe": "50-75"
+      },
+      {
+        "file": "cervello/salute.mjs",
+        "righe": "477-498, 847, 863"
+      },
+      {
+        "file": "cervello/letargo.mjs",
+        "righe": "125-170"
+      },
+      {
+        "file": "pannello/src/lib/sentinelle.ts",
+        "righe": "80-100"
+      },
+      {
+        "file": "MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md",
+        "righe": "874-960"
+      },
+      {
+        "file": "cervello/vps/aggiorna-cervello.sh",
+        "righe": "263-340, 540-565"
+      },
+      {
+        "file": "cervello/cancello-lotto.mjs",
+        "righe": "1170-1205"
+      },
+      {
+        "file": "cervello/freno-costi.mjs",
+        "righe": "24-90"
+      },
+      {
+        "file": "cervello/prossimo-ar.mjs",
+        "righe": "14-60, 270-280"
+      },
+      {
+        "file": "cervello/chiusura-dichiarata.mjs",
+        "righe": "1-40"
+      },
+      {
+        "file": "cervello/onesta-check.mjs",
+        "righe": "1-35, 382-400"
+      },
+      {
+        "file": "cervello/ricuci-corsie.mjs",
+        "righe": "186-330"
+      },
+      {
+        "file": "cervello/due-case.mjs",
+        "righe": "630-840"
+      },
+      {
+        "file": "cervello/entrate-senza-cancello.mjs",
+        "righe": "130-240"
+      },
+      {
+        "file": "cervello/tasso-regole.mjs",
+        "righe": "80-105"
+      },
+      {
+        "file": "cervello/prova-sito.mjs",
+        "righe": "60-135"
+      },
+      {
+        "file": "cervello/sentinella-dati.mjs",
+        "righe": "838-870"
+      },
+      {
+        "file": "cervello/lavori-hanno-la-corsia.mjs",
+        "righe": "40-110"
+      },
+      {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "righe": "1-30, 56-130, 214-350"
+      },
+      {
+        "file": "pannello/src/lib/metriche-cabina.ts",
+        "righe": "1-92"
+      },
+      {
+        "file": "pannello/src/lib/economia.ts",
+        "righe": "1-60"
+      },
+      {
+        "file": "pannello/src/app/api/report/route.ts",
+        "righe": "15-80"
+      },
+      {
+        "file": "pannello/src/app/page.tsx",
+        "righe": "815-865, 4012-4056"
+      },
+      {
+        "file": "cervello/cancello-lotto.mjs",
+        "righe": "644-669, 1470-1500"
+      },
+      {
+        "file": "cervello/chiusura-loop.mjs",
+        "righe": "491-540"
+      },
+      {
+        "file": "cervello/mutazioni-senza-esecutore.mjs",
+        "righe": "1-40, 106-200, 370-383"
+      },
+      {
+        "file": "cervello/ordini-in-ritardo.mjs",
+        "righe": "30-47"
+      },
+      {
+        "file": "cervello/housekeeping-azioni.mjs",
+        "righe": "100-140"
+      },
+      {
+        "file": "cervello/sorvegliante.mjs",
+        "righe": "1200-1225, 1385-1480"
+      },
+      {
+        "file": "pannello/src/lib/mani-n8n.ts",
+        "righe": "1-90"
+      },
+      {
+        "file": "pannello/src/app/api/azioni-pronte/route.ts",
+        "righe": "130-142, 262-278"
+      },
+      {
+        "file": "cervello/battito-esterno.mjs",
+        "righe": "49-80, 120-160"
+      },
+      {
+        "file": "pannello/src/lib/moduli-operativi.ts",
+        "righe": "255-310"
+      },
+      {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "righe": "1-25, 84-260, 300-360"
+      },
+      {
+        "file": "pannello/src/lib/sentinelle.ts",
+        "righe": "1-50, 84-95"
+      },
+      {
+        "file": "pannello/src/components/ParlaCasella.tsx",
+        "righe": "285-325"
+      },
+      {
+        "file": "pannello/src/lib/comandi.ts",
+        "righe": "20-40"
+      },
+      {
+        "file": "cervello/perimetro-mutazioni.mjs",
+        "righe": "40-105"
+      },
+      {
+        "file": "cervello/banco-a-corsie.mjs",
+        "righe": "325-365"
+      },
+      {
+        "file": "cervello/cancello-lotto.mjs",
+        "righe": "750-800"
+      },
+      {
+        "file": "cervello/mappa-copertura.mjs",
+        "righe": "1-60"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "cervello/tasso-chiusura.mjs",
+        "comando": "node cervello/tasso-chiusura.mjs --sola-lettura",
+        "esito": "exit 0, ottobre 0,09, novembre 0,18"
+      },
+      {
+        "file": "cervello/scadenzario-check.mjs",
+        "comando": "node cervello/scadenzario-check.mjs (anche con una coda finta scaduta ieri)",
+        "esito": "exit 0 tutte e due le volte: la card scaduta non la vede"
+      },
+      {
+        "file": "cervello/freschezza-checklist.mjs",
+        "comando": "node cervello/freschezza-checklist.mjs",
+        "esito": "exit 1, stantia da 18 giorni"
+      },
+      {
+        "file": "cervello/test/battito-esterno.test.mjs",
+        "comando": "node --test cervello/test/battito-esterno.test.mjs",
+        "esito": "1 verde"
+      },
+      {
+        "file": "cervello/prove-difetti.mjs",
+        "comando": "node cervello/prove-difetti.mjs --ar-158",
+        "esito": "exit 1"
+      },
+      {
+        "file": "cervello/verifica-avversariale.mjs",
+        "comando": "node cervello/verifica-avversariale.mjs --json (dati veri e una copia finta)",
+        "esito": "«vera» tutte e due le volte"
+      },
+      {
+        "file": "cervello/test/mancata-senza-causa.test.mjs",
+        "comando": "node --test cervello/test/mancata-senza-causa.test.mjs (anche col controllo tolto)",
+        "esito": "5 verdi tutte e due le volte"
+      },
+      {
+        "file": "cervello/peso-contesto.mjs",
+        "comando": "node cervello/peso-contesto.mjs",
+        "esito": "exit 1"
+      },
+      {
+        "file": "cervello/agent-registry-check.mjs",
+        "comando": "node cervello/agent-registry-check.mjs --json (anche col difetto rimesso)",
+        "esito": "exit 0; col difetto exit 1, drift 21"
+      },
+      {
+        "file": "cervello/sentinella-fonti.mjs",
+        "comando": "node --import <senza rete> cervello/sentinella-fonti.mjs --json",
+        "esito": "exit 0, 4 su 18 vive, mai misurate"
+      },
+      {
+        "file": "cervello/stampo-check.mjs",
+        "comando": "node cervello/stampo-check.mjs --json",
+        "esito": "exit 0"
+      },
+      {
+        "file": "cervello/chiusura-loop.mjs",
+        "comando": "node cervello/chiusura-loop.mjs --gate --json e --sonda --json",
+        "esito": "exit 0 tutte e due; 107 quaderni fermi su 130"
+      },
+      {
+        "file": "cervello/spazzata-fratelli.mjs",
+        "comando": "node cervello/spazzata-fratelli.mjs",
+        "esito": "exit 0; col difetto rimesso exit 1"
+      },
+      {
+        "file": "cervello/test/ramo-staccato-prima-del-push.test.mjs",
+        "comando": "node --test cervello/test/ramo-staccato-prima-del-push.test.mjs",
+        "esito": "1 verde; col difetto rimesso exit 1"
+      },
+      {
+        "file": "cervello/test/cancello-stop.test.mjs",
+        "comando": "node --test cervello/test/cancello-stop.test.mjs",
+        "esito": "103 verdi; col difetto rimesso 102 su 103"
+      },
+      {
+        "file": "cervello/cantiere-owner-check.mjs",
+        "comando": "node cervello/cantiere-owner-check.mjs",
+        "esito": "exit 1"
+      },
+      {
+        "file": "cervello/test/la-penna-che-si-poteva-scegliere.test.mjs",
+        "comando": "node --test cervello/test/la-penna-che-si-poteva-scegliere.test.mjs",
+        "esito": "10 verdi"
+      },
+      {
+        "file": "cervello/gate-pubblicazione.sh",
+        "comando": "bash <scratchpad>/ar980/prova.sh (remoto finto, due cloni)",
+        "esito": "RC_PUBBLICA=1, una card persa"
+      },
+      {
+        "file": "cervello/letargo.mjs",
+        "comando": "node cervello/letargo.mjs --json",
+        "esito": "RISPARMIO su un voto di agosto"
+      },
+      {
+        "file": "cervello/prove-difetti.mjs",
+        "comando": "node cervello/prove-difetti.mjs --ar-737",
+        "esito": "exit 1"
+      },
+      {
+        "file": "cervello/test/dichiarato-aperto-si-richiude.test.mjs",
+        "comando": "node --test cervello/test/dichiarato-aperto-si-richiude.test.mjs",
+        "esito": "11 verdi; con le 4 bloccate chiuse 10 e 1 rosso"
+      },
+      {
+        "file": "cervello/freno-costi.mjs",
+        "comando": "node cervello/freno-costi.mjs --file=<90%> e <110%>",
+        "esito": "lascia exit 0, frena exit 1"
+      },
+      {
+        "file": "cervello/campo-visivo-memoria.mjs",
+        "comando": "node cervello/campo-visivo-memoria.mjs --zero",
+        "esito": "exit 1"
+      },
+      {
+        "file": "cervello/pota-apprendimento.mjs",
+        "comando": "node cervello/pota-apprendimento.mjs --json",
+        "esito": "exit 0"
+      },
+      {
+        "file": "cervello/onesta-check.mjs",
+        "comando": "printf … | node cervello/onesta-check.mjs --stdin --lettera (3 volte)",
+        "esito": "0 / 1 / 0"
+      },
+      {
+        "file": "cervello/test/il-cancello-all-ingresso-del-registro.test.mjs",
+        "comando": "node --test cervello/test/il-cancello-all-ingresso-del-registro.test.mjs",
+        "esito": "11 verdi; con le mutazioni 9/2 e 10/1"
+      },
+      {
+        "file": "cervello/test/due-case.test.mjs",
+        "comando": "node --test --test-name-pattern=\"AR-1168|CURA ①\" cervello/test/due-case.test.mjs",
+        "esito": "4 verdi; con la mutazione rosso"
+      },
+      {
+        "file": "cervello/tasso-regole.mjs",
+        "comando": "node cervello/tasso-regole.mjs --json",
+        "esito": "exit 0, silenzio true"
+      },
+      {
+        "file": "cervello/lavori-hanno-la-corsia.mjs",
+        "comando": "node cervello/lavori-hanno-la-corsia.mjs",
+        "esito": "exit 0"
+      },
+      {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "comando": "node <scratchpad>/guasto.mjs e staff.mjs (copie con letture finte)",
+        "esito": "7 su 7 connected:true con zeri; staff contato fra i clienti"
+      },
+      {
+        "file": "cervello/test/il-gate-che-non-ha-aperto-la-sala.test.mjs",
+        "comando": "node --test cervello/test/il-gate-che-non-ha-aperto-la-sala.test.mjs",
+        "esito": "4 verdi; col difetto rimesso 3 e 1 rosso"
+      },
+      {
+        "file": "cervello/mutazioni-senza-esecutore.mjs",
+        "comando": "node cervello/mutazioni-senza-esecutore.mjs --mordono --quante 3",
+        "esito": "uscita 2, 3 su 3 mordono"
+      },
+      {
+        "file": "cervello/housekeeping-azioni.mjs",
+        "comando": "node cervello/housekeeping-azioni.mjs (coda finta)",
+        "esito": "una card chiusa contata aperta"
+      },
+      {
+        "file": "cervello/gate-pubblicazione.sh",
+        "comando": "pubblica_memoria su un remoto finto",
+        "esito": "uscita 1, nessun ramo di salvataggio"
+      },
+      {
+        "file": "cervello/battito-esterno.mjs",
+        "comando": "ISSUE_APERTA=868 node cervello/battito-esterno.mjs --json",
+        "esito": "rotto, 443 ore"
+      },
+      {
+        "file": "cervello/test/riparazione-sessioni.test.mjs",
+        "comando": "node --test con i 5 file della riparazione",
+        "esito": "132 verdi; 17 e 28 mutazioni registrate tutte prese"
+      },
+      {
+        "file": "cervello/test/officina-minima.test.mjs",
+        "comando": "node --test cervello/test/officina-minima.test.mjs (anche con 43 mutazioni)",
+        "esito": "55 verdi; 43 su 43 prese"
+      },
+      {
+        "file": "cervello/test/riparazione-sorveglia.test.mjs",
+        "comando": "node --test cervello/test/riparazione-sorveglia.test.mjs",
+        "esito": "4 verdi; ogni difetto rimesso dà un rosso"
+      },
+      {
+        "file": "cervello/riparazione/freno-subagenti.mjs",
+        "comando": "node <scratchpad>/freno/prova.mjs",
+        "esito": "exit 1: ruolo null, lanci e riprese tutti passati"
+      },
+      {
+        "file": "cervello/mappa-copertura.mjs",
+        "comando": "node cervello/mappa-copertura.mjs --json --tutti",
+        "esito": "libro mastro vuoto"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "se il controllo delle PR è obbligatorio su GitHub",
+        "perche": "GitHub è vietato a questa radiografia"
+      },
+      {
+        "cosa": "la prova c1-atto-una-volta-sola",
+        "perche": "nella copia manca il modulo next del Pannello (node_modules non installati)"
+      },
+      {
+        "cosa": "le colonne e le policy del database vero (AR-801, AR-802)",
+        "perche": "il database vero è vietato a questa radiografia"
+      },
+      {
+        "cosa": "verifica-sensori.mjs, sensori-non-calpestati.test.mjs, costo-ai.mjs lanciati",
+        "perche": "chiamano la rete"
+      },
+      {
+        "cosa": "le regole del ramo main su GitHub (AR-825, AR-833)",
+        "perche": "GitHub è vietato a questa radiografia"
+      },
+      {
+        "cosa": "prova-sito sul sito (AR-1025)",
+        "perche": "la copia non ha le dipendenze del sito"
+      },
+      {
+        "cosa": "le tabelle del database vero (impostazioni, lavori)",
+        "perche": "il database vero è vietato a questa radiografia"
+      },
+      {
+        "cosa": "le richieste di unione dei 57 rami del server (AR-982)",
+        "perche": "GitHub è vietato a questa radiografia"
+      },
+      {
+        "cosa": "se Stripe e la chiave del cervello sono configurati in produzione (AR-128, AR-119)",
+        "perche": "Stripe e il database vero sono vietati a questa radiografia"
+      },
+      {
+        "cosa": "la verifica indipendente delle chiusure proposte AR-1163 e AR-1172",
+        "perche": "il verificatore si è fermato sul freno difesa-cancellata; la rifà il controllore finale"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "M01-001",
+      "trovato_da": "L06",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (permessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad-mycity",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": true,
+      "verificato_da": "(nel referto privato)"
+    }
+  ],
+  "semplificazioni": [],
+  "scartati": [],
+  "regressioni": [
+    {
+      "chiave": "AR-281",
+      "prova": "node --import <scratchpad>/senza-rete.mjs cervello/sentinella-fonti.mjs (fetch rifiutato, net, tls e dns bloccati: 14 tentativi a corsa, nessuno uscito)",
+      "esito_prova": "Confermata da V3 (qa nuovo). Exit 0 «✅ fonti: 4/18 vive», nessuna riga «NON aggiorno», cervello/fonti-salute.json riscritto con 14 fonti a falliti_consecutivi=1; alla terza corsa exit 1 con un allarme falso su 9 fonti di peso 4 o più. Controprova: togliendo «|| r.skip_check» alle righe 134 e 140 la guardia scatta («NON aggiorno … nessuna delle 18 fonti ha risposto») e il file resta com’era. Le prove di chiusura sono verdi col difetto presente (stato-sensori.mjs --check cerca una parola; la verifica della scheda guarda sensore-cassa.mjs); nessun test copre il caso. Il freno della copertura di AR-568 salva solo il caso con origini diverse."
+    }
+  ],
+  "ricontrolli": [
+    {
+      "id": "AR-989",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node --experimental-strip-types --import ./cervello/test/hook-ts.mjs <scratchpad>/prova989.mjs (esegue calcolaLive e saluteValore veri della rotta auto-coscienza sul sensori-cecita.json del commit base)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: Stripe «ok» con ultimo_ok 2026-09-01 11:55 dà Pagamenti verde; «Sensori ciechi: nessuno» verde con 2 ciechi nel registro (sito_uptime, mcp_stripe)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "pannello/src/app/api/memoria/auto-coscienza/route.ts:174-205 e :233-235 invariati dal 14/8; AutoCoscienza.tsx:650 «?? 0». Oggi i ciechi sono 2 e non 3: stesso difetto. Registro sensori fermo al 2026-11-16 01:35.",
+      "falla": false
+    },
+    {
+      "id": "AR-990",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node --experimental-strip-types --import ./cervello/test/hook-ts.mjs <scratchpad>/prova990.mjs (riassumiOrgani e contaOrgani della rotta salute-organi sul salute.json del commit base)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: la rotta somma 51 organi (23 della casa cloud + 28 della casa VPS del 2026-09-01), 30 verdi, 88%; 22 id doppi",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Numeri diversi dalla scheda, stessa forma. pannello/src/lib/salute-organi.ts:52-60 e salute-organi/route.ts:30-36 invariati dal 3/8: la casa VPS vecchia di 87 giorni vota ancora come quella di oggi.",
+      "falla": false
+    },
+    {
+      "id": "AR-993",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node cervello/tasso-chiusura.mjs --sola-lettura · le righe «✅ risolto» di node cervello/auto-fix.mjs verifica",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "tasso: ottobre 76 aperte → 7 chiuse, novembre 164 → 29; oggi 6 voci verdi ancora aperte, 4 gravi (AR-1163, AR-1171, AR-1172, AR-1180)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Le chiusure verdi ora le smaltisce il cloud (.claude/skills/riparazione/SKILL.md:563 dice chi lancia --applica dopo l'unione). Resta: AR-1180 verde e aperta dal 15/11, nessun allarme «verde da più di 7 giorni» in salute.mjs.",
+      "falla": false
+    },
+    {
+      "id": "AR-995",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "SCADENZARIO_FILE_VIVI=<coda finta con una card «entro: 2026-12-03 18:00» senza esito> node cervello/scadenzario-check.mjs · node cervello/freschezza-checklist.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "scadenzario: «niente di imminente», exit 0 sulla card scaduta ieri; checklist: exit 1, stantia da 18 giorni",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "L'esito di Nicola è arrivato (DECISIONI.md:1947, 29/11 13:37) ma CHECKLIST-NICOLA.md:39 e :111 lo mostrano ancora da fare, e il Pannello legge quella (todo/route.ts:63). Le card non hanno un campo entro/esito che lo scadenzario guardi.",
+      "falla": false
+    },
+    {
+      "id": "AR-997",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/prova997.mjs (estrae negoziAttesaConcordataIds da cervello/sentinella-dati.mjs e la esegue su un registro finto con scade_il = ieri)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: Pane Quotidiano resta escluso e negozi_fermi vale 0 (atteso 1) con l'attesa scaduta ieri",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Oggi l'esclusione è giusta (regola firmata, scade_il 2027-01-01, Nicola 29/11), ma nessun codice legge scade_il (grep sul repo: 0 file): dal 2/1/2027 l'allarme sul negozio tace per sempre. sentinella-dati.mjs:146-151 e :266-270.",
+      "falla": false
+    },
+    {
+      "id": "AR-998",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "bash <scratchpad>/prova998.sh (la riga 126 di cervello/giro.sh copiata in un repo finto, col lucchetto tenuto da un'altra shell)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: stampa «ne sta già girando una da 14 minuti … esco senza fare nulla» ed esce 0; worker.sh:1592 trasforma lo 0 in «fatto» e :2001 timbra lavoro_riuscito",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Anche pannello/src/app/api/riprova/route.ts:43 e :62 scrivono «fatto»; ritmo.sh:54/84 e monitora.sh:28/36 uguali. Nessuno stato «saltato», nessun test. Non visti lo storico nel database (vietato) né il worker vivo.",
+      "falla": false
+    },
+    {
+      "id": "AR-133",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e che legge le dimensioni di .claude/workflows/auto-radiografia.js e cerca chi lancia verify-marge e audit-pannello in cervello/*.sh, cervello/vps/*, giro.md, ritmo.md, sentinelle.md, settings.json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "12 dimensioni, il Pannello non c'è; nessun lancio programmato né di verify-marge né di audit-pannello",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La radiografia programmata (sentinelle.md:46 e :88) resta senza Pannello. radiografia-totale.js lo copre solo a comando; audit-pannello parte solo dal bottone (comandi-data.ts:26).",
+      "falla": false
+    },
+    {
+      "id": "AR-146",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/battito-esterno.test.mjs · .github/workflows/battito-esterno.yml:20-21 · cervello/salute.mjs:272-318",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1 verde, 0 rossi; controllo esterno ogni ora che apre una segnalazione se la traccia più fresca fra 5 file supera la soglia",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Oggi l'allarme «macchina ferma» c'è, ma guarda una traccia qualunque e non un giro finito. Il server dell'AD è spento per scelta (registro ad.uso-e-crediti, 24/11). La causa del fermo 20-23/7 non si ricostruisce da qui.",
+      "falla": false
+    },
+    {
+      "id": "AR-158",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node cervello/prove-difetti.mjs --ar-158 · registro-fatti.json ripresa.lavoro-operativo",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: il vincolo resta lo stesso in ogni fase; il registro dà la ripresa «dopo il 24 agosto - 1 settembre 2026»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il meccanismo è rotto come prima (frase fissa in giro.sh:892, north-star-check.mjs non legge la fase), ma il conflitto con Nicola è scaduto: dal 1/9 si lavora sul business. Tornerà alla prossima fase tecnica dichiarata.",
+      "falla": false
+    },
+    {
+      "id": "AR-160",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e che conta le righe dei KPI in MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md · cervello/agent-registry-check.mjs:505",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "130 righe di KPI, nessuna sezione dei dormienti, nessun «dove non giochiamo»; la frase «Aggiunti 18/7 per chiudere il guardiano AR-007/008» a :72",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Le righe sono salite da circa 120 a 130. Il guardiano del registro pretende ancora un KPI per ognuno dei 128 senior, quindi la regola del ritorno (:68) non scarta niente.",
+      "falla": false
+    },
+    {
+      "id": "AR-161",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e su consegne/strategia/PIANO-CRESCITA-12-MESI.md e calibrazione.json · git log del piano",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "la riga di luglio con 80 ordini c'è, il piano non è segnato superato, 0 sue previsioni nella calibrazione; ultimo commit del piano 2026-07-11",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Mai toccato dall'11/7 e mai confrontato col reale: oggi direbbe 22 negozi e 3.500 ordini a dicembre. Danno minore: nessun file vivo lo cita più.",
+      "falla": false
+    },
+    {
+      "id": "AR-174",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/verifica-avversariale.mjs --json su una copia con voto 95, errori [] e una refutazione senza nessuna sfida · pannello/src/components/MacchinaHomeCard.tsx:79,94-97",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "esito «vera», timbro_cieco false; coi dati veri voto 80, errori [] → «vera»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La prima pagina mostra ancora «fiducia N/100» che la macchina si dà da sola, verde da 70 in su, senza numeri misurati accanto. Il verificatore guarda solo la forma del testo.",
+      "falla": false
+    },
+    {
+      "id": "AR-175",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e su MyCity-Vault/90-Memoria-AI/auto-coscienza/storico-salute.json · cervello/pagella-intelligenza.mjs:355 · SaluteOnesta.tsx:82",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "90 rilevazioni, voto_pieno maggiore di zero in nessuna; ultimo voto_salute 4",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Due metri per «come sto?»: la pagella legge voto_salute (4), la Cabina mostra voto_pieno (0, mai misurato). Quale metro tenere lo decide Nicola.",
+      "falla": false
+    },
+    {
+      "id": "AR-181",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "nella copia: una previsione mancata nuova senza causa, poi node cervello/calibrazione.mjs valida; poi lo stesso con il controllo tolto da cmdValida (calibrazione.mjs:898); poi node --test cervello/test/mancata-senza-causa.test.mjs con il controllo tolto",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "con la voce senza causa: exit 1; col controllo tolto: exit 0; il test resta 5 verdi anche col controllo tolto",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Oggi valida pretende la causa (lanciato in giro.sh:607). Ma nessun test diventa rosso se quel controllo sparisce, e le 34 mancate storiche hanno ancora 0 cause (esenti apposta).",
+      "falla": false
+    },
+    {
+      "id": "AR-189",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e: esiste cervello/sonda-acquisto.mjs? · cervello/verifica-sensori.mjs:367-380",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "la sonda d'acquisto non esiste; il controllo del sito fa solo una richiesta alla home",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessuno percorre home, carrello e cassa: una cassa rotta resta invisibile alla macchina.",
+      "falla": false
+    },
+    {
+      "id": "AR-190",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e sul sintomo in MyCity-Vault/90-Memoria-AI/auto-coscienza/cassa-runway.json · cervello/sensore-cassa.mjs:110-116",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "436 giri al buio (rotto da 1 in su); stato sconosciuto, data 2026-09-01",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Peggiorato: da 256 a 436 giri. Il sensore legge solo BURN_MENSILE_EUR, che non c'è; il registro ha i costi (finanza.costi_infrastruttura, circa 302 euro al mese, 20/7) ma il sensore non li usa.",
+      "falla": false
+    },
+    {
+      "id": "AR-192",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node -e sull'età di radiografia-marketplace.json e su contoMarketplace() · grep di cervello/sentinelle.md",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "referto vecchio di 1 giorno (3/12); 3.744 voci, 3.370 chiuse, 374 aperte (4 bloccanti, 86 gravi)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il sintomo non c'è più: referto fresco e chiusura riga per riga attiva (chiudi-sito.mjs). Manca ancora la sentinella che lo rilancia dopo 14 giorni, quindi può tornare a invecchiare.",
+      "falla": false
+    },
+    {
+      "id": "AR-199",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/peso-contesto.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: STATO 190.344 byte (tetto 122.210), AZIONI 202.854 (tetto 74.111), SALA 182.272 (tetto 138.535); totale riletto 13.968 KB",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "STATO.md è sceso da 437 a 190 KB ma resta sopra il tetto. Il totale riletto è salito a 14 MB: radiografia-marketplace.json da solo pesa 12,3 MB e non ha tetto.",
+      "falla": false
+    },
+    {
+      "id": "AR-200",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node cervello/agent-registry-check.mjs --json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 0, drift_totale 0, roster_nel_manuale 0, peso del manuale 17.925 su 18.000; 0 descrizioni dei 128 senior ricopiate in CLAUDE.md o nel manuale",
+      "verificato": true,
+      "verificato_da": "V1 (qa nuovo): smentita — con un import @ in coda a CLAUDE.md il guardiano resta exit 0, drift 0, 17.966 byte",
+      "nota": "Chiusura smentita dal verificatore. Il guardiano diventa rosso se si ricopiano le descrizioni dei senior in CLAUDE.md (provato), ma resta verde se in coda a CLAUDE.md si aggiunge una sola riga che importa l’organigramma (@MyCity-Vault/07-Agenti/ORGANIGRAMMA.md, 48.592 byte): misura i byte del file, non quello che il motore carica. Il controllo «descrizione copiata parola per parola» chiesto dal fix non esiste.",
+      "falla": false
+    },
+    {
+      "id": "AR-216",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "pannello/src/app/api/cerca/route.ts:11-20 · pannello/src/lib/vault.ts:157-159 · find delle cartelle memoria-squadra",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "una sola cartella memoria-squadra (alla radice, 133 file); la ricerca del Pannello cammina in 8 cartelle, tutte sotto MyCity-Vault/",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La copia vecchia non c'è più, ma la ricerca non arriva ai 133 quaderni vivi: prima trovava la copia sbagliata, ora non trova niente.",
+      "falla": false
+    },
+    {
+      "id": "AR-274",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-283",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node --import <scratchpad>/no-net.mjs cervello/sentinella-fonti.mjs --json (ogni richiesta di rete fallisce)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 0, «4/18 vive»: comune-news, comune-eventi, comune-imprese e cciaa-emilia-bandi risultano vive con status 0, cioè mai misurate",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "cervello/sentinella-fonti.mjs:60 è ancora «if (skipCheck) return { viva: true». Il radar ha 4 fonti saltate su 18 (pesi 4, 4, 4, 5).",
+      "falla": false
+    },
+    {
+      "id": "AR-289",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node cervello/stampo-check.mjs --json · cervello/stampo-baseline.json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 0; kit_fotocopia 10, kit_struttura_rotta 9, nessuna regressione; i 9 kit sono tutti nel debito dichiarato",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il metro è riparato: la caccia alle fotocopie c'è (stampo-check.mjs:130) e vede i 9 kit, ma li accetta come debito ed esce 0. I kit sono ancora copie: la stessa frase compare in 9 kit su 9.",
+      "falla": false
+    },
+    {
+      "id": "AR-290",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "grep -l TASTE-FILE .claude/agents/*.md · node cervello/taste-file.mjs --sonda --json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "5 mansionari su 128 lo agganciano (né marketing né designer); la sonda dice verdetti 0, vivo false",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Peggio del titolo: nel registro del gusto non c'è nessun verdetto vero, e stampo-check non ha un controllo sull'aggancio mancante, quindi nessuno se ne accorge.",
+      "falla": false
+    },
+    {
+      "id": "AR-325",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/chiusura-loop.mjs --gate --json · node cervello/chiusura-loop.mjs --sonda --json (senza rete né chiavi)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "il cancello: attivi_oggi [], inadempienti [], exit 0; la sonda nello stesso momento: 107 quaderni fermi su 130",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "chiusura-loop.mjs:538-551: chi si controlla viene ancora solo dalle righe FATTO di oggi in Sala. Metà riparata: la Sala assente ora dà un avviso (righe 497-536). Manca la gamba sui quaderni fermi.",
+      "falla": false
+    },
+    {
+      "id": "AR-329",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/si-capisce.mjs <scratchpad>/bozza-329.md (una bozza con «cd /percorso/di/ad-mycity && nano .claude/settings.json»)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 0 «si capisce»; stesso esito col percorso vero: il metro non distingue il segnaposto",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Né cervello/scrittura-umana.md né si-capisce.mjs hanno un freno sui percorsi finti nei comandi da incollare.",
+      "falla": false
+    },
+    {
+      "id": "AR-331",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/ricucitura-non-richiude-da-sola.test.mjs · cervello/come-riparo.md:118-119 · cervello/cancello-lotto.mjs:1027-1047",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1 verde su 1; l'ultimo commit «riconcilia» è del 21/8; dal 20/11 solo 5 commit sul cantiere",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La regola c'è: lo stato lo scrive auto-fix dopo l'unione e ricuci-corsie non lo tocca. Ma nessun cancello ferma una PR che scrive lo stato a mano, e ogni PR tocca ancora lo stesso file.",
+      "falla": false
+    },
+    {
+      "id": "AR-346",
+      "gravita": "grave",
+      "esito": "non_verificabile",
+      "prova": "node --test cervello/test/guardiani-in-bacheca.test.mjs · .github/workflows/cancello-lotto.yml",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1 verde su 1; il controllo gira sulle PR verso main e il suo ultimo passo non ha continue-on-error",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La parte del guardiano senza descrizione è riparata. Se il controllo è obbligatorio e un ramo rosso resta non unibile lo dice solo GitHub, e da qui GitHub è vietato. La suite intera (507 file) non l'ho lanciata.",
+      "falla": false
+    },
+    {
+      "id": "AR-350",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "ls MyCity-Vault/07-Agenti/kit/ad-KIT.md .claude/agents/ad.md · node cervello/stampo-check.mjs --json · grep -c 'SCHEDA MESTIERE\\|RUBRICA-LIVELLI' CLAUDE.md cervello/MANUALE-AD.md",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "i due file non esistono; stampo-check conta 128 agenti e l'AD non c'è; 0 occorrenze nei due manuali",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "L'AD resta fuori dal controllo dello stampo: niente kit, niente scheda mestiere, niente metro.",
+      "falla": false
+    },
+    {
+      "id": "AR-375",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node cervello/spazzata-fratelli.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 0: «esito-in-una-pipe — 30 istanze in 4 file (partenza 30)»",
+      "verificato": true,
+      "verificato_da": "V1 (qa nuovo): smentita — col consumatore rinominato e il vizio intatto spazzata-fratelli esce 0 dopo aver abbassato la partenza",
+      "nota": "Chiusura smentita dal verificatore. Il metro rifiuta il vecchio modello (solo tail), provato. Ma rinominando esito_righe in righe_esito in giro.sh e giro-esito.sh col vizio intatto (27 esiti in una pipe con || true) lo strumento scrive «-27 curata», e abbassata la partenza da 30 a 3 esce 0. Il modello elenca tre nomi (tail, head, esito_righe) invece di «una pipe qualsiasi».",
+      "falla": false
+    },
+    {
+      "id": "AR-396",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/ramo-staccato-prima-del-push.test.mjs (e cervello/test/push-albero-sporco.test.mjs)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "oggi 1 verde su 1 (e 1 su 1)",
+      "verificato": true,
+      "verificato_da": "V1 (qa nuovo): smentita — col controllo spostato prima del riallineamento i due test restano verdi",
+      "nota": "Chiusura smentita dal verificatore. Il codice di oggi è giusto (controllo dentro il ciclo, prima della spinta), ma la prova no: spostando il controllo in testa al ciclo, prima del riallineamento, i due test restano verdi (3/3 e 10/10), mentre con un git finto che stacca HEAD solo dopo un rebase la spinta parte col ramo staccato. Il finto git conta le domande invece di legare lo stacco al rebase.",
+      "falla": false
+    },
+    {
+      "id": "AR-411",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/ar411.ts (parseAzioniAttesa vero sulla coda vera, poi un minuto in più al timbro «accodata» della card #291)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: 87 card, 65 col reparto vuoto; dopo il ritocco la card #291 prende un id nuovo",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "L'id viene ancora dall'impronta del titolo (pannello/src/lib/azioni-attesa.ts:137-142, :330) e la chiave è azione:<id> (azioni-pronte.ts:41, firma-azione.ts:45). Il numero 291 è stabile ma non fa da chiave.",
+      "falla": false
+    },
+    {
+      "id": "AR-418",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --import ./cervello/test/hook-ts.mjs --test cervello/test/riparazione-r04-funnel-carrelli.test.mjs (e il-funnel-non-scrive, riparazione-r04-carrelli-sentinella, c1-atto-una-volta-sola)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "le tre sulle metriche sono verdi (4, 1 e 4 prove); c1 qui non parte: manca il modulo next del Pannello",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Oggi 4 prove chiamano davvero una rotta: circa 3 rotte su 78. Pausa, autopilota e coda dei lavori non le chiama nessuna prova.",
+      "falla": false
+    },
+    {
+      "id": "AR-432",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node cervello/cantiere-owner-check.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: 374 schede da fare, 228 senza responsabile, 374 senza data; 49 ad alto impatto scoperte",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il guardiano chiesto esiste e diventa rosso: quella parte è fatta. La condizione no: 146 schede hanno un responsabile e nessuna ha una scadenza.",
+      "falla": false
+    },
+    {
+      "id": "AR-560",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/ar560.mjs (repo finto: ancora del turno, 6 commit del server su main, 1 commit mio; usa scegliPerimetro vero)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: «perimetro da ANCORA VECCHIA · file attribuiti al turno: 7 · file davvero miei: 1»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "ancoraDelTurno controlla solo che l'ancora sia antenata (cervello/cancello-stop.mjs:911): quando main va avanti l'ancora vecchia lo resta e scegliPerimetro (:367) la usa. Nessun confronto con origin/main.",
+      "falla": false
+    },
+    {
+      "id": "AR-561",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/cancello-stop.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "103 verdi su 103; col difetto rimesso «not ok 94 - il livello già pubblicato è il PEGGIORE fra inizio turno e main»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Metà riparata e protetta: il debito di main non si addebita più a chi apre la PR. La potatura no: STATO.md è a 31.905 parole (21.125 alla nascita), RITMO 22.289, la coda 30.668.",
+      "falla": false
+    },
+    {
+      "id": "AR-1035",
+      "gravita": "bloccante",
+      "esito": "ancora_vero",
+      "prova": "node -e che prende le regole isOk/isFail vive da pannello/src/lib/marketplace-db.ts:681-682 e le prova sugli stati veri dei trasferimenti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "AWAITING_REMITTANCE → completato · TRANSFERRED → completato · REFUNDED → in attesa · CASH_IN_STORE → in attesa · FAILED/REVERSED → fallito",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il codice è quello della scheda (:676-693, gli annullati restano dentro conIncasso). Lo leggono api/metriche/route.ts:104 e page.tsx:636 («Payout ai negozi», fonte «Stripe»). Numero sbagliato, non un accesso.",
+      "falla": false
+    },
+    {
+      "id": "AR-142",
+      "gravita": "bloccante",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-206",
+      "gravita": "bloccante",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-518",
+      "gravita": "bloccante",
+      "esito": "cambiato",
+      "prova": "node -e su registro-fatti.json (ad.uso-e-crediti) · git log --author=\"AD MyCity VPS\"",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "registro: «Il server dell'AD resta spento per sempre» (Nicola, 24/11 21:22); ultimo commit del server su main: 2026-09-01 12:14",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il server non lavora più per decisione firmata, quindi «lavora e non pubblica» non vale più. Resta da decidere che fine fanno i commit mai pubblicati sul disco del server spento: da qui non si vede, è una decisione di Nicola.",
+      "falla": false
+    },
+    {
+      "id": "AR-568",
+      "gravita": "bloccante",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/la-penna-che-si-poteva-scegliere.test.mjs · cervello/costo-ai.mjs:20, 210, 262-263, 271",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "10 verdi su 10: la porta dei sensori timbra l'origine e il cieco non sovrascrive chi vede; costo-ai.mjs scrive ancora diretto anche con --json",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Riparato per verifica-sensori. Restano costo-ai.json, uno dei tre file del caso, che si riscrive senza freno (JSON_MODE è letto solo dopo writeFileSync), e la clausola (d) sul cancello. sensori-non-calpestati.test.mjs non lanciato: chiama un host Supabase finto in rete.",
+      "falla": false
+    },
+    {
+      "id": "AR-801",
+      "gravita": "bloccante",
+      "esito": "non_verificabile",
+      "prova": "MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md:874-889 (card #174)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "la card dice «FATTA 2026-08-26 17:41»: negozio_id aggiunto su 3.281 righe e reso obbligatorio, con la prova nei due versi",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La colonna vive nel database vero, vietato da qui. La scheda è ferma a «in-corso» ma la memoria la dà fatta: per chiuderla basta una lettura di information_schema.columns.",
+      "falla": false
+    },
+    {
+      "id": "AR-802",
+      "gravita": "bloccante",
+      "esito": "non_verificabile",
+      "prova": "grep -lir \"create policy\" pannello/sql/ | xargs grep -li negozio · cervello/bottega/testo-lavoro.mjs:134",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nel repo nessun SQL di policy per negozio; il filtro resta a valle e il commento dice che le righe degli altri negozi «sono arrivate fin qui e sono state scartate»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Le policy vivono nel database vero (vietato). Nel repo niente dice che siano state scritte, quindi è probabilmente ancora vero. Diventa una falla quando entra il secondo negozio-bottega.",
+      "falla": false
+    },
+    {
+      "id": "AR-978",
+      "gravita": "bloccante",
+      "esito": "cambiato",
+      "prova": "node -e su registro-fatti.json (ad.uso-e-crediti) · git log --author=\"AD MyCity VPS\"",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "server spento per sempre per decisione di Nicola (24/11); i lavori con l'IA li fa l'AD nel cloud chiamato da n8n; ultimo commit del server 2026-09-01 12:14",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il silenzio del server ora è una regola firmata, e il fix proposto (riaccenderlo) la contraddice. Che le cadenze partano da sole via n8n non si prova da qui (n8n e il database sono vietati).",
+      "falla": false
+    },
+    {
+      "id": "AR-980",
+      "gravita": "bloccante",
+      "esito": "ancora_vero",
+      "prova": "bash <scratchpad>/ar980/prova.sh (un remoto finto, un clone «cloud» che scrive la card #10-A e uno «server» che scrive la #10-B, poi pubblica_memoria della copia)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "RC_PUBBLICA=1, la card B non arriva al remoto: il rebase va in conflitto, l'abort è pulito e la spinta fallisce",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Aperto secondo il criterio della scheda stessa: gate-pubblicazione.sh non chiama conflitti-memoria.mjs. Latente: chi lo chiama (giro.sh, lib-cadenza.sh, monitora.sh) gira solo sul server, spento per decisione.",
+      "falla": false
+    },
+    {
+      "id": "AR-983",
+      "gravita": "bloccante",
+      "esito": "cambiato",
+      "prova": "cervello/worker.sh:1500 · cervello/costo-ai.mjs:25, 139-143, 173-178 · registro ad.uso-e-crediti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "il messaggio promette ancora «aspetta il giorno nuovo (il contatore si azzera)»; la soglia di 2.000.000 vale per il giorno e per le 6 ore; non esiste la regola «freno chiuso = guasto»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il codice del freno è intatto, ma il worker non si riaccende per decisione firmata: la riaccensione che scatta di nuovo non avverrà. Le regole di consumo nuove (tetto mensile per negozio) stanno nel registro.",
+      "falla": false
+    },
+    {
+      "id": "AR-070",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "cervello/sentinella-dati.mjs:725 · pannello/src/lib/sentinelle.ts:84 · pannello/src/app/api/alert/route.ts:81 · registro prodotto.spente-al-lancio",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nessuna soglia sul calo della conversione, solo «calo ordini»; il Pannello avvisa da 3 carrelli abbandonati e mostra l'imbuto avviati→pagati dal database",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "PostHog è spento per regola firmata (3/12 01:46), quindi quella strada è chiusa. L'abbandono ora si vede a conteggio; manca un sensore sul tasso di conversione, possibile anche dal database.",
+      "falla": false
+    },
+    {
+      "id": "AR-090",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-1000",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e: giudicaCoda (cervello/salute.mjs:477-488) su 72 lavori in attesa del 26/9 e 1 in corso del 7/10, con le colonne vere created_at e updated_at",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "{\"esito\":\"ok\",\"detto\":\"nessun lavoro appeso in coda\"}; coi nomi inventati creato_il e aggiornato_il esce «rotto»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "salute.mjs:847 chiede ancora creato_il e aggiornato_il, quindi la domanda al database fallisce. Corretta la domanda, il giudice darebbe comunque ok sui valori vuoti. Il difetto è intero.",
+      "falla": false
+    },
+    {
+      "id": "AR-1001",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e: giudicaBattito (cervello/salute.mjs:491-498) con le sole 3 righe della Cabina fresche di 10 ore e worker:ultimo vecchio di 9 giorni",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "{\"esito\":\"ok\",\"detto\":\"ultima scrittura 10 ore fa (cuore:eseguite)\"}",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Logica invariata; pannello/src/app/api/heartbeat/route.ts:95-96 scrive ancora cuore:*. Latente col server spento, ma chiunque lanci salute.mjs con le chiavi riceve un verde falso.",
+      "falla": false
+    },
+    {
+      "id": "AR-1003",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/letargo.mjs --json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "livello RISPARMIO per «salute macchina 4 (<40)» letto da sentinella-dati del 2026-08-21 20:41; cautela «cassa €0» senza data; quota del giorno 36,25% presa dal 2026-09-01",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Peggiorato: il voto ha 105 giorni (la scheda diceva 56) e nessuna cautela dice che è vecchio. Solo la quota della sessione è segnata «non valutata».",
+      "falla": false
+    },
+    {
+      "id": "AR-737",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/prove-difetti.mjs --ar-737 · cervello/vps/aggiorna-cervello.sh:554",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: la sonda segnala la riga 319 (rebase, abort e fallimento dell'abort finiscono in «|| true»); la catena della scheda è ancora intatta a :554, con la spinta a :555",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Più largo di come è scritto: anche le righe :319 e :323 fanno abort || true e poi spingono a :330. La sonda resta rossa finché non si curano tutti e tre i punti.",
+      "falla": false
+    },
+    {
+      "id": "AR-787",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node --test cervello/test/dichiarato-aperto-si-richiude.test.mjs, prima e dopo aver chiuso nella copia le 4 schede «bloccate» (AR-396, 797, 798, 832)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "oggi 11 verdi; con le 4 schede curate e chiuse 10 verdi e 1 rosso: «il cantiere deve portare almeno una dichiarazione umana»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il guardiano che conta queste prove non esiste (AR-787 compare solo nei commenti dei test). Istanza viva: la riga :126 del test pretende almeno una scheda bloccata sul cantiere vero, quindi curarle lo fa diventare rosso.",
+      "falla": false
+    },
+    {
+      "id": "AR-797",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "cervello/cancello-lotto.mjs:1202 · node --test --test-name-pattern=\"⑥\" cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs, con e senza la riga 1202",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "due-case è montato (33 passi del cancello, montato true); il caso ⑥ resta verde anche togliendo la riga 1202",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il motivo del blocco è superato: oggi il guardiano è un passo eseguito. Ma la prova dichiarata (due-case.test.mjs) copre ancora solo il motore, il test citato a :1194 non esiste, e uno sgancio passerebbe muto.",
+      "falla": false
+    },
+    {
+      "id": "AR-799",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "grep -nE \"git.{0,20}status|porcelain\" cervello/test-cervello.mjs · node -e che censisce i registri scritti da cervello/*.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nessuna riga: nessun controllo della memoria dopo la suite; 6 strumenti scrivono 2 o più registri, l'unico sospetto (autopilot) è un falso positivo",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La parte (a) è riparata; il conto chiesto dalla scheda e il freno (c) non esistono. Il censimento è approssimato e non trova istanze vive: il rischio forse è più piccolo, ma la difesa manca.",
+      "falla": false
+    },
+    {
+      "id": "AR-803",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/freno-costi.mjs --file=<costo finto al 90% della soglia>, poi al 110% · cervello/costo-ai.mjs:267",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "al 90%: «lascia», exit 0, nessun avviso; al 110%: «frena», exit 1; costo-ai.mjs:267 resta superata ? \"warn\" : \"ok\"",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il freno vero è freno-costi.mjs (chiamato da giro.sh:1094), con tre uscite (lascia, frena, cieco) e nessun avviso a metà strada. Lo stato a tre gradini vive solo nella bottega.",
+      "falla": false
+    },
+    {
+      "id": "AR-808",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/campo-visivo-memoria.mjs --zero",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: 109.275 caratteri fuori campo, tutti in RADIOGRAFIA-MACCHINA.md (309.275 caratteri)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Resta la metà già annotata il 24/8. SALA-OPERATIVA è rientrata; il file della radiografia ha ancora la lunghezza di agosto.",
+      "falla": false
+    },
+    {
+      "id": "AR-811",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/il-numero-libero-non-guardava-gli-altri-rami.test.mjs, anche con rami=[] a cervello/prossimo-ar.mjs:275 · cervello/prossima-card.mjs:24-27",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "11 verdi; con la mutazione 7 verdi e 4 rossi; prossima-card legge solo la coda e il suo archivio",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Metà riparata e difesa: i numeri AR guardano anche i rami aperti già scaricati. Le card no: due rami possono dare lo stesso numero a due card. I rami non scaricati restano invisibili.",
+      "falla": false
+    },
+    {
+      "id": "AR-817",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "cervello/test-cervello.mjs:789-792 · cervello/test/campo-illeggibile-non-e-un-no.test.mjs:44 e :147",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "perchePartireDaSola ha ancora due motivi soli; la prova ora calcola il referto con --dry invece di leggerlo dal disco",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Curata in parte da AR-836. Resta cantiere-difetti.json letto all'import e riletto dal --dry; la regola per tutta la classe non c'è. Non misurato il campo instabili della suite intera (troppo lunga).",
+      "falla": false
+    },
+    {
+      "id": "AR-824",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/pota-apprendimento.mjs --json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 0: 1.009.824 byte su 1.048.576, 529 lezioni, 0 decadute, 0 principi tolti come doppioni",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Margine di 38.752 byte, più largo degli 84 di agosto grazie ad AR-827, ma sopra il 95% che fa scattare la potatura: il giro pota e non libera niente. La terza leva (archivio storico) manca.",
+      "falla": false
+    },
+    {
+      "id": "AR-825",
+      "gravita": "grave",
+      "esito": "non_verificabile",
+      "prova": "le impostazioni del ramo main su GitHub",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "non lanciato: entrate-senza-cancello.mjs chiama GitHub con curl, vietato a questa radiografia",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Serve che Nicola guardi le regole del ramo main su GitHub. Nessuna decisione registrata in DECISIONI, LAVORO-APERTO o nella coda.",
+      "falla": false
+    },
+    {
+      "id": "AR-833",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-863",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e su verdettoChiusura (cervello/chiusura-dichiarata.mjs:102) con una scheda finta aperta, comando verde e una nota «copre solo la clausola… resta APERTA»",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "chiude: true; anche con verifica.chiude: \"clausola\" → chiude: true",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il campo proposto non esiste: la chiusura la ferma solo chiusura: \"bloccata\". Oggi nessuna delle 6 schede che auto-fix chiuderebbe dichiara in prosa di restare aperta: nessun caso vivo, ma il meccanismo è intatto.",
+      "falla": false
+    },
+    {
+      "id": "AR-872",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "printf '<frase con un 92% inventato>' | node cervello/onesta-check.mjs --stdin --lettera, con e senza «(fonte: Supabase, dati di agosto)»",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "con la fonte finta exit 0; senza exit 1",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "cervello/onesta-check.mjs:140 riconosce la fonte da una lista di parole: il marcatore apre il cancello senza che si verifichi niente.",
+      "falla": false
+    },
+    {
+      "id": "AR-874",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "printf '<consegna in mezz'ora sempre, rimborso garantito, rider in tutti i quartieri>' | node cervello/onesta-check.mjs --stdin --lettera",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«onesto», «Testo pubblicabile», exit 0",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessun confronto col registro. Il registro (consegna.promessa) oggi dice «fascia oraria scelta dal cliente», non più 30-60 minuti come nella scheda; la contraddizione resta.",
+      "falla": false
+    },
+    {
+      "id": "AR-877",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/il-cancello-all-ingresso-del-registro.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "11 verdi, 0 rossi",
+      "verificato": true,
+      "verificato_da": "V4 (qa nuovo): smentita — con il cancello valido solo nella prova a vuoto, o con la scrittura spostata prima del controllo, il test resta 11 verdi e la voce ostile entra in mutanti.json",
+      "nota": "Chiusura smentita dal verificatore. Il test guarda solo vagliaMutante e il resoconto in una prova a vuoto, non la scrittura nel registro: con «if (!vaglio.ok && !scriviDavvero)» a cervello/ricuci-corsie.mjs:278, o con la scrittura spostata prima del controllo, resta verde e con --scrivi la voce rifiutata entra davvero in mutanti.json. Grave come difesa in profondità: oggi a valle ci sono comeSiEsegue e dentroLeRadici (AR-920).",
+      "falla": false
+    },
+    {
+      "id": "AR-1005",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test --test-name-pattern=\"AR-1168|CURA ①\" cervello/test/due-case.test.mjs, poi la stessa prova con uno script inesistente nel suo ciclo (mutazione, poi rimessa a posto) · cervello/conta-verdetti-muti.mjs:348 · cervello/test/due-case.test.mjs:436",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "4 verdi su 4; con la mutazione la prova diventa rossa e lascia nella cartella temporanea una copia da 235 MB",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il calendario è riparato: la casa porta i commit veri (AR-1168). Restano due difetti: l'ora si legge nel fuso del commit (:348) e la pulizia sta dopo le asserzioni, fuori dal finally (:436).",
+      "falla": false
+    },
+    {
+      "id": "AR-1007",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/finestra.mjs (inizioFinestra ed entrateSenzaVerde veri su 600 corse finte, lette le ultime 500 come fa tutte() con 5 pagine) · cervello/entrate-senza-cancello.mjs:172, 177, 237",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "{\"da\":\"2026-08-08\",\"contate\":[1590],\"vere\":[1010,1040,1070,1590],\"esce_con_tetto_3\":0}",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il codice non è cambiato e la prova :58 difende ancora la finestra mobile. Il conto vero su GitHub non l'ho rifatto (vietato).",
+      "falla": false
+    },
+    {
+      "id": "AR-1008",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-1010",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/tasso-regole.mjs --json · conteggio in MyCity-Vault/90-Memoria-AI/auto-coscienza/apprendimento.json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 0: correzioni 0, misurabile false, silenzio true; l'ultima lezione caso_studio_nicola è del 6/9; «pronto per operare» compare 0 volte",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "tasso-regole.mjs:101 e la prova :159 sono invariati: il silenzio vale senza chiedere se un raccoglitore ha girato. La tabella dei lavori del database non l'ho letta (vietato).",
+      "falla": false
+    },
+    {
+      "id": "AR-1025",
+      "gravita": "grave",
+      "esito": "non_verificabile",
+      "prova": "cervello/prova-sito.mjs:83 (il passo è ancora «vitest related»)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nessun comando lanciabile: la copia non ha le dipendenze del sito né una cartella marketplace/",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La cura sta nel sito (#262, unita il 28/10 15:15 secondo DECISIONI). Per chiudere la voce va lanciato prova-sito su una copia del sito con le dipendenze.",
+      "falla": false
+    },
+    {
+      "id": "AR-1026",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e \"passi(['app/cart/page.tsx'])\" su cervello/prova-sito.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "il passo vitest è solo «related --run --reporter=dot --passWithNoTests app/cart/page.tsx»; passi() riceve soltanto i file, non il repo",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessun passo aggiunge le prove che nominano il percorso del file. Il caso sul sito non l'ho rifatto (qui non c'è vitest).",
+      "falla": false
+    },
+    {
+      "id": "AR-1032",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e puntiCheScrivono() · node cervello/lavori-hanno-la-corsia.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "trova 3 punti che scrivono e sentinella-dati.mjs non c'è; il guardiano esce 0 con «tutti i 4 corpi portano la corsia»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "In cervello/sentinella-dati.mjs:842-845 la richiesta parte senza negozio_id; il guardiano (:60) riconosce solo la forma «-X POST». Il rifiuto del database non l'ho visto (vietato).",
+      "falla": false
+    },
+    {
+      "id": "AR-1036",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/staff.mjs (copia di pannello/src/lib/marketplace-db.ts con una lettura finta e i dati nella forma del 5/11)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "clienti 3, dormienti 1, problemi 1, carrelli in 7 giorni 3, di cui 2 dello staff (amministratore e negozio)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessun filtro per staff o account di prova: i carrelli si leggono senza user_id (metriche-cabina.ts:76) e i problemi sono tutti gli annullati (marketplace-db.ts:350). Il file è cambiato il 3/12 (#1149), ma non su questo.",
+      "falla": false
+    },
+    {
+      "id": "AR-1037",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/badge.ts (le righe di pannello/src/app/page.tsx:851-865 e la regola del badge di :4038-4040)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "gli zeri contano come caselle accese: «0», «€ 0» e «0%» danno true; solo un valore assente è spento",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "StellePolari compare solo in StatoNumeriVault.tsx:129, dentro Memoria; la pagina non dice nulla su apertura, carta o stella polare. Il 15/11 è passato: «giorni al lancio» non vale più, il resto sì.",
+      "falla": false
+    },
+    {
+      "id": "AR-1038",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e \"calcolaRunway(0,0,1.5)\" su pannello/src/lib/economia.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "{collegato:true, burn_netto:-1.5, runway_mesi:null, sostenibile:true}",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "economia.ts:34 è invariato; NumeriReport.tsx:565-566 mostra il riquadro verde e cassa/route.ts mette la spesa a 0 se manca. La tabella delle impostazioni del database non l'ho letta.",
+      "falla": false
+    },
+    {
+      "id": "AR-1039",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "pannello/src/components/NumeriReport.tsx:643 · pannello/src/app/api/report/route.ts:20-28 · registro ad.uso-e-crediti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "la frase promette il report «al prossimo giro del worker»; la rotta accoda senza guardare il worker; il registro (24/11) dice che il server resta spento per sempre",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Peggio di come è scritto: il worker non tornerà, quindi la promessa è falsa per sempre. Nel repo la coda dei lavori la svuotano solo programmi del server.",
+      "falla": false
+    },
+    {
+      "id": "AR-1040",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "pannello/src/app/api/metriche/unit/route.ts:16, 20-21 · metriche/route.ts:152 · acquisizione/route.ts:22 · NumeriReport.tsx:476, 538",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nel codice la commissione di riserva è 12 e la consegna 0; il registro pricing.commissione dice 10% (26/11), consegna e fattorino valgono 3 euro l'una",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La tabella delle impostazioni non l'ho letta: se lì c'è 10, la casella mostra 10. Ma la riserva al 12% e i 3 euro di consegna e fattorino messi a zero restano nel codice.",
+      "falla": false
+    },
+    {
+      "id": "AR-1041",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/guasto.mjs (una lettura finta che risponde 500 a ogni richiesta)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "7 funzioni su 7 dicono connected:true con gli zeri (repeat_rate 0, clienti_totali 0…); solo getMetriche segnala dati_affidabili:false",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "selectRows (pannello/src/lib/marketplace-db.ts:128-130) butta via l'esito della lettura. La usano retention, ritmi, negozi, catalogo, margine, payout e acquisizione.",
+      "falla": false
+    },
+    {
+      "id": "AR-1042",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "pannello/src/components/NumeriReport.tsx:109-119 · marketplace-db.ts:369 · git grep -i \"conto.*sera\\|lunedì\\|bonific\" -- pannello/src",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "le schede sono le stesse 11; le coorti sono per mese, senza la finestra a 8 settimane e senza le soglie 40% e 25%; nessun conto della sera né bonifico del lunedì",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il registro dice che il conto della sera «gira nel Pannello», ma nel codice del Pannello non esiste.",
+      "falla": false
+    },
+    {
+      "id": "AR-1043",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/staff.mjs · git grep \"charges_enabled\\|payouts_enabled\\|details_submitted\" -- pannello/src",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "conta 1 negozio per un venditore senza nessun dato Stripe; git grep trova 0 righe (exit 1)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "«Attivi» conta ogni venditore (marketplace-db.ts:338); l'elenco mostra solo nome e data (lista/route.ts:59-60). Lo stato Stripe vero del negozio non l'ho letto.",
+      "falla": false
+    },
+    {
+      "id": "AR-879",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test (primi 3 casi) cervello/test/il-cancello-non-guardava-il-pannello.test.mjs con cervello/cancello-lotto.mjs cambiato in due modi, poi git checkout",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "con la grafia della scheda ({...esegui(), fallito: false}) il caso 3 è rosso; con lo stesso atto scritto come assegnazione («pp.fallito = false; passi.push(pp)») 3 verdi su 3",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il test ha un terzo caso (righe 52-69) che morde la grafia della scheda, ma cerca ancora parole: lo stesso atto scritto in un altro modo passa. Il fix (il cancello vero su un albero con prove del Pannello rosse) non c'è.",
+      "falla": false
+    },
+    {
+      "id": "AR-880",
+      "gravita": "grave",
+      "esito": "non_piu_vero",
+      "prova": "node --test cervello/test/il-gate-che-non-ha-aperto-la-sala.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "4 verdi su 4",
+      "verificato": true,
+      "verificato_da": "V4 (qa nuovo): confermata — con return al posto di process.exit nel ramo cieco 2 rossi, con CIECO→OK in posto-o-contenuto.mjs 1 rosso; il test lancia il cancello vero e guarda l’uscita nei due versi",
+      "nota": "Rosso col difetto, provato: rimesso l'exit 0 quando manca la Sala (cervello/chiusura-loop.mjs:517), il caso 1 diventa rosso (3 verdi, 1 rosso). Il test lancia il cancello vero (--gate) su un albero copiato senza SALA-OPERATIVA.md e pretende l'uscita 2."
+    },
+    {
+      "id": "AR-883",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node cervello/mutazioni-senza-esecutore.mjs --mordono --quante 3 · node -e su cervello/tetti-lotto.json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "3 provate su 1.449, 3 mordono, uscita 2 «delle altre 1446 non so niente»; il tetto mutazioni_che_non_mordono non c'è",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il sensore ora esiste (righe 106-200, test 10 su 10), ma si lancia solo a mano: nessun giro, script o workflow lo chiama, nessun tetto, il censimento non è mai stato fatto.",
+      "falla": false
+    },
+    {
+      "id": "AR-892",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-893",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node -e queryOrdiniInRitardo() da cervello/ordini-in-ritardo.mjs · cervello/sentinella-dati.mjs:176",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "stampa «orders?expected_delivery=lt.<istante>&delivered_at=is.null»; conta() chiede select=id anche su abandoned_carts",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Riparato il Pannello (marketplace-db.ts:135-199, funnel/route.ts:25 su last_activity: erano 1.792 errori al giorno). Restano expected_delivery e abandoned_carts.id nel cervello, e nessuna prova confronta le colonne chieste con lo schema.",
+      "falla": false
+    },
+    {
+      "id": "AR-895",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "CODA_FILE e CODA_ARCHIVIO su una coda finta, node cervello/housekeeping-azioni.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«2 aperte · 1 archiviate»: sposta «### ✅ #chiusa-nuova», lascia in coda «✅ #chiusa-vecchia» e la conta aperta",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "housekeeping-azioni.mjs:110 riconosce una card chiusa solo con «### » davanti; campo-visivo-memoria.mjs non dice ancora il margine sotto il tetto. Mancano tutte e due le metà del fix.",
+      "falla": false
+    },
+    {
+      "id": "AR-906",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e su cervello/guardiani-motivi.json (voce spazzata-frase.mjs) · grep spazzata-frase in giro.sh, cancello-lotto.mjs, *.sh e workflow",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "motivo «decisione»; nessun aggancio; argomenti solo --repo --attese --commenti, niente --registro",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Manca l'elenco delle frasi promesse coi posti attesi e il modo che le spazza tutte: lo strumento resta da ricordarsi a mano.",
+      "falla": false
+    },
+    {
+      "id": "AR-934",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e provaIndebolita() di cervello/sorvegliante.mjs su due cambi finti: 7 casi spostati in un file nuovo, 7 casi spariti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "tutti e due {quante:7, tolte:7, messe:0}: stesso verdetto",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "sorvegliante.mjs:1117 passa solo le aggiunte dello stesso file (:1207): la funzione non vede i casi nati altrove nel cambio. I verdetti opposti chiesti dal fix non ci sono.",
+      "falla": false
+    },
+    {
+      "id": "AR-946",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "hooks.Stop di .claude/settings.json · cervello/cancello-stop.mjs · cervello/cancello-lotto.mjs:1308 · cervello/salute.mjs:1073",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "a fine turno gira solo cancello-stop.mjs --hook, che non chiama conta-verdetti-muti; lo chiamano solo il cancello del lotto e la visita",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il freno di fine turno non chiede niente alla Cabina. La prova sul comportamento non l'ho fatta: servirebbe un commit, vietato.",
+      "falla": false
+    },
+    {
+      "id": "AR-979",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "cervello/sentinella-dati.mjs:288-291 e :440 · pannello/src/lib/battito.ts:69 · registro ad.uso-e-crediti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "età calcolata dal solo worker:ultimo; l'allarme M1 tace con qualunque lavoro in corso; nessun worker:avvio; il server è spento per sempre dal 24/11",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Codice invariato, ma il server è spento per decisione firmata: M1 gira sul server spento e il «muto da» misura una scelta. Resta un numero sbagliato nel Pannello senza una decisione appesa.",
+      "falla": false
+    },
+    {
+      "id": "AR-981",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "un remoto finto e due cloni in conflitto: source cervello/gate-pubblicazione.sh; pubblica_memoria <remoto> main 1 · git ls-remote refs/heads/vps/*",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "uscita 1, nessun ramo vps/*, main del remoto invariato, la punta del clone non sta in nessun ramo remoto",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il difetto è intatto (il salvataggio c'è solo in vps/aggiorna-cervello.sh:230; worker.sh:1612 accusa ancora il token), ma pubblica_memoria la chiamano solo giro, ritmo e monitora del server, spento per sempre dal 24/11.",
+      "falla": false
+    },
+    {
+      "id": "AR-982",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "git for-each-ref --no-merged HEAD refs/remotes/origin e git rev-list --count --author='AD MyCity VPS' per ramo (riferimenti locali, origin/main del 3/12, senza scaricare)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "57 rami, 3.032 commit del server non uniti: fix/ar-046-mutazione-cieca 415, vps/salvataggio-16-8 646, memoria-server-21ago 101; nessuna decisione registrata",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessun sensore in salute.mjs né in battito-esterno.mjs. Le richieste di unione non le ho viste (GitHub vietato). Col server spento per sempre quei rami sono l'unica copia del suo lavoro.",
+      "falla": false
+    },
+    {
+      "id": "AR-984",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node --experimental-strip-types: decidiN8n() di pannello/src/lib/mani-n8n.ts su una carta senza canale, rossa, firmata",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "senza N8N_WEBHOOK_URL: stato «coda», «Canale \"non indicato\" non ancora collegato»; con l'indirizzo la manda a n8n; nessun esito «tocca a te»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il punto si è spostato da mani.ts a mani-n8n.ts:32 (25/11). azioni-pronte/route.ts:275 sigilla per ogni esito e :137-141 rifiuta l'annullo; Azioni.tsx:1175 promette ancora «partono da sole».",
+      "falla": false
+    },
+    {
+      "id": "AR-985",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "pannello/src/app/api/worker-salute/route.ts:194, :201-203, :218-220 · grep worker:reload-rifiutato in cervello e pannello",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "l'avviso è il secondo ramo, prima di «Worker spento» (:218); la chiave la scrivono solo worker.sh:162 e :184, e nessuno la cancella",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessuna diagnosi-worker.ts né test. Col server spento per sempre la chiave non si svuoterà mai. Il valore vivo nel database non l'ho letto (vietato).",
+      "falla": false
+    },
+    {
+      "id": "AR-987",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "ISSUE_APERTA=868 node cervello/battito-esterno.mjs --json · git log -1 --format='%an %ad' sulle 5 tracce",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rotto, file ultimo-briefing.json, 443 ore, decisione «commenta»; quella traccia l'ha scritta Nicola il 17/11 (PR unita), le altre 4 il server, l'ultima il 1/9",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il giudice conta ancora una traccia senza chiedere chi l'ha scritta. Ma dal 24/11 il lavoro automatico è l'AD nel cloud via n8n, non il server: il fix «solo tracce del server» non vale più, resta il buco della provenienza.",
+      "falla": false
+    },
+    {
+      "id": "AR-1044",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "un test temporaneo node --experimental-strip-types --test su rispostaLead (Osteria Carducci «scartato» nel registro, punteggio 650 dal sito) · pannello/src/lib/moduli-operativi.ts:270, 289-299",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: le righe portano «Osteria Carducci · da contattare» e il conteggio vale 3 invece di 2",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il filtro «scartato» vale solo per i negozi seguiti (:270); i migliori dieci e il conteggio usano tutte le righe. Oggi il registro ha 7 negozi scartati, Carducci compreso.",
+      "falla": false
+    },
+    {
+      "id": "AR-1045",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "copia di pannello/src/lib/marketplace-db.ts e sentinelle.ts con una lettura finta (solo l'ordine annullato del 24/6) → getMetriche e azioniDaSentinelle",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "problemi 1, annullati in 7 e 30 giorni 0; azione «rosso · Gestisci 1 consegne annullate»; exit 1",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "marketplace-db.ts:350 conta tutti gli annullati senza finestra di tempo, e la lettura degli ordini (:223) non prende né canceled_at né dispute_status. alert/route.ts:74-75 fa lo stesso.",
+      "falla": false
+    },
+    {
+      "id": "AR-1046",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "pannello/src/components/Intelligence.tsx:162 · app/api/intelligence/route.ts:69-84 · app/api/alert/route.ts:57-60 · registro ad.uso-e-crediti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "accoda il lavoro senza guardare il server e promette «al prossimo giro del worker»; il registro dice che il server resta spento per sempre",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Più grande di com'era scritto: dal 24/11 il server non si riaccende, quindi la promessa non si avvera mai. L'allarme dice ancora «Controlla il motore AI sul server… Poi Aggiorna analisi».",
+      "falla": false
+    },
+    {
+      "id": "AR-1047",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node --experimental-strip-types -e su pannello/src/lib/comandi.ts (preparaLavoro e messaggioLavoroInCorso) · ParlaCasella.tsx:300-309 · parla.ts:96-133",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "tipo chat, 300.000 ms, poi «Ci sto ancora lavorando: la risposta arriva a breve»; nessun controllo del server prima di accodare",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La coda la svuotava solo il server, spento per sempre dal 24/11; nel codice non c'è nessun altro programma che legga la tabella dei lavori.",
+      "falla": false
+    },
+    {
+      "id": "AR-1048",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "copia di pannello/src/lib/marketplace-db.ts con una lettura finta: un carrello del 16/6 e due toccati 1-2 minuti fa → getMetriche e sentinelle",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "carrelli 3, di oggi 2, in 7 giorni 2; sentinella «rosso · 3 carrelli abbandonati da recuperare»; exit 1",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessuna soglia di 4 ore e il totale è di sempre. Plancia.tsx:60 e page.tsx:606 dicono «Carrelli attivi», page.tsx:552 dice «abbandonati»; sentinelle.ts:84 scatta sul totale.",
+      "falla": false
+    },
+    {
+      "id": "AR-1163",
+      "gravita": "grave",
+      "esito": "non_verificabile",
+      "prova": "node --test cervello/test/riparazione-sessioni.test.mjs cervello/test/la-correzione-tolta-deve-far-cadere-la-prova.test.mjs cervello/test/riparazione-collaudo-12-11-guardia.test.mjs cervello/test/riparazione-collaudo-12-11-rimessa.test.mjs cervello/test/i-nati-della-riparazione-alzano-il-totale.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "oggi 132 verdi su 132",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Rosso col difetto, provato: rimesse una per volta le 17 mutazioni registrate di AR-1163, tutte rosse coi 5 file. Ma il comando della scheda (solo riparazione-sessioni) ne prende 13 su 17: la verifica della scheda va allargata ai 5 file prima di chiudere. Verifica fermata sul freno difesa-cancellata (il verificatore V5 faceva un git rm in un deposito finto), la rifà il controllore finale: chiusura proposta, non confermata.",
+      "falla": false
+    },
+    {
+      "id": "AR-1171",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/riparazione-sorveglia.test.mjs, più 3 difetti rimessi a mano in cervello/riparazione/sorveglia.sh · .claude/skills/riparazione/SKILL.md:356-367",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "oggi 4 verdi su 4; ognuno dei tre difetti rimessi (deposito indovinato, fetch buttato via, attesa contata come rosso) dà un rosso",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La parte programma (sorveglia.sh) è riparata e provata. La guida è riscritta («non è un lucchetto»), ma nessun comando la confronta col codice, e il lucchetto dei collaudatori resta aperto nella card #236.",
+      "falla": false
+    },
+    {
+      "id": "AR-1172",
+      "gravita": "grave",
+      "esito": "non_verificabile",
+      "prova": "lo stesso comando dei 5 file di AR-1163 (node --test cervello/test/riparazione-sessioni.test.mjs … i-nati-della-riparazione-alzano-il-totale.test.mjs)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "oggi 132 verdi su 132",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Rosso col difetto, provato: rimesse le 28 mutazioni registrate di AR-1172, tutte rosse coi 5 file. Il comando della scheda ne prende 22 su 28 (resta verde anche con «--sql su qualunque server»): va allargato ai 5 file prima di chiudere. Verifica fermata sul freno difesa-cancellata (il verificatore V5 faceva un git rm in un deposito finto), la rifà il controllore finale: chiusura proposta, non confermata.",
+      "falla": false
+    },
+    {
+      "id": "AR-1173",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/ar1173.mjs: mutazioniDaGirare su un lotto che cambia solo cervello/prediagnosi.mjs, poi il filtro di cervello/banco-a-corsie.mjs:333-335",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "il perimetro chiede 80 mutazioni, al banco arrivano 0 difetti, quindi il banco ne proverebbe 1.449 su 1.449; exit 1",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "cervello/cancello-lotto.mjs:757 passa ancora --difetti perimetro.difetti.join(\",\"). Cresciuto: 36 file hanno mutazioni senza numero AR (la scheda ne contava 11) e il registro è a 1.449.",
+      "falla": false
+    },
+    {
+      "id": "AR-1180",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/officina-minima.test.mjs con le 43 mutazioni registrate di AR-1180 rimesse una per volta · grep -c freno .claude/settings.json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "55 verdi su 55; 43 mutazioni su 43 prese; nelle impostazioni 0 righe «freno»: il freno sugli agenti non è agganciato",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "I sei pezzi esistono e i loro test li coprono, ma il freno sugli agenti non è agganciato in ad-mycity e ha due buchi provati (AR-1190, AR-1191): per queste sessioni il tetto resta testo.",
+      "falla": false
+    },
+    {
+      "id": "AR-119",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-1190",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/freno/prova.mjs: l'hook vero del freno con un contatore nello scratchpad e una trascrizione che comincia con «/effort ultracode» e poi «ruolo-freno: riparatore-minori»",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ruolo letto null; 8 lanci di subagenti tutti passati; exit 1",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "primoPrompt (cervello/riparazione/freno-subagenti.mjs:56) prende il primo messaggio utente, cioè il comando slash. In più il freno non è agganciato nelle impostazioni di ad-mycity.",
+      "falla": false
+    },
+    {
+      "id": "AR-1191",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "lo stesso script: una sessione collaudatore (tetto 4) con 7 chiamate SendMessage all'hook",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "SendMessage non è fra gli strumenti contati; 7 riprese su 7 passate",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "freno-subagenti.mjs:45 elenca solo Agent, Task e Workflow e :134 lascia passare ogni altro strumento. Il test del freno non ha nessun caso SendMessage.",
+      "falla": false
+    },
+    {
+      "id": "AR-128",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "grep -rnE \"dispute_status|dispute|chargeback\" su cervello/*.mjs, cervello/sentinelle.md e pannello/src · la casella in pannello/src/lib/moduli.ts:167-171",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nessun codice legge dispute_status o gli eventi di contestazione; sentinelle.md ne parla in 0 righe; la casella «Reclami & dispute» mostra gli annullati di sempre",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Né sensore né sentinella. L'unico numero della casella conta gli ordini annullati, non le contestazioni (vedi AR-1045). Da qui non vedo se Stripe sia collegato in produzione.",
+      "falla": false
+    },
+    {
+      "id": "AR-132",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/mappa-copertura.mjs --json --tutti · grep -ciE \"payout|dispute|recensioni|carrelli|rider|uptime|breach\" cervello/mappa-copertura.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "risponde «il libro mastro non ha ancora visto nessuno strumento»; 0 domini di business nel file",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il file col nome promesso esiste ma fa un'altra cosa: è la mappa strumento→guardia dei freni, non dominio×sensore×sentinella×KPI×responsabile. In auto-radiografia.js:88 la dimensione resta solo testo per il modello.",
+      "falla": false
+    }
+  ],
+  "numeri": [
+    {
+      "cosa": "voci del cantiere non chiuse, tutte le gravità",
+      "valore": 374,
+      "comando": "node cervello/cantiere-prove.mjs"
+    },
+    {
+      "cosa": "voci gravi e bloccanti di M01",
+      "valore": 111,
+      "comando": "wc -l lotti/M01.txt"
+    },
+    {
+      "cosa": "voci M01 che auto-fix dà per risolte oggi (prova a comando verde)",
+      "valore": 4,
+      "comando": "node cervello/auto-fix.mjs verifica"
+    },
+    {
+      "cosa": "voci M01 con verifica solo umana (nessun guardiano le chiude da sole)",
+      "valore": 86,
+      "comando": "node cervello/auto-fix.mjs verifica"
+    },
+    {
+      "cosa": "voci M01 gravi o bloccanti con una parola cercata in un file come unica prova",
+      "valore": 18,
+      "comando": "node cervello/cantiere-prove.mjs"
+    }
+  ],
+  "domande_per_nicola": [
+    "Quale metro risponde a «come sto?» nella Cabina: voto_salute della pagella o voto_pieno, che non è mai stato misurato (AR-175)?",
+    "I 3.032 commit del server rimasti in 57 rami non uniti (e quelli mai pubblicati sul disco del server spento) si archiviano o si recuperano (AR-982, AR-518)?",
+    "Le regole del ramo main su GitHub rendono obbligatorio il cancello delle PR? Da qui non si può guardare (AR-825, AR-346).",
+    "Per chiudere AR-801 basta una lettura delle colonne del database vero: la fa una sessione con il permesso di leggerlo?"
+  ],
+  "conto": {
+    "agenti": 15,
+    "permesso_regista": "Regista B, 4/12 12:44: fino a 15 subagenti (i rilanci dei lotti fermi sul permesso, un verificatore per L03, uno o due per le chiusure di L02/L06/L07 raggruppate per argomento) e fino a 55 $ (presi dal risparmio di Q01); a 55 $ ci si ferma e le chiusure non verificate vanno al controllore finale con verificato false. Speso alle 12:40: 32,48 $.",
+    "usd": 43.64,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 93,
+      "input": 198,
+      "scritti_cache": 322351,
+      "letti_cache": 24629997,
+      "uscita": 96383,
+      "entrata_totale": 24952546
+    },
+    "token_subagenti": {
+      "agenti_misurati": 13,
+      "turni": 805,
+      "input": 1614,
+      "scritti_cache": 1886705,
+      "letti_cache": 72592767,
+      "uscita": 511231,
+      "entrata_totale": 74481086
+    },
+    "nota": "usd da get_session (usage.cost_usd) alle 13:13, prima della chiusura del referto. 15 subagenti lanciati: 8 lotti (qa) e 7 verificatori (6 qa, 1 security); il conto-token ne misura 13 (i due fermati presto non hanno trascrizione completa). Il verificatore V5 è stato fermato con TaskStop su indicazione della regista."
+  }
+}

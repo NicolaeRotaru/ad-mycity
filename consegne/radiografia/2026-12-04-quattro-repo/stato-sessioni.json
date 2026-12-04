@@ -1,15 +1,17 @@
 {
-  "aggiornato": "2026-12-04 12:44",
-  "onda": "B1",
+  "aggiornato": "2026-12-04 13:22",
+  "onda": "B1 chiusa",
+  "fonte_costi": "cost_usd di get_session alle 13:20 (comprende i subagenti); M01 ancora in chiusura, M02 col contatore fermo dalle 12:52 alle 13:05",
   "sessioni": {
-    "Q01": {"stato": "finita", "usd": 52.59, "budget_usd": 70, "subagenti": 12, "commit": "2e628fa"},
-    "N01": {"stato": "al lavoro, 5 lotti su 8", "usd": 50.40, "budget_usd": 75, "permesso_regista": "fino a 15 subagenti e 80 $, verificatori raggruppati", "subagenti": 8},
-    "G01": {"stato": "verifiche", "usd": 23.09, "budget_usd": 35, "permesso_regista": "verificatori oltre il 70%, dentro 8 subagenti e 35 $", "subagenti": 5},
-    "M01": {"stato": "al lavoro, 4 lotti su 8, tre fermi sul freno difesa-cancellata", "usd": 32.48, "budget_usd": 50, "permesso_regista": "fino a 15 subagenti e 55 $, rilancio dei lotti fermi con TaskStop", "subagenti": 9},
-    "M02": {"stato": "al lavoro, 0 lotti su 3 nel referto", "usd": 21.80, "budget_usd": 35, "subagenti": 3}
+    "Q01": {"stato": "finita", "usd": 63.93, "usd_referto": 52.59, "budget_usd": 70, "subagenti": 12, "commit": "2e628fa"},
+    "N01": {"stato": "finita", "usd": 66.40, "usd_referto": 65.09, "budget_usd": 75, "permesso_regista": "fino a 15 subagenti e 80 $", "subagenti": 14, "commit": "d7bb382"},
+    "G01": {"stato": "finita", "usd": 30.91, "usd_referto": 29.63, "budget_usd": 35, "permesso_regista": "verificatori oltre il 70%, dentro 8 e 35 $", "subagenti": 8, "commit": "c0e32e2"},
+    "M01": {"stato": "finita", "usd": 43.64, "usd_referto": 43.64, "budget_usd": 50, "permesso_regista": "fino a 15 subagenti e 55 $", "subagenti": 15, "commit": "08ea9f6"},
+    "M02": {"stato": "finita", "usd": 33.51, "usd_referto": 32.31, "budget_usd": 35, "permesso_regista": "fino a 8 subagenti e 45 $", "subagenti": 6, "commit": "130494a"}
   },
-  "spesa_usd": 180.36,
+  "spesa_usd": 238.39,
   "budget_onda_usd": 265,
-  "soglia_pilota": "B1 sotto 324 $ tiene il conto proiettato sotto 890 $",
+  "regia_usd": 10.29,
+  "soglia_pilota": {"costo_b1_massimo": 530, "proiezione": 652.2, "proiezione_massima": 890, "grave_o_bloccante_verificato": true, "esito": "passata"},
   "quota": {"status": "allowed", "isUsingOverage": false}
 }

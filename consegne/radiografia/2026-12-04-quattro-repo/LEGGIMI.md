@@ -101,6 +101,20 @@ quello che non dovrebbe), una chiave scritta nel codice o nella storia, un dato 
 LEGGIMI-cercatore, con `repo` in più fra i campi ammessi. I dettagli vanno solo nella tua chat, mai in un file, in un
 commit o in un `send_message`. Se trovi una chiave vera, non provarla mai: dove sta e di che tipo è basta.
 
+### 4-bis. Il freno che ferma le prove (lezione dell'onda B1, 4/12 13:20)
+
+In ad-mycity un freno del progetto («difesa-cancellata», hook PreToolUse) ferma ogni comando Bash che cancella
+(`rm`, `rm -rf`, `git rm`, anche dentro uno script scritto con un heredoc) e nella stessa riga nomina un file di
+`cervello/` su cui poggia una difesa. La sessione resta in «serve un'azione» finché qualcuno non dà il clic: in B1
+è successo più volte, a M01 e M02. Quindi, per te e per ogni subagente:
+- nelle prove niente cancellazioni: una cartella nuova con `mktemp -d` nello scratchpad per ogni prova, la copia del
+  repo con `git worktree add` o `cp -r` in una cartella nuova, mai pulendo quella vecchia;
+- se il freno ferma lo stesso una prova, non lo aggiri: fermi quell'aiutante con TaskStop, e la voce va al
+  controllore finale con `verificato: false` e la nota «verifica fermata sul freno difesa-cancellata».
+
+Il costo da scrivere in `conto.usd` è quello di `get_session` letto **dopo** l'ultimo push: in B1 i referti letti
+prima della chiusura erano più bassi del vero fino a 11 $.
+
 ### 5. Alla fine
 
 `node <Q>/valida.mjs <Q>/referti/<ID>.json --finale` verde, push, poi l'ultimo messaggio come in §6 del
