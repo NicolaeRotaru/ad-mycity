@@ -2500,8 +2500,8 @@
   "conto": {
     "agenti": 13,
     "permesso_regista": "regista B terza, 4/12 verso le 14:40: fino a 13 agenti e 75 $ in tutto (dal risparmio di Q03b e M04), i posti in più come verificatori raggruppati per argomento, le riservate a un verificatore a parte",
-    "usd": null,
-    "usd_perche": "si scrive dopo l'ultimo push, letto da get_session",
+    "usd": 70.02,
+    "usd_perche": "usage.cost_usd di get_session letto dopo il push del referto finito (5840acd7f), alle 13:47 UTC; il contatore si aggiorna a fine turno, quindi quest'ultimo turno (conto, commit, messaggi) aggiunge qualche dollaro: stima sotto i 75 $ concessi",
     "token_sessione": {
       "agenti": 1,
       "agenti_misurati": 1,
