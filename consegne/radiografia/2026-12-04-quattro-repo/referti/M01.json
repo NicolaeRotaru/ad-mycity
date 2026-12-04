@@ -1,7 +1,7 @@
 {
   "sessione": "M01",
   "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
-  "aggiornato": "2026-12-04 12:35",
+  "aggiornato": "2026-12-04 12:43",
   "finita": false,
   "lotti": [
     {
@@ -31,7 +31,7 @@
     },
     {
       "id": "L06",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     },
     {
@@ -48,7 +48,9 @@
   "copertura": {
     "file_letti_interi": [
       "cervello/test/hook-ts.mjs",
-      "pannello/src/app/api/cerca/route.ts"
+      "pannello/src/app/api/cerca/route.ts",
+      "cervello/prossima-card.mjs",
+      "cervello/riga-prossima-card.sh"
     ],
     "file_letti_in_parte": [
       {
@@ -182,6 +184,34 @@
       {
         "file": "MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md",
         "righe": "874-960"
+      },
+      {
+        "file": "cervello/vps/aggiorna-cervello.sh",
+        "righe": "263-340, 540-565"
+      },
+      {
+        "file": "cervello/cancello-lotto.mjs",
+        "righe": "1170-1205"
+      },
+      {
+        "file": "cervello/freno-costi.mjs",
+        "righe": "24-90"
+      },
+      {
+        "file": "cervello/prossimo-ar.mjs",
+        "righe": "14-60, 270-280"
+      },
+      {
+        "file": "cervello/chiusura-dichiarata.mjs",
+        "righe": "1-40"
+      },
+      {
+        "file": "cervello/onesta-check.mjs",
+        "righe": "1-35, 382-400"
+      },
+      {
+        "file": "cervello/ricuci-corsie.mjs",
+        "righe": "186-330"
       }
     ],
     "file_eseguiti": [
@@ -279,6 +309,41 @@
         "file": "cervello/letargo.mjs",
         "comando": "node cervello/letargo.mjs --json",
         "esito": "RISPARMIO su un voto di agosto"
+      },
+      {
+        "file": "cervello/prove-difetti.mjs",
+        "comando": "node cervello/prove-difetti.mjs --ar-737",
+        "esito": "exit 1"
+      },
+      {
+        "file": "cervello/test/dichiarato-aperto-si-richiude.test.mjs",
+        "comando": "node --test cervello/test/dichiarato-aperto-si-richiude.test.mjs",
+        "esito": "11 verdi; con le 4 bloccate chiuse 10 e 1 rosso"
+      },
+      {
+        "file": "cervello/freno-costi.mjs",
+        "comando": "node cervello/freno-costi.mjs --file=<90%> e <110%>",
+        "esito": "lascia exit 0, frena exit 1"
+      },
+      {
+        "file": "cervello/campo-visivo-memoria.mjs",
+        "comando": "node cervello/campo-visivo-memoria.mjs --zero",
+        "esito": "exit 1"
+      },
+      {
+        "file": "cervello/pota-apprendimento.mjs",
+        "comando": "node cervello/pota-apprendimento.mjs --json",
+        "esito": "exit 0"
+      },
+      {
+        "file": "cervello/onesta-check.mjs",
+        "comando": "printf … | node cervello/onesta-check.mjs --stdin --lettera (3 volte)",
+        "esito": "0 / 1 / 0"
+      },
+      {
+        "file": "cervello/test/il-cancello-all-ingresso-del-registro.test.mjs",
+        "comando": "node --test cervello/test/il-cancello-all-ingresso-del-registro.test.mjs",
+        "esito": "11 verdi; con le mutazioni 9/2 e 10/1"
       }
     ],
     "non_guardato": [
@@ -297,13 +362,38 @@
       {
         "cosa": "verifica-sensori.mjs, sensori-non-calpestati.test.mjs, costo-ai.mjs lanciati",
         "perche": "chiamano la rete"
+      },
+      {
+        "cosa": "le regole del ramo main su GitHub (AR-825, AR-833)",
+        "perche": "GitHub è vietato a questa radiografia"
       }
     ]
   },
-  "difetti": [],
+  "difetti": [
+    {
+      "id": "M01-001",
+      "trovato_da": "L06",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (permessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad-mycity",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": false,
+      "verificato_da": "(nel referto privato)"
+    }
+  ],
   "semplificazioni": [],
   "scartati": [],
-  "regressioni": [],
+  "regressioni": [
+    {
+      "chiave": "AR-281",
+      "prova": "node --import <scratchpad>/no-net.mjs cervello/sentinella-fonti.mjs (ogni richiesta di rete fallisce)",
+      "esito_prova": "exit 0 «fonti: 4/18 vive» e fonti-salute.json riscritto: le 4 fonti saltate contano come «hanno risposto» (cervello/sentinella-fonti.mjs:134 e :140), quindi la guardia «nessuna fonte risponde → non scrivere» non scatta; dopo tre giri senza rete 14 fonti risulterebbero morte. Verificatore da lanciare."
+    }
+  ],
   "ricontrolli": [
     {
       "id": "AR-989",
@@ -967,6 +1057,200 @@
       "verificato_da": null,
       "nota": "Peggiorato: il voto ha 105 giorni (la scheda diceva 56) e nessuna cautela dice che è vecchio. Solo la quota della sessione è segnata «non valutata».",
       "falla": false
+    },
+    {
+      "id": "AR-737",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/prove-difetti.mjs --ar-737 · cervello/vps/aggiorna-cervello.sh:554",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: la sonda segnala la riga 319 (rebase, abort e fallimento dell'abort finiscono in «|| true»); la catena della scheda è ancora intatta a :554, con la spinta a :555",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Più largo di come è scritto: anche le righe :319 e :323 fanno abort || true e poi spingono a :330. La sonda resta rossa finché non si curano tutti e tre i punti.",
+      "falla": false
+    },
+    {
+      "id": "AR-787",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node --test cervello/test/dichiarato-aperto-si-richiude.test.mjs, prima e dopo aver chiuso nella copia le 4 schede «bloccate» (AR-396, 797, 798, 832)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "oggi 11 verdi; con le 4 schede curate e chiuse 10 verdi e 1 rosso: «il cantiere deve portare almeno una dichiarazione umana»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il guardiano che conta queste prove non esiste (AR-787 compare solo nei commenti dei test). Istanza viva: la riga :126 del test pretende almeno una scheda bloccata sul cantiere vero, quindi curarle lo fa diventare rosso.",
+      "falla": false
+    },
+    {
+      "id": "AR-797",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "cervello/cancello-lotto.mjs:1202 · node --test --test-name-pattern=\"⑥\" cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs, con e senza la riga 1202",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "due-case è montato (33 passi del cancello, montato true); il caso ⑥ resta verde anche togliendo la riga 1202",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il motivo del blocco è superato: oggi il guardiano è un passo eseguito. Ma la prova dichiarata (due-case.test.mjs) copre ancora solo il motore, il test citato a :1194 non esiste, e uno sgancio passerebbe muto.",
+      "falla": false
+    },
+    {
+      "id": "AR-799",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "grep -nE \"git.{0,20}status|porcelain\" cervello/test-cervello.mjs · node -e che censisce i registri scritti da cervello/*.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nessuna riga: nessun controllo della memoria dopo la suite; 6 strumenti scrivono 2 o più registri, l'unico sospetto (autopilot) è un falso positivo",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La parte (a) è riparata; il conto chiesto dalla scheda e il freno (c) non esistono. Il censimento è approssimato e non trova istanze vive: il rischio forse è più piccolo, ma la difesa manca.",
+      "falla": false
+    },
+    {
+      "id": "AR-803",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/freno-costi.mjs --file=<costo finto al 90% della soglia>, poi al 110% · cervello/costo-ai.mjs:267",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "al 90%: «lascia», exit 0, nessun avviso; al 110%: «frena», exit 1; costo-ai.mjs:267 resta superata ? \"warn\" : \"ok\"",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il freno vero è freno-costi.mjs (chiamato da giro.sh:1094), con tre uscite (lascia, frena, cieco) e nessun avviso a metà strada. Lo stato a tre gradini vive solo nella bottega.",
+      "falla": false
+    },
+    {
+      "id": "AR-808",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/campo-visivo-memoria.mjs --zero",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 1: 109.275 caratteri fuori campo, tutti in RADIOGRAFIA-MACCHINA.md (309.275 caratteri)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Resta la metà già annotata il 24/8. SALA-OPERATIVA è rientrata; il file della radiografia ha ancora la lunghezza di agosto.",
+      "falla": false
+    },
+    {
+      "id": "AR-811",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/il-numero-libero-non-guardava-gli-altri-rami.test.mjs, anche con rami=[] a cervello/prossimo-ar.mjs:275 · cervello/prossima-card.mjs:24-27",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "11 verdi; con la mutazione 7 verdi e 4 rossi; prossima-card legge solo la coda e il suo archivio",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Metà riparata e difesa: i numeri AR guardano anche i rami aperti già scaricati. Le card no: due rami possono dare lo stesso numero a due card. I rami non scaricati restano invisibili.",
+      "falla": false
+    },
+    {
+      "id": "AR-817",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "cervello/test-cervello.mjs:789-792 · cervello/test/campo-illeggibile-non-e-un-no.test.mjs:44 e :147",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "perchePartireDaSola ha ancora due motivi soli; la prova ora calcola il referto con --dry invece di leggerlo dal disco",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Curata in parte da AR-836. Resta cantiere-difetti.json letto all'import e riletto dal --dry; la regola per tutta la classe non c'è. Non misurato il campo instabili della suite intera (troppo lunga).",
+      "falla": false
+    },
+    {
+      "id": "AR-824",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/pota-apprendimento.mjs --json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "exit 0: 1.009.824 byte su 1.048.576, 529 lezioni, 0 decadute, 0 principi tolti come doppioni",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Margine di 38.752 byte, più largo degli 84 di agosto grazie ad AR-827, ma sopra il 95% che fa scattare la potatura: il giro pota e non libera niente. La terza leva (archivio storico) manca.",
+      "falla": false
+    },
+    {
+      "id": "AR-825",
+      "gravita": "grave",
+      "esito": "non_verificabile",
+      "prova": "le impostazioni del ramo main su GitHub",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "non lanciato: entrate-senza-cancello.mjs chiama GitHub con curl, vietato a questa radiografia",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Serve che Nicola guardi le regole del ramo main su GitHub. Nessuna decisione registrata in DECISIONI, LAVORO-APERTO o nella coda.",
+      "falla": false
+    },
+    {
+      "id": "AR-833",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-863",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e su verdettoChiusura (cervello/chiusura-dichiarata.mjs:102) con una scheda finta aperta, comando verde e una nota «copre solo la clausola… resta APERTA»",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "chiude: true; anche con verifica.chiude: \"clausola\" → chiude: true",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il campo proposto non esiste: la chiusura la ferma solo chiusura: \"bloccata\". Oggi nessuna delle 6 schede che auto-fix chiuderebbe dichiara in prosa di restare aperta: nessun caso vivo, ma il meccanismo è intatto.",
+      "falla": false
+    },
+    {
+      "id": "AR-872",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "printf '<frase con un 92% inventato>' | node cervello/onesta-check.mjs --stdin --lettera, con e senza «(fonte: Supabase, dati di agosto)»",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "con la fonte finta exit 0; senza exit 1",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "cervello/onesta-check.mjs:140 riconosce la fonte da una lista di parole: il marcatore apre il cancello senza che si verifichi niente.",
+      "falla": false
+    },
+    {
+      "id": "AR-874",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "printf '<consegna in mezz'ora sempre, rimborso garantito, rider in tutti i quartieri>' | node cervello/onesta-check.mjs --stdin --lettera",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«onesto», «Testo pubblicabile», exit 0",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessun confronto col registro. Il registro (consegna.promessa) oggi dice «fascia oraria scelta dal cliente», non più 30-60 minuti come nella scheda; la contraddizione resta.",
+      "falla": false
+    },
+    {
+      "id": "AR-877",
+      "gravita": "grave",
+      "esito": "non_piu_vero",
+      "prova": "node --test cervello/test/il-cancello-all-ingresso-del-registro.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "11 verdi, 0 rossi",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Rosso col difetto, provato: tolti i controlli del parser in vagliaMutante, 2 rossi; con main che salta vagliaMutante alla riga 277, 1 rosso (⑨). Copia rimessa a posto dopo ogni prova."
     }
   ],
   "numeri": [
