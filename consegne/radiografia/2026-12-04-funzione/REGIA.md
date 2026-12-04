@@ -65,3 +65,4 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
   - La tabella dei debiti dei negozi non esiste ancora.
   - Quindi oggi non c'è un conflitto di numero: la 999zl non è ancora stata lanciata. È nel lavoro aperto di Nicola, con 999zm, 999zn e 999zo.
   - Il rischio di S05 resta un difetto di progetto dello script delle migrazioni, non un guasto in atto. La gravità la decide il CF con le regole della scheda. La prova gira su una copia, mai sul database vero.
+- 4/12 12:59: S08 finita, referto e ramo verdi per il programma. Dieci minori, nessun grave, nessuna falla. Costo misurato all'archiviazione: 10,45 $ (il referto dice 8,71 $). Archiviata.
