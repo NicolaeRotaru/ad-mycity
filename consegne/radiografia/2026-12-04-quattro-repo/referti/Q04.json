@@ -1,7 +1,7 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:46",
+  "aggiornato": "2026-12-04 14:49",
   "finita": false,
   "lotti": [
     {
@@ -2133,8 +2133,8 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-070",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore V6): col mutante 36 file e 274 prove verdi; ricerca allargata 23 file e 185 prove verdi; nessuna prova in integration, e2e, sql. dispute.ts:196-202 è l unica scrittura che segna l ordine contestato. Grave regge sul merito: il giro dei bonifici paga gli ordini con dispute_status vuoto o WON (release-payouts/route.ts:94), quindi il secondo negozio verrebbe pagato su soldi già ripresi dalla banca. Oggi dormiente perché la carta è spenta al lancio (lib/funzioni-al-lancio.ts:103), vivo alla riaccensione.",
       "perimetro_altrui": null,
       "riservato": false
     },
@@ -2156,8 +2156,8 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-071",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore V6): col mutante 16 file e 107 prove verdi; ricerca allargata 177 file e 1.192 prove verdi. Esempio: 0 € contanti, 5 € credito, 3 € commissione: giusto 2 € da versare, il mutante mostra 5 €. La migrazione 916 rifà il conto e rifiuta con BONIFICO_CAMBIATO, ma il bonifico si fa a mano in banca prima di dare il codice CRO: la cifra sbagliata esce davvero. Grave regge, al limite: importo piccolo, recuperabile in fattura, caso raro al lancio.",
       "perimetro_altrui": null,
       "riservato": false
     },
@@ -2166,7 +2166,7 @@
       "repo": "mycity",
       "dimensione": "prove della cassa",
       "titolo": "La prova che vieta di scrivere consegna gratis col carrello non letto cerca solo una frase, e resta verde anche se la cassa scrive gratis",
-      "severita": "grave",
+      "severita": "minore",
       "file": "tests/unit/riparazione-r19-cassa-non-legge-il-carrello.test.ts:13-15 · app/checkout/page.tsx:1619 · app/checkout/page.tsx:1841-1846",
       "descrizione": "La prova legge app/checkout/page.tsx come testo e cerca la frase groups.length === 0 ? '—' : consegnaDaPagare === 0. Mutante che lascia la frase intatta: {false && groups.length === 0 ? '—' : …} a riga 1619. Con il carrello non letto la riga «Consegna a domicilio» scrive «Gratis», proprio sopra l'avviso «Nessuna cifra finché non lo leggo» (1841-1846). Restano verdi la prova e tutte le altre 75 prove che nominano la pagina della cassa (557 casi), comprese le 16 che la montano davvero.",
       "impatto": "Rete lenta in cassa: il carrello non si legge, la pagina dice «Consegna a domicilio: Gratis» e intanto chiede di riprovare. La consegna costa sempre 3 €. Il pulsante d'ordine è spento in quello stato, quindi non si incassa la cifra sbagliata, ma la cassa promette una cosa falsa sul prezzo.",
@@ -2179,8 +2179,8 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-072",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore V6): col mutante 76 file e 557 prove verdi, ricerca allargata 52 file e 477 verdi; la prova onda3-r18-017 disegna la pagina col carrello non letto ma non guarda la riga della consegna. Peso da grave a minore: è solo un testo, col carrello non letto entrambi i pagamenti si fermano su «Il carrello è vuoto» (app/checkout/page.tsx:1017 e 1171) e la cifra la calcola il server.",
       "perimetro_altrui": null,
       "riservato": false
     },
@@ -2189,7 +2189,7 @@
       "repo": "mycity",
       "dimensione": "prove dei pagamenti",
       "titolo": "La protezione dal doppio pagamento delle sponsorizzazioni è sorvegliata da una ricerca di parole, che resta verde anche se ogni clic crea una chiave nuova",
-      "severita": "grave",
+      "severita": "minore",
       "file": "tests/unit/minori-s01-sponsorizzazione.test.ts:15-18 · app/seller/promote/page.tsx:109-126 · app/api/sponsored/checkout/route.ts:76-79 · lib/funzioni-al-lancio.ts:110 · tests/unit/minori-s01-sponsorizzazione.test.ts:1-22 · app/api/sponsored/checkout/route.ts:76-110",
       "descrizione": "La prova dice «la chiave nasce una per modulo e si rifà dopo un esito», ma cerca solo due frasi nel sorgente. Mutante che le lascia tutte: una riga chiaveTentativo.current = crypto.randomUUID(); subito dopo setPaying(true) (riga 113), così ogni clic su «Paga» porta una chiave nuova. La rotta usa quella chiave per Stripe (route.ts:77-79), quindi due clic diventano due pagamenti. Restano verdi la prova e le altre 4 prove che nominano la pagina o la rotta (28 casi). Il file è del lotto T04: è emerso dalla classificazione delle 135 prove a sola parola. Dal lotto T04, la stessa cosa dal lato del server: resa casuale la chiave in app/api/sponsored/checkout/route.ts:110, le 3 prove esistenti (22 casi) restano verdi; una prova di comportamento di 50 righe scritta dal cercatore va rossa in 2 casi su 3.",
       "impatto": "Un negozio tocca due volte «Paga 4,99 €» con la rete lenta: due sessioni Stripe, 9,98 € e due campagne sullo stesso prodotto, il caso che il commento della rotta vuole evitare. Oggi le sponsorizzazioni sono spente al lancio (ABBONAMENTO_NEGOZI_ACCESO=false): il rischio diventa vero il giorno che si accendono.",
@@ -2202,8 +2202,8 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-073",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore V6): col mutante 5 file e 28 prove verdi, ricerca allargata 34 file e 395 verdi. Peso da grave a minore: la funzione è spenta due volte (la rotta rifiuta con ABBONAMENTO_NEGOZI_ACCESO falso, route.ts:35; la pagina mostra lo stato sospeso, page.tsx:133) e la carta è spenta; anche accesa, due clic aprono due pagine Stripe e per pagare due volte bisogna completarle entrambe. Da rivedere alla riaccensione.",
       "perimetro_altrui": null,
       "riservato": false
     },
