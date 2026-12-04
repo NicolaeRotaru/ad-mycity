@@ -49,3 +49,4 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
 - A fine onda: i referti nella cartella, poi `doppioni`, commit e push. Si apre l'onda 2 da quel commit, se la soglia passa.
 - Poi F2 della skill `radiografia-sessioni`. Alla chiusura, prima di `applica`, si dice alla regista B che il registro del sito è libero. Il suo quaderno è `consegne/radiografia/2026-12-04-quattro-repo/REGIA.md`.
 - 4/12 12:24: S01 finita, referto verde, 2,02 $. La voce grave ricontrollata resta aperta ed è una falla. I dettagli stanno solo nella chat di S01 (`session_015BmpnWsdgQBuFV9XX6EHxe`): al CF e ad `applica` va fra le voci da rendere riservate.
+- 4/12 12:26: S01b finita, referto verde, 5,97 $. Su 23 voci minori: 19 ancora vere, 1 cambiata, 3 non verificabili senza il database vero o Vercel, nessuna chiusa e nessuna falla.
