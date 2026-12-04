@@ -2508,3 +2508,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Numeri delle card cambiati (🟡):** la radiografia, unita prima, usava già la 297-304. Le undici card dei portatori sono passate da 297-307 a 315-325, numeri mai usati: così un «ok 304» non finisce sul buono invece che sulla falla di privacy. Cambiate solo le righe nate in quel ramo. Le due sessioni coinvolte sono avvisate.
 - **Coda al tetto:** per stare sotto i 200.000 caratteri ho archiviato otto card già fatte, ognuna con la prova: 318, 291, 266, 228, 224, 295, 201 e 195. Le ultime due sono ricontrollate sui dati veri: il Panificio Demo non c'è più, e RESEND_FROM è su Vercel.
 - **Lasciate aperte:** la #1211, perché la coda supera ancora il tetto di 4.266 caratteri: la sua sessione accorcia le sue card. La #1205: la sua sessione corregge i difetti del generatore e scriverà quando ha finito. La #1212 è una bozza della radiografia.
+
+## 2026-12-04 22:40 — Radiografia: Nicola chiede di unire la richiesta dei registri
+- **Chi e quando:** Nicola, nella chat dell'AD, il 4/12 verso le 22:38: «Se è tutto fatto bene apri la pr e fai il marge».
+- **Cosa:** l'AD unisce la PR ad-mycity#1212, con i due registri scritti, il controllo finale della parte A, gli indizi coperti nei referti e la carta #326.
+- **Prima di unire:** i controlli su GitHub erano verdi, 14 su 14, senza conflitti con main. Il cancello del lotto qui diceva «si può consegnare», con un buco dichiarato: il controllo dei tipi del Pannello.
