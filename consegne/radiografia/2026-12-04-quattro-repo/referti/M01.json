@@ -1,7 +1,7 @@
 {
   "sessione": "M01",
   "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
-  "aggiornato": "2026-12-04 12:44",
+  "aggiornato": "2026-12-04 12:45",
   "finita": false,
   "lotti": [
     {
@@ -36,7 +36,7 @@
     },
     {
       "id": "L07",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     },
     {
@@ -256,6 +256,42 @@
       {
         "file": "pannello/src/app/page.tsx",
         "righe": "815-865, 4012-4056"
+      },
+      {
+        "file": "cervello/cancello-lotto.mjs",
+        "righe": "644-669, 1470-1500"
+      },
+      {
+        "file": "cervello/chiusura-loop.mjs",
+        "righe": "491-540"
+      },
+      {
+        "file": "cervello/mutazioni-senza-esecutore.mjs",
+        "righe": "1-40, 106-200, 370-383"
+      },
+      {
+        "file": "cervello/ordini-in-ritardo.mjs",
+        "righe": "30-47"
+      },
+      {
+        "file": "cervello/housekeeping-azioni.mjs",
+        "righe": "100-140"
+      },
+      {
+        "file": "cervello/sorvegliante.mjs",
+        "righe": "1200-1225, 1385-1480"
+      },
+      {
+        "file": "pannello/src/lib/mani-n8n.ts",
+        "righe": "1-90"
+      },
+      {
+        "file": "pannello/src/app/api/azioni-pronte/route.ts",
+        "righe": "130-142, 262-278"
+      },
+      {
+        "file": "cervello/battito-esterno.mjs",
+        "righe": "49-80, 120-160"
       }
     ],
     "file_eseguiti": [
@@ -408,6 +444,31 @@
         "file": "pannello/src/lib/marketplace-db.ts",
         "comando": "node <scratchpad>/guasto.mjs e staff.mjs (copie con letture finte)",
         "esito": "7 su 7 connected:true con zeri; staff contato fra i clienti"
+      },
+      {
+        "file": "cervello/test/il-gate-che-non-ha-aperto-la-sala.test.mjs",
+        "comando": "node --test cervello/test/il-gate-che-non-ha-aperto-la-sala.test.mjs",
+        "esito": "4 verdi; col difetto rimesso 3 e 1 rosso"
+      },
+      {
+        "file": "cervello/mutazioni-senza-esecutore.mjs",
+        "comando": "node cervello/mutazioni-senza-esecutore.mjs --mordono --quante 3",
+        "esito": "uscita 2, 3 su 3 mordono"
+      },
+      {
+        "file": "cervello/housekeeping-azioni.mjs",
+        "comando": "node cervello/housekeeping-azioni.mjs (coda finta)",
+        "esito": "una card chiusa contata aperta"
+      },
+      {
+        "file": "cervello/gate-pubblicazione.sh",
+        "comando": "pubblica_memoria su un remoto finto",
+        "esito": "uscita 1, nessun ramo di salvataggio"
+      },
+      {
+        "file": "cervello/battito-esterno.mjs",
+        "comando": "ISSUE_APERTA=868 node cervello/battito-esterno.mjs --json",
+        "esito": "rotto, 443 ore"
       }
     ],
     "non_guardato": [
@@ -438,6 +499,10 @@
       {
         "cosa": "le tabelle del database vero (impostazioni, lavori)",
         "perche": "il database vero è vietato a questa radiografia"
+      },
+      {
+        "cosa": "le richieste di unione dei 57 rami del server (AR-982)",
+        "perche": "GitHub è vietato a questa radiografia"
       }
     ]
   },
@@ -1517,6 +1582,200 @@
       "verificato": false,
       "verificato_da": null,
       "nota": "«Attivi» conta ogni venditore (marketplace-db.ts:338); l'elenco mostra solo nome e data (lista/route.ts:59-60). Lo stato Stripe vero del negozio non l'ho letto.",
+      "falla": false
+    },
+    {
+      "id": "AR-879",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test (primi 3 casi) cervello/test/il-cancello-non-guardava-il-pannello.test.mjs con cervello/cancello-lotto.mjs cambiato in due modi, poi git checkout",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "con la grafia della scheda ({...esegui(), fallito: false}) il caso 3 è rosso; con lo stesso atto scritto come assegnazione («pp.fallito = false; passi.push(pp)») 3 verdi su 3",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il test ha un terzo caso (righe 52-69) che morde la grafia della scheda, ma cerca ancora parole: lo stesso atto scritto in un altro modo passa. Il fix (il cancello vero su un albero con prove del Pannello rosse) non c'è.",
+      "falla": false
+    },
+    {
+      "id": "AR-880",
+      "gravita": "grave",
+      "esito": "non_piu_vero",
+      "prova": "node --test cervello/test/il-gate-che-non-ha-aperto-la-sala.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "4 verdi su 4",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Rosso col difetto, provato: rimesso l'exit 0 quando manca la Sala (cervello/chiusura-loop.mjs:517), il caso 1 diventa rosso (3 verdi, 1 rosso). Il test lancia il cancello vero (--gate) su un albero copiato senza SALA-OPERATIVA.md e pretende l'uscita 2."
+    },
+    {
+      "id": "AR-883",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node cervello/mutazioni-senza-esecutore.mjs --mordono --quante 3 · node -e su cervello/tetti-lotto.json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "3 provate su 1.449, 3 mordono, uscita 2 «delle altre 1446 non so niente»; il tetto mutazioni_che_non_mordono non c'è",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il sensore ora esiste (righe 106-200, test 10 su 10), ma si lancia solo a mano: nessun giro, script o workflow lo chiama, nessun tetto, il censimento non è mai stato fatto.",
+      "falla": false
+    },
+    {
+      "id": "AR-892",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-893",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node -e queryOrdiniInRitardo() da cervello/ordini-in-ritardo.mjs · cervello/sentinella-dati.mjs:176",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "stampa «orders?expected_delivery=lt.<istante>&delivered_at=is.null»; conta() chiede select=id anche su abandoned_carts",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Riparato il Pannello (marketplace-db.ts:135-199, funnel/route.ts:25 su last_activity: erano 1.792 errori al giorno). Restano expected_delivery e abandoned_carts.id nel cervello, e nessuna prova confronta le colonne chieste con lo schema.",
+      "falla": false
+    },
+    {
+      "id": "AR-895",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "CODA_FILE e CODA_ARCHIVIO su una coda finta, node cervello/housekeeping-azioni.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«2 aperte · 1 archiviate»: sposta «### ✅ #chiusa-nuova», lascia in coda «✅ #chiusa-vecchia» e la conta aperta",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "housekeeping-azioni.mjs:110 riconosce una card chiusa solo con «### » davanti; campo-visivo-memoria.mjs non dice ancora il margine sotto il tetto. Mancano tutte e due le metà del fix.",
+      "falla": false
+    },
+    {
+      "id": "AR-906",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e su cervello/guardiani-motivi.json (voce spazzata-frase.mjs) · grep spazzata-frase in giro.sh, cancello-lotto.mjs, *.sh e workflow",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "motivo «decisione»; nessun aggancio; argomenti solo --repo --attese --commenti, niente --registro",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Manca l'elenco delle frasi promesse coi posti attesi e il modo che le spazza tutte: lo strumento resta da ricordarsi a mano.",
+      "falla": false
+    },
+    {
+      "id": "AR-934",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node -e provaIndebolita() di cervello/sorvegliante.mjs su due cambi finti: 7 casi spostati in un file nuovo, 7 casi spariti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "tutti e due {quante:7, tolte:7, messe:0}: stesso verdetto",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "sorvegliante.mjs:1117 passa solo le aggiunte dello stesso file (:1207): la funzione non vede i casi nati altrove nel cambio. I verdetti opposti chiesti dal fix non ci sono.",
+      "falla": false
+    },
+    {
+      "id": "AR-946",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "hooks.Stop di .claude/settings.json · cervello/cancello-stop.mjs · cervello/cancello-lotto.mjs:1308 · cervello/salute.mjs:1073",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "a fine turno gira solo cancello-stop.mjs --hook, che non chiama conta-verdetti-muti; lo chiamano solo il cancello del lotto e la visita",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il freno di fine turno non chiede niente alla Cabina. La prova sul comportamento non l'ho fatta: servirebbe un commit, vietato.",
+      "falla": false
+    },
+    {
+      "id": "AR-979",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "cervello/sentinella-dati.mjs:288-291 e :440 · pannello/src/lib/battito.ts:69 · registro ad.uso-e-crediti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "età calcolata dal solo worker:ultimo; l'allarme M1 tace con qualunque lavoro in corso; nessun worker:avvio; il server è spento per sempre dal 24/11",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Codice invariato, ma il server è spento per decisione firmata: M1 gira sul server spento e il «muto da» misura una scelta. Resta un numero sbagliato nel Pannello senza una decisione appesa.",
+      "falla": false
+    },
+    {
+      "id": "AR-981",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "un remoto finto e due cloni in conflitto: source cervello/gate-pubblicazione.sh; pubblica_memoria <remoto> main 1 · git ls-remote refs/heads/vps/*",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "uscita 1, nessun ramo vps/*, main del remoto invariato, la punta del clone non sta in nessun ramo remoto",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il difetto è intatto (il salvataggio c'è solo in vps/aggiorna-cervello.sh:230; worker.sh:1612 accusa ancora il token), ma pubblica_memoria la chiamano solo giro, ritmo e monitora del server, spento per sempre dal 24/11.",
+      "falla": false
+    },
+    {
+      "id": "AR-982",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "git for-each-ref --no-merged HEAD refs/remotes/origin e git rev-list --count --author='AD MyCity VPS' per ramo (riferimenti locali, origin/main del 3/12, senza scaricare)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "57 rami, 3.032 commit del server non uniti: fix/ar-046-mutazione-cieca 415, vps/salvataggio-16-8 646, memoria-server-21ago 101; nessuna decisione registrata",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessun sensore in salute.mjs né in battito-esterno.mjs. Le richieste di unione non le ho viste (GitHub vietato). Col server spento per sempre quei rami sono l'unica copia del suo lavoro.",
+      "falla": false
+    },
+    {
+      "id": "AR-984",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node --experimental-strip-types: decidiN8n() di pannello/src/lib/mani-n8n.ts su una carta senza canale, rossa, firmata",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "senza N8N_WEBHOOK_URL: stato «coda», «Canale \"non indicato\" non ancora collegato»; con l'indirizzo la manda a n8n; nessun esito «tocca a te»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il punto si è spostato da mani.ts a mani-n8n.ts:32 (25/11). azioni-pronte/route.ts:275 sigilla per ogni esito e :137-141 rifiuta l'annullo; Azioni.tsx:1175 promette ancora «partono da sole».",
+      "falla": false
+    },
+    {
+      "id": "AR-985",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "pannello/src/app/api/worker-salute/route.ts:194, :201-203, :218-220 · grep worker:reload-rifiutato in cervello e pannello",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "l'avviso è il secondo ramo, prima di «Worker spento» (:218); la chiave la scrivono solo worker.sh:162 e :184, e nessuno la cancella",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessuna diagnosi-worker.ts né test. Col server spento per sempre la chiave non si svuoterà mai. Il valore vivo nel database non l'ho letto (vietato).",
+      "falla": false
+    },
+    {
+      "id": "AR-987",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "ISSUE_APERTA=868 node cervello/battito-esterno.mjs --json · git log -1 --format='%an %ad' sulle 5 tracce",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rotto, file ultimo-briefing.json, 443 ore, decisione «commenta»; quella traccia l'ha scritta Nicola il 17/11 (PR unita), le altre 4 il server, l'ultima il 1/9",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il giudice conta ancora una traccia senza chiedere chi l'ha scritta. Ma dal 24/11 il lavoro automatico è l'AD nel cloud via n8n, non il server: il fix «solo tracce del server» non vale più, resta il buco della provenienza.",
       "falla": false
     }
   ],
