@@ -1,7 +1,7 @@
 {
   "sessione": "M04",
   "base": "9338889b13932d8c22af112187508d4704e4982b",
-  "aggiornato": "2026-12-04 14:55",
+  "aggiornato": "2026-12-04 14:59",
   "finita": true,
   "lotti": [
     {
@@ -1757,7 +1757,7 @@
     "agenti": 7,
     "permesso_regista": null,
     "usd": 9.91,
-    "usd_perche": "usage.cost_usd di get_session (comprende i sette aiutanti: letti dalla cache 24,7 milioni, la somma di sessione e aiutanti), letto prima del push finale; rileggo dopo il push e correggo se è salito",
+    "usd_perche": "usage.cost_usd di get_session riletto dopo il push del referto finito (4c4c523): 9,91 $, comprende i sette aiutanti (letti dalla cache 24,7 milioni, quanto la somma di sessione e aiutanti misurata con conto-token). Questo ultimo commit aggiunge pochi centesimi",
     "token_sessione": {
       "agenti": 1,
       "agenti_misurati": 1,
