@@ -1,18 +1,18 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:08",
+  "aggiornato": "2026-12-04 14:24",
   "finita": false,
   "lotti": [
     {
       "id": "L01",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     },
     {
       "id": "L02",
-      "esito": "in_corso",
-      "perche": null
+      "esito": "fatto",
+      "perche": "guardato coi programmi (citazioni dal codice e dalle prove, token già nel foglio di stile) e leggendo HANDOFF, LEGGIMI e SKILL dall aiutante di L01"
     },
     {
       "id": "L03",
@@ -71,9 +71,150 @@
     }
   ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
+    "file_letti_interi": [
+      ".claude/settings.json",
+      ".eslintrc.json",
+      ".storybook/main.ts",
+      ".storybook/preview.ts",
+      ".claude/skills/analizza-marketplace/SKILL.md",
+      "docs/mockup/LEGGIMI.md",
+      "docs/mockup/HANDOFF.md",
+      "docs/mockup/SKILL.md",
+      "vercel.json",
+      "playwright.config.ts",
+      "vitest.config.ts",
+      ".npmrc"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": ".github/workflows/ci.yml",
+        "righe": "1-640 intere; 640-1104 senza i commenti; 1105-1178 intere"
+      },
+      {
+        "file": ".github/workflows/deploy-dopo-ci.yml",
+        "righe": "tutte le righe non di commento 1-1042; intere 545-568, 689-760, 964-1030"
+      },
+      {
+        "file": ".github/workflows/backup-db.yml",
+        "righe": "1-360 e alcuni passi di 360-823"
+      },
+      {
+        "file": ".github/workflows/deriva-migrazioni-produzione.yml",
+        "righe": "1-135 e 200-287"
+      },
+      {
+        "file": ".github/workflows/migrazioni-a-mano.yml",
+        "righe": "1-240 senza commenti; 240-455 solo le righe con || true"
+      },
+      {
+        "file": "README.md",
+        "righe": "1-60, 90-95, 124-180"
+      },
+      {
+        "file": "CHANGELOG.md",
+        "righe": "1-30, 42-46, 96-104"
+      },
+      {
+        "file": "PROMPT_CLAUDE_CODE.md",
+        "righe": "1-6 + misura dei percorsi citati"
+      },
+      {
+        "file": "GO_LIVE_2026-06-23.md",
+        "righe": "1-5"
+      },
+      {
+        "file": "AUDIT_PROFONDO_2026-06-23.md",
+        "righe": "righe con render.yaml (116, 219-222, 329)"
+      },
+      {
+        "file": "docs/csp-nonce-migration-plan.md",
+        "righe": "1-12"
+      },
+      {
+        "file": "docs/i18n-migration-plan.md",
+        "righe": "1-10"
+      },
+      {
+        "file": "docs/audit-sicurezza-performance-2026-06.md",
+        "righe": "1-8"
+      },
+      {
+        "file": "docs/bundle-analysis.md",
+        "righe": "1-10"
+      },
+      {
+        "file": "docs/acquisition-plan-90d.md",
+        "righe": "1-5"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "1-12, 214-219 + confronto dei 167 token"
+      },
+      {
+        "file": "scripts/backup-db.sh",
+        "righe": "in parte"
+      },
+      {
+        "file": "docs/mockup (149 file)",
+        "righe": "elenco, manifesto, misura delle citazioni e dei token; contenuto dei kit non letto"
+      }
+    ],
     "file_eseguiti": [
+      {
+        "file": ".github/workflows/ci.yml (passo del cancello Main, estratto)",
+        "comando": "ESITI='{… e2e-tests success senza outputs, cassa-vera viste 0 …}' bash cancello.sh",
+        "esito": "✅ e2e-tests contato fra i passati; Via libera: 8; uscita 0"
+      },
+      {
+        "file": ".github/workflows/deploy-dopo-ci.yml (passi chiavi e verdetto, estratti)",
+        "comando": "INTERRUTTORE= bash chiavi.sh; PRONTO=false SPENTO=interruttore bash verdetto.sh",
+        "esito": "pronto=false spento=interruttore; verdetto uscita 1"
+      },
+      {
+        "file": ".github/workflows/backup-db.yml (un passo, estratto)",
+        "comando": "(nel referto privato)",
+        "esito": "(nel referto privato)"
+      },
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "bash apply.sh mycity_q04_l01",
+        "esito": "applicate 297 · fallite 0"
+      },
+      {
+        "file": "migrations/*.sql",
+        "comando": "psql -d mycity_q04_l01 -v ON_ERROR_STOP=1 --single-transaction -f <ognuna, in ordine>",
+        "esito": "281 si riapplicano, 16 no (001 relation profiles already exists, …)"
+      },
+      {
+        "file": "playwright.config.ts",
+        "comando": "CI=1 playwright test -c … --list --project=chromium (e mobile-safari, e solo 11-a11y)",
+        "esito": "76 prove in 12 file; le 8 di 11-a11y sono dentro chromium e dentro mobile-safari"
+      },
+      {
+        "file": ".eslintrc.json",
+        "comando": "eslint --ext .ts,.tsx lib/stripe/webhook app/api/stripe/webhook/route.ts",
+        "esito": "uscita 0 (configurazione valida)"
+      },
+      {
+        "file": ".claude/settings.json (hook)",
+        "comando": "cd <copia> && node ../ad-mycity/cervello/riparazione/freno-subagenti.mjs",
+        "esito": "uscita 1, Cannot find module (non bloccante)"
+      },
+      {
+        "file": ".github/workflows/*.yml",
+        "comando": "python3 yaml: lavori, needs, if, continue-on-error, || true, uses, segreti dopo npm ci",
+        "esito": "0 continue-on-error; 0 uses a SHA su 29; il resto nel referto privato"
+      },
+      {
+        "file": "package-lock.json",
+        "comando": "python3: pacchetti con hasInstallScript",
+        "esito": "9 su 1.438"
+      },
+      {
+        "file": "docs/mockup",
+        "comando": "python3 citati.py (citazioni per percorso da app, components, lib, tests, scripts, .github, …)",
+        "esito": "7 citati + 11 del manifesto = 18 vivi; 131 mai citati, 2,47 MB su 2,64"
+      },
       {
         "file": "migrations/*.sql (297)",
         "comando": "bash tests/sql/harness/apply.sh mycity_q04_capo",
@@ -90,10 +231,304 @@
         "esito": "22 avvisi; 48 pacchetti indietro"
       }
     ],
-    "non_guardato": []
+    "non_guardato": [
+      {
+        "cosa": "backup-db.yml 360-823 (prova mensile di ripristino) e migrazioni-a-mano.yml 240-455 (passi che scrivono)",
+        "perche": "33 e 21 voci già nel registro su questi file; lette solo alcune righe"
+      },
+      {
+        "cosa": "deploy-dopo-ci.yml 830-962 (ritorno indietro) nel dettaglio",
+        "perche": "decine di voci già note e riparate su quel passo"
+      },
+      {
+        "cosa": "contenuto di docs/backup-restore.md, decisions.md, dpa-vendors.md, hosting-vercel.md, migrazioni-baseline-produzione.md, crons.json, business-plan.md, agenti/mappa-clienti.md",
+        "perche": "misurati solo come vivi (citati da codice, prove o flussi); la loro esattezza è di altri lotti"
+      },
+      {
+        "cosa": "contenuto dei kit in docs/mockup/ui_kits e dei componenti jsx",
+        "perche": "mandato: non leggere tutta la cartella; misurate solo citazioni e token"
+      },
+      {
+        "cosa": "build di Storybook",
+        "perche": "scriverebbe dentro la copia condivisa (storybook-static, cache in node_modules)"
+      },
+      {
+        "cosa": "impostazioni di GitHub (segreti presenti, regole del ramo, ambienti)",
+        "perche": "divieto di chiamate a servizi veri: visibili solo dal pannello di GitHub"
+      },
+      {
+        "cosa": "durata reale della suite unitaria contro il tempo massimo di 15 minuti del lavoro",
+        "perche": "suite intera è una prova pesante; la stima del capo (~13 min su 4 core) non basta per un verdetto"
+      }
+    ]
   },
-  "difetti": [],
-  "semplificazioni": [],
+  "difetti": [
+    {
+      "id": "Q04-001",
+      "trovato_da": "L01",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (rilascio): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "rilascio",
+      "repo": "mycity",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": false,
+      "verificato_da": null
+    },
+    {
+      "id": "Q04-002",
+      "trovato_da": "L01",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (dati): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "minore",
+      "dimensione": "dati",
+      "repo": "mycity",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": false,
+      "verificato_da": null
+    },
+    {
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "dimensione": "rilascio",
+      "titolo": "Il cancello di main conta come passate le prove nel browser col database di prova anche quando non ne ha girata nessuna",
+      "severita": "minore",
+      "file": ".github/workflows/ci.yml:379-555 · .github/workflows/ci.yml:407-421 · .github/workflows/ci.yml:1138-1147 · .github/workflows/ci.yml:556-564",
+      "descrizione": "Il lavoro e2e-tests, quando mancano SUPABASE_TEST_URL e SUPABASE_TEST_ANON_KEY (i commenti dicono che sono sempre mancati), salta build e prove ed esce verde. Non dichiara l'uscita `viste` (ci.yml:379-555 non ha `outputs:`), quindi il cancello (1138-1147) lo legge «-» e lo conta fra i passati. La stessa falla era stata chiusa per la cassa vera (R01-004: outputs viste/acquisti a 561-564), non per questo lavoro.",
+      "impatto": "Su ogni unione il riepilogo dice «Via libera: 8 controlli passati» e mette ✅ accanto alle prove end-to-end col database, che in quel giro non hanno aperto una pagina: chi legge il cancello crede provate cose mai provate.",
+      "fix": "Dare a e2e-tests l'uscita `viste` (0 quando i segreti mancano, il numero di prove girate dal JSON di Playwright quando ci sono), come fa la cassa vera. Oppure togliere il lavoro: le stesse prove girano già senza segreti in e2e-senza-chiavi e col Supabase locale nella cassa vera.",
+      "causa_radice": "La regola «verde con zero prove non conta» è stata messa nel cancello lavoro per lavoro (opt-in con `viste`), invece che come regola per tutti i lavori che possono saltarsi.",
+      "prova": "python3 estrae il passo del cancello da .github/workflows/ci.yml in cancello.sh; ESITI='{… \"e2e-tests\":{\"result\":\"success\",\"outputs\":{}}, \"e2e-cassa-vera\":{\"result\":\"success\",\"outputs\":{\"viste\":\"0\",\"acquisti\":\"0\"}} …}' bash cancello.sh",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«✅ e2e-tests» mentre la cassa vera con le stesse zero prove esce «⏭️ verde ma nessuna prova girata, non conta»; finale «Via libera: 8 controlli passati», uscita 0. Lo YAML conferma: outputs di e2e-tests = None.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-003",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "dimensione": "rilascio",
+      "titolo": "Il lavoro del rilascio finisce rosso a ogni unione su main anche quando è spento apposta: un rosso fisso insegna a non guardarlo",
+      "severita": "minore",
+      "file": ".github/workflows/deploy-dopo-ci.yml:306-337 · .github/workflows/deploy-dopo-ci.yml:964-1030 · .github/workflows/deploy-dopo-ci.yml:523-528",
+      "descrizione": "Con la variabile RILASCIO_DOPO_CI diversa da 1 (lo stato voluto oggi, finché vercel.json pubblica da solo) il passo «chiavi» scrive pronto=false, il resto si salta e «Il verdetto» esce con exit 1 (riga 1029); se main è già andato avanti esce 1 alla riga 527. Ogni CI verde di main produce quindi un giro rosso di «Rilascio dopo CI verde».",
+      "impatto": "Su ogni commit di main c'è una croce rossa che non vuol dire niente di nuovo. Il giorno che il lavoro viene acceso e un rilascio fallisce davvero, quel rosso è uguale a quelli di tutti i giorni prima.",
+      "fix": "Quando l'interruttore è spento E vercel.json ha main:true (la strada attuale, dichiarata), saltare il lavoro (grigio) con l'avviso nel riepilogo, non rosso. Tenere il rosso solo per i casi veri: interruttore acceso senza chiavi, oppure main:false e nessuno che pubblica (già gestito a 990-1009).",
+      "causa_radice": "Per non dare un verde bugiardo si è scelto il rosso; ma esiste un terzo stato, «saltato», che dice la verità senza fare rumore.",
+      "prova": "python3 estrae i passi «chiavi» e «Il verdetto» da deploy-dopo-ci.yml; TOKEN= ORG= PROGETTO= INTERRUTTORE= EVENTO=workflow_run bash chiavi.sh; poi PRONTO=false SPENTO=interruttore CHIAVI=no bash verdetto.sh (dalla radice della copia)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "passo chiavi: uscita 0, «chiavi=no spento=interruttore pronto=false»; verdetto: uscita 1 con «::error::Questo lavoro non ha verificato che il sito risponda».",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-004",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "dimensione": "documenti",
+      "titolo": "Il README insegna a chi arriva cose false: migrazioni «tutte ripetibili senza paura», solo fino alla 037, Next 14, Node 20 e lavori a orario da fuori",
+      "severita": "minore",
+      "file": "README.md:8 · README.md:22 · README.md:90-93 · README.md:125-126 · README.md:165 · README.md:171",
+      "descrizione": "Riga 93: «Tutte le migrations sono idempotenti — puoi ri-eseguirle senza paura»; righe 91 e 171: «da 001 a 037» (sono 297); riga 8: Next.js 14 (package.json ^15.5.18); riga 22: Node 20+ (engines 24.x, .nvmrc 24, e la CI dice che su Node 20 il client Supabase non si costruisce); righe 125-126: i lavori a orario vanno «triggerati da fuori, es. cron-job.org» (sono 13 in vercel.json, li lancia Vercel). La CI stessa (ci.yml:307-315) scrive che 001 e 002 non si riapplicano.",
+      "impatto": "Uno sviluppatore nuovo segue il README: applica 37 migrazioni su 297 e il sito non parte; oppure, fidandosi di «senza paura», rilancia una migrazione sul database vero e si ferma a metà (16 su 297 non si riapplicano).",
+      "fix": "Riscrivere le sezioni Stack, Prerequisiti e Migrazioni: per il database locale rimandare a tests/sql/harness/apply.sh o tests/supabase-locale/avvia.sh, per la produzione a docs/migrazioni-baseline-produzione.md e al lavoro «Migrazioni a mano»; togliere «idempotenti»; i lavori a orario a docs/crons.json.",
+      "causa_radice": "Il README è del giro di maggio e nessuna prova lo confronta col codice (c'è una prova per docs/crons.json e per il business plan, non per il README).",
+      "prova": "bash tests/sql/harness/apply.sh mycity_q04_l01 (297 applicate); poi per ogni migrations/*.sql in ordine: psql -d mycity_q04_l01 -v ON_ERROR_STOP=1 --single-transaction -f <file>",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "281 si riapplicano, 16 no; la prima: «001_create_tables.sql:12: ERROR: relation \"profiles\" already exists» (uscita 3); poi 002, 020, 024, 029, 036, 056, 059…",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-005",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "dimensione": "configurazione",
+      "titolo": "Il freno che limita gli aiutanti delle sessioni di riparazione si spegne in silenzio se la sessione non sta proprio accanto alla cartella dell'AD",
+      "severita": "minore",
+      "file": ".claude/settings.json:19-27 · .claude/settings.json:3-8",
+      "descrizione": "L'hook PreToolUse lancia `node ../ad-mycity/cervello/riparazione/freno-subagenti.mjs` con un percorso relativo alla cartella corrente. Se il sito non è clonato accanto ad ad-mycity, o se la sessione ha fatto `cd` in una sottocartella, node esce 1 con «Cannot find module». Per Claude Code un hook che esce 1 è un errore non bloccante: l'agente parte lo stesso. Il freno stesso è scritto per bloccare nel dubbio («Senza session_id … si blocca»), ma il guasto del percorso lo apre.",
+      "impatto": "Una sessione di riparazione lanciata da una cartella diversa apre 15 aiutanti invece di 6: il costo per voce torna da 1,45 $ verso i 4,16 $ che il freno doveva evitare, e nessuno lo vede.",
+      "fix": "Usare \"$CLAUDE_PROJECT_DIR/../ad-mycity/…\" (o una variabile AD_MYCITY_DIR) e avvolgere il comando in modo che un file mancante esca 2 (blocca) invece di 1.",
+      "causa_radice": "Percorso relativo in un hook: gli hook girano nella cartella corrente della sessione, non nella radice del progetto.",
+      "prova": "cd <copia del sito> && echo '{\"session_id\":\"prova\",\"tool_name\":\"Agent\"}' | node ../ad-mycity/cervello/riparazione/freno-subagenti.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "uscita=1, «Cannot find module '/tmp/…/q04/ad-mycity/cervello/riparazione/freno-subagenti.mjs'» (1 non blocca; bloccherebbe solo 2).",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-006",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "semplificazioni": [
+    {
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "documenti",
+      "titolo": "La cartella dei mockup è quasi tutta storia: 131 file su 149 non li cita niente e i colori sono già tutti nel foglio di stile del sito",
+      "file": "docs/mockup/LEGGIMI.md:15-20 · docs/mockup/SKILL.md:7 · docs/mockup/HANDOFF.md:16-22 · app/globals.css:7 · app/globals.css:217 · tests/unit/riparazione-r12-il-design-system-e-completo.test.ts:11 · tests/unit/promessa-consegna.test.ts:34 · tsconfig.json:23",
+      "righe_oggi": 28589,
+      "righe_dopo_stima": 120,
+      "come": "Misurato: dal codice e dalle prove sono citati per percorso 7 file (assets/logo-icon.svg, assets/wordmark-light.svg e 5 .txt dei kit seller/buyer) più gli 11 del manifesto pretesi dalla prova r12; gli altri 131 (2,47 MB su 2,64: scraps 16 png, uploads 3 png fra cui «Screenshot (438).png», deck con due html quasi identici, guidelines, support.js, _ds_bundle.js) non li legge niente. I 167 token di tokens/*.css sono già tutti in app/globals.css: una sola differenza vera (--ink-400, vince il sito). LEGGIMI dice che Button/Card/Badge sono stati cancellati ma ci sono; SKILL.md rimanda a ui_kits/marketplace/ che non esiste; HANDOFF è un compito già fatto. Proposta: archiviare la cartella intera fuori dal sito (ad-mycity/archivio/design-system-2026-08/, oppure una release del deposito), tenere nel sito solo i 2 svg del marchio in docs/marchio/, aggiornare gli 8 commenti del codice che citano i .txt (puntano all'archivio), togliere docs/mockup da promessa-consegna e da tsconfig, archiviare con la cartella la prova r12 che esiste solo per tenerla in ordine, correggere «design-system/tokens» in globals.css.",
+      "guadagno": [
+        "peso",
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/l-icona-del-sito-e-la-stessa-su-ogni-telefono.test.ts e l-anteprima-del-link-porta-il-carattere-del-marchio.test.ts col nuovo percorso degli svg; next build (tsconfig) e la suite unitaria verdi",
+      "ordine": "prima spostare i 2 svg e aggiornare le 2 prove, poi archiviare la cartella",
+      "id": "Q04-007"
+    },
+    {
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "documenti",
+      "titolo": "Dodici documenti alla radice e cinque in docs sono la storia del giro di giugno: si spostano in una cartella di storia",
+      "file": "PROMPT_CLAUDE_CODE.md:1-5 · PROMPT_ANALISI_PROFONDA.md · PROMPT_FIX_TUTTO.md · PROMPT_GO_LIVE.md · PROMPT_TEST_TUTTO.md · ANALISI_MARKETPLACE.md · AUDIT_PROFONDO_2026-06-23.md:219-222 · FIX_LEDGER.md:18 · FIX_REPORT.md · GO_LIVE_2026-06-23.md:1-4 · TEST_LEDGER.md · TEST_REPORT_2026-06-23.md:33 · docs/csp-nonce-migration-plan.md:3 · docs/i18n-migration-plan.md:3 · docs/audit-sicurezza-performance-2026-06.md · docs/bundle-analysis.md · docs/acquisition-plan-90d.md · .claude/skills/analizza-marketplace/SKILL.md:23-30",
+      "righe_oggi": 5181,
+      "righe_dopo_stima": 0,
+      "come": "Misurato: i 12 file di radice (4.520 righe) portano tutti la data 23/6/2026 o nessuna, sono citati solo fra loro, parlano di render.yaml che non esiste più (hosting passato a Vercel); PROMPT_CLAUDE_CODE.md (2.776 righe) è il prompt «crea Piacenza Market da zero» e 6 dei 46 percorsi che cita non esistono più; la skill analizza-marketplace stessa li chiama «datati». In docs/ cinque file (661 righe) non sono citati da niente e due dicono di sé «APPLICATO». Spostare tutto in docs/storia/2026-06/ (o nell'archivio di ad-mycity) con un indice di una riga per file; portare PROMPT_ANALISI_SENIOR.md dentro .claude/skills/analizza-marketplace/ (l'unico vivo, lo legge la skill) e aggiornare il rimando; alla radice restano README e CHANGELOG. Il CHANGELOG è fermo al 26/5: o si riprende o si archivia anche lui e il commento di app/api/health/route.ts:245 punta a docs/hosting-vercel.md.",
+      "guadagno": [
+        "leggibilità",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "grep dei nomi spostati in tutto il deposito (deve restare solo l'indice di storia e la skill aggiornata); nessuna prova li legge",
+      "ordine": "dopo la riscrittura del README",
+      "id": "Q04-008"
+    },
+    {
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "documenti",
+      "titolo": "Sedici megabyte di fotografie delle consegne a Nicola stanno nel deposito del sito e li scarica chiunque lo cloni",
+      "file": "docs/consegne/2026-11-24-analisi-e-bozza-del-sito · docs/consegne/2026-11-24-offerta-su-misura · docs/consegne/2026-11-24-servizi-e-abbonamento · docs/consegne/2026-11-26-rapporto-imprenditore/PROPOSTA-STORIA-DELLE-ANALISI.md · docs/consegne/2026-11-26-rapporto-imprenditore/PROPOSTE-PRIVACY-E-TERMINI.md",
+      "righe_oggi": 111,
+      "righe_dopo_stima": 0,
+      "come": "10 png (15,75 MB, fino a 1170×21915 pixel: offerta-abbonamento, pane-quotidiano, analisi) e 2 proposte in md: nessun file del codice, delle prove o dei documenti li cita. Sono consegne per Nicola, la cui casa è ad-mycity/consegne. Archiviarli lì (non cancellarli) e, se servono nel sito, tenerne solo il collegamento. Nella storia di git restano: se si vuole liberare davvero il peso del clone serve una riscrittura della storia, che è una decisione a parte.",
+      "guadagno": [
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "grep dei nomi dei file in tutto il deposito: zero citazioni oggi e dopo",
+      "ordine": null,
+      "id": "Q04-009"
+    },
+    {
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "prove",
+      "titolo": "Il lavoro dell'accessibilità rigira otto prove che le prove nel browser hanno già fatto, con un'installazione e una costruzione del sito tutte sue",
+      "file": ".github/workflows/ci.yml:1000-1103 · .github/workflows/ci.yml:704-871 · .github/workflows/ci.yml:873-998 · playwright.config.ts:33-42",
+      "righe_oggi": 105,
+      "righe_dopo_stima": 12,
+      "come": "Misurato con playwright --list: la scelta di e2e-senza-chiavi (--project=chromium, 76 prove in 12 file) contiene già le 8 prove di 11-a11y-percorso-acquisto; e2e-telefono le rigira su mobile-safari; il lavoro a11y le rigira una terza volta con npm ci, installazione di Chromium, next build e avvio propri, con le stesse variabili finte salvo il nome. Togliere il lavoro a11y (e dal needs del cancello) e mettere nel riassunto di e2e-senza-chiavi la regola «le prove di 11-a11y devono essere girate, almeno una, e nessuna saltata»: resta il «non si spegne mai». Passo successivo: una sola costruzione con variabili finte caricata come artefatto e usata da e2e-senza-chiavi ed e2e-telefono (oggi 4 costruzioni per giro).",
+      "guadagno": [
+        "prestazioni",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "il riassunto di e2e-senza-chiavi diventa rosso se 11-a11y ha zero prove girate (provarlo una volta togliendo il file)",
+      "ordine": null,
+      "id": "Q04-010"
+    },
+    {
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "Ogni richiesta di unione da un ramo di lavoro fa girare la CI due volte intera, una per l'invio e una per la richiesta",
+      "file": ".github/workflows/ci.yml:3-7 · .github/workflows/ci.yml:15-17",
+      "righe_oggi": 5,
+      "righe_dopo_stima": 5,
+      "come": "on.push guarda main e claude/**, on.pull_request guarda main; il gruppo di concorrenza è ci-${{ github.ref }}, che vale refs/heads/claude/x per l'invio e refs/pull/N/merge per la richiesta: due gruppi, nessuno annulla l'altro. Ogni invio su un ramo con richiesta aperta fa 2 × 9 lavori, 2 × 9 npm ci e 2 × 4 costruzioni. Togliere \"claude/**\" da push (la richiesta di unione basta, e prova il commit unito) oppure, se le sessioni vogliono la CI prima di aprire la richiesta, aprire subito una bozza di richiesta.",
+      "guadagno": [
+        "prestazioni"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "il cancello «Main» resta richiesto sulla richiesta di unione; un ramo senza richiesta non ha più CI (va detto alle sessioni)",
+      "ordine": null,
+      "id": "Q04-011"
+    },
+    {
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "configurazione",
+      "titolo": "Le regole del lint per i pagamenti ripetono a mano due regole generali e lo stesso messaggio fino a tre volte",
+      "file": ".eslintrc.json:12-22 · .eslintrc.json:73-127 · .eslintrc.json:2 · package.json:9",
+      "righe_oggi": 129,
+      "righe_dopo_stima": 70,
+      "come": "Nel blocco del webhook Stripe 11 selettori (2.945 caratteri): i 2 della cima copiati identici (in .eslintrc un override sostituisce le opzioni, quindi andavano ricopiati), 8 messaggi diversi su 11 con due ripetuti 2 e 3 volte, e sei catene :matches([callee…]) scritte a mano livello per livello. reportUnusedDisableDirectives sta sia in .eslintrc.json sia nella riga di comando di npm run lint. Passare a eslint.config.mjs: una costante per le due regole generali da spargere nel blocco webhook, una funzione che genera le catene di callee, i messaggi come costanti. È anche il passo che serve per ESLint 9 e Next 16 (già noto che next lint sparisce).",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "lanciare eslint su lib/stripe/webhook e app/api/stripe/webhook/route.ts prima e dopo con un file di prova che contiene una scrittura senza esito letto: stesso errore, stesso messaggio (oggi la configurazione è valida: uscita 0 sui file veri)",
+      "ordine": "insieme al passaggio a ESLint 9",
+      "id": "Q04-012"
+    },
+    {
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "configurazione",
+      "titolo": "Storybook non lo costruisce nessuno, ma tiene in piedi tre librerie, un'opzione d'installazione in dodici posti e avvisi di sicurezza",
+      "file": ".storybook/main.ts:1-17 · .storybook/preview.ts:1-44 · package.json:17-18 · package.json:68-69 · package.json:87 · .npmrc · .github/workflows/ci.yml:69-72",
+      "righe_oggi": 868,
+      "righe_dopo_stima": 0,
+      "come": "19 storie (807 righe in stories/), nessun lavoro della CI le costruisce (build-storybook non compare in nessun flusso), nessun documento le cita. Le tengono in vita @storybook/nextjs, @storybook/react e storybook (27 voci nel lockfile, 18 menzioni nel rapporto di npm audit). L'.npmrc mette legacy-peer-deps=true «per Storybook 8» (oggi è la 10) e i flussi ripetono --legacy-peer-deps in 12 installazioni, con un commento che parla ancora di Next 14. Due strade, una sola: o un lavoro CI che fa build-storybook (così le storie non marciscono), o archiviare .storybook/ e stories/ (restano nella storia git), togliere le tre librerie, poi provare npm ci senza legacy-peer-deps. In ogni caso togliere --legacy-peer-deps dai 12 comandi: l'.npmrc lo dice già.",
+      "guadagno": [
+        "peso",
+        "sicurezza",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "npm ci pulito su una macchina nuova; next build; la suite unitaria (le storie oggi sono solo controllate dai tipi)",
+      "ordine": null,
+      "id": "Q04-013"
+    },
+    {
+      "trovato_da": "L01",
+      "repo": "mycity",
+      "lente": "sicurezza",
+      "titolo": "Tutte le azioni dei flussi sono prese per etichetta mobile, anche nei lavori che tengono la chiave del database vero e quella di Vercel",
+      "file": ".github/workflows/deploy-dopo-ci.yml:374 · .github/workflows/deploy-dopo-ci.yml:543 · .github/workflows/migrazioni-a-mano.yml:95 · .github/workflows/migrazioni-a-mano.yml:218 · .github/workflows/migrazioni-a-mano.yml:227 · .github/workflows/backup-db.yml:61 · .github/workflows/backup-db.yml:294 · .github/workflows/backup-db.yml:348 · .github/workflows/deriva-migrazioni-produzione.yml:74-77",
+      "righe_oggi": 29,
+      "righe_dopo_stima": 30,
+      "come": "29 righe uses: (15 checkout@v4, 12 setup-node@v4, 2 upload-artifact@v4), 0 fissate a uno SHA, e .github/ non ha dependabot.yml che le aggiorni. Sono azioni di GitHub, rischio basso, ma girano nello stesso lavoro della riga del database vero e del gettone di Vercel: un'etichetta spostata (come è successo a tj-actions/changed-files nel 2025) li leggerebbe. Fissare ogni uses: allo SHA completo con l'etichetta in commento e aggiungere .github/dependabot.yml con package-ecosystem github-actions (che è anche il pezzo di Dependabot che l'.npmrc dà per esistente).",
+      "guadagno": [
+        "sicurezza"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "actionlint o un giro della CI sul ramo: stessi passi, stessi esiti",
+      "ordine": null,
+      "id": "Q04-014"
+    }
+  ],
   "scartati": [],
   "regressioni": [],
   "numeri": [
