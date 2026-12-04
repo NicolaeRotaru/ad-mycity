@@ -9,4 +9,4 @@ bootstrap: 2026-07-14 02:31
 > Formato: AAAA-MM-GG · contesto · scorecard 6 assi · atteso→reale · #tag
 
 ## Esiti
-- (ancora vuoto — il primo ESITO si registra con: node cervello/chiusura-loop.mjs registra legale-contrattualista "…" "…" "…" "…")
+- 2026-12-04 15:46 · Bozze del contratto di segnalazione occasionale e della convenzione con le associazioni, strategia negozi tramite altri (4/12) · V3 C4 A5 K5 I3 M3 E4 (media 3.86) · atteso bozze pronte per un avvocato → reale pronte; restano tre decisioni di soldi di Nicola e la forma giuridica di MyCity; norme non riaperte su Normattiva · #contratti #segnalazione #agenzia
