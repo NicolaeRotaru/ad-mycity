@@ -1,0 +1,15 @@
+{
+  "aggiornato": "2026-12-04 12:44",
+  "onda": "B1",
+  "sessioni": {
+    "Q01": {"stato": "finita", "usd": 52.59, "budget_usd": 70, "subagenti": 12, "commit": "2e628fa"},
+    "N01": {"stato": "al lavoro, 5 lotti su 8", "usd": 50.40, "budget_usd": 75, "permesso_regista": "fino a 15 subagenti e 80 $, verificatori raggruppati", "subagenti": 8},
+    "G01": {"stato": "verifiche", "usd": 23.09, "budget_usd": 35, "permesso_regista": "verificatori oltre il 70%, dentro 8 subagenti e 35 $", "subagenti": 5},
+    "M01": {"stato": "al lavoro, 4 lotti su 8, tre fermi sul freno difesa-cancellata", "usd": 32.48, "budget_usd": 50, "permesso_regista": "fino a 15 subagenti e 55 $, rilancio dei lotti fermi con TaskStop", "subagenti": 9},
+    "M02": {"stato": "al lavoro, 0 lotti su 3 nel referto", "usd": 21.80, "budget_usd": 35, "subagenti": 3}
+  },
+  "spesa_usd": 180.36,
+  "budget_onda_usd": 265,
+  "soglia_pilota": "B1 sotto 324 $ tiene il conto proiettato sotto 890 $",
+  "quota": {"status": "allowed", "isUsingOverage": false}
+}
