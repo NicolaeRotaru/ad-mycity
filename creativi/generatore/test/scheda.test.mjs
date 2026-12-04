@@ -643,7 +643,9 @@ describe('S1 · la ripartenza è legata all\'impronta: un lavoro cambiato si rif
       // stessa cartella, prompt cambiato
       const B = lavoroPiccolo('s1-stale-bis', { ritocca: (p) => { p.scene[0].prompt = 'a baker slowly slices the loaf, warm morning light'; } });
       assert.notEqual(B.L.giudizio.scene.pane.impronta, A.L.giudizio.scene.pane.impronta);
-      scriviLavoro(B.L, A.cartella, dirname(ESEMPIO));
+      // solo lavoro.json, come quando sulla scheda arriva un lavoro nuovo: scriviLavoro (N6) archivierebbe già lui
+      // esito e uscite in archivio-<data>/, e qui si prova l'archivio di esegui.py, scena per scena
+      writeFileSync(join(A.cartella, 'lavoro.json'), JSON.stringify(B.L, null, 2));
       const r2 = eseguiVero(A.cartella, url, comfy);
       assert.equal(r2.status, 0, r2.stdout + r2.stderr);
       const e2 = esitoDi(A.cartella);
