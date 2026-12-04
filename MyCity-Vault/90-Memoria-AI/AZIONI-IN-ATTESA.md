@@ -31,6 +31,82 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #314 — Firma la regola di neutralità per l'anno delle elezioni comunali · ⏳ accodata 2026-12-04 17:00 · @ad
+
+**In parole semplici.** Fra metà aprile e metà giugno 2027 si vota per il Comune di Piacenza. Dalla convocazione delle elezioni il Comune non può più fare annunci con nessuno. E chi lavora col Comune in quei mesi rischia di sembrare dalla parte della giunta.
+La regola che propongo ha quattro righe. Stessi dati a maggioranza e opposizione. Niente eventi, foto o annunci col Comune da fine febbraio al voto. Nessun candidato usa il nome di MyCity. Gli accordi si fanno con le associazioni, che restano anche se cambia la giunta.
+Esempio: a maggio un candidato chiede i numeri dei negozi del centro per un comizio. Li riceve, come li riceve chiunque altro li chieda, e il nome di MyCity non compare sul suo palco.
+
+**Cosa cambia per te.** Nessuno potrà dire che MyCity sta con qualcuno. E se a giugno cambia la giunta, il lavoro fatto non si perde.
+
+**Cosa devi fare tu.** Scrivere «ok 314». La regola entra nel registro dei fatti e vale per tutte le sessioni.
+
+**Cosa non ho verificato.** Il giorno del voto non è fissato, quindi neanche l'inizio esatto del divieto. Fine febbraio è una data prudente scelta da me. La legge è la 28/2000, articolo 9: l'ho citata a memoria, il testo da qui non si apre.
+
+Cosa cambia: MyCity resta fuori dalla campagna elettorale e il lavoro coi piani alti sopravvive a qualunque risultato.
+Se va bene: scrivo la regola nel registro dei fatti e la aggiungo ai fogli di ogni incontro istituzionale.
+
+Dettagli: sezioni 5 e 10 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Le fonti sulla finestra elettorale sono in `ricerche/1-comune-regione.md`, domanda 1. Fatto da registrare: `istituzioni.neutralita-elezioni-2027`.
+
+---
+
+### 🟡 #313 — Fai preparare «il conto del commercio di Piacenza», senza pubblicarlo · ⏳ accodata 2026-12-04 17:00 · @bi-lead
+
+**In parole semplici.** È un resoconto ogni tre mesi con i numeri dei negozi di Piacenza su MyCity: quanti sono, quanti ordini, quanti euro spesi in città, in quali vie. Solo numeri sommati, mai il singolo negozio senza il suo permesso. Una via si mostra solo se dentro ci sono almeno cinque negozi.
+Serve a tutti gli enti insieme. Al Comune dà un numero positivo accanto a quello degli sfitti. Alle associazioni dà l'osservatorio che chiede il loro progetto nazionale. Alla Camera dà casi da rendicontare.
+Esempio: a maggio il resoconto dice quanti negozi del centro vendono anche online e quanti ordini hanno ricevuto in tre mesi, via per via.
+
+**Cosa cambia per te.** Agli incontri coi piani alti arrivi con una cosa da dare, non solo da chiedere. E lo stesso numero va a tutti, quindi nessuno può dire che MyCity sta con qualcuno.
+
+**Cosa devi fare tu.** Scrivere «ok 313». Io faccio due cose: il modello del resoconto, calcolato sui dati veri ma tenuto privato, e il controllo del contratto coi negozi, per sapere se i numeri sommati si possono usare. Pubblicarlo è un'altra carta, quando i negozi vivi saranno almeno dieci.
+
+**Cosa non ho verificato.** Se il contratto coi negozi permette già di usare i numeri sommati. Oggi i numeri sono troppo piccoli per mostrarli: un negozio vivo e sei ordini.
+
+Cosa cambia: MyCity ha pronto il numero che manca agli enti, e lo può mostrare appena i negozi vivi sono abbastanza.
+Se va bene: preparo il modello e il parere sul contratto, e ti porto una prova privata del primo resoconto.
+
+Dettagli: sezione 7 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Il parere sul contratto lo fa @legale-privacy. I dati vengono dalle tabelle `orders` e `profiles` del marketplace, in sola lettura.
+
+---
+
+### 🔴 #312 — Proponi all'Università Cattolica di misurare con noi l'effetto di MyCity sui negozi · ⏳ accodata 2026-12-04 17:00 · @relazioni-istituzionali
+
+**In parole semplici.** Ogni maggio la Banca di Piacenza, la Cattolica e la Camera di Commercio presentano insieme la Giornata dell'economia piacentina. Il rapporto lo scrive il laboratorio di economia locale della Cattolica. È il posto dove nasce il numero ufficiale sull'economia della città.
+Proponiamo al laboratorio i nostri dati, sommati e gratis, per una ricerca sull'effetto della vendita online sui negozi della città.
+Esempio: a maggio 2027 il rapporto ha una pagina sui negozi che vendono anche online, misurata dall'università. Lo leggono la banca, la Camera, il Comune e i giornali.
+
+**Cosa cambia per te.** Il numero lo misura un ente neutrale, quindi vale per tutti. E MyCity entra nella stanza dove si siedono insieme tre dei piani alti della città.
+
+**Cosa devi fare tu.** Scrivere «ok 312» a gennaio, quando avremo i primi negozi vivi. Il primo contatto è una lettera o una telefonata al laboratorio: la preparo io.
+
+**Cosa non ho verificato.** Se il laboratorio fa ricerche con aziende private, e quando chiude il rapporto 2027. Il recapito va preso dal sito dell'università.
+
+Cosa cambia: il risultato di MyCity entra nel rapporto ufficiale sull'economia piacentina, firmato dall'università.
+Se va bene: preparo la lettera e una proposta di una pagina su quali dati diamo e con quali regole.
+
+Dettagli: sezioni 3 e 8 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`. Fonte sulla Giornata dell'economia: `ricerche/3-camera-fondazione-banche.md`, sezione 1. Dipende dalla carta #313.
+
+---
+
+### 🔴 #311 — Telefona nella stessa settimana ai direttori delle quattro associazioni e alla Camera, per ascoltarli · ⏳ accodata 2026-12-04 17:00 · @relazioni-istituzionali
+
+**In parole semplici.** Prima di proporre qualcosa ai piani alti, chiediamo cosa devono dimostrare quest'anno. Le telefonate sono cinque, tutte nella stessa settimana: i direttori di Unione Commercianti, Confesercenti, CNA e Libera Artigiani, e il Punto Impresa Digitale della Camera.
+Nelle associazioni il presidente rappresenta, il direttore decide. I tre direttori più grandi lavorano già insieme dal 2024: se uno lo sa dopo l'altro, si sente scavalcato.
+Esempio: chiami la segreteria di Unione Commercianti e chiedi venti minuti col direttore. Le domande sono cinque, sempre le stesse: cosa dovete dimostrare nel 2027, con quale numero vi giudicano, cosa vi chiedono i negozi, che fine ha fatto CompraPiacenza, come possiamo esservi utili senza toccare i vostri servizi.
+
+**Cosa cambia per te.** Sapremo cosa vuole davvero ogni ente, non solo cosa immagino io. E nessuna associazione potrà dire di essere stata trattata da seconda.
+
+**Cosa devi fare tu.** Scrivere «ok 311». Allarga la carta #298 di oggi pomeriggio, che nominava solo Vita in Centro, Confesercenti e la torrefazione: quelle telefonate restano, e nella stessa settimana si aggiungono le altre. I numeri sono quelli pubblici degli uffici.
+
+**Cosa non ho verificato.** I nomi dei direttori li ho dai giornali e da atti pubblici fino a luglio 2026: possono essere cambiati. I numeri degli uffici vanno presi dai siti ufficiali, che da qui non si aprono.
+
+Cosa cambia: entro l'11 dicembre sappiamo cosa devono dimostrare le quattro associazioni e la Camera, e le trattiamo tutte alla pari.
+Se va bene: per ogni telefonata scrivo le risposte nel quaderno delle relazioni istituzionali e preparo il foglio dell'incontro.
+
+Dettagli: le domande sono nella sezione 8 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`, le schede nella sezione 4. Ricerche: `ricerche/2-associazioni.md` e `ricerche/3-camera-fondazione-banche.md`. Nomi e recapiti nella pagina privata di Nicola, non nel repository pubblico. La regola sui contatti è la stessa della #298: prima la telefonata, l'email solo se la chiedono.
+
+---
+
 ### 🔴 #307 — Decidi come il sito dice il prezzo ai negozi · ⏳ accodata 2026-12-04 16:05 · @pricing-scientist
 
 **In parole semplici.** Su tutto il sito, e anche nella nuova pagina d'ingresso, la frase del prezzo dice: «Nessun canone finché non incassi con MyCity». Chi la legge capisce che dopo il primo incasso arriva un canone. Ma il 2 dicembre hai deciso che stare su MyCity non costa niente: gli abbonamenti sono i servizi, a parte.
