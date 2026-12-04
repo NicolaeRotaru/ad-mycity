@@ -1,0 +1,34 @@
+---
+data: 2026-12-04 19:20
+tipo: prove-voce
+---
+
+# Le prove della voce del video dei negozi
+
+**In parole semplici.** Nicola ha detto che la voce del video sembra robotica: piatta, senza emozione, con le parole mangiate. Qui ci sono cinque voci nuove, con le stesse frasi del video. Si ascoltano e se ne sceglie una.
+
+**Cosa cambia per te.** Esempio: «Il sei gennaio queste luci si spengono» detta dalla voce di oggi sale e scende di 2,1 semitoni. Con la voce B sale e scende di 4,8, più del doppio. È la differenza fra una voce che legge e una che racconta.
+
+**Cosa devi fare.** Ascolta 0, A, B e C, poi rispondi con la lettera. Se nessuna ti convince, la voce più umana resta la tua: dieci minuti col telefono.
+
+**Cosa non ho verificato.** Nessuno ha ascoltato queste voci: le ho misurate, non sentite. L'accento italiano va giudicato a orecchio. Prima della pubblicità va controllata la licenza per l'uso commerciale.
+
+## Le voci
+
+| File | Voce | Quanto sale e scende | Parole capite |
+|---|---|---|---|
+| `0-voce-di-oggi.mp3` | quella del video di oggi, solo le prime tre frasi | 2,1 semitoni | tutte |
+| `A-donna-calda.mp3` | donna, più posata | 3,5 | tutte |
+| `B-donna-viva.mp3` | donna, la più viva | 4,8 | tutte |
+| `C-uomo.mp3` | uomo | 3,6 | tutte |
+| `D-donna-seconda-scelta.mp3` | donna, un altro motore | 2,9 | tutte |
+| `E-terza-scelta.mp3` | un terzo motore, voce di base | 3,7 | non misurate |
+
+Le frasi sono: «Il sei gennaio queste luci si spengono. E arriva gennaio. La gente esce meno. Ma la serranda la alzi lo stesso. La tua vetrina può restare accesa. Scrivici ENTRO.»
+
+## Dettagli tecnici
+
+- A, B e C: ElevenLabs v3 (voci premade `EXAVITQu4vr4xnSDxMaL`, `XrExE9yKIg1WjnnlVkGX`, `JBFqnCBsd6RMkjVDRZzb`), passando dall'AI Gateway di Vercel. D: `microsoft/mai-voice-2.1`. E: `fish-audio/s3-pro-free`. Oggi: Kokoro-82M `if_sara`.
+- Costo: zero, rientrano nella quota gratuita dell'AI Gateway. Gemini TTS chiede credito a pagamento e non è stato usato.
+- «Quanto sale e scende»: deviazione standard dell'altezza della voce, in semitoni, misurata da `tono.py`. «Parole capite»: trascrizione con `fish-audio/transcribe-2-pro`, tutte le parole giuste per A, B, C, D e per la voce di oggi.
+- Per rifarle: `NODE_USE_ENV_PROXY=1 node voce.mjs elevenlabs/eleven-v3 <voce> <file.mp3> "<testo>"`.
