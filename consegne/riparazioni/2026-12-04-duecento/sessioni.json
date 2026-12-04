@@ -164,9 +164,12 @@
     "deposito": "NicolaeRotaru/mycity",
     "ramo": "claude/epic-cori-yoitk2",
     "onda": 1,
-    "sha": "e4b318e1014bfbdcdeb67d0328778a958b96e152",
+    "sha": "ae57f20f328730d923a43441fc2d263c1dc03ac3",
     "albero": "26fa4870733d92ee31d8ef52d91299616533ffc1",
     "base": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-    "unita_da": "AD (session_015BmpnWREw2a8k2ZGDnLCY7) con la ricetta di PASSAGGIO-2; data dal suo messaggio del 2026-12-05 00:24"
+    "unita_da": "AD (session_015BmpnWREw2a8k2ZGDnLCY7) con la ricetta di PASSAGGIO-2; data dal suo messaggio del 2026-12-05 00:24",
+    "sha_onda_1": "e4b318e1014bfbdcdeb67d0328778a958b96e152",
+    "main_unito": "e3b4e392a08287fc82dc8c7c03bb0d6cfd34cf4d",
+    "main_unito_da": "AD, 2026-12-05 00:48, senza conflitti"
   }
 }
