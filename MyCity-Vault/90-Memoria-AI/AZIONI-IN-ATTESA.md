@@ -31,6 +31,23 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🟡 #292 — Dai il via al controllo finale della ricerca dei difetti nel codice nuovo del sito · ⏳ accodata 2026-12-04 13:35 · @ad
+
+**In parole semplici.** La ricerca dei difetti nel codice del sito cambiato dopo il 2-3/12 ha finito le sue due onde. Dodici sessioni hanno trovato 98 difetti nuovi: 3 gravi, 95 minori, nessuno che blocchi il lancio. Per esempio: se un prodotto arriva dalla chat con una sottocategoria scritta male, il pane perde l'esclusione dal diritto di recesso.
+
+**Cosa cambia per te.** La seconda onda è costata 95,15 $ invece dei 74,02 $ previsti, il 29% in più. Per questo la regista si è fermata e non ha lanciato da sola il controllo finale. Il conto di questa parte è circa 155 $ su 200 $ firmati.
+
+**Cosa devi fare tu.** Dire all'AD «ok 292» se il controllore finale può partire: costa circa 15-25 $, e porta il conto a circa 180 $. Con un no, i 98 difetti restano nella cartella e non entrano nel registro.
+
+**Cosa non ho verificato.** Il sito vero e il database vero: le sessioni guardano una copia del codice. I 98 difetti non li ha ancora riletti nessuno uno per uno: è proprio il lavoro del controllore finale.
+
+Cosa cambia: con il sì un controllore indipendente rilegge i difetti, decide le due coppie quasi uguali e guarda le quattro falle di sicurezza; poi i difetti entrano nel registro.
+Se va bene: l'AD apre la regista nuova, che riparte dal foglio di passaggio e lancia il controllore finale.
+
+Dettagli: quaderno `consegne/radiografia/2026-12-04-funzione/REGIA.md`, passaggio `PASSAGGIO-2.md` nella stessa cartella, ramo `claude/busy-cray-zr9sr5-sito`.
+
+---
+
 ### 🟡 #291 — Scegli come continuare la ricerca dei difetti del sito dopo l'onda 3 · ⏳ accodata 2026-12-03 18:16 · @ad
 
 **In parole semplici.** L'onda 3 della ricerca dei difetti è finita alle 18:05 con 17 gravi nuovi. Ha speso circa 210 $ su 225. Per restare sotto il tetto ho fermato due sessioni a metà, e 13 lotti di ricerca sono rimasti da fare.
