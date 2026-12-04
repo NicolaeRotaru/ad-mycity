@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-04 15:55** — Automatico: **98 aperte · 156 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-04 22:11** — Automatico: **101 aperte · 162 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -162,27 +162,6 @@ Dettagli: il foglio base è la sezione 7 di `consegne/strategia/2026-12-04-negoz
 
 ---
 
-### 🟡 #318 — Fai costruire il link per ogni portatore e la pagina d'ingresso per i negozi · ⏳ accodata 2026-12-04 14:53 · @product-manager
-
-**Stato 2026-12-04 16:35:** costruito in un ramo e collaudato due volte. È la richiesta mycity#419, da unire, con la migrazione 999zp da applicare prima di mandare i link. Corregge anche il negozio che restava nascosto dopo l'approvazione.
-
-**In parole semplici.** Oggi un negozio può iscriversi da solo dalla pagina «Vendi», ma nessuno sa chi gliel'ha consigliato. E la pagina chiede l'account prima di spiegare. Servono due cose piccole.
-La prima è un link per ogni portatore. Per esempio, chi entra dal link di Vita in Centro si porta dietro quel nome.
-La seconda è una pagina di tre righe per il negoziante: entri gratis, la pagina la facciamo noi, paghi il 10% solo su quello che vendi tramite MyCity. Sotto c'è un modulo con nome, telefono e cosa vendi. Poi parte da sola l'analisi che oggi fanno gli agenti, e il titolare riceve la sua pagina da confermare.
-
-**Cosa cambia per te.** Ogni lunedì sai quanti negozi ha portato ogni portatore. Il premio va a chi l'ha meritato. E nessuno deve andare in negozio per iscrivere qualcuno.
-
-**Cosa devi fare tu.** Scrivere «ok 318». La squadra lo fa in un ramo del sito, con le prove, e ti apre la richiesta da unire.
-
-**Cosa non ho verificato.** Quanti passi servono oggi per iscriversi dal telefono dall'inizio alla fine: non l'ho provato.
-
-Cosa cambia: chi porta un negozio ha il suo link, e il negozio si iscrive da solo, senza visita.
-Se va bene: la squadra parte dalla pagina «Vendi» e dalle pagine degli agenti di oggi. Consegna una richiesta da unire, con la prova che il nome del portatore resta attaccato al negozio. Va unita prima del 7 gennaio, quando le associazioni scrivono ai soci.
-
-Dettagli: sezione 9 di `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`; codice di partenza `app/sell/page.tsx`, `app/agente/`, `preventivi_con_codice.agente_email`. Il `?ref=` dei clienti resta spento (`INVITI_E_PUNTI_ACCESI`).
-
----
-
 ### 🔴 #317 — Decidi cosa diamo a chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @growth-monetizzazione
 
 **In parole semplici.** Chi porta i negozi deve averci un guadagno, altrimenti non lo fa. La regola è una sola: paghiamo solo quando incassiamo, e una volta sola. La verifica legale ha cambiato la mia prima idea, una percentuale per un anno: un compenso che continua, a chi porta negozi con regolarità, per la legge somiglia a un contratto da agente di commercio, con contributi e indennità.
@@ -240,6 +219,8 @@ Cosa cambia: sappiamo se possiamo dire ai negozi del centro che il bando del Com
 Se va bene: con il sì scrivo la frase giusta nei messaggi ai soci. Preparo anche il preventivo della parte digitale per chi fa domanda. Con il no tolgo il bando da tutti i testi.
 
 Dettagli: testo nella sezione 1 di `consegne/strategia/2026-12-04-negozi-tramite-altri/KIT-PORTATORI.md`. Fonti: comune.piacenza.it/it/news/bando-imprese, piacenzasera.it (ottobre 2026), unionecommerciantipc.it. Il recapito dell'ufficio è quello indicato nella pagina del bando. Domande su digital-desk.it/piacenza.
+
+---
 
 ### 🔴 #304 — Decidi come chiudere la falla di privacy trovata dalla radiografia · ⏳ accodata 2026-12-04 17:35 · @ad
 
@@ -427,26 +408,6 @@ Dettagli: il piano è `consegne/social/campagne/2027-01-piacenza-accesa/PIANO-PU
 
 ---
 
-### 🔴 #295 — Fai controllare a un esperto il rischio di concorso a premi · ⏳ accodata 2026-12-03 23:20, superata 2026-12-04 00:24 · @legale-privacy
-
-**Stato:** 🗄️ SUPERATA 2026-12-04 00:24. Era per il via del 7 dicembre. La campagna ora parla solo ai titolari (Nicola, 2026-12-04 00:10): niente più nomine dei cittadini e niente video regalati alle botteghe scelte, quindi il dubbio sul concorso a premi non c'è più. La card resta qui come storia.
-
-**In parole semplici.** Nella campagna di MyCity le persone scrivono il nome di una bottega, e noi ne scegliamo fino a tre a settimana per dedicare loro un video. Chi scrive non riceve niente e non compra niente. Per questo, secondo me, non è un concorso a premi.
-C'è però un dubbio. La legge sui concorsi (DPR 430/2001) vale anche per i premi dati ai negozianti. Un video regalato a una bottega scelta perché la nominano in tanti potrebbe essere letto così.
-
-**Cosa cambia per te.** Se un esperto conferma, la campagna parte com'è lunedì 7 dicembre. Se ha dubbi, la soluzione è semplice. Chiamiamo il video «un racconto che dedichiamo alla bottega», non «un regalo». E scegliamo le botteghe con un criterio nostro, non contando i voti. Cambiano poche righe.
-
-**Cosa devi fare tu.** Far leggere il carosello delle regole dell'8 dicembre e il documento della campagna a un consulente, o al commercialista, entro sabato 5 dicembre. Poi dirmi la risposta.
-
-**Cosa non ho verificato.** Questo non è un parere legale: è la mia lettura delle regole.
-
-Cosa cambia: la campagna parte senza il rischio di essere scambiata per un concorso a premi non dichiarato.
-Se va bene: segno il parere in memoria e lascio i testi come sono, oppure li cambio come dice l'esperto.
-
-Dettagli: le regole sono nel pezzo `mc-2026-12-08-campagna`. Le stesse sono in `mc-2027-01-08-feed`. Il resto è nella sezione «Privacy e regole» di `CAMPAGNA.md`.
-
----
-
 ### 🔴 #294 — Chiedi a Pane Quotidiano il sì per la prima vetrina accesa · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:43 · @content-social
 
 **In parole semplici.** Nella campagna c'è una via disegnata: ogni vetrina accesa è un negozio entrato su MyCity. Giovedì 10 dicembre esce il benvenuto a Pane Quotidiano (card #287). La stessa sera la sua vetrina può diventare la prima accesa, col nome sulla tenda. Serve il suo sì, e conviene chiederlo nello stesso messaggio della #287.
@@ -507,23 +468,6 @@ Cosa cambia: dal 7 dicembre MyCity ha una campagna di otto settimane che chiede 
 Se va bene: la sessione nuova monta i video col metodo nuovo prima del 7.
 
 Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMPAGNA.md`. Dicembre: `consegne/social/mycity/calendario-campagna-dicembre-2026.json`, 28 pezzi tutti con `sostituisce`. I 3 post della via: `dicembre-via-se-cresce.json`. Collaudo: `consegne/social/collaudo-campagna-titolari.md`. Interruttore del paragone: `CONFRONTO` nei due generatori. Gennaio: `consegne/social/mycity/calendario-gennaio-2027.json`. L'archivio dei cittadini: `campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/`.
-
----
-
-### 🟡 #291 — Scegli come continuare la ricerca dei difetti del sito dopo l'onda 3 · ⏳ accodata 2026-12-03 18:16 · @ad
-
-**In parole semplici.** L'onda 3 della ricerca dei difetti è finita alle 18:05 con 17 gravi nuovi. Ha speso circa 210 $ su 225. Per restare sotto il tetto ho fermato due sessioni a metà, e 13 lotti di ricerca sono rimasti da fare.
-
-**Cosa cambia per te.** L'onda 4 non è partita da sola. La tua regola la permetteva, ma l'onda 3 è rimasta sotto il tetto solo grazie al taglio. Oggi un lotto costa circa 9 $, non 2,5 come stimato. Con 135 $ l'onda 4 fa circa 15 lotti su 20.
-
-**Cosa devi fare tu.** Scegliere una strada e dirla all'AD. Prima strada: l'onda 4, circa 180 $ per finirla. Seconda: i 13 lotti rimasti, circa 120 $. Terza: tutte e due, circa 300 $. Quarta: subito il controllore finale.
-
-**Cosa non ho verificato.** Otto dei 17 gravi non hanno ancora un verificatore: li controlla il controllore finale. Per esempio, chi sceglie il ritiro in negozio legge ancora «paga alla consegna».
-
-Cosa cambia: con l'onda 4 o i lotti rimasti si trovano altri difetti, e si spende di più; col controllore finale si chiude prima.
-Se va bene: l'AD apre la regia nuova dal foglio di passaggio e parte con la strada scelta.
-
-Dettagli: quaderno `consegne/radiografia/2026-12-02-tutto/REGIA.md`, passaggio `PASSAGGIO-3.md` nella stessa cartella, PR ad-mycity#1197 in bozza.
 
 ---
 
@@ -795,28 +739,6 @@ Se va bene: l'AD prova il flusso su una riga di prova già pubblicata, ti mostra
 - **Colore:** 🟡
 - **Reparto:** builder-automazioni
 - **Dettagli tecnici:** flusso n8n `q940FBnc4sfqdneZ` (resta spento, si avvia a mano). Al via, quattro passi. ① Si leggono foglio e chat dal flusso vivo. ② Si genera il flusso con `node flussi/ad-studio/consegna.mjs proponi --json --foglio … --chat …`, dal main del deposito N8N: contiene il commit `a05bbb7`, unito con la N8N#34. ③ Si aggiorna il flusso su n8n. ④ Si confrontano i 17 nodi con quelli generati. Con la N8N#37 cambia anche «AD · Tasti su Telegram» (`zSRD1vaX2SDyDgBm`, acceso). I due flussi si generano dallo stesso commit e si caricano insieme. Se ne entra uno solo, ogni tasto Approva risponde «non è più uguale».
-
----
-
-### 🟡 #266 — Guarda il ricontrollo del sito e unisci la richiesta, se ti va bene · ⏳ accodata 2026-11-26 15:30 · @ad
-
-**Stato:** ⏳ in attesa di Nicola, senza fretta
-
-**In parole semplici.** Oggi quattro sessioni hanno riletto 272 difetti aperti del sito: 45 su 272 non ci sono più. Le voci aperte passano da 598 a 553.
-Per esempio: l'avviso per un ordine non accettato ora parte dopo 5 minuti, non dopo un'ora, e la voce si chiude.
-
-**Cosa cambia per te.** Il registro dei difetti del sito dice il vero su 272 voci in più. È costato 64,73 $, contro 77,04 $ del preventivo.
-
-**Cosa devi fare tu.** Primo: guardare e unire la richiesta ad-mycity#1030. Secondo, solo se vuoi: dirmi se nascondere nel registro i titoli delle 9 falle trovate fra le voci aperte. Io non l'ho fatto, perché sono pubblici da settimane e la riparazione deve vederli. Terzo: firmare la riscrittura del passo della guida che accende lo sforzo massimo delle sessioni, che oggi non funziona più.
-
-**Cosa non ho verificato.** I 40 minori chiusi vengono dalla lettura del codice, senza un secondo agente. Diciassette voci non si potevano verificare da qui, perché serve il sito vero.
-
-Cosa cambia: il registro del sito scende a 553 voci aperte, con 62 gravi e 5 bloccanti.
-Se va bene: la riparazione in corso lavora su una lista più corta e più vera.
-
-- **Colore:** 🟡
-- **Reparto:** ad
-- **Dettagli tecnici:** referto `consegne/audit/2026-11-26-radiografia.md`, quaderno `consegne/radiografia/2026-11-26-ricontrollo/REGIA.md`, ramo `ccr-aa566c13-nvkbaw`.
 
 ---
 
@@ -1142,31 +1064,6 @@ Fonte: `consegne/audit/2026-11-06-radiografia-12-sessioni/domande-per-nicola.md`
 
 ---
 
-### 🔴 #228 — Rileggi i testi legali e unisci il lavoro delle dieci sessioni sui difetti piccoli · ⏳ accodata 2026-11-05 18:30
-
-> ✅ FATTO 2026-11-06 00:16 — col tuo «ok migrazioni» ho fatto partire io il pulsante delle migrazioni. Ne mancavano 21, non 6: c'erano anche le 15 delle settimane scorse. Sono entrate tutte, e il catalogo si vede come prima. Resta da guardare il primo rilascio.
-
-**In parole semplici.** Dieci sessioni hanno riparato i difetti piccoli del sito. Nel registro ne risultano riparati 844, e un collaudo a campione dice che circa 8 su 10 reggono fino in fondo. Tutto il codice sta in una richiesta sola, che aspetta te.
-
-**Cosa cambia per te.** Esempio: chi ritira il pane in negozio vede il suo codice di ritiro appena il forno accetta l'ordine. Prezzi, commissione del 10% e compensi del fattorino restano identici. I minori aperti scendono da 1.294 a 459.
-
-**Cosa devi fare tu.**
-- Rileggere le tre pagine legali: termini, privacy e cookie. È sparito il riquadro «Avviso legale», e la versione della privacy resta la 2.0.
-- Firmare la richiesta col codice delle dieci sessioni: è il passo che manda il sito online.
-- Dopo l'unione, applicare a mano sei aggiornamenti del database: 200, 205, 215, 230, 231 e 245, in quest'ordine.
-- Per seconda, la richiesta con la memoria dell'AD.
-
-**Aggiornamento del 5/11 alle 23:50.** Hai unito tutte e due le richieste alle 23:45. Della carta resta solo un passo: applicare a mano le sei migrazioni, in quest'ordine: 200, 205, 215, 230, 231 e 245.
-
-**Cosa non ho verificato.** Il collaudo ha guardato 80 riparazioni su 858 dichiarate. Niente è andato online, e non ho provato Stripe né la posta vera.
-
-Cosa cambia: 844 difetti piccoli del sito escono dalla lista, il ritiro in negozio mostra il codice giusto al cliente, e i controlli automatici del sito tornano verdi.
-Se va bene: applichi i sei aggiornamenti del database, io guardo il primo rilascio e segno «chiuso» le schede nel registro.
-
-Richiesta del sito: NicolaeRotaru/mycity#287. Richiesta della memoria: NicolaeRotaru/ad-mycity#932. Referto: `consegne/audit/2026-11-05-dieci-sessioni-minori/REFERTO.md`. Domande: `consegne/audit/2026-11-05-dieci-sessioni-minori/domande-per-nicola.md`.
-
----
-
 ### 🟡 #227 — Scegli se riparare prima del lancio il conto dei soldi da dare al negozio · ⏳ accodata 2026-11-05 14:42
 
 **In parole semplici.** Hai rimandato a dopo il marketplace i 123 difetti delle sei pagine «Approfondisci» del Pannello. Uno solo è bloccante, e conta già dal lancio. La scheda dei soldi al negozio legge «già pagato» i contanti che il fattorino deve ancora portare.
@@ -1225,29 +1122,6 @@ Cosa cambia: il sito arriva all'apertura con zero bloccanti e zero gravi raggiun
 Se va bene: lunedì unisci l'ondata 1, premi il pulsante delle migrazioni nuove e metti la chiave di servizio con il fermo dei lavori a orario.
 
 Piano: `consegne/audit/2026-10-31-piano-difetti-sito.md` · memoria: https://github.com/NicolaeRotaru/ad-mycity/pull/906
-
----
-
-<!-- piano-difetti-sito -->
-
-### 🔴 #224 — Unisci le fasce nuove della cassa: sette fasce e il ritiro quando il negozio è aperto · ⏳ accodata 2026-10-31 01:30 · aggiornata 2026-10-31 01:45
-
-> ✅ FATTO 2026-10-31 01:55 — hai unito anche la memoria, la #905. Resta la scelta su fino a quando le rotte accettano le fasce vecchie.
-
-> ✏️ Aggiornata il 2026-10-31 01:45. Hai unito la richiesta del sito alle 01:36. Resta da unire quella della memoria.
-
-**In parole semplici.** La cassa propone sette fasce dalle 7:30 alle 21, e ogni negozio vede solo quelle che può servire. La merce si ritira quando il negozio è aperto e la teniamo fino alla fascia scelta.
-
-**Cosa cambia per te.** Lunedì alle 12:00 un cliente ordina il pane per le 13-16:30. Il forno legge «accettalo entro le 12:45», tu ritiri prima delle 13 e consegni dopo pranzo.
-
-**Cosa devi fare tu.** Unire la richiesta del sito e quella della memoria. Poi dirmi fino a quando le rotte accettano le fasce vecchie: il mio consiglio è una settimana.
-
-**Cosa non ho verificato.** Il sito pubblicato non l'ho aperto. Il controllo completo del sito è verde, 6.560 prove su 6.560.
-
-Cosa cambia: il cliente sceglie fra sette fasce che seguono gli orari veri dei negozi, e il negozio legge l'ora giusta entro cui accettare.
-Se va bene: il sito pubblicato propone le fasce nuove, e il prossimo giro sono le email di annullo.
-
-Referto: `consegne/audit/2026-10-31-ondate-21-24-fasce-nuove.md` · richiesta del sito: https://github.com/NicolaeRotaru/mycity/pull/266
 
 ---
 
@@ -2553,5 +2427,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 156.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 162.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
