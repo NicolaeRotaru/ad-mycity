@@ -31,6 +31,23 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🟡 #305 — Decidi se rendere riservata una voce del registro del sito che si è rivelata una falla · ⏳ accodata 2026-12-04 22:05 · @ad
+
+**In parole semplici.** Il controllo finale della ricerca sul codice nuovo del sito ha trovato una voce del registro del sito scritta in chiaro da tempo. Adesso si sa che è una falla. Le falle si scrivono solo in forma riservata, senza dettagli: questa no, perché quando è nata non lo si sapeva.
+
+**Cosa cambia per te.** Con il sì, la voce prende un titolo generico e i dettagli restano solo in chat. Per esempio, si leggerà «Falla di sicurezza da chiudere: i dettagli restano fuori dal deposito pubblico».
+
+**Cosa devi fare tu.** Dire all'AD «ok 305», oppure no. Se vuoi sapere prima di quale voce si tratta, chiedilo all'AD nella chat della radiografia.
+
+**Cosa non ho verificato.** Se la falla è ancora aperta sul sito vero: la ricerca ha guardato una copia del codice.
+
+Cosa cambia: chi legge il deposito pubblico non trova più scritto come funziona quella falla.
+Se va bene: l'AD rende riservata la voce nel registro e copre il suo titolo anche nei file della radiografia.
+
+Dettagli: l'elenco è `consegne/radiografia/2026-12-04-funzione/da-riservare.txt`, una voce sola, trovata da S01. La storia della repo resta com'è: riscriverla è nella carta #274.
+
+---
+
 ### 🔴 #304 — Decidi come chiudere la falla di privacy trovata dalla radiografia · ⏳ accodata 2026-12-04 17:35 · @ad
 
 **In parole semplici.** La radiografia del 4 dicembre ha trovato una falla che riguarda i dati di una persona. I dettagli non li scrivo qui, perché questo deposito è pubblico. Te li dice l'AD in chat, quando li chiedi.
