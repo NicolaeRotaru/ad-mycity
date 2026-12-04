@@ -31,6 +31,24 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #307 — Decidi come il sito dice il prezzo ai negozi · ⏳ accodata 2026-12-04 16:05 · @pricing-scientist
+
+**In parole semplici.** Su tutto il sito, e anche nella nuova pagina d'ingresso, la frase del prezzo dice: «Nessun canone finché non incassi con MyCity». Chi la legge capisce che dopo il primo incasso arriva un canone. Ma il 2 dicembre hai deciso che stare su MyCity non costa niente: gli abbonamenti sono i servizi, a parte.
+Esempio: la titolare di una merceria arriva dal link della sua associazione e legge «entrare è gratis». Subito sotto legge «nessun canone finché non incassi», e si chiede quanto pagherà dopo.
+
+**Cosa cambia per te.** Con la frase giusta il messaggio delle associazioni e la pagina dicono la stessa cosa. Il negozio non scopre un dubbio sul prezzo proprio quando decide se entrare.
+
+**Cosa devi fare tu.** Scegliere la frase. Propongo: «Entrare su MyCity è gratis, senza canone. Paghi il 10% solo su quello che vendi tramite MyCity.» Poi decidere se cambiarla anche nei Termini del sito, che usano la stessa frase.
+
+**Cosa non ho verificato.** Se nei Termini la frase ha un peso legale diverso. Va chiesto al legale prima di cambiarla lì.
+
+Cosa cambia: la frase del prezzo dice «gratis, senza canone» su tutte le pagine dei negozi, invece di lasciar intendere un canone dopo il primo incasso.
+Se va bene: il reparto tecnico cambia la frase in un ramo del sito; i Termini li cambia solo dopo il parere del legale.
+
+Dettagli: la frase viene da `fraseCanone` in `app/seller/earnings/commissione.ts`, nel ramo con l'abbonamento spento. La usano `FRASE_PREZZO_NEGOZI` e `CANONE_NEGOZI`. Compare su home, `/sell`, FAQ, aiuto, area venditori, Termini e `/entra`. Il fatto è `pricing.mycity_gratuita` nel registro. L'ha trovata il collaudo del 4/12 sulla pagina `/entra`.
+
+---
+
 ### 🔴 #306 — Fai rileggere a un avvocato le due bozze di contratto per chi porta i negozi · ⏳ accodata 2026-12-04 15:50 · @legale-contrattualista
 
 **In parole semplici.** Sono pronte due bozze. La prima è il contratto per un fornitore che ci segnala dei negozi, per esempio la torrefazione. La seconda è la convenzione con un'associazione. Le ha scritte un agente, non un avvocato: prima di usarle serve una rilettura vera.
