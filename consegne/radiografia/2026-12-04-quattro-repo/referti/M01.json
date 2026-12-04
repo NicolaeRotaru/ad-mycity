@@ -1,7 +1,7 @@
 {
   "sessione": "M01",
   "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
-  "aggiornato": "2026-12-04 12:45",
+  "aggiornato": "2026-12-04 12:51",
   "finita": false,
   "lotti": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "id": "L03",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     },
     {
@@ -50,7 +50,8 @@
       "cervello/test/hook-ts.mjs",
       "pannello/src/app/api/cerca/route.ts",
       "cervello/prossima-card.mjs",
-      "cervello/riga-prossima-card.sh"
+      "cervello/riga-prossima-card.sh",
+      "cervello/riparazione/freno-subagenti.mjs"
     ],
     "file_letti_in_parte": [
       {
@@ -292,6 +293,42 @@
       {
         "file": "cervello/battito-esterno.mjs",
         "righe": "49-80, 120-160"
+      },
+      {
+        "file": "pannello/src/lib/moduli-operativi.ts",
+        "righe": "255-310"
+      },
+      {
+        "file": "pannello/src/lib/marketplace-db.ts",
+        "righe": "1-25, 84-260, 300-360"
+      },
+      {
+        "file": "pannello/src/lib/sentinelle.ts",
+        "righe": "1-50, 84-95"
+      },
+      {
+        "file": "pannello/src/components/ParlaCasella.tsx",
+        "righe": "285-325"
+      },
+      {
+        "file": "pannello/src/lib/comandi.ts",
+        "righe": "20-40"
+      },
+      {
+        "file": "cervello/perimetro-mutazioni.mjs",
+        "righe": "40-105"
+      },
+      {
+        "file": "cervello/banco-a-corsie.mjs",
+        "righe": "325-365"
+      },
+      {
+        "file": "cervello/cancello-lotto.mjs",
+        "righe": "750-800"
+      },
+      {
+        "file": "cervello/mappa-copertura.mjs",
+        "righe": "1-60"
       }
     ],
     "file_eseguiti": [
@@ -469,6 +506,31 @@
         "file": "cervello/battito-esterno.mjs",
         "comando": "ISSUE_APERTA=868 node cervello/battito-esterno.mjs --json",
         "esito": "rotto, 443 ore"
+      },
+      {
+        "file": "cervello/test/riparazione-sessioni.test.mjs",
+        "comando": "node --test con i 5 file della riparazione",
+        "esito": "132 verdi; 17 e 28 mutazioni registrate tutte prese"
+      },
+      {
+        "file": "cervello/test/officina-minima.test.mjs",
+        "comando": "node --test cervello/test/officina-minima.test.mjs (anche con 43 mutazioni)",
+        "esito": "55 verdi; 43 su 43 prese"
+      },
+      {
+        "file": "cervello/test/riparazione-sorveglia.test.mjs",
+        "comando": "node --test cervello/test/riparazione-sorveglia.test.mjs",
+        "esito": "4 verdi; ogni difetto rimesso dà un rosso"
+      },
+      {
+        "file": "cervello/riparazione/freno-subagenti.mjs",
+        "comando": "node <scratchpad>/freno/prova.mjs",
+        "esito": "exit 1: ruolo null, lanci e riprese tutti passati"
+      },
+      {
+        "file": "cervello/mappa-copertura.mjs",
+        "comando": "node cervello/mappa-copertura.mjs --json --tutti",
+        "esito": "libro mastro vuoto"
       }
     ],
     "non_guardato": [
@@ -503,6 +565,10 @@
       {
         "cosa": "le richieste di unione dei 57 rami del server (AR-982)",
         "perche": "GitHub è vietato a questa radiografia"
+      },
+      {
+        "cosa": "se Stripe e la chiave del cervello sono configurati in produzione (AR-128, AR-119)",
+        "perche": "Stripe e il database vero sono vietati a questa radiografia"
       }
     ]
   },
@@ -1777,6 +1843,199 @@
       "verificato_da": null,
       "nota": "Il giudice conta ancora una traccia senza chiedere chi l'ha scritta. Ma dal 24/11 il lavoro automatico è l'AD nel cloud via n8n, non il server: il fix «solo tracce del server» non vale più, resta il buco della provenienza.",
       "falla": false
+    },
+    {
+      "id": "AR-1044",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "un test temporaneo node --experimental-strip-types --test su rispostaLead (Osteria Carducci «scartato» nel registro, punteggio 650 dal sito) · pannello/src/lib/moduli-operativi.ts:270, 289-299",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: le righe portano «Osteria Carducci · da contattare» e il conteggio vale 3 invece di 2",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il filtro «scartato» vale solo per i negozi seguiti (:270); i migliori dieci e il conteggio usano tutte le righe. Oggi il registro ha 7 negozi scartati, Carducci compreso.",
+      "falla": false
+    },
+    {
+      "id": "AR-1045",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "copia di pannello/src/lib/marketplace-db.ts e sentinelle.ts con una lettura finta (solo l'ordine annullato del 24/6) → getMetriche e azioniDaSentinelle",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "problemi 1, annullati in 7 e 30 giorni 0; azione «rosso · Gestisci 1 consegne annullate»; exit 1",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "marketplace-db.ts:350 conta tutti gli annullati senza finestra di tempo, e la lettura degli ordini (:223) non prende né canceled_at né dispute_status. alert/route.ts:74-75 fa lo stesso.",
+      "falla": false
+    },
+    {
+      "id": "AR-1046",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "pannello/src/components/Intelligence.tsx:162 · app/api/intelligence/route.ts:69-84 · app/api/alert/route.ts:57-60 · registro ad.uso-e-crediti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "accoda il lavoro senza guardare il server e promette «al prossimo giro del worker»; il registro dice che il server resta spento per sempre",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Più grande di com'era scritto: dal 24/11 il server non si riaccende, quindi la promessa non si avvera mai. L'allarme dice ancora «Controlla il motore AI sul server… Poi Aggiorna analisi».",
+      "falla": false
+    },
+    {
+      "id": "AR-1047",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node --experimental-strip-types -e su pannello/src/lib/comandi.ts (preparaLavoro e messaggioLavoroInCorso) · ParlaCasella.tsx:300-309 · parla.ts:96-133",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "tipo chat, 300.000 ms, poi «Ci sto ancora lavorando: la risposta arriva a breve»; nessun controllo del server prima di accodare",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La coda la svuotava solo il server, spento per sempre dal 24/11; nel codice non c'è nessun altro programma che legga la tabella dei lavori.",
+      "falla": false
+    },
+    {
+      "id": "AR-1048",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "copia di pannello/src/lib/marketplace-db.ts con una lettura finta: un carrello del 16/6 e due toccati 1-2 minuti fa → getMetriche e sentinelle",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "carrelli 3, di oggi 2, in 7 giorni 2; sentinella «rosso · 3 carrelli abbandonati da recuperare»; exit 1",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Nessuna soglia di 4 ore e il totale è di sempre. Plancia.tsx:60 e page.tsx:606 dicono «Carrelli attivi», page.tsx:552 dice «abbandonati»; sentinelle.ts:84 scatta sul totale.",
+      "falla": false
+    },
+    {
+      "id": "AR-1163",
+      "gravita": "grave",
+      "esito": "non_piu_vero",
+      "prova": "node --test cervello/test/riparazione-sessioni.test.mjs cervello/test/la-correzione-tolta-deve-far-cadere-la-prova.test.mjs cervello/test/riparazione-collaudo-12-11-guardia.test.mjs cervello/test/riparazione-collaudo-12-11-rimessa.test.mjs cervello/test/i-nati-della-riparazione-alzano-il-totale.test.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "oggi 132 verdi su 132",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Rosso col difetto, provato: rimesse una per volta le 17 mutazioni registrate di AR-1163, tutte rosse coi 5 file. Ma il comando della scheda (solo riparazione-sessioni) ne prende 13 su 17: la verifica della scheda va allargata ai 5 file prima di chiudere."
+    },
+    {
+      "id": "AR-1171",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/riparazione-sorveglia.test.mjs, più 3 difetti rimessi a mano in cervello/riparazione/sorveglia.sh · .claude/skills/riparazione/SKILL.md:356-367",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "oggi 4 verdi su 4; ognuno dei tre difetti rimessi (deposito indovinato, fetch buttato via, attesa contata come rosso) dà un rosso",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La parte programma (sorveglia.sh) è riparata e provata. La guida è riscritta («non è un lucchetto»), ma nessun comando la confronta col codice, e il lucchetto dei collaudatori resta aperto nella card #236.",
+      "falla": false
+    },
+    {
+      "id": "AR-1172",
+      "gravita": "grave",
+      "esito": "non_piu_vero",
+      "prova": "lo stesso comando dei 5 file di AR-1163 (node --test cervello/test/riparazione-sessioni.test.mjs … i-nati-della-riparazione-alzano-il-totale.test.mjs)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "oggi 132 verdi su 132",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Rosso col difetto, provato: rimesse le 28 mutazioni registrate di AR-1172, tutte rosse coi 5 file. Il comando della scheda ne prende 22 su 28 (resta verde anche con «--sql su qualunque server»): va allargato ai 5 file prima di chiudere."
+    },
+    {
+      "id": "AR-1173",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/ar1173.mjs: mutazioniDaGirare su un lotto che cambia solo cervello/prediagnosi.mjs, poi il filtro di cervello/banco-a-corsie.mjs:333-335",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "il perimetro chiede 80 mutazioni, al banco arrivano 0 difetti, quindi il banco ne proverebbe 1.449 su 1.449; exit 1",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "cervello/cancello-lotto.mjs:757 passa ancora --difetti perimetro.difetti.join(\",\"). Cresciuto: 36 file hanno mutazioni senza numero AR (la scheda ne contava 11) e il registro è a 1.449.",
+      "falla": false
+    },
+    {
+      "id": "AR-1180",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "node --test cervello/test/officina-minima.test.mjs con le 43 mutazioni registrate di AR-1180 rimesse una per volta · grep -c freno .claude/settings.json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "55 verdi su 55; 43 mutazioni su 43 prese; nelle impostazioni 0 righe «freno»: il freno sugli agenti non è agganciato",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "I sei pezzi esistono e i loro test li coprono, ma il freno sugli agenti non è agganciato in ad-mycity e ha due buchi provati (AR-1190, AR-1191): per queste sessioni il tetto resta testo.",
+      "falla": false
+    },
+    {
+      "id": "AR-119",
+      "gravita": "grave",
+      "esito": "cambiato",
+      "prova": "(nel referto privato)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "(nel referto privato)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "(nel referto privato)",
+      "falla": true
+    },
+    {
+      "id": "AR-1190",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node <scratchpad>/freno/prova.mjs: l'hook vero del freno con un contatore nello scratchpad e una trascrizione che comincia con «/effort ultracode» e poi «ruolo-freno: riparatore-minori»",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ruolo letto null; 8 lanci di subagenti tutti passati; exit 1",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "primoPrompt (cervello/riparazione/freno-subagenti.mjs:56) prende il primo messaggio utente, cioè il comando slash. In più il freno non è agganciato nelle impostazioni di ad-mycity.",
+      "falla": false
+    },
+    {
+      "id": "AR-1191",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "lo stesso script: una sessione collaudatore (tetto 4) con 7 chiamate SendMessage all'hook",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "SendMessage non è fra gli strumenti contati; 7 riprese su 7 passate",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "freno-subagenti.mjs:45 elenca solo Agent, Task e Workflow e :134 lascia passare ogni altro strumento. Il test del freno non ha nessun caso SendMessage.",
+      "falla": false
+    },
+    {
+      "id": "AR-128",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "grep -rnE \"dispute_status|dispute|chargeback\" su cervello/*.mjs, cervello/sentinelle.md e pannello/src · la casella in pannello/src/lib/moduli.ts:167-171",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nessun codice legge dispute_status o gli eventi di contestazione; sentinelle.md ne parla in 0 righe; la casella «Reclami & dispute» mostra gli annullati di sempre",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Né sensore né sentinella. L'unico numero della casella conta gli ordini annullati, non le contestazioni (vedi AR-1045). Da qui non vedo se Stripe sia collegato in produzione.",
+      "falla": false
+    },
+    {
+      "id": "AR-132",
+      "gravita": "grave",
+      "esito": "ancora_vero",
+      "prova": "node cervello/mappa-copertura.mjs --json --tutti · grep -ciE \"payout|dispute|recensioni|carrelli|rider|uptime|breach\" cervello/mappa-copertura.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "risponde «il libro mastro non ha ancora visto nessuno strumento»; 0 domini di business nel file",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il file col nome promesso esiste ma fa un'altra cosa: è la mappa strumento→guardia dei freni, non dominio×sensore×sentinella×KPI×responsabile. In auto-radiografia.js:88 la dimensione resta solo testo per il modello.",
+      "falla": false
     }
   ],
   "numeri": [
@@ -1808,7 +2067,7 @@
   ],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 13,
+    "agenti": 14,
     "permesso_regista": "Regista B, 4/12 12:44: fino a 15 subagenti (i rilanci dei lotti fermi sul permesso, un verificatore per L03, uno o due per le chiusure di L02/L06/L07 raggruppate per argomento) e fino a 55 $ (presi dal risparmio di Q01); a 55 $ ci si ferma e le chiusure non verificate vanno al controllore finale con verificato false. Speso alle 12:40: 32,48 $.",
     "usd": null,
     "usd_perche": null,
