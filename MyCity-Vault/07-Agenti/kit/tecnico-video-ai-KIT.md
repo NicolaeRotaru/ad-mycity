@@ -28,6 +28,12 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[SQUADRA-VIDEO]] · 
 | FLUX.1 schnell | foto | chiede login su Hugging Face | **non si usa**: niente chiavi sulla scheda |
 | HunyuanVideo | clip | esclude l'Unione Europea | **non si usa** |
 | LTX-2, turbo FastWan | clip veloci | non chiara o non dichiarata | da verificare prima dell'uso commerciale |
+| Wan 2.2 I2V-A14B + acceleratore Lightning | clip da immagine, più stabili del 5B | Apache 2.0 | candidato numero uno contro le assurdità |
+| Wan 2.2 S2V-14B | una persona che parla, da immagine e audio | Apache 2.0 | candidato, solo con consenso scritto della persona |
+| Ovi, MOVA | audio e video insieme | Apache 2.0 secondo fonti secondarie | da verificare sulla scheda del modello |
+| MMAudio, ControlFoley | suoni dalla clip | CC-BY-NC, non commerciale | **non si usa** |
+| HunyuanVideo-Foley | suoni dalla clip | esclude l'Unione Europea | **non si usa** |
+| XTTS, F5-TTS | voci | — | **vietati da Nicola** |
 
 ## B. I costi misurati (non stimati)
 - Foto Qwen-Image con Lightning: circa **1,4 centesimi** e 44-60 s a foto.
@@ -66,6 +72,22 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[SQUADRA-VIDEO]] · 
 Firma con tetto in dollari in `AZIONI-IN-ATTESA.md` · scaletta del regista con le inquadrature da generare · modello con
 licenza buona per l'Europa · scheda con traffico economico · modelli scaricati una volta per giro · spegnimento programmato.
 
+Le regole del brief di vast.ai, pagate il 3-4/12:
+- Massimo 1 $ l'ora e affidabilità della scheda almeno 0,98.
+- A fine lotto la macchina si distrugge, e si controlla con la lista delle istanze che non ne resti nessuna.
+- Il credito è uno solo per tutte le schede: con più schede, il credito minimo scatta per tutte insieme.
+- Se il contenitore si riavvia con una scheda accesa, il programma muore e la scheda resta accesa e pagata.
+  Per questo, a ogni ripartenza, la prima cosa è guardare le istanze attive e distruggerle.
+- La scheda non è raggiungibile dal contenitore: si passa dal ponte n8n. Mai chiavi sulla scheda.
+- La scheda ha internet libero, il contenitore no: i suoni veri CC0 si scaricano dalla scheda, segnando la licenza di ogni file.
+
+## G. Il giudice automatico (Gemini)
+- Funziona solo l'ingresso compatibile con OpenAI di generativelanguage.googleapis.com: il proxy mette la chiave.
+- Il video va ridotto prima a 720×1280 e mandato come dato base64; l'audio come mp3.
+- gemini-3.6-flash è il più affidabile ma va spesso in quota; i modelli lite danno verdetti opposti sullo stesso confronto.
+- Nei confronti fra due versioni si scambia l'ordine e si tiene solo il verdetto che regge tutte e due le volte.
+- Voce di Gemini, Veo e Lyria chiedono l'ingresso nativo e una chiave che non c'è ancora; nel piano gratuito il limite è zero.
+
 ---
 # 🛠️ STRATO 4 — TOOLKIT (gli strumenti passo-passo)
 
@@ -80,6 +102,8 @@ I numeri vengono dalla sezione B: si aggiornano a ogni consuntivo. Il preventivo
 ## TOOL 2 — Il giro della scheda
 1. Firma presente? Se no, ci si ferma e si accoda la card.
 2. Si accende la scheda col programma (`vast-genera.mjs` con `vast/lavoro.py`, o il ponte n8n «AD · Ponte vast.ai»).
+   Senza `--via` fa solo il preventivo. Opzioni utili: `--solo foto,voci,clip`, `--clip-filtro <regex>`, `--parte k/n` per più schede,
+   `--voce-motore qwen3 --rifai-voci`, `--min-vram` per schede piccole per le sole voci, `--tetto`, `--credito-minimo`.
 3. **Una clip di prova**, guardata e giudicata, prima del lotto.
 4. Il lotto intero nello stesso giro, modelli già scaricati.
 5. **Spegnimento** e verifica che la scheda risulti distrutta, non solo ferma.
