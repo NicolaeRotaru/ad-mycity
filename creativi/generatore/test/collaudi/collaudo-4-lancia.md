@@ -9,28 +9,29 @@ verdetto: prova da 0,20 $ sì, nella forma scritta qui; lancio vero no, finché 
 
 # Referto: il lancio della scheda, quarto giro
 
-> **In breve.** Quasi tutto quello che avevo trovato è riparato, e l'ho riprovato con prove mie.
-> Ma la riparazione del guardiano ha un buco nuovo: il comando che distrugge la scheda chiede «sei sicuro?», nessuno risponde, e non distrugge niente.
+> **In breve.** È il quarto controllo del programma che noleggia la scheda grafica per il video e poi la distrugge.
+> Quasi tutto quello che avevo trovato è riparato, e l'ho riprovato con prove mie.
+> Ma la riparazione del guardiano ha aperto un buco nuovo: alla scadenza, la scheda resta accesa.
 > La prova da 0,20 $ si può fare subito. Il lancio vero no, finché quella riga non è sistemata.
 
 ## In parole semplici
 
-Parlo del programma che noleggia una scheda grafica su vast.ai per fare le clip del video. Alla fine la distrugge, così smette di costare.
+Parlo del programma che noleggia una scheda grafica su vast.ai, un sito che affitta computer a ore. La scheda fa i pezzi del video, le clip. Alla fine il programma la distrugge, così smette di costare.
 Nel terzo collaudo avevo trovato undici difetti. Due erano bloccanti: se il programma moriva nel modo sbagliato, la scheda restava accesa senza limite.
 Il costruttore li ha riparati. Io li ho riprovati uno per uno e ho rimontato la catena intera su questo computer.
 
 Le buone notizie, tutte provate:
 
-- se si chiude il terminale, o l'uscita del programma, adesso la scheda viene distrutta;
-- se il programma viene ucciso di colpo, la scheda si distrugge da sola dopo 20 minuti di silenzio;
-- il lancio dopo trova la scheda del lancio morto e la toglie per prima;
-- il prezzo all'ora adesso comprende il disco: 0,660 $ invece di 0,641 sulla scheda che sceglierebbe oggi;
-- se vast.ai rifiuta la distruzione, il programma riprova per 12 minuti e, se non ci riesce, lo dice con un codice d'uscita apposta.
+- Se si chiude la finestra del terminale, adesso la scheda viene distrutta. Lo stesso se si chiude l'uscita del programma.
+- Se il programma viene ucciso di colpo, la scheda si distrugge da sola dopo 20 minuti di silenzio.
+- Il lancio dopo trova la scheda del lancio morto e la toglie per prima.
+- Il prezzo all'ora adesso comprende il disco: 0,660 $ invece di 0,641, sulla scheda che sceglierebbe oggi.
+- Se vast.ai rifiuta la distruzione, il programma riprova per 12 minuti. Se non ci riesce, lo dice con un codice d'uscita apposta.
 
 La cattiva notizia è una sola, ma pesa.
 Sulla scheda c'è un secondo difensore, il «guardiano». Quando i minuti pagati finiscono, distrugge la scheda col programma ufficiale di vast.ai.
 Quel programma, almeno da settembre, prima di distruggere chiede «Sei sicuro? [y/N]».
-Sulla scheda nessuno risponde. Il programma scrive «Aborted.» ed esce come se fosse andato tutto bene.
+Sulla scheda nessuno risponde. Il programma scrive «Aborted.», cioè «annullato», ed esce col codice che vuol dire «riuscito».
 Il guardiano ci crede e si spegne, mentre la scheda resta accesa.
 
 L'ho provato col programma vero di vast.ai, la versione 1.13.0 che la scheda installerebbe oggi, contro un vast.ai finto.
@@ -38,11 +39,11 @@ Senza la risposta sono arrivate zero richieste di distruzione. Con l'opzione che
 Le prove del costruttore non lo vedono, perché usano un programma finto che non fa domande.
 Anzi: se si aggiunge l'opzione giusta, due sue prove diventano rosse. Oggi le prove difendono il comando sbagliato.
 
-Cosa vuol dire in soldi, con la scheda di oggi da 0,66 $ all'ora:
+Un esempio con i numeri di oggi: la scheda scelta costa 0,66 $ all'ora.
 
-- se tutto va liscio, il preventivo dice 1,59 $; in ogni caso il programma si ferma a 2,80 $ e distrugge, circa 2,85 $ al massimo;
-- se il programma muore a lavoro avviato, oggi salva solo il ponte, dopo 20 minuti di silenzio: al peggio 3,03 $;
-- se il programma muore e la chiave della scheda non riesce a distruggere, la scheda costa finché il credito non finisce: fino a 22,65 $ in circa 34 ore.
+- Se tutto va liscio, il preventivo dice 1,59 $. In ogni caso il programma si ferma a 2,80 $ e distrugge: circa 2,85 $ al massimo.
+- Se il programma muore a lavoro avviato, oggi salva solo il ponte, dopo 20 minuti di silenzio: al peggio 3,03 $.
+- Se il programma muore e la chiave della scheda non riesce a distruggere, la scheda costa finché il credito non finisce. Sono fino a 22,65 $ in circa 34 ore.
 
 Nell'ultimo caso cadono insieme tutti e due i difensori della scheda, perché usano la stessa chiave.
 È il motivo della prova da 0,20 $: dice se quella chiave distrugge davvero. Da qui non si può sapere.
