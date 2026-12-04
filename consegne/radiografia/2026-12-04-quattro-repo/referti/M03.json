@@ -2110,7 +2110,7 @@
       "trovato_da": "L05",
       "repo": "ad-mycity",
       "dimensione": "fatti-a-mano",
-      "titolo": "La pagina del piano editoriale mostra ancora gli abbonamenti a 300, 600 e 900 euro, mentre dal 2 dicembre sono 100, 200 e 300, e tutti i controlli restano verdi",
+      "titolo": "La pagina del piano editoriale mostra ancora gli abbonamenti col listino superato, tre volte più cari, mentre dal 2 dicembre sono 100, 200 e 300, e tutti i controlli restano verdi",
       "severita": "grave",
       "file": "cervello/modelli/piano-editoriale-fasce.json:20,74,138 · cervello/piano-editoriale.mjs:182,211 · cervello/modelli/piano-editoriale-pagina.html:297,327 · consegne/clienti/tropico-latino/piano-editoriale-2026-12.html",
       "descrizione": "Il modello delle fasce porta `euro_mese` 300, 600 e 900, scritti a mano il 27/11. Il registro (pricing.abbonamento e sdg.abbonamenti, aggiornati il 2026-12-03 01:08) dice Base 100, Business 200 e Premium 300 dal 02/12, con il primo mese a 50, 100 e 150. Il programma legge il modello (182) e lo passa intero alla pagina (211). La pagina stampa `${m.euro_mese} € al mese` (297) e lo ripete nelle linguette (327). Nessun controllo confronta questi prezzi col registro. coerenza-fatti dice «Coerente» perché le sue cacce sono frasi, e `\"euro_mese\": 300` non lo è. Anche la pagina del Tropico già committata (ultimo commit 2/12 21:11) porta gli stessi prezzi. Trovato dal primo aiutante; rilanciato e confermato qui.",

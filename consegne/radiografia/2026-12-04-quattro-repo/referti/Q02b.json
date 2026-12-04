@@ -2090,7 +2090,7 @@
       "file": "lib/agenzia/rapporto.ts:17 · lib/ai/batch.ts:76-80 · lib/agenzia/sito-dell-ordine-ad.ts:31-32 · lib/agenzia/rapporto.ts:85-90,142-143,367-371,694-706,755,888-889 · lib/agenzia/sito-dell-ordine-ad.ts:233-238 · lib/agenzia/rapporto.ts:445",
       "righe_oggi": 40,
       "righe_dopo_stima": 15,
-      "come": "rapporto.ts:17 dice prezzi a 300/500/999 € (oggi sono 100/200/300). batch.ts:77 dice che il client ritenta una volta (oggi 0). PAGINE_PER_FASCIA 1/3/5 è in contrasto con standard.ts:13-15 (1/5/7): va segnato come contratto vecchio. Vanno tolte le docstring doppie o staccate dalla loro funzione e il ternario con due rami uguali alla riga 445.",
+      "come": "rapporto.ts:17 cita i prezzi di un listino superato, fra due volte e mezzo e più di tre volte quelli di oggi (oggi sono 100/200/300). batch.ts:77 dice che il client ritenta una volta (oggi 0). PAGINE_PER_FASCIA 1/3/5 è in contrasto con standard.ts:13-15 (1/5/7): va segnato come contratto vecchio. Vanno tolte le docstring doppie o staccate dalla loro funzione e il ternario con due rami uguali alla riga 445.",
       "guadagno": [
         "leggibilità"
       ],
