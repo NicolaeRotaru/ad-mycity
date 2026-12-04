@@ -3438,6 +3438,13 @@
         "prova": "grep -n \"Serve un account per inviare la richiesta\" marketplace/app/sell/page.tsx",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": null
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && grep -n \"Serve un account per inviare la richiesta\\|Accedi o registrati\" app/sell/page.tsx",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Il prezzo in una frase ora sta nella fascia della home (HomeSectionRenderer.tsx:391) e nei metadati di app/sell/layout.tsx, non sulla pagina /sell"
       }
     },
     {
@@ -3777,7 +3784,14 @@
       "giro": 1,
       "verificato": false,
       "fonte_radiografia": "percorso-intero-2026-12-02",
-      "fuori_dal_referto": true
+      "fuori_dal_referto": true,
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && node -e 'const src=require(\"fs\").readFileSync(\"app/api/seller/apply/route.ts\",\"utf8\");const m=src.match(/function partitaIvaValida\\(piva: string\\): boolean \\{[\\s\\S]*?\\n\\}/);const fn=new Function(\"return \"+m[0].replace(\": string\",\"\").replace(\": boolean\",\"\"))();console.log(\"apply accetta 00000000000 =\", fn(\"00000000000\"));'; grep -n 'if (/^0+\\$/.test(piva)) return false' lib/admin/regole-approvazione.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": null
+      }
     },
     {
       "dimensione": "api-backend",
@@ -3929,6 +3943,13 @@
         "esito": "ancora_vero",
         "prova": "grep -n 'refetchOnWindowFocus: false' marketplace/components/providers/QueryProvider.tsx; grep -n 'if (body.useCredit && grossTotalCents > 0)' marketplace/app/api/orders/cod/route.ts",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
+        "nota": null
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && grep -n 'refetchOnWindowFocus: false' components/providers/QueryProvider.tsx; grep -n 'if (body.useCredit && grossTotalCents > 0)' app/api/orders/cod/route.ts; grep -c 'creditoMostrato' app/checkout/page.tsx app/api/orders/cod/route.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
         "nota": null
       }
     },
@@ -11631,6 +11652,14 @@
         "prova": "psql -X -q -d mycity_s01_a -f <scratchpad>/prove-A/v1-rimessa.sql (dopo marketplace/tests/sql/harness/apply.sh mycity_s01_a: 293 migrazioni, 0 fallite)",
         "codice": "81ae0ca93700328c5b55df471ea677f696b240ab",
         "nota": "La guardia ora conta dagli ordini (cancellazione.ts:983-1012, funzione della 999n) e la 999v scrive remitted_at solo se non resta niente. Restano due cose: il registro dice ancora «versata» dopo un incasso successivo (quadratura.ts:96-107 non riapre la giornata) e, se la 999n manca in produzione, il codice torna in silenzio al registro (cancellazione.ts:1009-1036). 999n e 999v sono marcate «NON APPLICATA»: lo stato vero da qui non si vede."
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "cambiato",
+        "prova": "(nel referto privato)",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "(nel referto privato)",
+        "falla": true
       }
     },
     {
@@ -20955,6 +20984,13 @@
         "prova": "grep -n \"Un rimborso pieno di PRIMA del turno resta com'era\\|rider_payout_status !== 'TRANSFERRED' || !order.rider_transfer_id\" marketplace/lib/stripe/payout.ts",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "La gara durante il versamento è chiusa (28/11), ma prima/dopo restano due esiti diversi."
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && sed -n 304,313p app/api/cron/release-payouts/route.ts | grep -c payment_status; grep -n \"rimborsatoGiaAlTurno =\\|Un rimborso pieno di PRIMA del turno resta com'era\\|rider_payout_status !== 'TRANSFERRED' || !order.rider_transfer_id\" lib/stripe/payout.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "La gara durante il versamento è chiusa; restano due esiti secondo l'ora. La regola la sceglie Nicola"
       }
     },
     {
@@ -36862,6 +36898,13 @@
         "prova": "sed -n '383,408p' app/api/health/route.ts; grep -n ERRORI_DEL_SITO app/api/cron/operational-alerts/route.ts; sed -n '300,301p' lib/logger.ts",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Se SENTRY_DSN, Upstash, la chiave di servizio e SUPPORT_EMAIL ci siano in produzione si vede solo su Vercel, che non si guarda."
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "non_verificabile",
+        "prova": "cd marketplace && sed -n 300,301p lib/logger.ts; sed -n 1154,1155p app/api/cron/operational-alerts/route.ts; grep -n \"key: 'ERRORI_DEL_SITO'\" app/api/cron/operational-alerts/route.ts; sed -n 383,384p app/api/health/route.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Se in produzione ci siano DSN, Upstash, chiave di servizio e SUPPORT_EMAIL si vede solo su Vercel, chiuso a chiave"
       }
     },
     {
@@ -37394,6 +37437,13 @@
         "prova": "cd marketplace && grep -rn \"answer-qa\\|reviews-summary\" app components lib | grep -v ^app/api/ai/",
         "codice": "ed12ed8ec8190e1132b690f6e034c30f0a5d55ba",
         "nota": null
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && grep -rnE 'answer-qa|reviews-summary|answerQa|reviewsSummary' --include=*.ts --include=*.tsx app components lib hooks middleware.ts | grep -v '^app/api/ai/'",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Novità: tutte e due rispondono 503 finché AI_NEGOZI_ACCESA=false (lib/funzioni-al-lancio.ts:75)"
       }
     },
     {
@@ -38540,6 +38590,13 @@
         "esito": "ancora_vero",
         "prova": "grep -rn \"'refund'\" marketplace/app marketplace/lib marketplace/components; grep -rln 'analytics/server' marketplace/app marketplace/lib",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
+        "nota": null
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && grep -rn \"'refund'\\|order_refunded\\|contaAnnullamento\\|contaRimborso\" app lib components; echo rc=$?; grep -n \"name: 'purchase'\\|event: 'order_placed'\" lib/analytics/server.ts; grep -il \"posthog\\|lib/analytics\\|contaAcquisto\" lib/ordini/annulla.ts \"app/api/seller/orders/[id]/reject/route.ts\" app/api/cron/expire-stale-orders/route.ts \"app/api/orders/[id]/cancel/route.ts\" lib/stripe/webhook/rimborsi.ts; echo rc=$?; grep -rn \"trackOrderCanceled(\" app",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
         "nota": null
       }
     },
@@ -45200,7 +45257,7 @@
       "impatto": "Nel checkout un cliente vede il CAP sbagliato segnalato in bordeaux e il coupon rifiutato in rosa: due segnali diversi per lo stesso significato nel passo dove si perde di più. Sul negoziante: il modulo di candidatura e la scheda prodotto segnalano gli errori in un colore che nel resto del sito non esiste.",
       "fix": "Aggiungere in tailwind.config.ts l'alias semantico danger → secondary (o documentare secondary come colore d'errore nella CHECKLIST-BRAND), creare components/ui/FieldError.tsx e usarlo nelle 8 posizioni elencate al posto di rose/red.",
       "fonte": "design",
-      "stato": "chiuso",
+      "stato": "aperto",
       "prova": "cd /home/user/mycity && grep -nE 'text-(rose|red)-[0-9]+' components/checkout/CouponInput.tsx components/VendorForm.tsx components/SellerApplicationForm.tsx | grep -q . && echo 'DIFETTO: errori di campo in rose/red fuori dalla primitiva Field (secondary)'",
       "prova_tipo": "grep",
       "prova_eseguita": true,
@@ -45212,7 +45269,10 @@
       "nota_riparazione": "TROVATO: sette messaggi d'errore di campo veri, tutti passati a text-secondary-600 (il bordeaux con cui components/ui/Field.tsx scrive l'errore in tutto il sito) e a tutti ho aggiunto role=\"alert\", che meta' non aveva: CouponInput (codice sconto rifiutato, dentro la cassa), VendorForm x2 (indirizzo e personalizzazione), SellerApplicationForm x2 (errore di campo e errore posizione) + l'asterisco «obbligatorio», StoreLocationPicker (ricerca indirizzo), ProductImagesField (foto prodotto — non era in elenco, stesso ruolo, stesso territorio: lasciarlo avrebbe riaperto la scheda al prossimo giro). COMANDA IL CODICE, non la scheda: quattro delle otto posizioni citate NON sono errori di campo e le ho lasciate stare apposta — ProductForm:983,1002 e' il pulsante «Elimina», app/profile/settings:573-633 e' il pannello «Zona pericolosa», app/seller/products/[id]/edit:117-120 e' il riquadro «prodotto non trovato» di pagina. Sono il ruolo «pericolo», che la scheda stessa dichiara essere un altro difetto: cambiarli qui avrebbe mescolato due lavori. Ho invece portato a secondary i tre residui rose/red dei tre file della prova (i link «Rimuovi»), perche' altrimenti la prova della scheda restava rossa per un motivo che con l'errore di campo non c'entra. NON FATTO, e va detto: l'alias semantico danger → secondary in tailwind.config.ts non l'ho aggiunto, perche' quel file sta fuori dal mio territorio e lo leggono tutte le squadre; nemmeno components/ui/FieldError.tsx, che sarebbe un file nuovo condiviso. Ho usato il token che esiste gia' (secondary), quindi il difetto e' chiuso nel merito ma la rete che impedisce al prossimo modulo di scegliere il rosso a occhio non c'e' ancora: e' debito dichiarato, e la casa giusta e' tailwind.config.ts o la CHECKLIST-BRAND. — Prova: La prova della scheda, rilanciata: cd /home/user/mycity && grep -nE 'text-(rose|red)-[0-9]+' components/checkout/CouponInput.tsx components/VendorForm.tsx components/SellerApplicationForm.tsx | grep -q . && echo DIFETTO || echo VERDE → stampa VERDE (prima stampava DIFETTO). E in tutto il territorio non resta un solo errore di campo in rose o red: grep -rnE 'text-(rose|red)-[0-9]+' components/checkout/CouponInput.tsx components/VendorForm.tsx components/SellerApplicationForm.tsx components/StoreLocationPicker.tsx components/seller/ProductImagesField.tsx components/ui/Field.tsx → nessuna riga.",
       "chiuso_il": "2026-09-06 21:43",
       "chiuso_da": "lotto minori del sito 6/9/2026 — squadra 8 — richiesta di unione NicolaeRotaru/mycity#250 — unita su main il 2026-09-07 08:42 (ora di Piacenza)",
-      "fuori_dal_referto": true
+      "fuori_dal_referto": true,
+      "riaperto_il": "2026-12-04 21:26",
+      "riaperto_da": "radiografia 2026-12-04 · S10",
+      "nota_4_12": "riaperta: stessa prova vitest temporanea, caso D: classe della riga e di tutti i role=alert a video → rosso: ProductForm.tsx:1659 ha classe «text-sm font-semibold text-rose-700», unico role=alert a video; gli errori di Field.tsx:78 e :256 usano text-secondary-600 (bordeaux) e tailwind.config.ts:122 vieta il rose di serie al posto del secondario"
     },
     {
       "dimensione": "coerenza-brand",
@@ -76492,6 +76552,13 @@
         "prova": "grep -n 'contaFattoriniOnline' marketplace/app/api/orders/cod/route.ts marketplace/app/api/stripe/checkout/route.ts; grep -n 'rider\\|fattorin' marketplace/lib/quando-arriva.ts marketplace/lib/ordini/giri-della-fascia.ts",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": null
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && grep -n 'contaFattoriniOnline(admin)\\|if (consegnaVeloce)\\|if (eConsegnaVeloce(' app/api/orders/cod/route.ts app/api/stripe/checkout/route.ts; grep -n -i 'fattorin\\|rider' lib/quando-arriva.ts | wc -l",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "La migrazione 840 frena solo la veloce"
       }
     },
     {
@@ -89407,6 +89474,13 @@
         "prova": "lib/admin/regole-approvazione.ts:174-181 · app/api/admin/users/[id]/kyc/route.ts:34-57",
         "codice": "ed12ed8ec8190e1132b690f6e034c30f0a5d55ba",
         "nota": null
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "cambiato",
+        "prova": "cd marketplace && grep -n \"presente(p.approved_by)) return null\\|il negozio non ha la partita IVA\\|Da sospeso il negozio non li può scrivere\" lib/admin/regole-approvazione.ts; grep -n \"update({ business_vat_number: piva }\" \"app/api/admin/users/[id]/partita-iva/route.ts\"; grep -n suspended app/api/seller/titolare/route.ts | head -1; grep -rlE \"legal_first_name.*:|legal_birth_date.*:\" app/api/admin | wc -l",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Cambiato: la partita IVA mancante non blocca più (la scrive lo staff); il blocco senza uscita ora viene dai dati del titolare (nome, cognome, codice fiscale, data di nascita): il messaggio dice «falli inserire» ma nessuno li può inserire"
       }
     },
     {
@@ -90428,6 +90502,13 @@
         "prova": "LC_ALL=C.UTF-8 grep -nP '[\\x{1F300}-\\x{1FAFF}\\x{2600}-\\x{27BF}]' marketplace/lib/stripe/webhook/fascia-al-pagamento.ts marketplace/lib/stripe/webhook/ordini.ts",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Le rotte citate (annullo, rifiuto, contanti, resi) sono pulite; restano i due file del webhook Stripe, ancora nell'elenco delle eccezioni della guardia onda3-cucitura-r06-010."
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && LC_ALL=C.UTF-8 grep -nP '[\\x{1F300}-\\x{1FAFF}\\x{2600}-\\x{27BF}]' lib/stripe/webhook/fascia-al-pagamento.ts lib/stripe/webhook/ordini.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Ristretto a 2 file del webhook Stripe: le rotte citate nel registro (cancel, reject, cod) sono pulite"
       }
     },
     {
@@ -91588,6 +91669,13 @@
         "prova": "grep -n -E \"\\b(address|city|zip)\\b\" marketplace/app/profile/page.tsx",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Il danno su /sell è chiuso; resta la scelta di Nicola: rimetterli o cancellarli dal database."
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && grep -n -E \"\\b(address|city|zip)\\b\" app/profile/page.tsx; echo rc=$?; grep -n \"from('profiles').select('\\*')\" app/api/account/export/route.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Il danno su /sell è chiuso; resta da decidere se rimettere i campi nel profilo o toglierli"
       }
     },
     {
@@ -92407,7 +92495,7 @@
       "impatto": "",
       "fix": "",
       "fonte": "nato dalla riparazione 2026-11-12-sito-tutto · R02",
-      "stato": "riparato",
+      "stato": "aperto",
       "riparazione_26_11": {
         "esito": "riparato",
         "sessione": "R02",
@@ -92423,7 +92511,10 @@
       "chiuso_il": "2026-11-28 14:27",
       "chiuso_da": "PR #370 · fe6a65f4a",
       "nota_riparazione": "R01-010 · onda 2 pacchetto A-privacy-legale · a5f24b68b — prova: npx vitest run Prova SQL sullo schema ricostruito da tutte le migrazioni: il negozio non rimette in vendita il prodotto tolto (23514 col motivo) né svuota il segno (42501), nemmeno service_role col segno; lo staff lo sblocca; poi Disattiva/Attiva funziona; un prodotto mai tolto va in vendita come prima. tests/unit/riparazione-onda2-r01-010-prodotto-tolto-lo-rimette-lo-staff.test.ts: «Accolta» scrive tolto_dallo_staff_at, la rotta admin lo svuota con status available, ripiego senza colonna, il 23514 arriva al venditore come regola — mutazione: rossa con la cura tolta, verde con la cura (verificato dal riparatore)",
-      "fuori_dal_referto": true
+      "fuori_dal_referto": true,
+      "riaperto_il": "2026-12-04 21:26",
+      "riaperto_da": "radiografia 2026-12-04 · S07",
+      "nota_4_12": "riaperta: psql -X -q -d mycity_s07_v01 -f <scratchpad>/s07/L01b/p1-copia-del-tolto.sql (negozio come ruolo authenticated col suo uid sotto RLS; pubblico letto come anon). Righe: migrations/999k_il_prodotto_tolto_dopo_una_segnalazione_lo_rimette_lo_staff.sql · app/seller/products/page.tsx:526 · app/seller/products/page.tsx:638 · app/seller/products/new/page.tsx:131-150 · app/seller/products/new/page.tsx:297 · components/seller/ProductForm.tsx:973 → exit 3, rilanciata da un verificatore security nuovo: «Attiva» sull'originale è rifiutato (23514), ma «Duplica» compare sempre e la copia nuova entra «available» e anon ne vede 1 riga; la policy di INSERT e i grilletti BEFORE INSERT non guardano il segno. La riparazione 999k copre solo l'UPDATE della riga originale (lo scrive: «NON COPRE: le copie nuove»). Peso minore come la voce originale: non è un allargamento di permessi, il negozio potrebbe anche rifare il prodotto a mano; per chiuderlo serve un controllo sul contenuto (es. stesse immagini di un prodotto col segno), non solo sul pulsante. Non chiuso nemmeno sull'ultimo main."
     },
     {
       "dimensione": "api-backend",
@@ -93699,6 +93790,13 @@
         "prova": "grep -n 'const puoTogliere' marketplace/app/admin/segnalazioni/page.tsx; grep -rn \"from('reviews').delete\" marketplace/app marketplace/lib",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Cambiato solo lato server (R01-007): manca ancora il modo di togliere la recensione."
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "non_verificabile",
+        "prova": "cd marketplace && grep -n \"const puoTogliere\" app/admin/segnalazioni/page.tsx; grep -n \"MIGRAZIONE_MANCANTE\" app/api/admin/segnalazioni/accogli/route.ts; grep -n \"if (s.tipo === 'recensione')\" app/api/segnalazioni/route.ts; ls migrations/999zo_le_recensioni_si_nascondono.sql",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Chiusa nel codice; si chiude davvero solo se la migrazione 999zo è applicata sul database vero, che da qui non si legge"
       }
     },
     {
@@ -100940,6 +101038,13 @@
         "prova": "grep -n 'acceso solo sul server' marketplace/app/api/cron/operational-alerts/route.ts",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Il fatto del titolo è vero e probabilmente voluto; chiuderlo come «non difetto» spetta a una persona."
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && grep -n 'acceso solo sul server\\|const dsnDelBrowser' app/api/cron/operational-alerts/route.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Comportamento voluto (non_codice in tre riparazioni): chiuderla come «non è un difetto» spetta a Nicola"
       }
     },
     {
@@ -103774,6 +103879,13 @@
         "prova": "sed -n 54,58p tests/unit/riparazione-r11-tipi-che-possono-restare-vuoti.test.ts; sed -n 53,56p tests/unit/riparazione-r11-viste-nei-tipi.test.ts; grep -n 'db:types' .github/workflows/ci.yml",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Il vincolo è ancora nel codice; se le schede di riparazione assegnano il file dei tipi a chi fa la migrazione è una questione di processo, non si vede dal codice."
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "S=/tmp/claude-0/s/600234040295/scratchpad/l02-tipi; M=marketplace; rm -rf $S; mkdir -p $S/scripts $S/lib; cp $M/scripts/gen-db-types.mjs $S/scripts/; cp -r $M/migrations $S/migrations; node $S/scripts/gen-db-types.mjs; cmp $S/lib/database.types.ts $M/lib/database.types.ts && echo BASE identico; printf 'alter table public.orders add column prova_colonna_qa text;\\n' > $S/migrations/zzzz_prova_qa.sql; node $S/scripts/gen-db-types.mjs; cmp $S/lib/database.types.ts $M/lib/database.types.ts || echo DOPO diverso",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Il vincolo è voluto nel codice; quello che resta è una regola per chi scrive le schede di riparazione"
       }
     },
     {
@@ -107658,6 +107770,13 @@
         "prova": "grep -n 'const conosciute' marketplace/components/checkout/ShippingAddressForm.tsx; grep -n 'coordinateDaIndirizziSalvati(admin' marketplace/app/api/stripe/checkout/route.ts",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Corretto in parte: i contanti ricontrollano e correggono la rubrica se dice fuori zona (lib/ordini/coordinate-della-consegna.ts) e risalvare rifà la ricerca; nessuna correzione in blocco."
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && grep -n \"lat: a.lat\" app/checkout/page.tsx; grep -n \"if (conosciute) return\" components/checkout/ShippingAddressForm.tsx; grep -n \"coordinateDaIndirizziSalvati(admin\" app/api/stripe/checkout/route.ts; grep -c \"coordinateDellaConsegna\" app/api/stripe/checkout/route.ts; grep -n \"coordinateDellaConsegna(\" app/api/orders/cod/route.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Chiusa una parte: risalvare l'indirizzo in rubrica rifà la ricerca (app/profile/addresses/page.tsx:72-105) e i contanti correggono la rubrica; restano la cassa che le usa per prime e la carta"
       }
     },
     {
@@ -107804,6 +107923,13 @@
         "prova": "grep -c n8n lib/account/cancellazione.ts lib/account/turno-della-cancellazione.ts; grep -rn 'agenti/n8n' app/api/account lib/account",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": null
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && grep -c \"agenti/n8n\\|venditori-scheda\\|azione: 'archivia'\" lib/account/cancellazione.ts lib/account/turno-della-cancellazione.ts app/api/account/export/route.ts; grep -n \"azione:\" lib/agenti/n8n.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Dipende anche dall'azione «archivia» nel flusso 14c di n8n, fuori dal deposito"
       }
     },
     {
@@ -107901,6 +108027,13 @@
         "prova": "grep -c 'pagamentoOnlineAttivo\\|PAGAMENTO_ONLINE' marketplace/app/api/agente/aggiungi/route.ts; grep -n 'Hai già un abbonamento attivo' marketplace/lib/agenzia/cassa-servizi.ts",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Oggi l'interruttore è spento (PAGAMENTO_ONLINE_SERVIZI=false), quindi il difetto scatta solo alla riaccensione."
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && grep -c 'pagamentoOnlineAttivo\\|PAGAMENTO_ONLINE' app/api/agente/aggiungi/route.ts; grep -n \"stato: 'active'\" lib/agenzia/abbonamento-contanti.ts; grep -n 'Hai già un abbonamento attivo' lib/agenzia/cassa-servizi.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Oggi non succede: PAGAMENTO_ONLINE_SERVIZI=false (lib/agenzia/pagamento-servizi.ts)"
       }
     },
     {
@@ -107929,6 +108062,13 @@
         "prova": "grep -n incassato marketplace/app/api/admin/abbonamenti-in-contanti/route.ts; grep -n 'contanti da ritirare al primo servizio' marketplace/app/admin/preventivi/page.tsx",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Dal 28/11 la pagina mostra canone, giorno dello sblocco e numero del mese, ma non c'è né «incassato» né un promemoria."
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && grep -n 'contanti da ritirare al primo servizio' app/admin/preventivi/page.tsx; grep -rn -i 'incassat' app/admin/preventivi lib/agenzia app/api/admin/abbonamenti-in-contanti",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Canone e numero del mese ora si vedono (page.tsx:110-114): quella parte della descrizione non vale più, il titolo sì"
       }
     },
     {
@@ -108086,6 +108226,13 @@
         "prova": "sed -n '222,227p' lib/agenzia/preventivo-col-codice.ts",
         "codice": "bcd636be860da38bb10f7a03e45552a1ad4344b1",
         "nota": "Il difetto vale finché la 999b non è applicata; se lo sia si vede solo dal database vero."
+      },
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "non_verificabile",
+        "prova": "cd marketplace && sed -n 250,254p lib/agenzia/preventivo-col-codice.ts; grep -n \"return \\[\\];\" lib/agenzia/orari-presi.ts; grep -n \"CREATE UNIQUE INDEX\" migrations/999b_il_giorno_della_visita_di_sdg.sql",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Il comportamento «senza 999b» è ancora nel codice; se la 999b sia applicata sul database vero non si legge da qui"
       }
     },
     {
@@ -108355,7 +108502,14 @@
       "descrizione": "Senza la colonna su_mycity il «sì» con abbonamento non si scrive: il link mostra la casella «su MyCity» modificabile. Se il titolare la toglie, il server risponde 409 al codice.",
       "impatto": "Solo finché la 999zm non è applicata: il server tiene, la pagina offre una scelta che poi rifiuta.",
       "fix": "Applicare la 999zm; in alternativa la pagina legge senzaColonnaMyCity e non offre il «no».",
-      "fuori_dal_referto": true
+      "fuori_dal_referto": true,
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && grep -rn \"senzaColonnaMyCity\" app/preventivo; echo rc=$?; grep -n \"mycity: v.mycity === null\" lib/agenzia/scelte-del-venditore.ts; grep -n \"return { suMyCity: riga?.visibile_senza_abbonamento\" lib/agenzia/solo-mycity.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Il difetto c'è nel codice; che colpisca davvero dipende dalla migrazione 999zm sul database vero"
+      }
     },
     {
       "dimensione": "architettura",
@@ -108368,7 +108522,14 @@
       "descrizione": "«Solo MyCity» scrive visibile_senza_abbonamento vero, che apre scheda e pagella. Se poi il titolare o un secondo «Sì» aggiunge un abbonamento, segnaSuMyCity scrive solo su_mycity e visibile resta vero: dopo «Ferma» scheda e pagella restano aperte.",
       "impatto": "Nessuna perdita nuova rispetto all’1/12: è lo stato di un negozio entrato gratis. Il rapporto per fascia torna all’assaggio.",
       "fix": "Decidere con Nicola se con un abbonamento visibile_senza_abbonamento torna falso (la vetrina resta per su_mycity).",
-      "fuori_dal_referto": true
+      "fuori_dal_referto": true,
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && sed -n 68p lib/agenzia/solo-mycity.ts; grep -rn \"visibile_senza_abbonamento: false\" lib app | wc -l; sed -n 94,95p lib/agenzia/scheda-dopo-abbonamento.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Chiamato da preventivo-col-codice.ts:350 e agente/aggiungi/route.ts:218; la regola resta una scelta di Nicola"
+      }
     },
     {
       "dimensione": "architettura",
@@ -108442,7 +108603,14 @@
       "pacchetto_ondata": "lib/email/client.ts",
       "verificato": false,
       "riparazione_02_12": "2026-12-03 01:45 ondata 2: ramo fix/ondata-2-lib-stripe-webhook-ordini-ts (6b693f4), NON unito: non regge dopo la correzione. Il collaudo lo trova ancora sul rifiuto di Resend (voci 12 e 14 dell'esito).",
-      "fuori_dal_referto": true
+      "fuori_dal_referto": true,
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && sed -n 260,262p lib/email/client.ts; sed -n 60p lib/stripe/webhook/posta-non-partita.ts; grep -n \"rimandaA: created.sellerId\" lib/stripe/webhook/ordini.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Il ramo della posta spenta è sistemato (segnaLaCodaSeLaPostaESpenta); resta il rifiuto di Resend"
+      }
     },
     {
       "dimensione": "architettura",
@@ -108567,7 +108735,14 @@
       "nato_dal_lotto": true,
       "pacchetto_ondata": "lib/email/client.ts",
       "verificato": false,
-      "fuori_dal_referto": true
+      "fuori_dal_referto": true,
+      "riverifica_4_12": {
+        "data": "2026-12-04 21:26",
+        "esito": "ancora_vero",
+        "prova": "cd marketplace && sed -n '/^async function rimettiInCoda/,/^}/p' lib/email/client.ts | grep -c idempotencyKey; grep -n 'idempotencyKey: `email-queue' app/api/cron/send-emails/route.ts",
+        "codice": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+        "nota": "Si vede solo con la posta spenta: rimandaQuandoLaPostaTorna, lib/email/client.ts:279-283"
+      }
     },
     {
       "dimensione": "microcopy",

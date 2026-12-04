@@ -3,11 +3,20 @@
   "tipo": "radiografia-marketplace",
   "fonte": "radiografia in sessioni (funzione), 12 sessioni",
   "codice_analizzato": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "totale": 98,
+  "totale": 96,
   "bloccanti": 0,
   "gravi": 3,
-  "minori": 95,
-  "tolti": [],
+  "minori": 93,
+  "tolti": [
+    {
+      "id": "S10-028",
+      "simile_a": "S07-009"
+    },
+    {
+      "id": "S10-001",
+      "simile_a": "S08-003"
+    }
+  ],
   "dimensioni": [
     {
       "dimensione": "accessibilita",
@@ -999,26 +1008,6 @@
         },
         {
           "dimensione": "microcopy",
-          "titolo": "L'esempio nel campo indirizzo del negozio dice «Via Roma 1, Milano», ma il selettore rifiuta tutto ciò che è fuori Piacenza",
-          "severita": "minore",
-          "file": "components/StoreLocationPicker.tsx:328 · components/StoreLocationPicker.tsx:233-238",
-          "descrizione": "Il testo d'esempio del campo (328) propone «Es. Via Roma 1, Milano». La ricerca, cambiata da questa funzione, cerca a Piacenza quando la città manca e rifiuta i punti fuori dall'area servita con l'avviso «fuori area» (233-238): l'esempio insegna proprio il caso che il selettore respinge. La riga 328 non è stata toccata dalla funzione, ma è il campo che alimenta la ricerca cambiata, e nel registro non c'è.",
-          "impatto": "Un negoziante nuovo copia lo schema dell'esempio, scrive via e città, e se il comune è fuori area si trova davanti l'avviso rosso senza capire perché.",
-          "fix": "«Es. Via Garibaldi 5» oppure «Es. Via Roma 10, Piacenza».",
-          "causa_radice": "Esempio rimasto da prima della regola «solo Piacenza e dintorni».",
-          "prova": "components/StoreLocationPicker.tsx:328 (testo d'esempio) contro le righe 233-238 (fuori area: avviso e nessuna conferma)",
-          "prova_tipo": "lettura-codice",
-          "prova_eseguita": false,
-          "esito_prova": null,
-          "perche_umano": null,
-          "verificato": false,
-          "verificato_da": null,
-          "giro": 1,
-          "fonte_radiografia": "radiografia 2026-12-04 · S10",
-          "id_sessione": "S10-028"
-        },
-        {
-          "dimensione": "microcopy",
           "titolo": "Dopo «No, solo i servizi» il modulo dell'agente scrive «Bar Sport Duomo è aggiunta», al femminile qualunque sia il nome",
           "severita": "minore",
           "file": "components/agenti/AggiungiAttivita.tsx:185",
@@ -1873,26 +1862,6 @@
           "giro": 1,
           "fonte_radiografia": "radiografia 2026-12-04 · S07",
           "id_sessione": "S07-016"
-        },
-        {
-          "dimensione": "stati-ui",
-          "titolo": "Inserendo i prodotti di un negozio, «Salva come bozza» dice «Prodotto inserito nella vetrina» e lo conta fra gli inseriti",
-          "severita": "minore",
-          "file": "app/admin/products/new/page.tsx:132-142 · app/admin/products/new/page.tsx:160-164 · components/seller/ProductForm.tsx:1666-1674 · app/api/admin/prodotti-da-inserire/route.ts:34",
-          "descrizione": "Quando la pagina si apre da Prodotti da inserire (?negozio=), onSuccess (132-142) mostra sempre il toast «Prodotto inserito nella vetrina: puoi inserire il prossimo» e fa salire «Inseriti adesso: N» (160-164). Non sa se si è premuto «Pubblica prodotto» o «Salva come bozza» (ProductForm 1666-1674): una bozza non è in vetrina. La lista conta solo status='available' (route:34), quindi tornando all'elenco i numeri non tornano.",
-          "impatto": "Nicola è dal fornaio col titolare e inserisce 10 prodotti, 3 come bozza perché manca il prezzo. Legge «Inseriti adesso: 10» e «inserito nella vetrina», ma nella lista trova «In vendita: 7». Il titolare va a cercare in vetrina i 3 prodotti che non ci sono.",
-          "fix": "Passare l'intent (publish/draft) fino a onSuccess: per la bozza scrivere «Bozza salvata: non è ancora in vetrina» e contarla a parte («Inseriti: 7 in vendita, 3 in bozza»).",
-          "causa_radice": "La pagina reagisce a «creato» senza leggere lo stato con cui il prodotto è nato.",
-          "prova": "Righe citate: page.tsx 135-141 non leggono payload.status. ProductForm.tsx:973 finalStatus='draft' per intent draft. route.ts:34 .eq('status','available').",
-          "prova_tipo": "lettura-codice",
-          "prova_eseguita": false,
-          "esito_prova": null,
-          "perche_umano": null,
-          "verificato": false,
-          "verificato_da": null,
-          "giro": 1,
-          "fonte_radiografia": "radiografia 2026-12-04 · S10",
-          "id_sessione": "S10-001"
         },
         {
           "dimensione": "stati-ui",
