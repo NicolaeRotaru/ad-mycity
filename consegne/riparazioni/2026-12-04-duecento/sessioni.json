@@ -132,6 +132,19 @@
         "R08",
         "R12"
       ]
+    },
+    "K04": {
+      "id": "session_015BmpnW6ucSEBiAuLPspVX7",
+      "ramo": "claude/epic-cori-yoitk2-duecento-k04",
+      "partenza": "73e78ea50c81ba10df27f3d09bba68b228c3104e",
+      "onda": 1,
+      "aperta": "2026-12-04 23:42",
+      "limite_usd": 30,
+      "riparatori": [
+        "R01",
+        "R05",
+        "R09"
+      ]
     }
   },
   "controllori": {},
