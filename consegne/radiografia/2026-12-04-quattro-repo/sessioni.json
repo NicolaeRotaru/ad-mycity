@@ -1,0 +1,24 @@
+{
+  "regista": "session_015BmpnWWr2aG9MyNokif9mE",
+  "regista_b1": "session_015BmpnW3DcqnzLUCVrMvQ9q",
+  "regista_b2": "session_015BmpnWyZsHqwreQEkoQf1i",
+  "partenza_b3": "9338889b13932d8c22af112187508d4704e4982b",
+  "partenza_b2": "5dcbed3ee1886678bc1dc20724dee81468251f43",
+  "partenza_b1": "49afe8102b28085d86efe8652da90a31f42e0dfe",
+  "sessioni": {
+    "Q01": {"id": "session_015BmpnX8CXrKgmkryz6EvNy", "ramo": "claude/busy-cray-zr9sr5-quattro-q01", "onda": "B1", "partenza": "49afe8102b28085d86efe8652da90a31f42e0dfe", "aperta": "2026-12-04 12:13", "budget_usd": 70},
+    "N01": {"id": "session_015BmpnYjPeENag86UgzcZ2f", "ramo": "claude/busy-cray-zr9sr5-quattro-n01", "onda": "B1", "partenza": "49afe8102b28085d86efe8652da90a31f42e0dfe", "aperta": "2026-12-04 12:13", "budget_usd": 75},
+    "G01": {"id": "session_015BmpnZVfR1WqTi3t9N2r4p", "ramo": "claude/busy-cray-zr9sr5-quattro-g01", "onda": "B1", "partenza": "49afe8102b28085d86efe8652da90a31f42e0dfe", "aperta": "2026-12-04 12:13", "budget_usd": 35},
+    "M01": {"id": "session_015BmpnXEXXkTH7wea41p6mV", "ramo": "claude/busy-cray-zr9sr5-quattro-m01", "onda": "B1", "partenza": "49afe8102b28085d86efe8652da90a31f42e0dfe", "aperta": "2026-12-04 12:13", "budget_usd": 50},
+    "Q02": {"id": "session_015BmpnZPijBQGmBtzYhDP3d", "ramo": "claude/busy-cray-zr9sr5-quattro-q02", "onda": "B2", "partenza": "5dcbed3ee1886678bc1dc20724dee81468251f43", "aperta": "2026-12-04 13:23", "budget_usd": 35},
+    "Q02b": {"id": "session_015BmpnZMzJFe4GAjLU1xgDa", "ramo": "claude/busy-cray-zr9sr5-quattro-q02b", "onda": "B2", "partenza": "5dcbed3ee1886678bc1dc20724dee81468251f43", "aperta": "2026-12-04 13:23", "budget_usd": 80},
+    "Q03": {"id": "session_015BmpnWBYBF8eYZhRdE8yLA", "ramo": "claude/busy-cray-zr9sr5-quattro-q03", "onda": "B2", "partenza": "5dcbed3ee1886678bc1dc20724dee81468251f43", "aperta": "2026-12-04 13:23", "budget_usd": 40},
+    "M01b": {"id": "session_015BmpnXBnpthRkcXXFNMXkZ", "ramo": "claude/busy-cray-zr9sr5-quattro-m01b", "onda": "B2", "partenza": "5dcbed3ee1886678bc1dc20724dee81468251f43", "aperta": "2026-12-04 13:23", "budget_usd": 40},
+    "M03": {"id": "session_015BmpnWDsZauoJHP3sthLUy", "ramo": "claude/busy-cray-zr9sr5-quattro-m03", "onda": "B2", "partenza": "5dcbed3ee1886678bc1dc20724dee81468251f43", "aperta": "2026-12-04 13:23", "budget_usd": 70},
+    "Q03b": {"id": "session_015BmpnVKsx2hpYnRgVZ4KBm", "ramo": "claude/busy-cray-zr9sr5-quattro-q03b", "onda": "B3", "partenza": "9338889b13932d8c22af112187508d4704e4982b", "aperta": "2026-12-04 14:00", "budget_usd": 35},
+    "Q04": {"id": "session_015BmpnXH7ZUaTNsBmpCgTQe", "ramo": "claude/busy-cray-zr9sr5-quattro-q04", "onda": "B3", "partenza": "9338889b13932d8c22af112187508d4704e4982b", "aperta": "2026-12-04 14:00", "budget_usd": 65},
+    "M04": {"id": "session_015BmpnVNtGP3ogVzAQ25Jjb", "ramo": "claude/busy-cray-zr9sr5-quattro-m04", "onda": "B3", "partenza": "9338889b13932d8c22af112187508d4704e4982b", "aperta": "2026-12-04 14:00", "budget_usd": 45},
+    "M05": {"id": "session_015BmpnYBSGs7GQy8eo3Cxc8", "ramo": "claude/busy-cray-zr9sr5-quattro-m05", "onda": "B3", "partenza": "9338889b13932d8c22af112187508d4704e4982b", "aperta": "2026-12-04 14:00", "budget_usd": 50},
+    "M02": {"id": "session_015BmpnWmbHoFinr9h3KuP6N", "ramo": "claude/busy-cray-zr9sr5-quattro-m02", "onda": "B1", "partenza": "49afe8102b28085d86efe8652da90a31f42e0dfe", "aperta": "2026-12-04 12:13", "budget_usd": 35}
+  }
+}

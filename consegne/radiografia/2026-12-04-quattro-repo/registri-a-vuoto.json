@@ -1,0 +1,532 @@
+{
+ "aggiornato": "2026-12-04 16:58",
+ "scritto": false,
+ "perche": "a vuoto: i registri si scrivono solo col sì di Nicola, passato dall'AD",
+ "cantiere": {
+  "chiusure": [
+   {
+    "id": "AR-880",
+    "gravita": "grave",
+    "stato_oggi": "aperto",
+    "da": "M01"
+   },
+   {
+    "id": "AR-1077",
+    "gravita": "medio",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-865",
+    "gravita": "medio",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-881",
+    "gravita": "medio",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-882",
+    "gravita": "medio",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-962",
+    "gravita": "medio",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-047",
+    "gravita": "minore",
+    "stato_oggi": "da-riverificare",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-048",
+    "gravita": "minore",
+    "stato_oggi": "da-riverificare",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-100",
+    "gravita": "minore",
+    "stato_oggi": "da-riverificare",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-1016",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-1017",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-102",
+    "gravita": "minore",
+    "stato_oggi": "da-riverificare",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-1023",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-103",
+    "gravita": "minore",
+    "stato_oggi": "da-riverificare",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-104",
+    "gravita": "minore",
+    "stato_oggi": "da-riverificare",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-1129",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-1131",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-352",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-669",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-721",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-731",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-739",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-898",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-899",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-900",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-901",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-902",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-904",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-905",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-907",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-908",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-909",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-910",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-911",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-912",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   },
+   {
+    "id": "AR-618",
+    "gravita": "minore",
+    "stato_oggi": "aperto",
+    "da": "M01b"
+   }
+  ],
+  "cambiati": [
+   "AR-993",
+   "AR-995",
+   "AR-146",
+   "AR-158",
+   "AR-181",
+   "AR-192",
+   "AR-200",
+   "AR-216",
+   "AR-289",
+   "AR-331",
+   "AR-375",
+   "AR-396",
+   "AR-418",
+   "AR-432",
+   "AR-561",
+   "AR-142",
+   "AR-518",
+   "AR-568",
+   "AR-978",
+   "AR-983",
+   "AR-070",
+   "AR-797",
+   "AR-811",
+   "AR-817",
+   "AR-877",
+   "AR-1005",
+   "AR-879",
+   "AR-883",
+   "AR-893",
+   "AR-979",
+   "AR-981",
+   "AR-987",
+   "AR-1171",
+   "AR-1180",
+   "AR-119",
+   "AR-1009",
+   "AR-1081",
+   "AR-1086",
+   "AR-738",
+   "AR-750",
+   "AR-798",
+   "AR-986",
+   "AR-999",
+   "AR-1128",
+   "AR-1142",
+   "AR-351",
+   "AR-688",
+   "AR-712",
+   "AR-736",
+   "AR-963",
+   "AR-576",
+   "AR-584",
+   "AR-601",
+   "AR-641"
+  ],
+  "falle_fra_i_ricontrollati": [
+   "AR-274",
+   "AR-142",
+   "AR-206",
+   "AR-090",
+   "AR-833",
+   "AR-1008",
+   "AR-892",
+   "AR-119",
+   "AR-1071",
+   "AR-1088",
+   "AR-1097",
+   "AR-740",
+   "AR-1022",
+   "AR-1123",
+   "AR-1137",
+   "AR-611"
+  ],
+  "riaperture": [
+   {
+    "chiave": "AR-281",
+    "difetto": null,
+    "da": "M01",
+    "stato_oggi": "chiuso"
+   },
+   {
+    "chiave": "AR-780",
+    "difetto": null,
+    "da": "M02",
+    "stato_oggi": "chiuso"
+   },
+   {
+    "chiave": "AR-151",
+    "difetto": "M03-016",
+    "da": "M03",
+    "stato_oggi": "chiuso"
+   },
+   {
+    "chiave": "AR-020",
+    "difetto": "M03-018",
+    "da": "M03",
+    "stato_oggi": "chiuso"
+   },
+   {
+    "chiave": "AR-378",
+    "difetto": "M03-045",
+    "da": "M03",
+    "stato_oggi": "chiuso"
+   },
+   {
+    "chiave": "AR-349",
+    "difetto": "M05-033",
+    "da": "M05",
+    "stato_oggi": "chiuso"
+   },
+   {
+    "chiave": "AR-847",
+    "difetto": "M05-046",
+    "da": "M05",
+    "stato_oggi": "chiuso"
+   },
+   {
+    "chiave": "AR-115",
+    "difetto": "M05-048",
+    "da": "M05",
+    "stato_oggi": "chiuso"
+   },
+   {
+    "chiave": "AR-446",
+    "difetto": "M05-081",
+    "da": "M05",
+    "stato_oggi": "chiuso"
+   }
+  ],
+  "nuovi": {
+   "grave": 41,
+   "minore": 58,
+   "bloccante": 4,
+   "medio": 141
+  },
+  "nuovi_riservati": 17,
+  "nuovi_per_sessione": {
+   "G01": 11,
+   "M01": 1,
+   "M02": 35,
+   "M03": 81,
+   "M04": 36,
+   "M05": 80
+  },
+  "chiusure_n": 36,
+  "chiusure_gia_chiuse_nel_registro": [],
+  "prossimo_id": "AR-1198"
+ },
+ "sito": {
+  "nuovi": {
+   "grave": 11,
+   "minore": 168
+  },
+  "nuovi_riservati": 12,
+  "riaperture": [
+   {
+    "chiave": "architettura|il calendario della visita di sdg proponeva i giorni di festa",
+    "difetto": null,
+    "da": "Q01",
+    "stato_oggi": null
+   },
+   {
+    "chiave": "coerenza-brand|il numero d'ordine cambia forma fra un'email e l'altra: #abcdef12 alla conferma, #abcdef all'annullo e nelle righe del carrello",
+    "difetto": null,
+    "da": "Q01",
+    "stato_oggi": null
+   },
+   {
+    "chiave": "dati-analytics|il recupero carrelli non è misurabile: la colonna «recuperato» non la scrive nessuno e la riga sparisce all'acquisto",
+    "difetto": null,
+    "da": "Q02b",
+    "stato_oggi": null
+   }
+  ],
+  "stesso_file_di_una_voce_aperta": [
+   "G01-030",
+   "G01-031",
+   "Q01-063",
+   "Q01-064",
+   "Q01-065",
+   "Q01-066",
+   "Q01-067",
+   "Q01-068",
+   "Q01-001",
+   "Q01-002",
+   "Q01-003",
+   "Q01-004",
+   "Q01-098",
+   "Q01-099",
+   "Q01-100",
+   "Q01-005",
+   "Q01-007",
+   "Q01-101",
+   "Q01-102",
+   "Q01-103",
+   "Q01-008",
+   "Q01-010",
+   "Q01-011",
+   "Q01-012",
+   "Q01-104",
+   "Q01-105",
+   "Q01-106",
+   "Q01-109",
+   "Q01-110",
+   "Q02-002",
+   "Q02-009",
+   "Q02-011",
+   "Q02b-001",
+   "Q02b-014",
+   "Q02b-031",
+   "Q02b-032",
+   "Q02b-048",
+   "Q02b-064",
+   "Q02b-077",
+   "Q02b-093",
+   "Q02b-094",
+   "Q02b-098",
+   "Q02b-149",
+   "Q03-003",
+   "Q03-004",
+   "Q03-018",
+   "Q03-020",
+   "Q03-022",
+   "Q03-038",
+   "Q03-039",
+   "Q03-055",
+   "Q03-056",
+   "Q03-065",
+   "Q03-066",
+   "Q03-067",
+   "Q03-068",
+   "Q03-069",
+   "Q03-070",
+   "Q03-071",
+   "Q03-072",
+   "Q03b-001",
+   "Q03b-005",
+   "Q03b-006",
+   "Q04-004",
+   "Q04-024",
+   "Q04-033",
+   "Q04-048",
+   "Q04-070",
+   "Q04-071"
+  ],
+  "per_sessione": {
+   "G01": 4,
+   "Q01": 33,
+   "Q02": 25,
+   "Q02b": 37,
+   "Q03": 37,
+   "Q03b": 7,
+   "Q04": 36
+  }
+ },
+ "senza_registro": {
+  "N8N": {
+   "grave": 9,
+   "minore": 50
+  },
+  "SDG": {
+   "bloccante": 3,
+   "grave": 2,
+   "minore": 19
+  }
+ },
+ "dopo_il_controllo_finale": {
+  "doppioni_uguali_fra_le_sessioni": [
+   [
+    "G01-025",
+    "N01-003"
+   ],
+   [
+    "G01-033",
+    "M05-047"
+   ],
+   [
+    "G01-038",
+    "M05-004"
+   ],
+   [
+    "M03-050",
+    "M05-012"
+   ],
+   [
+    "M03-087",
+    "M05-089"
+   ],
+   [
+    "Q02b-128",
+    "Q03-067"
+   ]
+  ],
+  "doppione_di_una_voce_aperta": {
+   "M05-002": "AR-895: si unisce come prova più forte, non entra come voce nuova"
+  },
+  "riapertura_riservata": "la voce chiusa del cantiere indicata da M04-004 (il bloccante riservato di M04): il numero sta nella chat di M04",
+  "Q03b-001": "voce nuova del sito, con un rimando alle due voci della stessa causa (cifra all'italiana col punto delle migliaia)",
+  "nuovi_dopo_i_doppioni": {
+   "cantiere": 239,
+   "sito": 178,
+   "N8N": 58,
+   "SDG": 24
+  },
+  "simili_da_guardare_scrivendo": 25,
+  "fonte": "controllo-finale.json sul ramo claude/busy-cray-zr9sr5-quattro-cf, commit 074e582"
+ }
+}

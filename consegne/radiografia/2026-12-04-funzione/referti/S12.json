@@ -1,0 +1,701 @@
+{
+  "sessione": "S12",
+  "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+  "aggiornato": "2026-12-04 13:01",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "app/api/ai/reviews-summary/route.ts",
+      "lib/agenzia/indirizzo-certo.ts",
+      "lib/agenzia/introduzione-del-link.ts",
+      "lib/agenzia/prodotti-da-inserire.ts",
+      "lib/agenzia/scelte-del-venditore.ts",
+      "lib/agenzia/servizi-scelti.ts",
+      "lib/storage/regole-secchi.ts",
+      "lib/storage/foto-del-reso.ts",
+      "lib/stripe/webhook/posta-non-partita.ts",
+      "migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql",
+      "migrations/999zm_su_mycity_e_i_servizi_non_si_escludono.sql",
+      "migrations/999zn_i_prodotti_da_inserire_e_quando_passare.sql",
+      "migrations/999zo_le_recensioni_si_nascondono.sql",
+      "tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "91-104"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "394-394"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "482-482"
+      },
+      {
+        "file": "lib/admin/regole-approvazione.ts",
+        "righe": "110-124"
+      },
+      {
+        "file": "lib/agenti/aggiungi.ts",
+        "righe": "43-49"
+      },
+      {
+        "file": "lib/agenti/aggiungi.ts",
+        "righe": "104-114"
+      },
+      {
+        "file": "lib/agenti/attivita.ts",
+        "righe": "1-110"
+      },
+      {
+        "file": "lib/agenti/clienti-vista.ts",
+        "righe": "7-219"
+      },
+      {
+        "file": "lib/agenti/clienti.ts",
+        "righe": "1-280"
+      },
+      {
+        "file": "lib/agenzia/abbonamento-contanti.ts",
+        "righe": "182-190"
+      },
+      {
+        "file": "lib/agenzia/nuova-attivita.ts",
+        "righe": "3-10"
+      },
+      {
+        "file": "lib/agenzia/nuova-attivita.ts",
+        "righe": "93-100"
+      },
+      {
+        "file": "lib/agenzia/nuova-attivita.ts",
+        "righe": "280-280"
+      },
+      {
+        "file": "lib/agenzia/nuova-attivita.ts",
+        "righe": "342-400"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "12-130"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "187-232"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "322-416"
+      },
+      {
+        "file": "lib/agenzia/sito-finito/leggi.ts",
+        "righe": "1-5"
+      },
+      {
+        "file": "lib/agenzia/sito-finito/leggi.ts",
+        "righe": "120-175"
+      },
+      {
+        "file": "lib/agenzia/solo-mycity.ts",
+        "righe": "23-140"
+      },
+      {
+        "file": "lib/audit-azioni.ts",
+        "righe": "1-53"
+      },
+      {
+        "file": "lib/audit-azioni.ts",
+        "righe": "91-116"
+      },
+      {
+        "file": "lib/database.types.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": "lib/database.types.ts",
+        "righe": "968-3415"
+      },
+      {
+        "file": "lib/geocodifica.ts",
+        "righe": "1-274"
+      },
+      {
+        "file": "lib/products/prontoPerLaVendita.ts",
+        "righe": "61-700"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1660-1860"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2431-2560"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2672-2830"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2936-2990"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3020-3050"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "3195-3440"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "16-20"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "420-470"
+      },
+      {
+        "file": "lib/email/client.ts",
+        "righe": "95-135"
+      },
+      {
+        "file": "lib/email/client.ts",
+        "righe": "270-325"
+      },
+      {
+        "file": "lib/ai/client.ts",
+        "righe": "180-230"
+      },
+      {
+        "file": "lib/ai/run.ts",
+        "righe": "505-680"
+      },
+      {
+        "file": "app/api/agente/aggiungi/route.ts",
+        "righe": "150-260"
+      },
+      {
+        "file": "lib/agenzia/scheda-dopo-abbonamento.ts",
+        "righe": "75-104"
+      },
+      {
+        "file": "lib/db/migrazione-148.ts",
+        "righe": "75-87"
+      },
+      {
+        "file": "lib/products/salvataggio-tracciato.ts",
+        "righe": "365-440"
+      },
+      {
+        "file": "app/api/ai/catalog-apply/route.ts",
+        "righe": "120-175"
+      },
+      {
+        "file": "migrations/363_l_obbligo_degli_allergeni_e_una_proprieta_della_categoria.sql",
+        "righe": "35-112"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "365-420"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "package.json",
+        "comando": "npm run verify (Postgres locale acceso)",
+        "esito": "verde in 13 minuti: controllo dei tipi pulito; lint 0 errori e 57 avvisi, nessuno sui file di S12; 2800 file di prova, 17159 prove passate e 1 saltata"
+      },
+      {
+        "file": "package-lock.json",
+        "comando": "npm audit --json",
+        "esito": "22 falle note (1 critica solo su Windows e di sviluppo, 6 alte, 10 medie, 5 basse); il file delle librerie non è cambiato con questa funzione e la voce «le falle note nelle librerie sono passate da 3 a 15» è già aperta nel registro"
+      },
+      {
+        "file": "scripts/gen-db-types.mjs",
+        "comando": "node scripts/gen-db-types.mjs nella copia e diff col file committato",
+        "esito": "identici (90 tabelle, 950 colonne): i tipi sono allineati alle migrazioni"
+      },
+      {
+        "file": "tests/sql/harness/apply.sh",
+        "comando": "tests/sql/harness/apply.sh mycity_s12_l02",
+        "esito": "297 migrazioni applicate, 0 fallite; colonne nuove di 999zl/zm/zn/zo uguali ai tipi"
+      },
+      {
+        "file": "lib/storage/regole-secchi.ts",
+        "comando": "2 mutazioni nella copia + 14 file di prova dei magazzini",
+        "esito": "entrambe rosse: la regola del magazzino dei resi è difesa"
+      },
+      {
+        "file": "lib/geocodifica.ts",
+        "comando": "prova nella copia col servizio finto muto, vuoto, 429, rete giù, JSON rotto, lento",
+        "esito": "il chiamante non cade mai: servizio_giu in circa 5 s, null al chiamante"
+      },
+      {
+        "file": "lib/products/prontoPerLaVendita.ts",
+        "comando": "4 mutazioni nella copia + 19 file di prova (243 prove)",
+        "esito": "tutte e 4 verdi (S12-009)"
+      },
+      {
+        "file": "tests/unit/il-titolare-entra-col-codice-dell-email.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L01, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "verdi sul codice di oggi; 3 mutazioni su 4 scoperte, quella della riga solo-mycity.ts:136 no (S12-002)"
+      },
+      {
+        "file": "tests/unit/agenzia/il-sito-del-cliente-e-online.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L01, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "verdi sul codice di oggi; 3 mutazioni su 4 scoperte, quella della riga solo-mycity.ts:136 no (S12-002)"
+      },
+      {
+        "file": "tests/unit/agenti/mappa-clienti-terzo-giro.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L01, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "verdi sul codice di oggi; 3 mutazioni su 4 scoperte, quella della riga solo-mycity.ts:136 no (S12-002)"
+      },
+      {
+        "file": "tests/unit/agenti/mappa-clienti-minori-del-collaudo.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L01, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "verdi sul codice di oggi; 3 mutazioni su 4 scoperte, quella della riga solo-mycity.ts:136 no (S12-002)"
+      },
+      {
+        "file": "tests/unit/agenti/i-negozi-gia-su-mycity-nella-mappa.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L01, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "verdi sul codice di oggi; 3 mutazioni su 4 scoperte, quella della riga solo-mycity.ts:136 no (S12-002)"
+      },
+      {
+        "file": "tests/unit/agenti/aggiungi-attivita.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L01, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "verdi sul codice di oggi; 3 mutazioni su 4 scoperte, quella della riga solo-mycity.ts:136 no (S12-002)"
+      },
+      {
+        "file": "tests/unit/agenzia/i-prodotti-da-inserire-arrivano-a-nicola.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L01, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "verdi sul codice di oggi; 3 mutazioni su 4 scoperte, quella della riga solo-mycity.ts:136 no (S12-002)"
+      },
+      {
+        "file": "tests/unit/agenzia/solo-mycity-si-entra-gratis-dal-link.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L01, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "verdi sul codice di oggi; 3 mutazioni su 4 scoperte, quella della riga solo-mycity.ts:136 no (S12-002)"
+      },
+      {
+        "file": "tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L03, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "37 su 37 verdi sul codice di oggi; 5 mutazioni: 1 scoperta, 4 no (S12-010, S12-011, S12-012)"
+      },
+      {
+        "file": "tests/unit/onda3-r14-013-rimborso-pieno-e-bonifico-a-mano-segnato-in-quel-momento.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L03, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "37 su 37 verdi sul codice di oggi; 5 mutazioni: 1 scoperta, 4 no (S12-010, S12-011, S12-012)"
+      },
+      {
+        "file": "tests/unit/onda3-r03-007-rimborso-dopo-il-bonifico-segnato-fatto.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L03, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "37 su 37 verdi sul codice di oggi; 5 mutazioni: 1 scoperta, 4 no (S12-010, S12-011, S12-012)"
+      },
+      {
+        "file": "tests/unit/onda3-r03-006-la-quota-gia-tolta-non-si-toglie-due-volte.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L03, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "37 su 37 verdi sul codice di oggi; 5 mutazioni: 1 scoperta, 4 no (S12-010, S12-011, S12-012)"
+      },
+      {
+        "file": "tests/unit/il-nuovo-ordine-dalla-carta-non-salta-se-l-indirizzo-del-negozio-non-si-legge.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L03, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "37 su 37 verdi sul codice di oggi; 5 mutazioni: 1 scoperta, 4 no (S12-010, S12-011, S12-012)"
+      },
+      {
+        "file": "tests/unit/il-nuovo-ordine-in-contanti-non-salta-se-l-indirizzo-del-negozio-non-si-legge.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L03, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "37 su 37 verdi sul codice di oggi; 5 mutazioni: 1 scoperta, 4 no (S12-010, S12-011, S12-012)"
+      },
+      {
+        "file": "tests/unit/riparazione-r03-posta-spenta-carta.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L03, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "37 su 37 verdi sul codice di oggi; 5 mutazioni: 1 scoperta, 4 no (S12-010, S12-011, S12-012)"
+      },
+      {
+        "file": "tests/unit/riparazione-r11-posta-spenta-carta.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L03, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "37 su 37 verdi sul codice di oggi; 5 mutazioni: 1 scoperta, 4 no (S12-010, S12-011, S12-012)"
+      },
+      {
+        "file": "tests/unit/riparazione-r27-ordine-con-la-posta-spenta.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L03, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "37 su 37 verdi sul codice di oggi; 5 mutazioni: 1 scoperta, 4 no (S12-010, S12-011, S12-012)"
+      },
+      {
+        "file": "tests/unit/onda3-cucitura-r14-005-i-tre-giri-chiusi.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L03, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "37 su 37 verdi sul codice di oggi; 5 mutazioni: 1 scoperta, 4 no (S12-010, S12-011, S12-012)"
+      },
+      {
+        "file": "tests/unit/onda3-r14-005-nessun-giro-di-import.test.ts",
+        "comando": "npx vitest run (con gli altri file di prova del lotto L03, sul codice di oggi e con le mutazioni nella copia)",
+        "esito": "37 su 37 verdi sul codice di oggi; 5 mutazioni: 1 scoperta, 4 no (S12-010, S12-011, S12-012)"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "la data di ritiro del modello claude-haiku-4-5-20251001 usato dal riassunto delle recensioni",
+        "perche": "non è nella lista dei modelli ritirati del deposito; non ho verificato fuori dal deposito"
+      },
+      {
+        "cosa": "il resto di lib/stripe/payout.ts (201 KB) e di lib/account/cancellazione.ts (74 KB) fuori dalle funzioni toccate",
+        "perche": "profilo «funzione»: solo il diff e le funzioni toccate"
+      },
+      {
+        "cosa": "le pagine (link del preventivo, AggiungiAttivita, Resoconto, prodotti da inserire)",
+        "perche": "interfaccia di altre sessioni"
+      },
+      {
+        "cosa": "abuso, prompt injection e chiavi della rotta di intelligenza artificiale",
+        "perche": "perimetro S04"
+      },
+      {
+        "cosa": "scripts/check-migration-drift.mjs",
+        "perche": "non eseguito: non ho verificato che resti solo in locale; è bastato gen-db-types sulla copia"
+      },
+      {
+        "cosa": "il database vero, Vercel e Stripe",
+        "perche": "vietati a tutte le sessioni"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S12-001",
+      "trovato_da": "L01",
+      "dimensione": "architettura",
+      "titolo": "La mappa dell'agente decide da sola se un negozio si vede sul marketplace, e non conosce la scelta «No, solo i servizi»",
+      "severita": "minore",
+      "file": "lib/agenti/clienti.ts:108-111 · lib/agenti/clienti.ts:118-133 · lib/agenti/clienti.ts:180 · lib/agenzia/sito-finito/leggi.ts:165-171 · migrations/999zm_su_mycity_e_i_servizi_non_si_escludono.sql:44-66",
+      "descrizione": "Il link alla vetrina nella mappa (`vetrina: /store/<id>`) usa una copia in TypeScript della regola del database `negozio_in_vetrina`: approvato più «visibile senza abbonamento» o abbonamento attivo. La stessa funzione ha cambiato la regola del database con la 999zm, che aggiunge `su_mycity` (falso nasconde sempre, vero mostra anche senza abbonamento), ma clienti.ts non legge la colonna e il commento a :110 cita ancora «709 e 999zi». Un negozio «solo servizi» con abbonamento ha il link a una vetrina che il database nasconde; un negozio che ha detto «sì» e ha finito l'abbonamento non ha il link anche se è in vetrina; e `suMyCity()` conta «già su MyCity» anche chi ha detto no al marketplace. Il sito del cliente (sito-finito/leggi.ts:171) ha una terza copia: guarda solo is_approved e su_mycity falso, e ignora abbonamento e segno 709.",
+      "impatto": "10/12: «Estetica Lucia» firma «No, solo i servizi» col Base da 100 €/mese e Nicola la approva. Sulla mappa l'agente vede «già su MyCity» col link /store/<id>: aprendolo trova una vetrina che il database non mostra, e il conto «già su MyCity» che legge Nicola la include.",
+      "fix": "Non riscrivere la regola: leggere `negozio_in_vetrina` dal database (rpc, o una vista con id e in_vetrina) sia nella mappa sia nel sito del cliente; se resta in TypeScript, almeno leggere `su_mycity` e applicare le due righe della 999zm, con una prova che confronta le due regole sugli stessi profili.",
+      "causa_radice": "La regola della vetrina è scritta in tre posti (database, mappa, sito del cliente) e la 999zm l'ha cambiata solo nel database.",
+      "prova": "Nella copia del sito nello scratchpad: npx vitest run tests/unit/s12/l01-vetrina-della-mappa.test.ts (prova nuova scritta da S12, che confronta il link della mappa con la regola della 999zm:51-66 sugli stessi profili)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "2 prove rosse su 2: «expected '/store/e-1' to be null» (solo servizi col Base attivo: la mappa dà il link) e «expected null to be '/store/b-1'» (sì col Business finito: la mappa toglie il link).",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-002",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "La riga che fa entrare gratis i negozi «Solo MyCity» segnati prima della migrazione nuova non ha nessuna prova: togliendola restano verdi 371 prove",
+      "severita": "minore",
+      "file": "lib/agenzia/solo-mycity.ts:136 · lib/agenzia/preventivo-col-codice.ts:122-126 · lib/agenzia/scelte-del-venditore.ts:51 · lib/agenzia/scelte-del-venditore.ts:111",
+      "descrizione": "`leggiSceltaMyCity` legge `su_mycity`; se è vuoto considera «sì» un `visibile_senza_abbonamento` vero (riga 136). È l'unica cosa che riconosce come «Solo MyCity» i negozi segnati dall'1/12 prima della 999zm (su_mycity vuoto) e tutti i «Solo MyCity» se la 999zm non è ancora applicata. Sostituita la riga con `suMyCity: null` nella copia, il link del preventivo non offre più l'ingresso gratis (`scelteDelVenditore` dà mycity null e fascia null, e `sceltaDelTitolareRifiutata` risponde «Questo link non prevede l'ingresso gratis: scegli uno dei tre abbonamenti»): nessuna prova se ne accorge. Il codice di oggi è giusto: manca la prova sul percorso.",
+      "impatto": "Un fioraio messo «Solo MyCity» dall'agente il 1/12 apre il link il 5/12: con quella riga rotta da un ritocco legge che deve scegliere un abbonamento da 100, 200 o 300 €/mese per una cosa promessa gratis, e nessuna prova automatica ferma il rilascio.",
+      "fix": "Aggiungere a tests/unit/il-titolare-entra-col-codice-dell-email.test.ts due casi su abbonamento «gratis»: profilo con `su_mycity: null, visibile_senza_abbonamento: true`, e lo stesso con `senzaColonnaMyCity`; il link deve accettare «gratis» e l'accettazione deve riuscire.",
+      "causa_radice": "Le prove del link partono sempre da `su_mycity` già scritto; il ripiego per i profili di prima non ha un caso suo e `leggiSceltaMyCity` non è nominata da nessuna prova.",
+      "prova": "Nella copia del sito nello scratchpad: sed -i 's/return { suMyCity: riga?.visibile_senza_abbonamento === true ? true : null, letta: true, colonna };/return { suMyCity: null, letta: true, colonna };/' lib/agenzia/solo-mycity.ts && npx vitest run $(grep -rln 'solo-mycity\\|preventivo-col-codice\\|sito-finito\\|agenti/attivita\\|scelte-del-venditore' tests/unit) tests/unit/il-titolare-entra-col-codice-dell-email.test.ts tests/unit/agenzia/il-sito-del-cliente-e-online.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Con la mutazione: Test Files 19 passed (19), Tests 371 passed (371), nessuna prova rossa; file ripristinato subito dopo.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-003",
+      "trovato_da": "L01",
+      "dimensione": "ai-endpoints",
+      "titolo": "Il riassunto delle recensioni con l'intelligenza artificiale, se il modello risponde vuoto, dà al negozio un riassunto vuoto come se fosse riuscito",
+      "severita": "minore",
+      "file": "app/api/ai/reviews-summary/route.ts:137-145",
+      "descrizione": "Se il modello non chiama lo strumento la rotta risponde 502 (riga 137); ma se lo chiama con dati vuoti o storti (un `{}`, un `summary` vuoto o numerico) risponde 200 con `summary:\"\", pros:[], cons:[], suggestions:[]`. La chiamata è comunque pagata e contata nel tetto giornaliero, e chi legge non distingue un guasto da «niente da dire». Il resto della rotta tiene: modello claude-haiku-4-5-20251001, 768 token in uscita, 20 chiamate l'ora per venditore, tetto di spesa giornaliero, 60 s per tentativo senza ritentativi, timeout ed errori diventano 502/503/429 con un messaggio chiaro.",
+      "impatto": "Il giorno in cui una pagina userà il riassunto (oggi nessuna lo usa, voce già aperta), su un prodotto con 2 recensioni il negoziante vedrà una scheda bianca invece di «Riprova», e ogni volta si spendono qualche centesimo di chiamata.",
+      "fix": "Dopo `cleanList`, se `summary` è vuoto (o summary, pros e cons sono tutti vuoti) rispondere `ApiErrors.badGateway('Sintesi non riuscita. Riprova.')` come per `toolInput` assente, e aggiungere il caso alla prova della rotta.",
+      "causa_radice": "Il controllo guarda solo che `toolInput` esista, non che contenga una sintesi: lo schema dello strumento chiede `summary`, ma il modello non è obbligato a rispettarlo.",
+      "prova": "Nella copia del sito nello scratchpad: npx vitest run tests/unit/s12/l01-riassunto-vuoto.test.ts (prova nuova di S12 che finge il fornitore con toolInput {}, {summary:''} e {summary:42, pros:'tutto'})",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "3 prove rosse su 3: le risposte sono tutte «200 {summary:'',pros:[],cons:[],suggestions:[],count:2}».",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-004",
+      "trovato_da": "L01",
+      "dimensione": "architettura",
+      "titolo": "Un negozio messo prima «Solo MyCity» e poi col Business dallo stesso agente tiene scheda e pagella aperte anche senza pagare",
+      "severita": "minore",
+      "file": "lib/agenzia/solo-mycity.ts:68 · app/api/agente/aggiungi/route.ts:218 · lib/agenzia/scheda-dopo-abbonamento.ts:94-95",
+      "descrizione": "Il primo «Sì, aggiungi» con «Solo MyCity» chiama `segnaSuMyCity(…, true, {conAbbonamento:false})`, che scrive `visibile_senza_abbonamento: true`. Il secondo «Sì» col Business, sullo stesso negozio e col preventivo ancora aperto, chiama `segnaSuMyCity(…, true, {conAbbonamento:true})`, che scrive solo `su_mycity: true` (riga 68: `conAbbonamento ? {}`) e non rimette a falso il segno della 709. `leggiSchedaEPagellaAperte` si ferma a `visibile === true` e apre scheda e pagella anche senza abbonamento in corso: proprio il caso che il commento a solo-mycity.ts:51-53 dice risolto il 2/12. Rispetto alla voce già aperta porta il percorso preciso e una prova che gira.",
+      "impatto": "4/12: l'agente mette «Bar Duomo» Solo MyCity, poi ci ripensa e preme di nuovo col Business da 200 €/mese; il titolare non paga e Nicola preme «Ferma»: scheda del cliente e pagella restano aperte gratis, senza scadenza.",
+      "fix": "In `segnaSuMyCity`, con «sì» e abbonamento, scrivere anche `visibile_senza_abbonamento: false` solo per un profilo non ancora approvato (i negozi online prima della modalità demo restano come sono), più una prova del secondo «Sì».",
+      "causa_radice": "Il segno 709 serve a due cose (vetrina gratis, scheda e pagella): si scrive a vero ma non torna mai a falso quando la scelta passa da gratis ad abbonamento.",
+      "prova": "Nella copia del sito nello scratchpad: npx vitest run tests/unit/s12/l01-scheda-e-pagella-dopo-il-secondo-si.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1 prova rossa: profilo dopo i due «Sì» {su_mycity:true, visibile_senza_abbonamento:true}; con l'unico abbonamento «canceled» leggiSchedaEPagellaAperte restituisce true («expected true to be false»).",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": "architettura|un negozio entrato gratis che poi prende un abbonamento tiene scheda e pagella aperte senza pagare",
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-005",
+      "trovato_da": "L01",
+      "dimensione": "qa-flussi",
+      "titolo": "Lo stesso negozio scritto con «interno 3» o «1° piano» dopo il civico viene rifiutato come se fosse un altro negozio con lo stesso nome",
+      "severita": "minore",
+      "file": "lib/agenzia/indirizzo-certo.ts:23-24 · lib/agenzia/indirizzo-certo.ts:40-57 · lib/agenzia/nuova-attivita.ts:362-366",
+      "descrizione": "Il commento di `stessoIndirizzo` promette che quello che viene dopo il civico non conta, ma `viaECivico` prende come civico l'ULTIMO numero della frase: in «Via Roma 10 interno 3» il civico diventa 3 e la via «via roma 10 int»; in «Via Roma 10, 1° piano» il civico diventa 1. Quindi `stessoIndirizzo('Via Roma 10', 'Via Roma 10 interno 3')` è falso e `iscriviAttivita` risponde `motivo:'omonimo'`: la rotta dell'agente e il modulo 12 danno 409. «scala B» e «29121 Piacenza PC» invece funzionano.",
+      "impatto": "6/12: l'agente ha iscritto «Studio Estetico Ada, Via Roma 10»; la titolare compila il modulo 12 scrivendo «Via Roma 10 interno 3», il suo invio viene rifiutato come omonimo e Nicola deve sistemarlo a mano.",
+      "fix": "In `viaECivico` prendere come civico il PRIMO numero dopo il nome della via, togliendo prima le code «int./interno/piano/scala/km + numero», e aggiungere i casi alla prova mappa-clienti-minori-del-collaudo.",
+      "causa_radice": "Il civico è cercato dalla fine della frase, mentre la promessa è che conta solo quello che viene prima.",
+      "prova": "Nella copia del sito nello scratchpad: npx vitest run tests/unit/s12/l01-stesso-indirizzo.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "2 prove rosse su 4: «Via Roma 10 interno 3» e «Via Roma 10, 1° piano» danno stesso:false (certo:true); «scala B» e «29121 Piacenza PC» verdi.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-006",
+      "trovato_da": "L01",
+      "dimensione": "architettura",
+      "titolo": "La vecchia regola «almeno un servizio» per il modulo dell'agente è rimasta nel codice, ma non la usa più nessuno",
+      "severita": "minore",
+      "file": "lib/agenzia/servizi-scelti.ts:75-82",
+      "descrizione": "La funzione ha sostituito `ServiziInArrivo` (almeno un servizio) con `ServiziFacoltativi` nella rotta app/api/agente/aggiungi/route.ts:33,69, ma `ServiziInArrivo` è ancora esportata col commento «Quello che arriva dal browser dell'agente: almeno un servizio». Un grep su app, components, lib, tests e scripts trova solo la sua definizione. Chi la riprende per un'altra rotta reintroduce l'obbligo che Nicola ha tolto il 2/12 («se il venditore non ha selezionato i servizi il cliente deve poterli selezionare»).",
+      "impatto": "Una rotta nuova scritta a gennaio che importa `ServiziInArrivo` (il nome più naturale) rifiuterebbe con 400 l'agente che lascia i servizi al titolare.",
+      "fix": "Togliere `ServiziInArrivo`, o tenerla solo come `ServiziFacoltativi` con `.min(1)` dove serve davvero, aggiornando il commento.",
+      "causa_radice": "Una regola sostituita viene aggiunta accanto alla vecchia invece di prenderne il posto.",
+      "prova": "grep -rn 'ServiziInArrivo' app components lib tests scripts",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "una sola riga: lib/agenzia/servizi-scelti.ts:76 (la definizione).",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-007",
+      "trovato_da": "L01",
+      "dimensione": "architettura",
+      "titolo": "Il controllo «manca la colonna» per la scelta su MyCity è riscritto a parte, e rifà una svista già corretta nel controllo comune",
+      "severita": "minore",
+      "file": "lib/agenzia/solo-mycity.ts:90-93 · lib/db/migrazione-148.ts:75-87",
+      "descrizione": "`colonnaSuMyCityMancante` considera mancante `su_mycity` per qualunque errore PGRST204 o 42703, senza guardare quale colonna nomina. Il controllo comune `colonnaNonTrovata` è stato corretto proprio per questo (voce «il ripiego della 148 accetta qualunque pgrst204, senza guardare il nome della colonna», riparata): un PGRST204 vale solo se nomina una delle colonne nuove. In segnaSuMyCity e leggiSceltaMyCity un errore su `visibile_senza_abbonamento` passa così per «manca la 999zm»: il registro scrive la causa sbagliata e il ripiego legge una colonna diversa da quella guasta. Oggi l'effetto è solo un avviso sbagliato.",
+      "impatto": "Con la cache dello schema di PostgREST vecchia su un'altra colonna, Nicola legge nel registro «manca la migrazione 999zm» e cerca il guasto nel posto sbagliato.",
+      "fix": "Usare `colonnaNonTrovata(errore, ['su_mycity'])` da lib/db/migrazione-148.ts invece della copia locale.",
+      "causa_radice": "Il controllo «schema indietro» viene riscritto in ogni modulo che aggiunge una colonna (27 copie di PGRST204 fuori dal controllo comune).",
+      "prova": "sed -n 90,93p lib/agenzia/solo-mycity.ts; sed -n 75,87p lib/db/migrazione-148.ts",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "solo-mycity: `e.code === 'PGRST204' || e.code === '42703' || …` senza nome di colonna; il controllo comune vale solo se il messaggio nomina la colonna dell'elenco.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-008",
+      "trovato_da": "L02",
+      "dimensione": "architettura",
+      "titolo": "La regola nuova sugli allergeni per le categorie alimentari che non si chiamano «Alimentari» non scatta mai nelle porte del catalogo con l'intelligenza artificiale: nessuna legge il segno della categoria, e le prove se lo scrivono da sole",
+      "severita": "minore",
+      "file": "lib/products/prontoPerLaVendita.ts:214-235 · lib/products/prontoPerLaVendita.ts:584-594 · lib/products/aiPatch.ts:52-57 · app/api/ai/catalog-apply/route.ts:69 · app/api/ai/catalog-apply-bulk/route.ts:141 · app/api/ai/catalog-batch/apply/route.ts:140-143 · app/api/ai/catalog-chat/route.ts:339 · lib/products/salvataggio-tracciato.ts:418 · tests/unit/un-alimento-spostato-in-gastronomia-chiede-allergeni-e-ingredienti.test.ts:17-22 · tests/unit/un-alimento-gia-in-vendita-si-salva-come-dice-il-database.test.tsx:39-48",
+      "descrizione": "La modifica del 3/12 in daCompletareDopoLaModifica (righe 214-220) legge `richiede_dichiarazioni_alimentari`, il segno della migrazione 363, e ne ricava `alimentare` (riga 235). Ma tutte e cinque le porte del server caricano le categorie con select('id, name, slug, parent_id'): il segno arriva sempre null, e il compilatore non se ne accorge perché il tipo CategoryRow non ha quel campo (un cast `(c as {richiede_dichiarazioni_alimentari?})` copre il buco). Anche la scheda della chat (schedaDaVendere, righe 584-594) non imposta mai `alimentare`. Per una radice come «Gastronomia» col segno acceso l'obbligo non scatta né prima di Applica né sul server. Le due prove nuove passano le categorie con `richiede_dichiarazioni_alimentari: true` scritto a mano: sono verdi su un caso che in produzione non si presenta. Estende la voce aperta sul modulo (che nomina le pagine del venditore) alle porte del catalogo con l'intelligenza artificiale e alla chat, con una prova che gira.",
+      "impatto": "Il 10/12 lo staff crea la radice «Gastronomia» con l'obbligo acceso; una gastronomia di Piacenza chiede in chat di spostare il suo sugo da 4,50 € da «Casa» a «Gastronomia / Sughi». La scheda non avvisa, il negoziante preme Applica, il server paga una chiamata al modello per il filtro dei prodotti vietati e poi il database rifiuta con 23514. Il sugo non va in vendita senza allergeni (il controllo del database tiene), ma il negoziante lo scopre dopo, col messaggio del database invece della lista «Da completare».",
+      "fix": "Aggiungere `richiede_dichiarazioni_alimentari` a CategoryRow (lib/products/aiPatch.ts:52) e a tutte le select delle categorie elencate; aggiungere `alimentare` a SchedaDellaChat e passarlo da catalog-chat; nelle due prove costruire le categorie dalla stessa costante di colonne che usano le rotte, non a mano.",
+      "causa_radice": "Il dato che la regola usa ha un campo in più rispetto al tipo con cui lo ricevono i chiamanti, e le prove si costruiscono il dato da sole senza passare dalla select vera.",
+      "prova": "Nella copia del sito nello scratchpad: npx vitest run tests/unit/zz-l02-gastronomia-come-la-legge-il-server.test.ts (prova nuova di S12: le stesse categorie, una volta come nelle prove e una come le legge il server); poi sul Postgres locale mycity_s12_l02, applicate le migrazioni, lo stesso spostamento Casa → Gastronomia/Sughi",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "vitest: con le categorie come nelle prove «mancanti» contiene «Allergeni» (verde); con le colonne che legge il server (id, name, slug, parent_id) la lista è vuota: AssertionError «expected [] to include 'Allergeni'» (1 failed | 1 passed). Postgres locale: ERROR «Un prodotto alimentare non si puo pubblicare senza dichiarare gli allergeni…» (funzione alimento_senza_dichiarazioni_non_si_pubblica).",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": "api-backend|sotto una radice con l'obbligo diversa da alimentari il modulo non vede l'obbligo: niente allergeni/ingredienti, la 363 rifiuta",
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-009",
+      "trovato_da": "L02",
+      "dimensione": "architettura",
+      "titolo": "Le regole nuove che confrontano gli attributi «come fa il database» non hanno nessuna prova: tolte quattro righe una alla volta, le 243 prove restano verdi",
+      "severita": "minore",
+      "file": "lib/products/prontoPerLaVendita.ts:154-157 · lib/products/prontoPerLaVendita.ts:169-177 · lib/products/prontoPerLaVendita.ts:698",
+      "descrizione": "Quattro righe nuove copiano in JavaScript il comportamento di Postgres: riga 156, `.trim()` in vuotoPerIlDatabase (imita btrim); riga 173, `.sort()` delle chiavi in jsonComeIlDatabase (per jsonb l'ordine non conta); riga 173, il filtro delle chiavi `undefined` (non arrivano nel jsonb); riga 698, in avvisoSullaPubblicazione una modifica di tipo 'dichiarazioni' senza niente da completare fa tacere la scheda. Mutate una alla volta nella copia, i 19 file di prova che importano prontoPerLaVendita (243 prove) restano verdi tutte e quattro le volte: nessuna prova copre allergeni fatti di soli spazi, attributi con le chiavi in un altro ordine, una chiave undefined, un ritocco a un alimento già completo nella chat.",
+      "impatto": "Se qualcuno «semplifica» jsonComeIlDatabase togliendo il sort, nessuna prova diventa rossa: la focaccia da 3,50 € di un forno, in vendita da prima dell'obbligo degli allergeni, risulterebbe «cambiata» se il modulo rimanda gli attributi in un altro ordine e non si salverebbe più nemmeno per un cambio di prezzo, mentre il database l'accetterebbe. Togliendo la riga 698 la chat mostrerebbe un avviso vuoto a ogni ritocco di un alimento completo.",
+      "fix": "Aggiungere a tests/unit/un-alimento-gia-in-vendita-si-salva-come-dice-il-database.test.tsx quattro casi (allergeni '   ' mancanti; {a,b} e {b,a} non sono un cambio; {x: undefined} e {} non sono un cambio; avvisoSullaPubblicazione su un alimento completo col peso cambiato restituisce null); meglio ancora una prova SQL nel banco locale che metta a confronto attributiDiversi con `IS DISTINCT FROM` su coppie jsonb.",
+      "causa_radice": "Una regola del database riscritta in JavaScript senza una prova che le metta a confronto: le prove nuove coprono i casi della storia, non i dettagli dell'imitazione.",
+      "prova": "Nella copia del sito nello scratchpad, una riga alla volta in lib/products/prontoPerLaVendita.ts (tolto .trim() a :156; tolto .sort() a :173; tolto .filter((k) => o[k] !== undefined) a :173; riga :698 commentata), poi npx vitest run sui 19 file di prova che importano prontoPerLaVendita (grep -rl prontoPerLaVendita tests/), poi file ripristinato",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Senza modifiche: 19 file, 243 prove passate. Con ciascuna delle quattro mutazioni: 19 file / 243 prove passate. Nessuna mutazione scoperta.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-010",
+      "trovato_da": "L03",
+      "dimensione": "qa-flussi",
+      "titolo": "Il debito del negozio dopo il bonifico del lunedì ha due strade senza prova: il bonifico segnato mentre il rimborso esce, e la quota che non si riesce a scrivere sull'ordine",
+      "severita": "minore",
+      "file": "lib/stripe/payout.ts:3347-3357 · lib/stripe/payout.ts:1740-1792 · tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts:83-119",
+      "descrizione": "La prova del debito copre solo il caso diritto: l'ordine è già PAID_MANUALLY quando lo si legge e la quota si scrive sull'ordine; lì le due cifre possibili del debito valgono uguale (quotaTolta.cents = sellerShare = 900) e lo stato letto all'inizio coincide con quello su cui la quota si scrive. (a) Riga 3355: se il debito lo decide lo stato letto all'inizio (order.payout_status) invece di quello su cui la quota è passata davvero, le prove restano verdi, ma nella corsa in cui Nicola segna «Bonifico fatto» mentre il rimborso esce il debito non si scrive. (b) Riga 3355: senza il ripiego `: sellerShare`, quando la scrittura della quota sull'ordine cade (addebitaQuotaVenditoreSeNonPagato torna «fermo», 0 centesimi) il debito si scrive a 0; le prove restano verdi, eppure lì il debito è l'unica traccia (seller_payout_reversed_cents resta 0).",
+      "impatto": "Ordine in contanti di Pane Quotidiano da 23 €, 18 € al negozio; lunedì 7/12 Nicola fa il bonifico; martedì 8/12 un reso da 11,50 € trova il database in timeout sulla scrittura della quota: oggi resta un debito di 9,00 €, l'unica traccia. Con la riga (b) cambiata il debito diventerebbe 0 (il controllo importo>0 lo respinge e l'avviso dice «NON scritto») e nessuna prova diventerebbe rossa; con la riga (a) cambiata sparirebbe un debito di 18,00 € nella corsa del rimborso pieno, sempre a prove verdi.",
+      "fix": "Aggiungere al file di prova del debito due casi (già scritti e verdi sul codice di oggi nella copia dello scratchpad): la corsa di R14-013 con expect su debiti_dei_negozi = 1 riga da 1800 e chiave dispute_d1; l'update della quota su orders che cade per timeout, con expect debito 900 e seller_payout_reversed_cents rimasto a 0.",
+      "causa_radice": "La prova del debito copre solo il caso in cui le varianti sbagliate danno lo stesso numero di quella giusta; i rami che distinguono cifra e stato non hanno un caso.",
+      "prova": "S=copia del sito nello scratchpad; cd $S && sed -i \"s|    const debito = await registraIlDebitoDelNegozio(admin, order.id, quotaTolta.cents > 0 ? quotaTolta.cents : sellerShare, chiave);|    const debito = order.payout_status === 'PAID_MANUALLY' ? await registraIlDebitoDelNegozio(admin, order.id, quotaTolta.cents > 0 ? quotaTolta.cents : sellerShare, chiave) : undefined;|\" lib/stripe/payout.ts && npx vitest run tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts tests/unit/onda3-r14-013-rimborso-pieno-e-bonifico-a-mano-segnato-in-quel-momento.test.ts tests/unit/onda3-r03-007-rimborso-dopo-il-bonifico-segnato-fatto.test.ts tests/unit/onda3-r03-006-la-quota-gia-tolta-non-si-toglie-due-volte.test.ts  (poi, ripristinato il file, la mutazione (b): sed -i 's|quotaTolta.cents > 0 ? quotaTolta.cents : sellerShare, chiave);|quotaTolta.cents, chiave);|' lib/stripe/payout.ts e gli stessi 4 file)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Mutazione (a): 4 file, 12 prove su 12 VERDI; la prova scritta nella copia (zz-l03-debito-nella-corsa.test.ts) è ROSSA con la mutazione («expected [] to have a length of 1 but got +0») e VERDE sul codice originale. Mutazione (b): 12 su 12 VERDI; la prova della copia (zz-l03-quota-sull-ordine-caduta.test.ts) ROSSA con la mutazione, VERDE sull'originale.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-011",
+      "trovato_da": "L03",
+      "dimensione": "qa-flussi",
+      "titolo": "La prova «lo stesso rimborso ripreso scrive un debito solo» non arriva mai alla scrittura del debito: resta verde anche togliendo il controllo dei doppioni",
+      "severita": "minore",
+      "file": "tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts:98-100 · lib/stripe/payout.ts:2469-2480 · lib/stripe/payout.ts:2944-2955",
+      "descrizione": "Nel test la seconda chiamata a refundOrder con la stessa chiave (return_r1) esce prima, alle righe 2944-2955, perché cosaMancaAlBonifico risponde «niente»: registraIlDebitoDelNegozio non viene chiamata una seconda volta (contato nella copia: una chiamata sola). Il controllo dei doppioni (riga 2471) e il ramo del vincolo unico 23505 (riga 2480) non sono mai provati: tolta la riga 2471 il finto database (che non applica il vincolo unico order_id+chiave) resta a 1 riga e la prova resta verde. Oggi in produzione la salva il vincolo unico della 999zl; quando si ripara S03-004 (la ripresa che non scrive il debito) la ripresa arriverà fino a questa funzione e questa prova non difenderà niente.",
+      "impatto": "Dopo la riparazione di S03-004, un reso da 11,50 € su Pane Quotidiano ripreso dopo un guasto passa due volte dal debito: con il controllo rotto e il vincolo assente (per esempio un database ricostruito senza la 999zl completa) si scriverebbero 18,00 € di debito invece di 9,00, a prove verdi.",
+      "fix": "Nella prova chiamare davvero due volte registraIlDebitoDelNegozio (una ripresa che arriva fino al debito, o un test diretto della funzione esportata) e far applicare al finto database il vincolo unico (order_id, chiave) con 23505, coprendo anche l'esito «gia_scritto» nell'avviso.",
+      "causa_radice": "La prova verifica il risultato finale (1 riga) senza controllare che il secondo passaggio raggiunga il codice che dovrebbe proteggerla.",
+      "prova": "S=copia del sito nello scratchpad; cd $S && sed -i \"s|    if (Array.isArray(gia) \\&\\& gia.length > 0) return { esito: 'gia_scritto' };|    // tolto|\" lib/stripe/payout.ts && npx vitest run tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Test Files 1 passed, Tests 3 passed: VERDE senza il controllo dei doppioni. Con un contatore nella copia: 1 sola chiamata a registraIlDebitoDelNegozio su due refundOrder.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-012",
+      "trovato_da": "L03",
+      "dimensione": "qa-flussi",
+      "titolo": "Se l'account del negozio non ha un indirizzo email, nessuna prova controlla che il «Nuovo ordine» non finisca in una coda da cui non partirà mai",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/posta-non-partita.ts:170-181 · lib/stripe/webhook/ordini.ts:460-463 · app/api/orders/cod/route.ts:2151",
+      "descrizione": "indirizzoNonLetto distingue due casi: lettura dell'indirizzo fallita (motivo presente) → il messaggio va in coda; account trovato ma senza indirizzo (errore null) → niente coda e l'avviso chiede «Avvisa tu il destinatario». La riga 171 (`motivo !== null && …`) decide fra i due. Togliendola, il messaggio va in coda anche per l'account senza indirizzo e l'avviso dice «È in coda: il sito la rimanda da solo»: i 5 file di prova della posta e del Nuovo ordine (carta, contanti, r11, i due r14-005) restano tutti verdi. Il ramo «lettura riuscita ma senza email» non ha nessun caso.",
+      "impatto": "Un ordine con carta il 10/12 a un negozio il cui account non ha email: oggi Nicola legge «Avvisa tu il destinatario» e telefona. Con la riga tolta leggerebbe «è in coda», il giro della posta non potrebbe mai spedirla e il negozio non saprebbe dell'ordine pagato; nessuna prova lo fermerebbe.",
+      "fix": "Aggiungere ai due test «il nuovo ordine … non salta se l'indirizzo del negozio non si legge» (carta e contanti) un caso con getUserById → { data: { user: { email: null } }, error: null }, con expect coda vuota e avviso con «Avvisa tu il destinatario».",
+      "causa_radice": "Le prove coprono «lettura con errore», «lettura che lancia» e «lettura riuscita con email», ma non il quarto esito che la funzione distingue.",
+      "prova": "S=copia del sito nello scratchpad; cd $S && sed -i 's|  const inCoda = motivo !== null \\&\\& (await mettiInCoda(destinatario, messaggio, `indirizzo non letto: ${motivo}`));|  const inCoda = await mettiInCoda(destinatario, messaggio, `indirizzo non letto: ${motivo}`);|' lib/stripe/webhook/posta-non-partita.ts && npx vitest run tests/unit/riparazione-r11-posta-spenta-carta.test.ts tests/unit/il-nuovo-ordine-in-contanti-non-salta-se-l-indirizzo-del-negozio-non-si-legge.test.ts tests/unit/il-nuovo-ordine-dalla-carta-non-salta-se-l-indirizzo-del-negozio-non-si-legge.test.ts tests/unit/onda3-cucitura-r14-005-i-tre-giri-chiusi.test.ts tests/unit/onda3-r14-005-nessun-giro-di-import.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Test Files 5 passed, Tests 24 passed: tutte VERDI con la mutazione. Controprova: rimettendo il vecchio return silenzioso in ordini.ts:460-463 il test della carta diventa ROSSO (2 su 24): quel percorso è difeso, questo no.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S12-013",
+      "trovato_da": "L03",
+      "dimensione": "architettura",
+      "titolo": "La riga della coda della posta si scrive in due funzioni copiate, col nome del modello ripetuto in tre file, e le due copie sono già diverse",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/posta-non-partita.ts:195-214 · lib/email/client.ts:286-316 · app/api/cron/send-emails/route.ts:248 · app/api/cron/send-emails/route.ts:532",
+      "descrizione": "mettiInCoda (posta-non-partita.ts:199-214) è dichiaratamente una copia di rimettiInCoda di lib/email/client.ts («lì non è esportata»). Il nome del modello è scritto a mano in tre posti: 'posta_rimandata' alla riga 204, POSTA_RIMANDATA in client.ts:286 e nel giro send-emails:248. Le copie sono già diverse: client.ts mette replyTo nei metadata e il giro lo legge (route.ts:532), la copia no; anche i messaggi di log differiscono. Una correzione alla riga della coda fatta in client.ts non arriva alla copia (per esempio quella chiesta dal difetto aperto «con la posta spenta l'avviso in coda perde la chiave di idempotenza»), e lo stesso per un nome di modello cambiato in un file solo.",
+      "impatto": "Il giorno in cui in client.ts si aggiunge la chiave di idempotenza alla riga della coda, il «Nuovo ordine» rimesso in coda da indirizzoNonLetto (carta e contanti) resta senza: un negozio come Pane Quotidiano può ricevere due volte lo stesso avviso, oppure la riga non viene riconosciuta dal giro se il nome cambia in un file solo.",
+      "fix": "Esportare da lib/email/client.ts una sola funzione che mette in coda e risponde se la riga è entrata (boolean), insieme alla costante POSTA_RIMANDATA; usarla in posta-non-partita.ts e importare la costante nel giro send-emails.",
+      "causa_radice": "Copia locale per non esportare una funzione privata: la stessa regola (la forma della riga di email_queue) ha due case.",
+      "prova": "grep -rn \"'posta_rimandata'\" app lib; diff <(sed -n 293,316p lib/email/client.ts) <(sed -n 199,214p lib/stripe/webhook/posta-non-partita.ts)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "Il nome del modello compare tre volte (client.ts:286, send-emails/route.ts:248, posta-non-partita.ts:204); replyTo è solo in client.ts:305 ed è letto in send-emails/route.ts:532.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "scartati": [],
+  "regressioni": [],
+  "ricontrolli": [],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 3,
+    "permesso_regista": null,
+    "usd": 11.48,
+    "usd_perche": null,
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 36,
+      "input": 74,
+      "scritti_cache": 191484,
+      "letti_cache": 6984235,
+      "uscita": 46744,
+      "entrata_totale": 7175793
+    },
+    "token_subagenti": {
+      "agenti": 3,
+      "agenti_misurati": 3,
+      "turni": 200,
+      "input": 400,
+      "scritti_cache": 479668,
+      "letti_cache": 22484137,
+      "uscita": 171125,
+      "entrata_totale": 22964205
+    },
+    "nota": "usd = usage.cost_usd di get_session senza id (11,48 $), letto prima delle ultime scritture del referto: comprende i tre aiutanti. Nessun verificatore: tutti i 13 difetti sono minori."
+  }
+}

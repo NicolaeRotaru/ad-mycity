@@ -1,0 +1,4 @@
+# lotto<TAB>file  (si legge con grep '^L01\t', mai per intero)
+L01	app/admin/segnalazioni/page.tsx
+L01	app/api/segnalazioni/route.ts
+L01	lib/account/cancellazione.ts

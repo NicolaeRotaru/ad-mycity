@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-03 23:37
+aggiornato: 2026-12-04 17:40
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🩻 **2026-12-04 16:55 — La radiografia larga del 4/12 è chiusa, con 506 difetti trovati.**
+>
+> Ci hanno lavorato quattordici sessioni in tre onde. Hanno guardato N8N, SDG, la macchina e il codice del sito. Quasi tutto non era mai stato radiografato. I bloccanti sono tre sul sito di SDG, due nella memoria della macchina e due falle riservate. I gravi sono 63. Il controllo finale è verde: tre prove a sorpresa su tre reggono. Costo 656 $ su 950, il 69%, più l'ultima regia. Niente è scritto nei registri: aspettano il sì di Nicola. La ricerca sul codice nuovo del sito ha trovato altri 98 difetti e aspetta il suo controllo finale. Alle 17:35 le domande per Nicola sono entrate nella coda, nelle carte dalla #297 alla #304. La più urgente è la #304, una falla di privacy: la scadenza per il Garante è domenica 7 dicembre alle 12:50. Nicola risponderà con le riparazioni. Resoconto: `consegne/audit/2026-12-04-radiografia-quattro-repo.md`.
 
 > ✅ **2026-12-03 23:37 — È nata la squadra che aiuta Nicola con i negozi.**
 >

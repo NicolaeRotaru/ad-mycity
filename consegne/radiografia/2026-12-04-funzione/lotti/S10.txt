@@ -1,0 +1,22 @@
+# lotto<TAB>file  (si legge con grep '^L01\t', mai per intero)
+L01	app/admin/preventivi/page.tsx
+L01	app/admin/prodotti-da-inserire/page.tsx
+L01	app/admin/products/new/page.tsx
+L01	app/admin/segnalazioni/page.tsx
+L01	app/admin/users/page.tsx
+L01	app/agente/clienti/page.tsx
+L01	app/agente/page.tsx
+L01	app/agente/tocca-a-sdg/page.tsx
+L01	app/preventivo/[codice]/(demo)/abbonamento/page.tsx
+L01	app/preventivo/[codice]/ConfermaAbbonamento.tsx
+L01	app/preventivo/[codice]/page.tsx
+L01	app/sell/page.tsx
+L01	components/admin/AdminSidebar.tsx
+L01	components/admin/PartitaIvaDalloStaff.tsx
+L01	components/agenti/AggiungiAttivita.tsx
+L01	components/agenti/MappaClienti.tsx
+L01	components/agenti/Resoconto.tsx
+L01	components/agenti/scheda.module.css
+L01	components/agenti/tocca-a-sdg.module.css
+L02	components/seller/ProductForm.tsx
+L02	components/StoreLocationPicker.tsx
