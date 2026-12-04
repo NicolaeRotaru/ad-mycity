@@ -1,22 +1,207 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:01",
+  "aggiornato": "2026-12-04 14:08",
   "finita": false,
   "lotti": [
-    {"id":"L01","esito":"in_corso","perche":null},{"id":"L02","esito":"in_corso","perche":null},{"id":"L03","esito":"in_corso","perche":null},
-    {"id":"L04","esito":"in_corso","perche":null},{"id":"L05","esito":"in_corso","perche":null},{"id":"L06","esito":"in_corso","perche":null},
-    {"id":"T01","esito":"in_corso","perche":null},{"id":"T02","esito":"in_corso","perche":null},{"id":"T03","esito":"in_corso","perche":null},
-    {"id":"T04","esito":"in_corso","perche":null},{"id":"T05","esito":"in_corso","perche":null},{"id":"T06","esito":"in_corso","perche":null},
-    {"id":"T07","esito":"in_corso","perche":null}
+    {
+      "id": "L01",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "T01",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "T02",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "T03",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "T04",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "T05",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "T06",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "T07",
+      "esito": "in_corso",
+      "perche": null
+    }
   ],
-  "copertura": {"file_letti_interi": [], "file_letti_in_parte": [], "file_eseguiti": [], "non_guardato": []},
+  "copertura": {
+    "file_letti_interi": [],
+    "file_letti_in_parte": [],
+    "file_eseguiti": [
+      {
+        "file": "migrations/*.sql (297)",
+        "comando": "bash tests/sql/harness/apply.sh mycity_q04_capo",
+        "esito": "297 applicate, 0 fallite, 31,7 s"
+      },
+      {
+        "file": "tests/unit (200 file a caso, seme 4122026)",
+        "comando": "npx vitest run <campione200> --reporter=json",
+        "esito": "1.058 prove verdi, 0 rosse, 54,7 s"
+      },
+      {
+        "file": "package-lock.json",
+        "comando": "npm audit --json; npm outdated --json",
+        "esito": "22 avvisi; 48 pacchetti indietro"
+      }
+    ],
+    "non_guardato": []
+  },
   "difetti": [],
   "semplificazioni": [],
   "scartati": [],
   "regressioni": [],
-  "numeri": [],
+  "numeri": [
+    {
+      "cosa": "migrazioni riapplicate da zero su Postgres 16 locale",
+      "valore": "297 applicate, 0 fallite, 31,7 s",
+      "comando": "bash tests/sql/harness/apply.sh mycity_q04_capo"
+    },
+    {
+      "cosa": "chiavi esterne senza indice (schema public)",
+      "valore": "0 su 139",
+      "comando": "psql: pg_constraint contype='f' contro pg_index (catalogo.sql)"
+    },
+    {
+      "cosa": "policy con auth.uid() fuori da (select …)",
+      "valore": "0 su 156 policy (102 usano auth.uid())",
+      "comando": "psql: pg_policies, conteggio occorrenze auth.uid() contro SELECT auth.uid()"
+    },
+    {
+      "cosa": "funzioni security definer senza search_path",
+      "valore": "0 su 143",
+      "comando": "psql: pg_proc prosecdef e proconfig"
+    },
+    {
+      "cosa": "tabelle public senza RLS",
+      "valore": "0 su 90",
+      "comando": "psql: pg_class relrowsecurity"
+    },
+    {
+      "cosa": "policy che chiamano is_admin() per riga, non racchiuso in select",
+      "valore": "34 policy su 31 tabelle (is_admin è STABLE e security definer)",
+      "comando": "psql: pg_policies ~ '(^|[^T] )is_admin\\('"
+    },
+    {
+      "cosa": "gruppi di policy permissive multiple sulla stessa tabella, ruolo e azione",
+      "valore": "13 (order_items SELECT ne ha 4)",
+      "comando": "psql: pg_policies group by tablename,cmd,roles having count(*)>1"
+    },
+    {
+      "cosa": "indici doppi",
+      "valore": "3 (daily_stories, shop_of_month, daily_drops)",
+      "comando": "psql: pg_index group by indrelid, indkey, indexprs, indpred"
+    },
+    {
+      "cosa": "funzioni ridefinite nelle migrazioni",
+      "valore": "189 funzioni distinte, 359 definizioni; 37 ridefinite almeno 3 volte (verify_delivery_code 9)",
+      "comando": "grep -oiE 'create (or replace )?function' migrations/*.sql | sort | uniq -c"
+    },
+    {
+      "cosa": "tabelle mai nominate dal codice dell'app",
+      "valore": "6 su 90: cashback_campaigns, daily_stories, kyc_file_da_togliere, product_views_daily, sponsored_tracking_rate, zone_codes",
+      "comando": "per ogni tabella: grep -rlE \"['\\\"`]<tabella>['\\\"`]\" app lib components middleware.ts scripts"
+    },
+    {
+      "cosa": "npm audit",
+      "valore": "22 avvisi: 1 critico (cross-spawn, indiretto), 6 alti (zod diretto, dompurify, ws, webpack-dev-middleware, storybook), 10 moderati, 5 bassi",
+      "comando": "npm audit --json (sulla copia con npm ci)"
+    },
+    {
+      "cosa": "npm outdated",
+      "valore": "48 pacchetti indietro, 30 di una versione maggiore (next 15→16, react 18→19, stripe 16→23, zod 3→4, eslint 8 fuori supporto)",
+      "comando": "npm outdated --json"
+    },
+    {
+      "cosa": "dipendenze mai importate",
+      "valore": "0 (i 5 sospetti sono plugin di eslint/vitest usati dalla configurazione)",
+      "comando": "grep degli import su app lib components scripts tests stories e config"
+    },
+    {
+      "cosa": "file di prova unitari",
+      "valore": "2.800 in tests/unit (più 177 SQL, 13 e2e, 3 integration)",
+      "comando": "find tests/unit -name '*.test.ts*'"
+    },
+    {
+      "cosa": "prove che leggono il sorgente come testo",
+      "valore": "677 usano readFileSync; 400 leggono un file sorgente; 135 lo leggono senza importare il codice (prova di sola parola)",
+      "comando": "python3 prove.py (regex readFileSync su app/lib/components/migrations, assenza di import da @/)"
+    },
+    {
+      "cosa": "tempo delle prove unitarie",
+      "valore": "campione casuale di 200 file: 1.058 prove verdi in 54,7 s su 4 core; stima suite intera ~13 min",
+      "comando": "npx vitest run <200 file, seme 4122026> --reporter=json"
+    },
+    {
+      "cosa": "prove quasi uguali",
+      "valore": "25 coppie con almeno il 60% delle righe uguali (1 sopra l'80%); 0 file identici",
+      "comando": "python3 prove.py (insiemi di righe normalizzate, Jaccard)"
+    },
+    {
+      "cosa": "rotte API senza nessuna prova che le nomini",
+      "valore": "5 su 161, nessuna che incassa (bozze-sito, invito-agente/stato, rehost-images, risposta alle recensioni, sito del negozio)",
+      "comando": "per ogni app/api/**/route.ts: grep del percorso in tests/"
+    },
+    {
+      "cosa": "cartella dei mockup",
+      "valore": "149 file, 28.589 righe, 3 MB; esclusa da tsconfig; citata in commenti da 8 file del codice e da 4 prove",
+      "comando": "find docs/mockup; grep -rl docs/mockup app lib components tests"
+    }
+  ],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
-  "conto": {"agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": ""}
+  "conto": {
+    "agenti": 0,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
