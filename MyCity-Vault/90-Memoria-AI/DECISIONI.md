@@ -2552,3 +2552,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Chi e quando:** Nicola, nella chat dell'AD, il 4/12 verso le 22:38: «Se è tutto fatto bene apri la pr e fai il marge».
 - **Cosa:** l'AD unisce la PR ad-mycity#1212, con i due registri scritti, il controllo finale della parte A, gli indizi coperti nei referti e la carta #326.
 - **Prima di unire:** i controlli su GitHub erano verdi, 14 su 14, senza conflitti con main. Il cancello del lotto qui diceva «si può consegnare», con un buco dichiarato: il controllo dei tipi del Pannello.
+
+## 2026-12-04 23:49 — Video con le clip vere: parte la prova pagata da 20 centesimi, il lancio vero aspetta (🔴 dentro la firma di Nicola)
+- **Chi e quando:** Nicola ha firmato un tetto di 3 $ su vast.ai, prova compresa («Clip video vere, tetto 3 $»). Poi, il 4/12 sera, ha risposto «via» al piano in due passi: prima la prova da 20 centesimi, poi il lancio vero, ognuno solo se il collaudo lo permette.
+- **Cosa dice il collaudo 4:** la prova si può fare; il lancio vero no. Il guardiano sulla scheda chiama vastai senza la conferma, il programma risponde «Aborted.» e la scheda resta accesa. In tre casi i 3 $ si possono superare (fino a 3,32 $ con file bloccati, senza limite se muoiono insieme programma e chiave della scheda).
+- **Cosa ho fatto:** prova partita alle 23:49:06. Scheda RTX PRO 4000 a 0,277 $/h, traffico gratis, credito prima 22,65 $. Programma ucciso con kill -9 subito dopo il noleggio. La scheda deve sparire da sola entro le 00:24; se c'è ancora alle 00:29, la distruggo a mano. Al peggio costa 0,19 $.
+- **Perché così:** la prova misura l'unica cosa che da qui non si vede, cioè se la chiave che vast.ai dà alla scheda basta a distruggerla. Il lancio vero aspetta la riparazione del guardiano (difetti R1–R8, li ripara il tecnico) e un nuovo collaudo fatto da un altro.
