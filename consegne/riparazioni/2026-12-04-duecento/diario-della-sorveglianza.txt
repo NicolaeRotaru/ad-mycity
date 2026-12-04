@@ -47,3 +47,18 @@
 2026-12-04 23:04 · R12 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
 2026-12-04 23:04 · onda 1 · prova-unione ⏳
 2026-12-04 23:04 · R04 · guardia 🔴 due prove comuni (api-ai-reviews-summary, la-pagella-del-negozio-nell-analisi) · referto ⏳ · unione ⏳ (non misurata) · rimesse alla base, voci in serve_file_altrui se cadono
+2026-12-04 23:10 · R01 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 23:10 · R02 · in lavoro · guardia ✅ · referto ⏳ 16 voci · unione (sotto) · nessuna
+2026-12-04 23:10 · R03 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 23:10 · R04 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-04 23:10 · R05 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-04 23:10 · R06 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 23:10 · R07 · in lavoro · guardia 🔴 · referto – · unione (sotto) · nessuna
+2026-12-04 23:10 · R08 · in lavoro · guardia ✅ · referto ⏳ 16 voci · unione (sotto) · nessuna
+2026-12-04 23:10 · R09 · in lavoro · guardia ✅ · referto ⏳ 6 voci · unione (sotto) · nessuna
+2026-12-04 23:10 · R10 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-04 23:10 · R11 · in lavoro · guardia ✅ · referto 🔴 5 voci · unione (sotto) · nessuna
+2026-12-04 23:10 · R12 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-04 23:10 · onda 1 · prova-unione ⏳
+2026-12-04 23:10 · R11 · referto 🔴 due difetti nuovi fuori forma · correzione chiesta
+2026-12-04 23:10 · R08 · spesa 31,63 $ letti da R08 (dato delle 23:01), oltre il limite di 25 $ · solo verify, referto e push, nessun altro giro
