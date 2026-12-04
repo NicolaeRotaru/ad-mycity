@@ -1,8 +1,15 @@
 ---
 tipo: archivio-azioni
-aggiornato: 2026-12-04 22:11
+aggiornato: 2026-12-04 22:16
 fonte: cervello/housekeeping-azioni.mjs
 ---
+
+# 🗄️ Archivio — le card già chiuse
+
+> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
+> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
+> Ultima pulizia: 2026-12-04 22:16 · 164 card totali.
+> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
 
 # 🗄️ Archivio — le card già chiuse
 
@@ -4500,3 +4507,63 @@ Cosa cambia: il cliente sceglie fra sette fasce che seguono gli orari veri dei n
 Se va bene: il sito pubblicato propone le fasce nuove, e il prossimo giro sono le email di annullo.
 
 Referto: `consegne/audit/2026-10-31-ondate-21-24-fasce-nuove.md` · richiesta del sito: https://github.com/NicolaeRotaru/mycity/pull/266
+
+---
+
+### ✅ #201 — Cancella il «Panificio Demo»: è una tua prova, e i clienti lo vedono come un negozio vero · ⏳ accodata 2026-10-10 12:05 · fatta 2026-12-04 22:20
+
+**Stato:** ✅ FATTO 2026-12-04 22:20. Ricontrollato in sola lettura il 2026-12-04 alle 22:20: nel database non ci sono più il negozio, i 4 prodotti e l'account del «Panificio Demo».
+
+> ⏰ **2026-10-27 15:20 — Hai scritto che l'hai creato tu e che si può cancellare.** Il comando è qui sotto, pronto. L'ho controllato in sola lettura: niente ordini, recensioni, conversazioni o file collegati.
+
+**In parole semplici.** Il «Panificio Demo» è un account di prova con 4 prodotti, approvato come un negozio vero. Il comando toglie in un colpo solo i 4 prodotti, il negozio e l'account.
+
+**Cosa cambia:** sul sito resta solo Pane Quotidiano, coi suoi 5 prodotti. La cancellazione non si può annullare: il negozio di prova non torna più.
+
+**Cosa devi fare tu.** Apri Supabase, poi «SQL Editor». Incolla il comando e premi «Run». Deve uscire una riga sola: 4 prodotti, «Panificio Demo» e l'indirizzo seller.demo@piacenza-demo.local. Se esce un errore, mandami la foto e non riprovare.
+
+```sql
+with prodotti as (
+  delete from public.products
+  where seller_id = '44444444-4444-4444-4444-aaaaaaaa0001'
+  returning name
+),
+negozio as (
+  delete from public.profiles
+  where id = '44444444-4444-4444-4444-aaaaaaaa0001'
+  returning store_name
+),
+account as (
+  delete from auth.users
+  where id = '44444444-4444-4444-4444-aaaaaaaa0001'
+  returning email
+)
+select
+  (select count(*) from prodotti) as prodotti_cancellati,
+  (select store_name from negozio) as negozio_cancellato,
+  (select email from account) as account_cancellato;
+```
+
+**Se va bene:** scrivimi «fatto 201» e lo ricontrollo nel database.
+
+**Cosa non ho verificato:** se nel magazzino delle foto ci sono immagini del negozio salvate con un nome diverso dal suo codice. Col suo codice non ne ho trovata nessuna.
+
+> 📜 **Storia.** 12/10 17:55: l'account nasce il 5/9 da un programma, insieme ad altri due di prova; il 7/9 alle 21:37 qualcuno ci entra, tre minuti dopo un accesso dal tuo account. 26/10 09:05: hai detto di toglierlo prima della chiave. 27/10: hai confermato che eri tu.
+
+---
+
+### ✅ #195 — Metti su Vercel la variabile del mittente delle email, prima di unire · ⏳ accodata 2026-09-06 19:10 · fatta 2026-12-04 22:20
+
+**Stato:** ✅ FATTO 2026-12-04 22:20. Ricontrollato il 2026-12-04 alle 22:20: su Vercel, fra le variabili di produzione del progetto mycity, c'è RESEND_FROM (solo il nome, il valore non l'ho letto).
+
+**In parole semplici.** Da oggi, se manca l'indirizzo da cui partono le email, la posta non parte più in silenzio da un mittente finto: si ferma e lo scrive nel semaforo della salute. È la scelta giusta, perché una posta che parte da un dominio inventato viene buttata dal destinatario e noi non lo sappiamo.
+
+**Cosa cambia:** ha lo stesso rovescio della card #193. Se quella variabile in produzione non c'è, dopo l'unione le email di servizio smettono di partire — conferma d'ordine, ordine pronto, ordine consegnato.
+
+**C'è un motivo concreto per sospettare che manchi.** Il manuale del progetto insegna da sempre il nome `RESEND_FROM_EMAIL`. Il codice legge `RESEND_FROM`. Chi ha configurato Vercel leggendo il manuale ha messo il nome sbagliato.
+
+**Cosa devi fare tu.** Su Vercel, progetto `mycity`, Settings, Environment Variables: controlla che fra quelle di Production ci sia `RESEND_FROM`, con dentro un indirizzo su un dominio che Resend ha verificato. Se trovi `RESEND_FROM_EMAIL`, è quello il problema: va aggiunta quella giusta.
+
+Te lo chiedo perché da qui le variabili di Vercel non le posso leggere.
+
+**Se va bene:** unisco, e il semaforo della salute inizia a sorvegliare quella variabile da solo.
