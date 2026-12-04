@@ -17,7 +17,7 @@ Uscita: 0 tutte le scene buone e ingrandite; 1 qualche scena da rifare, mancante
 2 uso sbagliato, tetto o prezzo; 3 il programma è caduto, è stato interrotto, o ComfyUI è bloccato (esito.json lo dice: `stato`).
 Non usa chiavi: i modelli sono pubblici. Nessun pezzo si cancella: le varianti scartate restano accanto alla vincitrice.
 """
-import argparse, hashlib, http.client, json, math, os, re, shlex, shutil, signal, subprocess, sys, time, traceback, urllib.request, urllib.error, uuid
+import argparse, hashlib, http.client, json, math, os, re, shlex, shutil, signal, subprocess, sys, time, traceback, urllib.request, urllib.error, urllib.parse, uuid
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, '..', 'giudice'))
@@ -73,9 +73,9 @@ def leggi_argomenti(argv=None):
     g = a.add_argument_group('guardiano (lo lancia avvia.sh, non a mano)')
     g.add_argument('--guardiano', action='store_true', help='non lavora: aspetta la fine dei minuti pagati e spegne la scheda')
     g.add_argument('--acceso-alle', type=float, default=None, help='quando la scheda è stata accesa (secondi dall\'epoca); di serie adesso')
-    g.add_argument('--margine-s', type=float, default=60.0, help='secondi di tolleranza dopo i minuti pagati prima di spegnere')
-    g.add_argument('--riprova-s', type=float, default=20.0, help='ogni quanto riprova a spegnere se non ci riesce')
-    g.add_argument('--ultima-difesa', default='kill -TERM 1', help='comando di ultima difesa dopo 3 spegnimenti falliti (non verificato su vast.ai)')
+    g.add_argument('--margine-s', type=float, default=0.0, help='secondi dopo i minuti pagati prima di distruggere (lancia.mjs scrive il suo, MARGINE_GUARDIANO_S: di serie 0, il guardiano è l\'ultima rete, non il primo)')
+    g.add_argument('--riprova-s', type=float, default=20.0, help='ogni quanto riprova a distruggere se non ci riesce')
+    g.add_argument('--ultima-difesa', default='kill -TERM 1', help='comando di ultima difesa dopo 3 distruzioni fallite (non verificato su vast.ai)')
     return a.parse_args(argv)
 
 
@@ -96,11 +96,9 @@ def numeri_del_lavoro(L):
     vero = os.environ.get('TRAFFICO_VERO')  # il traffico della scheda NOLEGGIATA, in dollari, passato da lancia.mjs (terzo collaudo, L2)
     if vero not in (None, ''):
         try:
-            if not e_numero(traffico):
-                return None, f'il costo del traffico scritto nel lavoro ({traffico}) non è un numero sensato: ripreparalo'
             if not e_numero(float(vero)):
                 return None, f'TRAFFICO_VERO ({vero!r}) non è un numero'
-            traffico = max(float(traffico), float(vero))  # il più alto dei due: il traffico della scheda scelta può costare più di quello del preventivo
+            traffico = float(vero)  # R2: il traffico VERO della scheda noleggiata, lo stesso numero con cui lancia.mjs ferma il lavoro (così il guardiano scatta DOPO di lui)
         except ValueError:
             return None, f'TRAFFICO_VERO ({vero!r}) non è un numero'
     if not e_numero(traffico) or traffico < 0 or traffico >= tetto:
@@ -194,13 +192,37 @@ class Esito:
 
 
 # --- il guardiano: spegne la scheda a tempo scaduto, qualunque cosa succeda a esegui.py -------------------------------
-def comando_spegnimento():
-    """Il comando di vast.ai per DISTRUGGERE questa istanza da dentro (docs.vast.ai: la chiave dell'istanza agisce solo su lei).
-    Distruggere e non fermare: una scheda ferma continua a pagare il disco (terzo collaudo, L2)."""
+def puo_distruggere():
+    """Il guardiano può agire solo con la chiave che vast.ai mette da sé nell'istanza (CONTAINER_ID e CONTAINER_API_KEY)."""
+    return bool(os.environ.get('CONTAINER_ID') and os.environ.get('CONTAINER_API_KEY'))
+
+
+def distruggi_istanza():
+    """DISTRUGGE questa istanza con la stessa chiamata del ponte (scheda/ponte.py): DELETE su vast.ai con la chiave dell'istanza,
+    senza il programma `vastai` (quarto collaudo, R1: `vastai destroy instance` senza -y chiede «[y/N]», legge l'ingresso vuoto,
+    scrive «Aborted.» ed esce 0, e il guardiano si crederebbe riuscito). Distruggere e non fermare: una scheda ferma paga il disco.
+    Riuscita SOLO con la risposta 200 e `success` vero nel JSON, oppure 404 (già sparita). Ritorna (riuscita, descrizione): mai la chiave."""
     cid, chiave = os.environ.get('CONTAINER_ID'), os.environ.get('CONTAINER_API_KEY')
     if not cid or not chiave:
-        return None
-    return ['vastai', 'destroy', 'instance', cid, '--api-key', chiave]
+        return False, 'mancano CONTAINER_ID o CONTAINER_API_KEY'
+    url = os.environ.get('VAST_API', 'https://console.vast.ai/api/v0').rstrip('/') + '/instances/' + urllib.parse.quote(cid, safe='') + '/'
+    richiesta = urllib.request.Request(url, method='DELETE', headers={'Authorization': 'Bearer ' + chiave, 'Accept': 'application/json'})
+    try:
+        with urllib.request.urlopen(richiesta, timeout=30) as r:
+            corpo = r.read(4000).decode('utf-8', 'replace')
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return True, 'già sparita (404)'
+        return False, f'vast.ai ha risposto {e.code}'
+    except (OSError, ValueError) as e:
+        return False, f'chiamata non riuscita ({type(e).__name__}: {e})'
+    try:
+        j = json.loads(corpo)
+    except ValueError:
+        return False, f'risposta senza JSON: {corpo[:120]!r}'
+    if isinstance(j, dict) and j.get('success') is True:
+        return True, 'success vero'
+    return False, f'200 ma success non vero: {corpo[:120]!r}'
 
 
 def guardiano(a):
@@ -217,7 +239,7 @@ def guardiano(a):
     cartella = os.path.dirname(os.path.abspath(a.lavoro))
     stato = os.path.join(cartella, 'guardiano.json')
     json.dump({'pid': os.getpid(), 'acceso_alle': acceso, 'scade_alle': scade, 'pagato_s': round(pagato_s, 1),
-               'spegnimento': 'vastai destroy instance' if comando_spegnimento() else 'NESSUNO: spegni a mano'},
+               'spegnimento': 'DELETE su vast.ai con la chiave dell\'istanza' if puo_distruggere() else 'NESSUNO: spegni a mano'},
               open(stato, 'w'), allow_nan=False)
     print(f'guardiano acceso (pid {os.getpid()}): spegne la scheda fra {max(0, scade - time.time()):.0f} s', flush=True)
     while time.time() < scade:
@@ -225,17 +247,13 @@ def guardiano(a):
     print('⏱️ I MINUTI PAGATI DAL TETTO SONO FINITI: SPENGO LA SCHEDA', flush=True)
     falliti = 0
     while True:
-        cmd = comando_spegnimento()
-        if cmd:
-            try:
-                r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-                print(f'spegnimento: uscita {r.returncode} {(r.stdout or r.stderr)[-300:]}', flush=True)
-                if r.returncode == 0:
-                    return 0
-            except (OSError, subprocess.SubprocessError) as e:
-                print(f'spegnimento: non riesce ({e})', flush=True)
+        if puo_distruggere():
+            riuscita, come = distruggi_istanza()
+            print(f'distruzione: {"riuscita" if riuscita else "NON riuscita"} ({come})', flush=True)
+            if riuscita:
+                return 0
         else:
-            print('❌ SPEGNIMENTO IMPOSSIBILE: mancano CONTAINER_ID o CONTAINER_API_KEY. DISTRUGGI LA SCHEDA A MANO: vastai destroy instance <ID dell\'istanza>', flush=True)
+            print('❌ DISTRUZIONE IMPOSSIBILE: mancano CONTAINER_ID o CONTAINER_API_KEY. DISTRUGGI LA SCHEDA A MANO: vastai destroy instance <ID dell\'istanza> (con -y), oppure il pulsante nel pannello di vast.ai', flush=True)
         falliti += 1
         if falliti == 3:
             print(f'ultima difesa: {a.ultima_difesa}', flush=True)
@@ -830,7 +848,7 @@ def main(argv=None):
     if not arrivata_in_fondo:
         print(f"❌ il lavoro NON è arrivato in fondo: {esito.d['stato']} · {esito.d['errore']}", flush=True)
     print('ℹ️  la scheda NON si spegne da sola alla fine di questo programma: riporta a casa uscite/ ed esito.json, poi spegnila '
-          '(vastai destroy instance $CONTAINER_ID --api-key $CONTAINER_API_KEY). Il guardiano la distrugge comunque a minuti finiti.', flush=True)
+          '(vastai destroy instance $CONTAINER_ID --api-key $CONTAINER_API_KEY -y). Il guardiano la distrugge comunque a minuti finiti.', flush=True)
     return esito.d['uscita']
 
 
