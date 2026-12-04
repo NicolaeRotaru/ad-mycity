@@ -1,0 +1,94 @@
+{
+ "origine": "F-donna-parlato.mp3 (ElevenLabs v3, voce A, testo parlato in una tirata sola)",
+ "durata": 29.14,
+ "tolte": [
+  "Allora lo sai...",
+  "E a gennaio la gente esce meno.",
+  "Ecco:"
+ ],
+ "battute": [
+  {
+   "testo": "Hai un negozio a Piacenza?",
+   "t": 0.07,
+   "fine": 1.5
+  },
+  {
+   "testo": "il sei gennaio queste luci si spengono.",
+   "t": 1.845,
+   "fine": 4.205,
+   "punti": {
+    "queste": 2.875,
+    "si spengono": 3.665
+   }
+  },
+  {
+   "testo": "Però tu la serranda la alzi lo stesso.",
+   "t": 4.49,
+   "fine": 6.89,
+   "punti": {
+    "la alzi": 5.73
+   }
+  },
+  {
+   "testo": "con MyCity i tuoi clienti possono ordinarti qualcosa anche quando sei chiuso.",
+   "t": 7.175,
+   "fine": 12.135,
+   "punti": {
+    "possono": 8.365,
+    "ordinarti": 9.045,
+    "anche": 10.665
+   }
+  },
+  {
+   "testo": "Entrare non ti costa niente.",
+   "t": 12.4,
+   "fine": 14.18
+  },
+  {
+   "testo": "Paghi il dieci per cento solo su quello che vendi con noi.",
+   "t": 14.465,
+   "fine": 17.635,
+   "punti": {
+    "solo": 15.795
+   }
+  },
+  {
+   "testo": "La pagina te la prepariamo noi,",
+   "t": 17.92,
+   "fine": 19.65
+  },
+  {
+   "testo": "e le consegne le facciamo noi.",
+   "t": 19.805,
+   "fine": 21.345
+  },
+  {
+   "testo": "E i clienti...",
+   "t": 21.63,
+   "fine": 22.54
+  },
+  {
+   "testo": "restano tuoi.",
+   "t": 22.905,
+   "fine": 23.825
+  },
+  {
+   "testo": "La tua vetrina può restare accesa.",
+   "t": 24.11,
+   "fine": 25.95
+  },
+  {
+   "testo": "Scrivici ENTRO,",
+   "t": 26.235,
+   "fine": 27.535,
+   "punti": {
+    "ENTRO": 26.975
+   }
+  },
+  {
+   "testo": "in privato.",
+   "t": 27.69,
+   "fine": 28.44
+  }
+ ]
+}

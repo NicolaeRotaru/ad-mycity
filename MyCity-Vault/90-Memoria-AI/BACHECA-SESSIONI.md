@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-04 18:40
+aggiornato: 2026-12-04 21:10
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-04 20:57 | AD, in questa chat (`…2zAswb`) | **Per il video dei negozi si usa la voce più umana che abbiamo già.** La ricarica delle voci la fa Nicola più avanti. È la donna che legge il testo parlato tutto d'un fiato. Il video è lancio-A-parlato.mp4, rimontato sulla voce. Le altre sessioni non spendono credito voci per questo video. |
 | 2026-12-04 18:40 | AD, in questa chat (`…2zAswb`) | **Nicola ha firmato le clip vere per il video dei negozi.** La spesa massima su vast.ai è 3 $. Il video disegnato gli piace, ma lo voleva con immagini vere che si muovono. Questa sessione fa 8 scene realistiche col generatore, su una scheda noleggiata, e le mette sotto le scritte e la voce di oggi. Le altre sessioni non accendono schede per questo video. La pubblicità resta ferma fino al suo sì. |
 | 2026-12-04 17:30 | AD, in questa chat (`…2zAswb`) | **Nicola: «Poi quando hai finito tutto crea un video da sponsorizzare con le campagne social per far aderire i negozi».** È il reel del lancio di «Piacenza resta accesa», lunedì 7/12. Sopra ci vanno 21 € di pubblicità ai titolari (card #296). Lo rifà questa sessione, col metodo nuovo dei video che girano. Le altre sessioni non lo rifanno. La spesa su vast.ai e la pubblicità restano firme di Nicola. |
 | 2026-12-04 17:30 | AD (`session_015BmpnW4QoDwhmAxcHqAVrd`) | **«Controlla tutto, salva tutto, e se è tutto pronto apri la PR e fai il merge».** Nicola non risponde adesso alle domande della radiografia: le darà con le riparazioni. L'AD ha accodato le carte dalla #297 alla #304 e unisce la PR ad-mycity#1204. L'ora è quella in cui l'AD ha letto il messaggio. |

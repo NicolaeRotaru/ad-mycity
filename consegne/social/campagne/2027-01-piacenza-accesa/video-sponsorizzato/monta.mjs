@@ -1,12 +1,15 @@
 // Monta il video sponsorizzato «Piacenza resta accesa», versione A.
 // Uso (da questa cartella): node monta.mjs apertura1|apertura3 [--voce A|C] [--prova] [--out file.mp4]
+//        node monta.mjs parlato [--prova]: la voce parlata in una tirata sola (4/12, la più umana); il video segue la voce,
+//        ogni inquadratura parte sulla sua frase (voci/mc-2026-12-07-campagna-parlato/battute.json, fatto da prove-voce/parlato.py)
+//        node monta.mjs vero --parlato --clip <cartella uscite>: lo stesso sopra le clip vere
 //        --voce A|C: la voce umana scelta da Nicola il 4/12 (senza: la voce Kokoro di prima); le inquadrature si allungano quanto serve alla voce
 //        node monta.mjs vero --clip <cartella uscite> [--prova] [--out file.mp4]   (scritte trasparenti sopra le clip vere)
 // Serve: Playwright (PLAYWRIGHT_PATH se non è nel path), ffmpeg, e le voci già registrate.
 // Non modifica il motore: usa solo illustrazioni-mycity.js (le vie) e le voci/musica già nella cartella studio-social.
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const require = createRequire(import.meta.url);
@@ -14,7 +17,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const QUI = dirname(fileURLToPath(import.meta.url));
 const STUDIO = resolve(QUI, '../../../../../creativi/studio-social');
 const nome = process.argv[2];
-if (!['apertura1', 'apertura3', 'vero'].includes(nome)) { console.error('Uso: node monta.mjs apertura1|apertura3 [--prova] [--out file.mp4]\n     node monta.mjs vero --clip <cartella uscite> [--prova] [--out file.mp4]'); process.exit(2); }
+if (!['apertura1', 'apertura3', 'vero', 'parlato'].includes(nome)) { console.error('Uso: node monta.mjs apertura1|apertura3|parlato [--prova] [--out file.mp4]\n     node monta.mjs vero --clip <cartella uscite> [--prova] [--out file.mp4]'); process.exit(2); }
 const VERO = nome === 'vero';
 const PROVA = process.argv.includes('--prova');
 const oi = process.argv.indexOf('--out');
@@ -25,8 +28,11 @@ const SEGNAPOSTO = !!CLIP && /segnaposto/.test(CLIP);
 const vi = process.argv.indexOf('--voce');
 const VOCE = vi > 0 ? process.argv[vi + 1] : null;
 if (VOCE && !['A', 'C'].includes(VOCE)) { console.error('--voce vuole A o C'); process.exit(2); }
-const SUFFISSO = VOCE ? '-voce' + VOCE : '';
-const USCITA = resolve(oi > 0 ? process.argv[oi + 1] : join(QUI, (VERO ? (SEGNAPOSTO ? 'lancio-A-vero-segnaposto' : 'lancio-A-vero') : nome === 'apertura1' ? 'lancio-A-apertura1' : 'lancio-A-apertura3') + SUFFISSO + '.mp4'));
+const PARLATO = nome === 'parlato' || process.argv.includes('--parlato');
+if (PARLATO && VOCE) { console.error('--voce e la voce parlata non vanno insieme'); process.exit(2); }
+const SUFFISSO = VOCE ? '-voce' + VOCE : (PARLATO && VERO ? '-parlato' : '');
+const VERSIONE = PARLATO ? 'parlato' : VERO ? 'apertura1' : nome;
+const USCITA = resolve(oi > 0 ? process.argv[oi + 1] : join(QUI, (VERO ? (SEGNAPOSTO ? 'lancio-A-vero-segnaposto' : 'lancio-A-vero') : nome === 'parlato' ? 'lancio-A-parlato' : nome === 'apertura1' ? 'lancio-A-apertura1' : 'lancio-A-apertura3') + SUFFISSO + '.mp4'));
 
 // ——— Quale clip sta sotto ogni inquadratura (versione vera) ———
 // scena = id della clip; ss = da dove parte (s); v = velocità (1 normale, 0,8 più lenta); z = ingrandimento; px/py = dove ritagliare (0 sinistra/alto … 1 destra/basso); flip = specchio
@@ -51,10 +57,11 @@ const SOTTO = {
   chat:       { scena: 'telefono',  ss: 1.3, v: 1.0, z: 1.3, px: 0.5, py: 0.7 },
 };
 
-const TMP = join(QUI, '_tmp-' + nome + (SEGNAPOSTO ? '-sp' : '')); mkdirSync(TMP, { recursive: true });
+const TMP = join(QUI, '_tmp-' + nome + (SEGNAPOSTO ? '-sp' : '') + (PARLATO && VERO ? '-parlato' : '')); mkdirSync(TMP, { recursive: true });
 const FPS = 30;
 const VO = join(STUDIO, 'voci/mc-2026-12-07-campagna' + (VOCE ? '-voce' + VOCE : ''));
 const FILE = { f0: `${VO}/0.mp3`, f1: `${VO}/1.mp3`, f2: `${VO}/2.mp3`, f3: `${VO}/3.mp3`, f4: `${VO}/4.mp3`, f5: `${VO}/5.mp3`, f6: `${VO}/6.mp3`, f7: `${VO}/7.mp3`,
+  intera: join(STUDIO, 'voci/mc-2026-12-07-campagna-parlato/intera.mp3'),
   n0: join(QUI, 'voci-apertura3/0.mp3'), n1: join(QUI, 'voci-apertura3/1.mp3'), f5b: join(QUI, 'voci-apertura3/5-solo-consegne.mp3') };
 const ff = (...a) => execFileSync('ffmpeg', ['-y', '-nostdin', '-loglevel', 'error', ...a], { maxBuffer: 1 << 28 });
 const misura = (f, filtro) => { try { execFileSync('ffmpeg', ['-nostdin', '-i', f, '-af', filtro, '-f', 'null', '-'], { stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { throw e; } };
@@ -65,7 +72,23 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, de
 await page.goto(pathToFileURL(join(QUI, 'montaggio.html')).href);
 await page.evaluate(async () => { await Promise.all(['800 50px Fraunces', '900 50px Fraunces', '800 50px Inter', '700 50px Inter'].map((x) => document.fonts.load(x))); await document.fonts.ready; });
 if (VERO) await page.evaluate(() => window.setVero(true));
-let piano = await page.evaluate((n) => window.versione(n), VERO ? 'apertura1' : nome);
+let piano = await page.evaluate((n) => window.versione(n), VERSIONE);
+if (PARLATO) {
+  // Il video segue la voce: ogni inquadratura comincia 0,1 s prima della sua frase (il taglio un attimo prima della parola si legge meglio).
+  // via2 parte prima di «queste» perché il primo taglio deve cadere entro 2,5 s; le tre vetrine si spengono su «si spengono».
+  const B = JSON.parse(readFileSync(join(dirname(FILE.intera), 'battute.json'), 'utf8')).battute;
+  const quando = (chi) => { for (const b of B) { if (b.punti && chi in b.punti) return b.punti[chi]; if (b.testo.startsWith(chi)) return b.t; } throw new Error('Nella voce parlata manca: ' + chi); };
+  const AGGANCI = [['via1', null], ['via2', 'queste', -0.45], ['serranda1', 'Però'], ['negozio', 'la alzi'], ['via3', 'con MyCity'], ['via4', 'ordinarti'], ['luna', 'anche'],
+    ['zero', 'Entrare'], ['dieci', 'Paghi'], ['sacchetto', 'solo'], ['pagina', 'La pagina'], ['pacco', 'e le consegne'], ['clienti', 'E i clienti'], ['via5', 'La tua vetrina'], ['chat', 'Scrivici']];
+  const t0 = AGGANCI.map(([, chi, anticipo]) => (chi ? quando(chi) + (anticipo ?? -0.1) : 0));
+  const fine = B[B.length - 1].fine + 0.9; // la voce finisce, il marchio resta ancora un respiro
+  const durate = Object.fromEntries(AGGANCI.map(([id], i) => [id, +((i + 1 < t0.length ? t0[i + 1] : fine) - t0[i]).toFixed(3)]));
+  const via2 = t0[1], spegni = quando('si spengono');
+  const luciVia2 = [0.07, 0.25, 0.43].map((r) => +(spegni + r - via2).toFixed(3));
+  if (Object.values(durate).some((d) => d < 0.6)) throw new Error('Un\'inquadratura verrebbe più corta di 0,6 s: ' + JSON.stringify(durate));
+  piano = await page.evaluate(([n, a, l]) => window.versione(n, a, l), [VERSIONE, durate, luciVia2]);
+  console.log('voce parlata: inquadrature', durate, 'luci via2', luciVia2);
+}
 if (VOCE) {
   // ogni voce deve finire prima che parta la successiva, con 0,25 s d'aria: se non ci sta, si allungano in proporzione
   // le inquadrature fra il suo aggancio e quello dopo. Mai accorciare e mai accelerare la voce (Nicola: «si mangia le parole»).
@@ -78,7 +101,7 @@ if (VOCE) {
     const spazio = fine - v.t, serve = durataFile(FILE[v.file]) + 0.25;
     if (serve > spazio) { const k = (serve - spazio) / tratto.reduce((a, s) => a + s.d, 0); for (const s of tratto) allunga[s.id] = +(s.d * (1 + k)).toFixed(3); }
   });
-  if (Object.keys(allunga).length) { piano = await page.evaluate(([n, a]) => window.versione(n, a), [VERO ? 'apertura1' : nome, allunga]); console.log('voce ' + VOCE + ': inquadrature allungate', allunga); }
+  if (Object.keys(allunga).length) { piano = await page.evaluate(([n, a]) => window.versione(n, a), [VERSIONE, allunga]); console.log('voce ' + VOCE + ': inquadrature allungate', allunga); }
 }
 const D = piano.durata;
 console.log(`${nome}: ${piano.shots.length} inquadrature, ${D.toFixed(2)} s`);
@@ -120,8 +143,9 @@ const voce = join(TMP, 'voce.wav'), mus = join(TMP, 'musica.wav'), fru = join(TM
     ff(...i3, '-filter_complex', `${f3.join(';')};${cl.map((_, i) => `[c${i}]`).join('')}amix=inputs=${cl.length}:normalize=0:duration=longest,apad=whole_dur=${D}[o]`, '-map', '[o]', '-t', D.toFixed(3), join(TMP, 'clac.wav'));
   } else ff('-f', 'lavfi', '-t', D.toFixed(3), '-i', 'anullsrc=r=48000:cl=stereo', join(TMP, 'clac.wav'));
   const lv = lufs(voce), lm = lufs(mus), lf = lufs(fru);
-  // musica = voce − 7 dB ; fruscii = voce − 13 dB (restano un accento, non un rumore)
-  const gm = (lv - 7) - lm, gf = (lv - 13) - lf;
+  // musica = voce − 7 dB ; fruscii = voce − 13 dB (restano un accento, non un rumore).
+  // Voce parlata: musica − 10 e fruscii − 15, perché una voce viva si sente nei respiri e nelle pause, e la musica alta li copre.
+  const gm = (lv - (PARLATO ? 10 : 7)) - lm, gf = (lv - (PARLATO ? 15 : 13)) - lf;
   console.log(`LUFS voce ${lv} musica ${lm} fruscii ${lf} → guadagni ${gm.toFixed(1)} / ${gf.toFixed(1)} dB`);
   ff('-i', voce, '-i', mus, '-i', fru, '-i', join(TMP, 'clac.wav'), '-filter_complex', `[1:a]volume=${gm.toFixed(2)}dB[m];[2:a]volume=${gf.toFixed(2)}dB[f];[3:a]volume=-9dB[c];[0:a][m][f][c]amix=inputs=4:normalize=0:duration=first[o]`, '-map', '[o]', mix);
 }

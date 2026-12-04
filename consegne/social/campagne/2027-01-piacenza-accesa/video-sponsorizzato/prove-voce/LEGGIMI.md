@@ -23,6 +23,7 @@ tipo: prove-voce
 | `C-uomo.mp3` | uomo | 3,6 | tutte |
 | `D-donna-seconda-scelta.mp3` | donna, un altro motore | 2,9 | tutte |
 | `E-terza-scelta.mp3` | un terzo motore, voce di base | 3,7 | non misurate |
+| `F-donna-parlato.mp3` | la donna A, col testo scritto come si parla e letto tutto d'un fiato (34 s) | 3,4 | non misurate: il credito era finito |
 
 Le frasi sono: «Il sei gennaio queste luci si spengono. E arriva gennaio. La gente esce meno. Ma la serranda la alzi lo stesso. La tua vetrina può restare accesa. Scrivici ENTRO.»
 
@@ -32,3 +33,18 @@ Le frasi sono: «Il sei gennaio queste luci si spengono. E arriva gennaio. La ge
 - Costo: zero, rientrano nella quota gratuita dell'AI Gateway. Gemini TTS chiede credito a pagamento e non è stato usato.
 - «Quanto sale e scende»: deviazione standard dell'altezza della voce, in semitoni, misurata da `tono.py`. «Parole capite»: trascrizione con `fish-audio/transcribe-2-pro`, tutte le parole giuste per A, B, C, D e per la voce di oggi.
 - Per rifarle: `NODE_USE_ENV_PROXY=1 node voce.mjs elevenlabs/eleven-v3 <voce> <file.mp3> "<testo>"`.
+
+## La voce scelta (2026-12-04 21:10)
+
+Alle 20:57 Nicola ha detto di usare la voce più umana che abbiamo, perché la ricarica la fa più avanti. È la F. Il testo parlato sta in `testo-parlato.txt`.
+
+`parlato.py` la prepara per il video:
+
+- toglie tre frasi lungo le pause, per stare sotto i 30 secondi: «Allora lo sai…», «E a gennaio la gente esce meno.» ed «Ecco:»;
+- accorcia le pause lunghe a circa 0,3 secondi, tenendo l'inizio e la fine di ognuna, così i respiri restano;
+- scalda un poco il timbro e aggiunge una stanza leggera.
+
+Non accelera niente e non taglia dentro le parole. Dentro ogni pausa la voce montata resta sotto −41 dB, mentre quando parla sta intorno a −14.
+
+Il risultato va in `creativi/studio-social/voci/mc-2026-12-07-campagna-parlato/`, con `intera.mp3` e `battute.json`, cioè dove comincia ogni frase. Il comando è `python3 -I parlato.py F-donna-parlato.mp3 <cartella>`. Il montaggio si fa con `node monta.mjs parlato`.
+

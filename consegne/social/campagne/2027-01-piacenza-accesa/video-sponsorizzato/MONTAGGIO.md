@@ -8,6 +8,15 @@
 
 **Cosa non ho verificato.** Nessuno ha ascoltato l'audio. Abbiamo misurato solo il volume e il rapporto fra voce e musica. I «clac» delle luci e i fruscii sono suoni sintetici. Il video non è stato guardato su un telefono.
 
+## Versione con la voce parlata (2026-12-04 21:10)
+
+Nicola ha detto che la voce era ancora robotica, e che le voci nuove le ricarica più avanti. Allora il video segue la voce più umana che abbiamo: una donna che legge il testo parlato tutto d'un fiato. Il file è `lancio-A-parlato.mp4`, dura 29,3 secondi ed è verde al controllo dei reel.
+
+- Ogni scena parte un decimo di secondo prima della sua frase. Le luci della via si spengono su «si spengono».
+- Le scene «E arriva gennaio» e «La gente esce meno» sono uscite, perché la voce non dice più quella frase.
+- La musica sta 10 dB sotto la voce, non 7, e i fruscii 15 sotto. Così si sentono i respiri e le pause.
+- Il comando è `node monta.mjs parlato`. Sopra le clip vere sarà `node monta.mjs vero --parlato --clip <cartella>`.
+
 ## Cosa è cambiato dopo i due giudici
 
 1. La prima scena mostra subito «Il 6 gennaio» intera. Sopra c'è la domanda «Hai un negozio a Piacenza?».

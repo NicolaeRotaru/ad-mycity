@@ -123,7 +123,7 @@ html,body{background:#000;overflow:hidden}
   const COL = (bg, ...pezzi) => (tl) => fondo(bg) + pezzi.map((p) => (typeof p === 'function' ? p(tl) : p)).join('');
   const SH = {
     via1: (tl) => via(tl, { natale: true, accese: 3, da: 3 }, { zoom: 1.0, respiro: 0.02 }) + velo + domanda + testo('Il 6 gennaio', 0, { top: 400, h: 220, size: 110, ev: [1], fisso: true }),
-    via2: (tl) => { const n = tl < 0.6 ? 3 : tl < 0.85 ? 2 : tl < 1.1 ? 1 : 0; return via(tl, { spegni: true, accese: n, da: n }, { dt: -0.35, zoom: 1.35, oy: '22%', respiro: 0.04 }) + `<div class="abs" style="inset:0;background:rgba(14,8,10,${(0.85 * ease((tl - 0.5) / 0.95)).toFixed(3)})"></div>` + velo + domanda + testo('queste luci si spengono.', tl, { top: 400, h: 300, size: 104, ev: [2] }); },
+    via2: (tl) => { const L = luci(); const n = tl < L[0] ? 3 : tl < L[1] ? 2 : tl < L[2] ? 1 : 0; return via(tl, { spegni: true, accese: n, da: n }, { dt: -0.35, zoom: 1.35, oy: '22%', respiro: 0.04 }) + `<div class="abs" style="inset:0;background:rgba(14,8,10,${(0.85 * ease((tl - L[0] + 0.1) / 0.95)).toFixed(3)})"></div>` + velo + domanda + testo('queste luci si spengono.', tl, { top: 400, h: 300, size: 104, ev: [2] }); },
     negozio: (tl) => icNegozio(tl) + testo('la alzi lo stesso.', tl, { top: 900, h: 330, ev: [3] }),
     calendario: COL(K.carta, righe(K.terra, .06), (tl) => disco(K.terra, 480, 1100, 700, .12, tl), (tl) => icona(icCalendario(tl), tl, 300, 560), (tl) => testo('E arriva gennaio.', tl, { top: 900, h: 330, col: K.ink, acc: K.terra, ev: [2], scuro: false })),
     strada: COL(K.blu, (tl) => disco('#3b3734', -200, 140, 700, .5, tl), (tl) => icona(icStrada(tl), tl), (tl) => testo('La gente esce meno.', tl, { top: 900, h: 330, acc: K.senape, ev: [3] })),
@@ -157,8 +157,8 @@ html,body{background:#000;overflow:hidden}
   const SHV = {
     via1: (tl) => banda(280, 420) + domandaV + T('Il 6 gennaio', 0, { top: 400, h: 220, size: 110, ev: [1], fisso: true }),
     via2: (tl) => {
-      const ombre = LUCI_ZONE.map(([x, y, r], i) => `<div class="abs" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,rgba(8,5,6,.95) 0%,rgba(8,5,6,.92) 45%,rgba(8,5,6,0) 100%);opacity:${ease((tl - [0.6, 0.85, 1.1][i]) / 0.06).toFixed(3)}"></div>`).join('');
-      return scrim(0.6 * ease((tl - 0.5) / 0.95)) + ombre + banda(280, 420) + domandaV + T('queste luci si spengono.', tl, { top: 400, h: 300, size: 104, ev: [2] });
+      const ombre = LUCI_ZONE.map(([x, y, r], i) => `<div class="abs" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,rgba(8,5,6,.95) 0%,rgba(8,5,6,.92) 45%,rgba(8,5,6,0) 100%);opacity:${ease((tl - luci()[i]) / 0.06).toFixed(3)}"></div>`).join('');
+      return scrim(0.6 * ease((tl - luci()[0] + 0.1) / 0.95)) + ombre + banda(280, 420) + domandaV + T('queste luci si spengono.', tl, { top: 400, h: 300, size: 104, ev: [2] });
     },
     calendario: (tl) => banda(900, 330) + T('E arriva gennaio.', tl, { top: 900, h: 330, ev: [2] }),
     strada: (tl) => banda(900, 330) + T('La gente esce meno.', tl, { top: 900, h: 330, ev: [3] }),
@@ -186,6 +186,9 @@ html,body{background:#000;overflow:hidden}
   const VOCI_A = { calendario: ['f1', 0], serranda1: ['f2', 0.1], via3: ['f3', 0.1], zero: ['f4', 0.1], pagina: ['f5', 0.1], clienti: ['f6', 0.1], via5: ['f7', 0.1] };
   const VERSIONI = {
     apertura1: { seq: A1, durate: D, voci: { via1: ['f0', 0], ...VOCI_A } },
+    // voce parlata in una tirata sola (4/12): una voce sola dall'inizio; le durate le calcola monta.mjs dalle frasi
+    // («E a gennaio la gente esce meno» non c'è più nella voce, quindi calendario e strada escono)
+    parlato: { seq: ['via1', 'via2', 'serranda1', 'negozio', 'via3', 'via4', 'luna', 'zero', 'dieci', 'sacchetto', 'pagina', 'pacco', 'clienti', 'via5', 'chat'], durate: D, voci: { via1: ['intera', 0] } },
     apertura3: {
       // come A dalla serranda in poi; la pagina (inq. 13) si toglie, la voce 5 si taglia dopo «noi.»
       seq: ['nonho', 'infatti', 'serranda1', 'serranda2', 'via3', 'via4', 'luna', 'zero', 'dieci', 'sacchetto', 'pacco', 'clienti', 'via5', 'chat'],
@@ -194,12 +197,14 @@ html,body{background:#000;overflow:hidden}
     },
   };
   let CUR = null;
+  // quando si spengono le tre vetrine, in secondi dall'inizio dell'inquadratura via2 (la voce parlata le sposta su «si spengono»)
+  const luci = () => (CUR && CUR.luci) || [0.6, 0.85, 1.1];
   // allunga: { id inquadratura: secondi } — quando una voce più lenta non sta nel suo spazio, monta.mjs allunga le sue inquadrature
-  window.versione = function (nome, allunga) {
+  window.versione = function (nome, allunga, luciVia2) {
     const v = VERSIONI[nome]; let t = 0;
     const shots = v.seq.map((id) => { const s = { id, t0: t, d: (allunga && allunga[id]) || v.durate[id] }; t += s.d; return s; });
-    CUR = { shots, durata: t };
-    return { shots, durata: t, clac: shots.filter((x) => x.id === 'via2').flatMap((x) => [0.6, 0.85, 1.1].map((r) => x.t0 + r)), voci: Object.entries(v.voci).map(([id, [f, r]]) => ({ file: f, t: shots.find((s) => s.id === id).t0 + r })) };
+    CUR = { shots, durata: t, luci: luciVia2 || null };
+    return { shots, durata: t, clac: shots.filter((x) => x.id === 'via2').flatMap((x) => luci().map((r) => x.t0 + r)), voci: Object.entries(v.voci).map(([id, [f, r]]) => ({ file: f, t: shots.find((s) => s.id === id).t0 + r })) };
   };
   window.render = function (t) {
     const { shots, durata } = CUR;
