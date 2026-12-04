@@ -1,5 +1,5 @@
 // La porta corta dei senior (25/11, Nicola: «alleggerire la macchina»).
-// Ogni sessione dell'AD carica la `description` di tutti i 120 senior: prima pesavano ~62 KB.
+// Ogni sessione dell'AD carica la `description` di tutti i senior: quando erano centoventi pesavano ~62 KB.
 // Ora la description è una riga corta e lo smistamento sta nel corpo, sotto TITOLO_PORTA.
 // Questa prova diventa rossa se una description torna lunga, se il paragrafo di smistamento
 // sparisce (i guardiani dei confini resterebbero ciechi), o se portaDi smette di leggerlo.

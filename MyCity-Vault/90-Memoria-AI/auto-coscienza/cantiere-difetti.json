@@ -27631,27 +27631,44 @@
       "verifica": {
         "tipo": "umano"
       }
+    },
+    {
+      "id": "AR-1197",
+      "nato_come": "scoperta",
+      "titolo": "Il controllo dei fogli della visita ai negozi prende solo 2 frasi false su 33 e ne segnala di giuste: bocciato tre volte, aspetta la scelta di Nicola",
+      "severita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-03 23:25",
+      "origine": "collaudo A3 e B2 della squadra conquista negozi (sessione del 3/12), terzo rosso sullo stesso pezzo",
+      "dove": "cervello/kit-visita-check.mjs (regole percentuale, canone, prima-ondata, spareggio per data del registro) e cervello/test/kit-visita-check.test.mjs (la prova sul repo vero legge il registro vero; la prova CLI sul file mancante passa perché il programma va in crash)",
+      "descrizione": "Il controllo legge i fogli AAAA-MM-GG-kit-visita*.md e cerca promesse fuori listino. Il terzo collaudo, su un foglio vero di frutta e verdura, ha trovato: lo spareggio per data sceglie la riga sbagliata del registro e il kit proponeva busta anti-spreco e richiami (testo corretto); su 33 frasi false nuove ne prende 2; cinque frasi giuste diventano rosse; alcune mutazioni restano verdi. È uno strumento da lanciare a mano, non è agganciato al giro, e la pagina della squadra dichiara la promessa stretta.",
+      "causa_radice": "Un controllo a parole su testo libero: ogni regola chiude un modo di dire e ne lascia aperti dieci. Il registro dei fatti ha righe che si contraddicono, quindi anche lo spareggio sbaglia.",
+      "fix_proposto": "Lo sceglie Nicola dalla card «Scegli cosa fare del controllo sui fogli della visita»: restringi (consigliata: tenerlo a mano e dichiarato, con le sole regole che reggono), semplifica a una porta sola, o continua con un quarto giro.",
+      "dimensione": "rischio-sicurezza-se",
+      "verifica": {
+        "tipo": "umano"
+      }
     }
   ],
   "meta": {
     "letto": true,
-    "totale": 1180,
-    "aperti": 356,
+    "totale": 1187,
+    "aperti": 363,
     "in_corso": 1,
     "da_riverificare": 10,
     "chiusi": 813,
     "altri": 0,
-    "da_fare": 367,
+    "da_fare": 374,
     "senza_data_nascita": 17,
     "per_stato": {
       "chiuso": 813,
-      "aperto": 356,
+      "aperto": 363,
       "da-riverificare": 10,
       "in-corso": 1
     },
     "stati_ignoti": [],
-    "senza_owner": 222,
-    "senza_scadenza": 367,
+    "senza_owner": 228,
+    "senza_scadenza": 374,
     "scaduti": 0,
     "derivato_dalla_lista": true,
     "somma_torna": true

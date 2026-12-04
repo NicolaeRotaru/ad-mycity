@@ -263,7 +263,8 @@ function parcoVero() {
 
 prova("⑤ sul parco vero il metro NON dice più 120 su 120", () => {
   const { nomi, quadro } = parcoVero();
-  assert.equal(nomi.length, 120, `atteso il parco vero da 120, letti ${nomi.length}`);
+  const sulDisco = readdirSync(AGENTI).filter((f) => f.endsWith(".md")).length;
+  assert.equal(nomi.length, sulDisco, `atteso il parco vero da ${sulDisco}, letti ${nomi.length}`);
   const bocciati = Object.keys(quadro).length;
   assert.ok(bocciati > 0,
     "se nessun mansionario vero fosse in difetto, il metro sarebbe di nuovo quello di AR-436 con altre parole");

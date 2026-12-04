@@ -1,0 +1,53 @@
+{
+  "fase": "radiografia del 3/12 (tutto)",
+  "cartella": "consegne/radiografia/2026-12-02-tutto",
+  "data": "2026-12-03 22:44",
+  "profilo": "tutto",
+  "base": "81ae0ca93700328c5b55df471ea677f696b240ab",
+  "gruppi": [
+    {
+      "tipo": "ricontrollo",
+      "metodo": "lotti",
+      "ultracode": false,
+      "sessioni": 1,
+      "voci": 13,
+      "lotti": 1,
+      "subagenti": 3,
+      "usd": 8.84,
+      "chiusi": 0,
+      "esiti": {
+        "cambiato": 7,
+        "non_verificabile": 4,
+        "ancora_vero": 2
+      },
+      "difetti": {
+        "bloccante": 0,
+        "grave": 0,
+        "minore": 0
+      }
+    },
+    {
+      "tipo": "cerca",
+      "metodo": "lotti",
+      "ultracode": false,
+      "sessioni": 17,
+      "voci": null,
+      "lotti": 96,
+      "subagenti": 193,
+      "usd": 705.87,
+      "difetti": {
+        "bloccante": 0,
+        "grave": 54,
+        "minore": 8
+      }
+    }
+  ],
+  "usd_sessioni": 714.71,
+  "usd_regia": 75.26,
+  "usd_cf": 9.44,
+  "usd_regia_e_cf": 84.7,
+  "usd": 799.41,
+  "preventivo_atteso": 599.7,
+  "nota": "regia: onda 1 4,67 (PASSAGGIO-1) + onda 2 seconda e terza 15,77 stimati (237,35 dell'onda meno 221,58 dei referti: le sessioni non si leggono più) + quarta 12,04 + quinta 22,95 + sesta 19,83 letti con get_session alle 22:44; CF 9,44 con get_session",
+  "scritta_in": "cervello/radiografia/misure.json"
+}

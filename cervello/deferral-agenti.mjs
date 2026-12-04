@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 🟢 Sola lettura. Il metro dei RIMANDI fra senior: chi manda a chi, secondo i due elenchi che
-// governano i 120.
+// governano tutti i senior.
 //
 // AR-186 — Perché esiste, e perché non è «allinea due liste».
 //

@@ -52,7 +52,7 @@ const reali = () =>
 
 test("nel repo vero ogni senior dichiara un modello ammesso", () => {
   const schede = reali();
-  assert.ok(schede.length >= 100, `attesi i 120 senior, trovati ${schede.length}`);
+  assert.ok(schede.length >= 100, `attesi i 128 senior, trovati ${schede.length}`);
   const r = analizzaModelli(schede);
   assert.deepEqual(r.senzaModel, [], "senior senza modello: girerebbero sempre sul più grande");
   assert.deepEqual(r.modelSconosciuto, []);
@@ -63,7 +63,7 @@ test("nel repo vero ogni senior dichiara un modello ammesso", () => {
 // soldi, permessi o sicurezza fa rosso qui; salire al grande senza motivo costa, e fa rosso uguale.
 const SUL_GRANDE = [
   "account-security", "analista", "avvocato-civile", "avvocato-ip", "avvocato-lavoro", "backend-dev",
-  "broker-assicurativo", "builder-automazioni", "business-plan-bancabile", "cfo", "chief-of-staff",
+  "broker-assicurativo", "builder-automazioni", "business-case-negozio", "business-plan-bancabile", "cfo", "chief-of-staff",
   "commercialista", "consulente-lavoro", "contabilita", "corporate-strategy", "data-engineer", "devops-sre",
   "direttore-creativo", "dispute", "dpo", "finanza", "fiscalista-iva-ecommerce", "fp-and-a", "fraud-risk",
   "fundraising-equity", "infosec-soc", "internal-audit", "kyc-aml", "legale-contrattualista", "legale-privacy",

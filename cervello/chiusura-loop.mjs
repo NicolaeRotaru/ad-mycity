@@ -9,7 +9,7 @@
 // Questo file è la forcing-function, in due parti:
 //   A) `registra` — la MANO che chiude il loop: dopo ogni lavoro 🟡/🔴 il senior/AD appende una riga
 //      ESITO al quaderno del reparto, con SCORECARD e il numero ATTESO→REALE (la calibrazione).
-//   B) `--sonda`  — il CONTROLLO settimanale/di-giro: scansiona tutti i quaderni (da roster 120 agenti), trova quelli
+//   B) `--sonda`  — il CONTROLLO settimanale/di-giro: scansiona tutti i quaderni (da roster 128 agenti), trova quelli
 //      FERMI (vuoti o senza un ESITO fresco) e li segnala alla Cabina (stampSegnale + stato file),
 //      così l'AD è OBBLIGATO a riempirli (non resta decorativo).
 //
@@ -184,7 +184,7 @@ function registra(args) {
   if (!q.ok) {
     console.error(`⛔ AR-348: «${reparto}» non è un reparto: ${q.motivo}.`);
     if (q.simili.length) console.error(`   Forse intendevi: ${q.simili.join(" · ")}`);
-    console.error(`   (I nomi validi sono i 120 file di .claude/agents/, più le deroghe dichiarate: ${DEROGHE_REPARTO.join(", ")}.)`);
+    console.error(`   (I nomi validi sono i file di .claude/agents/, più le deroghe dichiarate: ${DEROGHE_REPARTO.join(", ")}.)`);
     console.error("   Un ESITO scritto col nome sbagliato non è un ESITO mancante: è un ESITO che esiste e che nessuno leggerà.");
     process.exit(2);
   }
@@ -337,7 +337,7 @@ async function sonda() {
 
   // AR-623 — IL CONTATORE DEI QUADERNI VIVI NON CONTAVA IL QUADERNO DEL DIRETTORE.
   //
-  // La sonda partiva dal roster dei 120 agenti. `ad` e `supervisione` sono deroghe dichiarate (l'AD
+  // La sonda partiva dal roster dei centoventi agenti. `ad` e `supervisione` sono deroghe dichiarate (l'AD
   // non è un agente, è il direttore) e quindi non stavano nel roster; e siccome sono deroghe, la
   // lista dei «fuori roster» le saltava apposta. Risultato: il quaderno con più esiti di tutti —
   // quello dove finisce il lavoro del direttore — non compariva in nessuno dei due conti. Non era
@@ -356,7 +356,7 @@ async function sonda() {
     const fermo = mancante || a.vuoto || gg > GIORNI_STALLO;
     return {
       reparto,
-      deroga: derogheConQuaderno.includes(reparto), // AR-623: non è uno dei 120, ma il suo lavoro conta
+      deroga: derogheConQuaderno.includes(reparto), // AR-623: non è uno dei senior, ma il suo lavoro conta
       esiste: a.esiste,
       mancante,
       righe_esito: a.righe,

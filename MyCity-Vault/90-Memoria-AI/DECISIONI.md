@@ -2314,6 +2314,19 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Le riparazioni:** sulle tre PR della memoria il controllo di leggibilità era rosso per frasi lunghe: spezzate, nessun fatto cambiato. Sulla #1196 la coda delle azioni superava i 200.000 caratteri che il controllo legge: la card 289, già fatta alle 17:00, ora sta nell'archivio. Sulla #1149 tre prove rosse: il segnale dei carrelli tagliati al tetto è registrato come interruttore, e sono applicate due modifiche alle prove già collaudate dalla campagna.
 - **Colore:** 🔴 l'unione del sito va in produzione; la firma è la frase di Nicola qui sopra.
 
+## 2026-12-03 22:20 — Nasce la squadra che aiuta Nicola a convincere i negozi (🟡 firmato da Nicola)
+- **Chi e quando:** Nicola, chat dell'AD, 3/12: «crea un intera squadra di senior ed esperti che mi aiutano a convincere i negozi/botteghe ad entrare».
+- **Cosa:** otto senior nuovi, capofila `vendite`: psicologo-negoziante (chi è il titolare), esperto-mestieri (la giornata del mestiere), business-case-negozio (il conto in euro), gestione-obiezioni (le obiezioni con la replica), prova-sociale (le prove vere), allenatore-vendita (la prova in chat e il debrief), negoziatore (la chiusura col prossimo passo), passaparola-negozianti (il negoziante che presenta il collega). Ognuno ha mansionario, kit e riga negli obiettivi della squadra. Come lavorano insieme: `MyCity-Vault/07-Agenti/SQUADRA-CONQUISTA-NEGOZI.md`. Quattro comandi nuovi in `COMANDI.md`: «convinci [negozio]», «allenami per [negozio]», «com'è andata da [negozio]», «chi mi presenta qualcuno?».
+- **Perché così:** il prodotto è una pagina sola, il kit visita, da leggere in cinque minuti in macchina. Nessuno della squadra contatta i negozi: prepara, Nicola parla. Prezzi e condizioni si citano dal registro dei fatti, mai copiati. Nessuna leva fuori listino (sconti, mesi gratis, garanzie) è autorizzata: resta 🔴.
+- **Effetto collaterale voluto:** il numero dei senior passa da 120 a 128 in tutti i file vivi; le frasi storiche restano vere, scritte in parole.
+- **Colore:** 🟡 modifica alla macchina; la firma è la frase di Nicola qui sopra.
+
+## 2026-12-03 23:25 — La squadra conquista negozi: il controllo dei fogli si ferma al terzo rosso, decide Nicola (🟡)
+- **Chi e quando:** l'AD, seguito della richiesta di Nicola delle 22:20 («crea un intera squadra di senior ed esperti che mi aiutano a convincere i negozi/botteghe ad entrare»).
+- **Cosa:** tre collaudi indipendenti della lente «sa diventare rosso?» su tre fogli di visita veri (una macelleria, un forno, una frutta e verdura). Tutti e tre bocciati. Il controllo `cervello/kit-visita-check.mjs` dopo il secondo giro prende le frasi già viste, ma l'ultimo collaudo gli ha fatto passare 31 frasi false su 33 scritte in modo nuovo.
+- **Perché ci si ferma:** la regola del collaudo vieta il quarto giro sullo stesso pezzo. La scelta fra restringi, semplifica o continua è di Nicola (card in AZIONI-IN-ATTESA, 23:25). Intanto la pagina della squadra e COMANDI dicono il vero: il verde del controllo non vuol dire che ogni fatto torna.
+- **Corretto nel frattempo, perché erano fatti sbagliati e non un giro nuovo:** i kit non propongono più busta di fine giornata, richiami, ordinazioni con data e prenotazioni; gli esempi di orario non cadono più a negozio chiuso; la risposta sul telefono dice come si avvisa il negozio oggi (`avvisi.negozio`). La regola «vale la riga più recente del registro» è tolta: sceglieva la riga sbagliata. Un contrasto si scrive e si chiede a Nicola.
+- **Colore:** 🟡 modifica alla macchina, dentro la firma di Nicola delle 22:20.
 ## 2026-12-03 20:42 — Chiusura della ricerca completa del 2/12: il registro accetta i ricontrolli su voci già chiuse, e due voci diventano riservate (🟡, firmato da Nicola)
 - **Chi e quando:** Nicola, all'AD nella chat `…YcMyL3jW`, verso le 20:42 del 3/12. Lo mette in pratica la regia sesta.
 - **Il problema:** il passo che scrive il registro era rosso per due voci ricontrollate da S01 la sera del 2/12. Nella notte due riparazioni le avevano chiuse: mycity#405 e mycity#411.
@@ -2368,3 +2381,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
   - Tutti i testi dicono cosa il cliente «può» fare, perché gli ordini consegnati sono 0.
 - **Perché:** una campagna che promette al titolare una cosa che il sito non fa rompe la fiducia al primo ordine, e la fiducia è l'unica cosa che il titolare compra.
 - **Colore:** 🟡 file su un ramo con la PR; 🔴 restano l'uscita, la pubblicità, la spesa su vast.ai e i messaggi a Pane Quotidiano.
+## 2026-12-03 22:50 — Chiusa la ricerca completa del 2/12: il registro è scritto (🟡, eseguito dalla regia sesta)
+- **Cosa:** la riga delle misure, poi il registro. Entrano 61 difetti nuovi: 53 gravi, 8 minori, nessun bloccante. Tre voci riaperte e tre note su voci chiuse nel frattempo. Le due voci firmate da Nicola alle 20:42 sono ora R343 e R344.
+- **Numeri:** voci aperte da 310 a 374; gravi aperti da 32 a 86. Costo 799,41 $ contro un preventivo atteso di 599,7 $.
+- **Da sapere:** la NicolaeRotaru/ad-mycity#1197 è stata unita alle 22:43 dall'account di Nicola, con dentro il cambio del programma, prima del verdetto del terzo collaudo. La chiusura continua sullo stesso ramo, e l'AD apre la richiesta nuova.
+- **Colore:** 🟡 memoria e registro, firmati da Nicola con la strada B e le risposte delle 20:42.
