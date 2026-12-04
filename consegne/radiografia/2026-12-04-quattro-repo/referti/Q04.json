@@ -1,7 +1,7 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:45",
+  "aggiornato": "2026-12-04 14:46",
   "finita": false,
   "lotti": [
     {
@@ -1880,8 +1880,8 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-050",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore V4): lo script 999 non compare in nessun file di .github/workflows, né direttamente né tramite un altro script. Con GRANT INSERT e la policy mutante il negozio si scrive l abbonamento in contanti; run.sh completo (161 file) resta col solo rosso che aveva già, e il file RLS che nomina la tabella resta verde con 48 controlli; il 999 diventa rosso. Grave regge, al limite: una riga in contanti attiva apre la vetrina senza pagare, ma servono due errori insieme (GRANT e policy).",
       "perimetro_altrui": null,
       "riservato": false
     },
@@ -1903,8 +1903,8 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-051",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore V4): nel file 22 il rivale ha zero righe d ordine (tutti i 1.201 ordini sono dell altro negozio). Tolto il filtro seller_id da venduti_per_prodotto (SECURITY DEFINER, eseguibile da authenticated): file 22 9 verdi su 9, file 48 verde, run.sh con lo stesso unico rosso di partenza. Controprova: dato al rivale un ordine pagato da 7 pezzi, l altro negozio legge 7. Grave regge: isolamento fra negozi sui dati di vendita senza una prova che possa diventare rossa.",
       "perimetro_altrui": null,
       "riservato": false
     },
