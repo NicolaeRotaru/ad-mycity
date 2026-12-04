@@ -1,7 +1,7 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:26",
+  "aggiornato": "2026-12-04 14:28",
   "finita": false,
   "lotti": [
     {
@@ -31,7 +31,7 @@
     },
     {
       "id": "L06",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     },
     {
@@ -87,7 +87,21 @@
       "migrations/360_l_amministratore_chiude_la_consegna.sql (codice, senza commenti)",
       "migrations/184_il_reclamo_chiuso_libera_il_bonifico.sql (codice, senza commenti)",
       "scripts/applica-migrazioni-mancanti.sh",
-      "tests/sql/harness/apply.sh"
+      "tests/sql/harness/apply.sh",
+      "vercel.json",
+      "tsconfig.json",
+      "types/globals.d.ts",
+      "vitest.config.ts",
+      "vitest.integration.config.ts",
+      "sentry.edge.config.ts",
+      "sentry.server.config.ts",
+      "package.json",
+      "scripts/copie-di-backup.mjs",
+      "scripts/copia-foto.sh",
+      "tailwind.config.ts",
+      "supabase/config.toml",
+      ".storybook/main.ts",
+      "instrumentation.ts"
     ],
     "file_letti_in_parte": [
       {
@@ -225,6 +239,98 @@
       {
         "file": "tutte le 118 migrazioni del lotto",
         "righe": "lette coi programmi: estrazione di ogni CREATE FUNCTION (359 in tutto il deposito), confronto delle difese fra versioni e con la definizione viva del catalogo, grep di trigger/count(*)/cicli/COMMIT/DDL pesanti"
+      },
+      {
+        "file": "seeds/001_piacenza_stores.sql",
+        "righe": "1-140; resto con grep"
+      },
+      {
+        "file": "seeds/002_logos_and_images.sql",
+        "righe": "1-80, 255-273"
+      },
+      {
+        "file": "seeds/003_pexels_images.sql",
+        "righe": "1-20; conteggio delle 240 UPDATE"
+      },
+      {
+        "file": "seeds/004_store_hours.sql",
+        "righe": "solo grep email/telefoni"
+      },
+      {
+        "file": "seeds/005_admin_and_rider.sql",
+        "righe": "1-60; grep sul resto"
+      },
+      {
+        "file": "seeds/006_admin_swap.sql",
+        "righe": "1-40, 100-119"
+      },
+      {
+        "file": "seeds/007_mycity_seller.sql",
+        "righe": "1-40"
+      },
+      {
+        "file": "scripts/gen-db-types.mjs",
+        "righe": "1-60 (resto verificato eseguendolo)"
+      },
+      {
+        "file": "scripts/prova-di-fumo.mjs",
+        "righe": "1-70"
+      },
+      {
+        "file": "scripts/copia-foto.mjs",
+        "righe": "grep su env, fetch, storage"
+      },
+      {
+        "file": "scripts/fetch-pexels-images.mjs",
+        "righe": "1-40, 405-412, 489"
+      },
+      {
+        "file": "stories/*.stories.tsx",
+        "righe": "solo riferimenti e conteggio righe (807)"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "60-135, 515-545"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "145-175"
+      },
+      {
+        "file": "app/api/preventivo/[codice]/accetta/route.ts",
+        "righe": "1-125"
+      },
+      {
+        "file": "app/api/vision/extract-products/route.ts",
+        "righe": "41, 144-152, 198-207"
+      },
+      {
+        "file": "lib/api/corpo.ts",
+        "righe": "48-120"
+      },
+      {
+        "file": "lib/api/responses.ts",
+        "righe": "17-77"
+      },
+      {
+        "file": "lib/sanitize-html.ts",
+        "righe": "30-45"
+      },
+      {
+        "file": "lib/db-rows.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": "app/globals.css",
+        "righe": "296-330, 447-463"
+      },
+      {
+        "file": ".github/workflows/ci.yml",
+        "righe": "143-230, 281-343, 365-377 (più grep)"
+      },
+      {
+        "file": "node_modules/zod/v3/types.js",
+        "righe": "1747-1807"
       }
     ],
     "file_eseguiti": [
@@ -329,6 +435,41 @@
         "esito": "35 regole con is_admin() per riga; 37 funzioni eseguibili da anon (tutte volute o funzioni di trigger); 6 nomi con due firme; schema 19.804 righe, ripristino 12,6 s"
       },
       {
+        "file": "app/api/orders/cod/route.ts:74-132 + app/api/preventivo/[codice]/accetta/route.ts:63-89 (schemi veri)",
+        "comando": "esbuild entry.ts → node --expose-gc out.cjs <caso> (prova-L06zod-lkIr)",
+        "esito": "1 MB → fino a 699.027 errori, 4.001 ms, 607 MB; preventivo 887 ms, 199 MB; normale 2 ms"
+      },
+      {
+        "file": "app/api/vision/extract-products/route.ts:144-151 (schema vero)",
+        "comando": "node --max-old-space-size=1800 vision.cjs",
+        "esito": "12 MB → JavaScript heap out of memory, exit 134"
+      },
+      {
+        "file": "tests/sql/harness/riparazione-r12-le-semine-girano.sh + seeds/001-007",
+        "comando": "bash … mycity_q04_l06",
+        "esito": "verde, due giri, 1m26s; il resto nel referto privato"
+      },
+      {
+        "file": "scripts/gen-db-types.mjs",
+        "comando": "node scripts/gen-db-types.mjs in una copia + confronta.mjs contro il catalogo di mycity_q04_capo",
+        "esito": "identico al deposito; 0 differenze su 950 colonne; Relationships vuote 100/100"
+      },
+      {
+        "file": "tailwind.config.ts + app/globals.css",
+        "comando": "node_modules/.bin/tailwindcss -c tailwind.config.ts -i app/globals.css -o out.css",
+        "esito": "due @keyframes pulseSoft (righe 3294 e 10590)"
+      },
+      {
+        "file": "tsconfig.json",
+        "comando": "tsc --noEmit --incremental false --noUncheckedIndexedAccess",
+        "esito": "4.594 errori in 1.174 file; 108 sui percorsi dei soldi"
+      },
+      {
+        "file": "package-lock.json",
+        "comando": "node log/L06-raggiungibili.mjs (raggiungibilità dal lock)",
+        "esito": "436 pacchetti / 76 MB solo storybook; produzione raggiunge ws (jsdom) e cross-spawn (resend), non webpack-dev-middleware"
+      },
+      {
         "file": "migrations/*.sql (297)",
         "comando": "bash tests/sql/harness/apply.sh mycity_q04_capo",
         "esito": "297 applicate, 0 fallite, 31,7 s"
@@ -396,6 +537,30 @@
       {
         "cosa": "le 13 coppie di regole permissive una per una",
         "perche": "dopo il racchiudere di is_admin il loro costo è una chiamata: non misurate separatamente"
+      },
+      {
+        "cosa": "build di storybook",
+        "perche": "scriverebbe la cache di webpack dentro la copia condivisa; il tipo delle storie lo controlla già il typecheck"
+      },
+      {
+        "cosa": "typecheck di base senza la regola nuova",
+        "perche": "una sola prova pesante alla volta; gli errori trovati sono tutti dei codici legati agli indici"
+      },
+      {
+        "cosa": "memoria reale delle funzioni su Vercel e uso di Fluid compute sul progetto",
+        "perche": "divieto di strumenti Vercel: i 2 GB sono la taglia standard, non verificata"
+      },
+      {
+        "cosa": "fino a quando Next 15 riceve correzioni di sicurezza",
+        "perche": "nextjs.org non raggiungibile da questa sessione"
+      },
+      {
+        "cosa": "scripts/prova-di-fumo.mjs e copia-foto.mjs riga per riga",
+        "perche": "usati dal rilascio e dal backup e già coperti dalle loro prove; letti solo testa e punti di rete"
+      },
+      {
+        "cosa": "seeds/004 per intero, instrumentation-client.ts e lib/analytics/sentry-config.ts",
+        "perche": "fuori lotto o senza segnali dal grep"
       }
     ]
   },
@@ -552,6 +717,89 @@
       "perche_umano": null,
       "gia_noto": "rls-database|il fattorino può chiudere come consegnato un ordine che nello stesso istante viene annullato (segnato riparato: la riparazione copre solo la consegna, non il ritiro)",
       "id": "Q04-016",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "dimensione": "dipendenze-sicurezza",
+      "titolo": "Una lista lunga dentro un ordine da un mega blocca il server quattro secondi e seicento mega; con le foto da dodici mega lo fa cadere",
+      "severita": "grave",
+      "file": "app/api/orders/cod/route.ts:74-132 · app/api/orders/cod/route.ts:530-535 · app/api/preventivo/[codice]/accetta/route.ts:63-89 · app/api/preventivo/[codice]/accetta/route.ts:115-123 · app/api/vision/extract-products/route.ts:145-151 · app/api/vision/extract-products/route.ts:198-207 · lib/api/corpo.ts:48-56 · lib/api/corpo.ts:92-94 · lib/api/responses.ts:32-47 · package.json:62",
+      "descrizione": "zod 3.25.76 (avviso alto GHSA-mrhx-c7xc-m3w5, corretto solo da 4.6.6). In zod 3 `.max(N)` non è un cancello: node_modules/zod/v3/types.js:1788-1807 segna «troppo lunga» e poi convalida comunque ogni elemento, con un errore per elemento. Il tetto sul corpo (1 MB, corpo.ts:92; 12 MB per le rotte con foto, :94) misura i byte, e un `{}` ne costa 3. Nell'ordine in contanti `Body.parse` (route.ts:532) lancia, la rotta passa `e.message` (l'elenco intero degli errori in JSON indentato) a `dettagliLeggibili` (responses.ts:32-47), che lo riparsa tutto per prenderne il primo: tre copie degli errori in memoria. Misurato con lo schema vero e il traduttore italiano acceso: corpo normale 2 ms/62 MB; 1 MB di `items:[{},…]` 699.027 errori, 4.001 ms, 607 MB di picco; preventivo pubblico (senza login) 1 MB di `servizi:[0,…]` 524.287 errori, 887 ms, 199 MB; lettura foto (venditore approvato) 12 MB di `images:[{},…]` → heap out of memory con 1,8 GB (exit 134).",
+      "impatto": "Basta iscriversi e confermare l'email: 30 richieste in 10 minuti (il limite della rotta), ognuna da circa 4 secondi di CPU e 600 MB. Con Fluid compute più richieste dividono la stessa istanza (2 GB è la taglia standard di Vercel, non verificata sul progetto): tre o quattro insieme la fanno cadere, e con lei gli ordini veri in corso. Un venditore approvato la fa cadere con una richiesta sola da 12 MB.",
+      "fix": "1) Subito, in un punto solo: dentro jsonConTetto (corpo.ts:48-56) una passata sul JSON che risponde 413 se una lista supera 1000 elementi (la più lunga legittima oggi è orderIds .max(1000) di admin/cod-remittance). Prototipo misurato: rifiuta l'attacco in 0,07 ms e lascia passare il carrello massimo (10 negozi × 50 righe) in 0,09 ms; copre le 92 rotte che usano jsonRichiesta. 2) Le rotte passino `e.issues[0]` a invalidRequest, non `e.message`: niente elenco intero trasformato in testo e riletto. 3) Poi zod 4.6.7: i file vecchi restano su `zod/v3` e si spostano uno alla volta, prima rotte dei soldi e pubbliche (il motore v3 dentro zod 4 non ha la correzione).",
+      "causa_radice": "In zod 3 il controllo di lunghezza aggiunge un errore ma non ferma la convalida; il tetto sul corpo conta i byte e non gli elementi; l'avviso di npm audit era stato letto come «si chiude solo aggiornando», senza misurare se arrivava al sito.",
+      "prova": "cd /tmp/claude-0/s/463162377501/scratchpad/q04/prova-L06zod-lkIr && esbuild entry.ts --bundle --platform=node --format=cjs --tsconfig=<copia>/tsconfig.json --packages=external -o out.cjs (schema copiato dalle righe 74-132 della rotta contanti e 63-89 del preventivo, con lib/zod-i18n e lib/api/responses veri) && for c in cod-normale cod-sub cod-groups cod-items prev-servizi; do NODE_PATH=<copia>/node_modules node --expose-gc out.cjs $c; done && NODE_PATH=<copia>/node_modules node --max-old-space-size=1800 vision.cjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "cod-normale: 0 errori, 2 ms, picco 62 MB · cod-sub: 349.519 errori, 2.335 ms, 372 MB · cod-groups: 699.044 errori, 3.734 ms, 558 MB · cod-items: 699.027 errori, 4.001 ms, 607 MB (6.246 ms con heap 512 MB) · prev-servizi: 524.287 errori, 887 ms, 199 MB · vision 12 MB: 285 MB dopo JSON.parse, poi «FATAL ERROR: Ineffective mark-compacts near heap limit … JavaScript heap out of memory», exit 134. Rosso finché c'è il difetto.",
+      "perche_umano": null,
+      "gia_noto": "architettura|zod, resend, @sentry/nextjs, minimatch e glob, librerie che vanno nel sito, hanno 10 avvisi pubblici di npm audit (zod alto) che si chiudono solo con aggiornamenti che rompono",
+      "id": "Q04-021",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q04-022",
+      "trovato_da": "L06",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (accessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "semine",
+      "repo": "mycity",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": false,
+      "verificato_da": null
+    },
+    {
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "dimensione": "configurazione-css",
+      "titolo": "Il pallino verde «aperto ora» e l'icona dell'allarme nel pannello crescono e svaniscono, perché due animazioni diverse hanno lo stesso nome",
+      "severita": "minore",
+      "file": "tailwind.config.ts:232 · tailwind.config.ts:253-256 · app/globals.css:450-462 · components/StorePreviewCard.tsx:151 · components/home/HeroStoreCard.tsx:184 · components/LiveActivityFeed.tsx:57 · components/LiveActivityFeed.tsx:154 · app/admin/sos/page.tsx:150",
+      "descrizione": "tailwind.config.ts:253-256 definisce `@keyframes pulseSoft` come respiro leggero (opacità 1 → 0,6) per la classe animate-pulse-soft. app/globals.css:459 definisce un altro `@keyframes pulseSoft` per l'onda del pallino dal vivo (.dot-live::after: scala 1 → 1,6, opacità 0,4 → 0). Nel CSS compilato ci sono tutti e due (righe 3294 e 10590) e per le regole CSS vince l'ultimo, quello di globals.css. I 5 usi di animate-pulse-soft fanno quindi l'onda che svanisce.",
+      "impatto": "Sulla scheda di un negozio aperto il pallino verde «aperto ora» parte al 40% di opacità, si gonfia e sparisce ogni 2,5 secondi. Nel pannello allarmi dell'amministratore il cerchio rosso da 48 px con l'icona fa lo stesso.",
+      "fix": "Rinominare l'animazione di globals.css (es. `@keyframes ondaDalVivo` in .dot-live::after) oppure togliere pulseSoft da tailwind.config.ts se il respiro non serve. Aggiungere una prova che compila il CSS e fallisce se due @keyframes hanno lo stesso nome e corpi diversi.",
+      "causa_radice": "Due sistemi di animazioni paralleli (tailwind.config.ts e la parte «legacy» di globals.css) con gli stessi nomi: fadeIn, slideUp, popIn, shimmer, pulseSoft. Solo pulseSoft ha corpi diversi.",
+      "prova": "cd <copia> && node_modules/.bin/tailwindcss -c tailwind.config.ts -i app/globals.css -o $D/out.css && grep -n '@keyframes pulseSoft' -A8 $D/out.css",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Build in 10,6 s, 296.889 byte. Due definizioni: riga 3294 (opacity 1 / 0.6, da tailwind) e riga 10590 (transform scale(1.6), opacity 0.4 → 0, da globals.css); la seconda vince. Altri nomi doppi nel CSS: fadeIn ×3 e slideUp ×3, con corpi uguali.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-023",
+      "verificato": false,
+      "verificato_da": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "dimensione": "prove",
+      "titolo": "La prova che i dati demo si caricano ancora esiste, ma la CI non la lancia: si erano già rotti una volta senza allarme",
+      "severita": "minore",
+      "file": "tests/sql/harness/riparazione-r12-le-semine-girano.sh:1-12 · .github/workflows/ci.yml:281-343",
+      "descrizione": "Lo script ricostruisce il database e applica le sette semine due volte, controllando 16 negozi approvati e 30 alimenti in bozza. ci.yml lancia apply.sh, run.sh e altre tre prove della stessa cartella (281-343), non questa. Prima del 12/11 le semine si fermavano su 001 e su 005-007 e nessuno lo sapeva. Oggi girano: lanciata da qui su un database mio, verde in 1 minuto e 26 secondi.",
+      "impatto": "La prossima migrazione che aggiunge un vincolo a profiles o products può rompere di nuovo i dati demo per chi sviluppa in locale. Ce ne si accorge solo quando qualcuno prova a caricarli.",
+      "fix": "Aggiungere a ci.yml, nel lavoro dei controlli database, un passo `bash tests/sql/harness/riparazione-r12-le-semine-girano.sh mycity_semine_ci` (circa 90 secondi).",
+      "causa_radice": "La prova è nata come riparazione di un difetto e non è stata collegata alla CI.",
+      "prova": "bash tests/sql/harness/riparazione-r12-le-semine-girano.sh mycity_q04_l06 ; grep -n 'harness' .github/workflows/ci.yml",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "«✓ le semine girano (due volte) sullo schema di oggi», exit 0, 1m26s. In ci.yml le righe harness sono 281, 286, 297, 305, 343: nessuna lancia questo script.",
+      "perche_umano": null,
+      "gia_noto": null,
+      "id": "Q04-024",
       "verificato": false,
       "verificato_da": null,
       "perimetro_altrui": null,
@@ -763,7 +1011,7 @@
       "file": "migrations/108_atomic_coupon_claim.sql:7-27 · migrations/361_il_benvenuto_si_rivendica_una_volta_per_cliente.sql:65-121 · lib/ordini/rivendica-il-codice-sconto.ts:160-176",
       "righe_oggi": 30,
       "righe_dopo_stima": 4,
-      "come": "Nel catalogo convivono claim_coupon(text) (108) e claim_coupon(text, uuid) (361). La vecchia non guarda né coupon_redemptions né gli ordini del cliente: il codice «solo primo ordine» passa ogni volta. Il codice la chiama solo come ripiego se PostgREST risponde PGRST202 (la 361 non ancora applicata). Quando il controllo della deriva conferma la 361 in produzione: DROP FUNCTION public.claim_coupon(text) e togliere il ripiego in rivendica-il-codice-sconto.ts. Le altre firme doppie (release_coupon, reserve_stock, restore_stock, confirm_cod_remittance, admin_list_user_emails) sono usate davvero: restano.",
+      "come": "Nel catalogo convivono claim_coupon(text) (108) e claim_coupon(text, uuid) (361). La vecchia non guarda né coupon_redemptions né gli ordini del cliente: il codice «solo primo ordine» passa ogni volta. Il codice la chiama solo come ripiego se PostgREST risponde PGRST202 (la 361 non ancora applicata). Quando il controllo della deriva conferma la 361 in produzione: DROP FUNCTION public.claim_coupon(text) e togliere il ripiego in rivendica-il-codice-sconto.ts. Le altre firme doppie (cinque, elencate nel registro dell aiutante) sono usate davvero: restano.",
       "guadagno": [
         "sicurezza",
         "leggibilità"
@@ -772,6 +1020,134 @@
       "prova_che_regge": "Le prove esistenti su rivendica-il-codice-sconto e sul benvenuto una volta per cliente; un errore della funzione nuova deve diventare un rifiuto, non un ripiego silenzioso.",
       "ordine": "dopo la conferma che la 361 è in produzione",
       "id": "Q04-020"
+    },
+    {
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "codice-morto",
+      "titolo": "Togliere storybook: nessuno lo costruisce, e porta il trenta per cento dei pacchetti, tre avvisi alti e cinque bassi",
+      "file": "stories/AccentPicker.stories.tsx:1-26 · stories/OrdiniSdg.stories.tsx:1-78 · .storybook/main.ts · package.json:17-18 · package.json:68-69 · package.json:87",
+      "righe_oggi": 807,
+      "righe_dopo_stima": 0,
+      "come": "Le 19 storie (807 righe) non sono costruite da nessun lavoro della CI (nessun build-storybook in .github) e nessun file dell'app le nomina. Calcolato sul package-lock: 436 pacchetti su 1.438 (76 MB) esistono solo per storybook, e portano webpack-dev-middleware, @storybook/builder-webpack5 e @storybook/nextjs (alti) ed elliptic, browserify-sign, create-ecdh, crypto-browserify, node-polyfill-webpack-plugin (bassi). L'avviso di ws resta, perché ws arriva anche da isomorphic-dompurify. Togliere storybook, @storybook/nextjs, @storybook/react, gli script storybook e build-storybook, stories/ e .storybook/. Se Nicola li vuole tenere: aggiornare a 11.0.2 e aggiungere build-storybook alla CI, altrimenti continuano a rompersi in silenzio.",
+      "guadagno": [
+        "peso",
+        "sicurezza",
+        "prestazioni"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "npm ci && npm run typecheck && npm run build && npm test verdi; npm audit scende da 22 a 14 avvisi (alti da 6 a 3, bassi da 5 a 0).",
+      "ordine": "prima dell'aggiornamento delle dipendenze: riduce gli avvisi da guardare",
+      "id": "Q04-025"
+    },
+    {
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "sicurezza",
+      "titolo": "Aggiornare le dipendenze in ordine di rischio: prima il tetto sulle liste e zod, ultimi next e react",
+      "file": "package.json:35-90 · package-lock.json",
+      "righe_oggi": 91,
+      "righe_dopo_stima": 88,
+      "come": "Su 22 avvisi solo zod arriva al sito in modo sfruttabile (misurato). dompurify: SAFE_FOR_TEMPLATES non è mai usato e lib/sanitize-html.ts:38-45 vieta anche `form`; ws arriva in produzione solo dentro jsdom, che non apre WebSocket; cross-spawn è un difetto solo di Windows. Ordine: 1) tetto sulle liste in jsonConTetto; 2) zod 4.6.7 con passaggio file per file da zod/v3; 3) storybook via; 4) isomorphic-dompurify 4.x (dompurify ≥3.5); 5) resend 6 e @sentry/nextjs 11, che chiudono la catena moderata glob/minimatch/js-beautify; 6) eslint 9 con configurazione piatta (la 8 è fuori supporto da ottobre 2024, solo sviluppo); 7) stripe 23 solo quando si riaccende la carta (oggi spenta); 8) next 16 insieme a react 19, il lavoro più grosso. Aggiungere a ci.yml `npm audit --omit=dev --audit-level=high` che fallisce su un avviso alto nuovo in produzione.",
+      "guadagno": [
+        "sicurezza",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Per ogni passo: npm run verify, build e prove e2e del percorso di acquisto; per zod la prova L06 sullo schema vero deve passare sotto i 10 ms.",
+      "ordine": "dopo il tetto sulle liste; storybook prima di tutto il resto",
+      "id": "Q04-026"
+    },
+    {
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "prove",
+      "titolo": "Generare i tipi del database dal database che la CI già costruisce, così arrivano anche relazioni e funzioni e i client si possono tipizzare",
+      "file": "scripts/gen-db-types.mjs:1-426 · lib/db-rows.ts:14-18 · .github/workflows/ci.yml:365-377",
+      "righe_oggi": 426,
+      "righe_dopo_stima": 80,
+      "come": "Il generatore a espressioni regolari è giusto sulle tabelle: rigenerato offline è identico al file del deposito, e confrontato col catalogo di un database da 297 migrazioni dà 0 differenze su 950 colonne (tipo e nullabilità). Ma scrive `Relationships: []` in tutte le 100 voci (le chiavi esterne vere sono 139) e Functions/Enums `never` (290 funzioni nel catalogo; il codice ne chiama 70 diverse con .rpc, in 128 punti). Per questo nessun client è tipizzato (0 `createClient<Database>`). Il commento di lib/db-rows.ts:14-18 attribuisce i 310 errori a «nullabilità imprecisa»: sulle colonne la misura dice il contrario, la causa probabile sono le relazioni mancanti. Proposta: nella CI che già crea mycity_ci da apply.sh, generare i tipi con una query sul catalogo (o `supabase gen types typescript --local` nel lavoro che già avvia Supabase) e tenere il confronto git diff che c'è oggi.",
+      "guadagno": [
+        "tipi",
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Il confronto di L06 (confronta.mjs nella cartella prova-L06tipi, contro il catalogo di mycity_q04_capo) rifatto sul nuovo file deve dare 0 differenze sulle 950 colonne; npm run typecheck verde.",
+      "ordine": "prima di tipizzare i client Supabase",
+      "id": "Q04-027"
+    },
+    {
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "codice-morto",
+      "titolo": "Nella semina delle immagini togliere le duecento righe di icone, che la semina dopo sovrascrive tutte",
+      "file": "seeds/002_logos_and_images.sql:66-269 · seeds/003_pexels_images.sql:1-248",
+      "righe_oggi": 273,
+      "righe_dopo_stima": 70,
+      "come": "La sezione 2 di 002 assegna a ogni prodotto demo un'icona Iconify scelta da un CASE di circa 200 righe; 003 riscrive le immagini degli stessi 240 prodotti con foto Pexels. Dopo tutte le semine: 240 prodotti con Pexels, 0 con Iconify. Togliere la sezione 2 di 002 (righe 66-269) e lasciare solo i loghi.",
+      "guadagno": [
+        "leggibilità",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/sql/harness/riparazione-r12-le-semine-girano.sh verde, e `select count(*) from products where images::text like '%pexels%'` sui negozi demo resta 240.",
+      "ordine": null,
+      "id": "Q04-028"
+    },
+    {
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "configurazione",
+      "titolo": "Un solo sistema di animazioni: tre animazioni di tailwind non le usa nessuno e altre tre sono definite due volte",
+      "file": "tailwind.config.ts:227-237 · tailwind.config.ts:239-275 · app/globals.css:296-312 · app/globals.css:327-330",
+      "righe_oggi": 328,
+      "righe_dopo_stima": 300,
+      "come": "animate-confetti, animate-shimmer e animate-pop-in hanno 0 usi (i confetti usano .confetti-piece, lo scheletro usa .skeleton, il dialogo usa .animate-popIn di globals.css): togliere le tre animazioni e i loro keyframes da tailwind.config.ts. fadeIn, slideUp e popIn esistono sia in tailwind sia in globals.css (animate-fade-in 200 ms e animate-fadeIn 150 ms convivono): tenere solo le classi di tailwind e sostituire i 9 usi di animate-fadeIn/popIn/slideUp. I gettoni «aurei» (text-aurea, max-w-aurea, aspect-aurea) hanno 0 usi ma sono la scala decisa da Nicola il 28/11 per i lavori nuovi: restano.",
+      "guadagno": [
+        "leggibilità",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Compilare il CSS prima e dopo (tailwindcss -c … -i app/globals.css) e controllare che ogni @keyframes compaia una volta sola; prove e2e visive del dialogo di conferma e del carrello.",
+      "ordine": "insieme alla correzione del doppio pulseSoft",
+      "id": "Q04-029"
+    },
+    {
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Le due configurazioni di Sentry per server e bordo sono quasi uguali: una funzione sola con la frequenza come parametro",
+      "file": "sentry.edge.config.ts:13-35 · sentry.server.config.ts:17-50",
+      "righe_oggi": 87,
+      "righe_dopo_stima": 40,
+      "come": "Le due init hanno lo stesso DSN, ambiente, ignoreErrors, sendDefaultPii:false e la stessa pulizia degli eventi; cambiano solo tracesSampleRate (0,05 contro 0,1) e il filtro degli errori di limite richieste, che c'è solo sul server. Spostare in lib/analytics/sentry-config.ts una `iniziaSentry({ frequenza, scartaLimiti })` e lasciare nei due file una riga ciascuno. Così una pulizia nuova non può più arrivare in uno solo dei due, come era successo con R32-025.",
+      "guadagno": [
+        "leggibilità",
+        "sicurezza"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Una prova unitaria che importa i due file con un DSN finto e controlla che Sentry.init riceva sendDefaultPii:false e beforeSend/beforeSendTransaction in entrambi.",
+      "ordine": null,
+      "id": "Q04-030"
+    },
+    {
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "configurazione",
+      "titolo": "Accendere il controllo sugli indici delle liste solo sui percorsi dei soldi: lì sono 108 correzioni, sull'intero codice 4.594",
+      "file": "tsconfig.json:3 · tsconfig.json:7 · package.json:25 · package.json:71",
+      "righe_oggi": 24,
+      "righe_dopo_stima": 24,
+      "come": "tsconfig ha strict ma non noUncheckedIndexedAccess: `righe[0].prezzo` passa il controllo anche se la lista è vuota. Misurato accendendolo: 4.594 errori in 1.174 file (3.996 nelle prove, 591 in app/lib/components su 183 file). Sui percorsi dei soldi (app/api/orders, app/api/stripe, lib/ordini, lib/stripe, lib/cart) sono 108 in 21 file, di cui 27 nella rotta dell'ordine in contanti. Proposta: un tsconfig.soldi.json che estende quello di oggi, accende la regola e include solo quei percorsi, lanciato in CI accanto al typecheck; poi allargarlo a isole. Nello stesso giro: target da es2017 a es2022 (l'emissione la fa SWC, ma TypeScript 5.5+ rifiuta i flag delle espressioni regolari più nuovi del target) e @types/node da 20 a 24, come engines.node 24.x.",
+      "guadagno": [
+        "tipi",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tsc -p tsconfig.soldi.json --noEmit verde in CI; npm run typecheck e npm test invariati.",
+      "ordine": "dopo il tetto sulle liste; prima di aggiornare next",
+      "id": "Q04-031"
     }
   ],
   "scartati": [],
