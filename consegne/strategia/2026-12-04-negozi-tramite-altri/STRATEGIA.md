@@ -18,7 +18,7 @@ Un negoziante non entra perché lo convinciamo noi. Entra quando succedono tre c
 
 C'è anche una quarta cosa, il prezzo, e quella l'abbiamo già tolta: entrare su MyCity non costa niente. Mancano le altre tre. Questa strategia le mette insieme nello stesso posto e nello stesso mese: **il centro storico di Piacenza, a gennaio 2027.**
 
-Un esempio di come va, se il piano funziona. Il 7 gennaio la titolare di una merceria del centro riceve un messaggio da Vita in Centro, l'associazione dei negozi del centro: «Per i soci la vetrina su MyCity è gratis. C'è già anche la torrefazione che porta il caffè a mezza città. Ti iscrivi da qui.» (La torrefazione si nomina solo se ci dà il permesso.) Lei tocca il link e scrive nome, telefono e cosa vende. Due giorni dopo riceve la sua pagina già pronta, da guardare e confermare. Nessuno di noi è entrato nel suo negozio.
+Un esempio di come va, se il piano funziona. Il 7 gennaio la titolare di una merceria del centro riceve un messaggio da Vita in Centro, l'associazione dei negozi del centro: «Per i soci la vetrina su MyCity è gratis. Ci sono già i primi negozi del centro. Ti iscrivi da qui.» (Un negozio si nomina solo se ci dà il permesso.) Lei tocca il link e scrive nome, telefono e cosa vende. Due giorni dopo riceve la sua pagina già pronta, da guardare e confermare. Nessuno di noi è entrato nel suo negozio.
 
 ## Cosa cambia per te
 
@@ -33,7 +33,7 @@ Le scelte sono carte in AZIONI-IN-ATTESA. Le prime due sono nuove di stasera e s
 - **Approva il negozio che ha accettato il preventivo il 3 dicembre** (carta #302). Domani, sabato 5, alle 10:00 c'è la visita, e la sua richiesta aspetta dal 3.
 - **Di' agli agenti di far accettare il preventivo al banco** e di ripassare dai 10 aperti (carta #303). Il messaggio è pronto.
 - **Il via a una domanda al Comune** sul bando dei negozi del centro (carta #297). Dobbiamo sapere se un sito o i social pagati a MyCity rientrano fra le spese rimborsate.
-- **Il via ai primi tre contatti** (carta #298): la torrefazione già iscritta, Vita in Centro, Confesercenti. Si comincia con una telefonata, e le tracce sono già scritte.
+- **Il via ai primi tre contatti** (carta #298): la torrefazione visitata dall'agente il 2/12, Vita in Centro, Confesercenti. Si comincia con una telefonata, e le tracce sono già scritte.
 - **Cosa diamo a chi porta i negozi** (carta #299). Propongo 100 € una volta sola per ogni attività che prende un abbonamento e paga il secondo mese.
 - **La modifica al sito** (carta #300): un link per ogni portatore e una pagina d'ingresso di tre righe.
 - **Chi va agli incontri** (carta #301): tu, oppure un agente. Per ognuno preparo io il foglio con cosa dire.
@@ -52,12 +52,13 @@ Le scelte sono carte in AZIONI-IN-ATTESA. Le prime due sono nuove di stasera e s
 
 ## 0. Cosa ho corretto il pomeriggio del 4 dicembre
 
-Dopo la prima stesura ho riletto i dati e fatto rivedere il piano da tre esperti. Quattro cose cambiano.
+Dopo la prima stesura ho riletto i dati e fatto rivedere il piano da tre esperti. Cinque cose cambiano.
 
 1. **Gli «11 iscritti» sono 11 preventivi, e ne è stato accettato 1.** Ogni profilo nasce nello stesso minuto del preventivo dell'agente: è un segnaposto. L'unico accettato lo è stato al banco, 27 minuti dopo. Dettagli in `I-dove-si-fermano-i-preventivi.md`.
 2. **Il bando del Comune c'è.** Otto fonti lo confermano: 400.000 euro, 60% a fondo perduto, scadenza 11 gennaio. Paga investimenti, digitalizzazione compresa. Il canone mensile probabilmente no. Dettagli in `F-soldi-pubblici-per-i-negozi.md`.
 3. **Il rischio più grande è dall'altro lato: chi compra.** Un negozio che entra e non riceve ordini in quattro settimane lo racconta alla sua associazione. Quindi a Natale si fanno incassare i primi negozi, e le associazioni si spingono a gennaio solo con dei negozi che vendono. Dettagli in `G-revisione-da-esperti.md`.
-4. **Il numero da guardare è il negozio vivo:** approvato, con la vetrina accesa e almeno un ordine vero in 14 giorni. Non più le iscrizioni.
+4. **La torrefazione non è ancora iscritta.** Ha un preventivo aperto, scritto da un agente il 2/12 alle 22:59. Prima la fa accettare l'agente, poi le si chiede di fare da portatore.
+5. **Il numero da guardare è il negozio vivo:** approvato, con la vetrina accesa e almeno un ordine vero in 14 giorni. Non più le iscrizioni.
 
 ## 1. Da dove partiamo
 
@@ -71,9 +72,9 @@ Questi numeri li ho letti dal database vero del sito oggi, 4 dicembre, verso le 
 
 Due cose saltano fuori da qui.
 
-La prima: **gli agenti funzionano.** Undici iscritti in otto giorni fanno quasi un'attività e mezza al giorno. È l'unico canale che oggi porta negozi. Un agente è già un «altro» che va al posto nostro: questa strategia lo allarga, non lo sostituisce.
+La prima: **gli agenti sono l'unico canale che oggi porta negozi.** In otto giorni hanno fatto 11 preventivi, e 1 è stato accettato. Un agente è già un «altro» che va al posto nostro: questa strategia lo allarga, non lo sostituisce.
 
-La seconda: **fra gli iscritti c'è una torrefazione**, entrata il 2/12. Una torrefazione porta il caffè a decine di bar ogni settimana. È il primo portatore, ed è già dentro casa.
+La seconda: **fra i preventivi aperti c'è una torrefazione.** Un agente l'ha visitata il 2/12, ma non ha ancora accettato: non è iscritta. Una torrefazione porta il caffè a decine di bar ogni settimana. Se accetta, è il primo portatore già dentro casa.
 
 ## 2. La conclusione: quando un negozio entra da solo
 
@@ -114,7 +115,7 @@ Li ho messi in fila per quanti negozi toccano, quanto il negoziante si fida, qua
 
 | # | Chi | Quanti negozi tocca | Perché lui | Primo passo |
 |---|---|---|---|---|
-| 1 | **La torrefazione già iscritta** | Stima dal mestiere: una torrefazione di città rifornisce da 60 a 150 bar | È già iscritta. Il suo agente vede i bar ogni settimana o due | Telefonata (carta #298) |
+| 1 | **La torrefazione visitata il 2/12** | Stima dal mestiere: una torrefazione di città rifornisce da 60 a 150 bar | Un nostro agente l'ha già visitata il 2/12. Il suo agente vede i bar ogni settimana o due | Prima accetta il preventivo, poi la telefonata: carte #303 e #298 |
 | 2 | **Vita in Centro** | Oltre 200 soci, tutti nel centro (giornali locali 2026) | È la più veloce e non fa politica. È già nell'Hub | Telefonata alla segreteria per 20 minuti col presidente (carta #298) |
 | 3 | **Confesercenti Piacenza** | Stima: alcune centinaia di soci in provincia | Presidenza nuova, da giugno 2026, che cerca progetti per i negozi di vicinato | Telefonata alla sede per 20 minuti (carta #298) |
 | 4 | **Comune e Hub urbano** (assessore Simone Fornasari) | Tutto il perimetro dell'Hub: 1.149 spazi | Non per un timbro: per sedersi al tavolo con tutte le associazioni insieme | Prima la domanda sul bando (carta #297) |
@@ -135,7 +136,7 @@ Li ho messi in fila per quanti negozi toccano, quanto il negoziante si fida, qua
 
 ## 5. Gli agenti: il canale che funziona già, da allargare
 
-Gli agenti sono persone che entrano nei negozi al posto nostro. Oggi sono 4: in otto giorni hanno fatto 11 preventivi a negozi veri, e 1 è stato accettato. È poco, ma è l'unico canale che produce già qualcosa. La prima correzione costa zero: far accettare il preventivo al banco, con il titolare davanti. È il canale più forte che abbiamo, e serve anche nel piano dei portatori: quando un negozio vuole parlare con qualcuno prima di decidere, lo chiama un agente.
+Gli agenti sono persone che entrano nei negozi al posto nostro. Oggi sono 4, e i loro numeri sono nella sezione sopra. La prima correzione costa zero: far accettare il preventivo al banco, con il titolare davanti. È il canale più forte che abbiamo, e serve anche nel piano dei portatori: quando un negozio vuole parlare con qualcuno prima di decidere, lo chiama un agente.
 
 Gli agenti migliori sono **persone che nei negozi ci entrano già per lavoro.** Tre esempi:
 
@@ -232,7 +233,7 @@ Non serve altro. Il codice d'invito `?ref=` che c'è già è per i clienti ed è
 |---|---|---|
 | Agenti, da 4 a 10 | 5-15 | Circa 40 preventivi nei giorni lavorativi fino al 31/1, al ritmo di oggi. Accettati: 1 su 11 oggi, 1 su 3 se la regola del banco funziona. Più 2-4 dei 10 aperti |
 | Vita in Centro e Confesercenti | 4-12 | Rivista al ribasso dalla revisione da esperti. A Desio si è iscritto uno su tre di chi aveva partecipato, ma su un gruppo piccolo |
-| La torrefazione già iscritta | 2-6 | Una piccola parte dei suoi bar |
+| La torrefazione già visitata | 2-6 | Una piccola parte dei suoi bar, se prima accetta |
 | Campagna ENTRO e passaparola | 2-5 | Non ho un dato di partenza |
 
 **La misura, ogni lunedì:** preventivi fatti e accettati per agente, negozi iscritti per portatore, negozi vivi per portatore, ordini per negozio. Con il link per portatore il conto lo fa un programma. Senza, lo dobbiamo chiedere a ogni negozio.

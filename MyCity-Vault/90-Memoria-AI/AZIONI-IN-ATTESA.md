@@ -146,7 +146,7 @@ Dettagli: `profiles.approval_status = pending` dal 3/12 12:50, `preventivi_con_c
 
 ### 🔴 #301 — Decidi chi va ai cinque o sei incontri con chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @ad
 
-**In parole semplici.** Con la strategia dei portatori nessuno va più nei negozi. Restano cinque o sei incontri fra dicembre e gennaio, con chi i negozi li ha già: Vita in Centro, Confesercenti, la torrefazione già iscritta, poi Unione Commercianti, CNA e Libera Artigiani. Sono incontri da venti minuti, non visite di vendita.
+**In parole semplici.** Con la strategia dei portatori nessuno va più nei negozi. Restano cinque o sei incontri fra dicembre e gennaio, con chi i negozi li ha già: Vita in Centro, Confesercenti, la torrefazione col preventivo aperto, poi Unione Commercianti, CNA e Libera Artigiani. Sono incontri da venti minuti, non visite di vendita.
 Esempio: il 15 dicembre, venti minuti con il presidente di Vita in Centro. Si ascolta cosa serve ai soci, si mostra la pagina di Pane Quotidiano dal telefono e si chiede una cosa sola: un messaggio ai soci col loro nome, la prima settimana di gennaio.
 
 **Cosa cambia per te.** Se vai tu, preparo per ogni incontro il foglio con le tre domande, le obiezioni e le risposte, e l'allenatore delle visite ti fa provare prima. Se mandi un agente, lo stesso foglio va a lui.
@@ -205,15 +205,15 @@ Dettagli: sezioni 7 e 8 di `consegne/strategia/2026-12-04-negozi-tramite-altri/S
 
 ---
 
-### 🔴 #298 — Fai i primi tre contatti: la torrefazione già iscritta, Vita in Centro e Confesercenti · ⏳ accodata 2026-12-04 14:53 · @relazioni-istituzionali
+### 🔴 #298 — Fai i primi tre contatti: la torrefazione col preventivo aperto, Vita in Centro e Confesercenti · ⏳ accodata 2026-12-04 14:53 · @relazioni-istituzionali
 
-**In parole semplici.** Sono i primi tre portatori, scelti perché sono i più veloci a dire sì. La torrefazione è già iscritta e porta il caffè a tanti bar. Vita in Centro ha oltre 200 soci, tutti nel centro. Confesercenti ha una presidente nuova che cerca progetti per i negozi di vicinato.
+**In parole semplici.** Sono i primi tre portatori, scelti perché sono i più veloci a dire sì. La torrefazione ha già il preventivo di un agente, non ancora accettato, e porta il caffè a tanti bar. Vita in Centro ha oltre 200 soci, tutti nel centro. Confesercenti ha una presidente nuova che cerca progetti per i negozi di vicinato.
 Il primo contatto con le due associazioni è una telefonata all'ufficio, non un'email. La verifica legale lo dice chiaro: un'email a chi non ci conosce è già pubblicità, anche se va a un'associazione. L'email parte dopo, quando ci dicono «mandateci una mail».
 Esempio: chiami la segreteria di Vita in Centro, chiedi venti minuti col presidente e poi mandi l'email che ti chiedono, già pronta.
 
 **Cosa cambia per te.** Se dicono sì, la prima settimana di gennaio le associazioni scrivono ai loro soci col loro nome. È proprio quando le luci di Natale si spengono e il bando del Comune chiude.
 
-**Cosa devi fare tu.** Scrivere «ok 298». I numeri delle due associazioni sono quelli pubblici dei loro uffici. La torrefazione la chiami tu, o l'agente che l'ha portata: è già iscritta, quindi la conosciamo.
+**Cosa devi fare tu.** Scrivere «ok 298». I numeri delle due associazioni sono quelli pubblici dei loro uffici. La torrefazione si chiama solo dopo che ha accettato il preventivo al banco (carta #303). La chiami tu o l'agente che l'ha visitata.
 
 **Cosa non ho verificato.** I numeri delle associazioni sui loro siti ufficiali, che da qui non si aprono, e il nome del referente della torrefazione. E se l'offerta fra parentesi quadre resta: dipende dalla carta #299.
 
