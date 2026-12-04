@@ -1,8 +1,8 @@
 {
   "sessione": "Q01",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 12:36",
-  "finita": false,
+  "aggiornato": "2026-12-04 12:37",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -821,6 +821,14 @@
       {
         "cosa": "abbonamenti.ts, dispute.ts, comune.ts, carrello-scaduto.ts, fascia-al-pagamento.ts e gli altri file di lib/stripe/webhook",
         "perche": "fuori lotto (prima metà, L06); letti solo i pezzi chiamati"
+      },
+      {
+        "cosa": "il confronto dei doppioni col programma della radiografia del sito",
+        "perche": "quel programma legge i referti della sua cartella; qui ogni aiutante ha cercato i suoi difetti nel registro con grep, e i doppioni fra lotti li ho tolti a mano (sette scartati)"
+      },
+      {
+        "cosa": "se le migrazioni che i ripieghi aspettano sono già in produzione",
+        "perche": "il divieto sul database vero vale anche per le letture: è una domanda per Nicola"
       }
     ]
   },
@@ -1087,7 +1095,7 @@
       "severita": "minore",
       "file": "lib/account/archiviazione.ts:328-336 · lib/account/archiviazione.ts:340-347 · lib/account/archiviazione.ts:372-377 · lib/account/archiviazione.ts:408-431",
       "descrizione": "`togliLaPersona` legge l'accesso con `const { data: utente } = await admin.auth.admin.getUserById(idAttivita)` e butta l'errore (riga 328): con la lettura caduta email e telefono dell'accesso valgono undefined, `cercaDelTitolare` non li cerca, i testi del lavoro (schede, bozza del sito, analisi, ordine SDG, preventivo) si «ripuliscono» senza toglierli. Poi l'email dell'accesso si sostituisce (372-377), l'esito è ok e `giroDeiSeiMesi` segna `persona_tolta_il` (408-431): la notte dopo non si riprova, e l'email vera non la ritrova più nessuno. Stessa famiglia: la funzione `togli_la_persona_dall_accesso` (340) toglie telefono e dati di registrazione PRIMA di KYC e Stripe; se Stripe non riesce (347) la notte dopo il telefono che stava solo nell'accesso non si cerca più nei testi.",
-      "impatto": "Un negozio archiviato il 1/6 arriva ai sei mesi la notte del 2/12; il servizio di accesso risponde 503 per un secondo; la scheda cliente tiene «scrivete a bottega.piacenza88@example.com», la riga dice «persona tolta» e nessuno la riguarda.",
+      "impatto": "Un negozio archiviato il 1/6 arriva ai sei mesi la notte del 2/12; il servizio di accesso risponde 503 per un secondo; la scheda cliente tiene l'email del titolare scritta per intero, la riga dice «persona tolta» e nessuno la riguarda.",
       "fix": "Se `getUserById` torna un errore che non è «utente non trovato», uscire subito con `{ ok: false, errori: ['accesso non letto'] }` prima della funzione del database; tenere email e telefono letti la prima volta (o leggere l'accesso prima di ogni passo distruttivo e fermarsi se manca).",
       "causa_radice": "La lettura serve solo a costruire le ricerche, e una ricerca vuota non dà errore: il guasto diventa un «niente da togliere».",
       "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L03/sei-mesi-email-resta",
@@ -1463,8 +1471,8 @@
       "prova_eseguita": true,
       "esito_prova": "ROSSO, 3 su 3: dopo l'eco payout_status 'REFUNDED' (atteso 'REVERSED'); piano del rimborso respinto senza stripe_transfer_id:null né payout_tentativo:1 (la controprova senza eco li ha); il giro risponde {ok:true, transferId:'tr_1'} con 0 bonifici nuovi creati",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: prova rilanciata, rossa 3 su 3; la sequenza è reale col codice di oggi (lo storno scrive lo stato dopo il rimborso, l'eco può arrivare dopo e protegge solo lo storno fallito); grave regge, al limite basso (carta spenta al lancio, serve un rimborso respinto dalla banca); non è una regressione né una voce aperta: è un secondo ingresso allo stesso danno di una voce grave chiusa; non riparato sull'ultimo main",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -3659,8 +3667,23 @@
     }
   ],
   "ricontrolli": [],
-  "prove_per_la_palestra": [],
-  "domande_per_nicola": [],
+  "prove_per_la_palestra": [
+    {
+      "id": "Q01-P001",
+      "funzione": "ritiro in negozio pagato in contanti, ordinato da un cliente nuovo senza indirizzi salvati",
+      "chi": "cliente",
+      "file": "app/checkout/page.tsx",
+      "dati_di_prova": "un account nuovo (o un ospite) senza indirizzi, un prodotto del negozio di prova",
+      "passi": "metti il prodotto nel carrello, vai alla cassa, scegli il ritiro in negozio, lascia vuota la via, premi il pulsante per ordinare",
+      "atteso": "l'ordine nasce, oppure la cassa dice chiaro che serve la via prima di premere",
+      "limite": "oggi la rotta risponde «Dati ordine non validi» e il cliente non sa perché: è il difetto grave di questo referto"
+    }
+  ],
+  "domande_per_nicola": [
+    "Le migrazioni 124, 126, 412 e 620 (e la 180, 363, 999zb per le letture con l'asterisco) sono tutte applicate in produzione? Se sì, si possono togliere i ripieghi scritti per quando mancavano: sono centinaia di righe fra i bonifici, il carrello e i resi.",
+    "Lo sconto del ritiro in negozio vale sempre zero nel codice: lo togliamo del tutto o resta pronto per il giorno che lo vorrai accendere?",
+    "Due proposte sono funzioni nuove del database (creare tutti gli ordini di un carrello in contanti in una volta sola, e prendere il turno sugli avvisi di Stripe in un viaggio solo): sono migrazioni, e partono solo con la tua firma."
+  ],
   "numeri": [
     {
       "cosa": "righe del lotto (16 file)",
@@ -4159,15 +4182,54 @@
       "valore": 300,
       "comando": "grep -n DEFAULT_TOLERANCE node_modules/stripe/cjs/Webhooks.js",
       "lotto": "L07"
+    },
+    {
+      "cosa": "righe toccate dalle semplificazioni (somma di righe_oggi) e righe stimate dopo (somma di righe_dopo_stima); le voci del piano dei due file grandi si sovrappongono in parte, quindi è un ordine di grandezza",
+      "valore": {
+        "righe_oggi": 29753,
+        "righe_dopo_stima": 18081,
+        "tolte_stima": 11672
+      },
+      "comando": "python3: somma dei campi del referto",
+      "lotto": "capo"
+    },
+    {
+      "cosa": "semplificazioni per guadagno (una voce può averne più d'uno)",
+      "valore": {
+        "leggibilità": 91,
+        "prestazioni": 12,
+        "prove": 30,
+        "affidabilità": 64,
+        "peso": 31,
+        "tipi": 11,
+        "sicurezza": 6
+      },
+      "comando": "python3: conteggio del campo guadagno nel referto",
+      "lotto": "capo"
     }
   ],
   "conto": {
-    "agenti": 0,
+    "agenti": 12,
     "permesso_regista": null,
-    "usd": null,
-    "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "usd": 52.59,
+    "usd_perche": "usage.cost_usd di get_session senza id, letto alle 2026-12-04 12:37 prima degli ultimi passi di chiusura",
+    "token_sessione": {
+      "turni": 50,
+      "entrata_totale": 10496008,
+      "letti_cache": 10270295,
+      "scritti_cache": 225613,
+      "uscita": 53600,
+      "comando": "node cervello/conto-token.mjs --sessione <trascrizione>.jsonl --json"
+    },
+    "token_subagenti": {
+      "agenti": 12,
+      "turni": 819,
+      "entrata_totale": 143492708,
+      "letti_cache": 140781152,
+      "scritti_cache": 2709918,
+      "uscita": 808319,
+      "comando": "node cervello/conto-token.mjs --dir <trascrizione>/subagents --json"
+    },
+    "nota": "nove aiutanti sui sette lotti (L02 e L06 divisi in due, per dare un aiutante da solo all'ordine in contanti e ai bonifici) più tre verificatori, uno per ogni grave: dodici, il tetto della scheda. Il costo ha passato il 70% del budget solo dopo che tutti i lotti erano già partiti: nessun lotto nuovo è stato lanciato dopo."
   }
 }
