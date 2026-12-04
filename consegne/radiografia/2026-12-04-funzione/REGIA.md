@@ -5,7 +5,7 @@ radiografia: consegne/radiografia/2026-12-04-funzione
 ---
 # Regia del sito, parte A della radiografia delle quattro repo (4/12)
 
-**In breve.** L'onda 1 gira dalle 12:19 con sei sessioni, e la regista la sorveglia in silenzio. Il piano è un po' più piccolo di quello dell'AD: 24 voci da ricontrollare su 32, preventivo atteso 133 $ invece di 139.
+**In breve.** Le due onde sono chiuse: 98 difetti tenuti, 3 gravi, nessun bloccante. L'onda 2 è costata 94,19 $ contro 74,02 $ previsti. Il controllore finale aspetta il via di Nicola, poi lo lancia la regista nuova da `PASSAGGIO-2.md`.
 
 **In parole semplici.** Si guarda il codice del sito cambiato dopo la ricerca del 2-3/12, più le voci aperte che quel codice tocca. Per esempio la voce grave «il codice sconto di MyCity lo paga il negozio» non va più al ricontrollo: le sue righe sono ferme dall'ultima conferma, quindi il programma la tiene aperta da solo.
 **Cosa cambia per te.** Dodici sessioni in due onde; la regista ti scrive solo alle fermate.
@@ -45,9 +45,8 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
 - 4/12 12:19: aperte le sei sessioni dell'onda 1 dal commit `e450b0b`. Id e rami in `sessioni.json`. Tutti e sei i rami spinti entro 5 minuti.
 
 ## Prossimo passo
-- La sorveglianza muta dell'onda 1 è accesa: `node cervello/radiografia-sessioni.mjs sorveglia --cartella consegne/radiografia/2026-12-04-funzione --onda 1 --attendi`.
-- A fine onda: i referti nella cartella, poi `doppioni`, commit e push. Si apre l'onda 2 da quel commit, se la soglia passa.
-- Poi F2 della skill `radiografia-sessioni`. Alla chiusura, prima di `applica`, si dice alla regista B che il registro del sito è libero. Il suo quaderno è `consegne/radiografia/2026-12-04-quattro-repo/REGIA.md`.
+- Col via di Nicola, la regista nuova segue `PASSAGGIO-2.md`: `grezzo`, il controllore finale, poi F2 della skill fino in fondo.
+- Prima di `applica` si dice alla regista B che il registro del sito è libero. Il suo quaderno è `consegne/radiografia/2026-12-04-quattro-repo/REGIA.md`.
 - 4/12 12:24-12:40: le sei sessioni dell'onda 1 finite, tutte coi referti verdi. Il dettaglio per sessione, i costi, le tre falle e le note per il CF sono in `PASSAGGIO-1.md`.
 - 4/12 12:44: **onda 1 chiusa.** Figlie 47,88 $ misurati all'archiviazione (39,77 nei referti) su 59,38 di preventivo; `doppioni` verde, 15 difetti tenuti. Soglia dell'onda 2 passata. La regista prima è a 268 mila token: passaggio in `PASSAGGIO-1.md`, la regista nuova apre l'onda 2.
 - 4/12 12:46: le sei figlie dell'onda 1 archiviate; sorveglianza dell'onda 1 spenta.
@@ -59,19 +58,7 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
   - La tabella dei debiti dei negozi non esiste ancora.
   - Quindi oggi non c'è un conflitto di numero: la 999zl non è ancora stata lanciata. È nel lavoro aperto di Nicola, con 999zm, 999zn e 999zo.
   - Il rischio di S05 resta un difetto di progetto dello script delle migrazioni, non un guasto in atto. La gravità la decide il CF con le regole della scheda. La prova gira su una copia, mai sul database vero.
-- 4/12 12:59: S08 finita, referto e ramo verdi per il programma. Dieci minori, nessun grave, nessuna falla. Costo misurato all'archiviazione: 10,45 $ (il referto dice 8,71 $). Archiviata.
-- 4/12 13:01: S09 finita, referto e ramo verdi per il programma. Due gravi confermati da un verificatore e tre minori.
-  - S09-001 è una falla riservata: i dettagli stanno solo nella chat di `session_015BmpnYURV5XSC5x715uCFP`.
-  - **Per il CF, due coppie da decidere.**
-  - Prima coppia: S08-007 e S09-002 dicono la stessa cosa. L'autore della recensione nascosta non riceve il motivo né il modo di contestare. S08 la segna minore, S09 grave.
-  - Seconda coppia: S08-009 e S09-003 sono vicine. La decisione sulla segnalazione e lo stato vero della recensione possono non coincidere.
-- 4/12 13:02: S09 archiviata. Costo misurato: 8,35 $.
-- 4/12 13:02: S12 finita, referto e ramo verdi per il programma. Tredici minori, nessun grave, nessuna falla. Due rafforzano voci già aperte. La prova completa del sito è verde. Costo letto finora: 11,48 $; la archivio quando chiude il turno.
-- Onda 2 finora: tre sessioni finite su sei, circa 30,28 $ contro 74,02 $ di preventivo per tutta l'onda.
-- 4/12 13:04: S12 archiviata. Costo misurato: 14,62 $, non 11,48.
-- 4/12 13:04: S06 finita, referto e ramo verdi per il programma. Un grave confermato da un verificatore e tre minori.
-  - Il grave, S06-001: dalla chat, una sottocategoria scritta male manda il prodotto sulla sola radice «Alimentari». Così il pane perde l'esclusione dal diritto di recesso.
-  - **Un buco di copertura.** Metà del lotto L01 di S06 non è fatta: il suo aiutante è stato fermato dai controlli di sicurezza del modello. Restano scoperti quattro file: `geocode/route.ts`, `geocodifica.ts`, `StoreLocationPicker.tsx`, `cancellazione.ts`. S12 ha guardato la geocodifica solo in parte; S09 e S12 hanno lasciato fuori parti di `cancellazione.ts`.
-  - A fine onda decido con `copertura-dopo` se aprire una sessione piccola, «S06 secondo», solo su quei file.
-- 4/12 13:05: S07 finita, referto e ramo verdi per il programma. Diciotto minori e una regressione confermata da un verificatore: «Duplica» e «Pubblica» rimettono in vendita la copia di un prodotto tolto dopo una segnalazione. Per il CF: S07-011 e S07-013 toccano la stessa regola; S07-017 è un altro posto delle due voci gravi aperte sulla demo.
-- 4/12 13:05: S06 e S07 archiviate, 11,46 $ e 14,29 $. Onda 2 finora: 59,17 $ su cinque sessioni, contro 74,02 $ di preventivo. Manca S10.
+- 4/12 12:59-13:27: le sei sessioni dell'onda 2 finite, tutte coi referti verdi. Il dettaglio per sessione, i costi, le coppie simili e le note per il CF sono in `PASSAGGIO-2.md`.
+- 4/12 13:28: **onda 2 chiusa.** Costo misurato: 94,19 $ contro 74,02 $ di preventivo, il 27% in più. Quasi tutto lo sforamento viene da S10, costata 35,02 $.
+  - Su tutta la radiografia `doppioni` è verde: 98 difetti tenuti, 3 gravi e 95 minori, due coppie simili. `copertura-dopo` è verde: 66 file su 66.
+  - La regista seconda è a 265 mila token: passaggio in `PASSAGGIO-2.md`. **Fermata 2 all'AD: il controllore finale parte solo col via di Nicola.**
