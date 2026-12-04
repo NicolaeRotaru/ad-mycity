@@ -2,7 +2,7 @@
 tipo: piano-pezzi
 data: 2026-12-03 23:05
 autore: AD digitale
-campagna: «Piacenza resta accesa» (MyCity) e «Il piano di gennaio» (SDG)
+campagna: piacenza-resta-accesa
 periodo: 2027-01-02 → 2027-01-31
 stato: da_approvare
 ---
@@ -15,7 +15,7 @@ stato: da_approvare
 ## In parole semplici
 Ogni giorno di gennaio, per MyCity e per SDG, c'è un pezzo nel feed e ci sono tre storie.
 Qui sotto c'è il feed: la data, l'ora, il formato e l'idea di ogni pezzo.
-I pezzi segnati «AD» li scrivo io: sono quelli che portano la campagna, cioè i reel eroe con la voce e i post della via accesa.
+I pezzi segnati «AD» li scrivo io: sono quelli che reggono la campagna: reel con la voce e post della via.
 Gli altri li scrive il senior dei contenuti, partendo dall'idea scritta qui.
 Esempio: giovedì 7 gennaio alle 18:30 MyCity pubblica il reel che lancia la campagna, «Stanotte hanno spento le luci di Natale».
 
@@ -45,7 +45,7 @@ Quando una bottega vera dice sì, l'AD rifà quel pezzo con le sue foto e il suo
 | lun 4/1 | 18:30 | reel eroe | «Guardale bene: mercoledì si spengono.» (le ultime sere delle luci) | 0 | **AD** |
 | mar 5/1 | 18:30 | reel | Saldi: stessa città, due modi di farli | 0 | content |
 | mer 6/1 | 11:30 | post | Befana: stanotte l'ultima sera delle luci | 0 | content |
-| gio 7/1 | 18:30 | reel eroe | «Stanotte hanno spento le luci di Natale.» Il lancio: scrivi la bottega che tiene accesa la tua via | 1 · si accende | **AD** |
+| gio 7/1 | 18:30 | reel eroe | «Stanotte hanno spento le luci di Natale.» Il lancio: nomina la bottega che tiene viva la tua via | 1 · si accende | **AD** |
 | ven 8/1 | 18:30 | carosello | Come si accende una bottega: le regole, in cinque slide | 1 | **AD** |
 | sab 9/1 | 11:30 | reel | ACCESA n. 1: Pane Quotidiano, la prima la accendiamo noi (se il titolare dice sì) | 2 · le accese | **AD** |
 | dom 10/1 | 11:30 | reel eroe | «Dimmi la tua via.» Il gioco dei commenti | 2 | **AD** |
@@ -71,16 +71,16 @@ Quando una bottega vera dice sì, l'AD rifà quel pezzo con le sue foto e il suo
 | sab 30/1 | 11:30 | carosello | Le botteghe accese di gennaio (post insieme a fino a cinque botteghe) | 3 | **AD** |
 | dom 31/1 | 11:30 | reel eroe | «Gennaio è finito. Le vetrine no.» (torna al primo reel) | 3 | **AD** |
 
-Reel eroe con la voce: 9 (4, 7, 10, 14, 17, 21, 24, 28 e 31 gennaio). Almeno due per ogni settimana del calendario, una nell'ultima.
+Reel eroe parlati: 9 (4, 7, 10, 14, 17, 21, 24, 28 e 31 gennaio). Almeno due per ogni settimana del calendario, una nell'ultima.
 
 ## SDG · «Il piano di gennaio»
 
 Ora del feed: 14:30 nei feriali, 11:00 sabato, domenica e festivi (come a dicembre).
-L'idea: gennaio è il mese più lento, quindi è il mese giusto per rimettere a posto l'online. Quattro settimane, un pezzo alla volta:
-- **settimana 1 (4-10/1): la scheda Google**, a partire dagli orari dopo le feste;
-- **settimana 2 (11-17/1): le foto**;
-- **settimana 3 (18-24/1): le recensioni**, a partire da quelle di Natale;
-- **settimana 4 (25-31/1): il profilo social e il sito**, visti dal telefono.
+L'idea: gennaio è il mese più lento, quindi è il mese giusto per rimettere a posto l'online. Quattro settimane, un pezzo alla volta.
+- **settimana 1 (4-10/1): la scheda Google.** Si parte dagli orari dopo le feste.
+- **settimana 2 (11-17/1): le foto.**
+- **settimana 3 (18-24/1): le recensioni.** Si parte da quelle di Natale.
+- **settimana 4 (25-31/1): i canali social e il sito web.** Si provano con lo smartphone.
 
 Ogni lunedì esce la lista della settimana, da salvare. Chi non ha tempo scrive DIAGNOSI.
 
@@ -117,7 +117,7 @@ Ogni lunedì esce la lista della settimana, da salvare. Chi non ha tempo scrive 
 | sab 30/1 | 11:00 | carosello | Da febbraio ci pensiamo noi: i tre abbonamenti, primo mese a metà | Abbonamenti | content |
 | dom 31/1 | 11:00 | reel eroe | «Quattro domande: la tua attività è a posto?» | Diagnosi | **AD** |
 
-Reel eroe con la voce: 9 (2, 7, 10, 14, 17, 21, 24, 28 e 31 gennaio).
+Reel eroe parlati: 9 (2, 7, 10, 14, 17, 21, 24, 28 e 31 gennaio).
 
 ---
 
