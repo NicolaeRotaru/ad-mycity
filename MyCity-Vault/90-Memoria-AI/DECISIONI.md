@@ -2339,3 +2339,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Numeri:** voci aperte da 310 a 374; gravi aperti da 32 a 86. Costo 799,41 $ contro un preventivo atteso di 599,7 $.
 - **Da sapere:** la NicolaeRotaru/ad-mycity#1197 è stata unita alle 22:43 dall'account di Nicola, con dentro il cambio del programma, prima del verdetto del terzo collaudo. La chiusura continua sullo stesso ramo, e l'AD apre la richiesta nuova.
 - **Colore:** 🟡 memoria e registro, firmati da Nicola con la strada B e le risposte delle 20:42.
+
+## 2026-12-04 01:10 — Volantini e borsone della spesa: file pronti, la stampa resta a Nicola (🟢 file, 🔴 stampa in coda)
+- **Cosa:** su richiesta di Nicola del 3/12 la squadra ha fatto tre volantini (banco, bacheca, passanti) e la grafica del borsone. Lavoro di @marketing (testi), @designer (file), @direttore-creativo e @qa-designer (i due controlli). File in `creativi/stampa-2026-12/`, carte in `consegne/marketing/2026-12-03-volantini-borsone/`.
+- **Scelte dell'AD:** ① il claim di Nicola «La tua città in un click» va su tutti e quattro i pezzi, per coerenza (la tagline di `brand.mjs` resta finché Nicola non decide). ② Si stampa la serie «oggi», senza consegna né contanti, perché il sito non prende ancora ordini. ③ «da 3 €» al posto di «3 €», perché la consegna sale di 1 € per ogni negozio in più (`consegna.promessa`). ④ Un QR diverso per ogni pezzo, sempre verso la home, per sapere quale porta visite.
+- **Perché:** nessuna promessa che oggi non è vera, e un modo per misurare.
+- **Colore:** 🟢 per i file. La stampa è 🔴: card «Scegli i volantini e il borsone da stampare» in AZIONI-IN-ATTESA.
