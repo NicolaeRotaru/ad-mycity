@@ -2,7 +2,7 @@
   "sessione": "S01b",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
   "aggiornato": "2026-12-04 12:26",
-  "finita": false,
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -648,12 +648,27 @@
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 0,
+    "agenti": 3,
     "permesso_regista": null,
-    "usd": null,
+    "usd": 5.97,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "token_sessione": {
+      "turni": 33,
+      "input": 67,
+      "scritti_cache": 152920,
+      "letti_cache": 5681663,
+      "uscita": 29770,
+      "entrata_totale": 5834650
+    },
+    "token_subagenti": {
+      "agenti": 3,
+      "turni": 130,
+      "input": 260,
+      "scritti_cache": 236738,
+      "letti_cache": 8349465,
+      "uscita": 63571,
+      "entrata_totale": 8586463
+    },
+    "nota": "usd = usage.cost_usd di get_session a fine lavoro (5,97 dollari, letto prima dell ultimo push). Il lotto L01 (15 voci) è andato a due subagenti (voci 1-8 e 9-15), L02 a uno: 3 subagenti qa, nessun verificatore perché tutte le voci sono minori e nessuna si chiude. Nessuna prova sul database locale: nessuna voce lo richiedeva."
   }
 }
