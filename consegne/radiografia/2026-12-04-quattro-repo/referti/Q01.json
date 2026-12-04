@@ -1,25 +1,1806 @@
 {
   "sessione": "Q01",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 12:15",
+  "aggiornato": "2026-12-04 12:30",
   "finita": false,
   "lotti": [
-    { "id": "L01", "esito": "in_corso", "perche": null },
-    { "id": "L02", "esito": "in_corso", "perche": null },
-    { "id": "L03", "esito": "in_corso", "perche": null },
-    { "id": "L04", "esito": "in_corso", "perche": null },
-    { "id": "L05", "esito": "in_corso", "perche": null },
-    { "id": "L06", "esito": "in_corso", "perche": null },
-    { "id": "L07", "esito": "in_corso", "perche": null }
+    {
+      "id": "L01",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L03",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L04",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L05",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L06",
+      "esito": "in_corso",
+      "perche": null
+    },
+    {
+      "id": "L07",
+      "esito": "in_corso",
+      "perche": null
+    }
   ],
-  "copertura": { "file_letti_interi": [], "file_letti_in_parte": [], "file_eseguiti": [], "non_guardato": [] },
-  "difetti": [],
-  "semplificazioni": [],
-  "scartati": [],
-  "regressioni": [],
+  "copertura": {
+    "file_letti_interi": [
+      "app/api/returns/[id]/avanza/route.ts",
+      "app/api/returns/[id]/decide/route.ts",
+      "app/api/returns/chi-comanda-il-reso.ts",
+      "app/api/returns/create/route.ts",
+      "app/api/returns/ripensamento/route.ts",
+      "app/api/stripe/checkout/route.ts",
+      "app/api/stripe/connect/login/route.ts",
+      "app/api/stripe/connect/onboarding/route.ts",
+      "app/api/stripe/connect/refresh-status/route.ts",
+      "app/api/stripe/connect/rider-onboarding/route.ts",
+      "app/api/stripe/payout/route.ts",
+      "app/api/stripe/webhook/route.ts",
+      "app/checkout/error.tsx",
+      "app/checkout/layout.tsx",
+      "lib/ordini/annulla.ts",
+      "lib/ordini/annullo-del-cliente.ts",
+      "lib/ordini/campanella.ts",
+      "lib/ordini/chiave-del-carrello.ts",
+      "lib/ordini/chiave-dopo-l-errore.ts",
+      "lib/ordini/consegna-veloce.ts",
+      "lib/ordini/coordinate-della-consegna.ts",
+      "lib/ordini/esporta-ordini.ts",
+      "lib/ordini/fascia-consegna.ts",
+      "lib/ordini/fascia-leggibile.ts",
+      "lib/ordini/giri-della-fascia.ts",
+      "lib/ordini/merce-che-tengo-io.ts",
+      "lib/ordini/ordine-in-contanti-puo-nascere.ts",
+      "lib/ordini/partenza.ts",
+      "lib/ordini/posizione-rider.ts",
+      "lib/ordini/prezzi.ts",
+      "lib/ordini/prezzo-cambiato.ts",
+      "lib/ordini/recesso-per-categoria.ts",
+      "lib/ordini/recesso.ts",
+      "lib/ordini/reclamo-aperto-dal-sito.ts",
+      "lib/ordini/riepilogo-cassa.ts",
+      "lib/ordini/riepilogo-ordine.ts",
+      "lib/ordini/riga-ordine.ts",
+      "lib/ordini/rimessa-a-scaffale.ts",
+      "lib/ordini/scadenza-accettazione.ts",
+      "lib/ordini/soldi-sulla-carta.ts",
+      "lib/ordini/tentativo.ts",
+      "lib/ordini/termine-del-recesso.ts",
+      "lib/ordini/tetto-dei-contanti.ts",
+      "lib/ordini/tetto-ordini.ts",
+      "lib/ordini/valida-carrello.ts",
+      "lib/ordini/veloce-non-confermata.ts",
+      "lib/ordini/zona-di-consegna.ts",
+      "lib/pagamenti/tasso-autorizzazione.ts",
+      "lib/rimborsi/bonifici-da-fare.ts",
+      "lib/rimborsi/credito-da-controllare.ts",
+      "lib/rimborsi/divisione-del-rimborso.ts",
+      "lib/rimborsi/email-dei-resi.ts",
+      "lib/rimborsi/email-del-reso-approvato.ts",
+      "lib/rimborsi/email-del-reso-chiuso.ts",
+      "lib/rimborsi/regole-del-rimborso.ts",
+      "lib/stripe/carta-del-negozio.ts",
+      "lib/stripe/client.ts",
+      "lib/stripe/conto-di-prova.ts",
+      "lib/stripe/elenco-dei-rimborsi.ts",
+      "lib/stripe/pausa-della-divisione.ts",
+      "lib/stripe/recupero-pagamento-buoni.ts",
+      "lib/stripe/rimborsi-da-dividere.ts",
+      "lib/stripe/rimborso-respinto.ts",
+      "lib/stripe/ripartizione.ts",
+      "lib/stripe/salva-conto.ts",
+      "lib/stripe/storno-senza-esito.ts",
+      "lib/stripe/tempi-bonifico.ts",
+      "lib/stripe/webhook/abbonamenti.ts",
+      "lib/stripe/webhook/articoli-del-tentativo-morto.ts",
+      "lib/stripe/webhook/carrello-scaduto.ts",
+      "lib/stripe/webhook/comune.ts",
+      "lib/stripe/webhook/contestazione-buoni.ts",
+      "lib/stripe/webhook/contestazione-parziale-vinta.ts",
+      "lib/stripe/webhook/contestazione-prima-dell-ordine.ts",
+      "lib/stripe/webhook/dispute-storni.ts",
+      "lib/stripe/webhook/dispute.ts",
+      "lib/stripe/webhook/esito.ts",
+      "lib/stripe/webhook/fascia-al-pagamento.ts",
+      "lib/stripe/webhook/rivendicazione-del-codice.ts",
+      "lib/stripe/webhook/tipi-abbonamento.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/ordini/riuso-della-cassa-aperta.ts",
+        "righe": "50-99"
+      },
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "355-440"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "100-119"
+      },
+      {
+        "file": "app/api/cron/release-payouts/route.ts",
+        "righe": "84-94, 209-234, 395-440"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "645-690"
+      },
+      {
+        "file": "migrations/024_blockers_money_kyc_returns_cash.sql",
+        "righe": "100-117"
+      },
+      {
+        "file": "lib/supabase/server.ts",
+        "righe": "1-75"
+      },
+      {
+        "file": "components/seller/ReturnRequestCard.tsx",
+        "righe": "190-205, 360-395"
+      },
+      {
+        "file": "lib/funzioni-al-lancio.ts",
+        "righe": "85-120"
+      },
+      {
+        "file": "lib/ordini/riserve-abbandonate.ts",
+        "righe": "tutto il codice; commenti lunghi saltati"
+      },
+      {
+        "file": "lib/ordini/tentativi-aperti-da-liberare.ts",
+        "righe": "tutto il codice; commenti saltati"
+      },
+      {
+        "file": "lib/ordini/che-fine-ha-fatto-la-pagina-di-pagamento.ts",
+        "righe": "tutto il codice; commenti saltati"
+      },
+      {
+        "file": "lib/ordini/riuso-della-cassa-aperta.ts",
+        "righe": "tutto il codice; commenti saltati"
+      },
+      {
+        "file": "lib/ordini/risposta-ordini-cod.ts",
+        "righe": "tutto il codice; commenti saltati"
+      },
+      {
+        "file": "lib/ordini/rivendica-il-codice-sconto.ts",
+        "righe": "tutto il codice; commenti saltati"
+      },
+      {
+        "file": "lib/ordini/un-altro-reso.ts",
+        "righe": "tutto il codice; commenti saltati"
+      },
+      {
+        "file": "lib/ordini/reclamo-dei-contanti.ts",
+        "righe": "tutto il codice; commenti saltati"
+      },
+      {
+        "file": "app/api/cron/expire-checkouts/route.ts",
+        "righe": "225-300"
+      },
+      {
+        "file": "lib/agenzia/visita-sdg.ts",
+        "righe": "40-75"
+      },
+      {
+        "file": "lib/api/dopo-la-risposta.ts",
+        "righe": "55-107"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "215-260"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "515-560"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "76-140"
+      },
+      {
+        "file": "lib/email/client.ts",
+        "righe": "190-262"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2895-2960"
+      },
+      {
+        "file": "app/api/returns/[id]/decide/route.ts",
+        "righe": "355-420"
+      },
+      {
+        "file": "app/api/returns/create/route.ts",
+        "righe": "340-365"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "850-870, 1140-1235"
+      },
+      {
+        "file": "node_modules/stripe/cjs/RequestSender.js",
+        "righe": "130-215, 300-330"
+      },
+      {
+        "file": "app/api/stripe/webhook/route.ts",
+        "righe": "110-248 + grep"
+      },
+      {
+        "file": "app/api/cron/expire-checkouts/route.ts",
+        "righe": "40-130, 200-334"
+      },
+      {
+        "file": "lib/stripe/webhook/pagamento-senza-ordine.ts",
+        "righe": "30-76 + grep"
+      },
+      {
+        "file": "lib/stripe/webhook/quadratura.ts",
+        "righe": "58-125"
+      },
+      {
+        "file": "lib/stripe/webhook/quanto-restituire.ts",
+        "righe": "17-19, 72-85"
+      },
+      {
+        "file": "migrations/160_la_merce_torna_a_scaffale_una_volta_sola.sql",
+        "righe": "85-140"
+      },
+      {
+        "file": "lib/stripe/pausa-della-divisione.ts",
+        "righe": "1-30"
+      },
+      {
+        "file": ".eslintrc.json",
+        "righe": "75-99 (grep)"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "/tmp/claude-0/s/160436302133/scratchpad/prove/L02b/reso-database-caduto.test.ts",
+        "comando": "npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L02b/reso-database-caduto",
+        "esito": "1 passato, 2 falliti (404 e 400 su lettura caduta)"
+      },
+      {
+        "file": "/tmp/claude-0/s/160436302133/scratchpad/prove/L02b/reso-rimborsato-a-meta.test.ts",
+        "comando": "npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L02b/reso-rimborsato-a-meta",
+        "esito": "1 passato, 1 fallito (409 sul reso REFUNDED senza rimborso)"
+      },
+      {
+        "file": "lib/ordini/riserve-abbandonate.ts",
+        "comando": "npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L04/riserve-merce-persa-in-silenzio",
+        "esito": "rosso (1 failed): nessun avviso agli amministratori quando restore_stock cade"
+      },
+      {
+        "file": "lib/ordini/termine-del-recesso.ts + lib/agenzia/visita-sdg.ts",
+        "comando": "npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L04/due-calendari-delle-feste",
+        "esito": "rosso (1 failed, 1 passed): i due calendari sono diversi sul 4/10/2027"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts, annulla.ts, consegna-veloce.ts",
+        "comando": "npx vitest run tests/unit/la-cassa-fa-lo-stesso-conto.test.ts tests/unit/se-un-negozio-rifiuta-la-consegna-si-rifa-sui-negozi-rimasti.test.ts tests/unit/riparazione-r05-soldi-in-transazione.test.ts tests/unit/riparazione-r15-la-veloce-conta-quelle-in-mano.test.ts tests/unit/riparazione-r04-una-veloce-per-fattorino.test.ts",
+        "esito": "verde: 5 file, 36 prove"
+      },
+      {
+        "file": "/tmp/claude-0/s/160436302133/scratchpad/prove/L05/numero-ordine-email-resi.test.ts",
+        "comando": "npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L05/numero-ordine",
+        "esito": "8 rosse su 9 (4 numero d'ordine, 4 cornice; il confronto verde)"
+      },
+      {
+        "file": "/tmp/claude-0/s/160436302133/scratchpad/prove/L05/credito-arrotondato-due-volte.test.ts",
+        "comando": "npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L05/credito-arrotondato",
+        "esito": "rossa: credito 2501 e bonifico 2499 invece di 2500 e 2500"
+      },
+      {
+        "file": "tests/unit (35 file che nominano veloce-non-confermata)",
+        "comando": "npx vitest run $(grep -rl veloce-non-confermata tests/unit)",
+        "esito": "35 file, 289 prove, tutte verdi"
+      },
+      {
+        "file": "tests/unit (40 file sugli altri moduli del lotto)",
+        "comando": "npx vitest run $(grep -rlE 'regole-del-rimborso|bonifici-da-fare|divisione-del-rimborso|credito-da-controllare|elenco-dei-rimborsi|lib/stripe/client.|carta-del-negozio|pausa-della-divisione|conto-di-prova|zona-di-consegna|tasso-autorizzazione' tests/unit)",
+        "esito": "352 file, 2281 prove, tutte verdi (il filtro sul client di Stripe prende anche i file che lo fingono)"
+      },
+      {
+        "file": "/tmp/claude-0/s/160436302133/scratchpad/prove/L05/misura.cjs",
+        "comando": "node misura.cjs <typescript> <file del lotto>",
+        "esito": "spostaIlCarrello 459 righe, frenoDellaVeloce 97, createMultiSellerCheckoutSession 148, createConnectOnboardingLink 105, avvisoDelBonificoDaFare 79"
+      },
+      {
+        "file": "tests/unit (6 file: contestazioni, fascia, carrelli scaduti, abbonamento doppio)",
+        "comando": "npx vitest run tests/unit/riparazione-r11-contestazione-parziale-vinta.test.ts tests/unit/api-stripe-webhook-dispute.test.ts tests/unit/riparazione-r23-richiesta-diventata-contestazione.test.ts tests/unit/onda3-r18-002-fascia-persa-su-carta-gia-tornata.test.ts tests/unit/minori-s03-carrelli-scaduti.test.ts tests/unit/riparazione-r33-abbonamento-due-schede.test.ts",
+        "esito": "6 file, 29 test verdi"
+      },
+      {
+        "file": "tests/unit (5 file: divisione, rimborso respinto, webhook diviso, R81, ripiego)",
+        "comando": "npx vitest run tests/unit/il-rimborso-da-dividere-si-divide-dal-pannello.test.ts tests/unit/riparazione-r28-rimborso-respinto-da-dividere.test.ts tests/unit/webhook-diviso-per-mestiere.test.ts tests/unit/se-il-database-sbaglia-stripe-riprova.test.ts tests/unit/riparazione-r28-contestazione-parziale-ripiego.test.ts",
+        "esito": "5 file, 69 test verdi"
+      },
+      {
+        "file": "/tmp/claude-0/s/160436302133/scratchpad/prove/L06b/*.test.ts",
+        "comando": "npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L06b",
+        "esito": "5 rossi (d01, d02, d03, d03b, d04) + controllo-d03b verde"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "la copia carta↔contanti (circa 190 righe in comune con app/api/orders/cod/route.ts)",
+        "perche": "è del perimetro di un altro aiutante"
+      },
+      {
+        "cosa": "refundOrder e il resto di lib/stripe/payout.ts",
+        "perche": "fuori lotto: ho letto solo i pezzi chiamati dalle rotte"
+      },
+      {
+        "cosa": "createMultiSellerCheckoutSession (lib/stripe/client.ts) e la corrispondenza fra l'importo salvato e quello addebitato",
+        "perche": "fuori lotto"
+      },
+      {
+        "cosa": "se le migrazioni 180, 363 e 999zb sono applicate in produzione",
+        "perche": "divieto di leggere il database vero"
+      },
+      {
+        "cosa": "le funzioni del database chiamate dal lotto (sposta_la_consegna_nel_carrello, restore_stock, restore_stock_for_order, release_coupon, claim_coupon, wallet_credit)",
+        "perche": "SQL fuori dal lotto; niente database vero per divieto"
+      },
+      {
+        "cosa": "lib/ordini/veloce-non-confermata.ts e lib/ordini/zona-di-consegna.ts",
+        "perche": "non sono nel lotto L04; letti solo i pezzi copiati (righe 216-300)"
+      },
+      {
+        "cosa": "se la migrazione 999p (chiave del carrello) è applicata",
+        "perche": "LAVORO-APERTO.md del 28/11 la dà ancora da lanciare: il ripiego di chiave-del-carrello.ts resta"
+      },
+      {
+        "cosa": "valida-carrello con due righe dello stesso prodotto",
+        "perche": "dipende da reserve_stock nel database, non provabile qui"
+      },
+      {
+        "cosa": "il tempo reale di una chiamata a Stripe appesa (31 s stimati)",
+        "perche": "calcolato dal codice di stripe-node 16.12.0, non misurato: niente rete verso servizi veri"
+      },
+      {
+        "cosa": "il maxDuration effettivo della rotta della cassa su Vercel",
+        "perche": "vietato leggere Vercel; in vercel.json la rotta non ha un valore proprio"
+      },
+      {
+        "cosa": "le rotte dei resi oltre le righe dell'invio email",
+        "perche": "fuori dal lotto L05"
+      },
+      {
+        "cosa": "lib/stripe/payout.ts (reverseOrderTransfer, reverseRiderTransfer, refundOrder)",
+        "perche": "di un altro aiutante: nelle prove è finto"
+      },
+      {
+        "cosa": "lib/stripe/webhook/registro-eventi.ts",
+        "perche": "fuori lotto: il controllo «evento già visto» l'ho guardato solo da come lo usa la rotta (prendiIlTurno/liberaIlTurno, righe 66-108)"
+      },
+      {
+        "cosa": "se la migrazione 126 è applicata in produzione",
+        "perche": "divieto sul database vero: senza la 126 restituisciLeQuoteParziali non trova mai promemoria e non restituisce niente (comune.ts:51-55 dice che in produzione non c'è)"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "Q01-001",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "se il server si spegne fra «rimborsato» e il rimborso, il reso resta chiuso senza soldi e non si può più finire",
+      "severita": "minore",
+      "file": "app/api/returns/[id]/avanza/route.ts:438-454 · app/api/returns/[id]/avanza/route.ts:255-260 · app/api/returns/[id]/avanza/route.ts:340-350 · app/api/returns/[id]/avanza/route.ts:468-480 · app/api/cron/operational-alerts/route.ts:659-666",
+      "descrizione": "«Rimborsato» prende il turno scrivendo lo stato finale REFUNDED (riga 441-454) PRIMA di chiamare refundOrder (riga 472). Se il processo muore in mezzo (spegnimento della funzione, tempo massimo superato) prima che refundOrder scriva il segno sull'ordine, il reso resta REFUNDED con refund_id vuoto e nessun segno. Un secondo «rimborsato» entra in `forseRipresa` (riga 256) ma la ripresa vale solo con il segno (`ripresa = forseRipresa && !!giaSullOrdine`, riga 347): risponde 409 «Un reso in REFUNDED non può passare a REFUNDED» per sempre. REFUNDED è uno stato chiuso: il giro dei bonifici non lo guarda più e la sentinella dei resi fermi (operational-alerts 659-666) guarda solo gli stati aperti. `decide` non ha il buco perché rivendica APPROVED, uno stato aperto.",
+      "impatto": "Un cliente rende un vasetto di miele difettoso da 9 € pagato in contanti; il forno preme «rimborsato» e la funzione viene spenta subito dopo la presa del turno. Il reso dice «rimborsato», al cliente non arriva niente, un'ora dopo il bonifico dell'ordine parte intero al forno, e ogni nuovo clic risponde 409. Nessun avviso a Nicola.",
+      "fix": "Non scrivere lo stato finale prima dei soldi: prendere il turno su uno stato intermedio (per esempio `refund_started_at` sul reso, o lo stato RECEIVED con una colonna `rimborso_in_corso`), oppure permettere la ripresa a ogni REFUNDED senza refund_id rifacendo refundOrder con la stessa chiave `return_<id>` (è già idempotente) e con `refund_amount_cents` scritto al turno. In più la sentinella dei resi: REFUNDED con refund_id nullo da più di 10 minuti.",
+      "causa_radice": "La presa del turno e l'esito usano la stessa colonna `status`: il valore che dice «tocca a me» è lo stesso che dice «fatto».",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L02b/reso-rimborsato-a-meta",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1 passato (controprova: da RECEIVED il rimborso parte, 200), 1 fallito: il reso REFUNDED senza refund_id e senza segno risponde 409 {\"code\":\"CONFLICT\",\"message\":\"Un reso in REFUNDED non può passare a REFUNDED.\"} e nessun rimborso parte.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q01-002",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "api-backend",
+      "titolo": "se il database non risponde, chi chiede un reso legge «ordine non trovato» o «l'articolo non è di quest'ordine»",
+      "severita": "minore",
+      "file": "app/api/returns/create/route.ts:174-180 · app/api/returns/create/route.ts:211-219",
+      "descrizione": "La lettura dell'ordine (174-178) tratta ogni errore come assenza: `if (oErr || !order) return ApiErrors.notFound('Ordine non trovato')`. La verifica dell'articolo (211-219) non legge proprio `error`: una lettura caduta dà `riga` nullo e la risposta è 400 «L'articolo indicato non appartiene a questo ordine». La stessa correzione (R04-009: PGRST116 vuol dire «non c'è», il resto è «riprova») è già in decide, avanza e chi-comanda-il-reso, non qui.",
+      "impatto": "Un sabato sera il database rallenta per un minuto: la cliente che chiede il reso del pane arrivato rotto legge «Ordine non trovato» o «l'articolo non appartiene a questo ordine» e pensa di aver sbagliato ordine, invece di riprovare.",
+      "fix": "Come in decide: errore con codice diverso da PGRST116 → ApiErrors.unavailable('Non riesco a leggere l'ordine: riprova fra poco.'); sulla riga, leggere `error` e rispondere 503 se c'è.",
+      "causa_radice": "La regola «una lettura caduta non è un dato che manca» è stata applicata rotta per rotta e create è rimasta indietro.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L02b/reso-database-caduto",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "1 passato (controprova: database sano, 201), 2 falliti: lettura dell'ordine caduta → 404; lettura della riga caduta → 400.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q01-003",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "con la carta, se la cassa cade e la merce non torna a scaffale, nessuno lo sa e resta impegnata per sempre",
+      "severita": "minore",
+      "file": "app/api/stripe/checkout/route.ts:1154-1158 · app/api/stripe/checkout/route.ts:1214-1216 · app/api/stripe/checkout/route.ts:1276-1285",
+      "descrizione": "Le tre uscite di errore chiamano `admin.rpc('restore_stock', …)` senza leggere l'esito. Nel primo caso (riga di intento non scritta, 1154-1158) non esiste nessuna riga pending_checkouts: se anche restore_stock cade, la merce riservata da reserve_stock (1098) non la restituisce più nessuno, né la pulizia dei tentativi né il giro degli scaduti, e nel log c'è solo «pending_checkout insert failed». Nel terzo (1276-1285) anche l'annullo della riga di intento non è letto e non ha la guardia `.eq('status','PENDING')` che ha il secondo (1208-1213). Nella rotta dei contanti lo stesso difetto è già stato riparato (registro: «se dopo un errore l annullamento non riesce…», riparato).",
+      "impatto": "Oggi non succede: la carta è spenta al lancio (CARTA_ACCESA = false, lib/funzioni-al-lancio.ts:103). Il giorno che si accende: un database che inciampa due volte di fila su una torta da 20 € con 1 pezzo lascia la torta «esaurita» sul sito finché qualcuno non corregge il magazzino a mano, e nessun avviso lo dice.",
+      "fix": "Un solo `annullaIlTentativo(admin, { pendingId, stockItems, rilasciaCoupon })` per le tre uscite (vedi Q01-022): prende il turno sulla riga (se c'è), legge l'errore di restore_stock e se cade avvisa gli amministratori con prodotti e quantità, come fa già la rotta dei contanti.",
+      "causa_radice": "Tre copie della stessa pulizia scritte in momenti diversi, ognuna con le sue guardie; la riparazione fatta sui contanti non è passata alla carta.",
+      "prova": "sed -n '1154,1158p;1214,1216p;1276,1285p' app/api/stripe/checkout/route.ts — nessuna delle tre chiamate a restore_stock legge `error`",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "Le tre righe `await admin.rpc('restore_stock', { p_items: stockItems })` scartano il risultato.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q01-004",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "dimensione": "api-backend",
+      "titolo": "con la carta, se il database non risponde, la cassa dice «prodotti non trovati» o «variante non valida»",
+      "severita": "minore",
+      "file": "app/api/stripe/checkout/route.ts:594-602 · app/api/stripe/checkout/route.ts:607-615",
+      "descrizione": "La lettura dei prodotti caduta (`prodErr`) risponde 404 «Prodotti non trovati.»; l'errore della lettura delle varianti (`variantiLette.error`) non è mai guardato: la mappa resta vuota e `validaRigaDelCarrello` risponde 400 «Variante non valida per <prodotto>». Il cliente legge che il carrello è sbagliato quando è il database a non rispondere.",
+      "impatto": "Latente: la carta è spenta al lancio. Acceso, chi compra una maglietta taglia M durante un rallentamento del database legge «Variante non valida per Maglietta» e toglie dal carrello un prodotto che c'è.",
+      "fix": "Errore di lettura dei prodotti o delle varianti → ApiErrors.unavailable('Non riusciamo a leggere il catalogo: riprova fra poco.'), prima di `validaRigaDelCarrello`.",
+      "causa_radice": "Il blocco viene dalla copia condivisa con la rotta dei contanti, dove ha lo stesso difetto.",
+      "prova": "sed -n '594,615p' app/api/stripe/checkout/route.ts",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": true,
+      "esito_prova": "`if (prodErr || !products || products.length === 0) return ApiErrors.notFound('Prodotti non trovati.')` e `for (const v of (variantiLette.data ?? []) …)` senza controllo di `variantiLette.error`.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": "Le stesse righe nella rotta dei contanti (app/api/orders/cod/route.ts:1076-1077 e :1084), che è accesa al lancio: le guarda l'aiutante della rotta dei contanti.",
+      "riservato": false
+    },
+    {
+      "id": "Q01-047",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "dimensione": "api-backend",
+      "titolo": "se la merce di una cassa con la carta abbandonata non torna in vendita, nessuno lo sa: il pezzo resta invisibile per sempre",
+      "severita": "minore",
+      "file": "lib/ordini/riserve-abbandonate.ts:284-311 · app/api/cron/expire-checkouts/route.ts:262-280 · lib/stripe/webhook/carrello-scaduto.ts:60-70",
+      "descrizione": "liberaRiserveAbbandonate prende il turno sulla riga (PENDING -> EXPIRED, righe 284-290) e poi chiama restore_stock (299-302). Se restore_stock cade scrive solo logger.warn e mette comunque la riga fra i 'liberati'. La riga è già EXPIRED: né il giro expire-checkouts né il webhook la riprendono più. I due gemelli che fanno la stessa cosa (cron expire-checkouts e webhook carrello-scaduto) in quel caso avvisano gli amministratori con notifyAdmins; questa terza copia no.",
+      "impatto": "Sabato Maria apre la carta per l'ultima torta di Pane Quotidiano, torna indietro e sceglie i contanti: la rotta libera la riserva vecchia, restore_stock va in timeout. La torta resta a scorta 0 e per lei la cassa non la conta più come 'sua' (la riga è EXPIRED): legge 'esaurito' su un pezzo che non tiene nessuno, e il forno non lo vende finché qualcuno non corregge la scorta a mano. Nessuno lo sa: c'è solo un warn nel registro.",
+      "fix": "Come i gemelli: se restore_stock cade, notifyAdmins('Merce non rimessa in vendita', …, '/admin/orders', { unaVoltaPer: `riserva-${riga.id}` }) e logger.error. Meglio ancora: una funzione sola per far scadere un tentativo (vedi Q01-052), usata da tutte e tre le strade.",
+      "causa_radice": "La stessa sequenza (EXPIRED, restore_stock, release_coupon) è scritta tre volte; la riparazione 'quando la merce di un carrello scaduto non torna in vendita… nessuno lo sistema' (registro, riparato, cron expire-checkouts) è arrivata su due copie su tre.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L04/riserve-merce-persa-in-silenzio",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO: 1 failed. La riga risulta liberata (liberati = ['pc-1']), il registro ha solo il warn 'merce non rimessa', e notifyAdmins non è mai chiamato: AssertionError: expected 0 to be greater than 0.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q01-005",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Con due resi su un ordine pagato metà col credito e metà in contanti, al cliente torna un centesimo di credito in più e un centesimo di bonifico in meno",
+      "severita": "minore",
+      "file": "lib/rimborsi/regole-del-rimborso.ts:224-238 · lib/stripe/payout.ts:2930",
+      "descrizione": "ripartoDelRimborso divide OGNI rimborso da solo: creditoCents = Math.round(importo × credito speso / versato), bonifico = il resto (righe 232-235). Non sa quanto credito è già tornato coi rimborsi di prima, quindi gli scarti di arrotondamento si sommano rimborso dopo rimborso. refundOrder la chiama con la cifra di quel solo rimborso (payout.ts:2930).",
+      "impatto": "Ordine in contanti da 50,00 € (25,00 € di credito MyCity e 25,00 € in contanti, consegnato), due resi da 24,99 € e 25,01 €: tornano 25,01 € di credito e 24,99 € col bonifico. Il cliente riceve in credito un centesimo che aveva pagato in contanti, contro la regola di Nicola del 17/10 «mai credito al posto dei soldi». Mezzo centesimo al massimo per rimborso: piccolo, ma è una regola di soldi che non tiene.",
+      "fix": "Dividere sul cumulato invece che sul singolo rimborso: credito = round((già + importo) × cv / v) − round(già × cv / v), con già = refunded_amount_cents prima di questo rimborso (oppure il credito cod_refund già scritto nel diario). La somma si telescopa: il credito totale reso è round(totale × cv / v) e non supera mai il credito speso.",
+      "causa_radice": "La regola proporzionale è scritta come funzione pura di un rimborso solo, senza memoria di quelli già fatti.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L05/credito-arrotondato",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSA: atteso {credito: 2500, bonifico: 2500}, ricevuto {credito: 2501, bonifico: 2499}",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q01-006",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "dimensione": "coerenza-brand",
+      "titolo": "Le quattro email dei resi partono nude, senza la testata MyCity e senza il piede con privacy e preferenze che hanno tutte le altre email",
+      "severita": "minore",
+      "file": "lib/rimborsi/email-dei-resi.ts:31-35 · lib/rimborsi/email-dei-resi.ts:47-51 · lib/rimborsi/email-del-reso-approvato.ts:51-55 · lib/rimborsi/email-del-reso-chiuso.ts:33-37 · lib/email/templates.ts:81-113",
+      "descrizione": "Le email di reso richiesto (al negozio), reso rifiutato, reso approvato e reso chiuso senza rimborso (al cliente) costruiscono l'HTML con soli <p> e un link, senza passare dalla cornice comune shell() e dal bottone btn() di lib/email/templates.ts. sendEmail non aggiunge cornici (lib/email/client.ts:186). Lo stesso difetto è già stato riparato per il carrello abbandonato e per l'avviso della cancellazione: queste quattro sono nate dopo, fuori dal file delle email.",
+      "impatto": "Il cliente a cui Pane Quotidiano rifiuta un reso riceve un'email di testo nudo, senza marchio e senza i link a Privacy e Preferenze: proprio sul messaggio più delicato sembra un'altra azienda, o un tentativo di truffa.",
+      "fix": "Costruire le quattro email con shell() e btn() (vedi Q01-030): spostarle in lib/email/templates.ts oppure esportare shell/btn da lì.",
+      "causa_radice": "Le email dei resi vivono in lib/rimborsi/ con aiutanti propri copiati tre volte, invece di usare la cornice di lib/email/templates.ts.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L05/numero-ordine (blocco «hanno la cornice»)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSA: 4 email dei resi su 4 senza <!doctype html> della cornice; l'email di confronto (consegnato) la ha (verde)",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q01-007",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "dimensione": "api-backend",
+      "titolo": "Se il servizio di posta ha un intoppo, l'email di nuovo reso al negozio e quella di reso rifiutato al cliente si perdono, mentre le altre due email dei resi tornano in coda",
+      "severita": "minore",
+      "file": "app/api/returns/create/route.ts:356 · app/api/returns/[id]/decide/route.ts:370 · app/api/returns/[id]/decide/route.ts:406-409 · app/api/returns/[id]/avanza/route.ts:586-589 · lib/email/client.ts:256-261",
+      "descrizione": "Reso approvato e reso chiuso passano a sendEmail idempotencyKey e rimandaA: se Resend rifiuta o la rete cade, l'email torna nella coda e la rimanda il giro send-emails. Reso richiesto (al negozio) e reso rifiutato (al cliente) non passano né l'una né l'altro: dopo due tentativi falliti l'email resta solo nel log (client.ts:258-261 rimette in coda solo con rimandaA). Doppioni non ce ne sono: le rotte prendono il reso con una scrittura condizionata sullo stato (decide/route.ts:215), quindi un secondo clic non arriva all'email.",
+      "impatto": "Un martedì Resend risponde 503 per due minuti: il forno non riceve l'email «Nuova richiesta di reso» (resta solo la campanella, che vede solo se riapre il sito) e il bonifico di quell'ordine resta fermo finché qualcuno non se ne accorge.",
+      "fix": "Passare idempotencyKey `reso-richiesto:<id reso>` con rimandaA = order.seller_id in create, e `reso-rifiutato:<id reso>` con rimandaA = ret.buyer_id in decide. Meglio: la funzione che costruisce l'email del reso restituisce anche la chiave (Q01-030), così nessuna rotta la dimentica.",
+      "causa_radice": "Le prime due email (5/11) sono nate prima di rimandaA; le due nuove (28/11) lo usano, le vecchie non sono state allineate.",
+      "prova": "lettura del codice: create/route.ts:356 e decide/route.ts:370 chiamano sendEmail senza idempotencyKey né rimandaA; decide/route.ts:406-409 e avanza/route.ts:586-589 li passano",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": "le due rotte dei resi (app/api/returns/create e app/api/returns/[id]/decide) sono fuori dal lotto L05; i modelli delle email sono nel lotto",
+      "riservato": false
+    },
+    {
+      "id": "Q01-008",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Quando si apre una contestazione e lo storno del compenso del fattorino non riesce, nessuno lo sa",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/dispute.ts:241-252 · lib/stripe/webhook/dispute.ts:225-239",
+      "descrizione": "In handleDisputeCreated lo storno della quota del NEGOZIO che fallisce entra in `daControllare` e quindi nell'avviso «Storno al negozio da controllare» (righe 225-239). Lo storno del compenso del FATTORINO che fallisce (righe 247-252) finisce solo in logger.error: il gestore termina bene, la rotta risponde 200, Stripe non ripete l'evento, e nessun amministratore sa che va ripreso a mano.",
+      "impatto": "Contestazione intera da 40,00 € su un ordine consegnato col fattorino già pagato 3,50 €: Stripe rifiuta lo storno al fattorino (saldo del conto insufficiente). Arriva solo «Chargeback aperto»; se la contestazione si perde, i 3,50 € li paga MyCity e nessuno lo sa.",
+      "fix": "Nel catch delle righe 250-252 aggiungere a `daControllare` una riga come quella del negozio: «ordine …: lo storno del compenso del fattorino (x €) non risulta riuscito; guarda su Stripe (Connect → bonifico del fattorino → Storni) prima di rifarlo».",
+      "causa_radice": "Il recupero del fattorino (158) è stato aggiunto copiando il try/catch del negozio prima che quello ricevesse `daControllare`.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L06b/d01-storno-fattorino-muto",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: l'unico avviso scritto è «Chargeback aperto Contestazione bancaria su ordine o1-0000-aaaa — 40,00 €.»; nessun avviso parla del fattorino",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": "reverseRiderTransfer sta in lib/stripe/payout.ts (altro aiutante): qui è finto nella prova",
+      "riservato": false
+    },
+    {
+      "id": "Q01-009",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Se alla vittoria di una contestazione parziale il database non risponde, agli amministratori si dice che il negozio non ha un conto Stripe, e Stripe non riprova",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/contestazione-parziale-vinta.ts:90-101",
+      "descrizione": "`const { data: negozio } = … select('stripe_account_id') … maybeSingle()` non legge `error`. Un timeout diventa conto vuoto: parte l'avviso «il negozio non ha un conto Stripe collegato», il ciclo continua, il gestore finisce bene, la rotta risponde 200 e la restituzione automatica non si rifà più. La regola di stile non lo vede (guarda solo le scritture, e qui la lettura sta dentro un ternario).",
+      "impatto": "Pane Quotidiano vince una contestazione parziale con 16,20 € stornati: se in quel momento la lettura del profilo cade, i 16,20 € non tornano da soli e l'amministratore va a cercare un conto Stripe mancante che invece c'è.",
+      "fix": "Leggere `{ data, error }` e lanciare se c'è errore: Stripe ripete, ed è sicuro (restituzioneGiaFatta + chiave col tentativo + promemoria azzerato dopo il bonifico).",
+      "causa_radice": "Errore di lettura ignorato; la regola .eslintrc.json per lib/stripe/webhook copre solo insert/update/upsert/delete.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L06b/d02-quota-parziale-lettura-caduta",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: LANCIATO false · BONIFICI 0 · avviso «Ordine o1: la contestazione dp_1 è vinta, ma il negozio non ha un conto Stripe collegato. Vanno restituiti 16,20 €.»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q01-010",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "I promemoria dei soldi da sistemare a mano nelle contestazioni sono scritti come avvisi di contorno: se la riga non si scrive spariscono e Stripe non riprova",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/dispute.ts:282-288 · lib/stripe/webhook/dispute.ts:466-470 · lib/stripe/webhook/dispute.ts:547-557 · lib/stripe/webhook/contestazione-parziale-vinta.ts:95-99 · lib/stripe/webhook/contestazione-parziale-vinta.ts:122-126 · lib/stripe/webhook/comune.ts:161-168",
+      "descrizione": "Questi notifyAdmins sono l'unico segno di un lavoro di soldi da fare a mano (storno non riuscito, quota da restituire, quota da riprendere, perdita da dividere) ma sono chiamati senza `unaVoltaPer`: in comune.ts:161-168 la riga passa da scritturaFacoltativa, quindi un insert caduto diventa un warn nel log, il gestore finisce bene e la rotta risponde 200. La stessa comune.ts:133-140 dice che per il bonifico di rimborso «l'avviso è l'unico promemoria» e lì usa unaVoltaPer + almenoUnDestinatario.",
+      "impatto": "Contestazione persa da 40,00 € su un ordine col bonifico al negozio partito e mai stornato: il solo testo che dice «la quota va ripresa a mano (Stripe → Connect → Trasferimenti → Storna)» non si scrive per un timeout. 32,40 € mai ripresi al negozio, nessuno lo sa.",
+      "fix": "Passare `unaVoltaPer` con una chiave stabile (es. `chargeback-perso:${dispute.id}`, `storno-da-controllare:${dispute.id}`, `quota-da-restituire:${dispute.id}:${o.id}`) e `almenoUnDestinatario: true`: un insert caduto lancia, Stripe ripete, e la ripetizione non duplica l'avviso. Insieme a Q01-011.",
+      "causa_radice": "Due forme di avviso in comune.ts; nei gestori si è usata quella senza chiave anche per i promemoria di soldi.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L06b/d03-promemoria-dei-soldi-facoltativo",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: LANCIATO false · dispute_status LOST · 0 avvisi scritti (insert su notifications in timeout)",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q01-011",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Se Stripe ripete una contestazione persa su due negozi, l'avviso dimentica il negozio a cui la quota va ripresa a mano",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/dispute.ts:500-502 · lib/stripe/webhook/dispute.ts:504-533 · lib/stripe/webhook/dispute.ts:518-520 · lib/stripe/webhook/dispute.ts:553-555",
+      "descrizione": "`nonStornati` esclude gli ordini in `giaChiusiPersi` (già 'LOST' alla lettura). Se il primo passaggio segna LOST i consegnati (504-511) e poi la scrittura dei non consegnati cade (522-533, scritturaObbligatoria lancia), alla ripetizione l'ordine consegnato è già 'LOST' e sparisce dall'elenco «quota da riprendere a mano»: l'avviso finale parte senza. Il segno «già fatto» della merce è stato riusato per un promemoria di soldi che deve sopravvivere alla ripetizione.",
+      "impatto": "Carrello Pane (20 €, consegnato, bonifico 16,20 € partito e mai stornato) + Fiori (20 €, non consegnato): contestazione persa, timeout sulla seconda scrittura, Stripe ripete. L'avviso dice solo «La merce era gia stata consegnata»: i 16,20 € del Pane non li riprende nessuno, li paga MyCity.",
+      "fix": "Calcolare `nonStornati` senza il filtro `giaChiusiPersi` (che resta solo per `restore_stock_for_order`) e mandare l'avviso con `unaVoltaPer` (Q01-010): ripetuto non si duplica, e non perde righe.",
+      "causa_radice": "Un solo insieme «già chiuso perso» usato sia per la merce (giusto) sia per il promemoria dei soldi (sbagliato).",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L06b/d03b-promemoria-perso-alla-ripetizione L06b/controllo-d03b",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "d03b rosso: AVVISI [«Contestazione persa su ordine aaaaaaaa-o1. La merce era gia stata consegnata: la giacenza non e stata toccata.»]; controllo-d03b (stesso caso senza guasto) verde: l'avviso dice «… su aaaaaaaa (tr_pane): la quota va ripresa a mano»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q01-012",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Quando la fascia scelta non si può più servire e il pagamento si rimborsa, la merce che non torna in vendita non la sa nessuno",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/fascia-al-pagamento.ts:108-113 · lib/stripe/webhook/carrello-scaduto.ts:59-68 · lib/stripe/webhook/quadratura.ts:102-111",
+      "descrizione": "In rimborsaLaFasciaPersa il carrello passa a CANCELED (100-106) e poi un `restore_stock` che cade finisce solo in logger.error (111-112). I due gemelli (carrello scaduto 59-68, quadratura 102-111) per lo stesso caso avvisano gli amministratori, perché a carrello chiuso né la ripetizione né il giro lo riprendono. L'avviso finale dice «Rimborsato in automatico» e non parla della merce.",
+      "impatto": "Due pagnotte tenute da parte per un carrello pagato lunedì alle 12:47 (fascia passata) restano tolte dalla vendita per sempre: il negozio vede meno pezzi del vero e nessuno lo sistema.",
+      "fix": "Come quadratura.ts:102-111 (notifyAdmins «Merce non rimessa in vendita»); meglio ancora con la funzione unica di Q01-038, che lo fa per tutte le strade.",
+      "causa_radice": "La chiusura del carrello è ricopiata in cinque posti (Q01-038) e la copia della fascia non ha ricevuto la riparazione dei gemelli.",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L06b/d04-fascia-merce-muta",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: carrello CANCELED, unico avviso agli amministratori «⚠️ Pagamento rimborsato: fascia non più possibile … Rimborsato in automatico, nessun ordine creato.»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "Q01-013",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Se alla vittoria di una contestazione su un buono regalo il database non risponde, l'avviso «buono da riattivare» non parte e Stripe non riprova",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/contestazione-buoni.ts:44-52",
+      "descrizione": "buonoDaRiattivareDopoLaVittoria: un errore nella lettura di gift_cards fa logger.error e return; il gestore finisce bene e la rotta risponde 200. La funzione non scrive niente prima, quindi lanciare sarebbe sicuro.",
+      "impatto": "Buono annullato all'apertura di una contestazione; la contestazione si vince; la lettura va in timeout: il cliente resta col buono spento e l'unico avviso che lo diceva non arriva. Oggi la vendita dei buoni è spenta (lib/funzioni-al-lancio.ts:50): tocca solo i buoni già venduti.",
+      "fix": "Lanciare invece di `return` alla riga 51.",
+      "causa_radice": "Lettura caduta trattata come «niente da fare».",
+      "prova": "lettura: lib/stripe/webhook/contestazione-buoni.ts:49-52 (`if (error) { logger.error(...); return; }`)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
+  "semplificazioni": [
+    {
+      "id": "Q01-014",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "la rotta del pagamento con carta è una funzione sola di 1.145 righe: si spezza in sei pezzi coi nomi",
+      "file": "app/api/stripe/checkout/route.ts:147-1291",
+      "righe_oggi": 1291,
+      "righe_dopo_stima": 280,
+      "come": "Solo la parte SUA (la parte copiata dai contanti, circa 190 righe, la guarda l'altro aiutante). Nuova cartella lib/stripe/cassa/: ① `improntaDelCarrello(body, adesso): string` (254-272, pura); ② `rifiutiPrimaDellaPulizia(admin, body, negozi, clienteId): Promise<NextResponse|null>` che unisce veloce + fascia, oggi scritti due volte nello stesso file in ordine diverso (riuso 494-505, nuova 640-667); ③ `riprendiLaCassaAperta({ admin, tentativo, body, negozi, pulisci }): Promise<NextResponse|null>` (464-592) con dentro `aggiornaIlContattoDellaCassa(admin, tentativo, delivery)` (561-585) e una `sessioneRiusabile(sessione)` al posto del trucco `riusoDellaCassaAperta(null, …)` (522-525); ④ `righePerStripe({ gruppi, prodotti, varianti, sconti, nomiNegozi }): { gruppi, subtotali } | { scarto }` (825-880) più `rileggiLeScorte(supa, prodotti, varianti)` (800-823); ⑤ `gruppiDaSalvare(stripeGroups, prezzi, esperimenti, chiave)` (991-1044: cinque array per indice spariscono, si legge `prezzi.gruppi[i]`); ⑥ `apriLaCassaStripe({ admin, gruppi, stockItems, intento, codice })` (1098-1290) con `annullaIlTentativo` unico (S09). La chiusura delle rivendicazioni dei tentativi liberati (776-799) va dentro `liberaRiserveAbbandonate` (lib/ordini/riserve-abbandonate.ts) e la rilettura della rivendicazione (930-949) torna come campo di `rivendicaIlCodiceSconto` (lib/ordini/rivendica-il-codice-sconto.ts). La rotta resta: interruttori, convalida, letture in parallelo, chiamate in fila ai pezzi, risposta.",
+      "guadagno": [
+        "leggibilità",
+        "prove",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "45 file di prova importano la rotta (fra cui tests/unit/api-stripe-checkout.test.ts, tests/unit/la-cassa-gia-aperta-non-si-restituisce-con-un-pagamento-vecchio-vivo.test.ts, tests/unit/riparazione-r26-la-pulizia-dopo-i-rifiuti.test.ts, tests/unit/riparazione-r05-riuso-cassa-fascia-e-tetto.test.ts): devono restare verdi senza toccarli. 16 prove leggono il testo della rotta con readFileSync e si romperanno: vanno puntate ai file nuovi o rifatte sul comportamento. Prova nuova: `improntaDelCarrello` pura (stesso carrello = stessa impronta, fascia o giorno diversi = impronta diversa) e `rifiutiPrimaDellaPulizia` con lo stesso esito dalle due strade.",
+      "ordine": "Dopo la voce dell'altro aiutante sulla copia carta↔contanti (prima si toglie il doppio, poi si spezza il resto) e insieme a Q01-022; mentre la carta resta spenta (CARTA_ACCESA = false) il rischio sul cliente è nullo."
+    },
+    {
+      "id": "Q01-015",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "«decidi il reso» e «avanza il reso» fanno gli stessi sette passi scritti due volte",
+      "file": "app/api/returns/[id]/decide/route.ts:46-67 · app/api/returns/[id]/avanza/route.ts:179-211 · app/api/returns/[id]/decide/route.ts:78-84 · app/api/returns/[id]/avanza/route.ts:222-226 · app/api/returns/[id]/decide/route.ts:122-137 · app/api/returns/[id]/avanza/route.ts:277-322 · app/api/returns/[id]/decide/route.ts:156-176 · app/api/returns/[id]/avanza/route.ts:413-432 · app/api/returns/[id]/decide/route.ts:230-254 · app/api/returns/[id]/avanza/route.ts:489-514 · app/api/returns/[id]/decide/route.ts:307-311 · app/api/returns/[id]/avanza/route.ts:518-522 · app/api/returns/[id]/decide/route.ts:319-352 · app/api/returns/[id]/avanza/route.ts:525-550",
+      "righe_oggi": 1054,
+      "righe_dopo_stima": 700,
+      "come": "Nuovo lib/rimborsi/passi-del-reso.ts con: `leggiIlReso(supa, id, colonne)` (lettura + PGRST116/22P02 → 404, altro → 503); `rispostaAlComando(comando)` (guasto → 503, ordine-mancante → 404, non-tuo → 403); `leggiLOrdineDaRimborsare(admin, orderId, colonne)` (conRipiegoSchema + «riprova» vs 404); `rimborsoDelRecessoNonBasta(admin, { reso, ordine, residuoCent, importoCents, nota })` (righe d'ordine + interoDelRecesso + rigaResaCents con lo sconto ×100, oggi identico nelle due rotte); `rimettiIlReso(admin, id, { da, a, campi })` con l'avviso «Reso bloccato»; `rispostaAlRimborsoFallito(err, manca)` (AccreditoGiaUscitoConAltroImporto / RimborsoInAttesaDellaDivisione → 409, resto 502); `registraLEsitoDelRimborso(admin, …)` con avvisoDelRimborsoNonRegistrato. Il corpo si legge con lo stesso `leggiIlCorpo` (oggi decide 46-51 risponde 400 anche al corpo troppo grande, create e avanza 413). Gli handler scendono da 376 (decide 45-420) e 431 righe (avanza 178-608) a meno di 150 ciascuno.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "29 file di prova importano ciascuna delle due rotte (per esempio tests/unit/riparazione-r17-reso-gia-rimborsato-sulla-carta.test.ts, tests/unit/il-recesso-si-rimborsa-per-intero-anche-approvando.test.tsx, tests/unit/l-avviso-del-rimborso-non-registrato-chiede-una-cosa-che-si-puo-fare.test.ts); 16 prove leggono il testo dei file dei resi e vanno ripuntate. Prova nuova: le stesse domande sui passi condivisi, una volta sola, con decide e avanza che danno la stessa risposta allo stesso guasto.",
+      "ordine": "Dopo Q01-016 (il ruolo si legge già da lib) e prima di Q01-001 (la correzione del turno di avanza si fa una volta sola nel pezzo condiviso `prendiIlTurnoDelReso`)."
+    },
+    {
+      "id": "Q01-016",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "posto",
+      "titolo": "chi può toccare un reso si decide in quattro posti diversi e con due letture dello stesso ordine",
+      "file": "app/api/returns/chi-comanda-il-reso.ts:39-68 · app/api/returns/[id]/avanza/route.ts:115-124 · app/api/returns/[id]/avanza/route.ts:227-232 · app/api/returns/create/route.ts:134-138 · app/api/returns/create/route.ts:174-181 · app/api/returns/ripensamento/route.ts:34-38",
+      "righe_oggi": 95,
+      "righe_dopo_stima": 45,
+      "come": "Spostare `chi-comanda-il-reso.ts` (regola di permesso, non una rotta) in lib/rimborsi/chi-comanda-il-reso.ts e farle leggere una volta sola `orders.user_id, seller_id`: `ruoloSulReso(orderId, utenteId): Promise<{ ruolo: 'negozio' | 'admin' | 'cliente'; sellerOrdine: string | null } | { errore: 'guasto' | 'ordine-mancante' | 'nessuno' }>`. Sparisce `eIlClienteDellOrdine` di avanza (115-124), che rilegge lo stesso ordine dopo chiComandaIlReso. Per il lato cliente (create GET 134-138, create POST 174-181, ripensamento 34-38) `ordineDelCliente(supa, orderId, utenteId, colonne)` con la stessa regola guasto/404/403: è anche la correzione di Q01-002.",
+      "guadagno": [
+        "sicurezza",
+        "prestazioni",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/minori-s01-resi.test.ts (chi-comanda), le prove del ritiro del cliente su avanza (fra i 29 file che importano avanza) e la nuova prova /tmp/claude-0/s/160436302133/scratchpad/prove/L02b/reso-database-caduto.test.ts, che deve diventare verde.",
+      "ordine": "Prima di Q01-015 e insieme alla correzione di Q01-002."
+    },
+    {
+      "id": "Q01-017",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "togliere",
+      "titolo": "la vecchia domanda «posso chiedere il cambio idea?» non la chiama più nessuno e dà una risposta diversa da quella vera",
+      "file": "app/api/returns/ripensamento/route.ts:1-57 · lib/ordini/recesso.ts:203",
+      "righe_oggi": 57,
+      "righe_dopo_stima": 0,
+      "come": "Togliere app/api/returns/ripensamento/route.ts: la pagina del reso chiede a GET /api/returns/create dal 27/11 (app/orders/[id]/return/page.tsx:139-177). Con lei va `prodottiDelleRighe` (lib/ordini/recesso.ts:203), che usa solo lei, e la prova tests/unit/riparazione-r07-reso-pane-server.test.ts; da tests/unit/riparazione-r30-cliente-sospeso.test.ts:133 si toglie il percorso dall'elenco. Lasciata viva risponde «nessun rifiuto» sul pane non spuntato, che create rifiuta. Comando: `grep -rn \"returns/ripensamento\" app components lib` → solo commenti; `grep -rn prodottiDelleRighe app components lib` → solo la rotta e la definizione.",
+      "guadagno": [
+        "peso",
+        "sicurezza",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/riparazione-r04-reso-pane-pagina.test.tsx e tests/unit/riparazione-r07-reso-pane.test.tsx provano che la pagina chiede a /api/returns/create; restano verdi.",
+      "ordine": "Indipendente: si può fare per prima."
+    },
+    {
+      "id": "Q01-019",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "«reso aperto» e «recesso» sono scritti a mano in cinque posti anche se la costante esiste già",
+      "file": "app/api/returns/create/route.ts:256-262 · app/api/returns/[id]/avanza/route.ts:81-86 · app/api/stripe/payout/route.ts:13-14 · app/api/returns/[id]/decide/route.ts:96 · lib/ordini/un-altro-reso.ts:19 · lib/rimborsi/regole-del-rimborso.ts:344 · lib/ordini/recesso.ts:20",
+      "righe_oggi": 12,
+      "righe_dopo_stima": 5,
+      "come": "Usare `STATI_DEL_RESO_APERTI` (lib/ordini/un-altro-reso.ts:19) in create 260 (che già importa da quel modulo), nella partenza CANCELED di avanza 85 e in payout 13. Per il recesso ci sono due costanti uguali, `MOTIVO_DEL_RECESSO` (lib/rimborsi/regole-del-rimborso.ts:344) e `MOTIVO_RIPENSAMENTO` (lib/ordini/recesso.ts:20), più il letterale 'CHANGED_MIND' in decide 96 accanto a `eUnRecesso(ret)` alla riga 156: una costante sola, e decide 96 usa `eUnRecesso`. Gli altri posti fuori lotto con la stessa lista: app/api/cron/release-payouts/route.ts:84, app/api/admin/disputes/[id]/resolve/route.ts:417, app/api/cron/operational-alerts/route.ts:663, app/admin/payouts/page.tsx:482.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Nessuna prova nuova serve: è una sostituzione di valori uguali; restano verdi le prove dei resi e tests/unit/riparazione-r07-bonifico-a-mano-cancelli.test.ts.",
+      "ordine": "Indipendente; meglio prima di Q01-020, che usa la stessa lista."
+    },
+    {
+      "id": "Q01-020",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "i cancelli del bonifico al negozio sono scritti due volte, nel bonifico a mano e nel giro automatico, e non sono uguali",
+      "file": "app/api/stripe/payout/route.ts:12-40 · app/api/cron/release-payouts/route.ts:84-94 · app/api/cron/release-payouts/route.ts:209-217 · app/api/cron/release-payouts/route.ts:233-234",
+      "righe_oggi": 45,
+      "righe_dopo_stima": 25,
+      "come": "lib/stripe/cancelli-del-bonifico.ts con le liste (resi, reclami, contestazione), `ORE_ATTESA_BONIFICO` e una funzione pura `fermoDelBonifico({ ordine, resiAperti, reclamiAperti, adesso }): string | null`; il bonifico a mano la chiama su un ordine, il giro la usa sul lotto dopo le sue ricerche. Oggi c'è già una differenza: senza `delivered_at` il bonifico a mano salta l'ora di attesa (riga 36 `if (o.delivered_at && …)`), mentre il giro quell'ordine non lo paga mai (`.lte('delivered_at', cutoff)`, 217). Rotta interna con segreto, quindi solo Nicola o uno script la chiama.",
+      "guadagno": [
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/riparazione-r07-bonifico-a-mano-cancelli.test.ts e tests/unit/minori-s01-bonifico-a-mano.test.ts; prova nuova: stesso ordine, stessa risposta dalle due strade (anche senza data di consegna).",
+      "ordine": "Dopo Q01-019."
+    },
+    {
+      "id": "Q01-021",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "il collegamento a Stripe del negozio e del fattorino sono la stessa rotta copiata, e solo quella del negozio guarda se l'account è approvato",
+      "file": "app/api/stripe/connect/onboarding/route.ts:24-64 · app/api/stripe/connect/rider-onboarding/route.ts:21-66 · app/api/stripe/connect/login/route.ts:24-29 · app/api/stripe/connect/refresh-status/route.ts:26-31",
+      "righe_oggi": 263,
+      "righe_dopo_stima": 150,
+      "come": "lib/stripe/avvia-collegamento.ts: `avviaCollegamentoStripe({ user, supaUtente, ruolo: 'venditore' | 'fattorino', rientro: '/seller/dashboard' | '/rider/earnings' }): Promise<NextResponse>` con la lettura del profilo, la chiamata e il `catch` (oggi identico, 51-63 e 52-64). La lettura di `profiles.stripe_account_id` è uguale in quattro rotte: `contoStripeDelProfilo(supaUtente, userId)`. Il conto della chiave di prova si riconosce per nome di stringa (`err.name === 'ContoSconosciutoAllaChiaveDiProva'`) mentre la classe è esportata da lib/stripe/client.ts:343: `instanceof`. Sicurezza: il negozio deve avere `approval_status === 'approved'` (onboarding 35-37), il fattorino passa con il solo ruolo (rider-onboarding 26-28, `is_approved` non guardato): un fattorino non ancora approvato apre il suo conto Connect. Nessun soldo si muove (i compensi partono solo su consegne fatte), ma il cancello va messo uguale.",
+      "guadagno": [
+        "sicurezza",
+        "leggibilità",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/riparazione-r07-stripe-connect-ruoli.test.ts, tests/unit/riparazione-onda2-r05-009-freno-del-conto-di-prova.test.ts, tests/unit/onda3-r17-009-chi-entra-col-gettone-trova-il-profilo.test.ts, tests/unit/minori-s01-collegamento-stripe.test.ts; prova nuova: fattorino con is_approved false → 403.",
+      "ordine": "Indipendente."
+    },
+    {
+      "id": "Q01-022",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "affidabilità",
+      "titolo": "la cassa con la carta ha tre pulizie diverse per la stessa uscita di errore",
+      "file": "app/api/stripe/checkout/route.ts:1154-1158 · app/api/stripe/checkout/route.ts:1205-1219 · app/api/stripe/checkout/route.ts:1276-1285",
+      "righe_oggi": 30,
+      "righe_dopo_stima": 18,
+      "come": "Un solo `annullaIlTentativo(admin, { pendingId: string | null, stockItems, rilasciaCoupon }): Promise<void>` in lib/stripe/cassa/annulla-il-tentativo.ts: se c'è la riga prende il turno (`update status CANCELED … eq status PENDING`, oggi solo alla 1208), poi restore_stock leggendo l'errore, poi il codice. Oggi la terza copia rimette la merce PRIMA di annullare la riga e senza guardia: se un domani l'avviso di Stripe «scaduta» arrivasse fra le due, la merce tornerebbe due volte.",
+      "guadagno": [
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/riparazione-r03-benvenuto-carta-cassa-caduta.test.ts (Stripe che cade, codice restituito), tests/unit/chi-annulla-il-pagamento-puo-ricomprare-il-suo-pezzo.test.ts; prova nuova: restore_stock che cade → avviso agli amministratori.",
+      "ordine": "È la correzione strutturale di Q01-003; dentro il pezzo ⑥ di Q01-014."
+    },
+    {
+      "id": "Q01-023",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "la richiesta di reso fa sei letture in fila dove ne bastano tre",
+      "file": "app/api/returns/create/route.ts:211-219 · app/api/returns/create/route.ts:234-254 · app/api/returns/create/route.ts:256-262 · app/api/returns/create/route.ts:274-285",
+      "righe_oggi": 75,
+      "righe_dopo_stima": 50,
+      "come": "Dopo la lettura dell'ordine, la verifica dell'articolo (211-219), l'esito del ripensamento (234-254) e i resi dell'ordine partono insieme con Promise.all. I resi si leggono una volta sola (`status in (aperti + REFUNDED)`, `select('status, order_item_id')`) e si dividono in memoria in «aperto» (256-263) e «rimborsati» (274-285): oggi sono due viaggi sulla stessa tabella con lo stesso filtro sull'ordine.",
+      "guadagno": [
+        "prestazioni"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "I 34 file che importano create (fra cui tests/unit/riparazione-r21-reso-pane-non-spuntato.test.ts, tests/unit/sui-freschi-il-cambio-idea-non-diventa-un-reso.test.ts) coprono i rifiuti; nessuna prova nuova se l'ordine dei rifiuti resta lo stesso.",
+      "ordine": "Dopo Q01-016 (la lettura dell'ordine passa dal pezzo condiviso)."
+    },
+    {
+      "id": "Q01-024",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "prestazioni",
+      "titolo": "i resi leggono prodotti, righe e categorie con l'asterisco per aspettare migrazioni che ci sono già",
+      "file": "app/api/returns/create/route.ts:66-67 · app/api/returns/create/route.ts:82-85 · app/api/returns/create/route.ts:99-100 · app/api/returns/create/route.ts:226-231 · app/api/returns/ripensamento/route.ts:49-50",
+      "righe_oggi": 20,
+      "righe_dopo_stima": 8,
+      "come": "Il commento dice «dopo la 180 e i tipi rigenerati si può tornare a 'id, name, non_recedibile'»: migrations/180_i_prodotti_non_recedibili.sql, migrations/363_l_obbligo_degli_allergeni_e_una_proprieta_della_categoria.sql e migrations/999zb_il_recesso_si_toglie_solo_agli_alimenti.sql sono nel repository e lib/database.types.ts ha già `non_recedibile`, `recesso_all_acquisto` e `richiede_dichiarazioni_alimentari`. Si passa alle colonne per nome (products: id, name, category_id, non_recedibile; order_items: id, product_id, product_name, recesso_all_acquisto; categories: id, slug, parent_id, richiede_dichiarazioni_alimentari) e si tolgono i quattro commenti di ripiego.",
+      "guadagno": [
+        "prestazioni",
+        "leggibilità",
+        "tipi"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "tests/unit/riparazione-r21-reso-pane-non-spuntato.test.ts e tests/unit/sui-freschi-il-cambio-idea-non-diventa-un-reso.test.ts. Il rischio medio è uno solo: non ho potuto verificare che le tre migrazioni siano applicate in produzione (divieto di leggere il database vero); va confermato prima.",
+      "ordine": "Indipendente, dopo la conferma delle migrazioni."
+    },
+    {
+      "id": "Q01-025",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "tipi",
+      "titolo": "nelle rotte dei resi le colonne già lette si ri-dichiarano a mano quindici volte",
+      "file": "app/api/returns/[id]/decide/route.ts:157 · app/api/returns/[id]/decide/route.ts:172 · app/api/returns/[id]/decide/route.ts:278 · app/api/returns/[id]/avanza/route.ts:122 · app/api/returns/[id]/avanza/route.ts:323-324 · app/api/returns/[id]/avanza/route.ts:428 · app/api/returns/[id]/avanza/route.ts:479 · app/api/returns/create/route.ts:288",
+      "righe_oggi": 15,
+      "righe_dopo_stima": 0,
+      "come": "Esempi: `(ret as { order_item_id?: string | null }).order_item_id` (decide 157) e `(ret as { created_at?: string | null }).created_at` (decide 278, avanza 479) su colonne già nella select; `(order as { payment_status?: string | null })` in create 288 idem. I client di lib/supabase/server.ts non portano il tipo `Database` e ogni riga arriva `any`: nelle rotte dei resi si tipizza la riga letta con `Pick<Tables<'returns'>, …>` da lib/database.types.ts (righe 2852 e seguenti) e i cast spariscono (6 in decide, 8 in avanza, 1 in create).",
+      "guadagno": [
+        "tipi",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "`npx tsc --noEmit` deve restare pulito; nessuna prova di comportamento cambia.",
+      "ordine": "Dentro Q01-015 (le letture passano dai pezzi condivisi, che restituiscono righe tipizzate)."
+    },
+    {
+      "id": "Q01-026",
+      "trovato_da": "L02",
+      "repo": "mycity",
+      "lente": "leggibilità",
+      "titolo": "nella cassa con la carta ci sono controlli e cast che non servono più e ingannano chi legge",
+      "file": "app/api/stripe/checkout/route.ts:522-525 · app/api/stripe/checkout/route.ts:625 · app/api/stripe/checkout/route.ts:650 · app/api/stripe/checkout/route.ts:660-662 · app/api/stripe/checkout/route.ts:736 · app/api/returns/[id]/avanza/route.ts:380",
+      "righe_oggi": 10,
+      "righe_dopo_stima": 5,
+      "come": "`sellers ?? []` tre volte (625, 650/660, 736) su un valore che dopo il rifiuto (620) non può essere nullo; `(s as { store_hours?: unknown }).store_hours` (650, 662) su un tipo `NegozioDelCarrello` che `store_hours` lo ha già; `riusoDellaCassaAperta(null, sessione).esito === 'riusa'` (523) usato come «la pagina è ancora aperta?» passando un resoconto nullo: una `sessioneRiusabile(sessione)` esplicita. In avanza 380 `Number(…) ?? 0`: Number non dà mai null, il `?? 0` non scatta mai.",
+      "guadagno": [
+        "leggibilità",
+        "tipi"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/la-cassa-gia-aperta-non-si-restituisce-con-un-pagamento-vecchio-vivo.test.ts e tests/unit/riparazione-r05-riuso-cassa-fascia-e-tetto.test.ts; `npx tsc --noEmit`.",
+      "ordine": "Dentro Q01-014."
+    },
+    {
+      "id": "Q01-048",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "il file dell'annullo è quattro file in uno, e la funzione che annulla da sola è lunga 359 righe",
+      "file": "lib/ordini/annulla.ts:1-282 · lib/ordini/annulla.ts:289-647 · lib/ordini/annulla.ts:649-983 · lib/ordini/annulla.ts:985-1609 · lib/ordini/annulla.ts:1611-1711",
+      "righe_oggi": 1711,
+      "righe_dopo_stima": 1400,
+      "come": "Cartella lib/ordini/annullo/ con: turno.ts (perchéIlTurnoÈPerso, resoTuttoDaUnAltro, laMerceETornataInVendita, riportaInVitaDopoIlRimborsoCaduto, righe 83-223); credito.ts (restituisciIlCreditoDellOrdine, 225-282); con-la-carta.ts (annullaConLaCarta, oggi 417-551); senza-carta.ts (annullaSenzaCarta, oggi 553-646); avvisi.ts (le tre email, la campanella del carrello, 649-983); giro-del-carrello.ts (ricalcolaLaConsegnaDelGiro e i suoi aiutanti, 985-1609); codice-sconto.ts (restituisciIlCodiceDellOrdine, tieneIlCodice, fratelliInContanti, 1611-1711). annullaERimborsa resta in annulla.ts come smistatore di ~40 righe (contanti incassati -> carta -> senza carta) e annulla.ts ri-esporta tutto, così le 5 rotte e i 39 file di prova non cambiano import (8 prove fanno vi.mock('@/lib/ordini/annulla')). Nessun pezzo sopra 500 righe; nessuna funzione sopra 140.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "I 39 file in tests/unit che importano lib/ordini/annulla (fra cui annullare-restituisce-i-soldi.test.ts, se-un-negozio-rifiuta-la-consegna-si-rifa-sui-negozi-rimasti.test.ts, riparazione-onda2-r06-011-turno-annullo-carta.test.ts, onda3-r18-013-annullo-e-incasso-alla-porta.test.ts) devono restare verdi senza toccarli. Prova nuova: un test che importa ogni export da annulla.ts e controlla che sia la stessa funzione del modulo nuovo (il barile non perde niente).",
+      "ordine": "Dopo Q01-049, Q01-050 e Q01-051: si spezza un file già alleggerito, e i pezzi nascono senza le copie."
+    },
+    {
+      "id": "Q01-049",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "togliere",
+      "titolo": "la strada di riserva del ricalcolo del carrello serve solo senza la migrazione 620, che è in produzione dal 21 novembre, e quasi tutte le prove girano proprio su quella",
+      "file": "lib/ordini/annulla.ts:1232-1258 · lib/ordini/annulla.ts:1395-1398 · lib/ordini/annulla.ts:1413-1418 · lib/ordini/annulla.ts:1500-1578 · lib/ordini/annulla.ts:1583-1593",
+      "righe_oggi": 140,
+      "righe_dopo_stima": 20,
+      "come": "Togliere rifaiIlGiroRigaPerRiga (1500-1578), scriviSeUguale (1232-1258), funzioneDelGiroMancante e lo stato 'SENZA_FUNZIONE' (1395-1418): se la funzione sposta_la_consegna_nel_carrello risponde PGRST202 si tratta come 'CAMBIATO' (niente scritto, si rilegge, alla terza volta rimborso pieno e errore nel registro), cioè la strada già prevista per la scrittura che non passa. ricalcolaLaConsegnaDelGiro (1580-1609) perde il ramo rigaPerRiga. Fonte che la 620 c'è: MyCity-Vault/90-Memoria-AI/STATO.md:133 («La migrazione 620 … è in produzione dalle 02:01» del 21/11). Le prove: i finti database senza rpc oggi finiscono nella strada di riserva (l'rpc mancante o con data null vale 'SENZA_FUNZIONE', righe 1413 e 1417); vanno passati da conLaFunzioneDelGiro di tests/unit/riparazione-r05-giro-in-transazione.ts, che fa già la 620 finta.",
+      "guadagno": [
+        "peso",
+        "prove",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "Oggi solo 4 file di prova conoscono la 620 (grep -rln 'giro-in-transazione\\|sposta_la_consegna_nel_carrello' tests/unit = 4) contro i 39 che importano annulla.ts: se-un-negozio-rifiuta-la-consegna-si-rifa-sui-negozi-rimasti, il-ricalcolo-dopo-un-annullo-regge-veloce-rimborso-caduto-e-annulli-insieme, col-codice-il-secondo-rifiuto-rifa-il-giro provano la strada riga per riga, non quella di produzione. Dopo il cambio: quelle stesse prove, passate a conLaFunzioneDelGiro, devono restare verdi; tests/sql/rls/riparazione-r05-soldi-in-transazione.test.sql prova la 620 vera; il caso 'PGRST202' di riparazione-r05-soldi-in-transazione.test.ts:136 diventa 'senza la 620 non si sposta niente e si rende il totale letto'.",
+      "ordine": "Prima di Q01-048 (toglie ~120 righe dal pezzo giro-del-carrello) e prima di Q01-051."
+    },
+    {
+      "id": "Q01-050",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "le tre email dell'annullo rifanno ognuna la lettura dell'indirizzo, l'invio e l'avviso agli amministratori, e la funzione 'dopo la risposta' ha lo stesso nome di quella comune ma fa un'altra cosa",
+      "file": "lib/ordini/annulla.ts:675-694 · lib/ordini/annulla.ts:707-714 · lib/ordini/annulla.ts:728-801 · lib/ordini/annulla.ts:803-880 · lib/ordini/annulla.ts:895-952 · lib/ordini/annulla.ts:962-983 · lib/api/dopo-la-risposta.ts:90-107 · lib/ordini/campanella.ts:28-63",
+      "righe_oggi": 335,
+      "righe_dopo_stima": 200,
+      "come": "In lib/ordini/annullo/avvisi.ts una funzione sola spedisciLAvviso(admin, { a: userId, ordineId, modello: () => { subject, html, text }, tag, seCade: { titolo, corpo, unaVoltaPer } }) che legge l'indirizzo con auth.admin.getUserById, manda, scrive il registro e, se cade, avvisa gli amministratori: le tre spedisci… (758-801, 803-880, 914-952) e le tre avvisa… (675-694, 728-756, 895-912) diventano chiamate di poche righe. Oggi le tre copie hanno già regole diverse: l'indirizzo che non si legge avvisa gli amministratori solo per «Rimborso emesso» (745), non per l'annullo al cliente né al negozio (684, 902). Il dopoLaRisposta privato (707-714) si toglie: lib/api/dopo-la-risposta.ts:90 prende un'opzione { aspettaFuoriDallaRichiesta: true } (oggi quella comune legge la chiave della fila dentro la richiesta, questa dentro il callback). avvisaLaCampanellaDelCarrello (962-983) scrive su notifications a mano: passa da scriviCampanella (campanella.ts:28), che esiste per questo.",
+      "guadagno": [
+        "peso",
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/riparazione-r05-email-annullo-dopo-la-risposta.test.ts, riparazione-r02-email-rimborso-dopo-la-risposta.test.ts, chi-paga-alla-consegna-sa-che-l-ordine-e-annullato.test.ts, riparazione-onda2-r06-013-credito-nell-email-del-rimborso.test.ts, riparazione-r03-cliente-assente-email.test.ts. Prova nuova: per ognuna delle tre email, indirizzo non letto -> stesso esito (oggi diverso: è la scelta da fissare).",
+      "ordine": "Prima di Q01-048 (il pezzo avvisi.ts nasce già senza copie)."
+    },
+    {
+      "id": "Q01-051",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "il carrello in contanti si ritrova in cinque posti con la stessa ricerca copiata, e in due di questi con una lettura per ogni ordine",
+      "file": "lib/ordini/annulla.ts:1062-1122 · lib/ordini/annulla.ts:1160-1173 · lib/ordini/annulla.ts:1645-1672 · lib/ordini/veloce-non-confermata.ts:216-245 · lib/ordini/veloce-non-confermata.ts:292-300 · lib/ordini/chiave-del-carrello.ts:52-67",
+      "righe_oggi": 130,
+      "righe_dopo_stima": 55,
+      "come": "Una funzione in lib/ordini/chiave-del-carrello.ts (la casa della chiave del carrello): idsDelCarrelloInContanti(admin, { id, user_id }): Promise<{ ids: string[]; da: 'riga' | 'chiave' } | 'senza-riga' | 'non-letto'>, che fa la ricerca su cod_checkout_attempts.order_ids, legge gli id (oggetti o stringhe) e ripiega sulla chiave cod_cart_key. La usano ordiniDelCarrello + carrelloDallaChiave (annulla 1062-1122), fratelliInContanti (1645-1672) e le due copie di veloce-non-confermata (216-240, 292-300). Il controllo 'ha una sua riga?' dentro i cicli (annulla 1164-1173, veloce-non-confermata 292-300: fino a 20 letture una dopo l'altra) diventa una lettura sola delle righe di tentativo del cliente, confrontata in memoria. Il confronto per data e id ripetuto tre volte (annulla 1067, 1121, 1175) diventa una funzione perNascita.",
+      "guadagno": [
+        "peso",
+        "prestazioni",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "tests/unit/riparazione-r04-carrello-contanti-senza-riga.test.ts, riparazione-onda2-r06-009-carrello-contanti-dalla-chiave.test.ts, riparazione-r06-codice-monouso-contanti.test.ts, il-buono-non-torna-in-circolo-mentre-l-altro-negozio-lo-usa.test.ts e le prove del freno della veloce (riparazione-r06-freno-carta-rifiuto.test.ts). Prova nuova: idsDelCarrelloInContanti coi tre esiti (riga, chiave, nessuna) e con order_ids in forma di stringhe.",
+      "ordine": "Dopo Q01-049, prima di Q01-048. Tocca veloce-non-confermata.ts (fuori dal lotto: va detto al lotto che lo ha)."
+    },
+    {
+      "id": "Q01-052",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "far scadere una cassa con la carta abbandonata è scritto tre volte, e le copie sono già diverse",
+      "file": "lib/ordini/riserve-abbandonate.ts:284-311 · app/api/cron/expire-checkouts/route.ts:235-300 · lib/stripe/webhook/carrello-scaduto.ts:34-95",
+      "righe_oggi": 155,
+      "righe_dopo_stima": 70,
+      "come": "Una funzione scadiIlTentativo(admin, riga, { dove }) in lib/ordini/riserve-abbandonate.ts: prende il turno (PENDING -> EXPIRED), rimette la merce con le varianti, avvisa gli amministratori se la merce non torna, restituisce il codice e chiude la rivendicazione (delivery.rivendicazione), e dice cosa non è tornato. La usano liberaRiserveAbbandonate, il giro expire-checkouts (in blocco: il turno in blocco resta nel giro, poi scadiIlTentativo per riga) e il webhook carrello-scaduto. È la cura di Q01-047 fatta una volta per tutte.",
+      "guadagno": [
+        "affidabilità",
+        "peso"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "tests/unit/chi-passa-ai-contanti-non-lascia-un-pagamento-aperto.test.ts, il-codice-sconto-a-uso-unico-non-resta-in-ostaggio-del-tentativo-abbandonato.test.ts, la-cassa-gia-aperta-non-si-restituisce-con-un-pagamento-vecchio-vivo.test.ts e le prove di expire-checkouts. Prova nuova: la prova L04/riserve-merce-persa-in-silenzio.test.ts diventa verde.",
+      "ordine": "Insieme a Q01-047 (ne è la cura). Tocca file di altri lotti (cron e webhook)."
+    },
+    {
+      "id": "Q01-053",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "affidabilità",
+      "titolo": "nell'annullo con la carta, se un passo dopo il rimborso dovesse cadere, il carrello verrebbe rimesso com'era anche con i soldi già usciti",
+      "file": "lib/ordini/annulla.ts:469-550",
+      "righe_oggi": 82,
+      "righe_dopo_stima": 82,
+      "come": "Oggi credito, email, codice e campanella (502-526) stanno dentro lo stesso try del rimborso (471-550), e il catch chiama giro.rimetti() (545) senza guardare rimborsoUscito: lo guarda solo riportaInVitaDopoIlRimborsoCaduto (548). Oggi non succede perché ognuno di quei passi ingoia i suoi errori; il primo che non lo farà disfa la consegna del carrello dopo un rimborso calcolato sul conto nuovo e risponde RIMBORSO_FALLITO a un rimborso partito. Si chiude il try subito dopo rimborsoUscito = true (righe 490) e i passi 502-526 vanno dopo il try/catch; in alternativa `if (giro && !rimborsoUscito) await giro.rimetti()`.",
+      "guadagno": [
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/riparazione-onda2-r06-011-turno-annullo-carta.test.ts, riparazione-r06-doppio-tocco-carta.test.ts, il-ricalcolo-dopo-un-annullo-regge-veloce-rimborso-caduto-e-annulli-insieme.test.ts. Prova nuova: refundOrder riesce, avvisaIlClienteDelRimborso (finta) lancia -> esito ok:true e rimetti mai chiamato.",
+      "ordine": "Prima di Q01-048 (si sposta già giusto in con-la-carta.ts)."
+    },
+    {
+      "id": "Q01-054",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "rimettere la merce a scaffale dopo un annullo ha una casa unica dichiarata, ma altre quattro strade la chiamano da sole con regole d'errore diverse",
+      "file": "lib/ordini/rimessa-a-scaffale.ts:142-178 · lib/ordini/annulla.ts:602-623 · app/api/cron/expire-stale-orders/route.ts:446 · lib/stripe/webhook/rimborsi.ts:356-370 · lib/stripe/webhook/dispute.ts:538",
+      "righe_oggi": 90,
+      "righe_dopo_stima": 45,
+      "come": "rimessa-a-scaffale.ts:145 dice «chi rimette la merce dopo un rimborso passa di qui», ma restore_stock_for_order è chiamata a mano in 4 altri posti, ognuno col suo modo di dire l'errore (annulla: notifyAdmins; rimborsi: notifyAdmins; altri: solo registro). Aggiungere a rimessa-a-scaffale.ts rimettiAScaffaleDopoLAnnullo(admin, orderId, { dove }) che chiama l'rpc, scrive logger.error e avvisa gli amministratori con un testo solo; le 4 chiamate passano di lì. Il messaggio di registro a riga 160 dice «merce già rimessa» anche quando il motivo è 'merce-dal-cliente': si scrive il motivo vero.",
+      "guadagno": [
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit sulle annullo e sui rimborsi (annullare-restituisce-i-soldi.test.ts, minori-s03-ordini-scaduti.test.ts, il-rimborso-parziale-dal-cruscotto-scende-dal-bonifico.test.ts). Prova nuova: l'rpc che cade produce lo stesso avviso da tutte le strade.",
+      "ordine": "Dopo Q01-048 (in annulla tocca il pezzo senza-carta.ts)."
+    },
+    {
+      "id": "Q01-055",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "togliere",
+      "titolo": "il controllo delle veloci già in mano dentro la decisione della consegna veloce non lo usa più nessuno",
+      "file": "lib/ordini/consegna-veloce.ts:84-91 · lib/ordini/consegna-veloce.ts:119-134 · lib/ordini/consegna-veloce.ts:46 · lib/ordini/consegna-veloce.ts:162",
+      "righe_oggi": 30,
+      "righe_dopo_stima": 4,
+      "come": "veloceSiPuo accetta velociInCorso e velociPerFattorino e ha un ramo apposta (119-134), ma nessuna delle 5 chiamate li passa (app/api/consegna/veloce/route.ts:98, app/api/consegna/veloce/negozi/route.ts:81, app/api/orders/cod/route.ts:1201, app/api/stripe/checkout/route.ts:495 e 658): il tetto lo applica già contaFattoriniOnline. Togliere i due parametri e il ramo; VELOCI_PER_FATTORINO resta costante numero (il caso null, riga 162, non può più capitare). Comando: grep -rn 'velociInCorso\\|velociPerFattorino' app components lib -> solo lib/ordini/consegna-veloce.ts.",
+      "guadagno": [
+        "peso",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/riparazione-r04-una-veloce-per-fattorino.test.ts e riparazione-r04-veloce-dimenticata.test.ts restano (provano contaFattoriniOnline); i casi di riparazione-r15-la-veloce-conta-quelle-in-mano.test.ts che passano velociInCorso a veloceSiPuo si riscrivono su contaFattoriniOnline.",
+      "ordine": "Indipendente."
+    },
+    {
+      "id": "Q01-056",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "togliere",
+      "titolo": "il conto della cassa chiede le coordinate di negozi e cliente ma non le usa, e quattro chiamate le preparano per niente",
+      "file": "lib/ordini/prezzi.ts:48-58 · lib/ordini/riepilogo-cassa.ts:107-127 · lib/ordini/riepilogo-cassa.ts:137-142 · app/api/orders/cod/route.ts:1413-1415 · app/api/stripe/checkout/route.ts:964-966 · app/cart/page.tsx:555-557",
+      "righe_oggi": 30,
+      "righe_dopo_stima": 5,
+      "come": "IngressiPrezzo.coordinateNegozio, consegnaLat, consegnaLng (prezzi.ts:50-58) non sono letti da prezziDelCarrello (lo dice il commento stesso, righe 51-53: la spedizione non dipende dalla distanza). Si tolgono dal tipo, da ingressiDellaCassa e da StatoDellaCassa (storeLat/storeLng, form), e dalle 4 chiamate. Secondo passo, da decidere: PICKUP_DISCOUNT_PERCENT vale 0 (lib/constants.ts:88) e il fatto ritiro.in-negozio dice ritiro gratis senza sconto: pickupDiscountCents, quoteRitiro e pickupPortionCents (prezzi.ts:271-285, 298-299) fanno sempre zero.",
+      "guadagno": [
+        "peso",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/la-cassa-fa-lo-stesso-conto.test.ts, in-cassa-il-totale-mostrato-e-quello-addebitato.test.ts, riparazione-r26-la-cassa-passa-al-conto-quello-che-vede.test.ts; 32 file di prova passano coordinateNegozio e vanno ripuliti (grep -rln coordinateNegozio tests = 32). Nessun importo cambia: la prova è che restano verdi.",
+      "ordine": "Indipendente; lo sconto del ritiro solo dopo una parola di Nicola."
+    },
+    {
+      "id": "Q01-058",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "i giorni di festa di Piacenza sono scritti due volte, Pasqua compresa, e le due copie già non dicono la stessa cosa",
+      "file": "lib/ordini/termine-del-recesso.ts:20-52 · lib/agenzia/visita-sdg.ts:46-73",
+      "righe_oggi": 60,
+      "righe_dopo_stima": 32,
+      "come": "Un festivoAPiacenza(anno, mese, giorno) solo, in lib/tempo-piacenza.ts (la casa dell'ora di Piacenza), con pasqua() una volta e il 4 ottobre dal 2026. termine-del-recesso.ts e visita-sdg.ts (eFesta) lo importano.",
+      "guadagno": [
+        "affidabilità",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit sul termine del recesso coi festivi e sulle visite SDG. Prova nuova già scritta e rossa oggi: /tmp/claude-0/s/160436302133/scratchpad/prove/L04/due-calendari-delle-feste.test.ts (eFesta(2027,10,4) = false, il recesso lo tratta da festa).",
+      "ordine": "Cura anche la regressione segnata in 'regressioni'."
+    },
+    {
+      "id": "Q01-059",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "la salita da una categoria ai suoi padri per il recesso è scritta due volte, con due tipi diversi per la stessa categoria",
+      "file": "lib/ordini/recesso.ts:50-73 · lib/ordini/recesso.ts:181-187 · lib/ordini/recesso.ts:224-227 · lib/ordini/recesso-per-categoria.ts:26 · lib/ordini/recesso-per-categoria.ts:55-69",
+      "righe_oggi": 50,
+      "righe_dopo_stima": 30,
+      "come": "categoriaAlimentare (recesso.ts:59-73, con i 'già visti' contro i cerchi) e deperibile dentro segnaIDeperibili (recesso-per-categoria.ts:60-67, solo 20 passi) fanno la stessa salita: una funzione risaliLaCategoria(categorie, id, prova) in recesso-per-categoria.ts, un tipo solo (CategoriaDelRecesso con richiede_dichiarazioni_alimentari facoltativa, al posto di CategoriaPerIlRecesso). I nomi senza doppioni sono calcolati due volte (notaDegliEsclusi 185 ed elencoDeiNomi 224-227): una funzione nomiDegliEsclusi.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Le prove del recesso (riparazione-r04-reso-pane-domanda.test.ts, riparazione-r07-reso-pane.test.tsx e quelle di lib/products/salvataggio-tracciato su ESCLUSIONE_SOLO_PER_GLI_ALIMENTI). Prova nuova: una categoria in cerchio (A padre di B padre di A) non blocca nessuna delle due strade.",
+      "ordine": "Dopo Q01-057 (si toglie prima prodottiDelleRighe)."
+    },
+    {
+      "id": "Q01-060",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "il giorno di Piacenza si calcola con due funzioni dal nome quasi uguale, giornoPiacenza e giornoDiPiacenza, in due file diversi",
+      "file": "lib/ordini/fascia-leggibile.ts:30-61 · lib/ordini/fascia-leggibile.ts:89-101 · lib/tempo-piacenza.ts:44-46",
+      "righe_oggi": 45,
+      "righe_dopo_stima": 15,
+      "come": "fascia-leggibile.ts ha un suo formattatore (giornoNelFuso, 34-39), giornoDellOrdine e giornoDiPiacenza (usata da 21 file); lib/tempo-piacenza.ts ha giornoPiacenza (27 file). L'unica differenza è che la prima risponde null su una data illeggibile e la seconda lancia. Tenere quella di tempo-piacenza e aggiungere lì giornoPiacenzaONull; fascia-leggibile la importa (e giorniFra usa la stessa).",
+      "guadagno": [
+        "leggibilità",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Le prove della fascia e del cambio d'ora (ordine con carta dopo mezzanotte, la scadenza nelle notti del cambio d'ora). Prova nuova: le due funzioni danno lo stesso giorno su 1.000 istanti attorno ai due cambi d'ora 2026 e 2027.",
+      "ordine": "Indipendente; meglio dopo Q01-058 (stessa casa, lib/tempo-piacenza.ts)."
+    },
+    {
+      "id": "Q01-061",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "leggibilità",
+      "titolo": "dentro il file dell'annullo i soldi e il codice dell'ordine si scrivono a mano in tre modi diversi, accanto alla funzione comune già importata",
+      "file": "lib/ordini/annulla.ts:14 · lib/ordini/annulla.ts:273 · lib/ordini/annulla.ts:1058 · lib/ordini/annulla.ts:1140-1141 · lib/ordini/annulla.ts:1302 · lib/ordini/riepilogo-ordine.ts:51-52 · lib/ordini/esporta-ordini.ts:69-74",
+      "righe_oggi": 25,
+      "righe_dopo_stima": 8,
+      "come": "annulla.ts importa formatPriceFromCents (14) ma scrive anche `euro` a mano (1140) e una terza volta in linea (273): sopra i 1.000 € le due a mano non mettono il punto delle migliaia. `centesimi` (1058) è la stessa di inCentesimi (riepilogo-ordine.ts:51). Il codice breve dell'ordine `#XXXXXX` è scritto in linea 10 volte (215, 272, 430, 615, 687, 748, 905, 1489, 1528, 1529) accanto a codiceDi (1141). A riga 1302 una Map si chiama `euro`, come la funzione a riga 1140. Il lordo dell'ordine ha due definizioni: lordoDi (annulla 1059, legge gross_total_cents) e vendutoLordo (esporta-ordini.ts:69, lo rifà da totale e credito). Una sola di ciascuna, in lib/format.ts (codiceOrdine) e lib/ordini/riepilogo-ordine.ts (inCentesimi, lordoCents).",
+      "guadagno": [
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Le prove che leggono i testi degli avvisi agli amministratori (il-credito-che-non-torna-dopo-un-annullo-si-vede.test.ts, riparazione-r04-carrello-contanti-senza-riga.test.ts) vanno guardate: il formato dei soldi cambia di uno spazio (Intl usa lo spazio che non va a capo).",
+      "ordine": "Dentro Q01-048, mentre si spostano i pezzi."
+    },
+    {
+      "id": "Q01-062",
+      "trovato_da": "L04",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "il cancello «c'è ancora una pagina con la carta aperta?» è scritto tre volte, e la copia della carta non distingue il database giù",
+      "file": "lib/ordini/ordine-in-contanti-puo-nascere.ts:83-94 · lib/ordini/riuso-della-cassa-aperta.ts:74-99 · lib/ordini/rivendica-il-codice-sconto.ts:98-133",
+      "righe_oggi": 40,
+      "righe_dopo_stima": 15,
+      "come": "Le tre funzioni ripuliscono ancoraPagabili allo stesso modo (ordine-in-contanti-puo-nascere.ts:84-88, riuso-della-cassa-aperta.ts:80-86, rivendica-il-codice-sconto.ts:102-106). Solo ordineInContantiPuoNascere distingue SESSIONE_NON_GUARDATA (database giù -> MOTIVO_NON_GUARDATO); riusoDellaCassaAperta e laStradaELibera rispondono «chiudi la pagina della carta» anche quando nessuna pagina esiste. Al lancio la carta è spenta (CARTA_ACCESA=false, lib/funzioni-al-lancio.ts:103), quindi oggi non si vede. riuso e rivendica chiamano ordineInContantiPuoNascere (rinominata cancelloDelPagamentoAperto) e prendono da lì motivo e sessioni.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/la-cassa-gia-aperta-non-si-restituisce-con-un-pagamento-vecchio-vivo.test.ts, chi-passa-ai-contanti-non-lascia-un-pagamento-aperto.test.ts, il-codice-sconto-a-uso-unico-non-resta-in-ostaggio-del-tentativo-abbandonato.test.ts. Prova nuova: con ancoraPagabili = [SESSIONE_NON_GUARDATA] le tre strade danno lo stesso messaggio.",
+      "ordine": "Indipendente; prima di accendere la carta."
+    },
+    {
+      "id": "Q01-027",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "Il freno della veloce sta in un file da 1.131 righe: si divide in sei file per mestiere, lasciando quello di oggi come porta d'ingresso",
+      "file": "lib/ordini/veloce-non-confermata.ts:55-105 · lib/ordini/veloce-non-confermata.ts:107-144 · lib/ordini/veloce-non-confermata.ts:146-204 · lib/ordini/veloce-non-confermata.ts:206-319 · lib/ordini/veloce-non-confermata.ts:321-463 · lib/ordini/veloce-non-confermata.ts:465-550 · lib/ordini/veloce-non-confermata.ts:1017-1131",
+      "righe_oggi": 1131,
+      "righe_dopo_stima": 1020,
+      "come": "Cartella nuova lib/ordini/veloce/: ① frasi.ts (146-204: TITOLO_NON_SPOSTATO, fraseNonSpostato, ComeVaLEuro, fraseDelFreno; pure, senza database); ② fascia.ts (107-144 e 414-430: fasciaDopoLaVeloce, fasciaDalGiornoDellOrdine, primaFasciaConPosto); ③ carrello.ts (55-105 e 206-319: COLONNE, leggi, RigaVeloce, NON_ANCORA_PARTITI, FUORI_DAL_GIRO, centesimi, lordoDi, codiceDi, ordiniDelCarrello, segnalaIlCarrelloSenzaRiga); ④ avvisi.ts (321-463: avvisaIlCliente, nonSiSposta, avvisaNegoziEFattorino, più avvisaGliAmministratori di Q01-029); ⑤ euro.ts (465-550: rendiSulCredito, chiaveDelFreno, laPrenotazioneEDelFreno, contoGiaRiscrittoAMeta, più contoDellaVeloce e rendiLEuroSullaCarta di Q01-028, cioè le righe 648-763; l'import di lib/stripe/payout resta dinamico per non riaprire il giro di import); ⑥ sposta.ts (spostaIlCarrello, vedi Q01-028). lib/ordini/veloce-non-confermata.ts resta con frenoDellaVeloce ed EsitoDelFreno (1017-1131) e riesporta fasciaDopoLaVeloce, fasciaDalGiornoDellOrdine, fraseDelFreno, fraseNonSpostato e ComeVaLEuro: la rotta app/api/cron/veloce-non-confermata e i 36 file di prova non cambiano import. Nessun file sopra 300 righe.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "36 file in tests/unit che nominano il modulo (35 file, 289 prove, tutte verdi a questo commit: npx vitest run $(grep -rl veloce-non-confermata tests/unit)), fra cui la-veloce-non-confermata-in-10-minuti-passa-a-una-fascia.test.ts, il-freno-della-veloce-regge-guasti-margini-e-concorrenza.test.ts, riparazione-r17-freno-sovrapposto.test.ts. Attenzione: tests/unit/minori-s02-freno-della-veloce.test.ts:192-194 legge il testo del file e cerca «const FUORI_DAL_GIRO = ['CANCELED'];»: va spostata sul file nuovo nello stesso lavoro. I vi.mock su '@/lib/email/client', '@/lib/stripe/webhook/comune' e '@/lib/stripe/payout' restano validi perché i file nuovi importano gli stessi moduli. Prova nuova: una che importi frasi.ts da sola e verifichi che non tiri dentro il client di Supabase.",
+      "ordine": "Dopo Q01-029 (l'aiutante degli avvisi rende lo spostamento meccanico) e prima di Q01-028 (spezzare spostaIlCarrello è più facile quando i suoi aiutanti stanno già in file loro)."
+    },
+    {
+      "id": "Q01-028",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La funzione che sposta il carrello della veloce è lunga 459 righe e fa otto mestieri: diventa un regista corto che chiama otto passi con un nome",
+      "file": "lib/ordini/veloce-non-confermata.ts:557-1015",
+      "righe_oggi": 459,
+      "righe_dopo_stima": 400,
+      "come": "spostaIlCarrello resta l'orchestratore (sotto 80 righe) e chiama: carrelloGiaPartito (560-575: un ordine già col fattorino → 'a-mano'); orariDeiNegozi (577-593: legge store_hours di tutti i negozi o restituisce null); scegliLaFascia (594-646: fascia del fratello già spostato, ordine scaduto, prima fascia con posto; restituisce {fascia, fasciaDelCarrello} oppure un EsitoDelCarrello); contoDellaVeloce (648-674: ordiniDelConto, giaSpostati, riscrittoAMeta, conto, euro); rendiLEuroSullaCarta (679-763: il ciclo refundOrder, restituisce {resiCents, rimborsoNonFatto, sulCreditoConLaCarta} o 'riprova'); scriviLaFascia (765-907: il ciclo delle scritture condizionate) con dentro primoOrdineNonScritto (829-895: la rilettura dello stato oggi fatta due volte, a 839-840 e 861-862, diventa una lettura sola); riprendiIRimastiIndietro (909-955); chiudiIlGiro (957-1014: avvisi da fare, cliente, negozi e fattorino). Lo stato che oggi vive in dieci variabili locali (resiCents, creditoResoCents, deltaScritti, contantiScritti, accreditati, scritti, nonSpostati, scrittureIncerte, sulCreditoCents, primoErrore) diventa un oggetto GiroDelCarrello passato fra i passi. In rendiSulCredito la chiave `veloce_non_confermata_${c.id}` (riga 479) usa chiaveDelFreno (riga 490), che oggi è la stessa stringa scritta due volte.",
+      "guadagno": [
+        "leggibilità",
+        "prove",
+        "affidabilità"
+      ],
+      "rischio": "alto",
+      "prova_che_regge": "Gli stessi 35 file e 289 prove di Q01-027 (verdi oggi), in particolare riparazione-r02-veloce-scrittura-passata-con-errore.test.ts, riparazione-r04-veloce-carrello-a-meta.test.ts, riparazione-r17-veloce-carrello-riscritto-a-meta.test.ts, riparazione-r17-freno-morto-prima-di-stripe.test.ts, onda3-n004-il-freno-della-veloce-non-riempie-una-fascia-piena.test.ts. Prove nuove: una per passo (scegliLaFascia e contoDellaVeloce sono quasi pure e si provano senza database finto).",
+      "ordine": "Dopo Q01-027 e Q01-029. È il pezzo più rischioso del lotto: tocca il ramo che rende l'euro sulla carta, quindi va fatto da solo, in una PR sua, senza cambiare nessun comportamento."
+    },
+    {
+      "id": "Q01-029",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Nel freno della veloce l'avviso agli amministratori con la sua rete contro gli errori è scritto undici volte uguale",
+      "file": "lib/ordini/veloce-non-confermata.ts:306-317 · lib/ordini/veloce-non-confermata.ts:403-408 · lib/ordini/veloce-non-confermata.ts:567-572 · lib/ordini/veloce-non-confermata.ts:845-850 · lib/ordini/veloce-non-confermata.ts:866-871 · lib/ordini/veloce-non-confermata.ts:875-880 · lib/ordini/veloce-non-confermata.ts:886-891 · lib/ordini/veloce-non-confermata.ts:988-992 · lib/ordini/veloce-non-confermata.ts:1006-1011 · lib/ordini/veloce-non-confermata.ts:1096-1109 · lib/ordini/veloce-non-confermata.ts:1114-1128",
+      "righe_oggi": 70,
+      "righe_dopo_stima": 45,
+      "come": "Una funzione avvisaGliAmministratori(titolo: string, testo: string, orderId: string | null, chiave?: string): Promise<void> che chiama notifyAdmins(titolo, testo, '/admin/orders', chiave ? { unaVoltaPer: chiave } : undefined) e fa il .catch con logger.error('[veloce-non-confermata] avviso agli amministratori non partito'). Le undici chiamate (grep -c 'avviso agli amministratori non partito' = 11) diventano una riga ciascuna. Le chiavi unaVoltaPer restano identiche.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Le prove che controllano le chiavi degli avvisi leggendo notifyAdminsMock.mock.calls[i][3].unaVoltaPer (per esempio tests/unit/minori-s02-freno-della-veloce.test.ts:188, il-freno-della-veloce-dice-il-vero-a-chi-deve-saperlo.test.ts) restano verdi solo se l'aiutante passa gli stessi quattro argomenti: è il controllo giusto.",
+      "ordine": "Per prima: è meccanica, e rende Q01-027 e Q01-028 più corte."
+    },
+    {
+      "id": "Q01-030",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Le quattro email dei resi sono tre file con gli stessi aiutanti copiati: diventano un modello solo, con la cornice, il numero d'ordine giusto e la chiave contro i doppioni",
+      "file": "lib/rimborsi/email-dei-resi.ts:1-52 · lib/rimborsi/email-del-reso-approvato.ts:1-56 · lib/rimborsi/email-del-reso-chiuso.ts:1-38",
+      "righe_oggi": 146,
+      "righe_dopo_stima": 95,
+      "come": "Un file lib/email/resi.ts (o una sezione di lib/email/templates.ts, che ha già shell, btn e numeroOrdine) con un costruttore unico emailDelReso({ orderId, oggetto, righe, link, chiave }) che restituisce { subject, html, text, idempotencyKey }. Spariscono le tre copie di `numero` (#+8 caratteri, email-dei-resi.ts:21, email-del-reso-approvato.ts:14, email-del-reso-chiuso.ts:13), di `p` (righe 23, 15, 14) e del link costruito a mano (22/33, 26, 22), e la frase «Il negozio non ha scritto un motivo…» scritta due volte (email-dei-resi.ts:45, email-del-reso-chiuso.ts:30). Le quattro funzioni di oggi restano come nomi, ognuna di 8-12 righe. Ripara insieme Q01-006, Q01-007 e la regressione L05-R01.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Oggi nessun file in tests/ importa i tre moduli (grep -rl 'email-dei-resi\\|email-del-reso' tests: vuoto). Serve la prova nuova /tmp/claude-0/s/160436302133/scratchpad/prove/L05/numero-ordine-email-resi.test.ts (oggi 8 rosse su 9), da copiare in tests/unit; più tests/unit/riparazione-r06-rispedire-a-giorni.test.ts e minori-s01-resi.test.ts per le date del recesso.",
+      "ordine": "Indipendente dalle altre; prima di Q01-031 se si vuole che l'email usi già l'etichetta unica dei motivi."
+    },
+    {
+      "id": "Q01-031",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "I sei motivi di un reso sono scritti in quattro posti, con parole diverse fra il cliente, il negozio e l'email",
+      "file": "lib/rimborsi/email-dei-resi.ts:13-20 · components/seller/ReturnRequestCard.tsx:35-42 · app/orders/[id]/return/page.tsx:35-42 · app/api/returns/create/route.ts:29",
+      "righe_oggi": 30,
+      "righe_dopo_stima": 14,
+      "come": "Un file lib/rimborsi/motivi-del-reso.ts senza dipendenze: CODICI_DEL_RESO = ['DAMAGED','WRONG_ITEM','NOT_AS_DESCRIBED','CHANGED_MIND','LATE','OTHER'] as const, ETICHETTA_DEL_MOTIVO: Record<CodiceDelReso, string> e etichettaDelMotivo(codice). La rotta usa z.enum(CODICI_DEL_RESO); la pagina del cliente aggiunge solo le icone; la scheda del negozio e l'email usano la stessa etichetta (oggi lo stesso motivo è «Prodotto sbagliato» per il cliente, «Articolo sbagliato» per il negozio e «prodotto sbagliato» nell'email; il ripensamento è «Ho cambiato idea», «Ripensamento» e «ripensamento (recesso)»). MOTIVO_DEL_RECESSO (regole-del-rimborso.ts:344) lo prende da qui.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/minori-s01-resi.test.ts e riparazione-r28-reso-di-una-riga.test.tsx toccano i motivi; prova nuova: ogni codice di z.enum ha un'etichetta, e la pagina del cliente mostra tutti e soli quei codici.",
+      "ordine": "Dopo Q01-030 o insieme."
+    },
+    {
+      "id": "Q01-032",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Il numero d'ordine breve ha una funzione ufficiale, ma nel codice dei soldi e degli ordini ce ne sono altre sei copie scritte a mano",
+      "file": "lib/email/templates.ts:140 · lib/email/annullo-nel-carrello.ts:57 · lib/ordini/veloce-non-confermata.ts:372 · lib/ordini/annulla.ts:1141 · lib/ordini/reclamo-dei-contanti.ts:57 · lib/rimborsi/bonifici-da-fare.ts:31-34 · lib/rimborsi/divisione-del-rimborso.ts:57",
+      "righe_oggi": 12,
+      "righe_dopo_stima": 3,
+      "come": "Spostare numeroOrdine da lib/email/templates.ts in un file senza dipendenze, lib/ordini/numero-ordine.ts (la pagina app/orders/[id] e le email lo importano da lì; templates.ts lo riesporta), e sostituire codiceDi, breve, numero e numeroDellOrdine nei sei file. Nel sito ci sono 57 righe con slice(0, 6).toUpperCase() (grep -rn \"slice(0, 6).toUpperCase()\" lib app components | wc -l): qui si toccano solo le sei funzioni con un nome, il resto si porta dietro quando si passa da quei file.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Le prove delle email e del freno che cercano «#ABCDEF» nei testi (per esempio tests/unit/riparazione-r09-freno-annullo.test.ts, riparazione-r05-bonifici-rimborso-avviso.test.ts); prova nuova: ogni avviso e ogni email con un id d'ordine contiene numeroOrdine(id).",
+      "ordine": "Prima di Q01-030, che lo usa."
+    },
+    {
+      "id": "Q01-033",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "«Quanto valeva l'ordine prima del credito» si ricostruisce in sei posti con due formule diverse, e una funzione con quel nome esiste già",
+      "file": "lib/rimborsi/regole-del-rimborso.ts:47-50 · lib/stripe/webhook/quanto-restituire.ts:62 · lib/stripe/webhook/quanto-restituire.ts:87 · lib/stripe/webhook/dispute.ts:166 · lib/stripe/rimborso-respinto.ts:122 · lib/ordini/veloce-non-confermata.ts:103-105 · lib/ordini/annulla.ts:1059-1060",
+      "righe_oggi": 12,
+      "righe_dopo_stima": 6,
+      "come": "Per gli ordini nati prima della migrazione 124 (senza gross_total_cents) quattro posti usano il totale (stessa regola di lordoDellOrdine e del tetto accumula_rimborso), e due — il freno della veloce e l'annullo — usano totale + credito speso. Le due scelte hanno un motivo (tetto del database contro conto della consegna), ma oggi stanno scritte a mano senza nome. In regole-del-rimborso.ts: lordoDellOrdine(ordine) per il tetto, e accanto lordoConIlCredito(ordine) per il conto; i quattro posti che copiano la prima la importano, i due che usano la seconda la importano.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/le-regole-del-rimborso.test.ts, il-ricalcolo-dopo-un-annullo-regge-veloce-rimborso-caduto-e-annulli-insieme.test.ts, la-veloce-non-confermata-pagata-in-parte-col-credito.test.ts; prova nuova: le due funzioni sugli ordini con e senza la colonna 124.",
+      "ordine": "Indipendente; se si fa Q01-027, lordoDi finisce in lib/ordini/veloce/carrello.ts e si sostituisce lì."
+    },
+    {
+      "id": "Q01-034",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "affidabilità",
+      "titolo": "Il commento promette dieci secondi al massimo per una chiamata a Stripe, ma con i due nuovi tentativi il cliente alla cassa può aspettarne più di un minuto",
+      "file": "lib/stripe/client.ts:49-55 · lib/stripe/client.ts:240-250 · lib/stripe/client.ts:292-320 · app/api/stripe/checkout/route.ts:1166",
+      "righe_oggi": 20,
+      "righe_dopo_stima": 24,
+      "come": "Con timeout 10.000 ms e maxNetworkRetries 2, stripe-node 16.12.0 ritenta anche dopo un timeout (node_modules/stripe/cjs/RequestSender.js:135-148, `!res` → ritenta) con 0,5 s di pausa (stripe.core.js:18-19): fino a 3 × 10 s + 1 s ≈ 31 s per chiamata. La cassa ne fa due in fila (coupons.create e checkout.sessions.create): fino a circa 62 s, e la rotta della cassa non ha un maxDuration in vercel.json. I nuovi tentativi sono sicuri (stripe-node mette da solo una chiave di idempotenza a ogni POST quando i tentativi sono accesi, RequestSender.js:196-201). Da fare: sulla cassa, dove c'è una persona in attesa, passare a quelle due chiamate { timeout: 8_000, maxNetworkRetries: 1 } e una idempotencyKey legata al tentativo (`coupon_<pendingCheckoutId>`, `cassa_<pendingCheckoutId>`), così anche un nuovo tentativo del codice non apre una seconda cassa; lasciare i valori globali per webhook e lavori notturni; riscrivere il commento con il conto vero.",
+      "guadagno": [
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/la-cassa-gia-aperta-non-si-restituisce-con-un-pagamento-vecchio-vivo.test.ts, il-codice-sconto-a-uso-unico-non-resta-in-ostaggio-del-tentativo-abbandonato.test.ts, riparazione-r26-la-pulizia-dopo-i-rifiuti.test.ts (chiamano createMultiSellerCheckoutSession); prova nuova: col modulo stripe finto, controlla che sessions.create e coupons.create ricevano le opzioni per chiamata con la chiave.",
+      "ordine": "Indipendente."
+    },
+    {
+      "id": "Q01-035",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "togliere",
+      "titolo": "Tre funzioni «tenute per compatibilità» nel client di Stripe e tre riesportazioni nei bonifici le usano solo le prove",
+      "file": "lib/stripe/client.ts:495 · lib/stripe/client.ts:497-501 · lib/stripe/client.ts:550-560 · lib/rimborsi/bonifici-da-fare.ts:23-26",
+      "righe_oggi": 22,
+      "righe_dopo_stima": 4,
+      "come": "computeSellerPayoutCents (550-560) lo importano solo 4 prove (grep -rln computeSellerPayoutCents app components lib: solo client.ts); export { MARKETPLACE_FEE_BPS } (495) e computeApplicationFeeCents (497-501) li importa solo tests/unit/stripe-fee.test.ts; computeOrderSplit può chiamare commissioneCents direttamente. In bonifici-da-fare.ts la riesportazione di centesimiDelBonificoDalSegno, eUnBonificoDiRimborso e segnoDelBonifico la usa solo tests/unit/le-regole-del-rimborso.test.ts. Le prove importano da lib/constants e lib/stripe/elenco-dei-rimborsi.",
+      "guadagno": [
+        "peso",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/stripe-fee.test.ts, stripe-payout-split.test.ts, contestazione-persa-non-annulla-una-consegna.test.ts, contestazione-vinta-paga-anche-il-fattorino.test.ts, api-stripe-webhook-dispute.test.ts, le-regole-del-rimborso.test.ts: si aggiornano gli import, i conti non cambiano.",
+      "ordine": "Indipendente."
+    },
+    {
+      "id": "Q01-036",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "I giorni e le date «a Piacenza» del rimborso hanno aiutanti propri, mentre il sito ha già un file per il tempo di Piacenza",
+      "file": "lib/rimborsi/bonifici-da-fare.ts:49-65 · lib/rimborsi/bonifici-da-fare.ts:346-352 · lib/rimborsi/email-del-reso-approvato.ts:17-23 · lib/tempo-piacenza.ts:44-77",
+      "righe_oggi": 24,
+      "righe_dopo_stima": 8,
+      "come": "giornoPiu (bonifici-da-fare.ts:60-65, giorno di calendario a Piacenza più n giorni), data (50-52) e giornoInParole (email-del-reso-approvato.ts:18-23, la stessa data «17 novembre 2026») diventano in lib/tempo-piacenza.ts giornoPiacenzaPiu(istante, giorni): Date e dataInParole(giorno | Date): string. quando (346-352) usa giornoPiacenza per il confronto «oggi».",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/riparazione-r05-bonifico-rimborso-termine-nell-avviso.test.ts, riparazione-onda2-r05-004-bonifici-termine-dei-reclami.test.ts, riparazione-r05-bonifici-rimborso-pagina.test.tsx (cambio d'ora di marzo e ottobre), riparazione-r06-rispedire-a-giorni.test.ts.",
+      "ordine": "Indipendente; dopo Q01-030 se giornoInParole si sposta insieme all'email."
+    },
+    {
+      "id": "Q01-037",
+      "trovato_da": "L05",
+      "repo": "mycity",
+      "lente": "affidabilità",
+      "titolo": "Il controllo «questo negozio può incassare con la carta?» blocca la cassa se il database risponde errore, ma la lascia passare se il client lancia",
+      "file": "lib/stripe/carta-del-negozio.ts:31-46",
+      "righe_oggi": 16,
+      "righe_dopo_stima": 10,
+      "come": "Il catch di riga 37-42 risponde { esito: 'ok' } (carta permessa) mentre l'errore del database di riga 43-46 risponde 'guasto' (cassa ferma, «riprova»). Il commento dice che il catch scatta solo con un client fatto male; in quel caso la scelta sicura è la stessa dell'errore: 'guasto'. Un solo ramo: try { … } catch → guasto.",
+      "guadagno": [
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "Oggi nessuna prova importa laCartaPerQuestiNegozi (grep -rl laCartaPerQuestiNegozi tests: vuoto). Prova nuova con un client finto che lancia: l'esito deve essere 'guasto'.",
+      "ordine": "Indipendente."
+    },
+    {
+      "id": "Q01-038",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "La chiusura di un carrello senza ordine (merce, codice sconto, rivendicazione) è scritta cinque volte, e le copie non fanno le stesse cose",
+      "file": "lib/stripe/webhook/carrello-scaduto.ts:34-94 · lib/stripe/webhook/fascia-al-pagamento.ts:100-121 · lib/stripe/webhook/quadratura.ts:83-122 · lib/stripe/webhook/pagamento-senza-ordine.ts:301-303 · app/api/cron/expire-checkouts/route.ts:262-300",
+      "righe_oggi": 170,
+      "righe_dopo_stima": 70,
+      "come": "Nuovo lib/stripe/webhook/carrello-chiuso.ts con `chiudiIlCarrelloSenzaOrdine(admin, { pendingCheckoutId, stati: ['MISMATCH','CANCELED'] | ['EXPIRED'] | ['CANCELED'], gruppi?: (g) => g, motivo })`: rivendicazione condizionata PENDING→stato con select di groups/coupon_code/delivery, restore_stock con merceDelCarrello, release_coupon + chiudiLaRivendicazioneDelCarrello, e un avviso agli amministratori quando merce O codice non tornano (oggi lo fanno solo due copie su cinque, e nessuna per il codice). Il cron la chiama per ogni carrello già rivendicato (oggi ricopia merceDelCarrello alle 263-266 e la chiusura della rivendicazione alle 291-299).",
+      "guadagno": [
+        "peso",
+        "affidabilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "tests/unit/minori-s03-carrelli-scaduti.test.ts, tests/unit/onda3-cucitura-r14-004-carrello-scaduto-chiude-con-la-funzione-comune.test.ts, tests/unit/onda3-r14-004-il-codice-torna-e-la-rivendicazione-si-chiude.test.ts, tests/unit/il-carrello-scaduto-non-rimette-in-vendita-merce-gia-venduta.test.ts, tests/unit/onda3-r18-002-fascia-persa-su-carta-gia-tornata.test.ts; nuovo: per ognuna delle cinque strade, restore_stock e release_coupon che cadono producono un avviso agli amministratori (L06b/d04 diventa verde)",
+      "ordine": "insieme a Q01-012 (la correzione viene gratis), prima di Q01-039"
+    },
+    {
+      "id": "Q01-039",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "Il rimborso della fascia persa ricopia a mano il rimborso «quello che resta» che esiste già, e la sua variabile dice «rimborsato» anche quando non parte niente",
+      "file": "lib/stripe/webhook/fascia-al-pagamento.ts:81-99 · lib/stripe/webhook/fascia-al-pagamento.ts:122-127 · lib/stripe/webhook/pagamento-senza-ordine.ts:43-66",
+      "righe_oggi": 25,
+      "righe_dopo_stima": 7,
+      "come": "Chiamare `rimborsaQuelloCheResta(getStripe(), pagamento, `refund_fascia_${pendingCheckoutId}`, metadata)` e riusare `comeEAndato()` di pagamento-senza-ordine.ts per la riga degli amministratori. Aggiungere un quarto esito 'nessun-rimborso' quando `pagamento` manca o amount_total è 0: oggi `comeEAndato` parte da 'rimborsato' e al cliente si scrive «Ti abbiamo rimborsato tutto» anche se nessun rimborso è partito.",
+      "guadagno": [
+        "leggibilità",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/onda3-r18-002-fascia-persa-su-carta-gia-tornata.test.ts, tests/unit/con-la-carta-la-fascia-si-guarda-quando-si-paga.test.ts, tests/unit/rimborso-della-fascia-persa-il-cliente-lo-sa.test.ts; nuovo: amount_total 0 → nessuna campanella «ti abbiamo rimborsato»",
+      "ordine": "dopo Q01-038 (tocca la stessa funzione)"
+    },
+    {
+      "id": "Q01-040",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "Il file delle contestazioni ha 575 righe e due funzioni da 217 e 271 righe, con il «ripaga il negozio» e il «ripaga il fattorino» scritti a specchio",
+      "file": "lib/stripe/webhook/dispute.ts:82-298 · lib/stripe/webhook/dispute.ts:305-575 · lib/stripe/webhook/dispute.ts:339-403 · lib/stripe/webhook/dispute.ts:420-451",
+      "righe_oggi": 575,
+      "righe_dopo_stima": 480,
+      "come": "dispute.ts resta lo smistamento (~60 righe). Nuovo dispute-apertura.ts: `apriRichiestaDiInformazioni(dispute, orders)`, `fettaContestata(dispute, orders)` (pura), `stornaLaQuotaDelNegozio(o, dispute, quota, giaPassati, daControllare)`, `stornaLaQuotaDelFattorino(o, fetta, giaPassati, daControllare)`, `annotaIlPromemoria(o, valori, daControllare)`. Nuovo dispute-chiusura.ts: `chiudiVinta`, `chiudiPersaInParte`, `chiudiPersa`, `chiudiRichiestaDiInformazioni`, e UNA `rimettiInCodaDopoLaVittoria(o, lato: 'negozio' | 'fattorino')` al posto dei due blocchi specchio (cambiano solo i nomi delle colonne).",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "i 14 file tests/unit/*contestazione*/*dispute* (es. api-stripe-webhook-dispute.test.ts, contestazione-vinta-paga-anche-il-fattorino.test.ts, riparazione-r23-richiesta-diventata-contestazione.test.ts) + tests/unit/webhook-diviso-per-mestiere.test.ts; nuovo: test unitario di `fettaContestata` e di `rimettiInCodaDopoLaVittoria` sui due lati",
+      "ordine": "dopo Q01-008, Q01-010, Q01-011 (stesse righe: prima le correzioni con diff piccolo, poi lo spezzatino)"
+    },
+    {
+      "id": "Q01-041",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "lunghezza",
+      "titolo": "La divisione dei rimborsi dal cruscotto sta in un file da 588 righe con una funzione da 138, metà conti puri e metà database",
+      "file": "lib/stripe/rimborsi-da-dividere.ts:57-370 · lib/stripe/rimborsi-da-dividere.ts:451-588",
+      "righe_oggi": 588,
+      "righe_dopo_stima": 560,
+      "come": "Le funzioni senza database (contoDaDividere, restaDaDividere, ordiniDaDividere, rimborsiDaEtichettare, unRimborsoDelSitoStaPartendo, idDellaDivisione, ordiniGiaScritti, partiDaScrivere, stessaDivisione, messaggioDellaParteNonScritta e i quattro testi) vanno in lib/rimborsi/conto-della-divisione.ts accanto a divisione-del-rimborso.ts. dividiIlRimborso si spezza in `laDivisioneDecisa(pagamento, ordini, rimborsi, parti, chi)` (476-501), `scriviLeParti(decisa, giaScritti, ordini, daFuoriIds, chi)` (503-527) e `riapriEControlla(pagamento, ordini, rimborsi, conto)` (529-583).",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/il-rimborso-da-dividere-si-divide-dal-pannello.test.ts, tests/unit/il-riquadro-dei-rimborsi-da-dividere-dice-le-cose-una-volta.test.ts, tests/unit/riparazione-r28-rimborso-respinto-da-dividere.test.ts (verdi oggi)",
+      "ordine": "indipendente"
+    },
+    {
+      "id": "Q01-042",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "duplicati",
+      "titolo": "La scrittura che riprova senza le colonne nuove è ricopiata a mano nei gestori, con due regole diverse su quando riprovare",
+      "file": "lib/stripe/webhook/dispute.ts:56-74 · lib/stripe/webhook/contestazione-parziale-vinta.ts:49-54 · lib/stripe/webhook/rimborso-respinto-dalla-banca.ts:206 · lib/db/ripiego-a-gradini.ts:50-68",
+      "righe_oggi": 26,
+      "righe_dopo_stima": 8,
+      "come": "`scriviAGradini(dove, valori, gruppi, esegui)` in lib/db/ripiego-a-gradini.ts accanto a `leggiAGradini`, che toglie un gruppo SOLO se la colonna mancante (colonnaNonTrovata, 148) è di quel gruppo — come fa già contestazione-parziale-vinta. La copia di dispute.ts invece toglie il gruppo dopo qualunque «colonna non trovata», anche di un'altra colonna. Le tre copie la chiamano.",
+      "guadagno": [
+        "leggibilità",
+        "affidabilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "tests/unit/riparazione-r28-contestazione-parziale-ripiego.test.ts, tests/unit/la-lettura-toglie-una-migrazione-alla-volta.test.ts, tests/unit/nessuna-colonna-nuova-senza-ripiego.test.ts; nuovo: scriviAGradini con una colonna mancante fuori dai gruppi non toglie niente",
+      "ordine": "dopo Q01-040 (dispute.ts si sposta)"
+    },
+    {
+      "id": "Q01-043",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "affidabilità",
+      "titolo": "La regola che vieta di ignorare un errore del database nei gestori di Stripe guarda solo le scritture: le letture cieche passano",
+      "file": ".eslintrc.json:75-99 · lib/stripe/webhook/esito.ts:45-61 · lib/stripe/webhook/contestazione-parziale-vinta.ts:90-91 · lib/stripe/webhook/comune.ts:86-95",
+      "righe_oggi": 52,
+      "righe_dopo_stima": 26,
+      "come": "In esito.ts `letturaObbligatoria<T>(esito, cosa): T` (lancia se error, restituisce data), al posto delle 26 forme a mano `if (error) throw new Error(...)` di lib/stripe/webhook; estendere la terza regola di .eslintrc.json (destrutturazione senza `error`) a select/maybeSingle/single/rpc e al caso del ternario. Così Q01-009 e Q01-013 non rinascono.",
+      "guadagno": [
+        "affidabilità",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/se-il-database-sbaglia-stripe-riprova.test.ts (verde oggi); nuovo: eslint su un file finto in lib/stripe/webhook con `const { data } = await x.from('t').select('a')` deve dare errore",
+      "ordine": "dopo Q01-009 e Q01-013"
+    },
+    {
+      "id": "Q01-044",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "affidabilità",
+      "titolo": "Gli avvisi agli amministratori dei gestori di Stripe hanno due forme, e 24 su 41 non reggono una ripetizione",
+      "file": "lib/stripe/webhook/comune.ts:127-178 · lib/stripe/webhook/dispute.ts:141-145 · lib/stripe/webhook/dispute.ts:457 · lib/stripe/webhook/carrello-scaduto.ts:63-67 · lib/stripe/webhook/contestazione-buoni.ts:31-35",
+      "righe_oggi": 52,
+      "righe_dopo_stima": 40,
+      "come": "Dentro lib/stripe/webhook una sola forma: `avvisaGliAmministratori(chiave, titolo, testo, link, { promemoriaDiSoldi?: true })` con la chiave obbligatoria (evento o contestazione + ordine). La forma senza chiave resta solo fuori dal webhook. Oggi una ripetizione dell'evento dopo un guasto a valle rimanda «Chargeback vinto», «Richiesta di informazioni chiusa», «Merce non rimessa in vendita» due volte, e un insert caduto li perde.",
+      "guadagno": [
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "tests/unit/riparazione-r23-richiesta-diventata-contestazione.test.ts (controlla già un avviso solo per «Chargeback aperto»); nuovo: per ogni avviso del webhook, due passaggi dello stesso evento = una riga",
+      "ordine": "dopo Q01-010 (è la versione strutturale della stessa correzione)"
+    },
+    {
+      "id": "Q01-045",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "tipi",
+      "titolo": "Il tipo dell'ordine contestato non ha le colonne che si leggono davvero, e il file delle contestazioni le recupera con nove cast",
+      "file": "lib/stripe/webhook/comune.ts:29-49 · lib/stripe/webhook/comune.ts:89 · lib/stripe/webhook/dispute.ts:165 · lib/stripe/webhook/dispute.ts:244 · lib/stripe/webhook/dispute.ts:348-349 · lib/stripe/webhook/dispute.ts:384 · lib/stripe/webhook/dispute.ts:425 · lib/stripe/webhook/dispute.ts:440 · lib/stripe/webhook/dispute.ts:463 · lib/stripe/webhook/contestazione-parziale-vinta.ts:27-36",
+      "righe_oggi": 32,
+      "righe_dopo_stima": 16,
+      "come": "Aggiungere a DisputeOrderRow i campi selezionati in dispute.ts:89 e :317 (seller_id, payment_status, gross_total_cents, total_price, refunded_amount_cents, wallet_applied_cents, payout_tentativo, rider_payout_tentativo, stripe_charge_id, stripe_transfer_group) come facoltativi; togliere i cast `o as {…}` e `as Parameters<…>`; RigaContestata di contestazione-parziale-vinta diventa `Pick<DisputeOrderRow, …>`.",
+      "guadagno": [
+        "tipi",
+        "leggibilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "npx tsc --noEmit + i test delle contestazioni (vedi Q01-040)",
+      "ordine": "prima di Q01-040 (lo spezzatino è più semplice con i tipi giusti)"
+    },
+    {
+      "id": "Q01-046",
+      "trovato_da": "L06",
+      "repo": "mycity",
+      "lente": "leggibilità",
+      "titolo": "Lo stesso commento di 13 righe sullo spostamento del webhook è ricopiato in testa a otto file",
+      "file": "lib/stripe/webhook/comune.ts:5-17 · lib/stripe/webhook/abbonamenti.ts:4-16 · lib/stripe/webhook/dispute.ts:4-16",
+      "righe_oggi": 104,
+      "righe_dopo_stima": 8,
+      "come": "Il racconto «#12 — Perché sta qui e non in route.ts … Nessuna logica è cambiata in questo spostamento» resta una volta sola (in testa a app/api/stripe/webhook/route.ts o in comune.ts); negli altri sette file (anche giftcard, sponsorizzati, trasferimenti, rimborsi, pagamenti, fuori lotto) una riga che rimanda lì. È storia di un trasloco, non dice niente del file in cui sta.",
+      "guadagno": [
+        "leggibilità",
+        "peso"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "nessun test tocca i commenti; grep -rln \"#12 — Perché sta qui e non in\" lib app deve dare 1 file",
+      "ordine": "indipendente"
+    }
+  ],
+  "scartati": [
+    {
+      "id": "Q01-018",
+      "perche": "doppione: le quattro email dei resi riunite in un modello solo sono la stessa proposta del lotto dei rimborsi, che porta anche i guasti che ripara"
+    },
+    {
+      "id": "Q01-057",
+      "perche": "doppione: la rotta del ripensamento senza chiamanti è la stessa voce che il lotto dei resi ha scritto per prima (stesso file, stessa proposta)"
+    }
+  ],
+  "regressioni": [
+    {
+      "chiave": "architettura|il calendario della visita di sdg proponeva i giorni di festa",
+      "titolo": "il calendario delle visite di SDG non sa che il 4 ottobre è festa nazionale dal 2026: lunedì 4 ottobre 2027 propone la visita",
+      "severita": "minore",
+      "file": "lib/agenzia/visita-sdg.ts:46 · lib/agenzia/visita-sdg.ts:68-73 · lib/ordini/termine-del-recesso.ts:46-48",
+      "trovato_da": "L04",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L04/due-calendari-delle-feste",
+      "esito_prova": "ROSSO: 1 failed | 1 passed. Il recesso tratta il 4/10/2027 da festa (scade il 5/10), eFesta(2027, 10, 4) risponde false."
+    },
+    {
+      "chiave": "coerenza-brand|il numero d'ordine cambia forma fra un'email e l'altra: #abcdef12 alla conferma, #abcdef all'annullo e nelle righe del carrello",
+      "titolo": "Il numero d'ordine cambia di nuovo forma: le email dei resi scrivono #3f9a12bc, la conferma, l'annullo e la pagina dell'ordine #3F9A12",
+      "severita": "minore",
+      "file": "lib/rimborsi/email-dei-resi.ts:21 · lib/rimborsi/email-del-reso-approvato.ts:14 · lib/rimborsi/email-del-reso-chiuso.ts:13 · lib/email/templates.ts:136-140",
+      "trovato_da": "L05",
+      "prova": "cd /home/user/ad-mycity/marketplace && npx vitest run --config /tmp/claude-0/s/160436302133/scratchpad/prove/vitest.prova.config.mts L05/numero-ordine (blocco «usano il numero d ordine»)",
+      "esito_prova": "ROSSA: 4 email su 4; per esempio oggetto «Reso chiuso senza rimborso per l'ordine #3f9a12bc», atteso «#3F9A12»"
+    }
+  ],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
-  "numeri": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "numeri": [
+    {
+      "cosa": "righe del lotto (14 file)",
+      "valore": 3496,
+      "comando": "wc -l (i 14 file del lotto)",
+      "lotto": "L02b"
+    },
+    {
+      "cosa": "righe della rotta del pagamento con carta",
+      "valore": 1291,
+      "comando": "wc -l app/api/stripe/checkout/route.ts",
+      "lotto": "L02b"
+    },
+    {
+      "cosa": "righe della funzione POST della cassa con carta (147-1291)",
+      "valore": 1145,
+      "comando": "grep -n 'export const POST' app/api/stripe/checkout/route.ts; tail -1",
+      "lotto": "L02b"
+    },
+    {
+      "cosa": "righe di commento nella rotta della carta",
+      "valore": 507,
+      "comando": "grep -c '^\\s*//\\|^\\s*\\*\\|^\\s*/\\*\\*' app/api/stripe/checkout/route.ts",
+      "lotto": "L02b"
+    },
+    {
+      "cosa": "righe della carta in comune con i contanti (finestre di 4 righe uguali)",
+      "valore": 189,
+      "comando": "script python di confronto a finestre, nel ragionamento",
+      "lotto": "L02b"
+    },
+    {
+      "cosa": "righe della funzione di avanza (178-608)",
+      "valore": 431,
+      "comando": "lettura",
+      "lotto": "L02b"
+    },
+    {
+      "cosa": "righe della funzione di decide (45-420)",
+      "valore": 376,
+      "comando": "lettura",
+      "lotto": "L02b"
+    },
+    {
+      "cosa": "file di prova che importano la rotta della carta",
+      "valore": 45,
+      "comando": "grep -rl 'api/stripe/checkout/route' tests | wc -l",
+      "lotto": "L02b"
+    },
+    {
+      "cosa": "prove che leggono il testo della rotta della carta",
+      "valore": 16,
+      "comando": "grep -rl readFileSync tests | xargs grep -l 'stripe/checkout/route' | wc -l",
+      "lotto": "L02b"
+    },
+    {
+      "cosa": "righe del lotto (39 file)",
+      "valore": 6690,
+      "comando": "grep -P '^L04\\t' …/lotti/Q01.txt | cut -f2 | xargs wc -l | tail -1",
+      "lotto": "L04"
+    },
+    {
+      "cosa": "righe di lib/ordini/annulla.ts",
+      "valore": 1711,
+      "comando": "wc -l lib/ordini/annulla.ts",
+      "lotto": "L04"
+    },
+    {
+      "cosa": "righe di annullaERimborsa",
+      "valore": 359,
+      "comando": "sed -n 289,647p lib/ordini/annulla.ts | wc -l",
+      "lotto": "L04"
+    },
+    {
+      "cosa": "file di prova che importano annulla.ts",
+      "valore": 39,
+      "comando": "grep -rln \"lib/ordini/annulla'\" tests | wc -l",
+      "lotto": "L04"
+    },
+    {
+      "cosa": "file di prova che usano la funzione 620 (strada di produzione del giro)",
+      "valore": 4,
+      "comando": "grep -rln 'giro-in-transazione\\|sposta_la_consegna_nel_carrello' tests/unit | wc -l",
+      "lotto": "L04"
+    },
+    {
+      "cosa": "posti che cercano il carrello in contanti su cod_checkout_attempts",
+      "valore": 5,
+      "comando": "grep -n \"from('cod_checkout_attempts')\" lib/ordini/annulla.ts lib/ordini/veloce-non-confermata.ts",
+      "lotto": "L04"
+    },
+    {
+      "cosa": "chiamate dirette a restore_stock_for_order",
+      "valore": 5,
+      "comando": "grep -rn \"restore_stock_for_order'\" app lib --include=*.ts",
+      "lotto": "L04"
+    },
+    {
+      "cosa": "codice breve dell'ordine scritto in linea dentro annulla.ts",
+      "valore": 11,
+      "comando": "grep -c 'slice(0, 6).toUpperCase()' lib/ordini/annulla.ts",
+      "lotto": "L04"
+    },
+    {
+      "cosa": "file del lotto che nessuno importa",
+      "valore": 0,
+      "comando": "per ogni file: grep -rln \"lib/ordini/<nome>'\" app components lib",
+      "lotto": "L04"
+    },
+    {
+      "cosa": "righe dei 15 file del lotto",
+      "valore": 3456,
+      "comando": "wc -l $(grep -P '^L05\\t' …/lotti/Q01.txt | cut -f2) | tail -1",
+      "lotto": "L05"
+    },
+    {
+      "cosa": "righe di lib/ordini/veloce-non-confermata.ts",
+      "valore": 1131,
+      "comando": "wc -l lib/ordini/veloce-non-confermata.ts",
+      "lotto": "L05"
+    },
+    {
+      "cosa": "righe della funzione spostaIlCarrello",
+      "valore": 459,
+      "comando": "node /tmp/claude-0/s/160436302133/scratchpad/prove/L05/misura.cjs node_modules/typescript lib/ordini/veloce-non-confermata.ts",
+      "lotto": "L05"
+    },
+    {
+      "cosa": "copie dell'avviso agli amministratori con la sua rete nel freno",
+      "valore": 11,
+      "comando": "grep -c 'avviso agli amministratori non partito' lib/ordini/veloce-non-confermata.ts",
+      "lotto": "L05"
+    },
+    {
+      "cosa": "secondi massimi stimati per una chiamata a Stripe (3 tentativi da 10 s + 2 pause da 0,5 s)",
+      "valore": 31,
+      "comando": "lettura di node_modules/stripe/cjs/RequestSender.js:135-180 e stripe.core.js:18-19 con timeout 10000 e maxNetworkRetries 2 (lib/stripe/client.ts:54-55)",
+      "lotto": "L05"
+    },
+    {
+      "cosa": "email dei resi su 4 con il numero d'ordine in forma diversa e senza cornice",
+      "valore": 4,
+      "comando": "npx vitest run --config …/vitest.prova.config.mts L05/numero-ordine",
+      "lotto": "L05"
+    },
+    {
+      "cosa": "file di prova del sito che nominano il freno della veloce",
+      "valore": 36,
+      "comando": "grep -rln veloce-non-confermata tests | wc -l",
+      "lotto": "L05"
+    },
+    {
+      "cosa": "righe del lotto (18 file)",
+      "valore": 3348,
+      "comando": "wc -l <i 18 file> | tail -1",
+      "lotto": "L06b"
+    },
+    {
+      "cosa": "righe di lib/stripe/webhook/dispute.ts",
+      "valore": 575,
+      "comando": "wc -l lib/stripe/webhook/dispute.ts",
+      "lotto": "L06b"
+    },
+    {
+      "cosa": "righe di lib/stripe/rimborsi-da-dividere.ts",
+      "valore": 588,
+      "comando": "wc -l lib/stripe/rimborsi-da-dividere.ts",
+      "lotto": "L06b"
+    },
+    {
+      "cosa": "righe di handleDisputeClosed",
+      "valore": 271,
+      "comando": "dispute.ts:305-575",
+      "lotto": "L06b"
+    },
+    {
+      "cosa": "chiamate a notifyAdmins in lib/stripe/webhook",
+      "valore": 41,
+      "comando": "grep -rn \"notifyAdmins(\" lib/stripe/webhook/*.ts | wc -l",
+      "lotto": "L06b"
+    },
+    {
+      "cosa": "righe con unaVoltaPer fuori da comune.ts",
+      "valore": 17,
+      "comando": "grep -rn unaVoltaPer lib/stripe/webhook/*.ts | grep -v comune.ts | wc -l",
+      "lotto": "L06b"
+    },
+    {
+      "cosa": "letture con throw scritto a mano in lib/stripe/webhook",
+      "valore": 26,
+      "comando": "grep -rnE \"if \\((error|err[A-Z][a-zA-Z]*|errore[A-Za-z]*)\\) throw new Error\" lib/stripe/webhook/*.ts | wc -l",
+      "lotto": "L06b"
+    },
+    {
+      "cosa": "file col commento «#12» ricopiato",
+      "valore": 8,
+      "comando": "grep -rln \"#12 — Perché sta qui e non in\" lib app | wc -l",
+      "lotto": "L06b"
+    }
+  ],
+  "conto": {
+    "agenti": 0,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
