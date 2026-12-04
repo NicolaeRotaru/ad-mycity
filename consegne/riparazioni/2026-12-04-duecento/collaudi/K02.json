@@ -1,0 +1,102 @@
+{
+  "collaudatore": "K02",
+  "riparatori": [
+    "R07",
+    "R06",
+    "R11"
+  ],
+  "aggiornato": "2026-12-04 23:57",
+  "finita": false,
+  "voci": [
+    {
+      "id": "R07-001",
+      "chiave": "flussi-conversione|nel link del preventivo il titolare conferma l'abbonamento senza leggere come si disdice né che resta il 10% sul venduto",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-001 --base 8e17e0e556896ac8f2a42958346d8c1a64b9e125^ --file 'app/preventivo/[codice]/ConfermaAbbonamento.tsx' --prove 'tests/unit/riparazione-r07-abbonamento-conferma-dal-link.test.ts' --json"
+      },
+      "nota": "qa1: componente vero con visita prenotabile, clic su Base, Business, Premium: per ogni fascia disdetta 30 giorni, 10% e primo mese stanno prima di «Confermo il …» e la spunta segue la fascia; verde anche con «solo i servizi», Premium fissato dal venditore e senza sconto. Rimessa a mano: rossa."
+    },
+    {
+      "id": "R07-002",
+      "chiave": "flussi-conversione|la pagina di un abbonamento di sdg promette consegna, pagamento alla consegna, costo di consegna e reso in 14 giorni, come per una pagnotta",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-002 --base cd7e273df4a0cb93f3c0437ce5c45f5505387afa^ --file 'app/product/[id]/page.tsx' --prove 'tests/unit/riparazione-r07-prodotto-abbonamento-sdg.test.ts' --json"
+      },
+      "nota": "qa1: per SDG spariscono orario e costo della consegna, «alla consegna», «paghi solo quando arriva», reso, barra in fondo e carrello; il servizio di un negozio normale resta sul suo ramo (variante verde). Il riquadro ripete le condizioni senza il 10%: è il residuo già dichiarato in R07-011."
+    },
+    {
+      "id": "R07-003",
+      "chiave": "flussi-conversione|nella pagina dove il negozio sceglie l'abbonamento da 100, 200 o 300 euro non c'è scritto che resta il 10% sul venduto, anzi sembra tutto compreso",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-003 --base 0c17c69b438168adc759544181a7a1d1834810b0^ --file 'app/seller/abbonamento/page.tsx' --prove 'tests/unit/riparazione-r07-abbonamento-pagina-del-negozio.test.ts' --json"
+      },
+      "nota": "qa1: il 10% e la disdetta prima di «Voglio il …» reggono, anche col pagamento online acceso. Ma la voce nomina anche la riga di ogni fascia «Vetrina: Vetrina su MyCity con ordini, consegna e ritiro in negozio» (app/seller/abbonamento/page.tsx:280, lib/agenzia/preventivo.ts:153/166/179), che resta e fa sembrare vetrina e consegna comprese nel canone; la frase «la vetrina su MyCity resta gratis» chiesta dal fix non c'è."
+    },
+    {
+      "id": "R07-005",
+      "chiave": "flussi-conversione|il negozio che si iscrive da solo dal sito ed è approvato resta nascosto ai clienti finché non paga un abbonamento, contro la regola che mycity è gratis, e il cruscotto lo chiama «negozio attivo»",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-005 --base deda376d5e2c6b84bc5e020bea5eb36cf1ba84bb^ --file 'app/seller/dashboard/page.tsx,components/seller/RiquadroAbbonamento.tsx,lib/agenzia/riquadro-abbonamento.ts' --prove 'tests/unit/riparazione-r07-demo-vetrina-gratis.test.ts' --json"
+      },
+      "nota": "qa1: pillola del cruscotto e riquadro reggono (hook prima dei return, una sola domanda al database). Il residuo dichiarato (migrazione, prove SQL) non è l'unico: app/seller/profile/page.tsx:158 dice ancora «Negozio attivo · I tuoi prodotti sono visibili» al negozio nascosto (correzione ritirata in b027bbc); lib/agenzia/riquadro-abbonamento.ts:39 promette «mettiamo online la tua vetrina» senza uno strumento admin; i commenti RiquadroAbbonamento.tsx:27-28 e riquadro-abbonamento.ts:72-79 sono falsi dopo il ritiro; chi ha scelto «solo i servizi» legge «non ancora visibile» (riquadro-abbonamento.ts:97-101)."
+    },
+    {
+      "id": "R07-010",
+      "chiave": "microcopy|sulla pagina di un abbonamento di sdg il riquadro «venduto da» dice che il contratto è col negozio e che mycity gestisce pagamento e consegna",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-010 --base 85f9d195b3fa22b8828a45c67e7ebf714fa2988a^ --file 'components/products/VendutoDa.tsx' --prove 'tests/unit/riparazione-r07-prodotto-venduto-da-sdg.test.ts' --json"
+      },
+      "nota": "qa1: il ramo SDG sta dopo gli hook e prima di «nessun dato», quindi esce anche con la lettura dal database fallita; dice controparte MyCity, partner SDG, niente consegna, contanti, come il riquadro del prezzo; negozio vero invariato. Rimessa a mano: rossa."
+    },
+    {
+      "id": "R07-011",
+      "chiave": "microcopy|il preventivo degli abbonamenti non dice mai che il 10% sul venduto resta: lo dice solo per chi sceglie «solo mycity»",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-011 --base 829ae94b0be6bcc71d73f384a07e65337fc88732^ --file 'lib/agenzia/preventivo.ts,components/seller/AbbonamentiInBreve.tsx' --prove 'tests/unit/riparazione-r07-abbonamento-condizioni.test.ts' --json"
+      },
+      "nota": "qa1: il residuo dichiarato è vero: sulla pagina SDG le condizioni compaiono 3 volte e il 10% mai (app/product/[id]/page.tsx:1138, components/products/AttivaAbbonamento.tsx:17, lib/agenzia/prodotti-sdg.ts:46). In più components/seller/AbbonamentiInBreve.tsx:30 promette «Il primo mese costa la metà» anche senza primo mese scontato, e la prova nuova (riparazione-r07-abbonamento-condizioni.test.ts:28) lo fissa come giusto."
+    }
+  ]
+}
