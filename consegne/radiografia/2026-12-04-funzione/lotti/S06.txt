@@ -1,0 +1,7 @@
+# lotto<TAB>file  (si legge con grep '^L01\t', mai per intero)
+L01	app/api/geocode/route.ts
+L01	app/api/orders/cod/route.ts
+L01	components/StoreLocationPicker.tsx
+L01	lib/account/cancellazione.ts
+L01	lib/geocodifica.ts
+L01	lib/products/prontoPerLaVendita.ts

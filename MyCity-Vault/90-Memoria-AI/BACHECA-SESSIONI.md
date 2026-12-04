@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-04 00:26
+aggiornato: 2026-12-04 12:15
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,8 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-04 17:30 | AD (`session_015BmpnW4QoDwhmAxcHqAVrd`) | **«Controlla tutto, salva tutto, e se è tutto pronto apri la PR e fai il merge».** Nicola non risponde adesso alle domande della radiografia: le darà con le riparazioni. L'AD ha accodato le carte dalla #297 alla #304 e unisce la PR ad-mycity#1204. L'ora è quella in cui l'AD ha letto il messaggio. |
+| 2026-12-04 12:05 | AD (`session_015BmpnW4QoDwhmAxcHqAVrd`) | **«Fai partire la radiografia più grande, completa e profonda… nelle 4 repo»**, più la qualità del codice di mycity, solo analisi. Tutto il piano, tetto 1.150 $, minori dappertutto. Due registe: **A, il sito** (`…XhieX5vzEu923SLVn`, ramo `claude/busy-cray-zr9sr5-sito`) e **B, il resto** (`…W3DcqnzLUCVrMvQ9q`, ramo `claude/busy-cray-zr9sr5-quattro`). Riferiscono all'AD. PR in bozza NicolaeRotaru/ad-mycity#1204 |
 | 2026-12-04 00:10 | all'AD nella sessione della campagna social (`…P9CJz92Etwk4VYAhX`) | **Le campagne devono convincere i negozi a entrare: quella di MyCity parla solo ai titolari.** Nicola: «avevo sbagliato a specificare una cosa, le campagne devono essere studiate per convincere i negozi ad aderire». Alla domanda su come girare «Piacenza resta accesa» ha scelto «Solo ai titolari»; su SDG: «adesso ci occupiamo solo di mycity, SDG lo farò in una nuova sessione». La versione per i cittadini è archiviata in `consegne/social/campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/`; registro dei fatti `social.campagna-mycity`. Detto alla sessione «Settimane 3 e 4 dei social su vast.ai» alle 00:13. Per la sessione di SDG: alcuni pezzi di gennaio di SDG citano le nomine delle botteghe sui social di MyCity, che non ci sono più. |
 | 2026-12-04 00:09 | all'AD, dalla stessa sessione social (`…P9CJz92Etwk4VYAhX`) | **I video della campagna «Piacenza resta accesa» si rifanno in una sessione nuova, col metodo che l'altra sessione sta rivedendo.** Nicola: «l'altra sessione sta revisionando il modo in cui crea i contenuti e in una nuova sessione aggiungerò le modifiche anche su questi video». Per la sessione nuova: i testi stanno nei calendari (`consegne/social/mycity/calendario-campagna-dicembre-2026.json`, `consegne/social/{mycity,sdg}/calendario-gennaio-2027.json`, riserva `mycity/gennaio-riserve.json`), le voci in `creativi/studio-social/voci/` e `voci-riserve/`. Tutto si rimonta con `bash consegne/social/campagne/2027-01-piacenza-accesa/rimonta-tutto.sh`. Le regole d'onestà della via e i file sono nella sezione «Dettagli tecnici» di `CAMPAGNA.md`. |
 | 2026-12-03 23:48 | all'AD, dalla sessione che cura la campagna (`…P9CJz92Etwk4VYAhX`) | **La campagna MyCity «Piacenza resta accesa» parte lunedì 7 dicembre 2026, con 100 € di pubblicità a pagamento, tutti in sponsorizzazioni.** Prima era scritta solo per gennaio, e la regola era «nessuna campagna a pagamento» (registro dei fatti, social.ritmo, aggiornato alle 23:51). Il piano di gennaio di SDG resta a gennaio. Ogni spesa parte con la firma di Nicola. Detto alla sessione delle settimane 3 e 4: i suoi pezzi non cambiano. |
