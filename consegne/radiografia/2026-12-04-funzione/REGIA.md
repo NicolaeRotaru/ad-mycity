@@ -68,3 +68,5 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
   - La B sesta scrive le voci del sito delle sessioni Q, senza doppioni con quelle di questa cartella.
   - Il riassunto del registro, `radiografia-marketplace-digest.mjs`, lo lancia la B sesta una volta sola. **La regista A terza non lo lancia.**
   - La quota della settimana è in avviso (`allowed_warning`): pochi aiutanti, nessun giro a vuoto. Oltre 25 $ per il CF, ci si ferma e si avvisa l'AD.
+- 4/12 21:16: la regista A terza è al lavoro, sessione `session_015BmpnXRkTqgBGT25Lnp2gP`, ramo `claude/registri-radiografia-17964153298535-a`. Quota in avviso, senza extra.
+- 4/12 21:17: `grezzo` verde, 98 difetti (3 gravi, 95 minori), commit `9f99a2c`. Aperto il CF: sessione `session_015BmpnZGf5zp4PhwgJG5x5L`, ramo `…-a-cf`, tetto 25 $.
