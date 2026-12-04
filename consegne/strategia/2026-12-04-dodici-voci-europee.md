@@ -2,13 +2,13 @@
 tipo: piano
 data: 2026-12-04 21:30
 fonte: la chat di Nicola del 2026-12-04 21:20, confrontata col codice del sito
-stato: contatore pronto il 2026-12-04 22:00; fondamenta delle undici voci nella stessa richiesta il 2026-12-04 23:00
+stato: contatore unito il 2026-12-04 22:30; fondamenta e quattro pagine del pannello pronte da unire il 2026-12-05 00:30
 ---
 
 # Le dodici voci europee dentro MyCity
 
 > **In due righe:** undici delle dodici voci con cui l'Unione europea misura un'attività digitale possono stare dentro MyCity, e cinque ci sono già.
-> Alle 22:20 Nicola ha chiesto «le fondamenta di tutte e undici»: la base dati e il conto ci sono tutti, ma il negoziante vede accendersi una cosa alla volta.
+> Alle 22:20 Nicola ha chiesto «le fondamenta di tutte e undici»: la base dati e il conto ci sono tutti. Alle 23:40 ha chiesto anche le pagine: una pagina «Le 12 voci» e tre pagine nuove nel pannello del negozio.
 
 Di cosa parla questo piano: della frase di Nicola «possiamo inserire dentro MyCity tutte e 12». Serve a decidere cosa costruire e in che ordine.
 
@@ -69,13 +69,26 @@ Nicola alle 22:20: «di tutte e undici (le basi)… le fondamenta in verità». 
 | Sito | il sito fatto da noi, già online, conta anche se non l'ha scritto nei canali | sì, nel contatore |
 | Vendite online (due voci) | il conto vero: vendite dell'anno su MyCity contro l'incasso che scrive lui, contato per difetto | sì, dopo la migrazione: un modulo con tre numeri dentro il contatore |
 | Gestione dei clienti | la lista si scarica per Excel, e ogni cliente può avere una nota | la lista subito; le note dopo la migrazione |
-| Gestionale | la tabella delle vendite al banco, che domani porterà la cassa telematica | no: nessuna pagina ancora (fase 2) |
+| Gestionale | la tabella delle vendite al banco, che domani porterà la cassa telematica | sì, nella pagina «Vendite al banco»; ma conta solo quando le vendite arrivano dalla cassa |
 | Scheda dalla foto | ogni scheda scritta da una foto viene contata | conta quando si usa; gli strumenti restano spenti finché non decidi tu |
 | Servizio pagato completo | la regola: abbonamento pagato più clienti più gestionale | sì, nel contatore |
-| Più di metà di chi lavora su internet | la tabella degli inviti nel pannello, con le regole di accesso; e la regola: da solo conta già | no: la pagina degli inviti non c'è ancora |
+| Collaboratori (voce 11) | la tabella degli inviti nel pannello, con le regole di accesso; e la regola: da solo conta già | sì, nella pagina «Persone del negozio»: per ora è un elenco, nessuno entra |
 | Linea | la velocità che scrive lui; conta da 30 megabit | sì, nel modulo dei numeri |
 
-Analisi, social e servizio pagato c'erano già. Non ho creato interruttori nuovi: un interruttore che non accende niente direbbe il falso. Collaboratori e gestionale avranno il loro quando ci sarà la pagina da aprire.
+Analisi, social e servizio pagato c'erano già. Non ho creato interruttori nuovi: un interruttore che non accende niente direbbe il falso. Collaboratori e gestionale adesso hanno la loro pagina: si accende da sola quando passa la migrazione, senza interruttore.
+
+## Le pagine del pannello (4/12, notte)
+
+Nicola alle 23:40: «crea anche tutte le pagine dentro la pagina del venditore». Alla domanda su quali, ha scelto la proposta: una pagina riassuntiva e tre pagine nuove, solo dove mancavano. Le voci che una pagina ce l'hanno già (Clienti, Andamento, Prodotti, I tuoi canali, l'abbonamento) portano lì. Così non si costruiscono «dodici funzioni insieme», che il documento del business vieta.
+
+| Pagina | Cosa fa il negoziante | Cosa non fa ancora |
+|---|---|---|
+| **Le 12 voci** (nel menu, sotto «Negozio») | vede il numero e una scheda per voce: a che punto è, e il link a dove si lavora | niente: è un riassunto |
+| **I tuoi numeri** | scrive incasso dell'anno (IVA compresa), velocità della linea, persone che lavorano | prima della migrazione dice «non ancora attiva» |
+| **Vendite al banco** | scrive a mano l'incasso del giorno, se vuole; vede gli ultimi 60 giorni | la voce del gestionale non la prende: conta solo la cassa collegata |
+| **Persone del negozio** | scrive le email di chi lavora con lui, le archivia | nessuno riceve un'email, nessuno entra nel pannello (scelta di Nicola: «solo l'elenco per ora») |
+
+Esempio: Pane Quotidiano apre «Le 12 voci» e vede la linea «Dipende da te», con sotto «Scrivi quanto va la tua linea». Il link porta a «I tuoi numeri». Scrive 7,5 megabit: conta come 7, e la voce resta a metà, perché ne servono 30.
 
 ## Il paletto da tenere in mente
 
