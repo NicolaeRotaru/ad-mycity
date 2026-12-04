@@ -1,5 +1,5 @@
 ---
-data: 2026-12-04 00:24
+data: 2026-12-04 01:00
 tipo: piano-pubblicita
 marchio: mycity
 campagna: piacenza-resta-accesa
@@ -39,12 +39,12 @@ Si spendono pochi euro su poche persone giuste: i negozianti di Piacenza sono un
 ## Il piano, pezzo per pezzo
 | Quando | Cosa si sponsorizza | Quanto | Perché |
 |---|---|---|---|
-| lun 7 - dom 13 dicembre | il reel del lancio | 21 € (3 € al giorno per 7 giorni) | Risponde in 28 secondi a quanto costa, chi fa il lavoro e di chi sono i clienti. |
+| lun 7 - dom 13 dicembre | il reel del lancio | 21 € (3 € al giorno per 7 giorni) | Nel primo secondo parla a chi ha un negozio. In meno di 30 secondi dice cosa ci guadagna, quanto costa, chi fa il lavoro e di chi sono i clienti. |
 | lun 14 - sab 19 dicembre | il carosello delle sei domande | 15 € (2,50 € al giorno per 6 giorni) | Chi ha visto il lancio trova le risposte nel dettaglio, e lo salva. |
 | dom 27 - gio 31 dicembre | il pezzo di dicembre che ha portato più messaggi | 10 € (2 € al giorno per 5 giorni) | Fra Natale e Capodanno il negozio è più calmo e il titolare pensa a gennaio. |
 | gio 7 - lun 11 gennaio | il rilancio, «Stanotte hanno spento le luci di Natale» | 15 € (3 € al giorno per 5 giorni) | Le luci spente, gennaio vuoto: il momento in cui la paura è più vera. |
 | mar 12 - gio 21 gennaio | i due pezzi di gennaio che portano più messaggi | 20 € (2 € al giorno per 10 giorni) | Si spende dove funziona, non dove si era previsto. |
-| gio 28 - ven 29 gennaio | il finale, «La via che abbiamo acceso insieme» | 4 € (2 € al giorno per 2 giorni) | Mostra le vetrine accese: i colleghi che sono già entrati. |
+| gio 28 - ven 29 gennaio | il finale della via | 4 € (2 € al giorno per 2 giorni), solo se le vetrine accese sono più di una | Mostra i colleghi che sono già entrati. Con una vetrina sola non si sponsorizza: i 4 € tornano nella riserva. |
 | quando serve | riserva | 15 € | Va al pezzo che rende di più, o a un secondo gruppo di titolari se il primo non risponde. |
 | | **Totale** | **100 €** | |
 
@@ -72,7 +72,7 @@ Ogni mercoledì mattina il conto entra nella riga dei numeri della campagna: eur
 
 ## Dettagli tecnici
 - Registro dei fatti: `social.ritmo` (budget). Card: #296 in `MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`.
-- Pezzi da sponsorizzare: `mc-2026-12-07-campagna`, `mc-2026-12-08-campagna`, `mc-2027-01-07-feed`, `mc-2027-01-28-feed`, più quelli scelti dai numeri.
+- Pezzi da sponsorizzare: `mc-2026-12-07-campagna`, `mc-2026-12-08-campagna`, `mc-2027-01-07-feed`, più quelli scelti dai numeri. `mc-2027-01-28-feed` solo con `N` ≥ 2 nel generatore (collaudo del 2026-12-04, G5).
 - Link: `utm_source=instagram|facebook`, `utm_medium=paid_social`, `utm_campaign=mycity-accesa-2026-12` a dicembre e `mycity-2027-01` a gennaio.
 - La versione per i cittadini di questo piano è in `archivio-versione-cittadini/PIANO-PUBBLICITA.md`.
 - Fonti web lette prima del 2026-12-04 00:10: https://www.pmi.it/impresa/pubblicita-e-marketing/466560/facebook-e-instagram-ads-come-impostare-e-suddividere-il-budget.html · https://www.shopify.com/it/blog/inserzioni-facebook · https://meteoraweb.com/docs/meta-ads-prima-campagna

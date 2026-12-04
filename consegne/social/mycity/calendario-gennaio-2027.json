@@ -12,10 +12,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 08:00 (prima di aprire): Buongiorno. Gennaio è il mese in cui in negozio si respira.",
-  "gancio": "Buongiorno. Gennaio è il mese in cui in negozio si respira.",
+  "titolo": "Storia 08:00 (prima di aprire): Buongiorno, e buon inizio di gennaio a chi alza la serranda.",
+  "gancio": "Buongiorno, e buon inizio di gennaio a chi alza la serranda.",
   "storia": {
-   "testo": "Buongiorno. Gennaio è il mese in cui in negozio si respira.",
+   "testo": "Buongiorno, e buon inizio di gennaio a chi alza la serranda.",
    "adesivo": "domanda",
    "adesivo_testo": "Com'è il tuo gennaio?",
    "opzioni": null,
@@ -91,16 +91,16 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Gennaio arriva: il momento di entrare",
-  "gancio": "Gennaio arriva.",
+  "titolo": "Gennaio è cominciato: il momento di entrare",
+  "gancio": "Gennaio è cominciato.",
   "scene": [
    {
-    "durata": 3.5,
-    "testo": "Gennaio arriva.",
+    "durata": 4.5,
+    "testo": "Gennaio è cominciato.",
     "sotto": "mercoledì 6 gennaio",
     "foto": "mc0102v-a",
     "stile": "gancio",
-    "voce": "Gennaio arriva. Mercoledì si spengono le luci di Natale."
+    "voce": "Gennaio è cominciato. Mercoledì si spengono le luci di Natale."
    },
    {
     "durata": 3.5,
@@ -111,15 +111,15 @@
     "voce": "La gente esce meno. Il banco, però, lo apri lo stesso."
    },
    {
-    "durata": 4.5,
-    "testo": "Ma hai più tempo.",
+    "durata": 4.0,
+    "testo": "Ma può ordinare.",
     "sotto": null,
     "foto": "mc0102v-c",
     "stile": "frase",
-    "voce": "Ma a gennaio hai anche più tempo. È il momento giusto per entrare."
+    "voce": "Ma chi non passa può ordinare dal telefono, anche la sera."
    },
    {
-    "durata": 4.0,
+    "durata": 5.0,
     "testo": "Entrare non costa niente.",
     "sotto": "La pagina la prepariamo noi.",
     "foto": "mc0102v-d",
@@ -157,12 +157,12 @@
    {
     "id": "mc0102v-c",
     "formato": "9:16",
-    "prompt": "Warm loaves of bread and a small notebook on a worn wooden shop counter, soft morning window light, 50mm f/1.8, only hands in frame, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "Hands wrapping a small parcel in brown paper on a shop counter, string and scissors nearby, warm light, 50mm, hands only, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0102v-d",
     "formato": "9:16",
-    "prompt": "A single small shop window glowing warm at the end of a foggy brick arcade in the evening, the rest of the street dark, blue hour, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A shop window seen from across a dark square at night, warm glow reflected on wet stones, distant, 50mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0102v-e",
@@ -172,14 +172,14 @@
    {
     "id": "mc0102v-f",
     "formato": "9:16",
-    "prompt": "The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "Close-up of an old brass door handle on a wooden shop door, warm light behind frosted glass, winter evening, 50mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "musica": {
    "umore": "caldo",
    "bpm": 78
   },
-  "didascalia": "Gennaio arriva, e mercoledì 6 le luci di Natale si spengono: a Piacenza la gente esce meno. Ma in negozio si respira, e hai più tempo.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity. La pagina la prepariamo noi. I clienti restano tuoi.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "didascalia": "Gennaio è cominciato, e mercoledì 6 le luci di Natale si spengono: a Piacenza la gente esce meno. Ma chi non passa dal negozio può ordinare dal telefono, anche la sera.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity. La pagina la prepariamo noi. I clienti restano tuoi.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
   "testo_tiktok": "Hai un negozio a Piacenza? Gennaio è il momento di entrare su MyCity: non costa niente, la pagina la prepariamo noi. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
@@ -194,12 +194,13 @@
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa"
   ],
   "stato": "da_approvare",
-  "formato_virale": "Gennaio arriva: il momento di entrare",
+  "formato_virale": "Gennaio è cominciato: il momento di entrare",
   "perche_virale": "Parla al titolare di una sua paura vera e la scioglie con un fatto: un collega lo manda a un collega, ed è così che decide il negoziante.",
   "loop": "Finisce sull'invito e ricomincia dalla prima scena.",
   "commento": "Hai un negozio a Piacenza? Scrivici ENTRO in privato.",
@@ -214,11 +215,11 @@
    },
    {
     "id": "mc0102v-c",
-    "prompt": "Slow cinematic camera move, subtle motion, Warm loaves of bread and a small notebook on a worn wooden shop counter, soft morning window light, 50mm f/1.8, only hands in frame, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Slow cinematic camera move, subtle motion, Hands wrapping a small parcel in brown paper on a shop counter, string and scissors nearby, warm light, 50mm, hands only, 5 seconds, photorealistic, no text, no faces"
    },
    {
     "id": "mc0102v-d",
-    "prompt": "Slow cinematic camera move, subtle motion, A single small shop window glowing warm at the end of a foggy brick arcade in the evening, the rest of the street dark, blue hour, 35mm, no people, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Slow cinematic camera move, subtle motion, A shop window seen from across a dark square at night, warm glow reflected on wet stones, distant, 50mm, no people, 5 seconds, photorealistic, no text, no faces"
    }
   ]
  },
@@ -353,11 +354,11 @@
   "slide": [
    {
     "titolo": "Gennaio è il momento.",
-    "testo": "Dopo le feste in negozio si respira. Hai più tempo per decidere, senza fretta.",
+    "testo": "Dopo le feste la gente esce meno. Chi non passa può ordinare dal telefono.",
     "foto": "mc0103-a"
    },
    {
-    "titolo": "Il tempo c'è.",
+    "titolo": "Il lavoro lo facciamo noi.",
     "testo": "La pagina la prepariamo noi: passiamo in negozio e tu guardi l'anteprima.",
     "foto": null
    },
@@ -367,13 +368,13 @@
     "foto": null
    },
    {
-    "titolo": "Il cliente ordina anche la sera.",
-    "testo": "Ordina dal telefono, a qualunque ora. Consegniamo noi, fino a 5 km.",
+    "titolo": "Il cliente può ordinare la sera.",
+    "testo": "Dal telefono, a qualunque ora. Consegniamo noi, fino a 5 km.",
     "foto": null
    },
    {
     "titolo": "I clienti restano tuoi.",
-    "testo": "Vedi chi ti compra, e i contatti sono tuoi.",
+    "testo": "Vedi chi ti compra, quanto spende e l'ultimo ordine.",
     "foto": null
    },
    {
@@ -398,8 +399,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Per chi ha un negozio a Piacenza, gennaio è il mese giusto per entrare su MyCity: dopo le feste hai più tempo, e la pagina la prepariamo noi.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity. Consegniamo noi, fino a 5 km: la consegna la paga il cliente, da 3 €. I clienti restano tuoi.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "Gennaio, più tempo in negozio: è il momento di entrare su MyCity. Non costa niente. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Per chi ha un negozio a Piacenza, gennaio è il mese giusto per entrare su MyCity: dopo le feste la gente esce meno, chi non passa può ordinare dal telefono, e la pagina la prepariamo noi.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity. Consegniamo noi, fino a 5 km: la consegna la paga il cliente, da 3 €. I clienti restano tuoi.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "A gennaio la gente esce meno: è il momento di entrare su MyCity. Non costa niente. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -412,10 +413,11 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero"
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa"
   ],
   "stato": "da_approvare"
  },
@@ -432,10 +434,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): A gennaio hai più tempo per decidere. Entrare non costa niente.",
-  "gancio": "A gennaio hai più tempo per decidere. Entrare non costa niente.",
+  "titolo": "Storia 20:30 (dopo la chiusura): A gennaio la gente esce meno. Entrare su MyCity non costa niente.",
+  "gancio": "A gennaio la gente esce meno. Entrare su MyCity non costa niente.",
   "storia": {
-   "testo": "A gennaio hai più tempo per decidere. Entrare non costa niente.",
+   "testo": "A gennaio la gente esce meno. Entrare su MyCity non costa niente.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -488,7 +490,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -528,7 +530,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -550,7 +552,7 @@
   "gancio": "Mancano due giorni.",
   "scene": [
    {
-    "durata": 2.5,
+    "durata": 3.0,
     "testo": "Mancano due giorni.",
     "sotto": "mercoledì 6 gennaio, luci spente",
     "foto": "mc0104v-a",
@@ -566,15 +568,15 @@
     "voce": "Poi le luci di Natale si spengono, e la via torna più buia."
    },
    {
-    "durata": 3,
-    "testo": "A gennaio hai più tempo.",
+    "durata": 4.0,
+    "testo": "A gennaio si esce meno.",
     "sotto": null,
     "foto": "mc0104v-c",
     "stile": "frase",
-    "voce": "A gennaio in negozio si respira. Hai più tempo."
+    "voce": "A gennaio la gente esce meno. Ma può ordinare dal telefono."
    },
    {
-    "durata": 3,
+    "durata": 3.5,
     "testo": "Il momento è questo.",
     "sotto": null,
     "foto": "mc0104v-d",
@@ -582,7 +584,7 @@
     "voce": "Il momento di entrare su MyCity è questo."
    },
    {
-    "durata": 5.5,
+    "durata": 6.0,
     "testo": "Entrare non costa niente.",
     "sotto": "Paghi il 10% solo su quello che vendi con MyCity.",
     "foto": "mc0104v-e",
@@ -617,24 +619,24 @@
    {
     "id": "mc0104v-d",
     "formato": "9:16",
-    "prompt": "A single small shop window glowing warm at the end of a foggy brick arcade in the evening, the rest of the street dark, blue hour, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A small corner shop window lit warm on a narrow cobbled street in the evening, a bicycle leaning nearby, light rain, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0104v-e",
     "formato": "9:16",
-    "prompt": "Warm loaves of bread and a small notebook on a worn wooden shop counter, soft morning window light, 50mm f/1.8, only hands in frame, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A wooden shop counter with a paper notebook, a pencil and a small brass bell, morning light from a side window, 50mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0104v-f",
     "formato": "9:16",
-    "prompt": "The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A shop doorway under a brick arcade at dusk with the door ajar and warm light falling on the wet pavement, 28mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "musica": {
    "umore": "calmo",
    "bpm": 80
   },
-  "didascalia": "Mancano due giorni a mercoledì 6 gennaio: le luci di Natale a Piacenza si spengono. A gennaio la gente esce meno, e in negozio hai più tempo.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity. Dentro ci sono la pagina, la cassa, la consegna e i clienti nuovi.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "didascalia": "Mancano due giorni a mercoledì 6 gennaio: le luci di Natale a Piacenza si spengono. A gennaio la gente esce meno, ma chi non passa può ordinare dal telefono.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity. Dentro ci sono la tua pagina su MyCity, la cassa e la consegna.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
   "testo_tiktok": "Mancano due giorni: il 6 gennaio le luci di Natale si spengono. La tua vetrina può restare accesa su MyCity. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
@@ -649,7 +651,7 @@
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare",
   "formato_virale": "Mancano due giorni: poi la via torna buia",
@@ -671,7 +673,7 @@
    },
    {
     "id": "mc0104v-d",
-    "prompt": "Slow cinematic camera move, subtle motion, A single small shop window glowing warm at the end of a foggy brick arcade in the evening, the rest of the street dark, blue hour, 35mm, no people, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Slow cinematic camera move, subtle motion, A small corner shop window lit warm on a narrow cobbled street in the evening, a bicycle leaning nearby, light rain, 35mm, no people, 5 seconds, photorealistic, no text, no faces"
    }
   ]
  },
@@ -708,7 +710,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -798,7 +800,7 @@
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)"
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -892,12 +894,12 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 08:00 (prima di aprire): Oggi si spengono le luci di Natale. Il tuo negozio resta aperto.",
-  "gancio": "Oggi si spengono le luci di Natale. Il tuo negozio resta aperto.",
+  "titolo": "Storia 08:00 (prima di aprire): Oggi si spengono le luci di Natale. Buona Epifania a chi apre.",
+  "gancio": "Oggi si spengono le luci di Natale. Buona Epifania a chi apre.",
   "storia": {
-   "testo": "Oggi si spengono le luci di Natale. Il tuo negozio resta aperto.",
+   "testo": "Oggi si spengono le luci di Natale. Buona Epifania a chi apre.",
    "adesivo": "domanda",
-   "adesivo_testo": "A che ora chiudi stasera?",
+   "adesivo_testo": "Oggi sei aperto?",
    "opzioni": null,
    "foto": null
   },
@@ -906,7 +908,7 @@
   "didascalia": null,
   "testo_tiktok": null,
   "hashtag": [],
-  "cta": "A che ora chiudi stasera?",
+  "cta": "Oggi sei aperto?",
   "link": null,
   "primo_commento": null,
   "etichetta_ai": true,
@@ -930,15 +932,15 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 13:00 (pausa pranzo): Stasera chiudi alla solita ora?",
-  "gancio": "Stasera chiudi alla solita ora?",
+  "titolo": "Storia 13:00 (pausa pranzo): Oggi il negozio è aperto?",
+  "gancio": "Oggi il negozio è aperto?",
   "storia": {
-   "testo": "Stasera chiudi alla solita ora?",
+   "testo": "Oggi il negozio è aperto?",
    "adesivo": "sondaggio",
-   "adesivo_testo": "La tua chiusura",
+   "adesivo_testo": "Il tuo 6 gennaio",
    "opzioni": [
-    "Sì, come sempre",
-    "Più tardi"
+    "Sì, apro",
+    "No, è festa"
    ],
    "foto": null
   },
@@ -947,7 +949,7 @@
   "didascalia": null,
   "testo_tiktok": null,
   "hashtag": [],
-  "cta": "La tua chiusura",
+  "cta": "Il tuo 6 gennaio",
   "link": null,
   "primo_commento": null,
   "etichetta_ai": true,
@@ -991,7 +993,7 @@
    },
    {
     "durata": 4,
-    "testo": "Restano accese le vetrine di MyCity.",
+    "testo": "Resta accesa la prima vetrina di MyCity.",
     "sotto": "Ogni vetrina accesa è un'attività entrata.",
     "foto": null,
     "stile": "frase",
@@ -1055,7 +1057,7 @@
    "umore": "calmo",
    "bpm": 80
   },
-  "didascalia": "Stasera, 6 gennaio, a Piacenza si spengono le luci di Natale. Restano accese le vetrine entrate su MyCity: ogni vetrina accesa è un'attività che ci ha detto sì a comparire.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "didascalia": "Stasera, 6 gennaio, a Piacenza si spengono le luci di Natale. Nella via di MyCity resta accesa la prima vetrina: ogni vetrina accesa è un'attività che ci ha detto sì a comparire.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
   "testo_tiktok": "Stasera si spengono le luci di Natale a Piacenza. La tua vetrina può restare accesa su MyCity. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
@@ -1070,7 +1072,7 @@
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
    "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
   ],
@@ -1197,7 +1199,7 @@
     "voce": "La tua vetrina può restare accesa."
    },
    {
-    "durata": 4.5,
+    "durata": 5.0,
     "testo": "Questa è la via di MyCity.",
     "sotto": "Ogni vetrina accesa è un'attività di Piacenza.",
     "foto": null,
@@ -1212,7 +1214,7 @@
     }
    },
    {
-    "durata": 5.5,
+    "durata": 6.0,
     "testo": "Entrare non costa niente.",
     "sotto": "Paghi il 10% solo su quello che vendi con MyCity.",
     "foto": "mc0107v-c",
@@ -1220,7 +1222,7 @@
     "voce": "Entrare non costa niente. Paghi il dieci per cento solo su quello che vendi con MyCity."
    },
    {
-    "durata": 4,
+    "durata": 4.5,
     "testo": "Pagina e consegne: noi.",
     "sotto": "I clienti restano tuoi.",
     "foto": "mc0107v-d",
@@ -1245,12 +1247,12 @@
    {
     "id": "mc0107v-b",
     "formato": "9:16",
-    "prompt": "A single small shop window glowing warm at the end of a foggy brick arcade in the evening, the rest of the street dark, blue hour, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A small corner shop window lit warm on a narrow cobbled street in the evening, a bicycle leaning nearby, light rain, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0107v-c",
     "formato": "9:16",
-    "prompt": "Warm loaves of bread and a small notebook on a worn wooden shop counter, soft morning window light, 50mm f/1.8, only hands in frame, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A wooden shop counter with a paper notebook, a pencil and a small brass bell, morning light from a side window, 50mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0107v-d",
@@ -1260,7 +1262,7 @@
    {
     "id": "mc0107v-e",
     "formato": "9:16",
-    "prompt": "The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A shop doorway under a brick arcade at dusk with the door ajar and warm light falling on the wet pavement, 28mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "musica": {
@@ -1282,13 +1284,13 @@
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero",
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
    "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "se Pane Quotidiano non dice sì, la scena 3 mostra la via con 0 vetrine accese e la voce dice «Questa è la via di MyCity. Ogni vetrina sarà un'attività entrata»: voce da rifare",
+   "se Pane Quotidiano non dice sì: N = 0 nel generatore, la scena 3 mostra la via con 0 vetrine accese e la voce dice «… Ogni vetrina accesa sarà un'attività entrata»: si rifà la voce (genera-voce-kokoro.py la rifà da sola, perché il testo cambia)",
    "pubblicità: è il pezzo da sponsorizzare ai titolari di Piacenza (piano dei 100 €)"
   ],
   "stato": "da_approvare",
@@ -1303,11 +1305,11 @@
    },
    {
     "id": "mc0107v-b",
-    "prompt": "Slow cinematic camera move, subtle motion, A single small shop window glowing warm at the end of a foggy brick arcade in the evening, the rest of the street dark, blue hour, 35mm, no people, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Slow cinematic camera move, subtle motion, A small corner shop window lit warm on a narrow cobbled street in the evening, a bicycle leaning nearby, light rain, 35mm, no people, 5 seconds, photorealistic, no text, no faces"
    },
    {
     "id": "mc0107v-c",
-    "prompt": "Slow cinematic camera move, subtle motion, Warm loaves of bread and a small notebook on a worn wooden shop counter, soft morning window light, 50mm f/1.8, only hands in frame, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Slow cinematic camera move, subtle motion, A wooden shop counter with a paper notebook, a pencil and a small brass bell, morning light from a side window, 50mm, no people, 5 seconds, photorealistic, no text, no faces"
    },
    {
     "id": "mc0107v-d",
@@ -1328,10 +1330,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 13:00 (pausa pranzo): Il reel di oggi: la via di MyCity, ancora accesa. Cosa vuoi sapere?",
-  "gancio": "Il reel di oggi: la via di MyCity, ancora accesa. Cosa vuoi sapere?",
+  "titolo": "Storia 13:00 (pausa pranzo): Nel reel di oggi c'è la via di MyCity. Cosa vuoi sapere?",
+  "gancio": "Nel reel di oggi c'è la via di MyCity. Cosa vuoi sapere?",
   "storia": {
-   "testo": "Il reel di oggi: la via di MyCity, ancora accesa. Cosa vuoi sapere?",
+   "testo": "Nel reel di oggi c'è la via di MyCity. Cosa vuoi sapere?",
    "adesivo": "domanda",
    "adesivo_testo": "La tua domanda su MyCity",
    "opzioni": null,
@@ -1432,7 +1434,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)"
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -1463,7 +1465,7 @@
    {
     "id": "mc0108-a",
     "formato": "4:5",
-    "prompt": "Warm loaves of bread and a small notebook on a worn wooden shop counter, soft morning window light, 50mm f/1.8, only hands in frame, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "Hands wrapping a small parcel in brown paper on a shop counter, string and scissors nearby, warm light, 50mm, hands only, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "musica": {
@@ -1483,9 +1485,9 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -1524,7 +1526,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)"
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -1560,7 +1562,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)"
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -1577,10 +1579,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 08:00 (prima di aprire): Sabato: il banco si riempie. Il telefono, intanto, suona.",
-  "gancio": "Sabato: il banco si riempie. Il telefono, intanto, suona.",
+  "titolo": "Storia 08:00 (prima di aprire): Sabato: il banco si riempie. Buon lavoro.",
+  "gancio": "Sabato: il banco si riempie. Buon lavoro.",
   "storia": {
-   "testo": "Sabato: il banco si riempie. Il telefono, intanto, suona.",
+   "testo": "Sabato: il banco si riempie. Buon lavoro.",
    "adesivo": "domanda",
    "adesivo_testo": "Com'è il tuo sabato?",
    "opzioni": null,
@@ -1596,7 +1598,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo"
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa"
   ],
   "stato": "da_approvare"
  },
@@ -1614,12 +1617,12 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Il banco è pieno e l'ordine arriva lo stesso",
-  "gancio": "Il banco è pieno. L'ordine arriva.",
+  "titolo": "Il banco è pieno e l'ordine può arrivare lo stesso",
+  "gancio": "Banco pieno? L'ordine può arrivare lo stesso.",
   "slide": [
    {
     "titolo": "Il banco è pieno.",
-    "testo": "Mentre servi, un cliente ordina dal telefono. Tu lo vedi quando l'app suona.",
+    "testo": "Mentre servi, un cliente può ordinare dal telefono. L'avviso ti arriva per email.",
     "foto": "mc0109-a"
    }
   ],
@@ -1634,8 +1637,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Sabato, il banco è pieno. Intanto un cliente ordina dal telefono.\nSul tuo telefono suona l'app, e vedi solo l'ordine. Tu prepari, noi consegniamo nella fascia scelta dal cliente.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "Il banco è pieno e un cliente ordina dal telefono: su MyCity l'app suona, tu prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Sabato, il banco è pieno. Intanto un cliente può ordinare dal telefono.\nTi arriva una email, e un avviso sul telefono se lo attivi: niente app da installare. Tu prepari, noi consegniamo nella fascia scelta dal cliente.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Il banco è pieno e un cliente può ordinare dal telefono: su MyCity ti arriva l'avviso, tu prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -1647,10 +1650,11 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -1675,7 +1679,7 @@
    "adesivo_testo": "Il tuo sabato",
    "opzioni": [
     "Sì",
-    "Più la domenica"
+    "No"
    ],
    "foto": null
   },
@@ -1689,7 +1693,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo"
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa"
   ],
   "stato": "da_approvare"
  },
@@ -1706,10 +1711,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): Mentre servi, un cliente ordina. Tu lo vedi quando l'app suona.",
-  "gancio": "Mentre servi, un cliente ordina. Tu lo vedi quando l'app suona.",
+  "titolo": "Storia 20:30 (dopo la chiusura): Mentre servi, un cliente può ordinare. L'avviso ti arriva per email.",
+  "gancio": "Mentre servi, un cliente può ordinare. L'avviso ti arriva per email.",
   "storia": {
-   "testo": "Mentre servi, un cliente ordina. Tu lo vedi quando l'app suona.",
+   "testo": "Mentre servi, un cliente può ordinare. L'avviso ti arriva per email.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -1725,7 +1730,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo"
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa"
   ],
   "stato": "da_approvare"
  },
@@ -1877,7 +1883,7 @@
    {
     "id": "mc0110v-c",
     "formato": "9:16",
-    "prompt": "Warm loaves of bread and a small notebook on a worn wooden shop counter, soft morning window light, 50mm f/1.8, only hands in frame, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A wooden shop counter with a paper notebook, a pencil and a small brass bell, morning light from a side window, 50mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0110v-d",
@@ -1887,12 +1893,12 @@
    {
     "id": "mc0110v-e",
     "formato": "9:16",
-    "prompt": "The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A shop doorway under a brick arcade at dusk with the door ajar and warm light falling on the wet pavement, 28mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0110v-f",
     "formato": "9:16",
-    "prompt": "A single small shop window glowing warm at the end of a foggy brick arcade in the evening, the rest of the street dark, blue hour, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A small corner shop window lit warm on a narrow cobbled street in the evening, a bicycle leaning nearby, light rain, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "musica": {
@@ -1913,7 +1919,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna"
   ],
   "stato": "da_approvare",
@@ -2146,8 +2152,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1): nessun marchio nominato"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -2187,8 +2192,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1): nessun marchio nominato"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -2210,7 +2214,7 @@
   "gancio": "Quanto costa entrare?",
   "scene": [
    {
-    "durata": 3,
+    "durata": 3.5,
     "testo": "Quanto costa entrare?",
     "sotto": null,
     "foto": "mc0112v-a",
@@ -2235,19 +2239,19 @@
    },
    {
     "durata": 4.5,
-    "testo": "Dentro c'è tutto.",
+    "testo": "Cosa c'è dentro.",
     "sotto": null,
     "foto": "mc0112v-d",
     "stile": "lista",
-    "voce": "Dentro ci sono la tua pagina, la cassa, la consegna e i clienti nuovi."
+    "voce": "Dentro ci sono la tua pagina su MyCity, la cassa e la consegna."
    },
    {
-    "durata": 5.0,
-    "testo": "Le piattaforme: 15-30%.",
-    "sotto": "Spesso, non sempre.",
+    "durata": 4,
+    "testo": "Niente costi fissi.",
+    "sotto": "Paghi solo quando vendi.",
     "foto": "mc0112v-e",
     "stile": "numero",
-    "voce": "Le piattaforme di consegna chiedono spesso dal quindici al trenta per cento."
+    "voce": "Nessun canone per stare su MyCity: paghi solo quando vendi."
    },
    {
     "durata": 3.5,
@@ -2294,7 +2298,7 @@
    "umore": "calmo",
    "bpm": 82
   },
-  "didascalia": "Quanto costa entrare su MyCity? Niente: entrare e stare su MyCity non costa niente.\n\nPaghi il 10% solo su quello che vendi tramite MyCity, anche sugli ordini dei clienti che avevi già. Te lo diciamo chiaro. Dentro ci sono la tua pagina, la cassa, la consegna e i clienti nuovi. Le piattaforme di consegna chiedono spesso dal 15 al 30%.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "didascalia": "Quanto costa entrare su MyCity? Niente: entrare e stare su MyCity non costa niente.\n\nPaghi il 10% solo su quello che vendi tramite MyCity, anche sugli ordini dei clienti che avevi già. Te lo diciamo chiaro. Dentro ci sono la tua pagina su MyCity, la cassa e la consegna. Nessun canone: se non vendi niente, non paghi niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
   "testo_tiktok": "Quanto costa entrare su MyCity? Niente. Paghi il 10% solo su quello che vendi tramite MyCity. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
@@ -2308,9 +2312,8 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1): nessun marchio nominato",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna"
   ],
   "stato": "da_approvare",
@@ -2370,8 +2373,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1): nessun marchio nominato"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -2388,12 +2390,12 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 08:00 (prima di aprire): Oggi alle 13 la via di MyCity: guarda quante vetrine sono accese.",
-  "gancio": "Oggi alle 13 la via di MyCity: guarda quante vetrine sono accese.",
+  "titolo": "Storia 08:00 (prima di aprire): Non tutti vogliono la consegna. Oggi: il ritiro in negozio.",
+  "gancio": "Non tutti vogliono la consegna. Oggi: il ritiro in negozio.",
   "storia": {
-   "testo": "Oggi alle 13 la via di MyCity: guarda quante vetrine sono accese.",
+   "testo": "Non tutti vogliono la consegna. Oggi: il ritiro in negozio.",
    "adesivo": "domanda",
-   "adesivo_testo": "Cosa ti aspetti?",
+   "adesivo_testo": "Altre domande?",
    "opzioni": null,
    "foto": null
   },
@@ -2402,13 +2404,13 @@
   "didascalia": null,
   "testo_tiktok": null,
   "hashtag": [],
-  "cta": "Cosa ti aspetti?",
+  "cta": "Altre domande?",
   "link": null,
   "primo_commento": null,
-  "etichetta_ai": false,
+  "etichetta_ai": true,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "ritiro in negozio acceso dal lancio, gratis per il cliente; il 10% vale anche sul ritiro: registro, ritiro.in-negozio e pricing.commissione",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa"
   ],
   "stato": "da_approvare"
  },
@@ -2426,28 +2428,28 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "La via di MyCity: 13 gennaio",
-  "gancio": "La via di MyCity: 13 gennaio",
+  "titolo": "Il cliente ordina dal telefono e passa a ritirare",
+  "gancio": "Ordina dal telefono, ritira in negozio.",
   "slide": [
    {
-    "titolo": "La via di MyCity: 13 gennaio",
-    "testo": "La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.",
-    "foto": null,
-    "via": {
-     "accese": 1,
-     "nomi": [
-      "Pane Quotidiano"
-     ]
-    }
+    "titolo": "Ordina e passa a ritirare.",
+    "testo": "Il cliente può ordinare dal telefono e passare a ritirare. Per lui la consegna non si paga.",
+    "foto": "mc0113-a"
    }
   ],
-  "foto_ai": [],
+  "foto_ai": [
+   {
+    "id": "mc0113-a",
+    "formato": "4:5",
+    "prompt": "Close-up of a shopkeeper's hands handing a paper bag across a wooden counter in a small Italian shop, warm light, shallow depth of field, 50mm, hands only, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
   "musica": {
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "La via di MyCity, al 13 gennaio.\nPer ora la vetrina accesa è una: Pane Quotidiano, il primo negozio entrato.\n\nHai un negozio, un bar o una bottega a Piacenza? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity.\nScrivi ENTRO in privato: la tua vetrina si accende quando entri.",
-  "testo_tiktok": "La via di MyCity: 13 gennaio: i negozi di Piacenza entrati finora. Il prossimo sei tu? Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Non tutti vogliono la consegna. Su MyCity il cliente può ordinare dal telefono e passare a ritirare in negozio: per lui è gratis, e trova tutto già pronto.\n\nIl 10% vale anche sul ritiro in negozio: te lo diciamo chiaro. Entrare e stare su MyCity non costa niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Su MyCity il cliente può ordinare dal telefono e ritirare in negozio, gratis. Per le attività di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -2457,14 +2459,12 @@
   "cta": "Scrivi ENTRO in privato",
   "link": null,
   "primo_commento": null,
-  "etichetta_ai": false,
+  "etichetta_ai": true,
   "da_confermare": [
-   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity. La prossima può essere la tua.»; con una sola: «La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.»",
-   "se nessuna attività ha detto sì a comparire, il post esce nella versione di riserva «via ancora buia» (gennaio-riserve.json)",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
+   "ritiro in negozio acceso dal lancio, gratis per il cliente; il 10% vale anche sul ritiro: registro, ritiro.in-negozio e pricing.commissione",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -2481,33 +2481,30 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 13:00 (pausa pranzo): La via di MyCity, oggi. Ogni vetrina accesa è un'attività entrata.",
-  "gancio": "La via di MyCity, oggi. Ogni vetrina accesa è un'attività entrata.",
+  "titolo": "Storia 13:00 (pausa pranzo): I clienti ti chiedono di tenergli da parte la spesa?",
+  "gancio": "I clienti ti chiedono di tenergli da parte la spesa?",
   "storia": {
-   "testo": "La via di MyCity, oggi. Ogni vetrina accesa è un'attività entrata.",
-   "adesivo": "domanda",
-   "adesivo_testo": "Vuoi accendere la tua?",
-   "opzioni": null,
-   "foto": null,
-   "via": {
-    "accese": 1,
-    "nomi": [
-     "Pane Quotidiano"
-    ]
-   }
+   "testo": "I clienti ti chiedono di tenergli da parte la spesa?",
+   "adesivo": "sondaggio",
+   "adesivo_testo": "La spesa da parte",
+   "opzioni": [
+    "Sì",
+    "No"
+   ],
+   "foto": null
   },
   "foto_ai": [],
   "musica": null,
   "didascalia": null,
   "testo_tiktok": null,
   "hashtag": [],
-  "cta": "Vuoi accendere la tua?",
+  "cta": "La spesa da parte",
   "link": null,
   "primo_commento": null,
-  "etichetta_ai": false,
+  "etichetta_ai": true,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "ritiro in negozio acceso dal lancio, gratis per il cliente; il 10% vale anche sul ritiro: registro, ritiro.in-negozio e pricing.commissione",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa"
   ],
   "stato": "da_approvare"
  },
@@ -2524,10 +2521,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): Ogni vetrina accesa ha detto sì a comparire. La prossima può essere la tua.",
-  "gancio": "Ogni vetrina accesa ha detto sì a comparire. La prossima può essere la tua.",
+  "titolo": "Storia 20:30 (dopo la chiusura): Il cliente può ordinare e passare a ritirare. Per lui è gratis.",
+  "gancio": "Il cliente può ordinare e passare a ritirare. Per lui è gratis.",
   "storia": {
-   "testo": "Ogni vetrina accesa ha detto sì a comparire. La prossima può essere la tua.",
+   "testo": "Il cliente può ordinare e passare a ritirare. Per lui è gratis.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -2541,10 +2538,10 @@
   "cta": "Scrivi ENTRO",
   "link": null,
   "primo_commento": null,
-  "etichetta_ai": false,
+  "etichetta_ai": true,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "ritiro in negozio acceso dal lancio, gratis per il cliente; il 10% vale anche sul ritiro: registro, ritiro.in-negozio e pricing.commissione",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa"
   ],
   "stato": "da_approvare"
  },
@@ -2561,10 +2558,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 08:00 (prima di aprire): Cosa c'è nel 10%? Pagina, cassa, consegna, clienti nuovi.",
-  "gancio": "Cosa c'è nel 10%? Pagina, cassa, consegna, clienti nuovi.",
+  "titolo": "Storia 08:00 (prima di aprire): Cosa c'è nel 10%? La pagina su MyCity, la cassa, la consegna.",
+  "gancio": "Cosa c'è nel 10%? La pagina su MyCity, la cassa, la consegna.",
   "storia": {
-   "testo": "Cosa c'è nel 10%? Pagina, cassa, consegna, clienti nuovi.",
+   "testo": "Cosa c'è nel 10%? La pagina su MyCity, la cassa, la consegna.",
    "adesivo": "domanda",
    "adesivo_testo": "Altre domande?",
    "opzioni": null,
@@ -2580,8 +2577,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1): nessun marchio nominato"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -2609,7 +2605,7 @@
    },
    {
     "titolo": "La tua pagina.",
-    "testo": "Il sito del negozio, preparato da noi coi tuoi prodotti.",
+    "testo": "La pagina del negozio su MyCity, preparata da noi coi tuoi prodotti.",
     "foto": null
    },
    {
@@ -2624,12 +2620,12 @@
    },
    {
     "titolo": "I clienti nuovi.",
-    "testo": "Chi cerca a Piacenza un posto dove ordinare trova anche te.",
+    "testo": "Chi cerca a Piacenza un posto dove ordinare può trovare anche te.",
     "foto": null
    },
    {
-    "titolo": "Gli altri chiedono di più.",
-    "testo": "Le piattaforme di consegna chiedono spesso dal 15 al 30%. MyCity il 10%.",
+    "titolo": "Paghi solo quando vendi.",
+    "testo": "Se non vendi niente, non paghi niente. Stare su MyCity non costa niente.",
     "foto": null
    },
    {
@@ -2652,15 +2648,15 @@
    {
     "id": "mc0114-c",
     "formato": "4:5",
-    "prompt": "The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "Close-up of an old brass door handle on a wooden shop door, warm light behind frosted glass, winter evening, 50mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "musica": {
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Cosa c'è dentro il 10%? Non è solo la consegna: sono la tua pagina, la cassa, la consegna in bici fino a 5 km e i clienti nuovi.\n\nLe piattaforme di consegna chiedono spesso dal 15 al 30%. Su MyCity paghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già: te lo diciamo chiaro. Entrare non costa niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "Cosa c'è nel 10% di MyCity: pagina, cassa, consegna e clienti nuovi. Altrove spesso 15-30%. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Cosa c'è dentro il 10%? Non è solo la consegna: sono la tua pagina su MyCity, la cassa, la consegna in bici fino a 5 km e i clienti nuovi.\n\nSu MyCity paghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già: te lo diciamo chiaro. Se non vendi niente, non paghi niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Cosa c'è nel 10% di MyCity: pagina, cassa, consegna e clienti nuovi. Paghi solo quando vendi. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -2672,9 +2668,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1): nessun marchio nominato",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita"
   ],
@@ -2715,8 +2710,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1): nessun marchio nominato"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -2733,10 +2727,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): Le piattaforme di consegna chiedono spesso dal 15 al 30%. Noi il 10%.",
-  "gancio": "Le piattaforme di consegna chiedono spesso dal 15 al 30%. Noi il 10%.",
+  "titolo": "Storia 20:30 (dopo la chiusura): Paghi il 10% solo quando vendi. Se non vendi, non paghi niente.",
+  "gancio": "Paghi il 10% solo quando vendi. Se non vendi, non paghi niente.",
   "storia": {
-   "testo": "Le piattaforme di consegna chiedono spesso dal 15 al 30%. Noi il 10%.",
+   "testo": "Paghi il 10% solo quando vendi. Se non vendi, non paghi niente.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -2752,8 +2746,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1): nessun marchio nominato"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -2789,7 +2782,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna"
   ],
   "stato": "da_approvare"
@@ -2829,7 +2822,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna"
   ],
   "stato": "da_approvare"
@@ -2852,7 +2845,7 @@
   "gancio": "Un ordine, passo per passo.",
   "scene": [
    {
-    "durata": 2.5,
+    "durata": 3.5,
     "testo": "Un ordine, passo per passo.",
     "sotto": null,
     "foto": "mc0115v-a",
@@ -2868,12 +2861,12 @@
     "voce": "Uno: il cliente ordina dal telefono, anche a negozio chiuso."
    },
    {
-    "durata": 3.5,
-    "testo": "2. L'app suona.",
+    "durata": 4,
+    "testo": "2. Ti arriva l'avviso.",
     "sotto": null,
     "foto": "mc0115v-c",
     "stile": "numero",
-    "voce": "Due: sul tuo telefono suona l'app. Vedi solo l'ordine."
+    "voce": "Due: ti arriva una email, e un avviso sul telefono se lo attivi."
    },
    {
     "durata": 3,
@@ -2936,8 +2929,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Come funziona un ordine su MyCity, passo per passo:\n1. Il cliente ordina dal telefono, anche a negozio chiuso.\n2. Sul tuo telefono suona l'app: vedi solo l'ordine.\n3. Tu prepari.\n4. Consegniamo noi, in bici, nella fascia che il cliente ha scelto, fino a 5 km. La consegna la paga il cliente, da 3 €.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "Un ordine su MyCity: arriva, l'app suona, tu prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Come funziona un ordine su MyCity, passo per passo:\n1. Il cliente ordina dal telefono, anche a negozio chiuso.\n2. Ti arriva una email, e un avviso sul telefono se lo attivi: niente app da installare.\n3. Tu prepari.\n4. Consegniamo noi, in bici, nella fascia che il cliente ha scelto, fino a 5 km. La consegna la paga il cliente, da 3 €.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Un ordine su MyCity: arriva, ti avvisiamo, tu prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -2949,10 +2942,10 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare",
   "formato_virale": "Un ordine su MyCity, passo per passo",
@@ -2991,10 +2984,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): Arriva l'ordine, l'app suona, prepari, consegniamo nella fascia scelta.",
-  "gancio": "Arriva l'ordine, l'app suona, prepari, consegniamo nella fascia scelta.",
+  "titolo": "Storia 20:30 (dopo la chiusura): Arriva l'ordine, ti arriva l'avviso, prepari, consegniamo nella fascia scelta.",
+  "gancio": "Arriva l'ordine, ti arriva l'avviso, prepari, consegniamo nella fascia scelta.",
   "storia": {
-   "testo": "Arriva l'ordine, l'app suona, prepari, consegniamo nella fascia scelta.",
+   "testo": "Arriva l'ordine, ti arriva l'avviso, prepari, consegniamo nella fascia scelta.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -3010,7 +3003,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna"
   ],
   "stato": "da_approvare"
@@ -3047,7 +3040,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)"
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -3086,7 +3079,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)"
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -3142,7 +3135,7 @@
    {
     "id": "mc0116-a",
     "formato": "4:5",
-    "prompt": "Warm loaves of bread and a small notebook on a worn wooden shop counter, soft morning window light, 50mm f/1.8, only hands in frame, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A wooden shop counter with a paper notebook, a pencil and a small brass bell, morning light from a side window, 50mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0116-b",
@@ -3152,7 +3145,7 @@
    {
     "id": "mc0116-c",
     "formato": "4:5",
-    "prompt": "The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A shop doorway under a brick arcade at dusk with the door ajar and warm light falling on the wet pavement, 28mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "musica": {
@@ -3172,10 +3165,9 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -3211,7 +3203,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)"
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -3339,7 +3331,7 @@
   "da_confermare": [
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -3356,10 +3348,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): Sette fasce, dalle 7:30 alle 21. La consegna la paga il cliente, da 3 €.",
-  "gancio": "Sette fasce, dalle 7:30 alle 21. La consegna la paga il cliente, da 3 €.",
+  "titolo": "Storia 20:30 (dopo la chiusura): Sette fasce, dalle 7:30 alle 21. La consegna costa al cliente da 3 €.",
+  "gancio": "Sette fasce, dalle 7:30 alle 21. La consegna costa al cliente da 3 €.",
   "storia": {
-   "testo": "Sette fasce, dalle 7:30 alle 21. La consegna la paga il cliente, da 3 €.",
+   "testo": "Sette fasce, dalle 7:30 alle 21. La consegna costa al cliente da 3 €.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -3411,8 +3403,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -3444,8 +3436,8 @@
     "foto": null
    },
    {
-    "titolo": "I contatti sono tuoi.",
-    "testo": "Li scarichi quando vuoi.",
+    "titolo": "Vedi quanto spende.",
+    "testo": "Per ogni cliente: quanto ha speso, quanti ordini e l'ultimo.",
     "foto": null
    },
    {
@@ -3455,7 +3447,7 @@
    },
    {
     "titolo": "Gli altri clienti sono un di più.",
-    "testo": "Chi cerca a Piacenza dove ordinare trova anche il tuo negozio.",
+    "testo": "Chi cerca a Piacenza dove ordinare può trovare anche il tuo negozio.",
     "foto": null
    },
    {
@@ -3480,8 +3472,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "I clienti di chi sono? Del negozio. Su MyCity vedi chi ti compra e i contatti li scarichi quando vuoi.\n\nUna cosa te la diciamo chiara: il 10% vale su tutto quello che passa da MyCity, anche sui clienti che avevi già. Paghi il 10% solo su quello che vendi tramite MyCity. Entrare non costa niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "I clienti di MyCity sono del negozio: vedi chi ti compra, i contatti sono tuoi. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "I clienti di chi sono? Del negozio. Su MyCity vedi chi ti compra, quanto spende e quando ha ordinato l'ultima volta.\n\nUna cosa te la diciamo chiara: il 10% vale su tutto quello che passa da MyCity, anche sui clienti che avevi già. Paghi il 10% solo su quello che vendi tramite MyCity. Entrare non costa niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "I clienti di MyCity sono del negozio: vedi chi ti compra e quanto spende. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -3493,8 +3485,9 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita"
   ],
   "stato": "da_approvare"
@@ -3534,8 +3527,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -3552,10 +3545,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): I contatti dei clienti li scarichi quando vuoi. Restano del negozio.",
-  "gancio": "I contatti dei clienti li scarichi quando vuoi. Restano del negozio.",
+  "titolo": "Storia 20:30 (dopo la chiusura): Per ogni cliente vedi quanto ha speso e l'ultimo ordine.",
+  "gancio": "Per ogni cliente vedi quanto ha speso e l'ultimo ordine.",
   "storia": {
-   "testo": "I contatti dei clienti li scarichi quando vuoi. Restano del negozio.",
+   "testo": "Per ogni cliente vedi quanto ha speso e l'ultimo ordine.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -3571,8 +3564,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -3589,10 +3582,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 08:00 (prima di aprire): Un'altra app da imparare? No: una sola, mostra solo gli ordini.",
-  "gancio": "Un'altra app da imparare? No: una sola, mostra solo gli ordini.",
+  "titolo": "Storia 08:00 (prima di aprire): Un'altra app da imparare? No: niente da installare.",
+  "gancio": "Un'altra app da imparare? No: niente da installare.",
   "storia": {
-   "testo": "Un'altra app da imparare? No: una sola, mostra solo gli ordini.",
+   "testo": "Un'altra app da imparare? No: niente da installare.",
    "adesivo": "domanda",
    "adesivo_testo": "Altre domande?",
    "opzioni": null,
@@ -3608,7 +3601,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo"
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»"
   ],
   "stato": "da_approvare"
  },
@@ -3647,7 +3640,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo"
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»"
   ],
   "stato": "da_approvare"
  },
@@ -3678,19 +3671,19 @@
    },
    {
     "durata": 3.5,
-    "testo": "Una sola, che suona.",
+    "testo": "Niente da installare.",
     "sotto": null,
     "foto": "mc0119v-b",
     "stile": "frase",
-    "voce": "Ne hai una sola, che suona quando arriva un ordine."
+    "voce": "Niente da installare: l'ordine ti arriva per email."
    },
    {
-    "durata": 3.5,
-    "testo": "Mostra solo gli ordini.",
+    "durata": 4,
+    "testo": "E sul telefono, se vuoi.",
     "sotto": null,
     "foto": "mc0119v-c",
     "stile": "frase",
-    "voce": "Mostra solo gli ordini. Niente gestionali da imparare."
+    "voce": "E con un avviso sul telefono, se lo attivi. Niente gestionali."
    },
    {
     "durata": 5.0,
@@ -3731,7 +3724,7 @@
    {
     "id": "mc0119v-c",
     "formato": "9:16",
-    "prompt": "Warm loaves of bread and a small notebook on a worn wooden shop counter, soft morning window light, 50mm f/1.8, only hands in frame, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A wooden shop counter with a paper notebook, a pencil and a small brass bell, morning light from a side window, 50mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0119v-d",
@@ -3746,15 +3739,15 @@
    {
     "id": "mc0119v-f",
     "formato": "9:16",
-    "prompt": "The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A shop doorway under a brick arcade at dusk with the door ajar and warm light falling on the wet pavement, 28mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "musica": {
    "umore": "calmo",
    "bpm": 82
   },
-  "didascalia": "Un'altra app da imparare? No. Su MyCity ne hai una sola, che suona quando arriva un ordine e mostra solo gli ordini. Niente gestionali.\n\nLa pagina del negozio la prepariamo noi: tu guardi l'anteprima e dici sì. Tu continui a fare quello che sai fare, stare al banco, a Piacenza.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "Un'altra app da imparare? No: su MyCity una sola, che suona quando arriva un ordine. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Un'altra app da imparare? No. Su MyCity non c'è niente da installare: quando arriva un ordine ti arriva una email, e un avviso sul telefono se lo attivi. Niente gestionali.\n\nLa pagina del negozio la prepariamo noi: tu guardi l'anteprima e dici sì. Tu continui a fare quello che sai fare, stare al banco, a Piacenza.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Un'altra app da imparare? No: su MyCity niente da installare, l'ordine ti arriva per email. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -3766,14 +3759,14 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare",
   "formato_virale": "Un'altra app da imparare? No",
-  "perche_virale": "Toglie la paura più concreta di chi non vuole gestionali: niente da imparare, solo un telefono che suona. È la risposta che il titolare racconta al collega.",
+  "perche_virale": "Toglie la paura più concreta di chi non vuole gestionali: niente da installare, l'ordine arriva per email. È la risposta che il titolare racconta al collega.",
   "loop": "Finisce sull'invito e ricomincia dalla prima scena.",
   "commento": "Hai un negozio a Piacenza? Scrivici ENTRO in privato.",
   "video_ai": [
@@ -3787,7 +3780,7 @@
    },
    {
     "id": "mc0119v-c",
-    "prompt": "Slow cinematic camera move, subtle motion, Warm loaves of bread and a small notebook on a worn wooden shop counter, soft morning window light, 50mm f/1.8, only hands in frame, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Slow cinematic camera move, subtle motion, A wooden shop counter with a paper notebook, a pencil and a small brass bell, morning light from a side window, 50mm, no people, 5 seconds, photorealistic, no text, no faces"
    },
    {
     "id": "mc0119v-d",
@@ -3808,10 +3801,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): L'app suona quando arriva un ordine. Il resto lo vedi sul sito.",
-  "gancio": "L'app suona quando arriva un ordine. Il resto lo vedi sul sito.",
+  "titolo": "Storia 20:30 (dopo la chiusura): Quando arriva un ordine ti arriva una email. Il resto lo vedi sul sito.",
+  "gancio": "Quando arriva un ordine ti arriva una email. Il resto lo vedi sul sito.",
   "storia": {
-   "testo": "L'app suona quando arriva un ordine. Il resto lo vedi sul sito.",
+   "testo": "Quando arriva un ordine ti arriva una email. Il resto lo vedi sul sito.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -3827,7 +3820,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo"
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»"
   ],
   "stato": "da_approvare"
  },
@@ -3844,12 +3837,12 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 08:00 (prima di aprire): Oggi alle 13 la via di MyCity: quante vetrine sono accese?",
-  "gancio": "Oggi alle 13 la via di MyCity: quante vetrine sono accese?",
+  "titolo": "Storia 08:00 (prima di aprire): Come si comincia su MyCity? Oggi, in quattro passi.",
+  "gancio": "Come si comincia su MyCity? Oggi, in quattro passi.",
   "storia": {
-   "testo": "Oggi alle 13 la via di MyCity: quante vetrine sono accese?",
+   "testo": "Come si comincia su MyCity? Oggi, in quattro passi.",
    "adesivo": "domanda",
-   "adesivo_testo": "Cosa ti aspetti?",
+   "adesivo_testo": "Altre domande?",
    "opzioni": null,
    "foto": null
   },
@@ -3858,13 +3851,13 @@
   "didascalia": null,
   "testo_tiktok": null,
   "hashtag": [],
-  "cta": "Cosa ti aspetti?",
+  "cta": "Altre domande?",
   "link": null,
   "primo_commento": null,
-  "etichetta_ai": false,
+  "etichetta_ai": true,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "il percorso: il venditore segna «Sì, su MyCity», il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace e vende col 10%: registro, pricing.mycity_gratuita",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -3882,28 +3875,28 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "La via di MyCity: 20 gennaio",
-  "gancio": "La via di MyCity: 20 gennaio",
+  "titolo": "Come si comincia su MyCity",
+  "gancio": "Come si comincia su MyCity?",
   "slide": [
    {
-    "titolo": "La via di MyCity: 20 gennaio",
-    "testo": "La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.",
-    "foto": null,
-    "via": {
-     "accese": 1,
-     "nomi": [
-      "Pane Quotidiano"
-     ]
-    }
+    "titolo": "Come si comincia?",
+    "testo": "Scrivi ENTRO. Passiamo in negozio e prepariamo la pagina. Tu dici sì, e sei su MyCity.",
+    "foto": "mc0120-a"
    }
   ],
-  "foto_ai": [],
+  "foto_ai": [
+   {
+    "id": "mc0120-a",
+    "formato": "4:5",
+    "prompt": "Wooden shelves with jars of honey and jam in a small Italian grocery, warm light, shallow depth of field, 50mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
   "musica": {
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "La via di MyCity, al 20 gennaio.\nPer ora la vetrina accesa è una: Pane Quotidiano, il primo negozio entrato.\n\nHai un negozio, un bar o una bottega a Piacenza? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity.\nScrivi ENTRO in privato: la tua vetrina si accende quando entri.",
-  "testo_tiktok": "La via di MyCity: 20 gennaio: i negozi di Piacenza entrati finora. Il prossimo sei tu? Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Come si comincia su MyCity, per chi ha un negozio a Piacenza:\n1. Scrivi ENTRO in privato.\n2. Passiamo in negozio quando ti è comodo e raccogliamo i tuoi prodotti.\n3. Prepariamo la pagina: tu guardi l'anteprima e dici sì.\n4. La approviamo, e da lì i clienti possono trovarti e ordinare.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nIl primo passo è il numero 1: scrivi ENTRO.",
+  "testo_tiktok": "Come si comincia su MyCity: scrivi ENTRO, passiamo in negozio, tu dici sì. Per le attività di Piacenza. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -3913,14 +3906,13 @@
   "cta": "Scrivi ENTRO in privato",
   "link": null,
   "primo_commento": null,
-  "etichetta_ai": false,
+  "etichetta_ai": true,
   "da_confermare": [
-   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity. La prossima può essere la tua.»; con una sola: «La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.»",
-   "se nessuna attività ha detto sì a comparire, il post esce nella versione di riserva «via ancora buia» (gennaio-riserve.json)",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
+   "il percorso: il venditore segna «Sì, su MyCity», il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace e vende col 10%: registro, pricing.mycity_gratuita",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -3937,33 +3929,30 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 13:00 (pausa pranzo): La via di MyCity, oggi. Ogni vetrina accesa è un'attività entrata.",
-  "gancio": "La via di MyCity, oggi. Ogni vetrina accesa è un'attività entrata.",
+  "titolo": "Storia 13:00 (pausa pranzo): Hai mai provato a vendere online?",
+  "gancio": "Hai mai provato a vendere online?",
   "storia": {
-   "testo": "La via di MyCity, oggi. Ogni vetrina accesa è un'attività entrata.",
-   "adesivo": "domanda",
-   "adesivo_testo": "Vuoi accendere la tua?",
-   "opzioni": null,
-   "foto": null,
-   "via": {
-    "accese": 1,
-    "nomi": [
-     "Pane Quotidiano"
-    ]
-   }
+   "testo": "Hai mai provato a vendere online?",
+   "adesivo": "sondaggio",
+   "adesivo_testo": "Vendere online",
+   "opzioni": [
+    "Sì",
+    "No"
+   ],
+   "foto": null
   },
   "foto_ai": [],
   "musica": null,
   "didascalia": null,
   "testo_tiktok": null,
   "hashtag": [],
-  "cta": "Vuoi accendere la tua?",
+  "cta": "Vendere online",
   "link": null,
   "primo_commento": null,
-  "etichetta_ai": false,
+  "etichetta_ai": true,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "il percorso: il venditore segna «Sì, su MyCity», il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace e vende col 10%: registro, pricing.mycity_gratuita",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -3980,10 +3969,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): Mercoledì della via: la prossima vetrina può essere la tua.",
-  "gancio": "Mercoledì della via: la prossima vetrina può essere la tua.",
+  "titolo": "Storia 20:30 (dopo la chiusura): Il primo passo è uno solo: scrivi ENTRO. Il resto lo facciamo noi.",
+  "gancio": "Il primo passo è uno solo: scrivi ENTRO. Il resto lo facciamo noi.",
   "storia": {
-   "testo": "Mercoledì della via: la prossima vetrina può essere la tua.",
+   "testo": "Il primo passo è uno solo: scrivi ENTRO. Il resto lo facciamo noi.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -3997,10 +3986,10 @@
   "cta": "Scrivi ENTRO",
   "link": null,
   "primo_commento": null,
-  "etichetta_ai": false,
+  "etichetta_ai": true,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "il percorso: il venditore segna «Sì, su MyCity», il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace e vende col 10%: registro, pricing.mycity_gratuita",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -4058,7 +4047,7 @@
   "gancio": "Chi può entrare?",
   "scene": [
    {
-    "durata": 2,
+    "durata": 2.5,
     "testo": "Chi può entrare?",
     "sotto": null,
     "foto": "mc0121v-a",
@@ -4157,7 +4146,7 @@
   "da_confermare": [
    "entrano tutte le attività che vendono qualcosa, ristoranti compresi; catene e franchising esclusi: registro, strategia.cliente-core, strategia.segmenti-onboarding",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare",
   "formato_virale": "Chi può entrare su MyCity",
@@ -4271,10 +4260,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 08:00 (prima di aprire): Quando arrivano i soldi? Ogni lunedì, con un bonifico.",
-  "gancio": "Quando arrivano i soldi? Ogni lunedì, con un bonifico.",
+  "titolo": "Storia 08:00 (prima di aprire): Quando arrivano i soldi? Ogni lunedì, col bonifico della settimana prima.",
+  "gancio": "Quando arrivano i soldi? Ogni lunedì, col bonifico della settimana prima.",
   "storia": {
-   "testo": "Quando arrivano i soldi? Ogni lunedì, con un bonifico.",
+   "testo": "Quando arrivano i soldi? Ogni lunedì, col bonifico della settimana prima.",
    "adesivo": "domanda",
    "adesivo_testo": "Altre domande?",
    "opzioni": null,
@@ -4290,7 +4279,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette"
+   "ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette. «Nient'altro» non si scrive: la formula sull'IVA è sospesa finché non risponde il commercialista (collaudo del 4/12, M5)"
   ],
   "stato": "da_approvare"
  },
@@ -4328,7 +4317,7 @@
    },
    {
     "titolo": "Il conto è semplice.",
-    "testo": "Il 10% su quello che vendi tramite MyCity. Nient'altro.",
+    "testo": "Il 10% su quello che vendi tramite MyCity. Entrare non costa niente.",
     "foto": null
    },
    {
@@ -4346,15 +4335,15 @@
    {
     "id": "mc0122-b",
     "formato": "4:5",
-    "prompt": "The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A shop doorway under a brick arcade at dusk with the door ajar and warm light falling on the wet pavement, 28mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "musica": {
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Quando arrivano i soldi? Ogni lunedì: il lunedì ti facciamo il bonifico delle consegne della settimana prima.\n\nUn esempio: un ordine consegnato giovedì 14 gennaio viene pagato lunedì 18. Il conto è semplice: il 10% su quello che vendi tramite MyCity, nient'altro. Entrare non costa niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "Quando arrivano i soldi su MyCity? Ogni lunedì, con un bonifico. Per i negozi di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Quando arrivano i soldi? Ogni lunedì: il lunedì ti facciamo il bonifico delle consegne della settimana prima.\n\nUn esempio: un ordine consegnato giovedì 14 gennaio viene pagato lunedì 18. Il conto è semplice: il 10% su quello che vendi tramite MyCity. Entrare non costa niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Quando arrivano i soldi su MyCity? Ogni lunedì, col bonifico della settimana prima. Per i negozi di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -4366,8 +4355,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
+   "ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette. «Nient'altro» non si scrive: la formula sull'IVA è sospesa finché non risponde il commercialista (collaudo del 4/12, M5)",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita"
   ],
   "stato": "da_approvare"
@@ -4407,7 +4396,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette"
+   "ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette. «Nient'altro» non si scrive: la formula sull'IVA è sospesa finché non risponde il commercialista (collaudo del 4/12, M5)"
   ],
   "stato": "da_approvare"
  },
@@ -4443,7 +4432,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette"
+   "ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette. «Nient'altro» non si scrive: la formula sull'IVA è sospesa finché non risponde il commercialista (collaudo del 4/12, M5)"
   ],
   "stato": "da_approvare"
  },
@@ -4579,7 +4568,7 @@
    {
     "id": "mc0123-b",
     "formato": "4:5",
-    "prompt": "The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "Close-up of an old brass door handle on a wooden shop door, warm light behind frosted glass, winter evening, 50mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "musica": {
@@ -4601,7 +4590,7 @@
   "da_confermare": [
    "abbonamenti ai servizi Base 100 €, Business 200 €, Premium 300 € al mese; primo mese a metà prezzo (50, 100, 150 €); nessun vincolo, disdetta con 30 giorni; stare su MyCity e abbonarsi sono due scelte separate: registro, pricing.abbonamento, sdg.abbonamenti",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -4749,7 +4738,7 @@
    },
    {
     "durata": 3.5,
-    "testo": "I clienti ordinano lo stesso.",
+    "testo": "I clienti possono ordinare.",
     "sotto": "Anche a negozio chiuso.",
     "foto": "mc0124v-c",
     "stile": "frase"
@@ -4812,8 +4801,8 @@
    "umore": "calmo",
    "bpm": 78
   },
-  "didascalia": "Dopo la chiusura, la serranda è abbassata. Ma i clienti ordinano lo stesso, dal telefono, anche la sera.\n\nTu prepari quando apri; noi consegniamo nella fascia che il cliente ha scelto. Entrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "Dopo la chiusura i clienti ordinano lo stesso: tu prepari quando apri, noi consegniamo. MyCity, Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Dopo la chiusura, la serranda è abbassata. Ma i clienti possono ordinare lo stesso, dal telefono, anche la sera.\n\nTu prepari quando apri; noi consegniamo nella fascia che il cliente ha scelto. Entrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Dopo la chiusura i clienti possono ordinare lo stesso: tu prepari quando apri, noi consegniamo. MyCity, Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -4826,8 +4815,9 @@
   "etichetta_ai": true,
   "da_confermare": [
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare",
   "formato_virale": "Dopo la chiusura, il telefono",
@@ -4848,10 +4838,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): Dopo la chiusura i clienti ordinano. Tu prepari quando apri.",
-  "gancio": "Dopo la chiusura i clienti ordinano. Tu prepari quando apri.",
+  "titolo": "Storia 20:30 (dopo la chiusura): Dopo la chiusura i clienti possono ordinare. Tu prepari quando apri.",
+  "gancio": "Dopo la chiusura i clienti possono ordinare. Tu prepari quando apri.",
   "storia": {
-   "testo": "Dopo la chiusura i clienti ordinano. Tu prepari quando apri.",
+   "testo": "Dopo la chiusura i clienti possono ordinare. Tu prepari quando apri.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -4904,7 +4894,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)"
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -4947,7 +4937,7 @@
    },
    {
     "titolo": "Di chi sono i clienti?",
-    "testo": "Del negozio. Vedi chi ti compra e scarichi i contatti.",
+    "testo": "Del negozio. Vedi chi ti compra, quanto spende e l'ultimo ordine.",
     "foto": null
    },
    {
@@ -4975,14 +4965,14 @@
    {
     "id": "mc0125-c",
     "formato": "4:5",
-    "prompt": "The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A shop doorway under a brick arcade at dusk with the door ajar and warm light falling on the wet pavement, 28mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "musica": {
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Cinque risposte da salvare, per chi ha un negozio a Piacenza.\n\nQuanto costa? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity. Chi prepara la pagina? Noi. Chi consegna? Noi, in bici, fino a 5 km: la consegna la paga il cliente, da 3 €. Di chi sono i clienti? Del negozio. Quando arrivano i soldi? Ogni lunedì.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "didascalia": "Cinque risposte da salvare, per chi ha un negozio a Piacenza.\n\nQuanto costa? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity. Chi prepara la pagina? Noi. Chi consegna? Noi, in bici, fino a 5 km: la consegna la paga il cliente, da 3 €. Di chi sono i clienti? Del negozio. Quando arrivano i soldi? Ogni lunedì, col bonifico delle consegne della settimana prima.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
   "testo_tiktok": "Cinque risposte per i negozi di Piacenza: costo, pagina, consegna, clienti, soldi. Salvale. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
@@ -4996,12 +4986,11 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero",
-   "ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette"
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
+   "ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette. «Nient'altro» non si scrive: la formula sull'IVA è sospesa finché non risponde il commercialista (collaudo del 4/12, M5)"
   ],
   "stato": "da_approvare"
  },
@@ -5038,7 +5027,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)"
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -5075,7 +5064,7 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)"
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -5159,7 +5148,7 @@
   "da_confermare": [
    "abbonamenti ai servizi Base 100 €, Business 200 €, Premium 300 € al mese; primo mese a metà prezzo (50, 100, 150 €); nessun vincolo, disdetta con 30 giorni; stare su MyCity e abbonarsi sono due scelte separate: registro, pricing.abbonamento, sdg.abbonamenti",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -5253,12 +5242,12 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 08:00 (prima di aprire): Oggi alle 13 la via di MyCity: quante vetrine sono accese?",
-  "gancio": "Oggi alle 13 la via di MyCity: quante vetrine sono accese?",
+  "titolo": "Storia 08:00 (prima di aprire): I prezzi su MyCity chi li decide? Tu.",
+  "gancio": "I prezzi su MyCity chi li decide? Tu.",
   "storia": {
-   "testo": "Oggi alle 13 la via di MyCity: quante vetrine sono accese?",
+   "testo": "I prezzi su MyCity chi li decide? Tu.",
    "adesivo": "domanda",
-   "adesivo_testo": "Cosa ti aspetti?",
+   "adesivo_testo": "Altre domande?",
    "opzioni": null,
    "foto": null
   },
@@ -5267,13 +5256,12 @@
   "didascalia": null,
   "testo_tiktok": null,
   "hashtag": [],
-  "cta": "Cosa ti aspetti?",
+  "cta": "Altre domande?",
   "link": null,
   "primo_commento": null,
-  "etichetta_ai": false,
+  "etichetta_ai": true,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "i prezzi li mette il negozio dalla sua pagina prodotti (codice del sito, app/seller/products/page.tsx, campo Prezzo); il 10% si paga solo sul venduto: registro, pricing.commissione"
   ],
   "stato": "da_approvare"
  },
@@ -5291,28 +5279,28 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "La via di MyCity: 27 gennaio",
-  "gancio": "La via di MyCity: 27 gennaio",
+  "titolo": "I prezzi li decidi tu",
+  "gancio": "I prezzi li decidi tu.",
   "slide": [
    {
-    "titolo": "La via di MyCity: 27 gennaio",
-    "testo": "La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.",
-    "foto": null,
-    "via": {
-     "accese": 1,
-     "nomi": [
-      "Pane Quotidiano"
-     ]
-    }
+    "titolo": "I prezzi li decidi tu.",
+    "testo": "Sulla tua pagina i prezzi li metti tu, e li cambi quando vuoi. Il 10% solo su quello che vendi.",
+    "foto": "mc0127-a"
    }
   ],
-  "foto_ai": [],
+  "foto_ai": [
+   {
+    "id": "mc0127-a",
+    "formato": "4:5",
+    "prompt": "Warm loaves of bread and a small notebook on a worn wooden shop counter, soft morning window light, 50mm f/1.8, only hands in frame, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
   "musica": {
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "La via di MyCity, a quattro giorni dalla fine di gennaio.\nPer ora la vetrina accesa è una: Pane Quotidiano, il primo negozio entrato.\n\nHai un negozio, un bar o una bottega a Piacenza? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity.\nScrivi ENTRO in privato: la tua vetrina si accende quando entri.",
-  "testo_tiktok": "La via di MyCity: 27 gennaio: i negozi di Piacenza entrati finora. Il prossimo sei tu? Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Su MyCity i prezzi li decidi tu: li metti nella tua pagina e li cambi quando vuoi, come in negozio.\n\nPaghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già: te lo diciamo chiaro. Entrare non costa niente.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Su MyCity i prezzi li decide il negozio. Entrare non costa niente. Per le attività di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -5322,14 +5310,11 @@
   "cta": "Scrivi ENTRO in privato",
   "link": null,
   "primo_commento": null,
-  "etichetta_ai": false,
+  "etichetta_ai": true,
   "da_confermare": [
-   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity. La prossima può essere la tua.»; con una sola: «La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.»",
-   "se nessuna attività ha detto sì a comparire, il post esce nella versione di riserva «via ancora buia» (gennaio-riserve.json)",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
+   "i prezzi li mette il negozio dalla sua pagina prodotti (codice del sito, app/seller/products/page.tsx, campo Prezzo); il 10% si paga solo sul venduto: registro, pricing.commissione",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
   ],
   "stato": "da_approvare"
  },
@@ -5346,33 +5331,29 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 13:00 (pausa pranzo): La via di MyCity, oggi. Ogni vetrina accesa è un'attività entrata.",
-  "gancio": "La via di MyCity, oggi. Ogni vetrina accesa è un'attività entrata.",
+  "titolo": "Storia 13:00 (pausa pranzo): Cambi spesso i prezzi?",
+  "gancio": "Cambi spesso i prezzi?",
   "storia": {
-   "testo": "La via di MyCity, oggi. Ogni vetrina accesa è un'attività entrata.",
-   "adesivo": "domanda",
-   "adesivo_testo": "Vuoi accendere la tua?",
-   "opzioni": null,
-   "foto": null,
-   "via": {
-    "accese": 1,
-    "nomi": [
-     "Pane Quotidiano"
-    ]
-   }
+   "testo": "Cambi spesso i prezzi?",
+   "adesivo": "sondaggio",
+   "adesivo_testo": "I tuoi prezzi",
+   "opzioni": [
+    "Spesso",
+    "Quasi mai"
+   ],
+   "foto": null
   },
   "foto_ai": [],
   "musica": null,
   "didascalia": null,
   "testo_tiktok": null,
   "hashtag": [],
-  "cta": "Vuoi accendere la tua?",
+  "cta": "I tuoi prezzi",
   "link": null,
   "primo_commento": null,
-  "etichetta_ai": false,
+  "etichetta_ai": true,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "i prezzi li mette il negozio dalla sua pagina prodotti (codice del sito, app/seller/products/page.tsx, campo Prezzo); il 10% si paga solo sul venduto: registro, pricing.commissione"
   ],
   "stato": "da_approvare"
  },
@@ -5389,10 +5370,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): Ultimo mercoledì di gennaio: la prossima vetrina può essere la tua.",
-  "gancio": "Ultimo mercoledì di gennaio: la prossima vetrina può essere la tua.",
+  "titolo": "Storia 20:30 (dopo la chiusura): I prezzi li metti tu e li cambi quando vuoi. Il 10% solo sul venduto.",
+  "gancio": "I prezzi li metti tu e li cambi quando vuoi. Il 10% solo sul venduto.",
   "storia": {
-   "testo": "Ultimo mercoledì di gennaio: la prossima vetrina può essere la tua.",
+   "testo": "I prezzi li metti tu e li cambi quando vuoi. Il 10% solo sul venduto.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -5406,10 +5387,9 @@
   "cta": "Scrivi ENTRO",
   "link": null,
   "primo_commento": null,
-  "etichetta_ai": false,
+  "etichetta_ai": true,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+   "i prezzi li mette il negozio dalla sua pagina prodotti (codice del sito, app/seller/products/page.tsx, campo Prezzo); il 10% si paga solo sul venduto: registro, pricing.commissione"
   ],
   "stato": "da_approvare"
  },
@@ -5426,10 +5406,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 08:00 (prima di aprire): Stasera il finale: la via che abbiamo acceso insieme.",
-  "gancio": "Stasera il finale: la via che abbiamo acceso insieme.",
+  "titolo": "Storia 08:00 (prima di aprire): Stasera il reel di fine mese: la via di MyCity.",
+  "gancio": "Stasera il reel di fine mese: la via di MyCity.",
   "storia": {
-   "testo": "Stasera il finale: la via che abbiamo acceso insieme.",
+   "testo": "Stasera il reel di fine mese: la via di MyCity.",
    "adesivo": "domanda",
    "adesivo_testo": "Ti aspetti qualcosa?",
    "opzioni": null,
@@ -5463,10 +5443,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 13:00 (pausa pranzo): Il 7 dicembre la via era buia. Oggi non più.",
-  "gancio": "Il 7 dicembre la via era buia. Oggi non più.",
+  "titolo": "Storia 13:00 (pausa pranzo): La prima vetrina è accesa. La seconda può essere la tua.",
+  "gancio": "La prima vetrina è accesa. La seconda può essere la tua.",
   "storia": {
-   "testo": "Il 7 dicembre la via era buia. Oggi non più.",
+   "testo": "La prima vetrina è accesa. La seconda può essere la tua.",
    "adesivo": "domanda",
    "adesivo_testo": "Vuoi accendere la tua?",
    "opzioni": null,
@@ -5507,27 +5487,16 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "La via che abbiamo acceso insieme",
-  "gancio": "La via che abbiamo acceso insieme.",
+  "titolo": "La prima vetrina è accesa: la seconda può essere la tua",
+  "gancio": "La prima vetrina è accesa.",
   "scene": [
    {
-    "durata": 3,
-    "testo": "Il 7 dicembre questa via era buia.",
+    "durata": 3.5,
+    "testo": "La prima vetrina è accesa.",
     "sotto": null,
     "foto": null,
     "stile": "gancio",
-    "voce": "Il sette dicembre questa via era buia.",
-    "via": {
-     "accese": 0
-    }
-   },
-   {
-    "durata": 4,
-    "testo": "Oggi c'è una vetrina accesa.",
-    "sotto": null,
-    "foto": null,
-    "stile": "frase",
-    "voce": "Oggi c'è una vetrina accesa: la prima attività che è entrata.",
+    "voce": "Nella via di MyCity la prima vetrina è accesa.",
     "via": {
      "accese": 1,
      "nomi": [
@@ -5536,48 +5505,48 @@
     }
    },
    {
-    "durata": 3.5,
-    "testo": "Ogni vetrina ha detto sì.",
+    "durata": 2.5,
+    "testo": "La seconda può essere la tua.",
     "sotto": null,
     "foto": "mc0128v-a",
     "stile": "frase",
-    "voce": "Ogni vetrina accesa è un'attività che ha detto sì."
+    "voce": "La seconda può essere la tua."
    },
    {
-    "durata": 4,
-    "testo": "La prossima può essere la tua.",
+    "durata": 6.0,
+    "testo": "Entrare non costa niente.",
     "sotto": "Paghi il 10% solo su quello che vendi con MyCity.",
     "foto": "mc0128v-b",
-    "stile": "frase",
-    "voce": "La prossima può essere la tua. Entrare non costa niente."
+    "stile": "numero",
+    "voce": "Entrare non costa niente. Paghi il dieci per cento solo su quello che vendi con MyCity."
    },
    {
-    "durata": 4,
+    "durata": 4.5,
     "testo": "Pagina e consegne: noi.",
-    "sotto": null,
+    "sotto": "I clienti restano tuoi.",
     "foto": "mc0128v-c",
     "stile": "frase",
     "voce": "La pagina e le consegne le facciamo noi. I clienti restano tuoi."
    },
    {
     "durata": 3.5,
-    "testo": "La via che abbiamo acceso insieme.",
+    "testo": "Accendi la seconda vetrina.",
     "sotto": "Scrivi ENTRO in privato.",
     "foto": "mc0128v-d",
     "stile": "cta",
-    "voce": "Scrivi ENTRO in privato, e accendiamo la prossima."
+    "voce": "Scrivi ENTRO in privato. Passiamo noi in negozio."
    }
   ],
   "foto_ai": [
    {
     "id": "mc0128v-a",
     "formato": "9:16",
-    "prompt": "A single small shop window glowing warm at the end of a foggy brick arcade in the evening, the rest of the street dark, blue hour, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A shop doorway under a brick arcade at dusk with the door ajar and warm light falling on the wet pavement, 28mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0128v-b",
     "formato": "9:16",
-    "prompt": "The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A small corner shop window lit warm on a narrow cobbled street in the evening, a bicycle leaning nearby, light rain, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0128v-c",
@@ -5594,8 +5563,8 @@
    "umore": "caldo",
    "bpm": 80
   },
-  "didascalia": "Il 7 dicembre questa via era buia. Oggi c'è una vetrina accesa: Pane Quotidiano, la prima attività di Piacenza entrata su MyCity. Ogni vetrina accesa è un'attività che ci ha detto sì a comparire.\n\nLa prossima può essere la tua. Entrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity. La pagina e le consegne le facciamo noi. I clienti restano tuoi.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
-  "testo_tiktok": "La via che abbiamo acceso insieme: il 7 dicembre era buia, oggi c'è una vetrina accesa. La prossima è la tua? Scrivi ENTRO. #piacenza #negozipiacenza",
+  "didascalia": "Nella via di MyCity la prima vetrina è accesa: Pane Quotidiano. La seconda può essere la tua.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity. La pagina e le consegne le facciamo noi. I clienti restano tuoi.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "testo_tiktok": "Nella via di MyCity la prima vetrina è accesa. La seconda può essere la tua: entrare non costa niente. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -5608,26 +5577,27 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "la scena 2 dice «una vetrina accesa»: se alla data le vetrine sono di più, rifare voce e testo con il numero vero; se nessuna, usare «oggi la via è ancora buia: la prima vetrina può essere la tua»"
+   "il finale cambia con le vetrine accese alla data: 0 «La via aspetta la prima vetrina», 1 «La prima vetrina è accesa», più di una «La via che abbiamo acceso insieme». Si rigenera con N vero e si rifà la voce",
+   "pubblicità: si sponsorizza (4 €) solo se le vetrine accese sono più di una; con una sola o nessuna i 4 € tornano nella riserva",
+   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
   ],
   "stato": "da_approvare",
-  "formato_virale": "La via che abbiamo acceso insieme",
-  "perche_virale": "Chiude il mese mostrando che la via si è accesa davvero, con un fatto che il titolare può controllare. Apre con la via buia del 7 dicembre: la differenza si vede.",
+  "formato_virale": "La prima vetrina è accesa: la seconda può essere la tua",
+  "perche_virale": "Dice la verità sulla via, una vetrina sola, e la trasforma in un invito: la seconda vetrina è un posto libero, e il titolare può prenderlo prima del collega.",
   "loop": "Finisce sull'invito e ricomincia dalla prima scena.",
   "commento": "Hai un negozio a Piacenza? Scrivici ENTRO in privato.",
   "video_ai": [
    {
     "id": "mc0128v-a",
-    "prompt": "Slow cinematic camera move, subtle motion, A single small shop window glowing warm at the end of a foggy brick arcade in the evening, the rest of the street dark, blue hour, 35mm, no people, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Slow cinematic camera move, subtle motion, A shop doorway under a brick arcade at dusk with the door ajar and warm light falling on the wet pavement, 28mm, no people, 5 seconds, photorealistic, no text, no faces"
    },
    {
     "id": "mc0128v-b",
-    "prompt": "Slow cinematic camera move, subtle motion, The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Slow cinematic camera move, subtle motion, A small corner shop window lit warm on a narrow cobbled street in the evening, a bicycle leaning nearby, light rain, 35mm, no people, 5 seconds, photorealistic, no text, no faces"
    },
    {
     "id": "mc0128v-c",
@@ -5652,10 +5622,10 @@
   "campagna": "piacenza-resta-accesa",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 20:30 (dopo la chiusura): La via che abbiamo acceso insieme. La prossima vetrina può essere la tua.",
-  "gancio": "La via che abbiamo acceso insieme. La prossima vetrina può essere la tua.",
+  "titolo": "Storia 20:30 (dopo la chiusura): La prossima vetrina accesa può essere la tua. Scrivi ENTRO.",
+  "gancio": "La prossima vetrina accesa può essere la tua. Scrivi ENTRO.",
   "storia": {
-   "testo": "La via che abbiamo acceso insieme. La prossima vetrina può essere la tua.",
+   "testo": "La prossima vetrina accesa può essere la tua. Scrivi ENTRO.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -5760,8 +5730,8 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)"
   ],
   "stato": "da_approvare"
  },
@@ -6084,7 +6054,7 @@
   "gancio": "Gennaio finisce.",
   "scene": [
    {
-    "durata": 2.5,
+    "durata": 3.0,
     "testo": "Gennaio finisce.",
     "sotto": null,
     "foto": "mc0131v-a",
@@ -6092,7 +6062,7 @@
     "voce": "Gennaio finisce. Com'è andato il tuo?"
    },
    {
-    "durata": 3.5,
+    "durata": 4.0,
     "testo": "Più calmo, forse.",
     "sotto": null,
     "foto": "mc0131v-b",
@@ -6108,7 +6078,7 @@
     "voce": "Se non hai ancora scritto, sei in tempo: febbraio comincia domani."
    },
    {
-    "durata": 5.5,
+    "durata": 6.0,
     "testo": "Entrare non costa niente.",
     "sotto": "Paghi il 10% solo su quello che vendi con MyCity.",
     "foto": "mc0131v-d",
@@ -6151,17 +6121,17 @@
    {
     "id": "mc0131v-d",
     "formato": "9:16",
-    "prompt": "A single small shop window glowing warm at the end of a foggy brick arcade in the evening, the rest of the street dark, blue hour, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A small corner shop window lit warm on a narrow cobbled street in the evening, a bicycle leaning nearby, light rain, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0131v-e",
     "formato": "9:16",
-    "prompt": "Warm loaves of bread and a small notebook on a worn wooden shop counter, soft morning window light, 50mm f/1.8, only hands in frame, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A wooden shop counter with a paper notebook, a pencil and a small brass bell, morning light from a side window, 50mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    },
    {
     "id": "mc0131v-f",
     "formato": "9:16",
-    "prompt": "The glass door of a small shop at night with warm light inside under a brick arcade, fog outside, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+    "prompt": "A shop doorway under a brick arcade at dusk with the door ajar and warm light falling on the wet pavement, 28mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
    }
   ],
   "musica": {
@@ -6182,9 +6152,9 @@
   "etichetta_ai": true,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono"
   ],
   "stato": "da_approvare",
   "formato_virale": "Gennaio finisce: la tua vetrina?",
@@ -6206,7 +6176,7 @@
    },
    {
     "id": "mc0131v-d",
-    "prompt": "Slow cinematic camera move, subtle motion, A single small shop window glowing warm at the end of a foggy brick arcade in the evening, the rest of the street dark, blue hour, 35mm, no people, 5 seconds, photorealistic, no text, no faces"
+    "prompt": "Slow cinematic camera move, subtle motion, A small corner shop window lit warm on a narrow cobbled street in the evening, a bicycle leaning nearby, light rain, 35mm, no people, 5 seconds, photorealistic, no text, no faces"
    }
   ]
  },

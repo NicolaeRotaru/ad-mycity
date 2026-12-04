@@ -2357,3 +2357,14 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Da verificare prima del 7/12:** che il sito permetta davvero lo scarico dei contatti e che l'app degli ordini sia pronta: i pezzi lo dicono (note `F_CLIENTI`, `F_APP`).
 - **Colore:** 🟡 file e generatori su un ramo con la PR; 🔴 l'uscita, la pubblicità, la spesa su vast.ai e i messaggi a Pane Quotidiano.
 
+
+## 2026-12-04 01:00 — Campagna per i negozianti: corretti i 7 errori gravi del collaudo indipendente 🟡
+- **Cosa:** il collaudo indipendente della campagna «Piacenza resta accesa» (consegne/social/collaudo-campagna-titolari.md, 2026-12-04 00:37) ha trovato 7 gravi e 18 minori. Corretti tutti nei due generatori, con le voci rifatte.
+- **Le scelte che ho preso io, tutte reversibili:**
+  - Tolte dai pezzi l'app che «suona» e lo scarico dei contatti. Sul codice del sito al 3/12 22:22 l'app installabile è spenta (APP_INSTALLABILE_ACCESA = false), e la pagina clienti non ha email, telefono né scarico. Ora i pezzi dicono che l'ordine arriva per email, con un avviso sul telefono per chi lo attiva. Se Nicola li fa costruire, si rimettono.
+  - Il paragone col 15-30% delle piattaforme di consegna è pubblicità comparativa: tolto con l'interruttore CONFRONTO = False. Torna con l'ok di Nicola (card #292).
+  - La via di MyCity del mercoledì esce solo se le vetrine sono cresciute: la stessa vetrina per sei settimane dice «non entra nessuno». Il finale del 28/1 cambia col numero vero, e si sponsorizza solo con più di una vetrina.
+  - Le 26 storie di dicembre prendono il posto della terza storia del calendario base, invece di aggiungersi: il ritmo resta quello deciso (social.ritmo).
+  - Tutti i testi dicono cosa il cliente «può» fare, perché gli ordini consegnati sono 0.
+- **Perché:** una campagna che promette al titolare una cosa che il sito non fa rompe la fiducia al primo ordine, e la fiducia è l'unica cosa che il titolare compra.
+- **Colore:** 🟡 file su un ramo con la PR; 🔴 restano l'uscita, la pubblicità, la spesa su vast.ai e i messaggi a Pane Quotidiano.

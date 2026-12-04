@@ -31,7 +31,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #296 — Approva i 100 € di pubblicità per i negozianti · ⏳ accodata 2026-12-04 00:10, riscritta 2026-12-04 00:24 · @ads-performance
+### 🔴 #296 — Approva i 100 € di pubblicità per i negozianti · ⏳ accodata 2026-12-04 00:10, riscritta 2026-12-04 01:02 · @ads-performance
 
 **In parole semplici.** Hai deciso 100 € di pubblicità per «Piacenza resta accesa», tutti in sponsorizzazioni. La campagna parla solo ai titolari, quindi la pubblicità va solo a chi ha un'attività a Piacenza o entro 10 km.
 Esempio: il reel del lancio, lunedì 7 dicembre, va in pubblicità per sette giorni a 3 € al giorno, cioè 21 €. Chi lo guarda trova un pulsante per scriverci ENTRO in privato.
@@ -42,37 +42,39 @@ Esempio: il reel del lancio, lunedì 7 dicembre, va in pubblicità per sette gio
 
 **Cosa non ho verificato.** Quanti titolari si raggiungono e quanto costa un messaggio: Meta lo dice solo con l'inserzione pronta. E i nomi dei gruppi di titolari su Meta, che cambiano spesso.
 
-Cosa cambia: 100 € in tutto, al massimo 3 € al giorno, solo ai titolari di Piacenza. Una sponsorizzazione si ferma se un messaggio costa più del doppio che nel lancio.
+Cosa cambia: 100 € in tutto, al massimo 3 € al giorno, solo ai titolari di Piacenza. Una sponsorizzazione si ferma se un messaggio costa più del doppio che nel lancio. Il finale del 28 gennaio si sponsorizza solo se le vetrine accese sono più di una: se no, i suoi 4 € tornano nella riserva.
 Se va bene: lunedì 7 dicembre alle 20:30, appena esce il lancio, ti mando le impostazioni della prima sponsorizzazione.
 
 Dettagli: il piano è `consegne/social/campagne/2027-01-piacenza-accesa/PIANO-PUBBLICITA.md`. Il budget è nel registro dei fatti, `social.ritmo`.
 
 ---
 
-### 🔴 #292 — Dimmi se la campagna per i negozianti parte il 7 dicembre · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 00:24 · @ad
+### 🔴 #292 — Dimmi se la campagna per i negozianti parte il 7 dicembre · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:02 · @ad
 
 **In parole semplici.** «Piacenza resta accesa» ora parla solo ai titolari, come hai deciso alle 00:10: deve convincere i negozi a entrare su MyCity. Parte lunedì 7 dicembre e va fino al 31 gennaio.
 La frase è: le luci di Natale si spengono il 6 gennaio, la tua vetrina può restare accesa. Ogni pezzo risponde a una paura del negoziante con un fatto: quanto costa, chi fa il lavoro, chi consegna, di chi sono i clienti. L'invito è sempre lo stesso: scrivere ENTRO in privato.
-Esempio: lunedì 7 dicembre alle 20:30, a negozio chiuso, esce il reel del lancio. Dice che entrare non costa niente, che si paga il 10% solo su quello che si vende tramite MyCity, e che pagina e consegne le facciamo noi.
+Esempio: lunedì 7 dicembre alle 20:30, a negozio chiuso, esce il reel del lancio. Si apre con «Il 6 gennaio queste luci si spengono», per chi ha un negozio a Piacenza. Dice che i clienti possono ordinare anche a negozio chiuso, che entrare non costa niente e che pagina e consegne le facciamo noi.
 La versione per i cittadini è archiviata. SDG resta com'è: lo rifai tu in una sessione nuova.
 
 **Cosa cambia per te.** Ogni messaggio ENTRO è un titolare che vuole sapere di più. Il tuo lavoro è rispondere coi messaggi pronti e passare in negozio da chi dice sì. A dicembre molti diranno «a gennaio»: la campagna lo prevede.
-Il calendario di dicembre resta com'è. La campagna prende solo il posto dei pezzi del 7 e dell'8 dicembre, e aggiunge tre post del mercoledì e una storia ogni sera.
+Il ritmo resta quello che hai deciso. La campagna prende il posto dei pezzi del 7 e dell'8 dicembre, e di una delle tre storie di ogni sera. La via di MyCity esce solo quando si accende una vetrina nuova.
 
-**Cosa devi fare tu.** Leggere il documento della campagna e scrivere «ok 292» entro domenica 6 dicembre, oppure dirmi cosa cambiare. Prima del 7 controlla due cose sul sito: che il negozio possa scaricare i contatti dei clienti, e che abbia un'app sola per gli ordini. I pezzi lo dicono.
+**Cosa devi fare tu.** Leggere il documento della campagna e scrivere «ok 292» entro domenica 6 dicembre, oppure dirmi cosa cambiare. Poi, quando vuoi, due decisioni.
+- L'app da installare e lo scarico dei contatti dei clienti: oggi sul sito non ci sono, e i pezzi non li dicono più. Se li fai costruire, li rimetto.
+- Il paragone con le piattaforme di consegna, che chiedono dal 15 al 30%: è pubblicità che confronta, e l'ho tolto. Con il tuo ok lo rimetto in cinque pezzi.
 
-**Cosa non ho verificato.** Gennaio è scritto, 120 pezzi con 9 reel con voce, e il controllo lo passa. Il collaudo indipendente di dicembre e gennaio è in corso. Le foto e i video li rifà una sessione nuova. Il paragone col 15-30% delle piattaforme di consegna viene dalla ricerca sui negozianti: dimmi se va bene dirlo.
+**Cosa non ho verificato.** Il collaudo indipendente ha trovato 7 errori gravi e 18 minori: sono corretti, e il ricontrollo è in corso. Il sito l'ho letto com'era il 3 dicembre alle 22:22. Le voci rifatte non le ho ascoltate. Le foto e i video li rifà una sessione nuova.
 
 Cosa cambia: dal 7 dicembre MyCity ha una campagna di otto settimane che chiede ai negozi di Piacenza di entrare, e ti porta i messaggi di chi è interessato.
-Se va bene: faccio collaudare dicembre e gennaio, e la sessione nuova monta i video col metodo nuovo prima del 7.
+Se va bene: la sessione nuova monta i video col metodo nuovo prima del 7.
 
-Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMPAGNA.md`. Dicembre: `consegne/social/mycity/calendario-campagna-dicembre-2026.json` (31 pezzi, sostituisce `mc-2026-12-07-feed` e `mc-2026-12-08-feed`). Gennaio: `consegne/social/mycity/calendario-gennaio-2027.json`. L'archivio dei cittadini: `campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/`.
+Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMPAGNA.md`. Dicembre: `consegne/social/mycity/calendario-campagna-dicembre-2026.json`, 28 pezzi tutti con `sostituisce`. I 3 post della via: `dicembre-via-se-cresce.json`. Collaudo: `consegne/social/collaudo-campagna-titolari.md`. Interruttore del paragone: `CONFRONTO` nei due generatori. Gennaio: `consegne/social/mycity/calendario-gennaio-2027.json`. L'archivio dei cittadini: `campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/`.
 
 ---
 
-### 🔴 #293 — Ricarica vast.ai di 10 $ per le foto e le clip della campagna · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 00:24 · @ad
+### 🔴 #293 — Ricarica vast.ai di 10 $ per le foto e le clip della campagna · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:02 · @ad
 
-**In parole semplici.** Per la campagna servono foto realistiche e clip video da 5 secondi. Solo dicembre ne chiede 9 di foto e 5 di clip. Gennaio si sta riscrivendo, e il numero preciso arriva col suo calendario. Si fanno su vast.ai, come le settimane 3 e 4 di dicembre.
+**In parole semplici.** Per la campagna servono foto realistiche e clip video da 5 secondi: 102 foto e 41 clip in tutto. Dicembre ne chiede 9 di foto e 5 di clip, gennaio 93 di foto e 36 di clip. Si fanno su vast.ai, come le settimane 3 e 4 di dicembre.
 La stima resta al massimo 10 $: le settimane 3 e 4 sono costate circa 4,69 $ per 112 pezzi. Il credito su vast.ai era 5,18 $ il 3 dicembre alle 23:20.
 Questa spesa è a parte dai 100 € di pubblicità, che hai detto sono solo per le sponsorizzazioni.
 
@@ -89,7 +91,7 @@ Dettagli: le foto sono nei campi `foto_ai` dei calendari, le clip in `video_ai`.
 
 ---
 
-### 🔴 #294 — Chiedi a Pane Quotidiano il sì per la prima vetrina accesa · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 00:24 · @content-social
+### 🔴 #294 — Chiedi a Pane Quotidiano il sì per la prima vetrina accesa · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:02 · @content-social
 
 **In parole semplici.** Nella campagna c'è una via disegnata: ogni vetrina accesa è un negozio entrato su MyCity. Giovedì 10 dicembre esce il benvenuto a Pane Quotidiano (card #287). La stessa sera la sua vetrina può diventare la prima accesa, col nome sulla tenda. Serve il suo sì, e conviene chiederlo nello stesso messaggio della #287.
 
@@ -100,9 +102,9 @@ Dettagli: le foto sono nei campi `foto_ai` dei calendari, le clip in `video_ai`.
 **Cosa non ho verificato.** Che Pane Quotidiano voglia anche ripubblicare la storia: il messaggio glielo chiede, ma è facoltativo.
 
 Cosa cambia: la prima vetrina accesa nella via di MyCity è un negozio vero, già dal 10 dicembre.
-Se va bene: segno il sì con data e ora. Se dice no, la via resta buia e i testi lo dicono, finché un altro negozio non entra. In quel caso rifaccio anche i reel del 7 e del 28 gennaio.
+Se va bene: segno il sì con data e ora. Se dice no, cambio un numero nel programma e i testi della via cambiano da soli: la via resta buia e lo dice, finché un altro negozio non entra. Rifaccio solo le voci dei reel del 7 e del 28 gennaio.
 
-Dettagli: la storia è `mc-2026-12-10-storia-4` in `consegne/social/mycity/calendario-campagna-dicembre-2026.json`; i post della via sono `mc-2026-12-16-campagna`, `-23-` e `-30-`.
+Dettagli: con `N = 0` nei generatori cambiano `mc-2026-12-10-storia-4`, `mc-2027-01-06-feed` (scena 3), `mc-2027-01-07-feed` (voce della scena 3), `mc-2027-01-28-feed` e `mc-2027-01-28-storia-2`; i post della via (`dicembre-via-se-cresce.json`, `gennaio-riserve.json`) non escono.
 
 ---
 

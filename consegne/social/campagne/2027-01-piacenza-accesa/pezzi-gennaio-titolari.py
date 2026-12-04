@@ -7,8 +7,9 @@ Scrive consegne/social/mycity/calendario-gennaio-2027.json (120 voci dal 2 al 31
 Sostituisce la versione per i cittadini, che resta archiviata in archivio-versione-cittadini/ (non si cancella).
 
 Il filo: 2-6 gennaio il conto alla rovescia verso «mercoledì 6 gennaio, luci spente»; giovedì 7 il rilancio con la voce;
-12-27 le paure del titolare, una per pezzo, ognuna con un fatto del registro; il mercoledì (13, 20, 27) la via di MyCity;
-28 il finale con la voce, 31 la chiusura. Un invito solo, sempre: «Scrivi ENTRO in privato». Passiamo noi in negozio.
+12-27 le paure del titolare, una per pezzo, ognuna con un fatto del registro; 28 il finale con la voce, 31 la chiusura.
+La via di MyCity del mercoledì (13, 20, 27) sta in gennaio-riserve.json ed esce SOLO se dal mercoledì prima si è accesa una
+vetrina nuova (collaudo del 4/12, G5): al suo posto, di base, tre pezzi nuovi (ritiro in negozio, come si comincia, i prezzi). Un invito solo, sempre: «Scrivi ENTRO in privato». Passiamo noi in negozio.
 Chi legge ha 52-62 anni, sta 10-12 ore al banco, compra una cosa sola: più incassi con meno fatica.
 """
 import json
@@ -20,6 +21,10 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 CART = os.path.join(QUI, '..', '..', 'mycity')
 OUT = os.path.join(CART, 'calendario-gennaio-2027.json')
 OUT_RISERVE = os.path.join(CART, 'gennaio-riserve.json')
+VOCI = os.path.normpath(os.path.join(QUI, '..', '..', '..', '..', 'creativi', 'studio-social', 'voci'))
+# Il paragone col 15-30% delle piattaforme di consegna è pubblicità comparativa: esce solo con l'ok di Nicola (card #292).
+# Finché è False i testi non lo dicono. Con l'ok: True, si rigenera, e si rifà la voce del reel del 12 (scena 5).
+CONFRONTO = False
 CODA = (', 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, '
         'no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces.')
 CODA45 = CODA.replace('9:16 vertical', '4:5 portrait')
@@ -29,7 +34,8 @@ PILASTRO = 'Per chi ha un negozio'
 OBIETTIVO = 'messaggi ENTRO'
 LUCI = 'luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune'
 # La via disegnata è la via di MyCity: ogni vetrina accesa è un'attività di Piacenza ENTRATA su MyCity che ha detto sì a comparire.
-# N è la prova: Pane Quotidiano accesa dal 10/12 (il giorno del suo benvenuto su MyCity), nessun'altra ancora.
+# N è la prova: Pane Quotidiano accesa dal 10/12, se dice sì (è su MyCity da agosto), nessun'altra ancora. Con N = 0 (Pane
+# Quotidiano dice no) il generatore cambia da solo i testi della via: 6/1, 7/1, 28/1 e le loro storie (collaudo del 4/12, G6).
 N = 1
 NOMI = ['Pane Quotidiano']
 CONTA = ('via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di '
@@ -41,15 +47,27 @@ RISERVA = 'sostituisce {id} («{titolo}»), che resta archiviato: non si cancell
 # I fatti che i pezzi dicono al titolare, con la loro casa nel registro dei fatti (regola AR-102).
 F_GRATIS = 'entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita'
 F_DIECI = ('il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in '
-           'negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo')
+           'negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero '
+           'commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)')
 F_CONSEGNA = 'consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna'
-F_CLIENTI = 'i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero'
-F_APP = 'il negozio ha un\'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l\'app sia quella pronta prima di dirlo'
-F_PAGINA = 'la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)'
-F_PIATTAFORME = 'le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1): nessun marchio nominato'
+F_CLIENTI = ('i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, '
+             'numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, '
+             'app/seller/customers/clienti.ts): non dirli finché non esistono')
+F_AVVISO = ('niente app da installare: l\'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, '
+            'APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche '
+            'del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l\'app suona»')
+F_POSSONO = 'ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa'
+F_PAGINA = 'la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)'
+F_PIATTAFORME = ('le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1), '
+                 'nessun marchio nominato. È pubblicità comparativa: esce solo con l\'ok di Nicola e una fonte pubblica citabile (card #292)')
+F_RITIRO = 'ritiro in negozio acceso dal lancio, gratis per il cliente; il 10% vale anche sul ritiro: registro, ritiro.in-negozio e pricing.commissione'
+F_PREZZI = 'i prezzi li mette il negozio dalla sua pagina prodotti (codice del sito, app/seller/products/page.tsx, campo Prezzo); il 10% si paga solo sul venduto: registro, pricing.commissione'
+F_INIZIO = ('il percorso: il venditore segna «Sì, su MyCity», il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e '
+            'da lì si vede sul marketplace e vende col 10%: registro, pricing.mycity_gratuita')
 F_CHI = 'entrano tutte le attività che vendono qualcosa, ristoranti compresi; catene e franchising esclusi: registro, strategia.cliente-core, strategia.segmenti-onboarding'
 F_BONIFICO = ('ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e '
-              'pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette')
+              'pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette. «Nient\'altro» '
+              'non si scrive: la formula sull\'IVA è sospesa finché non risponde il commercialista (collaudo del 4/12, M5)')
 F_ABBONAMENTI = ('abbonamenti ai servizi Base 100 €, Business 200 €, Premium 300 € al mese; primo mese a metà prezzo (50, 100, 150 €); '
                  'nessun vincolo, disdetta con 30 giorni; stare su MyCity e abbonarsi sono due scelte separate: registro, pricing.abbonamento, sdg.abbonamenti')
 F_RISULTATO = 'il primo risultato in 2-4 settimane è un obiettivo, non una promessa: CONTESTO_BUSINESS.md, paletto 4'
@@ -73,7 +91,14 @@ POOL = {
     'sera': 'Person seen from behind sitting on a stool in a closed shop in the evening looking at a smartphone, warm lamp light, 35mm',
     'colleghi': 'Two shopkeepers seen from behind talking in the doorway of two neighbouring small shops under a brick arcade on a misty morning, 35mm',
     'scaffale': 'Wooden shelves with jars of honey and jam in a small Italian grocery, warm light, shallow depth of field, 50mm, no people',
+    'porta-2': 'A shop doorway under a brick arcade at dusk with the door ajar and warm light falling on the wet pavement, 28mm, no people',
+    'porta-3': 'Close-up of an old brass door handle on a wooden shop door, warm light behind frosted glass, winter evening, 50mm, no people',
+    'vetrina-2': 'A small corner shop window lit warm on a narrow cobbled street in the evening, a bicycle leaning nearby, light rain, 35mm, no people',
+    'vetrina-3': 'A shop window seen from across a dark square at night, warm glow reflected on wet stones, distant, 50mm, no people',
+    'banco-2': 'A wooden shop counter with a paper notebook, a pencil and a small brass bell, morning light from a side window, 50mm, no people',
+    'banco-3': 'Hands wrapping a small parcel in brown paper on a shop counter, string and scissors nearby, warm light, 50mm, hands only',
 }
+VARIANTI = {'porta': ['porta', 'porta-2', 'porta-3'], 'vetrina': ['vetrina', 'vetrina-2', 'vetrina-3'], 'banco': ['banco', 'banco-2', 'banco-3']}
 
 
 def foto(id_, chiave, formato='9:16'):
@@ -86,6 +111,8 @@ class Foto:
         self.pref, self.formato, self.lista, self.mappa = pref, formato, [], {}
 
     def __call__(self, chiave):
+        if chiave in VARIANTI:  # la stessa idea, tre inquadrature diverse: si sceglie dal giorno del pezzo
+            chiave = VARIANTI[chiave][int(re.sub(r'\D', '', self.pref)[-2:] or 0) % 3]
         if chiave not in self.mappa:
             id_ = f'{self.pref}-{"abcdefgh"[len(self.lista)]}'
             self.mappa[chiave] = id_
@@ -171,45 +198,45 @@ def sl(titolo, testo, foto=None):
 
 # ── sab 2: gennaio arriva (reel con voce) ──
 f = Foto('mc0102v')
-reel('02', '20:30', 'Gennaio arriva: il momento di entrare', 'Gennaio arriva.', [
-    sc('Gennaio arriva.', 'Gennaio arriva. Mercoledì si spengono le luci di Natale.', 3, f('luci'), 'gancio', sotto='mercoledì 6 gennaio'),
+reel('02', '20:30', 'Gennaio è cominciato: il momento di entrare', 'Gennaio è cominciato.', [
+    sc('Gennaio è cominciato.', 'Gennaio è cominciato. Mercoledì si spengono le luci di Natale.', 3, f('luci'), 'gancio', sotto='mercoledì 6 gennaio'),
     sc('La gente esce meno.', 'La gente esce meno. Il banco, però, lo apri lo stesso.', 3, f('serranda')),
-    sc('Ma hai più tempo.', 'Ma a gennaio hai anche più tempo. È il momento giusto per entrare.', 3.5, f('banco')),
+    sc('Ma può ordinare.', 'Ma chi non passa può ordinare dal telefono, anche la sera.', 3.5, f('banco')),
     sc('Entrare non costa niente.', 'Entrare su MyCity non costa niente. La pagina la prepariamo noi.', 3.5, f('vetrina'), sotto='La pagina la prepariamo noi.'),
     sc('I clienti restano tuoi.', 'E i clienti restano tuoi.', 2.5, f('sacchetto')),
     sc('Accendi la tua vetrina.', 'Scrivi ENTRO in privato. Passiamo noi in negozio.', 3, f('porta'), 'cta', sotto='Scrivi ENTRO in privato.'),
 ], f,
-    'Gennaio arriva, e mercoledì 6 le luci di Natale si spengono: a Piacenza la gente esce meno. Ma in negozio si respira, e hai più tempo.\n\n'
+    'Gennaio è cominciato, e mercoledì 6 le luci di Natale si spengono: a Piacenza la gente esce meno. Ma chi non passa dal negozio può ordinare dal telefono, anche la sera.\n\n'
     f'{COSTI} La pagina la prepariamo noi. I clienti restano tuoi.\n\n{INVITO}',
     'Hai un negozio a Piacenza? Gennaio è il momento di entrare su MyCity: non costa niente, la pagina la prepariamo noi. Scrivi ENTRO. #piacenza #negozipiacenza',
-    [LUCI, F_GRATIS, F_DIECI, F_PAGINA, F_CLIENTI], 'caldo', 78, commento='Hai un negozio a Piacenza? Scrivici ENTRO in privato.')
+    [LUCI, F_GRATIS, F_DIECI, F_PAGINA, F_CLIENTI, F_POSSONO], 'caldo', 78, commento='Hai un negozio a Piacenza? Scrivici ENTRO in privato.')
 
 # ── dom 3: perché gennaio è il momento (carosello) ──
 f = Foto('mc0103', '4:5')
 carosello('03', '20:30', 'Perché gennaio è il momento di entrare', 'Gennaio è il momento di entrare.', [
-    sl('Gennaio è il momento.', 'Dopo le feste in negozio si respira. Hai più tempo per decidere, senza fretta.', f('luci-spente')),
-    sl('Il tempo c\'è.', 'La pagina la prepariamo noi: passiamo in negozio e tu guardi l\'anteprima.'),
+    sl('Gennaio è il momento.', 'Dopo le feste la gente esce meno. Chi non passa può ordinare dal telefono.', f('luci-spente')),
+    sl('Il lavoro lo facciamo noi.', 'La pagina la prepariamo noi: passiamo in negozio e tu guardi l\'anteprima.'),
     sl('Entrare non costa niente.', 'Paghi il 10% solo su quello che vendi tramite MyCity.'),
-    sl('Il cliente ordina anche la sera.', 'Ordina dal telefono, a qualunque ora. Consegniamo noi, fino a 5 km.'),
-    sl('I clienti restano tuoi.', 'Vedi chi ti compra, e i contatti sono tuoi.'),
+    sl('Il cliente può ordinare la sera.', 'Dal telefono, a qualunque ora. Consegniamo noi, fino a 5 km.'),
+    sl('I clienti restano tuoi.', 'Vedi chi ti compra, quanto spende e l\'ultimo ordine.'),
     sl('Scrivi ENTRO.', 'In privato. Passiamo noi in negozio, quando ti è comodo.', f('porta')),
 ], f,
-    f'Per chi ha un negozio a Piacenza, gennaio è il mese giusto per entrare su MyCity: dopo le feste hai più tempo, e la pagina la prepariamo noi.\n\n{COSTI} Consegniamo noi, fino a 5 km: la consegna la paga il cliente, da 3 €. I clienti restano tuoi.\n\n{INVITO}',
-    'Gennaio, più tempo in negozio: è il momento di entrare su MyCity. Non costa niente. Scrivi ENTRO. #piacenza #negozipiacenza',
-    [F_GRATIS, F_DIECI, F_PAGINA, F_CONSEGNA, F_CLIENTI])
+    f'Per chi ha un negozio a Piacenza, gennaio è il mese giusto per entrare su MyCity: dopo le feste la gente esce meno, chi non passa può ordinare dal telefono, e la pagina la prepariamo noi.\n\n{COSTI} Consegniamo noi, fino a 5 km: la consegna la paga il cliente, da 3 €. I clienti restano tuoi.\n\n{INVITO}',
+    'A gennaio la gente esce meno: è il momento di entrare su MyCity. Non costa niente. Scrivi ENTRO. #piacenza #negozipiacenza',
+    [F_GRATIS, F_DIECI, F_PAGINA, F_CONSEGNA, F_CLIENTI, F_POSSONO])
 
 # ── lun 4: mancano due giorni (reel con voce) ──
 f = Foto('mc0104v')
 reel('04', '20:30', 'Mancano due giorni: poi la via torna buia', 'Mancano due giorni.', [
     sc('Mancano due giorni.', 'Mancano due giorni al sei gennaio.', 2.5, f('luci'), 'gancio', sotto='mercoledì 6 gennaio, luci spente'),
     sc('Poi le luci si spengono.', 'Poi le luci di Natale si spengono, e la via torna più buia.', 3, f('luci-spente')),
-    sc('A gennaio hai più tempo.', 'A gennaio in negozio si respira. Hai più tempo.', 3, f('quaderno')),
+    sc('A gennaio si esce meno.', 'A gennaio la gente esce meno. Ma può ordinare dal telefono.', 3.5, f('quaderno')),
     sc('Il momento è questo.', 'Il momento di entrare su MyCity è questo.', 3, f('vetrina')),
     sc('Entrare non costa niente.', 'Entrare non costa niente. Paghi il dieci per cento solo su quello che vendi con MyCity.', 5, f('banco'), 'numero', sotto='Paghi il 10% solo su quello che vendi con MyCity.'),
     sc('Accendi la tua vetrina.', 'Scrivi ENTRO in privato.', 2.5, f('porta'), 'cta', sotto='Passiamo noi in negozio.'),
 ], f,
-    'Mancano due giorni a mercoledì 6 gennaio: le luci di Natale a Piacenza si spengono. A gennaio la gente esce meno, e in negozio hai più tempo.\n\n'
-    f'{COSTI} Dentro ci sono la pagina, la cassa, la consegna e i clienti nuovi.\n\n{INVITO}',
+    'Mancano due giorni a mercoledì 6 gennaio: le luci di Natale a Piacenza si spengono. A gennaio la gente esce meno, ma chi non passa può ordinare dal telefono.\n\n'
+    f'{COSTI} Dentro ci sono la tua pagina su MyCity, la cassa e la consegna.\n\n{INVITO}',
     'Mancano due giorni: il 6 gennaio le luci di Natale si spengono. La tua vetrina può restare accesa su MyCity. Scrivi ENTRO. #piacenza #negozipiacenza',
     [LUCI, F_GRATIS, F_DIECI], 'calmo', 80, perche='Il conto alla rovescia dà una scadenza a una decisione che il titolare rimanda: la vede, la sente vicina, e la manda a un collega di via.')
 
@@ -226,12 +253,16 @@ f = Foto('mc0106v')
 reel('06', '20:30', 'Stasera si spengono le luci di Natale', 'Stasera si spengono le luci.', [
     sc('Stasera si spengono le luci.', None, 3, f('luci'), 'gancio', sotto='6 gennaio'),
     sc('Poi la via torna buia.', None, 3, f('luci-spente')),
-    sc('Restano accese le vetrine di MyCity.', None, 4, None, 'frase', sotto='Ogni vetrina accesa è un\'attività entrata.', via=dict(VIA)),
+    sc(*({0: ('La via di MyCity aspetta la prima vetrina.', None, 4, None, 'frase', 'Ogni vetrina accesa sarà un\'attività entrata.'),
+          1: ('Resta accesa la prima vetrina di MyCity.', None, 4, None, 'frase', 'Ogni vetrina accesa è un\'attività entrata.')}
+         .get(N, ('Restano accese le vetrine di MyCity.', None, 4, None, 'frase', 'Ogni vetrina accesa è un\'attività entrata.'))), via=dict(VIA)),
     sc('E la tua?', None, 3, f('porta'), 'domanda'),
     sc('Entrare non costa niente.', None, 3.5, f('vetrina'), 'numero', sotto='Paghi il 10% solo su quello che vendi con MyCity.'),
     sc('Scrivi ENTRO in privato.', None, 3, f('serranda'), 'cta', sotto='Passiamo noi in negozio.'),
 ], f,
-    'Stasera, 6 gennaio, a Piacenza si spengono le luci di Natale. Restano accese le vetrine entrate su MyCity: ogni vetrina accesa è un\'attività che ci ha detto sì a comparire.\n\n'
+    {0: 'Stasera, 6 gennaio, a Piacenza si spengono le luci di Natale. La via di MyCity aspetta la prima vetrina: ogni vetrina accesa sarà un\'attività entrata.\n\n',
+     1: 'Stasera, 6 gennaio, a Piacenza si spengono le luci di Natale. Nella via di MyCity resta accesa la prima vetrina: ogni vetrina accesa è un\'attività che ci ha detto sì a comparire.\n\n'}
+    .get(N, 'Stasera, 6 gennaio, a Piacenza si spengono le luci di Natale. Restano accese le vetrine entrate su MyCity: ogni vetrina accesa è un\'attività che ci ha detto sì a comparire.\n\n') +
     f'{COSTI}\n\n{INVITO}',
     'Stasera si spengono le luci di Natale a Piacenza. La tua vetrina può restare accesa su MyCity. Scrivi ENTRO. #piacenza #negozipiacenza',
     [LUCI, F_GRATIS, F_DIECI, CONSENSO_PQ, CONTA], 'calmo', 80)
@@ -241,7 +272,7 @@ f = Foto('mc0107v')
 reel('07', '13:00', 'Stanotte hanno spento le luci di Natale: la tua vetrina può restare accesa', 'Stanotte hanno spento le luci.', [
     sc('Stanotte hanno spento le luci di Natale.', 'Stanotte hanno spento le luci di Natale.', 3, f('luci-spente'), 'gancio'),
     sc('La tua vetrina può restare accesa.', 'La tua vetrina può restare accesa.', 3, f('vetrina')),
-    sc('Questa è la via di MyCity.', 'Questa è la via di MyCity. Ogni vetrina accesa è un\'attività entrata.', 4, None, 'frase',
+    sc('Questa è la via di MyCity.', 'Questa è la via di MyCity. Ogni vetrina accesa ' + ('è' if N else 'sarà') + ' un\'attività entrata.', 4, None, 'frase',
        sotto='Ogni vetrina accesa è un\'attività di Piacenza.', via={**VIA, 'spegni': True}),
     sc('Entrare non costa niente.', 'Entrare non costa niente. Paghi il dieci per cento solo su quello che vendi con MyCity.', 5, f('banco'), 'numero', sotto='Paghi il 10% solo su quello che vendi con MyCity.'),
     sc('Pagina e consegne: noi.', 'La pagina e le consegne le facciamo noi. I clienti restano tuoi.', 4, f('bici'), sotto='I clienti restano tuoi.'),
@@ -252,7 +283,7 @@ reel('07', '13:00', 'Stanotte hanno spento le luci di Natale: la tua vetrina pu�
     f'{COSTI} La pagina e le consegne le facciamo noi, fino a 5 km: la consegna la paga il cliente, da 3 €. I clienti restano tuoi.\n\n{INVITO}',
     'Stanotte hanno spento le luci di Natale a Piacenza. La tua vetrina può restare accesa su MyCity. Entrare non costa niente. Scrivi ENTRO. #piacenza #negozipiacenza',
     [LUCI, F_GRATIS, F_DIECI, F_PAGINA, F_CONSEGNA, F_CLIENTI, CONSENSO_PQ, CONTA,
-     'se Pane Quotidiano non dice sì, la scena 3 mostra la via con 0 vetrine accese e la voce dice «Questa è la via di MyCity. Ogni vetrina sarà un\'attività entrata»: voce da rifare',
+     'se Pane Quotidiano non dice sì: N = 0 nel generatore, la scena 3 mostra la via con 0 vetrine accese e la voce dice «… Ogni vetrina accesa sarà un\'attività entrata»: si rifà la voce (genera-voce-kokoro.py la rifà da sola, perché il testo cambia)',
      'pubblicità: è il pezzo da sponsorizzare ai titolari di Piacenza (piano dei 100 €)'],
     'caldo', 78, perche='È il rilancio che il titolare aspettava dal 7 dicembre: le luci sono spente davvero, e in 26 secondi trova costo, lavoro e clienti. Lo manda al collega di via.',
     commento='Hai un negozio a Piacenza? Scrivici ENTRO in privato.',
@@ -268,11 +299,11 @@ post('08', '13:00', 'Tu stai al banco, la pagina la facciamo noi', 'Tu al banco,
 
 # ── sab 9: il banco è pieno, l'ordine arriva (post) ──
 f = Foto('mc0109', '4:5')
-post('09', '13:00', 'Il banco è pieno e l\'ordine arriva lo stesso', 'Il banco è pieno. L\'ordine arriva.',
-     'Mentre servi, un cliente ordina dal telefono. Tu lo vedi quando l\'app suona.', f('telefono'), f,
-     'Sabato, il banco è pieno. Intanto un cliente ordina dal telefono.\nSul tuo telefono suona l\'app, e vedi solo l\'ordine. Tu prepari, noi consegniamo nella fascia scelta dal cliente.\n\n' + COSTI + '\n\n' + INVITO,
-     'Il banco è pieno e un cliente ordina dal telefono: su MyCity l\'app suona, tu prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza',
-     [F_APP, F_CONSEGNA, F_GRATIS, F_DIECI], tit_slide='Il banco è pieno.')
+post('09', '13:00', 'Il banco è pieno e l\'ordine può arrivare lo stesso', 'Banco pieno? L\'ordine può arrivare lo stesso.',
+     'Mentre servi, un cliente può ordinare dal telefono. L\'avviso ti arriva per email.', f('telefono'), f,
+     'Sabato, il banco è pieno. Intanto un cliente può ordinare dal telefono.\nTi arriva una email, e un avviso sul telefono se lo attivi: niente app da installare. Tu prepari, noi consegniamo nella fascia scelta dal cliente.\n\n' + COSTI + '\n\n' + INVITO,
+     'Il banco è pieno e un cliente può ordinare dal telefono: su MyCity ti arriva l\'avviso, tu prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza',
+     [F_AVVISO, F_POSSONO, F_CONSEGNA, F_GRATIS, F_DIECI], tit_slide='Il banco è pieno.')
 
 # ── dom 10: le tre domande (reel senza voce) ──
 f = Foto('mc0110v')
@@ -302,74 +333,97 @@ reel('12', '20:30', 'Quanto costa entrare su MyCity', 'Quanto costa entrare?', [
     sc('Quanto costa entrare?', 'Quanto costa entrare su MyCity? Niente.', 3, f('quaderno'), 'gancio'),
     sc('10%', 'Paghi il dieci per cento, solo su quello che vendi tramite MyCity.', 4, f('banco'), 'numero', sotto='solo su quello che vendi'),
     sc('Anche sui clienti che avevi già.', 'Anche sugli ordini dei clienti che avevi già. Te lo diciamo chiaro.', 4, f('sacchetto'), sotto='Te lo diciamo chiaro.'),
-    sc('Dentro c\'è tutto.', 'Dentro ci sono la tua pagina, la cassa, la consegna e i clienti nuovi.', 4.5, f('bici'), 'lista'),
-    sc('Le piattaforme: 15-30%.', 'Le piattaforme di consegna chiedono spesso dal quindici al trenta per cento.', 4.5, f('telefono'), 'numero', sotto='Spesso, non sempre.'),
+    sc('Cosa c\'è dentro.', 'Dentro ci sono la tua pagina su MyCity, la cassa e la consegna.', 4, f('bici'), 'lista'),
+    (sc('Le piattaforme: 15-30%.', 'Le piattaforme di consegna chiedono spesso dal quindici al trenta per cento.', 4.5, f('telefono'), 'numero', sotto='Spesso, non sempre.')
+     if CONFRONTO else sc('Niente costi fissi.', 'Nessun canone per stare su MyCity: paghi solo quando vendi.', 4, f('telefono'), 'numero', sotto='Paghi solo quando vendi.')),
     sc('Scrivi ENTRO in privato.', 'Scrivi ENTRO in privato. Passiamo noi in negozio.', 3, f('porta'), 'cta'),
 ], f,
     'Quanto costa entrare su MyCity? Niente: entrare e stare su MyCity non costa niente.\n\n'
-    'Paghi il 10% solo su quello che vendi tramite MyCity, anche sugli ordini dei clienti che avevi già. Te lo diciamo chiaro. Dentro ci sono la tua pagina, la cassa, la consegna e i clienti nuovi. Le piattaforme di consegna chiedono spesso dal 15 al 30%.\n\n' + INVITO,
+    'Paghi il 10% solo su quello che vendi tramite MyCity, anche sugli ordini dei clienti che avevi già. Te lo diciamo chiaro. Dentro ci sono la tua pagina su MyCity, la cassa e la consegna. '
+    + ('Le piattaforme di consegna chiedono spesso dal 15 al 30%.' if CONFRONTO else 'Nessun canone: se non vendi niente, non paghi niente.') + '\n\n' + INVITO,
     'Quanto costa entrare su MyCity? Niente. Paghi il 10% solo su quello che vendi tramite MyCity. Scrivi ENTRO. #piacenza #negozipiacenza',
-    [F_GRATIS, F_DIECI, F_PIATTAFORME, F_PAGINA, F_CONSEGNA], 'calmo', 82,
+    [F_GRATIS, F_DIECI, F_PAGINA, F_CONSEGNA] + ([F_PIATTAFORME] if CONFRONTO else []), 'calmo', 82,
     perche='Risponde in 26 secondi alla prima paura del titolare, il costo, e lo fa dicendo anche la parte scomoda: il 10% vale su tutto. La fiducia nasce da lì.')
 
-# ── mer 13, 20, 27: la via di MyCity (post) ──
-def viapost(giorno, titolo, apertura, buia=False):
-    dd = giorno[-2:]
-    testo = 'La via di MyCity è ancora buia. La prima vetrina può essere la tua.' if buia else (UNA if N == 1 else PIU)
-    corpo = ('Per ora la via è buia: la prima vetrina può essere la tua.' if buia else
-             ('Per ora la vetrina accesa è una: Pane Quotidiano, il primo negozio entrato.' if N == 1 else
-              'Ogni vetrina accesa è un\'attività di Piacenza entrata su MyCity, che ci ha detto sì a comparire qui. I nomi sono sulle tende.'))
-    via = {'accese': 0} if buia else {'accese': N, 'nomi': NOMI[:N]}
-    v = base(giorno, '13:00', 'post', titolo, titolo, slide=[{'titolo': titolo, 'testo': testo, 'foto': None, 'via': via}],
-             foto_ai=[], musica={'umore': 'calmo', 'bpm': 84},
-             didascalia=(f'{apertura}\n{corpo}\n\n'
-                         'Hai un negozio, un bar o una bottega a Piacenza? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity.\n'
-                         'Scrivi ENTRO in privato: la tua vetrina si accende quando entri.'),
-             testo_tiktok=f'{titolo}: i negozi di Piacenza entrati finora. Il prossimo sei tu? Scrivi ENTRO. #piacenza #negozipiacenza',
-             hashtag=HASH, cta='Scrivi ENTRO in privato', link=None, primo_commento=None, etichetta_ai=False,
-             da_confermare=([F_GRATIS, F_DIECI] if buia else
-                            ['testo della slide se le vetrine accese sono più di una: «' + PIU + '»; con una sola: «' + UNA + '»',
-                             'se nessuna attività ha detto sì a comparire, il post esce nella versione di riserva «via ancora buia» (gennaio-riserve.json)',
-                             CONTA, CONSENSO_PQ, F_GRATIS, F_DIECI]),
-             stato='da_approvare')
-    return v
+# ── mer 13, 20, 27: la via di MyCity (post), SOLO se dal mercoledì prima si è accesa una vetrina nuova → gennaio-riserve.json ──
+def viapost(giorno, titolo, apertura):
+    testo = UNA if N == 1 else PIU
+    corpo = ('Per ora la vetrina accesa è una: Pane Quotidiano.' if N == 1 else
+             'Ogni vetrina accesa è un\'attività di Piacenza entrata su MyCity, che ci ha detto sì a comparire qui. I nomi sono sulle tende.')
+    return base(giorno, '13:00', 'post', titolo, titolo, slide=[{'titolo': titolo, 'testo': testo, 'foto': None, 'via': dict(VIA)}],
+                foto_ai=[], musica={'umore': 'calmo', 'bpm': 84},
+                didascalia=(f'{apertura}\n{corpo}\n\n'
+                            'Hai un negozio, un bar o una bottega a Piacenza? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity.\n'
+                            'Scrivi ENTRO in privato: la tua vetrina si accende quando entri.'),
+                testo_tiktok=(f'{titolo}: la prima vetrina è accesa. La prossima può essere la tua. Scrivi ENTRO. #piacenza #negozipiacenza' if N == 1 else
+                              f'{titolo}: le attività di Piacenza entrate su MyCity. La prossima può essere la tua. Scrivi ENTRO. #piacenza #negozipiacenza'),
+                hashtag=HASH, cta='Scrivi ENTRO in privato', link=None, primo_commento=None, etichetta_ai=False,
+                da_confermare=['testo della slide se le vetrine accese sono più di una: «' + PIU + '»; con una sola: «' + UNA + '»',
+                               CONTA, CONSENSO_PQ, F_GRATIS, F_DIECI],
+                stato='da_approvare')
 
 
-for g, t, a in [('2027-01-13', 'La via di MyCity: 13 gennaio', 'La via di MyCity, al 13 gennaio.'),
-                ('2027-01-20', 'La via di MyCity: 20 gennaio', 'La via di MyCity, al 20 gennaio.'),
-                ('2027-01-27', 'La via di MyCity: 27 gennaio', 'La via di MyCity, a quattro giorni dalla fine di gennaio.')]:
-    V.append(viapost(g, t, a))
+# mer 13: il ritiro in negozio
+f = Foto('mc0113', '4:5')
+post('13', '13:00', 'Il cliente ordina dal telefono e passa a ritirare', 'Ordina dal telefono, ritira in negozio.',
+     'Il cliente può ordinare dal telefono e passare a ritirare. Per lui la consegna non si paga.', f('sacchetto'), f,
+     'Non tutti vogliono la consegna. Su MyCity il cliente può ordinare dal telefono e passare a ritirare in negozio: per lui è gratis, e trova tutto già pronto.\n\n'
+     'Il 10% vale anche sul ritiro in negozio: te lo diciamo chiaro. Entrare e stare su MyCity non costa niente.\n\n' + INVITO,
+     'Su MyCity il cliente può ordinare dal telefono e ritirare in negozio, gratis. Per le attività di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza',
+     [F_RITIRO, F_POSSONO, F_GRATIS, F_DIECI], tit_slide='Ordina e passa a ritirare.')
+
+# mer 20: come si comincia
+f = Foto('mc0120', '4:5')
+post('20', '13:00', 'Come si comincia su MyCity', 'Come si comincia su MyCity?',
+     'Scrivi ENTRO. Passiamo in negozio e prepariamo la pagina. Tu dici sì, e sei su MyCity.', f('scaffale'), f,
+     'Come si comincia su MyCity, per chi ha un negozio a Piacenza:\n'
+     '1. Scrivi ENTRO in privato.\n2. Passiamo in negozio quando ti è comodo e raccogliamo i tuoi prodotti.\n'
+     '3. Prepariamo la pagina: tu guardi l\'anteprima e dici sì.\n4. La approviamo, e da lì i clienti possono trovarti e ordinare.\n\n'
+     + COSTI + '\n\nIl primo passo è il numero 1: scrivi ENTRO.',
+     'Come si comincia su MyCity: scrivi ENTRO, passiamo in negozio, tu dici sì. Per le attività di Piacenza. #piacenza #negozipiacenza',
+     [F_INIZIO, F_PAGINA, F_POSSONO, F_GRATIS, F_DIECI], tit_slide='Come si comincia?')
+
+# mer 27: i prezzi li decidi tu
+f = Foto('mc0127', '4:5')
+post('27', '13:00', 'I prezzi li decidi tu', 'I prezzi li decidi tu.',
+     'Sulla tua pagina i prezzi li metti tu, e li cambi quando vuoi. Il 10% solo su quello che vendi.', f('banco'), f,
+     'Su MyCity i prezzi li decidi tu: li metti nella tua pagina e li cambi quando vuoi, come in negozio.\n\n'
+     'Paghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già: te lo diciamo chiaro. Entrare non costa niente.\n\n' + INVITO,
+     'Su MyCity i prezzi li decide il negozio. Entrare non costa niente. Per le attività di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza',
+     [F_PREZZI, F_GRATIS, F_DIECI], tit_slide='I prezzi li decidi tu.')
 
 # ── gio 14: cosa c'è nel 10% (carosello) ──
 f = Foto('mc0114', '4:5')
 carosello('14', '13:00', 'Cosa c\'è dentro il 10%', 'Cosa c\'è dentro il 10%?', [
     sl('Cosa c\'è dentro il 10%?', 'Non è solo la consegna. Ecco cosa paghi.', f('quaderno')),
-    sl('La tua pagina.', 'Il sito del negozio, preparato da noi coi tuoi prodotti.'),
+    sl('La tua pagina.', 'La pagina del negozio su MyCity, preparata da noi coi tuoi prodotti.'),
     sl('La cassa.', 'Gli ordini arrivano già con tutto: cosa, quando, dove.'),
     sl('La consegna.', 'In bici, fino a 5 km, in sette fasce. La consegna la paga il cliente, da 3 €.', f('bici')),
-    sl('I clienti nuovi.', 'Chi cerca a Piacenza un posto dove ordinare trova anche te.'),
-    sl('Gli altri chiedono di più.', 'Le piattaforme di consegna chiedono spesso dal 15 al 30%. MyCity il 10%.'),
+    sl('I clienti nuovi.', 'Chi cerca a Piacenza un posto dove ordinare può trovare anche te.'),
+    (sl('Gli altri chiedono di più.', 'Le piattaforme di consegna chiedono spesso dal 15 al 30%. MyCity il 10%.') if CONFRONTO else
+     sl('Paghi solo quando vendi.', 'Se non vendi niente, non paghi niente. Stare su MyCity non costa niente.')),
     sl('Scrivi ENTRO.', 'Paghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già. In privato.', f('porta')),
 ], f,
-    'Cosa c\'è dentro il 10%? Non è solo la consegna: sono la tua pagina, la cassa, la consegna in bici fino a 5 km e i clienti nuovi.\n\n'
-    'Le piattaforme di consegna chiedono spesso dal 15 al 30%. Su MyCity paghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già: te lo diciamo chiaro. Entrare non costa niente.\n\n' + INVITO,
-    'Cosa c\'è nel 10% di MyCity: pagina, cassa, consegna e clienti nuovi. Altrove spesso 15-30%. Scrivi ENTRO. #piacenza #negozipiacenza',
-    [F_DIECI, F_PIATTAFORME, F_PAGINA, F_CONSEGNA, F_GRATIS])
+    'Cosa c\'è dentro il 10%? Non è solo la consegna: sono la tua pagina su MyCity, la cassa, la consegna in bici fino a 5 km e i clienti nuovi.\n\n'
+    + ('Le piattaforme di consegna chiedono spesso dal 15 al 30%. ' if CONFRONTO else '') +
+    'Su MyCity paghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già: te lo diciamo chiaro. Se non vendi niente, non paghi niente.\n\n' + INVITO,
+    'Cosa c\'è nel 10% di MyCity: pagina, cassa, consegna e clienti nuovi. ' + ('Altrove spesso 15-30%. ' if CONFRONTO else 'Paghi solo quando vendi. ') + 'Scrivi ENTRO. #piacenza #negozipiacenza',
+    [F_DIECI, F_PAGINA, F_CONSEGNA, F_GRATIS] + ([F_PIATTAFORME] if CONFRONTO else []))
 
 # ── ven 15: un ordine passo per passo (reel con voce) ──
 f = Foto('mc0115v')
 reel('15', '20:30', 'Un ordine su MyCity, passo per passo', 'Un ordine, passo per passo.', [
     sc('Un ordine, passo per passo.', 'Un ordine su MyCity, passo per passo.', 2.5, f('banco'), 'gancio'),
     sc('1. Arriva l\'ordine.', 'Uno: il cliente ordina dal telefono, anche a negozio chiuso.', 3.5, f('telefono'), 'numero'),
-    sc('2. L\'app suona.', 'Due: sul tuo telefono suona l\'app. Vedi solo l\'ordine.', 3.5, f('sera'), 'numero'),
+    sc('2. Ti arriva l\'avviso.', 'Due: ti arriva una email, e un avviso sul telefono se lo attivi.', 4, f('sera'), 'numero'),
     sc('3. Prepari.', 'Tre: prepari, con calma, quello che ha chiesto.', 3, f('sacchetto'), 'numero'),
     sc('4. Consegniamo.', 'Quattro: consegniamo noi, nella fascia che il cliente ha scelto.', 4, f('bici'), 'numero', sotto='Fino a 5 km. La paga il cliente, da 3 €.'),
     sc('Scrivi ENTRO in privato.', 'Scrivi ENTRO in privato. Passiamo noi in negozio.', 3, f('porta'), 'cta'),
 ], f,
-    'Come funziona un ordine su MyCity, passo per passo:\n1. Il cliente ordina dal telefono, anche a negozio chiuso.\n2. Sul tuo telefono suona l\'app: vedi solo l\'ordine.\n3. Tu prepari.\n4. Consegniamo noi, in bici, nella fascia che il cliente ha scelto, fino a 5 km. La consegna la paga il cliente, da 3 €.\n\n'
+    'Come funziona un ordine su MyCity, passo per passo:\n1. Il cliente ordina dal telefono, anche a negozio chiuso.\n2. Ti arriva una email, e un avviso sul telefono se lo attivi: niente app da installare.\n3. Tu prepari.\n4. Consegniamo noi, in bici, nella fascia che il cliente ha scelto, fino a 5 km. La consegna la paga il cliente, da 3 €.\n\n'
     f'{COSTI}\n\n{INVITO}',
-    'Un ordine su MyCity: arriva, l\'app suona, tu prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza',
-    [F_APP, F_CONSEGNA, F_GRATIS, F_DIECI], 'calmo', 84,
+    'Un ordine su MyCity: arriva, ti avvisiamo, tu prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza',
+    [F_AVVISO, F_CONSEGNA, F_GRATIS, F_DIECI], 'calmo', 84,
     perche='Mostra il lavoro vero del titolare in quattro passi: l\'unico suo è «prepari». Per chi sta 10 ore al banco è il motivo per dire sì.')
 
 # ── sab 16: chi prepara la pagina (carosello) ──
@@ -385,7 +439,7 @@ carosello('16', '20:30', 'Chi prepara la pagina del negozio', 'Chi prepara la pa
     'Chi prepara la pagina del tuo negozio su MyCity? Noi. Tu non devi scrivere niente.\n\n'
     'Passiamo in negozio quando ti è comodo, raccogliamo i tuoi prodotti e prepariamo la pagina. Prima che esca la guardi e dici sì, o ci dici cosa cambiare.\n\n' + COSTI + '\n\n' + INVITO,
     'Chi prepara la pagina del tuo negozio su MyCity? Noi, tu dici solo sì. Scrivi ENTRO. #piacenza #negozipiacenza',
-    [F_PAGINA, F_APP, F_GRATIS, F_DIECI])
+    [F_PAGINA, F_GRATIS, F_DIECI])
 
 # ── dom 17: chi consegna (post) ──
 f = Foto('mc0117', '4:5')
@@ -400,31 +454,31 @@ f = Foto('mc0118', '4:5')
 carosello('18', '13:00', 'I clienti di chi sono', 'I clienti di chi sono?', [
     sl('I clienti di chi sono?', 'Del negozio. Non nostri.', f('sacchetto')),
     sl('Vedi chi ti compra.', 'Ogni ordine ha il nome di chi l\'ha fatto.'),
-    sl('I contatti sono tuoi.', 'Li scarichi quando vuoi.'),
+    sl('Vedi quanto spende.', 'Per ogni cliente: quanto ha speso, quanti ordini e l\'ultimo.'),
     sl('Il 10% vale per tutti.', 'Anche per i clienti che avevi già: il 10% è su tutto quello che passa da MyCity. Te lo diciamo chiaro.'),
-    sl('Gli altri clienti sono un di più.', 'Chi cerca a Piacenza dove ordinare trova anche il tuo negozio.'),
+    sl('Gli altri clienti sono un di più.', 'Chi cerca a Piacenza dove ordinare può trovare anche il tuo negozio.'),
     sl('Scrivi ENTRO.', 'In privato. Passiamo noi in negozio.', f('porta')),
 ], f,
-    'I clienti di chi sono? Del negozio. Su MyCity vedi chi ti compra e i contatti li scarichi quando vuoi.\n\n'
+    'I clienti di chi sono? Del negozio. Su MyCity vedi chi ti compra, quanto spende e quando ha ordinato l\'ultima volta.\n\n'
     'Una cosa te la diciamo chiara: il 10% vale su tutto quello che passa da MyCity, anche sui clienti che avevi già. Paghi il 10% solo su quello che vendi tramite MyCity. Entrare non costa niente.\n\n' + INVITO,
-    'I clienti di MyCity sono del negozio: vedi chi ti compra, i contatti sono tuoi. Scrivi ENTRO. #piacenza #negozipiacenza',
-    [F_CLIENTI, F_DIECI, F_GRATIS])
+    'I clienti di MyCity sono del negozio: vedi chi ti compra e quanto spende. Scrivi ENTRO. #piacenza #negozipiacenza',
+    [F_CLIENTI, F_POSSONO, F_DIECI, F_GRATIS])
 
 # ── mar 19: un'altra app? (reel con voce) ──
 f = Foto('mc0119v')
 reel('19', '20:30', 'Un\'altra app da imparare? No', 'Un\'altra app da imparare?', [
     sc('Un\'altra app da imparare?', 'Un\'altra app da imparare? No.', 2.5, f('sera'), 'gancio'),
-    sc('Una sola, che suona.', 'Ne hai una sola, che suona quando arriva un ordine.', 3.5, f('telefono')),
-    sc('Mostra solo gli ordini.', 'Mostra solo gli ordini. Niente gestionali da imparare.', 3.5, f('banco')),
+    sc('Niente da installare.', 'Niente da installare: l\'ordine ti arriva per email.', 3.5, f('telefono')),
+    sc('E sul telefono, se vuoi.', 'E con un avviso sul telefono, se lo attivi. Niente gestionali.', 4, f('banco')),
     sc('La pagina la facciamo noi.', 'La pagina del negozio la prepariamo noi. Tu guardi l\'anteprima e dici sì.', 4.5, f('quaderno'), sotto='Tu dici sì.'),
     sc('Tu stai al banco.', 'Tu continui a fare quello che sai fare: stare al banco.', 3.5, f('serranda')),
     sc('Scrivi ENTRO in privato.', 'Scrivi ENTRO in privato. Passiamo noi in negozio.', 3, f('porta'), 'cta'),
 ], f,
-    'Un\'altra app da imparare? No. Su MyCity ne hai una sola, che suona quando arriva un ordine e mostra solo gli ordini. Niente gestionali.\n\n'
+    'Un\'altra app da imparare? No. Su MyCity non c\'è niente da installare: quando arriva un ordine ti arriva una email, e un avviso sul telefono se lo attivi. Niente gestionali.\n\n'
     'La pagina del negozio la prepariamo noi: tu guardi l\'anteprima e dici sì. Tu continui a fare quello che sai fare, stare al banco, a Piacenza.\n\n' + COSTI + '\n\n' + INVITO,
-    'Un\'altra app da imparare? No: su MyCity una sola, che suona quando arriva un ordine. Scrivi ENTRO. #piacenza #negozipiacenza',
-    [F_APP, F_PAGINA, F_GRATIS, F_DIECI], 'calmo', 82,
-    perche='Toglie la paura più concreta di chi non vuole gestionali: niente da imparare, solo un telefono che suona. È la risposta che il titolare racconta al collega.')
+    'Un\'altra app da imparare? No: su MyCity niente da installare, l\'ordine ti arriva per email. Scrivi ENTRO. #piacenza #negozipiacenza',
+    [F_AVVISO, F_PAGINA, F_GRATIS, F_DIECI], 'calmo', 82,
+    perche='Toglie la paura più concreta di chi non vuole gestionali: niente da installare, l\'ordine arriva per email. È la risposta che il titolare racconta al collega.')
 
 # ── gio 21: chi può entrare (reel con voce) ──
 f = Foto('mc0121v')
@@ -447,12 +501,12 @@ carosello('22', '13:00', 'Quando arrivano i soldi', 'Quando arrivano i soldi?', 
     sl('Quando arrivano i soldi?', 'La domanda che ci fanno dopo il prezzo.', f('quaderno')),
     sl('Ogni lunedì.', 'Il lunedì ti facciamo il bonifico delle consegne della settimana prima.'),
     sl('Un esempio.', 'Un ordine consegnato giovedì 14 gennaio viene pagato lunedì 18.'),
-    sl('Il conto è semplice.', 'Il 10% su quello che vendi tramite MyCity. Nient\'altro.'),
+    sl('Il conto è semplice.', 'Il 10% su quello che vendi tramite MyCity. Entrare non costa niente.'),
     sl('Scrivi ENTRO.', 'In privato. Passiamo noi in negozio.', f('porta')),
 ], f,
     'Quando arrivano i soldi? Ogni lunedì: il lunedì ti facciamo il bonifico delle consegne della settimana prima.\n\n'
-    'Un esempio: un ordine consegnato giovedì 14 gennaio viene pagato lunedì 18. Il conto è semplice: il 10% su quello che vendi tramite MyCity, nient\'altro. Entrare non costa niente.\n\n' + INVITO,
-    'Quando arrivano i soldi su MyCity? Ogni lunedì, con un bonifico. Per i negozi di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza',
+    'Un esempio: un ordine consegnato giovedì 14 gennaio viene pagato lunedì 18. Il conto è semplice: il 10% su quello che vendi tramite MyCity. Entrare non costa niente.\n\n' + INVITO,
+    'Quando arrivano i soldi su MyCity? Ogni lunedì, col bonifico della settimana prima. Per i negozi di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza',
     [F_BONIFICO, F_DIECI, F_GRATIS])
 
 # ── sab 23: gli abbonamenti ai servizi (carosello, a parte e facoltativo) ──
@@ -476,15 +530,15 @@ f = Foto('mc0124v')
 reel('24', '20:30', 'Dopo la chiusura, il telefono', 'Dopo la chiusura, il telefono.', [
     sc('Dopo la chiusura, il telefono.', None, 3, f('chiusura'), 'gancio'),
     sc('La serranda è abbassata.', None, 3, f('sera')),
-    sc('I clienti ordinano lo stesso.', None, 3.5, f('telefono'), sotto='Anche a negozio chiuso.'),
+    sc('I clienti possono ordinare.', None, 3.5, f('telefono'), sotto='Anche a negozio chiuso.'),
     sc('Tu prepari quando apri.', None, 3.5, f('serranda'), sotto='Noi consegniamo nella fascia scelta.'),
     sc('Entrare non costa niente.', None, 3.5, f('vetrina'), 'numero', sotto='Paghi il 10% solo su quello che vendi con MyCity.'),
     sc('Scrivi ENTRO in privato.', None, 3, f('porta'), 'cta', sotto='Passiamo noi in negozio.'),
 ], f,
-    'Dopo la chiusura, la serranda è abbassata. Ma i clienti ordinano lo stesso, dal telefono, anche la sera.\n\n'
+    'Dopo la chiusura, la serranda è abbassata. Ma i clienti possono ordinare lo stesso, dal telefono, anche la sera.\n\n'
     f'Tu prepari quando apri; noi consegniamo nella fascia che il cliente ha scelto. {COSTI}\n\n{INVITO}',
-    'Dopo la chiusura i clienti ordinano lo stesso: tu prepari quando apri, noi consegniamo. MyCity, Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza',
-    [F_CONSEGNA, F_GRATIS, F_DIECI], 'calmo', 78)
+    'Dopo la chiusura i clienti possono ordinare lo stesso: tu prepari quando apri, noi consegniamo. MyCity, Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza',
+    [F_CONSEGNA, F_POSSONO, F_GRATIS, F_DIECI], 'calmo', 78)
 
 # ── lun 25: cinque risposte da salvare (carosello) ──
 f = Foto('mc0125', '4:5')
@@ -493,14 +547,14 @@ carosello('25', '13:00', 'Le cinque risposte da salvare', 'Cinque risposte da sa
     sl('Quanto costa?', 'Entrare non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.'),
     sl('Chi prepara la pagina?', 'Noi. Tu guardi l\'anteprima e dici sì.'),
     sl('Chi consegna?', 'Noi, in bici, fino a 5 km. La consegna la paga il cliente, da 3 €.', f('bici')),
-    sl('Di chi sono i clienti?', 'Del negozio. Vedi chi ti compra e scarichi i contatti.'),
+    sl('Di chi sono i clienti?', 'Del negozio. Vedi chi ti compra, quanto spende e l\'ultimo ordine.'),
     sl('Quando arrivano i soldi?', 'Ogni lunedì, con il bonifico delle consegne della settimana prima.'),
     sl('Scrivi ENTRO.', 'In privato. Passiamo noi in negozio.', f('porta')),
 ], f,
     'Cinque risposte da salvare, per chi ha un negozio a Piacenza.\n\n'
-    'Quanto costa? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity. Chi prepara la pagina? Noi. Chi consegna? Noi, in bici, fino a 5 km: la consegna la paga il cliente, da 3 €. Di chi sono i clienti? Del negozio. Quando arrivano i soldi? Ogni lunedì.\n\n' + INVITO,
+    'Quanto costa? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity. Chi prepara la pagina? Noi. Chi consegna? Noi, in bici, fino a 5 km: la consegna la paga il cliente, da 3 €. Di chi sono i clienti? Del negozio. Quando arrivano i soldi? Ogni lunedì, col bonifico delle consegne della settimana prima.\n\n' + INVITO,
     'Cinque risposte per i negozi di Piacenza: costo, pagina, consegna, clienti, soldi. Salvale. Scrivi ENTRO. #piacenza #negozipiacenza',
-    [F_GRATIS, F_DIECI, F_PAGINA, F_APP, F_CONSEGNA, F_CLIENTI, F_BONIFICO])
+    [F_GRATIS, F_DIECI, F_PAGINA, F_CONSEGNA, F_CLIENTI, F_BONIFICO])
 
 # ── mar 26: due scelte separate (post, a parte e facoltativo) ──
 post('26', '13:00', 'Stare su MyCity e l\'abbonamento: due scelte separate', 'Due scelte separate.',
@@ -510,22 +564,52 @@ post('26', '13:00', 'Stare su MyCity e l\'abbonamento: due scelte separate', 'Du
     'Su MyCity entri gratis. L\'abbonamento per i servizi è facoltativo. Due scelte separate, per le attività di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza',
     [F_ABBONAMENTI, F_GRATIS, F_DIECI], tit_slide='Due scelte separate.')
 
-# ── gio 28: il finale (reel con voce) ──
+# ── gio 28: il finale (reel con voce): cambia con quante vetrine sono accese (collaudo del 4/12, G5 e G6) ──
 f = Foto('mc0128v')
-reel('28', '20:30', 'La via che abbiamo acceso insieme', 'La via che abbiamo acceso insieme.', [
-    sc('Il 7 dicembre questa via era buia.', 'Il sette dicembre questa via era buia.', 3, None, 'gancio', via={'accese': 0}),
-    sc('Oggi c\'è una vetrina accesa.', 'Oggi c\'è una vetrina accesa: la prima attività che è entrata.', 4, None, 'frase', via=dict(VIA)),
-    sc('Ogni vetrina ha detto sì.', 'Ogni vetrina accesa è un\'attività che ha detto sì.', 3, f('vetrina')),
-    sc('La prossima può essere la tua.', 'La prossima può essere la tua. Entrare non costa niente.', 4, f('porta'), sotto='Paghi il 10% solo su quello che vendi con MyCity.'),
-    sc('Pagina e consegne: noi.', 'La pagina e le consegne le facciamo noi. I clienti restano tuoi.', 4, f('bici')),
-    sc('La via che abbiamo acceso insieme.', 'Scrivi ENTRO in privato, e accendiamo la prossima.', 3, f('serranda'), 'cta', sotto='Scrivi ENTRO in privato.'),
-], f,
-    'Il 7 dicembre questa via era buia. Oggi c\'è una vetrina accesa: Pane Quotidiano, la prima attività di Piacenza entrata su MyCity. Ogni vetrina accesa è un\'attività che ci ha detto sì a comparire.\n\n'
-    f'La prossima può essere la tua. {COSTI} La pagina e le consegne le facciamo noi. I clienti restano tuoi.\n\n{INVITO}',
-    'La via che abbiamo acceso insieme: il 7 dicembre era buia, oggi c\'è una vetrina accesa. La prossima è la tua? Scrivi ENTRO. #piacenza #negozipiacenza',
-    [F_GRATIS, F_DIECI, F_PAGINA, F_CLIENTI, CONSENSO_PQ, CONTA,
-     'la scena 2 dice «una vetrina accesa»: se alla data le vetrine sono di più, rifare voce e testo con il numero vero; se nessuna, usare «oggi la via è ancora buia: la prima vetrina può essere la tua»'],
-    'caldo', 80, perche='Chiude il mese mostrando che la via si è accesa davvero, con un fatto che il titolare può controllare. Apre con la via buia del 7 dicembre: la differenza si vede.')
+FINALE_FATTI = [F_GRATIS, F_DIECI, F_PAGINA, F_CLIENTI, CONTA,
+                'il finale cambia con le vetrine accese alla data: 0 «La via aspetta la prima vetrina», 1 «La prima vetrina è accesa», '
+                'più di una «La via che abbiamo acceso insieme». Si rigenera con N vero e si rifà la voce',
+                'pubblicità: si sponsorizza (4 €) solo se le vetrine accese sono più di una; con una sola o nessuna i 4 € tornano nella riserva']
+if N >= 2:
+    reel('28', '20:30', 'La via che abbiamo acceso insieme', 'La via che abbiamo acceso insieme.', [
+        sc('Il 7 dicembre questa via era buia.', 'Il sette dicembre questa via era buia.', 3, None, 'gancio', via={'accese': 0}),
+        sc('Oggi le vetrine accese sono di più.', 'Oggi le vetrine accese sono di più: ognuna è un\'attività entrata.', 4, None, 'frase', via=dict(VIA)),
+        sc('Ogni vetrina ha detto sì.', 'Ogni vetrina accesa è un\'attività che ha detto sì.', 3, f('vetrina')),
+        sc('La prossima può essere la tua.', 'La prossima può essere la tua. Entrare non costa niente.', 4, f('porta'), sotto='Paghi il 10% solo su quello che vendi con MyCity.'),
+        sc('Pagina e consegne: noi.', 'La pagina e le consegne le facciamo noi. I clienti restano tuoi.', 4, f('bici')),
+        sc('La via che abbiamo acceso insieme.', 'Scrivi ENTRO in privato, e accendiamo la prossima.', 3, f('serranda'), 'cta', sotto='Scrivi ENTRO in privato.'),
+    ], f,
+        'Il 7 dicembre questa via era buia. Oggi le vetrine accese sono di più: ogni vetrina accesa è un\'attività di Piacenza entrata su MyCity, che ci ha detto sì a comparire. I nomi sono sulle tende.\n\n'
+        f'La prossima può essere la tua. {COSTI} La pagina e le consegne le facciamo noi. I clienti restano tuoi.\n\n{INVITO}',
+        'La via che abbiamo acceso insieme: il 7 dicembre era buia, oggi le vetrine accese sono di più. La prossima è la tua? Scrivi ENTRO. #piacenza #negozipiacenza',
+        FINALE_FATTI + [CONSENSO_PQ], 'caldo', 80,
+        perche='Chiude il mese mostrando che la via si è accesa davvero, con un fatto che il titolare può controllare. Apre con la via buia del 7 dicembre: la differenza si vede.')
+elif N == 1:
+    reel('28', '20:30', 'La prima vetrina è accesa: la seconda può essere la tua', 'La prima vetrina è accesa.', [
+        sc('La prima vetrina è accesa.', 'Nella via di MyCity la prima vetrina è accesa.', 3, None, 'gancio', via=dict(VIA)),
+        sc('La seconda può essere la tua.', 'La seconda può essere la tua.', 2.5, f('porta')),
+        sc('Entrare non costa niente.', 'Entrare non costa niente. Paghi il dieci per cento solo su quello che vendi con MyCity.', 5, f('vetrina'), 'numero', sotto='Paghi il 10% solo su quello che vendi con MyCity.'),
+        sc('Pagina e consegne: noi.', 'La pagina e le consegne le facciamo noi. I clienti restano tuoi.', 4, f('bici'), sotto='I clienti restano tuoi.'),
+        sc('Accendi la seconda vetrina.', 'Scrivi ENTRO in privato. Passiamo noi in negozio.', 3, f('serranda'), 'cta', sotto='Scrivi ENTRO in privato.'),
+    ], f,
+        'Nella via di MyCity la prima vetrina è accesa: Pane Quotidiano. La seconda può essere la tua.\n\n'
+        f'{COSTI} La pagina e le consegne le facciamo noi. I clienti restano tuoi.\n\n{INVITO}',
+        'Nella via di MyCity la prima vetrina è accesa. La seconda può essere la tua: entrare non costa niente. Scrivi ENTRO. #piacenza #negozipiacenza',
+        FINALE_FATTI + [CONSENSO_PQ], 'caldo', 80,
+        perche='Dice la verità sulla via, una vetrina sola, e la trasforma in un invito: la seconda vetrina è un posto libero, e il titolare può prenderlo prima del collega.')
+else:
+    reel('28', '20:30', 'La via di MyCity aspetta la prima vetrina', 'La via aspetta la prima vetrina.', [
+        sc('La via aspetta la prima vetrina.', 'La via di MyCity aspetta la prima vetrina.', 3, None, 'gancio', via={'accese': 0}),
+        sc('Può essere la tua.', 'Può essere la tua.', 2.5, f('porta')),
+        sc('Entrare non costa niente.', 'Entrare non costa niente. Paghi il dieci per cento solo su quello che vendi con MyCity.', 5, f('vetrina'), 'numero', sotto='Paghi il 10% solo su quello che vendi con MyCity.'),
+        sc('Pagina e consegne: noi.', 'La pagina e le consegne le facciamo noi. I clienti restano tuoi.', 4, f('bici'), sotto='I clienti restano tuoi.'),
+        sc('Accendi la prima vetrina.', 'Scrivi ENTRO in privato. Passiamo noi in negozio.', 3, f('serranda'), 'cta', sotto='Scrivi ENTRO in privato.'),
+    ], f,
+        'La via di MyCity aspetta la prima vetrina. Può essere la tua.\n\n'
+        f'{COSTI} La pagina e le consegne le facciamo noi. I clienti restano tuoi.\n\n{INVITO}',
+        'La via di MyCity aspetta la prima vetrina: può essere la tua. Entrare non costa niente. Scrivi ENTRO. #piacenza #negozipiacenza',
+        FINALE_FATTI, 'caldo', 80,
+        perche='Dice la verità sulla via e la trasforma in un invito: la prima vetrina è un posto libero, e il titolare può prenderlo prima del collega.')
 
 # ── ven 29: febbraio comincia lunedì (post) ──
 f = Foto('mc0129', '4:5')
@@ -563,13 +647,13 @@ E = 'Scrivi ENTRO'
 # giorno: (fatti, [(testo, adesivo, testo adesivo, opzioni, via) ×3])
 ST = {
     '02': ([LUCI, F_GRATIS], [
-        ('Buongiorno. Gennaio è il mese in cui in negozio si respira.', D, 'Com\'è il tuo gennaio?', None, None),
+        ('Buongiorno, e buon inizio di gennaio a chi alza la serranda.', D, 'Com\'è il tuo gennaio?', None, None),
         ('Com\'è il gennaio del tuo negozio?', S, 'Il tuo gennaio', ['Più calmo', 'Come sempre'], None),
         ('Mercoledì le luci di Natale si spengono. La tua vetrina può restare accesa.', D, E, None, None)]),
     '03': ([F_GRATIS], [
         ('Domenica mattina: c\'è chi apre, c\'è chi prepara. Buon lavoro.', D, 'Sei già in negozio?', None, None),
         ('La domenica apri?', S, 'La tua domenica', ['Sì, apro', 'No, riposo'], None),
-        ('A gennaio hai più tempo per decidere. Entrare non costa niente.', D, E, None, None)]),
+        ('A gennaio la gente esce meno. Entrare su MyCity non costa niente.', D, E, None, None)]),
     '04': ([LUCI, F_DIECI], [
         ('Mancano due giorni al 6 gennaio. Le luci di Natale si spengono.', D, 'Hai già pensato a gennaio?', None, None),
         ('Con i clienti usi WhatsApp?', S, 'WhatsApp in negozio', ['Sempre', 'Quando posso'], None),
@@ -579,21 +663,21 @@ ST = {
         ('Ti chiedono mai di consegnare a casa?', S, 'La consegna a casa', ['Spesso', 'Quasi mai'], None),
         ('Domani le luci si spengono. Stasera scrivi ENTRO: la tua vetrina resta accesa.', D, E, None, None)]),
     '06': ([LUCI, CONSENSO_PQ, CONTA], [
-        ('Oggi si spengono le luci di Natale. Il tuo negozio resta aperto.', D, 'A che ora chiudi stasera?', None, None),
-        ('Stasera chiudi alla solita ora?', S, 'La tua chiusura', ['Sì, come sempre', 'Più tardi'], None),
+        ('Oggi si spengono le luci di Natale. Buona Epifania a chi apre.', D, 'Oggi sei aperto?', None, None),
+        ('Oggi il negozio è aperto?', S, 'Il tuo 6 gennaio', ['Sì, apro', 'No, è festa'], None),
         ('Stasera le luci si spengono. La tua vetrina può restare accesa.', D, E, None, dict(VIA))]),
     '07': ([LUCI, F_GRATIS, CONSENSO_PQ, CONTA], [
         ('Stanotte hanno spento le luci di Natale. Buon giorno a chi alza la serranda.', D, 'Com\'è la mattina?', None, None),
-        ('Il reel di oggi: la via di MyCity, ancora accesa. Cosa vuoi sapere?', D, 'La tua domanda su MyCity', None, None),
+        ('Nel reel di oggi c\'è la via di MyCity. Cosa vuoi sapere?', D, 'La tua domanda su MyCity', None, None),
         ('Da ieri sera le luci sono spente. La tua vetrina può restare accesa.', D, E, None, {**VIA, 'spegni': True})]),
     '08': ([F_PAGINA], [
         ('Venerdì: la settimana si chiude, il banco no. Buon lavoro.', D, 'Com\'è la settimana?', None, None),
         ('Il venerdì è il tuo giorno più pieno?', S, 'Il tuo venerdì', ['Sì', 'No'], None),
         ('Tu stai al banco. La pagina la prepariamo noi.', D, E, None, None)]),
-    '09': ([F_APP], [
-        ('Sabato: il banco si riempie. Il telefono, intanto, suona.', D, 'Com\'è il tuo sabato?', None, None),
-        ('Il sabato lavori più di tutti?', S, 'Il tuo sabato', ['Sì', 'Più la domenica'], None),
-        ('Mentre servi, un cliente ordina. Tu lo vedi quando l\'app suona.', D, E, None, None)]),
+    '09': ([F_AVVISO, F_POSSONO], [
+        ('Sabato: il banco si riempie. Buon lavoro.', D, 'Com\'è il tuo sabato?', None, None),
+        ('Il sabato lavori più di tutti?', S, 'Il tuo sabato', ['Sì', 'No'], None),
+        ('Mentre servi, un cliente può ordinare. L\'avviso ti arriva per email.', D, E, None, None)]),
     '10': ([F_GRATIS, F_CONSEGNA], [
         ('Domenica: se sei a casa, hai un momento per pensarci.', D, 'Cosa ti serve per decidere?', None, None),
         ('Quale domanda ti manca prima di dire sì?', D, 'La tua domanda', None, None),
@@ -602,22 +686,23 @@ ST = {
         ('Lunedì: si riparte. Da oggi una paura al giorno, con un fatto.', D, 'Qual è la tua?', None, None),
         ('Qual è il dubbio più grosso?', S, 'Il tuo dubbio', ['Quanto costa', 'Quanto lavoro'], None),
         ('Domani: quanto costa davvero entrare. Intanto, scrivi ENTRO.', D, E, None, None)]),
-    '12': ([F_GRATIS, F_DIECI, F_PIATTAFORME], [
+    '12': ([F_GRATIS, F_DIECI], [
         ('Entrare non costa niente. Paghi il 10% su quello che vendi con MyCity.', D, 'Altre domande?', None, None),
         ('Lavori già con una piattaforma di consegna?', S, 'Le piattaforme', ['Sì', 'No'], None),
         ('Il 10% vale su tutto quello che passa da MyCity. Te lo diciamo chiaro.', D, 'Altre domande?', None, None)]),
-    '13': ([CONTA, CONSENSO_PQ], [
-        ('Oggi alle 13 la via di MyCity: guarda quante vetrine sono accese.', D, 'Cosa ti aspetti?', None, None),
-        ('La via di MyCity, oggi. Ogni vetrina accesa è un\'attività entrata.', D, 'Vuoi accendere la tua?', None, dict(VIA)),
-        ('Ogni vetrina accesa ha detto sì a comparire. La prossima può essere la tua.', D, E, None, None)]),
-    '14': ([F_DIECI, F_PIATTAFORME], [
-        ('Cosa c\'è nel 10%? Pagina, cassa, consegna, clienti nuovi.', D, 'Altre domande?', None, None),
+    '13': ([F_RITIRO, F_POSSONO], [
+        ('Non tutti vogliono la consegna. Oggi: il ritiro in negozio.', D, 'Altre domande?', None, None),
+        ('I clienti ti chiedono di tenergli da parte la spesa?', S, 'La spesa da parte', ['Sì', 'No'], None),
+        ('Il cliente può ordinare e passare a ritirare. Per lui è gratis.', D, E, None, None)]),
+    '14': ([F_DIECI] + ([F_PIATTAFORME] if CONFRONTO else []), [
+        ('Cosa c\'è nel 10%? La pagina su MyCity, la cassa, la consegna.', D, 'Altre domande?', None, None),
         ('Vendi già online?', S, 'Il tuo online', ['Sì', 'No'], None),
-        ('Le piattaforme di consegna chiedono spesso dal 15 al 30%. Noi il 10%.', D, E, None, None)]),
-    '15': ([F_APP, F_CONSEGNA], [
+        (('Le piattaforme di consegna chiedono spesso dal 15 al 30%. Noi il 10%.' if CONFRONTO else
+          'Paghi il 10% solo quando vendi. Se non vendi, non paghi niente.'), D, E, None, None)]),
+    '15': ([F_AVVISO, F_CONSEGNA], [
         ('Come funziona un ordine? Oggi lo vedi passo per passo, nel reel.', D, 'Chiedici com\'è', None, None),
         ('Oggi sei solo al banco?', S, 'Chi c\'è al banco', ['Sono solo', 'Siamo in due'], None),
-        ('Arriva l\'ordine, l\'app suona, prepari, consegniamo nella fascia scelta.', D, E, None, None)]),
+        ('Arriva l\'ordine, ti arriva l\'avviso, prepari, consegniamo nella fascia scelta.', D, E, None, None)]),
     '16': ([F_PAGINA], [
         ('Chi prepara la pagina? Noi: tu non devi scrivere niente.', D, 'Altre domande?', None, None),
         ('Hai già un sito?', S, 'Il tuo sito', ['Sì', 'No'], None),
@@ -625,25 +710,25 @@ ST = {
     '17': ([F_CONSEGNA], [
         ('Chi consegna? Noi, in bici, fino a 5 km.', D, 'Altre domande?', None, None),
         ('Consegni già a domicilio?', S, 'La tua consegna', ['Sì', 'No'], None),
-        ('Sette fasce, dalle 7:30 alle 21. La consegna la paga il cliente, da 3 €.', D, E, None, None)]),
+        ('Sette fasce, dalle 7:30 alle 21. La consegna costa al cliente da 3 €.', D, E, None, None)]),
     '18': ([F_CLIENTI, F_DIECI], [
         ('I clienti di chi sono? Tuoi: vedi chi ti compra.', D, 'Altre domande?', None, None),
         ('Conosci per nome i tuoi clienti?', S, 'I tuoi clienti', ['Quasi tutti', 'Alcuni'], None),
-        ('I contatti dei clienti li scarichi quando vuoi. Restano del negozio.', D, E, None, None)]),
-    '19': ([F_APP], [
-        ('Un\'altra app da imparare? No: una sola, mostra solo gli ordini.', D, 'Altre domande?', None, None),
+        ('Per ogni cliente vedi quanto ha speso e l\'ultimo ordine.', D, E, None, None)]),
+    '19': ([F_AVVISO], [
+        ('Un\'altra app da imparare? No: niente da installare.', D, 'Altre domande?', None, None),
         ('Quante app usi ogni giorno in negozio?', S, 'Le tue app', ['Nessuna', 'Una o più'], None),
-        ('L\'app suona quando arriva un ordine. Il resto lo vedi sul sito.', D, E, None, None)]),
-    '20': ([CONTA, CONSENSO_PQ], [
-        ('Oggi alle 13 la via di MyCity: quante vetrine sono accese?', D, 'Cosa ti aspetti?', None, None),
-        ('La via di MyCity, oggi. Ogni vetrina accesa è un\'attività entrata.', D, 'Vuoi accendere la tua?', None, dict(VIA)),
-        ('Mercoledì della via: la prossima vetrina può essere la tua.', D, E, None, None)]),
+        ('Quando arriva un ordine ti arriva una email. Il resto lo vedi sul sito.', D, E, None, None)]),
+    '20': ([F_INIZIO, F_PAGINA], [
+        ('Come si comincia su MyCity? Oggi, in quattro passi.', D, 'Altre domande?', None, None),
+        ('Hai mai provato a vendere online?', S, 'Vendere online', ['Sì', 'No'], None),
+        ('Il primo passo è uno solo: scrivi ENTRO. Il resto lo facciamo noi.', D, E, None, None)]),
     '21': ([F_CHI], [
         ('Chi può entrare? Negozi, bar, ristoranti, artigiani. Le catene no.', D, 'La tua attività?', None, None),
         ('Che attività hai?', S, 'La tua attività', ['Negozio', 'Bar o ristorante'], None),
         ('Se vendi qualcosa a Piacenza, puoi entrare. Scrivi ENTRO in privato.', D, E, None, None)]),
     '22': ([F_BONIFICO], [
-        ('Quando arrivano i soldi? Ogni lunedì, con un bonifico.', D, 'Altre domande?', None, None),
+        ('Quando arrivano i soldi? Ogni lunedì, col bonifico della settimana prima.', D, 'Altre domande?', None, None),
         ('Il lunedì fai i conti della settimana?', S, 'Il tuo lunedì', ['Sì', 'Ogni tanto'], None),
         ('Lunedì: il bonifico delle consegne della settimana prima. Nessuno da inseguire.', D, E, None, None)]),
     '23': ([F_ABBONAMENTI], [
@@ -653,7 +738,7 @@ ST = {
     '24': ([F_CONSEGNA], [
         ('Domenica: apri o riposi? Buona giornata comunque.', D, 'Come passi la domenica?', None, None),
         ('Dopo la chiusura guardi il telefono?', S, 'Dopo la chiusura', ['Sì', 'Poco'], None),
-        ('Dopo la chiusura i clienti ordinano. Tu prepari quando apri.', D, E, None, None)]),
+        ('Dopo la chiusura i clienti possono ordinare. Tu prepari quando apri.', D, E, None, None)]),
     '25': ([F_GRATIS, F_PAGINA], [
         ('Lunedì: cinque risposte da salvare, nel feed di oggi.', D, 'Altre domande?', None, None),
         ('Cosa ti manca per dire sì?', D, 'La tua risposta', None, None),
@@ -662,14 +747,15 @@ ST = {
         ('Stare su MyCity e l\'abbonamento: due scelte separate.', D, 'Altre domande?', None, None),
         ('Ti interessa solo vendere o anche sito e social?', S, 'La tua scelta', ['Solo vendere', 'Anche sito e social'], None),
         ('Stare su MyCity è gratis. L\'abbonamento per i servizi è facoltativo.', D, E, None, None)]),
-    '27': ([CONTA, CONSENSO_PQ], [
-        ('Oggi alle 13 la via di MyCity: quante vetrine sono accese?', D, 'Cosa ti aspetti?', None, None),
-        ('La via di MyCity, oggi. Ogni vetrina accesa è un\'attività entrata.', D, 'Vuoi accendere la tua?', None, dict(VIA)),
-        ('Ultimo mercoledì di gennaio: la prossima vetrina può essere la tua.', D, E, None, None)]),
-    '28': ([CONTA, CONSENSO_PQ], [
-        ('Stasera il finale: la via che abbiamo acceso insieme.', D, 'Ti aspetti qualcosa?', None, None),
-        ('Il 7 dicembre la via era buia. Oggi non più.', D, 'Vuoi accendere la tua?', None, dict(VIA)),
-        ('La via che abbiamo acceso insieme. La prossima vetrina può essere la tua.', D, E, None, None)]),
+    '27': ([F_PREZZI], [
+        ('I prezzi su MyCity chi li decide? Tu.', D, 'Altre domande?', None, None),
+        ('Cambi spesso i prezzi?', S, 'I tuoi prezzi', ['Spesso', 'Quasi mai'], None),
+        ('I prezzi li metti tu e li cambi quando vuoi. Il 10% solo sul venduto.', D, E, None, None)]),
+    '28': ([CONTA] + ([CONSENSO_PQ] if N else []), [
+        ('Stasera il reel di fine mese: la via di MyCity.', D, 'Ti aspetti qualcosa?', None, None),
+        ({0: 'La via di MyCity aspetta ancora la prima vetrina.', 1: 'La prima vetrina è accesa. La seconda può essere la tua.'}
+         .get(N, 'Il 7 dicembre la via era buia. Oggi le vetrine accese sono di più.'), D, 'Vuoi accendere la tua?', None, dict(VIA)),
+        ('La prossima vetrina accesa può essere la tua. Scrivi ENTRO.', D, E, None, None)]),
     '29': ([F_GRATIS], [
         ('Febbraio comincia lunedì. Gennaio è quasi finito.', D, 'Com\'è andato?', None, None),
         ('Com\'è andato il tuo gennaio?', S, 'Il tuo gennaio', ['Meglio del previsto', 'Come al solito'], None),
@@ -690,7 +776,7 @@ for dd, (fatti, tre) in ST.items():
     giorno = f'2027-01-{dd}'
     assert len(tre) == 3, dd
     for n, (testo, adesivo, adesivo_testo, opzioni, via) in enumerate(tre, 1):
-        assert len(testo.split()) <= 15, (dd, n, len(testo.split()), testo)
+        assert len(testo.replace("'", "' ").split()) <= 15, (dd, n, testo)
         st = {'testo': testo, 'adesivo': adesivo, 'adesivo_testo': adesivo_testo, 'opzioni': opzioni, 'foto': None}
         dc = list(fatti)
         if via is not None:
@@ -708,17 +794,36 @@ for dd, (fatti, tre) in ST.items():
             'da_confermare': dc, 'stato': 'da_approvare',
         })
 
-# ══ riserve: le tre pubblicazioni della via, se nessuna attività ha detto sì a comparire ══════════════════
+# ══ riserve: la via di MyCity del mercoledì, SOLO se dal mercoledì prima si è accesa una vetrina nuova (collaudo del 4/12, G5) ══
 RIS = []
-for g, t, a in [('2027-01-13', 'La via di MyCity: 13 gennaio', 'La via di MyCity, al 13 gennaio.'),
-                ('2027-01-20', 'La via di MyCity: 20 gennaio', 'La via di MyCity, al 20 gennaio.'),
-                ('2027-01-27', 'La via di MyCity: 27 gennaio', 'La via di MyCity, a quattro giorni dalla fine di gennaio.')]:
-    r = viapost(g, t, a, buia=True)
-    r['sostituisce'] = r['id']
-    r['da_confermare'] = [RISERVA.format(id=r['id'], titolo=t) + ' (solo se nessuna attività ha detto sì a comparire nella via)'] + r['da_confermare']
-    RIS.append(r)
+if N >= 1:  # con la via buia non esce niente: la stessa via vuota ogni settimana direbbe «non entra nessuno»
+    for g, t, a, al_posto in [('2027-01-13', 'La via di MyCity: 13 gennaio', 'La via di MyCity, al 13 gennaio.', 'Il cliente ordina dal telefono e passa a ritirare'),
+                              ('2027-01-20', 'La via di MyCity: 20 gennaio', 'La via di MyCity, al 20 gennaio.', 'Come si comincia su MyCity'),
+                              ('2027-01-27', 'La via di MyCity: 27 gennaio', 'La via di MyCity, a quattro giorni dalla fine di gennaio.', 'I prezzi li decidi tu')]:
+        r = viapost(g, t, a)
+        r['sostituisce'] = r['id']
+        r['da_confermare'] = [RISERVA.format(id=r['id'], titolo=al_posto) +
+                              ' SOLO SE dal mercoledì prima si è accesa una vetrina nuova: si rigenera con N vero. Se le vetrine sono le stesse, non esce'] + r['da_confermare']
+        RIS.append(r)
 
-# ══ un'ultima rivista: via, luci di Natale e testi pubblici ═════════════════════════════════════════════
+# ══ un'ultima rivista: durate, via, luci di Natale e testi pubblici ═════════════════════════════════════
+def allinea_durate(v):
+    """La scena dura almeno quanto la sua voce registrata + 0,3 s, come fa il motore (collaudo del 4/12, M9).
+    Vale solo se la voce in voci/<id>/durate.json è di questi stessi testi: se la voce va rifatta, si rigenera dopo."""
+    p = os.path.join(VOCI, v['id'], 'durate.json')
+    if not os.path.exists(p):
+        return
+    d = json.load(open(p))
+    if d.get('testi') != [s_.get('voce') for s_ in v['scene']]:
+        return
+    for s_, x in zip(v['scene'], d['durate']):
+        if x:
+            s_['durata'] = max(s_['durata'], math.ceil((x + 0.3) * 2) / 2)
+
+
+for v in V:
+    if v['formato'] == 'reel' and any(s_.get('voce') for s_ in v['scene']):
+        allinea_durate(v)
 for v in V + RIS:
     for x in v.get('scene', []) + v.get('slide', []) + ([v['storia']] if v.get('storia') else []):
         if x.get('via') is not None:
@@ -736,8 +841,11 @@ def pubblico(v):  # solo i testi che il pubblico vede: le note per chi pubblica 
 
 testo_tutto = ' ' + ' '.join(pubblico(v) for v in V + RIS).lower() + ' '
 for vietata in ('zero commissioni', 'concorso', 'nomina', 'scrivi il nome della bottega', ' ai ', 'intelligenza artificiale',
-                'saldi', 'befana', '[da validare]', '{{'):
+                'saldi', 'befana', '[da validare]', '{{', 'scarich', 'suona', 'benvenut', 'c\'è tutto', 'trova anche',
+                'ordinano', 'sito del negozio', 'si respira', 'nient\'altro', 'gennaio arriva'):
     assert vietata not in testo_tutto, f'parola da non usare coi titolari: {vietata}'
+if not CONFRONTO:
+    assert 'quindici' not in testo_tutto and '15 al 30' not in testo_tutto and '15-30' not in testo_tutto, 'il paragone col 15-30% esce solo con l\'ok di Nicola'
 for v in V + RIS:
     assert 3 <= len(v['hashtag']) <= 5 or v['formato'] == 'storia', v['id']
     assert 'natale' not in (v.get('via') or {})

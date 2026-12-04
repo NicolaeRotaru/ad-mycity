@@ -13,43 +13,43 @@
   "campagna": "piacenza-resta-accesa",
   "sostituisce": "mc-2026-12-07-feed",
   "formato_virale": "Il manifesto per chi ha un negozio: le luci di Natale si spengono, la tua vetrina può restare accesa",
-  "perche_virale": "Parla al titolare della sua paura vera, gennaio vuoto, e risponde in 28 secondi alle tre domande che fa sempre: quanto costa, chi fa il lavoro, di chi sono i clienti. Un collega lo manda a un collega: è così che decide il negoziante.",
-  "loop": "Finisce sulla vetrina che resta accesa e ricomincia dalle luci appena accese.",
+  "perche_virale": "Nel primo secondo parla al titolare della sua paura vera, gennaio vuoto, e in meno di 30 secondi risponde a quello che chiede sempre: cosa ci guadagno, quanto costa, chi fa il lavoro, di chi sono i clienti. Un collega lo manda a un collega: è così che decide il negoziante.",
+  "loop": "Finisce sulla vetrina che resta accesa e ricomincia dalle luci che si spengono.",
   "commento": "Hai un negozio a Piacenza? Scrivici ENTRO in privato.",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
   "titolo": "Il lancio: le luci di Natale si spengono, la tua vetrina può restare accesa",
-  "gancio": "Piacenza ha acceso le luci di Natale.",
+  "gancio": "Il 6 gennaio queste luci si spengono.",
   "scene": [
    {
     "durata": 3,
-    "voce": "Piacenza ha acceso le luci di Natale.",
-    "testo": "Piacenza ha acceso le luci di Natale.",
-    "sotto": null,
+    "voce": "Il sei gennaio queste luci si spengono.",
+    "testo": "Il 6 gennaio queste luci si spengono.",
+    "sotto": "Per chi ha un negozio a Piacenza",
     "foto": "mc1207v-a",
     "stile": "gancio"
    },
    {
     "durata": 3,
-    "voce": "Il sei gennaio si spengono. E arriva gennaio.",
-    "testo": "Il 6 gennaio si spengono. E arriva gennaio.",
+    "voce": "E arriva gennaio. La gente esce meno.",
+    "testo": "E arriva gennaio. La gente esce meno.",
     "sotto": null,
     "foto": null,
     "stile": "frase"
    },
    {
-    "durata": 3.5,
-    "voce": "La gente esce meno. Ma la serranda la alzi lo stesso.",
-    "testo": "La gente esce meno. La serranda si alza lo stesso.",
+    "durata": 3,
+    "voce": "Ma la serranda la alzi lo stesso.",
+    "testo": "La serranda la alzi lo stesso.",
     "sotto": null,
     "foto": "mc1207v-c",
     "stile": "frase"
    },
    {
-    "durata": 3.5,
-    "voce": "Questa è la via di MyCity. Ogni vetrina, un negozio.",
+    "durata": 5.0,
+    "voce": "La via di MyCity: qui i clienti possono ordinare anche a negozio chiuso.",
     "testo": "Questa è la via di MyCity.",
-    "sotto": "Ogni vetrina accesa è un negozio di Piacenza.",
+    "sotto": "Qui si può ordinare anche a negozio chiuso.",
     "foto": null,
     "stile": "frase",
     "via": {
@@ -66,7 +66,7 @@
     "stile": "numero"
    },
    {
-    "durata": 3.5,
+    "durata": 4.0,
     "voce": "La pagina la prepariamo noi. Le consegne le facciamo noi.",
     "testo": "La pagina la prepariamo noi.",
     "sotto": "Le consegne le facciamo noi.",
@@ -143,7 +143,7 @@
    "umore": "caldo",
    "bpm": 78
   },
-  "didascalia": "Piacenza ha acceso le luci di Natale. Il 6 gennaio si spengono, e nei negozi arriva gennaio: la gente esce meno.\n\nMyCity è il negozio online delle attività di Piacenza. I tuoi clienti ordinano dal telefono, anche la sera, e noi consegniamo fino a 5 km, dalle 7:30 alle 21. La consegna la paga il cliente, da 3 €.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity: dentro ci sono la pagina, la cassa, la consegna e i clienti nuovi.\nLa pagina la prepariamo noi, quando ti è comodo. I clienti restano tuoi.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivici ENTRO in privato.\nLe luci di Natale si spengono. La tua vetrina può restare accesa.",
+  "didascalia": "Per chi ha un negozio a Piacenza: il 6 gennaio le luci di Natale si spengono, e arriva gennaio. La gente esce meno.\n\nMyCity è il negozio online delle attività di Piacenza. Lì i tuoi clienti possono ordinare dal telefono, anche la sera, e noi consegniamo fino a 5 km, dalle 7:30 alle 21. La consegna la paga il cliente, da 3 €.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già: dentro ci sono la tua pagina su MyCity, la cassa e la consegna.\nLa pagina la prepariamo noi, quando ti è comodo. I clienti restano tuoi.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivici ENTRO in privato.\nLe luci di Natale si spengono. La tua vetrina può restare accesa.",
   "testo_tiktok": "Hai un negozio a Piacenza? Il 6 gennaio le luci di Natale si spengono: la tua vetrina può restare accesa su MyCity. Entrare non costa niente. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
@@ -161,8 +161,9 @@
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
    "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa",
    "la scena 4 mostra la via con 0 vetrine accese: il 7 dicembre nessuna attività ha ancora detto sì a comparire",
    "pubblicità: è il primo pezzo da sponsorizzare, ai titolari di Piacenza (piano dei 100 €)"
   ],
@@ -172,16 +173,17 @@
   "id": "mc-2026-12-07-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-07",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-07-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Hai un negozio a Piacenza? Da stasera ti raccontiamo MyCity in una domanda al giorno.",
   "storia": {
    "testo": "Hai un negozio a Piacenza? Da stasera ti raccontiamo MyCity in una domanda al giorno.",
@@ -199,14 +201,16 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [],
+  "da_confermare": [
+   "prende il posto di mc-2026-12-07-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
+  ],
   "stato": "da_approvare"
  },
  {
   "id": "mc-2026-12-08-campagna",
   "marchio": "mycity",
   "giorno": "2026-12-08",
-  "ora": "13:00",
+  "ora": "20:30",
   "formato": "carosello",
   "canali": [
    "instagram",
@@ -227,12 +231,12 @@
    },
    {
     "titolo": "Quanto costa?",
-    "testo": "Entrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.",
+    "testo": "Entrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già.",
     "foto": null
    },
    {
     "titolo": "Cosa c'è dentro quel 10%?",
-    "testo": "La tua pagina, la cassa, la consegna e i clienti nuovi. Le piattaforme di consegna chiedono spesso dal 15 al 30%.",
+    "testo": "La tua pagina su MyCity, la cassa e la consegna. Se non vendi niente, non paghi niente.",
     "foto": null
    },
    {
@@ -247,12 +251,12 @@
    },
    {
     "titolo": "I clienti di chi sono?",
-    "testo": "Tuoi. Vedi chi ti compra, e i contatti li scarichi quando vuoi.",
+    "testo": "Tuoi. Vedi chi ti compra, quanto spende e l'ultimo ordine.",
     "foto": null
    },
    {
     "titolo": "Un'altra app da imparare?",
-    "testo": "Una sola, che suona quando arriva un ordine. Il resto lo vedi sul sito.",
+    "testo": "No, niente da installare. Quando arriva un ordine ti arriva una email, e un avviso sul telefono se lo attivi.",
     "foto": null
    },
    {
@@ -287,8 +291,8 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Hai un negozio, un bar o una bottega a Piacenza? Queste sono le sei domande che ci fanno tutti, con le risposte vere. Salva il post.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity, e dentro c'è tutto il servizio: la pagina, la cassa, la consegna e i clienti nuovi.\nLa pagina la prepariamo noi. Le consegne le facciamo noi. I clienti restano tuoi.\n\nDicembre è pieno, lo sappiamo. Scrivi ENTRO in privato: passiamo quando ti è comodo.",
-  "testo_tiktok": "Le sei domande di ogni negoziante su MyCity, con le risposte vere: costi, consegna, clienti, app. #piacenza #negozipiacenza",
+  "didascalia": "Hai un negozio, un bar o una bottega a Piacenza? Queste sono le sei domande che ci fanno tutti, con le risposte vere. Salva il post.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity, anche sui clienti che avevi già. Dentro ci sono la tua pagina su MyCity, la cassa e la consegna.\nLa pagina la prepariamo noi. Le consegne le facciamo noi. I clienti restano tuoi.\n\nDicembre è pieno, lo sappiamo. Scrivi ENTRO in privato: passiamo quando ti è comodo.",
+  "testo_tiktok": "Le sei domande di ogni negoziante su MyCity, con le risposte vere: costi, lavoro, consegna, clienti. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
    "#negozipiacenza",
@@ -303,11 +307,11 @@
    "sostituisce mc-2026-12-08-feed («Ponte dell'Immacolata: la città che si accende»), che resta archiviato: non si cancella. Su Drive si pubblica questo al suo posto",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
    "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
-   "le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1): nessun marchio nominato",
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero",
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo"
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "alle 20:30 e non alle 13:00: l'8 dicembre è l'Immacolata, a pranzo il titolare è al banco col negozio pieno"
   ],
   "stato": "da_approvare"
  },
@@ -315,16 +319,17 @@
   "id": "mc-2026-12-08-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-08",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-08-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Quanto costa entrare su MyCity? Niente. Paghi il 10% solo su quello che vendi.",
   "storia": {
    "testo": "Quanto costa entrare su MyCity? Niente. Paghi il 10% solo su quello che vendi.",
@@ -344,7 +349,8 @@
   "etichetta_ai": false,
   "da_confermare": [
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
+   "prende il posto di mc-2026-12-08-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -352,16 +358,17 @@
   "id": "mc-2026-12-09-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-09",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-09-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "La via di MyCity è ancora buia. Ogni vetrina accesa sarà un negozio vero.",
   "storia": {
    "testo": "La via di MyCity è ancora buia. Ogni vetrina accesa sarà un negozio vero.",
@@ -383,26 +390,29 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [],
+  "da_confermare": [
+   "prende il posto di mc-2026-12-09-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
+  ],
   "stato": "da_approvare"
  },
  {
   "id": "mc-2026-12-10-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-10",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-10-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "visite al profilo",
-  "titolo": "Storia 21:00: la domanda del negoziante",
-  "gancio": "La prima vetrina accesa è Pane Quotidiano. Benvenuto su MyCity!",
+  "titolo": "Storia 20:30: la domanda del negoziante",
+  "gancio": "La prima vetrina accesa nella via di MyCity è Pane Quotidiano.",
   "storia": {
-   "testo": "La prima vetrina accesa è Pane Quotidiano. Benvenuto su MyCity!",
+   "testo": "La prima vetrina accesa nella via di MyCity è Pane Quotidiano.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -426,7 +436,8 @@
   "etichetta_ai": false,
   "da_confermare": [
    "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
-   "se Pane Quotidiano non dice sì, il testo diventa «La via di MyCity è ancora buia: la prima vetrina può essere la tua» e la via va a 0",
+   "prende il posto di mc-2026-12-10-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno",
+   "se Pane Quotidiano non dice sì: N = 0 nel generatore, e il testo diventa «Chi entra per primo accende la prima vetrina della via di MyCity»",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
@@ -435,19 +446,20 @@
   "id": "mc-2026-12-11-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-11",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-11-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
-  "gancio": "Chi prepara la pagina del negozio? Noi, in negozio. Tu guardi l'anteprima e dici sì.",
+  "titolo": "Storia 20:30: la domanda del negoziante",
+  "gancio": "Chi prepara la pagina? Noi, in negozio. Tu guardi l'anteprima e dici sì.",
   "storia": {
-   "testo": "Chi prepara la pagina del negozio? Noi, in negozio. Tu guardi l'anteprima e dici sì.",
+   "testo": "Chi prepara la pagina? Noi, in negozio. Tu guardi l'anteprima e dici sì.",
    "adesivo": "domanda",
    "adesivo_testo": "Altre domande?",
    "opzioni": null,
@@ -463,8 +475,8 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)",
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo"
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
+   "prende il posto di mc-2026-12-11-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -472,16 +484,17 @@
   "id": "mc-2026-12-12-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-12",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-12-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Chi consegna? Noi, in bici, fino a 5 km dal tuo negozio.",
   "storia": {
    "testo": "Chi consegna? Noi, in bici, fino a 5 km dal tuo negozio.",
@@ -500,7 +513,8 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna"
+   "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
+   "prende il posto di mc-2026-12-12-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -508,24 +522,25 @@
   "id": "mc-2026-12-13-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-13",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-13-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Un cliente ti ha mai chiesto di portargli la spesa a casa?",
   "storia": {
    "testo": "Un cliente ti ha mai chiesto di portargli la spesa a casa?",
    "adesivo": "sondaggio",
    "adesivo_testo": "La spesa a casa",
    "opzioni": [
-    "Sì, spesso",
-    "Ogni tanto"
+    "Sì",
+    "No"
    ],
    "foto": null
   },
@@ -538,26 +553,29 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [],
+  "da_confermare": [
+   "prende il posto di mc-2026-12-13-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
+  ],
   "stato": "da_approvare"
  },
  {
   "id": "mc-2026-12-14-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-14",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-14-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
-  "gancio": "I clienti restano tuoi: vedi chi ti compra e scarichi i contatti quando vuoi.",
+  "titolo": "Storia 20:30: la domanda del negoziante",
+  "gancio": "I clienti restano tuoi: vedi chi ti compra, quanto spende e l'ultimo ordine.",
   "storia": {
-   "testo": "I clienti restano tuoi: vedi chi ti compra e scarichi i contatti quando vuoi.",
+   "testo": "I clienti restano tuoi: vedi chi ti compra, quanto spende e l'ultimo ordine.",
    "adesivo": "domanda",
    "adesivo_testo": "Altre domande?",
    "opzioni": null,
@@ -573,7 +591,8 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "i clienti sono del negozio, contatti visibili ed esportabili (registro, prodotto.paletti, regola 2): prima di uscire, verificare sul sito che lo scarico dei contatti esista davvero"
+   "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
+   "prende il posto di mc-2026-12-14-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -581,19 +600,20 @@
   "id": "mc-2026-12-15-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-15",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-15-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
-  "gancio": "Un'altra app da imparare? No: una sola, che suona quando arriva un ordine.",
+  "titolo": "Storia 20:30: la domanda del negoziante",
+  "gancio": "Niente app da installare: l'ordine ti arriva per email, e sul telefono se vuoi.",
   "storia": {
-   "testo": "Un'altra app da imparare? No: una sola, che suona quando arriva un ordine.",
+   "testo": "Niente app da installare: l'ordine ti arriva per email, e sul telefono se vuoi.",
    "adesivo": "domanda",
    "adesivo_testo": "Altre domande?",
    "opzioni": null,
@@ -609,65 +629,8 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "il negozio ha un'app minima che mostra solo gli ordini, e approva le anteprime sul sito (registro, prodotto.paletti, regola 3): verificare che l'app sia quella pronta prima di dirlo"
-  ],
-  "stato": "da_approvare"
- },
- {
-  "id": "mc-2026-12-16-campagna",
-  "marchio": "mycity",
-  "giorno": "2026-12-16",
-  "ora": "13:00",
-  "formato": "post",
-  "canali": [
-   "instagram",
-   "facebook",
-   "tiktok"
-  ],
-  "campagna": "piacenza-resta-accesa",
-  "pilastro": "Per chi ha un negozio",
-  "obiettivo": "messaggi ENTRO",
-  "titolo": "La via di MyCity: 16 dicembre",
-  "gancio": "La via di MyCity: 16 dicembre",
-  "slide": [
-   {
-    "titolo": "La via di MyCity: 16 dicembre",
-    "testo": "La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.",
-    "foto": null,
-    "via": {
-     "accese": 1,
-     "nomi": [
-      "Pane Quotidiano"
-     ],
-     "natale": true
-    }
-   }
-  ],
-  "foto_ai": [],
-  "musica": {
-   "umore": "calmo",
-   "bpm": 84
-  },
-  "didascalia": "La via di MyCity, al 16 dicembre.\nPer ora la vetrina accesa è una: Pane Quotidiano, il primo negozio entrato.\n\nHai un negozio, un bar o una bottega a Piacenza? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity.\nScrivi ENTRO in privato: la tua vetrina si accende quando entri.",
-  "testo_tiktok": "La via di MyCity: 16 dicembre: i negozi di Piacenza entrati finora. Il prossimo sei tu? Scrivi ENTRO. #piacenza #negozipiacenza",
-  "hashtag": [
-   "#piacenza",
-   "#negozipiacenza",
-   "#commerciantipiacenza",
-   "#PiacenzaRestaAccesa"
-  ],
-  "cta": "Scrivi ENTRO in privato",
-  "link": null,
-  "primo_commento": null,
-  "etichetta_ai": false,
-  "da_confermare": [
-   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity. La prossima può essere la tua.»; con una sola: «La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.»",
-   "se nessuna attività ha detto sì a comparire, il post non esce: al suo posto la storia delle 21:00 dice «La via di MyCity è ancora buia: la prima vetrina può essere la tua»",
-   "è il secondo post del giorno, alle 13:00: il pezzo del calendario di dicembre resta com'è",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
-   "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "niente app da installare: l'app installabile è spenta al lancio (codice del sito, lib/funzioni-al-lancio.ts, APP_INSTALLABILE_ACCESA = false). Un ordine nuovo arriva con una email e, se il negoziante le attiva, con le notifiche del browser sul telefono, entro 5 minuti (cron send-push ogni 5 minuti). Mai «l'app suona»",
+   "prende il posto di mc-2026-12-15-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -675,43 +638,37 @@
   "id": "mc-2026-12-16-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-16",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-16-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
-  "gancio": "La via di MyCity, oggi. Ogni vetrina accesa è un negozio di Piacenza entrato.",
+  "titolo": "Storia 20:30: la domanda del negoziante",
+  "gancio": "Il cliente può anche ritirare in negozio: per lui niente consegna da pagare.",
   "storia": {
-   "testo": "La via di MyCity, oggi. Ogni vetrina accesa è un negozio di Piacenza entrato.",
+   "testo": "Il cliente può anche ritirare in negozio: per lui niente consegna da pagare.",
    "adesivo": "domanda",
-   "adesivo_testo": "Vuoi accendere la tua?",
+   "adesivo_testo": "Altre domande?",
    "opzioni": null,
-   "foto": null,
-   "via": {
-    "accese": 1,
-    "nomi": [
-     "Pane Quotidiano"
-    ],
-    "natale": true
-   }
+   "foto": null
   },
   "foto_ai": [],
   "musica": null,
   "didascalia": null,
   "testo_tiktok": null,
   "hashtag": [],
-  "cta": "Vuoi accendere la tua?",
+  "cta": "Altre domande?",
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "se nessuna attività ha detto sì a comparire, il testo diventa «La via di MyCity è ancora buia: la prima vetrina può essere la tua» e la via va a 0"
+   "ritiro in negozio acceso dal lancio, gratis per il cliente; il 10% vale anche sul ritiro: registro, ritiro.in-negozio e pricing.commissione",
+   "prende il posto di mc-2026-12-16-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -719,16 +676,17 @@
   "id": "mc-2026-12-17-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-17",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-17-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Dicembre è pieno, lo sappiamo. Scrivi ENTRO adesso: passiamo quando ti è comodo.",
   "storia": {
    "testo": "Dicembre è pieno, lo sappiamo. Scrivi ENTRO adesso: passiamo quando ti è comodo.",
@@ -746,26 +704,29 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [],
+  "da_confermare": [
+   "prende il posto di mc-2026-12-17-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
+  ],
   "stato": "da_approvare"
  },
  {
   "id": "mc-2026-12-18-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-18",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-18-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
-  "gancio": "Cosa c'è nel 10%? La pagina, la cassa, la consegna e i clienti nuovi.",
+  "titolo": "Storia 20:30: la domanda del negoziante",
+  "gancio": "Cosa c'è nel 10%? La tua pagina su MyCity, la cassa e la consegna.",
   "storia": {
-   "testo": "Cosa c'è nel 10%? La pagina, la cassa, la consegna e i clienti nuovi.",
+   "testo": "Cosa c'è nel 10%? La tua pagina su MyCity, la cassa e la consegna.",
    "adesivo": "domanda",
    "adesivo_testo": "Altre domande?",
    "opzioni": null,
@@ -781,7 +742,8 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
+   "prende il posto di mc-2026-12-18-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -789,19 +751,20 @@
   "id": "mc-2026-12-19-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-19",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-19-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
-  "gancio": "Le grandi piattaforme chiedono spesso dal 15 al 30%. MyCity il 10%, con tutto dentro.",
+  "titolo": "Storia 20:30: la domanda del negoziante",
+  "gancio": "Paghi il 10% solo quando vendi. Se non vendi niente, non paghi niente.",
   "storia": {
-   "testo": "Le grandi piattaforme chiedono spesso dal 15 al 30%. MyCity il 10%, con tutto dentro.",
+   "testo": "Paghi il 10% solo quando vendi. Se non vendi niente, non paghi niente.",
    "adesivo": "domanda",
    "adesivo_testo": "Altre domande?",
    "opzioni": null,
@@ -817,8 +780,9 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "le commissioni delle piattaforme di consegna «15-30%» vengono dalla ricerca sul negoziante (CONTESTO_BUSINESS.md, §2.1): nessun marchio nominato",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo",
+   "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
+   "prende il posto di mc-2026-12-19-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -826,24 +790,25 @@
   "id": "mc-2026-12-20-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-20",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-20-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
-  "gancio": "A gennaio il tuo negozio come va?",
+  "titolo": "Storia 20:30: la domanda del negoziante",
+  "gancio": "Quante ore stai al banco in un giorno?",
   "storia": {
-   "testo": "A gennaio il tuo negozio come va?",
+   "testo": "Quante ore stai al banco in un giorno?",
    "adesivo": "sondaggio",
-   "adesivo_testo": "Il tuo gennaio",
+   "adesivo_testo": "Le tue ore al banco",
    "opzioni": [
-    "Più calmo",
-    "Come sempre"
+    "Fino a 8",
+    "Più di 8"
    ],
    "foto": null
   },
@@ -852,27 +817,30 @@
   "didascalia": null,
   "testo_tiktok": null,
   "hashtag": [],
-  "cta": "Il tuo gennaio",
+  "cta": "Le tue ore al banco",
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [],
+  "da_confermare": [
+   "prende il posto di mc-2026-12-20-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
+  ],
   "stato": "da_approvare"
  },
  {
   "id": "mc-2026-12-21-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-21",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-21-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Settimana di Natale: tu pensa al banco. La pagina su MyCity la prepariamo noi.",
   "storia": {
    "testo": "Settimana di Natale: tu pensa al banco. La pagina su MyCity la prepariamo noi.",
@@ -891,7 +859,8 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "la pagina la prepara MyCity, non il negoziante (registro, prodotto.paletti, regola 5)"
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
+   "prende il posto di mc-2026-12-21-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -899,16 +868,17 @@
   "id": "mc-2026-12-22-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-22",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-22-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Chi può entrare? Negozi, bar, ristoranti, artigiani. Le catene no.",
   "storia": {
    "testo": "Chi può entrare? Negozi, bar, ristoranti, artigiani. Le catene no.",
@@ -927,65 +897,8 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "entrano tutte le attività che vendono qualcosa, ristoranti compresi; catene e franchising esclusi: registro, strategia.cliente-core, strategia.segmenti-onboarding"
-  ],
-  "stato": "da_approvare"
- },
- {
-  "id": "mc-2026-12-23-campagna",
-  "marchio": "mycity",
-  "giorno": "2026-12-23",
-  "ora": "13:00",
-  "formato": "post",
-  "canali": [
-   "instagram",
-   "facebook",
-   "tiktok"
-  ],
-  "campagna": "piacenza-resta-accesa",
-  "pilastro": "Per chi ha un negozio",
-  "obiettivo": "messaggi ENTRO",
-  "titolo": "La via di MyCity: 23 dicembre",
-  "gancio": "La via di MyCity: 23 dicembre",
-  "slide": [
-   {
-    "titolo": "La via di MyCity: 23 dicembre",
-    "testo": "La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.",
-    "foto": null,
-    "via": {
-     "accese": 1,
-     "nomi": [
-      "Pane Quotidiano"
-     ],
-     "natale": true
-    }
-   }
-  ],
-  "foto_ai": [],
-  "musica": {
-   "umore": "calmo",
-   "bpm": 84
-  },
-  "didascalia": "La via di MyCity, a due giorni da Natale.\nPer ora la vetrina accesa è una: Pane Quotidiano, il primo negozio entrato.\n\nHai un negozio, un bar o una bottega a Piacenza? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity.\nScrivi ENTRO in privato: la tua vetrina si accende quando entri.",
-  "testo_tiktok": "La via di MyCity: 23 dicembre: i negozi di Piacenza entrati finora. Il prossimo sei tu? Scrivi ENTRO. #piacenza #negozipiacenza",
-  "hashtag": [
-   "#piacenza",
-   "#negozipiacenza",
-   "#commerciantipiacenza",
-   "#PiacenzaRestaAccesa"
-  ],
-  "cta": "Scrivi ENTRO in privato",
-  "link": null,
-  "primo_commento": null,
-  "etichetta_ai": false,
-  "da_confermare": [
-   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity. La prossima può essere la tua.»; con una sola: «La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.»",
-   "se nessuna attività ha detto sì a comparire, il post non esce: al suo posto la storia delle 21:00 dice «La via di MyCity è ancora buia: la prima vetrina può essere la tua»",
-   "è il secondo post del giorno, alle 13:00: il pezzo del calendario di dicembre resta com'è",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
-   "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "entrano tutte le attività che vendono qualcosa, ristoranti compresi; catene e franchising esclusi: registro, strategia.cliente-core, strategia.segmenti-onboarding",
+   "prende il posto di mc-2026-12-22-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -993,43 +906,37 @@
   "id": "mc-2026-12-23-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-23",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-23-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
-  "gancio": "La via di Natale. Ogni vetrina accesa è un negozio di Piacenza.",
+  "titolo": "Storia 20:30: la domanda del negoziante",
+  "gancio": "Quando arrivano i soldi? Ogni lunedì, col bonifico della settimana prima.",
   "storia": {
-   "testo": "La via di Natale. Ogni vetrina accesa è un negozio di Piacenza.",
+   "testo": "Quando arrivano i soldi? Ogni lunedì, col bonifico della settimana prima.",
    "adesivo": "domanda",
-   "adesivo_testo": "Manca la tua?",
+   "adesivo_testo": "Altre domande?",
    "opzioni": null,
-   "foto": null,
-   "via": {
-    "accese": 1,
-    "nomi": [
-     "Pane Quotidiano"
-    ],
-    "natale": true
-   }
+   "foto": null
   },
   "foto_ai": [],
   "musica": null,
   "didascalia": null,
   "testo_tiktok": null,
   "hashtag": [],
-  "cta": "Manca la tua?",
+  "cta": "Altre domande?",
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "se nessuna attività ha detto sì a comparire, il testo diventa «La via di MyCity è ancora buia: la prima vetrina può essere la tua» e la via va a 0"
+   "ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette",
+   "prende il posto di mc-2026-12-23-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -1037,16 +944,17 @@
   "id": "mc-2026-12-24-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-24",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-24-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "visite al profilo",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Vigilia: grazie a chi tiene aperto fino a stasera.",
   "storia": {
    "testo": "Vigilia: grazie a chi tiene aperto fino a stasera.",
@@ -1064,23 +972,26 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [],
+  "da_confermare": [
+   "prende il posto di mc-2026-12-24-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
+  ],
   "stato": "da_approvare"
  },
  {
   "id": "mc-2026-12-25-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-25",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-25-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "visite al profilo",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Buon Natale da MyCity a tutti i negozi di Piacenza.",
   "storia": {
    "testo": "Buon Natale da MyCity a tutti i negozi di Piacenza.",
@@ -1098,23 +1009,26 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [],
+  "da_confermare": [
+   "prende il posto di mc-2026-12-25-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
+  ],
   "stato": "da_approvare"
  },
  {
   "id": "mc-2026-12-26-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-26",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-26-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Santo Stefano: a gennaio la gente esce meno. Il telefono, invece, lo guarda sempre.",
   "storia": {
    "testo": "Santo Stefano: a gennaio la gente esce meno. Il telefono, invece, lo guarda sempre.",
@@ -1132,26 +1046,29 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [],
+  "da_confermare": [
+   "prende il posto di mc-2026-12-26-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
+  ],
   "stato": "da_approvare"
  },
  {
   "id": "mc-2026-12-27-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-27",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-27-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
-  "gancio": "Un cliente ordina la sera, tu prepari quando apri. Noi consegniamo nella fascia scelta.",
+  "titolo": "Storia 20:30: la domanda del negoziante",
+  "gancio": "Un cliente può ordinare la sera, tu prepari quando apri. Consegniamo noi.",
   "storia": {
-   "testo": "Un cliente ordina la sera, tu prepari quando apri. Noi consegniamo nella fascia scelta.",
+   "testo": "Un cliente può ordinare la sera, tu prepari quando apri. Consegniamo noi.",
    "adesivo": "domanda",
    "adesivo_testo": "Altre domande?",
    "opzioni": null,
@@ -1167,7 +1084,9 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna"
+   "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
+   "ordini consegnati finora: 0. Si dice «i clienti possono ordinare», mai «ordinano»: è una possibilità, non una cosa già successa",
+   "prende il posto di mc-2026-12-27-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -1175,16 +1094,17 @@
   "id": "mc-2026-12-28-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-28",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-28-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Ultima settimana dell'anno: la prossima vetrina accesa può essere la tua.",
   "storia": {
    "testo": "Ultima settimana dell'anno: la prossima vetrina accesa può essere la tua.",
@@ -1202,23 +1122,26 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [],
+  "da_confermare": [
+   "prende il posto di mc-2026-12-28-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
+  ],
   "stato": "da_approvare"
  },
  {
   "id": "mc-2026-12-29-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-29",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-29-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Cosa ti frena dall'entrare su MyCity? Scrivilo: rispondiamo a tutti.",
   "storia": {
    "testo": "Cosa ti frena dall'entrare su MyCity? Scrivilo: rispondiamo a tutti.",
@@ -1236,64 +1159,8 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [],
-  "stato": "da_approvare"
- },
- {
-  "id": "mc-2026-12-30-campagna",
-  "marchio": "mycity",
-  "giorno": "2026-12-30",
-  "ora": "13:00",
-  "formato": "post",
-  "canali": [
-   "instagram",
-   "facebook",
-   "tiktok"
-  ],
-  "campagna": "piacenza-resta-accesa",
-  "pilastro": "Per chi ha un negozio",
-  "obiettivo": "messaggi ENTRO",
-  "titolo": "La via di MyCity: 30 dicembre",
-  "gancio": "La via di MyCity: 30 dicembre",
-  "slide": [
-   {
-    "titolo": "La via di MyCity: 30 dicembre",
-    "testo": "La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.",
-    "foto": null,
-    "via": {
-     "accese": 1,
-     "nomi": [
-      "Pane Quotidiano"
-     ],
-     "natale": true
-    }
-   }
-  ],
-  "foto_ai": [],
-  "musica": {
-   "umore": "calmo",
-   "bpm": 84
-  },
-  "didascalia": "La via di MyCity, l'ultimo mercoledì del 2026.\nPer ora la vetrina accesa è una: Pane Quotidiano, il primo negozio entrato.\n\nHai un negozio, un bar o una bottega a Piacenza? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity.\nScrivi ENTRO in privato: la tua vetrina si accende quando entri.",
-  "testo_tiktok": "La via di MyCity: 30 dicembre: i negozi di Piacenza entrati finora. Il prossimo sei tu? Scrivi ENTRO. #piacenza #negozipiacenza",
-  "hashtag": [
-   "#piacenza",
-   "#negozipiacenza",
-   "#commerciantipiacenza",
-   "#PiacenzaRestaAccesa"
-  ],
-  "cta": "Scrivi ENTRO in privato",
-  "link": null,
-  "primo_commento": null,
-  "etichetta_ai": false,
   "da_confermare": [
-   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity. La prossima può essere la tua.»; con una sola: «La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.»",
-   "se nessuna attività ha detto sì a comparire, il post non esce: al suo posto la storia delle 21:00 dice «La via di MyCity è ancora buia: la prima vetrina può essere la tua»",
-   "è il secondo post del giorno, alle 13:00: il pezzo del calendario di dicembre resta com'è",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)",
-   "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
-   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre sito, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo"
+   "prende il posto di mc-2026-12-29-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  },
@@ -1301,63 +1168,20 @@
   "id": "mc-2026-12-30-storia-4",
   "marchio": "mycity",
   "giorno": "2026-12-30",
-  "ora": "21:00",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-30-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
-  "gancio": "La via a fine anno. Ogni vetrina accesa è un negozio che ha detto sì.",
+  "titolo": "Storia 20:30: la domanda del negoziante",
+  "gancio": "Fine anno: scrivi ENTRO, e a gennaio passiamo noi in negozio.",
   "storia": {
-   "testo": "La via a fine anno. Ogni vetrina accesa è un negozio che ha detto sì.",
-   "adesivo": "domanda",
-   "adesivo_testo": "La prossima è la tua?",
-   "opzioni": null,
-   "foto": null,
-   "via": {
-    "accese": 1,
-    "nomi": [
-     "Pane Quotidiano"
-    ],
-    "natale": true
-   }
-  },
-  "foto_ai": [],
-  "musica": null,
-  "didascalia": null,
-  "testo_tiktok": null,
-  "hashtag": [],
-  "cta": "La prossima è la tua?",
-  "link": null,
-  "primo_commento": null,
-  "etichetta_ai": false,
-  "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
-   "se nessuna attività ha detto sì a comparire, il testo diventa «La via di MyCity è ancora buia: la prima vetrina può essere la tua» e la via va a 0"
-  ],
-  "stato": "da_approvare"
- },
- {
-  "id": "mc-2026-12-31-storia-4",
-  "marchio": "mycity",
-  "giorno": "2026-12-31",
-  "ora": "21:00",
-  "formato": "storia",
-  "canali": [
-   "instagram",
-   "facebook"
-  ],
-  "campagna": "piacenza-resta-accesa",
-  "pilastro": "Per chi ha un negozio",
-  "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
-  "gancio": "Stasera si brinda. Nel 2027 accendi anche la tua vetrina: scrivi ENTRO.",
-  "storia": {
-   "testo": "Stasera si brinda. Nel 2027 accendi anche la tua vetrina: scrivi ENTRO.",
+   "testo": "Fine anno: scrivi ENTRO, e a gennaio passiamo noi in negozio.",
    "adesivo": "domanda",
    "adesivo_testo": "Scrivi ENTRO",
    "opzioni": null,
@@ -1372,23 +1196,64 @@
   "link": null,
   "primo_commento": null,
   "etichetta_ai": false,
-  "da_confermare": [],
+  "da_confermare": [
+   "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
+   "prende il posto di mc-2026-12-30-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
+  ],
   "stato": "da_approvare"
  },
  {
-  "id": "mc-2027-01-01-storia-4",
+  "id": "mc-2026-12-31-storia-4",
   "marchio": "mycity",
-  "giorno": "2027-01-01",
-  "ora": "21:00",
+  "giorno": "2026-12-31",
+  "ora": "20:30",
   "formato": "storia",
   "canali": [
    "instagram",
    "facebook"
   ],
   "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-31-storia-3",
+  "pilastro": "Per chi ha un negozio",
+  "obiettivo": "visite al profilo",
+  "titolo": "Storia 20:30: la domanda del negoziante",
+  "gancio": "Buon anno da MyCity. Ci sentiamo a gennaio.",
+  "storia": {
+   "testo": "Buon anno da MyCity. Ci sentiamo a gennaio.",
+   "adesivo": "nessuno",
+   "adesivo_testo": null,
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Guarda il feed",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "prende il posto di mc-2026-12-31-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-01-storia-4",
+  "marchio": "mycity",
+  "giorno": "2027-01-01",
+  "ora": "20:30",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2027-01-01-storia-3",
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
-  "titolo": "Storia 21:00: la domanda del negoziante",
+  "titolo": "Storia 20:30: la domanda del negoziante",
   "gancio": "Buon 2027. Il 6 gennaio le luci di Natale si spengono. La tua vetrina?",
   "storia": {
    "testo": "Buon 2027. Il 6 gennaio le luci di Natale si spengono. La tua vetrina?",
@@ -1407,7 +1272,8 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune"
+   "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
+   "prende il posto di mc-2027-01-01-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno"
   ],
   "stato": "da_approvare"
  }

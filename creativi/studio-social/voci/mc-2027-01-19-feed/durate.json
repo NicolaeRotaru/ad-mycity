@@ -2,16 +2,16 @@
  "modello": "kokoro-82m-v1.0 (Apache 2.0) · if_sara",
  "durate": [
   1.881,
-  2.769,
-  3.318,
+  3.004,
+  3.605,
   4.336,
   3.03,
   2.795
  ],
  "testi": [
   "Un'altra app da imparare? No.",
-  "Ne hai una sola, che suona quando arriva un ordine.",
-  "Mostra solo gli ordini. Niente gestionali da imparare.",
+  "Niente da installare: l'ordine ti arriva per email.",
+  "E con un avviso sul telefono, se lo attivi. Niente gestionali.",
   "La pagina del negozio la prepariamo noi. Tu guardi l'anteprima e dici sì.",
   "Tu continui a fare quello che sai fare: stare al banco.",
   "Scrivi ENTRO in privato. Passiamo noi in negozio."
