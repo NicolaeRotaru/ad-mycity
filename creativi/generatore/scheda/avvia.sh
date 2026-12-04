@@ -5,7 +5,7 @@
 # Le versioni fissate stanno in lavoro.json (campo programmi), scritte da lib/modelli.mjs.
 #
 # PRIMA di installare qualsiasi cosa accende il GUARDIANO: un processo a parte (esegui.py --guardiano) che, quando i minuti
-# pagati dal tetto sono finiti (più 60 s di tolleranza), spegne la scheda con `vastai stop instance`, qualunque cosa succeda a
+# pagati dal tetto sono finiti (più 60 s di tolleranza), DISTRUGGE la scheda con `vastai destroy instance` (una scheda solo ferma paga ancora il disco), qualunque cosa succeda a
 # esegui.py. Senza la possibilità di spegnere (mancano CONTAINER_ID o CONTAINER_API_KEY, che vast.ai mette nell'ambiente
 # dell'istanza) NON PARTE (uscita 3): il tetto varrebbe solo se qualcuno spegne la scheda a mano.
 # Si lancia così:   PREZZO_ORA=0.45 bash scheda/avvia.sh      (il prezzo vero all'ora della scheda noleggiata)
@@ -31,16 +31,19 @@ if [ -z "${CONTAINER_ID:-}" ] || [ -z "${CONTAINER_API_KEY:-}" ] || ! command -v
   if [ "${SPEGNIMENTO_A_MANO:-}" != "si" ]; then
     grosso "❌ LA SCHEDA NON SI PUÒ SPEGNERE DA SOLA: mancano CONTAINER_ID, CONTAINER_API_KEY o il programma vastai." \
            "Non parto: il tetto varrebbe solo se qualcuno la spegne a mano." \
-           "Per spegnerla a mano, dal tuo computer:  vastai stop instance <ID dell'istanza>" \
+           "Per spegnerla a mano, dal tuo computer:  vastai destroy instance <ID dell'istanza>" \
            "Se vuoi partire lo stesso, e ti impegni a spegnerla tu:  SPEGNIMENTO_A_MANO=si PREZZO_ORA=$PREZZO_ORA bash scheda/avvia.sh"
     exit 3
   fi
-  grosso "⚠️  SPEGNIMENTO A MANO: nessuno spegne questa scheda al posto tuo." "Quando hai finito:  vastai stop instance <ID dell'istanza>"
+  grosso "⚠️  SPEGNIMENTO A MANO: nessuno spegne questa scheda al posto tuo." "Quando hai finito:  vastai destroy instance <ID dell'istanza>"
 fi
 # la scheda costa da quando è accesa, non da quando parte questo script: si parte dall'avvio del contenitore (PID 1)
 DA_QUANTO="$(ps -o etimes= -p 1 2>/dev/null | tr -d ' ' || true)"
 ACCESO_ALLE="${ACCESO_ALLE:-$(( $(date +%s) - ${DA_QUANTO:-0} ))}"
 echo "$ACCESO_ALLE" > "$LAVORO/acceso-alle"
+if [ "${GUARDIANO_GIA_ACCESO:-}" = "1" ] && [ -f "$LAVORO/guardiano.json" ]; then
+  : # già acceso da una prima chiamata con SOLO_GUARDIANO=1 (lancio.sh lo accende prima di apt e dei download): non se ne accende un secondo
+else
 rm -f "$LAVORO/guardiano.json"
 setsid nohup python3 "$QUI/esegui.py" --guardiano --lavoro "$LAVORO/lavoro.json" --prezzo-ora "$PREZZO_ORA" --acceso-alle "$ACCESO_ALLE" \
   --margine-s "${MARGINE_S:-60}" --riprova-s "${RIPROVA_S:-20}" > "$LAVORO/guardiano.log" 2>&1 < /dev/null &
@@ -48,6 +51,7 @@ for i in $(seq 1 50); do
   [ -f "$LAVORO/guardiano.json" ] && break
   sleep 0.1
 done
+fi
 if [ ! -f "$LAVORO/guardiano.json" ]; then
   grosso "❌ IL GUARDIANO NON SI È ACCESO: guarda $LAVORO/guardiano.log" "Non parto."
   exit 3

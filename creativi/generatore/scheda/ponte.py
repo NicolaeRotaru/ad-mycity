@@ -5,8 +5,9 @@
 #   /<S>/esegui          lancia `bash /work/avvia.sh` in sottofondo (una volta sola)
 #   /<S>/stato           rimanda /work/out/stato.json e la coda del registro
 #   /<S>/file/<percorso> rimanda /work/out/<percorso>
-# Se nessuno chiama per 40 minuti, il server spegne il contenitore: è la cintura di sicurezza se il contenitore dell'AD
-# si perde. La macchina va comunque DISTRUTTA da fuori (vast-genera.mjs lo fa sempre, anche in caso di errore).
+# Se nessuno chiama per 20 minuti (lancia.mjs chiama ogni 30 secondi), il server DISTRUGGE l'istanza con la chiave dell'istanza:
+# è la cintura di sicurezza se il contenitore dell'AD si perde (terzo collaudo, L2). Modificato dal ponte provato il 3-4/12: era 40
+# minuti e kill -TERM 1, che dentro un contenitore non ferma niente. La macchina va comunque DISTRUTTA da fuori (lancia.mjs).
 import base64, json, os, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -16,12 +17,36 @@ os.makedirs(W + "/out", exist_ok=True)
 ultimo = [time.time()]
 lanciato = [False]
 
+SIL = float(os.environ.get("SILENZIO_S", 20 * 60))
+
+def distruggi():
+    # DISTRUGGE l'istanza con la chiave che vast.ai mette da sola nell'istanza (CONTAINER_API_KEY: agisce solo su questa istanza).
+    # Una scheda solo ferma paga ancora il disco. Se non si riesce, si prova kill -TERM 1 (speranza, non garanzia).
+    import urllib.request
+    e = dict(os.environ)
+    try:
+        for r in open("/proc/1/environ", "rb").read().split(b"\0"):
+            k, _, v = r.decode(errors="replace").partition("=")
+            if k in ("CONTAINER_ID", "CONTAINER_API_KEY") and not e.get(k):
+                e[k] = v
+    except Exception:
+        pass
+    if e.get("CONTAINER_ID") and e.get("CONTAINER_API_KEY"):
+        for _ in range(6):
+            try:
+                urllib.request.urlopen(urllib.request.Request(e.get("VAST_API", "https://console.vast.ai/api/v0") + "/instances/" + e["CONTAINER_ID"] + "/", method="DELETE", headers={"Authorization": "Bearer " + e["CONTAINER_API_KEY"]}), timeout=30)
+                return
+            except Exception:
+                time.sleep(min(10, SIL))
+    os.system("kill -TERM 1")
+
 def guardia():
     while True:
-        time.sleep(60)
-        if time.time() - ultimo[0] > 40 * 60:
+        time.sleep(min(60, max(0.05, SIL / 5)))
+        if time.time() - ultimo[0] > SIL:
             open(W + "/out/spento-per-silenzio.txt", "w").write(time.ctime())
-            os.system("kill -TERM 1")
+            distruggi()
+            ultimo[0] = time.time()
 
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a):

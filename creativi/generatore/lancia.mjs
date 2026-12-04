@@ -23,7 +23,7 @@
 //
 // Per le prove (test/lancia.test.mjs): VAST_API, PONTE_URL, LANCIA_SONDA_MS, LANCIA_PAUSA_MS, LANCIA_TEMPO_X (moltiplica il tempo
 // trascorso nel conto dei soldi). In produzione non si toccano.
-import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, renameSync, readdirSync, statSync, openSync, closeSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync, rmSync, renameSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -54,12 +54,49 @@ const PORTA = 8080;
 const ETICHETTA = 'mycity-generatore';
 const GB_EXTRA = 4; // ComfyUI, pip, git: traffico oltre ai modelli
 const ora = () => new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome' });
-const log = (...m) => console.log(`[${ora()}]`, ...m);
+// Terzo collaudo, L1: il registro va anche su un file, e un'uscita chiusa (EPIPE) o un terminale chiuso (SIGHUP) NON fanno cadere
+// il programma: è lui che deve arrivare in fondo e distruggere la macchina.
+let FILE_LOG = null;
+const BLOCCO = ENV.LANCIA_BLOCCO || join(DIR, '.lancia.blocco'); // uno solo per tutto il generatore: un solo noleggio alla volta
+const testoDi = (m) => m.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ');
+const log = (...m) => {
+  const riga = `[${ora()}] ${testoDi(m)}`;
+  try { console.log(riga); } catch { /* uscita chiusa */ }
+  if (FILE_LOG) { try { appendFileSync(FILE_LOG, riga + '\n'); } catch { /* disco */ } }
+};
+for (const f of [process.stdout, process.stderr]) f.on('error', () => { /* EPIPE: si va avanti */ });
+process.on('SIGPIPE', () => { /* ignorato */ });
+const TO = (ms) => (ENV.LANCIA_TIMEOUT_MS ? Number(ENV.LANCIA_TIMEOUT_MS) : ms); // tempo massimo di ogni chiamata di rete (L8)
 const dorme = (ms) => new Promise((r) => setTimeout(r, ms * PAUSA_X));
 const dormeVero = (ms) => new Promise((r) => setTimeout(r, ms));
-const fermo = (msg, codice = 2) => { console.error(`❌ ${msg}`); process.exit(codice); };
+const fermo = (msg, codice = 2) => { try { console.error(`❌ ${msg}`); } catch { /* uscita chiusa */ } process.exit(codice); };
 
 // ---------- 0. gli argomenti e il lavoro ----------
+// --stato: dice da fuori a che punto è un lancio e quanto ha speso (legge il blocco, il registro e l'API; non tocca niente)
+if (ha('stato')) {
+  let b = null;
+  try { b = JSON.parse(readFileSync(BLOCCO, 'utf8')); } catch { /* nessun blocco */ }
+  const dl = (x) => `${Number(x).toFixed(2)} $`;
+  if (!b || typeof b !== 'object') console.log('Nessun lancio in corso: non c\'è il file di blocco (' + BLOCCO + ').');
+  else {
+    let viva = false;
+    try { process.kill(b.pid, 0); viva = true; } catch (e) { viva = e.code === 'EPERM'; }
+    console.log(`Lancio ${viva ? 'IN CORSO' : 'MORTO (il programma non c\'è più)'} · pid ${b.pid} · partito ${b.inizio} · lavoro ${b.cartella}`);
+    console.log(`Macchina: ${b.id ?? 'non ancora noleggiata'}${b.gpu ? ` (${b.gpu})` : ''} · fase: ${b.fase || '(prima del noleggio)'} · tetto ${b.tetto} $, credito di partenza ${dl(b.credito_prima)}`);
+    if (b.t0 && b.prezzo) {
+      const ore = ((Date.now() - b.t0) / 3600e3) * TEMPO_X;
+      console.log(`Acceso da ${Math.round(ore * 60)} min a ${Number(b.prezzo).toFixed(3)} $/h: speso circa ${dl(ore * b.prezzo + (b.traffico || 0))} (scheda ${dl(ore * b.prezzo)} + traffico ${dl(b.traffico || 0)}) su un tetto di ${b.tetto} $.`);
+    }
+    if (!viva && b.id) console.log(`ATTENZIONE: il programma è morto e la macchina ${b.id} può essere ancora accesa. Il prossimo «lancia.mjs … --via» la distrugge per prima, oppure: vastai destroy instance ${b.id}`);
+    try { console.log('Ultime righe del registro:\n' + readFileSync(b.log || join(b.cartella, 'lancia.log'), 'utf8').trim().split('\n').slice(-6).join('\n')); } catch { console.log('(registro non letto)'); }
+  }
+  try {
+    console.log(`Credito vast.ai adesso: ${dl((await vast('GET', '/users/current/')).credit)}`);
+    const m = (await vast('GET', `${VAST_V1}/instances/`)).instances || [];
+    console.log(m.length ? `Macchine accese su vast.ai: ${m.map((i) => `${i.id} (${i.gpu_name || '?'}, ${i.label || 'senza etichetta'}, ${Number(i.dph_total || 0).toFixed(3)} $/h)`).join('; ')}` : 'Nessuna macchina accesa su vast.ai.');
+  } catch (e) { console.log('vast.ai non letto:', e.message); }
+  process.exit(0);
+}
 const cartella = argv[0] && !argv[0].startsWith('--') ? resolve(argv[0]) : null;
 if (!cartella || !existsSync(join(cartella, 'lavoro.json'))) fermo('Uso: node lancia.mjs lavori/<id> --tetto <dollari> --credito-minimo <dollari> [--max-prezzo 1] [--via]\n   (la cartella deve avere lavoro.json: la scrive «genera.mjs prepara»)');
 const L = JSON.parse(readFileSync(join(cartella, 'lavoro.json'), 'utf8'));
@@ -78,22 +115,41 @@ const MIN_RAM = num('min-ram', 48);
 
 // ---------- 1. vast.ai (stesso codice provato di vast-genera.mjs) ----------
 async function vast(metodo, percorso, corpo) {
-  const r = await fetch(percorso.startsWith('http') ? percorso : VAST + percorso, {
-    method: metodo, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer il-proxy-mette-quella-vera' },
-    body: corpo ? JSON.stringify(corpo) : undefined,
-  });
-  const t = await r.text();
-  let j; try { j = JSON.parse(t); } catch { j = { testo: t.slice(0, 300) }; }
-  if (!r.ok) throw new Error(`vast ${metodo} ${percorso.slice(0, 60)}: ${r.status} ${t.slice(0, 300)}`);
-  return j;
+  // L8/L9: ogni chiamata ha un tempo massimo; un 429 (troppe richieste) si riprova con attese crescenti; per GET e DELETE si
+  // riprovano anche gli errori di rete e i 5xx (un PUT di noleggio no: se è arrivato, la macchina c'è e la trova la chiusura).
+  for (let k = 0; ; k++) {
+    let r, t;
+    try {
+      r = await fetch(percorso.startsWith('http') ? percorso : VAST + percorso, {
+        method: metodo, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer il-proxy-mette-quella-vera' },
+        body: corpo ? JSON.stringify(corpo) : undefined, signal: AbortSignal.timeout(TO(60000)),
+      });
+      t = await r.text();
+    } catch (e) {
+      if (metodo !== 'PUT' && k < 3) { await dorme(3000 * 2 ** k); continue; }
+      throw new Error(`vast ${metodo} ${percorso.slice(0, 60)}: ${e.message}`);
+    }
+    if ((r.status === 429 && k < 6) || (metodo !== 'PUT' && r.status >= 500 && k < 3)) { await dorme(Math.min(60000, 2000 * 2 ** k)); continue; }
+    let j; try { j = JSON.parse(t); } catch { j = { testo: t.slice(0, 300) }; }
+    if (!r.ok) throw new Error(`vast ${metodo} ${percorso.slice(0, 60)}: ${r.status} ${t.slice(0, 300)}`);
+    return j;
+  }
 }
 const credito = async () => (await vast('GET', '/users/current/')).credit;
+const elencoMacchine = async () => (await vast('GET', `${VAST_V1}/instances/`)).instances || [];
 const FILE_SCARTATE = join(DIR, 'schede-scartate.json');
 const leggiScartate = () => { try { return JSON.parse(readFileSync(FILE_SCARTATE, 'utf8')); } catch { return {}; } };
 function segnaScartata(o, motivo) {
   const x = leggiScartate();
   x[o.machine_id] = { gpu: o.gpu_name, luogo: o.geolocation, motivo: String(motivo).slice(0, 200), quando: ora() };
   writeFileSync(FILE_SCARTATE, JSON.stringify(x, null, 1));
+}
+// L3: dph_total di vast.ai è calcolato con 8 GB di disco; noi ne noleggiamo MIN_DISCO. Prezzo pieno = prezzo base + disco intero all'ora
+// (storage_cost è in $ per GB al mese, 720 ore). Se i campi mancano si resta su dph_total.
+function prezzoPieno(o) {
+  const base = Number.isFinite(o.dph_base) ? o.dph_base : o.dph_total - (o.storage_total_cost || 0);
+  const disco = Number.isFinite(o.storage_cost) ? (o.storage_cost * MIN_DISCO) / 720 : (o.storage_total_cost || 0);
+  return base + disco;
 }
 async function offerte() {
   const q = {
@@ -105,7 +161,8 @@ async function offerte() {
   const j = await vast('GET', `/bundles/?q=${encodeURIComponent(JSON.stringify(q))}`);
   const scartate = leggiScartate();
   // niente host in Cina, Hong Kong e Russia (Hugging Face lento o bloccato); le GB10 hanno un processore ARM e le CMP sono da mining
-  return (j.offers || []).filter((o) => !/\b(CN|HK|RU)\b/.test(o.geolocation || '') && /RTX PRO|L40|A40|A6000|6000Ada|5880Ada|A100|H100|RTX 3090|RTX 4090|RTX 5090|RTX A5000|RTX 4080/.test(o.gpu_name || '') && !/CMP/.test(o.gpu_name || '') && !scartate[o.machine_id]);
+  for (const o of j.offers || []) o.pieno = prezzoPieno(o);
+  return (j.offers || []).filter((o) => o.pieno <= MAX_PREZZO && !/\b(CN|HK|RU)\b/.test(o.geolocation || '') && /RTX PRO|L40|A40|A6000|6000Ada|5880Ada|A100|H100|RTX 3090|RTX 4090|RTX 5090|RTX A5000|RTX 4080/.test(o.gpu_name || '') && !/CMP/.test(o.gpu_name || '') && !scartate[o.machine_id]);
 }
 // velocità rispetto alla RTX 5090 su cui il preventivo del lavoro è fatto (STIME, non misure)
 const VELOCITA = [[/H100/, 1.3], [/RTX 5090/, 1], [/RTX PRO 6000/, 1], [/6000Ada|L40S/, 0.85], [/RTX 4090/, 0.8], [/A100/, 0.8], [/RTX PRO 5000|5880Ada|L40\b/, 0.75], [/A40|A6000/, 0.45]];
@@ -114,7 +171,7 @@ const costoGb = (o) => (o.inet_down_cost || 0) * GB_MODELLI;
 // costo atteso su QUESTA scheda, col suo prezzo vero (dph_total dell'offerta) e il suo traffico
 function stima(o) {
   const minuti = PREV.minuti / velocita(o);
-  const costoOre = (minuti / 60) * o.dph_total;
+  const costoOre = (minuti / 60) * o.pieno;
   const traffico = costoGb(o);
   return { minuti, minutiEsegui: PREV.minutiEsegui / velocita(o), costoOre, traffico, totale: costoOre + traffico };
 }
@@ -128,18 +185,18 @@ function preparaPacco() {
   const tgz = execFileSync('tar', ['-czf', '-', '-C', cartella, '--exclude=__pycache__', '--exclude=*.pyc', '--exclude=esito.json', '--exclude=uscite', ...dentro], { maxBuffer: 1 << 30 });
   const elenco = execFileSync('tar', ['-tzvf', '-'], { input: tgz, encoding: 'utf8' }).trim().split('\n');
   // nessun segreto sulla scheda: si cerca nei file di testo del pacco e dei file che si caricano a parte
-  const sospetto = /(sk-[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_-]{25,}\.[A-Za-z0-9_-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|(api[_-]?key|secret|token|password)\s*[:=]\s*['"][A-Za-z0-9_\-+/=]{16,}['"])/i;
+  const sospetto = /(sk-[A-Za-z0-9_-]{16,}|sk_(live|test)_[A-Za-z0-9]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{12,}|xox[abprs]-[A-Za-z0-9-]{10,}|hf_[A-Za-z0-9]{20,}|re_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{25,}|-----BEGIN [A-Z ]*PRIVATE KEY|\bBearer\s+[A-Za-z0-9._~+\/=-]{16,}|\b[a-f0-9]{64}\b|(api[_-]?key|apikey|secret|token|passw(or)?d|authorization)["']?\s*[:=]\s*["']?[A-Za-z0-9_\-+\/=.]{12,})/i;
   const testo = execFileSync('tar', ['-xzOf', '-', '--wildcards', '--exclude=*.png', '--exclude=*.jpg', '--exclude=*.jpeg', '--exclude=*.mp4', '--exclude=*.webp'], { input: tgz, encoding: 'latin1', maxBuffer: 1 << 30 });
   const m = testo.match(sospetto);
   if (m) fermo(`il pacco da caricare sulla scheda contiene qualcosa che somiglia a una chiave («${m[0].slice(0, 12)}…»): non lo carico. Toglila e riprova.`);
   return { tgz, elenco };
 }
 const lettura = (p) => readFileSync(join(DIR, 'scheda', p));
-function avviaSh(prezzo) {
+function avviaSh(prezzo, trafficoVero) {
   // il prezzo è quello VERO dell'istanza noleggiata, mai una stima; controllato qui prima di scriverlo
   const errore = controllaPrezzoOra(prezzo);
   if (errore) throw new Error(errore);
-  return Buffer.from(`#!/bin/bash\nexport PREZZO_ORA=${prezzo}\nexport LAVORO_ID=${String(L.id).replace(/[^\w.-]/g, '_')}\n${lettura('lancio.sh').toString('utf8')}`);
+  return Buffer.from(`#!/bin/bash\nexport PREZZO_ORA=${prezzo}\nexport TRAFFICO_VERO=${Number(trafficoVero).toFixed(4)}\nexport MARGINE_S=600\nexport LAVORO_ID=${String(L.id).replace(/[^\w.-]/g, '_')}\n${lettura('lancio.sh').toString('utf8')}`);
 }
 const onstartDi = (S) => {
   const pontePy = gzipSync(lettura('ponte.py')).toString('base64');
@@ -148,6 +205,25 @@ const onstartDi = (S) => {
 const LIMITE_ONSTART = 4000;
 
 // ---------- 3. preventivo e scelta della scheda (vale anche senza --via) ----------
+// L1: se un lancio precedente è morto (SIGKILL, corrente staccata) la sua macchina può essere ancora accesa. Prima di tutto si distrugge:
+// quella scritta nel blocco e ogni macchina con la nostra etichetta. Il blocco di un lancio ancora vivo ferma questo.
+async function pulisciOrfane() {
+  let vecchio = null;
+  try { const t = readFileSync(BLOCCO, 'utf8'); try { vecchio = JSON.parse(t); } catch { vecchio = null; } if (typeof vecchio !== 'object' || vecchio === null) vecchio = { pid: Number(t) }; } catch { /* nessun blocco */ }
+  if (vecchio) {
+    let viva = false;
+    if (vecchio.pid && vecchio.pid !== process.pid) { try { process.kill(vecchio.pid, 0); viva = true; } catch (e) { viva = e.code === 'EPERM'; } }
+    if (viva) fermo(`c'è già un lancio in corso (pid ${vecchio.pid}, blocco ${BLOCCO}): un solo lancio alla volta. Guarda: node lancia.mjs --stato`, 1);
+    log(`Trovato il blocco di un lancio morto (pid ${vecchio.pid}, macchina ${vecchio.id ?? 'nessuna'}): ${vecchio.id ? 'distruggo la sua macchina prima di tutto' : 'lo archivio'}.`);
+    if (vecchio.id && !(await distruggiId(vecchio.id))) fermo(`non riesco a distruggere la macchina ${vecchio.id} del lancio morto: toglila a mano (vastai destroy instance ${vecchio.id}) e riprova.`, 4);
+    renameSync(BLOCCO, `${BLOCCO}.morto-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}`); // non si cancella: si archivia
+  }
+  for (const i of await elencoMacchine()) if (i.label === ETICHETTA) {
+    log(`Trovata la macchina ${i.id} con la nostra etichetta «${ETICHETTA}» e nessun lancio vivo: la distruggo prima di tutto.`);
+    if (!(await distruggiId(i.id))) fermo(`non riesco a distruggere la macchina ${i.id}: toglila a mano (vastai destroy instance ${i.id}) e riprova.`, 4);
+  }
+}
+if (VIA) { FILE_LOG = join(cartella, 'lancia.log'); await pulisciOrfane(); }
 const prima = await credito();
 log(`Credito vast.ai prima: ${dollari(prima)} (tetto di questo lavoro: ${TETTO} $${Number.isFinite(CREDITO_MIN) ? `, credito minimo ${CREDITO_MIN} $` : ', credito minimo NON dato: con --via è obbligatorio'})`);
 log(`Lavoro «${L.id}»: tetto scritto ${L.tetto} $, preventivo del lavoro ${PREV.totale} $ in ~${PREV.minuti} min (a ${L.scheda?.prezzoOra} $/h, traffico ${L.scheda?.prezzoGb} $/GB: scheda tipo RTX 5090).`);
@@ -157,8 +233,8 @@ const adatte = [];
 const saltate = [];
 for (const o of lista) {
   const s = stima(o);
-  const ora_ = controllaPrezzoOra(o.dph_total);
-  const minuti = controllaMinuti({ minutiEsegui: s.minutiEsegui, costoTraffico: s.traffico }, TETTO, o.dph_total);
+  const ora_ = controllaPrezzoOra(o.pieno);
+  const minuti = controllaMinuti({ minutiEsegui: s.minutiEsegui, costoTraffico: s.traffico }, TETTO, o.pieno);
   if (ora_) saltate.push(`${o.id}: ${ora_}`);
   else if (s.totale > TETTO) saltate.push(`${o.id}: costerebbe ${dollari(s.totale)}, oltre il tetto`);
   else if (minuti) saltate.push(`${o.id}: ${minuti}`);
@@ -167,11 +243,12 @@ for (const o of lista) {
 adatte.sort((a, b) => a.s.totale - b.s.totale);
 log(`Schede trovate: ${lista.length}; adatte dentro il tetto: ${adatte.length}${saltate.length ? ` (scartate ${saltate.length}, per esempio: ${saltate[0]})` : ''}.`);
 if (!adatte.length) { console.error('❌ Nessuna scheda adatta sotto il prezzo massimo e dentro il tetto.'); process.exit(1); }
-const sc = adatte[0].o, st = adatte[0].s;
+let sc = adatte[0].o;
+const st = adatte[0].s;
 log(`SCHEDA SCELTA: ${sc.gpu_name} (${(sc.gpu_ram / 1000).toFixed(0)} GB), offerta ${sc.id}, macchina ${sc.machine_id}, ${sc.geolocation}, affidabilità ${Number(sc.reliability2).toFixed(3)}.`);
-log(`PREZZO ALL'ORA: ${sc.dph_total.toFixed(3)} $/h (prezzo vero dell'offerta) + traffico ${(sc.inet_down_cost || 0).toFixed(4)} $/GB.`);
+log(`PREZZO ALL'ORA: ${sc.pieno.toFixed(3)} $/h (col disco da ${MIN_DISCO} GB; l'offerta dice ${sc.dph_total.toFixed(3)} $/h con 8 GB) + traffico ${(sc.inet_down_cost || 0).toFixed(4)} $/GB.`);
 log(`PREVENTIVO su questa scheda: ~${Math.round(st.minuti)} min · scheda ${dollari(st.costoOre)} + traffico ${dollari(st.traffico)} (~${GB_MODELLI.toFixed(0)} GB) = circa ${dollari(st.totale)} su un tetto di ${TETTO} $. È una stima: i secondi per pezzo non sono ancora misurati su questa catena.`);
-if (adatte[1]) log(`Seconda scelta: ${adatte[1].o.gpu_name} a ${adatte[1].o.dph_total.toFixed(3)} $/h, circa ${dollari(adatte[1].s.totale)}.`);
+if (adatte[1]) log(`Seconda scelta: ${adatte[1].o.gpu_name} a ${adatte[1].o.pieno.toFixed(3)} $/h, circa ${dollari(adatte[1].s.totale)}.`);
 const { tgz, elenco } = preparaPacco();
 const S0 = randomBytes(16).toString('hex');
 const lunghezzaOnstart = onstartDi(S0).length;
@@ -185,68 +262,96 @@ if (Number.isFinite(CREDITO_MIN) && creditoDopoStima < CREDITO_MIN) {
 if (!VIA) { log('Solo preventivo: niente noleggiato, niente speso. Per noleggiare aggiungi --via (🔴 spesa vera: serve la firma di Nicola).'); process.exit(0); }
 
 // ---------- 4. il noleggio vero ----------
-// un solo noleggio alla volta: nessuna macchina già accesa su vast.ai, nessun altro lancia.mjs su questo lavoro
-const elencoMacchine = async () => (await vast('GET', `${VAST_V1}/instances/`)).instances || [];
+// un solo noleggio alla volta: nessuna macchina già accesa su vast.ai, nessun altro lancia.mjs
+const bl = { pid: process.pid, inizio: new Date().toISOString(), cartella, log: FILE_LOG, tetto: TETTO, credito_prima: prima, id: null };
+function scriviBlocco(patch = {}) {
+  Object.assign(bl, patch);
+  try { writeFileSync(BLOCCO, JSON.stringify({ ...bl, per_distruggere_a_mano: bl.id ? `vastai destroy instance ${bl.id}  (oppure il pulsante di distruzione in console.vast.ai)` : null }, null, 1)); } catch (e) { log('blocco non scritto:', e.message); }
+}
+try { writeFileSync(BLOCCO, JSON.stringify({ ...bl }), { flag: 'wx' }); } catch { fermo(`non riesco a prendere il blocco ${BLOCCO} (appena preso da un altro lancio?)`, 1); }
 const gia = await elencoMacchine();
-if (gia.length) fermo(`vast.ai mostra già ${gia.length} macchina/e accesa/e (${gia.map((i) => i.id).join(', ')}): un solo noleggio alla volta. Non noleggio.`, 1);
-const FILE_BLOCCO = join(cartella, '.lancia.blocco');
-try { closeSync(openSync(FILE_BLOCCO, 'wx')); } catch { fermo(`c'è già un lancio su questo lavoro (${FILE_BLOCCO}): se è un resto di un lancio caduto e vast.ai non mostra macchine, spostalo e riprova.`, 1); }
-writeFileSync(FILE_BLOCCO, String(process.pid));
+if (gia.length) { rmSync(BLOCCO, { force: true }); fermo(`vast.ai mostra già ${gia.length} macchina/e accesa/e (${gia.map((i) => i.id).join(', ')}): un solo noleggio alla volta. Non noleggio.`, 1); }
 
 let S = S0;
-let id = null, base = '', distrutta = false, chiusa = false, interrotto = false;
-let istanza = {}, prezzoVero = sc.dph_total, costoGbVero = sc.inet_down_cost || 0, costoUpVero = sc.inet_up_cost || 0, gbSu = 0;
+let id = null, base = '', distruzione = null, chiusa = false, interrotto = false, inVolo = null;
+let istanza = {}, prezzoVero = sc.pieno, costoGbVero = sc.inet_down_cost || 0, costoUpVero = sc.inet_up_cost || 0, gbSu = 0;
 let t0 = Date.now();
 const secondiScorsi = () => ((Date.now() - t0) / 1000) * TEMPO_X;
+const speso = () => (secondiScorsi() / 3600) * prezzoVero + costoGbVero * GB_MODELLI + costoUpVero * gbSu;
 
-async function distruggi(motivo) {
-  if (!id || distrutta) return;
-  distrutta = true;
-  log(`Distruggo la macchina ${id} (${motivo})…`);
-  for (let k = 1; k <= 5; k++) {
-    try { await vast('DELETE', `/instances/${id}/`); log('Distrutta.'); return; } catch (e) { log(`tentativo ${k} fallito: ${e.message}`); await dorme(5000); }
+// L4: la distruzione riprova per almeno 12 minuti (nominali) con attese crescenti 5, 10, 20, 40, 60, 60… secondi
+async function distruggiId(daDistruggere) {
+  let atteso = 0;
+  for (let k = 0; ; k++) {
+    try { await vast('DELETE', `/instances/${daDistruggere}/`); log(`Distrutta (${daDistruggere}).`); return true; } catch (e) {
+      if (/: 404 /.test(e.message)) { log(`La macchina ${daDistruggere} non esiste più.`); return true; }
+      log(`tentativo ${k + 1} di distruggere ${daDistruggere} fallito: ${e.message}`);
+      if (atteso >= 720) return false;
+      const d = Math.min(60, 5 * 2 ** k);
+      atteso += d;
+      await dorme(d * 1000);
+    }
   }
-  log(`❌ NON RIESCO A DISTRUGGERE LA MACCHINA ${id}: toglila a mano da console.vast.ai.`);
 }
-// controllo finale: nessuna istanza deve restare; se restasse una con la nostra etichetta si distrugge
+function distruggi(motivo) {
+  if (!id) return Promise.resolve();
+  distruzione ??= (async () => {
+    log(`Distruggo la macchina ${id} (${motivo})…`);
+    if (!(await distruggiId(id))) {
+      log(`❌ NON RIESCO A DISTRUGGERE LA MACCHINA ${id} (provato per ~12 minuti). TOGLILA A MANO: vastai destroy instance ${id}, oppure console.vast.ai. L'id resta scritto in ${BLOCCO}; il prossimo lancio la distrugge per primo. Sulla scheda ci sono anche il ponte (distrugge dopo 20 minuti di silenzio) e il guardiano (dopo il tetto + 10 minuti).`);
+      process.exitCode = 4;
+      bl.nonDistrutta = true;
+    }
+  })();
+  return distruzione;
+}
+// controllo finale: nessuna istanza deve restare; se restasse una con la nostra etichetta si distrugge. L'uscita dice la verità: 4 se resta una macchina.
 async function chiusura() {
   if (chiusa) return;
   chiusa = true;
   await dorme(10000);
+  let rimaste = [];
   try {
-    let rimaste = await elencoMacchine();
-    if (rimaste.length) {
-      log(`ATTENZIONE: restano ${rimaste.length} macchine: ${rimaste.map((i) => `${i.id} (${i.label || 'senza etichetta'})`).join(', ')}`);
-      for (const i of rimaste.filter((x) => x.id === id || x.label === ETICHETTA)) { try { await vast('DELETE', `/instances/${i.id}/`); log(`distrutta anche ${i.id}`); } catch (e) { log(`non riesco a distruggere ${i.id}: ${e.message}`); } }
-      await dorme(5000);
+    for (let giro = 0; giro < (interrotto ? 2 : 1); giro++) { // L7: dopo un Ctrl-C si ricontrolla dopo un po', un noleggio lento può comparire tardi
+      if (giro) await dorme(30000);
       rimaste = await elencoMacchine();
+      for (const i of rimaste.filter((x) => x.id === id || x.label === ETICHETTA)) { log(`ATTENZIONE: resta la macchina ${i.id} (${i.label || 'senza etichetta'}): la distruggo.`); await distruggiId(i.id); }
+      if (rimaste.length) { await dorme(5000); rimaste = await elencoMacchine(); }
     }
     log(rimaste.length ? `ATTENZIONE: restano ${rimaste.length} macchine accese: ${rimaste.map((i) => i.id).join(', ')}. CONTROLLA console.vast.ai.` : 'Nessuna macchina rimasta accesa.');
     if (rimaste.length) process.exitCode = 4;
-  } catch (e) { log('Elenco macchine non letto:', e.message); process.exitCode = 4; }
+  } catch (e) { log('Elenco macchine non letto:', e.message, '(non so se resta una macchina accesa: controlla console.vast.ai)'); process.exitCode = 4; }
   const dopo = await credito().catch(() => NaN);
-  log(`Credito dopo: ${Number.isFinite(dopo) ? dollari(dopo) : '?'} (prima ${dollari(prima)}, spesi ${Number.isFinite(dopo) ? dollari(prima - dopo) : '?'}; vast.ai addebita a scatti, ricontrolla fra qualche minuto). Tempo totale ${Math.round((Date.now() - t0) / 60000)} min.`);
-  try { rmSync(FILE_BLOCCO, { force: true }); } catch { /* resta il blocco: lo si vede */ }
+  log(`Credito dopo: ${Number.isFinite(dopo) ? dollari(dopo) : '?'} (prima ${dollari(prima)}, spesi ${Number.isFinite(dopo) ? dollari(prima - dopo) : '?'}; vast.ai addebita a scatti, ricontrolla fra qualche minuto). Tempo totale ${Math.round((Date.now() - bl.t) / 60000)} min.`);
+  if (process.exitCode !== 4 && !bl.nonDistrutta) { try { rmSync(BLOCCO, { force: true }); } catch { /* resta il blocco: lo si vede */ } } // con una macchina viva il blocco resta, con l'id
 }
 async function interrompi(nome, codice) {
   if (interrotto) return;
   interrotto = true;
   log(`${nome}: fermo tutto.`);
-  await distruggi(nome === 'SIGINT' ? 'interrotto a mano (Ctrl-C)' : 'fermato (SIGTERM)');
+  if (inVolo) await Promise.race([inVolo.catch(() => {}), dorme(60000)]); // L7: un noleggio in volo si aspetta, poi si distrugge
+  await distruggi(nome);
   await chiusura();
-  process.exit(codice);
+  process.exit(process.exitCode === 4 ? 4 : codice);
 }
-process.on('SIGINT', () => interrompi('SIGINT', 130));
+bl.t = Date.now();
+process.on('SIGINT', () => interrompi('SIGINT (Ctrl-C)', 130));
 process.on('SIGTERM', () => interrompi('SIGTERM', 143));
+process.on('SIGHUP', () => interrompi('SIGHUP (terminale chiuso)', 129));
+process.on('uncaughtException', (e) => { log('ERRORE NON PREVISTO:', e?.stack || String(e)); interrompi('errore non previsto', 3); });
+process.on('unhandledRejection', (e) => { log('PROMESSA RESPINTA:', e?.stack || String(e)); interrompi('promessa respinta', 3); });
 
-// il ponte n8n: ogni chiamata si riprova fino a 3 volte (risposta vuota = errore, trappola del 3/12)
-async function ponte(percorso, dati = null, binario = false) {
+// il ponte n8n: ogni chiamata si riprova fino a 3 volte (risposta vuota = errore, trappola del 3/12) e ha un tempo massimo (L8)
+async function ponte(percorso, dati = null, binario = false, { tentativi = 3, scadenzaMs = Infinity } = {}) {
   for (let k = 1; ; k++) {
-    try { return await ponteUna(percorso, dati, binario); } catch (e) { if (k >= 3 || distrutta) throw e; await dorme(k * 8000); }
+    try { return await ponteUna(percorso, dati, binario, scadenzaMs); } catch (e) { if (k >= tentativi || interrotto || Date.now() > scadenzaMs) throw e; await dorme(k * 8000); }
   }
 }
-async function ponteUna(percorso, dati, binario) {
-  const r = await fetch(PONTE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: `${base}/${S}/${percorso}`, dati }) });
+async function ponteUna(percorso, dati, binario, scadenzaMs) {
+  const massimo = /^(file|carica)\//.test(percorso) ? 150000 : 60000;
+  const ms = Math.max(1, Math.min(TO(massimo), scadenzaMs - Date.now()));
+  const r = await fetch(PONTE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: `${base}/${S}/${percorso}`, dati }), signal: AbortSignal.timeout(ms) });
+  if (r.status === 429) throw new Error(`ponte ${percorso}: 429 (troppe richieste)`);
   if (!r.ok) throw new Error(`ponte ${percorso}: ${r.status} ${(await r.text()).slice(0, 200)}`);
   const buf = Buffer.from(await r.arrayBuffer());
   if (!buf.length) throw new Error(`ponte ${percorso}: risposta vuota (la scheda non risponde o il ponte è fallito)`);
@@ -263,10 +368,10 @@ function destinazione(p) { // p è relativo a /work/out
   if (p.startsWith('lavoro/uscite/')) return join(cartella, p.slice('lavoro/'.length));
   return join(cartella, 'log-scheda', basename(p));
 }
-async function prendi(p, byte) {
+async function prendi(p, byte, scadenzaMs = Infinity) {
   if (presi.get(p) === byte && byte !== undefined) return;
   const dest = destinazione(p);
-  const buf = await ponte(`file/${p}`, null, true);
+  const buf = await ponte(`file/${p}`, null, true, scadenzaMs < Infinity ? { tentativi: 1, scadenzaMs } : {});
   mkdirSync(dirname(dest), { recursive: true });
   writeFileSync(dest, buf);
   gbSu += buf.length / 1e9;
@@ -277,11 +382,11 @@ async function scarica(stato, { tutto = false, scadenzaMs = Infinity } = {}) {
   const lista = (stato?.elenco || []).filter((f) => !f.p.includes('/archivio/') && (tutto || adesso - f.m > 20));
   for (const f of lista) {
     if (Date.now() > scadenzaMs) { log('tempo per lo scarico finito: mi fermo qui'); return; }
-    try { await prendi(f.p, f.b); } catch (e) { log(`non riesco a scaricare ${f.p}: ${e.message}`); }
+    try { await prendi(f.p, f.b, scadenzaMs); } catch (e) { log(`non riesco a scaricare ${f.p}: ${e.message}`); }
   }
   if (tutto) for (const p of ['lavoro/esito.json', 'esegui.log', 'avvia.log', 'registro.txt', 'comfy.log', 'guardiano.log', 'sonda.log']) {
     if (Date.now() > scadenzaMs) return;
-    try { await prendi(p, undefined); } catch { /* non tutti i file ci sono sempre */ }
+    try { await prendi(p, undefined, scadenzaMs); } catch { /* non tutti i file ci sono sempre */ }
   }
 }
 function archiviaVecchi() {
@@ -301,22 +406,29 @@ try {
   for (const { o } of adatte.slice(0, 5)) {
     if (interrotto) break;
     try {
-      const r = await vast('PUT', `/asks/${o.id}/`, {
+      inVolo = vast('PUT', `/asks/${o.id}/`, {
         client_id: 'me', image: IMMAGINE, disk: MIN_DISCO, label: ETICHETTA, runtype: 'ssh_direc ssh_proxy',
         env: { [`-p ${PORTA}:${PORTA}`]: '1' }, onstart: onstartDi(S),
       });
-      if (r.new_contract) { id = r.new_contract; costoGbVero = o.inet_down_cost || 0; costoUpVero = o.inet_up_cost || 0; prezzoVero = o.dph_total; break; }
-    } catch (e) { if (!/no_such_ask|not available/.test(e.message)) throw e; log(`offerta ${o.id} già presa, provo la prossima`); }
+      const r = await inVolo;
+      inVolo = null;
+      if (r.new_contract) {
+        id = r.new_contract; sc = o; // L6: la scheda noleggiata è QUESTA, non la prima dell'elenco
+        costoGbVero = o.inet_down_cost || 0; costoUpVero = o.inet_up_cost || 0; prezzoVero = o.pieno;
+        scriviBlocco({ id, offerta: o.id, macchina: o.machine_id, gpu: o.gpu_name }); // da qui il prossimo lancio sa quale macchina distruggere, anche se questo muore
+        break;
+      }
+    } catch (e) { inVolo = null; if (!/no_such_ask|not available/.test(e.message)) throw e; log(`offerta ${o.id} già presa, provo la prossima`); }
   }
   if (!id) throw new Error('nessuna delle prime 5 offerte era ancora libera');
   t0 = Date.now();
   if (interrotto) throw new Error('interrotto durante il noleggio');
   log(`Noleggiata: macchina ${id}. Aspetto che si accenda…`);
-  for (;;) {
+  for (let attesa = 0; ; attesa += 15) {
     if (interrotto) throw new Error('interrotto');
-    if (Date.now() - t0 > 25 * 60e3 / PAUSA_X) throw new Error('non si è accesa in 25 minuti');
+    if (attesa > 25 * 60 || Date.now() - t0 > 30 * 60e3) throw new Error('non si è accesa in 25 minuti');
     await dorme(15000);
-    istanza = (await vast('GET', `/instances/${id}/`)).instances || {};
+    try { istanza = (await vast('GET', `/instances/${id}/`)).instances || {}; } catch (e) { log('stato della macchina non letto:', e.message); continue; }
     const p = istanza.ports?.[`${PORTA}/tcp`]?.[0]?.HostPort;
     if (istanza.actual_status === 'running' && istanza.public_ipaddr && p) {
       base = `http://${String(istanza.public_ipaddr).trim()}:${p}`;
@@ -324,68 +436,84 @@ try {
     }
     if (/^(error|exited)/.test(istanza.actual_status || '') || /^\s*error\b/i.test(istanza.status_msg || '')) throw new Error(`stato ${istanza.actual_status}: ${istanza.status_msg}`);
   }
-  // il prezzo VERO è quello dell'istanza noleggiata (può differire dall'offerta: spazio, banda), mai una stima
-  if (Number.isFinite(Number(istanza.dph_total)) && Number(istanza.dph_total) > 0) prezzoVero = Number(istanza.dph_total);
+  // il prezzo VERO: il più alto fra quello pieno dell'offerta (col disco che noleggiamo) e quello dell'istanza accesa; mai una stima
+  const prezzoIstanza = Number(istanza.dph_total);
+  const daOfferta = sc.pieno;
+  prezzoVero = Number.isFinite(prezzoIstanza) && prezzoIstanza > 0 ? Math.max(daOfferta, prezzoIstanza) : daOfferta;
   costoGbVero = Number.isFinite(Number(istanza.inet_down_cost)) ? Number(istanza.inet_down_cost) : costoGbVero;
-  log(`Accesa in ${Math.round((Date.now() - t0) / 1000)} s. PREZZO VERO: ${prezzoVero.toFixed(3)} $/h (offerta: ${sc.dph_total.toFixed(3)} $/h), traffico ${costoGbVero.toFixed(4)} $/GB.`);
+  const trafficoVero = costoGbVero * GB_MODELLI;
+  log(`Accesa in ${Math.round((Date.now() - t0) / 1000)} s. PREZZO VERO: ${prezzoVero.toFixed(4)} $/h (offerta col disco: ${daOfferta.toFixed(4)}; istanza: ${Number.isFinite(prezzoIstanza) && prezzoIstanza > 0 ? prezzoIstanza.toFixed(4) : 'non scritto da vast.ai'}), traffico ${costoGbVero.toFixed(4)} $/GB = ${trafficoVero.toFixed(2)} $.`);
+  scriviBlocco({ t0, prezzo: prezzoVero, traffico: trafficoVero, tetto: TETTO, fase: 'carico' });
   if (prezzoVero > MAX_PREZZO * 1.25) throw new Error(`il prezzo vero (${prezzoVero} $/h) supera di troppo il massimo (${MAX_PREZZO} $/h)`);
   const errPrezzo = controllaPrezzoOra(prezzoVero);
   if (errPrezzo) throw new Error(errPrezzo);
-  const errMinuti = controllaMinuti({ minutiEsegui: PREV.minutiEsegui / velocita(sc), costoTraffico: costoGbVero * GB_MODELLI }, TETTO, prezzoVero);
+  const errMinuti = controllaMinuti({ minutiEsegui: PREV.minutiEsegui / velocita(sc), costoTraffico: trafficoVero }, TETTO, prezzoVero);
   if (errMinuti) throw new Error(`al prezzo vero: ${errMinuti}`);
-  const speso0 = () => (secondiScorsi() / 3600) * prezzoVero + costoGbVero * GB_MODELLI + costoUpVero * gbSu;
   const margine = Math.min(0.2, TETTO * 0.25);
 
-  await ponte('carica/avvia.sh', avviaSh(prezzoVero).toString('base64'));
+  await ponte('carica/avvia.sh', avviaSh(prezzoVero, trafficoVero).toString('base64'));
   await ponte('carica/sonda.py', lettura('sonda.py').toString('base64'));
   await ponte('carica/pacco.tgz', tgz.toString('base64'));
   if (!(await ponte('esegui')).ok) throw new Error('la scheda non ha avviato il lavoro');
-  log('Lavoro lanciato sulla scheda (avvia.sh col prezzo vero, poi esegui.py).');
+  scriviBlocco({ fase: 'lavoro' });
+  log('Lavoro lanciato sulla scheda (avvia.sh col prezzo e il traffico veri, poi esegui.py).');
 
-  let firma = '', ultimoRegistro = Date.now();
+  let firma = '', ultimoRegistro = Date.now(), ultimaNotizia = Date.now(), ultimoQuando = null;
   for (;;) {
     await dormeVero(SONDA_MS * PAUSA_X);
     if (interrotto) throw new Error('interrotto');
     if (secondiScorsi() / 3600 > MAX_ORE) throw new Error(`superato il massimo di ${MAX_ORE} ore`);
-    const speso = speso0();
-    if (speso > TETTO - margine) { log(`Speso circa ${dollari(speso)} su ${TETTO} $: mi fermo prima del tetto.`); throw Object.assign(new Error('vicino al tetto di spesa'), { scarica: true }); }
+    const sp = speso();
+    if (sp > TETTO - margine) { log(`Speso circa ${dollari(sp)} su ${TETTO} $: mi fermo prima del tetto.`); throw Object.assign(new Error('vicino al tetto di spesa'), { scarica: true }); }
     // il credito VERO vede anche le altre schede accese (vast.ai lo scala a scatti, quindi si tiene un margine)
     const vero = await credito().catch(() => null);
     if (vero !== null && vero < CREDITO_MIN + 0.15) throw Object.assign(new Error(`credito vero ${vero.toFixed(2)} $: vicino al minimo (${CREDITO_MIN} $)`), { scarica: true });
-    if (prima - speso < CREDITO_MIN + 0.2) throw Object.assign(new Error(`vicino al credito minimo (${CREDITO_MIN} $)`), { scarica: true });
+    if (prima - sp < CREDITO_MIN + 0.2) throw Object.assign(new Error(`vicino al credito minimo (${CREDITO_MIN} $)`), { scarica: true });
+    // L9: se per 30 minuti la scheda non dà notizie nuove (ponte n8n morto, sonda ferma) non si paga fino al tetto per niente
+    if (Date.now() - ultimaNotizia > 30 * 60e3 * PAUSA_X) throw Object.assign(new Error('nessuna notizia nuova dalla scheda da 30 minuti (ponte o sonda fermi)'), { scarica: true });
     let r;
     try { r = await ponte('stato'); } catch (e) {
       log('stato non letto:', e.message);
       // se la scheda non risponde si guarda subito lo stato vero su vast.ai (trappola del 3/12: una A6000 «exited» e 30 minuti persi)
-      const i = (await vast('GET', `/instances/${id}/`).catch(() => ({}))).instances || {};
-      if (i.actual_status && i.actual_status !== 'running') { segnaScartata(sc, `${i.actual_status}: ${i.status_msg || ''}`); throw new Error(`la scheda si è spenta da sola (${i.actual_status}): la segno fra le scartate`); }
+      const i = (await vast('GET', `/instances/${id}/`).catch(() => null))?.instances;
+      const scadutoGuardiano = ultimoStato?.guardiano?.scade_alle && ultimoStato.guardiano.scade_alle < Date.now() / 1000;
+      if (i && !i.actual_status && !Object.keys(i).length) {
+        if (scadutoGuardiano) throw new Error('la macchina non c\'è più: l\'ha distrutta il guardiano sulla scheda a tetto finito (L5: niente scheda scartata)');
+        throw new Error('la macchina non esiste più su vast.ai (distrutta dal guardiano o dal ponte della scheda?)');
+      }
+      if (i?.actual_status && i.actual_status !== 'running') {
+        if (scadutoGuardiano) throw new Error(`la scheda è ferma (${i.actual_status}) perché il guardiano ha scattato a tetto finito: NON la segno fra le scartate`);
+        segnaScartata(sc, `${i.actual_status}: ${i.status_msg || ''}`); throw new Error(`la scheda si è spenta da sola (${i.actual_status}): la segno fra le scartate`);
+      }
       continue;
     }
     const s = r.stato || {};
     ultimoStato = s;
+    if (s.quando !== ultimoQuando) { ultimoQuando = s.quando; ultimaNotizia = Date.now(); }
     const nuova = JSON.stringify([s.esito?.stato, s.esito?.scene, (s.elenco || []).length, s.fine?.uscita]);
     if (nuova !== firma) {
       firma = nuova; ultimoRegistro = Date.now();
-      log(`stato: ${s.esito?.stato || '(prepara)'} · scene ${JSON.stringify(s.esito?.scene || {})} · file pronti ${(s.elenco || []).length} · speso ~${dollari(speso)}`);
+      log(`stato: ${s.esito?.stato || '(prepara)'} · scene ${JSON.stringify(s.esito?.scene || {})} · file pronti ${(s.elenco || []).length} · speso ~${dollari(sp)}`);
     } else if (Date.now() - ultimoRegistro > 5 * 60e3 * PAUSA_X) {
       ultimoRegistro = Date.now();
-      log(`ancora qui (speso ~${dollari(speso)}, disco libero ${s.disco_libero_gb ?? '?'} GB); ultime righe:\n${(r.registro || '').trim().split('\n').slice(-3).join('\n')}`);
+      log(`ancora qui (speso ~${dollari(sp)}, disco libero ${s.disco_libero_gb ?? '?'} GB); ultime righe:\n${(r.registro || '').trim().split('\n').slice(-3).join('\n')}`);
     }
     await scarica(s); // a mano a mano: se la macchina cade, il fatto resta
     if (s.fine) { uscitaLavoro = s.fine.uscita; break; }
   }
   log(`Il lavoro è finito sulla scheda (uscita ${uscitaLavoro}${ultimoStato?.spegnimento ? `; spegnimento: ${ultimoStato.spegnimento}` : ''}). Scarico tutto.`);
-  await scarica(ultimoStato, { tutto: true });
+  await scarica(ultimoStato, { tutto: true, scadenzaMs: Date.now() + TO(300000) });
   const stFinale = await ponte('stato').then((x) => x.stato).catch(() => null);
-  if (stFinale) await scarica(stFinale, { tutto: true });
+  if (stFinale) await scarica(stFinale, { tutto: true, scadenzaMs: Date.now() + TO(300000) });
   log(`Scaricati ${presi.size} file in ${cartella}.`);
   process.exitCode = uscitaLavoro === 0 ? 0 : uscitaLavoro === 1 ? 1 : 3;
 } catch (e) {
   log('FERMO:', e.message);
   process.exitCode = 3;
-  // fermi per tetto, credito o ore: si prova a portare a casa quello che c'è, per pochi minuti e prima di distruggere
-  if (e.scarica && id && !distrutta && !interrotto) {
-    try { log('Scarico quello che c\'è (al massimo 3 minuti).'); await scarica(ultimoStato || (await ponte('stato')).stato, { tutto: true, scadenzaMs: Date.now() + 180000 * PAUSA_X }); } catch (e2) { log('scarico non riuscito:', e2.message); }
+  // fermi per tetto, credito, ore o silenzio: si prova a portare a casa quello che c'è, per al massimo 3 minuti veri e prima di distruggere (L8)
+  if (e.scarica && id && !distruzione && !interrotto) {
+    const scadenzaMs = Date.now() + TO(180000);
+    try { log('Scarico quello che c\'è (al massimo 3 minuti).'); await scarica(ultimoStato || (await ponte('stato', null, false, { tentativi: 1, scadenzaMs })).stato, { tutto: true, scadenzaMs }); } catch (e2) { log('scarico non riuscito:', e2.message); }
   }
 } finally {
   if (!interrotto) { await distruggi('lavoro finito o fermato'); await chiusura(); }

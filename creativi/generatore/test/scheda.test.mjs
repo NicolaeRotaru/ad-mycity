@@ -842,7 +842,7 @@ describe('S2 · il guardiano spegne la scheda a minuti finiti, anche se esegui.p
   test('senza la possibilità di spegnere, avvia.sh NON parte (uscita 3) e dice il comando per spegnere a mano', async () => {
     const { r, cartella } = await accendi('s2-senza-chiave', { secondiAllaFine: 100 });
     assert.equal(r.status, 3, r.stdout + r.stderr);
-    assert.match(r.stderr, /vastai stop instance/);
+    assert.match(r.stderr, /vastai destroy instance/); // terzo collaudo, L2: si distrugge, non si ferma (una scheda ferma paga il disco)
     assert.match(r.stderr, /NON SI PUÒ SPEGNERE DA SOLA/);
     assert.equal(existsSync(join(cartella, 'guardiano.json')), false);
   });
@@ -852,7 +852,7 @@ describe('S2 · il guardiano spegne la scheda a minuti finiti, anche se esegui.p
     assert.equal(r.status, 2, r.stdout + r.stderr);
   });
 
-  test('con la chiave dell\'istanza il guardiano si accende, non spegne prima del tempo e spegne allo scadere con vastai stop instance', async () => {
+  test('con la chiave dell\'istanza il guardiano si accende, non spegne prima del tempo e distrugge allo scadere con vastai destroy instance', async () => {
     const vastai = vastaiFinto('s2-vastai');
     const { r, cartella } = await accendi('s2-spegne', { secondiAllaFine: 4, vastai });
     assert.equal(r.status, 0, r.stdout + r.stderr);
@@ -861,7 +861,7 @@ describe('S2 · il guardiano spegne la scheda a minuti finiti, anche se esegui.p
     await aspetta(1500);
     assert.deepEqual(vastai.chiamate(), [], 'ha spento prima del tempo');
     for (let i = 0; i < 80 && vastai.chiamate().length === 0; i++) await aspetta(100);
-    assert.deepEqual(vastai.chiamate(), ['stop instance 123 --api-key chiave-finta']);
+    assert.deepEqual(vastai.chiamate(), ['destroy instance 123 --api-key chiave-finta'] /* L2: destroy, non stop */);
   });
 
   test('se esegui.py viene ucciso (kill -9) il guardiano spegne lo stesso', { skip: senzaCv2 }, async () => {
@@ -875,7 +875,7 @@ describe('S2 · il guardiano spegne la scheda a minuti finiti, anche se esegui.p
       f.kill('SIGKILL');
       assert.deepEqual(vastai.chiamate(), []);
       for (let i = 0; i < 120 && vastai.chiamate().length === 0; i++) await aspetta(100);
-      assert.deepEqual(vastai.chiamate(), ['stop instance 123 --api-key chiave-finta']);
+      assert.deepEqual(vastai.chiamate(), ['destroy instance 123 --api-key chiave-finta'] /* L2: destroy, non stop */);
     });
   });
 

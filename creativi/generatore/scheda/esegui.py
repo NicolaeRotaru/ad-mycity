@@ -93,6 +93,12 @@ def numeri_del_lavoro(L):
     if not e_numero(prev.get('totale')) or prev['totale'] > tetto:
         return None, f"il preventivo ({prev.get('totale')} $) supera il tetto ({tetto} $)"
     traffico = prev.get('costoTraffico', 0)
+    vero = os.environ.get('TRAFFICO_VERO')  # il traffico della scheda NOLEGGIATA, in dollari, passato da lancia.mjs (terzo collaudo, L2)
+    if vero not in (None, ''):
+        try:
+            traffico = float(vero)
+        except ValueError:
+            return None, f'TRAFFICO_VERO ({vero!r}) non è un numero'
     if not e_numero(traffico) or traffico < 0 or traffico >= tetto:
         return None, f'il costo del traffico scritto nel lavoro ({traffico}) non è un numero sensato: ripreparalo'
     orologio = L.get('orologio') or {}
@@ -185,11 +191,12 @@ class Esito:
 
 # --- il guardiano: spegne la scheda a tempo scaduto, qualunque cosa succeda a esegui.py -------------------------------
 def comando_spegnimento():
-    """Il comando di vast.ai per spegnere questa istanza da dentro (docs.vast.ai: la chiave dell'istanza può solo fermare lei)."""
+    """Il comando di vast.ai per DISTRUGGERE questa istanza da dentro (docs.vast.ai: la chiave dell'istanza agisce solo su lei).
+    Distruggere e non fermare: una scheda ferma continua a pagare il disco (terzo collaudo, L2)."""
     cid, chiave = os.environ.get('CONTAINER_ID'), os.environ.get('CONTAINER_API_KEY')
     if not cid or not chiave:
         return None
-    return ['vastai', 'stop', 'instance', cid, '--api-key', chiave]
+    return ['vastai', 'destroy', 'instance', cid, '--api-key', chiave]
 
 
 def guardiano(a):
@@ -206,7 +213,7 @@ def guardiano(a):
     cartella = os.path.dirname(os.path.abspath(a.lavoro))
     stato = os.path.join(cartella, 'guardiano.json')
     json.dump({'pid': os.getpid(), 'acceso_alle': acceso, 'scade_alle': scade, 'pagato_s': round(pagato_s, 1),
-               'spegnimento': 'vastai stop instance' if comando_spegnimento() else 'NESSUNO: spegni a mano'},
+               'spegnimento': 'vastai destroy instance' if comando_spegnimento() else 'NESSUNO: spegni a mano'},
               open(stato, 'w'), allow_nan=False)
     print(f'guardiano acceso (pid {os.getpid()}): spegne la scheda fra {max(0, scade - time.time()):.0f} s', flush=True)
     while time.time() < scade:
@@ -224,7 +231,7 @@ def guardiano(a):
             except (OSError, subprocess.SubprocessError) as e:
                 print(f'spegnimento: non riesce ({e})', flush=True)
         else:
-            print('❌ SPEGNIMENTO IMPOSSIBILE: mancano CONTAINER_ID o CONTAINER_API_KEY. SPEGNI LA SCHEDA A MANO: vastai stop instance <ID dell\'istanza>', flush=True)
+            print('❌ SPEGNIMENTO IMPOSSIBILE: mancano CONTAINER_ID o CONTAINER_API_KEY. DISTRUGGI LA SCHEDA A MANO: vastai destroy instance <ID dell\'istanza>', flush=True)
         falliti += 1
         if falliti == 3:
             print(f'ultima difesa: {a.ultima_difesa}', flush=True)
@@ -819,7 +826,7 @@ def main(argv=None):
     if not arrivata_in_fondo:
         print(f"❌ il lavoro NON è arrivato in fondo: {esito.d['stato']} · {esito.d['errore']}", flush=True)
     print('ℹ️  la scheda NON si spegne da sola alla fine di questo programma: riporta a casa uscite/ ed esito.json, poi spegnila '
-          '(vastai stop instance $CONTAINER_ID --api-key $CONTAINER_API_KEY). Il guardiano la spegne comunque a minuti finiti.', flush=True)
+          '(vastai destroy instance $CONTAINER_ID --api-key $CONTAINER_API_KEY). Il guardiano la distrugge comunque a minuti finiti.', flush=True)
     return esito.d['uscita']
 
 
