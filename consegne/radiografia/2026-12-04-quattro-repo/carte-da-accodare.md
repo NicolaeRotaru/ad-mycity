@@ -60,7 +60,7 @@ Dettagli: domande di N01 nel referto `consegne/radiografia/2026-12-04-quattro-re
 
 ### 🔴 #296 — Firma i lavori del sito che toccano il database o archiviano pezzi · ⏳ accodata 2026-12-04 16:25 · @ad
 
-**In parole semplici.** Le sessioni che hanno letto il codice del sito «da vero senior» hanno proposto 422 semplificazioni. Quasi tutte si possono fare senza di te. Dieci cose invece toccano il database vero o archiviano pezzi del sito, e quelle le firmi tu.
+**In parole semplici.** Le sessioni che hanno letto il codice del sito «da vero senior» hanno proposto 422 semplificazioni. Quasi tutte si possono fare senza di te. Nove cose invece toccano il database vero o archiviano pezzi del sito, e una riaccende il pagamento con carta: quelle dieci le firmi tu.
 
 **Cosa cambia per te.** Per esempio: le prime 71 migrazioni si possono unire in una base sola. Le sessioni hanno provato che il database ricostruito esce identico.
 
