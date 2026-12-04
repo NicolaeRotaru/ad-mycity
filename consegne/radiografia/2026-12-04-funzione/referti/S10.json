@@ -1,8 +1,8 @@
 {
   "sessione": "S10",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 13:23",
-  "finita": false,
+  "aggiornato": "2026-12-04 13:26",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -1050,11 +1050,11 @@
       "id": "S10-029",
       "trovato_da": "L01",
       "dimensione": "flussi-conversione",
-      "titolo": "Nella demo del preventivo il titolare può scegliere un altro abbonamento anche se il venditore l'ha già fissato, e poi se lo vede cambiare",
-      "severita": "grave",
+      "titolo": "Nella vecchia demo del preventivo il titolare può toccare un abbonamento diverso da quello fissato col venditore, e alla conferma se lo vede cambiare",
+      "severita": "minore",
       "file": "app/preventivo/[codice]/(demo)/abbonamento/page.tsx:126 · app/preventivo/[codice]/(demo)/abbonamento/page.tsx:165-168 · app/preventivo/[codice]/(demo)/abbonamento/AccettaDalLink.tsx:43-57 · components/preventivo/DemoShell.tsx:71 · app/preventivo/[codice]/ConfermaAbbonamento.tsx:102",
-      "descrizione": "La pagina di conferma /preventivo/<codice> adesso blocca la fascia scelta dal venditore: ConfermaAbbonamento.tsx:102 ignora ?fascia= quando la fascia non si cambia. La pagina demo /preventivo/<codice>/abbonamento è stata aggiornata solo per «Solo MyCity» (page.tsx:123) e resta indietro in tre punti: page.tsx:126 fa valere ?fascia= prima della fascia del venditore; il banner «Scegli l'abbonamento» del guscio demo (DemoShell.tsx:71) porta a ?fascia=<consigliata>; AccettaDalLink offre Base, Business e Premium con «Conferma il <fascia>». Misurato con un preventivo dove il venditore ha fissato Base: il banner porta a ?fascia=business, il titolo diventa «Il preventivo di Ottica Duomo col Business», le scelte sono base / business (segnata) / premium; toccando Premium esce «Conferma il Premium», che porta a /preventivo/<codice>?fascia=premium, dove si vede solo «Base (ferma)» col bottone «Confermo il Base e la visita».",
-      "impatto": "Il titolare di un negozio ha concordato col venditore il Base a 100 € al mese. Apre la demo dal telefono (390 px) e legge «col Business, 200,00 € al mese», già segnato. Può toccare il Premium a 300 € e premere «Conferma il Premium». Arriva su una pagina che mostra il Base con la scritta «non si cambia»: nello stesso passo in cui dice sì vede due prezzi diversi e una contraddizione.",
+      "descrizione": "La pagina di conferma /preventivo/<codice> adesso blocca la fascia scelta dal venditore: ConfermaAbbonamento.tsx:102 ignora ?fascia= quando la fascia non si cambia. La pagina demo /preventivo/<codice>/abbonamento è stata aggiornata solo per «Solo MyCity» (page.tsx:123) e resta indietro in tre punti: page.tsx:126 fa valere ?fascia= prima della fascia del venditore; il banner «Scegli l'abbonamento» del guscio demo (DemoShell.tsx:71) porta a ?fascia=<consigliata>; AccettaDalLink offre Base, Business e Premium con «Conferma il <fascia>». Misurato con un preventivo dove il venditore ha fissato Base: il banner porta a ?fascia=business, il titolo diventa «Il preventivo di Ottica Duomo col Business», le scelte sono base / business (segnata) / premium; toccando Premium esce «Conferma il Premium», che porta a /preventivo/<codice>?fascia=premium, dove si vede solo «Base (ferma)» col bottone «Confermo il Base e la visita». (Dichiarato grave da chi l’ha trovato; un verificatore l’ha confermato rilanciando la prova e ha portato il peso a minore: il server risponde 409 «L’abbonamento l’hai scelto col nostro venditore: da qui non si cambia», e dal 27/11 il link apre la pagina di conferma senza la demo, quindi alla demo si arriva solo scrivendo l’indirizzo.)",
+      "impatto": "Il titolare ha concordato col venditore il Base a 100 € al mese. Se arriva alla demo dell’abbonamento (scrivendo l’indirizzo o da un link di prima del 27/11), dal telefono legge «col Business, 200,00 € al mese» già segnato, può toccare il Premium a 300 € e «Conferma il Premium», e la pagina dopo gli mostra il Base «non si cambia». Il server rifiuta comunque la fascia diversa: nessun soldo sbagliato, ma due prezzi nello stesso passo in cui dice sì.",
       "fix": "Nella pagina demo dell'abbonamento, quando c'è la fascia del venditore, la scelta è quella e ?fascia= non conta. AccettaDalLink mostra solo quella fascia con «Scelto col venditore», oppure un solo link alla conferma; niente link alle altre fasce. Il banner di DemoShell usa la fascia del venditore (passata da (demo)/layout.tsx:50) e non la consigliata, anche nell'etichetta «Demo · consigliato …».",
       "causa_radice": "La regola «quello che segna il venditore non si cambia» (lib/agenzia/scelte-del-venditore.ts) è stata portata nella pagina di conferma e nel server, ma non nella vecchia pagina demo dell'abbonamento né nel suo banner, che trattano ancora la fascia come una scelta libera.",
       "prova": "node /tmp/claude-0/s/109010105974/scratchpad/FOTO/prova-fascia-demo.mjs 390 (e 1366), con accesi il Supabase finto (node /tmp/claude-0/s/109010105974/scratchpad/FOTO/finto-supabase.mjs 54399 /tmp/claude-0/s/109010105974/scratchpad/FOTO/dati-finti.mjs) e il server locale next dev -p 3110 puntato al finto, con le variabili date in linea",
@@ -1248,14 +1248,40 @@
       "limite": "da qui solo un browser automatico con dati finti"
     }
   ],
-  "domande_per_nicola": [],
+  "domande_per_nicola": [
+    "Nel modulo «Aggiungi attività» il venditore oggi può mandare il link toccando solo «Sì, su MyCity», perché l'abbonamento parte già su «nessuno» (il link nasce «solo MyCity» e dal link il titolare non può aggiungere un abbonamento). Vuoi che il venditore debba sempre dire l'abbonamento, anche «nessuno», prima di poter aggiungere? La nota del 2/12 nel codice dice che il pulsante si accende con «MyCity sì», quindi potrebbe essere una tua scelta: per questo l'ho scritto come minore e non come grave."
+  ],
   "conto": {
-    "agenti": 0,
+    "agenti": 7,
     "permesso_regista": null,
-    "usd": null,
+    "usd": 35.02,
     "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "token_sessione": {
+      "turni": 60,
+      "input": 128,
+      "scritti_cache": 249708,
+      "letti_cache": 13272289,
+      "uscita": 75810,
+      "entrata_totale": 13522125
+    },
+    "token_subagenti": {
+      "agenti": 7,
+      "turni": 514,
+      "input": 1040,
+      "scritti_cache": 1140130,
+      "letti_cache": 77480423,
+      "uscita": 379424,
+      "entrata_totale": 78621593,
+      "per_agente": {
+        "foto dal server locale": 42262213,
+        "L01 agente e preventivo": 12189339,
+        "L01 admin e vendi": 9882337,
+        "L02 primo tentativo (fermato)": 5666635,
+        "L02 secondo tentativo": 5372881,
+        "verifica demo del preventivo": 2507439,
+        "verifica modulo del venditore": 740749
+      }
+    },
+    "nota": "usd è usage.cost_usd di get_session alle 13:3x (comprende anche gli aiutanti). Il primo aiutante del lotto L02 è stato fermato dai controlli di sicurezza del modello a metà lavoro (codice reasoning_extraction): il lotto è stato rifatto da un aiutante nuovo con il mandato riformulato. Il fotografo da solo ha pesato metà del consumo degli aiutanti (42 su 79 milioni di token in entrata): accendere il sito con un Supabase finto costa, ma ha portato i difetti che la sola lettura non vedeva."
   }
 }
