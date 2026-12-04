@@ -5,7 +5,7 @@
     "R09",
     "R05"
   ],
-  "aggiornato": "2026-12-05 01:05",
+  "aggiornato": "2026-12-05 01:15",
   "finita": false,
   "voci": [
     {
@@ -108,13 +108,17 @@
     {
       "id": "R05-002",
       "chiave": "rls-database|la migrazione 320 si blocca su un database con anche un solo negozio o fattorino respinto, e con lei restano fuori tutte le migrazioni che vengono dopo",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "git -C ../wt-R05-002 checkout --detach 7c2cdc213dd23df6ab618a4acf672996278306af && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R05-002 --base 7c2cdc213dd23df6ab618a4acf672996278306af^ --file scripts/applica-migrazioni-mancanti.sh --prove tests/unit/riparazione-r05-la-320-regge-un-respinto.test.ts --json"
       },
-      "nota": "in corso: giudizio dei revisori"
+      "nota": "Grave che tocca dati e permessi: due revisori qa diversi, uno per lente. Vince il peggiore. nata_rotta ROMPE_ALTRO: scripts/applica-migrazioni-mancanti.sh:367-368 accende mycity.allow_profile_write per TUTTE le migrazioni, e il guardiano dei profili non ferma più una migrazione sbagliata in produzione. Provato su un database locale con le 297 migrazioni, il seed della CI, un negozio respinto, uno sospeso e un IBAN: una migrazione sbagliata (ruolo admin senza WHERE, IBAN sovrascritto, respinti e sospesi approvati) con lo script nuovo esce 0 e tutti e 6 i profili diventano admin con l'IBAN sbagliato; con lo script della base esce 3, rollback, niente registrato. La stessa chiave apre anche i controlli di 365, 400, 709, 861, 999u e del cambio mezzo del fattorino (991/994). La CI non accende la chiave (tests/sql/harness/apply.sh:55, migrazione-su-database-pieno.sh:76) e guarda solo l'ultima migrazione sulle righe del seed, che non ha respinti né sospesi: un errore limitato a quelle righe passa la CI e ora anche la produzione, senza che nessuno lo veda; il messaggio di migrazione-su-database-pieno.sh:84 («In produzione questa migrazione non si applicherebbe») diventa falso per i profili. Il referto non dichiara la protezione persa. Cure più strette esistevano: la chiave solo per 320_* dentro lo script, oppure una 319a_ che riempie rejected_at con SET LOCAL prima della 320 (nome ammesso da tests/unit/migrations-integrity.test.ts:22). Minore: il commento :360-366 dice «ogni migrazione porta la chiave», ma dopo un COMMIT dentro il file la chiave non vale più. L'aggancio tecnico regge: chiave '1' dentro la transazione del file, vuota dopo il COMMIT anche sulla stessa connessione (il guardiano torna a bloccare con 42501), un file rotto a metà esce 3 e non si registra; il pooler non è provabile qui. Prove: 10 file vitest che nominano lo script, 75 su 75; harness lo-script-non-si-schianta-sul-database-nato-prima-del-registro.sh verde. chiude_tutta PARZIALE: con lo script vero, su un database con le migrazioni prima della 320, un negozio respinto, due fattorini respinti (con e senza approved_at) e dati misti, la base esce 3 alla 320:40 e la testa esce 0 (113 applicate, rejected_at = approved_at, vuoto dove approved_at era vuoto, chiave non rimasta sulla connessione); le strade automatiche passano tutte dallo script (migrazioni-a-mano.yml:318/375/437, deploy-dopo-ci.yml:617, ci.yml:323-324, docs/migrazioni-baseline-produzione.md). Ma scripts/check-migration-drift.mjs:336 stampa «Applicale (Supabase SQL editor / CLI / MCP apply_migration)», e lo ripete la sentinella notturna deriva-migrazioni-produzione.yml:122: su quella strada la 320 si blocca ancora (letto, non provato), quindi «lo script è l'unica strada» del referto va troppo oltre. La spiegazione sulla rotta moderate (route.ts:118-128) regge. Dopo la 320 nessun altro blocco visto; la 191, prima della 320, si blocca ancora come in R01-008.",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ]
     },
     {
       "id": "R05-003",
