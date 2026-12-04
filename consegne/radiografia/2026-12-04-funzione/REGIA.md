@@ -54,3 +54,5 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
 - 4/12 12:34: S04 finita, referto verde, 12,86 $. Quattro minori, uno riservato (accessi) confermato da un verificatore. I dettagli della riservata stanno solo nella chat di S04 (`session_015BmpnXihh4h2gZMtjjsrfr`). Per il CF: la riservata potrebbe coincidere con una falla già aperta in sicurezza-auth.
 - Onda 1 finora: 25,81 $ su quattro sessioni finite, contro 38,38 $ di preventivo per quelle quattro.
 - 4/12 12:36: S02 finita, referto verde, 6,89 $. Due minori, con prova rossa. Onda 1 finora 32,70 $ su cinque sessioni. Manca S05.
+- 4/12 12:40: S05 finita, referto verde, 7,07 $. Quattro minori, uno riservato (dettagli nella chat di `session_015BmpnVqXA2bjYtipPC7TE7`).
+- 4/12 12:44: **onda 1 chiusa.** Figlie 39,77 $ su 59,38 di preventivo; `doppioni` verde, 15 difetti tenuti. Soglia dell'onda 2 passata. La regista prima è a 268 mila token: passaggio in `PASSAGGIO-1.md`, la regista nuova apre l'onda 2.

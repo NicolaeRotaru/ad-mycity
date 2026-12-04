@@ -1,0 +1,674 @@
+{
+  "sessione": "S01b",
+  "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+  "aggiornato": "2026-12-04 12:26",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    },
+    {
+      "id": "L02",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "lib/shipping-coordinate.ts",
+      "lib/ordini/coordinate-della-consegna.ts",
+      "lib/agenzia/orari-presi.ts",
+      "app/api/admin/users/[id]/partita-iva/route.ts",
+      "migrations/999b_il_giorno_della_visita_di_sdg.sql"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/email/client.ts",
+        "righe": "84-87"
+      },
+      {
+        "file": "lib/email/client.ts",
+        "righe": "225-340"
+      },
+      {
+        "file": "app/api/cron/send-emails/route.ts",
+        "righe": "248-254"
+      },
+      {
+        "file": "app/api/cron/send-emails/route.ts",
+        "righe": "455-480"
+      },
+      {
+        "file": "app/api/cron/send-emails/route.ts",
+        "righe": "545-565"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "950-970"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1437-1450"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1615-1660"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2760-2790"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1160-1225"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1280-1280"
+      },
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "righe": "1675-1760"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "485-510"
+      },
+      {
+        "file": "app/api/stripe/checkout/route.ts",
+        "righe": "636-790"
+      },
+      {
+        "file": "lib/ordini/giri-della-fascia.ts",
+        "righe": "100-138"
+      },
+      {
+        "file": "app/admin/preventivi/page.tsx",
+        "righe": "8-114"
+      },
+      {
+        "file": "lib/agenzia/mese-del-canone.ts",
+        "righe": "1-25"
+      },
+      {
+        "file": "lib/agenzia/cassa-servizi.ts",
+        "righe": "80-112"
+      },
+      {
+        "file": "lib/agenzia/pagamento-servizi.ts",
+        "righe": "10-26"
+      },
+      {
+        "file": "app/api/ai/answer-qa/route.ts",
+        "righe": "35-62"
+      },
+      {
+        "file": "app/api/ai/reviews-summary/route.ts",
+        "righe": "40-115"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "868-900"
+      },
+      {
+        "file": "app/api/cron/operational-alerts/route.ts",
+        "righe": "1140-1175"
+      },
+      {
+        "file": "app/api/cron/release-payouts/route.ts",
+        "righe": "296-372"
+      },
+      {
+        "file": "lib/stripe/webhook/fascia-al-pagamento.ts",
+        "righe": "120-221"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "310-325"
+      },
+      {
+        "file": "app/profile/addresses/page.tsx",
+        "righe": "60-112"
+      },
+      {
+        "file": "components/checkout/ShippingAddressForm.tsx",
+        "righe": "40-130"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "480-480"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "624-624"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "749-930"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1060-1080"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1293-1304"
+      },
+      {
+        "file": "lib/analytics/server.ts",
+        "righe": "67-262"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "righe": "36-36"
+      },
+      {
+        "file": "app/orders/[id]/page.tsx",
+        "righe": "330-330"
+      },
+      {
+        "file": "app/api/segnalazioni/route.ts",
+        "righe": "345-428"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "92-125"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "167-250"
+      },
+      {
+        "file": "app/admin/segnalazioni/page.tsx",
+        "righe": "300-340"
+      },
+      {
+        "file": "app/api/admin/segnalazioni/accogli/route.ts",
+        "righe": "34-140"
+      },
+      {
+        "file": "migrations/999zo_le_recensioni_si_nascondono.sql",
+        "righe": "1-80"
+      },
+      {
+        "file": "app/api/seller/apply/route.ts",
+        "righe": "39-100"
+      },
+      {
+        "file": "app/api/seller/apply/route.ts",
+        "righe": "437-456"
+      },
+      {
+        "file": "lib/admin/regole-approvazione.ts",
+        "righe": "15-44"
+      },
+      {
+        "file": "lib/admin/regole-approvazione.ts",
+        "righe": "134-273"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "58-58"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "131-131"
+      },
+      {
+        "file": "components/SellerApplicationForm.tsx",
+        "righe": "268-270"
+      },
+      {
+        "file": "components/providers/QueryProvider.tsx",
+        "righe": "86-91"
+      },
+      {
+        "file": "lib/agenzia/scelte-del-venditore.ts",
+        "righe": "44-143"
+      },
+      {
+        "file": "lib/agenzia/solo-mycity.ts",
+        "righe": "40-140"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "83-145"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "223-262"
+      },
+      {
+        "file": "lib/agenzia/preventivo-col-codice.ts",
+        "righe": "349-349"
+      },
+      {
+        "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+        "righe": "88-110"
+      },
+      {
+        "file": "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+        "righe": "294-340"
+      },
+      {
+        "file": "app/profile/page.tsx",
+        "righe": "15-30"
+      },
+      {
+        "file": "app/profile/page.tsx",
+        "righe": "60-60"
+      },
+      {
+        "file": "app/api/account/export/route.ts",
+        "righe": "126-134"
+      },
+      {
+        "file": "app/sell/page.tsx",
+        "righe": "95-140"
+      },
+      {
+        "file": "app/sell/layout.tsx",
+        "righe": "1-29"
+      },
+      {
+        "file": "components/home-sections/HomeSectionRenderer.tsx",
+        "righe": "378-405"
+      },
+      {
+        "file": "lib/agenti/n8n.ts",
+        "righe": "4-4"
+      },
+      {
+        "file": "lib/agenti/n8n.ts",
+        "righe": "72-78"
+      },
+      {
+        "file": "app/api/seller/titolare/route.ts",
+        "righe": "78-86"
+      },
+      {
+        "file": "app/admin/users/page.tsx",
+        "righe": "1510-1545"
+      },
+      {
+        "file": "lib/agenzia/scheda-dopo-abbonamento.ts",
+        "righe": "14-40"
+      },
+      {
+        "file": "lib/agenzia/scheda-dopo-abbonamento.ts",
+        "righe": "78-104"
+      },
+      {
+        "file": "lib/logger.ts",
+        "righe": "293-345"
+      },
+      {
+        "file": "app/api/health/route.ts",
+        "righe": "74-134"
+      },
+      {
+        "file": "app/api/health/route.ts",
+        "righe": "376-408"
+      },
+      {
+        "file": "lib/stripe/webhook/posta-non-partita.ts",
+        "righe": "1-120"
+      },
+      {
+        "file": "tests/unit/riparazione-r11-tipi-che-possono-restare-vuoti.test.ts",
+        "righe": "14-30"
+      },
+      {
+        "file": "tests/unit/riparazione-r11-tipi-che-possono-restare-vuoti.test.ts",
+        "righe": "53-57"
+      },
+      {
+        "file": "scripts/gen-db-types.mjs",
+        "righe": "1-40"
+      },
+      {
+        "file": ".github/workflows/ci.yml",
+        "righe": "375-377"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "scripts/gen-db-types.mjs",
+        "comando": "copia del generatore e delle migrazioni nello scratchpad, node scripts/gen-db-types.mjs prima e dopo una migrazione di prova con una colonna in più, cmp col lib/database.types.ts del commit",
+        "esito": "prima identico, dopo diverso (riga 1788)"
+      },
+      {
+        "file": "app/api/seller/apply/route.ts",
+        "comando": "node -e: estrae partitaIvaValida dal file e la chiama con 00000000000",
+        "esito": "true: la partita IVA tutta zeri passa"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "lo stato del database vero (migrazioni 999b, 999zm, 999zo applicate o no; righe di email_queue e degli abbonamenti)",
+        "perche": "divieto del §1: il database vero non si legge, nemmeno in lettura"
+      },
+      {
+        "cosa": "le variabili d ambiente su Vercel (DSN di Sentry, Upstash, SUPPORT_EMAIL, Resend)",
+        "perche": "divieto del §1: Vercel è chiuso a chiave"
+      },
+      {
+        "cosa": "il flusso 14c di n8n (azione archivia delle schede degli agenti)",
+        "perche": "sta fuori dal deposito del sito"
+      },
+      {
+        "cosa": "le prove automatiche vitest del sito",
+        "perche": "node_modules non c è e la ricontrollo delle voci minori si decide coi comandi grep e node sul codice"
+      }
+    ]
+  },
+  "difetti": [],
+  "scartati": [],
+  "regressioni": [],
+  "ricontrolli": [
+    {
+      "chiave": "api-backend|con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && sed -n '/^async function rimettiInCoda/,/^}/p' lib/email/client.ts | grep -c idempotencyKey; grep -n 'idempotencyKey: `email-queue' app/api/cron/send-emails/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0: rimettiInCoda (lib/email/client.ts:293-317) non salva la chiave; la coda usa la chiave per riga `email-queue/${row.id}` (send-emails/route.ts:560); la chiave rimborso-emesso di payout.ts:1648 si perde; la ripresa del rimborso richiama notifyRefundBuyer (payout.ts:2775)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Si vede solo con la posta spenta: rimandaQuandoLaPostaTorna, lib/email/client.ts:279-283",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|con una fascia oraria l ordine passa anche senza nessun fattorino approvato: il controllo del fattorino vale solo per la veloce",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -n 'contaFattoriniOnline(admin)\\|if (consegnaVeloce)\\|if (eConsegnaVeloce(' app/api/orders/cod/route.ts app/api/stripe/checkout/route.ts; grep -n -i 'fattorin\\|rider' lib/quando-arriva.ts | wc -l",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "contaFattoriniOnline solo dentro il controllo della veloce (cod/route.ts:1200-1204, checkout/route.ts:494-498 e 657-664); 0 menzioni del fattorino in lib/quando-arriva.ts; rifiutoPerFasciaPiena (giri-della-fascia.ts:113-128) conta i giri, non i fattorini",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La migrazione 840 frena solo la veloce",
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|in admin «contanti da ritirare» resta per sempre: manca «incassato» e il promemoria del mese",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -n 'contanti da ritirare al primo servizio' app/admin/preventivi/page.tsx; grep -rn -i 'incassat' app/admin/preventivi lib/agenzia app/api/admin/abbonamenti-in-contanti",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "frase fissa in app/admin/preventivi/page.tsx:102; «incassato» solo nel commento app/api/admin/abbonamenti-in-contanti/route.ts:16 («non c'è ancora: va deciso con Nicola»); nessun promemoria automatico",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Canone e numero del mese ora si vedono (page.tsx:110-114): quella parte della descrizione non vale più, il titolo sì",
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|col pagamento online acceso il «sì» sblocca ancora in contanti e la cassa rifiuta",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -c 'pagamentoOnlineAttivo\\|PAGAMENTO_ONLINE' app/api/agente/aggiungi/route.ts; grep -n \"stato: 'active'\" lib/agenzia/abbonamento-contanti.ts; grep -n 'Hai già un abbonamento attivo' lib/agenzia/cassa-servizi.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 riferimenti all'interruttore in aggiungi/route.ts; lo sblocco chiama sbloccaInContanti (route.ts:274) che scrive stato active (abbonamento-contanti.ts:141); la cassa rifiuta chi ha una riga active (cassa-servizi.ts:105-107)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Oggi non succede: PAGAMENTO_ONLINE_SERVIZI=false (lib/agenzia/pagamento-servizi.ts)",
+      "falla": false
+    },
+    {
+      "chiave": "ai-endpoints|due funzioni ai sono pubblicate ma nessuna pagina le usa: la bozza di risposta ai clienti e il riassunto delle recensioni",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -rnE 'answer-qa|reviews-summary|answerQa|reviewsSummary' --include=*.ts --include=*.tsx app components lib hooks middleware.ts | grep -v '^app/api/ai/'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nessun chiamante; le rotte app/api/ai/answer-qa/route.ts e reviews-summary/route.ts esistono ancora",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Novità: tutte e due rispondono 503 finché AI_NEGOZI_ACCESA=false (lib/funzioni-al-lancio.ts:75)",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|l'avviso «registratore degli errori acceso solo sul server» resta finché non si rifà il deploy",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -n 'acceso solo sul server\\|const dsnDelBrowser' app/api/cron/operational-alerts/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "operational-alerts/route.ts:878 legge NEXT_PUBLIC_SENTRY_DSN, fissato alla build; l'avviso a :895 chiede già «rifai il deploy»",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Comportamento voluto (non_codice in tre riparazioni): chiuderla come «non è un difetto» spetta a Nicola",
+      "falla": false
+    },
+    {
+      "chiave": "pagamenti-stripe|con la carta il fattorino viene pagato o no su un ordine rimborsato a seconda dell'orario del rimborso",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && sed -n 304,313p app/api/cron/release-payouts/route.ts | grep -c payment_status; grep -n \"rimborsatoGiaAlTurno =\\|Un rimborso pieno di PRIMA del turno resta com'era\\|rider_payout_status !== 'TRANSFERRED' || !order.rider_transfer_id\" lib/stripe/payout.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0: la ricerca dei compensi con carta non guarda lo stato del pagamento; un rimborso pieno prima del turno lascia pagare il compenso (payout.ts:942 e :960), uno dopo lo riprende (reverseRiderTransfer, payout.ts:1441)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "La gara durante il versamento è chiusa; restano due esiti secondo l'ora. La regola la sceglie Nicola",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && LC_ALL=C.UTF-8 grep -nP '[\\x{1F300}-\\x{1FAFF}\\x{2600}-\\x{27BF}]' lib/stripe/webhook/fascia-al-pagamento.ts lib/stripe/webhook/ordini.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "restano 5 faccine: fascia-al-pagamento.ts:129 (avviso admin), :157 e :221 (oggetto email al cliente), :173 (titolo notifica al cliente); ordini.ts:318 (avviso admin). Annullo, rifiuto e contanti puliti (cod/route.ts:1737 è un commento)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Ristretto a 2 file del webhook Stripe: le rotte citate nel registro (cancel, reject, cod) sono pulite",
+      "falla": false
+    },
+    {
+      "chiave": "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -rn \"'refund'\\|order_refunded\\|contaAnnullamento\\|contaRimborso\" app lib components; echo rc=$?; grep -n \"name: 'purchase'\\|event: 'order_placed'\" lib/analytics/server.ts; grep -il \"posthog\\|lib/analytics\\|contaAcquisto\" lib/ordini/annulla.ts \"app/api/seller/orders/[id]/reject/route.ts\" app/api/cron/expire-stale-orders/route.ts \"app/api/orders/[id]/cancel/route.ts\" lib/stripe/webhook/rimborsi.ts; echo rc=$?; grep -rn \"trackOrderCanceled(\" app",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nessun evento refund o di annullo (rc=1); lib/analytics/server.ts manda solo 'purchase' (:112) e 'order_placed' (:262); nessuno dei 5 percorsi di annullo e rimborso nomina le misure (rc=1); trackOrderCanceled parte solo dal browser (app/orders/[id]/page.tsx:330); l'acquisto si conta alla nascita dell'ordine (cod/route.ts:2241, lib/stripe/webhook/ordini.ts:388)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -n \"lat: a.lat\" app/checkout/page.tsx; grep -n \"if (conosciute) return\" components/checkout/ShippingAddressForm.tsx; grep -n \"coordinateDaIndirizziSalvati(admin\" app/api/stripe/checkout/route.ts; grep -c \"coordinateDellaConsegna\" app/api/stripe/checkout/route.ts; grep -n \"coordinateDellaConsegna(\" app/api/orders/cod/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "la cassa prende lat/lng dalla rubrica (app/checkout/page.tsx:624) e il controllo della zona le usa senza cercare di nuovo (ShippingAddressForm.tsx:123); la carta le usa senza correzione (stripe/checkout/route.ts:702; coordinateDellaConsegna 0 volte); solo i contanti le correggono (cod/route.ts:1280)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Chiusa una parte: risalvare l'indirizzo in rubrica rifà la ricerca (app/profile/addresses/page.tsx:72-105) e i contanti correggono la rubrica; restano la cassa che le usa per prime e la carta",
+      "falla": false
+    },
+    {
+      "chiave": "privacy-legale|una recensione segnalata come falsa non si può accogliere né togliere",
+      "esito": "non_verificabile",
+      "prova": "cd marketplace && grep -n \"const puoTogliere\" app/admin/segnalazioni/page.tsx; grep -n \"MIGRAZIONE_MANCANTE\" app/api/admin/segnalazioni/accogli/route.ts; grep -n \"if (s.tipo === 'recensione')\" app/api/segnalazioni/route.ts; ls migrations/999zo_le_recensioni_si_nascondono.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "nel codice la recensione ora si accoglie: page.tsx:168 la include fra i contenuti che si tolgono, «Accolta» la nasconde (page.tsx:230-241, accogli/route.ts:51-57), il controllo «rimosso» guarda nascosta_il (segnalazioni/route.ts:386); ma senza la colonna nascosta_il la rotta risponde 409 MIGRAZIONE_MANCANTE (accogli/route.ts:58-63)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Chiusa nel codice; si chiude davvero solo se la migrazione 999zo è applicata sul database vero, che da qui non si legge",
+      "falla": false
+    },
+    {
+      "chiave": "api-backend|il modulo /sell accetta la partita iva «00000000000» che poi l'approvazione rifiuta",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && node -e 'const src=require(\"fs\").readFileSync(\"app/api/seller/apply/route.ts\",\"utf8\");const m=src.match(/function partitaIvaValida\\(piva: string\\): boolean \\{[\\s\\S]*?\\n\\}/);const fn=new Function(\"return \"+m[0].replace(\": string\",\"\").replace(\": boolean\",\"\"))();console.log(\"apply accetta 00000000000 =\", fn(\"00000000000\"));'; grep -n 'if (/^0+\\$/.test(piva)) return false' lib/admin/regole-approvazione.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«apply accetta 00000000000 = true»: il controllo di app/api/seller/apply/route.ts:56-68 (usato a :97) non esclude gli zeri, l'approvazione sì (lib/admin/regole-approvazione.ts:139); anche il modulo nel browser accetta 11 cifre qualsiasi (components/SellerApplicationForm.tsx:58)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -n 'refetchOnWindowFocus: false' components/providers/QueryProvider.tsx; grep -n 'if (body.useCredit && grossTotalCents > 0)' app/api/orders/cod/route.ts; grep -c 'creditoMostrato' app/checkout/page.tsx app/api/orders/cod/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "QueryProvider.tsx:91 non rilegge al ritorno sulla scheda; il saldo si legge una volta (checkout/page.tsx:480) e la cassa manda solo useCredit (:1073); la rotta dei contanti spende quello che trova (cod/route.ts:1684-1735) senza confrontarlo con lo sconto mostrato; creditoMostrato 0 volte",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": null,
+      "falla": false
+    },
+    {
+      "chiave": "frontend-ux|prima della migrazione 999zm il «sì» con abbonamento del venditore non si vede fermo sul link",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -rn \"senzaColonnaMyCity\" app/preventivo; echo rc=$?; grep -n \"mycity: v.mycity === null\" lib/agenzia/scelte-del-venditore.ts; grep -n \"return { suMyCity: riga?.visibile_senza_abbonamento\" lib/agenzia/solo-mycity.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "la pagina del link non legge senzaColonnaMyCity (rc=1); senza la colonna su_mycity la scelta si legge null (lib/agenzia/solo-mycity.ts:136) e la casella resta sceglibile (scelte-del-venditore.ts:72; ConfermaAbbonamento.tsx:300-302); togliendo la spunta il server risponde 409 MYCITY_NON_SI_TOGLIE_ANCORA (scelte-del-venditore.ts:133)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il difetto c'è nel codice; che colpisca davvero dipende dalla migrazione 999zm sul database vero",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|indirizzo, cap e città del profilo non si correggono più",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -n -E \"\\b(address|city|zip)\\b\" app/profile/page.tsx; echo rc=$?; grep -n \"from('profiles').select('\\*')\" app/api/account/export/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "in app/profile/page.tsx nessun campo indirizzo, CAP o città (rc=1), solo full_name e phone (:22-25); l'esportazione li consegna ancora (app/api/account/export/route.ts:126 select('*'))",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il danno su /sell è chiuso; resta da decidere se rimettere i campi nel profilo o toglierli",
+      "falla": false
+    },
+    {
+      "chiave": "flussi-conversione|«vendi su mycity» è solo un muro di accesso: niente prezzo, niente vantaggi, nessuna persona da contattare",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -n \"Serve un account per inviare la richiesta\\|Accedi o registrati\" app/sell/page.tsx",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "app/sell/page.tsx:114 «Serve un account per inviare la richiesta.» e :115 «Accedi o registrati»; il ramo per chi non ha l'accesso (:110-118) non ha prezzo, vantaggi o contatto",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il prezzo in una frase ora sta nella fascia della home (HomeSectionRenderer.tsx:391) e nei metadati di app/sell/layout.tsx, non sulla pagina /sell",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|le schede degli agenti restano in n8n dopo la cancellazione dell'account",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && grep -c \"agenti/n8n\\|venditori-scheda\\|azione: 'archivia'\" lib/account/cancellazione.ts lib/account/turno-della-cancellazione.ts app/api/account/export/route.ts; grep -n \"azione:\" lib/agenti/n8n.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "0 riferimenti nella cancellazione, nel suo turno e nell'esportazione; lib/agenti/n8n.ts:78 ha solo l'azione 'elenco', nessuna 'archivia'",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Dipende anche dall'azione «archivia» nel flusso 14c di n8n, fuori dal deposito",
+      "falla": false
+    },
+    {
+      "chiave": "api-backend|un negozio storico sospeso senza partita iva non si può più riattivare, se nel profilo non è scritto chi l'aveva approvato",
+      "esito": "cambiato",
+      "prova": "cd marketplace && grep -n \"presente(p.approved_by)) return null\\|il negozio non ha la partita IVA\\|Da sospeso il negozio non li può scrivere\" lib/admin/regole-approvazione.ts; grep -n \"update({ business_vat_number: piva }\" \"app/api/admin/users/[id]/partita-iva/route.ts\"; grep -n suspended app/api/seller/titolare/route.ts | head -1; grep -rlE \"legal_first_name.*:|legal_birth_date.*:\" app/api/admin | wc -l",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "regole-approvazione.ts:236 salta il controllo solo con approved_by; :243 dà ancora «il negozio non ha la partita IVA», ma app/api/admin/users/[id]/partita-iva/route.ts:66 ora la fa scrivere allo staff in qualunque stato (pannello Utenti, app/admin/users/page.tsx:1530); resta il blocco sui dati di chi firma (:262): la rotta del negozio li rifiuta da sospeso (seller/titolare/route.ts:81) e nessuna rotta admin li scrive (0 file)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Cambiato: la partita IVA mancante non blocca più (la scrive lo staff); il blocco senza uscita ora viene dai dati del titolare (nome, cognome, codice fiscale, data di nascita): il messaggio dice «falli inserire» ma nessuno li può inserire",
+      "falla": false
+    },
+    {
+      "chiave": "rls-database|senza la migrazione 999b la stessa ora della visita si dà a due attività",
+      "esito": "non_verificabile",
+      "prova": "cd marketplace && sed -n 250,254p lib/agenzia/preventivo-col-codice.ts; grep -n \"return \\[\\];\" lib/agenzia/orari-presi.ts; grep -n \"CREATE UNIQUE INDEX\" migrations/999b_il_giorno_della_visita_di_sdg.sql",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "senza la colonna visita_il preventivo-col-codice.ts:250-254 riprova senza visita; orari-presi.ts:22 su errore restituisce [] (tutte le ore libere); l'indice unico esiste solo nella 999b",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il comportamento «senza 999b» è ancora nel codice; se la 999b sia applicata sul database vero non si legge da qui",
+      "falla": false
+    },
+    {
+      "chiave": "architettura|un negozio entrato gratis che poi prende un abbonamento tiene scheda e pagella aperte senza pagare",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && sed -n 68p lib/agenzia/solo-mycity.ts; grep -rn \"visibile_senza_abbonamento: false\" lib app | wc -l; sed -n 94,95p lib/agenzia/scheda-dopo-abbonamento.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "solo-mycity.ts:68 con un abbonamento scrive {} e visibile_senza_abbonamento resta vero; l'unico azzeramento è il ramo «no» (1 occorrenza); scheda-dopo-abbonamento.ts:94-95 con visibile vero tiene scheda e pagella aperte qualunque sia lo stato degli abbonamenti",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Chiamato da preventivo-col-codice.ts:350 e agente/aggiungi/route.ts:218; la regola resta una scelta di Nicola",
+      "falla": false
+    },
+    {
+      "chiave": "deploy-sre|il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+      "esito": "non_verificabile",
+      "prova": "cd marketplace && sed -n 300,301p lib/logger.ts; sed -n 1154,1155p app/api/cron/operational-alerts/route.ts; grep -n \"key: 'ERRORI_DEL_SITO'\" app/api/cron/operational-alerts/route.ts; sed -n 383,384p app/api/health/route.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "lato codice è fatto: health/route.ts:383-408 segnala il registratore spento, operational-alerts:916 conta gli errori del server (ERRORI_DEL_SITO via Upstash); senza DSN logger.ts:300-301 non manda a Sentry; senza SUPPORT_EMAIL operational-alerts:1154-1166 risponde 500",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Se in produzione ci siano DSN, Upstash, chiave di servizio e SUPPORT_EMAIL si vede solo su Vercel, chiuso a chiave",
+      "falla": false
+    },
+    {
+      "chiave": "api-backend|l'avviso agli amministratori dice «avvisa tu il destinatario» anche quando l'email è già in coda",
+      "esito": "ancora_vero",
+      "prova": "cd marketplace && sed -n 260,262p lib/email/client.ts; sed -n 60p lib/stripe/webhook/posta-non-partita.ts; grep -n \"rimandaA: created.sellerId\" lib/stripe/webhook/ordini.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "se Resend rifiuta, client.ts:260 rimette in coda con rimandaA ma :262 restituisce { ok:false, error } senza inCoda; posta-non-partita.ts:60 allora scrive «Avvisa tu il destinatario.»; il «Nuovo ordine» al negozio passa rimandaA (ordini.ts:465)",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il ramo della posta spenta è sistemato (segnaLaCodaSeLaPostaESpenta); resta il rifiuto di Resend",
+      "falla": false
+    },
+    {
+      "chiave": "qa-flussi|una migrazione che aggiunge una colonna non si può consegnare da sola: i tipi generati vanno rigenerati nello stesso commit",
+      "esito": "ancora_vero",
+      "prova": "S=/tmp/claude-0/s/600234040295/scratchpad/l02-tipi; M=marketplace; rm -rf $S; mkdir -p $S/scripts $S/lib; cp $M/scripts/gen-db-types.mjs $S/scripts/; cp -r $M/migrations $S/migrations; node $S/scripts/gen-db-types.mjs; cmp $S/lib/database.types.ts $M/lib/database.types.ts && echo BASE identico; printf 'alter table public.orders add column prova_colonna_qa text;\\n' > $S/migrations/zzzz_prova_qa.sql; node $S/scripts/gen-db-types.mjs; cmp $S/lib/database.types.ts $M/lib/database.types.ts || echo DOPO diverso",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "prima identico; dopo una migrazione con una colonna in più diverso (riga 1788); tests/unit/riparazione-r11-tipi-che-possono-restare-vuoti.test.ts:57, riparazione-r11-viste-nei-tipi.test.ts:55 e .github/workflows/ci.yml:375-377 pretendono che siano identici",
+      "verificato": false,
+      "verificato_da": null,
+      "nota": "Il vincolo è voluto nel codice; quello che resta è una regola per chi scrive le schede di riparazione",
+      "falla": false
+    }
+  ],
+  "prove_per_la_palestra": [],
+  "domande_per_nicola": [],
+  "conto": {
+    "agenti": 3,
+    "permesso_regista": null,
+    "usd": 5.97,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 33,
+      "input": 67,
+      "scritti_cache": 152920,
+      "letti_cache": 5681663,
+      "uscita": 29770,
+      "entrata_totale": 5834650
+    },
+    "token_subagenti": {
+      "agenti": 3,
+      "turni": 130,
+      "input": 260,
+      "scritti_cache": 236738,
+      "letti_cache": 8349465,
+      "uscita": 63571,
+      "entrata_totale": 8586463
+    },
+    "nota": "usd = usage.cost_usd di get_session a fine lavoro (5,97 dollari, letto prima dell ultimo push). Il lotto L01 (15 voci) è andato a due subagenti (voci 1-8 e 9-15), L02 a uno: 3 subagenti qa, nessun verificatore perché tutte le voci sono minori e nessuna si chiude. Nessuna prova sul database locale: nessuna voce lo richiedeva."
+  }
+}
