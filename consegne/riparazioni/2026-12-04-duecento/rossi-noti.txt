@@ -30,3 +30,4 @@ ramo K02 claude/epic-cori-yoitk2-duecento-k02
 ramo K04 claude/epic-cori-yoitk2-duecento-k04
 finita R05
 finita K03
+finita K01
