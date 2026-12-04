@@ -1,8 +1,8 @@
 {
   "sessione": "M03",
   "base": "5dcbed3ee1886678bc1dc20724dee81468251f43",
-  "aggiornato": "2026-12-04 14:05",
-  "finita": false,
+  "aggiornato": "2026-12-04 14:12",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -26,7 +26,7 @@
     },
     {
       "id": "L05",
-      "esito": "in_corso",
+      "esito": "fatto",
       "perche": null
     },
     {
@@ -86,6 +86,19 @@
       "cervello/indentazione-fissa.mjs",
       "cervello/indentazione-guardia.mjs",
       "cervello/lezione-viva.mjs",
+      "cervello/programma-intelligenza-memoria.mjs",
+      "cervello/porte-pannello.mjs",
+      "cervello/prossima-card.mjs",
+      "cervello/notifica-approvazioni.mjs",
+      "cervello/pre-scrittura.mjs",
+      "cervello/porta-senior.mjs",
+      "cervello/ordini-in-ritardo.mjs",
+      "cervello/prepara-giro.mjs",
+      "cervello/porte-check.mjs",
+      "cervello/peso-file-cabina.mjs",
+      "cervello/perimetro.mjs",
+      "cervello/plugin-acceso.mjs",
+      "cervello/piano-editoriale.mjs (primo aiutante)",
       "cervello/redattore-segreti.mjs",
       "cervello/registra-riverifica-programma.mjs",
       "cervello/registra-programma-intelligenza.mjs",
@@ -358,6 +371,78 @@
       {
         "file": "cervello/mutazioni-senza-esecutore.mjs",
         "righe": "270-300"
+      },
+      {
+        "file": "cervello/prediagnosi.mjs",
+        "righe": "1-160, 232-330, 1005-1030 + grep di funzioni, catch ed exit"
+      },
+      {
+        "file": "cervello/porte-gemelle.mjs",
+        "righe": "1-244, 526-564, 770-800"
+      },
+      {
+        "file": "cervello/prossimo-ar.mjs",
+        "righe": "110-307"
+      },
+      {
+        "file": "cervello/pacchetti-lotto.mjs",
+        "righe": "1-42, 78-265"
+      },
+      {
+        "file": "cervello/prompt-senior.mjs",
+        "righe": "1-60, 155-260"
+      },
+      {
+        "file": "cervello/pausa-check.mjs",
+        "righe": "1-46, 87-140"
+      },
+      {
+        "file": "cervello/programma-correzione-ar114.mjs",
+        "righe": "1-60"
+      },
+      {
+        "file": "cervello/permessi-elenco.mjs",
+        "righe": "1-50 + grep"
+      },
+      {
+        "file": "cervello/permessi-check.mjs",
+        "righe": "1-30, 125-160, 290-357"
+      },
+      {
+        "file": "cervello/onesta-check.mjs",
+        "righe": "500-596"
+      },
+      {
+        "file": "cervello/onesta-ambito.mjs",
+        "righe": "40-100"
+      },
+      {
+        "file": "cervello/ora-piacenza.mjs",
+        "righe": "codice senza commenti"
+      },
+      {
+        "file": "cervello/piani-verita.mjs",
+        "righe": "1-142"
+      },
+      {
+        "file": "cervello/piani-data.mjs",
+        "righe": "20-35, 160-300"
+      },
+      {
+        "file": "cervello/prova-ammissibile.mjs",
+        "righe": "84-313"
+      },
+      {
+        "file": "cervello/pota-memoria.mjs",
+        "righe": "17-106"
+      },
+      {
+        "file": "cervello/pota-apprendimento.mjs",
+        "righe": "grep delle scritture"
+      },
+      {
+        "file": "cervello/pagella-intelligenza.mjs",
+        "righe": "40-129, 186-558 (primo aiutante) + 392-402, 540-558"
       },
       {
         "file": "cervello/rapporto-radiografia.mjs",
@@ -795,6 +880,81 @@
         "esito": "exit 0, 0 fuori, 15 non misurate su 42 scritture viste (copertura sopra la soglia: non è un difetto)"
       },
       {
+        "file": "cervello/pre-scrittura.mjs",
+        "comando": "node -e lettura del libro mastro vero (nessun input all'hook)",
+        "esito": "12 avvii Agent, 0 ancore, exit 1"
+      },
+      {
+        "file": "cervello/piano-editoriale.mjs",
+        "comando": "--piano tropico --pagina modello $P/pagina.html (copia wt-GWSE)",
+        "esito": "controlli verdi, prezzi 300/600/900"
+      },
+      {
+        "file": "cervello/porte-pannello.mjs",
+        "comando": "esenzioniDichiarate sul file vero; main con perche \"\" (wt-3Afi, ripristinato); copia in percorso con spazio",
+        "esito": "0 su 1 lette; verde exit 0; muto exit 0"
+      },
+      {
+        "file": "cervello/porte-gemelle.mjs",
+        "comando": "PORTE_GEMELLE_REPO=albero minimo, apici doppi/singoli",
+        "esito": "exit 1 / exit 0"
+      },
+      {
+        "file": "cervello/prossimo-ar.mjs",
+        "comando": "--controlla su cantiere con doppione, elenco normale/rinominato (wt-3Afi, poi riportato a '{ rotto')",
+        "esito": "exit 1 / exit 0"
+      },
+      {
+        "file": "cervello/prepara-giro.mjs",
+        "comando": "node cervello/prepara-giro.mjs (wt-GWSE)",
+        "esito": "exit 0, 3 fatti, nessun prezzo"
+      },
+      {
+        "file": "cervello/pagella-intelligenza.mjs",
+        "comando": "--dry --gate con cantiere rotto (wt-3Afi)",
+        "esito": "exit 0, 0 peggiorate"
+      },
+      {
+        "file": "cervello/perimetro.mjs",
+        "comando": "elencaFile/leggiPerimetro con io iniettato",
+        "esito": "salto silenzioso, exit 1 della prova"
+      },
+      {
+        "file": "cervello/pausa-check.mjs",
+        "comando": "node cervello/pausa-check.mjs (wt-GWSE)",
+        "esito": "0 card in pausa, exit 0 legittimo"
+      },
+      {
+        "file": "cervello/permessi-check.mjs",
+        "comando": "violazioni([],[]) importata",
+        "esito": "3 deny-mancante: un file corrotto fa rosso, non è un difetto"
+      },
+      {
+        "file": "cervello/onesta-check.mjs",
+        "comando": "solo file storici",
+        "esito": "«non giudicato» ×2 poi «🟢 Testo pubblicabile» exit 0 (scelta dichiarata, non riportata)"
+      },
+      {
+        "file": "cervello/ora-piacenza.mjs",
+        "comando": "mezzanotte, cambi d'ora, 31 febbraio",
+        "esito": "ok; 31/2 accettato come 3/3 (minore, non riportato)"
+      },
+      {
+        "file": "cervello/peso-file-cabina.mjs",
+        "comando": "node cervello/peso-file-cabina.mjs",
+        "esito": "exit 0; radiografia-marketplace 12 MB su un tetto di 16 MB"
+      },
+      {
+        "file": "cervello/piani-data.mjs",
+        "comando": "node cervello/piani-data.mjs",
+        "esito": "5 secondi, nessuna lentezza"
+      },
+      {
+        "file": "(nel referto privato)",
+        "comando": "1 voci di copertura del lotto L05 legate alle falle riservate",
+        "esito": "(nel referto privato)"
+      },
+      {
         "file": "cervello/registra-riverifica-programma.mjs",
         "comando": "node cervello/registra-riverifica-programma.mjs (sulla copia)",
         "esito": "exit 0, STATO datato 2026-07-25 04:43 con il blocco di luglio in cima"
@@ -1015,6 +1175,22 @@
       {
         "cosa": "cervello/MANUALE-AD.md",
         "perche": "vietato dal mandato: per dire che il giro del cloud non lancia giro.sh mi sono basata su COMANDI.md:148 («fai un giro» → giro.md)"
+      },
+      {
+        "cosa": "peso-contesto, posto-o-contenuto, presa-in-carico, previsione-verificabile, percorsi-git, perimetro-conteggi, perimetro-mutazioni, permessi-strumenti, pausa-coda (solo come libreria)",
+        "perche": "tempo dato ai guardiani vivi e ai numeri che arrivano a Nicola"
+      },
+      {
+        "cosa": "ordini-in-ritardo: se la domanda conta anche gli ordini annullati",
+        "perche": "lo schema degli ordini sta nel repo del sito, non collegato qui; database vietato dal mandato"
+      },
+      {
+        "cosa": "notifica-approvazioni: stato corrotto → ri-notifica di tutta la coda",
+        "perche": "lo lancia solo giro.sh sul server spento e il file di stato non esiste nel repo: non provato"
+      },
+      {
+        "cosa": "pre-scrittura: il campo comando dello strumento Monitor",
+        "perche": "dedotto dal codice (decidi esce se lo strumento non è Bash); nessun input simulato all'hook, per mandato"
       },
       {
         "cosa": "cervello/referti-sito.mjs (587 righe)",
@@ -1907,6 +2083,222 @@
     },
     {
       "id": "M03-055",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "dimensione": "affidabilita",
+      "titolo": "Quando parte un senior, il freno non pianta mai l'ancora del suo lavoro, perché riconosce solo il vecchio nome dello strumento",
+      "severita": "grave",
+      "file": "cervello/pre-scrittura.mjs:294-309 · cervello/pre-scrittura.mjs:162 · .claude/settings.json:130 · cervello/riparazione/freno-subagenti.mjs:45 · cervello/cancello-senior.mjs:192-201",
+      "descrizione": "L'hook è agganciato a «Bash|Monitor|Task|Agent|Workflow|mcp__.*» (settings.json:130). Il ramo che scrive l'ancora del senior (cervello/_tmp_senior-ancora.json, con commit, scatto e numero di senior aperti) però scatta solo se `strumento === \"Task\"` (riga 295). Oggi lo strumento che lancia i senior si chiama «Agent»: freno-subagenti.mjs:45 lo sa già e usa Agent, Task, Workflow. Con Agent e Workflow il codice cade in decidi(), che alla riga 162 non fa niente per qualunque strumento diverso da Bash, quindi l'ancora non nasce mai. Il libro mastro vero di oggi conta 12 avvii Agent, tutti chiusi «ok» con motivo vuoto. Nessuna chiusura dice «parte un senior: ancora piantata», e il file dell'ancora manca mentre ci sono subagenti in volo. Così il cancello dei senior (SubagentStop, 192-201) non trova l'ancora e misura tutto il lavoro non committato più tutte le voci del sorvegliante dallo scatto 0. Il valore `condiviso` resta sempre falso, quindi la valvola «più senior in volo: non blocco nessuno» non si apre mai. Stesso buco per Monitor: un comando lanciato da Monitor non viene mai controllato per --no-verify o push --force.",
+      "impatto": "Questa stessa sessione M03 ha fatto girare 9 aiutanti in parallelo. Se uno scrive in consegne/ un allarme 🔴 senza toccare la coda, alla chiusura di ciascuno degli altri il cancello dei senior legge quel file come suo e lo rimanda indietro. Il senior resta bloccato per un errore non suo, e la regola dichiarata «con più senior in volo non attribuisco» non vale mai.",
+      "fix": "Riga 295: sostituire `strumento === \"Task\"` con l'insieme condiviso STRUMENTI di riparazione/freno-subagenti.mjs (Agent, Task, Workflow). In decidi() trattare Monitor come Bash (porta anch'esso un comando). Aggiungere a pre-scrittura.test.mjs un caso che passa dalla scelta per nome di strumento: oggi il test prova solo apriSenior, che è una funzione pura.",
+      "causa_radice": "Lo strumento si è rinominato da Task ad Agent. Il matcher in settings.json è stato aggiornato, il codice no. Il test copre la funzione pura e mai il ramo che decide per nome, quindi niente diventa rosso.",
+      "prova": "cd /home/user/ad-mycity && node -e 'const L=require(\"fs\").readFileSync(\"cervello/_tmp_libro-mastro.jsonl\",\"utf8\").split(\"\\n\").filter(Boolean).map(r=>{try{return JSON.parse(r)}catch{return {}}});const a=L.filter(r=>r.fase===\"apre\"&&r.guardia===\"pre-scrittura\"&&r.strumento===\"Agent\").map(r=>r.id);const c=new Map(L.filter(r=>r.fase===\"chiude\").map(r=>[r.id,String(r.motivo||\"\")]));const p=a.filter(id=>c.get(id).startsWith(\"parte un senior\")).length;console.log(a.length+\" avvii Agent, \"+p+\" ancore piantate, ancora su disco: \"+require(\"fs\").existsSync(\"cervello/_tmp_senior-ancora.json\"));process.exit(a.length&&!p?1:0)'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«12 avvii Agent, 0 ancore piantate, ancora su disco: false», exit 1 (sola lettura del libro mastro vero; nessun input simulato all'hook)",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verifica B): libro mastro vero in sola lettura, 12 aperture Agent e 0 ancore piantate, nessuna «Task»; pre-scrittura.mjs:295 confronta solo «Task». Il grave regge",
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M03-056",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "dimensione": "fatti-a-mano",
+      "titolo": "La pagina del piano editoriale mostra ancora gli abbonamenti a 300, 600 e 900 euro, mentre dal 2 dicembre sono 100, 200 e 300, e tutti i controlli restano verdi",
+      "severita": "grave",
+      "file": "cervello/modelli/piano-editoriale-fasce.json:20,74,138 · cervello/piano-editoriale.mjs:182,211 · cervello/modelli/piano-editoriale-pagina.html:297,327 · consegne/clienti/tropico-latino/piano-editoriale-2026-12.html",
+      "descrizione": "Il modello delle fasce porta `euro_mese` 300, 600 e 900, scritti a mano il 27/11. Il registro (pricing.abbonamento e sdg.abbonamenti, aggiornati il 2026-12-03 01:08) dice Base 100, Business 200 e Premium 300 dal 02/12, con il primo mese a 50, 100 e 150. Il programma legge il modello (182) e lo passa intero alla pagina (211). La pagina stampa `${m.euro_mese} € al mese` (297) e lo ripete nelle linguette (327). Nessun controllo confronta questi prezzi col registro. coerenza-fatti dice «Coerente» perché le sue cacce sono frasi, e `\"euro_mese\": 300` non lo è. Anche la pagina del Tropico già committata (ultimo commit 2/12 21:11) porta gli stessi prezzi. Trovato dal primo aiutante; rilanciato e confermato qui.",
+      "impatto": "Nicola, o il titolare del Tropico Latino, apre la pagina e legge «Premium 900 € al mese», mentre il listino dice 300. Ogni nuovo cliente generato da questo modello riceve prezzi tripli su un documento commerciale. Il Tropico gira sul Premium senza pagare, come prova (registro clienti.tropico-premium): la pagina è una vetrina delle fasce, non un contratto già firmato.",
+      "fix": "Il prezzo va letto dal registro, per esempio da un campo strutturato in sdg.abbonamenti (`prezzi: {base:100, business:200, premium:300}`), non da euro_mese nel modello. In alternativa, un controllo in piano-editoriale.mjs che esce 1 se euro_mese diverge dal registro. Poi va rigenerata la pagina del Tropico.",
+      "causa_radice": "Un fatto del registro è stato copiato a mano in un JSON di modello. La regola della casa unica è applicata ai testi, non ai modelli JSON, e il guardiano della coerenza caccia solo frasi.",
+      "prova": "cd <copia del repo> && P=$(mktemp -d) && node cervello/piano-editoriale.mjs --piano consegne/clienti/tropico-latino/piano-editoriale-2026-12.json --pagina cervello/modelli/piano-editoriale-pagina.html $P/pagina.html; grep -o '\"nome\":\"[A-Za-z]*\",\"euro_mese\":[0-9]*' $P/pagina.html",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«Tutti i controlli passano.», exit 0; la pagina contiene Base 300, Business 600, Premium 900; il registro dice 100/200/300 dal 02/12",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verifica B): registro pricing.abbonamento e sdg.abbonamenti 100/200/300 dal 02/12; piano-editoriale «Tutti i controlli passano» exit 0 con la pagina a 300/600/900; coerenza-fatti «Coerente». Il grave regge",
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M03-057",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "dimensione": "guardiani",
+      "titolo": "Il guardiano delle porte del Pannello non lo lancia nessuno, e se lo lanci non vede l'unica esenzione che c'è: un'esenzione senza motivo passa verde",
+      "severita": "grave",
+      "file": "cervello/porte-pannello.mjs:97-106 · cervello/porte-pannello.mjs:81-95 · cervello/porte-pannello.mjs:155-159 · pannello/src/lib/serratura.ts:100-107 · cervello/guardiani-motivi.json:51-54",
+      "descrizione": "Il difetto ha due parti. Prima parte: esenzioniDichiarate (99) cerca il blocco con /ESENTI[^=]*=\\s*\\[…/. In serratura.ts la dichiarazione ha però un tipo con una freccia (`difesa: (a: AmbienteDifesa) => EsitoDifesa }[] = [`): `[^=]*` si ferma sull'`=` della freccia e il blocco non si trova mai. Risultato: 0 esenzioni lette su 1, e la stampa dice «esenzioni dichiarate: 0». Il controllo «esente senza un perché scritto» (89-92) non può più scattare. Con il motivo di /api/heartbeat svuotato (la rotta ha POST, quindi muta), il guardiano stampa «✅ … ogni esenzione dice perché» ed esce 0. Seconda parte: nessun processo lo esegue. Ci sono 0 invocazioni in .github, .githooks, .claude, cancello-lotto e cancello-stop. I suoi test usano solo testi finti, e guardiani-motivi.json lo dichiara «da-cablare». Eppure era il controllo automatico chiesto dal punto (b) del fix sulla porta dell'automazione (scheda chiusa): «la regola vale sulla superficie».",
+      "impatto": "Una rotta nuova che muta lo stato fuori da /api, per esempio pannello/src/app/azione/route.ts con POST, si unisce a main con la CI verde. Succede lo stesso se qualcuno cancella il motivo dell'esenzione del battito: nessuno se ne accorge.",
+      "fix": "Leggere il blocco con un'espressione ancorata alla fine della riga (`/ESENTI\\b[^\\n]*=\\s*\\[\\n([\\s\\S]*?)\\n\\];/`), oppure tenere i path esenti in un JSON letto da tutti e due. Uscire 2 se le esenzioni lette sono meno delle righe `path:` del blocco. Montare `node cervello/porte-pannello.mjs` in cancello-lotto accanto a porte-gemelle e togliere la voce «da-cablare».",
+      "causa_radice": "Una modifica successiva a serratura.ts (il campo `difesa` col tipo di funzione) ha rotto un'espressione regolare che legge TypeScript come testo. Il guardiano non gira da nessuna parte e ha solo test su testi finti, quindi nessuno l'ha visto.",
+      "prova": "cd <copia> && node --input-type=module -e 'import {esenzioniDichiarate} from \"./cervello/porte-pannello.mjs\"; import {readFileSync} from \"node:fs\"; const t=readFileSync(\"pannello/src/lib/serratura.ts\",\"utf8\"); const v=(t.match(/^\\s*path:\\s*\"/gm)||[]).length, l=esenzioniDichiarate(t).length; console.log(\"esenzioni nel file:\",v,\"· lette dal guardiano:\",l); process.exit(l<v?1:0)' ; poi, nella copia wt-3Afi, il perche di /api/heartbeat portato a \"\" e `node cervello/porte-pannello.mjs` (file ripristinato con cp)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«esenzioni nel file: 1 · lette dal guardiano: 0», exit 1. Con perche \"\": «✅ Ogni porta che muta lo stato sta dentro il confine, e ogni esenzione dice perché.», exit 0. git grep delle invocazioni nei processi vivi: 0",
+      "perche_umano": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verifica B): esenzioni nel file 1, lette dal guardiano 0 (la regex si ferma sulla freccia del tipo); porte-pannello exit 0; nessun lanciatore, dichiarato da-cablare. Il grave regge",
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M03-058",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "dimensione": "guardiani",
+      "titolo": "Il controllo delle porte gemelle non vede una chiusura scritta con gli apici singoli: la stessa porta che fa rosso con le virgolette passa verde",
+      "severita": "medio",
+      "file": "cervello/atti-con-porte.json:21 · cervello/porte-gemelle.mjs:162-172 · cervello/porte-gemelle.mjs:526-541",
+      "descrizione": "Il rilevatore dell'atto «chiudere un difetto» è `timbraChiusura\\s*\\(|\\bstato\\s*[:=]\\s*\"chiuso\"` e vede solo le virgolette doppie. Il file stesso (③ter, 162-172) dichiara invisibili altre quattro forme: gli apici singoli, gli apici inversi, d[\"stato\"] e una costante intermedia. Dice anche che «allargare il rilevatore è una riga nel registro», ma quella riga non è mai stata scritta. Oggi il buco nasconde 0 porte, secondo la misura dello stesso file. Però il controllo sta nel cancello del lotto: una porta nuova scritta `d.stato = 'chiuso'` senza chiamare ammissibilitaProva entra verde.",
+      "impatto": "Un programma nuovo che chiude schede del cantiere scavalcando il controllo sull'ammissibilità della prova si unisce senza nessun rosso: è il difetto che questo guardiano esiste per fermare.",
+      "fix": "In atti-con-porte.json, allargare il rilevatore a `timbraChiusura\\s*\\(|\\bstato['\"`]?\\s*\\]?\\s*[:=]\\s*['\"`]chiuso['\"`]` e aggiungere le quattro grafie alla prova altra-porta-lasciata-aperta.test.mjs.",
+      "causa_radice": "Il limite è stato dichiarato in un commento invece di essere chiuso nel registro.",
+      "prova": "albero minimo in mktemp (prova-ammissibile, contratto-scheda, round2-applica, allinea-scan-cantiere, auto-fix, cantiere-snello.ts copiati) + cervello/chiude-*.mjs con `d.stato = \"chiuso\"` e poi con `d.stato = 'chiuso'`; PORTE_GEMELLE_REPO=$P node cervello/porte-gemelle.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Base: exit 0. Con le virgolette doppie: «1 scoperta/e … ❌ [sopra-il-tetto] cervello/chiude-doppi.mjs:2», exit 1. Stessa porta con gli apici singoli: «✅ 4 porta/e esaminata/e», exit 0",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M03-059",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "dimensione": "guardiani",
+      "titolo": "Il controllo dei numeri di scheda doppi passa verde se il cantiere rinomina l'elenco: legge zero schede e dice che non ci sono doppioni",
+      "severita": "medio",
+      "file": "cervello/prossimo-ar.mjs:225-231 · cervello/prossimo-ar.mjs:250-256 · cervello/prossimo-ar.mjs:210,216",
+      "descrizione": "Il programma legge il cantiere con `.difetti || []` (227, 210 e 216). Se la chiave cambia nome o non è un elenco, la lista locale diventa vuota. `--controlla` sta nel cancello del lotto («nessun numero di scheda usato due volte») e in quel caso stampa «✅ nessun numero usato due volte … (0 qui, 1189 su main)» con uscita 0. pacchetti-lotto.mjs, nello stesso caso, esce 2 («il registro ha cambiato forma»). La stessa forma `.difetti || []` compare 47 volte in 18 file: auto-fix, cancello-lotto, cancello-stop, prove-oneste, tasso-chiusura e altri. Non esiste un lettore unico del cantiere.",
+      "impatto": "Il giorno in cui il cantiere cambia forma, due schede con lo stesso numero passano il cancello. Alla prima unione una delle due storie sparisce, e il conteggio non cala.",
+      "fix": "Una funzione unica `leggiCantiere(percorso)` in contratto-scheda.mjs (la casa del contratto della scheda), che dà errore o null se `difetti` non è un elenco. In prossimo-ar, uscire 2 quando la lista locale è vuota o non è un elenco. Poi migrare gli altri 17 file.",
+      "causa_radice": "Il default `|| []` trasforma «non ho letto» in «non c'è niente».",
+      "prova": "nella copia wt-3Afi: cantiere vero + una scheda doppia AR-004 sotto «difetti» → node cervello/prossimo-ar.mjs --controlla; poi stessa scheda doppia con l'elenco rinominato «schede» → stesso comando",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "Sotto «difetti»: «❌ 1 numero/i usato/i da due schede diverse: AR-004 ×2», exit 1. Con l'elenco rinominato: «✅ nessun numero usato due volte, nessuna scheda sovrascritta (0 qui, 1189 su main).», exit 0",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M03-060",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "dimensione": "affidabilita",
+      "titolo": "Il piano delle ondate del sito mette le falle di sicurezza riservate in pacchetti «senza file» e le dà alle squadre, che non ne possono leggere i dettagli",
+      "severita": "medio",
+      "file": "cervello/pacchetti-lotto.mjs:90-97 · cervello/pacchetti-lotto.mjs:145 · cervello/pacchetti-lotto.mjs:184-189 · cervello/pacchetti-lotto.mjs:226",
+      "descrizione": "apertiDelSito non separa le falle riservate (file «(nel referto privato)»), e finiscono tutte nel mucchio «(nessun file citato)» (riga 145). Oggi quel mucchio ha 125 difetti aperti su 374, e 98 sono riservati. Con --gravi, il comando di «chiudi i gravi del sito», ne restano 27 su 90, divisi in 3 pacchetti da 12, 12 e 5. prediagnosi.mjs le tratta in una corsia privata, questo pianificatore no. In più, la riga 184 aggiunge il nome del mucchio «(nessun file citato)» all'insieme dei file del pacchetto. L'insieme passa così da 0 a 1 elemento, e l'avviso ⚪ «non nominano nessun file: la disgiunzione non è misurata» (189, 226) non può mai stamparsi sul sito. Delle 65 «coppie che condividono un file», 55 sono quel segnaposto che collide con sé stesso. Infine, «Si ammucchiano: 255 su 374» conta come ammucchiati anche i 125 difetti senza file.",
+      "impatto": "Delle 8 ondate del piano --gravi, 3 squadre ricevono 29 difetti intitolati «Falla di sicurezza R…» senza file né testo. Non li possono chiudere: il flusso dell'ondata non conta le chiusure senza file toccati. Intanto il referto vende una separazione fra squadre che non ha misurato.",
+      "fix": "In apertiDelSito, escludere le schede riservate (eRiservata di prediagnosi.mjs, da spostare in contratto-scheda.mjs) e stamparle a parte come «corsia riservata: N». Alla riga 184, non aggiungere il nome del mucchio quando è il segnaposto. Contare «si ammucchiano» solo sui pacchetti con un file vero.",
+      "causa_radice": "Il pianificatore è nato il 28/8, prima della corsia riservata del 24/10, e nessuno l'ha riallineato. Il segnaposto è stato trattato come un nome di file.",
+      "prova": "cd <copia> && node cervello/pacchetti-lotto.mjs --sito --gravi | grep -E 'Quota|Ondate|⚪|nessun file citato\\) \\(parte' ; node -e conteggio delle schede aperte gravi con «nel referto privato» in radiografia-marketplace.json",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«Quota 90 → 90 difetti in 40 pacchetti», «Ondate da 5 squadre: 8», «📦 (nessun file citato) (parte 1 di 3) — 12 difetti (12 grave)» … «(parte 3 di 3) — 5 difetti»; nessuna riga ⚪. Conteggio: gravi aperti 90, di cui riservati 27; senza file 125 su 374, di cui riservati 98",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M03-061",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "dimensione": "fatti-a-mano",
+      "titolo": "I fatti che il giro dà ai senior sono tre, scelti a mano a luglio: c'è ancora l'ordine annullato e manca il listino",
+      "severita": "medio",
+      "file": "cervello/prompt-senior.mjs:40 · cervello/prepara-giro.mjs:46 · .claude/workflows/giro-operativo.js:77,99,107",
+      "descrizione": "FATTI_DEL_GIRO contiene tre fatti fissi: negozio.faro (aggiornato 2026-08-10 10:03), northstar.consegnati «0» (2026-07-07 00:29) e ordine16.stato «annullato il 3/7» (2026-07-07 00:29). prepara-giro li passa al flusso del giro, che li mette nel prompt di ogni motore di soldi con «FATTI VIVI DEL REGISTRO (usali, non inventarne altri)». Mancano pricing.abbonamento, pricing.commissione e sdg.abbonamenti: il listino è cambiato il 2/12. La vecchia cura per il difetto «il giro semina i motori di soldi con un ordine morto» ha spostato il nome dal codice a un elenco fisso di fatti. Risultato: l'ordine #16 annullato arriva ancora a ogni senior dopo cinque mesi, e i prezzi che gli servono no.",
+      "impatto": "Un senior delle vendite, nel giro, propone una mossa sugli abbonamenti col prezzo che ricorda: 300/600/900, come il modello del piano editoriale. I fatti ricevuti non dicono niente sui prezzi e gli vietano di cercarne altri.",
+      "fix": "Scegliere i fatti per etichetta nel registro (un campo `giro: true`, oppure i prefissi pricing.*, negozio.* e northstar.*) invece che con un elenco a mano. Togliere ordine16.stato. Accanto a ogni fatto, dire nel prompt da quanti giorni non è aggiornato.",
+      "causa_radice": "Una scelta editoriale (quali fatti contano) è stata scritta come costante nel codice. Il registro cresce (100 fatti), la lista no.",
+      "prova": "cd <copia> && node cervello/prepara-giro.mjs > x.json && node -e 'const b=require(\"./x.json\"); for (const f of b.fatti) console.log(f.id, f.aggiornato); console.log(\"pricing nei fatti:\", b.fatti.some(f=>/pricing|abbonament/.test(f.id)))'",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "turno 6, cieco []; negozio.faro agg 2026-08-10 10:03 · northstar.consegnati agg 2026-07-07 00:29 · ordine16.stato agg 2026-07-07 00:29 · «pricing nei fatti: false»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M03-062",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "dimensione": "guardiani",
+      "titolo": "Se il cantiere diventa illeggibile, la pagella della macchina passa la voce rossa dei freni a «non misurabile» e il cancello resta verde",
+      "severita": "medio",
+      "file": "cervello/pagella-intelligenza.mjs:53-60 · cervello/pagella-intelligenza.mjs:396-400 · cervello/pagella-intelligenza.mjs:545-550",
+      "descrizione": "readJson torna null su un file rotto (53-60). confronta() tratta il null come «prima misura» (398): una voce che era ❌ (freni: 10 bloccanti) diventa ⬜ e non conta come peggiorata. Il cancello esce 1 solo se peggiorate > 0 (545), e non esiste un'uscita 2 per una voce diventata cieca. Con --gate lo lanciano solo i programmi a mano (round*-applica, programma-*). giro.sh lo chiamava senza --gate ed è sul server spento. Il rapporto è fermo al 2026-11-16 01:27. Trovato dal primo aiutante; rilanciato qui.",
+      "impatto": "Un lavoro che corrompe il cantiere viene giudicato «1 migliorate · 0 peggiorate» proprio dal cancello nato per dire «il lavoro appena fatto ha tolto, non aggiunto».",
+      "fix": "In confronta(), una voce misurata prima e null adesso conta come «diventata cieca», e con --gate fa uscire 2.",
+      "causa_radice": "Il caso «nessun precedente» e il caso «misura persa» condividono lo stesso ramo.",
+      "prova": "nella copia wt-3Afi (cantiere-difetti.json = '{ rotto'): node cervello/pagella-intelligenza.mjs --dry --gate",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "«⬜ Freni di sicurezza rotti · oggi: non misurabile», «1 migliorate · 0 peggiorate», exit 0; sulla copia sana: «❌ Freni di sicurezza rotti»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M03-063",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "dimensione": "errori-ingoiati",
+      "titolo": "Il lettore del perimetro salta in silenzio una cartella o un file che non riesce ad aprire, e il commento promette un'annotazione che non c'è",
+      "severita": "minore",
+      "file": "cervello/perimetro.mjs:80-85 · cervello/perimetro.mjs:146-152",
+      "descrizione": "Ci sono due catch vuoti. Il primo: una sottocartella che non si apre fa `return`, e il commento dice «si annota sotto», ma niente annota. Il secondo: un file che non si legge viene saltato con il commento «il chiamante conta i letti», ma porte-check e porte-gemelle non contano niente. Il modulo lo importano 11 guardiani. È parente della scheda aperta sulle sottocartelle collegate con un collegamento simbolico: stessa funzione, causa diversa.",
+      "impatto": "Una cartella del cervello con permessi sbagliati sparisce dal perimetro di porte-check e porte-gemelle, che restano verdi sopra codice mai aperto.",
+      "fix": "Raccogliere `illeggibili: [rel]` in elencaFile e leggiPerimetro e restituirli; i chiamanti escono 2 se l'elenco non è vuoto.",
+      "causa_radice": "Il commento descrive un comportamento che non è mai stato scritto.",
+      "prova": "node --input-type=module -e 'import {elencaFile, leggiPerimetro} from \"./cervello/perimetro.mjs\"; …' con io.leggiCartella che lancia EACCES su «sotto» e io.leggiFile che lancia EIO su porta.mjs",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "tutto leggibile: [\"a.mjs\",\"sotto/porta.mjs\"]; sottocartella illeggibile: [\"a.mjs\"] (un elenco, nessun segnale di cecità); file illeggibile: [\"a.mjs\"]; exit 1",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "regressione_di": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "M03-069",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "dimensione": "affidabilita",
@@ -1931,7 +2323,7 @@
       "nota_gravita": "il cercatore l'aveva scritto grave; il verificatore: medio"
     },
     {
-      "id": "M03-056",
+      "id": "M03-070",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -1956,7 +2348,7 @@
       "nota_gravita": "il cercatore l'aveva scritto grave; il verificatore: medio"
     },
     {
-      "id": "M03-057",
+      "id": "M03-071",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "dimensione": "coerenza",
@@ -1980,7 +2372,7 @@
       "riservato": false
     },
     {
-      "id": "M03-058",
+      "id": "M03-072",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2004,7 +2396,7 @@
       "riservato": false
     },
     {
-      "id": "M03-059",
+      "id": "M03-073",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2028,7 +2420,7 @@
       "riservato": false
     },
     {
-      "id": "M03-060",
+      "id": "M03-074",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "dimensione": "codice-morto",
@@ -2052,7 +2444,7 @@
       "riservato": false
     },
     {
-      "id": "M03-061",
+      "id": "M03-075",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "dimensione": "affidabilita",
@@ -2076,7 +2468,7 @@
       "riservato": false
     },
     {
-      "id": "M03-062",
+      "id": "M03-076",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2100,7 +2492,7 @@
       "riservato": false
     },
     {
-      "id": "M03-063",
+      "id": "M03-077",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "dimensione": "coerenza",
@@ -2124,7 +2516,7 @@
       "riservato": false
     },
     {
-      "id": "M03-064",
+      "id": "M03-078",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "dimensione": "coerenza",
@@ -2148,7 +2540,7 @@
       "riservato": false
     },
     {
-      "id": "M03-070",
+      "id": "M03-084",
       "trovato_da": "L07",
       "repo": "ad-mycity",
       "dimensione": "sicurezza",
@@ -2172,7 +2564,7 @@
       "riservato": false
     },
     {
-      "id": "M03-071",
+      "id": "M03-085",
       "trovato_da": "L07",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2196,7 +2588,7 @@
       "riservato": false
     },
     {
-      "id": "M03-072",
+      "id": "M03-086",
       "trovato_da": "L07",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2220,7 +2612,7 @@
       "riservato": false
     },
     {
-      "id": "M03-073",
+      "id": "M03-087",
       "trovato_da": "L07",
       "repo": "ad-mycity",
       "dimensione": "coerenza",
@@ -2244,7 +2636,7 @@
       "riservato": false
     },
     {
-      "id": "M03-074",
+      "id": "M03-088",
       "trovato_da": "L07",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2268,7 +2660,7 @@
       "riservato": false
     },
     {
-      "id": "M03-075",
+      "id": "M03-089",
       "trovato_da": "L07",
       "repo": "ad-mycity",
       "dimensione": "sicurezza",
@@ -2292,7 +2684,7 @@
       "riservato": false
     },
     {
-      "id": "M03-076",
+      "id": "M03-090",
       "trovato_da": "L07",
       "repo": "ad-mycity",
       "dimensione": "errori-ingoiati",
@@ -2316,7 +2708,7 @@
       "riservato": false
     },
     {
-      "id": "M03-077",
+      "id": "M03-091",
       "trovato_da": "L07",
       "repo": "ad-mycity",
       "dimensione": "codice-morto",
@@ -2340,7 +2732,7 @@
       "riservato": false
     },
     {
-      "id": "M03-082",
+      "id": "M03-096",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "dimensione": "errori-ingoiati",
@@ -2364,7 +2756,7 @@
       "riservato": false
     },
     {
-      "id": "M03-083",
+      "id": "M03-097",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2388,7 +2780,7 @@
       "riservato": false
     },
     {
-      "id": "M03-084",
+      "id": "M03-098",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "dimensione": "affidabilita",
@@ -2412,7 +2804,7 @@
       "riservato": false
     },
     {
-      "id": "M03-085",
+      "id": "M03-099",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2436,7 +2828,7 @@
       "riservato": false
     },
     {
-      "id": "M03-086",
+      "id": "M03-100",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2460,7 +2852,7 @@
       "riservato": false
     },
     {
-      "id": "M03-087",
+      "id": "M03-101",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "dimensione": "affidabilita",
@@ -2484,7 +2876,7 @@
       "riservato": false
     },
     {
-      "id": "M03-088",
+      "id": "M03-102",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2508,7 +2900,7 @@
       "riservato": false
     },
     {
-      "id": "M03-089",
+      "id": "M03-103",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2532,7 +2924,7 @@
       "riservato": false
     },
     {
-      "id": "M03-090",
+      "id": "M03-104",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2556,7 +2948,7 @@
       "riservato": false
     },
     {
-      "id": "M03-091",
+      "id": "M03-105",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "dimensione": "codice-morto",
@@ -2580,7 +2972,7 @@
       "riservato": false
     },
     {
-      "id": "M03-093",
+      "id": "M03-107",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "dimensione": "codice-morto",
@@ -2604,7 +2996,7 @@
       "riservato": false
     },
     {
-      "id": "M03-094",
+      "id": "M03-108",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "dimensione": "coerenza",
@@ -2628,7 +3020,7 @@
       "riservato": false
     },
     {
-      "id": "M03-097",
+      "id": "M03-111",
       "trovato_da": "L09",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2652,7 +3044,7 @@
       "riservato": false
     },
     {
-      "id": "M03-098",
+      "id": "M03-112",
       "trovato_da": "L09",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2677,7 +3069,7 @@
       "nota_gravita": "il cercatore l'aveva scritto grave; il verificatore: medio"
     },
     {
-      "id": "M03-099",
+      "id": "M03-113",
       "trovato_da": "L09",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2701,7 +3093,7 @@
       "riservato": false
     },
     {
-      "id": "M03-100",
+      "id": "M03-114",
       "trovato_da": "L09",
       "repo": "ad-mycity",
       "dimensione": "guardiani",
@@ -2725,7 +3117,7 @@
       "riservato": false
     },
     {
-      "id": "M03-101",
+      "id": "M03-115",
       "trovato_da": "L09",
       "repo": "ad-mycity",
       "dimensione": "coerenza",
@@ -2749,7 +3141,7 @@
       "riservato": false
     },
     {
-      "id": "M03-102",
+      "id": "M03-116",
       "trovato_da": "L09",
       "repo": "ad-mycity",
       "dimensione": "coerenza",
@@ -2773,7 +3165,7 @@
       "riservato": false
     },
     {
-      "id": "M03-103",
+      "id": "M03-117",
       "trovato_da": "L09",
       "repo": "ad-mycity",
       "dimensione": "codice-morto",
@@ -2797,7 +3189,7 @@
       "riservato": false
     },
     {
-      "id": "M03-104",
+      "id": "M03-118",
       "trovato_da": "L09",
       "repo": "ad-mycity",
       "dimensione": "errori-ingoiati",
@@ -3094,7 +3486,61 @@
       "ordine": null
     },
     {
-      "id": "M03-065",
+      "id": "M03-064",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "lente": "togliere",
+      "titolo": "Due programmi usa e getta del 25 luglio, già applicati, restano nel cervello",
+      "file": "cervello/programma-intelligenza-memoria.mjs:1-102 · cervello/programma-correzione-ar114.mjs:1-186",
+      "righe_oggi": 288,
+      "righe_dopo_stima": 0,
+      "come": "Sono script idempotenti già applicati: ognuno controlla la propria marca e dice «già registrata». programma-intelligenza-memoria non lo raggiunge nessuna radice; programma-correzione-ar114 compare solo in un esenzione di cieco-che-esce-come-un-errore.test.mjs:128. Archiviarli fuori da cervello/ (si archivia, non si cancella) e togliere l esenzione dal test. Gli altri sei usa e getta che il lotto aveva elencato (registra-*, round2/4/5/6-applica) stanno già nelle voci del lotto L06 e del lotto L07 sugli archivi: vanno fatti nello stesso lavoro.",
+      "guadagno": [
+        "peso",
+        "leggibilità"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "node cervello/test-cervello.mjs · node cervello/porte-gemelle.mjs · node cervello/guardia-viva-check.mjs; spostare round2-applica fa scattare i falsi «difesa-rimossa» del sorvegliante finché la scheda aperta su quel problema non è curata, quindi va fatto dopo quella cura",
+      "ordine": null
+    },
+    {
+      "id": "M03-066",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "lente": "duplicati",
+      "titolo": "L'invio di un messaggio Telegram è copiato in cinque programmi, e la copia della coda delle firme non ha un tempo massimo",
+      "file": "cervello/notifica-approvazioni.mjs:151-158 · cervello/avviso-telegram.mjs:71-79 · cervello/esegui-azione.mjs:81 · cervello/sentinella-dati.mjs:871,921 · cervello/sentinella-lavori.mjs:280",
+      "righe_oggi": 45,
+      "righe_dopo_stima": 15,
+      "come": "Esportare da avviso-telegram.mjs, già la casa dell'avviso, una funzione `inviaTelegram(testo, {token, chat, ms})` con AbortSignal.timeout, e importarla negli altri quattro. Il commento di avviso-telegram.mjs:71 dice già «stesso identico invio di notifica-approvazioni». Attenzione: link-che-atterra.test.mjs:118 legge il sorgente di notifica-approvazioni come testo, quindi va aggiornato insieme.",
+      "guadagno": [
+        "peso",
+        "affidabilità"
+      ],
+      "rischio": "basso",
+      "prova_che_regge": "node --test cervello/test/c9-firma-che-non-arriva.test.mjs cervello/test/link-che-atterra.test.mjs · node cervello/notifica-approvazioni.mjs --dry (senza chiavi = nessuna rete)",
+      "ordine": null
+    },
+    {
+      "id": "M03-068",
+      "trovato_da": "L05",
+      "repo": "ad-mycity",
+      "lente": "troppo-lungo",
+      "titolo": "La pre-diagnosi del sito è un file di 1135 righe con una funzione di quasi 180",
+      "file": "cervello/prediagnosi.mjs:329-645 · cervello/prediagnosi.mjs:645-823 · cervello/prediagnosi.mjs:949-1135",
+      "righe_oggi": 1135,
+      "righe_dopo_stima": 450,
+      "come": "Tre pezzi da staccare. ① Le funzioni pure della riservatezza (oscura, revisioneRiservatezza, sequenze, frasiCopiate, nomiSoloRiservati, daRiapplicare, tornatiInChiaro: righe 329-645, circa 315) vanno in prediagnosi-riservatezza.mjs. ② Il piano delle ondate (pianoDelleOndate, contoDelPiano, ondate: 949-1135, circa 185) va in prediagnosi-ondate.mjs. ③ raccogli() (645-823) va spezzata in leggiJournal, verdettiDelleVoci e scriviRicettario. Il file principale tiene argomenti, prepara, raccogli e riservato.",
+      "guadagno": [
+        "leggibilità",
+        "prove"
+      ],
+      "rischio": "medio",
+      "prova_che_regge": "node --test cervello/test/prediagnosi.test.mjs prima e dopo, con lo stesso numero di casi verdi",
+      "ordine": null
+    },
+    {
+      "id": "M03-079",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "lente": "togliere",
@@ -3112,7 +3558,7 @@
       "ordine": null
     },
     {
-      "id": "M03-066",
+      "id": "M03-080",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "lente": "togliere",
@@ -3130,7 +3576,7 @@
       "ordine": null
     },
     {
-      "id": "M03-067",
+      "id": "M03-081",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "lente": "troppo-lungo",
@@ -3148,7 +3594,7 @@
       "ordine": null
     },
     {
-      "id": "M03-068",
+      "id": "M03-082",
       "trovato_da": "L06",
       "repo": "ad-mycity",
       "lente": "troppo-lungo",
@@ -3166,7 +3612,7 @@
       "ordine": null
     },
     {
-      "id": "M03-078",
+      "id": "M03-092",
       "trovato_da": "L07",
       "repo": "ad-mycity",
       "lente": "togliere",
@@ -3184,7 +3630,7 @@
       "ordine": 2
     },
     {
-      "id": "M03-079",
+      "id": "M03-093",
       "trovato_da": "L07",
       "repo": "ad-mycity",
       "lente": "duplicati",
@@ -3203,7 +3649,7 @@
       "ordine": 1
     },
     {
-      "id": "M03-080",
+      "id": "M03-094",
       "trovato_da": "L07",
       "repo": "ad-mycity",
       "lente": "troppo-lungo",
@@ -3221,7 +3667,7 @@
       "ordine": 4
     },
     {
-      "id": "M03-081",
+      "id": "M03-095",
       "trovato_da": "L07",
       "repo": "ad-mycity",
       "lente": "troppo-lungo",
@@ -3239,7 +3685,7 @@
       "ordine": 3
     },
     {
-      "id": "M03-096",
+      "id": "M03-110",
       "trovato_da": "L08",
       "repo": "ad-mycity",
       "lente": "troppo-lungo",
@@ -3257,7 +3703,7 @@
       "ordine": 2
     },
     {
-      "id": "M03-105",
+      "id": "M03-119",
       "trovato_da": "L09",
       "repo": "ad-mycity",
       "lente": "troppo-lungo",
@@ -3276,7 +3722,7 @@
       "ordine": null
     },
     {
-      "id": "M03-106",
+      "id": "M03-120",
       "trovato_da": "L09",
       "repo": "ad-mycity",
       "lente": "duplicati",
@@ -3294,7 +3740,7 @@
       "ordine": null
     },
     {
-      "id": "M03-107",
+      "id": "M03-121",
       "trovato_da": "L09",
       "repo": "ad-mycity",
       "lente": "duplicati",
@@ -3327,26 +3773,34 @@
     },
     {
       "id": "M03-042",
-      "perche": "doppione di M03-079: stessa proposta: una sola funzione per la guardia d'avvio dei moduli"
+      "perche": "doppione di M03-093: stessa proposta: una sola funzione per la guardia d'avvio dei moduli"
     },
     {
       "id": "M03-043",
       "perche": "doppione di M03-010: stessa proposta: un lettore JSON unico che distingue «non c'è» da «non si legge»"
     },
     {
-      "id": "M03-069",
+      "id": "M03-065",
+      "perche": "doppione di M03-093: stessa proposta: una sola funzione per la guardia d avvio dei moduli (qui contate 97 copie, e la prova con lo spazio nel percorso su porte-pannello)"
+    },
+    {
+      "id": "M03-067",
+      "perche": "doppione di M03-010: stessa proposta: un lettore unico dello stdin e dei file JSON che distingue «non c è» da «non si legge»"
+    },
+    {
+      "id": "M03-083",
       "perche": "doppione di M03-054: stessa proposta: una sola funzione per togliere i commenti dal codice (qui vista su prove-regole, prova-rimessa e puntatori-scollegati)"
     },
     {
-      "id": "M03-092",
-      "perche": "doppione di M03-070: stessa guardia d'avvio che confronta i nomi dei percorsi e non i file veri (già aperta nel registro come minore); qui vista su storia-git, sorvegliante e il lanciatore dei test: la voce tenuta porta l'impatto più grave, i segreti"
+      "id": "M03-106",
+      "perche": "doppione di M03-084: stessa guardia d'avvio che confronta i nomi dei percorsi e non i file veri (già aperta nel registro come minore); qui vista su storia-git, sorvegliante e il lanciatore dei test: la voce tenuta porta l'impatto più grave, i segreti"
     },
     {
-      "id": "M03-095",
+      "id": "M03-109",
       "perche": "doppione di M03-010: stessa proposta: un lettore JSON unico che distingue «non c'è» da «non si legge»"
     },
     {
-      "id": "M03-108",
+      "id": "M03-122",
       "perche": "doppione di M03-054: stessa proposta: una sola funzione per togliere i commenti dal codice (qui vista su uscite-check)"
     }
   ],
@@ -3430,20 +3884,42 @@
     {
       "misura": "righe che le semplificazioni toglierebbero (togliere, duplicati, errori ingoiati) e righe che sposterebbero in moduli (troppo lungo)",
       "valore": {
-        "tolte": 4496,
-        "spostate": 8313
+        "tolte": 4814,
+        "spostate": 8998
       },
       "comando": "somma di righe_oggi - righe_dopo_stima per lente"
     }
   ],
-  "domande_per_nicola": [],
+  "domande_per_nicola": [
+    "Il server è spento per sempre dal 24/11, ma decine di programmi del cervello giravano solo da lì: 45 guardiani, le sentinelle dei lavori e dei dati, il registro dei costi, il controllo dei guardiani della bacheca. Per ognuno va deciso se archiviarlo o riportarlo in vita dalla CI, dal Pannello o da n8n. Vuoi un inventario «chi girava dove» come primo lavoro, prima di riparare i singoli guardiani?",
+    "Nel registro dei fatti, «strategia.linee-ricavo» dice ancora «50 euro/mese abbonamento venditore», mentre «pricing.abbonamento» dice Base 100, Business 200, Premium 300 dal 02/12. Quale vale? (Non è un programma del perimetro M03, lo segnalo e basta.)",
+    "Il freno di fine turno avvisa che lo strumento con cui una sessione rimette al lavoro un aiutante (SendMessage) non ha nessuna guardia in .claude/settings.json. Quel file lo può cambiare solo Nicola: lo vuoi agganciare o dichiarare esente col motivo?"
+  ],
   "conto": {
     "agenti": 12,
     "permesso_regista": "regista B, 13:41: spesa fino a 90 $ in tutto (dal risparmio dell'onda), agenti dentro il tetto di 12, verificatori a gruppi",
     "usd": null,
-    "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
+    "usd_perche": "da scrivere dopo il push: get_session letto dopo l ultimo push (LEGGIMI §4-bis)",
+    "token_sessione": {
+      "agenti": 1,
+      "agenti_misurati": 1,
+      "turni": 98,
+      "input": 217,
+      "scritti_cache": 393400,
+      "letti_cache": 27789544,
+      "uscita": 88038,
+      "entrata_totale": 28183161
+    },
+    "token_subagenti": {
+      "agenti": 12,
+      "agenti_misurati": 12,
+      "turni": 1222,
+      "input": 2446,
+      "scritti_cache": 2383487,
+      "letti_cache": 170425920,
+      "uscita": 827290,
+      "entrata_totale": 172811853
+    },
     "nota": "9 cercatori qa (uno per lotto), 1 cercatore qa di ripresa per L05 (il primo fermato con TaskStop su un permesso Bash), 2 verificatori qa nuovi a gruppi (A: 8 voci, B: 14 voci) invece di uno per difetto, per stare nel tetto di 12"
   }
 }
