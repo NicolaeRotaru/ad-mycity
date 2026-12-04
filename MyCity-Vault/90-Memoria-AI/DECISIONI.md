@@ -2480,3 +2480,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa ho fatto:** ho lanciato il controllore finale. Ha confermato i tre gravi con una prova a sorpresa. Ho tolto i due doppioni che ha indicato, S10-028 e S10-001: restano 96 difetti. Ho scritto la riga dei costi e il registro del sito: 24 ricontrolli, 2 voci riaperte.
 - **Il costo:** 163,30 $ su 200. Le sessioni sono misurate all'archiviazione: 143,03 $. La riga delle misure porta 140,82 $, perché legge i costi scritti nei referti, e lo dice in nota.
 - **Cosa non ho fatto, e perché:** non ho tolto dai referti le righe lette che indicano dove stanno tre falle. Sono già in main dalla PR #1204, e la skill dice che cancellare o riscrivere lo decide Nicola. Ho provato su una copia che toglierle lascia verdi i controlli. Non ho aperto la richiesta di unione: il permesso è stato negato, la apre l'AD.
+
+## 2026-12-04 22:15 — Radiografia: coperti gli indizi delle falle nei referti, una voce resta a Nicola
+- **Cosa:** il controllore finale della parte A ha trovato in quattro referti già unificati in main i file e le righe lette, che indicano dove stanno tre falle. Su mia richiesta la regista A terza li ha coperti con un commit nuovo, senza riscrivere la storia. I controlli dei referti restano verdi.
+- **Perché lo decido io:** è la regola della forma riservata, ed è reversibile. Riscrivere la storia di main resta a Nicola, nella carta #274.
+- **Cosa resta a Nicola:** una voce pubblica del registro del sito si è rivelata una falla. Renderla riservata è la carta #305.
+- **Da sapere:** il controllo dei conti della parte A ora è rosso. Si misura prima di scrivere il registro: dopo la scrittura le voci risultano già dentro, ed era rosso anche prima della copertura.

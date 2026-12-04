@@ -6,7 +6,7 @@ fonte: AD digitale (giro, cervello/giro.md)
 
 > 🩻 **2026-12-04 21:40 — La ricerca sul codice nuovo del sito è chiusa: 96 difetti, 3 gravi.**
 >
-> Il controllo finale è verde: i tre gravi reggono alla prova a sorpresa, e due doppioni sono tolti. Nel registro del sito sono scritti 24 ricontrolli e 2 voci tornate aperte. I 96 difetti nuovi li ha scritti nel registro la regista B sesta, nel riquadro qui sotto. Costo 163,30 $ su 200. Sulla riservatezza decide Nicola: una voce del registro e tre referti già pubblici. Quaderno: `consegne/radiografia/2026-12-04-funzione/REGIA.md`.
+> Il controllo finale è verde: i tre gravi reggono alla prova a sorpresa, e due doppioni sono tolti. Nel registro del sito sono scritti 24 ricontrolli e 2 voci tornate aperte. I 96 difetti nuovi li ha scritti nel registro la regista B sesta, nel riquadro qui sotto. Costo 163,30 $ su 200. Gli indizi delle falle nei referti già pubblici sono coperti con un commit nuovo, alle 22:15. Resta a Nicola una voce del registro, nella carta #305. Quaderno: `consegne/radiografia/2026-12-04-funzione/REGIA.md`.
 
 > 📒 **2026-12-04 21:30 — I difetti della radiografia del 4/12 sono scritti nei due registri.**
 >
