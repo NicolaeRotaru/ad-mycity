@@ -1,15 +1,273 @@
 {
   "sessione": "S02",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 12:19",
-  "finita": false,
-  "lotti": [{ "id": "L01", "esito": "non_fatto", "perche": "in corso" }],
-  "copertura": { "file_letti_interi": [], "file_letti_in_parte": [], "file_eseguiti": [], "non_guardato": [] },
-  "difetti": [],
+  "aggiornato": "2026-12-04 12:36",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
+  "copertura": {
+    "file_letti_interi": [
+      "app/api/orders/cod/route.ts",
+      "lib/stripe/webhook/posta-non-partita.ts",
+      "lib/email/client.ts",
+      "tests/unit/riparazione-r27-ordine-con-la-posta-spenta.test.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/stripe/client.ts",
+        "righe": "492-560"
+      },
+      {
+        "file": "lib/ordini/prezzi.ts",
+        "righe": "160-350"
+      },
+      {
+        "file": "lib/stripe/webhook/comune.ts",
+        "righe": "127-187"
+      },
+      {
+        "file": "lib/ordini/annulla.ts",
+        "righe": "225-262"
+      },
+      {
+        "file": "lib/shipping.ts",
+        "righe": "1-75"
+      },
+      {
+        "file": "lib/constants.ts",
+        "righe": "166-168"
+      },
+      {
+        "file": "lib/ritiro-in-negozio.ts",
+        "righe": "1-26"
+      },
+      {
+        "file": "lib/ordini/tetto-dei-contanti.ts",
+        "righe": "1-17"
+      },
+      {
+        "file": "lib/promotions.ts",
+        "righe": "22-67"
+      },
+      {
+        "file": "lib/ordini/risposta-ordini-cod.ts",
+        "righe": "48-55"
+      },
+      {
+        "file": "lib/shopping-access.ts",
+        "righe": "65-103"
+      },
+      {
+        "file": "lib/api/middleware.ts",
+        "righe": "328-331"
+      },
+      {
+        "file": "lib/funzioni-al-lancio.ts",
+        "righe": "118-118"
+      },
+      {
+        "file": "app/checkout/page.tsx",
+        "righe": "1080-1130"
+      },
+      {
+        "file": "app/api/cron/expire-stale-orders/route.ts",
+        "righe": "57-57"
+      },
+      {
+        "file": "app/api/cron/expire-stale-orders/route.ts",
+        "righe": "140-175"
+      },
+      {
+        "file": "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "righe": "1-266"
+      },
+      {
+        "file": "migrations/961_la_merce_riservata_resta_scritta_finche_l_ordine_non_la_prende.sql",
+        "righe": "1-182"
+      },
+      {
+        "file": "migrations/999t_il_ritiro_in_negozio_non_corre_con_l_annullo.sql",
+        "righe": "78-105"
+      },
+      {
+        "file": "migrations/999v_la_rimessa_chiude_la_giornata_solo_se_non_resta_niente.sql",
+        "righe": "36-161"
+      },
+      {
+        "file": "migrations/146_paletti_sui_soldi.sql",
+        "righe": "1-80"
+      },
+      {
+        "file": "migrations/143_wallet_credit_idempotente.sql",
+        "righe": "118-121"
+      },
+      {
+        "file": "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql",
+        "righe": "315-351"
+      },
+      {
+        "file": "migrations/999s_la_fascia_piena_ferma_i_contanti_anche_insieme.sql",
+        "righe": "108-164"
+      },
+      {
+        "file": "migrations/016_order_security.sql",
+        "righe": "80-100"
+      },
+      {
+        "file": "migrations/033_buyer_public_profile_zone_codes.sql",
+        "righe": "150-177"
+      },
+      {
+        "file": "lib/email/templates.ts",
+        "righe": "227-272"
+      },
+      {
+        "file": "lib/ordini/tentativo.ts",
+        "righe": "9-62"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "app/api/orders/cod/route.ts",
+        "comando": "cd marketplace && node_modules/.bin/vitest run --config /tmp/claude-0/s/262058174870/scratchpad/prove/vitest.config.mjs s02-l01-posta (prova nuova nello scratchpad che carica la rotta vera con un database finto)",
+        "esito": "2 rossi su 2, riprodotti due volte (S02-001, S02-002)"
+      },
+      {
+        "file": "tests/unit/riparazione-r27-ordine-con-la-posta-spenta.test.ts",
+        "comando": "copia nello scratchpad: node_modules/.bin/vitest run --config /tmp/claude-0/s/262058174870/scratchpad/prove/vitest.config.mjs copia-r27",
+        "esito": "4 verdi su 4: la prova esistente non vede S02-001"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "app/api/cron/send-emails (scadenza di 3 giorni, invio dopo l'annullo)",
+        "perche": "già noti e aperti nel registro; orari e giri sono di S08"
+      },
+      {
+        "cosa": "lib/ordini/riserve-abbandonate.ts e ordine-in-contanti-puo-nascere.ts",
+        "perche": "chiusura della cassa con la carta: perimetro S03"
+      },
+      {
+        "cosa": "lib/ordini/rivendica-il-codice-sconto.ts",
+        "perche": "codici sconto spenti al lancio (CODICI_SCONTO_IN_CASSA=false); chi paga lo sconto è già una voce aperta del registro"
+      },
+      {
+        "cosa": "pagine Guadagni del negozio e cassa del fattorino",
+        "perche": "il lotto è la sola rotta dei contanti: guardati solo i campi che scrive (total_price, gross_total_cents, application_fee_cents, seller_payout_cents, wallet_applied_cents, rider_fee_cents); la lettura delle pagine è di S07"
+      },
+      {
+        "cosa": "coordinate-della-consegna, giri-della-fascia, consegna-veloce",
+        "perche": "non toccano l'euro oltre il supplemento della veloce, già governato da prezzi.ts"
+      },
+      {
+        "cosa": "prove sul Postgres locale",
+        "perche": "non servite: le due prove sono vitest con la rotta vera e un database finto"
+      },
+      {
+        "cosa": "il bonifico del lunedì e «segnato come fatto»",
+        "perche": "non passano da questa rotta: la rotta scrive solo le cifre che il bonifico legge"
+      }
+    ]
+  },
+  "difetti": [
+    {
+      "id": "S02-001",
+      "trovato_da": "L01",
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "perche_umano": null,
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "dimensione": "qa-flussi",
+      "titolo": "La campanella della posta spenta riscritta il 2 dicembre non arriva mai: ne parte prima un'altra con la stessa chiave, e la prova resta verde su un testo che nessuno legge",
+      "severita": "minore",
+      "file": "app/api/orders/cod/route.ts:206-227 · app/api/orders/cod/route.ts:2158-2159 · app/api/orders/cod/route.ts:2185-2186 · lib/stripe/webhook/posta-non-partita.ts:90-94 · lib/stripe/webhook/posta-non-partita.ts:107-135 · lib/stripe/webhook/comune.ts:169-176 · tests/unit/riparazione-r27-ordine-con-la-posta-spenta.test.ts:14-21",
+      "descrizione": "In alVenditore e alCliente la rotta chiama prima avvisaSeLaPostaNonParte(…, segnaLaCodaSeLaPostaESpenta(esito, rimandaA)) e poi la sua avvisaSeLaPostaESpenta (206-227). rimandaA c'è sempre, quindi con la posta spenta l'esito diventa inCoda:true e la campanella della libreria (posta-non-partita.ts:107-135) parte per prima con la chiave `posta-spenta:<ordine>`, la stessa della rotta. notifyAdmins (comune.ts:169-176) scrive la riga con un id nato dalla chiave: la seconda chiamata riceve 23505 e finisce in «già mandato». Il testo cambiato il 2/12 («il Nuovo ordine al negozio e la conferma al cliente sono in coda») non viene mai scritto; all'amministratore arriva solo la campanella della libreria, che parla del «Nuovo ordine» al negozio e non nomina la conferma al cliente. La prova del 2/12 (riparazione-r27) passa per il motivo sbagliato: il suo finto notifyAdmins copre solo l'import fisso della rotta, mentre posta-non-partita.ts lo carica al momento e prende quello vero. Il testo doppio «email «email…»» della campanella della libreria è già una voce aperta del registro (api-backend): qui il difetto nuovo è la collisione delle chiavi e la prova cieca.",
+      "impatto": "Venerdì 5/12 alle 10, posta ancora spenta sul sito vero. Maria ordina pane da Pane Quotidiano per 12 € in contanti. A Nicola arriva una sola campanella, che parla solo del «Nuovo ordine» al negozio. Nessun euro perso: il danno è che la prossima correzione del testo si farà di nuovo nella rotta, e la prova la darà per buona.",
+      "fix": "Tenere una campanella sola: togliere avvisaSeLaPostaESpenta dalla rotta e far dire alla libreria quali email dell'ordine sono in coda, oppure dare chiavi diverse e tenere l'altra. Nella prova r27 rendere finto anche l'import caricato al momento, o usare il notifyAdmins vero con una tabella finta che rifiuta un id già scritto.",
+      "causa_radice": "Due campanelle per lo stesso fatto in due file, con la stessa chiave «una volta per ordine»; quella aggiunta nella libreria il 2/12 arriva sempre prima. Il finto della prova non copre l'import caricato al momento.",
+      "prova": "cd marketplace && node_modules/.bin/vitest run --config /tmp/claude-0/s/262058174870/scratchpad/prove/vitest.config.mjs s02-l01-posta -t \"campanella della cassa\"",
+      "esito_prova": "ROSSO 2 volte su 2: «il testo \"il Nuovo ordine e la conferma al cliente sono in coda\" deve arrivare almeno una volta: expected 0 to be greater than 0». Per ogni ordine risulta scritta solo «Email non partita: la posta del sito è spenta»; le campanelle della rotta finiscono in «già mandato». La copia della prova r27 resta verde, 4 su 4."
+    },
+    {
+      "id": "S02-002",
+      "trovato_da": "L01",
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false,
+      "perche_umano": null,
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Se la cassa in contanti annulla un ordine per un errore e non riesce a ridare il credito MyCity, il credito del cliente sparisce e nessuno lo sa",
+      "severita": "minore",
+      "file": "app/api/orders/cod/route.ts:1571-1584 · app/api/orders/cod/route.ts:1852-1864 · app/api/orders/cod/route.ts:1914-1933 · lib/ordini/annulla.ts:226-262",
+      "descrizione": "La rotta ridà il credito in tre punti: nell'annullo a cascata degli ordini già nati (1571-1584), nella resa della propria parte quando un altro invio ha già scritto l'ordine (1852-1864) e quando l'ordine non nasce (1921-1933). In tutti e tre fa un solo tentativo di wallet_credit; se fallisce scrive solo logger.error «va ridato a mano»: nessuna campanella, nessun nuovo tentativo. Lo stesso per la merce non rimessa (1565-1570, 1846-1851, 1915-1920). Il giro delle riserve non può rimediare: la riga della riserva è già chiusa (chiudi_riserva_contanti) oppure rimettiLaMerce la cancella prima dello storno, e libera_riserve_orfane non la vede. La strada unica del credito, lib/ordini/annulla.ts:226-262 (riparata dopo la voce grave «se l'annullo di un ordine non riesce a restituire il credito…»), fa 3 tentativi e avvisa gli amministratori, ma questa rotta non la usa: è la sorella rimasta indietro.",
+      "impatto": "Sabato 6/12 Luca ha 15 € di credito MyCity, nato da un rimborso scelto in credito. Nel carrello ha pane da Pane Quotidiano per 20 € e frutta da un secondo negozio, che finisce mentre ordina. La cassa toglie l'ordine del pane (15 € di credito già scalati), prova una volta a ridare il credito e il database risponde con un errore. Luca legge «Alcuni articoli non sono più disponibili», il suo credito è a 0 €, e a Nicola non arriva niente. Probabilità bassa: oggi il credito nasce solo dai rimborsi scelti in credito.",
+      "fix": "Nei tre punti usare la regola di restituisciIlCreditoDellOrdine: tentativi ripetuti con lo stesso motivo e riferimento (wallet_credit è idempotente su motivo e riferimento), poi allarmeAgliAmministratori con cifra, cliente e riferimento se non torna; lo stesso allarme per la merce non rimessa. In alternativa chiudere la riga della riserva solo dopo uno storno riuscito, così libera_riserve_orfane ci riprova da sola.",
+      "causa_radice": "La restituzione del credito è stata riunita in una strada sola (annulla.ts), ma gli annulli interni della cassa in contanti sono rimasti con la loro copia a un solo tentativo e la sola riga di registro.",
+      "prova": "cd marketplace && node_modules/.bin/vitest run --config /tmp/claude-0/s/262058174870/scratchpad/prove/vitest.config.mjs s02-l01-posta -t \"restituzione del credito\"",
+      "esito_prova": "ROSSO 2 volte su 2: risposta 409 «Alcuni articoli non sono più disponibili…»; il primo ordine scritto con wallet_applied_cents 1500 è stato tolto; wallet_credit chiamato una volta sola (order_cod_refund, 1500) e caduto; campanelle agli amministratori: nessuna. «il credito del cliente non è tornato e nessun amministratore è stato avvisato: expected 0 to be greater than 0»."
+    }
+  ],
   "scartati": [],
   "regressioni": [],
   "ricontrolli": [],
-  "prove_per_la_palestra": [],
+  "prove_per_la_palestra": [
+    {
+      "id": "S02-P001",
+      "funzione": "Due schede aperte sulla cassa in contanti",
+      "chi": "cliente",
+      "file": "app/checkout/page.tsx",
+      "dati_di_prova": "anteprima, un cliente di prova con email confermata, un prodotto di prova da 5 € di un negozio di prova",
+      "passi": "1) apri la cassa in due schede dello stesso browser; 2) premi «Ordina» nella prima e aspetta la conferma; 3) torna alla seconda scheda, che mostra ancora il carrello pieno, e premi «Ordina»",
+      "atteso": "un ordine solo, oppure un avviso chiaro «hai appena ordinato questo carrello»",
+      "limite": "la chiave anti-doppione vive in sessionStorage per scheda: probabilmente nascono due ordini. Riordinare la stessa spesa può essere una scelta di progetto: va confermata, non è un difetto provato"
+    },
+    {
+      "id": "S02-P002",
+      "funzione": "Ritiro in negozio pagato in contanti con il credito MyCity",
+      "chi": "negozio",
+      "file": "app/api/orders/cod/route.ts",
+      "dati_di_prova": "anteprima, cliente con 15 € di credito, pane di prova da 20 €, ritiro in negozio",
+      "passi": "1) un cliente di prova ordina con ritiro e «usa il credito»; 2) il negoziante legge campanella ed email «Nuovo ordine»; 3) al banco dice quanto incassare; 4) segna il ritiro col codice",
+      "atteso": "il negoziante incassa 5 € e capisce che la vendita vale 20 € (al lunedì MyCity gli deve 15 € di credito meno 2 € di commissione)",
+      "limite": "email e campanella mostrano solo 5 €, il netto del credito: è la variante col credito di una voce già aperta del registro. Va visto con un negoziante vero"
+    }
+  ],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 1,
+    "permesso_regista": null,
+    "usd": 6.89,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 21,
+      "input": 42,
+      "scritti_cache": 128886,
+      "letti_cache": 3359205,
+      "uscita": 21212,
+      "entrata_totale": 3488133
+    },
+    "token_subagenti": {
+      "agenti": 1,
+      "turni": 73,
+      "input": 146,
+      "scritti_cache": 264131,
+      "letti_cache": 13315289,
+      "uscita": 80928,
+      "entrata_totale": 13579566
+    },
+    "nota": "usd = usage.cost_usd di get_session (6,89 $) letto prima del push finale: comprende il subagente; il lotto era un file solo (124 KB), un subagente qa, nessun verificatore (solo minori). Dipendenze npm installate nella copia per far girare le prove."
+  }
 }
