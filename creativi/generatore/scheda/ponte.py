@@ -22,32 +22,49 @@ json.dump({"silenzio_s": SIL}, open(W + "/out/ponte-avviato.json", "w"))  # dice
 
 def distruggi():
     # DISTRUGGE l'istanza con la chiave che vast.ai mette da sola nell'istanza (CONTAINER_API_KEY: agisce solo su questa istanza).
-    # Una scheda solo ferma paga ancora il disco. Se non si riesce, si prova kill -TERM 1 (speranza, non garanzia).
-    import urllib.request
+    # Una scheda solo ferma paga ancora il disco. Riuscita SOLO con 200 e "success" vero (o 404: già sparita); un 200 con success falso
+    # si riprova (quarto collaudo, R5). Se non si riesce, si prova kill -TERM 1 (speranza, non garanzia). La chiave non si stampa.
+    import urllib.request, urllib.error
     e = dict(os.environ)
     try:
         for r in open("/proc/1/environ", "rb").read().split(b"\0"):
             k, _, v = r.decode(errors="replace").partition("=")
             if k in ("CONTAINER_ID", "CONTAINER_API_KEY") and not e.get(k):
                 e[k] = v
-    except Exception:
-        pass
+    except OSError as x:
+        print("ponte: /proc/1/environ non letto:", x, file=sys.stderr, flush=True)
     if e.get("CONTAINER_ID") and e.get("CONTAINER_API_KEY"):
         for _ in range(6):
             try:
-                urllib.request.urlopen(urllib.request.Request(e.get("VAST_API", "https://console.vast.ai/api/v0") + "/instances/" + e["CONTAINER_ID"] + "/", method="DELETE", headers={"Authorization": "Bearer " + e["CONTAINER_API_KEY"]}), timeout=30)
-                return
-            except Exception:
-                time.sleep(min(10, SIL))
+                with urllib.request.urlopen(urllib.request.Request(e.get("VAST_API", "https://console.vast.ai/api/v0") + "/instances/" + e["CONTAINER_ID"] + "/", method="DELETE", headers={"Authorization": "Bearer " + e["CONTAINER_API_KEY"]}), timeout=30) as r:
+                    corpo = r.read(4000).decode(errors="replace")
+                if json.loads(corpo).get("success") is True:
+                    return
+                print("ponte: vast.ai ha risposto 200 ma success non vero:", corpo[:120], file=sys.stderr, flush=True)
+            except urllib.error.HTTPError as x:
+                if x.code == 404:
+                    return
+                print("ponte: vast.ai ha risposto", x.code, file=sys.stderr, flush=True)
+            except (OSError, ValueError, AttributeError) as x:
+                print("ponte: distruzione non riuscita:", type(x).__name__, x, file=sys.stderr, flush=True)
+            time.sleep(min(10, SIL))
+    else:
+        print("ponte: mancano CONTAINER_ID o CONTAINER_API_KEY", file=sys.stderr, flush=True)
     os.system("kill -TERM 1")
 
 def guardia():
     while True:
         time.sleep(min(60, max(0.05, SIL / 5)))
-        if time.time() - ultimo[0] > SIL:
-            open(W + "/out/spento-per-silenzio.txt", "w").write(time.ctime())
-            distruggi()
-            ultimo[0] = time.time()
+        try:  # il filo di guardia non deve morire mai: con il disco pieno la traccia non si scrive, ma la distruzione sì
+            if time.time() - ultimo[0] > SIL:
+                distruggi()
+                try:
+                    open(W + "/out/spento-per-silenzio.txt", "w").write(time.ctime())
+                except OSError as x:
+                    print("ponte: traccia non scritta:", x, file=sys.stderr, flush=True)
+                ultimo[0] = time.time()
+        except Exception as x:  # noqa: BLE001
+            print("ponte: errore nel filo di guardia, riprovo:", type(x).__name__, x, file=sys.stderr, flush=True)
 
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a):
