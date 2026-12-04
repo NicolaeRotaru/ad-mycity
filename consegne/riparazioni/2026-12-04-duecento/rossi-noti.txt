@@ -6,3 +6,5 @@ ramo R04 claude/epic-cori-yoitk2-duecento-m04
 ramo R12 claude/epic-cori-yoitk2-duecento-m12
 ramo R05 claude/epic-cori-yoitk2-duecento-m05
 ramo R11 claude/epic-cori-yoitk2-duecento-m11
+guardia R09 claude/epic-cori-yoitk2-duecento-m09 ctx.skip (correzione chiesta 23:38)
+referto R01 claude/epic-cori-yoitk2-duecento-m01 testa vecchia (correzione chiesta 23:38)
