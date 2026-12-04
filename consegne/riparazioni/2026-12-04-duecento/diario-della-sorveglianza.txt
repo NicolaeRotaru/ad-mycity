@@ -76,3 +76,4 @@
 2026-12-04 23:36 · R12 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
 2026-12-04 23:36 · onda 1 · prova-unione ✅
 2026-12-04 23:52 · K03 · spinta intermedia (solo collaudi/K03.json) · guardia ✅ · nessuna azione; i rami K si annotano, i collaudatori scrivono alla regia a fine verdetto
+2026-12-04 23:55 · onda 1 · 12 riparatori finiti, guardia ✅ e referto ✅ su tutti · prova-unione ✅ · collaudi K01-K04 in corso
