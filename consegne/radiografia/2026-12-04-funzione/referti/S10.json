@@ -1,7 +1,7 @@
 {
   "sessione": "S10",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 13:03",
+  "aggiornato": "2026-12-04 13:05",
   "finita": false,
   "lotti": [],
   "copertura": {
@@ -18,7 +18,9 @@
       "components/agenti/tocca-a-sdg.module.css",
       "components/agenti/aggiungi.module.css",
       "lib/agenzia/scelte-del-venditore.ts",
-      "lib/agenzia/introduzione-del-link.ts"
+      "lib/agenzia/introduzione-del-link.ts",
+      "components/StoreLocationPicker.tsx",
+      "tests/unit/un-alimento-gia-in-vendita-si-salva-come-dice-il-database.test.tsx"
     ],
     "file_letti_in_parte": [
       {
@@ -180,6 +182,58 @@
       {
         "file": "app/api/preventivo/[codice]/accetta/route.ts",
         "righe": "60-193"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "465-500"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "930-1175"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "righe": "1636-1734"
+      },
+      {
+        "file": "lib/products/prontoPerLaVendita.ts",
+        "righe": "50-260"
+      },
+      {
+        "file": "lib/category-attributes.ts",
+        "righe": "40-82"
+      },
+      {
+        "file": "lib/category-attributes.ts",
+        "righe": "200-206"
+      },
+      {
+        "file": "lib/geocodifica.ts",
+        "righe": "200-274"
+      },
+      {
+        "file": "app/api/geocode/route.ts",
+        "righe": "31-62"
+      },
+      {
+        "file": "components/seller/AttributesFields.tsx",
+        "righe": "120-200"
+      },
+      {
+        "file": "components/providers/ToastProvider.tsx",
+        "righe": "1-60"
+      },
+      {
+        "file": "components/ui/Button.tsx",
+        "righe": "57-112"
+      },
+      {
+        "file": "tailwind.config.ts",
+        "righe": "122-130"
+      },
+      {
+        "file": "tests/unit/la-ricerca-arrivata-tardi-non-conferma-la-posizione-vecchia.test.tsx",
+        "righe": "1-150"
       }
     ],
     "file_eseguiti": [
@@ -222,6 +276,16 @@
         "file": "components/agenti/AggiungiAttivita.tsx",
         "comando": "node /tmp/claude-0/s/109010105974/scratchpad/L01b/misura-aggiungi.mjs (CSS veri di scheda e aggiungi, 390 e 360 px)",
         "esito": "exit 0: nessuna uscita di lato, sospetto scartato"
+      },
+      {
+        "file": "components/seller/ProductForm.tsx",
+        "comando": "cp /tmp/claude-0/s/109010105974/scratchpad/L02/zz-l02-per-salvare.test.tsx tests/unit/ && npx vitest run tests/unit/zz-l02-per-salvare.test.tsx; poi tolta (git status pulito)",
+        "esito": "6 rossi su 6"
+      },
+      {
+        "file": "components/StoreLocationPicker.tsx",
+        "comando": "cp /tmp/claude-0/s/109010105974/scratchpad/L02/zz-l02-cerca-doppio.test.tsx tests/unit/ && npx vitest run tests/unit/zz-l02-cerca-doppio.test.tsx; poi tolta (git status pulito)",
+        "esito": "2 rossi su 2"
       }
     ],
     "non_guardato": [
@@ -248,6 +312,14 @@
       {
         "cosa": "la disdetta e il 10% non detti sul link; «si paga in contanti» mostrato a chi entra gratis",
         "perche": "già aperti nel registro"
+      },
+      {
+        "cosa": "la corrispondenza vera fra il controllo del modulo prodotto e il guardiano del database (migrazioni 195 e 363)",
+        "perche": "riguarda il database, perimetro di altre sessioni: letta solo la copia del controllo in lib/products/prontoPerLaVendita.ts"
+      },
+      {
+        "cosa": "il resto di components/seller/ProductForm.tsx fuori dalle zone cambiate (circa 1100 righe)",
+        "perche": "profilo funzione: si guardano le righe cambiate e quello che toccano"
       }
     ]
   },
@@ -691,10 +763,192 @@
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
+    },
+    {
+      "id": "S10-021",
+      "trovato_da": "L02",
+      "dimensione": "flussi-conversione",
+      "titolo": "Alla focaccia in vendita mancano allergeni e ingredienti, ma la frase per salvare nomina solo gli allergeni: il negoziante viene respinto due volte",
+      "severita": "minore",
+      "file": "components/seller/ProductForm.tsx:150-155 · components/seller/ProductForm.tsx:1003-1007 · components/seller/ProductForm.tsx:1015-1020",
+      "descrizione": "frasePerSalvare (150-155) controlla i casi uno dopo l'altro: appena fra i mancanti c'è 'Allergeni' restituisce la frase degli allergeni e non guarda se manca anche 'Ingredienti'. Un alimento già in vendita senza nessuno dei due, a cui si cambia un attributo (per esempio il peso), riceve «Per salvare aggiungi gli allergeni...»; scritti quelli, arriva un secondo rifiuto: «Per salvare aggiungi gli ingredienti.». Nel passaggio da bozza a in vendita, in modifica (1015-1020), compaiono insieme due frasi diverse: l'avviso a comparsa dice «Prima di pubblicare devi compilare: Allergeni, Ingredienti.», la riga accanto al tasto parla solo degli allergeni.",
+      "impatto": "Un fornaio dal telefono corregge il peso di una focaccia vecchia. Legge «aggiungi gli allergeni», scrive «Nessuno dei 14 allergeni», preme «Salva modifiche» e viene respinto di nuovo, questa volta per gli ingredienti.",
+      "fix": "Quando mancano tutti e due, una frase sola: «Per salvare aggiungi gli allergeni e gli ingredienti. Se non contiene allergeni, scrivi «Nessuno dei 14 allergeni».». Nel ramo bozza→in vendita usare lo stesso testo per l'avviso a comparsa e per la riga.",
+      "causa_radice": "frasePerSalvare restituisce la prima frase che combacia (una serie di if/return) invece di comporre l'elenco dei mancanti; il ramo «else if» ha un testo suo per l'avviso, scritto prima della frase nuova.",
+      "prova": "prova vitest /tmp/claude-0/s/109010105974/scratchpad/L02/zz-l02-per-salvare.test.tsx copiata in tests/unit della copia, `npx vitest run tests/unit/zz-l02-per-salvare.test.tsx`, poi tolta: monta ProductForm in modifica con una focaccia in vendita che ha solo {peso:'300 g'}, cambia il peso e preme «Salva modifiche», poi scrive gli allergeni e ripreme",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: primo tentativo «Per salvare aggiungi gli allergeni…» senza gli ingredienti; secondo tentativo «Per salvare aggiungi gli ingredienti.», onSubmit chiamato 0 volte; bozza→in vendita: avviso «…Allergeni, Ingredienti.» e insieme la riga sui soli allergeni",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-022",
+      "trovato_da": "L02",
+      "dimensione": "stati-ui",
+      "titolo": "Quando il modulo rifiuta il salvataggio per gli allergeni non porta al campo e non lo segna: sul telefono bisogna risalire il modulo a cercarlo",
+      "severita": "minore",
+      "file": "components/seller/ProductForm.tsx:1003-1007 · components/seller/ProductForm.tsx:1021 · components/seller/ProductForm.tsx:1658-1660 · components/seller/AttributesFields.tsx:187-197",
+      "descrizione": "Il ramo nuovo (1003-1007) scrive la frase, mostra l'avviso a comparsa e si ferma: nessuno scrollIntoView verso 'attributi-categoria', che invece il ramo della pubblicazione fa (1021), nessuno spostamento del fuoco. Il campo Allergeni non riceve aria-invalid né un errore suo: AttributesFields (187-197) non ha un modo per riceverlo. Al lettore di schermo la stessa frase arriva due volte, dalla riga role=alert (1658-1660) e dall'avviso a comparsa.",
+      "impatto": "Su un telefono da 390 px il tasto «Salva modifiche» sta in fondo e il campo Allergeni molte schermate più su, in mezzo a una dozzina di campi alimentari. Il negoziante legge «aggiungi gli allergeni» e deve trovarlo da solo.",
+      "fix": "Nel ramo nuovo fare come nel ramo della pubblicazione: scrollIntoView su 'attributi-categoria' e fuoco sul primo campo che manca (#attr-allergeni o #attr-ingredienti). Passare ad AttributesFields un errore per campo (aria-invalid più un testo sotto il campo). Per il lettore di schermo tenere una sola delle due voci.",
+      "causa_radice": "Il ramo è stato aggiunto accanto a quello vecchio senza riprenderne lo scorrimento; AttributesFields non riceve errori per singolo campo.",
+      "prova": "stessa prova vitest temporanea, caso B: spia su Element.prototype.scrollIntoView e lettura di aria-invalid su #attr-allergeni dopo il rifiuto",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: dopo il rifiuto gli scorrimenti sono [] e aria-invalid su #attr-allergeni è null",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-023",
+      "trovato_da": "L02",
+      "dimensione": "stati-ui",
+      "titolo": "La frase rossa «Per salvare aggiungi gli allergeni» resta a video anche dopo averli scritti, o dopo aver scelto «Esaurito», che invece si salva",
+      "severita": "minore",
+      "file": "components/seller/ProductForm.tsx:393 · components/seller/ProductForm.tsx:948-960 · components/seller/ProductForm.tsx:986 · components/seller/ProductForm.tsx:1658-1660",
+      "descrizione": "perSalvare (393) si azzera solo dentro l'invio (986), e dopo i controlli della foto e della sottocategoria (948-960). Finché non si ripreme Salva la riga resta anche se il campo adesso è pieno, anche se lo stato passa a «Esaurito» (che il database accetta senza allergeni), e accanto all'errore della foto se il nuovo invio si ferma su quel controllo.",
+      "impatto": "Il negoziante scrive gli allergeni e continua a leggere in rosso «Per salvare aggiungi gli allergeni»: pensa di aver sbagliato campo. Oppure sceglie «Esaurito» per togliere la focaccia dalla vetrina e il modulo continua a dirgli che non può salvare.",
+      "fix": "Ricavare la frase dai dati del modulo (useMemo su attributes, status e categoria) invece di tenerla come stato, oppure azzerarla quando cambiano; in ogni caso spostare setPerSalvare(null) in testa all'invio.",
+      "causa_radice": "La frase è uno stato che si scrive solo al momento dell'invio, invece di essere ricavata da quello che c'è nel modulo.",
+      "prova": "stessa prova vitest temporanea, casi A2 e C",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: scritto «Nessuno dei 14 allergeni», prima di ripremere la riga dice ancora «Per salvare aggiungi gli allergeni...»; dopo «Esaurito» la riga resta uguale",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-024",
+      "trovato_da": "L02",
+      "dimensione": "navigazione-gerarchia",
+      "titolo": "In modifica la frase che dice cosa manca sta sopra la linea che chiude l'anteprima, staccata dal tasto Salva dal menu «Stato»",
+      "severita": "minore",
+      "file": "components/seller/ProductForm.tsx:1658-1660 · components/seller/ProductForm.tsx:1686-1712",
+      "descrizione": "Il commento parla della «frase accanto al tasto», ma in modifica la riga (1658-1660) viene prima del blocco delle azioni, che si apre con border-t (1687): sotto la riga c'è la linea di separazione, poi il menu «Stato», poi «Salva modifiche». A vederla, la frase chiude la scheda Anteprima, non il salvataggio, e non è collegata al tasto con aria-describedby.",
+      "impatto": "Sul telefono il negoziante tocca «Salva modifiche» e guarda il tasto; la frase rossa compare dall'altra parte della linea, sopra il menu Stato. Vicino al tasto resta solo l'avviso a comparsa, che sparisce dopo pochi secondi.",
+      "fix": "In modifica spostare la riga dentro il blocco delle azioni, subito sopra «Salva modifiche», e collegarla al tasto con aria-describedby.",
+      "causa_radice": "La riga sta prima della scelta fra creazione e modifica: va bene per la creazione, dove non c'è la linea di separazione, non per la modifica.",
+      "prova": "stessa prova vitest temporanea, caso D: legge l'elemento che viene subito dopo la frase",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "subito dopo la frase c'è il DIV «flex flex-col gap-3 pt-2 border-t», che contiene sia il menu Stato sia il tasto Salva",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-025",
+      "trovato_da": "L02",
+      "dimensione": "stati-ui",
+      "titolo": "La rotella di «Cerca» segue la ricerca sbagliata: si spegne mentre la seconda lavora, e resta accesa quando l'avviso dice di premere Cerca",
+      "severita": "minore",
+      "file": "components/StoreLocationPicker.tsx:184-185 · components/StoreLocationPicker.tsx:251-253 · components/StoreLocationPicker.tsx:316 · components/StoreLocationPicker.tsx:322-326 · components/StoreLocationPicker.tsx:331-335",
+      "descrizione": "Il contatore delle mosse, nuovo, scarta le risposte superate, ma setSearching(false) nel finally (251-252) scatta anche per la ricerca superata. Con due Invio di fila (il campo non si spegne come il tasto, 322-326) arriva la prima risposta, viene scartata, e il tasto torna «Cerca» acceso mentre la seconda è ancora in corso: per un attimo nessun segnaposto e nessun «Trovato». Se il testo viene corretto durante la ricerca compare «Hai cambiato l'indirizzo: premi «Cerca»» (316, condizione nuova || searching), ma il tasto resta spento con la rotella finché non torna la risposta vecchia, fino ai 5 secondi del tempo massimo.",
+      "impatto": "Un negoziante al telefono, nella pagina d'iscrizione o del profilo del negozio, corregge «Via Garibaldi 5» in «Via Garibaldi 50». Legge «premi Cerca», ma il tasto non risponde per qualche secondo. Oppure preme Invio due volte e vede la rotella sparire senza nessun risultato.",
+      "fix": "Legare la rotella alla ricerca in corso: nel finally spegnerla solo se la ricerca non è superata; spegnerla quando cambia il testo; interrompere la richiesta vecchia con AbortController; ignorare l'Invio mentre la stessa domanda è già in corso.",
+      "causa_radice": "Il contatore delle mosse protegge i dati (coordinate e conferma) ma non lo stato «ricerca in corso», che resta uno solo per tutte le ricerche.",
+      "prova": "prova vitest /tmp/claude-0/s/109010105974/scratchpad/L02/zz-l02-cerca-doppio.test.tsx copiata in tests/unit della copia, `npx vitest run tests/unit/zz-l02-cerca-doppio.test.tsx`, poi tolta (Leaflet finta, fetch finto che risponde a comando)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso, 2 casi su 2: con due Invio partono 2 richieste e, arrivata la prima, il tasto ha aria-busy null e disabled false mentre la seconda è in corso; col testo corretto durante la ricerca l'avviso «premi «Cerca»» è a video e il tasto ha disabled true e aria-busy true",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-026",
+      "trovato_da": "L02",
+      "dimensione": "accessibilita",
+      "titolo": "Il nuovo avviso «trascina il segnaposto sul negozio» non ha una strada da tastiera, e il lettore di schermo chiama il segnaposto «Marker»",
+      "severita": "minore",
+      "file": "components/StoreLocationPicker.tsx:350-354 · components/StoreLocationPicker.tsx:129 · components/StoreLocationPicker.tsx:393-396",
+      "descrizione": "Quando le mappe trovano solo la via (soloLaVia), il testo nuovo (352) chiede di trascinare il segnaposto o di toccare la mappa. Il segnaposto è creato alla riga 129 con L.marker draggable, senza alt né title: in Leaflet 1.9.4 ci si arriva con Tab ma non si trascina da tastiera, e il suo nome è l'alt predefinito in inglese «Marker». Anche il riquadro della mappa (393-396) è raggiungibile con Tab ma non ha role né aria-label. A chi usa tastiera o lettore di schermo l'avviso chiede due gesti che non può fare, senza alternativa.",
+      "impatto": "Un negoziante usa VoiceOver sull'iPhone, o la tastiera al computer. Sente «Ho trovato la via... Trascinalo sul negozio», poi con Tab incontra un elemento senza nome e un'immagine «Marker». Non può spostarlo e non sa che la posizione è già confermata e si può salvare così.",
+      "fix": "Aggiungere all'avviso un'alternativa («…oppure scrivi un indirizzo più preciso, o usa la tua posizione se sei in negozio; se va bene così, puoi salvare»). Dare al segnaposto alt e title in italiano («Posizione del negozio») e al riquadro role e aria-label, come già in DeliveryMap.tsx:217.",
+      "causa_radice": "La mappa del selettore non ha avuto la sistemazione d'accessibilità fatta su DeliveryMap; il testo nuovo dà per scontato il tocco o il mouse.",
+      "prova": "StoreLocationPicker.tsx:129, 350-354, 393-396 e il sorgente di Leaflet 1.9.4 nella copia (Marker.js:37-49, keyboard true e alt 'Marker'; Map.Keyboard.js:46-47)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-027",
+      "trovato_da": "L02",
+      "dimensione": "microcopy",
+      "titolo": "Nello stesso riquadro la posizione si chiama «pin» in cinque frasi e «segnaposto» nella frase nuova",
+      "severita": "minore",
+      "file": "components/StoreLocationPicker.tsx:352 · components/StoreLocationPicker.tsx:400 · components/StoreLocationPicker.tsx:215-229 · components/StoreLocationPicker.tsx:88",
+      "descrizione": "La frase nuova (352) dice «il segnaposto è sulla via. Trascinalo»; gli errori (88, 215, 216, 223, 229) e il consiglio sotto la mappa (400, «trascina il pin») chiamano la stessa cosa «pin». Nello stesso momento a video si possono leggere tutte e due le parole.",
+      "impatto": "Un negoziante poco pratico legge «trascina il segnaposto» sopra la mappa e «trascina il pin» sotto, e si chiede se siano due cose diverse.",
+      "fix": "Una parola sola in tutto il riquadro: «segnaposto», già usato nel resto del sito, correggendo i cinque «pin».",
+      "causa_radice": "La frase nuova è stata scritta senza riprendere il lessico del componente.",
+      "prova": "righe 88, 215, 216, 223, 229, 352, 400 di components/StoreLocationPicker.tsx",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S10-028",
+      "trovato_da": "L02",
+      "dimensione": "microcopy",
+      "titolo": "L'esempio nel campo indirizzo del negozio dice «Via Roma 1, Milano», ma il selettore rifiuta tutto ciò che è fuori Piacenza",
+      "severita": "minore",
+      "file": "components/StoreLocationPicker.tsx:328 · components/StoreLocationPicker.tsx:233-238",
+      "descrizione": "Il testo d'esempio del campo (328) propone «Es. Via Roma 1, Milano». La ricerca, cambiata da questa funzione, cerca a Piacenza quando la città manca e rifiuta i punti fuori dall'area servita con l'avviso «fuori area» (233-238): l'esempio insegna proprio il caso che il selettore respinge. La riga 328 non è stata toccata dalla funzione, ma è il campo che alimenta la ricerca cambiata, e nel registro non c'è.",
+      "impatto": "Un negoziante nuovo copia lo schema dell'esempio, scrive via e città, e se il comune è fuori area si trova davanti l'avviso rosso senza capire perché.",
+      "fix": "«Es. Via Garibaldi 5» oppure «Es. Via Roma 10, Piacenza».",
+      "causa_radice": "Esempio rimasto da prima della regola «solo Piacenza e dintorni».",
+      "prova": "components/StoreLocationPicker.tsx:328 (testo d'esempio) contro le righe 233-238 (fuori area: avviso e nessuna conferma)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
     }
   ],
   "scartati": [],
-  "regressioni": [],
+  "regressioni": [
+    {
+      "chiave": "coerenza-brand|lo stesso errore di campo è bordeaux, rosa o rosso a seconda della pagina, anche dentro il checkout",
+      "prova": "stessa prova vitest temporanea, caso D: classe della riga e di tutti i role=alert a video",
+      "esito_prova": "rosso: ProductForm.tsx:1659 ha classe «text-sm font-semibold text-rose-700», unico role=alert a video; gli errori di Field.tsx:78 e :256 usano text-secondary-600 (bordeaux) e tailwind.config.ts:122 vieta il rose di serie al posto del secondario"
+    }
+  ],
   "ricontrolli": [],
   "prove_per_la_palestra": [
     {
@@ -746,6 +1000,26 @@
       "passi": "Chi la fa: una titolare che non vende, per esempio un'estetista, su un telefono da 390 px. 1) Apri il link. 2) Leggi i primi due riquadri. 3) Spiega a voce cosa compri e se il negozio comparirà sul marketplace.",
       "atteso": "Risponde senza esitare: niente marketplace, solo i servizi del Base a 100 € al mese.",
       "limite": "La comprensione si misura solo con una persona vera."
+    },
+    {
+      "id": "S10-P006",
+      "funzione": "Salvare una modifica a un alimento vecchio senza allergeni né ingredienti",
+      "chi": "negozio",
+      "file": "components/seller/ProductForm.tsx",
+      "dati_di_prova": "Copia locale con un prodotto di prova in vendita in Alimentari / Pane e forno, attributi solo {peso: '300 g'}",
+      "passi": "Chi la fa: un fornaio dal telefono, 390 px, tastiera aperta. 1) Apri «Modifica prodotto». 2) Cambia Peso in «500 g». 3) Tocca «Salva modifiche». 4) Guarda dove compare la frase rossa e se il campo Allergeni si vede. 5) Segui la frase e ripremi. 6) Conta i rifiuti prima del salvataggio.",
+      "atteso": "Un solo rifiuto, con una frase che nomina allergeni e ingredienti, che porta al campo ed è vicina al tasto",
+      "limite": "Misurato solo in jsdom: in un browser vero, con la tastiera del telefono aperta, non è stato visto"
+    },
+    {
+      "id": "S10-P007",
+      "funzione": "Posizione del negozio quando le mappe conoscono la via ma non il civico",
+      "chi": "negozio",
+      "file": "components/StoreLocationPicker.tsx",
+      "dati_di_prova": "Server locale con la ricerca degli indirizzi finta, che per «Via Roma 10, Piacenza» risponde {lat, lng, nome, soloLaVia: true}",
+      "passi": "Chi la fa: un negoziante con VoiceOver o solo tastiera, e uno al telefono. 1) Scrivi «Via Roma 10, Piacenza». 2) Premi Cerca. 3) Ascolta o leggi l'avviso «Ho trovato la via...». 4) Prova a spostare il segnaposto col dito, poi solo con Tab, Invio e frecce. 5) Senti come il lettore nomina mappa e segnaposto.",
+      "atteso": "Col dito si sposta; da tastiera c'è un'alternativa detta nell'avviso, e mappa e segnaposto hanno nomi in italiano",
+      "limite": "Mai con il servizio di mappe vero né col sito pubblicato: solo una ricerca finta in locale"
     }
   ],
   "domande_per_nicola": [],
