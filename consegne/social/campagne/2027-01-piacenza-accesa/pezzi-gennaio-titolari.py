@@ -36,11 +36,17 @@ LUCI = 'luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenz
 # La via disegnata è la via di MyCity: ogni vetrina accesa è un'attività di Piacenza ENTRATA su MyCity che ha detto sì a comparire.
 # N è la prova: Pane Quotidiano accesa dal 10/12, se dice sì (è su MyCity da agosto), nessun'altra ancora. Con N = 0 (Pane
 # Quotidiano dice no) il generatore cambia da solo i testi della via: 6/1, 7/1, 28/1 e le loro storie (collaudo del 4/12, G6).
-N = 1
-NOMI = ['Pane Quotidiano']
+# Il numero e i nomi delle vetrine accese hanno UNA casa sola, vetrine.json, letta da tutti e due i generatori
+# (secondo ricontrollo del 4/12, S1). VETRINE nell'ambiente serve solo per le prove.
+VETRINE = json.load(open(os.environ.get('VETRINE') or os.path.join(QUI, 'vetrine.json')))
+N = VETRINE['accese']
+NOMI = VETRINE['nomi']
+assert N >= 0 and len(NOMI) >= min(N, 6), 'vetrine.json: servono i nomi delle vetrine accese (il disegno ne mostra 6)'
+DIPENDE = ('DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, '
+           'cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è')
 CONTA = ('via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di '
          'pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull\'ultima tenda); via.nomi = i loro nomi, solo col '
-         'consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri')
+         'consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri')
 # Il nome della prima vetrina viene SEMPRE da NOMI, mai scritto a mano (collaudo del 4/12, R1).
 CONSENSO_PQ = (('il sì scritto del titolare di ' + NOMI[0] + ': la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda'
                 + (' (card #294)' if NOMI[0] == 'Pane Quotidiano' else '')) if N == 1 else
@@ -311,7 +317,7 @@ post('08', '13:00', 'Tu stai al banco, la pagina la facciamo noi', 'Tu al banco,
 f = Foto('mc0109', '4:5')
 post('09', '13:00', 'Il banco è pieno e l\'ordine può arrivare lo stesso', 'Banco pieno? L\'ordine può arrivare lo stesso.',
      'Mentre servi, un cliente può ordinare dal telefono. L\'avviso ti arriva per email.', f('telefono'), f,
-     'Sabato, il banco è pieno. Intanto un cliente può ordinare dal telefono.\nTi arriva una email, che vedi anche sul telefono: niente app da installare. Tu lo accetti e prepari, noi consegniamo nella fascia scelta dal cliente.\n\n' + COSTI + '\n\n' + INVITO,
+     'Sabato, il banco è pieno. Intanto un cliente può ordinare dal telefono.\nTi arriva una email, che vedi anche sul telefono: niente app da installare. Tu accetti l\'ordine e prepari, noi consegniamo nella fascia scelta dal cliente.\n\n' + COSTI + '\n\n' + INVITO,
      'Il banco è pieno e un cliente può ordinare dal telefono: su MyCity ti arriva una email, tu accetti e prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza',
      [F_AVVISO, F_POSSONO, F_CONSEGNA, F_GRATIS, F_DIECI], tit_slide='Il banco è pieno.')
 
@@ -430,7 +436,7 @@ reel('15', '20:30', 'Un ordine su MyCity, passo per passo', 'Un ordine, passo pe
     sc('4. Consegniamo.', 'Quattro: consegniamo noi, nella fascia che il cliente ha scelto.', 4, f('bici'), 'numero', sotto='Fino a 5 km. La paga il cliente, da 3 €.'),
     sc('Scrivi ENTRO in privato.', 'Scrivi ENTRO in privato. Passiamo noi in negozio.', 3, f('porta'), 'cta'),
 ], f,
-    'Come funziona un ordine su MyCity, passo per passo:\n1. Il cliente può ordinare dal telefono, anche a negozio chiuso.\n2. Ti arriva una email, che vedi anche sul telefono: niente app da installare.\n3. Lo accetti dal sito, e prepari.\n4. Consegniamo noi, in bici, nella fascia che il cliente ha scelto, fino a 5 km. La consegna la paga il cliente, da 3 €.\n\n'
+    'Come funziona un ordine su MyCity, passo per passo:\n1. Il cliente può ordinare dal telefono, anche a negozio chiuso.\n2. Ti arriva una email, che vedi anche sul telefono: niente app da installare.\n3. Accetti l\'ordine dal sito, e prepari.\n4. Consegniamo noi, in bici, nella fascia che il cliente ha scelto, fino a 5 km. La consegna la paga il cliente, da 3 €.\n\n'
     f'{COSTI}\n\n{INVITO}',
     'Un ordine su MyCity: arriva per email, tu lo accetti e prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza',
     [F_AVVISO, F_ACCETTA, F_POSSONO, F_CONSEGNA, F_GRATIS, F_DIECI], 'calmo', 84,
@@ -541,12 +547,12 @@ reel('24', '20:30', 'Dopo la chiusura, il telefono', 'Dopo la chiusura, il telef
     sc('Dopo la chiusura, il telefono.', None, 3, f('chiusura'), 'gancio'),
     sc('La serranda è abbassata.', None, 3, f('sera')),
     sc('I clienti possono ordinare.', None, 3.5, f('telefono'), sotto='Anche a negozio chiuso.'),
-    sc('Lo accetti e prepari quando apri.', None, 3.5, f('serranda'), sotto='Noi consegniamo nella fascia scelta.'),
+    sc('Accetti l\'ordine e prepari quando apri.', None, 3.5, f('serranda'), sotto='Noi consegniamo nella fascia scelta.'),
     sc('Entrare non costa niente.', None, 3.5, f('vetrina'), 'numero', sotto='Paghi il 10% solo su quello che vendi con MyCity.'),
     sc('Scrivi ENTRO in privato.', None, 3, f('porta'), 'cta', sotto='Passiamo noi in negozio.'),
 ], f,
     'Dopo la chiusura, la serranda è abbassata. Ma i clienti possono ordinare lo stesso, dal telefono, anche la sera.\n\n'
-    f'Tu lo accetti e prepari quando apri; noi consegniamo nella fascia che il cliente ha scelto. {COSTI}\n\n{INVITO}',
+    f'Tu accetti l\'ordine e prepari quando apri; noi consegniamo nella fascia che il cliente ha scelto. {COSTI}\n\n{INVITO}',
     'Dopo la chiusura i clienti possono ordinare lo stesso: tu accetti e prepari quando apri, noi consegniamo. MyCity, Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza',
     [F_CONSEGNA, F_POSSONO, F_GRATIS, F_DIECI], 'calmo', 78)
 
@@ -841,6 +847,12 @@ for v in V + RIS:
             assert 'natale' not in x['via'], 'a gennaio niente campo natale'
             if x['via'].get('accese', 0) > 0 and CONTA not in v['da_confermare']:
                 v['da_confermare'].append(CONTA)
+
+
+for v in V + RIS:  # i pezzi che cambiano con le vetrine si montano solo a vetrine confermate (secondo ricontrollo, S1)
+    if any((x.get('via') or {}).get('nomi') is not None for x in v.get('scene', []) + v.get('slide', []) + ([v['storia']] if v.get('storia') else [])):
+        if DIPENDE not in v['da_confermare']:
+            v['da_confermare'].insert(0, DIPENDE)
 
 
 def pubblico(v):  # solo i testi che il pubblico vede: le note per chi pubblica (da_confermare) restano fuori

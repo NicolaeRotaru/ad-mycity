@@ -35,11 +35,17 @@ PILASTRO = 'Per chi ha un negozio'
 LUCI = 'luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune'
 # La via disegnata è la via di MyCity: ogni vetrina accesa è un'attività di Piacenza ENTRATA su MyCity che ha detto sì a comparire.
 # N è la prova: Pane Quotidiano accesa dal 10/12, se dice sì (è su MyCity da agosto: niente «benvenuto»), nessun'altra ancora.
-N = 1
-NOMI = ['Pane Quotidiano']
+# Il numero e i nomi delle vetrine accese hanno UNA casa sola, vetrine.json, letta da tutti e due i generatori
+# (secondo ricontrollo del 4/12, S1). VETRINE nell'ambiente serve solo per le prove.
+VETRINE = json.load(open(os.environ.get('VETRINE') or os.path.join(QUI, 'vetrine.json')))
+N = VETRINE['accese']
+NOMI = VETRINE['nomi']
+assert N >= 0 and len(NOMI) >= min(N, 6), 'vetrine.json: servono i nomi delle vetrine accese (il disegno ne mostra 6)'
+DIPENDE = ('DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, '
+           'cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è')
 CONTA = ('via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di '
          'pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull\'ultima tenda); via.nomi = i loro nomi, solo col '
-         'consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri')
+         'consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri')
 # Il nome della prima vetrina viene SEMPRE da NOMI, mai scritto a mano (collaudo del 4/12, R1).
 CONSENSO_PQ = (('il sì scritto del titolare di ' + NOMI[0] + ': la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda'
                 + (' (card #294)' if NOMI[0] == 'Pane Quotidiano' else '')) if N == 1 else
@@ -245,7 +251,7 @@ STORIE = {  # giorno: (testo ≤15 parole, adesivo, testo dell'adesivo, opzioni 
     '24': ('Vigilia: grazie a chi tiene aperto fino a stasera.', 'nessuno', None, None, None, []),
     '25': ('Buon Natale da MyCity a tutti i negozi di Piacenza.', 'nessuno', None, None, None, []),
     '26': ('Santo Stefano: a gennaio la gente esce meno. Il telefono, invece, lo guarda sempre.', D, 'Scrivi ENTRO', None, None, []),
-    '27': ('Un cliente può ordinare la sera: tu lo accetti e prepari quando apri.', D, 'Altre domande?', None, None, [F_CONSEGNA, F_POSSONO, F_ACCETTA]),
+    '27': ('Un cliente può ordinare la sera: tu accetti l\'ordine e prepari quando apri.', D, 'Altre domande?', None, None, [F_CONSEGNA, F_POSSONO, F_ACCETTA]),
     '28': ('Ultima settimana dell\'anno: la prossima vetrina accesa può essere la tua.', D, 'Scrivi ENTRO', None, None, []),
     '29': ('Cosa ti frena dall\'entrare su MyCity? Scrivilo: rispondiamo a tutti.', D, 'Cosa ti frena?', None, None, []),
     '30': ('Fine anno: scrivi ENTRO, e a gennaio passiamo noi in negozio.', D, 'Scrivi ENTRO', None, None, [F_PAGINA]),
@@ -298,6 +304,12 @@ for v in V + VIA_SE_CRESCE:
         allinea_durate(v)
         tot = sum(sc_['durata'] for sc_ in v['scene'])
         assert 9 <= tot <= 30, (v['id'], tot)
+
+
+for v in V + VIA_SE_CRESCE:  # i pezzi che cambiano con le vetrine si montano solo a vetrine confermate (secondo ricontrollo, S1)
+    if any((x.get('via') or {}).get('nomi') is not None for x in v.get('scene', []) + v.get('slide', []) + ([v['storia']] if v.get('storia') else [])):
+        if DIPENDE not in v['da_confermare']:
+            v['da_confermare'].insert(0, DIPENDE)
 
 
 def pubblico(v):  # solo i testi che il pubblico vede: le note per chi pubblica (da_confermare) restano fuori

@@ -436,10 +436,11 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
+   "DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
    "prende il posto di mc-2026-12-10-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno",
    "se il primo negozio non dice sì: N = 0 nel generatore, e il testo diventa «Chi entra per primo accende la prima vetrina della via di MyCity»",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
  },
@@ -1067,9 +1068,9 @@
   "pilastro": "Per chi ha un negozio",
   "obiettivo": "messaggi ENTRO",
   "titolo": "Storia 20:30: la domanda del negoziante",
-  "gancio": "Un cliente può ordinare la sera: tu lo accetti e prepari quando apri.",
+  "gancio": "Un cliente può ordinare la sera: tu accetti l'ordine e prepari quando apri.",
   "storia": {
-   "testo": "Un cliente può ordinare la sera: tu lo accetti e prepari quando apri.",
+   "testo": "Un cliente può ordinare la sera: tu accetti l'ordine e prepari quando apri.",
    "adesivo": "domanda",
    "adesivo_testo": "Altre domande?",
    "opzioni": null,

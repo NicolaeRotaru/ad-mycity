@@ -2396,3 +2396,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
   - Tolti i «clienti nuovi» dentro il 10%: è una promessa di risultato, con 0 ordini consegnati.
   - Il post della via del 23 dicembre prende il posto del reel delle 18:30, che è il pezzo vero di quel giorno nel calendario base.
 - **Perché:** un nome sbagliato pubblicato è un torto a un negozio vero, e un passaggio di lavoro taciuto diventa una lamentela al primo ordine.
+
+## 2026-12-04 01:28 — Campagna per i negozianti: il piano B se Pane Quotidiano dice no copre anche i video 🟡
+- **Cosa:** il secondo ricontrollo (2026-12-04 01:24) ha trovato che il piano B cambiava i testi ma non i video già montati, e che il numero delle vetrine stava in due programmi.
+- **Scelta:** il numero e i nomi delle vetrine stanno in un file solo, vetrine.json, letto da tutti e due i generatori. Finché Pane Quotidiano non risponde, i 7 pezzi che disegnano la via col suo nome si montano ma restano da parte, fuori dal pacchetto. Dopo la risposta si rimontano solo quelli, e le voci dei reel cambiati si rifanno intere con lo stesso strumento del resto.
+- **Perché:** il 10 dicembre una storia col nome di un negozio che ha detto no sarebbe un torto a un negozio vero. Provato con un montatore finto: i 7 pezzi vanno da parte, e senza conferma il rimontaggio rifiuta di partire.

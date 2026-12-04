@@ -915,7 +915,7 @@
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
  },
@@ -956,7 +956,7 @@
   "da_confermare": [
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
  },
@@ -1070,11 +1070,12 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
+   "DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
    "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare",
   "formato_virale": "Stasera si spengono le luci di Natale",
@@ -1120,9 +1121,10 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
+   "DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
  },
@@ -1161,7 +1163,7 @@
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
  },
@@ -1282,6 +1284,7 @@
   "primo_commento": "Costi, consegna, clienti: le domande di tutti i negozianti. Rispondiamo qui sotto, oppure in privato con ENTRO.",
   "etichetta_ai": true,
   "da_confermare": [
+   "DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
    "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
@@ -1289,7 +1292,7 @@
    "consegna fino a 5 km sul percorso, 7 fasce dalle 7:30 alle 21:00, la paga il cliente da 3 €, Nicola in bici: registro, consegna.raggio, consegna.fasce-orarie, consegna.promessa, logistica.bici-consegna",
    "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri",
    "se Pane Quotidiano non dice sì: N = 0 nel generatore, la scena 3 mostra la via con 0 vetrine accese e la voce dice «… Ogni vetrina accesa sarà un'attività entrata»: si rifà la voce (genera-voce-kokoro.py la rifà da sola, perché il testo cambia)",
    "pubblicità: è il pezzo da sponsorizzare ai titolari di Piacenza (piano dei 100 €)"
   ],
@@ -1352,7 +1355,7 @@
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
  },
@@ -1395,10 +1398,11 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
+   "DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
    "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri"
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"
  },
@@ -1637,7 +1641,7 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Sabato, il banco è pieno. Intanto un cliente può ordinare dal telefono.\nTi arriva una email, che vedi anche sul telefono: niente app da installare. Tu lo accetti e prepari, noi consegniamo nella fascia scelta dal cliente.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "didascalia": "Sabato, il banco è pieno. Intanto un cliente può ordinare dal telefono.\nTi arriva una email, che vedi anche sul telefono: niente app da installare. Tu accetti l'ordine e prepari, noi consegniamo nella fascia scelta dal cliente.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
   "testo_tiktok": "Il banco è pieno e un cliente può ordinare dal telefono: su MyCity ti arriva una email, tu accetti e prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
@@ -2929,7 +2933,7 @@
    "umore": "calmo",
    "bpm": 84
   },
-  "didascalia": "Come funziona un ordine su MyCity, passo per passo:\n1. Il cliente può ordinare dal telefono, anche a negozio chiuso.\n2. Ti arriva una email, che vedi anche sul telefono: niente app da installare.\n3. Lo accetti dal sito, e prepari.\n4. Consegniamo noi, in bici, nella fascia che il cliente ha scelto, fino a 5 km. La consegna la paga il cliente, da 3 €.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "didascalia": "Come funziona un ordine su MyCity, passo per passo:\n1. Il cliente può ordinare dal telefono, anche a negozio chiuso.\n2. Ti arriva una email, che vedi anche sul telefono: niente app da installare.\n3. Accetti l'ordine dal sito, e prepari.\n4. Consegniamo noi, in bici, nella fascia che il cliente ha scelto, fino a 5 km. La consegna la paga il cliente, da 3 €.\n\nEntrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
   "testo_tiktok": "Un ordine su MyCity: arriva per email, tu lo accetti e prepari, noi consegniamo. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
@@ -4747,7 +4751,7 @@
    },
    {
     "durata": 3.5,
-    "testo": "Lo accetti e prepari quando apri.",
+    "testo": "Accetti l'ordine e prepari quando apri.",
     "sotto": "Noi consegniamo nella fascia scelta.",
     "foto": "mc0124v-d",
     "stile": "frase"
@@ -4803,7 +4807,7 @@
    "umore": "calmo",
    "bpm": 78
   },
-  "didascalia": "Dopo la chiusura, la serranda è abbassata. Ma i clienti possono ordinare lo stesso, dal telefono, anche la sera.\n\nTu lo accetti e prepari quando apri; noi consegniamo nella fascia che il cliente ha scelto. Entrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
+  "didascalia": "Dopo la chiusura, la serranda è abbassata. Ma i clienti possono ordinare lo stesso, dal telefono, anche la sera.\n\nTu accetti l'ordine e prepari quando apri; noi consegniamo nella fascia che il cliente ha scelto. Entrare e stare su MyCity non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.\n\nHai un negozio, un bar o una bottega a Piacenza? Scrivi ENTRO in privato: passiamo noi in negozio, quando ti è comodo.",
   "testo_tiktok": "Dopo la chiusura i clienti possono ordinare lo stesso: tu accetti e prepari quando apri, noi consegniamo. MyCity, Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza",
   "hashtag": [
    "#piacenza",
@@ -5427,7 +5431,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)"
   ],
   "stato": "da_approvare"
@@ -5470,7 +5474,8 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
+   "DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)"
   ],
   "stato": "da_approvare"
@@ -5578,11 +5583,12 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
+   "DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
    "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
    "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)",
    "la pagina la prepara MyCity, non il negoziante; il negoziante la approva sul sito (registro, prodotto.paletti, regola 5)",
    "i clienti sono del negozio (registro, prodotto.paletti, regola 2). Oggi la pagina clienti del negozio mostra nome, spesa, numero di ordini e ultimo ordine; email, telefono e lo scarico dei contatti NON ci sono (codice del sito al 3/12/2026 22:22, app/seller/customers/clienti.ts): non dirli finché non esistono",
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri",
    "il finale cambia con le vetrine accese alla data: 0 «La via aspetta la prima vetrina», 1 «La prima vetrina è accesa», più di una «La via che abbiamo acceso insieme». Si rigenera con N vero e si rifà la voce",
    "pubblicità: si sponsorizza (4 €) solo se le vetrine accese sono più di una; con una sola o nessuna i 4 € tornano nella riserva",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)"
@@ -5643,7 +5649,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano. Si rimonta il mercoledì mattina coi numeri veri",
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)"
   ],
   "stato": "da_approvare"

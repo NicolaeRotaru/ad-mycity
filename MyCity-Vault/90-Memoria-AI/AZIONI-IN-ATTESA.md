@@ -92,7 +92,7 @@ Dettagli: le foto sono nei campi `foto_ai` dei calendari, le clip in `video_ai`.
 
 ---
 
-### 🔴 #294 — Chiedi a Pane Quotidiano il sì per la prima vetrina accesa · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:17 · @content-social
+### 🔴 #294 — Chiedi a Pane Quotidiano il sì per la prima vetrina accesa · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:27 · @content-social
 
 **In parole semplici.** Nella campagna c'è una via disegnata: ogni vetrina accesa è un negozio entrato su MyCity. Giovedì 10 dicembre esce il benvenuto a Pane Quotidiano (card #287). La stessa sera la sua vetrina può diventare la prima accesa, col nome sulla tenda. Serve il suo sì, e conviene chiederlo nello stesso messaggio della #287.
 
@@ -103,9 +103,9 @@ Dettagli: le foto sono nei campi `foto_ai` dei calendari, le clip in `video_ai`.
 **Cosa non ho verificato.** Che Pane Quotidiano voglia anche ripubblicare la storia: il messaggio glielo chiede, ma è facoltativo.
 
 Cosa cambia: la prima vetrina accesa nella via di MyCity è un negozio vero, già dal 10 dicembre.
-Se va bene: segno il sì con data e ora. Se dice no, cambio un numero nel programma e i testi della via cambiano da soli: la via resta buia e lo dice, finché un altro negozio non entra. Rifaccio solo le voci dei reel del 7 e del 28 gennaio. Se entra un altro negozio e dice sì, il suo nome va in tutti i testi della via al posto di Pane Quotidiano.
+Se va bene: segno il sì con data e ora, e si montano i sette pezzi col suo nome, che fino ad allora restano da parte. Se dice no, cambio il file delle vetrine e i testi della via cambiano da soli: la via resta buia e lo dice, finché un altro negozio non entra. Rifaccio intere le voci dei reel del 7 e del 28 gennaio, con lo stesso strumento del resto. Se entra un altro negozio e dice sì, il suo nome va in tutti i testi della via al posto di Pane Quotidiano.
 
-Dettagli: con `N = 0` nei generatori cambiano `mc-2026-12-10-storia-4`, `mc-2027-01-06-feed` (scena 3), `mc-2027-01-07-feed` (voce della scena 3), `mc-2027-01-28-feed` e `mc-2027-01-28-storia-2`; i post della via (`dicembre-via-se-cresce.json`, `gennaio-riserve.json`) non escono.
+Dettagli: il numero e i nomi stanno in `consegne/social/campagne/2027-01-piacenza-accesa/vetrine.json` (`confermato: false` finché non risponde); poi `bash rimonta-tutto.sh --solo-via`. Con `N = 0` cambiano `mc-2026-12-10-storia-4`, `mc-2027-01-06-feed` (scena 3), `mc-2027-01-07-feed` (voce della scena 3), `mc-2027-01-28-feed` e `mc-2027-01-28-storia-2`; i post della via (`dicembre-via-se-cresce.json`, `gennaio-riserve.json`) non escono.
 
 ---
 

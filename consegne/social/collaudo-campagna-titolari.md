@@ -1,48 +1,129 @@
 ---
 tipo: collaudo
-data: 2026-12-04 01:10
+data: 2026-12-04 01:24
 da: 2026-12-07
 a: 2027-01-31
 marchi: [mycity]
 esito: da correggere
-note: Ricontrollo del 4/12 alle 01:10, dopo le correzioni. Dei 25 difetti del primo giro 22 sono chiusi, 2 lo sono in parte (il bonifico, i clienti nuovi dentro il 10%) e 1 resta aperto nel calendario base. Le correzioni ne hanno creati 11 nuovi, 1 grave e 10 minori. Il grave è nei generatori, che scrivono «Pane Quotidiano» anche quando la prima vetrina accesa è di un altro negozio. Le promesse su avviso, clienti, prezzi e ritiro ora sono vere sul codice. Su iPhone l'avviso va provato.
+note: Secondo ricontrollo del 4/12 alle 01:24. Chiusi tutti gli 11 difetti delle 01:10, e il freno sul nome dei negozi funziona. Aperti 2. Un grave sul cambio delle vetrine accese: il numero è copiato in due file e 7 pezzi col nome non hanno un passo per rimontarli. Un minore di forma, un pronome senza il suo nome.
 ---
 
 # Collaudo della campagna «Piacenza resta accesa», versione per i titolari
 
-> **In due righe.** Le correzioni tengono: le due promesse false sono sparite, e i fatti nuovi sono veri sul codice del sito.
-> Resta un difetto grave che oggi non si vede: se Pane Quotidiano dice no ed entra un altro negozio, i testi scrivono comunque «Pane Quotidiano».
+> **In due righe.** Le undici correzioni tengono, e il nome della prima vetrina viene sempre dalla lista dei negozi che hanno detto sì.
+> Resta un grave nel piano B: se Pane Quotidiano dice no, nessuna istruzione dice di rifare i pezzi già montati col suo nome.
 
 ## In parole semplici
-Ho ricontrollato da capo la campagna corretta, coi tre file di prima più quello nuovo dei post della via. I file sono 4, e i pezzi 154: 28 di dicembre, 3 post della via di dicembre, 120 di gennaio e 3 riserve.
-Non mi sono fidato della lista delle correzioni: ho rifatto girare i due programmi che scrivono i calendari. Ridanno gli stessi file, byte per byte.
-Dei 25 difetti del primo giro, 22 sono chiusi del tutto. Due lo sono solo in parte: il bonifico del lunedì e i «clienti nuovi» dentro il 10%. Uno resta aperto, ma sta nel calendario base dello stesso profilo, che non è un file della campagna.
-Le correzioni, però, hanno aperto **11 difetti nuovi**: **1 grave** e 10 minori.
+Ho ricontrollato le correzioni agli 11 difetti del ricontrollo di prima. Non mi sono fidato dell'elenco: ho rifatto girare i due programmi che scrivono i calendari, in quattro casi.
+Il primo caso è oggi. Nel secondo Pane Quotidiano dice no, nel terzo dice no ed entra un'altra bottega. Nel quarto le vetrine accese sono due.
+I file di oggi tornano identici a quelli salvati, e il controllo automatico è verde in tutti e quattro i casi.
+Il nome di un negozio che non ha detto sì ora ferma i programmi: l'ho messo apposta in un testo, e si sono fermati tutti e due.
+Gli 11 difetti sono chiusi. Resta però **1 grave**, che al ricontrollo di prima mi era sfuggito, e c'è **1 minore** nuovo.
 
-Il grave nasce dal piano di riserva, quello del no di Pane Quotidiano.
-Esempio: Pane Quotidiano dice no, e mercoledì 16 dicembre entra un'altra bottega, che dice sì a comparire. Si cambia il nome nel programma e lo si rilancia, come dice il documento della campagna. Quattordici testi pubblici, in otto pezzi, scrivono ancora «La prima vetrina accesa è Pane Quotidiano».
-Il controllo automatico resta verde, quindi nessuno se ne accorge. È un nome di negozio pubblicato senza il suo permesso, ed è falso.
+Il grave è nel piano B, cioè in cosa si fa se Pane Quotidiano dice no.
+Esempio: prima del 7 dicembre si montano tutti i video, anche quelli di gennaio, con la vetrina di Pane Quotidiano accesa e il suo nome sulla tenda. Mercoledì 9 dicembre Pane Quotidiano dice no.
+La card scrive «cambio un numero nel programma». Ma il numero sta in due programmi, uno per dicembre e uno per gennaio, e nessuna istruzione dice di rimontare i sette pezzi già fatti. Giovedì 10 uscirebbe la storia col suo nome.
 
 ## Cosa cambia per te
-Le frasi che il 7 dicembre escono per prime sono giuste. Il primo pezzo col nome di Pane Quotidiano esce il 10 dicembre, e la sua risposta è attesa entro il 9.
-Il grave si corregge in poche righe del programma, prima del 9 dicembre. I dieci minori sono quasi tutti frasi da ritoccare. Una sola voce va rifatta di sicuro, quella del reel di venerdì 15 gennaio. Se su iPhone l'avviso non arriva, si rifà anche quella del 19.
+Le frasi sono giuste in tutti e quattro i casi. Il rischio sta in un passaggio fatto a mano, il giorno in cui arriva la risposta di Pane Quotidiano.
+Si chiude con poco: il numero delle vetrine in un posto solo, letto da tutti e due i programmi, e l'elenco scritto dei sette pezzi da rimontare. In alternativa, quei sette pezzi si montano solo dopo la risposta.
 
 ## Cosa devi fare
-- Correggere il grave entro martedì 8 dicembre, così è pronto prima della risposta di Pane Quotidiano.
-- Provare su un iPhone vero se l'avviso dell'ordine arriva. Oggi l'app da installare è spenta, e su iPhone le notifiche del sito passano dall'icona in Home: non è detto che funzionino.
-- Correggere i dieci minori. Sono nella tabella del ricontrollo, ognuno con la frase nuova.
-- Decidere chi sistema il calendario base dello stesso profilo, che è di un'altra sessione: il benvenuto a Pane Quotidiano del 10 dicembre e la consegna «3 € per tutto il carrello».
+- Far chiudere il grave entro martedì 8 dicembre, prima della risposta di Pane Quotidiano.
+- Correggere il minore, un pronome che non si capisce a chi va: è spiegato più sotto.
+- La prova dell'avviso su un iPhone vero resta tua: è già scritta nella card della campagna.
 
 ## Cosa non ho verificato
 - **Il sito pubblicato.** Ho letto la copia del codice ferma al 3 dicembre alle 22:22.
-- **L'avviso su iPhone.** Il sito dice di aggiungere l'icona in Home, ma con l'app da installare spenta non so se le notifiche arrivano.
+- **Le voci rifatte del 15 e del 19 gennaio.** I testi e le durate tornano coi file, ma non le ho ascoltate.
+- **Il nome sulla tenda.** L'ho letto nei campi del calendario. I video non sono ancora montati, quindi non l'ho visto in un'immagine.
 - **Gli ordini consegnati finora, cioè 0.** È un dato del database, e non l'ho interrogato.
-- **Le voci.** Le durate e i testi tornano coi file, ma non le ho ascoltate.
-- **Le foto, le clip e i reel montati.** Non sono ancora fatti.
-- **Il controllo della coerenza dei fatti.** Non l'ho rifatto girare, perché scrive un file di stato e qui non tocco niente.
+- **Il controllo della coerenza dei fatti.** Non l'ho rifatto girare, perché scrive un file di stato.
 
-## Ricontrollo
+## Secondo ricontrollo
 **Cosa è chiuso.**
+- Il nome della prima vetrina viene sempre dalla lista, anche nella nota sul consenso. Con un'altra bottega al posto di Pane Quotidiano, il suo nome non compare più in nessun testo pubblico.
+- Il post della via del 23 dicembre prende il posto del pezzo vero di quel giorno.
+- Il bonifico dice «delle consegne della settimana prima».
+- Nessun pezzo promette più l'avviso sul telefono: dicono che l'email si legge anche dal telefono.
+- I pezzi dicono che l'ordine va accettato dal sito.
+- I «clienti nuovi» non sono più dentro il 10%, e la voce del 15 gennaio dice «il cliente può ordinare».
+- Con la via a 0, i post della via di dicembre non si scrivono.
+- La storia del 10 dicembre non manda più al benvenuto del calendario base.
+- Le storie ripetute sono riscritte, e il 27 gennaio dice «i prezzi li decidi tu».
+
+**Il grave: il piano B si ferma ai testi.**
+- Il numero e i nomi delle vetrine sono scritti in tutti e due i programmi. Il documento della campagna dice di cambiarli «in cima al generatore del mese», la card «un numero nel programma».
+- Se si cambia solo dicembre, gennaio resta con Pane Quotidiano. Il controllo del nome non può accorgersene, perché per gennaio Pane Quotidiano è ancora nella lista.
+- Sette pezzi disegnano la via col suo nome sulla tenda: la storia del 10 dicembre, il reel e una storia del 6 gennaio, il reel e una storia del 7 gennaio, il reel e una storia del 28 gennaio. Il reel del 7 è sponsorizzato.
+- I video si montano prima del 7 dicembre, e la risposta arriva il 9: per quei sette pezzi manca il passo «rimontali».
+- Il piano B rifà le voci del 7 e del 28 gennaio con lo strumento vecchio. Le altre voci di quei reel le rifà la sessione nuova, con uno strumento diverso. Nello stesso reel ci sarebbero due voci.
+
+**Il minore.** Tre pezzi dicono «lo accetti» senza nominare l'ordine: la storia del 27 dicembre, la didascalia del 9 gennaio, la scena 4 e la didascalia del 24 gennaio. Il 27 dicembre si legge «un cliente può ordinare: tu lo accetti», cioè accetti il cliente.
+
+**Due osservazioni, non difetti.**
+- La storia del 22 gennaio dice «Il cliente paga in contanti alla consegna». È vero al lancio. Se prima del 22 si accende la carta, va cambiata.
+- Nel caso dell'altra bottega, le note interne per chi pubblica nominano ancora Pane Quotidiano. Non si vedono, ma confondono chi pubblica.
+
+---
+
+## Dettagli tecnici
+
+### 00. Secondo ricontrollo del 2026-12-04 01:24
+
+Commit ricontrollato: `f14a54d6c` («Campagna per i negozianti: corretti gli errori del ricontrollo»), confrontato con `f0219f65b`.
+
+#### 00.1 Come ho ricontrollato
+- **Generatori rifatti girare** su copie con l'uscita in una cartella a parte. Con `N = 1` e Pane Quotidiano ridanno i 4 file del deposito identici (`cmp`).
+- **Quattro scenari:**
+  - `N = 1`, Pane Quotidiano: 753 righe di testo pubblico;
+  - `N = 0`: 729 righe, 0 post della via di dicembre, 0 riserve;
+  - `N = 1`, `NOMI = ['Bottega Prova']`: «Pane Quotidiano» compare 0 volte nei testi pubblici, «Bottega Prova» 14;
+  - `N = 2`: torna «Il 7 dicembre questa via era buia… La via che abbiamo acceso insieme».
+- **Prova del freno sul nome:** in una copia ho scritto a mano «Pane Quotidiano» in `UNA` con `NOMI = ['Bottega Prova']`. Tutti e due i generatori si fermano con `AssertionError: nome di un negozio che non è fra le vetrine accese: Pane Quotidiano` (righe 315 e 859).
+- **Controllo automatico:** uscita 0 sui 4 file del deposito (28, 3, 120 e 3 voci). Uscita 0 anche sulle uscite di `N = 0`, `Bottega Prova` e `N = 2`.
+- **Sostituzioni:**
+  - `dicembre-via-se-cresce.json` sostituisce `mc-2026-12-16-feed`, `mc-2026-12-23-virale` e `mc-2026-12-30-feed`, che esistono nel base;
+  - le 28 voci di dicembre hanno tutte un `sostituisce` esistente;
+  - le 3 riserve di gennaio sostituiscono id esistenti.
+- **Voci:** nei 10 reel con voce tornano `durate.json`, i testi del calendario, il numero di mp3 e la durata vera (`ffprobe`). Nessuna voce supera la sua scena. Il 15/1 dura circa 20,2 s, il 19/1 circa 20,1 s.
+- **Storie:** nessuna supera 15 parole, nemmeno separando gli apostrofi. Due sono a 15: `mc-2026-12-07-storia-4` e `mc-2027-01-27-storia-3`. Nessuna storia è uguale a un'altra.
+- **Fatti nuovi:** `F_ACCETTA` è vero sul codice. L'email dice «Accettalo o rifiutalo appena puoi» (`lib/email/templates.ts`, `newOrderSellerTemplate`). L'ordine non accettato si annulla a fascia passata (`lib/ordini/scadenza-accettazione.ts`). `MINUTI_PER_CONFERMARE_LA_VELOCE = 10`. Che l'email si legga anche dal telefono è vero per chi ha la posta sul telefono, e non promette altro.
+- **Documenti:** `si-capisce` è verde su CAMPAGNA.md. Le card #292 e #294 sono coerenti coi calendari.
+
+#### 00.2 Lo stato degli 11 difetti del primo ricontrollo
+| Difetto | Stato | Prova |
+|---|---|---|
+| R1 nome fisso | chiuso | `UNA`, `corpo`, la storia del 10/12, la didascalia del 28/1 e `CONSENSO_PQ` usano `NOMI[0]`. C'è il freno su `NOMI_NOTI - NOMI[:N]`, provato. |
+| R2 sostituzione del 23/12 | chiuso | `mc-2026-12-23-virale`, letto dal base. |
+| R3 bonifico | chiuso | «col bonifico delle consegne della settimana prima» nella storia del 23/12 e nel TikTok del 22/1. Il 22/1 la storia 1 dice «Il lunedì dopo ti facciamo il bonifico». |
+| R4 avviso su iPhone | chiuso | Niente più «avviso sul telefono»; la frase è fra le parole vietate. La prova su iPhone è nella card #292. |
+| R5 l'ordine va accettato | chiuso | 15/1 scene 3-4, didascalia, TikTok, storia 3; 24/1; 27/12; 9/1; 17/1. Resta un difetto di forma: S2. |
+| R6 clienti nuovi | chiuso | Tolti da didascalia e TikTok del 14/1. |
+| R7 «il cliente ordina» | chiuso | La voce del 15/1 dice «può ordinare»; la frase è fra le parole vietate. |
+| R8 via di dicembre con `N = 0` | chiuso | Con `N = 0` non si scrive: il file contiene `[]`. |
+| R9 calendario base | chiuso per la campagna | La storia del 10/12 ha l'adesivo «Vuoi accendere la tua?». Il benvenuto e «3 € per tutto il carrello» restano in `calendario-30-giorni.json`, che è dell'altra sessione. |
+| R10 ripetizioni | chiuso | Le storie 1 del 21/1 e del 22/1 sono riscritte; il 6/1 la storia 1 ha l'adesivo «La tua domanda su MyCity». |
+| R11 «li metti tu» | chiuso | «li decidi tu» su slide, didascalia e storia del 27/1. |
+
+#### 00.3 Difetti (2: 1 grave, 1 minore)
+| N | Voce | Gravità | Prova | Correzione proposta |
+|---|---|---|---|---|
+| S1 | I pezzi che disegnano la via col nome: `mc-2026-12-10-storia-4`, `mc-2027-01-06-feed`, `mc-2027-01-06-storia-3`, `mc-2027-01-07-feed` (sponsorizzato), `mc-2027-01-07-storia-3`, `mc-2027-01-28-feed`, `mc-2027-01-28-storia-2`. La procedura in CAMPAGNA.md (righe 204 e 216) e la card #294. | grave | `N` e `NOMI` stanno in due copie, `pezzi-dicembre-mycity.py:38-39` e `pezzi-gennaio-titolari.py:39-40`. CAMPAGNA.md:216 dice «cambia `N` e `NOMI` in cima al generatore del mese»; la card #294 dice «cambio un numero nel programma». Con dicembre a 0 e gennaio a 1, i pezzi di gennaio portano ancora `via.nomi = ['Pane Quotidiano']`. Il freno di R1 non scatta, perché nel generatore di gennaio Pane Quotidiano sta ancora in `NOMI[:N]`. I video si montano prima del 7/12 (card #292) e la risposta arriva entro il 9/12 (card #294). La procedura con `N = 0` (CAMPAGNA.md:204) rifà le voci, ma non dice di rimontare i 7 pezzi. In più rilancia `genera-voce-kokoro.py`, mentre CAMPAGNA.md:219 dice che la sessione nuova rifà tutte le voci con `vast-genera.mjs --voce-motore qwen3`: nello stesso reel ci sarebbero due voci. Questo difetto c'era già al primo ricontrollo e mi era sfuggito. | ① `N` e `NOMI` in un file solo, per esempio `via-vetrine.json`, letto da tutti e due i generatori, oppure un `assert` che le due copie siano uguali. ② In CAMPAGNA.md e nella card #294, l'elenco dei 7 pezzi da rimontare con `node rendi.mjs --id …` quando cambia `N`, e lo stesso motore di voce del resto del reel. ③ In alternativa, `rimonta-tutto.sh` lascia fuori quei 7 pezzi finché Pane Quotidiano non ha risposto. Riprova: cambiare `N` solo in un generatore deve fermare l'altro. |
+| S2 | `mc-2026-12-27-storia-4`; `mc-2027-01-09-feed` didascalia; `mc-2027-01-24-feed` scena 4 e didascalia | minore | «Un cliente può ordinare la sera: tu lo accetti» si legge «accetti il cliente». Il 9/1 il «lo» segue «una email». Il 24/1 la scena 3 dice «I clienti possono ordinare.» e la 4 «Lo accetti e prepari quando apri.»: l'ordine non è mai nominato. | «…tu accetti l'ordine e prepari quando apri.» Il 9/1: «Tu accetti l'ordine e prepari». Il 24/1, scena 4: «L'ordine lo accetti e prepari quando apri.» Stessa frase nella didascalia. Il 24/1 non ha voce: niente da rifare. |
+
+#### 00.4 Osservazioni, non difetti
+- `mc-2027-01-22-storia-1`: «Il cliente paga in contanti alla consegna.» È vero al lancio (`CARTA_ACCESA = false`, `lib/funzioni-al-lancio.ts:103`). Se la carta si accende prima del 22/1, va cambiata.
+- Scenario `Bottega Prova`: le note `da_confermare` nominano ancora Pane Quotidiano. Succede in `CONTA` («la prova con la sola Pane Quotidiano») e nella nota del 7/1 («se Pane Quotidiano non dice sì»). Non sono pubbliche.
+- Il 12/1 le storie 1 e 3 hanno lo stesso adesivo «Altre domande?». È il richiamo di sempre, non una domanda ripetuta.
+
+### 0. Primo ricontrollo del 2026-12-04 01:10
+
+Commit ricontrollato: `f0219f65b` («Campagna per i negozianti: corretti gli errori del collaudo»), confrontato col commit prima delle correzioni `965c3aeeb`.
+Primo giro: 2026-12-04 00:37, esito «da correggere», 7 gravi e 18 minori (sezioni 1-6 qui sotto, lasciate com'erano).
+
+#### 0.0 Il primo ricontrollo, in parole semplici
+**Cosa era chiuso.**
 - I pezzi non dicono più che c'è un'app che suona, né che i contatti si scaricano.
 - Dicono «possono ordinare» e «la tua pagina su MyCity».
 - La via del mercoledì esce solo se le vetrine crescono, e il finale del 28 gennaio cambia con le vetrine accese.
@@ -59,7 +140,7 @@ Il grave si corregge in poche righe del programma, prima del 9 dicembre. I dieci
 - I prezzi il negozio li cambia dalla sua pagina prodotti.
 - Il ritiro in negozio è acceso e per il cliente non costa niente.
 
-**I difetti nuovi, in parole semplici.**
+**I difetti che aveva trovato (tutti chiusi al secondo ricontrollo).**
 1. **Grave: il nome di Pane Quotidiano è scritto fisso.** Vale anche se la prima vetrina accesa è di un altro negozio.
 2. **Il post della via del 23 dicembre** prende il posto di un pezzo che nel calendario base non esiste. Il pezzo vero di quel giorno è un reel delle 18:30: se la via esce, quel giorno i post nel feed sono due.
 3. **Il bonifico è detto a metà in tre punti.** «Col bonifico della settimana prima» sembra dire che i soldi arrivano una settimana in ritardo. Va detto «delle consegne della settimana prima».
@@ -71,15 +152,6 @@ Il grave si corregge in poche righe del programma, prima del 9 dicembre. I dieci
 9. **Il calendario base dello stesso profilo** dà ancora il benvenuto a Pane Quotidiano il 10 dicembre. La storia della campagna di quel giorno manda a guardare proprio quel reel.
 10. **Due storie di gennaio sono uguali a due di dicembre.** Il 6 gennaio, poi, due storie di fila fanno la stessa domanda.
 11. **Il 27 gennaio dice «i prezzi li metti tu».** Il 16 gennaio aveva detto «tu non devi scrivere niente».
-
----
-
-## Dettagli tecnici
-
-### 0. Ricontrollo del 2026-12-04 01:10
-
-Commit ricontrollato: `f0219f65b` («Campagna per i negozianti: corretti gli errori del collaudo»), confrontato col commit prima delle correzioni `965c3aeeb`.
-Primo giro: 2026-12-04 00:37, esito «da correggere», 7 gravi e 18 minori (sezioni 1-6 qui sotto, lasciate com'erano).
 
 #### 0.1 Come ho ricontrollato
 - **Generatori rifatti girare** su copie con l'uscita in una cartella a parte: `pezzi-dicembre-mycity.py` e `pezzi-gennaio-titolari.py` con `N = 1` ridanno i 4 file del deposito identici (`cmp`: uguali).

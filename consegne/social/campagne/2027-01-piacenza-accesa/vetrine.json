@@ -1,0 +1,7 @@
+{
+ "accese": 1,
+ "nomi": ["Pane Quotidiano"],
+ "confermato": false,
+ "aggiornato": "2026-12-04 01:26",
+ "come_si_usa": "Unica casa del numero e dei nomi delle vetrine accese nella via di MyCity: la leggono tutti e due i generatori (dicembre e gennaio). accese = attività entrate che hanno detto sì per iscritto a comparire; nomi = i loro nomi, nell'ordine in cui sono entrate. confermato = false finché Pane Quotidiano non ha risposto (card #294): rimonta-tutto.sh mette da parte i pezzi che disegnano la via coi nomi. Quando cambia: aggiorna questo file, rilancia i due generatori, rifai INTERE le voci dei reel cambiati con lo stesso strumento del resto, poi bash rimonta-tutto.sh --solo-via."
+}
