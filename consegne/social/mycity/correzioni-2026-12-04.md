@@ -21,12 +21,13 @@ Alcuni pezzi hanno l'errore scritto anche dentro l'immagine o il video. Quelli v
 
 ## Cosa devi fare
 - **Oggi alle 13:00**, nel quiz: scrivi a mano nell'adesivo le risposte «Da 3 €» (giusta), «Da 6 €» e «Da 10 €». L'immagine resta quella.
-- **Oggi alle 18:30**, nel reel «4 passi»: incolla la didascalia nuova qui sotto. Dentro il video c'è ancora la riga «oppure consegna a 3 €». Scegli tu: o esce così con la didascalia giusta, o aspetti il video rimontato.
+- **Oggi alle 18:30**, nel reel «4 passi»: incolla la didascalia nuova qui sotto. Dentro il video c'è ancora la riga «oppure consegna a 3 €». Scegli tu: o esce così con la didascalia giusta, o lo spostiamo a un altro giorno. Per rimontarlo vanno rifatte le sue foto, ed è una spesa.
 - Dal 9 dicembre in poi: usa i testi di questa pagina.
 
 ## Cosa non ho verificato
 Non so se i pezzi di oggi sono già programmati su Instagram o Facebook. Se lo sono, vanno cambiati lì a mano: da qui non li vedo.
-Non ho rimontato i video: in questo contenitore mancano le foto e le clip originali. Senza quelle, il programma metterebbe dei disegni al posto delle foto.
+Non ho rimontato i video: le foto originali non ci sono più, e senza quelle il programma metterebbe dei disegni al posto delle foto. I dettagli sono in fondo, in «Per chi rimonta».
+Su Drive non ho guardato: che lì ci siano solo i pezzi montati lo dice la sessione delle settimane 3 e 4.
 
 ---
 
@@ -127,7 +128,7 @@ Li rifà la sessione «Settimane 3 e 4 dei social su vast.ai»: rimonta i reel d
 - Calendario: `consegne/social/mycity/calendario-30-giorni.json`, ramo `claude/jolly-knuth-kig5vq`. Il prezzo si rilegge dal fatto `consegna.promessa` di `MyCity-Vault/90-Memoria-AI/registro-fatti.json`.
 - Da rimontare con `node rendi.mjs --calendario ../../consegne/social/mycity/calendario-30-giorni.json --id <id>`, servono `foto-ai/` e `video-ai/` originali:
   `mc-2026-12-04-feed`, `mc-2026-12-10-storia-1`, `mc-2026-12-10-storia-3`, `mc-2026-12-14-feed`, `mc-2026-12-16-feed` (se il segnaposto si vedeva).
-- Le foto originali non ci sono più, verificato il 2026-12-04 alle 12:12. `foto-ai/` è escluso dal deposito, e nessun ramo le ha mai salvate. La sessione che le ha fatte, «MyCity e SDG contenuti», è archiviata. Su Drive ci sono solo i pezzi montati. La sessione delle settimane 3 e 4 non le ha: l'ha scritto alle 11:58.
+- Le foto originali non ci sono più, verificato il 2026-12-04 alle 12:12. `foto-ai/` è escluso dal deposito, e nessun ramo le ha mai salvate. La sessione che le ha fatte, «MyCity e SDG contenuti», è archiviata. La sessione delle settimane 3 e 4 non le ha, e dice che su Drive ci sono solo i pezzi montati: l'ha scritto alle 11:58.
 - Per rimontare vanno rifatte 10 foto: `mc1204-a…d` e `mc1214-a…d` per i due reel, più le due di `mc1210v` che le storie del 10 prendono in prestito (`fotoDelGiorno` in `rendi.mjs`). Il credito dell'AI Gateway è finito e le foto si fanno su vast.ai: è una spesa, serve la firma di Nicola. Le foto nuove saranno diverse da quelle approvate, quindi i pezzi vanno riapprovati.
 - Solo `testi.md` (lo schermo non cambia): `mc-2026-12-04-storia-2`, `mc-2026-12-09-feed`, `mc-2026-12-10-virale`, `mc-2026-12-14-storia-2`.
 - Settimane 3 e 4, nel ramo `ccr-bf9b3bc6-dbtg0t` dell'altra sessione: `mc-2026-12-22-feed` scena 5, didascalia e TikTok di `mc-2026-12-26-feed`, voce di `mc-2026-12-19-virale` scena 7.
