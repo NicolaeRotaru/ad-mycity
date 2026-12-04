@@ -1,25 +1,169 @@
 {
-  "aggiornato": "2026-12-04 14:03",
-  "onda": "B1 e B2 chiuse",
+  "aggiornato": "2026-12-04 14:53",
+  "onda": "B1, B2 e B3 chiuse",
   "fonte_costi": "cost_usd di get_session alle 13:20 (comprende i subagenti); M01 ancora in chiusura, M02 col contatore fermo dalle 12:52 alle 13:05",
   "fonte_costi_b2": "cost_usd di get_session alle 13:56, dopo il push finale di ogni sessione",
   "sessioni": {
-    "Q01": {"stato": "finita", "usd": 63.93, "usd_referto": 52.59, "budget_usd": 70, "subagenti": 12, "commit": "2e628fa"},
-    "N01": {"stato": "finita", "usd": 66.40, "usd_referto": 65.09, "budget_usd": 75, "permesso_regista": "fino a 15 subagenti e 80 $", "subagenti": 14, "commit": "d7bb382"},
-    "G01": {"stato": "finita", "usd": 30.91, "usd_referto": 29.63, "budget_usd": 35, "permesso_regista": "verificatori oltre il 70%, dentro 8 e 35 $", "subagenti": 8, "commit": "c0e32e2"},
-    "M01": {"stato": "finita", "usd": 43.64, "usd_referto": 43.64, "budget_usd": 50, "permesso_regista": "fino a 15 subagenti e 55 $", "subagenti": 15, "commit": "08ea9f6"},
-    "Q02": {"stato": "finita", "onda": "B2", "usd": 35.73, "budget_usd": 35, "subagenti": 4, "commit": "d78a89a"},
-    "Q02b": {"stato": "finita", "onda": "B2", "usd": 48.16, "budget_usd": 80, "subagenti": 14, "commit": "bd5e04a"},
-    "Q03": {"stato": "finita", "onda": "B2", "usd": 13.75, "budget_usd": 40, "subagenti": 6, "commit": "504e79d"},
-    "M01b": {"stato": "finita", "onda": "B2", "usd": 15.31, "nota_usd": "contatore fermo alle 13:55", "budget_usd": 40, "permesso_regista": "undicesimo aiutante per L07, non usato", "subagenti": 10, "commit": "ef765fc"},
-    "M03": {"stato": "finita", "onda": "B2", "usd": 74.60, "budget_usd": 70, "permesso_regista": "fino a 90 $ dal risparmio dell onda, 12 agenti", "subagenti": 12, "commit": "06b69ee"},
-    "M02": {"stato": "finita", "usd": 33.51, "usd_referto": 32.31, "budget_usd": 35, "permesso_regista": "fino a 8 subagenti e 45 $", "subagenti": 6, "commit": "130494a"}
+    "Q01": {
+      "stato": "finita",
+      "usd": 63.93,
+      "usd_referto": 52.59,
+      "budget_usd": 70,
+      "subagenti": 12,
+      "commit": "2e628fa"
+    },
+    "N01": {
+      "stato": "finita",
+      "usd": 66.4,
+      "usd_referto": 65.09,
+      "budget_usd": 75,
+      "permesso_regista": "fino a 15 subagenti e 80 $",
+      "subagenti": 14,
+      "commit": "d7bb382"
+    },
+    "G01": {
+      "stato": "finita",
+      "usd": 30.91,
+      "usd_referto": 29.63,
+      "budget_usd": 35,
+      "permesso_regista": "verificatori oltre il 70%, dentro 8 e 35 $",
+      "subagenti": 8,
+      "commit": "c0e32e2"
+    },
+    "M01": {
+      "stato": "finita",
+      "usd": 43.64,
+      "usd_referto": 43.64,
+      "budget_usd": 50,
+      "permesso_regista": "fino a 15 subagenti e 55 $",
+      "subagenti": 15,
+      "commit": "08ea9f6"
+    },
+    "Q02": {
+      "stato": "finita",
+      "onda": "B2",
+      "usd": 35.73,
+      "budget_usd": 35,
+      "subagenti": 4,
+      "commit": "d78a89a"
+    },
+    "Q02b": {
+      "stato": "finita",
+      "onda": "B2",
+      "usd": 48.16,
+      "budget_usd": 80,
+      "subagenti": 14,
+      "commit": "bd5e04a"
+    },
+    "Q03": {
+      "stato": "finita",
+      "onda": "B2",
+      "usd": 13.75,
+      "budget_usd": 40,
+      "subagenti": 6,
+      "commit": "504e79d"
+    },
+    "M01b": {
+      "stato": "finita",
+      "onda": "B2",
+      "usd": 15.31,
+      "nota_usd": "contatore fermo alle 13:55",
+      "budget_usd": 40,
+      "permesso_regista": "undicesimo aiutante per L07, non usato",
+      "subagenti": 10,
+      "commit": "ef765fc"
+    },
+    "M03": {
+      "stato": "finita",
+      "onda": "B2",
+      "usd": 74.6,
+      "budget_usd": 70,
+      "permesso_regista": "fino a 90 $ dal risparmio dell onda, 12 agenti",
+      "subagenti": 12,
+      "commit": "06b69ee"
+    },
+    "Q03b": {
+      "stato": "finita",
+      "onda": "B3",
+      "usd": 7.65,
+      "usd_referto": 7.08,
+      "budget_usd": 35,
+      "subagenti": 5,
+      "commit": "fa45c5d"
+    },
+    "Q04": {
+      "stato": "finita",
+      "onda": "B3",
+      "usd": 76.75,
+      "nota_usd": "contatore letto alle 14:53 col turno finale ancora aperto: il vero è qualche dollaro più alto",
+      "budget_usd": 65,
+      "permesso_regista": "fino a 85 $ e 16 aiutanti, dal risparmio dell onda",
+      "subagenti": 16,
+      "commit": "40fd51a"
+    },
+    "M04": {
+      "stato": "finita",
+      "onda": "B3",
+      "usd": 11.17,
+      "usd_referto": 9.91,
+      "budget_usd": 45,
+      "subagenti": 7,
+      "commit": "f42390e"
+    },
+    "M05": {
+      "stato": "finita",
+      "onda": "B3",
+      "usd": 71.37,
+      "budget_usd": 50,
+      "permesso_regista": "fino a 13 agenti e 75 $, dal risparmio dell onda",
+      "subagenti": 13,
+      "commit": "e40dd2d",
+      "nota": "fermata 10 minuti dal freno difesa-cancellata (falso allarme su un testo), interrotta dalla regista; il referto conta 9 lotti contro i 7 della scheda"
+    },
+    "M02": {
+      "stato": "finita",
+      "usd": 33.51,
+      "usd_referto": 32.31,
+      "budget_usd": 35,
+      "permesso_regista": "fino a 8 subagenti e 45 $",
+      "subagenti": 6,
+      "commit": "130494a"
+    }
   },
   "spesa_usd": 238.39,
   "budget_onda_usd": 265,
   "regia_usd": 10.29,
-  "soglia_pilota": {"costo_b1_massimo": 530, "proiezione": 652.2, "proiezione_massima": 890, "grave_o_bloccante_verificato": true, "esito": "passata"},
-  "b2": {"spesa_usd": 187.55, "budget_onda_usd": 265, "regia_usd": 7.37, "regista": "session_015BmpnWyZsHqwreQEkoQf1i"},
-  "conto_b": {"speso_usd": 443.60, "tetto_usd": 950, "proiezione_b3_usd": 156.7, "proiezione_totale_usd": 600.3, "regola": "costo di B1 e B2 diviso 530, per i 195 di B3", "b3_parte": true},
-  "quota": {"status": "allowed", "isUsingOverage": false}
+  "soglia_pilota": {
+    "costo_b1_massimo": 530,
+    "proiezione": 652.2,
+    "proiezione_massima": 890,
+    "grave_o_bloccante_verificato": true,
+    "esito": "passata"
+  },
+  "b2": {
+    "spesa_usd": 187.55,
+    "budget_onda_usd": 265,
+    "regia_usd": 7.37,
+    "regista": "session_015BmpnWyZsHqwreQEkoQf1i"
+  },
+  "conto_b": {
+    "speso_usd": 617.65,
+    "tetto_usd": 950,
+    "soglia_70_usd": 665,
+    "regola": "B1 238,39 + regia 10,29 + B2 187,55 + regia 7,37 + B3 166,94 + regia 7,11",
+    "da_spendere": "fine turno di Q04 e della regia terza, regista quarta, controllore finale",
+    "proiezione_totale_usd": "650-670"
+  },
+  "quota": {
+    "status": "allowed",
+    "isUsingOverage": false
+  },
+  "fonte_costi_b3": "cost_usd di get_session alle 14:53, dopo il push finale di ogni sessione",
+  "b3": {
+    "spesa_usd": 166.94,
+    "budget_onda_usd": 195,
+    "regia_usd": 7.11,
+    "regia_nota": "letto alle 14:53, prima del passaggio",
+    "regista": "session_015BmpnWpnmcEJtW8zuVn99V"
+  }
 }
