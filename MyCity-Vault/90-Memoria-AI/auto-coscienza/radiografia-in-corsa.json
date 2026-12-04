@@ -1,210 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-03 23:28",
+  "aggiornato": "2026-12-04 16:32",
   "scansioni": [
-    {
-      "quando": "2026-09-06 07:47",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-943"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/banco-a-corsie.mjs": "37fed77a940a",
-        "cervello/cancello-lotto.mjs": "16be0bc27b48",
-        "cervello/chiusura-loop.mjs": "65dd8beb6440",
-        "cervello/due-case.mjs": "eb9db3d0d086",
-        "cervello/esecuzione-prova.mjs": "89e0d6447233",
-        "cervello/freno-scattato.mjs": "32b11687fab1",
-        "cervello/mappa-copertura.mjs": "563535bd038a",
-        "cervello/mutazioni-senza-esecutore.mjs": "9e1a3eecc266",
-        "cervello/non-vacuita.mjs": "2810150eac3a",
-        "cervello/onesta-check.mjs": "fa9184fd7581",
-        "cervello/posto-o-contenuto.mjs": "dde8c2b51088",
-        "cervello/puntatori-scollegati.mjs": "b8145a150c3a",
-        "cervello/ricuci-corsie.mjs": "73c27658bb52",
-        "cervello/round6-applica.mjs": "312087a90f1a",
-        "cervello/test-cervello.mjs": "91e9eb7886e4",
-        "cervello/valida-contratti.mjs": "b5e2810d2112"
-      }
-    },
-    {
-      "quando": "2026-09-06 08:00",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/banco-a-corsie.mjs": "15b399214794",
-        "cervello/cancello-lotto.mjs": "16be0bc27b48",
-        "cervello/chiusura-loop.mjs": "65dd8beb6440",
-        "cervello/due-case.mjs": "eb9db3d0d086",
-        "cervello/esecuzione-prova.mjs": "89e0d6447233",
-        "cervello/freno-scattato.mjs": "32b11687fab1",
-        "cervello/mappa-copertura.mjs": "563535bd038a",
-        "cervello/mutazioni-senza-esecutore.mjs": "9e1a3eecc266",
-        "cervello/non-vacuita.mjs": "2810150eac3a",
-        "cervello/onesta-check.mjs": "fa9184fd7581",
-        "cervello/posto-o-contenuto.mjs": "dde8c2b51088",
-        "cervello/puntatori-scollegati.mjs": "b8145a150c3a",
-        "cervello/ricuci-corsie.mjs": "73c27658bb52",
-        "cervello/round6-applica.mjs": "312087a90f1a",
-        "cervello/test-cervello.mjs": "91e9eb7886e4",
-        "cervello/valida-contratti.mjs": "b5e2810d2112"
-      }
-    },
-    {
-      "quando": "2026-09-06 08:51",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/banco-a-corsie.mjs": "15b399214794",
-        "cervello/cancello-lotto.mjs": "a15d93cb726d",
-        "cervello/chiusura-loop.mjs": "65dd8beb6440",
-        "cervello/due-case.mjs": "eb9db3d0d086",
-        "cervello/esecuzione-prova.mjs": "89e0d6447233",
-        "cervello/freno-scattato.mjs": "32b11687fab1",
-        "cervello/mappa-copertura.mjs": "563535bd038a",
-        "cervello/mutazioni-senza-esecutore.mjs": "9e1a3eecc266",
-        "cervello/non-vacuita.mjs": "8cb2590dbb95",
-        "cervello/onesta-check.mjs": "fa9184fd7581",
-        "cervello/posto-o-contenuto.mjs": "dde8c2b51088",
-        "cervello/puntatori-scollegati.mjs": "b8145a150c3a",
-        "cervello/ricuci-corsie.mjs": "73c27658bb52",
-        "cervello/round6-applica.mjs": "312087a90f1a",
-        "cervello/test-cervello.mjs": "91e9eb7886e4",
-        "cervello/valida-contratti.mjs": "b5e2810d2112"
-      }
-    },
-    {
-      "quando": "2026-09-06 09:41",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-945"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/banco-a-corsie.mjs": "15b399214794",
-        "cervello/cancello-lotto.mjs": "7009a3d4e35e",
-        "cervello/chiusura-loop.mjs": "65dd8beb6440",
-        "cervello/due-case.mjs": "eb9db3d0d086",
-        "cervello/esecuzione-prova.mjs": "89e0d6447233",
-        "cervello/freno-scattato.mjs": "32b11687fab1",
-        "cervello/mappa-copertura.mjs": "563535bd038a",
-        "cervello/mutazioni-senza-esecutore.mjs": "9e1a3eecc266",
-        "cervello/non-vacuita.mjs": "8cb2590dbb95",
-        "cervello/onesta-check.mjs": "fa9184fd7581",
-        "cervello/posto-o-contenuto.mjs": "dde8c2b51088",
-        "cervello/puntatori-scollegati.mjs": "b8145a150c3a",
-        "cervello/ricuci-corsie.mjs": "73c27658bb52",
-        "cervello/round6-applica.mjs": "312087a90f1a",
-        "cervello/test-cervello.mjs": "91e9eb7886e4",
-        "cervello/tetto-guardiano.mjs": "86a5595a73f5",
-        "cervello/valida-contratti.mjs": "b5e2810d2112"
-      }
-    },
-    {
-      "quando": "2026-09-06 21:44",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Il giro notturno delle pulizie privacy puo' saltarne sei su otto e rispondere lo stesso «tutto a posto»",
-        "La protezione contro il doppio pagamento della sponsorizzazione si regge su una chiave che il browser non manda mai",
-        "Scarica i miei dati legge trentatre tabelle intere senza nessun tetto: su un cliente storico la richiesta puo' non finire"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/account/export/route.ts": "e76425fe1287",
-        "app/api/cron/abandoned-carts/route.ts": "c9aefa47020f",
-        "app/api/cron/expire-checkouts/route.ts": "abdd2f2c6798",
-        "app/api/cron/expire-stale-orders/route.ts": "557c0a4d9f68",
-        "app/api/cron/operational-alerts/route.ts": "1fae1afb90af",
-        "app/api/cron/process-deletions/route.ts": "bf0c701368a8",
-        "app/api/cron/send-emails/route.ts": "d1865c83e43f",
-        "app/api/cron/send-push/route.ts": "c9bfb1036d5f",
-        "app/api/health/route.ts": "99f145677e6c",
-        "app/api/locale/route.ts": "d32f1ce8856f",
-        "app/api/marketplace/import-fetch/route.ts": "81364209dd3b",
-        "app/api/orders/[id]/cancel/route.ts": "548a6c481682",
-        "app/api/orders/cod/route.ts": "109ebe3d5a74",
-        "app/api/returns/[id]/avanza/route.ts": "9b03fd6f3ef2",
-        "app/api/returns/[id]/decide/route.ts": "823376d047bf",
-        "app/api/returns/create/route.ts": "647539a6a042",
-        "app/api/rider/cash-confirm/route.ts": "af16e23a1e80",
-        "app/api/sponsored/checkout/route.ts": "f2db1d600445"
-      }
-    },
-    {
-      "quando": "2026-09-06 21:44",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "Il giorno lo dice un orologio e l'ora un altro: «aperto adesso» puo' sbagliare negozio",
-        "Il conto della spedizione adesso dipende da una cartella che gli sta sopra: un solo import e si chiude il cerchio"
-      ],
-      "nota": "",
-      "file": {
-        "app/globals.css": "0965665a2fc4",
-        "lib/account/cancellazione.ts": "b9ec4090ec8d",
-        "lib/ai/run.ts": "af76486938f7",
-        "lib/api/middleware.ts": "d89752ec9e77",
-        "lib/carrelli-abbandonati.ts": "274407daf5ba",
-        "lib/cart.ts": "62b6566911a3",
-        "lib/constants.ts": "6c40b8352cbe",
-        "lib/email/client.ts": "dec393c64863",
-        "lib/email/templates.ts": "83eaa21da515",
-        "lib/env.ts": "5d98b8bd0115",
-        "lib/errors.ts": "d0cc9a68c3ee",
-        "lib/format.ts": "cdb7f4c7b7bb",
-        "lib/foto-mancante.ts": "a15e29f5993d",
-        "lib/home-site.ts": "d73013250912",
-        "lib/installabile.ts": "bdecbecd7265",
-        "lib/order-status.ts": "3dfaa301406b",
-        "lib/ordini/annulla.ts": "4d82870adece",
-        "lib/ordini/valida-carrello.ts": "078e31137d87",
-        "lib/ordini/zona-di-consegna.ts": "a50e7347e240",
-        "lib/products/draftFromVision.ts": "060abd67eba5",
-        "lib/products/externalSync.ts": "f9eb88dd0a60",
-        "lib/products/rehostImages.ts": "f9663f990e23",
-        "lib/products/uploadImages.ts": "4900758122f0",
-        "lib/promesse-pubbliche.ts": "039d2a16f18a",
-        "lib/push/send.ts": "a094696f1964",
-        "lib/queries/consegna-veloce-del-negozio.ts": "004843801b15",
-        "lib/shipping-etichetta/label.ts": "5b25f753f3db",
-        "lib/shipping.ts": "7d469b215cbb",
-        "lib/shopping-access.ts": "96e8e79c0eae",
-        "lib/storage/carica-immagine.ts": "5082f16b81ab",
-        "lib/store-hours.ts": "330d2df0621d"
-      }
-    },
     {
       "quando": "2026-09-06 21:44",
       "casa": "marketplace",
@@ -8262,6 +8059,93 @@
         "cervello/stampo-metro.mjs": "236bb1b54ac1",
         "cervello/turno-senior.mjs": "a451354636cc",
         "cervello/utilizzo-senior.mjs": "c814233a1607"
+      }
+    },
+    {
+      "quando": "2026-12-04 15:42",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/admin/users/page.tsx": "95f9634e6752",
+        "app/entra/page.tsx": "ba921b9d45c8",
+        "app/sell/page.tsx": "85ce0f5f0254"
+      }
+    },
+    {
+      "quando": "2026-12-04 15:42",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/database.types.ts": "4c0da0c81d10",
+        "lib/portatori.ts": "d129e6b96a8a"
+      }
+    },
+    {
+      "quando": "2026-12-04 15:42",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "migrations/999zp_chi_ha_mandato_il_negozio.sql": "a21b99823604"
+      }
+    },
+    {
+      "quando": "2026-12-04 15:42",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/seller/apply/route.ts": "41987cdaa83b"
+      }
+    },
+    {
+      "quando": "2026-12-04 16:22",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/seller/apply/route.ts": "aca4af21e6df"
+      }
+    },
+    {
+      "quando": "2026-12-04 16:32",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/seller/apply/route.ts": "a7f1456e9607"
       }
     }
   ]
