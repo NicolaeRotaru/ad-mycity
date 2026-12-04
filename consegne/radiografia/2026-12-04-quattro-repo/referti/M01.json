@@ -1,7 +1,7 @@
 {
   "sessione": "M01",
   "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
-  "aggiornato": "2026-12-04 12:29",
+  "aggiornato": "2026-12-04 12:35",
   "finita": false,
   "lotti": [
     {
@@ -542,14 +542,15 @@
     {
       "id": "AR-200",
       "gravita": "grave",
-      "esito": "non_piu_vero",
+      "esito": "cambiato",
       "prova": "node cervello/agent-registry-check.mjs --json",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "esito_prova": "exit 0, drift_totale 0, roster_nel_manuale 0, peso del manuale 17.925 su 18.000; 0 descrizioni dei 128 senior ricopiate in CLAUDE.md o nel manuale",
-      "verificato": false,
-      "verificato_da": null,
-      "nota": "Rosso col difetto, provato: con 20 descrizioni di senior rimesse in coda a CLAUDE.md esce 1, drift 21. Il guardiano gira a ogni giro (giro.sh:352)."
+      "verificato": true,
+      "verificato_da": "V1 (qa nuovo): smentita — con un import @ in coda a CLAUDE.md il guardiano resta exit 0, drift 0, 17.966 byte",
+      "nota": "Chiusura smentita dal verificatore. Il guardiano diventa rosso se si ricopiano le descrizioni dei senior in CLAUDE.md (provato), ma resta verde se in coda a CLAUDE.md si aggiunge una sola riga che importa l’organigramma (@MyCity-Vault/07-Agenti/ORGANIGRAMMA.md, 48.592 byte): misura i byte del file, non quello che il motore carica. Il controllo «descrizione copiata parola per parola» chiesto dal fix non esiste.",
+      "falla": false
     },
     {
       "id": "AR-216",
@@ -684,26 +685,28 @@
     {
       "id": "AR-375",
       "gravita": "grave",
-      "esito": "non_piu_vero",
+      "esito": "cambiato",
       "prova": "node cervello/spazzata-fratelli.mjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "esito_prova": "exit 0: «esito-in-una-pipe — 30 istanze in 4 file (partenza 30)»",
-      "verificato": false,
-      "verificato_da": null,
-      "nota": "Rosso col difetto, provato: rimesso in cervello/malattie.json il vecchio modello (solo tail), il calo 40→13 viene rifiutato con exit 1 «CALO NON PROVATO». Il metro conta il comportamento e la partenza è il numero vero; le 30 istanze restano debito dichiarato."
+      "verificato": true,
+      "verificato_da": "V1 (qa nuovo): smentita — col consumatore rinominato e il vizio intatto spazzata-fratelli esce 0 dopo aver abbassato la partenza",
+      "nota": "Chiusura smentita dal verificatore. Il metro rifiuta il vecchio modello (solo tail), provato. Ma rinominando esito_righe in righe_esito in giro.sh e giro-esito.sh col vizio intatto (27 esiti in una pipe con || true) lo strumento scrive «-27 curata», e abbassata la partenza da 30 a 3 esce 0. Il modello elenca tre nomi (tail, head, esito_righe) invece di «una pipe qualsiasi».",
+      "falla": false
     },
     {
       "id": "AR-396",
       "gravita": "grave",
-      "esito": "non_piu_vero",
+      "esito": "cambiato",
       "prova": "node --test cervello/test/ramo-staccato-prima-del-push.test.mjs (e cervello/test/push-albero-sporco.test.mjs)",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "esito_prova": "oggi 1 verde su 1 (e 1 su 1)",
-      "verificato": false,
-      "verificato_da": null,
-      "nota": "Rosso col difetto, provato: lasciato solo il controllo prima del ciclo, il test esce 1 («HEAD si stacca DOPO il controllo pre-ciclo → zero push»). La ragione per cui la PR #621 lo dichiarava aperto non vale più. Limite: git finto. Il blocco «dichiarato aperto» lo toglie una persona."
+      "verificato": true,
+      "verificato_da": "V1 (qa nuovo): smentita — col controllo spostato prima del riallineamento i due test restano verdi",
+      "nota": "Chiusura smentita dal verificatore. Il codice di oggi è giusto (controllo dentro il ciclo, prima della spinta), ma la prova no: spostando il controllo in testa al ciclo, prima del riallineamento, i due test restano verdi (3/3 e 10/10), mentre con un git finto che stacca HEAD solo dopo un rebase la spinta parte col ramo staccato. Il finto git conta le domande invece di legare lo stacco al rebase.",
+      "falla": false
     },
     {
       "id": "AR-411",
@@ -995,7 +998,7 @@
   ],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 8,
+    "agenti": 9,
     "permesso_regista": null,
     "usd": null,
     "usd_perche": null,
