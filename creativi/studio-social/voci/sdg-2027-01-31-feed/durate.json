@@ -1,0 +1,23 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · im_nicola",
+ "durate": [
+  3.004,
+  3.396,
+  1.907,
+  2.168,
+  2.638,
+  2.56,
+  2.508,
+  2.926
+ ],
+ "testi": [
+  "Trentun gennaio. Quattro domande: rispondi sì o no.",
+  "Gli orari sulla tua scheda Google sono quelli veri?",
+  "La prima foto è di quest'anno?",
+  "Hai risposto all'ultima recensione?",
+  "L'ultimo post sul tuo profilo è di questo mese?",
+  "Quattro sì: sei a posto. Ci vediamo a febbraio.",
+  "Anche un solo no? Ne parliamo, senza impegno.",
+  "Scrivici DIAGNOSI in privato: ti rispondiamo noi."
+ ]
+}

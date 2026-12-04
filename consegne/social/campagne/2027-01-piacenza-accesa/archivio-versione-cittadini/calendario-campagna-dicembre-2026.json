@@ -1,0 +1,1363 @@
+[
+ {
+  "id": "mc-2026-12-07-campagna",
+  "marchio": "mycity",
+  "giorno": "2026-12-07",
+  "ora": "18:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "sostituisce": "mc-2026-12-07-feed",
+  "formato_virale": "Il manifesto: le luci di Natale accese, e la luce che resta tutto l'anno",
+  "perche_virale": "Chiede una cosa sola e facile: un nome. Chi commenta sta dalla parte della sua città; chi viene nominato lo riceve dal suo cliente, ed è il messaggio che il titolare ripubblica.",
+  "loop": "Finisce sulla frase delle luci che si spengono e ricomincia dalle luci appena accese.",
+  "commento": "Scrivi il nome della bottega che tiene accesa la tua via.",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "Il lancio: Piacenza ha acceso le luci di Natale. E la tua via?",
+  "gancio": "Piacenza ha acceso le luci di Natale.",
+  "scene": [
+   {
+    "durata": 3,
+    "voce": "Piacenza ha acceso le luci di Natale.",
+    "testo": "Piacenza ha acceso le luci di Natale.",
+    "sotto": null,
+    "foto": "mc1207v-a",
+    "stile": "gancio"
+   },
+   {
+    "durata": 3,
+    "voce": "Bellissime. Ma il 6 gennaio si spengono.",
+    "testo": "Bellissime. Ma il 6 gennaio si spengono.",
+    "sotto": null,
+    "foto": "mc1207v-b",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "C'è una luce, invece, che resta accesa tutto l'anno.",
+    "testo": "C'è una luce che resta accesa tutto l'anno.",
+    "sotto": null,
+    "foto": "mc1207v-c",
+    "stile": "frase"
+   },
+   {
+    "durata": 3,
+    "voce": "Alle sei del mattino, anche con la nebbia.",
+    "testo": "Alle sei del mattino, anche con la nebbia.",
+    "sotto": null,
+    "foto": "mc1207v-d",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Questa è la nostra via. Le vetrine, per ora, sono spente.",
+    "testo": "Questa è la nostra via. Le vetrine sono spente.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase",
+    "via": {
+     "accese": 0,
+     "natale": true
+    }
+   },
+   {
+    "durata": 4,
+    "voce": "Qual è la bottega che tiene accesa la tua via? Scrivila qui sotto.",
+    "testo": "Qual è la bottega che tiene accesa la tua via?",
+    "sotto": null,
+    "foto": "mc1207v-e",
+    "stile": "domanda"
+   },
+   {
+    "durata": 4.5,
+    "voce": "Ogni settimana ne scegliamo fino a tre. Se dice sì, la sua vetrina si accende.",
+    "testo": "Ogni settimana ne scegliamo fino a tre.",
+    "sotto": "Se dice sì, la sua vetrina si accende.",
+    "foto": "mc1207v-f",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.5,
+    "voce": "Le luci di Natale si spengono. Le botteghe restano accese.",
+    "testo": "Le luci di Natale si spengono. Le botteghe no.",
+    "sotto": "Fai il tuo turno.",
+    "foto": null,
+    "stile": "cta"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc1207v-a",
+    "formato": "9:16",
+    "prompt": "A brick arcaded street in an old Emilian town at dusk in December, warm Christmas string lights hanging between the arches, light fog, wet cobblestones, 35mm f/2, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc1207v-b",
+    "formato": "9:16",
+    "prompt": "Close-up of warm Christmas string lights under a brick arch at night, shallow depth of field, bokeh, light fog, 85mm f/1.8, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc1207v-c",
+    "formato": "9:16",
+    "prompt": "Hands raising a metal roller shutter of a small shop at dawn in December, warm light spilling out, breath visible in the cold air, seen from behind, 35mm, no faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc1207v-d",
+    "formato": "9:16",
+    "prompt": "A single small shop window glowing warm at six in the morning at the end of a foggy brick arcade, blue hour, the rest of the street still dark, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc1207v-e",
+    "formato": "9:16",
+    "prompt": "A person in a winter coat seen from behind looking into a warm-lit small shop window under a brick arcade with Christmas lights above, fog, 50mm f/1.8, no identifiable faces, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc1207v-f",
+    "formato": "9:16",
+    "prompt": "A small shop window lighting up at dusk under a brick arcade, Christmas lights above, a few dark windows nearby, light fog, 35mm, no people, 9:16 vertical, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mc1207v-a",
+    "prompt": "Slow pan along a brick arcade with Christmas string lights at dusk, fog drifting, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc1207v-b",
+    "prompt": "Christmas string lights gently swaying under a brick arch at night, bokeh, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc1207v-c",
+    "prompt": "Hands slowly raising a roller shutter at dawn, warm light growing from inside, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc1207v-d",
+    "prompt": "A lone shop window glowing in the fog at dawn, static camera, fog moving slowly, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc1207v-e",
+    "prompt": "Static shot from behind of a person looking into a lit shop window, Christmas lights above, fog moving, 5 seconds, photorealistic, no text, no faces"
+   },
+   {
+    "id": "mc1207v-f",
+    "prompt": "A shop window slowly lighting up at dusk under an arcade, static camera, 5 seconds, photorealistic, no text, no faces"
+   }
+  ],
+  "musica": {
+   "umore": "caldo",
+   "bpm": 78
+  },
+  "didascalia": "Piacenza ha acceso le luci di Natale. Sono bellissime, e il 6 gennaio si spengono.\nMa in ogni via c'è una luce che resta accesa tutto l'anno: la bottega che alza la saracinesca alle sei del mattino, anche con la nebbia.\n\nQual è quella che tiene accesa la tua via? Scrivi il suo nome qui sotto.\nOgni settimana ne scegliamo fino a tre: se il titolare dice sì, gli regaliamo un video fatto per lui, lo pubblichiamo insieme e la sua vetrina si accende nella nostra via.\n\nNon è un concorso e non si vince niente: è un grazie.\nLe luci di Natale si spengono. Le botteghe restano accese.",
+  "testo_tiktok": "A Piacenza si sono accese le luci di Natale. Qual è la bottega che tiene accesa la tua via tutto l'anno? Scrivila nei commenti. #piacenza #PiacenzaRestaAccesa",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Scrivi il nome della bottega che tiene accesa la tua via.",
+  "link": null,
+  "primo_commento": "Una bottega per commento, così le leggiamo tutte. Se sei tu il titolare, scrivici ENTRO in privato.",
+  "etichetta_ai": true,
+  "da_confermare": [
+   "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune",
+   "sostituisce mc-2026-12-07-feed («Alle 6 del mattino: chi alza la saracinesca»), che va in riserva: non si cancella. Su Drive si pubblica questo al suo posto",
+   "il tetto «fino a tre a settimana» va bene a Nicola, che contatta i titolari",
+   "la scena 5 mostra la via con 0 vetrine accese: il 7 dicembre nessuna bottega ha ancora detto sì",
+   "legale: il video regalato a una bottega scelta fra le segnalate resta fuori dalle regole dei concorsi a premio (chi nomina non riceve niente). Va confermato prima del 7 dicembre",
+   "pubblicità: è il primo pezzo da sponsorizzare (piano dei 100 €)"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-07-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-07",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Da stasera: scrivi il nome della bottega che tiene accesa la tua via.",
+  "storia": {
+   "testo": "Da stasera: scrivi il nome della bottega che tiene accesa la tua via.",
+   "adesivo": "domanda",
+   "adesivo_testo": "La bottega della tua via?",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "La bottega della tua via?",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-08-campagna",
+  "marchio": "mycity",
+  "giorno": "2026-12-08",
+  "ora": "11:30",
+  "formato": "carosello",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "salvataggi",
+  "titolo": "Come si accende una bottega: le regole, in sette slide",
+  "gancio": "Come si accende una bottega",
+  "slide": [
+   {
+    "titolo": "Come si accende una bottega",
+    "testo": "Le regole, in sette slide. Salvale e mandale a chi ha una bottega del cuore.",
+    "foto": "mc1208-a"
+   },
+   {
+    "titolo": "Primo: scrivi il suo nome",
+    "testo": "Nei commenti dei nostri post, oppure rispondendo alla domanda nelle storie. Anche la via, se vuoi.",
+    "foto": null,
+    "via": {
+     "accese": 0,
+     "natale": true
+    }
+   },
+   {
+    "titolo": "Secondo: leggiamo tutto",
+    "testo": "Ogni settimana scegliamo fino a tre botteghe fra quelle che ci avete scritto.",
+    "foto": null,
+    "via": {
+     "accese": 1,
+     "esempio": true,
+     "natale": true
+    }
+   },
+   {
+    "titolo": "Terzo: lo diciamo al titolare",
+    "testo": "Gli raccontiamo che i suoi clienti l'hanno nominato. Se dice sì, si va avanti. Se dice no, niente.",
+    "foto": "mc1208-b"
+   },
+   {
+    "titolo": "Quarto: gli regaliamo un video",
+    "testo": "Un reel fatto per la sua bottega, con le sue foto, pubblicato insieme sul suo profilo e sul nostro.",
+    "foto": "mc1208-c"
+   },
+   {
+    "titolo": "Quinto: la sua vetrina si accende",
+    "testo": "Nella nostra via disegnata. Ogni mercoledì vedi quante botteghe si sono accese.",
+    "foto": null,
+    "via": {
+     "accese": 3,
+     "esempio": true,
+     "natale": true
+    }
+   },
+   {
+    "titolo": "Non è un concorso",
+    "testo": "Non si vince niente e non si compra niente. È un grazie a chi tiene accesa la città. Fai il tuo turno.",
+    "foto": null
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mc1208-a",
+    "formato": "4:5",
+    "prompt": "A warm-lit small shop window under a brick arcade at night in winter, fog, a hand-written chalkboard blurred and unreadable, 35mm, no people, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc1208-b",
+    "formato": "4:5",
+    "prompt": "Two people talking across a small shop counter, seen from behind one of them, warm light, shelves out of focus, 50mm f/1.8, no identifiable faces, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   },
+   {
+    "id": "mc1208-c",
+    "formato": "4:5",
+    "prompt": "Hands holding a smartphone vertically inside a cozy small shop, the screen glowing but unreadable, shelves blurred behind, 50mm, no faces, 4:5 portrait, photorealistic, cinematic natural light, Emilian winter atmosphere, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces."
+   }
+  ],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "Come si accende una bottega, in sette passi. Salva il post.\n\nScrivi il nome della bottega che tiene accesa la tua via. Ogni settimana ne scegliamo fino a tre, lo diciamo al titolare e, se dice sì, gli regaliamo un video fatto per lui.\n\nNon è un concorso: non si vince niente. È il nostro modo di dire grazie a chi tiene viva Piacenza tutto l'anno.",
+  "testo_tiktok": "Come funziona «Piacenza resta accesa»: scrivi la tua bottega nei commenti, ogni settimana ne scegliamo fino a tre. #piacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Salva il post e scrivi la tua bottega nei commenti",
+  "link": null,
+  "primo_commento": "Le regole complete sono qui sopra. Domande? Scrivile qui.",
+  "etichetta_ai": true,
+  "da_confermare": [
+   "legale: che il regalo del video a una bottega scelta fra le segnalate resti fuori dalle regole dei concorsi a premio (chi nomina non riceve niente)",
+   "sostituisce mc-2026-12-08-feed («Ponte dell'Immacolata: la città che si accende»), che va in riserva: non si cancella. Su Drive si pubblica questo al suo posto"
+  ],
+  "stato": "da_approvare",
+  "sostituisce": "mc-2026-12-08-feed"
+ },
+ {
+  "id": "mc-2026-12-08-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-08",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Oggi in giro per le luci? Guarda anche le vetrine delle botteghe.",
+  "storia": {
+   "testo": "Oggi in giro per le luci? Guarda anche le vetrine delle botteghe.",
+   "adesivo": "domanda",
+   "adesivo_testo": "Quale vetrina ti è rimasta in mente?",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Quale vetrina ti è rimasta in mente?",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-09-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-09",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "La nostra via è ancora buia. Le vetrine le accendete voi.",
+  "storia": {
+   "testo": "La nostra via è ancora buia. Le vetrine le accendete voi.",
+   "adesivo": "domanda",
+   "adesivo_testo": "Scrivi il nome della bottega",
+   "opzioni": null,
+   "foto": null,
+   "via": {
+    "accese": 0,
+    "natale": true
+   }
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Scrivi il nome della bottega",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-10-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-10",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "visite al profilo",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "La prima vetrina accesa è di Pane Quotidiano. L'abbiamo scelta noi.",
+  "storia": {
+   "testo": "La prima vetrina accesa è di Pane Quotidiano. L'abbiamo scelta noi.",
+   "adesivo": "nessuno",
+   "adesivo_testo": null,
+   "opzioni": null,
+   "foto": null,
+   "via": {
+    "accese": 1,
+    "natale": true
+   }
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Guarda il feed",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare",
+   "il sì del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via disegnata, col nome sulla tenda (la stessa richiesta del benvenuto del 10 dicembre, una card sola)"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-11-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-11",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Il fornaio, la merceria, il bar sotto casa: chi ti conosce per nome?",
+  "storia": {
+   "testo": "Il fornaio, la merceria, il bar sotto casa: chi ti conosce per nome?",
+   "adesivo": "domanda",
+   "adesivo_testo": "Chi ti chiama per nome?",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Chi ti chiama per nome?",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-12-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-12",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Stanotte arriva Santa Lucia. Da quale bottega passavi da bambino?",
+  "storia": {
+   "testo": "Stanotte arriva Santa Lucia. Da quale bottega passavi da bambino?",
+   "adesivo": "domanda",
+   "adesivo_testo": "La bottega di quando eri bambino",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "La bottega di quando eri bambino",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-13-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-13",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Domenica la via è chiusa. Qual è la prima saracinesca che si alza domani?",
+  "storia": {
+   "testo": "Domenica la via è chiusa. Qual è la prima saracinesca che si alza domani?",
+   "adesivo": "domanda",
+   "adesivo_testo": "Scrivi il suo nome",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Scrivi il suo nome",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-14-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-14",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Ogni settimana ne scegliamo fino a tre. Se dicono sì, si accendono.",
+  "storia": {
+   "testo": "Ogni settimana ne scegliamo fino a tre. Se dicono sì, si accendono.",
+   "adesivo": "domanda",
+   "adesivo_testo": "Quale scegliamo questa settimana?",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Quale scegliamo questa settimana?",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-15-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-15",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Una bottega che fa ancora i pacchetti di Natale a mano? Scrivila.",
+  "storia": {
+   "testo": "Una bottega che fa ancora i pacchetti di Natale a mano? Scrivila.",
+   "adesivo": "domanda",
+   "adesivo_testo": "La bottega dei pacchetti",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "La bottega dei pacchetti",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-16-campagna",
+  "marchio": "mycity",
+  "giorno": "2026-12-16",
+  "ora": "13:00",
+  "formato": "post",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "La via accesa: 16 dicembre",
+  "gancio": "La via accesa: 16 dicembre",
+  "slide": [
+   {
+    "titolo": "La via accesa: 16 dicembre",
+    "testo": "La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.",
+    "foto": null,
+    "via": {
+     "accese": 1,
+     "natale": true
+    }
+   }
+  ],
+  "foto_ai": [],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "La nostra via, al 16 dicembre.\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
+  "testo_tiktok": "La via accesa: 16 dicembre di «Piacenza resta accesa»: le botteghe accese finora. Manca la tua? #piacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Scrivi la prossima bottega nei commenti",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è una bottega che ha detto sì. La prima l'abbiamo scelta noi, le altre le avete nominate voi. La prossima la scegli tu.»; con una sola: «La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.»",
+   "se non se n'è accesa nessuna, il post non esce: al suo posto la storia delle 21:00 dice «La via è ancora buia: scrivi il nome della tua bottega»",
+   "è il secondo post del giorno, alle 13:00: il pezzo delle 18:30 del calendario di dicembre resta com'è",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-16-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-16",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "visite al profilo",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "La via, oggi. Ogni vetrina accesa è una bottega che ha detto sì.",
+  "storia": {
+   "testo": "La via, oggi. Ogni vetrina accesa è una bottega che ha detto sì.",
+   "adesivo": "nessuno",
+   "adesivo_testo": null,
+   "opzioni": null,
+   "foto": null,
+   "via": {
+    "accese": 1,
+    "natale": true
+   }
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Guarda il feed",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare",
+   "se nessuna bottega ha detto sì, il testo diventa «La via è ancora buia: scrivi il nome della tua bottega» e la via va a 0"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-17-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-17",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Natale si compra anche sotto casa. Qual è la tua bottega dei regali?",
+  "storia": {
+   "testo": "Natale si compra anche sotto casa. Qual è la tua bottega dei regali?",
+   "adesivo": "domanda",
+   "adesivo_testo": "La bottega dei regali",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "La bottega dei regali",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-18-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-18",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Una vetrina che ti fa fermare ogni volta che passi? Scrivila.",
+  "storia": {
+   "testo": "Una vetrina che ti fa fermare ogni volta che passi? Scrivila.",
+   "adesivo": "domanda",
+   "adesivo_testo": "La vetrina che ti ferma",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "La vetrina che ti ferma",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-19-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-19",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Sabato prima di Natale: in quale bottega passi stamattina?",
+  "storia": {
+   "testo": "Sabato prima di Natale: in quale bottega passi stamattina?",
+   "adesivo": "domanda",
+   "adesivo_testo": "La tua bottega del sabato",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "La tua bottega del sabato",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-20-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-20",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "La tua bottega del cuore è nella tua via?",
+  "storia": {
+   "testo": "La tua bottega del cuore è nella tua via?",
+   "adesivo": "sondaggio",
+   "adesivo_testo": "La bottega del cuore",
+   "opzioni": [
+    "Sì, sotto casa",
+    "No, dall'altra parte"
+   ],
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "La bottega del cuore",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-21-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-21",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Settimana di Natale: chi resta aperto fino all'ultimo, sotto casa tua?",
+  "storia": {
+   "testo": "Settimana di Natale: chi resta aperto fino all'ultimo, sotto casa tua?",
+   "adesivo": "domanda",
+   "adesivo_testo": "Chi resta aperto?",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Chi resta aperto?",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-22-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-22",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "visite al profilo",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Il titolare sa che l'avete nominato? Se lo scegliamo, glielo diciamo noi.",
+  "storia": {
+   "testo": "Il titolare sa che l'avete nominato? Se lo scegliamo, glielo diciamo noi.",
+   "adesivo": "nessuno",
+   "adesivo_testo": null,
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Guarda il feed",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-23-campagna",
+  "marchio": "mycity",
+  "giorno": "2026-12-23",
+  "ora": "13:00",
+  "formato": "post",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "La via di Natale: 23 dicembre",
+  "gancio": "La via di Natale: 23 dicembre",
+  "slide": [
+   {
+    "titolo": "La via di Natale: 23 dicembre",
+    "testo": "La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.",
+    "foto": null,
+    "via": {
+     "accese": 1,
+     "natale": true
+    }
+   }
+  ],
+  "foto_ai": [],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "La nostra via, a due giorni da Natale.\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
+  "testo_tiktok": "La via di Natale: 23 dicembre di «Piacenza resta accesa»: le botteghe accese finora. Manca la tua? #piacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Scrivi la prossima bottega nei commenti",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è una bottega che ha detto sì. La prima l'abbiamo scelta noi, le altre le avete nominate voi. La prossima la scegli tu.»; con una sola: «La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.»",
+   "se non se n'è accesa nessuna, il post non esce: al suo posto la storia delle 21:00 dice «La via è ancora buia: scrivi il nome della tua bottega»",
+   "è il secondo post del giorno, alle 13:00: il pezzo delle 18:30 del calendario di dicembre resta com'è",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-23-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-23",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "La via di Natale. Manca la tua bottega? Scrivila.",
+  "storia": {
+   "testo": "La via di Natale. Manca la tua bottega? Scrivila.",
+   "adesivo": "domanda",
+   "adesivo_testo": "Scrivi il nome della bottega",
+   "opzioni": null,
+   "foto": null,
+   "via": {
+    "accese": 1,
+    "natale": true
+   }
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Scrivi il nome della bottega",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare",
+   "se nessuna bottega ha detto sì, il testo diventa «La via è ancora buia: scrivi il nome della tua bottega» e la via va a 0"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-24-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-24",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "visite al profilo",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Vigilia: grazie a chi tiene aperto fino a stasera.",
+  "storia": {
+   "testo": "Vigilia: grazie a chi tiene aperto fino a stasera.",
+   "adesivo": "nessuno",
+   "adesivo_testo": null,
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Guarda il feed",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-25-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-25",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "visite al profilo",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Buon Natale da MyCity, e da tutte le botteghe della via.",
+  "storia": {
+   "testo": "Buon Natale da MyCity, e da tutte le botteghe della via.",
+   "adesivo": "nessuno",
+   "adesivo_testo": null,
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Guarda il feed",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-26-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-26",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Santo Stefano: quale bottega riapre per prima dopo Natale?",
+  "storia": {
+   "testo": "Santo Stefano: quale bottega riapre per prima dopo Natale?",
+   "adesivo": "domanda",
+   "adesivo_testo": "La prima a riaprire",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "La prima a riaprire",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-27-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-27",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Le luci di Natale restano fino al 6 gennaio. Le botteghe, tutto l'anno.",
+  "storia": {
+   "testo": "Le luci di Natale restano fino al 6 gennaio. Le botteghe, tutto l'anno.",
+   "adesivo": "domanda",
+   "adesivo_testo": "Scrivi la tua bottega",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Scrivi la tua bottega",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-28-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-28",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Ultima settimana dell'anno: chi ti ha tenuto compagnia in bottega nel 2026?",
+  "storia": {
+   "testo": "Ultima settimana dell'anno: chi ti ha tenuto compagnia in bottega nel 2026?",
+   "adesivo": "domanda",
+   "adesivo_testo": "La bottega del tuo 2026",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "La bottega del tuo 2026",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-29-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-29",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Fine anno: una bottega a cui vuoi dire grazie. Scrivila.",
+  "storia": {
+   "testo": "Fine anno: una bottega a cui vuoi dire grazie. Scrivila.",
+   "adesivo": "domanda",
+   "adesivo_testo": "A chi dici grazie?",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "A chi dici grazie?",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-30-campagna",
+  "marchio": "mycity",
+  "giorno": "2026-12-30",
+  "ora": "13:00",
+  "formato": "post",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza che ami",
+  "obiettivo": "commenti",
+  "titolo": "La via di fine anno: 30 dicembre",
+  "gancio": "La via di fine anno: 30 dicembre",
+  "slide": [
+   {
+    "titolo": "La via di fine anno: 30 dicembre",
+    "testo": "La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.",
+    "foto": null,
+    "via": {
+     "accese": 1,
+     "natale": true
+    }
+   }
+  ],
+  "foto_ai": [],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "La nostra via, l'ultimo mercoledì del 2026.\nPer ora la vetrina accesa è una: la prima, che abbiamo scelto noi. Le prossime partono dai nomi che scrivete voi.\n\nManca la tua bottega? Scrivila nei commenti: la prossima la scegli tu.",
+  "testo_tiktok": "La via di fine anno: 30 dicembre di «Piacenza resta accesa»: le botteghe accese finora. Manca la tua? #piacenza",
+  "hashtag": [
+   "#piacenza",
+   "#PiacenzaRestaAccesa",
+   "#botteghepiacenza",
+   "#negozipiacenza"
+  ],
+  "cta": "Scrivi la prossima bottega nei commenti",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è una bottega che ha detto sì. La prima l'abbiamo scelta noi, le altre le avete nominate voi. La prossima la scegli tu.»; con una sola: «La prima luce è accesa: l'abbiamo scelta noi. Le prossime partono dai nomi che scrivete voi.»",
+   "se non se n'è accesa nessuna, il post non esce: al suo posto la storia delle 21:00 dice «La via è ancora buia: scrivi il nome della tua bottega»",
+   "è il secondo post del giorno, alle 13:00: il pezzo delle 18:30 del calendario di dicembre resta com'è",
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-30-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-30",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "La via a fine anno. Ogni vetrina accesa è un sì.",
+  "storia": {
+   "testo": "La via a fine anno. Ogni vetrina accesa è un sì.",
+   "adesivo": "domanda",
+   "adesivo_testo": "La prossima vetrina?",
+   "opzioni": null,
+   "foto": null,
+   "via": {
+    "accese": 1,
+    "natale": true
+   }
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "La prossima vetrina?",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "via.accese = il numero vero di botteghe che hanno detto sì alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda) e via.nomi = i loro nomi, solo col consenso scritto. Il valore di adesso è la prova con la sola Pane Quotidiano accesa. Si rimonta il mercoledì mattina coi numeri veri, prima di pubblicare",
+   "se nessuna bottega ha detto sì, il testo diventa «La via è ancora buia: scrivi il nome della tua bottega» e la via va a 0"
+  ],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2026-12-31-storia-4",
+  "marchio": "mycity",
+  "giorno": "2026-12-31",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "commenti",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Stasera si brinda. Domattina, chi alza per primo la saracinesca?",
+  "storia": {
+   "testo": "Stasera si brinda. Domattina, chi alza per primo la saracinesca?",
+   "adesivo": "domanda",
+   "adesivo_testo": "La prima saracinesca del 2027",
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "La prima saracinesca del 2027",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [],
+  "stato": "da_approvare"
+ },
+ {
+  "id": "mc-2027-01-01-storia-4",
+  "marchio": "mycity",
+  "giorno": "2027-01-01",
+  "ora": "21:00",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Piacenza resta accesa",
+  "obiettivo": "visite al profilo",
+  "titolo": "Storia 21:00: Piacenza resta accesa",
+  "gancio": "Buon 2027. Le luci di Natale si spengono il 6. Le botteghe restano.",
+  "storia": {
+   "testo": "Buon 2027. Le luci di Natale si spengono il 6. Le botteghe restano.",
+   "adesivo": "nessuno",
+   "adesivo_testo": null,
+   "opzioni": null,
+   "foto": null
+  },
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "cta": "Guarda il feed",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "luci di Natale accese fino al 6 gennaio: il programma «Natale a Piacenza» va dal 21/11/2026 al 6/1/2027 (visitpiacenza.it), da confermare col Comune"
+  ],
+  "stato": "da_approvare"
+ }
+]

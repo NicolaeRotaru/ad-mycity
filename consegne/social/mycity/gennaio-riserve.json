@@ -1,0 +1,176 @@
+[
+ {
+  "id": "mc-2027-01-13-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-13",
+  "ora": "13:00",
+  "formato": "post",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Per chi ha un negozio",
+  "obiettivo": "messaggi ENTRO",
+  "titolo": "La via di MyCity: 13 gennaio",
+  "gancio": "La via di MyCity: 13 gennaio",
+  "slide": [
+   {
+    "titolo": "La via di MyCity: 13 gennaio",
+    "testo": "La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.",
+    "foto": null,
+    "via": {
+     "accese": 1,
+     "nomi": [
+      "Pane Quotidiano"
+     ]
+    }
+   }
+  ],
+  "foto_ai": [],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "La via di MyCity, al 13 gennaio.\nPer ora la vetrina accesa è una: Pane Quotidiano.\n\nHai un negozio, un bar o una bottega a Piacenza? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity.\nScrivi ENTRO in privato: la tua vetrina si accende quando entri.",
+  "testo_tiktok": "La via di MyCity: 13 gennaio: la prima vetrina è accesa. La prossima può essere la tua. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#negozipiacenza",
+   "#commerciantipiacenza",
+   "#PiacenzaRestaAccesa"
+  ],
+  "cta": "Scrivi ENTRO in privato",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "DIPENDE DALLE VETRINE: cambia con vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta del negozio della prima vetrina (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
+   "sostituisce mc-2027-01-13-feed («Il cliente può ordinare dal telefono e passare a ritirare»), che resta archiviato: non si cancella. Su Drive si pubblica questo al suo posto SOLO SE dal mercoledì prima si è accesa una vetrina nuova: si rigenera con N vero. Se le vetrine sono le stesse, non esce",
+   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity. La prossima può essere la tua.»; con una sola: «La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.»",
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri",
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
+   "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
+  ],
+  "stato": "da_approvare",
+  "sostituisce": "mc-2027-01-13-feed"
+ },
+ {
+  "id": "mc-2027-01-20-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-20",
+  "ora": "13:00",
+  "formato": "post",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Per chi ha un negozio",
+  "obiettivo": "messaggi ENTRO",
+  "titolo": "La via di MyCity: 20 gennaio",
+  "gancio": "La via di MyCity: 20 gennaio",
+  "slide": [
+   {
+    "titolo": "La via di MyCity: 20 gennaio",
+    "testo": "La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.",
+    "foto": null,
+    "via": {
+     "accese": 1,
+     "nomi": [
+      "Pane Quotidiano"
+     ]
+    }
+   }
+  ],
+  "foto_ai": [],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "La via di MyCity, al 20 gennaio.\nPer ora la vetrina accesa è una: Pane Quotidiano.\n\nHai un negozio, un bar o una bottega a Piacenza? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity.\nScrivi ENTRO in privato: la tua vetrina si accende quando entri.",
+  "testo_tiktok": "La via di MyCity: 20 gennaio: la prima vetrina è accesa. La prossima può essere la tua. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#negozipiacenza",
+   "#commerciantipiacenza",
+   "#PiacenzaRestaAccesa"
+  ],
+  "cta": "Scrivi ENTRO in privato",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "DIPENDE DALLE VETRINE: cambia con vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta del negozio della prima vetrina (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
+   "sostituisce mc-2027-01-20-feed («Come si comincia su MyCity»), che resta archiviato: non si cancella. Su Drive si pubblica questo al suo posto SOLO SE dal mercoledì prima si è accesa una vetrina nuova: si rigenera con N vero. Se le vetrine sono le stesse, non esce",
+   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity. La prossima può essere la tua.»; con una sola: «La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.»",
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri",
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
+   "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
+  ],
+  "stato": "da_approvare",
+  "sostituisce": "mc-2027-01-20-feed"
+ },
+ {
+  "id": "mc-2027-01-27-feed",
+  "marchio": "mycity",
+  "giorno": "2027-01-27",
+  "ora": "13:00",
+  "formato": "post",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Per chi ha un negozio",
+  "obiettivo": "messaggi ENTRO",
+  "titolo": "La via di MyCity: 27 gennaio",
+  "gancio": "La via di MyCity: 27 gennaio",
+  "slide": [
+   {
+    "titolo": "La via di MyCity: 27 gennaio",
+    "testo": "La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.",
+    "foto": null,
+    "via": {
+     "accese": 1,
+     "nomi": [
+      "Pane Quotidiano"
+     ]
+    }
+   }
+  ],
+  "foto_ai": [],
+  "musica": {
+   "umore": "calmo",
+   "bpm": 84
+  },
+  "didascalia": "La via di MyCity, a quattro giorni dalla fine di gennaio.\nPer ora la vetrina accesa è una: Pane Quotidiano.\n\nHai un negozio, un bar o una bottega a Piacenza? Entrare non costa niente: paghi il 10% solo su quello che vendi tramite MyCity.\nScrivi ENTRO in privato: la tua vetrina si accende quando entri.",
+  "testo_tiktok": "La via di MyCity: 27 gennaio: la prima vetrina è accesa. La prossima può essere la tua. Scrivi ENTRO. #piacenza #negozipiacenza",
+  "hashtag": [
+   "#piacenza",
+   "#negozipiacenza",
+   "#commerciantipiacenza",
+   "#PiacenzaRestaAccesa"
+  ],
+  "cta": "Scrivi ENTRO in privato",
+  "link": null,
+  "primo_commento": null,
+  "etichetta_ai": false,
+  "da_confermare": [
+   "DIPENDE DALLE VETRINE: cambia con vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta del negozio della prima vetrina (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
+   "sostituisce mc-2027-01-27-feed («I prezzi li decidi tu»), che resta archiviato: non si cancella. Su Drive si pubblica questo al suo posto SOLO SE dal mercoledì prima si è accesa una vetrina nuova: si rigenera con N vero. Se le vetrine sono le stesse, non esce",
+   "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity. La prossima può essere la tua.»; con una sola: «La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.»",
+   "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri",
+   "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
+   "entrare e stare su MyCity non costa niente: registro, pricing.mycity_gratuita",
+   "il 10% vale su tutto quello che passa da MyCity, anche sugli ordini dei clienti che il negozio aveva già e sul ritiro in negozio, e copre la pagina su MyCity, cassa, consegna, strumenti e clienti nuovi: registro, pricing.commissione. Mai «zero commissioni» da solo. «La pagina su MyCity», mai «il sito del negozio»: il sito proprio è negli abbonamenti (collaudo del 4/12, G4)"
+  ],
+  "stato": "da_approvare",
+  "sostituisce": "mc-2027-01-27-feed"
+ }
+]

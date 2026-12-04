@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-03 01:46",
+  "aggiornato": "2026-12-04 00:26",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -2012,7 +2012,8 @@
       "esenzioni": [
         "MyCity-Vault/90-Memoria-AI/BACHECA-SESSIONI.md",
         "consegne/audit/2026-11-27-collaudo-flusso-16/terzo-collaudo.md",
-        "consegne/sessioni/2026-11-24-passaggio-ora-del-gusto.md"
+        "consegne/sessioni/2026-11-24-passaggio-ora-del-gusto.md",
+        "consegne/social/collaudo-gennaio-2027.md"
       ]
     },
     {
@@ -2529,11 +2530,25 @@
     {
       "id": "social.ritmo",
       "nome": "Il ritmo dei social di MyCity e SDG",
-      "valore": "I social di MyCity e di SDG (Nicola, 2/12/2026): ogni giorno, per ogni marchio, 2-3 storie e un contenuto nel feed (reel, carosello o post; i reel sono i preferiti), pubblicati su Instagram, Facebook e TikTok. Nessuna campagna a pagamento: solo crescita organica, il massimo della gente raggiunta a Piacenza. Le foto e i video si fanno con l'AI finché non ci sono quelli veri; buona parte dei contenuti deve avere una foto realistica di sfondo, con l'etichetta AI. Pubblicare resta una firma di Nicola.",
-      "fonte": "Nicola in chat il 2/12/2026, pomeriggio e sera",
-      "aggiornato": "2026-12-02 20:03",
-      "storia": [],
-      "caccia": [],
+      "valore": "I social di MyCity e di SDG (Nicola, 2/12/2026): ogni giorno, per ogni marchio, 2-3 storie e un contenuto nel feed (reel, carosello o post; i reel sono i preferiti), pubblicati su Instagram, Facebook e TikTok. Pubblicità a pagamento solo per la campagna di MyCity «Piacenza resta accesa»: 100 € in tutto, tutti in sponsorizzazioni (Nicola, 3/12/2026 23:45); la campagna parte lunedì 7 dicembre 2026 e ogni spesa parte con la sua firma. Per il resto crescita organica, il massimo della gente raggiunta a Piacenza. Le foto e i video si fanno con l'AI finché non ci sono quelli veri; buona parte dei contenuti deve avere una foto realistica di sfondo, con l'etichetta AI. Pubblicare resta una firma di Nicola.",
+      "fonte": "Nicola in chat il 3/12/2026 23:40-23:48: «la campagna va iniziata martedì», «100€ budjet», poi «Lunedì 7 dicembre 2026» e «Solo pubblicità»",
+      "aggiornato": "2026-12-03 23:51",
+      "storia": [
+        {
+          "valore": "I social di MyCity e di SDG (Nicola, 2/12/2026): ogni giorno, per ogni marchio, 2-3 storie e un contenuto nel feed (reel, carosello o post; i reel sono i preferiti), pubblicati su Instagram, Facebook e TikTok. Nessuna campagna a pagamento: solo crescita organica, il massimo della gente raggiunta a Piacenza. Le foto e i video si fanno con l'AI finché non ci sono quelli veri; buona parte dei contenuti deve avere una foto realistica di sfondo, con l'etichetta AI. Pubblicare resta una firma di Nicola.",
+          "fino_a": "2026-12-03 23:51"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "Nessuna campagna a pagamento: solo crescita organica",
+          "dal": "2026-12-03 23:51"
+        },
+        {
+          "pattern": "I social di MyCity e di SDG (Nicola, 2/12/2026): ogni giorno, per ogni marchio, 2-3 storie e un contenuto nel feed (reel, carosello o post; i reel sono i preferiti), pubblicati su Instagram, Facebook e TikTok. Nessuna campagna a pagamento: solo crescita organica, il massimo della gente raggiunta a Piacenza. Le foto e i video si fanno con l'AI finché non ci sono quelli veri; buona parte dei contenuti deve avere una foto realistica di sfondo, con l'etichetta AI. Pubblicare resta una firma di Nicola.",
+          "dal": "2026-12-03 23:51"
+        }
+      ],
       "esenzioni": []
     },
     {
@@ -2545,6 +2560,29 @@
       "storia": [],
       "caccia": [],
       "esenzioni": []
+    },
+    {
+      "id": "social.campagna-mycity",
+      "nome": "La campagna di MyCity parla solo ai titolari",
+      "valore": "La campagna social di MyCity «Piacenza resta accesa», dal 7/12/2026 al 31/1/2027, parla SOLO ai titolari di attività di Piacenza e deve convincerli a entrare su MyCity (Nicola, 4/12/2026 00:10: «le campagne devono essere studiate per convincere i negozi ad aderire»; alla domanda su come girarla: «Solo ai titolari»). Niente pezzi per i cittadini e niente nomine di botteghe da parte dei clienti. L'invito è sempre «scrivi ENTRO in privato». La via disegnata conta le attività entrate su MyCity che hanno detto sì a comparire. La versione per i cittadini è archiviata in consegne/social/campagne/2027-01-piacenza-accesa/archivio-versione-cittadini/. SDG lo rifà Nicola in una sessione nuova.",
+      "fonte": "Nicola in chat all'AD, sessione della campagna social, 2026-12-04 00:10 e risposta alla domanda delle 00:12",
+      "aggiornato": "2026-12-04 00:25",
+      "storia": [],
+      "caccia": [
+        {
+          "pattern": "scrivi il nome della bottega che tiene accesa la tua via",
+          "dal": "2026-12-04 00:25"
+        },
+        {
+          "pattern": "scrivere il nome della bottega che tiene accesa",
+          "dal": "2026-12-04 00:25"
+        }
+      ],
+      "esenzioni": [
+        "consegne/social/campagne/2027-01-piacenza-accesa/archivio-versione-cittadini",
+        "consegne/social/collaudo-gennaio-2027.md",
+        "creativi/studio-social/output"
+      ]
     }
   ]
 }

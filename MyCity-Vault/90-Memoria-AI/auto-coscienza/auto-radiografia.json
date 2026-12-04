@@ -4921,7 +4921,7 @@
     "sonda_da": "giro delle 11:00 su main (la completa e mia, la sonda e del giro)"
   },
   "sync_scan": {
-    "aggiornato": "2026-11-16 01:33",
+    "aggiornato": "2026-12-04 13:08",
     "findings_aperti": 256,
     "findings_non_instradabili": 163,
     "findings_non_instradabili_ids": [
@@ -4969,13 +4969,13 @@
     "findings_in_corso": 0,
     "findings_chiusi": 30,
     "findings_tot": 286,
-    "cantiere_totale": 1177,
-    "cantiere_aperti": 354,
+    "cantiere_totale": 1189,
+    "cantiere_aperti": 365,
     "cantiere_in_corso": 1,
     "cantiere_da_riverificare": 10,
     "cantiere_altri": 0,
-    "cantiere_chiusi": 812,
-    "cantiere_da_fare": 365,
+    "cantiere_chiusi": 813,
+    "cantiere_da_fare": 376,
     "cantiere_somma_torna": true,
     "cantiere_stati_ignoti": [],
     "match_aggiornati": 0,

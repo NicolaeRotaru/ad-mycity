@@ -1,0 +1,23 @@
+{
+ "modello": "kokoro-82m-v1.0 (Apache 2.0) · im_nicola",
+ "durate": [
+  3.422,
+  3.03,
+  2.142,
+  2.691,
+  2.873,
+  3.448,
+  2.952,
+  3.448
+ ],
+ "testi": [
+  "La prima foto della tua scheda Google: di che anno è?",
+  "È la prima cosa che vede chi ti cerca sul telefono.",
+  "Magari è la vetrina di tre anni fa.",
+  "Scattata di sera, col flash, un po' storta.",
+  "Oggi bastano il telefono e la luce del mattino.",
+  "Tre foto: l'ingresso da fuori, il banco, le tue mani al lavoro.",
+  "Luce del mattino. Niente flash. Pulisci l'obiettivo.",
+  "Mandaci la foto in privato: ti diciamo cosa va e cosa no."
+ ]
+}
