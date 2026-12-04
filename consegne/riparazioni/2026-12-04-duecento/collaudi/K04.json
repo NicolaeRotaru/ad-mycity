@@ -5,8 +5,8 @@
     "R09",
     "R05"
   ],
-  "aggiornato": "2026-12-05 01:25",
-  "finita": false,
+  "aggiornato": "2026-12-05 00:08",
+  "finita": true,
   "voci": [
     {
       "id": "R01-001",
@@ -67,13 +67,17 @@
     {
       "id": "R09-001",
       "chiave": "layout-responsive|sul telefono, quando apri la chat con un negozio, il campo per scrivere e il tasto invia restano sotto il bordo dello schermo",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
       "rimessa": {
         "uscita": 0,
         "comando": "git -C ../wt-R09-001 checkout --detach 3b3e712f722140978dde21a1875aab7f1c318c46 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09-001 --base 75d6a1b788702cd781a468e2d9b8ce4763f668d8 --file 'app/messages/[id]/page.tsx' --prove tests/unit/riparazione-r09-chat-campo-dentro-lo-schermo.test.ts --json ; variante che toglie solo la seconda correzione: timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09-001b --base 0e81bc4455736b110d64e7e0f10a67777b3633c8^ --file 'app/messages/[id]/page.tsx' --prove tests/unit/riparazione-r09-chat-campo-dentro-lo-schermo.test.ts --json → uscita 0 anche lei"
       },
-      "nota": "in corso: giudizio dei revisori"
+      "nota": "Un revisore qa, due lenti, sulla pagina vera /messages/[id] (barra in alto, guscio dell'area account, layout radice) servita da next dev locale con un Supabase finto, misurata in Chromium; database e sito veri non toccati. Guardate per intero tutte e due le correzioni (b30834f5 e 0e81bc44), come chiesto dalla regia; la prova rimessa regge anche togliendo solo 0e81bc44. chiude_tutta REGGE: campo e «Invia» dentro lo schermo all'apertura, senza scorrere, e il tocco arriva su di loro (elementFromPoint). Modulo: 390×844 777-844 (base 923-990), 375×667 600-667, 360×740 673-740, 412×915 848-915, 768×1024 956-1023, 844×390 323-390 (base 402-469), 1366×768 687-754 come la base; reggono anche 639, 640, 700, 1000×700, 1024×600, 1280×600, venditore e admin, 200 messaggi e chat vuota; la barra in basso su /messages/[id] non si disegna (MobileTabBar.tsx:82). nata_rotta PARZIALE: (1) le altezze scritte a mano in page.tsx:385 coincidono con la barra di oggi del cliente, ma con più roba sopra il campo resta a video solo grazie allo sticky e l'ultimo messaggio finisce sotto il modulo: venditore in modalità acquisto (banner di app/layout.tsx:303) sfora di 81 px, ultimo messaggio 3 px su 60; banner da 48 px nell'intestazione 36 su 60; testo al 125% 36 su 75. (2) Di traverso (844×390) max-lg:min-h-64 porta il riquadro a 280-536: all'apertura il modulo (323-390) copre tutto il filo dei messaggi (354-468); il filo si legge solo dopo 146 px di scorrimento (meglio della base, ma nessun messaggio leggibile all'apertura). (3) Sul computer (≥1024) uguale a prima (187-755). (4) RISPOSTA ALLA REGIA: la guardia sul foglio compilato NON basta. Mutazioni a mano, poi rimesse: restano verdi 9 su 9 con barra +48 px (Navbar.tsx:283), menu account +80 px (AccountShell.tsx:85), classe md 280→160, classe sm 318→200, e con overflow-x:hidden su .contenuto-almeno-una-schermata (globals.css), che spegne lo sticky e fa tornare il difetto originale (modulo a 468-535 su schermo alto 390; 858-925 su 844 per il venditore in acquisto); diventa rossa solo con 306→160, sticky tolto, dvh→svh. Le misure di sopra sono costanti nella prova, che costruisce il suo <main> e compila solo @tailwind utilities: non torna rossa nei modi realistici in cui il difetto ritorna. Prove: la nuova 9 su 9, i 16 file che toccano app/messages 152 su 152. Non verificato: iPhone e Safari veri; tastiera solo simulata (di traverso non affidabile). Difetto vecchio visto, non nato da R09 (identico alla base): vedi «difetti_nuovi_visti»; per questo «ultimo messaggio 80 su 80» del referto non è quello che vede chi apre la chat.",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ]
     },
     {
       "id": "R09-002",
@@ -166,6 +170,39 @@
       ]
     }
   ],
-  "campione": {},
-  "ritorni_indietro_R05": "Controllati file per file fra la base aa6954b e la testa 312242cb: i commit 44bff6de, 9004a666, 483df68f e 31a9553d (voci R05-001, R05-004, R05-005, R05-007) hanno i file di codice identici alla base (lib/agenzia/rapporto.ts, lib/agenzia/analisi-dell-ordine-ad.ts, lib/agenzia/piano-completo-ad.ts, lib/db/migrazione-148.ts) e le loro prove nuove tolte. Il diff netto base→testa tocca solo lib/queries/griglia-prodotti.ts, package-lock.json, scripts/applica-migrazioni-mancanti.sh e le due prove nuove."
+  "campione": {
+    "R01": {
+      "accettato": true
+    },
+    "R09": {
+      "accettato": true
+    },
+    "R05": {
+      "accettato": true
+    }
+  },
+  "ritorni_indietro_R05": "Controllati file per file fra la base aa6954b e la testa 312242cb: i commit 44bff6de, 9004a666, 483df68f e 31a9553d (voci R05-001, R05-004, R05-005, R05-007) hanno i file di codice identici alla base (lib/agenzia/rapporto.ts, lib/agenzia/analisi-dell-ordine-ad.ts, lib/agenzia/piano-completo-ad.ts, lib/db/migrazione-148.ts) e le loro prove nuove tolte. Il diff netto base→testa tocca solo lib/queries/griglia-prodotti.ts, package-lock.json, scripts/applica-migrazioni-mancanti.sh e le due prove nuove.",
+  "difetti_nuovi_visti": [
+    {
+      "file": "app/messages/[id]/page.tsx:231-233",
+      "gravita_proposta": "grave",
+      "nato_come": "scoperta",
+      "nato_da": "nessuno: identico sulla base aa6954b, visto collaudando la riparazione della chat",
+      "testo": "All'apertura della chat il filo resta in cima: l'ultimo messaggio si vede 0 px su 60 in tutte e 7 le viste misurate, perché i messaggi arrivano mentre la pagina mostra ancora il caricamento (page.tsx:329), il segnaposto in fondo non c'è ancora e l'effetto non riparte. Quando l'effetto scatta (messaggio nuovo), scrollIntoView fa scorrere tutta la pagina e non solo il filo: a 390×844 scende di 761 px (base 907), il modulo finisce in cima (16-83), i messaggi escono dallo schermo e sotto appare il piè di pagina."
+    },
+    {
+      "file": "scripts/check-migration-drift.mjs:336",
+      "gravita_proposta": "minore",
+      "nato_come": "scoperta",
+      "nato_da": "nessuno: preesistente, visto collaudando lo script delle migrazioni",
+      "testo": "Il controllo della deriva (e la sentinella notturna deriva-migrazioni-produzione.yml:122) dice di applicare le migrazioni mancanti dal SQL editor, dalla CLI o con apply_migration: su quella strada nessuno accende le chiavi dei guardiani e la 320 (come la 191) si blocca su dati veri; la strada controllata è scripts/applica-migrazioni-mancanti.sh."
+    },
+    {
+      "file": "app/api/admin/users/[id]/archivia/route.ts:87 · app/api/admin/cod-remittance/route.ts:97",
+      "gravita_proposta": "minore",
+      "nato_come": "scoperta",
+      "nato_da": "nessuno: preesistente, visto collaudando il registro delle azioni",
+      "testo": "La cancellazione dell'account toglie dal registro solo name e reason (lib/account/cancellazione.ts:663), ma restano due testi liberi che possono contenere un nome: «motivo» dell'archiviazione e «nota» della conferma dei contanti."
+    }
+  ]
 }
