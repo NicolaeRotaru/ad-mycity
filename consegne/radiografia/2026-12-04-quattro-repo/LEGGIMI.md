@@ -113,7 +113,7 @@ In ad-mycity un freno del progetto («difesa-cancellata», hook PreToolUse) ferm
   controllore finale con `verificato: false` e la nota «verifica fermata sul freno difesa-cancellata».
 
 Il costo da scrivere in `conto.usd` è quello di `get_session` letto **dopo** l'ultimo push: in B1 i referti letti
-prima della chiusura erano più bassi del vero fino a 11 $.
+prima della chiusura erano più bassi del vero, Q01 di 11,34 $ (52,59 contro 63,93).
 
 ### 5. Alla fine
 
