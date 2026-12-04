@@ -45,7 +45,7 @@ const M = [
   ['tetto raddoppiato nel controllo in corsa', 'lancia.mjs', 'if (sp > TETTO - margine)', 'if (sp > TETTO * 2 - margine)'],
   ['margine del tetto a zero', 'lancia.mjs', 'const margine = Math.min(0.2, TETTO * 0.25);', 'const margine = 0;'],
   ['traffico tolto dal conto in corsa', 'lancia.mjs', ' + costoGbVero * GB_MODELLI + costoUpVero * gbSu;', ' + costoUpVero * gbSu;'],
-  ['conto in corsa col prezzo dell\'offerta', 'lancia.mjs', 'return (secondiScorsi() / 3600) * prezzoVero', 'return (secondiScorsi() / 3600) * sc.pieno'],
+  ['conto in corsa col prezzo dell\'offerta', 'lancia.mjs', 'const speso = () => (secondiScorsi() / 3600) * prezzoVero', 'const speso = () => (secondiScorsi() / 3600) * sc.pieno'],
   ['credito vero non controllato in corsa', 'lancia.mjs', 'if (vero !== null && vero < CREDITO_MIN + 0.15)', 'if (false)'],
   ['ore massime non controllate', 'lancia.mjs', 'if (secondiScorsi() / 3600 > MAX_ORE)', 'if (false)'],
   ['L5 guardiano con margine di 600 s (oltre il tetto)', 'lancia.mjs', 'export MARGINE_S=0', 'export MARGINE_S=600'],
