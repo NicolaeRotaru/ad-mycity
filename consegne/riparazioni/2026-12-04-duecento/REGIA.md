@@ -7,14 +7,16 @@ campagna: i 177 difetti lavorabili del sito, chiesti come «200 difetti esatti»
 # Regia · i difetti del sito del 4/12
 
 ## In parole semplici
+Questo quaderno serve alla regia: dice da dove parte la riparazione dei difetti del sito e cosa resta da fare.
 Il 4/12 alle 21:40 Nicola ha scritto «ripara 200 difetti esatti», poi «nel minor tempo possibile e nel modo giusto».
-Sul sito sono aperte 375 voci, ma senza le sue risposte se ne possono lavorare 177. Nicola ha scelto di lavorare solo quelle.
+Sul sito sono aperte 375 voci su 3.745 del registro. Senza le sue risposte se ne lavorano 177, e Nicola ha scelto quelle.
 Alle ultime misure regge circa una voce lavorata su tre: con 177 voci i chiusi attesi sono circa 55-75, non 200.
-L'AD gliel'ha scritto, e gli propone di aggiungere altri gruppi se a metà campagna resta tetto.
+Per esempio: il riparatore R07 prende 16 difetti dei flussi d'acquisto, 15 gravi; se ne reggono 5 o 6, è nella media.
+L'AD l'ha scritto a Nicola, e gli propone di aggiungere altri gruppi se a metà campagna resta tetto.
 
 ## Cosa cambia per te
 Guidi la campagna dall'inizio: schede, riparatori, collaudi, unione, controllore, registro.
-Le unioni sul sito le firma Nicola. Le figlie nascono senza ultracode, con effort xhigh.
+Le unioni sul sito le firma Nicola. Le figlie nascono senza ultracode, con lo sforzo alto (`effort` xhigh).
 
 ## Cosa devi fare
 Segui «Il piano». Il via di Nicola copre tutte le onde dentro il tetto: alle fermate scrivi all'AD e vai avanti.
