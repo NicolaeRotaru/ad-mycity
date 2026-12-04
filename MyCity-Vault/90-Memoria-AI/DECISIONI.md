@@ -2457,3 +2457,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa ho fatto:** ho unito main nel ramo, tenendo le righe di tutte e due le parti. Ho copiato i file della ricerca sul codice nuovo del sito dal suo ramo, senza la sua storia. Ho accodato otto carte: dalla #297 alla #302 le domande della parte B, la #303 per il controllo finale della parte A, la #304 per la falla di privacy. Poi ho unito la PR ad-mycity#1204.
 - **Perché adesso:** dopo l'alleggerimento della coda fatto su main, c'era posto per le carte sotto i 200.000 caratteri.
 - **Cosa resta a Nicola:** le otto carte. La #304 ha una scadenza possibile: domenica 7 dicembre alle 12:50, se va avvisato il Garante.
+
+## 2026-12-04 22:30 — Riparazione dei difetti del sito: 177 voci, tetto 3.000 $ (🔴 spesa firmata da Nicola)
+- **Chi e quando:** Nicola all'AD (`session_015BmpnWREw2a8k2ZGDnLCY7`), 21:40: «ripara 200 difetti esatti», poi «nel minor tempo possibile e nel modo giusto». Alle domande dell'AD, verso le 22:20: solo il sito, tetto 3.000 $, limite settimanale sotto il 50%.
+- **Cosa:** campagna in sessioni (skill `riparazione`) sulle 177 voci del sito che si lavorano senza risposte di Nicola: 3 bloccanti, 54 gravi, 120 minori. Onda 1 con 12 riparatori e 132 voci, onda 2 con 45. Regia in una sessione sua, figlie senza ultracode.
+- **Perché così:** il perimetro lavorabile è 177, non 200. Alle ultime misure regge una voce lavorata su tre: i chiusi attesi sono 55-75, a circa 650 $ (fra 400 e 850). L'AD l'ha detto a Nicola. Per avvicinarsi a 200 servono altri gruppi: macchina 89, riservate 116, i nuovi della radiografia del 4/12.
+- **Colore:** 🔴 per la spesa (firmata), 🟡 per il codice del sito (le unioni le firma Nicola). Quaderno: `consegne/riparazioni/2026-12-04-duecento/REGIA.md`.

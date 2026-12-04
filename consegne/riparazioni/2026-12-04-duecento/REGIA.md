@@ -1,0 +1,62 @@
+---
+data: 2026-12-04 22:30
+tipo: quaderno di bordo della regia
+campagna: i 177 difetti lavorabili del sito, chiesti come «200 difetti esatti» il 4/12 (tetto 3.000 $)
+---
+
+# Regia · i difetti del sito del 4/12
+
+## In parole semplici
+Il 4/12 alle 21:40 Nicola ha scritto «ripara 200 difetti esatti», poi «nel minor tempo possibile e nel modo giusto».
+Sul sito sono aperte 375 voci, ma senza le sue risposte se ne possono lavorare 177. Nicola ha scelto di lavorare solo quelle.
+Alle ultime misure regge circa una voce lavorata su tre: con 177 voci i chiusi attesi sono circa 55-75, non 200.
+L'AD gliel'ha scritto, e gli propone di aggiungere altri gruppi se a metà campagna resta tetto.
+
+## Cosa cambia per te
+Guidi la campagna dall'inizio: schede, riparatori, collaudi, unione, controllore, registro.
+Le unioni sul sito le firma Nicola. Le figlie nascono senza ultracode, con effort xhigh.
+
+## Cosa devi fare
+Segui «Il piano». Il via di Nicola copre tutte le onde dentro il tetto: alle fermate scrivi all'AD e vai avanti.
+Conta il tempo: Nicola vuole il minor tempo possibile. Apri le 12 figlie dell'onda 1 tutte insieme.
+
+## Cosa non ho verificato
+Che la regia possa aprire sessioni sul sito. Il 28/11 una regia aperta da un'altra regia non ci riusciva.
+Se `create_session` sul sito viene rifiutata, non insistere: scrivi all'AD, che le apre dalla sua sessione.
+
+## Dettagli tecnici
+- AD: `session_015BmpnWREw2a8k2ZGDnLCY7` (fermate ed esito con send_message). Tu sei la regia prima.
+- Ramo ad-mycity della regia: `claude/epic-cori-yoitk2-duecento`. Sul sito: integrazione `claude/epic-cori-yoitk2-duecento`, riparatori `…-mNN`; collaudatori `…-kNN` e controllori `…-cNN` su ad-mycity.
+- Base del sito: **main @ aa6954b43ffa1b7f02044f0c3b88fd163b3a1398** (mycity#418). Copia del sito: `$MARKETPLACE_REPO` o `../mycity`.
+- Registro: quello di main di ad-mycity, nessuna copia a parte.
+- Perimetro (`perimetro.json`, profilo tutto): 375 aperti, **177 lavorabili** (3 bloccanti, 54 gravi, 120 minori). Fuori: 116 riservate, 63 con domanda per Nicola, 19 senza percorso.
+- Divisione (`piano.json`, `dividi --per-sessione 16`): **onda 1 = 12 sessioni, 132 voci**; 45 all'onda 2. R01 deploy-sre 11 · R02 privacy-legale 16 · R03 ai-endpoints 6 · R04 api-backend 16 · R05 architettura 13 · R06 dati-analytics 6 · R07 flussi-conversione 16 (15 gravi) · R08 frontend-ux 16 · R09 layout-responsive 6 · R10 microcopy 5 · R11 pagamenti-stripe 5 · R12 qa-flussi 16.
+- Migrazioni: `dividi` dà fasce 1000-1119, ma sul sito l'ultima è `999zo` e i file si ordinano per byte (AR-1194). **Nelle onde 1-2 nessuna migrazione nuova**: chi ne ha bisogno lascia la voce `parziale` con l'SQL nel referto. Un'onda delle migrazioni alla fine, coi nomi `999zp` e seguenti, e «ok migrazioni» di Nicola.
+- Regole da dare alle figlie: `regole-campagna.md` di questa cartella, intero nel primo messaggio insieme al LEGGIMI e alla scheda.
+
+## Preventivo (dalle misure del 26/11 e del 27/11, senza ultracode)
+26/11: 1.000 $ per 466 voci di perimetro, 97 chiuse (10,3 $ a chiusa). 27/11: preventivo 4,7 $ a voce di perimetro.
+Su 177 voci: **minimo circa 400 $, atteso circa 650 $, massimo circa 850 $** (`stima_usd` 850). Chiusi attesi 55-75, cioè circa 9-12 $ a chiusa.
+Tetto firmato **3.000 $**. Limite settimanale sotto il 50% (Nicola, 4/12 verso le 22:20); si rinnova il 10/12 alle 10:00.
+
+## Il piano
+1. Schede: `node cervello/riparazione-sessioni.mjs schede --cartella <C> --ramo claude/epic-cori-yoitk2-duecento --regista <il tuo id>`, poi `copertura-prima` e `segnaposti`, commit e push.
+2. Onda 1: 12 riparatori senza ultracode, insieme. Limite per figlia: 25 $ se ha gravi, 20 $ se solo minori. Controllo a 10 minuti con `list_sessions`. Piani approvati da te.
+3. Collaudatori in catena (4 al massimo), poi unione sull'integrazione, `npm run verify`, controllore C01.
+4. Giro di correzione subito dopo l'unione: bocciate, parziali, file altrui (regola del 14/11).
+5. Onda 2 con le 45 rimaste, dall'integrazione dell'onda 1 (`dividi --base <sha integrazione> --ultima`).
+6. Cucitura, controllore finale CF, PR del sito in bozza, `applica`, carta per l'unione di Nicola. Dopo l'unione: `chiudi-sito`.
+7. A metà spesa misurata, se restano più di 1.500 $ di tetto: scrivi all'AD. Nicola può aggiungere la macchina (89 voci), le riservate (116, sessioni private) o i difetti nuovi della radiografia del 4/12.
+
+## Regole da tenere
+Tetto 3.000 $ rigido: a 2.250 $ misurati non apri niente di nuovo senza l'AD. Sopra 12 $ a chiusa lo dici all'AD col numero.
+Niente ultracode. Lotti al massimo da 16. Niente id di altre voci nei commit. La regia passa la mano a 250 mila token, e la regia nuova la apre l'AD, non tu.
+Riga in `cervello/riparazione/misure.json` a fine onda. Voci che chiedono Nicola: in `per-nicola.md`, senza fermate.
+Ti fermi solo per la lista «Quando ti fermi e chiedi a Nicola» della skill, tranne la conferma fra un'onda e l'altra, già data.
+
+## Scelte di Nicola
+- 2026-12-04 21:40 «ripara 200 difetti esatti»; poco dopo «nel minor tempo possibile e nel modo giusto».
+- 2026-12-04 ~22:20, alle domande dell'AD: **solo il sito (177 voci)**, tetto **3.000 $**, limite settimanale **sotto il 50%**.
+
+## Diario della regia
+- 2026-12-04 22:30 Preparazione dell'AD: perimetro e divisione verdi, quaderno scritto. Prossimo passo: le schede.
