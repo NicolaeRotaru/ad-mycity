@@ -1,0 +1,152 @@
+{
+  "controllore": "C01",
+  "onda": 1,
+  "finita": true,
+  "aggiornato": "2026-12-05 00:39",
+  "testa": "e4b318e1014bfbdcdeb67d0328778a958b96e152",
+  "albero": "26fa4870733d92ee31d8ef52d91299616533ffc1",
+  "base": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+  "verify": {
+    "comando": "npm run verify && tests/sql/harness/apply.sh && tests/sql/harness/run.sh",
+    "esito": "verde",
+    "nota": "typecheck verde; lint 0 errori e 57 avvisi; vitest 2852 file passati e 1 saltato su 2853, 17385 prove passate e 2 saltate; apply.sh 297 migrazioni su 297 sul Postgres 16 locale; run.sh 162 file RLS verdi su 162. Log del verify: 585 secondi, uscita 0."
+  },
+  "voci_rosse": [
+    {
+      "chiave": "privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»",
+      "id": "R02-001",
+      "perche": "Il commit cambia solo commenti: informativa, Termini e piede del sito non sono toccati e stampano i dati come prima (collaudo K03 non_regge, l'unione non cambia); in più il commento nuovo a lib/legal/titolare.ts:296 lascia scritta la soglia dei 5000 euro per la partita IVA, che il registro dice sbagliata."
+    },
+    {
+      "chiave": "privacy-legale|chi ha scritto una domanda sotto un prodotto se la vede togliere dopo una segnalazione senza ricevere né il motivo né come contestare",
+      "id": "R02-006",
+      "perche": "Dichiarata intera, ma copre solo la strada del pannello (app/api/segnalazioni/esito/comunica.ts:249-267): la domanda nascosta col bottone «Nascondi» della pagina prodotto (components/ProductQA.tsx:134) resta senza avviso all'autore, come già visto da K03."
+    },
+    {
+      "chiave": "api-backend|un ordine pagato con la carta, annullato e mai rimborsato, non fa suonare nessun allarme: il sorvegliante risponde «nessuna anomalia» mentre il cliente ha pagato per niente",
+      "id": "R04-002",
+      "perche": "Dichiarata intera, ma l'annullato con la carta ancora PAID e il rimborso prenotato pari al totale salta l'allarme (app/api/cron/operational-alerts/route.ts:618, continue), e lo storno fallito (:632-648) non ha una strada che lo chiuda: suona ogni giorno, come già visto da K01."
+    },
+    {
+      "chiave": "pagamenti-stripe|se dopo un rimborso parziale non si riesce a scrivere la quota del negozio, il negozio viene pagato per intero e nessuno lo sa; sui contanti l'avviso a nicola dice pure che la quota è già tolta",
+      "id": "R04-005",
+      "perche": "Dichiarata intera, ma il bonifico non si ferma: l'unico segnale è l'avviso (lib/stripe/payout.ts:3359-3375), che se la lettura degli amministratori cade resta una riga di log senza il ripiego per email, come già visto da K01."
+    },
+    {
+      "chiave": "api-backend|il «nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo",
+      "id": "R12-005",
+      "perche": "La chiave soloSeOrdineNonAnnullato si legge solo a app/api/cron/send-emails/route.ts:266 e nessun codice la scrive: l'email «Nuovo ordine» di un ordine annullato parte ancora (K03 non_regge, l'unione non cambia)."
+    },
+    {
+      "chiave": "deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
+      "id": "R01-001",
+      "perche": "La parte dichiarata fatta dice il falso: .github/workflows/ci.yml:1116-1118 scrive che una migrazione rinominata si applica come nuova, ma scripts/applica-migrazioni-mancanti.sh:235-241 la salta perché il nome è già registrato; il rilascio continua a non applicare le migrazioni (K04 non_regge)."
+    },
+    {
+      "chiave": "deploy-sre|il negozio di prova è ancora pubblico: su google, nella mappa del sito e nel conteggio dei negozi",
+      "id": "R01-006",
+      "perche": "Il filtro toglie solo l'id fisso del vecchio negozio di prova (app/sitemap.ts:18, app/about/page.tsx:40), che non è più quello pubblico: la mappa del sito e il conteggio di «Chi siamo» restano come prima (K04 non_regge)."
+    }
+  ],
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "Una vetrina con un blocco non valido si riapre senza quel blocco, e il primo «Salva» lo cancella senza dirlo",
+      "dimensione": "flussi-conversione",
+      "severita": "minore",
+      "file": "lib/store-site.ts:448-451",
+      "descrizione": "Le parti che normalizeSite scarta finiscono solo nel log (logger.warn), e l'editor (components/seller/site/SiteEditor.tsx:75) apre il sito già senza di loro. Il primo «Salva sito» le toglie dal database senza avvisare il negoziante; non verificato che l'editor le mostri altrove."
+    },
+    {
+      "titolo": "La scheda di un abbonamento di SDG promette il primo mese a metà anche a chi non ne ha diritto",
+      "dimensione": "microcopy",
+      "severita": "minore",
+      "file": "app/product/[id]/page.tsx:1138",
+      "descrizione": "Il riquadro nuovo usa FRASE_CONDIZIONI intera e non condizioniAbbonamento(), che toglie «Il primo mese costa la metà» quando lo sconto non vale (lib/agenzia/preventivo.ts:508-510). Manca anche la frase sulla commissione che resta sul venduto; è la stessa famiglia del residuo già noto di components/seller/AbbonamentiInBreve.tsx:30."
+    },
+    {
+      "titolo": "Un negozio approvato col pagamento fallito vede per un attimo «Scrivici» verso il modulo contatti invece dell'Aiuto",
+      "dimensione": "frontend-ux",
+      "severita": "minore",
+      "file": "components/seller/PianoNelProfilo.tsx:32-43",
+      "descrizione": "Il riquadro legge il profilo solo dalla memoria delle domande (enabled:false). Se la memoria è ancora vuota, aiutoAperto è falso e il link porta a /contact anche a un negozio approvato."
+    },
+    {
+      "titolo": "«Finito per oggi» e «Chiuso fino al» usano il giorno in cui la pagina è stata disegnata",
+      "dimensione": "frontend-ux",
+      "severita": "minore",
+      "file": "components/seller/StoreHoursEditor.tsx:63",
+      "descrizione": "Una pagina lasciata aperta oltre la mezzanotte, senza un nuovo disegno, scrive la chiusura sul giorno di ieri (riga 83), che conChiusure poi scarta (g >= oggi): il negoziante crede di aver chiuso e il negozio resta aperto. K03 l'aveva notato solo nel testo, senza registrarlo."
+    },
+    {
+      "titolo": "Al negozio senza conto dei pagamenti la spiegazione della cancellazione rinviata indica una sola strada: completare il conto",
+      "dimensione": "privacy-legale",
+      "severita": "minore",
+      "file": "app/api/cron/process-deletions/route.ts:898-899",
+      "descrizione": "Per PENDING_SELLER_ONBOARDING il testo chiede di finire il conto, cioè di dare altri dati a Stripe, e non offre la rinuncia alla somma né la chiusura da parte nostra. Spinge nella direzione opposta alla cancellazione che il negozio ha chiesto."
+    },
+    {
+      "titolo": "Due commenti dicono che l'avviso all'autore vale anche per la recensione, ma il codice la lascia fuori",
+      "dimensione": "privacy-legale",
+      "severita": "minore",
+      "file": "app/api/segnalazioni/esito/comunica.ts:32 · app/api/segnalazioni/route.ts:421",
+      "descrizione": "Il codice esclude apposta la recensione (comunica.ts:94-96), perché il suo avviso parte dalla rotta accogli. Chi si fida dei commenti crede che qui passi un avviso dovuto per il DSA che invece passa da un'altra parte."
+    },
+    {
+      "titolo": "Nella risposta del giro di notte delle cancellazioni il negozio in attesa si conta due volte",
+      "dimensione": "dati-analytics",
+      "severita": "minore",
+      "file": "app/api/cron/process-deletions/route.ts:458 · app/api/cron/process-deletions/route.ts:482",
+      "descrizione": "Il campo rinviate adesso comprende i negozi, che restano contati anche in rinviatePerOrdiniAperti. Fuori dalla rotta nessuno legge questi campi (grep), ma chi li somma li raddoppia."
+    },
+    {
+      "titolo": "Dopo un rimborso in contanti con la quota del negozio non scritta, l'avviso dà l'istruzione sbagliata in due casi",
+      "dimensione": "pagamenti-stripe",
+      "severita": "minore",
+      "file": "lib/stripe/payout.ts:3359-3381",
+      "descrizione": "Col bonifico già segnato fatto partono due avvisi per la stessa cifra: «riprendili dal negozio» e il debito scritto fra i suoi debiti (3377-3381), con il rischio di riprenderla due volte. Coi contanti pagati da Stripe l'avviso nuovo dice «versa X in meno» a un bonifico automatico: manca il controllo contantiPagabiliDaStripe che ha avvisaDellaQuotaDaTrattenere (2527-2530). Riletto dal controllore sulle righe citate."
+    },
+    {
+      "titolo": "Sopra la griglia c'è scritto 0 prodotti mentre sotto ci sono i prodotti simili",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "lib/queries/griglia-prodotti.ts:666",
+      "descrizione": "contaProdottiDellaGriglia filtra ancora con ilike, mentre la lettura usa i simili (righe 503-525). Con un filtro di novità, di prezzo massimo o di voto (components/ProductGrid.tsx:320 e 543) la pagina scrive «0 prodotti» sopra una griglia piena."
+    },
+    {
+      "titolo": "Le pagine prodotto dell'admin e del venditore condividono la memoria delle categorie, ma leggono colonne diverse",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/admin/products/new/page.tsx:45-47 · app/admin/products/[id]/edit/page.tsx:78-80",
+      "descrizione": "Le pagine admin usano la stessa chiave queryKeys.categories.form e leggono solo 4 colonne. Chi passa dall'admin al venditore entro 30 secondi riceve categorie senza l'obbligo alimentare: il modulo non lo mostra, anche se il server lo ferma comunque."
+    },
+    {
+      "titolo": "Con molti ordini annullati o storni falliti l'allarme operativo rischia di rimandare tutto a ogni giro",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/api/cron/operational-alerts/route.ts:1063-1071",
+      "descrizione": "Fino a 100 chiavi nuove per controllo finiscono nell'indirizzo di una sola lettura, circa 12 KB. Se il server la rifiuta, ogni allarme si rimanda a ogni giro; il limite di lunghezza non è verificato."
+    },
+    {
+      "titolo": "Il commento di sendEmail dice di sorvegliare una frase che sul sito vero non esce più",
+      "dimensione": "deploy-sre",
+      "severita": "minore",
+      "file": "lib/email/client.ts:97",
+      "descrizione": "Il commento consiglia di monitorare «[email] skipped» per accorgersi della posta spenta. In produzione il messaggio adesso è «[email] posta spenta» (riga 108): chi segue quel consiglio non vede niente."
+    }
+  ],
+  "file_toccati": 136,
+  "file_guardati": 89,
+  "file_non_guardati": "47 su 136. I 12 referti dei riparatori in .riparazione/ non sono codice: li ho letti dalla cartella della campagna. 35 file di prova tests/unit/riparazione-* non sono stati riletti riga per riga, perché li hanno già eseguiti i collaudatori K01-K04 e girano dentro npm run verify su questo albero. Sono stati letti per intero o negli import tutti i file di codice e configurazione (70, compreso package-lock.json: cambia solo terser da 5.51.2 a 5.51.4), le prove SQL e le prove dei gruppi privacy, rilascio e database e flussi.",
+  "note": [
+    "Le 7 voci rosse confermano verdetti già dati dai collaudatori (K01, K03, K04): l'unione dei rami non ne cambia nessuna, e nessuna riparazione dell'onda rompe quella di un'altra sessione. Nessun file è stato toccato da due sessioni.",
+    "Nessun difetto nuovo grave o bloccante: i 12 nuovi sono tutti minori. Il difetto noto della chat (app/messages/[id]/page.tsx:231-233) non è stato ritrovato nei pezzi letti.",
+    "Le 9 voci tolte col revert e R01-009, R01-011 (fuori dal ramo) non sono state giudicate.",
+    "Prove SQL sul Postgres 16 locale del contenitore: 297 migrazioni applicate su 297, 162 file di controlli RLS verdi su 162. Nessun accesso al database di produzione né agli strumenti di Supabase, Vercel e Stripe, né mio né dei subagenti.",
+    "usage.cost_usd non compare in get_session di questa sessione: il costo non si è potuto leggere."
+  ],
+  "conto": {
+    "subagenti": 7,
+    "token_stimati": 665642,
+    "nota": "token dei 7 subagenti misurati dalle notifiche; i token della sessione del controllore non sono compresi"
+  }
+}
