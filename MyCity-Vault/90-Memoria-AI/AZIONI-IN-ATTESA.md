@@ -239,6 +239,57 @@ Dettagli: testo nella sezione 1 di `consegne/strategia/2026-12-04-negozi-tramite
 
 ---
 
+### 🔴 #314 — Firma la regola di neutralità per l'anno delle elezioni comunali · ⏳ accodata 2026-12-04 17:00 · @ad
+
+**In parole semplici.** Fra metà aprile e metà giugno 2027 si vota per il Comune. La regola ha quattro righe. Stessi dati a maggioranza e opposizione. Niente eventi o foto col Comune da fine febbraio al voto. Nessun candidato usa il nome di MyCity. Gli accordi si fanno con le associazioni. Esempio: un candidato chiede i numeri dei negozi per un comizio, e li riceve come chiunque altro.
+
+**Cosa cambia per te.** Nessuno può dire che MyCity sta con qualcuno, e il lavoro regge a un cambio di giunta.
+
+**Cosa devi fare tu.** Scrivere «ok 314».
+
+**Cosa non ho verificato.** Il giorno del voto non è fissato: fine febbraio è una data prudente.
+
+Cosa cambia: MyCity resta fuori dalla campagna elettorale.
+Se va bene: la regola entra nel registro dei fatti (`istituzioni.neutralita-elezioni-2027`).
+
+Dettagli: sezioni 5 e 10 di `consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md`.
+
+---
+
+### 🟡 #313 — Fai preparare «il conto del commercio», senza pubblicarlo · ⏳ accodata 2026-12-04 17:00 · @bi-lead
+
+**In parole semplici.** È un resoconto ogni tre mesi dei negozi di Piacenza su MyCity: quanti sono, quanti ordini, quanti euro spesi in città, via per via. Solo numeri sommati, e una via solo se ha almeno cinque negozi. Esempio: a maggio dice quanti negozi del centro vendono anche online.
+
+**Cosa cambia per te.** Ai piani alti porti una cosa da dare, uguale per tutti.
+
+**Cosa devi fare tu.** Scrivere «ok 313». Preparo il modello sui dati veri, privato, e faccio controllare il contratto coi negozi. Pubblicarlo è un'altra carta, con almeno dieci negozi vivi.
+
+**Cosa non ho verificato.** Se il contratto coi negozi permette già di usare i numeri sommati.
+
+Cosa cambia: il numero che manca agli enti è pronto.
+Se va bene: ti porto una prova privata del primo resoconto.
+
+Dettagli: sezione 7 del documento dei piani alti. Parere sul contratto: @legale-privacy. Dati in sola lettura da `orders` e `profiles`.
+
+---
+
+### 🔴 #311 — Telefona in una settimana alle quattro associazioni e alla Camera, per ascoltarle · ⏳ accodata 2026-12-04 17:00 · @relazioni-istituzionali
+
+**In parole semplici.** Prima di proporre qualcosa, chiediamo cosa devono dimostrare quest'anno. Sono cinque telefonate nella stessa settimana: i direttori di Unione Commercianti, Confesercenti, CNA e Libera Artigiani, e il Punto Impresa Digitale della Camera. Nelle associazioni decide il direttore. Esempio: chiedi venti minuti al direttore e fai le cinque domande, sempre le stesse.
+
+**Cosa cambia per te.** Sapremo cosa vuole ogni ente, e nessuna associazione si sentirà seconda.
+
+**Cosa devi fare tu.** Scrivere «ok 311». Allarga la carta #316: quelle telefonate restano, con le sue condizioni.
+
+**Cosa non ho verificato.** I nomi dei direttori vengono da fonti fino a luglio 2026: possono essere cambiati.
+
+Cosa cambia: entro l'11 dicembre sappiamo cosa deve dimostrare ogni ente.
+Se va bene: scrivo le risposte nel quaderno del reparto.
+
+Dettagli: sezioni 4 e 8 del documento dei piani alti; i nomi solo sulla pagina di Nicola. Prima la telefonata, l'email solo se la chiedono.
+
+---
+
 ### 🔴 #304 — Decidi come chiudere la falla di privacy trovata dalla radiografia · ⏳ accodata 2026-12-04 17:35 · @ad
 
 **In parole semplici.** La radiografia del 4 dicembre ha trovato una falla che riguarda i dati di una persona. I dettagli non li scrivo qui, perché questo deposito è pubblico. Te li dice l'AD in chat, quando li chiedi.
@@ -1218,65 +1269,14 @@ Contenuto: `consegne/audit/2026-10-25-consumo-token.md`.
 - **Due modelli email.** Oggi chi chiede la nuova password dal computer e apre l'email dal telefono non riesce a cambiarla. Con i modelli nuovi ci riesce.
 - **Un file da lanciare nel database.** Il controllo della pagina del fattorino entra anche nel database: un ordine in contanti non si chiude come consegnato senza l'incasso confermato.
 
-**Cosa devi fare tu, solo dopo che la #206 è online.** I passi esatti sono nel referto `consegne/audit/2026-10-16-prima-ondata-sito.md`, alla sezione «I passi dopo l'unione»: i due collegamenti da incollare e il nome del file. Il file si può lanciare due volte senza danni, ma non prima della pubblicazione.
+**Cosa devi fare tu, solo dopo che la #206 è online.** Su Supabase controlla che «Site URL» sia l'indirizzo vero, col «www». Poi in Authentication → Emails → Templates metti il primo collegamento in «Reset Password» e il secondo in «Confirm signup»:
 
-**Se va bene:** chiudo i due difetti dopo la prova vera, la password chiesta dal computer e cambiata dal telefono.
-
----
-
-### 🔴 #201 — Cancella il «Panificio Demo»: è una tua prova, e i clienti lo vedono come un negozio vero · ⏳ accodata 2026-10-10 12:05
-
-> ⏰ **2026-10-27 15:20 — Hai scritto che l'hai creato tu e che si può cancellare.** Il comando è qui sotto, pronto. L'ho controllato in sola lettura: niente ordini, recensioni, conversazioni o file collegati.
-
-**In parole semplici.** Il «Panificio Demo» è un account di prova con 4 prodotti, approvato come un negozio vero. Il comando toglie in un colpo solo i 4 prodotti, il negozio e l'account.
-
-**Cosa cambia:** sul sito resta solo Pane Quotidiano, coi suoi 5 prodotti. La cancellazione non si può annullare: il negozio di prova non torna più.
-
-**Cosa devi fare tu.** Apri Supabase, poi «SQL Editor». Incolla il comando e premi «Run». Deve uscire una riga sola: 4 prodotti, «Panificio Demo» e l'indirizzo seller.demo@piacenza-demo.local. Se esce un errore, mandami la foto e non riprovare.
-
-```sql
-with prodotti as (
-  delete from public.products
-  where seller_id = '44444444-4444-4444-4444-aaaaaaaa0001'
-  returning name
-),
-negozio as (
-  delete from public.profiles
-  where id = '44444444-4444-4444-4444-aaaaaaaa0001'
-  returning store_name
-),
-account as (
-  delete from auth.users
-  where id = '44444444-4444-4444-4444-aaaaaaaa0001'
-  returning email
-)
-select
-  (select count(*) from prodotti) as prodotti_cancellati,
-  (select store_name from negozio) as negozio_cancellato,
-  (select email from account) as account_cancellato;
+```
+{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery
+{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup&next={{ .RedirectTo }}
 ```
 
-**Se va bene:** scrivimi «fatto 201» e lo ricontrollo nel database.
-
-**Cosa non ho verificato:** se nel magazzino delle foto ci sono immagini del negozio salvate con un nome diverso dal suo codice. Col suo codice non ne ho trovata nessuna.
-
-> 📜 **Storia.** 12/10 17:55: l'account nasce il 5/9 da un programma, insieme ad altri due di prova; il 7/9 alle 21:37 qualcuno ci entra, tre minuti dopo un accesso dal tuo account. 26/10 09:05: hai detto di toglierlo prima della chiave. 27/10: hai confermato che eri tu.
-
----
-
-### 🔴 #195 — Metti su Vercel la variabile del mittente delle email, prima di unire · ⏳ accodata 2026-09-06 19:10
-
-**In parole semplici.** Da oggi, se manca l'indirizzo da cui partono le email, la posta non parte più in silenzio da un mittente finto: si ferma e lo scrive nel semaforo della salute. È la scelta giusta, perché una posta che parte da un dominio inventato viene buttata dal destinatario e noi non lo sappiamo.
-
-**Cosa cambia:** ha lo stesso rovescio della card #193. Se quella variabile in produzione non c'è, dopo l'unione le email di servizio smettono di partire — conferma d'ordine, ordine pronto, ordine consegnato.
-
-**C'è un motivo concreto per sospettare che manchi.** Il manuale del progetto insegna da sempre il nome `RESEND_FROM_EMAIL`. Il codice legge `RESEND_FROM`. Chi ha configurato Vercel leggendo il manuale ha messo il nome sbagliato.
-
-**Cosa devi fare tu.** Su Vercel, progetto `mycity`, Settings, Environment Variables: controlla che fra quelle di Production ci sia `RESEND_FROM`, con dentro un indirizzo su un dominio che Resend ha verificato. Se trovi `RESEND_FROM_EMAIL`, è quello il problema: va aggiunta quella giusta.
-
-Te lo chiedo perché da qui le variabili di Vercel non le posso leggere.
-
-**Se va bene:** unisco, e il semaforo della salute inizia a sorvegliare quella variabile da solo.
+**Se va bene:** chiudo i due difetti dopo la prova vera, la password chiesta dal computer e cambiata dal telefono.
 
 ---
 

@@ -154,6 +154,9 @@ const DESTINAZIONE = [
   ["consegne/marketplace/", "business"],
   ["consegne/video/", "business"],
   ["creativi/", "business"],
+  // 4/12/2026 — le ricerche grezze sul business: i due studi di agosto che reggono CONTESTO_BUSINESS e
+  // le note sugli enti di Piacenza della #1211. Sono materiale di partenza della strategia, non della macchina.
+  ["docs/ricerca/", "business"],
   // Il vault di Nicola: strategia, mercato, prodotto, soldi, piani. È il pensiero SULL'AZIENDA.
   ["MyCity-Vault/01-Strategia/", "business"],
   ["MyCity-Vault/02-Mercato/", "business"],

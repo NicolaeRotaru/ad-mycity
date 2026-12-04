@@ -1,31 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-04 22:00",
+  "aggiornato": "2026-12-04 22:54",
   "scansioni": [
-    {
-      "quando": "2026-09-06 21:44",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "La cintura che doveva impedire di restituire due volte lo stesso buono non esiste nel database"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "ca1ba12cb006",
-        "app/api/stripe/webhook/route.ts": "8e50c72b7d1d",
-        "lib/stripe/client.ts": "177c8a2efcfb",
-        "lib/stripe/payout.ts": "71729767c456",
-        "lib/stripe/webhook/comune.ts": "e9b610ac833f",
-        "lib/stripe/webhook/ordini.ts": "56c4d99cf860",
-        "lib/stripe/webhook/rimborsi.ts": "e27d250385d0",
-        "lib/stripe/webhook/sponsorizzati.ts": "4d94962f2ce8",
-        "lib/stripe/webhook/trasferimenti.ts": "c7efba17da88"
-      }
-    },
     {
       "quando": "2026-09-06 21:44",
       "casa": "marketplace",
@@ -7985,6 +7961,20 @@
       "nota": "",
       "file": {
         "lib/digitalizzazione/dodici-voci.ts": "8841cbb7369d"
+      }
+    },
+    {
+      "quando": "2026-12-04 22:54",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "940285ffa976"
       }
     }
   ]
