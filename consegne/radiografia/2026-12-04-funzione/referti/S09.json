@@ -1,20 +1,268 @@
 {
   "sessione": "S09",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 12:45",
+  "aggiornato": "2026-12-04 13:00",
   "finita": false,
-  "lotti": [{ "id": "L01", "esito": "non_fatto", "perche": "in corso" }],
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "app/admin/segnalazioni/page.tsx",
+      "app/api/segnalazioni/route.ts",
+      "app/api/admin/segnalazioni/accogli/route.ts",
+      "app/api/segnalazioni/esito/comunica.ts",
+      "migrations/999zo_le_recensioni_si_nascondono.sql",
+      "lib/storage/foto-del-reso.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "1-907"
+      },
+      {
+        "file": "lib/account/cancellazione.ts",
+        "righe": "1230-1488"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "130-146"
+      },
+      {
+        "file": "app/privacy/page.tsx",
+        "righe": "186-279"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "380-392"
+      },
+      {
+        "file": "app/terms/page.tsx",
+        "righe": "505-560"
+      },
+      {
+        "file": "migrations/039_reviews_bucket.sql",
+        "righe": "1-40"
+      },
+      {
+        "file": "migrations/070_storage_and_rls_hardening.sql",
+        "righe": "35-70"
+      },
+      {
+        "file": "lib/storage/regole-secchi.ts",
+        "righe": "88-155"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "righe": "1726-1745"
+      },
+      {
+        "file": "lib/admin/segnalazioni-testi.ts",
+        "righe": "37-40"
+      },
+      {
+        "file": "lib/storage/carica-immagine.ts",
+        "righe": "112-112"
+      },
+      {
+        "file": "lib/storage/carica-immagine.ts",
+        "righe": "133-133"
+      },
+      {
+        "file": "scripts/backup-db.sh",
+        "righe": "410-422"
+      },
+      {
+        "file": "migrations/124_radiografia_21_agosto.sql",
+        "righe": "370-405"
+      },
+      {
+        "file": "migrations/127_minori_22_agosto.sql",
+        "righe": "845-880"
+      },
+      {
+        "file": "tests/unit/ondata3-le-recensioni-si-nascondono.test.ts",
+        "righe": "1-216"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "tests/unit/ondata3-le-recensioni-si-nascondono.test.ts",
+        "comando": "npx vitest run tests/unit/ondata3-le-recensioni-si-nascondono.test.ts tests/unit/ondata3-recensione-nascosta-dal-pannello.test.tsx tests/unit/onda3-le-foto-dei-resi-nel-magazzino-chiuso-davvero.test.ts",
+        "esito": "3 file, 17 casi verdi"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "lib/account/cancellazione.ts righe 907-1230 (cassa in contanti, cancellazione verso Stripe)",
+        "perche": "fuori dal diff della funzione e dalla lente privacy"
+      },
+      {
+        "cosa": "lib/privacy/potature-ritenzione.ts",
+        "perche": "la potatura gira a orario: la guarda S08"
+      },
+      {
+        "cosa": "components/Segnala.tsx, il modulo pubblico di segnalazione",
+        "perche": "non toccato dal diff della funzione"
+      },
+      {
+        "cosa": "il database di prova (Postgres locale con harness)",
+        "perche": "non serviva: le regole SQL nuove le ha già provate S05"
+      },
+      {
+        "cosa": "la conservazione delle foto dei resi nelle copie notturne",
+        "perche": "perimetro deploy-sre, fuori profilo"
+      },
+      {
+        "cosa": "app/api/account/export/route.ts letto solo con grep su reviews, segnalazioni, returns",
+        "perche": "bastava sapere se l'esportazione dei dati include le nuove colonne"
+      },
+      {
+        "cosa": "la prova vitest dei tre gravi (l01-recensione-nascosta.test.ts)",
+        "perche": "vive nello scratchpad della sessione, non nel sito: esito 4 rossi su 4, riportato nei difetti"
+      }
+    ]
   },
-  "difetti": [],
+  "difetti": [
+    {
+      "id": "S09-001",
+      "trovato_da": "L01",
+      "riservato": true,
+      "titolo": "Falla di sicurezza da chiudere (privacy): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "file": "(nel referto privato)",
+      "severita": "grave",
+      "dimensione": "privacy-legale",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "verificato": false,
+      "verificato_da": "(nel referto privato)"
+    },
+    {
+      "id": "S09-002",
+      "trovato_da": "L01",
+      "dimensione": "privacy-legale",
+      "titolo": "Chi ha scritto una recensione nascosta dallo staff legge solo «non si vede più»: niente motivo e niente modo di contestare",
+      "severita": "grave",
+      "file": "app/api/admin/segnalazioni/accogli/route.ts:74-86 · app/api/admin/segnalazioni/accogli/route.ts:50-52 · app/api/segnalazioni/esito/comunica.ts:195-208 · app/admin/segnalazioni/page.tsx:230-242 · lib/admin/segnalazioni-testi.ts:37-40 · app/terms/page.tsx:539-550",
+      "descrizione": "Accogliere una segnalazione su una recensione la nasconde. Il motivo dello staff (almeno 20 caratteri, inviato da page.tsx:236) finisce in motivo_nascosta (accogli/route.ts:50-52). All'autore arriva però un testo fisso (accogli/route.ts:79-81): «Abbiamo ricevuto una segnalazione e l'abbiamo controllata. La tua recensione ora non si vede più. Se pensi che sia un errore, scrivici.» Mancano il motivo, la base (Termini o legge) e dove e entro quando contestare. Il testo COME_CONTESTARE (segnalazioni-testi.ts:37-40), che segnalante e venditore ricevono, qui non c'è. comunicaEsito non ha un canale per l'autore di una recensione: comunica.ts:195-208 avvisa solo per prodotto e negozio, per il resto risponde 'non_previsto'. I Termini (16-bis, righe 539-550) promettono una misura «per iscritto e motivata» e il riesame solo al Venditore.",
+      "impatto": "Il 10/12 un cliente lascia 1 stella sul panettone di Pane Quotidiano. Il negozio la segnala come «ingannevole» e lo staff la accoglie scrivendo «recensione non genuina». Il cliente legge solo «non si vede più… scrivici»: non sa perché, né dove contestare, né entro quando. L'art. 17 del DSA (motivazione della decisione) vale per ogni servizio di hosting, microimprese comprese, e qui manca per ogni recensione nascosta.",
+      "fix": "Nella notifica 'togli' di nascondiORimetti mettere il motivo salvato (motivo_nascosta), la base («Termini, sez. 11 e 16-bis» o la legge) e COME_CONTESTARE. Meglio: un canale «autore del contenuto» in comunicaEsito, per recensione e domanda, con la stessa memoria unaVolta. Nei Termini 16-bis estendere «Cosa succede» e «Riesame» a chi scrive recensioni e domande.",
+      "causa_radice": "L'esito motivato è nato per il venditore. Le recensioni nascoste (3/12) hanno una notifica scritta a parte, senza il testo dell'esito. È la stessa classe della voce aperta sulle domande sotto i prodotti tolte senza motivo: conviene riparare le due insieme.",
+      "prova": "cd marketplace && npx vitest run --config <scratchpad>/l01/vitest.l01.config.ts -t 'L01-D2' (prova nello scratchpad: chiama la rotta accogli con un database finto e legge la notifica all'autore)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO: «expected 'Abbiamo ricevuto una segnalazione e l…' to contain 'La foto ritrae il commesso con un insulto scritto sopra: molestia.'»; testo arrivato: «Abbiamo ricevuto una segnalazione e l'abbiamo controllata. La tua recensione ora non si vede più. Se pensi che sia un errore, scrivici.»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S09-003",
+      "trovato_da": "L01",
+      "dimensione": "privacy-legale",
+      "titolo": "Dopo «Rimetti visibile» o una decisione cambiata in «respinta», chi ha segnalato una recensione legge il contrario di quello che è online",
+      "severita": "grave",
+      "file": "app/admin/segnalazioni/page.tsx:97-109 · app/admin/segnalazioni/page.tsx:142-154 · app/admin/segnalazioni/page.tsx:171-245 · app/api/admin/segnalazioni/accogli/route.ts:112-114 · app/api/segnalazioni/route.ts:352-355 · app/api/segnalazioni/esito/comunica.ts:51-54",
+      "descrizione": "Due strade, stessa rottura. (1) «Rimetti visibile» (page.tsx:97-109 e 142-154) chiama accogli con azione 'rimetti'. La rotta (accogli/route.ts:112-114) rimette online la recensione senza leggere né cambiare lo stato della segnalazione e senza scrivere al segnalante: la segnalazione resta «accolta» e l'ultima email del segnalante dice «il contenuto è stato rimosso» (comunica.ts:52). Il bottone compare su ogni segnalazione di quella recensione, anche su una seconda ancora «ricevuta». (2) Se lo staff cambia una decisione da «accolta» a «respinta», per esempio dopo il riesame, decidi gestisce solo 'accolta' (page.tsx:176-245) e non rimette visibile la recensione; la PATCH non controlla niente per 'respinta' (route.ts:355: if (!s || s.stato !== 'accolta') return null). Parte quindi «respinta: il contenuto resta online» con la recensione ancora nascosta.",
+      "impatto": "Il 12/12 una cliente segnala una recensione che insulta il commesso: è accolta e lei riceve «il contenuto è stato rimosso». Il 15/12 l'autore protesta e l'admin preme «Rimetti visibile»: la recensione torna online, la segnalante non lo sa, e il registro delle segnalazioni (la base della trasparenza DSA) dice ancora «accolta». Se l'admin registra invece «respinta», la segnalante legge «resta online» mentre la recensione è nascosta, e l'autore non lo sa.",
+      "fix": "Rendere «rimetti» una decisione vera: la rotta legge la segnalazione, accetta il rimetti solo con una motivazione, cambia lo stato e fa ripartire comunicaEsito. Nella pagina, passare da 'accolta' a 'respinta' su una recensione chiama prima 'rimetti', come 'accolta' chiama 'togli'. Nella PATCH, per 'respinta' fermarsi con 409 se il contenuto è ancora nascosto o tolto. «Rimetti visibile» con una conferma, e solo sulla segnalazione che l'ha nascosta.",
+      "causa_radice": "Lo stato della segnalazione e la visibilità della recensione sono due interruttori separati, e nessuno li tiene allineati. Il controllo «prima di dire, verifica» (contenutoAncoraOnline) esiste solo per 'accolta'.",
+      "prova": "cd marketplace && npx vitest run --config <scratchpad>/l01/vitest.l01.config.ts -t 'L01-D3' (prova nello scratchpad: PATCH con stato 'respinta' su recensione nascosta, e accogli con azione 'rimetti', con un database finto)",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "ROSSO 2 su 2. (a) Con nascosta_il='2026-12-03T10:00:00Z' e stato 'respinta': STATUS 200, email al segnalante «Decisione: respinta: il contenuto resta online.». (b) Dopo 'rimetti': nascosta_il=null, segnalazione ancora 'accolta', nessun aggiornamento della segnalazione, nessuna email al segnalante.",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S09-004",
+      "trovato_da": "L01",
+      "dimensione": "privacy-legale",
+      "titolo": "Una recensione nascosta resta nel database senza scadenza, con il motivo e chi l'ha nascosta, e l'informativa non lo dice",
+      "severita": "minore",
+      "file": "migrations/999zo_le_recensioni_si_nascondono.sql:4-8 · migrations/999zo_le_recensioni_si_nascondono.sql:15-20 · app/privacy/page.tsx:145 · app/privacy/page.tsx:186-279",
+      "descrizione": "La 999zo tiene la recensione nascosta nel database con data, autore della decisione (nascosta_da) e motivo (motivo_nascosta), senza scadenza. Nessuna potatura la tocca: si ripulisce solo quando l'autore cancella l'account. L'informativa nomina le recensioni solo fra i «Contenuti generati dall'utente» (riga 145); la tabella dei tempi (righe 186-279) non ha una riga per le recensioni né per i contenuti tolti per moderazione. Mancano la finalità nuova (tenere la prova della decisione), la base giuridica e la durata.",
+      "impatto": "Una recensione nascosta il 4/12/2026 con motivo «scritta dal titolare del negozio concorrente» è ancora leggibile dallo staff nel 2030. L'autore che legge l'informativa non trova che esiste ancora, perché e fino a quando (art. 13.2.a GDPR).",
+      "fix": "Aggiungere alla tabella dei tempi una riga «Recensioni e domande tolte dopo una segnalazione»: base (DSA art. 17, interesse a rendere conto della decisione) e durata (per esempio 12 mesi dalla decisione, come le segnalazioni; poi testo e foto azzerati). Aggiungere la potatura che la mantiene.",
+      "causa_radice": "La regola «non si cancella, si archivia» è stata applicata alle recensioni senza decidere per quanto si archivia né scriverlo.",
+      "prova": "leggere migrations/999zo_le_recensioni_si_nascondono.sql:4-20 (colonne senza scadenza) e app/privacy/page.tsx:186-279 (nessuna riga per recensioni o contenuti tolti)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S09-005",
+      "trovato_da": "L01",
+      "dimensione": "privacy-legale",
+      "titolo": "Nel pannello lo staff decide se nascondere una recensione vedendo testo e voto ma non le sue foto",
+      "severita": "minore",
+      "file": "app/api/segnalazioni/route.ts:452-466 · app/admin/segnalazioni/page.tsx:86 · app/admin/segnalazioni/page.tsx:125-141",
+      "descrizione": "La GET riscritta nel diff (leggiRecensione, route.ts:452-466) legge solo product_id/store_id, rating, comment, created_at e nascosta_il, non photo_urls. La scheda (page.tsx:125-141) mostra voto, data, link e testo. Una segnalazione contro la foto di una recensione («odio_o_molestie», «proprieta_intellettuale») si decide, e da oggi si accoglie nascondendo, senza vedere l'oggetto segnalato: per vederla bisogna aprire il prodotto.",
+      "impatto": "Una recensione con testo innocuo («ottimo!») e una foto che ritrae una persona riconoscibile viene segnalata. Lo staff vede «ottimo!», la respinge, e la foto resta in vetrina.",
+      "fix": "Aggiungere photo_urls alla lettura della GET (filtrata con fotoDiCasa) e mostrare le miniature nella scheda RecensioneDaDecidere.",
+      "causa_radice": "La lettura per lo staff è stata copiata dai campi di testo; le foto vivono in un'altra colonna.",
+      "prova": "leggere app/api/segnalazioni/route.ts:452-466 (la select di leggiRecensione non ha photo_urls) e app/admin/segnalazioni/page.tsx:125-141 (la scheda non mostra foto)",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
   "scartati": [],
   "regressioni": [],
   "ricontrolli": [],
-  "prove_per_la_palestra": [],
+  "prove_per_la_palestra": [
+    {
+      "id": "S09-P001",
+      "funzione": "rimettere visibile una recensione dopo il riesame",
+      "chi": "admin",
+      "file": "app/admin/segnalazioni/page.tsx",
+      "dati_di_prova": "ambiente di prova (mai produzione): una segnalazione accolta su una recensione di prova, con l'email di un segnalante di prova",
+      "passi": "1) premi «Rimetti visibile» sotto la recensione; 2) guarda lo stato della segnalazione; 3) controlla la casella del segnalante; 4) in un'altra scheda cambia la decisione da Accolta a Respinta e registra",
+      "atteso": "lo stato cambia e il segnalante riceve un esito nuovo e vero; con «Respinta» la recensione torna online prima che parta «resta online»",
+      "limite": "nessuno"
+    },
+    {
+      "id": "S09-P002",
+      "funzione": "avviso all'autore di una recensione nascosta",
+      "chi": "cliente",
+      "file": "app/api/admin/segnalazioni/accogli/route.ts",
+      "dati_di_prova": "un cliente di prova autore di una recensione segnalata e accolta",
+      "passi": "apri la campanella dopo che lo staff ha accolto la segnalazione",
+      "atteso": "la notifica dice perché la recensione è stata nascosta, su quale base, e come e entro quando contestare",
+      "limite": "nessuno"
+    }
+  ],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 1,
+    "permesso_regista": null,
+    "usd": null,
+    "usd_perche": null,
+    "token_sessione": {},
+    "token_subagenti": {},
+    "nota": ""
+  }
 }
