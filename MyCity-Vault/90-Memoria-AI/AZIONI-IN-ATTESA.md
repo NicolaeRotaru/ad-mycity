@@ -2077,6 +2077,17 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Cosa cambia:** ogni cosa che esce porta le regole dell'esperto, cioè colori, consensi e nessun numero inventato. Costa di più: ogni chiamata legge il mansionario e il quaderno dell'esperto, da 35 a 100 mila token.
 - **Se va bene:** rispondi «sì alla regola» e la scrivo nel manuale con una richiesta di unione.
 
+## Scegli i volantini e il borsone da stampare, poi portali in copisteria (aggiunta 2026-12-04 01:10)
+- **Reparto:** @designer, con @marketing, @direttore-creativo e @qa-designer.
+- **Colore:** 🔴. Si spendono soldi veri per la stampa, e il materiale va in giro per la città.
+- **Contenuto:** i file sono in `creativi/stampa-2026-12/pdf-per-tipografia/` e le anteprime in `creativi/stampa-2026-12/anteprime/`. Il riepilogo è in `consegne/marketing/2026-12-03-volantini-borsone/04-consegna.md`.
+  - Volantino da banco A6, 300 copie. Bacheca A4 con 5 strisce da strappare, 40 fogli. Passanti A6, 500 copie. Sono le tirature proposte da @marketing: i prezzi li dà la copisteria.
+  - Si stampa la serie «oggi», senza consegna né contanti, finché il sito non prende ordini. La serie «a sito aperto» si stampa all’apertura.
+  - Borsone: consigliata la versione a un colore, terracotta su tela naturale. Prima servono le misure vere dal fornitore, soprattutto dove cade la piega del lato.
+  - Prima della tiratura: stampa una prova al 100% e leggi i QR con due telefoni a 20, 30 e 50 cm.
+- **Cosa cambia:** a Piacenza girano i primi materiali di MyCity, con un QR diverso per ogni pezzo. Così sapremo quale porta più visite al sito.
+- **Se va bene:** dopo 14 giorni guardo quante visite ha portato ogni pezzo, ogni 100 copie distribuite. Poi ti dico cosa ristampare e cosa togliere.
+
 ---
 
 ## Scegli cosa fare del controllo sui fogli della visita, bocciato tre volte (aggiunta 2026-12-03 23:25)
