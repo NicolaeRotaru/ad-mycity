@@ -2154,6 +2154,17 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
+## Scegli cosa fare del controllo dei tagli nei reel, bocciato tre volte (aggiunta 2026-12-04 18:30)
+- **Reparto:** @ai-video, con @qa.
+- **Colore:** 🟡. Cambia uno strumento della macchina, non tocca soldi, negozi o clienti.
+- **Il perché:** il programma che misura i reel ha passato il terzo collaudo su tutte le regole tranne due: il gancio e il ritmo, cioè i tagli. Esempio: se la camera trema di 2 pixel, un titolo che compare sulla prima foto conta come un taglio, e un reel lento esce verde. Al terzo rosso scegli tu.
+- **Contenuto:** le tre strade sono in fondo al referto, creativi/studio-social/test/collaudi/collaudo-3-controlla-reel.md. Consiglio «restringi».
+  - **Restringi.** Le regole che reggono decidono da sole da subito: durata, formato, audio, volume. Gancio e ritmo diventano un avviso «da guardare a occhio», finché non passano un collaudo coi casi scomodi.
+  - **Semplifica.** Gancio e ritmo si misurano solo sulle foto e sulle clip a tutto schermo. Sugli altri formati il programma scrive «non misurato».
+  - **Continua.** Un quarto giro di riparazione sui tagli, con un nuovo collaudo.
+- **Cosa cambia:** con «restringi» nessun reel lento passa per un verde sbagliato. Costa un'occhiata ai tagli su ogni reel prima di pubblicarlo.
+- **Se va bene:** rispondi «restringi», «semplifica» o «continua».
+
 ## Guarda il video per far entrare i negozi e scegli la voce (aggiunta 2026-12-04 18:12)
 - **Reparto:** @ai-video, con @regista-virale, @montatore-video, @direttore-creativo e @qa-designer.
 - **Colore:** 🔴. Il video esce in pubblico, e sopra ci vanno 21 € di pubblicità. La tua voce o la tua faccia in una pubblicità sono una tua firma.

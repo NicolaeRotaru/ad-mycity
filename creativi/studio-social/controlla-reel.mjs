@@ -57,6 +57,17 @@
 // avvicinamento sotto il 10% (il titolare che parla, montato a salti: si usa --piano-sequenza), i montaggi che alternano
 // due immagini ogni 0,3 s, gli scorrimenti e le sfocature oltre il secondo, le dissolvenze fra due foto quasi uguali.
 // Un riquadro che compare sopra una clip che si MUOVE può ancora contare come taglio: il resto dell'immagine non è identico.
+//
+// TERZO COLLAUDO, 4/12/2026 sera: rosso su gancio e ritmo (referto in test/collaudi/collaudo-3-controlla-reel.md).
+// Finché Nicola non sceglie fra restringere, semplificare e continuare, un verde o un rosso su gancio e ritmo in
+// questi formati si guarda a occhio prima di fidarsi:
+//   - verso il VERDE (il peggiore): un riquadro col titolo sulla prima foto con la camera che trema di 2-3 px o uno
+//     zoom dell'1-3% conta come taglio (T3); un numero grande che compare su una scheda a tinta unita, sopra il 10%
+//     dell'immagine, conta come taglio (T4);
+//   - verso il ROSSO: schede di colori diversi con un titolo o un logo perdono i tagli, perché il programma decide
+//     «è cambiata solo la luce» (T1); bande o cornici fisse con scritte fanno sparire gli stacchi (T2).
+// Fuori da questi formati, cioè foto o clip a tutto schermo con stacchi o dissolvenze fino a 1 s, i tre collaudi
+// non hanno trovato errori. Le altre regole (durata, risoluzione, tracce, muto, volume, nero, file rotto) reggono.
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
