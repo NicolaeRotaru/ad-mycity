@@ -19,7 +19,7 @@ import { spawn, spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { controllaPiano } from './lib/piano.mjs';
 import { preparaLavoro } from './lib/lavoro.mjs';
-import { controllaTetto, leggiTetto } from './lib/conto.mjs';
+import { controllaTetto, leggiTetto, controllaPrezzoOra, controllaMinuti } from './lib/conto.mjs';
 import { controllaGrafo } from './lib/comfy.mjs';
 import { monta, controllaReel, controllaFile, NonSiMonta } from './lib/montaggio.mjs';
 
@@ -214,14 +214,33 @@ async function principale(argv) {
     const { piano, cartellaPiano } = leggiPiano(file);
     if (!stampaControllo(piano, cartellaPiano)) return 1;
     const tetto = leggiTetto(o.tetto); // «2,5» vale come 2.5 (G17)
-    const lavoro = preparaLavoro(piano, { tetto: Number.isFinite(tetto) && tetto > 0 ? tetto : null });
-    console.log(`💶 preventivo: ${preventivoLeggibile(lavoro.preventivo)}`);
+    // il prezzo all'ora della scheda che si noleggia: il preventivo e i minuti si contano a quel prezzo, non a quello di serie (collaudo bis, S6)
+    const prezzoOra = o['prezzo-ora'] === undefined ? undefined : leggiTetto(o['prezzo-ora']);
+    if (prezzoOra !== undefined) {
+      const errPrezzo = controllaPrezzoOra(prezzoOra);
+      if (errPrezzo) { console.log(`❌ ${errPrezzo}`); return 1; }
+    }
+    const lavoro = preparaLavoro(piano, { tetto: Number.isFinite(tetto) && tetto > 0 ? tetto : null, scheda: prezzoOra === undefined ? undefined : { prezzoOra } });
+    console.log(`💶 preventivo${prezzoOra === undefined ? ' (a 0,45 $/ora, il prezzo di serie: se la scheda costa altro passa --prezzo-ora)' : ` a ${prezzoOra} $/ora`}: ${preventivoLeggibile(lavoro.preventivo)}`);
     const errTetto = controllaTetto(lavoro.preventivo, tetto);
     if (errTetto) { console.log(`❌ ${errTetto}`); return 1; }
+    const errMinuti = controllaMinuti(lavoro.preventivo, tetto, lavoro.scheda.prezzoOra);
+    if (errMinuti) { console.log(`❌ ${errMinuti}`); return 1; }
     const cartella = resolve(o.cartella || join(QUI, 'lavori', piano.id));
     scriviLavoro(lavoro, cartella, cartellaPiano);
     console.log(`📦 lavoro pronto in ${cartella}: ${lavoro.clip.length} clip, ${lavoro.immagini.length} immagini, ${lavoro.clip_piene.length} passaggi pieni possibili.`);
     console.log('🔴 accendere la scheda spende soldi veri: serve la firma di Nicola sul tetto.');
+    console.log([
+      '',
+      '################################################################',
+      '⚠️  LA SCHEDA SI SPEGNE DA SOLA SOLO SE LA ACCENDI CON avvia.sh.',
+      '   Sulla scheda:  PREZZO_ORA=<prezzo vero all\'ora> bash scheda/avvia.sh',
+      '   avvia.sh accende un guardiano che spegne la scheda quando i minuti del tetto sono finiti (vastai stop instance).',
+      '   Se mancano CONTAINER_ID o CONTAINER_API_KEY non parte (uscita 3): in quel caso la scheda la spegni TU,',
+      '   dal tuo computer:  vastai stop instance <ID dell\'istanza>   — o dal pannello di vast.ai, con il pulsante di stop.',
+      '   Quando esegui.py finisce la scheda resta accesa e COSTA: riporta a casa uscite/ ed esito.json e spegnila subito.',
+      '################################################################',
+    ].join('\n'));
     return 0;
   }
   if (comando === 'monta') {

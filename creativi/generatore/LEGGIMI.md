@@ -13,14 +13,14 @@ Abbiamo fatto quello che fanno i generatori migliori, come Higgsfield: prendere 
 Un esempio vero: il piano di prova su Pane Quotidiano dura 12 secondi.
 Ha cinque scene: il pane appena sfornato, le mani al lavoro, la verdura, la vetrina e il tagliere.
 Le mani e la vetrina sono riprese vere del negozio; le altre tre scene le genera la scheda.
-Con una scheda vera costerebbe circa 89 centesimi e 64 minuti di noleggio. È una stima: i tempi veri si misurano alla prima prova.
+Con una scheda vera costerebbe circa 94 centesimi e 66 minuti di noleggio (con il giudizio delle clip contato e i GB decimali). È una stima: i tempi veri si misurano alla prima prova.
 
 ## Cosa cambia per te
 
 Prima un reel con le clip generate si faceva a mano, un pezzo alla volta.
 Si sceglieva la clip a occhio e i difetti si vedevano solo alla fine. Adesso la scelta fra le varianti la fa il giudice.
 Il reel non esce se la forma è sbagliata, e una scena bocciata dal giudice non entra nel reel.
-La scheda non lavora senza un tetto di spesa scritto, e si ferma da sola quando i minuti pagati dal tetto finiscono.
+La scheda non lavora senza un tetto di spesa scritto e senza il prezzo vero all'ora; il programma si ferma da solo quando i minuti pagati dal tetto finiscono, e un guardiano a parte spegne la scheda a quel punto, anche se il programma cade (mai provato su vast.ai: vedi sotto).
 
 Le riprese vere restano al centro: le persone vere del negozio fanno il protagonista, l'intelligenza artificiale fa il contorno.
 
@@ -41,7 +41,10 @@ Per farla servono due cose da te:
 - **Il giudice non vede tutto**: non vede le scritte inventate, il numero sbagliato di oggetti, la fisica sbagliata ma fluida. La clip vincente va sempre guardata a schermo intero prima del montaggio.
 - **Le comparse lente le vede solo se sono grandi**: un oggetto che compare piano viene bocciato solo se occupa più del 3% dell'immagine in un secondo. L'ho provato su clip costruite apposta, non su clip vere di Wan.
 - **Queste prove non girano da sole** a ogni modifica: si lanciano a mano (il comando è sotto).
-- **Il programma che lancia la scheda** sta nel lavoro di un'altra sessione (quella di vast.ai) e non è ancora collegato a questo.
+- **Lo spegnimento della scheda non è mai stato provato su vast.ai.** Il guardiano chiama `vastai stop instance $CONTAINER_ID --api-key $CONTAINER_API_KEY`, il comando che la documentazione di vast.ai dà per fermare un'istanza da dentro con la chiave dell'istanza. Qui l'ho provato solo con un `vastai` finto: so che parte al momento giusto e con gli argomenti giusti, non so che vast.ai lo accetti. L'«ultima difesa» (`kill -TERM 1`, dopo tre spegnimenti falliti) è una speranza, non una prova. Alla prima prova pagata: lancia con `--max-minuti` corto e guarda nel pannello di vast.ai che la scheda risulti spenta.
+- **Il programma che lancia la scheda** (il ponte della sessione di vast.ai) non è ancora collegato a questo: finché non lo è, chi accende la scheda deve lanciare `avvia.sh` con il prezzo vero. `COME-SI-LANCIA.txt` (scritto da `scriviLavoro`) non nomina ancora `PREZZO_ORA`: vale quello che c'è qui.
+- **Il preventivo conta il giudizio a 10 secondi per clip**, una stima: la prima prova pagata la misura (`esito.json`, `secondi.giudizio`).
+- **I byte esatti dei modelli** non li ho potuti chiedere ai server: il catalogo ha i pesi in GiB. Lo scarico controlla che il file sia lungo quanto dichiara il server, non quanto il catalogo.
 
 ## Come lavora, in sette passi
 
@@ -84,13 +87,24 @@ node genera.mjs monta esempi/pane-quotidiano.json --uscite lavori/pq-pane-e-verd
 
 Uscite: 0 tutto bene, 1 il piano o il reel non passano, 2 uso sbagliato o un pezzo che non parte.
 
-Sulla scheda (dopo `bash scheda/avvia.sh`):
+Sulla scheda (si accende con `avvia.sh`, che prima di installare qualsiasi cosa accende il guardiano dello spegnimento):
 
 ```bash
+PREZZO_ORA=0.45 bash scheda/avvia.sh
 python3 scheda/esegui.py --lavoro lavoro.json --comfy /workspace/ComfyUI --prezzo-ora 0.45
 ```
 
-`esegui.py` rifiuta un lavoro senza tetto o col preventivo sopra il tetto (uscita 2). I minuti di lavoro li ricava dal tetto e dal prezzo all'ora vero, tolti i 15 minuti di preparazione e chiusura, e si ferma quando finiscono. Esce 1 se una scena è da rifare, mancante o non finita, e lo scrive in `esito.json` (`incompleto`). Si può rilanciare: rifà solo quello che manca.
+Il prezzo vero all'ora è obbligatorio (finito, fra 0,05 e 10 $): senza, o con un prezzo sbagliato, uscita 2. In `prepara` lo stesso prezzo si passa con `--prezzo-ora`, così preventivo e minuti si contano al prezzo della scheda che si noleggia.
+
+**Lo spegnimento.** Il programma `esegui.py` NON spegne la scheda e quando finisce la scheda resta accesa e costa: chi la lancia riporta a casa `uscite/` ed `esito.json` e la spegne. Il tetto però non dipende da lui: `avvia.sh` lancia un processo a parte (`esegui.py --guardiano`, scrive `guardiano.json` e `guardiano.log`) che, quando i minuti pagati dal tetto sono finiti (più 60 secondi), chiama `vastai stop instance $CONTAINER_ID --api-key $CONTAINER_API_KEY` e riprova ogni 20 secondi; dopo tre tentativi falliti prova l'ultima difesa (`kill -TERM 1`, mai verificata). Se `CONTAINER_ID`, `CONTAINER_API_KEY` o il programma `vastai` mancano, `avvia.sh` non parte (uscita 3) e stampa il comando per spegnere a mano: dal tuo computer `vastai stop instance <ID dell'istanza>`, oppure il pulsante di stop nel pannello di vast.ai. Solo chi lo scrive esplicitamente (`SPEGNIMENTO_A_MANO=si`) parte senza guardiano, impegnandosi a spegnere lui. `esegui.py` non lavora se il guardiano non è vivo. `node genera.mjs prepara` stampa lo stesso avviso.
+
+`esegui.py` rifiuta un lavoro senza tetto, con un tetto oltre i 20 $, col preventivo sopra il tetto, o che al prezzo vero non ci sta nei minuti pagati (con un margine del 10%: uscita 2, e dice a che tetto ci starebbe). I minuti li ricava dal tetto e dal prezzo, tolti traffico e i 15 minuti di preparazione e chiusura, e si ferma quando finiscono: anche a metà di un grafo, di uno scarico, di un giudizio, di un ingrandimento. `--solo-controlli` stampa i conti in JSON ed esce.
+
+Uscite: 0 tutte le scene buone e ingrandite; 1 qualche scena da rifare, mancante o non finita, o tempo finito; 2 uso sbagliato, tetto o prezzo; 3 caduto, interrotto (Ctrl-C, SIGTERM) o ComfyUI bloccata. `esito.json` dice sempre la verità: `stato` (`concluso`, `tempo_finito`, `comfy_bloccata`, `interrotta`, `caduta`), `completo`, `incompleto`, `uscita`, `errore`; ogni giro riparte da zero su questi campi. Se un grafo non finisce nel suo tempo (circa tre volte la stima) o tre errori uguali si ripetono di fila, la scheda si ferma (`comfy_bloccata`) invece di provare tutti i grafi.
+
+**Ripartire.** Si può rilanciare: rifà solo quello che manca, ma solo se è lo stesso lavoro. Ogni scena ha un'impronta (`lavoro.json`, `giudizio.scene.<id>.impronta`: sha256, 16 caratteri, di grafi, semi, foto di partenza, secondi, `da`, camera) e ogni grafo la sua. Se l'impronta cambia, le clip vecchie vanno in `uscite/<scena>/archivio/<data>/` (mai cancellate) e si rifanno. `esito.json` porta per ogni scena `impronta` e `giudicato: {inizio, secondi}`, la finestra che il giudice ha guardato davvero: il montaggio rifiuta una scena promossa se l'impronta manca o non coincide. L'immagine chiave su una scheda nuova si ricopia da `uscite/<scena>/chiave.png`; si scaricano solo i modelli dei pezzi che mancano.
+
+**Lo scarico dei modelli** sta dentro l'orologio, riprende da dove era (`.part`, `Range`), controlla la lunghezza sul `.part` PRIMA di metterlo al suo posto e non accetta un file più corto di quello che dichiara il server. I pesi del catalogo sono in GiB (`gib`), i GB decimali del preventivo ne derivano.
 
 | Pezzo | File | Cosa fa |
 |---|---|---|
@@ -99,12 +113,12 @@ python3 scheda/esegui.py --lavoro lavoro.json --comfy /workspace/ComfyUI --prezz
 | Grafi | `lib/comfy.mjs` | grafi ComfyUI per Wan 2.2 da immagine a clip (veloce a 4 passi, pieno a 20) e per l'immagine chiave; `controllaGrafo` |
 | Modelli | `lib/modelli.mjs` | cosa scaricare, licenze, peso |
 | Lavoro | `lib/lavoro.mjs` | dal piano a `lavoro.json`: semi fissi (sha256 di piano/scena/variante), varianti, passaggi pieni solo sulle scene eroe |
-| Conto | `lib/conto.mjs` | preventivo (scala coi fotogrammi della clip) e tetto (numero finito, al massimo 20 $, la virgola vale): senza tetto non si prepara niente; `minutiConcessi` è il conto che fa la scheda |
-| Scheda | `scheda/avvia.sh`, `scheda/esegui.py` | sulla scheda: controlla il tetto, scarica, genera (una variante che fallisce non ferma le altre), giudica, passaggio pieno, ingrandisce le scene buone (SeedVR2, altrimenti ffmpeg), si ferma quando il tempo pagato finisce e scrive `esito.json`; si può rilanciare |
+| Conto | `lib/conto.mjs` | preventivo (scala coi fotogrammi della clip, conta il giudizio) e tetto (numero finito, al massimo 20 $, solo cifre con punto o virgola): senza tetto non si prepara niente; `minutiConcessi`, `controllaMinuti` e `controllaPrezzoOra` sono i conti che rifà la scheda |
+| Scheda | `scheda/avvia.sh`, `scheda/esegui.py` | sulla scheda: `avvia.sh` accende il guardiano dello spegnimento e prepara ComfyUI; `esegui.py` controlla tetto, prezzo e minuti, scarica, genera (una variante che fallisce non ferma le altre), giudica, passaggio pieno, ingrandisce le scene buone (SeedVR2, altrimenti ffmpeg), si ferma quando il tempo pagato finisce e scrive `esito.json` (anche dopo una caduta); si può rilanciare |
 | Giudice | `giudice/giudice.py` | voto 0-100 con flusso ottico (OpenCV), solo sui secondi che vanno nel reel: comparsa di colpo e piano (contro il fotogramma di un secondo prima, allineato a catena), ingressi dai bordi, sfondo mosso, volti, fermo, sfarfallio, sfocato |
 | Montaggio | `lib/montaggio.mjs` | prima i cancelli (scene promosse dal giudice, riprese lunghe abbastanza e col suono, file audio presenti), poi 1080×1920 a 30 fps, colore e grana uguali per tutti, scritte nella zona sicura (14% alto, 30% basso) disegnate come sono scritte (anche «%»), suono della ripresa (`"suono": "ripresa"`), musica sotto la voce, −14 LUFS in due passate; poi `controlla-reel.mjs`, verde solo con un referto vero |
 | Prova | `prova/comfy_finto.py` | ComfyUI finto: controlla i grafi come quello vero (ingressi, tipi dei collegamenti, valori ammessi) e sbaglia apposta le clip veloci col seme divisibile per 3, a turno di colpo o in dissolvenza; per le prove della scheda `--difetto-ogni`, `--errore-ogni`, `--lento` |
 
-Prove: `node --test creativi/generatore/test/generatore.test.mjs` (la prova finta da cima a fondo dura qualche minuto). Le prove segnate G1-G19 vengono dal collaudo indipendente del 4/12: ognuna diventa rossa se il difetto torna.
+Prove: `node --test creativi/generatore/test/generatore.test.mjs` (la prova finta da cima a fondo dura qualche minuto) e `node --test creativi/generatore/test/scheda.test.mjs` (la scheda e i soldi: guardiano, prezzo, minuti, scarico, ripartenza; circa sei minuti, con un `vastai` finto e il ComfyUI finto: nessuna spesa). Le prove segnate G1-G19 vengono dal collaudo indipendente del 4/12, quelle segnate S1-S13 dal secondo collaudo (lente «la scheda e i soldi»): ognuna diventa rossa se il difetto torna.
 
 La cartella `lavori/` (i lavori preparati) non va nel deposito.

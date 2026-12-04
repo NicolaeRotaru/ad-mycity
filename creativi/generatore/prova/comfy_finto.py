@@ -116,6 +116,7 @@ class Finto:
         self.storia = {}
         self.contatori = {}
         self.difetto_ogni, self.errore_ogni, self.errore_resto, self.lento, self.interrotti = 3, 0, 0, 0.0, 0
+        self.ricevuti = 0
         os.makedirs(os.path.join(comfy, 'input'), exist_ok=True)
         os.makedirs(os.path.join(comfy, 'output'), exist_ok=True)
 
@@ -189,6 +190,8 @@ def servizio(finto):
             self.wfile.write(corpo)
 
         def do_GET(self):
+            if self.path == '/prova':  # solo per le prove: quanti grafi sono arrivati e quante volte è arrivato /interrupt
+                return self.rispondi(200, {'interrotti': finto.interrotti, 'ricevuti': finto.ricevuti})
             if self.path == '/system_stats':
                 return self.rispondi(200, {'system': {'os': 'finto', 'comfyui_version': 'finto'}, 'devices': []})
             if self.path.startswith('/history/'):
@@ -208,6 +211,7 @@ def servizio(finto):
             if errori:
                 return self.rispondi(400, {'error': {'type': 'prompt_outputs_failed_validation'}, 'node_errors': errori})
             pid = str(uuid.uuid4())
+            finto.ricevuti += 1
             threading.Thread(target=finto.esegui, args=(pid, g), daemon=True).start()
             self.rispondi(200, {'prompt_id': pid, 'number': len(finto.storia), 'node_errors': {}})
     return Gestore

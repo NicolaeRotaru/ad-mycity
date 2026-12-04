@@ -3,11 +3,57 @@
 # Si lancia sulla scheda, dalla cartella del lavoro (quella con lavoro.json). Non contiene chiavi e non ne chiede:
 # i modelli sono pubblici e si scaricano dentro esegui.py, che misura i GB e i secondi.
 # Le versioni fissate stanno in lavoro.json (campo programmi), scritte da lib/modelli.mjs.
+#
+# PRIMA di installare qualsiasi cosa accende il GUARDIANO: un processo a parte (esegui.py --guardiano) che, quando i minuti
+# pagati dal tetto sono finiti (più 60 s di tolleranza), spegne la scheda con `vastai stop instance`, qualunque cosa succeda a
+# esegui.py. Senza la possibilità di spegnere (mancano CONTAINER_ID o CONTAINER_API_KEY, che vast.ai mette nell'ambiente
+# dell'istanza) NON PARTE (uscita 3): il tetto varrebbe solo se qualcuno spegne la scheda a mano.
+# Si lancia così:   PREZZO_ORA=0.45 bash scheda/avvia.sh      (il prezzo vero all'ora della scheda noleggiata)
+# Solo per chi sa di spegnere a mano e lo dice:  SPEGNIMENTO_A_MANO=si
+# Per le prove: SOLO_GUARDIANO=1 esce dopo aver acceso il guardiano; ACCESO_ALLE, MARGINE_S, RIPROVA_S li regolano.
 set -euo pipefail
 QUI="$(cd "$(dirname "$0")" && pwd)"
 LAVORO="${LAVORO:-$(pwd)}"
 COMFY="${COMFY:-/workspace/ComfyUI}"
 PORTA="${PORTA:-8188}"
+
+grosso() { printf '\n%s\n' "################################################################" >&2; printf '%s\n' "$@" >&2; printf '%s\n\n' "################################################################" >&2; }
+
+PREZZO_ORA="${PREZZO_ORA:-${1:-}}"
+if [ -z "$PREZZO_ORA" ]; then
+  grosso "❌ MANCA IL PREZZO ALL'ORA DELLA SCHEDA." "Lancia:  PREZZO_ORA=<dollari all'ora, quello vero> bash scheda/avvia.sh" "Senza il prezzo il guardiano non sa quando spegnere."
+  exit 2
+fi
+if [ -n "${CONTAINER_ID:-}" ] && [ -n "${CONTAINER_API_KEY:-}" ] && ! command -v vastai >/dev/null 2>&1; then
+  pip install -q vastai >/dev/null 2>&1 || true
+fi
+if [ -z "${CONTAINER_ID:-}" ] || [ -z "${CONTAINER_API_KEY:-}" ] || ! command -v vastai >/dev/null 2>&1; then
+  if [ "${SPEGNIMENTO_A_MANO:-}" != "si" ]; then
+    grosso "❌ LA SCHEDA NON SI PUÒ SPEGNERE DA SOLA: mancano CONTAINER_ID, CONTAINER_API_KEY o il programma vastai." \
+           "Non parto: il tetto varrebbe solo se qualcuno la spegne a mano." \
+           "Per spegnerla a mano, dal tuo computer:  vastai stop instance <ID dell'istanza>" \
+           "Se vuoi partire lo stesso, e ti impegni a spegnerla tu:  SPEGNIMENTO_A_MANO=si PREZZO_ORA=$PREZZO_ORA bash scheda/avvia.sh"
+    exit 3
+  fi
+  grosso "⚠️  SPEGNIMENTO A MANO: nessuno spegne questa scheda al posto tuo." "Quando hai finito:  vastai stop instance <ID dell'istanza>"
+fi
+# la scheda costa da quando è accesa, non da quando parte questo script: si parte dall'avvio del contenitore (PID 1)
+DA_QUANTO="$(ps -o etimes= -p 1 2>/dev/null | tr -d ' ' || true)"
+ACCESO_ALLE="${ACCESO_ALLE:-$(( $(date +%s) - ${DA_QUANTO:-0} ))}"
+echo "$ACCESO_ALLE" > "$LAVORO/acceso-alle"
+rm -f "$LAVORO/guardiano.json"
+setsid nohup python3 "$QUI/esegui.py" --guardiano --lavoro "$LAVORO/lavoro.json" --prezzo-ora "$PREZZO_ORA" --acceso-alle "$ACCESO_ALLE" \
+  --margine-s "${MARGINE_S:-60}" --riprova-s "${RIPROVA_S:-20}" > "$LAVORO/guardiano.log" 2>&1 < /dev/null &
+for i in $(seq 1 50); do
+  [ -f "$LAVORO/guardiano.json" ] && break
+  sleep 0.1
+done
+if [ ! -f "$LAVORO/guardiano.json" ]; then
+  grosso "❌ IL GUARDIANO NON SI È ACCESO: guarda $LAVORO/guardiano.log" "Non parto."
+  exit 3
+fi
+echo "guardiano acceso: $(cat "$LAVORO/guardiano.json")"
+[ "${SOLO_GUARDIANO:-}" = "1" ] && exit 0
 
 leggi() { python3 -c "import json,sys; print(json.load(open('$LAVORO/lavoro.json'))['programmi']['$1']['$2'])"; }
 

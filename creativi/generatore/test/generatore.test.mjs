@@ -113,7 +113,10 @@ describe('il lavoro per la scheda', () => {
   });
 
   test('il giudizio sa quanti secondi della clip vanno nel reel (G3)', () => {
-    assert.deepEqual(lavoro.giudizio.scene.pane, { camera: 'avanti-lento', persone: false, secondi: 2, da: 0 });
+    // dal collaudo bis (S1) ogni scena porta anche la sua impronta: la prova vera sta in test/scheda.test.mjs
+    const { impronta, ...resto } = lavoro.giudizio.scene.pane;
+    assert.deepEqual(resto, { camera: 'avanti-lento', persone: false, secondi: 2, da: 0 });
+    assert.match(impronta, /^[0-9a-f]{16}$/);
   });
 
   test('i semi: uguali se si rifà lo stesso lavoro, diversi fra le varianti', () => {
@@ -173,9 +176,10 @@ describe('il conto e il tetto', () => {
   const prev = preparaLavoro(piano()).preventivo;
 
   test('il preventivo del piano d\'esempio è quello scritto qui (G18): cambia solo se si cambiano le stime', () => {
-    assert.equal(prev.totale, 0.89);
-    assert.equal(prev.minuti, 64);
-    assert.equal(prev.costoTraffico, 0.41);
+    // 0,89 / 64 / 0,41 prima del collaudo bis: ora il preventivo conta il giudizio (S8) e i GB decimali (S4)
+    assert.equal(prev.totale, 0.94);
+    assert.equal(prev.minuti, 66);
+    assert.equal(prev.costoTraffico, 0.44);
   });
 
   test('senza tetto, o con un tetto sotto il preventivo, non si parte', () => {
