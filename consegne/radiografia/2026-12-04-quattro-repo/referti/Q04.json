@@ -1,7 +1,7 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:44",
+  "aggiornato": "2026-12-04 14:45",
   "finita": false,
   "lotti": [
     {
@@ -2005,7 +2005,7 @@
       "repo": "mycity",
       "dimensione": "prove-cassa",
       "titolo": "La prova della cassa controlla i nomi delle funzioni, non che la scelta «paghi alla consegna» arrivi davvero alla cassa",
-      "severita": "grave",
+      "severita": "minore",
       "file": "tests/unit/la-cassa-non-lascia-la-persona-senza-spiegazione.test.ts:40-74 · components/checkout/PaymentMethodSelector.tsx:45-62 · app/checkout/page.tsx:770-775 · app/product/[id]/page.tsx:774-800",
       "descrizione": "Il «Compra ora · paghi alla consegna» della scheda prodotto scrive l'intenzione con ricordaMetodoScelto('cod') (PaymentMethodSelector.tsx:45-51) e la cassa la rilegge con raccogliMetodoScelto() (54-62, chiamata in checkout/page.tsx:771). L'unica prova su questo passaggio legge i tre sorgenti e cerca parole: «ricordaMetodoScelto('cod')», «raccogliMetodoScelto()», i due «export function», «removeItem» (righe 40-74). Il commento della prova (righe 57-58) dice di sorvegliare proprio il caso «qualcuno cambia il nome della memoria da una parte sola», ma non confronta mai la chiave. Le altre 26 prove che nominano queste funzioni le sostituiscono tutte con un finto (es. riparazione-r28-cassa-orari.test.tsx:75 «raccogliMetodoScelto: () => null»): nessuna esegue la coppia vera. Il programma del capo non l'ha messa fra le «solo-testo» perché la stringa «import { ricordaMetodoScelto } from '@/…'» dentro un expect inganna il suo filtro.",
       "impatto": "Mutazione fatta: in ricordaMetodoScelto la chiave diventa 'metodo-scelto-v2' (una riga). Il cliente che preme «Compra ora · paghi alla consegna» arriva alla cassa con la carta già scelta, il contrario di quello che il pulsante gli ha promesso: chi va di fretta paga con la carta senza volerlo, chi se ne accorge si insospettisce. Tutte le 27 prove che toccano queste funzioni restano verdi.",
@@ -2018,8 +2018,8 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-060",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore V5): mutazione rilanciata, 126 prove su 127 verdi, rossa solo la prova nuova del cercatore; la mutazione rompe davvero il viaggio (la cassa legge mc_metodo_scelto e resta su «carta»). 26 prove nominano le due funzioni e tutte le sostituiscono con vi.mock; nessuna e2e va da «Compra ora» alla cassa. Peso da grave a minore: il guasto si vede in cassa e senza i dati della carta Stripe non addebita niente, il danno è attrito.",
       "perimetro_altrui": null,
       "riservato": false
     },
@@ -2028,7 +2028,7 @@
       "repo": "mycity",
       "dimensione": "prove-avvisi",
       "titolo": "La guardia sulle categorie degli avvisi non guarda gli avvisi di resi, annulli e reclami: una categoria sbagliata lì resta verde ovunque",
-      "severita": "grave",
+      "severita": "minore",
       "file": "tests/unit/gli-avvisi-nascono-con-una-categoria-che-il-database-accetta.test.ts:67-82 · lib/ordini/campanella.ts:19-45 · app/api/returns/[id]/avanza/route.ts:557-573 · app/api/admin/disputes/[id]/resolve/route.ts:453 · app/api/orders/[id]/cancel/route.ts:103 · lib/ordini/reclamo-dei-contanti.ts:109 · migrations/115_privacy_radiografia.sql:211",
       "descrizione": "La prova dichiara di chiudere «la classe, non il singolo caso», ma guarda solo i file che contengono la scritta from('notifications') e solo la forma category: '…' sulla stessa riga (righe 74-77). Gli avvisi di annullo, reso, reclamo e contrassegno passano da scriviCampanella (lib/ordini/campanella.ts), quindi i file che scelgono la categoria non contengono quella scritta: 15 categorie in 9 file restano fuori (resi avanza e create, annullo cliente e amministratore, reclami, scadenza ordini, reclamo dei contanti), più due file che usano una costante (abbonamenti.ts:36, avvisi-a-chi-aspetta.ts:132). Nessun finto database delle prove applica il vincolo del database sulla categoria.",
       "impatto": "Mutazione fatta: nel reso rimborsato (returns/[id]/avanza/route.ts:560) 'order' diventa 'refund'. Il database vero rifiuta la riga (vincolo notifications_category_check, letto da mycity_q04_capo: solo order, promo, group, newsletter, system); scriviCampanella registra l'errore e non ha ripiego su quel ramo, quindi il cliente non riceve l'avviso «Reso rimborsato: X €». La guardia e le 29 prove che eseguono quella rotta restano verdi.",
@@ -2041,8 +2041,8 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-061",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore V5): riga 560 giusta, con 'refund' 220 prove su 220 verdi; il vincolo del database rifiuterebbe la riga. La guardia salta i file senza from('notifications') e la scrittura è delegata a lib/ordini/campanella.ts: 9 file restano fuori (annulli, scadenze, reclami, resi). Peso da grave a minore: scriviCampanella scrive logger.error e ritorna false senza lanciare, rimborso e stato restano fatti: si perde solo l avviso nella campanella.",
       "perimetro_altrui": null,
       "riservato": false
     },
@@ -2064,8 +2064,8 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-062",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore V5): 54 file e 493 prove verdi con il riquadro nascosto; altri 10 file sui pulsanti d acquisto, 52 su 52 verdi. La barra in fondo è lg:hidden e gli unici pulsanti Aggiungi e Compra stanno nel riquadro: da 1024 px in su non si compra più. Nessuna spec e2e apre una scheda prodotto vera e cerca il pulsante (lette, non lanciate). Grave regge.",
       "perimetro_altrui": null,
       "riservato": false
     },
