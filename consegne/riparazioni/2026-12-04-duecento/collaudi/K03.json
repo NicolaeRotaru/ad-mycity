@@ -5,206 +5,311 @@
     "R08",
     "R12"
   ],
-  "aggiornato": "2026-12-04 23:58",
-  "finita": false,
+  "aggiornato": "2026-12-04 23:55",
+  "finita": true,
   "voci": [
     {
       "id": "R02-001",
       "chiave": "privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»",
       "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 1,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 26910d1e523418c7bd6d30c1a81641af8a93b240^ --file lib/legal/titolare.ts,components/Footer.tsx --prove tests/unit/riparazione-r02-titolare-appena-ci-sono-i-dati.test.tsx --json"
-      }
+      },
+      "nota": "Prova rimessa uscita 1: il commit cambia solo commenti (lib/legal/titolare.ts, components/Footer.tsx) più una prova di guardia, che resta verde anche sui file della base. Revisore C (due lenti): confermato, sulla base informativa (:74-76, :93-97), Termini (:54, :58, :74, recesso :288) e piede stampano ogni dato appena la sua variabile c'è. Il bloccante resta aperto finché sede, PEC e partita IVA veri non sono su Vercel produzione e il sito non è ripubblicato. Due trappole per quando si mettono i dati: sedeVera scarta in silenzio una sede senza cifre (senza CAP), nomeLegale scarta un nome con «MyCity» se manca la partita IVA."
     },
     {
       "id": "R02-003",
       "chiave": "microcopy|la pagina guadagni dice due giorni diversi per il bonifico dei contanti: «quando la cassa del fattorino viene controllata» e, subito sotto, «ogni lunedì»",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 1e21765416311977a36e3a14a526fc414d70ca4a^ --file app/seller/earnings/page.tsx --prove tests/unit/riparazione-r02-guadagni-un-giorno-per-i-contanti.test.ts --json"
-      }
+      },
+      "nota": "revisore A (chiude_tutta, regge): ogni frase sui tempi del bonifico che il negozio vede ora dice il lunedì (riquadro contanti page.tsx:125-127, bonifici :114 e :398, «come funziona» :460 e la FAQ app/seller/help/domande.ts:11-13 da commissione.ts:149-157, ritiri :374); la condizione «cassa controllata» coincide con ordiniDaVersareLunedi (lib/guadagni/negozio.ts:289-295); la prova disegna la pagina vera. Restano minori: la frase è ancora scritta a mano nella pagina, la prova guarda solo i nomi dei giorni. · revisore B (nata_rotta, regge): la frase nuova coincide con ordiniDaVersareLunedi (lib/guadagni/negozio.ts:289); nessun altro punto dice più «quando la cassa torna»; 23 prove della pagina verdi (144 casi). Residuo minore già sulla base: senza IBAN il negozio legge il bonifico del lunedì e l'avviso IBAN mancante (page.tsx:262)."
     },
     {
       "id": "R02-005",
       "chiave": "privacy-legale|il negozio che chiede di cancellare l'account mentre ha ancora un ordine o un bonifico aperto resta in attesa senza ricevere mai una spiegazione",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 578a6fb1abe5f34adda79ca55a8f84051392c7d3^ --file app/api/cron/process-deletions/route.ts,lib/cron-cancellazioni.ts --prove tests/unit/riparazione-r02-negozio-in-attesa-sa-perche.test.ts --json"
-      }
+      },
+      "nota": "revisore A (chiude_tutta, regge): copre ordine aperto e bonifico aperto con la stessa condizione della 572; l'avviso va al profilo che ha chiesto la cancellazione, una volta sola per persona+richiesta+tappa anche su più notti (prova sul POST vero); passato il mese sveglia un amministratore e la GET mostra il motivo; con la richiesta annullata non parte più niente. Fuori dalla voce: l'annullamento non ha una prova, il testo spedito non si aggiorna se il motivo cambia. · revisore B (nata_rotta, regge): il ciclo che cancella gli account scaduti è identico e la strada lunga richiude gli stessi allarmi (route.ts:436-438); chiave dell'avviso persona+data richiesta+tappa dalla stessa deletion_requested_at della pagina account; una lettura caduta non blocca il giro (spiegazione senza i numeri); il filtro ricopia la migrazione 572 e le colonne esistono. Da sapere: passato il mese la notte resta rossa (route.ts:478) finché il bonifico non si chiude, come per la cassa del fattorino; su un bonifico FAILED mai chiuso l'allarme fisso può coprire altri guasti dello stesso giro. Non coperta da prova: una notte con un account da cancellare e un negozio in attesa insieme."
     },
     {
       "id": "R02-006",
       "chiave": "privacy-legale|chi ha scritto una domanda sotto un prodotto se la vede togliere dopo una segnalazione senza ricevere né il motivo né come contestare",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 0734664437573526c529b1de26f636273ba17ea9^ --file app/api/segnalazioni/esito/comunica.ts,app/api/segnalazioni/route.ts,app/admin/segnalazioni/page.tsx --prove tests/unit/riparazione-r02-domanda-tolta-avvisa-autore.test.ts,tests/unit/riparazione-r02-domanda-tolta-canale-autore.test.ts --json"
-      }
+      },
+      "nota": "revisore A (chiude_tutta, parziale): la strada del pannello segnalazioni è coperta (app/admin/segnalazioni/page.tsx:209-229 → comunicaEsito, avviso all'autore product_questions.author_id con motivo e come contestare, una volta sola, mai al segnalante né al negozio). Resta muta la seconda strada che toglie una domanda: il bottone «Nascondi» dell'admin sulla pagina prodotto (components/ProductQA.tsx:131-135 e :248-256) fa update is_public=false diretto, l'autore non riceve né motivo né come contestare e la segnalazione non si chiude; il commento di app/admin/segnalazioni/page.tsx:210-215 dice che era la via con cui le domande segnalate si nascondevano. · revisore B (nata_rotta, regge): la PATCH resta dietro withAdminAuth; gli altri tipi di segnalazione invariati, niente doppio avviso con la recensione; il trigger 993 scatta solo su UPDATE OF answer; l'avviso non nomina chi ha segnalato (ma il modulo della motivazione, app/admin/segnalazioni/page.tsx:347, non dice allo staff che ora la legge anche l'autore). Minore: due commenti della prima versione parlano ancora della recensione (app/api/segnalazioni/route.ts:421, comunica.ts:32). · K03: tengo «parziale». La strada del pannello è chiusa e regge, ma una domanda segnalata si può ancora togliere dal bottone «Nascondi» della pagina prodotto (components/ProductQA.tsx:131-135 e :248-256) senza che l'autore riceva motivo e come contestare: è il sintomo del titolo, «se la vede togliere dopo una segnalazione». Nel dubbio la voce resta aperta; serve la stessa comunicazione su quella strada (o il bottone che rimanda al pannello)."
     },
     {
       "id": "R02-008",
       "chiave": "privacy-legale|la pulizia notturna cancella le foto della consegna e dei contanti dopo 90 giorni anche se c'è un reclamo ancora aperto, mentre l'informativa promette di tenerle fino alla chiusura della contestazione",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 992ee975ba7bffaae6c98a8311c8ceec0c6ffe3e^ --file lib/privacy/potature-ritenzione.ts --prove tests/unit/riparazione-r02-foto-con-reclamo-aperto.test.ts --json"
-      }
+      },
+      "nota": "revisore A (nata_rotta, non rompe niente): colonne e valori esistono (disputes.status open/under_review, migrations/027:336; orders.dispute_status OPEN da lib/stripe/webhook/dispute.ts:137; 999zd:73 restituisce order_id); gli orfani passano dal filtro FORMA_UUID (potature-ritenzione.ts:785); il passo degli orfani gira nel cron e toglie i file quando la contestazione si chiude; lettura caduta = passo fallito, non toglie niente; 71 file di prova collegati verdi. Resta più di quanto dichiarato: la giornata di cassa MISMATCH (cod_reconciliations.status, migrations/097:127), nominata nella voce, non è guardata; 999zd:72-102 azzera ancora le 4 colonne dell'ordine (dichiarato); manca una prova SQL. · revisore B (chiude_tutta, parziale; nata_rotta, non rompe niente): coperto il secchio delle prove di consegna con reclamo o contestazione carta aperti, al passo dei 90 giorni e a quello degli orfani. Resta aperto oltre al dichiarato (999zd:72-102 azzera ancora le 4 colonne dell'ordine): la giornata di cassa in MISMATCH o non rimessa (cod_reconciliations), che la voce nomina, non protegge le foto né nel TS né nell'SQL proposto; i 90 giorni non ripartono dalla chiusura della contestazione (i file spariscono la notte dopo); manca la prova SQL."
     },
     {
       "id": "R02-013",
       "chiave": "privacy-legale|una recensione segnalata come falsa non si può accogliere né togliere",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno"
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "revisore C (due lenti, sulla base aa6954b4): app/admin/segnalazioni/page.tsx:168 permette di togliere la recensione e :230-242 chiama «accogli» prima di registrare la decisione; la rotta «accogli» segna nascosta_il su reviews o store_reviews e avvisa l'autore, 409 se la colonna manca; app/api/segnalazioni/route.ts:386-398 dà l'esito «rimosso» solo se la recensione è nascosta. La 999zo c'è alla base (colonne, lettura nascosta a tutti tranne admin, conti dei voti ridefiniti). Le 3 prove citate (16 casi) verdi coi file della base. Fuori codice: nel database vero serve la 999zo applicata. Resto minore: app/api/seller/pagella/route.ts:47 conta anche le recensioni nascoste nella pagella del negozio."
     },
     {
       "id": "R08-001",
       "chiave": "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base a31fcf99b1454cfd456f0c827208fe715e00ac51^ --file app/orders/[id]/return/page.tsx --prove tests/unit/riparazione-r08-reso-pane-pagina.test.tsx,tests/unit/riparazione-r08-reso-pane-rotta.test.ts --json"
-      }
+      },
+      "nota": "revisore A (nata_rotta, non rompe niente): la verifica anticipata al server (page.tsx ~:162, effetto :173-198) spegne solo «Ho cambiato idea» (:565-573) e svuota la scelta solo se era quella (:200); difetto ed errore restano sceglibili, verifica caduta pesa solo sul ripensamento, ordine misto deciso articolo per articolo; 57 file di prova collegati verdi (416 casi). Effetto minore: ogni apertura e ogni articolo scelto consumano il tetto di 60 domande all'ora della rotta (route.ts:127). Resta dichiarato: il pane che nessun campo segna come fresco riceve ancora 201 e la pagina gli offre il ripensamento, lo chiude solo la migrazione proposta. · revisore B (chiude_tutta, parziale; nata_rotta, non rompe niente): il server rifiuta il ripensamento sul pane anche aggirando la pagina, ma solo se un campo dice che è deperibile (route.ts:236-238, letture coi permessi admin :82, :100). Resta il cuore del sintomo, dichiarato: il pane che nessun campo segna deperibile riceve ancora 201 e la pagina gli offre «Ho cambiato idea» (page.tsx:199, route.ts:71-90), serve la migrazione del trigger. Regressione UX minore dichiarata: se la verifica all'apertura cade non si ripete alla scelta del motivo."
     },
     {
       "id": "R08-002",
       "chiave": "stati-ui|nel giorno in cui il negozio ha scritto «chiuso», la copertina della vetrina e le schede dei negozi dicono comunque «aperto ora»",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base fecb543396ceba886cdd7b7047b94c79039e2d44^ --file components/store-sections/HeroSection.tsx,components/StorePreviewCard.tsx,components/StoreListRow.tsx,app/stores/page.tsx --prove tests/unit/riparazione-r08-aperto-nei-giorni-chiusi.test.tsx --json"
-      }
+      },
+      "nota": "revisore C (due lenti): chiusi copertina (HeroSection.tsx:195), scheda (StorePreviewCard.tsx:96,105), riga dell'elenco (StoreListRow.tsx:62-63,84) e filtro di /stores (app/stores/page.tsx:271), che ora usano apertoAdesso; HoursSection era già giusta. Restano «aperto» nel giorno chiuso: components/home/HeroStoreCard.tsx:149 (nominato dal fix della voce, sulla stessa home), components/ProductGrid.tsx:459 con la funzione negozi_aperti_adesso (ProductGrid.tsx:224, migrations/231), lib/agenzia/sito-finito/costruisci.ts:175-176; il riparatore lo dichiara. Non rompe niente: togliendo chiusoIlGiorno da apertoAdesso la prova cade in 7 casi su 14, verde col codice vero anche con TZ=Pacific/Auckland; mezzanotte di Roma coperta; negozio senza orari e h24 come prima; ferie su più giorni giuste; controllo dei tipi 0. Prova rimessa sui 4 componenti uscita 0; con lib/store-hours.ts incluso esce 3 (funzione esportata nuova), il comportamento l'ha guardato il revisore."
     },
     {
       "id": "R08-003",
       "chiave": "architettura|da controllare sui dati: un negozio che oggi ha salvato 7 giorni vuoti diventa chiuso sempre appena esce la modifica",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base fe5d6046aae0cc4230c8fb26510b839dee15b2e7^ --file components/seller/StoreHoursEditor.tsx --prove tests/unit/riparazione-r08-settimana-tutta-chiusa.test.tsx --json"
-      }
+      },
+      "nota": "revisore D (due lenti): l'avviso «tutti i giorni sono chiusi» compare solo con orari impostati e sette giorni vuoti; l'editor non si rompe (108 prove sugli orari verdi). Resta, come dice il riparatore, il controllo sui dati veri: parziale giusto."
     },
     {
       "id": "R08-010",
       "chiave": "frontend-ux|nei menu che devono scorrere la riga «cambia account» scende quando si apre la finestra",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base 1faf1a035b7f5a01722ed454ed470e8366950473^ --file components/account/CambiaAccount.tsx --prove tests/unit/riparazione-r08-cambia-account-scorrimento.test.tsx --json"
-      }
+      },
+      "nota": "revisore D (due lenti): la correzione misura la riga prima e dopo e corregge lo scorrimento del primo contenitore che scorre; nella testa nessun resto di R08-009 (tolto con e3f19cff), la voce sta in piedi da sola; 5 prove che importano CambiaAccount verdi (55 casi). Provato in jsdom, non in un browser vero."
     },
     {
       "id": "R08-011",
       "chiave": "frontend-ux|col pagamento dell'abbonamento fallito il negozio in verifica riceve un link all'aiuto che per lui è chiuso",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base c6fcd792147464e6516e17fc8f5a5b51aeed9e2b^ --file components/seller/PianoNelProfilo.tsx --prove tests/unit/riparazione-r08-piano-in-verifica.test.tsx --json"
-      }
+      },
+      "nota": "revisore D (due lenti): il negozio in verifica va a /contact, che il portiere gli lascia aprire (decidiAccessoArea: /seller/help chiuso ai non approvati); approvati e admin vedono ancora l'Aiuto. Profilo non ancora caricato: ripiego su /contact «Scrivici», nessun link morto. 10 prove vicine verdi (68 casi)."
     },
     {
       "id": "R08-012",
       "chiave": "frontend-ux|mancano «finito per oggi» e «chiuso fino al…», promessi ai negozi della prima ondata",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base 9b8282e6c635e87e44fd00553de2f9bba9028a78^ --file components/seller/StoreHoursEditor.tsx --prove tests/unit/riparazione-r08-finito-per-oggi-e-chiuso-fino-al.test.tsx --json"
-      }
+      },
+      "nota": "revisore D (due lenti): i due pulsanti scrivono store_hours.chiusure (AAAA-MM-GG, giorno di Piacenza), letti dalla stessa chiave in lib/store-hours.ts; orari e ferie già salvati intatti. Resta quello che il referto dice (serve ancora «Salva», mancano codice a barre e report del lunedì). Limite minore non riprodotto: «oggi» si calcola al disegno, una pagina aperta oltre mezzanotte usa il giorno vecchio finché non si ridisegna."
     },
     {
       "id": "R08-013",
       "chiave": "frontend-ux|la scheda della chat spegne applica su un alimento vecchio se la proposta nomina una sottocategoria che il server ignora",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base 87e81a89b58dd3ea91eb8eea0c5b21d0b4e87bea^ --file lib/products/prontoPerLaVendita.ts --prove tests/unit/riparazione-r08-sottocategoria-senza-categoria.test.ts --json"
-      }
+      },
+      "nota": "revisore D (due lenti): cambiaCategoria vale solo con category_slug; uno slug sconosciuto passa da propostaPerLaChat (lib/products/aiPatch.ts:404-409) che toglie slug e sottocategoria come il server (aiPatch.ts:1278). Altri chiamanti di prontoPerLaVendita invariati; 20 prove che importano il file verdi (246 casi)."
     },
     {
       "id": "R08-015",
       "chiave": "frontend-ux|altri percorsi di facebook non elencati possono essere salvati come nome del profilo",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base 0efac8d859da2a2b9da3319662cf9d383269fd68^ --file lib/store-customization.ts --prove tests/unit/riparazione-r08-facebook-altri-percorsi.test.ts --json"
-      }
+      },
+      "nota": "revisore D (due lenti): 17 indirizzi provati; i nomi veri (anche con punti, numeri, ?mibextid) si salvano ancora, profile.php?id=…, /news, /page/, /insights, /pg/…/posts restano link. Resta il limite dichiarato: una parola sconosciuta di 3+ lettere senza coda passa per nome."
     },
     {
       "id": "R12-002",
       "chiave": "qa-flussi|se cade il filtro sul cliente stripe, una fattura d'abbonamento non pagata segna «in ritardo» e avvisa tutti i profili: nessuna prova lo vede",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R12m --base HEAD^ --file lib/stripe/webhook/abbonamenti.ts --prove tests/unit/riparazione-r12-fattura-non-pagata-solo-quel-cliente.test.ts --json  (HEAD=correzione rimessa sopra al commit locale «mutante» staccato da 298119b04c609bc0964b39102aff44ffd86bc8af; diff HEAD vs 298119b04c609bc0964b39102aff44ffd86bc8af: 0 righe)"
-      }
+      },
+      "nota": "revisore A (chiude_tutta, regge): la prova importa il vero handleInvoicePaymentFailed (abbonamenti.ts:246-293) su un finto database di 4 profili che filtra davvero; controlla scrittura «in ritardo» (una riga sola) e avvisi (solo al cliente giusto) nei due versi, con e senza abbonamento sulla fattura, più la controprova col cliente sconosciuto; :273 è l'unica scrittura filtrata per stripe_customer_id del file. · revisore B (nata_rotta, regge): il diff tocca solo la prova; 3 giri verdi, 237 su 237 con 41 file vicini, 163 su 163 in ordine casuale; tolto il filtro a abbonamenti.ts:273 → rossa 5 su 5."
     },
     {
       "id": "R12-004",
       "chiave": "qa-flussi|su un pagamento arrivato a carrello scaduto o con fascia persa, il «non rimborsare se l’ordine è già nato» non ha prove in 2 posti",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R12m --base HEAD^ --file lib/stripe/webhook/pagamento-senza-ordine.ts,lib/stripe/webhook/fascia-al-pagamento.ts --prove tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts --json  (HEAD=correzione rimessa sopra al commit locale «mutante» staccato da 07740c02d83f4d6680ca59fbd3759c7cdb1b450a; diff HEAD vs 07740c02d83f4d6680ca59fbd3759c7cdb1b450a: 0 righe)"
-      }
+      },
+      "nota": "revisore A (chiude_tutta, regge): due prove sulle funzioni vere, una per posto (pagatoSuCarrelloScaduto in pagamento-senza-ordine.ts:91-107: niente refunds.create né campanella, parte l'avviso «ordini già creati»; rimborsaLaFasciaPersa in fascia-al-pagamento.ts:65-70: risponde false, carrello PENDING, merce non rimessa in vendita), con controprova sull'ordine di un'altra sessione. Limite fuori dalla voce: non passa da handleCheckoutCompleted. · revisore B (nata_rotta, regge): il diff tocca solo la prova; stabile su 3 giri e coi file vicini; if(false) a pagamento-senza-ordine.ts:97 → rossa, if(false) a fascia-al-pagamento.ts:67 → rossa (un caso ciascuno)."
     },
     {
       "id": "R12-005",
       "chiave": "api-backend|il «nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo",
       "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R12 --base a93f66df718855250e313063626767ba795425e5^ --file app/api/cron/send-emails/route.ts --prove tests/unit/riparazione-r12-posta-rimandata-ordine-annullato.test.ts --json"
-      }
+      },
+      "nota": "revisore D (due lenti): la lettura in app/api/cron/send-emails/route.ts funziona (ordine non annullato o riga senza chiave → la mail parte; lettura fallita → riga rilasciata e riprovata), ma nessun codice scrive la chiave soloSeOrdineNonAnnullato: rimettiInCoda (lib/email/client.ts:293-303) e mettiInCoda (lib/stripe/webhook/posta-non-partita.ts:204) non la mettono. Sul sito il «nuovo ordine» di un ordine annullato parte ancora: il sintomo della voce resta intero. Non rompe niente (31 prove su send-emails verdi), ma è codice che non scatta finché non arriva la modifica ai file altrui."
     },
     {
       "id": "R12-009",
       "chiave": "qa-flussi|nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 2,
         "comando": "nessuna prova rimessa possibile: la voce non ha un commit (il riparatore ha lasciato solo l'SQL nel referto)"
-      }
+      },
+      "nota": "Nessun commit: niente da provare a rimettere. Revisore C: l'SQL proposto nel referto è corretto e le regole del secchio 'returns' (migrazione 500) coprono il reclamo. Da sistemare prima dell'onda delle migrazioni: ADD CONSTRAINT senza «se non esiste» ferma una seconda esecuzione (va in un blocco DO che guarda pg_constraint); nessuna migrazione dà il permesso di cancellare nel secchio 'returns', quindi la «rimozione dei file se l'insert fallisce» copiata dal reso non toglie niente e lascia orfani (difetto che c'è già nel reso, return/page.tsx:264-266); niente lega i percorsi in photo_urls a uid/ordine del reclamo (serve un CHECK o un controllo sul server prima dei link firmati); tempo di conservazione delle foto dei reclami non verificato."
     },
     {
       "id": "R12-011",
       "chiave": "qa-flussi|due ordini dello stesso carrello possono finire a due fattorini diversi, e il secondo fa un viaggio intero per 1 euro",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno"
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "revisore C (due lenti, sulla base): app/rider/page.tsx:368 raggruppa per carrello gli ordini pronti (con la colonna della 999y) e prendi_ordine (999r) assegna insieme gli ordini PRONTI dello stesso carrello sotto blocco: il caso «tutti e due pronti» della prova è chiuso. Ma il titolo della voce resta vero nel caso più comune: se un ordine è ancora in preparazione (ACCEPTED) quando l'altro viene preso, resta libero (note di 999r riga 19 e 999y righe 177-178, «regola di Nicola da decidere»); il forno è pronto, la frutta no, A prende il pane, poi B prende la frutta per 1 € (prezzi.ts:307-316). Nel dubbio non è «già riparato»: la voce resta aperta, con la regola da far decidere a Nicola."
     },
     {
       "id": "R12-013",
       "chiave": "qa-flussi|il gps usato mentre «cerca» lavora non è coperto dalle prove: togliere il suo conteggio lascia verdi i test",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
       "rimessa": {
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R12m --base HEAD^ --file components/StoreLocationPicker.tsx --prove tests/unit/riparazione-r12-gps-mentre-cerca.test.tsx --json  (HEAD=correzione rimessa sopra al commit locale «mutante» staccato da 15b57baf3c8a911840d13be65c010aa8d75798d9; diff HEAD vs 15b57baf3c8a911840d13be65c010aa8d75798d9: 0 righe)"
-      }
+      },
+      "nota": "revisore D (due lenti): diff solo la prova nuova; 3 corse verdi insieme alla prova esistente sulla ricerca arrivata tardi; mutante (tolto mossaRef.current += 1, StoreLocationPicker.tsx:272) rosso. Nessun codice di produzione toccato."
     },
     {
       "id": "R12-016",
       "chiave": "qa-flussi|il nome scritto alla registrazione si perde e il profilo resta senza nome",
-      "verdetto": "non_regge",
-      "giudizio": "nessuno"
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "revisore C (due lenti, sulla base): handle_new_user compare in 015, 059, 063, 064, 114, 161, 421, 862 in ordine byte per byte; dopo la 421 solo la 862, che fa DROP POLICY e REVOKE INSERT senza ridefinirla; il corpo della 421 è la 161 più full_name; la 992 non perde il nome; la registrazione manda il nome dove la 421 lo legge (app/sign-up/page.tsx:221-223, anche /api/auth/signup). La classifica degli inviti mostra solo il nome di battesimo. Fuori codice: nel database vero la 421 applicata e il recupero dei profili già nati, con la firma di Nicola."
     }
   ]
 }
