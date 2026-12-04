@@ -1,8 +1,8 @@
 {
   "sessione": "Q02b",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 13:38",
-  "finita": false,
+  "aggiornato": "2026-12-04 13:40",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -711,11 +711,11 @@
       "trovato_da": "L01",
       "repo": "mycity",
       "dimensione": "affidabilità",
-      "titolo": "Un fattorino in scooter senza polizza torna a consegnare con «Riattiva», mentre con la polizza scaduta viene fermato",
-      "severita": "grave",
+      "titolo": "«Riattiva» rimette in servizio un fattorino in scooter senza polizza, mentre con la polizza scaduta lo ferma",
+      "severita": "minore",
       "file": "lib/admin/regole-approvazione.ts:228-236",
-      "descrizione": "Il controllo delle scadenze per chi torna da sospeso parte solo se ci sono TUTTI i documenti del mezzo (riga 229). Se la polizza manca il controllo si salta, e la riga 236 riattiva chi ha approved_by: polizza scaduta = fermo, polizza assente = via libera.",
-      "impatto": "Un fattorino in scooter approvato prima del 1/11 senza polizza RC, sospeso e riattivato con un clic, consegna senza assicurazione.",
+      "descrizione": "Il controllo delle scadenze per chi torna da sospeso parte solo se ci sono TUTTI i documenti del mezzo (riga 229). Se la polizza manca il controllo si salta, e la riga 236 riattiva chi ha approved_by: polizza scaduta = fermo, polizza assente = via libera. Il verificatore: la rotta di moderazione usa solo questa funzione; un secondo freno nel database (is_rider_in_regola, chiamato da prendi_ordine) pretende per scooter e auto le date di scadenza di patente e polizza, quindi il fattorino senza polizza e senza data riceve DOCUMENTI_SCADUTI quando prova a prendere un ordine.",
+      "impatto": "Oggi il danno è solo il «Riattiva» che riesce dove dovrebbe fermarsi. Consegnerebbe davvero senza assicurazione solo chi ha la data della polizza scritta ma il file mancante (data e file si salvano separati, prima del 1/11 si approvava senza documenti, e il fattorino può scriversi la data anche da sospeso): quel caso è stato letto nel codice, non fatto girare, quindi la voce resta minore.",
       "fix": "Sul reactivate da sospeso, prima della riga 236, pretendere anche i documenti del mezzo (documentiObbligatoriDelFattorino).",
       "causa_radice": "La deroga «riattivare non è approvare», nata per la partita IVA dei negozi, copre anche i documenti del fattorino.",
       "prova": "tests/unit/q02b-L01-minori.test.ts nel worktree: motivoPerNonApprovare(SCOOTER, suspended, approved_by, senza polizza, 'reactivate')",
@@ -723,8 +723,8 @@
       "prova_eseguita": true,
       "esito_prova": "polizza scaduta → «…polizza RC scaduta…»; polizza assente → null (AssertionError: expected null not to be null)",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata la prova, rossa (polizza assente → riattivato); confermato nel codice, ma un freno del database ferma chi non ha la data: grave solo nel caso stretto, letto e non eseguito → minore",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -4066,10 +4066,26 @@
   "conto": {
     "agenti": 14,
     "permesso_regista": null,
-    "usd": null,
-    "usd_perche": "si legge alla chiusura",
-    "token_sessione": {},
-    "token_subagenti": {},
+    "usd": 46.8,
+    "usd_perche": "usage.cost_usd di get_session senza id, letto dopo l'ultimo push",
+    "token_sessione": {
+      "agenti": 1,
+      "turni": 61,
+      "entrata_totale": 15769963,
+      "letti_cache": 15460800,
+      "scritti_cache": 309033,
+      "uscita": 61213,
+      "comando": "node cervello/conto-token.mjs --sessione <trascrizione> --json"
+    },
+    "token_subagenti": {
+      "agenti": 14,
+      "turni": 582,
+      "entrata_totale": 88840867,
+      "letti_cache": 86314985,
+      "scritti_cache": 2524710,
+      "uscita": 523677,
+      "comando": "node cervello/conto-token.mjs --dir <trascrizione>/subagents --json"
+    },
     "nota": "dieci aiutanti backend-dev, uno per lotto, più quattro verificatori nuovi (due security sulle due falle riservate, due qa sui due gravi): quattordici, il tetto della scheda."
   }
 }
