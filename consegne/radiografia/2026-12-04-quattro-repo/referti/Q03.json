@@ -2543,6 +2543,6 @@
         "Verifica falla riservata L03-01": 961802
       }
     },
-    "nota": "5 cercatori frontend-dev, uno per lotto (quattro ripresi una volta, con un messaggio, per leggere per intero i file visti solo a campione) e 1 verificatore security nuovo per la voce riservata, che l'ha confermata abbassandola da grave a minore. usd letto da get_session dopo l'ultima spinta."
+    "nota": "5 cercatori frontend-dev, uno per lotto (quattro ripresi una volta, con un messaggio, per leggere per intero i file visti solo a campione) e 1 verificatore security nuovo per la voce riservata, che l'ha confermata abbassandola da grave a minore. usd = 12,17 letto da get_session dopo la spinta finale, ma il contatore era fermo al suo ultimo aggiornamento delle 13:35 (si aggiorna a fine turno): il costo vero della sessione è un po' più alto, la regista lo rilegge con get_session sull'id della sessione."
   }
 }
