@@ -57,5 +57,6 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
 - 4/12 12:40: S05 finita, referto verde, 7,07 $. Quattro minori, uno riservato (dettagli nella chat di `session_015BmpnVqXA2bjYtipPC7TE7`).
 - 4/12 12:44: **onda 1 chiusa.** Figlie 47,88 $ misurati all'archiviazione (39,77 nei referti) su 59,38 di preventivo; `doppioni` verde, 15 difetti tenuti. Soglia dell'onda 2 passata. La regista prima è a 268 mila token: passaggio in `PASSAGGIO-1.md`, la regista nuova apre l'onda 2.
 - 4/12 12:46: le sei figlie dell'onda 1 archiviate; sorveglianza dell'onda 1 spenta.
-- 4/12 12:47: regista A seconda al lavoro (`session_015BmpnUsK2kbCA1fgiF8YMc`), dal `PASSAGGIO-1.md`. Quota «allowed», niente extra. Storia del sito riscaricata; schede rifatte col nuovo id (cambia solo la riga `regista`); `segnaposti` e `copertura-prima` verdi.
-- 4/12 12:45: aperte le sei cercatrici dell'onda 2 (S06, S07, S08, S09, S10, S12) dal commit `cb88f73`, senza ultracode. Id e rami in `sessioni.json`. Sorveglianza muta dell'onda 2 accesa.
+- 4/12 12:43: la regista A seconda è al lavoro, sessione `session_015BmpnUsK2kbCA1fgiF8YMc`. Parte dal `PASSAGGIO-1.md`. La quota è «allowed», senza extra.
+- Ho riscaricato la storia del sito. Ho rifatto le schede col nuovo id: cambia solo la riga `regista`. I controlli delle schede sono verdi.
+- 4/12 12:45: aperte le sei cercatrici dell'onda 2, dal commit `cb88f73` e senza ultracode. Sono S06, S07, S08, S09, S10 e S12. Tutti e sei i rami spinti in pochi minuti, la guardia dei rami è pulita. La sorveglianza muta dell'onda 2 è accesa.

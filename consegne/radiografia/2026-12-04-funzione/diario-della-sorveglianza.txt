@@ -40,3 +40,15 @@
 2026-12-04 12:40 · onda 1 · S03 · guardia ✅ · referto ✅ 5 difetti · finita
 2026-12-04 12:40 · onda 1 · S04 · guardia ✅ · referto ✅ 4 difetti · finita
 2026-12-04 12:40 · onda 1 · S05 · guardia ✅ · referto ✅ 4 difetti · finita
+2026-12-04 12:45 · onda 2 · S06 · guardia ✅ · referto ⚪ 0 difetti
+2026-12-04 12:45 · onda 2 · S07 · guardia ✅ · referto ✅ 0 difetti
+2026-12-04 12:45 · onda 2 · S08 · guardia ✅ · referto ⚪ 0 difetti
+2026-12-04 12:45 · onda 2 · S09 · guardia ✅ · referto ✅ 0 difetti
+2026-12-04 12:45 · onda 2 · S10 · guardia ✅ · referto ⚪ 0 difetti
+2026-12-04 12:45 · onda 2 · S12 · guardia ⚪ · referto ⚪ 0 difetti
+2026-12-04 12:45 · onda 2 · S06 · guardia ✅ · referto ⚪ 0 difetti
+2026-12-04 12:45 · onda 2 · S07 · guardia ✅ · referto ✅ 0 difetti
+2026-12-04 12:45 · onda 2 · S08 · guardia ✅ · referto ⚪ 0 difetti
+2026-12-04 12:45 · onda 2 · S09 · guardia ✅ · referto ✅ 0 difetti
+2026-12-04 12:45 · onda 2 · S10 · guardia ✅ · referto ⚪ 0 difetti
+2026-12-04 12:45 · onda 2 · S12 · guardia ✅ · referto ⚪ 0 difetti

@@ -10,3 +10,9 @@ finita S03
 finita S04
 finita S02
 finita S05
+ramo S07 claude/busy-cray-zr9sr5-sito-s07
+ramo S06 claude/busy-cray-zr9sr5-sito-s06
+ramo S08 claude/busy-cray-zr9sr5-sito-s08
+ramo S09 claude/busy-cray-zr9sr5-sito-s09
+ramo S10 claude/busy-cray-zr9sr5-sito-s10
+ramo S12 claude/busy-cray-zr9sr5-sito-s12
