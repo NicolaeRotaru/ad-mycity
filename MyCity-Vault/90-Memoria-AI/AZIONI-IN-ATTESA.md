@@ -48,7 +48,7 @@ Dettagli: i dettagli stanno solo nella chat dell'AD della radiografia (`session_
 
 ---
 
-### ✅ #303 — Dai il via al controllo finale della ricerca dei difetti nel codice nuovo del sito · ⏳ accodata 2026-12-04 17:35 · @ad · fatta 2026-12-04 21:10
+### ✅ #303 — Dai il via al controllo finale dei difetti del codice nuovo del sito · ⏳ accodata 2026-12-04 17:35 · fatta 2026-12-04 21:10
 
 **In parole semplici.** La ricerca dei difetti nel codice del sito cambiato dopo il 2-3/12 ha finito le sue due onde. Dodici sessioni hanno trovato 98 difetti nuovi: 3 gravi, 95 minori, nessuno che blocchi il lancio. Per esempio: se un prodotto arriva dalla chat con una sottocategoria scritta male, il pane perde l'esclusione dal diritto di recesso.
 
