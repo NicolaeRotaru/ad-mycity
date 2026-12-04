@@ -8,4 +8,5 @@ reparto: direttore-creativo
 > Formato: AAAA-MM-GG · contesto · cosa ha funzionato o no · numero · lezione · #tag
 
 ## Esiti
+- 2026-12-04 01:02 · Giudizio volantini e borsone, 4/12/2026 00:25 · V4 C5 A4 K5 I3 M5 E4 (media 4.29) · atteso gerarchia e leggibilita → reale Prima domanda su ogni pezzo di notorieta: chi lo tiene in mano sa dire come si chiama? Sui soffietti la grafica non attraversa mai la piega centrale · #stampa #marchio
 - 2026-12-02 21:40 · 16 reel eroe MyCity+SDG (3/12-1/1), ganci della settimana 1 a 3/5 · funziona: gancio con ciclo aperto + domanda da 1-3 parole nei commenti + fine che torna alla prima immagine; contato il ritmo della voce (max 17 caratteri/s) prima di consegnare · 16 copioni, 103 prompt foto+video, 0 errori di forma · LEZIONE: un reel con voce narrante si misura in caratteri al secondo, non in parole; e sulle feste dei bambini (Santa Lucia) mai un adulto che mette i regali: il pezzo lo guardano anche loro · #reel #virale #voce #santalucia
