@@ -62,3 +62,14 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
 - 4/12 13:28: **onda 2 chiusa.** Costo misurato: 95,15 $ contro 74,02 $ di preventivo, il 29% in più. Quasi tutto lo sforamento viene da S10, costata 35,98 $. Tutte e dodici le figlie sono archiviate.
   - Su tutta la radiografia `doppioni` è verde: 98 difetti tenuti, 3 gravi e 95 minori, due coppie simili. `copertura-dopo` è verde: 66 file su 66.
   - La regista seconda è a 265 mila token: passaggio in `PASSAGGIO-2.md`. **Fermata 2 all'AD: il controllore finale parte solo col via di Nicola.**
+- 4/12 21:10: **Nicola ha dato il via al controllo finale.** La carta è la #303. Ha detto anche sì per scrivere i difetti nei registri, nella carta #302. L'AD apre la regista A terza, che riparte da `PASSAGGIO-2.md`.
+  - La regista A terza fa il CF e `applica --scrivi` di questa cartella.
+  - Poi avvisa con `send_message` la regista B sesta che il registro del sito è libero. L'id della B sesta è nel prompt.
+  - La B sesta scrive le voci del sito delle sessioni Q, senza doppioni con quelle di questa cartella.
+  - Il riassunto del registro, `radiografia-marketplace-digest.mjs`, lo lancia la B sesta una volta sola. **La regista A terza non lo lancia.**
+  - La quota della settimana è in avviso (`allowed_warning`): pochi aiutanti, nessun giro a vuoto. Oltre 25 $ per il CF, ci si ferma e si avvisa l'AD.
+- 4/12 21:16: la regista A terza è al lavoro, sessione `session_015BmpnXRkTqgBGT25Lnp2gP`, ramo `claude/registri-radiografia-17964153298535-a`. Quota in avviso, senza extra.
+- 4/12 21:17: `grezzo` verde, 98 difetti (3 gravi, 95 minori), commit `9f99a2c`. Aperto il CF: sessione `session_015BmpnZGf5zp4PhwgJG5x5L`, ramo `…-a-cf`, tetto 25 $.
+- 4/12 21:25: CF finito, 5,85 $. Conti verdi, tre gravi rossi come scritto, tolti S10-028 e S10-001: 96 difetti. Segni di riservatezza nei campi di copertura di S01, S09 e S04, già in main da #1204: la scelta è di Nicola, mandata all'AD.
+- 4/12 21:35: `misura --scrivi` (regia 14,42 $, CF 5,85 $) e `applica --scrivi`: 24 ricontrolli, 2 riaperte, 1 da riservare. Grezzo in `consegne/audit/2026-12-04-radiografia-marketplace-raw.json`. Avvisata la B sesta. CF archiviato.
+- **Chiusa.** Il riassunto del registro lo lancia la B sesta. La PR la apre l'AD: a me il permesso è stato negato.

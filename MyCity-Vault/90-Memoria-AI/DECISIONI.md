@@ -2478,6 +2478,35 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché adesso:** dopo l'alleggerimento della coda fatto su main, c'era posto per le carte sotto i 200.000 caratteri.
 - **Cosa resta a Nicola:** le otto carte. La #304 ha una scadenza possibile: domenica 7 dicembre alle 12:50, se va avvisato il Garante.
 
+## 2026-12-04 21:15 — Radiografia delle quattro repo: Nicola dice sì ai registri e via al controllo finale
+- **Chi e quando:** Nicola, nella chat dell'AD, il 4/12 alle 21:10: «sì per scrivere i difetti trovati, via al controllo finale». Sono le carte #302 e #303.
+- **Cosa faccio:** apro due registe nuove. La A terza lancia il controllo finale della parte A e scrive le sue voci nel registro del sito. La B sesta scrive il cantiere della macchina subito, poi le voci del sito della parte B, e lancia il riassunto del registro una volta sola.
+- **Perché due registe nuove:** la regista B quinta è a 270 mila token, sopra la soglia di 250 mila del passaggio di mano. La A seconda aveva già passato la mano.
+- **La quota:** la settimana è in avviso, non bloccata e senza extra. Il lavoro costa meno di 100 $: con la parte A stimata a 25 $ e la B a 40 $ al massimo, il conto sale a circa 900 $ sul tetto di 1.150 $.
+
+## 2026-12-04 21:30 — Radiografia delle quattro repo: scritti il cantiere e il registro del sito (🟡, regista B sesta)
+- **Cosa:** col sì di Nicola delle 21:10 (carte #302 e #303) il cantiere della macchina prende 227 voci nuove (AR-1200…AR-1426, 16 riservate), chiude 23 voci, ne riapre 10 (una riservata), rende riservate 16 falle già scritte e unisce cinque prove più forti a voci aperte. Il registro del sito prende 273 voci nuove (96 della parte A, 177 della parte B, 12 riservate R348-R359) e riapre 3 voci della parte B; il riassunto è girato una volta sola: da 3.745 a 4.018 voci.
+- **Dove ho fatto diverso dal passaggio, e perché:** ① 13 delle 36 chiusure erano lette solo nel codice: senza una prova che possa fallire non le chiudo, restano «da riverificare». ② Le voci nuove del cantiere sono 227 e non 239: il conto a vuoto contava due volte le prove delle riaperture (7), le prove più forti di voci aperte (5, come M05-002 su AR-895) e la riapertura riservata. ③ AR-1198 e AR-1199 erano già presi alle 13:10: si parte da AR-1200. ④ Q02-005 è un doppione di una voce della parte A e non entra.
+- **Le falle:** nessun dettaglio nei file. Due rimandi nuovi da voci pubbliche a una riservata li ho tolti nel commit dopo: lo stesso legame era già pubblico nel controllo finale unito in main.
+- **La voce sulle campagne a pagamento** (M05-027, ora nel cantiere) è riscritta col fatto `social.ritmo`: l'unica spesa ammessa sono i 100 € della campagna dei negozianti, con la firma su ogni spesa.
+- **Colore:** 🟡, file della memoria in un ramo; nessuna scrittura sul mondo vero. La PR resta in bozza, l'unione è di Nicola.
+
+## 2026-12-04 21:40 — Registri della radiografia del 4/12: tre correzioni dopo il cancello del lotto (🟡, regista B sesta)
+- **Cosa ha trovato il cancello:** tre rossi nati dal mio lavoro. ① Le 177 voci del sito della parte B portavano aree inventate dalle sessioni («affidabilità», «pagine-seller»…): 121 fuori dal vocabolario del registro, e la prova del conto del sito diventava rossa. ② Le 227 voci nuove del cantiere non dichiaravano l'impatto sulla crescita, e alle 16 falle rese riservate l'avevo tolto: le schede che nessun cancello sa giudicare salivano da 34 a 276. ③ AR-142, resa riservata, aveva perso il campo che dice quale forma è tornata.
+- **Cosa ho fatto:** ① ho rimesso il registro del sito e il grezzo com'erano prima di me, ho ricondotto ogni area al vocabolario (la traduzione voce per voce sta in `consegne/radiografia/2026-12-04-quattro-repo/sito-scritto.json`) e ho rilanciato il riassunto. Il riassunto quindi è girato due volte, la seconda su una base pulita: i conti sono gli stessi, 4.018 voci e 653 aperte, ma le aree sono 30 e non 83. ② Le voci nuove dichiarano «indiretto» con la spiegazione; le riservate riprendono solo la categoria che avevano, senza testo. Le schede cieche ora sono 33. ③ AR-142 riprende i due campi di prima: dicono come è tornata, non cosa sia la falla.
+
+## 2026-12-04 21:40 — Radiografia del sito, parte A: controllo finale e registro
+- **Chi e quando:** la regista A terza, con il sì di Nicola delle 21:10 (carte #302 e #303).
+- **Cosa ho fatto:** ho lanciato il controllore finale. Ha confermato i tre gravi con una prova a sorpresa. Ho tolto i due doppioni che ha indicato, S10-028 e S10-001: restano 96 difetti. Ho scritto la riga dei costi e il registro del sito: 24 ricontrolli, 2 voci riaperte.
+- **Il costo:** 163,30 $ su 200. Le sessioni sono misurate all'archiviazione: 143,03 $. La riga delle misure porta 140,82 $, perché legge i costi scritti nei referti, e lo dice in nota.
+- **Cosa non ho fatto, e perché:** non ho tolto dai referti le righe lette che indicano dove stanno tre falle. Sono già in main dalla PR #1204, e la skill dice che cancellare o riscrivere lo decide Nicola. Ho provato su una copia che toglierle lascia verdi i controlli. Non ho aperto la richiesta di unione: il permesso è stato negato, la apre l'AD.
+
+## 2026-12-04 22:15 — Radiografia: coperti gli indizi delle falle nei referti, una voce resta a Nicola
+- **Cosa:** il controllore finale della parte A ha trovato in quattro referti già unificati in main i file e le righe lette, che indicano dove stanno tre falle. Su mia richiesta la regista A terza li ha coperti con un commit nuovo, senza riscrivere la storia. I controlli dei referti restano verdi.
+- **Perché lo decido io:** è la regola della forma riservata, ed è reversibile. Riscrivere la storia di main resta a Nicola, nella carta #274.
+- **Cosa resta a Nicola:** una voce pubblica del registro del sito si è rivelata una falla. Renderla riservata è la carta #305.
+- **Da sapere:** il controllo dei conti della parte A ora è rosso. Si misura prima di scrivere il registro: dopo la scrittura le voci risultano già dentro, ed era rosso anche prima della copertura.
+- **Correzione, 2026-12-04 22:30:** la carta della voce pubblica che è una falla ha il numero #326, non #305. Main aveva accodato nel frattempo le carte dalla #315 alla #325, e ho preso il numero dopo la più alta.
 ## 2026-12-04 22:17 — Sera: il sito con la pagina dei portatori, la migrazione 999zp e le card rinumerate (🔴 firmato da Nicola)
 - **Chi e quando:** Nicola, alla sessione «Review PR e migration», ha scritto «continua» alle 21:40. Vale la sua frase del mattino: «controlla le pr … se sono pronte fai il marge. in più fai anche le migration».
 - **Sito:** unita la mycity#419 alle 21:47, con la pagina `/entra` e il «portato da». Un negozio iscritto da «Vendi» e approvato ora si vede in vetrina. Prima l'AD ha letto la migrazione e il codice: la migrazione aggiunge e basta, e il codice regge anche senza colonna. La frase del prezzo sulla pagina nuova è quella già online, non una promessa nuova.
@@ -2486,3 +2515,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Numeri delle card cambiati (🟡):** la radiografia, unita prima, usava già la 297-304. Le undici card dei portatori sono passate da 297-307 a 315-325, numeri mai usati: così un «ok 304» non finisce sul buono invece che sulla falla di privacy. Cambiate solo le righe nate in quel ramo. Le due sessioni coinvolte sono avvisate.
 - **Coda al tetto:** per stare sotto i 200.000 caratteri ho archiviato otto card già fatte, ognuna con la prova: 318, 291, 266, 228, 224, 295, 201 e 195. Le ultime due sono ricontrollate sui dati veri: il Panificio Demo non c'è più, e RESEND_FROM è su Vercel.
 - **Lasciate aperte:** la #1211, perché la coda supera ancora il tetto di 4.266 caratteri: la sua sessione accorcia le sue card. La #1205: la sua sessione corregge i difetti del generatore e scriverà quando ha finito. La #1212 è una bozza della radiografia.
+
+## 2026-12-04 22:40 — Radiografia: Nicola chiede di unire la richiesta dei registri
+- **Chi e quando:** Nicola, nella chat dell'AD, il 4/12 verso le 22:38: «Se è tutto fatto bene apri la pr e fai il marge».
+- **Cosa:** l'AD unisce la PR ad-mycity#1212, con i due registri scritti, il controllo finale della parte A, gli indizi coperti nei referti e la carta #326.
+- **Prima di unire:** i controlli su GitHub erano verdi, 14 su 14, senza conflitti con main. Il cancello del lotto qui diceva «si può consegnare», con un buco dichiarato: il controllo dei tipi del Pannello.
