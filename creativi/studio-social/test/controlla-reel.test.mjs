@@ -53,7 +53,8 @@ function foto(i) {
  * Un reel finto. Le inquadrature sono tinte unite diverse (tagli esatti) oppure foto vere (`foto: true`).
  * o: inquadrature (s), w, h, fps, lufs, mono, picco (dBFS di un colpo a 1 kHz a 5 s), silenzio (s di muto in testa),
  *    colpoPoiMuto (0,1 s di suono poi muto fino al secondo dato), nero (s di nero in testa), xfade (s), transizione,
- *    extraV (filtro sul video montato), senzaAudio, durataAudio, ritardoAudio (s), immagini (elenco di file)
+ *    extraV (filtro sul video montato), senzaAudio, durataAudio, ritardoAudio (s), immagini (elenco di file),
+ *    mutoFra ([da, a]: muto in quel tratto), perInquadratura (i => filtro su ogni foto prima del montaggio: una panoramica)
  */
 function reel(nome, o) {
   const f = p(`${nome}.mp4`);
@@ -65,7 +66,8 @@ function reel(nome, o) {
     if (o.foto || o.immagini) args.push('-loop', '1', '-framerate', String(fps), '-t', String(t), '-i', o.immagini ? o.immagini[i] : foto(i));
     else args.push('-f', 'lavfi', '-i', `color=c=${i === shots.length - 1 && shots.length > 1 ? COLORI[0] : COLORI[i % COLORI.length]}:s=${w}x${h}:d=${t}:r=${fps}`);
   });
-  let fc = shots.map((_, i) => `[${i}:v]scale=${w}:${h},setsar=1,format=yuv420p,fps=${fps}[s${i}]`).join(';');
+  const prima = (i) => (o.perInquadratura ? `${o.perInquadratura(i)},` : '');
+  let fc = shots.map((_, i) => `[${i}:v]${prima(i)}scale=${w}:${h},setsar=1,format=yuv420p,fps=${fps}[s${i}]`).join(';');
   if (o.xfade) {
     let prev = 's0', off = 0;
     for (let i = 1; i < shots.length; i++) {
@@ -87,6 +89,7 @@ function reel(nome, o) {
     if (o.picco !== undefined) e = `if(between(t,5,5.05),${(10 ** (o.picco / 20)).toFixed(5)}*sin(2*PI*1000*t),${e})`;
     if (o.silenzio) e = `(${e})*gte(t,${o.silenzio})`;
     if (o.colpoPoiMuto) e = `(${e})*(lt(t,0.1)+gte(t,${o.colpoPoiMuto}))`;
+    if (o.mutoFra) e = `(${e})*(1-between(t,${o.mutoFra[0]},${o.mutoFra[1]}))`;
     if (o.ritardoAudio) args.push('-itsoffset', String(o.ritardoAudio));
     args.push('-f', 'lavfi', '-i', `aevalsrc=exprs='${o.mono ? e : `${e}|${e}`}':s=48000:d=${o.durataAudio ?? totale}`);
     map.push('-map', `${shots.length}:a`, '-c:a', 'aac', '-b:a', '192k');
@@ -162,8 +165,24 @@ describe('le regole', { concurrency: 4 }, () => {
   });
 
   test('il muto a metà reel non conta come muto in apertura', () => {
-    const r = esegui(reel('muto-a-meta', { inquadrature: GIUSTO, colpoPoiMuto: 0 }));
+    // secondo collaudo, 4/12: la versione di prima costruiva questo reel SENZA nessun silenzio (colpoPoiMuto: 0 vale «no»)
+    const r = esegui(reel('muto-a-meta', { inquadrature: GIUSTO, mutoFra: [1.2, 2.4] }));
     assert.equal(r.ref.misure.mutoIniziale, 0);
+    assert.deepEqual(r.regole, []);
+  });
+
+  test('l\'audio che parte 0,3 s dopo il video è verde: il ritardo si conta una volta sola', () => {
+    // secondo collaudo: il riempimento di silenzio e il ritardo aggiunto a mano si sommavano (0,3 s diventavano 0,58)
+    const r = esegui(reel('audio-ritardo-03', { inquadrature: GIUSTO, ritardoAudio: 0.3, durataAudio: 11.7 }));
+    assert.deepEqual(r.regole, []);
+    assert.ok(r.ref.misure.mutoIniziale >= 0.25 && r.ref.misure.mutoIniziale <= 0.35, `muto ${r.ref.misure.mutoIniziale}`);
+  });
+
+  test('la musica che finisce a 6 s dentro una traccia lunga 12 è rossa: gli ultimi secondi sono muti', () => {
+    // il caso dei programmi di montaggio, che esportano la traccia lunga quanto il video col silenzio in coda
+    const r = esegui(reel('coda-muta', { inquadrature: GIUSTO, mutoFra: [6, 13] }));
+    assert.deepEqual(r.regole, ['tracce']);
+    assert.ok(Math.abs(r.ref.misure.fineSuono - 6) < 0.1, `il suono finisce a ${r.ref.misure.fineSuono}`);
   });
 
   test('l\'audio che parte un secondo dopo il video è rosso', () => {
@@ -286,9 +305,39 @@ describe('il rilevatore dei tagli, su foto vere', { concurrency: 4 }, () => {
     // È il movimento delle clip generate («avanti-lento», «panoramica»): contarlo come taglio farebbe passare a torto il ritmo.
     const f = p('scorre.mp4');
     // generato a 540×960 e rimpicciolito: a 180×320 il fondo scorre diverso e il difetto non si vede (senza la correzione, qui, un taglio finto a 2,4 s)
-    ff(['-f', 'lavfi', '-i', 'gradients=s=540x960:seed=51:speed=0.02:d=6:r=30', '-vf', 'noise=alls=20:allf=t,scale=180:320', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', f]);
+    // il rumore col seme fisso: senza, il file cambiava a ogni giro e la prova diventava rossa da sola circa una volta su
+    // cento (secondo collaudo, 4/12). I rumori diversi li copre il banco fisso (scorre-*.mp4)
+    ff(['-f', 'lavfi', '-i', 'gradients=s=540x960:seed=51:speed=0.02:d=6:r=30', '-vf', 'noise=alls=20:allf=t:all_seed=51,scale=180:320', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', f]);
     const s = sonda(f);
     assert.deepEqual(trovaTagli(decodifica(f, s.indiceVideo).fotogrammi), []);
+  });
+
+  test('un riquadro col titolo che compare sulla prima foto ferma non è un taglio: il gancio resta rosso', () => {
+    // il difetto del 4/12 nascosto da una scritta in un riquadro (secondo collaudo, N2): prima usciva verde
+    const font = '/usr/share/fonts/opentype/inter/Inter-Bold.otf';
+    const riquadro = `drawbox=enable='between(t,1.5,4.3)':x=60:y=700:w=960:h=500:color=white:t=fill,drawtext=fontfile=${font}:text='Passiamo noi':enable='between(t,1.5,4.3)':x=120:y=880:fontsize=130:fontcolor=black`;
+    const r = esegui(reel('gancio-riquadro', { inquadrature: [4.3, 2, 2, 2, 2], foto: true, extraV: riquadro }));
+    assert.ok(r.regole.includes('gancio'), `regole ${r.regole} · tagli ${r.ref.misure.tagli}`);
+    assert.ok(Math.abs(r.ref.misure.primaInquadratura - 4.3) < 0.15, `prima inquadratura ${r.ref.misure.primaInquadratura}`);
+  });
+
+  test('la luce di una vetrina che si accende sulla prima foto non è un taglio', () => {
+    const luce = "drawbox=enable='between(t,1.5,4.3)':x=0:y=640:w=1080:h=640:color=white@0.3:t=fill";
+    const r = esegui(reel('gancio-luce', { inquadrature: [4.3, 2, 2, 2, 2], foto: true, extraV: luce }));
+    assert.ok(Math.abs(r.ref.misure.primaInquadratura - 4.3) < 0.15, `prima inquadratura ${r.ref.misure.primaInquadratura}`);
+  });
+
+  test('dissolvenze fra foto che scorrono ognuna per conto suo: cinque tagli (il formato dei reel di foto)', () => {
+    // secondo collaudo, N1: la correzione delle 12:50 qui non vedeva niente e scriveva «la prima inquadratura dura 12 s»
+    const pan = (i) => `scale=1296:2304,crop=1080:1920:x='${i % 2 ? '216-60*t' : '60*t'}':y=192`;
+    const r = esegui(reel('foto-che-scorrono', { inquadrature: GIUSTO, foto: true, xfade: 0.5, perInquadratura: pan }));
+    assert.deepEqual(r.regole, [], `tagli ${r.ref.misure.tagli}`);
+    assert.equal(r.ref.misure.tagli.length, 5);
+  });
+
+  test('dissolvenze ravvicinate, una ogni secondo: undici tagli', () => {
+    const r = esegui(reel('diss-vicine', { inquadrature: Array(12).fill(1), foto: true, xfade: 0.5 }));
+    assert.equal(r.ref.misure.tagli.length, 11, `tagli ${r.ref.misure.tagli}`);
   });
 
   test('una scritta grande che compare su un fondo pieno non è un taglio', () => {
@@ -309,6 +358,31 @@ describe('la prova d\'oro: i reel veri coi tagli contati a occhio', () => {
       const trovati = inquadrature(trovaTagli(d.fotogrammi), d.durata).tagli;
       assert.ok(vicini(trovati, atteso.tagli, oro.tolleranza_secondi),
         `trovati ${trovati.map((x) => x.toFixed(2)).join(' ')} · attesi ${atteso.tagli.join(' ')} (${atteso.fonte})`);
+    });
+  }
+});
+
+describe('il banco fisso: i casi al limite dei due collaudi, dai due lati di ogni confine', () => {
+  // Ogni modifica del rilevatore deve passarli tutti: il secondo collaudo ha visto una correzione delle soglie togliere
+  // tre tagli finti e perderne 48 veri, con tutte le prove verdi. Le finestre [da, a] sono le transizioni vere.
+  const BANCO = join(QUI, 'banco');
+  const banco = JSON.parse(readFileSync(join(BANCO, 'banco.json'), 'utf8'));
+  for (const [nome, atteso] of Object.entries(banco.file)) {
+    test(`${nome}: ${atteso.nota}`, () => {
+      const f = join(BANCO, nome);
+      const s = sonda(f);
+      const d = decodifica(f, s.indiceVideo);
+      const trovati = inquadrature(trovaTagli(d.fotogrammi), d.durata).tagli;
+      const tol = banco.tolleranza_secondi;
+      const usati = new Set();
+      const mancati = atteso.tagli.filter(([a, b]) => {
+        const k = trovati.findIndex((x, i) => !usati.has(i) && x >= a - tol && x <= b + tol);
+        if (k >= 0) usati.add(k);
+        return k < 0;
+      });
+      const inPiu = trovati.filter((_, i) => !usati.has(i));
+      assert.ok(!mancati.length && !inPiu.length,
+        `trovati ${trovati.map((x) => x.toFixed(2)).join(' ')} · mancano ${JSON.stringify(mancati)} · in più ${inPiu.map((x) => x.toFixed(2)).join(' ')}`);
     });
   }
 });

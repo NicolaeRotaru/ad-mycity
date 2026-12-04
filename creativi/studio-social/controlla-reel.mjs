@@ -16,6 +16,16 @@
 //      luminosità tolta, si uniscono i passaggi di pochi decimi (scorrimenti, zoom, passaggi dal nero) e si vedono le
 //      dissolvenze con un confronto a distanza di 0,8 s. Un lampo che torna all'immagine di prima non è un taglio.
 //
+// Terza versione, 4/12/2026 sera: il secondo collaudo (qa) ha trovato due difetti gravi. Le lezioni:
+//   4. un riquadro col titolo, un logo che sale o la luce di una vetrina che si accende sulla prima foto NON sono un
+//      cambio d'inquadratura: il programma ora guarda se cambiano le FORME in quasi tutta l'immagine (a blocchi, con la
+//      luce di ogni blocco tolta) e se il resto è rimasto identico. Era proprio il difetto del gancio, nascosto da una scritta;
+//   5. una dissolvenza si distingue dalla camera che si muove perché l'immagine cambia più in fretta che appena prima e
+//      appena dopo, misurando quel «prima e dopo» col movimento compensato: la correzione delle 12:50, che guardava
+//      un tratto lontano, perdeva le dissolvenze ravvicinate e quelle fra foto che scorrono (48 tagli veri su 8 file);
+//   6. ogni modifica del rilevatore deve passare il banco fisso in test/banco/ (i casi al limite, dai due lati di ogni
+//      confine) e la prova d'oro. L'oro si guarda a occhio PRIMA di leggere l'uscita del programma.
+//
 // Uso:
 //   node controlla-reel.mjs <reel.mp4> [altri.mp4 …] [--json] [--piano-sequenza]
 //        [--min-durata 9] [--max-durata 30] [--primo-taglio 2.5] [--ritmo 3.0] [--max-inquadratura 8]
@@ -43,6 +53,10 @@
 // risoluzione; un video orizzontale con le bande nere dentro un 1080×1920 passa; una panoramica a frusta verso
 // un'inquadratura nuova conta come un cambio d'inquadratura (per chi guarda lo è); come Instagram tratti davvero
 // rotazione, pixel non quadrati e audio in ritardo è dedotto da ffmpeg, non da un caricamento vero.
+// Errori che può fare verso il ROSSO (un reel buono che sembra lento): i salti sulla stessa persona con un
+// avvicinamento sotto il 10% (il titolare che parla, montato a salti: si usa --piano-sequenza), i montaggi che alternano
+// due immagini ogni 0,3 s, gli scorrimenti e le sfocature oltre il secondo, le dissolvenze fra due foto quasi uguali.
+// Un riquadro che compare sopra una clip che si MUOVE può ancora contare come taglio: il resto dell'immagine non è identico.
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -61,16 +75,29 @@ export const TAGLIO = {
   fps: 30, larghezza: 32, altezza: 56,
   netto: 0.25,          // distanza fra fotogrammi vicini oltre la quale c'è un cambio (i movimenti dentro una clip: ≤ 0,16)
   tenuta: 0.3,          // s: il cambio deve TENERE: se entro 0,3 s l'immagine torna quella di prima, era un lampo
+  sopraRumore: 2,       // …e almeno il doppio del tremolio dei fotogrammi vicini (il quarto più calmo di ±0,5 s): sul
+                        //    girato col rumore, o su un fondo che scorre, ogni fotogramma è un po' diverso dal precedente
   gruppo: 0.2,          // s: cambi a meno di 0,2 s l'uno dall'altro sono lo stesso passaggio (scorrimento, zoom, nero)
   passaggioMax: 1.0,    // s: un «passaggio» più lungo è movimento continuo della camera, non un taglio
-  morbido: 0.4,         // s: le dissolvenze si vedono confrontando il fotogramma 0,4 s prima con quello 0,4 s dopo…
+  morbido: [0.25, 0.4], // s: le dissolvenze si vedono confrontando il fotogramma K prima con quello K dopo, a due scale
+                        //    (la più corta serve alle dissolvenze ravvicinate: 0,4 s ogni 0,8 s)…
   morbidoSoglia: 0.5,   //    …se sono diversi abbastanza (una scritta che cambia sulla stessa clip arriva a 0,37)…
-  morbidoRapporto: 3,   //    …e molto più diversi di quanto la camera si muova appena prima e appena dopo…
-  morbidoLontano: 2,    //    …e di quanto si muova più in là (0,8-1,2 s): una dissolvenza finisce, un movimento continua
+  morbidoRapporto: 3,   //    …e cambiano almeno 1,5 volte più in fretta che nel tratto lungo K appena prima e appena dopo
+                        //    (misurato col movimento compensato: una panoramica non conta come cambio). Con la camera
+                        //    che si muove regolare il rapporto vale 2: per la disuguaglianza triangolare non può superarlo…
+  morbidoMosso: 0.5,    //    …e i due estremi restano diversi anche spostando l'uno sull'altro: se combaciano era la camera
   micro: 0.3,           // s: un'inquadratura più corta non conta (copertina di un fotogramma, nero di passaggio)
   area: 0.1,            // parte dell'immagine che deve cambiare (pixel che cambiano di più di 24 su 255): una scritta
                         // grande che compare su un fondo pieno cambia 0,01-0,04 dell'immagine e non è un taglio. I tagli
                         // veri dei reel cambiano 0,66-0,99; due clip quasi uguali della stessa via (29/12) 0,14-0,17
+  // Un cambio d'inquadratura cambia le FORME in quasi tutta l'immagine. Si guarda a blocchi di 8×8 sulla copia piccola,
+  // ognuno con la sua luce e il suo contrasto tolti (secondo collaudo, 4/12: un riquadro col titolo o la luce di una
+  // vetrina che si accende sulla prima foto venivano contati come tagli e facevano passare il difetto del gancio).
+  blocco: 8, bloccoSoglia: 0.45, bloccoPiatto: 10,
+  luce: 0.3,            // se cambiano le forme in meno di 0,3 dei blocchi è cambiata solo la luce (vetrina, insegna, tinta)
+  riquadro: 0.7,        // se cambiano in meno di 0,6 dei blocchi E il resto dell'immagine è rimasto identico, è comparso
+  sottile: 0.15,        // un riquadro: «identico» = meno di 0,15 dell'immagine cambia di poco (fra 4 e 24 su 255).
+                        // Due clip quasi uguali della stessa via (29/12) cambiano di poco 0,4-0,5 dell'immagine
 };
 
 const TEMPO_MAX_MS = 300_000; // nessun ffmpeg resta appeso per sempre su un file enorme
@@ -161,9 +188,78 @@ export function distanza(a, b) {
   return s / a.z.length + (piatto * Math.abs(a.media - b.media)) / 64;
 }
 
+/** Luminanza della copia piccola (una volta sola per fotogramma). */
+function luminanza(f) {
+  if (!f.y) {
+    const n = f.rgb.length / 3;
+    f.y = new Float32Array(n);
+    for (let p = 0; p < n; p++) f.y[p] = 0.299 * f.rgb[3 * p] + 0.587 * f.rgb[3 * p + 1] + 0.114 * f.rgb[3 * p + 2];
+  }
+  return f.y;
+}
+
+/**
+ * In quale parte dell'immagine cambiano le FORME (0-1): blocchi di t.blocco pixel, ognuno con la sua luce e il suo
+ * contrasto tolti. Una luce che si accende o una tinta che gira lasciano le forme dove sono; un'inquadratura nuova no.
+ * I blocchi piatti in tutti e due i fotogrammi (bande nere, cielo) non contano. Se non c'è nessuna forma (due cartelli
+ * a tinta unita, un fondo sfumato) conta il colore: la parte dell'immagine che cambia di più di 48 su 255.
+ */
+export function struttura(a, b, t = TAGLIO) {
+  const ya = luminanza(a), yb = luminanza(b), W = t.larghezza, H = t.altezza, B = t.blocco;
+  let cambiati = 0, contati = 0;
+  for (let by = 0; by + B <= H; by += B) for (let bx = 0; bx + B <= W; bx += B) {
+    let sa = 0, sb = 0, qa = 0, qb = 0;
+    for (let y = by; y < by + B; y++) for (let x = bx; x < bx + B; x++) {
+      const u = ya[y * W + x], v = yb[y * W + x];
+      sa += u; sb += v; qa += u * u; qb += v * v;
+    }
+    const k = B * B, ma = sa / k, mb = sb / k;
+    const da = Math.sqrt(Math.max(0, qa / k - ma * ma)), db = Math.sqrt(Math.max(0, qb / k - mb * mb));
+    if (da < t.bloccoPiatto && db < t.bloccoPiatto) continue;
+    const ca = Math.max(t.bloccoPiatto, da), cb = Math.max(t.bloccoPiatto, db);
+    let d = 0;
+    for (let y = by; y < by + B; y++) for (let x = bx; x < bx + B; x++) d += Math.abs((ya[y * W + x] - ma) / ca - (yb[y * W + x] - mb) / cb);
+    contati++;
+    if (d / k > t.bloccoSoglia) cambiati++;
+  }
+  return contati ? cambiati / contati : areaCambiata(a, b, 48);
+}
+
+/** Distanza col movimento compensato: la più piccola fra le traslazioni fino a ±mx, ±my pixel, sulla parte in comune. */
+export function distanzaMossa(a, b, mx = 4, my = 7, t = TAGLIO) {
+  const W = t.larghezza, H = t.altezza;
+  let meglio = Infinity;
+  for (let dy = -my; dy <= my; dy++) for (let dx = -mx; dx <= mx; dx++) {
+    let s = 0, c = 0;
+    for (let y = Math.max(0, -dy); y < Math.min(H, H - dy); y++) {
+      for (let x = Math.max(0, -dx); x < Math.min(W, W - dx); x++) {
+        const p = (y * W + x) * 3, q = ((y + dy) * W + x + dx) * 3;
+        s += Math.abs(a.z[p] - b.z[q]) + Math.abs(a.z[p + 1] - b.z[q + 1]) + Math.abs(a.z[p + 2] - b.z[q + 2]);
+        c += 3;
+      }
+    }
+    if (s / c < meglio) meglio = s / c;
+  }
+  return meglio;
+}
+
+/**
+ * È un cambio d'inquadratura o è cambiato solo un pezzo dell'immagine? `prima` è il fotogramma prima del passaggio,
+ * `durante` i fotogrammi del passaggio (si prende quello dove cambiano più forme), `dopo` quello a passaggio finito.
+ */
+export function cambiaInquadratura(prima, durante, dopo, t = TAGLIO) {
+  if (areaCambiata(prima, dopo) <= t.area) return false;              // è cambiata solo una scritta
+  let forme = 0;
+  for (const f of durante) forme = Math.max(forme, struttura(prima, f, t));
+  if (forme < t.luce) return false;                                   // stesse forme: è cambiata la luce
+  const sottile = areaCambiata(prima, dopo, 4) - areaCambiata(prima, dopo, 24);
+  if (forme < t.riquadro && sottile < t.sottile) return false;        // un pezzo cambiato, il resto identico: un riquadro
+  return true;
+}
+
 /**
  * Trova i cambi d'inquadratura. Ritorna i secondi dei tagli (prima dell'unione delle inquadrature troppo corte).
- * @param {{z:Float32Array,media:number,dev:number}[]} fs fotogrammi preparati, a t.fps al secondo
+ * @param {{z:Float32Array,media:number,dev:number,rgb:Uint8Array}[]} fs fotogrammi preparati, a t.fps al secondo
  */
 export function trovaTagli(fs, t = TAGLIO) {
   const N = fs.length;
@@ -176,6 +272,7 @@ export function trovaTagli(fs, t = TAGLIO) {
     return cache.get(k);
   };
   const J = Math.round(t.tenuta * t.fps);
+  const fra = (a, b) => fs.slice(Math.max(0, a), Math.min(N, b + 1));
   // tenuta: fra il fotogramma prima del confine e i successivi (e viceversa) la differenza resta alta per 0,3 s
   const tiene = (prima, dopo) => {
     let m = Infinity;
@@ -195,33 +292,59 @@ export function trovaTagli(fs, t = TAGLIO) {
     const ultimo = eventi[eventi.length - 1];
     if (ultimo && i - ultimo.fine <= G) ultimo.fine = i; else eventi.push({ inizio: i, fine: i });
   }
+  // il tremolio intorno al passaggio: il quarto più calmo dei salti fra fotogrammi nel mezzo secondo prima e dopo
+  const R = Math.round(0.5 * t.fps);
+  const rumore = (e) => {
+    const v = [];
+    for (let i = Math.max(1, e.inizio - R); i < e.inizio; i++) v.push(D(i - 1, i));
+    for (let i = e.fine + 1; i <= Math.min(N - 1, e.fine + R); i++) v.push(D(i - 1, i));
+    v.sort((a, b) => a - b);
+    return v.length ? v[Math.floor(v.length / 4)] : 0;
+  };
+  const salto = (e) => { let m = 0; for (let i = e.inizio; i <= e.fine; i++) m = Math.max(m, D(i - 1, i)); return m; };
   const tagli = [];
   for (const e of eventi) {
     if ((e.fine - e.inizio) / t.fps > t.passaggioMax) continue; // movimento continuo della camera
+    if (salto(e) <= t.sopraRumore * rumore(e)) continue;        // il tremolio del girato, non un passaggio
     if (tiene(e.inizio - 1, e.fine) <= t.netto) continue;      // prima e dopo il passaggio è la stessa immagine
-    if (areaCambiata(fs[e.inizio - 1], fs[Math.min(N - 1, e.fine + J)]) <= t.area) continue; // è cambiata solo una scritta
+    const dopo = fs[Math.min(N - 1, e.fine + J)];
+    if (!cambiaInquadratura(fs[e.inizio - 1], fra(e.inizio, e.fine + J), dopo, t)) continue; // una luce, un riquadro
     tagli.push({ f: e.inizio, tipo: 'netto' }); // il taglio è dove l'immagine nuova comincia a vedersi
   }
-  // 2) dissolvenze: il fotogramma 0,4 s prima e quello 0,4 s dopo sono diversi, e la camera intanto era quasi ferma.
-  //    Una sola distanza, di proposito: a 0,8 s si vedrebbero anche le dissolvenze di 1,5 s, ma anche lo scorrimento
-  //    di una pagina sul telefono (reel del 22/12, 16,2 s), che per l'occhio è la stessa inquadratura. Una dissolvenza
-  //    oltre il secondo può sfuggire: l'errore va verso il rosso (il reel sembra più lento), mai verso il verde.
-  for (const scala of [1]) {
-    const K = Math.round(t.morbido * scala * t.fps), S = Math.round(K / 2);
+  // 2) dissolvenze: il fotogramma K prima e quello K dopo sono diversi, e cambiano molto più in fretta di quanto
+  //    l'immagine cambi nel tratto appena prima e appena dopo. Il «quanto cambia» fuori si misura col movimento
+  //    compensato, così una camera che scorre su una clip non sembra una dissolvenza; e i due estremi devono restare
+  //    diversi anche spostando l'uno sull'altro. Seconda versione (collaudo del 4/12): il confronto con un tratto
+  //    lontano 0,8-1,2 s perdeva le dissolvenze ravvicinate e quelle fra foto che si muovono.
+  //    Una dissolvenza oltre il secondo può sfuggire: l'errore va verso il rosso (il reel sembra più lento).
+  const mosse = new Map();
+  const Dm = (i, j, mx, my) => {
+    if (i < 0 || j < 0 || i >= N || j >= N) return null;
+    const k = `${i},${j}`;
+    if (!mosse.has(k)) mosse.set(k, distanzaMossa(fs[i], fs[j], mx, my, t));
+    return mosse.get(k);
+  };
+  for (const scala of t.morbido) {
+    const K = Math.round(scala * t.fps);
     let corsa = null;
     const chiudi = () => {
       if (!corsa) return;
-      const vicino = tagli.some((x) => Math.abs(x.f - corsa.picco) <= K + S);
-      const cambia = areaCambiata(fs[corsa.picco - K], fs[corsa.picco + K]) > t.area;
-      if (!vicino && cambia && corsa.fine - corsa.inizio >= 2) tagli.push({ f: (corsa.inizio + corsa.fine) / 2, tipo: 'dissolvenza' });
-      corsa = null;
+      const c = corsa; corsa = null;
+      if (c.fine - c.inizio < 2) return;
+      const centro = (c.inizio + c.fine) / 2;
+      if (tagli.some((x) => Math.abs(x.f - centro) <= 1.5 * K)) return;      // c'è già un taglio lì
+      if (!cambiaInquadratura(fs[c.picco - K], fra(c.picco - K + 1, c.picco + K), fs[c.picco + K], t)) return;
+      tagli.push({ f: centro, tipo: 'dissolvenza' });
     };
-    for (let i = K + S; i < N - K - S; i++) {
+    for (let i = 2 * K; i < N - 2 * K; i++) {
       const g = D(i - K, i + K);
-      const mossa = Math.max(0.02, D(i - K - S, i - K), D(i + K, i + K + S));
-      // il movimento lontano, su 0,4 s, portato a 0,8 s (×2): con la camera che scorre regolare vale quanto g
-      const lontano = 2 * Math.max(D(i - 3 * K, i - 2 * K) ?? 0, D(i + 2 * K, i + 3 * K) ?? 0);
-      if (g > t.morbidoSoglia && g > t.morbidoRapporto * mossa && g > t.morbidoLontano * lontano) {
+      let passa = g > t.morbidoSoglia;
+      if (passa) {
+        // fuori: tratti lunghi K, traslazioni fino a ±3, ±4 pixel; gli estremi distano 2K, quindi fino al doppio
+        const fuori = Math.max(0.02, Dm(i - 2 * K, i - K, 3, 4), Dm(i + K, i + 2 * K, 3, 4));
+        passa = g > t.morbidoRapporto * fuori && Dm(i - K, i + K, 6, 8) > t.morbidoMosso * g;
+      }
+      if (passa) {
         if (!corsa) corsa = { inizio: i, fine: i, picco: i, g };
         corsa.fine = i;
         if (g > corsa.g) { corsa.g = g; corsa.picco = i; }
@@ -259,8 +382,15 @@ export function mediana(xs) {
 
 /** Quanto di [0, finestra] è coperto dagli intervalli (inizio, fine). */
 export function copertura(intervalli, finestra) {
-  let s = 0;
-  for (const [a, b] of intervalli) s += Math.max(0, Math.min(b, finestra) - Math.max(a, 0));
+  // gli intervalli che si sovrappongono si contano una volta sola (secondo collaudo, 4/12: il ritardo dell'audio era
+  // contato due volte, dal riempimento di silenzio e a mano, e 0,3 s di muto diventavano 0,58)
+  const pezzi = intervalli.map(([a, b]) => [Math.max(a, 0), Math.min(b, finestra)]).filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);
+  let s = 0, fine = -Infinity;
+  for (const [a, b] of pezzi) {
+    if (b <= fine) continue;
+    s += b - Math.max(a, fine);
+    fine = b;
+  }
   return s;
 }
 
@@ -277,17 +407,28 @@ function intervalli(testo, chiaveInizio, chiaveFine, scarto = 0) {
   return out;
 }
 
-/** Secondi di muto nel primo `finestra`: la traccia che parte in ritardo si riempie di silenzio, come fa il lettore. */
-function mutoInApertura(f, s, finestra) {
+/**
+ * L'audio come si SENTE, decodificato: gli intervalli di muto (la traccia che parte in ritardo si riempie di silenzio,
+ * come fa il lettore) e dove finisce davvero il suono. La durata scritta nel contenitore non basta: un MKV non la
+ * scrive, e un programma di montaggio esporta la traccia lunga quanto il video col silenzio in coda (collaudo del 4/12).
+ */
+function ascolta(f, s) {
   const r = ff('ffmpeg', ['-nostdin', '-i', f, '-map', `0:${s.audio.indice}`, '-vn', '-af',
     'aresample=async=1:first_pts=0,silencedetect=noise=-35dB:d=0.2', '-f', 'null', '-']);
   const err = r.stderr || '';
   if (r.status !== 0) throw new Error(`ffmpeg non legge l'audio: ${err.trim().split('\n').pop()}`);
-  // il ritardo dell'audio rispetto al video conta come muto anche se il riempimento non c'è
-  const ritardo = Math.max(0, s.audio.inizio - s.inizioVideo);
   const muti = intervalli(err, 'silence_start', 'silence_end');
+  // dove finisce la traccia decodificata (dall'inizio del file): l'ultimo «time=» di ffmpeg o la fine dell'ultimo muto
+  let fine = 0;
+  for (const m of err.matchAll(/time=(\d+):(\d+):([\d.]+)/g)) fine = Math.max(fine, 3600 * m[1] + 60 * m[2] + Number(m[3]));
+  for (const [, b] of muti) if (Number.isFinite(b)) fine = Math.max(fine, b);
+  // il suono finisce dove comincia l'ultimo muto, se quel muto arriva fino in fondo
+  const ultimo = muti[muti.length - 1];
+  const fineSuono = ultimo && (!Number.isFinite(ultimo[1]) || ultimo[1] >= fine - 0.05) ? ultimo[0] : fine;
+  // il ritardo dell'audio rispetto al video conta come muto anche se il riempimento non c'è (si conta una volta sola)
+  const ritardo = Math.max(0, s.audio.inizio - s.inizioVideo);
   if (ritardo > 0) muti.push([0, ritardo]);
-  return Math.min(finestra, copertura(muti, finestra));
+  return { muti, fine, fineSuono };
 }
 
 function volume(f, s) {
@@ -373,7 +514,8 @@ export function controlla(file, SOGLIE = SOGLIE_PREDEFINITE, opzioni = {}) {
     if (!s.audio) {
       rosso('audio-subito', 'il reel non ha una traccia audio');
     } else {
-      const muto = mutoInApertura(f, s, SOGLIE.finestraApertura);
+      const sentito = ascolta(f, s);
+      const muto = Math.min(SOGLIE.finestraApertura, copertura(sentito.muti, SOGLIE.finestraApertura));
       m.mutoIniziale = due(muto);
       if (muto > SOGLIE.mutoMax) rosso('audio-subito', `nel primo secondo ${due(muto)} s sono muti: il suono parte col primo fotogramma`);
       const v = volume(f, s);
@@ -384,9 +526,15 @@ export function controlla(file, SOGLIE = SOGLIE_PREDEFINITE, opzioni = {}) {
         rosso('volume', `${v.lufs} LUFS: serve ${SOGLIE.lufs} (±${SOGLIE.lufsTolleranza})`);
       }
       if (v.picco !== null && v.picco > SOGLIE.piccoMax) rosso('volume', `picco vero ${v.picco} dBTP: non oltre ${SOGLIE.piccoMax}`);
-      m.durataAudio = due(s.audio.durata);
-      if (Math.abs(s.audio.durata + s.audio.inizio - s.inizioVideo - durata) > SOGLIE.tracceTolleranza) {
-        rosso('tracce', `audio ${due(s.audio.durata)} s, video ${due(durata)} s: il reel finisce con un fermo immagine o muto`);
+      // tutto contato dall'inizio del file: ffmpeg fa partire a zero il flusso che comincia prima, e riempie fino lì
+      // sia il video (il filtro fps ripete il primo fotogramma) sia l'audio (aresample mette silenzio)
+      const fineVideo = durata;
+      m.durataAudio = due(sentito.fine);
+      m.fineSuono = due(sentito.fineSuono);
+      if (Math.abs(sentito.fine - fineVideo) > SOGLIE.tracceTolleranza) {
+        rosso('tracce', `audio ${due(sentito.fine)} s, video ${due(fineVideo)} s: il reel finisce con un fermo immagine o muto`);
+      } else if (fineVideo - sentito.fineSuono > SOGLIE.tracceTolleranza) {
+        rosso('tracce', `il suono finisce a ${due(sentito.fineSuono)} s su ${due(fineVideo)}: gli ultimi ${due(fineVideo - sentito.fineSuono)} s sono muti`);
       }
     }
 
