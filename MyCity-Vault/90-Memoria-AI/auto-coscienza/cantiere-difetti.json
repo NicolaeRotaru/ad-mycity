@@ -1,6 +1,6 @@
 {
   "_cosa_e": "🚧 CANTIERE DEI DIFETTI — il backlog vivo dei difetti che la macchina trova su sé stessa, portato a ZERO nel tempo. La macchina ne chiude qualcuno a ogni giro (fix 🟡 da firmare), partendo da quelli a maggior impatto sulla crescita. Schema in cervello/auto-coscienza.md. Aggiornato dalla radiografia completa del 2026-07-02: chiuso AR-002, evoluti AR-001/AR-003, aggiunti i 3 bloccanti + i difetti gravi a impatto-crescita alto. I ~30 difetti medio/basso restanti stanno in auto-radiografia.json.",
-  "aggiornato": "2026-11-16 01:05",
+  "aggiornato": "2026-12-04 13:10",
   "_radiografia_23_07_22_20": "Auto-radiografia completa (14 senior in parallelo, sola lettura) su richiesta Nicola. Aggiunti AR-138..AR-151 (nuovi, aperti) + AR-152/AR-153 (chiusi nello stesso turno, solo memoria). Dettaglio: MyCity-Vault/90-Memoria-AI/RADIOGRAFIA-MACCHINA.md.",
   "_review_settimanale_03_07": "Review settimanale 3/7 15:00: cantiere riesaminato, invariato — 20 chiusi in codice · 2 in-corso umani (AR-004 revoca PAT, AR-006 materiale PQ) · 2 aperti (AR-024, AR-025). Radiografia completa NON ri-lanciata (ultima 07-02 12:09 <27h, architettura statica, gate AR-019/AR-025). Le 2 auto-riscritture della settimana chiudono AR-024 e AR-025.",
   "difetti": [
@@ -27648,27 +27648,65 @@
       "verifica": {
         "tipo": "umano"
       }
+    },
+    {
+      "id": "AR-1198",
+      "nato_come": "scoperta",
+      "titolo": "Ogni chiamata a tech si porta dietro un quaderno di 136 mila byte: i quaderni dei senior non si potano mai",
+      "severita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-04 13:10",
+      "origine": "radiografia dei senior di marketing e di codice (skill senior), sessione del 4/12 su richiesta di Nicola; referto consegne/audit/2026-12-04-senior-marketing-codice.md",
+      "dove": "memoria-squadra/*.md (tech 136.093 byte, devops-sre 95.976, frontend-dev 83.347, ad 80.890, builder-automazioni 43.116, qa 30.274); il rituale d'inizio «leggi il tuo quaderno» in 120 mansionari su 128 di .claude/agents/; cervello/pota-memoria.mjs e cervello/pota-apprendimento.mjs (zero riferimenti a memoria-squadra); memoria-squadra/README.md:19",
+      "descrizione": "Il quaderno di tech ha 308 righe e 136.093 byte, circa 35 mila token, e il mansionario gli ordina di leggerlo all'inizio di ogni lavoro. Nelle campagne di riparazione tech viene chiamato decine di volte: il quaderno si paga ogni volta. Lo stesso vale per devops-sre, frontend-dev, builder-automazioni e per il quaderno dell'AD. La parte utile per il lavoro di oggi è una piccola frazione: le righe di luglio e agosto parlano di difetti chiusi da mesi.",
+      "causa_radice": "La potatura dei quaderni è solo testo: il README promette che l'AD li riassume ogni settimana, ma nessun programma lo fa. I due potatori esistenti lavorano su altri file, e peso-contesto.mjs non misura memoria-squadra, quindi la crescita non ha un tetto e nessuno la vede.",
+      "fix_proposto": "Estendere pota-memoria.mjs a memoria-squadra: nel quaderno vivo restano le lezioni-principio e gli esiti degli ultimi 30 giorni, il resto va in Storico/ col mese nel nome, senza perdere niente. Poi mettere i quaderni in peso-contesto.json con un tetto che scende. Prova da scrivere col fix: un quaderno finto oltre il tetto viene potato sotto il tetto e le righe tolte si ritrovano in Storico; rossa senza la potatura.",
+      "dimensione": "efficienza-costo",
+      "verifica": {
+        "tipo": "umano"
+      },
+      "owner": "builder-automazioni"
+    },
+    {
+      "id": "AR-1199",
+      "nato_come": "scoperta",
+      "titolo": "qa-designer ha lavorato dieci volte e risulta «mai un esito»: il contatore non vede le righe scritte senza trattino",
+      "severita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-04 13:10",
+      "origine": "radiografia dei senior di marketing e di codice (skill senior), sessione del 4/12 su richiesta di Nicola; referto consegne/audit/2026-12-04-senior-marketing-codice.md",
+      "dove": "cervello/chiusura-loop.mjs:161-166 (analizzaQuaderno conta solo le righe che iniziano con «- »); 28 righe in 11 quaderni: qa-designer 10, ai-video 3, content-social 3, accessibility 2, builder-automazioni 2, crm-lifecycle 2, marketing 2, account-negozi 1, designer 1, devops-sre 1, operations 1",
+      "descrizione": "Sotto «## Esiti» alcune righe iniziano con la data e non con «- ». Il contatore le salta: qa-designer e accessibility risultano «mai un esito» in chiusura-loop.json e in utilizzo-senior.mjs, anche se hanno lavorato il 21/8. Il numero dei senior vivi e dormienti che arriva a Nicola è quindi un po' più basso del vero.",
+      "causa_radice": "Il formato della riga-esito vive in due posti, il README dei quaderni e il contatore, e chi scrive a mano (senza chiusura-loop.mjs registra) non sa che il trattino conta.",
+      "fix_proposto": "Far contare al contatore ogni riga sotto «## Esiti» che inizia con una data, con o senza trattino, e aggiungere il caso alla prova del contatore. Le righe vecchie non si riscrivono.",
+      "dimensione": "chiusura-volano",
+      "verifica": {
+        "file": "cervello/chiusura-loop.mjs",
+        "pattern": "if \\(!t\\.startsWith\\(\"- \"\\)\\) continue;",
+        "presente": false
+      },
+      "owner": "builder-automazioni"
     }
   ],
   "meta": {
     "letto": true,
-    "totale": 1187,
-    "aperti": 363,
+    "totale": 1189,
+    "aperti": 365,
     "in_corso": 1,
     "da_riverificare": 10,
     "chiusi": 813,
     "altri": 0,
-    "da_fare": 374,
+    "da_fare": 376,
     "senza_data_nascita": 17,
     "per_stato": {
       "chiuso": 813,
-      "aperto": 363,
+      "aperto": 365,
       "da-riverificare": 10,
       "in-corso": 1
     },
     "stati_ignoti": [],
     "senza_owner": 228,
-    "senza_scadenza": 374,
+    "senza_scadenza": 376,
     "scaduti": 0,
     "derivato_dalla_lista": true,
     "somma_torna": true
