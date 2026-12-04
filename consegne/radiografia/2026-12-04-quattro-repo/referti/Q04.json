@@ -1,8 +1,8 @@
 {
   "sessione": "Q04",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 14:49",
-  "finita": false,
+  "aggiornato": "2026-12-04 14:50",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -1512,6 +1512,22 @@
       {
         "cosa": "La stabilità dell'intera suite oltre i lotti T06-T07",
         "perche": "Un giro solo dei 825 file; per misurare il tasso di instabilità servirebbero più giri"
+      },
+      {
+        "cosa": "le prove nel browser (Playwright) e quelle di integrazione",
+        "perche": "servono build, browser e contenitori; lette, non lanciate"
+      },
+      {
+        "cosa": "lo stato vero della produzione (registro delle migrazioni, permessi, account demo, Stripe acceso o no)",
+        "perche": "divieto assoluto di toccare database, Vercel e Stripe veri; dove serviva, letto nella memoria del progetto"
+      },
+      {
+        "cosa": "le impostazioni di GitHub e del pannello di Vercel",
+        "perche": "visibili solo dai pannelli, nessuna chiamata fatta"
+      },
+      {
+        "cosa": "la suite unitaria intera",
+        "perche": "misurato un campione di 200 file su 2.800 (54,7 s), più i lotti girati dagli aiutanti"
       }
     ]
   },
@@ -2235,7 +2251,7 @@
       "repo": "mycity",
       "dimensione": "prove-cassa",
       "titolo": "Nessuna prova preme «Ordina» nella cassa: se il credito partisse anche quando il saldo non è stato letto, tutte le 76 prove della cassa restano verdi",
-      "severita": "grave",
+      "severita": "minore",
       "file": "tests/unit/minori-s07-cassa-invio.test.ts:7-9 · app/checkout/page.tsx:476-481 · app/checkout/page.tsx:1069-1073 · app/api/orders/cod/route.ts:1684-1690",
       "descrizione": "La regola «il credito si manda solo se la cassa l'ha letto» (page.tsx:1073, useCredit: useCredit && (walletCents ?? 0) > 0) è sorvegliata solo da una regex sul sorgente (minori-s07-cassa-invio:8). Delle 76 prove che nominano app/checkout/page.tsx, 21 leggono il testo, 4 montano la pagina e nessuna arriva al fetch verso /api/orders/cod: il corpo che parte dalla cassa (credito, codice, fascia) non è mai eseguito. Mutante: una riga `const walletCents = 1;` prima di page.tsx:1050 (testo della regola intatto) → il credito parte sempre, perché la casella nasce accesa (page.tsx:750, useState(true)). Il server lo spende senza altri controlli (route.ts:1684, if (body.useCredit && grossTotalCents > 0) → wallet_debit).",
       "impatto": "Maria ha 5 € di credito, la lettura del saldo cade: la cassa non le mostra la casella, lei ordina in contanti e il server le scala i 5 € che non ha visto applicare. Oggi la regola regge, ma una modifica della cassa la può togliere e la CI resta verde.",
@@ -2248,8 +2264,8 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-081",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore V7): la riga 1050 sta nella mutationFn (aperta alla 1009), quindi const walletCents = 1 nasconde davvero il saldo letto; la casella del credito è spuntata di partenza (page.tsx:750). Originale e mutante: 76 file, 557 prove verdi; nessuna delle 12 prove che caricano la pagina preme «Ordina», la e2e 12 chiama la rotta senza browser e senza credito. Peso da grave a minore: il server (route.ts:1684) chiama wallet_debit col saldo vero, in un colpo solo e fino al totale; non si perde né si crea denaro, il cliente spende credito che non ha visto e lo schermo mostra più contanti del dovuto.",
       "perimetro_altrui": null,
       "riservato": false
     },
@@ -2258,7 +2274,7 @@
       "repo": "mycity",
       "dimensione": "prove-contrassegno",
       "titolo": "Se l'ordine in contanti da due negozi si annulla a metà, la merce del primo può non tornare a scaffale e nessuna prova se ne accorge",
-      "severita": "grave",
+      "severita": "minore",
       "file": "tests/unit/ordini-contrassegno-due-negozi.test.ts:245-260 · app/api/orders/cod/route.ts:1511-1517 · app/api/orders/cod/route.ts:1543-1572",
       "descrizione": "La prova dice «E la merce del primo deve essere tornata disponibile» ma controlla solo che restore_stock sia stato chiamato (riga 259: rpcCalls.some(c => c.name === 'restore_stock')), non con quali articoli. Mutante su route.ts:1565: rimettiLaMerce(reservedStockPerGroup[j].filter(() => false), …) — la chiamata parte con un elenco vuoto. Lanciate le 78 prove che importano la rotta: restano verdi (l'unico rosso, riparazione-r27-ordine-con-la-posta-spenta, non c'entra: è un'attesa di 60 ms che cade sotto carico, verde da sola col mutante 3 volte su 3).",
       "impatto": "Forno + fioraio in contanti, il fiore è finito: l'ordine del forno si cancella, ma i 2 filoni restano scalati. Il forno li vede «esauriti» e non li vende finché qualcuno non corregge la scorta a mano. La CI resta verde.",
@@ -2271,8 +2287,8 @@
       "perche_umano": null,
       "gia_noto": null,
       "id": "Q04-082",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo (verificatore V7): mutazione reale (rimettiLaMerce([], …) alla riga 1565: niente torna a scaffale e nessun avviso nei log; il giro delle riserve orfane non lo recupera perché la riserva del primo ordine è già chiusa, route.ts:1975-1983). Mutante: 78 file, 510 prove verdi; ordini-contrassegno-due-negozi.test.ts:259 guarda solo il nome della chiamata. La prova del cercatore con l assert sugli articoli è rossa sul mutante e verde sull originale. Peso da grave a minore: serve un carrello in contanti da più negozi con un negozio successivo che fallisce (ultimo pezzo esaurito, 409); si perde solo il conteggio a magazzino, nessun soldo.",
       "perimetro_altrui": null,
       "riservato": false
     },
@@ -3253,15 +3269,67 @@
       "comando": "sed sulla copia + npx vitest run / psql sui file indicati in ogni voce"
     }
   ],
-  "prove_per_la_palestra": [],
-  "domande_per_nicola": [],
+  "prove_per_la_palestra": [
+    {
+      "id": "Q04-P001",
+      "funzione": "comprare dalla scheda prodotto su un computer",
+      "chi": "cliente",
+      "file": "app/product/[id]/page.tsx",
+      "dati_di_prova": "un prodotto disponibile di un negozio approvato, finestra larga 1280 px",
+      "passi": "aprire la scheda del prodotto, premere «Aggiungi al carrello» nel riquadro a destra, poi andare alla cassa",
+      "atteso": "il riquadro e i pulsanti si vedono e il prodotto arriva nel carrello",
+      "limite": "oggi nessuna prova, né unitaria né nel browser, apre una scheda vera su un computer e preme il pulsante"
+    },
+    {
+      "id": "Q04-P002",
+      "funzione": "la scelta «paghi alla consegna» fatta nella scheda arriva in cassa",
+      "chi": "cliente",
+      "file": "components/checkout/PaymentMethodSelector.tsx",
+      "dati_di_prova": "un prodotto di un negozio che accetta i contanti",
+      "passi": "nella scheda prodotto scegliere «paghi alla consegna», premere «Compra ora», guardare la cassa",
+      "atteso": "in cassa è già scelto «alla consegna», non «carta»",
+      "limite": "le 26 prove che nominano questa memoria la sostituiscono tutte con un finto"
+    },
+    {
+      "id": "Q04-P003",
+      "funzione": "premere «Ordina» in cassa con il credito",
+      "chi": "cliente",
+      "file": "app/checkout/page.tsx",
+      "dati_di_prova": "un cliente con 5 euro di credito e un carrello da 20 euro",
+      "passi": "aprire la cassa, aspettare che il saldo si carichi, usare il credito, premere «Ordina»",
+      "atteso": "l ordine scala esattamente il credito letto, né di più né prima che sia letto",
+      "limite": "nessuna prova preme «Ordina»: 21 leggono il testo della pagina, 4 la montano senza inviare"
+    }
+  ],
+  "domande_per_nicola": [
+    "Le prime 71 migrazioni si possono comprimere in una base unica: lo schema ricostruito esce identico. Serve la tua firma per scrivere una riga nel registro delle migrazioni della produzione prima del rilascio. La facciamo?",
+    "Storybook non lo costruisce nessuno e porta il 30% dei pacchetti e 8 avvisi di sicurezza: lo togliamo? Le 19 storie si archiviano.",
+    "Dodici documenti alla radice del sito, cinque in docs, 131 mockup su 149 e 16 MB di foto delle consegne sono storia: li archiviamo in un deposito o in una cartella di storia fuori dal sito?",
+    "Il listino degli abbonamenti dell'agenzia vive in quattro posti e ogni cambio di prezzo vuole una migrazione: lo spostiamo in una casa sola che cambi dal pannello?",
+    "Ai nomi delle migrazioni restano 11 posti dopo la 999zo: scegliamo adesso come proseguire (per esempio con la data davanti)?"
+  ],
   "conto": {
-    "agenti": 0,
-    "permesso_regista": null,
-    "usd": null,
-    "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {},
-    "nota": ""
+    "agenti": 16,
+    "permesso_regista": "regista B terza, 4/12 14:27: sì fino a 85 $, tetto 14, verificatori raggruppati 2-3 voci; 4/12 14:43: sì al 15° e al 16° aiutante per i gravi di T06-T07 e T04-T05, tetto 85 $ invariato",
+    "usd": 76.75,
+    "usd_perche": "letto da get_session subito prima dell ultimo push: il valore dopo il push lo legge la regista, come ha detto il 4/12 alle 14:27",
+    "token_sessione": {
+      "turni": 145,
+      "input": 306,
+      "scritti_cache": 358417,
+      "letti_cache": 41060780,
+      "uscita": 117110,
+      "entrata_totale": 41419503
+    },
+    "token_subagenti": {
+      "agenti": 16,
+      "turni": 1214,
+      "input": 2428,
+      "scritti_cache": 3257550,
+      "letti_cache": 147134246,
+      "uscita": 887930,
+      "entrata_totale": 150394224
+    },
+    "nota": "9 aiutanti per i 13 lotti (L02 coperto da L01, L03 dei mockup da L01, T03 da T02, T05 da T04, T07 da T06) e 7 verificatori raggruppati per argomento. Misure con node cervello/conto-token.mjs --sessione e --dir subagents."
   }
 }
