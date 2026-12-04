@@ -1,0 +1,4 @@
+# lotto<TAB>file  (si legge con grep '^L01\t', mai per intero)
+L01	lib/stripe/payout.ts
+L01	lib/stripe/webhook/ordini.ts
+L01	lib/stripe/webhook/posta-non-partita.ts

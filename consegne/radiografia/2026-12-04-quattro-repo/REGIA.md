@@ -1,0 +1,60 @@
+---
+tipo: quaderno di bordo della regia
+data: 2026-12-04 12:55
+radiografia: consegne/radiografia/2026-12-04-quattro-repo (parte B) e consegne/radiografia/2026-12-04-funzione (parte A)
+---
+# Regia della radiografia delle quattro repo (4/12)
+
+**In parole semplici.** Si guardano tutte e quattro le repo: il codice nuovo del sito, com'è scritto il codice di mycity, N8N, SDG e la macchina.
+**Cosa cambia per te.** Due registe lavorano insieme: una per il sito, una per il resto. Ti scrivono solo alle fermate.
+**Cosa devi fare.** Niente fino alla fine, salvo un tetto passato, un pilota bocciato o un clic che solo tu puoi dare.
+**Cosa non ho verificato.** Le regole nuove (LEGGIMI, valida.mjs, sorveglia.sh) non hanno ancora girato su sessioni vere.
+
+## Le scelte di Nicola (4/12/2026 12:05, all'AD in session_015BmpnW4QoDwhmAxcHqAVrd)
+- «Fai partire la radiografia più grande, completa e profonda che riesci a fare»; poi (12:20): anche la qualità del codice di mycity, «da vero senior, più leggero e più facile da leggere, sicuro, performante», **solo analisi, niente modifiche**.
+- Risposte alla fermata 1: **tutto il piano, tetto 1.150 $** per A e B insieme · quota letta in app: **sotto il 30%** · **minori dappertutto**, anche sito e macchina (la regola ⑳ è sospesa solo qui).
+- Onda pilota: se costa più del doppio della stima ci si ferma e lo si dice all'AD. Altrimenti le onde dopo partono da sole.
+- Il tetto non si alza a metà (regola 14). Oltre il 100% della propria parte ci si ferma e lo si dice all'AD.
+
+## Le due parti
+- **A, il sito** (`consegne/radiografia/2026-12-04-funzione`): profilo `funzione` sui 10 commit dopo la ricerca del 2-3/12 (81ae0ca..aa6954b, 116 file), più il ricontrollo di 32 voci aperte che quei commit toccano. Piano e preventivo fatti dall'AD; `piano.json` porta `firma_minori`. 12 sessioni in 2 onde, preventivo 98-174 $ (atteso 139), **tetto A 200 $** regia compresa. Si segue la skill `radiografia-sessioni` alla lettera. Ramo della regista A: `claude/busy-cray-zr9sr5-sito`; le figlie `claude/busy-cray-zr9sr5-sito-sNN`.
+- **B, il resto** (questa cartella): 14 sessioni. **Tetto B 950 $**: sessioni 725 $ (somma dei budget nelle schede), regia e controllore finale 60 $, riserva 165 $. Ramo della regista B: `claude/busy-cray-zr9sr5-quattro`; le figlie `claude/busy-cray-zr9sr5-quattro-<id>`.
+
+## Le onde di B (al massimo 5 sessioni insieme)
+| Onda | Sessioni | Budget |
+|---|---|---|
+| B1 pilota | Q01 soldi e ordini · N01 N8N · G01 SDG, fatti e segreti · M01 ricontrollo gravi macchina · M02 macchina che agisce | 265 $ |
+| B2 | Q02 API · Q02b librerie · Q03 pagine · M01b ricontrollo minori macchina · M03 programmi del cervello | 265 $ |
+| B3 | Q03b componenti · Q04 database, rilascio e prove · M04 Pannello · M05 senior, regole, memoria | 195 $ |
+
+**La soglia del pilota (scritta prima del via).** B2 parte da sola se: B1 è costata al massimo il doppio di 265 $; **e**
+il conto proiettato (costo di B1 diviso 265, per i 460 $ di B2 e B3, più B1) resta sotto 890 $; **e** B1 ha portato
+almeno un grave o bloccante verificato, oppure almeno 20 semplificazioni con la prova che regge. Se una delle tre
+manca, ci si ferma e lo si dice all'AD con i numeri.
+
+## Come si apre una figlia di B (la regista B)
+1. Una volta: `sed -i "s/<REGISTA_B>/<il tuo id>/" <Q>/schede/*.md`, commit e push: è `SHA_B`.
+2. `create_session`: `source_url` https://github.com/NicolaeRotaru/ad-mycity, `source_revision` `SHA_B` (intero),
+   `outcome_branch` `claude/busy-cray-zr9sr5-quattro-<id minuscolo>`, `effort` "xhigh", `permission_mode` "auto",
+   tag `radiografia-quattro-repo` e `onda-B1`, titolo = l'id. Ultracode spento. Il prompt, due righe:
+   «ruolo-freno: cercatore
+   Sei la sessione <ID> della radiografia delle quattro repo. Leggi consegne/radiografia/2026-12-04-quattro-repo/LEGGIMI.md e schede/<ID>.md, poi lavora: il divieto del §1 del LEGGIMI-cercatore vale per te e per ogni subagente. La regista è <id>.»
+3. Id, ramo, onda e ora d'apertura in `<Q>/sessioni.json`.
+
+## La sorveglianza
+- Muta, in sottofondo: `bash <Q>/sorveglia.sh` (esce 1 a un ramo cambiato, 4 al battito di due ore).
+- A ogni uscita: `git checkout origin/<ramo> -- <Q>/referti/<ID>.json` per i rami cambiati, poi `node <Q>/valida.mjs` su ognuno; i rossi si correggono con `send_message`. Poi si rilancia l'attesa.
+- Al battito: `get_session` di sé stessa e di ogni figlia aperta (il costo), scritto in `<Q>/stato-sessioni.json`; a chi lo chiede, il suo costo. Oltre il 70% del tetto B (665 $) lo si dice all'AD.
+- Una figlia BLOCKED su un clic di Nicola, o che ha scritto sul mondo vero (`interrupt_session`): subito all'AD.
+- La regia corta: sopra i 250 mila token si scrive `<Q>/PASSAGGIO-N.md` e lo si manda all'AD, che apre la regista nuova.
+
+## La chiusura di B
+1. Tutti i referti nella cartella, `valida.mjs --finale` verde su ognuno; commit e push.
+2. **Il controllore finale** (sessione nuova, ramo `claude/busy-cray-zr9sr5-quattro-cf`): rifà `valida.mjs` su tutti; due `security` nuovi rileggono ogni referto e ogni commit dei rami cercando dettagli di falle, chiavi o dati personali scritti fuori dalla forma riservata; tre prove a sorpresa rilanciate; ogni lotto `fatto` o `non_fatto` col perché; scrive `<Q>/controllo-finale.json` col suo costo.
+3. **I conti in `<Q>/misura.json`**: costo vero per sessione, per lotto e per difetto, contro il budget. Servirà al prossimo preventivo (solo testo: il programma delle misure conosce solo il sito).
+4. **I resoconti**, con `node cervello/si-capisce.mjs` verde: `consegne/audit/2026-12-04-radiografia-quattro-repo.md` (A e B insieme: bloccanti, gravi, falle solo contate, chiusure, conto contro il tetto) e `consegne/audit/2026-12-04-qualita-codice-mycity.md` (il piano da senior: ordine dei lavori, righe che si tolgono, rischio, la prova che regge).
+5. **I registri**, prima a vuoto e poi con il sì di Nicola tramite l'AD: le chiusure e i difetti nuovi della macchina nel cantiere (con le regole della skill `cantiere`, poi `node cervello/cantiere-integrita.mjs`); i difetti di mycity trovati dalle sessioni Q nel registro del sito, dopo `applica` della parte A, con `node cervello/radiografia-marketplace-digest.mjs` una volta sola; N8N e SDG non hanno un registro: restano nel resoconto e in `LAVORO-APERTO.md`.
+6. La memoria (`STATO.md`, `LAVORO-APERTO.md`, `DECISIONI.md`, l'ESITO con `node cervello/chiusura-loop.mjs registra …`), la PR fuori dalla bozza (mai unire), il messaggio finale all'AD con «Il punto adesso». Le figlie non si archiviano prima del controllore finale: le falle stanno nelle loro chat.
+
+## Stato
+- 4/12 12:55: preparato dall'AD. Lotti: `python3 -I <Q>/lotti.py <ad> <mycity> <N8N> <SDG>`, nessun file fuori. Prossimo passo: l'AD apre la regista A e la regista B.
