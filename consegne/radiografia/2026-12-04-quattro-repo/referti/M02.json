@@ -1,8 +1,8 @@
 {
   "sessione": "M02",
   "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
-  "aggiornato": "2026-12-04 12:57",
-  "finita": false,
+  "aggiornato": "2026-12-04 13:06",
+  "finita": true,
   "lotti": [
     {
       "id": "L01",
@@ -318,7 +318,7 @@
       "repo": "ad-mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -332,7 +332,7 @@
       "repo": "ad-mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -346,7 +346,7 @@
       "repo": "ad-mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -360,7 +360,7 @@
       "repo": "ad-mycity",
       "prova_tipo": "comando",
       "prova_eseguita": true,
-      "verificato": false,
+      "verificato": true,
       "verificato_da": "(nel referto privato)"
     },
     {
@@ -380,8 +380,8 @@
       "prova_eseguita": true,
       "esito_prova": "EXIT=1: «tentativi letti dal worker: 0 (nel database: 3)»; cinque fallimenti di fila danno {azione:ritenta, tentativi:1, maxTent:3}, mentre con 3 letto la risposta è {azione:stop}",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: rilanciata prova-tentativi.sh sui file veri, EXIT=1 (letto 0, nel database 3); con tentativi,riprova_dopo nella select la stessa prova esce 0; nessuno riassegna la riga fra worker.sh:1374 e 1957; grave regge",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -392,10 +392,10 @@
       "repo": "ad-mycity",
       "dimensione": "segreti",
       "titolo": "La chiave di GitHub e quella della memoria passano ancora negli argomenti dei comandi nei lavori automatici, e il guardiano li scusa con un motivo falso",
-      "severita": "grave",
+      "severita": "medio",
       "file": "cervello/vps/watch-main.sh:68-69 · cervello/vps/watch-main.sh:87-88 · cervello/vps/watch-main.sh:110 · cervello/vps/watch-main.sh:132 · cervello/vps/watch-main.sh:187 · cervello/vps/aggiorna-cervello.sh:116 · cervello/kill-switch.sh:72-76 · cervello/ritmo.sh:97 · cervello/ritmo.sh:303 · cervello/monitora.sh:46 · cervello/monitora.sh:190 · cervello/lib-cadenza.sh:353 · cervello/c4-cancelli.mjs:444-454",
       "descrizione": "watch-main.sh gira ogni minuto (timer a 1 minuto): git fetch con il token di scrittura GitHub nell'URL e due curl con -H \"apikey: $SUPABASE_SERVICE_KEY\", leggibili con ps e /proc/PID/cmdline. Quando main avanza chiama da solo aggiorna-cervello.sh (riga 187), che fa lo stesso. La bonifica dei segreti non li ha toccati; la lista del debito dei segreti scusa watch-main come «fuori dal territorio della corsia 4» e aggiorna-cervello come «script a mano, fuori dal percorso automatico»: il secondo motivo è falso, perché lo lancia il timer. In più (lotto L02): pausa_stato in kill-switch.sh passa -H \"apikey: $SUPABASE_SERVICE_KEY\" come argomento di curl a ogni avvio di giro, ritmo e monitora (il giro aveva tolto la chiave dagli argomenti, ma la sua lettura della pausa ora passa da qui); ritmo.sh, monitora.sh e lib-cadenza.sh mettono il token nell'URL di git fetch/push.",
-      "impatto": "A server acceso, qualunque processo della macchina vede ogni minuto il token di scrittura GitHub e la chiave che scrive la tabella della pausa.",
+      "impatto": "A server acceso un altro processo locale vede ogni minuto il token di scrittura GitHub e la chiave che scrive la tabella della pausa; oggi sul server girano solo root e l'utente del servizio, che le chiavi le hanno già. Il danno sicuro è che il guardiano dei segreti non misura più questi file perché li crede lanciati a mano.",
       "fix": "Portare watch-main, aggiorna-cervello, kill-switch, ritmo, monitora e lib-cadenza sulle funzioni c4_git_prepara/c4_git_url e C4_CURL_AUTH, come worker.sh e giro.sh; togliere dalla lista del debito dei segreti le voci col motivo «a mano» quando il file è raggiungibile da un timer.",
       "causa_radice": "La bonifica è stata fatta per corsia e non per percorso automatico; la lista del debito dichiara «a mano» senza che nessuno controlli chi chiama lo script.",
       "prova": "bash /tmp/claude-0/s/468295201648/scratchpad/prove/L03/prova-argv.sh (copia di watch-main.sh con .env finto; git, curl e id finti che registrano gli argomenti) · bash su copia di kill-switch.sh con curl finto che registra gli argomenti (cartella /tmp/claude-0/s/468295201648/scratchpad/prove/L02/ks) · env -i PATH=…/bin AGGIORNA_DA_COPIA=1 AGGIORNA_SKIP_RESTART=1 GIT_PUSH_TOKEN=FINTO-TOKEN-123 bash copia di aggiorna-cervello.sh con git finto (cartella /tmp/claude-0/s/468295201648/scratchpad/prove/L02.xVlc)",
@@ -403,11 +403,12 @@
       "prova_eseguita": true,
       "esito_prova": "EXIT=1: nel registro degli argomenti «git fetch https://x-access-token:ghp_FINTOtoken123@github.com/…» e «curl … -H apikey: FINTAchiaveservizio -H Authorization: Bearer FINTAchiaveservizio» · kill-switch: «CURL -fsS …/impostazioni?…pausa… -H apikey: <KEY> -H Authorization: Bearer <KEY>» · aggiorna-cervello: 4 righe «git fetch https://x-access-token:<TOKEN>@github.com/org/repo.git main»",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: copia vera di watch-main.sh con .env, git e curl finti, token e chiave finti negli argomenti, idem pausa_stato; peso secondo lui minore (gli argomenti li legge solo chi ha già un processo sul server); tenuto medio per il guardiano reso cieco dal motivo falso",
       "gia_noto": null,
       "perimetro_altrui": null,
-      "riservato": false
+      "riservato": false,
+      "nota": "Non è una falla (verificatore security del 4/12): sul server girano solo root e l'utente del servizio, e tutti e due hanno già le stesse chiavi nell'ambiente e nel .env; nessun altro utente o servizio legge quegli argomenti. Resta un debito, e il danno vero è l'esenzione col motivo falso che rende cieco il guardiano."
     },
     {
       "id": "M02-007",
@@ -426,8 +427,8 @@
       "prova_eseguita": true,
       "esito_prova": "permessi-check rc=0 «✅ Permessi entro le regole d'oro (8 regole controllate)» con node --test:* e npx bats:* ancora concessi; node --test rc=0 e ESEGUITO.txt scritto",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: settings.json senza i due jolly → permessi-check rc=0 con node --test e npx bats concessi; node --test su un file qualunque rc=0 ed ESEGUITO.txt scritto; grave regge",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -438,10 +439,10 @@
       "repo": "ad-mycity",
       "dimensione": "worker-pubblicazione",
       "titolo": "I pubblicatori mandano messaggi e post senza la firma di Nicola se qualcuno li chiama direttamente: il cancello comune guarda solo la pausa",
-      "severita": "grave",
+      "severita": "minore",
       "file": "cervello/publishers/_comune.mjs:42-52 · cervello/publishers/telegram.mjs:29-46 · cervello/publishers/facebook.mjs:34-56 · cervello/publishers/instagram.mjs:34-68 · cervello/publishers/gbp.mjs:36-64 · cervello/publishers/email.mjs:36-54 · cervello/consenso-azione.mjs:470-530",
       "descrizione": "Il commento di _comune.mjs (righe 15-32) promette che il cancello sta nel collo di bottiglia, dove passano tutti. Ma postJSON controlla solo AUTOPILOT_LIVE=1 e pausaAttiva(). La firma di Nicola (AZIONE_ID firmato dal Pannello), il colore minimo del canale, la lista dei destinatari ammessi e lo stop di budget stanno in consensoInvio, che chiama solo autopilot.mjs. Chi importa un pubblicatore per conto suo pubblica con la sola pausa spenta.",
-      "impatto": "Un programma lanciato sul server mette AUTOPILOT_LIVE=1 nel suo ambiente e chiama la funzione di Facebook: il post parte sulla Pagina senza nessuna card firmata, anche con la voce dichiarata rossa.",
+      "impatto": "Oggi nessun percorso salta la firma: l'unico che importa i pubblicatori (autopilot.mjs) passa dal consenso. Il giorno in cui un nuovo script li importa per conto suo con AUTOPILOT_LIVE=1, il post parte sulla Pagina senza card firmata, anche con la voce dichiarata rossa; il commento di _comune.mjs promette il contrario.",
       "fix": "Spostare in postJSON (o in un wrapper unico esportato da publishers/index.mjs) la chiamata a consensoInvio({azioneId, canale, destinatario}) e rifiutare ogni invio senza AZIONE_ID firmato; Telegram verso Nicola esente solo se il destinatario è TELEGRAM_CHAT_ID.",
       "causa_radice": "La cura precedente ha spostato nel modulo comune solo la pausa e ha lasciato la firma nel chiamante: la regola vive in chi esegue, non al confine.",
       "prova": "cd /tmp/claude-0/s/468295201648/scratchpad/prove/L02/pub && env -i PATH=/usr/bin:/bin HOME=. /opt/node22/bin/node prova-publisher-senza-firma.mjs; echo rc=$? (fetch finta: la pausa risponde off, ogni POST risponde ok; nessun AZIONE_ID; colore della voce rosso; exit 1 se risultano inviati)",
@@ -449,8 +450,8 @@
       "prova_eseguita": true,
       "esito_prova": "ESITO telegram stato=inviato · ESITO facebook stato=inviato · chiamate: GET impostazioni (pausa), poi POST api.telegram.org/bot<TOKEN>/sendMessage e POST graph.facebook.com/v21.0/999/feed · rc=1",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: prova rilanciata sui pubblicatori veri, telegram e facebook «inviato» senza firma, rc=1; ma l'unico che li importa è autopilot.mjs, che alla riga 126 passa dal consenso: oggi nessun percorso salta la firma, è una difesa in profondità che manca; minore",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -472,8 +473,8 @@
       "prova_eseguita": true,
       "esito_prova": "A giro: lucchetto preso · B ritmo: lucchetto preso anche se il giro gira · B ritmo: finito, marcatore tolto · C allineamento: NESSUNO scrive secondo il marcatore, mentre il giro sta ancora scrivendo · rc=1",
       "perche_umano": null,
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "qa nuovo: lib-cadenza.sh vera, ritmo poi giro, tutti e due prendono il lucchetto, il ritmo finisce e cancella il marcatore unico, cadenza_scrittura_in_corso dice «nessuno scrive» col giro vivo: rc=1; controprova col solo giro rc=0; grave regge (la memoria finisce in stash, non si perde)",
       "gia_noto": null,
       "perimetro_altrui": null,
       "riservato": false
@@ -1089,7 +1090,9 @@
       "fix": "riscrivere le tre chiamate come agent(`…`, { label, phase, schema, agentType }); nel guardiano aggiungere la compilazione vera (corpo avvolto in una async function passato a new vm.Script, rosso su SyntaxError)"
     }
   ],
-  "domande_per_nicola": [],
+  "domande_per_nicola": [
+    "Lo strumento con cui una sessione scrive ai suoi aiutanti (SendMessage) non è sorvegliato da nessuna guardia: il cancello dello stop lo segnala a ogni turno e chiede di agganciarlo a un freno in .claude/settings.json o di dichiararlo esente col motivo. Quel file lo può cambiare solo Nicola: lo agganciamo o lo dichiariamo esente?"
+  ],
   "numeri": [
     {
       "cosa": "difetti trovati dai tre lotti prima di togliere i doppioni",
@@ -1100,14 +1103,49 @@
   "conto": {
     "agenti": 6,
     "permesso_regista": "Regista B, 4/12 12:54 e 12:59: fino a 8 subagenti e 45 $ dal risparmio dell'onda; sì ai 3 verificatori a gruppi (due security per le quattro falle, un qa per i cinque gravi); per la regressione basta la prova rilanciata dal capo",
-    "usd": null,
-    "usd_perche": null,
-    "token_sessione": {},
-    "token_subagenti": {
-      "L01": null,
-      "L02": null,
-      "L03": 302344
+    "usd": 32.31,
+    "usd_perche": "usage.cost_usd di get_session alle 13:05: il contatore è rimasto fermo a 24,09 $ dalle 12:52 alle 13:05 per il riavvio del contenitore, poi è ripartito; è il costo della sola sessione capo, i subagenti sono nei token",
+    "token_sessione": {
+      "nota": "la trascrizione del capo riparte dal riavvio delle 12:52: 62 turni, entrata 15.670.151, uscita 85.602"
     },
-    "nota": "verifiche dei gravi e delle falle non ancora fatte"
+    "token_subagenti": {
+      "L01": {
+        "turni": 106,
+        "entrata": 17526229,
+        "uscita": 99938
+      },
+      "L02": {
+        "turni": 104,
+        "entrata": 16378306,
+        "uscita": 83408
+      },
+      "L03": {
+        "turni": 89,
+        "entrata": 17161872,
+        "uscita": 88076
+      },
+      "V1 falle git e token": {
+        "turni": 32,
+        "entrata": 1930569,
+        "uscita": 19626
+      },
+      "V2 falle root e chiavi": {
+        "turni": 20,
+        "entrata": 1032086,
+        "uscita": 14402
+      },
+      "V3 cinque gravi pubblici": {
+        "turni": 49,
+        "entrata": 3922657,
+        "uscita": 28420
+      },
+      "totale": {
+        "agenti": 6,
+        "turni": 400,
+        "entrata": 57951719,
+        "uscita": 333870
+      }
+    },
+    "nota": "Verifiche a gruppi col sì della regista: due security per le quattro falle, un qa per i cinque gravi pubblici; ognuno ha rilanciato le prove da sé. Due voci scese dopo la verifica: i segreti negli argomenti da grave a medio, i pubblicatori senza firma da grave a minore."
   }
 }
