@@ -80,7 +80,7 @@ Per MyCity vuol dire una cosa precisa. **Il prezzo non è il problema: è già z
 
 E un'avvertenza dagli stessi casi: **una vetrina gratis da sola non porta nessuno.** Serve sempre qualcuno che accompagni il negoziante nel primo passo. Da noi quel qualcuno è la macchina: prepara la pagina da sola, il titolare guarda e conferma.
 
-## 3. Il posto e il momento: il centro storico, gennaio
+## 3. Dove e quando si parte
 
 **Perché il centro storico.** Nel centro di Piacenza ci sono 1.149 spazi commerciali attivi al piano terra (dato del Comune, ripreso da PiacenzaSera nel febbraio 2025). È anche il perimetro dell'Hub urbano. L'Hub è il tavolo dove siedono già insieme il Comune, la Camera di Commercio, Unione Commercianti, Confesercenti, CNA, Vita in Centro e tre sigle immobiliari. Un contatto fatto bene arriva a tutti. Cominciare da un pezzo di città fitto è anche la regola del contesto di business: prima la densità in una zona, poi si allarga.
 
@@ -92,7 +92,7 @@ Due avvertenze sul bando, scritte anche nella carta #297:
 - **Anche se non rientrassero, il momento resta buono.** Le associazioni sono comunque al telefono coi negozi del centro.
 - **E in nessun caso si promette l'esito.** Il bando lo vince chi lo vince: noi al massimo prepariamo il preventivo della parte digitale.
 
-La campagna «Piacenza resta accesa», dal 7 dicembre al 31 gennaio, dice già la stessa cosa coi suoi pezzi: le luci di Natale si spengono il 6 gennaio, la tua vetrina può restare accesa. Bando, campagna e associazioni battono sullo stesso chiodo nelle stesse settimane.
+La campagna «Piacenza resta accesa», dal 7 dicembre al 31 gennaio, dice già la stessa cosa coi suoi pezzi: «la tua vetrina può restare accesa» anche quando le luci si spengono. Bando, campagna e associazioni battono sullo stesso chiodo nelle stesse settimane.
 
 ## 4. I portatori, in ordine
 
@@ -106,7 +106,7 @@ Li ho messi in fila per quanti negozi toccano, quanto il negoziante si fida, qua
 | 4 | **Comune e Hub urbano** (assessore Simone Fornasari) | Tutto il perimetro dell'Hub: 1.149 spazi | Non per un timbro: per sedersi al tavolo con tutte le associazioni insieme | Prima la domanda sul bando (carta #297) |
 | 5 | **Unione Commercianti, cioè Confcommercio** | La più grande. Ha FIPE per bar e ristoranti | Ha già un'app sua per i soci. Va da lei dopo, con dei negozi già entrati da citare | A gennaio |
 | 6 | **CNA e Libera Artigiani** | Libera Artigiani dichiara circa 700 associati | Artigiani e servizi alla persona. Si va da tutte e due insieme, per non fare gelosie | A gennaio |
-| 7 | **Il distributore di bevande per bar e ristoranti** (Meazza Beverage) e le altre torrefazioni | Stima: da 80 a 200 locali per un distributore | Più il bar lavora, più bevande ordina | Dopo la prima torrefazione, con il suo esempio |
+| 7 | **Il distributore di bevande per bar e ristoranti** (Meazza Beverage) e le altre torrefazioni | Stima: da 80 a 200 locali per un distributore | Lo stesso interesse della torrefazione, spiegato qui sotto | A febbraio, col primo esempio |
 | 8 | **Il tecnico del registratore di cassa** | Stima: da 100 a 400 negozi per ditta | Nel 2026 ha dovuto collegare POS e cassa in ogni negozio: ha contatti freschi | A febbraio |
 | 9 | **Piacenza Pay** (circuito welfare con le associazioni) | Non trovato | Porta i buoni welfare nei negozi ma non fa vendita online: siamo il pezzo che manca, non un concorrente | A febbraio |
 
@@ -121,7 +121,7 @@ Li ho messi in fila per quanti negozi toccano, quanto il negoziante si fida, qua
 
 ## 5. Gli agenti: il canale che funziona già, da allargare
 
-Gli agenti sono persone che entrano nei negozi al posto nostro. Oggi sono 4. Dal 27/11 al 3/12 sono entrate 11 attività vere, e quasi certamente le hanno portate loro: nello stesso periodo hanno fatto 12 preventivi. È il canale più forte che abbiamo, e serve anche nel piano dei portatori: quando un negozio vuole parlare con qualcuno prima di decidere, lo chiama un agente.
+Gli agenti sono persone che entrano nei negozi al posto nostro. Oggi sono 4, e quasi certamente le 11 iscritte degli ultimi otto giorni le hanno portate loro. È il canale più forte che abbiamo, e serve anche nel piano dei portatori: quando un negozio vuole parlare con qualcuno prima di decidere, lo chiama un agente.
 
 Gli agenti migliori sono **persone che nei negozi ci entrano già per lavoro.** Tre esempi:
 
@@ -143,7 +143,7 @@ Il volano è il giro che, una volta partito, si alimenta da solo. Eccolo, passo 
 6. **Il numero si dice in giro.** Ogni settimana, sui social e alle associazioni: «A Piacenza sono già dentro 47 attività». A fine gennaio, con un'associazione, un comunicato ai giornali. I giornali locali pubblicano i comunicati quasi interi, se a mandarli è un'associazione.
 7. **Altri entrano da soli**, perché ne hanno sentito parlare dalla loro associazione, dal fornitore e dal vicino. Il giro ricomincia più grande.
 
-**Il punto di svolta.** Il passaparola parte da solo quando in una via o in un mestiere sono dentro abbastanza colleghi da vedersi. Non ho una soglia provata per Piacenza. Il caso inglese più vicino, Hereford, puntava a 100 negozi su 500, uno su cinque. Per questo la seconda ondata va per mestiere: i bar, con le torrefazioni e il distributore di bevande. In lista ci sono 76 bar e 43 caffè: venti dentro si vedono.
+**Il punto di svolta.** Il passaparola parte da solo quando in una via o in un mestiere sono dentro abbastanza colleghi da vedersi. Non ho una soglia provata per Piacenza. Il caso inglese più vicino, Hereford, puntava a 100 negozi su 500, uno su cinque. Per questo la seconda ondata va per mestiere, a cominciare dai bar: lì i portatori sono quelli della tabella, alle righe 1 e 7. In lista ci sono 76 bar e 43 caffè: venti dentro si vedono.
 
 ## 7. Cosa diamo a chi porta i negozi
 
@@ -195,12 +195,12 @@ Non serve altro. Il codice d'invito `?ref=` che c'è già è per i clienti ed è
 
 | Quando | Cosa | Chi |
 |---|---|---|
-| **Lun 7 – ven 11 dicembre** | Domanda al Comune sul bando. Telefonate alla torrefazione, a Vita in Centro e a Confesercenti; le email partono quando le chiedono. Parte la campagna | Tu chiami, io preparo |
-| **Lun 14 – ven 18 dicembre** | Primi incontri: Vita in Centro, Confesercenti, la torrefazione. Si costruiscono il link per portatore e la pagina d'ingresso, in un ramo | Tu o un agente agli incontri; il sito lo fa la squadra |
+| **Lun 7 – ven 11 dicembre** (l'8 è festa) | Domanda al Comune sul bando. Telefonate alla torrefazione, a Vita in Centro e a Confesercenti; le email partono quando le chiedono. Parte la campagna | Tu chiami, io preparo |
+| **Lun 14 – ven 18 dicembre** | Primi incontri con chi ha detto sì. Si costruiscono il link per portatore e la pagina d'ingresso, in un ramo | Tu o un agente agli incontri; il sito lo fa la squadra |
 | **Sab 19 dicembre – mer 6 gennaio** | Natale: i negozi sono pieni, non è il momento di chiedere. Le associazioni preparano il messaggio ai soci per la prima settimana di gennaio | Nessuna visita |
 | **Gio 7 – lun 11 gennaio** | Le luci si spengono, il bando chiude, le associazioni scrivono ai soci, la campagna spinge | Associazioni e campagna |
 | **Mar 12 – dom 31 gennaio** | Unione Commercianti, CNA e Libera Artigiani, con i primi numeri. Comunicato ai giornali con un'associazione, a fine mese | Tu agli incontri, io preparo |
-| **Febbraio** | Seconda ondata per mestiere: i bar, con le torrefazioni e il distributore di bevande. Poi il tecnico della cassa e Piacenza Pay | Segnalatori e agenti |
+| **Febbraio** | Partono i bar, come detto nel volano. Poi il tecnico della cassa e Piacenza Pay | Segnalatori e agenti |
 
 ## 11. Gli obiettivi e come li misuriamo
 

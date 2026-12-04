@@ -9,6 +9,7 @@ stato: bozze, nessun messaggio mandato
 
 > **In due righe.** Sette testi pronti: quattro per i primi contatti, due che i portatori useranno coi negozi, uno per gli incontri.
 > Con le associazioni si comincia al telefono: l'email parte solo quando la chiedono loro.
+> I testi da mandare stanno nei riquadri grigi, pronti da copiare così come sono.
 > Ogni messaggio sta in piedi da solo, per questo alcune frasi tornano uguali in più testi.
 
 ## In parole semplici
@@ -17,7 +18,7 @@ Qui ci sono i testi pronti per i primi contatti: il Comune, la torrefazione già
 
 ## Cosa cambia per te
 
-Per il Comune copi, incolli e mandi: è una richiesta di informazioni all'ufficio del bando, non pubblicità. Con la torrefazione e con le associazioni invece si comincia con una telefonata. La verifica legale lo dice chiaro: un'email o un WhatsApp a chi non ci ha mai dato il permesso è già pubblicità, anche verso un'azienda o un'associazione. Per questo i testi 3 e 4 hanno prima la traccia della telefonata, poi l'email da mandare quando ce la chiedono. Ogni testo dice solo cose vere oggi. Le parti fra parentesi quadre sono da completare, o valgono solo se approvi la carta #299.
+Per il Comune copi, incolli e mandi: è una richiesta di informazioni all'ufficio del bando, non pubblicità. Con la torrefazione e con le associazioni invece si comincia con una telefonata. La verifica legale lo dice chiaro: un'email o un WhatsApp a chi non ci ha mai dato il permesso è già pubblicità, anche verso un'azienda o un'associazione. Per questo i testi 3 e 4 hanno prima la traccia della telefonata, poi l'email da mandare quando ce la chiedono. Esempio: mercoledì 9 dicembre chiami la segreteria di Vita in Centro e chiedi venti minuti col presidente. Se ti dicono «mandateci una mail», in giornata parte l'email del testo 3. Ogni testo dice solo cose vere oggi. Le parti fra parentesi quadre sono da completare, o valgono solo se approvi la carta #299.
 
 ## Cosa devi fare
 
@@ -32,42 +33,48 @@ Scrivere «ok 297» per la domanda al Comune e «ok 298» per le tre telefonate.
 
 ## 1. Domanda al Comune sul bando dei negozi del centro (carta #297)
 
-**A:** l'ufficio indicato nella pagina del bando sul sito del Comune (il recapito va preso da lì)
+**A:** l'ufficio indicato nella pagina del bando, sul sito del Comune. Il recapito va preso da lì.
 **Oggetto:** Bando imprese Hub urbano 2026 — spese per sito web e social
 
-> Buongiorno,
->
-> sono Nicola, di MyCity, il marketplace dei negozi di Piacenza. Stiamo per parlare con le attività del centro, e vorremmo sapere se il bando imprese dell'Hub urbano, con scadenza l'11 gennaio 2027, vale anche per i servizi digitali.
->
-> Le chiedo due cose.
-> 1. Fra le spese ammesse rientrano un sito web, la gestione dei social e la scheda Google, pagati con un abbonamento mensile?
-> 2. Se sì, conta solo quanto è fatturato fino a una certa data, o anche l'abbonamento dei mesi successivi?
->
-> Non vogliamo promettere niente a nessuno: ci serve solo per dire alle attività cose giuste.
->
-> Grazie, buona giornata.
-> Nicola — MyCity
-> [telefono e email di MyCity]
+```text
+Buongiorno,
+
+sono Nicola, di MyCity, il marketplace dei negozi di Piacenza. Stiamo per parlare con le attività del centro, e vorremmo sapere se il bando imprese dell'Hub urbano, con scadenza l'11 gennaio 2027, vale anche per i servizi digitali.
+
+Le chiedo due cose.
+1. Fra le spese ammesse rientrano un sito web, la gestione dei social e la scheda Google, pagati con un abbonamento mensile?
+2. Se sì, conta solo quanto è fatturato fino a una certa data, o anche l'abbonamento dei mesi successivi?
+
+Non vogliamo promettere niente a nessuno: ci serve solo per dire alle attività cose giuste.
+
+Grazie, buona giornata.
+Nicola — MyCity
+[telefono e email di MyCity]
+```
 
 ## 2. Telefonata alla torrefazione già iscritta (carta #298)
 
 **Canale:** telefono, dal numero che hai già. È iscritta, quindi la conosciamo. Se l'ha portata un agente, può chiamare lui. Questa è la traccia: si dice a voce, con parole proprie.
 
-> Ciao [nome]! Sono Nicola di MyCity. Grazie ancora per esservi iscritti.
->
-> Ti chiamo per una proposta. Voi portate il caffè a tanti bar di Piacenza: se a qualcuno dei vostri bar interessa entrare su MyCity, ci date una mano a farglielo sapere? Per il bar entrare è gratis. Paga il 10% solo su quello che vende tramite MyCity, e la pagina la prepariamo noi.
->
-> In cambio, per ogni bar che entra, prende uno dei nostri servizi e paga il secondo mese, vi riconosciamo [100 € una volta sola — solo se approvi la carta #299]. Lo mettiamo per iscritto in un foglio semplice. E al bar lo dite: è giusto che lo sappia.
->
-> Un'ultima cosa: possiamo dire agli altri negozi che la vostra torrefazione è su MyCity? Solo se vi fa piacere.
->
-> Se ti va, ci vediamo 15 minuti quando ti è comodo.
+```text
+Ciao [nome]! Sono Nicola di MyCity. Grazie ancora per esservi iscritti.
+
+Ti chiamo per una proposta. Voi portate il caffè a tanti bar di Piacenza: se a qualcuno dei vostri bar interessa entrare su MyCity, ci date una mano a farglielo sapere? Per il bar entrare è gratis. Paga il 10% solo su quello che vende tramite MyCity, e la pagina la prepariamo noi.
+
+In cambio, per ogni bar che entra, prende uno dei nostri servizi e paga il secondo mese, vi riconosciamo [100 € una volta sola — solo se approvi la carta #299]. Lo mettiamo per iscritto in un foglio semplice. E al bar lo dite: è giusto che lo sappia.
+
+Un'ultima cosa: possiamo dire agli altri negozi che la vostra torrefazione è su MyCity? Solo se vi fa piacere.
+
+Se ti va, ci vediamo 15 minuti quando ti è comodo.
+```
 
 ## 3. Vita in Centro (carta #298)
 
 **Prima la telefonata,** al numero pubblico della segreteria, controllato nel Registro delle opposizioni:
 
-> Buongiorno, sono Nicola di MyCity, il marketplace dei negozi di Piacenza. Vorrei chiedere venti minuti al presidente per mostrargli un servizio gratuito per i soci. Posso mandarvi due righe per email? A quale indirizzo?
+```text
+Buongiorno, sono Nicola di MyCity, il marketplace dei negozi di Piacenza. Vorrei chiedere venti minuti al presidente per mostrargli un servizio gratuito per i soci. Posso mandarvi due righe per email? A quale indirizzo?
+```
 
 **Poi l'email, solo se te la chiedono.**
 
@@ -75,25 +82,29 @@ Scrivere «ok 297» per la domanda al Comune e «ok 298» per le tre telefonate.
 **All'attenzione di:** il presidente (il nome lo trovi nella pagina privata)
 **Oggetto:** Una vetrina online gratuita per i soci di Vita in Centro
 
-> Buongiorno Presidente,
->
-> come le dicevo al telefono, sono Nicola, di MyCity. MyCity è il marketplace dei negozi di Piacenza: i clienti ordinano dal telefono anche a negozio chiuso, e la consegna la organizziamo noi.
->
-> Le scrivo perché Vita in Centro è la voce dei negozi del centro, e credo che MyCity possa essere un servizio utile ai vostri soci. Soprattutto a gennaio, quando le luci di Natale si spengono.
->
-> Per il negozio entrare su MyCity non costa niente. Paga il 10% solo su quello che vende tramite MyCity. La pagina la prepariamo noi, e i clienti restano del negozio. [Per i soci di Vita in Centro: il primo mese dei servizi è gratis — solo se approvi la carta #299.]
->
-> Non chiediamo esclusive e non vogliamo sostituire niente di quello che fate già. Le chiedo 20 minuti, quando le è comodo, per mostrarle come funziona e capire se può servire ai vostri soci.
->
-> Grazie per l'attenzione.
-> Nicola — MyCity
-> [telefono e email di MyCity]
+```text
+Buongiorno Presidente,
+
+come le dicevo al telefono, sono Nicola, di MyCity. MyCity è il marketplace dei negozi di Piacenza: i clienti ordinano dal telefono anche a negozio chiuso, e la consegna la organizziamo noi.
+
+Le scrivo perché Vita in Centro è la voce dei negozi del centro, e credo che MyCity possa essere un servizio utile ai vostri soci. Soprattutto a gennaio, quando le luci di Natale si spengono.
+
+Per il negozio entrare su MyCity non costa niente. Paga il 10% solo su quello che vende tramite MyCity. La pagina la prepariamo noi, e i clienti restano del negozio. [Per i soci di Vita in Centro: il primo mese dei servizi è gratis — solo se approvi la carta #299.]
+
+Non chiediamo esclusive e non vogliamo sostituire niente di quello che fate già. Le chiedo 20 minuti, quando le è comodo, per mostrarle come funziona e capire se può servire ai vostri soci.
+
+Grazie per l'attenzione.
+Nicola — MyCity
+[telefono e email di MyCity]
+```
 
 ## 4. Confesercenti Piacenza (carta #298)
 
 **Prima la telefonata,** al centralino pubblico della sede, controllato nel Registro delle opposizioni:
 
-> Buongiorno, sono Nicola di MyCity, il marketplace dei negozi di Piacenza. Vorrei chiedere venti minuti alla presidente o al direttore per una proposta sui negozi di vicinato, gratuita per i soci. Posso mandarvi due righe per email? A quale indirizzo?
+```text
+Buongiorno, sono Nicola di MyCity, il marketplace dei negozi di Piacenza. Vorrei chiedere venti minuti alla presidente o al direttore per una proposta sui negozi di vicinato, gratuita per i soci. Posso mandarvi due righe per email? A quale indirizzo?
+```
 
 **Poi l'email, solo se te la chiedono.**
 
@@ -101,41 +112,49 @@ Scrivere «ok 297» per la domanda al Comune e «ok 298» per le tre telefonate.
 **All'attenzione di:** la presidente e il direttore (i nomi li trovi nella pagina privata)
 **Oggetto:** Negozi di vicinato e vendita online: una proposta per i soci
 
-> Buongiorno Presidente, buongiorno Direttore,
->
-> come dicevo alla vostra segreteria, sono Nicola, di MyCity, il marketplace dei negozi di Piacenza. I clienti ordinano dal telefono anche quando il negozio è chiuso, e la consegna la organizziamo noi.
->
-> Ho letto che Confesercenti cerca progetti per il commercio di vicinato. MyCity può essere uno strumento in più per i vostri soci, senza costi né per voi né per loro. Entrare è gratis: il negozio paga il 10% solo su quello che vende tramite MyCity. La pagina la prepariamo noi, e i clienti restano del negozio.
->
-> Non chiediamo esclusive. Le chiedo 20 minuti per mostrarle come funziona e sentire cosa serve davvero ai vostri soci.
->
-> Grazie, buona giornata.
-> Nicola — MyCity
-> [telefono e email di MyCity]
+```text
+Buongiorno Presidente, buongiorno Direttore,
+
+come dicevo alla vostra segreteria, sono Nicola, di MyCity, il marketplace dei negozi di Piacenza. I clienti ordinano dal telefono anche quando il negozio è chiuso, e la consegna la organizziamo noi.
+
+Ho letto che Confesercenti cerca progetti per il commercio di vicinato. MyCity può essere uno strumento in più per i vostri soci, senza costi né per voi né per loro. Entrare è gratis: il negozio paga il 10% solo su quello che vende tramite MyCity. La pagina la prepariamo noi, e i clienti restano del negozio.
+
+Non chiediamo esclusive. Le chiedo 20 minuti per mostrarle come funziona e sentire cosa serve davvero ai vostri soci.
+
+Grazie, buona giornata.
+Nicola — MyCity
+[telefono e email di MyCity]
+```
 
 ## 5. Il messaggio che l'associazione manda ai soci
 
 Lo consegniamo all'associazione dopo il suo sì. Lei lo manda col suo nome, nella chat o nella newsletter dei soci: sono i suoi canali e i suoi iscritti. Noi le liste dei soci non le riceviamo mai.
 
-> **Per i soci: la tua vetrina online, gratis.**
-> Su MyCity i clienti di Piacenza ordinano dal telefono anche quando il negozio è chiuso.
-> Entrare non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.
-> La pagina la preparano loro: tu scrivi tre righe e poi guardi e confermi.
-> I clienti restano tuoi.
-> Ti iscrivi qui in tre minuti: [link del portatore — carta #300]
+```text
+**Per i soci: la tua vetrina online, gratis.**
+Su MyCity i clienti di Piacenza ordinano dal telefono anche quando il negozio è chiuso.
+Entrare non costa niente. Paghi il 10% solo su quello che vendi tramite MyCity.
+La pagina la preparano loro: tu scrivi tre righe e poi guardi e confermi.
+I clienti restano tuoi.
+Ti iscrivi qui in tre minuti: [link del portatore — carta #300]
+```
 
 ## 6. Il cartoncino da lasciare al bar
 
 Formato biglietto da visita, fronte e retro. Lo stampa la copisteria insieme ai volantini, quando lo decidi.
 
 **Fronte:**
-> **La tua vetrina resta accesa anche a bar chiuso.**
-> MyCity, il marketplace dei negozi di Piacenza.
+```text
+**La tua vetrina resta accesa anche a bar chiuso.**
+MyCity, il marketplace dei negozi di Piacenza.
+```
 
 **Retro:**
-> Entrare è gratis. Paghi il 10% solo su quello che vendi tramite MyCity.
-> La pagina la facciamo noi. I clienti restano tuoi.
-> [QR col link del portatore]
+```text
+Entrare è gratis. Paghi il 10% solo su quello che vendi tramite MyCity.
+La pagina la facciamo noi. I clienti restano tuoi.
+[QR col link del portatore]
+```
 
 ## 7. Il foglio per gli incontri
 
