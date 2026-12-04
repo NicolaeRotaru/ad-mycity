@@ -1,5 +1,5 @@
 {
-  "regista": "session_015BmpnXirNQVgP6NUGb6EMw",
+  "regista": "session_015BmpnYiwMtTLaxsYiDeord",
   "ad": "session_015BmpnWREw2a8k2ZGDnLCY7",
   "sha_regista": "73e78ea50c81ba10df27f3d09bba68b228c3104e",
   "istruzioni": {
@@ -148,5 +148,15 @@
     }
   },
   "controllori": {},
-  "regista_prima": "session_015BmpnV8SN3vTPeUEWg55Dx"
+  "regista_prima": "session_015BmpnV8SN3vTPeUEWg55Dx",
+  "regista_seconda": "session_015BmpnXirNQVgP6NUGb6EMw",
+  "integrazione": {
+    "deposito": "NicolaeRotaru/mycity",
+    "ramo": "claude/epic-cori-yoitk2",
+    "onda": 1,
+    "sha": "e4b318e1014bfbdcdeb67d0328778a958b96e152",
+    "albero": "26fa4870733d92ee31d8ef52d91299616533ffc1",
+    "base": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+    "unita_da": "AD (session_015BmpnWREw2a8k2ZGDnLCY7), ricetta di PASSAGGIO-2, 2026-12-05 00:24"
+  }
 }
